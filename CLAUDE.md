@@ -20,6 +20,11 @@ liens directs.
   navigateur pour s'initialiser. `vercel.json` route déjà vers ces fichiers sans rien à changer
   (Vercel sert un fichier du disque, dont `{route}/index.html`, avant d'appliquer la réécriture
   SPA de secours) — seul `vite preview` en local ne résout pas ces chemins sans `/` final.
+- Service worker (`vite-plugin-pwa`, `vite.config.ts`) : les pages HTML sont TOUJOURS demandées au réseau
+  (`NetworkOnly`, l'`index.html` précaché ne sert que hors connexion) pour qu'un déploiement se voie dès le
+  chargement, sans vider le cache ; une page déjà ouverte n'est rechargée que si elle est ancienne, au
+  changement de page suivant (jamais en projection) — `src/lib/miseAJourSite.ts`. Ne pas remettre de
+  `navigateFallback` (cache d'abord : c'est ce qui montrait l'ancienne version).
 
 ## Principe d'architecture : gabarit unique + contenu en données
 

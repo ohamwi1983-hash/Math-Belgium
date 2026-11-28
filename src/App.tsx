@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
+import { changementDePage } from './lib/miseAJourSite'
 import { HomePage } from './routes/HomePage'
 import { ChapterRoute } from './routes/ChapterRoute'
 import { EntrainementPage } from './routes/EntrainementPage'
@@ -46,9 +47,24 @@ const PlanRevisionPage = lazy(() => import('./routes/PlanRevisionPage').then((m)
 const EntrainerPage = lazy(() => import('./routes/EntrainerPage').then((m) => ({ default: m.EntrainerPage })))
 const ProjectionPage = lazy(() => import('./components/projection/ProjectionPage').then((m) => ({ default: m.ProjectionPage })))
 
+/** Nouvelle version repérée pendant que la page était ouverte : rechargée au changement de page suivant. */
+function RechargementMiseAJour() {
+  const { pathname } = useLocation()
+  const premier = useRef(true)
+  useEffect(() => {
+    if (premier.current) {
+      premier.current = false
+      return
+    }
+    changementDePage()
+  }, [pathname])
+  return null
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <RechargementMiseAJour />
       <CompteProvider>
       <Suspense fallback={null}>
         <Routes>

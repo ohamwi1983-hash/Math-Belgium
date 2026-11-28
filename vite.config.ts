@@ -31,6 +31,27 @@ export default defineConfig({
         // bâtis par Vite sont tous suffixés par un hash de contenu, donc un déploiement n'entre
         // jamais en collision avec le cache précédent.
         cleanupOutdatedCaches: true,
+        // 28/11/2026 (« je vois toujours l'ancienne version ») : avant, TOUTE navigation était servie par
+        // l'`index.html` précaché (NavigationRoute, cache d'abord) → ancienne page + ancien paquet, la
+        // nouvelle version n'arrivant qu'après le rechargement du service worker suivant. Désormais les
+        // pages HTML sont demandées au réseau (`NetworkOnly`, comme un site sans service worker ; Workbox
+        // n'admet `networkTimeoutSeconds` qu'avec `NetworkFirst`) ; l'`index.html` précaché ne sert que hors
+        // connexion — jamais une page gardée d'une version plus ancienne, dont
+        // le paquet ne serait plus dans le précache. `directoryIndex: null` :
+        // `/` ne doit pas tomber sur l'`index.html` précaché (la route du précache passe avant les autres).
+        // Rechargement d'une page déjà ouverte : `src/lib/miseAJourSite.ts`.
+        globPatterns: ['**/*.{js,css}', 'index.html'],
+        navigateFallback: null,
+        directoryIndex: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkOnly',
+            options: {
+              precacheFallback: { fallbackURL: 'index.html' },
+            },
+          },
+        ],
         // Le paquet principal contient le texte de TOUS les chapitres (chaptersIndex les importe
         // statiquement) : il a dépassé la limite par défaut de 2 Mio en novembre 2026, ce qui fait
         // échouer le build (le fichier ne serait plus précaché, donc plus disponible hors ligne).

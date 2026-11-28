@@ -21,6 +21,7 @@ import './lecture.css'
 import App from './App.tsx'
 import { appliquerReglages, reglagesCourants } from './lib/reglagesLecture'
 import { surveillerFormulesDebordantes } from './lib/formulesDebordantes'
+import { nouvelleVersionActive, surveillerRetourOnglet } from './lib/miseAJourSite'
 
 // Sans cet appel explicite, `vite-plugin-pwa` injecte un script d'enregistrement minimal
 // (juste `serviceWorker.register(...)`, sans aucune détection/rechargement automatique sur mise à
@@ -29,7 +30,17 @@ import { surveillerFormulesDebordantes } from './lib/formulesDebordantes'
 // cache jusqu'à une fermeture/réouverture complète de l'onglet. `registerSW({ immediate: true })`
 // active la vraie logique de `registerType: 'autoUpdate'` (vite.config.ts) : rechargement
 // automatique dès qu'un nouveau service worker prend la main.
-registerSW({ immediate: true })
+//
+// 28/11/2026 : les pages HTML sont demandées au réseau d'abord (`vite.config.ts`), la page s'ouvre donc
+// déjà à jour ; `onNeedReload` remplace le rechargement systématique par `nouvelleVersionActive` (ne
+// recharge que si la page affichée est ancienne) — voir `lib/miseAJourSite.ts`.
+registerSW({
+  immediate: true,
+  onNeedReload: () => void nouvelleVersionActive(),
+  onRegisteredSW: (_url, r) => {
+    if (r) surveillerRetourOnglet(() => void r.update().catch(() => {}))
+  },
+})
 
 // L'application a démarré : on retire la garde du filet de sécurité de index.html, pour qu'il
 // puisse rejouer une récupération si un problème survient plus tard dans le même onglet.
