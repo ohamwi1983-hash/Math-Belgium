@@ -96,6 +96,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`Le **point moyen** est $G(\bar{x}\,;\bar{y})$, avec $\bar{x} = \dfrac{1}{n}\sum x_i$ et $\bar{y} = \dfrac{1}{n}\sum y_i$ : des moyennes, jamais des médianes.`,
         R`Un repère bien choisi : la variable qu'on veut prévoir en ordonnée, des graduations régulières, des axes titrés avec leur unité, et une brisure quand un axe ne commence pas à $0$.`,
       ],
+      enTroisPhrases: [
+        'On observe deux caractères $x$ et $y$ sur chaque individu.',
+        'Chaque couple $(x_i\\,;y_i)$ donne un point : ensemble, ils forment le **nuage de points**.',
+        'Le **point moyen** est $G(\\bar{x}\\,;\\bar{y})$ : des moyennes, jamais des médianes.',
+      ],
       cartes: [
         { question: R`Comment calcule-t-on les coordonnées du point moyen $G$ ?`, reponse: R`$\bar{x}$ est la moyenne des $x_i$ et $\bar{y}$ la moyenne des $y_i$ : $G(\bar{x}\,;\bar{y})$.` },
         { question: R`Points $(1\,;8)$, $(2\,;9)$, $(3\,;11)$, $(4\,;12)$, $(5\,;14)$, $(6\,;15)$ : point moyen ?`, reponse: R`$\bar{x} = \dfrac{21}{6} = 3{,}5$ et $\bar{y} = \dfrac{69}{6} = 11{,}5$, donc $G(3{,}5\,;11{,}5)$.` },
@@ -234,6 +239,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`Avant tout calcul, on regarde la **forme** du nuage : à peu près alignés (ajustement affine, par une droite), en arc (second degré), qui « décolle » (exponentielle), ou sans forme (pas d'ajustement).`,
         R`Le nuage donne aussi le **sens** de la relation (croissante ou décroissante) et son **intensité** : plus les points sont serrés autour d'une droite, plus la liaison est forte.`,
         R`Prévoir **dans** l'intervalle des données, c'est **interpoler** ; prévoir **en dehors**, c'est **extrapoler** : plus on s'éloigne des données, moins la prévision est sûre.`,
+      ],
+      enTroisPhrases: [
+        'On regarde la forme du nuage avant tout calcul.',
+        'Des points presque alignés permettent un ajustement affine, par une droite.',
+        'Prévoir dans les données, c\'est **interpoler** ; en dehors, c\'est **extrapoler**, et c\'est moins sûr.',
       ],
       cartes: [
         { question: 'Un nuage monte puis redescend. Quel type d’ajustement envisager ?', reponse: 'Un ajustement du second degré (en arc), pas une droite.' },
@@ -428,6 +438,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`La droite de Mayer passe toujours par le point moyen $G(\bar{x}\,;\bar{y})$ du nuage : c'est un contrôle de calcul.`,
         R`On garde la pente en mémoire pour calculer $b$ : arrondir $a$ trop tôt fausse l'ordonnée à l'origine.`,
       ],
+      enTroisPhrases: [
+        'La droite de Mayer résume un nuage de points par une droite.',
+        'Trie selon $x_i$, coupe en deux groupes égaux, puis trace la droite $(G_1G_2)$ des deux points moyens.',
+        'Elle passe toujours par le point moyen $G$ : c\'est un bon contrôle.',
+      ],
       cartes: [
         { question: 'Quelles sont les cinq étapes de la méthode de Mayer ?', reponse: R`Trier selon les $x_i$ ; partager en deux groupes ; calculer $G_1$ et $G_2$ ; la pente $a = \dfrac{y_{G_2}-y_{G_1}}{x_{G_2}-x_{G_1}}$ ; l'équation par un des deux points.` },
         { question: R`$n = 7$ données : comment partager ?`, reponse: R`En un groupe de $3$ et un groupe de $4$ (ici, les $3$ plus petites abscisses d'abord).` },
@@ -607,6 +622,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`La **droite des moindres carrés** (ou droite de régression de $y$ en $x$) est la droite $y = ax + b$ qui rend **minimale** la somme des carrés des écarts verticaux $\sum \big(y_i - (ax_i + b)\big)^2$.`,
         R`Avec $X_i = x_i - \bar{x}$ et $Y_i = y_i - \bar{y}$ : $a = \dfrac{\sum X_iY_i}{\sum X_i^2}$ (le coefficient de régression), et la droite passe par $G$ : $y - \bar{y} = a(x - \bar{x})$, donc $b = \bar{y} - a\bar{x}$.`,
         R`À la main sur de petites séries (tableau des écarts) ; sinon à la TI-30XB, qui affiche $a$ et $b$ en mode « 2-Var Stats ».`,
+      ],
+      enTroisPhrases: [
+        'La droite des moindres carrés est la droite qui colle le mieux au nuage.',
+        'Elle rend minimale la somme des carrés des écarts verticaux entre les points et la droite.',
+        'Elle passe par $G$, avec $a = \\dfrac{\\sum X_iY_i}{\\sum X_i^2}$ et $b = \\bar{y} - a\\bar{x}$.',
       ],
       cartes: [
         { question: 'Quelle quantité la droite des moindres carrés rend-elle minimale ?', reponse: R`La somme des carrés des écarts **verticaux** : $\sum \big(y_i - (ax_i + b)\big)^2$.` },
@@ -834,6 +854,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`Le **coefficient de corrélation** $r = \dfrac{\operatorname{Cov}(x,y)}{\sigma_x\,\sigma_y}$ est compris entre $-1$ et $1$, sans unité : plus $|r|$ est proche de $1$, plus les points sont proches de la droite des moindres carrés ; $|r| = 1$ seulement si les points sont alignés.`,
         R`Intensité selon $|r|$ : nulle sous $0{,}35$, faible jusqu'à $0{,}60$, moyenne jusqu'à $0{,}80$, forte jusqu'à $0{,}98$, très forte au-delà, parfaite pour $|r| = 1$. Les tableurs donnent $R^2$, avec $|r| = \sqrt{R^2}$.`,
       ],
+      enTroisPhrases: [
+        'Le coefficient de corrélation $r$ mesure si les points sont proches d\'une droite.',
+        'Il est entre $-1$ et $1$ : plus $|r|$ est proche de $1$, plus la liaison est forte.',
+        'Le signe de la **covariance**, comme celui de $r$, donne le sens de la liaison.',
+      ],
       cartes: [
         { question: R`Donne les deux formules de la covariance.`, reponse: R`$\operatorname{Cov}(x,y) = \dfrac{1}{n}\sum (x_i-\bar{x})(y_i-\bar{y}) = \dfrac{1}{n}\sum x_iy_i - \bar{x}\,\bar{y}$` },
         { question: R`$\operatorname{Cov} = 1{,}2$, $\sigma_x = \sqrt{2}$, $\sigma_y = \sqrt{1{,}2}$ : que vaut $r$ et comment l'interpréter ?`, reponse: R`$r = \dfrac{1{,}2}{\sqrt{2{,}4}} \approx 0{,}77$ : corrélation positive moyenne.` },
@@ -1053,6 +1078,11 @@ export const statistiqueDeuxVariables: ChapterContent = {
         R`Une prévision est raisonnable si $|r|$ est proche de $1$, si c'est une interpolation plutôt qu'une extrapolation, et si le contexte reste le même que celui des données.`,
         R`Un seul **point aberrant** peut faire basculer la droite et effondrer $r$ : on regarde toujours le nuage avant de calculer, et on se demande si ce point a une explication.`,
         R`**Corrélation ne signifie pas causalité** : une forte corrélation peut venir d'une cause commune (une troisième variable), d'une coïncidence, d'une causalité dans l'autre sens, ou d'un effet décalé dans le temps.`,
+      ],
+      enTroisPhrases: [
+        'On juge si une prévision faite avec la droite est fiable.',
+        'Il faut $|r|$ proche de $1$, une interpolation, et le même contexte que les données.',
+        '**Corrélation ne veut pas dire causalité** : une troisième variable peut tout expliquer.',
       ],
       cartes: [
         { question: 'Quelles trois questions se poser avant de faire confiance à une prévision ?', reponse: R`$|r|$ est-il proche de $1$ ? Est-ce une interpolation ? Le contexte est-il le même que celui des données ?` },

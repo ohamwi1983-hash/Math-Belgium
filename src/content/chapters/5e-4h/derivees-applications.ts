@@ -27,6 +27,11 @@ export const deriveesApplications: ChapterContent = {
         'Calcule f(a) et f(a+h), simplifie le taux par h, puis fais tendre h vers 0 sur l\'expression SIMPLIFIÉE — jamais h = 0 avant : le taux brut vaut toujours $\\frac{0}{0}$.',
         'Pour une fraction, on réduit au même dénominateur ; pour une racine, on multiplie par l\'expression conjuguée.',
       ],
+      enTroisPhrases: [
+        'Le nombre dérivé $f\'(a)$ est la pente de la tangente à la courbe en $a$.',
+        'On calcule la limite du taux $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers 0.',
+        'Simplifie d\'abord par $h$ : remplacer $h$ par 0 trop tôt donne $\\frac{0}{0}$.',
+      ],
       cartes: [
         { question: 'Que représente $\\dfrac{f(a+h)-f(a)}{h}$ sur le graphique de f ?', reponse: 'La pente de la sécante qui relie les points $(a\\,;f(a))$ et $(a+h\\,;f(a+h))$.' },
         { question: '$f(x) = x^2-3$ : que vaut le taux d\'accroissement en 2, simplifié ?', reponse: '$4+h$ (pour $h \\neq 0$), donc $f\'(2) = 4$.' },
@@ -232,6 +237,11 @@ export const deriveesApplications: ChapterContent = {
         'Tangente au point d\'abscisse a : $y = f(a) + f\'(a)(x-a)$ ; elle est horizontale exactement quand $f\'(a) = 0$.',
         'Localement, la tangente ne touche la courbe qu\'au point de contact ; plus loin, elle peut la recouper, et une même droite peut être tangente en deux points (double tangence).',
         'Approximation affine : pour h petit, $f(a+h) \\approx f(a) + f\'(a)\\,h$.',
+      ],
+      enTroisPhrases: [
+        'La tangente touche la courbe en un point, avec la pente $f\'(a)$.',
+        'Son équation au point d\'abscisse $a$ : $y = f(a) + f\'(a)(x-a)$.',
+        'Elle est horizontale exactement quand $f\'(a) = 0$.',
       ],
       cartes: [
         { question: 'Tangente à la courbe de $f(x) = x^2-2x+1$ au point d\'abscisse 3 ?', reponse: '$f(3) = 4$ et $f\'(3) = 4$ : $y = 4x-8$.' },
@@ -554,6 +564,11 @@ export const deriveesApplications: ChapterContent = {
         'f est dérivable en a si f′(a) existe et est un nombre réel ; la fonction dérivée f′ associe à chaque x de $\\text{dom}_d f$ le nombre $f\'(x)$.',
         '$(k \\cdot u)\' = k \\cdot u\'$, $(u+v)\' = u\'+v\'$, $(uv)\' = u\'v+uv\'$, $\\left(\\dfrac{u}{v}\\right)\' = \\dfrac{u\'v-uv\'}{v^2}$ et, si $f(x) = g(u(x))$, $f\'(x) = u\'(x) \\cdot g\'(u(x))$.',
         'Un taux de variation s\'exprime dans l\'unité de f par unité de la variable ; son signe dit si la grandeur augmente ou diminue.',
+      ],
+      enTroisPhrases: [
+        'La fonction dérivée $f\'$ donne la pente de la tangente en chaque $x$.',
+        'On la calcule avec des règles : $(u+v)\' = u\'+v\'$ et $(uv)\' = u\'v+uv\'$.',
+        'Pour un quotient : $\\left(\\dfrac{u}{v}\\right)\' = \\dfrac{u\'v-uv\'}{v^2}$, attention au signe moins.',
       ],
       cartes: [
         { question: 'Dérivées de $\\sqrt{x}$ et de $\\dfrac{1}{x}$ ?', reponse: '$\\dfrac{1}{2\\sqrt{x}}$ (pour $x > 0$) et $-\\dfrac{1}{x^2}$.' },
@@ -954,6 +969,11 @@ export const deriveesApplications: ChapterContent = {
         '$f\'\' > 0$ : f convexe ($\\cup$) ; $f\'\' < 0$ : f concave ($\\cap$) ; un point d\'inflexion est un point où f″ change de signe.',
         'Point anguleux, rebroussement, tangente verticale : f′(a) n\'existe pas. Dérivable ⟹ continue, mais l\'inverse est faux ($|x|$ en 0).',
       ],
+      enTroisPhrases: [
+        'Le signe de $f\'$ dit si $f$ monte ou descend ; celui de $f\'\'$ donne sa courbure.',
+        'Si $f\' > 0$, $f$ est croissante ; si $f\'\' > 0$, $f$ est convexe, en forme de bol.',
+        'Un point d\'inflexion est un point où $f\'\'$ change de signe.',
+      ],
       cartes: [
         { question: 'f′ passe de − à + en a : quelle conclusion ?', reponse: 'f décroît puis croît : minimum local en a.' },
         { question: 'Où est l\'erreur ? « $f\'\'(x) > 0$ sur cet intervalle, donc f y est croissante. »', reponse: 'f″ donne la FORME (convexe, $\\cup$), pas le sens de variation, qui se lit sur f′.' },
@@ -1263,6 +1283,11 @@ export const deriveesApplications: ChapterContent = {
         'Domaine (colonnes ∄), zéros de f′ en valeurs exactes, tableau de signes de f′, puis variations : maximum local si f′ passe de + à −, minimum local si f′ passe de − à +.',
         'Un point critique ($f\'(a) = 0$) n\'est un extremum que si f′ change réellement de signe : $f(x) = x^3+2$ n\'a pas d\'extremum en 0.',
         'Une valeur exclue porte ∄ sur chaque ligne, jamais une flèche qui l\'enjambe ; la concavité se lit sur le tableau de signes de f″.',
+      ],
+      enTroisPhrases: [
+        'On cherche les maximums et les minimums locaux d\'une fonction.',
+        'On fait le tableau de signes de $f\'$ : s\'il passe de + à −, c\'est un maximum local.',
+        'Si $f\'(a) = 0$ sans changement de signe, ce n\'est pas un extremum : pense à $x^3+2$ en 0.',
       ],
       cartes: [
         { question: 'Extremums locaux de $f(x) = x^3-3x$ ?', reponse: '$f\'(x) = 3(x-1)(x+1)$ : maximum local 2 en $x = -1$, minimum local $-2$ en $x = 1$.' },
@@ -1657,6 +1682,11 @@ export const deriveesApplications: ChapterContent = {
         'Forme de bol : convexe, f″ > 0 ; forme de dôme : concave, f″ < 0 ; le passage de l\'un à l\'autre est un point d\'inflexion.',
         'Sur le graphique de f′ : un zéro où f′ change de signe donne un extremum de f, un extremum de f′ donne un point d\'inflexion de f.',
       ],
+      enTroisPhrases: [
+        'On lit le signe de $f\'$ et de $f\'\'$ sur la courbe de $f$.',
+        'La courbe monte : $f\' > 0$ ; elle descend : $f\' < 0$ ; en un sommet lisse, $f\'$ vaut 0.',
+        'Forme de bol : $f\'\' > 0$ ; forme de dôme : $f\'\' < 0$.',
+      ],
       cartes: [
         { question: 'Où est l\'erreur ? « La courbe ralentit sa montée : c\'est un maximum. »', reponse: 'Un extremum exige un changement de DIRECTION ; une pente qui diminue en restant positive n\'est qu\'un changement de concavité.' },
         { question: 'Le graphique de f′ coupe l\'axe en $-1$, en passant de + à −. Que fait f en $-1$ ?', reponse: 'f passe de croissante à décroissante : maximum local en $-1$.' },
@@ -1865,6 +1895,11 @@ export const deriveesApplications: ChapterContent = {
         'Ordre fixe : domaine → limites et asymptotes → f′ et son signe → variations et extremums → f″ et concavité → coordonnées des points remarquables → synthèse et graphique.',
         'Jamais de point d\'inflexion en une valeur exclue : $f(x) = (x-1)+\\dfrac{4}{x-1}$ est concave puis convexe, sans point d\'inflexion.',
       ],
+      enTroisPhrases: [
+        'On fait l\'étude complète d\'une fonction, jusqu\'à son graphique.',
+        'Ordre fixe : domaine, limites, $f\'$ et variations, $f\'\'$ et concavité, puis synthèse.',
+        'Jamais de point d\'inflexion en une valeur exclue du domaine.',
+      ],
       cartes: [
         { question: '$f(x) = (x-1)+\\dfrac{4}{x-1}$ : quelles asymptotes ?', reponse: 'Verticale $x = 1$ et oblique $y = x-1$.' },
         { question: 'Où est l\'erreur ? « f″ change de signe en 1, valeur exclue du domaine : point d\'inflexion en 1. »', reponse: 'f n\'est pas définie en 1 : il n\'y a pas de point d\'inflexion.' },
@@ -2062,6 +2097,11 @@ export const deriveesApplications: ChapterContent = {
         'Exprime la grandeur à optimiser en fonction d\'UNE seule variable grâce à la contrainte, sur son domaine réaliste, puis résous « dérivée = 0 ».',
         'Confirme la nature de l\'optimum par le tableau de signes de la dérivée : + puis − pour un maximum, − puis + pour un minimum — jamais supposé.',
         'Pour une distance, on minimise $AM^2$ (même point optimal, pas de racine à dériver) ; si le zéro de la dérivée sort du domaine, l\'optimum est à une borne.',
+      ],
+      enTroisPhrases: [
+        'On cherche la meilleure valeur d\'une grandeur dans une figure.',
+        'Écris cette grandeur avec une seule variable, puis résous « dérivée = 0 ».',
+        'Vérifie avec le tableau de signes ; si le zéro sort du domaine, l\'extremum est à une borne.',
       ],
       cartes: [
         { question: 'Rectangle de périmètre 40 m : quelle aire maximale ?', reponse: '$A(x) = x(20-x)$, maximale en $x = 10$ : un carré de 100 m².' },
@@ -2318,6 +2358,11 @@ export const deriveesApplications: ChapterContent = {
         'Bénéfice maximal : $B\'(x) = 0$, avec B′ qui passe de + à −, c\'est-à-dire $R\'(x) = C\'(x)$ (recette marginale = coût marginal).',
         'Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est minimal quand $C\'(q) = C_M(q)$ ; la dichotomie approche la solution en coupant l\'intervalle en deux à chaque étape.',
       ],
+      enTroisPhrases: [
+        'On applique les dérivées aux coûts, aux recettes et aux bénéfices.',
+        'Le coût marginal $C\'(q)$ est proche du coût de l\'unité suivante, sans lui être égal.',
+        'Le bénéfice est maximal quand $B\'(x) = 0$ et que $B\'$ passe de + à −.',
+      ],
       cartes: [
         { question: '$C(q) = q^2+4q+100$ : que valent $C\'(10)$ et $C(11)-C(10)$ ?', reponse: '24 € et 25 € : écart $\\approx 4{,}2\\,\\%$ de $C\'(10)$.' },
         { question: 'Où est l\'erreur ? « $R\'(x) = 0$ donne la quantité qui maximise le bénéfice. »', reponse: '$R\'(x) = 0$ maximise la recette seule ; le bénéfice demande $R\'(x) = C\'(x)$.' },
@@ -2532,6 +2577,11 @@ export const deriveesApplications: ChapterContent = {
         'Sur un intervalle fermé $[a\\,;b]$, on liste les extremums locaux à l\'intérieur ET les valeurs $f(a)$ et $f(b)$ : la plus grande est le maximum absolu, la plus petite le minimum absolu.',
         'L\'extremum absolu peut se trouver à une borne : $f(t) = t^3-6t^2+9t+2$ a un maximum local 6, mais son maximum absolu sur $[0\\,;5]$ vaut 22, en $t = 5$.',
       ],
+      enTroisPhrases: [
+        'On cherche la plus grande et la plus petite valeur sur un intervalle fermé.',
+        'Compare les extremums locaux à l\'intérieur avec les valeurs $f(a)$ et $f(b)$ aux bornes.',
+        'Le maximum absolu peut être à une borne, pas forcément en un maximum local.',
+      ],
       cartes: [
         { question: 'Où est l\'erreur ? « $f(1) = 6$ est un maximum local, donc le maximum de f sur $[0\\,;5]$ vaut 6. »', reponse: 'Les bornes sont oubliées : $f(5) = 22$ dépasse 6.' },
         { question: 'Quels sont les candidats au maximum absolu sur $[a\\,;b]$ ?', reponse: 'Les extremums locaux à l\'intérieur de $]a\\,;b[$, $f(a)$ et $f(b)$.' },
@@ -2656,6 +2706,11 @@ export const deriveesApplications: ChapterContent = {
         '$v(t) = s\'(t)$ et $a(t) = v\'(t) = s\'\'(t)$ ; la position est maximale ou minimale quand v s\'annule en changeant de signe.',
         '$v < 0$ : le mobile recule ; il ralentit quand $|v|$ diminue, c\'est-à-dire quand v et a sont de signes contraires.',
         'On rejette un temps négatif ; $1$ m/s $= 3{,}6$ km/h ; à décélération constante, la distance de freinage est proportionnelle au carré de la vitesse.',
+      ],
+      enTroisPhrases: [
+        'On étudie un mobile avec sa position, sa vitesse et son accélération.',
+        'La vitesse est la dérivée de la position : $v(t) = s\'(t)$, puis $a(t) = v\'(t)$.',
+        'Si $v < 0$, le mobile recule ; on rejette un temps négatif.',
       ],
       cartes: [
         { question: '$s(t) = -t^2+8t$ : quand le mobile s\'arrête-t-il, et où ?', reponse: '$v(t) = -2t+8 = 0$ en $t = 4$ s, à la position $s(4) = 16$ m.' },

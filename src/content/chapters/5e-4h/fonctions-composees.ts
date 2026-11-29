@@ -131,6 +131,11 @@ export const fonctionsComposees: ChapterContent = {
         'On pose une condition par opération à risque, on résout chacune, puis on combine par **intersection**. Une racine au dénominateur impose $\\text{radicande} > 0$, une inégalité stricte.',
         'Diviser par un nombre négatif change le sens de l\'inégalité : $-2x \\ge -6 \\iff x \\le 3$.',
       ],
+      enTroisPhrases: [
+        'Le domaine d\'une fonction est l\'ensemble des $x$ pour lesquels on peut calculer $f(x)$.',
+        'Un dénominateur doit être $\\ne 0$ ; sous une racine d\'indice pair, il faut $\\ge 0$.',
+        'On pose une condition par opération à risque, puis on garde l\'**intersection** des solutions.',
+      ],
       cartes: [
         { question: 'Quelle condition d\'existence impose $\\sqrt[3]{x-5}$ ?', reponse: 'Aucune : une racine d\'indice impair est toujours définie.' },
         { question: 'Domaine de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$ ?', reponse: '$6-2x > 0$, donc $\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,3\\mathclose{[}$.' },
@@ -478,6 +483,11 @@ export const fonctionsComposees: ChapterContent = {
         'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.',
         'La composée de deux fonctions affines est affine : sa pente est le produit des pentes.',
       ],
+      enTroisPhrases: [
+        'Composer deux fonctions, c\'est les appliquer l\'une après l\'autre.',
+        '$(f\\circ g)(x) = f(g(x))$ se calcule de droite à gauche : d\'abord $g$, ensuite $f$.',
+        'Pour décomposer, repère la toute dernière opération, enlève-la et recommence.',
+      ],
       cartes: [
         { question: '$f(x) = x+1$ et $g(x) = x^2$ : que valent $(f\\circ g)(2)$ et $(g\\circ f)(2)$ ?', reponse: '$(f\\circ g)(2) = f(4) = 5$ et $(g\\circ f)(2) = g(3) = 9$.' },
         { question: 'Décompose $h(x) = 5 - \\sqrt[3]{|x|}$.', reponse: '$g(x) = |x|$, puis $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ : $h = f\\circ u\\circ g$.' },
@@ -719,6 +729,11 @@ export const fonctionsComposees: ChapterContent = {
         'Composer, c\'est substituer : on remplace le t de f(t) par l\'expression complète de g(x).',
         '$\\operatorname{dom}(f\\circ g)$ : x doit appartenir à $\\operatorname{dom} g$, et g(x) doit tomber dans $\\operatorname{dom} f$ — l\'intersection des deux conditions, jamais lue sur la formule simplifiée.',
         'Si l\'image de g ne rencontre jamais $\\operatorname{dom} f$, la composée n\'est définie nulle part : $\\operatorname{dom}(f\\circ g) = \\varnothing$ est une réponse valable.',
+      ],
+      enTroisPhrases: [
+        'On calcule l\'expression de $f\\circ g$ à partir des formules de $f$ et de $g$.',
+        'On remplace la variable de $f$ par l\'expression complète de $g(x)$.',
+        'Pour le domaine, $x$ doit être dans $\\operatorname{dom} g$ et $g(x)$ dans $\\operatorname{dom} f$.',
       ],
       cartes: [
         { question: 'Quelles sont les deux conditions de $\\operatorname{dom}(f\\circ g)$ ?', reponse: '$x \\in \\operatorname{dom} g$ et $g(x) \\in \\operatorname{dom} f$.' },
@@ -1006,6 +1021,11 @@ export const fonctionsComposees: ChapterContent = {
         'Dans un même repère, la droite $y = x$ fait le report : une horizontale jusqu\'à $y = x$, puis une verticale jusqu\'à $C_g$.',
         'Valeur reportée hors du domaine de g : g(f(a)) n\'existe pas. Seulement hors de la portion tracée : elle existe mais n\'est pas lisible. Jamais de valeur devinée.',
       ],
+      enTroisPhrases: [
+        'On lit la valeur d\'une composée sur les courbes des deux fonctions.',
+        'Pour $(g\\circ f)(a)$, lis d\'abord $f(a)$ sur $C_f$, puis son image sur $C_g$.',
+        'Si la valeur reportée sort du domaine de $g$, $g(f(a))$ n\'existe pas : ne devine jamais.',
+      ],
       cartes: [
         { question: 'On lit f(2) = 4 sur $C_f$ et g(4) = 1 sur $C_g$ : que vaut $(g\\circ f)(2)$ ?', reponse: '$g(f(2)) = g(4) = 1$.' },
         { question: 'Pour $(g\\circ f)(a)$, quel graphe lis-tu en premier ?', reponse: 'Celui de f : le rond se lit de droite à gauche.' },
@@ -1149,6 +1169,11 @@ export const fonctionsComposees: ChapterContent = {
         'Écris d\'abord la relation de l\'énoncé, isole ensuite la grandeur demandée, puis réinjecte-la : avec $V = \\pi r^2 h$, on obtient $h(r) = \\dfrac{V}{\\pi r^2}$.',
         'Le domaine du modèle est souvent plus restrictif que le domaine mathématique : un rayon vérifie $r > 0$.',
         'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est un quotient, pas une composition. L\'entreprise est rentable quand le bénéfice $B(x) = CA(x) - C(x)$ est positif.',
+      ],
+      enTroisPhrases: [
+        'On écrit une fonction qui décrit une situation réelle.',
+        'Écris la relation de l\'énoncé, isole la grandeur demandée, puis remplace-la dans la formule.',
+        'Le domaine du modèle est souvent plus petit : un rayon vérifie $r > 0$.',
       ],
       cartes: [
         { question: 'Bidon cylindrique de 1 000 cm³ : exprime h en fonction de r.', reponse: '$h(r) = \\dfrac{1\\,000}{\\pi r^2}$, pour $r > 0$.' },

@@ -42,6 +42,11 @@ export const trigonometrie: ChapterContent = {
         '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.',
         'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$ : θ toujours en **radians**.',
       ],
+      enTroisPhrases: [
+        'On mesure les angles en radians pour calculer des arcs et des aires de secteurs.',
+        'On a $360^{\\circ} = 2\\pi$ radians ; pour convertir, multiplie les degrés par $\\dfrac{\\pi}{180}$.',
+        'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$, avec $\\theta$ toujours en **radians**.',
+      ],
       cartes: [
         { question: 'Convertis 60° en radians.', reponse: '$60 \\times \\dfrac{\\pi}{180} = \\dfrac{\\pi}{3}$ rad.' },
         { question: 'Secteur de rayon 6 cm et d\'angle $\\dfrac{\\pi}{3}$ : longueur d\'arc et aire ?', reponse: '$s = 6 \\times \\dfrac{\\pi}{3} = 2\\pi$ cm et $A = \\frac{1}{2} \\times 6^2 \\times \\dfrac{\\pi}{3} = 6\\pi$ cm².' },
@@ -333,6 +338,11 @@ export const trigonometrie: ChapterContent = {
         'Un polygone régulier à n côtés inscrit dans un cercle donne n triangles isocèles d\'angle au centre $\\theta = \\dfrac{2\\pi}{n}$. Compte les côtés couverts par le secteur : sur trois côtés, son angle vaut $3 \\times \\dfrac{2\\pi}{n}$.',
         'Contrôle : l\'aire du cercle moins l\'aire du polygone vaut n fois l\'aire d\'un segment.',
       ],
+      enTroisPhrases: [
+        'On calcule l\'aire d\'une figure faite de triangles et de secteurs.',
+        'On découpe la figure, puis on **additionne** ou on **soustrait** les aires des morceaux.',
+        'Un polygone régulier à $n$ côtés donne $n$ triangles d\'angle au centre $\\dfrac{2\\pi}{n}$.',
+      ],
       cartes: [
         { question: 'Angle au centre d\'un côté d\'un hexagone régulier inscrit ?', reponse: '$\\dfrac{2\\pi}{6} = \\dfrac{\\pi}{3}$.' },
         { question: 'Octogone régulier inscrit : angle du secteur qui couvre 3 côtés ?', reponse: '$3 \\times \\dfrac{2\\pi}{8} = \\dfrac{3\\pi}{4}$, et non $\\dfrac{2\\pi}{8}$.' },
@@ -528,6 +538,11 @@ export const trigonometrie: ChapterContent = {
         'Segment circulaire = secteur − triangle : $A_{segment} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$, θ en radians.',
         'Loi des cosinus dans le triangle isocèle : $c^2 = 2r^2(1-\\cos\\theta)$. À l\'envers, $\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$ donne l\'angle au centre à partir de la corde.',
         'Essuie-glace : différence de deux secteurs de même angle. Lentille : deux segments de même corde, chacun avec **son propre** rayon et **son propre** angle.',
+      ],
+      enTroisPhrases: [
+        'On résout des problèmes de cercle avec des secteurs, des triangles et des cordes.',
+        'Un segment circulaire, c\'est le secteur moins le triangle : $\\frac{1}{2}r^2(\\theta - \\sin\\theta)$.',
+        'Dans une lentille, chaque segment a **son propre** rayon et **son propre** angle.',
       ],
       cartes: [
         { question: 'Aire du triangle OAB d\'un secteur de rayon r et d\'angle θ ?', reponse: '$\\frac{1}{2}r^2\\sin\\theta$, sans hauteur ni base.' },
@@ -874,6 +889,11 @@ export const trigonometrie: ChapterContent = {
         'Le point image de x sur le cercle trigonométrique a pour abscisse cos x et pour ordonnée sin x. sin et cos : image [−1 ; 1], période 2π ; tan : période π, non définie en $\\dfrac{\\pi}{2} + k\\pi$.',
         '$f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
         'Le déphasage φ n\'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. Pour tracer : une période à partir de Φ, en 4 : b, max, b, min, b (si $A > 0$).',
+      ],
+      enTroisPhrases: [
+        'Une fonction sinusoïdale se répète en vagues, comme $\\sin x$.',
+        'Pour $f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
+        'Piège : le déphasage $\\varphi$ n\'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$.',
       ],
       cartes: [
         { question: '$f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$ : période et décalage horizontal ?', reponse: '$T = \\dfrac{2\\pi}{2} = \\pi$ et $\\Phi = -\\dfrac{\\varphi}{\\omega} = \\dfrac{\\pi}{6}$.' },
@@ -1313,6 +1333,11 @@ export const trigonometrie: ChapterContent = {
         'φ par la traversée montante $x_0$ de la ligne moyenne : $\\varphi = -\\omega \\cdot x_0$ ; ou par le maximum : $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$. Ramène φ dans $]-\\pi\\,;\\pi]$, puis vérifie $f(x_{max})$.',
         'La lecture à la traversée montante suppose $A > 0$ : vérifie le sens de variation juste après le point choisi.',
       ],
+      enTroisPhrases: [
+        'On retrouve les paramètres d\'une fonction sinusoïdale à partir de sa courbe.',
+        '$A$ et $b$ viennent du maximum et du minimum ; $T$ se lit entre deux maximums.',
+        'Puis $\\omega = \\dfrac{2\\pi}{T}$, et $\\varphi = -\\omega \\cdot x_0$, où $x_0$ est la traversée montante de la ligne moyenne.',
+      ],
       cartes: [
         { question: 'Deux maximums consécutifs en x = 1,5 et x = 5,5 : T et ω ?', reponse: '$T = 4$ et $\\omega = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.' },
         { question: '$\\omega = \\dfrac{\\pi}{2}$ et un maximum en $x = 1{,}5$ : que vaut φ ?', reponse: '$\\varphi = \\dfrac{\\pi}{2} - \\dfrac{3\\pi}{4} = -\\dfrac{\\pi}{4}$.' },
@@ -1443,6 +1468,11 @@ export const trigonometrie: ChapterContent = {
         'Avec $A > 0$ : maximum $b + A$ quand $\\sin u = 1$, minimum $b - A$ quand $\\sin u = -1$. Dans tous les cas : maximum $= b + |A|$, minimum $= b - |A|$.',
         'Maximums seuls : une famille, de période $\\dfrac{2\\pi}{\\omega}$. Extremums réunis : $u = \\dfrac{\\pi}{2} + k\\pi$, période effective $\\dfrac{\\pi}{\\omega}$.',
         'Relis la question : « les maximums » et « tous les extremums » n\'appellent pas la même formule.',
+      ],
+      enTroisPhrases: [
+        'On cherche les plus grandes et les plus petites valeurs d\'une fonction sinusoïdale.',
+        'Le maximum vaut $b + |A|$ et le minimum vaut $b - |A|$.',
+        'Relis la question : « les maximums » et « tous les extremums » ne donnent pas la même formule.',
       ],
       cartes: [
         { question: '$f(x) = 2\\sin(3x + \\dfrac{\\pi}{6}) - 1$ : maximum et minimum ?', reponse: 'Maximum $-1 + 2 = 1$, minimum $-1 - 2 = -3$.' },
@@ -1607,6 +1637,11 @@ export const trigonometrie: ChapterContent = {
         '$\\sin x = c$ : $x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$ ; $\\cos x = c$ : $x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$ ; $\\tan x = c$ : $x = \\alpha + k\\pi$, une seule famille.',
         'trig(ax+b) = c : pose $u = ax + b$, résous au cercle, puis divise **tout** par a, terme de période compris. Si $|c| > 1$, sin et cos n\'ont aucune solution.',
         'Produit nul : chaque facteur nul, puis la réunion — jamais de division par un facteur. Second degré : pose $t = \\cos x$ (ou $\\sin x$) et rejette toute racine hors de $[-1\\,;1]$.',
+      ],
+      enTroisPhrases: [
+        'On cherche tous les $x$ qui vérifient une égalité avec sin, cos ou tan.',
+        '$\\sin x = c$ donne $x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$.',
+        'Pour $\\sin(ax+b) = c$, pose $u = ax + b$, puis divise **tout** par $a$, période comprise.',
       ],
       cartes: [
         { question: 'Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$.', reponse: '$S = \\left\\{0\\,;\\dfrac{\\pi}{3}\\,;\\pi\\,;\\dfrac{5\\pi}{3}\\right\\}$.' },
@@ -2062,6 +2097,11 @@ export const trigonometrie: ChapterContent = {
         'Toujours dans cet ordre : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $\\omega = \\dfrac{2\\pi}{T}$, puis φ par la condition initiale.',
         'Départ hors d\'un extremum : $\\sin\\varphi = m$ a deux candidats, $\\arcsin(m)$ et $\\pi - \\arcsin(m)$ ; le sens de variation au départ tranche. Vérifie le modèle sur une deuxième donnée.',
         'Inéquation : $\\sin(u) \\geq m$ donne l\'arc du haut, $u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ ; on revient à t par $t = \\dfrac{u - \\varphi}{\\omega}$.',
+      ],
+      enTroisPhrases: [
+        'On décrit un phénomène qui se répète par une fonction sinusoïdale.',
+        'Dans l\'ordre : $A$, puis $b$, puis $\\omega = \\dfrac{2\\pi}{T}$, puis $\\varphi$ par la condition de départ.',
+        'Vérifie toujours le modèle sur une deuxième donnée.',
       ],
       cartes: [
         { question: 'Grande roue : rayon 15 m, centre à 17 m, un tour en 8 min. A, b et ω ?', reponse: '$A = 15$, $b = 17$ et $\\omega = \\dfrac{2\\pi}{8} = \\dfrac{\\pi}{4}$.' },

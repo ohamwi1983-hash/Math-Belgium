@@ -27,6 +27,11 @@ export const suites: ChapterContent = {
         'Entre deux termes quelconques : $u_n = u_p + (n-p)r$. Somme des n premiers termes : $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
         'De $u_p$ à $u_n$, il y a $n - p + 1$ termes. Un rang cherché doit être un entier naturel non nul.',
       ],
+      enTroisPhrases: [
+        'Dans une suite arithmétique, on ajoute toujours le même nombre $r$, la raison.',
+        'Son terme général est $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais $n$.',
+        'La somme des $n$ premiers termes vaut $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
+      ],
       cartes: [
         { question: '$u_1 = 7$ et $u_6 = 22$ : que vaut la raison ?', reponse: '$22 = 7 + 5r$, donc $r = 3$.' },
         { question: 'Somme des 20 premiers termes, avec $u_1 = 4$ et $r = 3$ ?', reponse: '$u_{20} = 61$, donc $S_{20} = \\dfrac{20\\times(4+61)}{2} = 650$.' },
@@ -383,6 +388,11 @@ export const suites: ChapterContent = {
         'Une suite est géométrique si l\'on multiplie toujours par la même raison q, non nulle : $u_n = u_1 \\times q^{n-1}$ et $u_n = u_p \\times q^{\\,n-p}$.',
         'Somme des n premiers termes ($q \\neq 1$) : $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$. De $u_p$ à $u_n$ : premier terme $u_p$ et $N = n - p + 1$ termes.',
         'Une hausse de t % donne $q = 1 + \\dfrac{t}{100}$, une baisse $q = 1 - \\dfrac{t}{100}$ : des pourcentages successifs se multiplient. Avec un exposant pair, $q^k = a$ a deux solutions opposées si $a > 0$.',
+      ],
+      enTroisPhrases: [
+        'Dans une suite géométrique, on multiplie toujours par le même nombre $q$, la raison.',
+        'Son terme général est $u_n = u_1 \\times q^{n-1}$.',
+        'Une hausse de $t$ % donne $q = 1 + \\dfrac{t}{100}$ ; des pourcentages successifs se multiplient.',
       ],
       cartes: [
         { question: '+10 % puis −10 % : le prix revient-il à sa valeur de départ ?', reponse: 'Non : $1{,}10 \\times 0{,}90 = 0{,}99$, il a baissé de 1 %.' },
@@ -857,6 +867,11 @@ export const suites: ChapterContent = {
         'Géométrique : $|q| < 1$ donne $\\lim u_n = 0$ ; $q = -1$ oscille, sans limite et sans tendre vers l\'infini. Somme infinie : $S_\\infty = \\dfrac{u_1}{1-q}$, seulement si $-1 < q < 1$.',
         '$u_n = \\dfrac{P(n)}{Q(n)}$ : divise par la plus haute puissance de n du dénominateur ; à degrés égaux, la limite est le rapport des coefficients dominants.',
       ],
+      enTroisPhrases: [
+        'On regarde ce que deviennent les termes d\'une suite quand $n$ devient très grand.',
+        'Si la limite est un réel $a$, la suite **converge** vers $a$ ; sinon, elle est **divergente**.',
+        'Une suite géométrique avec $|q| < 1$ tend vers 0 ; sa somme infinie vaut $\\dfrac{u_1}{1-q}$.',
+      ],
       cartes: [
         { question: 'Suite géométrique de raison $q = -1$ : quelle limite ?', reponse: 'Aucune : elle oscille entre $u_1$ et $-u_1$, sans tendre vers l\'infini.' },
         { question: 'Somme infinie de $6 + 2 + \\dfrac{2}{3} + \\ldots$ ?', reponse: '$q = \\dfrac{1}{3}$, donc $S_\\infty = \\dfrac{6}{1-\\frac{1}{3}} = 9$.' },
@@ -1167,6 +1182,11 @@ export const suites: ChapterContent = {
         'Une suite géométrique de raison supérieure à 1 finit toujours par dépasser une suite arithmétique : l\'échiquier donne $S_{64} = 2^{64} - 1$ grains.',
         'Modéliser : $u_1$ est la valeur de l\'année de rang 1, puis on compte les années sans oublier le « + 1 ».',
       ],
+      enTroisPhrases: [
+        'On reconnaît une suite cachée dans un problème de la vie réelle.',
+        'Si on ajoute à chaque fois, c\'est arithmétique ; si on multiplie, c\'est géométrique.',
+        'Pour compter les années, n\'oublie pas le « + 1 ».',
+      ],
       cartes: [
         { question: 'Carrés emboîtés : 16 cm² au départ, chaque carré vaut la moitié du précédent. Aire totale ?', reponse: '$S_\\infty = \\dfrac{16}{1-\\frac{1}{2}} = 32$ cm².' },
         { question: 'Combien de grains de blé sur la case n de l\'échiquier ?', reponse: '$u_n = 1\\times2^{n-1}$.' },
@@ -1441,6 +1461,11 @@ export const suites: ChapterContent = {
         'Balayage numérique : calcule les deux suites terme après terme et repère le **premier** rang où la condition devient vraie.',
         'Vérifie qu\'elle était fausse au rang précédent, puis traduis le rang dans l\'unité du contexte : une année, un nombre de mois.',
       ],
+      enTroisPhrases: [
+        'On compare deux suites pour savoir quand l\'une dépasse l\'autre.',
+        'Calcule les deux suites terme après terme et repère le **premier** rang où c\'est vrai.',
+        'Vérifie que c\'était faux au rang d\'avant, puis traduis le rang en années ou en mois.',
+      ],
       cartes: [
         { question: 'Le rang 13 vérifie $B_n > A_n$ : est-ce forcément le rang de bascule ?', reponse: 'Seulement si la condition est fausse au rang 12 ; sinon, le vrai premier rang est plus petit.' },
         { question: 'Le rang 1 correspond à 2020 et la bascule a lieu au rang 13 : quelle année ?', reponse: '$2020 + 13 - 1 = 2032$.' },
@@ -1622,6 +1647,11 @@ export const suites: ChapterContent = {
         'Suite récurrente affine : $u_{n+1} = a\\times u_n + b$, avec $a \\neq 1$ et $b \\neq 0$.',
         'Si $|a| < 1$, elle converge vers le régime permanent $L = \\dfrac{b}{1-a}$, point fixe de la récurrence. Si $|a| \\geq 1$, il n\'existe pas : vérifie toujours $|a| < 1$ d\'abord.',
         'La suite des écarts $v_n = u_n - L$ est géométrique de raison a : $u_n = L + (u_1 - L)\\times a^{n-1}$.',
+      ],
+      enTroisPhrases: [
+        'Dans une suite récurrente affine, chaque terme vient du précédent : $u_{n+1} = a\\times u_n + b$.',
+        'Si $|a| < 1$, elle tend vers le régime permanent $L = \\dfrac{b}{1-a}$.',
+        'Vérifie d\'abord $|a| < 1$ : sinon, il n\'y a pas de régime permanent.',
       ],
       cartes: [
         { question: '$u_{n+1} = 0{,}7\\times u_n + 3$ : régime permanent ?', reponse: '$|a| = 0{,}7 < 1$, donc $L = \\dfrac{3}{1-0{,}7} = 10$.' },

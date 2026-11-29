@@ -30,6 +30,11 @@ export const limitesAsymptotes: ChapterContent = {
         'Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.',
         'Forme $\\dfrac{k}{0}$ avec $k \\neq 0$ : la limite est infinie, son signe se lit à gauche et à droite. En $-\\infty$, $\\sqrt{x^2} = |x| = -x$.',
       ],
+      enTroisPhrases: [
+        'Une limite dit de quoi $f(x)$ se rapproche quand $x$ se rapproche d\'une valeur.',
+        'Devant $\\dfrac{0}{0}$, on factorise et on simplifie ; devant $\\dfrac{\\infty}{\\infty}$, on met en évidence le plus haut degré.',
+        'Devant $\\dfrac{k}{0}$ avec $k \\neq 0$, la limite est infinie : lis son signe de chaque côté.',
+      ],
       cartes: [
         { question: '$\\lim\\limits_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ : $\\dfrac{(x-2)(x-3)}{x-2} = x-3$, donc la limite vaut $-1$.' },
         { question: '$\\lim\\limits_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ ?', reponse: '3 : même degré, rapport des coefficients dominants.' },
@@ -808,6 +813,11 @@ export const limitesAsymptotes: ChapterContent = {
         '$a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.',
         'Fonction rationnelle : asymptote horizontale si deg(N) ≤ deg(D), oblique seulement si deg(N) = deg(D) + 1. Le signe de $f(x)-(ax+b)$ donne la position de la courbe.',
       ],
+      enTroisPhrases: [
+        'Une asymptote est une droite dont la courbe se rapproche sans fin.',
+        'Pour une asymptote oblique $y = ax+b$ : $a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$.',
+        'Par la division euclidienne, l\'asymptote est le quotient, jamais le reste.',
+      ],
       cartes: [
         { question: 'Asymptote oblique de $f(x) = \\dfrac{x^2-3x+5}{x-1}$ ?', reponse: '$f(x) = x-2 + \\dfrac{3}{x-1}$ : l\'asymptote est $y = x-2$.' },
         { question: 'deg(N) = deg(D) : quel type d\'asymptote ?', reponse: 'Horizontale (a = 0) : y vaut le rapport des coefficients dominants.' },
@@ -1160,6 +1170,11 @@ export const limitesAsymptotes: ChapterContent = {
         'Sur un graphique : une verticale le long de laquelle la courbe part vers ±∞ (un seul côté suffit), une horizontale ou une oblique que la courbe rejoint aux extrémités.',
         'Lis séparément la gauche et la droite d\'une asymptote verticale, puis $-\\infty$ et $+\\infty$ : les signes ne se devinent pas, ils se lisent.',
         'Une fonction rationnelle a la même limite finie en $-\\infty$ et en $+\\infty$ ; d\'autres fonctions peuvent avoir deux asymptotes horizontales différentes.',
+      ],
+      enTroisPhrases: [
+        'On lit les limites et les asymptotes directement sur une courbe.',
+        'Près d\'une asymptote verticale, la courbe part vers l\'infini ; un seul côté suffit.',
+        'Lis séparément la gauche et la droite : les signes ne se devinent pas, ils se lisent.',
       ],
       cartes: [
         { question: 'À gauche de x = 1, la courbe arrive sur un point plein ; à droite, elle part vers +∞. Asymptote verticale ?', reponse: 'Oui : il suffit qu\'un seul côté diverge.' },
@@ -1548,6 +1563,11 @@ export const limitesAsymptotes: ChapterContent = {
         '$f(x)=\\dfrac{bx+q}{x+p}$ s\'écrit $f(x)=b+\\dfrac{a}{x+p}$ : asymptote $y=b$. Avec $p>0$, si $a>0$, f descend vers b (un plancher) ; si $a<0$, elle monte vers b (un plafond).',
         'Vérifie que l\'asymptote a un sens dans le contexte : une production ou un temps négatif n\'en a pas.',
       ],
+      enTroisPhrases: [
+        'Dans un problème, la limite en $+\\infty$ dit ce qui se passe à long terme.',
+        '$f(x)=\\dfrac{bx+q}{x+p}$ s\'écrit $f(x)=b+\\dfrac{a}{x+p}$ : son asymptote est $y=b$.',
+        'Vérifie que l\'asymptote a un sens : un temps négatif n\'en a pas.',
+      ],
       cartes: [
         { question: '$C_u(x) = 8 + \\dfrac{240}{x}$ : coût unitaire à long terme ?', reponse: '8 € : un plancher jamais atteint, car $\\dfrac{240}{x} > 0$.' },
         { question: '$P(x) = \\dfrac{5x+13}{x+2}$ : la population monte-t-elle ou descend-elle ?', reponse: '$P(x) = 5 + \\dfrac{3}{x+2}$, avec $3 > 0$ : elle descend vers 5 milliers.' },
@@ -1815,6 +1835,11 @@ export const limitesAsymptotes: ChapterContent = {
         'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse.',
         'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.',
         'Une courbe peut croiser son asymptote horizontale ou oblique : là où le reste de la division euclidienne vaut 0.',
+      ],
+      enTroisPhrases: [
+        'On réunit tout pour trouver toutes les asymptotes d\'une fonction.',
+        'Dans l\'ordre : domaine, numérateur en chaque valeur exclue, degrés, limites aux bornes, synthèse.',
+        'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie.',
       ],
       cartes: [
         { question: '$f(x) = \\dfrac{x^2-1}{x^2-3x+2}$ : que se passe-t-il en x = 1 ?', reponse: 'Un point vide $(1\\,;-2)$ : pour $x \\neq 1$, $f(x) = \\dfrac{x+1}{x-2}$.' },
