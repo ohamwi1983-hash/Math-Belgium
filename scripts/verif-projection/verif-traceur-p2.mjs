@@ -130,6 +130,8 @@ try {
   await page.getByRole('button', { name: 'Tracer' }).click()
   await page.waitForTimeout(400)
   verifier((await page.locator('.traceur-saisie').count()) > 0, 'Équation tracée : le panneau reste ouvert (commentaires à cocher)')
+  const largeurPanneau = await page.evaluate(() => { const el = document.querySelector('.projection-palette--traceur'); const r = el.getBoundingClientRect(); const s = document.querySelector('.projection-scene, .scene, body').getBoundingClientRect(); return { w: Math.round(r.width), scene: Math.round(s.width) } })
+  verifier(largeurPanneau.w <= Math.round(largeurPanneau.scene * 0.56) + 2, `Panneau du traceur : au plus 55 % de la largeur, le repère reste visible (${largeurPanneau.w} / ${largeurPanneau.scene} px)`)
   verifier((await page.locator('li[data-sorte="equation"]').count()) === 1, 'Équation dans la liste des courbes')
   const surCercle = await pixel(page, PX(3, 0), 6)
   const centre = await pixel(page, PX(0, 0), 6)
