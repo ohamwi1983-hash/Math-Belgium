@@ -193,6 +193,11 @@ export interface Gabarit {
   angle?: string
   unite?: 'deg' | 'rad'
   voir?: Partial<VoirCercle>
+  /** Cercle réduit pour tenir dans la page quand on coche tangente / cotangente : échelle choisie par le professeur
+   * (`kVoulu`) et échelle posée par la réduction (`kAuto`) — décocher fait regrandir le cercle jusqu'à `kVoulu`, tant
+   * que le professeur n'a pas changé la taille lui-même (`k` ≠ `kAuto`). */
+  kVoulu?: number
+  kAuto?: number
 }
 
 /** Ce que montre le cercle trigonométrique (cases à cocher de son panneau). */

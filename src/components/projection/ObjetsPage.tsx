@@ -642,18 +642,20 @@ function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g:
     engager()
   }
   /** Tangente / cotangente : le cadre grandit ; le centre du cercle reste en place, mais le cercle est réduit s'il le
-   * faut et gardé dans la page (sous la petite barre). */
+   * faut et gardé dans la page (sous la petite barre) ; décocher le fait regrandir jusqu'à la taille d'avant. */
   const cocher = (k: keyof VoirCercle, v: boolean) => {
     const nv = { ...voir, [k]: v }
     const a = cadreCercle(g)
     const b = cadreCercle({ voir: nv })
     if (b.w === a.w && b.h === a.h) return maj({ ...g, voir: nv })
-    const k2 = Math.round(Math.min(g.k, 1240 / b.w, 586 / b.h) * 1000) / 1000
+    // Échelle voulue : celle du professeur avant une réduction automatique (décocher fait regrandir le cercle).
+    const voulu = g.kVoulu !== undefined && g.kAuto === g.k ? g.kVoulu : g.k
+    const k2 = Math.round(Math.min(voulu, 1240 / b.w, 586 / b.h) * 1000) / 1000
     const [mx, my] = [g.x + (a.w / 2) * g.k, g.y + (a.h / 2) * g.k]
     const x = Math.round(Math.max(4, Math.min(1276 - b.w * k2, mx - (b.w / 2) * k2)))
     // Jamais sous la barre du bas (≈ 60 px).
     const y = Math.round(Math.max(70, Math.min(656 - b.h * k2, my - (b.h / 2) * k2)))
-    maj({ ...g, voir: nv, k: k2, x, y })
+    maj({ ...g, voir: nv, k: k2, x, y, kVoulu: k2 < voulu ? voulu : undefined, kAuto: k2 < voulu ? k2 : undefined })
   }
 
   const coche = (k: keyof VoirCercle, contenu: React.ReactNode) => (
