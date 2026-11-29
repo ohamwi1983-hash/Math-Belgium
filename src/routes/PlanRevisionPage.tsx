@@ -9,6 +9,7 @@ import { lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapit
 import { anneeDeDepart } from '../lib/anneeAccueil'
 import { EVENEMENT_SUIVI, lireEssais, verdict } from '../lib/suiviEssais'
 import { suiviChapitre, type SuiviChapitre } from '../lib/suiviChapitres'
+import { lirePasCompris, sectionsPasComprises } from '../lib/pasCompris'
 import {
   ajouterJours,
   cochesAutomatiques,
@@ -104,7 +105,8 @@ interface InfoEtape extends EtapePlan {
 
 function suiviAnnee(level: LevelEntry): SuiviChapitre[] {
   const essais = lireEssais()
-  return level.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt))
+  const pasCompris = lirePasCompris()
+  return level.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
 }
 
 /** Étapes du plan (clés `{chapitre}#{section}`) avec l'état actuel de « Ma progression ». Générateurs :
@@ -132,6 +134,7 @@ function etapesDuPlan(cles: string[], suivi: SuiviChapitre[], gens: string[] = [
         cartes: e.cartesTotal,
         cartesARevoir: e.cartesRevoir,
         aRetravailler: e.ton === 'retravailler',
+        pasCompris: e.pasCompris,
         chapter: c.chapter,
         sectionId: e.section.id,
       })
@@ -426,7 +429,10 @@ function VuePlan({
                     {libelleJour(j.jour, aujourdhui)}
                     {j.role !== 'libre' && j.minutes > 0 ? ` · ${j.minutes} min` : ''}
                   </p>
-                  <p className="plan-jour-ligne">{resumeJour(j, ctx)}</p>
+                  <p className="plan-jour-ligne">
+                    {resumeJour(j, ctx)}
+                    {j.taches.some((t) => t.etape && ctx.infos.get(t.etape)?.pasCompris) && <span className="suivi-pas-compris-pill">pas encore compris</span>}
+                  </p>
                 </li>
               ))}
               <li className="plan-jour-carte interro">
@@ -730,7 +736,7 @@ function FormulaireQuestions({
                     />
                     <span>
                       Point {e.numero} · <RichText text={e.titre} />
-                      {e.ton === 'retravailler' && <span className="suivi-ton revoir">À retravailler</span>}
+                      {e.pasCompris ? <span className="suivi-pas-compris-pill">pas encore compris</span> : e.ton === 'retravailler' && <span className="suivi-ton revoir">À retravailler</span>}
                     </span>
                   </label>
                 )

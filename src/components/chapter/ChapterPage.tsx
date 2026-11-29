@@ -25,12 +25,15 @@ import { BoutonLecture } from '../lecture/BoutonLecture'
 import { EcouterEtape } from '../lecture/BoutonEcouter'
 import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
 import { HoteMotsDuCours } from './MotsDuCours'
+import { clePoint, ecouterPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises } from '../../lib/pasCompris'
 
 /** « Avant de commencer : qu'est-ce qu'un vecteur ? » → « Qu'est-ce qu'un vecteur ? » (le bouton
  * porte déjà « Avant de commencer »). */
 /** Lanceur du mode « Projeter en classe » (vue `#projeter`, professeur connecté) : chargé à la demande,
  * jamais rendu sans ce fragment (donc absent de la page pré-rendue). */
 const LanceurProjection = lazy(() => import('../projection/LanceurProjection'))
+/** « Je n'ai pas compris ce point » : panneau chargé à la première ouverture (jamais au pré-rendu). */
+const PanneauPasCompris = lazy(() => import('./PanneauPasCompris'))
 
 function titreIntro(t: string): string {
   const reste = t.replace(/^Avant de commencer\s*[:—–-]\s*/i, '')
@@ -78,7 +81,28 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   const { ordre } = useOrdreChapitres()
   const numeroImprime = numeroAffiche(chapter, ordre)
   const colonneDroite = large && vue === 'etape'
-  const { etat, ouvrir, marquer } = useParcours(chapter)
+  const { etat, ouvrir, marquer: marquerParcours } = useParcours(chapter)
+  // « Je n'ai pas compris ce point » (29/11/2026) : points gardés « pas encore compris » sur l'appareil.
+  const [pasCompris, setPasCompris] = useState<Set<string>>(() => new Set())
+  useEffect(() => {
+    const relire = () => setPasCompris(sectionsPasComprises(lirePasCompris(), chapter.levelSlug, chapter.slug))
+    relire()
+    return ecouterPasCompris(relire)
+  }, [chapter.levelSlug, chapter.slug])
+  // Marquer « compris » (barre, fin du point, panneau) retire aussi le point des « pas encore compris ».
+  const marquer = useCallback(
+    (id: string, lue: boolean) => {
+      marquerParcours(id, lue)
+      if (lue) oublierPasCompris(clePoint(chapter.levelSlug, chapter.slug, id))
+    },
+    [marquerParcours, chapter.levelSlug, chapter.slug],
+  )
+  const [panneauPasCompris, setPanneauPasCompris] = useState(false)
+  const [panneauPasComprisCharge, setPanneauPasComprisCharge] = useState(false)
+  const ouvrirPasCompris = useCallback(() => {
+    setPanneauPasComprisCharge(true)
+    setPanneauPasCompris(true)
+  }, [])
   const [introOuverte, setIntroOuverte] = useState(false)
   const [panneau, setPanneau] = useState<Panneau | null>(null)
   const durees = useMemo(() => Object.fromEntries(sections.map((s) => [s.id, dureeEtape(s.blocks)])), [sections])
@@ -123,6 +147,20 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
     if (etape) ouvrir(etape.id)
   }, [etape, ouvrir])
 
+  // Changement de point : le panneau se ferme.
+  useEffect(() => {
+    setPanneauPasCompris(false)
+  }, [fragment])
+  // « Réessayer les aides » (Ma progression) : `?aides=1#section` ouvre le panneau, puis l'adresse est nettoyée.
+  useEffect(() => {
+    if (!etape || new URLSearchParams(location.search).get('aides') !== '1') return
+    ouvrirPasCompris()
+    const p = new URLSearchParams(location.search)
+    p.delete('aides')
+    const reste = p.toString()
+    navigate({ pathname: location.pathname, search: reste ? `?${reste}` : '', hash: location.hash }, { replace: true })
+  }, [etape, location.search, location.pathname, location.hash, navigate, ouvrirPasCompris])
+
   return (
     // « Mots du cours » (français simple) : soulignés dans le texte du cours si le chapitre a un lexique.
     <FournisseurMotsDuCours lexique={chapter.lexique}>
@@ -139,7 +177,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
           </LienVue>
           <OngletsChapitre vue={vue} aller={aller} prefixe="cote" />
           <BarreProgression lues={etat.lues.length} total={sections.length} />
-          <ListeEtapes chapter={chapter} etat={etat} courante={etape.id} durees={durees} aller={aller} variante="cote" aRevoir={aRevoir} />
+          <ListeEtapes chapter={chapter} etat={etat} courante={etape.id} durees={durees} aller={aller} variante="cote" aRevoir={aRevoir} pasCompris={pasCompris} />
           <OutilsChapitre chapter={chapter} />
         </aside>
       )}
@@ -193,9 +231,15 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
         )}
 
         <div id="panneau-apprendre" className="parcours-carte no-export" role="tabpanel" aria-labelledby="page-onglet-apprendre">
-          <ListeEtapes chapter={chapter} etat={etat} courante={etat.derniere} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} />
+          <ListeEtapes chapter={chapter} etat={etat} courante={etat.derniere} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} pasCompris={pasCompris} />
           <p className="ge-legende">
             <span aria-hidden="true">✓</span> = point marqué « J’ai compris ». Les points « à revoir » d’après tes exercices ou tes cartes « Teste-toi » sont marqués en orange.
+            {pasCompris.size > 0 && (
+              <>
+                {' '}
+                <span className="ge-pill ge-pill-pas-compris">pas encore compris</span> = ce que tu as dit à la fin du point.
+              </>
+            )}
           </p>
           <div className="carte-outils">
             <OutilsChapitre chapter={chapter} />
@@ -215,6 +259,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
             aller={aller}
             colonneDroite={colonneDroite}
             ouvrirPanneau={setPanneau}
+            onPasEncore={ouvrirPasCompris}
           />
         ))}
 
@@ -234,6 +279,18 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
       )}
 
       <PanneauModal panneau={panneau} fermer={() => setPanneau(null)} />
+      {etape && panneauPasComprisCharge && (
+        <Suspense fallback={null}>
+          <PanneauPasCompris
+            key={etape.id}
+            ouvert={panneauPasCompris}
+            fermer={() => setPanneauPasCompris(false)}
+            chapter={chapter}
+            section={etape}
+            onCompris={() => marquer(etape.id, true)}
+          />
+        </Suspense>
+      )}
       <HoteMotsDuCours chapter={chapter} aller={aller} />
     </div>
     </FournisseurMotsDuCours>
@@ -272,6 +329,7 @@ function EtapeSection({
   aller,
   colonneDroite,
   ouvrirPanneau,
+  onPasEncore,
 }: {
   section: ChapterSection
   actif: boolean
@@ -283,6 +341,7 @@ function EtapeSection({
   aller: Aller
   colonneDroite: boolean
   ouvrirPanneau: (p: Panneau) => void
+  onPasEncore: () => void
 }) {
   return (
     <section className={`chapter-section${actif ? ' etape-active' : ''}`} id={section.id}>
@@ -305,7 +364,7 @@ function EtapeSection({
         </SansMotsDuCours>
         <ContenuEtape blocks={section.blocks} actif={actif} colonneDroite={colonneDroite && actif} ouvrirPanneau={ouvrirPanneau} />
       </div>
-      {actif && <FinEtape section={section} suivante={suivante} aller={aller} />}
+      {actif && <FinEtape section={section} suivante={suivante} aller={aller} lue={lue} onCompris={() => marquer(section.id, true)} onPasEncore={onPasEncore} />}
       {actif && <NavEtape section={section} precedente={precedente} suivante={suivante} lue={lue} marquer={marquer} aller={aller} />}
     </section>
   )

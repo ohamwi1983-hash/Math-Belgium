@@ -50,6 +50,9 @@ export interface SuiviEtape {
   generateurConseille: GenerateurSuivi | null
   /** Instant de la dernière activité connue (essai), 0 sinon. */
   derniereActivite: number
+  /** L'élève a gardé ce point « pas encore compris » (« Je n'ai pas compris ce point », `lib/pasCompris.ts`) :
+   * le point compte alors comme « À retravailler » (plan de révision compris). */
+  pasCompris: boolean
 }
 
 export interface SuiviChapitre {
@@ -106,6 +109,7 @@ function construireEtape(
   parcours: EtatParcours,
   cartes: Record<string, EtatCarte>,
   titreLigne: string,
+  pasCompris: ReadonlySet<string> | undefined,
 ): SuiviEtape {
   const essais: EssaiDate[] = generateurs
     .flatMap((g) => (essaisPar[g.id] ?? []).map((e) => ({ ...e, generateur: g.id, verdict: verdict(e.e) })))
@@ -120,7 +124,10 @@ function construireEtape(
   }
   const lue = !!section && parcours.lues.includes(section.id)
   const ouverte = !!section && parcours.derniere === section.id
-  const { pourquoi, conseille } = raisons(generateurs, essaisPar, cartesRevoir)
+  const dit = !!section && !!pasCompris?.has(section.id)
+  const r = raisons(generateurs, essaisPar, cartesRevoir)
+  const conseille = r.conseille
+  const pourquoi = dit ? insecables(r.pourquoi ? `Tu as dit « pas encore compris ». ${r.pourquoi}` : 'Tu as dit « pas encore compris ».') : r.pourquoi
   const reussis = essais.filter((e) => e.verdict !== 'rate').length
   const avecAide = essais.filter((e) => e.verdict === 'aide').length
   const ton: TonEtape = pourquoi ? 'retravailler' : essais.length ? 'bien' : lue ? 'compris' : ouverte || cartesSu > 0 ? 'commence' : 'vierge'
@@ -142,6 +149,7 @@ function construireEtape(
     pourquoi,
     generateurConseille: conseille ?? generateurs[0] ?? null,
     derniereActivite: essais.length ? essais[essais.length - 1].t : 0,
+    pasCompris: dit,
   }
 }
 
@@ -151,18 +159,26 @@ export function suiviChapitre(
   parcours: EtatParcours,
   cartes: Record<string, EtatCarte>,
   titreCourt: (s: ChapterSection) => string,
+  /** Sections gardées « pas encore compris » (facultatif : sans lui, rien ne change). */
+  pasCompris?: ReadonlySet<string>,
 ): SuiviChapitre {
-  const etapes = chapter.sections.map((s) => construireEtape(chapter, s, generateursDe(s.blocks), essaisPar, parcours, cartes, titreCourt(s)))
+  const etapes = chapter.sections.map((s) => construireEtape(chapter, s, generateursDe(s.blocks), essaisPar, parcours, cartes, titreCourt(s), pasCompris))
   const fin = chapter.recap.entrainement
   if (fin && !etapes.some((e) => e.generateurs.some((g) => g.id === fin.generatorId))) {
-    etapes.push(construireEtape(chapter, undefined, [{ id: fin.generatorId, chantier: fin.chantier, titre: fin.title }], essaisPar, parcours, cartes, 'Tout le chapitre'))
+    etapes.push(construireEtape(chapter, undefined, [{ id: fin.generatorId, chantier: fin.chantier, titre: fin.title }], essaisPar, parcours, cartes, 'Tout le chapitre', undefined))
   }
   const derniereActivite = Math.max(0, ...etapes.map((e) => e.derniereActivite))
-  const actif = parcours.derniere !== null || parcours.lues.length > 0 || Object.keys(cartes).length > 0 || derniereActivite > 0
+  const actif = parcours.derniere !== null || parcours.lues.length > 0 || Object.keys(cartes).length > 0 || derniereActivite > 0 || etapes.some((e) => e.pasCompris)
   return { chapter, etapes, lues: parcours.lues.length, total: chapter.sections.length, actif, derniereActivite }
 }
 
-/** Les étapes « À retravailler » d'un chapitre, la plus récemment ratée d'abord. */
+/** Les étapes « À retravailler » d'un chapitre, la plus récemment ratée d'abord (les points gardés « pas encore
+ * compris » en font partie ; « Ma progression » les montre à part, `pasEncoreCompris`). */
 export function aRetravailler(c: SuiviChapitre): SuiviEtape[] {
   return c.etapes.filter((e) => e.ton === 'retravailler').sort((a, b) => b.derniereActivite - a.derniereActivite || (a.numero ?? 99) - (b.numero ?? 99))
+}
+
+/** Les points gardés « pas encore compris » d'un chapitre, dans l'ordre du chapitre. */
+export function pasEncoreCompris(c: SuiviChapitre): SuiviEtape[] {
+  return c.etapes.filter((e) => e.pasCompris)
 }

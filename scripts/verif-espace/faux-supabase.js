@@ -8,9 +8,12 @@
  * - Données : `window.__MB_DONNEES__` (tables → lignes) au premier chargement de l'onglet, puis gardées dans
  *   `sessionStorage['faux-supabase:db']` (elles survivent aux navigations et rechargements du même onglet).
  * - Session : `window.__MB_DONNEES__.utilisateur` ({ id, email }) ; `window.__MB_OPTIONS__.anonyme` = pas de session.
- * - Options (`window.__MB_OPTIONS__`) : `sans0013` (colonne `seances.evaluation_competences` inconnue : 42703).
+ * - Options (`window.__MB_OPTIONS__`) : `sans0013` (colonne `seances.evaluation_competences` inconnue : 42703), `sans0014`
+ *   (« pas encore compris » : colonne `pages_classe.recevoir_pas_compris` 42703, table `pas_compris_signalements` PGRST205,
+ *   fonction `signaler_pas_compris` 42883).
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
- *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe, nouveau_code_classe,
+ *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
+ *   nouveau_code_classe,
  *   couper_code_classe, definir_ecole_par_defaut ; auth : onAuthStateChange, getSession, getUser,
  *   signInWithPassword, signOut.
  * - Règles imitées : `seances.evaluation_evenement` remis à NULL quand l'événement est supprimé (ON DELETE SET NULL),
@@ -66,10 +69,11 @@
       evaluation_competences: [],
     },
     evenements: { intitule: '', journee_entiere: true, heure_debut: null, heure_fin: null, toutes_classes: false, accompagne: false, classe_id: null, chapitre: null },
-    pages_classe: { code: null, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null },
+    pages_classe: { code: null, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, ...(options.sans0014 ? {} : { recevoir_pas_compris: false }) },
   }
   function erreurColonne(cols) {
     if (options.sans0013 && /evaluation_competences/.test(cols || '')) return { code: '42703', message: 'column seances.evaluation_competences does not exist' }
+    if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
     return null
   }
 
@@ -165,7 +169,8 @@
     }
     executer() {
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
-      if (err && this.nom === 'seances') return { data: null, error: err }
+      if (err && (this.nom === 'seances' || this.nom === 'pages_classe')) return { data: null, error: err }
+      if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       let data
       const maintenant = new Date().toISOString()
       if (this.op === 'select') {
@@ -236,7 +241,17 @@
         if (page.publier_interros) res.interros = (c.interros || []).filter((i) => i.date >= auj).map(sansHeure)
         if (page.publier_devoirs) res.devoirs = (c.devoirs || []).filter((d) => !d.pour || d.pour >= auj)
         if (page.publier_matiere) res.seances = (c.seances || []).map(sansHeure)
+        if (page.recevoir_pas_compris) res.pas_compris = true
         return { data: res, error: null }
+      }
+      if (nom === 'signaler_pas_compris') {
+        if (options.sans0014) return { data: null, error: { code: '42883', message: 'function signaler_pas_compris does not exist' } }
+        window.__MB_JOURNAL__.push({ op: 'rpc', table: 'signaler_pas_compris', valeurs: JSON.parse(JSON.stringify(args)) })
+        const code = String(args.p_code || '').replace(/[\s-]/g, '').toUpperCase()
+        const page = table('pages_classe').find((x) => x.code === code && x.recevoir_pas_compris)
+        if (page) table('pas_compris_signalements').push({ id: uuid(), classe_id: page.classe_id, proprietaire: page.proprietaire, chapitre: args.p_chapitre, section: args.p_section, reponse: args.p_reponse ?? null, jour: JOUR() })
+        sauver()
+        return { data: null, error: null }
       }
       if (nom === 'nouveau_code_classe') {
         let page = table('pages_classe').find((x) => x.classe_id === args.p_classe)

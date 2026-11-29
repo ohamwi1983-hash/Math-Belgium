@@ -9,13 +9,14 @@ import { PastillesCompetences } from '../PastillesCompetences'
 import { LienVue, type Aller } from './CarteChapitre'
 import '../eleve/guideEleve.css'
 
-type CarteEntrainement = Extract<ChapterSection['blocks'][number], { kind: 'entrainement' }>
+export type CarteEntrainement = Extract<ChapterSection['blocks'][number], { kind: 'entrainement' }>
 
-/** Lien vers un générateur : route interne s'il est migré, sinon nouvel onglet (même règle que la carte « S'entraîner »). */
-function LienGenerateur({ carte, className, children }: { carte: CarteEntrainement; className: string; children: React.ReactNode }) {
+/** Lien vers un générateur : route interne s'il est migré, sinon nouvel onglet (même règle que la carte « S'entraîner »).
+ * `nouvelOnglet` : toujours un nouvel onglet (panneau « Je n'ai pas compris ce point » : il reste ouvert). */
+export function LienGenerateur({ carte, className, children, nouvelOnglet = false }: { carte: CarteEntrainement; className: string; children: React.ReactNode; nouvelOnglet?: boolean }) {
   const lien = generatorLink(carte.chantier, carte.generatorId)
   if (!lien) return null
-  return estGenerateurMigre(carte.chantier, carte.generatorId) ? (
+  return estGenerateurMigre(carte.chantier, carte.generatorId) && !nouvelOnglet ? (
     <Link className={className} to={lien}>
       {children}
     </Link>
@@ -34,9 +35,28 @@ function LienGenerateur({ carte, className, children }: { carte: CarteEntraineme
  * - PLUSIEURS générateurs → « M'entraîner sur ce point : choisis un exercice » et un bouton par générateur (code, titre,
  *   compétence, état « à revoir / nouveau / réussi » lu dans Ma progression, sur l'appareil) — jamais seulement le premier ;
  * puis « Point suivant : titre › » (« Réviser le chapitre » après le dernier) et « ou revenir à la liste des points ».
+ * Juste sous « Tu as fini le point n » (29/11/2026, « Je n'ai pas compris ce point ») : « Tout est clair dans ce
+ * point ? » — « Oui, j'ai compris » (même effet que « J'ai compris » de la barre) / « Pas encore » (panneau
+ * « Qu'est-ce qui coince ? ») ; point déjà compris : « ✓ Compris » à la place (la question ne revient pas).
  * Rendue seulement pour le point AFFICHÉ (donc jamais au pré-rendu ni à l'impression : `no-export`).
  */
-export function FinEtape({ section, suivante, aller }: { section: ChapterSection; suivante?: ChapterSection; aller: Aller }) {
+export function FinEtape({
+  section,
+  suivante,
+  aller,
+  lue,
+  onCompris,
+  onPasEncore,
+}: {
+  section: ChapterSection
+  suivante?: ChapterSection
+  aller: Aller
+  /** Point déjà marqué « J'ai compris » : la question « Tout est clair ? » est repliée en « ✓ Compris ». */
+  lue: boolean
+  onCompris: () => void
+  /** « Pas encore » : ouvre le panneau « Qu'est-ce qui coince ? ». */
+  onPasEncore: () => void
+}) {
   const cartes = section.blocks.filter((b): b is CarteEntrainement => b.kind === 'entrainement').filter((c, i, t) => t.findIndex((x) => x.generatorId === c.generatorId) === i)
   const [essais, setEssais] = useState(lireEssais)
   useEffect(() => {
@@ -64,6 +84,25 @@ export function FinEtape({ section, suivante, aller }: { section: ChapterSection
               : 'Pour le retenir, fais 2 ou 3 exercices maintenant.'}
         </p>
       </div>
+      {lue ? (
+        <p className="ge-clair-fait" role="status">
+          <span aria-hidden="true">✓</span> Compris
+        </p>
+      ) : (
+        <div className="ge-clair" role="group" aria-labelledby={`clair-${section.id}`}>
+          <p className="ge-clair-titre" id={`clair-${section.id}`}>
+            Tout est clair dans ce point&nbsp;?
+          </p>
+          <div className="ge-clair-boutons">
+            <button type="button" className="ge-clair-oui" onClick={onCompris}>
+              <span aria-hidden="true">✓</span> Oui, j’ai compris
+            </button>
+            <button type="button" className="ge-clair-non" aria-haspopup="dialog" onClick={onPasEncore}>
+              Pas encore
+            </button>
+          </div>
+        </div>
+      )}
       {cartes.length === 1 && (
         <LienGenerateur carte={cartes[0]} className="ge-bouton-plein">
           M’entraîner sur ce point

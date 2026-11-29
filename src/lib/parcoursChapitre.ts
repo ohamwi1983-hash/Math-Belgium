@@ -77,6 +77,12 @@ export function lireParcours(c: ChapterContent): EtatParcours {
   }
 }
 
+/** Marque un point « compris » sans abonnement (« C'est bon, j'ai compris » de Ma progression). */
+export function marquerCompris(c: ChapterContent, sectionId: string): void {
+  const e = lireParcours(c)
+  if (!e.lues.includes(sectionId)) ecrireJson(cleParcours(c), { ...e, lues: [...e.lues, sectionId] })
+}
+
 /** Progression du chapitre : étapes lues et dernière étape ouverte. */
 export function useParcours(chapter: ChapterContent) {
   const [etat, setEtat] = useState<EtatParcours>(() => lireParcours(chapter))

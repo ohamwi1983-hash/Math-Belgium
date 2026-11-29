@@ -11,6 +11,7 @@ import {
   estJour,
   jourSemaine,
   cochesAutomatiques,
+  estARetravailler,
   grouperTaches,
   MAX_TACHES_JOUR,
   planDeBase,
@@ -266,6 +267,28 @@ test('cases cochées d’office d’après les exercices terminés ce jour-là',
   const p2 = construirePlan(r, '2026-11-26', [])
   const hier = cochesAutomatiques(p2, '2026-11-26', [], (j, g) => (j === '2026-11-25' && g === '5gen14' ? 3 : 0))
   assert.ok(hier.includes(ex.id))
+})
+
+test('point gardé « pas encore compris » : compte comme « à retravailler » (3 exercices + relecture, priorité)', () => {
+  assert.ok(estARetravailler({ aRetravailler: false, pasCompris: true }))
+  assert.ok(!estARetravailler({ aRetravailler: false }))
+  const exercicesDe = (r: ReglagesPlan, cle: string) =>
+    planDeBase(r)
+      .filter((j) => j.role === 'apprendre')
+      .flatMap((j) => j.taches)
+      .filter((t) => t.etape === cle && t.type === 'exercices')
+      .reduce((n, t) => n + t.nombre, 0)
+  const sans = reglages({ minutesParJour: 30, etapes: [etape(1), etape(2)] })
+  const avec = reglages({ minutesParJour: 30, etapes: [etape(1), etape(2, { pasCompris: true })] })
+  assert.equal(exercicesDe(sans, 'suites#s2'), 2)
+  assert.equal(exercicesDe(avec, 'suites#s2'), 3)
+  // Même résultat que « à retravailler » d'après les essais.
+  const essais = reglages({ minutesParJour: 30, etapes: [etape(1), etape(2, { aRetravailler: true })] })
+  assert.deepEqual(planDeBase(avec).map((j) => j.taches.map((t) => [t.type, t.nombre, t.etape])), planDeBase(essais).map((j) => j.taches.map((t) => [t.type, t.nombre, t.etape])))
+  // Un seul jour (« l'essentiel ») : le point pas compris passe en premier.
+  const unJour = planDeBase(reglages({ debut: '2026-12-01', interro: '2026-12-02', minutesParJour: 30, etapes: [etape(1), etape(2, { pasCompris: true })] }))
+  const premierEx = unJour.flatMap((j) => j.taches).find((t) => t.type === 'exercices')
+  assert.equal(premierEx?.etape, 'suites#s2')
 })
 
 console.log(`\n${n} tests réussis.`)

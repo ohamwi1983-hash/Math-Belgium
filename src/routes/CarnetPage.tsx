@@ -63,7 +63,8 @@ import { useOrdreChapitres } from '../lib/ordreChapitres'
 import { messageErreur } from '../lib/compteValidation'
 import { construireContenuPage, memeContenu } from '../lib/pageClasseContenu'
 import type { ReglagesPageClasse } from '../lib/pageClasse'
-import { chargerPagesClasse, couperCode, enregistrerReglagesPage, nouveauCode, publierContenu, type PagesClasse } from '../lib/pageClasseDonnees'
+import { chargerPagesClasse, chargerSignalements, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
+import { JOURS_CE_QUI_COINCE } from '../components/carnet/CeQuiCoince'
 import { nouvelleSeanceSupport, saisieDepuisSeance, seanceAvecAnnonce, seanceSupport, type QuoiAnnonce, type SaisieAnnonce } from '../lib/annonceClasse'
 import { urlEvaluationMatiere } from '../lib/carnetMatiere'
 import { designation, heureOrdinale, intituleDeNom, jourLong, seanceSansRienDAutre } from '../lib/evaluationAnnoncee'
@@ -116,6 +117,8 @@ interface Donnees {
   pages: PagesClasse
   /** Panne de lecture des pages de classe (le carnet reste utilisable). */
   erreurPages: string | null
+  /** « Pas encore compris » signalés sans nom (0014, facultative). */
+  signalements: SignalementsPasCompris
   /** 0013 appliquée : compétences évaluées gardées avec l'annonce (`seances.evaluation_competences`). */
   competences: boolean
 }
@@ -178,13 +181,17 @@ function Carnet() {
       const [classes, r, horaire, agenda] = await Promise.all([listerClasses(client), lireReglages(client), chargerHoraire(client), chargerAgenda(client).catch(() => AGENDA_INACTIF)])
       // Devoirs / évaluations / texte (0007) : facultatifs, détectés à la lecture des séances.
       // Pages de classe des élèves (0010) : facultatives, une panne ne bloque jamais le carnet.
-      const [{ seances, devoirs, generateursEval }, texte, pagesLues] = await Promise.all([
+      // « Pas encore compris » (0014, facultative) : signalements des 14 derniers jours ; absente ou en panne → rien.
+      const depuis = new Date()
+      depuis.setDate(depuis.getDate() - JOURS_CE_QUI_COINCE)
+      const [{ seances, devoirs, generateursEval }, texte, pagesLues, signalements] = await Promise.all([
         chargerSeances(client, horaire.actif),
         lireReglagesTexte(client).catch((): ReglagesTexte => ({ actif: false, ...TEXTE_DEFAUT })),
         chargerPagesClasse(client).then(
           (pages) => ({ pages, erreur: null }),
           (ex: unknown) => ({ pages: { actif: true, pages: [] } as PagesClasse, erreur: messageErreur(ex) }),
         ),
+        chargerSignalements(client, dateIso(depuis)).catch((): SignalementsPasCompris => ({ actif: false, lignes: [] })),
       ])
       // Compétences évaluées (0013, facultative) : lues à part, une panne ou la migration absente ne bloque rien.
       const comps = devoirs ? await lireCompetencesEvaluation(client).catch(() => ({ actif: false as const })) : { actif: false as const }
@@ -202,6 +209,7 @@ function Carnet() {
         texte: devoirs ? texte : { ...texte, actif: false },
         pages: pagesLues.pages,
         erreurPages: pagesLues.erreur,
+        signalements,
       })
       setAbsent(false)
       setErreurChargement(null)
@@ -994,6 +1002,11 @@ function Carnet() {
                       onNoter={(id) => noterLibre(id)}
                       onModifierClasse={(id, s: SaisieClasse) => agir(() => modifierClasse(client, id, s), 'Classe modifiée.')}
                       onSupprimerClasse={supprimerUneClasse}
+                      ceQuiCoince={(() => {
+                        const page = donnees.pages.actif ? donnees.pages.pages.find((p) => p.classe_id === classe.id) : undefined
+                        if (!donnees.signalements.actif || !page || page.recevoir_pas_compris === null) return null
+                        return { recevoir: page.recevoir_pas_compris, signalements: donnees.signalements.lignes }
+                      })()}
                       pageEleves={donnees.pages.actif ? (donnees.pages.pages.find((p) => p.classe_id === classe.id)?.code ? 'publiee' : donnees.pages.pages.some((p) => p.classe_id === classe.id) ? 'coupee' : 'aucune') : 'inactive'}
                     />
                   )}
@@ -1035,6 +1048,7 @@ function Carnet() {
                         onNouveau={creer}
                         onCouper={() => void action(() => couperCode(client, classe.id), 'Code coupé : la page des élèves ne s’ouvre plus.')}
                         onReglages={(r: ReglagesPageClasse) => void action(() => enregistrerReglagesPage(client, classe.id, r), 'Ce que voient les élèves : enregistré.')}
+                        onPasCompris={(v: boolean) => void action(() => enregistrerPasCompris(client, classe.id, v), v ? 'Vous recevrez les « pas encore compris » de cette classe, sans nom.' : 'Vous ne recevez plus les « pas encore compris » de cette classe.')}
                         onMettreAJour={() => {
                           setEtatPublication({ message: null, erreur: null })
                           void charger().then(() => setForcerVerification((n) => n + 1))

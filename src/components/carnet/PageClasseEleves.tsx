@@ -33,6 +33,7 @@ export function PageClasseEleves({
   onCouper,
   onReglages,
   onMettreAJour,
+  onPasCompris,
 }: {
   classe: Classe
   /** 0010 appliquée. */
@@ -49,6 +50,8 @@ export function PageClasseEleves({
   onCouper: () => void
   onReglages: (r: ReglagesPageClasse) => void
   onMettreAJour: () => void
+  /** « Recevoir les « pas encore compris » de cette classe » (0014 ; absent ou `page.recevoir_pas_compris === null` : caché). */
+  onPasCompris?: (recevoir: boolean) => void
 }) {
   const id = useId()
   const [projection, setProjection] = useState(false)
@@ -230,6 +233,15 @@ export function PageClasseEleves({
               desactive={occupe || !page}
               onChange={(v) => onReglages({ ...reglages, publier_nom: v })}
             />
+            {page && page.recevoir_pas_compris !== null && onPasCompris && (
+              <Interrupteur
+                nom="Recevoir les « pas encore compris » de cette classe"
+                desc="Désactivé d’office. Activé : à la fin d’un point, un élève qui a entré le code peut vous prévenir qu’il n’a pas compris, sans son nom ni sa question. Vous voyez un compte par point dans la vue de la classe."
+                actif={page.recevoir_pas_compris}
+                desactive={occupe}
+                onChange={onPasCompris}
+              />
+            )}
             <p className="pce-jamais">
               <strong>Jamais publié :</strong> les remarques de séance, les objectifs et compétences, les autres classes, le nom de l’école, votre nom (sauf si vous le cochez), les autres
               événements de l’agenda. Une copie de ce qui est coché part sur le serveur à chaque changement dans Mes classes ; le reste ne quitte pas votre compte. Les élèves n’envoient rien.

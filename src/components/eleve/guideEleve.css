@@ -276,3 +276,28 @@ body:has(.ge-ent) { background: var(--paper); }
 .ge-classe-contenu > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-ink); font-weight: 600; }
 .ge-classe-contenu[open] > summary { margin-bottom: 6px; }
 @media (min-width: 760px) { .ge-classe-contenu { flex: 1 1 100%; } }
+
+/* ---------- « Je n'ai pas compris ce point » (29/11/2026, planches 1 et 4) : fin du point, liste des points ---------- */
+@media screen {
+  :root { --pc-rose-texte: color-mix(in srgb, var(--rose) 85%, var(--ink)); --pc-rose-fond: color-mix(in srgb, var(--rose) 10%, var(--surface)); }
+  .ge-clair { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .ge-clair-titre { margin: 0 0 10px; font: 700 17px/1.35 var(--sans); color: var(--ink); }
+  .ge-clair-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ge-clair-oui, .ge-clair-non {
+    min-height: 52px; padding: 8px 12px; border-radius: 12px; background: var(--surface); font: 700 16px/1.25 var(--sans); cursor: pointer;
+  }
+  .ge-clair-oui { border: 2px solid var(--good); color: var(--good); }
+  .ge-clair-non { border: 2px solid var(--rose); color: var(--pc-rose-texte); }
+  .ge-clair-oui:hover { background: var(--good-soft); }
+  .ge-clair-non:hover { background: var(--pc-rose-fond); }
+  .ge-clair-oui:focus-visible, .ge-clair-non:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ge-clair-fait { margin: 0; padding: 10px 14px; font: 700 16px/1.3 var(--sans); color: var(--good); }
+  .ge-pill-pas-compris {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rose) 45%, var(--surface));
+    background: var(--pc-rose-fond); color: var(--pc-rose-texte); font: 600 13.5px/1.3 var(--sans); white-space: nowrap;
+  }
+  .etape-nom .ge-pill-pas-compris { display: table; margin-top: 4px; }
+  .etape-lien.pas-compris { background: var(--pc-rose-fond); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rose) 35%, var(--surface)); border-radius: 12px; }
+  .etape-lien.pas-compris:not(.lue) .pastille { border: 2px solid var(--rose); color: var(--pc-rose-texte); background: var(--surface); }
+  .liste-cote .etape-nom .ge-pill-pas-compris { display: none; }
+}

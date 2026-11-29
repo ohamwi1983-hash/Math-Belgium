@@ -55,6 +55,8 @@ voient les élèves) : `0011_ordre_chapitres.sql` (section « Mon ordre des chap
 chaque école sur les documents : `0012_logo_ecole.sql` (section « Premiers pas et logo de l'école » en fin de fichier).
 Compétences évaluées d'une évaluation annoncée (facultatif) : `0013_evaluation_competences.sql` (section « Évaluations et
 devoirs annoncés : contenu précisé, fiche, modification, suppression » en fin de fichier).
+« Pas encore compris » signalés SANS NOM par les élèves, option par classe désactivée d'office : `0014_pas_compris.sql` (section
+« « Pas encore compris » : l'option du professeur (0014) » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -2065,3 +2067,66 @@ changée », « Ton interro a changé », « Cette interro a été retirée par 
 Usage : `NODE_ENV=development npx vite build --mode test --outDir <build>` (aucune variable Supabase : en développement, le
 faux client injecté suffit) puis `node scripts/verif-espace/verif.mjs <build> <dossier-captures>`. Résultat du chantier :
 378 vérifications, 0 échec.
+
+## « Pas encore compris » : l'option du professeur (0014) — 29/11/2026, planche 5 de « Je n'ai pas compris ce point »
+
+Décision du professeur (TOUT retenu) : tout « Je n'ai pas compris ce point » marche sans rien envoyer (côté élève :
+`cote-eleve.md`, section du même nom). Cette option s'en écarte SEULEMENT sur demande de l'élève : bouton « Prévenir sans
+mon nom », jamais coché d'office, une fois par point et par appareil ; elle ne marche que si le professeur l'active pour la
+classe ET si l'élève a entré le code de classe. Envoyé : code de la classe, chapitre et point, réponse choisie, jour ;
+jamais : nom, identifiant de l'élève ou de l'appareil, question écrite, résultats, progression. Limite honnête (dite dans
+le fichier SQL) : sans identifiant, un élève qui vide son navigateur peut signaler deux fois ; les comptes sont des
+indications.
+
+**Schéma 0014** (`supabase/migrations/0014_pas_compris.sql`, idempotent, à coller APRÈS 0013 ; suppose 0001, 0002, 0010 ;
+« Success. No rows returned » ; **à coller par le professeur, jamais exécuté par le site**) :
+- `pages_classe.recevoir_pas_compris boolean not null default false` (+ `grant insert / update (recevoir_pas_compris)` à
+  `authenticated`, droits de colonne comme les interrupteurs de 0010) ;
+- table `pas_compris_signalements` (`id` identité, `classe_id`, `proprietaire`, `chapitre` `^[a-z0-9-]{1,20}/[a-z0-9-]{1,80}$`,
+  `section` `^[A-Za-z0-9_.-]{1,80}$`, `reponse` NULL ou `mot` / `exemple` / `avant` / `sais-pas`, `jour` date de Bruxelles) ;
+  FK composée `(classe_id, proprietaire) → classes` (cascade : classe ou compte supprimés → signalements supprimés) ; index
+  `(proprietaire, classe_id, jour)` et `(jour)`. RLS : `select` du propriétaire seulement, compte actif ; `anon` RIEN ;
+  `authenticated` ni insert ni update ni delete ;
+- `signaler_pas_compris(p_code, p_chapitre, p_section, p_reponse)` (SECURITY DEFINER, `search_path = ''`, `anon` +
+  `authenticated`, renvoie `void`) : efface d'abord les signalements de plus de 30 jours ; données mal formées, code
+  inconnu / coupé, compte désactivé, classe sans l'option, ou 200 signalements déjà reçus ce jour pour cette classe → ne
+  fait RIEN, même réponse (rien à deviner : la fonction ne dit jamais si un code existe, elle ne sert donc pas à chercher
+  des codes et n'a pas besoin du compteur d'essais de `lire_page_classe`) ; sinon une ligne ;
+- `lire_pas_compris(p_jours default 14)` (SECURITY DEFINER, `authenticated`, compte actif sinon 42501) : comptes par classe,
+  chapitre, point et réponse des siens ; efface aussi ce qui a plus de 30 jours (le site lit la table, RLS « le sien ») ;
+- `lire_page_classe` REDÉFINIE (copie de 0010 + `pas_compris: true` quand l'option est active) — recoller 0014 si 0010 est
+  recollé après (sinon le bouton des élèves disparaît ; rien d'autre ne casse).
+
+**Code** :
+- `lib/pageClasseDonnees.ts` : `chargerPagesClasse` lit `recevoir_pas_compris` et, sans 0014 (`pasComprisAbsent` : 42703 /
+  PGRST204 / PGRST205 / PGRST202 / 42P01 / 42883 mentionnant `pas_compris`), relit sans la colonne → `PageClasseProf.
+  recevoir_pas_compris = null` ; `enregistrerPasCompris(c, classe, oui)` ; `chargerSignalements(c, depuis)` (`{ actif:
+  false }` sans 0014) ; `signalerPasCompris(c, code, chapitre, section, réponse)` (élève, `false` si pas envoyé). `lib/pageClasse.ts` :
+  `PageEleve.pasCompris` (lu de `pas_compris === true`, gardé dans `classe:derniere`).
+- Page des élèves (`PageClasseEleves`) : 6e interrupteur « Recevoir les « pas encore compris » de cette classe » (désactivé
+  d'office, description au vouvoiement), seulement si 0014 est collée et la page créée ; enregistré tout de suite
+  (`CarnetPage`, message « Vous recevrez les « pas encore compris » de cette classe, sans nom. »).
+- Vue de la classe (Mes classes, `PageClasse`) : carte « Ce qui coince · 14 derniers jours » (`components/carnet/
+  CeQuiCoince.tsx` + `ce-qui-coince.css`) juste sous l'en-tête — « Signalé par vos élèves, sans nom. Un élève compte une fois
+  par point. », une ligne par point (« Chapitre · point n », titre court, barre empilée par réponse `role="img"` décrite en
+  mots — l'exemple `--accent`, un mot `--sky`, avant `--plan`, ne sait pas dire gris —, « 4 l'exemple · 2 un mot · 1 avant »,
+  « 7 élèves »), légende, « Projeter le point n » (point le plus signalé, `projection/diapos.ts::urlProjection`, inclusions
+  par défaut, route de projection gardée). Signalements lus par `CarnetPage::charger` (`JOURS_CE_QUI_COINCE` = 14). Option
+  coupée mais signalements récents : la carte reste avec « Réception coupée… ». 0014 absente, panne de lecture, page de
+  classe inexistante ou option coupée sans signalement : rien, sans erreur. « Prévoir pour la prochaine séance » de la
+  maquette n'est pas fait (aucun brief précis) : à décider.
+- Faux client (`scripts/verif-espace/faux-supabase.js`) : colonne `recevoir_pas_compris` (défaut faux), table
+  `pas_compris_signalements`, `signaler_pas_compris` (journal `__MB_JOURNAL__`), `lire_page_classe` + `pas_compris`, option
+  `sans0014`.
+
+**Vérifications** : `scripts/verif-espace/verif-pas-compris.mjs` (build `NODE_ENV=development vite build --mode test`) —
+carte (deux points, signalement de plus de 14 jours non compté, ordre, répartition, lien de projection, cibles ≥ 44 px),
+interrupteur (coupé → enregistré, la carte le dit), autre classe sans carte, sans 0014 (ni carte ni interrupteur, cinq
+interrupteurs d'avant), côté élève (envoi = quatre clés exactement, jamais la question) ; iPhone 13 et 1 280 px, clair et
+sombre, 0 erreur console. Le SQL n'a PAS été exécuté sur un Postgres local dans ce chantier (Postgres 16 présent mais
+inaccessible depuis le dossier de travail) : à vérifier au collage — « Success. No rows returned », relancer une 2e fois,
+puis interrupteur, un signalement depuis un téléphone avec le code, la carte.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0014_pas_compris.sql` → Run → « Success. No rows returned » ;
+recharger `/carnet` → une classe → « Page des élèves » → activer « Recevoir les « pas encore compris » de cette classe » ;
+un élève qui a entré le code (après la relecture de la page de classe) voit « Prévenir sans mon nom » à la fin d'un point.

@@ -3,10 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { LEVELS } from '../content/chaptersIndex'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
-import { lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapitre'
+import { lireEtatsCartes, lireParcours, marquerCompris, titreCourt } from '../lib/parcoursChapitre'
+import { clePoint, ecouterPasCompris, effacerPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises, type EtatPasCompris } from '../lib/pasCompris'
 import { anneeDeDepart } from '../lib/anneeAccueil'
 import { effacerEssais, lireEssais, EVENEMENT_SUIVI, type Essai } from '../lib/suiviEssais'
-import { aRetravailler, suiviChapitre, type EssaiDate, type GenerateurSuivi, type SuiviChapitre, type SuiviEtape } from '../lib/suiviChapitres'
+import { aRetravailler, pasEncoreCompris, suiviChapitre, type EssaiDate, type GenerateurSuivi, type SuiviChapitre, type SuiviEtape } from '../lib/suiviChapitres'
 import { effacerPlan, lirePlan } from '../lib/planRevisionStockage'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
 import { BoucleConfiance, IconeLivre } from '../components/suivi/communs'
@@ -26,13 +27,15 @@ import '../components/suivi/suivi.css'
 interface Donnees {
   essais: Record<string, Essai[]>
   chapitres: Record<string, SuiviChapitre[]>
+  pasCompris: EtatPasCompris
 }
 
 function lireDonnees(): Donnees {
   const essais = lireEssais()
+  const pasCompris = lirePasCompris()
   const chapitres: Record<string, SuiviChapitre[]> = {}
-  for (const l of LEVELS) chapitres[l.slug] = l.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt))
-  return { essais, chapitres }
+  for (const l of LEVELS) chapitres[l.slug] = l.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
+  return { essais, chapitres, pasCompris }
 }
 
 /** Année montrée : `?niveau=`, sinon l'année de l'accueil, sinon celle du dernier essai, sinon la première. */
@@ -149,8 +152,54 @@ function LienGenerateur({ g, className }: { g: GenerateurSuivi; className: strin
   )
 }
 
+/**
+ * « Pas encore compris » (29/11/2026, planche 4 D) : les points que l'élève a gardés « pas encore compris » à la fin du
+ * point, avec sa question (gardée sur l'appareil), « Réessayer les aides » (rouvre le panneau sur le point) et « C'est
+ * bon, j'ai compris » (point compris, retiré de la liste).
+ */
+function BlocPasCompris({ chapitre, etat, onChange }: { chapitre: SuiviChapitre; etat: EtatPasCompris; onChange: () => void }) {
+  const liste = pasEncoreCompris(chapitre)
+  if (!liste.length) return null
+  const c = chapitre.chapter
+  return (
+    <section className="suivi-bloc suivi-pas-compris" aria-labelledby="titre-pas-compris">
+      <h2 id="titre-pas-compris">Pas encore compris</h2>
+      {liste.map((e) => {
+        if (!e.section) return null
+        const cle = clePoint(c.levelSlug, c.slug, e.section.id)
+        const question = etat.p[cle]?.q
+        return (
+          <div key={cle} className="suivi-pas-compris-point">
+            <p className="suivi-retravail-titre">
+              Point {e.numero} · {e.titre}
+            </p>
+            {question && <p className="suivi-pas-compris-question">Ta question&nbsp;: «&nbsp;{question}&nbsp;»</p>}
+            <div className="suivi-boutons">
+              <Link className="suivi-btn" to={`/${c.levelSlug}/${c.slug}?aides=1#${encodeURIComponent(e.section.id)}`}>
+                Réessayer les aides
+              </Link>
+              <button
+                type="button"
+                className="suivi-btn compris"
+                onClick={() => {
+                  marquerCompris(c, e.section!.id)
+                  oublierPasCompris(cle)
+                  onChange()
+                }}
+              >
+                C’est bon, j’ai compris
+              </button>
+            </div>
+          </div>
+        )
+      })}
+    </section>
+  )
+}
+
 function BlocRetravailler({ chapitre }: { chapitre: SuiviChapitre }) {
-  const liste = aRetravailler(chapitre)
+  // Les points « pas encore compris » ont leur propre bloc, au-dessus.
+  const liste = aRetravailler(chapitre).filter((e) => !e.pasCompris)
   if (!liste.length) return null
   return (
     <section className="suivi-bloc suivi-retravailler" aria-labelledby="titre-retravailler">
@@ -187,6 +236,7 @@ function Effacer({ onEfface }: { onEfface: () => void }) {
   const [ouvert, setOuvert] = useState(false)
   const [essais, setEssais] = useState(true)
   const [plan, setPlan] = useState(true)
+  const [pasEncore, setPasEncore] = useState(true)
   const [chapitres, setChapitres] = useState(false)
   const [fait, setFait] = useState(false)
   const boutonRef = useRef<HTMLButtonElement>(null)
@@ -198,6 +248,7 @@ function Effacer({ onEfface }: { onEfface: () => void }) {
 
   function confirmer() {
     if (essais) effacerEssais()
+    if (pasEncore) effacerPasCompris()
     if (plan) effacerPlan()
     if (chapitres) {
       try {
@@ -246,6 +297,10 @@ function Effacer({ onEfface }: { onEfface: () => void }) {
             <span>Mon plan de révision</span>
           </label>
           <label className="suivi-case-a-cocher">
+            <input type="checkbox" checked={pasEncore} onChange={(e) => setPasEncore(e.target.checked)} />
+            <span>Les points « pas encore compris » et mes questions</span>
+          </label>
+          <label className="suivi-case-a-cocher">
             <input type="checkbox" checked={chapitres} onChange={(e) => setChapitres(e.target.checked)} />
             <span>
               Les points compris et les cartes « Teste-toi » <span className="suivi-sous">de toutes les années</span>
@@ -253,7 +308,7 @@ function Effacer({ onEfface }: { onEfface: () => void }) {
           </label>
           <p className="suivi-note">On ne peut pas revenir en arrière.</p>
           <div className="suivi-boutons">
-            <button type="button" className="suivi-btn danger-plein" onClick={confirmer} disabled={!essais && !plan && !chapitres}>
+            <button type="button" className="suivi-btn danger-plein" onClick={confirmer} disabled={!essais && !plan && !pasEncore && !chapitres}>
               Oui, effacer
             </button>
             <button type="button" className="suivi-btn" onClick={() => {
@@ -277,9 +332,11 @@ export function SuiviPage() {
 
   useEffect(() => {
     window.addEventListener(EVENEMENT_SUIVI, relire)
+    const finPasCompris = ecouterPasCompris(relire)
     window.addEventListener('storage', relire)
     return () => {
       window.removeEventListener(EVENEMENT_SUIVI, relire)
+      finPasCompris()
       window.removeEventListener('storage', relire)
     }
   }, [relire])
@@ -378,6 +435,7 @@ export function SuiviPage() {
 
         {chapitre && (
           <div id="panneau-chapitre" role="tabpanel" aria-labelledby={`onglet-${chapitre.chapter.slug}`}>
+            <BlocPasCompris chapitre={chapitre} etat={donnees.pasCompris} onChange={relire} />
             <BlocRetravailler chapitre={chapitre} />
             <section className="suivi-bloc suivi-chapitre" aria-labelledby="titre-chapitre">
               <div className="suivi-chapitre-tete">

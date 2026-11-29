@@ -1,0 +1,29 @@
+/* Carte « Ce qui coince · 14 derniers jours » (vue d'une classe, Mes classes — 29/11/2026, planche 5). Jetons du site. */
+.cqc { margin: 16px 0; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); }
+.cqc-titre { margin: 0 0 2px; font: 600 20px/1.3 var(--serif, var(--sans)); color: var(--ink); }
+.cqc-sous { margin: 0 0 10px; font: 400 14.5px/1.45 var(--sans); color: var(--ink-soft); }
+.cqc-liste { list-style: none; margin: 0; padding: 0; }
+.cqc-ligne {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) auto; gap: 8px 16px; align-items: center;
+  padding: 12px 0; border-top: 1px solid var(--line-soft);
+}
+.cqc-nom { margin: 0; font: 700 15.5px/1.35 var(--sans); color: var(--ink); }
+.cqc-titre-point { margin: 2px 0 0; font: 400 14.5px/1.4 var(--sans); color: var(--ink-soft); }
+.cqc-barre { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line-soft); }
+.cqc-barre span { display: block; min-width: 6px; }
+.cqc-detail { margin: 4px 0 0; font: 400 13.5px/1.4 var(--sans); color: var(--ink-soft); }
+.cqc-compte { margin: 0; font: 400 15px/1.2 var(--sans); color: var(--ink-soft); white-space: nowrap; }
+.cqc-compte b { font: 700 24px/1 var(--sans); color: color-mix(in srgb, var(--rose) 85%, var(--ink)); margin-right: 4px; }
+.cqc-r-exemple { background: var(--accent); }
+.cqc-r-mot { background: var(--sky); }
+.cqc-r-avant { background: var(--plan); }
+.cqc-r-sais-pas, .cqc-r-aucune { background: var(--ink-faint, #8b96a1); }
+.cqc-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 0; font: 400 13.5px/1.4 var(--sans); color: var(--ink-soft); }
+.cqc-legende i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; }
+.cqc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.cqc-note { margin: 10px 0 0; font: 400 13.5px/1.4 var(--sans); color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .cqc-ligne { grid-template-columns: minmax(0, 1fr) auto; }
+  .cqc-repartition { grid-column: 1 / -1; grid-row: 2; }
+}
+.cqc-actions .carnet-bouton { min-height: 44px; display: inline-flex; align-items: center; }

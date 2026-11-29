@@ -161,11 +161,15 @@ export function ListeEtapes({
   aller,
   variante,
   aRevoir,
+  pasCompris,
 }: {
   chapter: ChapterContent
   etat: EtatParcours
   /** Étapes « à revoir » d'après les essais et les cartes (règle de Ma progression, `suiviChapitres.ts`). */
   aRevoir?: ReadonlySet<string>
+  /** Points gardés « pas encore compris » par l'élève (« Je n'ai pas compris ce point », `lib/pasCompris.ts`) :
+   * pastille rose, distincte d'« à revoir » (qui vient des exercices). */
+  pasCompris?: ReadonlySet<string>
   /** Étape en cours : étape affichée, ou dernière ouverte sur la carte. */
   courante: string | null
   durees: Record<string, number>
@@ -181,13 +185,14 @@ export function ListeEtapes({
             {g.sections.map((s) => {
               const lue = etat.lues.includes(s.id)
               const enCours = s.id === courante
-              const revoir = !!aRevoir?.has(s.id)
+              const pasEncore = !!pasCompris?.has(s.id)
+              const revoir = !pasEncore && !!aRevoir?.has(s.id)
               return (
                 <li key={s.id}>
                   <LienVue
                     cible={s.id}
                     aller={aller}
-                    className={`etape-lien${lue ? ' lue' : ''}${enCours ? ' en-cours' : ''}${revoir ? ' a-revoir' : ''}`}
+                    className={`etape-lien${lue ? ' lue' : ''}${enCours ? ' en-cours' : ''}${revoir ? ' a-revoir' : ''}${pasEncore ? ' pas-compris' : ''}`}
                     aria-current={enCours ? 'step' : undefined}
                   >
                     <span className="pastille" aria-hidden="true">
@@ -197,8 +202,13 @@ export function ListeEtapes({
                       <span className="sr-only">Point {s.number} : </span>
                       {titreCourt(s)}
                       {lue && <span className="sr-only"> (compris)</span>}
+                      {pasEncore && (
+                        <span className="ge-pill ge-pill-pas-compris">
+                          <span className="sr-only"> : </span>pas encore compris
+                        </span>
+                      )}
                     </span>
-                    {revoir ? <span className="ge-pill ge-pill-revoir">à revoir</span> : enCours && variante === 'carte' ? <span className="ge-pill ge-pill-encours">en cours</span> : null}
+                    {pasEncore ? null : revoir ? <span className="ge-pill ge-pill-revoir">à revoir</span> : enCours && variante === 'carte' ? <span className="ge-pill ge-pill-encours">en cours</span> : null}
                     {variante === 'carte' && <span className="etape-duree">{durees[s.id]} min</span>}
                   </LienVue>
                 </li>
