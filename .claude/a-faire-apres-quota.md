@@ -1,6 +1,6 @@
 # À faire après la remise à zéro du quota hebdomadaire (décisions du professeur, 29/11/2026)
 
-**Ordre imposé par le professeur : 1, puis 2, puis 3.** Toujours : maquettes / captures montrées, puis « Oui »
+**Ordre décidé par le professeur (mis à jour le 29/11/2026) : 2 (« Je n'ai pas compris ») d'abord, puis 1 (français simple), puis 3 (projection).** « Un mot » affiche « L'essentiel » tant qu'un chapitre n'a pas ses mots du cours ; les « 3 phrases » de chaque point sont écrites directement en français simple. Déjà réécrits : 4e ch. 3 et ch. 4. Toujours : maquettes / captures montrées, puis « Oui »
 avant de pousser.
 
 ## 1. Français simple + mots du cours (glossaire) pour TOUS les autres chapitres
