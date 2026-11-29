@@ -621,6 +621,57 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   B) + composantes en pointillé. Dessin : `peindreCourbes(…, elements)` (aires et famille avant les courbes, tangentes,
   liaisons, points après) ; étiquettes KaTeX `EtiquettesTraceur` ; poignées `PoigneesTraceur` (SVG transparent au-dessus du
   déplacement de la vue, sous le stylo).
+- **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
+  ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
+  **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans
+  « = » : fonction, EXACTEMENT comme avant (`lireFonction`, repli du panneau, nom f, g…) ; une équation F(x ; y) = 0
+  (« x² + y² = 9 », « x*y = k ») ; une inéquation (`<=`, `≥`, `⩽`, `=<` acceptés : région) ; un « ; » = courbe paramétrée
+  (« (3cos t ; 2sin t) », « x = 3cos t ; y = 2sin t », « M(t) = (… ; …) »). Badge du genre sous l'aperçu (`BadgeGenre`, x et y
+  en KaTeX), « f(x) = » seulement pour une fonction ; « y » sans « = » : message. Parseur de la calculatrice INCHANGÉ : y et t
+  y sont des `param` que `compilerXY(n, mode, valeurs, 'y' | null, 't' | null)` (traceur.ts, le `compiler` d'avant en dépend)
+  traite en variables ; toute autre lettre reste un curseur (`params`, animation, trace de la famille : xy = k). LaTeX
+  adouci (`adoucir` : x*y → xy ; `allege` : 3 cos t). Une `Courbe` garde son genre : `sorte` (absent = fonction), `saisie`
+  (équation / inéquation entière, ou x(t)), `saisieY`, `tDe` / `tA` (textes tapés, « 2π »), `pointTrace`, `cartesienne`,
+  `commentaires`, `pointM` ; nom « C1, C2… » (les lettres f, g… restent aux fonctions). Tangente, aire, points remarquables,
+  noms sur le repère, `fonctionCourbe` : fonctions SEULEMENT (`estFonction`). Tracé de tout genre : `polylignesCourbe` (mémo).
+  **Équation** (`tracerImplicite`) : marching squares, grille de 4 px logiques (suit le zoom), passage affiné par bissection
+  (12 pas) par arête, selles tranchées au centre, segments raccordés en polylignes (une boucle fermée pour un cercle) ; arête
+  où |F| ne s'effondre pas = pôle (y − 1/x, tan) : rejetée, pas de faux trait ; ≈ 10 ms par tracé (tests purs). Limite :
+  une racine double (courbe qui touche sans traverser, (x − y)² = 0) n'est pas dessinée.
+  **Coniques** (`developper` → polynôme exact, `coefficientsConique`, `reconnaitreConique`) : cercle, ellipse, hyperbole (axes
+  x ou y, translatées), parabole (4 sens), hyperbole équilatère (x − h)(y − k) = m ; axes inclinés (B ≠ 0 sauf l'équilatère),
+  dégénérées, vide, droite : raison en clair (`conique-raison`), aucun commentaire. Panneau de la courbe choisie (toucher son
+  nom dans la liste ; d'office la dernière tracée), bloc à part `traceur-bloc--details` (une colonne de plus en disposition
+  compacte) : résumé (« Ellipse · a = 4, b = 3 », « c = √7 ≈ 2,65 ») et cinq commentaires TOUS DÉCOCHÉS d'office (sommets —
+  « Centre et rayon » pour un cercle —, foyers et rayons focaux, directrices, excentricité, asymptotes), grisés avec la raison
+  (« pas pour une ellipse »). Valeurs exactes par `reconnaitre` (√7/4, 16√7/7) + approchée (`exactApproche`, `egal`).
+  Dessin : sommets verts, foyers orange, directrices violettes en tirets (« d ≡ x = … »), asymptotes en tirets (« a₁ ≡ y = 4/3 x »),
+  boîte de l'excentricité en haut à droite ; point M (`pointM`, poignée `.poignee-m` de `PoigneesTraceur`, glissé sur la
+  courbe : `pointsConique` / `pointSurConique`, annulable) : « MF ≈ …, MF′ ≈ … MF + MF′ = 8 = 2a » (hyperbole |MF − MF′|,
+  parabole MF = MH avec H sur la directrice) — boîtes empilées en bas au centre (`EtiquettesEquations`, y ≤ 590 : jamais sous
+  la barre du bas).
+  **Régions** : gardé ⇔ G ≤ 0 (`G` = gauche − droite, ou l'inverse pour > / ≥) ; système « les deux (et) » = max,
+  « l'une ou l'autre (ou) » = min (`combiner`), réglage de la PAGE `PageBlanche.regions = { ou, sansExclu }` (lu par
+  `nouvellePageBlancheDepuis` ; deux écrans par `majPage`). `polygonesRegion` : cases pleines regroupées par rangée + cases
+  du bord découpées le long de la courbe, un seul chemin rempli d'un coup (aucune couture) ; motifs (`motif`, mis en cache,
+  4× plus fins que la page) : gardé vert bleuté `#009E73` translucide HACHURÉ, exclu vermillon `#D55E00` translucide À
+  POINTS (« Montrer aussi l'exclu » coché d'office), quadrillage visible au travers ; bord plein si ≤ / ≥, pointillé si < / >
+  (`tiretsCourbe`, pastille de la liste en tirets) ; mots « gardé » / « exclu » posés au point le plus profond (`pointsProfonds` :
+  distance au bord, au cadre et aux axes) ; légende dans le panneau (`PanneauRegions`).
+  **Paramétrées** (`PanneauParametree`) : x(t), y(t), « t de … à … » (« 2π », « pi » ; mauvais ordre : message, saisie
+  gardée), curseur de t (`params.t`, pas 0,01, d'office à la fin : toute la courbe), ▶ : t AVANCE en dent de scie
+  (`valeurAnimeeDe` / `debutAnimationDe` de traceurEnrichi : seul « t » d'une paramétrée ; les autres lettres font
+  l'aller-retour et gardent leur curseur, `CurseursParametres(exclure = ['t'])`) ; « Point M(t) et sa trace » (coché) :
+  trace de la borne de départ jusqu'à t, petites pointes du sens de parcours, projections en pointillé, OM gris, « t = 2,1 » /
+  « t ≈ … » ; « Équation cartésienne » (décochée) seulement quand `equationCartesienne` la CONNAÎT (cos / sin du même argument
+  → ellipse ou cercle ; polynômes en t de degré ≤ 2 dont un de degré 1 → droite, parabole) : superposée en tirets + boîte ;
+  sinon case grisée « pas connue ici » (rien d'inventé). Échantillonnage adaptatif (`echantillonnerParametree`, coupé aux trous).
+  Vérifications (29/11/2026) : `scripts/verif-projection/purs-p2.test.ts` (23 tests purs : genres, LaTeX, coniques et
+  éléments exacts, rayons focaux, tracé implicite — boucle fermée, asymptotes sans faux trait, zoom, vitesse —, régions —
+  aire 9π, système et / ou, mots —, paramétrées, équation cartésienne, dent de scie) et `verif-traceur-p2.mjs` (84
+  vérifications, dsf 3 : pixels du canvas mesurés, M glissé + Ctrl+Z, pointillé mesuré, rechargement, PowerPoint / PDF rendus,
+  deux écrans) ; suites d'avant relancées. Dans Chromium sans carte graphique, une animation tourne à ≈ 7 images / s en
+  dsf 3 — autant qu'une fonction animée du traceur d'avant : la suite compare les deux plutôt qu'un seuil fixe.
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre

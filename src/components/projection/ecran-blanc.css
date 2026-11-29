@@ -329,3 +329,38 @@
 .menu-carreau[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
 .menu-carreau:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
 .rp-point { fill: #8a9aa6; }
+
+/* Traceur : courbes d'équation, coniques commentées, régions, paramétrées (planche 2 de « projection 2 », 29/11/2026) */
+.traceur-genre { align-self: flex-start; margin-left: 0; background: #e6eefb; color: #1d52a8; }
+.traceur-genre .katex { font-size: 1.1em; }
+.traceur-choisir { min-height: 44px; margin: -2px 0; min-width: 0; flex: 1 1 auto; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; display: inline-flex; align-items: center; overflow: hidden; }
+.traceur-choisir:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.traceur-courbe.choisie { box-shadow: 0 0 0 2px var(--c); }
+.traceur-pastille--tirets { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 9px); }
+.conique, .regions, .parametree { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #e4eaee; }
+.conique-resume { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 8px; background: #f4f7f9; font: 400 17px var(--sans); color: #182430; }
+.conique-resume strong { font-weight: 600; }
+.conique-cases { display: flex; flex-direction: column; gap: 6px; }
+.traceur-case.grise { border-style: dashed; color: #7d8a94; cursor: default; }
+.traceur-case.grise input { cursor: default; }
+.conique-raison-case { font-weight: 500; }
+.regions-systeme { flex-wrap: wrap; }
+.regions-systeme .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.regions-legende { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 8px; background: #f4f7f9; font: 400 14px var(--sans); color: #33434f; }
+.regions-legende > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.motif { display: inline-block; width: 30px; height: 16px; border-radius: 3px; vertical-align: middle; }
+.motif + .motif, span + .motif--exclu { margin-left: 10px; }
+.motif--garde { background: repeating-linear-gradient(135deg, rgb(0 158 115 / 0.8) 0 2px, rgb(0 158 115 / 0.22) 2px 7px); }
+.motif--exclu { background: radial-gradient(circle, rgb(213 94 0 / 0.75) 0 1.8px, transparent 2.2px) 0 0 / 8px 8px, rgb(213 94 0 / 0.16); }
+.parametree-bornes { display: flex; gap: 8px; }
+.parametree-bornes .traceur-champ { flex: 1 1 0; min-width: 0; }
+.param-champ label { white-space: nowrap; }
+.parametree-t { display: inline-flex; align-items: center; cursor: default; }
+.traceur-mot-region { position: absolute; padding: 2px 12px; border-radius: 6px; background: rgb(255 255 255 / 0.86); font: 700 30px/1.2 var(--sans); white-space: nowrap; }
+.traceur-mot-region--garde { color: #00704f; }
+.traceur-mot-region--exclu { color: #a84300; }
+.projection-palette--traceur.compacte .traceur-bloc--details { width: 300px; }
+.traceur-bloc--details > :first-child { border-top: 0; padding-top: 0; }
+.traceur-bloc--details { display: flex; flex-direction: column; gap: 8px; }
+.traceur-courbe--equation, .traceur-courbe--region, .traceur-courbe--parametree { max-width: 100%; min-width: 0; box-sizing: border-box; }
+.traceur-choisir .math-inline { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

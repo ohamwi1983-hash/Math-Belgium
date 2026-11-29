@@ -17,6 +17,7 @@ import type { PageExercice } from './exerciceTableau'
 import type { Gabarit } from './gabarits'
 import type { Morceau } from './morceaux'
 import type { Aire, Liaison, Parametre, PointRepere, Tangente } from './traceurEnrichi'
+import type { Commentaire, SorteCourbe } from './equations'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
 export interface Trait {
@@ -75,6 +76,19 @@ export interface Courbe {
   /** « Laisser une trace » : courbes déjà passées gardées en gris clair (valeurs des paramètres). */
   trace?: boolean
   traces?: Record<string, number>[]
+  /** Genre (planche 2 de « projection 2 », `equations.ts`) : absent = fonction y = f(x) comme avant ; « equation » : `saisie` =
+   * l'équation entière F(x ; y) = 0 ; « region » : `saisie` = l'inéquation ; « parametree » : `saisie` = x(t), `saisieY` = y(t),
+   * t de `tDe` à `tA` (textes tapés : « 0 », « 2π »), t est un paramètre animé (`params.t`). */
+  sorte?: SorteCourbe
+  saisieY?: string
+  tDe?: string
+  tA?: string
+  /** Paramétrée : le point M(t) et sa trace (vrai d'office) ; équation cartésienne superposée (décochée d'office). */
+  pointTrace?: boolean
+  cartesienne?: boolean
+  /** Conique : commentaires cochés (TOUS décochés d'office) et point M des rayons focaux (glissé sur la courbe). */
+  commentaires?: Partial<Record<Commentaire, boolean>>
+  pointM?: [number, number]
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */
@@ -119,6 +133,8 @@ export interface PageBlanche {
   vue?: VueRepere
   /** Taille des carreaux des fonds à carreaux (px logiques ; absente = 40). Vaut pour la page seulement. */
   carreau?: number
+  /** Régions (inéquations) : système « l'une ou l'autre (ou) » au lieu de « les deux (et) », exclu caché (montré d'office). */
+  regions?: { ou?: boolean; sansExclu?: boolean }
 }
 
 
@@ -266,6 +282,7 @@ function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
     id: String(p.id),
     fond: fondLu(p.fond),
     ...(TAILLES_CARREAUX.some((t) => t.px === p.carreau) ? { carreau: p.carreau } : {}),
+    ...(p.regions && typeof p.regions === 'object' ? { regions: { ou: !!p.regions.ou, sansExclu: !!p.regions.sansExclu } } : {}),
     ex: ech(p.ex),
     ey: ech(p.ey),
     angle: p.angle === 'deg' ? 'deg' : 'rad',

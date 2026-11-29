@@ -97,13 +97,30 @@ export function debutAnimation(p: Parametre, maintenant: number): number {
   return maintenant - (t / 2) * PERIODE_ANIMATION
 }
 
+/** Paramètre t d'une courbe paramétrée : il AVANCE (dent de scie, de la borne de départ à l'autre, puis recommence) pour que
+ * le point M(t) laisse sa trace ; les autres paramètres font l'aller-retour. */
+const avanceSeul = (c: Courbe, nom: string) => c.sorte === 'parametree' && nom === 't'
+
+export function valeurAnimeeDe(c: Courbe, nom: string, p: Parametre, debut: number, maintenant: number): number {
+  if (!avanceSeul(c, nom)) return valeurAnimee(p, debut, maintenant)
+  const phase = ((((maintenant - debut) % PERIODE_ANIMATION) + PERIODE_ANIMATION) % PERIODE_ANIMATION) / PERIODE_ANIMATION
+  return p.min + (p.max - p.min) * phase
+}
+
+export function debutAnimationDe(c: Courbe, nom: string, p: Parametre, maintenant: number): number {
+  if (!avanceSeul(c, nom)) return debutAnimation(p, maintenant)
+  // Depuis la fin : on repart du début (le point refait tout le chemin).
+  const t = p.max > p.min ? (p.v - p.min) / (p.max - p.min) : 0
+  return maintenant - (t >= 0.999 ? 0 : Math.max(0, t)) * PERIODE_ANIMATION
+}
+
 export const estAnimee = (c: Courbe) => !!c.animation && !!c.params?.[c.animation.nom]
 
 /** Valeurs des paramètres d'une courbe à l'instant `maintenant` (animation comprise) ; undefined sans paramètre. */
 export function valeursCourbe(c: Courbe, maintenant = Date.now()): Record<string, number> | undefined {
   if (!c.params || Object.keys(c.params).length === 0) return undefined
   const res: Record<string, number> = {}
-  for (const [k, p] of Object.entries(c.params)) res[k] = c.animation?.nom === k ? valeurAnimee(p, c.animation.debut, maintenant) : p.v
+  for (const [k, p] of Object.entries(c.params)) res[k] = c.animation?.nom === k ? valeurAnimeeDe(c, k, p, c.animation.debut, maintenant) : p.v
   return res
 }
 
@@ -131,7 +148,7 @@ function nombreCourt(v: number): string {
 }
 
 /** Expression avec les paramètres remplacés par leurs valeurs, écrite proprement : 1(x − 2)² → (x − 2)², + −1 → − 1. */
-function substituer(n: Noeud, valeurs: Record<string, number>): Noeud {
+export function substituer(n: Noeud, valeurs: Record<string, number>): Noeud {
   const s = (m: Noeud) => substituer(m, valeurs)
   const nb = (v: number): Noeud => {
     const w = Math.round(v * 1e6) / 1e6
@@ -141,7 +158,8 @@ function substituer(n: Noeud, valeurs: Record<string, number>): Noeud {
   const estNeg = (m: Noeud) => m.t === 'neg'
   switch (n.t) {
     case 'param':
-      return nb(valeurs[n.nom] ?? 1)
+      // Lettre sans valeur (y d'une équation, t d'une courbe paramétrée) : gardée telle quelle.
+      return n.nom in valeurs ? nb(valeurs[n.nom]) : n
     case 'par':
       return { t: 'par', a: s(n.a) }
     case 'neg':
@@ -194,7 +212,7 @@ function cleValeurs(v: Record<string, number>) {
 }
 
 function noterPassage(c: Courbe, valeurs: Record<string, number>) {
-  if (!c.animation || !c.params) return
+  if (!c.animation || !c.params || avanceSeul(c, c.animation.nom)) return
   const p = c.params[c.animation.nom]
   const v = { ...valeurs, [c.animation.nom]: surCran(valeurs[c.animation.nom], p) }
   let m = passages.get(c.id)
@@ -400,11 +418,21 @@ const estGenre = <G extends ElementAnnotation['genre']>(g: G) => (e: ElementAnno
 
 /** Fonction (paramètres compris, à l'instant donné) d'une courbe de la page. */
 export function fonctionCourbe(c: Courbe, page: PageBlanche, maintenant = Date.now()): Fonction | null {
+  // Équations, régions, paramétrées (`equations.ts`) : pas une fonction de x (ni tangente ni aire).
+  if (c.sorte && c.sorte !== 'fonction') return null
   return traceMemorise(c.saisie, page.angle, repereVue(page), valeursCourbe(c, maintenant)).f
 }
 
 /** Avant les courbes : aires (orange translucide, quadrillage visible au travers) et traces de la famille (gris clair). */
-export function peindreAvantCourbes(x: Ctx, elements: ElementAnnotation[], courbes: Courbe[], page: PageBlanche, maintenant = Date.now()) {
+export function peindreAvantCourbes(
+  x: Ctx,
+  elements: ElementAnnotation[],
+  courbes: Courbe[],
+  page: PageBlanche,
+  maintenant = Date.now(),
+  /** Polylignes d'une courbe de n'importe quel genre (famille d'une équation xy = k : `equations.ts`). */
+  polylignes: (c: Courbe, valeurs: Record<string, number>) => [number, number][][] = (c, val) => traceMemorise(c.saisie, page.angle, repereVue(page), val).polylignes,
+) {
   const r = repereVue(page)
   for (const c of courbes) {
     if (!c.trace) continue
@@ -414,7 +442,7 @@ export function peindreAvantCourbes(x: Ctx, elements: ElementAnnotation[], courb
     x.strokeStyle = '#9fb0bd'
     x.globalAlpha = 0.6
     x.lineWidth = 2
-    for (const val of toutes) for (const l of traceMemorise(c.saisie, page.angle, r, val).polylignes) tracerPolyligne(x, l)
+    for (const val of toutes) for (const l of polylignes(c, val)) tracerPolyligne(x, l)
     x.globalAlpha = 1
   }
   for (const a of elements.filter(estGenre('aire'))) {

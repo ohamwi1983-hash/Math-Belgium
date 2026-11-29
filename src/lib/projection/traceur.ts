@@ -46,7 +46,19 @@ export function sansPrefixe(saisie: string): string {
 
 /** Évaluation SANS exception : NaN hors du domaine (division par 0, √ d'un négatif, ln d'un négatif…). */
 function compiler(n: Noeud, mode: ModeAngle, valeurs: Record<string, number> = {}): Fonction {
-  const c = (m: Noeud): Fonction => {
+  const g = compilerXY(n, mode, valeurs)
+  return (x) => g(x, 0)
+}
+
+export type Fonction2 = (x: number, y: number) => number
+
+/**
+ * Compilation à DEUX variables (courbes d'équation, régions, courbes paramétrées — planche 2 de « projection 2 ») : le jeton
+ * x et le paramètre `lettreX` (t d'une courbe paramétrée) valent le premier argument, le paramètre `lettreY` (y) le second ;
+ * les autres lettres prennent leur valeur de curseur (1 d'office). NaN hors du domaine.
+ */
+export function compilerXY(n: Noeud, mode: ModeAngle, valeurs: Record<string, number> = {}, lettreY: string | null = null, lettreX: string | null = null): Fonction2 {
+  const c = (m: Noeud): Fonction2 => {
     switch (m.t) {
       case 'nb': {
         const v = m.v
@@ -59,6 +71,8 @@ function compiler(n: Noeud, mode: ModeAngle, valeurs: Record<string, number> = {
       case 'var':
         return (x) => x
       case 'param': {
+        if (m.nom === lettreY) return (_x, y) => y
+        if (m.nom === lettreX) return (x) => x
         // Paramètre réglé par un curseur (valeur de départ 1).
         const v = valeurs[m.nom] ?? 1
         return () => v
@@ -67,26 +81,26 @@ function compiler(n: Noeud, mode: ModeAngle, valeurs: Record<string, number> = {
         return c(m.a)
       case 'neg': {
         const a = c(m.a)
-        return (x) => -a(x)
+        return (x, y) => -a(x, y)
       }
       case 'bin': {
         const a = c(m.a)
         const b = c(m.b)
-        if (m.op === '+') return (x) => a(x) + b(x)
-        if (m.op === '-') return (x) => a(x) - b(x)
+        if (m.op === '+') return (x, y) => a(x, y) + b(x, y)
+        if (m.op === '-') return (x, y) => a(x, y) - b(x, y)
         if (m.op === '/')
-          return (x) => {
-            const d = b(x)
-            return d === 0 ? NaN : a(x) / d
+          return (x, y) => {
+            const d = b(x, y)
+            return d === 0 ? NaN : a(x, y) / d
           }
-        return (x) => a(x) * b(x)
+        return (x, y) => a(x, y) * b(x, y)
       }
       case 'pow': {
         const a = c(m.a)
         const b = c(m.b)
-        return (x) => {
-          const u = a(x)
-          const v = b(x)
+        return (x, y) => {
+          const u = a(x, y)
+          const v = b(x, y)
           if (u === 0 && v < 0) return NaN
           if (u < 0 && !Number.isInteger(v)) {
             // Racine impaire d'un négatif : x^(1/3) existe pour x < 0 (comme la calculatrice).
@@ -102,45 +116,45 @@ function compiler(n: Noeud, mode: ModeAngle, valeurs: Record<string, number> = {
         const k = mode === 'deg' ? DEG : 1
         switch (m.nom) {
           case 'sin':
-            return (x) => Math.sin(a(x) * k)
+            return (x, y) => Math.sin(a(x, y) * k)
           case 'cos':
-            return (x) => Math.cos(a(x) * k)
+            return (x, y) => Math.cos(a(x, y) * k)
           case 'tan':
-            return (x) => {
-              const t = a(x) * k
+            return (x, y) => {
+              const t = a(x, y) * k
               return Math.abs(Math.cos(t)) < 1e-15 ? NaN : Math.tan(t)
             }
           case 'asin':
-            return (x) => Math.asin(a(x)) / k
+            return (x, y) => Math.asin(a(x, y)) / k
           case 'acos':
-            return (x) => Math.acos(a(x)) / k
+            return (x, y) => Math.acos(a(x, y)) / k
           case 'atan':
-            return (x) => Math.atan(a(x)) / k
+            return (x, y) => Math.atan(a(x, y)) / k
           case 'ln':
-            return (x) => {
-              const v = a(x)
+            return (x, y) => {
+              const v = a(x, y)
               return v > 0 ? Math.log(v) : NaN
             }
           case 'log':
-            return (x) => {
-              const v = a(x)
+            return (x, y) => {
+              const v = a(x, y)
               return v > 0 ? Math.log10(v) : NaN
             }
           case 'racine':
-            return (x) => {
-              const v = a(x)
+            return (x, y) => {
+              const v = a(x, y)
               return v >= 0 ? Math.sqrt(v) : NaN
             }
           case 'abs':
-            return (x) => Math.abs(a(x))
+            return (x, y) => Math.abs(a(x, y))
         }
       }
     }
     return () => NaN
   }
   const f = c(n)
-  return (x) => {
-    const v = f(x)
+  return (x, y) => {
+    const v = f(x, y)
     return Number.isFinite(v) ? v : NaN
   }
 }
@@ -164,6 +178,7 @@ export function lireFonction(saisie: string, mode: ModeAngle, valeurs?: Record<s
 export const versPxX = (x: number, r: Repere) => OX + ((x - (r.cx ?? 0)) / r.ex) * CARREAU_REPERE
 export const versPxY = (y: number, r: Repere) => OY - ((y - (r.cy ?? 0)) / r.ey) * CARREAU_REPERE
 export const depuisPxX = (px: number, r: Repere) => (r.cx ?? 0) + ((px - OX) / CARREAU_REPERE) * r.ex
+export const depuisPxY = (py: number, r: Repere) => (r.cy ?? 0) - ((py - OY) / CARREAU_REPERE) * r.ey
 export const xMin = (r: Repere) => depuisPxX(0, r)
 export const xMax = (r: Repere) => depuisPxX(LARGEUR_REPERE, r)
 

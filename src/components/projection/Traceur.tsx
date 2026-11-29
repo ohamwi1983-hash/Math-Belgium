@@ -15,6 +15,8 @@ import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
 import { PARAMETRE_DEFAUT, parametresDe, valeursCourbe } from '../../lib/projection/traceurEnrichi'
 import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTangente } from './TraceurEnrichi'
+import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, sorteDe, T_A_DEFAUT, T_DE_DEFAUT } from '../../lib/projection/equations'
+import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
 
@@ -40,6 +42,8 @@ export function EtiquettesCourbes({ courbes, page, instant = 0 }: { courbes: Cou
     const prises: [number, number][] = []
     const maintenant = Date.now()
     for (const c of courbes) {
+      // Équations, régions, paramétrées : leurs étiquettes sont dans `EtiquettesEquations`.
+      if (!estFonction(c)) continue
       // Paramètres à leur valeur du moment (animation : `instant` relance le calcul 10 fois par seconde).
       const t = traceMemorise(c.saisie, page.angle, r, valeursCourbe(c, maintenant))
       if (!t.f) continue
@@ -154,17 +158,40 @@ export function PaletteTraceur({
   const courbes = annotations.courbes(cle)
   const [saisie, setSaisie] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
+  const [choisie, setChoisie] = useState<string | null>(null)
   const idChamp = useId()
   const nom = NOMS_COURBES.find((n) => !courbes.some((c) => c.nom === n)) ?? `f${courbes.length + 1}`
-  const apercu = saisie.trim() ? lireFonction(saisie, page.angle) : null
+  // Une seule case (planche 2 de « projection 2 ») : fonction, équation, inéquation ou courbe paramétrée, reconnue seule.
+  const apercu = saisie.trim() ? lireCourbe(saisie, page.angle) : null
+  const genreTape = apercu?.ok ? apercu.sorte : 'fonction'
 
   const tracer = () => {
-    const l = lireFonction(saisie, page.angle)
-    if (!l.ok) {
-      setErreur(l.erreur)
+    const lu = lireCourbe(saisie, page.angle)
+    if (!lu.ok) {
+      setErreur(lu.erreur)
       return
     }
     setErreur(null)
+    if (lu.sorte !== 'fonction') {
+      const n = courbes.filter((c) => !estFonction(c)).length + 1
+      const b = lireBornesT(T_DE_DEFAUT, T_A_DEFAUT)!
+      const courbe: Courbe = {
+        genre: 'courbe',
+        id: `${projection.id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        nom: `C${n}`,
+        sorte: lu.sorte,
+        saisie: lu.saisie,
+        couleur: couleurLibre(courbes),
+        epaisseur: Math.max(4, EPAISSEURS[outils.epaisseur]),
+        ...(lu.sorte === 'parametree' ? { saisieY: lu.saisieY, tDe: T_DE_DEFAUT, tA: T_A_DEFAUT, pointTrace: true, params: { ...paramsPour(lu.params), t: parametreT(b.de, b.a) } } : lu.params.length ? { params: paramsPour(lu.params) } : {}),
+      }
+      annotations.ajouter(cle, courbe)
+      setSaisie('')
+      setChoisie(courbe.id)
+      return
+    }
+    const l = lireFonction(lu.saisie, page.angle)
+    if (!l.ok) return setErreur(l.erreur)
     // Lettres autres que x : un curseur par lettre (valeur de départ 1), le panneau reste ouvert pour les régler.
     const lettres = parametresDe(l.saisie)
     const courbe: Courbe = {
@@ -180,6 +207,9 @@ export function PaletteTraceur({
     setSaisie('')
     if (!lettres.length) replier?.()
   }
+  const nonFonctions = courbes.filter((c) => !estFonction(c))
+  const detail = nonFonctions.find((c) => c.id === choisie) ?? nonFonctions[nonFonctions.length - 1]
+  const regions = courbes.filter((c) => c.sorte === 'region')
   const onglet = outils.ongletTraceur ?? 'courbes'
   const vue = vueDe(page)
   const ref = useRef<HTMLDivElement>(null)
@@ -209,9 +239,15 @@ export function PaletteTraceur({
             tracer()
           }}
         >
-          <label className="traceur-etiquette" htmlFor={idChamp}>
-            <MathInline tex={`${nom}(x) =`} />
-          </label>
+          {genreTape === 'fonction' ? (
+            <label className="traceur-etiquette" htmlFor={idChamp}>
+              <MathInline tex={`${nom}(x) =`} />
+            </label>
+          ) : (
+            <label className="sr-only" htmlFor={idChamp}>
+              Équation, inéquation ou courbe paramétrée
+            </label>
+          )}
           <input
             id={idChamp}
             className="traceur-saisie"
@@ -220,7 +256,7 @@ export function PaletteTraceur({
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            placeholder="ex. x² − 2x − 3"
+            placeholder="ex. x² − 2x ou x² + y² = 9"
             value={saisie}
             aria-invalid={erreur ? true : undefined}
             aria-describedby={erreur ? `${idChamp}-erreur` : undefined}
@@ -234,8 +270,9 @@ export function PaletteTraceur({
           </button>
         </form>
         <span className="traceur-apercu" aria-live="polite">
-          {apercu?.ok ? <MathInline tex={`${nom}(x) = ${apercu.latex}`} /> : null}
+          {apercu?.ok ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
         </span>
+        {apercu?.ok && <BadgeGenre sorte={apercu.sorte} />}
         {erreur && (
           <p id={`${idChamp}-erreur`} className="traceur-erreur" role="alert">
             {erreur}
@@ -244,6 +281,24 @@ export function PaletteTraceur({
         {courbes.length > 0 && (
           <ul className="traceur-liste" aria-label="Courbes tracées">
             {courbes.map((c) => {
+              if (!estFonction(c)) {
+                const le = lireCourbeElement(c, page.angle)
+                // Liste étroite : « (3 cos t ; 2 sin t) » sans « M(t) = ».
+                const tex = le.ok ? le.latex.replace(/^M\(t\) = /, '') : c.saisie
+                const nomLisible = c.sorte === 'parametree' ? `(${c.saisie} ; ${c.saisieY ?? ''})` : c.saisie
+                const strict = c.sorte === 'region' && !/<=|>=/.test(c.saisie)
+                return (
+                  <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
+                    <span className={`traceur-pastille${strict ? ' traceur-pastille--tirets' : ''}`} aria-hidden="true" />
+                    <button type="button" className="traceur-choisir" aria-pressed={detail?.id === c.id} title="Toucher pour voir ses réglages" onClick={() => setChoisie(c.id)}>
+                      <MathInline tex={tex} />
+                    </button>
+                    <button type="button" className="traceur-retirer" aria-label={`Retirer ${nomLisible}`} title="Retirer" onClick={() => annotations.retirer(cle, c.id)}>
+                      <Pictogramme nom="fermer" taille={16} />
+                    </button>
+                  </li>
+                )
+              }
               const l = lireFonction(c.saisie, page.angle)
               return (
                 <li key={c.id} className="traceur-courbe" style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
@@ -257,8 +312,17 @@ export function PaletteTraceur({
             })}
           </ul>
         )}
-        {courbes.map((c) => c.params && <CurseursParametres key={c.id} annotations={annotations} cle={cle} courbe={c} page={page} />)}
+        {courbes.map((c) => c.params && <CurseursParametres key={c.id} annotations={annotations} cle={cle} courbe={c} page={page} exclure={c.sorte === 'parametree' ? ['t'] : []} />)}
       </div>
+      {/* Équation, région, paramétrée (planche 2 de « projection 2 ») : réglages de la courbe choisie, bloc à part (une colonne
+          de plus quand le panneau est disposé en largeur). */}
+      {(detail?.sorte === 'equation' || detail?.sorte === 'parametree' || regions.length > 0) && (
+        <div className="traceur-bloc traceur-bloc--details">
+          {detail?.sorte === 'equation' && <PanneauConique key={detail.id} annotations={annotations} cle={cle} courbe={detail} page={page} />}
+          {detail?.sorte === 'parametree' && <PanneauParametree key={detail.id} annotations={annotations} cle={cle} courbe={detail} page={page} />}
+          {regions.length > 0 && <PanneauRegions projection={projection} page={page} nombre={regions.length} />}
+        </div>
+      )}
       <div className="traceur-bloc traceur-bloc--reglages">
         <span className="traceur-groupe" role="group" aria-label="Angles des fonctions trigonométriques">
           {(
@@ -285,6 +349,8 @@ export function PaletteTraceur({
           </span>
         ))}
       </div>
+      {/* Zéros, extremums, intersections : pour les fonctions seulement (masqué sur une page sans fonction). */}
+      {(courbes.length === 0 || courbes.some(estFonction)) && (
       <div className="traceur-bloc traceur-bloc--marques">
         {(
           [
@@ -299,6 +365,7 @@ export function PaletteTraceur({
           </label>
         ))}
       </div>
+      )}
       </>
       )}
     </div>

@@ -23,6 +23,7 @@ import { aDesElementsEnrichis } from './traceurEnrichi'
 import { NOMS_GABARITS } from './gabarits'
 import { aDesObjets, ObjetsExport } from '../../components/projection/ObjetsPage'
 import { EtiquettesTraceur } from '../../components/projection/TraceurEnrichi'
+import { EtiquettesEquations } from '../../components/projection/TraceurEquations'
 
 /**
  * « Télécharger en PowerPoint / PDF » du mode projection (avec ou sans annotations, voir `telechargerProjection`) : les MÊMES diapos (construites et découpées comme
@@ -262,6 +263,7 @@ function CalqueEtiquettes({ elements, page }: { elements: ElementAnnotation[]; p
     <>
       {page?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes} page={page} />}
       {page?.fond === 'repere' && <EtiquettesTraceur elements={elements} page={page} />}
+      {page?.fond === 'repere' && <EtiquettesEquations elements={elements} page={page} />}
       {elements
         .filter((e): e is Epingle => e.genre === 'epingle')
         .map((e) => {

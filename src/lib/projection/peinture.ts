@@ -4,7 +4,8 @@
  * `k` = pixels du canvas par pixel logique de la diapo (1 280 × 720).
  */
 import type { Arc, Courbe, ElementAnnotation, PageBlanche, Trait } from './annotations'
-import { traceMemorise } from './traceur'
+import { polylignesCourbe } from './equations'
+import { peindreApresEquations, peindreRegions, tiretsCourbe } from './equationsPeinture'
 import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './traceurEnrichi'
 import { IDENTITE, repereVue } from './vue'
 import type { Transfo } from './vue'
@@ -107,17 +108,23 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   x.lineJoin = 'round'
   x.lineCap = 'round'
   const maintenant = Date.now()
-  peindreAvantCourbes(x, elements, courbes, page, maintenant)
+  const r = repereVue(page)
+  // Régions (inéquations, planche 2 de « projection 2 ») tout en dessous : on voit le quadrillage au travers.
+  peindreRegions(x, courbes, page, maintenant)
+  peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
   for (const c of courbes) {
-    const { polylignes } = traceMemorise(c.saisie, page.angle, repereVue(page), valeursCourbe(c, maintenant))
+    const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
     x.strokeStyle = c.couleur
     x.lineWidth = c.epaisseur
+    x.setLineDash(tiretsCourbe(c))
     for (const l of polylignes) {
       x.beginPath()
       l.forEach(([px, py], i) => (i === 0 ? x.moveTo(px, py) : x.lineTo(px, py)))
       x.stroke()
     }
+    x.setLineDash([])
   }
+  peindreApresEquations(x, courbes, page, maintenant)
   peindreApresCourbes(x, elements, courbes, page, maintenant)
   x.restore()
 }

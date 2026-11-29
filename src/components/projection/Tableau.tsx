@@ -18,6 +18,7 @@ import type { Transfo, VueRepere } from '../../lib/projection/vue'
 import { EtiquettesCourbes } from './Traceur'
 import { CalqueObjets } from './ObjetsPage'
 import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './TraceurEnrichi'
+import { EtiquettesEquations } from './TraceurEquations'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
 import { estAnimee } from '../../lib/projection/traceurEnrichi'
 
@@ -680,6 +681,7 @@ export function Annotations({
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" />
       {blanche?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
+      {blanche?.fond === 'repere' && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasFluo} className="projection-annotations projection-annotations--fluo" aria-hidden="true" />
       <canvas

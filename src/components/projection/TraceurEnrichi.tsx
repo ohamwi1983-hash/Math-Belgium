@@ -23,10 +23,12 @@ import {
   surCran,
   texteParametre,
   valeurAnimee,
+  valeurAnimeeDe,
   valeursCourbe,
 } from '../../lib/projection/traceurEnrichi'
 import type { Aire, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
 import { ecranVersRepere, graduations, repereVue, vueDe } from '../../lib/projection/vue'
+import { coniqueDe, elementsConique, estFonction, lireCourbeElement, pointSurConique, pointsConique } from '../../lib/projection/equations'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { suivrePointeur } from './ObjetsPage'
@@ -154,10 +156,11 @@ function Bornes({ nom, p, appliquer }: { nom: string; p: Parametre; appliquer: (
 }
 
 /** Curseurs d'une courbe à paramètres : ▶ / ⏸ (animation partagée par les deux écrans), valeur, bornes, trace. */
-export function CurseursParametres({ annotations, cle, courbe, page }: { annotations: MagasinAnnotations; cle: string; courbe: Courbe; page: PageBlanche }) {
+export function CurseursParametres({ annotations, cle, courbe, page, exclure = [] }: { annotations: MagasinAnnotations; cle: string; courbe: Courbe; page: PageBlanche; exclure?: string[] }) {
   const [bornes, setBornes] = useState<string | null>(null)
   const params = courbe.params ?? {}
-  const noms = Object.keys(params)
+  // t d'une courbe paramétrée a son propre bloc (`TraceurEquations.tsx`).
+  const noms = Object.keys(params).filter((n) => !exclure.includes(n))
   const anime = estAnimee(courbe)
   // Pendant l'animation, la valeur affichée suit (10 fois par seconde).
   const [, setTic] = useState(0)
@@ -171,14 +174,15 @@ export function CurseursParametres({ annotations, cle, courbe, page }: { annotat
   const arreter = (c: Courbe): Courbe => {
     if (!c.animation || !c.params?.[c.animation.nom]) return c
     const p = c.params[c.animation.nom]
-    const v = surCran(valeurAnimee(p, c.animation.debut, Date.now()), p)
+    const v = surCran(valeurAnimeeDe(c, c.animation.nom, p, c.animation.debut, Date.now()), p)
     return { ...c, params: { ...c.params, [c.animation.nom]: { ...p, v } }, animation: null, traces: c.trace ? avecTraces(c, prendrePassages(c.id)) : c.traces }
   }
-  const lecture = lireFonction(courbe.saisie, page.angle)
+  const lecture = lireCourbeElement(courbe, page.angle)
+  const fonction = estFonction(courbe)
   return (
-    <div className="params" role="group" aria-label={`Paramètres de ${courbe.nom}`}>
+    <div className="params" role="group" aria-label={`Paramètres de ${fonction ? courbe.nom : lecture.ok ? 'la courbe' : courbe.nom}`}>
       <p className="params-titre">
-        Paramètres de <MathInline tex={courbe.nom} /> : {noms.join(', ')}
+        Paramètres de {fonction || !lecture.ok ? <MathInline tex={courbe.nom} /> : <MathInline tex={lecture.latex} />} : {noms.join(', ')}
       </p>
       {noms.map((n) => {
         const p = params[n]
@@ -327,7 +331,7 @@ function xDepart(page: PageBlanche, prefere = 1): number {
 export function OngletTangente({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
-  const courbes = elements.filter(estGenre('courbe'))
+  const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
   const [choix, setChoix] = useChoixCourbe(courbes)
   const c = courbes.find((k) => k.id === choix)
   if (!c) return <p className="traceur-aide">Trace d’abord une courbe (onglet Courbes) : la tangente se pose ensuite en touchant la courbe.</p>
@@ -383,7 +387,7 @@ export function OngletTangente({ annotations, page }: { annotations: MagasinAnno
 export function OngletAire({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
-  const courbes = elements.filter(estGenre('courbe'))
+  const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
   const [choix, setChoix] = useChoixCourbe(courbes)
   const c = courbes.find((k) => k.id === choix)
   if (!c) return <p className="traceur-aide">Trace d’abord une courbe (onglet Courbes).</p>
@@ -661,7 +665,7 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
   let rang = 0
   for (const c of courbes) {
     const v = valeursCourbe(c, maintenant)
-    if (!v || !c.params) continue
+    if (!v || !c.params || !estFonction(c)) continue
     // Valeurs arrondies comme le curseur (pas du paramètre, une décimale de plus pendant l'animation).
     const affichees = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(texteParametre(x, c.params![k].pas, estAnimee(c) && c.animation?.nom === k ? 1 : 0).replace(',', '.').replace('−', '-'))]))
     const sub = latexSubstitue(c.saisie, page.angle, affichees)
@@ -709,8 +713,11 @@ export function PoigneesTraceur({
   const tangentes = elements.filter(estGenre('tangente'))
   const aires = elements.filter(estGenre('aire'))
   const points = elements.filter(estGenre('point'))
-  const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && courbes.length > 0
-  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe)) return null
+  const fonctions = courbes.filter(estFonction)
+  const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && fonctions.length > 0
+  // Point M d'une conique (rayons focaux cochés) : il glisse sur la courbe.
+  const coniquesM = courbes.filter((c) => c.sorte === 'equation' && c.commentaires?.foyers)
+  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !coniquesM.length)) return null
   const r = repereVue(blanche)
   const v = vueDe(blanche)
   const g = graduations(v)
@@ -744,7 +751,7 @@ export function PoigneesTraceur({
   return (
     <svg className="traceur-poignees" width={1280} height={720} viewBox="0 0 1280 720">
       {toucherCourbe &&
-        courbes.map((c) => {
+        fonctions.map((c) => {
           const { polylignes } = traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
           const d = polylignes.map((l) => `M ${l.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')}`).join(' ')
           return (
@@ -788,6 +795,54 @@ export function PoigneesTraceur({
           </circle>
         )),
       )}
+      {coniquesM.map((c) => {
+        const valeurs = valeursCourbe(c)
+        const k = coniqueDe(lireCourbeElement(c, blanche.angle, valeurs), blanche.angle, valeurs)
+        const el = k && elementsConique(k)
+        if (!k || !el?.rayons) return null
+        const M = pointSurConique(k, c.pointM)
+        if (!M) return null
+        return (
+          <circle
+            key={`m${c.id}`}
+            className="poignee projection-interactif poignee-m"
+            cx={versPxX(M[0], r)}
+            cy={versPxY(M[1], r)}
+            r={rayon}
+            onPointerDown={(e) => {
+              if (e.pointerType === 'mouse' && e.button !== 0) return
+              e.stopPropagation()
+              e.preventDefault()
+              const avant = c
+              let dernier = c
+              const pts = pointsConique(k, 2880)
+              suivrePointeur(
+                e,
+                (ev) => {
+                  const [mx, my] = ecranVersRepere(v, versDiapo(ev.clientX, ev.clientY))
+                  let best = pts[0]
+                  let d = Infinity
+                  for (const q of pts) {
+                    const dd = Math.hypot(versPxX(q[0], r) - versPxX(mx, r), versPxY(q[1], r) - versPxY(my, r))
+                    if (dd < d) {
+                      d = dd
+                      best = q
+                    }
+                  }
+                  dernier = { ...c, pointM: [best[0], best[1]] }
+                  annotations.remplacer(page, dernier)
+                },
+                () => {
+                  if (dernier !== avant) annotations.noterModif(page, avant)
+                },
+              )
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <title>Glisser le point M sur la courbe</title>
+          </circle>
+        )
+      })}
       {points.map((p) => (
         <circle
           key={p.id}
