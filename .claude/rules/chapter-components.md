@@ -60,8 +60,13 @@ Composants :
   n sur N » + durée + barre de position + « Continuer : titre › » / « Commencer », « k / N points compris »),
   `ListeEtapes` (parties, pastille lue ✓ / en cours / numéro, pastilles « en cours » et « à revoir » — prop `aRevoir`,
   calculée par `ChapterPage` depuis `suiviChapitres.ts` —, `aria-current="step"`, durée ; variante `cote` pour la
-  colonne de gauche d'une étape sur ordinateur), `LienVue` (vrai `<a href="#…">` intercepté). `FinEtape.tsx` : fin de
-  l'étape affichée (« Tu as fini le point n », M'entraîner sur ce point, Point suivant). Vocabulaire « point » (jamais
+  colonne de gauche d'une étape sur ordinateur ; prop `pasCompris` : ligne rose « pas encore compris »), `LienVue` (vrai
+  `<a href="#…">` intercepté). `FinEtape.tsx` : fin de l'étape affichée (« Tu as fini le point n », « Tout est clair dans
+  ce point ? », M'entraîner sur ce point, Point suivant ; exporte `LienGenerateur`, option `nouvelOnglet`).
+  `PanneauPasCompris.tsx` (+ `pasCompris.css`) : panneau « Qu'est-ce qui coince ? » de « Je n'ai pas compris ce point »,
+  chargé à la demande par `ChapterPage` (état `pasCompris` relu à `pasCompris:modifie` / `storage`, `marquer` qui retire
+  aussi le point des « pas encore compris », `?aides=1#section` ouvre le panneau) — détail : `cote-eleve.md`, « Je n'ai
+  pas compris ce point ». Vocabulaire « point » (jamais
   « étape » pour une section, côté élève) : `content-authoring.md`, « Vocabulaire : « point » ». Détail : `cote-eleve.md`,
   « Côté élève plus clair ».
 - `ContenuEtape.tsx` — contenu d'une étape (et de l'intro « Avant de commencer », repliée sur la

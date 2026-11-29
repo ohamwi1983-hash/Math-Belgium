@@ -15,6 +15,8 @@ import { CompteurClasse } from './HeuresEffectives'
 import { ListeARendre } from './DevoirsARendre'
 import { devoirsEntre } from '../../lib/carnetDevoirs'
 import { EditeurEleves } from '../participation/EditeurEleves'
+import { CeQuiCoince } from './CeQuiCoince'
+import type { SignalementPasCompris } from '../../lib/pageClasseDonnees'
 
 const SEMAINES_PAR_PAGE = 4
 const SEMAINES_COMPLETES = 2
@@ -35,6 +37,7 @@ export function PageClasse({
   onModifierClasse,
   onSupprimerClasse,
   pageEleves = 'inactive',
+  ceQuiCoince = null,
 }: {
   classe: Classe
   seances: Seance[]
@@ -45,6 +48,8 @@ export function PageClasse({
   onSupprimerClasse: (c: Classe) => void
   /** État de la page de classe des élèves (0010) : lien « Page des élèves » avec son état. */
   pageEleves?: 'publiee' | 'coupee' | 'aucune' | 'inactive'
+  /** « Pas encore compris » signalés sans nom (0014) ; `null` : 0014 pas collée (rien n'apparaît). */
+  ceQuiCoince?: { recevoir: boolean; signalements: SignalementPasCompris[] } | null
 }) {
   const id = useId()
   const ctx = useCarnet()
@@ -151,6 +156,7 @@ export function PageClasse({
         </section>
       )}
 
+      {ceQuiCoince && <CeQuiCoince classeId={classe.id} recevoir={ceQuiCoince.recevoir} signalements={ceQuiCoince.signalements} />}
       <CompteurClasse classe={classe} maintenant={maintenant} />
       <ListeARendre seances={devoirsEntre(seances, dateIso(maintenant), ajouterJours(dateIso(maintenant), 28), classe.id)} titre={`À rendre en ${classe.nom}`} avecClasse={false} avecDate idTitre={`${id}-a-rendre`} />
 

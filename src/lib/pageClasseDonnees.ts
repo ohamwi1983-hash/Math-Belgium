@@ -19,9 +19,20 @@ export interface PageClasseProf extends ReglagesPageClasse {
   code_cree_le: string | null
   contenu: Partial<ContenuPageClasse>
   publie_le: string | null
+  /** « Recevoir les « pas encore compris » de cette classe » (0014) ; `null` : 0014 pas collée. */
+  recevoir_pas_compris: boolean | null
 }
 
 const COLONNES = 'classe_id, code, code_cree_le, publier_interros, publier_devoirs, publier_matiere, publier_heure, publier_nom, contenu, publie_le'
+const COLONNE_0014 = 'recevoir_pas_compris'
+
+/** 0014 pas collée : colonne, table ou fonction de « pas encore compris » inconnue. */
+export function pasComprisAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const code = String(e.code ?? '')
+  const m = String(e.message ?? '')
+  return (['42703', 'PGRST204', 'PGRST205', 'PGRST202', '42P01', '42883'].includes(code) && /pas_compris/i.test(m)) || (/pas_compris/i.test(m) && /schema cache|could not find|does not exist/i.test(m))
+}
 
 /** 0010 pas appliquée : table ou fonction inconnue de PostgREST / Postgres. */
 export function pageClasseAbsente(erreur: unknown): boolean {
@@ -61,13 +72,16 @@ function lireLigne(l: Record<string, unknown>): PageClasseProf {
     publier_nom: bool('publier_nom'),
     contenu: l.contenu && typeof l.contenu === 'object' ? (l.contenu as Partial<ContenuPageClasse>) : {},
     publie_le: typeof l.publie_le === 'string' ? l.publie_le : null,
+    recevoir_pas_compris: typeof l.recevoir_pas_compris === 'boolean' ? l.recevoir_pas_compris : null,
   }
 }
 
 export type PagesClasse = { actif: true; pages: PageClasseProf[] } | { actif: false; pages: [] }
 
 export async function chargerPagesClasse(c: SupabaseClient): Promise<PagesClasse> {
-  const { data, error } = await c.from('pages_classe').select(COLONNES)
+  let { data, error } = await c.from('pages_classe').select(`${COLONNES}, ${COLONNE_0014}`)
+  // 0014 pas collée : on relit sans la colonne (l'option reste cachée).
+  if (error && pasComprisAbsent(error)) ({ data, error } = await c.from('pages_classe').select(COLONNES))
   if (error) {
     if (pageClasseAbsente(error)) return { actif: false, pages: [] }
     throw new ErreurPageClasse(error)
@@ -102,7 +116,59 @@ export async function publierContenu(c: SupabaseClient, classeId: string, conten
   return d && typeof d.publie_le === 'string' ? d.publie_le : new Date().toISOString()
 }
 
+/* ------------------------------------------------------- « pas encore compris » (0014, professeur) */
+
+/** « Recevoir les « pas encore compris » de cette classe » (désactivé d'office). */
+export async function enregistrerPasCompris(c: SupabaseClient, classeId: string, recevoir: boolean): Promise<void> {
+  const { error } = await c.from('pages_classe').update({ recevoir_pas_compris: recevoir }).eq('classe_id', classeId)
+  if (error) throw new ErreurPageClasse(error)
+}
+
+/** Un signalement reçu : jamais de nom, d'identifiant, de question ni de résultat. */
+export interface SignalementPasCompris {
+  classe_id: string
+  /** `niveau/slug`. */
+  chapitre: string
+  section: string
+  reponse: 'mot' | 'exemple' | 'avant' | 'sais-pas' | null
+  /** AAAA-MM-JJ. */
+  jour: string
+}
+
+export type SignalementsPasCompris = { actif: true; lignes: SignalementPasCompris[] } | { actif: false; lignes: [] }
+
+const REPONSES = new Set(['mot', 'exemple', 'avant', 'sais-pas'])
+
+/** Signalements des `jours` derniers jours (les siens seulement : RLS). `{ actif: false }` sans 0014 (rien n'apparaît). */
+export async function chargerSignalements(c: SupabaseClient, depuis: string): Promise<SignalementsPasCompris> {
+  const { data, error } = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour').gte('jour', depuis)
+  if (error) {
+    if (pasComprisAbsent(error) || pageClasseAbsente(error)) return { actif: false, lignes: [] }
+    throw new ErreurPageClasse(error)
+  }
+  const lignes: SignalementPasCompris[] = []
+  for (const l of (data ?? []) as Record<string, unknown>[]) {
+    if (typeof l.classe_id !== 'string' || typeof l.chapitre !== 'string' || typeof l.section !== 'string' || typeof l.jour !== 'string') continue
+    lignes.push({ classe_id: l.classe_id, chapitre: l.chapitre, section: l.section, reponse: typeof l.reponse === 'string' && REPONSES.has(l.reponse) ? (l.reponse as SignalementPasCompris['reponse']) : null, jour: l.jour.slice(0, 10) })
+  }
+  return { actif: true, lignes }
+}
+
 /* ------------------------------------------------------------------------------------- élève */
+
+/**
+ * « Prévenir sans mon nom » (bouton explicite de l'élève, jamais coché d'office) : code de classe, chapitre, point,
+ * réponse choisie — rien d'autre (le jour est posé par la base). La fonction ne répond rien (même réponse qu'un code
+ * inconnu ou une classe qui n'a pas activé l'option : rien à deviner). `false` : pas envoyé (réseau, serveur).
+ */
+export async function signalerPasCompris(c: SupabaseClient, code: string, chapitre: string, section: string, reponse: string | null): Promise<boolean> {
+  try {
+    const { error } = await c.rpc('signaler_pas_compris', { p_code: code, p_chapitre: chapitre, p_section: section, p_reponse: reponse })
+    return !error
+  } catch {
+    return false
+  }
+}
 
 export type LecturePageClasse = ReponsePageClasse | { statut: 'absente' } | { statut: 'injoignable' }
 

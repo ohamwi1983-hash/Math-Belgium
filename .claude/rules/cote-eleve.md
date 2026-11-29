@@ -10,6 +10,8 @@ paths:
   - "src/components/SiteHeader.tsx"
   - "index.html"
   - "src/lib/suivi*"
+  - "src/lib/pasCompris.ts"
+  - "src/components/chapter/PanneauPasCompris.tsx"
   - "src/lib/planRevision*"
   - "src/routes/{Suivi,PlanRevision}*"
   - "src/components/suivi/**"
@@ -796,3 +798,76 @@ panneau « Aa » (aperçu « Suites, point 1 »), `/classe` (« points lus »), 
 4e ch. 6 « (voir « … », point 1) »). Projection, espace professeur et renvois « § n » / « section n » des générateurs :
 passés à « point » le même jour (voir `content-authoring.md`, « Vocabulaire »).
 
+
+## « Je n'ai pas compris ce point » (décision du professeur du 29/11/2026 — TOUT retenu, planches 1 à 5)
+
+Maquettes `maquette-pas-compris/1-fin-du-point` … `5-option-professeur` (point 4 de 4e « Statistique descriptive »). Côté
+élève, **tout reste sur l'appareil** ; seule exception : le bouton explicite « Prévenir sans mon nom » de l'option du
+professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris » : l'option du professeur (0014) »).
+
+- **Fin du point** (`FinEtape.tsx`, planche 1) : juste sous « Tu as fini le point n », bloc « Tout est clair dans ce
+  point ? » — « ✓ Oui, j'ai compris » (= « J'ai compris » de la barre : `marquer(id, true)`) / « Pas encore » (ouvre le
+  panneau, `aria-haspopup="dialog"`). Point déjà compris : « ✓ Compris » à la place (la question ne revient pas). Rien
+  n'est obligatoire. Boutons ≥ 52 px, vert / rose (`--good` / `--rose`), styles en fin de `guideEleve.css` (`ge-clair*`).
+- **Panneau** (`components/chapter/PanneauPasCompris.tsx` + `pasCompris.css`, chargé par `lazy` à la première ouverture,
+  monté par `ChapterPage` pour le point affiché, `key` = id du point) : `<dialog>` + `showModal()` (focus piégé, Échap,
+  clic sur le voile, focus rendu au bouton d'origine) ; feuille du bas (92 dvh) sur téléphone, 560 px à droite dès 900 px
+  (comme « Je bloque ») ; tout sous `SansMotsDuCours` (pas de bulle dans un dialogue modal) et liens nommés en nouvel
+  onglet (`ModeLiensChapitre`). En-tête : « Point n · titre court » (ou « ‹ Retour » dans une aide), « Écouter »
+  (`lire(phrasesDe(corps), { source })`, seulement si la synthèse existe ; « Arrêter » pendant SA lecture ; arrêtée au
+  changement d'écran et à la fermeture), « Fermer ». Écrans :
+  - « Pas de souci. Qu'est-ce qui coince ? » — 🔤 Un mot que je ne comprends pas (sous-titre : trois mots du cours du
+    point « « rang », « médiane », « quartile »… »), 🧮 L'exemple : je ne vois pas d'où vient le calcul, 🧱 Il me manque
+    quelque chose d'avant, 🤷 Je ne sais pas dire quoi ;
+  - **Un mot** : « Les mots du cours de ce point » = `chapter.lexique` filtré par `etape === section.id`, en accordéon
+    (bouton `aria-expanded`, définition + exemple), le premier ouvert, 5 puis « + n autres mots » ; sans mots du cours :
+    « L'essentiel de ce point » ;
+  - **L'exemple** : `lib/exempleJeBloque.ts::exempleDuPoint(section)` — même règle que « Je bloque » (exemple le plus
+    proche de la carte du premier générateur ; sans générateur, le dernier exemple du point ; jamais une démonstration) —
+    rendu par `ExemplePasAPas` / `ExempleLibrePasAPas` (une étape à la fois, « Écouter l'étape ») ; sans exemple :
+    « L'essentiel » ;
+  - **Avant** : « Ce point s'appuie sur… » — d'abord les points d'avant du MÊME chapitre (`prerequisChapitre.ts::
+    pointsDAvant` : entrées `utilise` vers ce chapitre et liens nommés `[[…#section]]` du point, sinon les deux points
+    précédents), carte « Ce chapitre · point n », titre court, « L'essentiel » en rappel ; puis les entrées `utilise`
+    d'autres chapitres (« « Chapitre » · point n », `phrasesRappel`) ; « Revoir le point n ↗ » en nouvel onglet ; premier
+    point sans prérequis : phrase + « L'essentiel » ;
+  - **Je ne sais pas dire quoi** : mini-parcours (barre de 2 ou 3 segments, « 1 sur 3 · L'essentiel en 3 phrases ») —
+    `section.enTroisPhrases` (champ de contenu, voir `content-authoring.md` ; absent : « L'essentiel »), puis l'exemple
+    guidé, puis un exercice du premier générateur du point (`LienGenerateur nouvelOnglet` de `FinEtape.tsx`) ; une étape
+    sans contenu est sautée ;
+  - pied de chaque aide : « Ça va mieux ? » — **Oui, c'est clair** → point compris + « Super ! Le point n est compris. »,
+    « Pour en être sûr, fais un exercice maintenant. » (premier générateur) et « Revenir au cours » ; **Pas encore** →
+    point gardé « pas encore compris » (avec la réponse choisie) et écran « Ce n'est pas grave. On le garde pour plus
+    tard. » : encadré rose « Ce qui se passe », « Ta question pour ton professeur (si tu veux) » (`textarea` libre, jamais
+    filtré, gardé à chaque frappe), « 🔒 Gardée sur cet appareil… », éventuellement « Prévenir ton professeur ? » (ci-dessous),
+    « C'est noté ».
+- **Option du professeur, côté élève** (planche 5) : le bloc « Prévenir ton professeur ? » n'apparaît que si un code de
+  classe est gardé (`classe:code`) ET que la version gardée de la page de classe (`classe:derniere`) dit `pas_compris: true`
+  (`PageEleve.pasCompris`, posé par `lire_page_classe` de 0014). Bouton « Prévenir sans mon nom » (jamais coché d'office) →
+  `pageClasseDonnees.ts::signalerPasCompris(client, code, 'niveau/slug', section, réponse)` (client chargé au clic) →
+  « C'est envoyé, sans ton nom. » ; une fois par point et par appareil (« Déjà signalé », bouton désactivé) ; échec réseau :
+  « Pas envoyé : vérifie ta connexion, puis réessaie. ». ENVOYÉ : code, chapitre, point, réponse (le jour est posé par la
+  base) ; JAMAIS : nom, identifiant, question, résultats.
+- **État local** (`lib/pasCompris.ts`) : clé `pasCompris:v1` = `{ v: 1, p: { "niveau/slug#section": { t, r?, q? } }, s:
+  [clés signalées] }` ; lecture tolérante (`lireEtatPasCompris`), fonctions PURES (`avecPasCompris`, `avecQuestion`,
+  `sansPasCompris`, `avecSignale`, `sectionsPasComprises`, `regrouperSignalements` pour la carte du professeur) puis
+  écritures protégées (`marquerPasCompris`, `noterQuestion`, `oublierPasCompris`, `noterSignale`, `effacerPasCompris`),
+  événement `pasCompris:modifie` + `storage` (`ecouterPasCompris`). Marquer un point compris (barre, fin du point, panneau,
+  Ma progression) le retire de la liste ; la trace « déjà signalé » reste.
+- **Liste des points** (`ListeEtapes`, prop `pasCompris`) : ligne rose, pastille du numéro cerclée de rose et pastille
+  « pas encore compris » sous le titre (prioritaire sur « à revoir », qui vient des exercices) ; légende complétée dès
+  qu'un point du chapitre est gardé. Colonne de gauche d'un point : ligne rose sans pastille.
+- **Ma progression** (`SuiviPage`) : bloc rose « Pas encore compris » en tête du chapitre (« Point n · titre », « Ta
+  question : « … » », **Réessayer les aides** = `/{niveau}/{slug}?aides=1#section` — `ChapterPage` ouvre le panneau puis
+  retire `aides` de l'adresse —, **C'est bon, j'ai compris** = `parcoursChapitre.ts::marquerCompris` + oublier) ; ces
+  points ne sont pas répétés dans « À retravailler ». « Effacer ma progression… » : case « Les points « pas encore compris »
+  et mes questions » (cochée d'office).
+- **Ma progression et plan, logique** : `suiviChapitre(…, pasCompris?)` (6e paramètre facultatif : sans lui, rien ne
+  change) — `SuiviEtape.pasCompris`, ton `retravailler`, pourquoi « Tu as dit « pas encore compris ». » (+ les ratés),
+  `pasEncoreCompris(c)` ; plan : `EtapePlan.pasCompris?` et `planRevision.ts::estARetravailler` (3 exercices au lieu de 2,
+  relecture gardée, priorité dans les jours de mélange et « l'essentiel ») ; `PlanRevisionPage` passe les points gardés et
+  affiche la pastille rose dans la liste des points et sur la ligne d'un jour à venir.
+- **Tests** : `node scripts/tester-pas-compris.mjs` (esbuild + node, 7 tests : état, Ma progression, points d'avant, exemple
+  du point sur tous les chapitres, page de classe, carte du professeur) ; `scripts/tester-plan-revision.mts` (20e test :
+  point « pas encore compris ») ; Playwright `scripts/verif-espace/verif-pas-compris.mjs <build de test>` (iPhone 13 et
+  1 280 px, clair et sombre, élève et professeur, sans 0014 : 327 vérifications, 0 erreur console, `scrollWidth` = largeur).

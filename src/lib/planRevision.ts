@@ -35,6 +35,14 @@ export interface EtapePlan {
   cartesARevoir: number
   /** Étape « À retravailler » dans Mon suivi : un exercice de plus quand le temps le permet. */
   aRetravailler: boolean
+  /** Point gardé « pas encore compris » par l'élève (« Je n'ai pas compris ce point ») : compte comme « à retravailler »
+   * (un exercice de plus et la relecture, priorité dans les jours de mélange et l'essentiel). Facultatif. */
+  pasCompris?: boolean
+}
+
+/** « À retravailler » pour le plan : d'après Ma progression, ou gardé « pas encore compris » par l'élève. */
+export function estARetravailler(e: Pick<EtapePlan, 'aRetravailler' | 'pasCompris'>): boolean {
+  return e.aRetravailler || !!e.pasCompris
 }
 
 export interface ReglagesPlan {
@@ -173,7 +181,7 @@ function tachesEtape(jour: Jour, e: EtapePlan, nbEx: number, relire: boolean): T
 /** Apprentissage d'un groupe d'étapes un même jour : le plus complet qui tient dans le budget. */
 function apprendre(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
   const essais: { ex: (e: EtapePlan) => number; relire: boolean }[] = [
-    { ex: (e) => (e.aRetravailler ? 3 : 2), relire: true },
+    { ex: (e) => (estARetravailler(e) ? 3 : 2), relire: true },
     { ex: () => 2, relire: true },
     { ex: () => 1, relire: true },
     { ex: () => 1, relire: false },
@@ -187,7 +195,7 @@ function apprendre(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
   // elles (les étapes à retravailler gardent le leur le plus longtemps) ; les autres exercices
   // viendront l'avant-veille (évaluation blanche) et dans les jours de mélange.
   const nbEx = new Map(etapes.map((e) => [e.cle, 1]))
-  const retrait = [...etapes.filter((e) => !e.aRetravailler).reverse(), ...etapes.filter((e) => e.aRetravailler).reverse()]
+  const retrait = [...etapes.filter((e) => !estARetravailler(e)).reverse(), ...etapes.filter((e) => estARetravailler(e)).reverse()]
   for (const e of retrait) {
     nbEx.set(e.cle, 0)
     dernier = etapes.flatMap((x) => tachesEtape(jour, x, nbEx.get(x.cle) ?? 0, false))
@@ -199,7 +207,7 @@ function apprendre(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
 /** Jour de mélange : exercices des étapes, celles à retravailler d'abord, à tour de rôle. */
 function melanger(jour: Jour, etapes: EtapePlan[], minutes: number, decalage: number): Tache[] {
   if (etapes.length === 0) return []
-  const ordre = [...etapes.filter((e) => e.aRetravailler), ...etapes.filter((e) => !e.aRetravailler)]
+  const ordre = [...etapes.filter((e) => estARetravailler(e)), ...etapes.filter((e) => !estARetravailler(e))]
   const tournant = ordre.map((_, i) => ordre[(i + decalage) % ordre.length])
   const parEtape = new Map<string, number>()
   let reste = minutes
@@ -229,7 +237,7 @@ function essentiel(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
   const aRevoir = etapes.reduce((s, e) => s + e.cartesARevoir, 0)
   const cartes = aRevoir > 0 ? aRevoir : etapes.reduce((s, e) => s + e.cartes, 0)
   if (cartes > 0) t.push({ id: `${jour}:revoir`, type: 'cartesRevoir', minutes: Math.min(MINUTES_VEILLE, minutesCartes(cartes)), nombre: cartes })
-  const prioritaires = [...etapes.filter((e) => e.aRetravailler), ...etapes.filter((e) => !e.aRetravailler)]
+  const prioritaires = [...etapes.filter((e) => estARetravailler(e)), ...etapes.filter((e) => !estARetravailler(e))]
   for (const e of prioritaires) {
     const cout = e.generateurs.length ? MINUTES_EXERCICE : MINUTES_EXEMPLE
     if (total(t) + cout > budget + SURPLUS_MAX && t.some((x) => x.type !== 'cartesRevoir')) break

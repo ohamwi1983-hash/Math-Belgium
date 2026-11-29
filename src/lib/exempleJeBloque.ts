@@ -36,11 +36,8 @@ function pourAllerPlusLoin(b: Extract<Block, { kind: 'exemple' | 'exempleLibre' 
   return /pour aller plus loin/i.test(b.kind === 'exemple' ? (b.badge ?? '') : (b.label ?? ''))
 }
 
-export function cibleJeBloque(chapter: ChapterContent, generatorId: string): CibleJeBloque | null {
-  const index = chapter.sections.findIndex((s) => s.blocks.some((b) => b.kind === 'entrainement' && b.generatorId === generatorId))
-  if (index < 0) return null
-  const section = chapter.sections[index]
-  const carte = section.blocks.findIndex((b) => b.kind === 'entrainement' && b.generatorId === generatorId)
+/** L'exemple résolu le plus proche du bloc `carte` de la section (règle ci-dessus). */
+function exempleProche(section: ChapterSection, carte: number): CibleJeBloque['bloc'] {
   let bloc: CibleJeBloque['bloc'] = null
   let distance = Infinity
   section.blocks.forEach((b, i) => {
@@ -51,5 +48,23 @@ export function cibleJeBloque(chapter: ChapterContent, generatorId: string): Cib
       bloc = b
     }
   })
-  return { section, numero: index + 1, bloc, prerequis: prerequisJeBloque(section, generatorId) }
+  return bloc
+}
+
+export function cibleJeBloque(chapter: ChapterContent, generatorId: string): CibleJeBloque | null {
+  const index = chapter.sections.findIndex((s) => s.blocks.some((b) => b.kind === 'entrainement' && b.generatorId === generatorId))
+  if (index < 0) return null
+  const section = chapter.sections[index]
+  const carte = section.blocks.findIndex((b) => b.kind === 'entrainement' && b.generatorId === generatorId)
+  return { section, numero: index + 1, bloc: exempleProche(section, carte), prerequis: prerequisJeBloque(section, generatorId) }
+}
+
+/**
+ * « Je n'ai pas compris ce point » (29/11/2026) : l'exemple guidé d'un POINT, même choix que « Je bloque » — celui de
+ * la carte de son premier générateur (`cibleJeBloque`) ; sans générateur, le plus proche de la fin du point (le
+ * dernier exemple lu), jamais une démonstration, « Pour aller plus loin » seulement s'il n'y en a pas d'autre.
+ */
+export function exempleDuPoint(section: ChapterSection): CibleJeBloque['bloc'] {
+  const carte = section.blocks.findIndex((b) => b.kind === 'entrainement')
+  return exempleProche(section, carte >= 0 ? carte : section.blocks.length)
 }

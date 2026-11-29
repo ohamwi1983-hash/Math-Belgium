@@ -148,6 +148,9 @@ export interface PageEleve {
   interros: InterroPubliee[] | null
   devoirs: DevoirPublie[] | null
   seances: SeancePubliee[] | null
+  /** Le professeur reçoit les « pas encore compris » de cette classe (0014 : `recevoir_pas_compris`) : le bouton
+   * « Prévenir sans mon nom » n'apparaît chez l'élève que dans ce cas. Faux sans 0014. */
+  pasCompris: boolean
 }
 
 export type ReponsePageClasse =
@@ -320,6 +323,7 @@ export function lireReponsePageClasse(brut: unknown): ReponsePageClasse | null {
       interros: 'interros' in o ? lireInterros(o.interros) : null,
       devoirs: 'devoirs' in o ? lireDevoirs(o.devoirs) : null,
       seances: 'seances' in o ? lireSeances(o.seances) : null,
+      pasCompris: o.pas_compris === true,
     },
   }
 }
@@ -497,6 +501,7 @@ export function garderPage(code: string, recue: PageEleve, recueLe: Date): PageE
     ...(page.interros ? { interros: page.interros } : {}),
     ...(page.devoirs ? { devoirs: page.devoirs } : {}),
     ...(page.seances ? { seances: page.seances } : {}),
+    ...(page.pasCompris ? { pas_compris: true } : {}),
   }
   try {
     localStorage.setItem(CLE_DERNIERE_PAGE, JSON.stringify({ code, recueLe: recueLe.toISOString(), page: brute }))
