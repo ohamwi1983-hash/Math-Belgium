@@ -31,6 +31,10 @@ Maquettes en 5 planches du 29/11/2026 (point 4 de 4e « Statistique descriptive 
 
 ## 3. Professeur : projection (TOUT retenu, maquettes d'abord)
 
+- Maquettes du lot 2 montrées le 29/11/2026 (`scratchpad/maquette-projection-2/`). Toutes les planches acceptées avec les recommandations (29/11/2026), sauf cache et loupe ; on procède planche par
+  planche. Ajouts du professeur : tableau à double
+  entrée — nombre de lignes et de colonnes au choix ; cercle trigonométrique — aussi tangente et cotangente (axes
+  x = 1 et y = 1, chacun à afficher ou non, « pas défini » quand il le faut ; degrés seulement en 4e).
 - Gabarits : boîte à moustaches vierge, tableau à double entrée (totaux calculés), cercle trigonométrique vierge,
   fonds de page (quadrillage, repère vierge, papier pointé).
 - Traceur : suites (termes en points + toile d'araignée), tableau de valeurs relié à la courbe ; courbes d'équation
@@ -41,5 +45,5 @@ Maquettes en 5 planches du 29/11/2026 (point 4 de 4e « Statistique descriptive 
   (ax + by + cz = d, translucides) ; positions relatives et intersections calculées ; solides (cube, pavé, pyramide,
   tétraèdre) et section par un plan ; vues de face / dessus / côté ; regarder ce que les générateurs d'espace
   (solides 3D) permettent de réutiliser.
-- Diapos : cache à dévoiler, loupe, texte tapé (formule rendue) et formes (rectangle, cercle, flèche).
+- Diapos : texte tapé (formule rendue) et formes (rectangle, cercle, flèche). Cache à dévoiler et loupe REFUSÉS (29/11/2026).
 - Rien de retenu côté professeur hors projection (rituel, question flash, calendrier, rattrapage, cotes : refusés).
