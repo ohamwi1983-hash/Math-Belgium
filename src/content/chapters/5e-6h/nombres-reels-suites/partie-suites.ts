@@ -48,6 +48,11 @@ export const sectionsSuites: ChapterSection[] = [
       R`On la définit par une **formule explicite** ($u_n$ en fonction de $n$) ou **par récurrence** (un terme en fonction du précédent, avec le premier terme). Quelques termes ne suffisent jamais à prouver une formule : c'est une conjecture.`,
       R`Récurrente affine $u_{n+1} = a\,u_n + b$, avec $a \neq 1$ : le point fixe $L = \dfrac{b}{1-a}$ vérifie $L = aL + b$, et l'écart $u_n - L$ est multiplié par $a$ à chaque pas. Si $|a| > 1$, toute erreur sur $u_1$ explose.`,
     ],
+    enTroisPhrases: [
+      'Une **suite numérique** est une liste de nombres numérotés : $u_1$, $u_2$, $u_3$, et ainsi de suite.',
+      'On la définit par une **formule explicite** ou **par récurrence**, à partir du terme précédent.',
+      'Quelques termes ne prouvent jamais une formule : c\'est seulement une conjecture.',
+    ],
     cartes: [
       { question: R`$u_1 = 2$ et $u_{n+1} = \dfrac{u_n}{1+u_n}$ : premiers termes ?`, reponse: R`$2$ ; $\dfrac{2}{3}$ ; $\dfrac{2}{5}$ ; $\dfrac{2}{7}$ : on conjecture $u_n = \dfrac{2}{2n-1}$.` },
       { question: R`$u_n = n^2 + 3n$ : que vaut $u_{n+1}$ ?`, reponse: R`$(n+1)^2 + 3(n+1) = n^2 + 5n + 4$, et non $u_n + 1$.` },
@@ -385,6 +390,11 @@ export const sectionsSuites: ChapterSection[] = [
       R`Chaque terme (sauf le premier) est la **moyenne arithmétique** de ses deux voisins. Somme des $n$ premiers termes : $S_n = \dfrac{n(u_1+u_n)}{2}$ ; de $u_p$ à $u_n$, il y a $n - p + 1$ termes.`,
       R`$\sum\limits_{i=1}^{n} u_i$ se lit « somme, pour $i$ allant de $1$ à $n$, de $u_i$ ». Une somme se coupe en morceaux et un facteur constant sort du $\Sigma$, mais $\sum\limits_{i=1}^{n} c = nc$.`,
     ],
+    enTroisPhrases: [
+      'Dans une suite **arithmétique**, on ajoute toujours la même raison $r$.',
+      'Son terme général est $u_n = u_1 + (n-1)r$ ; ses points sont alignés.',
+      'La somme des $n$ premiers termes vaut $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
+    ],
     cartes: [
       { question: R`$u_7 = 25$ et $u_{12} = 45$ : raison et premier terme ?`, reponse: R`$5r = 20$, donc $r = 4$ et $u_1 = 25 - 6 \times 4 = 1$.` },
       { question: R`Combien de termes de $u_5$ à $u_{20}$ ?`, reponse: R`$20 - 5 + 1 = 16$ termes, et non $15$.` },
@@ -627,6 +637,11 @@ export const sectionsSuites: ChapterSection[] = [
       R`Une suite est **géométrique** de raison $q \neq 0$ si $u_n \neq 0$ et $u_{n+1} = q\,u_n$ pour tout $n \in \mathbb{N}_0$ : $u_n = u_1\,q^{n-1}$ et $\dfrac{u_m}{u_n} = q^{m-n}$. Trois termes consécutifs vérifient $b^2 = ac$.`,
       R`Somme des $n$ premiers termes, pour $q \neq 1$ : $S_n = u_1\,\dfrac{1-q^n}{1-q}$, obtenue en calculant $S_n - qS_n$ ; si $q = 1$, $S_n = n\,u_1$.`,
       R`Insérer $k$ termes entre $a$ et $b$, c'est résoudre $q^{k+1} = \dfrac{b}{a}$ ; avec un exposant pair, deux raisons opposées sont possibles. Une suite géométrique de raison $q > 1$ finit toujours par dépasser une suite arithmétique.`,
+    ],
+    enTroisPhrases: [
+      'Dans une suite **géométrique**, on multiplie toujours par la même raison $q$.',
+      'Son terme général est $u_n = u_1\\,q^{n-1}$.',
+      'Pour $q \\neq 1$, la somme des $n$ premiers termes vaut $S_n = u_1\\,\\dfrac{1-q^n}{1-q}$.',
     ],
     cartes: [
       { question: R`$u_2 = 392$ et $u_5 = 49$ : raison et premier terme ?`, reponse: R`$q^3 = \dfrac{49}{392} = \dfrac{1}{8}$, donc $q = \dfrac{1}{2}$ et $u_1 = 784$.` },
@@ -1002,6 +1017,11 @@ export const sectionsSuites: ChapterSection[] = [
       R`Arithmétique : $+\infty$ si $r > 0$, $-\infty$ si $r < 0$. Géométrique : $0$ si $0 < |q| < 1$, $u_1$ si $q = 1$, $\pm\infty$ (signe de $u_1$) si $q > 1$, pas de limite si $q \leq -1$.`,
       R`Les rapports de deux termes consécutifs de la suite de Fibonacci vérifient $v_{n+1} = 1 + \dfrac{1}{v_n}$ et tendent vers le nombre d'or $\Phi = \dfrac{1+\sqrt{5}}{2}$.`,
     ],
+    enTroisPhrases: [
+      'On regarde de quoi les termes se rapprochent quand $n$ devient très grand.',
+      'Si les termes se rapprochent autant qu\'on veut d\'un réel $\\ell$, la suite est **convergente**.',
+      'Une suite géométrique tend vers 0 si $0 < |q| < 1$ ; si $q \\leq -1$, elle n\'a pas de limite.',
+    ],
     cartes: [
       { question: R`Que signifie $|u_n - \ell| < \varepsilon$ sur un graphique ?`, reponse: R`Le point $(n\,;u_n)$ est dans la bande horizontale comprise entre $\ell - \varepsilon$ et $\ell + \varepsilon$.` },
       { question: R`$u_n = 2 + \dfrac{1}{n}$ : à partir de quel rang a-t-on $|u_n - 2| < 0{,}01$ ?`, reponse: R`$\dfrac{1}{n} < 0{,}01 \iff n > 100$ : $m = 100$.` },
@@ -1316,6 +1336,11 @@ export const sectionsSuites: ChapterSection[] = [
       R`La somme de tous les termes d'une suite est, par définition, la limite (si elle existe) de ses sommes partielles $S_n = u_1 + \ldots + u_n$ ; elle se note $\sum\limits_{i=1}^{+\infty} u_i$.`,
       R`Suite géométrique avec $0 < |q| < 1$ : $\sum\limits_{i=1}^{+\infty} u_i = \dfrac{u_1}{1-q}$. Si $|q| \geq 1$ (et $u_1 \neq 0$), la somme infinie n'est pas un réel ; une suite arithmétique non nulle donne $+\infty$ ou $-\infty$.`,
       R`Des termes qui tendent vers $0$ ne suffisent pas : la série harmonique $1 + \dfrac{1}{2} + \dfrac{1}{3} + \ldots$ tend vers $+\infty$. Une suite qui décroît ne tend pas forcément vers $0$ (carré tournant).`,
+    ],
+    enTroisPhrases: [
+      'On additionne tous les termes d\'une suite, sans fin.',
+      'Pour une suite géométrique avec $0 < |q| < 1$, cette somme vaut $\\dfrac{u_1}{1-q}$.',
+      'Des termes qui tendent vers 0 ne suffisent pas : $1 + \\dfrac{1}{2} + \\dfrac{1}{3} + \\ldots$ tend vers $+\\infty$.',
     ],
     cartes: [
       { question: R`Que vaut $6 + 2 + \dfrac{2}{3} + \dfrac{2}{9} + \ldots$ ?`, reponse: R`$q = \dfrac{1}{3}$, donc $\dfrac{6}{1 - \frac{1}{3}} = 9$.` },

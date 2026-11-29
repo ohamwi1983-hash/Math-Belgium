@@ -49,6 +49,11 @@ export const sectionsFinance: ChapterSection[] = [
       R`À **intérêts composés**, les intérêts s'ajoutent au capital à la fin de chaque période : $C_n = C_0(1+i)^n$, une suite géométrique de raison $1+i$. La valeur actuelle vaut $C_0 = C_n(1+i)^{-n}$.`,
       R`Le taux se retrouve par une racine $n$-ième, $i = \sqrt[n]{\frac{C_n}{C_0}} - 1$ ; une durée inconnue, par la table de la calculatrice : le premier $n$ qui convient.`,
     ],
+    enTroisPhrases: [
+      'On calcule ce que rapporte un capital placé à la banque.',
+      'À intérêt simple, $C_t = C_0(1+i\\cdot t)$ ; à intérêts composés, $C_n = C_0(1+i)^n$.',
+      'À intérêts composés, les intérêts s\'ajoutent au capital et rapportent à leur tour.',
+    ],
     cartes: [
       { question: R`Intérêt rapporté par $1\,500$ € placés à $2{,}8\,\%$ pendant $68$ jours ?`, reponse: R`$I = 1\,500\cdot 0{,}028\cdot\frac{68}{365} \approx 7{,}82$ €.` },
       { question: 'Pourquoi les valeurs acquises à intérêts composés forment-elles une suite géométrique ?', reponse: R`Chaque période, le capital est multiplié par $1+i$ : $C_{k+1} = C_k + C_k\cdot i = C_k(1+i)$.` },
@@ -379,6 +384,11 @@ export const sectionsFinance: ChapterSection[] = [
       R`Le taux annuel équivalent à un taux périodique s'appelle le **taux réel** : on compare des offres par leurs taux réels.`,
       R`Diviser le taux annuel par $4$ ou par $12$ ne donne pas le taux équivalent : à $2{,}4\,\%$ par an correspond $1{,}024^{\frac{1}{4}} - 1 \approx 0{,}5947\,\%$ par trimestre, pas $0{,}6\,\%$.`,
     ],
+    enTroisPhrases: [
+      'Deux taux sont **équivalents** s\'ils donnent la même somme au bout du même temps.',
+      'Par exemple, $(1+i_{\\text{mensuel}})^{12} = 1+i_{\\text{annuel}}$ ; ce taux annuel est le **taux réel**.',
+      'Piège : diviser le taux annuel par 12 ne donne pas le taux mensuel équivalent.',
+    ],
     cartes: [
       { question: R`Taux réel d'un placement à $0{,}25\,\%$ par mois ?`, reponse: R`$1{,}0025^{12} - 1 \approx 0{,}030416$, soit $3{,}0416\,\%$.` },
       { question: R`Taux semestriel équivalent au taux annuel de $6\,\%$ ?`, reponse: R`$\sqrt{1{,}06} - 1 \approx 0{,}02956$, soit $2{,}956\,\%$.` },
@@ -537,6 +547,11 @@ export const sectionsFinance: ChapterSection[] = [
       R`Des **annuités** sont des versements de même montant $a$ à des dates équidistantes (des **mensualités** s'ils sont mensuels).`,
       R`Valeur acquise au moment du dernier des $n$ versements : $V_n = a\cdot\dfrac{(1+i)^n - 1}{i}$ ; une période plus tard, on multiplie encore par $1+i$.`,
       R`Valeur actuelle, une période avant le premier versement : $V_0 = a\cdot\dfrac{1-(1+i)^{-n}}{i} = V_n(1+i)^{-n}$.`,
+    ],
+    enTroisPhrases: [
+      'Des **annuités** sont des versements égaux, faits à intervalles réguliers.',
+      'Valeur acquise au dernier versement : $V_n = a\\cdot\\dfrac{(1+i)^n - 1}{i}$.',
+      'Valeur actuelle, une période avant le premier versement : $V_0 = V_n(1+i)^{-n}$.',
     ],
     cartes: [
       { question: R`$1\,200$ € versés chaque année pendant cinq ans à $3\,\%$ : valeur au moment du 5e versement ?`, reponse: R`$V_5 = 1\,200\cdot\dfrac{1{,}03^5 - 1}{0{,}03} \approx 6\,370{,}96$ €.` },
@@ -733,6 +748,11 @@ export const sectionsFinance: ChapterSection[] = [
       R`Un **crédit à la consommation** finance les besoins privés d'une personne (un bien, un service) ; le **TAEG** exprime sur un an son coût total, intérêts **et** frais compris.`,
       R`Mensualité d'un capital $C$ remboursé en $n$ mois : $m = \dfrac{C\cdot i}{1-(1+i)^{-n}}$, avec le taux mensuel équivalent $i = (1+\text{TAEG})^{\frac{1}{12}} - 1$.`,
       R`**Coût du crédit** = total des mensualités − montant emprunté. Dans le tableau d'amortissement, les intérêts du mois valent capital restant dû $\times\, i$, et l'amortissement vaut mensualité − intérêts.`,
+    ],
+    enTroisPhrases: [
+      'Un **crédit à la consommation** sert à payer un bien ou un service privé.',
+      'Le **TAEG** donne son coût total sur un an, intérêts **et** frais compris.',
+      '**Coût du crédit** : total des mensualités − montant emprunté.',
     ],
     cartes: [
       { question: R`$10\,000$ € au TAEG de $6{,}4\,\%$, remboursés en $12$ mois : mensualité ?`, reponse: R`$i = 1{,}064^{\frac{1}{12}} - 1 \approx 0{,}5183\,\%$ et $m \approx 861{,}67$ €.` },

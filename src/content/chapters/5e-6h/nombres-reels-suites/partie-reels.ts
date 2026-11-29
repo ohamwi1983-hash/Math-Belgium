@@ -33,6 +33,11 @@ export const sectionsReels: ChapterSection[] = [
       R`Pour démontrer qu'un nombre est irrationnel, on raisonne **par l'absurde** : on le suppose égal à $\dfrac{m}{n}$, on élève à la puissance voulue et on compare les exposants des facteurs premiers des deux membres.`,
       R`$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$ : les irrationnels sont les réels qui ne sont pas rationnels.`,
     ],
+    enTroisPhrases: [
+      'Certains nombres, comme $\\sqrt{2}$ ou $\\pi$, ne s\'écrivent pas comme une fraction.',
+      'Un nombre est **rationnel** s\'il s\'écrit $\\dfrac{m}{n}$, avec $m$, $n$ entiers et $n \\neq 0$ ; sinon, il est **irrationnel**.',
+      'On le prouve **par l\'absurde** : le supposer égal à une fraction mène à une contradiction.',
+    ],
     cartes: [
       { question: R`Pourquoi $m^2 = 2n^2$ n'a-t-elle aucune solution en naturels non nuls ?`, reponse: R`Dans $m^2$, l'exposant de $2$ est pair ; dans $2n^2$, il est impair. Un même nombre n'a qu'une décomposition en facteurs premiers.` },
       { question: R`Plus petit ensemble qui contient $\sqrt[3]{-27}$ ? Et $\sin 30^\circ$ ?`, reponse: R`$\sqrt[3]{-27} = -3 \in \mathbb{Z}$ ; $\sin 30^\circ = \dfrac{1}{2} \in \mathbb{Q}$.` },
@@ -326,6 +331,11 @@ export const sectionsReels: ChapterSection[] = [
       R`Dans la division de $m$ par $n$, les restes sont compris entre $0$ et $n - 1$ : un reste revient forcément, et la période a au plus $n - 1$ chiffres.`,
       R`Une fraction irréductible a une écriture décimale limitée si et seulement si son dénominateur ne contient que les facteurs premiers $2$ et $5$.`,
     ],
+    enTroisPhrases: [
+      'On regarde les chiffres après la virgule d\'un nombre réel.',
+      'Un rationnel a une écriture décimale **limitée** ou **illimitée périodique**.',
+      'Un irrationnel a une écriture décimale **illimitée non périodique** : aucun bloc ne se répète sans fin.',
+    ],
     cartes: [
       { question: R`Écris $0{,}\overline{12}$ sous forme de fraction irréductible.`, reponse: R`Avec $x = 0{,}\overline{12}$ : $100x - x = 12$, donc $x = \dfrac{12}{99} = \dfrac{4}{33}$.` },
       { question: R`Pourquoi la période de $\dfrac{a}{7}$ a-t-elle au plus $6$ chiffres ?`, reponse: R`Les restes possibles sont $1$, $2$, …, $6$ (un reste nul arrête la division) : après au plus $6$ étapes, un reste revient et les chiffres se répètent.` },
@@ -488,6 +498,11 @@ export const sectionsReels: ChapterSection[] = [
       R`Un **axiome** est un énoncé admis sans démonstration ; à partir des axiomes de $\mathbb{R}$ (addition, multiplication, ordre), on démontre toutes les règles de calcul.`,
       R`$\forall$ se lit « pour tout », $\exists$ « il existe » ; l'ordre des quantificateurs change le sens : « $\forall x\ \exists y : y > x$ » est vrai, « $\exists y\ \forall x : y > x$ » est faux.`,
       R`Axiome des intervalles emboîtés : des intervalles fermés emboîtés $[a_n\,;b_n]$ ont toujours au moins un réel commun. C'est lui qui « bouche les trous » de $\mathbb{Q}$, comme celui où se trouve $\Phi$.`,
+    ],
+    enTroisPhrases: [
+      'Un **axiome** est une règle admise sans démonstration.',
+      'À partir des axiomes de $\\mathbb{R}$, on démontre toutes les règles de calcul.',
+      'L\'ordre des symboles $\\forall$ (« pour tout ») et $\\exists$ (« il existe ») change le sens d\'une phrase.',
     ],
     cartes: [
       { question: R`« $\exists y \in \mathbb{R}\ \forall x \in \mathbb{R} : y > x$ » est-il vrai ?`, reponse: R`Faux : un tel $y$ devrait être plus grand que lui-même (prends $x = y$).` },
@@ -684,6 +699,11 @@ export const sectionsReels: ChapterSection[] = [
       R`$|x| = x$ si $x \geq 0$ et $|x| = -x$ si $x < 0$ ; $|x - y|$ est la **distance** entre $x$ et $y$ sur la droite des réels.`,
       R`Pour $r \geq 0$ : $|x - a| \leq r \iff a - r \leq x \leq a + r$. Et $|A| = |B| \iff A = B$ ou $A = -B$.`,
       R`Inégalité triangulaire : $|x + y| \leq |x| + |y|$. Pour écrire une expression sans valeur absolue, on découpe la droite aux zéros de ce qui est entre les barres.`,
+    ],
+    enTroisPhrases: [
+      'La valeur absolue rend un nombre positif : $|-3| = 3$ et $|3| = 3$.',
+      '$|x - y|$ est la **distance** entre $x$ et $y$ sur la droite des réels.',
+      'Pour $r \\geq 0$ : $|x - a| \\leq r$ veut dire $a - r \\leq x \\leq a + r$.',
     ],
     cartes: [
       { question: R`Résous $|x - 2| = 5$.`, reponse: R`$x - 2 = 5$ ou $x - 2 = -5$ : $S = \{-3\,;7\}$.` },
@@ -1035,6 +1055,11 @@ export const sectionsReels: ChapterSection[] = [
       R`Si $a$ et $b$ sont connus à $e$ près, le périmètre $2(a + b)$ est connu à $4e$ près et l'aire $ab$ à $(a + b)\,e + e^2$ près : les erreurs s'accumulent dans les calculs.`,
       R`Algorithme de Héron : $a_{n+1} = \dfrac{1}{2}\left(a_n + \dfrac{A}{a_n}\right)$ ; $\sqrt{A}$ est toujours entre $\dfrac{A}{a_n}$ et $a_n$, et l'encadrement se resserre très vite.`,
       R`Entre deux réels distincts, il y a une infinité de rationnels et une infinité d'irrationnels. $\mathbb{N}$, $\mathbb{Z}$ et $\mathbb{Q}$ sont dénombrables ; $\mathbb{R}$ ne l'est pas.`,
+    ],
+    enTroisPhrases: [
+      'On encadre un nombre pour le connaître avec la précision voulue.',
+      'Les erreurs s\'accumulent dans les calculs : une aire est moins précise que les longueurs mesurées.',
+      'Entre deux réels distincts, il y a toujours une infinité de rationnels et d\'irrationnels.',
     ],
     cartes: [
       { question: R`Premier pas de Héron pour $\sqrt{18}$, depuis le rectangle $2 \times 9$ ?`, reponse: R`Longueur $\dfrac{2 + 9}{2} = 5{,}5$, largeur $\dfrac{18}{5{,}5} \approx 3{,}27$ : $3{,}27 < \sqrt{18} < 5{,}5$.` },
