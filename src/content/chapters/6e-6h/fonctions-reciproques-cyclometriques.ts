@@ -39,6 +39,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         'dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.',
         'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.',
       ],
+      enTroisPhrases: [
+        'Une fonction réciproque « défait » ce que fait la fonction de départ.',
+        'Seule une fonction bijective a une réciproque $f^{-1}$, avec $f^{-1}(f(x)) = x$.',
+        'Pour la trouver, échange $x$ et $y$ dans $y = f(x)$, puis isole $y$.',
+      ],
       cartes: [
         { question: '$f(x) = \\dfrac{5}{x-1}$ : que vaut $f^{-1}(x)$ ?', reponse: '$1 + \\dfrac{5}{x}$, et non $\\dfrac{1}{f(x)} = \\dfrac{x-1}{5}$.' },
         { question: 'Comment rendre $x \\mapsto x^2$ inversible ?', reponse: 'La restreindre à $\\mathbb{R}^+$ : sa réciproque est alors $\\sqrt{x}$.' },
@@ -1026,6 +1031,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         'arcsin et arctan sont croissantes et impaires ; arccos est décroissante et vérifie $\\arccos(-x) = \\pi - \\arccos(x)$.',
         '$\\sin(\\arcsin x) = x$ toujours, mais $\\arcsin(\\sin \\theta) = \\theta$ seulement si θ est dans l\'image. $\\cos(\\arcsin x) = \\sqrt{1 - x^2}$, jamais négatif.',
       ],
+      enTroisPhrases: [
+        'arcsin, arccos et arctan donnent l\'angle qui a un sinus, un cosinus ou une tangente donnés.',
+        'arcsin va de $[-1\\,;1]$ vers $[-\\pi/2\\,;\\pi/2]$, et arccos de $[-1\\,;1]$ vers $[0\\,;\\pi]$.',
+        'Piège : $\\arcsin(\\sin \\theta) = \\theta$ seulement si $\\theta$ est dans l\'image de arcsin.',
+      ],
       cartes: [
         { question: 'Que vaut $\\arccos\\left(-\\dfrac{1}{2}\\right)$ ?', reponse: '$\\dfrac{2\\pi}{3}$ : arccos ne donne jamais un angle négatif.' },
         { question: 'Que vaut $\\arcsin\\left(\\sin \\dfrac{5\\pi}{6}\\right)$ ?', reponse: '$\\dfrac{\\pi}{6}$ : même sinus, et $\\dfrac{\\pi}{6}$ est dans $[-\\pi/2 ; \\pi/2]$.' },
@@ -1868,6 +1878,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         'Même arcfonction des deux côtés : $\\arcsin(A) = \\arcsin(B) \\iff A = B$, puis on rejette les solutions hors CE. Arcfonction égale à un angle α : α doit être dans l\'image, puis $u = \\sin(\\alpha)$.',
         'Deux arcfonctions différentes : une fonction trigonométrique des deux côtés, puis le tri des candidats (solutions parasites). Identité utile : $\\arcsin(u) + \\arccos(u) = \\pi/2$.',
       ],
+      enTroisPhrases: [
+        'On résout des équations où l\'inconnue est dans arcsin, arccos ou arctan.',
+        'D\'abord la condition d\'existence : arcsin et arccos exigent un argument dans $[-1\\,;1]$.',
+        'Si $\\arcsin(u) = \\alpha$, vérifie que $\\alpha$ est dans l\'image, puis écris $u = \\sin(\\alpha)$.',
+      ],
       cartes: [
         { question: '$\\arccos(x^2 - 1) = \\arccos(1 - x)$ donne $x = 1$ ou $x = -2$ : que garder ?', reponse: 'Seulement $x = 1$ : la CE est $[0 ; \\sqrt{2}]$, et $\\arccos(3)$ n\'existe pas.' },
         { question: 'Résous $\\arctan(3x + 1) = \\dfrac{\\pi}{2}$.', reponse: '$S = \\varnothing$ : l\'image de arctan est l\'intervalle ouvert $]-\\pi/2 ; \\pi/2[$.' },
@@ -2245,6 +2260,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         '$(\\arcsin u)\' = \\dfrac{u\'}{\\sqrt{1-u^2}}$, $(\\arccos u)\' = -\\dfrac{u\'}{\\sqrt{1-u^2}}$ et $(\\arctan u)\' = \\dfrac{u\'}{1+u^2}$.',
         'Pour arcsin et arccos, valable seulement si $u(x) \\in \\; ]-1 ; 1[$ ; pour arctan, sur $\\mathbb{R}$. N\'oublie ni le facteur u′ ni le signe moins de arccos : c\'est u tout entier qui est mis au carré.',
         'Une dérivée nulle sur un intervalle donne une fonction constante : $\\arctan(x) + \\arctan\\left(\\dfrac{1}{x}\\right) = \\dfrac{\\pi}{2}$ pour $x > 0$.',
+      ],
+      enTroisPhrases: [
+        'On dérive les fonctions arcsin, arccos et arctan.',
+        '$(\\arcsin u)\' = \\dfrac{u\'}{\\sqrt{1-u^2}}$ et $(\\arctan u)\' = \\dfrac{u\'}{1+u^2}$.',
+        'N\'oublie ni le facteur $u\'$, ni le signe moins de arccos.',
       ],
       cartes: [
         { question: 'Dérive $\\arctan(3x)$.', reponse: '$\\dfrac{3}{1 + 9x^2}$, et non $\\dfrac{3}{1 + 3x^2}$.' },
@@ -2779,6 +2799,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         '$f(x) = c + k\\cdot\\arcsin(mx + n)$ : domaine par $-1 \\le mx + n \\le 1$ ; image : celle de l\'arcfonction multipliée par k, puis augmentée de c.',
         'Passer par l\'origine ne suffit pas pour être impaire : seul le centre de symétrie, ou le calcul de f(−x), permet de conclure.',
       ],
+      enTroisPhrases: [
+        'On reconnaît arcsin, arccos ou arctan à la forme de sa courbe.',
+        'Domaine $[-1\\,;1]$ : arcsin ou arccos ; domaine $\\mathbb{R}$ avec deux asymptotes horizontales : arctan.',
+        'arccos est la seule des trois qui soit décroissante.',
+      ],
       cartes: [
         { question: '$f(x) = \\dfrac{\\pi}{2} + 2\\arcsin(x - 1)$ : domaine et image ?', reponse: 'Domaine $[0 ; 2]$, image $\\left[-\\dfrac{\\pi}{2} ; \\dfrac{3\\pi}{2}\\right]$.' },
         { question: '$g(x) = \\dfrac{\\pi}{2} - 2\\arctan(x + 1)$ : croissante ou décroissante ?', reponse: 'Décroissante, car $k \\cdot m = -2 < 0$.' },
@@ -3057,6 +3082,11 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         'Même ordre que pour toute fonction : domaine (CE), parité, limites et asymptotes, dérivée et signe, tableau de variations, graphe.',
         '$\\lim\\limits_{x \\to \\pm\\infty} \\arctan(x) = \\pm\\dfrac{\\pi}{2}$. Asymptote oblique : $a = \\lim\\limits_{x \\to \\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\infty} \\big(f(x) - ax\\big)$.',
         'Une fonction paire ou impaire s\'étudie sur $[0 ; +\\infty[$, puis se complète par symétrie.',
+      ],
+      enTroisPhrases: [
+        'On étudie une fonction cyclométrique comme n\'importe quelle autre fonction.',
+        'Dans l\'ordre : domaine, parité, limites et asymptotes, dérivée et signe, variations, graphe.',
+        'En l\'infini, $\\arctan(x)$ tend vers $\\pm\\dfrac{\\pi}{2}$ : deux asymptotes horizontales.',
       ],
       cartes: [
         { question: '$g(x) = \\arctan(x) - \\dfrac{x}{2}$ : paire ou impaire ?', reponse: 'Impaire : $g(-x) = -\\arctan(x) + \\dfrac{x}{2} = -g(x)$.' },

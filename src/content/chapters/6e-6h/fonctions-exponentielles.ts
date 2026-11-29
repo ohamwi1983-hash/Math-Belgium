@@ -26,6 +26,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'En l\'infini, tout dépend de la base : si $a > 1$, $a^x$ tend vers 0 en −∞ et vers +∞ en +∞ ; si $0 < a < 1$, c\'est l\'inverse. La droite $y = 0$ est asymptote horizontale.',
         'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.',
       ],
+      enTroisPhrases: [
+        'On cherche ce que devient $a^x$ quand $x$ devient très grand ou très petit.',
+        'Si $a > 1$, $a^x$ tend vers 0 en $-\\infty$ et vers $+\\infty$ en $+\\infty$.',
+        'Si $0 < a < 1$, c\'est l\'inverse ; la droite $y = 0$ est asymptote horizontale.',
+      ],
       cartes: [
         { question: '$\\lim\\limits_{x \\to +\\infty} (2^x - x^{1000})$ ?', reponse: '$+\\infty$ : l\'exponentielle finit toujours par l\'emporter.' },
         { question: '$\\lim\\limits_{x \\to +\\infty} x^2 \\cdot e^{-x}$ ?', reponse: '$x^2 \\cdot e^{-x} = \\dfrac{x^2}{e^x} \\to 0$, par dominance.' },
@@ -584,6 +589,11 @@ export const fonctionsExponentielles: ChapterContent = {
         '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.',
         '$\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).',
         'Règle de L\'Hôpital : pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$, si $\\dfrac{f\'(x)}{g\'(x)}$ tend vers L, alors $\\dfrac{f(x)}{g(x)}$ aussi. Vérifie toujours la forme d\'abord.',
+      ],
+      enTroisPhrases: [
+        'On dérive une fonction exponentielle.',
+        '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, on a $(e^x)\' = e^x$.',
+        'Avec un exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.',
       ],
       cartes: [
         { question: 'Dérive $2^x$.', reponse: '$\\ln(2) \\cdot 2^x$, et non $2^x$ : seule la base e se dérive sans facteur.' },
@@ -1353,6 +1363,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'f′ croissante : f convexe ; f′ décroissante : f concave ; un extremum de f′ donne un point d\'inflexion de f. Le graphique de f′ ne dit ni le signe ni la hauteur de f.',
         'La dérivée d\'une fonction **paire** est **impaire** ; celle d\'une fonction **impaire** est **paire**.',
       ],
+      enTroisPhrases: [
+        'On lit les variations de $f$ sur le graphique de sa dérivée $f\'$.',
+        'Courbe de $f\'$ au-dessus de l\'axe : $f$ croissante ; en dessous : $f$ décroissante.',
+        'Le graphique de $f\'$ ne dit ni le signe ni la hauteur de $f$.',
+      ],
       cartes: [
         { question: 'f′ s\'annule en passant de − à + : que dire de f ?', reponse: 'f admet un minimum en ce point.' },
         { question: 'f′ s\'annule sans changer de signe : y a-t-il un extremum ?', reponse: 'Non : une tangente horizontale, mais pas d\'extremum.' },
@@ -1610,6 +1625,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'Substitution : si $a^x$ et son carré apparaissent, pose $t = a^x$ ; rejette toute racine $t \\le 0$.',
         'Une somme de quantités strictement positives ne vaut jamais 0 : $5 \\cdot 2^x + 3 = 0$ n\'a aucune solution.',
       ],
+      enTroisPhrases: [
+        'On résout une équation où l\'inconnue est dans un exposant.',
+        'Avec la même base : $a^x = a^y$ donne $x = y$.',
+        'Si $a^x$ et son carré apparaissent, pose $t = a^x$ et rejette toute racine $t \\le 0$.',
+      ],
       cartes: [
         { question: 'Résous $3^{2x-1} = 3^5$.', reponse: '$2x - 1 = 5$, donc $x = 3$.' },
         { question: 'Résous $4^x - 3 \\cdot 2^x + 2 = 0$.', reponse: 'Avec $t = 2^x$ : $t = 1$ ou $t = 2$, donc $x = 0$ ou $x = 1$.' },
@@ -1799,6 +1819,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'Si $a > 1$, l\'inégalité sur les exposants garde le même sens ; si $0 < a < 1$, il faut **inverser** le comparateur.',
         '$e \\approx 2{,}718 > 1$ : une inéquation en $e^{\\ldots}$ garde toujours son comparateur.',
         'Une quantité strictement positive n\'est jamais inférieure ou égale à un nombre négatif : S = ∅, sans calcul.',
+      ],
+      enTroisPhrases: [
+        'On résout une inéquation où l\'inconnue est dans un exposant.',
+        'Si $a > 1$, le sens de l\'inégalité reste le même ; si $0 < a < 1$, il faut l\'**inverser**.',
+        'Comme $e > 1$, une inéquation en $e^{\\ldots}$ garde toujours son sens.',
       ],
       cartes: [
         { question: 'Résous $2^{x-1} \\ge 8$.', reponse: '$8 = 2^3$, donc $x - 1 \\ge 3$ et $x \\ge 4$.' },
@@ -2104,6 +2129,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'Dans l\'ordre : domaine, limites, asymptotes, sens de variation (signe de f′), concavité (signe de f″).',
         'Un changement de signe de f′ donne un extremum ; de f″, un point d\'inflexion. Comme $e^{u} > 0$, le signe d\'un produit par $e^{u}$ est celui de l\'autre facteur.',
         'Asymptote oblique $y = mx + p$ si $f(x) - (mx + p)$ tend vers 0 : par exemple, $f(x) = 2x - 1 + e^{-x}$ en $+\\infty$.',
+      ],
+      enTroisPhrases: [
+        'On fait l\'étude complète d\'une fonction exponentielle.',
+        'Dans l\'ordre : domaine, limites, asymptotes, signe de $f\'$, puis signe de $f\'\'$.',
+        'Comme $e^{u} > 0$, le signe d\'un produit par $e^{u}$ est celui de l\'autre facteur.',
       ],
       cartes: [
         { question: '$f(x) = x \\cdot e^x$ : où est son minimum ?', reponse: '$f\'(x) = e^x(1+x)$ : minimum en $x = -1$, de valeur $-\\dfrac{1}{e}$.' },
@@ -2432,6 +2462,11 @@ export const fonctionsExponentielles: ChapterContent = {
         'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance.',
         'Dans un tableau à pas constant, des **rapports** consécutifs constants signalent un modèle exponentiel ; des différences constantes, un modèle linéaire.',
         '$T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.',
+      ],
+      enTroisPhrases: [
+        'Une exponentielle décrit une grandeur multipliée par le même nombre à chaque unité de temps.',
+        'Dans $Q(t) = Q_0 \\cdot r^t$, $r > 1$ donne une croissance et $0 < r < 1$ une décroissance.',
+        'Dans un tableau à pas constant, des rapports constants signalent un modèle exponentiel.',
       ],
       cartes: [
         { question: 'Mesures 100 ; 150 ; 225 ; 337,5 à pas constant : quel modèle ?', reponse: 'Rapports constants égaux à 1,5 : $Q(t) = 100 \\cdot 1{,}5^t$.' },

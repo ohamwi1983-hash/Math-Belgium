@@ -30,6 +30,11 @@ export const nombresComplexes: ChapterContent = {
         'Conjugué : $\\bar{z} = a-bi$ et $z\\cdot\\bar{z} = a^2+b^2$. Pour diviser, multiplie par le conjugué du **dénominateur**. Aucune relation d\'ordre dans ℂ.',
         'Les puissances de i suivent un cycle de période 4 : $1, i, -1, -i$ ; pour $i^n$, garde le reste de la division de n par 4.',
       ],
+      enTroisPhrases: [
+        'Les nombres complexes ajoutent un nombre $i$ tel que $i^2 = -1$.',
+        'Un complexe s\'écrit $z = a+bi$ ; pour diviser, multiplie par le conjugué du **dénominateur**.',
+        'Les puissances de $i$ se répètent tous les 4 : $1, i, -1, -i$.',
+      ],
       cartes: [
         { question: 'Calcule $(2+i)(3-i)$.', reponse: '$6 - 2i + 3i - i^2 = 7+i$.' },
         { question: 'Écris $\\dfrac{1+i}{1-i}$ sous la forme a + bi.', reponse: '$\\dfrac{(1+i)^2}{(1-i)(1+i)} = \\dfrac{2i}{2} = i$.' },
@@ -365,6 +370,11 @@ export const nombresComplexes: ChapterContent = {
         'Racines carrées de $a+bi$ : $x^2-y^2 = a$, $2xy = b$ et $x^2+y^2 = \\sqrt{a^2+b^2}$ ; le signe de b fixe le signe relatif de x et y.',
         'Un complexe non nul a toujours exactement deux racines carrées, opposées.',
       ],
+      enTroisPhrases: [
+        'Chaque complexe $z = a+bi$ est l\'affixe d\'un point $M(a;b)$ du plan.',
+        'La distance $AB$ vaut $|z_B - z_A|$, et le milieu a pour affixe $\\dfrac{z_A+z_B}{2}$.',
+        'Un complexe non nul a toujours exactement deux racines carrées, opposées.',
+      ],
       cartes: [
         { question: 'Distance AB pour $z_A = 1+2i$ et $z_B = 4+6i$ ?', reponse: '$|z_B - z_A| = |3+4i| = \\sqrt{9+16} = 5$.' },
         { question: 'Racines carrées de $3+4i$ ?', reponse: '$x^2 = 4$, $y^2 = 1$, x et y de même signe : $\\pm(2+i)$.' },
@@ -594,6 +604,11 @@ export const nombresComplexes: ChapterContent = {
         'Bicarrée $az^4+bz^2+c=0$ : pose $u = z^2$ ; chaque $u \\neq 0$ donne deux valeurs de z, même si u est négatif.',
         'Dans ℂ, un polynôme de degré n a exactement n racines, comptées avec multiplicité. Contrôle : $z_1+z_2 = -\\dfrac{b}{a}$ et $z_1z_2 = \\dfrac{c}{a}$.',
       ],
+      enTroisPhrases: [
+        'Dans $\\mathbb{C}$, toute équation du second degré a des solutions.',
+        'Si $\\Delta<0$, les deux solutions sont conjuguées : $z = \\dfrac{-b \\pm i\\sqrt{|\\Delta|}}{2a}$.',
+        'Un polynôme de degré $n$ a exactement $n$ racines, comptées avec multiplicité.',
+      ],
       cartes: [
         { question: 'Résous $z^2+2z+5=0$ dans ℂ.', reponse: '$\\Delta = -16$, donc $z = -1\\pm2i$.' },
         { question: 'Résous $z^4+5z^2+4=0$ dans ℂ.', reponse: '$u = -1$ ou $u = -4$, donc $z = \\pm i$ ou $z = \\pm2i$.' },
@@ -816,6 +831,11 @@ export const nombresComplexes: ChapterContent = {
         'Module : $|z| = \\sqrt{a^2+b^2}$, la distance à l\'origine. Argument : l\'angle entre l\'axe des réels positifs et $\\vec{OM}$, donné dans $]-\\pi\\,;\\pi]$.',
         '$z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$, avec $r \\geq 0$. Si $a<0$, corrige $\\arctan(b/a)$ de $+\\pi$ (si $b\\ge0$) ou de $-\\pi$ (si $b<0$).',
         'Un produit **multiplie** les modules et **additionne** les arguments ; un quotient divise les modules et soustrait les arguments.',
+      ],
+      enTroisPhrases: [
+        'Un complexe se repère aussi par une longueur, le module, et un angle, l\'argument.',
+        '$|z| = \\sqrt{a^2+b^2}$ et $z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$.',
+        'Un produit **multiplie** les modules et **additionne** les arguments.',
       ],
       cartes: [
         { question: 'Forme exponentielle de $1+i\\sqrt{3}$ ?', reponse: '$2e^{i\\pi/3}$.' },
@@ -1230,6 +1250,11 @@ export const nombresComplexes: ChapterContent = {
         'Développe $(\\cos x+i\\sin x)^n$ par le binôme de Newton : les termes à k pair donnent $\\cos(nx)$, ceux à k impair $i\\sin(nx)$.',
         'Linéariser : $\\cos x = \\dfrac{e^{ix}+e^{-ix}}{2}$, puis regrouper $e^{ikx}+e^{-ikx} = 2\\cos(kx)$.',
       ],
+      enTroisPhrases: [
+        'La formule de Moivre élève un complexe de module 1 à une puissance.',
+        '$(\\cos\\theta+i\\sin\\theta)^n = \\cos(n\\theta) + i\\sin(n\\theta)$, pour tout entier $n$.',
+        'Avec le binôme de Newton, elle donne $\\cos(nx)$ et $\\sin(nx)$ à partir de $\\cos x$ et $\\sin x$.',
+      ],
       cartes: [
         { question: 'Développe $\\cos(2x)$ et $\\sin(2x)$.', reponse: '$\\cos(2x) = \\cos^2x-\\sin^2x$ et $\\sin(2x) = 2\\sin x\\cos x$.' },
         { question: 'Linéarise $\\cos^2x$.', reponse: '$\\dfrac{1+\\cos(2x)}{2}$.' },
@@ -1579,6 +1604,11 @@ export const nombresComplexes: ChapterContent = {
         'Elles ont le même module et sont espacées de $2\\pi/n$ : ce sont les sommets d\'un polygone régulier à n côtés.',
         'Racines n-ièmes de l\'unité : $e^{2ik\\pi/n}$ ; leur somme vaut 0 dès que $n\\ge2$.',
       ],
+      enTroisPhrases: [
+        'Un complexe non nul a exactement $n$ racines $n$-ièmes.',
+        '$z_k = r^{1/n}\\cdot e^{i(\\theta+2k\\pi)/n}$, pour $k$ allant de 0 à $n-1$.',
+        'Elles forment un polygone régulier à $n$ côtés : elles sont espacées de $2\\pi/n$.',
+      ],
       cartes: [
         { question: 'Quelles sont les racines quatrièmes de l\'unité ?', reponse: '$1, i, -1, -i$ : les sommets d\'un carré.' },
         { question: 'Racines cubiques de $-8$ ?', reponse: '$1+i\\sqrt{3}$, $-2$ et $1-i\\sqrt{3}$.' },
@@ -1761,6 +1791,11 @@ export const nombresComplexes: ChapterContent = {
         'Translation : $z\' = z+b$. Rotation de centre $\\Omega(z_0)$ et d\'angle θ : $z\' = e^{i\\theta}(z-z_0)+z_0$. Homothétie de rapport k réel : $z\' = k(z-z_0)+z_0$.',
         'Similitude $z\' = az+b$ ($a \\neq 0$) : angle $\\arg(a)$, rapport $|a|$ et, si $a \\neq 1$, centre $z_0 = \\dfrac{b}{1-a}$.',
         'Multiplier par i, c\'est tourner d\'un quart de tour autour de O.',
+      ],
+      enTroisPhrases: [
+        'Les complexes décrivent les transformations du plan : translation, rotation, homothétie.',
+        'Rotation de centre $z_0$ et d\'angle $\\theta$ : $z\' = e^{i\\theta}(z-z_0)+z_0$.',
+        'Multiplier par $i$, c\'est tourner d\'un quart de tour autour de O.',
       ],
       cartes: [
         { question: 'Nature de $z\' = (1+i)z + 2$ ?', reponse: 'Similitude de centre $\\Omega(2i)$, d\'angle $\\dfrac{\\pi}{4}$ et de rapport $\\sqrt{2}$.' },
@@ -2109,6 +2144,11 @@ export const nombresComplexes: ChapterContent = {
         'Rapport **réel** : alignement ; rapport **imaginaire pur** : orthogonalité.',
         'Isocèle en A : $|z_B-z_A| = |z_C-z_A|$. Isocèle rectangle : rapport $i$ ou $-i$. Équilatéral : rapport $e^{i\\pi/3}$ ou $e^{-i\\pi/3}$.',
       ],
+      enTroisPhrases: [
+        'On étudie la forme d\'un triangle avec les affixes de ses sommets.',
+        'Regarde le rapport $\\dfrac{z_C-z_A}{z_B-z_A}$ : son argument est l\'angle en A.',
+        'Rapport **réel** : points alignés ; rapport **imaginaire pur** : angle droit en A.',
+      ],
       cartes: [
         { question: '$A(1)$, $B(3)$ et $C(2+i\\sqrt{3})$ : nature du triangle ABC ?', reponse: '$\\dfrac{z_C-z_A}{z_B-z_A} = \\dfrac{1+i\\sqrt{3}}{2} = e^{i\\pi/3}$ : équilatéral.' },
         { question: '$\\dfrac{z_C-z_A}{z_B-z_A}$ est imaginaire pur : que conclure ?', reponse: 'ABC est rectangle en A.' },
@@ -2267,6 +2307,11 @@ export const nombresComplexes: ChapterContent = {
         '$z^n$ réel ⟺ $n\\theta \\equiv 0 \\pmod{\\pi}$ ; $z^n$ réel **positif** ⟺ $n\\theta \\equiv 0 \\pmod{2\\pi}$.',
         '$|z-a| = k$ : cercle de centre A ; $|z-a| = |z-b|$ : médiatrice de [AB] ; $\\arg(z-a) \\equiv \\theta_0 \\pmod{2\\pi}$ : demi-droite. Une inégalité décrit une région, de frontière le lieu correspondant.',
         '$|z+w| \\le |z|+|w|$ : le module d\'une somme n\'est pas la somme des modules. En électricité, $j^2=-1$ et $Z_C = \\dfrac{1}{jC\\omega} = -\\dfrac{j}{C\\omega}$.',
+      ],
+      enTroisPhrases: [
+        'On résout des problèmes plus riches avec les modules et les arguments.',
+        '$|z-a| = k$ décrit un cercle de centre A ; $|z-a| = |z-b|$, la médiatrice de [AB].',
+        'Piège : le module d\'une somme n\'est pas la somme des modules.',
       ],
       cartes: [
         { question: '$z = e^{i\\theta}$, $\\theta\\in[0;2\\pi[$ : quand $z^3$ est-il réel positif ?', reponse: '$3\\theta = 2k\\pi$ : $\\theta \\in \\{0,\\ 2\\pi/3,\\ 4\\pi/3\\}$.' },

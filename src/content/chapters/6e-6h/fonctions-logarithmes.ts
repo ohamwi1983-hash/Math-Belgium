@@ -27,6 +27,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et $\\log_a(x^r) = r \\cdot \\log_a(x)$ ; mais $\\log_a(x+y)$ ne se sépare jamais.',
         'Changement de base : $\\log_a(x) = \\dfrac{\\ln(x)}{\\ln(a)}$, avec $\\ln = \\log_e$. Le nombre de chiffres d\'un entier N est la partie entière de $\\log(N)$, plus 1.',
       ],
+      enTroisPhrases: [
+        'Le logarithme répond à la question : à quelle puissance élever $a$ pour obtenir $x$ ?',
+        'Le logarithme d\'un produit est la somme des logarithmes : $\\log_a(xy) = \\log_a(x) + \\log_a(y)$.',
+        'Piège : $\\log_a(x+y)$ ne se sépare jamais.',
+      ],
       cartes: [
         { question: 'Calcule $\\log_4(8)$ sans calculatrice.', reponse: '$8 = 4^{3/2}$, donc $\\log_4(8) = \\dfrac{3}{2}$.' },
         { question: 'Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ en un seul logarithme.', reponse: '$\\ln\\left(\\dfrac{9\\times4}{6}\\right) = \\ln(6)$.' },
@@ -1116,6 +1121,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'D\'abord la CE : chaque argument de logarithme de l\'équation **initiale** strictement positif. $\\log_a(x) = \\log_a(y) \\iff x = y$, puis on rejette les solutions hors CE.',
         'Regrouper des logarithmes peut changer le domaine et créer une solution parasite. Avec $t = \\log_a(x)$, aucune racine t n\'est à rejeter.',
       ],
+      enTroisPhrases: [
+        'On résout des équations avec une exponentielle ou un logarithme.',
+        '$a^x = b$ donne $x = \\dfrac{\\ln(b)}{\\ln(a)}$ ; $\\log_a(u) = b$ donne $u = a^b$.',
+        'Pose d\'abord la CE : chaque argument d\'un logarithme doit être $> 0$.',
+      ],
       cartes: [
         { question: 'Résous $3^x = 20$.', reponse: '$x = \\log_3(20) = \\dfrac{\\ln(20)}{\\ln(3)} \\approx 2{,}727$.' },
         { question: 'Résous $\\ln(2x-1) = 3$.', reponse: '$2x - 1 = e^3$, donc $x = \\dfrac{e^3+1}{2} \\approx 10{,}54$.' },
@@ -1426,6 +1436,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Le domaine d\'abord, toujours ; puis on résout l\'inégalité à l\'intérieur de ce domaine.',
         'Si $a>1$ : $\\log_a(u) \\le \\log_a(v) \\iff u \\le v$ ; si $0<a<1$, le sens s\'inverse. Avec une constante : $\\log_a(u) \\le y \\iff u \\le a^y$ si $a>1$.',
         '$\\ln(u) > 0 \\iff u > 1$ et $\\ln(u) < 0 \\iff 0 < u < 1$. Diviser par un logarithme négatif, comme $\\ln(0{,}8)$, inverse le sens.',
+      ],
+      enTroisPhrases: [
+        'On résout une inéquation avec des logarithmes.',
+        'Cherche d\'abord le domaine, puis résous l\'inégalité à l\'intérieur de ce domaine.',
+        'Si $0<a<1$, le sens s\'inverse ; diviser par un logarithme négatif l\'inverse aussi.',
       ],
       cartes: [
         { question: 'Résous $\\ln(x) \\le 2$.', reponse: 'Domaine $x > 0$, puis $x \\le e^2$ : $S = ]0\\,;\\,e^2]$.' },
@@ -1791,6 +1806,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         '$(\\ln(x))\' = \\dfrac{1}{x}$ et $(\\log_a(x))\' = \\dfrac{1}{x \\cdot \\ln(a)}$, pour $x > 0$.',
         '$(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$ ; $(\\ln|u(x)|)\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) \\neq 0$.',
         'Exposant variable : $(g(x))^{h(x)} = e^{h(x) \\cdot \\ln(g(x))}$, puis la règle de la chaîne.',
+      ],
+      enTroisPhrases: [
+        'On dérive une fonction logarithme.',
+        '$(\\ln(x))\' = \\dfrac{1}{x}$, et $(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$.',
+        'Avec un exposant variable, écris $(g(x))^{h(x)} = e^{h(x) \\cdot \\ln(g(x))}$ avant de dériver.',
       ],
       cartes: [
         { question: 'Dérive $\\ln(x^2+1)$.', reponse: '$\\dfrac{2x}{x^2+1}$, sur $\\mathbb{R}$.' },
@@ -2288,6 +2308,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Croissance comparée : $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\ln(x)}{x^k} = 0$ pour $k>0$, et $\\lim\\limits_{x \\to 0^+} x\\ln(x) = 0$. Les exponentielles dominent les puissances, qui dominent les logarithmes.',
         '$\\lim\\limits_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$. Formes $1^{\\infty}$, $0^{0}$, $(+\\infty)^{0}$ : écris $f(x)^{g(x)} = e^{g(x)\\ln f(x)}$.',
       ],
+      enTroisPhrases: [
+        'On cherche les limites des fonctions logarithmes.',
+        'Pour $a>1$, $\\log_a(x)$ tend vers $-\\infty$ en $0^+$ et vers $+\\infty$ en $+\\infty$, très lentement.',
+        'Les exponentielles dominent les puissances, qui dominent les logarithmes.',
+      ],
       cartes: [
         { question: '$\\lim\\limits_{x \\to 0^+} x^{x}$ ?', reponse: '$x^{x} = e^{x\\ln x}$ et $x\\ln x \\to 0$ : la limite vaut $e^0 = 1$.' },
         { question: '$\\lim\\limits_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^{x}$ ?', reponse: '$e$ : la forme $1^{\\infty}$ ne vaut pas 1.' },
@@ -2688,6 +2713,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Un point en $x = e$ donne $f(e) = a + b$, et non a, car $\\ln(e)=1$.',
         '$f(x) = \\log_a(x - c) + d$ : asymptote $x = c$, point $(c+1\\,;\\,d)$, puis la base lue une unité plus haut ou plus bas.',
       ],
+      enTroisPhrases: [
+        'On trouve les paramètres d\'une fonction logarithme à partir de son graphique.',
+        'Pour $f(x) = a + b \\cdot \\ln(x)$ : $f(1) = a$, car $\\ln(1) = 0$.',
+        'Piège : en $x = e$, on a $f(e) = a + b$, et non $a$.',
+      ],
       cartes: [
         { question: '$f(x) = a + b\\ln(x)$ passe par $(1;4)$, avec une tangente de pente 3 en x = 1 : f(x) ?', reponse: '$f(x) = 4 + 3\\ln(x)$.' },
         { question: '$a = 2$ et la courbe passe par $(e;5)$ : que vaut b ?', reponse: '$a + b = 5$, donc $b = 3$.' },
@@ -2866,6 +2896,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         '$\\text{ch}(x) = \\dfrac{e^x+e^{-x}}{2}$, paire, toujours $\\ge 1$ ; $\\text{sh}(x) = \\dfrac{e^x-e^{-x}}{2}$, impaire.',
         '$\\text{ch}^2(x) - \\text{sh}^2(x) = 1$ : un signe moins, contrairement à $\\cos^2+\\sin^2=1$. Dérivées croisées : $\\text{sh}\' = \\text{ch}$ et $\\text{ch}\' = \\text{sh}$.',
         'La réciproque de sh est $x \\mapsto \\ln\\left(x + \\sqrt{x^2+1}\\right)$.',
+      ],
+      enTroisPhrases: [
+        'Le sinus et le cosinus hyperboliques sont faits avec $e^x$ et $e^{-x}$.',
+        '$\\text{ch}(x) = \\dfrac{e^x+e^{-x}}{2}$ et $\\text{sh}(x) = \\dfrac{e^x-e^{-x}}{2}$.',
+        'Attention au signe moins : $\\text{ch}^2(x) - \\text{sh}^2(x) = 1$.',
       ],
       cartes: [
         { question: 'Que vaut $\\text{ch}^2(x) - \\text{sh}^2(x)$ ?', reponse: '1, pour tout x réel.' },
@@ -3050,6 +3085,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Un extremum de f′ donne un point d\'inflexion de f : la concavité se lit sur f″, jamais sur le signe de f′.',
         'Le minimum de $x - \\ln(x)$ vaut 1 : $\\ln(x) \\le x - 1$ pour tout $x > 0$.',
       ],
+      enTroisPhrases: [
+        'On relie le graphique de $f$ à celui de sa dérivée $f\'$.',
+        'Si $f\' > 0$, $f$ est croissante ; si $f\'$ s\'annule en changeant de signe, $f$ a un extremum.',
+        'Un extremum de $f\'$ donne un point d\'inflexion de $f$.',
+      ],
       cartes: [
         { question: '$f(x) = x - \\ln(x)$ : minimum ?', reponse: '$f\'(x) = 1 - \\dfrac{1}{x}$ s\'annule en 1 : minimum $f(1) = 1$.' },
         { question: '$f(x) = \\ln(x) - \\dfrac{x}{2}$ : maximum ?', reponse: '$f\'(x) = \\dfrac{2-x}{2x}$ : maximum en $x = 2$, $f(2) = \\ln(2) - 1$.' },
@@ -3172,6 +3212,11 @@ export const fonctionsLogarithmes: ChapterContent = {
       essentiel: [
         'Dans l\'ordre : domaine, limites et asymptotes, dérivée et variations, concavité. Vérifie à la fois les restrictions du logarithme et celles d\'un dénominateur.',
         'Pour optimiser en contexte : le domaine tient compte de la situation, et la réponse se donne dans les unités de l\'énoncé.',
+      ],
+      enTroisPhrases: [
+        'On fait l\'étude complète d\'une fonction avec un logarithme.',
+        'Dans l\'ordre : domaine, limites et asymptotes, dérivée et variations, concavité.',
+        'Vérifie à la fois les conditions du logarithme et celles d\'un dénominateur.',
       ],
       cartes: [
         { question: '$f(x) = \\dfrac{\\ln(x)}{x}$ : maximum ?', reponse: '$f\'(x) = \\dfrac{1-\\ln(x)}{x^2}$ : maximum en $x = e$, $f(e) = \\dfrac{1}{e}$.' },
@@ -3383,6 +3428,11 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Échelle logarithmique $L = a \\cdot \\log(X) + b$ : multiplier X par k **ajoute** $a \\cdot \\log(k)$ à L. Deux sources sonores identiques : environ +3 dB.',
         'Demi-vie de $N(t) = N_0 \\cdot e^{-\\lambda t}$ : $T = \\dfrac{\\ln(2)}{\\lambda}$, indépendante de $N_0$. Inconnue dans un exposant : isole l\'exponentielle, puis applique ln.',
         'Linéariser : points $(x\\,;\\ln(y))$ alignés, modèle $y = k\\cdot a^x$ ; points $(\\ln(x)\\,;\\ln(y))$ alignés, modèle $y = k\\cdot x^n$.',
+      ],
+      enTroisPhrases: [
+        'Les logarithmes servent dans des problèmes réels : son, radioactivité, croissance.',
+        'Pour trouver une inconnue dans un exposant, isole l\'exponentielle, puis applique $\\ln$.',
+        'La demi-vie de $N_0 \\cdot e^{-\\lambda t}$ vaut $T = \\dfrac{\\ln(2)}{\\lambda}$, quel que soit $N_0$.',
       ],
       cartes: [
         { question: 'La concentration $[H^+]$ est multipliée par 10 : que devient le pH ?', reponse: 'Il diminue de 1 : la solution est plus acide.' },

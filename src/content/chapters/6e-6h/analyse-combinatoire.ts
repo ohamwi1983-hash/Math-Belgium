@@ -26,6 +26,11 @@ export const analyseCombinatoire: ChapterContent = {
         'Avec répétition : $B_n^p = n^p$ si l\'ordre compte, $\\Gamma_n^p = C_{n+p-1}^p$ sinon ; tous les éléments rangés : $P_n = n!$.',
         'Autour d\'une table ronde, $(n-1)!$ dispositions ; sur un collier, $\\dfrac{(n-1)!}{2}$.',
       ],
+      enTroisPhrases: [
+        'On compte de combien de façons on peut choisir $p$ éléments parmi $n$.',
+        'Si l\'**ordre compte**, c\'est un arrangement $A_n^p = \\dfrac{n!}{(n-p)!}$ ; sinon, une combinaison $C_n^p$.',
+        'Autour d\'une table ronde, il y a $(n-1)!$ façons de placer $n$ personnes.',
+      ],
       cartes: [
         { question: 'Combien de podiums (1er, 2e, 3e) peut-on former avec 8 coureurs ?', reponse: '$A_8^3 = 8 \\times 7 \\times 6 = 336$.' },
         { question: 'Combien de comités de 3 personnes peut-on former parmi 8 ?', reponse: '$C_8^3 = \\dfrac{336}{3!} = 56$.' },
@@ -843,6 +848,11 @@ export const analyseCombinatoire: ChapterContent = {
         'Un « ET » entre choix indépendants **multiplie** ; un « OU » exclusif **additionne**.',
         '« Au moins un » se compte par le complément : total − aucun.',
       ],
+      enTroisPhrases: [
+        'On compte des choix faits en plusieurs parties, avec des contraintes.',
+        'Un « et » entre choix indépendants **multiplie** ; un « ou » qui exclut l\'autre **additionne**.',
+        '« Au moins un » se compte par le complément : total − aucun.',
+      ],
       cartes: [
         { question: 'Combien d\'anagrammes a le mot MISSISSIPPI (1 M, 4 I, 4 S, 2 P) ?', reponse: '$\\dfrac{11!}{4! \\times 4! \\times 2!} - 1 = 34\\,650 - 1 = 34\\,649$.' },
         { question: 'De combien de façons peut-on former 3 binômes (sans nom) avec 6 élèves ?', reponse: '$\\dfrac{6!}{2! \\times 2! \\times 2!} \\div 3! = \\dfrac{90}{6} = 15$.' },
@@ -1466,6 +1476,11 @@ export const analyseCombinatoire: ChapterContent = {
         'Relation de Pascal $C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie $C_n^k = C_n^{n-k}$ ; la somme d\'une ligne vaut $2^n$.',
         '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$ quand $n\\varepsilon$ est petit.',
       ],
+      enTroisPhrases: [
+        'Le binôme de Newton développe $(a+b)^n$ sans tout multiplier.',
+        'Le terme général est $C_n^k \\times a^{n-k} \\times b^k$, pour $k$ de 0 à $n$.',
+        'Les coefficients $C_n^k$ se lisent dans le triangle de Pascal ; une ligne a pour somme $2^n$.',
+      ],
       cartes: [
         { question: 'Quel est le terme en $x^2$ de $(2x-1)^5$ ?', reponse: '$C_5^3 \\times (2x)^2 \\times (-1)^3 = -40x^2$.' },
         { question: 'Que vaut $C_4^1 + C_4^2$ ?', reponse: '$C_5^2 = 10$ (relation de Pascal).' },
@@ -2061,6 +2076,11 @@ export const analyseCombinatoire: ChapterContent = {
         'Identifie chaque étape, calcule son nombre de choix, puis **multiplie** les étapes indépendantes.',
         'Pour une probabilité, compte des issues **équiprobables** : avec trois dés, 25 triplets ordonnés donnent 9 et 27 donnent 10.',
       ],
+      enTroisPhrases: [
+        'On résout des problèmes où l\'on compte toutes les possibilités.',
+        'Découpe en choix successifs, compte chacun, puis **multiplie** les choix indépendants.',
+        'Pour une probabilité, compte des issues **équiprobables**, comme des triplets ordonnés de dés.',
+      ],
       cartes: [
         { question: 'Combien de mains « carré » de 5 cartes dans un jeu de 32 cartes ?', reponse: '$(8 \\times C_4^4) \\times (7 \\times 4) = 224$.' },
         { question: 'Avec trois dés, combien de triplets ordonnés donnent la somme 9 ? Et 10 ?', reponse: '25 et 27, sur $6^3 = 216$.' },
@@ -2402,6 +2422,11 @@ export const analyseCombinatoire: ChapterContent = {
       essentiel: [
         '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ pour un tirage **sans remise** ; le dénominateur est toujours $C_N^n$.',
         'Une séquence précise se calcule par un produit de fractions ; la composition regroupe toutes les séquences qui y mènent.',
+      ],
+      enTroisPhrases: [
+        'On calcule une probabilité pour des tirages **sans remise**.',
+        '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ ; le dénominateur est toujours $C_N^n$.',
+        'Une séquence précise, dans un ordre donné, se calcule par un produit de fractions.',
       ],
       cartes: [
         { question: 'Lot de 20 pièces dont 6 défectueuses ; on en prélève 5 sans remise. $P$(exactement 2 défectueuses) ?', reponse: '$\\dfrac{C_6^2 \\times C_{14}^3}{C_{20}^5} = \\dfrac{5460}{15\\,504} \\approx 0{,}352$.' },
@@ -2769,6 +2794,11 @@ export const analyseCombinatoire: ChapterContent = {
       essentiel: [
         '$P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$ pour $n$ épreuves **indépendantes** de même probabilité de succès $p$.',
         '« Exactement $k$ », « aucun » ou « tous » : un seul terme ; « au moins » ou « au plus » : une somme ou le complément, selon le nombre de termes.',
+      ],
+      enTroisPhrases: [
+        'On calcule une probabilité pour des épreuves **indépendantes** qui se répètent.',
+        '$P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$, avec $p$ la probabilité de succès.',
+        '« Au moins » ou « au plus » : une somme, ou le complément s\'il a moins de termes.',
       ],
       cartes: [
         { question: '$n = 6$, $p = 0{,}4$ : que vaut $P(X=2)$ ?', reponse: '$C_6^2 \\times 0{,}4^2 \\times 0{,}6^4 = 0{,}31104$.' },

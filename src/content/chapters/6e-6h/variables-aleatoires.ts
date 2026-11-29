@@ -58,6 +58,11 @@ export const variablesAleatoires: ChapterContent = {
         'Deux événements sont contraires si leur intersection est vide **et** leur union complète : le contraire de « au moins $k$ » est « au plus $k-1$ ».',
         'Pour $Y=aX+b$ : $E(Y)=a\\,E(X)+b$ et $V(Y)=a^2\\,V(X)$.',
       ],
+      enTroisPhrases: [
+        'Une variable aléatoire donne un nombre à chaque issue d\'une expérience.',
+        'L\'**espérance** $E(X)=\\sum x_i\\,P(X=x_i)$ est une moyenne pondérée par les probabilités.',
+        'Pour $Y=aX+b$ : $E(Y)=a\\,E(X)+b$ et $V(Y)=a^2\\,V(X)$.',
+      ],
       cartes: [
         { question: '$X$ vaut $-2$, $3$, $5$ avec les probabilités $0{,}4$ ; $0{,}35$ ; $0{,}25$. Que vaut $E(X)$ ?', reponse: '$E(X)=-0{,}8+1{,}05+1{,}25=1{,}5$ : le jeu est favorable.' },
         { question: 'Comment calcule-t-on $V(X)$ le plus vite ?', reponse: 'Par la formule de König : $V(X)=E(X^2)-[E(X)]^2$.' },
@@ -622,6 +627,11 @@ export const variablesAleatoires: ChapterContent = {
         '$E(X)=np$, $V(X)=np(1-p)$ et $\\sigma(X)=\\sqrt{np(1-p)}$.',
         'Le plus petit $n$ tel que $1-(1-p)^n>s$ vérifie $n>\\dfrac{\\ln(1-s)}{\\ln(1-p)}$ : le sens change car $\\ln(1-p)<0$.',
       ],
+      enTroisPhrases: [
+        'La loi binomiale compte les succès sur $n$ épreuves indépendantes.',
+        '$P(X=k)=C_n^k\\,p^k(1-p)^{n-k}$, avec la même probabilité $p$ à chaque épreuve.',
+        'Son espérance vaut $E(X)=np$ et sa variance $V(X)=np(1-p)$.',
+      ],
       cartes: [
         { question: "Quelles sont les 4 conditions d'une loi binomiale ?", reponse: '$n$ fixé, épreuves indépendantes, 2 issues, $p$ constant.' },
         { question: '$X\\sim\\mathcal{B}(5\\,;0{,}4)$ : que valent $E(X)$ et $V(X)$ ?', reponse: '$E(X)=2$ et $V(X)=5\\times0{,}4\\times0{,}6=1{,}2$.' },
@@ -979,6 +989,11 @@ export const variablesAleatoires: ChapterContent = {
         "Pour une variable continue, $P(X=a)=0$ : strict ou large ne change rien, et $P(a<X\\leq b)=F(b)-F(a)$ avec $F'=f$.",
         '$E(X)=\\displaystyle\\int_u^v t\\,f(t)\\,dt$.',
       ],
+      enTroisPhrases: [
+        'Une variable continue prend toutes les valeurs d\'un intervalle, comme une mesure.',
+        'Une probabilité est une **aire** sous la densité : $P(a\\leq X\\leq b)=\\int_a^b f(t)\\,dt$.',
+        'Pour une variable continue, $P(X=a)=0$ : inégalité stricte ou large, c\'est pareil.',
+      ],
       cartes: [
         { question: '$f(t)=kt$ est une densité sur $[0\\,;2]$. Que vaut $k$ ?', reponse: '$\\displaystyle\\int_0^2 kt\\,dt=2k=1$, donc $k=\\dfrac{1}{2}$.' },
         { question: 'Que vaut $P(X=3)$ pour une variable continue ?', reponse: '$0$ : seule une probabilité sur un intervalle a un sens.' },
@@ -1225,6 +1240,11 @@ export const variablesAleatoires: ChapterContent = {
         'On **compte** : variable discrète, probabilités calculées par des **sommes**. On **mesure** une grandeur sur un intervalle : variable continue, par des **intégrales**.',
         '$\\sum p_i x_i$ devient $\\displaystyle\\int t\\,f(t)\\,dt$ : mêmes notions, deux outils.',
       ],
+      enTroisPhrases: [
+        'On décide si une variable est discrète ou continue.',
+        'On **compte** : elle est discrète, et on calcule avec des sommes.',
+        'On **mesure** sur un intervalle : elle est continue, et on calcule avec des intégrales.',
+      ],
       cartes: [
         { question: "Le temps d'attente à un guichet est-il discret ou continu ?", reponse: "Continu : c'est une mesure sur un intervalle ; on calcule avec une intégrale." },
         { question: "Le nombre d'appels en une heure (sans maximum) est-il discret ?", reponse: 'Oui : ses valeurs 0, 1, 2, … se numérotent.' },
@@ -1317,6 +1337,11 @@ export const variablesAleatoires: ChapterContent = {
       essentiel: [
         'Pour $X$ uniforme sur $[a\\,;b]$, la densité vaut $\\dfrac{1}{b-a}$ et $P(c\\leq X\\leq d)=\\dfrac{d-c}{b-a}$ pour $[c\\,;d]$ contenu dans $[a\\,;b]$.',
         '$E(X)=\\dfrac{a+b}{2}$ et $V(X)=\\dfrac{(b-a)^2}{12}$.',
+      ],
+      enTroisPhrases: [
+        'Avec la loi uniforme, toutes les valeurs de $[a\\,;b]$ ont les mêmes chances.',
+        'La densité vaut $\\dfrac{1}{b-a}$, et $P(c\\leq X\\leq d)=\\dfrac{d-c}{b-a}$.',
+        '$E(X)=\\dfrac{a+b}{2}$ : c\'est le milieu de l\'intervalle.',
       ],
       cartes: [
         { question: "Un bus passe toutes les 20 minutes. Probabilité d'attendre au plus 5 minutes ?", reponse: '$\\dfrac{5}{20}=0{,}25$.' },
@@ -1459,6 +1484,11 @@ export const variablesAleatoires: ChapterContent = {
         '$X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$ ($\\sigma$ = écart-type) se ramène à $Z=\\dfrac{X-\\mu}{\\sigma}\\sim\\mathcal{N}(0\\,;1)$, puis on lit $\\Phi(z)=P(Z\\leq z)$ dans la table.',
         "$\\Phi(-z)=1-\\Phi(z)$, $P(Z\\geq z)=1-\\Phi(z)$, $P(a\\leq Z\\leq b)=\\Phi(b)-\\Phi(a)$ ; à l'envers, $x=\\mu+z\\sigma$.",
         'Règle empirique : environ $68{,}3\\,\\%$, $95{,}4\\,\\%$ et $99{,}7\\,\\%$ dans $[\\mu-k\\sigma\\,;\\mu+k\\sigma]$ pour $k=1$, $2$, $3$.',
+      ],
+      enTroisPhrases: [
+        'La loi normale décrit des mesures réparties en cloche autour de la moyenne.',
+        'On se ramène à $Z=\\dfrac{X-\\mu}{\\sigma}$, puis on lit $\\Phi(z)$ dans la table.',
+        'Pour une valeur négative, utilise $\\Phi(-z)=1-\\Phi(z)$.',
       ],
       cartes: [
         { question: '$X\\sim\\mathcal{N}(50\\,;10)$ : que vaut $P(X\\leq65)$ ?', reponse: '$z=1{,}5$, donc $\\Phi(1{,}5)\\approx0{,}9332$.' },
@@ -1938,6 +1968,11 @@ export const variablesAleatoires: ChapterContent = {
         'Probabilités totales : $P(S)=\\sum P(C_i)\\,P(S\\mid C_i)$ ; Bayes : $P(C_j\\mid S)=\\dfrac{P(C_j)\\,P(S\\mid C_j)}{P(S)}$.',
         "Si $n>30$ et $0{,}3<p<0{,}7$, $\\mathcal{B}(n\\,;p)$ s'approche par $\\mathcal{N}(np\\,;\\sqrt{np(1-p)})$, avec la correction de continuité : $P(X\\leq k)\\approx\\Phi\\!\\left(\\dfrac{k+0{,}5-\\mu}{\\sigma}\\right)$.",
       ],
+      enTroisPhrases: [
+        'On combine la loi binomiale, la loi normale et la formule de Bayes.',
+        'Si $n>30$ et $0{,}3<p<0{,}7$, la loi binomiale s\'approche par une loi normale.',
+        'Pour $P(X\\leq k)$, n\'oublie pas la correction de continuité : on prend $k+0{,}5$.',
+      ],
       cartes: [
         { question: 'Pourquoi multiplie-t-on $p_1\\times p_2$ pour deux épreuves indépendantes réussies ?', reponse: 'Un « ET » entre événements indépendants est un produit, jamais une somme.' },
         { question: 'Assurance : $P(S)=0{,}22$ et $P(C_3)\\,P(S\\mid C_3)=0{,}1$. Que vaut $P(C_3\\mid S)$ ?', reponse: '$\\dfrac{0{,}1}{0{,}22}\\approx0{,}4545$.' },
@@ -2283,6 +2318,11 @@ export const variablesAleatoires: ChapterContent = {
         'La loi de Poisson compte des événements indépendants sur un intervalle, à taux moyen $\\lambda$ : $P(X=k)=e^{-\\lambda}\\dfrac{\\lambda^k}{k!}$, et $E(X)=V(X)=\\lambda$.',
         "$\\lambda$ s'ajuste toujours à l'échelle de la question ; si $n\\geq30$, $p\\leq0{,}1$ et $np\\leq15$, $\\mathcal{B}(n\\,;p)$ s'approche par la loi de Poisson de paramètre $\\lambda=np$.",
         'Pour choisir une loi : compter ou mesurer, avec ou sans remise, des épreuves ou un intervalle.',
+      ],
+      enTroisPhrases: [
+        'La loi de Poisson compte des événements indépendants sur un intervalle, à un taux moyen $\\lambda$.',
+        '$P(X=k)=e^{-\\lambda}\\dfrac{\\lambda^k}{k!}$, et $E(X)=V(X)=\\lambda$.',
+        'Ajuste toujours $\\lambda$ à l\'échelle de la question, par exemple par heure ou par jour.',
       ],
       cartes: [
         { question: '5 voitures par minute : quel $\\lambda$ pour 15 minutes ?', reponse: '$\\lambda=5\\times15=75$.' },

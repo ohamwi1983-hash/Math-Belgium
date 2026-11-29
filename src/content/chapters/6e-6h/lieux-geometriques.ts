@@ -27,6 +27,11 @@ export const lieuxGeometriques: ChapterContent = {
         "Les médianes se coupent en $G=\\dfrac{A+B+C}{3}$, les médiatrices en $O$ (centre du cercle circonscrit), les hauteurs en $H$ ; $O$, $G$, $H$ sont alignés : $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ (droite d'Euler).",
         "La bissectrice issue de $B$ coupe $[AC]$ en $I$ tel que $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$ ; le symétrique de $P$ par rapport à une droite est $Q=2H-P$.",
       ],
+      enTroisPhrases: [
+        'On calcule les points et les droites remarquables d\'un triangle avec des coordonnées.',
+        'Les médianes se coupent au centre de gravité $G=\\dfrac{A+B+C}{3}$.',
+        'La distance d\'un point à une droite vaut $\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$.',
+      ],
       cartes: [
         { question: "Quelle normale utilise-t-on pour la hauteur issue de $A$ ?", reponse: "$\\overrightarrow{BC}$, le côté opposé ; la droite passe par $A$." },
         { question: "Triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, avec $O(4\\,;3)$ : que vaut $H$ ?", reponse: "$H=A+B+C-2O=(9-8\\,;7-6)=(1\\,;1)$." },
@@ -1134,6 +1139,11 @@ export const lieuxGeometriques: ChapterContent = {
         "Cercle par 2 points et un rayon : deux centres si $2r>AB$, un si $2r=AB$, aucun si $2r<AB$ ; l'incentre vaut $\\dfrac{aA+bB+cC}{a+b+c}$.",
         "Tangentes depuis $P$ extérieur : droite $a(x-x_P)+b(y-y_P)=0$ et $\\mathrm{dist}(O\\,;d)=r$, verticale comprise ; $PT=\\sqrt{OP^2-r^2}$.",
       ],
+      enTroisPhrases: [
+        'On étudie les cercles à partir de leur équation.',
+        'Pour $x^2+y^2+Dx+Ey+F=0$, le centre est $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$.',
+        'Attention : cette équation peut aussi décrire un seul point, ou aucun point.',
+      ],
       cartes: [
         { question: "$2x^2+2y^2-8x+4y+10=0$ est-elle l'équation d'un cercle ?", reponse: "Non : $(x-2)^2+(y+1)^2=0$, c'est le seul point $(2\\,;-1)$." },
         { question: "Combien de cercles de rayon 2 passent par $A(0\\,;0)$ et $B(6\\,;0)$ ?", reponse: "Aucun : $2r=4<6=AB$." },
@@ -1742,6 +1752,11 @@ export const lieuxGeometriques: ChapterContent = {
         "Démontrer par la géométrie analytique : repère adapté, paramètres génériques (des lettres), traduire la propriété en une égalité, développer les deux membres.",
         "Un repère est adapté s'il ne perd pas la généralité : pour un triangle quelconque, $B(a\\,;0)$ et $C(a\\,;c)$ imposent un angle droit — à éviter.",
       ],
+      enTroisPhrases: [
+        'On démontre une propriété de géométrie par des calculs dans un repère.',
+        'Choisis un repère adapté, des lettres pour les coordonnées, puis traduis la propriété en égalité.',
+        'Le repère ne doit rien ajouter, par exemple un angle droit qui n\'existe pas.',
+      ],
       cartes: [
         { question: "Pourquoi un exemple numérique ne démontre-t-il rien ?", reponse: "Il ne vérifie la propriété que pour une figure ; des lettres couvrent tous les cas." },
         { question: "Quel repère choisir pour un parallélogramme $ABCD$ ?", reponse: "$A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, puis $C=B+D-A$." },
@@ -2002,6 +2017,11 @@ export const lieuxGeometriques: ChapterContent = {
         "Démontrer un lieu, c'est prouver les deux inclusions (réciproque comprise) et exclure les points où la condition n'a pas de sens.",
         "$PA^2+PB^2=k$ : seuil $\\dfrac{AB^2}{2}$, cercle, point ou vide ; $PA^2-PB^2=k$ : une droite perpendiculaire à $(AB)$ ; $PA^2=k\\cdot PB^2$ : médiatrice si $k=1$, cercle sinon.",
         "$|x-p|+|y-q|=k$ est un losange, $|x-p|-|y-q|=k$ quatre demi-droites ; les points équidistants de deux droites sécantes forment deux droites perpendiculaires.",
+      ],
+      enTroisPhrases: [
+        'On trouve un lieu en traduisant directement sa condition en équation.',
+        'Démontrer un lieu, c\'est prouver les deux inclusions, dans un sens et dans l\'autre.',
+        'Exclus les points où la condition n\'a pas de sens.',
       ],
       cartes: [
         { question: "Lieu des points $P$ tels que $\\widehat{APB}$ est droit ?", reponse: "Le cercle de diamètre $[AB]$, privé de $A$ et de $B$." },
@@ -2723,6 +2743,11 @@ export const lieuxGeometriques: ChapterContent = {
         "Génératrices : écrire les deux droites en fonction de $\\alpha$, éliminer $\\alpha$, factoriser, trier singulier / parasite / propre, puis préciser la restriction.",
         "Soustraction directe si les deux équations ont le même terme en $\\alpha$, substitution ou produit croisé sinon ; un point qui voit $[AB]$ sous un angle constant décrit un arc capable.",
       ],
+      enTroisPhrases: [
+        'Un lieu peut être tracé par le point commun de deux droites qui bougent.',
+        'Écris les deux droites avec le paramètre $\\alpha$, puis élimine $\\alpha$.',
+        'Trie ensuite les points obtenus et précise ce qu\'il faut retirer.',
+      ],
       cartes: [
         { question: "Rectangle $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;6)$, $D(0\\,;6)$ : lieu de $(AY)\\cap(BZ)$ ?", reponse: "Le segment ouvert de $(2\\,;0)$ à $(2\\,;3)$, sur la droite $x=2$." },
         { question: "Qu'est-ce qu'un morceau singulier ?", reponse: "Un morceau où les deux génératrices coïncident pour une valeur précise de $\\alpha$." },
@@ -3229,6 +3254,11 @@ export const lieuxGeometriques: ChapterContent = {
       essentiel: [
         "Pour $x=f(t)$, $y=g(t)$ : éliminer $t$ par une identité ($\\cos^2t+\\sin^2t=1$, $\\cos 2t=2\\cos^2t-1$), puis décrire la partie réellement balayée.",
         "Le lieu peut être la courbe entière, une demi-courbe, un arc ou la courbe privée de points : la réciproque compte autant que l'équation.",
+      ],
+      enTroisPhrases: [
+        'Un lieu peut être décrit par $x=f(t)$ et $y=g(t)$, avec un paramètre $t$.',
+        'On élimine $t$ avec une identité, comme $\\cos^2t+\\sin^2t=1$.',
+        'Vérifie quelle partie de la courbe est vraiment parcourue : parfois une moitié ou un arc.',
       ],
       cartes: [
         { question: "Lieu des points $(\\cos t\\,;\\cos 2t)$ ?", reponse: "L'arc de la parabole $y=2x^2-1$ pour $x\\in[-1\\,;1]$." },

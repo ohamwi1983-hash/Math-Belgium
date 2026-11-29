@@ -37,6 +37,11 @@ export const coniques: ChapterContent = {
         R`Ellipse : $|PF|+|PF'|=2a$ ($a>c$), $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ avec $b^2=a^2-c^2$ ; hyperbole : $\big||PF|-|PF'|\big|=2a$ ($c>a$), $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ avec $b^2=c^2-a^2$, asymptotes $y=\pm\dfrac{b}{a}x$.`,
         R`$a^2$ est toujours sous le carré de l'axe focal : le plus grand dénominateur pour l'ellipse, le terme positif pour l'hyperbole. Hyperbole équilatère : $x^2-y^2=a^2$, et $XY=\dfrac{a^2}{2}$ dans le repère de ses asymptotes.`,
       ],
+      enTroisPhrases: [
+        'Les coniques sont la parabole, l\'ellipse et l\'hyperbole.',
+        'Ellipse : $|PF|+|PF\'|=2a$ ; hyperbole : la différence des distances aux foyers vaut $2a$.',
+        '$a^2$ est toujours sous le carré de l\'axe focal.',
+      ],
       cartes: [
         { question: R`Où sont le foyer et la directrice de la parabole $y^2=2px$ ?`, reponse: R`$F\left(\dfrac{p}{2}\,;0\right)$ et $d\equiv x=-\dfrac{p}{2}$ : le sommet est à mi-chemin, à la distance $\dfrac{p}{2}$ des deux.` },
         { question: R`Ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{25}=1$ : quel est son axe focal et où sont ses foyers ?`, reponse: R`$a^2=25$ est sous $y^2$ : axe focal vertical, $c^2=25-9=16$, foyers $(0\,;\pm4)$.` },
@@ -713,6 +718,11 @@ export const coniques: ChapterContent = {
         R`Réduire une équation sans terme en $xy$ : compléter les carrés, puis translater l'origine au centre (ou au sommet). Un seul carré → parabole $(y-k)^2=2p(x-h)$.`,
         R`Une équation du second degré n'est pas toujours une conique : elle peut décrire un **point**, l'**ensemble vide** ou **deux droites** (cas dégénérés).`,
       ],
+      enTroisPhrases: [
+        'L\'excentricité $e$ dit quelle conique on a.',
+        '$0<e<1$ : ellipse ; $e=1$ : parabole ; $e>1$ : hyperbole.',
+        'Pour réduire une équation, complète les carrés, puis déplace l\'origine au centre.',
+      ],
       cartes: [
         { question: R`Une conique a pour excentricité $e=\dfrac{3}{2}$. Quelle est sa nature ?`, reponse: R`$e>1$ : une hyperbole.` },
         { question: R`Directrices de l'ellipse $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ ?`, reponse: R`$c=3$ : $x=\pm\dfrac{a^2}{c}=\pm\dfrac{25}{3}$ ; excentricité $\dfrac{3}{5}$.` },
@@ -1160,6 +1170,11 @@ export const coniques: ChapterContent = {
         R`Aire du triangle focal : loi des cosinus avec $|FF'|^2=4c^2$, puis $\frac{1}{2}|PF|\,|PF'|\sin\theta$ — ou directement $\text{aire}=b^2\tan\frac{\theta}{2}$, où $\theta=\widehat{FPF'}$.`,
         R`Une condition géométrique se traduit en une relation entre $a$, $b$, $c$, puis en $e=\frac{c}{a}$ ; une ellipse a toujours $0<e<1$.`,
       ],
+      enTroisPhrases: [
+        'On calcule les distances d\'un point de l\'ellipse aux deux foyers.',
+        'Pour un point $P(x\\,;y)$ de l\'ellipse : $|PF|=a-ex$ et $|PF\'|=a+ex$.',
+        'L\'aire du triangle focal vaut $b^2\\tan\\frac{\\theta}{2}$, avec $\\theta$ l\'angle en $P$.',
+      ],
       cartes: [
         { question: R`Ellipse $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ : entre quelles valeurs varie $|PF|$ ?`, reponse: R`Entre $a-c=2$ (sommet le plus proche de $F$) et $a+c=8$.` },
         { question: R`Périhélie $2$ UA, aphélie $8$ UA : demi-grand axe et excentricité de l'orbite ?`, reponse: R`$a=\frac{2+8}{2}=5$, $c=\frac{8-2}{2}=3$, $e=\frac{3}{5}$ — le Soleil est à un foyer, pas au centre.` },
@@ -1452,6 +1467,11 @@ export const coniques: ChapterContent = {
         R`Si le coefficient de $x^2$ s'annule (droite parallèle à une asymptote d'une hyperbole, ou à l'axe d'une parabole), l'équation est du premier degré : **un seul point**, et la droite est sécante, pas tangente.`,
         R`Deux coniques : combiner leurs équations pour éliminer un terme, puis résoudre le système avec l'une des deux équations de départ.`,
       ],
+      enTroisPhrases: [
+        'On cherche les points communs à une conique et une droite.',
+        'On remplace la droite dans la conique ; le signe de $\\Delta$ donne 2, 1 ou 0 points.',
+        'Si l\'équation devient du premier degré, il y a un seul point, sans tangence.',
+      ],
       cartes: [
         { question: R`Que signifie $\Delta=0$ pour l'équation obtenue en substituant une droite dans une conique ?`, reponse: R`Un seul point d'intersection, double : la droite est tangente à la conique.` },
         { question: R`$y=2x+1$ et $x^2-\dfrac{y^2}{4}=1$ : combien de points communs ?`, reponse: R`Un seul, $\left(-\frac{5}{4}\,;-\frac{3}{2}\right)$ : la droite est parallèle à l'asymptote $y=2x$, l'équation est du premier degré — et la droite n'est pas tangente.` },
@@ -1663,6 +1683,11 @@ export const coniques: ChapterContent = {
         R`Tangente en $P(x_P\,;y_P)$ : dériver la branche qui contient $P$ ($y_P>0$ : celle du haut), ou utiliser la forme dédoublée — ellipse $\dfrac{xx_P}{a^2}+\dfrac{yy_P}{b^2}=1$, hyperbole $\dfrac{xx_P}{a^2}-\dfrac{yy_P}{b^2}=1$, parabole $yy_P=p(x+x_P)$.`,
         R`Condition de tangence de $y=mx+k$ : $k^2=a^2m^2+b^2$ (ellipse), $k^2=a^2m^2-b^2$ (hyperbole d'axe horizontal), $k=\dfrac{p}{2m}$ (parabole $y^2=2px$).`,
         R`Aux sommets de l'axe focal (et au sommet d'une parabole d'axe horizontal), la tangente est **verticale** : la pente n'existe pas, mais la forme dédoublée la donne.`,
+      ],
+      enTroisPhrases: [
+        'On cherche la tangente à une conique en un point.',
+        'Pour l\'ellipse, la forme dédoublée donne $\\dfrac{xx_P}{a^2}+\\dfrac{yy_P}{b^2}=1$.',
+        'Aux sommets de l\'axe focal, la tangente est **verticale** : sa pente n\'existe pas.',
       ],
       cartes: [
         { question: R`Tangente à $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ au point $\left(3\,;\frac{16}{5}\right)$ ?`, reponse: R`$\dfrac{3x}{25}+\dfrac{y}{5}=1$, soit $3x+5y=25$.` },
@@ -1906,6 +1931,11 @@ export const coniques: ChapterContent = {
         R`Parabole : un rayon parallèle à l'axe est réfléchi vers le foyer ; un rayon issu du foyer est réfléchi parallèlement à l'axe.`,
         R`Ellipse : un rayon issu d'un foyer est réfléchi vers l'autre foyer. Hyperbole : un rayon issu d'un foyer repart comme s'il **venait** de l'autre foyer ; un rayon dirigé vers un foyer est renvoyé vers l'autre.`,
         R`Dans les trois cas, la tangente en $P$ fait des angles égaux avec les deux droites qui vont de $P$ vers les foyers (ou vers le foyer et parallèlement à l'axe, pour la parabole).`,
+      ],
+      enTroisPhrases: [
+        'Les coniques réfléchissent la lumière d\'une façon particulière.',
+        'Parabole : un rayon parallèle à l\'axe est réfléchi vers le foyer.',
+        'Ellipse : un rayon issu d\'un foyer est réfléchi vers l\'autre foyer.',
       ],
       cartes: [
         { question: R`Où placer le capteur d'une antenne parabolique de diamètre $60$ cm et de profondeur $9$ cm ?`, reponse: R`Au foyer, à $\dfrac{D^2}{16h}=\dfrac{3600}{144}=25$ cm du sommet.` },

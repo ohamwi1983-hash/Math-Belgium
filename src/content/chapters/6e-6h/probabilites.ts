@@ -25,6 +25,11 @@ export const probabilites: ChapterContent = {
         '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : tu **retires** l\'intersection — sinon elle est comptée deux fois.',
         'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et $P(A|B) \\neq P(B|A)$ en général. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.',
       ],
+      enTroisPhrases: [
+        'Une probabilité mesure la chance qu\'un événement se réalise, entre 0 et 1.',
+        '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : on **retire** l\'intersection, comptée deux fois.',
+        '$P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et en général $P(A|B) \\neq P(B|A)$.',
+      ],
       cartes: [
         { question: 'Au lancer de 2 dés, les 11 sommes de 2 à 12 sont-elles équiprobables ?', reponse: 'Non : 2 ne s\'obtient que par (1;1), $\\frac{1}{36}$ ; 9 s\'obtient de 4 façons, $\\frac{4}{36}$.' },
         { question: 'Sur 40 personnes, $n(A)=18$, $n(B)=15$, $n(A \\cap B)=6$ : que vaut $P(A \\cup B)$ ?', reponse: '$\\frac{18}{40} + \\frac{15}{40} - \\frac{6}{40} = \\frac{27}{40}$.' },
@@ -683,6 +688,11 @@ export const probabilites: ChapterContent = {
         'Avec remise, les tirages successifs sont **indépendants** ; sans remise, la composition change après chaque tirage : le résultat du 1er tirage modifie les probabilités du 2e.',
         'Le nombre de façons de ranger $n$ objets distincts vaut $n! = n \\times (n-1) \\times \\ldots \\times 1$ ; un dérangement est une permutation où **aucun** objet ne reste à sa place initiale, et $D(n) \\neq n!$.',
       ],
+      enTroisPhrases: [
+        'Un arbre aide à calculer les probabilités de tirages successifs.',
+        'On multiplie le long d\'un chemin, puis on additionne les chemins qui mènent à l\'événement.',
+        'Sans remise, le premier tirage change les probabilités du deuxième.',
+      ],
       cartes: [
         { question: 'Urne à 5 rouges et 3 bleues, 2 tirages **sans** remise : que vaut $P(RR)$ ?', reponse: '$\\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$.' },
         { question: 'Même urne, **avec** remise : que vaut $P(RR)$ ?', reponse: '$\\left(\\frac{5}{8}\\right)^2 = \\frac{25}{64}$ (indépendance).' },
@@ -1081,6 +1091,11 @@ export const probabilites: ChapterContent = {
         'Si $B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour tout événement $A$ : $P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$.',
         'Théorème de Bayes : $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$.',
         'Un test « fiable à 90 % », où $P(T^+|\\text{malade}) = 0{,}9$, ne signifie **pas** qu\'un résultat positif donne 90 % de chances d\'être malade : tout dépend aussi de la proportion de malades et du taux de faux positifs.',
+      ],
+      enTroisPhrases: [
+        'Le théorème de Bayes **retourne** une probabilité conditionnelle.',
+        'Tu connais $P(B|A)$, tu en déduis $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$.',
+        'Un test fiable à 90 % ne donne pas 90 % de chances d\'être malade si on est positif.',
       ],
       cartes: [
         { question: 'Quelles sont les deux conditions pour que $B_1,\\ldots,B_n$ forment une partition de l\'univers ?', reponse: 'Deux à deux **incompatibles**, et leur union recouvre l\'univers **entier**.' },
@@ -1541,6 +1556,11 @@ export const probabilites: ChapterContent = {
         'Pour trouver $P(X=k)$, il suffit de **compter** combien de chemins de l\'arbre contiennent $k$ succès, puis de multiplier ce nombre par la probabilité commune à chacun d\'eux : $P(X=k) = N_k \\times p^k(1-p)^{n-k}$.',
         '« Au moins un succès » se calcule par le complément de « aucun succès », **jamais** en additionnant des probabilités individuelles : $P(\\text{au moins 1}) = 1 - P(X=0) = 1-(1-p)^n$.',
         'Série : $P(\\text{série fonctionne}) = p_1 \\times p_2$. Parallèle : $P(\\text{parallèle fonctionne}) = 1-(1-p_1)(1-p_2)$.',
+      ],
+      enTroisPhrases: [
+        'On résout des problèmes de probabilités avec un arbre ou le complément.',
+        'Pour $P(X=k)$, compte les chemins à $k$ succès et multiplie par la probabilité d\'un chemin.',
+        '« Au moins un succès » se calcule par $1 - P(X=0)$, **jamais** en additionnant.',
       ],
       cartes: [
         { question: '5 tirs indépendants, $p = 0{,}3$ : que vaut $P(X=2)$ ?', reponse: '10 positions des 2 succès, {1;2}, {1;3}, …, {4;5} : $10 \\times 0{,}3^2 \\times 0{,}7^3 = 0{,}3087$.' },

@@ -26,6 +26,11 @@ export const primitivesIntegrales: ChapterContent = {
         '$\\int x^n dx = \\dfrac{x^{n+1}}{n+1} + C$ si $n \\neq -1$, et $\\int \\dfrac{1}{x}dx = \\ln|x| + C$. Une primitive de $f(ax+b)$ est $\\dfrac{1}{a}F(ax+b)$.',
         'Substitution : reconnaître $u\'(x) \\cdot f(u(x))$, de primitive $F(u(x)) + C$. Par parties : $\\int f \\cdot g\' \\, dx = f \\cdot g - \\int f\' \\cdot g \\, dx$, en dérivant la partie qui se simplifie.',
       ],
+      enTroisPhrases: [
+        'Chercher une primitive, c\'est faire le chemin inverse de la dérivée.',
+        '$F$ est une primitive de $f$ si $F\'(x) = f(x)$ ; les autres s\'écrivent $F(x) + C$.',
+        '$\\int x^n dx = \\dfrac{x^{n+1}}{n+1} + C$ si $n \\neq -1$, et $\\int \\dfrac{1}{x}dx = \\ln|x| + C$.',
+      ],
       cartes: [
         { question: 'Quelle est la primitive de $\\dfrac{1}{x}$ ?', reponse: '$\\ln|x| + C$ : la formule des puissances exclut $n = -1$.' },
         { question: 'Calcule $\\int \\cos(3x)dx$.', reponse: '$\\dfrac{1}{3}\\sin(3x) + C$.' },
@@ -460,6 +465,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Une condition initiale $F(x_0) = y_0$ isole une seule primitive : on pose $F(x_0) + C = y_0$, puis on résout cette équation du premier degré en C.',
         'C reste symbolique jusqu\'à la condition initiale, jamais fixé provisoirement à 0. Contrôle : dérive (tu retrouves f), puis remplace x par $x_0$ (tu retrouves $y_0$).',
       ],
+      enTroisPhrases: [
+        'Une condition initiale choisit une seule primitive parmi toutes.',
+        'On pose $F(x_0) + C = y_0$, puis on résout en $C$.',
+        'Ne fixe jamais $C$ à 0 avant d\'utiliser la condition.',
+      ],
       cartes: [
         { question: 'Primitive de $f(x) = 2x$ telle que $F(0) = 5$ ?', reponse: '$F(x) = x^2 + 5$.' },
         { question: 'Primitive de $3x^2 - 4x + 1$ telle que $F(2) = 3$ ?', reponse: '$F(2) = 2 + C = 3$, donc $F(x) = x^3 - 2x^2 + x + 1$.' },
@@ -678,6 +688,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Théorème fondamental : $\\int_a^b f(x)dx = [F(x)]_a^b = F(b) - F(a)$, quelle que soit la primitive F. La fonction aire $A(x) = \\int_a^x f(t)dt$ est la primitive de f qui s\'annule en a.',
         'L\'intégrale est une somme **signée** : les aires sous l\'axe comptent négativement. Échanger les bornes change le signe : $\\int_b^a f(x)dx = -\\int_a^b f(x)dx$.',
         'Valeur moyenne de f sur [a;b] : $\\dfrac{1}{b-a}\\int_a^b f(x)dx$, toujours atteinte par f. Si $m \\le f(x) \\le M$ : $m(b-a) \\le \\int_a^b f(x)dx \\le M(b-a)$.',
+      ],
+      enTroisPhrases: [
+        'Une intégrale définie mesure une aire signée entre la courbe et l\'axe.',
+        'On la calcule par $\\int_a^b f(x)dx = F(b) - F(a)$, avec une primitive $F$.',
+        'Les aires sous l\'axe comptent en négatif ; échanger les bornes change le signe.',
       ],
       cartes: [
         { question: 'f(x) = x sur [0;4] : intégrale et valeur moyenne ?', reponse: '$\\int_0^4 x\\,dx = 8$ et la valeur moyenne vaut $\\dfrac{8}{4} = 2$.' },
@@ -1217,6 +1232,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Aire entre deux courbes, si $f(x) \\ge g(x)$ sur [a;b] : $\\int_a^b (f(x)-g(x))dx$ ; si elles se croisent, découpe à leurs points d\'intersection.',
         'Quand la courbe qui borde la région par le haut change, découpe aussi au point de bascule.',
       ],
+      enTroisPhrases: [
+        'On calcule l\'aire d\'une région avec une intégrale.',
+        'Une aire est toujours positive : découpe aux racines de $f$ et additionne les valeurs absolues.',
+        'Entre deux courbes, intègre $f(x) - g(x)$ : la courbe du haut moins celle du bas.',
+      ],
       cartes: [
         { question: '$\\int_0^{2\\pi}\\sin(x)dx$, et l\'aire entre sin et l\'axe sur $[0;2\\pi]$ ?', reponse: 'L\'intégrale vaut 0, mais l\'aire vaut $2 + 2 = 4$.' },
         { question: 'Aire entre $y = x^2$ et $y = 4$ ?', reponse: '$\\int_{-2}^{2}(4-x^2)dx = \\dfrac{32}{3}$.' },
@@ -1610,6 +1630,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Méthode des rondelles, avec $f(x) \\ge g(x) \\ge 0$ : $V = \\pi \\int_a^b ([f(x)]^2 - [g(x)]^2) dx$ ; on soustrait les **carrés**, on n\'élève jamais la différence au carré.',
         'Contenance d\'un objet : méthode des disques avec le profil **intérieur** ; $1$ L $= 1\\,000$ cm³.',
       ],
+      enTroisPhrases: [
+        'On calcule le volume d\'un solide obtenu en faisant tourner une courbe.',
+        'Méthode des disques : $V = \\pi \\int_a^b [f(x)]^2 dx$.',
+        'Pour les rondelles, on soustrait les **carrés** ; on n\'élève jamais la différence au carré.',
+      ],
       cartes: [
         { question: 'Rotation de $f(x) = x$ sur [0;3] : quel volume ?', reponse: '$\\pi\\int_0^3 x^2 dx = 9\\pi$ : un cône de rayon 3 et de hauteur 3.' },
         { question: 'Volume d\'une boule de rayon r par les disques ?', reponse: '$\\pi\\int_{-r}^{r}\\left(r^2 - x^2\\right)dx = \\dfrac{4}{3}\\pi r^3$.' },
@@ -1933,6 +1958,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Longueur de l\'arc de y = f(x) entre a et b : $L = \\int_a^b \\sqrt{1+[f\'(x)]^2} \\, dx$, par Pythagore sur chaque petit segment.',
         'Le « 1+ » et la racine sont toujours là. Repère un carré parfait sous la racine ; sinon, approche L numériquement.',
       ],
+      enTroisPhrases: [
+        'On mesure la longueur d\'un morceau de courbe.',
+        '$L = \\int_a^b \\sqrt{1+[f\'(x)]^2} \\, dx$, par Pythagore sur chaque petit segment.',
+        'N\'oublie jamais le « 1+ » ni la racine.',
+      ],
       cartes: [
         { question: 'f(x) = ch(x) sur [0;a] : quelle longueur ?', reponse: '$1+\\text{sh}^2(x) = \\text{ch}^2(x)$, donc $L = \\text{sh}(a)$.' },
         { question: '$f(x) = \\dfrac{2}{3}x^{3/2}$ sur [0;3] : quelle longueur ?', reponse: '$\\int_0^3 \\sqrt{1+x} \\, dx = \\dfrac{14}{3}$.' },
@@ -2158,6 +2188,11 @@ export const primitivesIntegrales: ChapterContent = {
         'Cinématique : v est une primitive de a, x une primitive de v ; chaque intégration a sa **propre** constante, fixée par sa propre condition initiale.',
         'Déplacement : $\\int_a^b v(t)dt$ ; distance parcourue : $\\int_a^b |v(t)|dt$, en découpant là où v s\'annule.',
         'Accumuler : $Q(T) = Q(0) + \\int_0^T r(t)\\,dt$, avec le taux net (entrée moins sortie). Coefficient de Gini : $G = 2\\int_0^1 (x - L(x))\\,dx$.',
+      ],
+      enTroisPhrases: [
+        'Les intégrales servent pour la vitesse, la distance et les quantités qui s\'accumulent.',
+        'La vitesse est une primitive de l\'accélération, la position une primitive de la vitesse.',
+        'Pour la distance parcourue, intègre $|v(t)|$, en découpant là où $v$ s\'annule.',
       ],
       cartes: [
         { question: '$a(t) = 2$, $v(0) = 3$ et $x(0) = 0$ : que vaut x(t) ?', reponse: '$v(t) = 2t + 3$, puis $x(t) = t^2 + 3t$.' },
