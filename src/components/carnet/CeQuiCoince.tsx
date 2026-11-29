@@ -26,7 +26,7 @@ export function CeQuiCoince({ classeId, recevoir, signalements }: { classeId: st
   return (
     <section id="ce-qui-coince" className="carnet-bloc cqc" aria-labelledby={`${id}-t`}>
       <h3 id={`${id}-t`} className="cqc-titre">
-        Ce qui coince · {JOURS_CE_QUI_COINCE} derniers jours
+        Difficultés signalées · {JOURS_CE_QUI_COINCE} derniers jours
       </h3>
       <p className="cqc-sous">Signalé par vos élèves, sans nom. Un élève compte une fois par point.</p>
       {lignes.length === 0 ? (

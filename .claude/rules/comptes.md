@@ -2106,8 +2106,8 @@ indications.
 - Page des élèves (`PageClasseEleves`) : 6e interrupteur « Recevoir les « pas encore compris » de cette classe » (désactivé
   d'office, description au vouvoiement), seulement si 0014 est collée et la page créée ; enregistré tout de suite
   (`CarnetPage`, message « Vous recevrez les « pas encore compris » de cette classe, sans nom. »).
-- Vue d'ensemble de Mes classes (`VueEnsembleClasses`, demande du professeur du 29/11/2026) : bouton « Ce qui coince » (« Ce qui coince (n) » s'il y a des signalements) juste sous « Matière vue », seulement si l'option est active ou si des signalements restent ; il mène à `/carnet/classe/:id#ce-qui-coince` (la page défile jusqu'à la carte, `id="ce-qui-coince"`).
-- Vue de la classe (Mes classes, `PageClasse`) : carte « Ce qui coince · 14 derniers jours » (`components/carnet/
+- Vue d'ensemble de Mes classes (`VueEnsembleClasses`, demande du professeur du 29/11/2026) : bouton « Difficultés signalées » (« Difficultés signalées (n) » s'il y a des signalements) juste sous « Matière vue », seulement si l'option est active ou si des signalements restent ; il mène à `/carnet/classe/:id#ce-qui-coince` (la page défile jusqu'à la carte, `id="ce-qui-coince"`).
+- Vue de la classe (Mes classes, `PageClasse`) : carte « Difficultés signalées · 14 derniers jours » (`components/carnet/
   CeQuiCoince.tsx` + `ce-qui-coince.css`) juste sous l'en-tête — « Signalé par vos élèves, sans nom. Un élève compte une fois
   par point. », une ligne par point (« Chapitre · point n », titre court, barre empilée par réponse `role="img"` décrite en
   mots — l'exemple `--accent`, un mot `--sky`, avant `--plan`, ne sait pas dire gris —, « 4 l'exemple · 2 un mot · 1 avant »,

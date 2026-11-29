@@ -110,7 +110,7 @@ export function VueEnsembleClasses({
                 </Link>
                 {ceQuiCoince?.(c.id) != null && (
                   <Link className="ep-bouton" to={`/carnet/classe/${c.id}#ce-qui-coince`}>
-                    Ce qui coince{(ceQuiCoince(c.id) ?? 0) > 0 ? ` (${ceQuiCoince(c.id)})` : ''}
+                    Difficultés signalées{(ceQuiCoince(c.id) ?? 0) > 0 ? ` (${ceQuiCoince(c.id)})` : ''}
                     <span className="carnet-sr"> — {c.nom}</span>
                   </Link>
                 )}

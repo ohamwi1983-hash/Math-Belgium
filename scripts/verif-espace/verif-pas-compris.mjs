@@ -334,11 +334,11 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   const combo = `${mobile ? 'telephone' : 'ordinateur'}-${sombre ? 'sombre' : 'clair'}`
   console.log(`\n== Professeur (${combo})`)
   const { ctx, page, erreurs } = await contexte(browser, { mobile, sombre })
-  // Vue d'ensemble : bouton « Ce qui coince » juste sous « Matière vue » (demande du professeur, 29/11/2026).
+  // Vue d'ensemble : bouton « Difficultés signalées » juste sous « Matière vue » (demande du professeur, 29/11/2026).
   await aller(page, '/carnet', '.ep-classe-actions')
   const carteClasse = page.locator('.ep-classe-actions').filter({ has: page.locator(`a[href="/carnet/classe/${C4C}#ce-qui-coince"]`) })
   const boutons = await carteClasse.locator('a.ep-bouton').allInnerTexts()
-  verifier(/^Matière vue/.test(boutons[0] ?? '') && /^Ce qui coince \(\d+\)/.test(boutons[1] ?? ''), `vue d'ensemble : « Ce qui coince (n) » juste sous « Matière vue » (${boutons.slice(0, 2).join(' | ').replace(/\n/g, ' ')})`)
+  verifier(/^Matière vue/.test(boutons[0] ?? '') && /^Difficultés signalées \(\d+\)/.test(boutons[1] ?? ''), `vue d'ensemble : « Difficultés signalées (n) » juste sous « Matière vue » (${boutons.slice(0, 2).join(' | ').replace(/\n/g, ' ')})`)
   await carteClasse.locator(`a[href="/carnet/classe/${C4C}#ce-qui-coince"]`).click()
   await page.waitForSelector('.cqc')
   await page.waitForTimeout(400)
@@ -348,7 +348,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   await aller(page, `/carnet/classe/${C4C}`, '.cqc')
   const carte = page.locator('.cqc')
   const texte = await carte.innerText()
-  verifier(/Ce qui coince · 14 derniers jours/.test(texte), 'carte « Ce qui coince · 14 derniers jours »')
+  verifier(/Difficultés signalées · 14 derniers jours/.test(texte), 'carte « Difficultés signalées · 14 derniers jours »')
   verifier(/Signalé par vos élèves, sans nom/.test(texte), 'sous-titre « Signalé par vos élèves, sans nom »')
   const lignes = await carte.locator('.cqc-ligne').allInnerTexts()
   verifier(lignes.length === 2, `deux points (le signalement de plus de 14 jours n’est pas compté) : ${lignes.length}`)
