@@ -75,6 +75,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Angle du premier quadrant : θ (I), 180° − θ (II), θ − 180° (III), 360° − θ (IV), après avoir ramené l\'angle dans [0° ; 360°[ par des tours de 360°.',
         '0°, 90°, 180° et 270° n\'appartiennent à aucun quadrant : on donne directement leur valeur exacte.',
       ],
+      enTroisPhrases: [
+        'Sur le cercle trigonométrique, on place un angle et on lit son sinus et son cosinus.',
+        'Les signes : tout est positif en I ; seul sin en II, seule tan en III, seul cos en IV.',
+        'Ramène d\'abord l\'angle dans [0° ; 360°[ en enlevant des tours de 360°.',
+      ],
       cartes: [
         { question: 'Dans quel quadrant tombe 240°, et quels sont les signes ?', reponse: 'Quadrant III : sin et cos négatifs, tan positive.' },
         { question: 'Quel est l\'angle du premier quadrant de 150° ?', reponse: '180° − 150° = 30°.' },
@@ -285,6 +290,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Pour tout angle θ : $\\cos^2\\theta + \\sin^2\\theta = 1$, c\'est Pythagore dans le cercle de rayon 1.',
         'Connaissant sin θ : $\\cos\\theta = \\pm\\sqrt{1-\\sin^2\\theta}$. Deux valeurs sont possibles, le quadrant tranche le signe ; puis $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.',
       ],
+      enTroisPhrases: [
+        'Le sinus et le cosinus d\'un même angle sont liés par une égalité.',
+        'Pour tout angle $\\theta$ : $\\cos^2\\theta + \\sin^2\\theta = 1$, c\'est Pythagore dans le cercle.',
+        'On trouve deux valeurs $\\pm$ : le quadrant de l\'angle choisit le bon signe.',
+      ],
       cartes: [
         { question: 'Que veut dire $\\cos^2\\theta$ ?', reponse: '$(\\cos\\theta)^2$, et non $\\cos(\\theta^2)$.' },
         { question: '$\\sin\\theta = \\dfrac{3}{5}$ et θ dans le quadrant II : que vaut cos θ ?', reponse: '$\\cos^2\\theta = \\dfrac{16}{25}$ et cos est négatif en II : $\\cos\\theta = -\\dfrac{4}{5}$.' },
@@ -458,6 +468,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         '$\\sin 30^{\\circ} = \\dfrac{1}{2}$, $\\sin 45^{\\circ} = \\dfrac{\\sqrt{2}}{2}$, $\\sin 60^{\\circ} = \\dfrac{\\sqrt{3}}{2}$ ; les cosinus sont les mêmes valeurs, dans l\'ordre inverse ; $\\tan 30^{\\circ} = \\dfrac{\\sqrt{3}}{3}$, $\\tan 45^{\\circ} = 1$, $\\tan 60^{\\circ} = \\sqrt{3}$.',
         'On les retrouve avec deux triangles : rectangle isocèle de côtés 1 (45°), moitié d\'un triangle équilatéral de côté 2 (30° et 60°).',
         'Hors du premier quadrant : la valeur de l\'angle du premier quadrant, avec le signe du quadrant de départ.',
+      ],
+      enTroisPhrases: [
+        'Les angles de 30°, 45° et 60° ont un sinus et un cosinus exacts à connaître.',
+        '$\\sin 30^{\\circ} = \\dfrac{1}{2}$, $\\sin 45^{\\circ} = \\dfrac{\\sqrt{2}}{2}$, $\\sin 60^{\\circ} = \\dfrac{\\sqrt{3}}{2}$ ; les cosinus, dans l\'ordre inverse.',
+        'Hors du premier quadrant, prends la valeur du premier quadrant et le signe du quadrant de départ.',
       ],
       cartes: [
         { question: 'Que vaut $\\cos 30^{\\circ}$ ?', reponse: '$\\dfrac{\\sqrt{3}}{2}$.' },
@@ -659,6 +674,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Supplémentaire : $\\sin(180^{\\circ}-\\theta) = \\sin\\theta$ et $\\cos(180^{\\circ}-\\theta) = -\\cos\\theta$ ; anti-supplémentaire : $\\sin(180^{\\circ}+\\theta) = -\\sin\\theta$ et $\\cos(180^{\\circ}+\\theta) = -\\cos\\theta$.',
         'Opposé : $\\sin(-\\theta) = -\\sin\\theta$ et $\\cos(-\\theta) = \\cos\\theta$ (360° − θ suit les mêmes règles) ; complémentaire : sinus et cosinus s\'échangent, $\\sin(90^{\\circ}-\\theta) = \\cos\\theta$.',
         'Pour reconnaître la famille : le signe devant θ, puis 90° ou 180°, puis 180° − θ ou 180° + θ.',
+      ],
+      enTroisPhrases: [
+        'Des angles **associés** ont des sinus et des cosinus égaux ou opposés.',
+        'Exemple : $\\sin(180^{\\circ}-\\theta) = \\sin\\theta$ et $\\cos(180^{\\circ}-\\theta) = -\\cos\\theta$.',
+        'Pour des angles complémentaires, sinus et cosinus s\'échangent : $\\sin(90^{\\circ}-\\theta) = \\cos\\theta$.',
       ],
       cartes: [
         { question: 'Que vaut $\\cos(180^{\\circ}-\\theta)$ ?', reponse: '$-\\cos\\theta$.' },
@@ -884,6 +904,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Sur [0° ; 360°[ : l\'angle de référence $\\alpha_0$, puis la seconde solution par symétrie. Si $k > 0$, $\\sin\\alpha = k$ donne $\\alpha_0$ et $180^{\\circ} - \\alpha_0$, $\\cos\\alpha = k$ donne $\\alpha_0$ et $360^{\\circ} - \\alpha_0$ ; $\\tan\\alpha = k$ a deux solutions espacées de 180°.',
         'Pour k = 1 ou k = −1, sin α = k et cos α = k n\'ont qu\'une solution. La calculatrice, en mode **degrés**, ne donne qu\'un angle : la seconde solution se trouve par symétrie.',
         'Une équation à transformer ($\\sin^2\\alpha = k$, produit nul…) se ramène à des équations de base ; ne jamais diviser par $\\sin\\alpha$.',
+      ],
+      enTroisPhrases: [
+        'On cherche tous les angles qui ont un sinus, un cosinus ou une tangente donnés.',
+        'La calculatrice, en mode **degrés**, donne un seul angle ; la seconde solution vient par symétrie.',
+        'Pour $k > 0$, $\\sin\\alpha = k$ donne $\\alpha_0$ et $180^{\\circ} - \\alpha_0$ ; $\\cos\\alpha = k$ donne $\\alpha_0$ et $360^{\\circ} - \\alpha_0$.',
       ],
       cartes: [
         { question: 'Résous $\\sin\\alpha = \\dfrac{1}{2}$ sur [0° ; 360°[.', reponse: 'α = 30° ou α = 150°.' },
@@ -1256,6 +1281,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$, pour 2 angles et 1 côté (AAS) ou 2 côtés et un angle non compris (SSA, le cas ambigu : 0, 1 ou 2 triangles).',
         'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$, pour 2 côtés et l\'angle compris (SAS) ou les 3 côtés (SSS) ; elle distingue un angle aigu d\'un angle obtus.',
         'Aire : $\\dfrac{1}{2}ab\\sin \\hat{C}$ — deux côtés et l\'angle compris suffisent.',
+      ],
+      enTroisPhrases: [
+        'Dans n\'importe quel triangle, deux lois relient les côtés et les angles.',
+        'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$ ; loi des cosinus : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.',
+        'Avec les trois côtés, ou deux côtés et l\'angle compris, prends la loi des cosinus.',
       ],
       cartes: [
         { question: 'Quelle loi pour 2 côtés et l\'angle compris ?', reponse: 'Al-Kashi : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.' },
@@ -2066,6 +2096,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Résultante de deux forces qui font l\'angle θ : l\'angle intérieur du triangle vaut $180^{\\circ} - \\theta$, donc $F_R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos(180^{\\circ} - \\theta)$.',
         'Avant d\'appliquer une loi, traduis chaque angle de l\'énoncé (cap, élévation, dépression) en **angle intérieur** du triangle.',
       ],
+      enTroisPhrases: [
+        'On résout une figure faite de plusieurs triangles liés entre eux.',
+        'On résout d\'abord un triangle **pont**, puis on passe un côté ou un angle au triangle **cible**.',
+        'Avant d\'appliquer une loi, traduis chaque angle de l\'énoncé en angle intérieur du triangle.',
+      ],
       cartes: [
         { question: 'Quels sont les deux triangles d\'une triangulation ?', reponse: 'Le triangle pont, résoluble avec les données, et le triangle cible, qui contient la grandeur cherchée.' },
         { question: 'Deux forces font l\'angle θ : quel angle mettre dans Al-Kashi pour la résultante ?', reponse: '$180^{\\circ} - \\theta$ ; avec θ, on obtient l\'autre diagonale du parallélogramme.' },
@@ -2505,6 +2540,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       partie: 'Les triangles quelconques',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes, dans l\'ordre des sections : un seul essai par question, la justification est toujours révélée.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre : cercle trigonométrique et triangles.',
+        'Tu révises les signes, les valeurs exactes, les angles associés, les équations et les deux lois.',
+        'Lis la justification de chaque réponse, même quand tu as juste.',
       ],
       blocks: [
         { kind: 'video', title: 'Cercle trigonométrique et triangles quelconques — synthèse et points à vérifier', youtubeId: 'YjmwkQmAxsc' },

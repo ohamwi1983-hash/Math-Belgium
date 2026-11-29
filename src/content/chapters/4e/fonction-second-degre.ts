@@ -134,6 +134,11 @@ export const fonctionSecondDegre: ChapterContent = {
         'Le sommet : $x_S = -\\dfrac{b}{2a}$ et $y_S = f(x_S)$ ; l\'axe de symétrie est la droite $x = x_S$. Le domaine est toujours ℝ ; l\'image vaut $[y_S\\,;\\,{+\\infty}[$ si $a > 0$ et $]{-\\infty}\\,;\\,y_S]$ si $a < 0$.',
         'Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.',
       ],
+      enTroisPhrases: [
+        'La courbe de $f(x) = ax^2+bx+c$ est une **parabole**, vers le haut si $a > 0$, vers le bas si $a < 0$.',
+        'Son sommet a pour abscisse $x_S = -\\dfrac{b}{2a}$ et pour ordonnée $y_S = f(x_S)$.',
+        'Piège du signe : hors des zéros, $f(x)$ a le signe de $a$ ; entre les zéros, le signe contraire.',
+      ],
       cartes: [
         { question: 'Que t\'apprend le signe de a ?', reponse: 'L\'ouverture : vers le haut si $a > 0$ (un minimum), vers le bas si $a < 0$ (un maximum).' },
         { question: 'Comment calcule-t-on le sommet de $f(x) = ax^2 + bx + c$ ?', reponse: '$x_S = -\\dfrac{b}{2a}$, puis $y_S = f(x_S)$.' },
@@ -811,6 +816,11 @@ export const fonctionSecondDegre: ChapterContent = {
         'La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ affiche le sommet $S(x_S\\,;\\,y_S)$ ; on l\'obtient en complétant le carré, après avoir mis a en évidence si $a \\neq 1$.',
         'Développée : on lit le point $(0\\,;\\,c)$ ; canonique : le sommet ; factorisée $a(x-x_1)(x-x_2)$ : les zéros.',
       ],
+      enTroisPhrases: [
+        'Toute parabole s\'obtient en déplaçant, en étirant ou en retournant la courbe de $y = x^2$.',
+        'La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ donne directement le sommet $S(x_S\\,;\\,y_S)$.',
+        'Attention au signe : $(x-3)^2$ déplace la courbe de 3 vers la **droite**.',
+      ],
       cartes: [
         { question: 'Dans quel sens $y = (x-3)^2$ déplace-t-il la courbe de $y = x^2$ ?', reponse: 'De 3 unités vers la droite : le signe dans la parenthèse est l\'opposé du sens du déplacement.' },
         { question: 'Quel est le sommet de $f(x) = 3(x+2)^2 - 1$ ?', reponse: '$S(-2\\,;\\,-1)$, car $x + 2 = x - (-2)$.' },
@@ -1401,6 +1411,11 @@ export const fonctionSecondDegre: ChapterContent = {
         'Modéliser, toujours en 3 étapes : choisir la variable x, exprimer la grandeur à étudier avec cette seule variable, définir le **domaine de validité**.',
         'L\'optimum est au sommet si son abscisse appartient au domaine de validité ; sinon, il est à une des **bornes** du domaine.',
       ],
+      enTroisPhrases: [
+        'On se sert de la parabole pour trouver le meilleur résultat dans un problème.',
+        'On choisit la variable $x$, on écrit la grandeur avec $x$, puis on fixe le **domaine de validité**.',
+        'Le maximum ou le minimum est au sommet ; si le sommet sort du domaine, il est à une **borne**.',
+      ],
       cartes: [
         { question: 'Quelles sont les 3 étapes pour modéliser une situation ?', reponse: 'Choisir la variable x, exprimer la grandeur avec x, définir le domaine de validité.' },
         { question: 'Le sommet tombe hors du domaine de validité : où est l\'optimum réel ?', reponse: 'À une des bornes du domaine, jamais au sommet théorique.' },
@@ -1630,6 +1645,11 @@ export const fonctionSecondDegre: ChapterContent = {
       partie: 'S\'en servir, puis réviser',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes de 35 affirmations, dans l\'ordre des 3 parties : un seul essai par question, la justification est toujours donnée.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre sur la fonction du second degré.',
+        'Tu révises l\'allure, le sommet, la forme canonique et les problèmes de maximum ou de minimum.',
+        'Pour chaque phrase vrai ou faux, lis la justification, même si tu as bien répondu.',
       ],
       cartes: [
         { question: 'Une copie transforme $2[(x-2)^2 - 4] + 3$ en $2(x-2)^2 - 4 + 3$. Quelle est l\'erreur ?', reponse: 'Le $-4$ doit être multiplié par a : $2(x-2)^2 - 8 + 3 = 2(x-2)^2 - 5$.' },

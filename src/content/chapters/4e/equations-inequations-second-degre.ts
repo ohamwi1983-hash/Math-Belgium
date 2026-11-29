@@ -59,6 +59,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Cas général : $\\Delta = b^2 - 4ac$. Si $\\Delta > 0$, deux solutions $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ ; si $\\Delta = 0$, une racine double ; si $\\Delta < 0$, aucune solution réelle.',
         'Viète : $x_1 + x_2 = -\\dfrac{b}{a}$ et $x_1 \\cdot x_2 = \\dfrac{c}{a}$. Si $\\Delta \\geq 0$, $ax^2+bx+c = a(x-x_1)(x-x_2)$ ; si $a + b + c = 0$, 1 est une racine évidente.',
       ],
+      enTroisPhrases: [
+        'Résoudre $ax^2+bx+c = 0$, c\'est trouver les valeurs de $x$ qui rendent le trinôme nul.',
+        'Cas général : on calcule $\\Delta = b^2-4ac$ ; si $\\Delta > 0$, $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.',
+        'Si $\\Delta = 0$, il y a une racine double ; si $\\Delta < 0$, aucune solution réelle.',
+      ],
       cartes: [
         { question: 'Quel raccourci pour résoudre $2x^2 - 6x = 0$ ?', reponse: '$c = 0$ : on met x en évidence, $2x(x-3) = 0$, donc $x = 0$ ou $x = 3$.' },
         { question: 'Quelles sont les solutions de $ax^2 + bx + c = 0$ quand $\\Delta > 0$ ?', reponse: '$x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$, avec $\\Delta = b^2 - 4ac$.' },
@@ -868,6 +873,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Si $\\Delta < 0$, le trinôme a toujours le signe de a ; si $\\Delta = 0$, le signe de a partout, et il est nul en la racine double ; si $\\Delta > 0$, le signe opposé à a entre les racines.',
         'Crochet ouvert vers l\'intérieur : borne exclue ; vers l\'extérieur : borne incluse. $-\\infty$ et $+\\infty$ ne sont jamais inclus.',
       ],
+      enTroisPhrases: [
+        'On cherche où le trinôme $ax^2+bx+c$ est positif, négatif ou nul.',
+        'On calcule les racines : à l\'**extérieur** des racines, le trinôme a le signe de $a$.',
+        'Entre les racines, il a le signe contraire ; si $\\Delta < 0$, il a partout le signe de $a$.',
+      ],
       cartes: [
         { question: 'Quel est le signe de $ax^2 + bx + c$ entre ses deux racines ?', reponse: 'Le signe opposé à celui de a.' },
         { question: 'Résous $x^2 - x - 6 \\geq 0$.', reponse: 'Racines −2 et 3, $a > 0$ : $S = ]-\\infty;-2] \\cup [3;+\\infty[$.' },
@@ -1345,6 +1355,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Chaque facteur a sa ligne dans le tableau, et le produit se lit colonne par colonne : un nombre **impair** de facteurs négatifs donne un produit négatif, sinon il est positif.',
         'Un facteur quadratique **irréductible** ($\\Delta < 0$) ne s\'annule jamais : sa ligne garde partout le signe de son propre a, sans colonne en plus.',
       ],
+      enTroisPhrases: [
+        'On cherche le signe d\'un produit de plusieurs facteurs, avec un tableau de signes.',
+        'Chaque facteur a sa ligne ; un nombre **impair** de facteurs négatifs rend le produit négatif.',
+        'Un facteur avec $\\Delta < 0$ ne s\'annule jamais : il garde partout le signe de son $a$.',
+      ],
       cartes: [
         { question: 'Dans une colonne, trois facteurs sont négatifs : quel est le signe du produit ?', reponse: 'Négatif : le nombre de facteurs négatifs est impair.' },
         { question: 'Quelles colonnes le facteur $x^2 + 2x + 5$ ajoute-t-il au tableau ?', reponse: 'Aucune : $\\Delta = -16 < 0$, il ne s\'annule jamais et reste positif.' },
@@ -1586,6 +1601,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'La condition d\'existence se pose sur le dénominateur **avant** de simplifier : un facteur enlevé reste interdit.',
         'Deux facteurs opposés ne se simplifient pas en 1 : $\\dfrac{3-x}{x-3} = -1$.',
       ],
+      enTroisPhrases: [
+        'Simplifier une fraction rationnelle, c\'est enlever un même facteur en haut et en bas.',
+        'On factorise d\'abord le numérateur **et** le dénominateur ; on ne barre jamais des termes.',
+        'Pose la condition d\'existence avant de simplifier ; et $\\dfrac{3-x}{x-3} = -1$, pas 1.',
+      ],
       cartes: [
         { question: 'Quand pose-t-on la CE d\'une fraction rationnelle ?', reponse: 'Sur le dénominateur, avant de simplifier.' },
         { question: 'Simplifie $\\dfrac{x^2-4}{x+2}$.', reponse: '$x - 2$, pour $x \\neq -2$ : la CE reste écrite à côté.' },
@@ -1716,6 +1736,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Toujours le même chemin : poser la CE (chaque dénominateur ≠ 0), multiplier les deux membres par le dénominateur commun, résoudre, puis vérifier **chaque** solution avec la CE.',
         'Une solution qui viole la CE est une **racine étrangère** : on la rejette.',
       ],
+      enTroisPhrases: [
+        'Ici, l\'inconnue $x$ se trouve au dénominateur d\'une fraction.',
+        'On pose la CE, on multiplie les deux côtés par le dénominateur commun, puis on résout.',
+        'Une solution interdite par la CE est une **racine étrangère** : on la rejette.',
+      ],
       cartes: [
         { question: 'Qu\'est-ce qu\'une racine étrangère ?', reponse: 'Une solution de l\'équation obtenue qui ne respecte pas la CE de départ : on la rejette.' },
         { question: 'Pourquoi préférer le dénominateur commun au produit en croix ?', reponse: 'Le produit en croix multiplie par un dénominateur de trop et fait monter le degré.' },
@@ -1840,6 +1865,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Méthode : poser la CE, tout passer à gauche, réduire au même dénominateur et factoriser, puis un tableau de signes avec une colonne ∄ pour chaque valeur de CE.',
         'Une valeur qui annule le dénominateur n\'est **jamais** solution, même avec ≤ ou ≥ : son crochet reste ouvert.',
         'Jamais de produit en croix dans une inéquation : le signe du dénominateur dépend de x.',
+      ],
+      enTroisPhrases: [
+        'On résout une inéquation où $x$ est au dénominateur, avec un tableau de signes.',
+        'On pose la CE, on passe tout à gauche, on met au même dénominateur et on factorise.',
+        'Jamais de produit en croix ; une valeur qui annule le dénominateur n\'est **jamais** solution.',
       ],
       cartes: [
         { question: 'Résous $\\dfrac{x-2}{x+1} \\geq 0$. La valeur −1 est-elle solution ?', reponse: '$S = ]-\\infty;-1[ \\cup [2;+\\infty[$ : −1 est exclu, le quotient n\'y existe pas.' },
@@ -2037,6 +2067,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Un seuil **atteint exactement** se traduit par $f(x) = k$ ; un seuil **dépassé**, par $f(x) > k$ ou $f(x) < k$.',
         'Chaque solution est confrontée au domaine de validité : une racine correcte en calcul mais impossible dans la réalité (un temps négatif, une longueur trop grande…) est rejetée.',
       ],
+      enTroisPhrases: [
+        'On traduit un problème de la vie réelle en équation ou en inéquation.',
+        'Un seuil **atteint exactement** donne $f(x) = k$ ; un seuil **dépassé** donne une inéquation.',
+        'On rejette une solution impossible dans la réalité, comme un temps négatif.',
+      ],
       cartes: [
         { question: '$h(t) = -5(t-5)(t+1)$, avec $t \\geq 0$ : quand le ballon touche-t-il le sol ?', reponse: 'En $t = 5$ s ; $t = -1$ est rejeté, un temps négatif n\'existe pas.' },
         { question: 'Comment traduire « l\'aire $A(x) = x(20-x)$ vaut au moins 96 m² » ?', reponse: 'Par l\'inéquation $x(20-x) \\geq 96$ ; ici $x \\in [8;12]$.' },
@@ -2198,6 +2233,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
       partie: 'En contexte, puis réviser',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 11 thèmes, de la résolution sans discriminant aux équations en contexte : un seul essai par question, la justification est toujours donnée.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre sur les équations et inéquations du second degré.',
+        'Tu révises le discriminant, le signe d\'un trinôme, les fractions et les problèmes.',
+        'Pense toujours aux conditions d\'existence et aux solutions à rejeter.',
       ],
       cartes: [
         { question: 'Pour $x^2 - 3x - 4 = 0$, une copie écrit $\\Delta = -3^2 + 16$. Quelle est l\'erreur ?', reponse: 'Il faut $(-3)^2 = 9$ : $\\Delta = 9 + 16 = 25$.' },

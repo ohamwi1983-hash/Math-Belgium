@@ -27,6 +27,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Quatre écritures : implicite $ax + by + c = 0$ (vecteur directeur $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$), explicite $y = mx + p$, explicite $x = ny + q$, paramétrique (une équation par variable, le même paramètre t).',
         'Une verticale n\'a pas de forme $y = mx + p$, une horizontale pas de forme $x = ny + q$ ; l\'implicite et la paramétrique existent toujours.',
       ],
+      enTroisPhrases: [
+        'Une droite est fixée par un point et un **vecteur directeur** non nul.',
+        'Elle s\'écrit de plusieurs façons : $ax + by + c = 0$, $y = mx + p$, ou en paramétrique.',
+        'Une verticale n\'a pas de forme $y = mx + p$ ; la forme $ax + by + c = 0$ existe toujours.',
+      ],
       cartes: [
         { question: 'Donne un vecteur directeur de la droite $ax + by + c = 0$.', reponse: '$\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$, ou n\'importe quel multiple non nul.' },
         { question: 'Quel vecteur directeur pour une droite de pente m ?', reponse: '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.' },
@@ -362,6 +367,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Sur $y = mx + p$ : p se lit où la droite coupe Oy, et m en « escalier » — on avance de 1, on monte de m.',
         'Tracer : deux points suffisent, souvent les intersections avec les axes ; en paramétrique, t = 0 puis t = 1.',
       ],
+      enTroisPhrases: [
+        'On lit l\'équation d\'une droite sur un graphique, ou on la trace depuis son équation.',
+        'Sur $y = mx + p$, $p$ se lit sur l\'axe Oy ; on avance de 1, on monte de $m$.',
+        'Pour tracer, deux points suffisent, souvent là où la droite coupe les axes.',
+      ],
       cartes: [
         { question: 'Quelle est la forme primitive de $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ ?', reponse: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ : on divise par le PGCD, 2.' },
         { question: 'Comment lire la pente m sur un graphe ?', reponse: 'On avance de 1 vers la droite et on compte de combien la droite monte (m > 0) ou descend (m < 0).' },
@@ -534,6 +544,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Angle avec Oy : $90^{\\circ} - \\theta_{Ox}$, ramené dans $[0^{\\circ};180^{\\circ}[$. L\'ordonnée à l\'origine p est la valeur de y en x = 0.',
         'Depuis $ax + by + c = 0$ : $m = -\\dfrac{a}{b}$ et $p = -\\dfrac{c}{b}$ ; une verticale n\'a ni pente ni ordonnée à l\'origine.',
       ],
+      enTroisPhrases: [
+        'La pente mesure combien une droite monte ou descend.',
+        '$m = \\dfrac{\\Delta y}{\\Delta x} = \\tan\\theta$, où $\\theta$ est l\'angle de la droite avec Ox.',
+        'Une pente négative donne un angle **obtus**, jamais un angle négatif.',
+      ],
       cartes: [
         { question: '$m = \\sqrt{3}$ : quel angle avec Ox ?', reponse: '$\\tan\\theta = \\sqrt{3}$, donc θ = 60° (et 30° avec Oy).' },
         { question: 'La calculatrice donne $\\tan^{-1}(-1) = -45^{\\circ}$ : quel est l\'angle avec Ox ?', reponse: 'On ajoute 180° : θ = 135°, un angle obtus.' },
@@ -702,6 +717,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         '**Parallèles** ⟺ critère de colinéarité nul : $\\alpha \\cdot \\beta\' - \\beta \\cdot \\alpha\' = 0$ ; en pentes, $m = m\'$.',
         '**Perpendiculaires** ⟺ produit scalaire nul : $\\alpha \\cdot \\alpha\' + \\beta \\cdot \\beta\' = 0$ ; en pentes, $m \\cdot m\' = -1$ si les deux pentes existent.',
         '$\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ tourné de 90° donne $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ ; deux parallèles $ax + by + c = 0$ ne diffèrent que par c.',
+      ],
+      enTroisPhrases: [
+        'On reconnaît par un calcul deux droites parallèles ou perpendiculaires.',
+        'Parallèles : même pente, $m = m\'$ ; perpendiculaires : $m \\cdot m\' = -1$.',
+        'Avec des vecteurs directeurs : colinéaires pour des parallèles, produit scalaire nul pour des perpendiculaires.',
       ],
       cartes: [
         { question: 'Quel critère dit que deux droites sont parallèles ?', reponse: 'Le critère de colinéarité de leurs vecteurs directeurs est nul : $\\alpha \\cdot \\beta\' - \\beta \\cdot \\alpha\' = 0$.' },
@@ -994,6 +1014,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Pour des sécantes, on résout le système des deux équations, par substitution ou par combinaison linéaire.',
         'Deux mobiles ne se rencontrent que s\'ils passent au point commun au même instant : $t_1 = t_2$.',
       ],
+      enTroisPhrases: [
+        'On cherche le point commun à deux droites.',
+        'Vecteurs directeurs non colinéaires : les droites sont **sécantes**, on résout le système des deux équations.',
+        'Colinéaires : droites **confondues** si elles ont un point commun, sinon **parallèles distinctes**.',
+      ],
       cartes: [
         { question: 'Vecteurs directeurs colinéaires : quelles positions sont possibles ?', reponse: 'Confondues (une infinité de points communs) ou parallèles distinctes (aucun).' },
         { question: '$2x - 4y + 2 = 0$ et $x - 2y + 1 = 0$ : quelle position ?', reponse: 'Confondues : la première équation est le double de la seconde.' },
@@ -1192,6 +1217,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Distance d\'un point à une droite, sans formule : la perpendiculaire par le point, son intersection avec la droite (le pied H), puis la norme du vecteur qui relie le point à H.',
         'Entre deux parallèles : un point quelconque de l\'une, puis la même méthode vers l\'autre. Raccourcis : $|x_P - k|$ pour une verticale $x = k$, $|y_P - k|$ pour une horizontale $y = k$.',
         'Le symétrique A′ de A par rapport à d : H est le milieu de [AA′], donc $x_{A\'} = 2x_H - x_A$ et $y_{A\'} = 2y_H - y_A$.',
+      ],
+      enTroisPhrases: [
+        'La distance d\'un point à une droite se mesure sur la perpendiculaire.',
+        'Trace la perpendiculaire à la droite par le point ; elle coupe la droite au pied H.',
+        'La distance est la norme du vecteur qui va du point à H.',
       ],
       cartes: [
         { question: 'Quelles sont les trois étapes de la distance d\'un point C à une droite d ?', reponse: 'La perpendiculaire à d par C, le pied H (intersection avec d), puis $\\|\\vec{CH}\\|$.' },
@@ -1572,6 +1602,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Équidistants de deux parallèles : la parallèle à mi-chemin ; à une distance donnée d\'une droite : la **réunion** de deux parallèles, une de chaque côté.',
         'Équidistants de A et B : on traduit $MA = MB$ par $MA^2 = MB^2$, ce qui donne la médiatrice de [AB].',
       ],
+      enTroisPhrases: [
+        'Un **lieu géométrique** est l\'ensemble des points qui ont une même propriété.',
+        'Il contient tous ces points, et seulement eux.',
+        'Les points à égale distance de A et de B forment la médiatrice de [AB].',
+      ],
       cartes: [
         { question: 'Quel est le lieu des points situés à la distance r d\'une droite d ?', reponse: 'La réunion de deux droites parallèles à d, une de chaque côté.' },
         { question: 'Quel est le lieu des points équidistants de deux droites parallèles ?', reponse: 'La parallèle située exactement à mi-chemin.' },
@@ -1794,6 +1829,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Cercle de centre $(x_0 ; y_0)$ et de rayon r : $(x-x_0)^2+(y-y_0)^2=r^2$ — c\'est Pythagore.',
         'Depuis $x^2 + y^2 + Dx + Ey + F = 0$ (même coefficient devant x² et y²), on complète les carrés : un second membre positif est r², nul donne un seul point, négatif aucun point.',
         'La tangente en P est perpendiculaire au rayon [CP]. Une droite est extérieure, tangente ou sécante selon que CH > r, CH = r ou CH < r.',
+      ],
+      enTroisPhrases: [
+        'Un cercle est l\'ensemble des points à la distance $r$ de son centre.',
+        'Son équation : $(x-x_0)^2+(y-y_0)^2=r^2$, c\'est Pythagore.',
+        'Depuis $x^2 + y^2 + Dx + Ey + F = 0$, complète les carrés pour trouver le centre et le rayon.',
       ],
       cartes: [
         { question: 'Centre et rayon de $(x-2)^2+(y+3)^2=25$ ?', reponse: 'Centre (2 ; −3), rayon 5.' },
@@ -2197,6 +2237,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ **signé** et la directrice $y = y_S - \\dfrac{p}{2}$ ; pour un axe horizontal, x et y échangent leurs rôles.',
         'Construction : le cercle de centre F et de rayon r coupe la parallèle à d située à la distance r en des points de la parabole.',
       ],
+      enTroisPhrases: [
+        'Une parabole est l\'ensemble des points à égale distance du **foyer** et de la **directrice**.',
+        'Son sommet S est à mi-chemin entre le foyer F et la directrice d.',
+        'Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ signé.',
+      ],
       cartes: [
         { question: 'Quelle propriété vérifie tout point P de la parabole ?', reponse: 'PF = distance(P, d) : P est à égale distance du foyer et de la directrice.' },
         { question: 'Sommet S(1 ; −1) et foyer F(1 ; 1) : quels p et quelle équation ?', reponse: '$p = 2(1-(-1)) = 4$ : $(x-1)^2 = 8(y+1)$.' },
@@ -2572,6 +2617,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         'Avec une droite et un cercle (ou une parabole), on obtient une équation du second degré au plus : 0, 1 ou 2 points communs ; une racine double veut dire que la droite est tangente.',
         'Une droite parallèle à l\'axe d\'une parabole donne une équation du **premier** degré : un seul point commun, sans être tangente.',
       ],
+      enTroisPhrases: [
+        'On cherche les points communs à deux courbes : droite, cercle ou parabole.',
+        'On écrit l\'équation de chaque courbe, puis on résout le système par substitution.',
+        'Une racine double veut dire que la droite est tangente.',
+      ],
       cartes: [
         { question: '« Les points dont l\'ordonnée est le triple de l\'abscisse » : quel lieu ?', reponse: 'La droite $y = 3x$.' },
         { question: 'Points communs de $y = x$ et de $(x-1)^2+y^2=5$ ?', reponse: '$x^2 - x - 2 = 0$ : (2 ; 2) et (−1 ; −1).' },
@@ -2894,6 +2944,11 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       partie: 'Lieux géométriques : cercle et parabole',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 17 thèmes, un par grande notion, dans l\'ordre des sections ; le détective d\'erreurs traque la ligne fausse d\'une copie.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre de géométrie analytique.',
+        'Tu révises les équations de droites, leurs positions, les distances, le cercle et la parabole.',
+        'Le détective d\'erreurs t\'apprend à trouver la ligne fausse dans une copie.',
       ],
       cartes: [
         { question: 'Une copie lit un rayon de 25 dans $(x-1)^2+(y-1)^2=25$. Quelle est l\'erreur ?', reponse: '25 est r² : le rayon vaut 5.' },

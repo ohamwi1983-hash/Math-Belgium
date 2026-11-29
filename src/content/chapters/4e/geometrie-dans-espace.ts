@@ -31,6 +31,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Perspective cavalière : l\'axe x reste horizontal et l\'axe z vertical, en vraie grandeur ; l\'axe y (la profondeur) se trace à 45° et réduit de moitié.',
         'La face avant se dessine en vraie grandeur, les fuyantes sont parallèles et de même longueur ; les faces qui contiennent la profondeur deviennent des parallélogrammes, et les arêtes cachées se tracent en pointillés.',
       ],
+      enTroisPhrases: [
+        'La perspective cavalière sert à dessiner un solide en 3D sur une feuille.',
+        'La face avant est en vraie grandeur ; la profondeur se trace à 45° et est réduite de moitié.',
+        'Les arêtes cachées se tracent en pointillés.',
+      ],
       cartes: [
         { question: 'Comment dessine-t-on une profondeur de 4 cm ?', reponse: 'Par une fuyante à 45°, de 2 cm : la moitié de la profondeur réelle.' },
         { question: 'Quelles faces d\'un pavé gardent leur vraie forme sur le dessin ?', reponse: 'Seules les faces avant et arrière.' },
@@ -238,6 +243,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Un plan est déterminé par trois points **non alignés**, une droite et un point **hors** de cette droite, deux droites **sécantes**, ou deux droites **parallèles** distinctes.',
         'Trois points alignés ne fixent aucun plan : une infinité de plans passent par la droite qui les porte. Deux droites gauches n\'ont aucun plan commun.',
       ],
+      enTroisPhrases: [
+        'On cherche ce qu\'il faut pour fixer un seul plan.',
+        'Trois points non alignés suffisent, ou deux droites sécantes, ou deux droites parallèles distinctes.',
+        'Trois points alignés ne fixent aucun plan : une infinité de plans passent par eux.',
+      ],
       cartes: [
         { question: 'Quelles sont les 4 façons de déterminer un plan ?', reponse: 'Trois points non alignés ; une droite et un point hors d\'elle ; deux droites sécantes ; deux droites parallèles distinctes.' },
         { question: 'Trois points alignés déterminent-ils un plan ?', reponse: 'Non : une infinité de plans passent par la droite qui les porte.' },
@@ -382,6 +392,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Deux droites distinctes de l\'espace sont soit **coplanaires** (parallèles ou sécantes), soit **gauches** : aucun plan ne les contient toutes les deux.',
         'Deux droites parallèles sont toujours coplanaires. Deux droites qui se croisent sur le dessin ne sont pas forcément sécantes.',
         'Pour prouver que deux droites sont gauches : montrer qu\'elles ne sont ni sécantes, ni parallèles — souvent, l\'une perce un plan qui contient l\'autre en un point qui n\'est pas sur l\'autre.',
+      ],
+      enTroisPhrases: [
+        'Dans l\'espace, deux droites peuvent ne jamais se couper sans être parallèles.',
+        'Elles sont soit **coplanaires** (parallèles ou sécantes), soit **gauches** : aucun plan ne les contient.',
+        'Deux droites qui se croisent sur le dessin ne sont pas forcément sécantes.',
       ],
       cartes: [
         { question: 'Que veut dire « deux droites gauches » ?', reponse: 'Aucun plan ne les contient toutes les deux : elles ne sont ni sécantes, ni parallèles.' },
@@ -550,6 +565,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Trois questions, dans cet ordre : les 2 points de la droite sont-ils dans le plan (**incluse**) ? Sinon, la droite est-elle parallèle à une droite du plan (**parallèle**) ? Sinon, elle est **sécante**.',
         'Le plan est toujours infini : le point d\'intersection peut tomber sur un sommet, à l\'intérieur d\'une arête ou en dehors du solide dessiné.',
       ],
+      enTroisPhrases: [
+        'On cherche si une droite est dans un plan, le coupe ou lui est parallèle.',
+        'Deux de ses points dans le plan : elle est **incluse** ; parallèle à une droite du plan : **parallèle**.',
+        'Sinon elle est **sécante** ; le point d\'intersection peut sortir du solide dessiné.',
+      ],
       cartes: [
         { question: 'Quelles sont les trois positions possibles d\'une droite par rapport à un plan ?', reponse: 'Incluse, parallèle ou sécante.' },
         { question: 'Dans le cube ABCDEFGH, position de (AB) par rapport au plan (EFGH) ?', reponse: 'Parallèle : (AB) est parallèle à (EF), une droite du plan.' },
@@ -708,6 +728,11 @@ export const geometrieDansEspace: ChapterContent = {
       essentiel: [
         'Deux plans distincts sont **parallèles** (aucun point commun) ou **sécants** : leur intersection est alors toujours une droite entière, jamais un point isolé. Deux noms peuvent aussi désigner le même plan : les plans sont alors **confondus**.',
         'Si un plan coupe deux plans parallèles, les deux droites d\'intersection sont parallèles ; et toute droite qui coupe l\'un de deux plans parallèles coupe l\'autre.',
+      ],
+      enTroisPhrases: [
+        'Deux plans de l\'espace sont parallèles, sécants ou confondus.',
+        'Deux plans sécants se coupent toujours selon une droite entière, jamais en un seul point.',
+        'Un plan qui coupe deux plans parallèles donne deux droites parallèles.',
       ],
       cartes: [
         { question: 'Deux plans sécants peuvent-ils n\'avoir qu\'un seul point commun ?', reponse: 'Non : leur intersection est toujours une droite entière.' },
@@ -903,6 +928,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Trois plans sécants deux à deux : leurs droites d\'intersection sont **sécantes en un même point**, **parallèles**, ou **confondues** — jamais quelconques.',
         'Méthode : la droite d\'intersection d de deux des plans, puis la position de d par rapport au troisième — elle le perce (un seul point commun), y est incluse (une droite commune) ou lui est parallèle (aucun point commun).',
       ],
+      enTroisPhrases: [
+        'On étudie comment trois plans peuvent se couper.',
+        'Cherche la droite commune à deux plans, puis sa position par rapport au troisième.',
+        'Les droites d\'intersection sont sécantes en un même point, parallèles ou confondues.',
+      ],
       cartes: [
         { question: 'Quels sont les trois cas pour trois plans sécants deux à deux ?', reponse: 'Droites d\'intersection sécantes en un point (le coin d\'une pièce), parallèles (le Toblerone) ou confondues (les pages d\'un livre).' },
         { question: 'Deux des trois plans sont parallèles : combien de points communs aux trois ?', reponse: 'Aucun.' },
@@ -1063,6 +1093,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Une droite parallèle à **une droite d\'un plan** est parallèle à ce plan ou incluse dans celui-ci ; deux plans sont parallèles si deux droites **sécantes** du premier sont parallèles à deux droites du second.',
         'Par un point, il ne passe qu\'une seule parallèle à une droite donnée. Prouver un parallélisme, c\'est toujours le prouver entre deux **droites**, dans une figure plane (parallélogramme, droite des milieux).',
       ],
+      enTroisPhrases: [
+        'On prouve qu\'une droite et un plan, ou deux plans, sont parallèles.',
+        'Une droite parallèle à une droite d\'un plan est parallèle à ce plan, ou incluse dedans.',
+        'Deux plans sont parallèles si deux droites **sécantes** de l\'un sont parallèles à deux droites de l\'autre.',
+      ],
       cartes: [
         { question: 'Quand une droite est-elle parallèle à un plan ?', reponse: 'Quand elle est parallèle à une droite de ce plan sans être incluse dans le plan.' },
         { question: 'Quand deux plans sont-ils parallèles ?', reponse: 'Quand deux droites sécantes du premier sont parallèles à deux droites du second.' },
@@ -1194,6 +1229,11 @@ export const geometrieDansEspace: ChapterContent = {
       essentiel: [
         'Point de percée de d dans α : un plan auxiliaire π qui contient d et coupe α, la droite b commune à π et α, puis l\'intersection de d et b, coplanaires dans π.',
         'Intersection de deux plans sécants : deux points distincts communs aux deux plans, ou un point commun et la direction de la droite (théorème du toit : parallèle aux deux droites parallèles que contiennent les plans).',
+      ],
+      enTroisPhrases: [
+        'On cherche où une droite traverse un plan : son point de percée.',
+        'Prends un plan en plus, qui contient la droite et coupe le plan donné.',
+        'La droite commune à ces deux plans coupe la droite de départ au point de percée.',
       ],
       cartes: [
         { question: 'Quelles conditions doit remplir le plan auxiliaire π ?', reponse: 'Il contient la droite d et il est sécant au plan α.' },
@@ -1392,6 +1432,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Un plan transversal coupe un solide convexe suivant **un unique polygone fermé** ; chaque face traversée apporte exactement **deux** sommets de la section.',
         'Deux coups, répétés jusqu\'à fermeture : un **segment direct** dès qu\'une face a ses 2 points connus ; sinon un **point auxiliaire**, au croisement de deux droites d\'une même face, l\'une dans le plan de coupe, l\'autre dans le plan de la face visée.',
         'Un seul point connu sur une face ne suffit jamais pour tracer son côté de section.',
+      ],
+      enTroisPhrases: [
+        'Un plan qui coupe un solide dessine un polygone : la section.',
+        'Si une face a deux points connus, relie-les par un segment.',
+        'Un seul point connu sur une face ne suffit jamais : cherche un point en plus.',
       ],
       cartes: [
         { question: 'Combien de sommets de la section chaque face traversée apporte-t-elle ?', reponse: 'Exactement deux.' },
@@ -1714,6 +1759,11 @@ export const geometrieDansEspace: ChapterContent = {
         'La fenêtre de Dürer : le peintre regarde la scène d\'un seul œil (vision **monoculaire**) à travers une vitre quadrillée, puis reporte où les lignes de vision coupent le quadrillage.',
         'Un objet proche et petit et un objet éloigné et grand qui traversent la vitre au même endroit ont la même taille apparente.',
       ],
+      enTroisPhrases: [
+        'La fenêtre de Dürer montre comment un peintre dessine en perspective.',
+        'Il regarde d\'un seul œil à travers une vitre quadrillée et reporte ce qu\'il voit.',
+        'Un objet proche et petit peut avoir la même taille apparente qu\'un objet loin et grand.',
+      ],
       cartes: [
         { question: 'Pourquoi le peintre ferme-t-il un œil ?', reponse: 'Pour que toute la scène se projette de façon cohérente sur une seule vitre plane : sa vision est monoculaire.' },
         { question: 'Que veut dire le mot « perspective » ?', reponse: 'Il vient du latin **perspectiva** : « voir au travers ».' },
@@ -1842,6 +1892,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Des droites horizontales parallèles qui s\'éloignent (les **fuyantes**) semblent se couper en un même **point de fuite**, sur la ligne d\'horizon, à la hauteur de l\'œil ; chaque direction a son propre point de fuite.',
         'Les droites parallèles à la vitre (verticales, horizontales de face) restent parallèles sur le dessin.',
         'Le milieu d\'un segment fuyant se trouve avec les diagonales de la face qui le contient, jamais au milieu de sa longueur dessinée.',
+      ],
+      enTroisPhrases: [
+        'En perspective centrale, les droites qui s\'éloignent semblent se rejoindre.',
+        'Ces **fuyantes** parallèles se coupent en un **point de fuite**, sur la ligne d\'horizon.',
+        'Les droites parallèles à la vitre restent parallèles sur le dessin.',
       ],
       cartes: [
         { question: 'Où se trouve la ligne d\'horizon d\'une image ?', reponse: 'À la hauteur de l\'œil du peintre (ou de l\'objectif de l\'appareil photo).' },
@@ -2120,6 +2175,11 @@ export const geometrieDansEspace: ChapterContent = {
         'Au soleil, les rayons sont parallèles : la direction se lit sur un exemple déjà résolu, puis on mène par chaque point la parallèle à cette direction, jusqu\'au sol ou au premier obstacle.',
         'Le sens compte : une direction de sens opposé projette l\'ombre du mauvais côté, et la verticale n\'est pas la direction du soleil.',
         'Sous une lampe, les rayons partent tous de la lampe (projection centrale) : les droites qui portent les ombres de poteaux verticaux passent toutes par le pied $L_0$ de la lampe (on les prolonge au-delà du pied des poteaux).',
+      ],
+      enTroisPhrases: [
+        'Au soleil, on dessine l\'ombre d\'un objet par une projection parallèle.',
+        'Les rayons sont parallèles : par chaque point, trace la parallèle jusqu\'au sol.',
+        'Sous une lampe, les rayons partent tous de la lampe : c\'est une projection centrale.',
       ],
       cartes: [
         { question: 'Comment connaît-on la direction du soleil ?', reponse: 'Par un exemple déjà résolu : un point et son ombre déjà connue.' },
@@ -2431,6 +2491,11 @@ export const geometrieDansEspace: ChapterContent = {
       partie: 'Perspective centrale et ombres',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, dans l\'ordre des sections ; le détective d\'erreurs traque la ligne fausse d\'une copie.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre de géométrie dans l\'espace.',
+        'Tu révises les positions de droites et de plans, les sections et la perspective.',
+        'Le détective d\'erreurs t\'apprend à trouver la ligne fausse dans une copie.',
       ],
       cartes: [
         { question: 'Une copie conclut que deux droites sont sécantes parce que leurs traits se croisent sur le dessin. Quelle est l\'erreur ?', reponse: 'Un croisement des traits n\'est pas un point commun : des droites gauches semblent souvent se couper en perspective.' },

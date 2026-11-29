@@ -60,6 +60,11 @@ export const calculVectoriel: ChapterContent = {
         'Un vecteur porte trois informations : une **direction**, un **sens** et une **longueur** (sa **norme**).',
         'Deux vecteurs sont **égaux** dès qu\'ils ont la même direction, le même sens et la même longueur, où qu\'ils soient dessinés : $\\vec{AB} = \\vec{CD}$ exactement quand **ABDC** est un parallélogramme.',
       ],
+      enTroisPhrases: [
+        'Un vecteur se dessine comme une flèche.',
+        'Il a une **direction**, un **sens** et une longueur, appelée sa **norme**.',
+        'Deux vecteurs égaux peuvent être dessinés à des endroits différents : $\\vec{AB} = \\vec{CD}$ si ABDC est un parallélogramme.',
+      ],
       cartes: [
         { question: 'Quelles sont les trois informations portées par un vecteur ?', reponse: 'Sa direction, son sens et sa longueur (sa norme).' },
         { question: 'Dans $\\vec{AB}$, comment s\'appellent A et B ?', reponse: 'A est l\'**origine**, B l\'**extrémité**.' },
@@ -214,6 +219,11 @@ export const calculVectoriel: ChapterContent = {
         'Deux vecteurs **opposés** ont la même direction, la même longueur et des sens contraires. L\'opposé de $\\vec{AB}$ est $-\\vec{AB} = \\vec{BA}$.',
         'Un vecteur suivi de son opposé ramène au point de départ : $\\vec{u} + (-\\vec{u}) = \\vec{0}$.',
       ],
+      enTroisPhrases: [
+        'Deux vecteurs **opposés** vont dans des sens contraires.',
+        'Ils ont la même direction et la même longueur ; l\'opposé de $\\vec{AB}$ est $\\vec{BA}$.',
+        'Un vecteur suivi de son opposé ramène au départ : $\\vec{u} + (-\\vec{u}) = \\vec{0}$.',
+      ],
       cartes: [
         { question: 'Que partagent deux vecteurs opposés ?', reponse: 'La direction et la longueur ; leurs sens sont contraires.' },
         { question: 'Écris l\'opposé de $\\vec{AB}$ de deux façons.', reponse: '$-\\vec{AB}$ ou $\\vec{BA}$.' },
@@ -266,6 +276,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'Multiplier un vecteur par k ne change **jamais** sa direction : seules sa longueur et, si k est négatif, son sens changent.',
         'Deux vecteurs sont **colinéaires** quand ils ont la même direction. A, B et C sont alignés ⟺ $\\vec{AC} = k \\cdot \\vec{AB}$ pour un certain nombre k.',
+      ],
+      enTroisPhrases: [
+        'Multiplier un vecteur par un nombre $k$ l\'allonge ou le raccourcit.',
+        'Sa direction ne change **jamais** ; si $k$ est négatif, son sens s\'inverse.',
+        'A, B et C sont alignés quand $\\vec{AC} = k \\cdot \\vec{AB}$ pour un certain nombre $k$.',
       ],
       cartes: [
         { question: 'Que devient la direction de $\\vec{u}$ quand on le multiplie par un nombre k ?', reponse: 'Elle ne change jamais.' },
@@ -400,6 +415,11 @@ export const calculVectoriel: ChapterContent = {
         '**Bout à bout** (méthode du triangle) : place $\\vec{v}$ à la suite de $\\vec{u}$ ; la somme va du point de départ au point d\'arrivée.',
         '**Même origine** (méthode du parallélogramme) : $\\vec{u} + \\vec{v}$ est la diagonale du parallélogramme construit sur $\\vec{u}$ et $\\vec{v}$.',
         'L\'ordre ne compte pas : $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$.',
+      ],
+      enTroisPhrases: [
+        'Additionner deux vecteurs, c\'est les mettre **bout à bout**.',
+        'La somme va du point de départ du premier au point d\'arrivée du second.',
+        'Avec une même origine, la somme est la diagonale du parallélogramme construit sur les deux.',
       ],
       cartes: [
         { question: 'Méthode du triangle : comment les deux vecteurs sont-ils placés ?', reponse: 'Bout à bout : l\'origine de $\\vec{v}$ est l\'extrémité de $\\vec{u}$.' },
@@ -570,6 +590,11 @@ export const calculVectoriel: ChapterContent = {
         'Retrancher un vecteur, c\'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$.',
         'À partir d\'une même origine, $\\vec{u} - \\vec{v}$ va de l\'extrémité de $\\vec{v}$ à l\'extrémité de $\\vec{u}$ — dans ce sens précis.',
       ],
+      enTroisPhrases: [
+        'Soustraire un vecteur, c\'est ajouter son opposé.',
+        'On écrit : $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$.',
+        'Avec une même origine, $\\vec{u} - \\vec{v}$ va de l\'extrémité de $\\vec{v}$ vers celle de $\\vec{u}$.',
+      ],
       cartes: [
         { question: 'Écris $\\vec{u} - \\vec{v}$ comme une somme.', reponse: '$\\vec{u} + (-\\vec{v})$.' },
         { question: '$\\vec{u}$ et $\\vec{v}$ partent du même point : d\'où part $\\vec{u} - \\vec{v}$, et où arrive-t-il ?', reponse: 'Il part de l\'extrémité de $\\vec{v}$ et arrive à l\'extrémité de $\\vec{u}$.' },
@@ -621,6 +646,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'Une chaîne de vecteurs qui se relaient se réduit au vecteur qui va du tout premier point au tout dernier : $\\vec{AB} + \\vec{BC} = \\vec{AC}$.',
         'Une chaîne **fermée** se réduit au vecteur nul. Un vecteur écrit « à l\'envers » ? Remplace-le d\'abord par son opposé.',
+      ],
+      enTroisPhrases: [
+        'La relation de Chasles raccourcit une chaîne de vecteurs.',
+        'Quand les vecteurs se suivent, on garde le premier point et le dernier : $\\vec{AB} + \\vec{BC} = \\vec{AC}$.',
+        'Un vecteur à l\'envers ? Remplace-le d\'abord par son opposé.',
       ],
       cartes: [
         { question: 'Que vaut $\\vec{AB} + \\vec{BC} + \\vec{CD}$ ?', reponse: '$\\vec{AD}$.' },
@@ -801,6 +831,11 @@ export const calculVectoriel: ChapterContent = {
         'Décomposer $\\vec{u}$ selon deux directions non colinéaires, c\'est l\'écrire $\\vec{u} = a\\vec{v} + b\\vec{w}$ : la méthode du parallélogramme, en sens inverse.',
         'Trace des **parallèles** aux deux directions, jamais des perpendiculaires ; un coefficient est négatif quand on va à contresens.',
       ],
+      enTroisPhrases: [
+        'Décomposer un vecteur, c\'est l\'écrire avec deux autres vecteurs.',
+        'On cherche $a$ et $b$ tels que $\\vec{u} = a\\vec{v} + b\\vec{w}$, avec $\\vec{v}$ et $\\vec{w}$ non colinéaires.',
+        'Trace des **parallèles** aux deux directions, jamais des perpendiculaires.',
+      ],
       cartes: [
         { question: 'Pour décomposer $\\vec{u}$, que trace-t-on par son extrémité ?', reponse: 'Les parallèles aux deux directions imposées.' },
         { question: 'Quand le coefficient a de $\\vec{u} = a\\vec{v} + b\\vec{w}$ est-il négatif ?', reponse: 'Quand on va à contresens de $\\vec{v}$ ($\\vec{PM}$ et $\\vec{v}$ de sens contraires).' },
@@ -962,6 +997,11 @@ export const calculVectoriel: ChapterContent = {
         'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**, « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.',
         'Deux vecteurs sont égaux exactement quand ils ont les mêmes composantes.',
       ],
+      enTroisPhrases: [
+        'Dans un repère, deux nombres décrivent un vecteur : ses **composantes**.',
+        'On les calcule par « arrivée moins départ » : $x_B - x_A$ et $y_B - y_A$.',
+        'Deux vecteurs sont égaux exactement quand ils ont les mêmes composantes.',
+      ],
       cartes: [
         { question: 'Comment calcule-t-on les composantes de $\\vec{AB}$ ?', reponse: 'Arrivée moins départ : $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.' },
         { question: 'A(2 ; −1) et B(5 ; 3) : composantes de $\\vec{AB}$ ?', reponse: '$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$.' },
@@ -1051,6 +1091,11 @@ export const calculVectoriel: ChapterContent = {
         'Dans un repère, on additionne ou on soustrait **composante par composante** : $\\vec{u} + \\vec{v} = \\begin{pmatrix} x_u+x_v \\\\ y_u+y_v \\end{pmatrix}$.',
         'Un vecteur nommé et un vecteur point-à-point se combinent librement : calcule d\'abord leurs composantes.',
       ],
+      enTroisPhrases: [
+        'Dans un repère, on additionne deux vecteurs avec leurs composantes.',
+        'On additionne composante par composante : $x_u + x_v$ en haut, $y_u + y_v$ en bas.',
+        'Un vecteur donné par deux points ? Calcule d\'abord ses composantes.',
+      ],
       cartes: [
         { question: 'Composantes de $\\vec{u} + \\vec{v}$ ?', reponse: '$\\begin{pmatrix} x_u+x_v \\\\ y_u+y_v \\end{pmatrix}$.' },
         { question: '$\\vec{u}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$ : composantes de $\\vec{u} + \\vec{v}$ ?', reponse: '$\\begin{pmatrix} 1 \\\\ 7 \\end{pmatrix}$.' },
@@ -1093,6 +1138,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'Multiplier un vecteur par un réel k, c\'est multiplier **chacune** de ses composantes par k : $k \\cdot \\vec{u} = \\begin{pmatrix} k \\cdot x_u \\\\ k \\cdot y_u \\end{pmatrix}$.',
         'L\'opposé est le cas $k = -1$ : chaque composante change de signe.',
+      ],
+      enTroisPhrases: [
+        'Dans un repère, on multiplie un vecteur par un nombre réel $k$.',
+        'On multiplie **chacune** de ses composantes par $k$.',
+        'Pour l\'opposé, $k = -1$ : chaque composante change de signe.',
       ],
       cartes: [
         { question: 'Composantes de $k \\cdot \\vec{u}$ ?', reponse: '$\\begin{pmatrix} k \\cdot x_u \\\\ k \\cdot y_u \\end{pmatrix}$.' },
@@ -1168,6 +1218,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'La **norme** est la longueur d\'un vecteur : $\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2}$ (Pythagore dans le repère). Elle est toujours positive ou nulle.',
         'La distance AB est la norme de $\\vec{AB}$. Après des déplacements successifs, on additionne les vecteurs puis on calcule la norme : jamais la somme des longueurs.',
+      ],
+      enTroisPhrases: [
+        'La **norme** d\'un vecteur est sa longueur.',
+        'Dans un repère, $\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2}$ : c\'est Pythagore.',
+        'Après plusieurs déplacements, additionne d\'abord les vecteurs, puis calcule la norme.',
       ],
       cartes: [
         { question: 'Norme de $\\vec{u}\\begin{pmatrix} x_u \\\\ y_u \\end{pmatrix}$ ?', reponse: '$\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2}$.' },
@@ -1413,6 +1468,11 @@ export const calculVectoriel: ChapterContent = {
         'Translation : B = A + $\\vec{u}$, donc $x_B = x_A + x_u$ et $y_B = y_A + y_u$.',
         'Le milieu de [AB] a pour coordonnées la **moyenne** des coordonnées de A et de B, jamais leur différence. $\\vec{AM} = k \\cdot \\vec{AB}$ place M sur la droite (AB) ; $k = \\frac{1}{2}$ donne le milieu.',
       ],
+      enTroisPhrases: [
+        'Un vecteur sert à déplacer un point ou à trouver un milieu.',
+        'Si $B = A + \\vec{u}$, alors $x_B = x_A + x_u$ et $y_B = y_A + y_u$.',
+        'Le milieu de [AB] a pour coordonnées la **moyenne** de celles de A et de B.',
+      ],
       cartes: [
         { question: 'Coordonnées du milieu M de [AB] ?', reponse: '$x_M = \\dfrac{x_A+x_B}{2}$ et $y_M = \\dfrac{y_A+y_B}{2}$.' },
         { question: 'B est le translaté de A(1 ; 1) par $\\vec{u}\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ : coordonnées de B ?', reponse: 'B(5 ; 3).' },
@@ -1606,6 +1666,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'Critère de colinéarité : $\\vec{u}$ et $\\vec{v}$ sont colinéaires ⟺ $x_u \\cdot y_v - y_u \\cdot x_v = 0$ : les produits en croix sont égaux.',
         'A, B et C sont alignés ⟺ $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires. Colinéaires **sans point commun** : droites parallèles, pas d\'alignement.',
+      ],
+      enTroisPhrases: [
+        'On vérifie par un calcul si deux vecteurs ont la même direction.',
+        '$\\vec{u}$ et $\\vec{v}$ sont colinéaires quand $x_u \\cdot y_v - y_u \\cdot x_v = 0$.',
+        'A, B et C sont alignés quand $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires.',
       ],
       cartes: [
         { question: 'Énonce le critère de colinéarité de $\\vec{u}$ et $\\vec{v}$.', reponse: '$x_u \\cdot y_v - y_u \\cdot x_v = 0$ (produits en croix égaux).' },
@@ -1806,6 +1871,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         '$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** ⟺ $x_u \\cdot x_v + y_u \\cdot y_v = 0$ : le produit scalaire est nul. ABC est rectangle en A ⟺ $\\vec{AB} \\cdot \\vec{AC} = 0$.',
         'Nature d\'un quadrilatère : le parallélogramme d\'abord ($\\vec{AB} = \\vec{DC}$), puis deux côtés consécutifs égaux (losange) ou un angle droit (rectangle).',
+      ],
+      enTroisPhrases: [
+        'On vérifie par un calcul si deux vecteurs forment un angle droit.',
+        '$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** quand $x_u \\cdot x_v + y_u \\cdot y_v = 0$.',
+        'Pour un quadrilatère : d\'abord le parallélogramme, puis un angle droit (rectangle) ou deux côtés voisins égaux (losange).',
       ],
       cartes: [
         { question: 'Énonce le critère d\'orthogonalité de $\\vec{u}$ et $\\vec{v}$.', reponse: '$x_u \\cdot x_v + y_u \\cdot y_v = 0$ (produit scalaire nul).' },
@@ -2198,6 +2268,11 @@ export const calculVectoriel: ChapterContent = {
         'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d : une droite en a une infinité, tous colinéaires entre eux.',
         'La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ ; une droite horizontale $\\begin{pmatrix} k \\\\ 0 \\end{pmatrix}$, une droite verticale $\\begin{pmatrix} 0 \\\\ k \\end{pmatrix}$, avec $k \\neq 0$.',
       ],
+      enTroisPhrases: [
+        'Un **vecteur directeur** d\'une droite donne sa direction.',
+        'Deux points distincts de la droite en donnent un ; une droite en a une infinité, tous colinéaires.',
+        'La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.',
+      ],
       cartes: [
         { question: 'Donne un vecteur directeur de la droite $y = 2x - 1$.', reponse: '$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, ou tout multiple non nul.' },
         { question: 'Combien une droite a-t-elle de vecteurs directeurs ?', reponse: 'Une infinité, tous colinéaires entre eux.' },
@@ -2321,6 +2396,11 @@ export const calculVectoriel: ChapterContent = {
         'Deux vecteurs peuvent partager leur longueur, leur direction et leur sens — ou seulement une partie. L\'égalité exige les trois à la fois.',
         'Même longueur ne veut **jamais** dire colinéaires.',
       ],
+      enTroisPhrases: [
+        'On compare deux vecteurs selon leur longueur, leur direction et leur sens.',
+        'Deux vecteurs sont égaux seulement s\'ils ont les trois en commun.',
+        'Même longueur ne veut **jamais** dire colinéaires.',
+      ],
       cartes: [
         { question: 'Qu\'exige l\'égalité de deux vecteurs ?', reponse: 'Même longueur, même direction et même sens.' },
         { question: 'Que partagent $\\vec{u}$ et $2\\vec{u}$ ?', reponse: 'La direction et le sens, pas la longueur.' },
@@ -2406,6 +2486,11 @@ export const calculVectoriel: ChapterContent = {
       essentiel: [
         'Deux forces ou deux vitesses s\'additionnent comme des vecteurs : leur **résultante** est la diagonale du parallélogramme.',
         'Sa norme : $R^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\theta$, avec $\\theta$ l\'angle entre les deux vecteurs (ou par les composantes). À l\'équilibre, $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$.',
+      ],
+      enTroisPhrases: [
+        'Deux forces ou deux vitesses s\'additionnent comme des vecteurs.',
+        'La force totale est la diagonale du parallélogramme construit sur les deux forces.',
+        'À l\'équilibre, une troisième force annule les deux autres : $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$.',
       ],
       cartes: [
         { question: 'Norme de la résultante de deux forces $F_1$ et $F_2$ qui forment un angle $\\theta$ ?', reponse: '$R^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\theta$.' },
@@ -2797,6 +2882,11 @@ export const calculVectoriel: ChapterContent = {
       partie: 'Comparer, appliquer, réviser',
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 12 thèmes, dans l\'ordre des sections : il est dans l\'onglet **Réviser**, avec la fiche du chapitre et le formulaire.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre sur les vecteurs.',
+        'Tu révises les vecteurs dessinés, puis leurs composantes dans un repère.',
+        'Le quiz vrai ou faux est dans l\'onglet **Réviser**, avec la fiche et le formulaire.',
       ],
       cartes: [
         { question: 'Une copie calcule les composantes de $\\vec{AB}$ par A − B : quelle est l\'erreur ?', reponse: 'Elle obtient $\\vec{BA}$ : c\'est « arrivée moins départ », B − A.' },

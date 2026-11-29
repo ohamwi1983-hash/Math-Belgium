@@ -307,6 +307,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         'les abscisses des points d\'intersection. Les solutions de $f(x) > k$ sont les x où la courbe ' +
         'est au-dessus de la droite.',
       ],
+      enTroisPhrases: [
+        'Sur un graphique, on lit les caractéristiques d\'une fonction sans calcul.',
+        'Lis toujours dans le même ordre : domaine, ensemble image, zéros, variations, puis le reste.',
+        'Pour résoudre $f(x) = k$, trace la droite $y = k$ et lis les abscisses des points communs.',
+      ],
       cartes: [
         { question: 'Qu\'est-ce qu\'un zéro de f ?', reponse: 'Un réel dont l\'image vaut 0 : l\'abscisse d\'un point d\'intersection de la courbe avec l\'axe Ox.' },
         { question: 'Combien d\'images peut avoir un réel a ? Combien d\'antécédents un réel k ?', reponse: 'a a au plus une image ; k peut avoir 0, 1 ou plusieurs antécédents.' },
@@ -674,6 +679,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         'Quand le côté droit de l\'égalité contient x, ajoute la **condition de validité**. Vérifie ' +
         'chaque candidate avec elle : élever au carré peut faire apparaître des solutions étrangères.',
       ],
+      enTroisPhrases: [
+        'On étudie une fonction de référence par le calcul, sans graphique.',
+        'On pose la condition d\'existence pour le domaine, puis on isole la fonction pour trouver les zéros.',
+        'Si $x$ est aussi à droite de l\'égalité, ajoute la **condition de validité** et vérifie chaque solution.',
+      ],
       cartes: [
         { question: 'Quel est le domaine de $f(x) = \\sqrt{2x-4} - \\dfrac{1}{2}$ ?', reponse: '$2x - 4 \\geq 0 \\iff x \\geq 2$ : $[2\\,;\\,+\\infty[$.' },
         { question: 'Combien de solutions a l\'équation $\\dfrac{1}{ax+b} = 0$ ?', reponse: 'Aucune : $\\dfrac{1}{u}$ ne vaut jamais 0.' },
@@ -879,6 +889,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         'caractéristique est toujours en $x = TH$.',
         'Une transformation horizontale agit sur le domaine, une verticale sur l\'ensemble image. Une ' +
         'symétrie échange les bornes, et chaque crochet suit sa borne.',
+      ],
+      enTroisPhrases: [
+        'On déplace, on étire ou on retourne la courbe d\'une fonction de référence.',
+        'Dans $g(x-TH)+TV$, $TH$ déplace la courbe à l\'horizontale et $TV$ à la verticale.',
+        'Piège : $f(2x)$ **comprime** la courbe horizontalement, de facteur $\\dfrac{1}{2}$.',
       ],
       cartes: [
         { question: 'Quelles sont les asymptotes de $f(x) = \\dfrac{1}{x-3} + 2$ ?', reponse: 'Verticale $x = 3$ (TH), horizontale $y = 2$ (TV).' },
@@ -1367,6 +1382,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       essentiel: [
         'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, de la lecture graphique aux ' +
         'transformations. Un seul essai par question, la justification est toujours révélée.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend tout le chapitre sur les fonctions de référence.',
+        'Tu révises la lecture d\'un graphique, l\'étude par le calcul et les transformations.',
+        'Lis la justification de chaque réponse : elle redit la règle à retenir.',
       ],
       cartes: [
         { question: 'La fonction inverse est-elle décroissante sur $\\mathbb{R} \\setminus \\{0\\}$ ?', reponse: 'Non : elle est décroissante sur chaque branche séparément, jamais globalement.' },

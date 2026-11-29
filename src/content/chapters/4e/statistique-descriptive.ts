@@ -84,6 +84,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Une série discrète se représente par un diagramme en bâtons, aux bâtons séparés. Dans un diagramme circulaire, l\'angle d\'un secteur vaut $\\alpha_i = f_i \\times 360^{\\circ}$.',
         'Avant de croire un graphique, lis ses axes et ses nombres. Méfie-toi d\'un axe tronqué, qui ne part pas de 0, et de graduations irrégulières. Méfie-toi aussi des pictogrammes agrandis dans les deux sens et des parts qui ne font pas 100 %.',
       ],
+      enTroisPhrases: [
+        'On range les données dans un tableau, valeur par valeur.',
+        'Pour chaque valeur, on note son **effectif** $n_i$ et sa **fréquence** $f_i = \\dfrac{n_i}{n}$.',
+        'Le dernier effectif cumulé vaut toujours $n$, et la dernière fréquence cumulée 100 %.',
+      ],
       cartes: [
         { question: 'Comment calcule-t-on la fréquence d\'une valeur ?', reponse: '$f_i = \\dfrac{n_i}{n}$ : son effectif divisé par l\'effectif total, souvent en %.' },
         { question: 'Que doit valoir la dernière ligne des effectifs cumulés ?', reponse: 'L\'effectif total n (et 100 % pour la fréquence cumulée).' },
@@ -314,6 +319,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Une classe $[a\\,;\\,b[$ contient a, mais **pas** b. Une donnée sur une frontière va donc dans la classe suivante. Seule exception : la dernière classe, qui contient aussi sa borne supérieure.',
         'Amplitude : divise l\'étendue par le nombre de classes (en pratique, 5 à 8). Puis arrondis vers le haut, à une valeur ronde.',
       ],
+      enTroisPhrases: [
+        'Un caractère continu se regroupe en **classes**, qu\'on dessine par un histogramme.',
+        'L\'**amplitude** d\'une classe vaut : borne supérieure − borne inférieure.',
+        'Une classe $[a\\,;\\,b[$ contient $a$ mais **pas** $b$ : une donnée sur la frontière va dans la classe suivante.',
+      ],
       cartes: [
         { question: 'Avec les classes $[2\\,;\\,4[$ et $[4\\,;\\,6[$, où va la donnée 4 ?', reponse: 'Dans $[4\\,;\\,6[$ : une donnée sur une frontière va dans la classe suivante.' },
         { question: 'Quelle classe fait exception à la règle des frontières ?', reponse: 'La toute dernière : elle contient aussi sa borne supérieure.' },
@@ -492,6 +502,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Moyenne pondérée : $\\bar{x} = \\dfrac{\\Sigma(x_i \\cdot n_i)}{\\Sigma n_i}$. On multiplie chaque valeur par son effectif, puis on divise la somme par l\'effectif total. Ne fais jamais la moyenne des valeurs distinctes seules.',
         'En classes, chaque classe $[a\\,;\\,b[$ est représentée par son **centre** $\\dfrac{a+b}{2}$. La moyenne obtenue est alors une valeur approchée.',
         'Une donnée manque ? Écris la formule avec toutes les données, l\'inconnue comprise. Égale-la à la moyenne connue, puis résous l\'équation.',
+      ],
+      enTroisPhrases: [
+        'La moyenne pondérée tient compte du nombre de fois où chaque valeur apparaît.',
+        'On multiplie chaque valeur par son effectif, on additionne, puis on divise par l\'effectif total.',
+        'En classes, on prend le **centre** $\\dfrac{a+b}{2}$ de chaque classe : la moyenne est une valeur approchée.',
       ],
       cartes: [
         { question: 'Quel est le centre de la classe $[4\\,;\\,8[$ ?', reponse: '$\\dfrac{4+8}{2} = 6$.' },
@@ -681,6 +696,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Règle du seuil : sur les effectifs cumulés, le seuil vaut $\\dfrac{n}{2}$ pour la médiane, $\\dfrac{n}{4}$ pour Q1 et $\\dfrac{3n}{4}$ pour Q3. Le paramètre est la **première valeur** dont l\'effectif cumulé dépasse **strictement** ce seuil.',
         'En classes, on interpole dans la classe du seuil : $\\text{valeur} = L + \\dfrac{\\text{seuil} - CF_{avant}}{n_{classe}} \\cdot \\text{amplitude}$.',
         'Le **mode** est la valeur (ou la classe) de plus grand effectif. Une valeur extrême ne fait presque pas bouger la médiane. Elle fait beaucoup bouger la moyenne.',
+      ],
+      enTroisPhrases: [
+        'La **médiane** coupe la série rangée en deux moitiés.',
+        'Pour la trouver, on cherche dans les effectifs cumulés le premier qui dépasse $\\dfrac{n}{2}$.',
+        '$Q_1$ et $Q_3$, c\'est pareil avec $\\dfrac{n}{4}$ et $\\dfrac{3n}{4}$.',
       ],
       cartes: [
         { question: 'n = 20 : quel est le seuil de Q1 ?', reponse: '$\\dfrac{n}{4} = 5$. Q1 est la première valeur dont l\'effectif cumulé dépasse strictement 5.' },
@@ -1010,6 +1030,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Ses quatre parties contiennent chacune environ 25 % des valeurs, quelle que soit leur longueur. L\'**écart interquartile** $Q_3 - Q_1$ est la largeur de la boîte.',
         'Pour comparer deux boîtes, regarde d\'abord la médiane : la plus grande est le trait le plus à droite. Ensuite, la série la plus dispersée a la boîte la plus large.',
       ],
+      enTroisPhrases: [
+        'La boîte à moustaches résume une série en cinq nombres.',
+        'Ce sont le minimum, $Q_1$, la médiane, $Q_3$ et le maximum ; la boîte va de $Q_1$ à $Q_3$.',
+        'Chaque partie contient environ 25 % des valeurs, même si elle est plus longue.',
+      ],
       cartes: [
         { question: 'Quels sont les cinq nombres d\'une boîte à moustaches ?', reponse: 'Le minimum, Q1, la médiane, Q3 et le maximum.' },
         { question: 'Q1 = 6 et Q3 = 9 : que vaut l\'écart interquartile ?', reponse: '$Q_3 - Q_1 = 9 - 6 = 3$.' },
@@ -1158,6 +1183,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Étendue : max − min. Variance : $V = \\dfrac{\\Sigma(x_i-\\bar{x})^2 \\cdot n_i}{n}$, la moyenne des carrés des écarts à $\\bar{x}$. Écart-type : $\\sqrt{V}$, dans la même unité que les données.',
         'Sur cette plateforme, on divise toujours par n (σx sur la calculatrice). L\'écart-type se calcule à partir de la variance arrondie à 2 décimales.',
         'Si $y = ax + b$ : $\\bar{y} = a\\,\\bar{x} + b$, $V_y = a^2\\,V_x$ et $\\sigma_y = |a|\\,\\sigma_x$. Le nombre b ajouté ne change aucune dispersion.',
+      ],
+      enTroisPhrases: [
+        'Ces nombres disent si les valeurs sont serrées ou étalées autour de la moyenne.',
+        'La **variance** est la moyenne des carrés des écarts à $\\bar{x}$ ; l\'**écart-type** vaut $\\sqrt{V}$.',
+        'On divise toujours par $n$ ; ajouter un même nombre aux données ne change aucune dispersion.',
       ],
       cartes: [
         { question: 'Pourquoi interpréter l\'écart-type plutôt que la variance ?', reponse: 'L\'écart-type est dans la même unité que les données. La variance, elle, est en unité au carré.' },
@@ -1442,6 +1472,11 @@ export const statistiqueDescriptive: ChapterContent = {
         'Pour **n\'importe quelle série** et pour tout $k > 1$, au moins $\\left(1 - \\dfrac{1}{k^2}\\right) \\times 100\\,\\%$ des valeurs se trouvent dans $[\\bar{x}-k\\sigma\\,;\\,\\bar{x}+k\\sigma]$.',
         'C\'est une garantie minimale, souvent dépassée. On arrondit dans le sens qui la garde vraie : un pourcentage vers le bas, un nombre d\'individus vers le haut.',
       ],
+      enTroisPhrases: [
+        'Cette inégalité garantit qu\'une part des valeurs reste proche de la moyenne.',
+        'Pour tout $k > 1$, au moins $\\left(1 - \\dfrac{1}{k^2}\\right) \\times 100\\,\\%$ des valeurs sont dans $[\\bar{x}-k\\sigma\\,;\\,\\bar{x}+k\\sigma]$.',
+        'C\'est un minimum : arrondis un pourcentage vers le bas, un nombre d\'individus vers le haut.',
+      ],
       cartes: [
         { question: 'k = 2 : quel pourcentage minimal des valeurs dans $[\\bar{x}-2\\sigma\\,;\\,\\bar{x}+2\\sigma]$ ?', reponse: '$1 - \\dfrac{1}{4} = \\dfrac{3}{4}$ : au moins 75 % des valeurs.' },
         { question: '$\\bar{x} = 12$ et $\\sigma = 2$ : quel k correspond à l\'intervalle $[8\\,;\\,16]$ ?', reponse: '$k = 2$, car $8 = 12 - 2 \\cdot 2$ et $16 = 12 + 2 \\cdot 2$.' },
@@ -1611,6 +1646,11 @@ export const statistiqueDescriptive: ChapterContent = {
       essentiel: [
         'Pour comparer deux séries, regarde le **centrage** : les médianes. Regarde la **dispersion** : le plus petit écart-type donne la série la plus homogène. Lis un **seuil** sur la courbe cumulée. Termine par une phrase d\'interprétation.',
         'Le pourcentage de valeurs entre a et b se lit en deux fois : cumulé(b) − cumulé(a).',
+      ],
+      enTroisPhrases: [
+        'On compare deux séries avec leurs médianes et leurs écarts-types.',
+        'Le plus petit écart-type donne la série la plus **homogène**, la moins dispersée.',
+        'Le pourcentage entre $a$ et $b$ se lit en deux fois : cumulé de $b$ moins cumulé de $a$.',
       ],
       cartes: [
         { question: 'De deux séries, laquelle est la plus homogène ?', reponse: 'Celle qui a le plus petit écart-type.' },
@@ -1812,6 +1852,11 @@ export const statistiqueDescriptive: ChapterContent = {
       partie: 'Comparer, puis réviser',
       essentiel: [
         'Trois façons de réviser. Un exercice de synthèse sur un seul jeu de données. Un détective d\'erreurs dans la copie d\'un élève. Et le quiz vrai/faux en 10 thèmes.',
+      ],
+      enTroisPhrases: [
+        'Ce point reprend toute la statistique du chapitre sur un seul jeu de données.',
+        'Tu révises le tableau, la moyenne, la médiane, les quartiles et l\'écart-type.',
+        'Le détective d\'erreurs t\'apprend à trouver la ligne fausse dans une copie.',
       ],
       cartes: [
         { question: 'Une copie cherche la médiane sur la série brute, sans la ranger. Quelle est l\'erreur ?', reponse: 'La médiane se cherche par le rang. Il faut d\'abord ranger les valeurs par ordre croissant.' },
