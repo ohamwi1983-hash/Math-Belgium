@@ -5,6 +5,11 @@
       "chapitre": "4e/statistique-descriptive",
       "themes": ["statistique"],
       "exceptions": []
+    },
+    {
+      "chapitre": "4e/caracteristiques-fonctions-reference",
+      "themes": ["fonctions"],
+      "exceptions": []
     }
   ]
 }

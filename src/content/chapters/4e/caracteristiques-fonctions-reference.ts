@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueCaracteristiquesFonctionsReference } from '../../lexiques/4e/caracteristiques-fonctions-reference'
 
 export const caracteristiquesFonctionsReference: ChapterContent = {
   level: '4e',
@@ -7,10 +8,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
   title: 'Caractéristiques d\'une fonction et fonctions de référence',
   slug: 'caracteristiques-fonctions-reference',
   lede:
-    'Six courbes reviennent tout le temps : la parabole, la cubique, les deux racines, ' +
-    'l\'hyperbole et le « V » de la valeur absolue. Dans ce chapitre, tu vas les fixer une bonne ' +
-    'fois pour toutes. Tu vas apprendre leur allure, leurs transformations, comment les lire sur ' +
-    'un graphique et comment les manipuler par le calcul. Ensuite, tu sauras reconnaître ' +
+    'Six courbes reviennent tout le temps. Ce sont la parabole, la cubique, les deux racines, ' +
+    'l\'hyperbole et le « V » de la valeur absolue. Dans ce chapitre, tu vas les retenir une bonne ' +
+    'fois pour toutes. Tu vas apprendre leur allure et leurs transformations. Tu vas aussi apprendre ' +
+    'à les lire sur un graphique et à les manipuler par le calcul. Ensuite, tu sauras reconnaître ' +
     'n\'importe laquelle d\'entre elles, même écrite de façon inhabituelle.',
 
   intro: {
@@ -21,26 +22,26 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       {
         kind: 'para',
         text:
-          'Une **fonction de référence**, c\'est une forme de base : la plus simple de sa ' +
-          'famille. Toutes les fonctions de ce chapitre viennent d\'une **transformation** de ' +
-          'l\'une de ces six-là.',
+          'Une **fonction de référence**, c\'est une forme de base : la plus simple de sa famille. Toutes ' +
+          'les fonctions de ce chapitre viennent d\'une **transformation** de l\'une de ces six-là. Une ' +
+          'transformation, c\'est un déplacement, un étirement ou un retournement de la courbe.',
       },
       {
         kind: 'intuition',
         label: 'La parabole, point de départ',
         text:
-          'La fonction $x^2$ — domaine, sommet, transformations — est étudiée à fond dans ' +
-          '[[4e/fonction-second-degre#transformer]]. Ici, tu vas faire exactement la même chose, mais avec cinq ' +
-          'nouvelles courbes en plus de la parabole. Une fois que tu sais « lire » une famille ' +
-          'de référence, tu sais les lire toutes — c\'est la même grille de lecture à chaque fois.',
+          'La fonction $x^2$ (son domaine, son sommet, ses transformations) est étudiée à fond dans ' +
+          '[[4e/fonction-second-degre#transformer]]. Ici, tu vas faire exactement la même chose avec cinq ' +
+          'nouvelles courbes en plus de la parabole. Quand tu sais « lire » une famille de référence, tu ' +
+          'sais les lire toutes. C\'est la même grille de lecture à chaque fois.',
       },
       {
         kind: 'rappel',
         label: 'Rappel — qu\'est-ce qu\'une fonction ?',
         items: [
-          'Une **fonction d\'une variable réelle**, c\'est une relation qui associe à chaque ' +
-            'réel **au plus un** réel — jamais deux ou plus. C\'est la seule condition qui ' +
-            'distingue une fonction d\'une relation quelconque.',
+          'Une **fonction d\'une variable réelle** associe à chaque réel **au plus un** réel, jamais deux ' +
+            'ou plus. « Au plus un », cela veut dire un seul ou aucun. C\'est la seule condition qui sépare ' +
+            'une fonction de n\'importe quelle autre relation.',
           'La relation « $y = x^2$ » est une fonction : un réel n\'a jamais plus d\'un carré. ' +
             'La relation « $y^2 = x$ » n\'en est **pas** une. Pour $x = 4$, $y = 2$ convient, ' +
             'mais $y = -2$ aussi : deux réels pour un seul x. Sur un graphique, ce test se voit ' +
@@ -52,15 +53,14 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         kind: 'historique',
         titre: 'Le repère (x;y) n\'a pas toujours existé',
         text:
-          'Avant 1637, personne n\'associait une courbe à des coordonnées (x;y) comme tu le ' +
-          'fais naturellement ici. C\'est le philosophe et mathématicien français ' +
-          '**René Descartes** qui, dans un appendice de son Discours de la méthode intitulé ' +
-          'La Géométrie, invente l\'idée de repérer un point par deux nombres mesurés le long ' +
-          'de deux axes perpendiculaires. Cette invention — le **repère cartésien**, qui ' +
-          'porte encore son nom — fusionne pour la première fois l\'algèbre et la ' +
-          'géométrie : une équation comme $y=x^2$ devient une courbe qu\'on peut dessiner, et ' +
-          'une courbe devient une équation qu\'on peut calculer. Sans cette idée, impossible ' +
-          'de lire les 6 fonctions de référence de ce chapitre sur un graphique.',
+          'Avant 1637, personne n\'associait une courbe à des coordonnées (x;y), comme tu le fais ' +
+          'naturellement ici. C\'est le philosophe et mathématicien français **René Descartes** qui a eu ' +
+          'cette idée. Il l\'explique dans La Géométrie, un texte ajouté à la fin de son Discours de la ' +
+          'méthode. Il repère un point par deux nombres, mesurés le long de deux axes perpendiculaires. ' +
+          'Cette invention s\'appelle le **repère cartésien** : elle porte encore son nom. Pour la première ' +
+          'fois, l\'algèbre et la géométrie se rejoignent. Une équation comme $y=x^2$ devient une courbe ' +
+          'qu\'on peut dessiner. Et une courbe devient une équation qu\'on peut calculer. Sans cette idée, ' +
+          'impossible de lire les 6 fonctions de référence de ce chapitre sur un graphique.',
         image: {
           src: '/images/historique/descartes.jpg',
           alt: 'Portrait de René Descartes',
@@ -84,12 +84,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         kind: 'intuition',
         label: 'Pourquoi « paire » et « impaire » ?',
         text:
-          'Une fonction **paire**, c\'est une courbe qui se reflète parfaitement si tu poses un ' +
-          'miroir sur l\'axe Oy — la moitié gauche est le reflet exact de la moitié droite. Une ' +
-          'fonction **impaire**, c\'est une courbe qui revient identique à elle-même après une ' +
-          'rotation d\'un demi-tour (180°) autour de l\'origine. Regarde les 6 courbes ' +
-          'ci-dessous avec cette image en tête : tu verras tout de suite lesquelles sont ' +
-          '« miroir » et lesquelles sont « demi-tour ».',
+          'Une fonction **paire**, c\'est une courbe qui se reflète parfaitement dans un miroir posé sur ' +
+          'l\'axe Oy. La moitié gauche est le reflet exact de la moitié droite. Une fonction **impaire**, ' +
+          'c\'est une courbe qui revient identique à elle-même après un demi-tour (180°) autour de ' +
+          'l\'origine. Regarde les 6 courbes ci-dessous avec cette image en tête. Tu verras tout de suite ' +
+          'lesquelles sont « miroir » et lesquelles sont « demi-tour ».',
       },
       {
         kind: 'illustration',
@@ -175,11 +174,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         kind: 'intuition',
         label: 'Pourquoi la courbe ne touche jamais les axes ?',
         text:
-          'Prends 1 et divise-le par un nombre de plus en plus grand : $1/10=0,1$, puis ' +
-          '$1/100=0,01$, puis $1/1000=0,001$... Le résultat se rapproche de 0 sans **jamais** ' +
-          'l\'atteindre. C\'est exactement ce que fait la courbe de $1/x$ très loin de ' +
-          'l\'origine : elle s\'approche de l\'axe des x sans jamais le toucher — c\'est ça, une ' +
-          '**asymptote**.',
+          'Prends 1 et divise-le par un nombre de plus en plus grand : $1/10=0,1$, puis $1/100=0,01$, puis ' +
+          '$1/1000=0,001$... Le résultat se rapproche de 0 sans **jamais** l\'atteindre. C\'est exactement ' +
+          'ce que fait la courbe de $1/x$ très loin de l\'origine. Elle s\'approche de l\'axe des x sans ' +
+          'jamais le toucher. C\'est ça, une **asymptote** : une droite dont la courbe s\'approche sans ' +
+          'jamais la toucher.',
       },
       {
         kind: 'illustration',
@@ -231,61 +230,63 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         tag: 'familles-parite-widget',
         label: 'Manipule toi-même — miroir ou demi-tour ?',
         caption:
-          'Choisis une famille et observe le symétrique de (t ; f(t)) : miroir vertical ' +
-          '(paire) ou symétrie par l\'origine (impaire) ; pour la racine carrée, aucun ' +
-          'symétrique, son domaine ne contient pas −t. Passe ensuite en mode « Fonction ' +
-          'transformée » : une translation horizontale casse toujours la parité, une ' +
-          'translation verticale casse l\'imparité mais pas la parité.',
+          'Choisis une famille et observe le symétrique de (t ; f(t)). Miroir vertical : la fonction est ' +
+          'paire. Symétrie par l\'origine : elle est impaire. Pour la racine carrée, il n\'y a aucun ' +
+          'symétrique, car son domaine ne contient pas −t. Passe ensuite en mode « Fonction transformée ». ' +
+          'Une translation horizontale casse toujours la parité. Une translation verticale casse ' +
+          'l\'imparité, mais pas la parité.',
       },
       {
         kind: 'astuce',
         label: 'Astuce — deux paires de fonctions réciproques',
         text:
-          '$x^2$ et $\\sqrt{x}$ sont réciproques l\'une de l\'autre sur ℝ⁺. $x^3$ et ' +
-          '$\\sqrt[3]{x}$ le sont sur ℝ tout entier. Dans un repère orthonormé, les courbes de ' +
-          'deux fonctions réciproques sont toujours symétriques par rapport à la droite ' +
-          'd\'équation $y = x$. C\'est un bon moyen de vérifier une courbe de racine carrée ou ' +
-          'de racine cubique tracée à la main.',
+          'Deux fonctions sont **réciproques** quand l\'une défait ce que fait l\'autre. $x^2$ et ' +
+          '$\\sqrt{x}$ sont réciproques l\'une de l\'autre sur ℝ⁺. $x^3$ et $\\sqrt[3]{x}$ le sont sur ℝ ' +
+          'tout entier. Un repère orthonormé a des axes perpendiculaires et la même unité sur les deux ' +
+          'axes. Dans un tel repère, les courbes de deux fonctions réciproques sont toujours symétriques ' +
+          'par rapport à la droite d\'équation $y = x$. C\'est un bon moyen de vérifier une courbe de ' +
+          'racine carrée ou de racine cubique tracée à la main.',
       },
       {
         kind: 'intuition',
         label: 'Pour visualiser un point d\'inflexion',
         text:
-          'Imagine une route qui vire d\'abord vers la gauche, puis change et vire vers la ' +
-          'droite. L\'endroit exact où elle change de sens de virage, c\'est le point ' +
-          'd\'inflexion. Sur les courbes de $x^3$ et de $\\sqrt[3]{x}$, ce moment de bascule ' +
-          'tombe pile à l\'origine — avant, la courbe est creusée d\'un côté ; après, elle est ' +
-          'creusée de l\'autre.',
+          'Imagine une route qui tourne d\'abord vers la gauche, puis change et tourne vers la droite. ' +
+          'L\'endroit exact où elle change de sens de virage, c\'est le point d\'inflexion. Sur les courbes ' +
+          'de $x^3$ et de $\\sqrt[3]{x}$, ce moment de bascule tombe pile à l\'origine. Avant, la courbe ' +
+          'est creusée d\'un côté. Après, elle est creusée de l\'autre.',
       },
       {
         kind: 'rappel',
         label: 'Point d\'inflexion — cube et racine cubique',
         items: [
-          'Le point où une courbe change de concavité (elle passe de « tournée vers le haut » à ' +
-            '« tournée vers le bas », ou l\'inverse) s\'appelle un **point d\'inflexion**. Pour ' +
-            '$x^3$ et $\\sqrt[3]{x}$, ce point est toujours l\'origine. La tangente y est ' +
-            'verticale pour $\\sqrt[3]{x}$, horizontale pour $x^3$.',
+          'Une courbe peut être « tournée vers le haut » ou « tournée vers le bas » : c\'est sa ' +
+            '**concavité**. Le point où la courbe change de concavité s\'appelle un **point d\'inflexion**. ' +
+            'Pour $x^3$ et $\\sqrt[3]{x}$, ce point est toujours l\'origine. La **tangente** en un point est ' +
+            'la droite qui frôle la courbe à cet endroit. Elle est verticale pour $\\sqrt[3]{x}$, horizontale ' +
+            'pour $x^3$.',
         ],
       },
       {
         kind: 'piege',
         label: 'Piège classique — l\'inverse n\'est pas décroissante « sur ℝ \\ {0} »',
         text:
-          '$f(x) = 1/x$ est bien décroissante **sur chaque branche prise séparément** ' +
-          '(]−∞ ; 0[ et ]0 ; +∞[). Mais elle ne l\'est **pas** globalement ! Prends ' +
-          '$f(-1) = -1$ et $f(1) = 1$. Bien que $-1 < 1$, on a $f(-1) < f(1)$ : ça, c\'est le ' +
-          'signe d\'une croissance, pas d\'une décroissance. La monotonie d\'une fonction ne se ' +
-          'prolonge jamais automatiquement à travers une valeur interdite du domaine.',
+          '$f(x) = 1/x$ est bien décroissante **sur chaque branche prise séparément** (]−∞ ; 0[ et ]0 ; ' +
+          '+∞[). Une branche, c\'est un morceau de la courbe. Mais elle n\'est **pas** décroissante sur ' +
+          'tout son domaine ! Prends $f(-1) = -1$ et $f(1) = 1$. On a $-1 < 1$, et pourtant $f(-1) < f(1)$. ' +
+          'Ça, c\'est le signe d\'une croissance, pas d\'une décroissance. Une valeur interdite, c\'est un ' +
+          'x où la fonction n\'existe pas, comme 0 ici. Le sens de variation (la **monotonie**) ne passe ' +
+          'jamais tout seul par-dessus une valeur interdite.',
       },
       {
         kind: 'atelier',
         tag: 'inverse-monotonie-widget',
         label: 'Manipule toi-même — teste toi-même la monotonie',
         caption:
-          'Fais glisser x₁ et x₂ n\'importe où sur les deux branches. Tant qu\'ils restent du ' +
-          'même côté, la décroissance se confirme. Dès qu\'ils passent chacun d\'un côté ' +
-          'différent, le verdict bascule en rouge — exactement le contre-exemple f(−1)=−1 et ' +
-          'f(1)=1 du texte, mais que tu peux maintenant reproduire (ou déjouer) toi-même.',
+          'Fais glisser x₁ et x₂ n\'importe où sur les deux branches. Tant qu\'ils restent du même côté, la ' +
+          'décroissance se confirme. Dès qu\'ils sont chacun d\'un côté, le verdict passe au rouge. C\'est ' +
+          'exactement le contre-exemple f(−1)=−1 et f(1)=1 du texte. Mais cette fois, tu peux le reproduire ' +
+          '(ou l\'éviter) toi-même.',
       },
     ],
   },
@@ -300,8 +301,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       partie: 'Lire et étudier une fonction',
       essentiel: [
         'Une courbe se lit toujours dans le même ordre : domaine, ensemble image, zéros, variations, ordonnée à l\'origine, valeur en un point, asymptotes.',
-        'Un rond vide : la valeur est exclue du domaine ; un rond plein : f(a) existe et se lit à cet endroit.',
-        'Pour résoudre $f(x) = k$, trace la droite $y = k$ : les solutions sont les **antécédents** de k, abscisses des points d\'intersection ; $f(x) > k$ là où la courbe est au-dessus de la droite.',
+        'Un rond vide : la valeur est exclue du domaine. Un rond plein : f(a) existe et se lit à cet ' +
+        'endroit.',
+        'Pour résoudre $f(x) = k$, trace la droite $y = k$. Les solutions sont les **antécédents** de k : ' +
+        'les abscisses des points d\'intersection. Les solutions de $f(x) > k$ sont les x où la courbe ' +
+        'est au-dessus de la droite.',
       ],
       cartes: [
         { question: 'Qu\'est-ce qu\'un zéro de f ?', reponse: 'Un réel dont l\'image vaut 0 : l\'abscisse d\'un point d\'intersection de la courbe avec l\'axe Ox.' },
@@ -314,24 +318,23 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une courbe composite — assemblée de plusieurs morceaux de familles différentes — ' +
-            'se lit toujours dans le même ordre. Et tu n\'as même pas besoin de sa formule ' +
-            'algébrique !',
+            'Une courbe composite est faite de plusieurs morceaux de familles différentes. Elle se lit ' +
+            'toujours dans le même ordre. Et tu n\'as même pas besoin de sa formule algébrique !',
         },
         {
           kind: 'methode',
           label: 'Méthode — l\'ordre de lecture',
           items: [
-            '**Domaine** — repère d\'abord toute valeur exclue (point creux, coupure ' +
-              'verticale). Décris le reste seulement après.',
-            '**Ensemble image** — les valeurs prises par f : projette la courbe sur l\'axe des ' +
-              'y, puis lis la plus petite et la plus grande ordonnée atteintes.',
-            '**Zéros** — les abscisses où la courbe traverse l\'axe des x.',
+            '**Domaine** — les valeurs de x où la fonction existe. Repère d\'abord toute valeur exclue (point ' +
+              'creux, coupure verticale). Décris le reste seulement après.',
+            '**Ensemble image** — les valeurs prises par f. Projette la courbe sur l\'axe des y. Puis lis la ' +
+              'plus petite et la plus grande ordonnée atteintes.',
+            '**Zéros** — les abscisses (les valeurs de x) où la courbe traverse l\'axe des x.',
             '**Variations** — croissante, décroissante ou constante, intervalle par intervalle.',
             '**Ordonnée à l\'origine** — la valeur en x = 0, si elle existe.',
             '**Valeur en un point précis** — lis f(v) pour un v donné.',
-            '**Asymptotes** — les droites (verticale et/ou horizontale) que la courbe approche ' +
-              'sans jamais les toucher.',
+            '**Asymptotes** — les droites (verticales ou horizontales) que la courbe approche sans jamais les ' +
+              'toucher.',
           ],
         },
         {
@@ -347,15 +350,14 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'historique',
           titre: 'Représenter une grandeur qui varie, 300 ans avant Descartes',
           text:
-            'Au 14e siècle, bien avant l\'invention du repère cartésien, le philosophe et ' +
-            'évêque français **Nicole Oresme** a déjà l\'idée de représenter une grandeur qui ' +
-            'varie (comme une vitesse) par une figure géométrique — sa théorie dite de la ' +
-            '« latitude des formes » utilise des segments verticaux de hauteur variable pour ' +
-            'visualiser comment une quantité évolue, l\'ancêtre lointain du graphique d\'une ' +
-            'fonction. Oresme n\'a ni axes, ni coordonnées numériques au sens moderne, mais ' +
-            'l\'intuition est déjà là : une figure peut représenter un changement, pas ' +
-            'seulement une valeur fixe. Il faudra attendre Descartes, presque 300 ans plus ' +
-            'tard, pour que cette intuition devienne un véritable outil de calcul.',
+            'Au 14e siècle, bien avant le repère cartésien, le philosophe et évêque français **Nicole ' +
+            'Oresme** a déjà une idée. Il veut représenter une grandeur qui varie (comme une vitesse) par une ' +
+            'figure géométrique. Sa théorie s\'appelle la « latitude des formes ». Elle utilise des segments ' +
+            'verticaux de hauteur variable. Ils montrent comment une quantité évolue. C\'est l\'ancêtre ' +
+            'lointain du graphique d\'une fonction. Oresme n\'a ni axes, ni coordonnées chiffrées comme ' +
+            'aujourd\'hui. Mais l\'idée est déjà là : une figure peut représenter un changement, pas ' +
+            'seulement une valeur fixe. Il faudra attendre Descartes, presque 300 ans plus tard. Alors cette ' +
+            'idée deviendra un véritable outil de calcul.',
           image: {
             src: '/images/historique/oresme.jpg',
             alt: 'Miniature représentant Nicole Oresme, Traité de la sphère',
@@ -368,19 +370,20 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'rappel',
           label: 'Définitions précises — le vocabulaire de chaque question',
           items: [
-            '**Image** de a — le réel f(a) ; ordonnée du point de la courbe d\'abscisse a. Un réel ' +
-              'a au plus une image.',
-            '**Antécédent** de k — un réel a tel que f(a) = k ; abscisse d\'un point de la courbe ' +
+            '**Image** de a — le réel f(a). Sur la courbe, c\'est l\'ordonnée (la hauteur) du point ' +
+              'd\'abscisse a. Un réel a au plus une image.',
+            '**Antécédent** de k — un réel a tel que f(a) = k. Sur la courbe, c\'est l\'abscisse d\'un point ' +
               'situé à la hauteur k. Un réel k peut avoir 0, 1 ou plusieurs antécédents.',
             '**Ensemble image** — im f, l\'ensemble de toutes les images f(x), quand x parcourt le ' +
               'domaine.',
-            '**Zéro** — un réel dont l\'image vaut 0 ; abscisse d\'un point d\'intersection avec l\'axe Ox.',
-            '**Ordonnée à l\'origine** — la valeur f(0), si elle existe ; ordonnée du point ' +
+            '**Zéro** — un réel dont l\'image vaut 0. C\'est l\'abscisse d\'un point d\'intersection avec ' +
+            'l\'axe Ox.',
+            '**Ordonnée à l\'origine** — la valeur f(0), si elle existe. C\'est l\'ordonnée du point ' +
               'd\'intersection avec l\'axe Oy.',
-            '**Fonction paire** — pour tout réel a du domaine, −a aussi, et f(−a) = f(a). Le ' +
-              'graphique admet Oy comme axe de symétrie.',
-            '**Fonction impaire** — pour tout réel a du domaine, −a aussi, et f(−a) = −f(a). ' +
-              'Le graphique admet l\'origine (0 ; 0) comme centre de symétrie.',
+            '**Fonction paire** — pour tout réel a du domaine, −a aussi, et f(−a) = f(a). Le graphique a ' +
+              'l\'axe Oy comme axe de symétrie.',
+            '**Fonction impaire** — pour tout réel a du domaine, −a aussi, et f(−a) = −f(a). Le graphique a ' +
+              'l\'origine (0 ; 0) comme centre de symétrie.',
             '**Croissante sur un intervalle** — pour tous x₁, x₂ de cet intervalle : ' +
               'x₁ ≤ x₂ ⟹ f(x₁) ≤ f(x₂) (l\'ordre est conservé).',
             '**Décroissante sur un intervalle** — pour tous x₁, x₂ de cet intervalle : ' +
@@ -393,11 +396,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'astuce',
           label: 'Astuce — un maximum dépend toujours de l\'intervalle choisi',
           text:
-            'Le maximum ou le minimum d\'une fonction n\'est jamais une propriété absolue. Il ' +
-            'se définit toujours **par rapport à un intervalle précis**. Une même courbe peut ' +
-            'avoir un maximum de 3 sur [−9 ; 2]. Restreinte à [−8 ; 0], elle peut avoir un ' +
-            'maximum tout différent — parce que le point le plus haut de la première fenêtre ' +
-            'peut tomber hors de la seconde.',
+            'Un maximum ou un minimum s\'appelle un extremum. Le maximum ou le minimum d\'une fonction ne se ' +
+            'donne jamais seul. Il se définit toujours **par rapport à un intervalle précis**. Une même ' +
+            'courbe peut avoir un maximum de 3 sur [−9 ; 2]. Sur [−8 ; 0] seulement, elle peut avoir un tout ' +
+            'autre maximum. En effet, le point le plus haut de la première fenêtre peut tomber hors de la ' +
+            'seconde.',
         },
         {
           kind: 'illustration',
@@ -425,9 +428,9 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             xAxisLabel: 'x',
             yAxisLabel: 'y',
             caption:
-              'domaine : ℝ \\ {0 ; 2} — en x=0, la courbe s\'arrête à gauche en (0 ; 1) et repart à ' +
-              'droite de (0 ; 0,5) : deux ronds vides, x=0 est exclu ; asymptote verticale en x=2 ; ' +
-              'courbe reconstruite à titre illustratif, forme non tirée d\'une fonction de référence unique',
+              'Domaine : ℝ \\ {0 ; 2}. En x=0, la courbe s\'arrête à gauche en (0 ; 1) et repart à droite de (0 ' +
+              '; 0,5). Deux ronds vides : x=0 est exclu. Asymptote verticale en x=2. Courbe inventée pour ' +
+              'l\'exemple : sa forme ne vient pas d\'une seule fonction de référence.',
           },
         },
         {
@@ -439,27 +442,26 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
               'courbe arrive des deux côtés, il y a un rond vide au bout de chaque morceau.',
             '**Rond plein** — la valeur appartient au domaine : f(a) existe et se lit à cet endroit. ' +
               'Ce n\'est pas une exclusion !',
-            '**Point redéfini** — des ronds vides au bout de la courbe, **plus** un rond plein isolé ' +
-              'ailleurs sur la même verticale. La valeur appartient au domaine, mais f(a) n\'est pas ' +
-              'là où la courbe semble aller : c\'est le rond plein qui donne f(a).',
+            '**Point redéfini** — des ronds vides au bout de la courbe, **plus** un rond plein isolé ailleurs ' +
+              'sur la même verticale. La valeur appartient au domaine. Mais f(a) n\'est pas là où la courbe ' +
+              'semble aller : c\'est le rond plein qui donne f(a).',
           ],
         },
         {
           kind: 'para',
           text:
-            'Pour l\'ordonnée à l\'origine, comme pour la valeur en un point précis, deux ' +
-            'réponses sont possibles. Soit la valeur demandée **existe** — elle se lit ' +
-            'directement sur la courbe. Soit elle **n\'existe pas**, parce que le point tombe ' +
-            'justement sur une valeur exclue du domaine.',
+            'Pour l\'ordonnée à l\'origine, comme pour la valeur en un point précis, deux réponses sont ' +
+            'possibles. Soit la valeur demandée **existe** : elle se lit directement sur la courbe. Soit elle ' +
+            '**n\'existe pas**, parce que le point tombe justement sur une valeur exclue du domaine.',
         },
         { kind: 'subheading', text: 'Résoudre graphiquement une équation ou une inéquation' },
         {
           kind: 'para',
           text:
-            'Pour résoudre $f(x) = k$ sur un graphique, trace la droite horizontale $y = k$. Les ' +
-            'solutions sont les **antécédents** de k : les abscisses des points où la droite coupe ' +
-            'la courbe. Pour $f(x) > k$, cherche les x où la courbe est **au-dessus** de la droite ' +
-            '(en dessous pour $f(x) < k$).',
+            'Pour résoudre $f(x) = k$ sur un graphique, trace la droite horizontale $y = k$. Les solutions ' +
+            'sont les **antécédents** de k : les abscisses des points où la droite coupe la courbe. Une ' +
+            'inéquation, c\'est comme une équation, mais avec >, <, ≥ ou ≤ à la place de =. Pour $f(x) > k$, ' +
+            'cherche les x où la courbe est **au-dessus** de la droite (en dessous pour $f(x) < k$).',
         },
         {
           kind: 'exempleLibre',
@@ -494,21 +496,21 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
                 xAxisLabel: 'x',
                 yAxisLabel: 'y',
                 caption:
-                  'La droite $y=2$ coupe la courbe en $x=-1$ et $x=3$ ; en vert, les zones où la ' +
-                  'courbe est au-dessus de la droite ($f(x) > 2$).',
+                  'La droite $y=2$ coupe la courbe en $x=-1$ et $x=3$. En vert, les zones où la courbe est ' +
+                  'au-dessus de la droite ($f(x) > 2$).',
               },
             },
             { kind: 'para', text: '**f(x) = 2** — la droite $y = 2$ coupe la courbe en $x = -1$ et $x = 3$. Donc $S = \\{-1\\,;\\,3\\}$ : 2 a deux antécédents.' },
-            { kind: 'para', text: '**f(x) > 2** — la courbe est au-dessus de la droite à gauche de $-1$ et à droite de $3$. Donc $S = \\left]-\\infty\\,;\\,-1\\right[ \\cup \\left]3\\,;\\,+\\infty\\right[$, bornes exclues (inégalité stricte).' },
+            { kind: 'para', text: '**f(x) > 2** — la courbe est au-dessus de la droite à gauche de $-1$ et à droite de $3$. Donc $S = \\left]-\\infty\\,;\\,-1\\right[ \\cup \\left]3\\,;\\,+\\infty\\right[$, bornes exclues, car l\'inégalité est stricte (> et non ≥).' },
             { kind: 'para', text: '**Ensemble image** — le point le plus bas est $(1\\,;\\,-2)$, et la courbe monte sans fin des deux côtés : $\\operatorname{im} f = [-2\\,;\\,+\\infty[$.' },
           ],
         },
         {
           kind: 'para',
           text:
-            'Les variations lues sur la courbe se résument dans un **tableau de variations** : une ' +
-            'ligne pour x (les bornes et les abscisses où le sens change), une ligne pour f (une ' +
-            'flèche par intervalle, et la valeur aux changements de sens).',
+            'Les variations lues sur la courbe se résument dans un **tableau de variations**. Une ligne pour ' +
+            'x : les bornes et les abscisses où le sens change. Une ligne pour f : une flèche par intervalle, ' +
+            'et la valeur aux changements de sens.',
         },
         {
           kind: 'signTable',
@@ -539,9 +541,9 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Même idée pour **comparer deux fonctions** : $f(x) = g(x)$ aux abscisses des points ' +
-            'd\'intersection des deux courbes ; $f(x) > g(x)$ là où la courbe de f est au-dessus ' +
-            'de celle de g.',
+            'Même idée pour **comparer deux fonctions**. Les solutions de $f(x) = g(x)$ sont les abscisses ' +
+            'des points où les deux courbes se coupent. Celles de $f(x) > g(x)$ sont les x où la courbe de f ' +
+            'est au-dessus de celle de g.',
         },
         {
           kind: 'exempleLibre',
@@ -581,12 +583,12 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
                 xAxisLabel: 'x',
                 yAxisLabel: 'y',
                 caption:
-                  'Les deux courbes se coupent en $x=0$ et $x=3$ ; en orange, les zones où la courbe ' +
-                  'de f est au-dessus de celle de g ($f(x) > g(x)$).',
+                  'Les deux courbes se coupent en $x=0$ et $x=3$. En orange, les zones où la courbe de f est ' +
+                  'au-dessus de celle de g ($f(x) > g(x)$).',
               },
             },
             { kind: 'para', text: '**f(x) = g(x)** — les courbes se coupent en $(0\\,;\\,-1)$ et $(3\\,;\\,2)$. Donc $S = \\{0\\,;\\,3\\}$.' },
-            { kind: 'para', text: '**f(x) > g(x)** — la courbe de f est au-dessus de celle de g à gauche de 0 et à droite de 3 : $S = \\left]-\\infty\\,;\\,0\\right[ \\cup \\left]3\\,;\\,+\\infty\\right[$.' },
+            { kind: 'para', text: '**f(x) > g(x)** — la courbe de f est au-dessus de celle de g à gauche de 0 et à droite de 3. Donc $S = \\left]-\\infty\\,;\\,0\\right[ \\cup \\left]3\\,;\\,+\\infty\\right[$.' },
           ],
         },
         {
@@ -594,12 +596,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           tag: 'lire-courbe-widget',
           label: 'Manipule toi-même — lire une courbe : image, antécédents, inéquation, extremums',
           caption:
-            'Quatre lectures sur la même courbe. Image : fais glisser la droite x = a et ' +
-            'lis f(a) — ou « n\'existe pas » sur une valeur exclue. Antécédents : fais ' +
-            'glisser la droite y = k et compte les points d\'intersection. Inéquation : ' +
-            'choisis le symbole, l\'ensemble des x solutions se colore sur l\'axe, avec les ' +
-            'bons crochets. Extremums : règle la fenêtre [c ; d] et regarde le maximum et ' +
-            'le minimum changer — ou ne plus exister.',
+            'Quatre lectures sur la même courbe. Image : fais glisser la droite x = a et lis f(a), ou « ' +
+            'n\'existe pas » sur une valeur exclue. Antécédents : fais glisser la droite y = k et compte les ' +
+            'points d\'intersection. Inéquation : choisis le symbole, l\'ensemble des x solutions se colore ' +
+            'sur l\'axe, avec les bons crochets. Extremums : règle la fenêtre [c ; d] et regarde le maximum ' +
+            'et le minimum changer, ou ne plus exister.',
         },
         {
           kind: 'application',
@@ -620,24 +621,21 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
               xAxisLabel: 'temps (semaines)',
               yAxisLabel: 'population',
               caption:
-                'Une épidémie ou une population animale suivie à partir de t=0 (début du ' +
-                'domaine) : croissance jusqu\'au pic (t=5), puis déclin qui se rapproche peu à ' +
-                'peu de la capacité de charge — exactement l\'asymptote horizontale que tu lis ' +
-                'sur un graphique abstrait.',
+                'Une épidémie ou une population animale, suivie à partir de t=0 (début du domaine). Elle croît ' +
+                'jusqu\'au pic (t=5), puis décline. Elle se rapproche peu à peu de la capacité de charge. C\'est ' +
+                'exactement l\'asymptote horizontale que tu lis sur un graphique abstrait.',
             },
           ],
           text:
-            'Un graphique de biologie ou d\'écologie se lit EXACTEMENT de la même façon ' +
-            'qu\'ici — un écologue qui étudie l\'évolution d\'une population animale applique ' +
-            'la même méthode étape par étape : le domaine, c\'est la période étudiée (on ne ' +
-            'connaît pas la population avant le début du suivi) ; les intervalles de ' +
-            'croissance et de décroissance montrent les phases d\'expansion et de déclin ' +
-            '(une maladie, une famine, une réintroduction d\'espèce) ; une asymptote ' +
-            'horizontale représente souvent la **capacité de charge** du milieu — le nombre ' +
-            'maximal d\'individus que l\'environnement peut durablement soutenir, que la ' +
-            'population s\'approche sans jamais vraiment dépasser. Les mêmes six questions ' +
-            'que tu viens d\'apprendre à poser sur un graphique abstrait sont les questions ' +
-            'qu\'un biologiste pose sur de vraies données de terrain.',
+            'Un graphique de biologie ou d\'écologie se lit **exactement** de la même façon qu\'ici. Un ' +
+            'écologue étudie l\'évolution d\'une population animale. Il applique la même méthode, étape par ' +
+            'étape. Le domaine, c\'est la période étudiée : on ne connaît pas la population avant le début du ' +
+            'suivi. Les intervalles de croissance et de décroissance montrent quand la population grandit ou ' +
+            'diminue. Cela peut venir d\'une maladie, d\'une famine ou d\'une réintroduction d\'espèce. Une ' +
+            'asymptote horizontale représente souvent la **capacité de charge** du milieu. C\'est le nombre ' +
+            'maximal d\'individus que le milieu peut faire vivre sur la durée. La population s\'en approche ' +
+            'sans jamais vraiment la dépasser. Les six questions que tu viens d\'apprendre à poser sur un ' +
+            'graphique abstrait sont les mêmes. Un biologiste les pose sur de vraies données de terrain.',
           domaines: ['Biologie', 'Écologie'],
         },
         {
@@ -645,9 +643,8 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           title: 'Caractéristiques d\'une fonction (lecture graphique)',
           generatorId: 'gen12',
           description: [
-            'Décris une courbe composite (domaine, zéros, croissance/décroissance/constance, ' +
-              'ordonnée à l\'origine, valeur en un point, asymptotes) toujours affichée à ' +
-              'l\'écran, sans formule algébrique.',
+            'Décris une courbe composite, toujours affichée à l\'écran, sans formule algébrique. Domaine, ' +
+              'zéros, croissance/décroissance/constance, ordonnée à l\'origine, valeur en un point, asymptotes.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 12. Caractéristiques d\'une fonction (lecture graphique) »',
@@ -656,7 +653,8 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'entrainement',
           title: 'Lire un graphique en contexte',
           generatorId: 'gen70',
-          description: ['Population, température, niveau d\'un réservoir : des questions en langage courant à traduire en image, antécédent, inéquation, extremum ou tendance, puis à lire sur la courbe.'],
+          description: ['Population, température, niveau d\'un réservoir : des questions en langage courant. Traduis-les ' +
+          'en image, antécédent, inéquation, extremum ou tendance, puis lis la réponse sur la courbe.'],
           chantier: '4e',
           whereLabel: '4e → « 70. Lire un graphique en contexte »',
         },
@@ -670,9 +668,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       titreCourt: 'Étude algébrique',
       partie: 'Lire et étudier une fonction',
       essentiel: [
-        'On part de $f(x) = [\\text{famille}](ax+b) + k$ : poser la condition d\'existence, en déduire le domaine, puis isoler la famille pour trouver les zéros.',
+        'On part de $f(x) = [\\text{famille}](ax+b) + k$. On pose la condition d\'existence, on en déduit ' +
+        'le domaine, puis on isole la famille pour trouver les zéros.',
         'Carrée et valeur absolue se séparent en **deux** équations : $|P(x)| = K$ donne $P(x) = K$ ou $P(x) = -K$.',
-        'Quand le membre de droite contient x, ajoute la **condition de validité** et confronte-lui chaque candidate : élever au carré peut faire apparaître des solutions étrangères.',
+        'Quand le côté droit de l\'égalité contient x, ajoute la **condition de validité**. Vérifie ' +
+        'chaque candidate avec elle : élever au carré peut faire apparaître des solutions étrangères.',
       ],
       cartes: [
         { question: 'Quel est le domaine de $f(x) = \\sqrt{2x-4} - \\dfrac{1}{2}$ ?', reponse: '$2x - 4 \\geq 0 \\iff x \\geq 2$ : $[2\\,;\\,+\\infty[$.' },
@@ -688,9 +688,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Cette fois, pas de graphique du tout. Tu pars directement de l\'écriture ' +
-            'algébrique $f(x) = [famille](ax+b) + k$. Il faut poser la condition d\'existence, ' +
-            'en déduire le domaine, puis isoler la famille pour trouver les zéros.',
+            'Cette fois, pas de graphique du tout. Tu pars directement de l\'écriture algébrique $f(x) = ' +
+            '[famille](ax+b) + k$. D\'abord, pose la **condition d\'existence** (CE) : pour quels x peut-on ' +
+            'calculer f(x) ? Elle donne le domaine. Ensuite, isole la famille : laisse-la seule d\'un côté de ' +
+            'l\'égalité. Tu trouves alors les zéros.',
         },
         {
           kind: 'attention',
@@ -740,19 +741,18 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           tag: 'combien-zeros-widget',
           label: 'Manipule toi-même — combien de solutions ?',
           caption:
-            'Choisis une famille, règle a et b, puis déplace la droite y = K : le nombre de ' +
-            'points d\'intersection — donc de solutions de [famille](ax + b) = K — ne dépend ' +
-            'que de la famille et du signe de K. La case correspondante du tableau ' +
-            'ci-dessus s\'allume.',
+            'Choisis une famille, règle a et b, puis déplace la droite y = K. Compte les points ' +
+            'd\'intersection : ce sont les solutions de [famille](ax + b) = K. Leur nombre ne dépend que de ' +
+            'la famille et du signe de K. La case correspondante du tableau ci-dessus s\'allume.',
         },
         {
           kind: 'astuce',
           label: 'Astuce — carrée et valeur absolue se séparent en deux équations',
           text:
-            'Isoler la carrée ou la valeur absolue mène à une expression du type $P(x)^2 = K$ ' +
-            'ou $|P(x)| = K$ (K > 0). Dans les deux cas, il faut séparer en **deux** équations ' +
-            'linéaires distinctes — jamais une seule ! Pour le carré : $P(x) = \\sqrt{K}$ et ' +
-            '$P(x) = -\\sqrt{K}$. Pour la valeur absolue : $P(x) = K$ et $P(x) = -K$.',
+            'Isoler la carrée ou la valeur absolue mène à une expression du type $P(x)^2 = K$ ou $|P(x)| = K$ ' +
+            '(K > 0). Dans les deux cas, sépare en **deux** équations du premier degré, jamais une seule ! ' +
+            'Pour le carré : $P(x) = \\sqrt{K}$ et $P(x) = -\\sqrt{K}$. Pour la valeur absolue : $P(x) = K$ ' +
+            'et $P(x) = -K$.',
         },
         {
           kind: 'exemple',
@@ -766,13 +766,14 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           ],
           result: { tag: 'zéros', text: '$x = 4$ et $x = -1$' },
         },
-        { kind: 'subheading', text: 'Quand le membre de droite contient x' },
+        { kind: 'subheading', text: 'Quand le côté droit de l\'égalité contient x' },
         {
           kind: 'para',
           text:
-            'Parfois, la fonction s\'écrit $f(x) = [\\text{famille}](ax+b) + (cx+d)$. Après ' +
-            'l\'isolement, le membre de droite n\'est plus un nombre : il contient x. Pour la racine ' +
-            'carrée et la valeur absolue, une étape s\'ajoute alors : la **condition de validité**.',
+            'Parfois, la fonction s\'écrit $f(x) = [\\text{famille}](ax+b) + (cx+d)$. Après l\'isolement, le ' +
+            'côté droit de l\'égalité n\'est plus un nombre : il contient x. Pour la racine carrée et la ' +
+            'valeur absolue, une étape s\'ajoute alors : la **condition de validité**. C\'est une condition ' +
+            'sur x pour que l\'égalité soit possible.',
         },
         {
           kind: 'exemple',
@@ -782,10 +783,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             { tag: 'CE', text: '$x+2 \\ge 0 \\iff x \\ge -2$' },
             { tag: 'domaine', text: '$[-2\\,;\\,+\\infty[$' },
             { tag: 'isolement — résoudre f(x) = 0', text: '$\\sqrt{x+2} = x$' },
-            { tag: 'condition de validité — une racine carrée est positive ou nulle', text: 'le membre de droite doit l\'être aussi : $x \\ge 0$' },
+            { tag: 'condition de validité — une racine carrée est positive ou nulle', text: 'le côté droit doit l\'être aussi : $x \\ge 0$' },
             { tag: 'élever au carré et regrouper', text: '$x+2 = x^2 \\iff x^2 - x - 2 = 0$' },
             { tag: 'solutions candidates', text: '$(x-2)(x+1) = 0 \\to x = 2$ ou $x = -1$' },
-            { tag: 'validation', text: '$x = 2$ vérifie $x \\ge 0$ : gardée. $x = -1$ ne la vérifie pas : rejetée — même si $-1$ est dans le domaine !' },
+            { tag: 'validation', text: '$x = 2$ vérifie $x \\ge 0$ : gardée. $x = -1$ ne la vérifie pas : rejetée, même si $-1$ est dans le domaine !' },
           ],
           result: { tag: 'zéro', text: '$x = 2$ (contrôle : $f(2) = \\sqrt{4} - 2 = 0$)' },
         },
@@ -793,21 +794,21 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'attention',
           label: 'Élever au carré peut faire apparaître des solutions étrangères',
           text:
-            'Élever au carré n\'est pas une équivalence : $(-1)^2 = 1^2$, et pourtant $-1 \\neq 1$. ' +
-            'Une candidate qui ne respecte pas la condition de validité vérifie l\'équation élevée au ' +
-            'carré, mais **pas** l\'équation de départ : avec $x = -1$, $\\sqrt{-1+2} = 1$, alors que le ' +
-            'membre de droite vaut $-1$. Confronte **toujours** chaque candidate à la condition de ' +
-            'validité.',
+            'Élever au carré n\'est pas une équivalence : on ne peut pas faire le chemin inverse sans risque. ' +
+            '$(-1)^2 = 1^2$, et pourtant $-1 \\neq 1$. Une candidate qui ne respecte pas la condition de ' +
+            'validité vérifie l\'équation élevée au carré. Mais elle ne vérifie **pas** l\'équation de ' +
+            'départ. Avec $x = -1$, $\\sqrt{-1+2} = 1$, alors que le côté droit vaut $-1$. Vérifie ' +
+            '**toujours** chaque candidate avec la condition de validité.',
         },
         {
           kind: 'atelier',
           tag: 'solution-etrangere-widget',
           label: 'Manipule toi-même — pourquoi vérifier après avoir élevé au carré ?',
           caption:
-            'À gauche, √(x + 2) et x ne se croisent qu\'une fois. À droite, après élévation ' +
-            'au carré, x + 2 et x² se croisent deux fois : le point en rouge est une ' +
-            'solution étrangère, née du carré. Change de préréglage ou règle p et q : seule ' +
-            'la vérification (ou la condition de validité) permet de l\'écarter.',
+            'À gauche, √(x + 2) et x ne se croisent qu\'une fois. À droite, après élévation au carré, x + 2 ' +
+            'et x² se croisent deux fois. Le point en rouge est une solution étrangère, née du carré. Change ' +
+            'de préréglage ou règle p et q. Seule la vérification (ou la condition de validité) permet de ' +
+            'l\'écarter.',
         },
         {
           kind: 'exemple',
@@ -827,15 +828,14 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'historique',
           titre: 'Le père de l\'algèbre écrivait sans le signe =',
           text:
-            'Étudier une fonction « algébriquement », comme tu le fais dans cette section, ' +
-            'suppose une notation symbolique pour manipuler des inconnues — un outil qu\'on a ' +
-            'longtemps dû inventer. Le mathématicien grec **Diophante d\'Alexandrie** (3e ' +
-            'siècle apr. J.-C.), dans son traité Arithmetica, est l\'un des premiers à ' +
-            'utiliser des abréviations pour une inconnue et ses puissances, au lieu d\'écrire ' +
-            'chaque équation en toutes lettres comme ses prédécesseurs. Cette notation ' +
-            '« syncopée » — à mi-chemin entre le texte et le symbole — lui vaut le titre de ' +
-            '« père de l\'algèbre », même si la notation que tu utilises aujourd\'hui (le ' +
-            'signe =, les lettres x, y) viendra bien plus tard, à la Renaissance.',
+            'Tu étudies ici une fonction « algébriquement », comme dans tout ce point. Pour cela, il faut une ' +
+            'écriture avec des symboles pour manipuler des inconnues. Cet outil, on a longtemps dû ' +
+            'l\'inventer. Le mathématicien grec **Diophante d\'Alexandrie** a vécu au 3e siècle après J.-C. ' +
+            'Dans son livre Arithmetica, il est l\'un des premiers à abréger l\'inconnue et ses puissances. ' +
+            'Avant lui, on écrivait chaque équation en toutes lettres. Cette écriture est dite « syncopée » : ' +
+            'à mi-chemin entre le texte et le symbole. Elle lui vaut le titre de « père de l\'algèbre ». ' +
+            'Pourtant, la notation que tu utilises aujourd\'hui viendra bien plus tard, à la Renaissance : le ' +
+            'signe =, les lettres x, y.',
           image: {
             src: '/images/historique/diophantus-arithmetica.jpg',
             alt: 'Page de titre de l\'édition 1670 de l\'Arithmetica de Diophante',
@@ -859,7 +859,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'entrainement',
           title: 'Problèmes modélisés par une fonction de référence',
           generatorId: 'gen68',
-          description: ['Temps de parcours, côté d\'un carré, écart à une cible, coût moyen : écris la fonction et son domaine imposé par le contexte, résous la question posée, puis interprète la réponse.'],
+          description: ['Temps de parcours, côté d\'un carré, écart à une cible, coût moyen. Écris la fonction et le domaine imposé par le contexte. Résous la question posée, puis explique ce que veut dire la réponse.'],
           chantier: '4e',
           whereLabel: '4e → « 68. Problèmes modélisés par une fonction de référence »',
         },
@@ -873,9 +873,12 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       titreCourt: 'Transformer une fonction',
       partie: 'Transformer, puis réviser',
       essentiel: [
-        'Formule unifiée : $f(x) = SOX \\cdot \\dfrac{EV}{CV} \\cdot g(u) + TV$, avec $u = SOY \\cdot \\dfrac{CH}{EH} \\cdot (x-TH)$ ; TH est toujours soustrait, TV toujours ajouté.',
-        '$f(2x)$ **comprime** la courbe horizontalement, de facteur $\\dfrac{1}{2}$ ; le point caractéristique est toujours en $x = TH$.',
-        'Une transformation horizontale agit sur le domaine, une verticale sur l\'ensemble image ; une symétrie échange les bornes, et chaque crochet suit sa borne.',
+        'Formule unifiée : $f(x) = SOX \\cdot \\dfrac{EV}{CV} \\cdot g(u) + TV$, avec $u = SOY \\cdot ' +
+        '\\dfrac{CH}{EH} \\cdot (x-TH)$. TH est toujours soustrait, TV toujours ajouté.',
+        '$f(2x)$ **comprime** la courbe horizontalement, de facteur $\\dfrac{1}{2}$. Le point ' +
+        'caractéristique est toujours en $x = TH$.',
+        'Une transformation horizontale agit sur le domaine, une verticale sur l\'ensemble image. Une ' +
+        'symétrie échange les bornes, et chaque crochet suit sa borne.',
       ],
       cartes: [
         { question: 'Quelles sont les asymptotes de $f(x) = \\dfrac{1}{x-3} + 2$ ?', reponse: 'Verticale $x = 3$ (TH), horizontale $y = 2$ (TV).' },
@@ -892,10 +895,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Comme pour la parabole ([[4e/fonction-second-degre#transformer]]), tu peux translater, étirer, comprimer et ' +
-            'réfléchir n\'importe laquelle des 6 fonctions de référence. Cette fois, il y a deux ' +
-            'transformations en plus (horizontales). Pour une parabole seule, elles n\'avaient ' +
-            'pas besoin d\'être distinguées.',
+            'Comme pour la parabole ([[4e/fonction-second-degre#transformer]]), tu peux transformer ' +
+            'n\'importe laquelle des 6 fonctions de référence. Une **translation** fait glisser la courbe ' +
+            'sans la déformer. Un **étirement** l\'allonge, une **compression** la tasse. Une **symétrie** la ' +
+            'retourne, comme dans un miroir. Cette fois, il y a deux transformations en plus : les ' +
+            'horizontales. Pour une parabole seule, il n\'était pas utile de les distinguer.',
         },
         {
           kind: 'rappel',
@@ -935,29 +939,28 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'attention',
           label: 'Piège — f(2x) comprime la courbe, il ne l\'étire pas',
           text:
-            'Multiplier x par 2 **à l\'intérieur**, c\'est parcourir la courbe deux fois plus vite : ' +
-            'ce que $g$ faisait en $x = 4$, $g(2x)$ le fait déjà en $x = 2$. La courbe est donc ' +
-            '**comprimée** horizontalement, de facteur $\\dfrac{1}{2}$ — l\'inverse de ce qu\'on attend. ' +
-            'Exemple : $\\sqrt{x}$ passe par $(4\\,;\\,2)$, et $\\sqrt{2x}$ passe par $(2\\,;\\,2)$ : le ' +
-            'point s\'est rapproché de l\'axe Oy. Avec $f(kx)$, le facteur horizontal est toujours ' +
-            '$\\dfrac{1}{k}$.',
+            'Multiplier x par 2 **à l\'intérieur**, c\'est parcourir la courbe deux fois plus vite. Ce que ' +
+            '$g$ faisait en $x = 4$, $g(2x)$ le fait déjà en $x = 2$. La courbe est donc **comprimée** ' +
+            'horizontalement, de facteur $\\dfrac{1}{2}$. C\'est l\'inverse de ce qu\'on attend. Exemple : ' +
+            '$\\sqrt{x}$ passe par $(4\\,;\\,2)$, et $\\sqrt{2x}$ passe par $(2\\,;\\,2)$. Le point s\'est ' +
+            'rapproché de l\'axe Oy. Avec $f(kx)$, le facteur horizontal est toujours $\\dfrac{1}{k}$.',
         },
         {
           kind: 'astuce',
           label: 'Astuce — le point caractéristique ne bouge qu\'avec TH',
           text:
-            'Le point caractéristique de la courbe (le sommet pour carrée/valeur absolue, le ' +
-            'point d\'inflexion pour cube/racine cubique, l\'intersection des asymptotes pour ' +
-            'l\'inverse, l\'origine du domaine pour la racine carrée) se situe **toujours ' +
-            'exactement en x = TH** — quels que soient CH, EH et SOY. Seule la translation ' +
-            'horizontale déplace ce point. Les étirements et symétries le laissent immobile : ' +
-            'ils transforment la courbe autour de lui.',
+            'Chaque courbe a un **point caractéristique**. C\'est le sommet pour la carrée et la valeur ' +
+            'absolue. C\'est le point d\'inflexion pour le cube et la racine cubique. C\'est l\'intersection ' +
+            'des asymptotes pour l\'inverse, et le début du domaine pour la racine carrée. Ce point se situe ' +
+            '**toujours exactement en x = TH**, quels que soient CH, EH et SOY. Seule la translation ' +
+            'horizontale déplace ce point. Les étirements et les symétries le laissent immobile : ils ' +
+            'transforment la courbe autour de lui.',
         },
         {
           kind: 'exemple',
           badge: 'inverse, translations',
           formula: '$f(x) = \\dfrac{1}{x-3} + 2$',
-          steps: [{ tag: 'identification', text: 'TH = 3, TV = 2, tous les autres paramètres neutres' }],
+          steps: [{ tag: 'identification', text: 'TH = 3, TV = 2 ; les autres paramètres sont neutres (ils ne changent rien)' }],
           result: { tag: 'asymptotes', text: 'asymptote verticale x = 3 (= TH), asymptote horizontale y = 2 (= TV)' },
         },
         {
@@ -972,13 +975,12 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'astuce',
           label: 'Astuce — SOX et SOY se confondent parfois',
           text:
-            'Pour une fonction **paire** (carrée, valeur absolue) : $g(-u) = g(u)$. SOY seul ne ' +
-            'change strictement **rien** à la courbe. Pour une fonction **impaire** (cube, ' +
-            'racine cubique, inverse) : $g(-u) = -g(u)$. Activer SOY seul donne alors ' +
-            'exactement **la même courbe** qu\'activer SOX seul — les deux symétries deviennent ' +
-            'interchangeables. Seule la racine carrée (domaine à sens unique) donne à SOY un ' +
-            'rôle réellement indépendant : il détermine de quel côté du point caractéristique le ' +
-            'domaine s\'étend.',
+            'Pour une fonction **paire** (carrée, valeur absolue) : $g(-u) = g(u)$. SOY seul ne change **rien ' +
+            'du tout** à la courbe. Pour une fonction **impaire** (cube, racine cubique, inverse) : $g(-u) = ' +
+            '-g(u)$. Activer SOY seul donne alors exactement **la même courbe** qu\'activer SOX seul. On peut ' +
+            'alors prendre une symétrie pour l\'autre. Seule la racine carrée donne à SOY un rôle vraiment à ' +
+            'part, car son domaine ne s\'étend que d\'un côté. SOY décide de quel côté du point ' +
+            'caractéristique le domaine s\'étend.',
         },
         {
           kind: 'exempleLibre',
@@ -1012,10 +1014,9 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On construit la courbe dans l\'ordre de l\'exercice : d\'abord CH, EH et SOY (à ' +
-                'l\'intérieur), puis TH, puis EV, CV et SOX (à l\'extérieur), et enfin TV. Sur chaque ' +
-                'graphique, la courbe de l\'étape précédente est en gris (à l\'étape 1, la courbe de ' +
-                'départ $\\sqrt{x}$).',
+                'On construit la courbe dans l\'ordre de l\'exercice. D\'abord CH, EH et SOY (à l\'intérieur), ' +
+                'puis TH. Ensuite EV, CV et SOX (à l\'extérieur), et enfin TV. Sur chaque graphique, la courbe de ' +
+                'l\'étape précédente est en gris (à l\'étape 1, la courbe de départ $\\sqrt{x}$).',
             },
             {
               kind: 'illustrationGroup',
@@ -1081,11 +1082,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           tag: 'pas-a-pas-transformations-widget',
           label: 'Manipule toi-même — transformer pas à pas',
           caption:
-            'Pars de la fonction de référence et applique les paramètres un par un, dans ' +
-            'l\'ordre : CH/EH et SOY, puis TH, puis EV/CV et SOX, puis TV. À chaque étape, ' +
-            'la courbe précédente reste en pointillés : observe ce que chaque paramètre ' +
-            'change, et suis le point caractéristique C et l\'image A du point (1 ; 1). Le ' +
-            'premier préréglage est l\'exemple ci-dessus.',
+            'Pars de la fonction de référence et applique les paramètres un par un, dans l\'ordre. D\'abord ' +
+            'CH/EH et SOY, puis TH, puis EV/CV et SOX, puis TV. À chaque étape, la courbe précédente reste en ' +
+            'pointillés. Observe ce que chaque paramètre change. Suis le point caractéristique C et l\'image ' +
+            'A du point (1 ; 1). Le premier préréglage est l\'exemple ci-dessus.',
         },
         {
           kind: 'application',
@@ -1108,21 +1108,20 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
               xAxisLabel: 't',
               yAxisLabel: 'amplitude',
               caption:
-                'Un écho (vert) est exactement le signal direct (orange) translaté horizontalement ' +
-                'de d = 3 unités de temps — TH = d, la même translation horizontale que tu viens ' +
-                'de voir sur une fonction de référence.',
+                'Un écho (vert) est exactement le signal direct (orange), translaté horizontalement de d = 3 ' +
+                'unités de temps. TH = d : c\'est la même translation horizontale que sur une fonction de ' +
+                'référence.',
             },
           ],
           text:
-            'En physique et en ingénierie du son, un signal (une onde sonore, un signal ' +
-            'électrique, les vibrations d\'un tremblement de terre) se modélise souvent par ' +
-            'une fonction du temps. Retarder ce signal d\'un délai $d$ — par exemple un écho ' +
-            'qui arrive après le son direct — revient exactement à une translation ' +
-            'horizontale TH = $d$ sur son graphique. Amplifier son intensité, c\'est un ' +
-            'étirement vertical EV ; l\'inverser en phase (un haut-parleur câblé à l\'envers), ' +
-            'c\'est une symétrie SOX. Les ingénieurs du son manipulent ces mêmes 8 paramètres ' +
-            'en permanence, sous les noms de « délai », « gain » et « inversion de polarité » ' +
-            '— la même formule unifiée que celle de cette section, avec un autre vocabulaire.',
+            'En physique et en ingénierie du son, on modélise souvent un signal par une fonction du temps. Ce ' +
+            'signal peut être une onde sonore, un signal électrique ou les vibrations d\'un tremblement de ' +
+            'terre. Retarder ce signal d\'un délai $d$ revient exactement à une translation horizontale TH = ' +
+            '$d$ sur son graphique. C\'est le cas d\'un écho, qui arrive après le son direct. Amplifier son ' +
+            'intensité, c\'est un étirement vertical EV. L\'inverser en phase, c\'est une symétrie SOX : ' +
+            'c\'est ce que fait un haut-parleur câblé à l\'envers. Les ingénieurs du son utilisent ces mêmes ' +
+            '8 paramètres en permanence. Ils les appellent « délai », « gain » et « inversion de polarité ». ' +
+            'C\'est la même formule unifiée que dans ce point, avec un autre vocabulaire.',
           domaines: ['Physique', 'Ingénierie du son'],
         },
         {
@@ -1130,19 +1129,18 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           tag: 'transformation-8-parametres-widget',
           label: 'Manipule toi-même — les 8 paramètres en direct',
           caption:
-            'En mode Libre, choisis une famille, règle TH/TV/CH·EH/EV·CV et coche SOX/SOY : ' +
-            'le point caractéristique (violet) reste toujours en x = TH, et le point A suit ' +
-            'l\'image de (1 ; 1). En mode Défi, recouvre la courbe en pointillés verts avec ' +
-            'les curseurs : plusieurs réglages peuvent donner la même courbe (pense à la ' +
-            'parité).',
+            'En mode Libre, choisis une famille, règle TH/TV/CH·EH/EV·CV et coche SOX/SOY. Le point ' +
+            'caractéristique (violet) reste toujours en x = TH. Le point A suit l\'image de (1 ; 1). En mode ' +
+            'Défi, recouvre la courbe en pointillés verts avec les curseurs. Plusieurs réglages peuvent ' +
+            'donner la même courbe : pense à la parité.',
         },
         {
           kind: 'entrainement',
           title: 'Transformations graphiques — fonctions de référence',
           generatorId: 'gen10',
           description: [
-            'Lis les 8 paramètres (TH, TV, CH, EH, EV, CV, SOX, SOY) directement sur un graphe ' +
-              'Mafs interactif, pour chacune des 6 familles de référence.',
+            'Lis les 8 paramètres (TH, TV, CH, EH, EV, CV, SOX, SOY) sur un graphique interactif. Les 6 ' +
+              'familles de référence y passent.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 10. Transformations graphiques — fonctions de référence »',
@@ -1151,9 +1149,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une fonction de référence transformée n\'est pas toujours donnée directement sous ' +
-            'la forme unifiée. Chaque famille a sa propre « forme de départ » habituelle, à ' +
-            'ramener à la forme canonique avant de pouvoir lire les 8 paramètres.',
+            'Une fonction de référence transformée n\'est pas toujours donnée directement sous la forme ' +
+            'unifiée. Chaque famille a sa propre « forme de départ » habituelle. La **forme canonique**, ' +
+            'c\'est l\'écriture où l\'on lit directement les paramètres de la formule unifiée. Il faut y ' +
+            'ramener la forme de départ avant de pouvoir lire les 8 paramètres.',
         },
         {
           kind: 'featureTable',
@@ -1212,11 +1211,11 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'astuce',
           label: 'Astuce — une même courbe, deux lectures',
           text:
-            'Mathématiquement, $\\sqrt{4(x-2)} = \\sqrt{4} \\cdot \\sqrt{x-2} = 2\\sqrt{x-2}$ : la même ' +
-            'courbe se lit comme une compression horizontale (CH = 4) **ou** comme un étirement ' +
-            'vertical (EV = 2). De même, $\\left(2(x-3)\\right)^3 = 8(x-3)^3$ : CH = 2 ou EV = 8. Les ' +
-            'deux lectures sont justes ! Dans les exercices de ce chapitre, on garde la lecture ' +
-            '**horizontale** : le coefficient de x, mis en évidence, se lit comme CH (ou EH).',
+            'Par le calcul, $\\sqrt{4(x-2)} = \\sqrt{4} \\cdot \\sqrt{x-2} = 2\\sqrt{x-2}$. La même courbe se ' +
+            'lit comme une compression horizontale (CH = 4) **ou** comme un étirement vertical (EV = 2). De ' +
+            'même, $\\left(2(x-3)\\right)^3 = 8(x-3)^3$ : CH = 2 ou EV = 8. Les deux lectures sont justes ! ' +
+            'Dans les exercices de ce chapitre, on garde la lecture **horizontale**. Le coefficient de x, mis ' +
+            'en évidence, se lit comme CH (ou EH).',
         },
         {
           kind: 'application',
@@ -1239,21 +1238,19 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
               xAxisLabel: 'quantité Q',
               yAxisLabel: 'prix (€)',
               caption:
-                'La courbe d\'offre $P(Q)=10+0{,}5Q$ se translate verticalement de TV = t = 5 € ' +
-                'après la taxe : pour produire la MÊME quantité Q=10, le vendeur doit désormais ' +
-                'recevoir 5 € de plus (15 € → 20 €).',
+                'La courbe d\'offre $P(Q)=10+0{,}5Q$ se translate verticalement de TV = t = 5 € après la taxe. ' +
+                'Pour produire la **même** quantité Q=10, le vendeur doit maintenant recevoir 5 € de plus (15 € → ' +
+                '20 €).',
             },
           ],
           text:
-            'En économie, une courbe d\'offre donne, pour chaque prix, la quantité qu\'un ' +
-            'vendeur est prêt à produire. Quand l\'État impose une taxe fixe $t$ par unité ' +
-            'vendue, chaque vendeur doit désormais recevoir $t$ de plus pour accepter de ' +
-            'produire la même quantité qu\'avant : la courbe d\'offre entière se déplace ' +
-            'verticalement de $t$ — exactement une translation verticale TV = $t$, la même ' +
-            'transformation que tu viens d\'apprendre à repérer sur une fonction de ' +
-            'référence. Une subvention produit l\'effet inverse (TV négatif) : elle fait ' +
-            'glisser la courbe vers le bas, rendant la production plus attractive à chaque ' +
-            'niveau de prix.',
+            'En économie, une courbe d\'offre donne, pour chaque prix, la quantité qu\'un vendeur est prêt à ' +
+            'produire. Parfois, l\'État impose une taxe fixe $t$ par unité vendue. Chaque vendeur doit alors ' +
+            'recevoir $t$ de plus pour produire la même quantité qu\'avant. Toute la courbe d\'offre se ' +
+            'déplace donc verticalement de $t$. C\'est exactement une translation verticale TV = $t$. Tu ' +
+            'viens d\'apprendre à repérer cette transformation sur une fonction de référence. Une subvention ' +
+            '(une aide de l\'État) produit l\'effet inverse (TV négatif) : elle fait glisser la courbe vers ' +
+            'le bas. Produire devient alors plus intéressant, quel que soit le prix.',
           domaines: ['Économie'],
         },
         {
@@ -1261,9 +1258,9 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           title: 'Forme canonique et transformations — fonctions de référence',
           generatorId: 'gen11',
           description: [
-            'Séquence complète et guidée : reconnaissance de la famille, forme canonique, puis ' +
-              'les 4 écrans de transformations (CH/EH/SOY, TH, EV/CV/SOX, TV), avec le tracé ' +
-              'cumulatif des courbes déjà confirmées.',
+            'Séquence complète et guidée. Reconnais la famille, écris la forme canonique, puis passe les 4 ' +
+              'écrans de transformations (CH/EH/SOY, TH, EV/CV/SOX, TV). Les courbes déjà confirmées restent ' +
+              'tracées.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 11. Forme canonique et transformations — fonctions de référence »',
@@ -1272,10 +1269,10 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une transformation déplace chaque point $(x\\,;\\,y)$ du graphique. Le **domaine** rassemble ' +
-            'les abscisses des points, l\'**ensemble image** leurs ordonnées. Une transformation horizontale ' +
-            'ne change que les abscisses : elle agit sur le domaine, jamais sur l\'ensemble image. Une ' +
-            'transformation verticale fait l\'inverse. On peut donc suivre le domaine et l\'ensemble image ' +
+            'Une transformation déplace chaque point $(x\\,;\\,y)$ du graphique. Le **domaine** rassemble les ' +
+            'abscisses des points, l\'**ensemble image** leurs ordonnées. Une transformation horizontale ne ' +
+            'change que les abscisses. Elle agit donc sur le domaine, jamais sur l\'ensemble image. Une ' +
+            'transformation verticale fait l\'inverse. Ainsi, on peut suivre le domaine et l\'ensemble image ' +
             'séparément, même sans connaître l\'expression de la fonction.',
         },
         {
@@ -1311,9 +1308,9 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Ensemble image.** Seule la SOX agit sur les ordonnées : la borne $-2$ devient $2$ et passe ' +
-                'à droite avec son crochet fermé ; $+\\infty$ devient $-\\infty$ et passe à gauche, toujours avec ' +
-                'un crochet ouvert. $\\text{im}\\,g = \\mathopen{]}-\\infty\\,;\\,2]$.',
+                '**Ensemble image.** Seule la SOX agit sur les ordonnées. La borne $-2$ devient $2$ et passe à ' +
+                'droite avec son crochet fermé. $+\\infty$ devient $-\\infty$ et passe à gauche, toujours avec un ' +
+                'crochet ouvert. $\\text{im}\\,g = \\mathopen{]}-\\infty\\,;\\,2]$.',
             },
             {
               kind: 'para',
@@ -1338,7 +1335,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'entrainement',
           title: 'Choisir le bon modèle',
           generatorId: 'gen69',
-          description: ['Une courbe en contexte : reconnais la famille, lis les transformations, écris le modèle, sers-t\'en pour répondre et donne le sens d\'un paramètre.'],
+          description: ['Une courbe en contexte : reconnais la famille, lis les transformations, écris le modèle. Sers-t\'en pour répondre et donne le sens d\'un paramètre.'],
           chantier: '4e',
           whereLabel: '4e → « 69. Choisir le bon modèle »',
         },
@@ -1346,7 +1343,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'entrainement',
           title: 'Le portrait-robot d\'une fonction',
           generatorId: 'gen71',
-          description: ['Retrouve une fonction à partir de ses caractéristiques, raisonne sur une fonction sans son expression, ou choisis la seule courbe qui respecte toutes les conditions.'],
+          description: ['Retrouve une fonction à partir de ses caractéristiques. Ou raisonne sur une fonction sans son expression. Ou choisis la seule courbe qui respecte toutes les conditions.'],
           chantier: '4e',
           whereLabel: '4e → « 71. Le portrait-robot d\'une fonction »',
         },
@@ -1354,7 +1351,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           kind: 'entrainement',
           title: 'Domaine et ensemble image après transformations',
           generatorId: 'gen72',
-          description: ['On ne connaît que le domaine et l\'ensemble image de f : suis-les à travers 2 à 5 transformations successives (translations, symétries, étirements et compressions).'],
+          description: ['On ne connaît que le domaine et l\'ensemble image de f. Suis-les à travers 2 à 5 transformations à la suite (translations, symétries, étirements et compressions).'],
           chantier: '4e',
           whereLabel: '4e → « 72. Domaine et ensemble image après transformations »',
         },
@@ -1364,11 +1361,12 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       id: 'revision',
       number: 4,
       title: 'Révision — vrai ou faux',
-      kicker: '243 affirmations, 7 thèmes, tout le chapitre en révision transversale',
+      kicker: '243 affirmations, 7 thèmes, tout le chapitre à réviser',
       titreCourt: 'Révision : vrai ou faux',
       partie: 'Transformer, puis réviser',
       essentiel: [
-        'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, de la lecture graphique aux transformations : un seul essai par question, la justification est toujours révélée.',
+        'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, de la lecture graphique aux ' +
+        'transformations. Un seul essai par question, la justification est toujours révélée.',
       ],
       cartes: [
         { question: 'La fonction inverse est-elle décroissante sur $\\mathbb{R} \\setminus \\{0\\}$ ?', reponse: 'Non : elle est décroissante sur chaque branche séparément, jamais globalement.' },
@@ -1379,18 +1377,18 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            '243 affirmations. 7 thèmes. Ils reprennent tout ce chapitre : vocabulaire et ' +
-            'lecture graphique, les 6 fonctions de référence (domaine et allure), fonction ' +
-            'carrée et fonction cube, fonction racine carrée et fonction racine cubique, ' +
-            'fonction inverse (asymptotes et comportement), fonction valeur absolue, ' +
-            'transformations et forme canonique. Un seul essai par question. La justification ' +
+            '243 affirmations. 7 thèmes. Ils reprennent tout ce chapitre. Les deux premiers thèmes : ' +
+            'vocabulaire et lecture graphique, puis les 6 fonctions de référence (domaine et allure). ' +
+            'Viennent ensuite la fonction carrée et la fonction cube, puis la racine carrée et la racine ' +
+            'cubique. Puis la fonction inverse (asymptotes et comportement) et la fonction valeur absolue. Le ' +
+            'dernier thème : transformations et forme canonique. Un seul essai par question. La justification ' +
             'est toujours révélée.',
         },
         {
           kind: 'astuce',
           text:
-            'Le thème « inverse » revient explicitement sur le piège de monotonie signalé au ' +
-            'début de ce chapitre : décroissante sur chaque branche séparément, jamais globalement.',
+            'Le thème « inverse » revient sur le piège de monotonie vu au début de ce chapitre. La fonction ' +
+            'inverse est décroissante sur chaque branche séparément, jamais globalement.',
         },
         {
           kind: 'entrainement',
@@ -1442,7 +1440,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         ],
       },
       {
-        title: 'Membre de droite en x : condition de validité',
+        title: 'Côté droit en x : condition de validité',
         formulas: [
           { text: '$\\sqrt{A} = B$ : $B \\ge 0$, puis $A = B^2$', condition: 'confronter chaque candidate à $B \\ge 0$' },
           { text: '$|A| = B$ : $A = B$ si $A \\ge 0$, ou $A = -B$ si $A < 0$', condition: 'chaque racine avec la condition de sa branche' },
@@ -1487,13 +1485,13 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       '**Lecture graphique** — toujours dans l\'ordre domaine → ensemble image → zéros → ' +
         'variations → ordonnée à l\'origine → valeur en un point → asymptotes. Distingue bien ' +
         'trou, point plein et point redéfini.',
-      '**Image et antécédent** — l\'image de $a$ se lit à la verticale de $a$ ; les antécédents de ' +
-        '$k$ à la hauteur $k$. Résoudre $f(x) = k$ ou $f(x) > k$, c\'est comparer la courbe à la ' +
+      '**Image et antécédent** — l\'image de $a$ se lit à la verticale de $a$. Les antécédents de $k$ ' +
+        'se lisent à la hauteur $k$. Résoudre $f(x) = k$ ou $f(x) > k$, c\'est comparer la courbe à la ' +
         'droite $y = k$ (ou à une autre courbe).',
-      '**Étude algébrique** — CE selon la famille (aucune, $\\neq 0$ pour l\'inverse, $\\geq 0$ ou ' +
-        '$\\leq 0$ selon le signe de $a$ pour la racine carrée), puis isole pour trouver les zéros. ' +
-        'Carrée et valeur absolue se séparent toujours en deux équations. Si le membre de droite ' +
-        'contient $x$ : condition de validité, puis validation de chaque candidate.',
+      '**Étude algébrique** — CE selon la famille : aucune, $\\neq 0$ pour l\'inverse, $\\geq 0$ ou ' +
+        '$\\leq 0$ selon le signe de $a$ pour la racine carrée. Puis isole pour trouver les zéros. Carrée ' +
+        'et valeur absolue se séparent toujours en deux équations. Si le côté droit contient $x$ : ' +
+        'condition de validité, puis validation de chaque candidate.',
       '**Formule unifiée** — $f(x) = \\text{SOX} \\cdot (\\text{EV/CV}) \\cdot g\\big(\\text{SOY} \\cdot ' +
         '(\\text{CH/EH}) \\cdot (x-\\text{TH})\\big) + \\text{TV}$. TH est toujours soustrait, TV toujours ' +
         'ajouté. Le point caractéristique reste toujours en $x = \\text{TH}$. $g(kx)$ comprime ' +
@@ -1508,7 +1506,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         'Ai-je vérifié le signe de $a$ avant de conclure sur le sens de l\'inégalité de la CE ' +
           '(racine carrée) ?',
         'Ai-je séparé en deux équations pour la carrée/valeur absolue, plutôt qu\'une seule ?',
-        'Si le membre de droite contient $x$, ai-je confronté chaque candidate à la condition de validité ?',
+        'Si le côté droit contient $x$, ai-je vérifié chaque candidate avec la condition de validité ?',
         'Ai-je lu le domaine en premier, avant les variations, sur une courbe composite ?',
       ],
     },
@@ -1517,4 +1515,5 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       'asymptotes. Savoir reconnaître leur forme canonique d\'un coup d\'œil te fait gagner ' +
       'l\'essentiel du temps de calcul.',
   },
+  lexique: lexiqueCaracteristiquesFonctionsReference,
 }

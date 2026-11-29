@@ -6749,3 +6749,24 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
 - **Lexique** : `src/content/lexiques/4e/statistique-descriptive.ts`, 42 mots (population… inégalité de
   Bienaymé-Tchebychev), `pasDans` pour « classe » (toute la classe, une classe de 40 élèves, notes de la classe),
   « moyenne » (en moyenne), « mode » (mode statistique), « valeur extrême » (deux valeurs extrêmes = min et max).
+
+- **4e, Chapitre 3 — Caractéristiques d'une fonction et fonctions de référence** (`caracteristiques-fonctions-reference`) :
+  **français simple + mots du cours** (29/11/2026, extension du pilote validé). Mesures avant → après
+  (`controle-lisibilite`) : 13,3 → 10,0 mots par phrase ; phrases de plus de 20 mots 19,1 % (70 / 366) → 0,8 %
+  (4 / 520) ; plus de 25 mots 11,2 % → 0 % (aucune exception) ; mots de manuel 13 → 0 ; 4 858 → 5 204 mots (+ 7 %).
+  Textes seulement (`structure.mjs` : mêmes ids, blocs, cartes, figures, ateliers, formules bloc par bloc ; seuls
+  écarts non textuels voulus : `kicker` du point 4 « … tout le chapitre à réviser » (« transversale » retiré) et titre
+  de formulaire « Côté droit en x : condition de validité »). Badges, labels et `tag` d'exemples inchangés.
+- Choix : « membre de droite » → « côté droit (de l'égalité) » (sous-titre, essentiel, exemple, attention, synthèse,
+  checklist, formulaire) ; « quelconque », « strictement rien », « dorénavant / désormais », « explicitement »,
+  « appendice », « admet … comme axe » remplacés ; majuscules d'insistance (EXACTEMENT, MÊME) → gras minuscule ;
+  « cette section » → « ce point » ; « Mafs » retiré de la carte gen10. Ajouts d'explication courts : transformation
+  (intro), « au plus un » = un seul ou aucun, réciproques, repère orthonormé, concavité, tangente, branche, valeur
+  interdite, monotonie, domaine, abscisse, extremum, inéquation, inégalité stricte, condition d'existence, isoler,
+  condition de validité, équivalence, translation / étirement / compression / symétrie, point caractéristique,
+  forme canonique, subvention. Thème de vocabulaire `fonctions` ajouté à `vocabulaire-cours.json` (31 mots).
+- **Lexique** : `src/content/lexiques/4e/caracteristiques-fonctions-reference.ts`, 54 mots (fonction de référence …
+  mettre en évidence) ; `pasDans` pour « inverse » (l'inverse de ce, effet inverse, fait l'inverse, inverse le sens,
+  s'inverse), « image » (cette image), « isoler » (plein isolé). Vérifié (build de production, Playwright) : iPhone 13
+  aux points 1 et 2, 1 280 px au point 3 — mots soulignés, bulle ouverte, 54 mots dans Réviser, 0 erreur console,
+  `scrollWidth` = largeur.
