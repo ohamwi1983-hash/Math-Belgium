@@ -1424,6 +1424,10 @@ export interface ChapterSection {
    * ligne de la fiche du chapitre (onglet Réviser). Absent : pas d'encadré (rien n'est déduit du
    * texte). Jamais imprimé ni exporté (le chapitre imprimé reste celui d'avant). */
   essentiel?: string[]
+  /** « Je n'ai pas compris ce point » (29/11/2026), réponse « Je ne sais pas dire quoi » : l'essentiel du point
+   * redit en 3 phrases TRÈS courtes (RichText, français simple, ≤ 15 mots visé), du plus simple au plus précis.
+   * Absent : le panneau montre « L'essentiel » à la place. Jamais imprimé ni exporté. */
+  enTroisPhrases?: string[]
   /** Cartes « Teste-toi » de l'onglet Réviser (question → réponse courte, RichText), 2 à 4 par
    * section. Aucune carte dans le chapitre : le bloc « Teste-toi » n'apparaît pas. */
   cartes?: { question: string; reponse: string }[]
