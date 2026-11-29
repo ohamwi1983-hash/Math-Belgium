@@ -9,10 +9,30 @@
  *
  * `disposer` donne, en px logiques à l'échelle 1, les traits à dessiner et les cases à toucher. Rien n'est jamais
  * calculé à la place de la classe : le gabarit ne remplit ni les produits, ni les totaux, ni les signes.
+ *
+ * Planche « Nouveaux gabarits » (projection 2, validée le 29/11/2026) : boîte à moustaches (dessinée dès que les cinq
+ * nombres TAPÉS sont lisibles et rangés : rien n'est calculé), tableau à double entrée (seule exception décidée par le
+ * professeur : totaux CALCULÉS, en gris, marqués « calculé » ; ou « vérifier », ou pas calculés ; vue « probabilités »),
+ * cercle trigonométrique (angle tapé ou glissé ; cosinus, sinus, tangente, cotangente ; valeurs exactes à la demande).
  */
-import { analyser, enLatex } from './calculatrice'
+import { analyser, enLatex, formaterDecimal } from './calculatrice'
+import { reconnaitre } from './traceurEnrichi'
 
-export type TypeGabarit = 'signes' | 'variations' | 'arbre' | 'venn' | 'droite' | 'statistique' | 'valeurs'
+export type TypeGabarit = 'signes' | 'variations' | 'arbre' | 'venn' | 'droite' | 'statistique' | 'valeurs' | 'moustaches' | 'doubleEntree' | 'cercle'
+
+/** Gabarits de la planche « Nouveaux gabarits » : rangés sous un trait, à la fin du menu. */
+export const NOUVEAUX_GABARITS: TypeGabarit[] = ['moustaches', 'doubleEntree', 'cercle']
+
+/** Graduations du cercle trigonométrique. */
+export type GradCercle = 'aucune' | '30' | '45' | '30-45'
+export const GRADS_CERCLE: { v: GradCercle; nom: string }[] = [
+  { v: 'aucune', nom: 'aucune' },
+  { v: '30', nom: '30°' },
+  { v: '45', nom: '45°' },
+  { v: '30-45', nom: '30° et 45°' },
+]
+/** Pas proposés pour l'axe de la boîte à moustaches. */
+export const PAS_AXE = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]
 
 /** Lignes possibles du tableau statistique, dans l'ordre. */
 export const LIGNES_STAT = ['valeur', 'effectif', 'cumule', 'frequence', 'frequenceCumulee'] as const
@@ -56,6 +76,16 @@ export interface ReglagesGabarit {
   total: boolean
   /** Tableau de valeurs : 2 lignes (x, f(x)) ou 3 (x, f(x), g(x)). */
   lignesValeurs: number
+  /** Boîte à moustaches : axe gradué (de, à, pas) et une ou deux séries. */
+  axeDe: number
+  axeA: number
+  axePas: number
+  series: number
+  /** Tableau à double entrée : lignes et colonnes de données (2 à 6 chacune). */
+  lignesDE: number
+  colonnesDE: number
+  /** Cercle trigonométrique : graduations. */
+  gradCercle: GradCercle
 }
 
 export const REGLAGES_DEFAUT: ReglagesGabarit = {
@@ -74,6 +104,13 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   lignesStat: { valeur: true, effectif: true, cumule: false, frequence: true, frequenceCumulee: false },
   total: true,
   lignesValeurs: 2,
+  axeDe: 0,
+  axeA: 14,
+  axePas: 1,
+  series: 1,
+  lignesDE: 2,
+  colonnesDE: 2,
+  gradCercle: '30-45',
 }
 
 const borne = (v: unknown, min: number, max: number, defaut: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, Math.round(v))) : defaut)
@@ -89,6 +126,10 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
   if (a <= de) [de, a] = [d.de, d.a]
   // Au plus 40 graduations (lisibles) : sinon on revient au réglage par défaut.
   if ((a - de) / pas > 40) [de, a] = [d.de, d.a]
+  let axePas = typeof x.axePas === 'number' && x.axePas > 0 && x.axePas <= 1000 ? x.axePas : d.axePas
+  let axeDe = typeof x.axeDe === 'number' && Number.isFinite(x.axeDe) ? x.axeDe : d.axeDe
+  let axeA = typeof x.axeA === 'number' && Number.isFinite(x.axeA) ? x.axeA : d.axeA
+  if (axeA <= axeDe || (axeA - axeDe) / axePas > 40) [axeDe, axeA, axePas] = [d.axeDe, d.axeA, d.axePas]
   const ls = { ...d.lignesStat }
   for (const k of LIGNES_STAT) if (typeof x.lignesStat?.[k] === 'boolean') ls[k] = x.lignesStat[k]
   if (!LIGNES_STAT.some((k) => ls[k])) ls.valeur = true
@@ -108,6 +149,13 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     lignesStat: ls,
     total: typeof x.total === 'boolean' ? x.total : d.total,
     lignesValeurs: borne(x.lignesValeurs, 2, 3, d.lignesValeurs),
+    axeDe,
+    axeA,
+    axePas,
+    series: borne(x.series, 1, 2, d.series),
+    lignesDE: borne(x.lignesDE, 2, 6, d.lignesDE),
+    colonnesDE: borne(x.colonnesDE, 2, 6, d.colonnesDE),
+    gradCercle: GRADS_CERCLE.some((g) => g.v === x.gradCercle) ? (x.gradCercle as GradCercle) : d.gradCercle,
   }
 }
 
@@ -136,6 +184,33 @@ export interface Gabarit {
   /** Droite graduée : intervalles et façon de les combiner. */
   intervalles?: IntervalleDroite[]
   combinaison?: 'reunion' | 'intersection'
+  /** Tableau à double entrée : vue (effectifs / probabilités), totaux (calculés / à vérifier / pas calculés), écriture des
+   * probabilités (fraction / décimal). Absents = effectifs, calculés, fraction. */
+  vueDE?: 'effectifs' | 'probabilites'
+  totaux?: 'calcules' | 'verifier' | 'aucun'
+  formatProba?: 'fraction' | 'decimal'
+  /** Cercle trigonométrique : angle TAPÉ (texte, vide = pas encore placé), unité, ce qui est montré. */
+  angle?: string
+  unite?: 'deg' | 'rad'
+  voir?: Partial<VoirCercle>
+}
+
+/** Ce que montre le cercle trigonométrique (cases à cocher de son panneau). */
+export interface VoirCercle {
+  cos: boolean
+  sin: boolean
+  tan: boolean
+  cot: boolean
+  /** Point symétrique M′ (angle associé du premier quadrant). */
+  associe: boolean
+  /** Valeurs exactes écrites dans les cases de lecture (pour corriger ; décoché d'office). */
+  exactes: boolean
+}
+export const VOIR_DEFAUT: VoirCercle = { cos: true, sin: true, tan: false, cot: false, associe: false, exactes: false }
+export const voirCercle = (g: Pick<Gabarit, 'voir'>): VoirCercle => {
+  const v = { ...VOIR_DEFAUT }
+  for (const k of Object.keys(v) as (keyof VoirCercle)[]) if (typeof g.voir?.[k] === 'boolean') v[k] = g.voir[k]!
+  return v
 }
 
 export const NOMS_GABARITS: Record<TypeGabarit, string> = {
@@ -146,6 +221,9 @@ export const NOMS_GABARITS: Record<TypeGabarit, string> = {
   droite: 'Droite graduée',
   statistique: 'Tableau statistique',
   valeurs: 'Tableau de valeurs',
+  moustaches: 'Boîte à moustaches',
+  doubleEntree: 'Tableau à double entrée',
+  cercle: 'Cercle trigonométrique',
 }
 export const TYPES_GABARITS = Object.keys(NOMS_GABARITS) as TypeGabarit[]
 
@@ -188,10 +266,10 @@ export function saisieVersLatex(saisie: string): string {
 // ---------- disposition ----------
 
 export type Forme =
-  | { f: 'ligne'; x1: number; y1: number; x2: number; y2: number; ep?: number; pointille?: boolean; couleur?: string }
+  | { f: 'ligne'; x1: number; y1: number; x2: number; y2: number; ep?: number; pointille?: boolean; couleur?: string; tirets?: string; rond?: boolean }
   | { f: 'rect'; x: number; y: number; w: number; h: number; fond?: string; opacite?: number; bord?: string; ep?: number; rx?: number }
   | { f: 'cercle'; cx: number; cy: number; r: number; bord: string; fond?: string; ep?: number }
-  | { f: 'chemin'; d: string; bord?: string; fond?: string; ep?: number }
+  | { f: 'chemin'; d: string; bord?: string; fond?: string; ep?: number; tirets?: string; rond?: boolean }
   | { f: 'texte'; x: number; y: number; t: string; taille: number; couleur?: string; gras?: boolean; ancre?: 'start' | 'middle' | 'end'; police?: 'mono' | 'sans' }
 
 /** Case à toucher : rectangle (px à l'échelle 1), texte par défaut, nom lisible (clavier, lecteur d'écran). */
@@ -211,6 +289,24 @@ export interface CaseGabarit {
   fond?: boolean
   taille?: number
   couleur?: string
+  /** LaTeX imposé (valeur CALCULÉE par le gabarit, étiquette) au lieu du texte tapé. */
+  latex?: string
+  /** Valeur calculée : gris italique, petit « calculé » dans le coin. */
+  calcule?: boolean
+  /** Étiquette seulement : pas de clavier, hors de l'ordre des cases. */
+  inerte?: boolean
+  /** Couleur de fond (en-têtes du tableau à double entrée). */
+  teinte?: string
+}
+
+/** Poignée à glisser (point M du cercle trigonométrique) : position et centre du cercle, px à l'échelle 1. */
+export interface PoigneeGabarit {
+  id: string
+  x: number
+  y: number
+  cx: number
+  cy: number
+  nom: string
 }
 
 export interface Disposition {
@@ -218,6 +314,7 @@ export interface Disposition {
   h: number
   formes: Forme[]
   cases: CaseGabarit[]
+  poignees?: PoigneeGabarit[]
 }
 
 const TRAIT = '#33434f'
@@ -625,6 +722,12 @@ export function disposer(g: Gabarit): Disposition {
       ]
       return tableauLignes(g, lignes, 140, 92, 64, false)
     }
+    case 'moustaches':
+      return moustaches(g)
+    case 'doubleEntree':
+      return doubleEntree(g)
+    case 'cercle':
+      return cercle(g)
   }
 }
 
@@ -635,10 +738,22 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
     g.intervalles = [{ g: '−2', d: '3', gOuvert: true, dOuvert: false }]
     g.combinaison = 'reunion'
   }
+  if (type === 'doubleEntree') {
+    g.vueDE = 'effectifs'
+    g.totaux = 'calcules'
+    g.formatProba = 'fraction'
+  }
+  if (type === 'cercle') {
+    g.angle = ''
+    g.unite = 'deg'
+    g.voir = { ...VOIR_DEFAUT }
+  }
   const d = disposer(g)
-  const k = Math.min(1, 1180 / d.w, 520 / d.h)
+  // Cercle : son panneau se met à côté (pas de clavier dessous), il peut prendre presque toute la hauteur, à gauche.
+  const cercleG = type === 'cercle'
+  const k = Math.min(1, (cercleG ? 760 : 1180) / d.w, (cercleG ? 600 : 520) / d.h)
   g.k = Math.round(k * 1000) / 1000
-  g.x = Math.round((1280 - d.w * g.k) / 2)
+  g.x = Math.round(cercleG ? Math.max(20, 400 - (d.w * g.k) / 2) : (1280 - d.w * g.k) / 2)
   // Plutôt en haut (sous la petite barre) : le petit clavier trouve sa place dessous.
   g.y = Math.round(Math.max(96, Math.min(130, (720 - d.h * g.k) / 2 - 20)))
   return g
@@ -650,6 +765,7 @@ export function ajouterColonne(g: Gabarit): Gabarit | null {
   if (g.type === 'signes') r.valeurs = Math.min(4, r.valeurs + 1)
   else if (g.type === 'variations') r.intervalles = Math.min(4, r.intervalles + 1)
   else if (g.type === 'statistique' || g.type === 'valeurs') r.colonnes = Math.min(10, r.colonnes + 1)
+  else if (g.type === 'doubleEntree') r.colonnesDE = Math.min(6, r.colonnesDE + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
@@ -658,12 +774,45 @@ export function ajouterLigne(g: Gabarit): Gabarit | null {
   if (g.type === 'signes') r.facteurs = Math.min(4, r.facteurs + 1)
   else if (g.type === 'valeurs') r.lignesValeurs = Math.min(3, r.lignesValeurs + 1)
   else if (g.type === 'variations' && !r.derivee) r.derivee = true
+  else if (g.type === 'doubleEntree') r.lignesDE = Math.min(6, r.lignesDE + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
 export const peutAjouterColonne = (g: Gabarit) =>
-  (g.type === 'signes' && g.r.valeurs < 4) || (g.type === 'variations' && g.r.intervalles < 4) || ((g.type === 'statistique' || g.type === 'valeurs') && g.r.colonnes < 10)
-export const peutAjouterLigne = (g: Gabarit) => (g.type === 'signes' && g.r.facteurs < 4) || (g.type === 'valeurs' && g.r.lignesValeurs < 3) || (g.type === 'variations' && !g.r.derivee)
+  (g.type === 'signes' && g.r.valeurs < 4) ||
+  (g.type === 'variations' && g.r.intervalles < 4) ||
+  ((g.type === 'statistique' || g.type === 'valeurs') && g.r.colonnes < 10) ||
+  (g.type === 'doubleEntree' && g.r.colonnesDE < 6)
+export const peutAjouterLigne = (g: Gabarit) =>
+  (g.type === 'signes' && g.r.facteurs < 4) || (g.type === 'valeurs' && g.r.lignesValeurs < 3) || (g.type === 'variations' && !g.r.derivee) || (g.type === 'doubleEntree' && g.r.lignesDE < 6)
+
+/** Tableau à double entrée : retirer la ligne (ou la colonne) de données `i` (0 = la première) ; au moins 2 restent.
+ * Les cases suivantes remontent d'un rang (contenu gardé). */
+export function retirerLigneDE(g: Gabarit, i: number): Gabarit | null {
+  if (g.type !== 'doubleEntree' || g.r.lignesDE <= 2 || i < 0 || i >= g.r.lignesDE) return null
+  return { ...g, r: reglagesComplets({ ...g.r, lignesDE: g.r.lignesDE - 1 }), cases: decalerCases(g.cases, 'ligne', i) }
+}
+export function retirerColonneDE(g: Gabarit, j: number): Gabarit | null {
+  if (g.type !== 'doubleEntree' || g.r.colonnesDE <= 2 || j < 0 || j >= g.r.colonnesDE) return null
+  return { ...g, r: reglagesComplets({ ...g.r, colonnesDE: g.r.colonnesDE - 1 }), cases: decalerCases(g.cases, 'colonne', j) }
+}
+function decalerCases(cases: Record<string, string>, sens: 'ligne' | 'colonne', k: number): Record<string, string> {
+  const res: Record<string, string> = {}
+  const rang = (n: number) => (n < k ? n : n > k ? n - 1 : -1)
+  for (const [id, v] of Object.entries(cases)) {
+    let m: RegExpExecArray | null
+    let nouvel: string | null = id
+    if ((m = /^c(\d+)-(\d+)$/.exec(id))) {
+      const [i, j] = [Number(m[1]), Number(m[2])]
+      if (sens === 'ligne') nouvel = rang(i) < 0 ? null : `c${rang(i)}-${j}`
+      else nouvel = rang(j) < 0 ? null : `c${i}-${rang(j)}`
+    } else if ((m = /^(r|tl)(\d+)$/.exec(id)) && sens === 'ligne') nouvel = rang(Number(m[2])) < 0 ? null : `${m[1]}${rang(Number(m[2]))}`
+    else if ((m = /^(k|tc)(\d+)$/.exec(id)) && sens === 'colonne') nouvel = rang(Number(m[2])) < 0 ? null : `${m[1]}${rang(Number(m[2]))}`
+    if (nouvel) res[nouvel] = v
+  }
+  return res
+}
+
 
 // ---------- réglages retenus (navigateur, try/catch) ----------
 
@@ -685,4 +834,473 @@ export function retenirReglages(type: TypeGabarit, r: ReglagesGabarit) {
   } catch {
     // Stockage refusé : le choix vaut pour cette visite.
   }
+}
+
+// ---------- nouveautés (pastille « nouveau » jusqu'à la première pose, navigateur, try/catch) ----------
+
+const CLE_VUS = 'projection:nouveautes-vues'
+
+/** « gabarit:moustaches », « fond:pointe »… : vrai tant que le professeur ne l'a jamais posé / choisi. */
+export function estNouveau(cle: string): boolean {
+  try {
+    const vus = JSON.parse(localStorage.getItem(CLE_VUS) ?? '[]') as unknown
+    return !(Array.isArray(vus) && vus.includes(cle))
+  } catch {
+    return false
+  }
+}
+export function marquerVu(cle: string) {
+  try {
+    const vus = JSON.parse(localStorage.getItem(CLE_VUS) ?? '[]') as unknown
+    const l = Array.isArray(vus) ? vus.filter((x) => typeof x === 'string') : []
+    if (!l.includes(cle)) localStorage.setItem(CLE_VUS, JSON.stringify([...l, cle]))
+  } catch {
+    // Stockage refusé : la pastille reste.
+  }
+}
+
+// ---------- nombres tapés → nombres, nombres → LaTeX ----------
+
+/** Nombre tapé dans une case (virgule, « − », fraction, √, π) ; null si vide ou illisible. */
+export function lireNombre(s: string | undefined): number | null {
+  if (!s || !s.trim()) return null
+  const v = lireBorne(s)
+  return v === null || !Number.isFinite(v) ? null : v
+}
+
+/** Nombre → LaTeX court : entier, décimal (≤ 4 décimales, virgule), sinon fraction simple, sinon ≈ 4 décimales. */
+export function latexNombre(v: number): string {
+  if (Math.abs(v) < 1e-12) return '0'
+  const r = Math.round(v * 1e4) / 1e4
+  if (Math.abs(v - r) < 1e-9 * Math.max(1, Math.abs(v))) return formaterDecimal(r).latex
+  for (let q = 2; q <= 1000; q++) {
+    const p = Math.round(Math.abs(v) * q)
+    if (Math.abs(Math.abs(v) - p / q) < 1e-9) return `${v < 0 ? '-' : ''}\\frac{${p}}{${q}}`
+  }
+  return `\\approx ${formaterDecimal(r).latex}`
+}
+
+// ---------- boîte à moustaches ----------
+
+export const NOMS_CINQ = ['min', 'Q₁', 'médiane', 'Q₃', 'max']
+const LATEX_CINQ = ['\\text{min}', 'Q_1', '\\text{médiane}', 'Q_3', '\\text{max}']
+
+/** Les cinq nombres TAPÉS d'une série (cases `a0…a4` / `b0…b4`) : dessinables, en attente ou en erreur (message clair). */
+export function lireCinq(g: Pick<Gabarit, 'cases' | 'r'>, serie: 'a' | 'b'): { valeurs: number[] | null; etat: 'vide' | 'attente' | 'erreur' | 'ok'; message: string | null } {
+  const textes = [0, 1, 2, 3, 4].map((i) => g.cases[`${serie}${i}`] ?? '')
+  if (textes.every((t) => !t.trim())) return { valeurs: null, etat: 'vide', message: null }
+  const vs: number[] = []
+  for (const [i, t] of textes.entries()) {
+    if (!t.trim()) return { valeurs: null, etat: 'attente', message: 'La boîte se dessine dès que les cinq nombres sont tapés.' }
+    const v = lireNombre(t)
+    if (v === null) return { valeurs: null, etat: 'erreur', message: `${NOMS_CINQ[i]} : « ${t.trim()} » n'est pas un nombre.` }
+    vs.push(v)
+  }
+  for (let i = 1; i < 5; i++) if (vs[i] < vs[i - 1] - 1e-12) return { valeurs: null, etat: 'erreur', message: 'Les nombres doivent aller en croissant : min ≤ Q₁ ≤ médiane ≤ Q₃ ≤ max.' }
+  const { axeDe, axeA } = g.r
+  if (vs[0] < axeDe - 1e-9 || vs[4] > axeA + 1e-9) return { valeurs: null, etat: 'erreur', message: `Un nombre sort de l'axe (de ${texteNombre(axeDe)} à ${texteNombre(axeA)}) : change l'axe.` }
+  return { valeurs: vs, etat: 'ok', message: null }
+}
+
+const BLEU_A = '#1d52a8'
+const VERT_B = '#2f7a4f'
+const MEDIANE = '#b65c1f'
+
+function moustaches(g: Gabarit): Disposition {
+  const { axeDe, axeA, axePas, series } = g.r
+  const deux = series === 2
+  const n = Math.max(1, Math.round((axeA - axeDe) / axePas))
+  const U = Math.max(30, Math.min(90, 900 / n), 460 / n)
+  const LAB = 150
+  const X0 = LAB + 40
+  const L = n * U
+  const X = (v: number) => X0 + ((v - axeDe) / axePas) * U
+  const w = X0 + L + 60
+  const CW = 100
+  const CH = 58
+  const yCasesA = 42
+  const yA = 176
+  const yB = 268
+  const yAxe = (deux ? yB : yA) + 96
+  const yCasesB = yAxe + 62
+  const h = deux ? yCasesB + CH + 10 : yAxe + 56
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  // Cinq cases réparties sur la largeur de l'axe (jamais serrées).
+  const cx = (i: number) => X0 + (i * L) / 4
+  for (let i = 0; i < 5; i++) cases.push({ id: `etq${i}`, x: cx(i) - CW / 2 - 10, y: 0, w: CW + 20, h: 38, latex: LATEX_CINQ[i], inerte: true, taille: 24, couleur: '#51626f', nom: NOMS_CINQ[i] })
+  const rangee = (serie: 'a' | 'b', y: number) => {
+    for (let i = 0; i < 5; i++) cases.push({ id: `${serie}${i}`, x: cx(i) - CW / 2, y, w: CW, h: CH, nom: `${NOMS_CINQ[i]}${deux ? ` de la série ${serie.toUpperCase()}` : ''}`, pointillee: true, fond: true, taille: 32 })
+  }
+  formes.push({ f: 'texte', x: 12, y: yCasesA + 38, t: deux ? 'Série A' : 'Série', taille: 26, gras: true, couleur: '#51626f', police: 'sans' })
+  rangee('a', yCasesA)
+  if (deux) {
+    formes.push({ f: 'texte', x: 12, y: yCasesB + 38, t: 'Série B', taille: 26, gras: true, couleur: '#51626f', police: 'sans' })
+    rangee('b', yCasesB)
+  }
+  // Axe gradué.
+  formes.push({ f: 'ligne', x1: X0 - 24, y1: yAxe, x2: X0 + L + 36, y2: yAxe, ep: 3, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${X0 + L + 30} ${yAxe - 10} L ${X0 + L + 50} ${yAxe} L ${X0 + L + 30} ${yAxe + 10} Z`, fond: TRAIT })
+  const tous = Math.max(1, Math.ceil(46 / U))
+  for (let i = 0; i <= n; i++) {
+    const x = X0 + i * U
+    formes.push({ f: 'ligne', x1: x, y1: yAxe - 10, x2: x, y2: yAxe + 10, ep: 2.5, couleur: TRAIT })
+    if (i % tous === 0) formes.push({ f: 'texte', x, y: yAxe + 40, t: texteNombre(axeDe + i * axePas), taille: 22, couleur: TRAIT, ancre: 'middle', police: 'mono' })
+  }
+  const boite = (serie: 'a' | 'b', y: number, couleur: string, fondB: string) => {
+    const { valeurs, message, etat } = lireCinq(g, serie)
+    if (!valeurs) {
+      if (message) formes.push({ f: 'texte', x: X0, y: y + 8, t: `${deux ? `Série ${serie.toUpperCase()} : ` : ''}${message}`, taille: 22, couleur: etat === 'erreur' ? '#a3410a' : '#6b7a86', police: 'sans' })
+      return
+    }
+    const [mn, q1, me, q3, mx] = valeurs.map(X)
+    const H = 70
+    // Pointillés jusqu'à l'axe (lecture des cinq nombres).
+    for (const x of [mn, q1, me, q3, mx]) formes.push({ f: 'ligne', x1: x, y1: y + H / 2, x2: x, y2: yAxe - 12, ep: 1.6, pointille: true, couleur: '#8a97a1' })
+    formes.push({ f: 'ligne', x1: mn, y1: y, x2: q1, y2: y, ep: 4, couleur })
+    formes.push({ f: 'ligne', x1: q3, y1: y, x2: mx, y2: y, ep: 4, couleur })
+    formes.push({ f: 'ligne', x1: mn, y1: y - 26, x2: mn, y2: y + 26, ep: 4, couleur })
+    formes.push({ f: 'ligne', x1: mx, y1: y - 26, x2: mx, y2: y + 26, ep: 4, couleur })
+    formes.push({ f: 'rect', x: q1, y: y - H / 2, w: Math.max(0, q3 - q1), h: H, fond: fondB, bord: couleur, ep: 4 })
+    formes.push({ f: 'ligne', x1: me, y1: y - H / 2 - 4, x2: me, y2: y + H / 2 + 4, ep: 7, couleur: MEDIANE })
+    if (deux) formes.push({ f: 'texte', x: X0 - 34, y: y + 10, t: serie.toUpperCase(), taille: 28, gras: true, couleur, ancre: 'middle', police: 'sans' })
+  }
+  boite('a', yA, BLEU_A, 'rgb(29 82 168 / 0.12)')
+  if (deux) boite('b', yB, VERT_B, 'rgb(47 122 79 / 0.12)')
+  return { w, h, formes, cases }
+}
+
+// ---------- tableau à double entrée ----------
+
+/** Nom par défaut d'une ligne / colonne : A, non A (deux lignes), sinon A₁, A₂… ; colonnes B, non B, sinon B₁… */
+function nomDefautDE(lettre: 'A' | 'B', i: number, n: number): string {
+  if (n === 2) return i === 0 ? lettre : `non ${lettre}`
+  return `${lettre}_${i + 1}`
+}
+
+/** Totaux et effectif total d'un tableau à double entrée (null = une case de la ligne / colonne est vide ou illisible). */
+export function totauxDE(g: Pick<Gabarit, 'cases' | 'r'>): { lignes: (number | null)[]; colonnes: (number | null)[]; total: number | null; valeurs: (number | null)[][] } {
+  const L = g.r.lignesDE
+  const C = g.r.colonnesDE
+  const valeurs = Array.from({ length: L }, (_, i) => Array.from({ length: C }, (_, j) => lireNombre(g.cases[`c${i}-${j}`])))
+  const somme = (l: (number | null)[]) => (l.every((v) => v !== null) ? (l as number[]).reduce((a, b) => a + b, 0) : null)
+  const lignes = valeurs.map((l) => somme(l))
+  const colonnes = Array.from({ length: C }, (_, j) => somme(valeurs.map((l) => l[j])))
+  return { lignes, colonnes, total: somme(lignes), valeurs }
+}
+
+/** Vue « probabilités » : n / N en fraction (non simplifiée, comme le cours) ou en décimal. */
+export function latexProba(n: number, N: number, format: 'fraction' | 'decimal'): string {
+  if (N === 0) return ''
+  const entiers = Number.isInteger(n) && Number.isInteger(N)
+  if (format === 'fraction' && entiers) return n === N ? '1' : `\\frac{${n}}{${N}}`
+  return latexNombre(n / N)
+}
+
+function doubleEntree(g: Gabarit): Disposition {
+  const L = g.r.lignesDE
+  const C = g.r.colonnesDE
+  const LAB = 160
+  const CW = C > 3 ? 128 : 160
+  const H = L > 3 ? 72 : 88
+  const proba = g.vueDE === 'probabilites'
+  const mode = g.totaux ?? 'calcules'
+  const format = g.formatProba ?? 'fraction'
+  const w = LAB + (C + 1) * CW
+  const hTab = (L + 2) * H
+  const h = hTab + (proba ? 60 : 0)
+  const formes: Forme[] = [{ f: 'rect', x: 0, y: 0, w, h: hTab, fond: '#fff' }]
+  const cases: CaseGabarit[] = []
+  const tot = totauxDE(g)
+  const N = tot.total
+  const ENTETE = '#f1f5f8'
+  const CALC = '#f4f4f1'
+  // Fonds : en-têtes, puis cases des totaux.
+  formes.push({ f: 'rect', x: 0, y: 0, w, h: H, fond: ENTETE })
+  formes.push({ f: 'rect', x: 0, y: 0, w: LAB, h: hTab, fond: ENTETE })
+  if (mode === 'calcules' || proba) {
+    formes.push({ f: 'rect', x: LAB + C * CW, y: H, w: CW, h: (L + 1) * H, fond: CALC })
+    formes.push({ f: 'rect', x: LAB, y: (L + 1) * H, w: C * CW, h: H, fond: CALC })
+  }
+  formes.push({ f: 'rect', x: 0, y: 0, w, h: hTab, bord: TRAIT, ep: 2.5 })
+  for (let j = 0; j <= C; j++) formes.push({ f: 'ligne', x1: LAB + j * CW, y1: 0, x2: LAB + j * CW, y2: hTab, ep: j === 0 || j === C ? 2.5 : 1.6 })
+  for (let i = 1; i <= L + 1; i++) formes.push({ f: 'ligne', x1: 0, y1: i * H, x2: w, y2: i * H, ep: i === 1 || i === L + 1 ? 2.5 : 1.6 })
+  const nomLigne = (i: number) => nomLisible(g, `r${i}`, nomDefautDE('A', i, L).replace('_', ''))
+  const nomColonne = (j: number) => nomLisible(g, `k${j}`, nomDefautDE('B', j, C).replace('_', ''))
+  cases.push({ id: 'coin', x: 0, y: 0, w: LAB, h: H, nom: 'case du coin (titre facultatif)', taille: 24 })
+  for (let j = 0; j < C; j++) cases.push({ id: `k${j}`, x: LAB + j * CW, y: 0, w: CW, h: H, defaut: nomDefautDE('B', j, C), nom: `nom de la colonne ${j + 1}`, taille: 36 })
+  for (let i = 0; i < L; i++) cases.push({ id: `r${i}`, x: 0, y: (i + 1) * H, w: LAB, h: H, defaut: nomDefautDE('A', i, L), nom: `nom de la ligne ${i + 1}`, taille: 36 })
+  cases.push({ id: 'etq-tc', x: LAB + C * CW, y: 0, w: CW, h: H, latex: '\\text{Total}', inerte: true, taille: 30, nom: 'Total' })
+  cases.push({ id: 'etq-tl', x: 0, y: (L + 1) * H, w: LAB, h: H, latex: '\\text{Total}', inerte: true, taille: 30, nom: 'Total' })
+  // Cases du milieu : tapées (effectifs) ; en vue « probabilités », n / N calculé (pas de clavier).
+  for (let i = 0; i < L; i++)
+    for (let j = 0; j < C; j++) {
+      const c: CaseGabarit = { id: `c${i}-${j}`, x: LAB + j * CW, y: (i + 1) * H, w: CW, h: H, nom: `${nomLigne(i)} et ${nomColonne(j)}`, hachuree: true, taille: 36 }
+      if (proba) {
+        const v = tot.valeurs[i][j]
+        Object.assign(c, { latex: v !== null && N ? latexProba(v, N, format) : '', inerte: true, hachuree: false, taille: format === 'fraction' ? 30 : 32 })
+      }
+      cases.push(c)
+    }
+  // Totaux.
+  const totalCase = (id: string, x: number, y: number, nom: string, valeur: number | null) => {
+    const c: CaseGabarit = { id, x, y, w: CW, h: H, nom, taille: 36 }
+    if (proba) Object.assign(c, { latex: valeur !== null && N ? latexProba(valeur, N, format) : '', inerte: true, calcule: valeur !== null && !!N, taille: format === 'fraction' ? 30 : 32 })
+    else if (mode === 'calcules') Object.assign(c, { latex: valeur === null ? '' : latexNombre(valeur), inerte: true, calcule: valeur !== null })
+    else {
+      c.hachuree = true
+      // « Vérifier » : coche verte quand le total tapé est juste (rien n'est dit s'il est faux).
+      const tape = lireNombre(g.cases[id])
+      if (mode === 'verifier' && tape !== null && valeur !== null && Math.abs(tape - valeur) < 1e-9 * Math.max(1, Math.abs(valeur))) {
+        formes.push({ f: 'chemin', d: `M ${x + CW - 34} ${y + 16} l 7 8 l 14 -16`, bord: VERT_GARDE, ep: 5, rond: true })
+      }
+    }
+    cases.push(c)
+  }
+  for (let i = 0; i < L; i++) totalCase(`tl${i}`, LAB + C * CW, (i + 1) * H, `total de la ligne ${nomLigne(i)}`, tot.lignes[i])
+  for (let j = 0; j < C; j++) totalCase(`tc${j}`, LAB + j * CW, (L + 1) * H, `total de la colonne ${nomColonne(j)}`, tot.colonnes[j])
+  totalCase('tg', LAB + C * CW, (L + 1) * H, 'total général', N)
+  if (proba)
+    cases.push({
+      id: 'etq-n',
+      x: 0,
+      y: hTab + 8,
+      w,
+      h: 48,
+      inerte: true,
+      taille: 24,
+      couleur: N ? '#51626f' : '#a3410a',
+      latex: N ? `\\text{Chaque case divisée par l'effectif total } N = ${latexNombre(N)}` : `\\text{Vue « probabilités » : remplis d'abord toutes les cases.}`,
+      nom: 'effectif total',
+    })
+  return { w, h, formes, cases }
+}
+
+// ---------- cercle trigonométrique ----------
+
+/** Couleurs Okabe-Ito (sûres pour les daltoniens) ET traits distincts : jamais la couleur seule. */
+export const COULEURS_TRIGO = { cos: '#0072B2', sin: '#D55E00', tan: '#009E73', cot: '#8E44AD' } as const
+/** Plein, tirets, mixte (trait-point), pointillé rond. */
+export const TIRETS_TRIGO: Record<Trigo, string | undefined> = { cos: undefined, sin: '14 8', tan: '18 6 4 6', cot: '1 9' }
+export const NOMS_TRIGO = { cos: 'cosinus', sin: 'sinus', tan: 'tangente', cot: 'cotangente' } as const
+export type Trigo = keyof typeof COULEURS_TRIGO
+
+/** Angle tapé → degrés (radians lus avec π : « 5π/6 », « 5pi/6 ») ; null si vide, illisible. */
+export function lireAngle(texte: string | undefined, unite: 'deg' | 'rad'): number | null {
+  const v = lireNombre(texte)
+  if (v === null) return null
+  return unite === 'rad' ? (v * 180) / Math.PI : v
+}
+
+/** Angle → LaTeX : « 150^\circ », « -30^\circ », ou en radians « \frac{5\pi}{6} » (sinon ≈). */
+export function latexAngle(deg: number, unite: 'deg' | 'rad'): string {
+  if (unite === 'deg') return `${formaterDecimal(Math.round(deg * 100) / 100).latex}^\\circ`
+  const rad = (deg * Math.PI) / 180
+  return reconnaitre(rad, 1e-9) ?? `\\approx ${formaterDecimal(Math.round(rad * 100) / 100).latex}`
+}
+
+/** Texte à écrire dans le champ « Angle » (glisser M) : « 150 » ou « 5π/6 ». */
+export function texteAngle(deg: number, unite: 'deg' | 'rad'): string {
+  if (unite === 'deg') return texteNombre(deg)
+  const k = Math.round(deg / 15)
+  if (Math.abs(deg - k * 15) < 1e-9) {
+    if (k === 0) return '0'
+    const d = pgcdEntiers(Math.abs(k), 12)
+    const p = k / d
+    const q = 12 / d
+    return `${p === 1 ? '' : p === -1 ? '−' : String(p).replace('-', '−')}π${q === 1 ? '' : `/${q}`}`
+  }
+  return texteNombre(Math.round(((deg * Math.PI) / 180) * 100) / 100)
+}
+const pgcdEntiers = (a: number, b: number): number => (b === 0 ? a : pgcdEntiers(b, a % b))
+
+/** Valeur d'une ligne trigonométrique : LaTeX exact (multiples de 30° et 45°) ou approché, ou « pas défini ». */
+export interface ValeurTrigo {
+  defini: boolean
+  valeur: number
+  latex: string
+  exacte: boolean
+}
+
+const EXACTS: Record<number, { cos: string; sin: string; tan: string | null }> = {
+  0: { cos: '1', sin: '0', tan: '0' },
+  30: { cos: '\\frac{\\sqrt{3}}{2}', sin: '\\frac{1}{2}', tan: '\\frac{\\sqrt{3}}{3}' },
+  45: { cos: '\\frac{\\sqrt{2}}{2}', sin: '\\frac{\\sqrt{2}}{2}', tan: '1' },
+  60: { cos: '\\frac{1}{2}', sin: '\\frac{\\sqrt{3}}{2}', tan: '\\sqrt{3}' },
+  90: { cos: '0', sin: '1', tan: null },
+}
+
+/** cos, sin, tan, cot d'un angle en degrés ; tan non défini quand cos = 0, cot quand sin = 0. */
+export function valeursTrigo(deg: number): Record<Trigo, ValeurTrigo> {
+  const m = ((deg % 360) + 360) % 360
+  const rad = (deg * Math.PI) / 180
+  const c = Math.abs(Math.cos(rad)) < 1e-12 ? 0 : Math.cos(rad)
+  const s = Math.abs(Math.sin(rad)) < 1e-12 ? 0 : Math.sin(rad)
+  const entier = Math.abs(m - Math.round(m)) < 1e-9 ? Math.round(m) % 360 : null
+  // Angle de référence (premier quadrant) et signes du quadrant.
+  const ref = entier === null ? null : entier <= 90 ? entier : entier <= 180 ? 180 - entier : entier <= 270 ? entier - 180 : 360 - entier
+  const ex = ref !== null ? EXACTS[ref] : undefined
+  const signe = (v: number, t: string) => (t === '0' ? '0' : v < 0 ? `-${t}` : t)
+  const approx = (v: number) => `\\approx ${formaterDecimal(Math.round(v * 1000) / 1000 || 0).latex}`
+  const res = (defini: boolean, valeur: number, exact: string | null | undefined): ValeurTrigo =>
+    !defini ? { defini, valeur: NaN, latex: '\\text{pas défini}', exacte: true } : exact != null ? { defini, valeur, latex: signe(valeur, exact), exacte: true } : { defini, valeur, latex: approx(valeur), exacte: false }
+  const cotEx = ref === null ? undefined : ref === 0 ? null : EXACTS[90 - ref]?.tan
+  return {
+    cos: res(true, c, ex?.cos),
+    sin: res(true, s, ex?.sin),
+    tan: res(c !== 0, c !== 0 ? s / c : NaN, ex?.tan),
+    cot: res(s !== 0, s !== 0 ? c / s : NaN, cotEx),
+  }
+}
+
+/** Dimensions du cercle : la tangente demande de la hauteur (axe x = 1), la cotangente de la largeur (axe y = 1). */
+export function cadreCercle(g: Pick<Gabarit, 'voir'>) {
+  const v = voirCercle(g)
+  const R = 210
+  const mx = v.cot ? Math.round(1.8 * R + 70) : R + 130
+  const my = v.tan ? Math.round(1.8 * R + 40) : R + 80
+  return { R, cx: mx, cy: my, w: 2 * mx, h: 2 * my }
+}
+
+function cercle(g: Gabarit): Disposition {
+  const { R, cx, cy, w, h } = cadreCercle(g)
+  const voir = voirCercle(g)
+  const unite = g.unite ?? 'deg'
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const poignees: PoigneeGabarit[] = []
+  const P = (u: number, v: number): [number, number] => [cx + u * R, cy - v * R]
+  // Axes.
+  formes.push({ f: 'ligne', x1: 14, y1: cy, x2: w - 22, y2: cy, ep: 2.5, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${w - 26} ${cy - 10} L ${w - 6} ${cy} L ${w - 26} ${cy + 10} Z`, fond: TRAIT })
+  formes.push({ f: 'ligne', x1: cx, y1: h - 14, x2: cx, y2: 22, ep: 2.5, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${cx - 10} 26 L ${cx} 6 L ${cx + 10} 26 Z`, fond: TRAIT })
+  const etiquette = (id: string, x: number, y: number, latex: string, taille = 26, couleur = '#33434f', lw = 70, lh = 40) =>
+    cases.push({ id, x: x - lw / 2, y: y - lh / 2, w: lw, h: lh, latex, inerte: true, taille, couleur, nom: latex })
+  etiquette('etq-cos', w - 40, cy + 34, '\\cos', 28, TRAIT, 70)
+  etiquette('etq-sin', cx + 44, 22, '\\sin', 28, TRAIT, 70)
+  etiquette('etq-1x', cx + R + 18, cy + 26, '1', 22, '#51626f', 30)
+  etiquette('etq-m1x', cx - R - 20, cy - 22, '-1', 22, '#51626f', 40)
+  etiquette('etq-1y', cx + 16, cy - R - 20, '1', 22, '#51626f', 30)
+  etiquette('etq-m1y', cx + 22, cy + R + 22, '-1', 22, '#51626f', 40)
+  // Cercle et graduations (petits traits, sans nombres).
+  formes.push({ f: 'cercle', cx, cy, r: R, bord: TRAIT, ep: 3 })
+  const grad = g.r.gradCercle
+  const crans = new Set<number>()
+  if (grad === '30' || grad === '30-45') for (let a = 0; a < 360; a += 30) crans.add(a)
+  if (grad === '45' || grad === '30-45') for (let a = 0; a < 360; a += 45) crans.add(a)
+  for (const a of crans) {
+    if (a % 90 === 0) continue
+    const t = (a * Math.PI) / 180
+    formes.push({ f: 'ligne', x1: cx + (R - 11) * Math.cos(t), y1: cy - (R - 11) * Math.sin(t), x2: cx + (R + 11) * Math.cos(t), y2: cy - (R + 11) * Math.sin(t), ep: 2.5, couleur: TRAIT })
+  }
+  // Axes de la tangente (x = 1) et de la cotangente (y = 1).
+  if (voir.tan) formes.push({ f: 'ligne', x1: cx + R, y1: 30, x2: cx + R, y2: h - 30, ep: 2, couleur: COULEURS_TRIGO.tan })
+  if (voir.cot) formes.push({ f: 'ligne', x1: 30, y1: cy - R, x2: w - 30, y2: cy - R, ep: 2, couleur: COULEURS_TRIGO.cot })
+  const deg = lireAngle(g.angle, unite)
+  if (deg === null) return { w, h, formes, cases, poignees }
+  const t = (deg * Math.PI) / 180
+  const [c, s] = [Math.cos(t), Math.sin(t)]
+  const vals = valeursTrigo(deg)
+  const [mx, my] = P(c, s)
+  const nomAngle = unite === 'deg' ? `${texteNombre(deg)}°` : (g.angle ?? '').trim()
+  // Angle associé (premier quadrant) : M′ en gris, pointillés.
+  const m = ((deg % 360) + 360) % 360
+  const ref = m <= 90 ? m : m <= 180 ? 180 - m : m <= 270 ? m - 180 : 360 - m
+  if (voir.associe && Math.abs(ref - m) > 1e-9) {
+    const tr = (ref * Math.PI) / 180
+    const [ax, ay] = P(Math.cos(tr), Math.sin(tr))
+    formes.push({ f: 'ligne', x1: cx, y1: cy, x2: ax, y2: ay, ep: 2.5, tirets: '9 7', couleur: '#8a97a1' })
+    formes.push({ f: 'ligne', x1: mx, y1: my, x2: ax, y2: ay, ep: 2, tirets: '6 6', couleur: '#8a97a1' })
+    formes.push({ f: 'cercle', cx: ax, cy: ay, r: 9, bord: '#8a97a1', fond: '#fff', ep: 3 })
+    etiquette('etq-mp', ax + 36, ay - 28, "M'", 30, '#6b7a86', 60, 44)
+  }
+  // Arc orange de l'angle, depuis l'axe des cosinus.
+  const ra = R * 0.32
+  const fin = Math.sign(deg) * Math.min(Math.abs(deg), 359.9)
+  if (Math.abs(fin) > 0.5) {
+    const pts: string[] = []
+    const nb = Math.max(8, Math.ceil(Math.abs(fin) / 4))
+    for (let i = 0; i <= nb; i++) {
+      const a = ((fin * i) / nb) * (Math.PI / 180)
+      pts.push(`${i ? 'L' : 'M'} ${(cx + ra * Math.cos(a)).toFixed(1)} ${(cy - ra * Math.sin(a)).toFixed(1)}`)
+    }
+    formes.push({ f: 'chemin', d: pts.join(' '), bord: MEDIANE, ep: 4 })
+    // Étiquette près du DÉBUT de l'arc (juste au-dessus / au-dessous de l'axe des cosinus, comme la maquette) : jamais
+    // sur la case du sinus ni sur le point M.
+    const mi = ((Math.sign(fin) * Math.min(Math.abs(fin) / 2, 22)) * Math.PI) / 180
+    etiquette('etq-angle', cx + (ra + 60) * Math.cos(mi), cy - (ra + 44) * Math.sin(mi), latexAngle(deg, unite), 28, '#7a3c11', 110, 52)
+  }
+  // Lignes trigonométriques : couleur ET trait distincts.
+  const style = (k: Trigo, ep = 6) => ({ couleur: COULEURS_TRIGO[k], tirets: TIRETS_TRIGO[k], ep, rond: k === 'cot' })
+  const caseLecture = (k: Trigo, x: number, y: number, ww = 128) => {
+    const v = vals[k]
+    const id = `v${k}`
+    const nom = `${k} ${nomAngle}`
+    // Fond à peine voilé : le cercle et les traits restent visibles sous la case.
+    if (voir.exactes) cases.push({ id, x, y, w: ww, h: 64, latex: v.latex, inerte: true, taille: 28, couleur: '#00684c', teinte: 'rgb(255 255 255 / 0.6)', nom })
+    else cases.push({ id, x, y, w: ww, h: 64, nom: `valeur de ${nom}`, pointillee: true, taille: 30, couleur: COULEURS_TRIGO[k], teinte: 'rgb(255 255 255 / 0.45)' })
+
+  }
+  if (voir.cos) {
+    formes.push({ f: 'ligne', x1: mx, y1: my, x2: mx, y2: cy, ep: 2, tirets: '5 6', couleur: COULEURS_TRIGO.cos })
+    formes.push({ f: 'ligne', x1: cx, y1: cy, x2: mx, y2: cy, ...style('cos') })
+    formes.push({ f: 'cercle', cx: mx, cy, r: 6, bord: COULEURS_TRIGO.cos, fond: COULEURS_TRIGO.cos })
+    caseLecture('cos', Math.max(4, Math.min(w - 132, mx - 64)), s >= 0 ? cy + 14 : cy - 78)
+  }
+  if (voir.sin) {
+    formes.push({ f: 'ligne', x1: mx, y1: my, x2: cx, y2: my, ep: 2, tirets: '5 6', couleur: COULEURS_TRIGO.sin })
+    formes.push({ f: 'ligne', x1: cx, y1: cy, x2: cx, y2: my, ...style('sin') })
+    formes.push({ f: 'cercle', cx, cy: my, r: 6, bord: COULEURS_TRIGO.sin, fond: COULEURS_TRIGO.sin })
+    caseLecture('sin', c >= 0 ? cx - 142 : cx + 14, Math.max(4, Math.min(h - 68, my - 32)))
+  }
+  const indefini = (id: string, x: number, y: number, k: Trigo) =>
+    cases.push({ id, x: x - 150, y: y - 24, w: 300, h: 48, inerte: true, taille: 24, couleur: COULEURS_TRIGO[k], fond: true, latex: `\\${k} ${latexAngle(deg, unite)} \\text{ : pas défini}`, nom: `${k} ${nomAngle} pas défini` })
+  if (voir.tan) {
+    if (!vals.tan.defini) indefini('vtan', Math.min(w - 154, cx + R + 10), 60, 'tan')
+    else {
+      const ty = cy - vals.tan.valeur * R
+      const tyc = Math.max(34, Math.min(h - 34, ty))
+      const dedans = tyc === ty
+      // Prolongement de (OM) jusqu'à l'axe x = 1 (ou jusqu'au bord du dessin, flèche).
+      const k = dedans ? 1 : (cy - tyc) / (cy - ty)
+      formes.push({ f: 'ligne', x1: cx, y1: cy, x2: cx + R * k, y2: cy - vals.tan.valeur * R * k, ep: 2, tirets: '5 6', couleur: COULEURS_TRIGO.tan })
+      formes.push({ f: 'ligne', x1: cx + R, y1: cy, x2: cx + R, y2: tyc, ...style('tan', 7) })
+      if (dedans) formes.push({ f: 'cercle', cx: cx + R, cy: ty, r: 6, bord: COULEURS_TRIGO.tan, fond: COULEURS_TRIGO.tan })
+      else formes.push({ f: 'chemin', d: `M ${cx + R - 10} ${tyc + (ty < tyc ? 12 : -12)} L ${cx + R} ${tyc} L ${cx + R + 10} ${tyc + (ty < tyc ? 12 : -12)}`, bord: COULEURS_TRIGO.tan, ep: 4 })
+      caseLecture('tan', Math.min(w - 136, cx + R + 12), Math.max(4, Math.min(h - 68, tyc - 32)))
+    }
+  }
+  if (voir.cot) {
+    if (!vals.cot.defini) indefini('vcot', Math.max(154, Math.min(w - 154, cx + R * 0.6)), cy - R - 36, 'cot')
+    else {
+      const tx = cx + vals.cot.valeur * R
+      const txc = Math.max(34, Math.min(w - 34, tx))
+      const dedans = txc === tx
+      const k = dedans ? 1 : (txc - cx) / (tx - cx)
+      formes.push({ f: 'ligne', x1: cx, y1: cy, x2: cx + vals.cot.valeur * R * k, y2: cy - R * k, ep: 2, tirets: '5 6', couleur: COULEURS_TRIGO.cot })
+      formes.push({ f: 'ligne', x1: cx, y1: cy - R, x2: txc, y2: cy - R, ...style('cot', 7) })
+      if (dedans) formes.push({ f: 'cercle', cx: tx, cy: cy - R, r: 6, bord: COULEURS_TRIGO.cot, fond: COULEURS_TRIGO.cot })
+      else formes.push({ f: 'chemin', d: `M ${txc + (tx < txc ? 12 : -12)} ${cy - R - 10} L ${txc} ${cy - R} L ${txc + (tx < txc ? 12 : -12)} ${cy - R + 10}`, bord: COULEURS_TRIGO.cot, ep: 4 })
+      caseLecture('cot', Math.max(4, Math.min(w - 132, txc - 64)), cy - R - 76)
+    }
+  }
+  // Rayon [OM] et point M (à glisser).
+  formes.push({ f: 'ligne', x1: cx, y1: cy, x2: mx, y2: my, ep: 4, couleur: BLEU_A })
+  formes.push({ f: 'cercle', cx: mx, cy: my, r: 12, bord: BLEU_A, fond: '#fff', ep: 4.5 })
+  etiquette('etq-m', mx + (c >= 0 ? 34 : -34), my + (s >= 0 ? -30 : 30), 'M', 34, BLEU_A, 50, 46)
+  poignees.push({ id: 'M', x: mx, y: my, cx, cy, nom: `Point M : glisser pour changer l'angle (${nomAngle})` })
+  return { w, h, formes, cases, poignees }
+}
+
+/** Angle (degrés) d'un point du cercle, accroché aux graduations (et aux angles droits) à moins de 6°, sinon au degré. */
+export function angleAccroche(dx: number, dy: number, grad: GradCercle): number {
+  let a = (Math.atan2(-dy, dx) * 180) / Math.PI
+  if (a < 0) a += 360
+  const crans: number[] = [0, 90, 180, 270, 360]
+  if (grad === '30' || grad === '30-45') for (let x = 30; x < 360; x += 30) crans.push(x)
+  if (grad === '45' || grad === '30-45') for (let x = 45; x < 360; x += 45) crans.push(x)
+  const proche = crans.reduce((p, q) => (Math.abs(q - a) < Math.abs(p - a) ? q : p), crans[0])
+  const r = Math.abs(proche - a) <= 6 ? proche : Math.round(a)
+  return r % 360
 }

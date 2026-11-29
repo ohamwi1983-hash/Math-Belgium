@@ -82,7 +82,19 @@ export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tang
 
 export type ElementAnnotation = Trait | Arc | Epingle | Courbe | ElementEcranBlanc
 
-export type FondBlanc = 'uni' | 'quadrille' | 'repere'
+/** Fonds d'une page blanche. « pointe » (papier pointé) et « repereVierge » (axes gradués sans traceur) : planche
+ * « Nouveaux gabarits » du 29/11/2026 ; avec « quadrille », ce sont les trois fonds À CARREAUX (`PageBlanche.carreau`). */
+export type FondBlanc = 'uni' | 'quadrille' | 'repere' | 'pointe' | 'repereVierge'
+
+/** Fonds à carreaux : la taille des carreaux se règle page par page. */
+export const FONDS_CARREAUX: FondBlanc[] = ['quadrille', 'pointe', 'repereVierge']
+/** Taille des carreaux (px logiques de la page) : petits, moyens (défaut, l'unité du compas et de l'équerre), grands. */
+export const TAILLES_CARREAUX = [
+  { nom: 'petits', px: 28 },
+  { nom: 'moyens', px: 40 },
+  { nom: 'grands', px: 56 },
+] as const
+export const carreauDe = (p: Pick<PageBlanche, 'carreau'> | null | undefined): number => (TAILLES_CARREAUX.some((t) => t.px === p?.carreau) ? p!.carreau! : 40)
 
 /** Vue d'une page « repère » (zoom, déplacement ; voir `vue.ts`) : unités pour 40 px d'écran par axe, point du
  * repère au centre de l'écran. */
@@ -105,7 +117,10 @@ export interface PageBlanche {
   /** Vue du repère (zoom, déplacement), gardée par page ; absente = vue de départ. Les annotations sont stockées en
    * coordonnées de la page à sa vue de départ (`ex`, `ey`, origine au centre) et suivent le graphique. */
   vue?: VueRepere
+  /** Taille des carreaux des fonds à carreaux (px logiques ; absente = 40). Vaut pour la page seulement. */
+  carreau?: number
 }
+
 
 export const cleDiapo = (cle: string) => `d:${cle}`
 export const clePageBlanche = (id: string) => `b:${id}`
@@ -118,8 +133,10 @@ export function nouvellePageBlanche(modele?: Partial<PageBlanche>): PageBlanche 
     ey: modele?.ey ?? 1,
     angle: modele?.angle ?? 'rad',
     marques: { zeros: false, extremums: false, intersections: false, ...modele?.marques },
+    ...(modele?.carreau ? { carreau: modele.carreau } : {}),
   }
 }
+
 
 /** Ce qui est conservé pour un chapitre. */
 export interface DonneesAnnotations {
@@ -218,7 +235,7 @@ function requete<T>(f: (s: IDBObjectStore) => IDBRequest, mode: IDBTransactionMo
 }
 
 /** Lecture tolérante : une donnée abîmée vaut « rien de gardé », jamais une erreur. */
-function valider(brut: unknown): DonneesAnnotations | null {
+export function valider(brut: unknown): DonneesAnnotations | null {
   if (!brut || typeof brut !== 'object') return null
   const d = brut as Partial<DonneesAnnotations>
   if (d.v !== 1 || !Array.isArray(d.pages)) return null
@@ -231,10 +248,13 @@ function valider(brut: unknown): DonneesAnnotations | null {
   }
   const vues: Record<string, string> = {}
   for (const [cle, id] of Object.entries(d.vues ?? {})) if (typeof id === 'string') vues[cle] = id
-  const fond = d.fond === 'quadrille' || d.fond === 'repere' ? d.fond : 'uni'
+  const fond = fondLu(d.fond)
   const exercices = validerExercices(d.exercices)
   return { v: 1, pages, blanches, vues, fond, ...(Object.keys(exercices).length ? { exercices } : {}), maj: typeof d.maj === 'number' ? d.maj : 0 }
 }
+
+const FONDS_CONNUS: FondBlanc[] = ['uni', 'quadrille', 'repere', 'pointe', 'repereVierge']
+const fondLu = (f: unknown): FondBlanc => (FONDS_CONNUS.includes(f as FondBlanc) ? (f as FondBlanc) : 'uni')
 
 function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
   const ech = (v: unknown) => (typeof v === 'number' && v > 0 && v <= 100 ? v : 1)
@@ -244,7 +264,8 @@ function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
   return {
     ...(vue ? { vue } : {}),
     id: String(p.id),
-    fond: p.fond === 'quadrille' || p.fond === 'repere' ? p.fond : 'uni',
+    fond: fondLu(p.fond),
+    ...(TAILLES_CARREAUX.some((t) => t.px === p.carreau) ? { carreau: p.carreau } : {}),
     ex: ech(p.ex),
     ey: ech(p.ey),
     angle: p.angle === 'deg' ? 'deg' : 'rad',

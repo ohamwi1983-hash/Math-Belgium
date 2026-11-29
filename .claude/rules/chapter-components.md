@@ -568,6 +568,37 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   intersection, « de … à …, pas … ») ; borne illisible : message, saisie gardée.
   **Annuler** : `MagasinAnnotations.noterModif(page, avant)` (une étape par saisie de case, glisser, agrandissement,
   « + colonne ») mêlée aux retraits (`n` = ordre des actions) ; × = `retirerEpingle` généralisé (annulable).
+- **Nouveaux gabarits** (planche 1 de « projection 2 », validée le 29/11/2026 avec toutes ses propositions ; même magasin,
+  annuler, deux écrans, conservation, export PowerPoint / PDF que les sept autres) : trois entrées À LA FIN du menu, sous un
+  trait (`NOUVEAUX_GABARITS`), pastille « nouveau » jusqu'à la première pose (`estNouveau` / `marquerVu`, `localStorage`
+  `projection:nouveautes-vues`, try/catch). Mécanismes ajoutés à `disposer` : case `inerte` (étiquette KaTeX, pas de
+  `data-case` donc pas de clavier, hors de l'ordre « case → »), `latex` imposé (valeur calculée), `calcule` (gris italique +
+  petit « calculé »), `teinte`, `poignees` (point à glisser, ≥ 44 px réels) ; `data-tex` sur chaque case (tests).
+  **Boîte à moustaches** (`moustaches`, réglages `axeDe` / `axeA` / `axePas` / `series`) : cinq cases tapées par série
+  (`a0…a4`, `b0…b4`) ; dessinée dès que les cinq sont lisibles et rangés (`lireCinq` : attente / « … n'est pas un
+  nombre » / « en croissant » / « sort de l'axe »), rien n'est calculé ; série B verte, A bleue, médiane orange, lettre A / B
+  à gauche (jamais la couleur seule) ; barre : « + série B », « Effacer les nombres », « Axe : de … à … » (`EditeurAxe`).
+  **Tableau à double entrée** (`doubleEntree`, `lignesDE` / `colonnesDE` 2 à 6, « + ligne » / « + colonne », × par ligne (à
+  droite) et par colonne (dessous) : `retirerLigneDE` / `retirerColonneDE` décalent les cases) : SEULE exception à « rien
+  n'est calculé » (décision du professeur) — `totaux` « calculés » (défaut, `totauxDE`, seulement quand la ligne est
+  complète), « vérifier » (la classe tape, coche verte si juste, rien si faux) ou « pas calculés » ; vue « probabilités »
+  (`vueDE`) : n / N en fraction non simplifiée ou en décimal (`formatProba`), « N = … » sous le tableau ; en-têtes A, non A
+  (A₁, A₂… au-delà de 2) renommables, bouton « Noms ».
+  **Cercle trigonométrique** (`cercle`, `gradCercle`, `angle` TAPÉ, `unite`, `voir`) : panneau `EditeurCercle` à côté
+  (angle libre, degrés ; « radians » seulement hors 4e — `chapter.levelSlug`), graduations, quatre cases cosinus / sinus /
+  tangente (axe x = 1) / cotangente (axe y = 1) — Okabe-Ito ET traits distincts (`COULEURS_TRIGO`, `TIRETS_TRIGO` : plein,
+  tirets, trait-point, points ronds) —, angle associé (M′ du premier quadrant), valeurs exactes (multiples de 30° / 45°,
+  sinon ≈ ; « pas défini » pour tan 90°, cot 0°… : `valeursTrigo`). M se glisse (`angleAccroche` : graduations à 6° près,
+  sinon au degré). Tangente / cotangente agrandissent le cadre (`cadreCercle`) : centre gardé, cercle réduit et gardé
+  au-dessus de la barre du bas. Toucher la page vide fait « diapo suivante » : dans les tests, désélectionner par Échap.
+  **Fonds** (menu « fond ▾ ») : « Repère » s'appelle « Repère (traceur) » ; « Papier pointé » (`pointe`, motif SVG) et
+  « Repère vierge » (`repereVierge`, une unité par carreau, origine sur le nœud le plus proche du centre, sans traceur ni
+  zoom) à la fin ; « Taille des carreaux » petits / moyens / grands (28 / 40 / 56 px, `PageBlanche.carreau`, pour la PAGE,
+  `FONDS_CARREAUX`) ; le compas compte les carreaux de la page. ATTENTION : la lecture tolérante (`valider`
+  d'`annotations.ts`) doit connaître chaque fond (`FONDS_CONNUS`), sinon il redevient « uni » au rechargement.
+  Vérifications : `scripts/verif-projection/purs-gabarits.test.ts` (15 tests, dont les dispositions des sept gabarits
+  d'avant inchangées) et `verif-gabarits-p1.mjs` (80 vérifications, dsf 3, rechargement, export, 4e sans radians) ; suites
+  d'avant relancées : 83 + 18 + 95 + 98 (outils O), 0 échec.
 - **Traceur enrichi** (P3, `lib/projection/traceurEnrichi.ts` PUR + `TraceurEnrichi.tsx`) : onglets Courbes / Points /
   Tangente / Aire du panneau (`OutilsLocaux.ongletTraceur`, panneau remonté à chaque onglet : sa disposition compacte est
   remesurée) ; jamais imposés, pour toutes les années. **Paramètres** : `analyser(…, { parametres: true })` — toute lettre

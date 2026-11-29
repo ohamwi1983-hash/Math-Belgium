@@ -135,7 +135,7 @@ try {
   await page.waitForTimeout(300)
   await page.locator('.blanc-gabarit').click()
   await page.waitForTimeout(300)
-  verifier((await page.locator('.menu-gabarit .gabarit-item').count()) === 7, 'P2 : sept gabarits dans le menu')
+  verifier((await page.locator('.menu-gabarit .gabarit-item').count()) === 10, 'P2 : dix gabarits dans le menu (sept + trois de la planche « Nouveaux gabarits »)')
   verifier((await pluspetiteCible(page, '.menu-gabarit button')) >= 44, 'P2 : cibles du menu ≥ 44 px')
   verifier(await dansFenetre(page, '.menu-gabarit'), 'P2 : menu dans la fenêtre (1 280 × 720)')
   await page.getByRole('radio', { name: /Tableau de signes/ }).click()
@@ -296,7 +296,7 @@ try {
   // ---------- P3 : traceur enrichi ----------
   await page.getByRole('button', { name: 'Nouvelle page' }).click()
   await page.locator('.blanc-fond').click()
-  await page.getByRole('menuitemradio', { name: /Repère/ }).click()
+  await page.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
   await page.waitForTimeout(300)
   verifier((await page.locator('.traceur-onglet').count()) === 4, 'P3 : quatre onglets (Courbes, Points, Tangente, Aire)')
   await page.locator('.traceur-saisie').first().fill('a(x-2)^2+k')

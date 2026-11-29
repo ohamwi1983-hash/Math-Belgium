@@ -8,7 +8,23 @@ import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annota
 import {
   ajouterColonne,
   ajouterLigne,
+  angleAccroche,
+  cadreCercle,
+  COULEURS_TRIGO,
   disposer,
+  estNouveau,
+  GRADS_CERCLE,
+  lireAngle,
+  lireNombre,
+  marquerVu,
+  NOMS_TRIGO,
+  NOUVEAUX_GABARITS,
+  PAS_AXE,
+  retirerColonneDE,
+  retirerLigneDE,
+  texteAngle,
+  TIRETS_TRIGO,
+  voirCercle,
   lireBorne,
   lireIntervalles,
   lireReglages,
@@ -25,7 +41,7 @@ import {
   texteNombre,
   TYPES_GABARITS,
 } from '../../lib/projection/gabarits'
-import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, ReglagesGabarit, TypeGabarit } from '../../lib/projection/gabarits'
+import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, ReglagesGabarit, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
 import { abonnerCopie, lireCopie, placerMorceau } from '../../lib/projection/morceaux'
 import { transfoPage, versEcran, versPage } from '../../lib/projection/vue'
@@ -90,13 +106,13 @@ export function suivrePointeur(e: React.PointerEvent, bouger: (ev: PointerEvent)
 function DessinForme({ f }: { f: Forme }) {
   switch (f.f) {
     case 'ligne':
-      return <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke={f.couleur ?? '#33434f'} strokeWidth={f.ep ?? 2} strokeDasharray={f.pointille ? '6 5' : undefined} strokeLinecap="square" />
+      return <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke={f.couleur ?? '#33434f'} strokeWidth={f.ep ?? 2} strokeDasharray={f.tirets ?? (f.pointille ? '6 5' : undefined)} strokeLinecap={f.rond ? 'round' : f.tirets ? 'butt' : 'square'} />
     case 'rect':
       return <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={f.rx} fill={f.fond ?? 'none'} fillOpacity={f.opacite} stroke={f.bord ?? 'none'} strokeWidth={f.ep} />
     case 'cercle':
       return <circle cx={f.cx} cy={f.cy} r={f.r} fill={f.fond ?? 'none'} stroke={f.bord} strokeWidth={f.ep ?? 2} />
     case 'chemin':
-      return <path d={f.d} fill={f.fond ?? 'none'} stroke={f.bord ?? 'none'} strokeWidth={f.ep} strokeLinejoin="miter" />
+      return <path d={f.d} fill={f.fond ?? 'none'} stroke={f.bord ?? 'none'} strokeWidth={f.ep} strokeDasharray={f.tirets} strokeLinejoin={f.rond ? 'round' : 'miter'} strokeLinecap={f.rond ? 'round' : undefined} />
     case 'texte':
       return (
         <text x={f.x} y={f.y} fontSize={f.taille} fill={f.couleur ?? '#33434f'} fontWeight={f.gras ? 700 : 400} textAnchor={f.ancre ?? 'start'} className={f.police === 'mono' ? 'gabarit-mono' : f.police === 'sans' ? 'gabarit-sans' : 'gabarit-serif'}>
@@ -106,8 +122,12 @@ function DessinForme({ f }: { f: Forme }) {
   }
 }
 
-/** Gabarit dessiné à l'échelle 1 (traits en SVG, cases en KaTeX). `exporter` : sans hachures ni case active. */
-export function DessinGabarit({ g, d, active, exporter = false }: { g: Gabarit; d: Disposition; active?: string | null; exporter?: boolean }) {
+/**
+ * Gabarit dessiné à l'échelle 1 (traits en SVG, cases en KaTeX). `exporter` : sans hachures ni case active.
+ * Case `inerte` (étiquette, valeur calculée) : pas de `data-case` (pas de clavier) ; `calcule` : gris italique + « calculé ».
+ * `poignee` : taille (px à l'échelle 1) des poignées à glisser (point M du cercle) — au moins 44 px réels.
+ */
+export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: { g: Gabarit; d: Disposition; active?: string | null; exporter?: boolean; poignee?: number }) {
   return (
     <div className={`gabarit gabarit--${g.type}`} style={{ width: d.w, height: d.h }} data-export={exporter ? '' : undefined}>
       <svg width={d.w} height={d.h} viewBox={`0 0 ${d.w} ${d.h}`} className="gabarit-svg" aria-hidden="true">
@@ -116,19 +136,56 @@ export function DessinGabarit({ g, d, active, exporter = false }: { g: Gabarit; 
         ))}
       </svg>
       {d.cases.map((c) => {
-        const texte = texteCase(g, c)
-        const latex = saisieVersLatex(texte)
+        const latex = c.latex ?? saisieVersLatex(texteCase(g, c))
         const vide = !latex
-        const classes = ['gabarit-case', vide ? 'vide' : '', !exporter && vide && c.hachuree ? 'hachuree' : '', vide && c.pointillee ? 'pointillee' : '', !vide && c.fond ? 'fond' : '', !exporter && active === c.id ? 'active' : ''].filter(Boolean).join(' ')
+        const classes = [
+          'gabarit-case',
+          vide ? 'vide' : '',
+          !exporter && vide && c.hachuree ? 'hachuree' : '',
+          vide && c.pointillee ? 'pointillee' : '',
+          !vide && c.fond ? 'fond' : '',
+          c.inerte ? 'inerte' : '',
+          c.calcule ? 'calcule' : '',
+          !exporter && active === c.id ? 'active' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
         return (
-          <div key={c.id} className={classes} data-case={c.id} style={{ left: c.x, top: c.y, width: c.w, height: c.h, fontSize: c.taille ?? 30, color: c.couleur }} title={exporter ? undefined : c.nom}>
+          <div
+            key={c.id}
+            className={classes}
+            data-case={c.inerte ? undefined : c.id}
+            data-etiquette={c.inerte ? c.id : undefined}
+            data-tex={latex || undefined}
+            style={{ left: c.x, top: c.y, width: c.w, height: c.h, fontSize: c.taille ?? 30, color: c.couleur, background: c.teinte }}
+            title={exporter || c.inerte ? undefined : c.nom}
+          >
             {latex && <MathInline tex={latex} />}
+            {c.calcule && (
+              <span className="gabarit-calcule" aria-hidden="true">
+                calculé
+              </span>
+            )}
           </div>
         )
       })}
+      {!exporter &&
+        d.poignees?.map((p) => (
+          <span
+            key={p.id}
+            className="gabarit-poignee"
+            data-poignee={p.id}
+            role="slider"
+            aria-label={p.nom}
+            aria-valuetext={p.nom}
+            title="Glisser le point M sur le cercle"
+            style={{ left: p.x - poignee / 2, top: p.y - poignee / 2, width: poignee, height: poignee }}
+          />
+        ))}
     </div>
   )
 }
+
 
 /** Morceau de diapo redessiné depuis sa diapo d'origine (net à tout agrandissement), découpé au cadre ou au lasso. */
 export function DessinMorceau({ m, diapos, chapter }: { m: Morceau; diapos: DonneesDiapo[]; chapter: ChapterContent }) {
@@ -481,8 +538,213 @@ function EditeurDroite({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: 
   )
 }
 
+const NOMS_TOTAUX = { calcules: 'calculés', verifier: 'vérifier', aucun: 'pas calculés' } as const
+const AIDES_TOTAUX = {
+  calcules: 'Écrits en gris, marqués « calculé ».',
+  verifier: 'La classe tape le total : coche verte s’il est juste.',
+  aucun: 'Cases vides, comme les autres gabarits.',
+} as const
+
+/** Champ libre d'un éditeur (jamais filtré : seul `normaliserSigneMoins`). */
+function ChampLibre({ valeur, changer, nom, valider, large }: { valeur: string; changer: (v: string) => void; nom: string; valider?: () => void; large?: boolean }) {
+  return (
+    <input
+      type="text"
+      className={`droite-champ${large ? ' large' : ''}`}
+      aria-label={nom}
+      autoComplete="off"
+      autoCorrect="off"
+      autoCapitalize="off"
+      spellCheck={false}
+      value={valeur}
+      onChange={(e) => changer(normaliserSigneMoins(e.target.value))}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          valider?.()
+        }
+      }}
+      onBlur={valider}
+    />
+  )
+}
+
+/** Boîte à moustaches : axe gradué (de, à, pas) réglable après la pose ; saisie gardée, message clair. */
+function EditeurAxe({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: Gabarit) => void; pos: P; cible: number }) {
+  const [textes, setTextes] = useState({ de: texteNombre(g.r.axeDe), a: texteNombre(g.r.axeA), pas: texteNombre(g.r.axePas) })
+  const [erreur, setErreur] = useState<string | null>(null)
+  const appliquer = () => {
+    const de = lireNombre(textes.de)
+    const a = lireNombre(textes.a)
+    const pas = lireNombre(textes.pas)
+    if (de === null || a === null || pas === null) return setErreur('Écris trois nombres.')
+    if (a <= de) return setErreur('« à » doit être plus grand que « de ».')
+    if (pas <= 0) return setErreur('Le pas doit être positif.')
+    if ((a - de) / pas > 40) return setErreur('Au plus 40 graduations : prends un pas plus grand.')
+    setErreur(null)
+    if (de === g.r.axeDe && a === g.r.axeA && pas === g.r.axePas) return
+    const r = reglagesComplets({ ...g.r, axeDe: de, axeA: a, axePas: pas })
+    modifier({ ...g, r })
+    const actuels = lireReglages()
+    retenirReglages(actuels.type, { ...actuels.r, axeDe: de, axeA: a, axePas: pas })
+  }
+  return (
+    <div
+      className="droite-editeur projection-interactif"
+      data-objet=""
+      role="group"
+      aria-label="Axe de la boîte à moustaches"
+      style={{ left: pos[0], top: pos[1], ['--cible' as string]: `${cible}px` }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="droite-rangee">
+        <span className="droite-titre">Axe de</span>
+        <ChampLibre valeur={textes.de} changer={(v) => setTextes((t) => ({ ...t, de: v }))} nom="Première graduation de l’axe" valider={appliquer} />
+        <span className="droite-titre">à</span>
+        <ChampLibre valeur={textes.a} changer={(v) => setTextes((t) => ({ ...t, a: v }))} nom="Dernière graduation de l’axe" valider={appliquer} />
+        <span className="droite-titre">pas</span>
+        <ChampLibre valeur={textes.pas} changer={(v) => setTextes((t) => ({ ...t, pas: v }))} nom="Pas des graduations" valider={appliquer} />
+        <button type="button" className="droite-bouton" onClick={appliquer}>
+          Appliquer
+        </button>
+      </div>
+      {erreur && (
+        <p className="droite-erreur" role="alert">
+          {erreur}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Petit trait d'exemple d'une ligne trigonométrique (même couleur, même trait que sur le cercle). */
+function TraitTrigo({ k }: { k: Trigo }) {
+  return (
+    <svg className="cercle-trait" viewBox="0 0 44 12" aria-hidden="true">
+      <line x1="3" y1="6" x2="41" y2="6" stroke={COULEURS_TRIGO[k]} strokeWidth="5" strokeDasharray={TIRETS_TRIGO[k] ? TIRETS_TRIGO[k]!.split(' ').map((x) => Number(x) * 0.5).join(' ') : undefined} strokeLinecap={k === 'cot' ? 'round' : 'butt'} />
+    </svg>
+  )
+}
+
+/**
+ * Cercle trigonométrique : panneau à côté du cercle sélectionné — angle tapé (degrés ; radians seulement en 5e / 6e),
+ * graduations, quatre lignes (cosinus, sinus, tangente, cotangente : couleur ET trait), angle associé, valeurs exactes.
+ */
+function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g: Gabarit; modifier: (g: Gabarit) => void; engager: () => void; pos: P; cible: number; radiansPermis: boolean }) {
+  const unite = g.unite ?? 'deg'
+  const voir = voirCercle(g)
+  const texte = g.angle ?? ''
+  const lisible = !texte.trim() || lireAngle(texte, unite) !== null
+  const maj = (n: Gabarit) => {
+    engager()
+    modifier(n)
+    engager()
+  }
+  /** Tangente / cotangente : le cadre grandit ; le centre du cercle reste en place, mais le cercle est réduit s'il le
+   * faut et gardé dans la page (sous la petite barre). */
+  const cocher = (k: keyof VoirCercle, v: boolean) => {
+    const nv = { ...voir, [k]: v }
+    const a = cadreCercle(g)
+    const b = cadreCercle({ voir: nv })
+    if (b.w === a.w && b.h === a.h) return maj({ ...g, voir: nv })
+    const k2 = Math.round(Math.min(g.k, 1240 / b.w, 586 / b.h) * 1000) / 1000
+    const [mx, my] = [g.x + (a.w / 2) * g.k, g.y + (a.h / 2) * g.k]
+    const x = Math.round(Math.max(4, Math.min(1276 - b.w * k2, mx - (b.w / 2) * k2)))
+    // Jamais sous la barre du bas (≈ 60 px).
+    const y = Math.round(Math.max(70, Math.min(656 - b.h * k2, my - (b.h / 2) * k2)))
+    maj({ ...g, voir: nv, k: k2, x, y })
+  }
+
+  const coche = (k: keyof VoirCercle, contenu: React.ReactNode) => (
+    <label key={k} className="cercle-coche">
+      <input type="checkbox" checked={voir[k]} onChange={(e) => cocher(k, e.target.checked)} />
+      {contenu}
+    </label>
+  )
+  return (
+    <div
+      className="droite-editeur cercle-editeur projection-interactif"
+      data-objet=""
+      role="group"
+      aria-label="Cercle trigonométrique"
+      style={{ left: pos[0], top: pos[1], width: 9 * cible, ['--cible' as string]: `${cible}px` }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <span className="droite-titre">Cercle trigonométrique</span>
+      <div className="droite-rangee">
+        <span className="cercle-libelle">Angle</span>
+        <ChampLibre large valeur={texte} changer={(v) => modifier({ ...g, angle: v })} nom={unite === 'deg' ? 'Angle en degrés' : 'Angle en radians (π s’écrit pi)'} valider={engager} />
+        {radiansPermis && (
+          <span className="droite-choix" role="group" aria-label="Unité">
+            {(
+              [
+                ['deg', 'degrés'],
+                ['rad', 'radians'],
+              ] as const
+            ).map(([v, l]) => (
+              <button
+                key={v}
+                type="button"
+                className="droite-bouton"
+                aria-pressed={unite === v}
+                onClick={() => {
+                  if (v === unite) return
+                  const deg = lireAngle(texte, unite)
+                  maj({ ...g, unite: v, angle: deg === null ? texte : texteAngle(deg, v) })
+                }}
+              >
+                {l}
+              </button>
+            ))}
+          </span>
+        )}
+      </div>
+      {!lisible && (
+        <p className="droite-erreur" role="alert">
+          {unite === 'deg' ? 'Écris un angle en degrés (exemple : 150).' : 'Écris un angle en radians (exemple : 5π/6 ou 5pi/6).'}
+        </p>
+      )}
+      <div className="droite-rangee" role="group" aria-label="Graduations du cercle">
+        <span className="droite-titre">Graduations</span>
+        {GRADS_CERCLE.map((x) => (
+          <button
+            key={x.v}
+            type="button"
+            className="droite-bouton"
+            aria-pressed={g.r.gradCercle === x.v}
+            onClick={() => {
+              const r = reglagesComplets({ ...g.r, gradCercle: x.v })
+              maj({ ...g, r })
+              const actuels = lireReglages()
+              retenirReglages(actuels.type, { ...actuels.r, gradCercle: x.v })
+            }}
+          >
+            {x.nom}
+          </button>
+        ))}
+      </div>
+      <div className="cercle-lignes" role="group" aria-label="Lignes trigonométriques">
+        {(['cos', 'sin', 'tan', 'cot'] as Trigo[]).map((k) =>
+          coche(
+            k,
+            <>
+              <TraitTrigo k={k} />
+              {NOMS_TRIGO[k]}
+            </>,
+          ),
+        )}
+      </div>
+      {coche('associe', <>Angle associé (symétrique)</>)}
+      {coche('exactes', <>Valeurs exactes dans les cases</>)}
+    </div>
+  )
+}
+
 /**
  * Calque des objets posés sur la page blanche affichée (gabarits, morceaux collés), SOUS les courbes, le surligneur et
+
  * le stylo (on écrit par-dessus) : le canvas du stylo, quand un outil est pris, reçoit les appuis à sa place.
  */
 export function CalqueObjets({
@@ -509,6 +771,11 @@ export function CalqueObjets({
   const [focusClavier, setFocusClavier] = useState(true)
   // Clavier déplacé à la main (poignée) : décalage gardé tant que l'objet reste sélectionné.
   const [decalage, setDecalage] = useState<P>([0, 0])
+  // Tableau à double entrée : menu « Totaux » ; boîte à moustaches : éditeur de l'axe (sous la boîte).
+  const [menuTotaux, setMenuTotaux] = useState(false)
+  const [editeurAxe, setEditeurAxe] = useState(false)
+  // Radians : seulement pour un chapitre de 5e / 6e (jamais en 4e).
+  const radiansPermis = projection.chapter.levelSlug !== '4e'
   const t = transfoPage(blanche)
   const z = zoomDe(t)
   const cible = Math.max(44, echelle > 0 ? 44 / echelle : 44)
@@ -533,6 +800,8 @@ export function CalqueObjets({
       setSel(id)
       setCaseActive(null)
       setDecalage([0, 0])
+      setMenuTotaux(false)
+      setEditeurAxe(false)
       const el = lire(id)
       avant.current = el ? (JSON.parse(JSON.stringify(el)) as ElementAnnotation) : null
     },
@@ -598,6 +867,30 @@ export function CalqueObjets({
     e.stopPropagation()
     e.preventDefault()
     const idCase = (e.target as Element).closest?.('[data-case]')?.getAttribute('data-case') ?? null
+    const idPoignee = (e.target as Element).closest?.('[data-poignee]')?.getAttribute('data-poignee') ?? null
+    // Cercle trigonométrique : glisser le point M sur le cercle (accroché aux graduations).
+    if (o.genre === 'gabarit' && o.type === 'cercle' && idPoignee) {
+      if (sel !== o.id) choisir(o.id)
+      else engager()
+      setCaseActive(null)
+      const g0 = { ...o, r: reglagesComplets(o.r), cases: o.cases ?? {} }
+      const p0 = disposer(g0).poignees?.find((x) => x.id === idPoignee)
+      if (!p0) return
+      const kz = o.k * z
+      suivrePointeur(
+        e,
+        (ev) => {
+          const p = versDiapo(ev.clientX, ev.clientY)
+          const deg = angleAccroche((p[0] - sx) / kz - p0.cx, (p[1] - sy) / kz - p0.cy, g0.r.gradCercle)
+          const cur = lire(o.id)
+          if (!cur || cur.genre !== 'gabarit') return
+          const texte = texteAngle(deg, cur.unite ?? 'deg')
+          if (texte !== cur.angle) modifier({ ...cur, angle: texte })
+        },
+        () => engager(),
+      )
+      return
+    }
     if (sel !== o.id) choisir(o.id)
     else engager()
     const depart = versDiapo(e.clientX, e.clientY)
@@ -679,7 +972,7 @@ export function CalqueObjets({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="objet-contenu" style={{ width: w, height: h, transform: `scale(${kz})` }}>
-              {g && d ? <DessinGabarit g={g} d={d} active={sel === o.id ? caseActive : null} /> : <DessinMorceau m={o as Morceau} diapos={projection.diapos} chapter={projection.chapter} />}
+              {g && d ? <DessinGabarit g={g} d={d} active={sel === o.id ? caseActive : null} poignee={Math.max(60, cible / Math.max(kz, 0.05))} /> : <DessinMorceau m={o as Morceau} diapos={projection.diapos} chapter={projection.chapter} />}
             </div>
           </div>
         )
@@ -731,7 +1024,32 @@ export function CalqueObjets({
     const boitesCases: [number, number, number, number][] = d ? d.cases.map((x) => [sx + x.x * kz, sy + x.y * kz, x.w * kz, x.h * kz]) : []
     const cout = (p: P) => (cc ? recouvre(p, cc) : 0) * 1e6 + boitesCases.reduce((n, b) => n + recouvre(p, b), 0) * 100 + recouvre(p, ob)
     const pc: P = essais.find((p) => recouvre(p, ob) === 0) ?? [...essais].sort((p, q) => cout(p) - cout(q))[0]
-    const ordre = d ? d.cases.map((x) => x.id) : []
+    const ordre = d ? d.cases.filter((x) => !x.inerte).map((x) => x.id) : []
+    const changer = (n: Gabarit) => {
+      engager()
+      modifier(n)
+      engager()
+    }
+    const de = g?.type === 'doubleEntree'
+    // Tableau à double entrée : × pour retirer une ligne (à droite) ou une colonne (dessous ; dessus si la barre est dessous).
+    const retraitsDE =
+      g && d && de
+        ? [
+            ...(g.r.lignesDE > 2
+              ? Array.from({ length: g.r.lignesDE }, (_, i) => {
+                  const c0 = d.cases.find((x) => x.id === `r${i}`)!
+                  return { cle: `l${i}`, nom: `Retirer la ligne « ${texteCase(g, c0).replace(/_/g, '') || i + 1} »`, x: sx + w * kz + marge + 6, y: sy + (c0.y + c0.h / 2) * kz - cible / 2, faire: () => retirerLigneDE(g, i) }
+                })
+              : []),
+            ...(g.r.colonnesDE > 2
+              ? Array.from({ length: g.r.colonnesDE }, (_, j) => {
+                  const c0 = d.cases.find((x) => x.id === `k${j}`)!
+                  const dessousBarre = barreY > sy
+                  return { cle: `c${j}`, nom: `Retirer la colonne « ${texteCase(g, c0).replace(/_/g, '') || j + 1} »`, x: sx + (c0.x + c0.w / 2) * kz - cible / 2, y: dessousBarre ? sy + 4 : sy + h * kz + marge + 6, faire: () => retirerColonneDE(g, j) }
+                })
+              : []),
+          ]
+        : []
     const aller = (delta: number) => {
       if (!caseActive) return
       engager()
@@ -769,13 +1087,68 @@ export function CalqueObjets({
           data-objet=""
           role="toolbar"
           aria-label={g ? NOMS_GABARITS[g.type] : 'Morceau collé'}
-          style={{ left: borne(sx - marge, 4, 1000), top: barreY, ['--cible' as string]: `${cible}px` }}
+          style={{ left: borne(sx - marge, 4, de ? 400 : 1000), top: barreY, maxWidth: 1272 - borne(sx - marge, 4, de ? 400 : 1000), ['--cible' as string]: `${cible}px` }}
           onClick={(e) => e.stopPropagation()}
         >
           <button type="button" className="objet-bouton objet-deplacer" title="Glisser pour déplacer" aria-label="Déplacer (glisser)" onPointerDown={(e) => surDeplacer(e, o, sx, sy)}>
             <PictoBlanc nom="deplacer" taille={Math.round(cible * 0.42)} /> Déplacer
           </button>
-          {g && (g.type === 'signes' || g.type === 'variations' || g.type === 'statistique' || g.type === 'valeurs') && (
+          {g && g.type === 'moustaches' && (
+            <>
+              <button type="button" className="objet-bouton" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, series: g.r.series === 2 ? 1 : 2 }) })}>
+                {g.r.series === 2 ? '− série B' : '+ série B'}
+              </button>
+              <button type="button" className="objet-bouton" disabled={Object.values(g.cases).every((v) => !v)} onClick={() => changer({ ...(o as Gabarit), cases: {} })}>
+                Effacer les nombres
+              </button>
+              <button
+                type="button"
+                className="objet-bouton"
+                aria-expanded={editeurAxe}
+                onClick={() => {
+                  setCaseActive(null)
+                  setEditeurAxe((x) => !x)
+                }}
+              >
+                Axe : de {texteNombre(g.r.axeDe)} à {texteNombre(g.r.axeA)}
+              </button>
+            </>
+          )}
+          {g && de && (
+            <>
+              {(
+                [
+                  ['effectifs', 'Effectifs'],
+                  ['probabilites', 'Probabilités'],
+                ] as const
+              ).map(([v, l]) => (
+                <button key={v} type="button" className="objet-bouton objet-choix" aria-pressed={(g.vueDE ?? 'effectifs') === v} onClick={() => changer({ ...(o as Gabarit), vueDE: v })}>
+                  {l}
+                </button>
+              ))}
+              <button type="button" className="objet-bouton" aria-haspopup="menu" aria-expanded={menuTotaux} onClick={() => setMenuTotaux((x) => !x)}>
+                Totaux : {NOMS_TOTAUX[g.totaux ?? 'calcules']}
+                <Pictogramme nom="chevron-bas" taille={Math.round(cible * 0.34)} />
+              </button>
+              {g.vueDE === 'probabilites' && (
+                <button type="button" className="objet-bouton" onClick={() => changer({ ...(o as Gabarit), formatProba: (g.formatProba ?? 'fraction') === 'fraction' ? 'decimal' : 'fraction' })}>
+                  {(g.formatProba ?? 'fraction') === 'fraction' ? 'Écrire en décimal' : 'Écrire en fraction'}
+                </button>
+              )}
+              <button
+                type="button"
+                className="objet-bouton"
+                title="Renommer les lignes et les colonnes (A, non A, « Fille », « Garçon »…)"
+                onClick={() => {
+                  setFocusClavier(true)
+                  setCaseActive('k0')
+                }}
+              >
+                Noms
+              </button>
+            </>
+          )}
+          {g && (g.type === 'signes' || g.type === 'variations' || g.type === 'statistique' || g.type === 'valeurs' || de) && (
             <button
               type="button"
               className="objet-bouton"
@@ -791,7 +1164,7 @@ export function CalqueObjets({
               + colonne
             </button>
           )}
-          {g && (g.type === 'signes' || g.type === 'valeurs' || g.type === 'variations') && (
+          {g && (g.type === 'signes' || g.type === 'valeurs' || g.type === 'variations' || de) && (
             <button
               type="button"
               className="objet-bouton"
@@ -853,6 +1226,61 @@ export function CalqueObjets({
           />
         )}
         {g && g.type === 'droite' && <EditeurDroite key={o.id} g={o as Gabarit} modifier={(n) => modifier(n)} cible={cible} pos={[borne(sx, 4, 640), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 3 * cible - 40))]} />}
+        {g && de && menuTotaux && (
+          <div className="objet-menu projection-interactif" data-objet="" role="menu" aria-label="Totaux" style={{ left: borne(sx - marge, 4, 400), top: barreY + cible + 14, ['--cible' as string]: `${cible}px` }} onClick={(e) => e.stopPropagation()}>
+            {(Object.keys(NOMS_TOTAUX) as (keyof typeof NOMS_TOTAUX)[]).map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="menuitemradio"
+                aria-checked={(g.totaux ?? 'calcules') === v}
+                className="objet-menu-choix"
+                onClick={() => {
+                  setMenuTotaux(false)
+                  changer({ ...(o as Gabarit), totaux: v })
+                }}
+              >
+                <b>{NOMS_TOTAUX[v]}</b>
+                <span>{AIDES_TOTAUX[v]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {retraitsDE.map((r) => (
+          <button
+            key={r.cle}
+            type="button"
+            className="objet-retirer-rang projection-interactif"
+            data-objet=""
+            aria-label={r.nom}
+            title={r.nom}
+            style={{ left: r.x, top: r.y, ['--cible' as string]: `${cible}px` }}
+            onClick={(e) => {
+              e.stopPropagation()
+              const n = r.faire()
+              if (!n) return
+              setCaseActive(null)
+              changer(n)
+            }}
+          >
+            <Pictogramme nom="fermer" taille={Math.round(cible * 0.36)} />
+          </button>
+        ))}
+        {g && g.type === 'moustaches' && editeurAxe && (
+          <EditeurAxe key={o.id} g={o as Gabarit} modifier={changer} cible={cible} pos={[borne(sx, 4, 700), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 2 * cible - 40))]} />
+        )}
+        {g && g.type === 'cercle' && (
+          <EditeurCercle
+            key={o.id}
+            g={o as Gabarit}
+            modifier={(n) => modifier(n)}
+            engager={engager}
+            cible={cible}
+            radiansPermis={radiansPermis || (o as Gabarit).unite === 'rad'}
+            pos={sx + w * kz + 24 + 9 * cible <= 1276 ? [sx + w * kz + 24, borne(sy, haut, Math.max(haut, bas - 7.5 * cible))] : sx - 24 - 9 * cible >= 4 ? [sx - 24 - 9 * cible, borne(sy, haut, Math.max(haut, bas - 7.5 * cible))] : [borne(sx, 4, 1276 - 9 * cible), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 7.5 * cible))]}
+          />
+        )}
+
       </>
     )
   }
@@ -915,6 +1343,34 @@ function MiniGabarit({ type }: { type: TypeGabarit }) {
         <line x1="28" y1="11" x2="28" y2="31" />
         <line x1="40" y1="11" x2="40" y2="31" />
         <line x1="52" y1="11" x2="52" y2="31" />
+      </>
+    ),
+    moustaches: (
+      <>
+        <line x1="6" y1="20" x2="22" y2="20" />
+        <rect x="22" y="13" width="22" height="14" />
+        <line x1="30" y1="13" x2="30" y2="27" stroke="#b65c1f" />
+        <line x1="44" y1="20" x2="60" y2="20" />
+        <path d="M6 15v10M60 15v10" />
+        <path d="M5 35 H61" />
+      </>
+    ),
+    doubleEntree: (
+      <>
+        <rect x="4" y="6" width="58" height="30" />
+        <line x1="4" y1="13.5" x2="62" y2="13.5" />
+        <line x1="4" y1="21" x2="62" y2="21" />
+        <line x1="4" y1="28.5" x2="62" y2="28.5" />
+        <line x1="19" y1="6" x2="19" y2="36" />
+        <line x1="33" y1="6" x2="33" y2="36" />
+        <line x1="47" y1="6" x2="47" y2="36" />
+      </>
+    ),
+    cercle: (
+      <>
+        <circle cx="33" cy="21" r="13" />
+        <path d="M14 21 H52 M33 3 V39" />
+        <path d="M33 21 L22 14" stroke="#1d52a8" />
       </>
     ),
   }[type]
@@ -1012,12 +1468,52 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
           <Pas nom="Lignes" valeur={r.lignesValeurs} min={2} max={3} changer={(v) => changer({ lignesValeurs: v })} texte={r.lignesValeurs === 3 ? '3 (x, f, g)' : '2 (x, f)'} />
         </>
       )
+    case 'moustaches': {
+      // Pas parmi des valeurs lisibles, sans dépasser 40 graduations.
+      const pasPossibles = PAS_AXE.filter((p) => (r.axeA - r.axeDe) / p <= 40 + 1e-9)
+      const iPas = Math.max(0, pasPossibles.findIndex((p) => Math.abs(p - r.axePas) < 1e-9))
+      return (
+        <>
+          <Pas nom="Axe de" valeur={r.axeDe} min={-1000} max={r.axeA - r.axePas} changer={(v) => changer({ axeDe: v })} texte={texteNombre(r.axeDe)} />
+          <Pas nom="à" valeur={r.axeA} min={r.axeDe + r.axePas} max={Math.min(1000, r.axeDe + 40 * r.axePas)} changer={(v) => changer({ axeA: v })} texte={texteNombre(r.axeA)} />
+          <Pas nom="Pas" valeur={iPas} min={0} max={pasPossibles.length - 1} changer={(i) => changer({ axePas: pasPossibles[i] })} texte={texteNombre(pasPossibles[iPas] ?? r.axePas)} />
+          <Pas nom="Séries" valeur={r.series} min={1} max={2} changer={(v) => changer({ series: v })} />
+          <p className="gabarit-aide">La boîte se dessine dès que les cinq nombres sont tapés.</p>
+        </>
+      )
+    }
+    case 'doubleEntree':
+      return (
+        <>
+          <Pas nom="Lignes" valeur={r.lignesDE} min={2} max={6} changer={(v) => changer({ lignesDE: v })} />
+          <Pas nom="Colonnes" valeur={r.colonnesDE} min={2} max={6} changer={(v) => changer({ colonnesDE: v })} />
+          <p className="gabarit-aide">Totaux calculés, écrits en gris et marqués « calculé ». Noms des lignes et des colonnes à toucher pour les changer.</p>
+        </>
+      )
+    case 'cercle':
+      return (
+        <>
+          <div className="gabarit-segments" role="radiogroup" aria-label="Graduations du cercle">
+            <span>Graduations</span>
+            <span className="gabarit-segments-ctl">
+              {GRADS_CERCLE.map((x) => (
+                <button key={x.v} type="button" role="radio" aria-checked={r.gradCercle === x.v} onClick={() => changer({ gradCercle: x.v })}>
+                  {x.nom}
+                </button>
+              ))}
+            </span>
+          </div>
+          <p className="gabarit-aide">Angle, cosinus, sinus, tangente, cotangente : réglables ensuite à côté du cercle.</p>
+        </>
+      )
   }
 }
 
 /** Menu « Gabarit ▾ » : sept gabarits (petit aperçu), à droite la taille avant de poser, puis « Poser sur la page ». */
 export function MenuGabarit({ projection, annotations, page, setOutils, id }: { projection: Projection; annotations: MagasinAnnotations; page: PageBlanche; setOutils: SetOutils; id: string }) {
   const [choix, setChoix] = useState(() => lireReglages())
+  const [nouveaux] = useState(() => new Set(NOUVEAUX_GABARITS.filter((t) => estNouveau(`gabarit:${t}`))))
+
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const ailleurs = (e: PointerEvent) => {
@@ -1044,30 +1540,34 @@ export function MenuGabarit({ projection, annotations, page, setOutils, id }: { 
     const [x, y] = versPage(t, [g.x, g.y])
     const pose = { ...g, x, y, k: Math.round((g.k / zoomDe(t)) * 1000) / 1000 }
     annotations.ajouter(clePageBlanche(page.id), pose)
+    if (NOUVEAUX_GABARITS.includes(choix.type)) marquerVu(`gabarit:${choix.type}`)
     setOutils((o) => ({ ...o, menuGabarit: false, stylo: false, palette: false }))
     selectionnerObjet(pose.id)
   }
-  const ka = Math.min(296 / apercu.d.w, 128 / apercu.d.h)
+  const ka = Math.min(272 / apercu.d.w, 128 / apercu.d.h)
   return (
     <div ref={ref} id={id} className="menu-gabarit projection-interactif" role="dialog" aria-label="Poser un gabarit sur la page" onClick={(e) => e.stopPropagation()}>
       <div className="gabarit-liste" role="radiogroup" aria-label="Gabarit">
         {TYPES_GABARITS.map((type) => (
-          <button
-            key={type}
-            type="button"
-            role="radio"
-            aria-checked={choix.type === type}
-            className="gabarit-item"
-            onClick={() =>
-              setChoix((c) => {
-                retenirReglages(type, c.r)
-                return { type, r: c.r }
-              })
-            }
-          >
-            <MiniGabarit type={type} />
-            {NOMS_GABARITS[type]}
-          </button>
+          <span key={type} className="gabarit-item-place">
+            {type === NOUVEAUX_GABARITS[0] && <span className="gabarit-trait" role="separator" aria-hidden="true" />}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={choix.type === type}
+              className="gabarit-item"
+              onClick={() =>
+                setChoix((c) => {
+                  retenirReglages(type, c.r)
+                  return { type, r: c.r }
+                })
+              }
+            >
+              <MiniGabarit type={type} />
+              <span className="gabarit-item-nom">{NOMS_GABARITS[type]}</span>
+              {NOUVEAUX_GABARITS.includes(type) && nouveaux.has(type) && <span className="pastille-nouveau">nouveau</span>}
+            </button>
+          </span>
         ))}
       </div>
       <div className="gabarit-reglages">
@@ -1107,7 +1607,7 @@ export function BoutonsGabaritColler({ projection, annotations, page, outils, se
         aria-haspopup="dialog"
         aria-expanded={!!outils.menuGabarit}
         aria-controls={idMenu}
-        title="Poser un gabarit : tableau de signes, de variations, arbre, Venn, droite graduée, tableau statistique, de valeurs"
+        title="Poser un gabarit : tableau de signes, de variations, arbre, Venn, droite graduée, tableau statistique, de valeurs, boîte à moustaches, tableau à double entrée, cercle trigonométrique"
         onClick={() => setOutils((o) => ({ ...o, menuGabarit: !o.menuGabarit, menuFond: false, traceur: false, palette: false, nuancier: false }))}
       >
         <PictoBlanc nom="gabarit" /> Gabarit

@@ -38,6 +38,8 @@ export type NomPictogramme =
   | 'fond-uni'
   | 'fond-quadrille'
   | 'fond-repere'
+  | 'fond-pointe'
+  | 'fond-repere-vierge'
 
 export function Pictogramme({ nom, taille = 20 }: { nom: NomPictogramme; taille?: number }) {
   return (
@@ -243,6 +245,15 @@ function trace(nom: NomPictogramme) {
       )
     case 'fond-repere':
       return <path d="M3 13h18M12 21V3M19 11l2 2-2 2M10 5l2-2 2 2" />
+    case 'fond-pointe':
+      return (
+        <g fill="currentColor" stroke="none">
+          {[6, 12, 18].flatMap((x) => [6, 12, 18].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />))}
+        </g>
+      )
+    case 'fond-repere-vierge':
+      return <path d="M3 13h18M12 21V3M7 11.5v3M17 11.5v3M10.5 8h3M10.5 18h3" />
+
     case 'masquer':
       return (
         <>

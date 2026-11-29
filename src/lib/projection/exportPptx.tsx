@@ -300,7 +300,7 @@ function Planche({ elements, pages, chapter, diapos, pret }: { elements: Element
               ) : e.genre === 'exercice' ? (
                 <ScenePageExercice ex={e.ex} page={{ ...e.p, page: e.k }} />
               ) : (
-                <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} />
+                <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
               )}
               {/* Gabarits et morceaux collés (P2, P4) : dans le fond de la page blanche, sous le surligneur et le stylo. */}
               {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
@@ -560,7 +560,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
       const l = lireFonction(c.saisie, e.p.angle)
       return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}`
     })
-  const fond = e.p.fond === 'repere' ? 'repère' : e.p.fond === 'quadrille' ? 'quadrillé' : 'uni'
+  const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
     x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : [],
   )

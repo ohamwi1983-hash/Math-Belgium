@@ -9,6 +9,8 @@ import type { OutilsLocaux } from './BarreOutils'
 import { Pictogramme } from './Pictogrammes'
 import { HAUTEUR, LARGEUR } from './Scene'
 import type { Arc, Epingle, FondBlanc, PageBlanche, Projection, Trait } from './useProjection'
+import { carreauDe } from '../../lib/projection/annotations'
+
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { peindreCourbes, peindreTraits } from '../../lib/projection/peinture'
 import { decimalesPas, deplacer, graduations, texteGraduationPas, transfoPage, versEcran, versPage, vueDe, zoomer } from '../../lib/projection/vue'
@@ -119,12 +121,13 @@ function cranRotation(rotation: number): number {
 }
 const texteNombre = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',').replace('-', '−')
 
-/** Longueur dans l'unité commune (compas, graduation de l'équerre) : « 6 carreaux » sur quadrillage / repère, sinon « 6 u ». */
-function texteLongueur(px: number, grille: boolean) {
-  const u = px / CARREAU
+/** Longueur dans l'unité commune (compas, graduation de l'équerre) : « 6 carreaux » sur quadrillage / repère, sinon « 6 u ».
+ * `taille` : taille des carreaux de la page (petits / grands carreaux : le compas compte les carreaux de la page). */
+function texteLongueur(px: number, grille: boolean, taille = CARREAU) {
+  const u = px / taille
   return `${texteNombre(u)} ${grille ? (Math.round(u * 10) / 10 <= 1 ? 'carreau' : 'carreaux') : 'u'}`
 }
-const texteRayon = (r: number, grille: boolean) => `r = ${texteLongueur(r, grille)}`
+const texteRayon = (r: number, grille: boolean, taille = CARREAU) => `r = ${texteLongueur(r, grille, taille)}`
 
 /**
  * Grille de la page affichée (aimant du compas, unité affichée) : quadrillé = carreaux de 40 px ; repère = graduations
@@ -139,10 +142,17 @@ interface Grille {
   carreaux40: boolean
   unite: number | null
   pas: number
+  /** Fonds à carreaux : taille des carreaux de la page (le compas compte en carreaux de la page). */
+  taille?: number
 }
 function grilleDe(blanche: PageBlanche | null): Grille | null {
   if (!blanche || blanche.fond === 'uni') return null
-  if (blanche.fond === 'quadrille') return { pasX: CARREAU, pasY: CARREAU, ox: 0, oy: 0, carreaux40: true, unite: null, pas: 1 }
+  if (blanche.fond !== 'repere') {
+    // Quadrillé, papier pointé, repère vierge : grille des carreaux de la page (origine du repère vierge sur un nœud).
+    const c = carreauDe(blanche)
+    const [ox, oy] = blanche.fond === 'repereVierge' ? origineRepereVierge(c) : [0, 0]
+    return { pasX: c, pasY: c, ox, oy, carreaux40: c === CARREAU, unite: null, pas: 1, taille: c }
+  }
   const v = vueDe(blanche)
   const g = graduations(v)
   const pasX = (g.pasX / v.ex) * CARREAU
@@ -151,7 +161,7 @@ function grilleDe(blanche: PageBlanche | null): Grille | null {
 }
 /** Rayon du compas : en unités du repère (repère aux axes de même échelle), sinon en carreaux / « u » de 40 px. */
 function texteRayonGrille(r: number, g: Grille | null): string {
-  if (g?.unite == null) return texteRayon(r, !!g?.carreaux40)
+  if (g?.unite == null) return g?.taille ? texteRayon(r, true, g.taille) : texteRayon(r, !!g?.carreaux40)
   const d = Math.min(4, decimalesPas(g.pas) + 1)
   const n = Number((r * g.unite).toFixed(d))
   return `r = ${String(n).replace('.', ',')} ${n <= 1 ? 'unité' : 'unités'}`
@@ -974,26 +984,108 @@ function BoutonsEquerre({ equerre, magasin, cible }: { equerre: EtatEquerre; mag
   )
 }
 
+/** Origine du repère vierge : le nœud du quadrillage le plus proche du centre de la page. */
+export function origineRepereVierge(c: number): [number, number] {
+  return [Math.round(LARGEUR / 2 / c) * c, Math.round(HAUTEUR / 2 / c) * c]
+}
+
+/**
+ * Repère vierge (planche « Nouveaux gabarits ») : axes gradués d'une unité par carreau, quadrillage léger, SANS traceur
+ * ni zoom — pour placer des points ou dessiner à la main. Petits carreaux : un nombre sur deux.
+ */
+function RepereVierge({ c }: { c: number }) {
+  const [ox, oy] = origineRepereVierge(c)
+  const lignes = []
+  for (let x = ox % c; x < LARGEUR; x += c) if (x > 0.5) lignes.push(<line key={`v${x}`} x1={x} y1={0} x2={x} y2={HAUTEUR} />)
+  for (let y = oy % c; y < HAUTEUR; y += c) if (y > 0.5) lignes.push(<line key={`h${y}`} x1={0} y1={y} x2={LARGEUR} y2={y} />)
+  const tous = c < 36 ? 2 : 1
+  const nombres = []
+  for (let i = -Math.floor(ox / c); ox + i * c < LARGEUR - 20; i++) {
+    if (i === 0) continue
+    const x = ox + i * c
+    nombres.push(<line key={`gx${i}`} className="rp-trait" x1={x} y1={oy - 5} x2={x} y2={oy + 5} />)
+    if (i % tous === 0 && x > 14)
+      nombres.push(
+        <text key={`tx${i}`} className="rp-nombre" x={x} y={oy + 22} textAnchor="middle">
+          {String(i).replace('-', '−')}
+        </text>,
+      )
+  }
+  for (let j = -Math.floor((HAUTEUR - oy) / c); oy - j * c > 20; j++) {
+    if (j === 0) continue
+    const y = oy - j * c
+    if (y > HAUTEUR - 4) continue
+    nombres.push(<line key={`gy${j}`} className="rp-trait" x1={ox - 5} y1={y} x2={ox + 5} y2={y} />)
+    if (j % tous === 0 && y < HAUTEUR - 10)
+      nombres.push(
+        <text key={`ty${j}`} className="rp-nombre" x={ox - 10} y={y + 5} textAnchor="end">
+          {String(j).replace('-', '−')}
+        </text>,
+      )
+  }
+  return (
+    <div className="projection-blanc" aria-label="Écran blanc avec repère vierge" data-carreau={c}>
+      <svg width={LARGEUR} height={HAUTEUR} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true" className="projection-blanc-grille">
+        <g className="rp-grille">{lignes}</g>
+        <line className="rp-axe" x1={8} y1={oy} x2={LARGEUR - 12} y2={oy} />
+        <path className="rp-fleche" d={`M ${LARGEUR - 8} ${oy} l -14 -6 v 12 z`} />
+        <text className="rp-nom" x={LARGEUR - 14} y={oy - 14} textAnchor="end">
+          x
+        </text>
+        <line className="rp-axe" x1={ox} y1={HAUTEUR - 8} x2={ox} y2={12} />
+        <path className="rp-fleche" d={`M ${ox} 8 l -6 14 h 12 z`} />
+        <text className="rp-nom" x={ox + 14} y={24}>
+          y
+        </text>
+        {nombres}
+        <text className="rp-nombre" x={ox - 10} y={oy + 22} textAnchor="end">
+          0
+        </text>
+      </svg>
+    </div>
+  )
+}
+
 /**
  * Écran blanc : uni, quadrillé (carreaux de 40 px logiques) ou repère gradué. Repère : graduations de la VUE (zoom,
  * déplacement : `vue.ts`) — pas lisibles 0,1 / 0,2 / 0,5 / 1 / 2 / 5 / 10…, jamais deux étiquettes qui se touchent,
  * quadrillage aux graduations ; axe hors de l'écran : ses nombres restent au bord. Sans vue : la vue de départ (origine au
  * centre, 1 carreau = `ex` / `ey` unités).
  */
-export function FondBlancTableau({ fond, ex = 1, ey = 1, vue }: { fond: FondBlanc; ex?: number; ey?: number; vue?: VueRepere }) {
+export function FondBlancTableau({ fond, ex = 1, ey = 1, vue, carreau = CARREAU }: { fond: FondBlanc; ex?: number; ey?: number; vue?: VueRepere; carreau?: number }) {
   if (fond === 'uni') return <div className="projection-blanc" aria-label="Écran blanc" />
+  const c = carreauDe({ carreau })
   if (fond === 'quadrille') {
     const lignes = []
-    for (let x = CARREAU; x < LARGEUR; x += CARREAU) lignes.push(<line key={`v${x}`} x1={x} y1={0} x2={x} y2={HAUTEUR} />)
-    for (let y = CARREAU; y < HAUTEUR; y += CARREAU) lignes.push(<line key={`h${y}`} x1={0} y1={y} x2={LARGEUR} y2={y} />)
+    for (let x = c; x < LARGEUR; x += c) lignes.push(<line key={`v${x}`} x1={x} y1={0} x2={x} y2={HAUTEUR} />)
+    for (let y = c; y < HAUTEUR; y += c) lignes.push(<line key={`h${y}`} x1={0} y1={y} x2={LARGEUR} y2={y} />)
     return (
-      <div className="projection-blanc" aria-label="Écran blanc quadrillé">
+      <div className="projection-blanc" aria-label="Écran blanc quadrillé" data-carreau={c}>
         <svg width={LARGEUR} height={HAUTEUR} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true" className="projection-blanc-grille">
           <g className="rp-grille">{lignes}</g>
         </svg>
       </div>
     )
   }
+  if (fond === 'pointe') {
+    // Papier pointé : un point à chaque nœud du quadrillage (motif SVG : léger, net à tout agrandissement).
+    return (
+      <div className="projection-blanc" aria-label="Écran blanc, papier pointé" data-carreau={c}>
+        <svg width={LARGEUR} height={HAUTEUR} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true" className="projection-blanc-grille">
+          <defs>
+            <pattern id={`papier-pointe-${c}`} width={c} height={c} patternUnits="userSpaceOnUse">
+              <circle className="rp-point" cx={0} cy={0} r={2.6} />
+              <circle className="rp-point" cx={c} cy={0} r={2.6} />
+              <circle className="rp-point" cx={0} cy={c} r={2.6} />
+              <circle className="rp-point" cx={c} cy={c} r={2.6} />
+            </pattern>
+          </defs>
+          <rect className="rp-points" width={LARGEUR} height={HAUTEUR} fill={`url(#papier-pointe-${c})`} />
+        </svg>
+      </div>
+    )
+  }
+  if (fond === 'repereVierge') return <RepereVierge c={c} />
   const v = vue ?? { ex, ey, cx: 0, cy: 0 }
   const g = graduations(v)
   const { axeX: ox, axeY: oy } = g
