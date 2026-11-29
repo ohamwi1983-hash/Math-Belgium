@@ -24,7 +24,7 @@ export function CeQuiCoince({ classeId, recevoir, signalements }: { classeId: st
   if (!recevoir && lignes.length === 0) return null
   const premier = lignes[0] ? resoudreReference(`${lignes[0].chapitre}#${lignes[0].section}`) : null
   return (
-    <section className="carnet-bloc cqc" aria-labelledby={`${id}-t`}>
+    <section id="ce-qui-coince" className="carnet-bloc cqc" aria-labelledby={`${id}-t`}>
       <h3 id={`${id}-t`} className="cqc-titre">
         Ce qui coince · {JOURS_CE_QUI_COINCE} derniers jours
       </h3>

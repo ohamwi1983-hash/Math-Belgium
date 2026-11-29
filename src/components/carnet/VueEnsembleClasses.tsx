@@ -20,6 +20,7 @@ export function VueEnsembleClasses({
   agenda,
   maintenant,
   pageEleves,
+  ceQuiCoince,
 }: {
   classes: Classe[]
   seances: Seance[]
@@ -27,6 +28,8 @@ export function VueEnsembleClasses({
   agenda: DonneesAgenda
   maintenant: Date
   pageEleves: (classeId: string) => 'publiee' | 'coupee' | 'aucune' | 'inactive'
+  /** « Ce qui coince » (0014) : nombre de signalements des 14 derniers jours, `null` si l'option est coupée et rien n'est signalé (pas de bouton). */
+  ceQuiCoince?: (classeId: string) => number | null
 }) {
   const id = useId()
   const aujourdhui = dateIso(maintenant)
@@ -105,6 +108,12 @@ export function VueEnsembleClasses({
                 <Link className="ep-bouton" to={`/carnet/classe/${c.id}`}>
                   Matière vue<span className="carnet-sr"> — {c.nom}</span>
                 </Link>
+                {ceQuiCoince?.(c.id) != null && (
+                  <Link className="ep-bouton" to={`/carnet/classe/${c.id}#ce-qui-coince`}>
+                    Ce qui coince{(ceQuiCoince(c.id) ?? 0) > 0 ? ` (${ceQuiCoince(c.id)})` : ''}
+                    <span className="carnet-sr"> — {c.nom}</span>
+                  </Link>
+                )}
                 <Link className="ep-bouton" to={`/carnet/classe/${c.id}#evaluation`}>
                   Devoirs et évaluations<span className="carnet-sr"> — {c.nom}</span>
                 </Link>

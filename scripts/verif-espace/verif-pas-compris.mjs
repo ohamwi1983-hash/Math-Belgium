@@ -334,6 +334,17 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   const combo = `${mobile ? 'telephone' : 'ordinateur'}-${sombre ? 'sombre' : 'clair'}`
   console.log(`\n== Professeur (${combo})`)
   const { ctx, page, erreurs } = await contexte(browser, { mobile, sombre })
+  // Vue d'ensemble : bouton « Ce qui coince » juste sous « Matière vue » (demande du professeur, 29/11/2026).
+  await aller(page, '/carnet', '.ep-classe-actions')
+  const carteClasse = page.locator('.ep-classe-actions').filter({ has: page.locator(`a[href="/carnet/classe/${C4C}#ce-qui-coince"]`) })
+  const boutons = await carteClasse.locator('a.ep-bouton').allInnerTexts()
+  verifier(/^Matière vue/.test(boutons[0] ?? '') && /^Ce qui coince \(\d+\)/.test(boutons[1] ?? ''), `vue d'ensemble : « Ce qui coince (n) » juste sous « Matière vue » (${boutons.slice(0, 2).join(' | ').replace(/\n/g, ' ')})`)
+  await carteClasse.locator(`a[href="/carnet/classe/${C4C}#ce-qui-coince"]`).click()
+  await page.waitForSelector('.cqc')
+  await page.waitForTimeout(400)
+  const vue = await page.evaluate(() => { const r = document.getElementById('ce-qui-coince').getBoundingClientRect(); return { top: Math.round(r.top), vh: innerHeight } })
+  verifier(vue.top >= 0 && vue.top < vue.vh / 2, `clic : la page défile jusqu'à la carte (${JSON.stringify(vue)})`)
+  if (!sombre && mobile) await carteClasse.screenshot({ path: join(CAPTURES, `10-bouton-ce-qui-coince-${combo}.png`) }).catch(() => {})
   await aller(page, `/carnet/classe/${C4C}`, '.cqc')
   const carte = page.locator('.cqc')
   const texte = await carte.innerText()

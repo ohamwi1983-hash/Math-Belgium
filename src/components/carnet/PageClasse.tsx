@@ -71,6 +71,8 @@ export function PageClasse({
   // `#evaluation` (raccourci d'Aujourd'hui) : défiler jusqu'au bloc.
   useEffect(() => {
     if (location.hash === '#evaluation') requestAnimationFrame(() => titreEvaluation.current?.scrollIntoView({ block: 'start' }))
+    // `#ce-qui-coince` (bouton de la vue d'ensemble) : défiler jusqu'aux signalements des élèves.
+    if (location.hash === '#ce-qui-coince') requestAnimationFrame(() => document.getElementById('ce-qui-coince')?.scrollIntoView({ block: 'start' }))
   }, [location.hash, classe.id])
 
   const groupes = useMemo(() => {

@@ -953,6 +953,12 @@ function Carnet() {
                   agenda={donnees.agenda}
                   maintenant={maintenant}
                   pageEleves={(id) => (donnees.pages.actif ? (donnees.pages.pages.find((p) => p.classe_id === id)?.code ? 'publiee' : donnees.pages.pages.some((p) => p.classe_id === id) ? 'coupee' : 'aucune') : 'inactive')}
+                  ceQuiCoince={(id) => {
+                    const page = donnees.pages.actif ? donnees.pages.pages.find((p) => p.classe_id === id) : undefined
+                    if (!donnees.signalements.actif || !page || page.recevoir_pas_compris === null) return null
+                    const n = donnees.signalements.lignes.filter((l) => l.classe_id === id).length
+                    return page.recevoir_pas_compris || n > 0 ? n : null
+                  }}
                 />,
               )}
             />
