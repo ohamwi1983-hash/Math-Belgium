@@ -90,7 +90,7 @@ ni `*` simple, ni `^`/`sqrt`/`a/b`/`<=`/`>=`/`!=`/`->` hors `$…$`.
 ## Champs facultatifs du parcours (`ChapterSection`) — page « une étape par écran »
 
 La page de chapitre est un parcours (carte → une étape par écran → Réviser, voir
-`.claude/rules/chapter-components.md`). Quatre champs FACULTATIFS par section l'enrichissent ; un
+`.claude/rules/chapter-components.md`). Cinq champs FACULTATIFS par section l'enrichissent ; un
 chapitre sans eux fonctionne tel quel (une seule liste d'étapes, pas d'encadré « L'essentiel », pas de
 cartes « Teste-toi »). Aucun n'est imprimé ni exporté : le chapitre imprimé ne change pas.
 
@@ -103,6 +103,19 @@ cartes « Teste-toi »). Aucun n'est imprimé ni exporté : le chapitre imprimé
   Encadré orange en tête d'étape ET ligne de « La fiche du chapitre » (onglet Réviser). Reprendre le
   cours mot pour mot (relire la section avant d'écrire), jamais une notion absente de la section ;
   rien n'est déduit automatiquement du texte.
+- `enTroisPhrases?: string[]` (29/11/2026, « Je n'ai pas compris ce point », réponse « Je ne sais pas dire
+  quoi ») — RichText, **exactement 3 phrases**, placé juste après `essentiel`. Rempli pour les 199 sections
+  de tous les chapitres (4e, 5e 4h, 5e 6h, 6e 6h). Du plus simple au plus précis : (1) de quoi parle le point,
+  en mots de tous les jours (« Une **médiane** coupe la série rangée en deux moitiés. ») ; (2) ce qu'on fait /
+  la règle principale ; (3) le détail ou le piège à retenir. Chaque phrase ≤ 15 mots visé, **jamais plus de
+  20** (mesure de `scripts/lisibilite/mesure.mjs` : une formule = un mot). Reprendre l'`essentiel` et le texte
+  du point, jamais une notion absente du point, mêmes mots du cours (ceux du `lexique` tels quels) ; liste
+  noire `scripts/lisibilite/mots-de-manuel.json` respectée même hors chapitre déclaré (« plan en plus, qui
+  sert d'outil » pour « auxiliaire », « la force totale » pour « résultante », « n'importe quel triangle »…) ;
+  « point », jamais « étape », pour une section ; pas de lien `[[…]]`. Section de révision sans notion
+  propre : (1) « Ce point reprend tout le chapitre… », (2) ce qu'on y révise, (3) le conseil utile (lire la
+  justification, conditions d'existence…). Absent : le panneau montre « L'essentiel » à la place. Jamais
+  imprimé ni exporté.
 - `cartes?: { question: string; reponse: string }[]` — RichText, 2 à 4 par section : questions de
   restitution ou de reconnaissance, réponse courte (une formule, une phrase). Elles forment le paquet
   « Teste-toi » de l'onglet Réviser (« Je savais » / « À revoir », mémorisé dans le navigateur).

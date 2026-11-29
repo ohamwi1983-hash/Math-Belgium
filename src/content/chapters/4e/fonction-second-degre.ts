@@ -135,9 +135,9 @@ export const fonctionSecondDegre: ChapterContent = {
         'Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.',
       ],
       enTroisPhrases: [
-        'La courbe de $f(x) = ax^2+bx+c$ est une **parabole**, vers le haut si $a > 0$, vers le bas si $a < 0$.',
+        'La courbe de $f(x) = ax^2+bx+c$ est une **parabole**.',
+        'Si $a > 0$, elle est tournée vers le haut ; si $a < 0$, vers le bas.',
         'Son sommet a pour abscisse $x_S = -\\dfrac{b}{2a}$ et pour ordonnée $y_S = f(x_S)$.',
-        'Piège du signe : hors des zéros, $f(x)$ a le signe de $a$ ; entre les zéros, le signe contraire.',
       ],
       cartes: [
         { question: 'Que t\'apprend le signe de a ?', reponse: 'L\'ouverture : vers le haut si $a > 0$ (un minimum), vers le bas si $a < 0$ (un maximum).' },
