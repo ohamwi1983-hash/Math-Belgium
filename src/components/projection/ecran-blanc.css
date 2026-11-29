@@ -168,7 +168,7 @@
   display: flex; gap: 10px; padding: 8px; background: #fff; border: 1px solid #dfe7ec; border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); color: #182430;
   min-height: 0; max-height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; flex: 0 1 auto; color-scheme: light; max-width: 100%; box-sizing: border-box;
 }
-.gabarit-liste { display: flex; flex-direction: column; gap: 2px; width: 270px; flex: none; }
+.gabarit-liste { display: flex; flex-direction: column; gap: 2px; width: 330px; flex: none; }
 .gabarit-item {
   display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 2px 10px; border: 0; border-radius: 8px; background: transparent; color: #182430;
   font: 600 15px var(--sans); text-align: left; cursor: pointer;
@@ -268,3 +268,64 @@
 .traceur-poignees .poignee:active { cursor: grabbing; }
 .traceur-poignees .poignee-borne { cursor: ew-resize; }
 .traceur-poignees .poignee-courbe { fill: none; stroke: transparent; pointer-events: stroke; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; touch-action: none; }
+
+/* ---------- planche « Nouveaux gabarits » (29/11/2026) : boîte à moustaches, double entrée, cercle, fonds ---------- */
+/* Case calculée (totaux du tableau à double entrée) : gris italique, petit « calculé » dans le coin. */
+.gabarit-case.calcule { color: #6b7a86; font-style: italic; }
+.gabarit-case.calcule .katex { font-style: italic; }
+.gabarit-calcule { position: absolute; right: 6px; bottom: 3px; font: 500 13px var(--mono); font-style: normal; color: #8a97a1; letter-spacing: 0.04em; }
+.objet-pose .gabarit-case.inerte { cursor: inherit; }
+/* Point M du cercle : poignée à glisser (au moins 44 px réels, invisible : le point est dessiné en SVG). */
+.gabarit-poignee { position: absolute; border-radius: 50%; touch-action: none; cursor: grab; }
+.gabarit-poignee:active { cursor: grabbing; }
+.objet-pose:not(.choisi) .gabarit-poignee { cursor: pointer; }
+/* Menu « Totaux » et × pour retirer une ligne / colonne du tableau à double entrée */
+.objet-choix[aria-pressed='true'] { background: #182430; color: #fff; }
+.objet-choix[aria-pressed='true']:hover { background: #182430; }
+.objet-menu {
+  position: absolute; z-index: 4; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: #fff; border: 1px solid #dfe7ec; border-radius: 10px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); pointer-events: auto; color: #182430;
+}
+.objet-menu-choix {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: var(--cible); padding: calc(var(--cible) * 0.14) calc(var(--cible) * 0.3); border: 0;
+  border-radius: 7px; background: transparent; color: inherit; text-align: left; cursor: pointer; font: 400 calc(var(--cible) * 0.3) / 1.3 var(--sans);
+}
+.objet-menu-choix b { font-weight: 700; font-size: calc(var(--cible) * 0.34); }
+.objet-menu-choix span { color: #51626f; }
+.objet-menu-choix:hover, .objet-menu-choix[aria-checked='true'] { background: #eef2f5; }
+.objet-menu-choix[aria-checked='true'] b::after { content: ' ✓'; color: #2f7a4f; }
+.objet-menu-choix:focus-visible, .objet-retirer-rang:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.objet-retirer-rang {
+  position: absolute; z-index: 2; width: var(--cible); height: var(--cible); padding: 0; border: 1px solid #dfe7ec; border-radius: 50%; background: #fff; color: #51626f;
+  display: grid; place-items: center; box-shadow: 0 2px 8px rgb(0 0 0 / 0.14); pointer-events: auto; cursor: pointer;
+}
+.objet-retirer-rang:hover { background: #f6dede; color: #b23a3a; }
+/* Panneau du cercle trigonométrique */
+.cercle-editeur { gap: 8px; }
+.cercle-libelle { font: 700 calc(var(--cible) * 0.34) var(--sans); }
+.droite-champ.large { width: calc(var(--cible) * 3.2); text-align: left; }
+.cercle-lignes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.cercle-coche {
+  display: flex; align-items: center; gap: 8px; min-height: var(--cible); padding: 0 calc(var(--cible) * 0.2); border: 1px solid #dfe7ec; border-radius: 999px; cursor: pointer;
+  font: 600 calc(var(--cible) * 0.31) var(--sans); color: #182430;
+}
+.cercle-coche input { width: calc(var(--cible) * 0.45); height: calc(var(--cible) * 0.45); margin: 0; accent-color: #2f7a4f; flex: none; }
+.cercle-coche:focus-within { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.cercle-trait { width: calc(var(--cible) * 0.9); height: calc(var(--cible) * 0.26); flex: none; }
+/* Menu « Gabarit ▾ » : trait au-dessus des trois nouveaux, pastille « nouveau » (aussi dans le menu du fond) */
+.gabarit-item-place { display: flex; flex-direction: column; }
+.gabarit-trait { height: 1px; margin: 4px 6px; background: #ccd8e0; }
+.gabarit-item-nom { flex: 1; }
+.pastille-nouveau { margin-left: auto; padding: 0 7px; border: 1px solid #e6c46a; border-radius: 999px; background: #fdf3cf; color: #6b4e00; font: 600 11px var(--sans); white-space: nowrap; }
+.gabarit-segments { display: flex; flex-direction: column; gap: 6px; font: 600 15px var(--sans); }
+.gabarit-segments-ctl { display: flex; flex-wrap: wrap; gap: 4px; }
+.gabarit-segments-ctl button { min-height: 44px; padding: 0 12px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 14px var(--sans); cursor: pointer; }
+.gabarit-segments-ctl button[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.gabarit-segments-ctl button:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+/* Menu du fond : taille des carreaux ; papier pointé */
+.menu-titre { padding: 4px 12px 0; font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #6b7a86; }
+.menu-carreaux { display: flex; gap: 6px; padding: 4px 8px 2px; }
+.menu-carreau { min-height: 44px; padding: 0 14px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 15px var(--sans); cursor: pointer; }
+.menu-carreau[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.menu-carreau:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.rp-point { fill: #8a9aa6; }

@@ -28,8 +28,12 @@ export type Epaisseur = keyof typeof EPAISSEURS
 export const FONDS: { valeur: FondBlanc; nom: string }[] = [
   { valeur: 'uni', nom: 'Uni' },
   { valeur: 'quadrille', nom: 'Quadrillé' },
-  { valeur: 'repere', nom: 'Repère' },
+  { valeur: 'repere', nom: 'Repère (traceur)' },
+  // Planche « Nouveaux gabarits » (29/11/2026) : à la fin du menu.
+  { valeur: 'pointe', nom: 'Papier pointé' },
+  { valeur: 'repereVierge', nom: 'Repère vierge' },
 ]
+
 
 /** `stylo` : outil de dessin actif (palette ouverte) ; `outil` : lequel (le compas dessine aussi). */
 export type OutilDessin = 'stylo' | 'fluo' | 'gomme' | 'compas'

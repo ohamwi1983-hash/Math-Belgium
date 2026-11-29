@@ -51,8 +51,8 @@ export async function serveur(build) {
 }
 
 /** Contexte connecté (faux client), viewport et thème au choix ; erreurs de la console relevées. */
-export async function contexte(browser, { largeur = 1280, hauteur = 720, sombre = false, toucher = false } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: largeur, height: hauteur }, colorScheme: sombre ? 'dark' : 'light', locale: 'fr-BE', timezoneId: 'Europe/Brussels', acceptDownloads: true, hasTouch: toucher })
+export async function contexte(browser, { largeur = 1280, hauteur = 720, sombre = false, toucher = false, dsf = 1 } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: largeur, height: hauteur }, colorScheme: sombre ? 'dark' : 'light', locale: 'fr-BE', timezoneId: 'Europe/Brussels', acceptDownloads: true, hasTouch: toucher, deviceScaleFactor: dsf })
   await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donnees())}; window.__MB_OPTIONS__ = {};`)
   await ctx.addInitScript({ path: join(ICI, '..', 'verif-espace', 'faux-supabase.js') })
   const erreurs = []

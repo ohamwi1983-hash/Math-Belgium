@@ -458,7 +458,7 @@ function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[
 function FondPage({ projection }: { projection: Projection }) {
   const p = projection.pageBlanche()
   if (!projection.etat.blanc) return null
-  return <FondBlancTableau fond={p?.fond ?? projection.etat.fond} ex={p?.ex} ey={p?.ey} vue={p?.vue} />
+  return <FondBlancTableau fond={p?.fond ?? projection.etat.fond} ex={p?.ex} ey={p?.ey} vue={p?.vue} carreau={p?.carreau} />
 }
 
 /** Sélecteur des éléments qui gardent leurs clics (jamais « diapo suivante »). */

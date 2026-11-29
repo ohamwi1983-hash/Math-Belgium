@@ -69,7 +69,7 @@ for (const [l, h, sombre] of TAILLES) {
     // Traceur à onglets.
     await page.getByRole('button', { name: 'Nouvelle page' }).click()
     await page.locator('.blanc-fond').click()
-    await page.getByRole('menuitemradio', { name: /Repère/ }).click()
+    await page.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
     await page.waitForTimeout(300)
     await page.locator('.traceur-saisie').first().fill('a(x-1)^2+k')
     await page.getByRole('button', { name: 'Tracer' }).click()

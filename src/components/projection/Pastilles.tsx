@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { hauteurAuDessus, useCompacte } from './useCompacte'
-import { clePageBlanche } from '../../lib/projection/annotations'
+import { carreauDe, clePageBlanche, FONDS_CARREAUX, TAILLES_CARREAUX } from '../../lib/projection/annotations'
+import { estNouveau, marquerVu } from '../../lib/projection/gabarits'
 import { ajouterRecente, couleurFluo, couleurStylo, lireRecentes, NUANCIER_FLUO, NUANCIER_STYLO, teinteDe } from '../../lib/projection/couleurs'
 import type { CouleursRecentes } from '../../lib/projection/couleurs'
 import { estVueDepart, vueDe, zoomer } from '../../lib/projection/vue'
@@ -320,7 +321,9 @@ export function OutilsDessin({ outils, setOutils }: { outils: OutilsLocaux; setO
   )
 }
 
-const PICTO_FOND: Record<FondBlanc, NomPictogramme> = { uni: 'fond-uni', quadrille: 'fond-quadrille', repere: 'fond-repere' }
+const PICTO_FOND: Record<FondBlanc, NomPictogramme> = { uni: 'fond-uni', quadrille: 'fond-quadrille', repere: 'fond-repere', pointe: 'fond-pointe', repereVierge: 'fond-repere-vierge' }
+/** Fonds de la planche « Nouveaux gabarits » : pastille « nouveau » jusqu'au premier choix. */
+const FONDS_NOUVEAUX: FondBlanc[] = ['pointe', 'repereVierge']
 
 /**
  * Écran blanc : UNE petite barre en haut à gauche — ‹ n / N › · + (nouvelle page) · « fond ▾ » (uni, quadrillé,
@@ -343,6 +346,7 @@ export function OutilsBlanc({
   const page = projection.pageBlanche()
   const liste = projection.pagesBlanches()
   const [confirmer, setConfirmer] = useState(false)
+  const [nouveaux, setNouveaux] = useState(() => new Set(FONDS_NOUVEAUX.filter((f) => estNouveau(`fond:${f}`))))
   const idMenu = useId()
   const idTraceur = useId()
   const idGabarit = useId()
@@ -390,7 +394,7 @@ export function OutilsBlanc({
           aria-expanded={outils.menuFond}
           aria-controls={idMenu}
           aria-label={`Fond de la page : ${FONDS.find((f) => f.valeur === page.fond)?.nom.toLowerCase()}`}
-          title="Fond de la page (uni, quadrillé, repère) · supprimer la page"
+          title="Fond de la page (uni, quadrillé, repère, papier pointé, repère vierge ; taille des carreaux) · supprimer la page"
           onClick={() => setOutils((o) => ({ ...o, menuFond: !o.menuFond, traceur: false, palette: false, nuancier: false, menuGabarit: false }))}
         >
           <Pictogramme nom={PICTO_FOND[page.fond]} />
@@ -464,16 +468,38 @@ export function OutilsBlanc({
                   className="menu-fond-choix"
                   onClick={() => {
                     projection.choisirFond(f.valeur)
+                    if (FONDS_NOUVEAUX.includes(f.valeur)) {
+                      marquerVu(`fond:${f.valeur}`)
+                      setNouveaux((n) => new Set([...n].filter((x) => x !== f.valeur)))
+                    }
                     // Repère choisi : le traceur se déplie (premier usage évident), replié dès qu'une courbe est tracée.
-                    setOutils((o) => ({ ...o, menuFond: false, traceur: f.valeur === 'repere' && page.fond !== 'repere' ? true : o.traceur }))
+                    // Fond à carreaux : le menu reste ouvert pour la taille des carreaux.
+                    setOutils((o) => ({ ...o, menuFond: FONDS_CARREAUX.includes(f.valeur) ? o.menuFond : false, traceur: f.valeur === 'repere' && page.fond !== 'repere' ? true : o.traceur }))
                   }}
                 >
                   <Pictogramme nom={PICTO_FOND[f.valeur]} />
                   {f.nom}
+                  {nouveaux.has(f.valeur) && page.fond !== f.valeur && <span className="pastille-nouveau">nouveau</span>}
                   {page.fond === f.valeur && <Pictogramme nom="coche" taille={18} />}
                 </button>
               ))}
+              {FONDS_CARREAUX.includes(page.fond) && (
+                <>
+                  <span className="menu-separateur" role="separator" />
+                  <span className="menu-titre" id={`${idMenu}-carreaux`}>
+                    Taille des carreaux
+                  </span>
+                  <span className="menu-carreaux" role="group" aria-labelledby={`${idMenu}-carreaux`}>
+                    {TAILLES_CARREAUX.map((t) => (
+                      <button key={t.px} type="button" role="menuitemradio" aria-checked={carreauDe(page) === t.px} className="menu-carreau" onClick={() => projection.majPage({ carreau: t.px })}>
+                        {t.nom}
+                      </button>
+                    ))}
+                  </span>
+                </>
+              )}
               <span className="menu-separateur" role="separator" />
+
               <button type="button" role="menuitem" className="menu-fond-choix menu-supprimer" onClick={() => setConfirmer(true)}>
                 <Pictogramme nom="effacer" />
                 Supprimer cette page…

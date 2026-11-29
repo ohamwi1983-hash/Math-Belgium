@@ -66,7 +66,7 @@ try {
   // Traceur : paramètre animé, vu au tableau en même temps.
   await prof.getByRole('button', { name: 'Nouvelle page' }).click()
   await prof.locator('.prof-scene-zone .blanc-fond').click()
-  await prof.getByRole('menuitemradio', { name: /Repère/ }).click()
+  await prof.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
   await prof.waitForTimeout(300)
   await prof.locator('.traceur-saisie').first().fill('a x^2 - 2')
   await prof.getByRole('button', { name: 'Tracer' }).click()
