@@ -1,0 +1,840 @@
+/**
+ * Traceur 3D de l'écran blanc (planche 4 de « projection 2 », validée le 30/11/2026 avec toutes ses propositions) :
+ * fond « Espace (3D) » (menu « fond ▾ »), bouton « 3D » de la petite barre (panneau Objets / Solides / Positions), barre
+ * des vues (libre, cavalière, face, dessus, côté, les quatre), scène SVG nette (écran ET export), rotation au doigt / à la
+ * souris, zoom (deux doigts, molette, − / +), points glissés sur leur arête. Géométrie PURE : `lib/projection/espace.ts`.
+ * Chargé avec la projection seulement (jamais dans le paquet principal).
+ */
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { MathInline } from '../Math'
+import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
+import { clePageBlanche } from '../../lib/projection/annotations'
+import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
+import {
+  anglesDepuis,
+  CADRE_VUE,
+  CADRES_QUATRE,
+  cartesPositions,
+  COULEURS_ESPACE,
+  COULEURS_PLANS,
+  dimsParDefaut,
+  latexCourt,
+  latexObjet,
+  latexSolide,
+  lireSaisie,
+  NOMS_SOLIDES,
+  nouvelEspace,
+  poserSolide,
+  resoudre,
+  scene,
+  texteNombre,
+  tourner,
+  tSurSegment,
+  vueEspaceDe,
+  ZOOM_MAX,
+  ZOOM_MIN,
+} from '../../lib/projection/espace'
+import type { Cadre, Espace, ModeVue, ObjetEspace, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import type { OutilsLocaux } from './BarreOutils'
+import type { MagasinAnnotations } from './magasinAnnotations'
+import { useVersionAnnotations } from './magasinAnnotations'
+import { suivrePointeur } from './ObjetsPage'
+import { Pictogramme } from './Pictogrammes'
+import type { Projection } from './useProjection'
+import './espace3d.css'
+
+type P2 = [number, number]
+const L = 1280
+const H = 720
+
+export const espaceDe = (elements: ElementAnnotation[]): Espace | null => (elements.find((e) => e.genre === 'espace') as Espace | undefined) ?? null
+
+/** Modifie la scène de la page (créée au premier objet) ; chaque modification s'annule (Ctrl+Z, « Annuler »). */
+function modifier(annotations: MagasinAnnotations, cle: string, f: (e: Espace) => Espace) {
+  const avant = espaceDe(annotations.liste(cle))
+  if (!avant) {
+    annotations.ajouter(cle, f(nouvelEspace(`esp-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`)))
+    return
+  }
+  const apres = f(avant)
+  if (apres === avant) return
+  annotations.noterModif(cle, avant)
+  annotations.remplacer(cle, apres)
+}
+
+// ---------- scène SVG (écran et export) ----------
+
+const CADRE_PLEIN: Cadre = CADRE_VUE
+/** « Les quatre » : quatre cadres sous la petite barre, au-dessus de la barre des vues. */
+function cadresQuatre(): Cadre[] {
+  const haut = 78
+  const bas = 112
+  const g = 14
+  const w = (L - 3 * g - 20) / 2
+  const h = (H - haut - bas - g) / 2
+  return [0, 1, 2, 3].map((i) => ({ x: 10 + g + (i % 2) * (w + g), y: haut + Math.floor(i / 2) * (h + g), w, h }))
+}
+
+function Primitives({ prims }: { prims: Primitive[] }) {
+  return (
+    <>
+      {prims.map((p, i) => {
+        if (p.k === 'poly') return <polygon key={i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill} fillOpacity={p.opacite} stroke={p.stroke ?? 'none'} strokeWidth={p.ep ?? 0} strokeLinejoin="round" data-role={p.role} />
+        if (p.k === 'seg') {
+          const [ax, ay] = p.a
+          const [bx, by] = p.b
+          const lg = Math.hypot(bx - ax, by - ay)
+          if (lg < 0.5) return null
+          const ux = (bx - ax) / lg
+          const uy = (by - ay) / lg
+          const tete = p.fleche ? Math.min(18, lg * 0.6) : 0
+          return (
+            <g key={i} data-role={p.role} data-cache={p.cache ? 'oui' : undefined}>
+              <line x1={ax} y1={ay} x2={bx - ux * tete * 0.8} y2={by - uy * tete * 0.8} stroke={p.stroke} strokeWidth={p.ep} strokeLinecap={p.cache ? 'butt' : 'round'} strokeDasharray={p.tirets ?? (p.cache ? `${Math.max(7, p.ep * 2.6)} ${Math.max(6, p.ep * 2.2)}` : undefined)} opacity={p.cache && p.role.startsWith('arete') ? 0.85 : 1} />
+              {p.fleche && <polygon points={`${bx},${by} ${bx - ux * tete - uy * tete * 0.45},${by - uy * tete + ux * tete * 0.45} ${bx - ux * tete + uy * tete * 0.45},${by - uy * tete - ux * tete * 0.45}`} fill={p.stroke} />}
+            </g>
+          )
+        }
+        if (p.k === 'pt')
+          return (
+            <g key={i} data-role={p.role} data-nom={p.nom} data-cache={p.cache ? 'oui' : undefined}>
+              {p.anneau && <circle cx={p.p[0]} cy={p.p[1]} r={p.r + 8} fill="none" stroke={p.couleur} strokeWidth={3} />}
+              <circle cx={p.p[0]} cy={p.p[1]} r={p.r} fill={p.cache ? '#fbfaf7' : p.couleur} stroke={p.couleur} strokeWidth={p.cache ? 2.5 : 1.5} />
+            </g>
+          )
+        return (
+          <text key={i} x={p.p[0]} y={p.p[1]} fill={p.couleur} fontSize={p.taille} fontStyle={p.italique ? 'italic' : undefined} fontWeight={p.gras ? 700 : undefined} textAnchor={p.ancre ?? 'start'} className={p.italique ? 'espace-lettre' : 'espace-nombre'} data-role={p.role}>
+            {p.texte.startsWith('→') ? (
+              <>
+                <tspan className="espace-fleche-nom" dy={-0} dx={0}>
+                  {p.texte.slice(1)}
+                </tspan>
+                <tspan className="espace-fleche" x={p.p[0]} dy={-p.taille * 0.72} fontStyle="normal" fontSize={p.taille * 0.7}>
+                  →
+                </tspan>
+              </>
+            ) : /^π\d+$/.test(p.texte) ? (
+              <>
+                π<tspan fontSize={p.taille * 0.62} dy={p.taille * 0.22} fontStyle="normal">{p.texte.slice(1)}</tspan>
+              </>
+            ) : (
+              p.texte
+            )}
+          </text>
+        )
+      })}
+    </>
+  )
+}
+
+/** Scène d'une page « Espace » : la vue choisie, ou les quatre vues dans quatre cadres. Même composant à l'export. */
+export function SceneEspaceSvg({ espace, vue, page }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche }) {
+  const e = espace ?? nouvelEspace('vide')
+  const vues = useMemo(() => {
+    if (vue.mode !== 'quatre') return [{ cadre: CADRE_PLEIN, sc: scene(e, vue.mode, vue, CADRE_PLEIN), titre: null as null | { titre: string; sous?: string } }]
+    return cadresQuatre().map((c, i) => {
+      const def = CADRES_QUATRE[i]
+      const inner = { x: c.x + 8, y: c.y + 30, w: c.w - 16, h: c.h - 36 }
+      return { cadre: c, sc: scene(e, def.mode, { ...vue, zoom: vue.zoom * 0.92 }, inner, { etiquettes: def.mode === 'cavaliere' }), titre: { titre: def.titre, sous: def.sous } }
+    })
+  }, [e, vue])
+  const principale = vues[0].sc
+  return (
+    <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id}>
+      {vues.map(({ cadre, sc, titre }, i) => (
+        <g key={i}>
+          {titre && (
+            <>
+              <rect x={cadre.x} y={cadre.y} width={cadre.w} height={cadre.h} rx={10} fill="#ffffff" stroke="#dfe7ec" strokeWidth={1.5} />
+              <text x={cadre.x + 14} y={cadre.y + 24} className="espace-titre-vue">
+                {titre.titre}
+              </text>
+              {titre.sous && (
+                <text x={cadre.x + 14} y={cadre.y + 44} className="espace-sous-vue">
+                  {titre.sous}
+                </text>
+              )}
+            </>
+          )}
+          <Primitives prims={sc.prims} />
+        </g>
+      ))}
+      {e.nature && principale.nature && (vue.mode === 'quatre' || e.sectionMode !== 'faces' || (e.sectionPas ?? 0) >= principale.etapes.length) && (() => {
+        const texte = `section : ${article(principale.nature)} ${principale.nature}`
+        const w = Math.min(600, 44 + texte.length * 13.2)
+        const y = 10
+        return (
+          <g className="espace-nature" data-role="nature">
+            <rect x={L - w - 20} y={y} width={w} height={52} rx={10} fill="#ffffff" stroke={COULEURS_ESPACE.section} strokeWidth={2.5} />
+            <text x={L - 20 - w / 2} y={y + 35} textAnchor="middle" className="espace-nature-texte">
+              {texte}
+            </text>
+          </g>
+        )
+      })()}
+      {e.section && principale.section && principale.section.sorte !== 'polygone' && (
+        <text x={L - 30} y={120} textAnchor="end" className="espace-nature-texte" data-role="section-vide">
+          {principale.section.sorte === 'vide' ? 'le plan ne coupe pas le solide' : principale.section.sorte === 'point' ? 'le plan touche le solide en un sommet' : 'le plan touche le solide le long d’une arête'}
+        </text>
+      )}
+    </svg>
+  )
+}
+
+const article = (nature: string) => (/^(carré|rectangle|losange|parallélogramme|trapèze|quadrilatère|pentagone|hexagone|triangle|polygone)/.test(nature) ? 'un' : 'un')
+
+export const NOMS_VUES: Record<ModeVue, string> = { libre: 'libre', cavaliere: 'cavalière', face: 'face', dessus: 'dessus', cote: 'côté', quatre: 'les quatre' }
+
+// ---------- calque interactif (écran) ----------
+
+/**
+ * Scène + gestes : glisser (souris, un doigt) SANS outil = tourner (passe en vue libre ; un simple toucher ne fait rien),
+ * deux doigts = zoom, molette = zoom ; points posés sur une arête : poignée (≥ 44 px réels) glissée le long de l'arête.
+ * Un outil pris (stylo…) : la scène est inerte, on écrit par-dessus.
+ */
+export function CalqueEspace({
+  projection,
+  annotations,
+  cle,
+  blanche,
+  outils,
+  echelle,
+  versDiapo,
+}: {
+  projection: Projection
+  annotations: MagasinAnnotations
+  cle: string
+  blanche: PageBlanche
+  outils: OutilsLocaux
+  echelle: number
+  versDiapo: (cx: number, cy: number) => P2
+}) {
+  useVersionAnnotations(annotations)
+  const espace = espaceDe(annotations.pages.get(cle) ?? [])
+  const vue = vueEspaceDe(blanche.espace)
+  const vueRef = useRef(vue)
+  vueRef.current = vue
+  const calque = useRef<HTMLDivElement>(null)
+  const doigts = useRef(new Map<number, P2>())
+  const pince = useRef<{ d0: number; z0: number } | null>(null)
+  const actif = outils.stylo
+  // Molette : zoom (écouteur natif non passif : la page ne défile pas).
+  useEffect(() => {
+    const el = calque.current
+    if (!el) return
+    const roue = (ev: WheelEvent) => {
+      ev.preventDefault()
+      const dy = ev.deltaMode === 1 ? ev.deltaY * 40 : ev.deltaMode === 2 ? ev.deltaY * 800 : ev.deltaY
+      const v = vueRef.current
+      const f = Math.exp(-Math.max(-600, Math.min(600, dy)) * (ev.ctrlKey ? 0.01 : 0.0015))
+      projection.majEspace({ ...v, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, v.zoom * f)) })
+    }
+    el.addEventListener('wheel', roue, { passive: false })
+    return () => el.removeEventListener('wheel', roue)
+  }, [projection, actif])
+
+  const surBas = (ev: React.PointerEvent) => {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return
+    ev.preventDefault()
+    ev.stopPropagation()
+    const p0 = versDiapo(ev.clientX, ev.clientY)
+    doigts.current.set(ev.pointerId, p0)
+    if (doigts.current.size >= 2) {
+      const [a, b] = [...doigts.current.values()]
+      pince.current = { d0: Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1])), z0: vueRef.current.zoom }
+      return
+    }
+    const v0 = vueRef.current
+    const [t0, f0] = anglesDepuis(v0)
+    let bouge = false
+    suivrePointeur(
+      ev,
+      (pe) => {
+        const p = versDiapo(pe.clientX, pe.clientY)
+        doigts.current.set(ev.pointerId, p)
+        if (pince.current && doigts.current.size >= 2) {
+          const [a, b] = [...doigts.current.values()]
+          const d = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]))
+          projection.majEspace({ ...vueRef.current, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, (pince.current.z0 * d) / pince.current.d0)) })
+          return
+        }
+        if (pince.current) return
+        const dx = p[0] - p0[0]
+        const dy = p[1] - p0[1]
+        if (!bouge && Math.hypot(dx, dy) < 4) return
+        bouge = true
+        if (vueRef.current.mode === 'quatre') return
+        const [t, f] = tourner(t0, f0, dx, dy)
+        projection.majEspace({ mode: 'libre', theta: t, phi: f, zoom: vueRef.current.zoom })
+      },
+      () => {
+        doigts.current.delete(ev.pointerId)
+        if (doigts.current.size < 2) pince.current = null
+      },
+    )
+  }
+  const autreDoigt = (ev: React.PointerEvent) => {
+    // Deuxième doigt posé pendant la rotation : il pince (zoom).
+    if (doigts.current.size >= 1 && ev.pointerType === 'touch') {
+      surBas(ev)
+      const pid = ev.pointerId
+      const bouger = (pe: PointerEvent) => {
+        if (pe.pointerId !== pid) return
+        doigts.current.set(pid, versDiapo(pe.clientX, pe.clientY))
+      }
+      const fin = (pe: PointerEvent) => {
+        if (pe.pointerId !== pid) return
+        doigts.current.delete(pid)
+        pince.current = null
+        window.removeEventListener('pointermove', bouger, true)
+        window.removeEventListener('pointerup', fin, true)
+        window.removeEventListener('pointercancel', fin, true)
+      }
+      window.addEventListener('pointermove', bouger, true)
+      window.addEventListener('pointerup', fin, true)
+      window.addEventListener('pointercancel', fin, true)
+      return true
+    }
+    return false
+  }
+
+  // Poignées des points posés sur une arête (vue simple seulement).
+  const poignees = useMemo(() => {
+    if (!espace || vue.mode === 'quatre' || actif) return []
+    const r = resoudre(espace)
+    const sc = scene(espace, vue.mode, vue, CADRE_PLEIN)
+    return espace.objets
+      .filter((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))
+      .map((o) => {
+        const sa = r.surArete.get(o.nom)!
+        return { o, a: sc.ecran(r.points.get(sa.a)!), b: sc.ecran(r.points.get(sa.b)!), p: sc.ecran(r.points.get(o.nom)!) }
+      })
+  }, [espace, vue, actif])
+  const rayon = Math.max(22, echelle > 0 ? 22 / echelle : 22)
+
+  return (
+    <>
+      <div className="espace-fond" aria-hidden={false}>
+        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} />
+      </div>
+      {!actif && (
+        <div
+          ref={calque}
+          className="projection-vue projection-interactif espace-geste"
+          aria-hidden="true"
+          data-mode={vue.mode}
+          onPointerDown={(ev) => {
+            if (autreDoigt(ev)) return
+            surBas(ev)
+          }}
+          onClick={(ev) => ev.stopPropagation()}
+        />
+      )}
+      {poignees.length > 0 && (
+        <svg className="espace-poignees" width={L} height={H} viewBox={`0 0 ${L} ${H}`}>
+          {poignees.map(({ o, a, b, p }) => (
+            <circle
+              key={o.id}
+              className="poignee projection-interactif espace-poignee"
+              data-nom={o.nom}
+              cx={p[0]}
+              cy={p[1]}
+              r={rayon}
+              onPointerDown={(ev) => {
+                if (ev.pointerType === 'mouse' && ev.button !== 0) return
+                ev.stopPropagation()
+                ev.preventDefault()
+                const avant = espaceDe(annotations.liste(cle))
+                if (!avant) return
+                let dernier = avant
+                suivrePointeur(
+                  ev,
+                  (pe) => {
+                    const t = Math.round(tSurSegment(a, b, versDiapo(pe.clientX, pe.clientY)) * 1000) / 1000
+                    dernier = { ...dernier, objets: dernier.objets.map((x) => (x.id === o.id && x.sorte === 'point' && 'arete' in x.def ? { ...x, def: { ...x.def, t } } : x)) }
+                    annotations.remplacer(cle, dernier)
+                  },
+                  () => {
+                    if (dernier !== avant) annotations.noterModif(cle, avant)
+                  },
+                )
+              }}
+              onClick={(ev) => ev.stopPropagation()}
+            >
+              <title>{`Glisser ${o.nom} sur son arête`}</title>
+            </circle>
+          ))}
+        </svg>
+      )}
+    </>
+  )
+}
+
+// ---------- barre des vues ----------
+
+const VUES: ModeVue[] = ['libre', 'cavaliere', 'face', 'dessus', 'cote', 'quatre']
+export function VuesEspace({ projection, page, visible = true }: { projection: Projection; page: PageBlanche; visible?: boolean }) {
+  const v = vueEspaceDe(page.espace)
+  return (
+    <div className={`espace-vues-zone${visible ? '' : ' masquee'}`}>
+      <div className="espace-vues projection-interactif" role="toolbar" aria-label="Vues de l’espace" onClick={(e) => e.stopPropagation()}>
+        {VUES.map((m) => (
+          <button
+            key={m}
+            type="button"
+            className="espace-vue"
+            aria-pressed={v.mode === m}
+            title={m === 'libre' ? 'Vue libre : glisser au doigt ou à la souris pour tourner' : m === 'cavaliere' ? 'Perspective cavalière, comme au cours et sur papier' : m === 'quatre' ? 'Cavalière et les trois vues, toutes reliées' : `Vue de ${NOMS_VUES[m]}`}
+            onClick={() => projection.majEspace({ ...v, mode: m })}
+          >
+            {NOMS_VUES[m]}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ---------- panneau « 3D » ----------
+
+type Onglet = 'objets' | 'solides' | 'positions'
+let dernierOnglet: Onglet = 'objets'
+
+/** Couleur d'un nouvel objet : points bleus, vecteurs rouges, droites gris foncé, plans chacun la sienne. */
+function couleurPour(sorte: ObjetEspace['sorte'], objets: ObjetEspace[]): string {
+  if (sorte === 'plan') {
+    const prises = objets.filter((o) => o.sorte === 'plan').map((o) => o.couleur)
+    return COULEURS_PLANS.find((c) => !prises.includes(c)) ?? COULEURS_PLANS[objets.length % COULEURS_PLANS.length]
+  }
+  return sorte === 'point' ? COULEURS_ESPACE.point : sorte === 'vecteur' ? COULEURS_ESPACE.vecteur : COULEURS_ESPACE.droite
+}
+
+function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp }: { annotations: MagasinAnnotations; cle: string; espace: Espace | null; quatrieme: boolean; exemple: string; idChamp: string }) {
+  const [saisie, setSaisie] = useState('')
+  const [erreur, setErreur] = useState<string | null>(null)
+  const e = espace ?? nouvelEspace('')
+  const r = resoudre(e)
+  const ctx = {
+    points: [...r.points.keys()],
+    vecteurs: [...r.vecteurs.keys()],
+    pris: [...r.points.keys(), ...e.objets.map((o) => o.nom)],
+    quatrieme,
+    longueur: (a: string, b: string) => {
+      const pa = r.points.get(a)
+      const pb = r.points.get(b)
+      return pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z) : null
+    },
+  }
+  const apercu = saisie.trim() ? lireSaisie(saisie, ctx) : null
+  const placer = () => {
+    const lu = lireSaisie(saisie, ctx)
+    if (!lu.ok) return setErreur(lu.erreur)
+    setErreur(null)
+    const id = `o${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
+    modifier(annotations, cle, (x) => ({ ...x, objets: [...x.objets, { id, nom: lu.nom, sorte: lu.sorte, def: lu.def, couleur: couleurPour(lu.sorte, x.objets) } as ObjetEspace] }))
+    setSaisie('')
+  }
+  return (
+    <div className="espace-saisie">
+      <form
+        className="traceur-ligne traceur-ligne--saisie"
+        onSubmit={(ev) => {
+          ev.preventDefault()
+          placer()
+        }}
+      >
+        <label className="sr-only" htmlFor={idChamp}>
+          Objet à placer
+        </label>
+        <input
+          id={idChamp}
+          className="traceur-saisie espace-champ"
+          type="text"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          placeholder={exemple}
+          value={saisie}
+          aria-invalid={erreur ? true : undefined}
+          aria-describedby={erreur ? `${idChamp}-erreur` : undefined}
+          onChange={(ev) => {
+            setSaisie(normaliserSigneMoins(ev.target.value))
+            setErreur(null)
+          }}
+        />
+        <button type="submit" className="projection-duree traceur-tracer">
+          Placer
+        </button>
+      </form>
+      <span className="traceur-apercu espace-apercu" aria-live="polite">
+        {apercu?.ok ? <MathInline tex={apercu.latex} /> : null}
+      </span>
+      {erreur && (
+        <p id={`${idChamp}-erreur`} className="traceur-erreur" role="alert">
+          {erreur}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function LigneObjet({ o, r, annotations, cle, oeil }: { o: ObjetEspace; r: ReturnType<typeof resoudre>; annotations: MagasinAnnotations; cle: string; oeil?: boolean }) {
+  const tex = latexCourt(o).length > 60 ? latexCourt(o) : latexObjet(o, r)
+  const nomLisible = o.sorte === 'plan' ? `le plan ${o.nom.replace(/^pi/, 'π')}` : o.sorte === 'droite' ? `la droite ${o.nom}` : o.sorte === 'vecteur' ? `le vecteur ${o.nom}` : `le point ${o.nom}`
+  return (
+    <li className={`traceur-courbe espace-objet${o.cache ? ' espace-objet--cache' : ''}`} style={{ ['--c' as string]: o.couleur }} data-sorte={o.sorte} data-nom={o.nom}>
+      <span className="traceur-pastille" aria-hidden="true" />
+      <MathInline tex={o.sorte === 'droite' || o.sorte === 'plan' ? latexCourt(o) : tex} />
+      {oeil && (
+        <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!o.cache} aria-label={o.cache ? `Montrer ${nomLisible}` : `Cacher ${nomLisible}`} title={o.cache ? 'Montrer' : 'Cacher'} onClick={() => modifier(annotations, cle, (x) => ({ ...x, objets: x.objets.map((y) => (y.id === o.id ? { ...y, cache: !y.cache } : y)) }))}>
+          <Pictogramme nom={o.cache ? 'masquer' : 'oeil'} taille={18} />
+        </button>
+      )}
+      <button
+        type="button"
+        className="traceur-retirer"
+        aria-label={`Retirer ${nomLisible}`}
+        title="Retirer"
+        onClick={() =>
+          modifier(annotations, cle, (x) => {
+            // Ce qui dépend de lui part avec lui (droite par ce point, plan, section…).
+            const parti = new Set([o.nom])
+            let objets = x.objets.filter((y) => y.id !== o.id)
+            let change = true
+            while (change) {
+              change = false
+              for (const y of objets) {
+                const d = JSON.stringify(y.def)
+                if ([...parti].some((n) => d.includes(`"${n}"`))) {
+                  parti.add(y.nom)
+                  objets = objets.filter((z) => z.id !== y.id)
+                  change = true
+                }
+              }
+            }
+            const sec = x.section && ('noms' in x.section ? x.section.noms.some((n) => parti.has(n)) : x.section.plan === o.id || !objets.some((z) => z.id === (x.section as { plan: string }).plan))
+            return { ...x, objets, ...(sec ? { section: undefined, sectionPas: 0 } : {}) }
+          })
+        }
+      >
+        <Pictogramme nom="fermer" taille={16} />
+      </button>
+    </li>
+  )
+}
+
+export function PaletteEspace({ id, projection, annotations, page, outils, setOutils }: { id?: string; projection: Projection; annotations: MagasinAnnotations; page: PageBlanche; outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
+  useVersionAnnotations(annotations)
+  void outils
+  void setOutils
+  const cle = clePageBlanche(page.id)
+  const espace = espaceDe(annotations.liste(cle))
+  // Onglet gardé quand on replie / rouvre le panneau (LOCAL à la fenêtre).
+  const [onglet, setOngletEtat] = useState<Onglet>(dernierOnglet)
+  const setOnglet = (o: Onglet) => {
+    dernierOnglet = o
+    setOngletEtat(o)
+  }
+  const idChamp = useId()
+  const quatrieme = projection.chapter.levelSlug === '4e'
+  const e = espace ?? nouvelEspace('')
+  const r = resoudre(e)
+  const onglets: [Onglet, string][] = [
+    ['objets', 'Objets'],
+    ['solides', 'Solides'],
+    ['positions', 'Positions'],
+  ]
+  // Largeur : au plus 55 % de la SCÈNE (un pourcentage CSS se rapporterait à la petite colonne des outils, trop étroite).
+  const ref = useRef<HTMLDivElement>(null)
+  const [largeur, setLargeur] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const scene = ref.current?.parentElement?.offsetParent as HTMLElement | null
+    if (!scene) return
+    const mesurer = () => setLargeur(Math.round(Math.min(530, scene.clientWidth * 0.55)))
+    mesurer()
+    const ro = new ResizeObserver(mesurer)
+    ro.observe(scene)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div ref={ref} id={id} className="projection-palette projection-palette--espace projection-interactif" role="group" aria-label="Traceur 3D" style={largeur ? { width: largeur, maxWidth: 'none' } : undefined}>
+      <div className="espace-onglets" role="tablist" aria-label="Traceur 3D" aria-orientation="vertical">
+        {onglets.map(([v, l]) => (
+          <button key={v} type="button" role="tab" aria-selected={onglet === v} className="espace-onglet" onClick={() => setOnglet(v)}>
+            {l}
+          </button>
+        ))}
+      </div>
+      <div className="espace-contenu" role="tabpanel">
+        {onglet === 'objets' && (
+          <>
+            <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={idChamp} exemple={quatrieme ? 'A(2 ; 1 ; 3) · droite AB · plan ABC' : 'A(2 ; 1 ; 3) · d : A + k·u · x + y + z = 3'} />
+            {e.objets.length > 0 && (
+              <ul className="traceur-liste espace-liste" aria-label="Objets placés">
+                {e.objets.map((o) => (
+                  <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil={o.sorte === 'plan' || o.sorte === 'droite'} />
+                ))}
+              </ul>
+            )}
+            <label className="traceur-case espace-case">
+              <input type="checkbox" checked={e.lecture} onChange={(ev) => modifier(annotations, cle, (x) => ({ ...x, lecture: ev.target.checked }))} />
+              Pointillés de lecture des coordonnées
+            </label>
+            <label className="traceur-case espace-case">
+              <input type="checkbox" checked={e.axes} onChange={(ev) => modifier(annotations, cle, (x) => ({ ...x, axes: ev.target.checked }))} />
+              Axes du repère
+            </label>
+          </>
+        )}
+        {onglet === 'solides' && <OngletSolides annotations={annotations} cle={cle} espace={e} quatrieme={quatrieme} idChamp={idChamp} />}
+        {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} />}
+      </div>
+    </div>
+  )
+}
+
+const SORTES: SorteSolide[] = ['cube', 'pave', 'pyramide', 'tetraedre']
+const NOMS_DIMS: Record<SorteSolide, string[]> = { cube: ['arête'], pave: ['longueur', 'largeur', 'hauteur'], pyramide: ['base', 'hauteur'], tetraedre: ['taille'] }
+
+function Dimensions({ annotations, cle, espace }: { annotations: MagasinAnnotations; cle: string; espace: Espace }) {
+  const s = espace.solide!
+  const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
+  const [textes, setTextes] = useState(() => d.map(texteNombre))
+  const [erreur, setErreur] = useState<string | null>(null)
+  useEffect(() => setTextes(d.map(texteNombre)), [s.sorte, d.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
+  const appliquer = () => {
+    const vals = textes.map((t) => Number(normaliserSigneMoins(t).replace(',', '.').trim()))
+    if (vals.some((x) => !Number.isFinite(x) || x <= 0 || x > 20)) return setErreur('Une longueur entre 0 et 20 (virgule décimale).')
+    setErreur(null)
+    if (vals.every((x, i) => x === d[i])) return
+    modifier(annotations, cle, (x) => ({ ...x, solide: { ...s, dims: vals } }))
+  }
+  return (
+    <div className="espace-dims">
+      <MathInline tex={latexSolide(s)} />
+      <form
+        className="espace-dims-ligne"
+        onSubmit={(ev) => {
+          ev.preventDefault()
+          appliquer()
+        }}
+      >
+        {NOMS_DIMS[s.sorte].map((n, i) => (
+          <label key={n} className="espace-dim">
+            <span>{n}</span>
+            <input className="traceur-saisie" type="text" autoComplete="off" spellCheck={false} value={textes[i] ?? ''} aria-invalid={erreur ? true : undefined} onChange={(ev) => setTextes((t) => t.map((x, j) => (j === i ? normaliserSigneMoins(ev.target.value) : x)))} onBlur={appliquer} />
+          </label>
+        ))}
+        <button type="submit" className="sr-only">
+          Appliquer
+        </button>
+      </form>
+      {erreur && (
+        <p className="traceur-erreur" role="alert">
+          {erreur}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annotations: MagasinAnnotations; cle: string; espace: Espace; quatrieme: boolean; idChamp: string }) {
+  const s = espace.solide
+  const r = resoudre(espace)
+  const sc = useMemo(() => (s && espace.section ? scene(espace, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, CADRE_PLEIN) : null), [espace, s])
+  const pointsSolide = espace.objets.filter((o) => o.sorte === 'point' && ('milieu' in o.def || 'arete' in o.def))
+  const points = espace.objets.filter((o) => o.sorte === 'point' && r.points.has(o.nom)).map((o) => o.nom)
+  const plans = espace.objets.filter((o) => o.sorte === 'plan' && r.plans.has(o.id))
+  const [textePlan, setTextePlan] = useState(() => (espace.section && 'noms' in espace.section ? espace.section.noms.join('') : points.slice(-3).join('')))
+  useEffect(() => {
+    if (!espace.section) setTextePlan(points.slice(-3).join(''))
+  }, [points.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [erreur, setErreur] = useState<string | null>(null)
+  const nomsPlan = (t: string): [string, string, string] | null => {
+    const m = /^\s*([A-Z]'?)\s*([A-Z]'?)\s*([A-Z]'?)\s*$/.exec(t.replace(/^plan\s*/i, '').toUpperCase())
+    return m ? [m[1], m[2], m[3]] : null
+  }
+  const choisirSection = (on: boolean, texte = textePlan) => {
+    if (!on) return modifier(annotations, cle, (x) => ({ ...x, section: undefined, sectionPas: 0 }))
+    const pl = plans.find((p) => p.nom === texte.replace(/^π/, 'pi').replace(/\s+/g, ''))
+    if (pl) {
+      setErreur(null)
+      return modifier(annotations, cle, (x) => ({ ...x, section: { plan: pl.id }, sectionPas: 0 }))
+    }
+    const n = nomsPlan(texte)
+    if (!n) return setErreur('Écris trois points, par exemple IJK.')
+    for (const x of n) if (!r.points.has(x)) return setErreur(`Le point ${x} n’est pas encore placé.`)
+    if (new Set(n).size < 3) return setErreur('Choisis trois points différents.')
+    const [a, b, c] = n.map((x) => r.points.get(x)!)
+    const ab = [b.x - a.x, b.y - a.y, b.z - a.z]
+    const ac = [c.x - a.x, c.y - a.y, c.z - a.z]
+    const cr = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]]
+    if (Math.hypot(...cr) < 1e-9) return setErreur(`${n.join(', ')} sont alignés : ils ne donnent pas un plan.`)
+    setErreur(null)
+    modifier(annotations, cle, (x) => ({ ...x, section: { noms: n }, sectionPas: 0 }))
+  }
+  const etapes = sc?.etapes ?? []
+  const pas = Math.min(espace.sectionPas ?? 0, etapes.length)
+  const parFaces = espace.sectionMode === 'faces'
+  const derniere = parFaces && pas > 0 ? etapes[pas - 1] : null
+  const listePoints = (
+    <>
+          {pointsSolide.length > 0 && (
+        <ul className="traceur-liste espace-liste" aria-label="Points sur les arêtes">
+          {pointsSolide.map((o) => (
+            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} />
+          ))}
+        </ul>
+      )}
+      {pointsSolide.some((o) => o.sorte === 'point' && 'arete' in o.def) && <p className="espace-aide">Au doigt : un point « sur [BC] » glisse le long de son arête.</p>}
+    </>
+  )
+  return (
+    <>
+      <div className="espace-puces" role="group" aria-label="Solide">
+        {SORTES.map((so) => (
+          <button
+            key={so}
+            type="button"
+            className="espace-puce"
+            aria-pressed={s?.sorte === so}
+            onClick={() => modifier(annotations, cle, (x) => (x.solide?.sorte === so ? x : poserSolide(x, { sorte: so, dims: dimsParDefaut(so) })))}
+          >
+            {NOMS_SOLIDES[so].toLowerCase()}
+          </button>
+        ))}
+        {s && (
+          <button type="button" className="espace-puce espace-puce--retirer" aria-label="Retirer le solide" title="Retirer le solide" onClick={() => modifier(annotations, cle, (x) => poserSolide(x, undefined))}>
+            <Pictogramme nom="fermer" taille={16} />
+          </button>
+        )}
+      </div>
+      {!s && <p className="espace-aide">Choisis un solide : ses sommets se nomment comme au cours (ABCDEFGH).</p>}
+      {s && (
+        <>
+          <Dimensions key={s.sorte} annotations={annotations} cle={cle} espace={espace} />
+          <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-s`} exemple="I milieu de [AB] · J sur [BC], BJ = 1" />
+          {!parFaces && listePoints}
+          <div className="espace-section">
+            <label className="traceur-case espace-case">
+              <input type="checkbox" checked={!!espace.section} onChange={(ev) => choisirSection(ev.target.checked)} />
+              Section par le plan
+            </label>
+            <input
+              className="traceur-saisie espace-plan"
+              type="text"
+              aria-label="Plan de la section : trois points (IJK) ou le nom d’un plan"
+              autoComplete="off"
+              spellCheck={false}
+              value={textePlan}
+              onChange={(ev) => {
+                setTextePlan(normaliserSigneMoins(ev.target.value))
+                setErreur(null)
+              }}
+              onKeyDown={(ev) => {
+                if (ev.key === 'Enter') choisirSection(true, (ev.target as HTMLInputElement).value)
+              }}
+              onBlur={() => espace.section && choisirSection(true)}
+            />
+          </div>
+          {erreur && (
+            <p className="traceur-erreur" role="alert">
+              {erreur}
+            </p>
+          )}
+          {espace.section && (
+            <>
+              <div className="espace-mode" role="group" aria-label="Construction de la section">
+                <button type="button" className="espace-segment" aria-pressed={!parFaces} onClick={() => modifier(annotations, cle, (x) => ({ ...x, sectionMode: 'coup' }))}>
+                  d’un coup
+                </button>
+                <button type="button" className="espace-segment" aria-pressed={parFaces} onClick={() => modifier(annotations, cle, (x) => ({ ...x, sectionMode: 'faces', sectionPas: 0 }))}>
+                  face par face
+                </button>
+                {parFaces && (
+                  <button type="button" className="projection-duree espace-suivant" disabled={pas >= etapes.length} onClick={() => modifier(annotations, cle, (x) => ({ ...x, sectionPas: Math.min(etapes.length, (x.sectionPas ?? 0) + 1) }))}>
+                    Suivant
+                  </button>
+                )}
+              </div>
+              {parFaces && (
+                <div className="espace-etape" aria-live="polite">
+                  <p>
+                    <strong>
+                      {pas} / {etapes.length} côtés
+                    </strong>
+                    {pas > 0 && (
+                      <button type="button" className="espace-lien" onClick={() => modifier(annotations, cle, (x) => ({ ...x, sectionPas: 0 }))}>
+                        Recommencer
+                      </button>
+                    )}
+                  </p>
+                  {derniere ? <p>{derniere.raison}</p> : <p>« Suivant » trace un côté ; la classe annonce la face d’après.</p>}
+                </div>
+              )}
+              {sc?.section && sc.section.sorte !== 'polygone' && <p className="espace-aide">{sc.section.sorte === 'vide' ? 'Ce plan ne coupe pas le solide.' : 'Ce plan touche seulement le solide : pas de section.'}</p>}
+              <label className="traceur-case espace-case">
+                <input type="checkbox" checked={!!espace.nature} disabled={!sc?.nature} onChange={(ev) => modifier(annotations, cle, (x) => ({ ...x, nature: ev.target.checked }))} />
+                Nature de la section{espace.nature && sc?.nature ? ` : ${sc.nature}` : ''}
+              </label>
+            </>
+          )}
+          {/* Face par face : la raison du côté tracé reste visible, la liste des points passe dessous. */}
+          {parFaces && listePoints}
+        </>
+      )}
+    </>
+  )
+}
+
+function OngletPositions({ annotations, cle, espace }: { annotations: MagasinAnnotations; cle: string; espace: Espace }) {
+  const r = resoudre(espace)
+  const objets = espace.objets.filter((o) => (o.sorte === 'plan' && r.plans.has(o.id)) || (o.sorte === 'droite' && r.droites.has(o.id)))
+  const cartes = cartesPositions(espace, r)
+  const masquees = new Set(espace.masquees ?? [])
+  return (
+    <>
+      {objets.length === 0 && <p className="espace-aide">Place au moins deux droites ou plans (onglet Objets) : leurs positions relatives sont calculées ici.</p>}
+      {objets.length > 0 && (
+        <ul className="traceur-liste espace-liste" aria-label="Droites et plans">
+          {objets.map((o) => (
+            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil />
+          ))}
+        </ul>
+      )}
+      {cartes.length > 0 && (
+        <>
+          <p className="espace-titre">Positions relatives</p>
+          <ul className="espace-cartes">
+            {cartes.map((c) => {
+              const cachee = masquees.has(c.cle)
+              return (
+                <li key={c.cle}>
+                  <button
+                    type="button"
+                    className={`espace-carte${cachee ? ' espace-carte--cachee' : ''}`}
+                    aria-pressed={!cachee}
+                    data-cle={c.cle}
+                    title={cachee ? 'Toucher pour montrer la réponse (et l’intersection sur la figure)' : 'Toucher pour cacher (la classe cherche d’abord)'}
+                    onClick={() => modifier(annotations, cle, (x) => ({ ...x, masquees: cachee ? (x.masquees ?? []).filter((k) => k !== c.cle) : [...(x.masquees ?? []), c.cle] }))}
+                  >
+                    <span className="espace-carte-titre">
+                      <MathInline tex={c.titre} /> :{' '}
+                      {cachee ? <span className="espace-carte-cache">… (toucher pour montrer)</span> : <strong>{c.mot}</strong>}
+                    </span>
+                    {!cachee && c.detail && (
+                      <span className="espace-carte-detail">
+                        {c.detail.texte} {c.detail.tex && <MathInline tex={c.detail.tex} />}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </>
+  )
+}

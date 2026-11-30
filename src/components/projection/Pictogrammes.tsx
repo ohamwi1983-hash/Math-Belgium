@@ -40,6 +40,8 @@ export type NomPictogramme =
   | 'fond-repere'
   | 'fond-pointe'
   | 'fond-repere-vierge'
+  | 'fond-espace'
+  | 'oeil'
 
 export function Pictogramme({ nom, taille = 20 }: { nom: NomPictogramme; taille?: number }) {
   return (
@@ -254,6 +256,16 @@ function trace(nom: NomPictogramme) {
     case 'fond-repere-vierge':
       return <path d="M3 13h18M12 21V3M7 11.5v3M17 11.5v3M10.5 8h3M10.5 18h3" />
 
+    case 'fond-espace':
+      // Cube en perspective cavalière (fond « Espace (3D) »).
+      return <path d="M4 9h11v11H4zM4 9l5-5h11v11l-5 5M15 9l5-5" />
+    case 'oeil':
+      return (
+        <>
+          <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" />
+          <circle cx="12" cy="12" r="2.6" />
+        </>
+      )
     case 'masquer':
       return (
         <>

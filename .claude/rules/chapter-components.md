@@ -716,6 +716,60 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   tableau) et `verif-traceur-p3.mjs` (73 vérifications, dsf 3 : pixels du canvas, animation, M glissé + Ctrl+Z, équation
   cachée puis montrée, rechargement, PowerPoint / PDF rendus, deux écrans — la trace avance aussi au tableau) ; suites
   d'avant relancées (`verif-traceur-p2` et `verif-ecran-blanc` comptent maintenant les quatre onglets d'avant EN TÊTE).
+- **Traceur 3D** (planche 4 de « projection 2 », validée le 29/11/2026 avec toutes ses propositions ; `lib/projection/espace.ts`
+  PUR, `vueEspace.ts` (vue seule, LÉGER : lu par la conservation), `components/projection/Traceur3D.tsx` + `espace3d.css`).
+  **Ouverture** : fond « Espace (3D) » À LA FIN du menu « fond ▾ » (pastille « nouveau », `FONDS_NOUVEAUX`), le bouton f(x)
+  devient « 3D » (`.blanc-3d`, même drapeau LOCAL `OutilsLocaux.traceur`, déplié au choix du fond) ; −, +, recentrer règlent le
+  zoom 3D. Pas de bibliothèque 3D : projection et SVG maison, chargés avec la projection. **Données** : UN élément `Espace`
+  (`genre: 'espace'`) par page — objets tapés (`ObjetEspace` : point `{c}` / `{milieu}` / `{arete, t}`, vecteur `{c}` / `{de,a}`,
+  droite `{par}` / `{point, dir}`, plan `{par}` / `{eq}`), solide (`cube` / `pave` / `pyramide` / `tetraedre`, dimensions),
+  section (`{noms}` ou `{plan}`), `sectionMode` « coup » / « faces », `sectionPas`, `nature`, `axes`, `lecture`, `masquees`
+  (cartes cachées) — chaque changement par `noterModif` + `remplacer` (Ctrl+Z, deux écrans, conservation, export) ; la VUE est un
+  réglage de la page (`PageBlanche.espace = { mode, theta, phi, zoom }`, `majEspace` différé à une image comme `majVue`),
+  partagée avec l'autre écran ; `valider` la relit (`validerVueEspace`), `FONDS_CONNUS` connaît « espace ». **Repère du cours** :
+  x vers l'observateur, y à droite, z en haut. **Vues** (barre en bas au centre, `.espace-vues`, masquée avec la barre) : de
+  départ la CAVALIÈRE (45°, ½, `projeterPoint3D` des générateurs), libre (orthographique θ / φ : glisser à la souris ou à un
+  doigt SANS outil = tourner (un simple toucher ne fait rien et ne passe pas à la diapo suivante), départ de la vue libre la plus proche de la vue figée, `anglesDepuis`), face (le long de x),
+  dessus, côté droit (deux sommets l'un derrière l'autre : un seul nom « E, H »), « les quatre » (quatre cadres, la section dans
+  chacun, noms seulement dans la cavalière, comme la maquette) ; vue simple dans `CADRE_VUE` (sous la petite barre, au-dessus de
+  la barre des vues, un peu à droite : le panneau est à gauche ; poignées et export dans le même cadre) ; zoom : molette, deux doigts, − / +. Mise à
+  l'échelle par la sphère englobante : rien ne saute pendant la rotation. **Saisie libre** (jamais filtrée, seul
+  `normaliserSigneMoins`, aperçu KaTeX, message clair et saisie gardée) : « A(2 ; 1 ; 3) », « vecteur u(1 ; 2 ; −1) », « vecteur
+  AB », « droite AB », « (AB) », « d : A + k·u », « (x ; y ; z) = (2 ; 1 ; 3) + k(1 ; 2 ; −1) », « plan ABC », « π1 : x + y + z = 3 »
+  (REFUSÉE en 4e : « plan ABC » à la place, `chapter.levelSlug`), « I milieu de [AB] », « J sur [BC], BJ = 1 » (ou CJ ; sans
+  distance : au milieu, à glisser au doigt — poignée ≥ 44 px réels, annulable). Poser un solide (`poserSolide`) : un point déjà
+  nommé comme un sommet (A(2 ; 1 ; 3) avant le cube) devient A′ partout où il sert (`renommerPoint`), sinon « I milieu de [AB] »
+  prendrait le mauvais A ; changer de solide retire les points posés sur l'ancien et la section. **Géométrie réutilisée des générateurs de 4e
+  (inchangés)** : gabarits et nommage des solides (`GABARITS_SOLIDE3D`, ramenés au repère par `versRepere` : A devant à gauche,
+  D derrière), opérations vectorielles, droite ∩ plan, droite ∩ droite, `calculerPolygoneSection` (cas transversal ; repli
+  robuste quand le plan passe par un sommet, une arête ou contient une face), `normaleExterieureFace` ; `pointCacheParSolide`
+  reprise avec la direction de vue en paramètre (`pointCache`). **Dessin** (`scene()` → primitives, `SceneEspaceSvg`) : axes
+  gradués + sol quadrillé (cachés d'office quand un solide est posé, case « Axes du repère »), plans translucides coupés à la
+  boîte du repère (chacun sa couleur, œil pour cacher), arêtes cachées en pointillé (faces dont la normale ne regarde pas
+  l'observateur), droites coupées à la boîte et découpées vu / caché par le solide, vecteurs à vraie pointe (depuis le point de
+  la droite qui les utilise), pointillés de lecture des coordonnées, lettres en KaTeX_Math italique. **Positions relatives**
+  (onglet Positions, `cartesPositions`) : chaque paire de droites / plans montrés — plans sécants (droite écrite
+  « (1 ; 0 ; 2) + k(0 ; 1 ; −1) » : direction entière première, une coordonnée nulle), parallèles (distincts), confondus ; droite
+  et plan : point de percée (exact : fractions), parallèles, droite dans le plan ; deux droites : sécantes, parallèles,
+  confondues, gauches ; intersection SURLIGNÉE (trait épais / point entouré) tant que la carte est montrée — une carte se cache
+  d'un clic (`masquees`) pour faire chercher d'abord. **Section** (onglet Solides) : « Section par le plan [IJK] » (les trois
+  derniers points proposés, ou le nom d'un plan), polygone orange translucide, côtés cachés en pointillé (face cachée),
+  nouveaux sommets nommés L, M, N… ; « d'un coup » ou « face par face » : « Suivant » trace UN côté de plus avec sa raison
+  (`etapesSection` : deux points connus d'une face → on les joint ; face parallèle à une face déjà coupée → parallèle ; sinon
+  point d'appui X = prolongement d'un côté tracé ∩ droite d'une arête commune, dessiné en violet), « Recommencer » ; la
+  section n'est coloriée qu'une fois complète. Nature sur demande (`natureSection` : triangle équilatéral / isocèle /
+  rectangle, carré, rectangle, losange, parallélogramme, trapèze, pentagone, hexagone (régulier)) dans une boîte en haut à
+  droite (en haut, au niveau de la petite barre : jamais sur les noms du solide). Panneau : onglets verticaux, largeur
+  ≤ 55 % de la SCÈNE mesurée en JS (un `max-width: 55%` CSS se rapporterait à la petite colonne des outils), onglet gardé
+  quand on replie ; face par face, la raison du dernier côté passe avant la liste des points. **Export** : `SceneEspaceSvg` dans le fond de la page blanche (`exportPptx.tsx`, image nette 1 920 × 1 080) ; notes :
+  solide, objets et section en texte. Vérifications (30/11/2026) : `scripts/verif-projection/purs-p4.test.ts` (15 tests purs :
+  repère et nommage, cavalière et arêtes cachées DA / DC / DH, vues, saisies, plan ∩ plan / droite ∩ plan / droite ∩ droite,
+  cartes, hexagone RÉGULIER de IJK (milieux de [AB], [BC], [CG]) identique au moteur du générateur, triangle, rectangle, carré,
+  trapèze, pentagone, face entière, vide / point, tétraèdre, face par face avec point d'appui (0 ; 6 ; 0), parties cachées,
+  renommage A′) et `verif-traceur-3d.mjs` (70 vérifications, dsf 3 : menu, panneau, vues, rotation, zoom, objets, 4e sans équations, cube, section
+  d'un coup / face par face, P glissé + Ctrl+Z, les quatre, cibles, rechargement, PowerPoint / PDF, plans et positions en 6e,
+  870 × 400, deux écrans) ; suites d'avant relancées (`verif-gabarits-p1` compte maintenant « Espace (3D) » en dernier et
+  trois pastilles « nouveau »).
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre

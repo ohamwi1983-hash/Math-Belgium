@@ -6,6 +6,10 @@ import { construireDiapos, latexEnTexte, texteBrut } from './diapos'
 import { Diapo } from '../../components/projection/Diapo'
 import { Paginateur } from '../../components/projection/Paginateur'
 import { FondBlancTableau } from '../../components/projection/Tableau'
+import { espaceDe, SceneEspaceSvg } from '../../components/projection/Traceur3D'
+import { vueEspaceDe } from './vueEspace'
+import { latexObjet, latexSolide, resoudre, scene } from './espace'
+import type { Espace } from './espace'
 import { EtiquettesCourbes } from '../../components/projection/Traceur'
 import { MathInline } from '../../components/Math'
 import { inlinerPolices, retirerPreferenceSombre, toutesLesReglesCss } from '../export/buildHtml'
@@ -308,6 +312,12 @@ function Planche({ elements, pages, chapter, diapos, pret }: { elements: Element
                 <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
               )}
               {/* Gabarits et morceaux collés (P2, P4) : dans le fond de la page blanche, sous le surligneur et le stylo. */}
+              {/* Traceur 3D (planche 4 de « projection 2 ») : la scène en SVG, nette à toute taille. */}
+              {e.genre === 'blanche' && e.p.fond === 'espace' && (
+                <div className="espace-fond">
+                  <SceneEspaceSvg espace={espaceDe(liste)} vue={vueEspaceDe(e.p.espace)} page={e.p} />
+                </div>
+              )}
               {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
             </div>
             {aDesEtiquettes(liste, blanche) && (
@@ -553,6 +563,17 @@ const PDF_L = 720
 const PDF_H = 405
 
 /** Notes du présentateur : titre de la diapo, corrigé / réponse ; page blanche : sa place et ses courbes. */
+/** Notes d'une page « Espace (3D) » : solide, objets tapés (en texte), section et sa nature. */
+function notesEspace(x: Espace): string[] {
+  const r = resoudre(x)
+  const l = [...(x.solide ? [latexEnTexte(latexSolide(x.solide))] : []), ...x.objets.map((o) => latexEnTexte(latexObjet(o, r)))]
+  if (x.section) {
+    const sc = scene(x, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, { x: 0, y: 0, w: 1280, h: 720 })
+    l.push(`Section par le plan ${'noms' in x.section ? x.section.noms.join('') : (x.objets.find((o) => o.id === (x.section as { plan: string }).plan)?.nom ?? '')}${sc.nature ? ` : ${sc.nature}` : ''}`)
+  }
+  return l
+}
+
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]
   if (e.genre === 'exercice') {
@@ -565,9 +586,9 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
       const l = lireFonction(c.saisie, e.p.angle)
       return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}`
     })
-  const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge' }[e.p.fond] ?? 'uni'
+  const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'espace' ? notesEspace(x) : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres]
 }

@@ -4,6 +4,7 @@ import type { Diapo, Role } from '../../lib/projection/diapos'
 import type { EtatInstruments } from './instruments'
 import { cleDiapo, clePageBlanche, nouvellePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, FondBlanc, PageBlanche, Trait, VueRepere } from '../../lib/projection/annotations'
+import type { VueEspace } from '../../lib/projection/vueEspace'
 import { vueDe } from '../../lib/projection/vue'
 import { clePageExercice } from '../../lib/projection/exerciceTableau'
 import type { PageExercice } from '../../lib/projection/exerciceTableau'
@@ -240,6 +241,18 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       }, true),
     [appliquer, diapos],
   )
+  /** Vue 3D de la page « Espace » affichée (rotation au doigt, vues, zoom), partagée avec l'autre écran au plus une fois par
+   * image (comme la vue du repère). */
+  const majEspace = useCallback(
+    (espace: VueEspace) =>
+      appliquer((e) => {
+        const cle = diapos[e.index]?.cle
+        const courante = pageBlanche(e)
+        if (!cle || !courante) return e
+        return { ...e, blanches: { ...e.blanches, [cle]: (e.blanches[cle] ?? []).map((x) => (x.id === courante.id ? { ...courante, espace } : x)) } }
+      }, true),
+    [appliquer, diapos],
+  )
   /** Page blanche affichée, lue dans l'état le plus récent (gestes rapides : sans attendre le rendu). */
   const pageBlancheActuelle = useCallback(() => pageBlancheCourante(etatRef.current, diapos), [diapos])
   /** « + Nouvelle page » : la page remplie est gardée, une page vierge (même fond, même échelle) vient juste après. */
@@ -352,6 +365,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     choisirFond,
     majPage,
     majVue,
+    majEspace,
     pageBlancheActuelle,
     nouvellePage,
     ouvrirNouvellePage,
