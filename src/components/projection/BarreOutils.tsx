@@ -13,6 +13,9 @@ export const COULEURS_STYLO = [
   { valeur: '#1d52a8', nom: 'Bleu' },
   { valeur: '#2f7a4f', nom: 'Vert' },
   { valeur: '#182430', nom: 'Noir' },
+  // Jaune des formes (maquette de la planche 5, correctif du 30/11/2026) : jaune foncé / ambre LISIBLE — contraste 3,73
+  // sur la diapo (#fbfaf7), 3,89 sur la page blanche (#fff) ; un jaune vif (#e0b000) n'y arrivait pas (< 2).
+  { valeur: '#a87900', nom: 'Jaune' },
 ]
 
 /** Surligneur : couleurs pastel posées en `multiply` (le texte noir reste noir dessous). */

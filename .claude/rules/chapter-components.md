@@ -994,16 +994,33 @@ export.
   ne se masque pas pendant la saisie. **Formes** : groupe « Formes » À LA FIN de la colonne du stylo (`ColonneDessin`) — trait
   libre (le stylo), trait droit, flèche, rectangle, ellipse, et « Carré, cercle, angle de 45° » (`OutilsLocaux.reguliere`,
   comme Maj) ; `OutilDessin` compte `ligne | fleche | rectangle | ellipse` (`estOutilForme`) ; couleur (4 du stylo + nuancier)
-  et épaisseur (3) du stylo — choisir une couleur garde la forme en main. Pas de jaune ajouté (contraste < 3 sur la diapo
-  claire ; le nuancier en donne d'autres).
+  et épaisseur (3) du stylo — choisir une couleur garde la forme en main. **Jaune** (correctif du 30/11/2026, maquette :
+  « couleurs du stylo plus le jaune ») : 5e couleur rapide du stylo, À LA FIN de `COULEURS_STYLO` (les index 0–3 du traceur
+  ne bougent pas), jaune foncé / ambre `#a87900`, nom « Jaune » — contraste 3,73 sur la diapo (#fbfaf7), 3,89 sur la page
+  blanche (un jaune vif #e0b000 : 1,94) ; les diapos restent claires (pas de fond sombre). **Colonne compacte** (vue du
+  professeur, correctif P5) : les formes y sont repliées sous un bouton « Formes ▸ » (`colonne-replier`, `aria-expanded`,
+  sous le nuancier, 2e colonne) ; ouvert, UNE rangée de 6 sous les deux colonnes (grille CSS `.projection-colonne.compacte`,
+  `grid-column: 1 / -1`) — largeur d'avant les formes (352 px, mesurée au commit bfa2cb0), aucun défilement ; ouvert
+  d'office si une forme est en main. Colonne normale (diapos) : groupe « Formes » à la fin, inchangé.
 - **Texte** : éditeur (`EditeurTexte`) posé sur la scène, agrandi dans la vue réduite du professeur (80 % de la taille réelle,
   boutons ≥ 44 px réels) : case `type="text"` sans `inputMode`, saisie jamais filtrée, focus d'office, Entrée = poser, Échap =
   fermer ; « Poser » (« Valider » en modification) ; aperçu KaTeX dans la case ET sur la diapo (pointillé bleu, là où il sera
   posé — toucher la diapo l'y déplace, sans « diapo suivante ») ; trois couleurs (bleu, rouge, noir) ; « A+ » (28 / 40 / 56 px,
-  en boucle) ; bascule **Formule** (d'office) : toute la saisie en maths (`formuleEnLatex` : `2,5` → `2{,}5`, `*` → ×, `<=`,
+  en boucle) ; **« Police : site / manuscrite »** (correctif P5, radios, `TexteTape.police`, absente = site) : manuscrite =
+  Caveat (`@fontsource/caveat` 5.3.0 exact, latin 500 / 700, SIL OFL), chargée À LA DEMANDE par `FontFace`
+  (`lib/projection/policeManuscrite.ts`, même méthode qu'OpenDyslexic : aucun `@font-face` en CSS, jamais dans le paquet
+  principal ni le précache) quand on la choisit ou qu'un texte manuscrit est affiché ; le texte simple seulement, les
+  formules restent en KaTeX ; export : PowerPoint `fontFace: 'Caveat'` (`policePptx` ; police système si elle manque),
+  images (formule, PDF) avec Caveat embarquée en data: URI (`cssPoliceManuscrite`) ; bascule **Formule** (d'office) : toute la saisie en maths (`formuleEnLatex` : `2,5` → `2{,}5`, `*` → ×, `<=`,
   `>=`, `!=`, `pi`, tirets → moins ; LaTeX accepté) ; sinon phrase en mini-syntaxe du site (`$…$`, `**gras**`, `RichText`,
   liens en texte seul) — une saisie qui contient `$` est toujours une phrase. Réglages repris au texte suivant (séance).
-  Posé = choisi. Vide en modification = retiré (annulable).
+  Posé = choisi. Vide en modification = retiré (annulable). **Place d'un nouveau texte** (correctif P5 ; avant : en bas à
+  gauche, sur le texte de la diapo) : la plus grande zone LIBRE (`plusGrandeZoneLibre`, pur : grille de 16 px, plus grand
+  rectangle de cases libres) — obstacles = lignes de texte (Range) / formules / images / figures de la scène hors calque des
+  textes posés (un fond qui couvre la scène n'en est pas un), textes posés, épingles, formes, traits, arcs, pastille /
+  colonne / barres ; cadre au-dessus de la barre du bas ; zones ≥ 320 px × la hauteur du texte d'abord ; revue pendant la
+  saisie tant que la diapo n'a pas été touchée (l'aperçu qui grandit change de zone) ; diapo pleine : la zone où il tient le
+  mieux, texte gardé entier sur la scène.
 - **Choisir, déplacer, retailler** (aucun outil en main ; sélection LOCALE) : texte touché, ou forme touchée sur son TRAIT
   (zone transparente `pointer-events: stroke` ≥ 30 px réels ; l'intérieur d'un rectangle reste la diapo) → cadre pointillé
   bleu, poignées (`objet-poignee`, `--cible`) : quatre coins (rectangle, ellipse ; coin opposé fixe), deux extrémités (trait,
@@ -1021,14 +1038,16 @@ export.
   de texte modifiable (Calibri, couleur, gras par morceau, `morceauxNatifs`), posée par-dessus l'image du stylo ; avec une
   formule = image nette dans le calque d'étiquettes (`TextesExport`, `Planche natifs`) ; PDF — tout dans l'image, plus la
   phrase en texte invisible (cherchable). Notes d'une page blanche : « Texte : … ».
-- Vérifications (30/11/2026) : `scripts/verif-projection/purs-p5.test.ts` (7 tests purs) et `verif-outils-p5.mjs` (56 vérifications, dsf 3 : rangement,
+- Vérifications (30/11/2026) : `scripts/verif-projection/purs-p5.test.ts` (10 tests purs) et `verif-outils-p5.mjs` (74 vérifications, dsf 3 : rangement,
   T, saisie gardée, aperçu, ancrage, Entrée, déplacer, retailler, Ctrl+Z, phrase avec gras / virgule / « − », double clic,
   couleur, A+, formes et Maj, gomme entière + Ctrl+Z, stylo intact, sélection par le bord, poignée, Suppr, toucher ailleurs,
-  rechargement, page blanche, PowerPoint (texte modifiable relu dans le XML) et PDF, double toucher, deux écrans) ; suites
-  d'avant relancées une par une, toutes sans échec (`outils-o` 98, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18,
-  `verif-tailles` 95, `verif-gabarits-p1` 82, `verif-traceur-p2` 85, `verif-traceur-p3` 107, `verif-traceur-3d` 70). Limite :
-  dans la vue du professeur, la colonne compacte (avec les formes) couvre le haut gauche de la diapo tant qu'elle est ouverte
-  (elle se replie au premier trait).
+  rechargement, page blanche, PowerPoint (texte modifiable relu dans le XML) et PDF, double toucher, deux écrans ; correctifs
+  P5 : colonne compacte ≤ 352 px fermée et ouverte, sans défilement, cibles ≥ 44 ; jaune présent, nommé, contraste ≥ 3 ;
+  police manuscrite appliquée, fichier non chargé sans ce choix, « Caveat » dans le XML du PowerPoint ; nouveau texte
+  disjoint du texte de la diapo et des textes posés, entier sur la scène, sur la diapo la plus remplie de texte et sur la
+  diapo à figure) ; suites d'avant relancées une par une, toutes sans échec (`outils-o` 98, `verif-ecran-blanc` 83,
+  `verif-deux-ecrans` 18, `verif-tailles` 95, `verif-gabarits-p1` 82, `verif-traceur-p2` 85, `verif-traceur-p3` 107,
+  `verif-traceur-3d` 81).
 
 ## Page d'un générateur `/entrainement/:chantier/:generatorId` (refonte du 22/11/2026)
 

@@ -4,6 +4,9 @@
  * retaillé, rouvert par double clic / double toucher, couleur, A+, phrase avec gras), formes de la palette du stylo
  * (rectangle, cercle avec Maj, flèche, trait droit ; déplacées, retaillées, retirées, gommées entières), annuler,
  * rechargement, page blanche, export PowerPoint (texte modifiable) / PDF, deux écrans, toucher, outils d'avant intacts.
+ * Correctifs P5 (30/11/2026) : colonne compacte du professeur pas plus large qu'avant les formes (« Formes ▸ »), jaune
+ * lisible (contraste ≥ 3), « Police : site / manuscrite » (Caveat chargée à la demande, PowerPoint « Caveat »), nouveau
+ * texte posé dans la plus grande zone libre (jamais sur le texte de la diapo).
  * Captures en dsf 3. NON importé par l'application.
  * Usage : node scripts/verif-projection/verif-outils-p5.mjs <build> <dossier des captures>
  */
@@ -66,6 +69,42 @@ async function reveiller(p) {
   await p.mouse.move(650, 310)
   await p.waitForTimeout(150)
 }
+/** Boîtes (px logiques) des lignes de texte et des formules de la diapo principale (Range, comme `ancreLibre`). */
+function boitesTexteDiapo(p, figures = true) {
+  return p.evaluate((figures) => {
+    const s = document.querySelector('.projection-scene--principale .projection-scene-cadre').getBoundingClientRect()
+    const k = s.width / 1280
+    const diapo = document.querySelector('.projection-scene--principale .diapo')
+    const res = []
+    const ajouter = (r) => r.width > 1 && r.height > 1 && res.push({ x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k })
+    const parcours = document.createTreeWalker(diapo, NodeFilter.SHOW_TEXT)
+    const plage = document.createRange()
+    for (let n = parcours.nextNode(); n; n = parcours.nextNode()) {
+      if (!n.textContent.trim()) continue
+      plage.selectNodeContents(n)
+      for (const r of plage.getClientRects()) ajouter(r)
+    }
+    diapo.querySelectorAll(figures ? '.katex, img, svg' : '.katex').forEach((e) => ajouter(e.getBoundingClientRect()))
+    return res.filter((b) => b.x < 1280 && b.y < 720 && b.x + b.w > 0 && b.y + b.h > 0)
+  }, figures)
+}
+const chevauche = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+/** Fichiers de la police manuscrite (Caveat) demandés par la page. */
+const fichiersCaveat = (p) => p.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /caveat/i.test(n)))
+/** Rapport de contraste WCAG (couleurs « rgb(…) » ou « #rrggbb »). */
+function contrasteWcag(a, b) {
+  const rgb = (c) => (c.startsWith('#') ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number))
+  const lum = (c) => {
+    const [r, g, bl] = rgb(c).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [x, y] = [lum(a), lum(b)]
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+}
+/** Largeur (px CSS) de la colonne compacte de la vue du professeur au commit bfa2cb0 (avant les formes), mesurée le
+ * 30/11/2026 avec la même vue (1 280 × 720, « 4e/fonction-second-degre », pastille ouverte) : 352 px, compacte. */
+const LARGEUR_COLONNE_AVANT_FORMES = 352
+
 async function prendreForme(p, nom) {
   if ((await p.locator('.projection-colonne').count()) === 0) await p.locator('.projection-pastille').click()
   await p.getByRole('button', { name: nom, exact: true }).click()
@@ -95,6 +134,12 @@ try {
   verifier((await page.locator('.posee-champ').inputValue()) === 'f(x) = (x-1)^2 - 4', 'Saisie gardée telle quelle (rien filtré)')
   verifier((await page.locator('.posee-apercu-case .katex').count()) === 1 && (await page.locator('.posee-texte.apercu .katex').count()) === 1, 'Aperçu KaTeX dans la case et sur la diapo (pointillé)')
   verifier((await pluspetiteCible(page, '.posee-editeur button, .posee-champ')) >= 44, `Cibles de l’éditeur ≥ 44 px (${await pluspetiteCible(page, '.posee-editeur button, .posee-champ')})`)
+  {
+    const g = await boiteLogique(page, '.posee-texte.apercu')
+    const prises = (await boitesTexteDiapo(page)).filter((b) => chevauche(b, g))
+    verifier(g && prises.length === 0, `Texte posé d’office dans une zone libre : aucun texte de la diapo dessous (${g && [g.x, g.y, g.w, g.h].map(Math.round).join(',')} ; ${prises.length} chevauchement(s))`)
+  }
+  verifier((await fichiersCaveat(page)).length === 0 && (await page.getByRole('radio', { name: 'site', exact: true }).getAttribute('aria-checked')) === 'true', 'Police : « site » d’office, police manuscrite PAS téléchargée')
   // Toucher la diapo : le texte sera posé là ; pas de diapo suivante.
   const [ax, ay] = await ecran(page, [700, 560])
   await page.mouse.click(ax, ay)
@@ -137,9 +182,17 @@ try {
   if (formuleActive === 'true') await page.locator('.posee-formule').click()
   await page.locator('.posee-champ').fill('forme **canonique** : $x=2,5$ et plus')
   await page.locator('.posee-champ').fill('forme **canonique** − 2,5')
+  await page.getByRole('radio', { name: 'manuscrite', exact: true }).click()
+  await page.waitForTimeout(600)
+  verifier((await fichiersCaveat(page)).length >= 1, `« manuscrite » : police chargée à ce moment-là (${(await fichiersCaveat(page)).map((n) => n.split('/').pop()).join(', ')})`)
+  await capture(page, CAPTURES, '1b-police-manuscrite')
   await page.getByRole('button', { name: 'Poser', exact: true }).click()
   await page.waitForTimeout(400)
   const phrase = page.locator('.posee-texte:not(.apercu)').nth(1)
+  {
+    const police = await phrase.evaluate((e) => [getComputedStyle(e).fontFamily, document.fonts.check(`500 40px Caveat`), getComputedStyle(e.querySelector('strong, b')).fontFamily])
+    verifier(/^"?Caveat/.test(police[0]) && police[1], `Phrase en police manuscrite appliquée et chargée (${police[0]} ; prête : ${police[1]})`)
+  }
   verifier((await phrase.locator('strong, b').count()) === 1 && (await phrase.locator('.katex').count()) === 0, 'Phrase posée : gras rendu, pas de KaTeX')
   verifier((await phrase.innerText()).includes('2,5') && (await phrase.innerText()).includes('−'), `Phrase : virgule décimale et « − » gardés (${await phrase.innerText()})`)
 
@@ -172,7 +225,17 @@ try {
   verifier((await pluspetiteCible(page, '.colonne-formes button')) >= 44, 'Boutons des formes ≥ 44 px')
   await page.getByRole('button', { name: 'Stylo rouge', exact: true }).click()
   await prendreForme(page, 'Rectangle')
-  await capture(page, CAPTURES, '3-palette-formes')
+  {
+    const jaune = page.getByRole('button', { name: 'Stylo jaune', exact: true })
+    const [c, fond] = await jaune.evaluate((b) => [getComputedStyle(b).getPropertyValue('--c').trim(), getComputedStyle(document.querySelector('.projection-scene--principale .diapo')).backgroundColor])
+    const k = contrasteWcag(c, fond)
+    verifier((await jaune.count()) === 1 && k >= 3 && contrasteWcag(c, '#ffffff') >= 3, `Jaune dans la palette des formes, nom « jaune », contraste ${k.toFixed(2)} sur la diapo (${fond}), ${contrasteWcag(c, '#ffffff').toFixed(2)} sur la page blanche`)
+    await jaune.click()
+    await page.waitForTimeout(100)
+    verifier(/Rectangle jaune/.test(await page.locator('.projection-pastille').getAttribute('aria-label')), 'Jaune choisi : la forme reste en main (pastille « Rectangle jaune »)')
+    await capture(page, CAPTURES, '3-palette-formes')
+    await page.getByRole('button', { name: 'Stylo rouge', exact: true }).click()
+  }
   await glisser(page, [300, 300], [500, 400])
   verifier((await page.locator('.projection-colonne').count()) === 0, 'Palette repliée au premier glisser')
   const bord = await encre(page, [300, 350])
@@ -295,6 +358,7 @@ try {
       const xml = liste.map((l) => execFileSync('unzip', ['-p', chemin, l]).toString()).join('\n')
       verifier(/<a:t>canonique<\/a:t>/.test(xml) && /b="1"[^>]*>(?:(?!<\/a:r>).)*<a:t>canonique/s.test(xml), 'PowerPoint : la phrase est une zone de texte modifiable (gras compris)')
       verifier(!xml.includes('(x-1)^2'), 'PowerPoint : la formule est dans l’image (pas de texte LaTeX brut)')
+      verifier(/typeface="Caveat"(?:(?!<\/a:r>).)*<a:t>canonique/s.test(xml), 'PowerPoint : la phrase manuscrite nomme la police « Caveat »')
     } else {
       const txt = execFileSync('pdftotext', [chemin, '-']).toString()
       verifier(txt.includes('canonique'), 'PDF : la phrase reste cherchable (texte invisible)')
@@ -332,6 +396,55 @@ try {
 verifier(t.erreurs.length === 0, `Toucher : 0 erreur console (${t.erreurs.slice(0, 3).join(' | ')})`)
 await t.ctx.close()
 
+// ---------- place d'un nouveau texte sur une diapo chargée (correctif P5) ----------
+const z = await contexte(browser, { dsf: 3 })
+try {
+  await projeter(z.page, CHAPITRE)
+  // Deux diapos chargées parmi les premières : la plus remplie de TEXTE, et la plus remplie tout compris (figure).
+  const releve = []
+  for (let i = 0; i < 10; i++) {
+    const aire = (l) => l.reduce((s, b) => s + b.w * b.h, 0)
+    releve.push({ n: await compteurDiapo(z.page), texte: aire(await boitesTexteDiapo(z.page, false)), tout: aire(await boitesTexteDiapo(z.page)) })
+    await z.page.keyboard.press('ArrowRight')
+    await z.page.waitForTimeout(250)
+  }
+  const parTexte = releve.reduce((m, r) => (r.texte > m.texte ? r : m))
+  const parTout = releve.reduce((m, r) => (r.tout > m.tout ? r : m))
+  for (const [cas, cible] of [['texte', parTexte], ['figure', parTout]]) {
+    const numero = (c) => parseInt(c, 10)
+    for (let i = 0; i < 20 && (await compteurDiapo(z.page)) !== cible.n; i++) {
+      await z.page.keyboard.press(numero(await compteurDiapo(z.page)) > numero(cible.n) ? 'ArrowLeft' : 'ArrowRight')
+      await z.page.waitForTimeout(200)
+    }
+    await z.page.waitForTimeout(400)
+    const texteDiapo = await boitesTexteDiapo(z.page)
+    // L'ancienne place (en bas à gauche, 120 ; 560) tombait-elle sur le texte de cette diapo ?
+    const ancienne = texteDiapo.some((b) => chevauche(b, { x: 120, y: 560, w: 300, h: 50 }))
+    const poses = []
+    for (const saisie of ['f(x) = a(x-p)^2 + q', 'y_S = f(x_S)']) {
+      await z.page.keyboard.press('t')
+      await z.page.waitForTimeout(250)
+      await z.page.keyboard.type(saisie)
+      await z.page.waitForTimeout(250)
+      const g = await boiteLogique(z.page, '.posee-texte.apercu')
+      const sur = texteDiapo.filter((b) => chevauche(b, g)).length
+      const surPose = poses.filter((b) => chevauche(b, g)).length
+      const entier = g && g.x >= 0 && g.y >= 0 && g.x + g.w <= 1280 && g.y + g.h <= 720
+      verifier(g && sur === 0 && surPose === 0 && entier, `Diapo chargée (${cas}, ${cible.n.replace(/\s+/g, '')}, ${texteDiapo.length} boîtes${ancienne ? ', ancienne place occupée' : ''}) : « ${saisie} » posé d’office hors du texte de la diapo et des textes déjà posés, entier sur la scène (${g && [g.x, g.y, g.w, g.h].map(Math.round).join(',')})`)
+      await z.page.keyboard.press('Enter')
+      await z.page.waitForTimeout(300)
+      poses.push(await boiteLogique(z.page, '.posee-texte.choisi'))
+      await z.page.keyboard.press('Escape')
+    }
+    await capture(z.page, CAPTURES, `9-zone-libre-${cas}`)
+  }
+  verifier((await fichiersCaveat(z.page)).length === 0, 'Sans le choix « manuscrite » : fichier de la police jamais chargé')
+} catch (e) {
+  verifier(false, `Exception zone libre : ${e.message}`)
+}
+verifier(z.erreurs.length === 0, `Zone libre : 0 erreur console (${z.erreurs.slice(0, 3).join(' | ')})`)
+await z.ctx.close()
+
 // ---------- deux écrans : la classe ne voit que ce qui est posé ----------
 const d = await contexte(browser, { dsf: 3 })
 try {
@@ -356,9 +469,28 @@ try {
   await prof.keyboard.press('Escape')
   await prof.keyboard.press('s')
   await prof.locator('.prof-scene-zone .projection-pastille').click()
+  await prof.waitForTimeout(300)
+  const colonne = prof.locator('.prof-scene-zone .projection-colonne')
+  const largeurFermee = (await colonne.boundingBox()).width
+  verifier(
+    (await colonne.getAttribute('class')).includes('compacte') && largeurFermee <= LARGEUR_COLONNE_AVANT_FORMES + 0.5,
+    `Vue du professeur : colonne compacte pas plus large qu’avant les formes (${largeurFermee} ≤ ${LARGEUR_COLONNE_AVANT_FORMES} px)`,
+  )
+  const replier = prof.getByRole('button', { name: 'Formes', exact: true })
+  verifier((await replier.getAttribute('aria-expanded')) === 'false' && (await prof.getByRole('button', { name: 'Ellipse', exact: true }).count()) === 0, 'Colonne compacte : formes repliées sous « Formes ▸ »')
+  await replier.click()
+  await prof.waitForTimeout(200)
+  const largeurOuverte = (await colonne.boundingBox()).width
+  verifier(largeurOuverte <= LARGEUR_COLONNE_AVANT_FORMES + 0.5 && (await replier.getAttribute('aria-expanded')) === 'true', `« Formes ▸ » ouvert : même largeur (${largeurOuverte} px)`)
+  const sansDefiler = await colonne.evaluate((c) => {
+    const r = c.getBoundingClientRect()
+    return c.scrollHeight <= c.clientHeight + 1 && [...c.querySelectorAll('.colonne-formes button')].every((b) => b.getBoundingClientRect().bottom <= r.bottom + 0.5)
+  })
+  verifier(sansDefiler, '« Formes ▸ » ouvert : toutes les formes visibles, sans défilement')
+  verifier((await pluspetiteCible(prof, '.prof-scene-zone .projection-colonne button')) >= 44, `Colonne compacte : cibles ≥ 44 px (${await pluspetiteCible(prof, '.prof-scene-zone .projection-colonne button')})`)
+  await capture(prof, CAPTURES, '7b-colonne-compacte-formes')
   await prof.getByRole('button', { name: 'Stylo rouge', exact: true }).click()
   await prof.getByRole('button', { name: 'Ellipse', exact: true }).click()
-  // (la colonne compacte couvre le haut à gauche de la diapo du professeur : on trace à droite)
   await glisser(prof, [820, 450], [1100, 600], { scene: '.prof-scene' })
   await prof.waitForTimeout(500)
   verifier((await encre(classe, [1100, 525], 10, 'canvas.projection-annotations:not(.projection-annotations--fluo):not(.projection-annotations--courbes)')).rouge > 5, 'Forme tracée chez le professeur reçue au tableau')

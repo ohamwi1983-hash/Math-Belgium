@@ -668,7 +668,8 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 }
 .colonne-groupe { display: flex; flex-direction: column; gap: 4px; }
 /* Hauteur insuffisante : deux colonnes côte à côte (stylo + fluo | trait, gomme, annuler, effacer, nuancier). */
-.projection-colonne.compacte { flex-direction: row; align-items: flex-start; gap: 10px; }
+/* Grille de deux colonnes (correctif P5) : la rangée des formes, ouverte par « Formes ▸ », passe dessous, sur toute la largeur. */
+.projection-colonne.compacte { display: grid; grid-template-columns: auto auto; align-items: start; column-gap: 10px; row-gap: 6px; }
 .projection-colonne.compacte .colonne-groupe:first-child .colonne-grille { grid-template-columns: repeat(4, 44px); }
 .projection-colonne[hidden], .projection-nuancier[hidden] { display: none; }
 .colonne-nom { margin: 4px 0 0; text-align: center; font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #6b7a86; }
@@ -683,6 +684,10 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 }
 .colonne-nuancier:hover { background: #eef2f5; }
 .colonne-nuancier.actif { background: #182430; border-color: #182430; color: #fff; }
+/* Colonne compacte (correctif P5) : « Formes ▸ » sous le nuancier ; la rangée des formes s'ouvre sous les deux colonnes. */
+.colonne-replier { margin-top: 4px; }
+.colonne-replier.ouvert { background: #eef2f5; }
+.projection-colonne.compacte > .colonne-formes { grid-column: 1 / -1; grid-template-columns: repeat(6, 44px); justify-content: start; padding-top: 6px; border-top: 1px solid #e4eaee; }
 .colonne-nuancier:focus-visible, .nuancier-case:focus-visible, .menu-fond-choix:focus-visible, .eq-bouton:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
 .projection-nuancier {
   position: absolute; left: 176px; bottom: calc(var(--bas, 68px) + 64px); z-index: 6; width: max-content; max-width: calc(100% - 184px);

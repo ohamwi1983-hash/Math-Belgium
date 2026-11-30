@@ -99,6 +99,45 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
   const choisirFluo = (c: string) => setOutils((o) => ({ ...o, outil: 'fluo', fluo: c }))
   const stylos = [...COULEURS_STYLO, ...recentes.stylo.map((c) => ({ valeur: c, nom: 'Couleur choisie' }))]
   const fluos = [...COULEURS_FLUO, ...recentes.fluo.map((c) => ({ valeur: c, nom: 'Couleur choisie' }))]
+  // Colonne compacte : formes repliées (ouvertes d'office si une forme est en main).
+  const [formesOuvertes, setFormesOuvertes] = useState(() => estOutilForme(outils.outil))
+  const boutonsFormes = (
+    <>
+      <button
+        type="button"
+        className={`projection-outil${outils.outil === 'stylo' ? ' actif' : ''}`}
+        aria-label="Trait libre"
+        aria-pressed={outils.outil === 'stylo'}
+        title="Trait libre (le stylo)"
+        onClick={() => setOutils((o) => ({ ...o, outil: 'stylo' }))}
+      >
+        <Pictogramme nom="crayon" />
+      </button>
+      {SORTES_FORMES.map((f) => (
+        <button
+          key={f}
+          type="button"
+          className={`projection-outil${outils.outil === f ? ' actif' : ''}`}
+          aria-label={NOMS_FORMES[f]}
+          aria-pressed={outils.outil === f}
+          title={`${NOMS_FORMES[f]} : glisser sur la diapo (Maj : ${f === 'rectangle' ? 'carré' : f === 'ellipse' ? 'cercle' : 'angle de 45°'})`}
+          onClick={() => setOutils((o) => ({ ...o, outil: o.outil === f ? 'stylo' : f }))}
+        >
+          <PictoBlanc nom={PICTO_FORME[f]} />
+        </button>
+      ))}
+      <button
+        type="button"
+        className={`projection-outil${outils.reguliere ? ' actif' : ''}`}
+        aria-label="Carré, cercle, angle de 45°"
+        aria-pressed={!!outils.reguliere}
+        title="Carré, cercle, trait à 45° (comme Maj au clavier)"
+        onClick={() => setOutils((o) => ({ ...o, reguliere: !o.reguliere }))}
+      >
+        <PictoBlanc nom="forme-reguliere" />
+      </button>
+    </>
+  )
   return (
     <>
       <div
@@ -192,48 +231,38 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
         >
           <Pictogramme nom="nuancier" taille={18} /> Nuancier
         </button>
-        </div>
-        {/* Formes (planche 5 de « projection 2 ») : À LA FIN de la colonne ; couleur et épaisseur du stylo choisies au-dessus. */}
-        <div className="colonne-groupe colonne-formes">
-        <p className="colonne-nom" aria-hidden="true">
-          Formes
-        </p>
-        <div className="colonne-grille">
-          <button
-            type="button"
-            className={`projection-outil${outils.outil === 'stylo' ? ' actif' : ''}`}
-            aria-label="Trait libre"
-            aria-pressed={outils.outil === 'stylo'}
-            title="Trait libre (le stylo)"
-            onClick={() => setOutils((o) => ({ ...o, outil: 'stylo' }))}
-          >
-            <Pictogramme nom="crayon" />
-          </button>
-          {SORTES_FORMES.map((f) => (
+        {compacte && (
+          <>
             <button
-              key={f}
               type="button"
-              className={`projection-outil${outils.outil === f ? ' actif' : ''}`}
-              aria-label={NOMS_FORMES[f]}
-              aria-pressed={outils.outil === f}
-              title={`${NOMS_FORMES[f]} : glisser sur la diapo (Maj : ${f === 'rectangle' ? 'carré' : f === 'ellipse' ? 'cercle' : 'angle de 45°'})`}
-              onClick={() => setOutils((o) => ({ ...o, outil: o.outil === f ? 'stylo' : f }))}
+              className={`colonne-nuancier colonne-replier${formesOuvertes ? ' ouvert' : ''}`}
+              aria-expanded={formesOuvertes}
+              aria-controls={`${id}-formes`}
+              aria-label="Formes"
+              title="Formes : trait droit, flèche, rectangle, ellipse"
+              onClick={() => setFormesOuvertes((x) => !x)}
             >
-              <PictoBlanc nom={PICTO_FORME[f]} />
+              Formes <span aria-hidden="true">{formesOuvertes ? '▾' : '▸'}</span>
             </button>
-          ))}
-          <button
-            type="button"
-            className={`projection-outil${outils.reguliere ? ' actif' : ''}`}
-            aria-label="Carré, cercle, angle de 45°"
-            aria-pressed={!!outils.reguliere}
-            title="Carré, cercle, trait à 45° (comme Maj au clavier)"
-            onClick={() => setOutils((o) => ({ ...o, reguliere: !o.reguliere }))}
-          >
-            <PictoBlanc nom="forme-reguliere" />
-          </button>
+          </>
+        )}
         </div>
-        </div>
+        {compacte && formesOuvertes && (
+          <div id={`${id}-formes`} className="colonne-grille colonne-formes" role="group" aria-label="Formes">
+            {boutonsFormes}
+          </div>
+        )}
+        {/* Formes (planche 5 de « projection 2 ») : À LA FIN de la colonne ; couleur et épaisseur du stylo choisies au-dessus.
+            Colonne compacte (vue du professeur) : repliées sous « Formes ▸ » (2e colonne), ouvertes en UNE rangée sous les deux
+            colonnes — la colonne garde sa largeur d'avant les formes et ne défile pas (correctif P5). */}
+        {!compacte && (
+          <div className="colonne-groupe colonne-formes">
+            <p className="colonne-nom" aria-hidden="true">
+              Formes
+            </p>
+            <div className="colonne-grille">{boutonsFormes}</div>
+          </div>
+        )}
       </div>
       {outils.nuancier && (
         <Nuancier

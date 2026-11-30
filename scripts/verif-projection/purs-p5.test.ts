@@ -3,20 +3,25 @@
 //   npx esbuild scripts/verif-projection/purs-p5.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=<tmp>/p5.mjs && node <tmp>/p5.mjs
 import assert from 'node:assert/strict'
 import {
+  ancreDansZone,
   boiteForme,
+  chevauche,
   distanceForme,
   formeDepuisGlisser,
   formuleEnLatex,
   formeTropPetite,
   morceauxNatifs,
+  plusGrandeZoneLibre,
   poigneesForme,
+  policePptx,
   renduTexte,
   retaillerForme,
   tailleSuivante,
   texteSimple,
   TAILLES_TEXTE,
 } from '../../src/lib/projection/posees'
-import type { Forme } from '../../src/lib/projection/posees'
+import type { Boite, Forme } from '../../src/lib/projection/posees'
+import { contraste } from '../../src/lib/projection/couleurs'
 
 let n = 0
 function test(nom: string, f: () => void) {
@@ -95,6 +100,43 @@ test('poignées et retailler : le coin opposé reste, Maj = carré', () => {
   const l = forme({ forme: 'ligne', x0: 0, y0: 0, x1: 100, y1: 0 })
   assert.deepEqual(retaillerForme(l, 'a', [-50, 20]), { ...l, x0: -50, y0: 20, x1: 100, y1: 0 })
   assert.ok(formeTropPetite(forme({ x1: 103, y1: 102 })) && !formeTropPetite(r))
+})
+
+// ---------- correctifs P5 (30/11/2026) ----------
+
+test('jaune des formes lisible : contraste ≥ 3 sur la diapo et sur la page blanche', () => {
+  assert.ok(contraste('#a87900') >= 3, `diapo : ${contraste('#a87900')}`)
+  assert.ok(contraste('#a87900', '#ffffff') >= 3)
+  assert.ok(contraste('#e0b000') < 3)
+})
+
+test('police : PowerPoint nomme Caveat pour un texte manuscrit, Calibri sinon', () => {
+  assert.equal(policePptx({ police: 'manuscrite' }), 'Caveat')
+  assert.equal(policePptx({ police: 'site' }), 'Calibri')
+  assert.equal(policePptx({}), 'Calibri')
+})
+
+test('place d’un nouveau texte : plus grande zone libre, hors du texte de la diapo', () => {
+  const cadre: Boite = { x: 16, y: 12, w: 1248, h: 636 }
+  // Vide : tout le cadre.
+  assert.deepEqual(plusGrandeZoneLibre([], cadre), { x: 16, y: 12, w: 1248, h: 624 })
+  // Diapo chargée : titre en haut, lignes de texte jusqu'en bas à gauche, figure à droite ; le bas droit est libre.
+  const diapo: Boite[] = [
+    { x: 130, y: 60, w: 700, h: 70 },
+    ...Array.from({ length: 7 }, (_, i) => ({ x: 130, y: 160 + i * 64, w: 640, h: 44 })),
+    { x: 860, y: 140, w: 360, h: 300 },
+  ]
+  const z = plusGrandeZoneLibre(diapo, cadre, { minL: 320, minH: 76 })!
+  assert.ok(z && !diapo.some((b) => chevauche(b, z)), JSON.stringify(z))
+  assert.ok(z.w >= 320 && z.h >= 76)
+  const [x, y] = ancreDansZone(z)
+  const texte = { x, y, w: 300, h: 50 }
+  assert.ok(!diapo.some((b) => chevauche(b, texte)))
+  // Avec un texte déjà posé dans cette zone, le suivant va ailleurs (toujours sans chevaucher).
+  const z2 = plusGrandeZoneLibre([...diapo, texte], cadre, { minL: 320, minH: 76 })!
+  assert.ok(z2 && !chevauche(z2, texte) && !diapo.some((b) => chevauche(b, z2)))
+  // Tout pris : null.
+  assert.equal(plusGrandeZoneLibre([{ x: 0, y: 0, w: 1280, h: 720 }], cadre), null)
 })
 
 console.log(`\n${n} tests réussis.`)

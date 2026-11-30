@@ -1,13 +1,16 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { MathInline, ModeLiensChapitre, RichText } from '../Math'
 import type { Role } from '../../lib/projection/diapos'
 import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import {
+  ancreDansZone,
   borneTaille,
   boiteForme,
   COULEURS_TEXTE,
   deplacerForme,
+  estManuscrit,
   nomTaille,
+  plusGrandeZoneLibre,
   pointeFleche,
   poigneesForme,
   renduTexte,
@@ -15,7 +18,8 @@ import {
   TAILLES_TEXTE,
   tailleSuivante,
 } from '../../lib/projection/posees'
-import type { Forme, Poignee, TexteTape } from '../../lib/projection/posees'
+import type { Boite, Forme, Poignee, PoliceTexte, TexteTape } from '../../lib/projection/posees'
+import { chargerPoliceManuscrite } from '../../lib/projection/policeManuscrite'
 import { transfoPage, versEcran, versPage } from '../../lib/projection/vue'
 import type { Transfo } from '../../lib/projection/vue'
 import type { OutilsLocaux } from './BarreOutils'
@@ -45,7 +49,9 @@ const copie = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T
 const borne = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 
 /** Réglages du dernier texte posé (couleur, taille, formule) : repris au suivant, le temps de la séance. */
-const derniers = { couleur: COULEURS_TEXTE[0].valeur, taille: TAILLES_TEXTE[1], formule: true }
+const derniers: { couleur: string; taille: number; formule: boolean; police: PoliceTexte } = { couleur: COULEURS_TEXTE[0].valeur, taille: TAILLES_TEXTE[1], formule: true, police: 'site' }
+/** Classe d'un texte posé : `manuscrite` = Caveat pour le texte simple (les formules restent en KaTeX). */
+const classePolice = (t: Pick<TexteTape, 'police'>) => (estManuscrit(t) ? ' manuscrite' : '')
 
 /** Rendu d'un texte tapé (écran, aperçu, export) : formule KaTeX ou phrase (mini-syntaxe du site, liens en texte seul). */
 export function ContenuTexte({ t }: { t: Pick<TexteTape, 'saisie' | 'formule'> }) {
@@ -70,7 +76,7 @@ export function TextesExport({ elements, page, garder = () => true }: { elements
         .map((x) => {
           const [left, top] = versEcran(t, [x.x, x.y])
           return (
-            <div key={x.id} className="posee-texte" style={{ left, top, color: x.couleur, fontSize: x.taille }}>
+            <div key={x.id} className={`posee-texte${classePolice(x)}`} style={{ left, top, color: x.couleur, fontSize: x.taille }}>
               <ContenuTexte t={x} />
             </div>
           )
@@ -109,6 +115,7 @@ export function CalquePosees({
   const geste = useRef<Geste | null>(null)
   const dernierToucher = useRef<{ id: string; t: number } | null>(null)
   const refs = useRef(new Map<string, HTMLDivElement>())
+  const calque = useRef<HTMLDivElement>(null)
   const [, setMesure] = useState(0)
   const t = transfoPage(blanche)
   const tRef = useRef<Transfo>(t)
@@ -140,6 +147,17 @@ export function CalquePosees({
     if (choix && estTexte(choix)) setMesure((m) => m + 1)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [choix && estTexte(choix) ? `${choix.saisie}|${choix.taille}|${choix.formule}` : ''])
+
+  // Texte manuscrit posé (ici, reçu de l'autre fenêtre, rechargé) : Caveat chargée à la demande, puis le cadre est remesuré.
+  const avecManuscrit = textes.some(estManuscrit)
+  useEffect(() => {
+    if (!avecManuscrit) return
+    let vivant = true
+    void chargerPoliceManuscrite().then(() => vivant && setMesure((m) => m + 1))
+    return () => {
+      vivant = false
+    }
+  }, [avecManuscrit])
 
   // Clavier (sélection) : Échap = ne plus rien choisir, Suppr / Retour arrière = retirer (annulable). Capture : avant les
   // raccourcis de la projection (Retour arrière = diapo précédente, Échap = vue d'ensemble).
@@ -336,7 +354,7 @@ export function CalquePosees({
   const sw = Math.max(30 / Math.max(echelle, 0.01), 18)
 
   return (
-    <div className="calque-posees" data-libre={libre ? '' : undefined} style={{ ['--cible' as string]: `${cible}px` }}>
+    <div ref={calque} className="calque-posees" data-libre={libre ? '' : undefined} style={{ ['--cible' as string]: `${cible}px` }}>
       {/* Formes : zones de toucher transparentes le long du trait (la forme elle-même est peinte avec les traits). */}
       {libre && formes.length > 0 && (
         <svg className="posee-touchers" width={LARGEUR} height={HAUTEUR} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} aria-hidden="true">
@@ -355,7 +373,7 @@ export function CalquePosees({
               if (n) refs.current.set(x.id, n)
               else refs.current.delete(x.id)
             }}
-            className={`posee-texte projection-interactif${x.id === choisi ? ' choisi' : ''}`}
+            className={`posee-texte projection-interactif${classePolice(x)}${x.id === choisi ? ' choisi' : ''}`}
             data-posee=""
             data-texte-id={x.id}
             data-tex={texDe(x)}
@@ -378,7 +396,7 @@ export function CalquePosees({
           echelle={echelle}
           cible={cible}
           versDiapo={versDiapo}
-          ancreDepart={() => ancreLibre(textes, t)}
+          ancreDepart={(taille, largeur, hauteur) => ancreLibre(calque.current, elements, t, versDiapo, taille, largeur, hauteur) ?? ancreSecours(textes, t)}
           poser={(v, ancre) => {
             const cle = pageRef.current
             if (enEdition) {
@@ -396,7 +414,7 @@ export function CalquePosees({
               annotations.ajouter(cle, { genre: 'texte', id, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, ...v })
               setChoisi(id)
             }
-            Object.assign(derniers, { couleur: v.couleur, taille: v.taille, formule: v.formule })
+            Object.assign(derniers, { couleur: v.couleur, taille: v.taille, formule: v.formule, police: v.police ?? 'site' })
             setOutils?.((o) => ({ ...o, texte: false }))
           }}
           fermer={() => setOutils?.((o) => ({ ...o, texte: false }))}
@@ -419,8 +437,59 @@ function ptsEcran(f: Pick<Forme, 'x0' | 'y0' | 'x1' | 'y1'>, t: Transfo) {
   return { x0: a[0], y0: a[1], x1: b[0], y1: b[1] }
 }
 
-/** Place d'un nouveau texte : en bas à gauche de la zone de contenu, empilé vers le haut, jamais sur un autre texte. */
-function ancreLibre(textes: TexteTape[], t: Transfo): P {
+/**
+ * Place d'un nouveau texte (correctif P5) : dans la plus grande zone LIBRE de la scène — mesurée sur les boîtes des
+ * textes, formules et figures de la diapo, des annotations déjà là (textes posés, épingles, formes, traits) et des
+ * boutons qui couvrent la scène (pastille, barres), au-dessus de la barre du bas. null : rien à mesurer.
+ */
+function ancreLibre(calque: HTMLElement | null, elements: ElementAnnotation[], t: Transfo, versDiapo: (cx: number, cy: number) => P, taille: number, largeur = 0, hauteur = 0): P | null {
+  const scene = calque?.closest('.projection-scene-diapo')
+  if (!scene) return null
+  const obstacles: Boite[] = []
+  const ajouterRect = (r: DOMRect) => {
+    if (r.width < 1 || r.height < 1) return
+    const [x0, y0] = versDiapo(r.left, r.top)
+    const [x1, y1] = versDiapo(r.right, r.bottom)
+    const [w, h] = [Math.abs(x1 - x0), Math.abs(y1 - y0)]
+    // Fond (quadrillage, repère, scène 3D, canvas des traits) : couvre toute la scène, ce n'est pas un obstacle.
+    if (w > LARGEUR * 0.8 && h > HAUTEUR * 0.8) return
+    obstacles.push({ x: Math.min(x0, x1), y: Math.min(y0, y1), w, h })
+  }
+  const ajouterPage = (x0: number, y0: number, x1: number, y1: number, marge: number) => {
+    const [a, b] = [versEcran(t, [x0, y0]), versEcran(t, [x1, y1])]
+    obstacles.push({ x: Math.min(a[0], b[0]) - marge, y: Math.min(a[1], b[1]) - marge, w: Math.abs(b[0] - a[0]) + 2 * marge, h: Math.abs(b[1] - a[1]) + 2 * marge })
+  }
+  // Contenu de la diapo (ou de la page d'exercice, des objets d'une page blanche, des épingles) : chaque ligne de texte
+  // (Range), formules, images, figures, ateliers — hors calque des textes posés (ajoutés ci-dessous).
+  const horsCalques = (n: Node) => !(n instanceof Element ? n : n.parentElement)?.closest('.calque-posees')
+  const parcours = document.createTreeWalker(scene, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent?.trim() && horsCalques(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) })
+  const plage = document.createRange()
+  for (let n = parcours.nextNode(); n; n = parcours.nextNode()) {
+    plage.selectNodeContents(n)
+    for (const r of Array.from(plage.getClientRects())) ajouterRect(r)
+  }
+  scene.querySelectorAll('img, svg, canvas, video, iframe, .katex, .diapo-atelier').forEach((e) => horsCalques(e) && ajouterRect(e.getBoundingClientRect()))
+  // Annotations déjà là.
+  scene.querySelectorAll('.posee-texte:not(.apercu)').forEach((e) => ajouterRect(e.getBoundingClientRect()))
+  for (const e of elements) {
+    if (e.genre === 'forme') ajouterPage(e.x0, e.y0, e.x1, e.y1, e.epaisseur)
+    else if ((e.genre === undefined || e.genre === 'trait') && !e.gomme && e.points.length) {
+      const xs = e.points.map((q) => q[0])
+      const ys = e.points.map((q) => q[1])
+      ajouterPage(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), (e.epaisseur ?? 5) / 2)
+    } else if (e.genre === 'arc') ajouterPage(e.cx - e.r, e.cy - (e.ry ?? e.r), e.cx + e.r, e.cy + (e.ry ?? e.r), 4)
+  }
+  // Boutons posés sur la scène (pastille du stylo, petite barre de l'écran blanc, barre du bas).
+  document.querySelectorAll('.projection-pastille, .projection-colonne, .projection-blanc-barre, .projection-barre').forEach((e) => ajouterRect(e.getBoundingClientRect()))
+  const zone = plusGrandeZoneLibre(obstacles, { x: 16, y: 12, w: LARGEUR - 32, h: HAUTEUR - 12 - 72 }, { minL: Math.max(320, largeur + 24), minH: Math.max(taille * 1.3, hauteur) + 24 })
+  if (!zone) return null
+  // Aucune zone assez large (diapo pleine) : le texte reste au moins entier sur la scène.
+  const [x, y] = ancreDansZone(zone)
+  return [Math.max(8, Math.min(x, LARGEUR - 8 - largeur)), Math.max(8, Math.min(y, HAUTEUR - 72 - Math.max(taille * 1.3, hauteur)))]
+}
+
+/** Place de secours (rien de mesurable) : en bas à gauche, empilé vers le haut, jamais sur un autre texte. */
+function ancreSecours(textes: TexteTape[], t: Transfo): P {
   const pris = textes.map((x) => versEcran(t, [x.x, x.y])).filter(([x]) => Math.abs(x - 120) < 60)
   let y = 560
   while (y > 80 && pris.some(([, py]) => Math.abs(py - y) < 56)) y -= 64
@@ -473,8 +542,8 @@ function EditeurTexte({
   echelle: number
   cible: number
   versDiapo: (cx: number, cy: number) => P
-  ancreDepart: () => P
-  poser: (v: Pick<TexteTape, 'saisie' | 'formule' | 'couleur' | 'taille'>, ancre: P) => void
+  ancreDepart: (taille: number, largeur: number, hauteur: number) => P
+  poser: (v: Pick<TexteTape, 'saisie' | 'formule' | 'couleur' | 'taille' | 'police'>, ancre: P) => void
   fermer: () => void
   role: Role
 }) {
@@ -482,8 +551,13 @@ function EditeurTexte({
   const [formule, setFormule] = useState(existant?.formule ?? derniers.formule)
   const [couleur, setCouleur] = useState(existant?.couleur ?? derniers.couleur)
   const [taille, setTaille] = useState(existant?.taille ?? derniers.taille)
-  const [ancre, setAncre] = useState<P>(() => (existant ? versEcran(t, [existant.x, existant.y]) : ancreDepart()))
+  const [police, setPolice] = useState<PoliceTexte>(existant ? (existant.police ?? 'site') : derniers.police)
+  const [ancre, setAncre] = useState<P>(() => (existant ? versEcran(t, [existant.x, existant.y]) : ancreDepart(taille, 0, 0)))
+  // Place choisie d'office (nouveau texte, diapo pas encore touchée) : revue quand l'aperçu grandit (saisie, A+, police),
+  // pour qu'il tienne dans une zone libre assez large.
+  const auto = useRef(!existant)
   const champ = useRef<HTMLInputElement>(null)
+  const idPolice = useId()
   const apercu = useRef<HTMLDivElement>(null)
   const panneau = useRef<HTMLDivElement>(null)
   const [hApercu, setHApercu] = useState(taille * 1.4)
@@ -494,9 +568,23 @@ function EditeurTexte({
   }, [])
   useLayoutEffect(() => {
     if (apercu.current) setHApercu(apercu.current.offsetHeight)
+    if (auto.current && apercu.current && saisie.trim()) {
+      const [nx, ny] = ancreDepart(taille, apercu.current.offsetWidth, apercu.current.offsetHeight)
+      setAncre((a) => (a[0] === nx && a[1] === ny ? a : [nx, ny]))
+    }
     if (panneau.current) setTaillePanneau([panneau.current.offsetWidth, panneau.current.offsetHeight])
-  }, [saisie, taille, formule])
-  const valeur = { saisie, formule, couleur, taille }
+  }, [saisie, taille, formule, police])
+  // « Manuscrite » : Caveat chargée seulement à ce moment-là (puis l'aperçu est remesuré).
+  const [, setPolicePrete] = useState(0)
+  useEffect(() => {
+    if (police !== 'manuscrite') return
+    let vivant = true
+    void chargerPoliceManuscrite().then(() => vivant && setPolicePrete((k) => k + 1))
+    return () => {
+      vivant = false
+    }
+  }, [police])
+  const valeur: Pick<TexteTape, 'saisie' | 'formule' | 'couleur' | 'taille' | 'police'> = { saisie, formule, couleur, taille, police }
   // Panneau à l'échelle : jamais plus petit qu'à 80 % de la taille réelle dans la vue réduite du professeur.
   const z = borne(0.8 / Math.max(echelle, 0.01), 1, 2.2)
   const [w, h] = [taillePanneau[0] * z, taillePanneau[1] * z]
@@ -516,12 +604,13 @@ function EditeurTexte({
           e.preventDefault()
           e.stopPropagation()
           const p = versDiapo(e.clientX, e.clientY)
+          auto.current = false
           setAncre([Math.round(p[0]), Math.round(p[1] - hApercu / 2)])
           if (e.pointerType !== 'touch') window.setTimeout(() => champ.current?.focus({ preventScroll: true }), 0)
         }}
         onClick={(e) => e.stopPropagation()}
       />
-      <div ref={apercu} className="posee-texte apercu" data-posee="" style={{ left: ancre[0], top: ancre[1], color: couleur, fontSize: taille }} aria-hidden="true">
+      <div ref={apercu} className={`posee-texte apercu${classePolice(valeur)}`} data-posee="" style={{ left: ancre[0], top: ancre[1], color: couleur, fontSize: taille }} aria-hidden="true">
         {saisie.trim() ? <ContenuTexte t={valeur} /> : <span className="posee-vide">Texte ou formule</span>}
       </div>
       <div
@@ -564,7 +653,7 @@ function EditeurTexte({
           </button>
         </div>
         <div className="posee-editeur-ligne">
-          <div className="posee-apercu-case" aria-live="polite" style={{ color: couleur }}>
+          <div className={`posee-apercu-case${classePolice(valeur)}`} aria-live="polite" style={{ color: couleur }}>
             {saisie.trim() ? <ContenuTexte t={valeur} /> : <span className="posee-vide">aperçu</span>}
           </div>
           <div className="posee-couleurs" role="radiogroup" aria-label="Couleur du texte">
@@ -597,6 +686,26 @@ function EditeurTexte({
           <button type="button" className="posee-bouton" aria-label="Fermer sans poser" title="Fermer sans poser (Échap)" onClick={fermer}>
             <Pictogramme nom="fermer" taille={18} />
           </button>
+        </div>
+        <div className="posee-editeur-ligne">
+          <span className="posee-police-nom" id={`${idPolice}-nom`}>
+            Police :
+          </span>
+          <div className="posee-polices" role="radiogroup" aria-labelledby={`${idPolice}-nom`}>
+            {(['site', 'manuscrite'] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="radio"
+                aria-checked={police === p}
+                className={`posee-bouton posee-police${p === 'manuscrite' ? ' manuscrite' : ''}${police === p ? ' actif' : ''}`}
+                title={p === 'site' ? 'Police du site pour le texte (les formules restent en maths)' : 'Écriture manuscrite pour le texte (les formules restent en maths)'}
+                onClick={() => setPolice(p)}
+              >
+                {p === 'site' ? 'site' : 'manuscrite'}
+              </button>
+            ))}
+          </div>
         </div>
         <p className="posee-aide">
           {formule ? (

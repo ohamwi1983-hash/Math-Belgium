@@ -61,3 +61,12 @@
 .posee-couleur:focus-visible, .posee-bouton:focus-visible, .posee-poser:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
 .posee-aide { margin: 0; font: 400 13px/1.35 var(--sans); color: #51626f; }
 .posee-aide b { color: #182430; }
+
+/* Police « manuscrite » (correctif P5) : Caveat, enregistrée en JS à la demande (`policeManuscrite.ts`, aucun @font-face
+   ici). Le texte simple seulement : les formules gardent les polices KaTeX. */
+.posee-texte.manuscrite, .posee-apercu-case.manuscrite, .posee-police.manuscrite { font-family: 'Caveat', var(--sans); }
+.posee-texte.manuscrite { font-weight: 500; }
+.posee-police-nom { font: 600 14px var(--sans); color: #33434f; }
+.posee-polices { display: flex; gap: 4px; }
+.posee-police { font-weight: 600; }
+.posee-police.manuscrite { font-size: 20px; font-weight: 700; }

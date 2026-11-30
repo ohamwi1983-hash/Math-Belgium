@@ -35,7 +35,17 @@ export interface TexteTape {
   formule: boolean
   couleur: string
   taille: number
+  /** Police du texte simple (correctif P5, 30/11/2026) : absente (textes d'avant) ou « site » = police du site ;
+   * « manuscrite » = Caveat (chargée à la demande). Les formules restent toujours en KaTeX. */
+  police?: PoliceTexte
 }
+
+/** « Police : site / manuscrite » de l'éditeur. */
+export type PoliceTexte = 'site' | 'manuscrite'
+export const FAMILLE_MANUSCRITE = 'Caveat'
+export const estManuscrit = (t: Pick<TexteTape, 'police'>) => t.police === 'manuscrite'
+/** Police de la zone de texte du PowerPoint (une police absente du poste retombe sur une police système). */
+export const policePptx = (t: Pick<TexteTape, 'police'>) => (estManuscrit(t) ? FAMILLE_MANUSCRITE : 'Calibri')
 
 type P = [number, number]
 
@@ -119,6 +129,69 @@ export function texteSimple(t: Pick<TexteTape, 'saisie' | 'formule'>): string {
 
 /** Largeur approchée d'un texte (PowerPoint : la zone de texte ne doit pas couper la phrase). */
 export const largeurEstimee = (texte: string, taille: number) => Math.max(taille, Math.ceil(texte.length * taille * 0.56) + taille * 0.4)
+
+// ---------- place d'un nouveau texte (correctif P5) ----------
+
+export interface Boite {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * Plus grande zone LIBRE d'un cadre (px logiques de la scène), hors des `obstacles` (textes et figures de la diapo,
+ * annotations déjà posées, boutons qui couvrent la scène) : grille de `cellule` px, une case est prise si un obstacle
+ * agrandi de `marge` la touche ; plus grand rectangle de cases libres (histogrammes, ligne par ligne). Les zones d'au
+ * moins `minL` × `minH` passent avant les autres (un nouveau texte doit y tenir) ; null si tout est pris.
+ */
+export function plusGrandeZoneLibre(obstacles: Boite[], cadre: Boite, { cellule = 16, marge = 8, minL = 0, minH = 0 }: { cellule?: number; marge?: number; minL?: number; minH?: number } = {}): Boite | null {
+  const nc = Math.max(0, Math.floor(cadre.w / cellule))
+  const nl = Math.max(0, Math.floor(cadre.h / cellule))
+  if (!nc || !nl) return null
+  const pris = Array.from({ length: nl }, () => new Uint8Array(nc))
+  for (const o of obstacles) {
+    if (!(o.w > 0 && o.h > 0)) continue
+    const c0 = Math.max(0, Math.floor((o.x - marge - cadre.x) / cellule))
+    const c1 = Math.min(nc - 1, Math.ceil((o.x + o.w + marge - cadre.x) / cellule) - 1)
+    const l0 = Math.max(0, Math.floor((o.y - marge - cadre.y) / cellule))
+    const l1 = Math.min(nl - 1, Math.ceil((o.y + o.h + marge - cadre.y) / cellule) - 1)
+    for (let l = l0; l <= l1; l++) for (let c = c0; c <= c1; c++) pris[l][c] = 1
+  }
+  const hauteurs = new Array<number>(nc).fill(0)
+  let meilleure: Boite | null = null
+  let score = -1
+  for (let l = 0; l < nl; l++) {
+    for (let c = 0; c < nc; c++) hauteurs[c] = pris[l][c] ? 0 : hauteurs[c] + 1
+    const pile: number[] = []
+    for (let c = 0; c <= nc; c++) {
+      const h = c < nc ? hauteurs[c] : 0
+      while (pile.length && hauteurs[pile[pile.length - 1]] >= h) {
+        const hh = hauteurs[pile.pop()!]
+        const debut = pile.length ? pile[pile.length - 1] + 1 : 0
+        if (!hh) continue
+        const b = { x: cadre.x + debut * cellule, y: cadre.y + (l - hh + 1) * cellule, w: (c - debut) * cellule, h: hh * cellule }
+        // Zone trop petite pour le texte : loin derrière, d'autant plus qu'il y tient mal.
+        const s = b.w * b.h * (b.w >= minL && b.h >= minH ? 1 : 1e-3 * Math.min(1, b.w / Math.max(minL, 1)) * Math.min(1, b.h / Math.max(minH, 1)))
+        // À aire égale : la zone la plus haute, puis la plus à gauche (ordre de lecture).
+        if (s > score + 1e-6 || (Math.abs(s - score) <= 1e-6 && meilleure && (b.y < meilleure.y || (b.y === meilleure.y && b.x < meilleure.x)))) {
+          score = s
+          meilleure = b
+        }
+      }
+      pile.push(c)
+    }
+  }
+  return meilleure
+}
+
+/** Coin haut gauche d'un nouveau texte dans sa zone libre : en haut à gauche, à `retrait` px du bord. */
+export function ancreDansZone(zone: Boite, retrait = 12): [number, number] {
+  return [Math.round(zone.x + retrait), Math.round(zone.y + retrait)]
+}
+
+/** Deux boîtes se chevauchent-elles ? */
+export const chevauche = (a: Boite, b: Boite) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 // ---------- formes ----------
 

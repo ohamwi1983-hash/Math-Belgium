@@ -31,7 +31,8 @@ import { EtiquettesEquations } from '../../components/projection/TraceurEquation
 import { EtiquettesLieux } from '../../components/projection/TraceurLieux'
 import { courbeCachee } from './suites'
 import { TextesExport } from '../../components/projection/Posees'
-import { largeurEstimee, morceauxNatifs, texteSimple } from './posees'
+import { estManuscrit, largeurEstimee, morceauxNatifs, policePptx, texteSimple } from './posees'
+import { cssPoliceManuscrite } from './policeManuscrite'
 import type { TexteTape } from './posees'
 
 /**
@@ -510,7 +511,9 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
       // PowerPoint : textes simples en zones de texte (masqués de l'image) ; PDF : tout dans l'image.
       const fond = await rasteriser(noeud, css, { fond: '#fbfaf7', masquerNatifs: format === 'pptx' })
       noeud.querySelectorAll('[data-pptx-natif]').forEach((n) => n.removeAttribute('data-pptx-natif'))
-      const { fluo, stylo } = liste.length ? await calques(liste, blanche, fond, bloc.querySelector<HTMLElement>('.pptx-calque'), css) : { fluo: null, stylo: null }
+      // Texte manuscrit dans l'image (formule, PDF) : Caveat embarquée dans la feuille autonome (data: URI).
+      const cssPage = liste.some((x) => x.genre === 'texte' && estManuscrit(x)) ? `${css}\n${await cssPoliceManuscrite()}` : css
+      const { fluo, stylo } = liste.length ? await calques(liste, blanche, fond, bloc.querySelector<HTMLElement>('.pptx-calque'), cssPage) : { fluo: null, stylo: null }
       const notes = notesElement(e, liste)
 
       if (pptx) {
@@ -550,7 +553,8 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
               w: Math.min(LARGEUR - sx - 6, largeurEstimee(morceaux.map((m) => m.text).join(''), x.taille)) * POUCE,
               h: x.taille * 1.3 * POUCE,
               fontSize: Math.round(x.taille * POINT * 10) / 10,
-              fontFace: 'Calibri',
+              // Police « manuscrite » : Caveat nommée (le PowerPoint retombe sur une police système si elle manque).
+              fontFace: policePptx(x),
               color: x.couleur.replace('#', '').toUpperCase(),
               margin: 0,
               valign: 'top',
