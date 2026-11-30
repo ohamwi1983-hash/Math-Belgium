@@ -607,4 +607,5 @@ export function peindreApresCourbes(x: Ctx, elements: ElementAnnotation[], courb
 }
 
 /** La page « repère » a-t-elle des éléments du traceur enrichi (points, liaisons, tangentes, aires) ? */
-export const aDesElementsEnrichis = (elements: ElementAnnotation[]) => elements.some((e) => e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire')
+export const aDesElementsEnrichis = (elements: ElementAnnotation[]) =>
+  elements.some((e) => e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || e.genre === 'lieu' || e.genre === 'suite' || e.genre === 'valeurs')

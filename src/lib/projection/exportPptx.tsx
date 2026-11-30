@@ -24,6 +24,8 @@ import { NOMS_GABARITS } from './gabarits'
 import { aDesObjets, ObjetsExport } from '../../components/projection/ObjetsPage'
 import { EtiquettesTraceur } from '../../components/projection/TraceurEnrichi'
 import { EtiquettesEquations } from '../../components/projection/TraceurEquations'
+import { EtiquettesLieux } from '../../components/projection/TraceurLieux'
+import { courbeCachee } from './suites'
 
 /**
  * « Télécharger en PowerPoint / PDF » du mode projection (avec ou sans annotations, voir `telechargerProjection`) : les MÊMES diapos (construites et découpées comme
@@ -261,9 +263,10 @@ function CalqueEtiquettes({ elements, page }: { elements: ElementAnnotation[]; p
   const t = transfoPage(page)
   return (
     <>
-      {page?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes} page={page} />}
+      {page?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes.filter((c) => !courbeCachee(elements, c.id))} page={page} />}
       {page?.fond === 'repere' && <EtiquettesTraceur elements={elements} page={page} />}
       {page?.fond === 'repere' && <EtiquettesEquations elements={elements} page={page} />}
+      {page?.fond === 'repere' && <EtiquettesLieux elements={elements} page={page} avecTable />}
       {elements
         .filter((e): e is Epingle => e.genre === 'epingle')
         .map((e) => {
@@ -332,7 +335,7 @@ async function calques(elements: ElementAnnotation[], page: PageBlanche | null, 
   const [cs, xs] = toile()
   peindreTraits(xf, xs, elements, ECHELLE_IMAGE, transfoPage(page))
   const avecFluo = elements.some((e) => (e.genre === undefined || e.genre === 'trait') && e.fluo && !e.gomme)
-  const avecStylo = elements.some((e) => e.genre === 'arc' || e.genre === 'epingle' || e.genre === 'courbe' || e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || ((e.genre === undefined || e.genre === 'trait') && !e.fluo && !e.gomme))
+  const avecStylo = elements.some((e) => e.genre === 'arc' || e.genre === 'epingle' || e.genre === 'courbe' || e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || aDesElementsEnrichis([e]) || ((e.genre === undefined || e.genre === 'trait') && !e.fluo && !e.gomme))
   let fluo: HTMLCanvasElement | null = null
   if (avecFluo) {
     const [c, x] = toile()

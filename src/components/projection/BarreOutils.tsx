@@ -62,7 +62,7 @@ export interface OutilsLocaux {
   /** Menu « Gabarit ▾ » de l'écran blanc ouvert (P2). LOCAL. */
   menuGabarit?: boolean
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
-  ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire'
+  ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs'
   /** Outil « Copier » pris (P4, X) : entourer un morceau de la diapo. LOCAL. */
   copier?: boolean
 }

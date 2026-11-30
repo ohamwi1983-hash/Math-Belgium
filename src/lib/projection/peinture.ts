@@ -7,6 +7,8 @@ import type { Arc, Courbe, ElementAnnotation, PageBlanche, Trait } from './annot
 import { polylignesCourbe } from './equations'
 import { peindreApresEquations, peindreRegions, tiretsCourbe } from './equationsPeinture'
 import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './traceurEnrichi'
+import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
+import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
 import type { Transfo } from './vue'
 
@@ -110,7 +112,10 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   const maintenant = Date.now()
   const r = repereVue(page)
   // Régions (inéquations, planche 2 de « projection 2 ») tout en dessous : on voit le quadrillage au travers.
+  // Tableau de valeurs « courbe cachée au début » (planche 3) : la courbe n'est pas dessinée.
+  courbes = courbes.filter((c) => !courbeCachee(elements, c.id))
   peindreRegions(x, courbes, page, maintenant)
+  peindreAvantLieux(x, elements, page, maintenant)
   peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
   for (const c of courbes) {
     const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
@@ -126,5 +131,6 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   }
   peindreApresEquations(x, courbes, page, maintenant)
   peindreApresCourbes(x, elements, courbes, page, maintenant)
+  peindreApresLieux(x, elements, courbes, page, maintenant)
   x.restore()
 }

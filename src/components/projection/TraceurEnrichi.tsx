@@ -95,6 +95,10 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
     ['points', 'Points'],
     ['tangente', 'Tangente'],
     ['aire', 'Aire'],
+    // Planche 3 de « projection 2 » : à la fin des onglets.
+    ['lieu', 'Lieu'],
+    ['suite', 'Suite'],
+    ['valeurs', 'Valeurs'],
   ]
   return (
     <div className="traceur-onglets" role="tablist" aria-label="Traceur">

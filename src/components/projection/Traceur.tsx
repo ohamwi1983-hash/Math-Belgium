@@ -16,6 +16,7 @@ import type { Projection } from './useProjection'
 import { PARAMETRE_DEFAUT, parametresDe, valeursCourbe } from '../../lib/projection/traceurEnrichi'
 import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTangente } from './TraceurEnrichi'
 import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, sorteDe, T_A_DEFAUT, T_DE_DEFAUT } from '../../lib/projection/equations'
+import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
 import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
@@ -227,6 +228,9 @@ export function PaletteTraceur({
       {onglet === 'points' && <OngletPoints annotations={annotations} page={page} />}
       {onglet === 'tangente' && <OngletTangente annotations={annotations} page={page} />}
       {onglet === 'aire' && <OngletAire annotations={annotations} page={page} />}
+      {onglet === 'lieu' && <OngletLieu annotations={annotations} page={page} />}
+      {onglet === 'suite' && <OngletSuite annotations={annotations} page={page} projection={projection} />}
+      {onglet === 'valeurs' && <OngletValeurs annotations={annotations} page={page} projection={projection} />}
       {/* Trois blocs : saisie + liste, réglages (angles, échelles), points à marquer — empilés dans le panneau étroit,
           côte à côte quand la hauteur manque (écran bas en paysage, vue du professeur). */}
       {onglet === 'courbes' && (

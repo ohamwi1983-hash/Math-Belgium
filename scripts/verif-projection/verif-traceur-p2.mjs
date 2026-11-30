@@ -97,7 +97,7 @@ try {
   await page.locator('.blanc-fond').first().click()
   await page.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
   await page.waitForTimeout(300)
-  verifier((await page.locator('.traceur-onglet').count()) === 4, 'Traceur ouvert : les quatre onglets d’avant, aucun ajouté au milieu')
+  verifier((await page.locator('.traceur-onglet').allTextContents()).slice(0, 4).join(',') === 'Courbes,Points,Tangente,Aire', 'Traceur ouvert : les quatre onglets d’avant en tête, aucun ajouté au milieu (planche 3 : Lieu, Suite, Valeurs à la fin)')
 
   // ---------- une seule case : fonction comme avant ----------
   await page.locator('.traceur-saisie').first().fill('x^2-2x')

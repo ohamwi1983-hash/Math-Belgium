@@ -18,6 +18,8 @@ import type { Gabarit } from './gabarits'
 import type { Morceau } from './morceaux'
 import type { Aire, Liaison, Parametre, PointRepere, Tangente } from './traceurEnrichi'
 import type { Commentaire, SorteCourbe } from './equations'
+import type { Lieu } from './lieux'
+import type { Suite, TableValeurs } from './suites'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
 export interface Trait {
@@ -92,7 +94,8 @@ export interface Courbe {
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire
+/** Planche 3 de « projection 2 » (29/11/2026) : lieu avec trace, suite, tableau de valeurs relié à la courbe. */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs
 
 export type ElementAnnotation = Trait | Arc | Epingle | Courbe | ElementEcranBlanc
 

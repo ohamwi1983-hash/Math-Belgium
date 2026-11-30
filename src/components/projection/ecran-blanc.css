@@ -364,3 +364,51 @@
 .traceur-bloc--details { display: flex; flex-direction: column; gap: 8px; }
 .traceur-courbe--equation, .traceur-courbe--region, .traceur-courbe--parametree { max-width: 100%; min-width: 0; box-sizing: border-box; }
 .traceur-choisir .math-inline { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- planche 3 de « projection 2 » : lieu avec trace, suites, tableau de valeurs ---------- */
+/* Sept onglets : deux rangées dans le panneau étroit (les trois nouveaux à la fin). */
+.traceur-onglets { flex-wrap: wrap; }
+.traceur-onglet { flex: 1 1 22%; }
+.projection-palette--traceur.compacte .traceur-onglet { flex: none; }
+.projection-palette--traceur.compacte .onglet-lieu, .projection-palette--traceur.compacte .onglet-suite, .projection-palette--traceur.compacte .onglet-valeurs { width: 330px; }
+.lieu-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 15px var(--sans); color: #182430; }
+.lieu-ligne .katex, .lieu-phrase .katex { font-size: 1.2em; }
+.lieu-mot { font: 600 15px var(--sans); color: #33434f; }
+.lieu-courbes, .lieu-constructions, .lieu-segmente { flex-wrap: wrap; }
+.lieu-courbe { display: inline-flex; align-items: center; gap: 8px; border-width: 2px; max-width: 100%; }
+.lieu-courbe .math-inline { overflow: hidden; text-overflow: ellipsis; }
+.lieu-courbe[aria-checked='true'] { border-color: var(--c); background: #eef2f5; }
+.lieu-constructions .traceur-choix[aria-checked='true'], .lieu-segmente .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.lieu-phrase { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 15px var(--sans); color: #182430; }
+.projection-blanc-outils .traceur-saisie.lieu-champ, .traceur-saisie.lieu-champ { flex: 0 0 auto; padding: 0 6px; text-align: center; }
+.lieu-resultat { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 6px 10px; border-radius: 8px; background: #f4f6f8; font-size: 20px; color: #182430; }
+.lieu-resultat .math-inline { overflow: visible; white-space: nowrap; }
+.lieu-nature { font-size: 15px; color: #51626f; }
+.lieu-valeur { display: inline-flex; align-items: center; justify-content: center; cursor: default; }
+.lieu-retirer { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }
+.lieu-colle[data-colle='oui'] { color: #2f7a4f; }
+.lieu-colle[data-colle='non'] { color: #b23a3a; }
+.suite-champs { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.projection-blanc-outils .traceur-saisie.suite-u0, .traceur-saisie.suite-u0 { flex: 0 0 96px; width: 96px; }
+.suite-suivant { background: #c8641e; border-color: #c8641e; color: #fff; }
+.suite-suivant:hover:not(:disabled) { background: #a9521a; }
+.suite-termes { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 10px; border-radius: 8px; background: #f4f6f8; font-size: 19px; color: #182430; }
+.suite-termes .math-inline { overflow: visible; white-space: nowrap; }
+.valeurs-bornes .lieu-champ { width: 56px; }
+/* Tableau de valeurs posé sur la page (px logiques), au-dessus de la barre du bas. */
+.valeurs-page { position: absolute; display: flex; flex-direction: column; border: 2px solid #182430; background: #fff; color: #182430; font: 400 26px var(--serif); color-scheme: light; }
+.valeurs-page:not(.projection-interactif) { pointer-events: none; }
+.valeurs-page.projection-interactif { pointer-events: auto; }
+.valeurs-ligne { display: flex; }
+.valeurs-ligne + .valeurs-ligne { border-top: 2px solid #182430; }
+.valeurs-entete, .valeurs-cellule { box-sizing: border-box; height: 48px; display: flex; align-items: center; justify-content: center; }
+.valeurs-cellule { margin: 0; padding: 0; border: 0; border-left: 2px solid #182430; border-radius: 0; background: #fff; color: inherit; font: inherit; }
+.valeurs-page.projection-interactif .valeurs-cellule { cursor: pointer; }
+.valeurs-page .katex { font-size: 1em; }
+.valeurs-page .math-inline { overflow: visible; white-space: nowrap; }
+.valeurs-cellule.choisie { outline: 4px solid #d9822b; outline-offset: -4px; background: #fdf3e8; }
+.valeurs-cellule.fausse { color: #c0392b; }
+.valeurs-cellule.hors { background: repeating-linear-gradient(135deg, #fff 0 6px, #dfe6eb 6px 8px); }
+.valeurs-cellule:focus-visible { outline: 4px solid #b65c1f; outline-offset: -4px; }
+.valeurs-brut { font: 500 20px var(--mono); }
+.valeurs-saisie { width: 100%; height: 100%; box-sizing: border-box; border: 0; outline: 4px solid #d9822b; outline-offset: -4px; background: #fff; color: #182430; font: 500 24px var(--mono); text-align: center; user-select: text; }

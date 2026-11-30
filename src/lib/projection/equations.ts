@@ -284,7 +284,7 @@ const cleMonome = (m: Record<string, number>) =>
 const constante = (v: number): Poly => new Map([['', { m: {}, c: v }]])
 const variable = (nom: string): Poly => new Map([[nom, { m: { [nom]: 1 }, c: 1 }]])
 
-function ajouterA(p: Poly, q: Poly, k = 1): Poly {
+export function ajouterA(p: Poly, q: Poly, k = 1): Poly {
   const r: Poly = new Map([...p].map(([cle, t]) => [cle, { m: t.m, c: t.c }]))
   for (const [cle, t] of q) {
     const e = r.get(cle)

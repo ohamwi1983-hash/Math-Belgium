@@ -19,6 +19,9 @@ import { EtiquettesCourbes } from './Traceur'
 import { CalqueObjets } from './ObjetsPage'
 import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './TraceurEnrichi'
 import { EtiquettesEquations } from './TraceurEquations'
+import { EtiquettesLieux, PoigneesLieux, TableauValeursPage } from './TraceurLieux'
+import { lieuAnime } from '../../lib/projection/lieux'
+import { courbeCachee } from '../../lib/projection/suites'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
 import { estAnimee } from '../../lib/projection/traceurEnrichi'
 
@@ -669,7 +672,8 @@ export function Annotations({
   const courbes = annotations.courbes(page)
   const gomme = actif && outils.outil === 'gomme'
   // Paramètre animé (traceur enrichi) : courbes repeintes à chaque image, étiquettes 10 fois par seconde.
-  const instant = useBoucleAnimation(repere && courbes.some(estAnimee), dessinerCourbes)
+  const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime)), dessinerCourbes)
+  const courbesVues = courbes.filter((c) => !courbeCachee(elementsPage, c.id))
 
   return (
     <div ref={racine} className="projection-tableau" style={{ '--cible': `${Math.round(Math.max(44, echelle > 0 ? 44 / echelle : 44))}px` } as React.CSSProperties}>
@@ -679,10 +683,13 @@ export function Annotations({
       {/* Gabarits et morceaux collés (P2, P4) : sous les courbes, le surligneur et le stylo. */}
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" />
-      {blanche?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes} page={blanche} instant={instant} />}
+      {blanche?.fond === 'repere' && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
+      {blanche?.fond === 'repere' && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
+      {blanche?.fond === 'repere' && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} />}
       {blanche?.fond === 'repere' && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
+      {blanche?.fond === 'repere' && <PoigneesLieux annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasFluo} className="projection-annotations projection-annotations--fluo" aria-hidden="true" />
       <canvas
         ref={canvasStylo}

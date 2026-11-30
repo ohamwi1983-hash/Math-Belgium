@@ -672,6 +672,50 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   vérifications, dsf 3 : pixels du canvas mesurés, M glissé + Ctrl+Z, pointillé mesuré, rechargement, PowerPoint / PDF rendus,
   deux écrans) ; suites d'avant relancées. Dans Chromium sans carte graphique, une animation tourne à ≈ 7 images / s en
   dsf 3 — autant qu'une fonction animée du traceur d'avant : la suite compare les deux plutôt qu'un seuil fixe.
+- **Traceur : lieu avec trace, suites, tableau de valeurs relié à la courbe** (planche 3 de « projection 2 », validée le
+  29/11/2026 avec toutes ses propositions ; `lib/projection/lieux.ts` + `suites.ts` PURS, `lieuxPeinture.ts` (canvas, appelé
+  par `peindreCourbes` : positions passées avant les courbes, le reste après), `components/projection/TraceurLieux.tsx`).
+  Onglets **Lieu**, **Suite**, **Valeurs** À LA FIN (`OutilsLocaux.ongletTraceur`) ; sept onglets sur deux rangées dans le
+  panneau étroit (colonne en disposition compacte, blocs de 330 px, panneau toujours ≤ 55 %). Trois éléments de page
+  (`ElementEcranBlanc`) : `Lieu`, `Suite`, `TableValeurs` — annuler, deux écrans, export, conservation comme le reste ;
+  `aDesElementsEnrichis` les compte (export). **Lieu** : M se pose sur une courbe DÉJÀ tracée (`supportDe` : fonction, droite
+  « x + y = 4 » / « x = 3 », cercle et ellipse — fermés, u en degrés, 110° au départ comme la maquette —, parabole,
+  paramétrée ; hyperbole refusée), choix par boutons KaTeX ; curseur + ▶ (`Lieu.animation = { debut, depart }` : un tour en
+  8 s, aller-retour en 6 s sur une courbe ouverte, calculé dans chaque fenêtre) ; M glissé au doigt (`PoigneesLieux`,
+  annulable) ; `uDepuisCurseur` : pas de saut au passage 360° → 0°. Trace = intervalle balayé `Lieu.balaye` (`balayeA`),
+  orange épais, positions passées du segment de construction en gris très clair (tous les 10°) ; changer de construction,
+  décocher / recocher « Trace de P » ou « Effacer » la remet à zéro. Constructions (`preparer`, champs libres de la phrase,
+  points de l'onglet Points ou coordonnées « (10 ; 0) ») : milieu de [A] et [M], symétrique (point ou droite « (AB) », « Ox »,
+  « Oy »), projeté orthogonal sur une droite, P sur [AM) avec MP = d, génératrices d₁ = (AM) ∩ d₂ par B (⟂ à d₁ ou ∥ à
+  (OM)) ; message clair sinon. **Coordonnées de P** (décochées) : constructions affines (vérifiées numériquement) sur un
+  support écrit (`Support.base` : 1, cos t, sin t / t, t² / t, f(t)) → « P = (3 + 2 cos t ; 2 sin t) », sinon case grisée
+  « pas écrites ici ». **Équation du lieu** (décochée, CACHÉE jusqu'au clic) : `equationLieu` ajuste une droite puis une
+  conique (noyau 6 × 6, Jacobi) sur ≈ 240 positions de P, coefficients ENTIERS retrouvés (`entiers`, dénominateur ≤ 60),
+  écrite en forme réduite (cercle (x − 3)² + y² = 4 « cercle de centre (3 ; 0) et de rayon 2 », ellipse / hyperbole
+  translatées, parabole y = a(x − h)² + k, droite y = mx + p / x = c, équilatère) ; rien d'inventé : sinon case grisée
+  « pas reconnue ici » + la raison (conchoïde : « ni une droite ni une conique »). Équation tapée par le professeur
+  (« Dessiner », pointillé vert) : `colleALaTrace` dit « elle passe (ne passe pas) par toute la trace ». Sur le repère :
+  boîtes empilées en haut à droite (construction, coordonnées, équations ; doublon tapé = reconnu masqué), M et P nommés.
+  **Suite** (`lireSuite` : « 0,7u+3 », « un », « u_n », « u(n+1) = … » en tête ; forme explicite « 2×1,5^n » → « uₙ = »,
+  points seulement ; lettres permises u et n) : u₀ … u_n montrés, 5 suivants en gris clair ; **un pas par clic** (« Terme
+  suivant », annulable ; pas d'animation : proposition retenue), « jusqu'à n = 5 », « Recommencer », « Cadrer la vue »
+  (`vueSuite`, même unité sur les deux axes) ; vue points / toile / les deux (d'office : toile dans la moitié droite +
+  petit repère (n ; uₙ) en bas à gauche, `EncartSuite`) ; toile y = f(x), y = x (partie visible seulement), marches
+  orange, pointillés vers l'axe, u₀, u₁… sous l'axe (espacés d'au moins 34 px) ; « Limite » (grisée si la suite ne converge
+  pas : `limiteSuite`, 3 000 termes) : ℓ = 10 (exact via `reconnaitre`), pointillé vert ; termes « = » quand ils ont au plus
+  deux décimales, sinon « ≈ » au centième (`latexTerme`). **Valeurs** : tableau posé sur la page (à droite, haut 496 px,
+  cellules 92 × 48, `TableauValeursPage` : interactif sauf stylo pris, fixe dans l'export ; cadrage `vueValeurs` : les points
+  au-dessus du tableau) ; de / à / pas modifiables (13 colonnes au plus) ; images « par la classe » (cellule touchée → champ
+  libre, Entrée = cellule suivante, Échap) ou « d'office » (exactes) ; image jugée (`jugerImage`, un centième près pour une
+  image non décimale) : juste = point bleu, fausse = ⊗ rouge hors de la courbe + boîte « (2 ; −5) n'est pas sur la courbe »
+  (au-dessus du tableau) + chiffre rouge ; colonne touchée ↔ point allumé (orange, pointillés vers les axes ; poignées
+  `poignee-valeur`) ; « Placer les points tapés » (coché), « Courbe cachée au début » (`courbeCachee` : ni tracé ni nom),
+  hachures hors domaine. Vérifications (30/11/2026) : `scripts/verif-projection/purs-p3.test.ts` (16 tests purs : supports,
+  curseur, animation et trace, objets, cinq constructions, équation de la maquette et autres lieux — symétrique, projeté
+  → y = 0, droite, parabole, génératrices → cercle de diamètre [AB] —, refus, entiers, suites de la maquette, toile,
+  tableau) et `verif-traceur-p3.mjs` (73 vérifications, dsf 3 : pixels du canvas, animation, M glissé + Ctrl+Z, équation
+  cachée puis montrée, rechargement, PowerPoint / PDF rendus, deux écrans — la trace avance aussi au tableau) ; suites
+  d'avant relancées (`verif-traceur-p2` et `verif-ecran-blanc` comptent maintenant les quatre onglets d'avant EN TÊTE).
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre
