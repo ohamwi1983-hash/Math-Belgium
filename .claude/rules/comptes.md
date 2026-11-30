@@ -56,7 +56,8 @@ chaque école sur les documents : `0012_logo_ecole.sql` (section « Premiers pas
 Compétences évaluées d'une évaluation annoncée (facultatif) : `0013_evaluation_competences.sql` (section « Évaluations et
 devoirs annoncés : contenu précisé, fiche, modification, suppression » en fin de fichier).
 « Pas encore compris » signalés SANS NOM par les élèves, option par classe désactivée d'office : `0014_pas_compris.sql` (section
-« « Pas encore compris » : l'option du professeur (0014) » en fin de fichier).
+« « Pas encore compris » : l'option du professeur (0014) » en fin de fichier) ; le PASSAGE désigné par l'élève (rang + type du
+bloc, facultatif) : `0015_pas_compris_passage.sql` (section « Le passage désigné (0015) » juste après).
 
 ## Décisions de l'utilisateur
 
@@ -2131,3 +2132,50 @@ puis interrupteur, un signalement depuis un téléphone avec le code, la carte.
 **Mise en service** : SQL Editor → New query → coller TOUT `0014_pas_compris.sql` → Run → « Success. No rows returned » ;
 recharger `/carnet` → une classe → « Page des élèves » → activer « Recevoir les « pas encore compris » de cette classe » ;
 un élève qui a entré le code (après la relecture de la page de classe) voit « Prévenir sans mon nom » à la fin d'un point.
+
+### Le passage désigné (0015) — 30/11/2026, « Montre-moi ce que tu n'as pas compris »
+
+Décision du professeur (29–30/11/2026) : l'élève précise QUEL passage du point il n'a pas compris (côté élève :
+`cote-eleve.md`, « Je n'ai pas compris ce point »). Avec l'option de 0014 et le bouton explicite « Prévenir sans mon nom », le
+signalement porte EN PLUS l'identifiant STABLE du passage : rang du bloc dans la section (comme les annotations de
+projection ; −1 = encadré « L'essentiel » du point) + son type (`Block['kind']`, `essentiel`). JAMAIS de texte libre : le
+libellé est recalculé côté professeur à partir du contenu (`lib/passagesPoint.ts::passageDe(section, { i, k })` → `nom`) ;
+un rang dont le type ne correspond plus (contenu modifié) se lit « un passage modifié depuis ».
+
+**Schéma 0015** (`supabase/migrations/0015_pas_compris_passage.sql`, idempotent, à coller APRÈS 0014 ; « Success. No rows
+returned » ; à coller par le professeur, jamais exécuté par le site) :
+- `pas_compris_signalements.bloc smallint` et `bloc_type text`, NULL d'office ; contrainte `pas_compris_bloc_valide` =
+  `coalesce((les deux NULL) or (bloc −1…499 et bloc_type ~ '^[a-zA-Z]{1,30}$' et (bloc = −1 ⟺ bloc_type = 'essentiel')),
+  false)` — le `coalesce` est NÉCESSAIRE (piège trouvé au test : sans lui, une moitié NULL donne NULL et un CHECK laisse
+  passer) ;
+- `signaler_pas_compris(p_code, p_chapitre, p_section, p_reponse, p_bloc int, p_bloc_type text)` : NOUVELLE signature, mêmes
+  règles que 0014 (code, option, compte actif, 200 par classe et par jour, ménage des 30 jours, ne renvoie rien), passage
+  mal formé (moitié NULL, hors bornes, type non alphabétique, −1 sans « essentiel » ou l'inverse) → ne fait RIEN ; PAS de
+  valeur par défaut pour `p_bloc` / `p_bloc_type` (sinon un appel PostgREST à quatre arguments nommés serait ambigu entre les
+  deux fonctions) ;
+- l'ANCIENNE signature à quatre arguments est redéfinie pour passer par la nouvelle sans passage : elle marche toujours (un
+  site d'avant, ou 0014 recollée après 0015 — sa propre version marche aussi) ; droits : `anon` + `authenticated` sur les
+  deux, rien à `public` ;
+- lecture du professeur inchangée (RLS « le sien » ; le droit de SELECT de 0014 est donné à la TABLE, les nouvelles
+  colonnes sont donc lisibles par le propriétaire seulement) ; `lire_pas_compris` inchangée.
+
+**Code** : `pageClasseDonnees.ts::signalerPasCompris(c, code, chapitre, section, réponse, passage?)` — avec un passage,
+appel à six arguments ; erreur « fonction inconnue » (`passageAbsent` : PGRST202 / 42883 / 42703 / PGRST204 mentionnant `bloc`
+ou la fonction) → aussitôt l'appel à quatre arguments (signalement SANS le passage, « C'est envoyé ») ; `chargerSignalements`
+lit `bloc, bloc_type` et, sans 0015, relit sans (aucune erreur). `pasCompris.ts::regrouperSignalements` → `LigneCoince.passages`
+(`{ i, k, n }`, le plus montré d'abord ; vide sans 0015). Carte « Difficultés signalées » (`CeQuiCoince.tsx::PassagesMontres`) :
+sous la répartition, « Passages montrés : **3 élèves** sur l'exemple résolu 2, **1** sur la méthode « La règle du seuil ». »
+(4 passages au plus, puis « n sur d'autres passages ») ; la réponse `exemple` s'affiche désormais « un passage » (« 4 un
+passage · 2 un mot · 1 avant »), légende « un passage montré ». Faux client : option `sans0015` (colonnes 42703, fonction à six
+arguments PGRST202 journalisée `rpc-refuse`), lignes `select` de la table journalisées.
+
+**Vérifications** : Postgres 16 local (faux schéma `auth` minimal, 0001 → 0002 → 0010 → 0014 → 0015 ×2 → 0014 → 0015 :
+« No rows returned » à chaque fois) — anon : ancienne signature, nouvelle (arguments nommés), code tapé autrement, six
+passages mal formés et un code inconnu sans effet, trois arguments ; anon ne lit rien, le propriétaire lit ses lignes avec
+le passage, un autre professeur 0 ligne, écriture directe refusée (42501), contrainte (23514 ×3, superutilisateur compris),
+option coupée sans effet, limite de 200 par jour, droits des deux signatures. Playwright `verif-pas-compris.mjs` : carte
+détaillée par passage, lecture avec les colonnes, sans 0015 (carte d'avant, relue sans les colonnes ; élève : envoi refusé
+puis renvoyé à quatre arguments, « C'est envoyé »), 0 erreur console.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0015_pas_compris_passage.sql` → Run → « Success. No rows
+returned ». Rien à régler : les signalements suivants portent le passage, et la carte les détaille.

@@ -9,6 +9,7 @@ import { ExportSection } from './ExportSection'
 import { OutilsChapitre } from './OutilsChapitre'
 import { ColonneDroite, ContenuEtape, CarteAToi, Essentiel } from './ContenuEtape'
 import type { BlocEntrainement, Panneau } from './ContenuEtape'
+import { DesignationPassage, useDesignation } from './designationPassage'
 import { BarreProgression, BlocReprendre, LienVue, ListeEtapes, OngletsChapitre } from './CarteChapitre'
 import type { Aller, Vue } from './CarteChapitre'
 import { ReviserVue } from './ReviserVue'
@@ -99,6 +100,8 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   )
   const [panneauPasCompris, setPanneauPasCompris] = useState(false)
   const [panneauPasComprisCharge, setPanneauPasComprisCharge] = useState(false)
+  // « Touche le passage dans la page » : repères posés dans le point affiché (voir `designationPassage.ts`).
+  const [designation, setDesignation] = useState(false)
   const ouvrirPasCompris = useCallback(() => {
     setPanneauPasComprisCharge(true)
     setPanneauPasCompris(true)
@@ -150,6 +153,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   // Changement de point : le panneau se ferme.
   useEffect(() => {
     setPanneauPasCompris(false)
+    setDesignation(false)
   }, [fragment])
   // « Réessayer les aides » (Ma progression) : `?aides=1#section` ouvre le panneau, puis l'adresse est nettoyée.
   useEffect(() => {
@@ -164,6 +168,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   return (
     // « Mots du cours » (français simple) : soulignés dans le texte du cours si le chapitre a un lexique.
     <FournisseurMotsDuCours lexique={chapter.lexique}>
+    <DesignationPassage.Provider value={designation}>
     <div className={`chapter-layout parcours chapter-${chapter.slug}`} data-vue={vue}>
       {etape && <EnteteEtape chapter={chapter} index={indexEtape} aller={aller} />}
 
@@ -284,7 +289,11 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
           <PanneauPasCompris
             key={etape.id}
             ouvert={panneauPasCompris}
-            fermer={() => setPanneauPasCompris(false)}
+            fermer={() => {
+              setPanneauPasCompris(false)
+              setDesignation(false)
+            }}
+            designer={setDesignation}
             chapter={chapter}
             section={etape}
             onCompris={() => marquer(etape.id, true)}
@@ -293,6 +302,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
       )}
       <HoteMotsDuCours chapter={chapter} aller={aller} />
     </div>
+    </DesignationPassage.Provider>
     </FournisseurMotsDuCours>
   )
 }
@@ -343,6 +353,7 @@ function EtapeSection({
   ouvrirPanneau: (p: Panneau) => void
   onPasEncore: () => void
 }) {
+  const designation = useDesignation() && actif
   return (
     <section className={`chapter-section${actif ? ' etape-active' : ''}`} id={section.id}>
       <div className="section-head">
@@ -358,7 +369,7 @@ function EtapeSection({
       {actif && <EcouterEtape numero={section.number} />}
       <div className="section-body">
         {section.kicker && <p className="section-kicker">{section.kicker}</p>}
-        {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} />}
+        {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} repere={designation ? -1 : undefined} />}
         <SansMotsDuCours>
           <EtapeUtilise section={section} />
         </SansMotsDuCours>

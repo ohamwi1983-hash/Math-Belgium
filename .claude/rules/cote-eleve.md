@@ -12,6 +12,8 @@ paths:
   - "src/lib/suivi*"
   - "src/lib/pasCompris.ts"
   - "src/components/chapter/PanneauPasCompris.tsx"
+  - "src/lib/passagesPoint.ts"
+  - "src/components/chapter/designationPassage.ts"
   - "src/lib/planRevision*"
   - "src/routes/{Suivi,PlanRevision}*"
   - "src/components/suivi/**"
@@ -817,15 +819,49 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
   (`lire(phrasesDe(corps), { source })`, seulement si la synthèse existe ; « Arrêter » pendant SA lecture ; arrêtée au
   changement d'écran et à la fermeture), « Fermer ». Écrans :
   - « Pas de souci. Qu'est-ce qui coince ? » — 🔤 Un mot que je ne comprends pas (sous-titre : trois mots du cours du
-    point « « rang », « médiane », « quartile »… »), 🧮 L'exemple : je ne vois pas d'où vient le calcul, 🧱 Il me manque
-    quelque chose d'avant, 🤷 Je ne sais pas dire quoi ;
+    point « « rang », « médiane », « quartile »… »), 👉 **Montre-moi ce que tu n'as pas compris** (depuis le 30/11/2026, à
+    la place de « L'exemple » ; identifiant de réponse `exemple` GARDÉ — 0014 ne connaît que quatre valeurs), 🧱 Il me
+    manque quelque chose d'avant, 🤷 Je ne sais pas dire quoi ;
   - **Un mot** : « Les mots du cours de ce point » = `chapter.lexique` filtré par `etape === section.id`, en accordéon
     (bouton `aria-expanded`, définition + exemple), le premier ouvert, 5 puis « + n autres mots » ; sans mots du cours :
     « L'essentiel de ce point » ;
-  - **L'exemple** : `lib/exempleJeBloque.ts::exempleDuPoint(section)` — même règle que « Je bloque » (exemple le plus
-    proche de la carte du premier générateur ; sans générateur, le dernier exemple du point ; jamais une démonstration) —
-    rendu par `ExemplePasAPas` / `ExempleLibrePasAPas` (une étape à la fois, « Écouter l'étape ») ; sans exemple :
-    « L'essentiel » ;
+  - **Montre-moi ce que tu n'as pas compris** (décision du professeur du 29–30/11/2026 : préciser QUEL passage) — deux
+    façons de désigner :
+    - la **liste** des passages du point (`lib/passagesPoint.ts::passagesDuPoint`, PUR) : « L'essentiel du point », puis
+      par partie (sous-titre `subheading` en tête de groupe) le texte, les ateliers, les tiroirs (exemples, « Dans la vraie
+      vie », « Le sais-tu ? »), enfin les vidéos — l'ordre de l'écran sur téléphone (`ContenuEtape`) ; sous-titres et
+      cartes « À toi » exclus. Libellés courts RichText (KaTeX permis, formule jamais coupée — `debutTexte`, liens nommés
+      en clair, gras sans astérisques) : début du paragraphe « « Ces paramètres décrivent une série par… » », « Exemple
+      résolu 2 — lire la médiane sur le polygone » (numéroté parmi les exemples du point, « Exemple résolu » seul s'il n'y
+      en a qu'un), « Démonstration 3 — … » (numérotées à part), « Méthode — La règle du seuil » (le mot du type n'est
+      jamais répété : « Méthode — Méthode — … » → « Méthode — … » ; libellé par défaut → début du texte entre guillemets),
+      « Définition — … », « Figure 2 — légende… », « Tableau — … », « Atelier — … », « Vidéo — … », « Dans la vraie vie —
+      … », « Le sais-tu ? — … ». Un bouton par passage (≥ 52 px, `data-passage="rang:type"`) ;
+    - **toucher le passage dans la page** (bouton plein « 👆 Toucher le passage dans la page ») : le `<dialog>` est FERMÉ
+      (`miseDeCote` : sa fermeture n'appelle pas `fermer`), `ChapterPage` passe `DesignationPassage` à vrai
+      (`components/chapter/designationPassage.ts`) → `ContenuEtape` pose `<span hidden data-pc-repere={rang}>` avant
+      chaque bloc du fil (dans un `Fragment` de même clé : rien n'est remonté), `data-pc-bloc` sur les cartes « Manipuler »,
+      les tiroirs (exemples, vraie vie, « Le sais-tu ? », vidéos), `ColonneDroite` et l'encadré « L'essentiel » (−1) ; le
+      reste du temps, AUCUN attribut (pré-rendu, impression, export identiques — vérifié sur `dist/`). `CalqueDesignation`
+      (dans le module du panneau) transforme les repères en cibles : `data-pc-cible`, `tabindex="0"`, `role="button"`,
+      « Choisir ce passage : … » (formules lues en mots), contour pointillé `--sky`, plein au survol / focus (`@media
+      screen`) ; premier passage amené à l'écran, focus dessus. Clic, toucher, Entrée ou Espace sur une cible = choisie
+      (« Passage choisi », elle s'entoure en `--rose` — `data-pc-choisi`, gardé tant que le panneau est ouvert — puis le
+      panneau revient, 700 ms après, 250 ms si animations réduites) ; un clic ailleurs dans la page ne fait RIEN (pas de
+      navigation par mégarde) ; Échap ou « Annuler » : retour à la liste. Barre fixe en bas « Touche le passage dans la
+      page · Les passages du point n sont entourés · Annuler » (`--ink` / `--surface`, z-index 450, 560 px centrée dès
+      760 px). Tout est retiré à la fin (attributs d'origine rendus). Focus final rendu au bouton qui a ouvert le panneau
+      (`ouvreur`, le `<dialog>` ayant été rouvert entre-temps).
+    Le passage montré : **exemple / démonstration** → refait étape par étape (`ExemplePasAPas` / `ExempleLibrePasAPas`,
+    « Écouter l'étape », titre « On refait cet exemple / la démonstration ensemble ») ; **tout autre bloc** → montré SEUL
+    par `BlockRenderer` (même rendu que le cours ; vidéo chargée au clic seulement, « L'essentiel » par `Essentiel`), bouton
+    « Écouter ce passage » (`lire(phrasesDe(bloc))`, seulement si la synthèse existe), « Les mots du cours de ce passage »
+    (`motsDuPassage` : même repérage que les soulignés — un mot défini en **gras** sur place n'est pas repris — accordéon
+    `ListeMots`), « Ce passage suppose que tu connais… » (`prerequisDuPassage` : entrées `utilise` du point, indispensables
+    d'abord, puis liens nommés `[[…#section]]` DU bloc ; cartes « Ce chapitre · point n » / « « Chapitre » · point n »,
+    rappel, « Revoir le point n ↗ » en nouvel onglet), « Pour le replacer dans le point » + « L'essentiel ». « ‹ Retour »
+    d'un passage → la liste ; de la liste → les quatre choix. « Ça va mieux ? » sous le passage (pas sous la liste) ;
+    passage disparu du contenu (rang / type changés) → « L'essentiel » ;
   - **Avant** : « Ce point s'appuie sur… » — d'abord les points d'avant du MÊME chapitre (`prerequisChapitre.ts::
     pointsDAvant` : entrées `utilise` vers ce chapitre et liens nommés `[[…#section]]` du point, sinon les deux points
     précédents), carte « Ce chapitre · point n », titre court, « L'essentiel » en rappel ; puis les entrées `utilise`
@@ -837,7 +873,8 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
     sans contenu est sautée ;
   - pied de chaque aide : « Ça va mieux ? » — **Oui, c'est clair** → point compris + « Super ! Le point n est compris. »,
     « Pour en être sûr, fais un exercice maintenant. » (premier générateur) et « Revenir au cours » ; **Pas encore** →
-    point gardé « pas encore compris » (avec la réponse choisie) et écran « Ce n'est pas grave. On le garde pour plus
+    point gardé « pas encore compris » (avec la réponse choisie et, après « Montre-moi… », le passage — « Ce qui se passe »
+    le nomme : « — passage : Exemple résolu 2 — … ») et écran « Ce n'est pas grave. On le garde pour plus
     tard. » : encadré rose « Ce qui se passe », « Ta question pour ton professeur (si tu veux) » (`textarea` libre, jamais
     filtré, gardé à chaque frappe), « 🔒 Gardée sur cet appareil… », éventuellement « Prévenir ton professeur ? » (ci-dessous),
     « C'est noté ».
@@ -846,10 +883,17 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
   (`PageEleve.pasCompris`, posé par `lire_page_classe` de 0014). Bouton « Prévenir sans mon nom » (jamais coché d'office) →
   `pageClasseDonnees.ts::signalerPasCompris(client, code, 'niveau/slug', section, réponse)` (client chargé au clic) →
   « C'est envoyé, sans ton nom. » ; une fois par point et par appareil (« Déjà signalé », bouton désactivé) ; échec réseau :
-  « Pas envoyé : vérifie ta connexion, puis réessaie. ». ENVOYÉ : code, chapitre, point, réponse (le jour est posé par la
-  base) ; JAMAIS : nom, identifiant, question, résultats.
-- **État local** (`lib/pasCompris.ts`) : clé `pasCompris:v1` = `{ v: 1, p: { "niveau/slug#section": { t, r?, q? } }, s:
-  [clés signalées] }` ; lecture tolérante (`lireEtatPasCompris`), fonctions PURES (`avecPasCompris`, `avecQuestion`,
+  « Pas envoyé : vérifie ta connexion, puis réessaie. ». ENVOYÉ : code, chapitre, point, réponse et, avec un passage
+  désigné, son identifiant STABLE (`p_bloc` = rang du bloc dans la section, −1 pour « L'essentiel » ; `p_bloc_type` = type
+  du bloc ; texte « Il saura qu'un élève de ta classe n'a pas compris le point n, et quel passage. ») — le jour est posé par
+  la base ; JAMAIS : nom, identifiant, question, résultats, texte du passage. Sans 0015 collée : la fonction à six arguments
+  est inconnue (`passageAbsent`) → renvoyé aussitôt SANS le passage par l'ancienne signature (aucune erreur, « C'est
+  envoyé »). Côté serveur : `comptes.md`, « Le passage désigné (0015) ».
+- **État local** (`lib/pasCompris.ts`) : clé `pasCompris:v1` = `{ v: 1, p: { "niveau/slug#section": { t, r?, q?, b? } }, s:
+  [clés signalées] }` — `b` = passage désigné `{ i, k }` (`IdPassage`, `estIdPassage` = même règle que la contrainte de
+  0015 : rang −1…499 entier, type en lettres 1–30, « essentiel » ⟺ −1) ; anciennes données sans `b` lues sans erreur ;
+  `avecPasCompris(…, passage?)` : passage donné gardé, « Pas encore » sans réponse nouvelle garde l'ancien, une autre
+  réponse (« Un mot »…) l'oublie ; lecture tolérante (`lireEtatPasCompris`), fonctions PURES (`avecPasCompris`, `avecQuestion`,
   `sansPasCompris`, `avecSignale`, `sectionsPasComprises`, `regrouperSignalements` pour la carte du professeur) puis
   écritures protégées (`marquerPasCompris`, `noterQuestion`, `oublierPasCompris`, `noterSignale`, `effacerPasCompris`),
   événement `pasCompris:modifie` + `storage` (`ecouterPasCompris`). Marquer un point compris (barre, fin du point, panneau,
@@ -857,7 +901,8 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
 - **Liste des points** (`ListeEtapes`, prop `pasCompris`) : ligne rose, pastille du numéro cerclée de rose et pastille
   « pas encore compris » sous le titre (prioritaire sur « à revoir », qui vient des exercices) ; légende complétée dès
   qu'un point du chapitre est gardé. Colonne de gauche d'un point : ligne rose sans pastille.
-- **Ma progression** (`SuiviPage`) : bloc rose « Pas encore compris » en tête du chapitre (« Point n · titre », « Ta
+- **Ma progression** (`SuiviPage`) : bloc rose « Pas encore compris » en tête du chapitre (« Point n · titre — passage :
+  Exemple résolu 2 — … » — libellé recalculé par `passageDe`, rien si le passage n'existe plus —, « Ta
   question : « … » », **Réessayer les aides** = `/{niveau}/{slug}?aides=1#section` — `ChapterPage` ouvre le panneau puis
   retire `aides` de l'adresse —, **C'est bon, j'ai compris** = `parcoursChapitre.ts::marquerCompris` + oublier) ; ces
   points ne sont pas répétés dans « À retravailler ». « Effacer ma progression… » : case « Les points « pas encore compris »
@@ -867,7 +912,13 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
   `pasEncoreCompris(c)` ; plan : `EtapePlan.pasCompris?` et `planRevision.ts::estARetravailler` (3 exercices au lieu de 2,
   relecture gardée, priorité dans les jours de mélange et « l'essentiel ») ; `PlanRevisionPage` passe les points gardés et
   affiche la pastille rose dans la liste des points et sur la ligne d'un jour à venir.
-- **Tests** : `node scripts/tester-pas-compris.mjs` (esbuild + node, 7 tests : état, Ma progression, points d'avant, exemple
-  du point sur tous les chapitres, page de classe, carte du professeur) ; `scripts/tester-plan-revision.mts` (20e test :
-  point « pas encore compris ») ; Playwright `scripts/verif-espace/verif-pas-compris.mjs <build de test>` (iPhone 13 et
-  1 280 px, clair et sombre, élève et professeur, sans 0014 : 327 vérifications, 0 erreur console, `scrollWidth` = largeur).
+- **Tests** : `node scripts/tester-pas-compris.mjs` (esbuild + node, 14 tests : état, Ma progression, points d'avant, exemple
+  du point sur tous les chapitres, page de classe, carte du professeur ; depuis le 30/11/2026 : passages du point 4 — ordre,
+  libellés, exemple 2 ≠ exemple de « Je bloque » —, passages de TOUS les points (identifiants uniques et valides, formules
+  entières, sans lien ni gras, ≤ 140 signes), démonstrations, `debutTexte`, état avec passage, carte par passage, mots du
+  cours et prérequis d'un passage) ; `scripts/tester-plan-revision.mts` (20e test : point « pas encore compris ») ; Playwright
+  `scripts/verif-espace/verif-pas-compris.mjs <build de test> [captures]` (iPhone 13 et 1 280 px en dsf 3, clair et sombre,
+  élève et professeur, faux moteur de voix `FAUSSE_VOIX` ; liste, toucher dans la page — Échap, clavier, clic hors d'un
+  passage sans effet —, exemple 2, démonstration, paragraphe seul + « Écouter ce passage » + mots du cours, Ma progression,
+  signalement avec passage, carte détaillée, anciennes données, sans 0014, sans 0015 : 548 vérifications, 0 erreur console, `scrollWidth` =
+  largeur).

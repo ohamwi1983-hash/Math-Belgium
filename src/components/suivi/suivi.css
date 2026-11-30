@@ -308,3 +308,7 @@ body:has(.suivi-page) { background: var(--paper); }
   border: 1px solid color-mix(in srgb, var(--rose) 45%, var(--surface)); background: color-mix(in srgb, var(--rose) 10%, var(--surface));
   color: color-mix(in srgb, var(--rose) 85%, var(--ink)); font: 600 13px/1.4 var(--sans); white-space: nowrap;
 }
+
+/* « Pas encore compris » : passage désigné (30/11/2026). */
+.suivi-pas-compris-passage { font-weight: 400; color: var(--ink-soft); overflow-wrap: anywhere; }
+.suivi-pas-compris-passage .math-inline { max-width: 100%; }

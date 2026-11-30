@@ -1,54 +1,73 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { ChapterContent, ChapterSection, MotDuCours } from '../../content/types'
 import { ModeLiensChapitre, RichText } from '../Math'
 import { SansMotsDuCours } from '../motsDuCoursContexte'
-import { Essentiel, ExempleLibrePasAPas, ExemplePasAPas } from './ContenuEtape'
+import { BlockRenderer } from './BlockRenderer'
+import { Essentiel, ExempleLibrePasAPas, ExemplePasAPas, LecteurVideo } from './ContenuEtape'
 import { LienGenerateur, type CarteEntrainement } from './FinEtape'
 import { exempleDuPoint } from '../../lib/exempleJeBloque'
 import { phrasesRappel, pointsDAvant, resoudreUtilise } from '../../lib/prerequisChapitre'
 import { titreCourt } from '../../lib/parcoursChapitre'
-import { clePoint, lirePasCompris, marquerPasCompris, noterQuestion, noterSignale, type ReponseCoince } from '../../lib/pasCompris'
+import { clePoint, lirePasCompris, marquerPasCompris, noterQuestion, noterSignale, type IdPassage, type ReponseCoince } from '../../lib/pasCompris'
+import { blocDuPassage, motsDuPassage, passageDe, passagesDuPoint, prerequisDuPassage, type PassagePoint } from '../../lib/passagesPoint'
 import { lireCodeGarde, lirePageGardee } from '../../lib/pageClasse'
 import { arreter, lire, useLecture } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
+import { lireFormule } from '../../lib/lectureFormules'
+import { animationsReduites } from '../../lib/reglagesLecture'
 import { IconeHautParleur, useVoixPossible } from '../lecture/BoutonEcouter'
 import './pasCompris.css'
 
 /**
- * « Je n'ai pas compris ce point » (décision du professeur du 29/11/2026, planches 2 à 5) : `<dialog>` modal ouvert par
- * `showModal()` (focus piégé, Échap, clic sur le voile, focus rendu) — feuille du bas sur téléphone, panneau de 560 px à
- * droite dès 900 px (comme « Je bloque »). Écrans :
+ * « Je n'ai pas compris ce point » (décision du professeur du 29/11/2026, planches 2 à 5 ; passage précisé le 29–30/11) :
+ * `<dialog>` modal ouvert par `showModal()` (focus piégé, Échap, clic sur le voile, focus rendu) — feuille du bas sur
+ * téléphone, panneau de 560 px à droite dès 900 px (comme « Je bloque »). Écrans :
  * - « Qu'est-ce qui coince ? » : quatre réponses toutes faites ;
- * - les quatre aides (planche 3) : mots du cours du point (à défaut « L'essentiel »), exemple guidé (même choix que
- *   « Je bloque »), ce que le point suppose (prérequis `utilise` + points d'avant du chapitre, rappel, « Revoir le
- *   point n ↗ » dans un nouvel onglet), mini-parcours en 3 étapes (`enTroisPhrases` sinon « L'essentiel », exemple
- *   guidé, un exercice du premier générateur) ; « ‹ Retour » aux quatre choix, « Fermer », « Écouter » ;
+ * - les aides : mots du cours du point (à défaut « L'essentiel ») ; **« Montre-moi ce que tu n'as pas compris »** — la
+ *   LISTE des passages du point (`lib/passagesPoint.ts`) ou « Toucher le passage dans la page » (le panneau se met de
+ *   côté, les blocs du point deviennent touchables, Échap / « Annuler » ; voir `CalqueDesignation`), puis le passage
+ *   montré : exemple ou démonstration refaits étape par étape, sinon le bloc SEUL (même rendu que le cours), « Écouter
+ *   ce passage », ses mots du cours, ce qu'il suppose connu et « L'essentiel » du point ; ce que le point suppose (prérequis
+ *   `utilise` + points d'avant du chapitre) ; mini-parcours en 3 étapes ; « ‹ Retour », « Fermer », « Écouter » ;
  * - toujours « Ça va mieux ? » : Oui → point compris + un exercice proposé ; Pas encore → « On le garde pour plus
- *   tard » (point gardé « pas encore compris », question libre gardée SUR L'APPAREIL, et, seulement si le professeur a
- *   activé l'option pour la classe dont le code est gardé, « Prévenir sans mon nom »).
+ *   tard » (point gardé « pas encore compris » avec le passage désigné, question libre gardée SUR L'APPAREIL, et,
+ *   seulement si le professeur a activé l'option pour la classe dont le code est gardé, « Prévenir sans mon nom »).
  * Rien n'est envoyé, sauf ce dernier bouton explicite.
  */
 
-type Vue = 'choix' | ReponseCoince | 'mieux' | 'garde'
+type Vue = 'choix' | ReponseCoince | 'passage' | 'mieux' | 'garde'
 
 const CHOIX: { id: ReponseCoince; icone: string; titre: string }[] = [
   { id: 'mot', icone: '🔤', titre: 'Un mot que je ne comprends pas' },
-  { id: 'exemple', icone: '🧮', titre: 'L’exemple : je ne vois pas d’où vient le calcul' },
+  { id: 'exemple', icone: '👉', titre: 'Montre-moi ce que tu n’as pas compris' },
   { id: 'avant', icone: '🧱', titre: 'Il me manque quelque chose d’avant' },
   { id: 'sais-pas', icone: '🤷', titre: 'Je ne sais pas dire quoi' },
 ]
 
 const MOTS_VISIBLES = 5
 
+/** Libellé RichText → texte à lire (formules en mots) : `aria-label` des passages touchables. */
+function texteBrut(libelle: string): string {
+  return libelle.replace(/\$([^$]+)\$/g, (_, tex: string) => lireFormule(tex)).replace(/\*\*/g, '')
+}
+
+function retirerChoisi() {
+  for (const el of document.querySelectorAll('[data-pc-choisi]')) el.removeAttribute('data-pc-choisi')
+}
+
 export default function PanneauPasCompris({
   ouvert,
   fermer,
+  designer,
   chapter,
   section,
   onCompris,
 }: {
   ouvert: boolean
   fermer: () => void
+  /** « Touche le passage dans la page » : pose / retire les repères du point affiché (`ChapterPage`). */
+  designer: (actif: boolean) => void
   chapter: ChapterContent
   section: ChapterSection
   /** « Oui, c'est clair » : même effet que « J'ai compris ». */
@@ -61,7 +80,13 @@ export default function PanneauPasCompris({
   const source = useId()
   const [vue, setVue] = useState<Vue>('choix')
   const [reponse, setReponse] = useState<ReponseCoince | undefined>(undefined)
+  const [passage, setPassage] = useState<IdPassage | null>(null)
   const [etapeParcours, setEtapeParcours] = useState(0)
+  const [touche, setTouche] = useState(false)
+  /** Le panneau est fermé pour laisser toucher la page : sa fermeture n'est pas celle du panneau. */
+  const miseDeCote = useRef(false)
+  /** Bouton qui a ouvert le panneau : le focus y revient à la fermeture. */
+  const ouvreur = useRef<HTMLElement | null>(null)
   const cle = clePoint(chapter.levelSlug, chapter.slug, section.id)
   const voix = useVoixPossible()
   const lecture = useLecture()
@@ -71,15 +96,23 @@ export default function PanneauPasCompris({
     const d = ref.current
     if (!d) return
     if (ouvert && !d.open) {
+      ouvreur.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
       setVue('choix')
       setEtapeParcours(0)
+      setPassage(null)
       try {
         d.showModal()
       } catch {
         d.setAttribute('open', '')
       }
-    } else if (!ouvert && d.open) d.close()
+    } else if (!ouvert) {
+      setTouche(false)
+      if (d.open) d.close()
+    }
   }, [ouvert])
+
+  // Démontage (changement de point) : rien ne reste entouré dans la page.
+  useEffect(() => () => retirerChoisi(), [])
 
   // Nouvel écran : la voix s'arrête, haut du panneau, titre annoncé (lecteurs d'écran, clavier).
   const premierRendu = useRef(true)
@@ -92,243 +125,295 @@ export default function PanneauPasCompris({
     corps.current?.scrollTo?.({ top: 0 })
     titre.current?.focus({ preventScroll: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vue, etapeParcours])
+  }, [vue, etapeParcours, passage])
 
   const mots = useMemo(() => (chapter.lexique ?? []).filter((m) => m.etape === section.id), [chapter.lexique, section.id])
   const exemple = useMemo(() => exempleDuPoint(section), [section])
+  const passages = useMemo(() => passagesDuPoint(section), [section])
   const generateur = useMemo(() => section.blocks.find((b): b is CarteEntrainement => b.kind === 'entrainement') ?? null, [section])
   const avantChapitre = useMemo(() => pointsDAvant(chapter, section), [chapter, section])
   const autresChapitres = useMemo(
     () => resoudreUtilise(section.utilise).filter((p) => !(p.cible.chapitre.levelSlug === chapter.levelSlug && p.cible.chapitre.slug === chapter.slug)),
     [section.utilise, chapter.levelSlug, chapter.slug],
   )
+  const passageMontre = vue === 'passage' || vue === 'garde' ? passageDe(section, passage) : null
 
   function choisir(r: ReponseCoince) {
     setReponse(r)
     setEtapeParcours(0)
+    if (r !== 'exemple') setPassage(null)
     setVue(r)
+  }
+
+  /** Passage choisi ; `garderContour` : touché dans la page, il reste entouré tant que le panneau le montre. */
+  function montrerPassage(p: IdPassage, garderContour = false) {
+    if (!garderContour) retirerChoisi()
+    setReponse('exemple')
+    setPassage({ i: p.i, k: p.k })
+    setVue('passage')
   }
 
   function fermerPanneau() {
     ref.current?.close()
   }
 
-  const enAide = vue === 'mot' || vue === 'exemple' || vue === 'avant' || vue === 'sais-pas'
+  function rouvrir() {
+    const d = ref.current
+    if (!d || d.open) return
+    try {
+      d.showModal()
+    } catch {
+      d.setAttribute('open', '')
+    }
+  }
+
+  function commencerToucher() {
+    if (lit) arreter()
+    retirerChoisi()
+    miseDeCote.current = true
+    ref.current?.close()
+    designer(true)
+    setTouche(true)
+  }
+
+  function finToucher(id: IdPassage | null) {
+    designer(false)
+    setTouche(false)
+    rouvrir()
+    if (id) montrerPassage(id, true)
+    else requestAnimationFrame(() => titre.current?.focus({ preventScroll: true }))
+  }
+
+  const enAide = vue === 'mot' || vue === 'passage' || vue === 'avant' || vue === 'sais-pas'
   const kicker = `Point ${section.number} · ${titreCourt(section)}`
 
   return (
-    <dialog
-      ref={ref}
-      className="pc-panneau no-export"
-      aria-labelledby={titreId}
-      onClose={() => {
-        if (lit) arreter()
-        fermer()
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) ref.current?.close()
-      }}
-    >
-      {ouvert && (
-        <SansMotsDuCours>
-          <ModeLiensChapitre.Provider value="nouvel-onglet">
-            <div className="pc-contenu">
-              <div className="pc-entete">
-                {enAide ? (
-                  <button type="button" className="pc-retour" onClick={() => setVue('choix')}>
-                    <span aria-hidden="true">‹</span> Retour
-                  </button>
-                ) : (
-                  <p className="pc-kicker">{vue === 'garde' ? `Point ${section.number}` : kicker}</p>
-                )}
-                <div className="pc-entete-boutons">
-                  {voix && vue !== 'mieux' && (
-                    <button
-                      type="button"
-                      className="pc-ecouter"
-                      aria-pressed={lit}
-                      onClick={() => (lit ? arreter() : lire(phrasesDe(corps.current), { source, titre: kicker }))}
+    <>
+      <dialog
+        ref={ref}
+        className="pc-panneau no-export"
+        aria-labelledby={titreId}
+        onClose={() => {
+          if (miseDeCote.current) {
+            miseDeCote.current = false
+            return
+          }
+          if (lit) arreter()
+          retirerChoisi()
+          fermer()
+          const o = ouvreur.current
+          setTimeout(() => {
+            if (o?.isConnected) o.focus({ preventScroll: true })
+          }, 0)
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) ref.current?.close()
+        }}
+      >
+        {ouvert && (
+          <SansMotsDuCours>
+            <ModeLiensChapitre.Provider value="nouvel-onglet">
+              <div className="pc-contenu">
+                <div className="pc-entete">
+                  {enAide || vue === 'exemple' ? (
+                    <button type="button" className="pc-retour" onClick={() => {
+                        if (vue === 'passage') retirerChoisi()
+                        setVue(vue === 'passage' ? 'exemple' : 'choix')
+                      }}
                     >
-                      <IconeHautParleur taille={17} /> {lit ? 'Arrêter' : 'Écouter'}
+                      <span aria-hidden="true">‹</span> Retour
                     </button>
+                  ) : (
+                    <p className="pc-kicker">{vue === 'garde' ? `Point ${section.number}` : kicker}</p>
                   )}
-                  <button type="button" className="pc-fermer" onClick={fermerPanneau}>
-                    Fermer
-                  </button>
-                </div>
-              </div>
-
-              <div className="pc-corps" ref={corps}>
-                {vue === 'choix' && (
-                  <>
-                    <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
-                      Pas de souci. Qu’est-ce qui coince&nbsp;?
-                    </h2>
-                    <p className="pc-texte">Choisis ce qui ressemble le plus à ce que tu ressens.</p>
-                    <ul className="pc-choix">
-                      {CHOIX.map((c) => (
-                        <li key={c.id}>
-                          <button type="button" className="pc-choix-bouton" onClick={() => choisir(c.id)}>
-                            <span className="pc-choix-icone" aria-hidden="true">
-                              {c.icone}
-                            </span>
-                            <span className="pc-choix-texte">
-                              <span className="pc-choix-titre">{c.titre}</span>
-                              <span className="pc-choix-sous">{sousTitre(c.id, mots, !!exemple)}</span>
-                            </span>
-                            <span className="pc-choix-fleche" aria-hidden="true">
-                              ›
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-
-                {vue === 'mot' && <AideMots titreId={titreId} titre={titre} mots={mots} section={section} />}
-
-                {vue === 'exemple' && (
-                  <>
-                    <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
-                      On refait l’exemple ensemble
-                    </h2>
-                    <AideExemple exemple={exemple} section={section} />
-                  </>
-                )}
-
-                {vue === 'avant' && (
-                  <>
-                    <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
-                      Ce point s’appuie sur…
-                    </h2>
-                    {avantChapitre.length + autresChapitres.length > 0 ? (
-                      <>
-                        <p className="pc-texte">Si l’un d’eux te semble flou, revois-le d’abord.</p>
-                        <ul className="pc-avant">
-                          {avantChapitre.map((s) => (
-                            <li key={s.id} className="pc-avant-carte">
-                              <p className="pc-avant-ou">Ce chapitre · point {s.number}</p>
-                              <p className="pc-avant-nom">{titreCourt(s)}</p>
-                              {(s.essentiel ?? []).map((t, i) => (
-                                <p key={i} className="pc-avant-rappel">
-                                  <RichText text={t} />
-                                </p>
-                              ))}
-                              <a className="pc-avant-revoir" href={`/${chapter.levelSlug}/${chapter.slug}#${s.id}`} target="_blank" rel="noopener">
-                                Revoir le point {s.number} <span aria-hidden="true">↗</span>
-                                <span className="sr-only"> (nouvel onglet)</span>
-                              </a>
-                            </li>
-                          ))}
-                          {autresChapitres.map((p) => (
-                            <li key={p.entree.cible} className="pc-avant-carte">
-                              <p className="pc-avant-ou">{`« ${p.cible.chapitre.title} » · point ${p.cible.numero}`}</p>
-                              <p className="pc-avant-nom">{p.cible.titreEtape}</p>
-                              {phrasesRappel(p).map((t, i) => (
-                                <p key={i} className="pc-avant-rappel">
-                                  <RichText text={t} />
-                                </p>
-                              ))}
-                              <a className="pc-avant-revoir" href={p.cible.href} target="_blank" rel="noopener">
-                                Revoir le point {p.cible.numero} <span aria-hidden="true">↗</span>
-                                <span className="sr-only"> (nouvel onglet)</span>
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : (
-                      <>
-                        <p className="pc-texte">C’est le premier point du chapitre : il ne suppose rien d’autre que ce que tu sais déjà. Voici l’essentiel à retenir.</p>
-                        {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} />}
-                      </>
+                  <div className="pc-entete-boutons">
+                    {voix && vue !== 'mieux' && (
+                      <button
+                        type="button"
+                        className="pc-ecouter"
+                        aria-pressed={lit}
+                        onClick={() => (lit ? arreter() : lire(phrasesDe(corps.current), { source, titre: kicker }))}
+                      >
+                        <IconeHautParleur taille={17} /> {lit ? 'Arrêter' : 'Écouter'}
+                      </button>
                     )}
-                  </>
-                )}
+                    <button type="button" className="pc-fermer" onClick={fermerPanneau}>
+                      Fermer
+                    </button>
+                  </div>
+                </div>
 
-                {vue === 'sais-pas' && (
-                  <MiniParcours
-                    titreId={titreId}
-                    titre={titre}
-                    section={section}
-                    exemple={exemple}
-                    generateur={generateur}
-                    etape={etapeParcours}
-                    allerA={setEtapeParcours}
-                  />
-                )}
+                <div className="pc-corps" ref={corps}>
+                  {vue === 'choix' && (
+                    <>
+                      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+                        Pas de souci. Qu’est-ce qui coince&nbsp;?
+                      </h2>
+                      <p className="pc-texte">Choisis ce qui ressemble le plus à ce que tu ressens.</p>
+                      <ul className="pc-choix">
+                        {CHOIX.map((c) => (
+                          <li key={c.id}>
+                            <button type="button" className="pc-choix-bouton" onClick={() => choisir(c.id)}>
+                              <span className="pc-choix-icone" aria-hidden="true">
+                                {c.icone}
+                              </span>
+                              <span className="pc-choix-texte">
+                                <span className="pc-choix-titre">{c.titre}</span>
+                                <span className="pc-choix-sous">{sousTitre(c.id, mots)}</span>
+                              </span>
+                              <span className="pc-choix-fleche" aria-hidden="true">
+                                ›
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
 
-                {vue === 'mieux' && (
-                  <div className="pc-bravo">
-                    <p className="pc-bravo-icone" aria-hidden="true">
-                      👍
+                  {vue === 'mot' && <AideMots titreId={titreId} titre={titre} mots={mots} section={section} />}
+
+                  {vue === 'exemple' && <ListePassages titreId={titreId} titre={titre} passages={passages} toucher={commencerToucher} choisir={montrerPassage} />}
+
+                  {vue === 'passage' && (
+                    <AidePassage titreId={titreId} titre={titre} chapter={chapter} section={section} passage={passage} montre={passageMontre} voix={voix} />
+                  )}
+
+                  {vue === 'avant' && (
+                    <>
+                      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+                        Ce point s’appuie sur…
+                      </h2>
+                      {avantChapitre.length + autresChapitres.length > 0 ? (
+                        <>
+                          <p className="pc-texte">Si l’un d’eux te semble flou, revois-le d’abord.</p>
+                          <ul className="pc-avant">
+                            {avantChapitre.map((s) => (
+                              <CarteAvant
+                                key={s.id}
+                                ou={`Ce chapitre · point ${s.number}`}
+                                nom={titreCourt(s)}
+                                rappel={s.essentiel ?? []}
+                                href={`/${chapter.levelSlug}/${chapter.slug}#${s.id}`}
+                                numero={s.number}
+                              />
+                            ))}
+                            {autresChapitres.map((p) => (
+                              <CarteAvant
+                                key={p.entree.cible}
+                                ou={`«\u00a0${p.cible.chapitre.title}\u00a0» · point\u00a0${p.cible.numero}`}
+                                nom={p.cible.titreEtape ?? ''}
+                                rappel={phrasesRappel(p)}
+                                href={p.cible.href}
+                                numero={p.cible.numero}
+                              />
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <>
+                          <p className="pc-texte">C’est le premier point du chapitre : il ne suppose rien d’autre que ce que tu sais déjà. Voici l’essentiel à retenir.</p>
+                          {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} />}
+                        </>
+                      )}
+                    </>
+                  )}
+
+                  {vue === 'sais-pas' && (
+                    <MiniParcours
+                      titreId={titreId}
+                      titre={titre}
+                      section={section}
+                      exemple={exemple}
+                      generateur={generateur}
+                      etape={etapeParcours}
+                      allerA={setEtapeParcours}
+                    />
+                  )}
+
+                  {vue === 'mieux' && (
+                    <div className="pc-bravo">
+                      <p className="pc-bravo-icone" aria-hidden="true">
+                        👍
+                      </p>
+                      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre pc-centre">
+                        Super&nbsp;! Le point {section.number} est compris.
+                      </h2>
+                      <p className="pc-texte pc-centre">{generateur ? 'Pour en être sûr, fais un exercice maintenant.' : 'Tu peux passer à la suite du cours.'}</p>
+                      {generateur && (
+                        <LienGenerateur carte={generateur} className="pc-exercice">
+                          <span className="pc-exercice-texte">
+                            <span className="pc-exercice-nom">{generateur.title}</span>
+                            <code>{generateur.generatorId}</code>
+                          </span>
+                          <span aria-hidden="true">›</span>
+                        </LienGenerateur>
+                      )}
+                      <button type="button" className="pc-bouton-contour" onClick={fermerPanneau}>
+                        Revenir au cours
+                      </button>
+                    </div>
+                  )}
+
+                  {vue === 'garde' && (
+                    <Garde
+                      titreId={titreId}
+                      titre={titre}
+                      cle={cle}
+                      chapter={chapter}
+                      section={section}
+                      reponse={reponse}
+                      passage={reponse === 'exemple' ? passageMontre : null}
+                      onFini={fermerPanneau}
+                    />
+                  )}
+                </div>
+
+                {enAide && (
+                  <div className="pc-mieux" role="group" aria-labelledby={`${titreId}-mieux`}>
+                    <p className="pc-mieux-titre" id={`${titreId}-mieux`}>
+                      Ça va mieux&nbsp;?
                     </p>
-                    <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre pc-centre">
-                      Super&nbsp;! Le point {section.number} est compris.
-                    </h2>
-                    <p className="pc-texte pc-centre">{generateur ? 'Pour en être sûr, fais un exercice maintenant.' : 'Tu peux passer à la suite du cours.'}</p>
-                    {generateur && (
-                      <LienGenerateur carte={generateur} className="pc-exercice">
-                        <span className="pc-exercice-texte">
-                          <span className="pc-exercice-nom">{generateur.title}</span>
-                          <code>{generateur.generatorId}</code>
-                        </span>
-                        <span aria-hidden="true">›</span>
-                      </LienGenerateur>
-                    )}
-                    <button type="button" className="pc-bouton-contour" onClick={fermerPanneau}>
-                      Revenir au cours
-                    </button>
+                    <div className="pc-mieux-boutons">
+                      <button
+                        type="button"
+                        className="pc-oui"
+                        onClick={() => {
+                          onCompris()
+                          setVue('mieux')
+                        }}
+                      >
+                        <span aria-hidden="true">✓</span> Oui, c’est clair
+                      </button>
+                      <button
+                        type="button"
+                        className="pc-non"
+                        onClick={() => {
+                          marquerPasCompris(cle, reponse, reponse === 'exemple' ? passage : null)
+                          setVue('garde')
+                        }}
+                      >
+                        Pas encore
+                      </button>
+                    </div>
                   </div>
                 )}
-
-                {vue === 'garde' && <Garde titreId={titreId} titre={titre} cle={cle} chapter={chapter} section={section} reponse={reponse} onFini={fermerPanneau} />}
               </div>
-
-              {enAide && (
-                <div className="pc-mieux" role="group" aria-labelledby={`${titreId}-mieux`}>
-                  <p className="pc-mieux-titre" id={`${titreId}-mieux`}>
-                    Ça va mieux&nbsp;?
-                  </p>
-                  <div className="pc-mieux-boutons">
-                    <button
-                      type="button"
-                      className="pc-oui"
-                      onClick={() => {
-                        onCompris()
-                        setVue('mieux')
-                      }}
-                    >
-                      <span aria-hidden="true">✓</span> Oui, c’est clair
-                    </button>
-                    <button
-                      type="button"
-                      className="pc-non"
-                      onClick={() => {
-                        marquerPasCompris(cle, reponse)
-                        setVue('garde')
-                      }}
-                    >
-                      Pas encore
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </ModeLiensChapitre.Provider>
-        </SansMotsDuCours>
-      )}
-    </dialog>
+            </ModeLiensChapitre.Provider>
+          </SansMotsDuCours>
+        )}
+      </dialog>
+      {touche && <CalqueDesignation section={section} passages={passages} finir={finToucher} />}
+    </>
   )
 }
 
-function sousTitre(id: ReponseCoince, mots: MotDuCours[], aUnExemple: boolean): string {
+function sousTitre(id: ReponseCoince, mots: MotDuCours[]): string {
   switch (id) {
     case 'mot':
-      return mots.length > 0 ? `${mots.slice(0, 3).map((m) => `« ${m.mot} »`).join(', ')}${mots.length > 3 ? '…' : ''}` : 'Un mot du cours qui bloque ta lecture'
+      return mots.length > 0 ? `${mots.slice(0, 3).map((m) => `«\u00a0${m.mot}\u00a0»`).join(', ')}${mots.length > 3 ? '…' : ''}` : 'Un mot du cours qui bloque ta lecture'
     case 'exemple':
-      return aUnExemple ? 'On le refait ensemble, une étape à la fois' : 'On relit ensemble l’essentiel du point'
+      return 'Un exemple, une règle, une phrase… dans la liste ou dans la page'
     case 'avant':
       return 'Ce que ce point suppose déjà connu'
     case 'sais-pas':
@@ -336,31 +421,18 @@ function sousTitre(id: ReponseCoince, mots: MotDuCours[], aUnExemple: boolean): 
   }
 }
 
-function AideMots({ titreId, titre, mots, section }: { titreId: string; titre: React.RefObject<HTMLHeadingElement | null>; mots: MotDuCours[]; section: ChapterSection }) {
+/** Mots du cours en accordéon (définition + exemple), le premier ouvert, 5 puis « + n autres mots ». */
+function ListeMots({ mots }: { mots: MotDuCours[] }) {
   const [ouverts, setOuverts] = useState<Set<string>>(() => new Set(mots.slice(0, 1).map((m) => m.mot)))
   const [tous, setTous] = useState(false)
-  if (mots.length === 0) {
-    return (
-      <>
-        <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
-          L’essentiel de ce point
-        </h2>
-        <p className="pc-texte">Ce point n’a pas encore sa liste de mots du cours. Relis l’essentiel doucement : chaque mot compte.</p>
-        {section.essentiel && section.essentiel.length > 0 ? <Essentiel phrases={section.essentiel} /> : <p className="pc-texte">Relis le point dans le cours, une phrase à la fois.</p>}
-      </>
-    )
-  }
+  const prefixe = useId()
   const visibles = tous ? mots : mots.slice(0, MOTS_VISIBLES)
   return (
     <>
-      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
-        Les mots du cours de ce point
-      </h2>
-      <p className="pc-texte">Touche un mot pour voir ce qu’il veut dire.</p>
       <ul className="pc-mots">
-        {visibles.map((m) => {
+        {visibles.map((m, i) => {
           const ouvert = ouverts.has(m.mot)
-          const id = `pc-mot-${m.mot.replace(/[^a-z0-9]+/gi, '-')}`
+          const id = `${prefixe}-${i}`
           return (
             <li key={m.mot} className={`pc-mot${ouvert ? ' ouvert' : ''}`}>
               <button
@@ -407,24 +479,363 @@ function AideMots({ titreId, titre, mots, section }: { titreId: string; titre: R
   )
 }
 
-function AideExemple({ exemple, section }: { exemple: ReturnType<typeof exempleDuPoint>; section: ChapterSection }) {
-  if (!exemple) {
+function AideMots({ titreId, titre, mots, section }: { titreId: string; titre: React.RefObject<HTMLHeadingElement | null>; mots: MotDuCours[]; section: ChapterSection }) {
+  if (mots.length === 0) {
     return (
       <>
-        <p className="pc-texte">Ce point n’a pas d’exemple résolu. Relis l’essentiel, une phrase à la fois.</p>
+        <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+          L’essentiel de ce point
+        </h2>
+        <p className="pc-texte">Ce point n’a pas encore sa liste de mots du cours. Relis l’essentiel doucement : chaque mot compte.</p>
+        {section.essentiel && section.essentiel.length > 0 ? <Essentiel phrases={section.essentiel} /> : <p className="pc-texte">Relis le point dans le cours, une phrase à la fois.</p>}
+      </>
+    )
+  }
+  return (
+    <>
+      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+        Les mots du cours de ce point
+      </h2>
+      <p className="pc-texte">Touche un mot pour voir ce qu’il veut dire.</p>
+      <ListeMots mots={mots} />
+    </>
+  )
+}
+
+/** Carte « Ce chapitre · point n » / « « Chapitre » · point n » : titre court, rappel, « Revoir le point n ↗ ». */
+function CarteAvant({ ou, nom, rappel, href, numero }: { ou: string; nom: string; rappel: string[]; href: string; numero: number }) {
+  return (
+    <li className="pc-avant-carte">
+      <p className="pc-avant-ou">{ou}</p>
+      <p className="pc-avant-nom">{nom}</p>
+      {rappel.map((t, i) => (
+        <p key={i} className="pc-avant-rappel">
+          <RichText text={t} />
+        </p>
+      ))}
+      <a className="pc-avant-revoir" href={href} target="_blank" rel="noopener">
+        Revoir le point {numero} <span aria-hidden="true">↗</span>
+        <span className="sr-only"> (nouvel onglet)</span>
+      </a>
+    </li>
+  )
+}
+
+/** « Montre-moi ce que tu n'as pas compris » : toucher la page, ou choisir dans la liste des passages du point. */
+function ListePassages({
+  titreId,
+  titre,
+  passages,
+  toucher,
+  choisir,
+}: {
+  titreId: string
+  titre: React.RefObject<HTMLHeadingElement | null>
+  passages: PassagePoint[]
+  toucher: () => void
+  choisir: (p: PassagePoint) => void
+}) {
+  // Groupes consécutifs par partie du point (sous-titre) ; les vidéos, à la fin, forment le dernier groupe.
+  const groupes: { partie?: string; items: PassagePoint[] }[] = []
+  for (const p of passages) {
+    const dernier = groupes[groupes.length - 1]
+    const partie = p.partie ?? (p.k === 'video' && groupes.some((g) => g.partie) ? 'Les vidéos du point' : undefined)
+    if (dernier && dernier.partie === partie) dernier.items.push(p)
+    else groupes.push({ partie, items: [p] })
+  }
+  return (
+    <>
+      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+        Montre-moi ce que tu n’as pas compris
+      </h2>
+      <p className="pc-texte">Touche le passage dans la page, ou choisis-le dans la liste. On le reprend ensemble.</p>
+      <button type="button" className="pc-bouton-plein pc-toucher" onClick={toucher}>
+        <span aria-hidden="true">👆</span> Toucher le passage dans la page
+      </button>
+      <h3 className="pc-sous-titre">Ou choisis-le dans la liste</h3>
+      {groupes.map((g, n) => (
+        <div key={n} className="pc-groupe">
+          {g.partie && (
+            <p className="pc-partie">
+              <RichText text={g.partie} />
+            </p>
+          )}
+          <ul className="pc-passages">
+            {g.items.map((p) => (
+              <li key={`${p.i}-${p.k}`}>
+                <button type="button" className="pc-passage-bouton" data-passage={`${p.i}:${p.k}`} onClick={() => choisir(p)}>
+                  <span className="pc-passage-libelle">
+                    <RichText text={p.libelle} />
+                  </span>
+                  <span className="pc-choix-fleche" aria-hidden="true">
+                    ›
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  )
+}
+
+/** Vidéo d'un passage : chargée seulement quand l'élève la demande. */
+function PassageVideo({ bloc }: { bloc: { title: string; youtubeId?: string } }) {
+  const [voir, setVoir] = useState(false)
+  if (!bloc.youtubeId) return <p className="pc-texte">Vidéo à venir : {bloc.title}</p>
+  return voir ? (
+    <LecteurVideo bloc={{ kind: 'video', title: bloc.title, youtubeId: bloc.youtubeId }} />
+  ) : (
+    <button type="button" className="pc-bouton-contour" onClick={() => setVoir(true)}>
+      <span aria-hidden="true">▶</span> Regarder la vidéo « {bloc.title} »
+    </button>
+  )
+}
+
+/** Le passage montré : exemple / démonstration refaits pas à pas ; sinon le bloc seul et ce qui aide à le comprendre. */
+function AidePassage({
+  titreId,
+  titre,
+  chapter,
+  section,
+  passage,
+  montre,
+  voix,
+}: {
+  titreId: string
+  titre: React.RefObject<HTMLHeadingElement | null>
+  chapter: ChapterContent
+  section: ChapterSection
+  passage: IdPassage | null
+  montre: PassagePoint | null
+  voix: boolean
+}) {
+  const blocRef = useRef<HTMLDivElement>(null)
+  const source = useId()
+  const lecture = useLecture()
+  const lit = !!lecture && lecture.source === source
+  const bloc = passage ? blocDuPassage(section, passage) : null
+  const mots = useMemo(() => (passage ? motsDuPassage(chapter.lexique, section, passage) : []), [chapter.lexique, section, passage])
+  const prerequis = useMemo(() => (passage ? prerequisDuPassage(chapter, section, passage) : []), [chapter, section, passage])
+  if (!montre || (!bloc && montre.genre !== 'essentiel')) {
+    return (
+      <>
+        <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+          L’essentiel de ce point
+        </h2>
+        <p className="pc-texte">Ce passage n’existe plus dans le cours. Relis l’essentiel, une phrase à la fois.</p>
         {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} />}
       </>
     )
   }
-  const titreExemple = exemple.kind === 'exemple' ? `Exemple résolu${exemple.badge ? ` : ${exemple.badge}` : ''}` : (exemple.label ?? 'Exemple résolu')
+  if (bloc && (bloc.kind === 'exemple' || bloc.kind === 'exempleLibre')) {
+    const demo = montre.genre === 'demo'
+    return (
+      <>
+        <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+          {demo ? 'On refait la démonstration ensemble' : 'On refait cet exemple ensemble'}
+        </h2>
+        <p className="pc-texte">Une étape à la fois : touche « Montrer l’étape suivante » quand tu as compris la précédente.</p>
+        <section className="pc-exemple" aria-label={texteBrut(montre.libelle)}>
+          <p className="pc-exemple-titre">
+            <RichText text={montre.libelle} />
+          </p>
+          {bloc.kind === 'exemple' ? <ExemplePasAPas bloc={bloc} /> : <ExempleLibrePasAPas bloc={bloc} />}
+        </section>
+      </>
+    )
+  }
   return (
     <>
-      <p className="pc-texte">Une étape à la fois : touche « Montrer l’étape suivante » quand tu as compris la précédente.</p>
-      <section className="pc-exemple" aria-label={titreExemple}>
-        <p className="pc-exemple-titre">{titreExemple}</p>
-        {exemple.kind === 'exemple' ? <ExemplePasAPas bloc={exemple} /> : <ExempleLibrePasAPas bloc={exemple} />}
-      </section>
+      <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre">
+        Le passage que tu as montré
+      </h2>
+      <p className="pc-passage-nom">
+        <RichText text={montre.libelle} />
+      </p>
+      <div className="pc-passage-bloc" ref={blocRef}>
+        {montre.genre === 'essentiel' ? (
+          <Essentiel phrases={section.essentiel ?? []} />
+        ) : bloc?.kind === 'video' ? (
+          <PassageVideo bloc={bloc} />
+        ) : bloc ? (
+          <BlockRenderer block={bloc} />
+        ) : null}
+      </div>
+      {voix && bloc?.kind !== 'video' && (
+        <button
+          type="button"
+          className="pc-ecouter-passage"
+          aria-pressed={lit}
+          onClick={() => (lit ? arreter() : lire(phrasesDe(blocRef.current), { source, titre: 'Le passage', zone: blocRef.current ?? undefined }))}
+        >
+          <IconeHautParleur taille={18} /> {lit ? 'Arrêter' : 'Écouter ce passage'}
+        </button>
+      )}
+      {mots.length > 0 && (
+        <>
+          <h3 className="pc-sous-titre">Les mots du cours de ce passage</h3>
+          <ListeMots mots={mots} />
+        </>
+      )}
+      {prerequis.length > 0 && (
+        <>
+          <h3 className="pc-sous-titre">Ce passage suppose que tu connais…</h3>
+          <ul className="pc-avant">
+            {prerequis.map((p) => (
+              <CarteAvant key={p.href} ou={p.ou} nom={p.nom} rappel={p.rappel} href={p.href} numero={p.numero} />
+            ))}
+          </ul>
+        </>
+      )}
+      {montre.genre !== 'essentiel' && section.essentiel && section.essentiel.length > 0 && (
+        <>
+          <h3 className="pc-sous-titre">Pour le replacer dans le point</h3>
+          <Essentiel phrases={section.essentiel} />
+        </>
+      )}
     </>
+  )
+}
+
+/**
+ * « Touche le passage dans la page » : le panneau est fermé (la page redevient utilisable), les repères posés par
+ * `ContenuEtape` / `ColonneDroite` / « L'essentiel » (`designationPassage.ts`) deviennent des cibles — contour au survol
+ * et au focus, `tabindex="0"`, `role="button"`, nom « Choisir ce passage : … ». Un clic, un toucher, Entrée ou Espace sur
+ * une cible la choisit (elle s'entoure, puis le panneau revient sur ce passage) ; ailleurs dans la page, un clic ne fait
+ * rien (pas de navigation par mégarde) ; Échap ou « Annuler » : retour à la liste. Tout est retiré à la fin.
+ */
+function CalqueDesignation({ section, passages, finir }: { section: ChapterSection; passages: PassagePoint[]; finir: (id: IdPassage | null) => void }) {
+  const [choisi, setChoisi] = useState<PassagePoint | null>(null)
+  const finirRef = useRef(finir)
+  finirRef.current = finir
+
+  useEffect(() => {
+    const parRang = new Map(passages.map((p) => [p.i, p]))
+    const marques: { el: HTMLElement; tab: string | null; role: string | null; label: string | null }[] = []
+    const groupes = new Map<number, HTMLElement[]>()
+    let fini = false
+    let essais = 0
+    let attente = 0
+
+    const ajouter = (i: number, el: Element) => {
+      const p = parRang.get(i)
+      if (!p || !(el instanceof HTMLElement) || el.getClientRects().length === 0 || el.hasAttribute('data-pc-cible')) return
+      marques.push({ el, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label') })
+      el.setAttribute('data-pc-cible', String(i))
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0')
+      el.setAttribute('role', 'button')
+      el.setAttribute('aria-label', `Choisir ce passage : ${texteBrut(p.libelle)}`)
+      groupes.set(i, [...(groupes.get(i) ?? []), el])
+    }
+    const scanner = () => {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-pc-bloc]')) ajouter(Number(el.dataset.pcBloc), el)
+      for (const m of document.querySelectorAll<HTMLElement>('[data-pc-repere]')) {
+        const i = Number(m.dataset.pcRepere)
+        for (let s = m.nextElementSibling; s && !s.matches('[data-pc-repere], [data-pc-bloc], .etape-annexes, .en-tiroir'); s = s.nextElementSibling) ajouter(i, s)
+      }
+    }
+    const nettoyer = () => {
+      for (const { el, tab, role, label } of marques) {
+        el.removeAttribute('data-pc-cible')
+        if (tab === null) el.removeAttribute('tabindex')
+        else el.setAttribute('tabindex', tab)
+        if (role === null) el.removeAttribute('role')
+        else el.setAttribute('role', role)
+        if (label === null) el.removeAttribute('aria-label')
+        else el.setAttribute('aria-label', label)
+      }
+      marques.length = 0
+    }
+    const demarrer = () => {
+      scanner()
+      if (marques.length === 0 && essais++ < 20) {
+        attente = requestAnimationFrame(demarrer)
+        return
+      }
+      // Haut du point amené à l'écran ; focus clavier sur le premier passage (pas au doigt : il paraîtrait déjà choisi).
+      const premier = [...groupes.entries()].sort((a, b) => passages.findIndex((p) => p.i === a[0]) - passages.findIndex((p) => p.i === b[0]))[0]?.[1][0]
+      const article = document.getElementById(section.id)
+      ;(article ?? premier)?.scrollIntoView({ block: 'start', behavior: animationsReduites() ? 'auto' : 'smooth' })
+      if (!window.matchMedia?.('(pointer: coarse)').matches) premier?.focus({ preventScroll: true })
+    }
+    const choisir = (i: number) => {
+      if (fini) return
+      const p = parRang.get(i)
+      if (!p) return
+      fini = true
+      const els = groupes.get(i) ?? []
+      nettoyer()
+      for (const el of els) el.setAttribute('data-pc-choisi', '')
+      els[0]?.scrollIntoView({ block: 'center', behavior: animationsReduites() ? 'auto' : 'smooth' })
+      setChoisi(p)
+      window.setTimeout(() => finirRef.current({ i: p.i, k: p.k }), animationsReduites() ? 250 : 700)
+    }
+    const dansBarre = (t: EventTarget | null) => t instanceof Element && !!t.closest('.pc-designation')
+    const cibleDe = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>('[data-pc-cible]') : null)
+    const surClic = (e: MouseEvent) => {
+      if (dansBarre(e.target)) return
+      e.preventDefault()
+      e.stopPropagation()
+      const c = cibleDe(e.target)
+      if (c) choisir(Number(c.dataset.pcCible))
+    }
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        if (!fini) {
+          fini = true
+          nettoyer()
+          finirRef.current(null)
+        }
+        return
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && !dansBarre(e.target)) {
+        const c = cibleDe(e.target)
+        if (c) {
+          e.preventDefault()
+          e.stopPropagation()
+          choisir(Number(c.dataset.pcCible))
+        }
+      }
+    }
+    document.addEventListener('click', surClic, true)
+    document.addEventListener('keydown', surTouche, true)
+    attente = requestAnimationFrame(demarrer)
+    return () => {
+      cancelAnimationFrame(attente)
+      document.removeEventListener('click', surClic, true)
+      document.removeEventListener('keydown', surTouche, true)
+      nettoyer()
+    }
+  }, [passages, section.id])
+
+  return createPortal(
+    <div className="pc-designation no-export" role="region" aria-label="Choisir un passage">
+      <div className="pc-designation-texte" aria-live="polite">
+        {choisi ? (
+          <>
+            <p className="pc-designation-titre">Passage choisi</p>
+            <p className="pc-designation-sous">
+              <RichText text={choisi.libelle} />
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="pc-designation-titre">Touche le passage dans la page</p>
+            <p className="pc-designation-sous">Les passages du point {section.number} sont entourés.</p>
+          </>
+        )}
+      </div>
+      {!choisi && (
+        <button type="button" className="pc-designation-annuler" onClick={() => finir(null)}>
+          Annuler
+        </button>
+      )}
+    </div>,
+    document.body,
   )
 }
 
@@ -454,6 +865,7 @@ function MiniParcours({
   const n = Math.min(etape, etapes.length - 1)
   const courante = etapes[n]
   const suivante = etapes[n + 1]
+  const titreExemple = exemple ? (exemple.kind === 'exemple' ? `Exemple résolu${exemple.badge ? ` : ${exemple.badge}` : ''}` : (exemple.label ?? 'Exemple résolu')) : ''
   return (
     <>
       <div className="pc-progression" aria-hidden="true">
@@ -484,7 +896,15 @@ function MiniParcours({
         ) : (
           <p className="pc-texte">Relis le point dans le cours, une phrase à la fois.</p>
         ))}
-      {courante.id === 'exemple' && <AideExemple exemple={exemple} section={section} />}
+      {courante.id === 'exemple' && exemple && (
+        <>
+          <p className="pc-texte">Une étape à la fois : touche « Montrer l’étape suivante » quand tu as compris la précédente.</p>
+          <section className="pc-exemple" aria-label={titreExemple}>
+            <p className="pc-exemple-titre">{titreExemple}</p>
+            {exemple.kind === 'exemple' ? <ExemplePasAPas bloc={exemple} /> : <ExempleLibrePasAPas bloc={exemple} />}
+          </section>
+        </>
+      )}
       {courante.id === 'exercice' && generateur && (
         <>
           <p className="pc-texte">Essaie maintenant un exercice de ce point. Il s’ouvre dans un nouvel onglet : ce panneau t’attend ici.</p>
@@ -518,6 +938,7 @@ function Garde({
   chapter,
   section,
   reponse,
+  passage,
   onFini,
 }: {
   titreId: string
@@ -526,6 +947,8 @@ function Garde({
   chapter: ChapterContent
   section: ChapterSection
   reponse: ReponseCoince | undefined
+  /** Passage désigné (« Montre-moi… »), gardé avec le point et envoyé (rang + type seulement) si l'élève prévient. */
+  passage: PassagePoint | null
   onFini: () => void
 }) {
   const [question, setQuestion] = useState(() => lirePasCompris().p[cle]?.q ?? '')
@@ -543,7 +966,7 @@ function Garde({
       const { chargerSupabase } = await import('../../lib/supabase')
       const { signalerPasCompris } = await import('../../lib/pageClasseDonnees')
       const client = await chargerSupabase()
-      const ok = client ? await signalerPasCompris(client, code, `${chapter.levelSlug}/${chapter.slug}`, section.id, reponse ?? null) : false
+      const ok = client ? await signalerPasCompris(client, code, `${chapter.levelSlug}/${chapter.slug}`, section.id, reponse ?? null, passage ? { i: passage.i, k: passage.k } : null) : false
       if (ok) {
         noterSignale(cle)
         setSignale('envoye')
@@ -562,7 +985,14 @@ function Garde({
         <p className="pc-garde-titre">Ce qui se passe</p>
         <ul>
           <li>
-            Le point {section.number} est marqué <b>« pas encore compris »</b>.
+            Le point {section.number} est marqué <b>« pas encore compris »</b>
+            {passage ? (
+              <>
+                {' '}
+                — passage&nbsp;: <RichText text={passage.libelle} />
+              </>
+            ) : null}
+            .
           </li>
           <li>Ton plan de révision lui donnera plus de temps.</li>
           <li>Tu pourras réessayer les aides quand tu veux, depuis « Ma progression ».</li>
@@ -588,7 +1018,8 @@ function Garde({
         <div className="pc-prevenir">
           <p className="pc-prevenir-titre">Prévenir ton professeur&nbsp;?</p>
           <p className="pc-prevenir-texte">
-            Il saura qu’un élève de ta classe n’a pas compris le point {section.number}. <b>Sans ton nom, sans ta question.</b>
+            Il saura qu’un élève de ta classe n’a pas compris le point {section.number}
+            {passage ? ', et quel passage' : ''}. <b>Sans ton nom, sans ta question.</b>
           </p>
           {signale === 'envoye' ? (
             <p className="pc-prevenir-fait" role="status">

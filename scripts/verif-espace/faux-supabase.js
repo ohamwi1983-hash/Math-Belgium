@@ -10,7 +10,8 @@
  * - Session : `window.__MB_DONNEES__.utilisateur` ({ id, email }) ; `window.__MB_OPTIONS__.anonyme` = pas de session.
  * - Options (`window.__MB_OPTIONS__`) : `sans0013` (colonne `seances.evaluation_competences` inconnue : 42703), `sans0014`
  *   (« pas encore compris » : colonne `pages_classe.recevoir_pas_compris` 42703, table `pas_compris_signalements` PGRST205,
- *   fonction `signaler_pas_compris` 42883).
+ *   fonction `signaler_pas_compris` 42883) ; `sans0015` (passage désigné : colonnes `bloc` / `bloc_type` inconnues 42703,
+ *   `signaler_pas_compris` à six arguments PGRST202 — l'ancienne à quatre arguments marche).
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
  *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
  *   nouveau_code_classe,
@@ -171,6 +172,8 @@
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
       if (err && (this.nom === 'seances' || this.nom === 'pages_classe')) return { data: null, error: err }
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
+      if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
+      if (this.nom === 'pas_compris_signalements' && this.op === 'select') window.__MB_JOURNAL__.push({ op: 'select', table: this.nom, cols: this.cols })
       let data
       const maintenant = new Date().toISOString()
       if (this.op === 'select') {
@@ -246,10 +249,17 @@
       }
       if (nom === 'signaler_pas_compris') {
         if (options.sans0014) return { data: null, error: { code: '42883', message: 'function signaler_pas_compris does not exist' } }
+        const avecPassage = 'p_bloc' in args || 'p_bloc_type' in args
+        if (avecPassage && options.sans0015) {
+          window.__MB_JOURNAL__.push({ op: 'rpc-refuse', table: 'signaler_pas_compris', valeurs: JSON.parse(JSON.stringify(args)) })
+          return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_reponse, p_section) in the schema cache' } }
+        }
         window.__MB_JOURNAL__.push({ op: 'rpc', table: 'signaler_pas_compris', valeurs: JSON.parse(JSON.stringify(args)) })
         const code = String(args.p_code || '').replace(/[\s-]/g, '').toUpperCase()
         const page = table('pages_classe').find((x) => x.code === code && x.recevoir_pas_compris)
-        if (page) table('pas_compris_signalements').push({ id: uuid(), classe_id: page.classe_id, proprietaire: page.proprietaire, chapitre: args.p_chapitre, section: args.p_section, reponse: args.p_reponse ?? null, jour: JOUR() })
+        // 0015 : passage mal formé → rien (comme la vraie fonction).
+        const passageOk = !avecPassage || (Number.isInteger(args.p_bloc) && args.p_bloc >= -1 && args.p_bloc <= 499 && /^[a-zA-Z]{1,30}$/.test(args.p_bloc_type || '') && (args.p_bloc === -1) === (args.p_bloc_type === 'essentiel'))
+        if (page && passageOk) table('pas_compris_signalements').push({ id: uuid(), classe_id: page.classe_id, proprietaire: page.proprietaire, chapitre: args.p_chapitre, section: args.p_section, reponse: args.p_reponse ?? null, jour: JOUR(), ...(options.sans0015 ? {} : { bloc: avecPassage ? args.p_bloc : null, bloc_type: avecPassage ? args.p_bloc_type : null }) })
         sauver()
         return { data: null, error: null }
       }

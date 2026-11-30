@@ -133,6 +133,17 @@ export interface SignalementPasCompris {
   reponse: 'mot' | 'exemple' | 'avant' | 'sais-pas' | null
   /** AAAA-MM-JJ. */
   jour: string
+  /** 0015 : passage désigné (rang du bloc dans la section, −1 = « L'essentiel ») et son type ; null sinon ou sans 0015. */
+  bloc?: number | null
+  bloc_type?: string | null
+}
+
+/** 0015 pas collée : colonnes `bloc` / `bloc_type` inconnues (lecture), fonction à six arguments inconnue (envoi). */
+export function passageAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const code = e.code ?? ''
+  const m = e.message ?? ''
+  return (['42703', 'PGRST204', 'PGRST202', '42883'].includes(code) && /bloc|signaler_pas_compris/i.test(m)) || (/p_bloc|bloc_type|\.bloc\b/i.test(m) && /schema cache|could not find|does not exist/i.test(m))
 }
 
 export type SignalementsPasCompris = { actif: true; lignes: SignalementPasCompris[] } | { actif: false; lignes: [] }
@@ -141,7 +152,10 @@ const REPONSES = new Set(['mot', 'exemple', 'avant', 'sais-pas'])
 
 /** Signalements des `jours` derniers jours (les siens seulement : RLS). `{ actif: false }` sans 0014 (rien n'apparaît). */
 export async function chargerSignalements(c: SupabaseClient, depuis: string): Promise<SignalementsPasCompris> {
-  const { data, error } = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour').gte('jour', depuis)
+  let r: { data: unknown[] | null; error: unknown } = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour, bloc, bloc_type').gte('jour', depuis)
+  // Sans 0015 : relu sans les colonnes du passage (la carte reste comme avant).
+  if (r.error && passageAbsent(r.error)) r = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour').gte('jour', depuis)
+  const { data, error } = r
   if (error) {
     if (pasComprisAbsent(error) || pageClasseAbsente(error)) return { actif: false, lignes: [] }
     throw new ErreurPageClasse(error)
@@ -149,7 +163,14 @@ export async function chargerSignalements(c: SupabaseClient, depuis: string): Pr
   const lignes: SignalementPasCompris[] = []
   for (const l of (data ?? []) as Record<string, unknown>[]) {
     if (typeof l.classe_id !== 'string' || typeof l.chapitre !== 'string' || typeof l.section !== 'string' || typeof l.jour !== 'string') continue
-    lignes.push({ classe_id: l.classe_id, chapitre: l.chapitre, section: l.section, reponse: typeof l.reponse === 'string' && REPONSES.has(l.reponse) ? (l.reponse as SignalementPasCompris['reponse']) : null, jour: l.jour.slice(0, 10) })
+    lignes.push({
+      classe_id: l.classe_id,
+      chapitre: l.chapitre,
+      section: l.section,
+      reponse: typeof l.reponse === 'string' && REPONSES.has(l.reponse) ? (l.reponse as SignalementPasCompris['reponse']) : null,
+      jour: l.jour.slice(0, 10),
+      ...(typeof l.bloc === 'number' && typeof l.bloc_type === 'string' ? { bloc: l.bloc, bloc_type: l.bloc_type } : {}),
+    })
   }
   return { actif: true, lignes }
 }
@@ -158,12 +179,20 @@ export async function chargerSignalements(c: SupabaseClient, depuis: string): Pr
 
 /**
  * « Prévenir sans mon nom » (bouton explicite de l'élève, jamais coché d'office) : code de classe, chapitre, point,
- * réponse choisie — rien d'autre (le jour est posé par la base). La fonction ne répond rien (même réponse qu'un code
- * inconnu ou une classe qui n'a pas activé l'option : rien à deviner). `false` : pas envoyé (réseau, serveur).
+ * réponse choisie et, depuis 0015, le passage désigné (rang du bloc + type, JAMAIS de texte) — rien d'autre (le jour est
+ * posé par la base). La fonction ne répond rien (même réponse qu'un code inconnu ou une classe qui n'a pas activé
+ * l'option : rien à deviner). Sans 0015 (fonction à six arguments inconnue) : renvoyé SANS le passage, par l'ancienne
+ * signature (0014). `false` : pas envoyé (réseau, serveur).
  */
-export async function signalerPasCompris(c: SupabaseClient, code: string, chapitre: string, section: string, reponse: string | null): Promise<boolean> {
+export async function signalerPasCompris(c: SupabaseClient, code: string, chapitre: string, section: string, reponse: string | null, passage?: { i: number; k: string } | null): Promise<boolean> {
   try {
-    const { error } = await c.rpc('signaler_pas_compris', { p_code: code, p_chapitre: chapitre, p_section: section, p_reponse: reponse })
+    const base = { p_code: code, p_chapitre: chapitre, p_section: section, p_reponse: reponse }
+    if (passage) {
+      const { error } = await c.rpc('signaler_pas_compris', { ...base, p_bloc: passage.i, p_bloc_type: passage.k })
+      if (!error) return true
+      if (!passageAbsent(error)) return false
+    }
+    const { error } = await c.rpc('signaler_pas_compris', base)
     return !error
   } catch {
     return false

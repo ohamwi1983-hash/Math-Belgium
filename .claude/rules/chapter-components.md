@@ -66,7 +66,15 @@ Composants :
   `PanneauPasCompris.tsx` (+ `pasCompris.css`) : panneau « Qu'est-ce qui coince ? » de « Je n'ai pas compris ce point »,
   chargé à la demande par `ChapterPage` (état `pasCompris` relu à `pasCompris:modifie` / `storage`, `marquer` qui retire
   aussi le point des « pas encore compris », `?aides=1#section` ouvre le panneau) — détail : `cote-eleve.md`, « Je n'ai
-  pas compris ce point ». Vocabulaire « point » (jamais
+  pas compris ce point ». « Montre-moi ce que tu n'as pas compris » (30/11/2026) : état `designation` de `ChapterPage`
+  (contexte `DesignationPassage`, `designationPassage.ts`, prop `designer` du panneau) — pendant que l'élève touche un
+  passage, `ContenuEtape` pose `<span hidden data-pc-repere={rang du bloc}>` avant chaque bloc du fil (dans un `Fragment`
+  à la même clé que le bloc : aucun remontage), `data-pc-bloc` sur `CarteManipuler`, `Tiroir` (exemples, vraie vie, « Le
+  sais-tu ? », vidéos), `TiroirVideo` / `CarteVideo`, `ColonneDroite` et `Essentiel` (prop `repere`, −1, posée par
+  `EtapeSection`) ; seulement pour le point affiché, et AUCUN attribut le reste du temps (pré-rendu, impression, export
+  inchangés). Piège rencontré : `ContenuEtape` a un `rang` local (ordre des tiroirs) dans `segments.map` — la fonction du
+  rang de bloc s'appelle `rangBloc` (sinon elle est masquée et des numéros fuient dans le pré-rendu). Liste et libellés
+  des passages : `lib/passagesPoint.ts`. Vocabulaire « point » (jamais
   « étape » pour une section, côté élève) : `content-authoring.md`, « Vocabulaire : « point » ». Détail : `cote-eleve.md`,
   « Côté élève plus clair ».
 - `ContenuEtape.tsx` — contenu d'une étape (et de l'intro « Avant de commencer », repliée sur la

@@ -13,6 +13,7 @@ import { useReglagesLecture } from '../../lib/reglagesLecture'
 import { arreter, lire, useLecture, voixDisponible } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
 import { PorteeMots, SansMotsDuCours } from '../motsDuCoursContexte'
+import { useDesignation } from './designationPassage'
 
 type BlocDe<K extends Block['kind']> = Extract<Block, { kind: K }>
 export type BlocAtelier = BlocDe<'atelier'>
@@ -65,6 +66,10 @@ export function ContenuEtape({
   }
   const videos = blocks.filter((b): b is BlocVideo => b.kind === 'video')
   const entrainements = blocks.filter((b): b is BlocEntrainement => b.kind === 'entrainement')
+  // « Touche le passage dans la page » (« Je n'ai pas compris ce point ») : repères posés seulement pendant la désignation,
+  // pour l'étape affichée (rang du bloc dans la section). Sinon `undefined` : DOM inchangé.
+  const designation = useDesignation() && actif
+  const rangBloc = (b: Block) => (designation ? blocks.indexOf(b) : undefined)
 
   return (
     <>
@@ -77,22 +82,25 @@ export function ContenuEtape({
         const tiroirsVisibles = actif ? tiroirs : tiroirs.filter((b) => b.kind === 'application' || b.kind === 'historique')
         return (
           <Fragment key={i}>
-            {seg.map((b, j) =>
-              HORS_FIL.has(b.kind) ? (
-                b.kind === 'exemple' || b.kind === 'exempleLibre' ? <BlockRenderer key={j} block={b} enTiroir /> : null
-              ) : (
-                <BlockRenderer key={j} block={b} />
-              ),
-            )}
+            {seg.map((b, j) => (
+              <Fragment key={j}>
+                {designation && !HORS_FIL.has(b.kind) && b.kind !== 'subheading' ? <span hidden data-pc-repere={rangBloc(b)} /> : null}
+                {HORS_FIL.has(b.kind) ? (
+                  b.kind === 'exemple' || b.kind === 'exempleLibre' ? <BlockRenderer block={b} enTiroir /> : null
+                ) : (
+                  <BlockRenderer block={b} />
+                )}
+              </Fragment>
+            ))}
             {(ateliers.length > 0 || tiroirsVisibles.length > 0) && (
               <div className="etape-annexes no-export">
                 {ateliers.map((b, j) => (
-                  <CarteManipuler key={j} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'atelier', bloc: b })} />
+                  <CarteManipuler key={j} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'atelier', bloc: b })} repere={rangBloc(b)} />
                 ))}
                 {tiroirsVisibles.length > 0 && (
                   <div className="tiroirs">
                     {tiroirsVisibles.map((b, j) => (
-                      <TiroirBloc key={j} bloc={b} />
+                      <TiroirBloc key={j} bloc={b} repere={rangBloc(b)} />
                     ))}
                   </div>
                 )}
@@ -106,7 +114,7 @@ export function ContenuEtape({
           {videos.length > 0 && (
             <div className="tiroirs">
               {videos.map((b, j) => (
-                <TiroirVideo key={j} bloc={b} />
+                <TiroirVideo key={j} bloc={b} repere={rangBloc(b)} />
               ))}
             </div>
           )}
@@ -121,6 +129,8 @@ export function ContenuEtape({
 
 /** Colonne de droite (ordinateur large) : ateliers, vidéos et « À toi » de l'étape affichée. */
 export function ColonneDroite({ blocks, ouvrirPanneau }: { blocks: Block[]; ouvrirPanneau: (p: Panneau) => void }) {
+  const designation = useDesignation()
+  const rangBloc = (b: Block) => (designation ? blocks.indexOf(b) : undefined)
   const ateliers = blocks.filter((b): b is BlocAtelier => b.kind === 'atelier')
   const videos = blocks.filter((b): b is BlocVideo => b.kind === 'video')
   const entrainements = blocks.filter((b): b is BlocEntrainement => b.kind === 'entrainement')
@@ -128,10 +138,10 @@ export function ColonneDroite({ blocks, ouvrirPanneau }: { blocks: Block[]; ouvr
   return (
     <>
       {ateliers.map((b, i) => (
-        <CarteManipuler key={`a${i}`} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'atelier', bloc: b })} />
+        <CarteManipuler key={`a${i}`} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'atelier', bloc: b })} repere={rangBloc(b)} />
       ))}
       {videos.map((b, i) => (
-        <CarteVideo key={`v${i}`} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'video', bloc: b })} />
+        <CarteVideo key={`v${i}`} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'video', bloc: b })} repere={rangBloc(b)} />
       ))}
       {entrainements.map((b, i) => (
         <CarteAToi key={`e${i}`} bloc={b} compacte />
@@ -141,9 +151,9 @@ export function ColonneDroite({ blocks, ouvrirPanneau }: { blocks: Block[]; ouvr
 }
 
 /** « L'essentiel » d'une étape (champ `essentiel` de la section), encadré orange. */
-export function Essentiel({ phrases }: { phrases: string[] }) {
+export function Essentiel({ phrases, repere }: { phrases: string[]; /** Désignation d'un passage : −1. */ repere?: number }) {
   return (
-    <section className="essentiel no-export" aria-label="L'essentiel">
+    <section className="essentiel no-export" aria-label="L'essentiel" data-pc-bloc={repere}>
       <p className="etiquette">
         <Icone nom="cible" taille={16} />
         L’essentiel
@@ -166,6 +176,7 @@ function Tiroir({
   titre,
   ton,
   paresseux,
+  repere,
   children,
 }: {
   icone: NomIcone
@@ -173,12 +184,14 @@ function Tiroir({
   ton: 'exemple' | 'vraie-vie' | 'histoire' | 'video'
   /** Contenu construit seulement à l'ouverture (lecteur vidéo). */
   paresseux?: boolean
+  /** Désignation d'un passage : rang du bloc. */
+  repere?: number
   children: ReactNode
 }) {
   const [ouvert, setOuvert] = useState(false)
   const id = useId()
   return (
-    <div className={`tiroir tiroir-${ton}${ouvert ? ' ouvert' : ''}`}>
+    <div className={`tiroir tiroir-${ton}${ouvert ? ' ouvert' : ''}`} data-pc-bloc={repere}>
       <button type="button" className="tiroir-bouton" aria-expanded={ouvert} aria-controls={id} onClick={() => setOuvert((o) => !o)}>
         <span className="tiroir-icone">
           <Icone nom={icone} />
@@ -195,21 +208,21 @@ function Tiroir({
   )
 }
 
-function TiroirBloc({ bloc }: { bloc: Block }) {
+function TiroirBloc({ bloc, repere }: { bloc: Block; repere?: number }) {
   // Exemple relu pas à pas, « Dans la vraie vie », « Le sais-tu ? » : un bloc pour les mots du cours.
   return (
     <PorteeMots valeur={bloc}>
-      <TiroirBlocContenu bloc={bloc} />
+      <TiroirBlocContenu bloc={bloc} repere={repere} />
     </PorteeMots>
   )
 }
 
-function TiroirBlocContenu({ bloc }: { bloc: Block }) {
+function TiroirBlocContenu({ bloc, repere }: { bloc: Block; repere?: number }) {
   switch (bloc.kind) {
     case 'exemple': {
       const n = bloc.steps.length
       return (
-        <Tiroir icone="livre" ton="exemple" titre={<>Exemple résolu{bloc.badge ? ` : ${bloc.badge}` : ''}{n > 1 ? <span className="tiroir-sous"> · {n} étapes</span> : null}</>}>
+        <Tiroir repere={repere} icone="livre" ton="exemple" titre={<>Exemple résolu{bloc.badge ? ` : ${bloc.badge}` : ''}{n > 1 ? <span className="tiroir-sous"> · {n} étapes</span> : null}</>}>
           <ExemplePasAPas bloc={bloc} />
         </Tiroir>
       )
@@ -217,14 +230,14 @@ function TiroirBlocContenu({ bloc }: { bloc: Block }) {
     case 'exempleLibre': {
       const titre = bloc.label ?? 'Exemple résolu'
       return (
-        <Tiroir icone="livre" ton="exemple" titre={titre}>
+        <Tiroir repere={repere} icone="livre" ton="exemple" titre={titre}>
           <ExempleLibrePasAPas bloc={bloc} />
         </Tiroir>
       )
     }
     case 'application':
       return (
-        <Tiroir icone="avion" ton="vraie-vie" titre={<>Dans la vraie vie : {bloc.titre}</>}>
+        <Tiroir repere={repere} icone="avion" ton="vraie-vie" titre={<>Dans la vraie vie : {bloc.titre}</>}>
           {bloc.image && <img className="tiroir-vignette" src={bloc.image.src} alt={bloc.image.alt} loading="lazy" />}
           <p>
             <RichText text={bloc.text} />
@@ -237,7 +250,7 @@ function TiroirBlocContenu({ bloc }: { bloc: Block }) {
       )
     case 'historique':
       return (
-        <Tiroir icone="parchemin" ton="histoire" titre={<>Le sais-tu ? {bloc.titre}</>}>
+        <Tiroir repere={repere} icone="parchemin" ton="histoire" titre={<>Le sais-tu ? {bloc.titre}</>}>
           {bloc.image && <img className="tiroir-vignette" src={bloc.image.src} alt={bloc.image.alt} title={bloc.image.caption} loading="lazy" />}
           <p>
             <RichText text={bloc.text} />
@@ -249,10 +262,10 @@ function TiroirBlocContenu({ bloc }: { bloc: Block }) {
   }
 }
 
-function TiroirVideo({ bloc }: { bloc: BlocVideo }) {
+function TiroirVideo({ bloc, repere }: { bloc: BlocVideo; repere?: number }) {
   if (!bloc.youtubeId) {
     return (
-      <p className="tiroir-inactif">
+      <p className="tiroir-inactif" data-pc-bloc={repere}>
         <span className="tiroir-icone">
           <Icone nom="lecture" />
         </span>
@@ -261,7 +274,7 @@ function TiroirVideo({ bloc }: { bloc: BlocVideo }) {
     )
   }
   return (
-    <Tiroir icone="lecture" ton="video" titre={<>Vidéo : {bloc.title}</>} paresseux>
+    <Tiroir icone="lecture" ton="video" titre={<>Vidéo : {bloc.title}</>} paresseux repere={repere}>
       <LecteurVideo bloc={bloc} />
     </Tiroir>
   )
@@ -468,9 +481,9 @@ function BoutonsPas({
 
 // ---------- cartes ----------
 
-function CarteManipuler({ bloc, ouvrir }: { bloc: BlocAtelier; ouvrir: () => void }) {
+function CarteManipuler({ bloc, ouvrir, repere }: { bloc: BlocAtelier; ouvrir: () => void; repere?: number }) {
   return (
-    <div className="carte-manipuler">
+    <div className="carte-manipuler" data-pc-bloc={repere}>
       <p className="etiquette">
         <Icone nom="main" taille={16} />
         Manipuler
@@ -491,9 +504,9 @@ function CarteManipuler({ bloc, ouvrir }: { bloc: BlocAtelier; ouvrir: () => voi
   )
 }
 
-function CarteVideo({ bloc, ouvrir }: { bloc: BlocVideo; ouvrir: () => void }) {
+function CarteVideo({ bloc, ouvrir, repere }: { bloc: BlocVideo; ouvrir: () => void; repere?: number }) {
   return (
-    <div className="carte-video">
+    <div className="carte-video" data-pc-bloc={repere}>
       <p className="etiquette">
         <Icone nom="lecture" taille={16} />
         Vidéo

@@ -5,7 +5,10 @@
  *   node scripts/verif-espace/verif-pas-compris.mjs <build> [dossier des captures]
  * Élève : sans session (faux client `anonyme`), code de classe gardé dont la page dit `pas_compris: true`.
  * Professeur : faux client connecté (`donnees.mjs` + page des élèves de la 4e C avec l'option et des signalements).
- * iPhone 13 et 1 280 px, clair et sombre.
+ * iPhone 13 et 1 280 px (dsf 3), clair et sombre.
+ * 30/11/2026 — « Montre-moi ce que tu n'as pas compris » : liste des passages, toucher dans la page, exemple 2 (≠ « Je
+ * bloque »), démonstration, paragraphe seul + « Écouter ce passage » (faux moteur de voix) + mots du cours, Ma progression,
+ * signalement avec passage, carte détaillée par passage, anciennes données, sans 0015 (professeur et élève).
  */
 import { chromium, devices } from 'playwright'
 import { mkdir } from 'node:fs/promises'
@@ -36,21 +39,38 @@ function verifier(cond, quoi) {
   }
 }
 
-function donneesPasCompris(sans0014 = false) {
+function donneesPasCompris(sans0014 = false, sans0015 = false) {
   const d = donnees()
   if (sans0014) return d
   const ancien = '2026-09-01T08:00:00+02:00'
   d.tables.pages_classe = d.tables.pages_classe.map((p) => ({ ...p, recevoir_pas_compris: false }))
   d.tables.pages_classe.push({ classe_id: C4C, proprietaire: UID, code: CODE_4C, code_cree_le: ancien, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, recevoir_pas_compris: true })
-  const s = (section, reponse, jour = '2026-11-26') => ({ id: `s-${Math.random()}`, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section, reponse, jour })
+  // 0015 : passage désigné (rang du bloc + type) ; sans 0015, les colonnes n'existent pas.
+  const s = (section, reponse, jour = '2026-11-26', bloc = null, bloc_type = null) => ({ id: `s-${Math.random()}`, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section, reponse, jour, ...(sans0015 ? {} : { bloc, bloc_type }) })
   d.tables.pas_compris_signalements = [
-    ...['exemple', 'exemple', 'exemple', 'exemple', 'mot', 'mot', 'avant'].map((r) => s('position', r)),
+    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre'),
+    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre'),
+    s('position', 'exemple', '2026-11-27', 10, 'exempleLibre'),
+    s('position', 'exemple', '2026-11-27', 4, 'methode'),
+    ...['mot', 'mot', 'avant'].map((r) => s('position', r)),
     s('histogramme', 'avant'),
     s('histogramme', 'sais-pas', '2026-11-20'),
     s('frequences', 'mot', '2026-11-01'), // plus de 14 jours : pas compté
   ]
   return d
 }
+
+/** Faux moteur de synthèse vocale (Chromium sans écran n'a pas de voix) : chaque phrase dite est gardée dans `__dits`. */
+const FAUSSE_VOIX = `(() => {
+  window.__dits = []
+  class FauxEnonce { constructor(t) { this.text = t; this.lang = 'fr-BE'; this.rate = 1; this.voice = null } addEventListener(n, f) { this['on' + n] = f } removeEventListener() {} }
+  const voix = [{ name: 'Voix test', lang: 'fr-BE', localService: true, default: true, voiceURI: 'test' }]
+  const faux = { speaking: false, pending: false, paused: false, onvoiceschanged: null, getVoices: () => voix,
+    speak(u) { window.__dits.push(u.text); this.speaking = true; setTimeout(() => { this.speaking = false; u.onend && u.onend({}) }, 30) },
+    cancel() { this.speaking = false }, pause() {}, resume() {}, addEventListener() {}, removeEventListener() {} }
+  Object.defineProperty(window, 'speechSynthesis', { value: faux, configurable: true })
+  window.SpeechSynthesisUtterance = FauxEnonce
+})()`
 
 async function navigateur() {
   try {
@@ -63,12 +83,13 @@ async function navigateur() {
 
 async function contexte(browser, { mobile = false, sombre = false, options = {}, eleve = false } = {}) {
   const ctx = await browser.newContext({
-    ...(mobile ? { ...devices['iPhone 13'], defaultBrowserType: undefined } : { viewport: { width: 1280, height: 900 } }),
+    ...(mobile ? { ...devices['iPhone 13'], defaultBrowserType: undefined } : { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 3 }),
     colorScheme: sombre ? 'dark' : 'light',
     locale: 'fr-BE',
     timezoneId: 'Europe/Brussels',
   })
-  await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donneesPasCompris(!!options.sans0014))}; window.__MB_OPTIONS__ = ${JSON.stringify({ ...options, ...(eleve ? { anonyme: true } : {}) })};`)
+  await ctx.addInitScript(FAUSSE_VOIX)
+  await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donneesPasCompris(!!options.sans0014, !!options.sans0015))}; window.__MB_OPTIONS__ = ${JSON.stringify({ ...options, ...(eleve ? { anonyme: true } : {}) })};`)
   if (eleve) {
     const page = { classe: '4e C', mis_a_jour: null, pas_compris: true }
     await ctx.addInitScript(`try { if (!sessionStorage.getItem('pc-init')) { sessionStorage.setItem('pc-init', '1'); localStorage.setItem('classe:code', ${JSON.stringify(CODE_4C)}); localStorage.setItem('classe:derniere', ${JSON.stringify(JSON.stringify({ code: CODE_4C, recueLe: '2026-11-27T08:00:00.000Z', page }))}); localStorage.setItem('accueil:visite', '1') } } catch {}`)
@@ -116,6 +137,125 @@ async function choisir(page, texte) {
 async function retour(page) {
   await dialogue(page).locator('.pc-retour').click()
   await page.waitForTimeout(200)
+}
+
+const norm = (t) => (t ?? '').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim()
+const titreDialogue = async (page) => norm(await dialogue(page).locator('h2').first().innerText())
+
+/** Mode « Touche le passage dans la page » : commencer (le panneau se met de côté). */
+async function commencerToucher(page) {
+  await dialogue(page).locator('.pc-toucher').click()
+  await page.waitForSelector('.pc-designation')
+  await page.waitForFunction(() => document.querySelectorAll('[data-pc-cible]').length > 0, null, { timeout: 5000 })
+  await page.waitForTimeout(400)
+}
+
+/* --------------------------------------------- « Montre-moi ce que tu n'as pas compris » (passage, 30/11/2026) */
+
+async function passages(page, { mobile, sombre, combo, principal }) {
+  await choisir(page, 'Montre-moi ce que tu n’as pas compris')
+  verifier((await titreDialogue(page)) === 'Montre-moi ce que tu n’as pas compris', 'aide « Montre-moi ce que tu n’as pas compris » : titre')
+  const boutons = dialogue(page).locator('.pc-passage-bouton')
+  verifier((await boutons.count()) === 21, `liste : les 21 passages du point 4 (${await boutons.count()})`)
+  verifier(norm(await boutons.first().innerText()).startsWith('L’essentiel du point'), 'liste : « L’essentiel du point » en premier')
+  const ex2 = dialogue(page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]')
+  verifier(norm(await ex2.innerText()).startsWith('Exemple résolu 2 — lire la médiane sur le polygone'), `liste : « Exemple résolu 2 — … » (${norm(await ex2.innerText())})`)
+  verifier(/^« Ces paramètres décrivent/.test(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="3:para"]').innerText())), 'liste : début du paragraphe en une ligne')
+  verifier(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="4:methode"]').innerText()).startsWith('Méthode — La règle du seuil'), 'liste : « Méthode — La règle du seuil »')
+  verifier((await dialogue(page).locator('.pc-partie').allInnerTexts()).map(norm).includes('Données en classes : le polygone des effectifs cumulés'), 'liste : rangée par partie du point (sous-titres)')
+  verifier((await dialogue(page).locator('.pc-mieux').count()) === 0, 'liste : pas encore de « Ça va mieux ? »')
+  await ciblesOk(page, 'dialog.pc-panneau[open] .pc-passage-bouton, dialog.pc-panneau[open] .pc-toucher', 'liste des passages')
+  await capture(page, `10-liste-passages-${combo}`)
+  await largeurOk(page, 'liste des passages')
+
+  // Exemple 2 choisi dans la liste : refait pas à pas — ce n'est PAS l'exemple de « Je bloque » (« deux modes »).
+  await ex2.click()
+  await page.waitForTimeout(300)
+  verifier((await titreDialogue(page)) === 'On refait cet exemple ensemble', 'exemple choisi : « On refait cet exemple ensemble »')
+  const titreEx = norm(await dialogue(page).locator('.pc-exemple-titre').innerText())
+  verifier(titreEx.startsWith('Exemple résolu 2') && !/deux modes/.test(titreEx), `exemple 2 (et non celui de « Je bloque ») : ${titreEx}`)
+  verifier((await dialogue(page).locator('.pc-exemple .pas-a-pas').count()) === 1, 'exemple refait avec le composant du cours')
+  const avant = (await dialogue(page).locator('.pc-exemple').innerText()).length
+  await dialogue(page).locator('button', { hasText: 'Montrer l’étape suivante' }).first().click()
+  await page.waitForTimeout(200)
+  verifier((await dialogue(page).locator('.pc-exemple').innerText()).length > avant, '« Montrer l’étape suivante » ajoute une étape')
+  verifier((await dialogue(page).locator('.pas-ecouter').count()) === 1, '« Écouter l’étape » de l’exemple')
+  verifier((await dialogue(page).locator('.pc-mieux').count()) === 1, '« Ça va mieux ? » sous l’exemple')
+  if (principal) await capture(page, `11-exemple-2-${combo}`)
+  await largeurOk(page, 'exemple 2')
+  await retour(page)
+  verifier((await titreDialogue(page)) === 'Montre-moi ce que tu n’as pas compris', '« ‹ Retour » d’un passage ramène à la liste')
+
+  // Toucher dans la page : le panneau se met de côté, les blocs deviennent touchables ; Échap annule.
+  await commencerToucher(page)
+  verifier((await dialogue(page).count()) === 0, 'toucher : le panneau se met de côté')
+  verifier(/Touche le passage dans la page/.test(await page.locator('.pc-designation').innerText()), 'barre « Touche le passage dans la page »')
+  const nbCibles = await page.locator('[data-pc-cible]').count()
+  verifier(nbCibles >= 15, `blocs du point touchables (${nbCibles})`)
+  const para = page.locator('[data-pc-cible="3"]')
+  verifier((await para.count()) === 1 && (await para.getAttribute('role')) === 'button' && (await para.getAttribute('tabindex')) === '0', 'paragraphe touchable : role="button", tabindex="0"')
+  verifier(/^Choisir ce passage : « Ces paramètres/.test(norm(await para.getAttribute('aria-label'))), 'nom accessible « Choisir ce passage : … »')
+  verifier((await page.locator('[data-pc-cible="-1"]').count()) === 1, '« L’essentiel » touchable')
+  verifier((await page.locator('.tiroir[data-pc-cible="10"]').count()) === 1, 'tiroir de l’exemple 2 touchable')
+  verifier((await page.locator('[data-pc-cible="12"]').count()) === 1, 'carte de l’atelier touchable')
+  const parties = await page.evaluate(() => [...document.querySelectorAll('[data-pc-cible]')].every((e) => !e.closest('dialog, .site-header, .nav-etape, .ge-fin-etape')))
+  verifier(parties, 'seuls les blocs du point sont touchables')
+  if (!mobile) {
+    await para.hover()
+    const contour = await para.evaluate((e) => getComputedStyle(e).outlineStyle)
+    verifier(contour === 'solid', `contour plein au survol (${contour})`)
+  }
+  await ciblesOk(page, '.pc-designation button', 'barre de désignation')
+  await largeurOk(page, 'désignation')
+  if (principal || sombre) await capture(page, `12-toucher-la-page-${combo}`)
+  const avantUrl = page.url()
+  await page.locator('.site-header a').first().click()
+  await page.waitForTimeout(300)
+  verifier(page.url() === avantUrl && (await page.locator('.pc-designation').count()) === 1, 'un clic hors d’un passage ne fait rien (pas de navigation)')
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  verifier((await page.locator('.pc-designation').count()) === 0 && (await page.locator('[data-pc-cible], [data-pc-repere], [data-pc-bloc]').count()) === 0, 'Échap : désignation annulée, tout est retiré de la page')
+  verifier((await dialogue(page).count()) === 1 && (await titreDialogue(page)) === 'Montre-moi ce que tu n’as pas compris', 'Échap : le panneau revient sur la liste')
+
+  // Clavier : Entrée sur le passage qui a le focus (« L'essentiel », premier passage).
+  if (!mobile) {
+    await commencerToucher(page)
+    const focus = await page.evaluate(() => document.activeElement?.getAttribute('data-pc-cible'))
+    verifier(focus === '-1', `toucher : focus sur le premier passage (${focus})`)
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('dialog.pc-panneau[open] .pc-passage-nom', { timeout: 5000 })
+    verifier(norm(await dialogue(page).locator('.pc-passage-nom').innerText()) === 'L’essentiel du point', 'Entrée choisit le passage qui a le focus')
+    await retour(page)
+  }
+
+  // Toucher le paragraphe : il s'entoure, le panneau revient, montré SEUL.
+  await commencerToucher(page)
+  await page.locator('[data-pc-cible="3"]').click()
+  await page.waitForTimeout(150)
+  verifier(/Passage choisi/.test(await page.locator('.pc-designation').innerText().catch(() => '')), 'passage touché : « Passage choisi »')
+  verifier((await page.locator('[data-pc-choisi]').count()) >= 1, 'le passage touché s’entoure')
+  await page.waitForSelector('dialog.pc-panneau[open] .pc-passage-nom', { timeout: 5000 })
+  await page.waitForTimeout(250)
+  verifier((await titreDialogue(page)) === 'Le passage que tu as montré', 'le panneau revient : « Le passage que tu as montré »')
+  verifier((await page.locator('[data-pc-choisi]').count()) >= 1, 'le passage reste entouré dans la page tant que le panneau le montre')
+  verifier((await page.locator('[data-pc-cible], [data-pc-repere]').count()) === 0, 'plus de cible dans la page après le choix')
+  const seul = norm(await dialogue(page).locator('.pc-passage-bloc').innerText())
+  verifier(seul.startsWith('Ces paramètres décrivent une série par le rang'), `paragraphe montré seul (${seul.slice(0, 50)})`)
+  verifier((await dialogue(page).locator('.pc-passage-bloc > p').count()) === 1, 'un seul bloc, même rendu que le cours')
+  const motsP = (await dialogue(page).locator('.pc-mot-bouton > span:first-child').allInnerTexts()).map(norm)
+  verifier(/Les mots du cours de ce passage/.test(await dialogue(page).innerText()) && motsP.includes('quartile'), `mots du cours repérés dans ce passage (${motsP.join(', ')})`)
+  verifier((await dialogue(page).locator('.essentiel').count()) === 1 && /Pour le replacer dans le point/.test(await dialogue(page).innerText()), '« L’essentiel » du point pour le replacer')
+  verifier((await dialogue(page).locator('.mot-cours').count()) === 0, 'pas de bulle de mot dans le panneau')
+  await page.evaluate(() => (window.__dits.length = 0))
+  await dialogue(page).locator('.pc-ecouter-passage').click()
+  await page.waitForTimeout(400)
+  const dits = await page.evaluate(() => window.__dits.slice())
+  verifier(dits.length >= 1 && /Ces paramètres décrivent/.test(dits[0]) && !dits.some((d) => /quartile, définition|L’essentiel/.test(d)), `« Écouter ce passage » lit les phrases du bloc seulement (${dits.length} : ${(dits[0] ?? '').slice(0, 40)})`)
+  verifier(!dits.some((d) => /[\\{}$]/.test(d)), 'texte lu sans LaTeX')
+  await ciblesOk(page, 'dialog.pc-panneau[open] .pc-corps button, dialog.pc-panneau[open] .pc-corps a', 'passage montré')
+  await capture(page, `13-paragraphe-seul-${combo}`)
+  await largeurOk(page, 'paragraphe seul')
+  await retour(page)
 }
 
 /* ------------------------------------------------------------------------------------------ élève */
@@ -177,18 +317,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await retour(page)
   verifier((await dialogue(page).locator('.pc-choix-bouton').count()) === 4, '« ‹ Retour » ramène aux quatre choix')
 
-  await choisir(page, 'L’exemple')
-  verifier(/On refait l’exemple ensemble/.test(await dialogue(page).locator('h2').innerText()), 'aide « L’exemple » : titre')
-  verifier((await dialogue(page).locator('.pc-exemple .pas-a-pas').count()) === 1, 'exemple guidé (composant du cours)')
-  const suivante = dialogue(page).locator('button', { hasText: 'Montrer l’étape suivante' })
-  if (await suivante.count()) {
-    const avant = (await dialogue(page).locator('.pc-exemple').innerText()).length
-    await suivante.first().click()
-    await page.waitForTimeout(200)
-    verifier((await dialogue(page).locator('.pc-exemple').innerText()).length > avant, '« Montrer l’étape suivante » ajoute une étape')
-  }
-  if (principal) await capture(page, `03b-aide-exemple-${combo}`)
-  await largeurOk(page, 'aide exemple')
+  await passages(page, { mobile, sombre, combo, principal })
   await retour(page)
 
   await choisir(page, 'quelque chose d’avant')
@@ -211,13 +340,20 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   const ex = dialogue(page).locator('a.pc-exercice')
   verifier(/^3 sur 3/.test(await dialogue(page).locator('.pc-etape-sur').innerText()) && (await ex.count()) === 1 && (await ex.getAttribute('target')) === '_blank', 'étape 3 : un exercice du générateur (nouvel onglet)')
   await largeurOk(page, 'mini-parcours')
+  await retour(page)
 
-  // 4. « Pas encore » → on le garde ; question libre ; prévenir sans nom
+  // 4. Passage choisi dans la liste (la méthode « La règle du seuil »), puis « Pas encore » → on le garde avec le passage ;
+  //    question libre ; prévenir sans nom (le passage part : rang + type, jamais de texte)
+  await choisir(page, 'Montre-moi ce que tu n’as pas compris')
+  await dialogue(page).locator('.pc-passage-bouton[data-passage="4:methode"]').click()
+  await page.waitForTimeout(250)
+  verifier((await dialogue(page).locator('.pc-passage-bloc .callout').count()) === 1, 'méthode montrée seule (encadré du cours)')
   await dialogue(page).locator('.pc-non').click()
   await page.waitForTimeout(250)
   verifier(/Ce n’est pas grave\. On le garde pour plus tard\./.test(await dialogue(page).locator('h2').innerText()), '« Ce n’est pas grave. On le garde pour plus tard. »')
+  verifier(/passage : Méthode — La règle du seuil/.test(norm(await dialogue(page).locator('.pc-garde').innerText())), '« Ce qui se passe » nomme le passage')
   let st = await stockage(page)
-  verifier(st && st.p['4e/statistique-descriptive#position']?.r === 'sais-pas', 'point gardé « pas encore compris » avec la réponse')
+  verifier(st && st.p['4e/statistique-descriptive#position']?.r === 'exemple' && JSON.stringify(st.p['4e/statistique-descriptive#position']?.b) === '{"i":4,"k":"methode"}', `point gardé « pas encore compris » avec la réponse et le passage (${JSON.stringify(st?.p?.['4e/statistique-descriptive#position'])})`)
   const question = 'Je ne comprends pas pourquoi 13 et pas 5 — (−3,5) ?'
   const champ = dialogue(page).locator('textarea.pc-question')
   verifier((await champ.getAttribute('inputmode')) === null, 'champ libre : pas d’inputmode')
@@ -233,7 +369,11 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   const envoi = (await journal(page)).filter((j) => j.table === 'signaler_pas_compris')
   verifier(envoi.length === 1, 'un seul envoi')
   const v = envoi[0]?.valeurs ?? {}
-  verifier(JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['p_chapitre', 'p_code', 'p_reponse', 'p_section']) && v.p_code === CODE_4C && v.p_chapitre === '4e/statistique-descriptive' && v.p_section === 'position' && v.p_reponse === 'sais-pas', `envoyé : code, chapitre, point, réponse — rien d’autre (${JSON.stringify(v)})`)
+  verifier(
+    JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']) && v.p_code === CODE_4C && v.p_chapitre === '4e/statistique-descriptive' && v.p_section === 'position' && v.p_reponse === 'exemple' && v.p_bloc === 4 && v.p_bloc_type === 'methode',
+    `envoyé : code, chapitre, point, réponse, passage (rang + type) — rien d’autre (${JSON.stringify(v)})`,
+  )
+  verifier(!/seuil|Méthode/.test(JSON.stringify(v)), 'aucun texte du passage n’est envoyé')
   verifier(!JSON.stringify(v).includes('13 et pas 5'), 'la question n’est jamais envoyée')
   if (principal) await capture(page, `05-prevenir-envoye-${combo}`)
   await dialogue(page).locator('.pc-bouton-plein', { hasText: 'C’est noté' }).click()
@@ -252,12 +392,13 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   verifier((await dialogue(page).count()) === 0, 'Échap ferme le panneau')
   await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
   await page.waitForSelector('dialog.pc-panneau[open]')
-  await choisir(page, 'Un mot')
+  await choisir(page, 'Montre-moi ce que tu n’as pas compris')
+  await dialogue(page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
   await dialogue(page).locator('.pc-non').click()
   verifier((await dialogue(page).locator('.pc-prevenir-bouton').innerText()).trim() === 'Déjà signalé' && (await dialogue(page).locator('.pc-prevenir-bouton').isDisabled()), '2e fois : « Déjà signalé » (une fois par point et par appareil)')
   verifier((await dialogue(page).locator('textarea.pc-question').inputValue()) === question, 'question retrouvée')
   st = await stockage(page)
-  verifier(st.p['4e/statistique-descriptive#position']?.r === 'mot', 'réponse mise à jour')
+  verifier(st.p['4e/statistique-descriptive#position']?.r === 'exemple' && st.p['4e/statistique-descriptive#position']?.b?.i === 10, 'passage mis à jour (exemple résolu 2)')
   await page.keyboard.press('Escape')
 
   // 5. Liste des points : pastille rose + légende
@@ -273,6 +414,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await aller(page, '/suivi?niveau=4e&chapitre=statistique-descriptive', '.suivi-pas-compris')
   const bloc = page.locator('.suivi-pas-compris')
   verifier(/Point 4/.test(await bloc.innerText()) && (await bloc.innerText()).includes('13 et pas 5'), 'Ma progression : point 4 et la question')
+  verifier(/— passage : Exemple résolu 2 — lire la médiane sur le polygone/.test(norm(await bloc.innerText())), `Ma progression : « … — passage : Exemple résolu 2 » (${norm(await bloc.locator('.suivi-retravail-titre').first().innerText())})`)
   verifier(!(await page.locator('.suivi-retravailler').innerText().catch(() => '')).includes('Point 4'), '« À retravailler » ne le répète pas')
   await ciblesOk(page, '.suivi-pas-compris a, .suivi-pas-compris button', 'Ma progression')
   if (principal) await capture(page, `07-ma-progression-${combo}`)
@@ -298,7 +440,9 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await aller(page, `${CHAP}#dispersion`, '.ge-clair')
   await page.locator('.ge-clair-non').click()
   await page.waitForSelector('dialog.pc-panneau[open]')
-  await choisir(page, 'L’exemple')
+  await choisir(page, 'Montre-moi ce que tu n’as pas compris')
+  await dialogue(page).locator('.pc-passage-bouton').nth(2).click()
+  await page.waitForTimeout(200)
   await dialogue(page).locator('.pc-oui').click()
   await page.waitForTimeout(250)
   verifier(/Super ! Le point 6 est compris\./.test(await dialogue(page).locator('h2').innerText()), '« Super ! Le point 6 est compris. »')
@@ -322,6 +466,25 @@ async function parcoursEleve(browser, { mobile, sombre }) {
     await page.locator('button', { hasText: 'Oui, effacer' }).click()
     await page.waitForTimeout(200)
     verifier((await stockage(page)) === null, '« Effacer ma progression » efface « pasCompris:v1 »')
+
+    // 10. Anciennes données (sans passage) et passage qui n'existe plus : lues sans erreur.
+    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#histogramme': { t: Date.now(), r: 'exemple' }, '4e/statistique-descriptive#moyenne': { t: Date.now(), r: 'exemple', b: { i: 3, k: 'para' } } }, s: [] })))
+    await aller(page, '/suivi?niveau=4e&chapitre=statistique-descriptive', '.suivi-pas-compris')
+    const titres = (await page.locator('.suivi-pas-compris .suivi-retravail-titre').allInnerTexts()).map(norm)
+    verifier(titres.length === 2 && titres.every((t) => !/passage/.test(t)), `anciennes données et passage disparu : affichés sans passage (${titres.join(' | ')})`)
+
+    // 11. Démonstration (6e, analyse combinatoire) : refaite pas à pas.
+    await aller(page, '/6e-6h/analyse-combinatoire?aides=1#denombrementfondamental', 'dialog.pc-panneau[open]')
+    await choisir(page, 'Montre-moi ce que tu n’as pas compris')
+    const demo = dialogue(page).locator('.pc-passage-bouton', { hasText: 'Démonstration' }).first()
+    verifier((await demo.count()) === 1, 'liste : une démonstration du point')
+    await demo.click()
+    await page.waitForTimeout(250)
+    verifier((await titreDialogue(page)) === 'On refait la démonstration ensemble' && (await dialogue(page).locator('.pc-exemple .pas-libre').count()) === 1, 'démonstration refaite étape par étape')
+    await dialogue(page).locator('button', { hasText: 'Montrer l’étape suivante' }).first().click()
+    verifier((await dialogue(page).locator('.pc-exemple .pas-blocs > *').count()) >= 2, 'démonstration : étape suivante')
+    await capture(page, `14-demonstration-${combo}`)
+    await page.keyboard.press('Escape')
   }
 
   verifier(erreurs.length === 0, `élève ${combo} : 0 erreur console ${erreurs.slice(0, 3).join(' | ')}`)
@@ -353,7 +516,11 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   const lignes = await carte.locator('.cqc-ligne').allInnerTexts()
   verifier(lignes.length === 2, `deux points (le signalement de plus de 14 jours n’est pas compté) : ${lignes.length}`)
   verifier(/Statistique descriptive[^·\n]* · point 4/.test(lignes[0] ?? '') && /7\s*élèves/.test(lignes[0] ?? ''), `point 4 · 7 élèves en premier (${(lignes[0] ?? '').replace(/\n/g, ' ')})`)
-  verifier(/4 l’exemple · 2 un mot · 1 avant/.test(lignes[0] ?? ''), 'répartition par réponse')
+  verifier(/4 un passage · 2 un mot · 1 avant/.test(lignes[0] ?? ''), 'répartition par réponse')
+  const detail = norm(await carte.locator('.cqc-ligne').first().locator('.cqc-passages').innerText().catch(() => ''))
+  verifier(detail === 'Passages montrés : 3 élèves sur l’exemple résolu 2, 1 sur la méthode « La règle du seuil ».', `détail par passage, libellé recalculé (${detail})`)
+  verifier((await carte.locator('.cqc-ligne').nth(1).locator('.cqc-passages').count()) === 0, 'point sans passage : pas de détail')
+  verifier((await journal(page)).some((j) => j.op === 'select' && j.table === 'pas_compris_signalements' && /bloc_type/.test(j.cols)), 'lecture avec les colonnes du passage (0015)')
   const lien = carte.locator('a', { hasText: 'Projeter le point 4' })
   verifier((await lien.count()) === 1 && /\/4e\/statistique-descriptive\/projeter\?etapes=position/.test((await lien.getAttribute('href')) ?? ''), '« Projeter le point 4 » (lien de projection)')
   await ciblesOk(page, '.cqc a', 'carte du professeur')
@@ -388,6 +555,33 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
     verifier((await s.page.locator('.pce-interrupteur').count()) === 5, 'sans 0014 : les cinq interrupteurs d’avant')
     verifier(s.erreurs.length === 0, `sans 0014 : 0 erreur console ${s.erreurs.slice(0, 3).join(' | ')}`)
     await s.ctx.close()
+
+    console.log('\n== Professeur sans 0015')
+    const t = await contexte(browser, { options: { sans0015: true } })
+    await aller(t.page, `/carnet/classe/${C4C}`, '.cqc')
+    const l0 = norm(await t.page.locator('.cqc .cqc-ligne').first().innerText())
+    verifier(/point 4/.test(l0) && /7 élèves/.test(l0) && /4 un passage · 2 un mot · 1 avant/.test(l0), `sans 0015 : la carte reste comme avant (${l0})`)
+    verifier((await t.page.locator('.cqc-passages').count()) === 0, 'sans 0015 : pas de détail par passage')
+    const sel = (await journal(t.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
+    verifier(sel.length >= 1 && sel.every((j) => !/bloc/.test(j.cols)), 'sans 0015 : relu sans les colonnes du passage')
+    verifier(t.erreurs.length === 0, `sans 0015 (professeur) : 0 erreur console ${t.erreurs.slice(0, 3).join(' | ')}`)
+    await t.ctx.close()
+
+    console.log('\n== Élève sans 0015')
+    const e = await contexte(browser, { options: { sans0015: true }, eleve: true })
+    await aller(e.page, `${CHAP}#position`, '.ge-clair')
+    await e.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
+    await e.page.waitForSelector('dialog.pc-panneau[open]')
+    await choisir(e.page, 'Montre-moi ce que tu n’as pas compris')
+    await dialogue(e.page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    await dialogue(e.page).locator('.pc-non').click()
+    await dialogue(e.page).locator('.pc-prevenir-bouton').click()
+    await e.page.waitForSelector('.pc-prevenir-fait', { timeout: 5000 })
+    const j = (await journal(e.page)).filter((x) => x.table === 'signaler_pas_compris')
+    verifier(j.length === 2 && j[0].op === 'rpc-refuse' && j[1].op === 'rpc' && JSON.stringify(Object.keys(j[1].valeurs).sort()) === JSON.stringify(['p_chapitre', 'p_code', 'p_reponse', 'p_section']), `sans 0015 : renvoyé sans le passage par l’ancienne fonction (${j.map((x) => x.op).join(', ')})`)
+    verifier(/C’est envoyé, sans ton nom\./.test(await dialogue(e.page).locator('.pc-prevenir-fait').innerText()), 'sans 0015 : « C’est envoyé, sans ton nom. »')
+    verifier(e.erreurs.length === 0, `sans 0015 (élève) : 0 erreur console ${e.erreurs.slice(0, 3).join(' | ')}`)
+    await e.ctx.close()
   }
 }
 

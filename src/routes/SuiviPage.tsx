@@ -6,6 +6,8 @@ import { usePageNonIndexee } from '../lib/useDocumentMeta'
 import { lireEtatsCartes, lireParcours, marquerCompris, titreCourt } from '../lib/parcoursChapitre'
 import { clePoint, ecouterPasCompris, effacerPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises, type EtatPasCompris } from '../lib/pasCompris'
 import { anneeDeDepart } from '../lib/anneeAccueil'
+import { passageDe } from '../lib/passagesPoint'
+import { RichText } from '../components/Math'
 import { effacerEssais, lireEssais, EVENEMENT_SUIVI, type Essai } from '../lib/suiviEssais'
 import { aRetravailler, pasEncoreCompris, suiviChapitre, type EssaiDate, type GenerateurSuivi, type SuiviChapitre, type SuiviEtape } from '../lib/suiviChapitres'
 import { effacerPlan, lirePlan } from '../lib/planRevisionStockage'
@@ -168,10 +170,18 @@ function BlocPasCompris({ chapitre, etat, onChange }: { chapitre: SuiviChapitre;
         if (!e.section) return null
         const cle = clePoint(c.levelSlug, c.slug, e.section.id)
         const question = etat.p[cle]?.q
+        // Passage désigné (« Montre-moi ce que tu n'as pas compris ») : libellé recalculé à partir du contenu.
+        const passage = passageDe(e.section, etat.p[cle]?.b)
         return (
           <div key={cle} className="suivi-pas-compris-point">
             <p className="suivi-retravail-titre">
               Point {e.numero} · {e.titre}
+              {passage && (
+                <span className="suivi-pas-compris-passage">
+                  {' '}
+                  — passage&nbsp;: <RichText text={passage.libelle} />
+                </span>
+              )}
             </p>
             {question && <p className="suivi-pas-compris-question">Ta question&nbsp;: «&nbsp;{question}&nbsp;»</p>}
             <div className="suivi-boutons">

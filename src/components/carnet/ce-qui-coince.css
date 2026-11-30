@@ -27,3 +27,8 @@
   .cqc-repartition { grid-column: 1 / -1; grid-row: 2; }
 }
 .cqc-actions .carnet-bouton { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* 0015 : détail par passage montré. */
+.cqc-passages { margin: 6px 0 0; font: 400 14px/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+.cqc-passages b { color: var(--ink); }
+.cqc-passages .math-inline { max-width: 100%; }
