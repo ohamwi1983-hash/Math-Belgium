@@ -5,6 +5,8 @@ import type { NomPictogramme } from './Pictogrammes'
 import { useInstrument } from './instruments'
 import type { MagasinInstruments } from './instruments'
 import type { FondBlanc, Projection } from './useProjection'
+import { PictoBlanc } from './PictosEcranBlanc'
+import type { SorteForme } from '../../lib/projection/posees'
 
 export const COULEURS_STYLO = [
   { valeur: '#b23a3a', nom: 'Rouge' },
@@ -38,7 +40,9 @@ export const FONDS: { valeur: FondBlanc; nom: string }[] = [
 
 
 /** `stylo` : outil de dessin actif (palette ouverte) ; `outil` : lequel (le compas dessine aussi). */
-export type OutilDessin = 'stylo' | 'fluo' | 'gomme' | 'compas'
+export type OutilDessin = 'stylo' | 'fluo' | 'gomme' | 'compas' | SorteForme
+/** Formes de la palette du stylo (planche 5 de « projection 2 ») : on les pose au glisser. */
+export const estOutilForme = (o: OutilDessin): o is SorteForme => o === 'ligne' || o === 'fleche' || o === 'rectangle' || o === 'ellipse'
 
 export const DUREES_MINUTEUR = [1, 2, 3, 5, 10]
 
@@ -67,6 +71,10 @@ export interface OutilsLocaux {
   ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs'
   /** Outil « Copier » pris (P4, X) : entourer un morceau de la diapo. LOCAL. */
   copier?: boolean
+  /** Éditeur du texte tapé ouvert (planche 5, bouton « Texte » ou T) : nouveau texte, ou texte posé touché deux fois. LOCAL. */
+  texte?: boolean
+  /** Formes « régulières » (bouton de la palette, comme Maj au clavier) : carré, cercle, trait à 45°. LOCAL. */
+  reguliere?: boolean
 }
 
 export function formatDuree(s: number): string {
@@ -108,7 +116,7 @@ export function Bouton({ label, picto, actif, onClick, raccourci, pastille }: { 
 /** Outil de dessin rangé : pastille, colonne et nuancier disparaissent. */
 const range = (o: OutilsLocaux): OutilsLocaux => ({ ...o, stylo: false, palette: false, nuancier: false })
 /** Outil de dessin pris : seule la pastille apparaît (maquette 1 : « toute la diapo est libre ») ; la toucher ouvre la colonne. */
-const pris = (o: OutilsLocaux, outil: OutilDessin): OutilsLocaux => ({ ...o, stylo: true, outil, menuMinuteur: false, traceur: false, menuFond: false, menuGabarit: false, copier: false })
+const pris = (o: OutilsLocaux, outil: OutilDessin): OutilsLocaux => ({ ...o, stylo: true, outil, menuMinuteur: false, traceur: false, menuFond: false, menuGabarit: false, copier: false, texte: false })
 /** Stylo (S) : prend / range le stylo ; depuis le compas, revient au stylo. */
 export const basculerStylo = (o: OutilsLocaux): OutilsLocaux =>
   o.stylo && o.outil !== 'compas' ? { ...range(o), menuMinuteur: false } : pris(o, o.outil === 'compas' ? 'stylo' : o.outil)
@@ -116,6 +124,26 @@ export const basculerStylo = (o: OutilsLocaux): OutilsLocaux =>
 export const basculerCompas = (o: OutilsLocaux): OutilsLocaux => (o.stylo && o.outil === 'compas' ? { ...range(o), outil: 'stylo' } : pris(o, 'compas'))
 /** Surligneur (H). */
 export const basculerFluo = (o: OutilsLocaux): OutilsLocaux => (o.stylo && o.outil === 'fluo' ? { ...o, outil: 'stylo' } : pris(o, 'fluo'))
+
+/** Texte tapé (T, planche 5) : ouvre / ferme l'éditeur ; le stylo est rangé le temps de taper. */
+export const basculerTexte = (o: OutilsLocaux): OutilsLocaux =>
+  o.texte ? { ...o, texte: false } : { ...range(o), texte: true, menuMinuteur: false, menuExport: false, traceur: false, menuFond: false, menuGabarit: false, copier: false }
+
+/** Bouton « Texte » (planche 5) : juste après le stylo, dans la barre du bas et dans la petite barre du professeur. */
+export function BoutonTexte({ outils, setOutils }: { outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
+  return (
+    <button
+      type="button"
+      className={`projection-outil${outils.texte ? ' actif' : ''}`}
+      aria-pressed={!!outils.texte}
+      aria-label="Texte ou formule"
+      title="Texte ou formule à poser sur la diapo (T)"
+      onClick={() => setOutils(basculerTexte)}
+    >
+      <PictoBlanc nom="texte" />
+    </button>
+  )
+}
 
 /** Équerre (Q), compas (C), calculatrice (K) : équerre et calculatrice sont partagées avec l'autre écran. */
 export function BoutonsInstruments({ outils, setOutils, magasin }: { outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void; magasin: MagasinInstruments }) {
@@ -208,6 +236,7 @@ export function BarreOutils({
       </div>
       {boutonCopier}
       <Bouton label="Stylo d'annotation" picto="crayon" actif={outils.stylo && outils.outil !== 'compas'} onClick={() => setOutils(basculerStylo)} raccourci="S ; surligneur : H" />
+      <BoutonTexte outils={outils} setOutils={setOutils} />
       <BoutonsInstruments outils={outils} setOutils={setOutils} magasin={magasin} />
       <span className="projection-separateur" aria-hidden="true" />
       <button

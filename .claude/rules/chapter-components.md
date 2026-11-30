@@ -982,6 +982,54 @@ principal n'a pas bougé) ; rien n'est envoyé au serveur.
   projection d'un autre appareil sans serveur (le canal ne relie que les fenêtres d'un même navigateur). Deux fenêtres :
   les données par l'événement `storage`, ce qui est projeté par le canal `math-belgium-participation`.
 
+**Outils des diapos — texte tapé et formes** (planche 5 de « projection 2 », validée le 29/11/2026 avec ses propositions ;
+cache à dévoiler et loupe REFUSÉS). Données PURES dans `lib/projection/posees.ts` (`Forme`, `TexteTape`, membres de
+`ElementAnnotation` via `ElementPose`) ; affichage et gestes dans `components/projection/Posees.tsx` (`CalquePosees`, monté par
+`Annotations` juste après le canvas du stylo, avant les épingles) + `posees.css`. Sur une diapo comme sur une page blanche ;
+même magasin : annuler, deux écrans, conservation (stockés en px de la PAGE : ils suivent le zoom d'une page « repère »),
+export.
+- **Rangement** (le menu « Poser » de la maquette n'aurait eu qu'une entrée) : bouton **« Texte ou formule »** (T) juste après
+  le stylo — barre du bas (`BoutonTexte` de `BarreOutils.tsx`) et petite barre du professeur ; `OutilsLocaux.texte` (LOCAL,
+  `basculerTexte` range le stylo ; prendre un outil ferme l'éditeur ; Échap le ferme en premier, `echapPalettes`) ; la barre
+  ne se masque pas pendant la saisie. **Formes** : groupe « Formes » À LA FIN de la colonne du stylo (`ColonneDessin`) — trait
+  libre (le stylo), trait droit, flèche, rectangle, ellipse, et « Carré, cercle, angle de 45° » (`OutilsLocaux.reguliere`,
+  comme Maj) ; `OutilDessin` compte `ligne | fleche | rectangle | ellipse` (`estOutilForme`) ; couleur (4 du stylo + nuancier)
+  et épaisseur (3) du stylo — choisir une couleur garde la forme en main. Pas de jaune ajouté (contraste < 3 sur la diapo
+  claire ; le nuancier en donne d'autres).
+- **Texte** : éditeur (`EditeurTexte`) posé sur la scène, agrandi dans la vue réduite du professeur (80 % de la taille réelle,
+  boutons ≥ 44 px réels) : case `type="text"` sans `inputMode`, saisie jamais filtrée, focus d'office, Entrée = poser, Échap =
+  fermer ; « Poser » (« Valider » en modification) ; aperçu KaTeX dans la case ET sur la diapo (pointillé bleu, là où il sera
+  posé — toucher la diapo l'y déplace, sans « diapo suivante ») ; trois couleurs (bleu, rouge, noir) ; « A+ » (28 / 40 / 56 px,
+  en boucle) ; bascule **Formule** (d'office) : toute la saisie en maths (`formuleEnLatex` : `2,5` → `2{,}5`, `*` → ×, `<=`,
+  `>=`, `!=`, `pi`, tirets → moins ; LaTeX accepté) ; sinon phrase en mini-syntaxe du site (`$…$`, `**gras**`, `RichText`,
+  liens en texte seul) — une saisie qui contient `$` est toujours une phrase. Réglages repris au texte suivant (séance).
+  Posé = choisi. Vide en modification = retiré (annulable).
+- **Choisir, déplacer, retailler** (aucun outil en main ; sélection LOCALE) : texte touché, ou forme touchée sur son TRAIT
+  (zone transparente `pointer-events: stroke` ≥ 30 px réels ; l'intérieur d'un rectangle reste la diapo) → cadre pointillé
+  bleu, poignées (`objet-poignee`, `--cible`) : quatre coins (rectangle, ellipse ; coin opposé fixe), deux extrémités (trait,
+  flèche), un coin pour le texte (taille proportionnelle, 16–160 px) ; Maj (ou le bouton) = carré / cercle / 45° en
+  retaillant aussi ; petite barre (« Modifier » pour un texte, ×). Glisser = déplacer. Double clic, deux touchers (< 450 ms)
+  ou « Modifier » = rouvrir le texte. Suppr / Retour arrière = retirer, Échap = ne plus rien choisir (écouteur en capture :
+  ni « diapo précédente », ni vue d'ensemble) ; toucher ailleurs = ne plus rien choisir, et ce toucher ne passe pas à la diapo
+  suivante. Un outil pris : textes inertes (on écrit par-dessus).
+- **Formes** : posées au glisser (ajoutées après 4 px réels ; trop petites → retirées), carré / cercle / 45° calculés À
+  L'ÉCRAN puis ramenés dans la page ; peintes avec les traits (`peindreForme` de `peinture.ts`, flèche à pointe pleine,
+  épaisseur × `t.s` au zoom) ; instruments (équerre) : une forme en main garde la main comme la gomme et le compas. **Gomme** :
+  une forme ou un texte touché part ENTIER (`retirerEpingle`, annulable : Ctrl+Z la remet) — jamais grignoté.
+- **Annuler** : déplacer / retailler / modifier = `noterModif` (une étape par geste), retirer = `retirerEpingle`.
+- **Export** : formes dans le calque du stylo (PowerPoint et PDF) ; **texte** : PowerPoint — phrase SANS formule = vraie zone
+  de texte modifiable (Calibri, couleur, gras par morceau, `morceauxNatifs`), posée par-dessus l'image du stylo ; avec une
+  formule = image nette dans le calque d'étiquettes (`TextesExport`, `Planche natifs`) ; PDF — tout dans l'image, plus la
+  phrase en texte invisible (cherchable). Notes d'une page blanche : « Texte : … ».
+- Vérifications (30/11/2026) : `scripts/verif-projection/purs-p5.test.ts` (7 tests purs) et `verif-outils-p5.mjs` (56 vérifications, dsf 3 : rangement,
+  T, saisie gardée, aperçu, ancrage, Entrée, déplacer, retailler, Ctrl+Z, phrase avec gras / virgule / « − », double clic,
+  couleur, A+, formes et Maj, gomme entière + Ctrl+Z, stylo intact, sélection par le bord, poignée, Suppr, toucher ailleurs,
+  rechargement, page blanche, PowerPoint (texte modifiable relu dans le XML) et PDF, double toucher, deux écrans) ; suites
+  d'avant relancées une par une, toutes sans échec (`outils-o` 98, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18,
+  `verif-tailles` 95, `verif-gabarits-p1` 82, `verif-traceur-p2` 85, `verif-traceur-p3` 107, `verif-traceur-3d` 70). Limite :
+  dans la vue du professeur, la colonne compacte (avec les formes) couvre le haut gauche de la diapo tant qu'elle est ouverte
+  (elle se replie au premier trait).
+
 ## Page d'un générateur `/entrainement/:chantier/:generatorId` (refonte du 22/11/2026)
 
 Maquettes A (partout), B (plusieurs étapes), C (choix entre graphiques), D (réponse révélée), E

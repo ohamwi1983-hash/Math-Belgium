@@ -6,7 +6,11 @@ import { ajouterRecente, couleurFluo, couleurStylo, lireRecentes, NUANCIER_FLUO,
 import type { CouleursRecentes } from '../../lib/projection/couleurs'
 import { estVueDepart, vueDe, zoomer } from '../../lib/projection/vue'
 import { MathInline } from '../Math'
-import { COULEURS_FLUO, COULEURS_STYLO, EPAISSEURS, FONDS } from './BarreOutils'
+import { COULEURS_FLUO, COULEURS_STYLO, EPAISSEURS, estOutilForme, FONDS } from './BarreOutils'
+import { PictoBlanc } from './PictosEcranBlanc'
+import type { NomPictoBlanc } from './PictosEcranBlanc'
+import { NOMS_FORMES, SORTES_FORMES } from '../../lib/projection/posees'
+import type { SorteForme } from '../../lib/projection/posees'
 import type { Epaisseur, OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
@@ -33,8 +37,10 @@ function nomCouleur(c: string, liste: { valeur: string; nom: string }[]): string
   return liste.find((x) => x.valeur.toLowerCase() === c.toLowerCase())?.nom.toLowerCase() ?? 'couleur choisie'
 }
 
-const NOMS_OUTIL: Record<OutilsLocaux['outil'], string> = { stylo: 'Stylo', fluo: 'Surligneur', gomme: 'Gomme', compas: 'Compas' }
-const PICTO_OUTIL: Record<OutilsLocaux['outil'], NomPictogramme> = { stylo: 'crayon', fluo: 'surligneur', gomme: 'gomme', compas: 'compas' }
+const NOMS_OUTIL: Record<OutilsLocaux['outil'], string> = { stylo: 'Stylo', fluo: 'Surligneur', gomme: 'Gomme', compas: 'Compas', ...NOMS_FORMES }
+const PICTO_OUTIL: Record<'stylo' | 'fluo' | 'gomme' | 'compas', NomPictogramme> = { stylo: 'crayon', fluo: 'surligneur', gomme: 'gomme', compas: 'compas' }
+/** Formes (planche 5) : pictogrammes de `PictosEcranBlanc`. */
+const PICTO_FORME: Record<SorteForme, NomPictoBlanc> = { ligne: 'forme-ligne', fleche: 'forme-fleche', rectangle: 'forme-rectangle', ellipse: 'forme-ellipse' }
 
 /** Pastille ronde (bas à gauche) : couleur et épaisseur courantes, pictogramme de l'outil ; ouvre / replie la colonne. */
 export function PastilleDessin({ outils, setOutils, idColonne }: { outils: OutilsLocaux; setOutils: SetOutils; idColonne: string }) {
@@ -62,7 +68,7 @@ export function PastilleDessin({ outils, setOutils, idColonne }: { outils: Outil
       </span>
       <span className="pastille-trait" style={{ ['--e' as string]: `${fluo ? 8 : EPAISSEURS[outils.epaisseur] + 1}px`, ['--c' as string]: outils.outil === 'gomme' ? '#8a97a1' : couleur }} aria-hidden="true" />
       <span className="pastille-outil" aria-hidden="true">
-        <Pictogramme nom={PICTO_OUTIL[outils.outil]} taille={14} />
+        {estOutilForme(outils.outil) ? <PictoBlanc nom={PICTO_FORME[outils.outil]} taille={14} /> : <Pictogramme nom={PICTO_OUTIL[outils.outil]} taille={14} />}
       </span>
     </button>
   )
@@ -87,8 +93,9 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
   const compacte = useCompacte(ref, hauteurAuDessus)
   // Nuancier en grand (à la place de la colonne) : la colonne est masquée le temps du choix.
   const [nuancierLarge, setNuancierLarge] = useState(false)
-  const traitActif = outils.outil === 'stylo' || outils.outil === 'compas'
-  const choisirStylo = (c: string) => setOutils((o) => ({ ...o, outil: o.outil === 'compas' ? 'compas' : 'stylo', couleur: c }))
+  // Compas et formes (planche 5) gardent la couleur et l'épaisseur du stylo : choisir une couleur ne les range pas.
+  const traitActif = outils.outil === 'stylo' || outils.outil === 'compas' || estOutilForme(outils.outil)
+  const choisirStylo = (c: string) => setOutils((o) => ({ ...o, outil: o.outil === 'compas' || estOutilForme(o.outil) ? o.outil : 'stylo', couleur: c }))
   const choisirFluo = (c: string) => setOutils((o) => ({ ...o, outil: 'fluo', fluo: c }))
   const stylos = [...COULEURS_STYLO, ...recentes.stylo.map((c) => ({ valeur: c, nom: 'Couleur choisie' }))]
   const fluos = [...COULEURS_FLUO, ...recentes.fluo.map((c) => ({ valeur: c, nom: 'Couleur choisie' }))]
@@ -105,7 +112,7 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
       >
         <div className="colonne-groupe">
         <p className="colonne-nom" aria-hidden="true">
-          {outils.outil === 'compas' ? 'Compas' : 'Stylo'}
+          {outils.outil === 'compas' ? 'Compas' : estOutilForme(outils.outil) ? 'Couleur' : 'Stylo'}
         </p>
         <div className="colonne-grille">
           {stylos.map((c, i) => (
@@ -185,6 +192,47 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
         >
           <Pictogramme nom="nuancier" taille={18} /> Nuancier
         </button>
+        </div>
+        {/* Formes (planche 5 de « projection 2 ») : À LA FIN de la colonne ; couleur et épaisseur du stylo choisies au-dessus. */}
+        <div className="colonne-groupe colonne-formes">
+        <p className="colonne-nom" aria-hidden="true">
+          Formes
+        </p>
+        <div className="colonne-grille">
+          <button
+            type="button"
+            className={`projection-outil${outils.outil === 'stylo' ? ' actif' : ''}`}
+            aria-label="Trait libre"
+            aria-pressed={outils.outil === 'stylo'}
+            title="Trait libre (le stylo)"
+            onClick={() => setOutils((o) => ({ ...o, outil: 'stylo' }))}
+          >
+            <Pictogramme nom="crayon" />
+          </button>
+          {SORTES_FORMES.map((f) => (
+            <button
+              key={f}
+              type="button"
+              className={`projection-outil${outils.outil === f ? ' actif' : ''}`}
+              aria-label={NOMS_FORMES[f]}
+              aria-pressed={outils.outil === f}
+              title={`${NOMS_FORMES[f]} : glisser sur la diapo (Maj : ${f === 'rectangle' ? 'carré' : f === 'ellipse' ? 'cercle' : 'angle de 45°'})`}
+              onClick={() => setOutils((o) => ({ ...o, outil: o.outil === f ? 'stylo' : f }))}
+            >
+              <PictoBlanc nom={PICTO_FORME[f]} />
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`projection-outil${outils.reguliere ? ' actif' : ''}`}
+            aria-label="Carré, cercle, angle de 45°"
+            aria-pressed={!!outils.reguliere}
+            title="Carré, cercle, trait à 45° (comme Maj au clavier)"
+            onClick={() => setOutils((o) => ({ ...o, reguliere: !o.reguliere }))}
+          >
+            <PictoBlanc nom="forme-reguliere" />
+          </button>
+        </div>
         </div>
       </div>
       {outils.nuancier && (

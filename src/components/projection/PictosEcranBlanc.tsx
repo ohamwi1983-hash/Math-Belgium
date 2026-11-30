@@ -1,6 +1,6 @@
 /** Pictogrammes au trait des outils de l'écran blanc ajoutés le 28/11/2026 (gabarits, copier / coller), même style que
  * `Pictogrammes.tsx` (gardés à part : ce fichier-là reste inchangé). */
-export type NomPictoBlanc = 'gabarit' | 'copier' | 'coller' | 'rectangle' | 'lasso' | 'deplacer' | 'lecture' | 'pause' | 'page-blanche'
+export type NomPictoBlanc = 'gabarit' | 'copier' | 'coller' | 'rectangle' | 'lasso' | 'deplacer' | 'lecture' | 'pause' | 'page-blanche' | 'texte' | 'forme-ligne' | 'forme-fleche' | 'forme-rectangle' | 'forme-ellipse' | 'forme-reguliere'
 
 export function PictoBlanc({ nom, taille = 20 }: { nom: NomPictoBlanc; taille?: number }) {
   return (
@@ -53,5 +53,23 @@ function trace(nom: NomPictoBlanc) {
       return <path d="M8 5v14M16 5v14" strokeWidth="3" />
     case 'page-blanche':
       return <rect x="3" y="6" width="18" height="13" rx="1.5" />
+    case 'texte':
+      return <path d="M5 6V4h14v2M12 4v16M9 20h6" />
+    case 'forme-ligne':
+      return <path d="M5 19L19 5" />
+    case 'forme-fleche':
+      return <path d="M5 19L19 5M10 5h9v9" />
+    case 'forme-rectangle':
+      return <rect x="4" y="6" width="16" height="12" rx="0.5" />
+    case 'forme-ellipse':
+      return <ellipse cx="12" cy="12" rx="9" ry="6.5" />
+    case 'forme-reguliere':
+      // Carré et cercle : formes « régulières » (comme Maj au clavier).
+      return (
+        <>
+          <rect x="3" y="3" width="10" height="10" rx="0.5" />
+          <circle cx="15.5" cy="15.5" r="5.5" />
+        </>
+      )
   }
 }

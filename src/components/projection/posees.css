@@ -1,0 +1,63 @@
+/* ---------- Outils des diapos (planche 5 de « projection 2 ») : texte tapé et formes posés ----------
+   En px LOGIQUES de la scène (1 280 × 720) ; `--cible` = 44 px RÉELS (vue réduite du professeur comprise). Interface
+   toujours claire (thème sombre compris), comme le reste du mode projection. Ne crée aucun contexte d'empilement
+   (le surligneur, dessous, reste en `multiply`). */
+.calque-posees, .posee-editeur { color-scheme: light; }
+.calque-posees { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+.posee-touchers { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.posee-toucher { pointer-events: stroke; cursor: pointer; }
+.posee-toucher.choisie { cursor: move; }
+
+.posee-texte {
+  position: absolute; white-space: nowrap; line-height: 1.25; padding: 2px 6px; border-radius: 4px; font-family: var(--sans); font-weight: 500;
+  pointer-events: none; user-select: none; touch-action: none;
+}
+.calque-posees[data-libre] .posee-texte { pointer-events: auto; cursor: grab; }
+.calque-posees[data-libre] .posee-texte.choisi { cursor: move; }
+.posee-texte .math-inline { overflow: visible; }
+.posee-texte .katex { font-size: 1.05em; }
+.posee-texte.apercu { outline: 2px dashed #2f6fb0; outline-offset: 4px; background: rgb(255 255 255 / 0.55); pointer-events: none; }
+.posee-vide { color: #8a97a1; font-style: italic; font-size: 0.7em; }
+.posee-cadre { border-style: dashed; }
+.posee-barre { z-index: 2; }
+
+/* Toucher la diapo pendant la saisie : le texte sera posé là. */
+.posee-ancrage { position: absolute; inset: 0; pointer-events: auto; cursor: crosshair; }
+
+/* Éditeur (maquette 3) : case + « Poser », aperçu, trois couleurs, A+, Formule. */
+.posee-editeur {
+  position: absolute; z-index: 3; width: 600px; transform-origin: 0 0; display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  background: #fff; border: 1px solid #dfe7ec; border-radius: 14px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.2); color: #182430; pointer-events: auto;
+  font: 500 16px var(--sans);
+}
+.posee-editeur-ligne { display: flex; align-items: center; gap: 8px; }
+.posee-champ {
+  flex: 1; min-width: 0; height: var(--cible); padding: 0 12px; border: 2px solid #b65c1f; border-radius: 10px; background: #fff; color: #182430;
+  font: 500 18px var(--mono);
+}
+.posee-champ:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.posee-poser {
+  min-width: calc(var(--cible) * 1.8); height: var(--cible); padding: 0 14px; border: 0; border-radius: 999px; background: #b65c1f; color: #fff;
+  font: 700 16px var(--sans); cursor: pointer;
+}
+.posee-poser:hover { background: #9c4c16; }
+.posee-apercu-case {
+  flex: 1; min-width: 0; height: var(--cible); padding: 0 10px; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  border-radius: 10px; background: #f4f7f9; font-size: 24px;
+}
+.posee-apercu-case .math-inline { overflow: visible; }
+.posee-couleurs { display: flex; gap: 2px; }
+.posee-couleur {
+  width: var(--cible); height: var(--cible); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center;
+}
+.posee-couleur::after { content: ''; width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #ccd8e0; }
+.posee-couleur.actif::after { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #182430; }
+.posee-bouton {
+  min-width: var(--cible); height: var(--cible); padding: 0 10px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430;
+  display: inline-flex; align-items: center; justify-content: center; font: 700 15px var(--sans); cursor: pointer;
+}
+.posee-bouton:hover { background: #eef2f5; }
+.posee-bouton.actif { background: #182430; border-color: #182430; color: #fff; }
+.posee-couleur:focus-visible, .posee-bouton:focus-visible, .posee-poser:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.posee-aide { margin: 0; font: 400 13px/1.35 var(--sans); color: #51626f; }
+.posee-aide b { color: #182430; }

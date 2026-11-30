@@ -23,6 +23,7 @@ import type { Suite, TableValeurs } from './suites'
 import type { Espace } from './espace'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
+import type { Forme, TexteTape } from './posees'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
 export interface Trait {
@@ -101,7 +102,10 @@ export interface Courbe {
 /** Planche 4 de « projection 2 » (30/11/2026) : la scène du traceur 3D (une par page « Espace (3D) »). */
 export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace
 
-export type ElementAnnotation = Trait | Arc | Epingle | Courbe | ElementEcranBlanc
+/** Planche 5 de « projection 2 » (30/11/2026) : texte tapé et formes, posés sur une diapo ou une page blanche. */
+export type ElementPose = Forme | TexteTape
+
+export type ElementAnnotation = Trait | Arc | Epingle | Courbe | ElementEcranBlanc | ElementPose
 
 /** Fonds d'une page blanche. « pointe » (papier pointé) et « repereVierge » (axes gradués sans traceur) : planche
  * « Nouveaux gabarits » du 29/11/2026 ; avec « quadrille », ce sont les trois fonds À CARREAUX (`PageBlanche.carreau`). */
