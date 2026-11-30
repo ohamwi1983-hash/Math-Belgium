@@ -32,6 +32,8 @@ export const FONDS: { valeur: FondBlanc; nom: string }[] = [
   // Planche « Nouveaux gabarits » (29/11/2026) : à la fin du menu.
   { valeur: 'pointe', nom: 'Papier pointé' },
   { valeur: 'repereVierge', nom: 'Repère vierge' },
+  // Planche 4 de « projection 2 » (30/11/2026) : traceur 3D, à la fin du menu.
+  { valeur: 'espace', nom: 'Espace (3D)' },
 ]
 
 

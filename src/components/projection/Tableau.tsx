@@ -20,6 +20,7 @@ import { CalqueObjets } from './ObjetsPage'
 import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './TraceurEnrichi'
 import { EtiquettesEquations } from './TraceurEquations'
 import { EtiquettesLieux, PoigneesLieux, TableauValeursPage } from './TraceurLieux'
+import { CalqueEspace } from './Traceur3D'
 import { lieuAnime } from '../../lib/projection/lieux'
 import { courbeCachee } from '../../lib/projection/suites'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
@@ -680,6 +681,8 @@ export function Annotations({
       {/* Courbes du traceur SOUS le surligneur et le stylo (on écrit par-dessus), puis leurs étiquettes. */}
       {/* Repère, sans outil : glisser = déplacer la vue (un clic ne passe pas à la diapo suivante). */}
       {repere && !actif && <div className="projection-vue projection-interactif" aria-hidden="true" onPointerDown={surVue} onClick={(e) => e.stopPropagation()} />}
+      {/* Traceur 3D (planche 4 de « projection 2 ») : scène SVG et gestes (tourner, zoomer, glisser un point sur son arête). */}
+      {blanche?.fond === 'espace' && <CalqueEspace projection={projection} annotations={annotations} cle={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       {/* Gabarits et morceaux collés (P2, P4) : sous les courbes, le surligneur et le stylo. */}
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" />
@@ -1095,6 +1098,8 @@ export function FondBlancTableau({ fond, ex = 1, ey = 1, vue, carreau = CARREAU 
     )
   }
   if (fond === 'repereVierge') return <RepereVierge c={c} />
+  // Espace (3D) : fond blanc ; la scène (SVG) est dessinée par `CalqueEspace` (écran) ou `SceneEspaceSvg` (export).
+  if (fond === 'espace') return <div className="projection-blanc" aria-label="Écran blanc, espace (3D)" />
   const v = vue ?? { ex, ey, cx: 0, cy: 0 }
   const g = graduations(v)
   const { axeX: ox, axeY: oy } = g

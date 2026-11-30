@@ -1,0 +1,1392 @@
+/**
+ * Traceur 3D de l'écran blanc (planche 4 de « projection 2 », validée le 30/11/2026) — partie PURE (aucun DOM).
+ *
+ * Repère du cours : x vers l'observateur (oblique en perspective cavalière), y vers la droite, z vers le haut. Une page
+ * « Espace (3D) » porte UN élément `Espace` (objets tapés, solide, section, réglages) ; sa vue (cavalière, libre qui
+ * tourne, face, dessus, côté, les quatre ; zoom) est un réglage de la PAGE (`PageBlanche.espace`), partagé avec l'autre
+ * écran. Tout est recalculé depuis les DONNÉES (définitions tapées), jamais une image : net à l'export.
+ *
+ * Géométrie réutilisée des générateurs de 4e (sans rien y changer) : gabarits des solides et leur nommage
+ * (`generateurs/solide3D/gabarits.ts`, ramenés au repère du cours par `versRepere`), opérations vectorielles, droite ∩
+ * plan et droite ∩ droite (`generateurs/solide3D/geometrieEspace.ts`), polygone de section d'un solide convexe dans le
+ * cas transversal (`generateurs/sectionPlaneSolide/polygoneSection.ts` — un repli robuste traite les plans qui passent
+ * par un sommet ou contiennent une face), normale extérieure d'une face (`ui/solide3DSketch.ts`) et constantes de la
+ * perspective cavalière (`ui/projectionCavaliere.ts` : 45°, coefficient ½).
+ */
+import type { Point3D, Solide3D } from '../../entrainement/4e/core/geometrieEspace.types'
+import { GABARITS_SOLIDE3D } from '../../entrainement/4e/generateurs/solide3D/gabarits'
+import {
+  additionner3D,
+  intersectionDeuxDroites3D,
+  intersectionDroitePlan,
+  multiplierScalaire3D,
+  produitScalaire3D,
+  produitVectoriel3D,
+  soustraire3D,
+} from '../../entrainement/4e/generateurs/solide3D/geometrieEspace'
+import { calculerPolygoneSection } from '../../entrainement/4e/generateurs/sectionPlaneSolide/polygoneSection'
+import { normaleExterieureFace } from '../../entrainement/4e/ui/solide3DSketch'
+import { ANGLE_CAVALIER, COEFFICIENT_REDUCTION, projeterPoint3D } from '../../entrainement/4e/ui/projectionCavaliere'
+import { analyser, ErreurCalcul, evaluer } from './calculatrice'
+import type { Noeud } from './calculatrice'
+import { compilerXY } from './traceur'
+import { latexNombre } from './traceurEnrichi'
+
+export type V = Point3D
+export type Coord = [number, number, number]
+
+// ---------- données ----------
+
+export type DefPoint = { c: Coord } | { milieu: [string, string] } | { arete: [string, string]; t: number }
+export type DefVecteur = { c: Coord } | { de: string; a: string }
+export type DefDroite = { par: [string, string] } | { point: string | Coord; dir: string | Coord }
+export type DefPlan = { par: [string, string, string] } | { eq: [number, number, number, number] }
+
+export type ObjetEspace =
+  | { id: string; nom: string; sorte: 'point'; def: DefPoint; couleur: string; cache?: boolean }
+  | { id: string; nom: string; sorte: 'vecteur'; def: DefVecteur; couleur: string; cache?: boolean }
+  | { id: string; nom: string; sorte: 'droite'; def: DefDroite; couleur: string; cache?: boolean }
+  | { id: string; nom: string; sorte: 'plan'; def: DefPlan; couleur: string; cache?: boolean }
+
+export type SorteSolide = 'cube' | 'pave' | 'pyramide' | 'tetraedre'
+export interface SolideEspace {
+  sorte: SorteSolide
+  /** Cube : [arête] ; pavé : [longueur (x), largeur (y), hauteur (z)] ; pyramide : [côté de la base, hauteur] ; tétraèdre : [échelle]. */
+  dims: number[]
+}
+
+/** Section d'un solide : par trois points nommés (« plan IJK ») ou par un plan de la liste. */
+export type SectionEspace = { noms: [string, string, string] } | { plan: string }
+
+export interface Espace {
+  genre: 'espace'
+  id: string
+  objets: ObjetEspace[]
+  solide?: SolideEspace
+  section?: SectionEspace
+  /** « d'un coup » (tout colorié) ou « face par face » (« Suivant » trace un côté de plus). */
+  sectionMode?: 'coup' | 'faces'
+  /** Face par face : nombre de côtés tracés. */
+  sectionPas?: number
+  /** Nature de la section écrite (sur demande). */
+  nature?: boolean
+  /** Axes du repère (cachés d'office quand un solide est posé). */
+  axes: boolean
+  /** Pointillés de lecture des coordonnées des points. */
+  lecture: boolean
+  /** Cartes de positions relatives cachées (clé « id1|id2 ») : la classe cherche d'abord. */
+  masquees?: string[]
+}
+
+export type { ModeVue, VueEspace } from './vueEspace'
+export { VUE_DEPART, vueEspaceDe, ZOOM_MIN, ZOOM_MAX, validerVueEspace } from './vueEspace'
+import type { ModeVue, VueEspace } from './vueEspace'
+
+export const COULEURS_ESPACE = {
+  point: '#1d52a8',
+  vecteur: '#b23a3a',
+  droite: '#33434f',
+  section: '#b65c1f',
+  intersection: '#182430',
+}
+/** Plans translucides : chacun sa couleur (orange, bleu, vert, violet, gris). */
+export const COULEURS_PLANS = ['#d9822b', '#3a78c2', '#2f8a5f', '#7a52b3', '#7a8791']
+
+export function nouvelEspace(id: string): Espace {
+  return { genre: 'espace', id, objets: [], axes: true, lecture: true }
+}
+
+// ---------- outils ----------
+
+const v3 = (c: Coord): V => ({ x: c[0], y: c[1], z: c[2] })
+const norme = (v: V) => Math.sqrt(produitScalaire3D(v, v))
+const EPS = 1e-9
+const nul = (x: number, e = 1e-7) => Math.abs(x) < e
+const pgcd = (a: number, b: number): number => (b < 1e-9 ? a : pgcd(b, a % b))
+
+/** Nombre en texte français court (« − », virgule décimale). */
+export function texteNombre(v: number): string {
+  const w = Math.round(v * 1000) / 1000
+  return String(w === 0 ? 0 : w).replace('.', ',').replace('-', '−')
+}
+
+/** LaTeX d'un nombre : décimal court, fraction, racine reconnue ; sinon « ≈ » au centième. */
+const nb = (v: number) => latexNombre(Math.abs(v) < 1e-12 ? 0 : v)
+export const latexTriplet = (p: V) => `\\left(${nb(p.x)}\\,;\\,${nb(p.y)}\\,;\\,${nb(p.z)}\\right)`
+
+/** Vecteur directeur « propre » : composantes entières premières entre elles quand c'est possible, première non nulle > 0. */
+export function directionPropre(d: V): V {
+  const c = [d.x, d.y, d.z]
+  const m = Math.max(...c.map(Math.abs))
+  if (m < EPS) return d
+  let w = c.map((x) => x / m)
+  // Dénominateur commun ≤ 60.
+  for (let q = 1; q <= 60; q++) {
+    const e = w.map((x) => x * q)
+    if (e.every((x) => Math.abs(x - Math.round(x)) < 1e-7)) {
+      const ent = e.map((x) => Math.round(x))
+      const g = ent.reduce((a, b) => pgcd(Math.abs(a), Math.abs(b)), 0) || 1
+      w = ent.map((x) => x / g)
+      break
+    }
+  }
+  const premier = w.find((x) => Math.abs(x) > 1e-9) ?? 1
+  if (premier < 0) w = w.map((x) => -x)
+  return { x: w[0] + 0, y: w[1] + 0, z: w[2] + 0 }
+}
+
+// ---------- solides (gabarits des générateurs, ramenés au repère du cours) ----------
+
+/**
+ * Les gabarits des générateurs ont x horizontal (A → B), y en profondeur (A → D), z vers le haut ; le repère du cours a
+ * x vers l'observateur, y vers la droite. On garde le NOMMAGE (ABCDEFGH : A devant à gauche, D derrière) :
+ * x_cours = profondeur − y_gabarit, y_cours = x_gabarit.
+ */
+function versRepere(s: Solide3D, echelle: (p: V) => V): Solide3D {
+  const sommets: Record<string, V> = {}
+  const prof = Math.max(...Object.values(s.sommets).map((p) => echelle(p).y))
+  for (const [nom, p] of Object.entries(s.sommets)) {
+    const q = echelle(p)
+    sommets[nom] = { x: prof - q.y + 0, y: q.x, z: q.z }
+  }
+  return { ...s, sommets, faces: s.faces.map((f) => [...f]) }
+}
+
+export function dimsParDefaut(sorte: SorteSolide): number[] {
+  return sorte === 'cube' ? [4] : sorte === 'pave' ? [6, 3, 4] : sorte === 'pyramide' ? [4, 5] : [5]
+}
+
+export function construireSolide(s: SolideEspace): Solide3D {
+  const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
+  const ok = (x: number | undefined, def: number) => (typeof x === 'number' && Number.isFinite(x) && x > 0 ? x : def)
+  if (s.sorte === 'cube') {
+    const k = ok(d[0], 4) / 4
+    return versRepere(GABARITS_SOLIDE3D.cube, (p) => multiplierScalaire3D(p, k))
+  }
+  if (s.sorte === 'pave') {
+    // Gabarit 6 × 3 × 4 : longueur selon x_gabarit (→ y du cours), largeur en profondeur (→ x du cours).
+    const L = ok(d[0], 6)
+    const l = ok(d[1], 3)
+    const h = ok(d[2], 4)
+    return versRepere(GABARITS_SOLIDE3D.parallelepipede, (p) => ({ x: (p.x * L) / 6, y: (p.y * l) / 3, z: (p.z * h) / 4 }))
+  }
+  if (s.sorte === 'pyramide') {
+    const c = ok(d[0], 4)
+    const h = ok(d[1], 5)
+    return versRepere(GABARITS_SOLIDE3D.pyramideCarree, (p) => ({ x: (p.x * c) / 4, y: (p.y * c) / 4, z: (p.z * h) / 5 }))
+  }
+  const k = ok(d[0], 5) / 5
+  return versRepere(GABARITS_SOLIDE3D.tetraedre, (p) => multiplierScalaire3D(p, k))
+}
+
+/** Renomme un point partout où il sert (définitions des autres objets, section). */
+export function renommerPoint(e: Espace, ancien: string, nouveau: string): Espace {
+  const rn = (n: string) => (n === ancien ? nouveau : n)
+  const objets = e.objets.map((o): ObjetEspace => {
+    if (o.sorte === 'point') {
+      const d = o.def
+      return { ...o, nom: rn(o.nom), def: 'milieu' in d ? { milieu: [rn(d.milieu[0]), rn(d.milieu[1])] } : 'arete' in d ? { arete: [rn(d.arete[0]), rn(d.arete[1])], t: d.t } : d }
+    }
+    if (o.sorte === 'vecteur') return 'de' in o.def ? { ...o, nom: o.nom === `${o.def.de}${o.def.a}` ? `${rn(o.def.de)}${rn(o.def.a)}` : o.nom, def: { de: rn(o.def.de), a: rn(o.def.a) } } : o
+    if (o.sorte === 'droite') return 'par' in o.def ? { ...o, def: { par: [rn(o.def.par[0]), rn(o.def.par[1])] } } : { ...o, def: { point: typeof o.def.point === 'string' ? rn(o.def.point) : o.def.point, dir: o.def.dir } }
+    return 'par' in o.def ? { ...o, def: { par: o.def.par.map(rn) as [string, string, string] } } : o
+  })
+  const section = e.section && 'noms' in e.section ? { noms: e.section.noms.map(rn) as [string, string, string] } : e.section
+  return { ...e, objets, ...(section ? { section } : {}) }
+}
+
+/**
+ * Pose (ou change) le solide : les points posés sur l'ancien solide partent (et la section) ; un point déjà nommé comme un
+ * sommet (A(2 ; 1 ; 3) avant le cube ABCDEFGH) est renommé A′ (ou la lettre libre suivante), partout où il sert — sinon
+ * « I milieu de [AB] » prendrait le mauvais A. Axes cachés d'office.
+ */
+export function poserSolide(e: Espace, s: SolideEspace | undefined): Espace {
+  const ancien = e.solide ? Object.keys(construireSolide(e.solide).sommets) : []
+  const surSolide = (o: ObjetEspace) => o.sorte === 'point' && ('arete' in o.def || 'milieu' in o.def) && (('arete' in o.def ? o.def.arete : (o.def as { milieu: [string, string] }).milieu).some((n) => ancien.includes(n)))
+  let x: Espace = { ...e, objets: e.objets.filter((o) => !surSolide(o)), section: undefined, sectionPas: 0, solide: s, axes: !s }
+  // Ce qui dépendait des points retirés part aussi.
+  const restants = new Set(x.objets.map((o) => o.nom))
+  x = { ...x, objets: x.objets.filter((o) => !/"([A-Z]'?)"/.test(JSON.stringify(o.def)) || [...JSON.stringify(o.def).matchAll(/"([A-Z]'?)"/g)].every((m) => restants.has(m[1]) || ancien.includes(m[1]))) }
+  if (!s) return x
+  const sommets = Object.keys(construireSolide(s).sommets)
+  for (const o of [...x.objets]) {
+    if (o.sorte !== 'point' || !sommets.includes(o.nom)) continue
+    const pris = [...sommets, ...x.objets.map((y) => y.nom)]
+    const nouveau = !pris.includes(`${o.nom}'`) ? `${o.nom}'` : nomPointLibre(pris)
+    x = renommerPoint(x, o.nom, nouveau)
+  }
+  return x
+}
+
+export const NOMS_SOLIDES: Record<SorteSolide, string> = { cube: 'Cube', pave: 'Pavé', pyramide: 'Pyramide', tetraedre: 'Tétraèdre' }
+export function latexSolide(s: SolideEspace): string {
+  const so = construireSolide(s)
+  const noms = Object.keys(so.sommets).join('')
+  const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
+  if (s.sorte === 'cube') return `\\text{Cube } ${noms}\\text{, arête } ${nb(d[0])}`
+  if (s.sorte === 'pave') return `\\text{Pavé } ${noms}\\text{, } ${nb(d[0])} \\times ${nb(d[1])} \\times ${nb(d[2])}`
+  if (s.sorte === 'pyramide') return `\\text{Pyramide } SABCD\\text{, base } ${nb(d[0])}\\text{, hauteur } ${nb(d[1])}`
+  return `\\text{Tétraèdre } ${noms}`
+}
+
+/** Arêtes distinctes d'un solide (avec leurs faces). */
+export function aretesSolide(s: Solide3D): { a: string; b: string; faces: number[] }[] {
+  const t = new Map<string, { a: string; b: string; faces: number[] }>()
+  s.faces.forEach((f, i) => {
+    for (let k = 0; k < f.length; k++) {
+      const [a, b] = [f[k], f[(k + 1) % f.length]].sort()
+      const cle = `${a}${b}`
+      const e = t.get(cle)
+      if (e) e.faces.push(i)
+      else t.set(cle, { a, b, faces: [i] })
+    }
+  })
+  return [...t.values()]
+}
+
+const nomFace = (s: Solide3D, i: number) => s.faces[i].join('')
+
+// ---------- résolution des objets ----------
+
+export interface Plan {
+  /** Normale et constante : n·X = k. */
+  n: V
+  k: number
+}
+export interface DroiteR {
+  p: V
+  d: V
+}
+export interface Resolu {
+  solide: Solide3D | null
+  points: Map<string, V>
+  vecteurs: Map<string, V>
+  droites: Map<string, DroiteR>
+  plans: Map<string, Plan>
+  /** Points posés sur une arête (glissables) : arête et t. */
+  surArete: Map<string, { a: string; b: string; t: number }>
+}
+
+export function planParPoints(a: V, b: V, c: V): Plan | null {
+  const n = produitVectoriel3D(soustraire3D(b, a), soustraire3D(c, a))
+  const m = norme(n)
+  if (m < 1e-9 * Math.max(1, norme(soustraire3D(b, a)) * norme(soustraire3D(c, a)))) return null
+  const np = directionPropre(n)
+  return { n: np, k: produitScalaire3D(np, a) }
+}
+
+export function resoudre(e: Pick<Espace, 'objets' | 'solide'>): Resolu {
+  const solide = e.solide ? construireSolide(e.solide) : null
+  const points = new Map<string, V>()
+  const vecteurs = new Map<string, V>()
+  const droites = new Map<string, DroiteR>()
+  const plans = new Map<string, Plan>()
+  const surArete = new Map<string, { a: string; b: string; t: number }>()
+  if (solide) for (const [n, p] of Object.entries(solide.sommets)) points.set(n, p)
+  for (const o of e.objets) {
+    if (o.sorte === 'point') {
+      const d = o.def
+      if ('c' in d) points.set(o.nom, v3(d.c))
+      else if ('milieu' in d) {
+        const a = points.get(d.milieu[0])
+        const b = points.get(d.milieu[1])
+        if (a && b) points.set(o.nom, multiplierScalaire3D(additionner3D(a, b), 0.5))
+      } else {
+        const a = points.get(d.arete[0])
+        const b = points.get(d.arete[1])
+        if (a && b) {
+          points.set(o.nom, additionner3D(a, multiplierScalaire3D(soustraire3D(b, a), d.t)))
+          surArete.set(o.nom, { a: d.arete[0], b: d.arete[1], t: d.t })
+        }
+      }
+    } else if (o.sorte === 'vecteur') {
+      const d = o.def
+      if ('c' in d) vecteurs.set(o.nom, v3(d.c))
+      else {
+        const a = points.get(d.de)
+        const b = points.get(d.a)
+        if (a && b) vecteurs.set(o.nom, soustraire3D(b, a))
+      }
+    } else if (o.sorte === 'droite') {
+      const d = o.def
+      if ('par' in d) {
+        const a = points.get(d.par[0])
+        const b = points.get(d.par[1])
+        if (a && b && norme(soustraire3D(b, a)) > 1e-9) droites.set(o.id, { p: a, d: soustraire3D(b, a) })
+      } else {
+        const p = typeof d.point === 'string' ? points.get(d.point) : v3(d.point)
+        const u = typeof d.dir === 'string' ? vecteurs.get(d.dir) : v3(d.dir)
+        if (p && u && norme(u) > 1e-9) droites.set(o.id, { p, d: u })
+      }
+    } else {
+      const d = o.def
+      if ('par' in d) {
+        const [a, b, c] = d.par.map((n) => points.get(n))
+        const pl = a && b && c ? planParPoints(a, b, c) : null
+        if (pl) plans.set(o.id, pl)
+      } else {
+        const [a, b, c, k] = d.eq
+        if (norme({ x: a, y: b, z: c }) > 1e-12) plans.set(o.id, { n: { x: a, y: b, z: c }, k })
+      }
+    }
+  }
+  return { solide, points, vecteurs, droites, plans, surArete }
+}
+
+// ---------- LaTeX des objets ----------
+
+const lettre = (s: string) => s.replace(/^([A-Za-z])(\d+)$/, '$1_{$2}').replace(/^pi_?(\d*)$/i, (_m, i: string) => (i ? `\\pi_{${i}}` : '\\pi'))
+
+/** « x + y + z = 3 », « −x + y + z = 1 », « 2x + 2y + 2z = 1 ». */
+export function latexEquationPlan(a: number, b: number, c: number, k: number): string {
+  const termes: string[] = []
+  ;([[a, 'x'], [b, 'y'], [c, 'z']] as [number, string][]).forEach(([co, l]) => {
+    if (nul(co, 1e-12)) return
+    const abs = Math.abs(co)
+    const t = `${abs === 1 ? '' : nb(abs)}${l}`
+    termes.push(termes.length === 0 ? (co < 0 ? `-${t}` : t) : co < 0 ? `- ${t}` : `+ ${t}`)
+  })
+  return `${termes.join(' ')} = ${nb(k)}`
+}
+
+export function latexObjet(o: ObjetEspace, r?: Resolu): string {
+  const nom = lettre(o.nom)
+  if (o.sorte === 'point') {
+    const d = o.def
+    if ('c' in d) return `${nom}${latexTriplet(v3(d.c))}`
+    if ('milieu' in d) return `${nom}\\text{ milieu de } [${d.milieu[0]}${d.milieu[1]}]`
+    const ab = r?.points.get(d.arete[0]) && r?.points.get(d.arete[1]) ? norme(soustraire3D(r.points.get(d.arete[1])!, r.points.get(d.arete[0])!)) : null
+    const dist = ab !== null ? ab * d.t : null
+    return `${nom}\\text{ sur } [${d.arete[0]}${d.arete[1]}]${dist !== null ? `\\text{, } ${d.arete[0]}${o.nom} = ${nb(dist)}` : ''}`
+  }
+  if (o.sorte === 'vecteur') {
+    const d = o.def
+    if ('c' in d) return `\\text{vecteur } \\vec{${nom}}${latexTriplet(v3(d.c))}`
+    return `\\text{vecteur } \\overrightarrow{${d.de}${d.a}}`
+  }
+  if (o.sorte === 'droite') {
+    const d = o.def
+    if ('par' in d) return `\\text{droite } ${d.par[0]}${d.par[1]}`
+    const p = typeof d.point === 'string' ? (r?.points.get(d.point) ? latexTriplet(r.points.get(d.point)!) : d.point) : latexTriplet(v3(d.point))
+    const u = typeof d.dir === 'string' ? (r?.vecteurs.get(d.dir) ? latexTriplet(r.vecteurs.get(d.dir)!) : `\\vec{${d.dir}}`) : latexTriplet(v3(d.dir))
+    return `${nom} \\equiv (x\\,;y\\,;z) = ${p} + k\\,${u}`
+  }
+  const d = o.def
+  if ('par' in d) return `\\text{plan } ${d.par.join('')}`
+  return `${nom} \\equiv ${latexEquationPlan(...d.eq)}`
+}
+
+/** Libellé court pour la liste (« droite d », « π₁ ≡ … »). */
+export function latexCourt(o: ObjetEspace): string {
+  const nom = lettre(o.nom)
+  if (o.sorte === 'droite') return 'par' in o.def ? `\\text{droite } (${o.def.par.join('')})` : `\\text{droite } ${nom}`
+  if (o.sorte === 'plan') return 'par' in o.def ? `\\text{plan } ${o.def.par.join('')}` : `${nom} \\equiv ${latexEquationPlan(...o.def.eq)}`
+  return latexObjet(o)
+}
+
+/** Nom affiché d'un objet dans les positions relatives (« π₁ », « (AB) », « plan ABC », « d »). */
+export function latexNom(o: ObjetEspace): string {
+  if (o.sorte === 'droite' && 'par' in o.def) return `(${o.def.par.join('')})`
+  if (o.sorte === 'plan' && 'par' in o.def) return `(${o.def.par.join('')})`
+  return lettre(o.nom)
+}
+
+// ---------- saisie libre ----------
+
+export type Lecture =
+  | { ok: true; sorte: ObjetEspace['sorte']; nom: string; def: DefPoint | DefVecteur | DefDroite | DefPlan; latex: string }
+  | { ok: false; erreur: string }
+
+export interface ContexteSaisie {
+  /** Noms des points connus (sommets compris) et des vecteurs. */
+  points: string[]
+  vecteurs: string[]
+  /** Noms déjà pris (points, vecteurs, droites, plans). */
+  pris: string[]
+  /** En 4e : pas d'équation de plan (« plan ABC » à partir des points posés). */
+  quatrieme: boolean
+  /** Longueurs des segments (pour « J sur [BC], BJ = 1 »). */
+  longueur?: (a: string, b: string) => number | null
+}
+
+const NOMS_POINTS = 'ABCDEFGHIJKLMNPQRSTUVW'.split('')
+export function nomLibre(pris: string[], liste: string[]): string {
+  return liste.find((n) => !pris.includes(n)) ?? `${liste[0]}${pris.length}`
+}
+export const nomPointLibre = (pris: string[]) => nomLibre(pris, NOMS_POINTS)
+const NOMS_VECTEURS = ['u', 'v', 'w', 'a', 'b', 'c']
+const NOMS_DROITES = ['d', 'e', 'g', 'h', 'm', 'n']
+export const nomPlanLibre = (pris: string[]) => nomLibre(pris, ['pi1', 'pi2', 'pi3', 'pi4', 'pi5', 'pi6', 'pi7', 'pi8'])
+
+function lireNb(t: string, quoi: string): number {
+  const s = t.trim()
+  if (!s) throw new ErreurCalcul(`Il manque ${quoi}.`, 'syntaxe')
+  const v = evaluer(analyser(s), 'rad', 0)
+  if (!Number.isFinite(v)) throw new ErreurCalcul(`${quoi[0].toUpperCase()}${quoi.slice(1)} n’est pas un nombre.`, 'syntaxe')
+  return v
+}
+
+/** « 2 ; 1 ; 3 » → [2, 1, 3] (virgule décimale ; « ; » entre les coordonnées). */
+export function lireTriplet(dedans: string): Coord {
+  let parts: string[]
+  if (dedans.includes(';')) parts = dedans.split(';')
+  else if (/,\s+/.test(dedans)) parts = dedans.split(/,\s+/)
+  else if (/^\s*-?\d+\s*,\s*-?\d+\s*,\s*-?\d+\s*$/.test(dedans)) throw new ErreurCalcul('Sépare les coordonnées par « ; » (la virgule sert aux nombres décimaux).', 'syntaxe')
+  else parts = [dedans]
+  if (parts.length !== 3) throw new ErreurCalcul(parts.length < 3 ? 'Il faut trois coordonnées séparées par « ; ».' : 'Il faut exactement trois coordonnées.', 'syntaxe')
+  return [lireNb(parts[0], 'la première coordonnée'), lireNb(parts[1], 'la deuxième coordonnée'), lireNb(parts[2], 'la troisième coordonnée')]
+}
+
+function paramsDe(n: Noeud, acc = new Set<string>()): Set<string> {
+  const m = n as unknown as Record<string, unknown>
+  if (m.t === 'param') acc.add(m.nom as string)
+  for (const k of ['a', 'b', 'arg']) if (m[k] && typeof m[k] === 'object') paramsDe(m[k] as Noeud, acc)
+  if (Array.isArray(m.args)) for (const x of m.args) paramsDe(x as Noeud, acc)
+  return acc
+}
+
+/** Équation de plan « ax + by + cz = d » (forme quelconque, du premier degré) → [a, b, c, d]. */
+export function lireEquationPlan(s: string): [number, number, number, number] {
+  const morceaux = s.split('=')
+  if (morceaux.length !== 2) throw new ErreurCalcul('Une équation de plan a un seul « = ».', 'syntaxe')
+  const noeuds = morceaux.map((m) => analyser(m.replace(/\s+/g, ' ').trim() || '0', { variable: true, parametres: true }))
+  for (const n of noeuds) for (const p of paramsDe(n)) if (p !== 'y' && p !== 'z') throw new ErreurCalcul(`La lettre « ${p} » n’est pas connue ici : seules x, y et z.`, 'syntaxe')
+  const F = (x: number, y: number, z: number) => {
+    const [g, d] = noeuds.map((n) => compilerXY(n, 'rad', { z }, 'y')(x, y))
+    return g - d
+  }
+  const k0 = F(0, 0, 0)
+  const a = F(1, 0, 0) - k0
+  const b = F(0, 1, 0) - k0
+  const c = F(0, 0, 1) - k0
+  if (![k0, a, b, c].every(Number.isFinite)) throw new ErreurCalcul('Équation illisible.', 'syntaxe')
+  // Premier degré : vérifié en deux points quelconques.
+  for (const [x, y, z] of [[1.7, -2.3, 0.6], [-3.1, 0.4, 2.9]]) if (Math.abs(F(x, y, z) - (k0 + a * x + b * y + c * z)) > 1e-7 * (1 + Math.abs(k0))) throw new ErreurCalcul('Ce n’est pas l’équation d’un plan (premier degré en x, y, z).', 'syntaxe')
+  if (nul(a, 1e-12) && nul(b, 1e-12) && nul(c, 1e-12)) throw new ErreurCalcul('Il manque x, y ou z.', 'syntaxe')
+  return [a, b, c, -k0]
+}
+
+/**
+ * Saisie libre : « A(2 ; 1 ; 3) », « vecteur u(1 ; 2 ; −1) », « vecteur AB », « droite AB », « (AB) », « d : A + k·u »,
+ * « (x ; y ; z) = (2 ; 1 ; 3) + k(1 ; 2 ; −1) », « plan ABC », « π : x + y + z = 3 » (pas en 4e), « I milieu de [AB] »,
+ * « J sur [BC], BJ = 1 ». Message clair sinon (rien n'est effacé).
+ */
+export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
+  const s = saisie.replace(/[−–—]/g, '-').replace(/ /g, ' ').trim()
+  if (!s) return { ok: false, erreur: 'Écris un objet, par exemple A(2 ; 1 ; 3), « droite AB » ou « plan ABC ».' }
+  const connu = (n: string) => ctx.points.includes(n)
+  const manque = (n: string) => ({ ok: false as const, erreur: `Le point ${n} n’est pas encore placé : écris d’abord ${n}( … ; … ; … ).` })
+  try {
+    // Milieu : « I milieu de [AB] », « milieu de [AB] ».
+    let m = /^([A-Z]'?)?\s*(?:est\s+(?:le\s+)?)?milieu\s*(?:de|du)?\s*\[?\s*([A-Z]'?)\s*([A-Z]'?)\s*\]?$/i.exec(s)
+    if (m) {
+      const [a, b] = [m[2].toUpperCase(), m[3].toUpperCase()]
+      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      for (const n of [a, b]) if (!connu(n)) return manque(n)
+      const nom = m[1] ? m[1].toUpperCase() : nomPointLibre(ctx.pris)
+      if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+      return { ok: true, sorte: 'point', nom, def: { milieu: [a, b] }, latex: `${nom}\\text{ milieu de } [${a}${b}]` }
+    }
+    // Point sur une arête : « J sur [BC], BJ = 1 », « J sur [BC] » (au milieu, à glisser).
+    m = /^([A-Z]'?)?\s*(?:est\s+)?sur\s*\[?\s*([A-Z]'?)\s*([A-Z]'?)\s*\]?\s*(?:[,;]?\s*([A-Z]'?)\s*([A-Z]'?)\s*=\s*(.+))?$/i.exec(s)
+    if (m) {
+      const [a, b] = [m[2].toUpperCase(), m[3].toUpperCase()]
+      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      for (const n of [a, b]) if (!connu(n)) return manque(n)
+      const nom = m[1] ? m[1].toUpperCase() : nomPointLibre(ctx.pris)
+      if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+      let t = 0.5
+      if (m[4]) {
+        const [p, q] = [m[4].toUpperCase(), m[5].toUpperCase()]
+        const ext = p === nom ? q : q === nom ? p : null
+        if (!ext || (ext !== a && ext !== b)) return { ok: false, erreur: `Écris la distance depuis ${a} ou ${b}, par exemple ${a}${nom} = 1.` }
+        const L = ctx.longueur?.(a, b) ?? null
+        if (!L) return { ok: false, erreur: 'Longueur du segment inconnue.' }
+        const dist = lireNb(m[6], 'la distance')
+        if (dist < 0 || dist > L + 1e-9) return { ok: false, erreur: `La distance doit être entre 0 et ${texteNombre(L)} (longueur de [${a}${b}]).` }
+        t = ext === a ? dist / L : 1 - dist / L
+      }
+      const latex = `${nom}\\text{ sur } [${a}${b}]`
+      return { ok: true, sorte: 'point', nom, def: { arete: [a, b], t }, latex }
+    }
+    // Plan par trois points : « plan ABC », « (ABC) ».
+    m = /^(?:plan\s*|\(\s*(?=[A-Z]'?\s*[A-Z]'?\s*[A-Z]'?\s*\)))([A-Z]'?)\s*([A-Z]'?)\s*([A-Z]'?)\s*\)?$/i.exec(s)
+    if (m) {
+      const noms = [m[1], m[2], m[3]].map((x) => x.toUpperCase()) as [string, string, string]
+      if (new Set(noms).size < 3) return { ok: false, erreur: 'Choisis trois points différents.' }
+      for (const n of noms) if (!connu(n)) return manque(n)
+      return { ok: true, sorte: 'plan', nom: nomPlanLibre(ctx.pris), def: { par: noms }, latex: `\\text{plan } ${noms.join('')}` }
+    }
+    // Droite par deux points : « droite AB », « (AB) ».
+    m = /^(?:droite\s*\(?\s*|\(\s*)([A-Z]'?)\s*([A-Z]'?)\s*\)?$/i.exec(s)
+    if (m) {
+      const [a, b] = [m[1].toUpperCase(), m[2].toUpperCase()]
+      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      for (const n of [a, b]) if (!connu(n)) return manque(n)
+      return { ok: true, sorte: 'droite', nom: nomLibre(ctx.pris, NOMS_DROITES), def: { par: [a, b] }, latex: `\\text{droite } ${a}${b}` }
+    }
+    // Vecteur : « vecteur AB », « vecteur u(1 ; 2 ; −1) », « u(1;2;-1) ».
+    m = /^(?:vecteur|vect|vec)\s+([A-Z]'?)\s*([A-Z]'?)$/i.exec(s)
+    if (m && m[1] === m[1].toUpperCase()) {
+      const [a, b] = [m[1].toUpperCase(), m[2].toUpperCase()]
+      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      for (const n of [a, b]) if (!connu(n)) return manque(n)
+      const nom = `${a}${b}`
+      return { ok: true, sorte: 'vecteur', nom, def: { de: a, a: b }, latex: `\\text{vecteur } \\overrightarrow{${a}${b}}` }
+    }
+    m = /^(?:(?:vecteur|vect|vec)\s+([a-z]\d?)?|([a-z]\d?))\s*\((.*?)\)?\s*$/.exec(s)
+    if (m && !/^(?:plan|droite)/i.test(s) && (m[1] || m[2]) !== 'x') {
+      const nom = m[1] || m[2] || nomLibre(ctx.pris, NOMS_VECTEURS)
+      if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+      const c = lireTriplet(m[3])
+      if (c.every((x) => nul(x, 1e-12))) return { ok: false, erreur: 'Le vecteur nul n’indique aucune direction.' }
+      return { ok: true, sorte: 'vecteur', nom, def: { c }, latex: `\\text{vecteur } \\vec{${nom}}${latexTriplet(v3(c))}` }
+    }
+    // Droite paramétrique : « d : A + k·u », « (x;y;z) = (2;1;3) + k(1;2;-1) », « d ≡ … ».
+    const pre = /^(?:droite\s+)?([a-z]\d?)\s*(?::|≡|=)\s*(.+)$/.exec(s)
+    let nomD: string | null = null
+    let corps = s.replace(/^droite\s+/i, '')
+    if (pre && !/^[xyz]$/.test(pre[1]) && !/^pi\d*$/i.test(pre[1])) {
+      nomD = pre[1]
+      corps = pre[2]
+    }
+    corps = corps.replace(/^\(\s*x\s*;\s*y\s*;\s*z\s*\)\s*(?:=|≡)\s*/i, '')
+    m = /^(?:\(([^()]*)\)|([A-Z]'?))\s*\+\s*([a-z])\s*[·*.]?\s*(?:\(([^()]*)\)?|([a-z]\d?|[A-Z]'?[A-Z]'?))\s*$/.exec(corps.replace(/\s+/g, ' ').trim())
+    if (m) {
+      const point: string | Coord = m[1] !== undefined ? lireTriplet(m[1]) : m[2]
+      if (typeof point === 'string' && !connu(point)) return manque(point)
+      let dir: string | Coord
+      if (m[4] !== undefined) dir = lireTriplet(m[4])
+      else if (/^[A-Z]/.test(m[5])) {
+        const [a, b] = [m[5][0], m[5].slice(1)]
+        for (const n of [a, b]) if (!connu(n)) return manque(n)
+        return { ok: false, erreur: `Pour une droite par deux points, écris « droite ${a}${b} ».` }
+      } else {
+        dir = m[5]
+        if (!ctx.vecteurs.includes(dir)) return { ok: false, erreur: `Le vecteur ${dir} n’est pas encore posé : écris d’abord « vecteur ${dir}( … ; … ; … ) ».` }
+      }
+      if (Array.isArray(dir) && dir.every((x) => nul(x, 1e-12))) return { ok: false, erreur: 'Le vecteur directeur ne peut pas être nul.' }
+      const nom = nomD ?? nomLibre(ctx.pris, NOMS_DROITES)
+      if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+      const def: DefDroite = { point, dir }
+      return { ok: true, sorte: 'droite', nom, def, latex: latexObjet({ id: '', nom, sorte: 'droite', def, couleur: '' }) }
+    }
+    // Point : « A(2 ; 1 ; 3) », « (2 ; 1 ; 3) ».
+    m = /^([A-Z]'?)?\s*\((.*?)\)?\s*$/.exec(s)
+    if (m && (m[2].includes(';') || /,\s/.test(m[2]) || /,.*,/.test(m[2]))) {
+      const nom = m[1] ?? nomPointLibre(ctx.pris)
+      if (m[1] && ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+      const c = lireTriplet(m[2])
+      return { ok: true, sorte: 'point', nom, def: { c }, latex: `${nom}${latexTriplet(v3(c))}` }
+    }
+    // Plan par équation : « π : x + y + z = 3 », « x + y + z = 3 ».
+    if (/[xyz]/.test(s) && s.includes('=')) {
+      const p = /^(?:plan\s+)?(pi\s*\d*|π\s*\d*|[a-zA-Z]\d?)\s*(?::|≡)\s*(.+)$/i.exec(s)
+      const corpsEq = p ? p[2] : s
+      if (ctx.quatrieme) return { ok: false, erreur: 'En 4e, un plan se donne par trois points posés : écris « plan ABC ».' }
+      const eq = lireEquationPlan(corpsEq.replace(/^plan\s+/i, ''))
+      let nom = p ? p[1].replace(/\s+/g, '').replace(/^π/, 'pi') : nomPlanLibre(ctx.pris)
+      if (ctx.pris.includes(nom)) nom = nomPlanLibre(ctx.pris)
+      return { ok: true, sorte: 'plan', nom, def: { eq }, latex: `${lettre(nom)} \\equiv ${latexEquationPlan(...eq)}` }
+    }
+    if (/^[A-Z]'?$/.test(s)) return { ok: false, erreur: `Donne ses coordonnées : ${s}( … ; … ; … ), ou « ${s} milieu de [AB] », « ${s} sur [BC] ».` }
+    return { ok: false, erreur: 'Je ne reconnais pas cet objet. Exemples : A(2 ; 1 ; 3) · vecteur u(1 ; 2 ; −1) · droite AB · d : A + k·u · plan ABC · I milieu de [AB].' }
+  } catch (e) {
+    return { ok: false, erreur: e instanceof ErreurCalcul ? e.message : 'Saisie illisible.' }
+  }
+}
+
+// ---------- positions relatives ----------
+
+export type Position =
+  | { sorte: 'confondus' | 'paralleles' | 'gauches' | 'incluse' }
+  | { sorte: 'secants-droite'; droite: DroiteR }
+  | { sorte: 'secants-point'; point: V }
+
+/** Point « propre » d'une droite d'intersection : une coordonnée nulle quand c'est possible (x d'abord). */
+function droiteDeuxPlans(p1: Plan, p2: Plan): DroiteR | null {
+  const d = produitVectoriel3D(p1.n, p2.n)
+  if (norme(d) < 1e-9 * norme(p1.n) * norme(p2.n)) return null
+  const dir = directionPropre(d)
+  const comps: (keyof V)[] = ['x', 'y', 'z']
+  for (const c of comps) {
+    if (nul(d[c], 1e-12)) continue
+    // On fixe la coordonnée c à 0 et on résout le système 2 × 2 des deux autres.
+    const [u, w] = comps.filter((x) => x !== c)
+    const det = p1.n[u] * p2.n[w] - p1.n[w] * p2.n[u]
+    if (Math.abs(det) < 1e-12) continue
+    const pu = (p1.k * p2.n[w] - p1.n[w] * p2.k) / det
+    const pw = (p1.n[u] * p2.k - p1.k * p2.n[u]) / det
+    const p = { x: 0, y: 0, z: 0 }
+    p[u] = pu
+    p[w] = pw
+    return { p, d: dir }
+  }
+  return null
+}
+
+const surPlan = (p: V, pl: Plan) => Math.abs(produitScalaire3D(pl.n, p) - pl.k) < 1e-7 * Math.max(1, norme(pl.n)) * Math.max(1, norme(p))
+
+export function positionPlans(p1: Plan, p2: Plan): Position {
+  const d = droiteDeuxPlans(p1, p2)
+  if (d) return { sorte: 'secants-droite', droite: d }
+  // Parallèles : confondus si un point de l'un est sur l'autre.
+  const n2 = produitScalaire3D(p1.n, p1.n)
+  const p = multiplierScalaire3D(p1.n, p1.k / n2)
+  return { sorte: surPlan(p, p2) ? 'confondus' : 'paralleles' }
+}
+
+export function positionDroitePlan(d: DroiteR, pl: Plan): Position {
+  const den = produitScalaire3D(pl.n, d.d)
+  if (Math.abs(den) < 1e-9 * norme(pl.n) * norme(d.d)) return { sorte: surPlan(d.p, pl) ? 'incluse' : 'paralleles' }
+  const t = (pl.k - produitScalaire3D(pl.n, d.p)) / den
+  return { sorte: 'secants-point', point: additionner3D(d.p, multiplierScalaire3D(d.d, t)) }
+}
+
+export function positionDroites(d1: DroiteR, d2: DroiteR): Position {
+  const c = produitVectoriel3D(d1.d, d2.d)
+  const ab = soustraire3D(d2.p, d1.p)
+  if (norme(c) < 1e-9 * norme(d1.d) * norme(d2.d)) {
+    const ecart = norme(produitVectoriel3D(ab, d1.d)) / norme(d1.d)
+    return { sorte: ecart < 1e-7 ? 'confondus' : 'paralleles' }
+  }
+  if (Math.abs(produitScalaire3D(ab, c)) > 1e-7 * norme(c) * Math.max(1, norme(ab))) return { sorte: 'gauches' }
+  const p = intersectionDeuxDroites3D([d1.p, additionner3D(d1.p, d1.d)], [d2.p, additionner3D(d2.p, d2.d)])
+  return p ? { sorte: 'secants-point', point: p } : { sorte: 'gauches' }
+}
+
+export interface CartePosition {
+  cle: string
+  a: ObjetEspace
+  b: ObjetEspace
+  position: Position
+  /** Titre : « π₁ et π₂ : sécants » ; détail : « selon (x ; y ; z) = … » / « en (1 ; 2 ; 3) ». */
+  titre: string
+  mot: string
+  /** Détail : un mot en texte simple (« selon », « point de percée »…) puis une formule (KaTeX). */
+  detail: { texte: string; tex: string | null } | null
+}
+
+export const cleCarte = (a: string, b: string) => [a, b].sort().join('|')
+
+/** Toutes les paires de droites et de plans montrés, avec leur position relative calculée. */
+export function cartesPositions(e: Pick<Espace, 'objets' | 'solide'>, r = resoudre(e)): CartePosition[] {
+  const objs = e.objets.filter((o) => (o.sorte === 'droite' && r.droites.has(o.id)) || (o.sorte === 'plan' && r.plans.has(o.id))).filter((o) => !o.cache)
+  const cartes: CartePosition[] = []
+  for (let i = 0; i < objs.length; i++)
+    for (let j = i + 1; j < objs.length; j++) {
+      let [a, b] = [objs[i], objs[j]]
+      if (a.sorte === 'plan' && b.sorte === 'droite') [a, b] = [b, a]
+      let pos: Position
+      let mot: string
+      if (a.sorte === 'plan' && b.sorte === 'plan') {
+        pos = positionPlans(r.plans.get(a.id)!, r.plans.get(b.id)!)
+        mot = pos.sorte === 'secants-droite' ? 'sécants' : pos.sorte === 'confondus' ? 'confondus' : 'parallèles'
+      } else if (a.sorte === 'droite' && b.sorte === 'plan') {
+        pos = positionDroitePlan(r.droites.get(a.id)!, r.plans.get(b.id)!)
+        mot = pos.sorte === 'secants-point' ? 'sécants' : pos.sorte === 'incluse' ? 'la droite est dans le plan' : 'parallèles'
+      } else {
+        pos = positionDroites(r.droites.get(a.id)!, r.droites.get(b.id)!)
+        mot = pos.sorte === 'secants-point' ? 'sécantes' : pos.sorte === 'confondus' ? 'confondues' : pos.sorte === 'gauches' ? 'gauches' : 'parallèles'
+      }
+      const detail: CartePosition['detail'] =
+        pos.sorte === 'secants-droite'
+          ? { texte: 'selon', tex: `(x\\,;y\\,;z) = ${latexTriplet(pos.droite.p)} + k\\,${latexTriplet(pos.droite.d)}` }
+          : pos.sorte === 'secants-point'
+            ? { texte: a.sorte === 'droite' && b.sorte === 'plan' ? 'point de percée' : 'en', tex: latexTriplet(pos.point) }
+            : pos.sorte === 'paralleles'
+              ? { texte: a.sorte === 'droite' && b.sorte === 'droite' ? '(distinctes)' : a.sorte === 'droite' ? '(strictement)' : '(distincts)', tex: null }
+              : pos.sorte === 'gauches'
+                ? { texte: '(ni parallèles ni sécantes)', tex: null }
+                : null
+      cartes.push({ cle: cleCarte(a.id, b.id), a, b, position: pos, titre: `${latexNom(a)} \\text{ et } ${latexNom(b)}`, mot, detail })
+    }
+  return cartes
+}
+
+// ---------- section d'un solide convexe par un plan ----------
+
+export type NatureSection = 'vide' | 'point' | 'segment' | 'polygone'
+export interface Section {
+  sorte: NatureSection
+  /** Sommets du polygone, dans l'ordre du contour. */
+  points: V[]
+  /** Côtés : de points[i] à points[i + 1], dans la face `face` (indice dans solide.faces). */
+  faces: number[]
+  /** Le plan contient une face du solide (la section EST cette face). */
+  faceEntiere?: number
+}
+
+function basePlan(n: V): [V, V] {
+  const a = Math.abs(n.x) < 0.9 * norme(n) ? { x: 1, y: 0, z: 0 } : { x: 0, y: 1, z: 0 }
+  const u = produitVectoriel3D(n, a)
+  const w = produitVectoriel3D(n, u)
+  return [multiplierScalaire3D(u, 1 / norme(u)), multiplierScalaire3D(w, 1 / norme(w))]
+}
+
+/** Face (indice) qui contient les deux points p et q. */
+function faceCommune(s: Solide3D, p: V, q: V, exclure = -1): number {
+  let meilleure = -1
+  let ecart = Infinity
+  s.faces.forEach((f, i) => {
+    if (i === exclure) return
+    const a = s.sommets[f[0]]
+    const n = normaleExterieureFace(s, f)
+    const m = norme(n)
+    const e = Math.abs(produitScalaire3D(n, soustraire3D(p, a))) / m + Math.abs(produitScalaire3D(n, soustraire3D(q, a))) / m
+    if (e < ecart) {
+      ecart = e
+      meilleure = i
+    }
+  })
+  return ecart < 1e-6 ? meilleure : -1
+}
+
+/**
+ * Section du solide (convexe) par le plan n·X = k. Cas transversal : polygone des générateurs de 4e
+ * (`calculerPolygoneSection`) ; plan qui passe par un sommet, contient une arête ou une face : repli robuste (points
+ * d'intersection des arêtes, rangés par angle dans le plan).
+ */
+export function sectionSolide(s: Solide3D, pl: Plan): Section {
+  const m = norme(pl.n)
+  const sommets = Object.values(s.sommets)
+  const taille = Math.max(...sommets.map(norme), 1)
+  const eps = 1e-9 * taille
+  const dist = (p: V) => (produitScalaire3D(pl.n, p) - pl.k) / m
+  // Trois points du plan pour le moteur des générateurs.
+  const p0 = multiplierScalaire3D(pl.n, pl.k / (m * m))
+  const [u, w] = basePlan(pl.n)
+  const transversal = calculerPolygoneSection(s, [p0, additionner3D(p0, u), additionner3D(p0, w)])
+  if (transversal) {
+    const pts = transversal.ordreCyclique.map((i) => transversal.points[i])
+    const faces = pts.map((p, i) => {
+      const q = pts[(i + 1) % pts.length]
+      return p.faces.find((f) => q.faces.includes(f)) ?? -1
+    })
+    return { sorte: 'polygone', points: pts.map((p) => p.position), faces }
+  }
+  // Repli robuste.
+  const ds = Object.fromEntries(Object.entries(s.sommets).map(([n, p]) => [n, dist(p)]))
+  const pts: V[] = []
+  const ajouter = (p: V) => {
+    if (!pts.some((q) => norme(soustraire3D(p, q)) < 1e-7 * taille)) pts.push(p)
+  }
+  for (const [n, d] of Object.entries(ds)) if (Math.abs(d) <= eps) ajouter(s.sommets[n])
+  for (const ar of aretesSolide(s)) {
+    const [da, db] = [ds[ar.a], ds[ar.b]]
+    if (Math.abs(da) <= eps || Math.abs(db) <= eps || Math.sign(da) === Math.sign(db)) continue
+    const p = intersectionDroitePlan([s.sommets[ar.a], s.sommets[ar.b]], [p0, additionner3D(p0, u), additionner3D(p0, w)])
+    if (p) ajouter(p)
+  }
+  if (pts.length === 0) return { sorte: 'vide', points: [], faces: [] }
+  if (pts.length === 1) return { sorte: 'point', points: pts, faces: [] }
+  if (pts.length === 2) return { sorte: 'segment', points: pts, faces: [] }
+  const c = multiplierScalaire3D(pts.reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / pts.length)
+  pts.sort((a, b) => {
+    const [pa, pb] = [soustraire3D(a, c), soustraire3D(b, c)]
+    return Math.atan2(produitScalaire3D(pa, w), produitScalaire3D(pa, u)) - Math.atan2(produitScalaire3D(pb, w), produitScalaire3D(pb, u))
+  })
+  // Le plan contient-il une face ? (tous les sommets d'un côté, au moins trois sur le plan)
+  const tousDUnCote = Object.values(ds).every((d) => d >= -eps) || Object.values(ds).every((d) => d <= eps)
+  let faceEntiere: number | undefined
+  if (tousDUnCote) faceEntiere = s.faces.findIndex((f) => f.every((n) => Math.abs(ds[n]) <= eps))
+  const faces = pts.map((p, i) => faceCommune(s, p, pts[(i + 1) % pts.length], faceEntiere ?? -1))
+  return { sorte: 'polygone', points: pts, faces, ...(faceEntiere !== undefined && faceEntiere >= 0 ? { faceEntiere } : {}) }
+}
+
+/** Nature de la section : « triangle équilatéral », « rectangle », « hexagone régulier »… (`null` si ce n'est pas un polygone). */
+export function natureSection(sec: Section): string | null {
+  if (sec.sorte !== 'polygone') return null
+  const p = sec.points
+  const n = p.length
+  const cotes = p.map((a, i) => norme(soustraire3D(p[(i + 1) % n], a)))
+  const egal = (a: number, b: number) => Math.abs(a - b) < 1e-6 * Math.max(1, a, b)
+  const tousEgaux = cotes.every((c) => egal(c, cotes[0]))
+  const vec = (i: number) => soustraire3D(p[(i + 1) % n], p[i])
+  const angleDroit = (i: number) => Math.abs(produitScalaire3D(vec(i), vec((i + 1) % n))) < 1e-6 * cotes[i] * cotes[(i + 1) % n]
+  const paralleles = (i: number, j: number) => norme(produitVectoriel3D(vec(i), vec(j))) < 1e-6 * cotes[i] * cotes[j]
+  if (n === 3) {
+    if (tousEgaux) return 'triangle équilatéral'
+    const iso = egal(cotes[0], cotes[1]) || egal(cotes[1], cotes[2]) || egal(cotes[0], cotes[2])
+    const rect = [0, 1, 2].some(angleDroit)
+    return `triangle${rect ? ' rectangle' : ''}${iso ? ' isocèle' : ''}`
+  }
+  if (n === 4) {
+    const para = paralleles(0, 2) && paralleles(1, 3)
+    if (para) {
+      const droit = angleDroit(0)
+      if (tousEgaux) return droit ? 'carré' : 'losange'
+      return droit ? 'rectangle' : 'parallélogramme'
+    }
+    if (paralleles(0, 2) || paralleles(1, 3)) return 'trapèze'
+    return 'quadrilatère'
+  }
+  const noms: Record<number, string> = { 5: 'pentagone', 6: 'hexagone' }
+  const nom = noms[n] ?? `polygone à ${n} côtés`
+  if (tousEgaux && p.every((_, i) => egal(produitScalaire3D(vec(i), vec((i + 1) % n)), produitScalaire3D(vec(0), vec(1))))) return `${nom} régulier`
+  return nom
+}
+
+/** Plan de la section (trois points nommés ou un plan de la liste). */
+export function planSection(e: Pick<Espace, 'section' | 'objets'>, r: Resolu): Plan | null {
+  const sec = e.section
+  if (!sec) return null
+  if ('plan' in sec) return r.plans.get(sec.plan) ?? null
+  const [a, b, c] = sec.noms.map((n) => r.points.get(n))
+  return a && b && c ? planParPoints(a, b, c) : null
+}
+
+// ---------- construction « face par face » ----------
+
+export interface EtapeSection {
+  /** Côté tracé à cette étape : extrémités et face. */
+  a: V
+  b: V
+  face: number
+  /** Raison dite à la classe. */
+  raison: string
+  /** Point d'appui construit (prolongements en pointillé), s'il en faut un. */
+  appui?: { point: V; nom: string; traits: [V, V][] }
+}
+
+const nomPoint = (noms: Map<string, V>, p: V): string | null => {
+  for (const [n, q] of noms) if (norme(soustraire3D(p, q)) < 1e-7) return n
+  return null
+}
+
+/**
+ * Ordre « face par face » des côtés de la section, avec la raison de chaque côté (règles du cours) :
+ * 1. deux points connus d'une même face → on les joint ;
+ * 2. face parallèle à une face où un côté est déjà tracé, un point connu → côté parallèle (faces parallèles) ;
+ * 3. sinon on prolonge un côté tracé jusqu'à la droite d'une arête de la face voisine : point d'appui.
+ * `connus` : points de départ (ceux qui définissent le plan, s'ils sont sur le solide) ; `noms` : noms de tous les points
+ * (pour écrire les raisons ; les sommets de la section sans nom reçoivent ceux de `nomsSection`).
+ */
+export function etapesSection(s: Solide3D, sec: Section, connus: V[], noms: Map<string, V>): EtapeSection[] {
+  if (sec.sorte !== 'polygone') return []
+  const n = sec.points.length
+  const cotes = sec.points.map((a, i) => ({ i, a, b: sec.points[(i + 1) % n], face: sec.faces[i] }))
+  const connu = (p: V) => connusL.some((q) => norme(soustraire3D(p, q)) < 1e-7)
+  const connusL = connus.filter((p) => sec.points.some((q) => norme(soustraire3D(p, q)) < 1e-7))
+  const nom = (p: V) => nomPoint(noms, p) ?? '?'
+  const traces: typeof cotes = []
+  const restants = [...cotes]
+  const etapes: EtapeSection[] = []
+  const normaleF = (f: number) => (f >= 0 ? normaleExterieureFace(s, s.faces[f]) : { x: 0, y: 0, z: 1 })
+  const facesParalleles = (f: number, g: number) => f >= 0 && g >= 0 && f !== g && norme(produitVectoriel3D(normaleF(f), normaleF(g))) < 1e-9 * norme(normaleF(f)) * norme(normaleF(g))
+  const pris = [...noms.keys()]
+  const prendre = (c: (typeof cotes)[number], raison: string, appui?: EtapeSection['appui']) => {
+    restants.splice(restants.indexOf(c), 1)
+    traces.push(c)
+    if (!connu(c.a)) connusL.push(c.a)
+    if (!connu(c.b)) connusL.push(c.b)
+    etapes.push({ a: c.a, b: c.b, face: c.face, raison, ...(appui ? { appui } : {}) })
+  }
+  const nomF = (f: number) => (f >= 0 ? nomFace(s, f) : '?')
+  while (restants.length) {
+    // 1. Deux points connus de la même face.
+    const r1 = restants.find((c) => connu(c.a) && connu(c.b))
+    if (r1) {
+      prendre(r1, `${nom(r1.a)} et ${nom(r1.b)} sont dans la face ${nomF(r1.face)} : on trace [${nom(r1.a)}${nom(r1.b)}].`)
+      continue
+    }
+    // 2. Faces parallèles.
+    let fait = false
+    for (const c of restants) {
+      if (!connu(c.a) && !connu(c.b)) continue
+      const t = traces.find((x) => facesParalleles(x.face, c.face))
+      if (!t) continue
+      const [p, q] = connu(c.a) ? [c.a, c.b] : [c.b, c.a]
+      prendre(c, `Les faces ${nomF(c.face)} et ${nomF(t.face)} sont parallèles : par ${nom(p)}, on trace la parallèle à [${nom(t.a)}${nom(t.b)}] ; elle coupe l’arête en ${nom(q)}.`)
+      fait = true
+      break
+    }
+    if (fait) continue
+    // 3. Point d'appui : prolonger un côté tracé et une arête commune à sa face et à la face visée.
+    for (const c of restants) {
+      if (!connu(c.a) && !connu(c.b)) continue
+      const [p, q] = connu(c.a) ? [c.a, c.b] : [c.b, c.a]
+      const fc = s.faces[c.face] ?? []
+      for (const t of traces) {
+        const ft = s.faces[t.face] ?? []
+        const commun = fc.filter((x) => ft.includes(x))
+        if (commun.length !== 2) continue
+        const [ea, eb] = [s.sommets[commun[0]], s.sommets[commun[1]]]
+        const X = intersectionDeuxDroites3D([t.a, t.b], [ea, eb])
+        if (!X || norme(soustraire3D(X, p)) < 1e-6) continue
+        const nomX = nomLibre(pris, ['X', 'Y', 'Z', 'R', 'S', 'T'])
+        pris.push(nomX)
+        const proche = (a: V, b: V) => (norme(soustraire3D(X, a)) < norme(soustraire3D(X, b)) ? a : b)
+        prendre(c, `On prolonge [${nom(t.a)}${nom(t.b)}] et (${commun.join('')}) : ils se coupent en ${nomX}, point du plan de coupe et de la face ${nomF(c.face)}. On trace (${nom(p)}${nomX}) : elle coupe l’arête en ${nom(q)}.`, {
+          point: X,
+          nom: nomX,
+          traits: [
+            [proche(t.a, t.b), X],
+            [proche(ea, eb), X],
+          ],
+        })
+        fait = true
+        break
+      }
+      if (fait) break
+    }
+    if (fait) continue
+    // Repli : le côté suivant du contour.
+    const c = restants.find((x) => connu(x.a) || connu(x.b)) ?? restants[0]
+    prendre(c, `Dans la face ${nomF(c.face)} : on trace [${nom(c.a)}${nom(c.b)}].`)
+  }
+  return etapes
+}
+
+/** Noms des sommets de la section qui n'en ont pas encore (L, M, N… comme la maquette). */
+export function nommerSection(sec: Section, noms: Map<string, V>): Map<string, V> {
+  const tous = new Map(noms)
+  const pris = [...noms.keys()]
+  const ordre = 'LMNPQRSTUVW'.split('')
+  for (const p of sec.points) {
+    if (nomPoint(tous, p)) continue
+    const n = nomLibre(pris, ordre)
+    pris.push(n)
+    tous.set(n, p)
+  }
+  return tous
+}
+
+// ---------- projection ----------
+
+export interface Projecteur {
+  /** Coordonnées d'écran en unités (v vers le haut). */
+  proj: (p: V) => [number, number]
+  /** Direction du solide vers l'observateur (visibilité des faces). */
+  obs: V
+}
+
+const rad = (d: number) => (d * Math.PI) / 180
+export const ANGLES_VUES: Record<'face' | 'dessus' | 'cote', [number, number]> = { face: [0, 0], dessus: [0, 90], cote: [90, 0] }
+/** Vue libre la plus proche de la cavalière (point de départ quand on fait tourner depuis la cavalière). */
+export const ANGLES_CAVALIERE: [number, number] = (() => {
+  const c = Math.cos(ANGLE_CAVALIER) * COEFFICIENT_REDUCTION
+  const s = Math.sin(ANGLE_CAVALIER) * COEFFICIENT_REDUCTION
+  return [(Math.atan2(c, 1) * 180) / Math.PI, (Math.atan2(s, Math.hypot(1, c)) * 180) / Math.PI]
+})()
+
+export function projecteur(mode: Exclude<ModeVue, 'quatre'>, theta: number, phi: number): Projecteur {
+  if (mode === 'cavaliere') {
+    // Perspective cavalière des générateurs (45°, ½) : leur profondeur est notre −x, leur horizontale notre y.
+    const c = Math.cos(ANGLE_CAVALIER) * COEFFICIENT_REDUCTION
+    const s = Math.sin(ANGLE_CAVALIER) * COEFFICIENT_REDUCTION
+    const obs = { x: 1, y: c, z: s }
+    return {
+      proj: (p) => {
+        const q = projeterPoint3D({ x: p.y, y: -p.x, z: p.z })
+        return [q.x, q.y]
+      },
+      obs: multiplierScalaire3D(obs, 1 / norme(obs)),
+    }
+  }
+  const [t, f] = mode === 'libre' ? [rad(theta), rad(phi)] : ANGLES_VUES[mode].map(rad)
+  const d = { x: Math.cos(f) * Math.cos(t), y: Math.cos(f) * Math.sin(t), z: Math.sin(f) }
+  const r = { x: -Math.sin(t), y: Math.cos(t), z: 0 }
+  const u = { x: -Math.sin(f) * Math.cos(t), y: -Math.sin(f) * Math.sin(t), z: Math.cos(f) }
+  return { proj: (p) => [produitScalaire3D(p, r), produitScalaire3D(p, u)], obs: d }
+}
+
+export function faceVisible(s: Solide3D, f: number, obs: V): boolean {
+  return produitScalaire3D(normaleExterieureFace(s, s.faces[f]), obs) > 1e-9
+}
+
+/** Point caché par le solide convexe (dedans, ou derrière lui vu de l'observateur) — `pointCacheParSolide` des
+ * générateurs, la direction de vue en paramètre. */
+export function pointCache(s: Solide3D, p: V, obs: V): boolean {
+  let tBas = -Infinity
+  let tHaut = Infinity
+  for (const face of s.faces) {
+    const n = normaleExterieureFace(s, face)
+    const m = norme(n) || 1
+    const f0 = produitScalaire3D(n, soustraire3D(p, s.sommets[face[0]])) / m
+    const pente = produitScalaire3D(n, obs) / m
+    if (Math.abs(pente) < 1e-9) {
+      if (f0 >= -1e-9) return false
+      continue
+    }
+    const tl = -f0 / pente
+    if (pente > 0) tHaut = Math.min(tHaut, tl)
+    else tBas = Math.max(tBas, tl)
+  }
+  return tHaut - Math.max(tBas, 0) > 1e-4
+}
+
+/** Morceaux visibles / cachés d'un segment [a, b] (solide convexe). */
+export function morceaux(s: Solide3D | null, a: V, b: V, obs: V): { a: V; b: V; cache: boolean }[] {
+  if (!s) return [{ a, b, cache: false }]
+  const N = 96
+  const res: { a: V; b: V; cache: boolean }[] = []
+  const at = (t: number) => additionner3D(a, multiplierScalaire3D(soustraire3D(b, a), t))
+  let debut = 0
+  let etat = pointCache(s, at(0.5 / N), obs)
+  for (let i = 1; i < N; i++) {
+    const e = pointCache(s, at((i + 0.5) / N), obs)
+    if (e === etat) continue
+    // Affinage du changement par bissection.
+    let lo = (i - 0.5) / N
+    let hi = (i + 0.5) / N
+    for (let k = 0; k < 20; k++) {
+      const mid = (lo + hi) / 2
+      if (pointCache(s, at(mid), obs) === etat) lo = mid
+      else hi = mid
+    }
+    const t = (lo + hi) / 2
+    res.push({ a: at(debut), b: at(t), cache: etat })
+    debut = t
+    etat = e
+  }
+  res.push({ a: at(debut), b: at(1), cache: etat })
+  return res
+}
+
+/** Segment d'une droite dans la boîte [lo, hi]³ (null si elle ne la traverse pas). */
+export function droiteDansBoite(d: DroiteR, lo: number, hi: number): [V, V] | null {
+  let t0 = -Infinity
+  let t1 = Infinity
+  for (const c of ['x', 'y', 'z'] as const) {
+    if (Math.abs(d.d[c]) < 1e-12) {
+      if (d.p[c] < lo || d.p[c] > hi) return null
+      continue
+    }
+    const a = (lo - d.p[c]) / d.d[c]
+    const b = (hi - d.p[c]) / d.d[c]
+    t0 = Math.max(t0, Math.min(a, b))
+    t1 = Math.min(t1, Math.max(a, b))
+  }
+  if (!(t1 > t0 + 1e-9)) return null
+  return [additionner3D(d.p, multiplierScalaire3D(d.d, t0)), additionner3D(d.p, multiplierScalaire3D(d.d, t1))]
+}
+
+/** Boîte (cube) comme solide, pour couper un plan : polygone du plan dans la boîte. */
+export function boite(lo: number, hi: number): Solide3D {
+  const s: Record<string, V> = {}
+  const noms = 'ABCDEFGH'
+  ;[
+    [lo, lo, lo],
+    [hi, lo, lo],
+    [hi, hi, lo],
+    [lo, hi, lo],
+    [lo, lo, hi],
+    [hi, lo, hi],
+    [hi, hi, hi],
+    [lo, hi, hi],
+  ].forEach((c, i) => (s[noms[i]] = v3(c as Coord)))
+  return {
+    id: 'boite',
+    label: 'boîte',
+    sommets: s,
+    faces: [
+      ['A', 'B', 'C', 'D'],
+      ['E', 'F', 'G', 'H'],
+      ['A', 'B', 'F', 'E'],
+      ['D', 'C', 'G', 'H'],
+      ['A', 'D', 'H', 'E'],
+      ['B', 'C', 'G', 'F'],
+    ],
+  }
+}
+
+// ---------- scène : primitives de dessin d'une vue ----------
+
+export type P2 = [number, number]
+export type Primitive =
+  | { k: 'poly'; pts: P2[]; fill: string; opacite: number; stroke?: string; ep?: number; role: string }
+  | { k: 'seg'; a: P2; b: P2; stroke: string; ep: number; cache?: boolean; fleche?: boolean; role: string; tirets?: string }
+  | { k: 'pt'; p: P2; couleur: string; r: number; cache?: boolean; role: string; nom?: string; anneau?: boolean }
+  | { k: 'txt'; p: P2; texte: string; couleur: string; taille: number; italique?: boolean; ancre?: 'start' | 'middle' | 'end'; role: string; gras?: boolean }
+
+export interface Cadre {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** Taille du repère : axes de 0 à L (au moins 4), assez long pour les objets posés. */
+export function longueurAxes(r: Resolu): number {
+  let m = 4
+  for (const p of r.points.values()) m = Math.max(m, Math.ceil(Math.max(p.x, p.y, p.z)) + 1)
+  return Math.min(m, 20)
+}
+
+export interface Scene {
+  prims: Primitive[]
+  /** Point d'écran (cadre) d'un point 3D (poignées, tests). */
+  ecran: (p: V) => P2
+  section: Section | null
+  etapes: EtapeSection[]
+  noms: Map<string, V>
+  nature: string | null
+}
+
+/**
+ * Primitives d'une vue dans un cadre : axes (gradués, sol quadrillé), plans translucides (coupés à la boîte du repère),
+ * solide (arêtes cachées en pointillé), section (colorée, côtés cachés en pointillé ; face par face : `sectionPas` côtés),
+ * droites (coupées à la boîte, parties cachées en pointillé), vecteurs, points (pointillés de lecture), intersections
+ * surlignées. Mise à l'échelle INDÉPENDANTE de l'angle (sphère englobante) : rien ne saute pendant la rotation.
+ */
+export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<VueEspace, 'theta' | 'phi' | 'zoom'>, cadre: Cadre, options: { etiquettes?: boolean } = {}): Scene {
+  const r = resoudre(e)
+  const pr = projecteur(mode, vue.theta, vue.phi)
+  const s = r.solide
+  const L = longueurAxes(r)
+  const lo = -1
+  const hi = L + 0.5
+  // Centre et rayon : la boîte du repère (si les axes sont montrés ou sans solide), sinon le solide et les objets.
+  const pointsCadre: V[] = []
+  if (e.axes || !s) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
+  if (s) pointsCadre.push(...Object.values(s.sommets))
+  for (const o of e.objets) if (o.sorte === 'point' && !o.cache && r.points.get(o.nom)) pointsCadre.push(r.points.get(o.nom)!)
+  const mn = { x: Math.min(...pointsCadre.map((p) => p.x)), y: Math.min(...pointsCadre.map((p) => p.y)), z: Math.min(...pointsCadre.map((p) => p.z)) }
+  const mx = { x: Math.max(...pointsCadre.map((p) => p.x)), y: Math.max(...pointsCadre.map((p) => p.y)), z: Math.max(...pointsCadre.map((p) => p.z)) }
+  const centre = multiplierScalaire3D(additionner3D(mn, mx), 0.5)
+  const rayon = Math.max(0.5, ...pointsCadre.map((p) => norme(soustraire3D(p, centre))))
+  const k = ((0.46 * Math.min(cadre.w, cadre.h)) / rayon) * vue.zoom
+  const [uc, vc] = pr.proj(centre)
+  const ecran = (p: V): P2 => {
+    const [u, v] = pr.proj(p)
+    return [cadre.x + cadre.w / 2 + (u - uc) * k, cadre.y + cadre.h / 2 - (v - vc) * k]
+  }
+  const prims: Primitive[] = []
+  const obs = pr.obs
+  const coupe = (a: V, b: V, stroke: string, ep: number, role: string, fleche = false) => {
+    const m = morceaux(s, a, b, obs)
+    m.forEach((x, i) => prims.push({ k: 'seg', a: ecran(x.a), b: ecran(x.b), stroke, ep, cache: x.cache, role, fleche: fleche && i === m.length - 1 }))
+  }
+
+  // Axes et sol quadrillé.
+  if (e.axes) {
+    for (let i = 0; i <= L; i++) {
+      prims.push({ k: 'seg', a: ecran(v3([i, 0, 0])), b: ecran(v3([i, L, 0])), stroke: '#c9d3da', ep: 1, role: 'sol' })
+      prims.push({ k: 'seg', a: ecran(v3([0, i, 0])), b: ecran(v3([L, i, 0])), stroke: '#c9d3da', ep: 1, role: 'sol' })
+    }
+    const axes: [keyof V, string][] = [['x', 'x'], ['y', 'y'], ['z', 'z']]
+    for (const [c, nom] of axes) {
+      const fin = { x: 0, y: 0, z: 0 }
+      fin[c] = L + 0.6
+      const deb = { x: 0, y: 0, z: 0 }
+      deb[c] = -0.4
+      coupe(deb, fin, '#33434f', 2.5, `axe-${nom}`, true)
+      const et = { x: 0, y: 0, z: 0 }
+      et[c] = L + 1
+      const pe = ecran(et)
+      // Axe vu de bout (vue de face, de dessus, de côté) : on n'écrit pas son nom au centre.
+      const o = ecran(v3([0, 0, 0]))
+      if (Math.hypot(pe[0] - o[0], pe[1] - o[1]) > 20) prims.push({ k: 'txt', p: pe, texte: nom, couleur: '#182430', taille: 30, italique: true, ancre: 'middle', role: `nom-axe-${nom}` })
+      for (let i = 1; i <= L; i++) {
+        const g = { x: 0, y: 0, z: 0 }
+        g[c] = i
+        const pg = ecran(g)
+        if (Math.hypot(pg[0] - o[0], pg[1] - o[1]) < 8) continue
+        prims.push({ k: 'pt', p: pg, couleur: '#33434f', r: 2.5, role: 'graduation' })
+        prims.push({ k: 'txt', p: [pg[0] + (c === 'z' ? -16 : 0), pg[1] + (c === 'z' ? 5 : 22)], texte: String(i), couleur: '#6b7a86', taille: 15, ancre: 'middle', role: 'nombre' })
+      }
+    }
+  }
+
+  // Plans translucides (coupés à la boîte du repère), du plus loin au plus proche.
+  const plansVus = e.objets.filter((o) => o.sorte === 'plan' && !o.cache && r.plans.has(o.id))
+  const polys = plansVus
+    .map((o) => {
+      const sec = sectionSolide(boite(lo, hi), r.plans.get(o.id)!)
+      const prof = sec.points.length ? produitScalaire3D(multiplierScalaire3D(sec.points.reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / sec.points.length), obs) : 0
+      return { o, sec, prof }
+    })
+    .filter((x) => x.sec.sorte === 'polygone')
+    .sort((a, b) => a.prof - b.prof)
+  for (const { o, sec } of polys) {
+    const pts = sec.points.map(ecran)
+    prims.push({ k: 'poly', pts, fill: o.couleur, opacite: 0.22, stroke: o.couleur, ep: 2, role: `plan-${o.id}` })
+    // Nom du plan près du sommet le plus à droite.
+    const droit = pts.reduce((a, b) => (b[0] > a[0] ? b : a))
+    prims.push({ k: 'txt', p: [droit[0] - 34, droit[1] + 34], texte: o.nom.replace(/^pi_?/i, 'π'), couleur: o.couleur, taille: 32, italique: true, ancre: 'middle', role: `nom-plan-${o.id}` })
+  }
+
+  // Solide : arêtes cachées en pointillé (dessinées d'abord), arêtes vues ensuite.
+  let section: Section | null = null
+  let etapes: EtapeSection[] = []
+  const noms = new Map(r.points)
+  let nature: string | null = null
+  if (s) {
+    const vis = s.faces.map((_, i) => faceVisible(s, i, obs))
+    const aretes = aretesSolide(s).map((a) => ({ ...a, vue: a.faces.some((f) => vis[f]) }))
+    for (const a of aretes.filter((x) => !x.vue)) prims.push({ k: 'seg', a: ecran(s.sommets[a.a]), b: ecran(s.sommets[a.b]), stroke: '#33434f', ep: 2.5, cache: true, role: `arete-${a.a}${a.b}` })
+    const pl = planSection(e, r)
+    if (pl) {
+      section = sectionSolide(s, pl)
+      if (section.sorte === 'polygone') {
+        const tous = nommerSection(section, noms)
+        for (const [n, p] of tous) noms.set(n, p)
+        const connus = 'noms' in e.section! ? e.section.noms.map((n) => r.points.get(n)!).filter(Boolean) : []
+        etapes = etapesSection(s, section, connus, noms)
+        nature = natureSection(section)
+        const parFaces = e.sectionMode === 'faces'
+        const pas = parFaces ? Math.max(0, Math.min(etapes.length, e.sectionPas ?? 0)) : etapes.length
+        const complet = pas >= etapes.length
+        if (complet) prims.push({ k: 'poly', pts: section.points.map(ecran), fill: COULEURS_ESPACE.section, opacite: 0.3, role: 'section' })
+        etapes.slice(0, pas).forEach((et, i) => {
+          const cache = et.face >= 0 ? !vis[et.face] : false
+          if (et.appui && parFaces && i === pas - 1) {
+            for (const [a, b] of et.appui.traits) prims.push({ k: 'seg', a: ecran(a), b: ecran(b), stroke: '#7a52b3', ep: 2, cache: true, role: 'appui', tirets: '4 7' })
+            prims.push({ k: 'pt', p: ecran(et.appui.point), couleur: '#7a52b3', r: 6, role: 'appui-point' })
+            prims.push({ k: 'txt', p: [ecran(et.appui.point)[0] + 14, ecran(et.appui.point)[1] - 12], texte: et.appui.nom, couleur: '#7a52b3', taille: 26, italique: true, role: 'nom-appui' })
+          }
+          prims.push({ k: 'seg', a: ecran(et.a), b: ecran(et.b), stroke: COULEURS_ESPACE.section, ep: 4.5, cache, role: `cote-section${parFaces && i === pas - 1 ? '-dernier' : ''}` })
+        })
+        // Sommets de la section tracés (orange) avec leur nom.
+        const montres: V[] = []
+        etapes.slice(0, pas).forEach((et) => {
+          for (const p of [et.a, et.b]) if (!montres.some((q) => norme(soustraire3D(p, q)) < 1e-7)) montres.push(p)
+        })
+        if (!parFaces && section.faceEntiere !== undefined) montres.push(...section.points)
+        const centreS = multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length)
+        for (const p of montres) {
+          const n = nomPoint(noms, p)
+          const estSommet = n && s.sommets[n]
+          prims.push({ k: 'pt', p: ecran(p), couleur: COULEURS_ESPACE.section, r: 7, role: 'point-section', ...(n ? { nom: n } : {}) })
+          if (n && !estSommet && !e.objets.some((o) => o.sorte === 'point' && o.nom === n)) prims.push(etiquette(ecran, p, centreS, n, COULEURS_ESPACE.section, 'nom-section'))
+        }
+      }
+    }
+    for (const a of aretes.filter((x) => x.vue)) prims.push({ k: 'seg', a: ecran(s.sommets[a.a]), b: ecran(s.sommets[a.b]), stroke: '#33434f', ep: 3, role: `arete-${a.a}${a.b}` })
+    const centreS = multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length)
+    for (const [n, p] of Object.entries(s.sommets)) prims.push(etiquette(ecran, p, centreS, n, '#182430', `sommet-${n}`))
+  }
+
+  // Droites (coupées à la boîte), vecteurs.
+  // Droites d'abord, vecteurs par-dessus (u se voit sur d, comme la maquette).
+  for (const o of [...e.objets.filter((x) => x.sorte === 'droite'), ...e.objets.filter((x) => x.sorte !== 'droite')]) {
+    if (o.cache) continue
+    if (o.sorte === 'droite') {
+      const d = r.droites.get(o.id)
+      const seg = d && droiteDansBoite(d, lo - 0.5, hi + 0.5)
+      if (!seg) continue
+      coupe(seg[0], seg[1], o.couleur, 3.5, `droite-${o.id}`)
+      // Nom au bout de la droite, un peu au-delà (jamais sur une graduation).
+      const [ex, ey] = ecran(seg[1])
+      const [sx, sy] = ecran(seg[0])
+      const lg = Math.hypot(ex - sx, ey - sy) || 1
+      prims.push({ k: 'txt', p: [ex + ((ex - sx) / lg) * 26 + ((ey - sy) / lg) * 16, ey + ((ey - sy) / lg) * 26 - ((ex - sx) / lg) * 16 + 10], texte: 'par' in o.def ? `(${o.def.par.join('')})` : o.nom, couleur: o.couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-droite-${o.id}` })
+    } else if (o.sorte === 'vecteur') {
+      const u = r.vecteurs.get(o.nom)
+      if (!u) continue
+      // Origine : le point de la droite qui l'utilise (« d : A + k·u »), sinon l'origine du vecteur AB, sinon O.
+      const util = e.objets.find((x) => x.sorte === 'droite' && 'dir' in x.def && x.def.dir === o.nom)
+      const dep = 'de' in o.def ? r.points.get(o.def.de)! : util && util.sorte === 'droite' && 'point' in util.def ? (typeof util.def.point === 'string' ? r.points.get(util.def.point) : v3(util.def.point)) ?? v3([0, 0, 0]) : v3([0, 0, 0])
+      const fin = additionner3D(dep, u)
+      coupe(dep, fin, o.couleur, 4, `vecteur-${o.id}`, true)
+      const [ax, ay] = ecran(dep)
+      const [bx, by] = ecran(fin)
+      const lg = Math.hypot(bx - ax, by - ay) || 1
+      prims.push({ k: 'txt', p: [(ax + bx) / 2 + ((by - ay) / lg) * 22, (ay + by) / 2 - ((bx - ax) / lg) * 22 + 8], texte: `→${'de' in o.def ? o.nom : o.nom}`, couleur: o.couleur, taille: 26, italique: true, ancre: 'middle', role: `nom-vecteur-${o.id}` })
+    }
+  }
+
+  // Intersections surlignées (cartes montrées).
+  const masquees = new Set(e.masquees ?? [])
+  for (const c of cartesPositions(e, r)) {
+    if (masquees.has(c.cle)) continue
+    if (c.position.sorte === 'secants-droite') {
+      const seg = droiteDansBoite(c.position.droite, lo, hi)
+      if (seg) prims.push({ k: 'seg', a: ecran(seg[0]), b: ecran(seg[1]), stroke: COULEURS_ESPACE.intersection, ep: 7, role: 'intersection-droite' })
+    } else if (c.position.sorte === 'secants-point') prims.push({ k: 'pt', p: ecran(c.position.point), couleur: COULEURS_ESPACE.intersection, r: 7, anneau: true, role: 'intersection-point' })
+  }
+
+  // Points posés (pointillés de lecture des coordonnées).
+  const centreS = s ? multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length) : null
+  for (const o of e.objets) {
+    if (o.sorte !== 'point' || o.cache) continue
+    const p = r.points.get(o.nom)
+    if (!p) continue
+    if (e.lecture && e.axes && 'c' in o.def) {
+      const sol = { x: p.x, y: p.y, z: 0 }
+      const tir = (a: V, b: V) => {
+        if (norme(soustraire3D(a, b)) > 1e-9) prims.push({ k: 'seg', a: ecran(a), b: ecran(b), stroke: '#7a8791', ep: 1.5, cache: true, role: 'lecture' })
+      }
+      tir(p, sol)
+      tir(sol, { x: p.x, y: 0, z: 0 })
+      tir(sol, { x: 0, y: p.y, z: 0 })
+    }
+    const cache = s ? pointCache(s, p, obs) : false
+    const surSolide = r.surArete.has(o.nom) || ('milieu' in o.def && s && s.sommets[o.def.milieu[0]] && s.sommets[o.def.milieu[1]])
+    const couleur = surSolide ? COULEURS_ESPACE.section : o.couleur
+    prims.push({ k: 'pt', p: ecran(p), couleur, r: 7, cache, role: `point-${o.nom}`, nom: o.nom })
+    prims.push(centreS && surSolide ? etiquette(ecran, p, centreS, o.nom, couleur, `nom-${o.nom}`) : { k: 'txt', p: [ecran(p)[0] - 22, ecran(p)[1] - 16], texte: o.nom, couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-${o.nom}` })
+  }
+  // Vues de face, de dessus, de côté : deux sommets l'un derrière l'autre ont la même place — un seul nom « E, H » (ou
+  // aucun nom dans les petites vues des « quatre », comme la maquette).
+  let finales = prims
+  if (options.etiquettes === false) finales = prims.filter((p) => !(p.k === 'txt' && p.italique && !p.role.startsWith('nom-axe')))
+  else if (mode === 'face' || mode === 'dessus' || mode === 'cote') {
+    const vus: Extract<Primitive, { k: 'txt' }>[] = []
+    finales = []
+    for (const p of prims) {
+      if (p.k !== 'txt' || !p.italique || p.role.startsWith('nom-axe')) {
+        finales.push(p)
+        continue
+      }
+      const meme = vus.find((q) => Math.hypot(q.p[0] - p.p[0], q.p[1] - p.p[1]) < 14)
+      if (meme) {
+        if (!meme.texte.split(', ').includes(p.texte)) meme.texte = `${meme.texte}, ${p.texte}`
+        continue
+      }
+      const copie = { ...p }
+      vus.push(copie)
+      finales.push(copie)
+    }
+  }
+  return { prims: finales, ecran, section, etapes, noms, nature }
+}
+
+function etiquette(ecran: (p: V) => P2, p: V, centre: V, nom: string, couleur: string, role: string): Primitive {
+  const [x, y] = ecran(p)
+  const [cx, cy] = ecran(centre)
+  let dx = x - cx
+  let dy = y - cy
+  const l = Math.hypot(dx, dy)
+  if (l < 1e-6) [dx, dy] = [0, -1]
+  else [dx, dy] = [dx / l, dy / l]
+  return { k: 'txt', p: [x + dx * 26, y + dy * 26 + 10], texte: nom, couleur, taille: 30, italique: true, ancre: 'middle', role }
+}
+
+/** Cadre de la vue simple : sous la petite barre, au-dessus de la barre des vues, un peu à droite (le panneau « 3D » est à
+ * gauche chez le professeur). Les poignées et l'export utilisent le MÊME cadre. */
+export const CADRE_VUE: Cadre = { x: 240, y: 64, w: 1040, h: 540 }
+
+/** Les quatre vues (planche 4, « les quatre ») : cavalière, face, dessus, côté droit, dans quatre cadres. */
+export const CADRES_QUATRE: { mode: Exclude<ModeVue, 'quatre' | 'libre'>; titre: string; sous?: string }[] = [
+  { mode: 'cavaliere', titre: 'CAVALIÈRE' },
+  { mode: 'face', titre: 'FACE', sous: 'on regarde le long de l’axe des x' },
+  { mode: 'dessus', titre: 'DESSUS' },
+  { mode: 'cote', titre: 'CÔTÉ DROIT' },
+]
+
+/** Glisser au doigt / à la souris : nouveaux angles de la vue libre (φ borné à ±89°). */
+export function tourner(theta: number, phi: number, dx: number, dy: number): [number, number] {
+  return [((((theta - dx * 0.4) % 360) + 540) % 360) - 180, Math.max(-89, Math.min(89, phi + dy * 0.4))]
+}
+
+/** Angles de départ de la vue libre quand on fait tourner depuis une vue figée. */
+export function anglesDepuis(v: VueEspace): [number, number] {
+  if (v.mode === 'libre') return [v.theta, v.phi]
+  if (v.mode === 'face' || v.mode === 'dessus' || v.mode === 'cote') {
+    const [t, f] = ANGLES_VUES[v.mode]
+    return [t, Math.min(f, 89)]
+  }
+  return ANGLES_CAVALIERE
+}
+
+/** t (0 → 1) du point de [a, b] (écran) le plus proche de q. */
+export function tSurSegment(a: P2, b: P2, q: P2): number {
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  const l2 = dx * dx + dy * dy
+  if (l2 < 1e-9) return 0
+  return Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l2))
+}
+

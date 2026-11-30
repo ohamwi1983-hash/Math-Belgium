@@ -1,0 +1,94 @@
+/* Traceur 3D (planche 4 de « projection 2 », 30/11/2026) : scène SVG, gestes, panneau « 3D », barre des vues. Fond clair dans
+   les deux thèmes (comme toute la projection). */
+.espace-fond, .espace-poignees, .projection-palette--espace, .espace-vues { color-scheme: light; }
+.espace-fond { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+.espace-svg { display: block; overflow: visible; }
+.espace-lettre { font-family: KaTeX_Math, 'Latin Modern Math', 'Times New Roman', serif; font-style: italic; }
+.espace-nombre { font-family: var(--mono, ui-monospace, monospace); }
+.espace-titre-vue { font: 600 15px var(--mono, ui-monospace, monospace); letter-spacing: 0.1em; fill: #51626f; }
+.espace-sous-vue { font: 400 14px var(--sans, system-ui, sans-serif); fill: #6b7a86; }
+.espace-nature-texte { font: 500 24px var(--sans, system-ui, sans-serif); fill: #182430; }
+.espace-geste { cursor: grab; }
+.espace-geste[data-mode='quatre'] { cursor: default; }
+.espace-poignees { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.espace-poignee { fill: transparent; stroke: rgb(182 92 31 / 0.35); stroke-width: 2; stroke-dasharray: 4 5; pointer-events: all; cursor: grab; touch-action: none; }
+.espace-poignee:active { cursor: grabbing; }
+
+/* Panneau « 3D » : onglets verticaux à gauche (Objets, Solides, Positions), contenu à droite ; jamais plus de 55 % de large. */
+.projection-blanc-outils .projection-palette--espace {
+  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 10px; width: 530px; max-width: 55%;
+  box-sizing: border-box; min-height: 0; max-height: 100%; padding: 10px; border-radius: 12px; overflow: hidden;
+}
+.espace-onglets { display: flex; flex-direction: column; gap: 6px; flex: none; width: 112px; }
+.espace-onglet {
+  min-height: 44px; padding: 0 8px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 14px var(--sans); cursor: pointer;
+}
+.espace-onglet:hover { background: #eef2f5; }
+.espace-onglet[aria-selected='true'] { background: #182430; border-color: #182430; color: #fff; }
+.espace-onglet:focus-visible, .espace-puce:focus-visible, .espace-segment:focus-visible, .espace-carte:focus-visible, .espace-vue:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.espace-contenu {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.espace-saisie { display: flex; flex-direction: column; gap: 4px; }
+.espace-saisie .traceur-ligne { justify-content: flex-start; flex-wrap: nowrap; }
+.espace-champ { flex: 1 1 120px; width: auto; min-width: 0; }
+.espace-apercu { max-width: 100%; font-size: 18px; }
+.espace-liste { flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; }
+.espace-objet { justify-content: flex-start; min-width: 0; }
+.projection-palette--espace .espace-objet { height: auto; min-height: 44px; border-radius: 16px; padding-top: 2px; padding-bottom: 2px; }
+.projection-palette--espace .espace-objet .math-inline { flex: 1 1 auto; min-width: 0; overflow: visible; white-space: normal; line-height: 1.5; }
+.espace-objet--cache .math-inline { opacity: 0.45; }
+.espace-oeil { margin-left: auto; }
+.espace-case { align-self: flex-start; }
+.espace-aide { margin: 0; font: 500 14px/1.4 var(--sans); color: #51626f; }
+.espace-titre { margin: 4px 0 0; font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #6b7a86; }
+.espace-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.espace-puce {
+  min-height: 44px; padding: 0 12px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 14px var(--sans); cursor: pointer;
+}
+.espace-puce[aria-pressed='true'] { background: #182430; border-color: #182430; color: #fff; }
+.espace-puce--retirer { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; color: #b23a3a; }
+.espace-dims { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: #f3f6f8; font-size: 17px; }
+.espace-dims-ligne { display: flex; flex-wrap: wrap; gap: 8px; }
+.espace-dim { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--sans); color: #33434f; }
+.espace-dim .traceur-saisie { width: 64px; min-width: 0; text-align: center; }
+.espace-section { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.espace-plan { width: 90px; min-width: 0; text-align: center; }
+.espace-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.espace-segment {
+  min-height: 44px; padding: 0 14px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 14px var(--sans); cursor: pointer;
+}
+.espace-segment[aria-pressed='true'] { background: #182430; border-color: #182430; color: #fff; }
+.espace-suivant { background: #b65c1f; border-color: #b65c1f; color: #fff; }
+.espace-suivant:hover:not(:disabled) { background: #9a4c17; }
+.espace-etape { padding: 8px 10px; border-left: 4px solid #b65c1f; border-radius: 6px; background: #fbf3ec; font: 500 14px/1.45 var(--sans); color: #182430; }
+.espace-etape p { margin: 0 0 4px; }
+.espace-etape p:last-child { margin: 0; }
+.espace-lien { min-height: 44px; margin-left: 10px; padding: 0 8px; border: 0; background: none; color: #1d52a8; font: 600 14px var(--sans); text-decoration: underline; cursor: pointer; }
+.espace-cartes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.espace-carte {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid #182430; border-radius: 10px;
+  background: #fff; color: #182430; font: 500 15px/1.35 var(--sans); text-align: left; cursor: pointer;
+}
+.projection-palette--espace .espace-carte .math-inline { white-space: normal; }
+.espace-carte-detail { font: 500 15px/1.5 var(--sans); }
+.espace-carte--cachee { border-style: dashed; border-color: #9aa7b1; background: #f6f8f9; }
+.espace-carte-cache { color: #6b7a86; }
+
+/* Barre des vues : en bas au centre, au-dessus de la barre du bas (masquée avec elle). */
+.espace-vues-zone { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
+.espace-vues-zone.masquee { opacity: 0; }
+.espace-vues-zone.masquee .espace-vues { pointer-events: none; }
+.prof-scene-zone .espace-vues-zone { bottom: 12px; }
+.espace-vues {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: calc(100% - 16px); padding: 4px; background: rgb(255 255 255 / 0.96); border: 1px solid #dfe7ec;
+  border-radius: 999px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.14); pointer-events: auto;
+}
+.espace-vue {
+  min-height: 44px; padding: 0 14px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430; font: 600 15px var(--sans); cursor: pointer;
+}
+.espace-vue[aria-pressed='true'] { background: #182430; border-color: #182430; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .espace-vues-zone { transition: none; } }
+.blanc-3d { font: 700 15px var(--sans); }
+.blanc-3d.actif { background: #182430; color: #fff; }

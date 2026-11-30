@@ -20,6 +20,9 @@ import type { Aire, Liaison, Parametre, PointRepere, Tangente } from './traceurE
 import type { Commentaire, SorteCourbe } from './equations'
 import type { Lieu } from './lieux'
 import type { Suite, TableValeurs } from './suites'
+import type { Espace } from './espace'
+import type { VueEspace } from './vueEspace'
+import { validerVueEspace } from './vueEspace'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
 export interface Trait {
@@ -95,13 +98,14 @@ export interface Courbe {
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */
 /** Planche 3 de « projection 2 » (29/11/2026) : lieu avec trace, suite, tableau de valeurs relié à la courbe. */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs
+/** Planche 4 de « projection 2 » (30/11/2026) : la scène du traceur 3D (une par page « Espace (3D) »). */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace
 
 export type ElementAnnotation = Trait | Arc | Epingle | Courbe | ElementEcranBlanc
 
 /** Fonds d'une page blanche. « pointe » (papier pointé) et « repereVierge » (axes gradués sans traceur) : planche
  * « Nouveaux gabarits » du 29/11/2026 ; avec « quadrille », ce sont les trois fonds À CARREAUX (`PageBlanche.carreau`). */
-export type FondBlanc = 'uni' | 'quadrille' | 'repere' | 'pointe' | 'repereVierge'
+export type FondBlanc = 'uni' | 'quadrille' | 'repere' | 'pointe' | 'repereVierge' | 'espace'
 
 /** Fonds à carreaux : la taille des carreaux se règle page par page. */
 export const FONDS_CARREAUX: FondBlanc[] = ['quadrille', 'pointe', 'repereVierge']
@@ -138,6 +142,8 @@ export interface PageBlanche {
   carreau?: number
   /** Régions (inéquations) : système « l'une ou l'autre (ou) » au lieu de « les deux (et) », exclu caché (montré d'office). */
   regions?: { ou?: boolean; sansExclu?: boolean }
+  /** Page « Espace (3D) » : vue (cavalière d'office, libre qui tourne, face, dessus, côté, les quatre) et zoom. */
+  espace?: VueEspace
 }
 
 
@@ -272,16 +278,18 @@ export function valider(brut: unknown): DonneesAnnotations | null {
   return { v: 1, pages, blanches, vues, fond, ...(Object.keys(exercices).length ? { exercices } : {}), maj: typeof d.maj === 'number' ? d.maj : 0 }
 }
 
-const FONDS_CONNUS: FondBlanc[] = ['uni', 'quadrille', 'repere', 'pointe', 'repereVierge']
+const FONDS_CONNUS: FondBlanc[] = ['uni', 'quadrille', 'repere', 'pointe', 'repereVierge', 'espace']
 const fondLu = (f: unknown): FondBlanc => (FONDS_CONNUS.includes(f as FondBlanc) ? (f as FondBlanc) : 'uni')
 
 function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
   const ech = (v: unknown) => (typeof v === 'number' && v > 0 && v <= 100 ? v : 1)
   const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   const v = p.vue
+  const espace = validerVueEspace(p.espace)
   const vue = v && fini(v.ex) && fini(v.ey) && fini(v.cx) && fini(v.cy) && v.ex > 0 && v.ey > 0 ? { ex: v.ex, ey: v.ey, cx: v.cx, cy: v.cy } : undefined
   return {
     ...(vue ? { vue } : {}),
+    ...(espace ? { espace } : {}),
     id: String(p.id),
     fond: fondLu(p.fond),
     ...(TAILLES_CARREAUX.some((t) => t.px === p.carreau) ? { carreau: p.carreau } : {}),

@@ -12,6 +12,8 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { NomPictogramme } from './Pictogrammes'
 import { PaletteTraceur } from './Traceur'
+import { PaletteEspace, VuesEspace } from './Traceur3D'
+import { vueEspaceDe, ZOOM_MAX, ZOOM_MIN } from '../../lib/projection/vueEspace'
 import { BoutonsGabaritColler, MenuGabarit } from './ObjetsPage'
 import type { FondBlanc, Projection } from './useProjection'
 
@@ -321,9 +323,9 @@ export function OutilsDessin({ outils, setOutils }: { outils: OutilsLocaux; setO
   )
 }
 
-const PICTO_FOND: Record<FondBlanc, NomPictogramme> = { uni: 'fond-uni', quadrille: 'fond-quadrille', repere: 'fond-repere', pointe: 'fond-pointe', repereVierge: 'fond-repere-vierge' }
+const PICTO_FOND: Record<FondBlanc, NomPictogramme> = { uni: 'fond-uni', quadrille: 'fond-quadrille', repere: 'fond-repere', pointe: 'fond-pointe', repereVierge: 'fond-repere-vierge', espace: 'fond-espace' }
 /** Fonds de la planche « Nouveaux gabarits » : pastille « nouveau » jusqu'au premier choix. */
-const FONDS_NOUVEAUX: FondBlanc[] = ['pointe', 'repereVierge']
+const FONDS_NOUVEAUX: FondBlanc[] = ['pointe', 'repereVierge', 'espace']
 
 /**
  * Écran blanc : UNE petite barre en haut à gauche — ‹ n / N › · + (nouvelle page) · « fond ▾ » (uni, quadrillé,
@@ -367,9 +369,12 @@ export function OutilsBlanc({
   if (!page) return null
   const rang = liste.findIndex((p) => p.id === page.id) + 1
   const repere = page.fond === 'repere'
-  const zoom = (f: number) => projection.majPage({ vue: zoomer(vueDe(page), f) })
-  const ouvert = outils.menuFond || (repere && outils.traceur) || !!outils.menuGabarit
+  const espace = page.fond === 'espace'
+  const vue3d = vueEspaceDe(page.espace)
+  const zoom = (f: number) => (espace ? projection.majEspace({ ...vue3d, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue3d.zoom * f)) }) : projection.majPage({ vue: zoomer(vueDe(page), f) }))
+  const ouvert = outils.menuFond || ((repere || espace) && outils.traceur) || !!outils.menuGabarit
   return (
+    <>
     <div className={`projection-blanc-outils${visible || ouvert ? '' : ' masquee'}`} onClick={(e) => e.stopPropagation()}>
       <div className="projection-blanc-barre projection-interactif" role="toolbar" aria-label="Écran blanc : pages, fond, zoom">
         <button type="button" className="projection-outil" aria-label="Page blanche précédente" title="Page blanche précédente (Page préc.)" disabled={rang <= 1} onClick={() => projection.allerPage(-1)}>
@@ -401,6 +406,31 @@ export function OutilsBlanc({
           <Pictogramme nom="chevron-bas" taille={16} />
         </button>
         <BoutonsGabaritColler projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} idMenu={idGabarit} />
+        {espace && (
+          <>
+            <button
+              type="button"
+              className={`projection-outil blanc-3d${outils.traceur ? ' actif' : ''}`}
+              aria-expanded={outils.traceur}
+              aria-controls={idTraceur}
+              aria-label="Traceur 3D : objets, solides, positions"
+              title={outils.traceur ? 'Replier le traceur 3D' : 'Traceur 3D : points, vecteurs, droites, plans, solides et sections, positions relatives'}
+              onClick={() => setOutils((o) => ({ ...o, traceur: !o.traceur, menuFond: false, palette: false, nuancier: false, menuGabarit: false }))}
+            >
+              3D
+            </button>
+            <span className="projection-separateur" aria-hidden="true" />
+            <button type="button" className="projection-outil" aria-label="Dézoomer" title="Dézoomer (molette, pincer à deux doigts)" onClick={() => zoom(1 / 1.25)}>
+              <Pictogramme nom="moins" />
+            </button>
+            <button type="button" className="projection-outil" aria-label="Zoomer" title="Zoomer (molette, écarter deux doigts)" onClick={() => zoom(1.25)}>
+              <Pictogramme nom="plus" />
+            </button>
+            <button type="button" className="projection-outil" aria-label="Recentrer : taille de départ" title="Recentrer : taille de départ (la vue choisie est gardée)" disabled={vue3d.zoom === 1} onClick={() => projection.majEspace({ ...vue3d, zoom: 1 })}>
+              <Pictogramme nom="recentrer" />
+            </button>
+          </>
+        )}
         {repere && (
           <>
             <button
@@ -474,7 +504,7 @@ export function OutilsBlanc({
                     }
                     // Repère choisi : le traceur se déplie (premier usage évident), replié dès qu'une courbe est tracée.
                     // Fond à carreaux : le menu reste ouvert pour la taille des carreaux.
-                    setOutils((o) => ({ ...o, menuFond: FONDS_CARREAUX.includes(f.valeur) ? o.menuFond : false, traceur: f.valeur === 'repere' && page.fond !== 'repere' ? true : o.traceur }))
+                    setOutils((o) => ({ ...o, menuFond: FONDS_CARREAUX.includes(f.valeur) ? o.menuFond : false, traceur: (f.valeur === 'repere' || f.valeur === 'espace') && page.fond !== f.valeur ? true : o.traceur }))
                   }}
                 >
                   <Pictogramme nom={PICTO_FOND[f.valeur]} />
@@ -512,6 +542,9 @@ export function OutilsBlanc({
       {repere && outils.traceur && (
         <PaletteTraceur key={outils.ongletTraceur ?? 'courbes'} id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} replier={() => setOutils((o) => ({ ...o, traceur: false }))} setOutils={setOutils} />
       )}
+      {espace && outils.traceur && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
     </div>
+    {espace && <VuesEspace projection={projection} page={page} visible={visible || ouvert} />}
+    </>
   )
 }
