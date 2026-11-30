@@ -30,6 +30,9 @@ import { EtiquettesTraceur } from '../../components/projection/TraceurEnrichi'
 import { EtiquettesEquations } from '../../components/projection/TraceurEquations'
 import { EtiquettesLieux } from '../../components/projection/TraceurLieux'
 import { courbeCachee } from './suites'
+import { TextesExport } from '../../components/projection/Posees'
+import { largeurEstimee, morceauxNatifs, texteSimple } from './posees'
+import type { TexteTape } from './posees'
 
 /**
  * « Télécharger en PowerPoint / PDF » du mode projection (avec ou sans annotations, voir `telechargerProjection`) : les MÊMES diapos (construites et découpées comme
@@ -261,7 +264,10 @@ function toile(): [HTMLCanvasElement, CanvasRenderingContext2D] {
 }
 
 /** Étiquettes KaTeX d'une page (résultats épinglés, noms des courbes, points remarquables) : calque transparent. */
-function CalqueEtiquettes({ elements, page }: { elements: ElementAnnotation[]; page: PageBlanche | null }) {
+/** Texte tapé (planche 5) rendu en vraie zone de texte PowerPoint (phrase sans formule) : pas dans l'image. */
+const estNatif = (e: ElementAnnotation, natifs: boolean): e is TexteTape => natifs && e.genre === 'texte' && morceauxNatifs(e) !== null
+
+function CalqueEtiquettes({ elements, page, natifs }: { elements: ElementAnnotation[]; page: PageBlanche | null; natifs: boolean }) {
   const courbes = elements.filter((e): e is Courbe => e.genre === 'courbe')
   // Page « repère » zoomée : exportée telle qu'elle est vue (dernière vue), résultats épinglés compris.
   const t = transfoPage(page)
@@ -281,15 +287,17 @@ function CalqueEtiquettes({ elements, page }: { elements: ElementAnnotation[]; p
             </div>
           )
         })}
+      {/* Textes tapés (planche 5) : formules en image nette ; phrases sans formule en zones de texte (PowerPoint). */}
+      <TextesExport elements={elements} page={page} garder={(t) => !estNatif(t, natifs)} />
     </>
   )
 }
 
-const aDesEtiquettes = (elements: ElementAnnotation[], page: PageBlanche | null) =>
-  elements.some((e) => e.genre === 'epingle') || (page?.fond === 'repere' && (elements.some((e) => e.genre === 'courbe') || aDesElementsEnrichis(elements)))
+const aDesEtiquettes = (elements: ElementAnnotation[], page: PageBlanche | null, natifs: boolean) =>
+  elements.some((e) => e.genre === 'epingle' || (e.genre === 'texte' && !estNatif(e, natifs))) || (page?.fond === 'repere' && (elements.some((e) => e.genre === 'courbe') || aDesElementsEnrichis(elements)))
 
 /** Planche hors écran : chaque diapo dans son état final, chaque page blanche (fond), et les calques d'étiquettes. */
-function Planche({ elements, pages, chapter, diapos, pret }: { elements: Element[]; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[]; pret: (el: HTMLElement) => void }) {
+function Planche({ elements, pages, chapter, diapos, pret, natifs }: { elements: Element[]; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[]; pret: (el: HTMLElement) => void; natifs: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const signal = useRef(pret)
   useEffect(() => {
@@ -320,9 +328,9 @@ function Planche({ elements, pages, chapter, diapos, pret }: { elements: Element
               )}
               {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
             </div>
-            {aDesEtiquettes(liste, blanche) && (
+            {aDesEtiquettes(liste, blanche, natifs) && (
               <div className="pptx-calque" style={taille}>
-                <CalqueEtiquettes elements={liste} page={blanche} />
+                <CalqueEtiquettes elements={liste} page={blanche} natifs={natifs} />
               </div>
             )}
           </div>
@@ -345,7 +353,7 @@ async function calques(elements: ElementAnnotation[], page: PageBlanche | null, 
   const [cs, xs] = toile()
   peindreTraits(xf, xs, elements, ECHELLE_IMAGE, transfoPage(page))
   const avecFluo = elements.some((e) => (e.genre === undefined || e.genre === 'trait') && e.fluo && !e.gomme)
-  const avecStylo = elements.some((e) => e.genre === 'arc' || e.genre === 'epingle' || e.genre === 'courbe' || e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || aDesElementsEnrichis([e]) || ((e.genre === undefined || e.genre === 'trait') && !e.fluo && !e.gomme))
+  const avecStylo = elements.some((e) => e.genre === 'arc' || e.genre === 'forme' || e.genre === 'texte' || e.genre === 'epingle' || e.genre === 'courbe' || e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || aDesElementsEnrichis([e]) || ((e.genre === undefined || e.genre === 'trait') && !e.fluo && !e.gomme))
   let fluo: HTMLCanvasElement | null = null
   if (avecFluo) {
     const [c, x] = toile()
@@ -466,7 +474,7 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
       }
     })
     const annote = elements.some((e) => e.genre !== 'diapo' || (pages.get(e.page)?.length ?? 0) > 0)
-    const planche = await new Promise<HTMLElement>((resolve) => racine.render(<Planche elements={elements} pages={pages} chapter={chapter} diapos={finales} pret={resolve} />))
+    const planche = await new Promise<HTMLElement>((resolve) => racine.render(<Planche elements={elements} pages={pages} chapter={chapter} diapos={finales} pret={resolve} natifs={format === 'pptx'} />))
     await document.fonts?.ready
     // Ateliers (module chargé à la demande, Web Component construit) et ajustement des diapos.
     await pause(finales.some((d) => d.type === 'atelier') ? 1500 : 500)
@@ -528,6 +536,29 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
           })
         }
         if (stylo) diapo.addImage({ data: stylo.toDataURL('image/png'), x: 0, y: 0, w: 10, h: 5.625, altText: 'Annotations du professeur' })
+        // Textes tapés sans formule (planche 5, recommandation acceptée) : vraies zones de texte, modifiables, par-dessus.
+        const tp = transfoPage(blanche)
+        for (const x of liste) {
+          if (!estNatif(x, true)) continue
+          const morceaux = morceauxNatifs(x)!
+          const [sx, sy] = versEcran(tp, [x.x, x.y])
+          diapo.addText(
+            morceaux.map((m) => ({ text: m.text, options: { bold: m.gras } })),
+            {
+              x: (sx + 6) * POUCE,
+              y: (sy + 2) * POUCE,
+              w: Math.min(LARGEUR - sx - 6, largeurEstimee(morceaux.map((m) => m.text).join(''), x.taille)) * POUCE,
+              h: x.taille * 1.3 * POUCE,
+              fontSize: Math.round(x.taille * POINT * 10) / 10,
+              fontFace: 'Calibri',
+              color: x.couleur.replace('#', '').toUpperCase(),
+              margin: 0,
+              valign: 'top',
+              wrap: false,
+              isTextBox: true,
+            },
+          )
+        }
         diapo.addNotes(notes.join('\n'))
       } else if (pdf) {
         if (i > 0) pdf.addPage([PDF_L, PDF_H], 'landscape')
@@ -538,6 +569,18 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
           if (fluo) x.drawImage(fluo, 0, 0)
           if (stylo) x.drawImage(stylo, 0, 0)
           pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, PDF_L, PDF_H, undefined, 'FAST')
+        }
+        // Textes tapés sans formule : aussi en texte invisible (sélectionnable, cherchable), comme les textes de la diapo.
+        const tp = transfoPage(blanche)
+        for (const x of liste) {
+          if (x.genre !== 'texte' || !morceauxNatifs(x)) continue
+          const texte = versLatin1(texteSimple(x))
+          if (!texte) continue
+          const k = PDF_L / LARGEUR
+          const [sx, sy] = versEcran(tp, [x.x, x.y])
+          pdf.setFont('helvetica', 'normal')
+          pdf.setFontSize(x.taille * k)
+          pdf.text(texte, (sx + 6) * k, (sy + 2) * k, { baseline: 'top', renderingMode: 'invisible' })
         }
         for (const t of textes) {
           const texte = versLatin1(t.runs.map((r) => r.text).join(''))
@@ -588,7 +631,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'espace' ? notesEspace(x) : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres]
 }

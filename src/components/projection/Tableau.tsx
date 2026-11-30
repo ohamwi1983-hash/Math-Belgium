@@ -4,7 +4,7 @@ import type { Role } from '../../lib/projection/diapos'
 import { Calculatrice } from './Calculatrice'
 import { useInstrument } from './instruments'
 import type { EtatCompas, EtatEquerre, MagasinInstruments } from './instruments'
-import { EPAISSEURS } from './BarreOutils'
+import { EPAISSEURS, estOutilForme } from './BarreOutils'
 import type { OutilsLocaux } from './BarreOutils'
 import { Pictogramme } from './Pictogrammes'
 import { HAUTEUR, LARGEUR } from './Scene'
@@ -25,6 +25,9 @@ import { lieuAnime } from '../../lib/projection/lieux'
 import { courbeCachee } from '../../lib/projection/suites'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
 import { estAnimee } from '../../lib/projection/traceurEnrichi'
+import { CalquePosees } from './Posees'
+import { distanceForme, formeDepuisGlisser, formeTropPetite } from '../../lib/projection/posees'
+import type { Forme, SorteForme } from '../../lib/projection/posees'
 
 /** Unité commune du quadrillage, des graduations de l'équerre et du rayon du compas : 1 carreau = 40 px logiques
  * (32 carreaux sur la largeur de la diapo, 18 sur la hauteur). */
@@ -181,6 +184,8 @@ type Geste =
   | { g: 'deplacer'; dx: number; dy: number }
   | { g: 'tourner' }
   | { g: 'epingle'; el: Epingle; dx: number; dy: number }
+  /** Forme posée au glisser (planche 5) : de `a` (appui, px d'écran) au pointeur ; ajoutée après 4 px réels de mouvement. */
+  | { g: 'forme'; a: P; f: Forme; ajoute: boolean }
   /** Déplacement de la vue d'une page « repère » (souris sans outil, un doigt sans outil). */
   | { g: 'vue'; depart: P; vue0: VueRepere; bouge: boolean }
 
@@ -249,6 +254,8 @@ export function Annotations({
   const echelleRef = useRef(echelle)
   echelleRef.current = echelle
   const geste = useRef<Geste | null>(null)
+  /** Maj enfoncée pendant le geste (formes : carré, cercle, 45°). */
+  const maj = useRef(false)
   const [tourne, setTourne] = useState(false)
   const equerre = useInstrument(magasin, (e) => e.equerre)
   const compas = useInstrument(magasin, (e) => e.compas)
@@ -375,7 +382,21 @@ export function Annotations({
     switch (g.g) {
       case 'trait':
         annotations.point(pageRef.current, g.trait, versPage(transfoRef.current, p))
+        if (g.trait.gomme) gommerPosees(p, g.trait.epaisseur ?? 44)
         return
+      case 'forme': {
+        if (!g.ajoute && Math.hypot(p[0] - g.a[0], p[1] - g.a[1]) * Math.max(echelleRef.current, 0.01) < 4) return
+        // Carré / cercle / 45° à l'écran, puis extrémités ramenées dans la page (repère zoomé : la forme suit le graphique).
+        const e = formeDepuisGlisser(g.f.forme, g.a, p, maj.current || !!o.reguliere)
+        const t = transfoRef.current
+        const [p0, p1] = [versPage(t, [e.x0, e.y0]), versPage(t, [e.x1, e.y1])]
+        g.f = { ...g.f, x0: p0[0], y0: p0[1], x1: p1[0], y1: p1[1] }
+        if (!g.ajoute) {
+          g.ajoute = true
+          annotations.ajouter(pageRef.current, g.f)
+        } else annotations.remplacer(pageRef.current, g.f)
+        return
+      }
       case 'regle': {
         if (!g.ajoute && Math.hypot(p[0] - g.p0[0], p[1] - g.p0[1]) * Math.max(echelleRef.current, 0.01) < 4) return
         let { q } = projeter(versEquerre(g.eq, p), g.a, g.b)
@@ -456,6 +477,8 @@ export function Annotations({
       if (c) magasin.compas(c.r < 8 ? null : { ...c, phase: 'arc' })
     }
     if (g.g === 'tourner') setTourne(false)
+    // Forme minuscule (glisser de quelques pixels) : retirée, comme un simple appui.
+    if (g.g === 'forme' && g.ajoute && formeTropPetite({ ...g.f, x0: g.f.x0 * transfoRef.current.zx, x1: g.f.x1 * transfoRef.current.zx, y0: g.f.y0 * transfoRef.current.zy, y1: g.f.y1 * transfoRef.current.zy })) retirer(g.f.id)
     if (g.g === 'regle' && g.ajoute) {
       if (g.hyp && !g.droite) magasin.equerre({ mesure: null })
       const [[x0, y0], [x1, y1]] = g.trait.points
@@ -472,6 +495,7 @@ export function Annotations({
     const bouger = (ev: PointerEvent) => {
       if (ev.pointerId !== pid) return
       ev.preventDefault()
+      maj.current = ev.shiftKey
       continuer(versDiapo(ev.clientX, ev.clientY))
     }
     const fin = (ev: PointerEvent) => {
@@ -500,6 +524,7 @@ export function Annotations({
     geste.current = null
     if (!g) return
     if (g.g === 'trait') retirer(g.trait.id)
+    else if (g.g === 'forme' && g.ajoute) retirer(g.f.id)
     else if (g.g === 'regle' && g.ajoute) {
       retirer(g.trait.id)
       magasin.equerre({ mesure: null })
@@ -539,9 +564,43 @@ export function Annotations({
     const o = outilsRef.current
     if (o.outil === 'compas') return debutCompas(e, p)
     surEcrireRef.current?.()
+    if (estOutilForme(o.outil)) {
+      const f: Forme = { genre: 'forme', id: nouvelId(id), forme: o.outil as SorteForme, x0: p[0], y0: p[1], x1: p[0], y1: p[1], couleur: o.couleur, epaisseur: EPAISSEURS[o.epaisseur] / transfoRef.current.s }
+      maj.current = e.shiftKey
+      commencer(e, { g: 'forme', a: p, f, ajoute: false })
+      return
+    }
+    if (o.outil === 'gomme') gommerPosees(p, epaisseur(o))
     const trait: Trait = { id: nouvelId(id), couleur: couleurTrait(o), gomme: o.outil === 'gomme', fluo: o.outil === 'fluo', epaisseur: epaisseur(o), points: [versPage(transfoRef.current, p)] }
     commencer(e, { g: 'trait', trait })
     annotations.commencerTrait(pageRef.current, trait)
+  }
+
+  /**
+   * Gomme (planche 5) : une forme ou un texte posé touché par la gomme part ENTIER (annulable, comme le × : la gomme ne
+   * grignote pas une forme). `p` en px d'écran, `ep` épaisseur de la gomme dans la page.
+   */
+  const gommerPosees = (p: P, ep: number) => {
+    const cle = pageRef.current
+    const t = transfoRef.current
+    const q = versPage(t, p)
+    const rayon = (ep * t.s) / 2
+    for (const el of [...annotations.liste(cle)]) {
+      if (el.genre === 'forme' && distanceForme(el, q) * t.s <= rayon) annotations.retirerEpingle(cle, el)
+    }
+    const r = racine.current
+    if (!r) return
+    const boite = r.getBoundingClientRect()
+    const k = boite.width / LARGEUR || 1
+    r.querySelectorAll<HTMLElement>('[data-texte-id]').forEach((n) => {
+      const b = n.getBoundingClientRect()
+      const [x0, y0, x1, y1] = [(b.left - boite.left) / k, (b.top - boite.top) / k, (b.right - boite.left) / k, (b.bottom - boite.top) / k]
+      const dx = Math.max(x0 - p[0], 0, p[0] - x1)
+      const dy = Math.max(y0 - p[1], 0, p[1] - y1)
+      if (Math.hypot(dx, dy) > rayon) return
+      const el = annotations.liste(cle).find((x) => x.id === n.dataset.texteId)
+      if (el) annotations.retirerEpingle(cle, el)
+    })
   }
 
   const surCanvas = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -560,7 +619,7 @@ export function Annotations({
     const eq = magasin.lire().equerre
     const l = versEquerre(eq, p)
     const { i, d } = bordLePlusProche(l)
-    const outilPropre = o.stylo && (o.outil === 'gomme' || o.outil === 'compas')
+    const outilPropre = o.stylo && (o.outil === 'gomme' || o.outil === 'compas' || estOutilForme(o.outil))
     if (d <= seuilBord(e.pointerType, echelleRef.current) && !outilPropre) {
       const [a, b] = BORDS[i]
       const hyp = i === 0
@@ -584,7 +643,7 @@ export function Annotations({
     if (geste.current || e.pointerType === 'touch') return
     const o = outilsRef.current
     const l = versEquerre(magasin.lire().equerre, versDiapo(e.clientX, e.clientY))
-    const pres = bordLePlusProche(l).d <= seuilBord(e.pointerType, echelleRef.current) && !(o.stylo && (o.outil === 'gomme' || o.outil === 'compas'))
+    const pres = bordLePlusProche(l).d <= seuilBord(e.pointerType, echelleRef.current) && !(o.stylo && (o.outil === 'gomme' || o.outil === 'compas' || estOutilForme(o.outil)))
     const curseur = pres ? 'crosshair' : dansEquerre(l) ? 'move' : o.stylo ? (o.outil === 'gomme' ? 'cell' : 'crosshair') : 'default'
     if (e.currentTarget.style.cursor !== curseur) e.currentTarget.style.cursor = curseur
     e.currentTarget.dataset.bord = pres ? 'oui' : 'non'
@@ -701,6 +760,8 @@ export function Annotations({
         onPointerDown={surCanvas}
         onClick={(e) => actif && e.stopPropagation()}
       />
+      {/* Texte tapé et formes posés (planche 5) : textes KaTeX, sélection, poignées, éditeur. */}
+      <CalquePosees annotations={annotations} page={page} blanche={blanche} outils={outils} setOutils={setOutils} echelle={echelle} versDiapo={versDiapo} role={role} idFenetre={id} />
       {epingles.map((el) => {
         const [ex, ey] = versEcran(transfo, [el.x, el.y])
         return (

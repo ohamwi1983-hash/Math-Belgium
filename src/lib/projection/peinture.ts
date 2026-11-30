@@ -11,6 +11,8 @@ import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
 import type { Transfo } from './vue'
+import { boiteForme, pointeFleche } from './posees'
+import type { Forme } from './posees'
 
 /** Droite (p, q) coupée aux bords de l'écran (1 280 × 720). */
 function droiteEcran(p: [number, number], q: [number, number]): [number, number][] {
@@ -68,6 +70,11 @@ export function peindreTraits(xf: CanvasRenderingContext2D, xs: CanvasRenderingC
     x.stroke()
   }
   for (const el of elements) {
+    if (el.genre === 'forme') {
+      xs.globalCompositeOperation = 'source-over'
+      peindreForme(xs, el, t)
+      continue
+    }
     if (el.genre !== undefined && el.genre !== 'trait' && el.genre !== 'arc') continue
     if (el.genre !== 'arc' && el.gomme) {
       for (const x of [xf, xs]) {
@@ -93,6 +100,47 @@ export function peindreTraits(xf: CanvasRenderingContext2D, xs: CanvasRenderingC
   }
   xf.globalCompositeOperation = 'source-over'
   xs.globalCompositeOperation = 'source-over'
+}
+
+/** Forme posée (planche 5) : trait droit, flèche, rectangle, ellipse — couleur et épaisseur du stylo, épaisseur qui suit le
+ * zoom comme les traits (`t.s`). Coordonnées de la PAGE ramenées à l'écran par `t`. */
+export function peindreForme(x: CanvasRenderingContext2D, f: Forme, t: Transfo = IDENTITE) {
+  const e = ([px, py]: [number, number]): [number, number] => [px * t.zx + t.tx, py * t.zy + t.ty]
+  const [x0, y0] = e([f.x0, f.y0])
+  const [x1, y1] = e([f.x1, f.y1])
+  const ep = f.epaisseur * t.s
+  x.save()
+  x.strokeStyle = f.couleur
+  x.fillStyle = f.couleur
+  x.lineWidth = ep
+  x.lineCap = 'round'
+  x.lineJoin = 'round'
+  x.beginPath()
+  if (f.forme === 'rectangle') {
+    const b = boiteForme({ x0, y0, x1, y1 })
+    x.rect(b.x, b.y, b.w, b.h)
+    x.stroke()
+  } else if (f.forme === 'ellipse') {
+    const b = boiteForme({ x0, y0, x1, y1 })
+    x.ellipse(b.x + b.w / 2, b.y + b.h / 2, Math.max(0.5, b.w / 2), Math.max(0.5, b.h / 2), 0, 0, 2 * Math.PI)
+    x.stroke()
+  } else {
+    x.moveTo(x0, y0)
+    x.lineTo(x1, y1)
+    x.stroke()
+    if (f.forme === 'fleche') {
+      // Pointe pleine (triangle) : nette à toute épaisseur, le trait s'arrête à sa base.
+      const [g, d] = pointeFleche({ x0, y0, x1, y1 }, ep)
+      x.beginPath()
+      x.moveTo(x1, y1)
+      x.lineTo(g[0], g[1])
+      x.lineTo(d[0], d[1])
+      x.closePath()
+      x.fill()
+      x.stroke()
+    }
+  }
+  x.restore()
 }
 
 /** Courbes du traceur (page « repère ») : recalculées pour la vue (nettes à tout zoom), épaisseur du stylo, coupées aux

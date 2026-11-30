@@ -13,7 +13,7 @@ import { Diapo } from './Diapo'
 import { Paginateur } from './Paginateur'
 import { Scene } from './Scene'
 import { Annotations, FondBlancTableau } from './Tableau'
-import { BarreOutils, basculerCompas, basculerFluo, basculerStylo, BoutonsInstruments, COULEURS_FLUO, COULEURS_STYLO, DUREES_MINUTEUR, formatDuree, useResteMinuteur } from './BarreOutils'
+import { BarreOutils, basculerCompas, basculerFluo, basculerStylo, basculerTexte, BoutonsInstruments, BoutonTexte, COULEURS_FLUO, COULEURS_STYLO, DUREES_MINUTEUR, formatDuree, useResteMinuteur } from './BarreOutils'
 import { useMagasinInstruments } from './instruments'
 import { OutilsBlanc, OutilsDessin } from './Pastilles'
 import type { OutilsLocaux } from './BarreOutils'
@@ -276,7 +276,9 @@ function useClavier(actions: Record<string, (() => void) | undefined>) {
                                   ? a.calc
                                   : touche === 'x'
                                     ? a.copier
-                                    : undefined
+                                    : touche === 't'
+                                      ? a.texte
+                                      : undefined
       if (!action) return
       e.preventDefault()
       action()
@@ -432,7 +434,8 @@ const OUTILS_DEPART: OutilsLocaux = {
 /** Palettes repliées dès qu'on écrit sur la diapo (colonne du dessin, nuancier, traceur, menu du fond). */
 const replierPalettes = (o: OutilsLocaux): OutilsLocaux => (o.palette || o.nuancier || o.traceur || o.menuFond || o.menuGabarit ? { ...o, palette: false, nuancier: false, traceur: false, menuFond: false, menuGabarit: false } : o)
 /** Échap : d'abord ce qui est déplié (nuancier, puis colonne / menu / traceur) ; null s'il n'y a rien. */
-const echapPalettes = (o: OutilsLocaux): OutilsLocaux | null => (o.nuancier ? { ...o, nuancier: false } : o.palette || o.menuFond || o.menuGabarit ? { ...o, palette: false, menuFond: false, menuGabarit: false } : null)
+const echapPalettes = (o: OutilsLocaux): OutilsLocaux | null =>
+  o.texte ? { ...o, texte: false } : o.nuancier ? { ...o, nuancier: false } : o.palette || o.menuFond || o.menuGabarit ? { ...o, palette: false, menuFond: false, menuGabarit: false } : null
 
 /**
  * Annotations de la page de projection : magasin (toutes les pages), conservation dans le navigateur, page
@@ -503,7 +506,7 @@ function VueDiapos({
   const [tiroirPoints, setTiroirPoints] = useState(false)
   const [reglagesPoints, setReglagesPoints] = useState(false)
   // La barre se masque après 3 s même stylo en main (la pastille, elle, reste) ; pas tant qu'une palette est dépliée.
-  const [barreActive] = useInactivite(outils.palette || outils.nuancier || outils.menuFond || !!outils.menuGabarit || outils.menuMinuteur || outils.menuExport || outils.ensemble || demandeQuitter || dialogueRec || tiroirPoints || reglagesPoints)
+  const [barreActive] = useInactivite(!!outils.texte || outils.palette || outils.nuancier || outils.menuFond || !!outils.menuGabarit || outils.menuMinuteur || outils.menuExport || outils.ensemble || demandeQuitter || dialogueRec || tiroirPoints || reglagesPoints)
   const pagesEcrites = usePagesEcrites(projection, ann.annotations)
   const surEcrire = useCallback(() => setOutils(replierPalettes), [])
   const atelierPlein = useAtelierPlein(projection)
@@ -550,6 +553,7 @@ function VueDiapos({
     blanc: basculerBlanc,
     ensemble: () => setOutils((o) => ({ ...o, ensemble: !o.ensemble })),
     stylo: () => setOutils(basculerStylo),
+    texte: () => setOutils(basculerTexte),
     fluo: () => setOutils(basculerFluo),
     compas: () => setOutils(basculerCompas),
     equerre: () => magasin.equerre({ visible: !magasin.lire().equerre.visible }),
@@ -783,6 +787,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
     blanc: basculerBlanc,
     ensemble: () => setOutils((o) => ({ ...o, ensemble: !o.ensemble })),
     stylo: () => setOutils(basculerStylo),
+    texte: () => setOutils(basculerTexte),
     fluo: () => setOutils(basculerFluo),
     compas: () => setOutils(basculerCompas),
     equerre: () => magasin.equerre({ visible: !magasin.lire().equerre.visible }),
@@ -894,6 +899,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
               >
                 <Pictogramme nom="crayon" />
               </button>
+              <BoutonTexte outils={outils} setOutils={setOutils} />
               <BoutonsInstruments outils={outils} setOutils={setOutils} magasin={magasin} />
               <BoutonCopier projection={projection} outils={outils} setOutils={setOutils} />
             </span>
