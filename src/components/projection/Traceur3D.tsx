@@ -65,13 +65,25 @@ function modifier(annotations: MagasinAnnotations, cle: string, f: (e: Espace) =
 // ---------- scène SVG (écran et export) ----------
 
 const CADRE_PLEIN: Cadre = CADRE_VUE
+/** Zone utile mesurée à l'écran (px de la diapo) : bas de la petite barre, haut de la barre des vues. */
+export type ZoneUtile = { haut: number; bas: number }
+/**
+ * Cadre de la vue simple. `zone` : la figure se cadre SOUS la petite barre et AU-DESSUS de la barre des vues (zone utile =
+ * page moins les barres), même sur un écran très bas où les barres prennent une grande part de la diapo ; sans barre
+ * (export, écran de la classe) : `CADRE_VUE`.
+ */
+export function cadreVue(zone?: ZoneUtile): Cadre {
+  if (!zone) return CADRE_VUE
+  const y = Math.max(CADRE_VUE.y, Math.min(zone.haut + 12, H / 2 - 100))
+  return { ...CADRE_VUE, y, h: Math.max(160, Math.min(CADRE_VUE.y + CADRE_VUE.h, zone.bas - 36) - y) }
+}
 /** « Les quatre » : quatre cadres sous la petite barre, au-dessus de la barre des vues. */
-function cadresQuatre(): Cadre[] {
-  const haut = 78
-  const bas = 112
+function cadresQuatre(zone?: ZoneUtile): Cadre[] {
+  const haut = zone ? Math.max(78, Math.min(zone.haut + 10, H / 2 - 100)) : 78
+  const bas = zone ? Math.max(112, H - zone.bas + 10) : 112
   const g = 14
   const w = (L - 3 * g - 20) / 2
-  const h = (H - haut - bas - g) / 2
+  const h = Math.max(90, (H - haut - bas - g) / 2)
   return [0, 1, 2, 3].map((i) => ({ x: 10 + g + (i % 2) * (w + g), y: haut + Math.floor(i / 2) * (h + g), w, h }))
 }
 
@@ -103,7 +115,20 @@ function Primitives({ prims }: { prims: Primitive[] }) {
             </g>
           )
         return (
-          <text key={i} x={p.p[0]} y={p.p[1]} fill={p.couleur} fontSize={p.taille} fontStyle={p.italique ? 'italic' : undefined} fontWeight={p.gras ? 700 : undefined} textAnchor={p.ancre ?? 'start'} className={p.italique ? 'espace-lettre' : 'espace-nombre'} data-role={p.role}>
+          <text
+            key={i}
+            x={p.p[0]}
+            y={p.p[1]}
+            fill={p.couleur}
+            fontSize={p.taille}
+            fontStyle={p.italique ? 'italic' : undefined}
+            fontWeight={p.gras ? 700 : p.sans ? 600 : undefined}
+            textAnchor={p.ancre ?? 'start'}
+            className={p.italique ? 'espace-lettre' : p.sans ? 'espace-texte' : 'espace-nombre'}
+            data-role={p.role}
+            transform={p.angle ? `rotate(${p.angle.toFixed(2)} ${p.p[0]} ${p.p[1]})` : undefined}
+            {...(p.long ? { stroke: '#fbfaf7', strokeWidth: 5, strokeLinejoin: 'round' as const, paintOrder: 'stroke' } : {})}
+          >
             {p.texte.startsWith('→') ? (
               <>
                 <tspan className="espace-fleche-nom" dy={-0} dx={0}>
@@ -128,16 +153,17 @@ function Primitives({ prims }: { prims: Primitive[] }) {
 }
 
 /** Scène d'une page « Espace » : la vue choisie, ou les quatre vues dans quatre cadres. Même composant à l'export. */
-export function SceneEspaceSvg({ espace, vue, page }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche }) {
+export function SceneEspaceSvg({ espace, vue, page, bas }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche; bas?: ZoneUtile }) {
   const e = espace ?? nouvelEspace('vide')
   const vues = useMemo(() => {
-    if (vue.mode !== 'quatre') return [{ cadre: CADRE_PLEIN, sc: scene(e, vue.mode, vue, CADRE_PLEIN), titre: null as null | { titre: string; sous?: string } }]
-    return cadresQuatre().map((c, i) => {
+    const plein = cadreVue(bas)
+    if (vue.mode !== 'quatre') return [{ cadre: plein, sc: scene(e, vue.mode, vue, plein), titre: null as null | { titre: string; sous?: string } }]
+    return cadresQuatre(bas).map((c, i) => {
       const def = CADRES_QUATRE[i]
       const inner = { x: c.x + 8, y: c.y + 30, w: c.w - 16, h: c.h - 36 }
       return { cadre: c, sc: scene(e, def.mode, { ...vue, zoom: vue.zoom * 0.92 }, inner, { etiquettes: def.mode === 'cavaliere' }), titre: { titre: def.titre, sous: def.sous } }
     })
-  }, [e, vue])
+  }, [e, vue, bas])
   const principale = vues[0].sc
   return (
     <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id}>
@@ -218,6 +244,29 @@ export function CalqueEspace({
   const doigts = useRef(new Map<number, P2>())
   const pince = useRef<{ d0: number; z0: number } | null>(null)
   const actif = outils.stylo
+  // Petite barre et barre des vues (même scène : plein écran ou zone du professeur) : la figure se cadre entre les deux,
+  // bords mesurés en px de la diapo (les barres ont une taille fixe à l'écran : sur un écran bas, elles prennent une plus
+  // grande part de la diapo).
+  const fond = useRef<HTMLDivElement>(null)
+  const [bas, setBas] = useState<ZoneUtile | undefined>(undefined)
+  useEffect(() => {
+    const mesurer = () => {
+      const f = fond.current
+      if (!f) return
+      const zone: ParentNode = f.closest('.prof-scene-zone') ?? document
+      const r = zone.querySelector('.espace-vues')?.getBoundingClientRect()
+      const t = zone.querySelector('.projection-blanc-barre')?.getBoundingClientRect()
+      const z = r && r.height > 0 ? { bas: Math.round(versDiapo(r.left, r.top)[1]), haut: t && t.height > 0 ? Math.round(versDiapo(t.left, t.bottom)[1]) : 0 } : undefined
+      setBas((v) => (v && z && Math.abs(v.bas - z.bas) < 2 && Math.abs(v.haut - z.haut) < 2 ? v : v === z ? v : z))
+    }
+    mesurer()
+    const minuterie = window.setInterval(mesurer, 500)
+    window.addEventListener('resize', mesurer)
+    return () => {
+      window.clearInterval(minuterie)
+      window.removeEventListener('resize', mesurer)
+    }
+  }, [versDiapo])
   // Molette : zoom (écouteur natif non passif : la page ne défile pas).
   useEffect(() => {
     const el = calque.current
@@ -302,20 +351,20 @@ export function CalqueEspace({
   const poignees = useMemo(() => {
     if (!espace || vue.mode === 'quatre' || actif) return []
     const r = resoudre(espace)
-    const sc = scene(espace, vue.mode, vue, CADRE_PLEIN)
+    const sc = scene(espace, vue.mode, vue, cadreVue(bas))
     return espace.objets
       .filter((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))
       .map((o) => {
         const sa = r.surArete.get(o.nom)!
         return { o, a: sc.ecran(r.points.get(sa.a)!), b: sc.ecran(r.points.get(sa.b)!), p: sc.ecran(r.points.get(o.nom)!) }
       })
-  }, [espace, vue, actif])
+  }, [espace, vue, actif, bas])
   const rayon = Math.max(22, echelle > 0 ? 22 / echelle : 22)
 
   return (
     <>
-      <div className="espace-fond" aria-hidden={false}>
-        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} />
+      <div ref={fond} className="espace-fond" aria-hidden={false}>
+        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} bas={bas} />
       </div>
       {!actif && (
         <div

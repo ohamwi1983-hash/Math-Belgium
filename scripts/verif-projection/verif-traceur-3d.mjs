@@ -65,6 +65,65 @@ const posRole = (p, role) =>
     const c = e.querySelector('circle:last-of-type') ?? e.querySelector('line')
     return c.tagName === 'circle' ? [Number(c.getAttribute('cx')), Number(c.getAttribute('cy'))] : [Number(c.getAttribute('x1')), Number(c.getAttribute('y1'))]
   })
+/** Figure (arêtes, points, noms des sommets / points, section) disjointe de la barre des vues ? Renvoie les rôles fautifs. */
+const surLaBarre = (p, barreSel = '.espace-vues') =>
+  p.evaluate((barreSel) => {
+    const barre = document.querySelector(barreSel)?.getBoundingClientRect()
+    if (!barre) return [`pas de ${barreSel}`]
+    const sel = '.espace-svg [data-role^="arete-"], .espace-svg [data-role^="sommet-"], .espace-svg [data-role^="point-"], .espace-svg [data-role^="nom-"]:not([data-role^="nom-axe"]), .espace-svg [data-role="section"]'
+    return [...document.querySelectorAll(sel)]
+      .filter((e) => {
+        const r = e.getBoundingClientRect()
+        return r.width + r.height > 0 && r.left < barre.right && barre.left < r.right && r.top < barre.bottom && barre.top < r.bottom
+      })
+      .map((e) => e.getAttribute('data-role'))
+  }, barreSel)
+/**
+ * Étiquettes de la scène en quadrilatères (unités du SVG ; texte tourné compris) et chevauchements : étiquette de point ×
+ * droite / vecteur tracés, étiquette de point × autre étiquette, étiquette « droite d'intersection » × tout autre texte.
+ */
+const chevauchements = (p) =>
+  p.evaluate(() => {
+    const svg = document.querySelector('.espace-svg')
+    const quad = (t) => {
+      const b = t.getBBox()
+      const m = /rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform') ?? '')
+      const c = [[b.x + 1.5, b.y + 1.5], [b.x + b.width - 1.5, b.y + 1.5], [b.x + b.width - 1.5, b.y + b.height - 1.5], [b.x + 1.5, b.y + b.height - 1.5]]
+      if (!m) return c
+      const [a, ox, oy] = [(Number(m[1]) * Math.PI) / 180, Number(m[2]), Number(m[3])]
+      return c.map(([x, y]) => [ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a), oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a)])
+    }
+    const separes = (A, B) => {
+      for (const P of [A, B])
+        for (let i = 0; i < P.length; i++) {
+          const [x1, y1] = P[i]
+          const [x2, y2] = P[(i + 1) % P.length]
+          const n = [y2 - y1, x1 - x2]
+          const pa = A.map(([x, y]) => x * n[0] + y * n[1])
+          const pb = B.map(([x, y]) => x * n[0] + y * n[1])
+          if (Math.max(...pa) <= Math.min(...pb) || Math.max(...pb) <= Math.min(...pa)) return true
+        }
+      return false
+    }
+    const textes = [...svg.querySelectorAll('text[data-role]')].filter((t) => t.textContent.trim() && t.getBBox().width > 0)
+    const estPoint = (r) => /^(sommet-|nom-section$)/.test(r) || (/^nom-/.test(r) && !/^nom-(axe|droite|vecteur|plan|intersection|appui)/.test(r))
+    const pts = textes.filter((t) => estPoint(t.getAttribute('data-role'))).map((t) => ({ r: `${t.getAttribute('data-role')}:${t.textContent}`, q: quad(t) }))
+    const inter = textes.filter((t) => t.getAttribute('data-role') === 'nom-intersection').map((t) => ({ r: t.textContent, q: quad(t), el: t }))
+    const autres = textes.map((t) => ({ el: t, r: `${t.getAttribute('data-role')}:${t.textContent}`, q: quad(t) }))
+    const fautes = []
+    // Droites et vecteurs tracés : chaque trait vu comme un quadrilatère mince (épaisseur du trait).
+    const traits = [...svg.querySelectorAll('[data-role^="droite-"] line, [data-role^="vecteur-"] line')].map((l) => {
+      const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((k) => Number(l.getAttribute(k)))
+      const e = Number(l.getAttribute('stroke-width')) / 2
+      const lg = Math.hypot(x2 - x1, y2 - y1) || 1
+      const [nx, ny] = [(-(y2 - y1) / lg) * e, ((x2 - x1) / lg) * e]
+      return { r: l.parentElement.getAttribute('data-role'), q: [[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]] }
+    })
+    for (const a of pts) for (const t of traits) if (!separes(a.q, t.q)) fautes.push(`${a.r} × ${t.r}`)
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (!separes(pts[i].q, pts[j].q)) fautes.push(`${pts[i].r} × ${pts[j].r}`)
+    for (const a of inter) for (const o of autres) if (o.el !== a.el && !separes(a.q, o.q)) fautes.push(`intersection × ${o.r}`)
+    return { fautes, points: pts.length, intersections: inter.map((a) => a.r) }
+  })
 async function capturer(p, nom) {
   await capture(p, CAPTURES, `${nom}-panneau`)
   await p.locator('.blanc-3d').first().click()
@@ -157,6 +216,14 @@ try {
   verifier(((await page.locator('.espace-dims').textContent()) ?? '').includes('ABCDEFGH'), 'Cube ABCDEFGH, arête 4')
   for (const s of ['I milieu de [AB]', 'J milieu de [BC]', 'K milieu de [CG]']) await placer(page, s, { champ: 0 })
   verifier((await page.locator('.espace-plan').inputValue()) === 'IJK', 'Plan proposé : IJK (les trois derniers points)')
+  // Correctif P4 (30/11/2026) : étiquettes des points placées hors des droites et des autres étiquettes (A′ sur d).
+  const ch1 = await chevauchements(page)
+  verifier(ch1.points >= 12 && ch1.fautes.length === 0, `Étiquettes des points : aucune sur une droite / un vecteur ni sur une autre étiquette (${ch1.points} étiquettes ; ${ch1.fautes.join(' · ') || 'rien'})`)
+  const [pa, ea] = [await posRole(page, "point-A'"), await posRole(page, "nom-A'")]
+  verifier(Math.hypot(ea[0] - pa[0], ea[1] - pa[1]) < 70, `A′ : étiquette près de son point (${Math.round(Math.hypot(ea[0] - pa[0], ea[1] - pa[1]))} px)`)
+  // Correctif P4 : la figure se cadre au-dessus de la barre des vues (1 280 × 720).
+  const barre1 = await surLaBarre(page)
+  verifier(barre1.length === 0, `1 280 × 720 : solide, points et noms au-dessus de la barre des vues (${barre1.join(',') || 'rien dessous'})`)
   await page.getByLabel('Section par le plan').check()
   await page.waitForTimeout(300)
   verifier((await roles(page, 'section')).length === 1, 'Section d’un coup : coloriée')
@@ -218,6 +285,8 @@ try {
   await page.waitForTimeout(300)
   verifier((await page.locator('.espace-titre-vue').allTextContents()).join(',') === 'CAVALIÈRE,FACE,DESSUS,CÔTÉ DROIT', 'Les quatre : cavalière, face, dessus, côté droit')
   verifier((await page.locator('.espace-svg [data-role="section"]').count()) === 4, 'Les quatre : la section dans chaque vue')
+  const barre4 = await surLaBarre(page)
+  verifier(barre4.length === 0, `Les quatre : figures au-dessus de la barre des vues (${barre4.join(',') || 'rien dessous'})`)
   await capturer(page, '5-les-quatre')
   await page.locator('.espace-vue', { hasText: 'cavalière' }).click()
 
@@ -289,9 +358,26 @@ await ctx.close()
     verifier(/sécants/.test(t12) && /\(1;0;2\)/.test(t12.replace(/\s+/g, '')) && /\(0;1;[−-]1\)/.test(t12.replace(/\s+/g, '')), `π₁ et π₂ : sécants selon (1 ; 0 ; 2) + k(0 ; 1 ; −1) (${t12.replace(/\s+/g, ' ').slice(0, 120)})`)
     verifier(cartes.some((t) => /parallèles/.test(t)), 'π₁ et π₃ : parallèles')
     verifier((await roles(p6, 'intersection-droite')).length === 2, 'Droites d’intersection surlignées (π₁ ∩ π₂, π₂ ∩ π₃)')
+    // Correctif P4 : « droite d'intersection » écrite le long de chaque droite surlignée, sans chevauchement.
+    const ch6 = await chevauchements(p6)
+    verifier(ch6.intersections.length === 2 && ch6.intersections.every((t) => t === 'droite d’intersection'), `Étiquette « droite d’intersection » sur chaque droite surlignée (${ch6.intersections.join(' · ')})`)
+    verifier(ch6.fautes.length === 0, `Étiquettes « droite d’intersection » : aucun chevauchement (${ch6.fautes.join(' · ') || 'rien'})`)
+    const lelong = await p6.evaluate(() => {
+      const t = document.querySelector('.espace-svg [data-role="nom-intersection"]')
+      const l = document.querySelector('.espace-svg [data-role="intersection-droite"] line')
+      const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((k) => Number(l.getAttribute(k)))
+      const ang = Number(/rotate\(([-\d.]+)/.exec(t.getAttribute('transform') ?? '')?.[1] ?? 0)
+      const dl = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
+      const ecart = Math.abs((((ang - dl) % 180) + 270) % 180 - 90)
+      const [x, y] = [Number(t.getAttribute('x')), Number(t.getAttribute('y'))]
+      const d = Math.abs((x2 - x1) * (y1 - y) - (x1 - x) * (y2 - y1)) / Math.hypot(x2 - x1, y2 - y1)
+      return { ecart, d }
+    })
+    verifier(lelong.ecart < 1 && lelong.d < 75, `Étiquette parallèle à la droite surlignée et tout près (écart ${lelong.ecart.toFixed(1)}°, ${Math.round(lelong.d)} px)`)
     await c12.click()
     await p6.waitForTimeout(200)
     verifier((await roles(p6, 'intersection-droite')).length === 1 && ((await c12.textContent()) ?? '').includes('toucher pour montrer'), 'Carte cachée d’un clic : la classe cherche d’abord (intersection retirée)')
+    verifier((await roles(p6, 'nom-intersection')).length === 1, 'Carte cachée : son étiquette « droite d’intersection » est cachée aussi')
     await c12.click()
     await onglet(p6, 'Objets')
     await placer(p6, '(x ; y ; z) = (2 ; 1 ; 3) + k(1 ; 2 ; −1)')
@@ -328,6 +414,15 @@ await ctx.close()
     const w = (await pb.locator('.projection-palette--espace').boundingBox()).width
     verifier(w <= 870 * 0.55 + 1, `870 × 400 : panneau ≤ 55 % (${Math.round(w)} px)`)
     verifier(await dansFenetre(pb, '.espace-vues'), '870 × 400 : barre des vues dans la fenêtre')
+    await pb.waitForTimeout(700)
+    const barreB = await surLaBarre(pb)
+    verifier(barreB.length === 0, `870 × 400 : le cube se cadre au-dessus de la barre des vues (${barreB.join(',') || 'rien dessous'})`)
+    await placer(pb, 'I milieu de [EF]')
+    const barreB2 = await surLaBarre(pb)
+    verifier(barreB2.length === 0 && (await roles(pb, 'point-I')).length === 1, `870 × 400 : objets posés au-dessus de la barre des vues (${barreB2.join(',') || 'rien dessous'})`)
+    const sousPetite = await surLaBarre(pb, '.projection-blanc-barre')
+    verifier(sousPetite.length === 0, `870 × 400 : figure sous la petite barre, jamais dessous (${sousPetite.join(',') || 'rien'})`)
+    await capture(pb, CAPTURES, '7b-ecran-bas-objets')
     await capture(pb, CAPTURES, '7-ecran-bas')
   } catch (e) {
     console.error(e)

@@ -739,7 +739,11 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   doigt SANS outil = tourner (un simple toucher ne fait rien et ne passe pas à la diapo suivante), départ de la vue libre la plus proche de la vue figée, `anglesDepuis`), face (le long de x),
   dessus, côté droit (deux sommets l'un derrière l'autre : un seul nom « E, H »), « les quatre » (quatre cadres, la section dans
   chacun, noms seulement dans la cavalière, comme la maquette) ; vue simple dans `CADRE_VUE` (sous la petite barre, au-dessus de
-  la barre des vues, un peu à droite : le panneau est à gauche ; poignées et export dans le même cadre) ; zoom : molette, deux doigts, − / +. Mise à
+  la barre des vues, un peu à droite : le panneau est à gauche ; poignées et export dans le même cadre). À l'écran, la ZONE
+  UTILE est mesurée (`CalqueEspace` → `cadreVue(zone)`, `ZoneUtile` : bas de `.projection-blanc-barre`, haut de `.espace-vues`,
+  en px de la diapo, relu toutes les 500 ms et au redimensionnement) : la figure se cadre entre les deux barres (bas du cadre =
+  haut de la barre des vues − 36, place des noms), « les quatre » aussi — sur un écran très bas (870 × 400) les barres, de
+  taille fixe à l'écran, prennent une grande part de la diapo ; sans barre (export, écran de la classe) : `CADRE_VUE` ; zoom : molette, deux doigts, − / +. Mise à
   l'échelle par la sphère englobante : rien ne saute pendant la rotation. **Saisie libre** (jamais filtrée, seul
   `normaliserSigneMoins`, aperçu KaTeX, message clair et saisie gardée) : « A(2 ; 1 ; 3) », « vecteur u(1 ; 2 ; −1) », « vecteur
   AB », « droite AB », « (AB) », « d : A + k·u », « (x ; y ; z) = (2 ; 1 ; 3) + k(1 ; 2 ; −1) », « plan ABC », « π1 : x + y + z = 3 »
@@ -754,7 +758,17 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   gradués + sol quadrillé (cachés d'office quand un solide est posé, case « Axes du repère »), plans translucides coupés à la
   boîte du repère (chacun sa couleur, œil pour cacher), arêtes cachées en pointillé (faces dont la normale ne regarde pas
   l'observateur), droites coupées à la boîte et découpées vu / caché par le solide, vecteurs à vraie pointe (depuis le point de
-  la droite qui les utilise), pointillés de lecture des coordonnées, lettres en KaTeX_Math italique. **Positions relatives**
+  la droite qui les utilise), pointillés de lecture des coordonnées, lettres en KaTeX_Math italique. **Placement des
+  étiquettes** (`placerEtiquettes`, dernière passe de `scene()`, correctif du 30/11/2026 : A′ touchait d) : chaque nom de point
+  (sommets, points posés, sommets de la section ; champ `de` de la primitive) garde sa place de départ si elle est libre, sinon
+  la plus libre de 32 places autour du point — coût : segment traversé (arête, droite, vecteur, axe : 100 ; lecture / appui 25 ;
+  bord de plan 15 ; sol 1), point ou autre texte recouvert (100), hors du cadre (60), plus un petit écart à la direction de
+  départ ; les noms déjà placés deviennent des obstacles. **Droite d'intersection de deux plans** : étiquette « droite
+  d’intersection » (sans empattement, 22 px, liseré clair) — ou le nom d'une droite posée confondue avec elle — écrite LE LONG
+  de la droite surlignée (texte tourné, champ `long`, lu de gauche à droite), placée après les noms de points : 11 positions le
+  long × 2 côtés × 3 distances, puis 80 % de la taille ; chevaucher un texte coûte 1 000, chaque obstacle compté une fois (le
+  texte tourné est découpé en cellules dont les boîtes droites couvrent tout le rectangle) ; cachée avec la carte
+  (`masquees`), absente des petites vues des « quatre ». **Positions relatives**
   (onglet Positions, `cartesPositions`) : chaque paire de droites / plans montrés — plans sécants (droite écrite
   « (1 ; 0 ; 2) + k(0 ; 1 ; −1) » : direction entière première, une coordonnée nulle), parallèles (distincts), confondus ; droite
   et plan : point de percée (exact : fractions), parallèles, droite dans le plan ; deux droites : sécantes, parallèles,
@@ -776,7 +790,11 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   renommage A′) et `verif-traceur-3d.mjs` (70 vérifications, dsf 3 : menu, panneau, vues, rotation, zoom, objets, 4e sans équations, cube, section
   d'un coup / face par face, P glissé + Ctrl+Z, les quatre, cibles, rechargement, PowerPoint / PDF, plans et positions en 6e,
   870 × 400, deux écrans) ; suites d'avant relancées (`verif-gabarits-p1` compte maintenant « Espace (3D) » en dernier et
-  trois pastilles « nouveau »).
+  trois pastilles « nouveau »). Correctifs du 30/11/2026 (81 vérifications) : figure (arêtes, points, noms, section) disjointe
+  de la barre des vues en 1 280 × 720 (vue simple et les quatre) et en 870 × 400 (cube, puis un point posé), et de la petite
+  barre en 870 × 400 ; aucune étiquette de point sur une droite / un vecteur ni sur une autre étiquette (cube + A′ + d + u + I,
+  J, K, quadrilatères tournés comparés par SAT), A′ près de son point ; deux « droite d’intersection » (π₁ ∩ π₂, π₂ ∩ π₃) sans
+  chevauchement, parallèles à leur droite et à moins de 75 px, la carte cachée cache son étiquette.
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre

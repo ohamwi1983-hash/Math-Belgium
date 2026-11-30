@@ -92,3 +92,4 @@
 @media (prefers-reduced-motion: reduce) { .espace-vues-zone { transition: none; } }
 .blanc-3d { font: 700 15px var(--sans); }
 .blanc-3d.actif { background: #182430; color: #fff; }
+.espace-texte { font-family: var(--sans, system-ui, sans-serif); }

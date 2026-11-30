@@ -1098,7 +1098,25 @@ export type Primitive =
   | { k: 'poly'; pts: P2[]; fill: string; opacite: number; stroke?: string; ep?: number; role: string }
   | { k: 'seg'; a: P2; b: P2; stroke: string; ep: number; cache?: boolean; fleche?: boolean; role: string; tirets?: string }
   | { k: 'pt'; p: P2; couleur: string; r: number; cache?: boolean; role: string; nom?: string; anneau?: boolean }
-  | { k: 'txt'; p: P2; texte: string; couleur: string; taille: number; italique?: boolean; ancre?: 'start' | 'middle' | 'end'; role: string; gras?: boolean }
+  | {
+      k: 'txt'
+      p: P2
+      texte: string
+      couleur: string
+      taille: number
+      italique?: boolean
+      ancre?: 'start' | 'middle' | 'end'
+      role: string
+      gras?: boolean
+      /** Étiquette d'un point : le point nommé (placée par `placerEtiquettes` là où elle ne touche rien). */
+      de?: P2
+      /** Étiquette écrite le long d'un segment (droite d'intersection) : placée et tournée par `placerEtiquettes`. */
+      long?: [P2, P2]
+      /** Rotation (degrés, autour de `p`). */
+      angle?: number
+      /** Texte courant (pas une lettre de math) : police sans empattement, liseré clair. */
+      sans?: boolean
+    }
 
 export interface Cadre {
   x: number
@@ -1293,7 +1311,19 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
     if (masquees.has(c.cle)) continue
     if (c.position.sorte === 'secants-droite') {
       const seg = droiteDansBoite(c.position.droite, lo, hi)
-      if (seg) prims.push({ k: 'seg', a: ecran(seg[0]), b: ecran(seg[1]), stroke: COULEURS_ESPACE.intersection, ep: 7, role: 'intersection-droite' })
+      if (seg) {
+        const [a, b] = [ecran(seg[0]), ecran(seg[1])]
+        prims.push({ k: 'seg', a, b, stroke: COULEURS_ESPACE.intersection, ep: 7, role: 'intersection-droite' })
+        // Étiquette le long de la droite surlignée : le nom d'une droite posée confondue avec elle, sinon « droite d'intersection ».
+        const inter = c.position.droite
+        const meme = e.objets.find((o) => o.sorte === 'droite' && !o.cache && r.droites.has(o.id) && positionDroites(r.droites.get(o.id)!, inter).sorte === 'confondus')
+        const nom = meme && meme.sorte === 'droite' ? ('par' in meme.def ? `(${meme.def.par.join('')})` : meme.nom) : null
+        prims.push(
+          nom
+            ? { k: 'txt', p: a, texte: nom, couleur: COULEURS_ESPACE.intersection, taille: 28, italique: true, ancre: 'middle', role: 'nom-intersection', long: [a, b] }
+            : { k: 'txt', p: a, texte: 'droite d’intersection', couleur: COULEURS_ESPACE.intersection, taille: 22, ancre: 'middle', role: 'nom-intersection', long: [a, b], sans: true },
+        )
+      }
     } else if (c.position.sorte === 'secants-point') prims.push({ k: 'pt', p: ecran(c.position.point), couleur: COULEURS_ESPACE.intersection, r: 7, anneau: true, role: 'intersection-point' })
   }
 
@@ -1316,17 +1346,17 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
     const surSolide = r.surArete.has(o.nom) || ('milieu' in o.def && s && s.sommets[o.def.milieu[0]] && s.sommets[o.def.milieu[1]])
     const couleur = surSolide ? COULEURS_ESPACE.section : o.couleur
     prims.push({ k: 'pt', p: ecran(p), couleur, r: 7, cache, role: `point-${o.nom}`, nom: o.nom })
-    prims.push(centreS && surSolide ? etiquette(ecran, p, centreS, o.nom, couleur, `nom-${o.nom}`) : { k: 'txt', p: [ecran(p)[0] - 22, ecran(p)[1] - 16], texte: o.nom, couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-${o.nom}` })
+    prims.push(centreS && surSolide ? etiquette(ecran, p, centreS, o.nom, couleur, `nom-${o.nom}`) : { k: 'txt', p: [ecran(p)[0] - 22, ecran(p)[1] - 16], texte: o.nom, couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-${o.nom}`, de: ecran(p) })
   }
   // Vues de face, de dessus, de côté : deux sommets l'un derrière l'autre ont la même place — un seul nom « E, H » (ou
   // aucun nom dans les petites vues des « quatre », comme la maquette).
   let finales = prims
-  if (options.etiquettes === false) finales = prims.filter((p) => !(p.k === 'txt' && p.italique && !p.role.startsWith('nom-axe')))
+  if (options.etiquettes === false) finales = prims.filter((p) => !(p.k === 'txt' && ((p.italique && !p.role.startsWith('nom-axe')) || p.long)))
   else if (mode === 'face' || mode === 'dessus' || mode === 'cote') {
     const vus: Extract<Primitive, { k: 'txt' }>[] = []
     finales = []
     for (const p of prims) {
-      if (p.k !== 'txt' || !p.italique || p.role.startsWith('nom-axe')) {
+      if (p.k !== 'txt' || !p.italique || p.role.startsWith('nom-axe') || p.long) {
         finales.push(p)
         continue
       }
@@ -1340,7 +1370,154 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
       finales.push(copie)
     }
   }
-  return { prims: finales, ecran, section, etapes, noms, nature }
+  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature }
+}
+
+// ---------- placement des étiquettes (points, droite d'intersection) ----------
+
+type Boite = [number, number, number, number]
+type Txt = Extract<Primitive, { k: 'txt' }>
+/** Largeur estimée d'un texte (px) : lettres de math italiques ou texte courant. */
+export function largeurTexte(t: string, taille: number, sans = false): number {
+  let w = 0
+  for (const ch of t) w += ' ,′’\''.includes(ch) ? 0.32 : /[A-Z]/.test(ch) ? 0.72 : /\d/.test(ch) ? 0.45 : sans ? 0.57 : 0.56
+  return w * taille
+}
+/** Boîte (x0, y0, x1, y1) d'un texte droit dont la ligne de base passe par `p`. */
+export function boiteTexte(t: Pick<Txt, 'p' | 'texte' | 'taille' | 'ancre' | 'sans' | 'italique'>, p: P2 = t.p): Boite {
+  const w = !t.italique && !t.sans ? t.texte.length * 0.62 * t.taille : largeurTexte(t.texte, t.taille, t.sans)
+  const x0 = t.ancre === 'middle' ? p[0] - w / 2 : t.ancre === 'end' ? p[0] - w : p[0]
+  return [x0, p[1] - (t.italique || t.sans ? 0.8 : 0.98) * t.taille, x0 + w, p[1] + (t.italique || t.sans ? 0.2 : 0.28) * t.taille]
+}
+const seCoupent = (a: Boite, b: Boite) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+const gonfler = (b: Boite, m: number): Boite => [b[0] - m, b[1] - m, b[2] + m, b[3] + m]
+/** Le segment [a, b] traverse-t-il la boîte (Liang–Barsky) ? */
+export function segmentCoupeBoite(a: P2, b: P2, [x0, y0, x1, y1]: Boite): boolean {
+  let t0 = 0
+  let t1 = 1
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  const bords: [number, number][] = [
+    [-dx, a[0] - x0],
+    [dx, x1 - a[0]],
+    [-dy, a[1] - y0],
+    [dy, y1 - a[1]],
+  ]
+  for (const [p, q] of bords) {
+    if (Math.abs(p) < 1e-12) {
+      if (q < 0) return false
+      continue
+    }
+    const t = q / p
+    if (p < 0) t0 = Math.max(t0, t)
+    else t1 = Math.min(t1, t)
+    if (t0 > t1) return false
+  }
+  return true
+}
+
+/**
+ * Étiquettes des points (sommets, points posés, sommets de la section) et des droites d'intersection de deux plans : pour
+ * chacune, plusieurs places essayées autour du point (ou le long de la droite surlignée), la plus libre gardée — ni sur un
+ * segment (arête, droite, vecteur, axe), ni sur un point, ni sur une autre étiquette, ni hors du cadre. La place de départ
+ * est gardée quand elle est libre (rien ne bouge sans raison).
+ */
+export function placerEtiquettes(prims: Primitive[], cadre: Cadre): Primitive[] {
+  const segs: { a: P2; b: P2; m: number; poids: number }[] = []
+  const boites: Boite[] = []
+  for (const p of prims) {
+    if (p.k === 'seg') segs.push({ a: p.a, b: p.b, m: p.ep / 2 + 3, poids: p.role === 'sol' ? 1 : p.role === 'lecture' || p.role === 'appui' ? 25 : 100 })
+    else if (p.k === 'poly' && p.ep) p.pts.forEach((q, i) => segs.push({ a: q, b: p.pts[(i + 1) % p.pts.length], m: 2, poids: 15 }))
+    else if (p.k === 'pt') boites.push(gonfler([p.p[0], p.p[1], p.p[0], p.p[1]], p.r + (p.anneau ? 8 : 0) + 2))
+    else if (p.k === 'txt' && !p.de && !p.long) boites.push(boiteTexte(p))
+  }
+  const cout = (morceaux: Boite[], propre = -1, poidsTexte = 100) => {
+    // Chaque obstacle compte une fois par étiquette (même touché par plusieurs morceaux d'un texte tourné).
+    let c = 0
+    for (let i = 0; i < segs.length; i++) if (i !== propre && morceaux.some((bt) => segmentCoupeBoite(segs[i].a, segs[i].b, gonfler(bt, segs[i].m)))) c += segs[i].poids
+    for (const o of boites) if (morceaux.some((bt) => seCoupent(bt, gonfler(o, 3)))) c += poidsTexte
+    if (morceaux.some((bt) => bt[0] < cadre.x - 10 || bt[2] > cadre.x + cadre.w + 10 || bt[1] < cadre.y - 10 || bt[3] > cadre.y + cadre.h + 10)) c += 60
+    return c
+  }
+  const sortie = prims.slice()
+  const indices = (f: (t: Txt) => unknown) => [...prims.keys()].filter((i) => prims[i].k === 'txt' && f(prims[i] as Txt))
+  // Points d'abord (petites étiquettes), droites d'intersection ensuite (elles évitent les noms déjà posés).
+  for (const i of [...indices((t) => t.de), ...indices((t) => t.long)]) {
+    const t = prims[i] as Txt
+    if (t.de) {
+      const pt = t.de
+      const b0 = boiteTexte(t)
+      const w = b0[2] - b0[0]
+      const h = b0[3] - b0[1]
+      const [cx0, cy0] = [(b0[0] + b0[2]) / 2, (b0[1] + b0[3]) / 2]
+      const pref = Math.atan2(cy0 - pt[1], cx0 - pt[0])
+      const essais: { p: P2; pen: number }[] = [{ p: t.p, pen: 0 }]
+      for (const k of [1, 1.5])
+        for (let j = 0; j < 16; j++) {
+          const a = (j * Math.PI) / 8
+          const cx = pt[0] + Math.cos(a) * (w / 2 + 13) * k
+          const cy = pt[1] + Math.sin(a) * (h / 2 + 10) * k
+          const ecart = Math.abs(((a - pref + 3 * Math.PI) % (2 * Math.PI)) - Math.PI)
+          essais.push({ p: [t.p[0] + cx - cx0, t.p[1] + cy - cy0], pen: 1 + ecart * 4 + (k > 1 ? 6 : 0) })
+        }
+      let mieux = essais[0]
+      let cm = Infinity
+      for (const es of essais) {
+        const c = cout([boiteTexte(t, es.p)]) + es.pen
+        if (c < cm) [cm, mieux] = [c, es]
+      }
+      sortie[i] = { ...t, p: mieux.p }
+      boites.push(boiteTexte(t, mieux.p))
+      continue
+    }
+    const [a, b] = t.long!
+    const lg = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (lg < 1) {
+      sortie[i] = { ...t, texte: '' }
+      continue
+    }
+    // Sens de lecture : de gauche à droite.
+    let ux = (b[0] - a[0]) / lg
+    let uy = (b[1] - a[1]) / lg
+    if (ux < 0 || (Math.abs(ux) < 1e-9 && uy > 0)) [ux, uy] = [-ux, -uy]
+    const propre = segs.findIndex((s) => s.a === a && s.b === b)
+    let mieux: { c: P2; bs: Boite[]; taille: number } | null = null
+    let cm = Infinity
+    // Figure chargée (axes, graduations, autre droite tout près) : un peu plus loin de la droite, toujours parallèle, puis
+    // un peu plus petit — jamais sur un autre texte quand une place existe.
+    for (const [z, taille] of [t.taille, Math.round(t.taille * 0.8)].entries()) {
+      const w = largeurTexte(t.texte, taille, t.sans)
+      const h = taille * 1.2
+      // Le texte tourné est découpé en petites cellules (deux rangées) ; chaque cellule est couverte par sa boîte droite :
+      // leur réunion couvre tout le rectangle tourné, sans trou.
+      const m = Math.max(1, Math.ceil(w / (h / 2)))
+      const cx = w / m
+      const [hx, hy] = [(cx * Math.abs(ux) + (h / 2) * Math.abs(uy)) / 2, (cx * Math.abs(uy) + (h / 2) * Math.abs(ux)) / 2]
+      const carres = (c: P2): Boite[] =>
+        Array.from({ length: 2 * m }, (_, j) => {
+          const s = -w / 2 + cx * ((j % m) + 0.5)
+          const q = j < m ? -h / 4 : h / 4
+          const [x, y] = [c[0] + ux * s - uy * q, c[1] + uy * s + ux * q]
+          return [x - hx, y - hy, x + hx, y + hy] as Boite
+        })
+      for (const [r, ecart] of [0, 0.8, 1.6].entries())
+        for (const [k, tt] of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.1, 0.9].entries())
+          for (const cote of [-1, 1]) {
+            const d = 7 / 2 + 6 + h / 2 + ecart * h
+            const c: P2 = [a[0] + (b[0] - a[0]) * tt + uy * d * cote, a[1] + (b[1] - a[1]) * tt - ux * d * cote]
+            const bs = carres(c)
+            const cc = cout(bs, propre, 1000) + k * 2 + (cote > 0 ? 0 : 1) + r * 40 + z * 150
+            if (cc < cm) [cm, mieux] = [cc, { c, bs, taille }]
+          }
+    }
+    const { c, bs, taille } = mieux!
+    const angle = (Math.atan2(uy, ux) * 180) / Math.PI
+    // Ligne de base un peu sous le centre, perpendiculairement au texte.
+    const bas = taille * 0.33
+    sortie[i] = { ...t, taille, p: [c[0] - uy * bas, c[1] + ux * bas], angle: Math.abs(angle) < 0.5 ? undefined : angle }
+    boites.push(...bs)
+  }
+  return sortie
 }
 
 function etiquette(ecran: (p: V) => P2, p: V, centre: V, nom: string, couleur: string, role: string): Primitive {
@@ -1351,7 +1528,7 @@ function etiquette(ecran: (p: V) => P2, p: V, centre: V, nom: string, couleur: s
   const l = Math.hypot(dx, dy)
   if (l < 1e-6) [dx, dy] = [0, -1]
   else [dx, dy] = [dx / l, dy / l]
-  return { k: 'txt', p: [x + dx * 26, y + dy * 26 + 10], texte: nom, couleur, taille: 30, italique: true, ancre: 'middle', role }
+  return { k: 'txt', p: [x + dx * 26, y + dy * 26 + 10], texte: nom, couleur, taille: 30, italique: true, ancre: 'middle', role, de: [x, y] }
 }
 
 /** Cadre de la vue simple : sous la petite barre, au-dessus de la barre des vues, un peu à droite (le panneau « 3D » est à
