@@ -2,14 +2,14 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
-import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
+import type { Courbe, ElementAnnotation, PageBlanche, VueRepere } from '../../lib/projection/annotations'
 import { estFonction, lireCourbeElement } from '../../lib/projection/equations'
 import { balayeA, CONSTRUCTIONS, debutAnimationLieu, positionM, supportDe, uDepuisCurseur } from '../../lib/projection/lieux'
 import type { Construction, Lieu, Support } from '../../lib/projection/lieux'
 import { COULEUR_EQUATION, COULEUR_FAUX, COULEUR_M, COULEUR_TRACE, etatLieu, lectureSuite, limiteDe, termesSuite, toileImpossible } from '../../lib/projection/lieuxPeinture'
-import { abscissesTable, jugerImage, latexImage, latexTerme, N_MAX, normaliserSuite, vueSuite, vueValeurs } from '../../lib/projection/suites'
+import { abscissesTable, cadrageValeurs, jugerImage, latexImage, latexTerme, N_MAX, normaliserSuite, toile, vueSuite } from '../../lib/projection/suites'
 import type { Suite, TableValeurs } from '../../lib/projection/suites'
-import { depuisPxX, lireFonction, versPxX, versPxY } from '../../lib/projection/traceur'
+import { depuisPxX, depuisPxY, lireFonction, versPxX, versPxY } from '../../lib/projection/traceur'
 import { fonctionCourbe } from '../../lib/projection/traceurEnrichi'
 import { ecranVersRepere, repereVue, vueDe } from '../../lib/projection/vue'
 import type { OutilsLocaux } from './BarreOutils'
@@ -569,7 +569,7 @@ export function OngletValeurs({ annotations, page, projection }: { annotations: 
   const cadrer = (t: TableValeurs, c: Courbe) => {
     const f = fonctionCourbe(c, page)
     const xs = abscissesTable(t.de, t.a, t.pas)
-    if (f && xs.ok) projection.majPage({ vue: vueValeurs(xs.xs, xs.xs.map(f)) })
+    if (f && xs.ok) projection.majPage({ vue: cadrageValeurs(t, xs.xs, f) })
   }
   if (!fonctions.length) return <p className="traceur-aide">Trace d’abord une fonction (onglet Courbes) : son tableau de valeurs se pose ensuite sur la page.</p>
   if (!table)
@@ -672,14 +672,50 @@ export function placeTable(n: number): { gauche: number; haut: number; largeur: 
   const largeur = COL0 + n * COL
   return { gauche: 1264 - largeur, haut: HAUT_TABLE, largeur }
 }
+/** Hauteur du tableau posé (deux rangées de 48 px et leurs bords). */
+const HAUTEUR_TABLE = 2 * 48 + 4
+
+/** Un point faux placé est-il caché (derrière le tableau, sous la barre du bas ou hors de la page) ? */
+function pointsFauxCaches(t: TableValeurs, xs: number[], f: (x: number) => number, page: PageBlanche): boolean {
+  if (t.office || !t.placer) return false
+  const r = repereVue(page)
+  const { gauche, haut, largeur } = placeTable(xs.length)
+  return xs.some((x, i) => {
+    const j = jugerImage(t.images[String(i)], f(x))
+    if (j.etat !== 'fausse') return false
+    const [px, py] = [versPxX(x, r), versPxY(j.valeur, r)]
+    if (!Number.isFinite(py) || px < 14 || px > 1266 || py < 14 || py > 600) return true
+    return px + 14 > gauche && px - 14 < gauche + largeur && py + 14 > haut && py - 14 < haut + HAUTEUR_TABLE
+  })
+}
 
 /**
  * Tableau de valeurs (x | f(x)) sur la page : cellules à toucher (colonne allumée, image tapée par la classe) quand
  * `annotations` est donné et `interactif` ; sinon rendu fixe (export, stylo pris).
  */
-export function TableauValeursPage({ elements, page, annotations, cle, interactif }: { elements: ElementAnnotation[]; page: PageBlanche; annotations?: MagasinAnnotations; cle?: string; interactif?: boolean }) {
+export function TableauValeursPage({ elements, page, annotations, cle, interactif, cadrer }: { elements: ElementAnnotation[]; page: PageBlanche; annotations?: MagasinAnnotations; cle?: string; interactif?: boolean; cadrer?: (vue: VueRepere) => void }) {
   const [edition, setEdition] = useState<{ id: string; i: number; texte: string } | null>(null)
   const tables = elements.filter(estGenre('valeurs'))
+  // Un point faux ne reste jamais caché par le tableau : quand les points faux changent (image tapée, « Placer les points
+  // tapés » recoché, retour à « par la classe »…) et que l'un d'eux tombe derrière lui, la vue est recadrée (sans lutter
+  // contre un déplacement de la vue fait à la main : seul un changement des points faux déclenche le recadrage).
+  const actifPage = !!annotations && !!cle && !!interactif && !!cadrer
+  const signature = tables
+    .map((t) => (t.office || !t.placer ? '' : `${t.id}:${t.courbe}:${t.de}:${t.a}:${t.pas}:${JSON.stringify(t.images)}`))
+    .join('|')
+  useEffect(() => {
+    if (!actifPage || !signature) return
+    for (const t of tables) {
+      const c = elements.filter(estGenre('courbe')).find((k) => k.id === t.courbe)
+      const f = c && fonctionCourbe(c, page)
+      const xs = abscissesTable(t.de, t.a, t.pas)
+      if (f && xs.ok && pointsFauxCaches(t, xs.xs, f, page)) {
+        cadrer!(cadrageValeurs(t, xs.xs, f))
+        return
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature, actifPage])
   if (!tables.length) return null
   return (
     <>
@@ -786,6 +822,68 @@ function largeur(latex: string, taille: number) {
   return 24 + visible.length * taille * 0.5
 }
 
+/** Rectangle occupé sur la page (px logiques) : gauche, haut, droite, bas. */
+type Rect = [number, number, number, number]
+const seCoupent = (a: Rect, b: Rect) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+/** Le segment [p q] traverse-t-il le rectangle ? (découpage de Liang-Barsky) */
+function segmentDansRect([x0, y0]: P2, [x1, y1]: P2, [g, h, d, b]: Rect): boolean {
+  let t0 = 0
+  let t1 = 1
+  const dx = x1 - x0
+  const dy = y1 - y0
+  for (const [pp, qq] of [
+    [-dx, x0 - g],
+    [dx, d - x0],
+    [-dy, y0 - h],
+    [dy, b - y0],
+  ]) {
+    if (Math.abs(pp) < 1e-12) {
+      if (qq < 0) return false
+      continue
+    }
+    const q = qq / pp
+    if (pp < 0) t0 = Math.max(t0, q)
+    else t1 = Math.min(t1, q)
+    if (t0 > t1) return false
+  }
+  return true
+}
+const ligneDansRect = (l: P2[], r: Rect) => l.some((p, i) => i > 0 && segmentDansRect(l[i - 1], p, r))
+/** Largeur (px) estimée de « u_k » en KaTeX à la taille donnée. */
+const largeurTerme = (k: number, taille: number) => taille * (0.62 + 0.42 * String(k).length) + 2
+
+/**
+ * Étiquettes u₀ … u_n le long de l'axe des abscisses de la toile : TOUTES montrées (u₄ sautait à n = 5). Sur une rangée tant
+ * qu'elles tiennent, sinon deux rangées en alternance, puis en plus petit (26 → 15 px) ; en dernier recours (termes trop
+ * serrés), décalées vers la droite dans leur rangée avec un petit trait vers leur abscisse.
+ */
+export function placerTermes(xs: number[], axe: number): { k: number; gauche: number; haut: number; taille: number; x: number }[] {
+  const essayer = (taille: number, decaler: boolean) => {
+    const fins = [-Infinity, -Infinity]
+    const res: { k: number; gauche: number; haut: number; taille: number; x: number }[] = []
+    for (let k = 0; k < xs.length; k++) {
+      const w = largeurTerme(k, taille)
+      const g0 = xs[k] - w / 2
+      let rangee = fins.findIndex((f) => g0 >= f + 3)
+      let g = g0
+      if (rangee < 0) {
+        if (!decaler) return null
+        rangee = fins[0] <= fins[1] ? 0 : 1
+        g = fins[rangee] + 3
+      }
+      fins[rangee] = g + w
+      const haut0 = axe - 9 - taille * 1.2
+      res.push({ k, gauche: g, haut: rangee === 0 ? haut0 : haut0 - taille * 1.25 - 2, taille, x: xs[k] })
+    }
+    return res
+  }
+  for (const t of [26, 22, 18, 15]) {
+    const res = essayer(t, false)
+    if (res) return res
+  }
+  return essayer(15, true)!
+}
+
 /**
  * Étiquettes de la planche 3 : M et P, construction, coordonnées et équations du lieu ; suite (relation, termes sous l'axe,
  * y = x, limite, vue « les deux » : petit repère (n ; uₙ) en bas à gauche) ; points faux du tableau ; le tableau lui-même
@@ -796,23 +894,30 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
   void instant
   const maintenant = Date.now()
   const morceaux: React.ReactNode[] = []
+  /** Place prise par les étiquettes déjà posées (les suivantes l'évitent). */
+  const occupees: Rect[] = []
   let rang = 0
   const boite = (cle: string, tex: string, couleur: string, x?: number, y?: number, taille = 24) => {
     const l = largeur(tex, taille)
-    const gx = x ?? 1262 - l
-    const gy = y ?? 70 + rang++ * 62
+    const gx = borne(x ?? 1262 - l, 4, 1276 - l)
+    const gy = borne(y ?? 70 + rang++ * 62, 4, 600)
+    occupees.push([gx, gy, gx + l, gy + taille * 1.25 + 14])
     morceaux.push(
-      <span key={cle} className="traceur-boite" style={{ left: borne(gx, 4, 1276 - l), top: borne(gy, 4, 600), borderColor: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className="traceur-boite" style={{ left: gx, top: gy, borderColor: couleur, fontSize: taille }} data-tex={tex}>
         <MathInline tex={tex} />
       </span>,
     )
   }
-  const libre = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 28, classe = 'traceur-libre') =>
+  const libre = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 28, classe = 'traceur-libre') => {
+    const gx = borne(x, 2, 1250)
+    const gy = borne(y, 2, 690)
+    occupees.push([gx, gy, gx + largeur(tex, taille) - 24, gy + taille * 1.45])
     morceaux.push(
-      <span key={cle} className={classe} style={{ left: borne(x, 2, 1250), top: borne(y, 2, 690), color: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className={classe} style={{ left: gx, top: gy, color: couleur, fontSize: taille }} data-tex={tex}>
         <MathInline tex={tex} />
       </span>,
     )
+  }
   for (const l of elements.filter(estGenre('lieu'))) {
     const e = etatLieu(l, elements, page, maintenant)
     if (e.prep.ok) boite(`c${l.id}`, e.prep.latex, COULEUR_TRACE)
@@ -838,28 +943,95 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
     const avecToile = s.vue !== 'points' && !toileImpossible(l)
     boite(`s${s.id}`, l.recurrence ? `${l.latex},\\ u_0 = ${latexImage(l.u0)}` : l.latex, s.couleur)
     if (avecToile) {
-      const axe = versPxY(0, r)
-      let dernier = -Infinity
-      for (let k = 0; k <= Math.min(s.n, t.length - 1); k++) {
-        if (!Number.isFinite(t[k])) break
-        const x = versPxX(t[k], r)
-        if (Math.abs(x - dernier) < 34) continue
-        dernier = x
-        libre(`u${s.id}${k}`, x - 10, axe - 40, `u_{${k}}`, COULEUR_TRACE, 26)
-      }
-      const xe = depuisPxX(940, r)
-      const ye = versPxY(xe, r)
-      if (ye > 80 && ye < 600) libre(`yx${s.id}`, 950, ye + 8, 'y = x', '#5b6b77', 22)
-      // y = f(x) : sous la courbe, vers le bord droit (le haut est pris par la relation et ℓ).
-      const texF = `y = ${l.latex.replace(/^u_\{n\+1\} = /, '').replace(/u_n/g, 'x')}`
-      for (let sx = 1190; sx >= 760; sx -= 20) {
-        const yf = versPxY(l.f(depuisPxX(sx, r), 0), r)
-        if (Number.isFinite(yf) && yf > 130 && yf < 560) {
-          libre(`yf${s.id}`, sx - largeur(texF, 22) + 70, yf + 16, texF, s.couleur, 22)
-          break
-        }
-      }
       if (lim) boite(`l${s.id}`, `\\ell = ${lim.latex}`, COULEUR_EQUATION, versPxX(lim.valeur, r) - largeur(`\\ell = ${lim.latex}`, 26) - 14, versPxY(lim.valeur, r) - 56, 26)
+      const axe = versPxY(0, r)
+      const xsTermes: number[] = []
+      for (let k = 0; k <= Math.min(s.n, t.length - 1) && Number.isFinite(t[k]); k++) xsTermes.push(versPxX(t[k], r))
+      const traits: React.ReactNode[] = []
+      for (const e of placerTermes(xsTermes, axe)) {
+        const w = largeurTerme(e.k, e.taille)
+        occupees.push([e.gauche, e.haut, e.gauche + w, e.haut + e.taille * 1.2])
+        morceaux.push(
+          <span key={`u${s.id}${e.k}`} className="traceur-libre suite-indice" style={{ left: e.gauche, top: e.haut, color: COULEUR_TRACE, fontSize: e.taille }} data-tex={`u_{${e.k}}`}>
+            <MathInline tex={`u_{${e.k}}`} />
+          </span>,
+        )
+        if (Math.abs(e.gauche + w / 2 - e.x) > 3) traits.push(<line key={e.k} x1={e.gauche + w / 2} y1={e.haut + e.taille * 1.15} x2={e.x} y2={axe - 2} stroke={COULEUR_TRACE} strokeWidth={1.5} />)
+      }
+      if (traits.length)
+        morceaux.push(
+          <svg key={`ut${s.id}`} width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }}>
+            {traits}
+          </svg>,
+        )
+      // Obstacles des deux étiquettes de droites : les traits du dessin (droites, toile, pointillés, axes), le petit repère.
+      const f = (v: number) => l.f(v, 0)
+      const ligneF: P2[] = []
+      for (let sx = 0; sx <= 1280; sx += 8) {
+        const sy = versPxY(f(depuisPxX(sx, r)), r)
+        if (Number.isFinite(sy) && sy > -2000 && sy < 3000) ligneF.push([sx, sy])
+      }
+      const ligneX: P2[] = [
+        [0, versPxY(depuisPxX(0, r), r)],
+        [1280, versPxY(depuisPxX(1280, r), r)],
+      ]
+      const pt = (p: [number, number]): P2 => [versPxX(p[0], r), versPxY(p[1], r)]
+      const lignes: P2[][] = [ligneF, ligneX, toile(t, s.n).map(pt)]
+      for (let k = 1; k <= Math.min(s.n, t.length - 1); k++) if (Number.isFinite(t[k])) lignes.push([pt([t[k], t[k]]), [versPxX(t[k], r), axe]])
+      if (lim) lignes.push([pt([0, lim.valeur]), pt([lim.valeur, lim.valeur]), pt([lim.valeur, 0])])
+      const ax = versPxX(0, r)
+      const rects: Rect[] = [
+        [ax - 42, -10, ax + 6, 730],
+        [-10, axe - 6, 1290, axe + 30],
+      ]
+      if (s.vue === 'deux') rects.push([10, 354, 622, 602])
+      /** Croisement de y = f(x) et de y = x (là où la toile s'enroule) : ℓ, ou le premier visible. */
+      let croisement: P2 | null = lim ? pt([lim.valeur, lim.valeur]) : null
+      for (let i = 1; !croisement && i < ligneF.length; i++) {
+        const [a, b] = [ligneF[i - 1], ligneF[i]]
+        const da = depuisPxY(a[1], r) - depuisPxX(a[0], r)
+        const db = depuisPxY(b[1], r) - depuisPxX(b[0], r)
+        if (da === 0 || da * db < 0) croisement = a
+      }
+      /** Étiquette posée le long d'une droite (coin à 6 px d'un de ses points), sans rien chevaucher ; la meilleure selon `note`. */
+      const lelong = (ligne: P2[], tex: string, taille: number, note: (p: P2) => number): P2 | null => {
+        const w = largeur(tex, taille) - 24 + 6
+        const h = taille * 1.45
+        let meilleur: { p: P2; n: number } | null = null
+        for (const [sx, sy] of ligne) {
+          if (sx < 8 || sx > 1272 || sy < 70 || sy > 600 || rects.some((q) => sx > q[0] && sx < q[2] && sy > q[1] && sy < q[3])) continue
+          const n = note([sx, sy])
+          if (meilleur && n <= meilleur.n) continue
+          for (const [dx, dy] of [
+            [-1, -1],
+            [1, -1],
+            [-1, 1],
+            [1, 1],
+          ]) {
+            const gx = dx < 0 ? sx - 6 - w : sx + 6
+            const gy = dy < 0 ? sy - 6 - h : sy + 6
+            const b: Rect = [gx, gy, gx + w, gy + h]
+            if (gx < 6 || gx + w > 1274 || gy < 70 || gy + h > 600) continue
+            if (occupees.some((o) => seCoupent(o, b)) || rects.some((o) => seCoupent(o, b)) || lignes.some((li) => ligneDansRect(li, [b[0] - 4, b[1] - 4, b[2] + 4, b[3] + 4]))) continue
+            meilleur = { p: [gx, gy], n }
+            break
+          }
+        }
+        return meilleur?.p ?? null
+      }
+      // y = x : près de son endroit habituel (x = 940 px) s'il est libre.
+      const yeX = versPxY(depuisPxX(940, r), r)
+      const ppX = lelong(
+        Array.from({ length: 161 }, (_, i): P2 => [i * 8, versPxY(depuisPxX(i * 8, r), r)]),
+        'y = x',
+        22,
+        ([sx, sy]) => -Math.hypot(sx - 940, sy - yeX),
+      )
+      if (ppX) libre(`yx${s.id}`, ppX[0], ppX[1], 'y = x', '#5b6b77', 22)
+      // y = f(x) : loin du croisement des deux droites (au bord de la zone visible, du côté libre), sans chevauchement.
+      const texF = `y = ${l.latex.replace(/^u_\{n\+1\} = /, '').replace(/u_n/g, 'x')}`
+      const ppF = lelong(ligneF, texF, 22, ([sx, sy]) => (croisement ? Math.hypot(sx - croisement[0], sy - croisement[1]) : sx))
+      if (ppF) libre(`yf${s.id}`, ppF[0], ppF[1], texF, s.couleur, 22)
     } else if (lim) boite(`l${s.id}`, `\\ell = ${lim.latex}`, COULEUR_EQUATION, 1100, versPxY(lim.valeur, r) - 56, 24)
     if (s.vue === 'deux' && avecToile) morceaux.push(<EncartSuite key={`e${s.id}`} s={s} t={t} lim={lim?.valeur ?? null} />)
   }

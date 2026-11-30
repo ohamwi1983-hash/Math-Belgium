@@ -776,7 +776,7 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
    les commentaires des coniques, quatre blocs en ligne prenaient ≈ 1 200 px et cachaient le repère) : au-delà, les blocs
    passent à la ligne et le panneau défile en hauteur. */
 .projection-blanc-outils .projection-palette--traceur.compacte {
-  width: max-content; max-width: min(700px, 55%); flex-direction: row; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 12px;
+  width: max-content; max-width: min(700px, 55%); max-width: min(700px, calc(var(--largeur-scene, 600px) * 0.55 - 8px)); flex-direction: row; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 12px;
 }
 .projection-palette--traceur.compacte .traceur-bloc--saisie { width: 250px; }
 .projection-palette--traceur.compacte .traceur-axe-long { display: none; }

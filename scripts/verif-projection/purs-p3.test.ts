@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { balayeA, colleALaTrace, coordonneesP, entiers, equationLieu, intersection, latexCombinaison, lireObjet, pointsLieu, positionM, preparer, supportDe, uDepuisCurseur } from '../../src/lib/projection/lieux'
 import type { Lieu, Pt } from '../../src/lib/projection/lieux'
-import { abscissesTable, jugerImage, latexImage, latexTerme, lireSuite, limiteSuite, normaliserSuite, termes, toile, vueSuite } from '../../src/lib/projection/suites'
+import { abscissesTable, cadrageValeurs, jugerImage, latexImage, latexTerme, lireSuite, limiteSuite, normaliserSuite, termes, toile, vueSuite } from '../../src/lib/projection/suites'
 import { lireCourbe } from '../../src/lib/projection/equations'
 import type { Courbe, PageBlanche } from '../../src/lib/projection/annotations'
 
@@ -235,6 +235,20 @@ test('tableau : abscisses de −2 à 4 pas 1, images jugées, image fausse signa
   assert.deepEqual(jugerImage('1,41', Math.SQRT2), { etat: 'juste', valeur: 1.41 })
   assert.equal(latexImage(Math.SQRT2), '\\sqrt{2}')
   assert.equal(latexImage(-4), '-4')
+})
+
+test('cadrage du tableau : les points faux tapés comptent, tous au-dessus du tableau (haut à 496 px)', () => {
+  const f = (x: number) => x * x - 2 * x - 3
+  const xs = [-2, -1, 0, 1, 2, 3, 4]
+  const pyDe = (v: { ey: number; cy: number }, y: number) => 360 - ((y - v.cy) / v.ey) * 40
+  const t = { office: false, placer: true, images: { '5': '-40' } as Record<string, string> }
+  const v = cadrageValeurs(t, xs, f)
+  assert.ok(pyDe(v, -40) + 13 < 496 && pyDe(v, 5) > 13, `(3 ; −40) au-dessus du tableau (${pyDe(v, -40)})`)
+  // Sans point faux (ou d'office, ou points non placés) : le cadrage d'avant.
+  const sans = cadrageValeurs({ ...t, images: {} }, xs, f)
+  assert.deepEqual(cadrageValeurs({ ...t, office: true }, xs, f), sans)
+  assert.deepEqual(cadrageValeurs({ ...t, placer: false }, xs, f), sans)
+  assert.ok(pyDe(sans, -4) < 490)
 })
 
 console.log(`${n} tests purs : tout est bon.`)

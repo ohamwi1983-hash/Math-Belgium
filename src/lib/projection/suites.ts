@@ -271,3 +271,18 @@ export function vueValeurs(xs: number[], ys: number[]): VueRepere {
   // Milieu des abscisses au centre ; milieu des ordonnées à 260 px du haut (la bande libre au-dessus du tableau).
   return { ex, ey, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 - (100 / 40) * ey }
 }
+
+/**
+ * Cadrage d'un tableau de valeurs (« Cadrer la vue » et cadrage de départ) : les images f(x) ET les points faux tapés par la
+ * classe (placés quand « Placer les points tapés » est coché), tous au-dessus du tableau — une image fausse très basse ne
+ * passe jamais derrière lui.
+ */
+export function cadrageValeurs(t: Pick<TableValeurs, 'office' | 'placer' | 'images'>, xs: number[], f: (x: number) => number): VueRepere {
+  const ys = xs.map(f)
+  if (!t.office && t.placer)
+    xs.forEach((x, i) => {
+      const j = jugerImage(t.images[String(i)], f(x))
+      if (j.etat === 'fausse' && Number.isFinite(j.valeur)) ys.push(j.valeur)
+    })
+  return vueValeurs(xs, ys)
+}

@@ -101,6 +101,31 @@ async function vuePage(p = page) {
   const derniere = pages[pages.length - 1]
   return { vue: derniere.vue ?? { ex: derniere.ex, ey: derniere.ey, cx: 0, cy: 0 }, conserve: c }
 }
+/** Boîtes (px logiques de la page) des étiquettes posées sur le repère par la planche 3. */
+function boitesEtiquettes(p = page) {
+  return p.evaluate(() => {
+    const calque = document.querySelector('.projection-scene--principale .traceur-calque--lieux') ?? document.querySelector('.traceur-calque--lieux')
+    if (!calque) return []
+    const c = calque.getBoundingClientRect()
+    const k = c.width / 1280
+    return Array.from(calque.querySelectorAll(':scope > .traceur-boite, :scope > .traceur-libre')).map((e) => {
+      const r = e.getBoundingClientRect()
+      return { tex: e.getAttribute('data-tex') ?? '', g: (r.left - c.left) / k, h: (r.top - c.top) / k, d: (r.right - c.left) / k, b: (r.bottom - c.top) / k }
+    })
+  })
+}
+/** Paires d'étiquettes qui se chevauchent (plus d'un demi-pixel dans les deux sens). */
+function chevauchements(boites) {
+  const res = []
+  for (let i = 0; i < boites.length; i++)
+    for (let j = i + 1; j < boites.length; j++) {
+      const [a, b] = [boites[i], boites[j]]
+      if (Math.min(a.d, b.d) - Math.max(a.g, b.g) > 0.5 && Math.min(a.b, b.b) - Math.max(a.h, b.h) > 0.5) res.push(`${a.tex} / ${b.tex}`)
+    }
+  return res
+}
+const estIndice = (b) => /^u_\{\d+\}$/.test(b.tex)
+const distanceRect =(r, [x, y]) => Math.hypot(Math.max(r.g - x, 0, x - r.d), Math.max(r.h - y, 0, y - r.b))
 const versPx = (v, [x, y]) => [640 + ((x - v.cx) / v.ex) * 40, 360 - ((y - v.cy) / v.ey) * 40]
 const PX = (x, y) => [640 + 40 * x, 360 - 40 * y]
 const P_DE = (deg) => [(6 + 4 * Math.cos((deg * Math.PI) / 180)) / 2, (4 * Math.sin((deg * Math.PI) / 180)) / 2]
@@ -241,16 +266,44 @@ try {
   verifier((await dataTex('.onglet-suite .lieu-mot')).some((t) => t === 'n = 5'), '« jusqu’à n = 5 »')
   const encart = await page.locator('.suite-encart circle').evaluateAll((els) => els.map((e) => e.getAttribute('fill')))
   verifier(encart.filter((f) => f !== '#fff').length === 6 && encart.filter((f) => f === '#fff').length === 5, `Petit repère (n ; uₙ) : 6 termes pleins, 5 suivants en gris clair (${encart.length})`)
-  verifier((await dataTex('.traceur-calque--lieux [data-tex^="u_{"]')).length >= 3, 'Toile : u₀, u₁… sous l’axe')
+  const indices = (await dataTex('.traceur-calque--lieux .suite-indice')).filter((t) => estIndice({ tex: t }))
+  verifier(indices.join(',') === 'u_{0},u_{1},u_{2},u_{3},u_{4},u_{5}', `Toile : u₀ … u₅ TOUS sous l’axe, aucun ne saute (${indices.join(', ')})`)
   await page.getByLabel('Limite').check()
   await page.waitForTimeout(250)
   verifier((await dataTex('.traceur-calque--lieux .traceur-boite')).includes('\\ell = 10'), 'Limite : ℓ = 10')
   const { vue: vs } = await vuePage()
+  {
+    const boites = await boitesEtiquettes()
+    const ch = chevauchements(boites)
+    verifier(ch.length === 0, `Les deux vues : boîtes des étiquettes disjointes (${boites.length} étiquettes${ch.length ? ` ; ${ch.join(' | ')}` : ''})`)
+    const bf = boites.find((b) => b.tex.startsWith('y = 0{,}7x'))
+    const dl = bf ? distanceRect(bf, versPx(vs, [10, 10])) : 0
+    verifier(!!bf && dl > 150, `« y = 0,7x + 3 » loin du croisement des deux droites près de ℓ (${Math.round(dl)} px)`)
+    verifier(!!bf && bf.g >= 0 && bf.d <= 1280 && bf.h >= 60 && bf.b <= 600, `« y = 0,7x + 3 » dans la zone visible (${bf ? [bf.g, bf.h, bf.d, bf.b].map(Math.round).join(', ') : '—'})`)
+    const bu = boites.filter(estIndice)
+    verifier(bu.length === 6 && chevauchements(bu).length === 0, `u₀ … u₅ sans chevauchement (${bu.length})`)
+  }
   const marche = await pixel(page, versPx(vs, [2, 3]), 10)
   verifier(marche.orange > 5, `Toile : première marche orange de (2 ; 0) à (2 ; 4,4) (${JSON.stringify(marche)})`)
   const pasEncore = await pixel(page, versPx(vs, [9, 9.06]), 8)
   verifier(pasEncore.orange === 0, 'Toile : rien au-delà du pas n = 5 (un pas par clic)')
   await capturer('4-suite-les-deux')
+  // Termes très serrés (n = 9) : tous montrés quand même (deux rangées ou plus petits), toujours sans chevauchement.
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Terme suivant' }).click()
+  await page.waitForTimeout(300)
+  {
+    const boites = await boitesEtiquettes()
+    const bu = boites.filter(estIndice)
+    const ch = chevauchements(boites)
+    verifier(bu.map((b) => b.tex).join(',') === Array.from({ length: 10 }, (_, k) => `u_{${k}}`).join(','), `n = 9 : u₀ … u₉ tous présents (${bu.length})`)
+    verifier(ch.length === 0, `n = 9 : étiquettes sans chevauchement (${ch.join(' | ') || 'aucun'})`)
+    verifier(Math.max(...bu.map((b) => b.b)) <= versPx(vs, [0, 0])[1] + 2, 'n = 9 : étiquettes des termes au-dessus de l’axe, pas sur ses graduations')
+  }
+  await capture(page, CAPTURES, '4b-suite-n9')
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Control+z')
+    await page.waitForTimeout(150)
+  }
   await page.keyboard.press('Control+z')
   await page.waitForTimeout(250)
   verifier((await dataTex('.suite-terme')).length === 6, 'Ctrl+Z : la limite décochée, les termes restent')
@@ -264,6 +317,10 @@ try {
   await page.locator('.lieu-segmente .traceur-choix', { hasText: 'toile' }).click()
   await page.waitForTimeout(300)
   await capturer('6-suite-toile')
+  {
+    const ch = chevauchements(await boitesEtiquettes())
+    verifier(ch.length === 0, `Vue « toile » : étiquettes sans chevauchement (${ch.join(' | ') || 'aucun'})`)
+  }
   const champSuite = page.locator('.onglet-suite .traceur-saisie').first()
   await champSuite.fill('2×1,5^n')
   await page.waitForTimeout(150)
@@ -327,6 +384,51 @@ try {
   await page.getByLabel('Courbe cachée au début').uncheck()
   await page.getByRole('radio', { name: 'par la classe' }).click()
   await page.waitForTimeout(250)
+  // Image fausse très basse (f(3) = 0 tapé −40) : la vue se recadre, le point faux n'est jamais caché par le tableau.
+  await page.locator('.blanc-traceur').first().click()
+  await page.waitForTimeout(200)
+  await page.locator('.valeurs-image').nth(5).click()
+  await page.keyboard.type('-40')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(400)
+  const tableLogique = () =>
+    page.evaluate(() => {
+      const c = document.querySelector('.projection-scene--principale .projection-scene-cadre').getBoundingClientRect()
+      const t = document.querySelector('.valeurs-page').getBoundingClientRect()
+      const k = c.width / 1280
+      return { g: (t.left - c.left) / k, h: (t.top - c.top) / k, d: (t.right - c.left) / k, b: (t.bottom - c.top) / k }
+    })
+  const fauxVisible = async (v) => {
+    const t = await tableLogique()
+    const [fx, fy] = versPx(v, [3, -40])
+    const derriere = fx + 14 > t.g && fx - 14 < t.d && fy + 14 > t.h && fy - 14 < t.b
+    return { ok: !derriere && fy > 14 && fy < 600, fy: Math.round(fy), haut: Math.round(t.h) }
+  }
+  let { vue: vb } = await vuePage()
+  let fv = await fauxVisible(vb)
+  verifier(fv.ok, `Image fausse très basse (3 ; −40) : vue recadrée, point au-dessus du tableau (y = ${fv.fy} px, tableau à ${fv.haut} px)`)
+  verifier((await pixel(page, versPx(vb, [3, -40]), 14)).rouge > 10, 'Point faux (3 ; −40) dessiné en rouge, visible')
+  verifier(versPx(vb, [-2, 5])[1] > 14, 'Recadrage : les points justes restent dans la page')
+  // Vue déplacée à la main (le point passe derrière le tableau) : rien ne lutte ; « Cadrer la vue » le ramène au-dessus.
+  const [gx0, gy0] = await ecran(page, [300, 160])
+  const [, gy1] = await ecran(page, [300, 340])
+  await page.mouse.move(gx0, gy0)
+  await page.mouse.down()
+  for (let i = 1; i <= 10; i++) await page.mouse.move(gx0, gy0 + ((gy1 - gy0) * i) / 10)
+  await page.mouse.up()
+  ;({ vue: vb } = await vuePage())
+  fv = await fauxVisible(vb)
+  verifier(!fv.ok, `Vue déplacée à la main : le point faux est passé derrière le tableau (y = ${fv.fy} px), pas de recadrage forcé`)
+  await onglet('Valeurs')
+  await page.getByRole('button', { name: 'Cadrer la vue' }).click()
+  await page.waitForTimeout(300)
+  ;({ vue: vb } = await vuePage())
+  fv = await fauxVisible(vb)
+  verifier(fv.ok, `« Cadrer la vue » tient compte du point faux tapé : au-dessus du tableau (y = ${fv.fy} px)`)
+  await capturer('9-valeurs-faux-bas')
+  await page.keyboard.press('Control+z')
+  await page.waitForTimeout(300)
 
   // ---------- conservation, rechargement ----------
   const { conserve } = await vuePage()
@@ -378,6 +480,61 @@ try {
 verifier(erreurs.length === 0, `0 erreur console (${erreurs.slice(0, 5).join(' | ')})`)
 await writeFile(join(CAPTURES, 'erreurs-console.txt'), erreurs.join('\n'))
 await ctx.close()
+
+// ---------- disposition compacte (écran bas 1 280 × 560) ----------
+{
+  const { ctx: c3, page: bas, erreurs: e3 } = await contexte(browser, { largeur: 1280, hauteur: 560, dsf: 3 })
+  try {
+    await projeter(bas, CHAPITRE)
+    await bas.keyboard.press('b')
+    await bas.waitForTimeout(600)
+    await bas.locator('.blanc-fond').first().click()
+    await bas.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
+    await bas.waitForTimeout(300)
+    await tracer('x^2-2x-3', bas)
+    for (const nom of ['Courbes', 'Lieu', 'Suite', 'Valeurs', 'Points']) {
+      await onglet(nom, bas)
+      // Onglets remplis comme en classe : M posé sur la parabole, suite tracée et avancée, tableau posé.
+      if (nom === 'Lieu') await bas.locator('.lieu-courbe').first().click()
+      if (nom === 'Suite') {
+        await bas.getByRole('button', { name: 'Tracer' }).click()
+        for (let i = 0; i < 3; i++) await bas.getByRole('button', { name: 'Terme suivant' }).click()
+      }
+      if (nom === 'Valeurs') await bas.locator('.onglet-valeurs .lieu-courbe').first().click()
+      await bas.waitForTimeout(300)
+      const m = await bas.evaluate(() => {
+        const pal = document.querySelector('.projection-palette--traceur')
+        const cadre = document.querySelector('.projection-scene--principale .projection-scene-cadre').getBoundingClientRect()
+        const mesurer = () => {
+          const p = pal.getBoundingClientRect()
+          const o = Array.from(pal.querySelectorAll('.traceur-onglet')).map((e) => e.getBoundingClientRect())
+          return { p, o, visibles: o.every((r) => r.top >= p.top - 0.5 && r.bottom <= p.bottom + 0.5 && r.left >= p.left - 0.5 && r.right <= p.right + 0.5 && r.bottom <= innerHeight && r.top >= 0) }
+        }
+        const haut = mesurer()
+        const hauteurOnglets = Math.max(...haut.o.map((r) => r.bottom)) - haut.p.top
+        pal.scrollTop = pal.scrollHeight
+        const apres = mesurer()
+        const defile = pal.scrollTop > 0
+        pal.scrollTop = 0
+        const bloc = pal.querySelector(':scope > :not(.traceur-onglets)')?.getBoundingClientRect()
+        const aCote = !bloc || bloc.left >= Math.max(...haut.o.map((r) => r.right)) - 1
+        return { compacte: pal.classList.contains('compacte'), aCote, n: haut.o.length, enHaut: haut.visibles, apresDefilement: apres.visibles, hauteurOnglets: Math.round(hauteurOnglets), hauteurPanneau: pal.clientHeight, defile, l: haut.p.width, lc: cadre.width }
+      })
+      verifier(m.n === 7 && m.enHaut && m.hauteurOnglets <= m.hauteurPanneau, `1 280 × 560, onglet ${nom} : les sept onglets tiennent dans le panneau, sans défilement (${JSON.stringify(m)})`)
+      if (m.compacte) verifier(m.aCote, `1 280 × 560, onglet ${nom} : en disposition compacte, le contenu à côté des onglets (pas dessous)`)
+      verifier(m.apresDefilement,`1 280 × 560, onglet ${nom} : contenu défilé jusqu’en bas, les onglets restent visibles`)
+      verifier(m.l <= m.lc * 0.55 + 2, `1 280 × 560, onglet ${nom} : panneau ≤ 55 % de la largeur (${Math.round(m.l)} / ${Math.round(m.lc)})`)
+      await capture(bas, CAPTURES, `C-compacte-${nom.toLowerCase()}`)
+    }
+    const cible = await pluspetiteCible(bas, '.traceur-onglet')
+    verifier(cible >= 44, `1 280 × 560 : onglets ≥ 44 px (${cible})`)
+  } catch (e) {
+    console.error(e)
+    verifier(false, `Disposition compacte, exception : ${e.message}`)
+  }
+  verifier(e3.length === 0, `Disposition compacte : 0 erreur console (${e3.slice(0, 3).join(' | ')})`)
+  await c3.close()
+}
 
 // ---------- deux écrans ----------
 {

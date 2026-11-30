@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCompacte } from './useCompacte'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
@@ -122,6 +122,28 @@ function hauteurTraceur(el: HTMLElement): number {
   return parent.clientHeight - boite.offsetTop - reserve - autres
 }
 
+/**
+ * Largeur de la scène (px) où le panneau est posé, pour plafonner le panneau compact à 55 % DE LA SCÈNE : son conteneur
+ * (`.projection-blanc-outils`) prend la largeur de son contenu, si bien qu'un « 55 % » en CSS se rapportait à la petite
+ * barre (≈ 325 px) et faisait passer les blocs SOUS les onglets (30/11/2026).
+ */
+function useLargeurScene(ref: React.RefObject<HTMLElement | null>): number {
+  const [largeur, setLargeur] = useState(0)
+  useLayoutEffect(() => {
+    const parent = ref.current?.parentElement?.offsetParent as HTMLElement | null | undefined
+    if (!parent) return
+    // La scène visible (cadre de la diapo) peut être plus étroite que le conteneur positionné (fenêtre plus large que 16/9).
+    const cadre = parent.querySelector<HTMLElement>('.projection-scene--principale .projection-scene-cadre') ?? parent.querySelector<HTMLElement>('.projection-scene-cadre')
+    const maj = () => setLargeur(Math.round(Math.min(parent.clientWidth, cadre?.getBoundingClientRect().width || Infinity)))
+    maj()
+    const ro = new ResizeObserver(maj)
+    ro.observe(parent)
+    if (cadre) ro.observe(cadre)
+    return () => ro.disconnect()
+  }, [ref])
+  return largeur
+}
+
 /** Couleur d'une nouvelle courbe : la première couleur du stylo pas encore prise sur la page. */
 function couleurLibre(courbes: Courbe[]): string {
   const ordre = [COULEURS_STYLO[1], COULEURS_STYLO[0], COULEURS_STYLO[2], COULEURS_STYLO[3]]
@@ -215,12 +237,14 @@ export function PaletteTraceur({
   const vue = vueDe(page)
   const ref = useRef<HTMLDivElement>(null)
   const compacte = useCompacte(ref, hauteurTraceur)
+  const largeurScene = useLargeurScene(ref)
 
   return (
     <div
       ref={ref}
       id={id}
       className={`projection-palette projection-palette--traceur projection-interactif${compacte ? ' compacte' : ''}`}
+      style={largeurScene ? ({ '--largeur-scene': `${largeurScene}px` } as React.CSSProperties) : undefined}
       role="group"
       aria-label="Traceur de fonctions sur le repère"
     >

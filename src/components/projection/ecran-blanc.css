@@ -222,7 +222,13 @@
 .traceur-onglet:hover { background: #eef2f5; }
 .traceur-onglet[aria-selected='true'] { background: #182430; border-color: #182430; color: #fff; }
 .traceur-onglet:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
-.projection-palette--traceur.compacte .traceur-onglets { flex-direction: column; width: 108px; flex: none; }
+/* Disposition compacte (écran bas) : les sept onglets sur DEUX colonnes (quatre rangées de 44 px) et collés en haut — en une colonne, ils
+   faisaient défiler le panneau (30/11/2026). */
+.projection-palette--traceur.compacte .traceur-onglets {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; width: 150px; flex: none;
+  position: sticky; top: 0; z-index: 1; background: #fff;
+}
+.projection-palette--traceur.compacte .traceur-onglet { padding: 0 2px; font-size: 12px; }
 .projection-palette--traceur.compacte .onglet-points, .projection-palette--traceur.compacte .onglet-tangente, .projection-palette--traceur.compacte .onglet-aire { width: 330px; }
 .traceur-aide { margin: 0; font: 400 13px/1.4 var(--sans); color: #5b6b77; }
 .traceur-etiquette-douce { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #eef2f5; font: 500 12px var(--sans); color: #51626f; }

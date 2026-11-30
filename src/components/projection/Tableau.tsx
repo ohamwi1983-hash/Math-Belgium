@@ -687,7 +687,7 @@ export function Annotations({
       {blanche?.fond === 'repere' && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
       {blanche?.fond === 'repere' && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
-      {blanche?.fond === 'repere' && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} />}
+      {blanche?.fond === 'repere' && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} cadrer={projection.majVue} />}
       {blanche?.fond === 'repere' && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       {blanche?.fond === 'repere' && <PoigneesLieux annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasFluo} className="projection-annotations projection-annotations--fluo" aria-hidden="true" />

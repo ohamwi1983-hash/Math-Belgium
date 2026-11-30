@@ -676,7 +676,9 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   29/11/2026 avec toutes ses propositions ; `lib/projection/lieux.ts` + `suites.ts` PURS, `lieuxPeinture.ts` (canvas, appelé
   par `peindreCourbes` : positions passées avant les courbes, le reste après), `components/projection/TraceurLieux.tsx`).
   Onglets **Lieu**, **Suite**, **Valeurs** À LA FIN (`OutilsLocaux.ongletTraceur`) ; sept onglets sur deux rangées dans le
-  panneau étroit (colonne en disposition compacte, blocs de 330 px, panneau toujours ≤ 55 %). Trois éléments de page
+  panneau étroit (disposition compacte : DEUX colonnes de 150 px collées en haut — `position: sticky`, elles restent visibles quand
+  le contenu défile —, blocs de 330 px À CÔTÉ ; panneau toujours ≤ 55 % DE LA SCÈNE : `--largeur-scene` mesurée par
+  `useLargeurScene`, car un « 55 % » CSS se rapportait au conteneur large comme la petite barre et passait les blocs dessous). Trois éléments de page
   (`ElementEcranBlanc`) : `Lieu`, `Suite`, `TableValeurs` — annuler, deux écrans, export, conservation comme le reste ;
   `aDesElementsEnrichis` les compte (export). **Lieu** : M se pose sur une courbe DÉJÀ tracée (`supportDe` : fonction, droite
   « x + y = 4 » / « x = 3 », cercle et ellipse — fermés, u en degrés, 110° au départ comme la maquette —, parabole,
@@ -701,20 +703,25 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   suivant », annulable ; pas d'animation : proposition retenue), « jusqu'à n = 5 », « Recommencer », « Cadrer la vue »
   (`vueSuite`, même unité sur les deux axes) ; vue points / toile / les deux (d'office : toile dans la moitié droite +
   petit repère (n ; uₙ) en bas à gauche, `EncartSuite`) ; toile y = f(x), y = x (partie visible seulement), marches
-  orange, pointillés vers l'axe, u₀, u₁… sous l'axe (espacés d'au moins 34 px) ; « Limite » (grisée si la suite ne converge
+  orange, pointillés vers l'axe, u₀ … u_n TOUS au-dessus de l'axe (`placerTermes` : une rangée, sinon deux en alternance, puis 26 → 15 px, en dernier
+  recours décalés avec un petit trait) ; étiquettes « y = x » et « y = 0,7x + 3 » posées le long de leur droite sans rien
+  chevaucher (`lelong` : étiquettes déjà posées, traits du dessin, axes, petit repère) — « y = f(x) » LOIN du croisement des
+  deux droites, au bord de la zone visible ; « Limite » (grisée si la suite ne converge
   pas : `limiteSuite`, 3 000 termes) : ℓ = 10 (exact via `reconnaitre`), pointillé vert ; termes « = » quand ils ont au plus
   deux décimales, sinon « ≈ » au centième (`latexTerme`). **Valeurs** : tableau posé sur la page (à droite, haut 496 px,
-  cellules 92 × 48, `TableauValeursPage` : interactif sauf stylo pris, fixe dans l'export ; cadrage `vueValeurs` : les points
-  au-dessus du tableau) ; de / à / pas modifiables (13 colonnes au plus) ; images « par la classe » (cellule touchée → champ
+  cellules 92 × 48, `TableauValeursPage` : interactif sauf stylo pris, fixe dans l'export ; cadrage `cadrageValeurs` : les points
+  ET les points faux tapés au-dessus du tableau ; un point faux qui tombe derrière le tableau quand les points faux changent →
+  vue recadrée, `TableauValeursPage.cadrer` ; un déplacement de vue à la main n'est jamais contré) ; de / à / pas modifiables (13 colonnes au plus) ; images « par la classe » (cellule touchée → champ
   libre, Entrée = cellule suivante, Échap) ou « d'office » (exactes) ; image jugée (`jugerImage`, un centième près pour une
   image non décimale) : juste = point bleu, fausse = ⊗ rouge hors de la courbe + boîte « (2 ; −5) n'est pas sur la courbe »
   (au-dessus du tableau) + chiffre rouge ; colonne touchée ↔ point allumé (orange, pointillés vers les axes ; poignées
   `poignee-valeur`) ; « Placer les points tapés » (coché), « Courbe cachée au début » (`courbeCachee` : ni tracé ni nom),
-  hachures hors domaine. Vérifications (30/11/2026) : `scripts/verif-projection/purs-p3.test.ts` (16 tests purs : supports,
+  hachures hors domaine. Vérifications (30/11/2026) : `scripts/verif-projection/purs-p3.test.ts` (17 tests purs : supports,
   curseur, animation et trace, objets, cinq constructions, équation de la maquette et autres lieux — symétrique, projeté
   → y = 0, droite, parabole, génératrices → cercle de diamètre [AB] —, refus, entiers, suites de la maquette, toile,
-  tableau) et `verif-traceur-p3.mjs` (73 vérifications, dsf 3 : pixels du canvas, animation, M glissé + Ctrl+Z, équation
-  cachée puis montrée, rechargement, PowerPoint / PDF rendus, deux écrans — la trace avance aussi au tableau) ; suites
+  tableau, cadrage avec points faux) et `verif-traceur-p3.mjs` (107 vérifications, dsf 3 : pixels du canvas, animation, M glissé + Ctrl+Z, équation
+  cachée puis montrée, rechargement, PowerPoint / PDF rendus, deux écrans — la trace avance aussi au tableau ; correctifs du 30/11/2026 : boîtes des étiquettes de la suite disjointes,
+  u₀ … u₉ tous présents, onglets en 1 280 × 560, point faux (3 ; −40) jamais caché) ; suites
   d'avant relancées (`verif-traceur-p2` et `verif-ecran-blanc` comptent maintenant les quatre onglets d'avant EN TÊTE).
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
