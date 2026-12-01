@@ -236,6 +236,9 @@ l'ordre des chapitres du site — chaque chapitre doit se lire seul, quel que so
   générateurs et `evaluationPayload.ts` : recherche `chapitre [0-9]` / `ch\. ?[0-9]` / « chapitre
   précédent… » hors commentaires (les sous-titres « Chapitre n — Titre » des pages de générateurs relèvent
   de « Mon ordre des chapitres »).
+- **Nommer une année est PERMIS et souhaité** (décision du professeur, 01/12/2026) : « vu en 4e », « depuis la
+  4e », « comme en 4e », « (4e, [[4e/…]]) », « tu le verras en 6e ». Seuls les numéros de chapitre sont interdits.
+  Un chapitre réécrit en français simple GARDE ces mentions (et leurs liens nommés) : ne jamais les retirer.
 - **Lien nommé** (champs RichText seulement : `text`, `items`, `formula`, `caption`, `forward`, `essentiel`,
   `cartes`, `rappel`…) :
   - `[[4e/equations-inequations-second-degre#resoudre]]` → « « Équations et inéquations du second degré »,

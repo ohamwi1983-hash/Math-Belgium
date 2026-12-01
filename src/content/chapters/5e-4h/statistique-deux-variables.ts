@@ -114,7 +114,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
         {
           kind: 'intuition',
           label: 'Ce que tu sais déjà (4e)',
-          text: R`Trois outils que tu connais déjà servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable ([[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point ([[4e/geometrie-analytique-plane#reperer]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ ([[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point 4, les formules de la meilleure droite.`,
+          text: R`Trois outils vus en 4e servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable (4e, [[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point (4e, [[4e/geometrie-analytique-plane#reperer]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ (4e, [[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point 4, les formules de la meilleure droite.`,
         },
         {
           kind: 'para',
@@ -634,7 +634,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
         { question: 'Quelle quantité la droite des moindres carrés rend-elle minimale ?', reponse: R`La somme des carrés des écarts **verticaux** : $\sum \big(y_i - (ax_i + b)\big)^2$.` },
         { question: R`Donne la formule de la pente $a$ de la droite des moindres carrés.`, reponse: R`$a = \dfrac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2}$` },
         { question: R`$G(3\,;4)$, $\sum X_iY_i = 6$, $\sum X_i^2 = 10$ : équation de la droite ?`, reponse: R`$a = 0{,}6$ et $b = 4 - 0{,}6 \times 3 = 2{,}2$ : $y = 0{,}6x + 2{,}2$.` },
-        { question: 'Quel écart-type lire sur la TI-30XB : Sx ou σx ?', reponse: R`$\sigma_x$, qui divise par $n$ ; $S_x$ divise par $n - 1$.` },
+        { question: 'Quel écart-type lire sur la TI-30XB : Sx ou σx ?', reponse: R`$\sigma_x$, qui divise par $n$, comme en 4e ; $S_x$ divise par $n - 1$.` },
       ],
       blocks: [
         { kind: 'video', title: 'La droite des moindres carrés : écarts verticaux, formules et calculatrice' },
@@ -681,7 +681,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
             R`On note $X_i = x_i - \bar{x}$ et $Y_i = y_i - \bar{y}$ les écarts à la moyenne.`,
             R`La pente, appelée **coefficient de régression**, vaut $a = \dfrac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2} = \dfrac{\sum X_iY_i}{\sum X_i^2}$.`,
             R`La droite passe par le point moyen $G$ : son équation est $y - \bar{y} = a(x - \bar{x})$, autrement dit $b = \bar{y} - a\bar{x}$.`,
-            R`Ces formules sont démontrées plus bas, avec le sommet d'une parabole.`,
+            R`Ces formules sont démontrées plus bas, avec le sommet d'une parabole, vu en 4e.`,
           ],
         },
         {
@@ -723,7 +723,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
           blocks: [
             { kind: 'para', text: R`Fixons la pente $a$ et cherchons le meilleur $b$. Pose $u_i = y_i - ax_i$ : l'écart vertical s'écrit $u_i - b$, et la somme à minimiser est $S(b) = \sum (u_i - b)^2$.` },
             { kind: 'para', text: R`**Étape 1 — un trinôme en b.** En développant chaque carré, $(u_i - b)^2 = b^2 - 2u_i\,b + u_i^2$, d'où $S(b) = n\,b^2 - 2\left(\sum u_i\right) b + \sum u_i^2$ : un trinôme du second degré en $b$, de coefficient $n > 0$.` },
-            { kind: 'para', text: R`**Étape 2 — le sommet.** Un trinôme $Ab^2 + Bb + C$ avec $A > 0$ est minimal en $b = -\dfrac{B}{2A}$. Ici $b = \dfrac{2\sum u_i}{2n} = \dfrac{\sum u_i}{n} = \dfrac{\sum y_i - a\sum x_i}{n} = \bar{y} - a\bar{x}$.` },
+            { kind: 'para', text: R`**Étape 2 — le sommet (4e).** Un trinôme $Ab^2 + Bb + C$ avec $A > 0$ est minimal en $b = -\dfrac{B}{2A}$. Ici $b = \dfrac{2\sum u_i}{2n} = \dfrac{\sum u_i}{n} = \dfrac{\sum y_i - a\sum x_i}{n} = \bar{y} - a\bar{x}$.` },
             { kind: 'para', text: R`**Étape 3 — conclure.** Avec $b = \bar{y} - a\bar{x}$, on a $\bar{y} = a\bar{x} + b$ : la droite passe par $G(\bar{x}\,;\bar{y})$. Quelle que soit la pente, la meilleure droite passe donc par le point moyen ; il reste à choisir la pente.` },
           ],
         },
@@ -815,7 +815,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
         {
           kind: 'piege',
           label: 'Lire Sx au lieu de σx sur la calculatrice',
-          text: R`La TI-30XB affiche deux écarts-types : $S_x$, qui divise par $n - 1$, et $\sigma_x$, qui divise par $n$. Le cours utilise $\sigma_x$. Pour $a$ et $b$, la question ne se pose pas : la calculatrice les donne directement.`,
+          text: R`La TI-30XB affiche deux écarts-types : $S_x$, qui divise par $n - 1$, et $\sigma_x$, qui divise par $n$. Le cours, comme en 4e, utilise $\sigma_x$. Pour $a$ et $b$, la question ne se pose pas : la calculatrice les donne directement.`,
         },
         {
           kind: 'piege',
@@ -927,7 +927,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
             { kind: 'para', text: R`On développe chaque produit : $(x_i-\bar{x})(y_i-\bar{y}) = x_iy_i - \bar{x}\,y_i - \bar{y}\,x_i + \bar{x}\,\bar{y}$.` },
             { kind: 'para', text: R`**Étape 1 — sommer.** $\sum (x_i-\bar{x})(y_i-\bar{y}) = \sum x_iy_i - \bar{x}\sum y_i - \bar{y}\sum x_i + n\,\bar{x}\,\bar{y}$.` },
             { kind: 'para', text: R`**Étape 2 — remplacer les sommes.** $\sum y_i = n\bar{y}$ et $\sum x_i = n\bar{x}$ : la somme vaut $\sum x_iy_i - n\bar{x}\bar{y} - n\bar{x}\bar{y} + n\bar{x}\bar{y} = \sum x_iy_i - n\,\bar{x}\,\bar{y}$.` },
-            { kind: 'para', text: R`**Étape 3 — diviser par n.** $\operatorname{Cov}(x,y) = \dfrac{1}{n}\sum x_iy_i - \bar{x}\,\bar{y}$. Avec $y = x$, on retrouve la formule de la variance : $V(x) = \dfrac{1}{n}\sum x_i^2 - \bar{x}^2$.` },
+            { kind: 'para', text: R`**Étape 3 — diviser par n.** $\operatorname{Cov}(x,y) = \dfrac{1}{n}\sum x_iy_i - \bar{x}\,\bar{y}$. Avec $y = x$, on retrouve la formule de la variance vue en 4e : $V(x) = \dfrac{1}{n}\sum x_i^2 - \bar{x}^2$.` },
           ],
         },
         {
@@ -988,7 +988,7 @@ export const statistiqueDeuxVariables: ChapterContent = {
           label: 'Démonstration — changer d’unité ou d’origine ne change pas r',
           blocks: [
             { kind: 'para', text: R`Remplaçons chaque $x_i$ par $x'_i = kx_i + c$, avec $k > 0$. Changer d'unité, c'est multiplier par $k$. Changer d'origine, c'est ajouter $c$, comme quand on compte les années à partir de 2000.` },
-            { kind: 'para', text: R`**Étape 1 — les écarts sont multipliés par k.** On sait que $\bar{x}' = k\bar{x} + c$. Donc $x'_i - \bar{x}' = k\,(x_i - \bar{x})$ : le décalage $c$ disparaît.` },
+            { kind: 'para', text: R`**Étape 1 — les écarts sont multipliés par k.** On sait depuis la 4e que $\bar{x}' = k\bar{x} + c$. Donc $x'_i - \bar{x}' = k\,(x_i - \bar{x})$ : le décalage $c$ disparaît.` },
             { kind: 'para', text: R`**Étape 2 — Cov et σ.** $\operatorname{Cov}(x',y) = \dfrac{1}{n}\sum k\,(x_i-\bar{x})(y_i-\bar{y}) = k\operatorname{Cov}(x,y)$ et $\sigma_{x'} = k\,\sigma_x$ (car $k > 0$).` },
             { kind: 'para', text: R`**Conclusion.** $r' = \dfrac{k\operatorname{Cov}(x,y)}{k\,\sigma_x\,\sigma_y} = r$. Le même raisonnement vaut pour $y$. On peut donc centrer les années ou passer des centimètres aux mètres sans changer $r$. Seule la pente $a$ change. Si $k < 0$, $r$ change de signe.` },
           ],

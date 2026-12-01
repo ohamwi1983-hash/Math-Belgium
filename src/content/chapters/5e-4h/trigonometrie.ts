@@ -632,7 +632,7 @@ export const trigonometrie: ChapterContent = {
               text:
                 "Le triangle OAB a deux côtés de longueur $r$ : les rayons OA et OB. " +
                 "L'angle entre eux est $\\theta$ ($0 < \\theta \\leq \\pi$). " +
-                "La loi des cosinus donne la corde $c = |AB|$ : $c^2 = r^2 + r^2 - 2 \\cdot r \\cdot r\\cos\\theta$, donc $c^2 = 2r^2(1 - \\cos\\theta)$.",
+                "La loi des cosinus, vue en 4e, donne la corde $c = |AB|$ : $c^2 = r^2 + r^2 - 2 \\cdot r \\cdot r\\cos\\theta$, donc $c^2 = 2r^2(1 - \\cos\\theta)$.",
             },
             {
               kind: 'para',
@@ -840,7 +840,7 @@ export const trigonometrie: ChapterContent = {
             "Il vise depuis deux points accessibles dont il connaît la distance. " +
             "Ces deux points et le point qu'il ne peut pas atteindre forment un triangle quelconque. C'est n'importe quel triangle, pas forcément rectangle. " +
             "Dans ce triangle, il connaît un côté et deux angles. " +
-            "C'est exactement le cas que résout la **loi des sinus**. " +
+            "C'est exactement le cas que tu as résolu en 4e avec la **loi des sinus**. " +
             "Elle relie chaque côté du triangle au sinus de l'angle qui lui fait face. " +
             "La loi des cosinus de ce point sert dans l'autre cas : deux côtés et l'angle compris entre eux. " +
             "C'est le cas des deux rayons et de l'angle au centre d'un segment circulaire. " +
@@ -930,7 +930,7 @@ export const trigonometrie: ChapterContent = {
           kind: 'intuition',
           label: 'Tu connais déjà ça',
           text:
-            "Tu sais peut-être déjà que cos et sin donnent les coordonnées d'un point sur le cercle trigonométrique. " +
+            "Depuis la 4e, tu sais que cos et sin donnent les coordonnées d'un point sur le cercle trigonométrique. " +
             "Ici, on ne change rien à cette idée. On va juste plus loin. " +
             "Au lieu d'un angle entre 0° et 360°, on enroule n'importe quel nombre réel autour du cercle. Ce nombre peut être très grand, ou même négatif. " +
             "Le principe reste exactement le même.",

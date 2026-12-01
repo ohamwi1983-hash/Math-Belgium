@@ -1673,7 +1673,7 @@ export const limitesAsymptotes: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**2.** La fonction inverse (x ↦ 1/x) est décroissante sur $]0\\,;+\\infty[$. Entre deux ' +
+                '**2.** La fonction inverse (x ↦ 1/x), vue en 4e, est décroissante sur $]0\\,;+\\infty[$. Entre deux ' +
                 'nombres positifs, le plus grand a le plus petit inverse. Donc ' +
                 '$\\dfrac{1}{x_1+p} > \\dfrac{1}{x_2+p}$.',
             },

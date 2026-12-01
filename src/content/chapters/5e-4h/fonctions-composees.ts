@@ -36,7 +36,7 @@ export const fonctionsComposees: ChapterContent = {
         kind: 'intuition',
         label: 'Tu connais déjà ça',
         text:
-          'Tu utilises déjà la notation f(x). Ici, on ne réapprend pas ce que c\'est. On va juste un ' +
+          'Tu utilises la notation f(x) depuis la 4e. Ici, on ne réapprend pas ce que c\'est. On va juste un ' +
           'peu plus loin. Où f(x) existe-t-il vraiment ? Comment enchaîner deux fonctions ? Comment ' +
           'lire tout ça sur un graphique ?',
       },

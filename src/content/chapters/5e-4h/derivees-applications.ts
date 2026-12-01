@@ -499,7 +499,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'intuition',
           label: 'Tu connais déjà ça',
           text:
-            'Tu connais déjà le taux d\'accroissement d\'une fonction du premier degré : le nombre m, la pente de la droite. Le nombre f′(a), c\'est la même idée, mais pour **n\'importe quelle** courbe, en un point précis. Le principe ne change pas. La seule nouveauté : la pente change maintenant d\'un point à l\'autre.',
+            'Depuis la 4e, tu connais le taux d\'accroissement d\'une fonction du premier degré : le nombre m, la pente de la droite. Le nombre f′(a), c\'est la même idée, mais pour **n\'importe quelle** courbe, en un point précis. Le principe ne change pas. La seule nouveauté : la pente change maintenant d\'un point à l\'autre.',
         },
         {
           kind: 'rappel',
