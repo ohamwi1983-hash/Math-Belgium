@@ -195,7 +195,9 @@
 .pc-passage-bloc > :first-child { margin-top: 0; }
 .pc-passage-bloc > p { margin: 0 0 0.6em; }
 .pc-passage-bloc :is(.table-scroll, .feature-table-scroll, .diag-multi) { max-width: 100%; overflow-x: auto; }
-.pc-passage-bloc svg { max-width: 100%; height: auto; }
+/* Figures du passage montré seul — jamais les SVG de KaTeX : le radical d'une racine est un SVG de 400em de large,
+   `max-width` + `height: auto` l'écrasaient (« √K » s'affichait « K », signalé par le professeur le 01/12/2026). */
+.pc-passage-bloc svg:not(.katex svg) { max-width: 100%; height: auto; }
 .pc-ecouter-passage {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 6px; padding: 0 14px;
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
