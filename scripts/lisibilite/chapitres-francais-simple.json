@@ -40,6 +40,11 @@
       "chapitre": "4e/calcul-vectoriel",
       "themes": ["vecteurs"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/limites-asymptotes",
+      "themes": ["fonctions", "limites"],
+      "exceptions": []
     }
   ]
 }
