@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueProbabilites } from '../../lexiques/6e-6h/probabilites'
 
 export const probabilites: ChapterContent = {
   level: '6e (6h)',
@@ -11,6 +12,7 @@ export const probabilites: ChapterContent = {
     'intersection, complémentaire). Tenir compte d\'une info déjà connue (conditionnement). ' +
     'Remonter d\'un effet à sa cause la plus probable (théorème de Bayes). Quatre outils, un ' +
     'seul chapitre.',
+  lexique: lexiqueProbabilites,
 
   sections: [
     {
@@ -21,9 +23,9 @@ export const probabilites: ChapterContent = {
       titreCourt: 'Probabilités et ensembles',
       partie: 'Ensembles, arbres et tirages',
       essentiel: [
-        '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$ et $P(\\bar{A})=1-P(A)$. En situation d\'**équiprobabilité** : $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$ — toujours à vérifier avant de compter.',
-        '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : tu **retires** l\'intersection — sinon elle est comptée deux fois.',
-        'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et $P(A|B) \\neq P(B|A)$ en général. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.',
+        '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$ et $P(\\bar{A})=1-P(A)$. En situation d\'**équiprobabilité** : $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$. Vérifie-la toujours avant de compter.',
+        '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : tu **retires** l\'intersection. Sinon, elle est comptée deux fois.',
+        'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$. En général, $P(A|B) \\neq P(B|A)$. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.',
       ],
       enTroisPhrases: [
         'Une probabilité mesure la chance qu\'un événement se réalise, entre 0 et 1.',
@@ -44,9 +46,9 @@ export const probabilites: ChapterContent = {
           kind: 'intuition',
           label: 'Pour visualiser une expérience aléatoire',
           text:
-            'Imagine un sac opaque rempli de billes de couleurs différentes. Tu ne sais jamais ' +
-            'à l\'avance quelle bille tu vas tirer — mais tu sais très bien quelles couleurs ' +
-            'sont dans le sac. C\'est exactement ça, une expérience aléatoire : tu connais ' +
+            'Imagine un sac opaque (on ne voit pas dedans) rempli de billes de couleurs différentes. ' +
+            'Tu ne sais jamais à l\'avance quelle bille tu vas tirer. Mais tu sais très bien quelles ' +
+            'couleurs sont dans le sac. C\'est exactement ça, une expérience aléatoire : tu connais ' +
             'toutes les issues possibles, sans savoir laquelle va sortir.',
         },
         {
@@ -54,23 +56,23 @@ export const probabilites: ChapterContent = {
           label: 'Définition — expérience aléatoire',
           items: [
             'Une expérience aléatoire, tu peux la répéter autant de fois que tu veux, dans les ' +
-              'mêmes conditions. Tu connais à l\'avance **tous** les résultats possibles — mais ' +
-              'jamais lequel va sortir, à cause du hasard. Chacun de ces résultats possibles est ' +
-              'une issue ; l\'ensemble de toutes les issues s\'appelle l\'univers, noté ' +
-              '$\\Omega$. L\'issue que tu observes réellement, à la fin de l\'expérience, est ' +
-              'le résultat obtenu.',
+              'mêmes conditions. Tu connais à l\'avance **tous** les résultats possibles. Mais tu ne ' +
+              'sais jamais lequel va sortir : c\'est le hasard. Chacun de ces résultats possibles est ' +
+              'une issue. L\'ensemble de toutes les issues s\'appelle l\'univers, noté ' +
+              '$\\Omega$ (on lit « oméga »). L\'issue que tu observes vraiment, à la fin de ' +
+              'l\'expérience, est le résultat obtenu.',
           ],
         },
         {
           kind: 'definition',
           label: 'Événement, et cas particuliers',
           items: [
-            'Un événement, c\'est n\'importe quel sous-ensemble de $\\Omega$ — souvent décrit ' +
-              'par une phrase, réalisée dès que le résultat obtenu lui est favorable. Un ' +
+            'Un événement, c\'est une partie de $\\Omega$ (un sous-ensemble). On le décrit souvent ' +
+              'par une phrase. Il est réalisé dès que le résultat obtenu en fait partie. Un ' +
               'événement réduit à **un seul** résultat est un événement élémentaire. L\'événement ' +
-              'impossible ($\\emptyset$) ne se réalise jamais ; l\'événement certain ($\\Omega$) ' +
+              'impossible ($\\emptyset$) ne se réalise jamais. L\'événement certain ($\\Omega$) ' +
               'se réalise toujours. Deux événements qui se partagent **tous** les résultats ' +
-              'possibles, sans en avoir aucun en commun, sont des événements contraires : le ' +
+              'possibles, sans en avoir aucun en commun, sont des événements contraires. Le ' +
               'contraire de $A$ se note $\\bar{A}$, avec $A \\cup \\bar{A} = \\Omega$ et ' +
               '$A \\cap \\bar{A} = \\emptyset$.',
           ],
@@ -79,10 +81,11 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Définition — probabilité',
           items: [
-            '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$, ' +
-              '$P(\\Omega)=1$ (certitude), $P(\\emptyset)=0$ (impossibilité), ' +
-              '$P(\\bar{A})=1-P(A)$ (contraire). En situation d\'**équiprobabilité** (tous les ' +
-              'résultats également probables), c\'est simple : ' +
+            '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$. On a ' +
+              '$P(\\Omega)=1$ (certitude), $P(\\emptyset)=0$ (impossibilité) et ' +
+              '$P(\\bar{A})=1-P(A)$ (contraire). Parfois, tous les résultats ont la même chance de ' +
+              'sortir : on parle d\'**équiprobabilité**. Les cas favorables sont les issues qui ' +
+              'réalisent l\'événement. Alors, c\'est simple : ' +
               '$P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$.',
           ],
         },
@@ -90,32 +93,32 @@ export const probabilites: ChapterContent = {
           kind: 'piege',
           label: "Piège classique — vérifier l'équiprobabilité avant de compter",
           text:
-            'Au lancer de 2 dés, $\\Omega=\\{2,3,\\ldots,12\\}$ (les 11 sommes possibles) — mais ' +
-            'ces 11 résultats **ne sont pas** équiprobables ! Un total de 2 ne s\'obtient que par ' +
-            '(1;1), une seule façon sur 36. Un total de 9 s\'obtient par (3;6), (4;5), (5;4), ' +
-            '(6;3) — 4 façons. $P$(total=9) $= \\frac{4}{36}$ est donc **plus grande** que ' +
-            '$P$(total=2) $= \\frac{1}{36}$, et aucune des deux ne vaut $\\frac{1}{11}$. La formule ' +
-            '« favorables/possibles » n\'est valable **que** si les résultats sont équiprobables — ' +
-            'toujours à vérifier avant de compter.',
+            'Au lancer de 2 dés, $\\Omega=\\{2,3,\\ldots,12\\}$ : ce sont les 11 sommes possibles. ' +
+            'Mais ces 11 résultats **ne sont pas** équiprobables ! Un total de 2 ne s\'obtient que par ' +
+            '(1;1) : une seule façon sur 36. Un total de 9 s\'obtient par (3;6), (4;5), (5;4), ' +
+            '(6;3) : 4 façons. $P$(total=9) $= \\frac{4}{36}$ est donc **plus grande** que ' +
+            '$P$(total=2) $= \\frac{1}{36}$. Et aucune des deux ne vaut $\\frac{1}{11}$. La formule ' +
+            '« favorables / possibles » n\'est valable **que** si les résultats sont équiprobables. ' +
+            'Vérifie-le toujours avant de compter.',
         },
         {
           kind: 'historique',
           titre: 'Des jeux de dés qui ont fondé toute une science',
           text:
-            'Vers 1620, des joueurs florentins interrogent **Galilée** : avec 3 dés, les sommes 9 ' +
-            'et 10 s\'écrivent chacune de 6 façons (sans tenir compte de l\'ordre), et pourtant ' +
+            'Vers 1620, des joueurs de Florence posent une question à **Galilée**. Avec 3 dés, les ' +
+            'sommes 9 et 10 s\'écrivent chacune de 6 façons, sans tenir compte de l\'ordre. Pourtant, ' +
             'le 10 sort plus souvent. Galilée compte les 216 triplets **ordonnés** (1er, 2e, 3e ' +
-            'dé) : 25 donnent 9, 27 donnent 10 — exactement le piège ci-dessus, les décompositions ' +
-            'n\'étant pas équiprobables. En 1654, le chevalier de Méré, un joueur passionné, pose à ' +
-            '**Blaise Pascal** deux questions : pourquoi parier sur « au moins un 6 en 4 lancers ' +
-            'd\'un dé » le fait gagner, alors que « au moins un double six en 24 lancers de deux ' +
-            'dés », qu\'il croyait équivalent, le fait perdre (résolu en section 4) ? Et comment ' +
-            'partager équitablement la mise d\'une partie interrompue avant la fin (le « problème ' +
-            'des partis ») ? Pascal en discute par lettres avec **Pierre de Fermat** : leur ' +
-            'correspondance de 1654 est aujourd\'hui considérée comme l\'acte de naissance de la ' +
-            'théorie des probabilités comme discipline mathématique rigoureuse. Leur idée ' +
-            'centrale : compter soigneusement **toutes** les issues équiprobables, sans en oublier ' +
-            'ni en recompter aucune.',
+            'dé) : 25 donnent 9, 27 donnent 10. C\'est exactement le piège ci-dessus : les ' +
+            'décompositions ne sont pas équiprobables. En 1654, le chevalier de Méré, un joueur ' +
+            'passionné, pose deux questions à **Blaise Pascal**. Première question : il gagne en ' +
+            'pariant sur « au moins un 6 en 4 lancers d\'un dé ». Il croit que « au moins un double ' +
+            'six en 24 lancers de deux dés » revient au même. Pourquoi perd-il à ce pari-là (réponse ' +
+            'au point 4) ? Deuxième question : comment partager de façon juste la mise d\'une partie ' +
+            'arrêtée avant la fin (le « problème des partis ») ? Pascal en discute par lettres avec ' +
+            '**Pierre de Fermat**. Leurs lettres de 1654 sont vues aujourd\'hui comme la naissance ' +
+            'de la théorie des probabilités, comme une vraie science mathématique. Leur idée ' +
+            'centrale : compter avec soin **toutes** les issues équiprobables, sans en oublier ' +
+            'ni en compter une deux fois.',
           image: {
             src: '/images/historique/pascal.jpg',
             alt: 'Portrait de Blaise Pascal',
@@ -125,7 +128,7 @@ export const probabilites: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Le comptage de Galilée, avec les 216 triplets ordonnés de 3 dés équilibrés (entre parenthèses, le nombre d\'ordres possibles pour chaque décomposition) :',
+            'Voici le comptage de Galilée, avec les 216 triplets ordonnés de 3 dés équilibrés. Entre parenthèses, le nombre d\'ordres possibles pour chaque décomposition :',
         },
         {
           kind: 'featureTable',
@@ -135,17 +138,17 @@ export const probabilites: ChapterContent = {
             ['10', '1+3+6 (6), 1+4+5 (6), 2+2+6 (3), 2+3+5 (6), 2+4+4 (3), 3+3+4 (3) : 27 triplets', { text: '$\\frac{27}{216} = 0{,}125$', tone: 'good' }],
           ],
         },
-        { kind: 'subheading', text: 'Probabilité expérimentale (fréquentielle) et probabilité théorique (a priori)' },
+        { kind: 'subheading', text: 'Probabilité expérimentale (fréquentielle) et probabilité théorique' },
         {
           kind: 'definition',
           label: 'Deux façons d\'obtenir une probabilité',
           items: [
-            'La probabilité théorique (ou a priori) se calcule **sans** rien expérimenter, à ' +
-              'partir d\'un modèle — le plus souvent un raisonnement d\'équiprobabilité (comme ' +
-              'ci-dessus). La probabilité expérimentale (ou fréquentielle) fonctionne à l\'inverse ' +
-              ': tu répètes l\'expérience un très grand nombre de fois, et la **fréquence** ' +
-              'relative de l\'événement se stabilise autour d\'une valeur — c\'est cette valeur ' +
-              'que tu retiens comme probabilité.',
+            'La probabilité théorique se calcule **sans** rien expérimenter, à partir d\'un modèle. ' +
+              'Le plus souvent, ce modèle suppose des issues équiprobables (comme ci-dessus). La ' +
+              'probabilité expérimentale (ou fréquentielle) fait l\'inverse. Tu répètes l\'expérience ' +
+              'un très grand nombre de fois. La **fréquence** de l\'événement, c\'est le nombre de ' +
+              'fois où il arrive, divisé par le nombre d\'essais. Elle se stabilise autour d\'une ' +
+              'valeur : c\'est cette valeur que tu retiens comme probabilité.',
           ],
         },
         {
@@ -164,7 +167,7 @@ export const probabilites: ChapterContent = {
             xAxisLabel: 'nombre de répétitions',
             yAxisLabel: 'fréquence',
             caption:
-              '26 élèves répètent chacun 10 fois « lancer une pièce » : la fréquence cumulée de ' +
+              '26 élèves répètent chacun 10 fois « lancer une pièce ». La fréquence cumulée de ' +
               '« pile » oscille de moins en moins et se stabilise près de 0,5.',
           },
         },
@@ -172,34 +175,36 @@ export const probabilites: ChapterContent = {
           kind: 'astuce',
           label: 'Les deux méthodes doivent converger',
           text:
-            'Pour une pièce ou un dé bien équilibrés, la probabilité théorique ($\\dfrac{1}{2}$, $\\dfrac{1}{6}$, …) et ' +
-            'la probabilité expérimentale (mesurée en répétant l\'expérience) convergent vers ' +
-            'la même valeur. C\'est même comme ça qu\'on détecte un dé ou une pièce truqués : ' +
-            'la fréquence observée ne se stabilise **pas** autour de la valeur théorique attendue.',
+            'Prends une pièce ou un dé bien équilibrés. La probabilité théorique ($\\dfrac{1}{2}$, $\\dfrac{1}{6}$, …) et ' +
+            'la probabilité expérimentale se rapprochent alors de la même valeur. La probabilité ' +
+            'expérimentale, c\'est celle qu\'on mesure en répétant l\'expérience. C\'est même comme ' +
+            'ça qu\'on repère un dé ou une pièce truqués. Leur fréquence observée ne se stabilise ' +
+            '**pas** autour de la valeur théorique attendue.',
         },
         {
           kind: 'definition',
           label: 'Loi des grands nombres et fluctuation',
           items: [
             'Plus on répète l\'expérience, plus la fréquence observée a de chances d\'être proche ' +
-              'de la probabilité : c\'est la **loi des grands nombres**, démontrée par Jacob ' +
-              'Bernoulli (section 4). Mais la fréquence ne tombe jamais pile sur la probabilité : ' +
-              'elle **fluctue** d\'une série d\'essais à l\'autre.',
-            'Cette fluctuation diminue lentement : l\'écart typique entre la fréquence et la ' +
-              'probabilité est proportionnel à $\\frac{1}{\\sqrt{n}}$, où $n$ est le nombre ' +
-              'd\'essais. Pour diviser cet écart par 2, il faut 4 fois plus d\'essais ; pour le ' +
-              'diviser par 10, 100 fois plus. Un petit écart sur 10 000 lancers est donc bien ' +
-              'plus inquiétant que le même écart sur 60 lancers.',
+              'de la probabilité. C\'est la **loi des grands nombres**, démontrée par Jacob ' +
+              'Bernoulli (point 4). Mais la fréquence ne tombe jamais pile sur la probabilité : ' +
+              'elle **fluctue** (elle change) d\'une série d\'essais à l\'autre.',
+            'Cette fluctuation diminue lentement. L\'écart typique entre la fréquence et la ' +
+              'probabilité est proportionnel à $\\frac{1}{\\sqrt{n}}$. Ici, $n$ est le nombre ' +
+              'd\'essais. Pour diviser cet écart par 2, il faut 4 fois plus d\'essais. Pour le ' +
+              'diviser par 10, il en faut 100 fois plus. Un petit écart sur 10 000 lancers est donc ' +
+              'bien plus inquiétant que le même écart sur 60 lancers.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'ce dé est-il truqué ?',
           formula:
-            'On lance un dé 600 fois et on obtient 130 fois le 6. Règle de décision : l\'écart ' +
-            'entre une fréquence $f$ et une probabilité $p$ est jugé significatif quand l\'écart ' +
-            'relatif $\\frac{|f-p|}{p}$ dépasse 50 % pour moins de 100 essais, 25 % de 100 à 400 ' +
-            'essais, 18 % de 401 à 1 000 essais, et 12 % au-delà.',
+            'On lance un dé 600 fois et on obtient 130 fois le 6. Règle de décision : on calcule ' +
+            'l\'écart relatif $\\frac{|f-p|}{p}$ entre une fréquence $f$ et une probabilité $p$. ' +
+            'L\'écart est significatif (trop grand pour être dû au hasard) quand il dépasse un ' +
+            'seuil. Ce seuil vaut 50 % pour moins de 100 essais et 25 % de 100 à 400 essais. Il ' +
+            'vaut 18 % de 401 à 1 000 essais, et 12 % au-delà.',
           steps: [
             { tag: 'modèle', text: 'Dé équilibré : $p = \\frac{1}{6}$.' },
             { tag: 'fréquence', text: '$f = \\frac{130}{600} = \\frac{13}{60} \\approx 0{,}217$.' },
@@ -214,8 +219,8 @@ export const probabilites: ChapterContent = {
             tag: 'conclusion',
             text:
               'L\'écart est significatif : ce dé est très probablement truqué. Avec 13 fois le 6 ' +
-              'sur seulement 60 lancers — exactement la même fréquence —, l\'écart relatif vaut ' +
-              'encore 30 %, mais il reste sous le seuil de 50 % : on ne peut rien conclure, la ' +
+              'sur seulement 60 lancers, la fréquence est exactement la même. L\'écart relatif vaut ' +
+              'encore 30 %, mais il reste sous le seuil de 50 %. On ne peut rien conclure : la ' +
               'fluctuation suffit à l\'expliquer.',
           },
         },
@@ -225,8 +230,8 @@ export const probabilites: ChapterContent = {
           label: 'Manipule toi-même : la fréquence se stabilise',
           caption:
             'Lance une pièce, un dé ou un dé mystère par paquets de 10, 100 ou 1 000 ' +
-            'lancers, et superpose jusqu\'à 5 séries : au début elles s\'écartent beaucoup, ' +
-            'puis l\'entonnoir se resserre autour de la probabilité. Le bandeau calcule ' +
+            'lancers. Superpose jusqu\'à 5 séries : au début, elles s\'écartent beaucoup. ' +
+            'Puis l\'entonnoir se resserre autour de la probabilité. Le bandeau calcule ' +
             'l\'écart relatif et le compare au seuil, qui baisse avec le nombre de lancers. ' +
             'Démasque le dé mystère pour vérifier ta conclusion.',
         },
@@ -251,7 +256,7 @@ export const probabilites: ChapterContent = {
               yMax: 0.95,
               xAxisLabel: 'journées historiques comparées',
               yAxisLabel: 'fréquence de pluie',
-              caption: 'La fréquence de pluie observée sur des journées historiques comparables, relevée tous les 20 jours, se stabilise près de 70 % — exactement le même principe que la stabilisation étudiée plus haut.',
+              caption: 'La fréquence de pluie observée sur des journées passées comparables, relevée tous les 20 jours, se stabilise près de 70 %. C\'est exactement le principe de stabilisation étudié plus haut.',
             },
             {
               kind: 'complementBar',
@@ -261,25 +266,23 @@ export const probabilites: ChapterContent = {
                 { fraction: 0.3, label: 'pas de pluie (30 jours)', tone: 'faint' },
               ],
               footer: '0,70 + 0,30 = 1',
-              caption: 'Le « 70 % » annoncé est littéralement ce comptage : la fréquence de pluie parmi les journées passées qui ressemblaient à celle de demain.',
+              caption: 'Le « 70 % » annoncé est vraiment ce comptage. C\'est la fréquence de pluie parmi les journées passées qui ressemblaient à celle de demain.',
             },
           ],
           text:
-            'Quand un bulletin météo annonce « 70 % de chances de pluie demain », ce ' +
-            'chiffre n\'est presque jamais une probabilité théorique calculée par un ' +
-            'raisonnement d\'équiprobabilité — il n\'y a pas de « cas favorables » à ' +
-            'compter pour la pluie ! C\'est une probabilité **expérimentale** (fréquentielle), ' +
-            'exactement comme celle de cette section : les services météorologiques ' +
-            'recherchent, dans leurs immenses bases de données historiques, toutes les ' +
-            'journées passées où les conditions atmosphériques (pression, humidité, ' +
-            'température, vents) ressemblaient à celles prévues pour demain, puis ' +
-            'calculent la **fréquence** à laquelle il a réellement plu ce jour-là. Plus la ' +
-            'base de données est grande et les situations comparées précisément, plus ' +
-            'cette fréquence s\'approche de la vraie probabilité — exactement le principe ' +
-            'de stabilisation de la fréquence que tu viens de voir. Aujourd\'hui, ce chiffre ' +
-            'vient aussi souvent d\'une **prévision d\'ensemble** : le modèle météo est lancé ' +
-            'une cinquantaine de fois, avec des conditions de départ très légèrement ' +
-            'différentes ; si 35 des 50 simulations donnent de la pluie, on annonce ' +
+            'Un bulletin météo annonce « 70 % de chances de pluie demain ». Ce chiffre n\'est ' +
+            'presque jamais une probabilité théorique, calculée avec des issues équiprobables. Il ' +
+            'n\'y a pas de « cas favorables » à compter pour la pluie ! C\'est une probabilité ' +
+            '**expérimentale** (fréquentielle), exactement comme celle de ce point. Les services ' +
+            'météo cherchent, dans leurs énormes bases de données, toutes les journées passées ' +
+            'semblables à demain. Semblables veut dire : même pression, même humidité, même ' +
+            'température, mêmes vents. Puis ils calculent la **fréquence** des journées où il a ' +
+            'vraiment plu. Plus la base de données est grande et les comparaisons précises, plus ' +
+            'cette fréquence s\'approche de la vraie probabilité. C\'est exactement la ' +
+            'stabilisation de la fréquence que tu viens de voir. Aujourd\'hui, ce chiffre vient ' +
+            'aussi souvent d\'une **prévision d\'ensemble**. On lance le modèle météo une ' +
+            'cinquantaine de fois, avec des conditions de départ très légèrement différentes. Si ' +
+            '35 des 50 simulations donnent de la pluie, on annonce ' +
             '$\\dfrac{35}{50} = 70\\,\\%$. C\'est encore une fréquence, mais calculée sur des simulations.',
           domaines: ['Météorologie', 'Statistique'],
         },
@@ -288,12 +291,14 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Probabilité géométrique',
           items: [
-            'Quand le résultat d\'une expérience est un **point choisi au hasard** dans une figure — deux zones de même ' +
-              'aire ayant la même chance de contenir le point —, on ne peut plus compter les cas : il y en a une ' +
-              'infinité. On compare alors des aires : $P(A)=\\dfrac{\\text{aire de la zone favorable}}{\\text{aire totale}}$.',
-            'Sur un segment, on compare des longueurs : si $M$ est choisi au hasard sur $[AB]$, la probabilité que $M$ ' +
-              'tombe dans une partie de $[AB]$ vaut $\\dfrac{\\text{longueur de cette partie}}{AB}$. C\'est la même idée ' +
-              'que « favorables / possibles » : l\'aire (ou la longueur) remplace le nombre de cas.',
+            'Parfois, le résultat d\'une expérience est un **point choisi au hasard** dans une figure. ' +
+              'Deux zones de même aire ont alors la même chance de contenir le point. On ne peut plus ' +
+              'compter les cas : il y en a une infinité. On compare alors des aires : ' +
+              '$P(A)=\\dfrac{\\text{aire de la zone favorable}}{\\text{aire totale}}$.',
+            'Sur un segment, on compare des longueurs. Si $M$ est choisi au hasard sur $[AB]$, la ' +
+              'probabilité que $M$ tombe dans une partie de $[AB]$ vaut ' +
+              '$\\dfrac{\\text{longueur de cette partie}}{AB}$. C\'est la même idée que « favorables / ' +
+              'possibles » : l\'aire (ou la longueur) remplace le nombre de cas.',
           ],
         },
         {
@@ -341,7 +346,7 @@ export const probabilites: ChapterContent = {
                 { x: 0, y: 15, label: '15', tone: 'ink', labelPos: 'left' },
                 { x: 0, y: 60, label: '60', tone: 'ink', labelPos: 'left' },
               ],
-              caption: 'Arrivées d\'Anna ($x$) et de Ben ($y$), en minutes après 12 h : ils se rencontrent dans la bande verte $|x-y|\\le 15$ ; hors de la bande restent deux triangles.',
+              caption: 'Arrivées d\'Anna ($x$) et de Ben ($y$), en minutes après 12 h. Ils se rencontrent dans la bande verte $|x-y|\\le 15$. Hors de la bande restent deux triangles.',
             },
           ],
         },
@@ -349,37 +354,37 @@ export const probabilites: ChapterContent = {
           kind: 'exemple',
           badge: 'fléchette sur une cible',
           formula:
-            'Une fléchette atteint toujours une cible circulaire de rayon 5 cm, chaque point de la cible ayant la même ' +
-            'chance d\'être atteint. Quelle est la probabilité qu\'elle tombe dans la couronne comprise entre les cercles ' +
-            'de rayons 3 cm et 5 cm ?',
+            'Une fléchette atteint toujours une cible circulaire de rayon 5 cm. Chaque point de la ' +
+            'cible a la même chance d\'être atteint. Quelle est la probabilité qu\'elle tombe dans la ' +
+            'couronne entre les cercles de rayons 3 cm et 5 cm ?',
           steps: [
             { tag: 'aire totale', text: '$\\pi \\times 5^2 = 25\\pi\\ \\text{cm}^2$' },
             { tag: 'aire favorable', text: '$\\pi \\times 5^2 - \\pi \\times 3^2 = 25\\pi - 9\\pi = 16\\pi\\ \\text{cm}^2$' },
             { tag: 'quotient', text: '$P = \\dfrac{16\\pi}{25\\pi} = \\dfrac{16}{25}$' },
           ],
-          result: { tag: 'résultat', text: '$P = \\dfrac{16}{25} = 0{,}64$ — le $\\pi$ se simplifie, mais les rayons restent au carré.' },
+          result: { tag: 'résultat', text: '$P = \\dfrac{16}{25} = 0{,}64$ : le $\\pi$ se simplifie, mais les rayons restent au carré.' },
         },
         {
           kind: 'piege',
           text:
             'Comparer des **rayons** au lieu d\'aires : $\\dfrac{5-3}{5}=\\dfrac{2}{5}$ est faux ici. Doubler le rayon ' +
-            'multiplie l\'aire par 4 : une probabilité géométrique se calcule toujours avec les aires (les longueurs au carré).',
+            'multiplie l\'aire par 4. Une probabilité géométrique se calcule toujours avec les aires (les longueurs au carré).',
         },
         {
           kind: 'exemple',
           badge: 'rendez-vous entre 12 h et 13 h',
           formula:
             'Anna et Ben arrivent chacun à un instant choisi au hasard entre 12 h et 13 h, indépendamment l\'un de ' +
-            'l\'autre, et chacun attend l\'autre 15 minutes avant de partir. Quelle est la probabilité qu\'ils se rencontrent ?',
+            'l\'autre. Chacun attend l\'autre 15 minutes avant de partir. Quelle est la probabilité qu\'ils se rencontrent ?',
           steps: [
             {
               tag: 'modèle',
               text:
-                'On note $x$ et $y$ leurs instants d\'arrivée, en minutes après 12 h : le point $(x\\,;y)$ est choisi au ' +
-                'hasard dans un carré de côté 60, d\'aire $60^2=3600$. Ils se rencontrent quand $|x-y|\\le 15$ : la bande ' +
+                'On note $x$ et $y$ leurs instants d\'arrivée, en minutes après 12 h. Le point $(x\\,;y)$ est choisi au ' +
+                'hasard dans un carré de côté 60, d\'aire $60^2=3600$. Ils se rencontrent quand $|x-y|\\le 15$ : c\'est la bande ' +
                 'autour de la diagonale.',
             },
-            { tag: 'aire défavorable', text: 'Hors de la bande, deux triangles rectangles isocèles de côtés $60-15=45$ : $2\\times\\dfrac{45\\times 45}{2}=2025$.' },
+            { tag: 'aire défavorable', text: 'Hors de la bande, il y a deux triangles rectangles isocèles de côtés $60-15=45$ : $2\\times\\dfrac{45\\times 45}{2}=2025$.' },
             { tag: 'contraire', text: '$P(\\text{pas de rencontre})=\\dfrac{2025}{3600}=\\dfrac{9}{16}$' },
           ],
           result: { tag: 'résultat', text: '$P(\\text{rencontre})=1-\\dfrac{9}{16}=\\dfrac{7}{16}\\approx 0{,}44$' },
@@ -411,10 +416,11 @@ export const probabilites: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Tu additionnes les deux probabilités, puis tu **retires** l\'intersection — sinon elle ' +
-            'est comptée deux fois (une fois dans $P(A)$, une fois dans $P(B)$). Cas ' +
-            'particulier : si $A$ et $B$ sont **incompatibles** ($P(A \\cap B)=0$), la formule se ' +
-            'simplifie en loi de la somme : $P(A \\cup B)=P(A)+P(B)$.',
+            'Tu additionnes les deux probabilités, puis tu **retires** l\'intersection. Sinon, elle ' +
+            'est comptée deux fois : une fois dans $P(A)$, une fois dans $P(B)$. C\'est la formule ' +
+            'd\'inclusion-exclusion. Cas particulier : $A$ et $B$ sont parfois **incompatibles**. ' +
+            'Ils ne peuvent pas se produire ensemble : $P(A \\cap B)=0$. La formule devient alors ' +
+            'la loi de la somme : $P(A \\cup B)=P(A)+P(B)$.',
         },
         {
           kind: 'exempleLibre',
@@ -424,23 +430,24 @@ export const probabilites: ChapterContent = {
               kind: 'para',
               text:
                 'Tout élément de $A$ est soit dans $B$, soit pas : $A = (A \\cap \\bar{B}) \\cup ' +
-                '(A \\cap B)$, une union disjointe. Les probabilités s\'additionnent pour une ' +
-                'union disjointe, donc $P(A) = P(A \\cap \\bar{B}) + P(A \\cap B)$.',
+                '(A \\cap B)$. Les deux morceaux n\'ont aucun élément commun : on dit que cette union ' +
+                'est disjointe. Pour une union disjointe, les probabilités s\'additionnent. Donc ' +
+                '$P(A) = P(A \\cap \\bar{B}) + P(A \\cap B)$.',
             },
             {
               kind: 'para',
               text:
-                'Par symétrie, $P(B) = P(\\bar{A} \\cap B) + P(A \\cap B)$. Et ' +
-                '$A \\cup B = (A \\cap \\bar{B}) \\cup (\\bar{A} \\cap B) \\cup (A \\cap B)$ — ' +
-                'trois morceaux disjoints — donc $P(A \\cup B) = P(A \\cap \\bar{B})+P(\\bar{A} \\cap B)+P(A \\cap B)$.',
+                'De la même façon, $P(B) = P(\\bar{A} \\cap B) + P(A \\cap B)$. Et ' +
+                '$A \\cup B = (A \\cap \\bar{B}) \\cup (\\bar{A} \\cap B) \\cup (A \\cap B)$ : ' +
+                'trois morceaux disjoints. Donc $P(A \\cup B) = P(A \\cap \\bar{B})+P(\\bar{A} \\cap B)+P(A \\cap B)$.',
             },
             {
               kind: 'para',
               text:
-                'En ajoutant les deux égalités précédentes : $P(A)+P(B) = [P(A \\cap \\bar{B})+P(A ' +
+                'Ajoutons les deux premières égalités : $P(A)+P(B) = [P(A \\cap \\bar{B})+P(A ' +
                 '\\cap B)] + [P(\\bar{A} \\cap B)+P(A \\cap B)]$. Le terme $P(A \\cap B)$ ' +
-                'apparaît deux fois — il faut donc le retrancher une fois pour retomber ' +
-                'exactement sur $P(A \\cup B)$.',
+                'apparaît deux fois. Il faut donc le retirer une fois pour retrouver ' +
+                'exactement $P(A \\cup B)$.',
             },
           ],
         },
@@ -454,7 +461,7 @@ export const probabilites: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Additionner $P(A)+P(B)$ **sans** retirer $P(A \\cap B)$ donne $\\dfrac{33}{40}$ ici — **faux** ! Les 6 ' +
+            'Additionner $P(A)+P(B)$ **sans** retirer $P(A \\cap B)$ donne $\\dfrac{33}{40}$ ici : c\'est **faux** ! Les 6 ' +
             'personnes de l\'intersection sont comptées deux fois. La bonne valeur reste $\\dfrac{27}{40}$.',
         },
         { kind: 'subheading', text: 'Trois ensembles : du centre vers l\'extérieur' },
@@ -463,11 +470,12 @@ export const probabilites: ChapterContent = {
           label: 'Méthode — remplir un diagramme de Venn à trois ensembles',
           items: [
             'On part du **centre** : $n(A \\cap B \\cap C)$, en général donné.',
-            'Puis les trois zones « **deux seulement** » : chaque intersection donnée contient le centre, donc ' +
-              '$n(A \\cap B \\cap \\overline{C})=n(A \\cap B)-n(A \\cap B \\cap C)$, et de même pour les deux autres.',
-            'Puis les trois zones « **un seul** » : de $n(A)$, on retire les trois autres zones de $A$ ' +
-              '(ses deux zones « deux seulement » et le centre) ; de même pour $B$ et $C$.',
-            'Enfin l\'**extérieur** : l\'effectif total moins la somme des sept zones des disques. On vérifie avec ' +
+            'Puis les trois zones « **deux seulement** ». Chaque intersection donnée contient le centre, donc ' +
+              '$n(A \\cap B \\cap \\overline{C})=n(A \\cap B)-n(A \\cap B \\cap C)$. De même pour les deux autres.',
+            'Puis les trois zones « **un seul** ». De $n(A)$, on retire les trois autres zones de $A$ : ' +
+              'ses deux zones « deux seulement » et le centre. De même pour $B$ et $C$.',
+            'Enfin l\'**extérieur** : l\'effectif total (le nombre total de personnes) moins la somme des ' +
+              'sept zones des disques. On vérifie avec ' +
               '$n(A \\cup B \\cup C)=n(A)+n(B)+n(C)-n(A \\cap B)-n(A \\cap C)-n(B \\cap C)+n(A \\cap B \\cap C)$.',
           ],
         },
@@ -490,14 +498,15 @@ export const probabilites: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — remplir les 4 cases',
           items: [
-            'À partir de $n(A)$, $n(B)$, $n(A \\cap B)$ et du total $N$, les 4 régions se ' +
-              'déduisent par soustraction : $n(A \\cap \\bar{B})=n(A)-n(A \\cap B)$, ' +
+            'Tu connais $n(A)$, $n(B)$, $n(A \\cap B)$ et le total $N$. Les 4 régions se ' +
+              'trouvent alors par soustraction : $n(A \\cap \\bar{B})=n(A)-n(A \\cap B)$, ' +
               '$n(\\bar{A} \\cap B)=n(B)-n(A \\cap B)$, $n(\\bar{A} \\cap \\bar{B})=N-n(A \\cup B)$.',
             'Avec l\'exemple ci-dessus : $n(A \\cap \\bar{B})$=12, $n(\\bar{A} \\cap B)$=9, ' +
-              '$n(A \\cap B)$=6, $n(\\bar{A} \\cap \\bar{B})$=40−27=13 — la somme des 4 cases, ' +
-              '12+9+6+13=40, retombe bien sur le total. Le tableau à double entrée range ces 9 ' +
-              'valeurs d\'un coup : 4 viennent directement de l\'énoncé (6, 15, 18, 40) et ' +
-              'restent en noir, les 5 autres se déduisent par soustraction et sont mises en évidence.',
+              '$n(A \\cap B)$=6, $n(\\bar{A} \\cap \\bar{B})$=40−27=13. La somme des 4 cases, ' +
+              '12+9+6+13=40, retombe bien sur le total. Le tableau à double entrée range ces 9 valeurs ' +
+              'd\'un coup. Il a une ligne pour chaque cas de A et une colonne pour chaque cas de B. ' +
+              '4 viennent directement de l\'énoncé (6, 15, 18, 40) et restent en noir. Les 5 autres ' +
+              'se trouvent par soustraction : elles sont mises en évidence.',
           ],
         },
         {
@@ -512,7 +521,7 @@ export const probabilites: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'La case « ni $A$ ni $B$ » vaut $1-P(A \\cup B)$, **jamais** $1-P(A)-P(B)$ — cette ' +
+            'La case « ni $A$ ni $B$ » vaut $1-P(A \\cup B)$, **jamais** $1-P(A)-P(B)$. Cette ' +
             'dernière formule oublie que $A$ et $B$ se chevauchent ! Ici : $1-\\dfrac{27}{40}=\\dfrac{13}{40}$, pas ' +
             '$1-\\dfrac{18}{40}-\\dfrac{15}{40}=\\dfrac{7}{40}$.',
         },
@@ -521,56 +530,56 @@ export const probabilites: ChapterContent = {
           tag: 'venn-double-entree-widget',
           label: 'Manipule toi-même : les deux pièges du tableau',
           caption:
-            'Fais glisser n(A), n(B) et n(A∩B) (sur N=40 personnes, comme l\'exemple) : le ' +
-            'tableau à double entrée se remplit en direct, avec le calcul correct et le calcul ' +
-            'fauté affichés côte à côte pour les deux pièges ci-dessus.',
+            'Fais glisser n(A), n(B) et n(A∩B), sur N=40 personnes comme l\'exemple. Le ' +
+            'tableau à double entrée se remplit en direct. Le calcul correct et le calcul ' +
+            'fautif s\'affichent côte à côte, pour les deux pièges ci-dessus.',
         },
         {
           kind: 'intuition',
           label: 'Conditionner, c\'est zoomer',
           text:
-            '$P(A|B)$, c\'est zoomer sur le seul monde où $B$ est déjà vrai : tu oublies ' +
-            'temporairement tout le reste de $\\Omega$, et tu recalcules une proportion ' +
-            '**à l\'intérieur** de $B$ uniquement. C\'est exactement ce qui change entre $P(A)$ et ' +
-            '$P(A|B)$ — le dénominateur passe du total $N$ au seul total de $B$.',
+            '$P(A|B)$, c\'est zoomer sur le seul monde où $B$ est déjà vrai. Tu oublies pour un ' +
+            'moment tout le reste de $\\Omega$. Tu recalcules une part **à l\'intérieur** de $B$ ' +
+            'seulement. C\'est exactement ce qui change entre $P(A)$ et $P(A|B)$ : le ' +
+            'dénominateur passe du total $N$ au seul total de $B$.',
         },
         {
           kind: 'methode',
           label: 'Probabilité conditionnelle',
           items: [
-            'La probabilité de $A$ **sachant** $B$ (tu sais déjà que $B$ est réalisé) se note ' +
-              '$P(A|B)$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$.',
+            'La probabilité de $A$ **sachant** $B$ se note $P(A|B)$. « Sachant » veut dire : tu ' +
+              'sais déjà que $B$ est réalisé. Alors $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$.',
             'Avec l\'exemple : $P(A|B) = \\dfrac{6}{15} = 0{,}4$, alors que $P(B|A) = \\dfrac{6}{18} = \\dfrac{1}{3}$. Le ' +
-              'numérateur est le même — mais pas le dénominateur !',
+              'numérateur est le même, mais pas le dénominateur !',
           ],
         },
         {
           kind: 'piege',
           text:
-            '$P(A|B) \\neq P(B|A)$ en général ! Confondre les deux sens de conditionnement, ' +
-            'c\'est **l\'erreur** la plus fréquente de tout ce chapitre — elle revient dans chaque section.',
+            '$P(A|B) \\neq P(B|A)$ en général ! Confondre les deux sens, c\'est **l\'erreur** la ' +
+            'plus fréquente de tout ce chapitre. Elle revient dans chaque point.',
         },
         { kind: 'subheading', text: 'Indépendance' },
         {
           kind: 'intuition',
           label: 'B ne change pas la proportion de A',
           text:
-            'Dans un jeu de 52 cartes, les cœurs représentent $\\frac{13}{52} = \\frac{1}{4}$ du ' +
+            'Dans un jeu de 52 cartes, les cœurs font $\\frac{13}{52} = \\frac{1}{4}$ du ' +
             'jeu. Zoome maintenant sur les seules figures (12 cartes) : 3 sont des cœurs, soit ' +
             'encore $\\frac{3}{12} = \\frac{1}{4}$. Savoir que la carte est une figure ne change ' +
-            '**pas** la proportion de cœurs : c\'est exactement ça, l\'indépendance. Conditionner ' +
-            'par $B$ (zoomer sur $B$) laisse la probabilité de $A$ inchangée, $P(A|B) = P(A)$ ; ' +
-            'en multipliant par $P(B)$, on obtient la forme pratique $P(A \\cap B) = P(A) \\times P(B)$.',
+            '**pas** la part de cœurs. C\'est exactement ça, l\'indépendance. Zoomer sur $B$ ' +
+            '(conditionner par $B$) laisse la probabilité de $A$ inchangée : $P(A|B) = P(A)$. ' +
+            'En multipliant par $P(B)$, on obtient la forme pratique $P(A \\cap B) = P(A) \\times P(B)$.',
         },
         {
           kind: 'definition',
           label: 'Définition — événements indépendants',
           items: [
-            '$A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$. Lorsque ' +
-              '$P(B) > 0$, c\'est équivalent à $P(A|B) = P(A)$ : savoir que $B$ est réalisé ne ' +
+            '$A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$. Quand ' +
+              '$P(B) > 0$, c\'est la même chose que $P(A|B) = P(A)$ : savoir que $B$ est réalisé ne ' +
               'change pas la probabilité de $A$.',
-            'Dans l\'exemple des 40 personnes : $P(A) \\times P(B)$ = 0,45×0,375 = 0,16875, ' +
-              'différent de $P(A \\cap B)$=0,15 — $A$ et $B$ ne sont donc **pas** indépendants ici.',
+            'Dans l\'exemple des 40 personnes : $P(A) \\times P(B)$ = 0,45×0,375 = 0,16875. ' +
+              'C\'est différent de $P(A \\cap B)$=0,15. Donc $A$ et $B$ ne sont **pas** indépendants ici.',
           ],
         },
         {
@@ -581,20 +590,20 @@ export const probabilites: ChapterContent = {
               kind: 'para',
               text:
                 'Supposons $P(B) > 0$ et $P(A|B) = P(A)$. Par définition de la probabilité ' +
-                'conditionnelle, $\\dfrac{P(A \\cap B)}{P(B)} = P(A)$ ; en multipliant les deux ' +
-                'membres par $P(B)$ : $P(A \\cap B) = P(A) \\times P(B)$. Réciproquement, si ' +
+                'conditionnelle, $\\dfrac{P(A \\cap B)}{P(B)} = P(A)$. On multiplie les deux côtés ' +
+                'de l\'égalité par $P(B)$ : $P(A \\cap B) = P(A) \\times P(B)$. Dans l\'autre sens, si ' +
                 '$P(A \\cap B) = P(A) \\times P(B)$, diviser par $P(B) > 0$ redonne $P(A|B) = P(A)$.',
             },
             {
               kind: 'para',
               text:
-                'Le même calcul, mené cette fois avec $P(A) > 0$ en isolant $P(B|A)$, montre que ' +
-                '$P(A \\cap B)=P(A) \\times P(B)$ équivaut aussi à $P(B|A)=P(B)$. Les trois ' +
-                'égalités — $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$, $P(B|A)=P(B)$ — sont ' +
-                'donc équivalentes dès que $P(A)$ et $P(B)$ ne sont pas nulles : n\'importe laquelle ' +
+                'Faisons le même calcul avec $P(A) > 0$, en isolant cette fois $P(B|A)$. On voit que ' +
+                '$P(A \\cap B)=P(A) \\times P(B)$ revient aussi à $P(B|A)=P(B)$. Les trois ' +
+                'égalités $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$ et $P(B|A)=P(B)$ disent ' +
+                'donc la même chose, dès que $P(A)$ et $P(B)$ ne sont pas nulles. N\'importe laquelle ' +
                 'peut servir à vérifier l\'indépendance. C\'est la 2e forme qui sert de ' +
-                '**définition**, car elle garde un sens même quand $P(A)$ ou $P(B)$ vaut 0 (les deux ' +
-                'autres exigeraient alors une division par 0, impossible).',
+                '**définition**. Elle garde un sens même quand $P(A)$ ou $P(B)$ vaut 0. Les deux ' +
+                'autres demanderaient alors une division par 0, impossible.',
             },
           ],
         },
@@ -605,20 +614,19 @@ export const probabilites: ChapterContent = {
             '$A$ = « tirer un cœur » ($P(A)=\\dfrac{13}{52}$), $B$ = « tirer une figure » ($P(B)=\\dfrac{12}{52}$). ' +
             'Il y a exactement 3 figures de cœur, donc $P(A \\cap B)=\\dfrac{3}{52}$.',
           steps: [{ tag: 'test d\'indépendance', text: '$P(A) \\times P(B) = \\frac{13}{52} \\times \\frac{12}{52} = \\frac{3}{52} = P(A \\cap B)$' }],
-          result: { tag: 'résultat', text: '$A$ et $B$ **sont** indépendants — un résultat que seul le calcul confirme, jamais l\'intuition.' },
+          result: { tag: 'résultat', text: '$A$ et $B$ **sont** indépendants. Seul le calcul le confirme, jamais l\'intuition.' },
         },
         {
           kind: 'piege',
           label: 'Piège classique — incompatibilité ≠ indépendance',
           text:
-            'Deux événements **incompatibles** ($A \\cap B=\\emptyset$, ils ne peuvent jamais se ' +
-            'produire ensemble) et de probabilités non nulles ne sont **jamais** indépendants ! ' +
-            '$P(A \\cap B)$=0 alors que $P(A) \\times P(B)>0$ : l\'égalité échoue toujours. Les ' +
-            'événements $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$, par exemple, sont **toujours** ' +
-            'incompatibles (un élément ne peut pas à la fois appartenir à $A$ et ne pas y ' +
-            'appartenir) — donc jamais indépendants non plus, dès qu\'ils sont tous deux de ' +
-            'probabilités non nulles. Incompatibilité et indépendance sont deux notions bien ' +
-            'distinctes, jamais équivalentes.',
+            'Deux événements **incompatibles** ne peuvent jamais se produire ensemble : ' +
+            '$A \\cap B=\\emptyset$. S\'ils ont des probabilités non nulles, ils ne sont **jamais** ' +
+            'indépendants ! En effet, $P(A \\cap B)$=0 alors que $P(A) \\times P(B)>0$ : l\'égalité ' +
+            'échoue toujours. Par exemple, $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$ sont **toujours** ' +
+            'incompatibles. Un élément ne peut pas à la fois être dans $A$ et ne pas y être. Ils ne ' +
+            'sont donc jamais indépendants, dès que leurs deux probabilités sont non nulles. ' +
+            'Incompatibilité et indépendance sont deux notions bien différentes.',
         },
         {
           kind: 'para',
@@ -639,9 +647,9 @@ export const probabilites: ChapterContent = {
           kind: 'astuce',
           label: 'L\'indépendance se vérifie, elle ne se devine jamais',
           text:
-            'Pour savoir si deux événements sont indépendants, compare toujours **numériquement** ' +
-            '$P(A \\cap B)$ et $P(A) \\times P(B)$ — jamais à une simple impression. L\'exemple ' +
-            'des cartes ci-dessus est justement un cas où l\'intuition ne suffit pas.',
+            'Pour savoir si deux événements sont indépendants, compare toujours les nombres ' +
+            '$P(A \\cap B)$ et $P(A) \\times P(B)$. Ne te fie jamais à une simple impression. ' +
+            'L\'exemple des cartes ci-dessus est justement un cas où l\'intuition ne suffit pas.',
         },
         {
           kind: 'entrainement',
@@ -656,8 +664,8 @@ export const probabilites: ChapterContent = {
           title: 'Fréquence et probabilité',
           generatorId: '6gen75',
           description: [
-            'Confronte un modèle à des données simulées : dé équilibré ou truqué, somme de deux dés, ' +
-              'objet sans modèle a priori dont la probabilité ne peut qu\'être estimée par une fréquence.',
+            'Confronte un modèle à des données simulées : dé équilibré ou truqué, somme de deux dés. ' +
+              'Puis un objet sans modèle connu d\'avance : sa probabilité ne peut qu\'être estimée par une fréquence.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 75. Fréquence et probabilité »',
@@ -684,9 +692,9 @@ export const probabilites: ChapterContent = {
       titreCourt: 'Arbres et tirages',
       partie: 'Ensembles, arbres et tirages',
       essentiel: [
-        'La probabilité d\'un **chemin**, c\'est le produit des probabilités des branches traversées ; la probabilité d\'un **événement**, c\'est la somme des probabilités des chemins qui y mènent.',
-        'Avec remise, les tirages successifs sont **indépendants** ; sans remise, la composition change après chaque tirage : le résultat du 1er tirage modifie les probabilités du 2e.',
-        'Le nombre de façons de ranger $n$ objets distincts vaut $n! = n \\times (n-1) \\times \\ldots \\times 1$ ; un dérangement est une permutation où **aucun** objet ne reste à sa place initiale, et $D(n) \\neq n!$.',
+        'La probabilité d\'un **chemin**, c\'est le produit des probabilités des branches traversées. La probabilité d\'un **événement**, c\'est la somme des probabilités des chemins qui y mènent.',
+        'Avec remise, les tirages successifs sont **indépendants**. Sans remise, l\'urne change après chaque tirage : le résultat du 1er tirage modifie les probabilités du 2e.',
+        'Le nombre de façons de ranger $n$ objets distincts vaut $n! = n \\times (n-1) \\times \\ldots \\times 1$. Un dérangement est une permutation où **aucun** objet ne reste à sa place de départ, et $D(n) \\neq n!$.',
       ],
       enTroisPhrases: [
         'Un arbre aide à calculer les probabilités de tirages successifs.',
@@ -708,11 +716,12 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Définition — arbre pondéré',
           items: [
-            'Un arbre pondéré représente une suite d\'épreuves : chaque branche porte la ' +
-              'probabilité de passer d\'un nœud à l\'autre. Deux règles suffisent pour le lire : ' +
-              'la probabilité d\'un **chemin**, c\'est le produit des probabilités des branches ' +
-              'traversées ; la probabilité d\'un **événement**, c\'est la somme des probabilités ' +
-              'des chemins qui y mènent (loi des probabilités totales).',
+            'Un arbre pondéré représente une suite d\'épreuves. Chaque branche porte la ' +
+              'probabilité de passer d\'un nœud (un point de l\'arbre) au suivant. Un chemin va du ' +
+              'départ de l\'arbre jusqu\'au bout. Deux règles suffisent pour lire l\'arbre. La ' +
+              'probabilité d\'un **chemin**, c\'est le produit des probabilités des branches ' +
+              'traversées. La probabilité d\'un **événement**, c\'est la somme des probabilités ' +
+              'des chemins qui y mènent. C\'est la loi des probabilités totales (point 3).',
           ],
         },
         {
@@ -730,7 +739,7 @@ export const probabilites: ChapterContent = {
               { fromFirst: 1, label: 'B', prob: '2⁄7', pathProb: '6⁄56' },
             ],
             caption:
-              'Urne à 5 boules rouges, 3 bleues (8 au total), 2 tirages successifs **sans** remise : la composition change après le 1er tirage.',
+              'Urne à 5 boules rouges et 3 bleues (8 au total), 2 tirages successifs **sans** remise. La composition change après le 1er tirage.',
           },
         },
         {
@@ -748,25 +757,25 @@ export const probabilites: ChapterContent = {
               kind: 'para',
               text:
                 'Sur un arbre à deux étages, la 1re branche d\'un chemin porte $P(A)$. La 2e branche ' +
-                'part du nœud $A$ : elle porte la probabilité de $B$ **sachant** que $A$ est déjà ' +
-                'réalisé, c\'est-à-dire $P(B|A)$ (section 1). Par définition de la probabilité ' +
-                'conditionnelle, $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$ ; en multipliant les deux ' +
-                'membres par $P(A)$ : $P(A \\cap B) = P(A) \\times P(B|A)$. La probabilité du chemin ' +
-                'est bien le produit de ses deux branches.',
+                'part du nœud $A$. Elle porte la probabilité de $B$ **sachant** que $A$ est déjà ' +
+                'réalisé : $P(B|A)$ (point 1). Par définition de la probabilité ' +
+                'conditionnelle, $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$. On multiplie les deux ' +
+                'côtés de l\'égalité par $P(A)$ : $P(A \\cap B) = P(A) \\times P(B|A)$. La probabilité ' +
+                'du chemin est bien le produit de ses deux branches.',
             },
             {
               kind: 'para',
               text:
-                'Avec un 3e étage, la même définition, appliquée à $C$ sachant $A \\cap B$, donne ' +
+                'Avec un 3e étage, on applique la même définition à $C$ sachant $A \\cap B$. Cela donne ' +
                 '$P(A \\cap B \\cap C) = P(A \\cap B) \\times P(C|A \\cap B) = P(A) \\times P(B|A) ' +
-                '\\times P(C|A \\cap B)$ : chaque étage ajoute un facteur, quelle que soit la ' +
+                '\\times P(C|A \\cap B)$. Chaque étage ajoute un facteur, quelle que soit la ' +
                 'profondeur de l\'arbre.',
             },
             {
               kind: 'para',
               text:
-                'Contrôle par dénombrement sur l\'urne ci-dessus (5 rouges, 3 bleues, sans remise) : ' +
-                'il y a $8 \\times 7 = 56$ tirages ordonnés équiprobables, dont $5 \\times 4 = 20$ ' +
+                'Contrôle par un comptage sur l\'urne ci-dessus (5 rouges, 3 bleues, sans remise). ' +
+                'Il y a $8 \\times 7 = 56$ tirages ordonnés équiprobables. Parmi eux, $5 \\times 4 = 20$ ' +
                 'donnent rouge puis rouge. Donc $P(RR) = \\dfrac{20}{56}$, exactement ' +
                 '$\\dfrac{5}{8} \\times \\dfrac{4}{7}$ : le produit des deux branches.',
             },
@@ -775,7 +784,7 @@ export const probabilites: ChapterContent = {
               text:
                 'Enfin, deux chemins différents se séparent forcément à un étage : ils sont ' +
                 '**incompatibles**. La probabilité d\'un événement atteint par plusieurs chemins est donc ' +
-                'la **somme** des probabilités de ces chemins — la seconde règle de lecture de l\'arbre.',
+                'la **somme** des probabilités de ces chemins. C\'est la seconde règle de lecture de l\'arbre.',
             },
           ],
         },
@@ -784,8 +793,8 @@ export const probabilites: ChapterContent = {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Avec remise : l\'urne retrouve toujours sa composition initiale — les tirages successifs sont **indépendants**.',
-            'Sans remise : la composition change après chaque tirage — les tirages successifs ne sont ' +
+            'Avec remise : l\'urne retrouve toujours sa composition de départ. Les tirages successifs sont **indépendants**.',
+            'Sans remise : la composition change après chaque tirage. Les tirages successifs ne sont ' +
               '**pas** indépendants : le résultat du 1er tirage modifie les probabilités du 2e.',
           ],
         },
@@ -795,15 +804,15 @@ export const probabilites: ChapterContent = {
           formula: '',
           steps: [
             { tag: 'avec remise', text: '$P(RR) = (5/8)^2 = 25/64$ (indépendance)' },
-            { tag: 'sans remise', text: '$P(RR) = (5/8) \\times (4/7) = 5/14$ — au 2e tirage il ne reste que 7 boules, dont 4 rouges' },
+            { tag: 'sans remise', text: '$P(RR) = (5/8) \\times (4/7) = 5/14$ : au 2e tirage, il ne reste que 7 boules, dont 4 rouges' },
           ],
           result: { tag: '', text: '' },
         },
         {
           kind: 'piege',
           text:
-            'Utiliser la même probabilité $\\dfrac{5}{8}$ au second tirage **sans** remise, comme si de rien ' +
-            'n\'était, c\'est l\'erreur la plus fréquente de cette section ! La bonne valeur, ' +
+            'Au second tirage **sans** remise, tu gardes la même probabilité $\\dfrac{5}{8}$, comme si ' +
+            'de rien n\'était ? C\'est l\'erreur la plus fréquente de ce point ! La bonne valeur, ' +
             '$\\dfrac{4}{7}$, se lit directement sur la 2e branche de l\'arbre.',
         },
         {
@@ -813,15 +822,16 @@ export const probabilites: ChapterContent = {
             'Deux chemins de l\'arbre mènent à « exactement une rouge » : $RB$ et $BR$. Sans ' +
               'remise : $P$(exactement 1 rouge) = $P(RB)+P(BR) = \\frac{5}{8} \\times \\frac{3}{7} + ' +
               '\\frac{3}{8} \\times \\frac{5}{7} = \\frac{15}{56}+\\frac{15}{56} = \\frac{15}{28}$.',
-            'Et par le complément : $P$(au moins 1 rouge) = $1-P(BB) = 1-6/56 = 25/28$.',
+            'Et par le complément (1 moins la probabilité du contraire, ici « deux bleues ») : ' +
+              '$P$(au moins 1 rouge) = $1-P(BB) = 1-6/56 = 25/28$.',
           ],
         },
         {
           kind: 'astuce',
           label: 'Vérifier que les chemins couvrent tout',
           text:
-            'La somme des probabilités de **tous** les chemins d\'un arbre vaut toujours 1 (ici, ' +
-            'sans remise : $\\dfrac{20}{56}+\\dfrac{15}{56}+\\dfrac{15}{56}+\\dfrac{6}{56}=1$). Un excellent moyen de repérer une erreur ' +
+            'La somme des probabilités de **tous** les chemins d\'un arbre vaut toujours 1. Ici, ' +
+            'sans remise : $\\dfrac{20}{56}+\\dfrac{15}{56}+\\dfrac{15}{56}+\\dfrac{6}{56}=1$. C\'est un excellent moyen de repérer une erreur ' +
             'de calcul avant de répondre !',
         },
         {
@@ -832,8 +842,8 @@ export const probabilites: ChapterContent = {
             'Règle la composition de l\'urne, choisis avec ou sans remise, 2 ou 3 tirages : ' +
             'l\'arbre pondéré se reconstruit. Choisis un événement : ses chemins s\'allument ' +
             'et leurs probabilités s\'additionnent sous l\'arbre. Le réglage de départ (5 ' +
-            'rouges, 3 bleues, sans remise) reproduit l\'exemple ci-dessus ; passe en « avec ' +
-            'remise » pour voir les branches du 2e tirage redevenir identiques.',
+            'rouges, 3 bleues, sans remise) reproduit l\'exemple ci-dessus. Passe en « avec ' +
+            'remise » : les branches du 2e tirage redeviennent identiques.',
         },
         {
           kind: 'application',
@@ -859,7 +869,7 @@ export const probabilites: ChapterContent = {
                 { fromFirst: 1, label: 'D', prob: '2⁄19', pathProb: '36⁄380' },
                 { fromFirst: 1, label: 'B', prob: '17⁄19', pathProb: '306⁄380', highlight: true },
               ],
-              caption: 'Lot de 20 pièces (2 défectueuses D, 18 bonnes B) : échantillon de 2 pièces **sans** remise. Le chemin BB (en évidence) donne $P(\\text{0 défectueuse})=\\dfrac{306}{380} \\approx 80{,}5\\,\\%$.',
+              caption: 'Lot de 20 pièces (2 défectueuses D, 18 bonnes B) : on prend un échantillon de 2 pièces **sans** remise. Le chemin BB (en évidence) donne $P(\\text{0 défectueuse})=\\dfrac{306}{380} \\approx 80{,}5\\,\\%$.',
             },
             {
               kind: 'complementBar',
@@ -869,23 +879,22 @@ export const probabilites: ChapterContent = {
                 { fraction: 74 / 380, label: 'rejeté', tone: 'faint' },
               ],
               footer: '≈80,5 % + ≈19,5 % = 1',
-              caption: 'Règle : le lot est accepté si l\'échantillon de 2 pièces ne contient aucune pièce défectueuse. Ce mauvais lot passe donc le contrôle environ 4 fois sur 5 : c\'est le risque d\'accepter un lot défectueux, que l\'on réduit en prélevant un échantillon plus grand.',
+              caption: 'Règle : le lot est accepté si l\'échantillon de 2 pièces ne contient aucune pièce défectueuse. Ce mauvais lot passe donc le contrôle environ 4 fois sur 5. C\'est le risque d\'accepter un lot défectueux. On le réduit en prélevant un échantillon plus grand.',
             },
           ],
           text:
-            'Une usine ne peut pas tester **tous** les produits qu\'elle fabrique pour vérifier ' +
-            'qu\'ils fonctionnent — certains tests sont destructifs (faire éclater une ' +
-            'ampoule pour vérifier sa résistance, par exemple), et tester toute la ' +
-            'production reviendrait à ne plus rien avoir à vendre ! Les ingénieurs qualité ' +
-            'prélèvent donc un échantillon dans un lot, **sans** remise, exactement comme les ' +
-            'tirages de cette section, et appliquent une règle de décision fixée à l\'avance : ' +
-            'ici, le lot est **accepté si l\'échantillon de 2 pièces ne contient aucune pièce ' +
-            'défectueuse**, rejeté sinon. L\'arbre permet alors d\'évaluer le risque de cette ' +
-            'règle : un lot qui contient 2 pièces défectueuses sur 20 est accepté quand même avec ' +
-            'une probabilité de $\\frac{306}{380} \\approx 80{,}5\\,\\%$ — le contrôle laisse ' +
+            'Une usine ne peut pas tester **tous** les produits qu\'elle fabrique. Certains tests ' +
+            'détruisent le produit : on fait éclater une ampoule pour vérifier sa résistance, par ' +
+            'exemple. Tester toute la production reviendrait à ne plus rien avoir à vendre ! Les ' +
+            'ingénieurs qualité prélèvent donc un échantillon dans un lot, **sans** remise, ' +
+            'exactement comme les tirages de ce point. Ils appliquent une règle de décision fixée ' +
+            'à l\'avance. Ici, le lot est **accepté si l\'échantillon de 2 pièces ne contient aucune ' +
+            'pièce défectueuse**, rejeté sinon. L\'arbre permet alors d\'évaluer le risque de cette ' +
+            'règle. Un lot qui contient 2 pièces défectueuses sur 20 est quand même accepté avec ' +
+            'une probabilité de $\\frac{306}{380} \\approx 80{,}5\\,\\%$. Le contrôle laisse ' +
             'passer ce mauvais lot 4 fois sur 5 ! Avec un échantillon de 4 pièces, ce risque ' +
             'tombe à $\\frac{18}{20} \\times \\frac{17}{19} \\times \\frac{16}{18} \\times ' +
-            '\\frac{15}{17} = \\frac{240}{380} \\approx 63\\,\\%$ : choisir la taille de ' +
+            '\\frac{15}{17} = \\frac{240}{380} \\approx 63\\,\\%$. Choisir la taille de ' +
             'l\'échantillon, c\'est choisir le risque qu\'on accepte de courir.',
           domaines: ['Industrie', 'Contrôle qualité'],
         },
@@ -894,11 +903,12 @@ export const probabilites: ChapterContent = {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Quand une expérience combine 2 tirages **indépendants** à résultats numériques (2 dés, ' +
-              'par exemple), tu peux représenter les $n \\times m$ issues comme des points ' +
-              'd\'une grille : le résultat du 1er tirage en abscisse, celui du 2e en ordonnée. ' +
-              'Chaque point de la grille est une issue équiprobable — il suffit alors de ' +
-              '**compter** les points qui satisfont la condition cherchée.',
+            'Une expérience combine parfois 2 tirages **indépendants** à résultats numériques (2 dés, ' +
+              'par exemple). Tu peux alors représenter les $n \\times m$ issues comme des points ' +
+              'd\'une grille. Le résultat du 1er tirage est en abscisse, celui du 2e en ordonnée. ' +
+              'Cette grille s\'appelle un diagramme cartésien. Chaque point de la grille est une ' +
+              'issue équiprobable. Il suffit alors de **compter** les points qui vérifient la ' +
+              'condition cherchée.',
           ],
         },
         {
@@ -915,7 +925,7 @@ export const probabilites: ChapterContent = {
               { x: 3, y: 2 },
               { x: 4, y: 1 },
             ],
-            caption: 'Les 36 issues du lancer de 2 dés à 6 faces : les 4 points en évidence sont ceux dont la somme vaut 5.',
+            caption: 'Les 36 issues du lancer de 2 dés à 6 faces. Les 4 points en évidence sont ceux dont la somme vaut 5.',
           },
         },
         {
@@ -934,16 +944,16 @@ export const probabilites: ChapterContent = {
           kind: 'exemple',
           badge: 'deux cartes sans remise : la grille perd sa diagonale',
           formula:
-            'On tire successivement, sans remise, 2 cartes parmi 6 cartes numérotées de 1 à 6. ' +
-            'Le même nombre ne peut plus sortir deux fois : les 6 cases de la diagonale de la ' +
-            'grille, (1;1), (2;2), …, (6;6), disparaissent, et il reste $6 \\times 5 = 30$ ' +
+            'On tire l\'une après l\'autre, sans remise, 2 cartes parmi 6 cartes numérotées de 1 à 6. ' +
+            'Le même nombre ne peut plus sortir deux fois. Les 6 cases de la diagonale de la ' +
+            'grille, (1;1), (2;2), …, (6;6), disparaissent. Il reste $6 \\times 5 = 30$ ' +
             'couples équiprobables.',
           steps: [
             {
               tag: 'somme 7',
               text:
                 'Les 6 couples (1;6), (2;5), (3;4), (4;3), (5;2), (6;1) sont tous hors de la ' +
-                'diagonale : $P$(somme=7) $= \\frac{6}{30} = \\frac{1}{5}$, contre ' +
+                'diagonale. $P$(somme=7) $= \\frac{6}{30} = \\frac{1}{5}$, contre ' +
                 '$\\frac{6}{36} = \\frac{1}{6}$ avec deux dés.',
             },
             {
@@ -962,7 +972,7 @@ export const probabilites: ChapterContent = {
           label: 'Manipule toi-même : la grille des 36 issues',
           caption:
             'Choisis un événement (somme, produit, plus grand des deux, écart, au moins un ' +
-            '6) : ses cases s\'allument et la probabilité se lit directement en cases sur ' +
+            '6) : ses cases s\'allument. La probabilité se lit directement en cases sur ' +
             '36. L\'histogramme montre que les 11 sommes ne sont pas équiprobables. Le mode ' +
             '« trois dés » refait le calcul de Galilée : 25 façons d\'obtenir 9 contre 27 ' +
             'pour 10, sur 216.',
@@ -972,19 +982,19 @@ export const probabilites: ChapterContent = {
           kind: 'intuition',
           label: "D'où vient le n! ?",
           text:
-            'Range 4 objets dans 4 cases : 4 choix possibles pour la 1re case, puis seulement 3 ' +
+            'Range 4 objets dans 4 cases. Tu as 4 choix pour la 1re case. Puis il en reste 3 ' +
             'pour la 2e (un objet est déjà casé), puis 2, puis 1 seul. Au total : ' +
-            '$4 \\times 3 \\times 2 \\times 1=24$ façons — c\'est exactement $4!$. Le nombre de ' +
-            'choix se réduit d\'une unité à chaque case remplie, jamais l\'inverse.',
+            '$4 \\times 3 \\times 2 \\times 1=24$ façons. C\'est exactement $4!$ (on lit ' +
+            '« factorielle 4 »). Le nombre de choix baisse de 1 à chaque case remplie.',
         },
         {
           kind: 'definition',
           label: 'Définition',
           items: [
             'Le nombre de façons de ranger $n$ objets distincts (une **permutation**) vaut ' +
-              '$n! = n \\times (n-1) \\times \\ldots \\times 1$. Un dérangement, c\'est une ' +
-              'permutation où **aucun** objet ne reste à sa place initiale ; leur nombre se note ' +
-              '$D(n)$ — et $D(n) \\neq n!$ (par exemple $D(4)=9$, très différent de $4!=24$).',
+              '$n! = n \\times (n-1) \\times \\ldots \\times 1$ : c\'est la factorielle. Un dérangement, ' +
+              'c\'est une permutation où **aucun** objet ne reste à sa place de départ. Leur nombre se ' +
+              'note $D(n)$. Et $D(n) \\neq n!$ : par exemple $D(4)=9$, très différent de $4!=24$.',
           ],
         },
         {
@@ -992,8 +1002,8 @@ export const probabilites: ChapterContent = {
           label: 'Compter les dérangements',
           items: [
             'Avec 2 objets, une seule façon : les échanger, $D(2) = 1$. Avec 3 objets, on écrit ' +
-              'chaque rangement comme la liste des objets placés en positions 1, 2, 3 : seuls ' +
-              '231 et 312 ne laissent aucun objet à sa place, $D(3) = 2$.',
+              'chaque rangement comme la liste des objets placés en positions 1, 2, 3. Seuls ' +
+              '231 et 312 ne laissent aucun objet à sa place : $D(3) = 2$.',
             'Avec 4 objets, les 9 dérangements de 1234 sont : 2143, 2341, 2413, 3142, 3412, ' +
               '3421, 4123, 4312, 4321. Vérifie : dans chacun, le chiffre en position $i$ n\'est ' +
               'jamais $i$.',
@@ -1013,9 +1023,9 @@ export const probabilites: ChapterContent = {
             {
               tag: 'exactement 2 correctes',
               text:
-                'on énumère les paires de lettres correctement placées — {1;2}, {1;3}, {1;4}, ' +
-                '{2;3}, {2;4}, {3;4} : 6 paires. Les 2 lettres restantes doivent alors former ' +
-                'un dérangement complet entre elles ($D(2)$=1 façon) : $P=(6 \\times 1)/24=1/4$',
+                'on énumère les paires de lettres bien placées : {1;2}, {1;3}, {1;4}, ' +
+                '{2;3}, {2;4}, {3;4}, soit 6 paires. Les 2 lettres restantes doivent alors former ' +
+                'un dérangement entre elles ($D(2)$=1 façon) : $P=(6 \\times 1)/24=1/4$',
             },
           ],
           result: { tag: '', text: '' },
@@ -1023,16 +1033,16 @@ export const probabilites: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '« Exactement 3 lettres sur 4 à la bonne place », c\'est structurellement ' +
-            '**impossible** (probabilité nulle) ! Si 3 lettres sont bien placées, la 4e l\'est ' +
-            'forcément aussi — il ne reste qu\'une seule enveloppe pour une seule lettre.',
+            '« Exactement 3 lettres sur 4 à la bonne place », c\'est **impossible** (probabilité ' +
+            'nulle) ! Si 3 lettres sont bien placées, la 4e l\'est forcément aussi. Il ne reste ' +
+            'qu\'une seule enveloppe pour une seule lettre.',
         },
         {
           kind: 'para',
           text:
-            'Les 24 répartitions des 4 lettres, classées selon le nombre de lettres bien placées. ' +
-            'Pour exactement 1 lettre bien placée : 4 choix de cette lettre, puis les 3 autres ' +
-            'forment un dérangement, $4 \\times D(3) = 8$ façons.',
+            'Voici les 24 répartitions des 4 lettres, classées selon le nombre de lettres bien placées. ' +
+            'Pour exactement 1 lettre bien placée : 4 choix de cette lettre. Puis les 3 autres ' +
+            'forment un dérangement : $4 \\times D(3) = 8$ façons.',
         },
         {
           kind: 'featureTable',
@@ -1050,20 +1060,20 @@ export const probabilites: ChapterContent = {
           kind: 'astuce',
           label: 'Pour aller plus loin — le retour du nombre e',
           text:
-            'La probabilité qu\'aucune lettre ne soit bien placée vaut $\\frac{D(n)}{n!}$ : ' +
+            'La probabilité qu\'aucune lettre ne soit bien placée vaut $\\frac{D(n)}{n!}$. Elle vaut ' +
             '$\\frac{1}{2} = 0{,}5$ pour 2 lettres, $\\frac{2}{6} \\approx 0{,}333$ pour 3, ' +
-            '$\\frac{9}{24} = 0{,}375$ pour 4, $\\frac{44}{120} \\approx 0{,}367$ pour 5, ' +
-            '$\\frac{265}{720} \\approx 0{,}368$ pour 6 — et elle se stabilise vers ' +
+            '$\\frac{9}{24} = 0{,}375$ pour 4, $\\frac{44}{120} \\approx 0{,}367$ pour 5 et ' +
+            '$\\frac{265}{720} \\approx 0{,}368$ pour 6. Elle se stabilise vers ' +
             '$\\frac{1}{e} \\approx 0{,}368$, où $e$ est le nombre du chapitre sur les ' +
-            'exponentielles. Que l\'on mélange 6 lettres ou les manteaux de 1 000 invités au ' +
-            'vestiaire, la probabilité que personne ne récupère le sien reste d\'environ 37 %.',
+            'exponentielles. On mélange 6 lettres, ou les manteaux de 1 000 invités au vestiaire ? ' +
+            'La probabilité que personne ne récupère le sien reste d\'environ 37 %.',
         },
         {
           kind: 'atelier',
           tag: 'derangements-widget',
           label: 'Manipule toi-même : lettres et enveloppes',
           caption:
-            'Mélange n lettres dans leurs enveloppes, puis simule 1 000 répartitions : la ' +
+            'Mélange n lettres dans leurs enveloppes, puis simule 1 000 répartitions. La ' +
             'fréquence observée de chaque nombre de lettres bien placées rejoint la ' +
             'probabilité exacte. Fais grandir n : la probabilité qu\'aucune lettre ne soit ' +
             'bien placée se stabilise presque aussitôt près de $\\dfrac{1}{e} \\approx 0{,}368$. Pour $n = 4$, ' +
@@ -1090,7 +1100,7 @@ export const probabilites: ChapterContent = {
       essentiel: [
         'Si $B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour tout événement $A$ : $P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$.',
         'Théorème de Bayes : $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$.',
-        'Un test « fiable à 90 % », où $P(T^+|\\text{malade}) = 0{,}9$, ne signifie **pas** qu\'un résultat positif donne 90 % de chances d\'être malade : tout dépend aussi de la proportion de malades et du taux de faux positifs.',
+        'Un test « fiable à 90 % », où $P(T^+|\\text{malade}) = 0{,}9$, ne veut **pas** dire qu\'un test positif donne 90 % de chances d\'être malade. Tout dépend aussi de la part de malades et du taux de faux positifs.',
       ],
       enTroisPhrases: [
         'Le théorème de Bayes **retourne** une probabilité conditionnelle.',
@@ -1109,10 +1119,11 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Définition — partition et loi des probabilités totales',
           items: [
-            'Une partition de l\'univers, c\'est une famille d\'événements deux à deux ' +
-              '**incompatibles** dont l\'union recouvre l\'univers **entier** — les deux conditions ' +
-              'comptent, aucune n\'est optionnelle. Si $B_1,\\ldots,B_n$ forment une partition, ' +
-              'la loi des probabilités totales donne, pour tout événement $A$ : ' +
+            'Une partition de l\'univers, c\'est un groupe d\'événements qui ne se chevauchent pas ' +
+              'deux à deux (ils sont **incompatibles**). Et leur union doit recouvrir l\'univers ' +
+              '**entier**. Les deux conditions comptent : aucune n\'est facultative. Si ' +
+              '$B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour ' +
+              'tout événement $A$ : ' +
               '$P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$.',
           ],
         },
@@ -1125,17 +1136,17 @@ export const probabilites: ChapterContent = {
             eventLabel: 'A',
             formulaLabel: 'P(A) = P(A∩B₁) + P(A∩B₂) + P(A∩B₃) + P(A∩B₄)',
             caption:
-              'Une partition $B_1,\\ldots,B_4$ de $\\Omega$ : l\'événement $A$ (ombré) traverse ' +
-              'les 4 morceaux sans les déborder — sa probabilité totale est la somme de ses 4 tranches.',
+              'Une partition $B_1,\\ldots,B_4$ de $\\Omega$. L\'événement $A$ (ombré) traverse ' +
+              'les 4 morceaux sans les déborder. Sa probabilité totale est la somme de ses 4 tranches.',
           },
         },
         {
           kind: 'piege',
           text:
-            'Une partition exige que les événements recouvrent **tout** l\'univers, pas seulement ' +
-            'qu\'ils aient une probabilité non nulle. Oublier un morceau de la partition dans ' +
-            'la loi des probabilités totales donne un résultat trop petit — sans aucun signal ' +
-            'd\'erreur visible !',
+            'Une partition doit recouvrir **tout** l\'univers : il ne suffit pas que ses événements ' +
+            'aient une probabilité non nulle. Oublier un morceau de la partition dans la loi des ' +
+            'probabilités totales donne un résultat trop petit. Et aucun signal d\'erreur ne le ' +
+            'montre !',
         },
         {
           kind: 'illustration',
@@ -1152,7 +1163,7 @@ export const probabilites: ChapterContent = {
               { fromFirst: 1, label: 'T⁻', prob: '0,8', pathProb: '0,72' },
             ],
             caption:
-              'Test médical : P(malade)=0,1, P(T⁺|malade)=0,9, P(T⁺|non malade)=0,2 — les 2 branches menant à T⁺ se combinent.',
+              'Test médical : P(malade)=0,1, P(T⁺|malade)=0,9, P(T⁺|non malade)=0,2. Les 2 branches qui mènent à T⁺ se combinent.',
           },
         },
         {
@@ -1160,7 +1171,7 @@ export const probabilites: ChapterContent = {
           badge: 'test médical : probabilités totales',
           formula:
             'Pour un test avec $P(malade)$=0,1, $P(T^+|malade)$=0,9 et $P(T^+|\\text{non malade})$=0,2, ' +
-            'la loi des probabilités totales (partition « malade »/« non malade ») donne :',
+            'la loi des probabilités totales (partition « malade » / « non malade ») donne :',
           steps: [],
           result: { tag: 'résultat', text: '$P(T^+) = 0{,}9 \\times 0{,}1 + 0{,}2 \\times 0{,}9 = 0{,}09+0{,}18 = 0{,}27$' },
         },
@@ -1169,10 +1180,10 @@ export const probabilites: ChapterContent = {
           label: 'Théorème de Bayes',
           items: [
             '$P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un ' +
-              'conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$ — utile dès que ' +
-              'seule la probabilité « dans le mauvais sens » est directement connue.',
-            'Quand $P(B)$ n\'est pas donnée, on la calcule par la loi des probabilités totales ' +
-              'sur la partition $A$, $\\bar{A}$, ce qui donne la forme développée : ' +
+              'conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$. C\'est utile dès que ' +
+              'seule la probabilité « dans le mauvais sens » est connue.',
+            'Quand $P(B)$ n\'est pas donnée, on la calcule par la loi des probabilités totales, ' +
+              'sur la partition $A$, $\\bar{A}$. Cela donne la forme développée : ' +
               '$P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B|A) \\times P(A) + P(B|\\bar{A}) \\times P(\\bar{A})}$.',
           ],
         },
@@ -1180,16 +1191,14 @@ export const probabilites: ChapterContent = {
           kind: 'historique',
           titre: 'Le théorème publié après la mort de son auteur',
           text:
-            '**Thomas Bayes**, pasteur et mathématicien anglais, ne publie jamais ' +
-            'lui-même le théorème qui porte aujourd\'hui son nom. C\'est seulement après ' +
-            'sa mort, en 1761, que son ami Richard Price retrouve ses papiers, reconnaît ' +
-            'l\'importance du résultat, et le fait publier en 1763 sous le titre « An ' +
-            'Essay towards solving a Problem in the Doctrine of Chances ». Pendant ' +
-            'longtemps, le théorème reste peu utilisé — il faudra attendre le 20e siècle ' +
-            'pour qu\'il devienne un outil central, notamment en intelligence ' +
-            'artificielle, en médecine et en science des données, partout où il faut ' +
-            'remonter d\'un effet observé (un test positif, un symptôme) à sa cause la ' +
-            'plus probable.',
+            '**Thomas Bayes**, pasteur et mathématicien anglais, ne publie jamais lui-même le ' +
+            'théorème qui porte aujourd\'hui son nom. Il meurt en 1761. Son ami Richard Price ' +
+            'retrouve alors ses papiers et comprend l\'importance du résultat. Il le fait publier ' +
+            'en 1763 sous le titre « An Essay towards solving a Problem in the Doctrine of ' +
+            'Chances ». Pendant longtemps, le théorème reste peu utilisé. Il devient un outil ' +
+            'central au 20e siècle, surtout en intelligence artificielle, en médecine et en ' +
+            'science des données. Partout, il sert à remonter d\'un effet observé (un test ' +
+            'positif, un symptôme) à sa cause la plus probable.',
           image: {
             src: '/images/historique/bayes.gif',
             alt: 'Portrait traditionnellement attribué à Thomas Bayes',
@@ -1206,16 +1215,16 @@ export const probabilites: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Par définition de la probabilité conditionnelle appliquée à $A$ sachant $B$ : ' +
+                'On applique la définition de la probabilité conditionnelle à $A$ sachant $B$ : ' +
                 '$P(A \\cap B) = P(A|B) \\times P(B)$. La même définition, appliquée cette fois ' +
                 'à $B$ sachant $A$, donne $P(A \\cap B) = P(B|A) \\times P(A)$.',
             },
             {
               kind: 'para',
               text:
-                'Les deux membres de droite valent tous deux $P(A \\cap B)$ : ils sont donc ' +
-                'égaux entre eux. En isolant $P(A|B)$ dans $P(A|B) \\times P(B) = P(B|A) \\times ' +
-                'P(A)$, tu retombes exactement sur la formule de Bayes.',
+                'Les côtés droits de ces deux égalités valent donc tous les deux $P(A \\cap B)$. Ils ' +
+                'sont égaux entre eux. Dans $P(A|B) \\times P(B) = P(B|A) \\times ' +
+                'P(A)$, isole $P(A|B)$ : tu retrouves exactement la formule de Bayes.',
             },
           ],
         },
@@ -1231,17 +1240,18 @@ export const probabilites: ChapterContent = {
           text:
             '$P(malade|T^+) \\approx 0{,}33$ est **très** différent de $P(T^+|malade) = 0{,}9$ ! ' +
             'Confondre ces deux probabilités conditionnelles, c\'est **le** piège central du ' +
-            'théorème de Bayes. Un test « fiable à 90 % » ($P(T^+|malade)$=0,9) ne signifie **pas** ' +
-            'qu\'un résultat positif donne 90 % de chances d\'être malade : tout dépend aussi ' +
-            'de la proportion de malades ($P(malade)$=0,1 ici) et du taux de faux positifs. Plus la ' +
-            'maladie est rare, plus l\'écart se creuse (exemple plus bas).',
+            'théorème de Bayes. Un test « fiable à 90 % » ($P(T^+|malade)$=0,9) ne veut **pas** ' +
+            'dire qu\'un test positif donne 90 % de chances d\'être malade. Tout dépend aussi de ' +
+            'la part de malades ($P(malade)$=0,1 ici) et du taux de faux positifs (des personnes ' +
+            'saines testées positives). Plus la maladie est rare, plus l\'écart se creuse (exemple ' +
+            'plus bas).',
         },
         {
           kind: 'atelier',
           tag: 'bayes-test-medical-widget',
           label: 'Manipule toi-même : le piège central de Bayes',
           caption:
-            'Fais glisser P(malade), P(T⁺|malade) et P(T⁺|non malade) : les colonnes de ' +
+            'Fais glisser P(malade), P(T⁺|malade) et P(T⁺|non malade). Les colonnes de ' +
             'fréquences naturelles et le contraste P(T⁺|malade)/P(malade|T⁺) se recalculent en ' +
             'direct. Le réglage de départ reproduit exactement l\'exemple ci-dessus (P(T⁺)=27%, ' +
             'P(malade|T⁺)≈33%).',
@@ -1284,8 +1294,8 @@ export const probabilites: ChapterContent = {
               },
             ],
             caption:
-              'Sur 1000 personnes : 100 malades dont 90 $T^+$, et 900 non malades dont 180 $T^+$ ' +
-              '— au total 270 $T^+$, dont seulement 90 sont réellement malades : $\\dfrac{90}{270}=\\dfrac{1}{3}$, à ne ' +
+              'Sur 1000 personnes : 100 malades dont 90 $T^+$, et 900 non malades dont 180 $T^+$. ' +
+              'Au total, 270 $T^+$, dont seulement 90 sont vraiment malades : $\\dfrac{90}{270}=\\dfrac{1}{3}$. À ne ' +
               'pas confondre avec $\\dfrac{90}{100}=0{,}9$.',
           },
         },
@@ -1294,14 +1304,14 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Sensibilité, spécificité, faux positifs',
           items: [
-            'La **sensibilité** d\'un test, c\'est $P(T^+|\\text{malade})$ : la proportion de ' +
+            'La **sensibilité** d\'un test, c\'est $P(T^+|\\text{malade})$ : la part des ' +
               'malades que le test détecte. Sa **spécificité**, c\'est $P(T^-|\\text{non malade})$ ' +
-              ': la proportion de personnes saines qu\'il déclare bien négatives. Un **faux ' +
-              'positif** est une personne saine testée positive ; le taux de faux positifs vaut ' +
+              ': la part des personnes saines qu\'il déclare bien négatives. Un **faux ' +
+              'positif** est une personne saine testée positive. Le taux de faux positifs vaut ' +
               '$P(T^+|\\text{non malade}) = 1 - \\text{spécificité}$.',
-            'Ce que la personne testée veut savoir, c\'est l\'inverse : $P(\\text{malade}|T^+)$, ' +
-              'la **valeur prédictive positive** du test — exactement ce que calcule le théorème ' +
-              'de Bayes. Ces mots figurent sur les notices des autotests vendus en pharmacie.',
+            'Ce que la personne testée veut savoir, c\'est l\'inverse : $P(\\text{malade}|T^+)$. ' +
+              'C\'est la **valeur prédictive positive** du test, exactement ce que calcule le ' +
+              'théorème de Bayes. Ces mots figurent sur les notices des autotests vendus en pharmacie.',
           ],
         },
         {
@@ -1320,15 +1330,15 @@ export const probabilites: ChapterContent = {
             {
               tag: 'Bayes',
               text:
-                '$P(\\text{malade}|T^+) = \\dfrac{0{,}0099}{0{,}0594} = \\dfrac{1}{6} \\approx 0{,}167$ ' +
-                ': malgré un test « fiable à 99 % », un résultat positif ne donne qu\'une chance ' +
-                'sur 6 d\'être malade, car les personnes saines sont 99 fois plus nombreuses.',
+                '$P(\\text{malade}|T^+) = \\dfrac{0{,}0099}{0{,}0594} = \\dfrac{1}{6} \\approx 0{,}167$. ' +
+                'Malgré un test « fiable à 99 % », un résultat positif ne donne qu\'une chance ' +
+                'sur 6 d\'être malade. En effet, les personnes saines sont 99 fois plus nombreuses.',
             },
             {
               tag: 'un second test positif',
               text:
-                'La personne refait le test (résultat indépendant du premier, l\'état de santé ' +
-                'étant fixé) et il est encore positif. On repart de $P(\\text{malade}) = \\frac{1}{6}$ : ' +
+                'La personne refait le test : ce résultat est indépendant du premier, car l\'état de ' +
+                'santé ne change pas. Il est encore positif. On repart de $P(\\text{malade}) = \\frac{1}{6}$ : ' +
                 '$P(\\text{malade}|T^+) = \\dfrac{0{,}99 \\times \\frac{1}{6}}{0{,}99 \\times \\frac{1}{6} ' +
                 '+ 0{,}05 \\times \\frac{5}{6}} = \\dfrac{0{,}99}{1{,}24} = \\dfrac{99}{124} \\approx 0{,}80$.',
             },
@@ -1344,22 +1354,22 @@ export const probabilites: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — lire P(A|B) dans un tableau à double entrée',
           items: [
-            'Comme en section 1, $P(A|B)$ se lit directement dans un tableau à double entrée en ' +
-              'restreignant ton attention à la **seule** ligne (ou colonne) de $B$ : c\'est ' +
-              'l\'effectif de la case $A \\cap B$ divisé par le **total** de cette ligne — sans ' +
-              'même repasser par la formule $P(A \\cap B)/P(B)$, puisque diviser numérateur et ' +
-              'dénominateur par le même effectif total ne change rien au résultat.',
+            'Comme au point 1, $P(A|B)$ se lit directement dans un tableau à double entrée. ' +
+              'Regarde la **seule** ligne (ou colonne) de $B$. Divise l\'effectif de la case ' +
+              '$A \\cap B$ par le **total** de cette ligne. Pas besoin de repasser par la formule ' +
+              '$P(A \\cap B)/P(B)$. En effet, diviser le haut et le bas par le même effectif total ' +
+              'ne change rien au résultat.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'école de musique : lecture dans un tableau',
           formula:
-            'Une école propose piano et guitare ; elle compte 60 inscrits dont 38 filles, et ' +
-            'chaque élève ne suit qu\'un seul instrument. Le professeur de guitare a 28 élèves, ' +
-            'dont 15 garçons — le tableau à double entrée se remplit avec ces 4 valeurs ' +
-            'd\'énoncé (60, 38, 28, 15), laissées en noir ; les 5 autres cases, mises en ' +
-            'évidence, se déduisent par soustraction.',
+            'Une école propose piano et guitare. Elle compte 60 inscrits, dont 38 filles, et ' +
+            'chaque élève suit un seul instrument. Le professeur de guitare a 28 élèves, dont 15 ' +
+            'garçons. Le tableau à double entrée se remplit avec ces 4 valeurs de l\'énoncé (60, ' +
+            '38, 28, 15), laissées en noir. Les 5 autres cases, mises en évidence, se trouvent ' +
+            'par soustraction.',
           steps: [],
           result: { tag: '', text: '' },
         },
@@ -1375,17 +1385,17 @@ export const probabilites: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Soit $A$ « l\'élève étudie la guitare » et $B$ « l\'élève est un garçon ». Sachant ' +
-            'qu\'un élève étudie la guitare (tu restes dans la **seule** colonne « Guitare », de ' +
-            'total 28), la probabilité qu\'il soit un garçon vaut $P(B|A) = \\dfrac{15}{28}$.',
+            'Soit $A$ « l\'élève étudie la guitare » et $B$ « l\'élève est un garçon ». On sait ' +
+            'qu\'un élève étudie la guitare : tu restes dans la **seule** colonne « Guitare », de ' +
+            'total 28. La probabilité qu\'il soit un garçon vaut $P(B|A) = \\dfrac{15}{28}$.',
         },
         {
           kind: 'rappel',
           label: 'Rappel — incompatibles ou indépendants',
           items: [
-            'Section 1 : $A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$, ' +
-              '**indépendants** si $P(A \\cap B) = P(A) \\times P(B)$ (soit $P(A|B) = P(A)$ quand ' +
-              '$P(B) > 0$). Dans un tableau d\'effectifs, les deux se testent en quelques secondes.',
+            'Point 1 : $A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$. Ils sont ' +
+              '**indépendants** si $P(A \\cap B) = P(A) \\times P(B)$, soit $P(A|B) = P(A)$ quand ' +
+              '$P(B) > 0$. Dans un tableau d\'effectifs, les deux se testent en quelques secondes.',
           ],
         },
         {
@@ -1412,23 +1422,23 @@ export const probabilites: ChapterContent = {
               kind: 'para',
               text:
                 'Pour $A$ et $G$ : $P(A \\cap G) = \\frac{16}{200} = 0{,}08$ et ' +
-                '$P(A) \\times P(G) = \\frac{80}{200} \\times \\frac{40}{200} = 0{,}4 \\times 0{,}2 = 0{,}08$ : ' +
-                'l\'égalité est vérifiée, $A$ et $G$ sont **indépendants**. Parmi les guitaristes, ' +
+                '$P(A) \\times P(G) = \\frac{80}{200} \\times \\frac{40}{200} = 0{,}4 \\times 0{,}2 = 0{,}08$. ' +
+                'L\'égalité est vérifiée : $A$ et $G$ sont **indépendants**. Parmi les guitaristes, ' +
                 '$\\frac{16}{40} = 0{,}4$ font du sport, exactement comme dans toute l\'école.',
             },
             {
               kind: 'para',
               text:
-                'Pour $G$ et $V$ : aucun élève ne joue des deux instruments, $G \\cap V = \\emptyset$ : ' +
-                '$G$ et $V$ sont **incompatibles** — et donc pas indépendants, puisque ' +
+                'Pour $G$ et $V$ : aucun élève ne joue des deux instruments, $G \\cap V = \\emptyset$. ' +
+                '$G$ et $V$ sont donc **incompatibles**. Ils ne sont donc pas indépendants, puisque ' +
                 '$P(G) \\times P(V) = 0{,}2 \\times 0{,}3 = 0{,}06 \\neq 0$.',
             },
             {
               kind: 'para',
               text:
                 'Pour $A$ et $V$ : $P(A \\cap V) = \\frac{30}{200} = 0{,}15$, alors que ' +
-                '$P(A) \\times P(V) = 0{,}4 \\times 0{,}3 = 0{,}12$ : ni incompatibles (30 élèves ' +
-                'font les deux), ni indépendants. Parmi les violonistes, ' +
+                '$P(A) \\times P(V) = 0{,}4 \\times 0{,}3 = 0{,}12$. Ils ne sont ni incompatibles (30 ' +
+                'élèves font les deux), ni indépendants. Parmi les violonistes, ' +
                 '$P(A|V) = \\frac{30}{60} = 0{,}5 > 0{,}4$ : les violonistes font plus souvent du sport.',
             },
           ],
@@ -1437,9 +1447,9 @@ export const probabilites: ChapterContent = {
           kind: 'astuce',
           label: 'Deux probabilités conditionnées par le même événement se complètent',
           text:
-            '$P(malade|T^+) + P(\\text{non malade}|T^+) = 1$ **toujours** (le même événement ' +
-            'conditionne $T^+$ des deux côtés). En revanche, $P(malade|T^+) + ' +
-            'P(malade|\\text{non } T^+)$ n\'a **aucune** raison de valoir 1 — les deux ' +
+            '$P(malade|T^+) + P(\\text{non malade}|T^+) = 1$ **toujours** : le même événement ' +
+            '$T^+$ conditionne des deux côtés. Mais $P(malade|T^+) + ' +
+            'P(malade|\\text{non } T^+)$ n\'a **aucune** raison de valoir 1. Les deux ' +
             'probabilités sont conditionnées par des événements différents.',
         },
         {
@@ -1481,7 +1491,7 @@ export const probabilites: ChapterContent = {
                   footLabel: '105 avec « gratuit »',
                 },
               ],
-              caption: 'Sur 1000 messages (100 spams), $P(\\text{gratuit}\\mid\\text{spam})=60\\,\\%$ mais $P(\\text{spam}\\mid\\text{gratuit})=\\dfrac{60}{60+45}\\approx 57\\,\\%$ — recombiner par le mot plutôt que par le statut retourne le conditionnement, exactement le calcul que fait le filtre.',
+              caption: 'Sur 1000 messages (100 spams), $P(\\text{gratuit}\\mid\\text{spam})=60\\,\\%$ mais $P(\\text{spam}\\mid\\text{gratuit})=\\dfrac{60}{60+45}\\approx 57\\,\\%$. Regrouper les messages par mot plutôt que par statut retourne le conditionnement. C\'est exactement le calcul que fait le filtre.',
             },
             {
               kind: 'categoricalBarChart',
@@ -1494,21 +1504,19 @@ export const probabilites: ChapterContent = {
               maxValue: 100,
               xAxisLabel: 'mots suspects présents à la fois',
               yAxisLabel: 'P(spam) estimée',
-              caption: 'Plus un message contient de mots suspects à la fois, plus P(spam|message) grimpe. Le filtre déplace le message quand elle dépasse un seuil, ici 90 % : c\'est le cas avec 3 mots (98 %), pas encore avec 2 (85 %).',
+              caption: 'Plus un message contient de mots suspects à la fois, plus P(spam|message) grimpe. Le filtre déplace le message quand elle dépasse un seuil, ici 90 %. C\'est le cas avec 3 mots (98 %), pas encore avec 2 (85 %).',
             },
           ],
           text:
-            'Un filtre anti-spam applique le théorème de Bayes des milliers de fois par ' +
-            'seconde, à une échelle totalement différente du test médical ci-dessus, mais ' +
-            'avec exactement le même raisonnement. Le filtre connaît $P(mot|spam)$ — la ' +
-            'fréquence à laquelle un mot donné (« gratuit », « gagner », « urgent »…) ' +
-            'apparaît dans les messages déjà classés comme spam — et veut en déduire ' +
-            '$P(spam|message)$, la probabilité qu\'un **nouveau** message soit un spam compte ' +
-            'tenu des mots qu\'il contient : exactement le même retournement de ' +
-            'conditionnement que dans cette section. Plus un message contient de mots ' +
-            '« suspects » à la fois, plus cette probabilité calculée grimpe, jusqu\'à ' +
-            'dépasser un seuil au-delà duquel le message est automatiquement déplacé dans ' +
-            'le dossier spam.',
+            'Un filtre anti-spam applique le théorème de Bayes des milliers de fois par seconde. ' +
+            'L\'échelle est très différente du test médical ci-dessus, mais le raisonnement est ' +
+            'exactement le même. Le filtre connaît $P(mot|spam)$ : la fréquence d\'un mot ' +
+            '(« gratuit », « gagner », « urgent »…) dans les messages déjà classés comme spam. Il ' +
+            'veut en déduire $P(spam|message)$ : la probabilité qu\'un **nouveau** message soit un ' +
+            'spam, vu les mots qu\'il contient. C\'est exactement le même retournement de ' +
+            'conditionnement que dans ce point. Plus un message contient de mots « suspects » à ' +
+            'la fois, plus cette probabilité grimpe. Au-delà d\'un seuil, le message est ' +
+            'automatiquement déplacé dans le dossier spam.',
           domaines: ['Informatique', 'Intelligence artificielle'],
         },
         {
@@ -1524,8 +1532,8 @@ export const probabilites: ChapterContent = {
           title: 'Arbre, tableau, effectifs',
           generatorId: '6gen74',
           description: [
-            'Une même situation écrite de trois façons — pourcentages, arbre pondéré, tableau ' +
-              'd\'effectifs — puis P(B|A) et P(A|B) sur les mêmes données, et l\'indépendance vérifiée.',
+            'Une même situation écrite de trois façons : pourcentages, arbre pondéré, tableau ' +
+              'd\'effectifs. Puis P(B|A) et P(A|B) sur les mêmes données, et l\'indépendance vérifiée.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 74. Arbre, tableau, effectifs »',
@@ -1536,7 +1544,7 @@ export const probabilites: ChapterContent = {
           generatorId: '6gen160',
           description: [
             'Diagramme de Venn, tableau à double entrée, valeurs de P(A), P(B), P(A ∩ B) ou P(A ∪ B), ' +
-              'dé, urne ou cartes : calcule ce qu\'il faut, puis décide — indépendants, incompatibles, ' +
+              'dé, urne ou cartes. Calcule ce qu\'il faut, puis décide : indépendants, incompatibles, ' +
               'ou ni l\'un ni l\'autre.',
           ],
           chantier: '6e-6h',
@@ -1553,8 +1561,8 @@ export const probabilites: ChapterContent = {
       titreCourt: 'Épreuves répétées et problèmes',
       partie: 'Bayes, épreuves répétées, problèmes',
       essentiel: [
-        'Pour trouver $P(X=k)$, il suffit de **compter** combien de chemins de l\'arbre contiennent $k$ succès, puis de multiplier ce nombre par la probabilité commune à chacun d\'eux : $P(X=k) = N_k \\times p^k(1-p)^{n-k}$.',
-        '« Au moins un succès » se calcule par le complément de « aucun succès », **jamais** en additionnant des probabilités individuelles : $P(\\text{au moins 1}) = 1 - P(X=0) = 1-(1-p)^n$.',
+        'Pour trouver $P(X=k)$, il suffit de **compter** combien de chemins de l\'arbre contiennent $k$ succès. Puis on multiplie ce nombre par la probabilité commune à chacun d\'eux : $P(X=k) = N_k \\times p^k(1-p)^{n-k}$.',
+        '« Au moins un succès » se calcule par le complément de « aucun succès », **jamais** en additionnant des probabilités une à une : $P(\\text{au moins 1}) = 1 - P(X=0) = 1-(1-p)^n$.',
         'Série : $P(\\text{série fonctionne}) = p_1 \\times p_2$. Parallèle : $P(\\text{parallèle fonctionne}) = 1-(1-p_1)(1-p_2)$.',
       ],
       enTroisPhrases: [
@@ -1577,20 +1585,20 @@ export const probabilites: ChapterContent = {
           kind: 'definition',
           label: 'Épreuves répétées et indépendantes : toujours un arbre',
           items: [
-            'Répéter $n$ fois la **même** épreuve à deux issues (succès de probabilité $p$, échec ' +
-              '$1-p$), en remettant à chaque fois les conditions à l\'identique, c\'est ' +
-              'exactement l\'arbre de la section 2 — sauf que les **deux** probabilités $p$ et ' +
-              '$1-p$ sont les **mêmes** à chaque étage (indépendance : le résultat d\'un tir ' +
-              'n\'affecte jamais le suivant).',
-            'On note $X$ le **nombre de succès** obtenus au cours des $n$ épreuves : $X$ peut ' +
-              'valoir $0, 1, \\ldots, n$, et « $X=k$ » désigne l\'événement « obtenir exactement ' +
+            'On répète $n$ fois la **même** épreuve à deux issues : succès, de probabilité $p$, ou ' +
+              'échec, de probabilité $1-p$. Les conditions sont remises à l\'identique à chaque ' +
+              'fois : ce sont des épreuves répétées. C\'est exactement l\'arbre du point 2. Mais ' +
+              'ici, les **deux** probabilités $p$ et $1-p$ sont les **mêmes** à chaque étage. ' +
+              'C\'est l\'indépendance : le résultat d\'un tir ne change jamais le suivant.',
+            'On note $X$ le **nombre de succès** obtenus au cours des $n$ épreuves. $X$ peut ' +
+              'valoir $0, 1, \\ldots, n$. « $X=k$ » désigne l\'événement « obtenir exactement ' +
               '$k$ succès ».',
             'Sur un chemin donné, tu multiplies les probabilités étage par étage, comme ' +
-              'toujours. Mais puisque $p$ et $1-p$ sont identiques à chaque étage, **deux** chemins ' +
-              'comptant le **même nombre** de succès — peu importe à quels étages ils se ' +
-              'produisent — ont exactement la même probabilité. Pour trouver $P(X=k)$, il suffit ' +
-              'donc de **compter** combien de chemins de l\'arbre ' +
-              'contiennent $k$ succès, puis de multiplier ce nombre par la probabilité commune ' +
+              'toujours. Mais $p$ et $1-p$ sont les mêmes à chaque étage. Donc **deux** chemins ' +
+              'qui comptent le **même nombre** de succès ont exactement la même probabilité. Peu ' +
+              'importe à quels étages ces succès se produisent. Pour trouver $P(X=k)$, il suffit ' +
+              'donc de **compter** les chemins de l\'arbre qui ' +
+              'contiennent $k$ succès. Puis on multiplie ce nombre par la probabilité commune ' +
               'à chacun d\'eux.',
           ],
         },
@@ -1598,18 +1606,15 @@ export const probabilites: ChapterContent = {
           kind: 'historique',
           titre: 'Pourquoi on les appelle des « épreuves de Bernoulli »',
           text:
-            'Le mathématicien suisse **Jacob Bernoulli** consacre les vingt dernières ' +
-            'années de sa vie à l\'étude des épreuves répétées et indépendantes que tu ' +
-            'utilises dans cette section — succès ou échec, toujours avec la même ' +
-            'probabilité $p$. Son ouvrage Ars Conjectandi (« L\'art de la conjecture »), ' +
-            'publié en 1713, huit ans après sa mort, par son neveu Nicolas Bernoulli, ' +
-            'contient l\'une des premières démonstrations rigoureuses de ce qu\'on appelle ' +
-            'aujourd\'hui la **loi des grands nombres** : plus tu répètes une épreuve, ' +
-            'plus la fréquence observée des succès se rapproche de la probabilité ' +
-            'théorique $p$ — exactement l\'idée de la stabilisation des fréquences que tu ' +
-            'as déjà rencontrée à la section 1. C\'est en son honneur qu\'on appelle ' +
-            'aujourd\'hui « épreuve de Bernoulli » toute expérience à deux issues répétée ' +
-            'dans les mêmes conditions.',
+            'Le mathématicien suisse **Jacob Bernoulli** passe les vingt dernières années de sa ' +
+            'vie à étudier les épreuves répétées de ce point. Succès ou échec, toujours avec la ' +
+            'même probabilité $p$. Son livre Ars Conjectandi (« L\'art de la conjecture ») paraît ' +
+            'en 1713, huit ans après sa mort. C\'est son neveu Nicolas Bernoulli qui le publie. Il contient ' +
+            'l\'une des premières vraies démonstrations de la **loi des grands nombres**. Plus tu ' +
+            'répètes une épreuve, plus la fréquence observée des succès se rapproche de la ' +
+            'probabilité théorique $p$. C\'est exactement la stabilisation des fréquences que tu ' +
+            'as déjà vue au point 1. En son honneur, on appelle aujourd\'hui « épreuve de ' +
+            'Bernoulli » toute expérience à deux issues répétée dans les mêmes conditions.',
           image: {
             src: '/images/historique/bernoulli.jpg',
             alt: 'Portrait de Jacob Bernoulli',
@@ -1623,8 +1628,8 @@ export const probabilites: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Avec seulement 3 tirs, l\'arbre complet tient sur 8 chemins — tu peux tous les ' +
-                'lister, et les regrouper par nombre de succès (S) :',
+                'Avec seulement 3 tirs, l\'arbre complet tient sur 8 chemins. Tu peux tous les ' +
+                'lister, et les regrouper par nombre de succès (S = succès, É = échec) :',
             },
             {
               kind: 'featureTable',
@@ -1645,7 +1650,7 @@ export const probabilites: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Vérification : 0,027+0,189+0,441+0,343 = 1 **exactement** — les 8 chemins couvrent ' +
+                'Vérification : 0,027+0,189+0,441+0,343 = 1 **exactement**. Les 8 chemins couvrent ' +
                 'tous les cas possibles, sans jamais se chevaucher.',
             },
           ],
@@ -1657,34 +1662,34 @@ export const probabilites: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Un chemin de l\'arbre est une suite de $n$ branches : $k$ d\'entre elles portent un ' +
+                'Un chemin de l\'arbre est une suite de $n$ branches. $k$ d\'entre elles portent un ' +
                 'succès (probabilité $p$), les $n-k$ autres un échec (probabilité $1-p$). Les épreuves ' +
-                'étant indépendantes, chaque branche garde la même probabilité quel que soit le chemin ' +
-                'déjà parcouru : par la règle du produit (section 2), ce chemin a pour probabilité ' +
-                '$p^k(1-p)^{n-k}$, quel que soit l\'**ordre** des succès et des échecs (l\'ordre des ' +
-                'facteurs ne change pas un produit).',
+                'sont indépendantes : chaque branche garde la même probabilité, quel que soit le chemin ' +
+                'déjà parcouru. Par la règle du produit (point 2), ce chemin a pour probabilité ' +
+                '$p^k(1-p)^{n-k}$. L\'**ordre** des succès et des échecs ne compte pas : l\'ordre des ' +
+                'facteurs ne change pas un produit.',
             },
             {
               kind: 'para',
               text:
                 'On note $N_k$ le nombre de chemins qui comptent exactement $k$ succès. L\'événement ' +
                 '« $X=k$ » est réalisé par ces $N_k$ chemins, et par eux seuls. Deux chemins ' +
-                'différents sont incompatibles : par la règle de la somme, $P(X=k)$ est la somme de ' +
-                '$N_k$ probabilités toutes égales à $p^k(1-p)^{n-k}$.',
+                'différents sont incompatibles. Par la règle de la somme, $P(X=k)$ est donc la somme de ' +
+                '$N_k$ probabilités, toutes égales à $p^k(1-p)^{n-k}$.',
             },
             {
               kind: 'para',
               text:
-                'D\'où $P(X=k) = N_k \\times p^k(1-p)^{n-k}$. Tout le travail se ramène donc à ' +
-                '**compter** les chemins à $k$ succès, en énumérant les positions possibles des succès ' +
-                'parmi les $n$ épreuves — comme dans l\'exemple du tireur ci-dessous.',
+                'D\'où $P(X=k) = N_k \\times p^k(1-p)^{n-k}$. Tout le travail revient donc à ' +
+                '**compter** les chemins à $k$ succès. Pour cela, on énumère les positions possibles ' +
+                'des succès parmi les $n$ épreuves, comme dans l\'exemple du tireur ci-dessous.',
             },
             {
               kind: 'para',
               text:
                 'Contrôle avec l\'arbre à 3 tirs ci-dessus : $N_0 = 1$, $N_1 = 3$, $N_2 = 3$, ' +
                 '$N_3 = 1$, soit $1+3+3+1 = 8 = 2^3$ chemins en tout. Chaque chemin est compté une ' +
-                'et une seule fois : la somme des $P(X=k)$ vaut bien 1.',
+                'seule fois : la somme des $P(X=k)$ vaut bien 1.',
             },
           ],
         },
@@ -1704,7 +1709,7 @@ export const probabilites: ChapterContent = {
             xAxisLabel: 'k (nombre de succès)',
             yAxisLabel: 'P(X=k)',
             caption:
-              'Distribution de $P(X=k)$ pour $n$=5 tirs, $p$=0,3 : les 6 barres (k=0 à 5) ' +
+              'Distribution de $P(X=k)$ pour $n$=5 tirs, $p$=0,3. Les 6 barres (k=0 à 5) ' +
               'totalisent une probabilité de 1.',
           },
         },
@@ -1716,14 +1721,14 @@ export const probabilites: ChapterContent = {
             {
               tag: 'seule la position des 2 succès compte',
               text:
-                'Avec 5 tirs, lister les 32 chemins complets serait trop lourd. Mais pour ' +
-                '$P(X=2)$, seule la **position** des 2 succès parmi les 5 tirs compte : chaque ' +
+                'Avec 5 tirs, lister les 32 chemins complets serait trop long. Mais pour ' +
+                '$P(X=2)$, seule la **position** des 2 succès parmi les 5 tirs compte. Chaque ' +
                 'position donne un chemin de probabilité $0{,}3^2 \\times 0{,}7^3$, quelle que soit ' +
-                'la position exacte. Il suffit d\'énumérer ces positions :',
+                'cette position. Il suffit d\'énumérer ces positions :',
             },
             {
               tag: 'énumération des positions',
-              text: '{1;2}, {1;3}, {1;4}, {1;5}, {2;3}, {2;4}, {2;5}, {3;4}, {3;5}, {4;5} — soit 10 positions distinctes.',
+              text: '{1;2}, {1;3}, {1;4}, {1;5}, {2;3}, {2;4}, {2;5}, {3;4}, {3;5}, {4;5} : soit 10 positions différentes.',
             },
           ],
           result: {
@@ -1734,16 +1739,17 @@ export const probabilites: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Oublier de **compter** le nombre de positions (ici 10), et ne garder qu\'**une** seule ' +
-            'd\'entre elles, donne $0{,}3^2 \\times 0{,}7^3=0{,}03087$ — un résultat 10 fois trop ' +
-            'petit ! Le nombre de chemins n\'est **jamais** optionnel dès que $0<k<n$.',
+            'Tu oublies de **compter** le nombre de positions (ici 10) et tu n\'en gardes ' +
+            'qu\'**une** ? Tu obtiens $0{,}3^2 \\times 0{,}7^3=0{,}03087$ : un résultat 10 fois trop ' +
+            'petit ! Le nombre de chemins n\'est **jamais** facultatif dès que $0<k<n$.',
         },
         {
           kind: 'methode',
           label: '« Au moins un » : toujours par le complément',
           items: [
-            '$P$(au moins un succès) se calcule par le complément de « aucun succès », **jamais** ' +
-              'en additionnant des probabilités individuelles — ça dépasserait facilement 1 ! ' +
+            '$P$(au moins un succès) se calcule par le complément de « aucun succès ». Le ' +
+              'complément, c\'est 1 moins la probabilité du contraire. Ne fais **jamais** la somme ' +
+              'des probabilités une à une : elle dépasserait facilement 1 ! ' +
               '$P(\\text{au moins 1}) = 1 - P(X=0) = 1-(1-p)^n$.',
             'Avec l\'exemple : $1-0{,}7^5 = 1-0{,}16807 = 0{,}83193$.',
           ],
@@ -1751,19 +1757,19 @@ export const probabilites: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '$P(\\text{au moins 1}) = 5 \\times p = 1{,}5$ est **impossible** — une probabilité ne ' +
+            '$P(\\text{au moins 1}) = 5 \\times p = 1{,}5$ est **impossible** : une probabilité ne ' +
             'dépasse jamais 1 ! Cette méthode « additionner les $p$ » est toujours fausse. La ' +
-            'seule méthode fiable, c\'est le complément, quelle que soit la valeur de $p$ (il ' +
-            'fonctionne pour tout $p$ entre 0 et 1, pas seulement $p$=0,5).',
+            'seule méthode fiable, c\'est le complément, quelle que soit la valeur de $p$. Il ' +
+            'marche pour tout $p$ entre 0 et 1, pas seulement pour $p$=0,5.',
         },
         {
           kind: 'atelier',
           tag: 'binomiale-positions-widget',
           label: 'Manipule toi-même : positions et complément',
           caption:
-            'Fais glisser n, p, choisis k : la distribution complète se redessine, avec le ' +
+            'Fais glisser n et p, choisis k : la distribution complète se redessine. Le ' +
             'calcul correct et les deux pièges (oublier les positions, additionner les p) ' +
-            'contrastés en direct. Le réglage de départ (n=5, p=0,3, k=2) reproduit exactement ' +
+            'sont comparés en direct. Le réglage de départ (n=5, p=0,3, k=2) reproduit exactement ' +
             'l\'exemple ci-dessus.',
         },
         {
@@ -1779,7 +1785,7 @@ export const probabilites: ChapterContent = {
             warning: '✗ 5×0,3 = 1,5 (impossible, >1)',
             caption:
               '0,168+0,832=1 **exactement** : $P(X=0)$ et $P$(au moins 1) se partagent toute la ' +
-              'barre — additionner 5×0,3=1,5 dépasserait la barre elle-même.',
+              'barre. Additionner 5×0,3=1,5 dépasserait la barre elle-même.',
           },
         },
         {
@@ -1797,31 +1803,31 @@ export const probabilites: ChapterContent = {
             {
               tag: 'passer au logarithme',
               text:
-                'La fonction $\\ln$ est croissante : $n \\ln\\frac{5}{6} \\leq \\ln 0{,}05$. Comme ' +
-                '$\\ln\\frac{5}{6} < 0$, diviser par ce nombre négatif **change le sens** de ' +
-                'l\'inégalité : $n \\geq \\dfrac{\\ln 0{,}05}{\\ln\\frac{5}{6}} \\approx 16{,}4$.',
+                'La fonction $\\ln$ est croissante : $n \\ln\\frac{5}{6} \\leq \\ln 0{,}05$. Or ' +
+                '$\\ln\\frac{5}{6} < 0$ : diviser par ce nombre négatif **change le sens** de ' +
+                'l\'inégalité. Donc $n \\geq \\dfrac{\\ln 0{,}05}{\\ln\\frac{5}{6}} \\approx 16{,}4$.',
             },
             {
               tag: 'vérifier',
               text:
                 '$\\left(\\frac{5}{6}\\right)^{16} \\approx 0{,}054 > 0{,}05$ : 16 lancers ne suffisent ' +
-                'pas ; $\\left(\\frac{5}{6}\\right)^{17} \\approx 0{,}045 \\leq 0{,}05$ : 17 lancers suffisent.',
+                'pas. $\\left(\\frac{5}{6}\\right)^{17} \\approx 0{,}045 \\leq 0{,}05$ : 17 lancers suffisent.',
             },
           ],
           result: {
             tag: 'résultat',
             text:
               'Il faut au moins 17 lancers. En général, $1-(1-p)^n \\geq 0{,}95 \\iff ' +
-              'n \\geq \\dfrac{\\ln 0{,}05}{\\ln(1-p)}$ — les logarithmes ([[6e-6h/fonctions-logarithmes#inequations]]) au service des probabilités.',
+              'n \\geq \\dfrac{\\ln 0{,}05}{\\ln(1-p)}$. Les logarithmes ([[6e-6h/fonctions-logarithmes#inequations]]) sont ici au service des probabilités.',
           },
         },
         {
           kind: 'exemple',
           badge: 'action boursière : 3 jours, p = 0,6',
           formula:
-            'Même principe que l\'arbre à 3 tirs ci-dessus, avec $p=0{,}6$ (H « hausse ») : ' +
-            '1 chemin HHH, 3 chemins à 2 hausses (HHB, HBH, BHH), 3 chemins à 1 hausse ' +
-            '(HBB, BHB, BBH), 1 chemin BBB.',
+            'Même principe que l\'arbre à 3 tirs ci-dessus, avec $p=0{,}6$ (H = « hausse », B = ' +
+            '« baisse »). Il y a 1 chemin HHH et 3 chemins à 2 hausses (HHB, HBH, BHH). Il y a ' +
+            'aussi 3 chemins à 1 hausse (HBB, BHB, BBH) et 1 chemin BBB.',
           steps: [
             { tag: 'P(X=0)', text: '$0{,}4^3=0{,}064$' },
             { tag: 'P(X=1)', text: '$3 \\times 0{,}6 \\times 0{,}4^2=0{,}288$' },
@@ -1831,7 +1837,7 @@ export const probabilites: ChapterContent = {
           result: {
             tag: 'somme',
             text:
-              'Leur somme, 0,064+0,288+0,432+0,216, vaut exactement 1 — ces 4 valeurs couvrent ' +
+              'Leur somme, 0,064+0,288+0,432+0,216, vaut exactement 1. Ces 4 valeurs couvrent ' +
               'tous les cas possibles, sans jamais se chevaucher.',
           },
         },
@@ -1840,9 +1846,10 @@ export const probabilites: ChapterContent = {
           kind: 'exemple',
           badge: 'les deux paris du chevalier de Méré',
           formula:
-            'Méré gagnait en pariant sur « au moins un 6 en 4 lancers d\'un dé », et pensait que ' +
-            '« au moins un double six en 24 lancers de deux dés » revenait au même : un double six ' +
-            'est 6 fois plus rare qu\'un 6, et l\'on fait 6 fois plus de lancers ($4 \\times \\frac{1}{6} = ' +
+            'Méré gagnait en pariant sur « au moins un 6 en 4 lancers d\'un dé ». Il pensait que ' +
+            '« au moins un double six en 24 lancers de deux dés » revenait au même. Son idée : un ' +
+            'double six est 6 fois plus rare qu\'un 6, et l\'on fait 6 fois plus de lancers ' +
+            '($4 \\times \\frac{1}{6} = ' +
             '24 \\times \\frac{1}{36} = \\frac{2}{3}$). Il perdait pourtant au second pari.',
           steps: [
             {
@@ -1854,7 +1861,7 @@ export const probabilites: ChapterContent = {
             {
               tag: '2e pari',
               text:
-                'Un double six a une probabilité $\\frac{1}{36}$ à chaque lancer de deux dés : ' +
+                'Un double six a une probabilité $\\frac{1}{36}$ à chaque lancer de deux dés. ' +
                 '$P$(au moins un double six) $= 1-\\left(\\frac{35}{36}\\right)^{24} \\approx 0{,}491$, ' +
                 'un peu moins d\'une chance sur deux.',
             },
@@ -1862,8 +1869,8 @@ export const probabilites: ChapterContent = {
           result: {
             tag: 'conclusion',
             text:
-              'Le raisonnement par proportion de Méré est faux : les probabilités ne s\'additionnent ' +
-              'pas d\'un lancer à l\'autre. Il aurait fallu 25 lancers : ' +
+              'Le raisonnement « à la règle de trois » de Méré est faux : les probabilités ne ' +
+              's\'additionnent pas d\'un lancer à l\'autre. Il aurait fallu 25 lancers : ' +
               '$1-\\left(\\frac{35}{36}\\right)^{25} \\approx 0{,}506$.',
           },
         },
@@ -1872,18 +1879,18 @@ export const probabilites: ChapterContent = {
           badge: 'paradoxe des anniversaires',
           formula:
             'Dans un groupe de 5 personnes, quelle est la probabilité qu\'au moins deux soient nées ' +
-            'le même jour ? (On ignore les années bissextiles : 365 jours équiprobables.)',
+            'le même jour ? On ignore les années bissextiles : 365 jours équiprobables.',
           steps: [
             {
               tag: 'passer au complément',
               text:
                 '« Au moins deux nées le même jour » a pour complément « les 5 anniversaires sont ' +
-                'tous différents » : un seul cas à calculer, au lieu de toutes les coïncidences possibles.',
+                'tous différents ». Un seul cas à calculer, au lieu de toutes les coïncidences possibles.',
             },
             {
               tag: 'personne après personne',
               text:
-                'La 1re personne peut être née n\'importe quel jour ; la 2e doit éviter 1 jour ' +
+                'La 1re personne peut être née n\'importe quel jour. La 2e doit éviter 1 jour ' +
                 '($\\frac{364}{365}$), la 3e en éviter 2 ($\\frac{363}{365}$), et ainsi de suite. ' +
                 'Règle du produit sur ce chemin : $P$(tous différents) $= \\frac{364}{365} \\times ' +
                 '\\frac{363}{365} \\times \\frac{362}{365} \\times \\frac{361}{365} \\approx 0{,}9729$.',
@@ -1892,8 +1899,8 @@ export const probabilites: ChapterContent = {
           result: {
             tag: 'résultat',
             text:
-              '$P$(au moins deux le même jour) $= 1 - 0{,}9729 \\approx 0{,}0271$. Le même calcul ' +
-              'avec 23 personnes donne déjà environ $0{,}507$ : plus d\'une chance sur deux !',
+              '$P$(au moins deux le même jour) $= 1 - 0{,}9729 \\approx 0{,}0271$. Avec 23 personnes, ' +
+              'le même calcul donne déjà environ $0{,}507$ : plus d\'une chance sur deux !',
           },
         },
         {
@@ -1901,31 +1908,32 @@ export const probabilites: ChapterContent = {
           tag: 'anniversaires-widget',
           label: 'Manipule toi-même : le paradoxe des anniversaires',
           caption:
-            'Fais glisser le nombre de personnes : la courbe montre la probabilité qu\'au ' +
-            'moins deux soient nées le même jour, qui dépasse 0,5 dès 23 personnes. Tire ' +
-            'une classe au hasard pour voir une vraie coïncidence de dates, puis 100 ' +
+            'Fais glisser le nombre de personnes. La courbe montre la probabilité qu\'au ' +
+            'moins deux soient nées le même jour : elle dépasse 0,5 dès 23 personnes. Tire ' +
+            'une classe au hasard pour voir une vraie coïncidence de dates. Puis tire 100 ' +
             'classes pour comparer la fréquence observée à la probabilité.',
         },
         {
           kind: 'exemple',
           badge: 'montage en série ou en parallèle',
           formula:
-            'Un appareil comporte deux composants qui tombent en panne indépendamment l\'un de ' +
-            'l\'autre : le 1er fonctionne avec une probabilité 0,9, le 2e avec une probabilité 0,8.',
+            'Un appareil a deux composants qui tombent en panne indépendamment l\'un de ' +
+            'l\'autre. On peut les monter en série ou en parallèle. Le 1er fonctionne avec une ' +
+            'probabilité 0,9, le 2e avec une probabilité 0,8.',
           steps: [
             {
               tag: 'en série',
               text:
-                'Le courant traverse les deux composants l\'un après l\'autre : l\'appareil ' +
+                'Le courant traverse les deux composants l\'un après l\'autre. L\'appareil ' +
                 'fonctionne seulement si les **deux** fonctionnent. Par indépendance : ' +
                 '$P$(fonctionne) $= 0{,}9 \\times 0{,}8 = 0{,}72$.',
             },
             {
               tag: 'en parallèle',
               text:
-                'Il suffit qu\'**un** des deux fonctionne : c\'est un « au moins un », donc par le ' +
-                'complément. L\'appareil tombe en panne seulement si les deux sont en panne : ' +
-                '$P$(panne) $= 0{,}1 \\times 0{,}2 = 0{,}02$, d\'où $P$(fonctionne) $= 1 - 0{,}02 = 0{,}98$.',
+                'Il suffit qu\'**un** des deux fonctionne : c\'est un « au moins un », donc on passe ' +
+                'par le complément. L\'appareil tombe en panne seulement si les deux sont en panne : ' +
+                '$P$(panne) $= 0{,}1 \\times 0{,}2 = 0{,}02$. D\'où $P$(fonctionne) $= 1 - 0{,}02 = 0{,}98$.',
             },
           ],
           result: {
@@ -1933,9 +1941,9 @@ export const probabilites: ChapterContent = {
             text:
               'Série : produit des probabilités de fonctionnement, $P(\\text{série fonctionne}) = p_1 \\times p_2$. ' +
               'Parallèle : 1 moins le produit des probabilités de panne, ' +
-              '$P(\\text{parallèle fonctionne}) = 1-(1-p_1)(1-p_2)$, où $p_1$ et $p_2$ sont les ' +
-              'probabilités de fonctionnement des deux composants. Jamais l\'un à la place de l\'autre — et additionner ' +
-              '$0{,}9+0{,}8 = 1{,}7$ ne donne même pas une probabilité.',
+              '$P(\\text{parallèle fonctionne}) = 1-(1-p_1)(1-p_2)$. Ici, $p_1$ et $p_2$ sont les ' +
+              'probabilités de fonctionnement des deux composants. Ne mets jamais l\'un à la place ' +
+              'de l\'autre. Et additionner $0{,}9+0{,}8 = 1{,}7$ ne donne même pas une probabilité.',
           },
         },
         {
@@ -1944,7 +1952,7 @@ export const probabilites: ChapterContent = {
           label: 'Manipule toi-même : la fiabilité d\'un montage',
           caption:
             'Choisis un montage (série, parallèle ou mixte), 2 à 4 composants, et la ' +
-            'probabilité de fonctionnement de chacun : la fiabilité de l\'appareil se ' +
+            'probabilité de fonctionnement de chacun. La fiabilité de l\'appareil se ' +
             'calcule en détail. Tire un appareil pour voir quels composants tombent en ' +
             'panne, ou simule-en 1 000. Le réglage de départ (0,9 et 0,8) reproduit ' +
             'l\'exemple ci-dessus.',
@@ -1954,12 +1962,12 @@ export const probabilites: ChapterContent = {
           kind: 'para',
           text:
             'Une voiture est cachée derrière l\'une de 3 portes, une chèvre derrière chacune des ' +
-            'deux autres. Tu choisis une porte ; l\'animateur, qui sait où est la voiture, ouvre ' +
-            'une autre porte qui cache une chèvre, puis te propose de changer. En gardant ta porte, ' +
-            'tu gagnes seulement si elle cachait la voiture dès le départ : probabilité ' +
-            '$\\frac{1}{3}$. En changeant, tu gagnes dans **tous** les autres cas, puisque ' +
+            'deux autres. Tu choisis une porte. L\'animateur, qui sait où est la voiture, ouvre ' +
+            'une autre porte qui cache une chèvre. Puis il te propose de changer. En gardant ta ' +
+            'porte, tu gagnes seulement si elle cachait la voiture dès le départ : probabilité ' +
+            '$\\frac{1}{3}$. En changeant, tu gagnes dans **tous** les autres cas, car ' +
             'l\'animateur a éliminé la seule autre chèvre : probabilité $\\frac{2}{3}$. Changer ' +
-            'double tes chances — un résultat qui a déconcerté jusqu\'à des mathématiciens ' +
+            'double tes chances ! Ce résultat a surpris jusqu\'à des mathématiciens ' +
             'professionnels. Le générateur « Quand l\'intuition se trompe » le reprend avec 4 ou 5 portes.',
         },
         {
@@ -1975,7 +1983,7 @@ export const probabilites: ChapterContent = {
               { fromFirst: 1, label: 'gagné', prob: '1', pathProb: '2⁄3', highlight: true },
             ],
             caption:
-              'Stratégie « changer » : 1er niveau, ce que cache la porte choisie au départ ; 2e niveau, ' +
+              'Stratégie « changer ». 1er niveau : ce que cache la porte choisie au départ. 2e niveau : ' +
               'le résultat après le changement. Si ta porte cachait une chèvre, l\'animateur a ouvert ' +
               'l\'autre porte à chèvre : changer mène forcément à la voiture.',
           },
@@ -1987,8 +1995,8 @@ export const probabilites: ChapterContent = {
           caption:
             'Joue une partie : choisis une porte, l\'animateur ouvre une porte à chèvre, ' +
             'puis garde ou change. Simule ensuite 1 000 parties pour chaque stratégie : ' +
-            'changer gagne environ deux fois sur trois avec 3 portes. Fais varier le nombre ' +
-            'de portes ; la variante « l\'animateur ouvre toutes les autres portes » est un ' +
+            'avec 3 portes, changer gagne environ deux fois sur trois. Fais varier le nombre ' +
+            'de portes. La variante « l\'animateur ouvre toutes les autres portes » est un ' +
             'autre jeu, présenté à part.',
         },
         {
@@ -2007,8 +2015,8 @@ export const probabilites: ChapterContent = {
           title: 'Quand l\'intuition se trompe',
           generatorId: '6gen76',
           description: [
-            'Trois paradoxes classiques — les paris du chevalier de Méré, le jeu de Monty Hall, ' +
-              'les deux enfants — où le calcul contredit l\'intuition.',
+            'Trois paradoxes classiques où le calcul contredit l\'intuition : les paris du ' +
+              'chevalier de Méré, le jeu de Monty Hall, les deux enfants.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 76. Quand l\'intuition se trompe »',
@@ -2018,7 +2026,7 @@ export const probabilites: ChapterContent = {
           title: 'Détective d\'erreurs : probabilités',
           generatorId: '6gen163',
           description: [
-            'Une copie d\'élève contient une ligne fausse : contraire de « au moins un », réunion, probabilité ' +
+            'Une copie d\'élève contient une ligne fausse. L\'erreur porte sur : contraire de « au moins un », réunion, probabilité ' +
               'conditionnelle inversée, tirage sans remise, chemin d\'arbre, ordre oublié. Trouve la ligne, nomme l\'erreur, corrige.',
           ],
           chantier: '6e-6h',
@@ -2029,8 +2037,8 @@ export const probabilites: ChapterContent = {
           title: 'Quel jeu choisir ?',
           generatorId: '6gen161',
           description: [
-            'Deux jeux de hasard — dés, pièces, urnes avec ou sans remise, roues : calcule la probabilité ' +
-              'exacte de gagner à chacun, puis choisis le meilleur, ou reconnais qu\'ils se valent.',
+            'Deux jeux de hasard : dés, pièces, urnes avec ou sans remise, roues. Calcule la probabilité ' +
+              'exacte de gagner à chacun. Puis choisis le meilleur, ou reconnais qu\'ils se valent.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 161. Quel jeu choisir ? »',

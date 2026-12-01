@@ -7252,3 +7252,39 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « disjoint » ouverte, 54 mots dans Réviser, 0 erreur console, `scrollWidth` =
   largeur, progression d'un élève conservée (1 / 6 points, cartes `idSection:indice`). « équiprobable » n'est jamais
   souligné au point 2 (toujours en gras là où il est défini) : il l'est au point 5.
+
+- **6e (6h), Chapitre 6 — Les probabilités** (`probabilites`) : **français simple + mots du cours** (01/12/2026, dernier
+  lot « 10 chapitres de 6e (6h) + 1 de 5e (6h) »). Mesures avant → après (`mesure.mjs`) : 16,0 → 10,5 mots par phrase ;
+  phrases de plus de 20 mots 29,0 % (128 / 441) → 1,1 % (8 / 699 : énumérations des cartes « À toi », une légende de
+  figure, un énoncé) ; plus de 25 mots 16,8 % → 0 % (aucune exception) ; plus de 35 mots 5,7 % → 0 % ; mots de manuel
+  17 → 0 ; 7 074 → 7 359 mots (+ 4 %). Textes seulement (`structure.mjs` : mêmes ids, 164 unités, champs non textuels,
+  formules bloc par bloc ; nombres ajoutés seulement « point 3 », « 1 moins », « factorielle 4 »). Badges, labels,
+  `tag` d'étapes, kickers, `enTroisPhrases`, formulaire, tableau de synthèse et cartes « Teste-toi » (nombre, clés)
+  inchangés. Seule retouche hors prose : le sous-titre « Probabilité expérimentale (fréquentielle) et probabilité
+  théorique » perd « (a priori) » (liste noire, mesuré comme du texte).
+- Choix : « a priori » retiré (définition, sous-titre, carte 6gen75 « sans modèle connu d'avance ») ; « proportion »
+  → « part » (part des malades, part de cœurs), « raisonnement par proportion » de Méré → « à la règle de trois » ;
+  « les deux membres » → « les deux côtés de l'égalité » ; « lorsque » → « quand » ; « réciproquement » → « dans
+  l'autre sens » ; « c'est-à-dire » → deux-points ; « notamment » → « surtout » ; « en revanche » → « mais » ;
+  « structurellement », « numériquement », « optionnel(le) », « converger », « acte de naissance », « discipline
+  rigoureuse », « conditions atmosphériques » remplacés ; « section 1 / 2 / 4 », « cette section », « chaque section »
+  → « point n », « ce point », « chaque point ». Ajouts d'explication courts : sac opaque, oméga, sous-ensemble,
+  cas favorables, fréquence (nombre de fois / nombre d'essais), « fluctue (change) », écart significatif, union
+  disjointe, inclusion-exclusion nommée, effectif total, « Sachant » (point 1) ; nœud, chemin, loi des probabilités
+  totales (renvoi au point 3), complément (1 moins la probabilité du contraire), diagramme cartésien nommé, factorielle
+  (point 2) ; faux positifs (point 3) ; S = succès / É = échec, B = baisse, épreuves répétées, complément (point 4).
+  Descriptions des cartes 6gen74, 6gen75, 6gen76, 6gen160, 6gen161, 6gen163 coupées en phrases courtes (mêmes contenus).
+  Aucune erreur trouvée dans le cours d'origine (tous les calculs refaits : Galilée 25 / 27, dé truqué 30 %, couronne
+  16/25, rendez-vous 7/16, Venn 40 et 60 élèves, contrôle qualité 306/380 et 240/380, dérangements, Bayes 1/3, 1/6 et
+  99/124, tableaux d'effectifs, binomiale n = 3 et n = 5, 17 lancers, Méré, anniversaires, série / parallèle).
+- **Lexique** : `src/content/lexiques/6e-6h/probabilites.ts`, 51 mots (expérience aléatoire … montage en parallèle) ;
+  thème `probabilites` ajouté à la fin de `vocabulaire-cours.json` (43 mots) ; le chapitre déclare `probabilites`.
+  « probabilité » est au lexique (formes longues gagnantes : probabilité conditionnelle, théorique, expérimentale,
+  géométrique, loi des probabilités totales) ; « contraire » / « complémentaire » sont des formes d'« événement
+  contraire » (`pasDans` « au contraire »), « complément » (méthode « au moins un ») est un mot à part ; « sachant »,
+  « conditionnement » sont des formes de « probabilité conditionnelle » ; « en série » / « en parallèle » des formes
+  des deux montages ; « effectif » ajouté (hors thème) pour les tableaux d'effectifs. Vérifié (build de production,
+  « Pré-rendu statique : 26 pages », Playwright, iPhone 13 et PC) au point 3 : 33 mots soulignés, aucun dans un titre,
+  une formule, un tableau ou une légende, bulle « partition » ouverte, « Revoir le point 1 » depuis « tableau à double
+  entrée », 51 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (2 / 4
+  points, paquet de 16 cartes).

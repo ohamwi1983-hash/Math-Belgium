@@ -85,6 +85,11 @@
       "chapitre": "6e-6h/analyse-combinatoire",
       "themes": ["combinatoire"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/probabilites",
+      "themes": ["probabilites"],
+      "exceptions": []
     }
   ]
 }
