@@ -7136,3 +7136,36 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
   47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
   (2 / 5 points, paquet de 20 cartes).
+
+- **6e (6h), Chapitre 1 — Fonctions réciproques & cyclométriques** (`fonctions-reciproques-cyclometriques`) : **français
+  simple + mots du cours** (01/12/2026, dernier lot : demande du professeur, un chapitre n'est complet qu'en français
+  facile). Mesures avant → après (`controle-lisibilite`, tout le texte lu) : 8 864 → 9 289 mots (+ 4,8 %), 11,8 → 9,1
+  mots par phrase ; phrases de plus de 20 mots 17,0 % → 0 %, de plus de 25 mots 8,4 % → 0 % (aucune exception), de plus
+  de 35 mots 2,4 % → 0 % ; mots de manuel 23 → 0 (« strictement » gardé, expliqué sur place et au lexique). 173 passages
+  réécrits (textes seulement) ; `structure.mjs` : mêmes ids, 222 unités, champs non textuels, formules bloc par bloc ;
+  labels / badges d'exemples inchangés (clés de `ENONCES_DEMONSTRATION`). Les 3 phrases (`enTroisPhrases`) inchangées.
+- Choix : « membre(s) » → « côté(s) de l'égalité » (dont les sous-titres d'étapes « Cosinus / Sinus des deux côtés »,
+  « dériver les deux côtés ») ; « unicité » → « une seule valeur », « comme un seul angle convient » ; « ambiguïté » →
+  « confusion », « aucun doute sur le signe » ; « c'est-à-dire » → « autrement dit » ; « Soit … » → « Prends … » ;
+  « trancher le signe » → « choisir le signe » ; « fonction trigonométrique parasite » → « en trop » (« parasite » gardé
+  pour les solutions parasites) ; « mutatis mutandis » → phrase explicite ; « expression exploitable » → « formule
+  utilisable » ; « zéros de f′ » (carte 6gen157) → « valeurs où f′ s'annule » ; les étapes « **Point 1 / 2 / 3 —** » de
+  la démonstration « la réciproque de f⁻¹ est f » deviennent « **Étape 1 / 2 / 3 —** » (« point » = partie du chapitre ;
+  « au point suivant » → « à l'étape suivante ») ; « Ce point mérite une démonstration » → « Ce résultat… » ; « section
+  1 / 2 / 3 / 4 », « section précédente / suivante », « cette section » → « point n », « point précédent / suivant », « ce
+  point » ; « tu le manipules depuis la 4e/5e » gardé (mention d'année permise). Phrases qui commençaient par « arcsin »,
+  « sin », « arccos » après un point (non coupées par la mesure) commencées autrement (« La fonction sin… », « Seule
+  arccos… »). Descriptions des cartes 6gen1, 2, 3, 5, 152–159 coupées en phrases courtes (mêmes contenus). Ajouts
+  d'explication courts : image et ensemble image, domaine et ensemble d'arrivée, antécédent, restriction, intervalle,
+  strictement monotone, abscisse / ordonnée, repère orthonormé, symétrique (reflet), fonction homographique, tangente,
+  dérivable, nombre dérivé, continue (sans saut), tangente verticale, forme canonique, périodique, arcfonctions /
+  fonctions cyclométriques (nommées au point 2), limites et asymptotes horizontales d'arctan, caractérisation, fonction
+  impaire, angles supplémentaires / complémentaires, valeurs remarquables, argument, CE (« notée CE », point 3),
+  solution parasite, règle de la chaîne, dérivation implicite, raisonnement par l'absurde, borné, extremums, parité,
+  ordonnée à l'origine, asymptote oblique, tableau de variations, normale (réfraction), optimisation. Thème de
+  vocabulaire `reciproques-cyclometriques` ajouté à `vocabulaire-cours.json` (16 mots) ; chapitre déclaré avec les
+  thèmes `fonctions`, `derivees` et `reciproques-cyclometriques`.
+- **Lexique** : `src/content/lexiques/6e-6h/fonctions-reciproques-cyclometriques.ts`, 53 mots (image … tableau de
+  variations) ; « tangente » couvre la droite et la fonction tan (deux phrases) ; « CE » n'est PAS une forme de
+  « condition d'existence » (repérerait « ce ») ; `pasDans` pour « image » (« cette image ») et « limite » (« angle
+  limite ») ; « la paire de points » de la vérification croisée réécrite pour ne pas souligner « paire ».

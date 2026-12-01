@@ -413,5 +413,23 @@
     { "mot": "tableau de signes" },
     { "mot": "borne", "formes": ["bornes"] },
     { "mot": "intervalle", "formes": ["intervalles"] }
+  ],
+  "reciproques-cyclometriques": [
+    { "mot": "injective", "formes": ["injectives", "injectivité"] },
+    { "mot": "surjective", "formes": ["surjectives", "surjectivité"] },
+    { "mot": "bijective", "formes": ["bijectives", "bijection", "bijections", "bijectivité"] },
+    { "mot": "réciproque", "formes": ["réciproques", "fonction réciproque", "fonctions réciproques"] },
+    { "mot": "relation réciproque" },
+    { "mot": "restriction", "formes": ["restrictions", "restreindre"] },
+    { "mot": "monotone", "formes": ["monotones", "strictement monotone"] },
+    { "mot": "arcsin" },
+    { "mot": "arccos" },
+    { "mot": "arctan" },
+    { "mot": "arcfonction", "formes": ["arcfonctions"] },
+    { "mot": "fonction cyclométrique", "formes": ["fonctions cyclométriques"] },
+    { "mot": "caractérisation" },
+    { "mot": "solution parasite", "formes": ["solutions parasites"] },
+    { "mot": "ensemble de départ", "formes": ["ensemble d'arrivée"] },
+    { "mot": "périodique", "formes": ["périodiques"] }
   ]
 }
