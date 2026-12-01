@@ -7159,4 +7159,8 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   `pasDans` pour « sommet » (« sommet du cône », « opposé par le sommet », « angle au sommet », « rectangle de
   sommets ») et pour la forme courte « lieu » (« au lieu de ») ; « demi-grand axe », « demi-petit axe » sont des formes
   de « grand axe » / « petit axe » ; « distance focale » couvre les deux sens du chapitre (2c de l'ellipse, sommet →
-  foyer d'un miroir) ; « branche » couvre les branches de l'hyperbole et les moitiés y = … d'une conique.
+  foyer d'un miroir) ; « branche » couvre les branches de l'hyperbole et les moitiés y = … d'une conique. Vérifié (build de
+  production, « Pré-rendu statique : 26 pages », paquet principal 4,28 Mo, Playwright, iPhone 13) au point 2 : 85 mots
+  soulignés visibles, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle « excentricité »
+  ouverte (focus dedans), « Revoir le point 1 » depuis « foyer », 54 mots dans Réviser, 0 erreur console,
+  `scrollWidth` = largeur, progression d'un élève conservée (2 / 6 points compris, paquet de 23 cartes).

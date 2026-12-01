@@ -78,7 +78,7 @@ export const coniques: ChapterContent = {
             'en huit livres, intitulé **Coniques**. Pendant près de 2000 ans, ce traité reste la ' +
             "référence sur ces courbes. C'est lui qui invente les noms « ellipse », " +
             '« parabole » et « hyperbole » que tu utilises aujourd\'hui. Il les choisit d\'après des ' +
-            'mots grecs : « ellipse » veut dire « défaut », « parabole » « égalité » et « hyperbole » « excès ». ' +
+            'mots grecs : « ellipse » veut dire « défaut », « parabole » veut dire « égalité », « hyperbole » veut dire « excès ». ' +
             "Apollonius n'a aucun des outils modernes que tu connais (repère, équation, fonction). " +
             'Il obtient tous ses résultats par des raisonnements de géométrie pure. Il coupe un ' +
             "seul cône sous des angles différents : exactement l'idée de la lampe de poche ! " +
