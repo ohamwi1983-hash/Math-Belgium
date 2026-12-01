@@ -6948,3 +6948,30 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   Réviser, lecture du point, impression, règle + un bloc à la fois, 0 erreur console, `scrollWidth` = largeur,
   progression d'un élève conservée (3 / 18 points, 61 cartes). Le contrôle « une fois par bloc » du script du pilote
   signale à tort le groupe `.tiroirs` (7 tiroirs = 7 blocs : chaque mot n'y est souligné qu'une fois par tiroir).
+- **5e (4h), Chapitre 1 — Fonctions : rappels et compléments** (`fonctions-composees`) : **français simple + mots du
+  cours** (01/12/2026, lot des six chapitres de 5e (4h), demande du professeur). Tous les textes lus réécrits (chapeau,
+  « Avant de commencer », paragraphes, encadrés, démonstrations, étapes d'exemples, légendes, « Le sais-tu ? », « Dans la
+  vraie vie », consignes d'ateliers, cartes « À toi », `essentiel`, synthèse) : 112 passages. Mesures avant → après
+  (`controle-lisibilite`) : 13,3 → 9,7 mots par phrase ; phrases de plus de 20 mots 22,0 % (96 / 437) → 0,2 % (1 / 636) ;
+  plus de 25 mots 13,5 % → 0 % (aucune exception) ; plus de 35 mots 3,4 % → 0 % ; mots de manuel 9 → 0 ; 5 813 → 6 177
+  mots (+ 6 %). Textes seulement (`structure.mjs` : mêmes ids, 135 unités, champs non textuels, formules bloc par bloc ;
+  nombres : « depuis la 4e » retiré, « plus grand que 0 » et « quand x augmente de 1 » ajoutés). Seuls écarts non
+  textuels voulus : deux étiquettes d'étape d'exemples, « ET » → « et » (« formule simplifiée et domaine », « dépend de r
+  et de h(r) »). Badges, labels, `enTroisPhrases`, cartes « Teste-toi » et formulaire inchangés.
+- Choix : « on refait le point sur les fonctions » → « on revoit l'essentiel » (« point » = partie du chapitre) ; « depuis
+  la 4e » → « déjà » (chapitre autonome) ; « concrètement » → « en pratique » ; « strictement positif » → « plus grand que
+  0 » ; « c'est-à-dire » → « autrement dit » ; « inversement » → « dans l'autre sens » ; « membre de gauche / de droite »
+  (associativité) → « expression de gauche / de droite », « les deux membres » → « les deux côtés » ; « fonctions
+  élémentaires » → « fonctions simples » ; « plus restrictif » → « plus petit » ; « bidon optimal » → « meilleur bidon » ;
+  « ET » d'insistance → **et**. Ajouts d'explication courts : projeter, évaluer (avant de commencer) ; condition d'existence,
+  radicande, zéros, réunion (∪), quotient, polynôme, inégalité stricte (point 1) ; composée, étage, décomposer, fonction
+  affine et pente, ordonnée à l'origine, substituer, translation (point 2) ; fonction intérieure / extérieure, ensemble vide,
+  associative / commutative (point 3) ; ordonnée, abscisse, portion tracée (point 4) ; aire latérale, modèle, coût
+  unitaire, coût fixe, recette, chiffre d'affaires, seuil de rentabilité, mettre en évidence, trinôme (point 5).
+- **Lexique** : `src/content/lexiques/5e-4h/fonctions-composees.ts`, 54 mots (image … trinôme) ; thème `composition` ajouté
+  à `vocabulaire-cours.json` (21 mots), chapitre déclaré avec les thèmes `fonctions` et `composition`. `pasDans` pour
+  « rond » (rond vide / plein des droites graduées), « intersection » (première intersection de deux courbes),
+  « composition » (« function composition », en anglais). Pas de forme « CE » (trop courte : « ce » serait repéré
+  partout). « asymptote » et « tangente » sans `etape` (citées dans le chapeau, la suite et un « Le sais-tu ? »).
+  Vérifié (build de production, Playwright) au point 2 sur iPhone 13 : mots soulignés, bulle « étage » ouverte, 54 mots
+  dans Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (2 / 5 points).
