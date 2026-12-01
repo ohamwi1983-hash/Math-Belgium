@@ -65,5 +65,29 @@
     { "mot": "parabole", "formes": ["paraboles"] },
     { "mot": "hyperbole", "formes": ["hyperboles"] },
     { "mot": "inéquation", "formes": ["inéquations"] }
+  ],
+  "vecteurs": [
+    { "mot": "vecteur", "formes": ["vecteurs"] },
+    { "mot": "norme", "formes": ["normes"] },
+    { "mot": "origine" },
+    { "mot": "extrémité", "formes": ["extrémités"] },
+    { "mot": "vecteur nul" },
+    { "mot": "représentant", "formes": ["représentants"] },
+    { "mot": "vecteur opposé", "formes": ["vecteurs opposés"] },
+    { "mot": "colinéaires", "formes": ["colinéaire"] },
+    { "mot": "colinéarité" },
+    { "mot": "critère de colinéarité" },
+    { "mot": "relation de Chasles", "formes": ["Chasles"] },
+    { "mot": "méthode du triangle" },
+    { "mot": "méthode du parallélogramme" },
+    { "mot": "décomposer", "formes": ["décomposition"] },
+    { "mot": "composantes", "formes": ["composante"] },
+    { "mot": "translaté" },
+    { "mot": "orthogonaux", "formes": ["orthogonal"] },
+    { "mot": "orthogonalité" },
+    { "mot": "produit scalaire" },
+    { "mot": "vecteur directeur", "formes": ["vecteurs directeurs"] },
+    { "mot": "résultante" },
+    { "mot": "déviation" }
   ]
 }
