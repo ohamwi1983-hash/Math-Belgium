@@ -7445,3 +7445,32 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   « lieu » (au lieu de), « équation cartésienne » (coordonnées cartésiennes) ; « normale » est une forme de « vecteur
   normal », « directeur » de « vecteur directeur » ; « foyer » et « directrice » sans `etape` (expliqués dans la
   synthèse). Vérifié (build de production, Playwright, iPhone 13) au point 2 — voir le rapport du lot.
+
+- **6e (6h), Chapitre 10 — Les coniques** (`coniques`) : **français simple + mots du cours** (01/12/2026, dernier lot
+  « les 11 chapitres restants », décision du professeur : un chapitre n'est complet qu'en français facile). Mesures
+  avant → après (`mesure.mjs`) : 14,9 → 10,6 mots par phrase ; phrases de plus de 20 mots 26,6 % → 1,0 % ; de plus de
+  25 mots 15,6 % → 0 % (aucune exception déclarée) ; de plus de 35 mots 4,5 % → 0 % ; mots de manuel 29 → 0
+  (« second membre / premier membre / les deux membres » → « côté droit / gauche (de l'égalité) », « c'est-à-dire »,
+  « quelconque », « strictement », « respectivement », « ainsi que », « ambiguïté ») ; 12 287 → 12 757 mots (+ 3,8 %).
+  Structure identique (`structure.mjs` du dossier de travail `fs-coniques` : 262 unités, mêmes ids, blocs, cartes,
+  figures, générateurs et formules bloc par bloc ; seul écart signalé : un « 0 » écrit en clair dans le piège « La
+  pente des asymptotes… », « écris l'équation avec 0 à droite du signe égal »). Labels / badges d'exemples (clés de
+  `ENONCES_DEMONSTRATION`) et `enTroisPhrases` inchangés ; mentions « 4e » et liens nommés gardés. Renvois :
+  « section 1 / 2 / 5 / 6 », « cette section » → « point n », « ce point » ; « (section C) » de l'atelier du jardinier
+  → « (partie C) » (sous-partie, pas un point). Historiques (Apollonius, Kepler, Dandelin et Quételet), applications
+  (antenne, lithotritie, LORAN), légendes d'ateliers et descriptions des cartes « S'entraîner » coupées en phrases
+  courtes, mêmes contenus. Ajouts d'explication courts : lieu géométrique, repère orthonormé, médiatrice, asymptote
+  (« droite dont la courbe se rapproche sans fin »), bissectrice, génératrices (« ils fabriquent la courbe »), cône de
+  révolution et section, sphères inscrites, droites sécantes, tangente (« touche sans traverser »), angle d'incidence
+  / de réflexion, amplitude (« même mesure »), quadrants II et IV, calcul rénal (« petite pierre dans le rein »),
+  propriétés métriques (« qui parlent de longueurs »). Thème de vocabulaire `coniques` ajouté à
+  `vocabulaire-cours.json` (43 mots) ; le chapitre est déclaré avec le seul thème `coniques`.
+- **Lexique** : `src/content/lexiques/6e-6h/coniques.ts`, 54 mots (conique … lithotritie), rangés par point ;
+  `pasDans` pour « sommet » (« sommet du cône », « opposé par le sommet », « angle au sommet », « rectangle de
+  sommets ») et pour la forme courte « lieu » (« au lieu de ») ; « demi-grand axe », « demi-petit axe » sont des formes
+  de « grand axe » / « petit axe » ; « distance focale » couvre les deux sens du chapitre (2c de l'ellipse, sommet →
+  foyer d'un miroir) ; « branche » couvre les branches de l'hyperbole et les moitiés y = … d'une conique. Vérifié (build de
+  production, « Pré-rendu statique : 26 pages », paquet principal 4,28 Mo, Playwright, iPhone 13) au point 2 : 85 mots
+  soulignés visibles, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle « excentricité »
+  ouverte (focus dedans), « Revoir le point 1 » depuis « foyer », 54 mots dans Réviser, 0 erreur console,
+  `scrollWidth` = largeur, progression d'un élève conservée (2 / 6 points compris, paquet de 23 cartes).
