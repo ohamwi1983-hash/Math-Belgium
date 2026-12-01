@@ -9,6 +9,9 @@
  * 30/11/2026 — « Montre-moi ce que tu n'as pas compris » : liste des passages, toucher dans la page, exemple 2 (≠ « Je
  * bloque »), démonstration, paragraphe seul + « Écouter ce passage » (faux moteur de voix) + mots du cours, Ma progression,
  * signalement avec passage, carte détaillée par passage, anciennes données, sans 0015 (professeur et élève).
+ * 01/12/2026 — question ENVOYÉE (0016) : case « Joindre ma question » décochée d'office, avertissement, compteur, 201
+ * caractères refusés sans bloquer la frappe, envoi avec la question, « Déjà signalé », carte du professeur (texte brut :
+ * `<b>x</b>` et `$x$` affichés tels quels), suppression confirmée (Échap, focus), sans 0016 (professeur et élève).
  */
 import { chromium, devices } from 'playwright'
 import { mkdir } from 'node:fs/promises'
@@ -24,6 +27,8 @@ const PORT = 5421
 const BASE = `http://localhost:${PORT}`
 const CODE_4C = 'D4E7FG'
 const CHAP = '/4e/statistique-descriptive'
+/** Question d'élève qui ressemble à du HTML et à une formule : affichée TELLE QUELLE (texte brut). */
+const QUESTION_BRUTE = 'Pourquoi <b>x</b> et $x$ ici ?'
 if (!BUILD) {
   console.error('Usage : node scripts/verif-espace/verif-pas-compris.mjs <build> [captures]')
   process.exit(1)
@@ -39,17 +44,17 @@ function verifier(cond, quoi) {
   }
 }
 
-function donneesPasCompris(sans0014 = false, sans0015 = false) {
+function donneesPasCompris(sans0014 = false, sans0015 = false, sans0016 = false) {
   const d = donnees()
   if (sans0014) return d
   const ancien = '2026-09-01T08:00:00+02:00'
   d.tables.pages_classe = d.tables.pages_classe.map((p) => ({ ...p, recevoir_pas_compris: false }))
   d.tables.pages_classe.push({ classe_id: C4C, proprietaire: UID, code: CODE_4C, code_cree_le: ancien, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, recevoir_pas_compris: true })
   // 0015 : passage désigné (rang du bloc + type) ; sans 0015, les colonnes n'existent pas.
-  const s = (section, reponse, jour = '2026-11-26', bloc = null, bloc_type = null) => ({ id: `s-${Math.random()}`, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section, reponse, jour, ...(sans0015 ? {} : { bloc, bloc_type }) })
+  const s = (section, reponse, jour = '2026-11-26', bloc = null, bloc_type = null, question = null, id = `s-${Math.random()}`) => ({ id, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section, reponse, jour, ...(sans0015 ? {} : { bloc, bloc_type }), ...(sans0015 || sans0016 ? {} : { question }) })
   d.tables.pas_compris_signalements = [
-    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre'),
-    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre'),
+    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre', QUESTION_BRUTE, 'q-brute'),
+    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre', 'Je ne vois pas d’où vient le 13.', 'q-treize'),
     s('position', 'exemple', '2026-11-27', 10, 'exempleLibre'),
     s('position', 'exemple', '2026-11-27', 4, 'methode'),
     ...['mot', 'mot', 'avant'].map((r) => s('position', r)),
@@ -89,7 +94,7 @@ async function contexte(browser, { mobile = false, sombre = false, options = {},
     timezoneId: 'Europe/Brussels',
   })
   await ctx.addInitScript(FAUSSE_VOIX)
-  await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donneesPasCompris(!!options.sans0014, !!options.sans0015))}; window.__MB_OPTIONS__ = ${JSON.stringify({ ...options, ...(eleve ? { anonyme: true } : {}) })};`)
+  await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donneesPasCompris(!!options.sans0014, !!options.sans0015, !!options.sans0016))}; window.__MB_OPTIONS__ = ${JSON.stringify({ ...options, ...(eleve ? { anonyme: true } : {}) })};`)
   if (eleve) {
     const page = { classe: '4e C', mis_a_jour: null, pas_compris: true }
     await ctx.addInitScript(`try { if (!sessionStorage.getItem('pc-init')) { sessionStorage.setItem('pc-init', '1'); localStorage.setItem('classe:code', ${JSON.stringify(CODE_4C)}); localStorage.setItem('classe:derniere', ${JSON.stringify(JSON.stringify({ code: CODE_4C, recueLe: '2026-11-27T08:00:00.000Z', page }))}); localStorage.setItem('accueil:visite', '1') } } catch {}`)
@@ -260,6 +265,81 @@ async function passages(page, { mobile, sombre, combo, principal }) {
 
 /* ------------------------------------------------------------------------------------------ élève */
 
+/** 0016 : « Joindre ma question » sur le point 2 (histogramme), par « Un mot » → « Pas encore ». */
+async function envoyerQuestion(page, { combo, principal }) {
+  await aller(page, `${CHAP}#histogramme`, '.ge-clair')
+  await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
+  await page.waitForSelector('dialog.pc-panneau[open]')
+  await choisir(page, 'Un mot que je ne comprends pas')
+  await dialogue(page).locator('.pc-non').click()
+  await page.waitForTimeout(250)
+  const d = dialogue(page)
+  const caseQ = d.locator('.pc-joindre input[type="checkbox"]')
+  verifier((await caseQ.count()) === 1 && !(await caseQ.isChecked()), '0016 : case « Joindre ma question » présente, JAMAIS cochée d’office')
+  const avert = d.locator('.pc-avertissement')
+  verifier((await avert.isVisible()) && norm(await avert.innerText()).includes('N’écris pas ton nom ni celui d’un camarade. Ton professeur lira ta question sans savoir qui l’a écrite.'), '0016 : avertissement visible')
+  const ordre = await d.evaluate((el) => { const a = el.querySelector('.pc-avertissement'); const c = el.querySelector('.pc-joindre'); return !!(a && c && a.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) })
+  verifier(ordre, '0016 : avertissement juste au-dessus de la case')
+  verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Prévenir sans mon nom', '0016 : case décochée → « Prévenir sans mon nom »')
+  verifier((await d.locator('.pc-compteur').count()) === 0, '0016 : pas de compteur tant que la case est décochée')
+  await ciblesOk(page, 'dialog.pc-panneau[open] .pc-joindre, dialog.pc-panneau[open] .pc-prevenir-bouton', 'case et bouton')
+  await caseQ.check()
+  verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Prévenir et envoyer ma question, sans mon nom', '0016 : case cochée → « Prévenir et envoyer ma question, sans mon nom »')
+  verifier(norm(await d.locator('.pc-compteur').innerText()) === '0 / 200', `0016 : compteur « 0 / 200 » (${norm(await d.locator('.pc-compteur').innerText())})`)
+  // Vide : refusé, rien envoyé.
+  await d.locator('.pc-prevenir-bouton').click()
+  await page.waitForTimeout(200)
+  verifier(/Écris d’abord ta question/.test(await d.locator('.pc-prevenir-erreur').innerText().catch(() => '')), '0016 : case cochée sans question → message, rien envoyé')
+  const champ = d.locator('textarea.pc-question')
+  verifier((await champ.getAttribute('maxlength')) === null, '0016 : pas de maxLength')
+  // 201 caractères : la frappe n'est jamais bornée ; compteur, message, envoi refusé.
+  await champ.click()
+  await champ.fill('a'.repeat(195))
+  await page.keyboard.type('bcdef!')
+  verifier((await champ.inputValue()).length === 201, `0016 : 201 caractères tapés, rien de retiré (${(await champ.inputValue()).length})`)
+  const compteur = d.locator('.pc-compteur')
+  verifier(/^201 \/ 200/.test(norm(await compteur.innerText())) && (await compteur.getAttribute('class')).includes('trop') && (await champ.getAttribute('aria-invalid')) === 'true', `0016 : compteur « 201 / 200 » en rouge (${norm(await compteur.innerText())})`)
+  if (principal) await capture(page, `16-question-trop-longue-${combo}`)
+  await d.locator('.pc-prevenir-bouton').click()
+  await page.waitForTimeout(200)
+  verifier(/201 caractères, 200 au plus/.test(await d.locator('.pc-prevenir-erreur').innerText().catch(() => '')), '0016 : 201 caractères → envoi refusé avec message')
+  verifier((await page.evaluate(() => document.activeElement?.classList.contains('pc-question'))), '0016 : focus remis dans le champ')
+  verifier((await journal(page)).filter((j) => j.table === 'signaler_pas_compris').length === 1, '0016 : rien envoyé (vide, trop long)')
+  // Question valide (avec retour à la ligne et espaces) : nettoyée à l'envoi.
+  await champ.fill('  <b>x</b> et $x$ :\n   pourquoi ?  ')
+  verifier(norm(await compteur.innerText()) === '28 / 200', `0016 : compteur sur la question nettoyée (${norm(await compteur.innerText())})`)
+  await d.locator('.pc-joindre').scrollIntoViewIfNeeded()
+  await capture(page, `15-joindre-ma-question-${combo}`)
+  await d.locator('.pc-prevenir-bouton').click()
+  await page.waitForSelector('.pc-prevenir-fait')
+  verifier(norm(await d.locator('.pc-prevenir-fait').innerText()) === '✓ Ta question est envoyée, sans ton nom.', `0016 : « Ta question est envoyée, sans ton nom. » (${norm(await d.locator('.pc-prevenir-fait').innerText())})`)
+  const envois = (await journal(page)).filter((j) => j.table === 'signaler_pas_compris')
+  const v = envois[envois.length - 1]?.valeurs ?? {}
+  verifier(envois.length === 2 && JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_question', 'p_reponse', 'p_section']) && v.p_question === '<b>x</b> et $x$ : pourquoi ?' && v.p_section === 'histogramme' && v.p_reponse === 'mot' && v.p_bloc === null && v.p_bloc_type === null, `0016 : envoyé avec la question nettoyée (${JSON.stringify(v)})`)
+  const db = await page.evaluate(() => window.__MB_FAUX_DB__())
+  verifier(db.pas_compris_signalements.some((x) => x.section === 'histogramme' && x.question === '<b>x</b> et $x$ : pourquoi ?'), '0016 : question enregistrée avec le signalement')
+  verifier(/Gardée aussi sur cet appareil/.test(await d.locator('.pc-note').innerText()), '0016 : « Gardée aussi sur cet appareil »')
+  await largeurOk(page, 'question envoyée')
+  if (principal) await capture(page, `17-question-envoyee-${combo}`)
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(200)
+  // Une question par point et par appareil.
+  await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
+  await page.waitForSelector('dialog.pc-panneau[open]')
+  await choisir(page, 'Un mot que je ne comprends pas')
+  await dialogue(page).locator('.pc-non').click()
+  await page.waitForTimeout(200)
+  verifier(norm(await dialogue(page).locator('.pc-prevenir-bouton').innerText()) === 'Déjà signalé' && (await dialogue(page).locator('.pc-joindre').count()) === 0, '0016 : 2e fois « Déjà signalé », plus de case (une question par point et par appareil)')
+  await page.keyboard.press('Escape')
+  // Le point 2 quitte la liste « pas encore compris » (la suite du parcours ne suit que le point 4) ; la trace « déjà
+  // signalé » reste.
+  await page.evaluate(() => {
+    const e = JSON.parse(localStorage.getItem('pasCompris:v1'))
+    delete e.p['4e/statistique-descriptive#histogramme']
+    localStorage.setItem('pasCompris:v1', JSON.stringify(e))
+  })
+}
+
 async function parcoursEleve(browser, { mobile, sombre }) {
   const combo = `${mobile ? 'telephone' : 'ordinateur'}-${sombre ? 'sombre' : 'clair'}`
   console.log(`\n== Élève (${combo})`)
@@ -401,6 +481,9 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   verifier(st.p['4e/statistique-descriptive#position']?.r === 'exemple' && st.p['4e/statistique-descriptive#position']?.b?.i === 10, 'passage mis à jour (exemple résolu 2)')
   await page.keyboard.press('Escape')
 
+  // 4 bis. (0016) Question ENVOYÉE avec le signalement, sur un autre point (« Déjà signalé » vaut par point).
+  await envoyerQuestion(page, { combo, principal })
+
   // 5. Liste des points : pastille rose + légende
   await aller(page, CHAP, '.liste-carte')
   const ligne = page.locator('.liste-carte .etape-lien.pas-compris')
@@ -521,6 +604,35 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   verifier(detail === 'Passages montrés : 3 élèves sur l’exemple résolu 2, 1 sur la méthode « La règle du seuil ».', `détail par passage, libellé recalculé (${detail})`)
   verifier((await carte.locator('.cqc-ligne').nth(1).locator('.cqc-passages').count()) === 0, 'point sans passage : pas de détail')
   verifier((await journal(page)).some((j) => j.op === 'select' && j.table === 'pas_compris_signalements' && /bloc_type/.test(j.cols)), 'lecture avec les colonnes du passage (0015)')
+  // 0016 : questions reçues sous le point, texte BRUT.
+  const qs = carte.locator('.cqc-ligne').first().locator('.cqc-questions')
+  verifier((await qs.count()) === 1 && (await qs.locator('.cqc-question').count()) === 2, '0016 : deux questions sous le point 4')
+  verifier((await carte.locator('.cqc-ligne').nth(1).locator('.cqc-questions').count()) === 0, '0016 : point sans question : rien')
+  verifier(norm(await qs.locator('.cqc-questions-note').innerText()) === 'Envoyées sans nom par vos élèves. Supprimez celles qui ne conviennent pas.', '0016 : mention « Envoyées sans nom par vos élèves… »')
+  const brute = qs.locator('.cqc-question[data-question="q-brute"]')
+  verifier((await brute.locator('.cqc-q-texte').innerText()) === QUESTION_BRUTE, `0016 : question affichée telle quelle (${await brute.locator('.cqc-q-texte').innerText()})`)
+  verifier((await brute.locator('.cqc-q-texte b, .cqc-q-texte .katex').count()) === 0, '0016 : jamais interprétée (ni HTML, ni formule)')
+  verifier(/jeu\. 26\/11 · passage : l’exemple résolu 2/.test(norm(await brute.locator('.cqc-q-meta').innerText())), `0016 : jour et passage (${norm(await brute.locator('.cqc-q-meta').innerText())})`)
+  await ciblesOk(page, '.cqc-q-bouton', '0016 : boutons des questions')
+  await qs.scrollIntoViewIfNeeded()
+  await page.locator('.cqc').screenshot({ path: join(CAPTURES, `18-questions-carte-${combo}.png`) })
+  // Supprimer : confirmation dans la carte, focus sur Annuler, Échap annule.
+  await brute.locator('.cqc-q-bouton', { hasText: 'Supprimer' }).click()
+  await page.waitForTimeout(200)
+  verifier((await brute.locator('.cqc-q-confirmer').count()) === 1 && (await page.evaluate(() => document.activeElement?.textContent?.trim())) === 'Annuler', '0016 : confirmation dans la carte, focus sur « Annuler »')
+  if (!sombre) await page.locator('.cqc').screenshot({ path: join(CAPTURES, `19-supprimer-question-${combo}.png`) })
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(200)
+  verifier((await brute.locator('.cqc-q-confirmer').count()) === 0 && (await page.evaluate(() => document.activeElement?.textContent?.trim())) === 'Supprimer', '0016 : Échap annule, focus rendu à « Supprimer »')
+  verifier(!(await journal(page)).some((j) => j.table === 'supprimer_question_pas_compris'), '0016 : rien supprimé après Échap')
+  await brute.locator('.cqc-q-bouton', { hasText: 'Supprimer' }).click()
+  await brute.locator('.cqc-q-bouton.danger').click()
+  await page.waitForFunction(() => !document.querySelector('.cqc-question[data-question="q-brute"]'), null, { timeout: 5000 }).catch(() => {})
+  const sup = (await journal(page)).filter((j) => j.table === 'supprimer_question_pas_compris')
+  verifier(sup.length === 1 && sup[0].valeurs.p_id === 'q-brute', `0016 : suppression envoyée (${JSON.stringify(sup.map((x) => x.valeurs))})`)
+  verifier((await page.locator('.cqc .cqc-question').count()) === 1 && /7\s*élèves/.test(await page.locator('.cqc .cqc-ligne').first().innerText()), '0016 : question retirée, le signalement reste compté (7 élèves)')
+  const focusApres = await page.evaluate(() => document.activeElement?.className ?? '')
+  verifier(/cqc-questions-titre/.test(focusApres), `0016 : focus sur le titre des questions après suppression (${focusApres})`)
   const lien = carte.locator('a', { hasText: 'Projeter le point 4' })
   verifier((await lien.count()) === 1 && /\/4e\/statistique-descriptive\/projeter\?etapes=position/.test((await lien.getAttribute('href')) ?? ''), '« Projeter le point 4 » (lien de projection)')
   await ciblesOk(page, '.cqc a', 'carte du professeur')
@@ -566,6 +678,36 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
     verifier(sel.length >= 1 && sel.every((j) => !/bloc/.test(j.cols)), 'sans 0015 : relu sans les colonnes du passage')
     verifier(t.erreurs.length === 0, `sans 0015 (professeur) : 0 erreur console ${t.erreurs.slice(0, 3).join(' | ')}`)
     await t.ctx.close()
+
+    console.log('\n== Professeur sans 0016')
+    const u = await contexte(browser, { options: { sans0016: true } })
+    await aller(u.page, `/carnet/classe/${C4C}`, '.cqc')
+    verifier((await u.page.locator('.cqc-questions').count()) === 0 && (await u.page.locator('.cqc-passages').count()) >= 1, 'sans 0016 : carte avec les passages, sans questions')
+    const sel16 = (await journal(u.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
+    // (le faux client ne journalise que les lectures réussies : celle avec `question`, refusée 42703, n'y est pas)
+    verifier(sel16.length >= 1 && sel16.every((j) => !/question/.test(j.cols) && /bloc_type/.test(j.cols)), 'sans 0016 : relu sans la colonne de la question (passage gardé)')
+    verifier(u.erreurs.length === 0, `sans 0016 (professeur) : 0 erreur console ${u.erreurs.slice(0, 3).join(' | ')}`)
+    await u.ctx.close()
+
+    console.log('\n== Élève sans 0016')
+    const w = await contexte(browser, { options: { sans0016: true }, eleve: true })
+    await aller(w.page, `${CHAP}#position`, '.ge-clair')
+    await w.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
+    await w.page.waitForSelector('dialog.pc-panneau[open]')
+    await choisir(w.page, 'Montre-moi ce que tu n’as pas compris')
+    await dialogue(w.page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    await dialogue(w.page).locator('.pc-non').click()
+    await dialogue(w.page).locator('textarea.pc-question').fill('Ma question')
+    await dialogue(w.page).locator('.pc-joindre input').check()
+    await dialogue(w.page).locator('.pc-prevenir-bouton').click()
+    await w.page.waitForSelector('.pc-prevenir-fait', { timeout: 5000 })
+    const j16 = (await journal(w.page)).filter((x) => x.table === 'signaler_pas_compris')
+    verifier(j16.length === 2 && j16[0].op === 'rpc-refuse' && 'p_question' in j16[0].valeurs && j16[1].op === 'rpc' && JSON.stringify(Object.keys(j16[1].valeurs).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']), `sans 0016 : renvoyé sans la question, passage gardé (${j16.map((x) => x.op).join(', ')})`)
+    const fait = norm(await dialogue(w.page).locator('.pc-prevenir-fait').innerText())
+    verifier(/C’est envoyé, sans ton nom\./.test(fait) && /Ta question n’a pas pu partir : montre-la à ton professeur en classe\./.test(fait), `sans 0016 : envoyé, l’élève sait que la question n’est pas partie (${fait})`)
+    await capture(w.page, '20-sans-0016-eleve-ordinateur-clair')
+    verifier(w.erreurs.length === 0, `sans 0016 (élève) : 0 erreur console ${w.erreurs.slice(0, 3).join(' | ')}`)
+    await w.ctx.close()
 
     console.log('\n== Élève sans 0015')
     const e = await contexte(browser, { options: { sans0015: true }, eleve: true })
