@@ -7374,3 +7374,43 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   31 mots soulignés, aucun dans un titre, une formule, un gras, une légende, un lien ou un tableau, bulle « moyenne
   géométrique » ouverte, 93 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève
   conservée (3 / 14 points, cartes `irrationnels:0`, `axiomes:3`).
+
+- **6e (6h), Chapitre 5 — Nombres complexes** (`nombres-complexes`) : **français simple + mots du cours** (01/12/2026,
+  dernier lot : 10 chapitres de 6e (6h) + 1 de 5e (6h)). Mesures avant → après (`controle-lisibilite`) : 13,2 → 9,7 mots
+  par phrase ; phrases de plus de 20 mots 20,8 % (138 / 662) → 0,6 % (6 / 946) ; plus de 25 mots 11,6 % → 0 % (aucune
+  exception) ; plus de 35 mots 4,2 % → 0 % ; mots de manuel 13 → 0 ; 8 762 → 9 221 mots (+ 5 %). Textes seulement
+  (`structure.mjs` : mêmes ids, 241 unités, champs non textuels, formules bloc par bloc). Écarts non textuels voulus :
+  `tag` d'une étape de l'exemple « équation à coefficients complexes » (« (section 2) » → « (point 2) ») et trois
+  légendes d'ateliers (`atelier.caption`, rendu en texte BRUT) qui contenaient du `$…$` affiché tel quel à l'écran
+  (produit / quotient : « z₁z₂ … π⁄2 » ; z′ = az + b : « centre O et d'angle π⁄2 » ; triangle et rapport d'affixes :
+  « q = (c − a) / (b − a) », « |q| = 1 », « argument π⁄3 ou −π⁄3 »). Badges, labels, `enTroisPhrases` et cartes
+  « Teste-toi » (nombre, clés) inchangés ; mentions d'années et lien nommé gardés.
+- Choix : « membre de droite / les deux membres / membre à membre » → « côté droit / les deux côtés / côté par côté » ;
+  « quelconque » → « pris au hasard », « n'importe quel » ; « sans ambiguïté » → « sans hésiter sur le signe » ;
+  « approximation » → « valeur approchée » ; « consécutives » → « qui se suivent » ; « en revanche » → « par contre » ;
+  « c'est-à-dire » → « autrement dit » ; « algèbre » (chapeau) → « règles de calcul » ; « modulo 2π » → « à 2π près » ;
+  « télescopent » → « s'annulent deux à deux » ; « tolérance décimale » → « valeur approchée » ; majuscules d'insistance
+  (SEULEMENT, ET, AUCUNE, NON NUL, PAS, MÊME, OPPOSÉS, EXACTEMENT, RÉELS, NÉGATIVE, MODULES / ARGUMENTS de la synthèse…)
+  → gras en minuscules ; « section n », « cette section », « en tête de section » → « point n », « ce point ». Ajouts
+  d'explication courts : identifier, élément neutre, commutatives, corps commutatif, relation d'ordre, période, cercle
+  unité (point 1) ; signe relatif (point 2) ; imaginaire pur, changement de variable, multiplicité, relations de Viète,
+  théorème fondamental nommé, discriminant (point 3) ; « à 2π près », quadrant, phase, sinusoïdes (point 4) ;
+  initialisation, hérédité, facteur constant (point 5) ; racine n-ième, inscrit, isobarycentre, sens trigonométrique
+  (point 6) ; point fixe, composée (point 7) ; angle orienté, colinéarité, orthogonalité (point 8) ; « mod π », lieu
+  géométrique, pulsation, déphasage (point 9).
+- **Erreurs du cours d'origine corrigées** : (1) démonstration « pourquoi la 3e équation débloque le système » (point 2) :
+  « Tu as alors 3 équations linéaires en x² et y² (la 1re et cette nouvelle 3e) » → « deux équations du premier degré » ;
+  (2) démonstration du produit (point 4) : « les formules d'addition… celles que la formule de Moivre redémontre par
+  récurrence à la section 5 » retiré — raisonnement circulaire, la récurrence du point 5 s'appuie justement sur le produit
+  du point 4 ; (3) les trois légendes d'ateliers à `$…$` ci-dessus (dollars visibles à l'écran).
+- **Lexique** : `src/content/lexiques/6e-6h/nombres-complexes.ts`, 53 mots (nombre complexe … déphasage) ; thème
+  `complexes` ajouté à la fin de `vocabulaire-cours.json` (28 mots) ; le chapitre déclare `complexes`. « complexe » seul
+  n'est PAS au lexique (souligné dans chaque bloc), seulement « nombre complexe ». `pasDans` pour « récurrence » (la
+  « relation de récurrence » de l'application économique n'est pas le raisonnement par récurrence). Mots définis en gras
+  sur place et donc soulignés seulement ailleurs (présents dans le lexique de Réviser) : commutative (point 1, souligné au
+  point 7), impédance (point 4, souligné au point 9) ; « cercle unité » est expliqué dans une légende de figure (point 1)
+  et souligné au point 9.
+  Vérifié (build de production, « Pré-rendu statique : 26 pages », paquet principal 4,08 Mio, Playwright, iPhone 13 et
+  1 280 px) au point 4 : 21 mots soulignés, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle
+  « module » ouverte, « Revoir le point 1 » depuis « partie réelle », 53 mots dans Réviser, 0 erreur console,
+  `scrollWidth` = largeur, progression d'un élève conservée (2 / 9 points, paquet de 36 cartes).
