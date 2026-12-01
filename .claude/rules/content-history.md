@@ -7474,3 +7474,44 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   soulignés visibles, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle « excentricité »
   ouverte (focus dedans), « Revoir le point 1 » depuis « foyer », 54 mots dans Réviser, 0 erreur console,
   `scrollWidth` = largeur, progression d'un élève conservée (2 / 6 points compris, paquet de 23 cartes).
+
+- **6e (6h), Chapitre 4 — Intégrales et primitives** (`primitives-integrales`) : **français simple + mots du cours**
+  (01/12/2026, dernier lot : 10 chapitres de 6e (6h) + 1 de 5e (6h)). Mesures avant → après (`controle-lisibilite`) :
+  12,7 → 9,4 mots par phrase ; phrases de plus de 20 mots 18,7 % (112 / 598) → 0,7 % (6 / 887, toutes ≤ 22 mots) ;
+  plus de 25 mots 11,7 % → 0 % (aucune exception) ; plus de 35 mots 4,0 % → 0 % ; mots de manuel 10 → 0 ; 7 579 →
+  8 302 mots (+ 9,5 %). Textes seulement (`structure.mjs` : mêmes ids, 229 unités, blocs, cartes, figures, ateliers,
+  champs non textuels, formules bloc par bloc ; seuls écarts non textuels voulus : trois `tag` d'étapes d'exemples
+  « (section 1 / 3 / 5) » → « (point 1 / 3 / 5) »). Badges, labels, kickers, titres, formulaire, `enTroisPhrases` et
+  cartes « Teste-toi » inchangés ; premiers paragraphes des `exempleLibre` sans label gardés (clés de
+  `ENONCES_DEMONSTRATION`).
+- Choix : « quelconque » → « n'importe quel(le) » ; « explicitement exclue » → « ne marche pas » ; « dorénavant » →
+  « maintenant » ; « lorsque » → « quand » ; « approximation », « surestime » → « valeur approchée », « trop grande » ;
+  « Soit / Soient » → « Prends » ; « admet » → « a » ; « littéralement », « indépendamment », « engendre », « contextualisé »,
+  « infinitésimales », « mesures ponctuelles / discrètes », « quadrant », « tendent vers » remplacés ; « la racine »
+  (racine carrée) → « la racine carrée » partout : « racine » seul garde le sens « valeur où f s'annule » ; « section n »,
+  « cette section » → « point n », « ce point » (11 renvois + 3 `tag`) ; « Au chapitre des dérivées (5e) » → « Avec les
+  dérivées, en 5e » (année gardée) ; majuscules d'insistance (UNE, TOUTES, EXACTEMENT, QUELLE, CHAQUE, DÉRIVÉE, TOTAL,
+  PRÉCISE, AIRE, ENTIER, CARRÉS, DIFFÉRENCE, ET, TOUJOURS, AVANT, PROPRE) → gras en minuscules ; « variable muette »
+  écrit en clair (avant : « est **muette** », jamais repérable) ; « courbe de Lorenz » et « coefficient de Gini » sortis
+  du gras à leur définition (pour être soulignés). Ajouts d'explication courts : pente, dérivée, intervalle, dérivable,
+  continue, primitive générale, bornes, valeur absolue, composée affine, substitution, intégration par parties (IPP),
+  éléments simples, condition initiale, rectangles minorants / majorants, théorème fondamental de l'analyse,
+  additivité, aire signée, taux d'accroissement, extremum, tangente, abscisse, fonction paire / impaire, méthode des
+  trapèzes, parabole, théorème des valeurs intermédiaires et de la moyenne, u.a., racine (valeur où f s'annule), point
+  de bascule, palimpseste, solide de révolution, méthode des disques, rondelle, stéréométrie, bonde, contenance, cotes,
+  arc, corde, carré parfait, cinématique, mobile, accélération, déplacement, distance parcourue, taux, ménages.
+  Thème de vocabulaire `integrales` ajouté à la fin de `vocabulaire-cours.json` (39 mots : primitive … coefficient de
+  Gini) ; le chapitre déclare `derivees` et `integrales` (pas `fonctions` : abscisse, croissante… restent expliqués sur
+  place sans être au lexique).
+- **Lexique** : `src/content/lexiques/6e-6h/primitives-integrales.ts`, 52 mots (pente … coefficient de Gini) ; `pasDans`
+  pour « racine » (racine carrée, « ni la racine » des 3 phrases du point 6), « paire / impaire » (puissance paire /
+  impaire), « parabole » (parabole semi-cubique), « continue » (variables continues) ; « intervalle » a pour formes
+  « sous-intervalle(s) » (sinon souligné au milieu du mot) ; « fonction paire / impaire » repérées par « paire » /
+  « impaire » seuls ; « aire signée » aussi par « intégrale(s) signée(s) ». Outils : dossier de travail
+  `fs-primitives-integrales/` (`dump.mjs`, `appliquer.mjs` = remplacement par chemin via l'AST TypeScript, `edits*.txt`,
+  `structure.mjs`, `audit.mjs` → `audit-primitives-integrales.html`, `verif-integrales.mjs`). Vérifié (build de production,
+  « Pré-rendu statique : 26 pages », Playwright, iPhone 13) au point 3 : 39 mots soulignés, aucun dans un titre, une
+  formule, un gras, une légende ou un tableau, bulle « additivité » ouverte, « Revoir le point 1 » depuis « primitive »,
+  52 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur (l'exemple de « linéarité », une
+  seule formule de 385 px, élargissait tout le lexique de 11 px : coupé en deux formules), progression d'un élève
+  conservée (2 / 7 points, paquet de 28 cartes).

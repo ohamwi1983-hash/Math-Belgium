@@ -115,6 +115,11 @@
       "chapitre": "6e-6h/coniques",
       "themes": ["coniques"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/primitives-integrales",
+      "themes": ["derivees", "integrales"],
+      "exceptions": []
     }
   ]
 }
