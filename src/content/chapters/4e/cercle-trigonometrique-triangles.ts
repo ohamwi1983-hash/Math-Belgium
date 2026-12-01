@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueCercleTrigonometriqueTriangles } from '../../lexiques/4e/cercle-trigonometrique-triangles'
 
 const D2R = Math.PI / 180
 
@@ -10,10 +11,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
   slug: 'cercle-trigonometrique-triangles',
   lede:
     "Dans ce chapitre, tu vas d'abord apprendre à parler de n'importe quel angle. Même " +
-    "au-delà de 90° ! Pour ça, tu vas utiliser le **cercle trigonométrique** : le cercle qui " +
+    "au-delà de 90° ! Pour ça, tu vas utiliser le **cercle trigonométrique**. C'est le cercle qui " +
     "sert à définir sinus et cosinus pour tout angle. Ensuite, tu vas résoudre des triangles " +
-    "quelconques — des triangles qui ne sont ni rectangles ni isocèles. Les triangles " +
-    "rectangles ne suffisent pas pour ça.",
+    "quelconques : des triangles qui ne sont ni rectangles ni isocèles. Pour eux, les formules du " +
+    "triangle rectangle ne suffisent pas.",
 
   intro: {
     title: 'Avant de commencer : pourquoi un cercle ?',
@@ -33,16 +34,17 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         label: 'Rappel — le cercle trigonométrique',
         items: [
           'C\'est le cercle de **rayon 1**, centré à l\'origine d\'un repère. Un angle θ se ' +
-            'place en partant de l\'axe horizontal positif. On tourne dans le **sens direct** ' +
+            'place en partant de la moitié droite de l\'axe horizontal. On tourne dans le **sens direct** ' +
             '(le sens inverse des aiguilles d\'une montre). On arrive alors sur un point du ' +
             'cercle, noté M(θ). Par définition, M(θ) a pour coordonnées (cos θ ; sin θ).',
           'Dans ce chapitre, on travaille toujours en **degrés** (les radians arrivent en 5e). ' +
-            'On réduit toujours un angle à l\'intervalle [0° ; 360°[.',
-          'Un angle **négatif** se place en tournant dans l\'autre sens, celui des aiguilles d\'une ' +
-            'montre : −120° arrive au même point que 240°. Un angle **plus grand que 360°** fait ' +
+            'On ramène toujours un angle dans l\'intervalle [0° ; 360°[, entre 0° compris et 360° non ' +
+            'compris. On dit qu\'on **réduit** l\'angle : on obtient l\'angle réduit.',
+          'Un angle **négatif** se place en tournant dans l\'autre sens : celui des aiguilles d\'une ' +
+            'montre. Ainsi, −120° arrive au même point que 240°. Un angle **plus grand que 360°** fait ' +
             'plus d\'un tour : 430° arrive au même point que 70°.',
           'Un angle avec ce sens de rotation s\'appelle un **angle orienté**. C\'est différent ' +
-            'd\'un angle géométrique ordinaire : celui-là n\'est qu\'une mesure, sans direction. ' +
+            'd\'un angle ordinaire, qui n\'est qu\'une mesure, sans sens de rotation. ' +
             'Sur tous les schémas de ce chapitre, la **flèche** sur l\'arc d\'un angle montre ce ' +
             'sens direct.',
         ],
@@ -51,12 +53,12 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         kind: 'rappel',
         label: 'Rappel — que devient M(θ) tout près des axes ?',
         items: [
-          'Dans le quadrant I, regarde ce qui se passe près des axes. Quand θ se rapproche de ' +
-            '0°, le point M(θ) se rapproche de l\'axe horizontal : son cosinus se rapproche de ' +
-            '1, son sinus se rapproche de 0. Quand θ se rapproche de 90°, c\'est l\'inverse : ' +
-            'M(θ) se rapproche de l\'axe vertical, son cosinus se rapproche de 0, son sinus se ' +
-            'rapproche de 1. Retiens ça : ça t\'aide à retrouver de tête le sens d\'une valeur ' +
-            'remarquable, sans recalculer (section 3).',
+          'Dans le quadrant I (le quart de cercle en haut à droite), regarde ce qui se passe près ' +
+            'des axes. Quand θ se rapproche de 0°, M(θ) se rapproche de l\'axe horizontal. Son ' +
+            'cosinus se rapproche alors de 1, et son sinus de 0. Quand θ se rapproche de 90°, ' +
+            'c\'est l\'inverse. M(θ) se rapproche de l\'axe vertical : son cosinus se rapproche de 0, ' +
+            'et son sinus de 1. Retiens ça : ça t\'aide à retrouver de tête le sens d\'une valeur ' +
+            'remarquable, sans recalculer (point 3).',
         ],
       },
     ],
@@ -71,8 +73,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       titreCourt: 'Placer un angle',
       partie: 'Le cercle trigonométrique',
       essentiel: [
-        'Le quadrant de θ donne les signes : quadrant I, sin, cos et tan positifs ; II, seul sin est positif ; III, seule tan est positive ; IV, seul cos est positif. $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$, sauf en 90° et 270°.',
-        'Angle du premier quadrant : θ (I), 180° − θ (II), θ − 180° (III), 360° − θ (IV), après avoir ramené l\'angle dans [0° ; 360°[ par des tours de 360°.',
+        'Le quadrant de θ donne les signes. En I, sin, cos et tan sont positifs ; en II, seul sin est positif. En III, seule tan est positive ; en IV, seul cos est positif. $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$, sauf en 90° et 270°.',
+        'Ramène d\'abord l\'angle dans [0° ; 360°[ par des tours de 360°. Angle du premier quadrant : θ (I), 180° − θ (II), θ − 180° (III), 360° − θ (IV).',
         '0°, 90°, 180° et 270° n\'appartiennent à aucun quadrant : on donne directement leur valeur exacte.',
       ],
       enTroisPhrases: [
@@ -91,9 +93,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Le cercle est découpé en **4 quadrants** par les deux axes. Le quadrant où tombe θ ' +
-            'donne à lui seul le **signe** de son sinus, de son cosinus et de sa tangente. Ça, ' +
-            'tu le sais avant même de calculer quoi que ce soit !',
+            'Les deux axes découpent le cercle en **4 quadrants**, quatre quarts de cercle. Ils sont ' +
+            'numérotés de I à IV dans le sens direct, à partir d\'en haut à droite. Le quadrant où tombe θ donne ' +
+            'le **signe** de son sinus, de son cosinus et de sa tangente. Tu le sais donc avant même de ' +
+            'calculer quoi que ce soit !',
         },
         {
           kind: 'illustration',
@@ -120,15 +123,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'historique',
           titre: 'L\'invention du sinus — un demi-accord, pas un angle',
           text:
-            'Les astronomes grecs calculaient déjà avec des **cordes** (la longueur d\'un ' +
-            'segment reliant deux points d\'un cercle) plutôt qu\'avec des sinus. C\'est ' +
-            'l\'astronome et mathématicien indien **Âryabhata**, vers 500, qui introduit dans ' +
-            'son traité Âryabhatiya la notion de jyā (littéralement « corde d\'arc », à ' +
-            'l\'origine du mot « sinus » après plusieurs traductions successives, en arabe ' +
-            'puis en latin) — essentiellement la **moitié** d\'une corde, c\'est-à-dire ' +
-            'exactement le sin θ que tu lis aujourd\'hui comme une coordonnée sur le cercle ' +
-            'trigonométrique. Il calcule aussi des tables de sinus avec une précision ' +
-            'remarquable pour l\'époque, sans aucun instrument de calcul.',
+            'Les astronomes grecs calculaient déjà avec des **cordes** plutôt qu\'avec des sinus. ' +
+            'Une corde est un segment qui relie deux points d\'un cercle. Vers 500, l\'astronome et ' +
+            'mathématicien indien **Âryabhata** introduit la notion de jyā, dans son livre ' +
+            'Âryabhatiya. Jyā veut dire « corde d\'arc ». Après plusieurs traductions, en arabe puis ' +
+            'en latin, ce mot est devenu « sinus ». La jyā, c\'est en gros la **moitié** d\'une corde. ' +
+            'C\'est exactement le sin θ que tu lis aujourd\'hui comme une coordonnée sur le cercle ' +
+            'trigonométrique. Âryabhata calcule aussi des tables de sinus très précises pour ' +
+            'l\'époque, sans aucun instrument de calcul.',
           image: {
             src: '/images/historique/aryabhata.jpg',
             alt: 'Statue d\'Âryabhata',
@@ -142,7 +144,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'La tangente d\'un angle',
           items: [
             'Pour tout angle θ tel que $\\cos\\theta \\neq 0$ (donc sauf 90° et 270°), on définit ' +
-              '$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$. Son signe est celui d\'un quotient : ' +
+              '$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$. Son signe est celui d\'une division : ' +
               '**+** si sin θ et cos θ ont le même signe, **−** sinon.',
           ],
         },
@@ -162,15 +164,15 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Les angles « sur les axes »',
           text:
             '0°, 90°, 180° et 270° n\'appartiennent à **aucun** quadrant ! Ils sont sur la ' +
-            'frontière entre deux quadrants. Demander leur signe n\'a donc pas de sens : il ' +
-            'faut donner leur valeur exacte directement (sin 90° = 1, cos 180° = −1, …).',
+            'frontière entre deux quadrants. Demander leur signe n\'a donc pas de sens. Il faut ' +
+            'donner directement leur valeur exacte, sans arrondi (sin 90° = 1, cos 180° = −1, …).',
         },
         {
           kind: 'methode',
           label: 'Trouver l\'angle du premier quadrant',
           items: [
-            'C\'est l\'angle aigu que fait OM(θ) avec l\'axe horizontal. La formule dépend ' +
-              'seulement du quadrant :',
+            'C\'est l\'angle aigu (plus petit que 90°) que fait OM(θ) avec l\'axe horizontal. On ' +
+              'l\'appelle aussi l\'angle de référence. La formule dépend seulement du quadrant :',
             'Quadrant I — θ lui-même.',
             'Quadrant II — 180° − θ',
             'Quadrant III — θ − 180°',
@@ -214,8 +216,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'cercle-explorateur-widget',
           label: 'Manipule toi-même : explore le cercle',
           caption:
-            'Choisis n\'importe quel angle, même négatif ou au-delà de 360° : la spirale ' +
-            'compte les tours, et le panneau donne l\'angle réduit, le quadrant, l\'angle du ' +
+            'Choisis n\'importe quel angle, même négatif ou plus grand que 360°. La spirale ' +
+            'compte les tours. Le panneau donne l\'angle réduit, le quadrant, l\'angle du ' +
             'premier quadrant et les signes de sin, cos et tan. Coche la tangente pour lire ' +
             'tan θ comme une longueur. En mode Défi, trouve le quadrant et les trois signes ' +
             'du premier coup.',
@@ -225,16 +227,16 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'intuition',
           label: 'Tu connais déjà ça',
           text:
-            'Tu as déjà rencontré tan θ dans un triangle rectangle, comme opposé/adjacent — ' +
-            'sans aucun lien avec un cercle. Ici, c\'est exactement la même valeur, mais lue ' +
-            'autrement : plus une coordonnée, mais une **longueur**, ailleurs sur la figure. Le ' +
-            'mot « tangente » vient d\'ailleurs de cette construction : la droite qui touche ' +
-            '(« tangente ») le cercle en un seul point.',
+            'Tu as déjà rencontré tan θ dans un triangle rectangle : c\'est opposé/adjacent. Là, il ' +
+            'n\'y avait aucun cercle. Ici, c\'est exactement la même valeur, mais lue autrement. Ce ' +
+            'n\'est plus une coordonnée, mais une **longueur**, ailleurs sur la figure. Le mot ' +
+            '« tangente » vient d\'ailleurs de cette construction. Une tangente à un cercle est une ' +
+            'droite qui le touche en un seul point.',
         },
         {
           kind: 'para',
           text:
-            'sin θ et cos θ se lisent directement comme des **coordonnées** de M(θ). tan θ, ' +
+            'sin θ et cos θ se lisent directement comme des **coordonnées** de M(θ). Pour tan θ, ' +
             'c\'est différent : il se lit comme une **longueur**, ailleurs sur la figure. Trace ' +
             'la droite verticale **tangente** au cercle, au point (1 ; 0). Prolonge le rayon ' +
             'OM(θ) : il coupe cette tangente en un point P(1 ; tan θ). La distance entre P et ' +
@@ -262,7 +264,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'astuce',
           text:
             'Cette construction montre, sans aucun calcul, deux faits que tu connais déjà. ' +
-            'D\'abord, tan θ grandit sans limite quand θ se rapproche de 90° : le point P ' +
+            'D\'abord, tan θ grandit sans limite quand θ se rapproche de 90°. Le point P ' +
             's\'échappe vers le haut de la figure. Ensuite, tan θ n\'est **pas définie** en ' +
             '90° ! Le rayon OM devient parallèle à la tangente : il ne la coupe plus jamais.',
         },
@@ -288,7 +290,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       partie: 'Le cercle trigonométrique',
       essentiel: [
         'Pour tout angle θ : $\\cos^2\\theta + \\sin^2\\theta = 1$, c\'est Pythagore dans le cercle de rayon 1.',
-        'Connaissant sin θ : $\\cos\\theta = \\pm\\sqrt{1-\\sin^2\\theta}$. Deux valeurs sont possibles, le quadrant tranche le signe ; puis $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.',
+        'Si tu connais sin θ : $\\cos\\theta = \\pm\\sqrt{1-\\sin^2\\theta}$. Deux valeurs sont possibles, le quadrant choisit le signe ; puis $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.',
       ],
       enTroisPhrases: [
         'Le sinus et le cosinus d\'un même angle sont liés par une égalité.',
@@ -298,7 +300,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       cartes: [
         { question: 'Que veut dire $\\cos^2\\theta$ ?', reponse: '$(\\cos\\theta)^2$, et non $\\cos(\\theta^2)$.' },
         { question: '$\\sin\\theta = \\dfrac{3}{5}$ et θ dans le quadrant II : que vaut cos θ ?', reponse: '$\\cos^2\\theta = \\dfrac{16}{25}$ et cos est négatif en II : $\\cos\\theta = -\\dfrac{4}{5}$.' },
-        { question: 'Quel est le piège de l\'écriture $\\cos\\theta = \\sqrt{1-\\sin^2\\theta}$ ?', reponse: 'Elle oublie le ± : le signe se tranche avec le quadrant.' },
+        { question: 'Quel est le piège de l\'écriture $\\cos\\theta = \\sqrt{1-\\sin^2\\theta}$ ?', reponse: 'Elle oublie le ± : c\'est le quadrant qui choisit le signe.' },
         { question: 'Quelle relation permet de partir de tan θ ?', reponse: '$1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$.' },
       ],
       blocks: [
@@ -306,9 +308,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Le point M(θ) = (cos θ ; sin θ) est, par définition, sur le cercle de rayon 1. ' +
-            'Regarde le triangle rectangle formé par O, M et le pied de sa projection sur ' +
-            'l\'axe horizontal. Il donne directement Pythagore.',
+            'Par définition, le point M(θ) = (cos θ ; sin θ) est sur le cercle de rayon 1. Regarde ' +
+            'le triangle rectangle OPM. Le point P est sur l\'axe horizontal, à la verticale de M. Ce ' +
+            'triangle donne directement Pythagore.',
         },
         {
           kind: 'illustration',
@@ -338,7 +340,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               kind: 'para',
               text:
                 'Tu connais l\'un des deux (sin θ ou cos θ) ? Tu peux retrouver l\'autre. Il ' +
-                'reste juste un signe à trancher, grâce au quadrant.',
+                'reste juste un signe à choisir, grâce au quadrant.',
             },
           ],
         },
@@ -346,16 +348,16 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'attention',
           label: 'Que veut dire cos²θ ?',
           text:
-            '$\\cos^2\\theta$ est une écriture abrégée de $(\\cos\\theta)^2$ : on calcule d\'abord ' +
+            '$\\cos^2\\theta$ est une façon courte d\'écrire $(\\cos\\theta)^2$ : on calcule d\'abord ' +
             'cos θ, puis on élève au carré. Ce n\'est **pas** $\\cos(\\theta^2)$, le cosinus de ' +
             'l\'angle élevé au carré.',
         },
         {
           kind: 'methode',
           items: [
-            'Isole le terme cherché : $\\cos^2\\theta = 1-\\sin^2\\theta$ (ou l\'inverse).',
+            'Isole le carré cherché (laisse-le seul d\'un côté) : $\\cos^2\\theta = 1-\\sin^2\\theta$ (ou l\'inverse).',
             'Prends la racine carrée : $\\cos\\theta = \\pm\\sqrt{1-\\sin^2\\theta}$. Attention : **deux** valeurs sont possibles à ce stade !',
-            'Tranche le signe grâce au quadrant (ou à l\'intervalle) donné dans l\'énoncé pour θ.',
+            'Choisis le signe grâce au quadrant (ou à l\'intervalle) de θ donné dans l\'énoncé.',
             'Si besoin, déduis-en $\\tan\\theta = \\sin\\theta/\\cos\\theta$.',
           ],
         },
@@ -363,10 +365,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'piege',
           label: 'Oublier le ±',
           text:
-            'Une racine carrée donne toujours deux signes possibles. Si tu réponds directement ' +
-            '$\\cos\\theta = \\sqrt{1-\\sin^2\\theta}$ (sans le ±, sans vérifier le quadrant), ' +
-            'tu supposes en fait — sans le dire — que θ est dans un quadrant où cos θ est ' +
-            'positif. C\'est faux une fois sur deux !',
+            'Une racine carrée donne toujours deux signes possibles. Imagine que tu réponds directement ' +
+            '$\\cos\\theta = \\sqrt{1-\\sin^2\\theta}$, sans le ± et sans regarder le quadrant. Sans le ' +
+            'dire, tu supposes alors que θ est dans un quadrant où cos θ est positif. C\'est faux une ' +
+            'fois sur deux !',
         },
         {
           kind: 'exemple',
@@ -384,10 +386,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'identite-signe-widget',
           label: 'Manipule toi-même : le piège du ±',
           caption:
-            'Choisis la valeur connue (sin θ ou cos θ), puis le quadrant : l\'identité cos²θ ' +
-            '+ sin²θ = 1 donne toujours deux candidats ±, et seul le quadrant permet de ' +
-            'garder le bon. Le triangle rectangle OPM, d\'hypoténuse 1, montre d\'où vient la ' +
-            'formule. Les boutons donnent des valeurs exactes, et le réglage de départ ' +
+            'Choisis la valeur connue (sin θ ou cos θ), puis le quadrant. L\'identité cos²θ ' +
+            '+ sin²θ = 1 donne toujours deux valeurs possibles, + et −. Seul le quadrant permet de ' +
+            'garder la bonne. Le triangle rectangle OPM, d\'hypoténuse 1, montre d\'où vient la ' +
+            'formule. Les boutons donnent des valeurs exactes. Le réglage de départ ' +
             'reproduit le premier exemple ($\\sin\\theta = \\dfrac{3}{5}$, quadrant II).',
         },
         {
@@ -406,8 +408,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'para',
           text:
             'Une autre relation permet de partir de tan θ : ' +
-            '$1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$. Connaissant tan θ, tu obtiens donc ' +
-            '$\\cos^2\\theta$, puis cos θ (signe tranché par le quadrant), puis sin θ = tan θ · cos θ.',
+            '$1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$. Si tu connais tan θ, tu obtiens donc ' +
+            '$\\cos^2\\theta$, puis cos θ. Le quadrant choisit le signe. Tu trouves enfin sin θ = tan θ · cos θ.',
         },
         {
           kind: 'exempleLibre',
@@ -422,13 +424,13 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On divise les deux membres par $\\cos^2\\theta$ : ' +
+                'On divise les deux côtés de l\'égalité par $\\cos^2\\theta$ : ' +
                 '$\\dfrac{\\cos^2\\theta}{\\cos^2\\theta} + \\dfrac{\\sin^2\\theta}{\\cos^2\\theta} = \\dfrac{1}{\\cos^2\\theta}$.',
             },
             {
               kind: 'para',
               text:
-                'Le premier quotient vaut 1, et $\\dfrac{\\sin^2\\theta}{\\cos^2\\theta} = ' +
+                'La première fraction vaut 1, et $\\dfrac{\\sin^2\\theta}{\\cos^2\\theta} = ' +
                 '\\left(\\dfrac{\\sin\\theta}{\\cos\\theta}\\right)^2 = \\tan^2\\theta$. Donc ' +
                 '$1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$.',
             },
@@ -485,8 +487,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Cinq angles entre 0° et 90° ont des valeurs de sinus, cosinus et tangente ' +
-            '**exactes** — pas d\'arrondi ! Ils reviennent tout le temps. Apprends-les par cœur.',
+            'Cinq angles entre 0° et 90° ont un sinus, un cosinus et une tangente **exacts**, sans ' +
+            'arrondi. Ces valeurs s\'appellent les **valeurs remarquables**. Elles reviennent tout le ' +
+            'temps : apprends-les par cœur.',
         },
         { kind: 'subheading', text: 'Démonstration — d\'où viennent ces valeurs ?' },
         {
@@ -501,8 +504,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             '**45°, à partir d\'un triangle rectangle isocèle.** Les deux côtés de l\'angle ' +
             'droit valent 1. Par Pythagore, l\'hypoténuse vaut $\\sqrt{1^2+1^2}=\\sqrt{2}$. Le ' +
-            'triangle est isocèle, et la somme des angles fait 180° : les deux autres angles ' +
-            'valent donc forcément 45° chacun.',
+            'triangle est isocèle (deux côtés égaux), et la somme de ses angles fait 180°. Ses deux ' +
+            'autres angles valent donc forcément 45° chacun.',
         },
         {
           kind: 'illustration',
@@ -529,8 +532,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'para',
           text:
             '**30° et 60°, à partir d\'un triangle équilatéral coupé en deux.** Un triangle ' +
-            'équilatéral de côté 2 a 3 angles de 60°. Trace sa hauteur depuis un sommet : elle ' +
-            'coupe le côté opposé en son milieu, et partage le triangle en 2 triangles ' +
+            'équilatéral (trois côtés égaux) de côté 2 a 3 angles de 60°. Trace sa hauteur depuis un ' +
+            'sommet. Elle coupe le côté opposé en son milieu. Elle partage le triangle en 2 triangles ' +
             'rectangles identiques. Par Pythagore, cette hauteur vaut $\\sqrt{2^2-1^2}=\\sqrt{3}$.',
         },
         {
@@ -592,9 +595,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Étendre aux 3 autres quadrants',
           items: [
             'Une valeur remarquable hors du premier quadrant se retrouve en 2 étapes. D\'abord, ' +
-              'cherche son **angle du premier quadrant** (section 1) et lis sa valeur dans le ' +
+              'cherche son **angle du premier quadrant** (point 1) et lis sa valeur dans le ' +
               'tableau ci-dessus. Ensuite, applique-lui le **signe** du quadrant de départ ' +
-              '(tableau de signes, section 1).',
+              '(tableau de signes, point 1).',
           ],
         },
         {
@@ -633,8 +636,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'valeurs-remarquables-widget',
           label: 'Manipule toi-même : la famille d\'un angle',
           caption:
-            'Choisis un angle de référence : ses quatre « cousins » (30°, 150°, 210°, ' +
-            '330°…) ont des sinus, cosinus et tangentes de même valeur absolue — seul le ' +
+            'Choisis un angle de référence. Ses quatre « cousins » (30°, 150°, 210°, ' +
+            '330°…) ont les mêmes sinus, cosinus et tangentes, au signe près. Seul le ' +
             'signe change, selon le quadrant. En mode Défi, retrouve la valeur exacte d\'un ' +
             'des 16 angles remarquables, en un seul essai.',
         },
@@ -655,8 +658,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           generatorId: 'gen122',
           description: [
             'Le point M(θ) est placé sur le cercle, dans un quadrillage qui passe par les valeurs ' +
-              'remarquables : lis cos θ et sin θ, retrouve θ (deux angles ont le même cosinus, le ' +
-              'quadrant tranche), puis lis tan θ sur la tangente verticale x = 1.',
+              'remarquables. Lis cos θ et sin θ, puis retrouve θ. Deux angles ont le même cosinus : ' +
+              'le quadrant choisit le bon. Lis enfin tan θ sur la tangente verticale x = 1.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 122. Lire sur le cercle trigonométrique »',
@@ -691,9 +694,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Certains angles se déduisent d\'un angle θ déjà connu, par une simple **symétrie** ' +
-            'sur le cercle. Pas besoin de tout recalculer ! Il suffit de connaître la règle de ' +
-            'transformation de chaque symétrie.',
+            'Certains angles se déduisent d\'un angle θ déjà connu, par une simple symétrie sur le ' +
+            'cercle. Une symétrie, c\'est un reflet, comme dans un miroir. Ces angles s\'appellent les ' +
+            '**angles associés** à θ. Pas besoin de tout recalculer ! Il suffit de connaître la règle ' +
+            'de chaque symétrie. Par exemple, 180° − θ est le **supplémentaire** de θ : les deux angles ' +
+            'font 180° ensemble.',
         },
         {
           kind: 'illustration',
@@ -717,8 +722,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             'Chaque angle associé est un reflet de M(θ) dans un miroir placé à un endroit ' +
             'précis du cercle. 180°−θ : miroir vertical (l\'axe des sinus). −θ : miroir ' +
             'horizontal (l\'axe des cosinus). 180°+θ : reflet à travers le centre O, de l\'autre ' +
-            'côté du cercle. 90°−θ : miroir selon la diagonale qui échange les deux axes — ' +
-            'c\'est justement pour ça que sinus et cosinus s\'échangent dans cette seule famille.',
+            'côté du cercle. 90°−θ : miroir selon la diagonale, qui échange les deux axes. C\'est ' +
+            'justement pour ça que sinus et cosinus s\'échangent dans cette seule famille.',
         },
         {
           kind: 'featureTable',
@@ -739,14 +744,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               kind: 'para',
               text:
                 'Note $M(\\theta) = (x\\,;\\,y)$, avec $x = \\cos\\theta$ et $y = \\sin\\theta$. Chaque ' +
-                'angle associé arrive au symétrique de $M(\\theta)$ par une symétrie du cercle : il suffit de ' +
+                'angle associé arrive au symétrique de $M(\\theta)$ par une symétrie du cercle. Il suffit de ' +
                 'lire les coordonnées de ce symétrique.',
             },
             {
               kind: 'para',
               text:
-                '**Axe vertical.** Le symétrique de M est $(-x\\,;\\,y)$. Il fait avec la moitié gauche de ' +
-                'l\'axe horizontal le même angle θ que M avec la moitié droite : c\'est $M(180°-\\theta)$. ' +
+                '**Axe vertical.** Le symétrique de M est $(-x\\,;\\,y)$. Il fait le même angle θ avec la ' +
+                'moitié gauche de l\'axe horizontal que M avec la moitié droite. C\'est donc $M(180°-\\theta)$. ' +
                 'Donc $\\cos(180°-\\theta) = -\\cos\\theta$ et $\\sin(180°-\\theta) = \\sin\\theta$.',
             },
             {
@@ -759,19 +764,20 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               kind: 'para',
               text:
                 '**Centre O.** Le symétrique est $(-x\\,;\\,-y)$ : un demi-tour de plus, c\'est ' +
-                '$M(180°+\\theta)$. Donc $\\cos(180°+\\theta) = -\\cos\\theta$ et $\\sin(180°+\\theta) = -\\sin\\theta$.',
+                '$M(180°+\\theta)$. Cet angle est l\'anti-supplémentaire de θ. Donc $\\cos(180°+\\theta) = -\\cos\\theta$ ' +
+                'et $\\sin(180°+\\theta) = -\\sin\\theta$.',
             },
             {
               kind: 'para',
               text:
-                '**Diagonale y = x.** Le symétrique est $(y\\,;\\,x)$ : il fait l\'angle θ avec la moitié ' +
-                'haute de l\'axe vertical, donc l\'angle $90°-\\theta$ avec l\'axe horizontal. C\'est ' +
+                '**Diagonale y = x.** Le symétrique est $(y\\,;\\,x)$. Il fait l\'angle θ avec la moitié ' +
+                'haute de l\'axe vertical. Il fait donc l\'angle $90°-\\theta$ avec l\'axe horizontal. C\'est ' +
                 '$M(90°-\\theta)$ : $\\cos(90°-\\theta) = \\sin\\theta$ et $\\sin(90°-\\theta) = \\cos\\theta$.',
             },
             {
               kind: 'para',
               text:
-                '**La tangente** suit, comme quotient : par exemple ' +
+                '**La tangente** suit, car c\'est un quotient. Par exemple, ' +
                 '$\\tan(180°-\\theta) = \\dfrac{\\sin\\theta}{-\\cos\\theta} = -\\tan\\theta$ et ' +
                 '$\\tan(90°-\\theta) = \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{1}{\\tan\\theta}$.',
             },
@@ -784,7 +790,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             '360° − θ et −θ arrivent exactement au même point du cercle (ils diffèrent d\'un tour ' +
               'complet). Ils suivent donc les règles de la famille « opposé » : ' +
               '$\\sin(360°-\\theta) = -\\sin\\theta$, $\\cos(360°-\\theta) = \\cos\\theta$. C\'est ' +
-              'cette écriture qu\'on rencontre dans les équations de la section suivante.',
+              'cette écriture qu\'on rencontre dans les équations du point suivant.',
           ],
         },
         {
@@ -801,11 +807,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'angles-associes-widget',
           label: 'Manipule toi-même : les quatre miroirs',
           caption:
-            'Fais varier θ et choisis une famille : M′ est le reflet de M(θ) dans un miroir ' +
-            '— l\'axe vertical pour 180° − θ, l\'axe horizontal pour −θ, le centre O pour ' +
-            '180° + θ, la diagonale y = x pour 90° − θ. Les coordonnées et les trois règles ' +
-            'se mettent à jour en direct ; vérifie aussi que 360° − θ tombe sur le même ' +
-            'point que −θ.',
+            'Fais varier θ et choisis une famille. M′ est le reflet de M(θ) dans un miroir. Pour ' +
+            '180° − θ, le miroir est l\'axe vertical ; pour −θ, l\'axe horizontal. Pour 180° + θ, ' +
+            'c\'est le centre O ; pour 90° − θ, la diagonale y = x. Les coordonnées et les trois ' +
+            'règles changent en direct. Vérifie aussi que 360° − θ tombe sur le même point que −θ.',
         },
         {
           kind: 'astuce',
@@ -813,7 +818,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Trois questions suffisent. Le signe devant θ est **+** ou **−** ? Tu pars de ' +
             '**90°** ou de **180°** ? Et si c\'est 180°, est-ce **180°−θ** ou **180°+θ** ? Ces ' +
-            'trois réponses te donnent la famille, sans ambiguïté.',
+            'trois réponses te donnent la famille, sans hésiter.',
         },
         {
           kind: 'exemple',
@@ -884,9 +889,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           title: 'Valeur exacte sans calculatrice',
           generatorId: 'gen76',
           description: [
-            'Calcule la valeur exacte d\'une expression comme sin 150° + cos 240° · tan 315° : ' +
-              'pour chaque terme, ramène l\'angle dans [0° ; 360°[, trouve le quadrant, le signe, ' +
-              'l\'angle du premier quadrant et la valeur remarquable, puis calcule l\'expression.',
+            'Calcule la valeur exacte d\'une expression comme sin 150° + cos 240° · tan 315°. ' +
+              'Pour chaque terme, ramène l\'angle dans [0° ; 360°[. Trouve le quadrant, le signe, ' +
+              'l\'angle du premier quadrant et la valeur remarquable. Puis calcule l\'expression.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 76. Valeur exacte sans calculatrice »',
@@ -914,16 +919,17 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Résous $\\sin\\alpha = \\dfrac{1}{2}$ sur [0° ; 360°[.', reponse: 'α = 30° ou α = 150°.' },
         { question: 'Résous $\\cos\\alpha = -\\dfrac{1}{2}$ sur [0° ; 360°[.', reponse: 'α = 120° ou α = 240°.' },
         { question: 'Combien de solutions a $\\tan\\alpha = k$ sur [0° ; 360°[ ?', reponse: 'Toujours exactement deux, espacées de 180°.' },
-        { question: 'Pourquoi ne jamais diviser les deux membres par $\\sin\\alpha$ ?', reponse: 'On perdrait les solutions de $\\sin\\alpha = 0$.' },
+        { question: 'Pourquoi ne jamais diviser les deux côtés de l\'égalité par $\\sin\\alpha$ ?', reponse: 'On perdrait les solutions de $\\sin\\alpha = 0$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Équations trigonométriques sin α = k, cos α = k, tan α = k sur [0° ; 360°[', youtubeId: 'B5XVyZQS2i8' },
         {
           kind: 'para',
           text:
-            'Une équation du type sin α = k a, en général, **deux** solutions distinctes sur ' +
-            '[0° ; 360°[. La seconde solution est toujours liée à la première par une symétrie ' +
-            'de la section précédente.',
+            'Dans une **équation trigonométrique**, l\'inconnue est un angle, pris dans un sinus, un ' +
+            'cosinus ou une tangente. En général, une équation comme sin α = k a **deux** solutions ' +
+            'différentes sur [0° ; 360°[. La seconde solution vient toujours de la première par une ' +
+            'symétrie du point précédent.',
         },
         {
           kind: 'intuition',
@@ -931,10 +937,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Une droite horizontale coupe presque toujours un cercle en **deux** points ' +
             'distincts, comme sur la figure ci-dessous. Ces deux points sont les deux solutions ' +
-            'de sin α = k. Un seul cas y échappe : quand la droite touche le cercle tout en haut ' +
-            'ou tout en bas, comme une tangente — un seul point de contact, donc une seule ' +
-            'solution (le cas limite un peu plus bas). Pour cos α = k, c\'est une droite ' +
-            '**verticale** (x = k) qui coupe le cercle : même raisonnement, les deux points sont ' +
+            'de sin α = k. Un seul cas y échappe : la droite touche le cercle tout en haut ou tout en ' +
+            'bas. Elle est alors tangente au cercle : un seul point de contact, donc une seule ' +
+            'solution. C\'est le cas limite, un peu plus bas. Pour cos α = k, c\'est une droite ' +
+            '**verticale** (x = k) qui coupe le cercle. Même raisonnement : les deux points sont ' +
             'alors symétriques par rapport à l\'axe horizontal.',
         },
         {
@@ -958,14 +964,15 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            'Trouve l\'angle de référence α₀ tel que sin, cos ou tan de α₀ vaille |k| (table ' +
-              'des valeurs remarquables, section 3).',
+            'Trouve l\'angle de référence α₀. C\'est l\'angle aigu dont le sin, le cos ou la tan vaut |k| ' +
+              '(k sans son signe). Utilise la table des valeurs remarquables (point 3).',
             'Déduis-en les 2 solutions, par la symétrie adaptée. Pour sin α = k : α₀ et ' +
               '180° − α₀ si k > 0 (ou 180° + α₀ et 360° − α₀ si k < 0). Pour cos α = k : α₀ et ' +
               '360° − α₀ si k > 0 (ou 180° − α₀ et 180° + α₀ si k < 0).',
-            'Pour tan α = k : α₀ et 180° + α₀ si k > 0 (quadrants I et III), ou 180° − α₀ et ' +
-              '360° − α₀ si k < 0 (quadrants II et IV). Les 2 solutions sont toujours espacées ' +
-              'de 180° : la tangente a une période de 180°.',
+            'Pour tan α = k : α₀ et 180° + α₀ si k > 0, dans les quadrants I et III. Si k < 0 : ' +
+              '180° − α₀ et 360° − α₀, dans les quadrants II et IV. Les 2 solutions sont toujours ' +
+              'espacées de 180°. En effet, la tangente a une période de 180° : ses valeurs se répètent ' +
+              'tous les 180°.',
           ],
         },
         {
@@ -973,13 +980,13 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Cas limites — une seule solution, ou aucune',
           text:
             'Quand k vaut exactement 1 ou −1 pour sin ou cos, les 2 solutions se confondent en ' +
-            '**une seule** ! sin α = 1 → une seule solution (90°) ; cos α = −1 → une seule ' +
-            'solution (180°). La tangente, elle, garde toujours **exactement 2** solutions sur ' +
-            '[0° ; 360°[, quelle que soit la valeur de k : l\'intervalle couvre exactement 2 fois ' +
-            'sa période de 180°. Pour k = 0, les 2 solutions tombent sur un axe : sin α = 0 → ' +
-            '0° et 180° ; cos α = 0 → 90° et 270° ; tan α = 0 → 0° et 180°. Et si |k| > 1 pour ' +
-            'sin ou cos, il n\'y a **aucune** solution : sin α et cos α restent toujours entre ' +
-            '−1 et 1 (la droite ne coupe plus le cercle).',
+            '**une seule**. Par exemple, sin α = 1 a une seule solution (90°), et cos α = −1 aussi ' +
+            '(180°). La tangente, elle, garde toujours **exactement 2** solutions sur [0° ; 360°[, ' +
+            'quelle que soit la valeur de k. En effet, l\'intervalle couvre exactement 2 fois sa ' +
+            'période de 180°. Pour k = 0, les 2 solutions tombent sur un axe. Ainsi, sin α = 0 donne ' +
+            '0° et 180°, et cos α = 0 donne 90° et 270°. Enfin, tan α = 0 donne 0° et 180°. Si ' +
+            '|k| > 1 pour sin ou cos, il n\'y a **aucune** solution. En effet, sin α et cos α restent ' +
+            'toujours entre −1 et 1 : la droite ne coupe plus le cercle.',
         },
         {
           kind: 'exemple',
@@ -1003,7 +1010,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               { from: 120 * D2R, to: 180 * D2R, tone: 'good', radiusPx: 24 },
               { from: 180 * D2R, to: 240 * D2R, tone: 'good', radiusPx: 24 },
             ],
-            caption: 'cos α = −0,5 sur [0° ; 360°[ : la droite verticale x = −0,5 coupe le cercle en 2 points, symétriques par rapport à l\'axe horizontal — α₁ = 180° − 60° = 120° et α₂ = 180° + 60° = 240°',
+            caption: 'cos α = −0,5 sur [0° ; 360°[ : la droite verticale x = −0,5 coupe le cercle en 2 points. Ces points sont symétriques par rapport à l\'axe horizontal : α₁ = 180° − 60° = 120° et α₂ = 180° + 60° = 240°',
           },
         },
         {
@@ -1011,10 +1018,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'equation-trig-cas-limite-widget',
           label: 'Manipule toi-même : quand 2 solutions deviennent 1',
           caption:
-            'Choisis sin, cos ou tan, puis une valeur de k (les boutons donnent les valeurs ' +
-            'remarquables) : l\'atelier trouve l\'angle de référence α₀, puis la symétrie qui ' +
+            'Choisis sin, cos ou tan, puis une valeur de k. Les boutons donnent les valeurs ' +
+            'remarquables. L\'atelier trouve l\'angle de référence α₀, puis la symétrie qui ' +
             'donne les deux solutions. Fais glisser k vers ±1 : pour sin et cos, les deux ' +
-            'solutions fusionnent, puis disparaissent au-delà. Pour tan, il y en a toujours ' +
+            'solutions se rejoignent, puis disparaissent au-delà. Pour tan, il y en a toujours ' +
             'exactement deux. Le réglage de départ ($\\cos\\alpha = -\\dfrac{1}{2}$) reproduit l\'exemple ' +
             'ci-dessus.',
         },
@@ -1057,7 +1064,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             ],
             caption:
               'tan α = 1 sur [0° ; 360°[ : la droite (OM₁) prolongée coupe la tangente verticale en ' +
-              'P(1 ; 1) et recoupe le cercle en M₂, diamétralement opposé à M₁. D\'où α₁ = 45° et ' +
+              'P(1 ; 1). Elle recoupe le cercle en M₂, à l\'opposé de M₁ sur le cercle. D\'où α₁ = 45° et ' +
               'α₂ = 45° + 180° = 225° : deux solutions espacées de 180°, pour toute valeur de k.',
           },
         },
@@ -1096,14 +1103,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             'Vérifie d\'abord que ta calculatrice est en mode **degrés** (DEG, souvent un petit D à ' +
               'l\'écran). En mode radians, tous les angles obtenus sont faux.',
             'Les touches sin⁻¹, cos⁻¹ et tan⁻¹ (parfois notées arcsin, arccos, arctan) ne donnent ' +
-              'qu\'**un seul** angle : entre −90° et 90° pour sin⁻¹ et tan⁻¹, entre 0° et 180° pour ' +
-              'cos⁻¹. La seconde solution, c\'est à toi de la trouver par symétrie, comme dans la ' +
+              'qu\'**un seul** angle. Cet angle est entre −90° et 90° pour sin⁻¹ et tan⁻¹, entre 0° et ' +
+              '180° pour cos⁻¹. La seconde solution, c\'est à toi de la trouver par symétrie, comme dans la ' +
               'méthode ci-dessus. Un angle négatif renvoyé par sin⁻¹ ou tan⁻¹ se ramène dans ' +
               '[0° ; 360°[ en ajoutant 360°.',
-            'C\'est aussi ce qui explique un piège de la section suivante : dans un triangle, un ' +
-              'angle est compris entre 0° et 180°. cos⁻¹ couvre tout cet intervalle (une seule ' +
-              'réponse possible) ; sin⁻¹, lui, ne renvoie que l\'angle aigu et « oublie » l\'angle ' +
-              'obtus de même sinus.',
+            'C\'est aussi ce qui explique un piège du point suivant. Dans un triangle, un angle est ' +
+              'toujours entre 0° et 180°. La touche cos⁻¹ couvre tout cet intervalle : une seule ' +
+              'réponse possible. La touche sin⁻¹, elle, ne renvoie que l\'angle aigu. Elle « oublie » ' +
+              'l\'angle obtus (entre 90° et 180°) qui a le même sinus.',
           ],
         },
         {
@@ -1131,18 +1138,19 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'para',
           text:
             'Beaucoup d\'équations ne sont pas encore de la forme sin α = k. On les **transforme** ' +
-            'd\'abord en une ou plusieurs **équations de base** (sin α = k, cos α = k ou tan α = k), ' +
-            'que l\'on résout ensuite comme ci-dessus, avant de réunir toutes les solutions. Trois ' +
+            'd\'abord en une ou plusieurs **équations de base**. Ce sont les équations sin α = k, ' +
+            'cos α = k ou tan α = k. ' +
+            'On résout ensuite chacune comme ci-dessus. Enfin, on réunit toutes les solutions. Trois ' +
             'cas reviennent souvent :',
         },
         {
           kind: 'list',
           items: [
             '$a\\sin\\alpha + b = c$ : on isole $\\sin\\alpha$ (une équation de base).',
-            '$\\sin^2\\alpha = k$ : si $k \\ge 0$, deux nombres opposés ont ce carré, donc ' +
-              '$\\sin\\alpha = \\sqrt{k}$ ou $\\sin\\alpha = -\\sqrt{k}$ (deux équations de base, une seule si $k = 0$).',
-            'un **produit nul**, comme $\\sin\\alpha \\cdot (2\\cos\\alpha - 1) = 0$ : un produit est nul si et ' +
-              'seulement si l\'un de ses facteurs est nul, donc une équation de base par facteur.',
+            '$\\sin^2\\alpha = k$ : si $k \\ge 0$, deux nombres opposés ont ce carré. Donc ' +
+              '$\\sin\\alpha = \\sqrt{k}$ ou $\\sin\\alpha = -\\sqrt{k}$. Cela fait deux équations de base (une seule si $k = 0$).',
+            'un **produit nul**, comme $\\sin\\alpha \\cdot (2\\cos\\alpha - 1) = 0$ : un produit est nul quand ' +
+              'l\'un de ses facteurs est nul, et seulement dans ce cas. On écrit donc une équation de base par facteur.',
           ],
         },
         {
@@ -1159,7 +1167,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'exemple',
           badge: 'sin α · (2 cos α − 1) = 0',
           steps: [
-            { tag: 'produit nul', text: '$\\sin\\alpha = 0$ ou $2\\cos\\alpha - 1 = 0$, c\'est-à-dire $\\cos\\alpha = \\dfrac{1}{2}$' },
+            { tag: 'produit nul', text: '$\\sin\\alpha = 0$ ou $2\\cos\\alpha - 1 = 0$, ce qui donne $\\cos\\alpha = \\dfrac{1}{2}$' },
             { tag: 'sin α = 0', text: 'solutions sur l\'axe horizontal : 0° et 180°' },
             { tag: 'cos α = 1⁄2', text: 'angle de référence 60°, cos positif dans les quadrants I et IV : 60° et 360° − 60° = 300°' },
           ],
@@ -1171,15 +1179,15 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Un carré n\'est **jamais négatif** : $\\sin^2\\alpha = -\\dfrac{1}{4}$ n\'a aucune solution, inutile ' +
             'de chercher un angle. Ne pas oublier la **racine négative** : $\\sin^2\\alpha = k$ donne deux ' +
-            'équations de base, donc souvent quatre solutions. Et ne **jamais diviser** les deux membres par ' +
-            '$\\sin\\alpha$ (ou $\\cos\\alpha$) : on perdrait les solutions de $\\sin\\alpha = 0$.',
+            'équations de base, donc souvent quatre solutions. Et ne **jamais diviser** les deux côtés de ' +
+            'l\'égalité par $\\sin\\alpha$ (ou $\\cos\\alpha$). On perdrait les solutions de $\\sin\\alpha = 0$.',
         },
         {
           kind: 'entrainement',
           title: 'Équations trigonométriques à transformer',
           generatorId: 'gen78',
           description: [
-            'Transforme a·sin α + b = c, sin² α = k ou un produit nul en équations de base, puis ' +
+            'Transforme a·sin α + b = c, sin² α = k ou un produit nul en équations de base. Puis ' +
               'résous chacune sur [0° ; 360°[ : angle de référence, solutions, ensemble des solutions. ' +
               'Parfois, l\'équation n\'a aucune solution.',
           ],
@@ -1189,14 +1197,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Le cercle trigonométrique sert aussi à décrire un mouvement circulaire réel : nacelle ' +
-            'd\'une grande roue, aiguille d\'horloge, pale d\'éolienne… On place l\'origine au ' +
-            '**centre de rotation**, l\'axe X horizontal vers la droite et l\'axe Y vertical vers ' +
-            'le haut. Un point situé à la distance r du centre, repéré par l\'angle θ, a pour ' +
-            'coordonnées $(r\\cos\\theta\\,;\\,r\\sin\\theta)$ ; si le centre est à la hauteur h, ' +
-            'le point est à la hauteur $h + r\\sin\\theta$ au-dessus du sol. Chercher quand le point ' +
-            'passe à une hauteur H, c\'est résoudre $h + r\\sin\\theta = H$, une équation du type ' +
-            '$\\sin\\theta = k$ : en général deux solutions.',
+            'Le cercle trigonométrique sert aussi à décrire un mouvement circulaire réel. Par exemple : ' +
+            'la nacelle (la cabine) d\'une grande roue, une aiguille d\'horloge, une pale d\'éolienne… On place ' +
+            'l\'origine au **centre de rotation**. L\'axe X est horizontal vers la droite, l\'axe Y ' +
+            'vertical vers le haut. Un point tourne à la distance r du centre, et on le repère par ' +
+            'l\'angle θ. Ses coordonnées sont alors $(r\\cos\\theta\\,;\\,r\\sin\\theta)$. Si le centre ' +
+            'est à la hauteur h, le point est à la hauteur $h + r\\sin\\theta$ au-dessus du sol. Quand ' +
+            'le point passe-t-il à une hauteur H ? Il faut résoudre $h + r\\sin\\theta = H$. C\'est une ' +
+            'équation du type $\\sin\\theta = k$ : en général, elle a deux solutions.',
         },
         {
           kind: 'illustration',
@@ -1229,8 +1237,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               { cx: 0, cy: 12, fromDeg: 0, toDeg: 30, radiusPx: 64, label: 'θ', tone: 'accent' },
             ],
             caption:
-              'Grande roue de rayon r = 10 m, centre à h = 12 m du sol. Partie du bas (θ₀ = 270°) et ' +
-              'tournée de α = 120° dans le sens trigonométrique, la nacelle est en θ = 270° + 120° = 390°, ' +
+              'Grande roue de rayon r = 10 m, centre à h = 12 m du sol. La nacelle part du bas (θ₀ = 270°). ' +
+              'Elle tourne de α = 120° dans le sens trigonométrique. Elle est alors en θ = 270° + 120° = 390°, ' +
               'soit 30°. Sa hauteur vaut $h + r\\sin\\theta = 12 + 10\\sin 30° = 17$ m.',
           },
         },
@@ -1238,32 +1246,34 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'attention',
           label: 'Le contexte ne part pas de 0°',
           text:
-            'Une grande roue part du **bas** (270° sur le cercle trigonométrique), une aiguille ' +
-            'd\'horloge part de midi (90°) et tourne dans le sens **horaire**. Si le point part de ' +
-            'l\'angle $\\theta_0$ et a tourné d\'un angle α : $\\theta = \\theta_0 + \\alpha$ dans le ' +
-            'sens trigonométrique, $\\theta = \\theta_0 - \\alpha$ dans le sens horaire, puis on ramène ' +
-            'θ dans [0° ; 360°[. Dans l\'autre sens, une solution θ se retraduit en angle parcouru ' +
-            '$\\alpha = \\theta - \\theta_0$ (ou $\\theta_0 - \\theta$), avant de la convertir en durée.',
+            'Une grande roue part du **bas** : 270° sur le cercle trigonométrique. Une aiguille ' +
+            'd\'horloge part de midi (90°) et tourne dans le sens **horaire**, celui des aiguilles ' +
+            'd\'une montre. Le point part de l\'angle $\\theta_0$ et tourne d\'un angle α. Dans le sens ' +
+            'trigonométrique, $\\theta = \\theta_0 + \\alpha$ ; dans le sens horaire, ' +
+            '$\\theta = \\theta_0 - \\alpha$. Ramène ensuite θ dans [0° ; 360°[. Dans l\'autre sens, une ' +
+            'solution θ se retraduit en angle parcouru $\\alpha = \\theta - \\theta_0$ (ou ' +
+            '$\\theta_0 - \\theta$). Tu la convertis ensuite en durée.',
         },
         {
           kind: 'atelier',
           tag: 'roue-hauteur-widget',
           label: 'Manipule toi-même : roue et hauteur',
           caption:
-            'Choisis le départ et le sens de rotation, puis fais tourner le point P d\'un angle α : ' +
-            'sa position θ = θ₀ ± α et sa hauteur h + r sin θ se calculent en direct. Règle la hauteur ' +
-            'visée H : la droite verte montre les 0, 1 ou 2 positions où le point passe à cette hauteur, ' +
-            'et les angles parcourus pour y arriver. Le réglage de départ est celui de la grande roue ' +
-            'ci-dessus (r = 10 m, h = 12 m, départ en bas, α = 120°).',
+            'Choisis le départ et le sens de rotation. Fais tourner le point P d\'un angle α. Sa ' +
+            'position θ = θ₀ ± α se calcule en direct, et sa hauteur h + r sin θ aussi. Règle la ' +
+            'hauteur visée H. La droite verte montre les 0, 1 ou 2 positions où le point passe à cette ' +
+            'hauteur. Elle montre aussi les angles parcourus pour y arriver. Au départ, c\'est la ' +
+            'grande roue ci-dessus : r = 10 m, h = 12 m, départ en bas, α = 120°.',
         },
         {
           kind: 'entrainement',
           title: 'Le cercle dans le réel : rotations en contexte',
           generatorId: 'gen79',
           description: [
-            'Grande roue, horloge, bras de robot, éolienne, valve de vélo : repère la position de ' +
-              'départ et le sens de rotation sur le cercle trigonométrique, puis calcule une hauteur ' +
-              'à un instant donné, ou retrouve les deux instants où le point passe à une hauteur donnée.',
+            'Grande roue, horloge, bras de robot, éolienne, valve de vélo : repère d\'abord la ' +
+              'position de départ. Repère aussi le sens de rotation sur le cercle trigonométrique. ' +
+              'Puis calcule une hauteur à un instant donné. Ou retrouve les deux instants où le point ' +
+              'passe à une hauteur donnée.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 79. Le cercle dans le réel : rotations en contexte »',
@@ -1278,8 +1288,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       titreCourt: 'Triangle quelconque',
       partie: 'Les triangles quelconques',
       essentiel: [
-        'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$, pour 2 angles et 1 côté (AAS) ou 2 côtés et un angle non compris (SSA, le cas ambigu : 0, 1 ou 2 triangles).',
-        'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$, pour 2 côtés et l\'angle compris (SAS) ou les 3 côtés (SSS) ; elle distingue un angle aigu d\'un angle obtus.',
+        'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$. Elle sert pour 2 angles et 1 côté (AAS), ou 2 côtés et un angle non compris (SSA). SSA est le cas ambigu : 0, 1 ou 2 triangles.',
+        'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$. Elle sert pour 2 côtés et l\'angle compris (SAS), ou les 3 côtés (SSS). Elle distingue un angle aigu d\'un angle obtus.',
         'Aire : $\\dfrac{1}{2}ab\\sin \\hat{C}$ — deux côtés et l\'angle compris suffisent.',
       ],
       enTroisPhrases: [
@@ -1299,9 +1309,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Sans angle droit, Pythagore ne marche plus. La trigonométrie « côté opposé / ' +
-            'hypoténuse » non plus. Deux nouvelles lois prennent le relais — chacune adaptée à ' +
-            'un type de données différent.',
+            'Un triangle quelconque n\'a pas forcément d\'angle droit. Sans angle droit, Pythagore ne ' +
+            'marche plus. La trigonométrie « côté opposé / hypoténuse » non plus. Deux nouvelles lois ' +
+            'prennent le relais. Chacune sert pour un type de données différent. Avec elles, tu vas ' +
+            'résoudre des triangles. Résoudre un triangle, c\'est trouver tous ses côtés et tous ses angles.',
         },
         {
           kind: 'illustration',
@@ -1312,20 +1323,19 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             C: { x: 260, y: 50 },
             angleArcsAt: ['A', 'B', 'C'],
             sideLabels: { a: 'a', b: 'b', c: 'c' },
-            caption: 'convention constante : le côté minuscule (a, b, c) est toujours le côté opposé au sommet de même lettre majuscule (A, B, C)',
+            caption: 'Même règle partout : un côté en minuscule fait face au sommet de même lettre en majuscule. Le côté a fait face à A, b à B, c à C.',
           },
         },
         {
           kind: 'historique',
           titre: 'Le mathématicien qui a libéré la trigonométrie de l\'astronomie',
           text:
-            'Jusqu\'au 13e siècle, la trigonométrie n\'existe que comme un outil au service ' +
-            'de l\'astronomie — personne ne l\'étudie pour elle-même. C\'est le savant perse ' +
-            '**Nasir al-Din al-Tusi**, directeur du grand observatoire de Maragha (actuel ' +
-            'Iran), qui change cela : dans son Traité du quadrilatère, il traite la ' +
-            'trigonométrie comme une branche des mathématiques à part entière, et y établit ' +
-            'la loi des sinus pour un triangle quelconque, exactement sous la forme que tu ' +
-            'utilises dans cette section.',
+            'Jusqu\'au 13e siècle, la trigonométrie n\'est qu\'un outil au service de l\'astronomie. ' +
+            'Personne ne l\'étudie pour elle-même. Le savant perse **Nasir al-Din al-Tusi** change ' +
+            'cela. Il dirige le grand observatoire de Maragha, dans l\'actuel Iran. Dans son Traité du ' +
+            'quadrilatère, il traite la trigonométrie comme une branche des mathématiques à part ' +
+            'entière. Il y établit la loi des sinus pour un triangle quelconque. C\'est exactement la ' +
+            'forme que tu utilises dans ce point.',
           image: {
             src: '/images/historique/al-tusi.jpg',
             alt: 'Portrait de Nasir al-Din al-Tusi',
@@ -1340,23 +1350,25 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Elle est utile dès que tu connais **2 angles et 1 côté** (AAS). Ou **2 côtés et un ' +
-            'angle non compris** entre eux (SSA — le « cas ambigu », qui peut donner 0, 1 ou 2 ' +
-            'triangles).',
+            'Elle sert quand tu connais **2 angles et 1 côté** (AAS). Dans ces codes, A désigne un ' +
+            'angle et S un côté. Elle sert aussi avec **2 côtés et un angle non compris** entre eux ' +
+            '(SSA). « Non compris » veut dire que l\'angle n\'est pas entre ces deux côtés. Ce cas SSA ' +
+            's\'appelle le « cas ambigu » : il peut donner 0, 1 ou 2 triangles.',
         },
         {
           kind: 'para',
           text:
-            'Certains énoncés l\'écrivent sous la forme **réciproque** : ' +
-            '$\\sin \\hat{A}/a = \\sin \\hat{B}/b = \\sin \\hat{C}/c$. C\'est strictement ' +
-            'équivalent — les deux écritures répondent exactement aux mêmes questions.',
+            'Certains énoncés l\'écrivent **à l\'envers**, avec les fractions retournées : ' +
+            '$\\sin \\hat{A}/a = \\sin \\hat{B}/b = \\sin \\hat{C}/c$. C\'est la même loi : les deux ' +
+            'écritures répondent exactement aux mêmes questions.',
         },
         { kind: 'subheading', text: 'D\'où vient la loi des sinus ?' },
         {
           kind: 'para',
           text:
-            'Abaisse la hauteur issue de C, de longueur h. Elle coupe [AB] en un point H. Ça ' +
-            'crée deux triangles rectangles, qui partagent cette hauteur.',
+            'Trace la hauteur issue de C, de longueur h : elle part de C et tombe à angle droit sur ' +
+            '[AB]. Elle coupe [AB] en un point H. Ça crée deux triangles rectangles, qui partagent ' +
+            'cette hauteur.',
         },
         {
           kind: 'illustration',
@@ -1401,10 +1413,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'rappel',
           label: 'Et si le triangle est obtus ?',
           items: [
-            'Le pied H peut alors tomber à l\'extérieur du segment [AB]. Le raisonnement reste ' +
-              'le même. Seule différence : un des angles utilisés dans le triangle rectangle ' +
-              'est le **supplément** de l\'angle du triangle ABC. Comme sin(180°−x) = sin x ' +
-              '(angles associés, section 4), la conclusion finale ne change pas.',
+            'Si un angle est obtus (plus grand que 90°), le pied H peut tomber à l\'extérieur du ' +
+              'segment [AB]. Le raisonnement reste le même. Seule différence : un des angles utilisés ' +
+              'dans le triangle rectangle est le **supplémentaire** de l\'angle du triangle ABC. Comme ' +
+              'sin(180°−x) = sin x (angles associés, point 4), la conclusion finale ne change pas.',
           ],
         },
         {
@@ -1422,9 +1434,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'para',
           text:
             'Avec 2 côtés et un angle **non compris**, la loi des sinus donne le sinus d\'un ' +
-            'deuxième angle. Mais un sinus ne suffit pas à fixer un angle entre 0° et 180° : ' +
-            'B̂ et 180° − B̂ ont le même sinus (angles supplémentaires, section 4). Il faut donc ' +
-            'tester les deux candidats.',
+            'deuxième angle. Mais un sinus ne suffit pas à fixer un angle entre 0° et 180°. En ' +
+            'effet, B̂ et 180° − B̂ ont le même sinus (angles supplémentaires, point 4). Il faut donc ' +
+            'tester les deux angles possibles, les deux « candidats ».',
         },
         {
           kind: 'atelier',
@@ -1432,10 +1444,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Manipule toi-même : le cas ambigu (SSA)',
           caption:
             'A est fixé ; le côté b et l\'angle Â placent C. Fais glisser a, le côté opposé ' +
-            'à Â : selon sa longueur, le cercle de rayon a coupe la base en 0, 1 ou 2 ' +
-            'points. Sous la figure, le calcul par la loi des sinus donne les deux ' +
-            'candidats B̂ et 180° − B̂, puis le test Â + B̂ < 180° qui garde 0, 1 ou 2 ' +
-            'triangles. Le réglage de départ est celui de l\'exemple ci-dessous.',
+            'à Â. Selon sa longueur, le cercle de rayon a coupe la base en 0, 1 ou 2 points. ' +
+            'Sous la figure, la loi des sinus donne les deux candidats B̂ et 180° − B̂. Puis le ' +
+            'test Â + B̂ < 180° garde 0, 1 ou 2 triangles. Le réglage de départ est celui de ' +
+            'l\'exemple ci-dessous.',
         },
         {
           kind: 'methode',
@@ -1533,16 +1545,17 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               kind: 'para',
               text:
                 'On connaît un angle aigu Â, le côté b = AC et le côté a = BC, opposé à Â. Le sommet B est sur ' +
-                'la demi-droite issue de A qui fait l\'angle Â avec [AC], à la distance a de C : c\'est un point ' +
-                'commun à cette demi-droite et au cercle de centre C et de rayon a (l\'arc de compas).',
+                'la demi-droite issue de A qui fait l\'angle Â avec [AC]. Il est aussi à la distance a de C. ' +
+                'C\'est donc un point commun à cette demi-droite et au cercle de centre C, de rayon a. Ce ' +
+                'cercle, c\'est l\'arc de compas.',
             },
             {
               kind: 'para',
               text:
-                'Soit H le pied de la perpendiculaire issue de C. Dans le triangle ACH, rectangle en H : ' +
-                '$CH = h = b\\sin\\hat{A}$ et $AH = b\\cos\\hat{A}$. Par Pythagore, un point de la droite (AH) est ' +
-                'à la distance a de C si et seulement s\'il est à la distance $\\sqrt{a^2 - h^2}$ de H, ce qui ' +
-                'exige $a \\geq h$.',
+                'Appelle H le pied de la perpendiculaire issue de C. Dans le triangle ACH, rectangle en H : ' +
+                '$CH = h = b\\sin\\hat{A}$ et $AH = b\\cos\\hat{A}$. Prends un point de la droite (AH). Par ' +
+                'Pythagore, il est à la distance a de C exactement quand il est à la distance ' +
+                '$\\sqrt{a^2 - h^2}$ de H. Il faut donc $a \\geq h$.',
             },
             {
               kind: 'para',
@@ -1560,7 +1573,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Si a ≥ b**, alors $d \\geq AH$ : le point situé à $AH - d$ de A tombe en A ou derrière A, ' +
+                '**Si a ≥ b**, alors $d \\geq AH$. Le point situé à $AH - d$ de A tombe en A ou derrière A, ' +
                 'hors de la demi-droite. Seul l\'autre convient : un seul triangle.',
             },
           ],
@@ -1598,22 +1611,22 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               ],
               angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 35.5, radiusPx: 40, label: 'h', tone: 'accent' }],
               caption:
-                "Ce que le sextant mesure concrètement : l'angle h entre l'horizon et un astre " +
-                "visé (ici h ≈ 35°). Cette seule mesure, combinée à l'heure exacte, suffit à " +
-                'reconstruire un triangle sphérique Pôle–Navire–Astre, que la version ' +
-                '« sphérique » de la loi des sinus résout pour donner la latitude.',
+                "Ce que le sextant mesure : l'angle h entre l'horizon et un astre " +
+                "visé (ici h ≈ 35°). Cette seule mesure, avec l'heure exacte, suffit à " +
+                'reconstruire un triangle sphérique Pôle–Navire–Astre, tracé sur une sphère. La version ' +
+                '« sphérique » de la loi des sinus résout ce triangle et donne la latitude.',
             },
           ],
           text:
-            'Avant le GPS, les marins déterminaient leur position en mer grâce à la ' +
-            'trigonométrie. Un sextant mesure précisément l\'angle entre l\'horizon et un ' +
-            'astre (le Soleil, une étoile) — exactement comme tu mesures un angle sur le ' +
-            'cercle trigonométrique. En combinant cet angle avec l\'heure exacte et des ' +
-            'tables astronomiques, le navigateur reconstruit un triangle reliant sa ' +
-            'position, le pôle et l\'astre visé — un triangle tracé sur la sphère céleste — ' +
-            'puis le résout avec une cousine « sphérique » de la loi des sinus pour en ' +
-            'déduire sa latitude et sa longitude. Cette méthode, utilisée ' +
-            'pendant des siècles, a permis de traverser les océans bien avant les satellites.',
+            'Avant le GPS, les marins trouvaient leur position en mer grâce à la trigonométrie. Un ' +
+            'sextant mesure précisément l\'angle entre l\'horizon et un astre (le Soleil, une étoile). ' +
+            'C\'est comme quand tu mesures un angle sur le cercle trigonométrique. Le navigateur ' +
+            'combine cet angle avec l\'heure exacte et des tables astronomiques. Il reconstruit ainsi ' +
+            'un triangle entre sa position, le pôle et l\'astre visé. Ce triangle est tracé sur la ' +
+            'sphère céleste, la grande boule du ciel vue depuis la Terre. Le navigateur le résout ' +
+            'avec une cousine « sphérique » de la loi des sinus. Il en déduit sa latitude et sa ' +
+            'longitude. Cette méthode, utilisée pendant des siècles, a permis de traverser les océans ' +
+            'bien avant les satellites.',
           domaines: ['Navigation', 'Astronomie'],
           image: {
             src: '/images/application/sextant.jpg',
@@ -1626,13 +1639,13 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'historique',
           titre: 'Pourquoi la loi des cosinus porte le nom d\'Al-Kashi',
           text:
-            'Ghiyath al-Din Jamshid al-Kashi, astronome et mathématicien du 15e siècle à ' +
-            'l\'observatoire de Samarcande (actuel Ouzbékistan), est le premier à énoncer et ' +
-            'démontrer clairement cette relation entre les trois côtés d\'un triangle et le ' +
-            'cosinus d\'un angle — d\'où son nom, encore utilisé aujourd\'hui dans les pays ' +
-            'francophones. Al-Kashi est aussi réputé pour avoir calculé π avec 16 décimales ' +
-            'exactes, un record resté inégalé pendant plus de 150 ans, en travaillant ' +
-            'uniquement avec des polygones à des centaines de millions de côtés.',
+            'Ghiyath al-Din Jamshid al-Kashi est un astronome et mathématicien du 15e siècle. Il ' +
+            'travaille à l\'observatoire de Samarcande, dans l\'actuel Ouzbékistan. Il est le premier à ' +
+            'énoncer et démontrer clairement cette relation. Elle relie les trois côtés d\'un triangle ' +
+            'et le cosinus d\'un angle. D\'où son nom, encore utilisé aujourd\'hui dans les pays ' +
+            'francophones. Al-Kashi a aussi calculé π avec 16 décimales exactes. Ce record est resté ' +
+            'imbattu pendant plus de 150 ans. Il a travaillé uniquement avec des polygones à des ' +
+            'centaines de millions de côtés.',
           image: {
             src: '/images/historique/al-kashi.jpg',
             alt: 'Page manuscrite du Miftah al-Hisab d\'Al-Kashi',
@@ -1643,9 +1656,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Elle est utile dès que tu connais **2 côtés et l\'angle compris** entre eux (SAS). ' +
-            'Ou les **3 côtés** (SSS, en isolant le cosinus). Pythagore n\'en est qu\'un cas ' +
-            'particulier : si Â = 90°, alors cos Â = 0, et la formule redevient $a^2=b^2+c^2$.',
+            'Elle sert quand tu connais **2 côtés et l\'angle compris** entre eux (SAS). L\'angle ' +
+            'compris est l\'angle placé entre ces deux côtés. Elle sert aussi avec les **3 côtés** ' +
+            '(SSS), en isolant le cosinus. Pythagore n\'en est qu\'un cas particulier. Si Â = 90°, ' +
+            'alors cos Â = 0, et la formule redevient $a^2=b^2+c^2$.',
         },
         { kind: 'subheading', text: 'D\'où vient la loi des cosinus ?' },
         {
@@ -1653,7 +1667,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Place A à l\'origine d\'un repère, et B sur l\'axe horizontal, à distance c. C a ' +
             'alors pour coordonnées (b cos Â ; b sin Â). C\'est exactement M(θ) sur le cercle ' +
-            'trigonométrique (section 1), mais ici de rayon b plutôt que 1.',
+            'trigonométrique (point 1), mais sur un cercle de rayon b au lieu de 1.',
         },
         {
           kind: 'illustration',
@@ -1666,8 +1680,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             angleArcsAt: ['A'],
             sideLabels: { a: 'a', c: 'c' },
             caption:
-              'C = (b cos Â ; b sin Â). Les côtés a et c se lisent alors directement par ' +
-              'Pythagore, et par l\'aire d\'un triangle (base × hauteur, divisé par 2).',
+              'C = (b cos Â ; b sin Â). Les côtés a et c se lisent alors directement. On applique ' +
+              'Pythagore, puis l\'aire d\'un triangle (base × hauteur, divisé par 2).',
           },
         },
         {
@@ -1681,7 +1695,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             { kind: 'para', text: 'Développe : $a^2 = c^2 - 2bc\\cos \\hat{A} + b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A}$' },
             {
               kind: 'para',
-              text: 'Utilise l\'identité fondamentale (section 2) : $b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A} = b^2(\\cos^2 \\hat{A}+\\sin^2 \\hat{A}) = b^2$',
+              text: 'Utilise l\'identité fondamentale (point 2) : $b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A} = b^2(\\cos^2 \\hat{A}+\\sin^2 \\hat{A}) = b^2$',
             },
             { kind: 'para', text: 'Résultat : $a^2 = b^2+c^2-2bc\\cos \\hat{A}$' },
           ],
@@ -1691,12 +1705,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Pourquoi le cercle était indispensable',
           text:
             'Dans cette démonstration, rien n\'oblige Â à être aigu. Si Â est obtus, C passe à ' +
-            'gauche de A, et b cos Â devient négatif — exactement comme cos θ dans le quadrant II ' +
-            'du cercle trigonométrique. C\'est la définition de cos par le cercle (section 1) qui ' +
-            'rend la formule valable pour **tous** les triangles. Le terme $-2bc\\cos\\hat{A}$ ' +
-            'corrige Pythagore : il est négatif si Â est aigu ($a^2 < b^2+c^2$), nul si Â est droit, ' +
-            'positif si Â est obtus ($a^2 > b^2+c^2$) — comme pour la charpente plus bas, où ' +
-            'cos 100° < 0.',
+            'gauche de A, et b cos Â devient négatif. C\'est comme cos θ dans le quadrant II du cercle ' +
+            'trigonométrique. C\'est la définition de cos par le cercle (point 1) qui rend la formule ' +
+            'valable pour **tous** les triangles. Le terme $-2bc\\cos\\hat{A}$ corrige Pythagore. Il ' +
+            'est négatif si Â est aigu ($a^2 < b^2+c^2$), nul si Â est droit. Il est positif si Â est ' +
+            'obtus ($a^2 > b^2+c^2$), comme pour la charpente plus bas, où cos 100° < 0.',
         },
         {
           kind: 'atelier',
@@ -1704,21 +1717,21 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Manipule toi-même : un triangle qui se déforme',
           caption:
             'Fais glisser les sommets du triangle. Les trois rapports $\\dfrac{a}{\\sin\\hat{A}}$, $\\dfrac{b}{\\sin\\hat{B}}$ ' +
-            'et $\\dfrac{c}{\\sin\\hat{C}}$ restent toujours égaux, et égaux au diamètre du cercle ' +
-            'circonscrit. Al-Kashi apparaît comme un Pythagore corrigé : le terme ' +
-            '$-2bc\\cos\\hat{A}$ est négatif si Â est aigu, nul si Â est droit, positif si Â est obtus. Le ' +
+            'et $\\dfrac{c}{\\sin\\hat{C}}$ restent toujours égaux. Ils sont égaux au diamètre du cercle ' +
+            'circonscrit, le cercle qui passe par les trois sommets. Al-Kashi apparaît comme un ' +
+            'Pythagore corrigé. Le terme $-2bc\\cos\\hat{A}$ est négatif si Â est aigu, nul si Â est ' +
+            'droit, positif si Â est obtus. Le ' +
             'réglage de départ est le triangle de l\'exemple SSS ($a = 7$, $b = 5$, $c = 8$).',
         },
         {
           kind: 'piege',
           label: 'Après Al-Kashi, ne pas retomber dans l\'ambiguïté',
           text:
-            'Une fois un côté trouvé par Al-Kashi (cas SAS), tu es peut-être tenté de basculer ' +
-            'sur la loi des sinus pour calculer un angle restant. Ne le fais pas ! arcsin ' +
-            'renvoie **deux** angles possibles (un aigu, un obtus), et rien ne dit lequel est ' +
-            'le bon — la calculatrice, elle, ne te montre que l\'aigu. Le plus sûr : réutilise ' +
-            '**Al-Kashi** une seconde fois, résolu en cosinus. cos⁻¹ couvre tout ]0° ; 180°[ : ' +
-            'aucune ambiguïté possible.',
+            'Imagine que tu as trouvé un côté par Al-Kashi (cas SAS). Tu es peut-être tenté de passer ' +
+            'à la loi des sinus pour calculer un angle restant. Ne le fais pas ! Le sinus donne ' +
+            '**deux** angles possibles : un aigu et un obtus. Rien ne dit lequel est le bon, et la ' +
+            'calculatrice ne te montre que l\'aigu. Le plus sûr : réutilise **Al-Kashi** une seconde ' +
+            'fois, résolu en cosinus. La touche cos⁻¹ couvre tout ]0° ; 180°[ : un seul angle possible.',
         },
         {
           kind: 'exemple',
@@ -1738,8 +1751,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           items: [
             'Le plus grand côté est toujours opposé au plus grand angle (et le plus petit côté au ' +
               'plus petit angle). Un résultat qui contredit ça cache une erreur.',
-            'L\'angle opposé au **plus petit** côté est forcément aigu : pour lui seul, la loi des ' +
-              'sinus ne présente aucune ambiguïté.',
+            'L\'angle opposé au **plus petit** côté est forcément aigu. Pour cet angle-là, la loi des ' +
+              'sinus donne directement le bon résultat.',
           ],
         },
         {
@@ -1765,20 +1778,20 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               angleArcsAt: ['C'],
               sideLabels: { a: 'a = 3 m', b: 'b = 3 m', c: 'c ≈ 4,6 m' },
               caption:
-                'Les deux arbalétriers (a et b), déjà coupés à 3 m chacun, forment un angle ' +
-                'de 100° au faîtage (C) — fixé par la pente voulue. La loi des cosinus donne ' +
-                "directement la largeur de l'entrait c = AB à construire en bas : " +
-                'c² = 3²+3²−2×3×3×cos100° ≈ 21,1, donc c ≈ 4,6 m.',
+                'Les deux arbalétriers (a et b) sont les poutres en pente, déjà coupées à 3 m chacune. ' +
+                'Ils forment un angle de 100° au faîtage (C), le sommet du toit. Cet angle est fixé par ' +
+                "la pente voulue. La loi des cosinus donne la largeur de l'entrait c = AB, la poutre du bas. " +
+                'Ici, c² = 3²+3²−2×3×3×cos100° ≈ 21,1, donc c ≈ 4,6 m.',
             },
           ],
           text:
-            'Une charpente de toit est un assemblage de triangles — les charpentiers ' +
-            'choisissent cette forme précisément parce qu\'un triangle est rigide ' +
-            '(contrairement à un rectangle, qui peut se déformer). Pour fabriquer chaque ' +
-            'pièce de bois à la bonne longueur avant de monter la charpente, il faut ' +
-            'résoudre ces triangles : connaissant la longueur des deux arbalétriers et ' +
-            'l\'angle qu\'ils forment au faîtage (fixé par la pente voulue), la loi des cosinus ' +
-            'donne directement la longueur de l\'entrait, sans avoir à mesurer sur place.',
+            'Une charpente de toit est un assemblage de triangles. Les charpentiers choisissent ' +
+            'cette forme parce qu\'un triangle est rigide : il ne se déforme pas, contrairement à un ' +
+            'rectangle. Il faut couper chaque pièce de bois à la bonne longueur avant de monter la ' +
+            'charpente. Pour cela, on résout ces triangles. On connaît la longueur des deux ' +
+            'arbalétriers (les poutres en pente). On connaît aussi l\'angle qu\'ils forment au faîtage, ' +
+            'le sommet du toit. Cet angle est fixé par la pente voulue. La loi des cosinus donne alors ' +
+            'la longueur de l\'entrait, la poutre du bas, sans mesurer sur place.',
           domaines: ['Architecture', 'Construction'],
           image: {
             src: '/images/application/charpente.jpg',
@@ -1811,7 +1824,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             {
               kind: 'para',
               text:
-                'La hauteur au-dessus de [AB], c\'est l\'ordonnée de C : elle vaut b sin Â. ' +
+                'La hauteur au-dessus de [AB], c\'est l\'ordonnée de C, sa deuxième coordonnée : elle vaut b sin Â. ' +
                 'C\'est exactement la hauteur du triangle issue de C.',
             },
             { kind: 'para', text: '$\\text{Aire} = \\dfrac{\\text{base} \\times \\text{hauteur}}{2} = \\dfrac{c \\cdot b\\sin\\hat{A}}{2} = \\dfrac{1}{2}\\,bc\\sin\\hat{A}$' },
@@ -1822,30 +1835,30 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Pourquoi ça marche sans tracer la hauteur ?',
           text:
             'Dans un triangle rectangle, tu sais déjà que sin θ = opposé/hypoténuse, donc ' +
-            'opposé = hypoténuse × sin θ. C\'est exactement ce qui se passe ici : b sin Â, ' +
-            'c\'est la hauteur du triangle ABC issue de C — sinus la calcule directement, sans ' +
-            'avoir besoin de la tracer ni de mesurer quoi que ce soit en plus.',
+            'opposé = hypoténuse × sin θ. C\'est exactement ce qui se passe ici : la longueur b sin Â est la ' +
+            'hauteur du triangle ABC issue de C. Le sinus la calcule directement. Pas besoin de la ' +
+            'tracer, ni de mesurer quoi que ce soit en plus.',
         },
         {
           kind: 'rappel',
           label: 'Pour aller plus loin — la formule de Héron',
           items: [
             'Avec les 3 côtés seulement : $\\text{Aire} = \\sqrt{p(p-a)(p-b)(p-c)}$, où ' +
-              '$p = \\dfrac{a+b+c}{2}$ est le demi-périmètre.',
-            'Exemple : a = 7, b = 5, c = 8 donne p = 10 et ' +
-              '$\\text{Aire} = \\sqrt{10 \\cdot 3 \\cdot 5 \\cdot 2} = \\sqrt{300} = 10\\sqrt{3} \\approx 17{,}32$ — ' +
-              'la même valeur que $\\dfrac{1}{2} \\cdot 5 \\cdot 8 \\cdot \\sin 60°$.',
+              '$p = \\dfrac{a+b+c}{2}$ est le demi-périmètre (la moitié du périmètre).',
+            'Exemple : a = 7, b = 5 et c = 8 donnent p = 10 et ' +
+              '$\\text{Aire} = \\sqrt{10 \\cdot 3 \\cdot 5 \\cdot 2} = \\sqrt{300} = 10\\sqrt{3} \\approx 17{,}32$. ' +
+              'C\'est la même valeur que $\\dfrac{1}{2} \\cdot 5 \\cdot 8 \\cdot \\sin 60°$.',
           ],
         },
         {
           kind: 'attention',
           label: 'Retrouver un angle à partir de l\'aire : deux réponses',
           text:
-            'Si on connaît deux côtés et l\'aire, la formule donne le sinus de l\'angle compris : ' +
+            'Tu connais deux côtés et l\'aire ? La formule donne le sinus de l\'angle compris : ' +
             '$\\sin \\hat{C} = \\dfrac{2 \\cdot \\text{Aire}}{ab}$. Or un angle et son supplémentaire ont le ' +
-            'même sinus : $\\hat{C}$ et $180° - \\hat{C}$ conviennent tous les deux (deux triangles différents), ' +
-            'sauf si $\\sin \\hat{C} = 1$, où seul l\'angle droit convient. La touche sin⁻¹ de la calculatrice ' +
-            'ne donne que l\'angle aigu.',
+            'même sinus. Donc $\\hat{C}$ et $180° - \\hat{C}$ conviennent tous les deux : deux triangles ' +
+            'différents. Seule exception : si $\\sin \\hat{C} = 1$, seul l\'angle droit convient. La touche ' +
+            'sin⁻¹ de la calculatrice ne donne que l\'angle aigu.',
         },
         {
           kind: 'illustration',
@@ -1884,18 +1897,19 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               { cx: 0, cy: 0, fromDeg: 0, toDeg: 125, radiusPx: 18, tone: 'good' },
             ],
             caption:
-              'Deux triangles de côtés CA = b = 6 et CB = CB′ = a = 5 : l\'angle en C vaut Ĉ = 55° dans CAB ' +
-              '(orange), 180° − Ĉ = 125° dans CAB′ (vert). B et B′ sont à la même hauteur ' +
-              '$h = a\\sin\\hat{C}$ au-dessus de (CA), donc les deux aires sont égales : ' +
+              'Deux triangles de côtés CA = b = 6 et CB = CB′ = a = 5. L\'angle en C vaut Ĉ = 55° dans CAB ' +
+              '(orange), et 180° − Ĉ = 125° dans CAB′ (vert). B et B′ sont à la même hauteur ' +
+              '$h = a\\sin\\hat{C}$ au-dessus de (CA). Les deux aires sont donc égales : ' +
               '$\\dfrac{1}{2} \\cdot 6 \\cdot 5 \\cdot \\sin 55° \\approx 12{,}29$.',
           },
         },
         {
           kind: 'para',
           text:
-            '**Aire d\'un quadrilatère.** Une diagonale le découpe en deux triangles : son aire est la somme ' +
-            'de leurs aires. S\'il manque un côté à l\'un des triangles (souvent la diagonale elle-même), on ' +
-            'le calcule d\'abord dans l\'autre triangle, avec Al-Kashi.',
+            '**Aire d\'un quadrilatère.** Une diagonale découpe cette figure à quatre côtés en deux ' +
+            'triangles. Son aire est la somme de leurs aires. Il manque parfois un côté à l\'un des ' +
+            'triangles, souvent la diagonale elle-même. On le calcule alors d\'abord dans l\'autre ' +
+            'triangle, avec Al-Kashi.',
         },
         {
           kind: 'illustration',
@@ -1926,15 +1940,15 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             ],
             angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 70, radiusPx: 28, label: '70°', tone: 'accent' }],
             caption:
-              'La diagonale [BD] (pointillés) découpe ABCD en deux triangles : ABD (orange), dont on connaît ' +
-              'deux côtés et l\'angle compris, et BCD (vert), dont il manque le côté BD — calculé d\'abord dans ABD.',
+              'La diagonale [BD] (pointillés) découpe ABCD en deux triangles. Pour ABD (orange), on connaît ' +
+              'deux côtés et l\'angle compris. Pour BCD (vert), il manque le côté BD : on le calcule d\'abord dans ABD.',
           },
         },
         {
           kind: 'exemple',
           badge: 'aire d\'un quadrilatère — une diagonale, deux triangles',
           formula:
-            'Le quadrilatère convexe ABCD a pour côtés AB = 6, AD = 5, BC = 4 et CD = 5, avec ' +
+            'Le quadrilatère convexe (sans creux) ABCD a pour côtés AB = 6, AD = 5, BC = 4 et CD = 5, avec ' +
             '$\\hat{A} = 70°$. Calcule son aire.',
           steps: [
             { tag: 'découper par la diagonale [BD]', text: '$\\text{Aire}(ABCD) = \\text{Aire}(ABD) + \\text{Aire}(BCD)$' },
@@ -1961,9 +1975,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           tag: 'quelle-loi-widget',
           label: 'Manipule toi-même : quelle loi ?',
           caption:
-            'Un triangle, trois données : quelle méthode choisis-tu ? Somme des angles et ' +
-            'loi des sinus, Al-Kashi pour un côté, Al-Kashi résolue en cosinus, ou loi des ' +
-            'sinus avec le cas ambigu. Un seul essai, puis la résolution complète s\'affiche ' +
+            'Un triangle, trois données : quelle méthode choisis-tu ? Choisis entre : somme des ' +
+            'angles et loi des sinus, Al-Kashi pour un côté, Al-Kashi résolue en cosinus. Ou bien : loi ' +
+            'des sinus avec le cas ambigu. Un seul essai, puis la résolution complète s\'affiche ' +
             'pas à pas.',
         },
         {
@@ -1983,21 +1997,21 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
                 angleAtB: 'θ₂',
               },
               caption:
-                'La distance d entre les deux appareils photo est connue, et chaque photo ' +
+                'La distance d entre les deux appareils photo est connue. Chaque photo ' +
                 'donne un angle de visée (θ₁, θ₂) vers le même point. Le triangle ' +
-                "appareil1–appareil2–point est donc entièrement déterminé (AAS) : la loi des " +
-                'sinus calcule sa position exacte — répétée pour des millions de points.',
+                "appareil1–appareil2–point est donc entièrement connu (AAS). La loi des " +
+                'sinus calcule la position exacte du point. On répète ce calcul pour des millions de points.',
             },
           ],
           text:
-            'La photogrammétrie reconstruit un modèle 3D d\'un objet ou d\'un bâtiment à ' +
-            'partir de plusieurs photos prises sous des angles différents — la même ' +
-            'technique qui numérise aujourd\'hui des sites archéologiques ou des décors de ' +
-            'jeux vidéo. Le principe : chaque point visible sur au moins deux photos ' +
-            'appartient à un triangle dont on connaît la position des deux appareils photo ' +
-            '(les sommets) et les angles de visée. En résolvant ce triangle avec les lois ' +
-            'vues dans cette section, le logiciel calcule la position exacte du point en 3D ' +
-            '— répété des millions de fois, cela reconstruit la forme entière de l\'objet.',
+            'La photogrammétrie reconstruit un modèle 3D d\'un objet ou d\'un bâtiment à partir de ' +
+            'plusieurs photos. Ces photos sont prises sous des angles différents. Cette technique ' +
+            'numérise aujourd\'hui des sites archéologiques ou des décors de jeux vidéo. Le principe : ' +
+            'chaque point visible sur au moins deux photos est le sommet d\'un triangle. On connaît les ' +
+            'deux autres sommets, les positions des deux appareils photo, et les angles de visée. Le ' +
+            'logiciel résout ce triangle avec les lois vues dans ce point. Il calcule ainsi la position ' +
+            'exacte du point en 3D. Répété des millions de fois, cela reconstruit la forme entière de ' +
+            'l\'objet.',
           domaines: ['Informatique', 'Imagerie 3D'],
         },
         {
@@ -2005,7 +2019,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           title: 'Triangle quelconque',
           generatorId: 'gen19',
           description: [
-            'Retrouve un côté ou un angle manquant — loi des sinus ou Al-Kashi, selon les ' +
+            'Retrouve un côté ou un angle manquant, avec la loi des sinus ou Al-Kashi selon les ' +
               'données. Puis calcule l\'aire avec ½·a·b·sin Ĉ.',
           ],
           chantier: '4e',
@@ -2015,23 +2029,24 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'methode',
           label: 'Résoudre complètement un triangle',
           items: [
-            'Repère la configuration des trois données : 2 angles et 1 côté, 2 côtés et l\'angle ' +
-              'compris, 3 côtés, ou 2 côtés et un angle non compris.',
-            '**2 angles et 1 côté** : le troisième angle par la somme des angles, puis chaque côté ' +
-              'par la loi des sinus, avec le côté donné et l\'angle qui lui fait face.',
-            '**2 côtés et l\'angle compris** : le troisième côté par Al-Kashi, puis le **plus grand** ' +
-              'des deux angles restants par Al-Kashi (il fait face au plus grand côté), puis le dernier ' +
-              'par la somme des angles.',
-            '**3 côtés** : commence par le **plus grand angle** (face au plus grand côté), par ' +
-              'Al-Kashi résolue en cosinus ; puis un deuxième angle ; le dernier par la somme.',
-            '**2 côtés et un angle non compris**, quand l\'angle donné fait face au **plus grand** des ' +
-              'deux côtés : un seul triangle. Loi des sinus pour l\'angle qui fait face à l\'autre côté ' +
-              '(il est aigu), puis la somme des angles, puis le dernier côté.',
+            'Regarde quelles sont les trois données. Quatre cas : 2 angles et 1 côté ; 2 côtés et ' +
+              'l\'angle compris ; 3 côtés ; 2 côtés et un angle non compris.',
+            '**2 angles et 1 côté** : trouve le troisième angle par la somme des angles. Puis trouve ' +
+              'chaque côté par la loi des sinus, avec le côté donné et l\'angle qui lui fait face.',
+            '**2 côtés et l\'angle compris** : trouve le troisième côté par Al-Kashi. Puis trouve par ' +
+              'Al-Kashi le **plus grand** des deux angles restants : il fait face au plus grand côté. ' +
+              'Trouve le dernier par la somme des angles.',
+            '**3 côtés** : commence par le **plus grand angle**, face au plus grand côté. Trouve-le par ' +
+              'Al-Kashi résolue en cosinus. Puis trouve un deuxième angle, et le dernier par la somme.',
+            '**2 côtés et un angle non compris** : regarde si l\'angle donné fait face au **plus grand** ' +
+              'des deux côtés. Dans ce cas, il y a un seul triangle. Utilise la loi des sinus pour ' +
+              'l\'angle qui fait face à l\'autre côté : il est aigu. Puis applique la somme des angles, et ' +
+              'trouve le dernier côté.',
             'Pourquoi le plus grand angle d\'abord, par Al-Kashi ? C\'est le seul angle qui peut être ' +
-              'obtus, et $\\sin^{-1}$ ne renvoie jamais un angle obtus : la calculatrice donnerait ' +
+              'obtus. Or $\\sin^{-1}$ ne renvoie jamais un angle obtus : la calculatrice donnerait ' +
               '$180^\\circ - x$ au lieu de $x$. Le cosinus, lui, distingue aigu et obtus.',
-            'Contrôle : recalcule autrement l\'angle obtenu par la somme (par Al-Kashi) ; tu dois ' +
-              'retrouver la même valeur. Calculatrice en degrés, sans arrondir les valeurs intermédiaires.',
+            'Contrôle : recalcule par Al-Kashi l\'angle obtenu par la somme. Tu dois retrouver la même ' +
+              'valeur. Calculatrice en degrés, sans arrondir les valeurs intermédiaires.',
           ],
         },
         {
@@ -2051,8 +2066,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           title: 'Cas ambigu : 0, 1 ou 2 triangles ?',
           generatorId: 'gen74',
           description: [
-            'Deux côtés et un angle non compris : calcule sin B̂, garde ou écarte les candidats ' +
-              'B̂ et 180° − B̂, décide combien de triangles existent, puis calcule le côté c de ' +
+            'Deux côtés et un angle non compris : calcule sin B̂. Garde ou écarte les candidats ' +
+              'B̂ et 180° − B̂, et décide combien de triangles existent. Puis calcule le côté c de ' +
               'chacun. L\'arc de compas de la correction montre pourquoi.',
           ],
           chantier: '4e',
@@ -2063,8 +2078,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           title: 'Aire d\'un triangle quelconque',
           generatorId: 'gen75',
           description: [
-            'Calcule une aire avec ½·a·b·sin Ĉ, retrouve un côté ou l\'angle compris à partir de ' +
-              'l\'aire (attention aux deux amplitudes possibles), découpe un quadrilatère par une ' +
+            'Calcule une aire avec ½·a·b·sin Ĉ. Retrouve un côté ou l\'angle compris à partir de ' +
+              'l\'aire : attention aux deux angles possibles. Découpe un quadrilatère par une ' +
               'diagonale, ou applique la formule de Héron.',
           ],
           chantier: '4e',
@@ -2075,9 +2090,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           title: 'Le détective d\'erreurs',
           generatorId: 'gen81',
           description: [
-            'Un élève a résolu un triangle, mais une ligne de sa copie est fausse : angle obtus ' +
-              'oublié, calculatrice en radians, arrondi trop tôt, côté mal associé, Al-Kashi mal ' +
-              'recopié ou second triangle oublié. Trouve la ligne, nomme l\'erreur et corrige.',
+            'Un élève a résolu un triangle, mais une ligne de sa copie est fausse. Ce peut être un ' +
+              'angle obtus oublié, la calculatrice en radians, un arrondi trop tôt ou un côté mal ' +
+              'associé. Ou encore Al-Kashi mal recopié, ou un second triangle oublié. Trouve la ligne, ' +
+              'nomme l\'erreur et corrige.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 81. Le détective d\'erreurs »',
@@ -2092,7 +2108,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       titreCourt: 'Triangles liés',
       partie: 'Les triangles quelconques',
       essentiel: [
-        'Triangulation : on résout d\'abord un triangle **pont**, entièrement résoluble avec les données, puis on transfère un côté ou un angle vers le triangle **cible**, qui contient la grandeur cherchée.',
+        'Triangulation : on résout d\'abord un triangle **pont**, qu\'on peut résoudre en entier avec les données. Puis on transfère un côté ou un angle vers le triangle **cible**, qui contient la grandeur cherchée.',
         'Résultante de deux forces qui font l\'angle θ : l\'angle intérieur du triangle vaut $180^{\\circ} - \\theta$, donc $F_R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos(180^{\\circ} - \\theta)$.',
         'Avant d\'appliquer une loi, traduis chaque angle de l\'énoncé (cap, élévation, dépression) en **angle intérieur** du triangle.',
       ],
@@ -2115,22 +2131,22 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Sur le terrain, tu ne peux pas toujours mesurer directement le côté qui ' +
-            't\'intéresse — une hauteur, une distance entre deux points inaccessibles… La ' +
-            '**triangulation** contourne ce problème, avec **deux triangles**. D\'abord, un ' +
-            'triangle **pont**, entièrement résoluble avec les données de l\'énoncé. Tu en ' +
-            'tires un côté ou un angle (parfois plusieurs valeurs). Ces valeurs deviennent des ' +
-            'données du triangle **cible** : celui qui contient la grandeur demandée, résolu à ' +
-            'la fin (loi des sinus, Al-Kashi, ou simple trigonométrie s\'il est rectangle).',
+            'Sur le terrain, tu ne peux pas toujours mesurer directement le côté qui t\'intéresse. ' +
+            'C\'est le cas d\'une hauteur, ou d\'une distance entre deux points inaccessibles. La ' +
+            '**triangulation** contourne ce problème, avec **deux triangles**. D\'abord, un triangle ' +
+            '**pont**, qu\'on peut résoudre en entier avec les données de l\'énoncé. Tu en tires un ' +
+            'côté ou un angle (parfois plusieurs valeurs). Ces valeurs deviennent des données du ' +
+            'triangle **cible**. C\'est celui qui contient la grandeur demandée : tu le résous à la ' +
+            'fin. Utilise la loi des sinus, Al-Kashi, ou la simple trigonométrie s\'il est rectangle.',
         },
         {
           kind: 'intuition',
           label: 'Tu connais déjà ce principe',
           text:
-            'C\'est le même principe que ton GPS, ou que les géomètres sur le terrain : ' +
-            'impossible de mesurer directement une distance ou une hauteur inaccessible, mais ' +
-            'en combinant les angles vus depuis deux points connus, la trigonométrie la ' +
-            'retrouve quand même — sans bouger de mesure directe.',
+            'C\'est le même principe que ton GPS, ou que les géomètres sur le terrain. On ne peut pas ' +
+            'mesurer directement une distance ou une hauteur inaccessible. Mais on combine les angles ' +
+            'vus depuis deux points connus. La trigonométrie retrouve alors cette distance, sans la ' +
+            'mesurer directement.',
         },
         {
           kind: 'methode',
@@ -2141,13 +2157,13 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               'comme côté connu du triangle cible, dont les 2 autres angles sont déjà donnés ' +
               'par l\'énoncé.',
             '**Angle partagé** — depuis un même point O, on vise un repère M de hauteur connue, ' +
-              'puis le sommet T. Le triangle pont OFM, rectangle, donne OM. La différence des deux ' +
-              'visées donne l\'angle en O du triangle cible OMT ; une seconde hypothèse propre au ' +
-              'contexte (la verticalité du support) ferme le triangle.',
+              'puis le sommet T. Le triangle pont OFM, rectangle, donne OM. La ' +
+              'différence des deux visées donne l\'angle en O du triangle cible OMT. Une seconde ' +
+              'information, propre au contexte, ferme le triangle : ici, le support est vertical.',
             '**Sommet partagé** — les deux triangles ont un sommet commun O, et le même angle ' +
-              'en O (deux trajectoires qui partent du même point, par exemple). Dans le triangle ' +
-              'pont OAB, calcule l\'angle en O et les deux côtés qui en partent, OA et OB. ' +
-              'Retranche à chacun la distance déjà parcourue : tu obtiens les deux côtés OC et ' +
+              'en O. C\'est le cas de deux trajets qui partent du même point, par exemple. Dans le ' +
+              'triangle pont OAB, calcule l\'angle en O et les deux côtés qui en partent, OA et OB. ' +
+              'Retranche à chacun la distance qui reste à parcourir. Tu obtiens les deux côtés OC et ' +
               'OD du triangle cible OCD. Avec l\'angle en O, compris entre eux, Al-Kashi donne ' +
               'le troisième côté.',
           ],
@@ -2183,7 +2199,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             ],
             caption:
               'côté partagé : la diagonale [AC] (en orange) appartient aux deux triangles. Le ' +
-              'triangle pont ABC (gris) donne AC par Al-Kashi ; le triangle cible ACD (vert) ' +
+              'triangle pont ABC (gris) donne AC par Al-Kashi. Le triangle cible ACD (vert) ' +
               'donne ensuite CD par la loi des sinus.',
           },
         },
@@ -2192,7 +2208,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           badge: 'terrain ABCD, côté partagé',
           formula:
             'Un terrain a la forme du quadrilatère ABCD. La diagonale [AC] le partage en deux ' +
-            'triangles. On mesure AB = 12 m, BC = 15 m et $\\widehat{ABC} = 80°$, ainsi que ' +
+            'triangles. On mesure AB = 12 m, BC = 15 m et $\\widehat{ABC} = 80°$. On mesure aussi ' +
             '$\\widehat{CAD} = 45°$ et $\\widehat{ACD} = 60°$. Calcule la longueur du côté [CD].',
           steps: [
             { tag: 'triangle pont ABC — Al-Kashi', text: '$AC^2 = 12^2 + 15^2 - 2 \\times 12 \\times 15 \\times \\cos 80° \\approx 306{,}49$, donc $AC \\approx 17{,}51$ m' },
@@ -2231,7 +2247,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             rightAngleMarkers: [{ vertex: { x: 16.485, y: 0 }, arm1: { x: 15, y: 0 }, arm2: { x: 16.485, y: 1.5 } }],
             caption:
               'angle partagé : depuis O, on vise le repère M (20°) puis le sommet T (50°). Le ' +
-              'triangle pont OFM, rectangle en F, donne OM ; le triangle cible OMT (vert) a un ' +
+              'triangle pont OFM, rectangle en F, donne OM. Le triangle cible OMT (vert) a un ' +
               'angle de 50° − 20° = 30° en O.',
           },
         },
@@ -2239,9 +2255,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'exemple',
           badge: 'mât, angle partagé depuis un seul point',
           formula:
-            'Depuis un point O, on vise un repère M situé à 6 m de hauteur sur un mât vertical ' +
-            '(angle d\'élévation 20°), puis le sommet T du mât (angle d\'élévation 50°). Calcule ' +
-            'la hauteur totale du mât.',
+            'Depuis un point O, on vise un repère M situé à 6 m de hauteur sur un mât vertical. Son ' +
+            'angle d\'élévation, mesuré depuis l\'horizontale, vaut 20°. On vise ensuite le sommet T du ' +
+            'mât : angle d\'élévation 50°. Calcule la hauteur totale du mât.',
           steps: [
             { tag: 'triangle pont OFM, rectangle en F', text: '$OM = \\dfrac{6}{\\sin 20°} \\approx 17{,}54$ m' },
             { tag: 'triangle cible OMT — angles', text: 'en O : 50° − 20° = 30° ; en M : 90° + 20° = 110° (F, M, T alignés sur la verticale) ; en T : 180° − 30° − 110° = 40°' },
@@ -2255,7 +2271,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           badge: 'hauteur inaccessible, deux visées depuis deux points',
           formula:
             'Depuis A, l\'angle d\'élévation vers le sommet S vaut α = 28°. On s\'approche de ' +
-            'd = 40 m (point B, aligné avec A et le pied F) : l\'angle d\'élévation vaut alors β = 52°.',
+            'd = 40 m, jusqu\'au point B, aligné avec A et le pied F. L\'angle d\'élévation vaut alors β = 52°.',
           steps: [
             { tag: 'triangle pont ABS (quelconque) — angle en S', text: 'Ŝ = β − α = 52° − 28° = 24°' },
             { tag: 'angle en B (dans le triangle ABS)', text: '180° − β = 180° − 52° = 128° (angle en A = α = 28°, somme = 180° ✓)' },
@@ -2271,7 +2287,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             labels: { A: 'A', B: 'B', F: 'F', S: 'S', distanceLabel: 'd = 40 m', heightLabel: 'h', angleAtA: 'α', angleAtB: 'β' },
             caption:
               'deux visées depuis deux points : la différence β − α donne l\'angle en S du ' +
-              'triangle pont ABS, résolu par la loi des sinus. Le triangle cible BFS, ' +
+              'triangle pont ABS. On le résout par la loi des sinus. Le triangle cible BFS, ' +
               'rectangle, donne ensuite h.',
           },
         },
@@ -2281,9 +2297,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Manipule toi-même : la triangulation',
           caption:
             'Mesure une hauteur inaccessible avec deux triangles liés. Le triangle pont, en ' +
-            'violet, se résout d\'abord avec les données ; il transmet un côté au triangle ' +
+            'violet, se résout d\'abord avec les données. Il transmet un côté au triangle ' +
             'cible, en orange, qui contient la grandeur cherchée. Compare les deux ' +
-            'configurations : un seul point d\'observation et un repère de hauteur connue, ' +
+            'situations : un seul point d\'observation et un repère de hauteur connue, ' +
             'ou deux visées depuis deux points. Les réglages de départ reproduisent les ' +
             'exemples ci-dessus.',
         },
@@ -2316,7 +2332,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 70, radiusPx: 22, label: '70°', tone: 'accent' }],
             caption:
               'sommet partagé : le triangle pont OAB et le triangle cible OCD ont le même ' +
-              'sommet O et le même angle en O. C et D sont les positions des navires, ' +
+              'sommet O. Ils ont aussi le même angle en O. C et D sont les positions des navires, ' +
               'à 10 km de A et à 8 km de B.',
           },
         },
@@ -2348,10 +2364,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'astuce',
           label: 'Repérer le triangle cible',
           text:
-            'La grandeur finale demandée par l\'énoncé — une hauteur, une distance, une aire — ' +
-            'appartient presque toujours au triangle **cible**. C\'est celui qui n\'est pas ' +
-            'directement mesurable. Pars de cette grandeur, et remonte jusqu\'au triangle ' +
-            'pont : ça t\'aide à choisir dans quel ordre résoudre les deux triangles.',
+            'La grandeur demandée par l\'énoncé (une hauteur, une distance, une aire) est presque ' +
+            'toujours dans le triangle **cible**. C\'est celui qu\'on ne peut pas mesurer directement. ' +
+            'Pars de cette grandeur, et remonte jusqu\'au triangle pont. Ça t\'aide à choisir dans ' +
+            'quel ordre résoudre les deux triangles.',
         },
         {
           kind: 'entrainement',
@@ -2359,8 +2375,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           generatorId: 'gen58',
           description: [
             'Résous un triangle pont (rectangle ou quelconque). Transfère un côté ou un angle ' +
-              'vers un triangle cible, dans 11 contextes différents (terrains, hauteurs ' +
-              'inaccessibles, câble, falaise, navires, randonneurs, avions...). Puis interprète le résultat.',
+              'vers un triangle cible. Il y a 11 contextes différents : terrains, hauteurs ' +
+              'inaccessibles, câble, falaise, navires, randonneurs, avions... Puis interprète le résultat.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 58. Triangles liés »',
@@ -2372,13 +2388,15 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Les mêmes outils servent en physique. Deux forces (ou deux vitesses : la vitesse ' +
-            'propre d\'un bateau et le courant, celle d\'un avion et le vent) qui partent d\'un même ' +
-            'point O s\'additionnent par la **règle du parallélogramme**, que ' +
-            '[[4e/calcul-vectoriel#additionGeometrique]] reprend en détail : la résultante $\\vec{F_R} = \\vec{F_1} + \\vec{F_2}$ est la diagonale [OC] ' +
-            'du parallélogramme construit sur $\\vec{F_1}$ et $\\vec{F_2}$. En reportant ' +
-            '$\\vec{F_2}$ à l\'extrémité de $\\vec{F_1}$, on obtient le triangle OAC, de côtés ' +
-            '$F_1$, $F_2$ et $F_R$ : c\'est lui qu\'on résout, avec Al-Kashi ou la loi des sinus.',
+            'Les mêmes outils servent en physique. Prends deux forces qui partent d\'un même point O. ' +
+            'Ça marche aussi avec deux vitesses. Par exemple, la vitesse propre d\'un bateau (sa ' +
+            'vitesse dans l\'eau) et celle du courant. Ou la vitesse d\'un avion et celle du vent. Ces ' +
+            'forces s\'additionnent par la **règle du parallélogramme**, que ' +
+            '[[4e/calcul-vectoriel#additionGeometrique]] reprend en détail. Leur somme s\'appelle la ' +
+            '**résultante** : c\'est la force totale. La résultante $\\vec{F_R} = \\vec{F_1} + \\vec{F_2}$ ' +
+            'est la diagonale [OC] du parallélogramme construit sur $\\vec{F_1}$ et $\\vec{F_2}$. ' +
+            'Reporte $\\vec{F_2}$ au bout de $\\vec{F_1}$. Tu obtiens le triangle OAC, de côtés ' +
+            '$F_1$, $F_2$ et $F_R$. C\'est lui qu\'on résout, avec Al-Kashi ou la loi des sinus.',
         },
         {
           kind: 'illustration',
@@ -2419,8 +2437,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Piège — l\'angle à mettre dans Al-Kashi',
           text:
             'L\'angle θ donné entre les deux vecteurs, mesuré en O, n\'est **pas** un angle du ' +
-            'triangle OAC. Deux angles consécutifs d\'un parallélogramme sont supplémentaires : ' +
-            'l\'angle en A vaut $180° - \\theta$, et ' +
+            'triangle OAC. Dans un parallélogramme, deux angles qui se suivent sont supplémentaires. ' +
+            'L\'angle en A vaut donc $180° - \\theta$, et ' +
             '$F_R^2 = F_1^2 + F_2^2 - 2 F_1 F_2 \\cos(180° - \\theta)$. Mettre θ directement dans ' +
             'la formule donne la longueur de l\'**autre** diagonale [AB], pas la résultante.',
         },
@@ -2428,13 +2446,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'astuce',
           label: 'Quand c\'est la direction de la résultante qui est imposée',
           text:
-            'Un pilote qui veut suivre une route précise malgré le vent connaît la direction de ' +
-            '$\\vec{v_R}$, mais pas son cap. Dans le triangle formé par le vent, le report de la ' +
-            'vitesse propre et la route, l\'angle en O (entre le vent et la route) est connu ' +
-            'directement : on commence par la **loi des sinus** pour trouver l\'angle entre le cap ' +
-            'et la route. Pour une direction de la résultante, demande l\'angle avec le **plus ' +
-            'grand** des deux vecteurs : il est opposé au plus petit côté, donc toujours aigu, et ' +
-            'l\'arc sinus donne directement la bonne valeur.',
+            'Un pilote veut suivre une route précise malgré le vent. Il connaît la direction de ' +
+            '$\\vec{v_R}$, mais pas son cap, la direction vers laquelle pointe l\'avion. Regarde le ' +
+            'triangle formé par le vent, le report de la vitesse propre et la route. Dans ce ' +
+            'triangle, l\'angle en O, entre le vent et la route, est connu directement. On commence ' +
+            'donc par la **loi des sinus**, pour trouver l\'angle entre le cap et la route. Pour la ' +
+            'direction d\'une résultante, cherche l\'angle avec le **plus grand** des deux vecteurs. ' +
+            'Cet angle est opposé au plus petit côté, donc toujours aigu. La touche sin⁻¹ donne alors ' +
+            'directement la bonne valeur.',
         },
         {
           kind: 'entrainement',
@@ -2442,8 +2461,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           generatorId: 'gen80',
           description: [
             'Bateau et courant, avion et vent, deux remorqueurs, deux personnes qui tirent une ' +
-              'caisse : repère le triangle à résoudre dans le parallélogramme, trouve son angle ' +
-              'intérieur (180° − θ), puis l\'intensité et la direction de la résultante. Variante : ' +
+              'caisse. Repère le triangle à résoudre dans le parallélogramme et trouve son angle ' +
+              'intérieur (180° − θ). Puis calcule l\'intensité et la direction de la résultante. Variante : ' +
               'le cap à prendre pour suivre une route malgré le vent ou le courant.',
           ],
           chantier: '4e',
@@ -2455,9 +2474,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Dans un problème en contexte, les angles de l\'énoncé sont rarement des angles du ' +
             'triangle. Un **cap** se mesure depuis le nord, dans le sens des aiguilles d\'une ' +
-            'montre ; un angle d\'**élévation** ou de **dépression** se mesure depuis ' +
-            'l\'horizontale. Avant d\'appliquer une loi, traduis chaque donnée en **angle ' +
-            'intérieur** du triangle.',
+            'montre. Un angle d\'**élévation** ou de **dépression** se mesure depuis l\'horizontale. On ' +
+            'parle d\'élévation quand on regarde vers le haut, de dépression quand on regarde vers le bas. ' +
+            'Avant d\'appliquer une loi, traduis chaque donnée en **angle intérieur** du triangle. ' +
+            'Un angle intérieur est un angle du triangle lui-même, à l\'un de ses sommets.',
         },
         {
           kind: 'featureTable',
@@ -2501,29 +2521,29 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
               { cx: 3.857, cy: 4.596, fromDeg: 230, toDeg: 330, radiusPx: 26, label: '100°', tone: 'good' },
             ],
             caption:
-              'Deux trajets successifs : cap θ₁ = 40° de A à B, puis cap θ₂ = 120° de B à C, mesurés depuis le ' +
-              'nord (N) dans le sens des aiguilles d\'une montre. L\'écart des caps, 120° − 40° = 80°, est ' +
-              'l\'angle entre le prolongement de [AB] (pointillés) et [BC] ; l\'angle intérieur en B (vert) vaut ' +
-              '180° − 80° = 100°.',
+              'Deux trajets successifs : cap θ₁ = 40° de A à B, puis cap θ₂ = 120° de B à C. Les caps se ' +
+              'mesurent depuis le nord (N), dans le sens des aiguilles d\'une montre. L\'écart des caps, ' +
+              '120° − 40° = 80°, est l\'angle entre le prolongement de [AB] (pointillés) et [BC]. L\'angle ' +
+              'intérieur en B (vert) vaut 180° − 80° = 100°.',
           },
         },
         {
           kind: 'piege',
           label: 'Deux positions possibles',
           text:
-            'Deux côtés et un angle **non compris** (le cas ambigu) : en contexte, le mobile ' +
-            'repéré peut se trouver à **deux endroits**. Calcule les deux angles candidats ' +
-            '($\\hat{B}$ et $180° - \\hat{B}$), les deux distances, puis tranche grâce à ' +
-            'l\'information supplémentaire de l\'énoncé.',
+            'Deux côtés et un angle **non compris**, c\'est le cas ambigu. En contexte, le bateau ou ' +
+            'l\'avion repéré peut alors se trouver à **deux endroits**. Calcule les deux angles ' +
+            'candidats ($\\hat{B}$ et $180° - \\hat{B}$), puis les deux distances. Choisis ensuite ' +
+            'grâce à l\'information en plus donnée par l\'énoncé.',
         },
         {
           kind: 'entrainement',
           title: 'Du texte au triangle',
           generatorId: 'gen77',
           description: [
-            'Traduis un énoncé réaliste en un seul triangle : caps de navigation, angles d\'élévation ' +
-              'ou de dépression, distance inaccessible, parcelle, radar et ses deux positions ' +
-              'possibles. Convertis les angles du texte en angles intérieurs, choisis la loi, ' +
+            'Traduis un énoncé réaliste en un seul triangle. Énoncés : caps de navigation, angles ' +
+              'd\'élévation ou de dépression, distance inaccessible, parcelle, radar et ses deux ' +
+              'positions possibles. Convertis les angles du texte en angles intérieurs, choisis la loi, ' +
               'calcule et réponds avec l\'unité et l\'arrondi demandés.',
           ],
           chantier: '4e',
@@ -2539,7 +2559,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       titreCourt: 'Révision : vrai ou faux',
       partie: 'Les triangles quelconques',
       essentiel: [
-        'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes, dans l\'ordre des sections : un seul essai par question, la justification est toujours révélée.',
+        'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes, dans l\'ordre des points. Un seul essai par question, et la justification est toujours affichée.',
       ],
       enTroisPhrases: [
         'Ce point reprend tout le chapitre : cercle trigonométrique et triangles.',
@@ -2551,9 +2571,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un quiz vrai/faux qui couvre tout ce chapitre. 10 thèmes, dans l\'ordre des sections : un ' +
-            'par section, et un second pour les sections 5 (équations à transformer et rotations), 6 ' +
-            '(aire et cas ambigu) et 7 (forces, caps et visées). Choisis-le librement.',
+            'Un quiz vrai/faux qui couvre tout ce chapitre. Il a 10 thèmes, dans l\'ordre des points : ' +
+            'un par point, plus un second thème pour trois points. Ce sont les points 5 (équations à ' +
+            'transformer et rotations), 6 (aire et cas ambigu) et 7 (forces, caps et visées). ' +
+            'Choisis-le librement.',
         },
         {
           kind: 'entrainement',
@@ -2775,14 +2796,14 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Seulement 1 pour $\\sin$ ou $\\cos$ en $k = \\pm 1$, aucune si $|k| > 1$. Toujours 2 pour ' +
         '$\\tan$.',
       '**Équations à transformer et mouvements circulaires** — isole $\\sin\\alpha$ (ou ' +
-        '$\\cos\\alpha$), pense aux deux racines de $\\sin^2\\alpha = k$, et annule un facteur à la fois ' +
+        '$\\cos\\alpha$). Pense aux deux racines de $\\sin^2\\alpha = k$, et annule un facteur à la fois ' +
         'dans un produit. Un point qui tourne est à la hauteur $h + r\\sin\\theta$, avec $\\theta = ' +
         '\\theta_0 \\pm \\alpha$ selon le sens.',
       '**Triangle quelconque** — loi des sinus $\\dfrac{a}{\\sin\\hat A}=\\dfrac{b}{\\sin\\hat ' +
         'B}=\\dfrac{c}{\\sin\\hat C}$ pour AAS et SSA (cas ambigu : tester $\\hat B$ et $180^\\circ - \\hat ' +
         'B$). Loi des cosinus $a^2=b^2+c^2-2bc\\cos\\hat A$ pour SAS et SSS.',
       '**Aire** — $\\dfrac12\\,ab\\sin\\hat C$ avec deux côtés et l\'angle compris, Héron avec les trois ' +
-        'côtés. Un angle retrouvé à partir de l\'aire a deux amplitudes possibles, $\\hat C$ et ' +
+        'côtés. Un angle retrouvé à partir de l\'aire a deux valeurs possibles, $\\hat C$ et ' +
         '$180^\\circ - \\hat C$. Un quadrilatère se découpe en deux triangles par une diagonale.',
       '**Triangulation** — résous d\'abord le triangle pont. Transfère un côté ou un angle ' +
         'vers le triangle cible, celui qui contient la grandeur demandée. Résous-le par la loi ' +
@@ -2794,8 +2815,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
     checklist: {
       items: [
         'Ai-je bien réduit tout angle donné dans $[0^\\circ\\,;360^\\circ[$ avant de chercher son quadrant ?',
-        'Ai-je gardé le $\\pm$ en isolant $\\cos\\theta$ ou $\\sin\\theta$ ? Ai-je tranché le signe ' +
-          'grâce au quadrant — jamais par réflexe ?',
+        'Ai-je gardé le $\\pm$ en isolant $\\cos\\theta$ ou $\\sin\\theta$ ? Ai-je choisi le signe ' +
+          'grâce au quadrant, jamais par réflexe ?',
         'Après une loi des cosinus, ai-je réutilisé Al-Kashi (pas la loi des sinus) pour l\'angle restant ?',
         'Ma tangente a-t-elle bien exactement 2 solutions sur $[0^\\circ\\,;360^\\circ[$, quelle que ' +
           'soit la valeur de $k$ ?',
@@ -2808,9 +2829,10 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       ],
     },
     forward:
-      'En 5e, le chapitre Trigonométrie reprend ce cercle en radians, en fait des fonctions ' +
+      'En 5e, le chapitre Trigonométrie reprend ce cercle en radians. Il en fait des fonctions ' +
       '(sinusoïdes) et résout les équations sur $\\mathbb{R}$ tout entier, plus seulement sur ' +
       '$[0^\\circ\\,;360^\\circ[$. La loi des sinus, Al-Kashi et le réflexe « quadrant → signe » ' +
-      'restent, eux, des outils de base en géométrie comme en physique (forces, vecteurs, ondes).',
+      'restent des outils de base. Ils servent en géométrie comme en physique (forces, vecteurs, ondes).',
   },
+  lexique: lexiqueCercleTrigonometriqueTriangles,
 }
