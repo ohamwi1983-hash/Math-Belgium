@@ -30,6 +30,11 @@
       "chapitre": "4e/geometrie-dans-espace",
       "themes": ["espace"],
       "exceptions": []
+    },
+    {
+      "chapitre": "4e/equations-inequations-second-degre",
+      "themes": ["fonctions", "equations-second-degre"],
+      "exceptions": []
     }
   ]
 }
