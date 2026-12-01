@@ -6770,3 +6770,30 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   s'inverse), « image » (cette image), « isoler » (plein isolé). Vérifié (build de production, Playwright) : iPhone 13
   aux points 1 et 2, 1 280 px au point 3 — mots soulignés, bulle ouverte, 54 mots dans Réviser, 0 erreur console,
   `scrollWidth` = largeur.
+
+- **4e, Chapitre 7 — Géométrie analytique plane** (`geometrie-analytique-plane`) : **français simple + mots du cours**
+  (01/12/2026, lot « les 6 chapitres de 4e restants »). Mesures avant → après (`controle-lisibilite`) : 13,0 → 10,3 mots
+  par phrase ; phrases de plus de 20 mots 17,8 % (138 / 774) → 1,7 % (18 / 1 032) ; plus de 25 mots 11,1 % → 0 %
+  (aucune exception) ; mots de manuel 20 → 0 ; 10 092 → 10 666 mots (+ 5,7 %). Textes seulement (`structure.mjs` :
+  mêmes ids, blocs, cartes, figures, ateliers, formules bloc par bloc — les nouveaux textes reprennent les formules de
+  l'ancienne chaîne par leur rang, aucune ne pouvait changer) ; seuls écarts non textuels voulus : ligne du tableau
+  « 5 types de données » (« voir point 3 ») et condition du formulaire « côté droit nul ou négatif : pas de cercle ».
+  Badges, labels, `tag`, kickers, titres et `enTroisPhrases` inchangés.
+- Choix : « second membre / les deux membres » → « côté droit de l'égalité / les deux côtés » (cercle, parabole,
+  checklist, formulaire) ; « c'est-à-dire », « réciproquement », « quelconque », « en revanche », « strictement
+  supérieures » (→ « plus grand que »), « ambiguïté », « admet », « sens trigonométrique » (→ « sens inverse des
+  aiguilles d'une montre »), « matérialise », « voirie », « précepteur » remplacés ; majuscules d'insistance (UNE,
+  TOUTES, QUE) → gras minuscule ; « section n » → « point n » (méthodes, atelier, exemple GPS, renvois) ; « Soit / Soient »
+  → « Prends » dans les démonstrations ; une phrase commençant par une lettre minuscule (« p est… ») ou grecque
+  (« θ reste… », « Ω est… ») réécrite (« Le nombre p… », « L'angle θ… », « Le centre Ω… ») : sinon la mesure la colle
+  à la précédente. Ajouts d'explication courts : vecteur directeur, pente (dès le point 1), colinéaires, critère de
+  colinéarité, paramètre, formes implicite / explicite / paramétrique, ordonnée à l'origine, orthogonal, forme
+  primitive et PGCD, ordonnée, demi-axe positif, angle obtus, produit scalaire, sécantes, confondues, système,
+  substitution, combinaison linéaire, mobile / trajectoire, pied, norme, médiatrice / hauteur / médiane, point de
+  concours, équidistant, réunion, hypoténuse, compléter le carré, tangente, axe de la parabole, signé, translation,
+  racine double. Thème de vocabulaire `geometrie-analytique` ajouté à `vocabulaire-cours.json` (34 mots).
+- **Lexique** : `src/content/lexiques/4e/geometrie-analytique-plane.ts`, 50 mots (vecteur directeur … racine double) ;
+  `pasDans` pour « hauteur » (la hauteur où, sa hauteur : la hauteur d'un point), « médiane » (parallèle médiane),
+  « lieu » (au lieu de) ; « sommet » défini pour la parabole et pour le triangle. Vérifié (build de production,
+  Playwright, iPhone 13) aux points 1, 4 et 9 — mots soulignés, bulle « produit scalaire » ouverte, 50 mots dans
+  Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (3 / 11 points).
