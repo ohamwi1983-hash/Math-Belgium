@@ -202,8 +202,8 @@ export const lexiqueCalculVectoriel: MotDuCours[] = [
     pasDans: ['distance parcourue'],
   },
   {
-    mot: 'à vol d\'oiseau',
-    formes: ['distance à vol d\'oiseau'],
+    mot: 'distance à vol d\'oiseau',
+    formes: ['à vol d\'oiseau'],
     definition: 'En ligne droite, du départ à l\'arrivée.',
     exemple: '3 km vers l\'est puis 4 km vers le nord : on est à 5 km du départ à vol d\'oiseau.',
     etape: 'norme',

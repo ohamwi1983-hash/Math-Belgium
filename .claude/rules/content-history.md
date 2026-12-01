@@ -6796,4 +6796,9 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   `vocabulaire-cours.json` (22 mots) ; `pasDans` pour « sens » (dans les deux sens, en sens inverse, autre sens, sens de
   parcours…), « origine » (origine du repère, dont l'origine), « distance » (distance parcourue), « milieu » (au milieu),
   « repère » (terrain repéré : « repéré » se normalise en « repere »). « Loi des cosinus » / « loi des sinus » sans
-  `etape` (expliquées dans « Cercle trigonométrique & triangles quelconques »).
+  `etape` (expliquées dans « Cercle trigonométrique & triangles quelconques »). Vérifié (build de production,
+  26 pages pré-rendues, Playwright) au point 14 : iPhone 13 et 1 280 px, clair / sombre / contraste — mots soulignés,
+  bulle « produit scalaire » ouverte (feuille du bas, « Écouter »), « Revoir le point 1 » depuis « norme », 56 mots dans
+  Réviser, lecture du point, impression, règle + un bloc à la fois, 0 erreur console, `scrollWidth` = largeur,
+  progression d'un élève conservée (3 / 18 points, 61 cartes). Le contrôle « une fois par bloc » du script du pilote
+  signale à tort le groupe `.tiroirs` (7 tiroirs = 7 blocs : chaque mot n'y est souligné qu'une fois par tiroir).
