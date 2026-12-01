@@ -47,7 +47,7 @@ export function ProjectionsAnnotees() {
       </div>
       <div className="profil-carte-corps">
         <p className="profil-intro">
-          Ce que tu as écrit en projetant un chapitre (stylo, surligneur, pages blanches, courbes) reste gardé <strong>dans ce navigateur</strong>, chapitre par chapitre. Ouvre la
+          Ce que vous avez écrit en projetant un chapitre (stylo, surligneur, pages blanches, courbes) reste gardé <strong>dans ce navigateur</strong>, chapitre par chapitre. Ouvrez la
           projection d'un chapitre pour la reprendre ou télécharger le PowerPoint ou le PDF annoté.
         </p>
         {gardees === null ? (

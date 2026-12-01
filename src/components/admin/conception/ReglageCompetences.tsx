@@ -122,7 +122,7 @@ export function ReglageCompetences({
       <p className="conc-rep-aide">
         {eleve
           ? eleve.aide
-          : `Coche une, deux ou trois compétences. Le temps${feuille ? '' : ' (et donc les points)'} est partagé à parts égales entre elles ; tu peux l’ajuster avec − / +. Une compétence non cochée n’est jamais choisie.`}
+          : `Cochez une, deux ou trois compétences. Le temps${feuille ? '' : ' (et donc les points)'} est partagé à parts égales entre elles ; vous pouvez l’ajuster avec − / +. Une compétence non cochée n’est jamais choisie.`}
       </p>
       <div className="conc-rep-barre" aria-hidden="true">
         {CLES_REPARTITION.map((c) =>
@@ -200,7 +200,7 @@ export function ReglageCompetences({
         </button>
       </div>
       <div className="conc-rep-etat" role="status">
-        {rappel ? <p className="conc-rep-alerte">Garde au moins une compétence.</p> : <p>{eleve ? eleve.etat : `Réglage de ${doc} seulement : il n’est pas mémorisé.`}</p>}
+        {rappel ? <p className="conc-rep-alerte">Gardez au moins une compétence.</p> : <p>{eleve ? eleve.etat : `Réglage de ${doc} seulement : il n’est pas mémorisé.`}</p>}
       </div>
     </div>
   )

@@ -44,11 +44,11 @@ export async function lireLogos(c: SupabaseClient): Promise<{ actif: false } | {
 
 /** Enregistre (ou retire avec `null`) le logo d'une école. `false` : 0012 pas appliquée, rien écrit. */
 export async function enregistrerLogo(c: SupabaseClient, ecoleId: string, logo: string | null): Promise<boolean> {
-  if (logo !== null && !logoValide(logo)) throw new Error('Image refusée : choisis une image PNG, JPG ou WEBP.')
+  if (logo !== null && !logoValide(logo)) throw new Error('Image refusée : choisissez une image PNG, JPG ou WEBP.')
   const res = await c.from('ecoles').update({ logo }).eq('id', ecoleId)
   if (res.error) {
     if (logoAbsent(res.error)) return false
-    if ((res.error as { code?: string }).code === '23514') throw new Error("Image refusée par le serveur (trop lourde ou d'un format inattendu) : essaie une image plus petite, PNG ou JPG.")
+    if ((res.error as { code?: string }).code === '23514') throw new Error("Image refusée par le serveur (trop lourde ou d'un format inattendu) : essayez une image plus petite, PNG ou JPG.")
     throw new Error(messageErreur(res.error))
   }
   return true

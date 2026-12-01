@@ -120,7 +120,7 @@ function Bornes({ nom, p, appliquer }: { nom: string; p: Parametre; appliquer: (
     const a = lireValeur(t.min)
     const b = lireValeur(t.max)
     const c = lireValeur(t.pas)
-    if (!a.ok || !b.ok || !c.ok) return setErreur('Écris trois nombres.')
+    if (!a.ok || !b.ok || !c.ok) return setErreur('Écrivez trois nombres.')
     if (b.v <= a.v) return setErreur('Le maximum doit dépasser le minimum.')
     if (c.v <= 0 || (b.v - a.v) / c.v > 2000) return setErreur('Pas trop petit ou négatif.')
     setErreur(null)
@@ -338,7 +338,7 @@ export function OngletTangente({ annotations, page }: { annotations: MagasinAnno
   const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
   const [choix, setChoix] = useChoixCourbe(courbes)
   const c = courbes.find((k) => k.id === choix)
-  if (!c) return <p className="traceur-aide">Trace d’abord une courbe (onglet Courbes) : la tangente se pose ensuite en touchant la courbe.</p>
+  if (!c) return <p className="traceur-aide">Tracez d’abord une courbe (onglet Courbes) : la tangente se pose ensuite en touchant la courbe.</p>
   const t = elements.filter(estGenre('tangente')).find((x) => x.courbe === c.id)
   const f = fonctionCourbe(c, page)
   const res = t && f ? calculerTangente(f, t.x) : null
@@ -394,7 +394,7 @@ export function OngletAire({ annotations, page }: { annotations: MagasinAnnotati
   const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
   const [choix, setChoix] = useChoixCourbe(courbes)
   const c = courbes.find((k) => k.id === choix)
-  if (!c) return <p className="traceur-aide">Trace d’abord une courbe (onglet Courbes).</p>
+  if (!c) return <p className="traceur-aide">Tracez d’abord une courbe (onglet Courbes).</p>
   const a = elements.filter(estGenre('aire')).find((x) => x.courbe === c.id)
   const f = fonctionCourbe(c, page)
   const res = a && f ? calculerAire(f, a.a, a.b) : null

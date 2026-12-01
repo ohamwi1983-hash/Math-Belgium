@@ -204,7 +204,7 @@ export function DialogueFinProjection({
               Matière vue enregistrée
             </h2>
             <p className="mv-succes" role="status">
-              ✓ {fait} Tu la retrouves dans Mes classes.
+              ✓ {fait} Vous la retrouvez dans Mes classes.
             </p>
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
             <div className="mv-actions">

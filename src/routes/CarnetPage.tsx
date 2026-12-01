@@ -139,7 +139,7 @@ function MessageCarnetInactif() {
         <strong>Carnet pas encore activé.</strong>
       </p>
       <p>
-        Colle le fichier <code>supabase/migrations/0002_carnet.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis recharge cette page. Le reste du
+        Collez le fichier <code>supabase/migrations/0002_carnet.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis rechargez cette page. Le reste du
         site fonctionne normalement en attendant.
       </p>
     </div>
@@ -360,7 +360,7 @@ function Carnet() {
         return memeContenu(contenu, p.contenu) ? [] : [{ classeId: p.classe_id, contenu }]
       })
       if (aPublier.length === 0) {
-        if (forcerMessage) setEtatPublication({ message: 'La page des élèves est déjà à jour : elle suit ton journal de classe.', erreur: null })
+        if (forcerMessage) setEtatPublication({ message: 'La page des élèves est déjà à jour : elle suit votre journal de classe.', erreur: null })
         return
       }
       publicationEnCours.current = true
@@ -398,7 +398,7 @@ function Carnet() {
     const surReglages = chemin === '/carnet/reglages'
     // « Annoncer une évaluation » / « Donner un devoir » porte son propre en-tête (titre et trois étapes).
     const surAnnonce = chemin === '/carnet/annoncer'
-    const phraseClasses = 'Ce que tu vois avec chaque classe, quand, et ce qui l’attend.'
+    const phraseClasses = 'Ce que vous voyez avec chaque classe, quand, et ce qui l’attend.'
     return (
       <div className="carnet">
         <MenuEspace carnet={donnees ? { classes: donnees.classes, nombreSeances: (k) => donnees.seances.filter((s) => s.classe_id === k).length, aNoter } : undefined}>
@@ -414,7 +414,7 @@ function Carnet() {
             <BandeauEspace
               titreId={`${idBandeau}-titre`}
               surtitre="Mes classes"
-              titre="Ton journal de classe"
+              titre="Votre journal de classe"
               classe="espace-bandeau-carnet"
               icone={null}
               apresTitre={<p className="ep-phrase">{phraseClasses}</p>}
@@ -577,9 +577,9 @@ function Carnet() {
     const base = p.type === 'modifier' ? 'Séance modifiée' : 'Séance enregistrée'
     const interro = saisieEv ? ` ${s.evaluation_type === 'bilan' ? 'Contrôle-bilan' : 'Interro'} du ${dateJourLong(saisieEv.du)} ajouté${s.evaluation_type === 'bilan' ? '' : 'e'} à l’agenda.` : ''
     if (copie && textes) {
-      if (await copie) setMessage(`${base} et copiée : colle-la dans Smartschool (journal de classe ou message).${interro}`)
+      if (await copie) setMessage(`${base} et copiée : collez-la dans Smartschool (journal de classe ou message).${interro}`)
       else {
-        setMessage(`${base}. Copie automatique impossible sur cet appareil : sélectionne le texte ci-dessous et copie-le.${interro}`)
+        setMessage(`${base}. Copie automatique impossible sur cet appareil : sélectionnez le texte ci-dessous et copiez-le.${interro}`)
         setTexteACopier(textes.texte)
       }
     } else if (interro) setMessage(`${base}.${interro}`)
@@ -666,9 +666,9 @@ function Carnet() {
     if (!ok) return
     choisirClasse(classe.id)
     if (copie && aCopier) {
-      if (await copie) setMessage(`${fait}. ${o.message !== null ? 'Message pour les élèves copié' : 'Texte copié : colle-le dans le journal de classe ou Smartschool'}.`)
+      if (await copie) setMessage(`${fait}. ${o.message !== null ? 'Message pour les élèves copié' : 'Texte copié : collez-le dans le journal de classe ou Smartschool'}.`)
       else {
-        setMessage(`${fait}. Copie automatique impossible sur cet appareil : sélectionne le texte ci-dessous et copie-le.`)
+        setMessage(`${fait}. Copie automatique impossible sur cet appareil : sélectionnez le texte ci-dessous et copiez-le.`)
         setTexteACopier(aCopier.texte)
       }
     }
@@ -710,7 +710,7 @@ function Carnet() {
     if (copie) {
       if (await copie) setMessage(`${fait}. Message copié.`)
       else if (message) {
-        setMessage(`${fait}. Copie automatique impossible : sélectionne le message ci-dessous.`)
+        setMessage(`${fait}. Copie automatique impossible : sélectionnez le message ci-dessous.`)
         setTexteACopier(message)
       }
     }
@@ -732,7 +732,7 @@ function Carnet() {
     if (copie) {
       if (await copie) setMessage(`${fait}. Message copié.`)
       else if (message) {
-        setMessage(`${fait}. Copie automatique impossible : sélectionne le message ci-dessous.`)
+        setMessage(`${fait}. Copie automatique impossible : sélectionnez le message ci-dessous.`)
         setTexteACopier(message)
       }
     }
@@ -744,9 +744,9 @@ function Carnet() {
     setErreur(null)
     if (reussi) {
       setTexteACopier(null)
-      setMessage('Texte copié : colle-le dans le journal de classe ou Smartschool.')
+      setMessage('Texte copié : collez-le dans le journal de classe ou Smartschool.')
     } else {
-      setMessage('Copie automatique impossible sur cet appareil : sélectionne le texte ci-dessous et copie-le.')
+      setMessage('Copie automatique impossible sur cet appareil : sélectionnez le texte ci-dessous et copiez-le.')
       setTexteACopier(t.texte)
     }
   }
@@ -855,7 +855,7 @@ function Carnet() {
       <fieldset className="carnet-fieldset">
         <legend>Ordre des chapitres</legend>
         <p className="compte-aide">
-          Tes classes, la page des élèves, tes documents enregistrés et imprimés suivent l'ordre où tu donnes les chapitres, avec tes numéros (jamais ceux du site).{' '}
+          Vos classes, la page des élèves, vos documents enregistrés et imprimés suivent l'ordre où vous donnez les chapitres, avec vos numéros (jamais ceux du site).{' '}
           <Link to="/profil#ordre-chapitres">Mon ordre des chapitres (Réglages)</Link>
         </p>
       </fieldset>
@@ -882,7 +882,7 @@ function Carnet() {
           </div>
         )}
         <p className="compte-aide">
-          Mémorisé dans ton compte. Les séances déjà notées gardent leurs deux écritures quand elles les ont. Avec une grille horaire, les séances notées depuis l'horaire
+          Mémorisé dans votre compte. Les séances déjà notées gardent leurs deux écritures quand elles les ont. Avec une grille horaire, les séances notées depuis l'horaire
           affichent le numéro et la plage ensemble : « H2 (09h35 → 10h25) ».
         </p>
       </fieldset>
@@ -905,8 +905,8 @@ function Carnet() {
         {messages}
         <div className="compte-encadre" role="status">
           <p>
-            <strong>Ajoute d'abord ton école.</strong> Chaque classe est rattachée à une de tes écoles : ajoute-la dans les <Link to="/profil#profil">Réglages (Mon profil et mes écoles)</Link> (nom
-            et adresse), puis reviens ici.
+            <strong>Ajoutez d'abord votre école.</strong> Chaque classe est rattachée à une de vos écoles : ajoutez-la dans les <Link to="/profil#profil">Réglages (Mon profil et mes écoles)</Link> (nom
+            et adresse), puis revenez ici.
           </p>
         </div>
         {reglagesSection}
@@ -920,10 +920,10 @@ function Carnet() {
         Mes classes
       </h2>
       <p className="compte-intro">
-        Note ce qui a été vu dans chaque classe : points et sous-parties du cours, exercices, devoir. Copie le résumé pour Smartschool, imprime une fiche ou l'agenda complet d'une
-        période, suis la progression et crée une évaluation sur la matière vue. Aucune donnée d'élève n'est enregistrée.
+        Notez ce qui a été vu dans chaque classe : points et sous-parties du cours, exercices, devoir. Copiez le résumé pour Smartschool, imprimez une fiche ou l'agenda complet d'une
+        période, suivez la progression et créez une évaluation sur la matière vue. Aucune donnée d'élève n'est enregistrée.
       </p>
-      <p className="compte-vide">Aucune classe pour l'instant : ajoute la première (par exemple « 5e B »).</p>
+      <p className="compte-vide">Aucune classe pour l'instant : ajoutez la première (par exemple « 5e B »).</p>
       {gestionClasses}
     </section>
   )
@@ -1111,7 +1111,7 @@ function Carnet() {
                   </h2>
                   {donnees.classes.length === 0 ? (
                     <p className="compte-encadre" role="status">
-                      Ajoute d'abord une classe (<Link to="/carnet/classes">Mes classes</Link>) pour remplir ton horaire de la semaine.
+                      Ajoutez d'abord une classe (<Link to="/carnet/classes">Mes classes</Link>) pour remplir votre horaire de la semaine.
                     </p>
                   ) : !horaire.actif ? (
                     <MessageHoraireInactif />
@@ -1119,7 +1119,7 @@ function Carnet() {
                     <>
                       {!horaireRempli && (
                         <p className="compte-intro">
-                          Remplis ton horaire de la semaine : le carnet te proposera alors la séance du créneau en cours, te rappellera les séances oubliées et comptera les heures
+                          Remplissez votre horaire de la semaine : le carnet vous proposera alors la séance du créneau en cours, vous rappellera les séances oubliées et comptera les heures
                           restantes avec chaque classe (congés de la Fédération Wallonie-Bruxelles exclus).
                         </p>
                       )}

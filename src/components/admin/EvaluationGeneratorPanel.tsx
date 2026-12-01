@@ -745,14 +745,14 @@ export function EvaluationGeneratorPanel({
   function ajusterAuTotal() {
     const lecture = lireTotal(normaliserSigneMoins(totalVoulu))
     if (lecture.etat !== 'ok') {
-      setMessageAjustement({ texte: lecture.etat === 'vide' ? 'Écris le total voulu, par exemple 20 ou 40.' : lecture.message, erreur: true })
+      setMessageAjustement({ texte: lecture.etat === 'vide' ? 'Écrivez le total voulu, par exemple 20 ou 40.' : lecture.message, erreur: true })
       return
     }
     const unites = unitesDePoints()
     const libres = unites.filter((u) => !u.verrouille)
     const fixe = unites.filter((u) => u.verrouille).reduce((t, u) => t + u.points * u.nombre, 0)
     if (libres.length === 0) {
-      setMessageAjustement({ texte: unites.length === 0 ? 'Choisis d’abord des questions.' : 'Toutes les questions sont verrouillées : déverrouille-en (cadenas) pour les ajuster.', erreur: true })
+      setMessageAjustement({ texte: unites.length === 0 ? 'Choisissez d’abord des questions.' : 'Toutes les questions sont verrouillées : déverrouillez-en (cadenas) pour les ajuster.', erreur: true })
       return
     }
     const cible = lecture.valeur - fixe
@@ -764,7 +764,7 @@ export function EvaluationGeneratorPanel({
         texte:
           cible < questionsLibres * 0.5
             ? `Total trop petit : ${nombreFrPanneau(minimum)} pts au moins (${questionsLibres} question${questionsLibres > 1 ? 's' : ''} non verrouillée${questionsLibres > 1 ? 's' : ''} à 0,5 pt${fixe > 0 ? `, plus ${nombreFrPanneau(fixe)} pts verrouillés` : ''}).`
-            : `Somme exacte impossible avec ces nombres de questions (une même variante ou un même vrai/faux vaut le même nombre de points pour chacune de ses questions) : essaie ${nombreFrPanneau(lecture.valeur + 0.5)} ou ${nombreFrPanneau(lecture.valeur - 0.5)}.`,
+            : `Somme exacte impossible avec ces nombres de questions (une même variante ou un même vrai/faux vaut le même nombre de points pour chacune de ses questions) : essayez ${nombreFrPanneau(lecture.valeur + 0.5)} ou ${nombreFrPanneau(lecture.valeur - 0.5)}.`,
         erreur: true,
       })
       return
@@ -954,7 +954,7 @@ export function EvaluationGeneratorPanel({
       adopterDocuments(plan, docs, nouveau)
     } catch (e) {
       console.error(e)
-      setErreur('Erreur pendant la génération — réessaie.')
+      setErreur('Erreur pendant la génération — réessayez.')
     } finally {
       setGenereEnCours(false)
     }
@@ -993,7 +993,7 @@ export function EvaluationGeneratorPanel({
       plan = await construirePlanRemediation(e.plan, [...remediationCochees], remediationNombre, remediationAmenagee)
     } catch (err) {
       console.error(err)
-      setErreur('Erreur pendant la création de la feuille de remédiation — réessaie.')
+      setErreur('Erreur pendant la création de la feuille de remédiation — réessayez.')
       setGenereEnCours(false)
       return
     }
@@ -1070,7 +1070,7 @@ export function EvaluationGeneratorPanel({
     })
     setAvisPlan(
       perdus > 0
-        ? `${perdus} question${perdus > 1 ? 's' : ''} choisie${perdus > 1 ? 's' : ''} dans ce plan n'existe${perdus > 1 ? 'nt' : ''} plus (questions « Formule » réécrites) : les documents rechargés gardent l'ancien énoncé ; dans la sélection, ${auHasard === 0 ? 'seules les questions encore disponibles restent cochées' : auHasard === touchees ? (auHasard > 1 ? 'les lignes concernées reviennent au tirage au hasard' : 'la ligne concernée revient au tirage au hasard') : `les questions encore disponibles restent cochées et ${auHasard} ligne${auHasard > 1 ? 's reviennent' : ' revient'} au tirage au hasard`}. Vérifie la liste « Voir et choisir » avant de générer à nouveau.`
+        ? `${perdus} question${perdus > 1 ? 's' : ''} choisie${perdus > 1 ? 's' : ''} dans ce plan n'existe${perdus > 1 ? 'nt' : ''} plus (questions « Formule » réécrites) : les documents rechargés gardent l'ancien énoncé ; dans la sélection, ${auHasard === 0 ? 'seules les questions encore disponibles restent cochées' : auHasard === touchees ? (auHasard > 1 ? 'les lignes concernées reviennent au tirage au hasard' : 'la ligne concernée revient au tirage au hasard') : `les questions encore disponibles restent cochées et ${auHasard} ligne${auHasard > 1 ? 's reviennent' : ' revient'} au tirage au hasard`}. Vérifiez la liste « Voir et choisir » avant de générer à nouveau.`
         : null,
     )
     setLignes([...base.map((b) => lignesPlan.find((l) => memeLigne(l, b)) ?? b), ...lignesPlan.filter((l) => !base.some((b) => memeLigne(l, b)))].map(verrouillee))
@@ -1120,11 +1120,11 @@ export function EvaluationGeneratorPanel({
     lirePlanCoffre(clientCoffre, planDemande)
       .then((p) => {
         if (!p) {
-          setErreur('Enregistrement introuvable dans tes documents.')
+          setErreur('Enregistrement introuvable dans vos documents.')
           return
         }
         chargerPlan(p.contenu)
-        setMessage(`« ${p.titre} » chargé depuis ton coffre.`)
+        setMessage(`« ${p.titre} » chargé depuis votre coffre.`)
         const suivant = new URLSearchParams(params)
         suivant.delete('plan')
         setParams(suivant, { replace: true })
@@ -1161,7 +1161,7 @@ export function EvaluationGeneratorPanel({
     ;['matiere', 'depuis', 'classe', 'cid'].forEach((k) => suivant.delete(k))
     setParams(suivant, { replace: true })
     if (!m || !nh || chapitresCarnet.length === 0) {
-      setErreur('Matière vue illisible : choisis les chapitres à la main.')
+      setErreur('Matière vue illisible : choisissez les chapitres à la main.')
       return
     }
     const lignesCarnet: LigneSelection[] = []
@@ -1203,11 +1203,11 @@ export function EvaluationGeneratorPanel({
       `Matière vue${classe ? ` en ${classe}` : ''}${depuis ? ` depuis le ${depuis}` : ''} : ${sections} point${sections > 1 ? 's' : ''}, ` +
         (chapitresLimites.size > 0
           ? generateurs > 0
-            ? `${generateurs} générateur${generateurs > 1 ? 's' : ''} choisi${generateurs > 1 ? 's' : ''} dans Mes classes (un exercice chacun ; les autres générateurs de ces points ne sont pas pris). Ajuste les nombres, ou compose selon la durée avec ces seuls générateurs.`
-            : `aucun des ${choisis.size} générateur${choisis.size > 1 ? 's' : ''} choisis dans Mes classes n'est disponible avec ces réglages : choisis les questions à la main.`
+            ? `${generateurs} générateur${generateurs > 1 ? 's' : ''} choisi${generateurs > 1 ? 's' : ''} dans Mes classes (un exercice chacun ; les autres générateurs de ces points ne sont pas pris). Ajustez les nombres, ou composez selon la durée avec ces seuls générateurs.`
+            : `aucun des ${choisis.size} générateur${choisis.size > 1 ? 's' : ''} choisis dans Mes classes n'est disponible avec ces réglages : choisissez les questions à la main.`
           : generateurs > 0
-            ? `${generateurs} générateur${generateurs > 1 ? 's' : ''} pré-sélectionné${generateurs > 1 ? 's' : ''} (un exercice chacun). Ajuste les nombres et ajoute d'autres questions si besoin.`
-            : 'aucun générateur dans ces points : choisis les questions à la main.'),
+            ? `${generateurs} générateur${generateurs > 1 ? 's' : ''} pré-sélectionné${generateurs > 1 ? 's' : ''} (un exercice chacun). Ajustez les nombres et ajoutez d'autres questions si besoin.`
+            : 'aucun générateur dans ces points : choisissez les questions à la main.'),
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois par matière demandée (garde `matiereTraitee`).
   }, [matiereDemandee])
@@ -1230,7 +1230,7 @@ export function EvaluationGeneratorPanel({
     try {
       const r = await importerPlansLocaux(compte.client, enregistrees, coffre)
       setCoffre(await listerPlans(compte.client))
-      setMessage(`${r.importes} enregistrement${r.importes > 1 ? 's importés' : ' importé'} dans ton coffre.`)
+      setMessage(`${r.importes} enregistrement${r.importes > 1 ? 's importés' : ' importé'} dans votre coffre.`)
     } catch (e) {
       setErreur(messageErreur(e))
     }
@@ -1258,7 +1258,7 @@ export function EvaluationGeneratorPanel({
       void enregistrerPlanCoffre(client, nom, planCourant)
         .then(async () => {
           setCoffre(await listerPlans(client))
-          setMessage(`« ${nom} » enregistré dans ton coffre.`)
+          setMessage(`« ${nom} » enregistré dans votre coffre.`)
         })
         .catch((e) => setErreur(messageErreur(e)))
       return
@@ -1279,7 +1279,7 @@ export function EvaluationGeneratorPanel({
   async function importerPlanJson(fichier: File) {
     const plan = lirePlanDepuisJson(await fichier.text())
     if (!plan) {
-      setErreur('Fichier non reconnu : choisis un fichier « configuration.json » exporté depuis ce panneau.')
+      setErreur('Fichier non reconnu : choisissez un fichier « configuration.json » exporté depuis ce panneau.')
       return
     }
     chargerPlan(plan)
@@ -1357,7 +1357,7 @@ export function EvaluationGeneratorPanel({
     if (chapitres.length === 0 || !levelSlug) return
     const prep = preparerGeneration()
     if (!prep) {
-      setErreur('Coche au moins une question (nombre > 0) avant de générer.')
+      setErreur('Cochez au moins une question (nombre > 0) avant de générer.')
       setUrlGeneree(null)
       setGenereLocalementCompte(null)
       return
@@ -1384,14 +1384,14 @@ export function EvaluationGeneratorPanel({
 
     const url = buildEvaluationUrl(levelSlug, entete, lignesPoints, chapitresPayload)
     if (!url) {
-      setErreur('Coche au moins une question (nombre > 0) avant de générer.')
+      setErreur('Cochez au moins une question (nombre > 0) avant de générer.')
       setUrlGeneree(null)
       setGenereLocalementCompte(null)
       return
     }
     if (url.length > LONGUEUR_URL_MAX) {
       setErreur(
-        'Trop de contenu sélectionné pour un seul lien (surtout les questions ouvertes, qui transmettent leur texte complet) — réduis le nombre de questions ouvertes, ou génère-les en plusieurs feuilles séparées.',
+        'Trop de contenu sélectionné pour un seul lien (surtout les questions ouvertes, qui transmettent leur texte complet) — réduisez le nombre de questions ouvertes, ou générez-les en plusieurs feuilles séparées.',
       )
       setUrlGeneree(null)
       setGenereLocalementCompte(null)
@@ -1568,7 +1568,7 @@ export function EvaluationGeneratorPanel({
     if (res.questions === 0) {
       setComposition({
         texte: limite
-          ? `Rien à proposer avec les ${generateursCarnet.size} générateur${generateursCarnet.size > 1 ? 's' : ''} choisis dans le carnet pour ${estExamen ? 'ta répartition d’examen' : texteCompetences(reglageCompetences.cochees)} (compétences, calculatrice) : coche d’autres compétences, ou « Tout le catalogue » dans le bandeau.`
+          ? `Rien à proposer avec les ${generateursCarnet.size} générateur${generateursCarnet.size > 1 ? 's' : ''} choisis dans le carnet pour ${estExamen ? 'votre répartition d’examen' : texteCompetences(reglageCompetences.cochees)} (compétences, calculatrice) : cochez d’autres compétences, ou « Tout le catalogue » dans le bandeau.`
           : facon === 'evaluation' && !estExamen
             ? `Rien à proposer pour ${texteCompetences(reglageCompetences.cochees)} avec ces réglages (chapitres, calculatrice).`
             : 'Rien à proposer avec ces réglages (notions cochées, calculatrice).',
@@ -1583,13 +1583,13 @@ export function EvaluationGeneratorPanel({
     // Compté comme à l'impression : les affirmations vrai/faux forment UNE question.
     const nombre = res.lignes.reduce((t, l) => t + (l.type === 'exercice' ? sommeParVariante(l.parVariante ?? {}) : l.type === 'vraiFaux' ? 0 : l.nombre), 0) + (res.lignes.some((l) => l.type === 'vraiFaux' && l.nombre > 0) ? 1 : 0)
     setComposition({
-      texte: `${nombre} question${nombre > 1 ? 's' : ''} proposée${nombre > 1 ? 's' : ''} sur ${res.notions} notion${res.notions > 1 ? 's' : ''} : la sélection est à droite, modifiable comme tu veux.${
+      texte: `${nombre} question${nombre > 1 ? 's' : ''} proposée${nombre > 1 ? 's' : ''} sur ${res.notions} notion${res.notions > 1 ? 's' : ''} : la sélection est à droite, modifiable comme vous voulez.${
         res.cedees.length > 0
           ? ` ${texteCompetences(res.cedees)} : aucun exercice ${limite ? 'parmi les générateurs choisis dans le carnet' : 'dans ces chapitres'} — ${res.cedees.length > 1 ? 'leur' : 'son'} temps va à ${texteCompetences(reglageCompetences.cochees.filter((p) => !res.cedees.includes(p)))}.`
           : ''
       }${limite ? ` Seulement les ${generateursCarnet.size} générateur${generateursCarnet.size > 1 ? 's' : ''} choisis dans le carnet.` : ''}${
         limite && res.duree && res.duree.remplie < 0.85 * res.duree.cible
-          ? ` Ces générateurs ne remplissent que ≈\u00a0${Math.round(res.duree.remplie)}\u00a0min sur les ${res.duree.cible}\u00a0min visées : ajoute des questions à la main, ou « Tout le catalogue » dans le bandeau.`
+          ? ` Ces générateurs ne remplissent que ≈\u00a0${Math.round(res.duree.remplie)}\u00a0min sur les ${res.duree.cible}\u00a0min visées : ajoutez des questions à la main, ou « Tout le catalogue » dans le bandeau.`
           : ''
       }`,
       avant,
@@ -1601,11 +1601,11 @@ export function EvaluationGeneratorPanel({
   async function lancerApercu() {
     const prep = preparerGeneration()
     if (!prep) {
-      setErreur('Coche au moins une question (nombre > 0) avant l’aperçu.')
+      setErreur('Cochez au moins une question (nombre > 0) avant l’aperçu.')
       return
     }
     if (!peutGenererLocalement(prep.levelSlug, prep.items)) {
-      setErreur('Aperçu indisponible pour cette sélection (génération par lien vers plateforme-maths) : utilise « Générer ».')
+      setErreur('Aperçu indisponible pour cette sélection (génération par lien vers plateforme-maths) : utilisez « Générer ».')
       return
     }
     setErreur(null)
@@ -1617,7 +1617,7 @@ export function EvaluationGeneratorPanel({
       setApercu({ plan, docs, enCours: false, erreur: null })
     } catch (e) {
       console.error(e)
-      setApercu({ plan: null, docs: [], enCours: false, erreur: 'Aperçu impossible — réessaie.' })
+      setApercu({ plan: null, docs: [], enCours: false, erreur: 'Aperçu impossible — réessayez.' })
     }
   }
   const fermerApercu = useCallback(() => setApercu(null), [])
@@ -1692,7 +1692,7 @@ export function EvaluationGeneratorPanel({
         {toutesExclues && (
           <div className="admin-eval-calculatrice-note" role="note">
             <span>
-              <b>{nom}</b> : toutes ses variantes {calculatrice === 'interdite' ? 'demandent une calculatrice' : 'se font sans calculatrice'}. Pour l’utiliser, passe la calculatrice à
+              <b>{nom}</b> : toutes ses variantes {calculatrice === 'interdite' ? 'demandent une calculatrice' : 'se font sans calculatrice'}. Pour l’utiliser, passez la calculatrice à
               « {reglageSolution} » (en haut) — ce réglage vaut pour toute l’évaluation.
             </span>
             <button type="button" className="admin-eval-lien-bouton" onClick={allerAuReglageCalculatrice}>
@@ -1737,7 +1737,7 @@ export function EvaluationGeneratorPanel({
         {exclues.length > 0 && !toutesExclues && (
           <div className="admin-eval-calculatrice-note admin-eval-calculatrice-note-variante" role="note">
             <span>
-              <b>{calculatrice === 'interdite' ? 'Demande une calculatrice' : 'Se fait sans calculatrice'}</b> ({exclues.map((v) => `« ${v.label} »`).join(', ')}) : passe la calculatrice
+              <b>{calculatrice === 'interdite' ? 'Demande une calculatrice' : 'Se fait sans calculatrice'}</b> ({exclues.map((v) => `« ${v.label} »`).join(', ')}) : passez la calculatrice
               à « {reglageSolution} » (en haut) pour l’utiliser.
             </span>
             <button type="button" className="admin-eval-lien-bouton" onClick={allerAuReglageCalculatrice}>
@@ -2354,10 +2354,10 @@ export function EvaluationGeneratorPanel({
       {chapitres.length === 0 && (
         <p className="admin-eval-indisponible">
           {verrouille
-            ? "Ce chapitre n'a pas encore de feuille d'exercices disponible — reviens bientôt."
+            ? "Ce chapitre n'a pas encore de feuille d'exercices disponible — revenez bientôt."
             : chapitresSlugs.length === 0
-              ? 'Coche au moins un chapitre ci-dessus.'
-              : "Aucun des chapitres cochés n'est encore câblé côté plateforme-maths — reviens sur le chapitre pilote ci-dessus."}
+              ? 'Cochez au moins un chapitre ci-dessus.'
+              : "Aucun des chapitres cochés n'est encore câblé côté plateforme-maths — revenez sur le chapitre pilote ci-dessus."}
         </p>
       )}
 
@@ -2370,7 +2370,7 @@ export function EvaluationGeneratorPanel({
                 <button type="button" className="conc-facons-tete" aria-expanded={faconsOuvertes} aria-controls="conc-facons-corps" onClick={() => setFaconsOuvertes((v) => !v)}>
                   <span>
                     <span className="conc-facons-titre">Façons de composer</span>
-                    <span className="conc-facons-sous">Pas le temps de tout choisir ? L’outil remplit {estExercice ? 'la feuille' : estExamen ? "l'examen" : "l'évaluation"}, tu ajustes ensuite.</span>
+                    <span className="conc-facons-sous">Pas le temps de tout choisir ? L’outil remplit {estExercice ? 'la feuille' : estExamen ? "l'examen" : "l'évaluation"}, vous ajustez ensuite.</span>
                   </span>
                   <span className="conc-chevron" aria-hidden="true">
                     ▸
@@ -2382,13 +2382,13 @@ export function EvaluationGeneratorPanel({
                       {(
                         [
                           ['equilibree', estExercice ? 'Feuille équilibrée' : estExamen ? 'Examen équilibré' : 'Évaluation équilibrée', '≈ 6 exercices tirés sur tout le chapitre, des trois processus.'],
-                          ['notions', 'Sur quelques notions', 'Tu coches les notions, l’outil propose les exercices.'],
+                          ['notions', 'Sur quelques notions', 'Vous cochez les notions, l’outil propose les exercices.'],
                           [
                             'evaluation',
                             estExamen ? 'Préparer l’examen' : 'Préparer l’évaluation',
                             estExamen
-                              ? `Ta répartition d’examen : ${texteRepartition(false, repartition)} de ${dureeCibleComposer}\u00a0min.`
-                              : `Tu choisis les compétences ; le temps est partagé entre elles (≈\u00a0${dureeCibleComposer}\u00a0min).`,
+                              ? `Votre répartition d’examen : ${texteRepartition(false, repartition)} de ${dureeCibleComposer}\u00a0min.`
+                              : `Vous choisissez les compétences ; le temps est partagé entre elles (≈\u00a0${dureeCibleComposer}\u00a0min).`,
                           ],
                           ['mesure', 'Sur mesure', 'Le catalogue complet, exercice par exercice.'],
                         ] as const
@@ -2422,7 +2422,7 @@ export function EvaluationGeneratorPanel({
                               className="conc-recette-modifier"
                               aria-expanded={reglageRepartitionOuvert}
                               aria-controls={estExamen ? 'conc-rep' : 'conc-comp'}
-                              aria-label={estExamen ? `Modifier ta répartition d’examen (${texteRepartition(false, repartition)})` : `Choisir les compétences (${texteReglageCompetences(reglageCompetences)})`}
+                              aria-label={estExamen ? `Modifier votre répartition d’examen (${texteRepartition(false, repartition)})` : `Choisir les compétences (${texteReglageCompetences(reglageCompetences)})`}
                               onClick={() => setReglageRepartitionOuvert((v) => !v)}
                             >
                               <span>
@@ -2470,7 +2470,7 @@ export function EvaluationGeneratorPanel({
                     {faconActive === 'notions' && (
                       <div className="conc-notions">
                         <p className="conc-notions-titre">
-                          Choisis les notions <span>({notionsCochees.size} cochée{notionsCochees.size > 1 ? 's' : ''})</span>
+                          Choisissez les notions <span>({notionsCochees.size} cochée{notionsCochees.size > 1 ? 's' : ''})</span>
                         </p>
                         <div className="conc-notions-grille" role="group" aria-label="Notions">
                           {chapitres.flatMap((c) =>
@@ -2730,7 +2730,7 @@ export function EvaluationGeneratorPanel({
               )}
 
               {entrees.length === 0 ? (
-                <p className="conc-vide">Rien pour l’instant : choisis une façon de composer, ou des exercices dans le catalogue.</p>
+                <p className="conc-vide">Rien pour l’instant : choisissez une façon de composer, ou des exercices dans le catalogue.</p>
               ) : (
                 <ol className="conc-liste" aria-label="Questions, dans l’ordre d’impression">
                   {entrees.map((e) => {
@@ -2802,7 +2802,7 @@ export function EvaluationGeneratorPanel({
                     className="conc-bouton"
                     onClick={enregistrerPlanCourant}
                     disabled={!planCourant}
-                    title={planCourant ? 'Enregistre le dernier tirage (mêmes exercices au rechargement)' : 'Génère la feuille (ou garde un aperçu) d’abord : on enregistre un tirage précis.'}
+                    title={planCourant ? 'Enregistre le dernier tirage (mêmes exercices au rechargement)' : 'Générez la feuille (ou gardez un aperçu) d’abord : on enregistre un tirage précis.'}
                   >
                     {connecte ? 'Enregistrer dans mes documents' : 'Enregistrer dans ce navigateur'}
                   </button>
@@ -2904,7 +2904,7 @@ export function EvaluationGeneratorPanel({
       <details className="admin-eval-enregistrees" id="remediation" ref={detailsEnregistrements}>
         <summary>
           Enregistrements, import et historique ({listeEnregistrements.length} enregistrement{listeEnregistrements.length > 1 ? 's' : ''}
-          {connecte ? ' dans tes documents' : ''})
+          {connecte ? ' dans vos documents' : ''})
         </summary>
         {connecte && locauxAImporter.length > 0 && (
           <p className="admin-eval-documents-pied">
@@ -2936,7 +2936,7 @@ export function EvaluationGeneratorPanel({
                   <button
                     type="button"
                     onClick={() => {
-                      if (!connecte || window.confirm(`Supprimer « ${e.nom} » de ton coffre ?`)) void supprimerEnregistrement(e.id)
+                      if (!connecte || window.confirm(`Supprimer « ${e.nom} » de votre coffre ?`)) void supprimerEnregistrement(e.id)
                     }}
                   >
                     Supprimer
@@ -2946,7 +2946,7 @@ export function EvaluationGeneratorPanel({
                   <div className="admin-eval-remediation">
                     <h4>Feuille de remédiation — {titreRemediation(e)}</h4>
                     <p className="admin-eval-variante-label">
-                      Coche les questions à retravailler (numéros de la copie de la série A) : chaque exercice revient avec d'autres nombres, même type et mêmes réglages ; le corrigé est en fin
+                      Cochez les questions à retravailler (numéros de la copie de la série A) : chaque exercice revient avec d'autres nombres, même type et mêmes réglages ; le corrigé est en fin
                       de feuille et un QR code renvoie au générateur avec les aides.
                     </p>
                     <fieldset className="admin-eval-choix">
@@ -2993,7 +2993,7 @@ export function EvaluationGeneratorPanel({
             ))}
           </ul>
         ) : (
-          <p className="admin-eval-variante-label">{connecte ? (coffre === null ? 'Chargement de tes documents…' : 'Aucun enregistrement dans tes documents.') : 'Aucun enregistrement dans ce navigateur.'}</p>
+          <p className="admin-eval-variante-label">{connecte ? (coffre === null ? 'Chargement de vos documents…' : 'Aucun enregistrement dans vos documents.') : 'Aucun enregistrement dans ce navigateur.'}</p>
         )}
         <p className="admin-eval-documents-pied">
           <button type="button" onClick={() => entreeImport.current?.click()}>

@@ -242,7 +242,7 @@ export function FormulaireEvenement({
                       <option value={cleHeure}>{s.heure_debut === s.heure_fin ? `H${s.heure_debut}` : `H${s.heure_debut}–H${s.heure_fin}`} (enregistrée)</option>
                     )}
                   </select>
-                  {creneauxInterro.length === 0 && <p className="compte-aide">Pas de cours de cette classe ce jour-là dans ton horaire : l’interro est notée pour la journée.</p>}
+                  {creneauxInterro.length === 0 && <p className="compte-aide">Pas de cours de cette classe ce jour-là dans votre horaire : l’interro est notée pour la journée.</p>}
                 </div>
                 <div className="compte-champ">
                   <label htmlFor={`${id}-chapitre`}>Chapitre (facultatif)</label>
@@ -269,7 +269,7 @@ export function FormulaireEvenement({
                 </div>
                 <AvertissementsInterro avertissements={avertissements} date={s.du} />
                 {avertissements.length === 0 && classeInterro && !periodes.some((p) => p.ecole_id === classeInterro.ecole_id) && (
-                  <p className="compte-aide">Ajoute les dates de remise des points (Réglages) pour être averti quand une interro tombe trop près ou après la date limite.</p>
+                  <p className="compte-aide">Ajoutez les dates de remise des points (Réglages) pour être averti quand une interro tombe trop près ou après la date limite.</p>
                 )}
               </>
             ) : (
@@ -372,7 +372,7 @@ export function FormulaireEvenement({
 
                 {absence ? (
                   <p className="compte-aide agenda-absence-note">
-                    <strong>Toutes tes classes{ecoles.length > 1 ? ' de cette école' : ''}</strong> : tes heures de cours pendant {s.journee_entiere ? 'ces journées' : 'ces heures'} sont supprimées.
+                    <strong>Toutes vos classes{ecoles.length > 1 ? ' de cette école' : ''}</strong> : vos heures de cours pendant {s.journee_entiere ? 'ces journées' : 'ces heures'} sont supprimées.
                   </p>
                 ) : (
                 <>
@@ -415,7 +415,7 @@ export function FormulaireEvenement({
                   <input type="checkbox" checked={s.accompagne} onChange={(e) => maj({ accompagne: e.target.checked })} />
                   <span>
                     <strong>J’accompagne</strong>
-                    <span className="compte-aide">Tes cours avec les autres classes pendant {s.journee_entiere ? 'ces journées' : 'ces heures'} sont aussi supprimés.</span>
+                    <span className="compte-aide">Vos cours avec les autres classes pendant {s.journee_entiere ? 'ces journées' : 'ces heures'} sont aussi supprimés.</span>
                   </span>
                 </label>
                 </>
@@ -429,7 +429,7 @@ export function FormulaireEvenement({
                         {resume.texte}. Rien n’est noté dans Mes classes pour ces heures.
                       </>
                     ) : (
-                      'aucune heure de ton horaire.'
+                      'aucune heure de votre horaire.'
                     )}
                   </p>
                 )}
@@ -441,7 +441,7 @@ export function FormulaireEvenement({
               <div className="agenda-confirmation" role="alertdialog" aria-labelledby={`${id}-conf`} onKeyDown={clavierConfirmation}>
                 <p id={`${id}-conf`}>
                   <strong>Supprimer « {titreEvenement(initiale)} » ?</strong>{' '}
-                  {initiale.type === 'interrogation' ? 'L’interro disparaît de l’agenda.' : 'Les heures supprimées reviennent dans ton horaire.'}
+                  {initiale.type === 'interrogation' ? 'L’interro disparaît de l’agenda.' : 'Les heures supprimées reviennent dans votre horaire.'}
                 </p>
                 <div className="agenda-confirmation-actions">
                   <button type="button" className="carnet-bouton" ref={annulerRef} onClick={() => setConfirmer(false)}>

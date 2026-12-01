@@ -193,7 +193,7 @@ export function AdminComptes() {
             <div className="admin-bandeau-texte">
               <p className="admin-bandeau-surtitre">ESPACE ADMINISTRATEUR</p>
               <h1 id={`${id}-titre`}>Administration</h1>
-              <p className="admin-bandeau-sous-titre">Réservé à l’administrateur · tu ne vois ni les documents, ni les écoles, ni les classes de tes collègues</p>
+              <p className="admin-bandeau-sous-titre">Réservé à l’administrateur · vous ne voyez ni les documents, ni les écoles, ni les classes de vos collègues</p>
               <p className="admin-bandeau-liens">
                 Concevoir : <Link to="/evaluation">évaluations et examens</Link> · <Link to="/exercice">feuilles d’exercices</Link>
               </p>
@@ -398,7 +398,7 @@ export function AdminComptes() {
                     {fiche || (
                       <div className="admin-fiche-vide">
                         <p>
-                          <strong>Choisis un professeur</strong> dans la liste pour ouvrir sa fiche : par quel code il est arrivé, sa dernière connexion et ce qu’il a enregistré — des nombres,
+                          <strong>Choisissez un professeur</strong> dans la liste pour ouvrir sa fiche : par quel code il est arrivé, sa dernière connexion et ce qu’il a enregistré — des nombres,
                           jamais le contenu.
                         </p>
                       </div>
@@ -549,7 +549,7 @@ function useEtroit(): boolean {
 function RetourCopie({ copie, onFermer }: { copie: Copie; onFermer?: () => void }) {
   return copie.ok ? (
     <p className="admin-copie compte-message" role="status">
-      ✓ Lien d’inscription du code <code>{formaterCode(copie.code)}</code> copié : colle-le dans ton message.
+      ✓ Lien d’inscription du code <code>{formaterCode(copie.code)}</code> copié : collez-le dans votre message.
       {onFermer && (
         <button type="button" className="profil-lien-bouton" onClick={onFermer}>
           OK
@@ -558,7 +558,7 @@ function RetourCopie({ copie, onFermer }: { copie: Copie; onFermer?: () => void 
     </p>
   ) : (
     <div className="admin-copie admin-copie-repli" role="alert">
-      <label htmlFor={`repli-${copie.code}`}>Le navigateur a refusé la copie : sélectionne le lien et copie-le à la main.</label>
+      <label htmlFor={`repli-${copie.code}`}>Le navigateur a refusé la copie : sélectionnez le lien et copiez-le à la main.</label>
       <input id={`repli-${copie.code}`} className="admin-champ-repli" readOnly value={copie.lien} onFocus={(e) => e.currentTarget.select()} autoFocus />
       {onFermer && (
         <button type="button" className="profil-lien-bouton" onClick={onFermer}>
@@ -592,7 +592,7 @@ function Avatar({ p, rang, grand = false }: { p: Professeur; rang: number; grand
 
 function PastilleEtat({ p, idMoi }: { p: Professeur; idMoi: string }) {
   const etat = etatProfesseur(p, idMoi)
-  const libelle = etat === 'toi' ? (p.est_admin ? 'admin · toi' : 'toi') : etat === 'desactive' ? 'désactivé' : etat === 'accompagner' ? 'à accompagner' : 'actif'
+  const libelle = etat === 'toi' ? (p.est_admin ? 'admin · vous' : 'vous') : etat === 'desactive' ? 'désactivé' : etat === 'accompagner' ? 'à accompagner' : 'actif'
   return (
     <span className="admin-pastilles">
       <span className={`admin-pastille ${etat}`}>{libelle}</span>
@@ -690,10 +690,10 @@ function FicheProfesseur({
           {pluriel(Number(p.nombre_plans), 'enregistrement')} · {pluriel(Number(p.nombre_ecoles), 'école')}
         </dd>
       </dl>
-      <p className="admin-meta admin-fiche-note">Tu vois des nombres, jamais le contenu de ses documents, de ses écoles ou de ses classes.</p>
+      <p className="admin-meta admin-fiche-note">Vous voyez des nombres, jamais le contenu de ses documents, de ses écoles ou de ses classes.</p>
       <div className="admin-fiche-actions">
         {estMoi ? (
-          <p className="admin-meta">C’est ton compte : tu ne peux pas le désactiver toi-même.</p>
+          <p className="admin-meta">C’est votre compte : vous ne pouvez pas le désactiver vous-même.</p>
         ) : !p.actif ? (
           <>
             <p className="admin-meta">Compte désactivé : {pronom.toLocaleLowerCase('fr')} ne peut plus rien consulter ni enregistrer ; ses données sont conservées.</p>
@@ -704,7 +704,7 @@ function FicheProfesseur({
         ) : confirmer ? (
           <Confirmation
             titre={`Désactiver le compte de ${p.nom_affiche} ?`}
-            texte={`${pronom} ne pourra plus rien consulter ni enregistrer (ses données sont conservées). Tu peux réactiver le compte à tout moment.`}
+            texte={`${pronom} ne pourra plus rien consulter ni enregistrer (ses données sont conservées). Vous pouvez réactiver le compte à tout moment.`}
             confirmer="Désactiver"
             occupe={occupe}
             onConfirmer={onConfirmer}
@@ -930,7 +930,7 @@ function PanneauInviter({
     const errN = n === null || n < 1 || n > 50 ? 'Nombre de codes : un nombre entier entre 1 et 50.' : null
     const errD =
       choix === 'date' && !date.trim()
-        ? 'Choisis une date d’expiration (ou « Sans limite »).'
+        ? 'Choisissez une date d’expiration (ou « Sans limite »).'
         : choix === 'date' && !expireLe
           ? 'Date d’expiration illisible.'
           : expireLe && new Date(expireLe).getTime() <= Date.now()
@@ -1043,7 +1043,7 @@ function PanneauInviter({
                   {expireLe
                     ? `Valable jusqu’au ${dateLongue(expireLe)} inclus.`
                     : choix === 'aucune'
-                      ? 'Sans expiration : valable jusqu’à ce qu’il serve ou que tu le révoques.'
+                      ? 'Sans expiration : valable jusqu’à ce qu’il serve ou que vous le révoquiez.'
                       : ''}
                 </p>
               </fieldset>

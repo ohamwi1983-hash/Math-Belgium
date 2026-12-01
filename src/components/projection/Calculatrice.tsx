@@ -169,13 +169,13 @@ export function Calculatrice({
   const aCalculer = calc.saisie.replace(/[=\s]+$/, '').trim() !== ''
   const peutEpingler = (!!r?.ok && !perime) || aCalculer
   const titreEpingler = !peutEpingler
-    ? 'Rien à épingler pour l’instant : tape un calcul (clavier ou touches), puis « = » ou Entrée'
+    ? 'Rien à épingler pour l’instant : tapez un calcul (clavier ou touches), puis « = » ou Entrée'
     : r?.ok && !perime
       ? 'Poser le résultat sur la diapo (étiquette déplaçable, × pour la retirer)'
       : 'Calculer la saisie puis poser le résultat sur la diapo'
   const epinglerResultat = () => {
     if (!peutEpingler) {
-      setMessage('Rien à épingler : tape d’abord un calcul.')
+      setMessage('Rien à épingler : tapez d’abord un calcul.')
       champ.current?.focus({ preventScroll: true })
       return
     }
@@ -358,7 +358,7 @@ export function Calculatrice({
           ) : r ? (
             <span className="calc-erreur">{r.erreur}</span>
           ) : (
-            <span className="calc-vide">{message ?? 'Tape un calcul, puis « = » ou Entrée.'}</span>
+            <span className="calc-vide">{message ?? 'Tapez un calcul, puis « = » ou Entrée.'}</span>
           )}
         </div>
       </div>

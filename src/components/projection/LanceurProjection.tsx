@@ -120,7 +120,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       setExport({ etat: 'fait', texte: `${nom} téléchargé.` })
     } catch (err) {
       console.warn(`Export ${nom}`, err)
-      setExport({ etat: 'erreur', texte: `Le ${nom} n’a pas pu être préparé. Réessaie ; si cela se reproduit, choisis moins de points.` })
+      setExport({ etat: 'erreur', texte: `Le ${nom} n’a pas pu être préparé. Réessayez ; si cela se reproduit, choisissez moins de points.` })
     }
   }
 
@@ -199,7 +199,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       </fieldset>
 
       <p className="lanceur-total" aria-live="polite">
-        {choix.etapes.length === 0 ? 'Coche au moins un point.' : `${total} diapos · ${choix.etapes.length} point${choix.etapes.length > 1 ? 's' : ''}`}
+        {choix.etapes.length === 0 ? 'Cochez au moins un point.' : `${total} diapos · ${choix.etapes.length} point${choix.etapes.length > 1 ? 's' : ''}`}
       </p>
       <button type="button" className="lanceur-lancer" onClick={lancer} disabled={choix.etapes.length === 0}>
         <Pictogramme nom="ecran" taille={18} />

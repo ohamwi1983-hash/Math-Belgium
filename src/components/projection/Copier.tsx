@@ -251,7 +251,7 @@ export function SelectionCopie({
             </button>
           </>
         ) : (
-          <span className="copie-aide">{mode === 'rectangle' ? 'Tire un cadre autour du morceau à copier.' : 'Entoure le morceau à main levée.'}</span>
+          <span className="copie-aide">{mode === 'rectangle' ? 'Tirez un cadre autour du morceau à copier.' : 'Entourez le morceau à main levée.'}</span>
         )}
         <button type="button" className="copie-bouton" aria-label="Fermer l’outil Copier" title="Fermer (Échap)" onClick={finir}>
           <Pictogramme nom="fermer" taille={Math.round(cible * 0.38)} />

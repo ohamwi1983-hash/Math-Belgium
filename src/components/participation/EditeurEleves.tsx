@@ -39,7 +39,7 @@ export function EditeurEleves({ classeId, onChange, titre = true }: { classeId: 
   const enregistrerNombre = (t: string) => {
     const n = Number(normaliserSigneMoins(t).trim())
     if (Number.isInteger(n) && n >= 1 && n <= 60) enregistrer({ mode: 'numeros', noms: [], nombre: n })
-    else setMessage('Indique un nombre d’élèves entre 1 et 60.')
+    else setMessage('Indiquez un nombre d’élèves entre 1 et 60.')
   }
   const numeros = liste?.mode === 'numeros'
   const n = elevesDe(liste).length
@@ -47,13 +47,13 @@ export function EditeurEleves({ classeId, onChange, titre = true }: { classeId: 
   const copier = () => {
     if (!liste) return
     void navigator.clipboard?.writeText(texteListe(liste)).then(
-      () => setMessage('Liste copiée : colle-la dans « Coller une liste » sur l’autre appareil.'),
-      () => setMessage('Copie refusée par le navigateur : sélectionne la liste et copie-la (Ctrl+C).'),
+      () => setMessage('Liste copiée : collez-la dans « Coller une liste » sur l’autre appareil.'),
+      () => setMessage('Copie refusée par le navigateur : sélectionnez la liste et copiez-la (Ctrl+C).'),
     )
   }
   const coller = () => {
     if (!navigator.clipboard?.readText) {
-      setMessage('Colle la liste dans le cadre (Ctrl+V ou appui long).')
+      setMessage('Collez la liste dans le cadre (Ctrl+V ou appui long).')
       return
     }
     navigator.clipboard.readText().then(
@@ -67,7 +67,7 @@ export function EditeurEleves({ classeId, onChange, titre = true }: { classeId: 
           enregistrer(l)
         } else setMessage('Le presse-papiers ne contient pas de liste de prénoms.')
       },
-      () => setMessage('Lecture du presse-papiers refusée : colle la liste dans le cadre (Ctrl+V ou appui long).'),
+      () => setMessage('Lecture du presse-papiers refusée : collez la liste dans le cadre (Ctrl+V ou appui long).'),
     )
   }
 
@@ -97,7 +97,7 @@ export function EditeurEleves({ classeId, onChange, titre = true }: { classeId: 
             className="eleves-texte"
             rows={4}
             value={texte}
-            placeholder="Colle ici la liste copiée de Smartschool ou d’un tableur : un prénom par ligne, ou séparés par des virgules."
+            placeholder="Collez ici la liste copiée de Smartschool ou d’un tableur : un prénom par ligne, ou séparés par des virgules."
             onChange={(e) => setTexte(e.target.value)}
             onBlur={(e) => enregistrerTexte(e.target.value)}
           />

@@ -291,7 +291,7 @@ export function AnnoncerEvaluation({
       }
     : { quoi, classeId, niveau: chapitreD?.levelSlug ?? '', chapitre: chapitreD?.slug ?? '', date: date ?? '', heureDebut: null, heureFin: null, bilan: false, etapes: structureD.filter((s) => etapesD.has(s.id)).map((s) => s.id), generateurs: retenusD, consigne }
   const erreurs: ReturnType<typeof erreursAnnonce> & { nom?: string; competences?: string } =
-    tentative > 0 ? { ...erreursAnnonce(saisie, aujourdhui), ...(evaluation && nomChoix === 'autre' && erreurNom(nom) ? { nom: erreurNom(nom) as string } : {}), ...(evaluation && competences.length === 0 ? { competences: 'Garde au moins une compétence.' } : {}) } : {}
+    tentative > 0 ? { ...erreursAnnonce(saisie, aujourdhui), ...(evaluation && nomChoix === 'autre' && erreurNom(nom) ? { nom: erreurNom(nom) as string } : {}), ...(evaluation && competences.length === 0 ? { competences: 'Gardez au moins une compétence.' } : {}) } : {}
   // En modification, une date passée reste permise pour une évaluation passée qu'on corrige.
   if (enModif && erreurs.date && origine && saisie.date === origine.date) delete erreurs.date
   const dateValide = /^\d{4}-\d{2}-\d{2}$/.test(saisie.date)
@@ -302,7 +302,7 @@ export function AnnoncerEvaluation({
   const page = classeId ? pageEleves(classeId) : { etat: 'inactive' as const, interros: false, devoirs: false }
   const bloque = evaluation ? !ctx.agenda.actif : false
 
-  // Aperçu « Ce que verront tes élèves » = la copie publiée (même fonction que la page des élèves).
+  // Aperçu « Ce que verront vos élèves » = la copie publiée (même fonction que la page des élèves).
   const apercu = useMemo(() => {
     if (!evaluation || !classe || !dateValide) return null
     return interroPubliee(
@@ -401,11 +401,11 @@ export function AnnoncerEvaluation({
         <p className="annonce-bandeau-modif" role="note">
           {modifEval && origine && contenuAvant ? (
             <>
-              Tu modifies {contenuAvant.nom.toLowerCase() === 'interro' ? 'l’interro' : `l’évaluation « ${contenuAvant.nom} »`} du <strong>{jourLong(origine.date)}</strong> ({classe.nom}). Rien n’est changé tant que tu n’as pas enregistré.
+              Vous modifiez {contenuAvant.nom.toLowerCase() === 'interro' ? 'l’interro' : `l’évaluation « ${contenuAvant.nom} »`} du <strong>{jourLong(origine.date)}</strong> ({classe.nom}). Rien n’est changé tant que vous n’avez pas enregistré.
             </>
           ) : (
             <>
-              Tu modifies le devoir{modifDevoir?.seance.devoir_pour ? <> pour le <strong>{jourLong(modifDevoir.seance.devoir_pour)}</strong></> : ''} ({classe.nom}). Rien n’est changé tant que tu n’as pas enregistré.
+              Vous modifiez le devoir{modifDevoir?.seance.devoir_pour ? <> pour le <strong>{jourLong(modifDevoir.seance.devoir_pour)}</strong></> : ''} ({classe.nom}). Rien n’est changé tant que vous n’avez pas enregistré.
             </>
           )}
         </p>
@@ -456,10 +456,10 @@ export function AnnoncerEvaluation({
             )}
             <p className="annonce-aide">
               {cours.length > 0
-                ? `Proposés d'après ton horaire de la ${classe?.nom ?? 'classe'}.`
+                ? `Proposés d'après votre horaire de la ${classe?.nom ?? 'classe'}.`
                 : horaire
-                  ? `Pas de cours de la ${classe?.nom ?? 'classe'} dans ton horaire : choisis la date.`
-                  : 'Sans horaire rempli, choisis la date.'}
+                  ? `Pas de cours de la ${classe?.nom ?? 'classe'} dans votre horaire : choisissez la date.`
+                  : 'Sans horaire rempli, choisissez la date.'}
             </p>
             {quand === 'autre' && (
               <div className="annonce-autre">
@@ -576,7 +576,7 @@ export function AnnoncerEvaluation({
                 <p className="annonce-aide">Les trois sont cochées d’office. Décocher une compétence retire ses exercices, et les points qui n’en ont plus.</p>
                 {!competencesActif && (
                   <p className="annonce-aide annonce-note-0013">
-                    Pour garder le choix des compétences, applique la migration <code>0013_evaluation_competences.sql</code> (SQL Editor → coller tout le fichier → Run). En attendant, les
+                    Pour garder le choix des compétences, appliquez la migration <code>0013_evaluation_competences.sql</code> (SQL Editor → coller tout le fichier → Run). En attendant, les
                     compétences publiées sont déduites des exercices retenus (Connaître d’office).
                   </p>
                 )}
@@ -780,7 +780,7 @@ export function AnnoncerEvaluation({
                     Exercices en ligne joints<span className="annonce-question-suite"> — proposés d’après les points cochés</span>
                   </p>
                   {proposesD.length === 0 ? (
-                    <p className="annonce-aide">{etapesD.size === 0 ? 'Coche un point pour voir ses exercices.' : 'Pas d’exercice en ligne pour ces points.'}</p>
+                    <p className="annonce-aide">{etapesD.size === 0 ? 'Cochez un point pour voir ses exercices.' : 'Pas d’exercice en ligne pour ces points.'}</p>
                   ) : (
                     <ul className="annonce-exos">
                       {proposesD.map((g) => {
@@ -838,13 +838,13 @@ export function AnnoncerEvaluation({
 
           <section className="ep-carte annonce-apercu" aria-labelledby={`${id}-apercu`}>
             <p className="annonce-surtitre" id={`${id}-apercu`}>
-              Ce que verront tes élèves
+              Ce que verront vos élèves
             </p>
             {evaluation ? (
               apercu ? (
                 <BlocEvaluation interro={apercu} aujourdhui={aujourdhui} plan={lienPlan} nouvelOnglet />
               ) : (
-                <p className="annonce-aide">Choisis la date pour voir le bloc publié.</p>
+                <p className="annonce-aide">Choisissez la date pour voir le bloc publié.</p>
               )
             ) : (
               <>
@@ -890,7 +890,7 @@ export function AnnoncerEvaluation({
                   )}
                 </Canal>
                 <Canal ok={evaluation ? ctx.agenda.actif : true}>
-                  {evaluation ? (ctx.agenda.actif ? 'Dans ton agenda (rappels 7 et 2 jours avant)' : 'Agenda pas encore activé (migration 0006)') : `Dans ton agenda${dateValide ? ` (« À rendre » le ${dateCourteDevoir(saisie.date)})` : ''}`}
+                  {evaluation ? (ctx.agenda.actif ? 'Dans votre agenda (rappels 7 et 2 jours avant)' : 'Agenda pas encore activé (migration 0006)') : `Dans votre agenda${dateValide ? ` (« À rendre » le ${dateCourteDevoir(saisie.date)})` : ''}`}
                 </Canal>
                 <li>
                   <label className="annonce-case">

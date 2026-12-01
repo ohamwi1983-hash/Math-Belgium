@@ -194,7 +194,7 @@ try {
   verifier((await page.getByRole('button', { name: 'radians' }).count()) === 1, 'Cercle : radians proposés en 6e')
   const angle = page.getByRole('textbox', { name: 'Angle en degrés' })
   await angle.fill('15O')
-  verifier((await texte('.cercle-editeur .droite-erreur'))?.includes('Écris un angle en degrés'), 'Cercle : angle illisible → message, saisie gardée')
+  verifier((await texte('.cercle-editeur .droite-erreur'))?.includes('Écrivez un angle en degrés'), 'Cercle : angle illisible → message, saisie gardée')
   await angle.fill('150')
   await page.waitForTimeout(150)
   verifier((await page.locator('.gabarit--cercle [data-case="vcos"]').count()) === 1 && (await page.locator('.gabarit--cercle [data-case="vsin"]').count()) === 1, 'Cercle : cases de lecture du cosinus et du sinus')

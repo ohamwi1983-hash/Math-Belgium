@@ -132,7 +132,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
       definirEtatOrdreChapitres({ etat: 'active', ordre: vide ? null : ordre })
       setEnregistre({ brouillon, numeroter })
       setLecture({ etat: 'prete', ligneExiste: true })
-      setMessage('Enregistré. Tes documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre.')
+      setMessage('Enregistré. Vos documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre.')
     } catch (e) {
       setErreur(messageErreur(e))
     } finally {
@@ -174,7 +174,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
       </div>
       <div className="profil-carte-corps">
         <p className="profil-intro">
-          Range les chapitres dans l'ordre où tu les donnes. Tes feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>ton</strong> numéro. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
+          Rangez les chapitres dans l'ordre où vous les donnez. Vos feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>votre</strong> numéro. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
         </p>
 
         {lecture.etat === 'chargement' && <p className="compte-vide">Chargement…</p>}
@@ -185,7 +185,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
         )}
         {lecture.etat === 'absente' && (
           <p className="ordre-absente" role="status">
-            Applique la migration 0011 pour ranger tes chapitres : colle le fichier <code>supabase/migrations/0011_ordre_chapitres.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller tout le fichier → Run), puis recharge cette page. En attendant, le site garde l'ordre du site et les documents portent le titre seul.
+            Appliquez la migration 0011 pour ranger vos chapitres : collez le fichier <code>supabase/migrations/0011_ordre_chapitres.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller tout le fichier → Run), puis rechargez cette page. En attendant, le site garde l'ordre du site et les documents portent le titre seul.
           </p>
         )}
 
@@ -205,7 +205,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
                   onClick={() => setOnglet(l.slug)}
                 >
                   {l.label}
-                  <span className="ordre-onglet-etat">{brouillon[l.slug] ? 'ton ordre' : 'ordre du site'}</span>
+                  <span className="ordre-onglet-etat">{brouillon[l.slug] ? 'votre ordre' : 'ordre du site'}</span>
                 </button>
               ))}
             </div>
@@ -214,11 +214,11 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
               <p className="ordre-etat">
                 {regle
                   ? estOrdreDuSite(niveau.slug, slugs)
-                    ? 'Ton ordre (identique à celui du site, mais avec tes numéros sur les documents).'
-                    : `Ton ordre pour la ${niveau.label}.`
-                  : 'Ordre du site : déplace un chapitre pour régler le tien.'}
+                    ? 'Votre ordre (identique à celui du site, mais avec vos numéros sur les documents).'
+                    : `Votre ordre pour la ${niveau.label}.`
+                  : 'Ordre du site : déplacez un chapitre pour régler le vôtre.'}
               </p>
-              <ol className="ordre-liste" ref={liste} aria-label={`Chapitres de ${niveau.label}, dans ${regle ? 'ton ordre' : "l'ordre du site"}`}>
+              <ol className="ordre-liste" ref={liste} aria-label={`Chapitres de ${niveau.label}, dans ${regle ? 'votre ordre' : "l'ordre du site"}`}>
                 {chapitres.map((c, i) => (
                   <li
                     key={c.slug}
@@ -269,13 +269,13 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
               <input type="checkbox" checked={!numeroter} disabled={desactive} onChange={(e) => (setNumeroter(!e.target.checked), setMessage(null))} />
               <span>
                 Ne pas numéroter mes documents
-                <span className="ordre-case-aide">Titre seul sur les documents des élèves, même avec ton ordre (Mes classes et Mes documents gardent tes numéros).</span>
+                <span className="ordre-case-aide">Titre seul sur les documents des élèves, même avec votre ordre (Mes classes et Mes documents gardent vos numéros).</span>
               </span>
             </label>
 
             {premier && (
               <p className="ordre-apercu">
-                <span className="profil-etiquette">Sur tes documents</span>
+                <span className="profil-etiquette">Sur vos documents</span>
                 <span className="ordre-apercu-texte">« {surtitreChapitre(niveau.label, premier, ordreApercu)} »</span>
               </p>
             )}

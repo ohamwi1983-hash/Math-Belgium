@@ -180,7 +180,7 @@ export function MenuCompte() {
                     >
                       {d.icone}
                       <span className="menu-compte-libelle">{d.libelle}</span>
-                      {ici ? <span className="menu-compte-ici">Tu es ici</span> : d.badge && <span className="menu-compte-badge">{d.badge}</span>}
+                      {ici ? <span className="menu-compte-ici">Vous êtes ici</span> : d.badge && <span className="menu-compte-badge">{d.badge}</span>}
                     </Link>
                   </li>
                 )

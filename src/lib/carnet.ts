@@ -442,24 +442,24 @@ export interface ErreursSeance {
 
 export function erreursSeance(s: SaisieSeance): ErreursSeance {
   const e: ErreursSeance = {}
-  if (!s.classe_id) e.classe = 'Choisis la classe.'
+  if (!s.classe_id) e.classe = 'Choisissez la classe.'
   const d = partiesDate(s.date_seance)
   if (!d || d.a < 2000 || d.a > 2100 || d.m < 1 || d.m > 12 || d.j < 1 || d.j > 31) e.date = 'Date manquante ou illisible.'
   const debut = minutesHeure(s.heure_debut)
   const fin = minutesHeure(s.heure_fin)
-  if (s.heure_debut && debut === null) e.horaire = 'Heure de début illisible : écris par exemple 08:50.'
-  else if (s.heure_fin && fin === null) e.horaire = 'Heure de fin illisible : écris par exemple 09:40.'
-  else if (fin !== null && debut === null) e.horaire = 'Indique aussi l’heure de début.'
+  if (s.heure_debut && debut === null) e.horaire = 'Heure de début illisible : écrivez par exemple 08:50.'
+  else if (s.heure_fin && fin === null) e.horaire = 'Heure de fin illisible : écrivez par exemple 09:40.'
+  else if (fin !== null && debut === null) e.horaire = 'Indiquez aussi l’heure de début.'
   else if (fin !== null && debut !== null && fin <= debut) e.horaire = 'L’heure de fin doit suivre l’heure de début.'
   if (s.numero_heure !== null && (s.numero_heure < 0 || s.numero_heure > NUMERO_HEURE_MAX)) e.horaire = `Numéro d’heure : de 0 (heure zéro) à ${NUMERO_HEURE_MAX}.`
   const nFin = s.numero_heure_fin ?? null
   if (nFin !== null && (s.numero_heure === null || nFin <= s.numero_heure || nFin > NUMERO_HEURE_MAX)) e.horaire = 'Heure double : la dernière heure doit suivre la première.'
-  if (!s.niveau || !s.chapitre) e.chapitre = 'Choisis le chapitre.'
+  if (!s.niveau || !s.chapitre) e.chapitre = 'Choisissez le chapitre.'
   if (s.devoir.length > DEVOIR_MAX) e.devoir = `Devoir trop long : ${DEVOIR_MAX} caractères maximum.`
   if (s.remarque.length > REMARQUE_MAX) e.remarque = `Remarque trop longue : ${REMARQUE_MAX} caractères maximum.`
   const pour = s.devoir_pour ? partiesDate(s.devoir_pour) : null
   if (s.devoir_pour && (!pour || pour.a < 2000 || pour.a > 2100)) e.devoirPour = 'Date de remise illisible.'
-  else if (s.devoir_pour && s.devoir_pour < s.date_seance) e.devoirPour = 'Le devoir est à rendre après la séance : choisis une date qui suit.'
+  else if (s.devoir_pour && s.devoir_pour < s.date_seance) e.devoirPour = 'Le devoir est à rendre après la séance : choisissez une date qui suit.'
   else if (s.devoir_pour && d && Date.parse(s.devoir_pour) - Date.parse(s.date_seance.slice(0, 10)) > 366 * 86_400_000) e.devoirPour = 'Date de remise trop lointaine (un an au plus).'
   if ((s.objectif ?? '').length > OBJECTIF_MAX) e.objectif = `Objectif trop long : ${OBJECTIF_MAX} caractères maximum.`
   return e

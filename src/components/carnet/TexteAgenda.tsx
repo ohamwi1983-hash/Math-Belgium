@@ -89,7 +89,7 @@ export function TexteAgenda({
           <h2 id={titreId}>
             Texte pour l’agenda scolaire · {classe.nom} · {dateCourteJour(seance.date_seance)}
           </h2>
-          <p className="carnet-panneau-resume">À coller dans le journal de classe ou un message Smartschool. Ta remarque privée n’est jamais copiée.</p>
+          <p className="carnet-panneau-resume">À coller dans le journal de classe ou un message Smartschool. Votre remarque privée n’est jamais copiée.</p>
         </div>
         <button type="button" className="carnet-bouton carnet-fermer" aria-label="Fermer" onClick={onFermer}>
           <span aria-hidden="true">×</span>
@@ -124,8 +124,8 @@ export function TexteAgenda({
                 <textarea id={`${id}-objectif`} rows={3} value={objectif} onChange={(e) => setObjectif(e.target.value)} aria-invalid={objectifTropLong ? true : undefined} aria-describedby={`${id}-objectif-aide`} />
                 <p className="compte-aide" id={`${id}-objectif-aide`}>
                   {propose
-                    ? 'Phrase proposée d’après les titres des parties cochées (pas tirée du programme) : reformule-la avant de copier. Vide : la rubrique n’apparaît pas.'
-                    : 'Aucune partie cochée : écris l’objectif toi-même, ou laisse vide (la rubrique n’apparaît pas).'}
+                    ? 'Phrase proposée d’après les titres des parties cochées (pas tirée du programme) : reformulez-la avant de copier. Vide : la rubrique n’apparaît pas.'
+                    : 'Aucune partie cochée : écrivez l’objectif vous-même, ou laissez vide (la rubrique n’apparaît pas).'}
                 </p>
                 {objectifTropLong && <p className="compte-erreur-champ">{OBJECTIF_MAX} caractères au maximum : il ne sera pas enregistré tel quel.</p>}
                 {propose && objectif !== propose && (
@@ -135,7 +135,7 @@ export function TexteAgenda({
                 )}
                 {essentiels.length > 0 && (
                   <details className="carnet-details-discret">
-                    <summary>L’essentiel du point, pour t’aider à reformuler</summary>
+                    <summary>L’essentiel du point, pour vous aider à reformuler</summary>
                     <ul className="carnet-texte-essentiel">
                       {essentiels.map((e) => (
                         <li key={e}>{e}</li>
@@ -150,7 +150,7 @@ export function TexteAgenda({
               <div className="carnet-texte-competences">
                 <h4 id={`${id}-comp`}>Compétences transversales de cette séance</h4>
                 {liste.length === 0 && horsListe.length === 0 ? (
-                  <p className="compte-aide">Ta liste est vide : ajoute tes compétences dans les Réglages du carnet.</p>
+                  <p className="compte-aide">Votre liste est vide : ajoutez vos compétences dans les Réglages du carnet.</p>
                 ) : (
                   <ul className="carnet-texte-puces" aria-labelledby={`${id}-comp`}>
                     {[...liste, ...horsListe].map((t) => {
@@ -179,12 +179,12 @@ export function TexteAgenda({
             </button>
             {copie === 'ok' && (
               <p className="compte-message carnet-copie" role="status">
-                Copié : colle-le dans Smartschool (journal de classe ou message).
+                Copié : collez-le dans Smartschool (journal de classe ou message).
               </p>
             )}
             {copie === 'echec' && (
               <div className="carnet-copie" role="status">
-                <p className="compte-aide">Copie automatique impossible sur cet appareil : sélectionne le texte ci-dessous et copie-le.</p>
+                <p className="compte-aide">Copie automatique impossible sur cet appareil : sélectionnez le texte ci-dessous et copiez-le.</p>
                 <textarea className="carnet-texte-copie" readOnly rows={8} value={texte} onFocus={(e) => e.currentTarget.select()} aria-label="Texte pour l’agenda scolaire" />
               </div>
             )}
@@ -235,10 +235,10 @@ export function ReglagesTexteAgenda({ actif, rubriques, competences, occupe, onR
     <fieldset className="carnet-fieldset carnet-reglages-texte">
       <legend>Texte pour l’agenda scolaire</legend>
       {!actif ? (
-        <MessageDevoirsInactif quoi="Les rubriques mémorisées et ta liste de compétences transversales" />
+        <MessageDevoirsInactif quoi="Les rubriques mémorisées et votre liste de compétences transversales" />
       ) : (
         <>
-          <p className="compte-aide">Rubriques du texte « Copier pour Smartschool », pour toutes tes séances (modifiables aussi au moment de copier).</p>
+          <p className="compte-aide">Rubriques du texte « Copier pour Smartschool », pour toutes vos séances (modifiables aussi au moment de copier).</p>
           <div className="carnet-texte-rubriques">
             {CLES_RUBRIQUES.map((c) => (
               <label key={c} className="carnet-texte-rubrique">
@@ -254,7 +254,7 @@ export function ReglagesTexteAgenda({ actif, rubriques, competences, occupe, onR
             Mes compétences transversales
           </h3>
           <p className="compte-aide">
-            Intitulés proposés pour démarrer, <strong>pas une liste officielle</strong> : renomme-les, complète ou retire-les selon le programme de ton école (FESeC, WBE…).
+            Intitulés proposés pour démarrer, <strong>pas une liste officielle</strong> : renommez-les, complétez ou retirez-les selon le programme de votre école (FESeC, WBE…).
           </p>
           {competences.length === 0 && <p className="compte-vide">Liste vide : la rubrique « Compétences transversales » n’apparaîtra pas.</p>}
           <ul className="carnet-liste-competences" aria-labelledby={`${id}-liste`}>

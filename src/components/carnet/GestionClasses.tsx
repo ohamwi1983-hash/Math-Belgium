@@ -97,7 +97,7 @@ export function FormClasse({
 
   async function envoyer(e: FormEvent) {
     e.preventDefault()
-    const err = erreurNomClasse(nom) ?? (ecoleId ? null : 'Choisis une école.')
+    const err = erreurNomClasse(nom) ?? (ecoleId ? null : 'Choisissez une école.')
     setErreur(err)
     if (err) return
     await onEnvoyer({ nom, ecole_id: ecoleId, niveau: niveau || null })

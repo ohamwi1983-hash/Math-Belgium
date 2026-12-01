@@ -108,14 +108,14 @@ export function GrilleEcole({
     const horsH0 = hors.filter((c) => c.heure === 0).length
     const n = hors.length
     const raison = horsH0 === n ? 'heure zéro retirée' : horsH0 > 0 ? 'heure zéro et heures supprimées' : 'heures supprimées'
-    if (n > 0 && !window.confirm(`${n} case${n > 1 ? 's' : ''} de ton horaire sortent de cette grille (${raison}) : elles seront retirées. Les séances déjà notées sont conservées. Continuer ?`)) return
+    if (n > 0 && !window.confirm(`${n} case${n > 1 ? 's' : ''} de votre horaire sortent de cette grille (${raison}) : elles seront retirées. Les séances déjà notées sont conservées. Continuer ?`)) return
     onEnregistrer(g)
   }
 
   return (
     <form className="carnet-form carnet-grille-ecole" onSubmit={envoyer} noValidate aria-labelledby={`${id}-titre`}>
       <h3 id={`${id}-titre`}>Grille horaire — {ecoleNom}</h3>
-      {!existe && <p className="compte-aide">Pré-remplie avec une grille d'exemple (heures de 50 min, récréation après H2, midi après H4) : adapte-la à ton école.</p>}
+      {!existe && <p className="compte-aide">Pré-remplie avec une grille d'exemple (heures de 50 min, récréation après H2, midi après H4) : adaptez-la à votre école.</p>}
 
       <div className="carnet-grille">
         <div className="compte-champ">
@@ -164,7 +164,7 @@ export function GrilleEcole({
           </p>
         ) : (
           <p id={`${id}-h0-aide`} className="compte-aide carnet-h0-inactive" role="note">
-            Heure zéro pas encore activée : colle le fichier <code>supabase/migrations/0004_heure_zero.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis recharge cette page.
+            Heure zéro pas encore activée : collez le fichier <code>supabase/migrations/0004_heure_zero.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis rechargez cette page.
           </p>
         )}
       </div>

@@ -1228,7 +1228,7 @@ export function enregistrerPlan(nom: string, plan: PlanDocument): PlanEnregistre
   try {
     localStorage.setItem(CLE_ENREGISTREES, JSON.stringify(liste))
   } catch {
-    throw new Error('Stockage local indisponible ou plein : exporte plutôt le fichier JSON.')
+    throw new Error('Stockage local indisponible ou plein : exportez plutôt le fichier JSON.')
   }
   return liste
 }

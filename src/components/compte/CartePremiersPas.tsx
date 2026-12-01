@@ -59,7 +59,7 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
   if (reperes.masque) {
     return vientDeMasquer ? (
       <p className="pp-masque-note" ref={note} tabIndex={-1} role="status">
-        Premiers pas masqués. Tu peux les réafficher dans <Link to="/profil#premiers-pas">Réglages</Link>.
+        Premiers pas masqués. Vous pouvez les réafficher dans <Link to="/profil#premiers-pas">Réglages</Link>.
       </p>
     ) : null
   }
@@ -107,7 +107,7 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
           Masquer<span className="carnet-sr"> les premiers pas</span>
         </button>
       </div>
-      <p className="pp-intro">Six réglages pour que le site travaille pour toi. Chaque étape ouvre le bon écran ; tu reviens ici ensuite.</p>
+      <p className="pp-intro">Six réglages pour que le site travaille pour vous. Chaque étape ouvre le bon écran ; vous revenez ici ensuite.</p>
       <ol className="pp-etapes">
         {etapes.map((e) => {
           const enCours = courante?.cle === e.cle
@@ -161,7 +161,7 @@ export function ReafficherPremiersPas({ uid }: { uid: string }) {
       <div className="profil-carte-corps">
         {reperes.masque ? (
           <>
-            <p className="profil-intro">Tu as masqué la carte « Premiers pas » du tableau de bord (six réglages de départ, cochés tout seuls quand c'est fait).</p>
+            <p className="profil-intro">Vous avez masqué la carte « Premiers pas » du tableau de bord (six réglages de départ, cochés tout seuls quand c'est fait).</p>
             <div className="profil-actions">
               <button
                 type="button"

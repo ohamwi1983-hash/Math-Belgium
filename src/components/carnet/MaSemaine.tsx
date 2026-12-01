@@ -203,7 +203,7 @@ export function MaSemaine({
           type="button"
           className="carnet-case-semaine supprime"
           onClick={() => ctx.ouvrirEvenement(x.evenement)}
-          aria-label={`${classe?.nom}, ${nomJour}, ${quand} : pas cours — ${motifCourt(x.evenement)}${x.accompagne ? ' (tu accompagnes)' : ''}. Modifier l’événement`}
+          aria-label={`${classe?.nom}, ${nomJour}, ${quand} : pas cours — ${motifCourt(x.evenement)}${x.accompagne ? ' (vous accompagnez)' : ''}. Modifier l’événement`}
         >
           <s>{classe?.nom}</s>
           {compact && <span className="carnet-case-quand">{quand}</span>}

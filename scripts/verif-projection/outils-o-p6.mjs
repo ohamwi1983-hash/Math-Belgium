@@ -181,7 +181,7 @@ export async function p6({ browser, contexte, ouvrirProjection, verifier, captur
   verifier((await diapos.locator('.part-tire').count()) === 0, 'tirage au sort : rien au tableau tant qu’on ne le montre pas')
   await d.page.locator('.prof-points button', { hasText: 'Bilan' }).click()
   await diapos.waitForSelector('.part-bilan', { timeout: 10000 })
-  verifier((await d.page.locator('.prof-points .part-bilan-prof ul li').count()) >= 1, 'vue du professeur : « Pour toi seul · qui reçoit le bonus »')
+  verifier((await d.page.locator('.prof-points .part-bilan-prof ul li').count()) >= 1, 'vue du professeur : « Pour vous seul · qui reçoit le bonus »')
   await capture(d.page, 'p6-12-bilan-professeur')
   await capture(diapos, 'p6-13-bilan-tableau')
   verifier(d.erreurs.length === 0, `P6 deux écrans : 0 erreur console (${d.erreurs.slice(0, 3).join(' | ')})`)

@@ -54,7 +54,7 @@ export function formaterCode(code: string): string {
 
 export function erreurCodeInvitation(saisie: string): string | null {
   const code = normaliserCodeInvitation(saisie)
-  if (code === '') return "Code d'invitation manquant : il t'a été donné par l'administrateur du site."
+  if (code === '') return "Code d'invitation manquant : il vous a été donné par l'administrateur du site."
   if (code.length < 6 || code.length > 32) return "Code d'invitation inconnu ou déjà utilisé."
   return null
 }
@@ -104,9 +104,9 @@ export function messageStatutCode(statut: string): string | null {
     case 'valide':
       return null
     case 'expire':
-      return "Code d'invitation expiré : demande un nouveau code à l'administrateur."
+      return "Code d'invitation expiré : demandez un nouveau code à l'administrateur."
     case 'revoque':
-      return "Code d'invitation révoqué : demande un nouveau code à l'administrateur."
+      return "Code d'invitation révoqué : demandez un nouveau code à l'administrateur."
     default:
       return "Code d'invitation inconnu ou déjà utilisé."
   }
@@ -148,20 +148,20 @@ export function messageErreur(erreur: unknown): string {
 
   if (code === 'invalid_credentials' || m.includes('invalid login credentials')) return 'Adresse e-mail ou mot de passe incorrect.'
   if (code === 'email_not_confirmed' || m.includes('email not confirmed'))
-    return "Adresse e-mail pas encore confirmée : clique d'abord sur le lien reçu par e-mail (regarde aussi dans les indésirables)."
-  if (code === 'user_already_exists' || code === 'email_exists' || m.includes('already registered')) return 'Un compte existe déjà avec cette adresse e-mail : connecte-toi.'
+    return "Adresse e-mail pas encore confirmée : cliquez d'abord sur le lien reçu par e-mail (regardez aussi dans les indésirables)."
+  if (code === 'user_already_exists' || code === 'email_exists' || m.includes('already registered')) return 'Un compte existe déjà avec cette adresse e-mail : connectez-vous.'
   if (code === 'unexpected_failure' || m.includes('database error saving new user')) return "Code d'invitation inconnu ou déjà utilisé."
   if (code === 'weak_password' || m.includes('password should be at least') || m.includes('password is too short'))
     return `Mot de passe trop court ou trop simple : ${MOT_DE_PASSE_MIN} caractères minimum.`
   if (code === 'same_password' || m.includes('should be different from the old password')) return "Le nouveau mot de passe doit être différent de l'ancien."
   if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || e.status === 429 || m.includes('rate limit') || m.includes('for security purposes'))
-    return 'Trop de demandes en peu de temps : réessaie dans quelques minutes.'
-  if (code === 'email_address_invalid' || (m.includes('email address') && m.includes('invalid'))) return 'Adresse e-mail refusée : vérifie-la.'
+    return 'Trop de demandes en peu de temps : réessayez dans quelques minutes.'
+  if (code === 'email_address_invalid' || (m.includes('email address') && m.includes('invalid'))) return 'Adresse e-mail refusée : vérifiez-la.'
   if (code === 'session_not_found' || code === 'refresh_token_not_found' || m.includes('auth session missing') || m.includes('jwt expired'))
-    return 'Session expirée : reconnecte-toi.'
-  if (code === 'otp_expired' || (m.includes('expired') && m.includes('link'))) return 'Lien expiré ou déjà utilisé : demande un nouveau lien.'
+    return 'Session expirée : reconnectez-vous.'
+  if (code === 'otp_expired' || (m.includes('expired') && m.includes('link'))) return 'Lien expiré ou déjà utilisé : demandez un nouveau lien.'
   if (m.includes('failed to fetch') || m.includes('networkerror') || m.includes('network request failed') || m.includes('load failed') || e.name === 'AuthRetryableFetchError')
-    return 'Serveur injoignable : vérifie ta connexion Internet. (Après une semaine sans visite, le serveur se met en veille : réessaie dans une minute.)'
+    return 'Serveur injoignable : vérifiez votre connexion Internet. (Après une semaine sans visite, le serveur se met en veille : réessayez dans une minute.)'
   if (code === '42501' || m.includes('permission denied') || m.includes('row-level security'))
     return 'Action refusée : compte désactivé ou droits insuffisants.'
   if (code === 'PGRST202' || code === 'PGRST205' || code === '42P01' || code === '42883')
@@ -170,7 +170,7 @@ export function messageErreur(erreur: unknown): string {
   if (code === '23514' && m.includes('repartition')) return 'Répartition refusée : trois nombres entiers de 0 à 100 dont la somme fait 100 %.'
   if (code === '23514') return 'Valeur refusée (trop longue ou vide).'
   if (code === 'P0001' || code === 'P0002' || code === '22023') return message
-  return message ? `Erreur inattendue : ${message}` : 'Erreur inattendue : réessaie.'
+  return message ? `Erreur inattendue : ${message}` : 'Erreur inattendue : réessayez.'
 }
 
 /** Type d'un plan pour le coffre (colonne `plans.type`). */

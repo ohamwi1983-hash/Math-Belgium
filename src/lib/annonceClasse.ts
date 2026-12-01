@@ -168,13 +168,13 @@ export function erreursAnnonce(a: SaisieAnnonce, aujourdhui: string): { date?: s
   const e: { date?: string; etapes?: string; devoir?: string } = {}
   const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(a.date)
   if (a.quoi === 'evaluation') {
-    if (!dateOk) e.date = 'Choisis le jour de l’évaluation.'
-    else if (a.date <= aujourdhui) e.date = 'Une évaluation annoncée a lieu après aujourd’hui : choisis un jour qui suit.'
-    if (a.contenu ? a.contenu.chapitres.length === 0 : a.etapes.length === 0) e.etapes = 'Coche au moins un point évalué.'
+    if (!dateOk) e.date = 'Choisissez le jour de l’évaluation.'
+    else if (a.date <= aujourdhui) e.date = 'Une évaluation annoncée a lieu après aujourd’hui : choisissez un jour qui suit.'
+    if (a.contenu ? a.contenu.chapitres.length === 0 : a.etapes.length === 0) e.etapes = 'Cochez au moins un point évalué.'
   } else {
     if (a.date && !dateOk) e.date = 'Date de remise illisible.'
-    else if (a.date && a.date < aujourdhui) e.date = 'Le devoir est à rendre après aujourd’hui : choisis une date qui suit.'
-    if (a.consigne.trim() === '' && a.generateurs.length === 0) e.devoir = 'Écris la consigne ou joins au moins un exercice en ligne.'
+    else if (a.date && a.date < aujourdhui) e.date = 'Le devoir est à rendre après aujourd’hui : choisissez une date qui suit.'
+    if (a.consigne.trim() === '' && a.generateurs.length === 0) e.devoir = 'Écrivez la consigne ou joignez au moins un exercice en ligne.'
   }
   return e
 }

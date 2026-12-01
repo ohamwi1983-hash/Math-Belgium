@@ -43,7 +43,7 @@ export function useExportAnnote(chapter: ChapterContent, choix: Pick<ChoixProjec
         return true
       } catch (err) {
         console.warn('Export annoté', err)
-        setE({ encours: null, texte: `Le ${nom} n’a pas pu être préparé. Réessaie dans un instant.`, erreur: true })
+        setE({ encours: null, texte: `Le ${nom} n’a pas pu être préparé. Réessayez dans un instant.`, erreur: true })
         return false
       } finally {
         enCours.current = false
@@ -85,7 +85,7 @@ export function PaletteExport({ exp, resume, nouvelleSeance, compacte = false }:
             Nouvelle séance ?
           </p>
           <p id="export-seance-texte" className="export-texte">
-            Toutes les annotations et les pages blanches de ce chapitre seront effacées, dans ce navigateur. Télécharge-les d’abord si tu veux les garder.
+            Toutes les annotations et les pages blanches de ce chapitre seront effacées, dans ce navigateur. Téléchargez-les d’abord si vous voulez les garder.
           </p>
           <button
             type="button"
@@ -107,7 +107,7 @@ export function PaletteExport({ exp, resume, nouvelleSeance, compacte = false }:
           <span className="projection-palette-nom" aria-hidden="true">
             Télécharger
           </span>
-          <button type="button" className="projection-duree export-bouton" disabled={occupe} title="Les diapos et tes annotations (image à part, à supprimer si besoin), pages blanches comprises" onClick={() => void exp.lancer('pptx')}>
+          <button type="button" className="projection-duree export-bouton" disabled={occupe} title="Les diapos et vos annotations (image à part, à supprimer si besoin), pages blanches comprises" onClick={() => void exp.lancer('pptx')}>
             <Pictogramme nom="telecharger" taille={18} /> PowerPoint annoté
           </button>
           <button type="button" className="projection-duree export-bouton" disabled={occupe} title="Une page par diapo, annotations et pages blanches comprises" onClick={() => void exp.lancer('pdf')}>
@@ -128,7 +128,7 @@ export function PaletteExport({ exp, resume, nouvelleSeance, compacte = false }:
 }
 
 /**
- * « Quitter » avec des annotations : « Télécharger tes annotations ? PowerPoint · PDF · Quitter sans télécharger »
+ * « Quitter » avec des annotations : « Télécharger vos annotations ? PowerPoint · PDF · Quitter sans télécharger »
  * (elles restent de toute façon gardées dans ce navigateur). Après un téléchargement réussi, on quitte.
  */
 export function DialogueQuitter({ exp, resume, quitter, fermer }: { exp: ExportAnnote; resume: { diapos: number; blanches: number }; quitter: () => void; fermer: () => void }) {
@@ -150,9 +150,9 @@ export function DialogueQuitter({ exp, resume, quitter, fermer }: { exp: ExportA
   return (
     <div className="projection-accueil projection-dialogue" role="alertdialog" aria-modal="true" aria-labelledby="quitter-titre" aria-describedby="quitter-texte" onClick={(e) => e.stopPropagation()}>
       <div>
-        <h2 id="quitter-titre">Télécharger tes annotations ?</h2>
+        <h2 id="quitter-titre">Télécharger vos annotations ?</h2>
         <p id="quitter-texte">
-          {texteResume(resume)}. Elles restent gardées dans ce navigateur : tu les retrouveras en relançant la projection de ce chapitre.
+          {texteResume(resume)}. Elles restent gardées dans ce navigateur : vous les retrouverez en relançant la projection de ce chapitre.
         </p>
         <div className="projection-accueil-actions">
           <button type="button" className="projection-bouton-plein" autoFocus disabled={occupe} onClick={() => void telecharger('pptx')}>

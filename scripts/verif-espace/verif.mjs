@@ -268,7 +268,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   await aller(page, `/carnet/classe/${C6B}?fiche=${ev.id}`, '.carnet-panneau.feuille')
   await page.locator('.carnet-panneau button', { hasText: 'Modifier' }).click()
   await page.waitForSelector('.annonce-bandeau-modif')
-  verifier(/Tu modifies l’interro du vendredi 4\/12 \(6e B\)/.test(await page.locator('.annonce-bandeau-modif').innerText()), 'bandeau « Tu modifies l’interro du vendredi 4/12 (6e B) »')
+  verifier(/Vous modifiez l’interro du vendredi 4\/12 \(6e B\)/.test(await page.locator('.annonce-bandeau-modif').innerText()), 'bandeau « Vous modifiez l’interro du vendredi 4/12 (6e B) »')
   await page.locator('.annonce-puce', { hasText: 'autre date' }).click()
   await page.locator('#' + (await page.locator('input[type="date"]').first().getAttribute('id'))).fill('2026-12-08')
   await page.waitForTimeout(300)

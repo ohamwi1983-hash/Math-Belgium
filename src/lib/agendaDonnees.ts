@@ -116,7 +116,7 @@ export async function supprimerEvenement(c: SupabaseClient, id: string): Promise
 /* ------------------------------------------------------------------------------- périodes */
 
 /** Message quand une modification de date changerait l'ordre des périodes au-delà d'une voisine. */
-export const ORDRE_PERIODES = 'Cette date passerait au-delà d’une autre période : garde l’ordre (P1, P2…), ou supprime cette période et ajoute-la à sa nouvelle date.'
+export const ORDRE_PERIODES = 'Cette date passerait au-delà d’une autre période : gardez l’ordre (P1, P2…), ou supprimez cette période et ajoutez-la à sa nouvelle date.'
 
 /** Erreur déjà traduite (`messageErreur` la reprend telle quelle). */
 function erreurOrdre(): Error {

@@ -62,7 +62,7 @@ export function CompteProvider({ children }: { children: ReactNode }) {
       if (idCharge.current !== id) return
       setProfil(p)
       setEcoles(e)
-      setErreurProfil(p ? null : "Profil introuvable : l'inscription n'a pas abouti. Contacte l'administrateur du site.")
+      setErreurProfil(p ? null : "Profil introuvable : l'inscription n'a pas abouti. Contactez l'administrateur du site.")
     } catch (err) {
       if (idCharge.current !== id) return
       setErreurProfil(messageErreur(err))

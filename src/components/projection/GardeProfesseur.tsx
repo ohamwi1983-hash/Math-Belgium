@@ -27,13 +27,13 @@ export function GardeProfesseur({ retour, children, cadre = (m) => m }: { retour
       {compte.etat === 'indisponible' ? (
         <p>Le mode projection est réservé aux professeurs connectés, et la connexion n'est pas disponible sur ce site pour l'instant.</p>
       ) : desactive ? (
-        <p>Ton compte professeur a été désactivé par l'administrateur du site : le mode projection n'est pas disponible.</p>
+        <p>Votre compte professeur a été désactivé par l'administrateur du site : le mode projection n'est pas disponible.</p>
       ) : compte.erreurProfil ? (
         <p>{compte.erreurProfil}</p>
       ) : (
         <>
           <p>
-            <strong>Connecte-toi pour projeter ce chapitre.</strong> Le mode projection (diapos, outils, deux écrans, PowerPoint) est réservé aux professeurs.
+            <strong>Connectez-vous pour projeter ce chapitre.</strong> Le mode projection (diapos, outils, deux écrans, PowerPoint) est réservé aux professeurs.
           </p>
           <Link className="projection-garde-lien" to={`/connexion?retour=${encodeURIComponent(retour)}`}>
             Me connecter

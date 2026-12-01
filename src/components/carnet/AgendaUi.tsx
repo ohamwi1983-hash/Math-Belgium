@@ -124,8 +124,8 @@ export function MessageAgendaInactif({ compact = false }: { compact?: boolean })
     <div className="compte-encadre agenda-inactif" role="status">
       <p>
         <strong>Agenda pas encore activé</strong>
-        {compact ? ' : ' : '. '}colle le fichier <code>supabase/migrations/0006_agenda.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis
-        recharge cette page. Le reste de « Mes classes » fonctionne normalement en attendant.
+        {compact ? ' : ' : '. '}collez le fichier <code>supabase/migrations/0006_agenda.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis
+        rechargez cette page. Le reste de « Mes classes » fonctionne normalement en attendant.
       </p>
     </div>
   )
@@ -218,7 +218,7 @@ export function AvertissementsInterro({ avertissements, date, apres }: { avertis
 export function InvitationPeriodes() {
   return (
     <p className="compte-aide agenda-invitation-periodes">
-      Ajoute les dates de remise des points dans <Link to="/carnet/reglages">Réglages</Link> pour voir les heures d’ici la prochaine remise et être averti quand une interro tombe trop
+      Ajoutez les dates de remise des points dans <Link to="/carnet/reglages">Réglages</Link> pour voir les heures d’ici la prochaine remise et être averti quand une interro tombe trop
       tard.
     </p>
   )

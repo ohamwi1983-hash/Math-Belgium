@@ -36,7 +36,7 @@ export function MessageHoraireInactif() {
         <strong>Horaire pas encore activé.</strong>
       </p>
       <p>
-        Colle le fichier <code>supabase/migrations/0003_horaire.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis recharge cette page. « Mes classes »
+        Collez le fichier <code>supabase/migrations/0003_horaire.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller → Run), puis rechargez cette page. « Mes classes »
         fonctionne normalement en attendant, sans horaire.
       </p>
     </div>
@@ -108,7 +108,7 @@ export function MonHoraire({
       {conflits.length > 0 && (
         <div className="compte-encadre compte-erreur carnet-conflits" role="alert">
           <p>
-            <strong>Chevauchement d'horaires entre tes écoles :</strong>
+            <strong>Chevauchement d'horaires entre vos écoles :</strong>
           </p>
           <ul>
             {conflits.map((c, i) => (
@@ -228,7 +228,7 @@ function SemaineEcole({
   if (classes.length === 0) {
     return (
       <p className="compte-encadre" role="status">
-        Ajoute d'abord une classe rattachée à <strong>{ecole.nom}</strong> (« Mes classes » → « Ajouter une classe ») pour remplir l'horaire de la semaine.
+        Ajoutez d'abord une classe rattachée à <strong>{ecole.nom}</strong> (« Mes classes » → « Ajouter une classe ») pour remplir l'horaire de la semaine.
       </p>
     )
   }
@@ -261,7 +261,7 @@ function SemaineEcole({
       <p className="compte-aide">Une classe par heure (« — » : pas de cours). Deux heures qui se suivent avec la même classe forment une heure double : une seule séance à noter.</p>
       {grille.heure_zero && (
         <p className="compte-aide">
-          H0 : choisis la classe si l'heure zéro est fixe ; laisse « — » si elle est ponctuelle (elle ne sera jamais comptée comme oubliée, et « Noter une séance » la propose quand même).
+          H0 : choisissez la classe si l'heure zéro est fixe ; laissez « — » si elle est ponctuelle (elle ne sera jamais comptée comme oubliée, et « Noter une séance » la propose quand même).
         </p>
       )}
       {large ? (

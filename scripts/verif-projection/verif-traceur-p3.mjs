@@ -144,7 +144,7 @@ try {
 
   // ---------- lieu géométrique ----------
   await onglet('Lieu')
-  verifier((await page.locator('.onglet-lieu .traceur-aide').textContent())?.includes('Trace d’abord'), 'Lieu sans courbe : on dit de tracer d’abord le cercle ou la droite')
+  verifier((await page.locator('.onglet-lieu .traceur-aide').textContent())?.includes('Tracez d’abord'), 'Lieu sans courbe : on dit de tracer d’abord le cercle ou la droite')
   await tracer('x² + y² = 16')
   await placerPoint('A(6 ; 0)')
   await onglet('Lieu')

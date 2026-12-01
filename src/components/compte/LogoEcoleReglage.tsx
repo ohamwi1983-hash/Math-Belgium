@@ -29,11 +29,11 @@ export function LogoEcoleReglage({ client, proprietaire, ecoles, etat }: { clien
       const ok = await enregistrerLogo(client, ecole.id, prep.dataUrl)
       if (!ok) {
         void chargerLogos(client, proprietaire, true)
-        setMessage({ texte: "Applique d'abord la migration 0012 (logo de l'école) dans Supabase : rien n'a été enregistré.", erreur: true })
+        setMessage({ texte: "Appliquez d'abord la migration 0012 (logo de l'école) dans Supabase : rien n'a été enregistré.", erreur: true })
         return
       }
       majLogoLocal(ecole.id, prep.dataUrl)
-      setMessage({ texte: `Logo de « ${ecole.nom} » enregistré (${Math.max(1, Math.round(prep.octets / 1024))} Ko, ${prep.largeur} × ${prep.hauteur} px${prep.transparent ? ', fond transparent gardé' : ''}). Il s'imprime à gauche de l'en-tête de tes documents.`, erreur: false })
+      setMessage({ texte: `Logo de « ${ecole.nom} » enregistré (${Math.max(1, Math.round(prep.octets / 1024))} Ko, ${prep.largeur} × ${prep.hauteur} px${prep.transparent ? ', fond transparent gardé' : ''}). Il s'imprime à gauche de l'en-tête de vos documents.`, erreur: false })
     } catch (ex) {
       setMessage({ texte: ex instanceof ErreurLogo || ex instanceof Error ? ex.message : "Le logo n'a pas pu être enregistré.", erreur: true })
     } finally {
@@ -50,7 +50,7 @@ export function LogoEcoleReglage({ client, proprietaire, ecoles, etat }: { clien
       const ok = await enregistrerLogo(client, ecole.id, null)
       if (ok) {
         majLogoLocal(ecole.id, null)
-        setMessage({ texte: `Logo de « ${ecole.nom} » retiré : tes documents s'impriment sans logo.`, erreur: false })
+        setMessage({ texte: `Logo de « ${ecole.nom} » retiré : vos documents s'impriment sans logo.`, erreur: false })
       }
     } catch (ex) {
       setMessage({ texte: ex instanceof Error ? ex.message : "Le logo n'a pas pu être retiré.", erreur: true })
@@ -65,7 +65,7 @@ export function LogoEcoleReglage({ client, proprietaire, ecoles, etat }: { clien
         Logo de l'école <span className="profil-logo-facultatif">(facultatif)</span>
       </h3>
       {ecoles.length === 0 ? (
-        <p className="profil-logo-aide">Ajoute d'abord ton école (Mes écoles) : le logo s'y rattache.</p>
+        <p className="profil-logo-aide">Ajoutez d'abord votre école (Mes écoles) : le logo s'y rattache.</p>
       ) : (
         <ul className="profil-logo-liste">
           {ecoles.map((ecole) => {
@@ -92,7 +92,7 @@ export function LogoEcoleReglage({ client, proprietaire, ecoles, etat }: { clien
                     onChange={(e) => void choisir(ecole, e.currentTarget.files?.[0])}
                   />
                   <button type="button" className="profil-logo-bouton" disabled={!pret || occupe !== null} onClick={() => entrees.current[ecole.id]?.click()}>
-                    {absente ? 'Applique la migration 0012 pour ajouter un logo' : enCours ? 'Préparation…' : logo ? 'Remplacer le logo' : "Ajouter le logo de l'école"}
+                    {absente ? 'Appliquez la migration 0012 pour ajouter un logo' : enCours ? 'Préparation…' : logo ? 'Remplacer le logo' : "Ajouter le logo de l'école"}
                     {ecoles.length > 1 && !absente && <span className="carnet-sr"> ({ecole.nom})</span>}
                   </button>
                   {logo && (
@@ -108,13 +108,13 @@ export function LogoEcoleReglage({ client, proprietaire, ecoles, etat }: { clien
       )}
       {absente ? (
         <p className="profil-logo-aide">
-          Pour ajouter un logo, colle le fichier <code>supabase/migrations/0012_logo_ecole.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → coller tout le fichier → Run).
+          Pour ajouter un logo, collez le fichier <code>supabase/migrations/0012_logo_ecole.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → coller tout le fichier → Run).
           Tout le reste marche sans.
         </p>
       ) : etat.etat === 'erreur' ? (
-        <p className="profil-logo-aide">Les logos n'ont pas pu être lus : recharge la page pour réessayer.</p>
+        <p className="profil-logo-aide">Les logos n'ont pas pu être lus : rechargez la page pour réessayer.</p>
       ) : (
-        <p className="profil-logo-aide">PNG, JPG ou WEBP. L'image est réduite sur ton appareil (600 px de large, 150 Ko au plus) ; un fond transparent est gardé.</p>
+        <p className="profil-logo-aide">PNG, JPG ou WEBP. L'image est réduite sur votre appareil (600 px de large, 150 Ko au plus) ; un fond transparent est gardé.</p>
       )}
       <p className={`profil-logo-message${message?.erreur ? ' erreur' : ''}`} role={message?.erreur ? 'alert' : 'status'}>
         {message?.texte ?? ''}

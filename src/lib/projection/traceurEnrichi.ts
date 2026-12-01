@@ -343,7 +343,7 @@ export function calculerAire(f: Fonction, a: number, b: number): ResultatAire {
     s += (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * y
   }
   const v = (s * h) / 3
-  if (!Number.isFinite(v)) return { ok: false, erreur: 'Aire infinie ou trop grande : choisis d’autres bornes.' }
+  if (!Number.isFinite(v)) return { ok: false, erreur: 'Aire infinie ou trop grande : choisissez d’autres bornes.' }
   const sens = b > a ? 1 : -1
   const signe: 'positive' | 'partie' | 'negative' = pos && neg ? 'partie' : (neg ? -1 : 1) * sens < 0 ? 'negative' : 'positive'
   const court = reconnaitre(v, 1e-9)
@@ -377,26 +377,26 @@ function lireNombre(t: string, quoi: string): number {
  */
 export function lirePoint(saisie: string, existants: string[]): LecturePoint {
   const s = saisie.replace(/[−–—]/g, '-').trim()
-  if (!s) return { ok: false, erreur: 'Écris un point, par exemple A(1 ; 2), ou « vecteur AB ».' }
+  if (!s) return { ok: false, erreur: 'Écrivez un point, par exemple A(1 ; 2), ou « vecteur AB ».' }
   const mot = /^(vecteur|vect|vec|segment|seg|droite)\s+([A-Z]'?)\s*([A-Z]'?)$/i.exec(s)
   const crochet = /^\[\s*([A-Z]'?)\s*([A-Z]'?)\s*\]?$/.exec(s)
   const par = /^\(\s*([A-Z]'?)\s*([A-Z]'?)\s*\)?$/.exec(s)
   const l = mot ? { sorte: (/^v/i.test(mot[1]) ? 'vecteur' : /^s/i.test(mot[1]) ? 'segment' : 'droite') as Liaison['sorte'], a: mot[2].toUpperCase(), b: mot[3].toUpperCase() } : crochet ? { sorte: 'segment' as const, a: crochet[1], b: crochet[2] } : par ? { sorte: 'droite' as const, a: par[1], b: par[2] } : null
   if (l) {
-    if (l.a === l.b) return { ok: false, erreur: 'Choisis deux points différents.' }
-    for (const n of [l.a, l.b]) if (!existants.includes(n)) return { ok: false, erreur: `Le point ${n} n’est pas encore placé : écris d’abord ${n}( … ; … ).` }
+    if (l.a === l.b) return { ok: false, erreur: 'Choisissez deux points différents.' }
+    for (const n of [l.a, l.b]) if (!existants.includes(n)) return { ok: false, erreur: `Le point ${n} n’est pas encore placé : écrivez d’abord ${n}( … ; … ).` }
     const latex = l.sorte === 'vecteur' ? `\\overrightarrow{${l.a}${l.b}}` : l.sorte === 'segment' ? `[${l.a}${l.b}]` : `(${l.a}${l.b})`
     return { ok: true, genre: 'liaison', ...l, latex: l.sorte === 'vecteur' ? `\\text{vecteur } ${latex}` : `\\text{${l.sorte} } ${latex}` }
   }
   const p = /^([A-Za-z]'?)?\s*\((.*?)\)?\s*$/.exec(s)
-  if (!p) return { ok: false, erreur: 'Écris un point comme A(1 ; 2) : une lettre, puis les coordonnées entre parenthèses.' }
+  if (!p) return { ok: false, erreur: 'Écrivez un point comme A(1 ; 2) : une lettre, puis les coordonnées entre parenthèses.' }
   const nomTape = p[1]
   if (nomTape && nomTape.toLowerCase() === 'x') return { ok: false, erreur: 'Le nom d’un point est une lettre majuscule (A, B, C…).' }
   const dedans = p[2]
   let parts: string[]
   if (dedans.includes(';')) parts = dedans.split(';')
   else if (/,\s+/.test(dedans)) parts = dedans.split(/,\s+/)
-  else if (/^\s*-?\d+\s*,\s*-?\d+\s*$/.test(dedans) && /\d,\d/.test(dedans) && !/\d,\d+,/.test(dedans)) return { ok: false, erreur: 'Sépare les deux coordonnées par « ; » (la virgule sert aux nombres décimaux).' }
+  else if (/^\s*-?\d+\s*,\s*-?\d+\s*$/.test(dedans) && /\d,\d/.test(dedans) && !/\d,\d+,/.test(dedans)) return { ok: false, erreur: 'Séparez les deux coordonnées par « ; » (la virgule sert aux nombres décimaux).' }
   else parts = [dedans]
   if (parts.length !== 2) return { ok: false, erreur: parts.length < 2 ? 'Il faut deux coordonnées séparées par « ; ».' : 'Il faut exactement deux coordonnées.' }
   try {

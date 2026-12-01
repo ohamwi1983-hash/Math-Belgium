@@ -115,7 +115,7 @@ export function FormulaireMatiere({
     if (!chapitre) return
     setErreur(null)
     if (choix.unites.length === 0 && choix.generateurs.length === 0 && !choix.devoir.trim()) {
-      setErreur('Coche au moins un point ou un exercice (ou « Plus tard » si tu préfères noter la séance autrement).')
+      setErreur('Cochez au moins un point ou un exercice (ou « Plus tard » si vous préférez noter la séance autrement).')
       return
     }
     setEnvoi(true)
@@ -151,7 +151,7 @@ export function FormulaireMatiere({
       </h2>
       <p className="mv-quand">
         {quand}
-        {choixTouche ? ' — choisi par toi.' : ' — d’après ton horaire.'}{' '}
+        {choixTouche ? ' — choisi par vous.' : ' — d’après votre horaire.'}{' '}
         <button type="button" className="mv-lien" aria-expanded={changer} aria-controls={`${id}-changer`} onClick={() => setChanger((v) => !v)}>
           Changer de classe ou de date
         </button>
@@ -326,7 +326,7 @@ export function FormulaireMatiere({
           </button>
         )}
       </div>
-      <p className="mv-aide">Rien n’est écrit sans ton clic : décoche ce qui n’a pas été vu.</p>
+      <p className="mv-aide">Rien n’est écrit sans votre clic : décochez ce qui n’a pas été vu.</p>
     </div>
   )
 }
