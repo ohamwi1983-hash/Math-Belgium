@@ -7325,3 +7325,52 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   iPhone 13) au point 2 : 67 mots soulignés, aucun dans un titre, une formule, un gras, une légende ou un tableau,
   bulle « restriction » ouverte, « Revoir le point 1 » depuis « injective », 53 mots dans Réviser (ordre alphabétique),
   0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (2 / 6 points, paquet de 24 cartes).
+
+- **5e (6h), Chapitre 1 — Nombres réels et suites** (`nombres-reels-suites`, trois fichiers de parties) : **français simple +
+  mots du cours** (01/12/2026, dernier lot « 10 chapitres de 6e (6h) + 1 de 5e (6h) »). Mesures avant → après
+  (`controle-lisibilite`) : 12,3 → 9,4 mots par phrase ; phrases de plus de 20 mots 17,9 % (316 / 1 768) → 0,2 % (5 / 2 401,
+  toutes ≤ 22 mots, dont un faux long : « … ? **b)** … », non coupé par la mesure) ; plus de 25 mots 9,9 % → 0 % (aucune
+  exception) ; plus de 35 mots 2,1 % → 0 % ; mots de manuel 61 → 0 (« consécutifs » gardé avec « termes » : mot du
+  cours, au lexique, expliqué au point 7 ; « qui se suivent » ailleurs) ; 21 704 → 22 615 mots (+ 4 %). Textes seulement
+  (`structure.mjs` adapté aux trois fichiers : mêmes ids, 484 unités, blocs, cartes, figures, ateliers, champs non
+  textuels, formules bloc par bloc, formulaire ; seuls nombres ajoutés : « 1, 2, 3, 5, 7 » des nombres premiers, « 0 »
+  des cartes du point 3, « 0 et 1 » de la base 2, « remplacer par 0 »). Badges, labels, `tag`, kickers, titres,
+  formulaire, `enTroisPhrases` et cartes « Teste-toi » inchangés. Mentions d'années gardées (une ajoutée : discriminant
+  « vu en 4e »).
+- Choix : « membre de gauche / de droite », « les deux membres », « second membre » → « côté gauche / droit (de
+  l'égalité) », « les deux côtés » ; « c'est-à-dire » → « autrement dit », deux-points ou deux phrases ; « quelconque(s) »
+  → « n'importe quel », « de n'importe quels rangs » ; « strictement positif / compris » → « plus grand que 0 », « sans
+  être égal à l'un d'eux », « sans le cas égal à 1 » ; « en revanche » → « par contre », « notamment » → « entre
+  autres », « inversement » → « dans l'autre sens » ; « approximation » → « valeur approchée » ; « pessimiste » →
+  « sombre » ; « théorie des proportions » → « méthode » d'Eudoxe ; « Soit / Soient » → « Prends / Note » ; « modulo 3 »
+  → « regarder si les exposants sont des multiples de 3 » ; « péri », « divulgué », « rémunéré », « pharmacologues »,
+  « psychotechniques », « contemporains », « négligeable », « fastidieux », « intermédiaires » remplacés ; majuscules
+  d'insistance des consignes d'ateliers (PAS, ET, PREMIER) → mot simple ou gras minuscule ; descriptions des cartes
+  « À toi » et légendes d'ateliers coupées en phrases courtes (mêmes contenus). Ajouts d'explication courts : naturels,
+  par l'absurde, nombre premier, exposant, racine cubique, carré parfait, fraction continue, réduite (point 1) ; période,
+  « si et seulement si », fraction irréductible, base 2 (point 2) ; quantificateur, négation, contre-exemple, intervalle
+  fermé et bornes, méthode d'exhaustion (point 3) ; réciproque, compatible, réunion d'intervalles, zéro, bornes,
+  tolérance (point 4) ; encadrer, algorithme, borne exclue (point 5) ; conjecture, raison, compatible, concentration,
+  instable (point 6) ; termes consécutifs, croissante / décroissante (point 7) ; racine k-ième, somme en extension,
+  hypoténuse, seuil (point 8) ; coefficient dominant (point 9) ; somme partielle, paradoxe (point 10) ; intérêt,
+  proportionnel, taux quotidien / semestriel, valeur actuelle, logarithmes « vus plus tard » (point 11) ; taux net,
+  inflation, dépréciation (point 12) ; échéances, équidistantes, solde (point 13) ; crédit hypothécaire, acompte (point 14).
+  Aucune erreur certaine du cours d'origine trouvée (calculs de contrôle refaits : A4, YBC 7289, Héron, échiquier,
+  série harmonique, flocon de von Koch, précompte, épargne mensuelle).
+- **Lexique** : `src/content/lexiques/5e-6h/nombres-reels-suites.ts`, 93 mots (nombre naturel … capital restant dû),
+  environ 30 par partie (réels, suites, algèbre financière : le chapitre fait près de trois chapitres ordinaires).
+  Thèmes `reels` (23 mots) et `finance` (18 mots) ajoutés à la fin de `vocabulaire-cours.json` ; le chapitre déclare
+  `suites`, `reels` et `finance`. « suite » seul et « période » ne sont PAS au lexique (« période » a deux sens : bloc
+  de chiffres d'une écriture décimale, et durée entre deux versements) ; « borne » couvre « sans borne » et « bornée »
+  (thème `suites`) ; `pasDans` pour « réel » (taux réel), « entier » (mois entiers, centimes entiers), « terme » (terme
+  constant de $a\Phi + b$), « raison » (pour la même raison), « suite arithmétique / géométrique » (moyenne, progression,
+  traité d'arithmétique), « capital » (capital restant dû), « récurrence » (menu Récurrence de la calculatrice),
+  « intervalles emboîtés » (figures / carrés emboîtés). Mots définis en gras sur place, donc soulignés ailleurs seulement
+  ou jamais (présents dans Réviser) : contre-exemple, moyenne arithmétique, indice de sommation, exponentielle, diverger,
+  incommensurables, terme général, actualiser. Outils : dossier de travail `fs-nombres-reels-suites/` (`dump.mjs` =
+  textes lus avec chemin, longueur et mots de manuel ; `appliquer.mjs` = remplacement par chemin via l'AST TypeScript
+  sur les trois fichiers de parties, `R\`…\`` gardé ; `structure.mjs`, `mesures.mjs`, `audit.mjs`, `verif-reels.mjs`). Vérifié
+  (build de production, « Pré-rendu statique : 26 pages », paquet principal 4,29 Mo, Playwright, iPhone 13) au point 8 :
+  31 mots soulignés, aucun dans un titre, une formule, un gras, une légende, un lien ou un tableau, bulle « moyenne
+  géométrique » ouverte, 93 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève
+  conservée (3 / 14 points, cartes `irrationnels:0`, `axiomes:3`).

@@ -95,6 +95,11 @@
       "chapitre": "6e-6h/fonctions-reciproques-cyclometriques",
       "themes": ["fonctions", "derivees", "reciproques-cyclometriques"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/nombres-reels-suites",
+      "themes": ["suites", "reels", "finance"],
+      "exceptions": []
     }
   ]
 }

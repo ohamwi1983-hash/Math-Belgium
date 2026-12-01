@@ -1,6 +1,7 @@
 import type { ChapterContent } from '../../types'
 import { sectionsReels, recapItemsReels, formulaireGroupesReels } from './nombres-reels-suites/partie-reels'
 import { sectionsSuites, recapItemsSuites, formulaireGroupesSuites } from './nombres-reels-suites/partie-suites'
+import { lexiqueNombresReelsSuites } from '../../lexiques/5e-6h/nombres-reels-suites'
 import { sectionsFinance, recapItemsFinance, formulaireGroupesFinance } from './nombres-reels-suites/partie-finance'
 
 /**
@@ -17,8 +18,7 @@ export const nombresReelsSuites: ChapterContent = {
   title: 'Nombres réels et suites',
   slug: 'nombres-reels-suites',
   lede:
-    'Des nombres qui ne sont pas des fractions jusqu’au remboursement d’un crédit : les réels, les suites ' +
-    'arithmétiques et géométriques, leurs limites, et leur application aux intérêts et aux emprunts.',
+    'Des nombres qui ne sont pas des fractions jusqu’au remboursement d’un crédit. Au programme : les réels, les suites arithmétiques et géométriques, leurs limites, et leur usage pour les intérêts et les emprunts.',
   sections: [...sectionsReels, ...sectionsSuites, ...sectionsFinance],
   formulaire: { groups: [...formulaireGroupesReels, ...formulaireGroupesSuites, ...formulaireGroupesFinance] },
   recap: {
@@ -37,4 +37,5 @@ export const nombresReelsSuites: ChapterContent = {
       whereLabel: '5e (6h) → « Nombres réels et suites — vrai ou faux »',
     },
   },
+  lexique: lexiqueNombresReelsSuites,
 }
