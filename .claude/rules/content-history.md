@@ -7169,3 +7169,7 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   variations) ; « tangente » couvre la droite et la fonction tan (deux phrases) ; « CE » n'est PAS une forme de
   « condition d'existence » (repérerait « ce ») ; `pasDans` pour « image » (« cette image ») et « limite » (« angle
   limite ») ; « la paire de points » de la vérification croisée réécrite pour ne pas souligner « paire ».
+  Vérifié (build de production complet, « Pré-rendu statique : 26 pages », paquet principal 4,28 Mo ; Playwright,
+  iPhone 13) au point 2 : 67 mots soulignés, aucun dans un titre, une formule, un gras, une légende ou un tableau,
+  bulle « restriction » ouverte, « Revoir le point 1 » depuis « injective », 53 mots dans Réviser (ordre alphabétique),
+  0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (2 / 6 points, paquet de 24 cartes).
