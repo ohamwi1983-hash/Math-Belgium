@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueSuites } from '../../lexiques/5e-4h/suites'
 
 export const suites: ChapterContent = {
   level: '5e (4h)',
@@ -7,12 +8,13 @@ export const suites: ChapterContent = {
   title: 'Suites',
   slug: 'suites',
   lede:
-    "Une **suite numérique**, c'est une grandeur qui évolue pas à pas : une population qui " +
-    "change chaque année, un capital qui grossit chaque mois, une dose qui se dilue à chaque " +
-    'prise. Dans ce chapitre, tu vas voir les deux grandes familles (**arithmétique**, qui ' +
-    'ajoute toujours la même chose ; **géométrique**, qui multiplie toujours par la même ' +
-    "chose), leur comportement à l'infini, quelques problèmes historiques célèbres, comment " +
-    'comparer deux suites concurrentes, et pour finir les suites récurrentes affines.',
+    "Une **suite numérique**, c'est une grandeur qui change pas à pas. Par exemple, une " +
+    'population qui change chaque année ou un capital qui grossit chaque mois. Ou encore une ' +
+    'dose de médicament qui diminue à chaque prise. Dans ce chapitre, tu vas voir les deux grandes ' +
+    'familles de suites. Une suite **arithmétique** ajoute toujours la même chose. Une suite ' +
+    '**géométrique** multiplie toujours par la même chose. Tu verras aussi ce que deviennent ' +
+    "les suites à l'infini et quelques problèmes célèbres. Enfin, tu apprendras à comparer " +
+    'deux suites et à étudier les suites récurrentes affines.',
 
   sections: [
     {
@@ -23,8 +25,8 @@ export const suites: ChapterContent = {
       titreCourt: 'Suites arithmétiques',
       partie: 'Deux familles de suites',
       essentiel: [
-        'Une suite est arithmétique si l\'on passe d\'un terme au suivant en ajoutant toujours la même raison r : $u_n = u_1 + (n-1)r$, avec le facteur $(n-1)$, jamais n.',
-        'Entre deux termes quelconques : $u_n = u_p + (n-p)r$. Somme des n premiers termes : $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
+        'Une suite est arithmétique si on passe d\'un terme au suivant en ajoutant toujours la même raison r. Formule : $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais n.',
+        'Pour deux termes de rangs p et n : $u_n = u_p + (n-p)r$. Somme des n premiers termes : $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
         'De $u_p$ à $u_n$, il y a $n - p + 1$ termes. Un rang cherché doit être un entier naturel non nul.',
       ],
       enTroisPhrases: [
@@ -49,25 +51,26 @@ export const suites: ChapterContent = {
             'Imagine un immeuble avec des boîtes aux lettres numérotées : 1, 2, 3, 4… Chaque ' +
             'boîte contient un seul nombre, toujours le même. La boîte n° 1 contient $u_1$, la ' +
             'boîte n° 2 contient $u_2$, et ainsi de suite. Une **suite**, c\'est exactement ça : ' +
-            'une liste de nombres, un par numéro de boîte — jamais deux nombres dans la même ' +
-            'boîte, jamais de boîte vide.',
+            'une liste de nombres, un par numéro de boîte. Il n\'y a jamais deux nombres dans la ' +
+            'même boîte, ni de boîte vide.',
         },
         {
           kind: 'para',
           text:
-            'Une **suite numérique**, c\'est une liste ordonnée de nombres réels. Elle peut être ' +
-            'finie ou infinie. Chaque nombre de la liste est un **terme** de la suite. Le premier ' +
-            'terme se note $u_1$. Le terme d\'indice $n$ (son **rang**) se note $u_n$ — tu lis ' +
-            '« u indice n ». La suite entière se note $(u_n)$.',
+            'Une **suite numérique**, c\'est une liste de nombres réels rangés dans un ordre précis. ' +
+            'Elle peut être finie ou infinie. Chaque nombre de la liste est un **terme** de la suite. ' +
+            'Le premier terme se note $u_1$. Le numéro d\'un terme s\'appelle son **rang** (ou son ' +
+            '**indice**). Le terme de rang $n$ se note $u_n$ : tu lis « u indice n ». La suite ' +
+            'entière se note $(u_n)$.',
         },
         {
           kind: 'rappel',
           label: 'Rappel — deux façons de définir une suite',
           items: [
-            '**Explicite** — $u_n$ s\'exprime directement en fonction de n. Ex. ' +
+            '**Formule explicite** — elle donne $u_n$ directement à partir de n. Ex. ' +
               '$u_n=\\dfrac{n}{n+1}$ donne la suite $(\\frac{1}{2};\\frac{2}{3};\\frac{3}{4};...)$.',
-            '**Par récurrence** — un terme s\'exprime en fonction du (ou des) terme(s) ' +
-              'précédent(s). Il faut alors connaître un terme de départ, en général $u_1$. Ex. ' +
+            '**Par récurrence** — un terme se calcule à partir du terme précédent (ou des termes ' +
+              'précédents). Il faut alors connaître un terme de départ, en général $u_1$. Ex. ' +
               '$u_{n+1}=\\dfrac{u_n}{1+u_n}$ avec $u_1=2$ donne la suite $(2;\\frac{2}{3};\\frac{2}{5};...)$.',
           ],
         },
@@ -76,9 +79,9 @@ export const suites: ChapterContent = {
           label: 'Ça te rappelle quelque chose ?',
           text:
             'Tu connais déjà les fonctions $f(x)$ : tu entres un nombre, il ' +
-            'en ressort un autre. Une suite, c\'est une fonction très particulière — elle ' +
-            'n\'accepte que des indices entiers ($1, 2, 3, ...$), jamais de virgule. $u_n$, ' +
-            'c\'est un peu comme $f(n)$, sauf qu\'on écrit l\'indice n en bas plutôt qu\'entre ' +
+            'en ressort un autre. Une suite, c\'est une fonction très particulière. Elle ' +
+            'n\'accepte que des rangs entiers ($1, 2, 3, ...$), jamais de nombre à virgule. $u_n$, ' +
+            'c\'est un peu comme $f(n)$. On écrit simplement le rang n en bas plutôt qu\'entre ' +
             'parenthèses, par habitude.',
         },
         { kind: 'subheading', text: 'Suite arithmétique — raison additive' },
@@ -87,18 +90,22 @@ export const suites: ChapterContent = {
           text:
             'Une suite est **arithmétique** si tu passes d\'un terme au suivant en **ajoutant** ' +
             'toujours le même nombre. Ce nombre s\'appelle la **raison**, notée $r$ (positive ou ' +
-            'négative). Si $r > 0$, la suite est croissante. Si $r < 0$, elle est décroissante. ' +
-            'Si $r = 0$, elle est constante.',
+            'négative). Si $r > 0$, la suite est croissante : ses termes augmentent. Si $r < 0$, ' +
+            'elle est décroissante : ses termes diminuent. Si $r = 0$, elle est constante : tous ' +
+            'ses termes sont égaux.',
         },
         {
           kind: 'rappel',
           label: "Formule générale d'une suite arithmétique",
           items: [
-            '$u_n = u_1 + (n-1)r$ ($n \\in \\mathbb{N}_0$). Pour vérifier qu\'une suite est ' +
-              'arithmétique : calcule $u_n - u_{n-1}$. Si ce résultat est **constant** (toujours ' +
-              'le même, quel que soit n), la suite est arithmétique — et ce résultat, c\'est r.',
-            'Pour montrer qu\'une suite n\'est **pas** arithmétique, un seul contre-exemple ' +
-              'suffit : trois termes consécutifs dont les deux différences ne sont pas égales. ' +
+            '$u_n = u_1 + (n-1)r$ ($n \\in \\mathbb{N}_0$) : c\'est la **formule générale**. Elle ' +
+              'donne n\'importe quel terme à partir du premier terme et de la raison. Pour vérifier ' +
+              'qu\'une suite est arithmétique, calcule $u_n - u_{n-1}$. Ce résultat est-il ' +
+              '**constant** (toujours le même, quel que soit n) ? Alors la suite est ' +
+              'arithmétique, et ce résultat, c\'est r.',
+            'Pour montrer qu\'une suite n\'est **pas** arithmétique, un seul **contre-exemple** ' +
+              'suffit. Un contre-exemple, c\'est un cas où la règle ne marche pas. Ici, il suffit ' +
+              'de trois termes qui se suivent dont les deux différences ne sont pas égales. ' +
               'Ex. $u_n = n^2$ : $u_1 = 1$, $u_2 = 4$, $u_3 = 9$, et $4 - 1 = 3 \\neq 9 - 4 = 5$.',
           ],
         },
@@ -122,8 +129,9 @@ export const suites: ChapterContent = {
           kind: 'attention',
           label: "Attention — le facteur de r est toujours (n−1), jamais n",
           text:
-            'Pour passer de $u_1$ à $u_n$, tu ajoutes la raison $r$ exactement $n-1$ fois — ' +
-            'jamais n fois ! De $u_1$ à $u_2$, un seul pas. De $u_1$ à $u_6$, cinq pas. Écrire ' +
+            'Pour passer de $u_1$ à $u_n$, tu ajoutes la raison $r$ exactement $n-1$ fois, et ' +
+            'jamais n fois ! De $u_1$ à $u_2$, il y a un seul pas. De $u_1$ à $u_6$, il y a cinq ' +
+            'pas. Écrire ' +
             '$u_n = u_1 + nr$ (sans le −1) est l\'erreur la plus fréquente sur cette formule.',
         },
         { kind: 'subheading', text: 'Représentation graphique — discrète et linéaire' },
@@ -131,9 +139,9 @@ export const suites: ChapterContent = {
           kind: 'para',
           text:
             'Le graphique d\'une suite arithmétique, ce sont des **points isolés et alignés**. ' +
-            'Jamais reliés par un trait continu ! La suite n\'existe que pour des indices ' +
-            'entiers. Sa croissance est dite **discrète** (des points isolés) et **linéaire** ' +
-            '(des points alignés).',
+            'On ne les relie jamais par un trait continu ! La suite n\'existe que pour des rangs ' +
+            'entiers. On dit que sa croissance est **discrète** (des points isolés) et ' +
+            '**linéaire** (des points alignés).',
         },
         {
           kind: 'illustration',
@@ -173,9 +181,10 @@ export const suites: ChapterContent = {
           kind: 'rappel',
           label: 'Un terme est la moyenne arithmétique de ses deux voisins',
           items: [
-            'Prends un terme d\'une suite arithmétique (jamais le premier ni le dernier). Il ' +
+            'Prends un terme d\'une suite arithmétique, sauf le premier et le dernier. Il ' +
               'vaut toujours la **moyenne arithmétique** de ses deux voisins : ' +
-              '$u_n = \\dfrac{u_{n-1}+u_{n+1}}{2}$ (n ≥ 2).',
+              '$u_n = \\dfrac{u_{n-1}+u_{n+1}}{2}$ (n ≥ 2). La moyenne arithmétique de deux ' +
+              'nombres, c\'est leur somme divisée par 2.',
           ],
         },
         {
@@ -203,8 +212,8 @@ export const suites: ChapterContent = {
               kind: 'para',
               text:
                 '**3.** Il reste à prouver que **chaque** parenthèse vaut exactement $u_1+u_n$. ' +
-                'Prends la k-ième parenthèse : elle associe $u_k$ (le k-ième terme depuis le ' +
-                'début) à $u_{n+1-k}$ (le k-ième terme depuis la fin). Avec $u_k = u_1+(k-1)r$ ' +
+                'Prends la k-ième parenthèse. Elle associe $u_k$ (le k-ième terme depuis le ' +
+                'début) et $u_{n+1-k}$ (le k-ième terme depuis la fin). Avec $u_k = u_1+(k-1)r$ ' +
                 'et $u_{n+1-k} = u_1+(n-k)r$ : $u_k + u_{n+1-k} = 2u_1 + [(k-1)+(n-k)]r = 2u_1 + ' +
                 '(n-1)r = u_1 + [u_1+(n-1)r] = u_1+u_n$',
             },
@@ -223,8 +232,8 @@ export const suites: ChapterContent = {
           tag: 'gauss-double-echelle-widget',
           label: 'Manipule toi-même — la double échelle',
           caption:
-            'Règle n, u₁ et r, puis appuie sur « Assembler » : la même suite écrite à ' +
-            'l\'envers descend d\'un seul bloc et s\'emboîte parfaitement sur l\'escalier, car ' +
+            'Règle n, u₁ et r, puis appuie sur « Assembler ». La même suite écrite à ' +
+            'l\'envers descend d\'un seul bloc. Elle s\'emboîte parfaitement sur l\'escalier, car ' +
             'chaque colonne vaut u₁ + uₙ. Le rectangle obtenu contient deux fois la somme : ' +
             '2·Sₙ = n × (u₁ + uₙ). Le bouton « Gauss » refait le calcul du jeune Gauss : 1 ' +
             '+ 2 + … + 100 = 5 050.',
@@ -239,14 +248,14 @@ export const suites: ChapterContent = {
           titre: 'Un écolier de 9 ans qui démonte un piège du maître',
           text:
             "Vers 1785, un instituteur allemand demande à ses élèves d'additionner tous les " +
-            'nombres de 1 à 100 — un calcul censé occuper la classe de longues minutes. Le ' +
-            'jeune **Carl Friedrich Gauss**, alors âgé de neuf ans, pose sa tablette presque ' +
+            'nombres de 1 à 100. Il pense que ce calcul va occuper la classe de longues minutes. ' +
+            'Le jeune **Carl Friedrich Gauss**, alors âgé de neuf ans, pose sa tablette presque ' +
             'immédiatement avec la bonne réponse : 5050. Sa méthode est exactement celle de la ' +
-            'démonstration ci-dessus : il associe le premier terme (1) au dernier (100), le ' +
-            "deuxième (2) à l'avant-dernier (99), et ainsi de suite — chaque paire vaut " +
-            'toujours 101, et il y a 50 paires, donc $50\\times101=5050$. Cette anecdote, ' +
-            "racontée depuis le 19e siècle, n'est peut-être pas exacte dans les moindres " +
-            'détails, mais la méthode, elle, est bien réelle : c\'est la « double échelle » ' +
+            'démonstration ci-dessus. Il associe le premier terme (1) et le dernier (100), le ' +
+            "deuxième (2) et l'avant-dernier (99), et ainsi de suite. Chaque paire vaut " +
+            'toujours 101, et il y a 50 paires, donc $50\\times101=5050$. Cette histoire est ' +
+            "racontée depuis le 19e siècle. Elle n'est peut-être pas exacte dans tous ses " +
+            'détails. Mais la méthode, elle, est bien réelle : c\'est la « double échelle » ' +
             'que tu viens d\'étudier. Gauss deviendra l\'un des plus grands mathématiciens de ' +
             "l'histoire.",
           image: {
@@ -277,10 +286,10 @@ export const suites: ChapterContent = {
           kind: 'attention',
           label: 'Attention — une somme qui ne commence pas à u₁ : compte les termes',
           text:
-            'De $u_p$ à $u_n$, il y a $n - p + 1$ termes — pas $n - p$ ! De $u_5$ à $u_{20}$, ' +
-            'il y a 16 termes, pas 15 (comme 16 piquets pour 15 intervalles). La somme vaut ' +
-            'alors : nombre de termes × (premier terme + dernier terme) ÷ 2. ' +
-            'Même réflexe pour une liste de nombres : de 10 à 100 de 2 en 2, il y a ' +
+            'De $u_p$ à $u_n$, il y a $n - p + 1$ termes, et pas $n - p$ ! De $u_5$ à $u_{20}$, ' +
+            'il y a 16 termes, pas 15. C\'est comme 16 piquets pour 15 espaces entre eux. La ' +
+            'somme vaut alors : nombre de termes × (premier terme + dernier terme) ÷ 2. ' +
+            'Même réflexe pour une liste de nombres. De 10 à 100 de 2 en 2, il y a ' +
             '$\\dfrac{100 - 10}{2} + 1 = 46$ nombres pairs.',
         },
         {
@@ -300,17 +309,17 @@ export const suites: ChapterContent = {
           kind: 'para',
           text:
             'Parfois, des termes (ou la somme) sont donnés **en fonction d\'une inconnue** $x$. ' +
-            'Ou bien c\'est le **rang** $n$ d\'un terme que tu cherches. La méthode est toujours ' +
-            'la même : écris la formule qui relie les grandeurs connues, puis résous l\'équation ' +
-            'obtenue — elle est du premier degré.',
+            'Parfois, c\'est le **rang** $n$ d\'un terme que tu cherches. La méthode est toujours ' +
+            'la même. Écris la formule qui relie les grandeurs connues. Puis résous l\'équation ' +
+            'obtenue : elle est du premier degré.',
         },
         {
           kind: 'rappel',
           label: 'Relation entre deux termes quelconques',
           items: [
             '$u_n = u_p + (n-p)r$ — pour passer de $u_p$ à $u_n$, tu ajoutes la raison $(n-p)$ ' +
-              'fois. Avec $p = 1$, tu retrouves la formule générale : pas besoin de $u_1$ pour ' +
-              'relier deux termes.',
+              'fois. Avec $p = 1$, tu retrouves la formule générale. Tu n\'as donc pas besoin de ' +
+              '$u_1$ pour relier deux termes.',
           ],
         },
         {
@@ -323,7 +332,8 @@ export const suites: ChapterContent = {
             'Résous l\'équation en $x$, puis **remplace** $x$ par sa valeur pour donner les termes ' +
               'demandés.',
             'Pour le rang : pose $u_n = k$, isole $n$. Le résultat doit être un **entier ' +
-              'naturel non nul** — sinon, $k$ n\'est pas un terme de la suite.',
+              'naturel non nul** : un nombre entier plus grand que zéro. Sinon, $k$ ' +
+              'n\'est pas un terme de la suite.',
           ],
         },
         {
@@ -368,9 +378,9 @@ export const suites: ChapterContent = {
           generatorId: '5gen14',
           description: [
             "Retrouve un terme, la raison ou le premier terme d'une suite arithmétique à partir " +
-              "de données variées, et calcule une somme de termes. Isole une inconnue x donnée " +
-              "dans des termes ou dans une somme, ou le rang n d'un terme. Ou vérifie la " +
-              "cohérence de données sur-spécifiées.",
+              "de données variées. Calcule une somme de termes. Isole une inconnue x donnée " +
+              "dans des termes ou dans une somme, ou le rang n d'un terme. Ou vérifie que des " +
+              "données en trop sont d'accord entre elles.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 14. Suites arithmétiques, formule générale et termes »',
@@ -385,7 +395,7 @@ export const suites: ChapterContent = {
       titreCourt: 'Suites géométriques',
       partie: 'Deux familles de suites',
       essentiel: [
-        'Une suite est géométrique si l\'on multiplie toujours par la même raison q, non nulle : $u_n = u_1 \\times q^{n-1}$ et $u_n = u_p \\times q^{\\,n-p}$.',
+        'Une suite est géométrique si on multiplie toujours par la même raison q, non nulle. Formules : $u_n = u_1 \\times q^{n-1}$ et $u_n = u_p \\times q^{\\,n-p}$.',
         'Somme des n premiers termes ($q \\neq 1$) : $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$. De $u_p$ à $u_n$ : premier terme $u_p$ et $N = n - p + 1$ termes.',
         'Une hausse de t % donne $q = 1 + \\dfrac{t}{100}$, une baisse $q = 1 - \\dfrac{t}{100}$ : des pourcentages successifs se multiplient. Avec un exposant pair, $q^k = a$ a deux solutions opposées si $a > 0$.',
       ],
@@ -398,7 +408,7 @@ export const suites: ChapterContent = {
         { question: '+10 % puis −10 % : le prix revient-il à sa valeur de départ ?', reponse: 'Non : $1{,}10 \\times 0{,}90 = 0{,}99$, il a baissé de 1 %.' },
         { question: '$u_1 = 3$ et $q = 2$ : somme des 8 premiers termes ?', reponse: '$S_8 = 3 \\times \\dfrac{1-2^8}{1-2} = 3 \\times 255 = 765$.' },
         { question: '$u_1 = 3$ et $q = 2$ : à quel rang la suite vaut-elle 384 ?', reponse: '$2^{n-1} = 128 = 2^7$, donc $n = 8$.' },
-        { question: 'a, b, c sont trois termes consécutifs d\'une suite géométrique : quelle relation ?', reponse: '$b^2 = a \\times c$, et aucun terme n\'est nul.' },
+        { question: 'a, b, c sont trois termes qui se suivent dans une suite géométrique : quelle relation ?', reponse: '$b^2 = a \\times c$, et aucun terme n\'est nul.' },
       ],
       blocks: [
         { kind: 'video', title: 'Suites géométriques : raison q, formule uₙ = u₁·qⁿ⁻¹ et somme des termes', youtubeId: 'XWAtOBtrBRk' },
@@ -408,8 +418,9 @@ export const suites: ChapterContent = {
             'Une suite est **géométrique** si tu passes d\'un terme au suivant en ' +
             '**multipliant** toujours par le même nombre. Ce nombre s\'appelle la **raison**, ' +
             'notée $q$ (non nulle). Si $q = 1$, tous les termes sont égaux : la suite est ' +
-            'constante — un cas sans surprise, qu\'il faut seulement écarter dans la formule de ' +
-            'la somme.',
+            'constante. Ce cas est sans surprise : il faut seulement l\'écarter dans la formule de ' +
+            'la somme. Si la raison est négative, les termes changent de signe à chaque pas : on ' +
+            'dit que la suite est **oscillante**.',
         },
         {
           kind: 'featureTable',
@@ -423,11 +434,12 @@ export const suites: ChapterContent = {
           kind: 'rappel',
           label: "Formule générale d'une suite géométrique",
           items: [
-            '$u_n = u_1 \\times q^{n-1}$. Pour vérifier qu\'une suite est géométrique : calcule ' +
-              'le **rapport** entre deux termes consécutifs, $\\dfrac{u_n}{u_{n-1}}$. Si ce ' +
-              'rapport est constant, la suite est géométrique — et ce rapport, c\'est q.',
-            'Même principe pour montrer qu\'elle ne l\'est **pas** : deux rapports consécutifs ' +
-              'différents suffisent. Ex. $u_n = n^2$ : $\\dfrac{4}{1} = 4 \\neq \\dfrac{9}{4}$.',
+            '$u_n = u_1 \\times q^{n-1}$ : c\'est la formule générale. Pour vérifier qu\'une suite ' +
+              'est géométrique, calcule le **rapport** entre deux termes qui se suivent, ' +
+              '$\\dfrac{u_n}{u_{n-1}}$. Un rapport, c\'est le résultat d\'une division. Si ce ' +
+              'rapport est constant, la suite est géométrique, et ce rapport, c\'est q.',
+            'Même principe pour montrer qu\'elle ne l\'est **pas** : il suffit de deux rapports ' +
+              'qui se suivent et qui sont différents. Ex. $u_n = n^2$ : $\\dfrac{4}{1} = 4 \\neq \\dfrac{9}{4}$.',
           ],
         },
         {
@@ -436,10 +448,10 @@ export const suites: ChapterContent = {
           label: 'Manipule toi-même — arithmétique, géométrique, ou ni l\'une ni l\'autre ?',
           caption:
             'Cinq termes, une question : arithmétique, géométrique, les deux, ou ni l\'une ' +
-            'ni l\'autre ? Fais calculer les différences et les rapports avant de répondre — ' +
-            'tu n\'as qu\'un essai. Attention aux pièges : les carrés, les nombres ' +
-            'triangulaires ou Fibonacci ont l\'air réguliers sans être ni l\'un ni l\'autre, ' +
-            'et une suite constante est les deux à la fois.',
+            'ni l\'autre ? Fais calculer les différences et les rapports avant de répondre. ' +
+            'Tu n\'as qu\'un essai. Attention aux pièges. Les carrés, les nombres ' +
+            'triangulaires ou Fibonacci ont l\'air réguliers sans être ni l\'un ni l\'autre. ' +
+            'Et une suite constante est les deux à la fois.',
         },
         {
           kind: 'exemple',
@@ -461,21 +473,22 @@ export const suites: ChapterContent = {
           kind: 'attention',
           label: 'Attention — racine d\'exposant PAIR : jamais une solution unique par réflexe',
           text:
-            'Résoudre $q^k = a$, c\'est chercher une racine k-ième. Si $k$ est **pair**, il ' +
-            'existe **deux** solutions opposées $\\pm\\sqrt[k]{a}$ dès que $a > 0$ (car ' +
-            '$(-q)^k = q^k$ quand k est pair). Et **aucune** solution réelle si $a < 0$ — ' +
-            'aucune puissance paire d\'un réel n\'est négative ! Ne garde la solution positive ' +
-            'seule que si l\'énoncé te le demande explicitement. Sinon, vérifie toujours la ' +
-            'parité de l\'exposant avant de conclure.',
+            'Résoudre $q^k = a$, c\'est chercher une racine k-ième : un nombre qui, mis à la ' +
+            'puissance k, donne a. Si $k$ est **pair**, il existe **deux** solutions opposées ' +
+            '$\\pm\\sqrt[k]{a}$ dès que $a > 0$. En effet, $(-q)^k = q^k$ quand k est pair. Et il ' +
+            'n\'y a **aucune** solution réelle si $a < 0$ : aucune puissance paire d\'un réel ' +
+            'n\'est négative ! Garde seulement la solution positive si l\'énoncé te le demande ' +
+            'clairement. Sinon, vérifie toujours la parité de l\'exposant (pair ou impair) avant ' +
+            'de conclure.',
         },
         { kind: 'subheading', text: 'Représentation graphique — croissance exponentielle discrète' },
         {
           kind: 'para',
           text:
-            'Quand la raison est positive et supérieure à 1, la croissance d\'une suite ' +
-            'géométrique est dite **exponentielle discrète**. Les points restent isolés (la ' +
-            'suite est discrète), mais s\'écartent de plus en plus vite de l\'axe horizontal — ' +
-            'contrairement aux points alignés d\'une suite arithmétique.',
+            'Quand la raison est positive et plus grande que 1, la croissance d\'une suite ' +
+            'géométrique est dite **exponentielle discrète**. Les points restent isolés, car la ' +
+            'suite est discrète. Mais ils s\'écartent de plus en plus vite de l\'axe horizontal. ' +
+            'Les points d\'une suite arithmétique, eux, sont alignés.',
         },
         {
           kind: 'illustration',
@@ -532,20 +545,21 @@ export const suites: ChapterContent = {
               kind: 'para',
               text:
                 'Tu places 1 000 € à 4 % par an pendant 10 ans. Note $u_n$ le capital à la fin ' +
-                'de la n-ième année. Compare les deux modes de calcul des intérêts.',
+                'de la n-ième année. Le **capital**, c\'est l\'argent placé. Compare les deux façons ' +
+                'de calculer les intérêts.',
             },
             {
               kind: 'para',
               text:
                 '**Intérêts simples** : chaque année, la banque verse 4 % du capital **de ' +
-                'départ**, soit toujours 40 €. Suite arithmétique : $u_1 = 1040$, $r = 40$, ' +
+                'départ**, soit toujours 40 €. C\'est une suite arithmétique : $u_1 = 1040$, $r = 40$, ' +
                 'donc $u_n = 1040 + (n-1)\\times40$ et $u_{10} = 1400$ €.',
             },
             {
               kind: 'para',
               text:
                 '**Intérêts composés** : chaque année, la banque verse 4 % du capital **déjà ' +
-                'atteint** — les intérêts produisent à leur tour des intérêts. Suite ' +
+                'atteint**. Les intérêts produisent donc à leur tour des intérêts. C\'est une suite ' +
                 'géométrique : $u_1 = 1040$, $q = 1{,}04$, donc $u_n = 1040\\times1{,}04^{n-1}$ ' +
                 'et $u_{10} = 1040\\times1{,}04^9 \\approx 1480{,}24$ €.',
             },
@@ -560,8 +574,8 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les deux placements sont identiques la première année, puis l\'écart se creuse ' +
-                'de plus en plus vite : c\'est la différence entre une croissance linéaire et une ' +
+                'Les deux placements sont identiques la première année. Ensuite, l\'écart grandit ' +
+                'de plus en plus vite. C\'est la différence entre une croissance linéaire et une ' +
                 'croissance exponentielle.',
             },
           ],
@@ -580,9 +594,10 @@ export const suites: ChapterContent = {
           kind: 'rappel',
           label: 'Un terme est la moyenne géométrique de ses deux voisins',
           items: [
-            'Prends un terme d\'une suite géométrique (jamais le premier ni le dernier). Il ' +
+            'Prends un terme d\'une suite géométrique, sauf le premier et le dernier. Il ' +
               'vaut toujours la **moyenne géométrique** de ses deux voisins : ' +
-              '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$ (n ≥ 2).',
+              '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$ (n ≥ 2). La moyenne géométrique de deux ' +
+              'nombres, c\'est la racine carrée de leur produit.',
           ],
         },
         {
@@ -612,8 +627,8 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Conclusion.** Factorise chaque membre : $S_n(1-q)$ à gauche, ' +
-                '$u_1(1-q^n)$ à droite. Divise ensuite par $1-q$ — possible, car $q \\neq 1$ : ' +
+                '**Conclusion.** Factorise chaque côté de l\'égalité : $S_n(1-q)$ à gauche, ' +
+                '$u_1(1-q^n)$ à droite. Divise ensuite par $1-q$. C\'est possible, car $q \\neq 1$ : ' +
                 '$S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$.',
             },
           ],
@@ -638,9 +653,10 @@ export const suites: ChapterContent = {
           text:
             'La formule $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$ vaut pour les $n$ termes **à partir de** ' +
             '$u_1$. Pour $u_p + u_{p+1} + \\ldots + u_n$, remplace $u_1$ par le **premier terme de la ' +
-            'somme**, $u_p$, et l\'exposant par le **nombre de termes**, $N = n - p + 1$ : ' +
-            '$S = u_p \\times \\dfrac{1-q^N}{1-q}$. Même réflexe pour une somme écrite en extension, ' +
-            'comme $3 + 6 + 12 + \\ldots + 3072$ : $q = 2$, et $3 \\times 2^{N-1} = 3072$ donne ' +
+            'somme**, $u_p$. Remplace aussi l\'exposant par le **nombre de termes**, $N = n - p + 1$ : ' +
+            '$S = u_p \\times \\dfrac{1-q^N}{1-q}$. Même réflexe pour une somme écrite en extension ' +
+            '(terme par terme), comme $3 + 6 + 12 + \\ldots + 3072$. Ici $q = 2$, et ' +
+            '$3 \\times 2^{N-1} = 3072$ donne ' +
             '$2^{N-1} = 1024 = 2^{10}$, donc $N = 11$ termes.',
         },
         {
@@ -662,8 +678,8 @@ export const suites: ChapterContent = {
           items: [
             '$u_n = u_p \\times q^{\\,n-p}$ — pour passer de $u_p$ à $u_n$, tu multiplies par la ' +
               'raison $(n-p)$ fois. Si $x$ apparaît dans un terme ou dans $u_1$ d\'une somme, ' +
-              'remplace dans cette relation (ou dans $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$) et ' +
-              'résous l\'équation du premier degré obtenue.',
+              'remplace-le dans cette relation (ou dans $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$). ' +
+              'Puis résous l\'équation du premier degré obtenue.',
           ],
         },
         {
@@ -682,12 +698,13 @@ export const suites: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — trois termes consécutifs a, b, c qui dépendent de x',
           items: [
-            'Écris la relation entre trois termes consécutifs. Arithmétique : $b$ est la moyenne de ' +
-              'ses voisins, $2b = a + c$. Géométrique : $\\dfrac{b}{a} = \\dfrac{c}{b}$, donc ' +
-              '$b^2 = a \\times c$ (produit en croix) — plus sûr que $b = \\sqrt{a \\times c}$, ' +
-              'fausse quand $b$ est négatif.',
-            'Remplace $a$, $b$ et $c$ par leurs expressions, développe et ramène tous les termes dans ' +
-              'un membre : tu obtiens une équation du premier ou du second degré.',
+            'Écris la relation entre trois termes consécutifs (trois termes qui se ' +
+              'suivent). Arithmétique : $b$ est la moyenne de ses voisins, $2b = a + c$. ' +
+              'Géométrique : $\\dfrac{b}{a} = \\dfrac{c}{b}$, donc $b^2 = a \\times c$ (produit en ' +
+              'croix). C\'est plus sûr que $b = \\sqrt{a \\times c}$, qui est fausse quand $b$ est ' +
+              'négatif.',
+            'Remplace $a$, $b$ et $c$ par leurs expressions et développe. Ramène tous les termes ' +
+              'd\'un seul côté de l\'égalité. Tu obtiens une équation du premier ou du second degré.',
             'Résous-la (avec le discriminant $\\Delta$ si elle est du second degré).',
             'Vérifie chaque solution. Dans une suite géométrique, **aucun terme n\'est nul** : une ' +
               'solution qui annule un terme est écartée. Il peut donc rester deux, une ou aucune valeur de $x$.',
@@ -714,8 +731,8 @@ export const suites: ChapterContent = {
             'Pose $u_n = k$ : $u_1 \\times q^{n-1} = k$.',
             'Isole la puissance : $q^{n-1} = \\dfrac{k}{u_1}$.',
             'Écris $\\dfrac{k}{u_1}$ comme une puissance de la **même base** $q$ : $q^{n-1} = q^m$.',
-            'Deux puissances de la même base (différente de 0, 1 et −1) sont égales quand leurs ' +
-              'exposants le sont : $n - 1 = m$, donc $n = m + 1$.',
+            'Deux puissances de la même base sont égales quand leurs exposants le sont (base ' +
+              'différente de 0, 1 et −1). Donc $n - 1 = m$, et $n = m + 1$.',
           ],
         },
         {
@@ -735,9 +752,9 @@ export const suites: ChapterContent = {
           label: 'Astuce — et si on ne peut pas réduire à la même base ?',
           text:
             'À partir de quel rang $1{,}08^{n-1}$ dépasse-t-il 2 ? Aucune puissance entière de ' +
-            '1,08 ne vaut exactement 2 : la réduction à la même base est impossible. Sans ' +
-            'logarithme, procède par **balayage numérique** — calcule les termes un à un ' +
-            'jusqu\'à la bascule, la méthode de la section 5 : $1{,}08^9 \\approx 1{,}999$, ' +
+            '1,08 ne vaut exactement 2. Réduire à la même base est donc impossible. Procède ' +
+            'alors par **balayage numérique** : calcule les termes un à un jusqu\'à ce que la ' +
+            'condition devienne vraie. C\'est la méthode du point 5 : $1{,}08^9 \\approx 1{,}999$, ' +
             '$1{,}08^{10} \\approx 2{,}159$, donc $n - 1 = 10$ et $n = 11$.',
         },
         {
@@ -745,8 +762,8 @@ export const suites: ChapterContent = {
           label: 'Astuce — et si |q| < 1 ?',
           text:
             'Quand $-1 < q < 1$, la formule de la somme reste valable pour n\'importe quel $n$ ' +
-            'fini. Mais elle prend aussi un sens quand $n$ devient très grand : c\'est le point ' +
-            'de départ de la **somme infinie**, que tu verras juste après, dans la section sur ' +
+            'fini. Mais elle prend aussi un sens quand $n$ devient très grand. C\'est le point ' +
+            'de départ de la **somme infinie**, que tu verras juste après, au point 3, sur ' +
             'la convergence.',
         },
         {
@@ -754,16 +771,18 @@ export const suites: ChapterContent = {
           titre: 'Le paradoxe qui a résisté 2000 ans à la logique',
           text:
             "Vers le 5e siècle avant J.-C., le philosophe grec **Zénon d'Élée** imagine un " +
-            "paradoxe resté célèbre : pour qu'Achille, le coureur le plus rapide, rattrape une " +
-            "tortue partie avec un peu d'avance, il doit d'abord atteindre le point de départ " +
-            'de la tortue — mais pendant ce temps, la tortue a avancé un peu plus loin. Achille ' +
-            'doit alors atteindre ce nouveau point — et la tortue a de nouveau avancé. Cette ' +
-            "suite de distances à parcourir ne s'arrête jamais : une infinité d'étapes. Zénon " +
-            'en conclut, à tort, qu\'Achille ne peut JAMAIS rattraper la tortue. L\'erreur ne ' +
-            'sera comprise que des siècles plus tard : une somme d\'une infinité de termes peut ' +
-            'très bien avoir une valeur finie, exactement l\'idée que tu viens d\'entrevoir ' +
-            'avec $|q|<1$ — tu la retrouveras formalisée dans la section suivante, sur la ' +
-            'convergence. Achille rattrape bel et bien la tortue, en un temps fini.',
+            'paradoxe resté célèbre. Un paradoxe, c\'est un raisonnement qui semble juste mais ' +
+            "qui mène à une conclusion impossible. Achille, le coureur le plus rapide, veut " +
+            "rattraper une tortue partie avec un peu d'avance. Il doit d'abord atteindre le " +
+            'point de départ de la tortue. Mais pendant ce temps, la tortue a avancé un peu plus ' +
+            'loin. Achille doit alors atteindre ce nouveau point, et la tortue a de nouveau ' +
+            "avancé. Cette suite de distances à parcourir ne s'arrête jamais : il y a une " +
+            "infinité d'étapes. Zénon en conclut, à tort, qu'Achille ne peut **jamais** " +
+            'rattraper la tortue. L\'erreur ne sera comprise que des siècles plus tard. Une ' +
+            'somme d\'une infinité de termes peut très bien avoir une valeur finie. C\'est ' +
+            'exactement l\'idée que tu viens d\'entrevoir avec $|q|<1$. Tu la retrouveras ' +
+            'expliquée au point suivant, sur la convergence. Achille rattrape bel et bien la ' +
+            'tortue, en un temps fini.',
           image: {
             src: '/images/historique/zeno.jpg',
             alt: "Fresque représentant Zénon d'Élée",
@@ -778,8 +797,8 @@ export const suites: ChapterContent = {
           title: 'Suites géométriques, formule générale et termes',
           generatorId: '5gen15',
           description: [
-            "Retrouve un terme, la raison ou le premier terme d'une suite géométrique — avec " +
-              'le piège de la racine paire (une ou deux raisons possibles). Calcule une somme ' +
+            "Retrouve un terme, la raison ou le premier terme d'une suite géométrique. Attention " +
+              'au piège de la racine paire : une ou deux raisons possibles. Calcule une somme ' +
               'finie ou infinie. Isole une inconnue x, ou le rang n d\'un terme en réduisant à ' +
               'la même base.',
           ],
@@ -791,27 +810,28 @@ export const suites: ChapterContent = {
           kind: 'attention',
           label: 'Attention — uₙ₊₁ n\'est pas uₙ + 1, u₂ₙ n\'est pas 2uₙ',
           text:
-            'L\'indice est un **rang** : $u_{n+1}$ est le terme de rang $n+1$, obtenu en ' +
+            'L\'indice est un **rang** : $u_{n+1}$ est le terme de rang $n+1$. On l\'obtient en ' +
             'remplaçant **chaque** $n$ par $(n+1)$ dans la formule. Avec $u_n = n^2 + 3n$ : ' +
             '$u_{n+1} = (n+1)^2 + 3(n+1) = n^2 + 5n + 4$, alors que $u_n + 1 = n^2 + 3n + 1$. ' +
-            'De même, $u_{2n} = (2n)^2 + 3\\times 2n = 4n^2 + 6n$ (terme de rang $2n$), à ne pas ' +
-            'confondre avec $2u_n = 2n^2 + 6n$ (le double du terme), ni $u_{n-1}$ avec $u_n - 1$.',
+            'De même, $u_{2n} = (2n)^2 + 3\\times 2n = 4n^2 + 6n$ est le terme de rang $2n$. Ne ' +
+            'le confonds pas avec $2u_n = 2n^2 + 6n$, le double du terme. Ne confonds pas non ' +
+            'plus $u_{n-1}$ avec $u_n - 1$.',
         },
         {
           kind: 'methode',
           label: 'Méthode — reconnaître la nature d\'une suite',
           items: [
             '**Formule explicite** : calcule $u_{n+1} - u_n$ et $\\dfrac{u_{n+1}}{u_n}$, puis ' +
-              'simplifie. Un résultat constant (sans $n$) donne la raison $r$ ou $q$ ; s\'ils ' +
-              'dépendent tous deux de $n$, la suite n\'est ni arithmétique ni géométrique.',
+              'simplifie. Un résultat constant (sans $n$) donne la raison $r$ ou $q$. Si les deux ' +
+              'dépendent de $n$, la suite n\'est ni arithmétique ni géométrique.',
             '**Récurrence** : soustrais $u_n$ (ou divise par $u_n$) dans la relation. ' +
               '$u_{n+1} = 2(u_n + 3) - u_n$ se réduit à $u_{n+1} - u_n = 6$ : arithmétique ; ' +
               '$u_{n+1} = 2u_n + 1$ donne $u_{n+1} - u_n = u_n + 1$, qui n\'est pas constant.',
             '**Liste de termes** : calcule **tous** les écarts et **tous** les rapports. Un seul ' +
-              'écart différent suffit à exclure « arithmétique » ; mais une liste finie ne ' +
-              'prouve jamais la nature de la suite (les termes suivants pourraient changer de ' +
-              'règle) : on dit seulement qu\'elle est **compatible** avec une suite arithmétique ' +
-              'ou géométrique.',
+              'écart différent suffit à exclure « arithmétique ». Mais une liste finie ne ' +
+              'prouve jamais la nature de la suite : les termes suivants pourraient changer de ' +
+              'règle. On dit seulement que la liste est **compatible** avec une suite arithmétique ' +
+              'ou géométrique : elle ne la contredit pas.',
           ],
         },
         {
@@ -819,10 +839,10 @@ export const suites: ChapterContent = {
           title: 'Définir et reconnaître une suite',
           generatorId: '5gen44',
           description: [
-            'Exprime uₙ₊₁, u₂ₙ ou uₙ₋₁ à partir d\'une formule explicite et calcule un terme ; ' +
-              'calcule les premiers termes d\'une suite récurrente non affine ; décide si une ' +
+            'Exprime uₙ₊₁, u₂ₙ ou uₙ₋₁ à partir d\'une formule explicite et calcule un terme. ' +
+              'Calcule les premiers termes d\'une suite récurrente non affine. Décide si une ' +
               'suite (formule, récurrence ou liste de termes) est arithmétique, géométrique ou ' +
-              'ni l\'une ni l\'autre, et donne sa raison.',
+              'ni l\'une ni l\'autre. Si elle l\'est, donne sa raison.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 44. Définir et reconnaître une suite »',
@@ -832,10 +852,10 @@ export const suites: ChapterContent = {
           title: 'Sommes de termes consécutifs',
           generatorId: '5gen45',
           description: [
-            'Calcule la somme de uₚ à uₙ d\'une suite arithmétique ou géométrique, ou une somme ' +
-              'écrite en extension (7 + 11 + … + 203, nombres impairs, multiples d\'un nombre, ' +
-              '3 + 6 + 12 + … + 3072) : compte les termes, trouve le premier terme de la somme, ' +
-              'puis applique la bonne formule.',
+            'Calcule la somme de uₚ à uₙ d\'une suite arithmétique ou géométrique. Ou calcule une ' +
+              'somme écrite en extension : 7 + 11 + … + 203, nombres impairs, multiples d\'un ' +
+              'nombre, 3 + 6 + 12 + … + 3072. Compte les termes, trouve le premier terme de la ' +
+              'somme, puis applique la bonne formule.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 45. Sommes de termes consécutifs »',
@@ -845,10 +865,10 @@ export const suites: ChapterContent = {
           title: 'Trois termes consécutifs',
           generatorId: '5gen46',
           description: [
-            'Trois nombres a, b, c dépendent de x : pour quelle(s) valeur(s) de x sont-ils trois termes ' +
-              'consécutifs d\'une suite arithmétique (2b = a + c) ou géométrique (b² = a × c) ? Pose ' +
-              'l\'équation, résous-la, écarte une solution qui annule un terme, puis calcule les termes et ' +
-              'la raison.',
+            'Trois nombres a, b, c dépendent de x. Pour quelles valeurs de x sont-ils trois termes ' +
+              'consécutifs d\'une suite arithmétique (2b = a + c) ? Ou d\'une suite géométrique ' +
+              '(b² = a × c) ? Pose l\'équation, résous-la, écarte une solution qui annule un terme. ' +
+              'Puis calcule les termes et la raison.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 46. Trois termes consécutifs »',
@@ -859,13 +879,13 @@ export const suites: ChapterContent = {
       id: 'convergence',
       number: 3,
       title: 'Convergence et divergence des suites',
-      kicker: "limite à l'infini, arithmétique, géométrique, et le cas d'une suite quelconque",
+      kicker: "limite à l'infini, arithmétique, géométrique, et le cas des autres suites",
       titreCourt: 'Convergence et divergence',
       partie: 'Limites et problèmes classiques',
       essentiel: [
-        'Si $\\lim_{n\\to+\\infty} u_n$ est un réel a, la suite **converge** vers a ; si la limite est infinie ou n\'existe pas, elle est **divergente**.',
+        'Si $\\lim_{n\\to+\\infty} u_n$ est un réel a, la suite **converge** vers a. Si la limite est infinie ou n\'existe pas, elle est **divergente**.',
         'Géométrique : $|q| < 1$ donne $\\lim u_n = 0$ ; $q = -1$ oscille, sans limite et sans tendre vers l\'infini. Somme infinie : $S_\\infty = \\dfrac{u_1}{1-q}$, seulement si $-1 < q < 1$.',
-        '$u_n = \\dfrac{P(n)}{Q(n)}$ : divise par la plus haute puissance de n du dénominateur ; à degrés égaux, la limite est le rapport des coefficients dominants.',
+        '$u_n = \\dfrac{P(n)}{Q(n)}$ : divise par la plus haute puissance de n du dénominateur. À degrés égaux, la limite est le rapport des coefficients dominants.',
       ],
       enTroisPhrases: [
         'On regarde ce que deviennent les termes d\'une suite quand $n$ devient très grand.',
@@ -887,21 +907,23 @@ export const suites: ChapterContent = {
           kind: 'intuition',
           label: 'Pour se représenter la convergence',
           text:
-            'Imagine une balle qui rebondit : à chaque rebond, elle remonte un peu moins haut ' +
-            'qu\'avant — d\'abord 1 m, puis 50 cm, puis 25 cm… Elle se rapproche de plus en ' +
-            'plus du sol, sans qu\'aucun rebond ne l\'y pose exactement. C\'est exactement ' +
-            'l\'idée d\'une suite qui **converge** : ses termes se rapprochent indéfiniment ' +
+            'Imagine une balle qui rebondit. À chaque rebond, elle remonte un peu moins haut ' +
+            'qu\'avant : d\'abord 1 m, puis 50 cm, puis 25 cm… Elle se rapproche de plus en ' +
+            'plus du sol, mais aucun rebond ne l\'y pose exactement. C\'est exactement ' +
+            'l\'idée d\'une suite qui **converge** : ses termes se rapprochent sans fin ' +
             'd\'une valeur, sans forcément jamais l\'atteindre.',
         },
         {
           kind: 'para',
           text:
-            'Quand $n$ tend vers $+\\infty$, les termes d\'une suite peuvent suivre quatre ' +
-            'comportements. Devenir de plus en plus grands, sans borne ' +
-            '($\\lim_{n\\to+\\infty} u_n = +\\infty$). Devenir de plus en plus petits, sans ' +
-            'borne ($\\lim_{n\\to+\\infty} u_n = -\\infty$). Se rapprocher indéfiniment d\'un ' +
-            'réel $a$ ($\\lim_{n\\to+\\infty} u_n = a$). Ou ne suivre aucun de ces trois cas — ' +
-            'la suite **oscille**, sans jamais se stabiliser.',
+            'Quand $n$ tend vers $+\\infty$ (devient aussi grand qu\'on veut), les ' +
+            'termes d\'une suite peuvent suivre quatre comportements. Ils peuvent devenir de plus ' +
+            'en plus grands, sans borne : aucun nombre ne les bloque ' +
+            '($\\lim_{n\\to+\\infty} u_n = +\\infty$). Ils peuvent devenir de plus en plus petits, ' +
+            'sans borne ($\\lim_{n\\to+\\infty} u_n = -\\infty$). Ils peuvent se rapprocher sans ' +
+            'fin d\'un réel $a$ ($\\lim_{n\\to+\\infty} u_n = a$). Ou bien ils ne suivent aucun de ' +
+            'ces trois cas : la suite **oscille**, sans jamais se stabiliser. Ce vers quoi vont ' +
+            'les termes s\'appelle la **limite** de la suite.',
         },
         {
           kind: 'rappel',
@@ -910,8 +932,8 @@ export const suites: ChapterContent = {
             'Si $\\lim_{n\\to+\\infty} u_n$ est un nombre réel $a$, la suite **converge** vers ' +
               'a. Si cette limite est infinie, ou si elle n\'existe pas, la suite est **divergente**.',
             'Attention au vocabulaire : **diverger** veut seulement dire « ne pas converger ». ' +
-              'Une suite divergente peut tendre vers $+\\infty$ ou $-\\infty$, ou n\'avoir ' +
-              'aucune limite (elle oscille).',
+              'Une suite divergente peut tendre vers $+\\infty$ ou $-\\infty$. Elle peut aussi ' +
+              'n\'avoir aucune limite : elle oscille.',
           ],
         },
         { kind: 'subheading', text: 'Limite d\'une suite arithmétique — tout dépend du signe de r' },
@@ -941,7 +963,7 @@ export const suites: ChapterContent = {
           label: "Attention — q = −1 ne diverge PAS vers l'infini",
           text:
             'Une suite géométrique de raison $q = -1$ (ex. 3 ; −3 ; 3 ; −3 ; ...) reste coincée ' +
-            'entre $u_1$ et $-u_1$. Elle ne tend ni vers $+\\infty$ ni vers $-\\infty$. Elle ne ' +
+            'entre $u_1$ et $-u_1$ : on dit qu\'elle est **bornée**. Elle ne tend ni vers $+\\infty$ ni vers $-\\infty$. Elle ne ' +
             'se stabilise sur aucune valeur non plus : sa limite n\'existe tout simplement pas ! ' +
             'Ne la classe jamais avec les cas $q > 1$, ni avec les cas convergents.',
         },
@@ -973,11 +995,11 @@ export const suites: ChapterContent = {
           tag: 'convergence-suite-widget',
           label: 'Manipule toi-même — les 4 comportements en direct',
           caption:
-            'Bascule entre arithmétique et géométrique, puis fais glisser la raison : passe ' +
-            'par q = −1 pile (points en rouge) pour voir l\'oscillation qui ne tend PAS vers ' +
+            'Bascule entre arithmétique et géométrique, puis fais glisser la raison. Passe ' +
+            'par q = −1 pile (points en rouge). Tu vois l\'oscillation qui ne tend pas vers ' +
             'l\'infini, à ne pas confondre avec q > 1. Coche ensuite « Afficher une bande ε ' +
-            '» : pour une suite convergente, à partir d\'un certain rang N, tous les termes ' +
-            'restent dans la bande autour de la limite — c\'est exactement ce que veut dire ' +
+            '». Pour une suite convergente, à partir d\'un certain rang N, tous les termes ' +
+            'restent dans la bande autour de la limite. C\'est exactement ce que veut dire ' +
             '« converger ». Rétrécis ε : N recule, mais il existe toujours. Pour q = −1, ' +
             'aucune bande étroite ne convient.',
         },
@@ -987,9 +1009,10 @@ export const suites: ChapterContent = {
           text:
             'Que devient $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$ quand $n$ devient ' +
             'très grand ? Si $|q| < 1$, le tableau ci-dessus dit que $q^n \\to 0$. Le numérateur ' +
-            '$1 - q^n$ tend donc vers 1, et la somme se rapproche d\'une valeur **finie** : on ' +
-            'additionne une infinité de termes, et pourtant le total reste borné — Achille ' +
-            'rattrape bien la tortue.',
+            '$1 - q^n$ tend donc vers 1. La somme se rapproche alors d\'une valeur **finie**. ' +
+            'Cette valeur s\'appelle la **somme infinie** : c\'est la somme de tous les termes, ' +
+            'sans fin. On additionne une infinité de termes, et pourtant le total reste borné : ' +
+            'Achille rattrape bien la tortue.',
         },
         {
           kind: 'rappel',
@@ -1017,7 +1040,8 @@ export const suites: ChapterContent = {
           text:
             'Pour $q = 1$, la suite est constante, donc convergente. Mais $S_n = n \\times u_1$ ' +
             'grandit sans borne (si $u_1 \\neq 0$) : la somme infinie n\'existe pas. La condition ' +
-            'est bien $|q| < 1$ **strictement** — vérifie-la toujours avant d\'appliquer la formule.',
+            'est bien $|q| < 1$, sans le cas « égal à 1 ». Vérifie-la toujours avant d\'appliquer ' +
+            'la formule.',
         },
         {
           kind: 'exemple',
@@ -1042,40 +1066,43 @@ export const suites: ChapterContent = {
           label: 'Manipule toi-même — une infinité de termes, une somme finie',
           caption:
             'Choisis u₁ et q, puis ajoute des termes. Le carré représente S∞ : chaque terme ' +
-            'en remplit une part, et ce qui manque est multiplié par q à chaque étape, sans ' +
+            'en remplit une part. Ce qui manque est multiplié par q à chaque étape, sans ' +
             'jamais disparaître. Avec q négatif, les sommes font des allers-retours autour ' +
-            'de S∞ ; avec q ≥ 1, elles ne se stabilisent pas et la somme infinie n\'existe ' +
+            'de S∞. Avec q ≥ 1, elles ne se stabilisent pas et la somme infinie n\'existe ' +
             'pas. Le préréglage « 0,999… » montre pourquoi 0,999… = 1.',
         },
         {
           kind: 'methode',
           label: 'Méthode — une somme infinie en situation',
           items: [
-            'Repère ce qui se répète en se **multipliant** : nomme $u_n$ (le n-ième terme), calcule ' +
+            'Repère ce qui se répète en se **multipliant**. Nomme $u_n$ (le n-ième terme), calcule ' +
               '$u_1$, puis la raison $q = \\dfrac{u_2}{u_1}$.',
             'Vérifie $|q| < 1$ avant d\'écrire $S_\\infty = \\dfrac{u_1}{1-q}$.',
             'Reviens à la question posée : $S_\\infty$ n\'est souvent qu\'**une partie** de la ' +
               'réponse. Pour $1{,}2333\\ldots = 1{,}2 + (0{,}03 + 0{,}003 + \\ldots)$, ajoute la ' +
               'partie qui ne se répète pas, puis simplifie la fraction. Pour une balle qui ' +
-              'rebondit, chaque remontée est suivie d\'une descente de même longueur : distance ' +
-              'totale $= h + 2\\,S_\\infty$ (seule la première chute $h$ compte une fois).',
+              'rebondit, chaque remontée est suivie d\'une descente de même longueur. Distance ' +
+              'totale $= h + 2\\,S_\\infty$ : seule la première chute $h$ compte une fois.',
           ],
         },
-        { kind: 'subheading', text: "Le cas d'une suite quelconque — comparer les degrés" },
+        { kind: 'subheading', text: 'Les autres suites — comparer les degrés' },
         {
           kind: 'para',
           text:
-            'Pour une suite définie par un quotient de polynômes en n, $u_n = \\dfrac{P(n)}{Q(n)}$ ' +
-            ': divise le numérateur ET le dénominateur par la plus haute puissance de n **du ' +
-            'dénominateur**. Puis compare les degrés de P et de Q.',
+            'Prends une suite définie par une fraction de deux polynômes en n, ' +
+            '$u_n = \\dfrac{P(n)}{Q(n)}$. Un **polynôme** en n est une somme de puissances de n, ' +
+            'chacune multipliée par un nombre. Son **degré** est la plus grande puissance de n qui ' +
+            'y apparaît. Divise le numérateur **et** le dénominateur par la plus haute puissance ' +
+            'de n **du dénominateur**. Puis compare les degrés de P et de Q.',
         },
         {
           kind: 'methode',
           label: 'Méthode — comparaison des degrés',
           items: [
             'degré(P) < degré(Q) → $\\lim_{n\\to+\\infty} u_n = 0$ (le dénominateur « grandit plus vite »).',
-            'degré(P) = degré(Q) → la limite est le **rapport des coefficients dominants** (les ' +
-              'deux termes de plus haut degré l\'emportent, tout le reste devient négligeable).',
+            'degré(P) = degré(Q) → la limite est le **rapport des coefficients dominants**. Le ' +
+              'coefficient dominant, c\'est le nombre devant la plus haute puissance de n. Les deux ' +
+              'termes de plus haut degré l\'emportent : tout le reste ne compte presque plus.',
             'degré(P) > degré(Q) → $\\lim_{n\\to+\\infty} u_n = \\pm\\infty$ (le signe dépend ' +
               'des coefficients dominants de P et de Q).',
           ],
@@ -1096,10 +1123,10 @@ export const suites: ChapterContent = {
         {
           kind: 'astuce',
           text:
-            'Diviser par n\'importe quelle puissance de n (la même au numérateur et au ' +
-            'dénominateur) ne change jamais la valeur de l\'expression. Mais diviser par la ' +
-            '**bonne** puissance (celle du dénominateur) fait apparaître directement des termes ' +
-            'en $\\dfrac{1}{n}$, qui s\'annulent à la limite — sans calcul supplémentaire.',
+            'Diviser par n\'importe quelle puissance de n (la même en haut et en bas) ne change ' +
+            'jamais la valeur de l\'expression. Mais diviser par la **bonne** puissance, celle du ' +
+            'dénominateur, fait apparaître des termes en $\\dfrac{1}{n}$. Ces termes ' +
+            's\'annulent à la limite, sans calcul en plus.',
         },
         {
           kind: 'application',
@@ -1124,23 +1151,23 @@ export const suites: ChapterContent = {
               xAxisLabel: 'année n',
               yAxisLabel: 'effectif de la population',
               caption:
-                "La croissance ralentit d'année en année et l'effectif se rapproche de la " +
-                'capacité limite K = 500 sans jamais vraiment la dépasser — exactement le ' +
-                'comportement d\'une suite convergente de cette section.',
+                "La croissance ralentit d'année en année. Le nombre d'animaux se rapproche de la " +
+                'capacité limite K = 500 sans jamais vraiment la dépasser. C\'est exactement le ' +
+                'comportement d\'une suite convergente de ce point.',
             },
           ],
           text:
             "Une population animale introduite dans un nouveau milieu croît d'abord vite, " +
-            'presque comme une suite géométrique — chaque génération se reproduit librement. ' +
-            'Mais les ressources (nourriture, territoire, eau) sont limitées : au fil du ' +
-            "temps, la croissance ralentit, et le nombre d'individus se stabilise autour " +
+            'presque comme une suite géométrique. Chaque génération se reproduit librement. ' +
+            'Mais les ressources (nourriture, territoire, eau) sont limitées. Au fil du ' +
+            "temps, la croissance ralentit. Le nombre d'animaux se stabilise autour " +
             "d'une valeur appelée **capacité limite du milieu**. D'une année sur l'autre, " +
-            "l'effectif de la population se comporte alors comme une suite qui CONVERGE vers " +
-            'cette valeur, exactement comme les suites de cette section se rapprochent ' +
-            "indéfiniment de leur limite sans forcément jamais l'atteindre. Les écologues " +
-            "utilisent ce modèle pour estimer combien d'animaux un territoire peut " +
-            'durablement accueillir, et pour détecter quand une population dépasse durablement ' +
-            'cette limite.',
+            'la population se comporte alors comme une suite qui **converge** vers ' +
+            'cette valeur. Comme les suites de ce point, elle se rapproche sans fin de sa ' +
+            "limite, sans forcément jamais l'atteindre. Les écologues (les scientifiques qui " +
+            'étudient les milieux naturels) utilisent ce modèle. Ils estiment ainsi combien ' +
+            "d'animaux un territoire peut accueillir sur la durée. Ils repèrent aussi quand une " +
+            'population dépasse cette limite pendant longtemps.',
           domaines: ['Biologie', 'Écologie'],
         },
         {
@@ -1148,9 +1175,9 @@ export const suites: ChapterContent = {
           title: 'Convergence et divergence des suites',
           generatorId: '5gen16',
           description: [
-            'Classe la limite d\'une suite arithmétique, géométrique (avec les pièges q=−1 et ' +
-              'q<−1), ou d\'une suite quelconque uₙ = P(n) / Q(n) en comparant les degrés du ' +
-              'numérateur et du dénominateur.',
+            'Classe la limite d\'une suite arithmétique ou géométrique, avec les pièges q=−1 et ' +
+              'q<−1. Ou classe la limite d\'une autre suite uₙ = P(n) / Q(n), en comparant les ' +
+              'degrés du numérateur et du dénominateur.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 16. Convergence et divergence des suites »',
@@ -1160,10 +1187,11 @@ export const suites: ChapterContent = {
           title: 'Somme infinie en situation',
           generatorId: '5gen48',
           description: [
-            'Nombre décimal périodique à écrire en fraction irréductible, balle qui rebondit ' +
-              'indéfiniment, poursuite d\'Achille et de la tortue découpée en étapes (Zénon), ' +
-              'triangles ou hexagones emboîtés : premier terme, raison, condition |q| < 1, ' +
-              'somme infinie S∞, puis réponse au problème.',
+            'Nombre dont les décimales se répètent sans fin, à écrire en fraction simplifiée au ' +
+              'maximum. Balle qui rebondit sans fin, poursuite d\'Achille et de la tortue découpée ' +
+              'en étapes (Zénon), triangles ou hexagones emboîtés. Trouve le premier terme et la ' +
+              'raison, vérifie la condition |q| < 1, calcule la somme infinie S∞, puis réponds au ' +
+              'problème.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 48. Somme infinie en situation »',
@@ -1178,7 +1206,7 @@ export const suites: ChapterContent = {
       titreCourt: 'Problèmes classiques',
       partie: 'Limites et problèmes classiques',
       essentiel: [
-        'Face à un problème habillé, repère ce qui varie d\'une étape à l\'autre : une addition donne une suite arithmétique, une multiplication une suite géométrique.',
+        'Face à un problème « habillé », repère ce qui varie d\'une étape à l\'autre. Une addition donne une suite arithmétique, une multiplication une suite géométrique.',
         'Une suite géométrique de raison supérieure à 1 finit toujours par dépasser une suite arithmétique : l\'échiquier donne $S_{64} = 2^{64} - 1$ grains.',
         'Modéliser : $u_1$ est la valeur de l\'année de rang 1, puis on compte les années sans oublier le « + 1 ».',
       ],
@@ -1207,11 +1235,11 @@ export const suites: ChapterContent = {
           kind: 'intuition',
           label: 'Pourquoi ça explose aussi vite ?',
           text:
-            'Une suite arithmétique ajoute toujours la même quantité : elle avance à vitesse ' +
+            'Une suite arithmétique ajoute toujours la même quantité. Elle avance à vitesse ' +
             'constante, comme une voiture à 100 km/h. Une suite géométrique multiplie toujours ' +
-            'par la même quantité : elle grandit **sur elle-même**, comme une boule de neige ' +
-            'qui dévale une pente — plus elle grossit, plus elle ramasse de neige, plus elle ' +
-            'grossit encore. Cet effet boule de neige finit toujours par dépasser n\'importe ' +
+            'par la même quantité : elle grandit **sur elle-même**. C\'est comme une boule de ' +
+            'neige qui dévale une pente. Plus elle grossit, plus elle ramasse de neige, et plus ' +
+            'elle grossit encore. Cet effet boule de neige finit toujours par dépasser n\'importe ' +
             'quelle addition, même énorme.',
         },
         {
@@ -1219,8 +1247,8 @@ export const suites: ChapterContent = {
           badge: "la légende de l'échiquier",
           formula:
             "Une légende raconte qu'un roi veut récompenser l'inventeur du jeu d'échecs. " +
-            "L'inventeur demande : un grain de blé sur la première case de l'échiquier, deux " +
-            'sur la deuxième, quatre sur la troisième — et ainsi de suite, en doublant à ' +
+            "L'inventeur demande un grain de blé sur la première case de l'échiquier, deux " +
+            'sur la deuxième, quatre sur la troisième. Et ainsi de suite, en doublant à ' +
             "chaque case, jusqu'à la 64ᵉ. Combien de grains de blé cela représente-t-il au total ?",
           steps: [
             { tag: 'reconnaître la suite — géométrique, u1=1, q=2', text: 'Le nombre de grains sur la case n est $u_n = 1\\times2^{n-1}$.' },
@@ -1228,7 +1256,7 @@ export const suites: ChapterContent = {
           ],
           result: {
             tag: 'résultat',
-            text: '$S_{64} = 2^{64}-1 \\approx 1{,}8446744\\times10^{19}$ grains — à environ 0,05 g le grain, près de $9{,}2\\times10^{11}$ tonnes : plus d\'un millier de fois (environ 1 150 fois) la production mondiale annuelle de blé, d\'environ 800 millions de tonnes.',
+            text: '$S_{64} = 2^{64}-1 \\approx 1{,}8446744\\times10^{19}$ grains. À environ 0,05 g le grain, cela fait près de $9{,}2\\times10^{11}$ tonnes. C\'est plus d\'un millier de fois la production mondiale de blé en un an : environ 1 150 fois. Cette production est d\'environ 800 millions de tonnes.',
           },
         },
         {
@@ -1236,10 +1264,11 @@ export const suites: ChapterContent = {
           label: "Attention — une croissance géométrique dépasse vite l'intuition",
           text:
             "Le piège de ce problème n'est pas le calcul : c'est l'intuition ! Doubler semble " +
-            'anodin case après case. Mais après seulement 20 cases, tu dépasses déjà le million ' +
-            'de grains. Après 64 cases, la quantité dépasse toute réserve de blé imaginable. Une ' +
-            "suite géométrique de raison supérieure à 1 grandit toujours plus vite qu'une suite " +
-            'arithmétique — même avec une raison additive énorme. C\'est une différence de ' +
+            'sans grand effet, case après case. Mais après seulement 20 cases, tu dépasses déjà le ' +
+            'million de grains. Après 64 cases, la quantité dépasse toute réserve de blé ' +
+            "imaginable. Une suite géométrique de raison supérieure à 1 grandit toujours plus " +
+            "vite qu'une suite arithmétique. C'est vrai même si la raison de la suite " +
+            'arithmétique est énorme. C\'est une différence de ' +
             '**nature**, pas seulement de vitesse.',
         },
         {
@@ -1247,20 +1276,20 @@ export const suites: ChapterContent = {
           tag: 'echiquier-widget',
           label: 'Manipule toi-même — la légende de l\'échiquier',
           caption:
-            'Avance case par case : la case n contient 2ⁿ⁻¹ grains, toujours un de plus que ' +
-            'toutes les cases précédentes réunies — d\'où le total 2ⁿ − 1. Suis la masse de ' +
-            'blé : plus d\'un million de grains dès la 20ᵉ case, une tonne dès la 25ᵉ, plus ' +
-            'que la production mondiale annuelle dès la 54ᵉ.',
+            'Avance case par case : la case n contient 2ⁿ⁻¹ grains. C\'est toujours un de plus ' +
+            'que toutes les cases précédentes réunies, d\'où le total 2ⁿ − 1. Suis la masse de ' +
+            'blé : plus d\'un million de grains dès la 20ᵉ case et une tonne dès la 25ᵉ. Dès la ' +
+            '54ᵉ case, c\'est plus que la production mondiale de blé en un an.',
         },
         {
           kind: 'exemple',
           badge: 'les carrés emboîtés',
           formula:
             'Un carré a un côté de 4 cm. En joignant les milieux de ses côtés, on obtient un ' +
-            'deuxième carré, inscrit dans le premier. On recommence indéfiniment avec chaque ' +
+            'deuxième carré, dessiné dans le premier. On recommence sans fin avec chaque ' +
             'nouveau carré. Calcule la somme des aires de tous les carrés.',
           steps: [
-            { tag: "l'aire est divisée par 2 à chaque étape", text: 'Les 4 triangles des coins, repliés vers le centre, recouvrent exactement le carré inscrit : il occupe la moitié du carré précédent.' },
+            { tag: "l'aire est divisée par 2 à chaque étape", text: 'Les 4 triangles des coins, repliés vers le centre, recouvrent exactement le carré intérieur. Il occupe donc la moitié du carré précédent.' },
             { tag: 'suite géométrique — u1 = 16, q = 1⁄2', text: '$u_n = 16\\times\\left(\\dfrac{1}{2}\\right)^{n-1}$ (en cm²), et $|q| = \\dfrac{1}{2} < 1$' },
             { tag: 'somme infinie', text: '$S_\\infty = \\dfrac{16}{1-\\frac{1}{2}} = \\dfrac{16}{\\frac{1}{2}} = 32$' },
           ],
@@ -1280,16 +1309,16 @@ export const suites: ChapterContent = {
           kind: 'list',
           items: [
             '**Le papyrus de Rhind** — un partage de pains en parts qui forment une suite ' +
-              "arithmétique. L'un des plus anciens problèmes de mathématiques connus (Égypte antique).",
+              "arithmétique. C'est l'un des plus anciens problèmes de mathématiques connus (Égypte antique).",
             '**La suite de Fibonacci** — chaque terme est la somme des deux précédents. Le ' +
-              "rapport entre deux termes successifs converge vers le nombre d'or.",
+              "rapport entre deux termes successifs converge vers le nombre d'or, environ 1,618.",
             '**Les triangles en zigzag** et **les carrés emboîtés** — des suites géométriques de ' +
               "longueurs ou d'aires. Elles décroissent à chaque étape d'une construction " +
               'géométrique répétée. Leur somme infinie a pourtant une valeur finie.',
             '**Les suites combinées** — une suite arithmétique et une suite géométrique qui ' +
               "partagent certains termes. À démêler avec une équation du second degré.",
-            '**Position et vitesse** — une distance parcourue par intervalles de temps égaux, ' +
-              'modélisée par une suite : les vitesses moyennes se calculent avec un terme et une somme.',
+            '**Position et vitesse** — une suite décrit la distance parcourue pendant des ' +
+              'intervalles de temps égaux. Les vitesses moyennes se calculent avec un terme et une somme.',
           ],
         },
         {
@@ -1297,16 +1326,16 @@ export const suites: ChapterContent = {
           titre: 'Le mathématicien qui a importé nos chiffres en Europe',
           text:
             'En 1202, le marchand et mathématicien italien **Leonardo Fibonacci** (Leonardo de ' +
-            'Pise) publie le Liber Abaci (« Le livre des calculs »), un ouvrage qui introduit ' +
-            'en Europe les chiffres indo-arabes (0 à 9) que tu utilises tous les jours — à la ' +
-            'place des chiffres romains, bien plus lourds à calculer. Dans ce même livre, il ' +
-            'pose un problème de reproduction de lapins dont la solution est exactement la ' +
-            "suite qui porte aujourd'hui son nom : chaque terme est la somme des deux " +
-            "précédents (1, 1, 2, 3, 5, 8, 13…). Fibonacci lui-même n'a jamais prétendu " +
-            "l'avoir inventée — la même suite apparaît des siècles plus tôt dans les textes de " +
-            "poésie et de musique indiens. C'est seulement au 19e siècle que des " +
-            'mathématiciens lui redonnent vie sous ce nom, en découvrant ses liens avec le ' +
-            'nombre d\'or et avec la croissance des plantes.',
+            'Pise) publie le Liber Abaci (« Le livre des calculs »). Ce livre fait connaître ' +
+            'en Europe les chiffres indo-arabes (0 à 9) que tu utilises tous les jours. Ils ' +
+            'remplacent les chiffres romains, bien plus lourds pour calculer. Dans ce même livre, ' +
+            'il pose un problème de reproduction de lapins. Sa solution est exactement la ' +
+            "suite qui porte aujourd'hui son nom. Chaque terme y est la somme des deux " +
+            "précédents : 1, 1, 2, 3, 5, 8, 13… Fibonacci lui-même n'a jamais dit qu'il " +
+            "l'avait inventée. La même suite apparaît des siècles plus tôt dans des textes " +
+            "indiens de poésie et de musique. Au 19e siècle, des mathématiciens la remettent " +
+            'à l\'honneur sous ce nom. Ils découvrent ses liens avec le nombre d\'or et avec la ' +
+            'croissance des plantes.',
           image: {
             src: '/images/historique/fibonacci.jpg',
             alt: 'Portrait imaginé de Leonardo Fibonacci',
@@ -1321,8 +1350,8 @@ export const suites: ChapterContent = {
           label: 'Manipule toi-même — Fibonacci et le nombre d\'or',
           caption:
             'Choisis les deux premiers termes, puis applique la règle uₙ₊₂ = uₙ₊₁ + uₙ. Le ' +
-            'rapport de deux termes successifs oscille autour de φ ≈ 1,618, alternativement ' +
-            'au-dessus et en dessous, et s\'en rapproche — quels que soient les deux ' +
+            'rapport de deux termes successifs oscille autour de φ ≈ 1,618 : une fois ' +
+            'au-dessus, une fois en dessous. Il s\'en rapproche quels que soient les deux ' +
             'premiers termes, sauf s\'ils sont tous les deux nuls.',
         },
         {
@@ -1341,24 +1370,25 @@ export const suites: ChapterContent = {
                 return { x: r * Math.cos(angle), y: r * Math.sin(angle), tone: 'ink' as const }
               }),
               caption:
-                "Chaque graine placée à un angle de 137,5° (l'angle d'or) de plus que la " +
-                "précédente, à une distance croissante du centre — aucune formule de Fibonacci " +
-                "n'est utilisée pour ce dessin, et pourtant les spirales à 34/55 branches " +
-                'apparaissent toutes seules : c\'est cet angle précis, irrationnel, qui les fait ' +
-                'émerger.',
+                "Chaque graine est placée à un angle de 137,5° (l'angle d'or) de plus que la " +
+                "précédente. Elle est aussi un peu plus loin du centre. Aucune formule de Fibonacci " +
+                "n'est utilisée pour ce dessin. Pourtant, les spirales à 34/55 branches " +
+                'apparaissent toutes seules. C\'est cet angle précis, irrationnel, qui les fait ' +
+                'apparaître : aucune fraction de tour ne lui est égale.',
             },
           ],
           text:
-            "Observe le cœur d'un tournesol : ses graines s'organisent en deux familles de " +
-            'spirales qui s\'enroulent en sens opposés. Compte le nombre de spirales de chaque ' +
-            'sens — tu tombes presque toujours sur deux termes CONSÉCUTIFS de la suite de ' +
-            'Fibonacci (souvent 34 et 55, ou 55 et 89 sur les plus grands capitules). Ce ' +
-            "n'est pas un hasard esthétique : en plaçant chaque nouvelle graine à un angle de " +
-            "rotation irrationnel bien précis par rapport à la précédente (l'angle d'or, " +
-            "environ 137,5°), la plante remplit l'espace disponible SANS jamais superposer " +
-            'deux graines ni laisser de vide — le compromis le plus efficace possible. Le même ' +
-            "motif se retrouve dans les écailles d'une pomme de pin, les pétales d'une " +
-            "marguerite, ou la disposition des feuilles autour d'une tige.",
+            "Observe le cœur d'un tournesol : ses graines forment deux familles de " +
+            'spirales qui tournent en sens opposés. Compte le nombre de spirales de chaque ' +
+            'sens. Tu tombes presque toujours sur deux termes consécutifs de la suite de ' +
+            'Fibonacci. Souvent, c\'est 34 et 55, ou 55 et 89 sur les plus grands tournesols. Ce ' +
+            "n'est pas un hasard. Chaque nouvelle graine est placée à un angle bien précis par " +
+            "rapport à la précédente : l'angle d'or, environ 137,5°. Cet angle est irrationnel : " +
+            "aucune fraction de tour ne lui est égale. Ainsi, la plante remplit l'espace " +
+            'disponible **sans** jamais superposer deux graines ni laisser de vide. C\'est la ' +
+            'solution la plus efficace possible. On retrouve le même ' +
+            "motif dans les écailles d'une pomme de pin et les pétales d'une marguerite. On le " +
+            "voit aussi dans la façon dont les feuilles sont placées autour d'une tige.",
           domaines: ['Biologie', 'Botanique'],
           image: {
             src: '/images/application/sunflower.jpg',
@@ -1375,15 +1405,16 @@ export const suites: ChapterContent = {
           caption:
             'Fais varier l\'angle entre deux graines successives. Avec une fraction simple ' +
             'de tour (90°, 120°, 144°), les graines s\'alignent en rayons et laissent des ' +
-            'vides ; avec l\'angle d\'or (≈ 137,5°), elles remplissent tout le disque. Coche ' +
+            'vides. Avec l\'angle d\'or (≈ 137,5°), elles remplissent tout le disque. Coche ' +
             '« Colorer les spirales » : avec 21, 34 ou 55 (des termes de Fibonacci), une ' +
             'famille de spirales apparaît.',
         },
         {
           kind: 'astuce',
           text:
-            'Face à un problème « habillé » (contexte historique, géométrique ou concret), la ' +
-            "première étape est toujours la même : repère ce qui varie d'une étape à l'autre. " +
+            'Face à un problème « habillé », raconté avec une histoire (historique, géométrique ' +
+            "ou concrète), commence toujours de la même façon. Repère ce qui varie d'une étape à " +
+            "l'autre. " +
             'Une addition ? C\'est une suite arithmétique. Une multiplication ? C\'est une ' +
             'suite géométrique. Choisis la formule seulement après.',
         },
@@ -1392,9 +1423,9 @@ export const suites: ChapterContent = {
           title: 'Problèmes classiques sur les suites',
           generatorId: '5gen17',
           description: [
-            'Sept mises en situation historiques ou géométriques classiques (échiquier, papyrus ' +
+            'Sept mises en situation historiques ou géométriques classiques : échiquier, papyrus ' +
               'de Rhind, Fibonacci, triangles en zigzag, carrés emboîtés, suites combinées, ' +
-              'vitesse), avec des nombres qui changent à chaque tirage. À résoudre pas à pas ' +
+              'vitesse. Les nombres changent à chaque tirage. À résoudre pas à pas ' +
               'avec les outils de ce chapitre.',
           ],
           chantier: '5e-4h',
@@ -1405,20 +1436,22 @@ export const suites: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — de l\'énoncé à la suite',
           items: [
-            '**Nature** : chaque année, ajoute-t-on la même quantité (suite arithmétique) ou ' +
+            '**Nature** : modéliser une situation, c\'est la décrire avec une suite. Chaque année, ' +
+              'ajoute-t-on la même quantité (suite arithmétique) ou ' +
               'multiplie-t-on par le même nombre (suite géométrique) ? Un pourcentage de la valeur ' +
-              'de l\'année précédente donne une suite géométrique ; un pourcentage d\'une valeur ' +
+              'de l\'année précédente donne une suite géométrique. Un pourcentage d\'une valeur ' +
               '**fixe** (intérêts simples) ajoute toujours le même montant.',
             '**Premier terme** : $u_1$ est la valeur de l\'année de **rang 1** fixée par l\'énoncé. ' +
               'Si l\'énoncé donne la valeur de l\'année d\'avant, applique une fois l\'évolution.',
-            '**Raison** : $r$ est la quantité ajoutée (négative si elle est retirée) ; une hausse ' +
+            '**Raison** : $r$ est la quantité ajoutée (négative si elle est retirée). Une hausse ' +
               'de t % donne $q = 1 + \\dfrac{t}{100}$, une baisse $q = 1 - \\dfrac{t}{100}$.',
             '**Rang d\'une année** : on compte les années à partir de celle de rang 1, sans ' +
               'oublier le « + 1 ». Si 2025 a le rang 1, l\'année 2031 a le rang ' +
               '$n = 2031 - 2025 + 1 = 7$ (et non 6).',
-            '**Question** : la valeur d\'une année est un terme $u_n$ ; un total sur plusieurs ' +
-              'années est une somme $S_N$ ; la première année où l\'on franchit un seuil se trouve ' +
-              'par un tableau de valeurs, puis se traduit en **année**.',
+            '**Question** : la valeur d\'une année est un terme $u_n$. Un total sur plusieurs ' +
+              'années est une somme $S_N$. La première année où l\'on franchit un seuil (une ' +
+              'valeur à dépasser) se trouve avec un tableau de valeurs. Traduis-la ensuite en ' +
+              '**année**.',
           ],
         },
         {
@@ -1426,10 +1459,10 @@ export const suites: ChapterContent = {
           title: 'Modéliser une situation par une suite',
           generatorId: '5gen47',
           description: [
-            'Une trentaine de situations concrètes (salaire, abonnés, population, déchets, ' +
-              'épargne, valeur d\'une voiture…) qui évoluent chaque année d\'une quantité ou d\'un ' +
-              'pourcentage constant : reconnaître la suite, trouver u₁ et la raison avec la ' +
-              'convention de rang de l\'énoncé, puis calculer la valeur d\'une année, un total ou ' +
+            'Une trentaine de situations concrètes : salaire, abonnés, population, déchets, ' +
+              'épargne, valeur d\'une voiture… Elles évoluent chaque année d\'une quantité ou d\'un ' +
+              'pourcentage constant. Reconnais la suite. Trouve u₁ et la raison, avec le rang 1 ' +
+              'choisi par l\'énoncé. Puis calcule la valeur d\'une année, un total ou ' +
               'la première année où l\'on franchit un seuil.',
           ],
           chantier: '5e-4h',
@@ -1440,10 +1473,10 @@ export const suites: ChapterContent = {
           title: 'Détective d\'erreurs : suites',
           generatorId: '5gen49',
           description: [
-            'La copie d\'un élève — somme de termes d\'une suite arithmétique ou géométrique, ' +
-              'évolution en pourcentage, somme infinie ou limite de P(n) / Q(n) — contient une ' +
-              'erreur : trouve la ligne fausse, nomme l\'erreur (n au lieu de n − 1, terme oublié ' +
-              'dans le compte, q = t⁄100, |q| ≥ 1, raison inversée…), puis donne le bon résultat.',
+            'La copie d\'un élève contient une erreur. Elle porte sur la somme d\'une suite ' +
+              'arithmétique ou géométrique, un pourcentage, une somme infinie ou la limite de P(n) / Q(n). ' +
+              'Trouve la ligne fausse et nomme l\'erreur : n au lieu de n − 1, terme oublié ' +
+              'dans le compte, q = t⁄100, |q| ≥ 1, raison inversée… Puis donne le bon résultat.',
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 49. Détective d\'erreurs : suites »',
@@ -1459,7 +1492,7 @@ export const suites: ChapterContent = {
       partie: 'Comparer et prévoir le long terme',
       essentiel: [
         'Balayage numérique : calcule les deux suites terme après terme et repère le **premier** rang où la condition devient vraie.',
-        'Vérifie qu\'elle était fausse au rang précédent, puis traduis le rang dans l\'unité du contexte : une année, un nombre de mois.',
+        'Vérifie qu\'elle était fausse au rang précédent. Puis traduis le rang dans l\'unité du contexte : une année, un nombre de mois.',
       ],
       enTroisPhrases: [
         'On compare deux suites pour savoir quand l\'une dépasse l\'autre.',
@@ -1476,11 +1509,12 @@ export const suites: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Certaines situations comparent deux suites concurrentes — deux populations, deux ' +
+            'Certaines situations comparent deux suites concurrentes : deux populations, deux ' +
             'stocks, deux capitaux. La question posée : à partir de quel rang l\'une ' +
             'dépasse-t-elle l\'autre ? Il n\'existe pas toujours de formule toute faite pour ' +
-            'ça. La méthode la plus fiable : un **balayage numérique**. Tu calcules les deux ' +
-            'suites terme après terme, jusqu\'à repérer le rang où la condition bascule.',
+            'ça. La méthode la plus sûre est un **balayage numérique**. Tu calcules les deux ' +
+            'suites terme après terme, jusqu\'à repérer le rang où la condition bascule. Ce rang ' +
+            's\'appelle le **rang de bascule**.',
         },
         {
           kind: 'illustration',
@@ -1526,11 +1560,11 @@ export const suites: ChapterContent = {
           label: 'Méthode — trouver le rang de bascule',
           items: [
             'Écris les deux formules générales (une pour chaque suite).',
-            'Calcule les deux suites terme après terme — à la main pour un petit tableau, ou en ' +
-              'repérant le motif si le rang cherché est grand.',
+            'Calcule les deux suites terme après terme. Fais-le à la main pour un petit tableau, ' +
+              'ou repère le motif si le rang cherché est grand.',
             'Repère le **premier** rang n où la condition devient vraie. Vérifie qu\'elle était ' +
-              'bien fausse au rang précédent (n−1) — pour être sûr de ne pas avoir manqué le ' +
-              'vrai point de bascule.',
+              'bien fausse au rang précédent (n−1). Ainsi, tu es sûr de ne pas avoir manqué le ' +
+              'vrai rang de bascule.',
           ],
         },
         {
@@ -1603,22 +1637,22 @@ export const suites: ChapterContent = {
           kind: 'attention',
           label: 'Attention — deux pièges fréquents',
           text:
-            '**Le cran de bascule** : tu donnes un rang n qui vérifie bien la condition, mais ' +
-            'sans avoir vérifié que n−1 ne la vérifie pas déjà. Le vrai premier rang pourrait ' +
+            '**Le cran de bascule** : tu donnes un rang n qui vérifie bien la condition. Mais ' +
+            'tu n\'as pas vérifié que n−1 ne la vérifie pas déjà. Le vrai premier rang pourrait ' +
             'être plus petit ! **La traduction en unité du contexte** : une fois n trouvé, ' +
-            'l\'énoncé demande presque toujours une **année**, un **nombre de mois**, ou une ' +
-            'autre grandeur concrète — jamais seulement l\'indice n brut, qui n\'a de sens que ' +
-            'dans le calcul intermédiaire.',
+            'regarde ce que l\'énoncé demande. C\'est presque toujours une **année**, un ' +
+            '**nombre de mois**, ou une autre grandeur concrète. Ce n\'est jamais seulement le ' +
+            'rang n, qui ne sert qu\'au calcul.',
         },
         {
           kind: 'atelier',
           tag: 'comparaison-suites-widget',
           label: 'Manipule toi-même — trouve le rang de bascule',
           caption:
-            'Choisis un préréglage (deux villes, intérêts simples contre composés, ou pas ' +
-            'de bascule) et règle les deux suites : le tableau de balayage surligne le ' +
-            'PREMIER rang où B dépasse A, en montrant qu\'au rang précédent ce n\'était pas ' +
-            'encore le cas — la vérification demandée dans l\'Attention. Coche « Je parie ' +
+            'Choisis un préréglage : deux villes, intérêts simples contre composés, ou pas ' +
+            'de bascule. Règle ensuite les deux suites. Le tableau de balayage surligne le ' +
+            'premier rang où B dépasse A. Il montre aussi qu\'au rang précédent, ce n\'était pas ' +
+            'encore le cas : c\'est la vérification demandée dans l\'Attention. Coche « Je parie ' +
             'd\'abord » pour proposer une année avant de voir la réponse.',
         },
         {
@@ -1627,8 +1661,8 @@ export const suites: ChapterContent = {
           generatorId: '5gen18',
           description: [
             'Calcule les valeurs de deux suites concurrentes (villes, stocks, comptes ' +
-              "d'épargne) sur une plage de rangs, et repère toi-même le premier rang où l'une " +
-              "dépasse l'autre — en vérifiant le rang précédent. Puis traduis ce rang dans " +
+              "d'épargne) sur une plage de rangs. Repère toi-même le premier rang où l'une " +
+              "dépasse l'autre, en vérifiant le rang précédent. Puis traduis ce rang dans " +
               "l'unité du contexte (année, « au cours du combientième mois »).",
           ],
           chantier: '5e-4h',
@@ -1665,23 +1699,23 @@ export const suites: ChapterContent = {
           kind: 'para',
           text:
             'Une suite peut être définie par une récurrence de la forme $u_{n+1} = a\\times u_n + ' +
-            'b$. Avec $a \\neq 1$ (sinon elle serait arithmétique de raison b) et $b \\neq 0$ ' +
-            '(sinon elle serait géométrique de raison a). C\'est une **suite récurrente ' +
-            'affine** — une famille à part entière. Tu la rencontres dans tout contexte où une ' +
-            'grandeur perd ou gagne une fraction d\'elle-même à chaque étape, tout en recevant ' +
-            '(ou perdant) en plus une quantité fixe : une dose de médicament partiellement ' +
-            'éliminée puis renouvelée, un capital taxé puis abondé, une pollution ' +
-            'partiellement filtrée puis réémise.',
+            'b$. On demande $a \\neq 1$ : sinon, elle serait arithmétique de raison b. On demande ' +
+            'aussi $b \\neq 0$ : sinon, elle serait géométrique de raison a. C\'est une **suite ' +
+            'récurrente affine** : une famille à part entière. Tu la rencontres quand une ' +
+            'grandeur perd ou gagne une partie d\'elle-même à chaque étape. En plus, elle reçoit ' +
+            '(ou perd) une quantité fixe. Par exemple : une dose de médicament en partie ' +
+            'éliminée puis renouvelée, ou un capital taxé puis complété. Ou encore une pollution ' +
+            'en partie filtrée puis émise à nouveau.',
         },
         {
           kind: 'intuition',
           label: 'Le même mot, pour une suite différente',
           text:
-            'Tu as déjà vu le mot **converger** : se rapprocher indéfiniment d\'une valeur ' +
-            '(section 3). Le **régime permanent**, c\'est exactement cette valeur limite — sauf ' +
-            'qu\'ici, la suite ne dépend plus de n directement, mais de son propre terme ' +
-            'précédent. L\'idée reste la même : à force de répéter la même opération, les ' +
-            'termes se rapprochent d\'un point d\'équilibre, comme un thermostat qui stabilise ' +
+            'Tu as déjà vu le mot **converger** au point 3 : se rapprocher sans fin d\'une ' +
+            'valeur. Le **régime permanent**, c\'est exactement cette valeur limite. Mais ici, ' +
+            'la suite ne dépend plus de n directement : elle dépend de son propre terme ' +
+            'précédent. L\'idée reste la même. À force de répéter la même opération, les ' +
+            'termes se rapprochent d\'un point d\'équilibre. C\'est comme un thermostat qui garde ' +
             'une pièce à température constante.',
         },
         {
@@ -1689,12 +1723,13 @@ export const suites: ChapterContent = {
           label: 'Régime permanent — la valeur vers laquelle la suite se stabilise',
           items: [
             'Si $|a| < 1$, la suite converge vers une valeur limite $L$, appelée **régime ' +
-              'permanent**. C\'est le point fixe de la récurrence ($L = a\\times L+b$) : $L = ' +
+              'permanent**. C\'est le **point fixe** de la récurrence ($L = a\\times L+b$) : la ' +
+              'valeur qui ne bouge pas quand on applique la récurrence. Donc $L = ' +
               '\\dfrac{b}{1-a}$. Si $|a| \\geq 1$, ce régime permanent **n\'existe pas** : la ' +
               'suite diverge.',
-            'Cas particulier : si $u_1 = L$, tous les termes valent $L$ — la suite est **constante**, ' +
-              'quel que soit $a$ (elle est alors à la fois arithmétique de raison 0 et géométrique ' +
-              'de raison 1). Les conclusions ci-dessus supposent donc toujours $u_1 \\neq L$.',
+            'Cas particulier : si $u_1 = L$, tous les termes valent $L$. La suite est alors ' +
+              '**constante**, quel que soit $a$. Elle est même à la fois arithmétique de raison 0 ' +
+              'et géométrique de raison 1. Les conclusions ci-dessus supposent donc toujours $u_1 \\neq L$.',
           ],
         },
         {
@@ -1704,7 +1739,7 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**1.** Suppose que la suite converge vers une limite $L$ — c\'est ce que ' +
+                '**1.** Suppose que la suite converge vers une limite $L$. C\'est ce que ' +
                 'garantit $|a| < 1$ (démontré juste après). $(u_{n+1})$ est la même suite que ' +
                 '$(u_n)$, juste décalée d\'un rang : elle a donc **la même limite**. ' +
                 '$u_n \\to L$ et $u_{n+1} \\to L$ aussi.',
@@ -1713,8 +1748,8 @@ export const suites: ChapterContent = {
               kind: 'para',
               text:
                 '**2.** Passe à la limite dans la relation de récurrence $u_{n+1} = a\\times ' +
-                'u_n+b$, valable pour tout n. Chaque membre tend vers sa propre limite. Donc ' +
-                '$L = a\\times L + b$ — L est un **point fixe** de la récurrence.',
+                'u_n+b$, valable pour tout n. Chaque côté de l\'égalité tend vers sa propre limite. ' +
+                'Donc $L = a\\times L + b$ : L est un **point fixe** de la récurrence.',
             },
             {
               kind: 'para',
@@ -1725,9 +1760,9 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Conclusion.** $L = \\dfrac{b}{1-a}$. Cette valeur est la **seule candidate ' +
+                '**Conclusion.** $L = \\dfrac{b}{1-a}$. Cette valeur est la **seule valeur ' +
                 'possible** pour la limite. C\'est la condition $|a| < 1$ qui garantit que la ' +
-                'suite converge réellement vers elle — tu le démontres plus bas, avec la suite ' +
+                'suite converge vraiment vers elle. Tu le démontres plus bas, avec la suite ' +
                 'des écarts $v_n = u_n - L$.',
             },
           ],
@@ -1736,18 +1771,19 @@ export const suites: ChapterContent = {
           kind: 'exemple',
           badge: 'dilution répétée',
           formula:
-            'Un aquarium contient un produit. Sa concentration (en mg/L) suit la récurrence ' +
-            '$u_{n+1} = 0{,}7\\times u_n + 3$ : chaque semaine, 30 % du produit est filtré, ' +
-            'puis 3 mg/L sont réintroduits par un apport extérieur constant. Avec $u_1 = 1$. ' +
+            'Un aquarium contient un produit. Sa concentration (la quantité de produit par ' +
+            'litre, en mg/L) suit la récurrence $u_{n+1} = 0{,}7\\times u_n + 3$. Chaque semaine, ' +
+            '30 % du produit est filtré. Puis 3 mg/L sont remis par un apport extérieur constant. ' +
+            'Avec $u_1 = 1$. ' +
             'Vers quelle concentration la situation se stabilise-t-elle à long terme ?',
           steps: [{ tag: '|a| = 0,7 < 1 — le régime permanent existe', text: '$L = \\dfrac{b}{1-a} = \\dfrac{3}{1-0{,}7} = \\dfrac{3}{0{,}3}$' }],
           result: {
             tag: 'résultat',
             text:
-              'L = 10 mg/L. Comme $0 < a < 1$, la suite se rapproche indéfiniment de 10 mg/L ' +
-              'sans jamais l\'atteindre (dès que $u_1 \\neq 10$) : par en dessous si elle part ' +
-              'sous 10, par au-dessus si elle part au-dessus. Ici, en partant de 1, elle y monte ' +
-              'par en dessous.',
+              'L = 10 mg/L. Comme $0 < a < 1$, la suite se rapproche sans fin de 10 mg/L. ' +
+              'Elle ne l\'atteint jamais (dès que $u_1 \\neq 10$). Elle monte par en dessous si ' +
+              'elle part sous 10, et descend par au-dessus si elle part au-dessus. Ici, en ' +
+              'partant de 1, elle y monte par en dessous.',
           },
           illustration: {
             kind: 'sequencePlot',
@@ -1774,7 +1810,7 @@ export const suites: ChapterContent = {
           label: 'Attention — toujours vérifier |a| < 1 avant de calculer L',
           text:
             'Calculer $L = \\dfrac{b}{1-a}$ sans vérifier d\'abord que $|a| < 1$ est une erreur ' +
-            'fréquente ! Si $|a| \\geq 1$, la formule produit quand même un nombre — mais ce ' +
+            'fréquente ! Si $|a| \\geq 1$, la formule donne quand même un nombre. Mais ce ' +
             'nombre n\'est **pas** une limite. La suite diverge, et son régime permanent ' +
             'n\'existe pas, peu importe la valeur calculée.',
         },
@@ -1783,12 +1819,12 @@ export const suites: ChapterContent = {
           tag: 'suite-recurrente-affine-widget',
           label: 'Manipule toi-même — le piège de L en direct',
           caption:
-            'Fais glisser a au-delà de 1 (ou en dessous de −1) : la formule donne TOUJOURS ' +
+            'Fais glisser a au-delà de 1 (ou en dessous de −1). La formule donne toujours ' +
             'un nombre L, mais la ligne passe en rouge et les termes ne s\'en rapprochent ' +
             'plus. Pour a = −1, la suite oscille entre deux valeurs sans s\'éloigner ni se ' +
-            'rapprocher. Passe à l\'onglet « Toile d\'araignée » : le point fixe est ' +
-            'l\'intersection des droites y = a·x + b et y = x, et le chemin de la récurrence ' +
-            'forme un escalier (0 < a < 1) ou une spirale (−1 < a < 0) qui s\'y resserre. ' +
+            'rapprocher. Passe à l\'onglet « Toile d\'araignée ». Le point fixe est ' +
+            'l\'intersection des droites y = a·x + b et y = x. Le chemin de la récurrence ' +
+            'forme un escalier (0 < a < 1) ou une spirale (−1 < a < 0) qui s\'en approche. ' +
             'Sous le graphique, les écarts vₙ = uₙ − L sont multipliés par a à chaque ' +
             'étape.',
         },
@@ -1808,7 +1844,7 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**1.** Pose $v_n = u_n - L$ : l\'écart entre le terme $u_n$ et le régime ' +
+                '**1.** Pose $v_n = u_n - L$ : c\'est l\'écart entre le terme $u_n$ et le régime ' +
                 'permanent $L$. Comme $L = a\\times L + b$, tu peux remplacer $b$ par $L - aL$ : ' +
                 '$v_{n+1} = u_{n+1} - L = a\\times u_n + L - aL - L = a\\times(u_n - L) = a\\times v_n$.',
             },
@@ -1821,17 +1857,17 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**3.** Reviens à $u_n = L + v_n$ : $u_n = L + (u_1 - L)\\times a^{n-1}$ — une ' +
-                '**formule explicite**, qui donne n\'importe quel terme sans calculer tous les ' +
-                'précédents.',
+                '**3.** Reviens à $u_n = L + v_n$ : $u_n = L + (u_1 - L)\\times a^{n-1}$. C\'est ' +
+                'une **formule explicite** : elle donne n\'importe quel terme sans calculer tous ' +
+                'les précédents.',
             },
             {
               kind: 'para',
               text:
-                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (section 3), donc $v_n \\to 0$ et ' +
+                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (point 3), donc $v_n \\to 0$ et ' +
                 '$u_n \\to L$ : la convergence est **démontrée**. Si $|a| > 1$ (et $u_1 \\neq L$), ' +
                 '$|v_n|$ grandit sans borne : la suite diverge. Si $a = -1$, l\'écart change de ' +
-                'signe à chaque étape sans rétrécir : la suite oscille entre $u_1$ et $2L - u_1$.',
+                'signe à chaque étape sans rétrécir. La suite oscille alors entre $u_1$ et $2L - u_1$.',
             },
           ],
         },
@@ -1874,20 +1910,22 @@ export const suites: ChapterContent = {
               caption:
                 "Emprunt de 10 000 € à 0,5 % d'intérêt mensuel, remboursé par mensualités de " +
                 '300 € : $u_{n+1}=1{,}005\\times u_n - 300$, avec $u_1 = 10\\,000$ (un point tous les 6 mois). ' +
-                'Le capital décroît de plus en plus vite : il reste 166 € au début du 37e mois, soldés ' +
-                'par une dernière mensualité réduite — la fin du prêt.',
+                'Le capital diminue de plus en plus vite. Il reste 166 € au début du 37e mois. Une ' +
+                'dernière mensualité plus petite les rembourse : c\'est la fin du prêt.',
             },
           ],
           text:
             'Un emprunt remboursé par mensualités fixes suit exactement une suite récurrente ' +
-            "affine. Chaque mois, la banque calcule d'abord les intérêts sur le capital " +
-            'restant dû (un facteur multiplicatif $a$ légèrement supérieur à 1), puis ' +
-            'soustrait la mensualité payée (une quantité fixe $b$, négative ici puisqu\'elle ' +
-            'réduit la dette) : $u_{n+1} = a\\times u_n + b$, avec $u_n$ le capital restant ' +
-            'dû au début du n-ième mois ($u_1$ = montant emprunté). Tant que la mensualité est assez élevée pour plus que ' +
-            'couvrir les intérêts, cette suite décroît et finit par atteindre 0 — c\'est la ' +
-            'date de fin de prêt. Les banques utilisent ce calcul, répété mois après mois, ' +
-            "pour établir le tableau d'amortissement remis à chaque emprunteur.",
+            "affine. Une mensualité, c'est la somme payée chaque mois. Chaque mois, la banque " +
+            "calcule d'abord les intérêts sur le capital restant dû : la somme qu'il " +
+            'reste à rembourser. Cela revient à multiplier par un nombre $a$ un peu plus grand ' +
+            'que 1. Puis elle soustrait la mensualité payée : c\'est une quantité fixe $b$, ' +
+            'négative ici puisqu\'elle réduit la dette. On a donc $u_{n+1} = a\\times u_n + b$. ' +
+            'Ici, $u_n$ est le capital restant dû au début du n-ième mois ($u_1$ = montant ' +
+            'emprunté). Tant que la mensualité est plus grande que les intérêts du mois, cette ' +
+            'suite décroît. Elle finit par atteindre 0 : c\'est la date de fin du prêt. Les ' +
+            'banques font ce calcul, mois après mois. Elles établissent ainsi le tableau ' +
+            "d'amortissement (le plan des remboursements) remis à chaque emprunteur.",
           domaines: ['Finance', 'Économie'],
         },
         {
@@ -1904,10 +1942,11 @@ export const suites: ChapterContent = {
           result: {
             tag: 'résultat',
             text:
-              'À 60 000 € pile, les intérêts du mois (300 €) mangent toute la mensualité : la ' +
+              'À 60 000 € pile, les intérêts du mois (300 €) prennent toute la mensualité : la ' +
               'dette reste bloquée (suite constante). En dessous (10 000 €), la dette baisse de ' +
               'plus en plus vite, jusqu\'à 0. Au-dessus, elle grossit sans fin : ce prêt ne ' +
-              'serait jamais remboursé. Ici, $L$ n\'est pas une limite, mais un **seuil**.',
+              'serait jamais remboursé. Ici, $L$ n\'est pas une limite, mais un **seuil** : une ' +
+              'valeur qui sépare deux comportements.',
           },
         },
         {
@@ -1994,8 +2033,8 @@ export const suites: ChapterContent = {
         '$q\\leq-1$. Suite $\\dfrac{P(n)}{Q(n)}$ : compare les degrés de $P$ et $Q$.',
       '**Problèmes classiques** — reconnais d\'abord la nature de la suite (raison additive ' +
         'ou multiplicative), avant de choisir la formule.',
-      '**Comparaison de deux suites** — balayage numérique jusqu\'au rang de bascule, en ' +
-        'vérifiant que la condition est bien fausse au rang précédent. Traduis toujours le ' +
+      '**Comparaison de deux suites** — balayage numérique jusqu\'au rang de bascule. ' +
+        'Vérifie que la condition est bien fausse au rang précédent. Traduis toujours le ' +
         'rang trouvé dans l\'unité du contexte.',
       '**Suite récurrente affine** — $u_{n+1}=a\\times u_n+b$. Régime permanent $L=\\dfrac{b}{1-a}$, ' +
         'seulement si $|a|<1$. Sinon, la suite diverge et $L$ n\'est pas une limite (sauf si $u_1 = L$ ' +
@@ -2009,29 +2048,31 @@ export const suites: ChapterContent = {
         'Pour une raison géométrique retrouvée par une racine d\'exposant pair : ai-je considéré les deux solutions possibles, ou vérifié qu\'aucune n\'existe ?',
         'Pour une somme de $u_p$ à $u_n$ : ai-je compté $n - p + 1$ termes, et non $n - p$ ?',
         'Pour un pourcentage : ai-je traduit $+t\\,\\%$ en $q = 1 + \\dfrac{t}{100}$ (et $-t\\,\\%$ en ' +
-          '$q = 1 - \\dfrac{t}{100}$), et multiplié les coefficients successifs au lieu d\'additionner ' +
-          'les pourcentages ?',
-        'Pour une limite géométrique : ai-je bien distingué $q=-1$ (bornée, oscille, pas de limite) ' +
-          'de $q<-1$ (oscille, $|u_n|$ grandit sans borne, pas de limite non plus) ?',
+          '$q = 1 - \\dfrac{t}{100}$) ? Ai-je multiplié les coefficients successifs au lieu ' +
+          'd\'additionner les pourcentages ?',
+        'Pour une limite géométrique : ai-je bien distingué $q=-1$ et $q<-1$ ? Dans le premier ' +
+          'cas, la suite est bornée, oscille et n\'a pas de limite. Dans le second, elle oscille, ' +
+          '$|u_n|$ grandit sans borne, et elle n\'a pas de limite non plus.',
         'Pour un régime permanent : ai-je vérifié $|a|<1$ avant de calculer $L$, et pas seulement après ?',
       ],
     },
     forward:
-      'Les limites de fonctions ([[5e-4h/limites-asymptotes]]) prolongent cette idée de convergence. La notion de convergence vue ' +
-      'ici, pour un indice entier $n$ qui tend vers l\'infini, se généralise à une variable réelle $x$ ' +
-      '— qui tend vers l\'infini, ou vers une valeur précise.',
+      'Les limites de fonctions ([[5e-4h/limites-asymptotes]]) prolongent cette idée de convergence. Ici, ' +
+      'c\'est un rang entier $n$ qui tend vers l\'infini. Pour une fonction, c\'est une variable réelle $x$ ' +
+      'qui tend vers l\'infini, ou vers une valeur précise.',
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai ou faux — tout le chapitre',
       generatorId: '5gen41',
       description: [
         'Affirmations sur les suites arithmétiques et géométriques, la convergence, les ' +
-          'problèmes classiques, la comparaison numérique de deux suites et les suites ' +
-          'récurrentes affines — plus un thème transversal sur tout le chapitre. Choisis un ' +
-          'thème, réponds vrai ou faux — la justification est toujours révélée.',
+          'problèmes classiques, la comparaison de deux suites et les suites ' +
+          'récurrentes affines. Il y a aussi un thème sur tout le chapitre. Choisis un ' +
+          'thème, réponds vrai ou faux : la justification est toujours affichée.',
       ],
       chantier: '5e-4h',
       whereLabel: '5e (4h) → « 41. Les suites — quiz vrai/faux »',
     },
   },
+  lexique: lexiqueSuites,
 }

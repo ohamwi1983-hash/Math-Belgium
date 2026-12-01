@@ -7066,3 +7066,37 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   « continue dans le même sens » → « repart ») ; « La version **continue** » du coût marginal est en gras, donc jamais
   soulignée. Outils : dossier de travail `fs-derivees-applications/` (`dump.mjs` = tous les textes lus avec leur chemin,
   `appliquer.mjs` = remplace une chaîne par son chemin via l'AST TypeScript, `structure.mjs`, `audit-derivees.mjs`).
+
+- **5e (4h), Chapitre 3 — Suites** (`suites`) : **français simple + mots du cours** (01/12/2026, lot « les 6 chapitres
+  de 5e (4h) »). Mesures avant → après (`controle-lisibilite`) : 12,5 → 10,0 mots par phrase ; phrases de plus de
+  20 mots 16,7 % (101 / 603) → 0,7 % (6 / 810 : énumérations des cartes « À toi », une consigne d'atelier, une astuce) ;
+  plus de 25 mots 9,0 % → 0 % (aucune exception) ; plus de 35 mots 3,3 % → 0 % ; mots de manuel 14 → 0 (« consécutifs »
+  gardé : mot du cours, titre du générateur 5gen46, au lexique et expliqué au point 2) ; 7 520 → 8 116 mots (+ 8 %).
+  Textes seulement (`structure.mjs` : mêmes ids, 173 unités, champs non textuels, formules bloc par bloc ; nombres
+  ajoutés seulement « divisée par 2 », « point 3 », « égal à 1 », « environ 1,618 », « rang 1 »). Seul écart non
+  textuel voulu : `kicker` du point 3 (« … le cas d'une suite quelconque » → « … le cas des autres suites »). Badges,
+  labels (même ceux à majuscules d'insistance, « PAIR », « PAS » : clés possibles, non mesurés), `tag` d'étapes,
+  `enTroisPhrases` et cartes « Teste-toi » (nombre, clés) inchangés.
+- Choix : « quelconque » → « pour deux termes de rangs p et n » / « les autres suites » ; « chaque membre » → « chaque
+  côté de l'égalité » ; « explicitement » → « clairement » ; « strictement » → « sans le cas « égal à 1 » » ;
+  « sur-spécifiées » → « données en trop » ; « anecdote » → « histoire » ; « indéfiniment » → « sans fin » ; « carré
+  inscrit » → « carré intérieur » ; « capitules » → « tournesols » ; « fraction irréductible », « décimal périodique »,
+  « convention de rang », « thème transversal », « négligeable », « abondé », « réémise », « candidate » remplacés ;
+  « c'est-à-dire » (liste noire) jamais employé : deux-points ou parenthèse ; majuscules d'insistance du texte (JAMAIS,
+  CONVERGE, CONSÉCUTIFS, SANS, PAS, TOUJOURS, PREMIER, ET) → gras en minuscules (ou rien dans les consignes d'atelier,
+  en texte brut) ; « section 3 / 5 », « section suivante », « cette section » → « point 3 / 5 », « point suivant »,
+  « ce point ». Ajouts d'explication courts : rang / indice, formule générale, croissante / décroissante / constante,
+  contre-exemple, moyenne arithmétique (point 1) ; oscillante, rapport, racine k-ième, parité, capital, moyenne
+  géométrique, termes consécutifs, en extension, compatible (point 2) ; tendre vers, sans borne, limite, bornée, somme
+  infinie, polynôme, degré, coefficient dominant, écologues (point 3) ; « habillé », modéliser, seuil, nombre d'or,
+  irrationnel (point 4) ; rang de bascule (point 5) ; point fixe, concentration, mensualité, capital restant dû, tableau
+  d'amortissement, seuil de l'emprunt (point 6) ; paradoxe (Zénon).
+- **Lexique** : `src/content/lexiques/5e-4h/suites.ts`, 49 mots (suite numérique … mensualité) ; thème `suites`
+  ajouté à la fin de `vocabulaire-cours.json` (30 mots, limites des suites comprises : limite, converger, diverger,
+  coefficient dominant…) ; le chapitre déclare `suites`. « suite » seul n'est PAS au lexique (souligné dans chaque
+  bloc, et « ainsi de suite ») : seulement « suite numérique », « suite arithmétique », « suite géométrique »,
+  « suite récurrente affine », « suite des écarts ». `pasDans` pour « terme » (à long terme, termes de plus haut degré
+  d'un polynôme), « constante » (vitesse / température constante), « rapport » (par rapport à), « limite » (capacité
+  limite, mot à part), « suite géométrique » (moyenne / construction géométrique), « suite arithmétique » (moyenne
+  arithmétique). Mots définis en gras sur place et donc jamais soulignés dans le texte (présents dans le lexique de
+  Réviser) : intérêts composés, compatible, capacité limite.

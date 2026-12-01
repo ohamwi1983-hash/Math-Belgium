@@ -60,6 +60,11 @@
       "chapitre": "5e-4h/derivees-applications",
       "themes": ["fonctions", "derivees"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/suites",
+      "themes": ["suites"],
+      "exceptions": []
     }
   ]
 }
