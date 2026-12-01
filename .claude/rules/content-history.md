@@ -7136,3 +7136,33 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
   47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
   (2 / 5 points, paquet de 20 cartes).
+- **6e (6h), Chapitre 2 — Fonctions exponentielles** (`fonctions-exponentielles`) : **français simple + mots du cours**
+  (01/12/2026, dernier lot « les 11 chapitres restants »). Mesures avant → après (`controle-lisibilite`) : 12,5 → 9,6 mots
+  par phrase ; phrases de plus de 20 mots 19,2 % (135 / 702) → 0,1 % (1 / 975) ; plus de 25 mots 10,0 % → 0 % (aucune
+  exception) ; plus de 35 mots 2,8 % → 0 % ; mots de manuel 37 → 0 (« strictement », 24 fois, gardé : expliqué au point 1
+  et au lexique) ; 8 777 → 9 354 mots (+ 7 %). Textes seulement (`structure.mjs` : mêmes ids, 203 unités, blocs, cartes,
+  figures, ateliers, champs non textuels, formules bloc par bloc). Badges, labels d'exemples, `tag`, kickers, titres,
+  formulaire, `cartes` et `enTroisPhrases` inchangés.
+- Choix : « c'est-à-dire » → deux-points ou « autrement dit » ; « quelconque » → « n'importe quel » ; « membre de gauche /
+  de droite », « les deux membres » → « côté de l'égalité » ; « consécutifs » → « qui se suivent » ; « pessimiste » →
+  « sombre » ; « Soit / Soient … » → « Prends … » ; « apocryphe », « dérisoire », « indéfiniment », « minoration » → « sans
+  doute inventée », « minuscule », « sans fin », « un nombre plus petit que » ; « La réciproque est vraie » → « Dans l'autre
+  sens, c'est vrai aussi » ; « identification de bases » → « en rendant les bases égales » ; « section 1 / 2 / 4 / 7 »,
+  « en fin de section », « en tête de section » → « point n », « à la fin de ce point », « au début de ce point » ;
+  descriptions des cartes 6gen6, 7, 8, 9, 10, 11, 12, 65, 144–151 coupées en phrases courtes (mêmes contenus). Ajouts
+  d'explication courts : facteur, base, exposant, linéaire, rationnel / irrationnel, continue, intérêts composés,
+  strictement positif, limite, tendre vers, demi-vie, asymptote horizontale, axe des abscisses, dominance, degré et
+  coefficient, forme indéterminée, nombre dérivé (pente de la tangente), domaine, dérivée, tangente, taux
+  d'accroissement, numérateur, dérivable, règle de la chaîne, exposant composé, par l'absurde, extremum, convexe /
+  concave, point d'inflexion, tableau de variations, fonction paire / impaire, parité, ordonnée, injective, équivalence,
+  distincts, contraposée, antécédent, substitution, inéquation, comparateur, concavité, dérivée seconde, asymptote
+  oblique (penchée), saturation, valeur limite. Thème de vocabulaire `exponentielles` ajouté à `vocabulaire-cours.json`
+  (17 mots) ; le chapitre est déclaré avec les thèmes `fonctions`, `derivees` et `exponentielles`.
+- **Lexique** : `src/content/lexiques/6e-6h/fonctions-exponentielles.ts`, 56 mots (fonction exponentielle … valeur
+  limite) ; « fonction dérivée » est une forme de « dérivée », « croissances comparées » une forme de « dominance »,
+  « modèle exponentiel » une forme de « croissance exponentielle » ; `pasDans` pour « limite » (« limites physiques » de la
+  loi de Moore), « zéro » (« tomber à zéro », « de zéro ») et « image » (« reconnaissance d'image »).
+  Vérifié (build de production, « Pré-rendu statique : 26 pages », paquet principal 4,08 Mio, Playwright, iPhone 13) au
+  point 2 : 38 mots soulignés, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle « dérivable »
+  ouverte, « Revoir le point 1 » depuis « nombre dérivé », 56 mots dans Réviser (ordre alphabétique), 0 erreur console,
+  `scrollWidth` = largeur, progression d'un élève conservée (2 / 7 points, paquet de 28 cartes).
