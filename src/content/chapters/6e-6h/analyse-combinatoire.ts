@@ -15,7 +15,7 @@ export const analyseCombinatoire: ChapterContent = {
       id: 'denombrementfondamental',
       number: 1,
       title: 'Dénombrement fondamental et arrangements',
-      kicker: 'Aₙᵖ : choisir ET ordonner ; Cₙᵖ : choisir seulement',
+      kicker: 'Aₙᵖ : choisir et ordonner ; Cₙᵖ : choisir seulement',
       titreCourt: 'Arrangements et combinaisons',
       partie: 'Compter : les outils',
       essentiel: [
@@ -58,7 +58,7 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'definition',
-          label: 'Arrangement Aₙᵖ — choisir ET ordonner',
+          label: 'Arrangement Aₙᵖ — choisir et ordonner',
           items: [
             'Tu choisis $p$ éléments parmi $n$, et l\'**ordre compte** (un podium, un mot de passe, une suite de rôles) ? C\'est un arrangement : $A_n^p = \\dfrac{n!}{(n-p)!}$ $= n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Un arrangement est donc une liste ordonnée d\'éléments tous différents.',
           ],
@@ -92,7 +92,7 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'definition',
-          label: 'Combinaison Cₙᵖ — choisir SEULEMENT',
+          label: 'Combinaison Cₙᵖ — choisir seulement',
           items: [
             'Tu choisis $p$ éléments parmi $n$, mais cette fois l\'**ordre ne compte pas** (un comité, une main de cartes) ? C\'est une combinaison : $C_n^p = \\dfrac{n!}{p!\\,(n-p)!} = \\dfrac{A_n^p}{p!}$. Une combinaison est donc un groupe d\'éléments, sans ordre.',
             'Pourquoi diviser par $p!$ ? $A_n^p$ compte chaque groupe de $p$ éléments plusieurs fois : une fois par ordre possible. Diviser par $p!$ retire ces changements d\'ordre à l\'intérieur du groupe. Ils ne comptent plus quand l\'ordre n\'a pas d\'importance.',
@@ -680,7 +680,7 @@ export const analyseCombinatoire: ChapterContent = {
       id: 'denombrementcombine',
       number: 2,
       title: 'Dénombrement combiné et sélections contraintes',
-      kicker: 'ET indépendant → multiplier ; OU exclusif → additionner',
+      kicker: '« et » indépendant → multiplier ; « ou » exclusif → additionner',
       titreCourt: 'Dénombrements combinés',
       partie: 'Compter : les outils',
       essentiel: [
@@ -1704,7 +1704,7 @@ export const analyseCombinatoire: ChapterContent = {
       id: 'denombrementproblemes',
       number: 4,
       title: 'Dénombrement combinatoire pur : problèmes',
-      kicker: 'identifier chaque étape, puis MULTIPLIER les étapes indépendantes',
+      kicker: 'identifier chaque étape, puis multiplier les étapes indépendantes',
       titreCourt: 'Problèmes de dénombrement',
       partie: 'Le binôme et les problèmes',
       essentiel: [
@@ -1996,7 +1996,7 @@ export const analyseCombinatoire: ChapterContent = {
       id: 'probabilitehypergeometrique',
       number: 5,
       title: 'Probabilité hypergéométrique et séquence exacte (tirage sans remise)',
-      kicker: 'succès parmi les succès × échecs parmi les échecs ÷ tous les tirages — SANS remise',
+      kicker: 'succès parmi les succès × échecs parmi les échecs ÷ tous les tirages — sans remise',
       titreCourt: 'Tirages sans remise',
       partie: 'Des comptages aux probabilités',
       essentiel: [
