@@ -32,3 +32,25 @@
 .cqc-passages { margin: 6px 0 0; font: 400 14px/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
 .cqc-passages b { color: var(--ink); }
 .cqc-passages .math-inline { max-width: 100%; }
+
+/* 0016 : questions envoyées sans nom (texte brut), « Supprimer » avec confirmation dans la carte. */
+.cqc-questions { grid-column: 1 / -1; margin: 2px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+.cqc-questions-note { margin: 0 0 6px; font: 400 13.5px/1.4 var(--sans); color: var(--ink-soft); }
+.cqc-questions-titre { margin: 0 0 2px; font: 700 14.5px/1.35 var(--sans); color: var(--ink); }
+.cqc-questions-titre:focus-visible, .cqc-titre:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cqc-questions-liste { list-style: none; margin: 0 0 6px; padding: 0; }
+.cqc-question { padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.cqc-question:first-child { border-top: 0; padding-top: 2px; }
+.cqc-q-meta { margin: 0; font: 600 13px/1.4 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+.cqc-q-meta .math-inline { max-width: 100%; }
+.cqc-q-texte { margin: 2px 0 6px; font: 400 15.5px/1.5 var(--lecture, var(--sans)); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.cqc-q-bouton {
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  color: var(--ink); font: 600 14.5px/1.2 var(--sans); cursor: pointer;
+}
+.cqc-q-bouton.danger { border-color: var(--bad); background: var(--bad); color: var(--surface); }
+.cqc-q-bouton:disabled { cursor: default; opacity: 0.7; }
+.cqc-q-bouton:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cqc-q-confirmer { padding: 8px 10px; border: 1px solid var(--bad); border-radius: 10px; background: var(--surface); }
+.cqc-q-confirmer-texte { margin: 0 0 8px; font: 600 14.5px/1.4 var(--sans); color: var(--ink); }
+.cqc-q-boutons { display: flex; flex-wrap: wrap; gap: 8px; }

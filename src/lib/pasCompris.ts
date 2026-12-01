@@ -8,7 +8,7 @@
  * `b` (30/11/2026, « Montre-moi ce que tu n'as pas compris ») = le passage désigné `{ i, k }` (rang du bloc dans la
  * section + type, voir `lib/passagesPoint.ts`) ; absent dans les anciennes données, lues sans erreur.
  * Rien n'est envoyé : seule exception, le bouton explicite « Prévenir sans mon nom » (code de classe, chapitre, point,
- * réponse, jour — jamais la question). Toutes les lectures / écritures sont protégées (navigation privée, stockage
+ * réponse, passage, jour ; la question SEULEMENT si l'élève coche « Joindre ma question », 0016 du 01/12/2026). Toutes les lectures / écritures sont protégées (navigation privée, stockage
  * plein ou bloqué) ; événement local `pasCompris:modifie` (même onglet), `storage` (autres onglets).
  */
 
@@ -67,6 +67,34 @@ export interface EtatPasCompris {
 }
 
 export const QUESTION_MAX = 600
+
+/* ------------------------------------------- question ENVOYÉE au professeur (0016, décision du 01/12/2026) */
+
+/** Longueur maximale d'une question envoyée (contrainte `pas_compris_question_valide` de 0016). La frappe n'est
+ * JAMAIS bornée (pas de `maxLength`) : au-delà, message et envoi refusé. */
+export const QUESTION_ENVOI_MAX = 200
+/** Caractères de contrôle (retours à la ligne compris) et de sens d'écriture : même liste que 0016. */
+const CONTROLE_QUESTION = /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g
+
+/** PUR : nettoyage à l'envoi (même règle que `nettoyer_question_pas_compris` de 0016) — contrôles → espace, espaces
+ * regroupés, bords retirés. Jamais appliqué pendant la frappe. */
+export function nettoyerQuestion(texte: string): string {
+  return texte.replace(CONTROLE_QUESTION, ' ').replace(/\s+/g, ' ').trim()
+}
+
+/** PUR : nombre de caractères de la question nettoyée, compté comme Postgres (`char_length` : points de code). */
+export function longueurQuestion(texte: string): number {
+  return [...nettoyerQuestion(texte)].length
+}
+
+/** PUR : la question peut-elle partir ? `vide` (rien à joindre), `trop-longue` (> 200), sinon `ok` + texte nettoyé. */
+export function questionAEnvoyer(texte: string): { etat: 'ok'; texte: string; n: number } | { etat: 'vide'; n: 0 } | { etat: 'trop-longue'; n: number } {
+  const t = nettoyerQuestion(texte)
+  const n = [...t].length
+  if (n === 0) return { etat: 'vide', n: 0 }
+  if (n > QUESTION_ENVOI_MAX) return { etat: 'trop-longue', n }
+  return { etat: 'ok', texte: t, n }
+}
 const CLE_POINT = /^[a-z0-9-]{1,20}\/[a-z0-9-]{1,80}#[A-Za-z0-9_.-]{1,80}$/
 
 /** Clé d'un point : `niveau/slug#section`. */
@@ -149,6 +177,18 @@ export interface LigneCoince {
   parReponse: Record<ReponseCoince, number>
   /** Passages désignés (0015) : rang + type du bloc, nombre d'élèves ; le plus montré d'abord. Vide sans 0015. */
   passages: (IdPassage & { n: number })[]
+  /** Questions reçues (0016), la plus récente d'abord : texte BRUT (jamais interprété), jour, passage éventuel. Vide
+   * sans 0016. */
+  questions: QuestionRecue[]
+}
+
+export interface QuestionRecue {
+  /** Identifiant de la ligne (pour « Supprimer »). */
+  id: number | string
+  /** AAAA-MM-JJ. */
+  jour: string
+  texte: string
+  passage?: IdPassage
 }
 
 /** Un signalement tel que lu (0015 : `bloc` / `bloc_type` facultatifs, absents sans la migration). */
@@ -159,6 +199,10 @@ export interface SignalementLu {
   reponse: ReponseCoince | null
   bloc?: number | null
   bloc_type?: string | null
+  /** 0016 : identifiant de la ligne, jour, question (absents sans la migration). */
+  id?: number | string
+  jour?: string
+  question?: string | null
 }
 
 /** PUR : regroupe les signalements d'une classe par point (le plus signalé d'abord), et par passage dans chaque point. */
@@ -167,7 +211,7 @@ export function regrouperSignalements(lignes: SignalementLu[], classeId: string)
   for (const l of lignes) {
     if (l.classe_id !== classeId) continue
     const cle = `${l.chapitre}#${l.section}`
-    const g = m.get(cle) ?? { chapitre: l.chapitre, section: l.section, total: 0, parReponse: { mot: 0, exemple: 0, avant: 0, 'sais-pas': 0 }, passages: [] }
+    const g = m.get(cle) ?? { chapitre: l.chapitre, section: l.section, total: 0, parReponse: { mot: 0, exemple: 0, avant: 0, 'sais-pas': 0 }, passages: [], questions: [] }
     g.total++
     if (l.reponse) g.parReponse[l.reponse]++
     const id = { i: l.bloc, k: l.bloc_type }
@@ -176,9 +220,16 @@ export function regrouperSignalements(lignes: SignalementLu[], classeId: string)
       if (p) p.n++
       else g.passages.push({ i: id.i, k: id.k, n: 1 })
     }
+    if (typeof l.question === 'string' && l.question.trim() && l.id !== undefined && l.id !== null) {
+      // Bornée à l'affichage aussi (la base l'impose déjà) ; le texte reste BRUT.
+      g.questions.push({ id: l.id, jour: typeof l.jour === 'string' ? l.jour.slice(0, 10) : '', texte: [...l.question].slice(0, QUESTION_ENVOI_MAX).join(''), ...(estIdPassage(id) ? { passage: { i: id.i, k: id.k } } : {}) })
+    }
     m.set(cle, g)
   }
-  for (const g of m.values()) g.passages.sort((a, b) => b.n - a.n || a.i - b.i)
+  for (const g of m.values()) {
+    g.passages.sort((a, b) => b.n - a.n || a.i - b.i)
+    g.questions.sort((a, b) => (a.jour < b.jour ? 1 : a.jour > b.jour ? -1 : String(b.id).localeCompare(String(a.id), undefined, { numeric: true })))
+  }
   return [...m.values()].sort((a, b) => b.total - a.total || a.chapitre.localeCompare(b.chapitre) || a.section.localeCompare(b.section))
 }
 

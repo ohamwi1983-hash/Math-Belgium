@@ -807,7 +807,8 @@ passés à « point » le même jour (voir `content-authoring.md`, « Vocabulair
 
 Maquettes `maquette-pas-compris/1-fin-du-point` … `5-option-professeur` (point 4 de 4e « Statistique descriptive »). Côté
 élève, **tout reste sur l'appareil** ; seule exception : le bouton explicite « Prévenir sans mon nom » de l'option du
-professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris » : l'option du professeur (0014) »).
+professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris » : l'option du professeur (0014) »), avec, depuis
+le 01/12/2026, la question SEULEMENT si l'élève coche « Joindre ma question » (0016, ci-dessous).
 
 - **Fin du point** (`FinEtape.tsx`, planche 1) : juste sous « Tu as fini le point n », bloc « Tout est clair dans ce
   point ? » — « ✓ Oui, j'ai compris » (= « J'ai compris » de la barre : `marquer(id, true)`) / « Pas encore » (ouvre le
@@ -888,9 +889,26 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
   « Pas envoyé : vérifie ta connexion, puis réessaie. ». ENVOYÉ : code, chapitre, point, réponse et, avec un passage
   désigné, son identifiant STABLE (`p_bloc` = rang du bloc dans la section, −1 pour « L'essentiel » ; `p_bloc_type` = type
   du bloc ; texte « Il saura qu'un élève de ta classe n'a pas compris le point n, et quel passage. ») — le jour est posé par
-  la base ; JAMAIS : nom, identifiant, question, résultats, texte du passage. Sans 0015 collée : la fonction à six arguments
-  est inconnue (`passageAbsent`) → renvoyé aussitôt SANS le passage par l'ancienne signature (aucune erreur, « C'est
-  envoyé »). Côté serveur : `comptes.md`, « Le passage désigné (0015) ».
+  la base ; JAMAIS : nom, identifiant, résultats, texte du passage (la question : seulement avec la case ci-dessous). Sans
+  0015 collée : la fonction à six arguments est inconnue (`passageAbsent`) → renvoyé aussitôt SANS le passage par l'ancienne
+  signature (aucune erreur, « C'est envoyé »). Côté serveur : `comptes.md`, « Le passage désigné (0015) ».
+- **Envoyer sa question** (décision du professeur du 01/12/2026, garde-fous acceptés ; côté serveur : `comptes.md`, « La
+  question de l'élève (0016) ») : dans le bloc « Prévenir ton professeur ? » (donc seulement option active + code gardé),
+  avertissement TOUJOURS visible `.pc-avertissement` « ⚠️ N'écris pas ton nom ni celui d'un camarade. Ton professeur lira ta
+  question sans savoir qui l'a écrite. » juste au-dessus de la case `.pc-joindre` « Joindre ma question » (JAMAIS cochée
+  d'office, ≥ 48 px). Case cochée : le texte devient « Sans ton nom. », le bouton « Prévenir et envoyer ma question, sans mon
+  nom » (même bouton, même envoi), compteur `.pc-compteur` « 28 / 200 » sous le champ (`aria-describedby`, `aria-live`) =
+  longueur de la question NETTOYÉE en points de code (`pasCompris.ts::questionAEnvoyer` / `nettoyerQuestion` /
+  `longueurQuestion`, `QUESTION_ENVOI_MAX` = 200 : contrôles et sens d'écriture → espace, espaces regroupés, bords retirés —
+  même règle que la base). Au-delà : compteur rouge « 201 / 200 — trop longue… », `aria-invalid`, clic → « Pas envoyé : ta
+  question a 201 caractères, 200 au plus… » (`role="alert"`) et focus dans le champ ; case cochée sans question → « Écris
+  d'abord ta question… ». JAMAIS de `maxLength` ni de filtre de frappe (règle CLAUDE.md) ; le champ reste gardé sur l'appareil
+  tel quel (600 signes). Envoyé : `signalerPasCompris(…, passage, question nettoyée)` → « ✓ Ta question est envoyée, sans ton
+  nom. » et « 🔒 Gardée aussi sur cet appareil. » ; une question par point et par appareil (c'est le signalement : ensuite
+  « Déjà signalé », plus de case). Sans 0016 collée : fonction à sept arguments inconnue (`questionAbsente`) → signalement
+  renvoyé aussitôt SANS la question (six, sinon quatre arguments) et l'élève le SAIT : « C'est envoyé, sans ton nom. Ta
+  question n'a pas pu partir : montre-la à ton professeur en classe. » (aucune erreur). Rien au pré-rendu (panneau à la
+  demande).
 - **État local** (`lib/pasCompris.ts`) : clé `pasCompris:v1` = `{ v: 1, p: { "niveau/slug#section": { t, r?, q?, b? } }, s:
   [clés signalées] }` — `b` = passage désigné `{ i, k }` (`IdPassage`, `estIdPassage` = même règle que la contrainte de
   0015 : rang −1…499 entier, type en lettres 1–30, « essentiel » ⟺ −1) ; anciennes données sans `b` lues sans erreur ;
@@ -923,4 +941,8 @@ professeur (planche 5, côté serveur : `comptes.md`, « « Pas encore compris �
   élève et professeur, faux moteur de voix `FAUSSE_VOIX` ; liste, toucher dans la page — Échap, clavier, clic hors d'un
   passage sans effet —, exemple 2, démonstration, paragraphe seul + « Écouter ce passage » + mots du cours, Ma progression,
   signalement avec passage, carte détaillée, anciennes données, sans 0014, sans 0015 : 548 vérifications, 0 erreur console, `scrollWidth` =
-  largeur).
+  largeur). Depuis le 01/12/2026 (0016) : 25 tests purs (nettoyage, 200 en points de code, questions de la carte, erreurs
+  « 0016 absente », envois à 7 / 6 / 4 arguments, lecture avec repli) ; Playwright : case décochée d'office, avertissement
+  au-dessus, compteur, vide refusé, 201 caractères tapés sans rien retirer puis refusés, envoi avec la question nettoyée
+  (sept clés), « Déjà signalé », carte du professeur (`<b>x</b>` et `$x$` affichés tels quels), suppression (Échap, focus),
+  sans 0016 (élève et professeur) — 694 vérifications, 0 erreur console.

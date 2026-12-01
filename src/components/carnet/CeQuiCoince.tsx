@@ -1,8 +1,8 @@
-import { useId } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { resoudreReference } from '../../lib/lienChapitre'
 import { INCLUSIONS_DEFAUT, urlProjection } from '../../lib/projection/diapos'
-import { LIBELLE_REPONSE, regrouperSignalements, type LigneCoince, type ReponseCoince } from '../../lib/pasCompris'
+import { LIBELLE_REPONSE, regrouperSignalements, type LigneCoince, type QuestionRecue, type ReponseCoince } from '../../lib/pasCompris'
 import { passageDe } from '../../lib/passagesPoint'
 import { RichText } from '../Math'
 import type { ChapterSection } from '../../content/types'
@@ -23,14 +23,26 @@ const ORDRE: ReponseCoince[] = ['exemple', 'mot', 'avant', 'sais-pas']
  * 0015 (30/11/2026) : détail par PASSAGE montré (« 3 élèves sur l'exemple résolu 2, 1 sur le paragraphe « … » ») —
  * libellé recalculé ici à partir du contenu (rang + type du bloc reçus, jamais de texte) ; sans 0015, rien de plus.
  */
-export function CeQuiCoince({ classeId, recevoir, signalements }: { classeId: string; recevoir: boolean; signalements: SignalementPasCompris[] }) {
+export function CeQuiCoince({
+  classeId,
+  recevoir,
+  signalements,
+  onSupprimerQuestion,
+}: {
+  classeId: string
+  recevoir: boolean
+  signalements: SignalementPasCompris[]
+  /** 0016 : supprime une question reçue (`true` si c'est fait). Absent : pas de bouton « Supprimer ». */
+  onSupprimerQuestion?: (id: number | string) => Promise<boolean>
+}) {
   const id = useId()
+  const titre = useRef<HTMLHeadingElement>(null)
   const lignes = regrouperSignalements(signalements, classeId)
   if (!recevoir && lignes.length === 0) return null
   const premier = lignes[0] ? resoudreReference(`${lignes[0].chapitre}#${lignes[0].section}`) : null
   return (
     <section id="ce-qui-coince" className="carnet-bloc cqc" aria-labelledby={`${id}-t`}>
-      <h3 id={`${id}-t`} className="cqc-titre">
+      <h3 id={`${id}-t`} ref={titre} tabIndex={-1} className="cqc-titre">
         Difficultés signalées · {JOURS_CE_QUI_COINCE} derniers jours
       </h3>
       <p className="cqc-sous">Signalé par vos élèves, sans nom. Un élève compte une fois par point.</p>
@@ -64,6 +76,7 @@ export function CeQuiCoince({ classeId, recevoir, signalements }: { classeId: st
                   <p className="cqc-compte">
                     <b>{l.total}</b> élève{l.total > 1 ? 's' : ''}
                   </p>
+                  {l.questions.length > 0 && <QuestionsRecues questions={l.questions} section={c?.section} point={c?.numero} onSupprimer={onSupprimerQuestion} titreCarte={titre} />}
                 </li>
               )
             })}
@@ -107,5 +120,131 @@ function PassagesMontres({ ligne, section }: { ligne: LigneCoince; section?: Cha
       Passages montrés&nbsp;: {morceaux}
       {reste > 0 && `, ${reste} sur d’autres passages`}.
     </p>
+  )
+}
+
+const JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.']
+/** « lun. 30/11 » (jour posé par la base, date de Bruxelles). */
+function jourCourt(jour: string): string {
+  const d = new Date(`${jour}T12:00:00`)
+  return Number.isNaN(d.getTime()) ? jour : `${JOURS_COURTS[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`
+}
+
+const QUESTIONS_VISIBLES = 5
+
+/**
+ * 0016 (décision du professeur du 01/12/2026) : questions envoyées SANS NOM par les élèves, sous le point — jour,
+ * passage éventuel (libellé recalculé à partir du cours), texte BRUT (jamais interprété comme HTML ni RichText : React
+ * l'échappe), 200 caractères au plus. « Supprimer » avec confirmation DANS la carte (focus sur Annuler, Échap annule).
+ */
+function QuestionsRecues({
+  questions,
+  section,
+  point,
+  onSupprimer,
+  titreCarte,
+}: {
+  questions: QuestionRecue[]
+  section?: ChapterSection
+  point?: number
+  onSupprimer?: (id: number | string) => Promise<boolean>
+  titreCarte: React.RefObject<HTMLHeadingElement | null>
+}) {
+  const id = useId()
+  const [tout, setTout] = useState(false)
+  const [confirmer, setConfirmer] = useState<number | string | null>(null)
+  const [occupe, setOccupe] = useState(false)
+  const titre = useRef<HTMLParagraphElement>(null)
+  const boutons = useRef(new Map<string, HTMLButtonElement>())
+  const visibles = tout ? questions : questions.slice(0, QUESTIONS_VISIBLES)
+  const reste = questions.length - visibles.length
+
+  function annuler(qid: number | string) {
+    setConfirmer(null)
+    requestAnimationFrame(() => boutons.current.get(String(qid))?.focus())
+  }
+  async function supprimer(qid: number | string) {
+    if (!onSupprimer || occupe) return
+    setOccupe(true)
+    const fait = await onSupprimer(qid).catch(() => false)
+    setOccupe(false)
+    setConfirmer(null)
+    requestAnimationFrame(() => {
+      if (!fait) boutons.current.get(String(qid))?.focus()
+      else if (questions.length > 1) titre.current?.focus()
+      else titreCarte.current?.focus()
+    })
+  }
+
+  return (
+    <div className="cqc-questions" role="group" aria-labelledby={`${id}-t`}>
+      <p id={`${id}-t`} ref={titre} tabIndex={-1} className="cqc-questions-titre">
+        {questions.length === 1 ? '1 question reçue' : `${questions.length} questions reçues`}
+        {point ? ` sur le point ${point}` : ''}
+      </p>
+      <p className="cqc-questions-note">Envoyées sans nom par vos élèves. Supprimez celles qui ne conviennent pas.</p>
+      <ul className="cqc-questions-liste">
+        {visibles.map((q) => {
+          const nom = q.passage && section ? passageDe(section, q.passage)?.nom : undefined
+          return (
+            <li key={String(q.id)} className="cqc-question" data-question={String(q.id)}>
+              <p className="cqc-q-meta">
+                {jourCourt(q.jour)}
+                {q.passage && (
+                  <>
+                    {' '}
+                    · passage&nbsp;: {nom ? <RichText text={nom} /> : 'un passage modifié depuis'}
+                  </>
+                )}
+              </p>
+              <p className="cqc-q-texte">{q.texte}</p>
+              {onSupprimer &&
+                (confirmer === q.id ? (
+                  <div
+                    className="cqc-q-confirmer"
+                    role="group"
+                    aria-label="Confirmer la suppression de cette question"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        annuler(q.id)
+                      }
+                    }}
+                  >
+                    <p className="cqc-q-confirmer-texte">Supprimer cette question&nbsp;? Elle disparaît pour de bon&nbsp;; le signalement reste compté.</p>
+                    <div className="cqc-q-boutons">
+                      <button type="button" className="cqc-q-bouton" autoFocus disabled={occupe} onClick={() => annuler(q.id)}>
+                        Annuler
+                      </button>
+                      <button type="button" className="cqc-q-bouton danger" disabled={occupe} onClick={() => void supprimer(q.id)}>
+                        {occupe ? 'Suppression…' : 'Supprimer'}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="cqc-q-bouton"
+                    ref={(b) => {
+                      if (b) boutons.current.set(String(q.id), b)
+                      else boutons.current.delete(String(q.id))
+                    }}
+                    disabled={occupe}
+                    onClick={() => setConfirmer(q.id)}
+                  >
+                    Supprimer
+                  </button>
+                ))}
+            </li>
+          )
+        })}
+      </ul>
+      {reste > 0 && (
+        <button type="button" className="cqc-q-bouton" onClick={() => setTout(true)}>
+          Afficher {reste === 1 ? 'l’autre question' : `les ${reste} autres questions`}
+        </button>
+      )}
+    </div>
   )
 }

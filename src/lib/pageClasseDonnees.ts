@@ -136,6 +136,18 @@ export interface SignalementPasCompris {
   /** 0015 : passage désigné (rang du bloc dans la section, −1 = « L'essentiel ») et son type ; null sinon ou sans 0015. */
   bloc?: number | null
   bloc_type?: string | null
+  /** Identifiant de la ligne (« Supprimer » une question). */
+  id?: number | string
+  /** 0016 : question envoyée SANS NOM par l'élève (texte brut, 200 caractères au plus) ; null sinon ou sans 0016. */
+  question?: string | null
+}
+
+/** 0016 pas collée : colonne `question` inconnue (lecture), fonction à sept arguments inconnue (envoi). */
+export function questionAbsente(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const code = e.code ?? ''
+  const m = e.message ?? ''
+  return (['42703', 'PGRST204', 'PGRST202', '42883'].includes(code) && /question|signaler_pas_compris|supprimer_question/i.test(m)) || (/p_question|\.question\b/i.test(m) && /schema cache|could not find|does not exist/i.test(m))
 }
 
 /** 0015 pas collée : colonnes `bloc` / `bloc_type` inconnues (lecture), fonction à six arguments inconnue (envoi). */
@@ -152,9 +164,14 @@ const REPONSES = new Set(['mot', 'exemple', 'avant', 'sais-pas'])
 
 /** Signalements des `jours` derniers jours (les siens seulement : RLS). `{ actif: false }` sans 0014 (rien n'apparaît). */
 export async function chargerSignalements(c: SupabaseClient, depuis: string): Promise<SignalementsPasCompris> {
-  let r: { data: unknown[] | null; error: unknown } = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour, bloc, bloc_type').gte('jour', depuis)
-  // Sans 0015 : relu sans les colonnes du passage (la carte reste comme avant).
-  if (r.error && passageAbsent(r.error)) r = await c.from('pas_compris_signalements').select('classe_id, chapitre, section, reponse, jour').gte('jour', depuis)
+  // Du plus complet au plus simple : sans 0016, relu sans la question ; sans 0015, sans le passage (la carte reste comme
+  // avant, sans erreur).
+  const essais = ['id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type, question', 'id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type', 'id, classe_id, chapitre, section, reponse, jour']
+  let r: { data: unknown[] | null; error: unknown } = { data: null, error: null }
+  for (const [i, cols] of essais.entries()) {
+    r = await c.from('pas_compris_signalements').select(cols).gte('jour', depuis)
+    if (!r.error || i === essais.length - 1 || !(questionAbsente(r.error) || passageAbsent(r.error))) break
+  }
   const { data, error } = r
   if (error) {
     if (pasComprisAbsent(error) || pageClasseAbsente(error)) return { actif: false, lignes: [] }
@@ -170,30 +187,48 @@ export async function chargerSignalements(c: SupabaseClient, depuis: string): Pr
       reponse: typeof l.reponse === 'string' && REPONSES.has(l.reponse) ? (l.reponse as SignalementPasCompris['reponse']) : null,
       jour: l.jour.slice(0, 10),
       ...(typeof l.bloc === 'number' && typeof l.bloc_type === 'string' ? { bloc: l.bloc, bloc_type: l.bloc_type } : {}),
+      ...(typeof l.id === 'number' || typeof l.id === 'string' ? { id: l.id } : {}),
+      ...(typeof l.question === 'string' && l.question.trim() ? { question: l.question } : {}),
     })
   }
   return { actif: true, lignes }
+}
+
+/** 0016 : le professeur supprime une question reçue (ses lignes seulement ; le signalement reste compté). */
+export async function supprimerQuestionPasCompris(c: SupabaseClient, id: number | string): Promise<void> {
+  const { error } = await c.rpc('supprimer_question_pas_compris', { p_id: id })
+  if (error) throw new ErreurPageClasse(error)
 }
 
 /* ------------------------------------------------------------------------------------- élève */
 
 /**
  * « Prévenir sans mon nom » (bouton explicite de l'élève, jamais coché d'office) : code de classe, chapitre, point,
- * réponse choisie et, depuis 0015, le passage désigné (rang du bloc + type, JAMAIS de texte) — rien d'autre (le jour est
- * posé par la base). La fonction ne répond rien (même réponse qu'un code inconnu ou une classe qui n'a pas activé
- * l'option : rien à deviner). Sans 0015 (fonction à six arguments inconnue) : renvoyé SANS le passage, par l'ancienne
- * signature (0014). `false` : pas envoyé (réseau, serveur).
+ * réponse choisie, depuis 0015 le passage désigné (rang du bloc + type, JAMAIS de texte) et, depuis 0016, la question
+ * SEULEMENT si l'élève a coché « Joindre ma question » (texte déjà nettoyé, 200 caractères au plus) — rien d'autre (le
+ * jour est posé par la base). La fonction ne répond rien (même réponse qu'un code inconnu ou une classe qui n'a pas
+ * activé l'option : rien à deviner). Sans 0016 (fonction à sept arguments inconnue) : renvoyé SANS la question ; sans
+ * 0015 : SANS le passage, par l'ancienne signature (0014). Résultat : `true` envoyé tel quel, `'sans-question'` envoyé
+ * mais la question n'a pas pu partir (0016 absente), `false` pas envoyé (réseau, serveur).
  */
-export async function signalerPasCompris(c: SupabaseClient, code: string, chapitre: string, section: string, reponse: string | null, passage?: { i: number; k: string } | null): Promise<boolean> {
+export async function signalerPasCompris(c: SupabaseClient, code: string, chapitre: string, section: string, reponse: string | null, passage?: { i: number; k: string } | null, question?: string | null): Promise<boolean | 'sans-question'> {
   try {
     const base = { p_code: code, p_chapitre: chapitre, p_section: section, p_reponse: reponse }
+    let questionPerdue = false
+    if (question) {
+      const { error } = await c.rpc('signaler_pas_compris', { ...base, p_bloc: passage ? passage.i : null, p_bloc_type: passage ? passage.k : null, p_question: question })
+      if (!error) return true
+      if (!questionAbsente(error)) return false
+      questionPerdue = true
+    }
     if (passage) {
       const { error } = await c.rpc('signaler_pas_compris', { ...base, p_bloc: passage.i, p_bloc_type: passage.k })
-      if (!error) return true
+      if (!error) return questionPerdue ? 'sans-question' : true
       if (!passageAbsent(error)) return false
     }
     const { error } = await c.rpc('signaler_pas_compris', base)
-    return !error
+    if (error) return false
+    return questionPerdue ? 'sans-question' : true
   } catch {
     return false
   }

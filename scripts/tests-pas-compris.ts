@@ -13,7 +13,12 @@ import {
   QUESTION_MAX,
   regrouperSignalements,
   estIdPassage,
+  nettoyerQuestion,
+  longueurQuestion,
+  questionAEnvoyer,
+  QUESTION_ENVOI_MAX,
 } from '../src/lib/pasCompris'
+import { questionAbsente, passageAbsent, signalerPasCompris, chargerSignalements } from '../src/lib/pageClasseDonnees'
 import { blocDuPassage, debutTexte, motsDuPassage, passageDe, passagesDuPoint, prerequisDuPassage } from '../src/lib/passagesPoint'
 import { aRetravailler, pasEncoreCompris, suiviChapitre } from '../src/lib/suiviChapitres'
 import { pointsDAvant } from '../src/lib/prerequisChapitre'
@@ -282,5 +287,92 @@ test('passage seul : mots du cours repérés, ce qu’il suppose (utilise + lien
       })
   assert.ok(trouve, 'au moins un bloc avec un lien nommé')
 })
+
+test('question envoyée (0016) : nettoyage comme la base, 200 caractères comptés en points de code, vide / trop longue', () => {
+  assert.equal(nettoyerQuestion('  Pourquoi\n\t13 ?\u0007  <b>x</b> $x$  '), 'Pourquoi 13 ? <b>x</b> $x$')
+  assert.equal(nettoyerQuestion('a\u202Eb\u2066c'), 'a b c')
+  assert.equal(nettoyerQuestion(' \n\t '), '')
+  assert.equal(QUESTION_ENVOI_MAX, 200)
+  assert.equal(longueurQuestion('😀'.repeat(200)), 200) // emoji = 1 caractère, comme char_length
+  assert.deepEqual(questionAEnvoyer('   '), { etat: 'vide', n: 0 })
+  assert.deepEqual(questionAEnvoyer('é'.repeat(200)), { etat: 'ok', texte: 'é'.repeat(200), n: 200 })
+  assert.deepEqual(questionAEnvoyer('a'.repeat(201)), { etat: 'trop-longue', n: 201 })
+  assert.equal(questionAEnvoyer('  ' + 'a'.repeat(200) + '   ').etat, 'ok') // bords retirés avant de compter
+})
+
+test('carte du professeur : questions (0016) sous le point, la plus récente d’abord, texte brut, passage gardé', () => {
+  const l = (id: number, jour: string, question?: string | null, bloc?: number, bloc_type?: string) => ({ id, classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'position', reponse: 'exemple' as const, jour, question, ...(bloc === undefined ? {} : { bloc, bloc_type }) })
+  const g = regrouperSignalements([l(1, '2026-11-26', 'Ancienne'), l(2, '2026-11-28', '<b>x</b> $x$', 10, 'exempleLibre'), l(3, '2026-11-28', null), l(4, '2026-11-27', '   '), l(5, '2026-11-28', 'Même jour')], 'A')
+  assert.equal(g[0].total, 5)
+  assert.deepEqual(g[0].questions.map((q) => q.id), [5, 2, 1])
+  assert.equal(g[0].questions[1].texte, '<b>x</b> $x$')
+  assert.deepEqual(g[0].questions[1].passage, { i: 10, k: 'exempleLibre' })
+  assert.equal(g[0].questions[0].passage, undefined)
+  assert.equal(regrouperSignalements([l(1, '2026-11-26', 'x'.repeat(300))], 'A')[0].questions[0].texte.length, 200)
+  assert.deepEqual(regrouperSignalements([{ classe_id: 'A', chapitre: '4e/x', section: 'a', reponse: null }], 'A')[0].questions, []) // sans 0016
+})
+
+test('erreurs « 0016 absente » reconnues, et pas confondues avec « 0015 absente »', () => {
+  assert.ok(questionAbsente({ code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_question, p_reponse, p_section) in the schema cache' }))
+  assert.ok(questionAbsente({ code: '42703', message: 'column pas_compris_signalements.question does not exist' }))
+  assert.ok(!passageAbsent({ code: '42703', message: 'column pas_compris_signalements.question does not exist' }))
+  assert.ok(!questionAbsente({ code: '42501', message: 'permission denied' }))
+})
+
+/** Faux client minimal : `rpc` répond selon les migrations « collées ». */
+function fauxClient(collees: { q: boolean; p: boolean }, journal: Record<string, unknown>[]) {
+  return {
+    rpc: async (_nom: string, args: Record<string, unknown>) => {
+      journal.push(args)
+      if ('p_question' in args && !collees.q) return { error: { code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_question, p_reponse, p_section) in the schema cache' } }
+      if ('p_bloc' in args && !('p_question' in args) && !collees.p) return { error: { code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_reponse, p_section) in the schema cache' } }
+      return { error: null }
+    },
+    from: () => {
+      const r = {
+        cols: '',
+        select(c: string) {
+          r.cols = c
+          return r
+        },
+        async gte() {
+          journal.push({ select: r.cols })
+          if (/question/.test(r.cols) && !collees.q) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.question does not exist' } }
+          if (/bloc/.test(r.cols) && !collees.p) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
+          return { data: [{ id: 7, classe_id: 'A', chapitre: '4e/x', section: 'a', reponse: 'mot', jour: '2026-11-30', ...(collees.p ? { bloc: null, bloc_type: null } : {}), ...(collees.q ? { question: 'Q ?' } : {}) }], error: null }
+        },
+      }
+      return r
+    },
+  } as unknown as Parameters<typeof signalerPasCompris>[0]
+}
+
+{
+  const passage = { i: 4, k: 'methode' }
+  const cas: [string, { q: boolean; p: boolean }, string | null, (typeof passage) | null, unknown, string[][]][] = [
+    ['0016 : envoi avec la question (sept clés)', { q: true, p: true }, 'Q ?', passage, true, [['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_question', 'p_reponse', 'p_section']]],
+    ['0016 : question sans passage (p_bloc nul)', { q: true, p: true }, 'Q ?', null, true, [['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_question', 'p_reponse', 'p_section']]],
+    ['case décochée : jamais de p_question', { q: true, p: true }, null, passage, true, [['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']]],
+    ['sans 0016 : renvoyé sans la question (« sans-question »)', { q: false, p: true }, 'Q ?', passage, 'sans-question', [['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_question', 'p_reponse', 'p_section'], ['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']]],
+    ['sans 0016 ni 0015 : quatre arguments', { q: false, p: false }, 'Q ?', passage, 'sans-question', [['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_question', 'p_reponse', 'p_section'], ['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section'], ['p_chapitre', 'p_code', 'p_reponse', 'p_section']]],
+  ]
+  for (const [nom, collees, q, p, attendu, cles] of cas) {
+    const journal: Record<string, unknown>[] = []
+    const r = await signalerPasCompris(fauxClient(collees, journal), 'D4E7FG', '4e/x', 'a', 'exemple', p, q)
+    assert.equal(r, attendu, nom)
+    assert.deepEqual(journal.map((a) => Object.keys(a).sort()), cles, nom)
+    n++
+    console.log(`ok ${n} — ${nom}`)
+  }
+  for (const collees of [{ q: true, p: true }, { q: false, p: true }, { q: false, p: false }]) {
+    const journal: Record<string, unknown>[] = []
+    const r = await chargerSignalements(fauxClient(collees, journal), '2026-11-17')
+    assert.ok(r.actif && r.lignes.length === 1 && r.lignes[0].id === 7)
+    assert.equal(r.lignes[0].question, collees.q ? 'Q ?' : undefined)
+    assert.equal(journal.length, collees.q ? 1 : collees.p ? 2 : 3)
+    n++
+    console.log(`ok ${n} — lecture des signalements ${collees.q ? 'avec 0016' : collees.p ? 'sans 0016' : 'sans 0015 ni 0016'}`)
+  }
+}
 
 console.log(`\n${n} tests réussis.`)

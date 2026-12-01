@@ -49,7 +49,7 @@ export function PageClasse({
   /** État de la page de classe des élèves (0010) : lien « Page des élèves » avec son état. */
   pageEleves?: 'publiee' | 'coupee' | 'aucune' | 'inactive'
   /** « Pas encore compris » signalés sans nom (0014) ; `null` : 0014 pas collée (rien n'apparaît). */
-  ceQuiCoince?: { recevoir: boolean; signalements: SignalementPasCompris[] } | null
+  ceQuiCoince?: { recevoir: boolean; signalements: SignalementPasCompris[]; onSupprimerQuestion?: (id: number | string) => Promise<boolean> } | null
 }) {
   const id = useId()
   const ctx = useCarnet()
@@ -158,7 +158,7 @@ export function PageClasse({
         </section>
       )}
 
-      {ceQuiCoince && <CeQuiCoince classeId={classe.id} recevoir={ceQuiCoince.recevoir} signalements={ceQuiCoince.signalements} />}
+      {ceQuiCoince && <CeQuiCoince classeId={classe.id} recevoir={ceQuiCoince.recevoir} signalements={ceQuiCoince.signalements} onSupprimerQuestion={ceQuiCoince.onSupprimerQuestion} />}
       <CompteurClasse classe={classe} maintenant={maintenant} />
       <ListeARendre seances={devoirsEntre(seances, dateIso(maintenant), ajouterJours(dateIso(maintenant), 28), classe.id)} titre={`À rendre en ${classe.nom}`} avecClasse={false} avecDate idTitre={`${id}-a-rendre`} />
 

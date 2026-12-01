@@ -9,7 +9,7 @@ import { LienGenerateur, type CarteEntrainement } from './FinEtape'
 import { exempleDuPoint } from '../../lib/exempleJeBloque'
 import { phrasesRappel, pointsDAvant, resoudreUtilise } from '../../lib/prerequisChapitre'
 import { titreCourt } from '../../lib/parcoursChapitre'
-import { clePoint, lirePasCompris, marquerPasCompris, noterQuestion, noterSignale, type IdPassage, type ReponseCoince } from '../../lib/pasCompris'
+import { clePoint, lirePasCompris, marquerPasCompris, noterQuestion, noterSignale, QUESTION_ENVOI_MAX, questionAEnvoyer, type IdPassage, type ReponseCoince } from '../../lib/pasCompris'
 import { blocDuPassage, motsDuPassage, passageDe, passagesDuPoint, prerequisDuPassage, type PassagePoint } from '../../lib/passagesPoint'
 import { lireCodeGarde, lirePageGardee } from '../../lib/pageClasse'
 import { arreter, lire, useLecture } from '../../lib/voixLecture'
@@ -958,17 +958,35 @@ function Garde({
   const code = useMemo(() => lireCodeGarde(), [])
   const option = useMemo(() => (code ? !!lirePageGardee(code)?.page.pasCompris : false), [code])
   const [signale, setSignale] = useState<'non' | 'envoi' | 'envoye' | 'deja' | 'erreur'>(() => (lirePasCompris().s.includes(cle) ? 'deja' : 'non'))
+  // 0016 (décision du professeur du 01/12/2026) : « Joindre ma question », JAMAIS cochée d'office ; 200 caractères au
+  // plus une fois nettoyée (compteur ; au-delà, message et envoi refusé — la frappe n'est jamais bornée).
+  const [joindre, setJoindre] = useState(false)
+  const [refus, setRefus] = useState<'vide' | 'trop-longue' | null>(null)
+  const [questionEnvoyee, setQuestionEnvoyee] = useState<'oui' | 'perdue' | null>(null)
+  const zone = useRef<HTMLTextAreaElement>(null)
+  const compteurId = useId()
+  const refusId = useId()
+  const envoi = questionAEnvoyer(question)
+  const tropLongue = joindre && envoi.etat === 'trop-longue'
 
   async function prevenir() {
     if (!code || signale === 'envoi' || signale === 'envoye' || signale === 'deja') return
+    if (joindre && envoi.etat !== 'ok') {
+      setRefus(envoi.etat)
+      zone.current?.focus()
+      return
+    }
+    setRefus(null)
     setSignale('envoi')
     try {
       const { chargerSupabase } = await import('../../lib/supabase')
       const { signalerPasCompris } = await import('../../lib/pageClasseDonnees')
       const client = await chargerSupabase()
-      const ok = client ? await signalerPasCompris(client, code, `${chapter.levelSlug}/${chapter.slug}`, section.id, reponse ?? null, passage ? { i: passage.i, k: passage.k } : null) : false
+      const q = joindre && envoi.etat === 'ok' ? envoi.texte : null
+      const ok = client ? await signalerPasCompris(client, code, `${chapter.levelSlug}/${chapter.slug}`, section.id, reponse ?? null, passage ? { i: passage.i, k: passage.k } : null, q) : false
       if (ok) {
         noterSignale(cle)
+        if (q) setQuestionEnvoyee(ok === 'sans-question' ? 'perdue' : 'oui')
         setSignale('envoye')
       } else setSignale('erreur')
     } catch {
@@ -1003,27 +1021,38 @@ function Garde({
       </label>
       <textarea
         id={champ}
+        ref={zone}
         className="pc-question"
         rows={3}
         value={question}
+        aria-describedby={joindre && signale !== 'envoye' ? compteurId : undefined}
+        aria-invalid={tropLongue || undefined}
         onChange={(e) => {
           setQuestion(e.target.value)
           noterQuestion(cle, e.target.value)
+          if (refus) setRefus(null)
         }}
       />
+      {option && joindre && signale !== 'envoye' && signale !== 'deja' && (
+        <p id={compteurId} className={`pc-compteur${tropLongue ? ' trop' : ''}`} aria-live="polite">
+          {envoi.n} / {QUESTION_ENVOI_MAX}
+          {tropLongue && <> — trop longue&nbsp;: raccourcis-la pour pouvoir l’envoyer.</>}
+        </p>
+      )}
       <p className="pc-note">
-        <span aria-hidden="true">🔒</span> Gardée sur cet appareil. Montre-la à ton professeur en classe.
+        <span aria-hidden="true">🔒</span> {questionEnvoyee === 'oui' ? 'Gardée aussi sur cet appareil.' : 'Gardée sur cet appareil. Montre-la à ton professeur en classe.'}
       </p>
       {option && (
         <div className="pc-prevenir">
           <p className="pc-prevenir-titre">Prévenir ton professeur&nbsp;?</p>
           <p className="pc-prevenir-texte">
             Il saura qu’un élève de ta classe n’a pas compris le point {section.number}
-            {passage ? ', et quel passage' : ''}. <b>Sans ton nom, sans ta question.</b>
+            {passage ? ', et quel passage' : ''}. <b>{joindre ? 'Sans ton nom.' : 'Sans ton nom, sans ta question.'}</b>
           </p>
           {signale === 'envoye' ? (
             <p className="pc-prevenir-fait" role="status">
-              <span aria-hidden="true">✓</span> C’est envoyé, sans ton nom.
+              <span aria-hidden="true">✓</span> {questionEnvoyee === 'oui' ? 'Ta question est envoyée, sans ton nom.' : 'C’est envoyé, sans ton nom.'}
+              {questionEnvoyee === 'perdue' && <span className="pc-prevenir-perdue"> Ta question n’a pas pu partir&nbsp;: montre-la à ton professeur en classe.</span>}
             </p>
           ) : signale === 'deja' ? (
             <button type="button" className="pc-prevenir-bouton" disabled>
@@ -1031,9 +1060,30 @@ function Garde({
             </button>
           ) : (
             <>
-              <button type="button" className="pc-prevenir-bouton" disabled={signale === 'envoi'} onClick={() => void prevenir()}>
-                {signale === 'envoi' ? 'Envoi…' : 'Prévenir sans mon nom'}
+              <p className="pc-avertissement">
+                <span aria-hidden="true">⚠️</span> N’écris pas ton nom ni celui d’un camarade. Ton professeur lira ta question sans savoir qui l’a écrite.
+              </p>
+              <label className="pc-joindre">
+                <input
+                  type="checkbox"
+                  checked={joindre}
+                  onChange={(e) => {
+                    setJoindre(e.target.checked)
+                    setRefus(null)
+                  }}
+                />
+                <span>Joindre ma question</span>
+              </label>
+              <button type="button" className="pc-prevenir-bouton" disabled={signale === 'envoi'} aria-describedby={refus ? refusId : undefined} onClick={() => void prevenir()}>
+                {signale === 'envoi' ? 'Envoi…' : joindre ? 'Prévenir et envoyer ma question, sans mon nom' : 'Prévenir sans mon nom'}
               </button>
+              {refus && (
+                <p id={refusId} className="pc-prevenir-erreur" role="alert">
+                  {refus === 'vide'
+                    ? 'Écris d’abord ta question dans le champ « Ta question pour ton professeur », ou décoche « Joindre ma question ».'
+                    : `Pas envoyé : ta question a ${envoi.n} caractères, ${QUESTION_ENVOI_MAX} au plus. Raccourcis-la, puis réessaie.`}
+                </p>
+              )}
               {signale === 'erreur' && (
                 <p className="pc-prevenir-erreur" role="alert">
                   Pas envoyé : vérifie ta connexion, puis réessaie.

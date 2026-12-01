@@ -57,7 +57,9 @@ Compétences évaluées d'une évaluation annoncée (facultatif) : `0013_evaluat
 devoirs annoncés : contenu précisé, fiche, modification, suppression » en fin de fichier).
 « Pas encore compris » signalés SANS NOM par les élèves, option par classe désactivée d'office : `0014_pas_compris.sql` (section
 « « Pas encore compris » : l'option du professeur (0014) » en fin de fichier) ; le PASSAGE désigné par l'élève (rang + type du
-bloc, facultatif) : `0015_pas_compris_passage.sql` (section « Le passage désigné (0015) » juste après).
+bloc, facultatif) : `0015_pas_compris_passage.sql` (section « Le passage désigné (0015) » juste après) ; la QUESTION de l'élève
+(case « Joindre ma question », facultative, 200 caractères, supprimable par le professeur) : `0016_pas_compris_question.sql`
+(section « La question de l'élève (0016) » juste après).
 
 ## Décisions de l'utilisateur
 
@@ -2179,3 +2181,57 @@ puis renvoyé à quatre arguments, « C'est envoyé »), 0 erreur console.
 
 **Mise en service** : SQL Editor → New query → coller TOUT `0015_pas_compris_passage.sql` → Run → « Success. No rows
 returned ». Rien à régler : les signalements suivants portent le passage, et la carte les détaille.
+
+### La question de l'élève (0016) — 01/12/2026, « envoyer sa question au professeur »
+
+Décision du professeur (01/12/2026) : la question écrite dans « On le garde pour plus tard » peut PARTIR avec le signalement,
+garde-fous proposés et acceptés : seulement avec l'option de 0014 et un code gardé, case « Joindre ma question » jamais cochée
+d'office sous un avertissement visible (« N'écris pas ton nom ni celui d'un camarade… »), 200 caractères au plus, une question
+par point et par appareil (côté élève : `cote-eleve.md`, « Envoyer sa question »). Toujours ni nom, ni identifiant d'élève ou
+d'appareil.
+
+**Schéma 0016** (`supabase/migrations/0016_pas_compris_question.sql`, idempotent, à coller APRÈS 0015 ; « Success. No rows
+returned » ; à coller par le professeur, jamais exécuté par le site) :
+- `pas_compris_signalements.question text` NULL d'office ; contrainte `pas_compris_question_valide` (NULL, ou 1–200
+  caractères sans caractère de contrôle U+0001–001F / 007F–009F ni de sens d'écriture U+202A–202E / 2066–2069) ;
+- `nettoyer_question_pas_compris(text)` (immutable, `search_path = ''`, AUCUN droit client) : contrôles → espace, espaces
+  regroupés, `btrim`, vide → NULL ;
+- `signaler_pas_compris(p_code, p_chapitre, p_section, p_reponse, p_bloc int, p_bloc_type text, p_question text)` : NOUVELLE
+  signature, SANS défaut (sinon un appel à six arguments nommés serait ambigu) ; mêmes règles que 0014 / 0015 (code, option,
+  compte actif, passage, 200 par classe et par jour, ménage des 30 jours, ne renvoie rien) ; question > 2 000 caractères
+  avant nettoyage ou > 200 après → ne fait RIEN ; la signature à six arguments est redéfinie pour passer par elle (question
+  NULL), celle à quatre passe déjà par celle à six (0015) ; recoller 0014 ou 0015 après 0016 remet LEUR version (sans
+  question) : rien ne casse ; droits `anon` + `authenticated` sur les trois, rien à `public` ;
+- `supprimer_question_pas_compris(p_id bigint) returns boolean` (SECURITY DEFINER, `authenticated` seulement, compte actif
+  sinon 42501) : `question = null` sur SA ligne (le signalement reste compté) ; ligne d'un autre ou déjà vide → `false` ;
+  ménage des 30 jours. RPC plutôt qu'un droit `update (question)` : le `revoke all … from authenticated` de 0014, s'il est
+  recollé, ne la retire pas ;
+- lecture : RLS de 0014 inchangé (le propriétaire seulement ; le SELECT est donné à la TABLE, la colonne est couverte) ;
+  `anon` rien ; écriture directe refusée.
+
+**Code** : `pageClasseDonnees.ts::signalerPasCompris(…, passage?, question?)` → `true` / `'sans-question'` (0016 absente :
+`questionAbsente` — PGRST202 / 42883 / 42703 / PGRST204 mentionnant `question` ou la fonction — puis renvoi à six, sinon quatre
+arguments) / `false` ; `chargerSignalements` lit `id, …, bloc, bloc_type, question`, puis sans `question`, puis sans le passage ;
+`supprimerQuestionPasCompris(c, id)`. `pasCompris.ts::regrouperSignalements` → `LigneCoince.questions` (`QuestionRecue` : id,
+jour, texte BRUT borné à 200, passage ; la plus récente d'abord ; vide sans 0016). Carte « Difficultés signalées »
+(`CeQuiCoince.tsx::QuestionsRecues`, styles en fin de `ce-qui-coince.css`) : sous chaque point qui en a, « 2 questions reçues
+sur le point 4 », « Envoyées sans nom par vos élèves. Supprimez celles qui ne conviennent pas. » (vouvoiement de la carte),
+par question « jeu. 26/11 · passage : l'exemple résolu 2 » (libellé recalculé du cours) puis le texte en TEXTE BRUT (enfant
+React : jamais HTML ni RichText — `<b>x</b>` et `$x$` s'affichent tels quels), « Supprimer » (≥ 44 px) → confirmation DANS la
+carte (« Supprimer cette question ? Elle disparaît pour de bon ; le signalement reste compté. », focus sur Annuler, Échap
+annule et rend le focus) → `CarnetPage::agir` (« Question supprimée. », relecture), focus sur le titre des questions (ou de la
+carte s'il n'en reste plus) ; 5 visibles puis « Afficher les n autres questions ». Rien d'autre ne change.
+
+**Vérifications** : Postgres 16 local (faux schéma `auth`, 0001 → 0002 → 0010 → 0014 → 0015 → 0016 ×2 → 0014 → 0015 → 0016 :
+sans erreur, données gardées) — anon : 4, 6 et 7 arguments (nommés), question nettoyée (`E'  Pourquoi\n\t13 ?\u0007  <b>x</b>
+$x$  '` → « Pourquoi 13 ? <b>x</b> $x$ »), vide → NULL (signalement gardé), 200 « é » acceptés, 201 et 5 000 ignorés, sens
+d'écriture retiré, moitié de passage et code inconnu sans effet ; anon ne lit pas, ne supprime pas, n'exécute pas le
+nettoyage (42501) ; propriétaire : lit ses questions, UPDATE / DELETE directs refusés (42501), supprime la sienne (`t` puis
+`f`, signalement gardé) ; autre professeur : 0 ligne, `f` ; compte désactivé : 42501 ; contrainte (23514 ×3,
+superutilisateur compris : 201, vide, retour à la ligne) ; option coupée sans effet ; 200 par jour ; ménage des 30 jours ;
+droits des cinq fonctions. Faux client : option `sans0016`, `supprimer_question_pas_compris` journalisée. Playwright
+`verif-pas-compris.mjs` (694 vérifications) et tests purs : voir `cote-eleve.md`.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0016_pas_compris_question.sql` → Run → « Success. No rows
+returned ». Rien à régler : la case apparaît déjà chez les élèves (sans 0016, leur question ne part pas et ils en sont
+avertis) ; les questions suivantes s'affichent dans la carte.

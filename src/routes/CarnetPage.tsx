@@ -63,7 +63,7 @@ import { useOrdreChapitres } from '../lib/ordreChapitres'
 import { messageErreur } from '../lib/compteValidation'
 import { construireContenuPage, memeContenu } from '../lib/pageClasseContenu'
 import type { ReglagesPageClasse } from '../lib/pageClasse'
-import { chargerPagesClasse, chargerSignalements, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
+import { chargerPagesClasse, chargerSignalements, supprimerQuestionPasCompris, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
 import { JOURS_CE_QUI_COINCE } from '../components/carnet/CeQuiCoince'
 import { nouvelleSeanceSupport, saisieDepuisSeance, seanceAvecAnnonce, seanceSupport, type QuoiAnnonce, type SaisieAnnonce } from '../lib/annonceClasse'
 import { urlEvaluationMatiere } from '../lib/carnetMatiere'
@@ -1011,7 +1011,7 @@ function Carnet() {
                       ceQuiCoince={(() => {
                         const page = donnees.pages.actif ? donnees.pages.pages.find((p) => p.classe_id === classe.id) : undefined
                         if (!donnees.signalements.actif || !page || page.recevoir_pas_compris === null) return null
-                        return { recevoir: page.recevoir_pas_compris, signalements: donnees.signalements.lignes }
+                        return { recevoir: page.recevoir_pas_compris, signalements: donnees.signalements.lignes, onSupprimerQuestion: (q: number | string) => agir(() => supprimerQuestionPasCompris(client, q), 'Question supprimée.') }
                       })()}
                       pageEleves={donnees.pages.actif ? (donnees.pages.pages.find((p) => p.classe_id === classe.id)?.code ? 'publiee' : donnees.pages.pages.some((p) => p.classe_id === classe.id) ? 'coupee' : 'aucune') : 'inactive'}
                     />
