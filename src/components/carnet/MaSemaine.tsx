@@ -239,7 +239,7 @@ export function MaSemaine({
         <button type="button" className={`carnet-case-semaine ${st} carnet-c${couleur}`} onClick={() => onNoter(c)} aria-label={`${classe?.nom}, ${nomJour}, ${quand} : ${st === 'a-venir' ? 'à venir' : st === 'en-cours' ? 'en cours' : 'à noter'}. Noter la séance`}>
           <strong>{classe?.nom}</strong>
           {compact && <span className="carnet-case-quand">{quand}</span>}
-          <span className="carnet-case-resume">{st === 'a-venir' ? 'à venir · noter la séance' : st === 'en-cours' ? 'en cours · noter la séance' : 'Noter la séance'}</span>
+          <span className="carnet-case-resume">{st === 'a-venir' ? 'à venir' : 'Noter la séance'}</span>
         </button>,
       )
     }
