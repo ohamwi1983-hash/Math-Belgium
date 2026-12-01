@@ -244,6 +244,13 @@ export function passageDe(section: ChapterSection, id: IdPassage | null | undefi
   return passagesDuPoint(section).find((p) => p.i === id.i && p.k === id.k) ?? null
 }
 
+/** Les passages désignés qui existent encore, dans l'ORDRE DE LA PAGE (celui de la liste) ; les disparus sont ignorés. */
+export function passagesDe(section: ChapterSection, ids: readonly IdPassage[] | null | undefined): PassagePoint[] {
+  if (!ids || ids.length === 0) return []
+  const voulus = new Set(ids.map((p) => `${p.i}:${p.k}`))
+  return passagesDuPoint(section).filter((p) => voulus.has(`${p.i}:${p.k}`))
+}
+
 /** Le bloc d'un passage (`null` pour « L'essentiel » ou un passage qui n'existe plus). */
 export function blocDuPassage(section: ChapterSection, id: IdPassage): Block | null {
   if (id.i < 0) return null

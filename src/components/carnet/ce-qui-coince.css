@@ -54,3 +54,12 @@
 .cqc-q-confirmer { padding: 8px 10px; border: 1px solid var(--bad); border-radius: 10px; background: var(--surface); }
 .cqc-q-confirmer-texte { margin: 0 0 8px; font: 600 14.5px/1.4 var(--sans); color: var(--ink); }
 .cqc-q-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 0017 (01/12/2026) : « et n autres passages » dépliable. */
+.cqc-autres-passages {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 0; vertical-align: middle;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+  font: 600 14px/1.2 var(--sans); cursor: pointer;
+}
+.cqc-autres-passages:hover { border-color: var(--accent); }
+.cqc-autres-passages:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

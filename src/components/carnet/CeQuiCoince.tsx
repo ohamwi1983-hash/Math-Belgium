@@ -102,26 +102,51 @@ export function CeQuiCoince({
   )
 }
 
-/** « Passages montrés : 3 élèves sur l'exemple résolu 2, 1 sur le paragraphe « … » » (0015 ; rien sans passage). */
+/** « Passages montrés : 3 élèves sur l'exemple résolu 2, 2 sur le paragraphe « … », 1 sur la méthode… » (0015 ; rien sans
+ * passage). 0017 : TOUS les passages désignés, chacun avec son nombre d'élèves (lots distincts : un élève qui en a
+ * désigné trois compte une fois sur chacun), du plus cité au moins cité ; au-delà de 4, « et n autres passages »
+ * dépliable. */
 function PassagesMontres({ ligne, section }: { ligne: LigneCoince; section?: ChapterSection }) {
+  const [tout, setTout] = useState(false)
+  const listeId = useId()
   if (ligne.passages.length === 0) return null
-  const morceaux = ligne.passages.slice(0, 4).map((p, i) => {
-    const nom = section ? passageDe(section, p)?.nom : undefined
-    return (
-      <span key={`${p.i}-${p.k}`} className="cqc-passage">
-        {i > 0 && ', '}
-        <b>{i === 0 ? `${p.n} élève${p.n > 1 ? 's' : ''}` : p.n}</b> sur {nom ? <RichText text={nom} /> : 'un passage modifié depuis'}
-      </span>
-    )
-  })
-  const reste = ligne.passages.slice(4).reduce((n, p) => n + p.n, 0)
+  const visibles = tout ? ligne.passages : ligne.passages.slice(0, PASSAGES_VISIBLES)
+  const caches = ligne.passages.length - PASSAGES_VISIBLES
   return (
-    <p className="cqc-passages">
-      Passages montrés&nbsp;: {morceaux}
-      {reste > 0 && `, ${reste} sur d’autres passages`}.
+    <p className="cqc-passages" id={listeId}>
+      Passages montrés&nbsp;:{' '}
+      {visibles.map((p, i) => {
+        const nom = section ? passageDe(section, p)?.nom : undefined
+        return (
+          <span key={`${p.i}-${p.k}`} className="cqc-passage" data-passage={`${p.i}:${p.k}`}>
+            {i > 0 && ', '}
+            <b>{i === 0 ? `${p.n} élève${p.n > 1 ? 's' : ''}` : p.n}</b> sur {nom ? <RichText text={nom} /> : 'un passage modifié depuis'}
+          </span>
+        )
+      })}
+      {caches > 0 && !tout ? (
+        <>
+          {' '}
+          <button type="button" className="cqc-autres-passages" aria-expanded={false} aria-controls={listeId} onClick={() => setTout(true)}>
+            et {caches} autre{caches > 1 ? 's' : ''} passage{caches > 1 ? 's' : ''}
+          </button>
+        </>
+      ) : (
+        '.'
+      )}
+      {caches > 0 && tout && (
+        <>
+          {' '}
+          <button type="button" className="cqc-autres-passages" aria-expanded={true} aria-controls={listeId} onClick={() => setTout(false)}>
+            Moins de passages
+          </button>
+        </>
+      )}
     </p>
   )
 }
+
+const PASSAGES_VISIBLES = 4
 
 const JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.']
 /** « lun. 30/11 » (jour posé par la base, date de Bruxelles). */

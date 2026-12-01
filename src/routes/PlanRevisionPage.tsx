@@ -9,7 +9,8 @@ import { lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapit
 import { anneeDeDepart } from '../lib/anneeAccueil'
 import { EVENEMENT_SUIVI, lireEssais, verdict } from '../lib/suiviEssais'
 import { suiviChapitre, type SuiviChapitre } from '../lib/suiviChapitres'
-import { lirePasCompris, sectionsPasComprises } from '../lib/pasCompris'
+import { clePoint, lirePasCompris, sectionsPasComprises, type EtatPasCompris } from '../lib/pasCompris'
+import { passagesDe } from '../lib/passagesPoint'
 import {
   ajouterJours,
   cochesAutomatiques,
@@ -101,6 +102,30 @@ interface InfoEtape extends EtapePlan {
   chapter: ChapterContent
   sectionId: string
   titreCourt: string
+  /** Passages gardés « pas encore compris » du point (libellés RichText, ordre de la page ; 01/12/2026). */
+  passages: string[]
+}
+
+/** Libellés des passages gardés « pas encore compris » d'un point (ordre de la page). */
+function libellesPassages(etat: EtatPasCompris, chapter: ChapterContent, sectionId: string): string[] {
+  const section = chapter.sections.find((s) => s.id === sectionId)
+  return section ? passagesDe(section, etat.p[clePoint(chapter.levelSlug, chapter.slug, sectionId)]?.b).map((p) => p.libelle) : []
+}
+
+/** « Pas encore compris : Exemple résolu 2 — …, « Ces paramètres… » » sous un point du plan. */
+function LignePassages({ passages }: { passages: string[] }) {
+  if (passages.length === 0) return null
+  return (
+    <span className="plan-passages">
+      {passages.length > 1 ? `${passages.length} passages pas encore compris\u00a0: ` : 'Passage pas encore compris\u00a0: '}
+      {passages.map((l, i) => (
+        <span key={i}>
+          {i > 0 && ' · '}
+          <RichText text={l} />
+        </span>
+      ))}
+    </span>
+  )
 }
 
 function suiviAnnee(level: LevelEntry): SuiviChapitre[] {
@@ -115,6 +140,7 @@ function suiviAnnee(level: LevelEntry): SuiviChapitre[] {
 function etapesDuPlan(cles: string[], suivi: SuiviChapitre[], gens: string[] = []): InfoEtape[] {
   const plusieursChapitres = new Set(cles.map((k) => k.split('#')[0])).size > 1
   const res: InfoEtape[] = []
+  const pasCompris = lirePasCompris()
   for (const c of suivi) {
     for (const e of c.etapes) {
       if (!e.section) continue
@@ -137,6 +163,7 @@ function etapesDuPlan(cles: string[], suivi: SuiviChapitre[], gens: string[] = [
         pasCompris: e.pasCompris,
         chapter: c.chapter,
         sectionId: e.section.id,
+        passages: e.pasCompris ? libellesPassages(pasCompris, c.chapter, e.section.id) : [],
       })
     }
   }
@@ -412,6 +439,14 @@ function VuePlan({
                     <LigneTache key={g.cle} g={g} ctx={ctx} garde={garde} principal={i === indexPrincipal} onCocher={onCocher} />
                   ))}
                 </ul>
+                {[...new Set(groupes.flatMap((g) => g.etapes))]
+                  .map((k) => ctx.infos.get(k))
+                  .filter((e): e is InfoEtape => !!e && e.passages.length > 0)
+                  .map((e) => (
+                    <p key={e.cle} className="plan-jour-ligne plan-passages-jour">
+                      <b>Point {e.numero}</b> · <LignePassages passages={e.passages} />
+                    </p>
+                  ))}
                 {faites === groupes.length && (
                   <p className="plan-bravo" role="status">
                     Bravo, c'est fait pour aujourd'hui&nbsp;!
@@ -631,6 +666,7 @@ function FormulaireQuestions({
   const id = useId()
   const level = LEVELS.find((l) => l.slug === b.niveau) ?? LEVELS[0]
   const suivi = useMemo(() => suiviAnnee(level), [level])
+  const etatPasCompris = useMemo(() => lirePasCompris(), [])
   const chapitre = suivi.find((c) => c.chapter.slug === b.chapitre) ?? suivi[0]
   const cles = chapitre ? chapitre.chapter.sections.map((s) => `${chapitre.chapter.slug}#${s.id}`) : []
   const cochees = cles.filter((k) => b.etapes.includes(k))
@@ -737,6 +773,7 @@ function FormulaireQuestions({
                     <span>
                       Point {e.numero} · <RichText text={e.titre} />
                       {e.pasCompris ? <span className="suivi-pas-compris-pill">pas encore compris</span> : e.ton === 'retravailler' && <span className="suivi-ton revoir">À retravailler</span>}
+                      {e.pasCompris && <LignePassages passages={libellesPassages(etatPasCompris, chapitre.chapter, e.section!.id)} />}
                     </span>
                   </label>
                 )

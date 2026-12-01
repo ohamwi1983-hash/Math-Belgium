@@ -915,10 +915,12 @@ le 01/12/2026, la question SEULEMENT si l'élève coche « Joindre ma question �
   question n'a pas pu partir : montre-la à ton professeur en classe. » (aucune erreur). Rien au pré-rendu (panneau à la
   demande).
 - **État local** (`lib/pasCompris.ts`) : clé `pasCompris:v1` = `{ v: 1, p: { "niveau/slug#section": { t, r?, q?, b? } }, s:
-  [clés signalées] }` — `b` = passage désigné `{ i, k }` (`IdPassage`, `estIdPassage` = même règle que la contrainte de
-  0015 : rang −1…499 entier, type en lettres 1–30, « essentiel » ⟺ −1) ; anciennes données sans `b` lues sans erreur ;
-  `avecPasCompris(…, passage?)` : passage donné gardé, « Pas encore » sans réponse nouvelle garde l'ancien, une autre
-  réponse (« Un mot »…) l'oublie ; lecture tolérante (`lireEtatPasCompris`), fonctions PURES (`avecPasCompris`, `avecQuestion`,
+  [clés signalées], l? }` — `b` = passages désignés, une LISTE `[{ i, k }, …]` depuis le 01/12/2026 (`IdPassage`,
+  `estIdPassage` = même règle que la contrainte de 0015 : rang −1…499 entier, type en lettres 1–30, « essentiel » ⟺ −1 ;
+  `lirePassages` : sans doublon, rang croissant, 30 au plus) ; l'ancien `b` UNIQUE `{ i, k }` est lu comme une liste d'un
+  passage, des données sans `b` sans erreur ; `l` = envois avec lot (« Plusieurs passages par point », ci-dessous) ;
+  `avecPasCompris(…, passage?)` : passage donné AJOUTÉ aux passages gardés, « Pas encore » sans réponse nouvelle les garde,
+  une autre réponse (« Un mot »…) les oublie ; `sansPassage` (« C'est bon pour celui-ci ») ; lecture tolérante (`lireEtatPasCompris`), fonctions PURES (`avecPasCompris`, `avecQuestion`,
   `sansPasCompris`, `avecSignale`, `sectionsPasComprises`, `regrouperSignalements` pour la carte du professeur) puis
   écritures protégées (`marquerPasCompris`, `noterQuestion`, `oublierPasCompris`, `noterSignale`, `effacerPasCompris`),
   événement `pasCompris:modifie` + `storage` (`ecouterPasCompris`). Marquer un point compris (barre, fin du point, panneau,
@@ -937,6 +939,45 @@ le 01/12/2026, la question SEULEMENT si l'élève coche « Joindre ma question �
   `pasEncoreCompris(c)` ; plan : `EtapePlan.pasCompris?` et `planRevision.ts::estARetravailler` (3 exercices au lieu de 2,
   relecture gardée, priorité dans les jours de mélange et « l'essentiel ») ; `PlanRevisionPage` passe les points gardés et
   affiche la pastille rose dans la liste des points et sur la ligne d'un jour à venir.
+- **Plusieurs passages par point** (demande du professeur du 01/12/2026 : l'élève peut ne pas comprendre plusieurs passages
+  d'un même point ; côté serveur : `comptes.md`, « Plusieurs passages par point (0017) ») :
+  - chaque passage marqué « Pas encore » (« Ça va mieux ? » sous un passage montré) S'AJOUTE à ceux du point ; l'écran « On
+    le garde pour plus tard » les liste (« — passage : X » pour un seul, « — 3 passages : » + liste au-delà, ordre de la page
+    = `passagesPoint.ts::passagesDe`) et propose **« 👉 Montrer un autre passage »** (`.pc-autre-passage`, retour à la liste,
+    autant de fois que voulu — pas de multi-sélection) ;
+  - liste des passages (`ListePassages`) : résumé rose `.pc-resume-marques` « 3 passages pas encore compris — marqués dans la
+    liste. Tu peux en montrer un autre. », pastille `.pc-pastille-marque` « pas encore compris » DANS le bouton du passage
+    (lue avec son nom ; ligne `li.pc-passage-marque` bordée de rose), et sous lui **« ✓ C'est bon pour celui-ci »**
+    (`.pc-passage-retirer`, ≥ 44 px, nom « C'est bon pour celui-ci : libellé », annonce `aria-live`, focus rendu au bouton du
+    passage) — le passage quitte la liste, le point reste « pas encore compris », rien n'est retiré chez le professeur ;
+    bouton « Toucher un autre passage dans la page » dès qu'un passage est marqué ;
+  - « Toucher dans la page » : les passages déjà marqués portent `data-pc-marque` (contour pointillé `--rose`, hors survol /
+    focus), nom « … (déjà marqué pas encore compris) », barre « … ; en rose : déjà marqués « pas encore compris » » ;
+  - **envoi** (`Garde`, option du professeur + code gardé, inchangés) : le premier « Prévenir sans mon nom » envoie TOUS les
+    passages marqués (« Il saura … le point n, et quels passages (3) ») — `pageClasseDonnees.ts::signalerPasComprisLot` : une
+    ligne par passage (une ligne sans passage s'il n'y en a pas), toutes du même **lot**, la question (0016) sur la première
+    seulement. Lot = uuid aléatoire tiré SUR L'APPAREIL pour CE point (`nouveauLot` : `crypto.randomUUID`, à défaut
+    `getRandomValues`), gardé dans `l["niveau/slug#section"] = { l: lot, e: ["4:methode", …], q?: true }` (`avecEnvoi` /
+    `noterEnvoi`, `lotDuPoint` le réutilise pour le même point) — jamais dérivé d'autre chose, jamais réutilisé pour un autre
+    point ni un autre chapitre (`lireEtatPasCompris` ignore un lot recopié sur un 2e point) : il ne relie aucun signalement
+    entre points. Rien d'autre ne part (ni nom, ni identifiant d'élève, ni résultat, ni texte du passage) ;
+  - un passage marqué APRÈS l'envoi (`etatEnvoi` = `nouveaux`, `passagesNonEnvoyes`) : « Tu as déjà prévenu ton professeur
+    pour ce point. Depuis, tu as marqué un autre passage : … Tu comptes toujours pour **un seul élève** chez ton professeur.
+    Sans ton nom. » + bouton **« Prévenir aussi pour ce passage »** (« … pour ces 2 passages ») — mêmes garde-fous (jamais
+    rien d'office ; avertissement + case « Joindre ma question » jamais cochée d'office tant que la question n'est pas partie,
+    elle reste UNE par point et par appareil) ; envoie SEULEMENT les nouveaux, même lot → « ✓ C'est envoyé aussi pour ce
+    passage, sans ton nom. » ; tout parti : « Déjà signalé ». Une panne au milieu d'un envoi : ce qui est parti est noté, le
+    reste repart avec « Prévenir aussi » (relancer ne double rien côté base) ;
+  - signalé AVANT 0017 (pas de lot gardé : `etatEnvoi` = `sans-lot`) ou sans 0017 collée : « Déjà signalé » seulement, jamais
+    « Prévenir aussi » (un envoi sans lot compterait l'élève deux fois). Sans 0017 : fonction à huit arguments inconnue
+    (`lotAbsent`) → `signalerPasCompris` d'avant (sept, six, sinon quatre arguments) avec le PREMIER passage seulement (ordre
+    de la page), « C'est envoyé, sans ton nom. », aucune erreur ;
+  - **Ma progression** : « 2 passages pas encore compris : » + liste (`.suivi-pas-compris-passages`, libellés de
+    `passagesDe`, un passage disparu du cours est ignoré) ; un seul : « — passage : X » comme avant. **« Réessayer les aides »**
+    (`?aides=1#section`) rouvre le panneau SUR LA LISTE des passages quand le point en a (`ChapterPage` → prop `departListe`
+    du panneau). **Plan de révision** (`PlanRevisionPage`, `LignePassages`, `.plan-passages`) : sous un point « pas encore
+    compris » de la liste des points, et dans la carte « Aujourd'hui » pour les points du jour : « 2 passages pas encore
+    compris : Méthode — … · Exemple résolu 2 — … ».
 - **Tests** : `node scripts/tester-pas-compris.mjs` (esbuild + node, 14 tests : état, Ma progression, points d'avant, exemple
   du point sur tous les chapitres, page de classe, carte du professeur ; depuis le 30/11/2026 : passages du point 4 — ordre,
   libellés, exemple 2 ≠ exemple de « Je bloque » —, passages de TOUS les points (identifiants uniques et valides, formules
@@ -950,4 +991,13 @@ le 01/12/2026, la question SEULEMENT si l'élève coche « Joindre ma question �
   « 0016 absente », envois à 7 / 6 / 4 arguments, lecture avec repli) ; Playwright : case décochée d'office, avertissement
   au-dessus, compteur, vide refusé, 201 caractères tapés sans rien retirer puis refusés, envoi avec la question nettoyée
   (sept clés), « Déjà signalé », carte du professeur (`<b>x</b>` et `$x$` affichés tels quels), suppression (Échap, focus),
-  sans 0016 (élève et professeur) — 694 vérifications, 0 erreur console.
+  sans 0016 (élève et professeur) — 694 vérifications, 0 erreur console. Depuis le 01/12/2026 (0017) : 35 tests purs (liste
+  de passages — ajout sans doublon, ordre, retrait, plafond, ancien `b` unique —, envoi avec lot — nouveaux seulement, même
+  lot, question une fois, lot recopié ignoré, `sans-lot` —, carte : un élève = un lot, `lotAbsent`, envois à 8 arguments —
+  trois lignes, sans passage, panne au milieu —, repli à 7 / 6 arguments, lecture avec / sans `lot`) ; Playwright : deux
+  puis trois passages dans le même point (liste puis page), pastilles et résumé, « C'est bon pour celui-ci » (focus),
+  « Prévenir aussi pour ce passage » (seulement le nouveau, même lot, deux lignes du même lot en base), « Déjà signalé »,
+  Ma progression (deux passages, ordre de la page), « Réessayer les aides » sur la liste, plan de révision, ancien `b`
+  unique (pastille, « Déjà signalé » sans lot), carte du professeur (4 élèves pour 10 lignes, passages triés, « et 3
+  autres passages » dépliable), sans 0017 (élève : premier passage à six arguments puis « Déjà signalé » ; professeur :
+  relu sans lot) — 867 vérifications, 0 échec, 0 erreur console, `scrollWidth` = largeur.

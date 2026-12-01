@@ -140,6 +140,16 @@ export interface SignalementPasCompris {
   id?: number | string
   /** 0016 : question envoyée SANS NOM par l'élève (texte brut, 200 caractères au plus) ; null sinon ou sans 0016. */
   question?: string | null
+  /** 0017 : lot (un élève, un point, un appareil — tiré au hasard par l'appareil) ; absent sans 0017 ou sans lot. */
+  lot?: string | null
+}
+
+/** 0017 pas collée : colonne `lot` inconnue (lecture), fonction à huit arguments inconnue (envoi). */
+export function lotAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const code = e.code ?? ''
+  const m = e.message ?? ''
+  return (['42703', 'PGRST204', 'PGRST202', '42883'].includes(code) && /p_lot|\blot\b|signaler_pas_compris/i.test(m)) || (/p_lot|\.lot\b/i.test(m) && /schema cache|could not find|does not exist/i.test(m))
 }
 
 /** 0016 pas collée : colonne `question` inconnue (lecture), fonction à sept arguments inconnue (envoi). */
@@ -166,11 +176,17 @@ const REPONSES = new Set(['mot', 'exemple', 'avant', 'sais-pas'])
 export async function chargerSignalements(c: SupabaseClient, depuis: string): Promise<SignalementsPasCompris> {
   // Du plus complet au plus simple : sans 0016, relu sans la question ; sans 0015, sans le passage (la carte reste comme
   // avant, sans erreur).
-  const essais = ['id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type, question', 'id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type', 'id, classe_id, chapitre, section, reponse, jour']
+  // Sans 0017, relu sans le lot (chaque ligne compte alors pour un élève, comme avant).
+  const essais = [
+    'id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type, question, lot',
+    'id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type, question',
+    'id, classe_id, chapitre, section, reponse, jour, bloc, bloc_type',
+    'id, classe_id, chapitre, section, reponse, jour',
+  ]
   let r: { data: unknown[] | null; error: unknown } = { data: null, error: null }
   for (const [i, cols] of essais.entries()) {
     r = await c.from('pas_compris_signalements').select(cols).gte('jour', depuis)
-    if (!r.error || i === essais.length - 1 || !(questionAbsente(r.error) || passageAbsent(r.error))) break
+    if (!r.error || i === essais.length - 1 || !(lotAbsent(r.error) || questionAbsente(r.error) || passageAbsent(r.error))) break
   }
   const { data, error } = r
   if (error) {
@@ -189,6 +205,7 @@ export async function chargerSignalements(c: SupabaseClient, depuis: string): Pr
       ...(typeof l.bloc === 'number' && typeof l.bloc_type === 'string' ? { bloc: l.bloc, bloc_type: l.bloc_type } : {}),
       ...(typeof l.id === 'number' || typeof l.id === 'string' ? { id: l.id } : {}),
       ...(typeof l.question === 'string' && l.question.trim() ? { question: l.question } : {}),
+      ...(typeof l.lot === 'string' && l.lot ? { lot: l.lot } : {}),
     })
   }
   return { actif: true, lignes }
@@ -232,6 +249,53 @@ export async function signalerPasCompris(c: SupabaseClient, code: string, chapit
   } catch {
     return false
   }
+}
+
+/** Résultat d'un envoi avec lot : `envoye` (au moins une ligne partie), `lot` (0017 présente : les lignes portent le
+ * lot), passages réellement partis (`null` = ligne sans passage), question partie, question perdue (0016 absente). */
+export interface EnvoiPasCompris {
+  envoye: boolean
+  lot: boolean
+  passages: ({ i: number; k: string } | null)[]
+  question: boolean
+  questionPerdue: boolean
+}
+
+/**
+ * « Prévenir sans mon nom » avec PLUSIEURS passages (0017, 01/12/2026) : une ligne par passage, toutes du même `lot`
+ * (uuid tiré par l'appareil pour CE point) — l'élève compte une fois chez le professeur ; la question (déjà nettoyée)
+ * part avec la PREMIÈRE ligne seulement. Relancer ne double rien (unicité lot + passage dans la base). Une ligne qui
+ * échoue en cours de route arrête l'envoi : ce qui est parti est rendu (le reste pourra partir avec « Prévenir aussi »).
+ * Sans 0017 (fonction à huit arguments inconnue) : retombe sur `signalerPasCompris` — premier passage seulement, sans lot,
+ * comme avant. Rien d'autre ne part (ni nom, ni identifiant d'élève, ni résultat).
+ */
+export async function signalerPasComprisLot(
+  c: SupabaseClient,
+  envoi: { code: string; chapitre: string; section: string; reponse: string | null; passages: { i: number; k: string }[]; question?: string | null; lot: string },
+): Promise<EnvoiPasCompris> {
+  const base = { p_code: envoi.code, p_chapitre: envoi.chapitre, p_section: envoi.section, p_reponse: envoi.reponse }
+  const lignes: ({ i: number; k: string } | null)[] = envoi.passages.length ? envoi.passages : [null]
+  const partis: ({ i: number; k: string } | null)[] = []
+  let questionPartie = false
+  try {
+    for (const [n, p] of lignes.entries()) {
+      const q = n === 0 && envoi.question ? envoi.question : null
+      const { error } = await c.rpc('signaler_pas_compris', { ...base, p_bloc: p ? p.i : null, p_bloc_type: p ? p.k : null, p_question: q, p_lot: envoi.lot })
+      if (error) {
+        if (n === 0 && lotAbsent(error)) break
+        return { envoye: partis.length > 0, lot: true, passages: partis, question: questionPartie, questionPerdue: false }
+      }
+      partis.push(p)
+      if (q) questionPartie = true
+    }
+    if (partis.length) return { envoye: true, lot: true, passages: partis, question: questionPartie, questionPerdue: false }
+  } catch {
+    return { envoye: partis.length > 0, lot: true, passages: partis, question: questionPartie, questionPerdue: false }
+  }
+  // 0017 absente : comme avant (7 / 6 / 4 arguments), le premier passage seulement.
+  const premier = envoi.passages[0] ?? null
+  const r = await signalerPasCompris(c, envoi.code, envoi.chapitre, envoi.section, envoi.reponse, premier, envoi.question ?? null)
+  return { envoye: r !== false, lot: false, passages: r !== false ? [premier] : [], question: r === true && !!envoi.question, questionPerdue: r === 'sans-question' }
 }
 
 export type LecturePageClasse = ReponsePageClasse | { statut: 'absente' } | { statut: 'injoignable' }

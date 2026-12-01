@@ -101,6 +101,8 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   )
   const [panneauPasCompris, setPanneauPasCompris] = useState(false)
   const [panneauPasComprisCharge, setPanneauPasComprisCharge] = useState(false)
+  // « Réessayer les aides » : le panneau s'ouvre sur la liste des passages gardés du point (s'il y en a).
+  const [departListe, setDepartListe] = useState(false)
   // « Touche le passage dans la page » : repères posés dans le point affiché (voir `designationPassage.ts`).
   const [designation, setDesignation] = useState(false)
   const ouvrirPasCompris = useCallback(() => {
@@ -160,9 +162,11 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
     setPanneauPasCompris(false)
     setDesignation(false)
   }, [fragment])
-  // « Réessayer les aides » (Ma progression) : `?aides=1#section` ouvre le panneau, puis l'adresse est nettoyée.
+  // « Réessayer les aides » (Ma progression) : `?aides=1#section` ouvre le panneau — sur la liste des passages gardés du
+  // point s'il y en a —, puis l'adresse est nettoyée.
   useEffect(() => {
     if (!etape || new URLSearchParams(location.search).get('aides') !== '1') return
+    setDepartListe(true)
     ouvrirPasCompris()
     const p = new URLSearchParams(location.search)
     p.delete('aides')
@@ -297,7 +301,9 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
             fermer={() => {
               setPanneauPasCompris(false)
               setDesignation(false)
+              setDepartListe(false)
             }}
+            departListe={departListe}
             designer={setDesignation}
             chapter={chapter}
             section={etape}

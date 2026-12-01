@@ -199,6 +199,31 @@
 .pc-passage-bouton:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface)); }
 .pc-passage-libelle { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .pc-passage-libelle .math-inline { max-width: 100%; }
+/* Plusieurs passages par point (01/12/2026) : pastille « pas encore compris », résumé, « C'est bon pour celui-ci ». */
+.pc-resume-marques {
+  margin: 0 0 14px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--rose) 40%, var(--surface)); border-radius: 12px;
+  background: var(--pc-rose-fond); font: 400 calc(15.5px * var(--l-echelle-ui, 1))/1.45 var(--sans); color: var(--ink);
+}
+.pc-resume-marques b { color: var(--pc-rose-texte); }
+.pc-pastille-point { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rose); vertical-align: 1px; }
+.pc-passage-marque .pc-passage-bouton { border: 2px solid var(--rose); background: var(--pc-rose-fond); }
+.pc-pastille-marque {
+  display: inline-block; margin-top: 2px; padding: 1px 9px; border-radius: 999px; white-space: nowrap; vertical-align: 1px;
+  border: 1px solid color-mix(in srgb, var(--rose) 55%, var(--surface)); background: var(--surface);
+  color: var(--pc-rose-texte); font: 700 calc(13px * var(--l-echelle-ui, 1))/1.4 var(--sans);
+}
+.pc-passage-retirer {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 6px 0 0 auto; padding: 0 14px;
+  border: 1.5px solid var(--good); border-radius: 10px; background: var(--surface); color: var(--good);
+  font: 700 calc(15px * var(--l-echelle-ui, 1))/1.1 var(--sans); cursor: pointer;
+}
+.pc-passage-retirer:hover { background: var(--good-soft); }
+.pc-passages > li.pc-passage-marque { display: flex; flex-direction: column; }
+.pc-garde-passages { margin: 6px 0 0; padding-left: 1.2em; }
+.pc-garde-passages li { overflow-wrap: anywhere; }
+.pc-garde-passages .math-inline, .pc-prevenir-nouveaux .math-inline { max-width: 100%; }
+.pc-autre-passage { margin: -6px 0 16px; }
+.pc-prevenir-nouveaux { margin: -4px 0 10px; padding-left: 1.2em; font-size: 15.5px; overflow-wrap: anywhere; }
 
 /* Le passage montré, seul */
 .pc-passage-nom { margin: 0 0 10px; font: 600 calc(14.5px * var(--l-echelle-ui, 1))/1.4 var(--sans); color: var(--ink-soft); }
@@ -245,6 +270,7 @@
   @media (hover: hover) {
     [data-pc-cible]:hover { outline: 3px solid var(--sky); background-color: color-mix(in srgb, var(--sky-soft) 55%, transparent); }
   }
+  [data-pc-cible][data-pc-marque]:not(:hover):not(:focus-visible) { outline-color: var(--rose); outline-style: dashed; outline-width: 3px; }
   [data-pc-choisi] { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 6px; scroll-margin: 96px 0 120px; }}
 @media print {
   .pc-designation { display: none !important; }

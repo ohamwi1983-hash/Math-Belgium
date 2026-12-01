@@ -6,7 +6,7 @@ import { usePageNonIndexee } from '../lib/useDocumentMeta'
 import { lireEtatsCartes, lireParcours, marquerCompris, titreCourt } from '../lib/parcoursChapitre'
 import { clePoint, ecouterPasCompris, effacerPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises, type EtatPasCompris } from '../lib/pasCompris'
 import { anneeDeDepart } from '../lib/anneeAccueil'
-import { passageDe } from '../lib/passagesPoint'
+import { passagesDe } from '../lib/passagesPoint'
 import { RichText } from '../components/Math'
 import { effacerEssais, lireEssais, EVENEMENT_SUIVI, type Essai } from '../lib/suiviEssais'
 import { aRetravailler, pasEncoreCompris, suiviChapitre, type EssaiDate, type GenerateurSuivi, type SuiviChapitre, type SuiviEtape } from '../lib/suiviChapitres'
@@ -170,19 +170,32 @@ function BlocPasCompris({ chapitre, etat, onChange }: { chapitre: SuiviChapitre;
         if (!e.section) return null
         const cle = clePoint(c.levelSlug, c.slug, e.section.id)
         const question = etat.p[cle]?.q
-        // Passage désigné (« Montre-moi ce que tu n'as pas compris ») : libellé recalculé à partir du contenu.
-        const passage = passageDe(e.section, etat.p[cle]?.b)
+        // Passages désignés (« Montre-moi ce que tu n'as pas compris », plusieurs depuis le 01/12/2026) : libellés
+        // recalculés à partir du contenu, dans l'ordre de la page ; un passage disparu du cours n'est pas montré.
+        const passages = passagesDe(e.section, etat.p[cle]?.b)
         return (
           <div key={cle} className="suivi-pas-compris-point">
             <p className="suivi-retravail-titre">
               Point {e.numero} · {e.titre}
-              {passage && (
+              {passages.length === 1 && (
                 <span className="suivi-pas-compris-passage">
                   {' '}
-                  — passage&nbsp;: <RichText text={passage.libelle} />
+                  — passage&nbsp;: <RichText text={passages[0].libelle} />
                 </span>
               )}
             </p>
+            {passages.length > 1 && (
+              <div className="suivi-pas-compris-passages">
+                <p className="suivi-pas-compris-passages-titre">{passages.length} passages pas encore compris&nbsp;:</p>
+                <ul>
+                  {passages.map((p) => (
+                    <li key={`${p.i}:${p.k}`} className="suivi-pas-compris-passage">
+                      <RichText text={p.libelle} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {question && <p className="suivi-pas-compris-question">Ta question&nbsp;: «&nbsp;{question}&nbsp;»</p>}
             <div className="suivi-boutons">
               <Link className="suivi-btn" to={`/${c.levelSlug}/${c.slug}?aides=1#${encodeURIComponent(e.section.id)}`}>

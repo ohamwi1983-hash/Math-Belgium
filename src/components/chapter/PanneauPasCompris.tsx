@@ -9,8 +9,26 @@ import { LienGenerateur, type CarteEntrainement } from './FinEtape'
 import { exempleDuPoint } from '../../lib/exempleJeBloque'
 import { phrasesRappel, pointsDAvant, resoudreUtilise } from '../../lib/prerequisChapitre'
 import { titreCourt } from '../../lib/parcoursChapitre'
-import { clePoint, lirePasCompris, marquerPasCompris, noterQuestion, noterSignale, QUESTION_ENVOI_MAX, questionAEnvoyer, type IdPassage, type ReponseCoince } from '../../lib/pasCompris'
-import { blocDuPassage, motsDuPassage, passageDe, passagesDuPoint, prerequisDuPassage, type PassagePoint } from '../../lib/passagesPoint'
+import {
+  cleIdPassage,
+  clePoint,
+  ecouterPasCompris,
+  etatEnvoi,
+  lirePasCompris,
+  lotDuPoint,
+  marquerPasCompris,
+  noterEnvoi,
+  noterQuestion,
+  noterSignale,
+  oublierPassage,
+  passagesNonEnvoyes,
+  QUESTION_ENVOI_MAX,
+  questionAEnvoyer,
+  type EtatPasCompris,
+  type IdPassage,
+  type ReponseCoince,
+} from '../../lib/pasCompris'
+import { blocDuPassage, motsDuPassage, passageDe, passagesDe, passagesDuPoint, prerequisDuPassage, type PassagePoint } from '../../lib/passagesPoint'
 import { lireCodeGarde, lirePageGardee } from '../../lib/pageClasse'
 import { arreter, lire, useLecture } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
@@ -31,8 +49,10 @@ import './pasCompris.css'
  *   ce passage », ses mots du cours, ce qu'il suppose connu et « L'essentiel » du point ; ce que le point suppose (prérequis
  *   `utilise` + points d'avant du chapitre) ; mini-parcours en 3 étapes ; « ‹ Retour », « Fermer », « Écouter » ;
  * - toujours « Ça va mieux ? » : Oui → point compris + un exercice proposé ; Pas encore → « On le garde pour plus
- *   tard » (point gardé « pas encore compris » avec le passage désigné, question libre gardée SUR L'APPAREIL, et,
- *   seulement si le professeur a activé l'option pour la classe dont le code est gardé, « Prévenir sans mon nom »).
+ *   tard » (point gardé « pas encore compris » avec le passage désigné — qui S'AJOUTE aux passages déjà gardés du point,
+ *   01/12/2026 : « Montrer un autre passage » y ramène autant de fois que voulu —, question libre gardée SUR L'APPAREIL,
+ *   et, seulement si le professeur a activé l'option pour la classe dont le code est gardé, « Prévenir sans mon nom »,
+ *   puis « Prévenir aussi pour ce passage » pour les passages marqués après l'envoi, même lot : l'élève compte une fois).
  * Rien n'est envoyé, sauf ce dernier bouton explicite.
  */
 
@@ -63,6 +83,7 @@ export default function PanneauPasCompris({
   chapter,
   section,
   onCompris,
+  departListe = false,
 }: {
   ouvert: boolean
   fermer: () => void
@@ -72,6 +93,8 @@ export default function PanneauPasCompris({
   section: ChapterSection
   /** « Oui, c'est clair » : même effet que « J'ai compris ». */
   onCompris: () => void
+  /** « Réessayer les aides » (Ma progression) d'un point qui a des passages gardés : le panneau s'ouvre sur leur liste. */
+  departListe?: boolean
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const corps = useRef<HTMLDivElement>(null)
@@ -88,6 +111,9 @@ export default function PanneauPasCompris({
   /** Bouton qui a ouvert le panneau : le focus y revient à la fermeture. */
   const ouvreur = useRef<HTMLElement | null>(null)
   const cle = clePoint(chapter.levelSlug, chapter.slug, section.id)
+  // État gardé sur l'appareil (passages marqués, envois) : relu à chaque changement (cet onglet ou un autre).
+  const [etatLocal, setEtatLocal] = useState<EtatPasCompris>(() => lirePasCompris())
+  useEffect(() => ecouterPasCompris(() => setEtatLocal(lirePasCompris())), [])
   const voix = useVoixPossible()
   const lecture = useLecture()
   const lit = !!lecture && lecture.source === source
@@ -97,7 +123,9 @@ export default function PanneauPasCompris({
     if (!d) return
     if (ouvert && !d.open) {
       ouvreur.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-      setVue('choix')
+      const avecListe = departListe && (lirePasCompris().p[cle]?.b?.length ?? 0) > 0
+      setVue(avecListe ? 'exemple' : 'choix')
+      if (avecListe) setReponse('exemple')
       setEtapeParcours(0)
       setPassage(null)
       try {
@@ -109,6 +137,7 @@ export default function PanneauPasCompris({
       setTouche(false)
       if (d.open) d.close()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ouvert])
 
   // Démontage (changement de point) : rien ne reste entouré dans la page.
@@ -137,6 +166,7 @@ export default function PanneauPasCompris({
     [section.utilise, chapter.levelSlug, chapter.slug],
   )
   const passageMontre = vue === 'passage' || vue === 'garde' ? passageDe(section, passage) : null
+  const marques = useMemo(() => etatLocal.p[cle]?.b ?? [], [etatLocal, cle])
 
   function choisir(r: ReponseCoince) {
     setReponse(r)
@@ -273,7 +303,17 @@ export default function PanneauPasCompris({
 
                   {vue === 'mot' && <AideMots titreId={titreId} titre={titre} mots={mots} section={section} />}
 
-                  {vue === 'exemple' && <ListePassages titreId={titreId} titre={titre} passages={passages} toucher={commencerToucher} choisir={montrerPassage} />}
+                  {vue === 'exemple' && (
+                    <ListePassages
+                      titreId={titreId}
+                      titre={titre}
+                      passages={passages}
+                      marques={marques}
+                      toucher={commencerToucher}
+                      choisir={montrerPassage}
+                      retirer={(p) => oublierPassage(cle, p)}
+                    />
+                  )}
 
                   {vue === 'passage' && (
                     <AidePassage titreId={titreId} titre={titre} chapter={chapter} section={section} passage={passage} montre={passageMontre} voix={voix} />
@@ -363,8 +403,17 @@ export default function PanneauPasCompris({
                       chapter={chapter}
                       section={section}
                       reponse={reponse}
-                      passage={reponse === 'exemple' ? passageMontre : null}
+                      etat={etatLocal}
                       onFini={fermerPanneau}
+                      autrePassage={
+                        reponse === 'exemple'
+                          ? () => {
+                              retirerChoisi()
+                              setPassage(null)
+                              setVue('exemple')
+                            }
+                          : undefined
+                      }
                     />
                   )}
                 </div>
@@ -403,7 +452,7 @@ export default function PanneauPasCompris({
           </SansMotsDuCours>
         )}
       </dialog>
-      {touche && <CalqueDesignation section={section} passages={passages} finir={finToucher} />}
+      {touche && <CalqueDesignation section={section} passages={passages} marques={marques} finir={finToucher} />}
     </>
   )
 }
@@ -526,15 +575,26 @@ function ListePassages({
   titreId,
   titre,
   passages,
+  marques,
   toucher,
   choisir,
+  retirer,
 }: {
   titreId: string
   titre: React.RefObject<HTMLHeadingElement | null>
   passages: PassagePoint[]
+  /** Passages déjà gardés « pas encore compris » (pastille, résumé, « C'est bon pour celui-ci »). */
+  marques: IdPassage[]
   toucher: () => void
   choisir: (p: PassagePoint) => void
+  retirer: (p: IdPassage) => void
 }) {
+  const liste = useRef<HTMLDivElement>(null)
+  const cles = new Set(marques.map(cleIdPassage))
+  const presents = passages.filter((p) => cles.has(cleIdPassage(p)))
+  const n = presents.length
+  const resumeId = useId()
+  const [annonce, setAnnonce] = useState('')
   // Groupes consécutifs par partie du point (sous-titre) ; les vidéos, à la fin, forment le dernier groupe.
   const groupes: { partie?: string; items: PassagePoint[] }[] = []
   for (const p of passages) {
@@ -549,33 +609,68 @@ function ListePassages({
         Montre-moi ce que tu n’as pas compris
       </h2>
       <p className="pc-texte">Touche le passage dans la page, ou choisis-le dans la liste. On le reprend ensemble.</p>
+      {n > 0 && (
+        <p id={resumeId} className="pc-resume-marques">
+          <span className="pc-pastille-point" aria-hidden="true" /> <b>{n === 1 ? '1 passage pas encore compris' : `${n} passages pas encore compris`}</b>
+          {' '}— marqué{n > 1 ? 's' : ''} dans la liste. Tu peux en montrer un autre.
+        </p>
+      )}
+      <p className="sr-only" aria-live="polite">
+        {annonce}
+      </p>
       <button type="button" className="pc-bouton-plein pc-toucher" onClick={toucher}>
-        <span aria-hidden="true">👆</span> Toucher le passage dans la page
+        <span aria-hidden="true">👆</span> {n > 0 ? 'Toucher un autre passage dans la page' : 'Toucher le passage dans la page'}
       </button>
       <h3 className="pc-sous-titre">Ou choisis-le dans la liste</h3>
-      {groupes.map((g, n) => (
-        <div key={n} className="pc-groupe">
+      <div ref={liste}>
+      {groupes.map((g, rangGroupe) => (
+        <div key={rangGroupe} className="pc-groupe">
           {g.partie && (
             <p className="pc-partie">
               <RichText text={g.partie} />
             </p>
           )}
           <ul className="pc-passages">
-            {g.items.map((p) => (
-              <li key={`${p.i}-${p.k}`}>
-                <button type="button" className="pc-passage-bouton" data-passage={`${p.i}:${p.k}`} onClick={() => choisir(p)}>
-                  <span className="pc-passage-libelle">
-                    <RichText text={p.libelle} />
-                  </span>
-                  <span className="pc-choix-fleche" aria-hidden="true">
-                    ›
-                  </span>
-                </button>
-              </li>
-            ))}
+            {g.items.map((p) => {
+              const marque = cles.has(cleIdPassage(p))
+              return (
+                <li key={`${p.i}-${p.k}`} className={marque ? 'pc-passage-marque' : undefined}>
+                  <button type="button" className="pc-passage-bouton" data-passage={`${p.i}:${p.k}`} onClick={() => choisir(p)}>
+                    <span className="pc-passage-libelle">
+                      <RichText text={p.libelle} />
+                      {marque && (
+                        <>
+                          {' '}
+                          <span className="pc-pastille-marque">pas encore compris</span>
+                        </>
+                      )}
+                    </span>
+                    <span className="pc-choix-fleche" aria-hidden="true">
+                      ›
+                    </span>
+                  </button>
+                  {marque && (
+                    <button
+                      type="button"
+                      className="pc-passage-retirer"
+                      aria-label={`C’est bon pour celui-ci : ${texteBrut(p.libelle)}`}
+                      onClick={() => {
+                        retirer(p)
+                        setAnnonce(`${texteBrut(p.libelle)} : retiré des passages pas encore compris.`)
+                        // Le bouton disparaît : le focus revient au passage lui-même.
+                        requestAnimationFrame(() => liste.current?.querySelector<HTMLElement>(`[data-passage="${p.i}:${p.k}"]`)?.focus())
+                      }}
+                    >
+                      <span aria-hidden="true">✓</span> C’est bon pour celui-ci
+                    </button>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
       ))}
+      </div>
     </>
   )
 }
@@ -706,14 +801,16 @@ function AidePassage({
  * une cible la choisit (elle s'entoure, puis le panneau revient sur ce passage) ; ailleurs dans la page, un clic ne fait
  * rien (pas de navigation par mégarde) ; Échap ou « Annuler » : retour à la liste. Tout est retiré à la fin.
  */
-function CalqueDesignation({ section, passages, finir }: { section: ChapterSection; passages: PassagePoint[]; finir: (id: IdPassage | null) => void }) {
+function CalqueDesignation({ section, passages, marques, finir }: { section: ChapterSection; passages: PassagePoint[]; marques: IdPassage[]; finir: (id: IdPassage | null) => void }) {
   const [choisi, setChoisi] = useState<PassagePoint | null>(null)
   const finirRef = useRef(finir)
   finirRef.current = finir
+  // Passages déjà gardés « pas encore compris » : entourés en rose, et dits (on peut en toucher un autre).
+  const dejaMarques = useMemo(() => new Set(marques.map((p) => p.i)), [marques])
 
   useEffect(() => {
     const parRang = new Map(passages.map((p) => [p.i, p]))
-    const marques: { el: HTMLElement; tab: string | null; role: string | null; label: string | null }[] = []
+    const cibles: { el: HTMLElement; tab: string | null; role: string | null; label: string | null }[] = []
     const groupes = new Map<number, HTMLElement[]>()
     let fini = false
     let essais = 0
@@ -722,11 +819,12 @@ function CalqueDesignation({ section, passages, finir }: { section: ChapterSecti
     const ajouter = (i: number, el: Element) => {
       const p = parRang.get(i)
       if (!p || !(el instanceof HTMLElement) || el.getClientRects().length === 0 || el.hasAttribute('data-pc-cible')) return
-      marques.push({ el, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label') })
+      cibles.push({ el, tab: el.getAttribute('tabindex'), role: el.getAttribute('role'), label: el.getAttribute('aria-label') })
       el.setAttribute('data-pc-cible', String(i))
       if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0')
       el.setAttribute('role', 'button')
-      el.setAttribute('aria-label', `Choisir ce passage : ${texteBrut(p.libelle)}`)
+      el.setAttribute('aria-label', `Choisir ce passage : ${texteBrut(p.libelle)}${dejaMarques.has(i) ? ' (déjà marqué pas encore compris)' : ''}`)
+      if (dejaMarques.has(i)) el.setAttribute('data-pc-marque', '')
       groupes.set(i, [...(groupes.get(i) ?? []), el])
     }
     const scanner = () => {
@@ -737,8 +835,9 @@ function CalqueDesignation({ section, passages, finir }: { section: ChapterSecti
       }
     }
     const nettoyer = () => {
-      for (const { el, tab, role, label } of marques) {
+      for (const { el, tab, role, label } of cibles) {
         el.removeAttribute('data-pc-cible')
+        el.removeAttribute('data-pc-marque')
         if (tab === null) el.removeAttribute('tabindex')
         else el.setAttribute('tabindex', tab)
         if (role === null) el.removeAttribute('role')
@@ -746,11 +845,11 @@ function CalqueDesignation({ section, passages, finir }: { section: ChapterSecti
         if (label === null) el.removeAttribute('aria-label')
         else el.setAttribute('aria-label', label)
       }
-      marques.length = 0
+      cibles.length = 0
     }
     const demarrer = () => {
       scanner()
-      if (marques.length === 0 && essais++ < 20) {
+      if (cibles.length === 0 && essais++ < 20) {
         attente = requestAnimationFrame(demarrer)
         return
       }
@@ -810,7 +909,7 @@ function CalqueDesignation({ section, passages, finir }: { section: ChapterSecti
       document.removeEventListener('keydown', surTouche, true)
       nettoyer()
     }
-  }, [passages, section.id])
+  }, [passages, section.id, dejaMarques])
 
   return createPortal(
     <div className="pc-designation no-export" role="region" aria-label="Choisir un passage">
@@ -825,7 +924,9 @@ function CalqueDesignation({ section, passages, finir }: { section: ChapterSecti
         ) : (
           <>
             <p className="pc-designation-titre">Touche le passage dans la page</p>
-            <p className="pc-designation-sous">Les passages du point {section.number} sont entourés.</p>
+            <p className="pc-designation-sous">
+              Les passages du point {section.number} sont entourés{dejaMarques.size > 0 ? ' ; en rose : déjà marqués « pas encore compris »' : ''}.
+            </p>
           </>
         )}
       </div>
@@ -938,8 +1039,9 @@ function Garde({
   chapter,
   section,
   reponse,
-  passage,
+  etat,
   onFini,
+  autrePassage,
 }: {
   titreId: string
   titre: React.RefObject<HTMLHeadingElement | null>
@@ -947,9 +1049,11 @@ function Garde({
   chapter: ChapterContent
   section: ChapterSection
   reponse: ReponseCoince | undefined
-  /** Passage désigné (« Montre-moi… »), gardé avec le point et envoyé (rang + type seulement) si l'élève prévient. */
-  passage: PassagePoint | null
+  /** État gardé sur l'appareil (relu à chaque changement) : passages marqués du point, envois déjà faits. */
+  etat: EtatPasCompris
   onFini: () => void
+  /** « Montrer un autre passage » (après « Montre-moi… ») : retour à la liste des passages. */
+  autrePassage?: () => void
 }) {
   const [question, setQuestion] = useState(() => lirePasCompris().p[cle]?.q ?? '')
   const champ = useId()
@@ -957,42 +1061,81 @@ function Garde({
   // que le professeur reçoit les « pas encore compris ».
   const code = useMemo(() => lireCodeGarde(), [])
   const option = useMemo(() => (code ? !!lirePageGardee(code)?.page.pasCompris : false), [code])
-  const [signale, setSignale] = useState<'non' | 'envoi' | 'envoye' | 'deja' | 'erreur'>(() => (lirePasCompris().s.includes(cle) ? 'deja' : 'non'))
+  // Passages gardés du point, dans l'ordre de la page (01/12/2026 : plusieurs passages par point).
+  const marques = passagesDe(section, etat.p[cle]?.b)
+  // Où en est l'envoi : `jamais`, `sans-lot` (signalé avant 0017 : « Déjà signalé »), `nouveaux` (« Prévenir aussi… »),
+  // `a-jour`.
+  const mode = etatEnvoi(etat, cle)
+  const nouveaux = passagesDe(section, passagesNonEnvoyes(etat, cle))
+  const questionDejaPartie = !!etat.l?.[cle]?.q
+  const [envoi, setEnvoi] = useState<'repos' | 'envoi' | 'erreur'>('repos')
+  const [fait, setFait] = useState<{ aussi: boolean; n: number; question: 'oui' | 'perdue' | null } | null>(null)
   // 0016 (décision du professeur du 01/12/2026) : « Joindre ma question », JAMAIS cochée d'office ; 200 caractères au
-  // plus une fois nettoyée (compteur ; au-delà, message et envoi refusé — la frappe n'est jamais bornée).
+  // plus une fois nettoyée (compteur ; au-delà, message et envoi refusé — la frappe n'est jamais bornée). Une question par
+  // point et par appareil : partie une fois, la case ne revient plus.
   const [joindre, setJoindre] = useState(false)
   const [refus, setRefus] = useState<'vide' | 'trop-longue' | null>(null)
-  const [questionEnvoyee, setQuestionEnvoyee] = useState<'oui' | 'perdue' | null>(null)
   const zone = useRef<HTMLTextAreaElement>(null)
   const compteurId = useId()
   const refusId = useId()
-  const envoi = questionAEnvoyer(question)
-  const tropLongue = joindre && envoi.etat === 'trop-longue'
+  const verifiee = questionAEnvoyer(question)
+  const formulaire = mode === 'jamais' || mode === 'nouveaux'
+  const peutJoindre = formulaire && !questionDejaPartie
+  const avecQuestion = peutJoindre && joindre
+  const tropLongue = avecQuestion && verifiee.etat === 'trop-longue'
 
   async function prevenir() {
-    if (!code || signale === 'envoi' || signale === 'envoye' || signale === 'deja') return
-    if (joindre && envoi.etat !== 'ok') {
-      setRefus(envoi.etat)
+    if (!code || envoi === 'envoi' || !formulaire) return
+    if (avecQuestion && verifiee.etat !== 'ok') {
+      setRefus(verifiee.etat)
       zone.current?.focus()
       return
     }
     setRefus(null)
-    setSignale('envoi')
+    setEnvoi('envoi')
     try {
       const { chargerSupabase } = await import('../../lib/supabase')
-      const { signalerPasCompris } = await import('../../lib/pageClasseDonnees')
+      const { signalerPasComprisLot } = await import('../../lib/pageClasseDonnees')
       const client = await chargerSupabase()
-      const q = joindre && envoi.etat === 'ok' ? envoi.texte : null
-      const ok = client ? await signalerPasCompris(client, code, `${chapter.levelSlug}/${chapter.slug}`, section.id, reponse ?? null, passage ? { i: passage.i, k: passage.k } : null, q) : false
-      if (ok) {
-        noterSignale(cle)
-        if (q) setQuestionEnvoyee(ok === 'sans-question' ? 'perdue' : 'oui')
-        setSignale('envoye')
-      } else setSignale('erreur')
+      if (!client) {
+        setEnvoi('erreur')
+        return
+      }
+      const aussi = mode === 'nouveaux'
+      const q = avecQuestion && verifiee.etat === 'ok' ? verifiee.texte : null
+      // Lot : celui déjà utilisé pour CE point sur cet appareil, sinon un nouveau (jamais celui d'un autre point).
+      const lot = lotDuPoint(cle)
+      const r = await signalerPasComprisLot(client, {
+        code,
+        chapitre: `${chapter.levelSlug}/${chapter.slug}`,
+        section: section.id,
+        reponse: reponse ?? lirePasCompris().p[cle]?.r ?? null,
+        passages: (aussi ? nouveaux : marques).map((p) => ({ i: p.i, k: p.k })),
+        question: q,
+        lot,
+      })
+      if (!r.envoye) {
+        setEnvoi('erreur')
+        return
+      }
+      if (r.lot) noterEnvoi(cle, lot, r.passages, r.question)
+      else noterSignale(cle)
+      setFait({ aussi, n: r.passages.length, question: q ? (r.question ? 'oui' : r.questionPerdue ? 'perdue' : null) : null })
+      setJoindre(false)
+      setEnvoi('repos')
     } catch {
-      setSignale('erreur')
+      setEnvoi('erreur')
     }
   }
+
+  const libelleBouton =
+    envoi === 'envoi'
+      ? 'Envoi…'
+      : mode === 'nouveaux'
+        ? `Prévenir aussi pour ${nouveaux.length > 1 ? `ces ${nouveaux.length} passages` : 'ce passage'}${avecQuestion ? ' et envoyer ma question' : ''}`
+        : avecQuestion
+          ? 'Prévenir et envoyer ma question, sans mon nom'
+          : 'Prévenir sans mon nom'
 
   return (
     <>
@@ -1004,18 +1147,35 @@ function Garde({
         <ul>
           <li>
             Le point {section.number} est marqué <b>« pas encore compris »</b>
-            {passage ? (
+            {marques.length === 1 ? (
               <>
                 {' '}
-                — passage&nbsp;: <RichText text={passage.libelle} />
+                — passage&nbsp;: <RichText text={marques[0].libelle} />.
               </>
-            ) : null}
-            .
+            ) : marques.length > 1 ? (
+              <>
+                {' '}— {marques.length} passages&nbsp;:
+                <ul className="pc-garde-passages">
+                  {marques.map((p) => (
+                    <li key={cleIdPassage(p)}>
+                      <RichText text={p.libelle} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              '.'
+            )}
           </li>
           <li>Ton plan de révision lui donnera plus de temps.</li>
           <li>Tu pourras réessayer les aides quand tu veux, depuis « Ma progression ».</li>
         </ul>
       </div>
+      {autrePassage && (
+        <button type="button" className="pc-bouton-contour pc-autre-passage" onClick={autrePassage}>
+          <span aria-hidden="true">👉</span> Montrer un autre passage
+        </button>
+      )}
       <label className="pc-question-label" htmlFor={champ}>
         <b>Ta question pour ton professeur</b> (si tu veux)
       </label>
@@ -1025,7 +1185,7 @@ function Garde({
         className="pc-question"
         rows={3}
         value={question}
-        aria-describedby={joindre && signale !== 'envoye' ? compteurId : undefined}
+        aria-describedby={avecQuestion ? compteurId : undefined}
         aria-invalid={tropLongue || undefined}
         onChange={(e) => {
           setQuestion(e.target.value)
@@ -1033,63 +1193,99 @@ function Garde({
           if (refus) setRefus(null)
         }}
       />
-      {option && joindre && signale !== 'envoye' && signale !== 'deja' && (
+      {option && avecQuestion && (
         <p id={compteurId} className={`pc-compteur${tropLongue ? ' trop' : ''}`} aria-live="polite">
-          {envoi.n} / {QUESTION_ENVOI_MAX}
+          {verifiee.n} / {QUESTION_ENVOI_MAX}
           {tropLongue && <> — trop longue&nbsp;: raccourcis-la pour pouvoir l’envoyer.</>}
         </p>
       )}
       <p className="pc-note">
-        <span aria-hidden="true">🔒</span> {questionEnvoyee === 'oui' ? 'Gardée aussi sur cet appareil.' : joindre ? 'Gardée sur cet appareil. Elle partira aussi chez ton professeur, sans ton nom, avec le bouton plus bas.' : 'Gardée sur cet appareil. Montre-la à ton professeur en classe.'}
+        <span aria-hidden="true">🔒</span>{' '}
+        {fait?.question === 'oui' || questionDejaPartie
+          ? 'Gardée aussi sur cet appareil.'
+          : avecQuestion
+            ? 'Gardée sur cet appareil. Elle partira aussi chez ton professeur, sans ton nom, avec le bouton plus bas.'
+            : 'Gardée sur cet appareil. Montre-la à ton professeur en classe.'}
       </p>
       {option && (
         <div className="pc-prevenir">
           <p className="pc-prevenir-titre">Prévenir ton professeur&nbsp;?</p>
-          <p className="pc-prevenir-texte">
-            Il saura qu’un élève de ta classe n’a pas compris le point {section.number}
-            {passage ? ', et quel passage' : ''}. <b>{joindre ? 'Sans ton nom.' : 'Sans ton nom, sans ta question.'}</b>
-          </p>
-          {signale === 'envoye' ? (
+          {fait && (
             <p className="pc-prevenir-fait" role="status">
-              <span aria-hidden="true">✓</span> {questionEnvoyee === 'oui' ? 'Ta question est envoyée, sans ton nom.' : 'C’est envoyé, sans ton nom.'}
-              {questionEnvoyee === 'perdue' && <span className="pc-prevenir-perdue"> Ta question n’a pas pu partir&nbsp;: montre-la à ton professeur en classe.</span>}
+              <span aria-hidden="true">✓</span>{' '}
+              {fait.aussi
+                ? `C’est envoyé aussi pour ${fait.n > 1 ? `ces ${fait.n} passages` : 'ce passage'}, sans ton nom.`
+                : fait.question === 'oui'
+                  ? 'Ta question est envoyée, sans ton nom.'
+                  : 'C’est envoyé, sans ton nom.'}
+              {fait.question === 'perdue' && <span className="pc-prevenir-perdue"> Ta question n’a pas pu partir&nbsp;: montre-la à ton professeur en classe.</span>}
             </p>
-          ) : signale === 'deja' ? (
-            <button type="button" className="pc-prevenir-bouton" disabled>
-              Déjà signalé
-            </button>
-          ) : (
+          )}
+          {mode === 'jamais' && (
+            <p className="pc-prevenir-texte">
+              Il saura qu’un élève de ta classe n’a pas compris le point {section.number}
+              {marques.length === 1 ? ', et quel passage' : marques.length > 1 ? `, et quels passages (${marques.length})` : ''}. <b>{avecQuestion ? 'Sans ton nom.' : 'Sans ton nom, sans ta question.'}</b>
+            </p>
+          )}
+          {mode === 'nouveaux' && (
             <>
-              <p className="pc-avertissement">
-                <span aria-hidden="true">⚠️</span> N’écris pas ton nom ni celui d’un camarade. Ton professeur lira ta question sans savoir qui l’a écrite.
+              <p className="pc-prevenir-texte">
+                {fait ? 'Il reste' : 'Tu as déjà prévenu ton professeur pour ce point. Depuis, tu as marqué'} {nouveaux.length > 1 ? `${nouveaux.length} autres passages` : 'un autre passage'}&nbsp;:
               </p>
-              <label className="pc-joindre">
-                <input
-                  type="checkbox"
-                  checked={joindre}
-                  onChange={(e) => {
-                    setJoindre(e.target.checked)
-                    setRefus(null)
-                  }}
-                />
-                <span>Joindre ma question</span>
-              </label>
-              <button type="button" className="pc-prevenir-bouton" disabled={signale === 'envoi'} aria-describedby={refus ? refusId : undefined} onClick={() => void prevenir()}>
-                {signale === 'envoi' ? 'Envoi…' : joindre ? 'Prévenir et envoyer ma question, sans mon nom' : 'Prévenir sans mon nom'}
+              <ul className="pc-prevenir-nouveaux">
+                {nouveaux.map((p) => (
+                  <li key={cleIdPassage(p)}>
+                    <RichText text={p.libelle} />
+                  </li>
+                ))}
+              </ul>
+              <p className="pc-prevenir-texte">
+                Tu comptes toujours pour <b>un seul élève</b> chez ton professeur. <b>Sans ton nom.</b>
+              </p>
+            </>
+          )}
+          {formulaire ? (
+            <>
+              {peutJoindre && (
+                <>
+                  <p className="pc-avertissement">
+                    <span aria-hidden="true">⚠️</span> N’écris pas ton nom ni celui d’un camarade. Ton professeur lira ta question sans savoir qui l’a écrite.
+                  </p>
+                  <label className="pc-joindre">
+                    <input
+                      type="checkbox"
+                      checked={joindre}
+                      onChange={(e) => {
+                        setJoindre(e.target.checked)
+                        setRefus(null)
+                      }}
+                    />
+                    <span>Joindre ma question</span>
+                  </label>
+                </>
+              )}
+              <button type="button" className="pc-prevenir-bouton" disabled={envoi === 'envoi'} aria-describedby={refus ? refusId : undefined} onClick={() => void prevenir()}>
+                {libelleBouton}
               </button>
               {refus && (
                 <p id={refusId} className="pc-prevenir-erreur" role="alert">
                   {refus === 'vide'
                     ? 'Écris d’abord ta question dans le champ « Ta question pour ton professeur », ou décoche « Joindre ma question ».'
-                    : `Pas envoyé : ta question a ${envoi.n} caractères, ${QUESTION_ENVOI_MAX} au plus. Raccourcis-la, puis réessaie.`}
+                    : `Pas envoyé : ta question a ${verifiee.n} caractères, ${QUESTION_ENVOI_MAX} au plus. Raccourcis-la, puis réessaie.`}
                 </p>
               )}
-              {signale === 'erreur' && (
+              {envoi === 'erreur' && (
                 <p className="pc-prevenir-erreur" role="alert">
                   Pas envoyé : vérifie ta connexion, puis réessaie.
                 </p>
               )}
             </>
+          ) : (
+            !fait && (
+              <button type="button" className="pc-prevenir-bouton" disabled>
+                Déjà signalé
+              </button>
+            )
           )}
         </div>
       )}

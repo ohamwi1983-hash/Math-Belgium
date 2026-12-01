@@ -312,3 +312,11 @@ body:has(.suivi-page) { background: var(--paper); }
 /* « Pas encore compris » : passage désigné (30/11/2026). */
 .suivi-pas-compris-passage { font-weight: 400; color: var(--ink-soft); overflow-wrap: anywhere; }
 .suivi-pas-compris-passage .math-inline { max-width: 100%; }
+
+/* « Pas encore compris » : plusieurs passages d'un même point (01/12/2026). */
+.suivi-pas-compris-passages { margin: 4px 0 0; }
+.suivi-pas-compris-passages-titre { margin: 0; font: 600 15px/1.4 var(--sans); color: var(--pc-rose-texte, var(--ink)); }
+.suivi-pas-compris-passages ul { margin: 2px 0 0; padding-left: 1.2em; }
+.suivi-pas-compris-passages li { margin: 2px 0; font-size: 15.5px; line-height: 1.45; }
+.plan-passages { display: block; margin: 2px 0 0; font: 400 14.5px/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+.plan-passages .math-inline { max-width: 100%; }

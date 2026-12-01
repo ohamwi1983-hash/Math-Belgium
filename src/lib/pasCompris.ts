@@ -4,9 +4,13 @@
  * « Qu'est-ce qui coince ? », sa question pour le professeur (champ libre, jamais filtré) et les points déjà
  * signalés au professeur (option « Prévenir sans mon nom », une fois par point et par appareil).
  *
- * Clé `pasCompris:v1` : `{ v: 1, p: { "niveau/slug#section": { t, r?, q?, b? } }, s: ["niveau/slug#section", …] }` —
- * `b` (30/11/2026, « Montre-moi ce que tu n'as pas compris ») = le passage désigné `{ i, k }` (rang du bloc dans la
- * section + type, voir `lib/passagesPoint.ts`) ; absent dans les anciennes données, lues sans erreur.
+ * Clé `pasCompris:v1` : `{ v: 1, p: { "niveau/slug#section": { t, r?, q?, b? } }, s: ["niveau/slug#section", …], l? }` —
+ * `b` (30/11/2026, « Montre-moi ce que tu n'as pas compris ») = les passages désignés `[{ i, k }, …]` (rang du bloc dans
+ * la section + type, voir `lib/passagesPoint.ts`) ; depuis le 01/12/2026 une LISTE (plusieurs passages d'un même point,
+ * sans doublon, 30 au plus) — l'ancien `b` unique `{ i, k }` est lu comme une liste d'un passage ; absent dans les
+ * anciennes données, lues sans erreur. `l` (01/12/2026, 0017) = par point déjà signalé, l'identifiant de LOT aléatoire
+ * propre à ce point et à cet appareil (jamais réutilisé ailleurs : il ne relie aucun signalement entre points), les
+ * passages déjà envoyés et si la question est déjà partie — « Prévenir aussi pour ce passage » n'envoie que les nouveaux.
  * Rien n'est envoyé : seule exception, le bouton explicite « Prévenir sans mon nom » (code de classe, chapitre, point,
  * réponse, passage, jour ; la question SEULEMENT si l'élève coche « Joindre ma question », 0016 du 01/12/2026). Toutes les lectures / écritures sont protégées (navigation privée, stockage
  * plein ou bloqué) ; événement local `pasCompris:modifie` (même onglet), `storage` (autres onglets).
@@ -55,8 +59,17 @@ export interface EntreePasCompris {
   r?: ReponseCoince
   /** Question pour le professeur (gardée telle quelle, 600 signes au plus). */
   q?: string
-  /** Passage désigné (« Montre-moi ce que tu n'as pas compris »). */
-  b?: IdPassage
+  /** Passages désignés (« Montre-moi ce que tu n'as pas compris »), sans doublon, rang croissant. */
+  b?: IdPassage[]
+}
+
+/** Ce qui est déjà parti chez le professeur pour un point (0017) : lot, passages envoyés (`cleIdPassage`, `-` = sans
+ * passage), question partie. */
+export interface EnvoiPoint {
+  /** Identifiant de lot (uuid aléatoire tiré sur l'appareil pour CE point). */
+  l: string
+  e: string[]
+  q?: true
 }
 
 export interface EtatPasCompris {
@@ -64,6 +77,36 @@ export interface EtatPasCompris {
   p: Record<string, EntreePasCompris>
   /** Points déjà signalés au professeur depuis cet appareil. */
   s: string[]
+  /** 0017 : lot et passages déjà envoyés, par point (absent : rien envoyé avec un lot). */
+  l?: Record<string, EnvoiPoint>
+}
+
+/** Passages gardés au plus par point (même plafond que les lignes d'un lot dans 0017). */
+export const PASSAGES_MAX = 30
+const LOT_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** « rang:type » d'un passage (comparaisons, `data-passage`). `-` = signalement sans passage. */
+export function cleIdPassage(p: IdPassage | null | undefined): string {
+  return p ? `${p.i}:${p.k}` : '-'
+}
+
+export function estLot(x: unknown): x is string {
+  return typeof x === 'string' && LOT_RE.test(x)
+}
+
+/** PUR : lecture tolérante d'une liste de passages (ancien `b` unique compris) : valides, sans doublon, rang croissant. */
+export function lirePassages(x: unknown): IdPassage[] {
+  const brut = Array.isArray(x) ? x : x ? [x] : []
+  const vus = new Set<string>()
+  const res: IdPassage[] = []
+  for (const p of brut) {
+    if (!estIdPassage(p)) continue
+    const c = cleIdPassage(p)
+    if (vus.has(c)) continue
+    vus.add(c)
+    res.push({ i: p.i, k: p.k })
+  }
+  return res.sort((a, b) => a.i - b.i).slice(0, PASSAGES_MAX)
 }
 
 export const QUESTION_MAX = 600
@@ -120,24 +163,79 @@ export function lireEtatPasCompris(brut: unknown): EtatPasCompris {
       if (!CLE_POINT.test(cle) || !e || typeof e !== 'object') continue
       const x = e as { t?: unknown; r?: unknown; q?: unknown; b?: unknown }
       if (typeof x.t !== 'number' || !Number.isFinite(x.t)) continue
+      const b = lirePassages(x.b)
       etat.p[cle] = {
         t: x.t,
         ...(estReponse(x.r) ? { r: x.r } : {}),
         ...(typeof x.q === 'string' && x.q.trim() ? { q: x.q.slice(0, QUESTION_MAX) } : {}),
-        ...(estIdPassage(x.b) ? { b: { i: x.b.i, k: x.b.k } } : {}),
+        ...(b.length ? { b } : {}),
       }
     }
   }
   if (Array.isArray(o.s)) etat.s = [...new Set(o.s.filter((c): c is string => typeof c === 'string' && CLE_POINT.test(c)))].slice(-500)
+  const l = (brut as { l?: unknown }).l
+  if (l && typeof l === 'object' && !Array.isArray(l)) {
+    const envois: Record<string, EnvoiPoint> = {}
+    const lots = new Set<string>()
+    for (const [cle, v] of Object.entries(l as Record<string, unknown>)) {
+      if (!CLE_POINT.test(cle) || !etat.s.includes(cle) || !v || typeof v !== 'object') continue
+      const x = v as { l?: unknown; e?: unknown; q?: unknown }
+      // Un lot n'appartient qu'à UN point : un lot lu deux fois (données trafiquées) est ignoré la seconde fois.
+      if (!estLot(x.l) || lots.has(x.l)) continue
+      lots.add(x.l)
+      const e = Array.isArray(x.e) ? [...new Set(x.e.filter((c): c is string => typeof c === 'string' && /^(-|-?\d{1,3}:[a-zA-Z]{1,30})$/.test(c)))].slice(0, PASSAGES_MAX + 1) : []
+      envois[cle] = { l: x.l, e, ...(x.q === true ? { q: true as const } : {}) }
+    }
+    if (Object.keys(envois).length) etat.l = envois
+  }
   return etat
 }
 
-/** PUR : marque un point « pas encore compris » (garde la question déjà écrite). Passage : celui donné ; sans réponse
- * nouvelle, celui d'avant ; une autre réponse sans passage (« Un mot »…) l'oublie. */
+/** PUR : marque un point « pas encore compris » (garde la question déjà écrite). Passage donné : il S'AJOUTE à ceux
+ * déjà gardés (sans doublon, rang croissant, 30 au plus — 01/12/2026) ; sans réponse nouvelle, les passages d'avant
+ * restent ; une autre réponse sans passage (« Un mot »…) les oublie. */
 export function avecPasCompris(etat: EtatPasCompris, cle: string, reponse: ReponseCoince | undefined, quand: number, passage?: IdPassage | null): EtatPasCompris {
   const avant = etat.p[cle]
-  const b = passage && estIdPassage(passage) ? { i: passage.i, k: passage.k } : !reponse ? avant?.b : undefined
-  return { ...etat, p: { ...etat.p, [cle]: { t: quand, ...(reponse ? { r: reponse } : avant?.r ? { r: avant.r } : {}), ...(avant?.q ? { q: avant.q } : {}), ...(b ? { b } : {}) } } }
+  const b = passage && estIdPassage(passage) ? lirePassages([...(avant?.b ?? []), passage]) : !reponse ? avant?.b : undefined
+  return { ...etat, p: { ...etat.p, [cle]: { t: quand, ...(reponse ? { r: reponse } : avant?.r ? { r: avant.r } : {}), ...(avant?.q ? { q: avant.q } : {}), ...(b && b.length ? { b } : {}) } } }
+}
+
+/** PUR : « C'est bon pour celui-ci » — le passage quitte la liste du point (le point reste « pas encore compris » ; rien
+ * n'est retiré chez le professeur). */
+export function sansPassage(etat: EtatPasCompris, cle: string, passage: IdPassage): EtatPasCompris {
+  const avant = etat.p[cle]
+  if (!avant?.b?.some((p) => p.i === passage.i && p.k === passage.k)) return etat
+  const b = avant.b.filter((p) => !(p.i === passage.i && p.k === passage.k))
+  const { b: _ancien, ...reste } = avant
+  void _ancien
+  return { ...etat, p: { ...etat.p, [cle]: b.length ? { ...reste, b } : reste } }
+}
+
+/** PUR : où en est l'envoi du point — `jamais` (rien envoyé), `sans-lot` (signalé avant 0017 ou sans elle : « Déjà
+ * signalé », rien de plus, sinon l'élève compterait deux fois), `nouveaux` (des passages marqués depuis ne sont pas
+ * partis), `a-jour`. */
+export function etatEnvoi(etat: EtatPasCompris, cle: string): 'jamais' | 'sans-lot' | 'nouveaux' | 'a-jour' {
+  if (!etat.s.includes(cle)) return 'jamais'
+  const envoi = etat.l?.[cle]
+  if (!envoi) return 'sans-lot'
+  return passagesNonEnvoyes(etat, cle).length > 0 ? 'nouveaux' : 'a-jour'
+}
+
+/** PUR : passages gardés du point qui ne sont pas encore partis avec son lot (tous s'il n'y a pas d'envoi). */
+export function passagesNonEnvoyes(etat: EtatPasCompris, cle: string): IdPassage[] {
+  const deja = new Set(etat.l?.[cle]?.e ?? [])
+  return (etat.p[cle]?.b ?? []).filter((p) => !deja.has(cleIdPassage(p)))
+}
+
+/** PUR : envoi réussi avec un lot (0017) — le point est signalé, ses passages envoyés (et la question) notés. */
+export function avecEnvoi(etat: EtatPasCompris, cle: string, lot: string, envoyes: (IdPassage | null)[], questionPartie: boolean): EtatPasCompris {
+  if (!estLot(lot)) return avecSignale(etat, cle)
+  const avant = etat.l?.[cle]
+  if (avant && avant.l !== lot) return avecSignale(etat, cle)
+  const e = [...new Set([...(avant?.e ?? []), ...envoyes.map(cleIdPassage)])]
+  const q = avant?.q || questionPartie
+  const s = etat.s.includes(cle) ? etat.s : [...etat.s, cle]
+  return { ...etat, s, l: { ...(etat.l ?? {}), [cle]: { l: lot, e, ...(q ? { q: true as const } : {}) } } }
 }
 
 /** PUR : question pour le professeur (vide = retirée). Sans effet si le point n'est pas gardé « pas encore compris ». */
@@ -145,7 +243,7 @@ export function avecQuestion(etat: EtatPasCompris, cle: string, question: string
   const avant = etat.p[cle]
   if (!avant) return etat
   const q = question.slice(0, QUESTION_MAX)
-  const reste: EntreePasCompris = { t: avant.t, ...(avant.r ? { r: avant.r } : {}), ...(avant.b ? { b: avant.b } : {}) }
+  const reste: EntreePasCompris = { t: avant.t, ...(avant.r ? { r: avant.r } : {}), ...(avant.b?.length ? { b: avant.b } : {}) }
   return { ...etat, p: { ...etat.p, [cle]: q.trim() ? { ...reste, q } : reste } }
 }
 
@@ -175,7 +273,8 @@ export interface LigneCoince {
   section: string
   total: number
   parReponse: Record<ReponseCoince, number>
-  /** Passages désignés (0015) : rang + type du bloc, nombre d'élèves ; le plus montré d'abord. Vide sans 0015. */
+  /** Passages désignés (0015) : rang + type du bloc, nombre d'élèves (lots distincts, 0017) ; le plus montré d'abord.
+   * Vide sans 0015. */
   passages: (IdPassage & { n: number })[]
   /** Questions reçues (0016), la plus récente d'abord : texte BRUT (jamais interprété), jour, passage éventuel. Vide
    * sans 0016. */
@@ -203,34 +302,48 @@ export interface SignalementLu {
   id?: number | string
   jour?: string
   question?: string | null
+  /** 0017 : lot du signalement (un élève, un point, un appareil) ; absent sans la migration ou pour un envoi sans lot. */
+  lot?: string | null
 }
 
-/** PUR : regroupe les signalements d'une classe par point (le plus signalé d'abord), et par passage dans chaque point. */
+/** PUR : regroupe les signalements d'une classe par point (le plus signalé d'abord), et par passage dans chaque point.
+ * 0017 : un élève = un LOT (`count(distinct coalesce(lot, id))`) — plusieurs lignes d'un même lot (un passage chacune)
+ * comptent une fois pour le point, une fois par passage désigné, une fois dans la répartition par réponse (réponse de
+ * sa première ligne qui en a une). Sans lot (avant 0017, ou envoi sans lot), chaque ligne est un élève, comme avant. */
 export function regrouperSignalements(lignes: SignalementLu[], classeId: string): LigneCoince[] {
-  const m = new Map<string, LigneCoince>()
-  for (const l of lignes) {
-    if (l.classe_id !== classeId) continue
+  interface Groupe extends LigneCoince {
+    lots: Map<string, ReponseCoince | null>
+    parPassage: Map<string, { i: number; k: string; lots: Set<string> }>
+  }
+  const m = new Map<string, Groupe>()
+  lignes.forEach((l, rang) => {
+    if (l.classe_id !== classeId) return
     const cle = `${l.chapitre}#${l.section}`
-    const g = m.get(cle) ?? { chapitre: l.chapitre, section: l.section, total: 0, parReponse: { mot: 0, exemple: 0, avant: 0, 'sais-pas': 0 }, passages: [], questions: [] }
-    g.total++
-    if (l.reponse) g.parReponse[l.reponse]++
+    const g: Groupe = m.get(cle) ?? { chapitre: l.chapitre, section: l.section, total: 0, parReponse: { mot: 0, exemple: 0, avant: 0, 'sais-pas': 0 }, passages: [], questions: [], lots: new Map(), parPassage: new Map() }
+    const lot = typeof l.lot === 'string' && l.lot ? `l:${l.lot}` : l.id !== undefined && l.id !== null ? `i:${String(l.id)}` : `r:${rang}`
+    if (!g.lots.has(lot) || (g.lots.get(lot) === null && l.reponse)) g.lots.set(lot, l.reponse ?? null)
     const id = { i: l.bloc, k: l.bloc_type }
     if (estIdPassage(id)) {
-      const p = g.passages.find((x) => x.i === id.i && x.k === id.k)
-      if (p) p.n++
-      else g.passages.push({ i: id.i, k: id.k, n: 1 })
+      const c = `${id.i}:${id.k}`
+      const p = g.parPassage.get(c) ?? { i: id.i, k: id.k, lots: new Set<string>() }
+      p.lots.add(lot)
+      g.parPassage.set(c, p)
     }
     if (typeof l.question === 'string' && l.question.trim() && l.id !== undefined && l.id !== null) {
       // Bornée à l'affichage aussi (la base l'impose déjà) ; le texte reste BRUT.
       g.questions.push({ id: l.id, jour: typeof l.jour === 'string' ? l.jour.slice(0, 10) : '', texte: [...l.question].slice(0, QUESTION_ENVOI_MAX).join(''), ...(estIdPassage(id) ? { passage: { i: id.i, k: id.k } } : {}) })
     }
     m.set(cle, g)
-  }
+  })
+  const res: LigneCoince[] = []
   for (const g of m.values()) {
-    g.passages.sort((a, b) => b.n - a.n || a.i - b.i)
-    g.questions.sort((a, b) => (a.jour < b.jour ? 1 : a.jour > b.jour ? -1 : String(b.id).localeCompare(String(a.id), undefined, { numeric: true })))
+    const parReponse: Record<ReponseCoince, number> = { mot: 0, exemple: 0, avant: 0, 'sais-pas': 0 }
+    for (const r of g.lots.values()) if (r) parReponse[r]++
+    const passages = [...g.parPassage.values()].map((p) => ({ i: p.i, k: p.k, n: p.lots.size })).sort((a, b) => b.n - a.n || a.i - b.i)
+    const questions = g.questions.sort((a, b) => (a.jour < b.jour ? 1 : a.jour > b.jour ? -1 : String(b.id).localeCompare(String(a.id), undefined, { numeric: true })))
+    res.push({ chapitre: g.chapitre, section: g.section, total: g.lots.size, parReponse, passages, questions })
   }
-  return [...m.values()].sort((a, b) => b.total - a.total || a.chapitre.localeCompare(b.chapitre) || a.section.localeCompare(b.section))
+  return res.sort((a, b) => b.total - a.total || a.chapitre.localeCompare(b.chapitre) || a.section.localeCompare(b.section))
 }
 
 /* ------------------------------------------------------------------------------- navigateur */
@@ -277,6 +390,34 @@ export function oublierPasCompris(cle: string): void {
 
 export function noterSignale(cle: string): void {
   modifier((e) => avecSignale(e, cle))
+}
+
+/** « C'est bon pour celui-ci » : le passage quitte la liste du point. */
+export function oublierPassage(cle: string, passage: IdPassage): void {
+  modifier((e) => sansPassage(e, cle, passage))
+}
+
+/** Envoi réussi avec un lot (0017). */
+export function noterEnvoi(cle: string, lot: string, envoyes: (IdPassage | null)[], questionPartie: boolean): void {
+  modifier((e) => avecEnvoi(e, cle, lot, envoyes, questionPartie))
+}
+
+/** Lot du point : celui déjà utilisé pour CE point sur cet appareil, sinon un nouveau, tiré au hasard (jamais dérivé
+ * d'autre chose : il ne relie aucun signalement d'un autre point ou d'un autre chapitre). */
+export function lotDuPoint(cle: string): string {
+  return lirePasCompris().l?.[cle]?.l ?? nouveauLot()
+}
+
+/** uuid v4 aléatoire (`crypto.randomUUID`, à défaut `getRandomValues`). */
+export function nouveauLot(): string {
+  const c = globalThis.crypto
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID()
+  const o = new Uint8Array(16)
+  c.getRandomValues(o)
+  o[6] = (o[6] & 0x0f) | 0x40
+  o[8] = (o[8] & 0x3f) | 0x80
+  const h = [...o].map((x) => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
 }
 
 /** « Effacer ma progression » : tout part. */

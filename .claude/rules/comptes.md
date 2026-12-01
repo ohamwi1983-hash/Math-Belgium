@@ -59,7 +59,9 @@ devoirs annoncés : contenu précisé, fiche, modification, suppression » en fi
 « « Pas encore compris » : l'option du professeur (0014) » en fin de fichier) ; le PASSAGE désigné par l'élève (rang + type du
 bloc, facultatif) : `0015_pas_compris_passage.sql` (section « Le passage désigné (0015) » juste après) ; la QUESTION de l'élève
 (case « Joindre ma question », facultative, 200 caractères, supprimable par le professeur) : `0016_pas_compris_question.sql`
-(section « La question de l'élève (0016) » juste après).
+(section « La question de l'élève (0016) » juste après) ; PLUSIEURS passages par point, l'élève compté une fois (lot aléatoire
+par point et par appareil) : `0017_pas_compris_plusieurs_passages.sql` (section « Plusieurs passages par point (0017) » juste
+après).
 
 ## Décisions de l'utilisateur
 
@@ -2235,3 +2237,61 @@ droits des cinq fonctions. Faux client : option `sans0016`, `supprimer_question_
 **Mise en service** : SQL Editor → New query → coller TOUT `0016_pas_compris_question.sql` → Run → « Success. No rows
 returned ». Rien à régler : la case apparaît déjà chez les élèves (sans 0016, leur question ne part pas et ils en sont
 avertis) ; les questions suivantes s'affichent dans la carte.
+
+### Plusieurs passages par point (0017) — 01/12/2026, « l'élève peut ne pas comprendre plusieurs passages d'un même point »
+
+Demande du professeur (01/12/2026) : l'élève désigne PLUSIEURS passages d'un même point, le professeur les voit tous ; un
+élève compte toujours UNE fois par point (côté élève : `cote-eleve.md`, « Plusieurs passages par point »). Chaque signalement
+d'un point porte un identifiant de **lot** aléatoire tiré par l'appareil pour CE point (jamais réutilisé pour un autre point
+ni un autre chapitre : il ne relie aucun signalement entre points, ce n'est pas un identifiant d'élève) ; une ligne par
+passage, même lot ; le professeur compte les lots distincts. Toujours ni nom, ni identifiant d'élève ou d'appareil, ni
+résultat.
+
+**Schéma 0017** (`supabase/migrations/0017_pas_compris_plusieurs_passages.sql`, idempotent, à coller APRÈS 0016 ; « Success. No
+rows returned » — deux NOTICE « already exists, skipping » à la 2e exécution, comme les autres fichiers ; à coller par le
+professeur, jamais exécuté par le site) :
+- `pas_compris_signalements.lot uuid` NULL d'office ; index UNIQUE partiel `pas_compris_signalements_lot_passage` sur
+  `(lot, coalesce(bloc, -2), coalesce(bloc_type, ''))` `where lot is not null` (−2 / '' = « sans passage », hors des valeurs
+  de `pas_compris_bloc_valide`) : relancer un envoi ne double rien (`insert … on conflict do nothing`) ;
+- `signaler_pas_compris(p_code, p_chapitre, p_section, p_reponse, p_bloc int, p_bloc_type text, p_question text, p_lot uuid)` :
+  NOUVELLE signature, SANS défaut (sinon un appel à sept arguments nommés serait ambigu) ; mêmes règles que 0014–0016 (code,
+  option, compte actif, passage, question nettoyée ≤ 200, 200 LIGNES par classe et par jour — inchangé, compté en lignes —,
+  ménage des 30 jours, ne renvoie rien) ; avec un lot : lot déjà utilisé pour un autre point / chapitre / classe → rien ;
+  30 lignes déjà dans le lot → rien ; question ignorée si une ligne du lot en a déjà une (UNE question par point et par
+  appareil) ; la signature à SEPT arguments est redéfinie pour passer par elle (lot NULL), celles à six (0016) et quatre
+  (0015) passent déjà par celle à sept ; recoller 0014, 0015 ou 0016 après 0017 remet LEUR version (envois sans lot, une
+  ligne = un élève) : rien ne casse ; droits `anon` + `authenticated` sur les quatre, rien à `public` ;
+- `lire_pas_compris` redéfinie (même sortie qu'en 0014) : `count(distinct coalesce(lot::text, id::text))` ;
+- RLS inchangée (le propriétaire seulement : SELECT donné à la TABLE en 0014, la colonne est couverte ; `anon` rien ;
+  écriture directe refusée) ; `supprimer_question_pas_compris` (0016) inchangée et toujours valable.
+
+**Code** : `pageClasseDonnees.ts::signalerPasComprisLot(c, { code, chapitre, section, reponse, passages, question, lot })` →
+`{ envoye, lot, passages (partis), question, questionPerdue }` — une ligne par passage (8 arguments, `p_question` sur la
+première seulement) ; erreur « fonction inconnue » au PREMIER appel (`lotAbsent` : PGRST202 / 42883 / 42703 / PGRST204
+mentionnant `lot` ou la fonction) → `signalerPasCompris` d'avant (7 / 6 / 4 arguments) avec le premier passage seulement ;
+une panne en cours de route rend ce qui est parti. `chargerSignalements` lit `…, question, lot`, puis sans `lot`, puis sans
+`question`, puis sans le passage. `pasCompris.ts::regrouperSignalements` : un élève = un LOT (sans lot : la ligne, par son
+`id`) — `total` = lots distincts, `parReponse` = réponse de chaque lot (première ligne qui en a une), `passages[].n` = lots
+distincts ayant désigné ce passage, triés du plus cité au moins cité puis par rang ; questions inchangées. Carte « Difficultés
+signalées » (`CeQuiCoince.tsx::PassagesMontres`) : « Passages montrés : **3 élèves** sur l'exemple résolu 2, 2 sur le
+paragraphe « … », 1 sur … » — TOUS les passages ; au-delà de 4, bouton « et n autres passages » (`.cqc-autres-passages`,
+`aria-expanded`, ≥ 44 px) qui déplie le reste, « Moins de passages » pour replier (remplace « n sur d'autres passages ») ;
+le compte du point « n élèves » est celui des lots ; questions (0016) inchangées ; rien d'autre ne change. Faux client
+(`scripts/verif-espace/faux-supabase.js`) : colonne `lot`, fonction à huit arguments (unicité lot + passage, 30 par lot, lot
+d'un autre point ignoré, une question par lot), option `sans0017` (colonne 42703, fonction PGRST202 journalisée `rpc-refuse`).
+
+**Vérifications** : Postgres 16 local (faux schéma `auth`, 0001 → 0002 → 0010 → 0014 → 0015 → 0016 + 3 signalements d'avant →
+0017 ×2 → 0014 → 0015 → 0016 → 0017 : sans erreur, données gardées) — 29 vérifications automatiques + 4 erreurs attendues :
+anciennes lignes sans lot gardées ; un lot à trois passages (3 lignes, une seule question nettoyée sur la 1re ligne, 2e
+question ignorée), envoi relancé sans doublon, autre lot, lot réutilisé pour un autre point / chapitre / classe ignoré, lot
+sans passage (une ligne même relancé), mal formés ignorés, signatures à 4 / 6 / 7 arguments toujours là (sans lot) ; anon ne
+lit pas (42501) ; propriétaire : lit `lot`, « dispersion » = 3 lots pour 6 lignes, passage à 2 lots, `lire_pas_compris` par
+lots (lignes d'avant = un élève chacune), suppression de question (0016) puis signalement gardé ; UPDATE / INSERT directs
+refusés (42501) ; autre professeur : 0 ligne, `lire_pas_compris` vide ; doublon (lot, passage) refusé même au
+superutilisateur (23505) ; plafond de 30 lignes par lot ; option coupée ; 200 lignes par classe et par jour ; ménage des 30
+jours ; droits des quatre signatures et de `lire_pas_compris` ; RLS active ; index présent une fois. Entre-deux (0014–0016
+recollés après 0017) : la fonction à sept arguments de 0016 marche (sans lot), celle à huit aussi. Faux client et
+Playwright `verif-pas-compris.mjs` : voir `cote-eleve.md`.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0017_pas_compris_plusieurs_passages.sql` → Run → « Success. No rows
+returned ». Rien à régler : les envois suivants portent le lot ; la carte compte les lots et détaille tous les passages.

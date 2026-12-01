@@ -13,7 +13,9 @@
  *   fonction `signaler_pas_compris` 42883) ; `sans0015` (passage désigné : colonnes `bloc` / `bloc_type` inconnues 42703,
  *   `signaler_pas_compris` à six arguments PGRST202 — l'ancienne à quatre arguments marche) ; `sans0016` (question de
  *   l'élève : colonne `question` inconnue 42703, `signaler_pas_compris` à sept arguments PGRST202,
- *   `supprimer_question_pas_compris` PGRST202).
+ *   `supprimer_question_pas_compris` PGRST202) ; `sans0017` (plusieurs passages : colonne `lot` inconnue 42703,
+ *   `signaler_pas_compris` à huit arguments PGRST202 ; avec 0017 : unicité lot + passage, 30 lignes par lot, lot d'un
+ *   autre point ignoré, une question par lot).
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
  *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
  *   nouveau_code_classe,
@@ -176,6 +178,7 @@
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
       if (this.nom === 'pas_compris_signalements' && (options.sans0016 || options.sans0015) && this.op === 'select' && /\bquestion/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.question does not exist' } }
+      if (this.nom === 'pas_compris_signalements' && (options.sans0017 || options.sans0016 || options.sans0015) && this.op === 'select' && /\blot\b/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.lot does not exist' } }
       if (this.nom === 'pas_compris_signalements' && this.op === 'select') window.__MB_JOURNAL__.push({ op: 'select', table: this.nom, cols: this.cols })
       let data
       const maintenant = new Date().toISOString()
@@ -253,6 +256,11 @@
       if (nom === 'signaler_pas_compris') {
         if (options.sans0014) return { data: null, error: { code: '42883', message: 'function signaler_pas_compris does not exist' } }
         const avecQuestion = 'p_question' in args
+        const avecLot = 'p_lot' in args
+        if (avecLot && (options.sans0017 || options.sans0016 || options.sans0015)) {
+          window.__MB_JOURNAL__.push({ op: 'rpc-refuse', table: 'signaler_pas_compris', valeurs: JSON.parse(JSON.stringify(args)) })
+          return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_lot, p_question, p_reponse, p_section) in the schema cache' } }
+        }
         if (avecQuestion && (options.sans0016 || options.sans0015)) {
           window.__MB_JOURNAL__.push({ op: 'rpc-refuse', table: 'signaler_pas_compris', valeurs: JSON.parse(JSON.stringify(args)) })
           return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.signaler_pas_compris(p_bloc, p_bloc_type, p_chapitre, p_code, p_question, p_reponse, p_section) in the schema cache' } }
@@ -268,9 +276,20 @@
         // 0015 : passage mal formé → rien (comme la vraie fonction).
         const passageOk = !avecPassage || (Number.isInteger(args.p_bloc) && args.p_bloc >= -1 && args.p_bloc <= 499 && /^[a-zA-Z]{1,30}$/.test(args.p_bloc_type || '') && (args.p_bloc === -1) === (args.p_bloc_type === 'essentiel'))
         // 0016 : question nettoyée comme la vraie fonction ; > 200 caractères → rien.
-        const question = avecQuestion && typeof args.p_question === 'string' ? args.p_question.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim() || null : null
+        let question = avecQuestion && typeof args.p_question === 'string' ? args.p_question.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim() || null : null
         const questionOk = !question || [...question].length <= 200
-        if (page && passageOk && questionOk) table('pas_compris_signalements').push({ id: uuid(), classe_id: page.classe_id, proprietaire: page.proprietaire, chapitre: args.p_chapitre, section: args.p_section, reponse: args.p_reponse ?? null, jour: JOUR(), ...(options.sans0015 ? {} : { bloc: avecPassage ? args.p_bloc : null, bloc_type: avecPassage ? args.p_bloc_type : null }), ...(options.sans0016 || options.sans0015 ? {} : { question }) })
+        // 0017 : lot d'un autre point → rien ; 30 lignes par lot ; (lot, passage) déjà reçu → rien ; une question par lot.
+        let lotOk = true
+        const lot = avecLot && typeof args.p_lot === 'string' ? args.p_lot : null
+        if (page && lot) {
+          const duLot = table('pas_compris_signalements').filter((x) => x.lot === lot)
+          if (duLot.some((x) => x.classe_id !== page.classe_id || x.chapitre !== args.p_chapitre || x.section !== args.p_section)) lotOk = false
+          if (duLot.length >= 30) lotOk = false
+          const bloc = avecPassage ? args.p_bloc : null
+          if (duLot.some((x) => (x.bloc ?? null) === bloc && (x.bloc_type ?? null) === (avecPassage ? args.p_bloc_type : null))) lotOk = false
+          if (duLot.some((x) => x.question)) question = null
+        }
+        if (page && passageOk && questionOk && lotOk) table('pas_compris_signalements').push({ id: uuid(), classe_id: page.classe_id, proprietaire: page.proprietaire, chapitre: args.p_chapitre, section: args.p_section, reponse: args.p_reponse ?? null, jour: JOUR(), ...(options.sans0015 ? {} : { bloc: avecPassage ? args.p_bloc : null, bloc_type: avecPassage ? args.p_bloc_type : null }), ...(options.sans0016 || options.sans0015 ? {} : { question }), ...(options.sans0017 || options.sans0016 || options.sans0015 ? {} : { lot }) })
         sauver()
         return { data: null, error: null }
       }
