@@ -47,3 +47,23 @@ Maquettes en 5 planches du 29/11/2026 (point 4 de 4e « Statistique descriptive 
   (solides 3D) permettent de réutiliser.
 - Diapos : texte tapé (formule rendue) et formes (rectangle, cercle, flèche). Cache à dévoiler et loupe REFUSÉS (29/11/2026).
 - Rien de retenu côté professeur hors projection (rituel, question flash, calendrier, rattrapage, cotes : refusés).
+
+## 4. Mode correction des textes par l'administrateur (décidé le 01/12/2026, REPORTÉ à plus tard par le professeur)
+
+Maquettes validées (8 planches) : `scratchpad/maquette-correction/` (peut avoir disparu ; refaire à partir de ce résumé).
+Le professeur suit TOUTES les recommandations :
+- bouton « Corriger ce texte » en tête de chaque point (à côté de « Écouter le point », raccourci Alt + C) ;
+- réservé à l'administrateur seul pour commencer (la table garde déjà l'auteur de chaque version) ;
+- corrections rangées dans Supabase (migration 0018 à coller par le professeur ; y corriger aussi les 3 messages qui
+  tutoient encore : 0001 « Impossible de désactiver ton propre compte », 0009 « …dont tu n'as plus besoin »,
+  0010 « …réessaie »), appliquées UNE fois sur les données du chapitre avant l'affichage → cours, Réviser, voix,
+  projection, exports suivent ; feuilles d'exercices et évaluations hors périmètre ;
+- textes seulement, y compris mots du cours (lexique) et « 3 phrases » de « Je n'ai pas compris » ; titres des points,
+  structure, figures, générateurs restent dans le code ; titres d'exemples verrouillés (clés d'énoncés) ;
+- édition comme Word sur place (Gras, Formule en jeton KaTeX avec boîte + aperçu, Lien vers un chapitre, ↶ ↷,
+  interrupteur « Code »), compteur de lisibilité qui conseille sans bloquer, aperçu élève, « + Ajouter un paragraphe ici »,
+  « Masquer ce bloc » (réversible), historique (versions, revenir à une version / au texte d'origine) ;
+- empreinte du texte d'origine : si le code change, correction « mise de côté » et signalée (comparer, réappliquer,
+  garder le nouveau) ; liste « Corrections du cours » en 3e onglet d'Administration avec « Copier la liste pour
+  l'assistant » ; hors connexion : dernière version vue ; « Intègre mes corrections » ~1 fois par mois (Google et
+  hors connexion rattrapent ; recouper alors les phrases > 25 mots des chapitres en français simple).
