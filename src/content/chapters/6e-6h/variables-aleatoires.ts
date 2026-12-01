@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueVariablesAleatoires } from '../../lexiques/6e-6h/variables-aleatoires'
 
 const poisson = (lambda: number, k: number) => {
   let p = Math.exp(-lambda)
@@ -44,7 +45,7 @@ export const variablesAleatoires: ChapterContent = {
   title: 'Variables aléatoires et lois de probabilités',
   slug: 'variables-aleatoires',
   lede:
-    "Combien un jeu rapporte-t-il en moyenne ? À partir de combien d'essais un événement rare devient-il presque certain ? Dans ce chapitre, tu vas apprendre à **construire** une variable aléatoire, son espérance et sa variance, à utiliser la **loi binomiale**, puis à passer au continu avec la **densité de probabilité**, la **loi uniforme continue** et la **loi normale**, lue dans une table de $\\Phi$. Tu termines par des problèmes qui combinent ces lois (épreuves composées, théorème de Bayes, approximation par une loi normale) et par la **loi de Poisson**, qui compte des événements sur un intervalle de temps ou un effectif.",
+    "Combien un jeu rapporte-t-il en moyenne ? À partir de combien d'essais un événement rare devient-il presque certain ? Dans ce chapitre, tu vas apprendre à **construire** une variable aléatoire et à calculer son espérance et sa variance. Tu utiliseras ensuite la **loi binomiale**. Puis tu passeras au continu : **densité de probabilité**, **loi uniforme continue** et **loi normale**, lue dans une table de $\\Phi$. Tu termines par des problèmes qui combinent ces lois : épreuves composées, théorème de Bayes, approximation par une loi normale. Enfin, la **loi de Poisson** compte des événements sur un intervalle de temps ou dans un effectif.",
   sections: [
     {
       id: 'variablesdiscretes',
@@ -54,8 +55,8 @@ export const variablesAleatoires: ChapterContent = {
       titreCourt: 'Variables discrètes',
       partie: 'Lois discrètes : compter et pondérer',
       essentiel: [
-        "L'**espérance** $E(X)=\\sum x_i\\,P(X=x_i)$ est une moyenne **pondérée** par les probabilités ; la **variance** $V(X)=E(X^2)-[E(X)]^2$ mesure la dispersion, et $\\sigma(X)=\\sqrt{V(X)}$.",
-        'Deux événements sont contraires si leur intersection est vide **et** leur union complète : le contraire de « au moins $k$ » est « au plus $k-1$ ».',
+        "L'**espérance** $E(X)=\\sum x_i\\,P(X=x_i)$ est une moyenne **pondérée** par les probabilités. La **variance** $V(X)=E(X^2)-[E(X)]^2$ mesure la dispersion (l'écart des valeurs autour de la moyenne), et $\\sigma(X)=\\sqrt{V(X)}$.",
+        'Deux événements sont contraires si leur intersection est vide **et** si leur union couvre tout. Le contraire de « au moins $k$ » est « au plus $k-1$ ».',
         'Pour $Y=aX+b$ : $E(Y)=a\\,E(X)+b$ et $V(Y)=a^2\\,V(X)$.',
       ],
       enTroisPhrases: [
@@ -81,13 +82,13 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'intuition',
           label: 'Pour visualiser',
           text:
-            "Imagine un traducteur automatique : tu lui donnes le résultat d'une expérience — une face de dé, une couleur tirée, une carte piochée — il te répond toujours par un seul nombre : un gain, une distance, un temps. Une **variable aléatoire**, c'est exactement ce traducteur. Elle ne donne jamais deux réponses différentes pour le même résultat.",
+            "Imagine un traducteur automatique. Tu lui donnes le résultat d'une expérience : une face de dé, une couleur tirée, une carte piochée. Il te répond toujours par un seul nombre : un gain, une distance, un temps. Une **variable aléatoire**, c'est exactement ce traducteur. Elle ne donne jamais deux réponses différentes pour le même résultat.",
         },
         {
           kind: 'definition',
           label: 'Variable aléatoire discrète et loi de probabilité',
           items: [
-            "Une **variable aléatoire discrète** $X$ associe un nombre à chaque issue d'une expérience, parmi un ensemble **fini ou dénombrable** de valeurs (on peut les numéroter : $x_1$, $x_2$, $x_3$, …). Sa **loi de probabilité**, c'est simplement $P(X=x_i)$ pour chaque valeur possible. Une seule règle à respecter : $\\sum P(X=x_i) = 1$ — jamais plus, jamais moins !",
+            "Une **variable aléatoire discrète** $X$ associe un nombre à chaque issue d'une expérience. Une issue, c'est un résultat possible de l'expérience. Les valeurs forment un ensemble **fini ou dénombrable** : on peut les numéroter, $x_1$, $x_2$, $x_3$, … Sa **loi de probabilité**, c'est simplement $P(X=x_i)$ pour chaque valeur possible. Une seule règle à respecter : $\\sum P(X=x_i) = 1$, jamais plus, jamais moins !",
           ],
         },
         { kind: 'subheading', text: 'Fonction de répartition F(x) = P(X ≤ x)' },
@@ -95,7 +96,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Fonction de répartition',
           items: [
-            "La **fonction de répartition** $F$ associe à tout réel $x$ la probabilité cumulée $F(x)=P(X\\leq x)$ : la somme des probabilités de toutes les valeurs inférieures ou égales à $x$. Pour une variable discrète, son graphique est **toujours** un escalier — jamais une courbe continue !",
+            "La **fonction de répartition** $F$ associe à tout réel $x$ la probabilité cumulée $F(x)=P(X\\leq x)$. C'est la somme des probabilités de toutes les valeurs inférieures ou égales à $x$. Pour une variable discrète, son graphique est **toujours** un escalier, jamais une courbe continue !",
           ],
         },
         {
@@ -119,13 +120,13 @@ export const variablesAleatoires: ChapterContent = {
             yAxisLabel: 'F(x)',
             pointsAuxSauts: true,
             caption:
-              "Graphique en escalier de $F$ : chaque palier est constant entre deux valeurs de $X$, et $F$ ne saute qu'aux valeurs prises par $X$. Le point **plein** en haut de chaque saut donne la valeur de $F$ en $x_i$ (on compte $P(X=x_i)$ dans $P(X\\leq x_i)$) ; le point **vide** en bas marque la valeur juste avant le saut.",
+              "Graphique en escalier de $F$ : chaque palier est plat entre deux valeurs de $X$. $F$ ne saute qu'aux valeurs prises par $X$. Le point **plein** en haut de chaque saut donne la valeur de $F$ en $x_i$ : on compte $P(X=x_i)$ dans $P(X\\leq x_i)$. Le point **vide** en bas marque la valeur juste avant le saut.",
           },
         },
         {
           kind: 'astuce',
           label: 'Chaque marche mesure exactement P(X = x)',
-          text: "La hauteur de chaque saut de $F$ en $x=x_i$ vaut exactement $P(X=x_i)$. Exemple : le saut en $x=4$ fait $0{,}70-0{,}40=0{,}30$ — c'est $P(X=4)$. Lire un escalier, c'est donc lire toute la loi de probabilité d'un coup !",
+          text: "La hauteur de chaque saut de $F$ en $x=x_i$ vaut exactement $P(X=x_i)$. Exemple : le saut en $x=4$ fait $0{,}70-0{,}40=0{,}30$ : c'est $P(X=4)$. Lire un escalier, c'est donc lire toute la loi de probabilité d'un coup !",
         },
         {
           kind: 'methode',
@@ -133,14 +134,14 @@ export const variablesAleatoires: ChapterContent = {
           items: [
             '$P(X\\leq a)=F(a)$ et $P(X>a)=1-F(a)$.',
             '$P(a<X\\leq b)=F(b)-F(a)$ : on retire tout ce qui est inférieur ou égal à $a$. Avec la loi ci-dessus, $P(2<X\\leq5)=F(5)-F(2)$ $=0{,}90-0{,}15$ $=0{,}75$ (valeurs 3, 4 et 5).',
-            "En discret, **strict ou large compte** : $P(X<4)=F(3)=0{,}40$, alors que $P(X\\leq4)=F(4)=0{,}70$.",
+            "En discret, **strict ou large, ça compte** (« < » n'est pas « ≤ ») : $P(X<4)=F(3)=0{,}40$, alors que $P(X\\leq4)=F(4)=0{,}70$.",
           ],
         },
         {
           kind: 'definition',
           label: 'Espérance E(X)',
           items: [
-            "L'**espérance** $E(X)$, c'est la valeur moyenne de $X$ — mais une moyenne **pondérée** par les probabilités, jamais une simple moyenne arithmétique des valeurs possibles !",
+            "L'**espérance** $E(X)$, c'est la valeur moyenne de $X$. Mais c'est une moyenne **pondérée** par les probabilités : chaque valeur compte selon sa probabilité. Ce n'est jamais une simple moyenne des valeurs possibles !",
             '$E(X) = \\displaystyle\\sum_{i=1}^{n} x_i\\times P(X=x_i)$',
           ],
         },
@@ -149,9 +150,9 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'balance-esperance-widget',
           label: 'Manipule toi-même : la balance de l’espérance',
           caption:
-            'Chaque bloc pèse 0,05 : la loi est posée sur une poutre graduée de −6 à 6, et la somme ' +
-            'des probabilités reste toujours égale à 1. Déplace des blocs : le point d’appui se place ' +
-            'en E(X), le centre de gravité, et la bande bleue va de E(X) − σ à E(X) + σ. « Deux jeux ' +
+            'Chaque bloc pèse 0,05. La loi est posée sur une poutre graduée de −6 à 6. La somme ' +
+            'des probabilités reste égale à 1. Déplace des blocs : le point d’appui se place ' +
+            'en E(X), le centre de gravité. La bande bleue va de E(X) − σ à E(X) + σ. « Deux jeux ' +
             'de même E(X) » compare un jeu à ±1 € et un jeu à ±5 € : même espérance, pas le même ' +
             'risque.',
         },
@@ -160,15 +161,15 @@ export const variablesAleatoires: ChapterContent = {
           titre: 'Le premier livre sur... les jeux de hasard',
           text:
             'En 1657, le savant néerlandais **Christiaan Huygens** publie De ratiociniis in ' +
-            'ludo aleae (« Du calcul dans les jeux de hasard »), le tout premier traité ' +
-            'imprimé consacré entièrement à ce domaine. Il y définit pour la première fois ' +
-            'ce qu\'il appelle la « valeur » d\'un pari — exactement ce que tu appelles ' +
+            'ludo aleae (« Du calcul dans les jeux de hasard »). C\'est le tout premier livre ' +
+            'imprimé consacré entièrement aux jeux de hasard. Il y définit pour la première fois ' +
+            'la « valeur » d\'un pari. C\'est exactement ce que tu appelles ' +
             'aujourd\'hui l\'espérance $E(X)$ : une moyenne pondérée par les probabilités de ' +
             'chaque issue, pas une moyenne simple. Huygens avait découvert le travail de ' +
-            '**Blaise Pascal** et **Pierre de Fermat**, échangé trois ans plus tôt sur un ' +
-            'problème de jeu de dés, et décide d\'en faire un traité complet et accessible ' +
-            '— c\'est par ce livre, plus que par leur correspondance privée, que l\'idée ' +
-            'd\'espérance mathématique se répand dans toute l\'Europe savante.',
+            '**Blaise Pascal** et **Pierre de Fermat**. Ces deux savants avaient échangé trois ans plus tôt sur un ' +
+            'problème de jeu de dés. Il décide d\'en faire un livre complet et facile à lire. ' +
+            'C\'est par ce livre, plus que par leurs lettres privées, que l\'idée ' +
+            'd\'espérance se répand dans toute l\'Europe savante.',
           image: {
             src: '/images/historique/huygens.jpg',
             alt: 'Portrait de Christiaan Huygens',
@@ -179,23 +180,23 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'intuition',
           label: 'Ce que représente vraiment E(X)',
           text:
-            "Imagine que tu joues au même jeu des centaines de fois de suite. Certaines parties, tu perds ; d'autres, tu gagnes gros. $E(X)$, c'est le gain moyen que tu observerais sur un **très grand nombre de parties** — pas le résultat d'une seule partie, qu'aucune loi ne peut prédire. Un jeu où $E(X)>0$ te fait gagner en moyenne sur le long terme ; un jeu **équitable** a $E(X)=0$.",
+            "Imagine que tu joues au même jeu des centaines de fois de suite. Certaines parties, tu perds ; d'autres, tu gagnes gros. $E(X)$, c'est le gain moyen que tu observerais sur un **très grand nombre de parties**. Ce n'est pas le résultat d'une seule partie : aucune loi ne peut le prédire. Un jeu où $E(X)>0$ te fait gagner en moyenne sur le long terme. Un jeu **équitable** a $E(X)=0$ : en moyenne, le joueur ne gagne rien et ne perd rien.",
         },
         {
           kind: 'definition',
           label: 'Variance V(X) et écart-type σ(X)',
           items: [
-            'La **variance** $V(X)$ mesure à quel point $X$ s\'écarte de son espérance — la moyenne, pondérée par les probabilités, des écarts à $E(X)$ mis au carré :',
+            'La **variance** $V(X)$ mesure à quel point $X$ s\'écarte de son espérance. C\'est la moyenne, pondérée par les probabilités, des écarts à $E(X)$ mis au carré :',
             '$V(X) = \\displaystyle\\sum_{i=1}^{n} P(X=x_i)\\times[x_i-E(X)]^2$',
-            'On la calcule souvent plus vite par la **formule de König** : $V(X) = E(X^2)-[E(X)]^2$, où $E(X^2) = \\displaystyle\\sum_{i=1}^{n} x_i^2\\times P(X=x_i)$.',
-            "L'**écart-type** $\\sigma(X) = \\sqrt{V(X)}$ se mesure dans la **même unité** que $X$ — contrairement à $V(X)$, qui porte cette unité au carré, donc pas directement comparable à $X$.",
+            'On la calcule souvent plus vite par la **formule de König** : $V(X) = E(X^2)-[E(X)]^2$. Dans cette formule, $E(X^2) = \\displaystyle\\sum_{i=1}^{n} x_i^2\\times P(X=x_i)$.',
+            "L'**écart-type** $\\sigma(X) = \\sqrt{V(X)}$ se mesure dans la **même unité** que $X$. Ce n'est pas le cas de $V(X)$ : elle est en unité au carré. On ne peut donc pas la comparer directement à $X$.",
           ],
         },
         {
           kind: 'intuition',
           label: 'Deux jeux, même espérance, pas le même risque',
           text:
-            "Deux jeux peuvent avoir exactement la même espérance — disons 0 €, un jeu équitable — sans être aussi imprévisibles l'un que l'autre. Le premier fait gagner ou perdre 1 € à chaque fois : peu de surprise. Le second fait gagner ou perdre 100 €, à pile ou face : bien plus risqué, même si le gain moyen est identique. C'est exactement ce que mesure $\\sigma(X)$ : plus il est grand, plus les résultats individuels s'éloignent de la moyenne — plus le jeu est imprévisible.",
+            "Deux jeux peuvent avoir exactement la même espérance, par exemple 0 € (deux jeux équitables). Pourtant, ils ne sont pas aussi imprévisibles l'un que l'autre. Le premier fait gagner ou perdre 1 € à chaque fois : peu de surprise. Le second fait gagner ou perdre 100 €, à pile ou face. Il est bien plus risqué, même si le gain moyen est le même. C'est exactement ce que mesure $\\sigma(X)$. Plus il est grand, plus les résultats s'éloignent de la moyenne : le jeu est plus imprévisible.",
         },
         {
           kind: 'exempleLibre',
@@ -203,11 +204,11 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Une variable aléatoire $X$ prend les valeurs $2$, $3$, $4$, $5$, $6$ avec les probabilités $0{,}15$ ; $0{,}25$ ; $0{,}30$ ; $0{,}20$ ; $0{,}10$. Vérifie que cette loi est valide, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
+              text: "**Énoncé.** Une variable aléatoire $X$ prend les valeurs $2$, $3$, $4$, $5$, $6$. Leurs probabilités sont $0{,}15$ ; $0{,}25$ ; $0{,}30$ ; $0{,}20$ ; $0{,}10$. Vérifie que cette loi est valide, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
             },
             {
               kind: 'para',
-              text: "D'abord, un réflexe : $0{,}15+0{,}25+0{,}30+0{,}20+0{,}10=1$ — la loi est bien valide.",
+              text: "D'abord, un réflexe : $0{,}15+0{,}25+0{,}30+0{,}20+0{,}10=1$. La loi est bien valide.",
             },
             {
               kind: 'featureTable',
@@ -237,12 +238,12 @@ export const variablesAleatoires: ChapterContent = {
                 yAxisLabel: 'P(X = x)',
                 footnote: 'E(X) = 3,85 : aucune des 5 valeurs',
                 caption:
-                  "La loi de probabilité de $X$, en barres — $E(X)=3{,}85$ ne tombe sur aucune des 5 valeurs possibles, ce qui est normal : l'espérance est une moyenne pondérée, pas nécessairement une valeur observable.",
+                  "La loi de probabilité de $X$, en barres. $E(X)=3{,}85$ ne tombe sur aucune des 5 valeurs possibles. C'est normal : l'espérance est une moyenne pondérée, pas forcément une valeur qu'on peut observer.",
               },
             },
             {
               kind: 'para',
-              text: "Fais bien la différence : additionner simplement les 5 valeurs et diviser par 5 donnerait $(2+3+4+5+6)\\div5=4$ — une moyenne qui ignore les probabilités, donc fausse dès que la loi n'est pas uniforme ! La vraie espérance, $3{,}85$, penche vers 3 et 4, qui portent le plus de poids ($0{,}25$ et $0{,}30$).",
+              text: "Fais bien la différence. Additionner les 5 valeurs et diviser par 5 donnerait $(2+3+4+5+6)\\div5=4$. Cette moyenne ignore les probabilités : elle est fausse dès que la loi n'est pas uniforme ! La vraie espérance, $3{,}85$, penche vers 3 et 4, qui ont le plus de poids ($0{,}25$ et $0{,}30$).",
             },
             {
               kind: 'para',
@@ -254,7 +255,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: 'Contrôle par la formule de König : $E(X^2)=0{,}15\\times4+0{,}25\\times9$ $+\\,0{,}30\\times16+0{,}20\\times25$ $+\\,0{,}10\\times36=16{,}25$, donc $V(X)=16{,}25-3{,}85^2$ $=16{,}25-14{,}8225$ $=1{,}4275$ — même résultat.',
+              text: 'Contrôle par la formule de König : $E(X^2)=0{,}15\\times4+0{,}25\\times9$ $+\\,0{,}30\\times16+0{,}20\\times25$ $+\\,0{,}10\\times36=16{,}25$, donc $V(X)=16{,}25-3{,}85^2$ $=16{,}25-14{,}8225$ $=1{,}4275$ : même résultat.',
             },
             { kind: 'para', text: '$\\sigma(X) = \\sqrt{1{,}4275} \\approx 1{,}195$' },
           ],
@@ -262,11 +263,11 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: 'Oublier de pondérer par la probabilité',
-          text: "Calculer une moyenne simple des 5 écarts au carré, $(3{,}4225+0{,}7225+0{,}0225$ $+\\,1{,}3225+4{,}6225)\\div5$ $=2{,}0225$, oublie que les probabilités ne sont pas égales — exactement le même piège que pour l'espérance ! La variance pondère chaque écart au carré par $P(X=x_i)$ : ça donne $1{,}4275$, jamais une moyenne arithmétique simple.",
+          text: "Tu peux être tenté de faire la moyenne simple des 5 écarts au carré : $(3{,}4225+0{,}7225+0{,}0225$ $+\\,1{,}3225+4{,}6225)\\div5$ $=2{,}0225$. C'est faux : les probabilités ne sont pas égales. C'est exactement le même piège que pour l'espérance ! La variance pondère chaque écart au carré par $P(X=x_i)$. Ça donne $1{,}4275$, jamais une moyenne simple.",
         },
         {
           kind: 'piege',
-          text: "Deux confusions fréquentes : $\\sigma(X)=V(X)^2$ (c'est la **racine** : $\\sigma(X)=\\sqrt{V(X)}$) et $E(X^2)=[E(X)]^2$. Dans l'exemple, $E(X^2)=16{,}25$ alors que $[E(X)]^2=14{,}8225$ : leur différence est justement la variance, qui n'est jamais négative.",
+          text: "Deux confusions fréquentes. La première : $\\sigma(X)=V(X)^2$ est faux, c'est la **racine** : $\\sigma(X)=\\sqrt{V(X)}$. La seconde : $E(X^2)=[E(X)]^2$ est faux aussi. Dans l'exemple, $E(X^2)=16{,}25$ alors que $[E(X)]^2=14{,}8225$. Leur différence est justement la variance, qui n'est jamais négative.",
         },
         {
           kind: 'exempleLibre',
@@ -293,7 +294,7 @@ export const variablesAleatoires: ChapterContent = {
         { kind: 'subheading', text: 'Le piège des événements « au moins » / « au plus »' },
         {
           kind: 'para',
-          text: "Deux événements sont **contraires** si (1) leur intersection est vide et (2) leur union couvre toutes les valeurs possibles — les deux conditions à la fois. Pour la loi ci-dessus : « $X\\leq3$ » (valeurs 2 et 3 ; $P=0{,}40$) et « $X\\geq4$ » (valeurs 4, 5 et 6 ; $P=0{,}60$) sont bien contraires — aucune valeur commune, et ensemble elles couvrent toutes les valeurs de 2 à 6.",
+          text: "Deux événements sont **contraires** si deux conditions sont vraies à la fois. (1) Leur intersection est vide : ils n'ont aucune valeur commune. (2) Leur union couvre toutes les valeurs possibles : ensemble, ils couvrent tout. Pour la loi ci-dessus, « $X\\leq3$ » (valeurs 2 et 3 ; $P=0{,}40$) et « $X\\geq4$ » (valeurs 4, 5 et 6 ; $P=0{,}60$) sont bien contraires. Ils n'ont aucune valeur commune, et ensemble ils couvrent toutes les valeurs de 2 à 6.",
         },
         {
           kind: 'illustration',
@@ -318,18 +319,18 @@ export const variablesAleatoires: ChapterContent = {
               },
             ],
             caption:
-              "Ligne du haut : « $X\\leq3$ » et « $X\\geq4$ » ne se touchent pas — vraie partition, contraires. Ligne du bas : « $X\\leq4$ » et « $X\\geq4$ » se recouvrent en $X=4$ — ce ne sont **pas** des contraires, malgré l'intuition verbale.",
+              "Ligne du haut : « $X\\leq3$ » et « $X\\geq4$ » ne se touchent pas et couvrent tout. Ils sont contraires. Ligne du bas : « $X\\leq4$ » et « $X\\geq4$ » se recouvrent en $X=4$. Ce ne sont **pas** des contraires, même si les mots le font croire.",
           },
         },
         {
           kind: 'attention',
           label: 'La valeur frontière est comptée deux fois',
-          text: "« $X\\geq4$ » ($P=0{,}60$) et « $X\\leq4$ » ($P=0{,}70$) ne sont **pas** contraires : ils partagent la valeur $X=4$, jamais retirée d'aucun des deux ! Leur somme ($1{,}30$) n'est même pas égale à 1 — la bonne question n'est jamais « la somme fait-elle 1 ? », mais toujours « l'intersection est-elle vide, et l'union complète ? ».",
+          text: "« $X\\geq4$ » ($P=0{,}60$) et « $X\\leq4$ » ($P=0{,}70$) ne sont **pas** contraires. Ils partagent la valeur $X=4$, qui reste dans les deux ! Leur somme ($1{,}30$) n'est même pas égale à 1. La bonne question n'est jamais « la somme fait-elle 1 ? ». C'est toujours : « l'intersection est-elle vide, et l'union couvre-t-elle tout ? ».",
         },
         {
           kind: 'astuce',
           label: 'Une somme à 1 ne suffit jamais à elle seule',
-          text: "Deux événements contraires vérifient toujours $P(A)+P(B)=1$, mais l'inverse est faux : il faut aussi qu'ils ne se chevauchent pas. Le réflexe le plus rapide : repérer le mot-frontière commun (« au moins $k$ » et « au plus $k$ » partagent toujours $X=k$). Le vrai contraire de « au moins $k$ », c'est « au plus $k-1$ » — jamais « au plus $k$ » !",
+          text: "Deux événements contraires vérifient toujours $P(A)+P(B)=1$. Mais l'inverse est faux : il faut aussi qu'ils ne se chevauchent pas. Le réflexe le plus rapide : repérer la valeur frontière commune. « Au moins $k$ » et « au plus $k$ » partagent toujours $X=k$. Le vrai contraire de « au moins $k$ », c'est « au plus $k-1$ », jamais « au plus $k$ » !",
         },
         { kind: 'subheading', text: 'Jeux et gains — jeu favorable, défavorable ou équitable' },
         {
@@ -338,12 +339,12 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** À un jeu, le gain net du joueur vaut $-2$ € avec la probabilité $0{,}4$, $3$ € avec la probabilité $0{,}35$ et $5$ € avec la probabilité $0{,}25$. Ce jeu est-il favorable, équitable ou défavorable au joueur ?",
+              text: "**Énoncé.** À un jeu, le gain net du joueur (ce qu'il gagne vraiment, mise payée) vaut $-2$ € avec la probabilité $0{,}4$. Il vaut $3$ € avec la probabilité $0{,}35$, et $5$ € avec la probabilité $0{,}25$. Ce jeu est-il favorable, équitable ou défavorable au joueur ?",
             },
             { kind: 'para', text: '$E = -2\\times0{,}4 + 3\\times0{,}35 + 5\\times0{,}25$ $= -0{,}8+1{,}05+1{,}25$ $= 1{,}5$ €' },
             {
               kind: 'para',
-              text: "Espérance strictement positive : le jeu est **favorable** au joueur — sur un grand nombre de parties, il gagne en moyenne $1{,}50$ € par partie.",
+              text: "L'espérance est plus grande que 0 : le jeu est **favorable** au joueur. Sur un grand nombre de parties, il gagne en moyenne $1{,}50$ € par partie.",
             },
           ],
         },
@@ -353,11 +354,11 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Un jeu offre un gain brut de $10$ € (probabilité $0{,}2$), de $4$ € (probabilité $0{,}3$) ou de $-6$ € (probabilité $0{,}5$). L'organisateur demande une mise $m$, retirée du gain brut. Quelle mise rend le jeu équitable ?",
+              text: "**Énoncé.** Un jeu offre un gain brut de $10$ € (probabilité $0{,}2$), de $4$ € (probabilité $0{,}3$) ou de $-6$ € (probabilité $0{,}5$). L'organisateur demande une mise $m$ (la somme payée pour jouer), retirée du gain brut. Quelle mise rend le jeu équitable ?",
             },
             {
               kind: 'para',
-              text: "$E(\\text{gain brut})=10\\times0{,}2+4\\times0{,}3$ $+\\,(-6)\\times0{,}5$ $=2+1{,}2-3=0{,}2$ €. Le gain net vaut désormais $\\text{gain brut}-m$. Comme $\\sum p_i=1$, l'espérance du gain net est simplement $E(\\text{gain brut})-m$ — linéaire en $m$. Pour un jeu équitable ($E=0$) :",
+              text: "$E(\\text{gain brut})=10\\times0{,}2+4\\times0{,}3$ $+\\,(-6)\\times0{,}5$ $=2+1{,}2-3=0{,}2$ €. Le gain net vaut maintenant $\\text{gain brut}-m$. Comme $\\sum p_i=1$, l'espérance du gain net est simplement $E(\\text{gain brut})-m$. Elle dépend de $m$ comme une fonction du premier degré. Pour un jeu équitable ($E=0$) :",
             },
             { kind: 'para', text: '$m = E(\\text{gain brut}) = 0{,}20$ €' },
           ],
@@ -365,28 +366,28 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'astuce',
           label: 'Retrancher une constante ne demande jamais de refaire toute la somme',
-          text: "Puisque $E(\\text{gain brut}-m)=E(\\text{gain brut})-m$ (linéarité), calcule $E(\\text{gain brut})$ **une seule fois**, puis résous l'équation du premier degré $E(\\text{gain brut})-m=0$ — inutile de refaire la somme de 3 termes à chaque valeur de $m$ essayée !",
+          text: "On a $E(\\text{gain brut}-m)=E(\\text{gain brut})-m$ : c'est la linéarité de l'espérance. Calcule donc $E(\\text{gain brut})$ **une seule fois**. Puis résous l'équation du premier degré $E(\\text{gain brut})-m=0$. Inutile de refaire la somme de 3 termes pour chaque valeur de $m$ essayée !",
         },
         {
           kind: 'atelier',
           tag: 'simulateur-jeu-esperance-widget',
           label: 'Manipule toi-même : simulateur de jeu',
           caption:
-            'Joue 10, 100 ou 1 000 parties d’un coup (jusqu’à 10 000 par série, 3 séries superposées) : ' +
-            'le gain moyen s’agite au début, puis se rapproche de E(X). Le tableau compare les ' +
+            'Joue 10, 100 ou 1 000 parties d’un coup (jusqu’à 10 000 par série, 3 séries superposées). ' +
+            'Le gain moyen s’agite au début, puis se rapproche de E(X). Le tableau compare les ' +
             'fréquences observées aux probabilités. Règle la mise m, retirée de chaque gain : le jeu ' +
-            'devient équitable quand m = E(X) — 1,5 € pour le jeu du cours, 0,20 € pour le jeu avec mise.',
+            'devient équitable quand m = E(X). C’est 1,5 € pour le jeu du cours et 0,20 € pour le jeu avec mise.',
         },
         { kind: 'subheading', text: 'Cas particulier — tirage sans remise (loi hypergéométrique)' },
         {
           kind: 'intuition',
           label: 'Ce que tu sais déjà',
           text:
-            "Dans [[6e-6h/analyse-combinatoire#probabilitehypergeometrique]], on calcule la probabilité d'obtenir exactement $k$ succès en tirant $n$ éléments **sans remise** dans une population de $N$ éléments dont $K$ sont des succès : $P(X=k)=\\dfrac{C_K^k\\times C_{N-K}^{n-k}}{C_N^n}$. Rien de neuf pour cette formule : ce qui est nouveau ici, c'est de voir $X$ comme une variable aléatoire, d'écrire **toute** sa loi et de calculer son **espérance**.",
+            "Dans [[6e-6h/analyse-combinatoire#probabilitehypergeometrique]], on calcule la probabilité d'obtenir exactement $k$ succès. On tire $n$ éléments **sans remise** (un objet tiré ne revient pas) dans une population de $N$ éléments. Parmi eux, $K$ sont des succès : $P(X=k)=\\dfrac{C_K^k\\times C_{N-K}^{n-k}}{C_N^n}$. Cette formule n'a rien de neuf. Ce qui est nouveau ici : voir $X$ comme une variable aléatoire, écrire **toute** sa loi et calculer son **espérance**.",
         },
         {
           kind: 'para',
-          text: "Quand $X$ compte le nombre de succès parmi $n$ tirages sans remise, la loi et l'espérance se calculent comme pour toute variable discrète. Seul $P(X=k)$ change — il vient de la formule hypergéométrique plutôt que d'être donné directement.",
+          text: "Ici, $X$ compte le nombre de succès parmi $n$ tirages sans remise. Sa loi et son espérance se calculent comme pour toute variable discrète. Seul $P(X=k)$ change : il vient de la formule hypergéométrique, au lieu d'être donné directement.",
         },
         {
           kind: 'exempleLibre',
@@ -404,14 +405,14 @@ export const variablesAleatoires: ChapterContent = {
             { kind: 'para', text: '$E(X) = 0\\times\\dfrac{1}{6}+1\\times\\dfrac{1}{2}$ $+\\,2\\times\\dfrac{3}{10}+3\\times\\dfrac{1}{30}$ $= 0+0{,}5+0{,}6+0{,}1 = 1{,}2$' },
             {
               kind: 'para',
-              text: "Ce résultat coïncide avec le raccourci $E(X)=\\dfrac{nK}{N}=\\dfrac{3\\times4}{10}=1{,}2$ — un raccourci propre à la loi hypergéométrique, jamais valable pour n'importe quelle loi discrète !",
+              text: "On retrouve le raccourci $E(X)=\\dfrac{nK}{N}=\\dfrac{3\\times4}{10}=1{,}2$. Ce raccourci est propre à la loi hypergéométrique : il ne vaut pas pour n'importe quelle loi discrète !",
             },
           ],
         },
         {
           kind: 'attention',
           label: 'Piège classique',
-          text: "Prendre la valeur centrale des valeurs possibles $\\{0\\,;1\\,;2\\,;3\\}$, soit $1{,}5$, à la place de l'espérance est une erreur fréquente. L'espérance n'est **jamais** la simple valeur du milieu — elle doit toujours être pondérée par les vraies probabilités de chaque valeur (ici asymétriques : $P(X=1)=0{,}5$ pèse bien plus que $P(X=3)=\\dfrac{1}{30}$).",
+          text: "Une erreur fréquente : prendre la valeur du milieu de $\\{0\\,;1\\,;2\\,;3\\}$, soit $1{,}5$, à la place de l'espérance. L'espérance n'est **jamais** la simple valeur du milieu. Elle doit toujours être pondérée par les vraies probabilités de chaque valeur. Ici, elles ne sont pas symétriques : $P(X=1)=0{,}5$ pèse bien plus que $P(X=3)=\\dfrac{1}{30}$.",
         },
         { kind: 'subheading', text: 'Cas particulier — loi uniforme discrète' },
         {
@@ -419,7 +420,7 @@ export const variablesAleatoires: ChapterContent = {
           label: 'Définition',
           items: [
             'Une variable aléatoire discrète suit une **loi uniforme** quand ses $n$ valeurs possibles ont toutes la même probabilité $\\dfrac{1}{n}$.',
-            'Si ces valeurs sont **les entiers de 1 à** $n$ (un dé, un numéro tiré au sort), et dans ce cas seulement : $E(X) = \\dfrac{n+1}{2}$ et $V(X) = \\dfrac{n^2-1}{12}$.',
+            'Prends le cas où ces valeurs sont **les entiers de 1 à** $n$ (un dé, un numéro tiré au sort). Dans ce cas seulement, $E(X) = \\dfrac{n+1}{2}$ et $V(X) = \\dfrac{n^2-1}{12}$.',
             'Plus généralement, pour $n$ valeurs régulièrement espacées $x_1 < x_2 < \\ldots < x_n$, d\'écart $h$ entre deux valeurs voisines : $E(X)=\\dfrac{x_1+x_n}{2}$ et $V(X)=\\dfrac{h^2(n^2-1)}{12}$.',
           ],
         },
@@ -433,14 +434,14 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Les valeurs sont 1, 2, …, 6, chacune de probabilité $\\dfrac{1}{6}$ : $E(X)=\\dfrac{6+1}{2}=3{,}5$ — une valeur qu'aucune face ne porte, exactement comme dans l'exemple précédent où $E(X)=3{,}85$ ne tombait sur aucune valeur de $X$. $V(X)=\\dfrac{6^2-1}{12}=\\dfrac{35}{12}\\approx2{,}917$.",
+              text: "Les valeurs sont 1, 2, …, 6, chacune de probabilité $\\dfrac{1}{6}$ : $E(X)=\\dfrac{6+1}{2}=3{,}5$. Les 6 faces sont équiprobables. Aucune face ne porte la valeur 3,5. C'est comme dans l'exemple plus haut, où $E(X)=3{,}85$ ne tombait sur aucune valeur de $X$. $V(X)=\\dfrac{6^2-1}{12}=\\dfrac{35}{12}\\approx2{,}917$.",
             },
           ],
         },
         {
           kind: 'attention',
           label: 'Ces 2 formules ne valent que pour les valeurs 1, 2, …, n',
-          text: "Les raccourcis $E(X)=\\dfrac{n+1}{2}$ et $V(X)=\\dfrac{n^2-1}{12}$ supposent des probabilités toutes égales à $\\dfrac{1}{n}$ **et** des valeurs $1, 2, \\ldots, n$. Sur les valeurs $2$, $4$, $6$ (équiprobables), $E(X)=4$, alors que la formule donnerait $2$. Pour une loi non uniforme (comme l'exemple hypergéométrique ci-dessus, où $P(X=1)=\\dfrac{1}{2}$ diffère nettement des autres probabilités), reviens toujours à la formule générale pondérée !",
+          text: "Les raccourcis $E(X)=\\dfrac{n+1}{2}$ et $V(X)=\\dfrac{n^2-1}{12}$ supposent deux choses : des probabilités toutes égales à $\\dfrac{1}{n}$ **et** des valeurs $1, 2, \\ldots, n$. Prends les valeurs $2$, $4$, $6$, équiprobables (elles ont la même probabilité). Tu trouves $E(X)=4$, alors que la formule donnerait $2$. Pour une loi non uniforme, reviens toujours à la formule générale pondérée ! C'est le cas de l'exemple hypergéométrique ci-dessus, où $P(X=1)=\\dfrac{1}{2}$ est bien différent des autres probabilités.",
         },
         {
           kind: 'exempleLibre',
@@ -468,14 +469,14 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'intuition',
           label: 'Changer d\'unité ne change pas la loi',
-          text: "Convertir des points en euros, retirer une mise, passer des degrés Celsius aux degrés Fahrenheit : à chaque fois, on applique la même transformation $y=ax+b$ à **toutes** les valeurs de $X$, sans toucher aux probabilités. Inutile de reconstruire la loi de $Y$ : son espérance et sa variance se déduisent directement de celles de $X$.",
+          text: "Convertir des points en euros, retirer une mise, passer des degrés Celsius aux degrés Fahrenheit… À chaque fois, on applique la même transformation $y=ax+b$ à **toutes** les valeurs de $X$. C'est une transformation affine, et les probabilités ne changent pas. Inutile de reconstruire la loi de $Y$ : son espérance et sa variance se calculent directement avec celles de $X$.",
         },
         {
           kind: 'definition',
           label: 'Espérance, variance et écart-type de aX + b',
           items: [
             'Pour tous réels $a$ et $b$ : $E(aX+b)=a\\,E(X)+b$.',
-            '$V(aX+b)=a^2\\,V(X)$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$ : ajouter une constante $b$ décale toutes les valeurs sans changer leur dispersion ; multiplier par $a$ multiplie les écarts par $|a|$.',
+            '$V(aX+b)=a^2\\,V(X)$ et $\\sigma(aX+b)=|a|\\,\\sigma(X)$. Ajouter une constante $b$ décale toutes les valeurs, sans changer leur dispersion. Multiplier par $a$ multiplie les écarts par $|a|$.',
           ],
         },
         {
@@ -543,9 +544,9 @@ export const variablesAleatoires: ChapterContent = {
               footnote: 'E(X) = 10×0,1 + 20×0,3 + 30×0,4 + 40×0,2 = 27',
               caption:
                 "Loi de probabilité **simplifiée** (4 valeurs seulement) du nombre d'années " +
-                "restantes pour une personne d'un âge donné : exactement la même mécanique que " +
-                "$E(X)=\\sum x_i\\times P(X=x_i)$ vue plus haut, qu'une vraie table de mortalité " +
-                'applique avec une valeur par année.',
+                "qui restent à vivre, pour une personne d'un âge donné. C'est exactement le calcul " +
+                "$E(X)=\\sum x_i\\times P(X=x_i)$ vu plus haut. Une vraie table de mortalité " +
+                'fait la même chose avec une valeur par année.',
             },
             {
               kind: 'curvePlot',
@@ -566,23 +567,23 @@ export const variablesAleatoires: ChapterContent = {
               xAxisLabel: 'âge',
               yAxisLabel: 'E(X)',
               caption:
-                "Ordres de grandeur lus sur le graphique ci-dessus : à 20 ans, il reste en moyenne " +
+                "Ordres de grandeur lus sur le graphique ci-dessus. À 20 ans, il reste en moyenne " +
                 "environ 59 ans à vivre ; à 60 ans, environ 23. Plus l'âge augmente, plus l'espérance " +
-                "de vie restante $E(X)$ diminue — c'est cette valeur, recalculée à chaque âge, qui fait " +
-                "monter le prix d'une assurance-vie à mesure qu'on vieillit.",
+                "de vie restante $E(X)$ diminue. Cette valeur, recalculée à chaque âge, fait " +
+                "monter le prix d'une assurance-vie quand on vieillit.",
             },
           ],
           text:
-            'Les compagnies d\'assurance-vie utilisent une **table de mortalité** : pour ' +
-            'chaque âge, elle donne la probabilité de décéder dans l\'année qui suit. À ' +
-            'partir de cette table, l\'espérance de vie restante d\'une personne d\'un âge ' +
-            'donné se calcule **exactement** comme dans cette section — une variable aléatoire ' +
-            '$X$ (le nombre d\'années restantes), ses probabilités associées, et ' +
-            '$E(X) = \\sum x_i \\times P(X=x_i)$. C\'est cette espérance, recalculée pour ' +
-            'chaque tranche d\'âge, qui permet à un assureur de fixer le prix d\'une ' +
-            'assurance-vie : plus l\'espérance de vie restante est élevée, moins le risque ' +
-            'de devoir verser un capital rapidement est grand, et moins la prime annuelle ' +
-            'est chère.',
+            'Les compagnies d\'assurance-vie utilisent une **table de mortalité**. Pour ' +
+            'chaque âge, elle donne la probabilité de mourir dans l\'année qui suit. Avec ' +
+            'cette table, on calcule l\'espérance de vie restante d\'une personne d\'un âge ' +
+            'donné. Le calcul est **exactement** celui de ce point : une variable aléatoire ' +
+            '$X$ (le nombre d\'années restantes), ses probabilités, et ' +
+            '$E(X) = \\sum x_i \\times P(X=x_i)$. L\'assureur recalcule cette espérance pour ' +
+            'chaque tranche d\'âge, et fixe ainsi le prix d\'une ' +
+            'assurance-vie. Plus l\'espérance de vie restante est élevée, moins il risque ' +
+            'de devoir payer un capital bientôt. Alors, la prime annuelle (le prix payé chaque ' +
+            'année) est moins chère.',
           domaines: ['Actuariat', 'Démographie'],
         },
         {
@@ -598,7 +599,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Variance et écart-type d\'une loi discrète',
           generatorId: '6gen110',
           description: [
-            "Calcule l'espérance, E(X²), puis la variance par la formule de König et l'écart-type ; ou compare deux jeux de même espérance : lequel est le plus risqué ?",
+            "Calcule l'espérance, E(X²), puis la variance par la formule de König et l'écart-type. Ou compare deux jeux de même espérance : lequel est le plus risqué ?",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 110. Variance et écart-type d\'une loi discrète »',
@@ -608,7 +609,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Transformation affine Y = aX + b',
           generatorId: '6gen111',
           description: [
-            "Conversion de devise ou de température, mise retranchée, prime qui diminue : écris Y = aX + b, puis calcule E(Y), V(Y) et σ(Y) sans reconstruire la loi.",
+            "Conversion de devise ou de température, mise retirée, prime qui diminue : écris Y = aX + b. Puis calcule E(Y), V(Y) et σ(Y) sans reconstruire la loi.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 111. Transformation affine Y = aX + b »',
@@ -650,13 +651,13 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'intuition',
           label: 'Ce que tu sais déjà',
           text:
-            "La loi binomiale n'est pas nouvelle : en probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), on justifie les épreuves répétées en comptant les chemins de l'arbre ; en analyse combinatoire ([[6e-6h/analyse-combinatoire#binomialesequence]]), on écrit $P(X=k)=C_n^k\\times p^k\\times(1-p)^{n-k}$ et choisi entre un terme unique, une somme ou le complément pour « exactement », « au moins » et « au plus ». Ce qui est **nouveau** ici : la loi **complète** de $X$, son **espérance**, sa **variance** et son **écart-type**, et la recherche du nombre d'épreuves $n$.",
+            "La loi binomiale n'est pas nouvelle. En probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), on justifie les épreuves répétées en comptant les chemins de l'arbre. En analyse combinatoire ([[6e-6h/analyse-combinatoire#binomialesequence]]), on écrit $P(X=k)=C_n^k\\times p^k\\times(1-p)^{n-k}$. On choisit entre un terme unique, une somme ou le complément pour « exactement », « au moins » et « au plus ». Ce qui est **nouveau** ici : la loi **complète** de $X$, son **espérance**, sa **variance** et son **écart-type**. Tu apprendras aussi à chercher le nombre d'épreuves $n$.",
         },
         {
           kind: 'definition',
           label: 'Schéma de Bernoulli répété, 4 conditions',
           items: [
-            "Une variable $X$ suit une **loi binomiale** $\\mathcal{B}(n\\,;p)$ si l'expérience vérifie exactement ces 4 conditions : (1) un nombre d'épreuves $n$ fixé à l'avance ; (2) des épreuves indépendantes entre elles ; (3) exactement 2 issues à chaque épreuve (succès / échec) ; (4) une probabilité de succès $p$ constante d'une épreuve à l'autre. $X$ compte alors le nombre de succès sur les $n$ épreuves.",
+            "Une variable $X$ suit une **loi binomiale** $\\mathcal{B}(n\\,;p)$ si l'expérience vérifie exactement ces 4 conditions. (1) Le nombre d'épreuves $n$ est fixé à l'avance. (2) Les épreuves sont indépendantes : le résultat de l'une ne change rien aux autres. (3) Chaque épreuve a exactement 2 issues, succès ou échec : c'est une épreuve de Bernoulli. (4) La probabilité de succès $p$ reste la même d'une épreuve à l'autre. $X$ compte alors le nombre de succès sur les $n$ épreuves.",
           ],
         },
         {
@@ -665,8 +666,8 @@ export const variablesAleatoires: ChapterContent = {
           label: 'Manipule toi-même : la fréquence se stabilise',
           caption:
             'Chaque lancer est une épreuve de Bernoulli. Lance la pièce ou le dé par paquets de 10, ' +
-            '100 ou 1 000 : la fréquence des succès se resserre autour de p (loi des grands nombres ' +
-            'de Jacques Bernoulli). C’est pourquoi on attend environ n × p succès en n épreuves : ' +
+            '100 ou 1 000. La fréquence des succès se resserre autour de p : c’est la loi des grands nombres ' +
+            'de Jacques Bernoulli. C’est pourquoi on attend environ n × p succès en n épreuves : ' +
             'E(X) = np.',
         },
         {
@@ -674,17 +675,17 @@ export const variablesAleatoires: ChapterContent = {
           titre: 'Un mathématicien, toute une famille de savants',
           text:
             'Le mathématicien suisse **Jacob Bernoulli** (1655–1705) est le premier à ' +
-            'étudier systématiquement ce type d\'épreuve répétée — on parle encore ' +
+            'étudier en détail ce type d\'épreuve répétée. On parle encore ' +
             'aujourd\'hui d\'« épreuve de Bernoulli » et de « schéma de Bernoulli » en son ' +
-            'honneur. Son travail majeur, Ars Conjectandi (« L\'art de conjecturer »), ne ' +
-            'paraît qu\'en 1713, huit ans après sa mort, publié par son neveu. Il y ' +
-            'démontre aussi la **loi des grands nombres** : plus tu répètes une épreuve de ' +
+            'honneur. Son grand livre, Ars Conjectandi (« L\'art de conjecturer »), ne ' +
+            'paraît qu\'en 1713, huit ans après sa mort. C\'est son neveu qui le publie. Il y ' +
+            'démontre aussi la **loi des grands nombres**. Plus tu répètes une épreuve de ' +
             'Bernoulli, plus la fréquence observée de succès se rapproche de la ' +
-            'probabilité théorique $p$ — un résultat qui justifie, encore aujourd\'hui, ' +
-            'pourquoi on peut estimer une probabilité inconnue en comptant des fréquences ' +
-            'sur un grand nombre d\'essais. Jacob n\'est que le premier d\'une dynastie : ' +
-            'les Bernoulli comptent au moins huit mathématiciens notables sur trois ' +
-            'générations, dont son frère Johann et son neveu Daniel.',
+            'probabilité $p$. Ce résultat explique pourquoi on peut estimer ' +
+            'une probabilité inconnue en comptant des fréquences ' +
+            'sur un grand nombre d\'essais. Jacob n\'est que le premier d\'une grande famille : ' +
+            'les Bernoulli comptent au moins huit mathématiciens connus sur trois ' +
+            'générations. Parmi eux, son frère Johann et son neveu Daniel.',
           image: {
             src: '/images/historique/bernoulli.jpg',
             alt: 'Portrait de Jacob Bernoulli',
@@ -697,7 +698,7 @@ export const variablesAleatoires: ChapterContent = {
           items: [
             '$P(X=k) = C_n^k\\times p^k\\times(1-p)^{n-k}$ pour $k=0, 1, \\ldots, n$',
             '$E(X) = n\\times p$, $V(X) = n\\times p\\times(1-p)$ et $\\sigma(X) = \\sqrt{n\\times p\\times(1-p)}$',
-            "$p$ (succès) porte l'exposant $k$ ; $(1-p)$ (échec) porte l'exposant $n-k$ — jamais l'inverse ! Le coefficient $C_n^k$ compte les différentes positions possibles des $k$ succès parmi les $n$ épreuves — jamais optionnel dès que $0<k<n$.",
+            "$p$ (succès) porte l'exposant $k$ ; $(1-p)$ (échec) porte l'exposant $n-k$. Jamais l'inverse ! Le coefficient $C_n^k$ compte les positions possibles des $k$ succès parmi les $n$ épreuves. Il est obligatoire dès que $0<k<n$.",
           ],
         },
         {
@@ -706,11 +707,11 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Une joueuse réussit un tir avec la probabilité $0{,}4$ ; elle tire 5 fois, ses tirs étant indépendants, et $X$ compte ses tirs réussis. Établis la loi de probabilité complète de $X$, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
+              text: "**Énoncé.** Une joueuse réussit un tir avec la probabilité $0{,}4$. Elle tire 5 fois, et ses tirs sont indépendants. $X$ compte ses tirs réussis. Établis la loi de probabilité complète de $X$, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
             },
             {
               kind: 'para',
-              text: "$X$ suit la loi $\\mathcal{B}(5\\,;0{,}4)$ (5 épreuves indépendantes, 2 issues, $p=0{,}4$ constant). La formule donne chaque $P(X=k)$ ; la dernière colonne cumule :",
+              text: "$X$ suit la loi $\\mathcal{B}(5\\,;0{,}4)$ (5 épreuves indépendantes, 2 issues, $p=0{,}4$ constant). La formule donne chaque $P(X=k)$. La dernière colonne fait les cumuls (on additionne au fur et à mesure) :",
             },
             {
               kind: 'featureTable',
@@ -741,12 +742,12 @@ export const variablesAleatoires: ChapterContent = {
                 yAxisLabel: 'P(X = k)',
                 footnote: 'E(X) = n × p = 2',
                 caption:
-                  "Distribution de $\\mathcal{B}(5\\,;0{,}4)$ : le sommet est décalé vers la gauche ($k=2$, car $p<0{,}5$) et la queue s'étire vers la droite ; $E(X)=n\\times p=2$ tombe ici exactement sur une valeur entière.",
+                  "Distribution de $\\mathcal{B}(5\\,;0{,}4)$. Le sommet est décalé vers la gauche ($k=2$, car $p<0{,}5$). Les petites barres du bord s'étirent vers la droite. Ici, $E(X)=n\\times p=2$ tombe exactement sur une valeur entière.",
               },
             },
             {
               kind: 'para',
-              text: "Détail du calcul pour $k=2$ : $P(X=2)=C_5^2\\times0{,}4^2\\times0{,}6^3$ $=10\\times0{,}16\\times0{,}216=0{,}3456$. Oublie $C_5^2=10$ et tu obtiens $0{,}4^2\\times0{,}6^3=0{,}03456$ — dix fois trop petit !",
+              text: "Détail du calcul pour $k=2$ : $P(X=2)=C_5^2\\times0{,}4^2\\times0{,}6^3$ $=10\\times0{,}16\\times0{,}216=0{,}3456$. Si tu oublies $C_5^2=10$, tu obtiens $0{,}4^2\\times0{,}6^3=0{,}03456$ : dix fois trop petit !",
             },
             { kind: 'para', text: '$E(X)=5\\times0{,}4=2$ ; $V(X) = 5\\times0{,}4\\times0{,}6 = 1{,}2$ et $\\sigma(X) = \\sqrt{1{,}2} \\approx 1{,}095$' },
           ],
@@ -756,8 +757,8 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'binomiale-positions-widget',
           label: 'Manipule toi-même : la loi binomiale complète',
           caption:
-            'Rappel de [[6e-6h/probabilites#probabilitesproblemes]] : fais glisser n et p, choisis k, et compare le calcul juste aux ' +
-            'deux pièges (oublier les positions, additionner les p). Règle n = 5 et p = 0,4 pour ' +
+            'Rappel de [[6e-6h/probabilites#probabilitesproblemes]]. Fais glisser n et p, choisis k, et compare le calcul juste aux ' +
+            'deux pièges : oublier les positions, additionner les p. Règle n = 5 et p = 0,4 pour ' +
             'retrouver la loi de l’exemple ci-dessus, avec P(X = 2) = 0,3456.',
         },
         {
@@ -824,20 +825,20 @@ export const variablesAleatoires: ChapterContent = {
           items: [
             '« Exactement $k$ », « aucun » ou « tous » → un seul terme.',
             '« Au moins $k$ » ou « au plus $k$ » avec peu de termes → somme directe.',
-            "« Au moins $k$ » ou « au plus $k$ » avec beaucoup de termes → passe par le complément : $P(X\\geq1)=1-P(X=0)$ $=1-0{,}07776=0{,}92224$ — bien plus rapide qu'une somme de 5 termes !",
+            "« Au moins $k$ » ou « au plus $k$ » avec beaucoup de termes → passe par le complément (l'événement contraire). Exemple : $P(X\\geq1)=1-P(X=0)$ $=1-0{,}07776=0{,}92224$. C'est bien plus rapide qu'une somme de 5 termes !",
           ],
         },
         {
           kind: 'attention',
           label: 'Le mauvais partenaire de complément',
-          text: "Le complément de « au moins 1 succès », c'est « aucun succès » ($X=0$), **jamais** « tous des succès » ($X=5$) ! $1-P(X=5)=1-0{,}01024=0{,}98976$ serait une réponse fausse, même si elle a l'air plausible. Identifie toujours le seuil exact avant de choisir le complément : le contraire de « au moins $k$ » est « au plus $k-1$ », le contraire de « au plus $k$ » est « au moins $k+1$ ».",
+          text: "Le complément de « au moins 1 succès », c'est « aucun succès » ($X=0$). Ce n'est **jamais** « tous des succès » ($X=5$) ! $1-P(X=5)=1-0{,}01024=0{,}98976$ serait une réponse fausse, même si elle a l'air juste. Repère toujours le seuil exact avant de choisir le complément. Le contraire de « au moins $k$ » est « au plus $k-1$ ». Le contraire de « au plus $k$ » est « au moins $k+1$ ».",
         },
         { kind: 'subheading', text: 'Trouver n — résolution par logarithme' },
         {
           kind: 'intuition',
           label: 'Pourquoi n finit toujours par suffire',
           text:
-            "Même un événement très rare finit presque toujours par arriver, si tu répètes l'épreuve assez de fois. Un gain de loterie a une chance infime à chaque tirage — mais joue des milliers de fois, et la probabilité de gagner au moins une fois grimpe vers 1. C'est exactement ce que calcule cette section : à partir de quel nombre d'épreuves $n$ un événement rare devient-il presque certain ?",
+            "Même un événement très rare finit presque toujours par arriver, si tu répètes l'épreuve assez de fois. Un gain de loterie a une chance minuscule à chaque tirage. Mais joue des milliers de fois, et la probabilité de gagner au moins une fois grimpe vers 1. C'est exactement ce que calcule ce point : à partir de quel nombre d'épreuves $n$ un événement rare devient-il presque certain ?",
         },
         {
           kind: 'methode',
@@ -850,7 +851,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: "Le sens de l'inégalité s'inverse",
-          text: "$\\ln(1-p)$ est **toujours négatif** (car $0<1-p<1$) : diviser les deux membres d'une inégalité par un nombre négatif inverse son sens. C'est pour ça que l'inégalité finale utilise $>$ alors que la ligne d'avant utilisait $<$ — oublier cette inversion est **le** piège de ce type d'exercice !",
+          text: "$\\ln(1-p)$ est **toujours négatif** (car $0<1-p<1$). Or diviser les deux côtés d'une inégalité par un nombre négatif inverse son sens. C'est pour ça que l'inégalité finale utilise $>$, alors que la ligne d'avant utilisait $<$. Oublier cette inversion est **le** piège de ce type d'exercice !",
         },
         {
           kind: 'exempleLibre',
@@ -863,7 +864,7 @@ export const variablesAleatoires: ChapterContent = {
             { kind: 'para', text: '$n > \\dfrac{\\ln(0{,}1)}{\\ln(0{,}9)} \\approx 21{,}85 \\implies n=22$' },
             {
               kind: 'para',
-              text: "Vérifions : $n=21$ ne suffit pas — $0{,}9^{21}\\approx0{,}109>0{,}1$, donc $P(\\text{au moins 1})\\approx0{,}891<0{,}9$. $n=22$ suffit — $0{,}9^{22}\\approx0{,}0985<0{,}1$, donc $P(\\text{au moins 1})\\approx0{,}9015>0{,}9$.",
+              text: "Vérifions : $n=21$ ne suffit pas, car $0{,}9^{21}\\approx0{,}109>0{,}1$, donc $P(\\text{au moins 1})\\approx0{,}891<0{,}9$. $n=22$ suffit, car $0{,}9^{22}\\approx0{,}0985<0{,}1$, donc $P(\\text{au moins 1})\\approx0{,}9015>0{,}9$.",
             },
             {
               kind: 'illustration',
@@ -891,7 +892,7 @@ export const variablesAleatoires: ChapterContent = {
                 xAxisLabel: 'n',
                 yAxisLabel: 'P(au moins 1)',
                 caption:
-                  'Probabilité d\'au moins un succès en fonction de $n$, pour $p=0{,}1$ : les points franchissent le seuil $0{,}9$ (pointillés) entre $n=21$ ($0{,}891$, encore en dessous) et $n=22$ ($0{,}9015$, déjà au-dessus).',
+                  'Probabilité d\'au moins un succès en fonction de $n$, pour $p=0{,}1$. Les points passent le seuil $0{,}9$ (pointillés) entre $n=21$ ($0{,}891$, encore en dessous) et $n=22$ ($0{,}9015$, déjà au-dessus).',
               },
             },
           ],
@@ -902,11 +903,11 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "Soit $0<p<1$ et $0<s<1$. $1-(1-p)^n>s\\iff(1-p)^n<1-s$ — **on isole la puissance** (les deux membres sont positifs).",
+              text: "Prends $0<p<1$ et $0<s<1$. $1-(1-p)^n>s\\iff(1-p)^n<1-s$ — **on isole la puissance** (les deux côtés sont positifs).",
             },
             {
               kind: 'para',
-              text: '$\\iff n\\ln(1-p)<\\ln(1-s)$ — **ln est strictement croissante sur** $]0\\,;+\\infty[$**, et** $\\ln(a^n)=n\\ln a$.',
+              text: '$\\iff n\\ln(1-p)<\\ln(1-s)$ — **ln est croissante sur** $]0\\,;+\\infty[$ **(elle monte sans jamais stagner), et** $\\ln(a^n)=n\\ln a$.',
             },
             {
               kind: 'para',
@@ -914,14 +915,14 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Comme $(1-p)^n$ diminue quand $n$ augmente, la condition reste vraie pour tout $n$ plus grand : le plus petit entier qui convient est le plus petit entier **strictement** supérieur à $\\dfrac{\\ln(1-s)}{\\ln(1-p)}$.",
+              text: "$(1-p)^n$ diminue quand $n$ augmente. Donc la condition reste vraie pour tout $n$ plus grand. Le plus petit entier qui convient est le plus petit entier **plus grand que** $\\dfrac{\\ln(1-s)}{\\ln(1-p)}$ (jamais égal).",
             },
           ],
         },
         {
           kind: 'astuce',
           label: 'Toujours vérifier n − 1 juste en dessous',
-          text: "Le calcul par logarithme donne une valeur décimale (ici $21{,}85$). Le bon réflexe : recalcule $P$ pour $n=22$ (doit dépasser le seuil) et pour $n=21$ (doit encore être en dessous), pour confirmer que 22 est vraiment le plus petit entier qui convient. Ce chapitre demande « **dépasse** le seuil » ($>$) ; en probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), on cherche « **au moins** $0{,}95$ » ($\\geq$) : les deux donnent le même $n$, sauf si $\\dfrac{\\ln(1-s)}{\\ln(1-p)}$ tombe pile sur un entier.",
+          text: "Le calcul par logarithme donne un nombre à virgule (ici $21{,}85$). Le bon réflexe : recalcule $P$ pour $n=22$, qui doit dépasser le seuil. Recalcule-la aussi pour $n=21$, qui doit encore être en dessous. Tu confirmes alors que 22 est vraiment le plus petit entier qui convient. Ce chapitre demande « **dépasse** le seuil » ($>$). En probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), on cherche « **au moins** $0{,}95$ » ($\\geq$). Les deux donnent le même $n$, sauf si $\\dfrac{\\ln(1-s)}{\\ln(1-p)}$ tombe pile sur un entier.",
         },
         {
           kind: 'application',
@@ -948,22 +949,22 @@ export const variablesAleatoires: ChapterContent = {
               yAxisLabel: 'P(X = k)',
               footnote: 'P(X ≤ 5) ≈ 0,787 : barres vertes',
               caption:
-                'La loi binomiale $\\mathcal{B}(200\\,;0{,}02)$, regroupée par paires de valeurs de $k$ : ' +
-                'les barres vertes ($k\\leq5$, le seuil de tolérance) cumulent $P(X\\leq5)\\approx0{,}787$, ' +
-                'soit environ 78,7 % — la décision « accepter ou rejeter le lot » revient à additionner ' +
-                'les barres vertes. La loi de Poisson de paramètre $\\lambda=200\\times0{,}02=4$ (§ 8) ' +
-                'donne presque la même valeur, $0{,}785$, avec des calculs bien plus courts.',
+                'La loi binomiale $\\mathcal{B}(200\\,;0{,}02)$, regroupée par paires de valeurs de $k$. ' +
+                'Les barres vertes ($k\\leq5$, le seuil de tolérance) cumulent $P(X\\leq5)\\approx0{,}787$, ' +
+                'soit environ 78,7 %. Pour décider « accepter ou rejeter le lot », on additionne ' +
+                'les barres vertes. La loi de Poisson de paramètre $\\lambda=200\\times0{,}02=4$ (point 8) ' +
+                'donne presque la même valeur, $0{,}785$. Ses calculs sont bien plus courts.',
             },
           ],
           text:
             'Sur une chaîne de fabrication, chaque pièce produite a une probabilité $p$ ' +
-            'constante d\'être défectueuse, indépendamment des autres — exactement les 4 ' +
+            'constante d\'être défectueuse, indépendamment des autres. Ce sont exactement les 4 ' +
             'conditions du schéma de Bernoulli. Le nombre de pièces défectueuses $X$ dans ' +
             'un lot de $n$ pièces suit donc une **loi binomiale** $\\mathcal{B}(n\\,;p)$. Un service ' +
-            'qualité l\'utilise directement : si $p=0{,}02$ (2 % de défauts) et qu\'un lot ' +
-            'compte $n=200$ pièces, $P(X\\leq5)$ donne la probabilité que le lot reste sous ' +
-            'un seuil de tolérance accepté par le client — un contrôle qui sert à décider ' +
-            'd\'accepter ou de rejeter tout le lot, sans avoir à inspecter chaque pièce une ' +
+            'qualité l\'utilise directement. Prenons $p=0{,}02$ (2 % de défauts) et un lot ' +
+            'de $n=200$ pièces. $P(X\\leq5)$ donne la probabilité que le lot reste sous ' +
+            'un seuil de tolérance accepté par le client. Ce contrôle sert à décider ' +
+            'd\'accepter ou de rejeter tout le lot, sans inspecter chaque pièce une ' +
             'par une.',
           domaines: ['Industrie', 'Contrôle qualité'],
         },
@@ -971,7 +972,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'entrainement',
           title: 'Loi binomiale',
           generatorId: '6gen50',
-          description: ['Reconnais un schéma de Bernoulli (ou la condition qui échoue), construis la loi complète avec son diagramme, calcule E, V et σ, et résous un « trouver n ».'],
+          description: ['Reconnais un schéma de Bernoulli (ou la condition qui manque). Construis la loi complète avec son diagramme, calcule E, V et σ, et résous un « trouver n ».'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 50. Loi binomiale »',
         },
@@ -1007,7 +1008,7 @@ export const variablesAleatoires: ChapterContent = {
         { kind: 'video', title: 'Variable aléatoire continue et densité de probabilité', youtubeId: '8GrFoKV_Y_0' },
         {
           kind: 'para',
-          text: "Jusqu'ici, une variable aléatoire prenait des valeurs qu'on pouvait numéroter une à une. Mais si la valeur observée peut être **n'importe quel réel d'un intervalle** — la graduation exacte où s'arrête une aiguille, la masse exacte d'un sachet de sucre — la probabilité qu'elle tombe pile sur une valeur précise est nulle ! Sinon, la somme des probabilités serait infinie, jamais égale à 1. On ne peut donc plus définir une loi valeur par valeur comme pour une variable discrète : on n'attribue une probabilité qu'à des événements définis par un **intervalle**.",
+          text: "Jusqu'ici, une variable aléatoire prenait des valeurs qu'on pouvait numéroter une à une. Mais la valeur observée peut aussi être **n'importe quel réel d'un intervalle**. Pense à la graduation exacte où s'arrête une aiguille, ou à la masse exacte d'un sachet de sucre. Alors, la probabilité qu'elle tombe pile sur une valeur précise est nulle ! Sinon, la somme des probabilités serait infinie, jamais égale à 1. On ne peut donc plus définir une loi valeur par valeur, comme pour une variable discrète. On donne une probabilité seulement aux événements définis par un **intervalle**.",
         },
         {
           kind: 'definition',
@@ -1020,14 +1021,14 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Densité de probabilité',
           items: [
-            "La **densité de probabilité** d'une variable aléatoire $X$ (dont les valeurs possibles forment un intervalle $[u\\,;v]$ de $\\mathbb{R}$) est une fonction $f$ définie, continue et positive sur $[u\\,;v]$, telle que :",
+            "Prends une variable aléatoire $X$ dont les valeurs possibles forment un intervalle $[u\\,;v]$ de $\\mathbb{R}$. Sa **densité de probabilité** est une fonction $f$ définie, continue et positive sur $[u\\,;v]$, telle que :",
             '$\\displaystyle\\int_u^v f(t)\\,dt = 1$ ;',
             'et, pour tout intervalle $[a\\,;b]$ contenu dans $[u\\,;v]$ : $\\displaystyle P(a\\leq X\\leq b) = \\int_a^b f(t)\\,dt$.',
           ],
         },
         {
           kind: 'para',
-          text: "La probabilité que $X$ tombe dans un intervalle $[a\\,;b]$, c'est donc l'**aire sous la courbe** de $f$, entre les droites $x=a$ et $x=b$ — jamais la simple valeur $f(t)$ lue en un point !",
+          text: "La probabilité que $X$ tombe dans un intervalle $[a\\,;b]$, c'est donc l'**aire sous la courbe** de $f$. Cette aire est prise entre les droites $x=a$ et $x=b$. Ce n'est jamais la simple valeur $f(t)$ lue en un point !",
         },
         {
           kind: 'illustration',
@@ -1047,14 +1048,14 @@ export const variablesAleatoires: ChapterContent = {
             xAxisLabel: 't',
             yAxisLabel: 'f(t)',
             caption:
-              "Densité de probabilité $f$ sur $[u\\,;v]$ : l'aire totale sous la courbe vaut toujours 1, et l'aire de la zone teintée, entre $a$ et $b$, vaut exactement $P(a\\leq X\\leq b)$.",
+              "Densité de probabilité $f$ sur $[u\\,;v]$ : l'aire totale sous la courbe vaut toujours 1. L'aire de la zone teintée, entre $a$ et $b$, vaut exactement $P(a\\leq X\\leq b)$.",
           },
         },
         {
           kind: 'definition',
           label: "Fonction de répartition d'une variable aléatoire continue",
           items: [
-            "La **fonction de répartition** d'une variable continue $X$ est encore $F(x)=P(X\\leq x)$ — exactement la même définition que dans le cas discret. Mais son graphique change de nature : une courbe continue et croissante, plus du tout un escalier ! Pour $x$ dans $[u\\,;v]$ : $F(x)=\\displaystyle\\int_u^x f(t)\\,dt$ ; $F(x)=0$ avant $u$ et $F(x)=1$ après $v$.",
+            "La **fonction de répartition** d'une variable continue $X$ est encore $F(x)=P(X\\leq x)$. C'est exactement la même définition que dans le cas discret. Mais son graphique change : c'est une courbe continue et croissante, plus du tout un escalier ! Pour $x$ dans $[u\\,;v]$ : $F(x)=\\displaystyle\\int_u^x f(t)\\,dt$ ; $F(x)=0$ avant $u$ et $F(x)=1$ après $v$.",
           ],
         },
         { kind: 'subheading', text: 'Propriétés de la fonction de répartition et de la densité' },
@@ -1074,7 +1075,7 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'densite-repartition-widget',
           label: 'Manipule toi-même : densité et fonction de répartition',
           caption:
-            'Choisis une densité sur [0 ; 6] et déplace a et b : l’aire sous f entre a et b est la ' +
+            'Choisis une densité sur [0 ; 6] et déplace a et b. L’aire sous f entre a et b est la ' +
             'longueur du segment F(b) − F(a) sur le graphique de F. La tangente à F en b a pour pente ' +
             'f(b), car F′ = f. Fais a = b : l’aire devient nulle, P(X = a) = 0. La parabole est celle ' +
             'de la figure ci-dessus.',
@@ -1084,14 +1085,14 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'fonction-aire-widget',
           label: 'Manipule toi-même : la fonction aire (rappel)',
           caption:
-            'Rappel du chapitre « Intégrales et primitives » : l’aire sous f de a à x définit une ' +
-            'fonction A dont la dérivée est f. C’est le lien entre la densité et la fonction de ' +
-            'répartition : F(x) est l’aire sous la densité à gauche de x, donc F′ = f.',
+            'Rappel du chapitre « Intégrales et primitives ». L’aire sous f de a à x définit une ' +
+            'fonction A, et la dérivée de A est f. C’est le lien entre la densité et la fonction de ' +
+            'répartition. F(x) est l’aire sous la densité à gauche de x, donc F′ = f.',
         },
         {
           kind: 'astuce',
           label: 'Strict ou large : aucune différence en continu',
-          text: "Puisque $P(X=a)=0$ pour toute valeur isolée, ajouter ou retirer une borne ne change **jamais** la probabilité d'un intervalle : $P(a<X<b)$ et $P(a\\leq X\\leq b)$ valent toujours pareil, $F(b)-F(a)$. C'est l'inverse exact du cas discret, où la valeur frontière $X=k$ pèse un vrai $P(X=k)$ et fait se recouvrir « au moins $k$ » et « au plus $k$ » (§ 1).",
+          text: "On a $P(X=a)=0$ pour toute valeur isolée. Donc ajouter ou retirer une borne ne change **jamais** la probabilité d'un intervalle. $P(a<X<b)$ et $P(a\\leq X\\leq b)$ valent toujours pareil : $F(b)-F(a)$. C'est l'inverse du cas discret. Là, la valeur frontière $X=k$ pèse un vrai $P(X=k)$. Elle fait se recouvrir « au moins $k$ » et « au plus $k$ » (point 1).",
         },
         {
           kind: 'exempleLibre',
@@ -1099,7 +1100,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "Soit $u\\leq a<b\\leq v$. L'événement « $X\\leq b$ » est la réunion des événements incompatibles « $X\\leq a$ » et « $a<X\\leq b$ », donc $F(b)=F(a)+P(a<X\\leq b)$ — **probabilité d'une réunion d'événements incompatibles**.",
+              text: "Prends $u\\leq a<b\\leq v$. L'événement « $X\\leq b$ » est la réunion des événements « $X\\leq a$ » et « $a<X\\leq b$ ». Ces deux événements sont incompatibles : ils ne peuvent pas arriver ensemble. Donc $F(b)=F(a)+P(a<X\\leq b)$ — **probabilité d'une réunion d'événements incompatibles**.",
             },
             {
               kind: 'para',
@@ -1107,7 +1108,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Pour tout $h>0$ : « $X=a$ » est inclus dans « $a-h<X\\leq a$ », donc $0\\leq P(X=a)\\leq F(a)-F(a-h)$ — **une probabilité est croissante pour l'inclusion**.",
+              text: "Pour tout $h>0$ : « $X=a$ » est inclus dans « $a-h<X\\leq a$ », donc $0\\leq P(X=a)\\leq F(a)-F(a-h)$ — **un événement plus petit a une probabilité plus petite (ou égale)**.",
             },
             {
               kind: 'para',
@@ -1120,7 +1121,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Une densité inconnue à une constante près',
           items: [
-            "Une densité doit être **positive** sur $[u\\,;v]$ et d'aire totale **1** : si $f(t)=k\\,g(t)$, on calcule $\\displaystyle\\int_u^v k\\,g(t)\\,dt$ par une primitive et on résout « $=1$ » pour trouver $k$.",
+            "Une densité doit être **positive** sur $[u\\,;v]$ et d'aire totale **1**. Si $f(t)=k\\,g(t)$, on calcule $\\displaystyle\\int_u^v k\\,g(t)\\,dt$ par une primitive. Puis on résout « $=1$ » pour trouver $k$.",
             "Ensuite, $P(a\\leq X\\leq b)=\\displaystyle\\int_a^b f(t)\\,dt$ (en coupant aux bornes $u$ et $v$ si l'intervalle déborde), $E(X)=\\displaystyle\\int_u^v t\\,f(t)\\,dt$, et $F(x)=\\displaystyle\\int_u^x f(t)\\,dt$ pour $x$ dans $[u\\,;v]$.",
           ],
         },
@@ -1170,7 +1171,7 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'piege',
-          text: "$f(1)=0{,}5$ n'est **pas** la probabilité que $X$ vaille 1 (elle est nulle) : une densité peut même dépasser 1 sur un petit intervalle. Seule une **aire** sous la courbe est une probabilité.",
+          text: "$f(1)=0{,}5$ n'est **pas** la probabilité que $X$ vaille 1 : cette probabilité est nulle. Une densité peut même dépasser 1 sur un petit intervalle. Seule une **aire** sous la courbe est une probabilité.",
         },
         {
           kind: 'methode',
@@ -1195,24 +1196,24 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'rectangle-valeur-moyenne-widget',
           label: 'Manipule toi-même : la valeur moyenne d’une fonction (rappel)',
           caption:
-            'Rappel du chapitre « Intégrales et primitives » : la valeur moyenne de f sur [a ; b] est ' +
-            'la hauteur du rectangle de même aire. Pour une densité, l’aire totale vaut 1 : sa valeur ' +
-            'moyenne sur [u ; v] vaut donc 1/(v − u), la hauteur de la densité uniforme (section 5). ' +
-            'Attention : E(X) n’est pas cette valeur moyenne, c’est la moyenne des valeurs t ' +
+            'Rappel du chapitre « Intégrales et primitives ». La valeur moyenne de f sur [a ; b] est ' +
+            'la hauteur du rectangle de même aire. Pour une densité, l’aire totale vaut 1. Sa valeur ' +
+            'moyenne sur [u ; v] vaut donc 1/(v − u) : c’est la hauteur de la densité uniforme (point 5). ' +
+            'Attention : E(X) n’est pas cette valeur moyenne. C’est la moyenne des valeurs t, ' +
             'pondérées par f(t).',
         },
         {
           kind: 'intuition',
           label: 'Le même écart-type qu’en statistique descriptive',
           text:
-            "Tu as déjà rencontré la moyenne et l'écart-type d'une série de données, en statistique descriptive. L'idée ne change pas ici : $E(X)$ reste une moyenne, $\\sigma(X)$ reste une mesure de dispersion autour de cette moyenne. Seul l'outil de calcul change — une somme devient une intégrale, parce que $X$ prend maintenant toutes les valeurs d'un intervalle, qu'on ne peut plus énumérer.",
+            "Tu as déjà rencontré la moyenne et l'écart-type d'une série de données, en statistique descriptive. L'idée ne change pas ici. $E(X)$ reste une moyenne, et $\\sigma(X)$ mesure toujours la dispersion autour de cette moyenne. Seul l'outil de calcul change : une somme devient une intégrale. En effet, $X$ prend maintenant toutes les valeurs d'un intervalle, qu'on ne peut plus lister une par une.",
         },
         {
           kind: 'entrainement',
           title: 'Fonction de répartition',
           generatorId: '6gen112',
           description: [
-            "Construis l'escalier d'une loi discrète et calcule des probabilités d'intervalles (attention aux bornes), ou reconnais la fonction de répartition d'une variable continue, puis P(X ≤ a), P(a < X < b) et la densité f = F′.",
+            "Construis l'escalier d'une loi discrète et calcule des probabilités d'intervalles (attention aux bornes). Ou reconnais la fonction de répartition d'une variable continue. Calcule alors P(X ≤ a), P(a < X < b) et la densité f = F′.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 112. Fonction de répartition »',
@@ -1222,7 +1223,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Densité de probabilité',
           generatorId: '6gen113',
           description: [
-            "Trouve k pour que l'aire sous la densité vaille 1, puis calcule des probabilités comme des aires (densité tracée) ou par une primitive, et l'espérance.",
+            "Trouve k pour que l'aire sous la densité vaille 1. Puis calcule des probabilités comme des aires (densité tracée) ou par une primitive, et l'espérance.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 113. Densité de probabilité »',
@@ -1257,7 +1258,7 @@ export const variablesAleatoires: ChapterContent = {
         { kind: 'video', title: 'Discrète ou continue ? Loi uniforme continue', youtubeId: 'bmZ2Q-zl-F4' },
         {
           kind: 'para',
-          text: 'Les deux familles partagent exactement les mêmes notions — loi, fonction de répartition, espérance, variance, écart-type — mais chacune les porte avec un outil différent : une somme pondérée en discret, une intégrale en continu.',
+          text: 'Les deux familles ont exactement les mêmes notions : loi, fonction de répartition, espérance, variance, écart-type. Mais chacune les calcule avec un outil différent : une somme pondérée en discret, une intégrale en continu.',
         },
         {
           kind: 'featureTable',
@@ -1282,7 +1283,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'astuce',
           label: "Passer d'une colonne à l'autre : deux substitutions",
-          text: "Chaque formule continue se lit comme sa jumelle discrète, en remplaçant $\\sum$ par $\\int$ et la probabilité ponctuelle $p_i=P(X=x_i)$ par $f(t)\\,dt$. L'espérance reste toujours une moyenne pondérée par le poids de probabilité — jamais une moyenne simple des valeurs possibles ! Seul l'écart-type s'écrit à l'identique dans les 2 colonnes : $\\sigma(X)=\\sqrt{V(X)}$, quelle que soit la nature de la variable.",
+          text: "Chaque formule continue se lit comme sa jumelle discrète. On remplace $\\sum$ par $\\int$, et la probabilité d'une valeur $p_i=P(X=x_i)$ par $f(t)\\,dt$. L'espérance reste toujours une moyenne pondérée par les probabilités, jamais une moyenne simple des valeurs possibles ! Seul l'écart-type s'écrit de la même façon dans les 2 colonnes : $\\sigma(X)=\\sqrt{V(X)}$, que la variable soit discrète ou continue.",
         },
         {
           kind: 'methode',
@@ -1290,7 +1291,7 @@ export const variablesAleatoires: ChapterContent = {
           items: [
             "**Compte-t-on** quelque chose (des personnes, des pannes, des succès, des points) ? Les valeurs sont des nombres qu'on peut numéroter : la variable est **discrète**. On calcule avec des **sommes**, et $P(X=a)$ peut être non nulle.",
             "**Mesure-t-on** une grandeur (un temps, une longueur, une masse, un angle) qui peut prendre toutes les valeurs d'un intervalle ? La variable est **continue**. On calcule avec des **intégrales**, et $P(X=a)=0$.",
-            "Un comptage **sans maximum** (le nombre d'appels en une heure : 0, 1, 2, …, sans borne) reste discret : ses valeurs se numérotent. Une mesure **arrondie** (une taille notée au centimètre près) donne une variable discrète si l'on travaille sur les valeurs arrondies, alors que la grandeur mesurée elle-même est continue.",
+            "Un comptage **sans maximum** (le nombre d'appels en une heure : 0, 1, 2, …, sans borne) reste discret : ses valeurs se numérotent. Une mesure **arrondie** (une taille notée au centimètre près) donne une variable discrète, si l'on travaille sur les valeurs arrondies. Mais la grandeur mesurée elle-même est continue.",
           ],
         },
         {
@@ -1299,18 +1300,18 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Pour chacune des variables suivantes, dis si elle est discrète ou continue, et précise l'outil de calcul d'une probabilité (somme ou intégrale) : le nombre d'appels reçus par un standard en une heure ; le temps d'attente à un guichet ; le nombre de « pile » en 10 lancers d'une pièce ; la masse d'une pomme prise au hasard ; la note entière (sur 20) d'un élève ; l'angle où s'arrête une roue de loterie.",
+              text: "**Énoncé.** Pour chacune des variables suivantes, dis si elle est discrète ou continue. Précise aussi l'outil de calcul d'une probabilité (somme ou intégrale). (1) Le nombre d'appels reçus par un standard en une heure. (2) Le temps d'attente à un guichet. (3) Le nombre de « pile » en 10 lancers d'une pièce. (4) La masse d'une pomme prise au hasard. (5) La note entière (sur 20) d'un élève. (6) L'angle où s'arrête une roue de loterie.",
             },
             {
               kind: 'featureTable',
               headers: ['Variable', 'Nature, outil', 'Remarque'],
               rows: [
-                ['Appels en une heure', 'discrète, somme', 'valeurs 0, 1, 2, … sans maximum (Poisson, § 8)'],
+                ['Appels en une heure', 'discrète, somme', 'valeurs 0, 1, 2, … sans maximum (Poisson, point 8)'],
                 ["Temps d'attente", 'continue, intégrale', '$P(X=3)=0$'],
-                ['« Pile » en 10 lancers', 'discrète, somme', 'valeurs 0 à 10 (binomiale, § 2)'],
-                ["Masse d'une pomme", 'continue, intégrale', 'souvent une loi normale (§ 6)'],
+                ['« Pile » en 10 lancers', 'discrète, somme', 'valeurs 0 à 10 (binomiale, point 2)'],
+                ["Masse d'une pomme", 'continue, intégrale', 'souvent une loi normale (point 6)'],
                 ['Note entière sur 20', 'discrète, somme', '21 valeurs possibles'],
-                ["Angle d'arrêt de la roue", 'continue, intégrale', 'uniforme sur $[0\\,;360]$ (§ 5)'],
+                ["Angle d'arrêt de la roue", 'continue, intégrale', 'uniforme sur $[0\\,;360]$ (point 5)'],
               ],
             },
           ],
@@ -1320,7 +1321,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Discrète ou continue ?',
           generatorId: '6gen114',
           description: [
-            "Classe la variable d'une situation (on compte ou on mesure exactement ?), donne l'ensemble de ses valeurs, puis l'outil de calcul : somme des P(X = k) ou intégrale d'une densité.",
+            "Classe la variable d'une situation : on compte, ou on mesure exactement ? Donne l'ensemble de ses valeurs. Puis donne l'outil de calcul : somme des P(X = k) ou intégrale d'une densité.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 114. Discrète ou continue ? »',
@@ -1356,7 +1357,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Définition',
           items: [
-            "Pour $X$ uniformément réparti sur $[a\\,;b]$, la densité est constante, égale à $\\dfrac{1}{b-a}$. La probabilité d'un intervalle $[c\\,;d]$ contenu dans $[a\\,;b]$ ne dépend alors que de sa **longueur** — jamais de sa position :",
+            "Prends $X$ uniformément réparti sur $[a\\,;b]$ : aucune valeur n'est privilégiée. Sa densité est constante, égale à $\\dfrac{1}{b-a}$. La probabilité d'un intervalle $[c\\,;d]$ contenu dans $[a\\,;b]$ ne dépend alors que de sa **longueur**, jamais de sa position :",
             '$P(c\\leq X\\leq d) = \\dfrac{d-c}{b-a}$',
             '$E(X) = \\dfrac{a+b}{2}$, $V(X) = \\dfrac{(b-a)^2}{12}$ et $\\sigma(X) = \\dfrac{b-a}{\\sqrt{12}}$',
           ],
@@ -1377,7 +1378,7 @@ export const variablesAleatoires: ChapterContent = {
             xAxisLabel: 'x',
             yAxisLabel: 'densité',
             caption:
-              '$X$ uniforme sur $[0\\,;60]$ : les 2 zones teintées ($[10\\,;25]$ et $[35\\,;50]$) ont la même longueur (15) et donc la même probabilité ($0{,}25$), bien qu\'elles occupent des positions différentes.',
+              '$X$ uniforme sur $[0\\,;60]$ : les 2 zones teintées ($[10\\,;25]$ et $[35\\,;50]$) ont la même longueur (15). Elles ont donc la même probabilité ($0{,}25$), même si elles ne sont pas au même endroit.',
           },
         },
         {
@@ -1386,12 +1387,12 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** La trotteuse d'une horloge arrêtée au hasard indique un nombre de secondes $X$, uniforme sur $[0\\,;60]$. Calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
+              text: "**Énoncé.** La trotteuse (l'aiguille des secondes) d'une horloge arrêtée au hasard indique un nombre de secondes $X$, uniforme sur $[0\\,;60]$. Calcule $E(X)$, $V(X)$ et $\\sigma(X)$.",
             },
             { kind: 'para', text: '$E(X) = \\dfrac{0+60}{2} = 30$, $V(X) = \\dfrac{60^2}{12} = 300$ et $\\sigma(X) = \\sqrt{300} \\approx 17{,}32$' },
             {
               kind: 'para',
-              text: '$E(X)=30$ tombe exactement au milieu de $[0\\,;60]$ — normal pour une loi uniforme, toujours symétrique autour du centre de l\'intervalle.',
+              text: '$E(X)=30$ tombe exactement au milieu de $[0\\,;60]$. C\'est normal : une loi uniforme est toujours symétrique autour du centre de l\'intervalle.',
             },
           ],
         },
@@ -1426,7 +1427,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'exemple',
           badge: "temps d'attente d'un bus toutes les 20 minutes",
           formula:
-            "Un bus passe toutes les 20 minutes. Tu arrives à l'arrêt au hasard : ton temps d'attente $X$ (en minutes) suit la loi uniforme sur $[0\\,;20]$. Calcule la probabilité d'attendre au plus 5 minutes, puis plus de 12 minutes, ainsi que $E(X)$ et $\\sigma(X)$.",
+            "Un bus passe toutes les 20 minutes. Tu arrives à l'arrêt au hasard : ton temps d'attente $X$ (en minutes) suit la loi uniforme sur $[0\\,;20]$. Calcule la probabilité d'attendre au plus 5 minutes, puis plus de 12 minutes. Calcule aussi $E(X)$ et $\\sigma(X)$.",
           steps: [
             { tag: 'au plus 5 min', text: '$P(X\\leq5)=\\dfrac{5-0}{20-0}=0{,}25$' },
             { tag: 'plus de 12 min', text: '$P(X>12)=\\dfrac{20-12}{20}=0{,}4$' },
@@ -1439,11 +1440,11 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'exemple',
           badge: 'un intervalle qui déborde de [a ; b]',
           formula:
-            "Un train arrive au hasard entre 7 h 10 et 7 h 30 : le nombre de minutes $X$ après 7 h suit la loi uniforme sur $[10\\,;30]$. Calcule $P(X\\leq15)$, puis la probabilité que le train arrive entre 7 h 20 et 7 h 40. Donne aussi $E(X)$.",
+            "Un train arrive au hasard entre 7 h 10 et 7 h 30. Le nombre de minutes $X$ après 7 h suit la loi uniforme sur $[10\\,;30]$. Calcule $P(X\\leq15)$, puis la probabilité que le train arrive entre 7 h 20 et 7 h 40. Donne aussi $E(X)$.",
           steps: [
             { tag: 'longueur de [a ; b]', text: '$b-a=30-10=20$' },
             { tag: 'P(X ≤ 15)', text: '$P(10\\leq X\\leq15)=\\dfrac{15-10}{20}=0{,}25$ (rien avant 10)' },
-            { tag: 'intervalle coupé', text: '$P(20\\leq X\\leq40)=P(20\\leq X\\leq30)$ $=\\dfrac{10}{20}$ $=0{,}5$ — au-delà de 30, la densité est nulle' },
+            { tag: 'intervalle coupé', text: '$P(20\\leq X\\leq40)=P(20\\leq X\\leq30)$ $=\\dfrac{10}{20}$ $=0{,}5$ : au-delà de 30, la densité est nulle' },
             { tag: 'espérance', text: '$E(X)=\\dfrac{10+30}{2}=20$ (7 h 20)' },
           ],
           result: { tag: 'conclusion', text: '$0{,}25$ ; $0{,}5$ ; $E(X)=20$.' },
@@ -1459,14 +1460,14 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'piege',
-          text: "La variance de la loi uniforme est $\\dfrac{(b-a)^2}{12}$, avec le **carré** : $\\dfrac{b-a}{12}$ n'a même pas la bonne unité (des minutes au lieu de minutes au carré). Et pour un intervalle qui déborde de $[a\\,;b]$, on coupe d'abord aux bornes : une probabilité ne dépasse jamais 1.",
+          text: "La variance de la loi uniforme est $\\dfrac{(b-a)^2}{12}$, avec le **carré**. $\\dfrac{b-a}{12}$ n'a même pas la bonne unité : des minutes, au lieu de minutes au carré. Et pour un intervalle qui déborde de $[a\\,;b]$, on coupe d'abord aux bornes : une probabilité ne dépasse jamais 1.",
         },
         {
           kind: 'entrainement',
           title: 'Loi uniforme continue',
           generatorId: '6gen115',
           description: [
-            "Bus, livreur, panne sur un câble : densité, probabilité (même quand l'intervalle déborde), E(X), V(X) et σ(X) ; ou retrouve a et b à partir de E(X) et V(X).",
+            "Bus, livreur, panne sur un câble : densité, probabilité (même quand l'intervalle déborde), E(X), V(X) et σ(X). Ou retrouve a et b à partir de E(X) et V(X).",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 115. Loi uniforme continue »',
@@ -1506,19 +1507,19 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'intuition',
           label: 'Pourquoi la courbe a cette forme de cloche',
           text:
-            "Pense aux tailles des élèves d'une grande école : peu sont très petits, peu sont très grands, la majorité se regroupe autour d'une taille moyenne. C'est exactement le profil d'une loi normale — une bosse centrée sur $\\mu$, qui s'aplatit progressivement des deux côtés. Plus $\\sigma$ est petit, plus les valeurs sont serrées autour de la moyenne ; plus $\\sigma$ est grand, plus la cloche s'étale.",
+            "Pense aux tailles des élèves d'une grande école. Peu sont très petits, peu sont très grands : la plupart ont une taille proche de la moyenne. C'est exactement le profil d'une loi normale : une bosse centrée sur $\\mu$, qui s'aplatit peu à peu des deux côtés. Plus $\\sigma$ est petit, plus les valeurs sont serrées autour de la moyenne. Plus $\\sigma$ est grand, plus la cloche s'étale.",
         },
         {
           kind: 'definition',
           label: 'Une loi continue, lue par la fonction de répartition Φ',
           items: [
-            "Une variable $X$ suit la **loi normale** $\\mathcal{N}(\\mu\\,;\\sigma)$ de moyenne $\\mu$ et d'**écart-type** $\\sigma$ (le second paramètre est bien l'écart-type $\\sigma$, pas la variance $\\sigma^2$ que certains manuels et calculatrices notent à sa place). C'est une variable aléatoire continue, dont la densité dessine la courbe « en cloche » de Gauss. $P(X=x)$ vaut donc toujours 0 pour un réel $x$ précis — seule une probabilité sur un intervalle a un sens.",
-            "La **loi normale centrée réduite** est $\\mathcal{N}(0\\,;1)$ ; on note $Z$ une variable qui la suit, $\\varphi$ sa densité (la courbe en cloche centrée en 0) et $\\Phi$ sa fonction de répartition : $\\Phi(z)=P(Z\\leq z)$, l'aire sous la cloche à gauche de $z$.",
+            "Une variable $X$ suit la **loi normale** $\\mathcal{N}(\\mu\\,;\\sigma)$ de moyenne $\\mu$ et d'**écart-type** $\\sigma$. Le second paramètre est bien l'écart-type $\\sigma$. Ce n'est pas la variance $\\sigma^2$, que certains manuels et calculatrices notent à sa place. C'est une variable aléatoire continue : sa densité dessine la courbe « en cloche » de Gauss. Donc $P(X=x)$ vaut toujours 0 pour un réel $x$ précis. Seule une probabilité sur un intervalle a un sens.",
+            "La **loi normale centrée réduite** est $\\mathcal{N}(0\\,;1)$ : sa moyenne vaut 0 (centrée) et son écart-type vaut 1 (réduite). On note $Z$ une variable qui la suit, et $\\varphi$ sa densité (la courbe en cloche centrée en 0). On note $\\Phi$ sa fonction de répartition : $\\Phi(z)=P(Z\\leq z)$, l'aire sous la cloche à gauche de $z$.",
           ],
         },
         {
           kind: 'para',
-          text: "Pour information (on ne calcule jamais d'intégrale de cette fonction à la main : c'est le rôle de la table), la densité de $\\mathcal{N}(\\mu\\,;\\sigma)$ est $f(x)=\\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$. Elle est maximale en $x=\\mu$, symétrique par rapport à la droite $x=\\mu$, et plus $\\sigma$ est grand, plus la cloche est basse et étalée (l'aire totale reste 1).",
+          text: "Pour information, la densité de $\\mathcal{N}(\\mu\\,;\\sigma)$ est $f(x)=\\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$. On ne calcule jamais d'intégrale de cette fonction à la main : c'est le rôle de la table. Elle est maximale en $x=\\mu$, et symétrique par rapport à la droite $x=\\mu$. Plus $\\sigma$ est grand, plus la cloche est basse et étalée (l'aire totale reste 1).",
         },
         {
           kind: 'illustration',
@@ -1546,16 +1547,16 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'historique',
           titre: 'Une courbe, trois savants',
           text:
-            "La courbe en cloche apparaît d'abord chez **Abraham de Moivre**, en 1733 : il cherche à " +
-            "calculer des probabilités binomiales pour un très grand nombre de lancers de pièce, et " +
-            "découvre qu'elles suivent de près une courbe en cloche — la première approximation " +
-            "normale de la binomiale, celle du § 7. **Carl Friedrich Gauss** la retrouve en 1809 en " +
-            "étudiant les erreurs de mesure des astronomes : les erreurs se répartissent " +
-            "symétriquement autour de la vraie valeur, les petites étant bien plus fréquentes que les " +
-            "grandes — d'où le nom de « courbe de Gauss ». **Pierre-Simon de Laplace** montre ensuite, " +
-            "dans sa Théorie analytique des probabilités (1812), qu'une somme de très nombreux " +
-            "petits effets indépendants suit presque toujours cette loi : c'est ce qui explique " +
-            "qu'on la rencontre partout, des tailles aux masses de sachets.",
+            "La courbe en cloche apparaît d'abord chez **Abraham de Moivre**, en 1733. Il cherche à " +
+            "calculer des probabilités binomiales pour un très grand nombre de lancers de pièce. Il " +
+            "découvre qu'elles suivent de près une courbe en cloche. C'est la première approximation " +
+            "normale de la binomiale, celle du point 7. **Carl Friedrich Gauss** la retrouve en 1809, en " +
+            "étudiant les erreurs de mesure des astronomes. Les erreurs se répartissent de façon " +
+            "symétrique autour de la vraie valeur. Les petites sont bien plus fréquentes que les " +
+            "grandes. D'où le nom de « courbe de Gauss ». **Pierre-Simon de Laplace** publie ensuite " +
+            "sa Théorie analytique des probabilités (1812). Il y montre qu'une somme de très nombreux " +
+            "petits effets indépendants suit presque toujours cette loi. C'est pourquoi " +
+            "on la rencontre partout, des tailles aux masses de sachets.",
         },
         { kind: 'subheading', text: 'La règle empirique : 68,3 % – 95,4 % – 99,7 %' },
         {
@@ -1569,7 +1570,7 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'para',
-          text: 'On retient les arrondis $68{,}3\\,\\%$, $95{,}4\\,\\%$ et $99{,}7\\,\\%$. Pour un seul côté, on divise par 2 le pourcentage **hors** de l\'intervalle — à partir des valeurs précises du tableau, pas d\'un arrondi (la moitié de $0{,}3\\,\\%$ ne donne pas $0{,}13\\,\\%$).',
+          text: 'On retient les arrondis $68{,}3\\,\\%$, $95{,}4\\,\\%$ et $99{,}7\\,\\%$. Pour un seul côté, on divise par 2 le pourcentage **hors** de l\'intervalle. On part des valeurs précises du tableau, pas d\'un arrondi : la moitié de $0{,}3\\,\\%$ ne donne pas $0{,}13\\,\\%$.',
         },
         {
           kind: 'illustration',
@@ -1587,7 +1588,7 @@ export const variablesAleatoires: ChapterContent = {
             xAxisLabel: 'x',
             yAxisLabel: 'densité',
             caption:
-              '$X\\sim\\mathcal{N}(50\\,;10)$ : environ $95{,}4\\,\\%$ des valeurs se situent dans $[\\mu-2\\sigma\\,;\\mu+2\\sigma]=[30\\,;70]$ (zone teintée) — le reste, environ $4{,}6\\,\\%$, se répartit à égalité entre les 2 queues.',
+              '$X\\sim\\mathcal{N}(50\\,;10)$ : environ $95{,}4\\,\\%$ des valeurs sont dans $[\\mu-2\\sigma\\,;\\mu+2\\sigma]=[30\\,;70]$ (zone teintée). Le reste, environ $4{,}6\\,\\%$, se partage à égalité entre les 2 bouts de la cloche.',
           },
         },
         {
@@ -1596,7 +1597,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Les résultats à un test suivent la loi $\\mathcal{N}(50\\,;10)$. À l'aide de la règle empirique, estime la proportion des candidats dont le score est en dehors de l'intervalle $[30\\,;70]$, puis celle des candidats qui dépassent 70.",
+              text: "**Énoncé.** Les résultats à un test suivent la loi $\\mathcal{N}(50\\,;10)$. À l'aide de la règle empirique, estime la proportion des candidats (leur part, en %) qui ont un score hors de $[30\\,;70]$. Estime ensuite celle des candidats qui dépassent 70.",
             },
             {
               kind: 'para',
@@ -1607,7 +1608,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: 'Diviser par 2 pour un seul côté',
-          text: "La probabilité d'être seulement au-dessus de 70 (un seul côté) n'est **jamais** le complément total ($4{,}6\\,\\%$) ! La loi normale étant symétrique, ce complément se partage également entre les deux queues : $0{,}046\\div2=0{,}023$ (environ $2{,}3\\,\\%$) pour un seul côté. Oublier cette division par 2 est l'erreur la plus fréquente de cette règle.",
+          text: "La probabilité d'être seulement au-dessus de 70 (un seul côté) n'est **jamais** le complément total ($4{,}6\\,\\%$) ! La loi normale est symétrique. Ce complément se partage donc également entre les deux bouts de la cloche : $0{,}046\\div2=0{,}023$ (environ $2{,}3\\,\\%$) pour un seul côté. Oublier cette division par 2 est l'erreur la plus fréquente avec cette règle.",
         },
         {
           kind: 'atelier',
@@ -1615,8 +1616,8 @@ export const variablesAleatoires: ChapterContent = {
           label: 'Manipule toi-même : la règle empirique',
           caption:
             'Règle μ, σ et k : la bande va de μ − kσ à μ + kσ. Teinte la bande, ce qui est hors de la ' +
-            'bande ou un seul côté : les pourcentages ne dépendent que de k (68,27 %, 95,45 %, 99,73 % ' +
-            'pour k = 1, 2, 3), un côté vaut 1 − Φ(k). « Comparer avec Tchebychev » montre le minimum ' +
+            'bande, ou un seul côté. Les pourcentages ne dépendent que de k : 68,27 %, 95,45 %, 99,73 % ' +
+            'pour k = 1, 2, 3. Un côté vaut 1 − Φ(k). « Comparer avec Tchebychev » montre le minimum ' +
             'garanti pour n’importe quelle loi, 1 − 1/k².',
         },
         {
@@ -1626,14 +1627,14 @@ export const variablesAleatoires: ChapterContent = {
           caption:
             'Rappel de la 4e : pour n’importe quelle série, au moins (1 − 1/k²) × 100 % des valeurs ' +
             'sont dans [x̄ − kσ ; x̄ + kσ]. Choisis la série en cloche et k = 2 : 95 % des valeurs ' +
-            'sont dans la bande, bien plus que les 75 % garantis et proche des 95,4 % de la règle ' +
-            'empirique — qui ne vaut que pour une loi normale.',
+            'sont dans la bande. C’est bien plus que les 75 % garantis, et proche des 95,4 % de la règle ' +
+            'empirique. Mais cette règle ne vaut que pour une loi normale.',
         },
         {
           kind: 'definition',
           label: 'Standardisation',
           items: [
-            "Pour utiliser la table de $\\Phi$ (construite uniquement pour $\\mathcal{N}(0\\,;1)$), toute variable $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$ doit d'abord être ramenée à une variable centrée réduite :",
+            "La table de $\\Phi$ est construite uniquement pour $\\mathcal{N}(0\\,;1)$. Pour l'utiliser, toute variable $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$ doit d'abord être ramenée à une variable centrée réduite. C'est la standardisation :",
             '$Z = \\dfrac{X-\\mu}{\\sigma}$ suit la loi $\\mathcal{N}(0\\,;1)$, et $P(X\\leq x)=\\Phi\\!\\left(\\dfrac{x-\\mu}{\\sigma}\\right)$.',
           ],
         },
@@ -1643,19 +1644,19 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "Soit $X$ d'espérance $\\mu$ et d'écart-type $\\sigma>0$. $Z=\\dfrac{X-\\mu}{\\sigma}=aX+b$ avec $a=\\dfrac{1}{\\sigma}$ et $b=-\\dfrac{\\mu}{\\sigma}$ — **une transformation affine de** $X$.",
+              text: "Prends $X$ d'espérance $\\mu$ et d'écart-type $\\sigma>0$. $Z=\\dfrac{X-\\mu}{\\sigma}=aX+b$ avec $a=\\dfrac{1}{\\sigma}$ et $b=-\\dfrac{\\mu}{\\sigma}$ — **une transformation affine de** $X$.",
             },
             {
               kind: 'para',
-              text: '$E(Z)=a\\,E(X)+b=\\dfrac{\\mu}{\\sigma}-\\dfrac{\\mu}{\\sigma}=0$ — **espérance de** $aX+b$ **(§ 1)**.',
+              text: '$E(Z)=a\\,E(X)+b=\\dfrac{\\mu}{\\sigma}-\\dfrac{\\mu}{\\sigma}=0$ — **espérance de** $aX+b$ **(point 1)**.',
             },
             {
               kind: 'para',
-              text: '$V(Z)=a^2\\,V(X)=\\dfrac{\\sigma^2}{\\sigma^2}=1$, donc $\\sigma(Z)=1$ — **variance de** $aX+b$ **(§ 1)**.',
+              text: '$V(Z)=a^2\\,V(X)=\\dfrac{\\sigma^2}{\\sigma^2}=1$, donc $\\sigma(Z)=1$ — **variance de** $aX+b$ **(point 1)**.',
             },
             {
               kind: 'para',
-              text: "On admet qu'une transformation affine d'une variable normale est encore normale : si $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$, alors $Z\\sim\\mathcal{N}(0\\,;1)$, et une seule table suffit pour toutes les lois normales.",
+              text: "On admet qu'une transformation affine d'une variable normale est encore normale. Si $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$, alors $Z\\sim\\mathcal{N}(0\\,;1)$ : une seule table suffit pour toutes les lois normales.",
             },
           ],
         },
@@ -1665,7 +1666,7 @@ export const variablesAleatoires: ChapterContent = {
           label: 'Manipule toi-même : deux échelles, x et z',
           caption:
             'Sous l’axe des x, une seconde graduation : z = (x − μ)/σ. Règle μ et σ : la cloche se ' +
-            'déplace, s’élargit ou s’affine (la cloche 𝒩(50 ; 10) reste en pointillé), et la même ' +
+            'déplace, s’élargit ou s’affine (la cloche 𝒩(50 ; 10) reste en pointillé). La même ' +
             'aire est teintée sous la cloche de X et sous celle de Z. L’exemple du cours donne z = ' +
             '1,5 et Φ(1,5) ≈ 0,9332.',
         },
@@ -1682,7 +1683,7 @@ export const variablesAleatoires: ChapterContent = {
             textLabels: [{ x: -3.4, y: 0.33, text: 'Φ(1,5) ≈ 0,9332', tone: 'accent', anchor: 'start' }],
             xAxisLabel: 'z',
             yAxisLabel: 'φ(z)',
-            caption: 'Courbe de $\\mathcal{N}(0\\,;1)$ : l\'aire teintée à gauche de $z=1{,}5$ vaut $\\Phi(1{,}5)\\approx0{,}9332$ — $\\Phi(z)$ donne toujours l\'aire à **gauche** de $z$, jamais à droite.',
+            caption: 'Courbe de $\\mathcal{N}(0\\,;1)$ : l\'aire teintée à gauche de $z=1{,}5$ vaut $\\Phi(1{,}5)\\approx0{,}9332$. $\\Phi(z)$ donne toujours l\'aire à **gauche** de $z$, jamais à droite.',
           },
         },
         { kind: 'subheading', text: 'Lire la table de Φ' },
@@ -1690,11 +1691,11 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Lire la table de Φ',
           items: [
-            "La table donne $\\Phi(z)=P(Z\\leq z)$ pour $z$ **positif**, de $0{,}00$ à $3{,}49$ : la **ligne** donne les unités et le dixième de $z$, la **colonne** son centième. Pour $\\Phi(1{,}23)$ : ligne $1{,}2$, colonne $0{,}03$, on lit $0{,}8907$.",
-            "**Convention d'arrondi** : on arrondit d'abord $z$ au centième le plus proche ($z=1{,}234\\to1{,}23$) ; la table donne $\\Phi(z)$ à 4 décimales. Au-delà de $3{,}49$, $\\Phi(z)\\approx1$.",
+            "La table donne $\\Phi(z)=P(Z\\leq z)$ pour $z$ **positif**, de $0{,}00$ à $3{,}49$. La **ligne** donne les unités et le dixième de $z$ ; la **colonne** donne son centième. Pour $\\Phi(1{,}23)$ : ligne $1{,}2$, colonne $0{,}03$, on lit $0{,}8907$.",
+            "**Convention d'arrondi** : on arrondit d'abord $z$ au centième le plus proche ($z=1{,}234\\to1{,}23$). La table donne $\\Phi(z)$ à 4 décimales. Au-delà de $3{,}49$, $\\Phi(z)\\approx1$.",
             "$z$ **négatif** : la table ne le contient pas ; on utilise $\\Phi(-z)=1-\\Phi(z)$. Exemple : $\\Phi(-1{,}23)=1-0{,}8907=0{,}1093$.",
             "**À droite** et **entre deux bornes** : $P(Z\\geq z)=1-\\Phi(z)$ et $P(a\\leq Z\\leq b)=\\Phi(b)-\\Phi(a)$.",
-            "**À l'envers** (on connaît $p=\\Phi(z)$, on cherche $z$) : on cherche dans le corps de la table la valeur **la plus proche** de $p$, et on lit $z$ en marge. Si $p$ tombe exactement entre deux cases ($0{,}95$ est à égale distance de $0{,}9495$ et $0{,}9505$), les deux valeurs $1{,}64$ et $1{,}65$ conviennent, et on prend souvent leur milieu, $1{,}645$. Si $p<0{,}5$, on cherche $1-p$, puis on change le signe de $z$.",
+            "**À l'envers**, on connaît $p=\\Phi(z)$ et on cherche $z$. On cherche alors dans le corps de la table la valeur **la plus proche** de $p$. Puis on lit $z$ dans la marge. Parfois, $p$ tombe exactement entre deux cases : $0{,}95$ est à égale distance de $0{,}9495$ et $0{,}9505$. Alors les deux valeurs $1{,}64$ et $1{,}65$ conviennent, et on prend souvent leur milieu, $1{,}645$. Si $p<0{,}5$, on cherche $1-p$, puis on change le signe de $z$.",
           ],
         },
         {
@@ -1717,14 +1718,14 @@ export const variablesAleatoires: ChapterContent = {
             { kind: 'para', text: '« Au moins » est le complément de « au plus » : $P(X\\geq65)=1-\\Phi(1{,}5)$ $\\approx1-0{,}9332=0{,}0668$.' },
             {
               kind: 'para',
-              text: 'Par symétrie $\\Phi(-z)=1-\\Phi(z)$ : $P(X\\leq35)=\\Phi(-1{,}5)$ $=1-\\Phi(1{,}5)\\approx0{,}0668$ — exactement la même valeur que $P(X\\geq65)$, logique puisque 35 et 65 sont symétriques autour de $\\mu=50$.',
+              text: 'Par symétrie $\\Phi(-z)=1-\\Phi(z)$ : $P(X\\leq35)=\\Phi(-1{,}5)$ $=1-\\Phi(1{,}5)\\approx0{,}0668$. C\'est exactement la même valeur que $P(X\\geq65)$. C\'est logique : 35 et 65 sont symétriques autour de $\\mu=50$.',
             },
           ],
         },
         {
           kind: 'attention',
           label: "Φ n'est jamais paire",
-          text: "$\\Phi(-1{,}5)$ n'est **pas** égal à $\\Phi(1{,}5)$ — $\\Phi$ n'est pas une fonction paire ! La vraie relation, c'est $\\Phi(-z)=1-\\Phi(z)$ (symétrie par rapport au point $(0\\,;0{,}5)$, pas par rapport à l'axe des ordonnées) : $\\Phi(-1{,}5)\\approx0{,}0668$, très différent de $\\Phi(1{,}5)\\approx0{,}9332$.",
+          text: "$\\Phi(-1{,}5)$ n'est **pas** égal à $\\Phi(1{,}5)$ : $\\Phi$ n'est pas une fonction paire ! La vraie relation, c'est $\\Phi(-z)=1-\\Phi(z)$. C'est une symétrie par rapport au point $(0\\,;0{,}5)$, pas par rapport à l'axe vertical. Ainsi, $\\Phi(-1{,}5)\\approx0{,}0668$, très différent de $\\Phi(1{,}5)\\approx0{,}9332$.",
         },
         {
           kind: 'exempleLibre',
@@ -1744,13 +1745,13 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Avec la table : $2\\Phi(1)-1=0{,}6826$, $2\\Phi(2)-1=0{,}9544$, $2\\Phi(3)-1=0{,}9974$ — la règle empirique, aux arrondis de la table près.",
+              text: "Avec la table : $2\\Phi(1)-1=0{,}6826$, $2\\Phi(2)-1=0{,}9544$, $2\\Phi(3)-1=0{,}9974$. On retrouve la règle empirique, aux arrondis de la table près.",
             },
           ],
         },
         {
           kind: 'para',
-          text: "Pour un intervalle de la loi centrée réduite, on soustrait toujours deux valeurs de $\\Phi$ — jamais on ne les additionne (le résultat pourrait même dépasser 1, signal d'alerte immédiat !) :",
+          text: "Pour un intervalle de la loi centrée réduite, on soustrait toujours deux valeurs de $\\Phi$. On ne les additionne jamais : le résultat pourrait même dépasser 1, signal d'alerte immédiat ! Exemple :",
         },
         { kind: 'para', text: '$P(1\\leq Z\\leq2) = \\Phi(2)-\\Phi(1)$ $\\approx 0{,}9772-0{,}8413$ $= 0{,}1359$' },
         {
@@ -1775,9 +1776,9 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'table-phi-widget',
           label: 'Manipule toi-même : la table de Φ',
           caption:
-            'Déplace z au centième : l’aire à gauche de z se teinte et sa case s’allume dans la table ' +
-            '(ligne 1,2 et colonne 0,04 pour z = 1,24). Essaie aussi P(Z ≥ z), un intervalle P(a ≤ Z ' +
-            '≤ b) avec des bornes négatives, et le sens inverse : on donne une probabilité, tu ' +
+            'Déplace z au centième : l’aire à gauche de z se teinte. Sa case s’allume dans la table ' +
+            '(ligne 1,2 et colonne 0,04 pour z = 1,24). Essaie aussi P(Z ≥ z), puis un intervalle P(a ≤ Z ' +
+            '≤ b) avec des bornes négatives. Essaie enfin le sens inverse : on donne une probabilité, tu ' +
             'cherches la case la plus proche.',
         },
         { kind: 'subheading', text: 'Sens inverse — retrouver z (ou x) depuis une probabilité' },
@@ -1785,7 +1786,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Retrouve $z$ tel que $\\Phi(z)=p$ (lecture de la table « à l\'envers », notée $\\Phi^{-1}$), puis, pour une loi générale $\\mathcal{N}(\\mu\\,;\\sigma)$, reviens à $x$ :',
+            'Retrouve $z$ tel que $\\Phi(z)=p$ : c\'est la lecture de la table « à l\'envers », notée $\\Phi^{-1}$. Puis, pour une loi générale $\\mathcal{N}(\\mu\\,;\\sigma)$, reviens à $x$ :',
             '$x = \\mu+z\\times\\sigma$',
           ],
         },
@@ -1799,7 +1800,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Dans le corps de la table, $0{,}95$ se trouve entre $0{,}9495$ ($z=1{,}64$) et $0{,}9505$ ($z=1{,}65$), à égale distance : $z\\approx1{,}645$ (le quantile à 95 %, une valeur très utilisée).",
+              text: "Dans le corps de la table, $0{,}95$ se trouve entre $0{,}9495$ ($z=1{,}64$) et $0{,}9505$ ($z=1{,}65$), à égale distance. Donc $z\\approx1{,}645$ : c'est le quantile à 95 % (95 % des valeurs sont en dessous), une valeur très utilisée.",
             },
             {
               kind: 'para',
@@ -1807,7 +1808,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Attention : $1-0{,}95=0{,}05$ est une **probabilité**, pas une valeur de $z$ — il faut absolument lire la table à l'envers pour convertir une probabilité en valeur de $z$ !",
+              text: "Attention : $1-0{,}95=0{,}05$ est une **probabilité**, pas une valeur de $z$. Pour passer d'une probabilité à une valeur de $z$, il faut lire la table à l'envers !",
             },
           ],
         },
@@ -1826,9 +1827,9 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Une proportion connue donne une équation',
           items: [
-            "Traduis la proportion par $\\Phi(z)=p$ (passe au complément si la proportion porte sur « plus de »), lis $z$ dans la table, puis écris $x=\\mu+z\\,\\sigma$ : une équation à une inconnue, $\\mu$ ou $\\sigma$.",
+            "Traduis la proportion (la part, en %) par $\\Phi(z)=p$. Passe au complément si la proportion porte sur « plus de ». Lis $z$ dans la table, puis écris $x=\\mu+z\\,\\sigma$ : c'est une équation à une inconnue, $\\mu$ ou $\\sigma$.",
             "Avec **deux** proportions connues, on obtient deux équations $x_1=\\mu+z_1\\sigma$ et $x_2=\\mu+z_2\\sigma$ : un système, qui donne $\\mu$ **et** $\\sigma$.",
-            "Une valeur **sous** la moyenne correspond à un $z$ **négatif** : $x=\\mu+z\\sigma$ avec $z<0$, c'est-à-dire $x=\\mu-|z|\\,\\sigma$.",
+            "Une valeur **sous** la moyenne correspond à un $z$ **négatif** : $x=\\mu+z\\sigma$ avec $z<0$, autrement dit $x=\\mu-|z|\\,\\sigma$.",
           ],
         },
         {
@@ -1847,7 +1848,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'exemple',
           badge: "retrouver l'écart-type σ",
           formula:
-            "Une machine remplit des paquets de masse moyenne $\\mu=500$ g, selon une loi normale ; 2 % des paquets pèsent moins de 490 g. Détermine l'écart-type $\\sigma$.",
+            "Une machine remplit des paquets de masse moyenne $\\mu=500$ g, selon une loi normale. 2 % des paquets pèsent moins de 490 g. Détermine l'écart-type $\\sigma$.",
           steps: [
             { tag: 'traduire', text: '$P(X<490)=0{,}02$ : sous la moyenne, donc $z<0$' },
             { tag: 'lire z', text: '$\\Phi(-z)=0{,}98$ : $0{,}9798$ ($2{,}05$) est le plus proche, donc $z\\approx-2{,}05$' },
@@ -1876,14 +1877,14 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Les 2 vérifications à mener sur la série statistique',
           items: [
-            'La moyenne, le mode et la médiane de la série statistique ont des valeurs approximativement égales.',
+            'La moyenne, le mode et la médiane de la série statistique sont à peu près égaux. Le mode est la valeur la plus fréquente ; la médiane est la valeur du milieu.',
             'Les données se répartissent selon la règle empirique : environ $68{,}3\\,\\%$ dans $[\\mu-\\sigma\\,;\\mu+\\sigma]$, environ $95{,}4\\,\\%$ dans $[\\mu-2\\sigma\\,;\\mu+2\\sigma]$, environ $99{,}7\\,\\%$ dans $[\\mu-3\\sigma\\,;\\mu+3\\sigma]$.',
           ],
         },
         {
           kind: 'attention',
           label: 'Un critère pratique, jamais une démonstration',
-          text: "Quand ces deux vérifications sont satisfaites, on **accepte** en pratique le modèle normal, sans l'avoir démontré : d'autres distributions peuvent les satisfaire aussi. Elles ne prouvent donc jamais que la distribution est exactement normale ; en revanche, si l'une d'elles échoue nettement, le modèle normal est à rejeter.",
+          text: "Quand ces deux vérifications sont réussies, on **accepte** en pratique le modèle normal, sans l'avoir démontré. En effet, d'autres distributions peuvent aussi les réussir. Elles ne prouvent donc jamais que la distribution est exactement normale. Mais si l'une d'elles échoue nettement, il faut rejeter le modèle normal.",
         },
         {
           kind: 'application',
@@ -1906,13 +1907,13 @@ export const variablesAleatoires: ChapterContent = {
             },
           ],
           text:
-            "Une machine tourne des axes de diamètre visé $20$ mm. Le diamètre réellement obtenu $X$ " +
-            "varie d'une pièce à l'autre selon une loi normale, de moyenne $\\mu=20$ mm (la machine " +
-            "est bien réglée) et d'écart-type $\\sigma=0{,}05$ mm (sa précision). Le client accepte " +
-            "les pièces dont le diamètre est dans $[19{,}9\\,;20{,}1]$, soit $\\mu\\pm2\\sigma$ : la règle " +
+            "Une machine fabrique des axes dont le diamètre visé est $20$ mm. Le diamètre réellement obtenu $X$ " +
+            "varie d'une pièce à l'autre, selon une loi normale. Sa moyenne est $\\mu=20$ mm (la machine " +
+            "est bien réglée). Son écart-type est $\\sigma=0{,}05$ mm (sa précision). Le client accepte " +
+            "les pièces dont le diamètre est dans $[19{,}9\\,;20{,}1]$, soit $\\mu\\pm2\\sigma$ : c'est la tolérance. La règle " +
             "empirique prévoit environ $95{,}4\\,\\%$ de pièces conformes, donc environ $4{,}6\\,\\%$ de " +
-            "rebut. Pour descendre sous $0{,}3\\,\\%$ de rebut, il faudrait que la tolérance couvre " +
-            "$\\mu\\pm3\\sigma$, c'est-à-dire une machine deux fois et demie plus précise (avec " +
+            "rebut (pièces jetées). Pour descendre sous $0{,}3\\,\\%$ de rebut, il faudrait que la tolérance couvre " +
+            "$\\mu\\pm3\\sigma$. Il faudrait donc une machine deux fois et demie plus précise (avec " +
             "$\\sigma\\approx0{,}033$ mm, $3\\sigma\\approx0{,}1$ mm). C'est tout le principe du contrôle " +
             "statistique de la production : on surveille $\\mu$ et $\\sigma$, pas chaque pièce.",
           domaines: ['Industrie', 'Contrôle qualité'],
@@ -1930,7 +1931,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Lire la table de Φ',
           generatorId: '6gen116',
           description: [
-            'Lis la vraie table de Φ : lecture directe, complément, symétrie pour un z négatif, aire entre deux bornes, et sens inverse avec la case la plus proche.',
+            'Lis la vraie table de Φ : lecture directe, complément, symétrie pour un z négatif. Puis aire entre deux bornes, et sens inverse avec la case la plus proche.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 116. Lire la table de Φ »',
@@ -1940,7 +1941,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Courbe de Gauss : aires et règle empirique',
           generatorId: '6gen117',
           description: [
-            "Associe une aire colorée sous la cloche à sa probabilité et à son écriture avec Φ, puis applique la règle empirique (68,3 %, 95,4 %, 99,7 %), y compris d'un seul côté.",
+            "Associe une aire colorée sous la cloche à sa probabilité et à son écriture avec Φ. Puis applique la règle empirique (68,3 %, 95,4 %, 99,7 %), même d'un seul côté.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 117. Courbe de Gauss : aires et règle empirique »',
@@ -1950,7 +1951,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Loi normale : retrouver μ ou σ',
           generatorId: '6gen120',
           description: [
-            "À partir d'une ou de deux proportions connues, lis z dans la table à l'envers (attention au signe) et retrouve l'écart-type, la moyenne, ou les deux par un système.",
+            "À partir d'une ou de deux proportions connues, lis z dans la table à l'envers (attention au signe). Retrouve ensuite l'écart-type, la moyenne, ou les deux par un système.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 120. Loi normale : retrouver μ ou σ »',
@@ -1987,7 +1988,7 @@ export const variablesAleatoires: ChapterContent = {
         { kind: 'video', title: 'Extensions : épreuves composées, Bayes, approximation normale', youtubeId: 'EdM_I4B6wnA' },
         {
           kind: 'para',
-          text: 'Cette section combine ce que les sections précédentes ont établi : des **épreuves composées** (« trouver $n$ » avec une probabilité obtenue par un produit), le **théorème de Bayes** à 3 catégories, l\'**approximation** d\'une loi binomiale par une loi normale, et l\'espérance appliquée à une population entière.',
+          text: 'Ce point combine ce que tu as vu dans les points précédents. On y trouve des **épreuves composées** : « trouver $n$ » avec une probabilité obtenue par un produit. On y voit aussi le **théorème de Bayes** à 3 catégories, et l\'**approximation** d\'une loi binomiale par une loi normale. Enfin, on applique l\'espérance à une population entière.',
         },
         { kind: 'subheading', text: 'Épreuves composées — indépendance « ET »' },
         {
@@ -1996,13 +1997,13 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Pour obtenir un badge, il faut réussir deux épreuves indépendantes, de probabilités de réussite $p_1=0{,}5$ et $p_2=0{,}3$. Calcule la probabilité d'obtenir le badge en une tentative, puis le nombre minimal $n$ de tentatives (indépendantes) pour que la probabilité de l'obtenir au moins une fois dépasse $0{,}8$.",
+              text: "**Énoncé.** Pour obtenir un badge, il faut réussir deux épreuves indépendantes, de probabilités de réussite $p_1=0{,}5$ et $p_2=0{,}3$. Calcule la probabilité d'obtenir le badge en une tentative. Cherche ensuite le nombre minimal $n$ de tentatives indépendantes pour que la probabilité de l'obtenir au moins une fois dépasse $0{,}8$.",
             },
             { kind: 'para', text: 'Réussir les deux épreuves indépendantes (« ET » logique) :' },
             { kind: 'para', text: '$p = p_1\\times p_2 = 0{,}5\\times0{,}3 = 0{,}15$' },
             {
               kind: 'para',
-              text: 'Pour trouver le $n$ minimal tel que $P(\\text{au moins 1 succès})>0{,}8$ avec ce $p$ composé : $n>\\dfrac{\\ln(0{,}2)}{\\ln(0{,}85)}\\approx9{,}90$, donc $n=10$ — exactement la même résolution par logarithme qu\'au § 2, appliquée à un $p$ obtenu par multiplication plutôt que donné directement.',
+              text: 'Pour trouver le $n$ minimal tel que $P(\\text{au moins 1 succès})>0{,}8$ avec ce $p$ composé : $n>\\dfrac{\\ln(0{,}2)}{\\ln(0{,}85)}\\approx9{,}90$, donc $n=10$. C\'est la même résolution par logarithme qu\'au point 2. Seule différence : ce $p$ est obtenu par une multiplication, au lieu d\'être donné directement.',
             },
             {
               kind: 'illustration',
@@ -2023,7 +2024,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: 'Piège classique',
-          text: "$p_1+p_2=0{,}8$ pour ce même « ET » est faux ! Un « ET » entre événements indépendants se traduit toujours par une **multiplication**, jamais une addition. Une somme dépasserait même chacune des 2 probabilités séparées — ce qui n'a aucun sens pour un « ET » (plus restrictif que chacune des deux conditions prise seule).",
+          text: "$p_1+p_2=0{,}8$ pour ce même « ET » est faux ! Un « ET » entre événements indépendants se traduit toujours par une **multiplication**, jamais une addition. Une somme dépasserait même chacune des 2 probabilités séparées. Cela n'a aucun sens pour un « ET » : il est plus difficile à réaliser que chaque condition prise seule.",
         },
         { kind: 'subheading', text: 'Théorème de Bayes à 3 catégories' },
         {
@@ -2031,8 +2032,8 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'bayes-test-medical-widget',
           label: 'Manipule toi-même : Bayes à deux catégories (rappel)',
           caption:
-            'Rappel de [[6e-6h/probabilites#independancebayes]] avant de passer à trois catégories : règle la proportion de malades ' +
-            'et les deux taux de tests positifs, puis compare « malade sachant que le test est ' +
+            'Rappel de [[6e-6h/probabilites#independancebayes]] avant de passer à trois catégories. Règle la proportion de malades ' +
+            'et les deux taux de tests positifs. Puis compare « malade sachant que le test est ' +
             'positif » à « test positif sachant que la personne est malade ». Les fréquences ' +
             'naturelles sur 1 000 personnes suivent la formule des probabilités totales.',
         },
@@ -2040,9 +2041,9 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Probabilités totales et formule de Bayes',
           items: [
-            'Une population se partage en 3 catégories $C_1$, $C_2$, $C_3$, de probabilités $P(C_1)$, $P(C_2)$, $P(C_3)$ (somme 1). Un critère $S$ survient avec la probabilité $P(S\\mid C_i)$ dans chaque catégorie — la notation $P(A\\mid B)$ ([[6e-6h/probabilites#probabilitesensembles]]). **Formule des probabilités totales** (3 termes) :',
+            'Une population se partage en 3 catégories $C_1$, $C_2$, $C_3$. Leurs probabilités sont $P(C_1)$, $P(C_2)$, $P(C_3)$ (somme 1). Un critère $S$ arrive avec la probabilité $P(S\\mid C_i)$ dans chaque catégorie. C\'est une probabilité conditionnelle, notée $P(A\\mid B)$ ([[6e-6h/probabilites#probabilitesensembles]]) : on calcule une probabilité en sachant qu\'un autre événement est arrivé. **Formule des probabilités totales** (3 termes) :',
             '$P(S) = P(C_1)\\,P(S\\mid C_1)$ $+\\,P(C_2)\\,P(S\\mid C_2)$ $+\\,P(C_3)\\,P(S\\mid C_3)$',
-            "Probabilité « inverse » — appartenir à la catégorie $C_j$ sachant que le critère est survenu (**théorème de Bayes**) :",
+            "Probabilité « inverse » : appartenir à la catégorie $C_j$, sachant que le critère est arrivé (**théorème de Bayes**) :",
             '$P(C_j\\mid S) = \\dfrac{P(C_j)\\,P(S\\mid C_j)}{P(S)}$',
           ],
         },
@@ -2051,11 +2052,11 @@ export const variablesAleatoires: ChapterContent = {
           titre: 'Un théorème publié par un ami',
           text:
             "Le pasteur anglais **Thomas Bayes** (vers 1701–1761) n'a jamais publié son théorème. " +
-            "Après sa mort, son ami **Richard Price** retrouve le manuscrit, le complète et le présente " +
-            "à la Royal Society de Londres en 1763, sous le titre An Essay towards solving a Problem " +
-            "in the Doctrine of Chances. La question de Bayes était de remonter des effets observés " +
-            "vers leurs causes probables — exactement ce que fait $P(C_j\\mid S)$. Laplace " +
-            "redécouvre la formule de façon indépendante en 1774 et lui donne sa forme générale. " +
+            "Après sa mort, son ami **Richard Price** retrouve le manuscrit et le complète. Il le présente " +
+            "à la Royal Society de Londres en 1763. Son titre : An Essay towards solving a Problem " +
+            "in the Doctrine of Chances. Bayes voulait remonter des effets observés " +
+            "vers leurs causes probables. C'est exactement ce que fait $P(C_j\\mid S)$. Laplace " +
+            "retrouve la formule de son côté en 1774, et lui donne sa forme générale. " +
             "En probabilités ([[6e-6h/probabilites#independancebayes]]), elle sert avec deux causes (un test médical) ; ici, elle en compte trois.",
         },
         {
@@ -2085,7 +2086,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Une compagnie d'assurance classe ses clients en 3 catégories : $30\\,\\%$ à faible risque (probabilité de sinistre $0{,}10$), $45\\,\\%$ à risque moyen ($0{,}20$) et $25\\,\\%$ à haut risque ($0{,}40$). Calcule la probabilité qu'un client ait un sinistre, puis la probabilité qu'un client sinistré soit à haut risque.",
+              text: "**Énoncé.** Une compagnie d'assurance classe ses clients en 3 catégories. Il y a $30\\,\\%$ de clients à faible risque (probabilité de sinistre $0{,}10$). Il y en a $45\\,\\%$ à risque moyen ($0{,}20$) et $25\\,\\%$ à haut risque ($0{,}40$). Un sinistre, c'est un accident ou un dégât que l'assurance doit payer. Calcule la probabilité qu'un client ait un sinistre, puis la probabilité qu'un client sinistré soit à haut risque.",
             },
             {
               kind: 'featureTable',
@@ -2105,15 +2106,15 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'bayes-trois-categories-widget',
           label: 'Manipule toi-même : Bayes à 3 catégories',
           caption:
-            '1 000 carrés partagés en C₁, C₂, C₃ : dans chaque catégorie, les carrés où S survient ' +
-            's’allument. Les carrés allumés, regroupés sous la grille, représentent P(S) ; la ' +
+            '1 000 carrés partagés en C₁, C₂, C₃ : dans chaque catégorie, les carrés où S arrive ' +
+            's’allument. Les carrés allumés, regroupés sous la grille, représentent P(S). La ' +
             'probabilité d’être dans Cⱼ sachant S est la part de la couleur j parmi eux. Réglage de ' +
             'départ : l’exemple de l’assurance (220 carrés allumés, dont 100 à haut risque).',
         },
         {
           kind: 'attention',
           label: 'Confondre a priori et a posteriori',
-          text: "Répondre $P(C_3)=0{,}25$ à la question « probabilité d'appartenir à la catégorie 3 sachant le sinistre » ignore complètement l'information du critère observé — tu confonds une probabilité **a priori** ($P(C_3)$, avant observation) avec une probabilité **a posteriori** ($P(C_3\\mid S)\\approx0{,}4545$, après observation).",
+          text: "On te demande la « probabilité d'appartenir à la catégorie 3 sachant le sinistre ». Répondre $P(C_3)=0{,}25$ ignore complètement le critère observé. Tu confonds alors une probabilité **a priori** ($P(C_3)$, avant d'observer) et une probabilité **a posteriori** ($P(C_3\\mid S)\\approx0{,}4545$, après avoir observé).",
         },
         {
           kind: 'exempleLibre',
@@ -2121,7 +2122,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "$C_1$, $C_2$, $C_3$ forment une partition de la population : ils sont incompatibles deux à deux et leur réunion est la population entière, donc $S=(S\\cap C_1)\\cup(S\\cap C_2)\\cup(S\\cap C_3)$, réunion d'événements incompatibles — **partition**.",
+              text: "$C_1$, $C_2$, $C_3$ forment une partition de la population. Ils sont incompatibles deux à deux, et leur réunion est la population entière. Donc $S=(S\\cap C_1)\\cup(S\\cap C_2)\\cup(S\\cap C_3)$, réunion d'événements incompatibles — **partition**.",
             },
             {
               kind: 'para',
@@ -2136,16 +2137,16 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'astuce',
           label: 'Toujours pondérer par le poids de chaque catégorie',
-          text: "Faire la moyenne simple des 3 conditionnelles, $(0{,}1+0{,}2+0{,}4)\\div3\\approx0{,}233$, ignore que les catégories n'ont pas le même poids — exactement le même piège que pour l'espérance au § 1 ! La formule des probabilités totales pondère chaque $P(S\\mid C_i)$ par $P(C_i)$ : ça donne $0{,}22$, pas $0{,}233$.",
+          text: "Faire la moyenne simple des 3 probabilités conditionnelles donne $(0{,}1+0{,}2+0{,}4)\\div3\\approx0{,}233$. C'est faux : les catégories n'ont pas le même poids. C'est exactement le même piège que pour l'espérance au point 1 ! La formule des probabilités totales pondère chaque $P(S\\mid C_i)$ par $P(C_i)$ : ça donne $0{,}22$, pas $0{,}233$.",
         },
         { kind: 'subheading', text: "Approximation d'une loi binomiale par une loi normale" },
         {
           kind: 'methode',
           label: 'Les 2 conditions retenues dans ce cours',
           items: [
-            "Quand $n$ est grand et $p$ pas trop proche de 0 ou de 1, la loi binomiale $\\mathcal{B}(n\\,;p)$ s'approche par la loi normale de paramètres $\\mu=n\\times p$ et $\\sigma=\\sqrt{n\\times p\\times(1-p)}$ (la même espérance et le même écart-type).",
+            "Prends $n$ grand et $p$ pas trop proche de 0 ou de 1. Alors la loi binomiale $\\mathcal{B}(n\\,;p)$ s'approche par la loi normale de paramètres $\\mu=n\\times p$ et $\\sigma=\\sqrt{n\\times p\\times(1-p)}$. Ces deux lois ont la même espérance et le même écart-type. « S'approcher » veut dire : la loi normale donne presque les mêmes probabilités, avec des calculs plus simples.",
             'Conditions retenues dans ce cours : $n>30$ et $0{,}3<p<0{,}7$.',
-            "Ce sont des **conventions** : d'autres manuels utilisent par exemple $np\\geq5$ et $n(1-p)\\geq5$. Plus $n$ est grand, meilleure est l'approximation, même pour un $p$ assez éloigné de $0{,}5$.",
+            "Ce sont des **conventions**, des règles choisies : d'autres manuels utilisent par exemple $np\\geq5$ et $n(1-p)\\geq5$. Plus $n$ est grand, meilleure est l'approximation, même pour un $p$ assez éloigné de $0{,}5$.",
           ],
         },
         {
@@ -2158,15 +2159,15 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: '$n=100>30$ ✓ ; $p=0{,}5$, bien dans $]0{,}3\\,;0{,}7[$ ✓ — les 2 conditions sont réunies, donc $\\mu=100\\times0{,}5=50$ et $\\sigma=\\sqrt{100\\times0{,}5\\times0{,}5}=5$.',
+              text: '$n=100>30$ ✓ ; $p=0{,}5$, bien dans $]0{,}3\\,;0{,}7[$ ✓ : les 2 conditions sont réunies, donc $\\mu=100\\times0{,}5=50$ et $\\sigma=\\sqrt{100\\times0{,}5\\times0{,}5}=5$.',
             },
             {
               kind: 'para',
-              text: 'Pour estimer $P(X\\leq55)$, on remplace la barre de $k=55$ par l\'intervalle $[54{,}5\\,;55{,}5]$ (**correction de continuité**, expliquée juste après) : $z=\\dfrac{55{,}5-50}{5}=1{,}1$, puis lecture de table $\\Phi(1{,}1)\\approx0{,}8643$.',
+              text: 'Pour estimer $P(X\\leq55)$, on remplace la barre de $k=55$ par l\'intervalle $[54{,}5\\,;55{,}5]$. C\'est la **correction de continuité**, expliquée juste après. On trouve $z=\\dfrac{55{,}5-50}{5}=1{,}1$, puis on lit dans la table $\\Phi(1{,}1)\\approx0{,}8643$.',
             },
             {
               kind: 'para',
-              text: 'Comparaison : la valeur exacte (somme des 56 termes binomiaux) vaut $0{,}8644$ ; sans correction, $z=\\dfrac{55-50}{5}=1$ donnerait $\\Phi(1)\\approx0{,}8413$, soit 2,3 points d\'écart.',
+              text: 'Comparaison : la valeur exacte (somme des 56 termes binomiaux) vaut $0{,}8644$. Sans correction, $z=\\dfrac{55-50}{5}=1$ donnerait $\\Phi(1)\\approx0{,}8413$, soit 2,3 points d\'écart.',
             },
           ],
         },
@@ -2177,20 +2178,20 @@ export const variablesAleatoires: ChapterContent = {
           caption:
             'Règle n, p et k : l’histogramme de 𝓑(n ; p) se superpose à la cloche de 𝒩(np ; √(np(1 − ' +
             'p))). Compare la probabilité exacte aux deux approximations : sans correction (borne k) ' +
-            'et avec correction de continuité (borne k ± 0,5, car la barre k va de k − 0,5 à k + ' +
-            '0,5). La loupe agrandit autour de k ; les conditions du cours s’allument en vert ou en ' +
+            'et avec correction de continuité (borne k ± 0,5). En effet, la barre k va de k − 0,5 à k + ' +
+            '0,5. La loupe agrandit autour de k. Les conditions du cours s’allument en vert ou en ' +
             'rouge.',
         },
         {
           kind: 'attention',
           label: 'Deux approximations de la binomiale, deux régimes',
-          text: "L'approximation par une loi de Poisson (§ 8 : $n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) sert pour un $p$ proche de 0 (événement rare) ; l'approximation par une loi normale ($n>30$, $0{,}3<p<0{,}7$) sert pour un $p$ plus central. Avec les conventions de ce cours, un $p$ intermédiaire comme $p=0{,}2$ ne rentre dans aucune des deux : on calcule alors avec la binomiale exacte (calculatrice). En pratique, pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale reste excellente : les conditions du cours sont prudentes, pas des lois de la nature.",
+          text: "L'approximation par une loi de Poisson (point 8 : $n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) sert pour un $p$ proche de 0 (événement rare). L'approximation par une loi normale ($n>30$, $0{,}3<p<0{,}7$) sert pour un $p$ plus central. Avec les conventions de ce cours, un $p$ entre les deux, comme $p=0{,}2$, ne rentre dans aucune. On calcule alors avec la binomiale exacte (calculatrice). En pratique, pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale reste excellente. Les conditions du cours sont prudentes : ce ne sont pas des lois de la nature.",
         },
         { kind: 'subheading', text: 'La correction de continuité' },
         {
           kind: 'intuition',
           label: 'Pourquoi ± 0,5 ?',
-          text: "Dans le diagramme en barres d'une loi binomiale, la barre de $k$ occupe l'intervalle $[k-0{,}5\\,;k+0{,}5]$ : sa largeur vaut 1 et son aire vaut $P(X=k)$. La courbe normale, elle, donne des **aires** sur un axe continu. Pour que les deux parlent de la même chose, on remplace chaque valeur entière $k$ par sa barre entière : « $X\\leq55$ » devient « jusqu'à $55{,}5$ », « $X\\geq60$ » devient « à partir de $59{,}5$ ».",
+          text: "Dans le diagramme en barres d'une loi binomiale, la barre de $k$ occupe l'intervalle $[k-0{,}5\\,;k+0{,}5]$. Sa largeur vaut 1 et son aire vaut $P(X=k)$. La courbe normale, elle, donne des **aires** sur un axe continu. Pour que les deux parlent de la même chose, on remplace chaque valeur entière $k$ par sa barre entière. Ainsi, « $X\\leq55$ » devient « jusqu'à $55{,}5$ », et « $X\\geq60$ » devient « à partir de $59{,}5$ ».",
         },
         {
           kind: 'featureTable',
@@ -2217,7 +2218,7 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'piege',
-          text: "Sans correction, $P(X=50)$ serait estimée par l'aire sous la courbe **au point** 50, c'est-à-dire 0 — absurde. Et attention au sens : pour « au moins $k$ », on **retire** $0{,}5$ ($k-0{,}5$) ; pour « au plus $k$ », on **ajoute** $0{,}5$ ($k+0{,}5$). Pour « strictement plus de $k$ », c'est « au moins $k+1$ » : on part de $k+0{,}5$.",
+          text: "Sans correction, $P(X=50)$ serait estimée par l'aire sous la courbe **au point** 50. Cette aire vaut 0 : c'est absurde. Et attention au sens. Pour « au moins $k$ », on **retire** $0{,}5$ ($k-0{,}5$). Pour « au plus $k$ », on **ajoute** $0{,}5$ ($k+0{,}5$). « Plus de $k$ » (égalité exclue), c'est « au moins $k+1$ » : on part de $k+0{,}5$.",
         },
         { kind: 'subheading', text: "Reconstruire une loi et appliquer l'espérance à une population" },
         {
@@ -2226,11 +2227,11 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Une entreprise propose 3 formules d'abonnement : Basique à 15 € ($20\\,\\%$ des clients), Standard à 35 € ($30\\,\\%$) et Premium à 60 € (les autres clients). Calcule le prix moyen payé par un client, puis la recette attendue pour 500 clients.",
+              text: "**Énoncé.** Une entreprise propose 3 formules d'abonnement. Basique coûte 15 € ($20\\,\\%$ des clients), Standard 35 € ($30\\,\\%$) et Premium 60 € (les autres clients). Calcule le prix moyen payé par un client, puis la recette attendue (l'argent encaissé) pour 500 clients.",
             },
             {
               kind: 'para',
-              text: 'Le 3ᵉ pourcentage se déduit par différence : $100-20-30=50\\,\\%$ pour la Premium.',
+              text: 'Le 3ᵉ pourcentage se trouve par différence : $100-20-30=50\\,\\%$ pour la Premium.',
             },
             {
               kind: 'featureTable',
@@ -2256,12 +2257,12 @@ export const variablesAleatoires: ChapterContent = {
                 yAxisLabel: 'part des clients',
                 footnote: 'E(X) = 43,50 €',
                 caption:
-                  'Les 3 formules en barres selon leur part de clients — $E(X)=43{,}50$ € tombe entre Standard et Premium, plus proche de Premium, qui pèse le plus ($50\\,\\%$).',
+                  'Les 3 formules en barres, selon leur part de clients. $E(X)=43{,}50$ € tombe entre Standard et Premium, plus près de Premium, qui pèse le plus ($50\\,\\%$).',
               },
             },
             {
               kind: 'para',
-              text: "Appliquée à une population de 500 clients, la recette totale attendue se calcule en **multipliant** l'espérance par l'effectif — jamais en les additionnant !",
+              text: "Pour une population de 500 clients, la recette totale attendue se calcule en **multipliant** l'espérance par l'effectif (le nombre de clients). On ne les additionne jamais !",
             },
             { kind: 'para', text: '$E(X)\\times500 = 43{,}5\\times500 = 21\\,750$ €' },
           ],
@@ -2269,22 +2270,22 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: 'Piège classique',
-          text: "$43{,}5+500=543{,}5$ n'a aucun sens — c'est un prix moyen additionné à un nombre de clients ! Multiplie toujours l'espérance par l'effectif pour obtenir un total attendu sur une population, jamais une addition.",
+          text: "$43{,}5+500=543{,}5$ n'a aucun sens : c'est un prix moyen additionné à un nombre de clients ! Pour obtenir un total attendu sur une population, multiplie toujours l'espérance par l'effectif. N'additionne jamais.",
         },
         {
           kind: 'application',
           titre: "La marge d'erreur d'un sondage",
           text:
-            "Avant une élection, un institut interroge $n=400$ personnes tirées au hasard. Si, dans " +
-            "toute la population, exactement la moitié des électeurs soutient un candidat ($p=0{,}5$), " +
-            "le nombre $X$ de soutiens dans l'échantillon suit la loi $\\mathcal{B}(400\\,;0{,}5)$, que " +
-            "l'on approche par $\\mathcal{N}(200\\,;10)$ ($\\mu=np=200$, $\\sigma=\\sqrt{400\\times0{,}25}=10$). " +
+            "Avant une élection, un institut interroge $n=400$ personnes tirées au hasard : c'est un échantillon. Imagine que, dans " +
+            "toute la population, exactement la moitié des électeurs soutient un candidat ($p=0{,}5$). " +
+            "Le nombre $X$ de soutiens dans l'échantillon suit alors la loi $\\mathcal{B}(400\\,;0{,}5)$. " +
+            "On l'approche par $\\mathcal{N}(200\\,;10)$ ($\\mu=np=200$, $\\sigma=\\sqrt{400\\times0{,}25}=10$). " +
             "Le sondage pourrait-il annoncer 55 % de soutiens, ou plus, par simple hasard ? " +
             "$P(X\\geq220)\\approx1-\\Phi\\!\\left(\\dfrac{219{,}5-200}{10}\\right)$ $=1-\\Phi(1{,}95)$ $=0{,}0256$ : " +
             "environ une chance sur 40. Par la règle empirique, le pourcentage observé tombe dans " +
-            "$[50-5\\,;50+5]$ (soit $\\mu\\pm2\\sigma$, en pour cent de 400) environ 95 fois sur 100 : c'est la " +
+            "$[50-5\\,;50+5]$ environ 95 fois sur 100. Cet intervalle, c'est $\\mu\\pm2\\sigma$, en pour cent de 400. C'est la " +
             "« marge d'erreur de 5 points » annoncée pour un sondage de 400 personnes. Pour la diviser " +
-            "par 2, il faut interroger 4 fois plus de monde, car la marge, en pour cent, varie comme $\\dfrac{1}{\\sqrt{n}}$.",
+            "par 2, il faut interroger 4 fois plus de monde. En effet, la marge, en pour cent, varie comme $\\dfrac{1}{\\sqrt{n}}$.",
           domaines: ['Sondages', 'Sciences politiques'],
         },
         {
@@ -2300,7 +2301,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Approximation normale avec correction de continuité',
           generatorId: '6gen118',
           description: [
-            "Vérifie d'abord si les conditions du cours permettent l'approximation ; si oui, calcule μ et σ, corrige les bornes d'une demi-unité, standardise et lis la table ; sinon, calcule avec la loi binomiale.",
+            "Vérifie d'abord si les conditions du cours permettent l'approximation. Si oui, calcule μ et σ, corrige les bornes d'une demi-unité, standardise et lis la table. Sinon, calcule avec la loi binomiale.",
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 118. Approximation normale avec correction de continuité »',
@@ -2316,7 +2317,7 @@ export const variablesAleatoires: ChapterContent = {
       partie: 'Combiner, approcher, choisir',
       essentiel: [
         'La loi de Poisson compte des événements indépendants sur un intervalle, à taux moyen $\\lambda$ : $P(X=k)=e^{-\\lambda}\\dfrac{\\lambda^k}{k!}$, et $E(X)=V(X)=\\lambda$.',
-        "$\\lambda$ s'ajuste toujours à l'échelle de la question ; si $n\\geq30$, $p\\leq0{,}1$ et $np\\leq15$, $\\mathcal{B}(n\\,;p)$ s'approche par la loi de Poisson de paramètre $\\lambda=np$.",
+        "$\\lambda$ s'ajuste toujours à l'échelle de la question. Si $n\\geq30$, $p\\leq0{,}1$ et $np\\leq15$, $\\mathcal{B}(n\\,;p)$ s'approche par la loi de Poisson de paramètre $\\lambda=np$.",
         'Pour choisir une loi : compter ou mesurer, avec ou sans remise, des épreuves ou un intervalle.',
       ],
       enTroisPhrases: [
@@ -2341,7 +2342,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Loi de Poisson, paramètre λ',
           items: [
-            "La **loi de Poisson** de paramètre $\\lambda>0$ modélise le **nombre d'événements** qui surviennent sur un intervalle de temps (ou un effectif, une surface…) quand ces événements arrivent **indépendamment** les uns des autres, à un **taux moyen constant** — pannes, arrivées à un guichet, appels, défauts. $\\lambda$ est le nombre moyen d'événements sur l'intervalle considéré :",
+            "La **loi de Poisson** de paramètre $\\lambda>0$ décrit le **nombre d'événements** sur un intervalle de temps (ou dans un effectif, une surface…). Ces événements arrivent **indépendamment** les uns des autres, à un **taux moyen constant** : en moyenne, toujours autant par minute. Exemples : des pannes, des arrivées à un guichet, des appels, des défauts. $\\lambda$ est le nombre moyen d'événements sur l'intervalle choisi :",
             '$P(X=k) = e^{-\\lambda}\\times\\dfrac{\\lambda^k}{k!}$ pour tout entier $k\\geq0$',
             'Les événements n\'ont pas besoin d\'être rares : 75 voitures en 15 minutes peuvent suivre une loi de Poisson. La rareté n\'intervient que pour **approcher une loi binomiale** par une loi de Poisson (plus bas).',
           ],
@@ -2350,17 +2351,17 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'historique',
           titre: 'Une loi pensée pour les erreurs judiciaires',
           text:
-            'Le mathématicien français **Siméon Denis Poisson** publie cette loi en 1837, ' +
-            'dans ses Recherches sur la probabilité des jugements en matière criminelle et ' +
-            'en matière civile — un ouvrage consacré... aux erreurs judiciaires et aux ' +
-            'verdicts de jurys ! L\'approximation elle-même apparaissait déjà chez **Abraham de ' +
-            'Moivre**, en 1711. Le résultat reste longtemps une curiosité théorique, jusqu\'à ' +
-            'ce que l\'économiste et statisticien **Ladislaus Bortkiewicz**, professeur à ' +
-            'Berlin, l\'applique en 1898 aux registres de l\'armée prussienne : le nombre de ' +
-            'soldats tués chaque année par la ruade d\'un cheval, dans 14 corps d\'armée, sur ' +
-            '20 ans — une distribution qui suit avec une précision frappante la loi de ' +
-            'Poisson. Son livre, Das Gesetz der kleinen Zahlen (« La loi des petits ' +
-            'nombres »), donne au phénomène le nom sous lequel on le connaît encore.',
+            'Le mathématicien français **Siméon Denis Poisson** publie cette loi en 1837. ' +
+            'Elle paraît dans ses Recherches sur la probabilité des jugements en matière criminelle et ' +
+            'en matière civile. Ce livre parle... des erreurs judiciaires et des ' +
+            'décisions des jurys ! L\'approximation elle-même apparaissait déjà chez **Abraham de ' +
+            'Moivre**, en 1711. Le résultat reste longtemps une curiosité théorique. Puis ' +
+            'l\'économiste et statisticien **Ladislaus Bortkiewicz**, professeur à ' +
+            'Berlin, l\'applique en 1898 aux registres de l\'armée prussienne. Il compte les ' +
+            'soldats tués chaque année par la ruade d\'un cheval (un coup de sabot). Il le fait pour 14 corps d\'armée, sur ' +
+            '20 ans. Ces nombres suivent la loi de Poisson avec une précision frappante. ' +
+            'Son livre, Das Gesetz der kleinen Zahlen (« La loi des petits ' +
+            'nombres »), donne au phénomène le nom qu\'on utilise encore.',
           image: {
             src: '/images/historique/poisson.jpg',
             alt: 'Portrait de Siméon Denis Poisson',
@@ -2371,8 +2372,8 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Calcul de proche en proche : chaque terme à partir du précédent',
           items: [
-            "Pour un $\\lambda$ élevé, $\\lambda^k$ et $k!$ deviennent vite énormes (au point de dépasser les capacités d'une calculatrice), alors que leur rapport, lui, reste raisonnable.",
-            'La méthode stable part de $P(X=0)=e^{-\\lambda}$, puis construit chaque terme à partir du précédent : $P(X=k) = P(X=k-1) \\times \\dfrac{\\lambda}{k}$.',
+            "Pour un $\\lambda$ élevé, $\\lambda^k$ et $k!$ (la factorielle de k : 1 × 2 × … × k) deviennent vite énormes. Ils peuvent dépasser les capacités d'une calculatrice. Pourtant, leur rapport reste raisonnable.",
+            'La méthode sûre part de $P(X=0)=e^{-\\lambda}$, puis construit chaque terme à partir du précédent : $P(X=k) = P(X=k-1) \\times \\dfrac{\\lambda}{k}$.',
           ],
         },
         {
@@ -2398,11 +2399,11 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: '$P(X=k)\\geq P(X=k-1)\\iff\\dfrac{\\lambda}{k}\\geq1$ $\\iff k\\leq\\lambda$ — **les probabilités sont strictement positives**.',
+              text: '$P(X=k)\\geq P(X=k-1)\\iff\\dfrac{\\lambda}{k}\\geq1$ $\\iff k\\leq\\lambda$ — **les probabilités sont plus grandes que 0**.',
             },
             {
               kind: 'para',
-              text: "Les probabilités augmentent tant que $k\\leq\\lambda$, puis diminuent : la valeur la plus probable est le plus grand entier $k\\leq\\lambda$. Si $\\lambda$ est entier, $P(X=\\lambda)=P(X=\\lambda-1)$ : deux valeurs sont les plus probables (pour $\\lambda=4$ : $k=3$ et $k=4$, les deux barres égales de la figure plus bas).",
+              text: "Les probabilités augmentent tant que $k\\leq\\lambda$, puis diminuent. La valeur la plus probable est donc le plus grand entier $k\\leq\\lambda$. Si $\\lambda$ est entier, $P(X=\\lambda)=P(X=\\lambda-1)$ : deux valeurs sont les plus probables. Pour $\\lambda=4$, ce sont $k=3$ et $k=4$, les deux barres égales de la figure plus bas.",
             },
           ],
         },
@@ -2411,9 +2412,9 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: '3 conditions retenues dans ce cours',
           items: [
-            "Quand $n$ est grand et $p$ petit, la loi binomiale $\\mathcal{B}(n\\,;p)$ s'approche par la loi de Poisson de paramètre $\\lambda=n\\times p$ (la même espérance), à condition que :",
+            "Prends $n$ grand et $p$ petit. La loi binomiale $\\mathcal{B}(n\\,;p)$ s'approche alors par la loi de Poisson de paramètre $\\lambda=n\\times p$ (la même espérance). Il faut pour cela que :",
             '$n\\geq30$ ; $p\\leq0{,}1$ ; $n\\times p\\leq15$.',
-            "Les 3 conditions doivent **toutes** être vérifiées — un $n\\times p$ faible avec un $n$ trop petit ne suffit pas ! Comme pour l'approximation normale (où ce cours écrit $n>30$), ce sont des conventions de cours.",
+            "Les 3 conditions doivent **toutes** être vérifiées. Un $n\\times p$ faible avec un $n$ trop petit ne suffit pas ! Comme pour l'approximation normale (où ce cours écrit $n>30$), ce sont des conventions de cours.",
           ],
         },
         {
@@ -2422,15 +2423,15 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Dans une production, $8\\,\\%$ des pièces sont défectueuses. On prélève 50 pièces (assez peu pour considérer les tirages indépendants) ; $X$ compte les pièces défectueuses. Vérifie que l'on peut approcher la loi de $X$ par une loi de Poisson, et donne son paramètre.",
+              text: "**Énoncé.** Dans une production, $8\\,\\%$ des pièces sont défectueuses. On prélève 50 pièces (assez peu pour considérer les tirages indépendants). $X$ compte les pièces défectueuses. Vérifie que l'on peut approcher la loi de $X$ par une loi de Poisson, et donne son paramètre.",
             },
             {
               kind: 'para',
-              text: '$n=50\\geq30$ ✓ ; $p=0{,}08\\leq0{,}1$ ✓ ; $n\\times p=4\\leq15$ ✓ — les 3 conditions sont réunies, donc $\\lambda=n\\times p=4$.',
+              text: '$n=50\\geq30$ ✓ ; $p=0{,}08\\leq0{,}1$ ✓ ; $n\\times p=4\\leq15$ ✓ : les 3 conditions sont réunies, donc $\\lambda=n\\times p=4$.',
             },
             {
               kind: 'para',
-              text: "Contrôle : $P(X\\leq1)$ vaut exactement $0{,}0827$ avec la loi binomiale, et environ $0{,}0916$ avec la loi de Poisson (tableau ci-dessous) — un écart de moins d'un point.",
+              text: "Contrôle : $P(X\\leq1)$ vaut exactement $0{,}0827$ avec la loi binomiale, et environ $0{,}0916$ avec la loi de Poisson (tableau ci-dessous). L'écart est de moins d'un point de pourcentage.",
             },
           ],
         },
@@ -2464,7 +2465,7 @@ export const variablesAleatoires: ChapterContent = {
             yAxisLabel: 'P(X = k)',
             footnote: 'P(X ≤ 1) ≈ 0,0916',
             caption:
-              'Distribution de Poisson pour $\\lambda=4$ (valeurs arrondies au centième) : les 2 barres vertes ($k=0$ et $k=1$) forment $P(X\\leq1)\\approx0{,}0916$ — le reste, $P(X\\geq2)\\approx0{,}9084$, s\'obtient par complément. Le maximum est atteint deux fois, en $k=3$ et $k=4$.',
+              'Distribution de Poisson pour $\\lambda=4$ (valeurs arrondies au centième). Les 2 barres vertes ($k=0$ et $k=1$) forment $P(X\\leq1)\\approx0{,}0916$. Le reste, $P(X\\geq2)\\approx0{,}9084$, s\'obtient par complément. Le maximum est atteint deux fois, en $k=3$ et $k=4$.',
           },
         },
         {
@@ -2483,7 +2484,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Un standard reçoit en moyenne 4 appels par minute ; le nombre $X$ d'appels en une minute suit la loi de Poisson de paramètre $\\lambda=4$. Calcule $P(X\\leq1)$, puis $P(X\\geq2)$.",
+              text: "**Énoncé.** Un standard reçoit en moyenne 4 appels par minute. Le nombre $X$ d'appels en une minute suit la loi de Poisson de paramètre $\\lambda=4$. Calcule $P(X\\leq1)$, puis $P(X\\geq2)$.",
             },
             {
               kind: 'para',
@@ -2495,13 +2496,13 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: '« Au plus k » se calcule par une somme directe',
-          text: "Contrairement à la loi binomiale (valeurs bornées par $n$), la loi de Poisson n'a pas de valeur maximale — il n'existe aucune borne « $n$ » à côté de laquelle un complément court serait naturel. « Au plus $k$ » se calcule donc toujours par une somme directe de 0 à $k$ ; c'est « au moins $k$ » qui passe par le complément : $P(X\\geq k)=1-P(X\\leq k-1)$.",
+          text: "Une loi binomiale a une valeur maximale, $n$. La loi de Poisson, elle, n'a pas de valeur maximale. Il n'existe donc aucune borne « $n$ » près de laquelle un complément court serait naturel. Ainsi, « au plus $k$ » se calcule toujours par une somme directe de 0 à $k$. C'est « au moins $k$ » qui passe par le complément : $P(X\\geq k)=1-P(X\\leq k-1)$.",
         },
         { kind: 'subheading', text: "Piège d'échelle — ajuster λ avant de calculer" },
         {
           kind: 'attention',
           label: "λ n'est jamais le taux de base recopié tel quel",
-          text: "$\\lambda$ doit toujours être ajusté à l'échelle exacte de la question posée : multiplicatif pour un contexte temporel (taux par minute × nombre de minutes), proportionnel pour un contexte d'effectif (taux « pour $N$ » $\\times\\, \\dfrac{\\text{effectif cible}}{N}$). Recopier le taux de base sans ajustement, c'est **le** piège le plus fréquent de cette famille !",
+          text: "$\\lambda$ doit toujours être ajusté à l'échelle exacte de la question posée. Pour une durée, on multiplie : taux par minute × nombre de minutes. Pour un effectif, on fait une règle de trois : taux « pour $N$ » $\\times\\, \\dfrac{\\text{effectif cible}}{N}$. Recopier le taux de base sans l'ajuster, c'est **le** piège le plus fréquent de ce type d'exercice !",
         },
         {
           kind: 'exempleLibre',
@@ -2509,22 +2510,22 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "**Énoncé.** Un péage voit passer en moyenne 5 voitures par minute : quel est le paramètre $\\lambda$ du nombre de voitures en 15 minutes ? Une usine compte en moyenne 3 pièces défectueuses pour 1 000 produites : quel est le paramètre $\\lambda$ du nombre de pièces défectueuses dans un lot de 500 pièces ?",
+              text: "**Énoncé.** Un péage voit passer en moyenne 5 voitures par minute. Quel est le paramètre $\\lambda$ du nombre de voitures en 15 minutes ? Une usine compte en moyenne 3 pièces défectueuses pour 1 000 produites. Quel est le paramètre $\\lambda$ du nombre de pièces défectueuses dans un lot de 500 pièces ?",
             },
             {
               kind: 'para',
-              text: '**Temporel :** un péage voit passer en moyenne 5 voitures par minute — sur 15 minutes, $\\lambda=5\\times15=75$ (multiplicatif direct).',
+              text: '**Temporel :** un péage voit passer en moyenne 5 voitures par minute. Sur 15 minutes, $\\lambda=5\\times15=75$ (on multiplie directement).',
             },
             {
               kind: 'para',
-              text: '**Effectif :** une usine compte en moyenne 3 pièces défectueuses pour 1000 produites — sur un lot cible de 500 pièces, $\\lambda=3\\times\\dfrac{500}{1000}=1{,}5$ (proportionnel au rapport des effectifs).',
+              text: '**Effectif :** une usine compte en moyenne 3 pièces défectueuses pour 1000 produites. Sur un lot de 500 pièces, $\\lambda=3\\times\\dfrac{500}{1000}=1{,}5$ (règle de trois sur les effectifs).',
             },
           ],
         },
         {
           kind: 'astuce',
           label: 'E(X) = V(X) = λ — une propriété caractéristique',
-          text: "Pour une loi de Poisson, l'espérance et la variance sont toutes les deux égales à $\\lambda$ (donc $\\sigma(X)=\\sqrt{\\lambda}$) — une propriété assez rare : dans la plupart des lois, espérance et variance sont différentes !",
+          text: "Pour une loi de Poisson, l'espérance et la variance sont toutes les deux égales à $\\lambda$ (donc $\\sigma(X)=\\sqrt{\\lambda}$). C'est une propriété assez rare : dans la plupart des lois, espérance et variance sont différentes !",
         },
         {
           kind: 'exempleLibre',
@@ -2544,7 +2545,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "Donc $n\\ln\\left(1-\\dfrac{\\lambda}{n}\\right)\\to-\\lambda$, et, la fonction exponentielle étant continue, $\\left(1-\\dfrac{\\lambda}{n}\\right)^n=e^{\\,n\\ln(1-\\lambda/n)}\\to e^{-\\lambda}$.",
+              text: "Donc $n\\ln\\left(1-\\dfrac{\\lambda}{n}\\right)\\to-\\lambda$. La fonction exponentielle est continue, donc $\\left(1-\\dfrac{\\lambda}{n}\\right)^n=e^{\\,n\\ln(1-\\lambda/n)}\\to e^{-\\lambda}$.",
             },
           ],
         },
@@ -2573,14 +2574,14 @@ export const variablesAleatoires: ChapterContent = {
           items: [
             "**λ inconnu** : une donnée sur $P(X=0)$ donne $e^{-\\lambda}=P(X=0)$, donc $\\lambda=-\\ln P(X=0)$. Une égalité comme $P(X=1)=P(X=2)$ donne $\\lambda e^{-\\lambda}=\\dfrac{\\lambda^2}{2}e^{-\\lambda}$, donc $\\lambda=2$. Et si l'on connaît la variance ou l'écart-type : $\\lambda=V(X)=\\sigma(X)^2$.",
             "**Valeur la plus probable** : le plus grand entier $k\\leq\\lambda$ (deux valeurs, $\\lambda-1$ et $\\lambda$, si $\\lambda$ est entier).",
-            "**Seuil d'alerte** : le plus petit $k$ tel que $P(X\\geq k)$ soit inférieure au risque choisi (souvent 5 %) ; on calcule $P(X\\geq k)=1-P(X\\leq k-1)$ en cumulant de proche en proche.",
+            "**Seuil d'alerte** : le plus petit $k$ tel que $P(X\\geq k)$ soit inférieure au risque choisi (souvent 5 %). On calcule $P(X\\geq k)=1-P(X\\leq k-1)$ en cumulant de proche en proche.",
           ],
         },
         {
           kind: 'exemple',
           badge: "λ inconnu, puis le seuil d'alerte (λ = 2)",
           formula:
-            "Dans une région, la probabilité qu'aucun cas d'une maladie rare ne soit signalé un mois donné vaut $0{,}135$. Le nombre $X$ de cas par mois suit une loi de Poisson. Détermine $\\lambda$, la valeur la plus probable de $X$, puis le plus petit nombre de cas $k$ tel que $P(X\\geq k)<0{,}05$ (seuil d'alerte).",
+            "Dans une région, la probabilité qu'aucun cas d'une maladie rare ne soit signalé un mois donné vaut $0{,}135$. Le nombre $X$ de cas par mois suit une loi de Poisson. Détermine $\\lambda$ et la valeur la plus probable de $X$. Trouve ensuite le seuil d'alerte : le plus petit nombre de cas $k$ tel que $P(X\\geq k)<0{,}05$.",
           steps: [
             { tag: 'λ', text: '$e^{-\\lambda}=0{,}135$, donc $\\lambda=-\\ln(0{,}135)\\approx2{,}00$ : $\\lambda=2$' },
             { tag: 'valeur la plus probable', text: '$\\lambda=2$ est entier : $k=1$ et $k=2$ ($P(X=1)=P(X=2)\\approx0{,}2707$)' },
@@ -2591,7 +2592,7 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'piege',
-          text: "Le paramètre trouvé vaut pour l'intervalle de la donnée : un $\\lambda$ calculé par mois doit encore être ajusté (× 12) pour une question qui porte sur une année. Et l'écart-type d'une loi de Poisson est $\\sqrt{\\lambda}$, pas $\\lambda$.",
+          text: "Le paramètre trouvé vaut pour l'intervalle de la donnée. Un $\\lambda$ calculé par mois doit encore être ajusté (× 12) pour une question sur une année. Et l'écart-type d'une loi de Poisson est $\\sqrt{\\lambda}$, pas $\\lambda$.",
         },
         {
           kind: 'application',
@@ -2618,26 +2619,25 @@ export const variablesAleatoires: ChapterContent = {
               footnote: 'λ = 2 par mois : P(X ≥ 6) ≈ 1,7 %',
               caption:
                 "Pour une maladie où $\\lambda=2$ cas par mois en moyenne, la barre orange (6 cas ou " +
-                "plus) ne pèse qu'environ $1{,}7\\,\\%$ — observer un tel mois serait " +
-                "très inhabituel, exactement le signal qu'un système de surveillance guette.",
+                "plus) ne pèse qu'environ $1{,}7\\,\\%$. Observer un tel mois serait " +
+                "très inhabituel. C'est exactement le signal qu'un système de surveillance attend.",
             },
           ],
           text:
-            'Un service de santé publique qui surveille une maladie rare (un nombre moyen ' +
-            'connu de $\\lambda$ cas par mois dans une région) utilise directement la loi ' +
-            'de Poisson pour détecter une anomalie : si le nombre de cas observés un mois ' +
-            'donné dépasse largement ce que $P(X=k)$ prédit comme probable pour ce ' +
-            '$\\lambda$, c\'est un signal d\'alerte — peut-être le début d\'une épidémie, ' +
-            'ou un foyer de contamination localisé. Ce principe, comparer un comptage ' +
-            'observé à la distribution de Poisson attendue, est exactement celui des ' +
-            'systèmes de surveillance épidémiologique automatisés utilisés aujourd\'hui ' +
-            'par les autorités sanitaires.',
+            'Un service de santé publique surveille une maladie rare : en moyenne, ' +
+            '$\\lambda$ cas par mois dans une région. Il utilise directement la loi ' +
+            'de Poisson pour repérer une situation anormale. Un mois donné, le nombre de cas ' +
+            'observés peut dépasser largement ce que $P(X=k)$ prévoit pour ce ' +
+            '$\\lambda$. C\'est alors un signal d\'alerte : peut-être le début d\'une épidémie, ' +
+            'ou un foyer de contamination local. Le principe est de comparer un comptage ' +
+            'observé à la distribution de Poisson attendue. Les autorités sanitaires ' +
+            'l\'utilisent aujourd\'hui dans des systèmes de surveillance automatiques.',
           domaines: ['Santé publique', 'Épidémiologie'],
         },
         { kind: 'subheading', text: 'Choisir le bon modèle' },
         {
           kind: 'para',
-          text: "Tu connais maintenant cinq lois. Devant un énoncé, la première question n'est pas « quelle formule ? » mais « **quelle situation ?** » : ce que compte ou mesure la variable, et comment l'expérience se déroule.",
+          text: "Tu connais maintenant cinq lois. Devant un énoncé, la première question n'est pas « quelle formule ? » mais « **quelle situation ?** ». Que compte ou que mesure la variable ? Comment l'expérience se déroule-t-elle ?",
         },
         {
           kind: 'featureTable',
@@ -2654,14 +2654,14 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Trois questions pour choisir',
           items: [
-            "La variable **compte**-t-elle (discrète) ou **mesure**-t-elle (continue) ? (§ 4)",
-            "Si elle compte des succès sur des épreuves : le nombre d'épreuves est-il fixé, et la probabilité reste-t-elle la même d'une épreuve à l'autre (binomiale) ou change-t-elle parce qu'on tire sans remise (hypergéométrique) ? Si elle compte des événements sur un intervalle, sans nombre d'épreuves : Poisson.",
+            "La variable **compte**-t-elle (discrète) ou **mesure**-t-elle (continue) ? (point 4)",
+            "Si elle compte des succès sur des épreuves : le nombre d'épreuves est-il fixé ? La probabilité reste-t-elle la même d'une épreuve à l'autre (binomiale) ? Ou change-t-elle parce qu'on tire sans remise (hypergéométrique) ? Si elle compte des événements sur un intervalle, sans nombre d'épreuves : Poisson.",
             "Si elle mesure : toutes les valeurs d'un intervalle également probables (uniforme), ou concentration autour d'une moyenne (normale) ?",
           ],
         },
         {
           kind: 'piege',
-          text: "Aucune loi du chapitre ne convient toujours : si la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise (un joueur qui progresse à chaque essai, par exemple), ce n'est ni binomial ni hypergéométrique. On construit alors la loi « à la main », avec un arbre ([[6e-6h/probabilites#tiragesarbres]]) et le § 1. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
+          text: "Aucune loi du chapitre ne convient toujours. Parfois, la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise. Par exemple, un joueur progresse à chaque essai. Ce n'est alors ni binomial ni hypergéométrique. On construit la loi « à la main », avec un arbre ([[6e-6h/probabilites#tiragesarbres]]) et le point 1. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
         },
         {
           kind: 'entrainement',
@@ -2676,7 +2676,7 @@ export const variablesAleatoires: ChapterContent = {
           title: "Poisson : λ inconnu, valeur la plus probable, seuil d'alerte",
           generatorId: '6gen121',
           description: [
-            "Retrouve λ à partir de P(X = 0) ou d'une relation entre deux probabilités, ajuste-le à l'échelle de la question, trouve la valeur la plus probable et un seuil d'alerte.",
+            "Retrouve λ à partir de P(X = 0) ou d'une relation entre deux probabilités. Ajuste-le à l'échelle de la question. Trouve la valeur la plus probable et un seuil d'alerte.",
           ],
           chantier: '6e-6h',
           whereLabel: "6e (6h) → « 121. Poisson : λ inconnu, valeur la plus probable, seuil d'alerte »",
@@ -2686,7 +2686,7 @@ export const variablesAleatoires: ChapterContent = {
           title: 'Choisir le modèle',
           generatorId: '6gen119',
           description: [
-            'Lis la situation et choisis la loi : binomiale, hypergéométrique, Poisson, normale, uniforme continue, ou aucune ; donne ses paramètres et calcule une probabilité.',
+            'Lis la situation et choisis la loi : binomiale, hypergéométrique, Poisson, normale, uniforme continue, ou aucune. Donne ses paramètres et calcule une probabilité.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 119. Choisir le modèle »',
@@ -2696,7 +2696,7 @@ export const variablesAleatoires: ChapterContent = {
           title: "Détective d'erreurs : variables aléatoires",
           generatorId: '6gen122',
           description: [
-            "Trouve la ligne fausse dans la copie d'un élève (moyenne non pondérée, σ = V², Φ(−z) = Φ(z), règle empirique d'un seul côté, λ non ajusté, mauvais contraire, variance uniforme, Cₙᵏ oublié, correction de continuité), explique l'erreur et corrige.",
+            "Trouve la ligne fausse dans la copie d'un élève, puis explique l'erreur et corrige. Les erreurs possibles : moyenne non pondérée, σ = V², Φ(−z) = Φ(z), règle empirique d'un seul côté, λ non ajusté. Ou encore : mauvais contraire, variance uniforme, Cₙᵏ oublié, correction de continuité.",
           ],
           chantier: '6e-6h',
           whereLabel: "6e (6h) → « 122. Détective d'erreurs : variables aléatoires »",
@@ -2846,4 +2846,5 @@ export const variablesAleatoires: ChapterContent = {
       whereLabel: '6e (6h) → « 71. Quiz vrai/faux — Variables aléatoires »',
     },
   },
+  lexique: lexiqueVariablesAleatoires,
 }

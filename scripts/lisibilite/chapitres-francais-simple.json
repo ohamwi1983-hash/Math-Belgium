@@ -70,6 +70,11 @@
       "chapitre": "5e-4h/limites-asymptotes",
       "themes": ["fonctions", "limites"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/variables-aleatoires",
+      "themes": ["variables-aleatoires"],
+      "exceptions": []
     }
   ]
 }
