@@ -75,6 +75,11 @@
       "chapitre": "6e-6h/fonctions-logarithmes",
       "themes": ["fonctions", "derivees", "limites", "logarithmes"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/fonctions-exponentielles",
+      "themes": ["fonctions", "derivees", "exponentielles"],
+      "exceptions": []
     }
   ]
 }

@@ -433,5 +433,24 @@
     { "mot": "croissance logistique", "formes": ["logistique"] },
     { "mot": "dérivée logarithmique", "formes": ["dérivées logarithmiques"] },
     { "mot": "fonction hyperbolique", "formes": ["fonctions hyperboliques"] }
+  ],
+  "exponentielles": [
+    { "mot": "fonction exponentielle", "formes": ["fonctions exponentielles", "exponentielle", "exponentielles"] },
+    { "mot": "croissance exponentielle", "formes": ["modèle exponentiel"] },
+    { "mot": "base", "formes": ["bases"] },
+    { "mot": "exposant", "formes": ["exposants"] },
+    { "mot": "facteur", "formes": ["facteurs"] },
+    { "mot": "nombre d'Euler" },
+    { "mot": "logarithme népérien" },
+    { "mot": "dominance", "formes": ["croissances comparées"] },
+    { "mot": "limite fondamentale" },
+    { "mot": "règle de L'Hôpital", "formes": ["L'Hôpital"] },
+    { "mot": "injective", "formes": ["injectivité"] },
+    { "mot": "principe d'équivalence", "formes": ["principes d'équivalence"] },
+    { "mot": "substitution" },
+    { "mot": "demi-vie", "formes": ["demi-vies"] },
+    { "mot": "intérêts composés" },
+    { "mot": "saturation", "formes": ["modèle de saturation"] },
+    { "mot": "valeur limite" }
   ]
 }
