@@ -316,14 +316,14 @@ function LigneCours({ c, aujourdhui }: { c: CoursDuJour; aujourdhui: string }) {
       ) : (
         c.classe &&
         (gardee ? (
-          <button type="button" className="ep-bouton ep-cours-action" onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la matière vue (${nom}) : proposition préremplie d'après votre projection`}>
+          <button type="button" className="ep-bouton ep-cours-action" onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la séance (${nom}) : proposition préremplie d'après votre projection`}>
             <IconeCoche />
-            <span className="ep-cours-action-texte">Noter la matière vue</span>
+            <span className="ep-cours-action-texte">Noter la séance</span>
           </button>
         ) : (
-          <Link className="ep-bouton ep-cours-action" to={noterLien} aria-label={`Noter la matière vue (${nom})`}>
+          <Link className="ep-bouton ep-cours-action" to={noterLien} aria-label={`Noter la séance (${nom})`}>
             <IconeCoche />
-            <span className="ep-cours-action-texte">Noter la matière vue</span>
+            <span className="ep-cours-action-texte">Noter la séance</span>
           </Link>
         ))
       )}

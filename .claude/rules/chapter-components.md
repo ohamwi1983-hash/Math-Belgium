@@ -442,7 +442,7 @@ blanches multiples, traceur de fonctions ; dossier de travail `projection-annote
   en PowerPoint » / « en PDF » + case « Avec mes annotations » (cochée d'office, seulement s'il y en a) —
   l'export « sans annotations » d'avant reste (case décochée ou rien de gardé).
   **Matière vue proposée** (chantier M, 27/11/2026) : pendant une heure de cours de l'horaire d'une classe de l'année du
-  chapitre, Quitter ouvre une boîte « Noter la matière vue de la 5e A ? » (points montrés, générateurs ouverts par « Ouvrir
+  chapitre, Quitter ouvre une boîte « Noter la séance de la 5e A ? » (points montrés, générateurs ouverts par « Ouvrir
   le générateur » — `data-generateur` —, « vu en partie ») qui reprend aussi le téléchargement des annotations ; sinon la
   boîte ci-dessus, inchangée. Vue du professeur seulement. Détail : `.claude/rules/comptes.md`, « Matière vue proposée en
   fin de projection ».

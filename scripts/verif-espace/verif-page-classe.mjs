@@ -319,13 +319,13 @@ async function parcours(browser, { mobile, sombre }) {
   await page.keyboard.press('Escape')
   await page.waitForTimeout(300)
 
-  // 8. 6e B : rien à noter → « Prochain cours », Projeter en principal, « Noter une séance » secondaire.
+  // 8. 6e B : rien à noter → « Prochain cours », Projeter en principal, « Noter la séance » secondaire.
   await aller(page, `/carnet/classe/${C6B}`)
   const j6 = (await page.locator('.pc-jour').textContent()).replace(/\s+/g, ' ')
   verifier(/Prochain cours : aujourd'hui · 3e heure \(10h20\) — point \d+ à (finir|voir)/.test(j6), `6e B : « Prochain cours … » (${j6.slice(0, 140)})`)
   const p6 = await page.locator('.pc .carnet-bouton.principal:visible').evaluateAll((l) => l.map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href') })))
   verifier(p6.length === 1 && /^Projeter le point \d+$/.test(p6[0].t) && /#projeter$/.test(p6[0].h ?? ''), `6e B : Projeter en principal (${p6.map((x) => x.t).join(' | ')})`)
-  verifier((await page.locator('.pc-jour button:not(.principal)', { hasText: 'Noter une séance' }).count()) === 1, '6e B : « Noter une séance » en secondaire')
+  verifier((await page.locator('.pc-jour button:not(.principal)', { hasText: 'Noter la séance' }).count()) === 1, '6e B : « Noter la séance » en secondaire')
   verifier((await page.locator('#ce-qui-coince').count()) === 0, '6e B (option coupée, rien de signalé) : pas de bloc Difficultés')
   await largeurOk(page, '6e B')
   if (sombre && mobile) await page.screenshot({ path: join(CAPTURES, `04-sombre-6eB-${combo}.png`) })

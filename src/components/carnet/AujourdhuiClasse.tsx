@@ -174,7 +174,7 @@ export function CarteAujourdhui({
       <div className="pc-jour-actions">
         {lienProjeter(true)}
         <button type="button" className={projeter ? 'carnet-bouton' : 'carnet-bouton principal pc-jour-principal'} onClick={() => onNoter(classe.id)}>
-          Noter une séance
+          Noter la séance
         </button>
       </div>
     </section>

@@ -239,7 +239,7 @@ export function MaSemaine({
         <button type="button" className={`carnet-case-semaine ${st} carnet-c${couleur}`} onClick={() => onNoter(c)} aria-label={`${classe?.nom}, ${nomJour}, ${quand} : ${st === 'a-venir' ? 'à venir' : st === 'en-cours' ? 'en cours' : 'à noter'}. Noter la séance`}>
           <strong>{classe?.nom}</strong>
           {compact && <span className="carnet-case-quand">{quand}</span>}
-          <span className="carnet-case-resume">{st === 'a-venir' ? 'à venir · noter' : st === 'en-cours' ? 'en cours · Noter' : 'Noter'}</span>
+          <span className="carnet-case-resume">{st === 'a-venir' ? 'à venir · noter la séance' : st === 'en-cours' ? 'en cours · noter la séance' : 'Noter la séance'}</span>
         </button>,
       )
     }
@@ -443,7 +443,7 @@ export function MaSemaine({
 
         {horaireRempli && (
           <p className="compte-aide carnet-legende">
-            Clic sur une case notée : la séance s'ouvre (copier pour Smartschool, fiche, modifier). Clic sur « Noter » : le panneau « Noter une séance » s'ouvre, classe, date et
+            Clic sur une case notée : la séance s'ouvre (copier pour Smartschool, fiche, modifier). Clic sur « Noter la séance » : le panneau « Noter la séance » s'ouvre, classe, date et
             heure déjà remplies. Les congés du calendrier de la Fédération Wallonie-Bruxelles grisent les jours concernés.
           </p>
         )}

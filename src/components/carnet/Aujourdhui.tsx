@@ -40,7 +40,7 @@ export function InvitationHoraire({ actif }: { actif: boolean }) {
         </>
       ) : (
         <p>
-          <strong>Horaire pas encore activé</strong> (voir <Link to="/carnet/horaire">Mon horaire</Link>) : en attendant, notez vos séances avec « Noter une séance ».
+          <strong>Horaire pas encore activé</strong> (voir <Link to="/carnet/horaire">Mon horaire</Link>) : en attendant, notez vos séances avec « Noter la séance ».
         </p>
       )}
     </div>
@@ -418,7 +418,7 @@ function Rattraper({ grilles, cases, seances, maintenant, onNoter }: { grilles: 
                   {dateAbregee(c.date)} · {numerosCreneau(c)}
                 </span>
                 <button type="button" className="carnet-bouton" onClick={() => onNoter(c)}>
-                  Noter<span className="carnet-sr"> — {k?.nom}, {dateAbregee(c.date)}, {numerosCreneau(c)}</span>
+                  Noter la séance<span className="carnet-sr"> — {k?.nom}, {dateAbregee(c.date)}, {numerosCreneau(c)}</span>
                 </button>
               </li>
             )

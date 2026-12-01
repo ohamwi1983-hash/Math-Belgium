@@ -261,7 +261,7 @@ function SemaineEcole({
       <p className="compte-aide">Une classe par heure (« — » : pas de cours). Deux heures qui se suivent avec la même classe forment une heure double : une seule séance à noter.</p>
       {grille.heure_zero && (
         <p className="compte-aide">
-          H0 : choisissez la classe si l'heure zéro est fixe ; laissez « — » si elle est ponctuelle (elle ne sera jamais comptée comme oubliée, et « Noter une séance » la propose quand même).
+          H0 : choisissez la classe si l'heure zéro est fixe ; laissez « — » si elle est ponctuelle (elle ne sera jamais comptée comme oubliée, et « Noter la séance » la propose quand même).
         </p>
       )}
       {large ? (

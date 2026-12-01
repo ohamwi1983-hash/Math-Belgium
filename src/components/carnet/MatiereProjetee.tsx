@@ -147,7 +147,7 @@ export function FormulaireMatiere({
     <div className="mv">
       <p className="mv-surtitre">{surtitre}</p>
       <h2 id={titreId} className="mv-titre">
-        Noter la matière vue {classe ? `de la ${classe.nom}` : ''} ?
+        Noter la séance {classe ? `de la ${classe.nom}` : ''} ?
       </h2>
       <p className="mv-quand">
         {quand}
@@ -431,8 +431,8 @@ export function MatiereANoter({ client, classes, onEnregistre }: { client: Supab
                   <span>Projeté : {resumeProposition(p)}</span>
                 </div>
                 <div className="mv-carte-actions">
-                  <button type="button" className="mv-bouton principal" onClick={() => setOuverte(p)} aria-label={`Noter la matière vue de la ${nom}, ${dateJourLong(p.date)}`}>
-                    Noter
+                  <button type="button" className="mv-bouton principal" onClick={() => setOuverte(p)} aria-label={`Noter la séance de la ${nom}, ${dateJourLong(p.date)}`}>
+                    Noter la séance
                   </button>
                   <button type="button" className="mv-bouton" onClick={() => retirerProposition(p.id)} aria-label={`Oublier la proposition de la ${nom}, ${dateJourLong(p.date)}`}>
                     Oublier

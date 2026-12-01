@@ -273,7 +273,7 @@ chapitre (`generateursChapitre`, ids `6gen13`, `gen7`…).
 
 **Routes et liens** : `/carnet` (réservée, `noindex`, non pré-rendue, lien « Carnet de matière vue »
 dans `MenuCompte`) et ses sous-pages `/carnet/*` (voir « Interface refondue » ci-dessous).
-`?chapitre=<niveau>/<chapitre>` ouvre le panneau « Noter une séance » sur ce chapitre (classe
+`?chapitre=<niveau>/<chapitre>` ouvre le panneau « Noter la séance » sur ce chapitre (classe
 du même niveau choisie). Bouton « Carnet » dans `OutilsChapitre` seulement si `useCompte().etat ===
 'connecte'` et profil actif — `useCompte()` SANS `demarrer` : un visiteur sans session stockée ne
 télécharge ni supabase-js ni le code du carnet (vérifié par Playwright).
@@ -1804,7 +1804,7 @@ référence sauf « Ma progression » dans la carte de l'accueil. Captures dans 
 
 Décision du professeur : pendant une projection lancée par un professeur connecté, ce qui est MONTRÉ est repéré et, en
 quittant, SI la projection a eu lieu pendant une heure de cours de l'horaire d'une classe de l'année du chapitre, le site
-propose « Noter la matière vue de la 5e A ? » — points projetés et générateurs ouverts pré-cochés, « vu en partie »,
+propose « Noter la séance de la 5e A ? » — points projetés et générateurs ouverts pré-cochés, « vu en partie »,
 devoir facultatif ; rien n'est écrit sans le clic « Enregistrer dans Mes classes ». Hors des heures de cours (préparation
 chez soi), week-end, congé, heure supprimée par l'agenda : rien (la sortie est celle d'avant). AUCUNE donnée d'élève.
 
@@ -1846,7 +1846,7 @@ la vue du professeur ; jamais l'écran de la classe) — `lib/projection/suiviPr
 
 **Boîte de fin de projection** (`DialogueFinProjection`, `ProjectionPage.tsx` : `quitter` calcule la proposition) : la boîte
 « Télécharger tes annotations ? » d'avant GAGNE la proposition — une seule boîte : surtitre « Fin de la projection », titre
-« Noter la matière vue de la 6e B ? », « Vendredi 27/11, 3e heure (10h45) — d'après ton horaire. » + « Changer de classe
+« Noter la séance de la 6e B ? », « Vendredi 27/11, 3e heure (10h45) — d'après ton horaire. » + « Changer de classe
 ou de date » (classe — celles de l'année d'abord —, date `type="date"`, heure = créneaux de la classe ce jour-là ou « Sans
 heure précise » ; « — choisi par toi. »), « Points projetés », « Exercices ouverts pendant le cours » (« 6gen58 — titre de
 la carte »), « Devoir pour la prochaine fois » (case + consigne libre, jamais filtrée ; « pour le lun. 30/11 (prochain
@@ -1867,7 +1867,7 @@ vue à noter » (`components/carnet/MatiereProjetee.tsx::MatiereANoter`) en têt
 3e heure — Projeté : Coniques, point 1 », « Noter » (même formulaire `FormulaireMatiere` dans `PanneauLateral`, carnet relu à
 l'ouverture ; enregistré → message, la page se recharge) et « Oublier » (retirée de ce navigateur ; rien n'était écrit).
 Classe supprimée depuis ou chapitre inconnu : ignorée. Rien s'il n'y a rien. Tableau de bord, « Aujourd'hui » (décision du
-27/11/2026) : le bouton « Noter la matière vue » d'un cours pour lequel une proposition est gardée (même classe, aujourd'hui,
+27/11/2026) : le bouton « Noter la séance » d'un cours pour lequel une proposition est gardée (même classe, aujourd'hui,
 même `creneau.debut`) ouvre directement ce formulaire prérempli (`ouvrirProposition(id)` → événement
 `mv:ouvrir-proposition` écouté par `MatiereANoter`) ; sans proposition, le lien vers le panneau de Mes classes d'avant.
 Documents imprimés de Mes classes (`lib/carnetFiche.ts`) : surtitre « Matière vue · école · professeur » (fiche d'une séance)
@@ -2332,7 +2332,7 @@ devoirs 0007, « pas encore compris » 0014–0017).
   « Noter la séance du mer. 25/11 » (`onNoterCreneau` = `CarnetPage::noterCreneau` : panneau pré-rempli sur ce créneau),
   « n autres séances à noter › » (`/carnet/aujourdhui`, « À rattraper »). Sans cours à noter : « Prochain cours : aujourd'hui ·
   3e heure (10h20) — point 3 à finir / à voir » (plus tard aujourd'hui, sinon `prochainsCours`), « Projeter le point n » en
-  principal, « Noter une séance » en secondaire (principal s'il n'y a rien à projeter) ; sans horaire : « Aucun cours de la 4Gb
+  principal, « Noter la séance » en secondaire (principal s'il n'y a rien à projeter) ; sans horaire : « Aucun cours de la 4Gb
   dans votre horaire » + lien Mon horaire. « Dernière fois (lun. 30/11) : Ch. 2, point 2 vu, point 3 « Signe d'un produit »
   commencé. » = dernière séance AVEC matière vue (une séance d'annonce ne compte pas), vu / commencé d'après la progression de la
   classe. « Projeter le point n » = `resumeClasse` + `lienProjection` (point en cours, comme le tableau de bord). Donnée absente →
@@ -2370,7 +2370,7 @@ devoirs 0007, « pas encore compris » 0014–0017).
 - **Mise en page** : une colonne sur téléphone (Aujourd'hui, À surveiller, les quatre blocs) ; contenu ≥ 820 px (`@container pc`) :
   grille deux colonnes — Aujourd'hui puis Où en est la classe à gauche, À surveiller puis les trois autres blocs à droite — sans
   changer l'ordre du DOM (= ordre de lecture du téléphone). Cibles ≥ 44 px, jetons du site (clair / sombre / thèmes « Aa »).
-- **Un seul nom** : « Noter la séance de 12h50 » (cours désigné) ou « Noter une séance » sur cette page ; même écriture des
+- **Un seul nom** (décision du professeur du 01/12/2026, PARTOUT dans l'espace professeur : Ma semaine, Aujourd'hui, tableau de bord, fin de projection, bouton « Carnet » des chapitres) : « Noter la séance de 12h50 » (cours désigné) ou « Noter la séance » ; même écriture des
   chapitres dans le fil (lignes compactes comprises), la progression, les autres chapitres et la matière vue : « Ch. 2 — titre ».
 - **Vouvoiement** dans tous les textes de la page et de ce qu'elle monte : `CarteSeance` (copie, « Remarque (pour vous
   seulement) »), `CompteurClasse` (« d'après votre horaire », « vous accompagnez »), `EvaluationMatiere`, `ProgressionClasse`,
