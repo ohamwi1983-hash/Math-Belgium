@@ -45,6 +45,11 @@
       "chapitre": "5e-4h/statistique-deux-variables",
       "themes": ["statistique-2-variables"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/fonctions-composees",
+      "themes": ["fonctions", "composition"],
+      "exceptions": []
     }
   ]
 }

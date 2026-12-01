@@ -278,5 +278,28 @@
     { "mot": "cause commune" },
     { "mot": "coïncidence" },
     { "mot": "causalité inverse" }
+  ],
+  "composition": [
+    { "mot": "composer", "formes": ["composition"] },
+    { "mot": "composée", "formes": ["composées", "fonction composée", "fonctions composées"] },
+    { "mot": "rond" },
+    { "mot": "décomposer", "formes": ["décomposition"] },
+    { "mot": "étage", "formes": ["étages"] },
+    { "mot": "fonction extérieure", "formes": ["fonction la plus extérieure"] },
+    { "mot": "fonction intérieure" },
+    { "mot": "domaine de définition" },
+    { "mot": "radicande" },
+    { "mot": "racine d'indice pair", "formes": ["racine paire", "racines paires"] },
+    { "mot": "racine d'indice impair", "formes": ["racine impaire", "racines impaires"] },
+    { "mot": "intersection" },
+    { "mot": "réunion" },
+    { "mot": "ensemble vide" },
+    { "mot": "substituer", "formes": ["substitution"] },
+    { "mot": "associative", "formes": ["associativité"] },
+    { "mot": "commutative" },
+    { "mot": "portion tracée" },
+    { "mot": "coût unitaire" },
+    { "mot": "seuil de rentabilité" },
+    { "mot": "bénéfice" }
   ]
 }
