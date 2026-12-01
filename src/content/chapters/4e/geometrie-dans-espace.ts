@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueGeometrieDansEspace } from '../../lexiques/4e/geometrie-dans-espace'
 
 export const geometrieDansEspace: ChapterContent = {
   level: '4e',
@@ -8,16 +9,15 @@ export const geometrieDansEspace: ChapterContent = {
   slug: 'geometrie-dans-espace',
   lede:
     "Un solide a trois dimensions. Une feuille de papier n'en a que deux. Il faut donc d'abord " +
-    "apprendre à **dessiner** un solide, avant de pouvoir raisonner dessus. Ce chapitre commence " +
-    "par la perspective cavalière : la convention qui te permet de dessiner un cube ou un prisme " +
-    "sur papier, sans fausser sa lecture. Tu apprends ensuite le vocabulaire de base de la " +
-    "géométrie dans l'espace : déterminer un plan, situer deux droites ou deux plans l'un par " +
-    "rapport à l'autre, reconnaître un parallélisme, construire un point de percée. Tu utilises " +
-    "enfin tout ça pour répondre à trois questions concrètes : où se situe une droite par " +
-    "rapport à un plan ? quelle forme a la section d'un solide coupé par un plan ? comment " +
-    "reconstituer l'ombre d'un objet éclairé de travers ? Contrairement au chapitre sur les " +
-    "droites et les cercles du plan, il n'y a ici aucune coordonnée numérique. Tout se lit et se " +
-    "justifie directement sur le dessin — jamais par un calcul chiffré.",
+    "apprendre à **dessiner** un solide, avant de raisonner dessus. Ce chapitre commence par la " +
+    "perspective cavalière. C'est la règle qui te permet de dessiner un cube ou un prisme sur papier, " +
+    "sans tromper l'œil. Tu apprends ensuite les mots de base de la géométrie dans l'espace. Tu vois " +
+    "comment fixer un plan et situer deux droites ou deux plans. Tu vois aussi comment reconnaître " +
+    "un parallélisme et construire un point de percée. Tu utilises enfin tout ça pour répondre à trois questions " +
+    "concrètes. Où se trouve une droite par rapport à un plan ? Quelle forme a la section d'un solide " +
+    "coupé par un plan ? Comment dessiner l'ombre d'un objet éclairé de travers ? Contrairement au " +
+    "chapitre sur les droites et les cercles du plan, il n'y a ici aucune coordonnée. Tout se lit et " +
+    "se justifie sur le dessin, jamais par un calcul.",
 
   sections: [
     {
@@ -28,8 +28,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Perspective cavalière',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Perspective cavalière : l\'axe x reste horizontal et l\'axe z vertical, en vraie grandeur ; l\'axe y (la profondeur) se trace à 45° et réduit de moitié.',
-        'La face avant se dessine en vraie grandeur, les fuyantes sont parallèles et de même longueur ; les faces qui contiennent la profondeur deviennent des parallélogrammes, et les arêtes cachées se tracent en pointillés.',
+        'Perspective cavalière : l\'axe x reste horizontal et l\'axe z vertical, en vraie grandeur. L\'axe y (la profondeur) se trace à 45° et est réduit de moitié.',
+        'La face avant se dessine en vraie grandeur. Les fuyantes sont parallèles et de même longueur. Les faces qui contiennent la profondeur deviennent des parallélogrammes. Les arêtes cachées se tracent en pointillés.',
       ],
       enTroisPhrases: [
         'La perspective cavalière sert à dessiner un solide en 3D sur une feuille.',
@@ -48,23 +48,22 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'para',
           text:
             "Un solide a trois dimensions. Une feuille de papier n'en a que deux. La " +
-            '**perspective cavalière** résout ce problème. C\'est une convention simple, utilisée ' +
-            "pour tous les dessins de ce chapitre. L'axe x reste horizontal, à l'échelle réelle. " +
-            "L'axe z (la hauteur) reste vertical, à l'échelle réelle. L'axe y (la profondeur, ce " +
-            'qui « rentre » dans la feuille) part en diagonale à 45°, mais **réduit de moitié**. ' +
-            'Sans cette réduction, un cube semblerait étiré vers l\'arrière !',
+            '**perspective cavalière** résout ce problème. C\'est une **convention** : une règle de ' +
+            "dessin que tout le monde suit, ici pour tous les dessins du chapitre. L'axe x reste " +
+            "horizontal, à l'échelle réelle. L'axe z (la hauteur) reste vertical, à l'échelle réelle. " +
+            "L'axe y (la profondeur, ce qui « rentre » dans la feuille) part en biais à 45°. Mais il est " +
+            '**réduit de moitié**. Sans cette réduction, un cube semblerait étiré vers l\'arrière !',
         },
         {
           kind: 'intuition',
           label: 'Pourquoi une convention, et pas juste dessiner ce qu\'on voit ?',
           text:
-            'Une photo ou ton œil font déjà de la perspective tout seuls, sans qu\'on y pense : ' +
-            'les objets lointains paraissent plus petits, les lignes parallèles semblent se ' +
-            'resserrer au loin. Mais un dessin technique n\'a pas ce luxe — il doit rester ' +
-            '**lisible et comparable** d\'un exercice à l\'autre, avec des angles et des longueurs ' +
-            'qui suivent toujours la même règle. C\'est tout le rôle de la perspective cavalière : ' +
-            'une convention fixée une fois pour toutes, pas un effet visuel qu\'on improvise à ' +
-            'chaque dessin.',
+            'Une photo ou ton œil font déjà de la perspective tout seuls. Les objets lointains ' +
+            'paraissent plus petits. Les lignes parallèles semblent se rapprocher au loin. Mais un ' +
+            'dessin technique doit rester **lisible et comparable** d\'un exercice à l\'autre. Ses ' +
+            'angles et ses longueurs suivent toujours la même règle. C\'est tout le rôle de la ' +
+            'perspective cavalière : une convention fixée une fois pour toutes. Ce n\'est pas un effet ' +
+            'qu\'on invente à chaque dessin.',
         },
         {
           kind: 'illustration',
@@ -74,49 +73,50 @@ export const geometrieDansEspace: ChapterContent = {
             showAxes: true,
             caption:
               'le sommet arrière-bas-gauche est caché derrière le solide. Ses 3 arêtes se ' +
-              'tracent en pointillé — jamais en trait plein',
+              'tracent en pointillés, jamais en trait plein',
           },
         },
         {
           kind: 'attention',
           label: 'Une longueur en profondeur ne se lit jamais sur le dessin',
           text:
-            "À cause de la réduction de moitié, un segment porté par l'axe y paraît deux fois " +
-            'plus court qu\'il ne l\'est réellement ! Une face qui contient la direction y (le ' +
-            'dessus, le dessous, les côtés) se dessine même comme un parallélogramme — jamais comme ' +
-            "un rectangle. Seules les faces avant et arrière gardent leur vraie forme. C'est pourquoi aucun " +
-            "exercice de ce chapitre ne te demande de mesurer une longueur à la règle sur le " +
-            'croquis. Tu raisonnes toujours sur les **sommets nommés** et sur leurs relations ' +
-            '(appartenance, parallélisme, intersection) — jamais sur une distance lue à l\'œil.',
+            "À cause de la réduction de moitié, un segment porté par l'axe y paraît deux fois plus " +
+            'court qu\'en réalité ! Une face qui contient la direction y (le dessus, le dessous, les ' +
+            'côtés) se dessine même comme un parallélogramme. Elle n\'est jamais dessinée comme un ' +
+            "rectangle. Seules les faces avant et arrière gardent leur vraie forme. C'est pourquoi aucun " +
+            "exercice de ce chapitre ne te demande de mesurer une longueur à la règle sur le croquis. " +
+            'Tu raisonnes toujours sur les **sommets nommés** et sur leurs liens : être dans un même ' +
+            'plan, être parallèles, se couper. Tu ne raisonnes jamais sur une distance lue à l\'œil.',
         },
         {
           kind: 'atelier',
           tag: 'cavaliere-reglage-widget',
           label: 'Manipule toi-même : régler la perspective cavalière',
           caption:
-            'Change l\'angle de fuite et le coefficient de réduction des fuyantes : la face ' +
-            'avant reste en vraie grandeur, les faces du dessus et des côtés deviennent des ' +
-            'parallélogrammes, et l\'arête fuyante [BC] n\'est dessinée qu\'à k fois sa vraie ' +
-            'longueur. Avec k = 1, le cube paraît étiré vers l\'arrière ; la convention du ' +
-            'cours est 45° et 0,5.',
+            'Change l\'angle de fuite et le coefficient de réduction des fuyantes. La face avant reste ' +
+            'en vraie grandeur. Les faces du dessus et des côtés deviennent des parallélogrammes. ' +
+            'L\'arête fuyante [BC] n\'est dessinée qu\'à k fois sa vraie longueur. Avec k = 1, le cube ' +
+            'paraît étiré vers l\'arrière. La convention du cours est 45° et 0,5.',
         },
         {
           kind: 'methode',
           label: 'Méthode — dessiner un solide en perspective cavalière',
           items: [
-            'Dessine la **face avant** en vraie grandeur : ses largeurs restent horizontales, ses ' +
-              'hauteurs verticales.',
-            'Depuis chaque sommet de la face avant, trace une **fuyante** : à 45° de l\'horizontale, ' +
-              'vers la droite et vers le haut, de longueur **la moitié** de la profondeur réelle. ' +
-              'Une profondeur de 4 cm se dessine donc avec une fuyante de 2 cm.',
-            'Mesure cette longueur à la règle, **le long de la fuyante** : le bout d\'une fuyante ne ' +
+            'Dessine la **face avant** en vraie grandeur, avec ses vraies longueurs. Ses largeurs ' +
+              'restent horizontales, ses hauteurs verticales.',
+            'Depuis chaque sommet de la face avant, trace une **fuyante** : le segment qui montre la ' +
+              'profondeur. Elle part à 45° de l\'horizontale, vers la droite et vers le haut. Sa longueur ' +
+              'est **la moitié** de la profondeur réelle. Une profondeur de 4 cm se dessine donc avec une ' +
+              'fuyante de 2 cm.',
+            'Mesure cette longueur à la règle, **le long de la fuyante**. Le bout d\'une fuyante ne ' +
               'tombe jamais sur un nœud du quadrillage. Compter « un carreau en diagonale » par ' +
-              'centimètre ne réduit pas de moitié, car la diagonale d\'un carreau mesure environ 1,4 cm.',
-            'Relie les sommets arrière : toutes les fuyantes sont parallèles et de même longueur, et ' +
-              'la face arrière est superposable à la face avant.',
+              'centimètre ne réduit pas de moitié. En effet, la diagonale d\'un carreau mesure environ 1,4 cm.',
+            'Relie les sommets arrière. Toutes les fuyantes sont parallèles et de même longueur. La ' +
+              'face arrière est superposable à la face avant : elle a exactement la même forme.',
             'Pour une pyramide droite, le pied de la hauteur est le centre de la base, au croisement ' +
-              'de ses diagonales ; la hauteur est verticale, donc en vraie grandeur.',
-            'Trace en **pointillés** les arêtes cachées : celles que ne borde aucune face vue.',
+              'de ses diagonales. La hauteur est verticale, donc en vraie grandeur.',
+            'Trace en **pointillés** les arêtes cachées : celles qui ne sont le bord d\'aucune face que ' +
+              'tu vois.',
           ],
         },
         {
@@ -138,65 +138,60 @@ export const geometrieDansEspace: ChapterContent = {
               ],
               freeLabels: [{ x: 140, y: 30, text: 'écran (plan de projection)', tone: 'ink' }],
               caption:
-                'Le moteur trace une droite de la caméra vers chaque sommet 3D et calcule le ' +
-                "pixel où cette droite traverse le plan de l'écran — une règle fixe, répétée " +
-                'pour tous les sommets de tous les objets : c\'est la perspective centrale des ' +
-                'sections 10 et 11.',
+                'Le moteur trace une droite de la caméra vers chaque sommet 3D. Il calcule le pixel ' +
+                "où cette droite traverse le plan de l'écran. Cette règle fixe est répétée pour tous " +
+                'les sommets de tous les objets. C\'est la perspective centrale des points 10 et 11.',
             },
           ],
           text:
-            "Un écran d'ordinateur ou de téléphone est plat, mais les jeux vidéo en 3D " +
-            'affichent des mondes qui ont une vraie profondeur — exactement le même problème ' +
-            'que cette section. Le moteur du jeu résout ce problème avec une **caméra ' +
-            'virtuelle** : il calcule, pour chaque sommet d\'un objet 3D, où cette caméra ' +
-            '« voit » ce sommet sur un plan de projection, selon des règles de perspective ' +
-            'fixées une fois pour toutes dans le moteur (position de la caméra, angle de vue, ' +
-            'distance de projection). Tous les rayons partent d\'un même point, l\'œil de la ' +
-            'caméra : c\'est la **perspective centrale** des sections 10 et 11, et non la ' +
-            'cavalière, où l\'on projette parallèlement. Dans les deux cas, une règle fixe et ' +
-            'systématique, appliquée des millions de fois par seconde à chaque sommet de chaque ' +
-            'objet 3D du jeu, transforme un monde en trois dimensions en une image plate.',
+            "Un écran d'ordinateur ou de téléphone est plat. Pourtant, les jeux vidéo en 3D affichent " +
+            'des mondes qui ont une vraie profondeur. C\'est exactement le problème de ce point. Le ' +
+            'moteur du jeu le résout avec une **caméra virtuelle**. Pour chaque sommet d\'un objet 3D, il ' +
+            'calcule où cette caméra « voit » ce sommet sur un plan de projection. Il suit des règles de ' +
+            'perspective fixes (position de la caméra, angle de vue, distance de projection). Tous les rayons partent d\'un même point, l\'œil de la caméra. C\'est la ' +
+            '**perspective centrale** des points 10 et 11, et non la cavalière, où l\'on projette ' +
+            'parallèlement. Dans les deux cas, une règle fixe transforme un monde en trois dimensions en ' +
+            'une image plate. Le jeu l\'applique des millions de fois par seconde, à chaque sommet de ' +
+            'chaque objet 3D.',
           domaines: ['Informatique', 'Jeux vidéo'],
         },
         {
           kind: 'para',
           text:
-            'Trois familles de solides reviennent dans ce chapitre. Le **parallélépipède** et le ' +
-            '**cube** (un cas particulier du parallélépipède). Le **prisme** : deux faces ' +
-            'parallèles et superposables, reliées par des rectangles. Le **tétraèdre** : quatre ' +
-            'sommets, quatre faces triangulaires. Chaque solide est toujours dessiné avec les ' +
-            'mêmes coordonnées de référence. Seuls les éléments qu\'on choisit dessus (un plan, ' +
-            'une droite, des points de section) changent d\'un exercice à l\'autre.',
+            'Trois familles de solides reviennent dans ce chapitre. Le **parallélépipède** : six faces, ' +
+            'parallèles deux à deux, comme une boîte. Le **cube** en est un cas particulier. Le ' +
+            '**prisme** : deux faces parallèles et superposables, reliées par des rectangles. Le ' +
+            '**tétraèdre** : quatre sommets, quatre faces triangulaires. Chaque solide est toujours ' +
+            'dessiné de la même façon. Seuls les éléments qu\'on choisit dessus changent d\'un exercice ' +
+            'à l\'autre : un plan, une droite, des points de section.',
         },
         { kind: 'subheading', text: 'Une autre convention : la perspective centrale' },
         {
           kind: 'para',
           text:
-            "La perspective cavalière n'est pas la seule façon de dessiner l'espace. Les peintres " +
-            'de la Renaissance ont inventé la **perspective centrale** : les droites qui ' +
-            's\'éloignent de l\'observateur (les **fuyantes**) semblent converger vers un **point de ' +
-            'fuite**, comme les rails d\'une voie ferrée. Plus fidèle à l\'œil, elle est aussi plus ' +
-            'lourde à construire : tu la découvres aux sections 10 et 11. Tous les autres dessins ' +
-            'du chapitre restent en cavalière, qui conserve le parallélisme de **toutes** les ' +
-            'droites — la perspective centrale ne le conserve que pour les droites parallèles à ' +
-            'la vitre, comme les verticales.',
+            "La perspective cavalière n'est pas la seule façon de dessiner l'espace. Les peintres de la " +
+            'Renaissance ont inventé la **perspective centrale**. Les droites qui s\'éloignent de celui qui ' +
+            'regarde (les **fuyantes**) semblent se rejoindre en un **point de fuite**. C\'est comme les ' +
+            'rails d\'une voie ferrée. Elle est plus proche de ce que voit l\'œil, mais plus longue à ' +
+            'construire. Tu la découvres aux points 10 et 11. Tous les autres dessins du chapitre restent ' +
+            'en cavalière. La cavalière garde le parallélisme de **toutes** les droites. La perspective ' +
+            'centrale ne le garde que pour les droites parallèles à la vitre, comme les verticales.',
         },
         {
           kind: 'historique',
           titre: 'Un seul homme a donné son nom à toute cette discipline',
           text:
-            'Représenter un solide à trois dimensions sur une feuille plane — exactement ce ' +
-            'que fait la perspective cavalière de cette section — est le sujet d\'une ' +
-            'discipline mathématique à part entière : la **géométrie descriptive**, fondée en ' +
-            '1795 par le Français **Gaspard Monge**. Avant lui, les techniques de ' +
-            'représentation (plans d\'architecte, dessins d\'ingénieur, perspectives de ' +
-            'peintre) restaient des savoir-faire empiriques, transmis d\'atelier en atelier, ' +
-            'sans théorie commune. Monge les unifie en un système rigoureux — reposant sur ' +
-            'deux projections perpendiculaires d\'un même objet — si utile aux fortifications ' +
-            'que l\'École du génie de Mézières, où Monge l\'enseigne, la tient secrète pendant ' +
-            'des années. Elle n\'est enseignée publiquement qu\'en 1795. Monge devient ' +
-            'l\'un des fondateurs de l\'École polytechnique, où la géométrie descriptive ' +
-            'reste enseignée pendant près de deux siècles.',
+            'Représenter un solide en trois dimensions sur une feuille plane, c\'est ce que fait la ' +
+            'perspective cavalière de ce point. C\'est aussi le sujet d\'une branche entière des ' +
+            'mathématiques : la **géométrie descriptive**. Elle est fondée en 1795 par le Français ' +
+            '**Gaspard Monge**. Avant lui, les techniques de dessin (plans d\'architecte, dessins ' +
+            'd\'ingénieur, perspectives de peintre) étaient des savoir-faire appris par la pratique. ' +
+            'Elles passaient d\'atelier en atelier, sans théorie commune. Monge les réunit en un système ' +
+            'précis, qui repose sur deux projections perpendiculaires d\'un même objet. Ce système aide ' +
+            'tant à construire des fortifications qu\'il reste secret pendant des années. C\'est à ' +
+            'l\'École du génie de Mézières que Monge l\'enseigne. Le système n\'est enseigné publiquement ' +
+            'qu\'en 1795. Monge devient l\'un des fondateurs de l\'École polytechnique. La géométrie ' +
+            'descriptive y reste enseignée pendant près de deux siècles.',
           image: {
             src: '/images/historique/monge.jpg',
             alt: 'Portrait de Gaspard Monge',
@@ -208,10 +203,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Dessiner en perspective cavalière',
           generatorId: 'gen104',
           description: [
-            'Termine sur un quadrillage le dessin d\'un pavé, d\'un prisme droit ou d\'une pyramide ' +
-              'dont tu connais les dimensions réelles : place les sommets arrière au bout de fuyantes ' +
-              'à 45° réduites de moitié (ou le sommet de la pyramide), puis trace les arêtes cachées ' +
-              'en pointillés.',
+            'Termine sur un quadrillage le dessin d\'un pavé, d\'un prisme droit ou d\'une pyramide dont ' +
+              'tu connais les vraies dimensions. Place les sommets arrière au bout de fuyantes à 45° ' +
+              'réduites de moitié (ou le sommet de la pyramide). Trace ensuite les arêtes cachées en ' +
+              'pointillés.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 104. Dessiner en perspective cavalière »',
@@ -222,9 +217,9 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen133',
           description: [
             'Sur un cube, un pavé, un prisme ou un tétraèdre dessiné en perspective cavalière, lis le ' +
-              'dessin d\'un coup d\'œil : faces en vraie grandeur ou déformées, arêtes cachées, vraie ' +
-              'longueur d\'une fuyante ; points nommés d\'un plan ; paires de droites sécantes, parallèles ' +
-              'ou gauches.',
+              'dessin d\'un coup d\'œil. Repère les faces en vraie grandeur ou déformées, les arêtes ' +
+              'cachées, la vraie longueur d\'une fuyante. Trouve les points nommés d\'un plan, et les ' +
+              'paires de droites sécantes, parallèles ou gauches.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 133. Lire un solide en perspective : vocabulaire et positions »',
@@ -240,7 +235,7 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Déterminer un plan',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Un plan est déterminé par trois points **non alignés**, une droite et un point **hors** de cette droite, deux droites **sécantes**, ou deux droites **parallèles** distinctes.',
+        'Un plan est déterminé (fixé d\'une seule façon) par l\'une de ces données. Trois points **non alignés** ; une droite et un point **hors** de cette droite ; deux droites **sécantes** ; deux droites **parallèles** distinctes.',
         'Trois points alignés ne fixent aucun plan : une infinité de plans passent par la droite qui les porte. Deux droites gauches n\'ont aucun plan commun.',
       ],
       enTroisPhrases: [
@@ -258,20 +253,22 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une droite est fixée par un point et une direction. Un plan, lui, est fixé par une ' +
-            'donnée minimale : toujours l\'une de ces 4 formes. Jamais une équation à trois ' +
+            'Une droite est fixée par un point et une direction. Un plan, lui, est fixé par l\'une de ' +
+            'ces 4 données. Trois points non alignés. Une droite et un point hors d\'elle. Deux droites ' +
+            '**sécantes** (qui se coupent). Deux droites parallèles distinctes. On dit que ces ' +
+            'données **déterminent** le plan : elles en fixent un seul. Jamais d\'équation à trois ' +
             'inconnues dans ce chapitre !',
         },
         {
           kind: 'intuition',
           label: 'Pourquoi 3 points, et pas 2 ?',
           text:
-            'Deux points suffisent à fixer une droite. Mais autour de cette seule droite, une ' +
-            'infinité de plans peuvent encore pivoter — comme les pages d\'un livre qui tournent ' +
-            'toutes autour de sa reliure. Un troisième point, à condition qu\'il ne soit **pas** ' +
-            'sur cette droite, immobilise un seul de ces plans. C\'est exactement pourquoi un ' +
-            'tabouret à 3 pieds n\'est jamais bancal, quel que soit le sol, alors qu\'un tabouret à 4 ' +
-            'pieds peut se mettre à vaciller si un seul pied est un peu plus court que les autres.',
+            'Deux points suffisent à fixer une droite. Mais autour de cette seule droite, une infinité ' +
+            'de plans peuvent encore tourner. C\'est comme les pages d\'un livre, qui tournent toutes ' +
+            'autour de la reliure. Un troisième point bloque un seul de ces plans, à condition qu\'il ne ' +
+            'soit **pas** sur la droite. Voilà pourquoi un tabouret à 3 pieds n\'est jamais bancal, quel ' +
+            'que soit le sol. Un tabouret à 4 pieds, lui, peut vaciller si un seul pied est un peu plus ' +
+            'court.',
         },
         {
           kind: 'illustrationGroup',
@@ -330,17 +327,17 @@ export const geometrieDansEspace: ChapterContent = {
           text:
             'Trois points **alignés** ne fixent aucun plan : une infinité de plans passent par la ' +
             'droite qui les porte. Deux droites **gauches** non plus : aucun plan ne les contient ' +
-            'toutes les deux (section 3).',
+            'toutes les deux (point 3).',
         },
         {
           kind: 'atelier',
           tag: 'livre-plans-widget',
           label: 'Manipule toi-même : le livre de plans',
           caption:
-            'Une droite d, la reliure, et un plan qui pivote autour d\'elle comme une page. Ajoute un ' +
-            'point hors de d : un seul plan le contient, la page s\'immobilise. Un point sur d n\'arrête ' +
-            'rien. En mode « Deux droites », la page s\'arrête sur le plan commun de deux droites ' +
-            'sécantes ou parallèles ; avec deux droites gauches, elle ne contient jamais la seconde.',
+            'Une droite d, la reliure, et un plan qui tourne autour d\'elle comme une page. Ajoute un ' +
+            'point hors de d : un seul plan le contient, la page s\'arrête. Un point sur d n\'arrête rien. ' +
+            'En mode « Deux droites », la page s\'arrête sur le plan commun de deux droites sécantes ou ' +
+            'parallèles. Avec deux droites gauches, elle ne contient jamais la seconde.',
         },
         {
           kind: 'rappel',
@@ -348,10 +345,9 @@ export const geometrieDansEspace: ChapterContent = {
           items: [
             "Comme dans le plan, une droite de l'espace reste déterminée par 2 points distincts. " +
               'Un plan se désigne le plus souvent par 3 de ses points : « le plan (ABC) ». Plus ' +
-              'rarement, on le désigne par une lettre grecque (α, β, π…). Tout théorème de ' +
-              'géométrie plane que tu connais déjà reste vrai à l\'intérieur d\'un plan de ' +
-              'l\'espace. Un plan de l\'espace n\'est jamais qu\'une copie du plan habituel, ' +
-              'posée quelque part en 3D.',
+              'rarement, on le désigne par une lettre grecque (α, β, π…). Tout théorème de géométrie ' +
+              'plane que tu connais reste vrai à l\'intérieur d\'un plan de l\'espace. En effet, un plan ' +
+              'de l\'espace n\'est qu\'une copie du plan habituel, posée quelque part en 3D.',
           ],
         },
         {
@@ -359,9 +355,9 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Ces données déterminent-elles un plan ?',
           generatorId: 'gen100',
           description: [
-            'Sur un solide en perspective cavalière, décide si trois points, une droite et un point, ou ' +
-              'deux droites déterminent un plan — puis nomme ce plan, ou explique pourquoi il n\'existe ' +
-              'pas ou n\'est pas unique.',
+            'Sur un solide en perspective cavalière, décide si des données déterminent un plan. Ce sont ' +
+              'trois points, une droite et un point, ou deux droites. Nomme ensuite ce plan, ou explique ' +
+              'pourquoi il n\'existe pas ou n\'est pas unique.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 100. Positions de deux droites et plan déterminé »',
@@ -372,8 +368,8 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen133',
           description: [
             'Variante « Points d\'un plan » : un plan est nommé par trois points d\'un solide en ' +
-              'perspective cavalière. Coche tous les autres points nommés qui lui appartiennent — un ' +
-              'sommet sur une parallèle, un milieu d\'arête — sans te laisser tromper par le dessin.',
+              'perspective cavalière. Coche tous les autres points nommés qui sont dans ce plan : un ' +
+              'sommet sur une parallèle, un milieu d\'arête… Ne te laisse pas tromper par le dessin.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 133. Lire un solide en perspective : vocabulaire et positions »',
@@ -389,9 +385,9 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Positions de deux droites',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Deux droites distinctes de l\'espace sont soit **coplanaires** (parallèles ou sécantes), soit **gauches** : aucun plan ne les contient toutes les deux.',
+        'Deux droites distinctes de l\'espace sont soit **coplanaires** (parallèles ou sécantes), soit **gauches**. Gauches veut dire qu\'aucun plan ne les contient toutes les deux.',
         'Deux droites parallèles sont toujours coplanaires. Deux droites qui se croisent sur le dessin ne sont pas forcément sécantes.',
-        'Pour prouver que deux droites sont gauches : montrer qu\'elles ne sont ni sécantes, ni parallèles — souvent, l\'une perce un plan qui contient l\'autre en un point qui n\'est pas sur l\'autre.',
+        'Pour prouver que deux droites sont gauches, montre qu\'elles ne sont ni sécantes, ni parallèles. Souvent, l\'une perce un plan qui contient l\'autre, en un point qui n\'est pas sur l\'autre.',
       ],
       enTroisPhrases: [
         'Dans l\'espace, deux droites peuvent ne jamais se couper sans être parallèles.',
@@ -401,7 +397,7 @@ export const geometrieDansEspace: ChapterContent = {
       cartes: [
         { question: 'Que veut dire « deux droites gauches » ?', reponse: 'Aucun plan ne les contient toutes les deux : elles ne sont ni sécantes, ni parallèles.' },
         { question: 'Deux droites parallèles peuvent-elles ne pas être coplanaires ?', reponse: 'Non : deux droites parallèles sont toujours coplanaires.' },
-        { question: 'Dans le cube ABCDEFGH, quelle est la position de (AB) et (CG) ?', reponse: 'Gauches : (CG) perce la base (ABC) au seul point C, qui n\'est pas sur (AB), et elles ne sont pas parallèles.' },
+        { question: 'Dans le cube ABCDEFGH, quelle est la position de (AB) et (CG) ?', reponse: 'Gauches : (CG) perce la base (ABC) au seul point C, qui n\'est pas sur (AB). Et elles ne sont pas parallèles.' },
         { question: 'Deux droites se croisent sur le dessin : sont-elles sécantes ?', reponse: 'Pas forcément : en perspective, des droites gauches semblent souvent se couper.' },
       ],
       blocks: [
@@ -409,20 +405,19 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'para',
           text:
             'Dans le plan, deux droites distinctes sont toujours soit sécantes, soit parallèles. ' +
-            'Dans l\'espace, une troisième situation apparaît — impossible sur une seule feuille : ' +
-            'deux droites peuvent n\'avoir **aucun plan commun**. On dit alors qu\'elles sont ' +
-            '**gauches**. Elles ne sont ni sécantes ni parallèles : elles ne se croisent jamais, ' +
-            'et elles ne sont jamais parallèles non plus.',
+            '**Sécantes** veut dire qu\'elles se coupent en un point. Dans l\'espace, une troisième ' +
+            'situation apparaît, impossible sur une seule feuille. Deux droites peuvent n\'avoir ' +
+            '**aucun plan commun**. On dit alors qu\'elles sont **gauches**. Elles ne sont ni sécantes ni ' +
+            'parallèles : elles ne se croisent jamais, et elles ne sont jamais parallèles non plus.',
         },
         {
           kind: 'intuition',
           label: 'Pour visualiser des droites gauches',
           text:
-            'Imagine deux avions qui volent à des altitudes différentes, sur des trajectoires qui, ' +
-            'vues d\'en haut sur une carte, semblent se croiser. Dans les airs, ils ne se ' +
-            'percutent jamais : ils n\'ont ni point commun, ni la moindre direction commune. ' +
-            'C\'est exactement ça, deux droites **gauches** — une situation qui n\'existe tout ' +
-            'simplement pas sur une feuille de papier, en géométrie plane.',
+            'Imagine deux avions qui volent à des hauteurs différentes. Vues d\'en haut sur une carte, ' +
+            'leurs routes semblent se croiser. Dans les airs, ils ne se heurtent jamais : ils n\'ont ni ' +
+            'point commun, ni même direction. C\'est exactement ça, deux droites **gauches**. Cette ' +
+            'situation n\'existe pas sur une feuille de papier, en géométrie plane.',
         },
         {
           kind: 'illustrationGroup',
@@ -461,21 +456,20 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: 'Propriété',
           items: [
-            'Deux droites distinctes de l\'espace sont soit **coplanaires** (dans ce cas, soit ' +
-              'parallèles, soit sécantes), soit **gauches**. Deux droites parallèles sont ' +
-              '**toujours** coplanaires ! Même quand elles semblent appartenir à deux faces ' +
-              'différentes du solide, comme (AB) et (HG) ci-dessus.',
+            'Deux droites distinctes de l\'espace sont soit **coplanaires**, soit **gauches**. ' +
+              'Coplanaires veut dire « dans un même plan » : elles sont alors parallèles ou sécantes. ' +
+              'Deux droites parallèles sont **toujours** coplanaires ! C\'est vrai même quand elles ' +
+              'semblent être sur deux faces différentes du solide, comme (AB) et (HG) ci-dessus.',
           ],
         },
         {
           kind: 'rappel',
           label: "Pourquoi ce cas n'existe pas dans le plan",
           items: [
-            "Sur une feuille, deux droites tracées appartiennent forcément à cette même feuille " +
-              '— donc à un même plan. « Gauches » n\'a de sens qu\'en trois dimensions. Regarde ' +
-              '(AB) et (CG) ci-dessus : l\'une est portée par la base, l\'autre grimpe ' +
-              'verticalement à l\'arrière du cube. Elles ne partagent ni point, ni direction, ni ' +
-              'plan.',
+            "Sur une feuille, deux droites tracées sont forcément sur cette même feuille, donc dans un " +
+              'même plan. « Gauches » n\'a de sens qu\'en trois dimensions. Regarde (AB) et (CG) ' +
+              'ci-dessus. L\'une est sur la base, l\'autre monte tout droit à l\'arrière du cube. Elles ' +
+              'n\'ont en commun ni point, ni direction, ni plan.',
           ],
         },
         {
@@ -483,8 +477,8 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Prouver que deux droites sont gauches',
           items: [
             'Montre qu\'elles ne sont **ni sécantes, ni parallèles**.',
-            'Technique classique : l\'une des droites perce un plan qui contient l\'autre en un ' +
-              'seul point — et ce point n\'est pas sur l\'autre droite.',
+            'Technique classique : l\'une des droites perce (traverse) un plan qui contient l\'autre, en ' +
+              'un seul point. Et ce point n\'est pas sur l\'autre droite.',
           ],
         },
         {
@@ -492,13 +486,13 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Démonstration — (AB) et (CG) sont gauches',
           blocks: [
             { kind: 'para', text: 'Dans le cube $ABCDEFGH$, on montre que $(AB)$ et $(CG)$ ne sont **ni sécantes, ni parallèles**.' },
-            { kind: 'para', text: '**Pas sécantes.** $(AB)$ est dans le plan de la base $(ABC)$. $(CG)$ n\'y est pas incluse, car $G$ ' +
-              'n\'est pas dans la base ; elle a pourtant le point $C$ dans ce plan : elle perce donc $(ABC)$ ' +
-              'au seul point $C$. Un point commun à $(AB)$ et $(CG)$ serait dans $(ABC)$ et sur $(CG)$ : ce ' +
-              'serait $C$. Or $C$ n\'est pas sur $(AB)$. Les deux droites n\'ont donc aucun point commun.' },
-            { kind: 'para', text: '**Pas parallèles.** $ABCD$ est un carré : la parallèle à $(AB)$ menée par $C$ est $(CD)$. Par ' +
-              'unicité, c\'est la seule ; or $(CG)$ est une autre droite passant par $C$. Elle n\'est donc pas ' +
-              'parallèle à $(AB)$.' },
+            { kind: 'para', text: '**Pas sécantes.** $(AB)$ est dans le plan de la base $(ABC)$. $(CG)$ n\'est pas dans ce ' +
+              'plan, car $G$ n\'est pas dans la base. Pourtant, elle a le point $C$ dans ce plan : elle perce ' +
+              'donc $(ABC)$ au seul point $C$. Un point commun à $(AB)$ et $(CG)$ serait dans $(ABC)$ et sur ' +
+              '$(CG)$ : ce serait $C$. Or $C$ n\'est pas sur $(AB)$. Les deux droites n\'ont donc aucun point commun.' },
+            { kind: 'para', text: '**Pas parallèles.** $ABCD$ est un carré : la parallèle à $(AB)$ qui passe par $C$ est ' +
+              '$(CD)$. Par un point, il ne passe qu\'une seule parallèle à une droite donnée : c\'est donc la ' +
+              'seule. Or $(CG)$ est une autre droite qui passe par $C$. Elle n\'est donc pas parallèle à $(AB)$.' },
             { kind: 'para', text: 'Ni sécantes, ni parallèles : $(AB)$ et $(CG)$ sont **gauches**.' },
           ],
         },
@@ -507,12 +501,11 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'positions-cube-widget',
           label: 'Manipule toi-même : positions dans le cube',
           caption:
-            'Choisis deux droites, ou une droite et un plan (section 4), par leurs points ' +
-            'nommés : l\'atelier donne leur position et la justifie, comme dans le cours. Le ' +
-            'point de percée peut tomber hors du solide : le plan est infini. Fais tourner ' +
-            'le cube pour vérifier — deux droites gauches peuvent sembler se croiser sur le ' +
-            'dessin. En mode Défi, réponds d\'après la vue cavalière en un seul essai, puis ' +
-            'tourne le cube pour contrôler.',
+            'Choisis deux droites, ou une droite et un plan (point 4), par leurs points nommés. ' +
+            'L\'atelier donne leur position et la justifie, comme dans le cours. Le point de percée peut ' +
+            'tomber hors du solide : le plan est infini. Fais tourner le cube pour vérifier. Deux droites ' +
+            'gauches peuvent sembler se croiser sur le dessin. En mode Défi, réponds d\'après la vue ' +
+            'cavalière en un seul essai. Tourne ensuite le cube pour contrôler.',
         },
         {
           kind: 'methode',
@@ -520,10 +513,10 @@ export const geometrieDansEspace: ChapterContent = {
           items: [
             'Cherche un plan qui contient les **quatre** points qui nomment les deux droites. ' +
               'S\'il n\'en existe aucun, les droites sont **gauches**.',
-            'S\'il en existe un, regarde dans ce plan : même direction → **parallèles** ; sinon → ' +
-              '**sécantes**. Leur point commun peut être un point nommé, un point d\'une face ou ' +
-              'même un point situé **hors** du solide : prolonge les droites, le plan est infini.',
-            'Deux droites qui se croisent **sur le dessin** ne sont pas forcément sécantes : en ' +
+            'S\'il en existe un, regarde dans ce plan. Même direction → **parallèles** ; sinon → ' +
+              '**sécantes**. Leur point commun peut être un point nommé, un point d\'une face, ou même un ' +
+              'point **hors** du solide. Prolonge les droites : le plan est infini.',
+            'Deux droites qui se croisent **sur le dessin** ne sont pas forcément sécantes. En ' +
               'perspective, des droites gauches semblent souvent se couper.',
           ],
         },
@@ -531,10 +524,10 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'rappel',
           label: 'Ces données déterminent-elles un plan ?',
           items: [
-            'Un seul plan : trois points **non alignés** ; une droite et un point **hors** de cette ' +
-              'droite ; deux droites **sécantes** ; deux droites **parallèles** distinctes.',
+            'Un seul plan : trois points **non alignés**, une droite et un point **hors** d\'elle, deux ' +
+              'droites **sécantes** ou **parallèles** distinctes.',
             'Une infinité de plans : trois points **alignés** ; une droite et un point **situé sur** ' +
-              'cette droite — comme les pages d\'un livre autour de sa reliure.',
+              'cette droite. Pense aux pages d\'un livre autour de leur reliure.',
             'Aucun plan : deux droites **gauches**.',
           ],
         },
@@ -544,9 +537,9 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen100',
           description: [
             'Sur un solide en perspective cavalière (cube, parallélépipède, prisme, pyramide ou ' +
-              'tétraèdre), trouve le plan commun à deux droites, décide si elles sont sécantes, ' +
-              'parallèles ou gauches et justifie-le. Ou décide si trois points, une droite et un ' +
-              'point, ou deux droites déterminent un plan — puis nomme-le, ou explique pourquoi.',
+              'tétraèdre), trouve le plan commun à deux droites. Décide si elles sont sécantes, ' +
+              'parallèles ou gauches, et justifie-le. Ou bien décide si trois points, une droite et un ' +
+              'point, ou deux droites déterminent un plan. Nomme-le ensuite, ou explique pourquoi.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 100. Positions de deux droites et plan déterminé »',
@@ -562,8 +555,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Droite et plan',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Trois questions, dans cet ordre : les 2 points de la droite sont-ils dans le plan (**incluse**) ? Sinon, la droite est-elle parallèle à une droite du plan (**parallèle**) ? Sinon, elle est **sécante**.',
-        'Le plan est toujours infini : le point d\'intersection peut tomber sur un sommet, à l\'intérieur d\'une arête ou en dehors du solide dessiné.',
+        'Trois questions, dans cet ordre. Les 2 points de la droite sont-ils dans le plan (**incluse**) ? Sinon, la droite est-elle parallèle à une droite du plan (**parallèle**) ? Sinon, elle est **sécante**.',
+        'Le plan est toujours infini. Le point d\'intersection peut tomber sur un sommet, à l\'intérieur d\'une arête, ou en dehors du solide dessiné.',
       ],
       enTroisPhrases: [
         'On cherche si une droite est dans un plan, le coupe ou lui est parallèle.',
@@ -582,11 +575,12 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'para',
           text:
             'Un plan est désigné par **3 points nommés** du solide, le plus souvent des sommets. ' +
-            'Une droite est désignée par **2 points nommés** : deux sommets, ou un sommet et un point ' +
-            'nommé sur une arête (comme le milieu I d\'une arête). Jamais par une équation. La question posée a toujours exactement une des ' +
-            'trois réponses suivantes — jamais une quatrième. La droite est **incluse** dans le ' +
-            'plan. Ou elle est **parallèle** au plan, sans y être incluse. Ou elle est ' +
-            '**sécante** au plan : elle le coupe en un point unique.',
+            'Une droite est désignée par **2 points nommés**. Ce sont deux sommets, ou un sommet et un ' +
+            'point nommé sur une arête (comme le milieu I d\'une arête). Jamais par une équation. La ' +
+            'question posée a toujours une seule des trois réponses suivantes, jamais une quatrième. La ' +
+            'droite est **incluse** dans le plan : elle est tout entière dedans. Ou elle est ' +
+            '**parallèle** au plan, sans être dedans. Ou elle est **sécante** au plan : elle le coupe en ' +
+            'un seul point.',
         },
         {
           kind: 'illustration',
@@ -606,7 +600,7 @@ export const geometrieDansEspace: ChapterContent = {
             highlightedPlane: { vertices: ['E', 'F', 'G', 'H'] },
             highlightedLines: [{ from: 'A', to: 'G', tone: 'accent' }],
             caption:
-              'cube ABCDEFGH — plan (EFGH) en violet, droite (AG) en orange : sécante, elle ' +
+              'cube ABCDEFGH : plan (EFGH) en violet, droite (AG) en orange. Elle est sécante : elle ' +
               'coupe le plan exactement au sommet G',
           },
         },
@@ -614,14 +608,12 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — 3 questions, toujours dans cet ordre',
           items: [
-            'Les 2 points de la droite appartiennent-ils tous les deux au plan ? Si oui → **incluse**.',
-            'Sinon, pose la question suivante : la droite est-elle parallèle à **une droite du ' +
-              'plan** (critère de la section 7) ? Si oui → **parallèle**. Elle ne rencontre jamais ' +
-              'le plan.',
-            'Sinon → **sécante**. Le plan est toujours considéré **infini** — jamais limité aux ' +
-              'arêtes dessinées du solide. La droite le coupe donc en un point unique. Ce point ' +
-              'peut tomber exactement sur un sommet nommé, à l\'intérieur d\'une arête, ou même ' +
-              'en dehors du solide dessiné.',
+            'Les 2 points de la droite sont-ils tous les deux dans le plan ? Si oui → **incluse**.',
+            'Sinon, pose la question suivante. La droite est-elle parallèle à **une droite du plan** ' +
+              '(critère du point 7) ? Si oui → **parallèle**. Elle ne rencontre jamais le plan.',
+            'Sinon → **sécante**. Le plan est toujours vu comme **infini**, jamais limité aux arêtes ' +
+              'dessinées du solide. La droite le coupe donc en un seul point. Ce point peut tomber pile ' +
+              'sur un sommet nommé, à l\'intérieur d\'une arête, ou même en dehors du solide dessiné.',
           ],
         },
         {
@@ -629,10 +621,10 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'positions-cube-widget',
           label: 'Manipule toi-même : une droite et un plan dans le cube',
           caption:
-            'Choisis le mode « Droite et plan », puis une droite et un plan par leurs points nommés : ' +
-            'l\'atelier pose les 3 questions du cours dans l\'ordre et donne la position. Le point de percée ' +
-            'peut tomber hors du solide : fais tourner le cube pour le voir. Le mode Défi te fait répondre ' +
-            'd\'après la vue cavalière, en un seul essai.',
+            'Choisis le mode « Droite et plan », puis une droite et un plan par leurs points nommés. ' +
+            'L\'atelier pose les 3 questions du cours dans l\'ordre et donne la position. Le point de ' +
+            'percée peut tomber hors du solide : fais tourner le cube pour le voir. Le mode Défi te fait ' +
+            'répondre d\'après la vue cavalière, en un seul essai.',
         },
         {
           kind: 'illustrationGroup',
@@ -665,18 +657,18 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'exemple',
           badge: 'cube ABCDEFGH',
           formula:
-            'Plan (EFGH) — la face supérieure. Droite (AG) — la grande diagonale du cube. Quelle ' +
+            'Plan (EFGH) : la face du dessus. Droite (AG) : la grande diagonale du cube. Quelle ' +
             'est la position de (AG) par rapport à (EFGH) ?',
           steps: [
             {
               tag: 'question 1 — inclusion',
-              text: 'A appartient-il à (EFGH) ? Non : A est un sommet de la base. Donc pas d\'inclusion.',
+              text: 'A est-il dans (EFGH) ? Non : A est un sommet de la base. Donc la droite n\'est pas incluse.',
             },
             {
               tag: 'question 2 — un point commun',
               text:
-                'G appartient à la fois à (AG) et à (EFGH). Une droite qui a un point commun avec ' +
-                'un plan, sans y être incluse, ne peut pas lui être parallèle.',
+                'G est à la fois sur (AG) et dans (EFGH). Une droite qui a un point commun avec un ' +
+                'plan, sans être dedans, ne peut pas lui être parallèle.',
             },
           ],
           result: {
@@ -689,8 +681,8 @@ export const geometrieDansEspace: ChapterContent = {
           badge: 'une droite parallèle au plan',
           formula: 'Dans le même cube, quelle est la position de (AB) par rapport à (EFGH) ?',
           steps: [
-            { tag: 'question 1 — inclusion', text: 'A et B sont sur la base, pas sur (EFGH) : pas d\'inclusion.' },
-            { tag: 'question 2 — parallélisme', text: '(AB) est parallèle à (EF) (ABFE est un carré), et (EF) est une droite du plan (EFGH).' },
+            { tag: 'question 1 — inclusion', text: 'A et B sont sur la base, pas dans (EFGH) : la droite n\'est pas incluse.' },
+            { tag: 'question 2 — parallélisme', text: '(AB) est parallèle à (EF) (ABFE est un carré). Et (EF) est une droite du plan (EFGH).' },
           ],
           result: { tag: 'conclusion', text: '(AB) est parallèle à (EFGH) : elle ne le rencontre jamais.' },
         },
@@ -698,9 +690,9 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'piege',
           label: 'Le plan dessiné n\'est qu\'un extrait du vrai plan, infini',
           text:
-            'Le plan reste toujours infini, même si le dessin ne montre que la face du solide qui ' +
-            'le porte ! Une droite peut donc être sécante en un point situé **en dehors** du ' +
-            'solide dessiné, ou à l\'intérieur d\'une arête — pas seulement en un sommet.',
+            'Le plan reste toujours infini, même si le dessin ne montre que la face du solide qui le ' +
+            'porte ! Une droite peut donc couper le plan en un point situé **en dehors** du solide ' +
+            'dessiné. Elle peut aussi le couper à l\'intérieur d\'une arête, pas seulement en un sommet.',
         },
         {
           kind: 'entrainement',
@@ -709,7 +701,7 @@ export const geometrieDansEspace: ChapterContent = {
           description: [
             'Classe la position d\'une droite par rapport à un plan, sur un solide en perspective ' +
               'cavalière (parallélépipède, cube ou prisme). Justifie ensuite ton choix selon le cas ' +
-              'trouvé : sommets du plan, droite parallèle, ou point d\'intersection — qui peut tomber ' +
+              'trouvé : sommets du plan, droite parallèle, ou point d\'intersection. Ce point peut tomber ' +
               'sur un point nommé d\'une arête.',
           ],
           chantier: '4e',
@@ -726,8 +718,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Positions de deux plans',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Deux plans distincts sont **parallèles** (aucun point commun) ou **sécants** : leur intersection est alors toujours une droite entière, jamais un point isolé. Deux noms peuvent aussi désigner le même plan : les plans sont alors **confondus**.',
-        'Si un plan coupe deux plans parallèles, les deux droites d\'intersection sont parallèles ; et toute droite qui coupe l\'un de deux plans parallèles coupe l\'autre.',
+        'Deux plans distincts sont **parallèles** (aucun point commun) ou **sécants**. Leur intersection est alors toujours une droite entière, jamais un point isolé. Deux noms peuvent aussi désigner le même plan : les plans sont alors **confondus**.',
+        'Si un plan coupe deux plans parallèles, les deux droites d\'intersection sont parallèles. Et toute droite qui coupe l\'un de deux plans parallèles coupe aussi l\'autre.',
       ],
       enTroisPhrases: [
         'Deux plans de l\'espace sont parallèles, sécants ou confondus.',
@@ -743,17 +735,18 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Deux plans sont soit **parallèles** (aucun point commun), soit **sécants** — ou ' +
-            '**confondus** : deux noms pour un même plan. S\'ils sont sécants, leur intersection n\'est jamais un point isolé : ' +
-            'c\'est toujours une **droite entière**. Dès que deux plans distincts partagent ' +
-            'ne serait-ce qu\'un seul point commun, ils partagent en réalité toute une droite qui ' +
-            'passe par ce point.',
+            'Deux plans sont soit **parallèles** (aucun point commun), soit **sécants**. Ils peuvent ' +
+            'aussi être **confondus** : ce sont deux noms pour un même plan. S\'ils sont sécants, leur ' +
+            'intersection n\'est jamais un point isolé. C\'est toujours une **droite entière**. Si deux ' +
+            'plans distincts ont un point commun, ils ont en fait toute une droite commune. Elle passe ' +
+            'par ce point.',
         },
         {
           kind: 'para',
           text:
-            '**Conséquence** : si deux plans sécants ont plusieurs points communs, tous ces points sont sur leur droite ' +
-            'd\'intersection — ils sont **alignés**. C\'est la méthode pour démontrer que trois points de l\'espace sont alignés.',
+            '**Conséquence** : si deux plans sécants ont plusieurs points communs, tous ces points sont ' +
+            'sur leur droite d\'intersection (la droite commune). Ils sont donc ' +
+            '**alignés**. C\'est la méthode pour démontrer que trois points de l\'espace sont alignés.',
         },
         {
           kind: 'illustrationGroup',
@@ -786,8 +779,8 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: '2 propriétés utiles',
           items: [
-            'Si un plan π coupe un plan α suivant une droite d, alors il coupe **tout plan ' +
-              'parallèle** à α suivant une droite d′ **parallèle** à d.',
+            'Un plan π coupe un plan α suivant une droite d. Alors π coupe **tout plan parallèle** à α ' +
+              'suivant une droite d′ **parallèle** à d.',
             'Si deux plans sont parallèles, **toute droite qui coupe l\'un coupe l\'autre** aussi.',
           ],
         },
@@ -798,21 +791,22 @@ export const geometrieDansEspace: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On raisonne **par l\'absurde** : on suppose le contraire de ce qu\'on veut prouver, ' +
-                'et on aboutit à une contradiction. La supposition était donc fausse.',
+                'On raisonne **par l\'absurde**. On suppose le contraire de ce qu\'on veut prouver. On ' +
+                'arrive alors à une contradiction : deux choses impossibles en même temps. La ' +
+                'supposition était donc fausse.',
             },
             {
               kind: 'para',
               text:
                 'Soit α et α′ deux plans parallèles, et π un plan qui les coupe suivant d et d′. Les ' +
-                'droites d et d′ sont toutes les deux dans π : elles sont coplanaires, donc sécantes ' +
-                'ou parallèles.',
+                'droites d et d′ sont toutes les deux dans π. Elles sont coplanaires, donc sécantes ou ' +
+                'parallèles.',
             },
             {
               kind: 'para',
               text:
-                'Supposons-les sécantes en un point M. M est sur d, donc dans α ; M est sur d′, donc ' +
-                'dans α′. Les plans α et α′ auraient un point commun — impossible, ils sont ' +
+                'Supposons-les sécantes en un point M. M est sur d, donc dans α. M est aussi sur d′, donc ' +
+                'dans α′. Les plans α et α′ auraient un point commun : c\'est impossible, ils sont ' +
                 'parallèles. La supposition est fausse : d et d′ sont **parallèles**.',
             },
           ],
@@ -821,17 +815,17 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — la propriété 2',
           blocks: [
-            { kind: 'para', text: 'Soit $\\alpha$ et $\\alpha\'$ deux plans parallèles (aucun point commun), et $d$ une droite qui ' +
-              'coupe $\\alpha$ en un seul point $A$. Le point $A$ n\'est pas dans $\\alpha\'$ : $d$ n\'est donc pas ' +
-              'incluse dans $\\alpha\'$. Il reste à montrer qu\'elle rencontre $\\alpha\'$.' },
+            { kind: 'para', text: 'Soit $\\alpha$ et $\\alpha\'$ deux plans parallèles (aucun point commun). Soit $d$ une ' +
+              'droite qui coupe $\\alpha$ en un seul point $A$. Le point $A$ n\'est pas dans $\\alpha\'$ : $d$ ' +
+              'n\'est donc pas incluse dans $\\alpha\'$. Il reste à montrer qu\'elle rencontre $\\alpha\'$.' },
             { kind: 'para', text: 'Supposons le contraire : $d$ n\'a aucun point commun avec $\\alpha\'$. Prenons un point $B$ de ' +
-              '$\\alpha\'$ et le plan $\\pi$ déterminé par $d$ et $B$. Il coupe $\\alpha\'$ (en $B$) sans être ' +
-              'confondu avec lui (il contient $A$) : il le coupe suivant une droite $d\'$. De même, il coupe ' +
+              '$\\alpha\'$, et le plan $\\pi$ déterminé par $d$ et $B$. Ce plan coupe $\\alpha\'$ (en $B$) sans être ' +
+              'confondu avec lui (il contient $A$). Il le coupe donc suivant une droite $d\'$. De même, il coupe ' +
               '$\\alpha$ suivant une droite $d\'\'$ qui passe par $A$. Par la propriété 1, $d\'\' \\parallel d\'$.' },
-            { kind: 'para', text: 'Dans le plan $\\pi$, les droites $d$ et $d\'$ sont coplanaires ; elles n\'ont aucun point commun, ' +
-              'puisque $d\'$ est dans $\\alpha\'$ : elles sont parallèles. Les droites $d$ et $d\'\'$ passent ' +
-              'donc toutes les deux par $A$ et sont parallèles à $d\'$ : par unicité, $d = d\'\'$, et $d$ serait ' +
-              'incluse dans $\\alpha$.' },
+            { kind: 'para', text: 'Dans le plan $\\pi$, les droites $d$ et $d\'$ sont coplanaires. Elles n\'ont aucun point ' +
+              'commun, puisque $d\'$ est dans $\\alpha\'$ : elles sont donc parallèles. Les droites $d$ et $d\'\'$ ' +
+              'passent toutes les deux par $A$ et sont parallèles à $d\'$. Or par un point, il ne passe qu\'une ' +
+              'seule parallèle à une droite. Donc $d = d\'\'$, et $d$ serait incluse dans $\\alpha$.' },
             { kind: 'para', text: 'C\'est impossible : $d$ coupe $\\alpha$ en un seul point. La supposition est fausse : $d$ coupe ' +
               'aussi $\\alpha\'$, en un seul point.' },
           ],
@@ -852,12 +846,12 @@ export const geometrieDansEspace: ChapterContent = {
           items: [
             'Les trois points qui nomment le second plan sont-ils tous dans le premier ? Si oui, les ' +
               'deux noms désignent le **même plan** : les plans sont **confondus**.',
-            'Sinon, cherche **un point commun** : un point nommé qui appartient aux deux plans, ou le ' +
-              'point de rencontre d\'une droite de chaque plan **tracées dans une même face**. S\'il en ' +
-              'existe un, les plans sont **sécants**. Un second point commun donne leur droite ' +
-              'd\'intersection (section 8).',
-            'S\'il n\'y en a aucun, vérifie le critère de la section 7 : deux droites **sécantes** du ' +
-              'premier plan, parallèles à deux droites du second. Les plans sont alors **parallèles**.',
+            'Sinon, cherche **un point commun**. C\'est un point nommé qui est dans les deux plans. Ou ' +
+              'c\'est le point de rencontre de deux droites, une de chaque plan, **tracées dans une même ' +
+              'face**. S\'il en existe un, les plans sont **sécants**. Un second point commun donne leur ' +
+              'droite d\'intersection (point 8).',
+            'S\'il n\'y en a aucun, vérifie le critère du point 7. Deux droites **sécantes** du premier ' +
+              'plan doivent être parallèles à deux droites du second. Les plans sont alors **parallèles**.',
           ],
         },
         {
@@ -866,28 +860,29 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Manipule toi-même : deux plans dans le cube',
           caption:
             'Nomme deux plans par trois points chacun (sommets, milieux, centres). L\'atelier dit s\'ils ' +
-            'sont confondus, parallèles ou sécants ; s\'ils sont sécants, il trace leur droite commune et ' +
-            'construit ses points dans une même face, à la rencontre des traces des deux plans. Fais ' +
-            'tourner le cube : deux morceaux de plans qui ne se touchent pas peuvent être sécants.',
+            'sont confondus, parallèles ou sécants. S\'ils sont sécants, il trace leur droite commune. Il ' +
+            'construit ses points dans une même face, là où se croisent les droites des deux plans dans ' +
+            'cette face. Fais tourner le cube : deux morceaux de plans qui ne se touchent pas peuvent ' +
+            'être sécants.',
         },
         {
           kind: 'piege',
           label: 'Deux morceaux de plans qui ne se touchent pas',
           text:
-            'Sur le dessin, un plan n\'est représenté que par un morceau : une face, ou le triangle de ' +
-            'ses trois points. Deux morceaux qui ne se touchent pas peuvent très bien appartenir à ' +
-            'des plans **sécants** : leur droite d\'intersection passe ailleurs, parfois même hors du ' +
-            'solide. À l\'inverse, deux noms sans aucune lettre commune peuvent désigner le **même** plan.',
+            'Sur le dessin, un plan n\'est montré que par un morceau : une face, ou le triangle de ses ' +
+            'trois points. Deux morceaux qui ne se touchent pas peuvent très bien appartenir à des plans ' +
+            '**sécants**. Leur droite d\'intersection passe ailleurs, parfois même hors du solide. À ' +
+            'l\'inverse, deux noms sans aucune lettre commune peuvent désigner le **même** plan.',
         },
         {
           kind: 'exemple',
           badge: 'deux noms pour un même plan',
           formula: 'Dans le cube ABCDEFGH, I est le milieu de [AE] et J celui de [BF]. Quelle est la position des plans (ABJ) et (EFI) ?',
           steps: [
-            { tag: 'les points de (EFI)', text: 'E et F sont des sommets de la face ABFE ; I est sur l\'arête [AE], donc lui aussi dans cette face' },
+            { tag: 'les points de (EFI)', text: 'E et F sont des sommets de la face ABFE. I est sur l\'arête [AE], donc lui aussi dans cette face' },
             { tag: 'les points de (ABJ)', text: 'A et B sont des sommets de la face ABFE, et J est sur l\'arête [BF]' },
           ],
-          result: { tag: 'conclusion', text: 'E, F et I, non alignés, sont dans le plan (ABJ) : les plans (ABJ) et (EFI) sont confondus — c\'est la face ABFE' },
+          result: { tag: 'conclusion', text: 'E, F et I, non alignés, sont dans le plan (ABJ). Les plans (ABJ) et (EFI) sont donc confondus : c\'est la face ABFE' },
         },
         {
           kind: 'entrainement',
@@ -895,8 +890,8 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen101',
           description: [
             'Sur un solide en perspective cavalière, décide si deux plans nommés par leurs points sont ' +
-              'parallèles, confondus ou sécants — trouve alors deux points communs, parfois construits ' +
-              'dans une même face —, puis justifie ta réponse.',
+              'parallèles, confondus ou sécants. S\'ils sont sécants, trouve deux points communs, parfois ' +
+              'construits dans une même face. Justifie ensuite ta réponse.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 101. Positions de deux plans et de trois plans »',
@@ -906,10 +901,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Intersection de deux plans par parallélisme',
           generatorId: 'gen134',
           description: [
-            'Un plan (PQR) coupe une face d\'un cube ou d\'un pavé suivant [PQ] : construis son ' +
+            'Un plan (PQR) coupe une face d\'un cube ou d\'un pavé suivant [PQ]. Construis son ' +
               'intersection avec la face opposée par la parallèle à (PQ), grâce à la propriété 1. ' +
-              'Autre variante : deux plans qui contiennent des droites parallèles — un point commun, ' +
-              'la direction, puis la droite d\'intersection.',
+              'Autre variante : deux plans qui contiennent des droites parallèles. Trouve un point ' +
+              'commun, la direction, puis la droite d\'intersection.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 134. Intersection de deux plans par parallélisme »',
@@ -925,8 +920,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Trois plans',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Trois plans sécants deux à deux : leurs droites d\'intersection sont **sécantes en un même point**, **parallèles**, ou **confondues** — jamais quelconques.',
-        'Méthode : la droite d\'intersection d de deux des plans, puis la position de d par rapport au troisième — elle le perce (un seul point commun), y est incluse (une droite commune) ou lui est parallèle (aucun point commun).',
+        'Trois plans sécants deux à deux : leurs droites d\'intersection sont **sécantes en un même point**, **parallèles**, ou **confondues**. Elles ne sont jamais placées n\'importe comment.',
+        'Méthode : trouve la droite d\'intersection d de deux des plans. Étudie ensuite la position de d par rapport au troisième. Elle le perce (un seul point commun), y est incluse (une droite commune) ou lui est parallèle (aucun point commun).',
       ],
       enTroisPhrases: [
         'On étudie comment trois plans peuvent se couper.',
@@ -944,19 +939,20 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'intuition',
           label: 'Pour visualiser',
           text:
-            'Pense au coin de ta chambre : le sol et deux murs se rencontrent **en un seul ' +
-            'point**, l\'angle de la pièce — c\'est le premier cas. Le deuxième, ce sont les ' +
-            'trois faces d\'une barre de Toblerone (un prisme triangulaire) : elles se coupent deux ' +
-            'à deux suivant trois arêtes **parallèles**. Le troisième, ce sont les pages d\'un ' +
-            'livre ouvert : elles passent toutes par **la même droite**, la reliure.',
+            'Pense au coin de ta chambre. Le sol et deux murs se rencontrent **en un seul point**, ' +
+            'l\'angle de la pièce : c\'est le premier cas. Le deuxième, ce sont les trois faces d\'une ' +
+            'barre de Toblerone (un prisme à base triangulaire). Elles se coupent deux à deux suivant ' +
+            'trois arêtes **parallèles**. Le troisième, ce sont les pages d\'un livre ouvert. Elles ' +
+            'passent toutes par **la même droite**, la reliure.',
         },
         {
           kind: 'para',
           text:
-            'Si trois plans distincts sont sécants deux à deux, les droites d\'intersection ' +
-            'obtenues ne sont jamais quelconques. Elles sont soit toutes les trois **sécantes en ' +
-            'un même point**, soit toutes les trois **parallèles entre elles**, soit **confondues** : ' +
-            'les trois plans ont alors une droite commune.',
+            'Prends trois plans distincts, sécants deux à deux : chaque paire de plans se coupe. Les ' +
+            'droites d\'intersection obtenues ne sont jamais placées n\'importe comment. Soit elles sont ' +
+            'toutes les trois **sécantes en un même point**. Soit elles sont toutes les trois ' +
+            '**parallèles entre elles**. Soit elles sont **confondues** : les trois plans ont alors une ' +
+            'droite commune.',
         },
         {
           kind: 'illustrationGroup',
@@ -1003,11 +999,11 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'trois-plans-widget',
           label: 'Manipule toi-même : trois plans',
           caption:
-            'Trois plans sécants deux à deux se coupent suivant des droites qui ne sont ' +
-            'jamais quelconques : elles passent par un même point (le coin d\'une pièce), ou ' +
-            'elles sont parallèles (les faces d\'une barre de Toblerone), ou elles sont ' +
-            'confondues (les pages d\'un livre ouvert). Fais tourner chaque scène pour bien ' +
-            'voir, et compare avec deux plans parallèles coupés par un troisième.',
+            'Trois plans sécants deux à deux se coupent suivant des droites jamais placées n\'importe ' +
+            'comment. Elles passent par un même point (le coin d\'une pièce). Ou elles sont parallèles ' +
+            '(les faces d\'une barre de Toblerone). Ou elles sont confondues (les pages d\'un livre ' +
+            'ouvert). Fais tourner chaque scène pour bien voir. Compare avec deux plans parallèles ' +
+            'coupés par un troisième.',
         },
         {
           kind: 'methode',
@@ -1015,10 +1011,10 @@ export const geometrieDansEspace: ChapterContent = {
           items: [
             'Prends deux des trois plans. S\'ils sont **parallèles**, les trois plans n\'ont **aucun ' +
               'point commun**.',
-            'Sinon, détermine leur droite d\'intersection d : deux points communs suffisent.',
-            'Étudie la position de d par rapport au troisième plan (section 4). Si d le perce : **un ' +
+            'Sinon, trouve leur droite d\'intersection d : deux points communs suffisent.',
+            'Étudie la position de d par rapport au troisième plan (point 4). Si d le perce : **un ' +
               'seul point commun**. Si d y est incluse : **une droite commune**. Si d lui est parallèle ' +
-              'sans y être incluse : **aucun point commun** — c\'est le Toblerone.',
+              'sans y être incluse : **aucun point commun**. C\'est le cas du Toblerone.',
           ],
         },
         {
@@ -1026,20 +1022,21 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Démonstration — les droites d\'intersection de trois plans',
           blocks: [
             { kind: 'para', text: 'Soit $\\alpha$, $\\beta$ et $\\gamma$ trois plans distincts, sécants deux à deux. Appelons $d$ la ' +
-              'droite commune à $\\alpha$ et $\\beta$, et étudions sa position par rapport à $\\gamma$ : elle le ' +
+              'droite commune à $\\alpha$ et $\\beta$. Étudions sa position par rapport à $\\gamma$ : elle le ' +
               'perce, elle y est incluse, ou elle lui est parallèle.' },
-            { kind: 'para', text: '**Premier cas** : $d$ perce $\\gamma$ en un point $M$. Ce point est dans $\\alpha$, $\\beta$ et $\\gamma$ : les droites ' +
-              'communes à $\\alpha$ et $\\gamma$, puis à $\\beta$ et $\\gamma$, passent toutes les deux par $M$. ' +
-              'Les trois droites d\'intersection sont **concourantes** en $M$.' },
-            { kind: 'para', text: '**Deuxième cas** : $d$ est incluse dans $\\gamma$. Elle est alors commune à $\\alpha$ et $\\gamma$ ; or deux plans ' +
-              'sécants n\'ont qu\'une droite commune : c\'est $d$. De même pour $\\beta$ et $\\gamma$. Les trois ' +
-              'droites sont **confondues**.' },
-            { kind: 'para', text: '**Troisième cas** : $d$ est parallèle à $\\gamma$ (aucun point commun). La droite $e$ commune à $\\alpha$ et ' +
-              '$\\gamma$ est, comme $d$, dans $\\alpha$ ; elle est dans $\\gamma$, que $d$ ne rencontre pas : ' +
-              '$d$ et $e$ sont coplanaires sans point commun, donc parallèles. De même, la droite $f$ commune à ' +
-              '$\\beta$ et $\\gamma$ est parallèle à $d$. Enfin $e$ et $f$ sont dans $\\gamma$ ; un point commun ' +
-              'à $e$ et $f$ serait dans $\\alpha$ et $\\beta$, donc sur $d$ — impossible. Les trois droites ' +
-              'sont **parallèles**.' },
+            { kind: 'para', text: '**Premier cas** : $d$ perce $\\gamma$ en un point $M$. Ce point est dans $\\alpha$, $\\beta$ et $\\gamma$. ' +
+              'La droite commune à $\\alpha$ et $\\gamma$ passe donc par $M$. La droite commune à $\\beta$ et ' +
+              '$\\gamma$ aussi. Les trois droites d\'intersection sont **concourantes** en $M$ : elles passent ' +
+              'par un même point.' },
+            { kind: 'para', text: '**Deuxième cas** : $d$ est incluse dans $\\gamma$. Elle est alors commune à $\\alpha$ et $\\gamma$. Or ' +
+              'deux plans sécants n\'ont qu\'une droite commune : c\'est $d$. De même pour $\\beta$ et $\\gamma$. ' +
+              'Les trois droites sont **confondues**.' },
+            { kind: 'para', text: '**Troisième cas** : $d$ est parallèle à $\\gamma$ (aucun point commun). La droite $e$ commune à ' +
+              '$\\alpha$ et $\\gamma$ est dans $\\alpha$, comme $d$. Elle est aussi dans $\\gamma$, que $d$ ne ' +
+              'rencontre pas. Donc $d$ et $e$ sont coplanaires sans point commun : elles sont parallèles. De ' +
+              'même, la droite $f$ commune à $\\beta$ et $\\gamma$ est parallèle à $d$. Enfin, $e$ et $f$ sont ' +
+              'dans $\\gamma$. Un point commun à $e$ et $f$ serait dans $\\alpha$ et $\\beta$, donc sur $d$ : ' +
+              'c\'est impossible. Les trois droites sont **parallèles**.' },
           ],
         },
         {
@@ -1050,10 +1047,10 @@ export const geometrieDansEspace: ChapterContent = {
             { tag: 'deux des plans', text: '(ABC) et (ABF) se coupent suivant (AB)' },
             {
               tag: 'position par rapport au troisième',
-              text: '(DCF) est le plan DCFE. (AB) est parallèle à (DC), une droite de ce plan, et A n\'y est pas : (AB) est parallèle à (DCF) sans y être incluse',
+              text: '(DCF) est le plan DCFE. (AB) est parallèle à (DC), une droite de ce plan, et A n\'y est pas. Donc (AB) est parallèle à (DCF) sans y être incluse',
             },
           ],
-          result: { tag: 'conclusion', text: 'aucun point commun : les trois plans se coupent deux à deux suivant (AB), (DC) et (EF), trois droites parallèles — le Toblerone' },
+          result: { tag: 'conclusion', text: 'aucun point commun. Les trois plans se coupent deux à deux suivant (AB), (DC) et (EF), trois droites parallèles : c\'est le Toblerone' },
         },
         {
           kind: 'entrainement',
@@ -1061,8 +1058,9 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen101',
           description: [
             'Sur un solide en perspective cavalière, décide si deux plans sont parallèles, confondus ' +
-              'ou sécants — trouve alors deux points communs, parfois construits — ou si trois plans ont ' +
-              'un seul point commun, une droite commune ou aucun point commun. Justifie ensuite ta réponse.',
+              'ou sécants. S\'ils sont sécants, trouve deux points communs, parfois construits. Ou décide ' +
+              'si trois plans ont un seul point commun, une droite commune ou aucun point commun. ' +
+              'Justifie ensuite ta réponse.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 101. Positions de deux plans et de trois plans »',
@@ -1072,9 +1070,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Réalité ou illusion ?',
           generatorId: 'gen135',
           description: [
-            'Un solide dessiné en perspective cavalière, faces supposées planes : peut-il exister ? ' +
-              'Repère les trois plans en jeu, prolonge ses arêtes latérales sur le dessin, puis conclus ' +
-              'avec le théorème des trois plans : leurs droites d\'intersection doivent être concourantes ou parallèles.',
+            'Un solide est dessiné en perspective cavalière, avec des faces supposées planes : peut-il ' +
+              'exister ? Repère les trois plans en jeu et prolonge ses arêtes de côté sur le dessin. ' +
+              'Conclus avec le théorème des trois plans : leurs droites d\'intersection doivent être ' +
+              'concourantes ou parallèles.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 135. Réalité ou illusion ? »',
@@ -1090,7 +1089,7 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Critères de parallélisme',
       partie: 'Dessiner l\'espace, positionner droites et plans',
       essentiel: [
-        'Une droite parallèle à **une droite d\'un plan** est parallèle à ce plan ou incluse dans celui-ci ; deux plans sont parallèles si deux droites **sécantes** du premier sont parallèles à deux droites du second.',
+        'Une droite parallèle à **une droite d\'un plan** est parallèle à ce plan, ou incluse dans ce plan. Deux plans sont parallèles si deux droites **sécantes** du premier sont parallèles à deux droites du second.',
         'Par un point, il ne passe qu\'une seule parallèle à une droite donnée. Prouver un parallélisme, c\'est toujours le prouver entre deux **droites**, dans une figure plane (parallélogramme, droite des milieux).',
       ],
       enTroisPhrases: [
@@ -1109,23 +1108,23 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: '3 critères',
           items: [
-            '**Unicité** — par un point donné de l\'espace, il ne passe qu\'**une seule** droite ' +
-              'parallèle à une droite donnée.',
-            '**Droite ∥ plan** — si une droite est parallèle à **une droite d\'un plan**, elle est ' +
-              'parallèle à ce plan ou incluse dans celui-ci. Si l\'un de ses points n\'est pas dans le ' +
-              'plan, elle lui est donc parallèle : c\'est le cas « parallèle » de la section 4.',
-            '**Plan ∥ plan** — deux plans sont parallèles si deux droites sécantes du premier ' +
-              'sont parallèles à deux droites du second.',
+            '**Une seule parallèle** — par un point donné de l\'espace, il ne passe qu\'**une seule** ' +
+              'droite parallèle à une droite donnée.',
+            '**Droite ∥ plan** — une droite parallèle à **une droite d\'un plan** est parallèle à ce ' +
+              'plan, ou incluse dedans. Si l\'un de ses points n\'est pas dans le ' +
+              'plan, elle lui est donc parallèle. C\'est le cas « parallèle » du point 4.',
+            '**Plan ∥ plan** — deux plans sont parallèles si deux droites sécantes du premier sont ' +
+              'parallèles à deux droites du second.',
           ],
         },
         {
           kind: 'astuce',
           label: 'Toujours ramener à une comparaison de directions',
           text:
-            'Les trois critères partagent la même logique. Prouver un parallélisme dans ' +
-            'l\'espace, c\'est toujours prouver un parallélisme entre deux **droites** ! Ce n\'est ' +
-            'jamais un parallélisme « au jugé » entre deux plans entiers : un plan ne se compare ' +
-            'à un autre qu\'à travers les droites qu\'il contient.',
+            'Les trois critères (des règles qui suffisent pour conclure) suivent la même logique. ' +
+            'Prouver un parallélisme dans l\'espace, c\'est toujours prouver un parallélisme entre deux ' +
+            '**droites** ! On ne décide jamais « à l\'œil » que deux plans entiers sont parallèles. Un ' +
+            'plan ne se compare à un autre qu\'à travers les droites qu\'il contient.',
         },
         {
           kind: 'exempleLibre',
@@ -1135,11 +1134,11 @@ export const geometrieDansEspace: ChapterContent = {
               '$\\alpha$. On montre que $d$ n\'a aucun point commun avec $\\alpha$.' },
             { kind: 'para', text: '$d$ n\'est pas incluse dans $\\alpha$, donc $d \\neq d\'$. Deux droites parallèles distinctes ' +
               'déterminent un plan $\\beta$. Ce plan contient $d\'$, donc il a des points communs avec ' +
-              '$\\alpha$ ; il n\'est pas confondu avec $\\alpha$, puisqu\'il contient $d$. Les plans $\\alpha$ et ' +
+              '$\\alpha$. Il n\'est pas confondu avec $\\alpha$, puisqu\'il contient $d$. Les plans $\\alpha$ et ' +
               '$\\beta$ sont donc sécants, suivant la droite $d\'$.' },
-            { kind: 'para', text: 'Supposons que $d$ rencontre $\\alpha$ en un point $M$. $M$ est sur $d$, donc dans $\\beta$ ; il est ' +
-              'aussi dans $\\alpha$ : il est sur leur droite commune $d\'$. Les droites $d$ et $d\'$ auraient ' +
-              'le point commun $M$ — impossible, elles sont parallèles et distinctes.' },
+            { kind: 'para', text: 'Supposons que $d$ rencontre $\\alpha$ en un point $M$. $M$ est sur $d$, donc dans $\\beta$. ' +
+              'Il est aussi dans $\\alpha$ : il est donc sur leur droite commune $d\'$. Les droites $d$ et $d\'$ ' +
+              'auraient le point commun $M$. C\'est impossible : elles sont parallèles et distinctes.' },
             { kind: 'para', text: 'La supposition est fausse : $d$ n\'a aucun point commun avec $\\alpha$, elle lui est ' +
               '**parallèle**.' },
           ],
@@ -1176,28 +1175,28 @@ export const geometrieDansEspace: ChapterContent = {
             'Dans le tétraèdre $ABCD$, $I$ est le milieu de $[DA]$ et $J$ celui de $[DB]$. Montre que la ' +
             'droite $(IJ)$ est parallèle au plan $(ABC)$.',
           steps: [
-            { tag: 'critère', text: 'il suffit de trouver une droite du plan $(ABC)$ parallèle à $(IJ)$' },
+            { tag: 'critère', text: 'il suffit de trouver une droite du plan $(ABC)$ parallèle à $(IJ)$ : on l\'appelle une droite témoin' },
             { tag: 'droite témoin', text: '$(AB)$, dont les deux points nomment le plan $(ABC)$' },
-            { tag: 'justification', text: 'dans le triangle $DAB$, $I$ et $J$ sont les milieux de $[DA]$ et $[DB]$ : la droite des milieux $(IJ)$ est parallèle à $(AB)$' },
+            { tag: 'justification', text: 'dans le triangle $DAB$, $I$ et $J$ sont les milieux de $[DA]$ et $[DB]$. Par la droite des milieux, $(IJ)$ est parallèle à $(AB)$' },
           ],
-          result: { tag: 'conclusion', text: '$(IJ)$ est parallèle à $(AB)$, une droite du plan $(ABC)$ : la droite $(IJ)$ est parallèle au plan $(ABC)$' },
+          result: { tag: 'conclusion', text: '$(IJ)$ est parallèle à $(AB)$, une droite du plan $(ABC)$. Donc la droite $(IJ)$ est parallèle au plan $(ABC)$' },
         },
         {
           kind: 'attention',
-          label: 'La droite témoin doit être DANS le plan',
+          label: 'La droite témoin doit être dans le plan',
           text:
             'Une droite parallèle à $(IJ)$ ne prouve rien si elle n\'est pas une droite du plan : elle ' +
             'pourrait le percer. Et « aucun point commun » ou « dans deux faces parallèles » ne prouve ' +
-            'jamais que deux droites sont parallèles : elles pourraient être gauches.',
+            'jamais que deux droites sont parallèles. Elles pourraient être gauches.',
         },
         {
           kind: 'atelier',
           tag: 'droite-temoin-widget',
           label: 'Manipule toi-même : la droite témoin',
           caption:
-            'Choisis une droite et un plan : les droites du cube parallèles à la droite s\'allument. En vert, ' +
-            'celles qui sont dans le plan, les vraies témoins ; en rouge pointillé, celles qui sont hors ' +
-            'du plan et ne prouvent rien. En mode « Deux plans », il faut deux témoins sécantes pour ' +
+            'Choisis une droite et un plan : les droites du cube parallèles à la droite s\'allument. En ' +
+            'vert, celles qui sont dans le plan : les vraies témoins. En rouge pointillé, celles qui sont ' +
+            'hors du plan et ne prouvent rien. En mode « Deux plans », il faut deux témoins sécantes pour ' +
             'conclure que les plans sont parallèles.',
         },
         {
@@ -1205,13 +1204,12 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Démontrer un parallélisme',
           generatorId: 'gen103',
           description: [
-            'Sur un solide en perspective cavalière, démontre qu\'une droite est parallèle à un plan, ou que ' +
-              'deux plans sont parallèles : choisis le critère du cours, la ou les droites témoins, puis ' +
-              'justifie chaque parallélisme (rectangle, parallélogramme, droite des milieux).',
+            'Sur un solide en perspective cavalière, démontre qu\'une droite est parallèle à un plan, ou ' +
+              'que deux plans sont parallèles. Choisis le critère du cours et la ou les droites témoins. ' +
+              'Justifie ensuite chaque parallélisme (rectangle, parallélogramme, droite des milieux).',
             'Variante « Trois points alignés » : sur une pyramide SABC, démontre que trois points I, J, K ' +
-              'sont alignés parce qu\'ils sont communs à deux plans sécants, donc sur leur droite ' +
-              'd\'intersection ; dans le cas particulier d\'un côté parallèle à la base, conclus par le ' +
-              'théorème du toit.',
+              'sont alignés. Ils sont communs à deux plans sécants, donc sur leur droite d\'intersection. ' +
+              'Dans le cas particulier d\'un côté parallèle à la base, conclus par le théorème du toit.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 103. Démontrer un parallélisme »',
@@ -1227,8 +1225,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Point de percée',
       partie: 'Constructions sur un solide',
       essentiel: [
-        'Point de percée de d dans α : un plan auxiliaire π qui contient d et coupe α, la droite b commune à π et α, puis l\'intersection de d et b, coplanaires dans π.',
-        'Intersection de deux plans sécants : deux points distincts communs aux deux plans, ou un point commun et la direction de la droite (théorème du toit : parallèle aux deux droites parallèles que contiennent les plans).',
+        'Point de percée de d dans α : prends un plan auxiliaire π, qui contient d et coupe α. Trouve la droite b commune à π et α. Le point cherché est l\'intersection de d et b, coplanaires dans π.',
+        'Intersection de deux plans sécants : trouve deux points distincts communs aux deux plans. Ou trouve un point commun et la direction de la droite. Le théorème du toit donne cette direction : parallèle aux deux droites parallèles que contiennent les plans.',
       ],
       enTroisPhrases: [
         'On cherche où une droite traverse un plan : son point de percée.',
@@ -1245,11 +1243,11 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Trouver où une droite d traverse un plan α — son **point de percée** — n\'est en ' +
-            'général pas direct sur le dessin. La méthode classique construit un **plan ' +
-            'auxiliaire** π. On le choisit pour qu\'il contienne d, tout en étant sécant à α. La ' +
-            'droite commune à π et à α ramène alors le problème à une simple intersection de deux ' +
-            'droites coplanaires.',
+            'Quand une droite d traverse un plan α, elle le fait en un point : son **point de percée**. ' +
+            'Ce point n\'est en général pas facile à trouver sur le dessin. La méthode classique ' +
+            'construit un **plan auxiliaire** π : un plan en plus, qui sert d\'outil. On le choisit pour ' +
+            'qu\'il contienne d et qu\'il coupe α. La droite commune à π et à α ramène alors le problème ' +
+            'à une simple intersection de deux droites coplanaires.',
         },
         {
           kind: 'illustration',
@@ -1287,8 +1285,8 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Méthode — point de percée de d dans α',
           items: [
             'Choisis un plan auxiliaire π qui **contient d** et qui est **sécant à α**. Le choix ' +
-              'concret dépend des données du problème.',
-            'Détermine la droite b, commune aux plans π et α.',
+              'dépend des données du problème.',
+            'Trouve la droite b, commune aux plans π et α.',
             'Le point cherché, s\'il existe, est l\'intersection des droites d et b. C\'est un ' +
               'problème 2D : d et b sont maintenant coplanaires dans π.',
           ],
@@ -1301,75 +1299,78 @@ export const geometrieDansEspace: ChapterContent = {
             { tag: 'plan auxiliaire', text: 'la face avant (ABFE) contient (AJ)' },
             { tag: 'droite commune', text: '(ABFE) coupe (EFGH) suivant (EF)' },
             { tag: 'intersection 2D', text: 'dans le plan (ABFE), (AJ) et (EF) se coupent en un point K' },
-            { tag: 'position de K', text: 'les triangles JBA et JFK ont les mêmes angles (opposés par le sommet en J, droits en B et F) et JB = JF : ils sont égaux, donc FK = AB = EF' },
+            { tag: 'position de K', text: 'les triangles JBA et JFK ont les mêmes angles : opposés par le sommet en J, droits en B et F. De plus, JB = JF. Ils sont donc égaux, et FK = AB = EF' },
           ],
-          result: { tag: 'résultat', text: 'K est sur le prolongement de [EF], au-delà de F, avec F milieu de [EK] — en dehors du cube' },
+          result: { tag: 'résultat', text: 'K est sur le prolongement de [EF], au-delà de F, avec F milieu de [EK]. Il est en dehors du cube' },
         },
         {
           kind: 'astuce',
           label: 'Choisir le plan auxiliaire',
           text:
-            'Si d est dans une face du solide, cette face est souvent le meilleur choix : sa droite ' +
+            'Si d est dans une face du solide, cette face est souvent le meilleur choix. Sa droite ' +
             'commune avec α se lit sur le dessin. Sinon, prends un plan qui contient d et un sommet bien ' +
-            'choisi, souvent un plan diagonal. Pour trouver sa droite commune b avec α, repère deux points ' +
-            'communs ; s\'il en manque un, construis-le comme rencontre de deux droites tracées dans une ' +
-            'même face, l\'une dans π, l\'autre dans α. Ne prends jamais pour point de percée l\'endroit où ' +
-            'd croise une arête sur le dessin : d et cette arête sont souvent gauches.',
+            'choisi : souvent un plan diagonal. Pour trouver sa droite commune b avec α, repère deux ' +
+            'points communs. S\'il en manque un, construis-le. C\'est la rencontre de deux droites ' +
+            'tracées dans une même face : l\'une dans π, l\'autre dans α. Ne prends jamais pour point de ' +
+            'percée l\'endroit où d croise une arête sur le dessin. En effet, d et cette arête sont ' +
+            'souvent gauches.',
         },
         {
           kind: 'atelier',
           tag: 'plan-auxiliaire-widget',
           label: 'Manipule toi-même : le plan auxiliaire',
           caption:
-            'Choisis une droite d, un plan α, puis un plan auxiliaire π : un plan du cube, ou le plan qui ' +
-            'contient d et un sommet. Un plan qui ne contient pas d est refusé, avec la raison. Sinon, ' +
-            'l\'atelier trace la droite b commune à π et α, puis le point de percée, intersection de d et b, ' +
-            'qui peut tomber hors du cube. Le réglage de départ reproduit l\'exemple de (AJ).',
+            'Choisis une droite d, un plan α, puis un plan auxiliaire π. Ce peut être un plan du cube, ou ' +
+            'le plan qui contient d et un sommet. Un plan qui ne contient pas d est refusé, avec la ' +
+            'raison. Sinon, l\'atelier trace la droite b commune à π et α. Il trace ensuite le point de ' +
+            'percée, intersection de d et b, qui peut tomber hors du cube. Le réglage de départ reproduit ' +
+            'l\'exemple de (AJ).',
         },
         { kind: 'subheading', text: 'Intersection de deux plans' },
         {
           kind: 'para',
           text:
-            'Trouver la droite commune à deux plans sécants, c\'est le problème symétrique : il ' +
-            'revient à repérer deux points distincts, communs aux deux plans.',
+            'Pour trouver la droite commune à deux plans sécants, il suffit de trouver deux points ' +
+            'distincts, communs aux deux plans.',
         },
         {
           kind: 'methode',
           label: '2 méthodes',
           items: [
-            'Repère **deux points distincts** dont tu peux montrer qu\'ils appartiennent chacun ' +
-              'aux deux plans. Ça revient parfois à chercher les points de percée de deux droites ' +
-              'd\'un même plan dans l\'autre plan.',
+            'Repère **deux points distincts** dont tu peux montrer qu\'ils sont chacun dans les deux ' +
+              'plans. Parfois, ça revient à chercher les points de percée de deux droites d\'un plan dans ' +
+              'l\'autre plan.',
             'Repère **un point commun** aux deux plans. Trouve ensuite la direction de la droite ' +
-              'd\'intersection, en t\'appuyant sur les propriétés connues de la figure : le plus ' +
-              'souvent, le théorème du toit ci-dessous.',
+              'd\'intersection, grâce aux propriétés connues de la figure. Le plus souvent, c\'est le ' +
+              'théorème du toit ci-dessous.',
           ],
         },
         {
           kind: 'methode',
           label: 'Théorème du toit',
           items: [
-            'Si deux plans sécants contiennent chacun une droite, et que ces deux droites sont ' +
-              '**parallèles**, alors la droite d\'intersection des deux plans est **parallèle** à ces deux ' +
-              'droites (ou confondue avec l\'une d\'elles).',
-            'Comme le faîtage d\'un toit : les deux pans contiennent les gouttières, parallèles, et le ' +
-              'faîtage, leur droite commune, leur est parallèle.',
+            'Deux plans sécants contiennent chacun une droite, et ces deux droites sont **parallèles**. ' +
+              'Alors la droite d\'intersection des deux plans est **parallèle** à ces deux droites (ou ' +
+              'confondue avec l\'une d\'elles).',
+            'C\'est comme le faîtage d\'un toit (la ligne tout en haut). Les deux pans du toit ' +
+              'contiennent les gouttières, qui sont parallèles. Le faîtage, leur droite commune, leur ' +
+              'est parallèle.',
           ],
         },
         {
           kind: 'exempleLibre',
           label: 'Démonstration — le théorème du toit',
           blocks: [
-            { kind: 'para', text: 'Soit $\\alpha$ et $\\beta$ deux plans sécants suivant la droite $\\Delta$, $d$ une droite de ' +
-              '$\\alpha$ et $d\'$ une droite de $\\beta$, avec $d \\parallel d\'$. On montre que ' +
+            { kind: 'para', text: 'Soit $\\alpha$ et $\\beta$ deux plans sécants suivant la droite $\\Delta$. Soit $d$ une ' +
+              'droite de $\\alpha$ et $d\'$ une droite de $\\beta$, avec $d \\parallel d\'$. On montre que ' +
               '$\\Delta \\parallel d$.' },
             { kind: 'para', text: 'Si $d$ est aussi dans $\\beta$, elle est commune aux deux plans : $d = \\Delta$. Sinon, $d$ est ' +
-              'parallèle à la droite $d\'$ du plan $\\beta$ sans y être incluse : par le critère de la ' +
-              'section 7, elle est parallèle à $\\beta$ et n\'a aucun point commun avec lui.' },
-            { kind: 'para', text: 'Les droites $d$ et $\\Delta$ sont toutes les deux dans $\\alpha$. Comme $\\Delta$ est dans ' +
-              '$\\beta$, que $d$ ne rencontre pas, elles n\'ont aucun point commun : coplanaires sans point ' +
-              'commun, elles sont **parallèles**. Le même raisonnement, en échangeant les rôles de ' +
-              '$\\alpha$ et $\\beta$, montre que $\\Delta \\parallel d\'$.' },
+              'parallèle à la droite $d\'$ du plan $\\beta$, sans y être incluse. Par le critère du point 7, ' +
+              'elle est parallèle à $\\beta$ : elle n\'a aucun point commun avec lui.' },
+            { kind: 'para', text: 'Les droites $d$ et $\\Delta$ sont toutes les deux dans $\\alpha$. Or $\\Delta$ est dans ' +
+              '$\\beta$, que $d$ ne rencontre pas : elles n\'ont donc aucun point commun. Coplanaires sans ' +
+              'point commun, elles sont **parallèles**. On échange ensuite les rôles de $\\alpha$ et ' +
+              '$\\beta$ : le même raisonnement montre que $\\Delta \\parallel d\'$.' },
           ],
         },
         {
@@ -1380,7 +1381,7 @@ export const geometrieDansEspace: ChapterContent = {
             { tag: '1er point commun', text: 'O, centre de ABCD, est sur (AC) et sur (BD) : il appartient aux deux plans' },
             { tag: '2e point commun', text: 'O′, centre de EFGH, est sur (EG) et sur (FH) : il appartient lui aussi aux deux plans' },
           ],
-          result: { tag: 'résultat', text: 'deux points communs distincts suffisent : les plans se coupent suivant la droite verticale (OO′)' },
+          result: { tag: 'résultat', text: 'deux points communs distincts suffisent. Les plans se coupent suivant la droite verticale (OO′)' },
         },
         {
           kind: 'exemple',
@@ -1388,20 +1389,20 @@ export const geometrieDansEspace: ChapterContent = {
           formula: 'Dans le cube ABCDEFGH, trouve la droite d\'intersection des plans (ABG) et (DCF).',
           steps: [
             { tag: 'les deux plans', text: '(ABG) est le plan du rectangle ABGH, (DCF) celui du rectangle DCFE' },
-            { tag: 'un point commun', text: 'dans la face ADHE, la diagonale [AH] est dans (ABG) et la diagonale [DE] dans (DCF) : elles se coupent en P, centre de cette face, qui appartient aux deux plans' },
-            { tag: 'la direction', text: '(AB) est dans (ABG), (DC) dans (DCF), et (AB) ∥ (DC) (ABCD est un carré) : par le théorème du toit, la droite cherchée est parallèle à (AB)' },
+            { tag: 'un point commun', text: 'dans la face ADHE, la diagonale [AH] est dans (ABG) et la diagonale [DE] dans (DCF). Elles se coupent en P, le centre de cette face. P est donc dans les deux plans' },
+            { tag: 'la direction', text: '(AB) est dans (ABG), (DC) dans (DCF), et (AB) ∥ (DC) (ABCD est un carré). Par le théorème du toit, la droite cherchée est parallèle à (AB)' },
           ],
-          result: { tag: 'résultat', text: 'les plans se coupent suivant la parallèle à (AB) menée par P ; elle passe aussi par Q, le centre de la face BCGF' },
+          result: { tag: 'résultat', text: 'les plans se coupent suivant la parallèle à (AB) qui passe par P. Elle passe aussi par Q, le centre de la face BCGF' },
         },
         {
           kind: 'entrainement',
           title: 'Point de percée par plan auxiliaire',
           generatorId: 'gen102',
           description: [
-            'Sur un solide en perspective cavalière, construis pas à pas le point où une droite perce ' +
-              'un plan : choisis un plan auxiliaire qui contient la droite, trouve sa droite commune ' +
-              'avec le plan — parfois grâce à un point construit — puis désigne le point de percée, ' +
-              'qui peut tomber hors du solide.',
+            'Sur un solide en perspective cavalière, construis pas à pas le point où une droite perce un ' +
+              'plan. Choisis un plan auxiliaire qui contient la droite. Trouve sa droite commune avec le ' +
+              'plan, parfois grâce à un point construit. Désigne enfin le point de percée, qui peut tomber ' +
+              'hors du solide.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 102. Point de percée par plan auxiliaire »',
@@ -1412,8 +1413,8 @@ export const geometrieDansEspace: ChapterContent = {
           generatorId: 'gen134',
           description: [
             'Variante « Un point commun et une direction » : trouve un point commun à deux plans dans ' +
-              'une même face, puis la direction de leur droite d\'intersection — parallèle aux droites ' +
-              'parallèles que contient chacun des plans — et trace cette droite.',
+              'une même face. Trouve ensuite la direction de leur droite d\'intersection : elle est ' +
+              'parallèle aux droites parallèles que contient chacun des plans. Trace enfin cette droite.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 134. Intersection de deux plans par parallélisme »',
@@ -1429,8 +1430,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Section plane',
       partie: 'Constructions sur un solide',
       essentiel: [
-        'Un plan transversal coupe un solide convexe suivant **un unique polygone fermé** ; chaque face traversée apporte exactement **deux** sommets de la section.',
-        'Deux coups, répétés jusqu\'à fermeture : un **segment direct** dès qu\'une face a ses 2 points connus ; sinon un **point auxiliaire**, au croisement de deux droites d\'une même face, l\'une dans le plan de coupe, l\'autre dans le plan de la face visée.',
+        'Un plan qui traverse un solide convexe le coupe suivant **un seul polygone fermé**. Chaque face traversée apporte exactement **deux** sommets de la section.',
+        'Deux coups, répétés jusqu\'à fermer le polygone. Un **segment direct** dès qu\'une face a ses 2 points connus. Sinon, un **point auxiliaire**, au croisement de deux droites d\'une même face. L\'une est dans le plan de coupe, l\'autre dans le plan de la face visée.',
         'Un seul point connu sur une face ne suffit jamais pour tracer son côté de section.',
       ],
       enTroisPhrases: [
@@ -1441,7 +1442,7 @@ export const geometrieDansEspace: ChapterContent = {
       cartes: [
         { question: 'Combien de sommets de la section chaque face traversée apporte-t-elle ?', reponse: 'Exactement deux.' },
         { question: 'Une face n\'a qu\'un seul point de section connu : peut-on tracer son côté ?', reponse: 'Non : il faut les deux points de la même face avant de les relier.' },
-        { question: 'Comment construit-on un point auxiliaire ?', reponse: 'On croise deux droites d\'une même face : l\'une dans le plan de coupe, l\'autre dans le plan de la face visée.' },
+        { question: 'Comment construit-on un point auxiliaire ?', reponse: 'On croise deux droites d\'une même face. L\'une est dans le plan de coupe, l\'autre dans le plan de la face visée.' },
         { question: 'Sur un parallélépipède, que dire des côtés de section sur deux faces opposées ?', reponse: 'Ils sont parallèles : un plan coupe deux plans parallèles suivant deux droites parallèles.' },
       ],
       blocks: [
@@ -1449,22 +1450,20 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Coupe un solide convexe par un plan transversal (qui ne touche aucun sommet ' +
-            'exactement). Tu obtiens toujours **un unique polygone fermé** — jamais deux morceaux ' +
-            'séparés. Chaque face réellement traversée y apporte **exactement deux sommets**. Le ' +
-            'plan de coupe traverse toujours une face convexe en exactement deux points — jamais ' +
-            'un seul, jamais trois.',
+            'Coupe un solide convexe (sans creux, comme un cube) par un plan qui ne touche aucun ' +
+            'sommet. Tu obtiens toujours **un seul polygone fermé** : la section. Jamais deux morceaux ' +
+            'séparés. Chaque face vraiment traversée y apporte **exactement deux sommets**. Le plan de ' +
+            'coupe traverse toujours une face convexe en exactement deux points : jamais un seul, ' +
+            'jamais trois.',
         },
         {
           kind: 'intuition',
           label: 'Comme trancher un pain',
           text:
-            'Imagine une baguette de pain qu\'on tranche au couteau. Coupée bien ' +
-            'perpendiculairement, la tranche est presque un cercle. Couteau incliné, la tranche ' +
-            's\'étire et devient ovale. La forme de la coupe dépend entièrement de l\'**angle du ' +
-            'couteau** — jamais de la baguette elle-même. C\'est exactement le même principe pour ' +
-            'un solide : la forme du polygone de section dépend entièrement de la façon dont le ' +
-            'plan le traverse, jamais du solide seul.',
+            'Imagine une baguette de pain qu\'on coupe au couteau. Coupée bien droite, la tranche est ' +
+            'presque un cercle. Couteau penché, la tranche s\'allonge et devient ovale. La forme de la ' +
+            'coupe dépend de l\'**angle du couteau**, pas de la baguette seule. C\'est le même principe ' +
+            'pour un solide. La forme de la section dépend de la façon dont le plan traverse le solide.',
         },
         {
           kind: 'illustration',
@@ -1485,23 +1484,23 @@ export const geometrieDansEspace: ChapterContent = {
               { x: 205.36, y: 104.64, label: 'R', tone: 'accent' },
               { x: 105.36, y: 139.64, label: 'S', tone: 'accent' },
             ],
-            caption: '4 arêtes verticales traversées → 4 points de section P, Q, R, S → un unique polygone fermé',
+            caption: '4 arêtes verticales traversées → 4 points de section P, Q, R, S → un seul polygone fermé',
           },
         },
         {
           kind: 'exempleLibre',
           label: 'Démonstration — exactement deux sommets par face traversée',
           blocks: [
-            { kind: 'para', text: 'Le plan de coupe $\\pi$ ne passe par aucun sommet et traverse une face convexe, située dans le ' +
-              'plan $\\varphi$. Les deux plans sont sécants : ils se coupent suivant une droite $\\ell$, et la ' +
-              'partie de la section située sur la face est la partie de $\\ell$ qui est dans la face.' },
-            { kind: 'para', text: '**Au moins deux points.** $\\ell$ traverse la face : elle y entre en un point du bord et en ' +
+            { kind: 'para', text: 'Le plan de coupe $\\pi$ ne passe par aucun sommet. Il traverse une face convexe, située dans le ' +
+              'plan $\\varphi$. Les deux plans sont sécants : ils se coupent suivant une droite $\\ell$. La partie ' +
+              'de la section qui est sur la face, c\'est la partie de $\\ell$ qui est dans la face.' },
+            { kind: 'para', text: '**Au moins deux points.** $\\ell$ traverse la face : elle y entre en un point du bord. Elle en ' +
               'ressort en un autre point du bord.' },
-            { kind: 'para', text: '**Pas plus de deux.** Supposons trois points $X$, $Y$ et $Z$ du bord sur $\\ell$, $Y$ entre $X$ et ' +
-              '$Z$. $Y$ est sur un côté de la face ; comme la face est convexe, elle est tout entière d\'un ' +
+            { kind: 'para', text: '**Pas plus de deux.** Supposons trois points $X$, $Y$ et $Z$ du bord sur $\\ell$, avec $Y$ entre ' +
+              '$X$ et $Z$. $Y$ est sur un côté de la face. Comme la face est convexe, elle est tout entière d\'un ' +
               'même côté de la droite qui porte ce côté. $X$ et $Z$ sont donc de ce même côté, ou sur cette ' +
-              'droite ; or $Y$, entre eux, est sur la droite : $X$ et $Z$ y sont aussi. Alors $\\ell$ porte ' +
-              'ce côté de la face et passe par ses sommets — impossible.' },
+              'droite. Or $Y$, qui est entre eux, est sur la droite : $X$ et $Z$ y sont aussi. Alors $\\ell$ porte ' +
+              'ce côté de la face et passe par ses sommets. C\'est impossible.' },
             { kind: 'para', text: 'La face apporte donc **exactement deux** sommets à la section, reliés par un côté.' },
           ],
         },
@@ -1509,56 +1508,55 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — 2 coups possibles, répétés jusqu\'à fermeture',
           items: [
-            '**Segment direct** — dès qu\'une face a ses **2** points de section déjà connus, ' +
-              'relie-les. Tu obtiens un côté du polygone de section.',
-            '**Point auxiliaire** — quand plus aucune face n\'a ses 2 points connus, vise une face ' +
-              'encore à moitié connue (un seul point de section). Choisis **deux droites situées ' +
-              'dans une même face** : l\'une dans le **plan de coupe** (le plus souvent un côté de ' +
-              'section déjà tracé), l\'autre dans le **plan de la face visée** (une arête de cette ' +
-              'face, par exemple). Prolonge-les jusqu\'à leur intersection I. I appartient à la fois ' +
-              'au plan de coupe et au plan de la face visée : la droite qui relie I au point déjà ' +
-              'connu de cette face porte son côté de section, et coupe son arête au point manquant.',
+            '**Segment direct** — dès qu\'une face a ses **2** points de section déjà connus, relie-les. ' +
+              'Tu obtiens un côté du polygone de section.',
+            '**Point auxiliaire** — quand plus aucune face n\'a ses 2 points connus, vise une face à ' +
+              'moitié connue. Elle n\'a qu\'un seul point de section. Choisis **deux droites situées dans une même ' +
+              'face**. L\'une est dans le **plan de coupe** : le plus souvent, un côté de section déjà ' +
+              'tracé. L\'autre est dans le **plan de la face visée** : une arête de cette face, par ' +
+              'exemple. Prolonge-les jusqu\'à leur intersection I. I est à la fois dans le plan de coupe ' +
+              'et dans le plan de la face visée. La droite qui relie I au point déjà connu de cette face ' +
+              'porte son côté de section. Elle coupe son arête au point manquant.',
             'Répète ces deux étapes jusqu\'à ce que **tous les côtés attendus** du polygone soient ' +
-              'tracés : c\'est la fermeture complète.',
+              'tracés : le polygone est alors fermé.',
           ],
         },
         {
           kind: 'attention',
-          label: 'Un point auxiliaire doit être un point NOUVEAU',
+          label: 'Un point auxiliaire doit être un point nouveau',
           text:
             'Croiser un côté déjà tracé avec une arête qui passe par l\'une de ses extrémités ne ' +
-            'construit rien : les deux droites se coupent en un point déjà connu ! Le point ' +
-            'auxiliaire n\'est utile que s\'il est distinct de tous les points déjà trouvés — le ' +
-            'plus souvent, il tombe en dehors du solide, sur le prolongement des droites.',
+            'construit rien. Les deux droites se coupent en un point déjà connu ! Le point auxiliaire ' +
+            'n\'est utile que s\'il est différent de tous les points déjà trouvés. Le plus souvent, il ' +
+            'tombe en dehors du solide, sur le prolongement des droites.',
         },
         {
           kind: 'piege',
           label: 'Piège central — un seul point connu ne suffit jamais',
           text:
-            'L\'erreur la plus fréquente de cet exercice : tracer directement le segment de ' +
-            'section d\'une face qui n\'a **qu\'un seul** point de section connu ! Il faut ' +
-            'toujours les deux points de la même face, avant de pouvoir les relier.',
+            'L\'erreur la plus fréquente de cet exercice ? Tracer directement le segment de section ' +
+            'd\'une face qui n\'a **qu\'un seul** point de section connu ! Il faut toujours les deux ' +
+            'points de la même face avant de pouvoir les relier.',
         },
         {
           kind: 'rappel',
           label: 'Une autre construction classique, par parallèles',
           items: [
-            'Sur un **parallélépipède**, il existe une deuxième technique. Elle s\'appuie sur le ' +
-              'parallélisme des faces opposées : un plan coupe deux plans parallèles suivant deux ' +
-              'droites parallèles. Par le point déjà connu sur une face, mène la parallèle au côté ' +
-              'de section déjà tracé sur la face opposée. Elle coupe l\'arête cherchée exactement où ' +
-              'il faut. Cette technique exploite spécifiquement les faces parallèles d\'un ' +
-              'parallélépipède — le point auxiliaire par intersection, lui, fonctionne aussi sur un ' +
-              'tétraèdre.',
+            'Sur un **parallélépipède**, il existe une deuxième technique. Elle utilise les faces ' +
+              'opposées, qui sont parallèles. Un plan coupe deux plans parallèles suivant deux droites ' +
+              'parallèles. Par le point connu sur une face, trace la parallèle au côté de section ' +
+              'tracé sur la face opposée. Elle coupe l\'arête cherchée exactement au bon endroit. ' +
+              'Cette technique ne marche que grâce aux faces parallèles du parallélépipède. Le point ' +
+              'auxiliaire par intersection, lui, marche aussi sur un tétraèdre.',
           ],
         },
         {
           kind: 'exemple',
           badge: '4 faces traversées',
           formula:
-            'Le plan de coupe traverse les 4 arêtes verticales du parallélépipède ABCDEFGH. P sur [AE] ' +
-            '(arête avant gauche), Q sur [BF] (arête avant droite) et R sur [CG] (arête arrière droite) ' +
-            'sont connus au départ, à trois hauteurs différentes.',
+            'Le plan de coupe traverse les 4 arêtes verticales du parallélépipède ABCDEFGH. On connaît ' +
+            'au départ P sur [AE] (arête avant gauche) et Q sur [BF] (arête avant droite). On connaît ' +
+            'aussi R sur [CG] (arête arrière droite). Ils sont à trois hauteurs différentes.',
           steps: [
             { tag: '1 — segment direct', text: 'la face avant a ses 2 points connus (P et Q) → on trace [PQ].' },
             { tag: '2 — segment direct', text: 'la face droite a ses 2 points connus (Q et R) → on trace [QR].' },
@@ -1570,16 +1568,16 @@ export const geometrieDansEspace: ChapterContent = {
               tag: '4 — deux points auxiliaires dans le plan du sol',
               text:
                 'croiser [QR] avec (CG) ne donnerait que R, déjà connu : aucun point nouveau. On passe ' +
-                'par le plan de la base (ABCD). Dans la face avant, (PQ) et (AB) se coupent en I ; dans la ' +
-                'face droite, (QR) et (BC) se coupent en J. I et J sont à la fois dans le plan de coupe ' +
-                'et dans le plan de la base : (IJ) est leur droite commune.',
+                'par le plan de la base (ABCD). Dans la face avant, (PQ) et (AB) se coupent en I. Dans la ' +
+                'face droite, (QR) et (BC) se coupent en J. I et J sont à la fois dans le plan de coupe et ' +
+                'dans le plan de la base. (IJ) est donc leur droite commune.',
             },
             {
               tag: '5 — point auxiliaire de la face arrière',
               text:
                 'dans le plan de la base, (IJ) et (CD) se coupent en K, hors du solide. K est dans le plan ' +
-                'de coupe et dans le plan (CDHG) : la droite (KR) porte le côté de section de la face ' +
-                'arrière, et coupe l\'arête [DH] au point S.',
+                'de coupe et dans le plan (CDHG). La droite (KR) porte donc le côté de section de la face ' +
+                'arrière. Elle coupe l\'arête [DH] au point S.',
             },
           ],
           result: {
@@ -1597,8 +1595,8 @@ export const geometrieDansEspace: ChapterContent = {
           steps: [
             { tag: '1 — face ABC, segment direct', text: 'P et Q sont connus → on trace [PQ]' },
             { tag: '2 — face ABD, segment direct', text: 'P et R sont connus → on trace [PR]' },
-            { tag: '3 — face BCD : un seul point connu (R)', text: 'point auxiliaire : dans le plan (ABC), (PQ) est dans le plan de coupe et (BC) dans le plan (BCD) ; elles se coupent en I, hors du solide' },
-            { tag: '4 — côté de la face BCD', text: 'I est à la fois dans le plan de coupe et dans le plan (BCD) : la droite (IR) porte le côté de section de cette face, et coupe [CD] en S' },
+            { tag: '3 — face BCD : un seul point connu (R)', text: 'point auxiliaire : dans le plan (ABC), (PQ) est dans le plan de coupe et (BC) dans le plan (BCD). Elles se coupent en I, hors du solide' },
+            { tag: '4 — côté de la face BCD', text: 'I est à la fois dans le plan de coupe et dans le plan (BCD). La droite (IR) porte donc le côté de section de cette face. Elle coupe [CD] en S' },
             { tag: '5 — face ACD, segment direct', text: 'Q et S sont connus → on trace [QS]' },
           ],
           result: { tag: 'résultat', text: 'la section est le quadrilatère PQSR : 4 faces traversées, 4 sommets' },
@@ -1636,7 +1634,7 @@ export const geometrieDansEspace: ChapterContent = {
               { x: 350, y: 180, label: 'I', tone: 'good', labelDx: 6, labelDy: 16 },
             ],
             caption:
-              'point auxiliaire : (PQ) et (BC) se coupent en I, hors du tétraèdre ; (IR) donne S sur ' +
+              'point auxiliaire : (PQ) et (BC) se coupent en I, hors du tétraèdre. (IR) donne S sur ' +
               '[CD]. Les côtés cachés de la section sont en pointillés',
           },
         },
@@ -1645,7 +1643,7 @@ export const geometrieDansEspace: ChapterContent = {
           badge: 'section triangulaire',
           formula: 'Dans le cube ABCDEFGH, P est sur [AB], Q sur [BC] et R sur [BF]. Construis la section par le plan (PQR).',
           steps: [
-            { tag: 'trois segments directs', text: 'P et Q sont dans la face ABCD, Q et R dans la face BCGF, R et P dans la face ABFE : on trace [PQ], [QR] et [RP]' },
+            { tag: 'trois segments directs', text: 'P et Q sont dans la face ABCD, Q et R dans BCGF, R et P dans ABFE. On trace [PQ], [QR] et [RP]' },
           ],
           result: { tag: 'résultat', text: 'la section est le triangle PQR : 3 faces traversées, 3 sommets, aucun point auxiliaire' },
         },
@@ -1684,13 +1682,12 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'section-cube-widget',
           label: 'Manipule toi-même : la section d\'un cube',
           caption:
-            'Place trois points P, Q et R sur des arêtes du cube : le plan (PQR) le coupe ' +
-            'suivant un polygone, coloré en orange. Chaque face traversée apporte ' +
-            'exactement deux sommets de la section, donc on obtient un triangle, un ' +
-            'quadrilatère, un pentagone ou un hexagone selon le nombre de faces coupées. ' +
-            'Fais tourner le cube pour voir la section sous tous les angles, puis reviens à ' +
-            'la vue cavalière du cours. Le réglage de départ reproduit l\'exemple « 4 faces ' +
-            'traversées ».',
+            'Place trois points P, Q et R sur des arêtes du cube. Le plan (PQR) le coupe suivant un ' +
+            'polygone, coloré en orange. Chaque face traversée apporte exactement deux sommets de la ' +
+            'section. On obtient donc un triangle, un quadrilatère, un pentagone ou un hexagone selon le ' +
+            'nombre de faces coupées. Fais tourner le cube pour voir la section sous tous les angles. ' +
+            'Reviens ensuite à la vue cavalière du cours. Le réglage de départ reproduit l\'exemple ' +
+            '« 4 faces traversées ».',
         },
         {
           kind: 'application',
@@ -1713,20 +1710,20 @@ export const geometrieDansEspace: ChapterContent = {
                 { x: 40, y: 120, text: 'sens d\'impression', tone: 'good' },
               ],
               caption:
-                "Le slicer coupe le modèle 3D par des plans horizontaux régulièrement " +
-                "espacés — chaque intersection donne le contour d'une tranche, imprimée du " +
+                "Le slicer coupe le modèle 3D par des plans horizontaux, à intervalles réguliers. " +
+                "Chaque intersection donne le contour d'une tranche. Les tranches sont imprimées du " +
                 'bas vers le haut, l\'une après l\'autre.',
             },
           ],
           text:
-            "Une imprimante 3D ne dépose jamais un objet entier d'un coup : elle le construit " +
-            'couche par couche, en empilant des tranches horizontales très fines les unes sur ' +
-            'les autres. Avant d\'imprimer, un logiciel (le « slicer », littéralement ' +
-            '« trancheur ») calcule la forme de CHAQUE tranche en coupant le modèle 3D par un ' +
-            'plan horizontal, à intervalles réguliers — exactement l\'opération que tu viens ' +
-            'd\'apprendre dans cette section, répétée parfois plusieurs centaines de fois pour ' +
-            'un seul objet. Plus les tranches sont fines, plus l\'objet final est lisse ; plus ' +
-            'elles sont épaisses, plus l\'impression est rapide mais visiblement « striée ».',
+            "Une imprimante 3D ne dépose jamais un objet entier d'un coup. Elle le construit couche " +
+            'par couche, en empilant des tranches horizontales très fines. Avant d\'imprimer, un ' +
+            'logiciel (le « slicer », mot anglais pour « trancheur ») calcule la forme de **chaque** ' +
+            'tranche. Il coupe le modèle 3D par un plan horizontal, à intervalles réguliers. C\'est ' +
+            'exactement l\'opération que tu viens d\'apprendre dans ce point. Elle est répétée parfois ' +
+            'plusieurs centaines de fois pour un seul objet. Plus les tranches sont fines, plus l\'objet ' +
+            'final est lisse. Plus elles sont épaisses, plus l\'impression est rapide, mais l\'objet est ' +
+            'alors « strié » (couvert de petites lignes).',
           domaines: ['Ingénierie', 'Fabrication'],
         },
         {
@@ -1734,13 +1731,13 @@ export const geometrieDansEspace: ChapterContent = {
           title: "Section plane d'un solide",
           generatorId: 'gen40',
           description: [
-            'Reconstruis progressivement le polygone de section d\'un solide en perspective ' +
-              'cavalière, un point ou un segment à la fois. Segment direct dès que 2 points d\'une ' +
-              'face sont connus, sinon construction d\'un point auxiliaire. Le dernier côté se ' +
-              'referme tout seul. Variantes : un point donné à l\'intérieur d\'une face, des points ' +
-              'donnés sur le prolongement d\'une arête (hors du solide), et la section par un plan ' +
-              'parallèle à un plan donné, construite à coups de parallèles. Le corrigé se termine par ' +
-              'le tableau d\'appartenance des points aux faces.',
+            'Reconstruis peu à peu le polygone de section d\'un solide en perspective cavalière. ' +
+              'Avance d\'un point ou d\'un segment à la fois. Trace un segment direct dès que 2 points d\'une face sont ' +
+              'connus. Sinon, construis un point auxiliaire. Le dernier côté se referme tout seul. ' +
+              'Variantes : un point donné à l\'intérieur d\'une face, ou des points donnés sur le ' +
+              'prolongement d\'une arête (hors du solide). Autre variante : la section par un plan ' +
+              'parallèle à un plan donné, construite à coups de parallèles. Le corrigé se termine par le ' +
+              'tableau qui dit dans quelles faces sont les points.',
           ],
           chantier: '4e',
           whereLabel: "4e → « 40. Section plane d'un solide »",
@@ -1756,8 +1753,8 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'La fenêtre de Dürer',
       partie: 'Perspective centrale et ombres',
       essentiel: [
-        'La fenêtre de Dürer : le peintre regarde la scène d\'un seul œil (vision **monoculaire**) à travers une vitre quadrillée, puis reporte où les lignes de vision coupent le quadrillage.',
-        'Un objet proche et petit et un objet éloigné et grand qui traversent la vitre au même endroit ont la même taille apparente.',
+        'La fenêtre de Dürer : le peintre regarde la scène d\'un seul œil (vision **monoculaire**) à travers une vitre quadrillée. Il reporte ensuite les endroits où les lignes de vision coupent le quadrillage.',
+        'Un objet proche et petit et un objet éloigné et grand peuvent traverser la vitre au même endroit. Ils ont alors la même taille apparente.',
       ],
       enTroisPhrases: [
         'La fenêtre de Dürer montre comment un peintre dessine en perspective.',
@@ -1773,18 +1770,19 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Les peintres de la Renaissance ont élaboré les règles de la perspective centrale à ' +
-            'l\'aide d\'un **perspectographe**, un dispositif décrit et illustré en 1525 par le ' +
-            'peintre allemand Dürer (1471–1528), sur une idée déjà proposée par Alberti (le ' +
-            '« voile », 1435). La « fenêtre de Dürer » est composée d\'un cadre en bois et d\'une ' +
-            'vitre quadrillée, placée devant la scène à représenter.',
+            'Les peintres de la Renaissance ont mis au point les règles de la perspective centrale. Ils ' +
+            'utilisaient un **perspectographe** : un appareil qui aide à dessiner ce qu\'on voit. Le ' +
+            'peintre allemand Dürer (1471–1528) l\'a décrit et dessiné en 1525. Il reprenait une idée ' +
+            'déjà proposée par Alberti (le « voile », 1435). La « fenêtre de Dürer » est faite d\'un ' +
+            'cadre en bois et d\'une vitre quadrillée. On la place devant la scène à représenter.',
         },
         {
           kind: 'para',
           text:
-            'Le peintre regarde la scène à travers un « œilleton », en fermant un œil. Sa vision ' +
-            'est donc **monoculaire**. Ce qu\'il peint ne correspond jamais tout à fait à ce que ' +
-            'perçoivent normalement ses deux yeux ensemble — la vision binoculaire.',
+            'Le peintre regarde la scène à travers un « œilleton » (un petit trou), en fermant un œil. ' +
+            'Sa vision est donc **monoculaire** : avec un seul œil. Ce qu\'il peint ne correspond jamais ' +
+            'tout à fait à ce que voient ses deux yeux ensemble. Avec les deux yeux, on parle de vision ' +
+            'binoculaire.',
         },
         {
           kind: 'illustration',
@@ -1808,68 +1806,66 @@ export const geometrieDansEspace: ChapterContent = {
             ],
             caption:
               'un objet proche et petit (vert) et un objet éloigné et grand (rouge) traversent la ' +
-              'vitre exactement au même endroit : ils ont donc la même taille apparente, à ' +
-              'travers la fenêtre',
+              'vitre exactement au même endroit. Ils ont donc la même taille apparente à travers la ' +
+              'fenêtre',
           },
         },
         {
           kind: 'para',
           text:
-            'Pourquoi ? L\'œil, l\'image d\'un bâton vertical sur la vitre et le bâton lui-même forment ' +
-            'deux triangles de même sommet (l\'œil) dont les bases sont parallèles : par Thalès, vu en 3e, ' +
-            'la taille de l\'image vaut **hauteur du bâton × distance œil–vitre ÷ distance œil–bâton**. ' +
-            'Un bâton deux fois plus loin doit donc être deux fois plus grand pour avoir la même image.',
+            'Pourquoi ? Regarde l\'œil, l\'image d\'un bâton vertical sur la vitre et le bâton lui-même. ' +
+            'Ils forment deux triangles de même sommet (l\'œil), dont les bases sont parallèles. Par le ' +
+            'théorème de Thalès, vu en 3e, on trouve la taille de l\'image. Elle vaut **hauteur du ' +
+            'bâton × distance œil–vitre ÷ distance œil–bâton**. Un bâton deux fois plus loin doit donc ' +
+            'être deux fois plus grand pour avoir la même image.',
         },
         {
           kind: 'atelier',
           tag: 'fenetre-durer-widget',
           label: 'Manipule toi-même : la fenêtre de Dürer',
           caption:
-            'Règle la distance et la hauteur de deux bâtons vus à travers la vitre de ' +
-            'Dürer, avec un seul œil. Chaque rayon visuel coupe la vitre : l\'image d\'un ' +
-            'bâton mesure hauteur × (distance œil–vitre) ÷ (distance œil–bâton). Appuie sur ' +
-            '« Même taille apparente » : un bâton deux fois plus loin doit être deux fois ' +
-            'plus grand pour avoir la même image.',
+            'Règle la distance et la hauteur de deux bâtons vus à travers la vitre de Dürer, avec un ' +
+            'seul œil. Chaque rayon visuel coupe la vitre. L\'image d\'un bâton mesure hauteur × ' +
+            '(distance œil–vitre) ÷ (distance œil–bâton). Appuie sur « Même taille apparente ». Un ' +
+            'bâton deux fois plus loin doit être deux fois plus grand pour avoir la même image.',
         },
         {
           kind: 'para',
           text:
-            'Le peintre repère où les lignes de vision, issues de l\'œil, coupent le quadrillage ' +
-            'de la vitre. Il reporte ensuite ce qu\'il voit sur une feuille quadrillée identique — ' +
-            'c\'est toute la méthode ! Le mot « perspective » vient d\'ailleurs du latin ' +
-            '**perspectiva**, qui veut dire « voir au travers ».',
+            'Le peintre repère où les lignes de vision, qui partent de l\'œil, coupent le quadrillage ' +
+            'de la vitre. Il reporte ensuite ce qu\'il voit sur une feuille quadrillée identique. C\'est ' +
+            'toute la méthode ! Le mot « perspective » vient d\'ailleurs du latin **perspectiva**, qui ' +
+            'veut dire « voir au travers ».',
         },
         {
           kind: 'piege',
           label: 'Une vision volontairement appauvrie',
           text:
-            'En fermant un œil, le peintre renonce à la vision binoculaire — celle des deux yeux ' +
-            'ensemble, qui perçoit un peu de relief. C\'est un choix nécessaire : toute la scène ' +
-            'doit se projeter de façon cohérente sur une seule vitre plane.',
+            'En fermant un œil, le peintre renonce à la vision binoculaire. C\'est la vision des deux ' +
+            'yeux ensemble, qui perçoit un peu de relief. C\'est un choix nécessaire : toute la scène ' +
+            'doit se projeter de la même façon sur une seule vitre plane.',
         },
         {
           kind: 'para',
           text:
-            'L\'image qui se forme à travers l\'objectif d\'un appareil photo suit le même ' +
-            'principe que celle qui se forme sur la rétine de l\'œil. Pas tout à fait la même, ' +
-            'quand même : le globe oculaire est sphérique, pas plan. Les règles de la perspective ' +
-            'centrale s\'observent donc directement sur une photographie.',
+            'Un appareil photo forme une image à travers son objectif. Cette image suit le même principe ' +
+            'que celle qui se forme au fond de l\'œil, sur la rétine. Ce n\'est pas tout à fait pareil : ' +
+            'le globe de l\'œil est rond, pas plat. Les règles de la perspective centrale se voient donc ' +
+            'directement sur une photo.',
         },
         {
           kind: 'historique',
           titre: 'Avant Dürer, une expérience avec un miroir',
           text:
-            "Près d'un siècle avant que Dürer ne popularise son dispositif à vitre quadrillée, " +
-            'l\'architecte florentin **Filippo Brunelleschi** réalise, vers 1415, la toute ' +
-            'première démonstration que la perspective centrale peut se construire avec une ' +
-            'précision mathématique exacte. Il peint le baptistère de Florence sur un petit ' +
-            'panneau de bois percé d\'un trou en son centre, puis fait regarder le spectateur ' +
-            'à travers ce trou, par l\'arrière du panneau, en tenant un miroir devant lui : le ' +
-            'reflet de sa peinture se superpose exactement au vrai baptistère, visible ' +
-            'par-dessus le miroir. L\'illusion est si parfaite que les témoins n\'arrivent plus ' +
-            'à distinguer la peinture de la réalité. Cette expérience, plus qu\'un simple tour ' +
-            'de magie, prouve que l\'espace peut être projeté sur un plan selon des règles ' +
-            'géométriques fixes et vérifiables.',
+            "Près d'un siècle avant la vitre quadrillée de Dürer, l'architecte florentin **Filippo " +
+            'Brunelleschi** fait une expérience, vers 1415. C\'est la toute première preuve que la ' +
+            'perspective centrale peut se construire avec une précision mathématique. Il peint le ' +
+            'baptistère de Florence sur un petit panneau de bois, percé d\'un trou au centre. Le ' +
+            'spectateur regarde par ce trou, par l\'arrière du panneau, en tenant un miroir devant lui. ' +
+            'Le reflet de la peinture se superpose exactement au vrai baptistère, visible au-dessus du ' +
+            'miroir. L\'illusion est si parfaite que les spectateurs ne distinguent plus la peinture de ' +
+            'la réalité. Cette expérience est plus qu\'un tour de magie. Elle prouve que l\'espace peut ' +
+            'être projeté sur un plan selon des règles géométriques fixes, qu\'on peut vérifier.',
           image: {
             src: '/images/historique/brunelleschi.jpg',
             alt: 'Portrait de Filippo Brunelleschi',
@@ -1889,9 +1885,9 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Point de fuite',
       partie: 'Perspective centrale et ombres',
       essentiel: [
-        'Des droites horizontales parallèles qui s\'éloignent (les **fuyantes**) semblent se couper en un même **point de fuite**, sur la ligne d\'horizon, à la hauteur de l\'œil ; chaque direction a son propre point de fuite.',
+        'Des droites horizontales parallèles qui s\'éloignent (les **fuyantes**) semblent se couper en un même **point de fuite**. Ce point est sur la ligne d\'horizon, à la hauteur de l\'œil. Chaque direction a son propre point de fuite.',
         'Les droites parallèles à la vitre (verticales, horizontales de face) restent parallèles sur le dessin.',
-        'Le milieu d\'un segment fuyant se trouve avec les diagonales de la face qui le contient, jamais au milieu de sa longueur dessinée.',
+        'Le milieu d\'un segment fuyant se trouve avec les diagonales de la face qui le contient. Il n\'est jamais au milieu de sa longueur dessinée.',
       ],
       enTroisPhrases: [
         'En perspective centrale, les droites qui s\'éloignent semblent se rejoindre.',
@@ -1908,17 +1904,17 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'intuition',
           label: 'Tu as déjà vu ça',
           text:
-            'Tu as déjà vu cet effet cent fois, sans y penser : les rails d\'une voie ferrée, ou ' +
-            'les lignes blanches d\'une route, qui paraissent se resserrer et se rejoindre tout ' +
-            'là-bas, à l\'horizon — alors qu\'en réalité, les rails restent strictement parallèles, ' +
-            'à la même distance l\'un de l\'autre partout. C\'est précisément ce point de ' +
-            'rencontre apparent que la perspective centrale reproduit sur le papier.',
+            'Tu as déjà vu cet effet cent fois, sans y penser. Les rails d\'une voie ferrée, ou les ' +
+            'lignes blanches d\'une route, semblent se rapprocher. Ils semblent même se rejoindre tout ' +
+            'là-bas, à l\'horizon. Pourtant, en réalité, les rails restent parallèles, à la même ' +
+            'distance l\'un de l\'autre partout. C\'est ce point de rencontre apparent que la perspective ' +
+            'centrale reproduit sur le papier.',
         },
         {
           kind: 'para',
           text:
-            'La **ligne d\'horizon** d\'une image (peinture ou photo) se situe à la hauteur de ' +
-            'l\'œil du peintre, ou de l\'objectif de l\'appareil photo.',
+            'La **ligne d\'horizon** d\'une peinture est à la hauteur de l\'œil du peintre. Sur une ' +
+            'photo, elle est à la hauteur de l\'objectif.',
         },
         {
           kind: 'illustration',
@@ -1939,18 +1935,18 @@ export const geometrieDansEspace: ChapterContent = {
               { x: 128, y: 88, text: "ligne d'horizon", tone: 'ink' },
             ],
             caption:
-              'en perspective centrale, des rails pourtant parallèles dans la réalité semblent ' +
-              'converger vers un seul point',
+              'en perspective centrale, des rails pourtant parallèles dans la réalité semblent se ' +
+              'rejoindre en un seul point',
           },
         },
         {
           kind: 'para',
           text:
-            'Des droites horizontales parallèles entre elles qui s\'éloignent de l\'observateur ' +
-            '(des **fuyantes**) semblent se couper en un même point de cette ligne : leur **point ' +
-            'de fuite**. Chaque direction a son propre point de fuite. Les droites parallèles à la ' +
-            'vitre, elles (les verticales, les horizontales de face), n\'en ont pas : elles restent ' +
-            'parallèles sur le dessin.',
+            'Prends des droites horizontales, parallèles entre elles, qui s\'éloignent de celui qui ' +
+            'regarde : ce sont des **fuyantes**. Elles semblent se couper en un même point de cette ' +
+            'ligne : leur **point de fuite**. Chaque direction a son propre point de fuite. Les droites ' +
+            'parallèles à la vitre (les verticales, les horizontales de face) n\'en ont pas. Elles ' +
+            'restent parallèles sur le dessin.',
         },
         {
           kind: 'exempleLibre',
@@ -1959,37 +1955,38 @@ export const geometrieDansEspace: ChapterContent = {
             { kind: 'para', text: 'L\'œil est en $O$, devant une vitre plane. L\'image d\'une droite $d$ est la droite où le plan ' +
               'qui contient $O$ et $d$ coupe la vitre. Soit $d_1$ et $d_2$ deux droites parallèles, non ' +
               'parallèles à la vitre.' },
-            { kind: 'para', text: 'Par $O$, il passe une seule parallèle $\\delta$ à $d_1$ (unicité) ; elle est aussi parallèle à ' +
+            { kind: 'para', text: 'Par $O$, il ne passe qu\'une seule parallèle $\\delta$ à $d_1$. Elle est aussi parallèle à ' +
               '$d_2$. Elle n\'est pas parallèle à la vitre : elle la perce en un point $F$.' },
-            { kind: 'para', text: 'Le plan qui contient $O$ et $d_1$ contient aussi $\\delta$ : $\\delta$ et $d_1$ sont deux ' +
+            { kind: 'para', text: 'Le plan qui contient $O$ et $d_1$ contient aussi $\\delta$. En effet, $\\delta$ et $d_1$ sont deux ' +
               'parallèles, dont l\'une passe par $O$. Ce plan coupe donc la vitre suivant une droite qui ' +
               'passe par $F$ : l\'image de $d_1$ passe par $F$. Le même raisonnement vaut pour $d_2$.' },
             { kind: 'para', text: 'Les images de $d_1$ et de $d_2$ passent par le même point $F$, leur **point de fuite**. Si les ' +
-              'droites sont horizontales, $\\delta$ est horizontale et passe par l\'œil : $F$ est à la ' +
+              'droites sont horizontales, $\\delta$ est horizontale et passe par l\'œil. Alors $F$ est à la ' +
               'hauteur de l\'œil, sur la ligne d\'horizon.' },
           ],
         },
         {
           kind: 'para',
           text:
-            'Les procédés de construction découlent directement de ce principe. On les combine ' +
-            'aux propriétés déjà connues des plans, des droites et des figures planes — en ' +
-            'particulier celles du trapèze.',
+            'Les méthodes de construction viennent directement de ce principe. On les combine avec les ' +
+            'propriétés déjà connues des plans, des droites et des figures planes. C\'est surtout le ' +
+            'cas des propriétés du trapèze.',
         },
         {
           kind: 'methode',
           label: 'Exemple de construction — une maison et son toit',
           items: [
-            'Dessine la façade en vraie grandeur : elle est parallèle à la vitre, donc ses verticales ' +
-              'et ses horizontales restent parallèles.',
+            'Dessine la façade en vraie grandeur. Elle est parallèle à la vitre : ses verticales et ses ' +
+              'horizontales restent parallèles.',
             'Depuis chaque coin de la façade, trace la fuyante vers le point de fuite. Choisis la ' +
-              'profondeur : les coins de la face arrière sont sur ces fuyantes, et cette face arrière ' +
-              'est un rectangle plus petit, lui aussi de face.',
-            'Le sommet S du pignon avant est sur la verticale qui passe par le centre de la façade ' +
-              '(l\'intersection de ses diagonales), à la hauteur voulue.',
+              'profondeur : les coins de la face arrière sont sur ces fuyantes. Cette face arrière est ' +
+              'un rectangle plus petit, lui aussi de face.',
+            'Le pignon avant est le triangle du toit, au-dessus de la façade. Son sommet S est sur la ' +
+              'verticale qui passe par le centre de la façade, à la hauteur voulue. Ce centre est ' +
+              'l\'intersection des diagonales de la façade.',
             'Le faîtage est une fuyante : trace-le de S vers le point de fuite. Il coupe la verticale ' +
               'du centre de la face arrière (trouvé par ses diagonales) au sommet S′ du pignon arrière. ' +
-              'Relie enfin S′ aux coins supérieurs arrière pour fermer le toit.',
+              'Relie enfin S′ aux coins du haut de la face arrière pour fermer le toit.',
           ],
         },
         {
@@ -2021,7 +2018,7 @@ export const geometrieDansEspace: ChapterContent = {
             freeLabels: [{ x: 8, y: 44, text: "ligne d'horizon", tone: 'ink' }],
             caption:
               'façade en vraie grandeur, fuyantes vers le point de fuite, faîtage SS′ lui aussi ' +
-              'fuyant ; les verticales restent parallèles',
+              'fuyant. Les verticales restent parallèles',
           },
         },
         {
@@ -2029,27 +2026,27 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Trouver le milieu d\'une fuyante',
           text:
             'Sur le dessin, le milieu d\'un segment fuyant n\'est **pas** au milieu de sa longueur ' +
-            'dessinée : la partie éloignée paraît plus courte. Trace plutôt les diagonales de la ' +
-            'face qui le contient (un trapèze sur le dessin) : la parallèle aux côtés de face qui passe ' +
-            'par leur intersection (une verticale pour un mur) coupe le segment en son vrai milieu. C\'est la « propriété du trapèze » ' +
-            'annoncée plus haut : les diagonales d\'un rectangle se coupent en son centre, et ce ' +
-            'point d\'intersection résiste à la perspective.',
+            'dessinée. La partie éloignée paraît plus courte. Trace plutôt les diagonales de la face ' +
+            'qui le contient (un trapèze sur le dessin). Trace ensuite la parallèle aux côtés de face ' +
+            'qui passe par leur intersection (une verticale pour un mur). Elle coupe le segment en son ' +
+            'vrai milieu. C\'est la « propriété du trapèze » annoncée plus haut. Les diagonales d\'un ' +
+            'rectangle se coupent en son centre, et ce point reste le bon malgré la perspective.',
         },
         {
           kind: 'exempleLibre',
           label: 'Démonstration — le milieu d\'une fuyante par les diagonales',
           blocks: [
-            { kind: 'para', text: 'Le rectangle $ABCD$ est dessiné en perspective centrale ; ses côtés $[AD]$ et $[BC]$ sont ' +
-              'parallèles à la vitre, $[AB]$ et $[DC]$ sont fuyants. Sur le dessin, la face devient un trapèze.' },
-            { kind: 'para', text: 'Dans la réalité, les diagonales d\'un rectangle se coupent en son centre $O$, et la parallèle à ' +
-              '$(AD)$ menée par $O$ coupe $[AB]$ en son milieu $M$.' },
-            { kind: 'para', text: 'Sur le dessin, chaque droite devient une droite, et un point commun à deux droites reste ' +
-              'commun à leurs images : l\'image de $O$ est l\'intersection des diagonales du trapèze. La ' +
-              'parallèle à $(AD)$ menée par $O$ est parallèle à la vitre : son image reste parallèle aux ' +
-              'images de $[AD]$ et $[BC]$.' },
-            { kind: 'para', text: 'La parallèle aux côtés de face menée par l\'intersection des diagonales du trapèze est donc ' +
-              'l\'image de la droite $(OM)$ : elle coupe le côté fuyant en l\'image du **vrai milieu** $M$ de ' +
-              '$[AB]$.' },
+            { kind: 'para', text: 'Le rectangle $ABCD$ est dessiné en perspective centrale. Ses côtés $[AD]$ et $[BC]$ sont ' +
+              'parallèles à la vitre ; $[AB]$ et $[DC]$ sont fuyants. Sur le dessin, la face devient un trapèze.' },
+            { kind: 'para', text: 'Dans la réalité, les diagonales d\'un rectangle se coupent en son centre $O$. La parallèle à ' +
+              '$(AD)$ qui passe par $O$ coupe $[AB]$ en son milieu $M$.' },
+            { kind: 'para', text: 'Sur le dessin, chaque droite devient une droite. Un point commun à deux droites reste commun à ' +
+              'leurs images. Donc l\'image de $O$ est l\'intersection des diagonales du trapèze. La parallèle ' +
+              'à $(AD)$ qui passe par $O$ est parallèle à la vitre. Son image reste donc parallèle aux images ' +
+              'de $[AD]$ et $[BC]$.' },
+            { kind: 'para', text: 'Prends la parallèle aux côtés de face qui passe par l\'intersection des diagonales du trapèze. ' +
+              'C\'est l\'image de la droite $(OM)$. Elle coupe donc le côté fuyant en l\'image du **vrai ' +
+              'milieu** $M$ de $[AB]$.' },
           ],
         },
         {
@@ -2057,36 +2054,34 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'point-de-fuite-widget',
           label: 'Manipule toi-même : construire en perspective centrale',
           caption:
-            'Déplace la ligne d\'horizon et le point de fuite : la maison se redessine en ' +
-            'perspective centrale. Les verticales et les horizontales de la façade restent ' +
-            'parallèles ; seules les fuyantes convergent vers le point de fuite. Le faîtage ' +
-            'est une fuyante, et le pignon arrière se place grâce aux diagonales de la face ' +
-            'arrière. Active « Milieu en perspective » pour voir que le vrai milieu n\'est ' +
-            'pas au milieu du dessin, et compare avec la même maison en cavalière.',
+            'Déplace la ligne d\'horizon et le point de fuite : la maison se redessine en perspective ' +
+            'centrale. Les verticales et les horizontales de la façade restent parallèles. Seules les ' +
+            'fuyantes se rejoignent au point de fuite. Le faîtage est une fuyante. Le pignon arrière se ' +
+            'place grâce aux diagonales de la face arrière. Active « Milieu en perspective » : le vrai ' +
+            'milieu n\'est pas au milieu du dessin. Compare enfin avec la même maison en cavalière.',
         },
         {
           kind: 'attention',
           label: 'Deux perspectives, deux résultats différents',
           text:
-            'Un même solide dessiné en perspective cavalière et en perspective à point de fuite ' +
-            'ne donne jamais le même dessin ! La perspective cavalière conserve le parallélisme ' +
-            'des arêtes : deux arêtes parallèles le restent sur le papier. La perspective à point ' +
-            'de fuite ne le conserve que pour les droites parallèles à la vitre ; les fuyantes, ' +
-            'elles, convergent vers leur point de fuite.',
+            'Un même solide dessiné en perspective cavalière et en perspective à point de fuite ne ' +
+            'donne jamais le même dessin ! La perspective cavalière garde le parallélisme des arêtes : ' +
+            'deux arêtes parallèles le restent sur le papier. La perspective à point de fuite ne le ' +
+            'garde que pour les droites parallèles à la vitre. Les fuyantes, elles, se rejoignent en ' +
+            'leur point de fuite.',
         },
         {
           kind: 'historique',
           titre: 'Le premier manuel écrit de la perspective',
           text:
-            "L'expérience de Brunelleschi restait une démonstration, pas une méthode " +
-            'transmissible. C\'est l\'architecte et théoricien **Leon Battista Alberti** qui, ' +
-            'dans son traité Della Pittura (1435), couche enfin par écrit les règles précises ' +
-            'de construction de la perspective centrale — y compris le principe du point de ' +
-            'fuite que tu viens d\'étudier. Son texte permet à toute une génération de ' +
-            'peintres de la Renaissance d\'appliquer ces règles sans avoir à les redécouvrir ' +
-            'eux-mêmes par tâtonnement, comme Brunelleschi avait dû le faire. C\'est en grande ' +
-            'partie grâce à Alberti que la perspective centrale devient, en quelques ' +
-            'décennies, la norme incontournable de la peinture occidentale.',
+            "L'expérience de Brunelleschi restait une démonstration, pas une méthode qu'on peut " +
+            'transmettre. C\'est l\'architecte et savant **Leon Battista Alberti** qui écrit enfin les ' +
+            'règles précises de la perspective centrale. Il le fait dans son livre Della Pittura (1435), ' +
+            'avec le principe du point de fuite que tu viens d\'étudier. Grâce à ce texte, toute une ' +
+            'génération de peintres de la Renaissance applique ces règles. Ils n\'ont pas à les ' +
+            'redécouvrir par essais et erreurs, comme Brunelleschi. En quelques dizaines d\'années, ' +
+            'grâce surtout à Alberti, la perspective centrale devient la règle de la peinture ' +
+            'occidentale.',
           image: {
             src: '/images/historique/alberti.jpg',
             alt: 'Statue de Leon Battista Alberti',
@@ -2099,18 +2094,20 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'methode',
           label: 'Compléter un carrelage, une rangée de poteaux, placer un objet',
           items: [
-            'Un **carrelage** de carreaux carrés : les côtés qui s\'éloignent sont des fuyantes vers le point ' +
-              'de fuite F ; les lignes des rangs, parallèles à la vitre, restent horizontales. Les diagonales ' +
-              'des carreaux, parallèles entre elles, ont **leur propre point de fuite** sur la ligne d\'horizon. ' +
-              'Prolonge la diagonale d\'un carreau du 1er rang : elle coupe les fuyantes aux coins des rangs ' +
-              'suivants — on ne reporte jamais une profondeur mesurée sur le dessin.',
-            'Une **rangée de poteaux** de même hauteur : les pieds et les sommets sont sur deux fuyantes qui se ' +
-              'rejoignent au point de fuite ; chaque poteau reste vertical. Pour garder le même écart, joins le ' +
-              'sommet d\'un poteau au **milieu** du suivant (un poteau est parallèle à la vitre : son milieu reste ' +
-              'au milieu du dessin) ; cette droite touche le sol au pied du poteau d\'après.',
-            'Un **objet de face** placé plus loin (un panneau, une fenêtre) garde sa forme mais rétrécit : ses ' +
-              'coins sont sur les fuyantes issues des coins de l\'objet de devant, ses côtés restent horizontaux ' +
-              'et verticaux.',
+            'Un **carrelage** de carreaux carrés : les côtés qui s\'éloignent sont des fuyantes vers le ' +
+              'point de fuite F. Les lignes des rangs, parallèles à la vitre, restent horizontales. Les ' +
+              'diagonales des carreaux sont parallèles entre elles : elles ont **leur propre point de ' +
+              'fuite** sur la ligne d\'horizon. Prolonge la diagonale d\'un carreau du 1er rang. Elle ' +
+              'coupe les fuyantes aux coins des rangs suivants. On ne reporte jamais une profondeur ' +
+              'mesurée sur le dessin.',
+            'Une **rangée de poteaux** de même hauteur : les pieds et les sommets sont sur deux ' +
+              'fuyantes. Elles se rejoignent au point de fuite. Chaque poteau reste vertical. Pour ' +
+              'garder le même écart, joins le sommet d\'un poteau au **milieu** du suivant. Cette droite ' +
+              'touche le sol au pied du poteau d\'après. Le milieu d\'un poteau se lit facilement. Un ' +
+              'poteau est parallèle à la vitre, donc son milieu reste au milieu du dessin.',
+            'Un **objet de face** placé plus loin (un panneau, une fenêtre) garde sa forme, mais ' +
+              'rétrécit. Ses coins sont sur les fuyantes qui partent des coins de l\'objet de devant. ' +
+              'Ses côtés restent horizontaux et verticaux.',
           ],
         },
         {
@@ -2143,9 +2140,9 @@ export const geometrieDansEspace: ChapterContent = {
             ],
             freeLabels: [{ x: 8, y: 32, text: "ligne d'horizon", tone: 'ink' }],
             caption:
-              'carrelage en perspective centrale : la diagonale d\'un carreau du 1er rang (pointillé orange), ' +
-              'prolongée, passe par les coins des rangs suivants et par V, le point de fuite des diagonales ; ' +
-              'les lignes des rangs restent horizontales',
+              'carrelage en perspective centrale. Prolongée, la diagonale d\'un carreau du 1er rang ' +
+              '(pointillé orange) passe par les coins des rangs suivants. Elle passe aussi par V, le point de fuite ' +
+              'des diagonales. Les lignes des rangs restent horizontales',
           },
         },
         {
@@ -2153,10 +2150,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Perspective centrale : point de fuite',
           generatorId: 'gen105',
           description: [
-            'Construis sur une vitre quadrillée, avec la règle et l\'équerre : le point de fuite d\'une boîte, ' +
-              'le 2e rang d\'un carrelage grâce aux diagonales, le poteau suivant d\'une rangée, un panneau ' +
-              'placé plus loin sur les mêmes fuyantes — puis repère ce que la perspective centrale conserve, ' +
-              'ou non, par rapport à la cavalière.',
+            'Construis sur une vitre quadrillée, avec la règle et l\'équerre. Trouve le point de fuite ' +
+              'd\'une boîte et le 2e rang d\'un carrelage, grâce aux diagonales. Ou trouve le poteau ' +
+              'suivant d\'une rangée. Place aussi un panneau plus loin sur les mêmes fuyantes. Repère ' +
+              'enfin ce que la perspective centrale garde, ou non, par rapport à la cavalière.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 105. Perspective centrale : point de fuite »',
@@ -2172,9 +2169,9 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Ombre au soleil',
       partie: 'Perspective centrale et ombres',
       essentiel: [
-        'Au soleil, les rayons sont parallèles : la direction se lit sur un exemple déjà résolu, puis on mène par chaque point la parallèle à cette direction, jusqu\'au sol ou au premier obstacle.',
-        'Le sens compte : une direction de sens opposé projette l\'ombre du mauvais côté, et la verticale n\'est pas la direction du soleil.',
-        'Sous une lampe, les rayons partent tous de la lampe (projection centrale) : les droites qui portent les ombres de poteaux verticaux passent toutes par le pied $L_0$ de la lampe (on les prolonge au-delà du pied des poteaux).',
+        'Au soleil, les rayons sont parallèles. La direction se lit sur un exemple déjà résolu. Par chaque point, on trace ensuite la parallèle à cette direction, jusqu\'au sol ou au premier obstacle.',
+        'Le sens compte : une direction de sens opposé projette l\'ombre du mauvais côté. Et la verticale n\'est pas la direction du soleil.',
+        'Sous une lampe, les rayons partent tous de la lampe (projection centrale). Les droites qui portent les ombres de poteaux verticaux passent toutes par le pied $L_0$ de la lampe. On les prolonge au-delà du pied des poteaux.',
       ],
       enTroisPhrases: [
         'Au soleil, on dessine l\'ombre d\'un objet par une projection parallèle.',
@@ -2191,36 +2188,35 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Le soleil éclaire selon une **direction fixe**. Cette direction n\'est jamais donnée ' +
-            'numériquement. Tu dois l\'identifier à partir d\'un exemple déjà résolu (un point et ' +
-            'son ombre déjà connue), affiché sur le même dessin. Une fois cette direction ' +
-            'retrouvée, tu peux projeter n\'importe quel autre point. Le raisonnement suit ' +
-            'toujours les 4 mêmes temps.',
+            'Le soleil éclaire selon une **direction fixe**. Cette direction n\'est jamais donnée en ' +
+            'nombres. Tu la trouves grâce à un exemple déjà résolu : un point et son ombre, sur ' +
+            'le même dessin. Tu peux alors projeter n\'importe quel autre point : trouver ' +
+            'son ombre. On parle de **projection parallèle**, car tous les rayons sont parallèles. Le ' +
+            'raisonnement suit toujours les 4 mêmes temps.',
         },
         {
           kind: 'methode',
           label: 'Méthode — 4 temps',
           items: [
-            'Identifie la direction du soleil, à partir de l\'exemple déjà résolu (le point et ' +
-              'son ombre déjà connue).',
+            'Trouve la direction du soleil, à partir de l\'exemple déjà résolu (le point et son ombre ' +
+              'déjà connue).',
             'Pour chaque point à projeter, trace la droite parallèle à cette direction.',
-            'Trouve où cette droite rencontre le sol — ou le **premier** solide-obstacle placé ' +
+            'Trouve où cette droite rencontre le sol. Ou bien le **premier** solide-obstacle placé ' +
               'avant le sol, sur lequel le rayon s\'arrête.',
-            'Relie les points-ombres trouvés entre eux, pour reconstituer l\'ombre complète de ' +
-              'l\'objet.',
+            'Relie entre eux les points-ombres trouvés, pour reconstituer l\'ombre complète de l\'objet.',
           ],
         },
         {
           kind: 'astuce',
           label: 'Sur le dessin : passer par la trace au sol',
           text:
-            'Sur un dessin en perspective, le point où une droite oblique « rencontre le sol » ne se ' +
-            'lit pas tout seul : le sol est lui aussi dessiné en perspective. Pour un bâton vertical, ' +
-            'trace d\'abord **au sol**, depuis son pied, la parallèle à l\'ombre du piquet-exemple ' +
-            '(la droite qui relie le pied de l\'exemple à son ombre). Mène ensuite, depuis le sommet ' +
-            'du bâton, la parallèle à la direction du soleil. Ces deux droites sont coplanaires — ' +
-            'elles sont dans le plan vertical qui contient le bâton et la direction du soleil : leur ' +
-            'intersection est l\'ombre du sommet.',
+            'Sur un dessin en perspective, on ne voit pas tout seul le point où une droite oblique ' +
+            '« rencontre le sol ». Le sol est lui aussi dessiné en perspective. Pour un bâton vertical, ' +
+            'trace d\'abord **au sol**, depuis son pied, la parallèle à l\'ombre du piquet-exemple. Cette ' +
+            'droite au sol s\'appelle la trace au sol du bâton. Trace ensuite, depuis le sommet du bâton, ' +
+            'la parallèle à la direction du soleil. Ces deux droites sont coplanaires : elles sont dans ' +
+            'le plan vertical qui contient le bâton et la direction du soleil. Leur intersection est ' +
+            'l\'ombre du sommet.',
         },
         { kind: 'subheading', text: 'Le piège central — confondre la verticale et la vraie direction oblique' },
         {
@@ -2256,11 +2252,10 @@ export const geometrieDansEspace: ChapterContent = {
           kind: 'piege',
           label: 'Le sens compte, pas seulement la direction',
           text:
-            'Une direction de sens **opposé** à la vraie direction du soleil reste ' +
-            'mathématiquement parallèle à elle ! Mais elle projette l\'ombre du mauvais côté du ' +
-            'piquet — elle est donc rejetée, exactement comme la confusion avec la verticale. Ce ' +
-            'n\'est pas un simple test de parallélisme : ici, la vérification est **sensible au ' +
-            'sens**, pas seulement à la direction.',
+            'Une direction de sens **opposé** à la vraie direction du soleil reste parallèle à elle ! ' +
+            'Mais elle projette l\'ombre du mauvais côté du piquet. Elle est donc refusée, exactement ' +
+            'comme la confusion avec la verticale. Ce n\'est pas un simple test de parallélisme. Ici, la ' +
+            'vérification tient compte du **sens**, pas seulement de la direction.',
         },
         {
           kind: 'illustration',
@@ -2293,7 +2288,7 @@ export const geometrieDansEspace: ChapterContent = {
               { x: 216, y: 185, text: 'ombre reconstituée', tone: 'good' },
             ],
             caption:
-              'même direction pour les deux piquets → deux points-ombres → reliés (vert), ils ' +
+              'même direction pour les deux piquets → deux points-ombres. Reliés (en vert), ils ' +
               'reconstituent l\'ombre complète de la barre',
           },
         },
@@ -2302,16 +2297,16 @@ export const geometrieDansEspace: ChapterContent = {
           badge: 'objet à 2 points',
           formula: 'Une barre rigide relie le sommet de deux piquets plantés dans le sol. Reconstitue son ombre complète.',
           steps: [
-            { tag: '1 — direction', text: 'identifiée depuis l\'exemple déjà résolu affiché sur le même dessin.' },
+            { tag: '1 — direction', text: 'trouvée grâce à l\'exemple déjà résolu, sur le même dessin.' },
             {
               tag: '2 — piquet 1',
-              text: 'droite parallèle à la direction du soleil depuis le sommet du piquet 1 → rencontre le sol au premier point-ombre.',
+              text: 'depuis le sommet du piquet 1, droite parallèle à la direction du soleil → elle rencontre le sol au premier point-ombre.',
             },
             { tag: '3 — piquet 2', text: 'même construction, même direction, depuis le sommet du piquet 2 → second point-ombre.' },
           ],
           result: {
             tag: '4 — reconstitution',
-            text: 'le segment qui relie les deux points-ombres est l\'ombre complète de la barre — jamais l\'ombre de chaque piquet pris isolément.',
+            text: 'le segment qui relie les deux points-ombres est l\'ombre complète de la barre. Ce n\'est jamais l\'ombre de chaque piquet pris à part.',
           },
         },
         {
@@ -2319,14 +2314,14 @@ export const geometrieDansEspace: ChapterContent = {
           label: '3 variantes du même raisonnement',
           text: 'Le même raisonnement en 4 temps se décline en 3 variantes, selon ce que donne l\'énoncé.',
           items: [
-            '**Un seul piquet, sol plat** — un seul point à projeter, sélection directe.',
-            '**Avec obstacles** — la direction n\'est confirmée qu\'une seule fois pour toute la ' +
-              'scène. On projette le sommet du bâton : le rayon s\'arrête au **premier** ' +
-              'solide-obstacle qu\'il rencontre, et l\'ombre se forme sur lui. Si aucun obstacle ' +
-              'n\'est sur son trajet, l\'ombre atteint le sol, comme sans obstacle.',
-            '**Direction inconnue** — il faut d\'abord déduire la direction elle-même, à partir ' +
-              'd\'un sommet réel du solide et de son ombre déjà connue. Ensuite seulement, tu ' +
-              'projettes les autres sommets.',
+            '**Un seul piquet, sol plat** — un seul point à projeter, choix direct.',
+            '**Avec obstacles** — la direction n\'est confirmée qu\'une fois pour toute la scène. On ' +
+              'projette le sommet du bâton. Le rayon s\'arrête au **premier** solide-obstacle qu\'il ' +
+              'rencontre, et l\'ombre se forme sur lui. Si aucun obstacle n\'est sur son trajet, l\'ombre ' +
+              'atteint le sol, comme sans obstacle.',
+            '**Direction inconnue** — il faut d\'abord trouver la direction elle-même. Pour cela, ' +
+              'utilise un sommet réel du solide et son ombre déjà connue. Ensuite seulement, tu projettes les ' +
+              'autres sommets.',
           ],
         },
         {
@@ -2335,14 +2330,14 @@ export const geometrieDansEspace: ChapterContent = {
           blocks: [
             { kind: 'para', text: 'Deux poteaux verticaux $[AA\']$ et $[BB\']$ sont plantés dans un sol plan, aux pieds $A$ et $B$. ' +
               'Les rayons du soleil sont tous parallèles. L\'ombre du poteau $[AA\']$ est dans le plan ' +
-              '$\\pi_A$ qui contient le poteau et le rayon issu de $A\'$ ; de même, celle de $[BB\']$ est dans ' +
-              'le plan $\\pi_B$ qui contient le poteau et le rayon issu de $B\'$.' },
-            { kind: 'para', text: 'Le poteau $(AA\')$ et le rayon issu de $A\'$ sont deux droites sécantes de $\\pi_A$ ; elles sont ' +
-              'parallèles au poteau $(BB\')$ (deux verticales) et au rayon issu de $B\'$, deux droites de ' +
-              '$\\pi_B$. Par le critère de la section 7, $\\pi_A$ et $\\pi_B$ sont parallèles (ou confondus).' },
+              '$\\pi_A$ qui contient le poteau et le rayon qui part de $A\'$. De même, celle de $[BB\']$ est ' +
+              'dans le plan $\\pi_B$ du poteau et du rayon qui part de $B\'$.' },
+            { kind: 'para', text: 'Le poteau $(AA\')$ et le rayon qui part de $A\'$ sont deux droites sécantes de $\\pi_A$. ' +
+              'Elles sont parallèles au poteau $(BB\')$ (deux verticales) et au rayon qui part de $B\'$, deux ' +
+              'droites de $\\pi_B$. Par le critère du point 7, $\\pi_A$ et $\\pi_B$ sont parallèles (ou confondus).' },
             { kind: 'para', text: 'Le sol coupe ces deux plans parallèles suivant les droites qui portent les ombres. Par la ' +
-              'propriété 1 de la section 5, ces droites sont **parallèles** (ou confondues, si les deux ' +
-              'poteaux sont dans un même plan de rayons).' },
+              'propriété 1 du point 5, ces droites sont **parallèles**. Elles peuvent aussi être confondues, ' +
+              'si les deux poteaux sont dans un même plan de rayons.' },
           ],
         },
         {
@@ -2350,12 +2345,12 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Pour aller plus loin — l\'ombre d\'une lampe',
           items: [
             'Une lampe éclaire depuis un **point** : ses rayons ne sont plus parallèles, ils partent ' +
-              'tous de la lampe. C\'est une **projection centrale**, comme la perspective des sections ' +
-              '10 et 11, où les rayons partent de l\'œil.',
+              'tous de la lampe. C\'est une **projection centrale**, comme la perspective des points 10 ' +
+              'et 11, où les rayons partent de l\'œil.',
             'Conséquence visible : au soleil, les ombres de piquets verticaux sont parallèles entre ' +
-              'elles ; sous un lampadaire, elles partent dans des directions différentes. Les droites ' +
-              'qui les portent passent toutes par le pied du lampadaire (on les prolonge au-delà du ' +
-              'pied des piquets) ; les ombres elles-mêmes partent du côté opposé et ne l\'atteignent jamais.',
+              'elles. Sous un lampadaire, elles partent dans des directions différentes. Les droites qui ' +
+              'les portent passent toutes par le pied du lampadaire (on les prolonge au-delà du pied des ' +
+              'piquets). Les ombres elles-mêmes partent du côté opposé et ne l\'atteignent jamais.',
           ],
         },
         {
@@ -2363,64 +2358,64 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'ombre-soleil-lampe-widget',
           label: 'Manipule toi-même : soleil ou lampe ?',
           caption:
-            'Éclaire trois piquets par le soleil, puis par une lampe. Au soleil, les rayons ' +
-            'sont parallèles : les ombres le sont aussi, et chacune est proportionnelle à ' +
-            'la hauteur de son piquet (c\'est une projection parallèle). Avec une lampe, les ' +
-            'rayons partent d\'un même point : les droites qui portent les ombres passent par ' +
-            'le pied de la lampe (c\'est une projection centrale). Si la lampe est plus basse qu\'un ' +
-            'piquet, l\'ombre de ce piquet ne s\'arrête jamais.',
+            'Éclaire trois piquets par le soleil, puis par une lampe. Au soleil, les rayons sont ' +
+            'parallèles : les ombres le sont aussi. Chacune est proportionnelle à la hauteur de son ' +
+            'piquet (c\'est une projection parallèle). Avec une lampe, les rayons partent d\'un même ' +
+            'point. Les droites qui portent les ombres passent par le pied de la lampe (c\'est une ' +
+            'projection centrale). Si la lampe est plus basse qu\'un piquet, l\'ombre de ce piquet ne ' +
+            's\'arrête jamais.',
         },
         {
           kind: 'methode',
           label: 'Méthode — construire une ombre à la lampe',
           items: [
-            'Repère la lampe L et son **pied** L₀, le point du sol situé juste en dessous de la lampe.',
+            'Repère la lampe L et son **pied** L₀ : le point du sol situé juste en dessous de la lampe.',
             'Pour le sommet S d\'un objet vertical, trace le rayon qui part de L et passe par S.',
             'Trace la **trace au sol** : la droite qui part de L₀ et passe par le pied de l\'objet. Le ' +
-              'rayon et la trace sont dans le même plan vertical : leur intersection est l\'ombre de S, ' +
+              'rayon et la trace sont dans le même plan vertical. Leur intersection est l\'ombre de S, ' +
               'du côté opposé à la lampe.',
-            'Si l\'ombre rencontre un mur vertical, elle y monte **verticalement**, à partir du point où ' +
-              'la trace au sol touche le pied du mur, jusqu\'au rayon issu de L.',
-            'Pour **retrouver la lampe** : prolonge deux ombres au-delà du pied de leur poteau, elles se ' +
-              'coupent en L₀ ; la lampe L est à la verticale de L₀, sur les rayons qui joignent chaque ombre ' +
-              'au sommet de son poteau.',
+            'Si l\'ombre rencontre un mur vertical, elle y monte **verticalement**. Elle part du point ' +
+              'où la trace au sol touche le pied du mur. Elle monte jusqu\'au rayon qui part de L.',
+            'Pour **retrouver la lampe** : prolonge deux ombres au-delà du pied de leur poteau. Elles se ' +
+              'coupent en L₀. La lampe L est à la verticale de L₀. Elle est sur les rayons qui joignent ' +
+              'chaque ombre au sommet de son poteau.',
           ],
         },
         {
           kind: 'exempleLibre',
           label: 'Démonstration — sous une lampe, les droites des ombres passent par L₀',
           blocks: [
-            { kind: 'para', text: 'La lampe $L$ éclaire un sol plan ; $L_0$ est le point du sol situé à la verticale de $L$. Un ' +
+            { kind: 'para', text: 'La lampe $L$ éclaire un sol plan. $L_0$ est le point du sol situé à la verticale de $L$. Un ' +
               'poteau vertical $[AA\']$ a son pied $A$ sur le sol, ailleurs qu\'en $L_0$.' },
             { kind: 'para', text: 'Les droites $(LL_0)$ et $(AA\')$ sont deux verticales distinctes, donc parallèles : elles ' +
-              'déterminent un plan vertical $\\pi$. Ce plan contient $L$ et $A\'$, donc le rayon $(LA\')$ et ' +
-              'l\'ombre $S$ du sommet $A\'$, au bout de ce rayon.' },
-            { kind: 'para', text: '$\\pi$ coupe le sol suivant une droite, qui contient les points $A$, $L_0$ et $S$, tous dans ' +
-              '$\\pi$ et sur le sol. La droite qui porte l\'ombre $[AS]$ passe donc par $L_0$ — pour chaque ' +
-              'poteau : les droites des ombres passent toutes par le pied de la lampe.' },
+              'déterminent un plan vertical $\\pi$. Ce plan contient $L$ et $A\'$, donc le rayon $(LA\')$. Il ' +
+              'contient aussi l\'ombre $S$ du sommet $A\'$, au bout de ce rayon.' },
+            { kind: 'para', text: '$\\pi$ coupe le sol suivant une droite. Elle contient les points $A$, $L_0$ et $S$, qui sont ' +
+              'tous dans $\\pi$ et sur le sol. La droite qui porte l\'ombre $[AS]$ passe donc par $L_0$. C\'est ' +
+              'vrai pour chaque poteau : les droites des ombres passent toutes par le pied de la lampe.' },
           ],
         },
         {
           kind: 'piege',
           label: 'Ne pas tracer les ombres parallèles',
           text:
-            'Sous une lampe, les ombres de deux poteaux ne sont **pas** parallèles, même si elles en ont ' +
-            'l\'air sur un petit dessin : leurs droites se coupent au pied L₀ de la lampe. Et la trace au sol ' +
-            'part de L₀, pas du point L dessiné en haut du mât.',
+            'Sous une lampe, les ombres de deux poteaux ne sont **pas** parallèles. Elles peuvent en ' +
+            'avoir l\'air sur un petit dessin. Leurs droites se coupent au pied L₀ de la lampe. Et la trace au ' +
+            'sol part de L₀, pas du point L dessiné en haut du mât.',
         },
         {
           kind: 'application',
           titre: 'Calculer l\'ombre portée d\'un panneau solaire avant de l\'installer',
           text:
-            'Avant d\'installer des panneaux solaires sur un toit ou au sol, les ingénieurs ' +
-            'doivent vérifier qu\'aucun panneau ne projette d\'ombre sur son voisin aux heures ' +
-            'où le soleil est bas — sinon ce voisin perd une partie de sa production ' +
-            'd\'électricité. Ce calcul est EXACTEMENT celui de cette section : connaissant la ' +
-            'direction du soleil à un instant donné (son azimut et sa hauteur, qui varient ' +
-            'selon l\'heure, la date et la latitude) et la hauteur de chaque panneau, on ' +
-            'projette son sommet au sol pour connaître la longueur et la position de son ' +
-            'ombre. C\'est ce calcul qui fixe l\'espacement minimal entre deux rangées de ' +
-            'panneaux sur une grande installation solaire.',
+            'Avant d\'installer des panneaux solaires sur un toit ou au sol, les ingénieurs font une ' +
+            'vérification. Aucun panneau ne doit faire d\'ombre à son voisin quand le soleil est bas. ' +
+            'Sinon, ce voisin produit moins d\'électricité. Ce calcul est **exactement** celui de ce ' +
+            'point. On connaît la direction du soleil à un instant donné : son azimut (sa direction sur ' +
+            'l\'horizon) et sa hauteur. Ces deux valeurs changent selon l\'heure, la date et la latitude ' +
+            '(la position nord-sud sur la Terre). On connaît aussi la hauteur de chaque panneau. On ' +
+            'projette alors son sommet au sol pour connaître la longueur et la position de son ombre. ' +
+            'C\'est ce calcul qui fixe l\'espacement minimal entre deux rangées de panneaux, sur une ' +
+            'grande installation solaire.',
           domaines: ['Énergie', 'Ingénierie'],
           image: {
             src: '/images/application/panneaux-solaires.jpg',
@@ -2446,10 +2441,10 @@ export const geometrieDansEspace: ChapterContent = {
                 { x: 100, y: 125, text: 'soleil bas (≈20°)', tone: 'ink' },
               ],
               caption:
-                "Avec le soleil bas (hauteur ≈ 20°), l'ombre du sommet du panneau 1 s'étend " +
-                "loin au sol : le panneau 2 ne peut commencer qu'à partir de là, sous peine " +
-                "d'être lui-même à l'ombre une partie de la journée — exactement la " +
-                'projection vue dans cette section, appliquée à fixer un espacement minimal.',
+                "Avec le soleil bas (hauteur ≈ 20°), l'ombre du sommet du panneau 1 s'étend loin au " +
+                "sol. Le panneau 2 ne peut commencer qu'à partir de là. Sinon, il serait lui-même à " +
+                "l'ombre une partie de la journée. C'est la projection vue dans ce point, utilisée " +
+                'pour fixer un espacement minimal.',
             },
           ],
         },
@@ -2458,11 +2453,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Ombre au soleil',
           generatorId: 'gen41',
           description: [
-            'Retrouve la direction de la lumière à partir d\'un exemple déjà résolu. Projette ' +
-              'ensuite un ou plusieurs points pour reconstituer une ombre — au sol, ou sur le ' +
-              'premier solide-obstacle que le rayon rencontre. Construis enfin l\'ombre d\'un ' +
-              'solide posé au sol (cube, caisse ou pyramide) à partir de l\'ombre d\'une arête ' +
-              'ou d\'un piquet, puis trace son contour.',
+            'Retrouve la direction de la lumière à partir d\'un exemple déjà résolu. Projette ensuite un ' +
+              'ou plusieurs points pour reconstituer une ombre. Elle est au sol, ou sur le premier ' +
+              'solide-obstacle que le rayon rencontre. Construis enfin l\'ombre d\'un solide posé au sol : ' +
+              'cube, caisse ou pyramide. Pars de l\'ombre d\'une arête ou d\'un piquet. Trace ensuite son contour.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 41. Ombre au soleil »',
@@ -2472,9 +2466,10 @@ export const geometrieDansEspace: ChapterContent = {
           title: 'Ombre à la lampe : projection centrale',
           generatorId: 'gen106',
           description: [
-            'Les rayons partent tous de la lampe. Construis l\'ombre d\'un poteau, d\'un cube ou d\'un pavé, ' +
-              'ou d\'un poteau dont l\'ombre monte sur un mur, grâce au rayon issu de la lampe et à la trace ' +
-              'au sol qui passe par le pied de la lampe — ou retrouve la lampe à partir de deux ombres.',
+            'Les rayons partent tous de la lampe. Construis l\'ombre d\'un poteau, d\'un cube ou d\'un ' +
+              'pavé, ou d\'un poteau dont l\'ombre monte sur un mur. Utilise le rayon qui part de la lampe, ' +
+              'et la trace au sol qui passe par son pied. Ou retrouve la lampe à partir de deux ' +
+              'ombres.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 106. Ombre à la lampe : projection centrale »',
@@ -2490,7 +2485,7 @@ export const geometrieDansEspace: ChapterContent = {
       titreCourt: 'Révision : vrai ou faux',
       partie: 'Perspective centrale et ombres',
       essentiel: [
-        'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, dans l\'ordre des sections ; le détective d\'erreurs traque la ligne fausse d\'une copie.',
+        'Le quiz vrai/faux reprend tout le chapitre en 7 thèmes, dans l\'ordre des points. Le détective d\'erreurs cherche la ligne fausse d\'une copie.',
       ],
       enTroisPhrases: [
         'Ce point reprend tout le chapitre de géométrie dans l\'espace.',
@@ -2506,26 +2501,26 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un quiz vrai/faux qui couvre tout le chapitre, en 7 thèmes qui suivent l\'ordre des ' +
-            'sections : perspective cavalière, plans et positions de deux droites, position d\'une ' +
-            'droite par rapport à un plan, plans/parallélisme/point de percée, section plane, ' +
-            'perspective centrale, ombres au soleil et à la lampe. Contrairement au chapitre sur les droites et ' +
-            'cercles du plan, aucune affirmation ne porte sur une coordonnée numérique : elles ' +
-            'testent les définitions et le raisonnement géométrique — jamais un calcul chiffré. ' +
-            'Le quiz se trouve dans l\'onglet Réviser (synthèse).',
+            'Un quiz vrai/faux couvre tout le chapitre, en 7 thèmes qui suivent l\'ordre des points. ' +
+            'Les thèmes : perspective cavalière ; plans et positions de deux droites ; position d\'une ' +
+            'droite par rapport à un plan. Puis : plans, parallélisme et point de percée ; section ' +
+            'plane ; perspective centrale ; ombres au soleil et à la lampe. Contrairement au chapitre ' +
+            'sur les droites et cercles du plan, aucune affirmation ne porte sur une coordonnée. Elles ' +
+            'testent les définitions et le raisonnement géométrique, jamais un calcul. Le quiz se trouve ' +
+            'dans l\'onglet Réviser (synthèse).',
         },
         {
           kind: 'entrainement',
           title: "Détective d'erreurs : géométrie dans l'espace",
           generatorId: 'gen107',
           description: [
-            'Un élève a travaillé sur un solide dessiné en perspective cavalière — position de ' +
-              'trois paires de droites, données qui déterminent un plan, remarques pour construire ' +
-              'une section, démonstration que deux plans sont parallèles, ou dessin d\'un pavé —, ' +
-              'mais une ligne de sa copie est fausse : croisement des traits pris pour un point ' +
-              'commun, trois points alignés, segment tracé sur une face qui ne contient qu\'un des ' +
-              'deux points, droite témoin hors du plan, fuyante non réduite ou mal inclinée… ' +
-              'Trouve la ligne, nomme l\'erreur et corrige-la.',
+            'Un élève a travaillé sur un solide dessiné en perspective cavalière. Il a étudié la position ' +
+              'de trois paires de droites, ou des données qui déterminent un plan. Ou bien il a construit ' +
+              'une section, prouvé que deux plans sont parallèles, ou dessiné un pavé. Mais une ligne de ' +
+              'sa copie est fausse. Ce peut être un croisement des traits pris pour un point commun, ou ' +
+              'trois points alignés. Ce peut être un segment tracé sur une face qui ne contient qu\'un des ' +
+              'deux points. Ou encore une droite témoin hors du plan, une fuyante non réduite ou mal ' +
+              'inclinée… Trouve la ligne, nomme l\'erreur et corrige-la.',
           ],
           chantier: '4e',
           whereLabel: "4e → « 107. Détective d'erreurs : géométrie dans l'espace »",
@@ -2561,7 +2556,7 @@ export const geometrieDansEspace: ChapterContent = {
       {
         title: 'Critères de parallélisme',
         formulas: [
-          { text: 'Unicité : par un point donné, une seule parallèle à une droite donnée' },
+          { text: 'Une seule parallèle : par un point donné, une seule parallèle à une droite donnée' },
           {
             text: 'Droite ∥ plan : $d \\parallel \\alpha$',
             condition: 'si $d \\parallel$ une droite de $\\alpha$ et si un point de $d$ n\'est pas dans $\\alpha$ (sinon $d$ est incluse)',
@@ -2605,7 +2600,7 @@ export const geometrieDansEspace: ChapterContent = {
           { text: 'Résultat : toujours un seul polygone fermé' },
           {
             text: 'Point auxiliaire : intersection d\'une droite du plan de coupe et d\'une droite du plan de la face visée',
-            condition: 'les deux droites dans une même face, et un point NOUVEAU',
+            condition: 'les deux droites dans une même face, et un point **nouveau**',
           },
           { text: 'Parallélépipède : deux faces opposées → deux côtés de section parallèles' },
         ],
@@ -2649,54 +2644,55 @@ export const geometrieDansEspace: ChapterContent = {
 
   recap: {
     items: [
-      'Perspective cavalière — $x$ et $z$ restent à l\'échelle réelle. $y$ part en diagonale à ' +
+      'Perspective cavalière — $x$ et $z$ restent à l\'échelle réelle. $y$ part en biais à ' +
         '$45^\\circ$, réduit de moitié. On ne lit jamais une longueur en profondeur à la règle sur le ' +
-        'dessin. La perspective centrale (point de fuite) est plus réaliste, mais elle ne conserve le ' +
-        'parallélisme que des droites parallèles à la vitre — plus lourde à main levée.',
-      'Dessiner en cavalière — face avant en vraie grandeur ; depuis chaque sommet, une fuyante à ' +
-        '$45^\\circ$ dont on mesure à la règle la moitié de la profondeur (jamais « un carreau en ' +
-        'diagonale » par centimètre) ; pied de la hauteur d\'une pyramide au croisement des diagonales ' +
-        'de sa base ; arêtes cachées en pointillés.',
+        'dessin. La perspective centrale (point de fuite) est plus réaliste. Mais elle ne garde le ' +
+        'parallélisme que pour les droites parallèles à la vitre. Elle est aussi plus longue à faire ' +
+        'à main levée.',
+      'Dessiner en cavalière — face avant en vraie grandeur. Depuis chaque sommet, une fuyante à ' +
+        '$45^\\circ$ : on mesure à la règle la moitié de la profondeur. Jamais « un carreau en ' +
+        'diagonale » par centimètre. Pied de la hauteur d\'une pyramide au croisement des diagonales ' +
+        'de sa base. Arêtes cachées en pointillés.',
       'Déterminer un plan — 4 façons équivalentes : 3 points non alignés, ou une droite + un ' +
-        'point extérieur, ou 2 droites sécantes, ou 2 droites parallèles distinctes. Jamais une ' +
+        'point extérieur. Ou 2 droites sécantes, ou 2 droites parallèles distinctes. Jamais une ' +
         'équation.',
       'Deux droites — sécantes ou parallèles (toujours coplanaires), ou **gauches** (aucun plan ' +
         'commun). C\'est un troisième cas, impossible dans le plan. Un croisement des traits sur le ' +
         'dessin n\'est jamais un point commun : il faut le prouver.',
-      'Position droite/plan — 3 questions, toujours dans le même ordre : les 2 points sont-ils ' +
-        'dans le plan ? La droite est-elle parallèle à une droite du plan ? Sinon, c\'est sécant. Le plan ' +
-        'reste toujours infini — jamais limité au solide dessiné.',
+      'Position droite/plan — 3 questions, toujours dans le même ordre. Les 2 points sont-ils dans ' +
+        'le plan ? La droite est-elle parallèle à une droite du plan ? Sinon, elle est sécante. Le ' +
+        'plan reste toujours infini, jamais limité au solide dessiné.',
       'Deux plans — parallèles, confondus (deux noms pour un même plan), ou sécants suivant une ' +
-        'droite entière (jamais un point isolé), trouvée par deux points communs ou par un point ' +
-        'commun et sa direction. ' +
-        'Trois plans sécants deux à deux donnent des droites d\'intersection sécantes en un même ' +
-        'point, parallèles entre elles, ou confondues (une droite commune).',
-      'Parallélisme — toujours ramené à une comparaison de directions : droite $\\parallel$ droite ' +
+        'droite entière (jamais un point isolé). On trouve cette droite par deux points communs, ou ' +
+        'par un point commun et sa direction. Trois plans sécants deux à deux donnent des droites ' +
+        'd\'intersection sécantes en un même point, parallèles, ou confondues.',
+      'Parallélisme — toujours ramené à une comparaison de directions. Droite $\\parallel$ droite ' +
         'd\'un plan, ou 2 droites sécantes d\'un plan $\\parallel$ 2 droites de l\'autre.',
-      'Démontrer un parallélisme — la droite témoin doit être **dans** le plan ; on prouve chaque ' +
-        'parallélisme de deux droites dans une figure plane : côtés opposés d\'un parallélogramme, ' +
-        'droite des milieux, milieux de deux côtés opposés d\'un parallélogramme.',
-      'Point de percée — construis un plan auxiliaire qui contient la droite et qui est sécant ' +
-        'au plan cible. Le point cherché devient alors une simple intersection 2D, dans ce plan ' +
-        'auxiliaire. Jamais le croisement de la droite et d\'une arête sur le dessin : elles sont ' +
+      'Démontrer un parallélisme — la droite témoin doit être **dans** le plan. On prouve chaque ' +
+        'parallélisme de deux droites dans une figure plane. Pense aux côtés opposés d\'un ' +
+        'parallélogramme, à la droite des milieux, aux milieux de deux côtés opposés d\'un ' +
+        'parallélogramme.',
+      'Point de percée — construis un plan auxiliaire qui contient la droite et qui coupe le plan ' +
+        'donné. Le point cherché devient alors une simple intersection 2D, dans ce plan auxiliaire. ' +
+        'Ce n\'est jamais le croisement de la droite et d\'une arête sur le dessin : elles sont ' +
         'souvent gauches.',
-      'Section plane — un solide convexe coupé donne toujours un unique polygone fermé. Chaque ' +
-        'face traversée fournit exactement 2 sommets. Segment direct si les 2 points d\'une face ' +
-        'sont déjà connus ; sinon, construis un point auxiliaire par intersection de deux droites ' +
+      'Section plane — un solide convexe coupé donne toujours un seul polygone fermé. Chaque face ' +
+        'traversée fournit exactement 2 sommets. Segment direct si les 2 points d\'une face sont ' +
+        'déjà connus. Sinon, construis un point auxiliaire par intersection de deux droites ' +
         'coplanaires (ou, sur un parallélépipède, par une parallèle).',
-      'Perspective centrale — un dispositif d\'abord (la fenêtre de Dürer, vision monoculaire à ' +
-        'travers une vitre quadrillée), puis un principe : des horizontales parallèles qui ' +
-        's\'éloignent (les fuyantes) convergent vers un même point de fuite, sur la ligne d\'horizon ; ' +
-        'chaque direction a le sien. Les verticales et ' +
-        'les droites parallèles à la vitre restent parallèles ; seules les fuyantes convergent.',
-      'Ombre au soleil — la direction n\'est jamais donnée en nombres : tu la déduis d\'un ' +
-        'exemple déjà résolu. La projection est toujours oblique, jamais verticale. Elle est ' +
-        'sensible au sens, pas seulement à la direction. Relie les points-ombres pour ' +
-        'reconstituer l\'ombre complète.',
-      'Ombre à la lampe — les rayons partent tous de la lampe $L$ (projection centrale). L\'ombre du ' +
-        'sommet d\'un poteau est à l\'intersection du rayon issu de $L$ et de la trace au sol issue du ' +
-        'pied $L_0$ ; les droites qui portent les ombres passent toutes par $L_0$, et les ombres ne sont ' +
-        'pas parallèles.',
+      'Perspective centrale — d\'abord un dispositif : la fenêtre de Dürer, vision monoculaire à ' +
+        'travers une vitre quadrillée. Puis un principe : des horizontales parallèles qui ' +
+        's\'éloignent (les fuyantes) se rejoignent en un même point de fuite. Ce point est sur la ' +
+        'ligne d\'horizon. Chaque direction a le sien. Les verticales et les droites parallèles à la vitre ' +
+        'restent parallèles. Seules les fuyantes se rejoignent.',
+      'Ombre au soleil — la direction n\'est jamais donnée en nombres : tu la trouves grâce à un ' +
+        'exemple déjà résolu. La projection est toujours oblique, jamais verticale. Elle tient ' +
+        'compte du sens, pas seulement de la direction. Relie les points-ombres pour reconstituer ' +
+        'l\'ombre complète.',
+      'Ombre à la lampe — les rayons partent tous de la lampe $L$ (projection centrale). L\'ombre ' +
+        'du sommet d\'un poteau est sur le rayon qui part de $L$. Elle est aussi sur la trace au sol, ' +
+        'qui part du pied $L_0$. Les droites qui portent les ombres passent toutes par $L_0$. Les ' +
+        'ombres ne sont donc pas parallèles.',
     ],
     checklist: {
       label: 'Avant de rendre ta copie',
@@ -2708,20 +2704,20 @@ export const geometrieDansEspace: ChapterContent = {
         'Ai-je confondu la projection verticale avec la vraie direction oblique du soleil ?',
         'Ai-je tenté un segment direct sur une face qui n\'avait qu\'un seul point de section ' +
           'connu ?',
-        'Le point d\'intersection que j\'ai trouvé peut-il légitimement tomber en dehors du ' +
-          'solide dessiné ?',
-        'Ma droite témoin est-elle bien une droite **du** plan, et pas seulement une parallèle ' +
-          'quelconque ?',
-        'Sous une lampe, ma trace au sol part-elle bien du pied $L_0$, et pas du point $L$ dessiné en ' +
-          'haut du mât ?',
+        'Ai-je bien accepté que le point d\'intersection puisse tomber en dehors du solide ' +
+          'dessiné ?',
+        'Ma droite témoin est-elle bien une droite **du** plan, et pas seulement n\'importe ' +
+          'quelle parallèle ?',
+        'Sous une lampe, ma trace au sol part-elle bien du pied $L_0$, et pas du point $L$ en haut ' +
+          'du mât ?',
       ],
     },
     forward:
-      'Un même réflexe traverse tout le chapitre : ramener une question 3D à une comparaison de ' +
-      'directions, ou à une intersection 2D dans un plan bien choisi. Identifie toujours la ' +
-      'position relative avant de calculer quoi que ce soit. Décompose une construction complexe ' +
-      'en étapes vérifiables, une à une. Et ne confonds jamais l\'intuition visuelle avec la vraie ' +
-      'propriété géométrique.',
+      'Un même réflexe sert dans tout le chapitre. On ramène une question 3D à une comparaison de ' +
+      'directions, ou à une intersection 2D dans un plan bien choisi. Trouve toujours la position ' +
+      'des objets l\'un par rapport à l\'autre avant de calculer quoi que ce soit. Découpe une ' +
+      'construction compliquée en étapes que tu peux vérifier, une à une. Et ne confonds jamais ce ' +
+      'que tu crois voir avec la vraie propriété géométrique.',
     entrainement: {
       kind: 'entrainement',
       title: "Géométrie dans l'espace — quiz vrai/faux",
@@ -2734,4 +2730,5 @@ export const geometrieDansEspace: ChapterContent = {
       whereLabel: "4e → « 66. Géométrie dans l'espace — quiz vrai/faux »",
     },
   },
+  lexique: lexiqueGeometrieDansEspace,
 }

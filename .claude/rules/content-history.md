@@ -6855,3 +6855,31 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   angle intérieur) ; formes « quelconque », « sans ambiguïté », « ambiguïté » rattachées à « triangle quelconque » et
   « cas ambigu » (mots de la liste noire gardés comme vrais mots du cours). Thème de vocabulaire `trigonometrie`
   ajouté à `vocabulaire-cours.json` (35 mots, réutilisable pour la 5e « Trigonométrie »), sans radian.
+
+- **4e, Chapitre 8 — Géométrie dans l'espace** (`geometrie-dans-espace`) : **français simple + mots du cours**
+  (01/12/2026, lot « les 6 chapitres de 4e restants »). Mesures avant → après (`controle-lisibilite`) : 17,0 → 11,7 mots
+  par phrase ; phrases de plus de 20 mots 29,9 % (227 / 760) → 0,1 % (1 / 1 153) ; plus de 25 mots 16,8 % → 0 % (aucune
+  exception) ; plus de 35 mots 5,5 % → 0 % ; mots de manuel 30 → 0 hors lexique ; 12 946 → 13 455 mots (+ 3,9 %).
+  Textes seulement (`structure.mjs` : mêmes ids, 215 unités, blocs, cartes, figures, ateliers, formules bloc par bloc,
+  aucun nombre retiré ni ajouté ; seuls écarts non textuels voulus : labels « La droite témoin doit être dans le plan »
+  et « Un point auxiliaire doit être un point nouveau », condition du formulaire « un point **nouveau** » — majuscules
+  d'insistance retirées). Badges et labels d'exemples inchangés ; `enTroisPhrases` inchangées.
+- Choix : « section n », « sections 10 et 11 », « cette section » → « point n », « points 10 et 11 », « ce point » (la
+  « section » plane garde son nom) ; « unicité » → « par un point, il ne passe qu'une seule parallèle » (méthode
+  « **Une seule parallèle** », démonstrations, formulaire) ; « quelconques » → « jamais placées n'importe comment » ;
+  « plan transversal » → « un plan qui traverse le solide » ; « strictement parallèles » → « parallèles, à la même
+  distance partout » ; « converger » → « se rejoindre » ; « détermine » au sens de « trouve » → « trouve » (« déterminer »
+  ne garde que le sens « fixer un plan », au lexique) ; « mener la parallèle », « issu de » → « tracer la parallèle qui
+  passe par », « qui part de » ; « auxiliaire » GARDÉ dans « plan auxiliaire » / « point auxiliaire » (vocabulaire des
+  générateurs gen40, gen102), expliqué sur place (« un plan en plus, qui sert d'outil ») et au lexique ; majuscules
+  d'insistance (DANS, NOUVEAU, CHAQUE, EXACTEMENT) → gras minuscule. Ajouts d'explication courts : convention, vraie
+  grandeur, fuyante, parallélépipède, superposable, sécantes (point 2), déterminer, coplanaires, percer, incluse,
+  droite d'intersection, par l'absurde, sécants deux à deux, concourantes, critère, droite témoin, faîtage, convexe,
+  section, œilleton, binoculaire, projection parallèle, trace au sol, azimut et latitude (« Dans la vraie vie »).
+  Thème de vocabulaire `espace` ajouté à `vocabulaire-cours.json` (28 mots).
+- **Lexique** : `src/content/lexiques/4e/geometrie-dans-espace.ts`, 46 mots (perspective cavalière … trace au sol) ;
+  `pasDans` pour « confondu » (« Ai-je confondu », sens de « confondre ») et « percer » (« percé d'un trou » de
+  l'historique : le repérage ignore les accents). « gauche » au singulier (arête avant gauche,
+  sommet arrière-bas-gauche) n'est pas une forme de « droites gauches ». Vérifié (build de production, Playwright,
+  iPhone 13) au point 3 : mots soulignés, bulle « sécant » avec « Revoir le point 2 », 46 mots dans Réviser, progression
+  et cartes « Teste-toi » conservées, 0 erreur console, `scrollWidth` = largeur.
