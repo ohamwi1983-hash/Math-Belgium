@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueNombresComplexes } from '../../lexiques/6e-6h/nombres-complexes'
 
 const PI = Math.PI
 const deg = (rad: number) => (rad * 180) / PI
@@ -10,12 +11,7 @@ export const nombresComplexes: ChapterContent = {
   title: 'Nombres complexes',
   slug: 'nombres-complexes',
   lede:
-    "$x^2=-1$ n'a aucune solution dans ℝ. Les nombres complexes comblent ce trou : tu " +
-    "introduis un nouveau nombre, $i$, tel que $i^2=-1$, puis tu bâtis dessus toute une " +
-    "nouvelle algèbre — avec sa propre géométrie (le plan d'Argand) et ses propres outils " +
-    "(module, argument, formule de Moivre). De quoi résoudre des équations qui semblaient " +
-    "impossibles, décrire des transformations du plan, et retrouver des propriétés de " +
-    "figures géométriques.",
+    '$x^2=-1$ n\'a aucune solution dans ℝ. Les nombres complexes comblent ce trou. Tu ajoutes un nouveau nombre, $i$, tel que $i^2=-1$. Sur lui, tu construis de nouvelles règles de calcul. Elles ont leur propre géométrie (le plan d\'Argand) et leurs propres outils (module, argument, formule de Moivre). Avec eux, tu résous des équations qui semblaient impossibles. Tu décris aussi des transformations du plan et tu retrouves des propriétés de figures géométriques.',
 
   sections: [
     {
@@ -28,7 +24,7 @@ export const nombresComplexes: ChapterContent = {
       essentiel: [
         '$i^2 = -1$ ; un nombre complexe s\'écrit $z = a+bi$, de partie réelle a et de partie imaginaire b. Deux complexes sont égaux si leurs parties réelles et leurs parties imaginaires le sont.',
         'Conjugué : $\\bar{z} = a-bi$ et $z\\cdot\\bar{z} = a^2+b^2$. Pour diviser, multiplie par le conjugué du **dénominateur**. Aucune relation d\'ordre dans ℂ.',
-        'Les puissances de i suivent un cycle de période 4 : $1, i, -1, -i$ ; pour $i^n$, garde le reste de la division de n par 4.',
+        'Les puissances de i suivent un cycle de période 4 : $1, i, -1, -i$. Pour $i^n$, garde le reste de la division de n par 4.',
       ],
       enTroisPhrases: [
         'Les nombres complexes ajoutent un nombre $i$ tel que $i^2 = -1$.',
@@ -48,23 +44,12 @@ export const nombresComplexes: ChapterContent = {
           kind: 'intuition',
           label: 'Une histoire déjà vécue',
           text:
-            'Les nombres négatifs ont longtemps semblé absurdes : comment un nombre ' +
-            'pourrait-il être « plus petit que rien » ? Ils sont pourtant devenus ' +
-            'indispensables dès qu\'il a fallu représenter une dette, ou une température sous ' +
-            'zéro. $i$ suit exactement le même chemin : $x^2=-1$ paraît impossible tant que tu ' +
-            'restes dans ℝ, mais $i$ devient nécessaire dès que tu veux résoudre ce type ' +
-            'd\'équation, ou décrire certaines rotations du plan. Ce n\'est pas un nombre ' +
-            '« magique » — c\'est un nombre de plus, comme les négatifs en leur temps.',
+            'Les nombres négatifs ont longtemps semblé ne rien vouloir dire. Comment un nombre pourrait-il être « plus petit que rien » ? Ils sont pourtant devenus indispensables pour noter une dette ou une température sous zéro. $i$ suit exactement le même chemin. $x^2=-1$ paraît impossible tant que tu restes dans ℝ. Mais $i$ devient nécessaire dès que tu veux résoudre ce type d\'équation, ou décrire certaines rotations du plan. Ce n\'est pas un nombre « magique ». C\'est un nombre de plus, comme les négatifs en leur temps.',
         },
         {
           kind: 'definition',
           items: [
-            'ℝ n\'a aucune solution à $x^2=-1$. Tu introduis donc un nouveau nombre, $i$, tel ' +
-              'que $i^2=-1$. Tout nombre de la forme $z = a+bi$ (avec $a,b \\in \\mathbb{R}$) ' +
-              's\'appelle un **nombre complexe** : $a$ est sa **partie réelle** ($Re(z)$), $b$ ' +
-              'sa **partie imaginaire** ($Im(z)$). L\'ensemble des nombres complexes se note ' +
-              'ℂ. ℝ en est un sous-ensemble — les complexes de partie imaginaire nulle — ' +
-              'lui-même bâti sur ℕ⊂ℤ⊂ℚ⊂ℝ.',
+            'ℝ n\'a aucune solution à $x^2=-1$. Tu ajoutes donc un nouveau nombre, $i$, tel que $i^2=-1$. Tout nombre de la forme $z = a+bi$ (avec $a,b \\in \\mathbb{R}$) s\'appelle un **nombre complexe**. $a$ est sa **partie réelle** ($Re(z)$), $b$ sa **partie imaginaire** ($Im(z)$). L\'ensemble des nombres complexes se note ℂ. ℝ en fait partie : ce sont les complexes de partie imaginaire nulle. Et ℝ contient lui-même ℚ, ℤ et ℕ : ℕ⊂ℤ⊂ℚ⊂ℝ.',
           ],
         },
         {
@@ -86,29 +71,14 @@ export const nombresComplexes: ChapterContent = {
               { dx: 128, dy: 68, label: 'i', anchor: 'start' },
             ],
             caption:
-              "ℂ prolonge l'emboîtement ℕ⊂ℤ⊂ℚ⊂ℝ : chaque ensemble est inclus dans le suivant, " +
-              "et ℂ contient enfin des nombres comme $i$, qu'aucun des précédents ne savait " +
-              'exprimer.',
+              'ℂ continue la suite ℕ⊂ℤ⊂ℚ⊂ℝ : chaque ensemble est inclus dans le suivant. Et ℂ contient enfin des nombres comme $i$, qu\'aucun des ensembles précédents ne savait écrire.',
           },
         },
         {
           kind: 'historique',
           titre: "Des nombres « impossibles » pour résoudre de vraies équations",
           text:
-            "Vers 1545, le mathématicien italien **Jérôme Cardan** croise deux fois des racines " +
-            "carrées de nombres négatifs. D'abord dans un problème du second degré : partager 10 " +
-            'en deux parts dont le produit vaut 40. Les parts devraient valoir $5+\\sqrt{-15}$ et ' +
-            '$5-\\sqrt{-15}$ — leur somme fait bien 10, et leur produit $25-(-15)=40$ —, mais ' +
-            'Cardan juge ces quantités « aussi subtiles qu\'inutiles ». Ensuite dans sa formule ' +
-            'des équations du troisième degré : appliquée à $x^3=15x+4$, elle donne ' +
-            '$x=\\sqrt[3]{2+\\sqrt{-121}}+\\sqrt[3]{2-\\sqrt{-121}}$, alors que l\'équation a ' +
-            'une solution réelle évidente, $x=4$. C\'est un autre Italien, **Rafael Bombelli**, ' +
-            "qui débloque la situation dans son Algebra (1572, page de titre ci-contre) : en " +
-            'calculant AVEC ces racines « impossibles » comme si elles obéissaient aux règles ' +
-            'habituelles, il montre que les deux racines cubiques valent $2+\\sqrt{-1}$ et ' +
-            '$2-\\sqrt{-1}$, dont la somme vaut… 4. C\'est la première preuve que ces nombres, ' +
-            'même incompris, sont un outil de calcul valide — l\'exemple « le calcul de Bombelli », ' +
-            'plus bas dans cette section, refait son calcul.',
+            'Vers 1545, le mathématicien italien **Jérôme Cardan** rencontre deux fois des racines carrées de nombres négatifs. D\'abord dans un problème du second degré : partager 10 en deux parts dont le produit vaut 40. Les parts devraient valoir $5+\\sqrt{-15}$ et $5-\\sqrt{-15}$. Leur somme fait bien 10, et leur produit vaut $25-(-15)=40$. Mais Cardan juge ces quantités « aussi subtiles qu\'inutiles ». Ensuite dans sa formule des équations du troisième degré. Appliquée à $x^3=15x+4$, elle donne $x=\\sqrt[3]{2+\\sqrt{-121}}+\\sqrt[3]{2-\\sqrt{-121}}$. Pourtant, l\'équation a une solution réelle évidente, $x=4$. Un autre Italien, **Rafael Bombelli**, débloque la situation dans son Algebra (1572, page de titre ci-contre). Il calcule **avec** ces racines « impossibles », comme si elles suivaient les règles habituelles. Il montre alors que les deux racines cubiques valent $2+\\sqrt{-1}$ et $2-\\sqrt{-1}$. Leur somme vaut… 4. C\'est la première preuve que ces nombres, même mal compris, sont un outil de calcul valable. L\'exemple « le calcul de Bombelli », plus bas dans ce point, refait son calcul.',
           image: {
             src: '/images/historique/bombelli-algebra.gif',
             alt: "Page de titre de l'Algebra de Rafael Bombelli (1572)",
@@ -122,10 +92,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Nombres complexes égaux',
           items: [
             '$(a_1+b_1i) = (a_2+b_2i) \\iff a_1=a_2$ et $b_1=b_2$',
-            'Deux complexes sont égaux SEULEMENT s\'ils ont la même partie réelle ET la même ' +
-              'partie imaginaire — jamais une égalité « globale » approchée. C\'est ce qui te ' +
-              'permet d\'identifier séparément les deux parties dans une équation entre ' +
-              'complexes : tu t\'en serviras pour la racine carrée, à la section 2.',
+            'Deux complexes sont égaux **seulement** s\'ils ont la même partie réelle **et** la même partie imaginaire. Une égalité « à peu près » ne suffit jamais. Tu peux donc **identifier** les deux parties séparément dans une équation entre complexes. Partie réelle avec partie réelle, partie imaginaire avec partie imaginaire. Tu t\'en serviras pour la racine carrée, au point 2.',
           ],
         },
         {
@@ -134,8 +101,7 @@ export const nombresComplexes: ChapterContent = {
           items: [
             '**Addition/soustraction** : traite séparément les parties réelles et ' +
               'imaginaires. $(a+bi) \\pm (c+di) = (a\\pm c) + (b\\pm d)i$',
-            '**Multiplication** : développe comme un produit de binômes, puis remplace ' +
-              '$i^2$ par $-1$. $(a+bi)(c+di) = ac+adi+bci+bdi^2 = (ac-bd) + (ad+bc)i$',
+            '**Multiplication** : développe comme un produit de deux parenthèses, puis remplace $i^2$ par $-1$. $(a+bi)(c+di) = ac+adi+bci+bdi^2 = (ac-bd) + (ad+bc)i$',
           ],
         },
         {
@@ -152,8 +118,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '$i^2 = 1$ est FAUX ! Par définition, $i^2=-1$ — c\'est tout l\'intérêt d\'avoir ' +
-            'introduit $i$ : donner enfin une racine carrée à un nombre négatif.',
+            '$i^2 = 1$ est **faux** ! Par définition, $i^2=-1$. C\'est tout l\'intérêt d\'avoir ajouté $i$ : donner enfin une racine carrée à un nombre négatif.',
         },
         {
           kind: 'exempleLibre',
@@ -168,19 +133,12 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**L\'erreur est au passage ② → ③.** La règle $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ ' +
-                'n\'est vraie que pour $a \\geq 0$ et $b \\geq 0$ : sa preuve utilise que $\\sqrt{a}$ ' +
-                'et $\\sqrt{b}$ sont des réels positifs (leur produit est alors positif et son carré ' +
-                'vaut $ab$). Avec $a = b = -1$, cette hypothèse tombe, et la règle ne s\'applique pas. ' +
-                'Toutes les autres lignes sont correctes.',
+                '**L\'erreur est au passage ② → ③.** La règle $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ n\'est vraie que pour $a \\geq 0$ et $b \\geq 0$. Sa preuve utilise que $\\sqrt{a}$ et $\\sqrt{b}$ sont des réels positifs. Leur produit est alors positif, et son carré vaut $ab$. Avec $a = b = -1$, cette condition n\'est plus remplie : la règle ne s\'applique pas. Toutes les autres lignes sont correctes.',
             },
             {
               kind: 'para',
               text:
-                'Plus profondément : $-1$ a **deux** racines carrées dans $\\mathbb{C}$, $i$ et $-i$, et ' +
-                'aucune n\'est « la positive » ($\\mathbb{C}$ n\'est pas ordonné). Le symbole ' +
-                '$\\sqrt{-1}$ n\'a donc pas de sens unique, et le calcul mélange les deux racines ' +
-                'carrées de 1 : $i \\cdot i = -1$ en est bien une, mais ce n\'est pas $\\sqrt{1} = 1$.',
+                'Plus au fond : $-1$ a **deux** racines carrées dans $\\mathbb{C}$, $i$ et $-i$. Aucune n\'est « la positive », car on ne peut pas ranger les complexes ($\\mathbb{C}$ n\'est pas ordonné). Le symbole $\\sqrt{-1}$ n\'a donc pas un sens unique. Le calcul mélange les deux racines carrées de 1 : $i \\cdot i = -1$ en est bien une, mais ce n\'est pas $\\sqrt{1} = 1$.',
             },
           ],
         },
@@ -188,12 +146,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'piege',
           label: 'Jamais de √ sur un nombre négatif',
           text:
-            'On définit $i$ par $i^2 = -1$, jamais par $i = \\sqrt{-1}$. Pour un négatif, passe par ' +
-            '$i^2$ : $-4 = 4i^2$, donc les solutions de $x^2 = -4$ sont $x = \\pm 2i$ — et non ' +
-            '$\\sqrt{-4} = \\sqrt{4}\\cdot\\sqrt{-1}$. Les règles $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ ' +
-            'et $\\sqrt{a/b} = \\sqrt{a}/\\sqrt{b}$ sont réservées aux réels positifs. (Bombelli, ' +
-            'ci-dessous, écrit encore $\\sqrt{-121}$ : c\'était la notation de son époque, bien ' +
-            'avant l\'introduction de $i$.)',
+            'On définit $i$ par $i^2 = -1$, jamais par $i = \\sqrt{-1}$. Pour un négatif, passe par $i^2$ : $-4 = 4i^2$. Les solutions de $x^2 = -4$ sont donc $x = \\pm 2i$, sans écrire $\\sqrt{-4} = \\sqrt{4}\\cdot\\sqrt{-1}$. Les règles $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ et $\\sqrt{a/b} = \\sqrt{a}/\\sqrt{b}$ sont réservées aux réels positifs. Bombelli, ci-dessous, écrit encore $\\sqrt{-121}$. C\'était la façon d\'écrire de son époque, bien avant l\'arrivée de $i$.',
         },
         {
           kind: 'exemple',
@@ -205,8 +158,7 @@ export const nombresComplexes: ChapterContent = {
             {
               tag: 'remplacer dans la formule',
               text:
-                '$\\sqrt{-121}=11i$, donc la formule demande une racine cubique de $2+11i$ et une de ' +
-                '$2-11i$ : $2+i$ et $2-i$ conviennent, d\'où $x=(2+i)+(2-i)=4$',
+                '$\\sqrt{-121}=11i$. La formule demande donc une racine cubique de $2+11i$ et une de $2-11i$. $2+i$ et $2-i$ conviennent, d\'où $x=(2+i)+(2-i)=4$',
             },
             { tag: 'vérifier dans l\'équation', text: '$4^3=64$ et $15\\cdot4+4=64\\ \\checkmark$' },
           ],
@@ -216,21 +168,13 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Structure algébrique de ℂ',
           items: [
-            'L\'addition et la multiplication se comportent dans ℂ exactement comme dans ℝ : ' +
-              'toutes deux sont **associatives** et **commutatives**, ont un **élément ' +
-              'neutre** (0 pour +, 1 pour ×), et la multiplication est **distributive** sur ' +
-              'l\'addition. Tout complexe $z$ a un **opposé** $-z$, et tout complexe NON NUL a ' +
-              'un **inverse** $1/z$. ℂ est donc, comme ℝ, un corps commutatif.',
+            'L\'addition et la multiplication se comportent dans ℂ exactement comme dans ℝ. Toutes deux sont **associatives** et **commutatives** : tu peux regrouper et échanger les termes comme tu veux. Elles ont un **élément neutre**, qui ne change rien (0 pour +, 1 pour ×). La multiplication est **distributive** sur l\'addition. Tout complexe $z$ a un **opposé** $-z$, et tout complexe **non nul** a un **inverse** $1/z$. On dit donc que ℂ est, comme ℝ, un corps commutatif : un ensemble où toutes ces règles de calcul marchent.',
           ],
         },
         {
           kind: 'piege',
           text:
-            'Contrairement à ℝ, il n\'existe AUCUNE relation d\'ordre dans ℂ compatible avec ' +
-            'les opérations : des écritures comme $z_1 < z_2$ ou $z > 0$ n\'ont tout simplement ' +
-            'AUCUN sens pour des complexes non réels ! Seuls des nombres RÉELS (parties ' +
-            'réelles, parties imaginaires, longueurs…) se comparent avec <, ≤, >, ≥ — jamais ' +
-            'deux complexes quelconques entre eux.',
+            'Contrairement à ℝ, on ne peut pas ranger les complexes du plus petit au plus grand en respectant les opérations. On dit qu\'il n\'existe **aucune** relation d\'ordre dans ℂ. Des écritures comme $z_1 < z_2$ ou $z > 0$ n\'ont **aucun** sens pour des complexes non réels ! Seuls des nombres **réels** se comparent avec <, ≤, >, ≥ : parties réelles, parties imaginaires, longueurs… On ne compare jamais ainsi deux complexes pris au hasard.',
         },
         {
           kind: 'definition',
@@ -244,38 +188,29 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Le conjugué de $z$ n\'est PAS son opposé $-z$ ! Le conjugué change seulement le ' +
-            'signe de la partie IMAGINAIRE ($a-bi$) ; l\'opposé change les DEUX signes ' +
-            '($-a-bi$).',
+            'Le conjugué de $z$ n\'est **pas** son opposé $-z$ ! Le conjugué change seulement le signe de la partie **imaginaire** ($a-bi$). L\'opposé change les **deux** signes ($-a-bi$).',
         },
         {
           kind: 'atelier',
           tag: 'operations-plan-complexe-widget',
           label: 'Manipule toi-même : les opérations, vues dans le plan',
           caption:
-            'Déplace z et w, puis choisis une opération : la somme est le 4e sommet du ' +
-            'parallélogramme, le conjugué est le miroir de z sur l\'axe réel, l\'opposé son ' +
-            'symétrique par rapport à O, et multiplier par i fait tourner d\'un quart de ' +
-            'tour. Chaque résultat s\'affiche aussi sous la forme a + bi.',
+            'Déplace z et w, puis choisis une opération. La somme est le 4e sommet du parallélogramme. Le conjugué est le reflet de z dans l\'axe réel, et l\'opposé son symétrique par rapport à O. Multiplier par i fait tourner d\'un quart de tour. Chaque résultat s\'affiche aussi sous la forme a + bi.',
         },
         { kind: 'subheading', text: 'Division de deux complexes' },
         {
           kind: 'definition',
           label: 'Formule générale de l\'inverse',
           items: [
-            'Pour tout $z=a+bi$ NON NUL, l\'inverse de $z$ s\'obtient en multipliant par le ' +
-              'conjugué : $\\dfrac{1}{z} = \\dfrac{\\bar{z}}{z\\bar{z}} = \\dfrac{a-bi}{a^2+b^2}$',
-            'C\'est le même principe qui sert juste en dessous : $z\\cdot\\bar{z}$ est toujours ' +
-              'réel (rappel ci-dessus), donc multiplier par $\\bar{z}$ fait disparaître $i$ du ' +
-              'dénominateur.',
+            'Pour tout $z=a+bi$ **non nul**, l\'inverse de $z$ s\'obtient en multipliant par le conjugué : $\\dfrac{1}{z} = \\dfrac{\\bar{z}}{z\\bar{z}} = \\dfrac{a-bi}{a^2+b^2}$',
+            'C\'est le même principe qui sert juste en dessous. $z\\cdot\\bar{z}$ est toujours réel (rappel ci-dessus). Multiplier par $\\bar{z}$ fait donc disparaître $i$ du dénominateur.',
           ],
         },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Pour diviser par $c+di$, multiplie numérateur et dénominateur par le conjugué ' +
-              'du **dénominateur**, $c-di$ : le dénominateur devient réel ($c^2+d^2$).',
+            'Pour diviser par $c+di$, multiplie le numérateur et le dénominateur par le conjugué du **dénominateur**, $c-di$. Le dénominateur devient alors réel ($c^2+d^2$).',
           ],
         },
         {
@@ -294,12 +229,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'intuition',
           label: '×i, c\'est tourner d\'un quart de tour',
           text:
-            'Multiplier par $i$, ce n\'est pas qu\'une manipulation algébrique : ' +
-            'géométriquement, ça fait tourner le point d\'un quart de tour (90°) autour de ' +
-            'l\'origine, toujours dans le même sens. Pars de 1, multiplie par $i$ : tu arrives ' +
-            'en $i$. Encore une fois : tu arrives en $-1$. Encore : $-i$. Encore : retour à 1. ' +
-            'Quatre quarts de tour, un tour complet — exactement le cycle de période 4 que tu ' +
-            'vas retrouver juste en dessous.',
+            'Multiplier par $i$, ce n\'est pas qu\'un calcul. Dans le plan, cela fait tourner le point d\'un quart de tour (90°) autour de l\'origine. Le sens de rotation est toujours le même. Pars de 1 et multiplie par $i$ : tu arrives en $i$. Encore une fois : tu arrives en $-1$. Encore : $-i$. Encore : retour à 1. Quatre quarts de tour font un tour complet. C\'est le cycle de période 4 que tu vas retrouver juste en dessous : tout revient au départ après 4 multiplications.',
         },
         {
           kind: 'illustration',
@@ -318,8 +248,7 @@ export const nombresComplexes: ChapterContent = {
             ],
             angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 90, radiusPx: 26, label: '×i', tone: 'good' }],
             caption:
-              'Les puissances de $i$ tournent de 90° à chaque multiplication : 4 positions sur ' +
-              'le cercle unité, puis le cycle recommence.',
+              'Les puissances de $i$ tournent de 90° à chaque multiplication. Elles occupent 4 positions sur le cercle unité (rayon 1, centre à l\'origine), puis le cycle recommence.',
           },
         },
         {
@@ -344,9 +273,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Toujours vérifier',
           text:
-            'Pour vérifier un calcul sur des complexes, reviens à la forme $a+bi$ et identifie ' +
-            'séparément partie réelle et partie imaginaire — ne les mélange jamais dans un ' +
-            'même terme.',
+            'Pour vérifier un calcul sur des complexes, reviens à la forme algébrique $a+bi$. Identifie séparément la partie réelle et la partie imaginaire. Ne les mélange jamais dans un même terme.',
         },
         {
           kind: 'entrainement',
@@ -387,21 +314,13 @@ export const nombresComplexes: ChapterContent = {
           kind: 'intuition',
           label: 'Le plan complexe, comme une carte',
           text:
-            'Pense à une carte, ou à un GPS : une position se donne par deux coordonnées, ' +
-            'est-ouest et nord-sud. Dans le plan d\'Argand, c\'est pareil — la partie réelle ' +
-            'joue le rôle de l\'est-ouest, la partie imaginaire celui du nord-sud. Chaque ' +
-            'nombre complexe devient un point précis (ou une flèche depuis l\'origine), pas ' +
-            'juste une formule abstraite avec un $i$ dedans.',
+            'Pense à une carte, ou à un GPS : une position se donne par deux coordonnées, est-ouest et nord-sud. Dans le plan d\'Argand, c\'est pareil. La partie réelle joue le rôle de l\'est-ouest, la partie imaginaire celui du nord-sud. Chaque nombre complexe devient un point précis (ou une flèche depuis l\'origine). Ce n\'est plus juste une formule avec un $i$ dedans.',
         },
         {
           kind: 'definition',
           label: 'Définition — affixe, plan d\'Argand',
           items: [
-            'À tout nombre complexe $z=a+bi$, tu associes le point $M(a;b)$ du plan : $z$ est ' +
-              'l\'**affixe** de $M$. Ce plan, muni des axes « Re » (partie réelle) et « Im » ' +
-              '(partie imaginaire), s\'appelle le **plan d\'Argand**. Le vecteur $\\vec{OM}$ a ' +
-              'la même affixe que le point $M$ ; plus généralement, le vecteur $\\vec{AB}$ a ' +
-              'pour affixe $z_B - z_A$.',
+            'À tout nombre complexe $z=a+bi$, tu associes le point $M(a;b)$ du plan : $z$ est l\'**affixe** de $M$. Ce plan s\'appelle le **plan d\'Argand**. Il a un axe « Re » (partie réelle) et un axe « Im » (partie imaginaire). Le vecteur $\\vec{OM}$ a la même affixe que le point $M$. Plus généralement, le vecteur $\\vec{AB}$ a pour affixe $z_B - z_A$.',
           ],
         },
         {
@@ -425,10 +344,8 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Conjugué, opposé : deux symétries',
           items: [
-            'Si $M$ a pour affixe $z$, le point d\'affixe $\\bar{z}$ est le **symétrique** de $M$ ' +
-              '**par rapport à l\'axe réel** : même abscisse, ordonnée opposée.',
-            'Le point d\'affixe $-z$ est le **symétrique** de $M$ **par rapport à l\'origine** $O$, et ' +
-              'celui d\'affixe $-\\bar{z}$ son symétrique par rapport à l\'axe imaginaire.',
+            'Si $M$ a pour affixe $z$, regarde le point d\'affixe $\\bar{z}$. C\'est le **symétrique** de $M$ **par rapport à l\'axe réel** : même abscisse, ordonnée opposée.',
+            'Le point d\'affixe $-z$ est le **symétrique** de $M$ **par rapport à l\'origine** $O$. Celui d\'affixe $-\\bar{z}$ est son symétrique par rapport à l\'axe imaginaire.',
           ],
         },
         {
@@ -451,8 +368,7 @@ export const nombresComplexes: ChapterContent = {
               { from: { x: 2, y: 1 }, to: { x: -2, y: 1 }, tone: 'faint', dashed: true },
             ],
             caption:
-              'Pour $z=2+i$ : $\\bar{z}=2-i$ (vert, miroir sur l\'axe réel), $-z=-2-i$ (rouge, demi-tour autour ' +
-              'de $O$) et $-\\bar{z}=-2+i$ (noir, miroir sur l\'axe imaginaire).',
+              'Pour $z=2+i$ : $\\bar{z}=2-i$ (vert, reflet dans l\'axe réel) et $-z=-2-i$ (rouge, demi-tour autour de $O$). Enfin, $-\\bar{z}=-2+i$ (noir, reflet dans l\'axe imaginaire).',
           },
         },
         {
@@ -460,9 +376,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Milieu, distance, parallélogramme',
           items: [
             '$z_M = \\dfrac{z_A+z_B}{2} \\qquad AB = |z_B - z_A|$',
-            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la LONGUEUR du vecteur d\'affixe ' +
-              '$a+bi$ — c\'est simplement le théorème de Pythagore, appliqué dans le plan ' +
-              'd\'Argand. Tu étudieras cette longueur pour elle-même à la section 4.',
+            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la **longueur** du vecteur d\'affixe $a+bi$. C\'est simplement le théorème de Pythagore, appliqué dans le plan d\'Argand. Tu étudieras cette longueur pour elle-même au point 4.',
             '**Parallélogramme** : $ABCD$ (sommets dans cet ordre) est un parallélogramme ⟺ ses ' +
               'diagonales $[AC]$ et $[BD]$ ont le même milieu ⟺ $z_A+z_C = z_B+z_D$. D\'où le ' +
               '4e sommet : $z_D = z_A-z_B+z_C$.',
@@ -481,19 +395,14 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'La distance $AB$ utilise la DIFFÉRENCE des affixes ($|z_B-z_A|$), jamais leur ' +
-            'somme ! $|z_A+z_B|$ n\'est la distance entre aucune paire de points simplement ' +
-            'reliés à $A$ et $B$.',
+            'La distance $AB$ utilise la **différence** des affixes ($|z_B-z_A|$), jamais leur somme ! $|z_A+z_B|$ n\'est la distance entre aucune paire de points simplement reliés à $A$ et $B$.',
         },
         { kind: 'subheading', text: 'Racine carrée d\'un nombre complexe' },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Pour trouver $x+iy$ tel que $(x+iy)^2 = a+bi$ : développe $(x^2-y^2) + 2xyi = ' +
-              'a+bi$, puis identifie les parties réelle et imaginaire. Une 3e équation ' +
-              'apparaît en ÉLEVANT AU CARRÉ ces deux équations puis en les ADDITIONNANT membre ' +
-              'à membre (démonstration ci-dessous) :',
+            'Pour trouver $x+iy$ tel que $(x+iy)^2 = a+bi$, développe : $(x^2-y^2) + 2xyi = a+bi$. Puis identifie les parties réelles et les parties imaginaires. Pour obtenir une 3e équation, **élève au carré** ces deux équations. Puis **additionne**-les côté par côté (démonstration ci-dessous) :',
             '$x^2-y^2 = a \\qquad 2xy = b \\qquad x^2+y^2 = \\sqrt{a^2+b^2}$',
           ],
         },
@@ -506,28 +415,21 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Développe la 1re ligne : $x^4-2x^2y^2+y^4 = a^2$. En ADDITIONNANT cette ' +
-                'égalité à $4x^2y^2=b^2$, les termes en $x^2y^2$ se recombinent en carré parfait :',
+                'Développe la 1re ligne : $x^4-2x^2y^2+y^4 = a^2$. **Additionne** cette égalité et $4x^2y^2=b^2$ : les termes en $x^2y^2$ forment alors un carré parfait :',
             },
             { kind: 'para', text: '$x^4+2x^2y^2+y^4 = a^2+b^2$ — somme des deux lignes précédentes' },
-            { kind: 'para', text: '$(x^2+y^2)^2 = a^2+b^2$ — le membre de gauche est un carré parfait' },
+            { kind: 'para', text: '$(x^2+y^2)^2 = a^2+b^2$ — le côté gauche est un carré parfait' },
             {
               kind: 'para',
               text:
-                'Comme $x^2+y^2 \\ge 0$ (somme de deux carrés réels), tu peux prendre la ' +
-                'racine carrée RÉELLE des deux membres sans ambiguïté de signe : $x^2+y^2 = ' +
-                '\\sqrt{a^2+b^2}$. Tu as alors 3 équations linéaires en $x^2$ et $y^2$ (la 1re ' +
-                'et cette nouvelle 3e), qui se résolvent par somme et différence — la 2e ' +
-                'équation ne sert qu\'à la toute fin, pour fixer le signe RELATIF de $x$ et $y$.',
+                'Or $x^2+y^2 \\ge 0$ (somme de deux carrés réels). Tu peux donc prendre la racine carrée **réelle** des deux côtés, sans hésiter sur le signe : $x^2+y^2 = \\sqrt{a^2+b^2}$. Tu as alors deux équations du premier degré en $x^2$ et $y^2$ : la 1re et cette nouvelle 3e. Elles se résolvent par somme et différence. La 2e équation ne sert qu\'à la toute fin. Elle fixe le signe **relatif** de $x$ et $y$ : même signe ou signes opposés.',
             },
           ],
         },
         {
           kind: 'piege',
           text:
-            'La 3e équation est $x^2+y^2 = \\sqrt{a^2+b^2}$ — avec la RACINE CARRÉE ! C\'est ' +
-            '$(x^2+y^2)^2$ qui vaut $a^2+b^2$, pas $x^2+y^2$ tout seul. Oublier cette racine ' +
-            'est l\'erreur classique.',
+            'La 3e équation est $x^2+y^2 = \\sqrt{a^2+b^2}$, avec la **racine carrée** ! C\'est $(x^2+y^2)^2$ qui vaut $a^2+b^2$, pas $x^2+y^2$ tout seul. Oublier cette racine est l\'erreur classique.',
         },
         {
           kind: 'exemple',
@@ -536,7 +438,7 @@ export const nombresComplexes: ChapterContent = {
           steps: [
             { tag: 'carrés additionnés → 3e équation', text: '$\\sqrt{3^2+4^2}=5$, d\'où le système $x^2-y^2=3,\\ 2xy=4,\\ x^2+y^2=5$' },
             { tag: 'somme / différence', text: 'En additionnant/soustrayant : $x^2=4,\\ y^2=1$, donc $x=\\pm2,\\ y=\\pm1$' },
-            { tag: 'signe relatif via 2xy=4>0', text: '$x$ et $y$ ont le MÊME signe' },
+            { tag: 'signe relatif via 2xy=4>0', text: '$x$ et $y$ ont le **même** signe' },
           ],
           result: { tag: 'racines carrées de 3+4i', text: '$\\pm(2+i)$' },
         },
@@ -546,10 +448,10 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: 'Poser $z=x+iy$ dans $z^2=5-12i$ : $x^2-y^2+2xyi = 5-12i$' },
             { kind: 'para', text: 'Égaler parties réelle et imaginaire : $x^2-y^2=5$ (1) $\\quad 2xy=-12$ (2)' },
-            { kind: 'para', text: 'Élever (1) et (2) au carré, puis additionner membre à membre : $(x^2+y^2)^2 = 5^2+12^2 = 169$' },
+            { kind: 'para', text: 'Élever (1) et (2) au carré, puis additionner côté par côté : $(x^2+y^2)^2 = 5^2+12^2 = 169$' },
             { kind: 'para', text: '3e équation : $x^2+y^2 = \\sqrt{169} = 13$ (3)' },
             { kind: 'para', text: '(1)+(3), divisé par 2 : $x^2 = (5+13)/2 = 9$ — (3)−(1), divisé par 2 : $y^2 = (13-5)/2 = 4$' },
-            { kind: 'para', text: 'D\'où $x=\\pm3,\\ y=\\pm2$. Signe relatif via (2) : $2xy=-12<0 \\implies x$ et $y$ de signes OPPOSÉS' },
+            { kind: 'para', text: 'D\'où $x=\\pm3,\\ y=\\pm2$. Signe relatif via (2) : $2xy=-12<0 \\implies x$ et $y$ de signes **opposés**' },
             { kind: 'para', text: 'Conclusion : racines carrées de $5-12i$ : $z_1=3-2i$ et $z_2=-3+2i$' },
             { kind: 'para', text: 'Vérification : $(3-2i)^2 = 9-12i+4i^2 = 9-12i-4 = 5-12i$ ✓' },
           ],
@@ -558,35 +460,26 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Toujours deux racines, opposées',
           text:
-            'Un nombre complexe non nul a toujours EXACTEMENT deux racines carrées, opposées ' +
-            'l\'une de l\'autre : si $z_0$ convient, $-z_0$ convient aussi (car $(-z_0)^2 = ' +
-            'z_0^2$) — jamais une seule.',
+            'Un nombre complexe non nul a toujours **exactement** deux racines carrées, opposées l\'une de l\'autre. Si $z_0$ convient, $-z_0$ convient aussi, car $(-z_0)^2 = z_0^2$. Il n\'y en a jamais une seule.',
         },
         {
           kind: 'atelier',
           tag: 'racine-carree-complexe-widget',
           label: 'Manipule toi-même : la racine carrée, vue dans le plan',
           caption:
-            'Les deux racines carrées de z ont pour module √|z| et pour argument la moitié ' +
-            'de celui de z (plus un demi-tour pour la seconde). Fais faire un tour complet ' +
-            'à z : chaque racine n\'en fait qu\'un demi, et les deux racines échangent leurs ' +
-            'places.',
+            'Les deux racines carrées de z ont pour module √|z|. Leur argument est la moitié de celui de z (plus un demi-tour pour la seconde). Fais faire un tour complet à z : chaque racine n\'en fait qu\'un demi, et les deux racines échangent leurs places.',
         },
         {
           kind: 'astuce',
           label: 'Autre chemin : la forme trigonométrique',
           text:
-            'Quand $z$ s\'écrit $re^{i\\theta}$ (section 4), ses deux racines carrées sont ' +
-            '$\\pm\\sqrt{r}\\,e^{i\\theta/2}$ : le module prend sa racine carrée, l\'argument est ' +
-            'divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du ' +
-            'système reste alors la plus directe. Cette idée se généralise aux racines ' +
-            '$n$-ièmes, à la section 6.',
+            'Quand $z$ s\'écrit $re^{i\\theta}$ (point 4), ses deux racines carrées sont $\\pm\\sqrt{r}\\,e^{i\\theta/2}$. Le module prend sa racine carrée, et l\'argument est divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du système reste alors la plus directe. Cette idée se généralise aux racines $n$-ièmes, au point 6.',
         },
         {
           kind: 'entrainement',
           title: 'Affixes et racines carrées',
           generatorId: '6gen35',
-          description: ['Calcule un milieu ou une distance, trouve le 4e sommet d\'un parallélogramme, ou détermine les deux racines carrées d\'un nombre complexe grâce au système x² − y² = a, 2xy = b, x² + y² = √(a² + b²).'],
+          description: ['Calcule un milieu ou une distance, ou trouve le 4e sommet d\'un parallélogramme. Détermine aussi les deux racines carrées d\'un nombre complexe. Le système x² − y² = a, 2xy = b, x² + y² = √(a² + b²) t\'y aide.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 35. Affixes et racines carrées »',
         },
@@ -621,12 +514,9 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Second degré à discriminant négatif',
           items: [
-            'Pour $az^2+bz+c=0$ ($a,b,c$ réels), si $\\Delta<0$ : AUCUNE solution réelle, mais ' +
-              'exactement DEUX solutions complexes, conjuguées l\'une de l\'autre :',
+            'Pour $az^2+bz+c=0$ ($a,b,c$ réels), si $\\Delta<0$, il n\'y a **aucune** solution réelle. Mais il y a exactement **deux** solutions complexes, conjuguées l\'une de l\'autre :',
             '$z = \\dfrac{-b \\pm i\\sqrt{|\\Delta|}}{2a}$',
-            'On écrit $\\Delta = -|\\Delta| = i^2|\\Delta|$, d\'où $\\sqrt{\\Delta} = ' +
-              'i\\sqrt{|\\Delta|}$ — jamais de racine carrée réelle laissée sur un nombre ' +
-              'négatif.',
+            'On écrit $\\Delta = -|\\Delta| = i^2|\\Delta|$, d\'où $\\sqrt{\\Delta} = i\\sqrt{|\\Delta|}$. Ne laisse jamais une racine carrée réelle sur un nombre négatif.',
           ],
         },
         {
@@ -635,18 +525,11 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: '$az^2+bz+c = a[z^2+\\dfrac{b}{a}z]+c$ — on factorise $a$ dans les 2 premiers termes' },
             { kind: 'para', text: '$= a[(z+\\dfrac{b}{2a})^2 - \\dfrac{b^2}{4a^2}]+c$ — carré parfait, identité $(u+v)^2=u^2+2uv+v^2$' },
-            { kind: 'para', text: '$= a(z+\\dfrac{b}{2a})^2 - \\dfrac{b^2-4ac}{4a} = a(z+\\dfrac{b}{2a})^2 - \\dfrac{\\Delta}{4a}$ — on regroupe et on nomme $\\Delta=b^2-4ac$' },
+            { kind: 'para', text: '$= a(z+\\dfrac{b}{2a})^2 - \\dfrac{b^2-4ac}{4a} = a(z+\\dfrac{b}{2a})^2 - \\dfrac{\\Delta}{4a}$ — on regroupe et on nomme $\\Delta=b^2-4ac$ (le discriminant)' },
             {
               kind: 'para',
               text:
-                'L\'équation $az^2+bz+c=0$ équivaut donc à $(z+\\dfrac{b}{2a})^2 = ' +
-                '\\dfrac{\\Delta}{4a^2}$. Jusqu\'ici, RIEN ne dépend du signe de $\\Delta$ — ' +
-                'c\'est exactement la même identité que dans ℝ. La différence n\'apparaît ' +
-                'qu\'à l\'étape suivante : dans ℝ, tu t\'arrêtes si $\\Delta<0$ (pas de racine ' +
-                'carrée réelle) ; dans ℂ, tu continues, en écrivant $\\Delta/4a^2 = ' +
-                'i^2|\\Delta|/4a^2$ — ce qui EST un carré parfait complexe : ' +
-                '$(i\\sqrt{|\\Delta|}/2a)^2$. Tu en tires $z+b/2a = \\pm i\\sqrt{|\\Delta|}/2a$, ' +
-                'd\'où la formule annoncée.',
+                'L\'équation $az^2+bz+c=0$ équivaut donc à $(z+\\dfrac{b}{2a})^2 = \\dfrac{\\Delta}{4a^2}$. Jusqu\'ici, **rien** ne dépend du signe de $\\Delta$ : c\'est exactement le même calcul que dans ℝ. La différence n\'apparaît qu\'à l\'étape suivante. Dans ℝ, tu t\'arrêtes si $\\Delta<0$ (pas de racine carrée réelle). Dans ℂ, tu continues en écrivant $\\Delta/4a^2 = i^2|\\Delta|/4a^2$. C\'est bien un carré parfait complexe : $(i\\sqrt{|\\Delta|}/2a)^2$. Tu en tires $z+b/2a = \\pm i\\sqrt{|\\Delta|}/2a$, d\'où la formule annoncée.',
             },
           ],
         },
@@ -665,9 +548,7 @@ export const nombresComplexes: ChapterContent = {
             ],
             vectors: [{ from: { x: -1, y: 2 }, to: { x: -1, y: -2 }, tone: 'faint', dashed: true }],
             caption:
-              'Les 2 solutions complexes de $z^2+2z+5=0$, $z_1=-1+2i$ et $z_2=-1-2i=\\bar{z}_1$, ' +
-              'sont symétriques par rapport à l\'axe réel — la partie réelle commune $-1$ ' +
-              'marque leur milieu.',
+              'Les 2 solutions complexes de $z^2+2z+5=0$, $z_1=-1+2i$ et $z_2=-1-2i=\\bar{z}_1$, sont symétriques par rapport à l\'axe réel. Leur partie réelle commune, $-1$, marque leur milieu.',
           },
         },
         {
@@ -689,27 +570,20 @@ export const nombresComplexes: ChapterContent = {
           tag: 'racines-qui-se-rencontrent-widget',
           label: 'Manipule toi-même : les racines qui se rencontrent',
           caption:
-            'Fais varier b et c dans z² + bz + c = 0 : tant que Δ > 0, les deux racines ' +
-            'glissent sur l\'axe réel ; quand Δ = 0, elles se rejoignent ; dès que Δ < 0, ' +
-            'elles repartent en paire conjuguée, symétriques par rapport à l\'axe réel. ' +
-            'Coche la trace pour voir leur chemin.',
+            'Fais varier b et c dans z² + bz + c = 0. Tant que Δ > 0, les deux racines glissent sur l\'axe réel. Quand Δ = 0, elles se rejoignent. Dès que Δ < 0, elles repartent en paire conjuguée, symétriques par rapport à l\'axe réel. Coche la trace pour voir leur chemin.',
         },
         { kind: 'subheading', text: 'Équations bicarrées' },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Une équation bicarrée $az^4+bz^2+c=0$ se ramène à une équation du second degré ' +
-              'grâce au changement de variable $u=z^2$. Chaque solution $u\\ne0$ te donne ' +
-              'ensuite EXACTEMENT 2 valeurs de $z$ — ses 2 racines carrées.',
+            'Une équation bicarrée $az^4+bz^2+c=0$ se ramène à une équation du second degré. Pour cela, change de variable : pose $u=z^2$. Chaque solution $u\\ne0$ te donne ensuite **exactement** 2 valeurs de $z$ : ses 2 racines carrées.',
           ],
         },
         {
           kind: 'piege',
           text:
-            'Le changement de variable est $u=z^2$, jamais $u=z$ (l\'équation resterait de ' +
-            'degré 4) ! Et si une valeur de $u$ est NÉGATIVE, ses racines carrées sont ' +
-            'simplement imaginaires pures — aucune raison de la rejeter, tu es dans ℂ.',
+            'Le changement de variable est $u=z^2$, jamais $u=z$ (l\'équation resterait de degré 4) ! Si une valeur de $u$ est **négative**, ses racines carrées sont simplement imaginaires pures (partie réelle nulle). Aucune raison de la rejeter : tu es dans ℂ.',
         },
         {
           kind: 'exempleLibre',
@@ -718,15 +592,12 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Pose $u=z^2$ dans $z^4-5z^2+4=0$ : $u^2-5u+4=0$ donne $u=1$ ou $u=4$, d\'où ' +
-                '$z = \\pm1$ ou $\\pm2$ — 4 solutions réelles.',
+                'Pose $u=z^2$ dans $z^4-5z^2+4=0$ : $u^2-5u+4=0$ donne $u=1$ ou $u=4$. D\'où $z = \\pm1$ ou $\\pm2$ : 4 solutions réelles.',
             },
             {
               kind: 'para',
               text:
-                'Pour $z^4+5z^2+4=0$ : ici $u^2+5u+4=0$ donne $u=-1$ ou $u=-4$, toutes deux ' +
-                'négatives — les 4 solutions sont $z = \\pm i$ ou $\\pm2i$, purement ' +
-                'imaginaires : aucune n\'est réelle.',
+                'Pour $z^4+5z^2+4=0$ : ici $u^2+5u+4=0$ donne $u=-1$ ou $u=-4$, toutes deux négatives. Les 4 solutions sont $z = \\pm i$ ou $\\pm2i$, purement imaginaires : aucune n\'est réelle.',
             },
           ],
         },
@@ -734,61 +605,44 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Théorème fondamental de l\'algèbre',
           items: [
-            'Dans ℂ, tout polynôme de degré $n$ ($n\\ge1$) a exactement $n$ racines, comptées ' +
-              'avec multiplicité — contrairement à ℝ, où un polynôme peut n\'avoir aucune ' +
-              'racine réelle du tout.',
+            'Voici le théorème fondamental de l\'algèbre. Dans ℂ, tout polynôme de degré $n$ ($n\\ge1$) a exactement $n$ racines, comptées avec multiplicité. Par exemple, une racine double compte pour deux. Dans ℝ, au contraire, un polynôme peut n\'avoir aucune racine réelle.',
           ],
         },
         {
           kind: 'methode',
           label: 'Racines conjuguées d\'un polynôme réel',
           items: [
-            'Si $z_0$ est une racine NON RÉELLE d\'un polynôme à coefficients RÉELS, son ' +
-              'conjugué $\\bar{z}_0$ en est forcément une racine aussi. Tu peux alors ' +
-              'factoriser : $a(z-z_0)(z-\\bar{z}_0)$.',
-            'Ce produit redonne bien un polynôme à coefficients RÉELS en $z$, puisque ' +
-              '$z_0+\\bar{z}_0$ et $z_0\\cdot\\bar{z}_0$ sont tous deux réels.',
+            'Si $z_0$ est une racine **non réelle** d\'un polynôme à coefficients **réels**, son conjugué $\\bar{z}_0$ en est forcément une racine aussi. Tu peux alors factoriser : $a(z-z_0)(z-\\bar{z}_0)$.',
+            'Ce produit redonne bien un polynôme à coefficients **réels** en $z$. En effet, $z_0+\\bar{z}_0$ et $z_0\\cdot\\bar{z}_0$ sont tous deux réels.',
           ],
         },
         {
           kind: 'methode',
           label: 'Vérifier ses solutions : somme et produit',
           items: [
-            'Les relations de Viète restent vraies dans ℂ : si $z_1$ et $z_2$ sont les deux ' +
-              'solutions de $az^2+bz+c=0$, alors $z_1+z_2=-\\dfrac{b}{a}$ et $z_1z_2=\\dfrac{c}{a}$.',
-            'Deux calculs rapides suffisent donc à contrôler une résolution — c\'est la dernière ' +
-              'étape des deux exemples de cette section.',
+            'Les relations de Viète (somme et produit des solutions) restent vraies dans ℂ. Si $z_1$ et $z_2$ sont les deux solutions de $az^2+bz+c=0$, alors $z_1+z_2=-\\dfrac{b}{a}$ et $z_1z_2=\\dfrac{c}{a}$.',
+            'Deux calculs rapides suffisent donc à contrôler une résolution. C\'est la dernière étape des deux exemples de ce point.',
           ],
         },
         {
           kind: 'piege',
           text:
-            'Cette propriété exige des coefficients RÉELS ! Pour un polynôme à coefficients ' +
-            'vraiment complexes, rien ne garantit que le conjugué d\'une racine en soit une ' +
-            'aussi.',
+            'Cette propriété exige des coefficients **réels** ! Pour un polynôme à coefficients vraiment complexes, rien ne garantit que le conjugué d\'une racine en soit une aussi.',
         },
         { kind: 'subheading', text: 'Équation du second degré à coefficients complexes' },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Pour $az^2+bz+c=0$ avec $a,b,c$ complexes ($a\\ne0$), calcule $\\Delta=b^2-4ac$ : ' +
-              'c\'est en général un complexe NON RÉEL — ni positif, ni négatif.',
-            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que ' +
-              '$\\delta^2=\\Delta$) par la méthode de la section 2 : système $x^2-y^2$, $2xy$, ' +
-              '$x^2+y^2$.',
-            'Les solutions sont $z=\\dfrac{-b\\pm\\delta}{2a}$ — la même formule que dans ℝ, ' +
-              '$\\delta$ jouant le rôle de $\\sqrt{\\Delta}$. Vérifie-les avec la somme ' +
-              '$z_1+z_2=-\\dfrac{b}{a}$ et le produit $z_1z_2=\\dfrac{c}{a}$.',
+            'Pour $az^2+bz+c=0$ avec $a,b,c$ complexes ($a\\ne0$), calcule $\\Delta=b^2-4ac$. C\'est en général un complexe **non réel** : ni positif, ni négatif.',
+            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que $\\delta^2=\\Delta$). Utilise la méthode du point 2 : système $x^2-y^2$, $2xy$, $x^2+y^2$.',
+            'Les solutions sont $z=\\dfrac{-b\\pm\\delta}{2a}$ : la même formule que dans ℝ, avec $\\delta$ à la place de $\\sqrt{\\Delta}$. Vérifie-les avec la somme $z_1+z_2=-\\dfrac{b}{a}$ et le produit $z_1z_2=\\dfrac{c}{a}$.',
           ],
         },
         {
           kind: 'attention',
           text:
-            'N\'écris jamais $\\sqrt{\\Delta}$ quand $\\Delta$ est un complexe non réel : le ' +
-            'symbole $\\sqrt{\\phantom{x}}$ est réservé aux réels positifs. Et ne cherche pas ' +
-            'deux solutions conjuguées : avec des coefficients non réels, elles ne le sont en ' +
-            'général pas.',
+            'N\'écris jamais $\\sqrt{\\Delta}$ quand $\\Delta$ est un complexe non réel : le symbole $\\sqrt{\\phantom{x}}$ est réservé aux réels positifs. Et ne cherche pas deux solutions conjuguées. Avec des coefficients non réels, elles ne le sont en général pas.',
         },
         {
           kind: 'exemple',
@@ -797,7 +651,7 @@ export const nombresComplexes: ChapterContent = {
           steps: [
             { tag: 'discriminant', text: '$\\Delta=(-3)^2-4(3+i)=9-12-4i=-3-4i$' },
             {
-              tag: 'racine carrée de Δ (section 2)',
+              tag: 'racine carrée de Δ (point 2)',
               text:
                 '$x^2-y^2=-3$, $2xy=-4$, $x^2+y^2=\\sqrt{(-3)^2+(-4)^2}=5$ : $x^2=1$, $y^2=4$, ' +
                 'et $x$, $y$ de signes opposés car $2xy<0$, d\'où $\\delta=\\pm(1-2i)$',
@@ -814,7 +668,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Équations dans ℂ',
           generatorId: '6gen36',
-          description: ['Résous dans ℂ une équation du second degré à discriminant négatif ou une équation bicarrée, à coefficients réels. En approfondissement : équation du premier degré à coefficients complexes (avec z̄), équation rationnelle, équation du second degré à discriminant complexe, équation de degré 4.'],
+          description: ['Résous dans ℂ une équation du second degré à discriminant négatif ou une équation bicarrée, à coefficients réels. Pour aller plus loin : équation du premier degré à coefficients complexes (avec z̄) ou équation rationnelle. Ou encore : second degré à discriminant complexe, équation de degré 4.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 36. Équations dans ℂ »',
         },
@@ -853,20 +707,13 @@ export const nombresComplexes: ChapterContent = {
           kind: 'intuition',
           label: 'Le module, c\'est juste une distance',
           text:
-            'Ne te laisse pas intimider par le mot « module » : $|z|$ répond simplement à la ' +
-            'question « à quelle distance de l\'origine ? ». Tu la calcules exactement comme ' +
-            'n\'importe quelle distance dans le plan, avec Pythagore — rien de neuf ici, ' +
-            'seulement un nouveau nom pour une idée que tu maîtrises déjà.',
+            'Ne te laisse pas impressionner par le mot « module ». $|z|$ répond simplement à la question « à quelle distance de l\'origine ? ». Tu la calcules comme n\'importe quelle distance dans le plan, avec Pythagore. Rien de neuf ici : seulement un nouveau nom pour une idée que tu connais déjà.',
         },
         {
           kind: 'definition',
           label: 'Module et argument',
           items: [
-            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, ' +
-              'toujours positif ou nul — c\'est la même longueur qu\'à la section 2, pour la ' +
-              'distance $AB=|z_B-z_A|$, qui reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ ' +
-              'est l\'angle (à $2\\pi$ près) entre l\'axe des réels positifs et le vecteur ' +
-              '$\\vec{OM}$.',
+            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, toujours positif ou nul. C\'est la même longueur qu\'au point 2, pour la distance $AB=|z_B-z_A|$ : elle reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ est l\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près : ajouter un tour complet ne change pas le point.',
           ],
         },
         {
@@ -900,14 +747,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'historique',
           titre: 'La formule élue la plus belle des mathématiques',
           text:
-            'La relation $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$ porte le nom du mathématicien ' +
-            'suisse **Leonhard Euler**, qui la publie en 1748. Elle relie trois domaines qui ' +
-            "semblaient n'avoir rien en commun : l'exponentielle (algèbre), le cosinus et le " +
-            'sinus (trigonométrie), et $i$ (les nombres complexes). Son cas particulier pour ' +
-            '$\\theta=\\pi$, $e^{i\\pi}+1=0$, est resté célèbre : il réunit en une seule égalité ' +
-            'les cinq constantes fondamentales $e$, $i$, $\\pi$, $1$ et $0$. Un sondage mené en ' +
-            '1990 auprès des lecteurs de la revue Mathematical Intelligencer a classé cette ' +
-            'égalité en tête des **plus belles formules des mathématiques**.',
+            'La relation $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$ porte le nom du mathématicien suisse **Leonhard Euler**, qui la publie en 1748. Elle relie trois domaines qui semblaient n\'avoir rien en commun. Ce sont l\'exponentielle (algèbre), le cosinus et le sinus (trigonométrie), et $i$ (les nombres complexes). Son cas particulier pour $\\theta=\\pi$, $e^{i\\pi}+1=0$, est resté célèbre. Il réunit en une seule égalité les cinq constantes fondamentales $e$, $i$, $\\pi$, $1$ et $0$. En 1990, un sondage a été mené auprès des lecteurs de la revue Mathematical Intelligencer. Il a classé cette égalité en tête des **plus belles formules des mathématiques**.',
           image: {
             src: '/images/historique/euler.jpg',
             alt: 'Portrait de Leonhard Euler',
@@ -920,16 +760,12 @@ export const nombresComplexes: ChapterContent = {
           tag: 'euler-cercle-widget',
           label: 'Manipule toi-même : eⁱᶿ, le point qui tourne',
           caption:
-            'Fais varier θ : le point eⁱᶿ parcourt le cercle unité, et ses projections sur ' +
-            'les axes donnent cos θ et sin θ. En θ = π, le point arrive en −1 : c\'est ' +
-            'l\'identité d\'Euler, e puissance iπ plus 1 égale 0.',
+            'Fais varier θ : le point eⁱᶿ parcourt le cercle unité. Ses projections sur les axes donnent cos θ et sin θ. En θ = π, le point arrive en −1 : c\'est l\'identité d\'Euler, e puissance iπ plus 1 égale 0.',
         },
         {
           kind: 'piege',
           text:
-            'Dans $z=r(\\cos\\theta+i\\sin\\theta)$, $r$ est TOUJOURS positif ou nul, jamais ' +
-            'négatif ! C\'est l\'angle $\\theta$ qui code la position (le quadrant), pas le ' +
-            'signe de $r$.',
+            'Dans $z=r(\\cos\\theta+i\\sin\\theta)$, $r$ est **toujours** positif ou nul, jamais négatif ! C\'est l\'angle $\\theta$ qui code la position, pas le signe de $r$. Il dit dans quel quadrant (quel quart du plan) se trouve le point.',
         },
         { kind: 'subheading', text: 'Retrouver l\'argument depuis a et b' },
         {
@@ -937,12 +773,8 @@ export const nombresComplexes: ChapterContent = {
           label: 'Méthode',
           items: [
             'Si $a>0$ : $\\arg(z) = \\arctan(b/a)$ directement.',
-            'Si $a<0$ : $\\arg(z) = \\arctan(b/a)+\\pi$ si $b\\ge0$, et $\\arctan(b/a)-\\pi$ si ' +
-              '$b<0$ — sans cette correction, tu obtiendrais l\'argument du complexe opposé $-z$, ' +
-              'pas celui de $z$.',
-            'Si $a=0$ ($z=bi$ imaginaire pur, $b\\ne0$) : $b/a$ n\'existe pas, mais le point est ' +
-              'sur l\'axe imaginaire, donc $\\arg(z)=\\dfrac{\\pi}{2}$ si $b>0$ et ' +
-              '$-\\dfrac{\\pi}{2}$ si $b<0$.',
+            'Si $a<0$ : $\\arg(z) = \\arctan(b/a)+\\pi$ si $b\\ge0$, et $\\arctan(b/a)-\\pi$ si $b<0$. Sans cette correction, tu obtiendrais l\'argument du complexe opposé $-z$, pas celui de $z$.',
+            'Si $a=0$ ($z=bi$ imaginaire pur, $b\\ne0$) : $b/a$ n\'existe pas. Mais le point est sur l\'axe imaginaire, donc $\\arg(z)=\\dfrac{\\pi}{2}$ si $b>0$ et $-\\dfrac{\\pi}{2}$ si $b<0$.',
             '**Convention** : on donne l\'argument dans $]-\\pi\\,;\\pi]$ (argument principal). ' +
               'Tout angle qui en diffère d\'un multiple de $2\\pi$ repère le même point.',
           ],
@@ -951,10 +783,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Angles remarquables',
           text:
-            'Les multiples de $\\pi/6$ ou $\\pi/4$ sont dits « remarquables » : leur cosinus et ' +
-            'leur sinus s\'expriment exactement (racines, fractions), sans aucune ' +
-            'approximation décimale — retiens-les, ce sont les angles les plus utiles de tout ' +
-            'le chapitre.',
+            'Les multiples de $\\pi/6$ ou $\\pi/4$ sont dits « remarquables ». Leur cosinus et leur sinus s\'écrivent exactement (racines, fractions), sans aucune valeur approchée. Retiens-les : ce sont les angles les plus utiles de tout le chapitre.',
         },
         {
           kind: 'featureTable',
@@ -996,8 +825,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'methode',
           label: 'Produit et quotient',
           items: [
-            'Multiplier deux complexes MULTIPLIE leurs modules et ADDITIONNE leurs arguments. ' +
-              'Diviser DIVISE les modules et SOUSTRAIT les arguments.',
+            'Multiplier deux complexes **multiplie** leurs modules et **additionne** leurs arguments. Diviser **divise** les modules et **soustrait** les arguments.',
             '$r_1e^{i\\theta_1} \\cdot r_2e^{i\\theta_2} = r_1r_2 e^{i(\\theta_1+\\theta_2)} ' +
               '\\qquad \\dfrac{r_1e^{i\\theta_1}}{r_2e^{i\\theta_2}} = \\dfrac{r_1}{r_2} e^{i(\\theta_1-\\theta_2)}$',
           ],
@@ -1012,28 +840,12 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les deux parenthèses sont exactement les formules d\'addition trigonométrique ' +
-                '— celles que la formule de Moivre redémontre par récurrence à la section 5 : ' +
-                '$\\cos(\\theta_1+\\theta_2) = \\cos\\theta_1\\cos\\theta_2-' +
-                '\\sin\\theta_1\\sin\\theta_2$ et $\\sin(\\theta_1+\\theta_2) = ' +
-                '\\sin\\theta_1\\cos\\theta_2+\\sin\\theta_2\\cos\\theta_1$. D\'où $z_1z_2 = ' +
-                'r_1r_2[\\cos(\\theta_1+\\theta_2)+i\\sin(\\theta_1+\\theta_2)]$ : c\'est de ' +
-                'nouveau une forme trigonométrique valide (le facteur devant est bien ' +
-                'positif), de module $r_1r_2$ et d\'argument $\\theta_1+\\theta_2$.',
+                'Les deux parenthèses sont exactement les formules d\'addition de la trigonométrie : $\\cos(\\theta_1+\\theta_2) = \\cos\\theta_1\\cos\\theta_2-\\sin\\theta_1\\sin\\theta_2$ et $\\sin(\\theta_1+\\theta_2) = \\sin\\theta_1\\cos\\theta_2+\\sin\\theta_2\\cos\\theta_1$. D\'où $z_1z_2 = r_1r_2[\\cos(\\theta_1+\\theta_2)+i\\sin(\\theta_1+\\theta_2)]$. C\'est de nouveau une forme trigonométrique valable, car le nombre devant est bien positif. Son module est $r_1r_2$ et son argument $\\theta_1+\\theta_2$.',
             },
             {
               kind: 'para',
               text:
-                'Pour le quotient, multiplie numérateur et dénominateur par le conjugué de ' +
-                '$z_2$ : $z_1/z_2 = z_1\\bar{z}_2/(z_2\\bar{z}_2) = z_1\\bar{z}_2/r_2^2$. Or ' +
-                '$\\bar{z}_2 = r_2(\\cos\\theta_2-i\\sin\\theta_2) = ' +
-                'r_2(\\cos(-\\theta_2)+i\\sin(-\\theta_2))$, puisque $\\cos(-\\theta)=' +
-                '\\cos\\theta$ et $\\sin(-\\theta)=-\\sin\\theta$ : le conjugué a donc le MÊME ' +
-                'module $r_2$ et l\'argument OPPOSÉ $-\\theta_2$. Le produit $z_1\\bar{z}_2$ ' +
-                'a alors pour module $r_1r_2$ et pour argument $\\theta_1-\\theta_2$ ' +
-                '(démonstration ci-dessus) ; diviser par le réel positif $r_2^2$ divise le ' +
-                'module par $r_2^2$ sans toucher l\'argument — d\'où le module final ' +
-                '$r_1r_2/r_2^2 = r_1/r_2$.',
+                'Pour le quotient, multiplie le numérateur et le dénominateur par le conjugué de $z_2$ : $z_1/z_2 = z_1\\bar{z}_2/(z_2\\bar{z}_2) = z_1\\bar{z}_2/r_2^2$. Or $\\bar{z}_2 = r_2(\\cos\\theta_2-i\\sin\\theta_2) = r_2(\\cos(-\\theta_2)+i\\sin(-\\theta_2))$, puisque $\\cos(-\\theta)=\\cos\\theta$ et $\\sin(-\\theta)=-\\sin\\theta$. Le conjugué a donc le **même** module $r_2$ et l\'argument **opposé** $-\\theta_2$. Le produit $z_1\\bar{z}_2$ a alors pour module $r_1r_2$ et pour argument $\\theta_1-\\theta_2$ (démonstration ci-dessus). Diviser par le réel positif $r_2^2$ divise le module par $r_2^2$, sans toucher à l\'argument. D\'où le module final : $r_1r_2/r_2^2 = r_1/r_2$.',
             },
           ],
         },
@@ -1076,19 +888,14 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Les modules se MULTIPLIENT dans un produit ($2\\times3=6$), ils ne s\'additionnent ' +
-            'JAMAIS ($2+3=5$ serait faux !). C\'est l\'inverse pour les arguments : ils ' +
-            's\'ADDITIONNENT, ils ne se multiplient jamais.',
+            'Les modules se **multiplient** dans un produit ($2\\times3=6$). Ils ne s\'additionnent **jamais** ($2+3=5$ serait faux !). C\'est l\'inverse pour les arguments : ils **s\'additionnent**, ils ne se multiplient jamais.',
         },
         {
           kind: 'atelier',
           tag: 'produit-modules-arguments-widget',
           label: 'Manipule toi-même : modules et arguments',
           caption:
-            'Fais glisser r₁, θ₁, r₂, θ₂, puis bascule entre produit et quotient. Le ' +
-            'réglage de départ (r₁ = 2, θ₁ = 60°, r₂ = 3, θ₂ = 30°) reproduit exactement ' +
-            'l\'exemple ci-dessus : $z_1z_2$ a pour module 6 et pour argument $\\dfrac{\\pi}{2}$. Le mode « × i ' +
-            'répété » montre le quart de tour et le cycle 1, i, −1, −i.',
+            'Fais glisser r₁, θ₁, r₂, θ₂, puis passe du produit au quotient. Le réglage de départ (r₁ = 2, θ₁ = 60°, r₂ = 3, θ₂ = 30°) reproduit exactement l\'exemple ci-dessus. Le produit z₁z₂ a pour module 6 et pour argument π⁄2. Le mode « × i répété » montre le quart de tour et le cycle 1, i, −1, −i.',
         },
         {
           kind: 'featureTable',
@@ -1107,12 +914,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'para',
           text:
-            'L\'angle $\\dfrac{\\pi}{12}$ n\'est pas remarquable : son cosinus ne se lit pas sur le ' +
-            'cercle. Mais $\\dfrac{\\pi}{12}=\\dfrac{\\pi}{4}-\\dfrac{\\pi}{6}$, la différence de deux ' +
-            'angles remarquables. Un quotient de deux complexes d\'arguments $\\dfrac{\\pi}{4}$ et ' +
-            '$\\dfrac{\\pi}{6}$ a donc $\\dfrac{\\pi}{12}$ pour argument : en l\'écrivant sous forme ' +
-            'algébrique ET sous forme trigonométrique, puis en **identifiant** les deux écritures ' +
-            '(mêmes parties réelles, mêmes parties imaginaires), on obtient les valeurs exactes.',
+            'L\'angle $\\dfrac{\\pi}{12}$ n\'est pas remarquable : son cosinus ne se lit pas sur le cercle. Mais $\\dfrac{\\pi}{12}=\\dfrac{\\pi}{4}-\\dfrac{\\pi}{6}$ est la différence de deux angles remarquables. Prends le quotient de deux complexes d\'arguments $\\dfrac{\\pi}{4}$ et $\\dfrac{\\pi}{6}$ : il a alors $\\dfrac{\\pi}{12}$ pour argument. Écris-le sous forme algébrique **et** sous forme trigonométrique. Puis **identifie** les deux écritures (mêmes parties réelles, mêmes parties imaginaires) : tu obtiens les valeurs exactes.',
         },
         {
           kind: 'exemple',
@@ -1175,10 +977,7 @@ export const nombresComplexes: ChapterContent = {
               ],
               angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 53, radiusPx: 28, label: 'φ', tone: 'good' }],
               caption:
-                "L'impédance Z = 3+4j comme point du plan complexe : sa partie réelle R = 3 Ω " +
-                '(résistance) et sa partie imaginaire X = 4 Ω (réactance) se lisent en projetant Z ' +
-                'sur les deux axes. Le module |Z| = 5 Ω — la longueur du vecteur — est ' +
-                "l'opposition totale au courant.",
+                'L\'impédance Z = 3+4j, vue comme un point du plan complexe. Sa partie réelle R = 3 Ω est la résistance. Sa partie imaginaire X = 4 Ω est la réactance. Elles se lisent en projetant Z sur les deux axes. Le module |Z| = 5 Ω, la longueur du vecteur, est l\'opposition totale au courant.',
             },
             {
               kind: 'curvePlot',
@@ -1198,33 +997,18 @@ export const nombresComplexes: ChapterContent = {
               xAxisLabel: 't',
               yAxisLabel: 'amplitude',
               caption:
-                'Ce que Z résume en un seul nombre : la tension V(t) (orange) et le courant ' +
-                'I(t) (vert) sont deux sinusoïdes de même fréquence, mais le courant atteint ' +
-                'son maximum avec un retard φ ≈ 53° sur la tension — exactement ' +
-                "l'argument de Z lu sur le premier diagramme.",
+                'Ce que Z résume en un seul nombre : la tension V(t) (orange) et le courant I(t) (vert). Ce sont deux courbes en vagues (sinusoïdes) de même fréquence. Mais le courant atteint son maximum avec un retard φ ≈ 53° sur la tension. C\'est exactement l\'argument de Z lu sur le premier diagramme.',
             },
           ],
           text:
-            "En électricité, un courant alternatif ne se décrit pas par un seul nombre : il a " +
-            'une amplitude ET une phase (son décalage dans le temps par rapport à la tension). ' +
-            'Les ingénieurs représentent une grandeur sinusoïdale par un nombre complexe — son ' +
-            "module donne l'amplitude, son argument donne la phase. L'**impédance** $Z$ d'un " +
-            'circuit généralise la résistance : $Z=R+jX$ (les électriciens notent $j$ au lieu ' +
-            "de $i$, pour ne pas confondre avec l'intensité du courant). $R$ est la résistance " +
-            'pure (partie réelle), $X$ est la **réactance** (partie imaginaire), due aux ' +
-            "bobines et aux condensateurs. Pour une résistance de $3\\,\\Omega$ en série avec " +
-            'une réactance de $4\\,\\Omega$ : $Z=3+4j$, donc $|Z|=\\sqrt{3^2+4^2}=5$ Ω ' +
-            "(l'opposition totale au courant) et $\\arg(Z)$ vaut environ 53° (le décalage entre " +
-            'tension et courant). Sans les complexes, calculer cette combinaison résistance + ' +
-            'bobine + condensateur demanderait de refaire de la trigonométrie à chaque étape — ' +
-            'ici, une seule addition de complexes suffit.',
+            'En électricité, un courant alternatif ne se décrit pas par un seul nombre. Il a une amplitude **et** une phase (son décalage dans le temps par rapport à la tension). Les ingénieurs représentent une grandeur qui varie en vagues par un nombre complexe. Son module donne l\'amplitude, son argument donne la phase. L\'**impédance** $Z$ d\'un circuit généralise la résistance : $Z=R+jX$. Les électriciens notent $j$ au lieu de $i$, pour ne pas confondre avec l\'intensité du courant. $R$ est la résistance pure (partie réelle). $X$ est la **réactance** (partie imaginaire), due aux bobines et aux condensateurs. Prends une résistance de $3\\,\\Omega$ en série avec une réactance de $4\\,\\Omega$. Alors $Z=3+4j$, donc $|Z|=\\sqrt{3^2+4^2}=5$ Ω : c\'est l\'opposition totale au courant. Et $\\arg(Z)$ vaut environ 53° : c\'est le décalage entre tension et courant. Sans les complexes, il faudrait refaire de la trigonométrie à chaque étape pour combiner résistance, bobine et condensateur. Ici, une seule addition de complexes suffit.',
           domaines: ['Électricité', 'Physique'],
         },
         {
           kind: 'entrainement',
           title: 'Forme trigonométrique, module et argument',
           generatorId: '6gen37',
-          description: ['Calcule module et argument (accepté à 2π près, ou réduit quand l\'énoncé le demande), convertis entre les formes algébrique, trigonométrique et exponentielle, et multiplie ou divise des complexes sous forme exponentielle.'],
+          description: ['Calcule un module et un argument (accepté à 2π près, ou réduit si l\'énoncé le demande). Passe d\'une forme à l\'autre : algébrique, trigonométrique, exponentielle. Multiplie ou divise des complexes sous forme exponentielle.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 37. Forme trigonométrique, module et argument »',
         },
@@ -1232,7 +1016,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Valeurs exactes par deux écritures d\'un même complexe',
           generatorId: '6gen94',
-          description: ['Écris z = (1 + i) / (√3 + i), ou un produit du même genre, sous forme algébrique puis sous forme trigonométrique (modules et arguments des facteurs), et identifie les deux écritures pour obtenir cos(π⁄12), sin(5π⁄12)… en valeurs exactes.'],
+          description: ['Écris z = (1 + i) / (√3 + i), ou un produit du même genre, sous forme algébrique. Écris-le ensuite sous forme trigonométrique (modules et arguments des facteurs). Identifie les deux écritures : tu obtiens cos(π⁄12), sin(5π⁄12)… en valeurs exactes.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 94. Valeurs exactes par deux écritures d\'un même complexe »',
         },
@@ -1276,15 +1060,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'historique',
           titre: 'Abraham de Moivre et la formule qui porte son nom',
           text:
-            'Le mathématicien français **Abraham de Moivre**, protestant réfugié à Londres après ' +
-            "la révocation de l'édit de Nantes, établit dès 1707 la relation " +
-            '$(\\cos\\theta+i\\sin\\theta)^n=\\cos(n\\theta)+i\\sin(n\\theta)$ qui porte aujourd\'hui ' +
-            'son nom — sans jamais l\'écrire avec la notation $i$ moderne, introduite plus tard ' +
-            "par Euler. Une anecdote restée célèbre raconte sa propre mort : vers la fin de sa " +
-            'vie, de Moivre aurait remarqué qu\'il dormait chaque jour un quart d\'heure de plus ' +
-            "que la veille. En prolongeant cette progression arithmétique jusqu'à ce que la " +
-            "durée de sommeil atteigne 24 heures, il aurait calculé — et prédit avec exactitude " +
-            '— la date de sa propre mort, le 27 novembre 1754.',
+            'Le mathématicien français **Abraham de Moivre** est un protestant réfugié à Londres après la révocation de l\'édit de Nantes. Dès 1707, il établit la relation $(\\cos\\theta+i\\sin\\theta)^n=\\cos(n\\theta)+i\\sin(n\\theta)$ qui porte aujourd\'hui son nom. Il ne l\'écrit jamais avec la notation $i$ moderne, arrivée plus tard avec Euler. Une histoire célèbre raconte sa propre mort. Vers la fin de sa vie, de Moivre aurait remarqué une chose. Il dormait chaque jour un quart d\'heure de plus que la veille. Il aurait prolongé cette progression (un quart d\'heure de plus par jour) jusqu\'à une durée de sommeil de 24 heures. Il aurait ainsi calculé, et prédit avec exactitude, la date de sa propre mort : le 27 novembre 1754.',
           image: {
             src: '/images/historique/demoivre.jpg',
             alt: 'Portrait d\'Abraham de Moivre',
@@ -1310,25 +1086,20 @@ export const nombresComplexes: ChapterContent = {
               { cx: 0, cy: 0, fromDeg: 0, toDeg: 75, radiusPx: 36, label: '3θ', tone: 'good' },
             ],
             caption:
-              'Élever à la puissance $n$ un point du cercle unité d\'angle $\\theta$ multiplie ' +
-              'son angle par $n$ — ici $n=3$.',
+              'Élever à la puissance $n$ un point du cercle unité d\'angle $\\theta$ multiplie son angle par $n$. Ici, $n=3$.',
           },
         },
         {
           kind: 'exempleLibre',
           label: 'Démonstration — via la forme exponentielle',
           blocks: [
-            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (section 4) : c\'est la définition même de $e^{i\\theta}$' },
-            { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^n = (e^{i\\theta})^n$ — on élève les deux membres à la puissance $n$' },
+            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (point 4) : c\'est la définition même de $e^{i\\theta}$' },
+            { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^n = (e^{i\\theta})^n$ — on élève les deux côtés à la puissance $n$' },
             { kind: 'para', text: '$(e^{i\\theta})^n = e^{i\\theta}\\cdot e^{i\\theta}\\cdots e^{i\\theta}$ ($n$ facteurs) $= e^{i(\\theta+\\theta+\\ldots+\\theta)} = e^{in\\theta}$ — propriété des puissances : les exposants s\'additionnent, $n$ fois le même angle' },
             {
               kind: 'para',
               text:
-                'Reste à réécrire $e^{in\\theta}$ sous forme trigonométrique : par la formule ' +
-                'd\'Euler, appliquée cette fois à l\'angle $n\\theta$, $e^{in\\theta} = ' +
-                '\\cos(n\\theta)+i\\sin(n\\theta)$. En combinant les deux bouts de la chaîne ' +
-                'd\'égalités : $(\\cos\\theta+i\\sin\\theta)^n = \\cos(n\\theta)+i\\sin(n\\theta)$ ' +
-                '— exactement la formule de Moivre.',
+                'Reste à réécrire $e^{in\\theta}$ sous forme trigonométrique. La formule d\'Euler, appliquée cette fois à l\'angle $n\\theta$, donne $e^{in\\theta} = \\cos(n\\theta)+i\\sin(n\\theta)$. Relie les deux bouts de la chaîne d\'égalités : $(\\cos\\theta+i\\sin\\theta)^n = \\cos(n\\theta)+i\\sin(n\\theta)$. C\'est exactement la formule de Moivre.',
             },
           ],
         },
@@ -1336,28 +1107,19 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration alternative — par récurrence sur n, sans passer par eⁱᶿ',
           blocks: [
-            { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^1 = \\cos(1\\cdot\\theta)+i\\sin(1\\cdot\\theta)$ — initialisation : vrai trivialement pour $n=1$' },
-            { kind: 'para', text: 'Hérédité — tu supposes la propriété vraie au rang $n-1$ : $(\\cos\\theta+i\\sin\\theta)^{n-1} = \\cos((n-1)\\theta)+i\\sin((n-1)\\theta)$' },
+            { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^1 = \\cos(1\\cdot\\theta)+i\\sin(1\\cdot\\theta)$ — initialisation (le premier cas) : c\'est évident pour $n=1$' },
+            { kind: 'para', text: 'Hérédité (passage d\'un rang au suivant) — tu supposes la propriété vraie au rang $n-1$ : $(\\cos\\theta+i\\sin\\theta)^{n-1} = \\cos((n-1)\\theta)+i\\sin((n-1)\\theta)$' },
             { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^n = (\\cos\\theta+i\\sin\\theta)^{n-1}\\cdot(\\cos\\theta+i\\sin\\theta)^1$ — tu sépares un facteur, pour appliquer l\'hypothèse de récurrence' },
             { kind: 'para', text: '$= [\\cos((n-1)\\theta)+i\\sin((n-1)\\theta)]\\cdot[\\cos\\theta+i\\sin\\theta]$ — tu remplaces le premier facteur par l\'hypothèse de récurrence' },
             {
               kind: 'para',
               text:
-                'C\'est exactement le produit de deux complexes trigonométriques traité à la ' +
-                'section 4 (module 1 ici, aux angles $(n-1)\\theta$ et $\\theta$) : il vaut ' +
-                '$\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = ' +
-                '\\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès ' +
-                'qu\'elle l\'est au rang $n-1$ ; comme elle est vraie au rang 1, elle est ' +
-                'vraie pour tout entier $n\\ge1$ — c\'est le principe de récurrence.',
+                'C\'est exactement le produit de deux complexes en forme trigonométrique, vu au point 4. Ici, ils ont pour module 1 et pour angles $(n-1)\\theta$ et $\\theta$. Ce produit vaut $\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = \\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$. Or elle est vraie au rang 1. Elle est donc vraie pour tout entier $n\\ge1$ : c\'est le principe de récurrence.',
             },
             {
               kind: 'para',
               text:
-                '**Et pour les entiers négatifs ?** Pour $n=0$, les deux membres valent 1. Pour $n=-m$ ($m\\ge1$) : ' +
-                '$(\\cos\\theta+i\\sin\\theta)^{-m} = \\dfrac{1}{\\cos(m\\theta)+i\\sin(m\\theta)} = ' +
-                '\\cos(m\\theta)-i\\sin(m\\theta) = \\cos(-m\\theta)+i\\sin(-m\\theta)$ — l\'inverse ' +
-                'd\'un complexe de module 1 est son conjugué ($\\bar{u}=1/u$). La formule vaut donc ' +
-                'bien pour tout entier $n$.',
+                '**Et pour les entiers négatifs ?** Pour $n=0$, les deux côtés valent 1. Pour $n=-m$ ($m\\ge1$) : $(\\cos\\theta+i\\sin\\theta)^{-m} = \\dfrac{1}{\\cos(m\\theta)+i\\sin(m\\theta)} = \\cos(m\\theta)-i\\sin(m\\theta) = \\cos(-m\\theta)+i\\sin(-m\\theta)$. En effet, l\'inverse d\'un complexe de module 1 est son conjugué ($\\bar{u}=1/u$). La formule vaut donc bien pour tout entier $n$.',
             },
           ],
         },
@@ -1368,19 +1130,14 @@ export const nombresComplexes: ChapterContent = {
           items: [
             'Développe $(\\cos x+i\\sin x)^n$ par le binôme de Newton : $(\\cos x+i\\sin ' +
               'x)^n = \\sum_{k=0}^{n} C(n,k)\\cdot\\cos^{n-k}x\\cdot(i\\sin x)^k$',
-            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 ' +
-              '(section 1). Les termes à $k$ PAIR redonnent un réel (la partie $\\cos(nx)$) ; ' +
-              'les termes à $k$ IMPAIR redonnent un imaginaire pur (la partie $i\\cdot\\sin(nx)$). ' +
-              'Il ne reste plus qu\'à identifier les deux parties séparément.',
+            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 (point 1). Les termes à $k$ **pair** donnent un réel : la partie $\\cos(nx)$. Les termes à $k$ **impair** donnent un imaginaire pur : la partie $i\\cdot\\sin(nx)$. Il ne reste plus qu\'à identifier les deux parties séparément.',
           ],
         },
         {
           kind: 'piege',
           label: 'Piège central de cette technique',
           text:
-            'Oublier UN SEUL signe issu d\'un $i^2$ ou $i^4$ (le traiter comme $+1$ au lieu de ' +
-            '$-1$, par exemple) rend le résultat final faux — même si tous les autres termes ' +
-            'sont exacts ! Chaque puissance de $i$ doit être résolue une par une.',
+            'Oublier **un seul** signe venu d\'un $i^2$ ou $i^4$ rend le résultat final faux, même si tous les autres termes sont exacts ! Par exemple, le traiter comme $+1$ au lieu de $-1$. Chaque puissance de $i$ doit être calculée une par une.',
         },
         {
           kind: 'exempleLibre',
@@ -1412,9 +1169,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Les coefficients ne dépendent jamais de x',
           text:
-            'Les coefficients binomiaux $C(n,k)$ sont purement COMBINATOIRES : ils ne ' +
-            'dépendent que de $n$ et $k$, jamais de l\'angle $x$ — exactement comme dans le ' +
-            'développement classique de $(a+b)^n$.',
+            'Les coefficients binomiaux $C(n,k)$ viennent seulement du comptage (combinatoire). Ils ne dépendent que de $n$ et $k$, jamais de l\'angle $x$. C\'est exactement comme dans le développement habituel de $(a+b)^n$.',
         },
         { kind: 'subheading', text: 'Le chemin inverse : linéariser cosⁿx' },
         {
@@ -1423,9 +1178,7 @@ export const nombresComplexes: ChapterContent = {
           items: [
             'Les formules d\'Euler donnent $\\cos x = \\dfrac{e^{ix}+e^{-ix}}{2}$ et ' +
               '$\\sin x = \\dfrac{e^{ix}-e^{-ix}}{2i}$ (additionne ou soustrais $e^{ix}$ et $e^{-ix}$).',
-            'Pour **linéariser** $\\cos^nx$ — l\'écrire sans puissance, comme une somme de ' +
-              '$\\cos(kx)$ —, élève cette expression à la puissance $n$ par le binôme de Newton, ' +
-              'puis regroupe les termes deux à deux : $e^{ikx}+e^{-ikx}=2\\cos(kx)$.',
+            '**Linéariser** $\\cos^nx$, c\'est l\'écrire sans puissance, comme une somme de $\\cos(kx)$. Pour cela, élève cette expression à la puissance $n$ par le binôme de Newton. Puis regroupe les termes deux à deux : $e^{ikx}+e^{-ikx}=2\\cos(kx)$.',
           ],
         },
         {
@@ -1459,20 +1212,13 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Avec des sinus : 2i sin(kx)',
           text:
-            'Quand l\'expression contient $\\sin x$, son dénominateur $2i$ entre dans le facteur ' +
-            'constant : calcule les puissances de $i$ une par une, $(2i)^2=-4$ et $(2i)^3=-8i$. Les ' +
-            'termes du développement se regroupent alors aussi par différences : ' +
-            '$e^{ikx}-e^{-ikx}=2i\\sin(kx)$. Par exemple, $\\sin^3x=\\dfrac{(e^{ix}-e^{-ix})^3}{(2i)^3}=' +
-            '\\dfrac{2i\\sin(3x)-6i\\sin x}{-8i}=\\dfrac{3\\sin x-\\sin(3x)}{4}$.',
+            'Quand l\'expression contient $\\sin x$, son dénominateur $2i$ entre dans le facteur constant (le nombre devant). Calcule les puissances de $i$ une par une : $(2i)^2=-4$ et $(2i)^3=-8i$. Les termes du développement se regroupent alors aussi par différences : $e^{ikx}-e^{-ikx}=2i\\sin(kx)$. Par exemple, $\\sin^3x=\\dfrac{(e^{ix}-e^{-ix})^3}{(2i)^3}=\\dfrac{2i\\sin(3x)-6i\\sin x}{-8i}=\\dfrac{3\\sin x-\\sin(3x)}{4}$.',
         },
         {
           kind: 'astuce',
           label: 'Pourquoi linéariser ?',
           text:
-            'Une puissance $\\cos^nx$ ne s\'intègre pas directement, alors que $\\cos(kx)$ a une ' +
-            'primitive immédiate, $\\dfrac{\\sin(kx)}{k}$. Linéariser, c\'est exactement l\'outil ' +
-            'qui manquait pour calculer des intégrales comme $\\displaystyle\\int_0^{\\pi}\\cos^2x\\,dx=\\dfrac{\\pi}{2}$ ' +
-            '(chapitre « Intégrales et primitives »).',
+            'Une puissance $\\cos^nx$ ne s\'intègre pas directement. Au contraire, $\\cos(kx)$ a une primitive immédiate, $\\dfrac{\\sin(kx)}{k}$. Linéariser, c\'est exactement l\'outil qui manquait pour calculer des intégrales comme $\\displaystyle\\int_0^{\\pi}\\cos^2x\\,dx=\\dfrac{\\pi}{2}$ (chapitre « Intégrales et primitives »).',
         },
         {
           kind: 'application',
@@ -1504,12 +1250,7 @@ export const nombresComplexes: ChapterContent = {
                 { x: 1.526, y: -2.643, label: 'r > 1', tone: 'bad', labelPos: 'above' },
               ],
               caption:
-                'Deux cycles économiques partis du même point (année 0, $z_0=1$), dont la racine ' +
-                'complexe a le même argument $\\theta=\\pi/3$ mais un module différent. Chaque ' +
-                'année, le point est multiplié par $re^{i\\theta}$ : il tourne de $\\theta$ ET change ' +
-                "de taille d'un facteur $r$. Avec $r=0{,}7$ (vert), il s'enroule vers l'équilibre " +
-                "(l'origine) ; avec $r=1{,}25$ (rouge), il s'en éloigne de plus en plus — le cycle " +
-                'explose au lieu de se stabiliser.',
+                'Deux cycles économiques partent du même point (année 0, $z_0=1$). Leur racine complexe a le même argument $\\theta=\\pi/3$ mais un module différent. Chaque année, le point est multiplié par $re^{i\\theta}$ : il tourne de $\\theta$ **et** change de taille d\'un facteur $r$. Avec $r=0{,}7$ (vert), il s\'enroule vers l\'équilibre (l\'origine). Avec $r=1{,}25$ (rouge), il s\'en éloigne de plus en plus : le cycle explose au lieu de se stabiliser.',
             },
             {
               kind: 'curvePlot',
@@ -1541,26 +1282,11 @@ export const nombresComplexes: ChapterContent = {
               xAxisLabel: 'année n',
               yAxisLabel: 'revenu (écart à la tendance)',
               caption:
-                'Le revenu réel au fil des années — la partie réelle de $r^ne^{in\\theta}$, ' +
-                'mêmes $r$ et $\\theta$ que ci-dessus — pour les deux cas : la suite à r < 1 (vert) ' +
-                "oscille en revenant vite près de 0, celle à r > 1 (rouge) oscille avec une " +
-                "amplitude qui grandit d'année en année au lieu de se stabiliser.",
+                'Le revenu réel au fil des années : c\'est la partie réelle de $r^ne^{in\\theta}$, avec les mêmes $r$ et $\\theta$ que ci-dessus. Pour r < 1 (vert), la suite oscille et revient vite près de 0. Pour r > 1 (rouge), elle oscille avec une amplitude qui grandit d\'année en année, au lieu de se stabiliser.',
             },
           ],
           text:
-            "Certains modèles économiques décrivent le revenu national d'une année sur la " +
-            "suivante par une relation de récurrence (il dépend des deux années précédentes). " +
-            "L'équation qui caractérise cette récurrence a parfois des racines COMPLEXES " +
-            "plutôt que réelles — et c'est exactement là que la formule de Moivre devient " +
-            'utile : si une racine a pour module $r$ et pour argument $\\theta$, sa puissance ' +
-            "$n$-ième (son effet $n$ années plus tard) vaut $r^n(\\cos(n\\theta)+i\\sin(n\\theta))$, " +
-            'la formule du haut de cette section. Le comportement du revenu au fil du temps ne ' +
-            'dépend donc que de $r$ et $\\theta$ : si $r<1$, les cycles économiques ' +
-            's\'amortissent peu à peu vers un équilibre stable ; si $r>1$, ils s\'amplifient ' +
-            '(cycle explosif) ; si $r=1$, le même cycle se répète indéfiniment. L\'argument ' +
-            '$\\theta$, lui, fixe la durée de ce cycle. Un économiste qui teste la stabilité ' +
-            "d'un modèle regarde donc exactement les deux mêmes nombres que toi dans cette " +
-            'section.',
+            'Certains modèles économiques décrivent le revenu national d\'une année à l\'autre par une relation de récurrence. Le revenu d\'une année dépend des deux années précédentes. L\'équation liée à cette récurrence a parfois des racines **complexes** plutôt que réelles. C\'est là que la formule de Moivre devient utile. Si une racine a pour module $r$ et pour argument $\\theta$, sa puissance $n$-ième vaut $r^n(\\cos(n\\theta)+i\\sin(n\\theta))$. C\'est son effet $n$ années plus tard, donné par la formule du haut de ce point. Le comportement du revenu au fil du temps ne dépend donc que de $r$ et $\\theta$. Si $r<1$, les cycles économiques s\'amortissent peu à peu vers un équilibre stable. Si $r>1$, ils s\'amplifient (cycle explosif). Si $r=1$, le même cycle se répète sans fin. L\'argument $\\theta$, lui, fixe la durée de ce cycle. Un économiste qui teste la stabilité d\'un modèle regarde donc les deux mêmes nombres que toi dans ce point.',
           domaines: ['Économie', 'Modélisation'],
         },
         {
@@ -1568,11 +1294,7 @@ export const nombresComplexes: ChapterContent = {
           tag: 'spirale-puissances-widget',
           label: 'Manipule toi-même : la spirale des puissances',
           caption:
-            'Règle le module r et l\'argument θ de z : les points 1, z, z², …, z¹² dessinent ' +
-            'une spirale. Si r < 1, elle s\'enroule vers 0 (cycle amorti) ; si r = 1, elle ' +
-            'reste sur le cercle unité (Moivre) ; si r > 1, elle s\'éloigne (cycle ' +
-            'amplifié). Le curseur n met zⁿ en évidence, avec son module rⁿ et son argument ' +
-            'nθ.',
+            'Règle le module r et l\'argument θ de z : les points 1, z, z², …, z¹² dessinent une spirale. Si r < 1, elle s\'enroule vers 0 (cycle amorti). Si r = 1, elle reste sur le cercle unité (Moivre). Si r > 1, elle s\'éloigne (cycle amplifié). Le curseur n met zⁿ en évidence, avec son module rⁿ et son argument nθ.',
         },
         {
           kind: 'entrainement',
@@ -1586,7 +1308,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Linéariser avec les formules d\'Euler',
           generatorId: '6gen93',
-          description: ['Linéarise cos²x, sin³x, cos²x·sin²x… en quatre étapes (formules d\'Euler, binôme, regroupement en 2cos(kx) ou 2i·sin(kx), forme linéarisée), puis intègre : primitive et intégrale exacte sur un intervalle remarquable.'],
+          description: ['Linéarise cos²x, sin³x, cos²x·sin²x… en quatre étapes : formules d\'Euler, binôme, regroupement en 2cos(kx) ou 2i·sin(kx), forme linéarisée. Puis intègre : primitive et intégrale exacte sur un intervalle remarquable.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 93. Linéariser avec les formules d\'Euler »',
         },
@@ -1612,7 +1334,7 @@ export const nombresComplexes: ChapterContent = {
       cartes: [
         { question: 'Quelles sont les racines quatrièmes de l\'unité ?', reponse: '$1, i, -1, -i$ : les sommets d\'un carré.' },
         { question: 'Racines cubiques de $-8$ ?', reponse: '$1+i\\sqrt{3}$, $-2$ et $1-i\\sqrt{3}$.' },
-        { question: 'Écart angulaire entre deux racines n-ièmes consécutives ?', reponse: '$\\dfrac{2\\pi}{n}$, et non $\\dfrac{\\pi}{n}$.' },
+        { question: 'Écart angulaire entre deux racines n-ièmes qui se suivent ?', reponse: '$\\dfrac{2\\pi}{n}$, et non $\\dfrac{\\pi}{n}$.' },
         { question: 'i est-elle une racine cubique de l\'unité ?', reponse: 'Non : $i^3 = -i$ ; i est une racine quatrième.' },
       ],
       blocks: [
@@ -1623,9 +1345,7 @@ export const nombresComplexes: ChapterContent = {
           items: [
             'Les $n$ racines n-ièmes d\'un nombre complexe non nul $z=re^{i\\theta}$ sont : ' +
               '$z_k = r^{1/n}\\cdot e^{i(\\theta+2k\\pi)/n}$, pour $k=0,1,\\ldots,n-1$',
-            'Pour trouver ces racines, tu dois d\'abord écrire $z$ sous forme trigonométrique ' +
-              'ou exponentielle (module et argument) — il n\'existe aucune formule directe ' +
-              'depuis $a+bi$ tout seul.',
+            'Une racine n-ième d\'un nombre est un nombre dont la puissance n redonne ce nombre. Pour trouver ces racines, écris d\'abord $z$ sous forme trigonométrique ou exponentielle (module et argument). Il n\'existe aucune formule directe depuis $a+bi$ tout seul.',
           ],
         },
         {
@@ -1640,27 +1360,20 @@ export const nombresComplexes: ChapterContent = {
             polygon: { points: Array.from({ length: 6 }, (_, k) => ({ x: Math.cos((k * PI) / 3), y: Math.sin((k * PI) / 3) })), tone: 'accent' },
             points: Array.from({ length: 6 }, (_, k) => ({ x: Math.cos((k * PI) / 3), y: Math.sin((k * PI) / 3), tone: 'accent' as const })),
             caption:
-              'Les 6 racines sixièmes de l\'unité, régulièrement réparties sur le cercle ' +
-              'unité (angles espacés de $2\\pi/6$).',
+              'Les 6 racines sixièmes de l\'unité, réparties régulièrement sur le cercle unité (angles espacés de $2\\pi/6$).',
           },
         },
         {
           kind: 'methode',
           label: 'Une répartition géométrique régulière',
           items: [
-            'Toutes les racines partagent le MÊME module $r^{1/n}$ — seul l\'argument change ' +
-              '— et se répartissent régulièrement sur un cercle de centre $O$ : l\'angle ' +
-              'entre deux racines consécutives vaut toujours $2\\pi/n$. Relie-les entre elles ' +
-              ': tu obtiens un polygone régulier à $n$ côtés, inscrit dans ce cercle.',
+            'Toutes les racines ont le **même** module $r^{1/n}$ : seul l\'argument change. Elles se répartissent régulièrement sur un cercle de centre $O$. L\'angle entre deux racines qui se suivent vaut toujours $2\\pi/n$. Relie-les entre elles : tu obtiens un polygone régulier à $n$ côtés, inscrit dans ce cercle (ses sommets sont sur le cercle).',
           ],
         },
         {
           kind: 'piege',
           text:
-            'L\'espacement angulaire correct est en $2k\\pi$, pas $k\\pi$ — une erreur d\'un ' +
-            'facteur 2 donnerait un espacement deux fois trop petit ! Au-delà de $k=n-1$, les ' +
-            'angles se répètent modulo $2\\pi$ : il n\'y a jamais plus de $n$ racines ' +
-            'distinctes.',
+            'L\'espacement entre les angles est en $2k\\pi$, pas $k\\pi$. Une erreur d\'un facteur 2 donnerait un espacement deux fois trop petit ! Au-delà de $k=n-1$, les angles se répètent à $2\\pi$ près. Il n\'y a donc jamais plus de $n$ racines différentes.',
         },
         { kind: 'subheading', text: 'Racines n-ièmes de l\'unité' },
         {
@@ -1675,10 +1388,7 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Pour $n=4$ : les 4 racines quatrièmes de l\'unité sont $1, i, -1, -i$ — les 4 ' +
-                'sommets d\'un carré. Pour $n=3$ : les 3 racines cubiques de l\'unité sont ' +
-                '$1, e^{2i\\pi/3}, e^{4i\\pi/3}$ — un triangle équilatéral. Attention : $i$ ' +
-                'et $-i$ sont des racines QUATRIÈMES, jamais cubiques !',
+                'Pour $n=4$ : les 4 racines quatrièmes de l\'unité sont $1, i, -1, -i$, les 4 sommets d\'un carré. Pour $n=3$ : les 3 racines cubiques de l\'unité sont $1, e^{2i\\pi/3}, e^{4i\\pi/3}$, qui forment un triangle équilatéral. Attention : $i$ et $-i$ sont des racines **quatrièmes**, jamais cubiques !',
             },
           ],
         },
@@ -1686,8 +1396,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'La somme des racines n-ièmes de l\'unité vaut 0',
           text:
-            'C\'est une identité classique, valable dès que $n\\ge2$ : géométriquement, leur ' +
-            'isobarycentre est le centre du cercle, l\'origine $O$.',
+            'C\'est une égalité classique, vraie dès que $n\\ge2$. Dans le plan, leur isobarycentre (le point « moyen » des racines) est le centre du cercle, l\'origine $O$.',
         },
         {
           kind: 'exemple',
@@ -1708,9 +1417,7 @@ export const nombresComplexes: ChapterContent = {
             {
               tag: 'contrôle par factorisation',
               text:
-                '$z^3+8=(z+2)(z^2-2z+4)$ : la racine réelle $-2$, puis $z^2-2z+4=0$ ($\\Delta=-12$) ' +
-                'donne $z=\\dfrac{2\\pm2i\\sqrt{3}}{2}=1\\pm i\\sqrt{3}$ — 3 racines pour un degré 3, ' +
-                'comme l\'annonce le théorème fondamental (section 3)',
+                '$z^3+8=(z+2)(z^2-2z+4)$ : la racine réelle $-2$, puis $z^2-2z+4=0$ ($\\Delta=-12$) donne $z=\\dfrac{2\\pm2i\\sqrt{3}}{2}=1\\pm i\\sqrt{3}$. On a bien 3 racines pour un degré 3, comme l\'annonce le théorème fondamental (point 3)',
             },
           ],
           result: { tag: '3 racines — un triangle équilatéral', text: '$1+i\\sqrt{3}, \\quad -2, \\quad 1-i\\sqrt{3}$' },
@@ -1720,10 +1427,7 @@ export const nombresComplexes: ChapterContent = {
           tag: 'racines-niemes-widget',
           label: 'Manipule toi-même : n racines, un polygone régulier',
           caption:
-            'Fais glisser n, r et θ. Le réglage de départ (n = 4, r = 1, θ = 0) reproduit ' +
-            'les 4 racines quatrièmes de l\'unité citées plus haut : 1, i, −1, −i. Essaie ' +
-            'les racines cubiques de −8 et de 8i, puis coche « Vérifier » : chaque racine ' +
-            'élevée à la puissance n retombe sur z.',
+            'Fais glisser n, r et θ. Le réglage de départ (n = 4, r = 1, θ = 0) reproduit les 4 racines quatrièmes de l\'unité. Ce sont celles citées plus haut : 1, i, −1, −i. Essaie les racines cubiques de −8 et de 8i, puis coche « Vérifier ». Chaque racine élevée à la puissance n retombe sur z.',
         },
         {
           kind: 'exempleLibre',
@@ -1731,15 +1435,11 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: '$S = \\sum_{k=0}^{n-1} e^{2ik\\pi/n} = \\sum_{k=0}^{n-1} (e^{2i\\pi/n})^k$ — pose $\\omega=e^{2i\\pi/n}$ : chaque racine est une puissance de $\\omega$' },
             { kind: 'para', text: '$S = 1+\\omega+\\omega^2+\\ldots+\\omega^{n-1}$ — somme géométrique de raison $\\omega$, $n$ termes' },
-            { kind: 'para', text: '$(\\omega-1)\\cdot S = \\omega^n - 1$ — identité de la somme géométrique : $(\\omega-1)(1+\\omega+\\ldots+\\omega^{n-1}) = \\omega^n-1$ (les termes intermédiaires se télescopent)' },
+            { kind: 'para', text: '$(\\omega-1)\\cdot S = \\omega^n - 1$ — identité de la somme géométrique : $(\\omega-1)(1+\\omega+\\ldots+\\omega^{n-1}) = \\omega^n-1$ (les termes du milieu s\'annulent deux à deux)' },
             {
               kind: 'para',
               text:
-                'Or $\\omega^n = (e^{2i\\pi/n})^n = e^{2i\\pi} = 1$ — formule de Moivre, ' +
-                'section 5, ou simplement un tour complet du cercle — donc $\\omega^n-1 = 0$. ' +
-                'Comme $n\\ge2$, $\\omega=e^{2i\\pi/n}\\ne1$ (l\'angle $2\\pi/n$ n\'est pas un ' +
-                'multiple de $2\\pi$), donc $\\omega-1\\ne0$ : tu peux diviser, et $S = ' +
-                '0/(\\omega-1) = 0$.',
+                'Or $\\omega^n = (e^{2i\\pi/n})^n = e^{2i\\pi} = 1$ : c\'est la formule de Moivre (point 5), ou simplement un tour complet du cercle. Donc $\\omega^n-1 = 0$. Comme $n\\ge2$, $\\omega=e^{2i\\pi/n}\\ne1$ : l\'angle $2\\pi/n$ n\'est pas un multiple de $2\\pi$. Donc $\\omega-1\\ne0$ : tu peux diviser, et $S = 0/(\\omega-1) = 0$.',
             },
           ],
         },
@@ -1755,17 +1455,9 @@ export const nombresComplexes: ChapterContent = {
           kind: 'methode',
           label: 'Polygone régulier de centre quelconque : sommets, côté, aire',
           items: [
-            'Polygone régulier à $n$ sommets de centre $C$ (affixe $c$) et de sommet $Z_0=A$ (affixe $a$), ' +
-              'numérotés dans le sens trigonométrique : on passe d\'un sommet au suivant par la rotation de ' +
-              'centre $C$ et d\'angle $\\frac{2\\pi}{n}$. On fait tourner le vecteur $\\overrightarrow{CA}$ ' +
-              '(affixe $a-c$), puis on ajoute $c$ : $z_k=c+(a-c)\\,e^{2ik\\pi/n}$, pour $k=0,1,\\ldots,n-1$.',
-            'Polygone inscrit dans un cercle de centre $O$ et de rayon $r$, avec $z_k=z_0\\,e^{2ik\\pi/n}$ : ' +
-              'le côté vaut $|z_1-z_0|=r\\,|e^{2i\\pi/n}-1|=2r\\sin\\frac{\\pi}{n}$ (factorise ' +
-              '$e^{i\\pi/n}$ et utilise $e^{i\\alpha}-e^{-i\\alpha}=2i\\sin\\alpha$) ; l\'aire est celle de $n$ ' +
-              'triangles isocèles de sommet $O$ : $\\mathcal{A}=\\frac{n}{2}\\,r^2\\sin\\frac{2\\pi}{n}$.',
-            'Somme des affixes des sommets, avec $\\omega=e^{2i\\pi/n}$ : $z_0+\\cdots+z_{n-1}=nc+(a-c)\\,S$, où ' +
-              '$S=1+\\omega+\\cdots+\\omega^{n-1}$ est la somme des racines n-ièmes de l\'unité, nulle : la somme ' +
-              'des affixes des sommets vaut donc $nc$.',
+            'Prends un polygone régulier à $n$ sommets, de centre $C$ (affixe $c$) et de sommet $Z_0=A$ (affixe $a$). Ses sommets sont numérotés dans le sens trigonométrique (sens contraire des aiguilles d\'une montre). On passe d\'un sommet au suivant par la rotation de centre $C$ et d\'angle $\\frac{2\\pi}{n}$. On fait tourner le vecteur $\\overrightarrow{CA}$ (affixe $a-c$), puis on ajoute $c$ : $z_k=c+(a-c)\\,e^{2ik\\pi/n}$, pour $k=0,1,\\ldots,n-1$.',
+            'Prends un polygone inscrit dans un cercle de centre $O$ et de rayon $r$, avec $z_k=z_0\\,e^{2ik\\pi/n}$. Son côté vaut $|z_1-z_0|=r\\,|e^{2i\\pi/n}-1|=2r\\sin\\frac{\\pi}{n}$ (factorise $e^{i\\pi/n}$ et utilise $e^{i\\alpha}-e^{-i\\alpha}=2i\\sin\\alpha$). Son aire est celle de $n$ triangles isocèles de sommet $O$ : $\\mathcal{A}=\\frac{n}{2}\\,r^2\\sin\\frac{2\\pi}{n}$.',
+            'Somme des affixes des sommets, avec $\\omega=e^{2i\\pi/n}$ : $z_0+\\cdots+z_{n-1}=nc+(a-c)\\,S$. Ici, $S=1+\\omega+\\cdots+\\omega^{n-1}$ est la somme des racines n-ièmes de l\'unité, qui est nulle. La somme des affixes des sommets vaut donc $nc$.',
           ],
         },
         {
@@ -1773,7 +1465,7 @@ export const nombresComplexes: ChapterContent = {
           title: 'Polygones réguliers et racines n-ièmes',
           generatorId: '6gen97',
           description: [
-            'Calcule les affixes exactes des sommets d\'un polygone régulier de centre C par une rotation, son côté 2r·sin(π⁄n), son périmètre et son aire, puis justifie que la somme des racines n-ièmes de l\'unité est nulle.',
+            'Calcule par une rotation les affixes exactes des sommets d\'un polygone régulier de centre C. Calcule aussi son côté 2r·sin(π⁄n), son périmètre et son aire. Puis justifie que la somme des racines n-ièmes de l\'unité est nulle.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 97. Polygones réguliers et racines n-ièmes »',
@@ -1809,13 +1501,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'intuition',
           label: 'Une idée déjà familière : tourner, agrandir, glisser',
           text:
-            'Translation, rotation, homothétie : tu connais déjà ces trois transformations ' +
-            'depuis la géométrie. Ce qui change ici, c\'est l\'outil — au lieu de manipuler ' +
-            'des coordonnées, UNE SEULE multiplication (ou addition) complexe suffit à décrire ' +
-            'chacune d\'elles. Multiplier par un nombre de module 1, c\'est tourner ; ' +
-            'multiplier par un réel, c\'est agrandir ou réduire ; additionner un complexe, ' +
-            'c\'est glisser. Les nombres complexes ne sont pas là pour compliquer la ' +
-            'géométrie — ils la rendent plus rapide à calculer.',
+            'Translation, rotation, homothétie : tu connais déjà ces trois transformations depuis la géométrie. Ce qui change ici, c\'est l\'outil. Au lieu de manipuler des coordonnées, **une seule** multiplication (ou addition) complexe suffit à décrire chacune d\'elles. Multiplier par un nombre de module 1, c\'est tourner. Multiplier par un réel, c\'est agrandir ou réduire. Additionner un complexe, c\'est glisser. Les nombres complexes ne sont pas là pour compliquer la géométrie : ils la rendent plus rapide à calculer.',
         },
         {
           kind: 'definition',
@@ -1824,7 +1510,7 @@ export const nombresComplexes: ChapterContent = {
             '**Translation** de vecteur d\'affixe $b$ : $z\' = z+b$.',
             '**Rotation** de centre $\\Omega$ (affixe $z_0$) et d\'angle $\\theta$ : $z\' = ' +
               'e^{i\\theta}(z-z_0)+z_0$.',
-            '**Homothétie** de centre $\\Omega$ et de rapport $k$ RÉEL : $z\' = k(z-z_0)+z_0$.',
+            '**Homothétie** de centre $\\Omega$ et de rapport $k$ **réel** : $z\' = k(z-z_0)+z_0$.',
           ],
         },
         {
@@ -1857,17 +1543,12 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: '$M(z),\\ z=x+yi \\qquad A(c),\\ c=a+bi \\qquad P(z+c)$ — nomme les 3 points par leurs affixes' },
             { kind: 'para', text: '$z+c = (x+a)+(y+b)i$ — développe l\'affixe de $P$, partie réelle + partie imaginaire' },
-            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (section 2)' },
+            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (point 2)' },
             { kind: 'para', text: 'affixe de $\\vec{OA}$ = affixe($A$) − affixe($O$) = $c - 0 = c$ — même calcul pour le vecteur de référence $\\vec{OA}$' },
             {
               kind: 'para',
               text:
-                '$\\vec{MP}$ et $\\vec{OA}$ ont donc TOUJOURS la même affixe $c$, quel que soit ' +
-                'le point $M$ de départ — ils sont donc toujours égaux comme vecteurs (même ' +
-                'direction, même sens, même longueur). Deux vecteurs égaux, c\'est exactement ' +
-                'dire que $P$ est l\'image de $M$ par la translation de vecteur $\\vec{OA}$ : ' +
-                'c\'est la définition même d\'une translation. Comme ça vaut pour tout $M$, la ' +
-                'transformation $z\\mapsto z+c$ tout entière EST cette translation.',
+                '$\\vec{MP}$ et $\\vec{OA}$ ont donc **toujours** la même affixe $c$, quel que soit le point $M$ de départ. Ils sont donc toujours égaux comme vecteurs : même direction, même sens, même longueur. Or deux vecteurs égaux, c\'est exactement dire que $P$ est l\'image de $M$ par la translation de vecteur $\\vec{OA}$. C\'est la définition même d\'une translation. Comme ça vaut pour tout $M$, la transformation $z\\mapsto z+c$ tout entière **est** cette translation.',
             },
           ],
         },
@@ -1905,29 +1586,17 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — pourquoi multiplier par un complexe combine rotation et homothétie',
           blocks: [
             { kind: 'para', text: 'Cas $z_0=0$ (centre $O$) : $z = \\rho(\\cos\\theta+i\\sin\\theta), \\ c = r(\\cos\\alpha+i\\sin\\alpha)$ — écris $z$ et le multiplicateur $c$ sous forme trigonométrique' },
-            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (section 4)' },
+            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (point 4)' },
             {
               kind: 'para',
               text:
-                'Le point d\'affixe $zc$ a donc pour module $r\\rho$ (celui de $z$, multiplié ' +
-                'par $r=|c|$) et pour argument $\\theta+\\alpha$ (celui de $z$, augmenté de ' +
-                '$\\alpha=\\arg(c)$). Ajouter $\\alpha$ à l\'argument SANS toucher au module, ' +
-                'c\'est une rotation de centre $O$ et d\'angle $\\alpha$ ; multiplier ensuite ' +
-                'le module par $r$ SANS toucher à l\'argument, c\'est une homothétie de ' +
-                'centre $O$ et de rapport $r$. Les deux effets se produisent en même temps ' +
-                'dans $zc$ : c\'est bien la composée des deux.',
+                'Le point d\'affixe $zc$ a donc pour module $r\\rho$ : celui de $z$, multiplié par $r=|c|$. Son argument est $\\theta+\\alpha$ : celui de $z$, augmenté de $\\alpha=\\arg(c)$. Ajouter $\\alpha$ à l\'argument **sans** toucher au module, c\'est une rotation de centre $O$ et d\'angle $\\alpha$. Multiplier ensuite le module par $r$ **sans** toucher à l\'argument, c\'est une homothétie de centre $O$ et de rapport $r$. Les deux effets se produisent en même temps dans $zc$ : c\'est bien la composée des deux (l\'une puis l\'autre).',
             },
             { kind: 'para', text: 'Cas général (centre $\\Omega$ d\'affixe $z_0$) : $z\'-z_0 = c(z-z_0)$ — applique le cas $z_0=0$ ci-dessus au vecteur $\\vec{\\Omega M}$, d\'affixe $z-z_0$' },
             {
               kind: 'para',
               text:
-                'Le vecteur $\\vec{\\Omega M}$ subit la rotation+homothétie de centre $O$ ' +
-                'tout juste démontrée (tout vecteur peut se traiter comme si son origine ' +
-                'était $O$) : il devient $\\vec{\\Omega M\'}$, d\'affixe $c(z-z_0)$. Il ne ' +
-                'reste qu\'à retranslater l\'origine en $\\Omega$ (translation, ci-dessus) ' +
-                'pour obtenir $z\' = z_0 + c(z-z_0)$ : exactement la formule annoncée en tête ' +
-                'de section, avec $c=e^{i\\theta}$ pour une rotation pure, ou $c=k$ réel pour ' +
-                'une homothétie pure.',
+                'Le vecteur $\\vec{\\Omega M}$ subit la rotation et l\'homothétie de centre $O$ qu\'on vient de démontrer. En effet, tout vecteur peut se traiter comme si son origine était $O$. Il devient $\\vec{\\Omega M\'}$, d\'affixe $c(z-z_0)$. Il ne reste qu\'à replacer l\'origine en $\\Omega$ (translation, ci-dessus). Tu obtiens $z\' = z_0 + c(z-z_0)$ : exactement la formule annoncée en tête de ce point. Prends $c=e^{i\\theta}$ pour une rotation pure, ou $c=k$ réel pour une homothétie pure.',
             },
           ],
         },
@@ -1935,29 +1604,20 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Deux cas particuliers utiles',
           text:
-            '$z\'=iz$ : comme $i=e^{i\\pi/2}$, c\'est la rotation de centre $O$ et d\'angle ' +
-            '$\\pi/2$ (module 1 : pas d\'homothétie). $z\'=i^2z=-z$ : deux rotations de ' +
-            '$\\pi/2$ composées, donc une rotation de $\\pi$ — c\'est la symétrie centrale de ' +
-            'centre $O$ : $M$ et $M\'$ alignés avec $O$, à égale distance de part et d\'autre.',
+            '$z\'=iz$ : comme $i=e^{i\\pi/2}$, c\'est la rotation de centre $O$ et d\'angle $\\pi/2$ (module 1 : pas d\'homothétie). $z\'=i^2z=-z$ : ce sont deux rotations de $\\pi/2$ à la suite, donc une rotation de $\\pi$. C\'est la symétrie centrale de centre $O$ : $M$ et $M\'$ sont alignés avec $O$, à égale distance de part et d\'autre.',
         },
         {
           kind: 'atelier',
           tag: 'transformation-az-b-widget',
           label: 'Manipule toi-même : classer et composer z′ = az + b',
           caption:
-            'Fais glisser |a|, arg(a), Re(b), Im(b). Le réglage de départ (|a| = 1, arg(a) ' +
-            '= 90°, b = 0) reproduit le cas z′ = iz de l\'astuce ci-dessus : rotation de ' +
-            'centre $O$ et d\'angle $\\dfrac{\\pi}{2}$. Fais glisser M pour voir son image M′, le centre Ω, ' +
-            'l\'angle et le rapport ; le mode « Composer » montre que l\'ordre compte quand ' +
-            'les centres diffèrent.',
+            'Fais glisser |a|, arg(a), Re(b), Im(b). Le réglage de départ (|a| = 1, arg(a) = 90°, b = 0) reproduit le cas z′ = iz de l\'astuce ci-dessus. C\'est la rotation de centre O et d\'angle π⁄2. Fais glisser M pour voir son image M′, le centre Ω, l\'angle et le rapport. Le mode « Composer » montre que l\'ordre compte quand les centres sont différents.',
         },
         {
           kind: 'definition',
           label: 'Similitude directe',
           items: [
-            'Une similitude directe s\'écrit $z\' = az+b$, avec $a$ un complexe NON NUL. En ' +
-              'écrivant $a = |a|e^{i\\theta}$, tu vois qu\'elle combine une rotation d\'angle ' +
-              '$\\theta = \\arg(a)$ et une homothétie de rapport $|a|$, de même centre.',
+            'Une similitude directe s\'écrit $z\' = az+b$, avec $a$ un complexe **non nul**. Écris $a = |a|e^{i\\theta}$ : tu vois qu\'elle combine une rotation d\'angle $\\theta = \\arg(a)$ et une homothétie de rapport $|a|$. Les deux ont le même centre.',
             '$|a|$ = rapport d\'agrandissement $\\qquad \\arg(a)$ = angle de rotation',
           ],
         },
@@ -1974,16 +1634,13 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'methode',
           label: 'Retrouver le centre d\'une transformation',
-          items: ['Pour $a\\ne1$, le centre $\\Omega$ est l\'unique point FIXE de la transformation : résous $z_0=az_0+b$, ce qui donne $z_0 = \\dfrac{b}{1-a}$.'],
+          items: ['Pour $a\\ne1$, le centre $\\Omega$ est l\'unique point **fixe** de la transformation (le point qui ne bouge pas). Résous $z_0=az_0+b$ : cela donne $z_0 = \\dfrac{b}{1-a}$.'],
         },
         {
           kind: 'astuce',
           label: 'Composer, c\'est multiplier les multiplicateurs',
           text:
-            'Deux transformations de MÊME centre $\\Omega$ (multiplicateurs $a$ et $k$) ' +
-            'commutent toujours : leur composée a pour multiplicateur $ak=ka$, puisque la ' +
-            'multiplication complexe est commutative. En revanche, une rotation et une ' +
-            'translation ne commutent PAS en général — l\'ordre de composition compte.',
+            'Deux transformations de **même** centre $\\Omega$ (multiplicateurs $a$ et $k$) commutent toujours : l\'ordre ne compte pas. Leur composée a pour multiplicateur $ak=ka$, car la multiplication complexe est commutative. Par contre, une rotation et une translation ne commutent **pas** en général : l\'ordre de composition compte.',
         },
         {
           kind: 'exemple',
@@ -2007,9 +1664,7 @@ export const nombresComplexes: ChapterContent = {
           result: {
             tag: 'à retenir',
             text:
-              'Les angles s\'additionnent (multiplicateur $e^{i\\theta_1}e^{i\\theta_2}$) : la composée ' +
-              'est une rotation d\'angle $\\theta_1+\\theta_2$ si cet angle n\'est pas un multiple de ' +
-              '$2\\pi$, une translation sinon — mais son centre dépend de l\'ordre.',
+              'Les angles s\'additionnent (multiplicateur $e^{i\\theta_1}e^{i\\theta_2}$). La composée est une rotation d\'angle $\\theta_1+\\theta_2$ si cet angle n\'est pas un multiple de $2\\pi$, une translation sinon. Mais son centre dépend de l\'ordre.',
           },
         },
         {
@@ -2041,9 +1696,7 @@ export const nombresComplexes: ChapterContent = {
                 { cx: 0, cy: 0, fromDeg: 0, toDeg: 90, radiusPx: 60, label: 'nθ', tone: 'good' },
               ],
               caption:
-                'Multiplier z par $e^{i\\theta}$ fait pivoter le point de θ sur le cercle de ' +
-                'rayon |z| (ici 6 petits pas de 15°, un par image affichée). Par la formule de ' +
-                'Moivre, ces 6 petites rotations équivalent à UNE seule rotation de 6θ = 90°.',
+                'Multiplier z par $e^{i\\theta}$ fait pivoter le point de θ sur le cercle de rayon |z|. Ici, 6 petits pas de 15°, un par image affichée. Par la formule de Moivre, ces 6 petites rotations reviennent à **une** seule rotation de 6θ = 90°.',
             },
             {
               kind: 'complexPlane',
@@ -2064,27 +1717,11 @@ export const nombresComplexes: ChapterContent = {
                 { cx: 1.229, cy: 0.86, fromDeg: 35, toDeg: 90, radiusPx: 22, label: 'θ₂', tone: 'good' },
               ],
               caption:
-                "Un bras à 2 articulations compose 2 rotations : le premier segment tourne de " +
-                "θ₁ depuis l'origine (orange), le second tourne de θ₂ EN PLUS depuis le bout du " +
-                'premier (vert) — la position finale de la pince est le résultat des deux ' +
-                'multiplications par un nombre complexe de module 1, appliquées l\'une après ' +
-                "l'autre.",
+                'Un bras à 2 articulations compose 2 rotations. Le premier segment tourne de θ₁ depuis l\'origine (orange). Le second tourne de θ₂ **en plus**, depuis le bout du premier (vert). La position finale de la pince vient de deux multiplications par un nombre complexe de module 1, l\'une après l\'autre.',
             },
           ],
           text:
-            "Dans un moteur de jeu vidéo en 2D ou pour commander un bras robotisé, faire " +
-            'pivoter un objet revient exactement à la rotation que tu viens de voir : on ' +
-            'représente sa position par un nombre complexe $z$, et on le multiplie par ' +
-            "$e^{i\\theta}$ pour le faire tourner de l'angle $\\theta$ voulu. Comme " +
-            "$|e^{i\\theta}|=1$, cette multiplication ne change jamais la distance au centre " +
-            "de rotation — seul l'argument change, exactement la définition d'une rotation " +
-            'donnée plus haut. Un moteur de jeu répète cette opération à chaque image ' +
-            'affichée, avec un tout petit $\\theta$ à chaque fois : par la formule de Moivre, ' +
-            '$n$ petites rotations d\'angle $\\theta$ équivalent à une seule rotation d\'angle ' +
-            '$n\\theta$, ce qui garantit une animation fluide et prévisible. Un bras robotisé ' +
-            'articulé fonctionne sur le même principe : la position de sa pince se calcule en ' +
-            'composant, articulation par articulation, une suite de rotations — chacune une ' +
-            'simple multiplication par un nombre complexe de module 1.',
+            'Pense à un moteur de jeu vidéo en 2D, ou à la commande d\'un bras robotisé. Faire pivoter un objet y est exactement la rotation que tu viens de voir. On représente sa position par un nombre complexe $z$. On le multiplie par $e^{i\\theta}$ pour le faire tourner de l\'angle $\\theta$ voulu. Comme $|e^{i\\theta}|=1$, cette multiplication ne change jamais la distance au centre de rotation. Seul l\'argument change : c\'est exactement la définition d\'une rotation donnée plus haut. Un moteur de jeu répète cette opération à chaque image affichée, avec un tout petit $\\theta$ à chaque fois. Par la formule de Moivre, $n$ petites rotations d\'angle $\\theta$ reviennent à une seule rotation d\'angle $n\\theta$. Cela garantit une animation fluide et prévisible. Un bras robotisé articulé marche sur le même principe. La position de sa pince se calcule en composant une suite de rotations, articulation par articulation. Chacune est une simple multiplication par un nombre complexe de module 1.',
           domaines: ['Informatique', 'Robotique', 'Jeux vidéo'],
         },
         {
@@ -2092,7 +1729,7 @@ export const nombresComplexes: ChapterContent = {
           badge: 'classer une transformation z′ = az + b',
           formula: 'Détermine la nature, le centre, l\'angle et le rapport de la transformation $z\' = (1+i)z + 2$.',
           steps: [
-            { tag: 'lire a et b', text: '$a = 1+i$ et $b = 2$ : $a \\neq 1$, a n\'est pas réel et $|a| = \\sqrt{2} \\neq 1$ : c\'est une similitude (rotation ET homothétie)' },
+            { tag: 'lire a et b', text: '$a = 1+i$ et $b = 2$ : $a \\neq 1$, a n\'est pas réel et $|a| = \\sqrt{2} \\neq 1$ : c\'est une similitude (rotation **et** homothétie)' },
             { tag: 'centre — point fixe', text: '$z_0 = \\dfrac{b}{1-a} = \\dfrac{2}{-i} = \\dfrac{2i}{-i \\cdot i} = 2i$' },
             { tag: 'angle et rapport', text: '$\\arg(a) = \\arg(1+i) = \\dfrac{\\pi}{4}$ ; $|a| = \\sqrt{2}$' },
           ],
@@ -2102,15 +1739,14 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Transformations du plan via les nombres complexes',
           generatorId: '6gen40',
-          description: ['Écris une translation, une rotation, une homothétie ou une similitude sous forme complexe — ou, à partir de z′ = az + b, retrouve le type de la transformation, son centre, son angle et son rapport.'],
+          description: ['Écris une translation, une rotation, une homothétie ou une similitude sous forme complexe. Ou bien pars de z′ = az + b et retrouve la transformation : son type, son centre, son angle et son rapport.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 40. Transformations du plan via les nombres complexes »',
         },
         {
           kind: 'featureTable',
           caption:
-            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi ' +
-            '(w = c + di est l\'affixe d\'un point B). Module et argument : section 4.',
+            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi. Ici, w = c + di est l\'affixe d\'un point B. Module et argument : point 4.',
           headers: ['Opération', 'Point obtenu', 'Transformation du plan'],
           rows: [
             ['$\\bar{z}$', '$(a\\,;-b)$', 'symétrie orthogonale d\'axe réel'],
@@ -2126,7 +1762,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Lire et placer dans le plan complexe',
           generatorId: '6gen95',
-          description: ['Lis l\'affixe d\'un ou deux points sur le quadrillage, place au doigt les points d\'affixes z̄, −z, −z̄, iz, 2z, z + w ou z − w, associe chaque opération à sa transformation (symétrie, rotation, translation, homothétie), puis lis le module et un argument d\'un point.'],
+          description: ['Lis l\'affixe d\'un ou deux points sur le quadrillage. Place au doigt les points d\'affixes z̄, −z, −z̄, iz, 2z, z + w ou z − w. Associe chaque opération à sa transformation (symétrie, rotation, translation, homothétie). Puis lis le module et un argument d\'un point.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 95. Lire et placer dans le plan complexe »',
         },
@@ -2161,12 +1797,10 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Critères par un rapport d\'affixes',
           items: [
-            '**Angle orienté** : pour des points $A,B,C$ distincts, ' +
+            '**Angle orienté** (un angle qui a un sens de rotation) : pour des points $A,B,C$ distincts, ' +
               '$(\\overrightarrow{AB},\\overrightarrow{AC}) = \\arg\\left(\\dfrac{z_C-z_A}{z_B-z_A}\\right)$ ' +
               '(à $2\\pi$ près), et $\\left|\\dfrac{z_C-z_A}{z_B-z_A}\\right| = \\dfrac{AC}{AB}$.',
-            'Les critères ci-dessous en sont des cas particuliers — argument $0$ ou $\\pi$ (rapport ' +
-              'réel), argument $\\pm\\dfrac{\\pi}{2}$ (rapport imaginaire pur). Pour des vecteurs ' +
-              'non nuls d\'affixes $z_U, z_V$ :',
+            'Les critères ci-dessous en sont des cas particuliers : argument $0$ ou $\\pi$ (rapport réel), argument $\\pm\\dfrac{\\pi}{2}$ (rapport imaginaire pur). Pour des vecteurs non nuls d\'affixes $z_U, z_V$ :',
           ],
         },
         {
@@ -2181,23 +1815,17 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Un rapport RÉEL signale un alignement (ou une colinéarité), un rapport ' +
-            'IMAGINAIRE PUR signale une orthogonalité — les deux se confondent facilement, ' +
-            'fais bien attention !',
+            'Un rapport **réel** signale un alignement (ou une colinéarité : des vecteurs parallèles). Un rapport **imaginaire pur** signale une orthogonalité (un angle droit). Les deux se confondent facilement : fais bien attention !',
         },
         {
           kind: 'methode',
           label: 'Triangle isocèle, rectangle, isocèle rectangle, équilatéral',
           items: [
-            '$ABC$ est isocèle en $A$ ⟺ $|z_B-z_A| = |z_C-z_A|$ — égalité des MODULES, jamais ' +
-              'des complexes eux-mêmes ! (ça forcerait $B=C$).',
+            '$ABC$ est isocèle en $A$ ⟺ $|z_B-z_A| = |z_C-z_A|$. C\'est une égalité des **modules**, jamais des complexes eux-mêmes ! Sinon, on aurait $B=C$.',
             '$ABC$ est rectangle en $A$ ⟺ $\\dfrac{z_B-z_A}{z_C-z_A}$ imaginaire pur ' +
               '(orthogonalité de $AB$ et $AC$).',
-            '$ABC$ est isocèle rectangle en $A$ ⟺ $\\dfrac{z_C-z_A}{z_B-z_A} = i$ ou $-i$ : le ' +
-              'module 1 donne $AC=AB$, l\'argument $\\pm\\dfrac{\\pi}{2}$ donne l\'angle droit en $A$.',
-            '$ABC$ est équilatéral ⟺ $\\dfrac{z_C-z_A}{z_B-z_A} = e^{i\\pi/3}$ ou $e^{-i\\pi/3}$ : ' +
-              'module 1 ($AC=AB$) et angle $\\pm\\dfrac{\\pi}{3}$ en $A$ — un triangle isocèle dont ' +
-              'l\'angle au sommet vaut $\\dfrac{\\pi}{3}$ a ses trois angles égaux.',
+            '$ABC$ est isocèle rectangle en $A$ ⟺ $\\dfrac{z_C-z_A}{z_B-z_A} = i$ ou $-i$. Le module 1 donne $AC=AB$, l\'argument $\\pm\\dfrac{\\pi}{2}$ donne l\'angle droit en $A$.',
+            '$ABC$ est équilatéral ⟺ $\\dfrac{z_C-z_A}{z_B-z_A} = e^{i\\pi/3}$ ou $e^{-i\\pi/3}$ : module 1 ($AC=AB$) et angle $\\pm\\dfrac{\\pi}{3}$ en $A$. En effet, un triangle isocèle dont l\'angle au sommet vaut $\\dfrac{\\pi}{3}$ a ses trois angles égaux.',
           ],
         },
         {
@@ -2205,10 +1833,7 @@ export const nombresComplexes: ChapterContent = {
           tag: 'triangle-rapport-affixes-widget',
           label: 'Manipule toi-même : le triangle et son rapport d\'affixes',
           caption:
-            'Fais glisser A, B et C : le quotient $q = \\dfrac{z_C - z_A}{z_B - z_A}$ s\'affiche comme ' +
-            'un point. $q$ réel : points alignés ; $q$ imaginaire pur : rectangle en A ; ' +
-            '$|q| = 1$ : isocèle en A ; $q = i$ ou $-i$ : isocèle rectangle ; $q = e^{i\\pi/3}$ ou $e^{-i\\pi/3}$ ' +
-            ': équilatéral. Les aimants t\'aident à atteindre ces cas exacts.',
+            'Fais glisser A, B et C. Note a, b, c leurs affixes : le quotient q = (c − a) / (b − a) s\'affiche comme un point. Si q est réel, les points sont alignés. Si q est imaginaire pur, le triangle est rectangle en A. Si |q| = 1, il est isocèle en A. Si q = i ou −i, il est isocèle rectangle. Si |q| = 1 et que q a pour argument π⁄3 ou −π⁄3, il est équilatéral. Les aimants t\'aident à atteindre ces cas exacts.',
         },
         {
           kind: 'exemple',
@@ -2258,8 +1883,8 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — le triangle OBF est équilatéral',
           blocks: [
             { kind: 'para', text: '$F = B\\cdot e^{i\\pi/3}$ — définition de $F$ : l\'image de $B$ par la rotation de centre $O$ et d\'angle $\\pi/3$' },
-            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (section 4), et $|e^{i\\pi/3}|=1$' },
-            { kind: 'para', text: 'Premier côté déjà acquis : une rotation conserve les distances au centre, donc $OF=OB$ — c\'était prévisible sans calcul, mais le calcul confirme la valeur commune.' },
+            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (point 4), et $|e^{i\\pi/3}|=1$' },
+            { kind: 'para', text: 'Premier côté déjà acquis : une rotation conserve les distances au centre, donc $OF=OB$. C\'était prévisible sans calcul, mais le calcul le confirme.' },
             { kind: 'para', text: '$BF = |F-B| = |B\\cdot e^{i\\pi/3} - B| = |B|\\cdot|e^{i\\pi/3}-1|$ — mets $B$ en évidence, puis module d\'un produit = produit des modules' },
             { kind: 'para', text: 'Reste à évaluer $|e^{i\\pi/3}-1|$. Méthode générale, pour tout angle $\\theta$ : factorise par $e^{i\\theta/2}$.' },
             { kind: 'para', text: '$e^{i\\theta}-1 = e^{i\\theta/2}(e^{i\\theta/2}-e^{-i\\theta/2})$ — mise en évidence de $e^{i\\theta/2}$ (vérifiable en redéveloppant)' },
@@ -2267,30 +1892,22 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Donc $e^{i\\theta}-1 = 2i\\cdot e^{i\\theta/2}\\cdot\\sin(\\theta/2)$, un ' +
-                'produit de trois facteurs dont tu connais chaque module : $|2i|=2$, ' +
-                '$|e^{i\\theta/2}|=1$, et $\\sin(\\theta/2)$ est ici un réel. D\'où ' +
-                '$|e^{i\\theta}-1| = 2|\\sin(\\theta/2)|$. Pour $\\theta=\\pi/3\\in]0;2\\pi[$, ' +
-                '$\\sin(\\theta/2)=\\sin(\\pi/6)=1/2>0$, donc $|e^{i\\pi/3}-1| = 2\\times(1/2) = 1$.',
+                'Donc $e^{i\\theta}-1 = 2i\\cdot e^{i\\theta/2}\\cdot\\sin(\\theta/2)$. C\'est un produit de trois facteurs dont tu connais chaque module : $|2i|=2$, $|e^{i\\theta/2}|=1$, et $\\sin(\\theta/2)$ est ici un réel. D\'où $|e^{i\\theta}-1| = 2|\\sin(\\theta/2)|$. Pour $\\theta=\\pi/3\\in]0;2\\pi[$, $\\sin(\\theta/2)=\\sin(\\pi/6)=1/2>0$, donc $|e^{i\\pi/3}-1| = 2\\times(1/2) = 1$.',
             },
-            { kind: 'para', text: 'Conclusion : $BF = |B|\\times1 = |B| = OB = OF$ — les 3 côtés du triangle $OBF$ sont égaux, il est bien équilatéral, et ça marche pour n\'importe quel $B\\ne O$ de départ.' },
+            { kind: 'para', text: 'Conclusion : $BF = |B|\\times1 = |B| = OB = OF$. Les 3 côtés du triangle $OBF$ sont égaux : il est bien équilatéral. Et ça marche pour n\'importe quel $B\\ne O$ de départ.' },
           ],
         },
         {
           kind: 'astuce',
           label: 'Loi des cosinus depuis les affixes',
           text:
-            'Une fois les 3 longueurs d\'un triangle obtenues comme modules de différences ' +
-            'd\'affixes, la loi des cosinus te permet de retrouver un angle — sans garantie ' +
-            'que cet angle soit remarquable, même avec des côtés entiers (le seul type ' +
-            'd\'exercice de ce chapitre vérifié par tolérance décimale plutôt que par égalité ' +
-            'exacte).',
+            'Les 3 longueurs d\'un triangle s\'obtiennent comme modules de différences d\'affixes. La loi des cosinus te permet alors de retrouver un angle. Mais rien ne garantit que cet angle soit remarquable, même avec des côtés entiers. C\'est le seul type d\'exercice de ce chapitre vérifié avec une valeur approchée plutôt que par une égalité exacte.',
         },
         {
           kind: 'entrainement',
           title: 'Propriétés géométriques de triangles',
           generatorId: '6gen41',
-          description: ['Montre que des points sont alignés ou que des vecteurs sont orthogonaux grâce à un rapport d\'affixes, et reconnais la nature d\'un triangle (isocèle, rectangle, isocèle rectangle, équilatéral ou quelconque) à partir des affixes de ses sommets.'],
+          description: ['Montre que des points sont alignés ou que des vecteurs sont orthogonaux grâce à un rapport d\'affixes. Puis reconnais un triangle par les affixes de ses sommets : isocèle, rectangle, isocèle rectangle, équilatéral, ou rien de cela.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 41. Propriétés géométriques de triangles »',
         },
@@ -2328,19 +1945,15 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Quand zⁿ est-il réel ? réel positif ?',
           items: [
-            'Pour $z=re^{i\\theta}$ non nul ($r>0$), $z^n = r^ne^{in\\theta}$ :',
+            'Pour $z=re^{i\\theta}$ non nul ($r>0$), $z^n = r^ne^{in\\theta}$. Ci-dessous, « mod π » veut dire « à un multiple de π près » :',
             '$z^n$ réel ⟺ $n\\theta \\equiv 0 \\pmod{\\pi}$ ⟺ $\\theta \\equiv 0 \\ [\\pi/n]$',
-            '$z^n$ réel POSITIF ⟺ $n\\theta \\equiv 0 \\pmod{2\\pi}$ ⟺ $\\theta \\equiv 0 \\ [2\\pi/n]$',
+            '$z^n$ réel **positif** ⟺ $n\\theta \\equiv 0 \\pmod{2\\pi}$ ⟺ $\\theta \\equiv 0 \\ [2\\pi/n]$',
           ],
         },
         {
           kind: 'piege',
           text:
-            '« Réel » (mod $\\pi$) et « réel POSITIF » (mod $2\\pi$) ne demandent PAS la même ' +
-            'condition ! Un angle qui rend $z^n$ réel NÉGATIF vérifie $n\\theta \\equiv \\pi ' +
-            '\\pmod{2\\pi}$, pas 0 — il satisfait la condition « réel » mais pas « réel ' +
-            'positif ». Confondre les deux modules ($\\pi$ contre $2\\pi$) est l\'erreur la ' +
-            'plus fréquente sur ce type d\'exercice.',
+            '« Réel » (mod $\\pi$) et « réel **positif** » (mod $2\\pi$) ne demandent **pas** la même condition ! Un angle qui rend $z^n$ réel **négatif** vérifie $n\\theta \\equiv \\pi \\pmod{2\\pi}$, pas 0. Il remplit la condition « réel » mais pas « réel positif ». Confondre les deux ($\\pi$ contre $2\\pi$) est l\'erreur la plus fréquente sur ce type d\'exercice.',
         },
         {
           kind: 'exemple',
@@ -2356,7 +1969,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'definition',
           label: 'Lieux géométriques',
-          items: ['Un point $M$ d\'affixe $z$ qui vérifie une condition sur $z-a$ (où $a$ est l\'affixe d\'un point fixe $A$, et $b$ celle d\'un point fixe $B$) décrit une courbe simple, selon la nature de cette condition :'],
+          items: ['Prends un point $M$ d\'affixe $z$ qui vérifie une condition sur $z-a$. Ici, $a$ est l\'affixe d\'un point fixe $A$, et $b$ celle d\'un point fixe $B$. Ce point décrit alors une courbe simple, son lieu géométrique (l\'ensemble de ses positions possibles). Cette courbe dépend de la condition :'],
         },
         {
           kind: 'featureTable',
@@ -2387,20 +2000,14 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '« mod $2\\pi$ » ne retient qu\'UN SEUL des deux rayons opposés issus de $A$ — une ' +
-            'DEMI-droite ; « mod $\\pi$ » retient les DEUX à la fois, ce qui forme une droite ' +
-            'complète. Prendre « mod $\\pi$ » là où l\'énoncé impose « mod $2\\pi$ » ajoute au ' +
-            'lieu la moitié qui ne convient pas !',
+            '« mod $2\\pi$ » ne garde qu\'**un seul** des deux rayons opposés issus de $A$ : une **demi-droite**. Avec « mod $\\pi$ », tu gardes les **deux** à la fois : cela forme une droite complète. Si tu prends « mod $\\pi$ » là où l\'énoncé impose « mod $2\\pi$ », tu ajoutes au lieu la moitié qui ne convient pas !',
         },
         {
           kind: 'atelier',
           tag: 'lieux-complexes-widget',
           label: 'Manipule toi-même : lieux géométriques',
           caption:
-            'Choisis une condition sur z, puis fais glisser M : il devient vert quand il la ' +
-            'vérifie, et chaque position valide laisse un point — le lieu se dessine. ' +
-            'Compare « mod 2π » (une demi-droite) et « mod π » (la droite entière) en ' +
-            'plaçant M de l\'autre côté de A.',
+            'Choisis une condition sur z, puis fais glisser M. Il devient vert quand il la vérifie, et chaque position valide laisse un point : le lieu se dessine. Compare « mod 2π » (une demi-droite) et « mod π » (la droite entière) en plaçant M de l\'autre côté de A.',
         },
         {
           kind: 'exemple',
@@ -2427,20 +2034,16 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — pour |a|≠1, si |z|=1 alors |z′|=1 avec z′ = (z − a) / (1 − āz)',
           blocks: [
-            { kind: 'para', text: 'Hypothèse : $|z|=1$, c\'est-à-dire $z\\cdot\\bar{z}=1$ — définition du module au carré (section 1), appliquée à $|z|=1$' },
-            { kind: 'para', text: '$z\\cdot\\bar{z}=1 \\implies \\bar{z} = 1/z$ — divise les deux membres par $z$ (non nul, car $|z|=1$)' },
-            { kind: 'para', text: 'Tu veux calculer $|z\'| = |z-a| / |1-\\bar{a}z|$. Le numérateur est déjà simple ; transforme le DÉNOMINATEUR pour faire apparaître ce même $|z-a|$.' },
+            { kind: 'para', text: 'Hypothèse : $|z|=1$, autrement dit $z\\cdot\\bar{z}=1$ — définition du module au carré (point 1), appliquée à $|z|=1$' },
+            { kind: 'para', text: '$z\\cdot\\bar{z}=1 \\implies \\bar{z} = 1/z$ — divise les deux côtés par $z$ (non nul, car $|z|=1$)' },
+            { kind: 'para', text: 'Tu veux calculer $|z\'| = |z-a| / |1-\\bar{a}z|$. Le numérateur est déjà simple ; transforme le **dénominateur** pour faire apparaître ce même $|z-a|$.' },
             { kind: 'para', text: '$|1-\\bar{a}z| = |z|\\cdot|1/z-\\bar{a}|$ — mets $z$ en évidence dans $1-\\bar{a}z = z(1/z-\\bar{a})$, puis module d\'un produit' },
             { kind: 'para', text: '$= 1\\cdot|\\bar{z}-\\bar{a}| = |\\bar{z}-\\bar{a}|$ — $|z|=1$ (hypothèse), et $1/z=\\bar{z}$ (étape précédente)' },
-            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (section 4)' },
+            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (point 4)' },
             {
               kind: 'para',
               text:
-                'En combinant toute la chaîne : $|1-\\bar{a}z| = |z-a|$ — le dénominateur vaut ' +
-                'exactement le numérateur ! Donc $|z\'| = |z-a| / |z-a| = 1$ (le quotient est ' +
-                'bien défini car $z\\ne a$ : sinon $|a|=|z|=1$, exclu par hypothèse). Tout ' +
-                'point du cercle unité est donc envoyé par cette transformation sur un AUTRE ' +
-                'point du cercle unité.',
+                'Relie toute la chaîne : $|1-\\bar{a}z| = |z-a|$. Le dénominateur vaut exactement le numérateur ! Donc $|z\'| = |z-a| / |z-a| = 1$. Le quotient est bien défini car $z\\ne a$ : sinon $|a|=|z|=1$, ce qui est exclu au départ. Tout point du cercle unité est donc envoyé par cette transformation sur un **autre** point du cercle unité.',
             },
           ],
         },
@@ -2448,16 +2051,13 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Toujours repartir de la définition du module',
           text:
-            'Sur un problème avancé, la seule stratégie vraiment sûre reste d\'écrire $|u|^2 = ' +
-            'u\\cdot\\bar{u}$ (ou, pour $|u|=1$, $\\bar{u}=1/u$) et de manipuler des égalités, ' +
-            'plutôt que de deviner un résultat — les raccourcis mémorisés sur des cas ' +
-            'particuliers ne se généralisent pas toujours.',
+            'Sur un problème avancé, la seule stratégie vraiment sûre est d\'écrire $|u|^2 = u\\cdot\\bar{u}$ (ou, pour $|u|=1$, $\\bar{u}=1/u$) et de manipuler des égalités. Ne devine pas un résultat : les raccourcis appris sur des cas particuliers ne marchent pas toujours en général.',
         },
         {
           kind: 'entrainement',
           title: 'Nombres complexes — problèmes avancés',
           generatorId: '6gen42',
-          description: ['Détermine quand une puissance zⁿ est réelle ou réelle positive, décris un lieu géométrique (cercle |z − a| = k, demi-droite ou droite arg(z − a) ≡ θ), ou démontre une propriété d\'une transformation complexe. En approfondissement : lieux de Thalès et d\'Apollonius.'],
+          description: ['Détermine quand une puissance zⁿ est réelle ou réelle positive. Décris un lieu géométrique : cercle |z − a| = k, demi-droite ou droite arg(z − a) ≡ θ. Ou démontre une propriété d\'une transformation complexe. Pour aller plus loin : lieux de Thalès et d\'Apollonius.'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 42. Nombres complexes — problèmes avancés »',
         },
@@ -2465,14 +2065,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'para',
           text:
-            "En électricité, l'unité imaginaire se note $j$ (avec $j^2=-1$) : $j$ joue le rôle de $i$, car " +
-            "la lettre $i$ désigne l'intensité du courant. Toutes les règles de ce chapitre restent valables : " +
-            "on écrit $Z=a+bj$, on calcule $|Z|=\\sqrt{a^2+b^2}$ et un argument comme d'habitude. Sous une " +
-            'tension alternative de pulsation $\\omega$ (en rad/s), chaque composant a une **impédance** ' +
-            'complexe ($R$ en ohms, $L$ en henrys, $C$ en farads) : réelle pour une résistance, de partie ' +
-            "imaginaire positive pour une bobine, négative pour un condensateur. L'impédance d'un circuit se " +
-            'calcule comme une résistance équivalente : en série, $Z=Z_1+Z_2$ ; en parallèle, ' +
-            "$\\dfrac{1}{Z}=\\dfrac{1}{Z_1}+\\dfrac{1}{Z_2}$, c'est-à-dire $Z=\\dfrac{Z_1Z_2}{Z_1+Z_2}$.",
+            'En électricité, l\'unité imaginaire se note $j$ (avec $j^2=-1$). $j$ joue le rôle de $i$, car la lettre $i$ désigne l\'intensité du courant. Toutes les règles de ce chapitre restent valables. On écrit $Z=a+bj$, on calcule $|Z|=\\sqrt{a^2+b^2}$ et un argument comme d\'habitude. Sous une tension alternative de pulsation $\\omega$ (sa vitesse d\'oscillation, en rad/s), chaque composant a une **impédance** complexe. Ici, $R$ est en ohms, $L$ en henrys et $C$ en farads. L\'impédance est réelle pour une résistance, de partie imaginaire positive pour une bobine, négative pour un condensateur. L\'impédance d\'un circuit se calcule comme une résistance équivalente. En série, $Z=Z_1+Z_2$. En parallèle, $\\dfrac{1}{Z}=\\dfrac{1}{Z_1}+\\dfrac{1}{Z_2}$, autrement dit $Z=\\dfrac{Z_1Z_2}{Z_1+Z_2}$.',
         },
         {
           kind: 'featureTable',
@@ -2486,19 +2079,12 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Le module $|Z|$ (en Ω) donne l'intensité efficace par la loi d'Ohm $I=\\dfrac{U}{|Z|}$ ; " +
-            "l'argument $\\varphi=\\arg Z$ est le **déphasage** entre la tension et le courant. Comme " +
-            '$\\mathrm{Re}(Z)>0$, $\\varphi=\\arctan\\dfrac{\\mathrm{Im}(Z)}{\\mathrm{Re}(Z)}$ est compris entre ' +
-            '$-90^\\circ$ et $90^\\circ$. Le circuit est **inductif** si $\\varphi>0$, **capacitif** si ' +
-            "$\\varphi<0$ et **résistif** si $\\varphi=0$ — pour un circuit RLC série, c'est la résonance, " +
-            '$L\\omega=\\dfrac{1}{C\\omega}$.',
+            'Le module $|Z|$ (en Ω) donne l\'intensité efficace par la loi d\'Ohm $I=\\dfrac{U}{|Z|}$. L\'argument $\\varphi=\\arg Z$ est le **déphasage** entre la tension et le courant (leur décalage dans le temps). Comme $\\mathrm{Re}(Z)>0$, $\\varphi=\\arctan\\dfrac{\\mathrm{Im}(Z)}{\\mathrm{Re}(Z)}$ est compris entre $-90^\\circ$ et $90^\\circ$. Le circuit est **inductif** si $\\varphi>0$, **capacitif** si $\\varphi<0$ et **résistif** si $\\varphi=0$. Pour un circuit RLC série, ce dernier cas est la résonance : $L\\omega=\\dfrac{1}{C\\omega}$.',
         },
         {
           kind: 'piege',
           text:
-            "$\\dfrac{1}{j}=\\dfrac{j}{j^2}=-j$, donc $Z_C=-\\dfrac{j}{C\\omega}$ : l'impédance d'un condensateur a une partie imaginaire " +
-            "NÉGATIVE — l'écrire positive change la nature du circuit. Et en parallèle, on n'additionne jamais " +
-            "les impédances elles-mêmes : ce sont leurs inverses qui s'additionnent.",
+            '$\\dfrac{1}{j}=\\dfrac{j}{j^2}=-j$, donc $Z_C=-\\dfrac{j}{C\\omega}$. L\'impédance d\'un condensateur a donc une partie imaginaire **négative**. L\'écrire positive change la nature du circuit. Et en parallèle, on n\'additionne jamais les impédances elles-mêmes : ce sont leurs inverses qui s\'additionnent.',
         },
         {
           kind: 'exemple',
@@ -2519,7 +2105,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'entrainement',
           title: 'Électricité : impédances complexes',
           generatorId: '6gen96',
-          description: ["Avec la notation j des électriciens (j² = −1), calcule l'impédance de chaque composant d'un circuit RL, RC, RLC série ou à deux branches en parallèle, puis l'impédance totale, son module et le déphasage, l'intensité efficace et la nature du circuit (inductif, capacitif ou résistif)."],
+          description: ['Avec la notation j des électriciens (j² = −1), calcule l\'impédance de chaque composant d\'un circuit. Le circuit est RL, RC, RLC série, ou à deux branches en parallèle. Calcule ensuite l\'impédance totale, son module et le déphasage. Trouve enfin l\'intensité efficace et la nature du circuit (inductif, capacitif ou résistif).'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 96. Électricité : impédances complexes »',
         },
@@ -2527,9 +2113,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une **inégalité** sur $z$ ne décrit plus une courbe mais une **région** du plan. Sa ' +
-            '**frontière** est le lieu obtenu en remplaçant l\'inégalité par une égalité — un lieu ' +
-            'que tu sais déjà reconnaître (tableau des lieux géométriques ci-dessus).',
+            'Une **inégalité** sur $z$ ne décrit plus une courbe mais une **région** du plan. Sa **frontière** est le lieu obtenu en remplaçant l\'inégalité par une égalité. Tu sais déjà reconnaître ce lieu (tableau des lieux géométriques ci-dessus).',
         },
         {
           kind: 'featureTable',
@@ -2547,7 +2131,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'methode',
           label: 'Représenter une région du plan complexe',
           items: [
-            '**Frontière** : remplace l\'inégalité par une égalité et traduis-la en géométrie — $|z-a|$ est la distance $AM$ (réécris $|z+2-i|=|z-(-2+i)|$ pour lire le centre), $\\mathrm{Re}(z)=x$ et $\\mathrm{Im}(z)=y$, $\\arg(z-a)$ est l\'angle de la demi-droite $[AM)$.',
+            '**Frontière** : remplace l\'inégalité par une égalité et traduis-la en géométrie. $|z-a|$ est la distance $AM$ (réécris $|z+2-i|=|z-(-2+i)|$ pour lire le centre). $\\mathrm{Re}(z)=x$ et $\\mathrm{Im}(z)=y$, et $\\arg(z-a)$ est l\'angle de la demi-droite $[AM)$.',
             '**Bord** : inégalité large ($\\leq$, $\\geq$) → frontière incluse, en trait plein ; inégalité stricte ($<$, $>$) → frontière exclue, en pointillés.',
             '**Côté** : teste un point qui n\'est pas sur la frontière (souvent $O$). S\'il vérifie la condition, la région est le côté qui le contient ; sinon, c\'est l\'autre côté.',
             '**Plusieurs conditions** reliées par « et » : la région est la **partie commune** des régions de chaque condition.',
@@ -2558,9 +2142,9 @@ export const nombresComplexes: ChapterContent = {
           badge: 'région |z−1−i| ≤ 2 et Im z > 1',
           formula: 'Représente l\'ensemble $E$ des points $M$ d\'affixe $z$ tels que $|z-1-i|\\leq 2$ et $\\mathrm{Im}(z)>1$.',
           steps: [
-            { tag: 'première condition', text: '$|z-1-i|=|z-(1+i)|=\\Omega M$ avec $\\Omega(1+i)$ : $\\Omega M\\leq 2$, c\'est le disque de centre $\\Omega$ et de rayon 2 ; inégalité large, le cercle est inclus (trait plein)' },
+            { tag: 'première condition', text: '$|z-1-i|=|z-(1+i)|=\\Omega M$ avec $\\Omega(1+i)$ : $\\Omega M\\leq 2$, c\'est le disque de centre $\\Omega$ et de rayon 2. L\'inégalité est large : le cercle est inclus (trait plein)' },
             { tag: 'deuxième condition', text: 'avec $z=x+yi$, $\\mathrm{Im}(z)=y$ : $y>1$, le demi-plan au-dessus de la droite $y=1$ ; inégalité stricte, la droite est exclue (pointillés). Test : $O$ a $y=0$, $0>1$ est faux, donc la région est du côté opposé à $O$' },
-            { tag: 'partie commune', text: 'le demi-disque supérieur : arc de cercle compris, diamètre (sur la droite $y=1$) exclu, de même que ses extrémités $-1+i$ et $3+i$' },
+            { tag: 'partie commune', text: 'le demi-disque supérieur : arc de cercle compris, diamètre (sur la droite $y=1$) exclu. Ses extrémités $-1+i$ et $3+i$ sont exclues aussi' },
           ],
           result: { tag: 'région', text: '$E$ est le demi-disque supérieur de centre $\\Omega(1+i)$ et de rayon 2, arc compris, diamètre exclu' },
         },
@@ -2589,7 +2173,7 @@ export const nombresComplexes: ChapterContent = {
           title: 'Régions du plan complexe',
           generatorId: '6gen98',
           description: [
-            'Reconnais la frontière d\'une région définie par une inégalité (|z − a| ≤ r, Re(z) ≥ k, |z − a| < |z − b|, θ₁ ≤ arg(z − a) ≤ θ₂, ou deux conditions à la fois), donne ses éléments, dis si le bord est inclus, puis choisis la bonne région parmi quatre figures.',
+            'Reconnais la frontière d\'une région définie par une inégalité. Par exemple : |z − a| ≤ r, Re(z) ≥ k, |z − a| < |z − b|, θ₁ ≤ arg(z − a) ≤ θ₂. Il peut aussi y avoir deux conditions à la fois. Donne ses éléments et dis si le bord est inclus. Puis choisis la bonne région parmi quatre figures.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 98. Régions du plan complexe »',
@@ -2598,17 +2182,13 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'attention',
           text:
-            'Le module d\'une somme n\'est PAS la somme des modules : on calcule d\'abord $z+w$, puis son ' +
-            'module. Par exemple, pour $z=3$ et $w=4i$ : $|z+w|=|3+4i|=5$, alors que $|z|+|w|=7$. On a ' +
-            'seulement $|z+w|\\le|z|+|w|$ (inégalité triangulaire : dans le plan complexe, un côté d\'un ' +
-            'triangle est plus court que la somme des deux autres), avec égalité seulement si $z$ et $w$ ont ' +
-            'le même argument. De même, $\\sqrt{a^2+b^2}$ ne vaut jamais $|a|+|b|$ quand $a$ et $b$ sont non nuls.',
+            'Le module d\'une somme n\'est **pas** la somme des modules : on calcule d\'abord $z+w$, puis son module. Par exemple, pour $z=3$ et $w=4i$ : $|z+w|=|3+4i|=5$, alors que $|z|+|w|=7$. On a seulement $|z+w|\\le|z|+|w|$ : c\'est l\'inégalité triangulaire. Dans le plan complexe, un côté d\'un triangle est plus court que la somme des deux autres. L\'égalité n\'a lieu que si $z$ et $w$ ont le même argument. De même, $\\sqrt{a^2+b^2}$ ne vaut jamais $|a|+|b|$ quand $a$ et $b$ sont non nuls.',
         },
         {
           kind: 'entrainement',
           title: 'Détective d\'erreurs : nombres complexes',
           generatorId: '6gen99',
-          description: ['La résolution d\'un élève contient une seule ligne fausse : trouve-la, nomme l\'erreur (argument sans correction de quadrant, i² = 1, conjugué oublié, rⁿ oublié dans Moivre, pas de 2π au lieu de 2π⁄n, |z + w| = |z| + |w|…) et corrige le résultat. Forme trigonométrique, quotient, puissance, Moivre, racines n-ièmes, module d\'une somme, et la célèbre « démonstration » de 1 = −1 (√(ab) = √a·√b appliquée à des négatifs).'],
+          description: ['La résolution d\'un élève contient une seule ligne fausse : trouve-la, nomme l\'erreur et corrige le résultat. Erreurs possibles : argument sans correction de quadrant, i² = 1, conjugué oublié, rⁿ oublié dans Moivre. Ou encore : pas de 2π au lieu de 2π⁄n, |z + w| = |z| + |w|… Thèmes : forme trigonométrique, quotient, puissance, Moivre, racines n-ièmes, module d\'une somme. Et la célèbre « démonstration » de 1 = −1 (√(ab) = √a·√b appliquée à des négatifs).'],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 99. Détective d\'erreurs : nombres complexes »',
         },
@@ -2708,15 +2288,12 @@ export const nombresComplexes: ChapterContent = {
       items: [
         'Ai-je bien écrit une racine carrée d\'un nombre négatif avec $i$, jamais laissée telle quelle ?',
         'Pour un rapport d\'affixes : ai-je bien distingué « réel » (alignement/colinéarité) et « imaginaire pur » (orthogonalité) ?',
-        'Pour un produit ou un quotient : ai-je multiplié/divisé les MODULES et additionné/soustrait les ARGUMENTS (jamais l\'inverse) ?',
+        'Pour un produit ou un quotient : ai-je multiplié/divisé les **modules** et additionné/soustrait les **arguments** (jamais l\'inverse) ?',
         'Pour un lieu géométrique en argument : ai-je bien distingué mod $2\\pi$ (demi-droite) et mod $\\pi$ (droite complète) ?',
       ],
     },
     forward:
-      'Le plan d\'Argand, le module et l\'argument reviennent dans les problèmes de synthèse ' +
-      'qui combinent géométrie et algèbre — les nombres complexes offrent souvent le chemin ' +
-      'le plus court vers une propriété qu\'une preuve purement géométrique rendrait longue ' +
-      'et pénible.',
+      'Le plan d\'Argand, le module et l\'argument reviennent dans les problèmes de synthèse qui mêlent géométrie et algèbre. Les nombres complexes offrent souvent le chemin le plus court vers une propriété. Une preuve purement géométrique la rendrait longue et pénible.',
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz de révision — vrai ou faux sur tout le chapitre',
@@ -2726,4 +2303,5 @@ export const nombresComplexes: ChapterContent = {
       whereLabel: '6e (6h) → « 68. Quiz vrai/faux — Nombres complexes »',
     },
   },
+  lexique: lexiqueNombresComplexes,
 }
