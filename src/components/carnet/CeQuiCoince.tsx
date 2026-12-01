@@ -102,7 +102,7 @@ export function CeQuiCoince({
   )
 }
 
-/** « Passages montrés : 3 élèves sur l'exemple résolu 2, 2 sur le paragraphe « … », 1 sur la méthode… » (0015 ; rien sans
+/** « Passages montrés », un passage par ligne : « 3 élèves · l'exemple résolu 2 », « 2 élèves · le paragraphe « … » »… (0015 ; rien sans
  * passage). 0017 : TOUS les passages désignés, chacun avec son nombre d'élèves (lots distincts : un élève qui en a
  * désigné trois compte une fois sur chacun), du plus cité au moins cité ; au-delà de 4, « et n autres passages »
  * dépliable. */
@@ -113,36 +113,28 @@ function PassagesMontres({ ligne, section }: { ligne: LigneCoince; section?: Cha
   const visibles = tout ? ligne.passages : ligne.passages.slice(0, PASSAGES_VISIBLES)
   const caches = ligne.passages.length - PASSAGES_VISIBLES
   return (
-    <p className="cqc-passages" id={listeId}>
-      Passages montrés&nbsp;:{' '}
-      {visibles.map((p, i) => {
-        const nom = section ? passageDe(section, p)?.nom : undefined
-        return (
-          <span key={`${p.i}-${p.k}`} className="cqc-passage" data-passage={`${p.i}:${p.k}`}>
-            {i > 0 && ', '}
-            <b>{i === 0 ? `${p.n} élève${p.n > 1 ? 's' : ''}` : p.n}</b> sur {nom ? <RichText text={nom} /> : 'un passage modifié depuis'}
-          </span>
-        )
-      })}
-      {caches > 0 && !tout ? (
-        <>
-          {' '}
-          <button type="button" className="cqc-autres-passages" aria-expanded={false} aria-controls={listeId} onClick={() => setTout(true)}>
-            et {caches} autre{caches > 1 ? 's' : ''} passage{caches > 1 ? 's' : ''}
-          </button>
-        </>
-      ) : (
-        '.'
+    <div className="cqc-passages">
+      <p className="cqc-passages-titre">Passages montrés</p>
+      {/* Une ligne par passage (demande du professeur du 01/12/2026 : la longue phrase se lisait mal). */}
+      <ul className="cqc-passages-liste" id={listeId}>
+        {visibles.map((p) => {
+          const nom = section ? passageDe(section, p)?.nom : undefined
+          return (
+            <li key={`${p.i}-${p.k}`} className="cqc-passage" data-passage={`${p.i}:${p.k}`}>
+              <b className="cqc-passage-n">
+                {p.n} élève{p.n > 1 ? 's' : ''}
+              </b>
+              <span className="cqc-passage-nom">{nom ? <RichText text={nom} /> : 'un passage modifié depuis'}</span>
+            </li>
+          )
+        })}
+      </ul>
+      {caches > 0 && (
+        <button type="button" className="cqc-autres-passages" aria-expanded={tout} aria-controls={listeId} onClick={() => setTout((t) => !t)}>
+          {tout ? 'Moins de passages' : `Et ${caches} autre${caches > 1 ? 's' : ''} passage${caches > 1 ? 's' : ''}`}
+        </button>
       )}
-      {caches > 0 && tout && (
-        <>
-          {' '}
-          <button type="button" className="cqc-autres-passages" aria-expanded={true} aria-controls={listeId} onClick={() => setTout(false)}>
-            Moins de passages
-          </button>
-        </>
-      )}
-    </p>
+    </div>
   )
 }
 

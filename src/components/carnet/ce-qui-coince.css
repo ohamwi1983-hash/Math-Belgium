@@ -30,7 +30,12 @@
 
 /* 0015 : détail par passage montré. */
 .cqc-passages { margin: 6px 0 0; font: 400 14px/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
-.cqc-passages b { color: var(--ink); }
+.cqc-passages-titre { margin: 0 0 4px; font-weight: 700; color: var(--ink); }
+/* Une ligne par passage : nombre d'élèves dans une colonne fixe, nom du passage à côté (repli sous le nombre si étroit). */
+.cqc-passages-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cqc-passage { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 4px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.cqc-passage:first-child { border-top: 0; }
+.cqc-passage-n { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cqc-passages .math-inline { max-width: 100%; }
 
 /* 0016 : questions envoyées sans nom (texte brut), « Supprimer » avec confirmation dans la carte. */
@@ -57,7 +62,7 @@
 
 /* 0017 (01/12/2026) : « et n autres passages » dépliable. */
 .cqc-autres-passages {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 0; vertical-align: middle;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 6px 0 0; vertical-align: middle;
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
   font: 600 14px/1.2 var(--sans); cursor: pointer;
 }
