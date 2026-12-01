@@ -471,7 +471,7 @@ export const suites: ChapterContent = {
         },
         {
           kind: 'attention',
-          label: 'Attention — racine d\'exposant PAIR : jamais une solution unique par réflexe',
+          label: 'Attention — racine d\'exposant pair : jamais une solution unique par réflexe',
           text:
             'Résoudre $q^k = a$, c\'est chercher une racine k-ième : un nombre qui, mis à la ' +
             'puissance k, donne a. Si $k$ est **pair**, il existe **deux** solutions opposées ' +
@@ -960,7 +960,7 @@ export const suites: ChapterContent = {
         },
         {
           kind: 'attention',
-          label: "Attention — q = −1 ne diverge PAS vers l'infini",
+          label: "Attention — q = −1 ne diverge pas vers l'infini",
           text:
             'Une suite géométrique de raison $q = -1$ (ex. 3 ; −3 ; 3 ; −3 ; ...) reste coincée ' +
             'entre $u_1$ et $-u_1$ : on dit qu\'elle est **bornée**. Elle ne tend ni vers $+\\infty$ ni vers $-\\infty$. Elle ne ' +
