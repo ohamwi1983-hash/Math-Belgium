@@ -39,6 +39,10 @@ Ajouter un chapitre = :
 
 1. Créer `src/content/chapters/{niveau}/{slug}.ts` exportant un `ChapterContent`.
 2. L'ajouter au tableau `chapters` du bon niveau dans `src/content/chaptersIndex.ts`.
+3. L'écrire en **français facile** avec ses **mots du cours** (`src/content/lexiques/{niveau}/{slug}.ts`, champ `lexique`)
+   et le déclarer dans `scripts/lisibilite/chapitres-francais-simple.json` (contrôle bloquant au build) — voir
+   `.claude/rules/content-authoring.md`, « Français simple et mots du cours ». Décision du professeur (01/12/2026) : un
+   chapitre n'est **complet** que s'il est aussi écrit en français facile.
 
 Aucune route ni page à coder à la main — `ChapterRoute` résout `/{levelSlug}/{chapterSlug}` en
 cherchant le chapitre correspondant dans `chaptersIndex.ts`.
