@@ -71,7 +71,7 @@ function Preparer() {
         <BandeauEspace
           titreId={`${id}-titre`}
           surtitre="Préparer un cours"
-          titre="Qu'est-ce que tu prépares ?"
+          titre="Qu'est-ce que vous préparez ?"
           icone={null}
           apresTitre={<p className="ep-phrase">Tout ce qui sert en classe ou sur papier : chaque outil dit en une phrase à quoi il sert.</p>}
         />
@@ -167,7 +167,7 @@ function Preparer() {
                 </Link>
               </p>
               <p className="ep-outil-note">
-                Elle part d'une évaluation enregistrée : « Commencer » ouvre tes enregistrements dans le panneau des évaluations ; sous l'évaluation voulue, clique « Feuille de remédiation ».
+                Elle part d'une évaluation enregistrée : « Commencer » ouvre vos enregistrements dans le panneau des évaluations ; sous l'évaluation voulue, cliquez « Feuille de remédiation ».
               </p>
             </div>
           </section>

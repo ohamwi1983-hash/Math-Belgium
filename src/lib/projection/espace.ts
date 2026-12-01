@@ -431,7 +431,7 @@ export function lireTriplet(dedans: string): Coord {
   let parts: string[]
   if (dedans.includes(';')) parts = dedans.split(';')
   else if (/,\s+/.test(dedans)) parts = dedans.split(/,\s+/)
-  else if (/^\s*-?\d+\s*,\s*-?\d+\s*,\s*-?\d+\s*$/.test(dedans)) throw new ErreurCalcul('Sépare les coordonnées par « ; » (la virgule sert aux nombres décimaux).', 'syntaxe')
+  else if (/^\s*-?\d+\s*,\s*-?\d+\s*,\s*-?\d+\s*$/.test(dedans)) throw new ErreurCalcul('Séparez les coordonnées par « ; » (la virgule sert aux nombres décimaux).', 'syntaxe')
   else parts = [dedans]
   if (parts.length !== 3) throw new ErreurCalcul(parts.length < 3 ? 'Il faut trois coordonnées séparées par « ; ».' : 'Il faut exactement trois coordonnées.', 'syntaxe')
   return [lireNb(parts[0], 'la première coordonnée'), lireNb(parts[1], 'la deuxième coordonnée'), lireNb(parts[2], 'la troisième coordonnée')]
@@ -473,15 +473,15 @@ export function lireEquationPlan(s: string): [number, number, number, number] {
  */
 export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
   const s = saisie.replace(/[−–—]/g, '-').replace(/ /g, ' ').trim()
-  if (!s) return { ok: false, erreur: 'Écris un objet, par exemple A(2 ; 1 ; 3), « droite AB » ou « plan ABC ».' }
+  if (!s) return { ok: false, erreur: 'Écrivez un objet, par exemple A(2 ; 1 ; 3), « droite AB » ou « plan ABC ».' }
   const connu = (n: string) => ctx.points.includes(n)
-  const manque = (n: string) => ({ ok: false as const, erreur: `Le point ${n} n’est pas encore placé : écris d’abord ${n}( … ; … ; … ).` })
+  const manque = (n: string) => ({ ok: false as const, erreur: `Le point ${n} n’est pas encore placé : écrivez d’abord ${n}( … ; … ; … ).` })
   try {
     // Milieu : « I milieu de [AB] », « milieu de [AB] ».
     let m = /^([A-Z]'?)?\s*(?:est\s+(?:le\s+)?)?milieu\s*(?:de|du)?\s*\[?\s*([A-Z]'?)\s*([A-Z]'?)\s*\]?$/i.exec(s)
     if (m) {
       const [a, b] = [m[2].toUpperCase(), m[3].toUpperCase()]
-      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      if (a === b) return { ok: false, erreur: 'Choisissez deux points différents.' }
       for (const n of [a, b]) if (!connu(n)) return manque(n)
       const nom = m[1] ? m[1].toUpperCase() : nomPointLibre(ctx.pris)
       if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
@@ -491,7 +491,7 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
     m = /^([A-Z]'?)?\s*(?:est\s+)?sur\s*\[?\s*([A-Z]'?)\s*([A-Z]'?)\s*\]?\s*(?:[,;]?\s*([A-Z]'?)\s*([A-Z]'?)\s*=\s*(.+))?$/i.exec(s)
     if (m) {
       const [a, b] = [m[2].toUpperCase(), m[3].toUpperCase()]
-      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      if (a === b) return { ok: false, erreur: 'Choisissez deux points différents.' }
       for (const n of [a, b]) if (!connu(n)) return manque(n)
       const nom = m[1] ? m[1].toUpperCase() : nomPointLibre(ctx.pris)
       if (ctx.pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
@@ -499,7 +499,7 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
       if (m[4]) {
         const [p, q] = [m[4].toUpperCase(), m[5].toUpperCase()]
         const ext = p === nom ? q : q === nom ? p : null
-        if (!ext || (ext !== a && ext !== b)) return { ok: false, erreur: `Écris la distance depuis ${a} ou ${b}, par exemple ${a}${nom} = 1.` }
+        if (!ext || (ext !== a && ext !== b)) return { ok: false, erreur: `Écrivez la distance depuis ${a} ou ${b}, par exemple ${a}${nom} = 1.` }
         const L = ctx.longueur?.(a, b) ?? null
         if (!L) return { ok: false, erreur: 'Longueur du segment inconnue.' }
         const dist = lireNb(m[6], 'la distance')
@@ -513,7 +513,7 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
     m = /^(?:plan\s*|\(\s*(?=[A-Z]'?\s*[A-Z]'?\s*[A-Z]'?\s*\)))([A-Z]'?)\s*([A-Z]'?)\s*([A-Z]'?)\s*\)?$/i.exec(s)
     if (m) {
       const noms = [m[1], m[2], m[3]].map((x) => x.toUpperCase()) as [string, string, string]
-      if (new Set(noms).size < 3) return { ok: false, erreur: 'Choisis trois points différents.' }
+      if (new Set(noms).size < 3) return { ok: false, erreur: 'Choisissez trois points différents.' }
       for (const n of noms) if (!connu(n)) return manque(n)
       return { ok: true, sorte: 'plan', nom: nomPlanLibre(ctx.pris), def: { par: noms }, latex: `\\text{plan } ${noms.join('')}` }
     }
@@ -521,7 +521,7 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
     m = /^(?:droite\s*\(?\s*|\(\s*)([A-Z]'?)\s*([A-Z]'?)\s*\)?$/i.exec(s)
     if (m) {
       const [a, b] = [m[1].toUpperCase(), m[2].toUpperCase()]
-      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      if (a === b) return { ok: false, erreur: 'Choisissez deux points différents.' }
       for (const n of [a, b]) if (!connu(n)) return manque(n)
       return { ok: true, sorte: 'droite', nom: nomLibre(ctx.pris, NOMS_DROITES), def: { par: [a, b] }, latex: `\\text{droite } ${a}${b}` }
     }
@@ -529,7 +529,7 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
     m = /^(?:vecteur|vect|vec)\s+([A-Z]'?)\s*([A-Z]'?)$/i.exec(s)
     if (m && m[1] === m[1].toUpperCase()) {
       const [a, b] = [m[1].toUpperCase(), m[2].toUpperCase()]
-      if (a === b) return { ok: false, erreur: 'Choisis deux points différents.' }
+      if (a === b) return { ok: false, erreur: 'Choisissez deux points différents.' }
       for (const n of [a, b]) if (!connu(n)) return manque(n)
       const nom = `${a}${b}`
       return { ok: true, sorte: 'vecteur', nom, def: { de: a, a: b }, latex: `\\text{vecteur } \\overrightarrow{${a}${b}}` }
@@ -560,10 +560,10 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
       else if (/^[A-Z]/.test(m[5])) {
         const [a, b] = [m[5][0], m[5].slice(1)]
         for (const n of [a, b]) if (!connu(n)) return manque(n)
-        return { ok: false, erreur: `Pour une droite par deux points, écris « droite ${a}${b} ».` }
+        return { ok: false, erreur: `Pour une droite par deux points, écrivez « droite ${a}${b} ».` }
       } else {
         dir = m[5]
-        if (!ctx.vecteurs.includes(dir)) return { ok: false, erreur: `Le vecteur ${dir} n’est pas encore posé : écris d’abord « vecteur ${dir}( … ; … ; … ) ».` }
+        if (!ctx.vecteurs.includes(dir)) return { ok: false, erreur: `Le vecteur ${dir} n’est pas encore posé : écrivez d’abord « vecteur ${dir}( … ; … ; … ) ».` }
       }
       if (Array.isArray(dir) && dir.every((x) => nul(x, 1e-12))) return { ok: false, erreur: 'Le vecteur directeur ne peut pas être nul.' }
       const nom = nomD ?? nomLibre(ctx.pris, NOMS_DROITES)
@@ -583,13 +583,13 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
     if (/[xyz]/.test(s) && s.includes('=')) {
       const p = /^(?:plan\s+)?(pi\s*\d*|π\s*\d*|[a-zA-Z]\d?)\s*(?::|≡)\s*(.+)$/i.exec(s)
       const corpsEq = p ? p[2] : s
-      if (ctx.quatrieme) return { ok: false, erreur: 'En 4e, un plan se donne par trois points posés : écris « plan ABC ».' }
+      if (ctx.quatrieme) return { ok: false, erreur: 'En 4e, un plan se donne par trois points posés : écrivez « plan ABC ».' }
       const eq = lireEquationPlan(corpsEq.replace(/^plan\s+/i, ''))
       let nom = p ? p[1].replace(/\s+/g, '').replace(/^π/, 'pi') : nomPlanLibre(ctx.pris)
       if (ctx.pris.includes(nom)) nom = nomPlanLibre(ctx.pris)
       return { ok: true, sorte: 'plan', nom, def: { eq }, latex: `${lettre(nom)} \\equiv ${latexEquationPlan(...eq)}` }
     }
-    if (/^[A-Z]'?$/.test(s)) return { ok: false, erreur: `Donne ses coordonnées : ${s}( … ; … ; … ), ou « ${s} milieu de [AB] », « ${s} sur [BC] ».` }
+    if (/^[A-Z]'?$/.test(s)) return { ok: false, erreur: `Donnez ses coordonnées : ${s}( … ; … ; … ), ou « ${s} milieu de [AB] », « ${s} sur [BC] ».` }
     return { ok: false, erreur: 'Je ne reconnais pas cet objet. Exemples : A(2 ; 1 ; 3) · vecteur u(1 ; 2 ; −1) · droite AB · d : A + k·u · plan ABC · I milieu de [AB].' }
   } catch (e) {
     return { ok: false, erreur: e instanceof ErreurCalcul ? e.message : 'Saisie illisible.' }

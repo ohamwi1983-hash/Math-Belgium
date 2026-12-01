@@ -49,13 +49,13 @@ const pageExercicesChapitre = (chemin: string) => /^\/[^/]+\/[^/]+\/exercices$/.
  * (`/carnet`, `/coffre`, `/profil`, `/exercice`, `/evaluation`) : rien ne casse.
  */
 export const PORTES: Porte[] = [
-  { cle: 'tableau', to: '/espace', libelle: 'Tableau de bord', barre: 'Accueil', icone: (m) => <IconeAccueil mode={m} />, sous: [], phrase: 'Ta journée de cours, ce qui arrive, et les quatre portes.', court: '', liens: [] },
+  { cle: 'tableau', to: '/espace', libelle: 'Tableau de bord', barre: 'Accueil', icone: (m) => <IconeAccueil mode={m} />, sous: [], phrase: 'Votre journée de cours, ce qui arrive, et les quatre portes.', court: '', liens: [] },
   {
     cle: 'classes',
     to: '/carnet',
     libelle: 'Mes classes',
     barre: 'Classes',
-    phrase: 'Ton journal de classe : ce que tu vois, quand, et avec qui.',
+    phrase: 'Votre journal de classe : ce que vous voyez, quand, et avec qui.',
     court: 'Matière vue, agenda, horaire, page des élèves',
     liens: [
       { to: '/carnet', libelle: 'Matière vue et agenda' },
@@ -98,7 +98,7 @@ export const PORTES: Porte[] = [
     to: '/coffre',
     libelle: 'Mes documents',
     barre: 'Documents',
-    phrase: 'Ce que tu as enregistré, pour le réimprimer ou le partager.',
+    phrase: 'Ce que vous avez enregistré, pour le réimprimer ou le partager.',
     court: 'Enregistrés, partagés, projections annotées',
     liens: [
       { to: '/coffre', libelle: 'Évaluations et feuilles enregistrées' },

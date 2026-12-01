@@ -202,9 +202,9 @@ function Partage() {
                   {ajout.etape === 'fait' ? (
                     <div className="partage-fait">
                       <p id={`${id}-fait`} className="partage-fait-titre" role="status" tabIndex={-1}>
-                        <span className="profil-pastille ok">✓ Ajouté</span> Une copie est dans tes documents{ajout.mode === 'nouveaux' ? ', avec de nouveaux exercices' : ', avec les mêmes exercices'}.
+                        <span className="profil-pastille ok">✓ Ajouté</span> Une copie est dans vos documents{ajout.mode === 'nouveaux' ? ', avec de nouveaux exercices' : ', avec les mêmes exercices'}.
                       </p>
-                      <p className="coffre-note">Elle s’imprime avec ton école et ton nom. Les changements de {lecture.partagePar} ne lui parviennent pas, et inversement.</p>
+                      <p className="coffre-note">Elle s’imprime avec votre école et votre nom. Les changements de {lecture.partagePar} ne lui parviennent pas, et inversement.</p>
                       <div className="profil-actions">
                         <Link className="carnet-bouton principal" to={`${routeDuPlan(lecture.type)}?plan=${encodeURIComponent(ajout.id)}`}>
                           Ouvrir dans le panneau
@@ -217,10 +217,10 @@ function Partage() {
                   ) : (
                     <>
                       {lecture.estProprietaire && (
-                        <p className="coffre-note partage-avis">C’est ton propre partage : l’ajouter en fait une copie dans tes documents. Tu gères le lien (copier, arrêter) depuis « Mes documents ».</p>
+                        <p className="coffre-note partage-avis">C’est votre propre partage : l’ajouter en fait une copie dans vos documents. Vous gérez le lien (copier, arrêter) depuis « Mes documents ».</p>
                       )}
                       {lecture.dejaAjoute && !lecture.estProprietaire && (
-                        <p className="coffre-note partage-avis">Tu as déjà ajouté ce document à ton coffre : un nouvel ajout en fera une seconde copie.</p>
+                        <p className="coffre-note partage-avis">Vous avez déjà ajouté ce document à votre coffre : un nouvel ajout en fera une seconde copie.</p>
                       )}
                       <fieldset className="partage-modes">
                         <legend>Quels exercices ?</legend>
@@ -256,7 +256,7 @@ function Partage() {
                         </label>
                       </fieldset>
                       <p className="coffre-note">
-                        Une copie va dans ton coffre : les changements de {lecture.partagePar} ne te parviennent pas, et inversement. Elle s’imprime avec ton école et ton nom.
+                        Une copie va dans votre coffre : les changements de {lecture.partagePar} ne vous parviennent pas, et inversement. Elle s’imprime avec votre école et votre nom.
                       </p>
                       {ajout.etape === 'erreur' && (
                         <p className="profil-message compte-erreur-champ" role="alert">
@@ -283,12 +283,12 @@ function Partage() {
 /** Lien arrêté, expiré, inconnu, ou partage pas encore activé sur ce site (0009 absente). */
 function LienRefuse({ lecture }: { lecture: Exclude<LecturePartage, { statut: 'ok' }> }) {
   const textes: Record<typeof lecture.statut, { titre: string; corps: string }> = {
-    revoque: { titre: 'Ce partage a été arrêté', corps: 'Le collègue qui t’a envoyé ce lien a arrêté le partage. Demande-lui un nouveau lien si tu en as encore besoin.' },
+    revoque: { titre: 'Ce partage a été arrêté', corps: 'Le collègue qui vous a envoyé ce lien a arrêté le partage. Demandez-lui un nouveau lien si vous en avez encore besoin.' },
     expire: {
       titre: 'Ce lien a expiré',
-      corps: `Un lien de partage reste valable 30 jours${lecture.statut === 'expire' && lecture.expireLe ? ` (celui-ci jusqu’au ${dateLongue(lecture.expireLe)})` : ''}. Demande un nouveau lien au collègue qui te l’a envoyé.`,
+      corps: `Un lien de partage reste valable 30 jours${lecture.statut === 'expire' && lecture.expireLe ? ` (celui-ci jusqu’au ${dateLongue(lecture.expireLe)})` : ''}. Demandez un nouveau lien au collègue qui vous l’a envoyé.`,
     },
-    inconnu: { titre: 'Lien de partage inconnu', corps: 'Ce lien ne correspond à aucun partage. Vérifie qu’il a été copié en entier (il se termine par 64 lettres et chiffres).' },
+    inconnu: { titre: 'Lien de partage inconnu', corps: 'Ce lien ne correspond à aucun partage. Vérifiez qu’il a été copié en entier (il se termine par 64 lettres et chiffres).' },
     absent: { titre: 'Partage pas encore activé', corps: 'Le partage entre collègues n’est pas encore activé sur ce site (migration 0009 à appliquer par l’administrateur).' },
   }
   const t = textes[lecture.statut]

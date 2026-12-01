@@ -712,9 +712,9 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annot
       return modifier(annotations, cle, (x) => ({ ...x, section: { plan: pl.id }, sectionPas: 0 }))
     }
     const n = nomsPlan(texte)
-    if (!n) return setErreur('Écris trois points, par exemple IJK.')
+    if (!n) return setErreur('Écrivez trois points, par exemple IJK.')
     for (const x of n) if (!r.points.has(x)) return setErreur(`Le point ${x} n’est pas encore placé.`)
-    if (new Set(n).size < 3) return setErreur('Choisis trois points différents.')
+    if (new Set(n).size < 3) return setErreur('Choisissez trois points différents.')
     const [a, b, c] = n.map((x) => r.points.get(x)!)
     const ab = [b.x - a.x, b.y - a.y, b.z - a.z]
     const ac = [c.x - a.x, c.y - a.y, c.z - a.z]
@@ -759,7 +759,7 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annot
           </button>
         )}
       </div>
-      {!s && <p className="espace-aide">Choisis un solide : ses sommets se nomment comme au cours (ABCDEFGH).</p>}
+      {!s && <p className="espace-aide">Choisissez un solide : ses sommets se nomment comme au cours (ABCDEFGH).</p>}
       {s && (
         <>
           <Dimensions key={s.sorte} annotations={annotations} cle={cle} espace={espace} />
@@ -844,7 +844,7 @@ function OngletPositions({ annotations, cle, espace }: { annotations: MagasinAnn
   const masquees = new Set(espace.masquees ?? [])
   return (
     <>
-      {objets.length === 0 && <p className="espace-aide">Place au moins deux droites ou plans (onglet Objets) : leurs positions relatives sont calculées ici.</p>}
+      {objets.length === 0 && <p className="espace-aide">Placez au moins deux droites ou plans (onglet Objets) : leurs positions relatives sont calculées ici.</p>}
       {objets.length > 0 && (
         <ul className="traceur-liste espace-liste" aria-label="Droites et plans">
           {objets.map((o) => (

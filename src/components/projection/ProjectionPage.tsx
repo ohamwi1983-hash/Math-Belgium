@@ -101,7 +101,7 @@ function Projection({ chapter }: { chapter: ChapterContent }) {
     return (
       <div className="projection-garde" role="status">
         <h1>Projeter en classe</h1>
-        <p>Aucune diapo avec ces réglages : choisis au moins un point.</p>
+        <p>Aucune diapo avec ces réglages : choisissez au moins un point.</p>
       </div>
     )
   }
@@ -150,10 +150,10 @@ function usePleinEcran(signaler: (m: string) => void) {
     }
     const el = document.documentElement
     if (!document.fullscreenEnabled || !el.requestFullscreen) {
-      signaler('Plein écran indisponible dans ce navigateur : utilise la touche F11 (ou le menu du navigateur).')
+      signaler('Plein écran indisponible dans ce navigateur : utilisez la touche F11 (ou le menu du navigateur).')
       return
     }
-    el.requestFullscreen().catch(() => signaler('Le navigateur a refusé le plein écran : clique dans la page puis réessaie, ou utilise F11.'))
+    el.requestFullscreen().catch(() => signaler('Le navigateur a refusé le plein écran : cliquez dans la page puis réessayez, ou utilisez F11.'))
   }, [signaler])
   return { plein, basculer }
 }
@@ -522,7 +522,7 @@ function VueDiapos({
   const reculer = exo.page ? rien : precedent
 
   useEffect(() => {
-    if (repli) signaler('La fenêtre des diapos a été bloquée par le navigateur : projection sur un seul écran. Autorise les fenêtres surgissantes de ce site pour utiliser deux écrans.')
+    if (repli) signaler('La fenêtre des diapos a été bloquée par le navigateur : projection sur un seul écran. Autorisez les fenêtres surgissantes de ce site pour utiliser deux écrans.')
   }, [repli, signaler])
 
   const quitterVraiment = useCallback(() => {
@@ -675,7 +675,7 @@ function VueDiapos({
         <div className="projection-accueil" role="dialog" aria-modal="true" aria-labelledby="projection-accueil-titre" onClick={(e) => e.stopPropagation()}>
           <div>
             <h2 id="projection-accueil-titre">Fenêtre des diapos</h2>
-            <p>Place cette fenêtre sur l'écran projeté, puis passe-la en plein écran. Tu la pilotes depuis la fenêtre du professeur (ou ici, au clavier).</p>
+            <p>Placez cette fenêtre sur l'écran projeté, puis passez-la en plein écran. Vous la pilotez depuis la fenêtre du professeur (ou ici, au clavier).</p>
             <div className="projection-accueil-actions">
               <button
                 type="button"
@@ -692,7 +692,7 @@ function VueDiapos({
                 Continuer sans
               </button>
             </div>
-            {!projection.synchro && <p className="projection-avertissement">Ce navigateur ne permet pas de synchroniser deux fenêtres : pilote les diapos depuis cette fenêtre.</p>}
+            {!projection.synchro && <p className="projection-avertissement">Ce navigateur ne permet pas de synchroniser deux fenêtres : pilotez les diapos depuis cette fenêtre.</p>}
           </div>
         </div>
       )}
@@ -759,7 +759,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
   const rouvrir = () => {
     const url = location.pathname + '?' + new URLSearchParams({ ...Object.fromEntries(params), role: 'diapos' }).toString()
     const f = ouvrirFenetreDiapos(url)
-    if (!f) signaler('Le navigateur a bloqué la fenêtre des diapos : autorise les fenêtres surgissantes de ce site, puis réessaie.')
+    if (!f) signaler('Le navigateur a bloqué la fenêtre des diapos : autorisez les fenêtres surgissantes de ce site, puis réessayez.')
     setFenetreOuverte(!!f)
   }
 
@@ -994,7 +994,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
           </section>
           </>
           )}
-          {!projection.synchro && <p className="projection-avertissement">Ce navigateur ne synchronise pas deux fenêtres : pilote les diapos depuis la fenêtre projetée.</p>}
+          {!projection.synchro && <p className="projection-avertissement">Ce navigateur ne synchronise pas deux fenêtres : pilotez les diapos depuis la fenêtre projetée.</p>}
         </aside>
       </div>
       {outils.ensemble && <VueEnsemble chapter={chapter} diapos={diapos} projection={projection} fermer={() => setOutils((o) => ({ ...o, ensemble: false }))} />}

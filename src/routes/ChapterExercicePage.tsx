@@ -42,7 +42,7 @@ export function ChapterExercicePage() {
       <div className="page-tool">
         {vueEleve && (
           <p className="vue-eleve-bandeau" role="status">
-            Tu vois cette page comme un élève. <Link to={`/${levelSlug}/${chapterSlug}/exercices`}>Revenir à ma page</Link>
+            Vous voyez cette page comme un élève. <Link to={`/${levelSlug}/${chapterSlug}/exercices`}>Revenir à ma page</Link>
           </p>
         )}
         {professeur ? (

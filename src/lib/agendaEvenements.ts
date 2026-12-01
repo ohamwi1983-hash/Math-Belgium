@@ -175,7 +175,7 @@ export function motifCourt(e: Pick<Evenement, 'type' | 'intitule'>): string {
 export function quiTexte(e: Evenement, classes: ClasseAgenda[]): string {
   const noms = (ids: string[]) => ids.map((id) => classes.find((c) => c.id === id)?.nom ?? '?').join(', ')
   if (e.type === 'interrogation') return noms(classesConcernees(e, classes))
-  if (e.type === 'absence_professeur') return classes.some((c) => c.ecole_id !== e.ecole_id) ? 'toutes tes classes de l’école' : 'toutes tes classes'
+  if (e.type === 'absence_professeur') return classes.some((c) => c.ecole_id !== e.ecole_id) ? 'toutes vos classes de l’école' : 'toutes vos classes'
   if (e.toutes_classes) return 'toutes les classes'
   const concernees = classesConcernees(e, classes)
   return concernees.length > 0 ? noms(concernees) : 'aucune classe'
@@ -336,7 +336,7 @@ export function resumeSuppressions(e: Evenement, ctx: ContexteAgenda): { texte: 
   const nom = (id: string) => ctx.classes.find((c) => c.id === id)?.nom ?? '?'
   const morceaux = [...parClasse.entries()]
     .sort((a, b) => Number(a[1].accompagne) - Number(b[1].accompagne) || nom(a[0]).localeCompare(nom(b[0]), 'fr'))
-    .map(([id, r]) => `${nom(id)} · ${r.dates.size > 1 ? `${r.numeros.length} h` : numerosTexte(r.numeros)}${r.accompagne ? ' (tu accompagnes)' : ''}`)
+    .map(([id, r]) => `${nom(id)} · ${r.dates.size > 1 ? `${r.numeros.length} h` : numerosTexte(r.numeros)}${r.accompagne ? ' (vous accompagnez)' : ''}`)
   return { texte: morceaux.join(' — '), heures: total }
 }
 
@@ -362,7 +362,7 @@ export function texteBandeau(e: Evenement, date: string, ctx: ContexteAgenda, ti
   let suite = heures ? ` (${heures}).` : e.du !== e.au ? ` (${datesTexte(e)}).` : ''
   if (e.accompagne) {
     const autres = [...new Set(journeeAgenda(date, { ...ctx, evenements: [e] }).supprimes.filter((s) => s.accompagne).map((s) => s.classe_id))]
-    suite += autres.length > 0 ? ` Tu accompagnes : tes heures avec ${autres.length > 1 ? 'les' : 'la'} ${noms(autres)} sont aussi supprimées.` : ' Tu accompagnes.'
+    suite += autres.length > 0 ? ` Vous accompagnez : vos heures avec ${autres.length > 1 ? 'les' : 'la'} ${noms(autres)} sont aussi supprimées.` : ' Vous accompagnez.'
   }
   return { titre: `${titreEvenement(e)} — ${qui}`, suite: suite.trimEnd() }
 }
@@ -394,7 +394,7 @@ const TYPE_AVEC_ARTICLE: Record<TypeEvenement, string> = {
   voyage: 'le voyage scolaire',
   journee_pedagogique: 'la journée pédagogique',
   conseil_classe: 'le conseil de classe',
-  absence_professeur: 'ton absence',
+  absence_professeur: 'votre absence',
   session_examens: 'la session d’examens',
   interrogation: 'l’interrogation',
   autre: 'l’événement',
@@ -462,7 +462,7 @@ export interface ErreursPeriode {
 
 /** Date de remise acceptable : dans l'année scolaire (1er août → 31 juillet), pas déjà prise. */
 export function erreursPeriode(remise: string, annee: string, autres: PeriodeBulletin[]): ErreursPeriode {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(remise)) return { remise: 'Choisis une date.' }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(remise)) return { remise: 'Choisissez une date.' }
   const debut = Number(annee.slice(0, 4))
   if (remise < `${debut}-08-01` || remise > `${debut + 1}-07-31`) return { remise: `La date doit tomber dans l’année scolaire ${annee} (du 1er août ${debut} au 31 juillet ${debut + 1}).` }
   if (autres.some((p) => p.remise === remise)) return { remise: 'Une autre période a déjà cette date de remise.' }
@@ -528,14 +528,14 @@ export function texteAvertissement(a: Avertissement, date: string): { titre: str
       titre: `Comptera pour la période ${s.numero}`,
       texte:
         `La remise des points de la période ${a.periode.numero} est le ${dateJourLong(a.periode.remise)} : une interro du ${jourMoisCourt(date)} ne peut plus y entrer. ` +
-        `Elle comptera pour la période ${s.numero}${s.remise ? ` (remise des points le ${jourMoisCourt(s.remise)})` : ' (date de remise pas encore fixée dans tes réglages)'}.`,
+        `Elle comptera pour la période ${s.numero}${s.remise ? ` (remise des points le ${jourMoisCourt(s.remise)})` : ' (date de remise pas encore fixée dans vos réglages)'}.`,
       court: `compte pour la période ${s.numero}`,
     }
   }
   const j = `${a.jours} jour${a.jours > 1 ? 's' : ''} de classe`
   return {
     titre: 'Peu de temps pour corriger',
-    texte: `Interro le ${dateJourLong(date)} : il te restera ${j} avant la remise des points du ${jourMoisCourt(a.periode.remise)} (ton seuil : ${a.seuil} jour${a.seuil > 1 ? 's' : ''}).`,
+    texte: `Interro le ${dateJourLong(date)} : il vous restera ${j} avant la remise des points du ${jourMoisCourt(a.periode.remise)} (votre seuil : ${a.seuil} jour${a.seuil > 1 ? 's' : ''}).`,
     court: `${a.jours} jour${a.jours > 1 ? 's' : ''} pour corriger`,
   }
 }
@@ -655,17 +655,17 @@ export function erreursEvenement(s: SaisieEvenement): ErreursEvenement {
   const e: ErreursEvenement = {}
   if (s.intitule.trim().length > INTITULE_MAX) e.intitule = `${INTITULE_MAX} caractères au maximum.`
   const dateOk = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d)
-  if (!dateOk(s.du) || !dateOk(s.au)) e.dates = 'Choisis la date (du … au …).'
+  if (!dateOk(s.du) || !dateOk(s.au)) e.dates = 'Choisissez la date (du … au …).'
   else if (s.au < s.du) e.dates = 'La date de fin doit suivre la date de début.'
   else if (Date.parse(s.au) - Date.parse(s.du) > 366 * 86_400_000) e.dates = 'Un événement dure au plus un an.'
   if (!s.journee_entiere) {
-    if (s.heure_debut === null || s.heure_fin === null) e.heures = 'Choisis les heures (de la … à la …).'
+    if (s.heure_debut === null || s.heure_fin === null) e.heures = 'Choisissez les heures (de la … à la …).'
     else if (s.heure_fin < s.heure_debut) e.heures = 'La dernière heure doit suivre la première.'
   }
-  if (!s.ecole_id) e.ecole = 'Choisis l’école.'
+  if (!s.ecole_id) e.ecole = 'Choisissez l’école.'
   if (s.type === 'interrogation') {
-    if (!s.classe_id) e.classes = 'Choisis la classe.'
-  } else if (s.type !== 'absence_professeur' && !s.toutes_classes && s.classes.length === 0) e.classes = 'Choisis au moins une classe (ou « Toutes »).'
+    if (!s.classe_id) e.classes = 'Choisissez la classe.'
+  } else if (s.type !== 'absence_professeur' && !s.toutes_classes && s.classes.length === 0) e.classes = 'Choisissez au moins une classe (ou « Toutes »).'
   return e
 }
 

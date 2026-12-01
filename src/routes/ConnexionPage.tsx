@@ -80,7 +80,7 @@ export function ConnexionPage() {
         lienEnvoye ? (
           <MessageAcces ton="succes" titre="E-mail envoyé" role="status">
             <p>
-              Si un compte existe pour <strong>{lienEnvoye}</strong>, un e-mail vient d'être envoyé avec un lien pour choisir un nouveau mot de passe. Regarde aussi dans les
+              Si un compte existe pour <strong>{lienEnvoye}</strong>, un e-mail vient d'être envoyé avec un lien pour choisir un nouveau mot de passe. Regardez aussi dans les
               courriers indésirables.
             </p>
             <button type="button" className="compte-bouton-lien" onClick={() => basculerOubli(false)}>
@@ -89,7 +89,7 @@ export function ConnexionPage() {
           </MessageAcces>
         ) : (
           <form className="compte-form" onSubmit={envoyerLien} noValidate>
-            <p className="compte-intro">Indique l'adresse e-mail de ton compte : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+            <p className="compte-intro">Indiquez l'adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
             <Champ label="Adresse e-mail" type="email" valeur={email} onChange={setEmail} erreur={erreurs.email} autoComplete="email" autoCapitalize="none" spellCheck={false} />
             {erreurs.general && (
               <p className="compte-erreur-champ" role="alert">

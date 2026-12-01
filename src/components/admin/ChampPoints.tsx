@@ -45,7 +45,7 @@ export function ChampPoints({
         className={`admin-eval-points-input${illisible ? ' admin-eval-points-illisible' : ''}`}
         aria-label={libelle}
         aria-invalid={illisible || undefined}
-        title={illisible ? 'Points illisibles : écris par exemple 2 ou 2,5 (demi-points).' : libelle}
+        title={illisible ? 'Points illisibles : écrivez par exemple 2 ou 2,5 (demi-points).' : libelle}
         value={affiche}
         disabled={disabled}
         onChange={(e) => {

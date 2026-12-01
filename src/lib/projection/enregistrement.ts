@@ -176,10 +176,10 @@ export function barresNiveau(rms: number): number {
 }
 
 export const MESSAGE_NIVEAU: Record<JugementNiveau, string> = {
-  silence: 'Aucun son : parle, ou vérifie que le micro est branché et allumé.',
-  faible: 'Niveau trop faible : rapproche le micro ou parle plus fort.',
+  silence: 'Aucun son : parlez, ou vérifiez que le micro est branché et allumé.',
+  faible: 'Niveau trop faible : rapprochez le micro ou parlez plus fort.',
   bon: 'Bon niveau',
-  sature: 'Le son sature : éloigne un peu le micro.',
+  sature: 'Le son sature : éloignez un peu le micro.',
 }
 
 /** Voix détectée (pour « couper le silence du début ») : au-dessus de −40 dBFS. */

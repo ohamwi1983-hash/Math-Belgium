@@ -258,7 +258,7 @@ export function lireHeure(texte: string | undefined): Lecture<number> {
   const t = (texte ?? "").trim().toLowerCase();
   if (!t) return { etat: "vide" };
   const m = /^(\d{1,2})\s*(?:h|:|\.)\s*(\d{2})?\s*(?:min)?$/.exec(t);
-  if (!m) return { etat: "illisible", message: "Heure illisible : écris par exemple 08h50, 8h50 ou 8:50." };
+  if (!m) return { etat: "illisible", message: "Heure illisible : écrivez par exemple 08h50, 8h50 ou 8:50." };
   const h = Number(m[1]);
   const min = m[2] === undefined ? 0 : Number(m[2]);
   if (h > 23 || min > 59) return { etat: "illisible", message: "Heure impossible : de 0h00 à 23h59." };
@@ -270,7 +270,7 @@ export function lireHeure(texte: string | undefined): Lecture<number> {
 export function lireDuree(texte: string | undefined): Lecture<number> {
   const t = (texte ?? "").trim().toLowerCase().replace(SIGNES_MOINS, "-");
   if (!t) return { etat: "vide" };
-  const message = "Durée illisible : écris par exemple 60, 60 min, 1h, 1h30 ou 1 h 30.";
+  const message = "Durée illisible : écrivez par exemple 60, 60 min, 1h, 1h30 ou 1 h 30.";
   let minutes: number | null = null;
   const m = /^(\d+)\s*(?:min|mn|minutes?)?$/.exec(t);
   if (m) minutes = Number(m[1]);
@@ -319,7 +319,7 @@ export function lireTotal(texte: string | undefined): Lecture<number> {
   const t = (texte ?? "").trim().toLowerCase().replace(SIGNES_MOINS, "-");
   if (!t) return { etat: "vide" };
   const m = /^(-?\d+(?:[,.]\d+)?)\s*(?:pts?|points?)?$/.exec(t);
-  if (!m) return { etat: "illisible", message: "Total illisible : écris un nombre, par exemple 30 ou 32,5." };
+  if (!m) return { etat: "illisible", message: "Total illisible : écrivez un nombre, par exemple 30 ou 32,5." };
   const v = Number(m[1].replace(",", "."));
   if (v <= 0) return { etat: "illisible", message: "Le total doit être positif." };
   if (Math.abs(v * 2 - Math.round(v * 2)) > 1e-9) return { etat: "illisible", message: "Le total doit être un multiple de 0,5 (demi-points)." };

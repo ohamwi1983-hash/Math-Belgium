@@ -54,7 +54,7 @@ export function typeDeNom(nom: string): 'annonce' | 'bilan' {
 
 export function erreurNom(nom: string): string | null {
   const t = nom.replace(/\s+/g, ' ').trim()
-  if (t === '') return 'Écris le nom de l’évaluation (par exemple « Examen blanc »).'
+  if (t === '') return 'Écrivez le nom de l’évaluation (par exemple « Examen blanc »).'
   if (t.length > NOM_MAX) return `Nom trop long : ${NOM_MAX} caractères au plus.`
   return null
 }

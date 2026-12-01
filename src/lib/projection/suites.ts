@@ -90,7 +90,7 @@ export function lireValeurSimple(t: string): number | null {
 /** Lit la relation de récurrence (ou la forme explicite) et u₀ ; message clair sinon (rien n'est effacé). */
 export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'rad'): LectureSuite {
   const { texte, explicite } = normaliserSuite(saisie)
-  if (!texte) return { ok: false, erreur: 'Écris la relation, par exemple « 0,7u + 3 ».' }
+  if (!texte) return { ok: false, erreur: 'Écrivez la relation, par exemple « 0,7u + 3 ».' }
   let arbre: Noeud
   try {
     arbre = analyser(texte, { variable: true, parametres: true })
@@ -107,7 +107,7 @@ export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'ra
   } catch {
     /* déjà lu */
   }
-  if (avecX) return { ok: false, erreur: 'Écris u pour le terme (« 0,7u + 3 ») et n pour le rang, pas x.' }
+  if (avecX) return { ok: false, erreur: 'Écrivez u pour le terme (« 0,7u + 3 ») et n pour le rang, pas x.' }
   const autres = [...lettres].filter((l) => l !== 'u' && l !== 'n')
   if (autres.length) return { ok: false, erreur: `Lettre inconnue : ${autres[0]}. Seules u (le terme) et n (le rang) sont permises.` }
   const recurrence = lettres.has('u') && explicite !== true
@@ -117,7 +117,7 @@ export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'ra
   const latexDroite = enLatex(renommer(renommer(arbre, 'u', 'u_n'), 'n', 'n'), mode, { fractions: true })
   if (!recurrence) return { ok: true, recurrence: false, dependN: true, f, latex: `u_n = ${latexDroite}`, u0: f(0, 0), saisie: texte }
   const u0 = lireValeurSimple(u0Texte)
-  if (u0 === null) return { ok: false, erreur: 'Écris le premier terme u₀ (un nombre).' }
+  if (u0 === null) return { ok: false, erreur: 'Écrivez le premier terme u₀ (un nombre).' }
   return { ok: true, recurrence: true, dependN: lettres.has('n'), f, latex: `u_{n+1} = ${latexDroite}`, u0, saisie: texte }
 }
 
@@ -230,11 +230,11 @@ export function abscissesTable(de: string, a: string, pas: string): { ok: true; 
   const x0 = lireValeurSimple(de)
   const x1 = lireValeurSimple(a)
   const p = lireValeurSimple(pas)
-  if (x0 === null || x1 === null || p === null) return { ok: false, erreur: 'Écris trois nombres : de, à et le pas.' }
+  if (x0 === null || x1 === null || p === null) return { ok: false, erreur: 'Écrivez trois nombres : de, à et le pas.' }
   if (p <= 0) return { ok: false, erreur: 'Le pas doit être positif.' }
   if (x1 < x0) return { ok: false, erreur: 'La seconde borne doit dépasser la première.' }
   const n = Math.floor((x1 - x0) / p + 1e-9) + 1
-  if (n > COLONNES_MAX) return { ok: false, erreur: `Trop de colonnes (${n}) : ${COLONNES_MAX} au plus. Agrandis le pas.` }
+  if (n > COLONNES_MAX) return { ok: false, erreur: `Trop de colonnes (${n}) : ${COLONNES_MAX} au plus. Agrandissez le pas.` }
   const xs: number[] = []
   for (let i = 0; i < n; i++) xs.push(Math.round((x0 + i * p) * 1e9) / 1e9)
   return { ok: true, xs }

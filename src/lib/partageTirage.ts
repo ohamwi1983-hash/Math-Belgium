@@ -31,11 +31,11 @@ export function peutRetirer(plan: PlanDocument): boolean {
 /** Même structure, nouvelles graines. Lève une erreur (message en français) si le document ne peut
  * pas être re-tiré ici. */
 export async function nouveauTirage(plan: PlanDocument): Promise<PlanDocument> {
-  if (plan.remediation) throw new Error('Une feuille de remédiation ne peut pas être re-tirée : choisis « Mêmes exercices ».')
+  if (plan.remediation) throw new Error('Une feuille de remédiation ne peut pas être re-tirée : choisissez « Mêmes exercices ».')
   const entete = { ...plan.entete, nombreSeries: Math.max(1, plan.series?.length ?? 1) }
   delete entete.cartouche
   const items = construireItemsPayload(entete, plan.lignes ?? [], chapitresDuPlan(plan))
-  if (!peutGenererLocalement(plan.levelSlug, items)) throw new Error('Nouveau tirage impossible pour ce document : choisis « Mêmes exercices ».')
+  if (!peutGenererLocalement(plan.levelSlug, items)) throw new Error('Nouveau tirage impossible pour ce document : choisissez « Mêmes exercices ».')
   return construirePlan(plan.levelSlug, entete, items, plan.lignes, plan.chapitresSlugs)
 }
 

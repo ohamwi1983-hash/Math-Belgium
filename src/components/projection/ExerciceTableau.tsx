@@ -219,7 +219,7 @@ export function CadreGenerateurAilleurs({ exo, titre }: { exo: ExercicesProjecti
         {titre} — exercice n° {p.n}
         {ecran ? ` · ${ecran}` : ''}
       </p>
-      <p className="exo-ailleurs-aide">On le manipule sur l’écran projeté. Ce que tu écris ici apparaît aussi au tableau.</p>
+      <p className="exo-ailleurs-aide">On le manipule sur l’écran projeté. Ce que vous écrivez ici apparaît aussi au tableau.</p>
     </div>
   )
 }
@@ -320,7 +320,7 @@ export function PanneauExerciceProf({ exo, titre }: { exo: ExercicesProjection; 
         Exercice n° {p.n}
         {ecran ? ` · ${ecran}` : ''}
       </p>
-      <p className="prof-exo-aide">Le générateur tourne sur l’écran de la classe : on y tape, on y touche Aide et Valider. Tes traits s’y affichent aussi, une page par écran du générateur.</p>
+      <p className="prof-exo-aide">Le générateur tourne sur l’écran de la classe : on y tape, on y touche Aide et Valider. Vos traits s’y affichent aussi, une page par écran du générateur.</p>
     </section>
   )
 }

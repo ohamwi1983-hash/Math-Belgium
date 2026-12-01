@@ -141,7 +141,7 @@ export function lireParametree(sx: string, sy: string, mode: ModeAngle, valeurs:
     const ax = lireCote(sx, 'x(t)')
     const ay = lireCote(sy, 'y(t)')
     if (aX(ax) || aX(ay)) return { ok: false, sorte: 'parametree', erreur: 'Une courbe paramétrée s’écrit avec t : x(t) et y(t) ne contiennent pas x.' }
-    if (!aLettre(ax, 't') && !aLettre(ay, 't')) return { ok: false, sorte: 'parametree', erreur: 'La lettre t n’apparaît pas : écris par exemple (3cos t ; 2sin t).' }
+    if (!aLettre(ax, 't') && !aLettre(ay, 't')) return { ok: false, sorte: 'parametree', erreur: 'La lettre t n’apparaît pas : écrivez par exemple (3cos t ; 2sin t).' }
     const fx = compilerXY(ax, mode, valeurs, null, 't')
     const fy = compilerXY(ay, mode, valeurs, null, 't')
     const params = [...lettres(ax), ...lettres(ay)].filter((n, i, l) => n !== 't' && l.indexOf(n) === i)
@@ -168,7 +168,7 @@ export function lireParametree(sx: string, sy: string, mode: ModeAngle, valeurs:
  */
 export function lireCourbe(saisie: string, mode: ModeAngle, valeurs: Record<string, number> = {}): LectureCourbe {
   const s = normaliser(saisie).trim()
-  if (!s) return { ok: false, erreur: 'Écris une fonction (x² − 2x), une équation (x² + y² = 9) ou une inéquation (y > x²).' }
+  if (!s) return { ok: false, erreur: 'Écrivez une fonction (x² − 2x), une équation (x² + y² = 9) ou une inéquation (y > x²).' }
   // ---- courbe paramétrée : un « ; » ----
   if (s.includes(';')) {
     const sansM = s.replace(/^M\s*\(\s*t\s*\)\s*=\s*/i, '')
@@ -186,13 +186,13 @@ export function lireCourbe(saisie: string, mode: ModeAngle, valeurs: Record<stri
       if (solde(y) < 0 && y.endsWith(')')) y = y.slice(0, -1)
       return lireParametree(couple[1], y, mode, valeurs)
     }
-    return { ok: false, sorte: 'parametree', erreur: 'Courbe paramétrée : écris (3cos t ; 2sin t) ou x = 3cos t ; y = 2sin t.' }
+    return { ok: false, sorte: 'parametree', erreur: 'Courbe paramétrée : écrivez (3cos t ; 2sin t) ou x = 3cos t ; y = 2sin t.' }
   }
   try {
     // ---- inéquation : une région ----
     const rels = s.match(/<=|>=|<|>/g) ?? []
     if (rels.length > 0) {
-      if (rels.length > 1) return { ok: false, sorte: 'region', erreur: 'Une seule inégalité par case : écris les deux l’une après l’autre (puis « les deux (et) »).' }
+      if (rels.length > 1) return { ok: false, sorte: 'region', erreur: 'Une seule inégalité par case : écrivez les deux l’une après l’autre (puis « les deux (et) »).' }
       const relation = rels[0] as Relation
       const [g, d] = s.split(relation)
       if (g.includes('=') || d.includes('=')) return { ok: false, sorte: 'region', erreur: 'Un seul signe : « <= » ou « = », pas les deux.' }
@@ -241,7 +241,7 @@ export function lireCourbe(saisie: string, mode: ModeAngle, valeurs: Record<stri
     }
     // ---- sans « = » : une fonction de x (y seul n'a pas de sens) ----
     const arbre = analyser(s, OPTIONS)
-    if (aLettre(arbre, 'y')) return { ok: false, sorte: 'equation', erreur: 'Il manque « = » : écris par exemple x² + y² = 9.' }
+    if (aLettre(arbre, 'y')) return { ok: false, sorte: 'equation', erreur: 'Il manque « = » : écrivez par exemple x² + y² = 9.' }
     return lireFonctionCourbe(s, mode, valeurs)
   } catch (e) {
     return { ok: false, erreur: e instanceof ErreurCalcul ? e.message : 'Expression illisible' }

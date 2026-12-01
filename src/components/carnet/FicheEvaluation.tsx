@@ -107,7 +107,7 @@ function Ligne({ titre, children }: { titre: string; children: ReactNode }) {
 /**
  * Fiche d'une évaluation annoncée (maquette « fiche-eval » 2 et 5, 28/11/2026), dans `PanneauLateral` (feuille du bas
  * sur téléphone) : nom et classe, date, heure, « dans n jours », rappel J−n, compétences, chapitres → points →
- * exercices, ce qui est publié, « annoncée le … », « Ce que voient tes élèves » (le bloc publié) ; Modifier,
+ * exercices, ce qui est publié, « annoncée le … », « Ce que voient vos élèves » (le bloc publié) ; Modifier,
  * Préparer l'évaluation, Copier le texte, et à part en rouge « Supprimer l'évaluation… » (confirmation dans la fiche).
  */
 export function FicheEvaluation({
@@ -178,11 +178,11 @@ export function FicheEvaluation({
           <Confirmation
             titre={`Supprimer ${d.le} du ${jourLong(evenement.du)} (${classe.nom}) ?`}
             retire={[
-              `${majuscule(d.le)} de ton agenda, de Ma semaine et ses rappels J−7 / J−2 ;`,
+              `${majuscule(d.le)} de votre agenda, de Ma semaine et ses rappels J−7 / J−2 ;`,
               'l’annonce sur la page des élèves et sur leur carte « Ma classe » ;',
               'les points et les exercices choisis pour cette évaluation.',
             ]}
-            reste={['la matière vue notée dans tes séances ;', 'une évaluation déjà préparée et enregistrée dans Mes documents.']}
+            reste={['la matière vue notée dans vos séances ;', 'une évaluation déjà préparée et enregistrée dans Mes documents.']}
             message={messageSuppression({ classe: classe.nom, nom: contenu.nom, date: evenement.du })}
             libelleOui={`Supprimer ${d.le.replace(/^l’évaluation .*/, 'l’évaluation')}`}
             libelleNon={`Garder ${d.le.replace(/^l’évaluation .*/, 'l’évaluation')}`}
@@ -242,7 +242,7 @@ export function FicheEvaluation({
               {annonceeLe && <Ligne titre="Annoncée">le {jourLong(annonceeLe)}</Ligne>}
             </dl>
             <details className="fi-eleves">
-              <summary>Ce que voient tes élèves</summary>
+              <summary>Ce que voient vos élèves</summary>
               <BlocEvaluation interro={passee ? { ...publiee } : publiee} aujourdhui={aujourdhui} plan={plan} nouvelOnglet />
             </details>
             <div className="fi-boutons">
@@ -311,8 +311,8 @@ export function FicheDevoir({
         {confirmer ? (
           <Confirmation
             titre={`Supprimer le devoir${d.pour ? ` pour le ${jourLong(d.pour)}` : ''} (${classe.nom}) ?`}
-            retire={['le devoir de ton agenda et de Ma semaine (« À rendre ») ;', 'le devoir sur la page des élèves et sur leur carte « Ma classe » ;', 'la consigne et les exercices joints.']}
-            reste={['la matière vue notée dans tes séances ;', 'tes documents de Mes documents.']}
+            retire={['le devoir de votre agenda et de Ma semaine (« À rendre ») ;', 'le devoir sur la page des élèves et sur leur carte « Ma classe » ;', 'la consigne et les exercices joints.']}
+            reste={['la matière vue notée dans vos séances ;', 'vos documents de Mes documents.']}
             message={message}
             libelleOui="Supprimer le devoir"
             libelleNon="Garder le devoir"

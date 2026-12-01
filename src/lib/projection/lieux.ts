@@ -198,7 +198,7 @@ export type LectureObjet = { ok: true; objet: Objet } | { ok: false; erreur: str
 /** « A » (point de l'onglet Points), « M », « (AB) » ou « AB » (droite), « Ox », « Oy », « (6 ; 0) ». */
 export function lireObjet(texte: string, points: Pick<PointRepere, 'nom' | 'x' | 'y'>[]): LectureObjet {
   const t = texte.trim().replace(/\s+/g, '')
-  if (!t) return { ok: false, erreur: 'Écris le nom d’un point (onglet Points).' }
+  if (!t) return { ok: false, erreur: 'Écrivez le nom d’un point (onglet Points).' }
   if (t === 'M' || t === 'm') return { ok: true, objet: { genre: 'M' } }
   const parNom = new Map(points.map((p) => [p.nom, p]))
   const direct = parNom.get(t)
@@ -222,7 +222,7 @@ export function lireObjet(texte: string, points: Pick<PointRepere, 'nom' | 'x' |
       }
   if (s.includes('M') && s.length > 1) return { ok: false, erreur: 'La droite ne peut pas passer par M ici.' }
   const nom = s.length <= 2 ? s : null
-  return { ok: false, erreur: nom ? `Le point ${nom} n’existe pas : place-le d’abord (onglet Points).` : 'Écris un point (« A »), une droite (« (AB) », « Ox », « Oy »).' }
+  return { ok: false, erreur: nom ? `Le point ${nom} n’existe pas : placez-le d’abord (onglet Points).` : 'Écrivez un point (« A »), une droite (« (AB) », « Ox », « Oy »).' }
 }
 
 export interface TraitConstruction {
@@ -316,7 +316,7 @@ export function preparer(l: Pick<Lieu, 'construction' | 'a' | 'b' | 'variante'>,
     case 'distance': {
       if (a.genre !== 'point') return { ok: false, erreur: 'Il faut un point fixe autre que M (onglet Points).' }
       const d = lireNombreSimple(l.b)
-      if (d === null) return { ok: false, erreur: 'Écris la distance MP (un nombre : « 2 », « 1,5 »).' }
+      if (d === null) return { ok: false, erreur: 'Écrivez la distance MP (un nombre : « 2 », « 1,5 »).' }
       const dTex = reconnaitre(d) ?? texteNb(d)
       prep = {
         latex: `P \\in [${a.tex}M),\\ MP = ${dTex}`,

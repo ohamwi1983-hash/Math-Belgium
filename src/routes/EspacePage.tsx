@@ -196,7 +196,7 @@ function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEsp
   if (donnees.carnetAbsent || donnees.classes.length === 0) {
     return (
       <div className="ep-vide-bloc">
-        <p className="ep-vide">Pas encore de classe : ajoute tes classes et ton horaire de la semaine, tes cours du jour s'afficheront ici.</p>
+        <p className="ep-vide">Pas encore de classe : ajoutez vos classes et votre horaire de la semaine, vos cours du jour s'afficheront ici.</p>
         <Link className="ep-bouton principal" to="/carnet">
           Mes classes <span aria-hidden="true">›</span>
         </Link>
@@ -206,7 +206,7 @@ function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEsp
   if (jour.sansHoraire) {
     return (
       <div className="ep-vide-bloc">
-        <p className="ep-vide">Ton horaire de la semaine n'est pas encore rempli : remplis-le pour retrouver ici tes cours du jour.</p>
+        <p className="ep-vide">Votre horaire de la semaine n'est pas encore rempli : remplissez-le pour retrouver ici vos cours du jour.</p>
         <p className="ep-actions">
           <Link className="ep-bouton principal" to="/carnet/horaire">
             Mon horaire <span aria-hidden="true">›</span>
@@ -227,7 +227,7 @@ function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEsp
           ? `Congé : ${etat.libelle ?? ''} — pas de cours.`
           : etat?.type === 'ete'
             ? 'Vacances d’été : pas de cours.'
-            : 'Aucun cours aujourd’hui dans ton horaire.'
+            : 'Aucun cours aujourd’hui dans votre horaire.'
     return <p className="ep-vide">{texte}</p>
   }
   return (
@@ -316,7 +316,7 @@ function LigneCours({ c, aujourdhui }: { c: CoursDuJour; aujourdhui: string }) {
       ) : (
         c.classe &&
         (gardee ? (
-          <button type="button" className="ep-bouton ep-cours-action" onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la matière vue (${nom}) : proposition préremplie d'après ta projection`}>
+          <button type="button" className="ep-bouton ep-cours-action" onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la matière vue (${nom}) : proposition préremplie d'après votre projection`}>
             <IconeCoche />
             <span className="ep-cours-action-texte">Noter la matière vue</span>
           </button>

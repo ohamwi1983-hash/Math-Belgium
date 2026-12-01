@@ -579,7 +579,7 @@ export function lireIntervalles(l: IntervalleDroite[]): { morceaux: Morceau1D[];
   for (const [i, it] of l.entries()) {
     const a = lireBorne(it.g)
     const b = lireBorne(it.d)
-    if (a === null || b === null) return { morceaux, erreur: `Intervalle ${i + 1} : écris deux bornes (un nombre, ou −∞ / +∞).` }
+    if (a === null || b === null) return { morceaux, erreur: `Intervalle ${i + 1} : écrivez deux bornes (un nombre, ou −∞ / +∞).` }
     if (a > b || (a === b && (it.gOuvert || it.dOuvert))) return { morceaux, erreur: `Intervalle ${i + 1} : la borne de gauche doit être plus petite que celle de droite.` }
     if (a === Infinity || b === -Infinity) return { morceaux, erreur: `Intervalle ${i + 1} : −∞ s'écrit à gauche, +∞ à droite.` }
     morceaux.push({ a, b, aOuvert: it.gOuvert || a === -Infinity, bOuvert: it.dOuvert || b === Infinity })
@@ -903,7 +903,7 @@ export function lireCinq(g: Pick<Gabarit, 'cases' | 'r'>, serie: 'a' | 'b'): { v
   }
   for (let i = 1; i < 5; i++) if (vs[i] < vs[i - 1] - 1e-12) return { valeurs: null, etat: 'erreur', message: 'Les nombres doivent aller en croissant : min ≤ Q₁ ≤ médiane ≤ Q₃ ≤ max.' }
   const { axeDe, axeA } = g.r
-  if (vs[0] < axeDe - 1e-9 || vs[4] > axeA + 1e-9) return { valeurs: null, etat: 'erreur', message: `Un nombre sort de l'axe (de ${texteNombre(axeDe)} à ${texteNombre(axeA)}) : change l'axe.` }
+  if (vs[0] < axeDe - 1e-9 || vs[4] > axeA + 1e-9) return { valeurs: null, etat: 'erreur', message: `Un nombre sort de l'axe (de ${texteNombre(axeDe)} à ${texteNombre(axeA)}) : changez l'axe.` }
   return { valeurs: vs, etat: 'ok', message: null }
 }
 
@@ -1075,7 +1075,7 @@ function doubleEntree(g: Gabarit): Disposition {
       inerte: true,
       taille: 24,
       couleur: N ? '#51626f' : '#a3410a',
-      latex: N ? `\\text{Chaque case divisée par l'effectif total } N = ${latexNombre(N)}` : `\\text{Vue « probabilités » : remplis d'abord toutes les cases.}`,
+      latex: N ? `\\text{Chaque case divisée par l'effectif total } N = ${latexNombre(N)}` : `\\text{Vue « probabilités » : remplissez d'abord toutes les cases.}`,
       nom: 'effectif total',
     })
   return { w, h, formes, cases }

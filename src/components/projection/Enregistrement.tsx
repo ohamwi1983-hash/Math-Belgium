@@ -211,7 +211,7 @@ export function useEnregistrement({ chapter, diapos, index, role, cible }: { cha
         boucle.current = requestAnimationFrame(mesurer)
         setMessage(null)
       } catch {
-        setMessage('Le micro n’est pas accessible : autorise le micro pour ce site (icône dans la barre d’adresse), puis réessaie.')
+        setMessage('Le micro n’est pas accessible : autorisez le micro pour ce site (icône dans la barre d’adresse), puis réessayez.')
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -288,12 +288,12 @@ export function useEnregistrement({ chapter, diapos, index, role, cible }: { cha
     const q = QUALITES[qualite]
     const type = formatVideo((t) => MediaRecorder.isTypeSupported(t)) ?? (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : null)
     if (!type) {
-      setMessage('Ce navigateur ne sait pas enregistrer de vidéo. Utilise Chrome, Edge ou Firefox récents.')
+      setMessage('Ce navigateur ne sait pas enregistrer de vidéo. Utilisez Chrome, Edge ou Firefox récents.')
       return
     }
     if (mode === 'aucun') return
     if (mode === 'fenetre' && !(fenetreDiapos() && !fenetreDiapos()!.closed)) {
-      setMessage('Ouvre d’abord la fenêtre des diapos (bouton « Ouvrir la fenêtre des diapos ») : c’est elle qui est filmée.')
+      setMessage('Ouvrez d’abord la fenêtre des diapos (bouton « Ouvrir la fenêtre des diapos ») : c’est elle qui est filmée.')
       return
     }
     let flux: MediaStream
@@ -305,7 +305,7 @@ export function useEnregistrement({ chapter, diapos, index, role, cible }: { cha
       }
       flux = await navigator.mediaDevices.getDisplayMedia(options)
     } catch {
-      setMessage('Partage refusé : sans ton accord, la page ne peut pas se filmer. Recommence et choisis « Partager ».')
+      setMessage('Partage refusé : sans votre accord, la page ne peut pas se filmer. Recommencez et choisissez « Partager ».')
       return
     }
     const piste = flux.getVideoTracks()[0] as MediaStreamTrack & CibleRestriction
@@ -320,7 +320,7 @@ export function useEnregistrement({ chapter, diapos, index, role, cible }: { cha
       }
     } catch {
       flux.getTracks().forEach((x) => x.stop())
-      setMessage('Choisis « cet onglet » dans la fenêtre de partage : seule la diapo de cet onglet peut être filmée.')
+      setMessage('Choisissez « cet onglet » dans la fenêtre de partage : seule la diapo de cet onglet peut être filmée.')
       return
     }
     ecran.current = flux
@@ -490,7 +490,7 @@ function Chrono({ rec }: { rec: Enregistrement }) {
     const t = window.setInterval(() => setTic((x) => x + 1), 500)
     return () => window.clearInterval(t)
   }, [])
-  return <>{rec.phase === 'attente' ? 'attend ta voix' : formatDuree(rec.ecoule())}</>
+  return <>{rec.phase === 'attente' ? 'attend votre voix' : formatDuree(rec.ecoule())}</>
 }
 
 function PointRouge({ pause }: { pause?: boolean }) {
@@ -506,7 +506,7 @@ export function BoutonEnregistrer({ rec, compacte = false }: { rec: Enregistreme
         type="button"
         className={`${compacte ? 'projection-bouton' : 'projection-outil'} rec-bouton${rec.phase === 'reglages' ? ' actif' : ''}`}
         aria-label="Enregistrer la projection en vidéo"
-        title="Enregistrer la diapo, tes annotations et ta voix en vidéo (pour YouTube) — rien n'est envoyé au site"
+        title="Enregistrer la diapo, vos annotations et votre voix en vidéo (pour YouTube) — rien n'est envoyé au site"
         onClick={rec.ouvrir}
       >
         <PointRouge />
@@ -586,7 +586,7 @@ export function DialogueEnregistrer({ rec, chapter }: { rec: Enregistrement; cha
               Micro
             </p>
             {rec.micros.length === 0 ? (
-              <p className="rec-note">{rec.message ?? 'Autorise le micro pour voir la liste des micros de l’appareil…'}</p>
+              <p className="rec-note">{rec.message ?? 'Autorisez le micro pour voir la liste des micros de l’appareil…'}</p>
             ) : (
               <div className="rec-micros" role="radiogroup" aria-labelledby={`${id}-m`}>
                 {rec.micros
@@ -630,7 +630,7 @@ export function DialogueEnregistrer({ rec, chapter }: { rec: Enregistrement; cha
             <label className="rec-case">
               <input type="checkbox" checked={rec.couperSilences} onChange={(e) => rec.setCouperSilences(e.target.checked)} />
               <span>
-                <b>Couper le silence du début</b> : l’enregistrement commence quand tu parles (la fin, c’est toi qui l’arrêtes)
+                <b>Couper le silence du début</b> : l’enregistrement commence quand vous parlez (la fin, c’est vous qui l’arrêtez)
               </span>
             </label>
           </div>
@@ -638,25 +638,25 @@ export function DialogueEnregistrer({ rec, chapter }: { rec: Enregistrement; cha
             <p className="rec-lbl">Ce qui est enregistré</p>
             <ul className="rec-liste">
               <li className="o">la diapo projetée</li>
-              <li className="o">tes annotations (stylo, pages blanches, traceur, instruments, exercice au tableau)</li>
-              <li className="o">ta voix (le micro choisi)</li>
+              <li className="o">vos annotations (stylo, pages blanches, traceur, instruments, exercice au tableau)</li>
+              <li className="o">votre voix (le micro choisi)</li>
               <li className="n">jamais la liste des élèves ni les points</li>
               <li className="n">jamais le tirage au sort</li>
-              <li className="n">jamais ta vue de professeur ni tes notes</li>
-              <li className="n">{rec.mode === 'region' ? 'ni le point rouge (la barre d’outils, si elle revient quand tu bouges la souris, peut apparaître)' : 'ni la barre d’outils, ni le point rouge'}</li>
+              <li className="n">jamais votre vue de professeur ni vos notes</li>
+              <li className="n">{rec.mode === 'region' ? 'ni le point rouge (la barre d’outils, si elle revient quand vous bougez la souris, peut apparaître)' : 'ni la barre d’outils, ni le point rouge'}</li>
             </ul>
-            <p className="rec-lbl">Ensuite, ton navigateur te demande</p>
+            <p className="rec-lbl">Ensuite, votre navigateur vous demande</p>
             {rec.mode === 'element' || rec.mode === 'region' ? (
               <p className="rec-note">
-                de <b>partager cet onglet</b> (« {titrePage} »). C’est obligatoire : sans ton accord, une page ne peut pas se filmer. Choisis cet onglet puis « Partager ».
+                de <b>partager cet onglet</b> (« {titrePage} »). C’est obligatoire : sans votre accord, une page ne peut pas se filmer. Choisissez cet onglet puis « Partager ».
               </p>
             ) : rec.mode === 'fenetre' ? (
               <p className="rec-note">
-                de choisir ce que tu partages : choisis <b>la fenêtre des diapos</b> (« Diapos — {texteBrut(chapter.title)} »), celle de la classe, puis « Partager ». Ta vue de professeur n’est jamais filmée.
+                de choisir ce que vous partagez : choisissez <b>la fenêtre des diapos</b> (« Diapos — {texteBrut(chapter.title)} »), celle de la classe, puis « Partager ». Votre vue de professeur n’est jamais filmée.
               </p>
             ) : (
               <p className="rec-note rec-alerte">
-                Ce navigateur ne sait pas filmer seulement la diapo de cet onglet (il faut Chrome ou Edge récents). Ici, l’enregistrement se fait <b>en vue à deux écrans</b> : lance la projection « Deux écrans », puis enregistre depuis la vue du professeur (la fenêtre des diapos est filmée).
+                Ce navigateur ne sait pas filmer seulement la diapo de cet onglet (il faut Chrome ou Edge récents). Ici, l’enregistrement se fait <b>en vue à deux écrans</b> : lancez la projection « Deux écrans », puis enregistrez depuis la vue du professeur (la fenêtre des diapos est filmée).
               </p>
             )}
           </div>
@@ -679,7 +679,7 @@ export function DialogueEnregistrer({ rec, chapter }: { rec: Enregistrement; cha
   )
 }
 
-// ---------- « Ta vidéo est prête » ----------
+// ---------- « Votre vidéo est prête » ----------
 
 export function DialogueVideoPrete({ rec, chapter }: { rec: Enregistrement; chapter: ChapterContent }) {
   const id = useId()
@@ -710,7 +710,7 @@ export function DialogueVideoPrete({ rec, chapter }: { rec: Enregistrement; chap
   return (
     <div className="rec-voile" role="presentation" onClick={(e) => e.stopPropagation()}>
       <div className="rec-dialogue rec-pret" role="dialog" aria-modal="true" aria-labelledby={`${id}-t`}>
-        <h2 id={`${id}-t`}>Ta vidéo est prête</h2>
+        <h2 id={`${id}-t`}>Votre vidéo est prête</h2>
         <p className="rec-sous">
           {texteBrut(chapter.title)} · {chapter.level} · enregistrée le {date}
           {r.coupeDebut >= 1 ? ` · silence coupé : ${dureeLisible(r.coupeDebut)} au début` : ''}.
@@ -744,7 +744,7 @@ export function DialogueVideoPrete({ rec, chapter }: { rec: Enregistrement; chap
             </button>
             <p className="rec-note">
               {r.telecharge ? 'Téléchargée : le fichier est sur cet appareil (dossier Téléchargements). ' : 'Le fichier est enregistré sur cet appareil (dossier Téléchargements). '}
-              Rien n’est envoyé à aucun serveur. Si tu fermes sans télécharger, la vidéo est perdue.
+              Rien n’est envoyé à aucun serveur. Si vous fermez sans télécharger, la vidéo est perdue.
             </p>
             <div className="rec-actions gauche">
               <button type="button" className="projection-bouton" onClick={rec.reenregistrer}>
@@ -796,10 +796,10 @@ export function DialogueVideoPrete({ rec, chapter }: { rec: Enregistrement; chap
             {r.chapitres.length === 0 && <p className="rec-note">Pas de chapitres : YouTube en demande au moins 3, d’au moins 10 secondes, en commençant à 00:00 — ici, il n’y en aurait pas assez.</p>}
             <div className="rec-rappel-rgpd">
               <p>
-                <b>La mise en ligne, c’est toi qui la fais</b>, sur YouTube : « Créer › Importer une vidéo », puis colle le titre et la description.
+                <b>La mise en ligne, c’est vous qui la faites</b>, sur YouTube : « Créer › Importer une vidéo », puis collez le titre et la description.
               </p>
               <p>
-                <b>Voix ou prénoms d’élèves dans la vidéo ?</b> Il faut l’accord des élèves (et de leurs parents s’ils sont mineurs) et celui de l’école avant de publier (RGPD). Sinon, coupe ces passages ou réenregistre.
+                <b>Voix ou prénoms d’élèves dans la vidéo ?</b> Il faut l’accord des élèves (et de leurs parents s’ils sont mineurs) et celui de l’école avant de publier (RGPD). Sinon, coupez ces passages ou réenregistrez.
               </p>
             </div>
           </div>

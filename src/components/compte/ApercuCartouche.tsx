@@ -89,7 +89,7 @@ export function ApercuCartouche({
       {children}
       <p className="profil-apercu-note">
         <span className="profil-apercu-note-detail">En haut : le cartouche des évaluations et des examens ; en bas : le pied de page des feuilles d'exercices. </span>
-        Ce que tu modifies est surligné, pendant la frappe.{' '}
+        Ce que vous modifiez est surligné, pendant la frappe.{' '}
         {ecoleParDefaut ? (
           <>
             École affichée : celle par défaut (« {ecoleParDefaut} »).

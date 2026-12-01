@@ -27,7 +27,7 @@ export function Planification({ grilles, cases, classes, maintenant, supprimee }
         <input id={`${id}-jusqua`} type="date" value={jusqua} min={aujourdhui} onChange={(e) => setJusqua(e.target.value)} />
       </div>
       {dansHoraire.length === 0 ? (
-        <p className="compte-vide">Remplis ton horaire de la semaine pour voir les heures restantes avec chaque classe.</p>
+        <p className="compte-vide">Remplissez votre horaire de la semaine pour voir les heures restantes avec chaque classe.</p>
       ) : (
         <ul className="carnet-restantes">
           {dansHoraire.map((c) => {

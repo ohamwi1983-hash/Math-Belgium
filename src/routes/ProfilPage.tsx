@@ -202,7 +202,7 @@ function Profil() {
             surtitre="Réglages"
             titre="Réglages"
             icone={initiale(profil.nom_affiche)}
-            apresTitre={<p className="ep-phrase">À régler une fois, en début d'année : ton profil et tes écoles, l'en-tête des copies, l'ordre de tes chapitres, l'agenda et ton compte.</p>}
+            apresTitre={<p className="ep-phrase">À régler une fois, en début d'année : votre profil et vos écoles, l'en-tête des copies, l'ordre de vos chapitres, l'agenda et votre compte.</p>}
             etiquettePastilles="Mes écoles"
             pastilles={ecoles.map((e, i) => (
               <li key={e.id} className={`profil-bandeau-ecole ${couleur(i)}`}>
@@ -267,7 +267,7 @@ function Profil() {
                 <div className="profil-carte-corps">
                   <p className="profil-intro">L'école par défaut est pré-remplie dans le panneau de conception ; avec plusieurs écoles, une liste permet d'en choisir une autre pour chaque document.</p>
                   {ecoles.length === 0 ? (
-                    <p className="compte-vide">Aucune école pour l'instant : ajoute la tienne ci-dessous (nom et adresse imprimés sur les copies).</p>
+                    <p className="compte-vide">Aucune école pour l'instant : ajoutez la vôtre ci-dessous (nom et adresse imprimés sur les copies).</p>
                   ) : (
                     <ul className="profil-ecoles">
                       {ecoles.map((ecole, i) =>
@@ -445,11 +445,11 @@ function Profil() {
                   </div>
                   <details className="profil-zone-danger" onToggle={(e) => !(e.currentTarget as HTMLDetailsElement).open && setConfirmerCompte(false)}>
                     <summary>Supprimer mon compte</summary>
-                    <p>Efface ton profil, tes écoles, tes classes (matière vue, horaire, agenda) et tous tes documents enregistrés. Les documents déjà téléchargés restent sur ton appareil. Aucune donnée d'élève n'est stockée.</p>
+                    <p>Efface votre profil, vos écoles, vos classes (matière vue, horaire, agenda) et tous vos documents enregistrés. Les documents déjà téléchargés restent sur votre appareil. Aucune donnée d'élève n'est stockée.</p>
                     {confirmerCompte ? (
                       <ConfirmationSuppression
-                        titre="Supprimer définitivement ton compte ?"
-                        texte="Tes documents enregistrés, tes classes, tes écoles et ton profil seront effacés. Cette action est irréversible."
+                        titre="Supprimer définitivement votre compte ?"
+                        texte="Vos documents enregistrés, vos classes, vos écoles et votre profil seront effacés. Cette action est irréversible."
                         confirmer="Oui, supprimer mon compte"
                         occupe={occupe}
                         onConfirmer={() => void supprimerCompte()}

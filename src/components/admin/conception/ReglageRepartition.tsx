@@ -134,7 +134,7 @@ export function useRepartitionProfesseur(compte: ValeurCompte): RepartitionProfe
 /** Texte « Modifier » de la carte : état de la mémorisation, une ligne. */
 export function noteCarteRepartition(rp: RepartitionProfesseur): string | null {
   if (rp.memo === 'active' && !memeRepartition(rp.valeur, rp.enregistree)) return 'réglée pour cette session'
-  if (rp.memo === 'active' && !estRepartitionDefaut(rp.valeur)) return 'ta répartition d’examen'
+  if (rp.memo === 'active' && !estRepartitionDefaut(rp.valeur)) return 'votre répartition d’examen'
   if ((rp.memo === 'sans-compte' || rp.memo === 'absente' || rp.memo === 'erreur') && !estRepartitionDefaut(rp.valeur)) return 'réglée pour cette session'
   return null
 }
@@ -168,7 +168,7 @@ export function ReglageRepartition({
   return (
     <div className="conc-rep" id="conc-rep" role="group" aria-labelledby="conc-rep-titre" onKeyDown={surTouche}>
       <p className="conc-rep-titre" id="conc-rep-titre" ref={titre} tabIndex={-1}>
-        Ta répartition d’examen
+        Votre répartition d’examen
       </p>
       <p className="conc-rep-aide">
         Temps (et donc points) donné à chaque compétence par « Préparer l’examen ». Appliquer compense : le total reste toujours 100 %. Une compétence à 0 % n’est jamais choisie. Elle ne vaut que pour les examens.
@@ -240,18 +240,18 @@ export function ReglageRepartition({
         ) : !connecte ? (
           <p>Sans compte connecté, ce réglage vaut pour cette session seulement.</p>
         ) : rp.memo === 'chargement' ? (
-          <p>Lecture de ta répartition d’examen…</p>
+          <p>Lecture de votre répartition d’examen…</p>
         ) : rp.memo === 'absente' ? (
           <p className="conc-rep-alerte">
-            Mémorisation pas encore activée : colle le fichier <code>0005_repartition.sql</code> dans l’éditeur SQL de Supabase (SQL Editor → coller tout le fichier → Run). En attendant, ce réglage vaut pour cette session.
+            Mémorisation pas encore activée : collez le fichier <code>0005_repartition.sql</code> dans l’éditeur SQL de Supabase (SQL Editor → coller tout le fichier → Run). En attendant, ce réglage vaut pour cette session.
           </p>
         ) : rp.vientDEnregistrer ? (
           <p className="conc-rep-ok">✓ Enregistrée : {texteRepartition(false, rp.enregistree)} sera proposée à chaque examen.</p>
         ) : differenteDuCompte ? (
-          <p>Pas encore enregistrée : ta répartition d’examen mémorisée est {texteRepartition(false, rp.enregistree)}.</p>
+          <p>Pas encore enregistrée : votre répartition d’examen mémorisée est {texteRepartition(false, rp.enregistree)}.</p>
         ) : (
           <p>
-            ✓ C’est ta répartition d’examen{estRepartitionDefaut(rp.enregistree) ? ' (celle par défaut)' : ' enregistrée'}.
+            ✓ C’est votre répartition d’examen{estRepartitionDefaut(rp.enregistree) ? ' (celle par défaut)' : ' enregistrée'}.
           </p>
         )}
       </div>

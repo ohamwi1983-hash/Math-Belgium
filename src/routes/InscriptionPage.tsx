@@ -79,8 +79,8 @@ export function InscriptionPage() {
       ) : confirmationEnvoyee ? (
         <MessageAcces ton="succes" titre="Presque fini !" role="status">
           <p>
-            Un e-mail de confirmation vient d'être envoyé à <strong>{confirmationEnvoyee}</strong>. Clique sur le lien qu'il contient pour activer ton compte (regarde aussi dans
-            les courriers indésirables), puis <Link to="/connexion">connecte-toi</Link>.
+            Un e-mail de confirmation vient d'être envoyé à <strong>{confirmationEnvoyee}</strong>. Cliquez sur le lien qu'il contient pour activer votre compte (regardez aussi dans
+            les courriers indésirables), puis <Link to="/connexion">connectez-vous</Link>.
           </p>
         </MessageAcces>
       ) : (

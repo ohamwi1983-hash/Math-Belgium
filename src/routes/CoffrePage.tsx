@@ -40,7 +40,7 @@ import { arreterPartage, creerPartage, etatPartage, listerPartages, partageDuPla
 const CLE_ENREGISTREES = 'math-belgium-evaluations-enregistrees'
 /** 0009 pas appliquée : texte du bouton « Partager » (décision du 25/11/2026). */
 const MESSAGE_0009 =
-  'Applique la migration 0009 pour partager : dans Supabase, SQL Editor → New query → colle tout le fichier supabase/migrations/0009_partages_plans.sql → Run. Tes documents restent utilisables en attendant.'
+  'Appliquez la migration 0009 pour partager : dans Supabase, SQL Editor → New query → collez tout le fichier supabase/migrations/0009_partages_plans.sql → Run. Vos documents restent utilisables en attendant.'
 const CLE_RANGEMENT = 'math-belgium-coffre-ranger'
 
 type Rangement = 'recents' | 'chapitre'
@@ -338,7 +338,7 @@ function Coffre() {
 
   async function supprimer(plan: PlanCoffre) {
     const suivant = visibles[visibles.findIndex((p) => p.id === plan.id) + 1] ?? visibles.find((p) => p.id !== plan.id) ?? null
-    const r = await agir(() => supprimerPlanCoffre(client!, plan.id), `« ${plan.titre} » supprimé de ton coffre.`)
+    const r = await agir(() => supprimerPlanCoffre(client!, plan.id), `« ${plan.titre} » supprimé de votre coffre.`)
     if (!r.ok) return
     setASupprimer(null)
     setTiroirOuvert(false)
@@ -360,7 +360,7 @@ function Coffre() {
       const cree = await creerPartage(client!, plan)
       setPartages((liste) => [cree, ...liste])
       setEtatPartages('actif')
-      setInfoPartage({ planId: plan.id, texte: 'Lien de partage créé : copie-le et envoie-le à ton collègue.' })
+      setInfoPartage({ planId: plan.id, texte: 'Lien de partage créé : copiez-le et envoyez-le à votre collègue.' })
       focusCopie.current = true
     } catch (ex) {
       // Migration pas encore appliquée (lecture initiale en panne, puis table absente) : même message.
@@ -377,8 +377,8 @@ function Coffre() {
     const ok = await copierTexte(urlPartage(partage.jeton))
     setInfoPartage(
       ok
-        ? { planId, texte: 'Lien copié : colle-le dans un message à ton collègue (e-mail, Smartschool…).' }
-        : { planId, texte: 'Copie impossible ici : sélectionne le lien ci-dessus et copie-le à la main.', erreur: true, repli: true },
+        ? { planId, texte: 'Lien copié : collez-le dans un message à votre collègue (e-mail, Smartschool…).' }
+        : { planId, texte: 'Copie impossible ici : sélectionnez le lien ci-dessus et copiez-le à la main.', erreur: true, repli: true },
     )
     if (!ok) focusDans('.coffre-partage-lien input')
   }
@@ -550,13 +550,13 @@ function Coffre() {
           <BandeauEspace
             titreId={`${id}-titre`}
             surtitre="Mes documents"
-            titre="Ce que tu as enregistré"
+            titre="Ce que vous avez enregistré"
             classe="coffre-bandeau"
             classeIcone="coffre-icone"
             icone={<IconeCoffre />}
             apresTitre={
               <p className="coffre-bandeau-sous-titre">
-                {plans === null ? 'Pour le réimprimer ou le partager : tes enregistrements suivent ton compte sur tous tes appareils' : `${nombre === 0 ? 'Aucun enregistrement' : pluriel(nombre, 'enregistrement')} · ${nombre > 1 ? 'suivent' : 'suit'} ton compte sur tous tes appareils`}
+                {plans === null ? 'Pour le réimprimer ou le partager : vos enregistrements suivent votre compte sur tous vos appareils' : `${nombre === 0 ? 'Aucun enregistrement' : pluriel(nombre, 'enregistrement')} · ${nombre > 1 ? 'suivent' : 'suit'} votre compte sur tous vos appareils`}
               </p>
             }
             etiquettePastilles="Enregistrements par type"
@@ -583,13 +583,13 @@ function Coffre() {
                 <strong>
                   {pluriel(aImporter.length, 'enregistrement')} de ce navigateur
                 </strong>{' '}
-                {aImporter.length > 1 ? 'ne sont' : "n'est"} pas encore dans tes documents.<span className="coffre-large"> {aImporter.length > 1 ? 'Ils restent' : 'Il reste'} aussi dans le navigateur.</span>
+                {aImporter.length > 1 ? 'ne sont' : "n'est"} pas encore dans vos documents.<span className="coffre-large"> {aImporter.length > 1 ? 'Ils restent' : 'Il reste'} aussi dans le navigateur.</span>
               </p>
               <button
                 type="button"
                 className="carnet-bouton"
                 disabled={occupe || plans === null}
-                onClick={() => void agir(() => importerPlansLocaux(client, locaux, plans ?? []), `${aImporter.length} enregistrement${aImporter.length > 1 ? 's importés' : ' importé'} dans tes documents.`)}
+                onClick={() => void agir(() => importerPlansLocaux(client, locaux, plans ?? []), `${aImporter.length} enregistrement${aImporter.length > 1 ? 's importés' : ' importé'} dans vos documents.`)}
               >
                 <span className="coffre-large">Importer dans mes documents</span>
                 <span className="coffre-court">Importer</span>
@@ -599,7 +599,7 @@ function Coffre() {
 
           {plans === null && !erreurChargement ? (
             <p className="compte-chargement" role="status" aria-live="polite">
-              Chargement de tes documents…
+              Chargement de vos documents…
             </p>
           ) : plans === null ? (
             <div className="compte-encadre compte-erreur" role="alert">
@@ -615,7 +615,7 @@ function Coffre() {
               <div className="profil-carte-corps">
                 <h2 id={`${id}-vide`}>Aucun document enregistré pour l’instant</h2>
                 <p>
-                  Génère un document dans le panneau de conception, puis clique sur « Enregistrer dans mes documents » : il suivra ton compte sur tous tes appareils et se
+                  Générez un document dans le panneau de conception, puis cliquez sur « Enregistrer dans mes documents » : il suivra votre compte sur tous vos appareils et se
                   rechargera à l'identique (mêmes exercices).
                 </p>
                 <div className="profil-actions">
@@ -740,7 +740,7 @@ function Coffre() {
               ) : etatPartages === 'chargement' ? (
                 <p className="compte-chargement">Chargement des partages…</p>
               ) : partagesActifs.length === 0 ? (
-                <p className="compte-vide">Aucun lien de partage actif. Pour partager un document avec un collègue, choisis-le dans la liste, puis « Partager ».</p>
+                <p className="compte-vide">Aucun lien de partage actif. Pour partager un document avec un collègue, choisissez-le dans la liste, puis « Partager ».</p>
               ) : (
                 <ul className="ep-partages">
                   {partagesActifs.map((x) => (
@@ -761,7 +761,7 @@ function Coffre() {
               )}
               <h3>Avec moi</h3>
               <p className="profil-intro">
-                Quand un collègue te partage un document, tu l'ouvres par son lien et tu cliques « Ajouter à mes documents » : une copie arrive dans ta liste ci-dessus, avec tes
+                Quand un collègue vous partage un document, vous l'ouvrez par son lien et vous cliquez « Ajouter à mes documents » : une copie arrive dans votre liste ci-dessus, avec vos
                 autres enregistrements (elle n'est pas marquée à part).
               </p>
             </div>
@@ -950,7 +950,7 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
               </LigneLiee>
             ) : (
               <LigneLiee type="evaluation">
-                Évaluation d'origine : <strong>{remediation.titreSource}</strong> (pas dans tes documents)
+                Évaluation d'origine : <strong>{remediation.titreSource}</strong> (pas dans vos documents)
               </LigneLiee>
             ))}
           {p.remediations.map((r) => (
@@ -968,11 +968,11 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
         {p.confirmation ? (
           <div className="profil-confirmation coffre-confirmation" role="group" aria-labelledby={`${p.titreId}-conf`} onKeyDown={(e) => echapDans(e, p.onAnnulerSuppression)}>
             <p id={`${p.titreId}-conf`} className="profil-confirmation-titre">
-              Supprimer « {plan.titre} » de tes documents ?
+              Supprimer « {plan.titre} » de vos documents ?
             </p>
             <p>
-              Il disparaît de tous tes appareils ; les enregistrements de ce navigateur ne sont pas touchés.
-              {p.remediations.length > 0 ? ` ${p.remediations.length > 1 ? 'Les remédiations liées restent' : 'La remédiation liée reste'} dans tes documents.` : ''}
+              Il disparaît de tous vos appareils ; les enregistrements de ce navigateur ne sont pas touchés.
+              {p.remediations.length > 0 ? ` ${p.remediations.length > 1 ? 'Les remédiations liées restent' : 'La remédiation liée reste'} dans vos documents.` : ''}
             </p>
             <div className="profil-actions">
               <button ref={annuler} type="button" className="carnet-bouton" onClick={p.onAnnulerSuppression}>
@@ -1059,8 +1059,8 @@ function BlocPartage(p: ProprietesFiche) {
       {p.partage && etat === 'actif' && (
         <>
           <p className="coffre-note">
-            Ton collègue doit être connecté à son compte professeur. Il ajoute une copie à ses documents (mêmes exercices ou nouveau tirage) : tes changements ne lui parviennent pas, et
-            inversement. Ton école et ton nom ne sont pas transmis : il imprime avec les siens.
+            Votre collègue doit être connecté à son compte professeur. Il ajoute une copie à ses documents (mêmes exercices ou nouveau tirage) : vos changements ne lui parviennent pas, et
+            inversement. Votre école et votre nom ne sont pas transmis : il imprime avec les siens.
           </p>
           {p.confirmationArret ? (
             <div className="profil-confirmation coffre-confirmation" role="group" aria-labelledby={`${idTitre}-conf`} onKeyDown={echap}>

@@ -75,6 +75,14 @@ après).
   `math-belgium-evaluations-enregistrees` ; ils ne sont pas effacés).
 - `/admin` : générer des codes (usage unique, expiration, note), révoquer, voir qui les a utilisés,
   lister les professeurs, désactiver / réactiver.
+- Espace professeur : vouvoiement partout (décision du 01/12/2026) ; côté élève : tutoiement. Tout texte que
+  voit le professeur (`/espace`, `/carnet/**`, `/espace/preparer`, `/coffre`, `/partage`, `/profil`, `/admin`,
+  connexion / inscription / mot de passe, panneaux `/evaluation` et `/exercice`, projection côté professeur :
+  lanceur, barres, vue à deux écrans, outils, enregistrement, participation) dit « vous » / « Choisissez ».
+  Restent au tutoiement les textes destinés aux élèves même vus depuis l'espace : diapos (« Teste-toi »,
+  « Scanne pour t'entraîner »), consigne projetée de la page des élèves, aperçu « Publié par ton professeur »,
+  « Pour t'entraîner » du texte copié pour les élèves, exemples de consignes papier (« Écris au stylo… »),
+  « Tu es élève ? » de la page de connexion. Messages SQL des migrations (`raise exception`) : inchangés.
 
 ## Configuration
 
@@ -1598,7 +1606,7 @@ et l'agenda gardent « Carnet de matière vue » en surtitre, non-régression oc
 | Avant | Maintenant | Adresse (inchangée) |
 | --- | --- | --- |
 | (rien) | **Tableau de bord** | `/espace` (nouvelle) |
-| Carnet de matière vue | **Mes classes** (h1 « Ton journal de classe ») | `/carnet` = vue d'ensemble ; l'ancien « Aujourd'hui » → `/carnet/aujourdhui` |
+| Carnet de matière vue | **Mes classes** (h1 « Votre journal de classe », vouvoiement depuis le 01/12/2026) | `/carnet` = vue d'ensemble ; l'ancien « Aujourd'hui » → `/carnet/aujourdhui` |
 | Page de classe (des élèves) | **Page des élèves** | `/carnet/classe/:id/eleves` |
 | (projection depuis un chapitre seulement) | **Préparer un cours** | `/espace/preparer` (nouvelle) |
 | Feuilles d'exercices | **Créer une feuille d'exercices** | `/exercice`, `/…/exercices` |
@@ -1665,7 +1673,7 @@ tolérée —, séances ; 0002 absent → `carnetAbsent`).
 niveau, « En cours : <chapitre>, étape n », barre `role="progressbar"` des étapes touchées / étapes du chapitre, « n étapes
 sur m vues · prochain cours … » (`reperesClasse` : plus tard aujourd'hui, sinon `prochainsCours`), prochaine évaluation (rouge),
 séances à noter (`creneauxOublies`, 14 derniers jours de classe) ; boutons Matière vue (`/carnet/classe/:id`), Devoirs et
-évaluations (`#evaluation` de la page de classe), Page des élèves. En-tête « Ton journal de classe » + « + Ajouter une classe ».
+évaluations (`#evaluation` de la page de classe), Page des élèves. En-tête « Votre journal de classe » + « + Ajouter une classe ».
 L'ancien « Aujourd'hui » vit sur `/carnet/aujourdhui` (lien depuis Ma semaine — « Aujourd'hui en détail » — et le tableau de
 bord ; la sous-entrée « Ma semaine » est active dessus). Plus de liste des classes dans le menu : la vue d'ensemble la remplace.
 

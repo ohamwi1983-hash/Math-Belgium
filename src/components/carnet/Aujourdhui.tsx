@@ -31,7 +31,7 @@ export function InvitationHoraire({ actif }: { actif: boolean }) {
       {actif ? (
         <>
           <p>
-            <strong>Remplis ton horaire de la semaine.</strong> « Mes classes » te montrera alors les heures du jour, proposera la séance du créneau en cours, rappellera les séances
+            <strong>Remplissez votre horaire de la semaine.</strong> « Mes classes » vous montrera alors les heures du jour, proposera la séance du créneau en cours, rappellera les séances
             oubliées et comptera les heures restantes avec chaque classe (congés de la Fédération Wallonie-Bruxelles exclus).
           </p>
           <Link className="compte-bouton" to="/carnet/horaire">
@@ -40,7 +40,7 @@ export function InvitationHoraire({ actif }: { actif: boolean }) {
         </>
       ) : (
         <p>
-          <strong>Horaire pas encore activé</strong> (voir <Link to="/carnet/horaire">Mon horaire</Link>) : en attendant, note tes séances avec « Noter une séance ».
+          <strong>Horaire pas encore activé</strong> (voir <Link to="/carnet/horaire">Mon horaire</Link>) : en attendant, notez vos séances avec « Noter une séance ».
         </p>
       )}
     </div>
@@ -103,7 +103,7 @@ export function Aujourdhui({
         : etat.type === 'ete'
           ? 'Vacances d’été : pas de cours.'
           : jour.creneaux.length === 0 && jour.supprimes.length === 0
-            ? 'Aucun cours ce jour-là dans ton horaire.'
+            ? 'Aucun cours ce jour-là dans votre horaire.'
             : null
 
   function statut(c: Creneau, s: Seance | null): 'note' | 'en-cours' | 'a-noter' | 'a-venir' {
@@ -180,7 +180,7 @@ export function Aujourdhui({
     const classe = classeDe(x.classe_id)
     const concernees = classesConcernees(x.evenement, classes).map((id) => classeDe(id)?.nom ?? '')
     const motif = x.accompagne
-      ? `Pas cours — tu accompagnes ${x.evenement.toutes_classes ? 'les classes' : `${concernees.length > 1 ? 'les' : 'la'} ${concernees.join(', ')}`} : ${motifCourt(x.evenement)}`
+      ? `Pas cours — vous accompagnez ${x.evenement.toutes_classes ? 'les classes' : `${concernees.length > 1 ? 'les' : 'la'} ${concernees.join(', ')}`} : ${motifCourt(x.evenement)}`
       : `Pas cours — ${motifCourt(x.evenement)}`
     return (
       <li key={`s-${x.ecole_id}-${x.heureDebut}`} className="carnet-heure supprime">

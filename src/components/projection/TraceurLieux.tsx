@@ -141,7 +141,7 @@ export function OngletLieu({ annotations, page }: { annotations: MagasinAnnotati
     return (
       <div className="traceur-bloc onglet-lieu">
         <p className="params-titre">1. Le point qui bouge</p>
-        <p className="traceur-aide">Trace d’abord un cercle, une droite ou une courbe (onglet Courbes, par exemple « x² + y² = 16 ») : le point M se pose dessus.</p>
+        <p className="traceur-aide">Tracez d’abord un cercle, une droite ou une courbe (onglet Courbes, par exemple « x² + y² = 16 ») : le point M se pose dessus.</p>
       </div>
     )
   const creer = (c: Courbe) => {
@@ -571,7 +571,7 @@ export function OngletValeurs({ annotations, page, projection }: { annotations: 
     const xs = abscissesTable(t.de, t.a, t.pas)
     if (f && xs.ok) projection.majPage({ vue: cadrageValeurs(t, xs.xs, f) })
   }
-  if (!fonctions.length) return <p className="traceur-aide">Trace d’abord une fonction (onglet Courbes) : son tableau de valeurs se pose ensuite sur la page.</p>
+  if (!fonctions.length) return <p className="traceur-aide">Tracez d’abord une fonction (onglet Courbes) : son tableau de valeurs se pose ensuite sur la page.</p>
   if (!table)
     return (
       <div className="traceur-bloc onglet-valeurs">

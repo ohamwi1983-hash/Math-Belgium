@@ -29,8 +29,8 @@ export function octetsDataUrl(dataUrl: string): number {
 /** Message d'erreur avant tout calcul (type, taille du fichier), ou `null`. */
 export function erreurFichierLogo(f: { type: string; size: number; name?: string }): string | null {
   const type = f.type || (/\.png$/i.test(f.name ?? '') ? 'image/png' : /\.jpe?g$/i.test(f.name ?? '') ? 'image/jpeg' : /\.webp$/i.test(f.name ?? '') ? 'image/webp' : '')
-  if (!(LOGO_TYPES_ACCEPTES as readonly string[]).includes(type)) return 'Choisis une image PNG, JPG ou WEBP (le logo de ton école).'
-  if (f.size > LOGO_FICHIER_MAX) return 'Image trop lourde (plus de 15 Mo) : choisis une image plus petite.'
+  if (!(LOGO_TYPES_ACCEPTES as readonly string[]).includes(type)) return 'Choisissez une image PNG, JPG ou WEBP (le logo de votre école).'
+  if (f.size > LOGO_FICHIER_MAX) return 'Image trop lourde (plus de 15 Mo) : choisissez une image plus petite.'
   return null
 }
 
@@ -52,7 +52,7 @@ async function decoder(fichier: Blob): Promise<{ source: CanvasImageSource; larg
     return { source: img, largeur: img.naturalWidth, hauteur: img.naturalHeight, fermer: () => URL.revokeObjectURL(url) }
   } catch {
     URL.revokeObjectURL(url)
-    throw new ErreurLogo("Cette image n'a pas pu être lue : essaie une autre image PNG ou JPG.")
+    throw new ErreurLogo("Cette image n'a pas pu être lue : essayez une autre image PNG ou JPG.")
   }
 }
 
@@ -61,7 +61,7 @@ function dessiner(source: CanvasImageSource, largeur: number, hauteur: number, f
   canvas.width = largeur
   canvas.height = hauteur
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new ErreurLogo("Ton navigateur n'a pas pu préparer l'image.")
+  if (!ctx) throw new ErreurLogo("Votre navigateur n'a pas pu préparer l'image.")
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = 'high'
   if (fondBlanc) {
@@ -88,7 +88,7 @@ export async function preparerLogo(fichier: File): Promise<{ dataUrl: string; la
   if (refus) throw new ErreurLogo(refus)
   const img = await decoder(fichier)
   try {
-    if (img.largeur < 8 || img.hauteur < 8) throw new ErreurLogo('Image trop petite pour un logo : choisis une image d’au moins 100 pixels de large.')
+    if (img.largeur < 8 || img.hauteur < 8) throw new ErreurLogo('Image trop petite pour un logo : choisissez une image d’au moins 100 pixels de large.')
     const echelle0 = Math.min(1, LOGO_LARGEUR_MAX / img.largeur, LOGO_HAUTEUR_MAX / img.hauteur)
     let largeur = Math.max(1, Math.round(img.largeur * echelle0))
     let hauteur = Math.max(1, Math.round(img.hauteur * echelle0))
@@ -111,7 +111,7 @@ export async function preparerLogo(fichier: File): Promise<{ dataUrl: string; la
     // Dernier recours (PNG transparent très détaillé) : fond blanc, JPEG.
     const jpg = dessiner(img.source, largeur, hauteur, true).toDataURL('image/jpeg', 0.7)
     if (tient(jpg) && logoValide(jpg)) return { dataUrl: jpg, largeur, hauteur, octets: octetsDataUrl(jpg), transparent: false }
-    throw new ErreurLogo("Cette image reste trop lourde même réduite : essaie une version plus simple du logo.")
+    throw new ErreurLogo("Cette image reste trop lourde même réduite : essayez une version plus simple du logo.")
   } finally {
     img.fermer()
   }

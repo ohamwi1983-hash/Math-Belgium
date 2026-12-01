@@ -141,7 +141,7 @@ test('double entrée : vue « probabilités » (fraction non simplifiée ou déc
   assert.equal(dd.cases.find((x) => x.id === 'c0-0')!.latex, '0{,}15')
   assert.equal(latexProba(6, 40, 'fraction'), '\\frac{6}{40}')
   const vide = disposer(avec(base, { 'c1-1': '' }))
-  assert.match(vide.cases.find((x) => x.id === 'etq-n')!.latex!, /remplis d'abord toutes les cases/)
+  assert.match(vide.cases.find((x) => x.id === 'etq-n')!.latex!, /remplissez d'abord toutes les cases/)
 })
 test('double entrée : + ligne / + colonne (jusqu’à 6), retirer une ligne / colonne (au moins 2) en gardant le contenu', () => {
   let g = avec(nouveauGabarit('doubleEntree', REGLAGES_DEFAUT, 'd'), { r0: 'Fille', r1: 'Garçon', 'c0-0': '6', 'c1-0': '9', 'c1-1': '13', tl1: '22' })

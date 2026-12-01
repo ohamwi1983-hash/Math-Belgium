@@ -162,7 +162,7 @@ export function compilerXY(n: Noeud, mode: ModeAngle, valeurs: Record<string, nu
 /** Lit « f(x) = … » : fonction numérique + LaTeX de l'expression ; message en clair sinon (rien n'est effacé). */
 export function lireFonction(saisie: string, mode: ModeAngle, valeurs?: Record<string, number>): LectureFonction {
   const s = sansPrefixe(saisie)
-  if (!s.trim()) return { ok: false, erreur: 'Écris une expression en x, par exemple x² − 2x.' }
+  if (!s.trim()) return { ok: false, erreur: 'Écrivez une expression en x, par exemple x² − 2x.' }
   try {
     // Toute lettre autre que x (a, k, m, p…) est un paramètre animable (planche P3) ; « e » et « π » restent des nombres.
     const arbre = analyser(s, { variable: true, parametres: true })

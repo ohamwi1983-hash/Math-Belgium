@@ -83,7 +83,7 @@ export async function p5({ browser, contexte, ouvrirProjection, verifier, captur
   verifier(/RGPD/.test(await page.locator('.rec-rappel-rgpd').innerText()), 'rappel RGPD toujours affiché')
   verifier((await page.locator('.rec-repere').count()) >= 3, 'aperçu : un repère par changement de point sur la ligne du temps')
   await capture(page, 'p5-04-video-prete')
-  await debordement(page, 'P5 « Ta vidéo est prête » 1 280 × 720')
+  await debordement(page, 'P5 « Votre vidéo est prête » 1 280 × 720')
   // Une image de la vidéo, pour la relire : la diapo seule (ni barre, ni point rouge)
   const image = await page.evaluate(async () => {
     const v = document.querySelector('.rec-video')
@@ -119,7 +119,7 @@ export async function p5({ browser, contexte, ouvrirProjection, verifier, captur
   await d.page.bringToFront()
   await d.page.locator('.prof-actions .rec-bouton').click()
   await d.page.waitForSelector('.rec-dialogue')
-  verifier(/la fenêtre des diapos/.test(await d.page.locator('.rec-dialogue').innerText()), 'deux écrans : « choisis la fenêtre des diapos » (la vue du professeur n’est jamais filmée)')
+  verifier(/la fenêtre des diapos/.test(await d.page.locator('.rec-dialogue').innerText()), 'deux écrans : « choisissez la fenêtre des diapos » (la vue du professeur n’est jamais filmée)')
   await capture(d.page, 'p5-06-deux-ecrans-reglages')
   await d.page.locator('.rec-actions button', { hasText: 'Annuler' }).click()
   // Pendant l'enregistrement de la vue du professeur, la fenêtre des diapos cache ses barres et les points.

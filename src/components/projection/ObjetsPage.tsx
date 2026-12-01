@@ -417,10 +417,10 @@ function EditeurDroite({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: 
     const de = lireBorne(t.de)
     const a = lireBorne(t.a)
     const pas = lireBorne(t.pas)
-    if (de === null || a === null || pas === null || !Number.isFinite(de) || !Number.isFinite(a) || !Number.isFinite(pas)) return setErreurGrad('Écris trois nombres.')
+    if (de === null || a === null || pas === null || !Number.isFinite(de) || !Number.isFinite(a) || !Number.isFinite(pas)) return setErreurGrad('Écrivez trois nombres.')
     if (a <= de) return setErreurGrad('« à » doit être plus grand que « de ».')
     if (pas <= 0) return setErreurGrad('Le pas doit être positif.')
-    if ((a - de) / pas > 40) return setErreurGrad('Au plus 40 graduations : prends un pas plus grand.')
+    if ((a - de) / pas > 40) return setErreurGrad('Au plus 40 graduations : prenez un pas plus grand.')
     setErreurGrad(null)
     const r = reglagesComplets({ ...g.r, de, a, pas })
     modifier({ ...g, r })
@@ -577,10 +577,10 @@ function EditeurAxe({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: Gab
     const de = lireNombre(textes.de)
     const a = lireNombre(textes.a)
     const pas = lireNombre(textes.pas)
-    if (de === null || a === null || pas === null) return setErreur('Écris trois nombres.')
+    if (de === null || a === null || pas === null) return setErreur('Écrivez trois nombres.')
     if (a <= de) return setErreur('« à » doit être plus grand que « de ».')
     if (pas <= 0) return setErreur('Le pas doit être positif.')
-    if ((a - de) / pas > 40) return setErreur('Au plus 40 graduations : prends un pas plus grand.')
+    if ((a - de) / pas > 40) return setErreur('Au plus 40 graduations : prenez un pas plus grand.')
     setErreur(null)
     if (de === g.r.axeDe && a === g.r.axeA && pas === g.r.axePas) return
     const r = reglagesComplets({ ...g.r, axeDe: de, axeA: a, axePas: pas })
@@ -705,7 +705,7 @@ function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g:
       </div>
       {!lisible && (
         <p className="droite-erreur" role="alert">
-          {unite === 'deg' ? 'Écris un angle en degrés (exemple : 150).' : 'Écris un angle en radians (exemple : 5π/6 ou 5pi/6).'}
+          {unite === 'deg' ? 'Écrivez un angle en degrés (exemple : 150).' : 'Écrivez un angle en radians (exemple : 5π/6 ou 5pi/6).'}
         </p>
       )}
       <div className="droite-rangee" role="group" aria-label="Graduations du cercle">

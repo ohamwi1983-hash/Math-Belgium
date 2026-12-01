@@ -12,7 +12,7 @@ import { erreurConfirmation, erreurMotDePasse, messageErreur, MOT_DE_PASSE_MIN }
 function erreurDuLien(): string | null {
   const brut = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('error_description') ?? new URLSearchParams(window.location.search).get('error_description')
   if (!brut) return null
-  return /expired|invalid/i.test(brut) ? 'Lien expiré ou déjà utilisé : demande un nouveau lien.' : `Lien refusé : ${brut}`
+  return /expired|invalid/i.test(brut) ? 'Lien expiré ou déjà utilisé : demandez un nouveau lien.' : `Lien refusé : ${brut}`
 }
 
 /**
@@ -51,7 +51,7 @@ export function MotDePassePage() {
   else if (compte.etat === 'anonyme')
     contenu = (
       <MessageAcces ton="erreur" titre="Ce lien ne fonctionne plus" role="alert">
-        <p>{erreurLien ?? 'Lien invalide ou expiré : pour choisir un nouveau mot de passe, demande un nouveau lien.'}</p>
+        <p>{erreurLien ?? 'Lien invalide ou expiré : pour choisir un nouveau mot de passe, demandez un nouveau lien.'}</p>
         <Link to="/connexion?oubli=1">Recevoir un nouveau lien</Link>
       </MessageAcces>
     )
@@ -65,7 +65,7 @@ export function MotDePassePage() {
     contenu = (
       <form className="compte-form" onSubmit={valider} noValidate>
         <p className="compte-intro">
-          {compte.recuperation ? 'Choisis un nouveau mot de passe pour ' : 'Nouveau mot de passe pour '}
+          {compte.recuperation ? 'Choisissez un nouveau mot de passe pour ' : 'Nouveau mot de passe pour '}
           <strong>{compte.utilisateur?.email}</strong>.
         </p>
         {/* Champ caché pour les gestionnaires de mots de passe (associe le nouveau mot de passe au bon compte). */}
@@ -79,7 +79,7 @@ export function MotDePassePage() {
           aide={`${MOT_DE_PASSE_MIN} caractères minimum.`}
           autoComplete="new-password"
         />
-        <Champ label="Confirme le mot de passe" type="password" valeur={confirmation} onChange={setConfirmation} erreur={erreurs.confirmation} autoComplete="new-password" />
+        <Champ label="Confirmez le mot de passe" type="password" valeur={confirmation} onChange={setConfirmation} erreur={erreurs.confirmation} autoComplete="new-password" />
         {erreurs.general && (
           <p className="compte-erreur-champ" role="alert">
             {erreurs.general}

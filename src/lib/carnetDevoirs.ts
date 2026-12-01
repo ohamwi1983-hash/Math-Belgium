@@ -65,9 +65,9 @@ export const RUBRIQUES_DEFAUT: Rubriques = { objectif: true, processus: true, tr
 export const LIBELLE_RUBRIQUE: Record<CleRubrique, { titre: string; aide?: string }> = {
   objectif: { titre: 'Objectif de la séance', aide: '1 phrase « Je suis capable de… », proposée d’après les parties cochées, modifiable' },
   processus: { titre: 'Processus (Connaître / Appliquer / Transférer)', aide: 'déduits des exercices liés à la séance' },
-  transversales: { titre: 'Compétences transversales', aide: 'choisies dans ta liste (Réglages), 1 à 3 par séance' },
+  transversales: { titre: 'Compétences transversales', aide: 'choisies dans votre liste (Réglages), 1 à 3 par séance' },
   liens: { titre: 'Liens vers le cours et les exercices' },
-  emojis: { titre: 'Émojis de section', aide: 'désactive-les si Smartschool les affiche mal' },
+  emojis: { titre: 'Émojis de section', aide: 'désactivez-les si Smartschool les affiche mal' },
 }
 
 /** Lecture tolérante de `carnet_reglages.rubriques` (objet de booléens ; clé absente = défaut). */
@@ -103,7 +103,7 @@ export function erreurCompetence(nom: string, autres: string[]): string | null {
   const t = nom.replace(/\s+/g, ' ').trim()
   if (!t) return 'Intitulé manquant.'
   if (t.length > COMPETENCE_LONGUEUR_MAX) return `${COMPETENCE_LONGUEUR_MAX} caractères au maximum.`
-  if (autres.some((a) => a.toLowerCase() === t.toLowerCase())) return 'Cette compétence est déjà dans ta liste.'
+  if (autres.some((a) => a.toLowerCase() === t.toLowerCase())) return 'Cette compétence est déjà dans votre liste.'
   return null
 }
 

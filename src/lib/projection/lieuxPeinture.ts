@@ -74,7 +74,7 @@ export function etatLieu(l: Lieu, elements: ElementAnnotation[], page: PageBlanc
     M,
     P,
     balaye,
-    equation: () => memoriser(`eq|${cleBase}|${support && !support.ferme ? `${support.min},${support.max}` : ''}`, () => (support && prep.ok ? equationLieu(echantillon(), page.angle) : { ok: false, raison: 'Choisis d’abord la courbe de M et la construction de P.' })),
+    equation: () => memoriser(`eq|${cleBase}|${support && !support.ferme ? `${support.min},${support.max}` : ''}`, () => (support && prep.ok ? equationLieu(echantillon(), page.angle) : { ok: false, raison: 'Choisissez d’abord la courbe de M et la construction de P.' })),
     coordonnees: () => coordonneesP(prep, support),
     tapee,
     colle: () => (tapee ? colleALaTrace(tapee, echantillon()) : null),

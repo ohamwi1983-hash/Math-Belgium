@@ -365,8 +365,8 @@ export function FormulaireSeance({
   /** Interro annoncée / contrôle-bilan : date (après la séance) et heure facultative. */
   function annonceCourante(): { annonce: AnnonceEvaluation | null; erreur: string | null } {
     if (!devoirsActifs || (typeEval !== 'annonce' && typeEval !== 'bilan')) return { annonce: null, erreur: null }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(evalDate)) return { annonce: null, erreur: 'Choisis la date de l’interro.' }
-    if (evalDate < date) return { annonce: null, erreur: 'Une interro annoncée a lieu après la séance : choisis une date qui suit (ou « Interro faite aujourd’hui »).' }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(evalDate)) return { annonce: null, erreur: 'Choisissez la date de l’interro.' }
+    if (evalDate < date) return { annonce: null, erreur: 'Une interro annoncée a lieu après la séance : choisissez une date qui suit (ou « Interro faite aujourd’hui »).' }
     const [a, b] = evalHeure ? evalHeure.split('-').map(Number) : [null, null]
     return { annonce: { date: evalDate, heureDebut: a, heureFin: b }, erreur: null }
   }
@@ -516,8 +516,8 @@ export function FormulaireSeance({
                 ))}
                 <option value="">Autre horaire (saisie libre)</option>
               </select>
-              {creneauxDate.length === 0 && <p className="compte-aide">Aucun cours de ton horaire ce jour-là (week-end, congé ou jour sans cours) : horaire libre ci-dessous.</p>}
-              {creneauxDate.some((c) => c.ponctuel && cleCreneau(c) === creneauCle) && <p className="compte-aide">Heure zéro ponctuelle : vide dans ton horaire, pour la classe choisie ci-dessus.</p>}
+              {creneauxDate.length === 0 && <p className="compte-aide">Aucun cours de votre horaire ce jour-là (week-end, congé ou jour sans cours) : horaire libre ci-dessous.</p>}
+              {creneauxDate.some((c) => c.ponctuel && cleCreneau(c) === creneauCle) && <p className="compte-aide">Heure zéro ponctuelle : vide dans votre horaire, pour la classe choisie ci-dessus.</p>}
             </div>
           )}
 
@@ -620,7 +620,7 @@ export function FormulaireSeance({
             </select>
             {erreurs.chapitre && <p className="compte-erreur-champ">{erreurs.chapitre}</p>}
             <p className="compte-aide">
-              Rangés dans ton ordre (à défaut, celui du site).{' '}
+              Rangés dans votre ordre (à défaut, celui du site).{' '}
               {/* Nouvel onglet : la saisie reste dans le panneau. */}
               <a href="/profil#ordre-chapitres" target="_blank" rel="noopener">
                 Mon ordre des chapitres
@@ -633,7 +633,7 @@ export function FormulaireSeance({
               <legend className="carnet-etiquette">
                 Ce qui a été vu <span className="compte-compte">({nbCochees} cochée{nbCochees > 1 ? 's' : ''})</span>
               </legend>
-              <p className="compte-aide">Coche un point entier, ou seulement les sous-parties vues.</p>
+              <p className="compte-aide">Cochez un point entier, ou seulement les sous-parties vues.</p>
               {structure.map((section) => {
                 const unites = unitesSection(section)
                 const n = unites.filter((u) => coches.has(u)).length
@@ -725,7 +725,7 @@ export function FormulaireSeance({
                     Autre date…
                   </label>
                 </div>
-                {coursClasse.length === 0 && <p className="compte-aide">{horaire ? 'Pas de cours de cette classe dans ton horaire après cette date : choisis la date.' : 'Sans horaire, choisis la date de remise (facultatif).'}</p>}
+                {coursClasse.length === 0 && <p className="compte-aide">{horaire ? 'Pas de cours de cette classe dans votre horaire après cette date : choisissez la date.' : 'Sans horaire, choisissez la date de remise (facultatif).'}</p>}
                 {pourLe === 'autre' && (
                   <div className="compte-champ carnet-champ-court">
                     <label htmlFor={`${id}-pour-date`}>Date de remise (facultatif)</label>
@@ -812,7 +812,7 @@ export function FormulaireSeance({
               {typeEval && chapitre && (
                 <fieldset className="agenda-groupe">
                   <legend className="carnet-etiquette-bloc">Matière (parties vues)</legend>
-                  {sectionsEval.length === 0 && <p className="compte-aide">Aucune partie de ce chapitre n’est encore cochée pour cette classe : coche les points évalués.</p>}
+                  {sectionsEval.length === 0 && <p className="compte-aide">Aucune partie de ce chapitre n’est encore cochée pour cette classe : cochez les points évalués.</p>}
                   <div className="carnet-sous-parties carnet-eval-parties">
                     {(sectionsEval.length > 0 ? sectionsEval : structure).map((s) => {
                       const coche = partiesEval.has(s.id)
@@ -864,7 +864,7 @@ export function FormulaireSeance({
                   )}
                   {gensSectionsEval.length > 0 && !ctx.generateursEval && (
                     <p className="compte-aide carnet-eval-gens-note">
-                      Pour garder les générateurs choisis, applique la migration 0008 (<code>supabase/migrations/0008_evaluation_generateurs.sql</code> dans l’éditeur SQL de Supabase). En attendant, ton choix vaut pour « Préparer l’évaluation » et pour le texte copié maintenant.
+                      Pour garder les générateurs choisis, appliquez la migration 0008 (<code>supabase/migrations/0008_evaluation_generateurs.sql</code> dans l’éditeur SQL de Supabase). En attendant, votre choix vaut pour « Préparer l’évaluation » et pour le texte copié maintenant.
                     </p>
                   )}
                 </fieldset>
@@ -889,7 +889,7 @@ export function FormulaireSeance({
                   </a>
                 </div>
               )}
-              {typeEval && !lienEvaluation && <p className="compte-aide">Coche au moins une partie pour préparer l’évaluation sur cette matière.</p>}
+              {typeEval && !lienEvaluation && <p className="compte-aide">Cochez au moins une partie pour préparer l’évaluation sur cette matière.</p>}
             </>
           )}
         </BlocFormulaire>
@@ -897,7 +897,7 @@ export function FormulaireSeance({
         <BlocFormulaire id={`${id}-b-remarque`} titre="Remarque privée" icone="remarque" ouvert={blocs.remarque} onBasculer={() => basculerBloc('remarque')} resume={remarque.trim() ? 'notée' : ''}>
           <div className="compte-champ">
             <label htmlFor={`${id}-remarque`} className="carnet-etiquette-bloc">
-              Remarque (pour toi seulement)
+              Remarque (pour vous seulement)
             </label>
             <textarea id={`${id}-remarque`} rows={2} value={remarque} onChange={(e) => setRemarque(e.target.value)} aria-invalid={erreurs.remarque ? true : undefined} placeholder="Ex. : revoir ce point mardi" />
             <p className="compte-aide">Jamais copiée vers l’agenda scolaire. Aucune donnée d'élève.</p>
@@ -907,7 +907,7 @@ export function FormulaireSeance({
 
         <section className="carnet-apercu-smartschool" aria-labelledby={`${id}-apercu`}>
           <h3 id={`${id}-apercu`}>Aperçu du texte pour l’agenda scolaire</h3>
-          {texteApercu ? <p className="carnet-apercu-texte">{texteApercu}</p> : <p className="compte-aide">Choisis la classe, la date et le chapitre pour voir le texte.</p>}
+          {texteApercu ? <p className="carnet-apercu-texte">{texteApercu}</p> : <p className="compte-aide">Choisissez la classe, la date et le chapitre pour voir le texte.</p>}
         </section>
       </div>
 
@@ -944,8 +944,8 @@ export function MessageDevoirsInactif({ quoi }: { quoi: string }) {
   return (
     <div className="compte-encadre agenda-inactif carnet-devoirs-inactif" role="status">
       <p>
-        <strong>Pas encore activé.</strong> {quoi} demandent le fichier <code>supabase/migrations/0007_devoirs_evaluations.sql</code> : colle-le dans l’éditeur SQL de Supabase
-        (SQL Editor → New query → coller → Run), puis recharge cette page. Le reste de « Mes classes » fonctionne normalement.
+        <strong>Pas encore activé.</strong> {quoi} demandent le fichier <code>supabase/migrations/0007_devoirs_evaluations.sql</code> : collez-le dans l’éditeur SQL de Supabase
+        (SQL Editor → New query → coller → Run), puis rechargez cette page. Le reste de « Mes classes » fonctionne normalement.
       </p>
     </div>
   )

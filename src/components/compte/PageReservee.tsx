@@ -84,7 +84,7 @@ export function PageReservee({ children, admin = false }: { children: ReactNode;
     return (
       <div className="compte-encadre compte-erreur" role="alert">
         <p>
-          <strong>Compte désactivé.</strong> Ton compte a été désactivé par l'administrateur du site : tes enregistrements sont conservés mais inaccessibles. Contacte-le pour le
+          <strong>Compte désactivé.</strong> Votre compte a été désactivé par l'administrateur du site : vos enregistrements sont conservés mais inaccessibles. Contactez-le pour le
           réactiver.
         </p>
         <p>

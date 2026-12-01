@@ -163,7 +163,7 @@ export function ReglagesAgenda({
             </div>
           </div>
         )}
-        {liste.length === 0 && edition !== 'nouvelle' && <p className="compte-vide">Aucune période pour {annee} : ajoute la date de remise des points de la période 1.</p>}
+        {liste.length === 0 && edition !== 'nouvelle' && <p className="compte-vide">Aucune période pour {annee} : ajoutez la date de remise des points de la période 1.</p>}
         <ol className="agenda-periodes">
           {liste.map((p) => {
             const examens = examensApres(p, evenements)

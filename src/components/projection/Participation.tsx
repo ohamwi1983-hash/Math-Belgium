@@ -598,8 +598,8 @@ export function PanneauPoints({ part, prive, onReglages, onFermer }: { part: Par
           )}
         </div>
       </div>
-      {!prive && <p className="part-avertissement">Ce panneau est visible au tableau : les points de chacun sont cachés. Ouvre la vue à deux écrans pour les voir.</p>}
-      {finAtteinte && !affiche.bilan && <p className="part-fin">La période se termine {jourIso(new Date(part.maintenant)) === reglages.periode.fin ? 'aujourd’hui' : 'déjà'} : affiche le bilan au tableau (« Bilan »).</p>}
+      {!prive && <p className="part-avertissement">Ce panneau est visible au tableau : les points de chacun sont cachés. Ouvrez la vue à deux écrans pour les voir.</p>}
+      {finAtteinte && !affiche.bilan && <p className="part-fin">La période se termine {jourIso(new Date(part.maintenant)) === reglages.periode.fin ? 'aujourd’hui' : 'déjà'} : affichez le bilan au tableau (« Bilan »).</p>}
       {affiche.bilan && <BilanProfesseur part={part} confirmer={confirmerFin} setConfirmer={setConfirmerFin} />}
       <div className="part-ligne">
         <button type="button" className="part-interroger" onClick={tirer}>
@@ -746,7 +746,7 @@ function BilanProfesseur({ part, confirmer, setConfirmer }: { part: Participatio
   const prive = part.role === 'prof'
   return (
     <div className="part-bilan-prof">
-      <p className="part-bilan-prof-tete">{prive ? 'Pour toi seul · qui reçoit le bonus' : 'Qui reçoit le bonus'}</p>
+      <p className="part-bilan-prof-tete">{prive ? 'Pour vous seul · qui reçoit le bonus' : 'Qui reçoit le bonus'}</p>
       {prive ? (
         r.affichage === 'equipes' ? (
           <ul>
@@ -760,7 +760,7 @@ function BilanProfesseur({ part, confirmer, setConfirmer }: { part: Participatio
           <p>{b.eleves.join(', ') || 'Personne pour l’instant.'}</p>
         )
       ) : (
-        <p className="part-note">La liste n’est pas affichée (ce panneau est visible au tableau) : copie-la pour ton journal de classe.</p>
+        <p className="part-note">La liste n’est pas affichée (ce panneau est visible au tableau) : copiez-la pour votre journal de classe.</p>
       )}
       <div className="part-ligne">
         <button type="button" className="part-bouton" onClick={() => void navigator.clipboard?.writeText(texte).then(() => setCopie(true), () => setCopie(false))}>
@@ -861,7 +861,7 @@ export function ReglagesParticipationDialogue({ part, fermer }: { part: Particip
                 Classe
               </label>
               <select id={`${id}-c`} className="part-select" value={classe ?? ''} onChange={(e) => part.choisirClasse(e.target.value)}>
-                {!classe && <option value="">Choisis la classe…</option>}
+                {!classe && <option value="">Choisissez la classe…</option>}
                 {listeClasses.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.nom}
@@ -989,12 +989,12 @@ export function ReglagesParticipationDialogue({ part, fermer }: { part: Particip
                   Règle du bonus, projetée au début
                 </label>
                 <textarea id={`${id}-regle`} className="part-regle" rows={2} value={brouillon.regle} onChange={(e) => maj((b) => ({ ...b, regle: e.target.value }))} />
-                <p className="part-note">Modifiable. Le site ne touche jamais aux notes : c’est toi qui ajoutes le bonus.</p>
+                <p className="part-note">Modifiable. Le site ne touche jamais aux notes : c’est vous qui ajoutez le bonus.</p>
               </section>
               <section className="part-bloc">
                 <h3>Données</h3>
                 <ul className="part-donnees">
-                  <li>Sur cet appareil seulement, comme tes annotations. Jamais envoyées au site.</li>
+                  <li>Sur cet appareil seulement, comme vos annotations. Jamais envoyées au site.</li>
                   <li>Jamais dans la vidéo enregistrée ni dans le PowerPoint / PDF.</li>
                   <li>Historique des périodes gardé ({classe ? lireHistorique(classe).length : 0}) ; « Tout effacer » à tout moment.</li>
                 </ul>
@@ -1018,7 +1018,7 @@ export function ReglagesParticipationDialogue({ part, fermer }: { part: Particip
           )}
         </div>
         <div className="part-reglages-pied">
-          {!eleves.length && <p className="part-note">Colle d’abord la liste des élèves (ou choisis « Numéros seulement »).</p>}
+          {!eleves.length && <p className="part-note">Collez d’abord la liste des élèves (ou choisissez « Numéros seulement »).</p>}
           <button type="button" className="part-bouton" disabled={!brouillon || !eleves.length} onClick={() => valider(false, true)}>
             Projeter la règle
           </button>

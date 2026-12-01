@@ -227,13 +227,13 @@ export interface ErreursGrille {
 export function erreursGrille(g: SaisieGrille): ErreursGrille {
   const e: ErreursGrille = {}
   const d = minutes(g.debut)
-  if (d === null) e.debut = 'Heure de début illisible : écris par exemple 08:45.'
+  if (d === null) e.debut = 'Heure de début illisible : écrivez par exemple 08:45.'
   else if (d < DEBUT_MIN || d > DEBUT_MAX) e.debut = 'Début des cours : entre 06h00 et 20h00.'
   if (!Number.isInteger(g.duree_heure) || g.duree_heure < DUREE_HEURE_MIN || g.duree_heure > DUREE_HEURE_MAX) e.duree = `Durée d’une heure : de ${DUREE_HEURE_MIN} à ${DUREE_HEURE_MAX} min.`
   if (!Number.isInteger(g.nombre_heures) || g.nombre_heures < 1 || g.nombre_heures > HEURES_MAX) e.nombre = `Nombre d’heures : de 1 à ${HEURES_MAX}.`
   if (g.pauses.length > PAUSES_MAX) e.pauses = `${PAUSES_MAX} pauses au maximum.`
   else if (g.pauses.some((p) => p.apres < 1 || p.apres >= g.nombre_heures)) e.pauses = `Une pause se place entre deux heures : après H1 … H${Math.max(1, g.nombre_heures - 1)}.`
-  else if (new Set(g.pauses.map((p) => p.apres)).size !== g.pauses.length) e.pauses = 'Deux pauses au même endroit : regroupe-les en une seule.'
+  else if (new Set(g.pauses.map((p) => p.apres)).size !== g.pauses.length) e.pauses = 'Deux pauses au même endroit : regroupez-les en une seule.'
   else if (g.pauses.some((p) => p.duree < DUREE_PAUSE_MIN || p.duree > DUREE_PAUSE_MAX)) e.pauses = `Durée d’une pause : de ${DUREE_PAUSE_MIN} à ${DUREE_PAUSE_MAX} min.`
   else if (g.pauses.filter((p) => p.type === 'midi').length > 1) e.pauses = 'Une seule pause de midi.'
   if (g.heures_mercredi !== null && (g.heures_mercredi < 0 || g.heures_mercredi > g.nombre_heures)) e.mercredi = `Mercredi : de 0 à ${g.nombre_heures} heures.`
@@ -244,7 +244,7 @@ export function erreursGrille(g: SaisieGrille): ErreursGrille {
       const a = minutes(x.debut)
       const b = minutes(x.fin)
       if (x.heure < h0 || x.heure > g.nombre_heures) {
-        e.exceptions = x.heure === 0 ? 'Correction de H0 : coche « Cette école a une heure zéro » ou retire la correction.' : `Correction de H${x.heure} : cette heure n’existe plus (H${h0} … H${g.nombre_heures}).`
+        e.exceptions = x.heure === 0 ? 'Correction de H0 : cochez « Cette école a une heure zéro » ou retirez la correction.' : `Correction de H${x.heure} : cette heure n’existe plus (H${h0} … H${g.nombre_heures}).`
         break
       }
       if (a === null || b === null) {
@@ -261,7 +261,7 @@ export function erreursGrille(g: SaisieGrille): ErreursGrille {
     const j = journee(g)
     const zero = heureDe(j, 0)
     const un = heureDe(j, 1)
-    if (zero && un && zero.debut < 0) e.exceptions = `H0 commencerait la veille (avant 00h00) : corrige H0 à la main ou retarde H1.`
+    if (zero && un && zero.debut < 0) e.exceptions = `H0 commencerait la veille (avant 00h00) : corrigez H0 à la main ou retardez H1.`
     else if (zero && un && zero.fin > un.debut) e.exceptions = `H0 doit finir au plus tard au début de H1 (${heureTexte(un.debut)}).`
     for (let i = zero ? 2 : 1; !e.exceptions && i < j.heures.length; i++) {
       const avant = j.heures[i - 1]
