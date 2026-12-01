@@ -65,5 +65,23 @@
     { "mot": "parabole", "formes": ["paraboles"] },
     { "mot": "hyperbole", "formes": ["hyperboles"] },
     { "mot": "inéquation", "formes": ["inéquations"] }
+  ],
+  "parabole": [
+    { "mot": "fonction du second degré", "formes": ["fonctions du second degré", "fonction quadratique"] },
+    { "mot": "coefficient", "formes": ["coefficients"] },
+    { "mot": "terme constant" },
+    { "mot": "sommet", "formes": ["sommets"] },
+    { "mot": "axe de symétrie" },
+    { "mot": "taux d'accroissement" },
+    { "mot": "différence première", "formes": ["différences premières"] },
+    { "mot": "différence seconde", "formes": ["différences secondes"] },
+    { "mot": "racine double", "formes": ["zéro double"] },
+    { "mot": "forme développée" },
+    { "mot": "forme factorisée" },
+    { "mot": "compléter le carré", "formes": ["complète le carré", "carré complété"] },
+    { "mot": "carré parfait" },
+    { "mot": "tableau de signes" },
+    { "mot": "domaine de validité" },
+    { "mot": "optimum", "formes": ["optimums"] }
   ]
 }

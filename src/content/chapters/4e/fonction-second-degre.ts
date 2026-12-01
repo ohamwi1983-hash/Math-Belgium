@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueFonctionSecondDegre } from '../../lexiques/4e/fonction-second-degre'
 
 export const fonctionSecondDegre: ChapterContent = {
   level: '4e',
@@ -7,49 +8,53 @@ export const fonctionSecondDegre: ChapterContent = {
   title: 'La fonction du second degré',
   slug: 'fonction-second-degre',
   lede:
-    '$f(x) = ax^2 + bx + c$ : le graphique, c\'est toujours une parabole. Dans ce chapitre, tu ' +
-    'vas apprendre trois choses : la **lire**, la **transformer**, puis t\'en **servir**. À la ' +
-    'fin de chaque partie, tu as un exercice pour t\'entraîner tout de suite.',
+    'La courbe de $f(x) = ax^2 + bx + c$ est toujours une parabole, une courbe en forme de « U ». ' +
+    'Dans ce chapitre, tu vas apprendre trois choses : la **lire**, la **transformer**, puis t\'en ' +
+    '**servir**. À la fin de chaque partie, un exercice t\'attend pour t\'entraîner tout de suite.',
 
   intro: {
-    title: "Avant de commencer : qu'est-ce qu'une fonction du second degré ?",
+    title: 'Avant de commencer : qu\'est-ce qu\'une fonction du second degré ?',
     blocks: [
         { kind: 'video', title: 'Introduction : rappel du premier degré et définition', youtubeId: 'KprphYChaDk' },
       {
         kind: 'para',
         text:
-          'Avant d\'attaquer le second degré, un petit rappel. La fonction $f(x) = mx + p$ est ' +
-          'une fonction du **premier degré**. Son graphique, c\'est toujours une **droite**.',
+          'Avant d\'attaquer le second degré, un petit rappel. La fonction $f(x) = mx + p$ est une fonction ' +
+          'du **premier degré** : x n\'y est jamais au carré. Son graphique, c\'est toujours une ' +
+          '**droite**.',
       },
       {
         kind: 'rappel',
         label: 'Paramètres m et p',
         items: [
-          'm, c\'est le **taux d\'accroissement** de f. C\'est la pente de la droite : ' +
-            '$m = \\dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$.',
-          'p, c\'est l\'**ordonnée à l\'origine**. C\'est la valeur de f quand $x = 0$. Donc $f(0) = p$.',
+          'm, c\'est le **taux d\'accroissement** de f. C\'est la **pente** de la droite : elle dit de ' +
+            'combien f(x) monte quand x augmente de 1. On la calcule ainsi : $m = \\dfrac{f(x_2) - ' +
+            'f(x_1)}{x_2 - x_1}$.',
+          'p, c\'est l\'**ordonnée à l\'origine**. C\'est la valeur de f quand $x = 0$. Donc $f(0) = p$. ' +
+          'Sur le graphique, c\'est la hauteur où la droite coupe l\'axe des y.',
         ],
       },
       {
         kind: 'para',
         text:
-          'Le **zéro** de f, c\'est là où la droite coupe l\'axe des x. Pour le trouver, résous ' +
+          'Le **zéro** de f, c\'est la valeur de x où la droite coupe l\'axe des x. Pour le trouver, résous ' +
           '$mx + p = 0$. Tu obtiens $x = -p/m$.',
       },
       {
         kind: 'exemple',
         badge: 'f(x) = 2x − 3',
         steps: [
-          { tag: "m — taux d'accroissement", text: '$m = 2$' },
-          { tag: "p — ordonnée à l'origine", text: '$p = -3$, donc $f(0) = -3$' },
+          { tag: 'm — taux d\'accroissement', text: '$m = 2$' },
+          { tag: 'p — ordonnée à l\'origine', text: '$p = -3$, donc $f(0) = -3$' },
         ],
         result: { tag: 'zéro de f', text: '$x = -(-3)/2 = 1{,}5$' },
       },
       {
         kind: 'para',
         text:
-          'Le graphique de la fonction de référence $f(x) = x^2$ s\'appelle une **parabole**. On ' +
-          'l\'appelle P. Elle est tournée vers le haut. Son sommet, c\'est l\'origine du repère.',
+          'La fonction $f(x) = x^2$ est une **fonction de référence** : la plus simple de sa famille. Son ' +
+          'graphique s\'appelle une **parabole**. On la note P. Elle est tournée vers le haut. Son ' +
+          '**sommet**, c\'est son point le plus bas : ici, l\'origine du repère.',
       },
       {
         kind: 'illustration',
@@ -83,21 +88,23 @@ export const fonctionSecondDegre: ChapterContent = {
       {
         kind: 'para',
         text:
-          'Une fonction du second degré (ou fonction quadratique), c\'est une fonction qu\'on ' +
-          'peut écrire sous cette forme :',
+          'Une **fonction du second degré** (ou fonction quadratique) contient x au carré, mais jamais x à ' +
+          'une puissance plus grande. On peut toujours l\'écrire sous cette forme :',
       },
       {
         kind: 'rappel',
         label: 'Forme générale',
-        items: ['$f(x) = ax^2 + bx + c$, avec a, b, c des nombres réels, et $a \\neq 0$.'],
+        items: ['$f(x) = ax^2 + bx + c$, où a, b et c sont des nombres réels et $a \\neq 0$. Ces trois nombres ' +
+        's\'appellent les **coefficients**. Le nombre c, seul, s\'appelle le **terme constant**.'],
       },
       {
         kind: 'para',
         text:
-          'Le coefficient a ne peut **jamais** être nul. Sans lui, il ne reste que $bx + c$ : ' +
-          'une fonction du premier degré ! Le graphique d\'une fonction du second degré, c\'est ' +
-          '**toujours** une parabole — jamais un segment, jamais une courbe bizarre. Son ' +
-          'domaine, c\'est toujours ℝ (tous les réels), sans exception, quels que soient a, b et c.',
+          'Le coefficient a ne peut **jamais** valoir 0. Sans lui, il ne reste que $bx + c$ : une fonction ' +
+          'du premier degré ! Le graphique d\'une fonction du second degré est **toujours** une parabole. ' +
+          'Ce n\'est jamais un segment, ni une courbe bizarre. Son domaine (les valeurs de x qu\'on peut ' +
+          'utiliser) est toujours ℝ, tous les réels. C\'est vrai sans exception, quels que soient a, b et ' +
+          'c.',
       },
       {
         kind: 'exemple',
@@ -113,10 +120,11 @@ export const fonctionSecondDegre: ChapterContent = {
         kind: 'attention',
         label: 'Attention — développer avant de conclure',
         text:
-          'Une expression peut **ressembler** à une fonction du second degré, sans en être une ! ' +
-          'Ça arrive quand les termes en $x^2$ s\'annulent une fois développés. Exemple : ' +
-          '$f(x) = (x+2)^2 - x^2$ se développe en $f(x) = 4x + 4$. Le $x^2$ a disparu : c\'est ' +
-          'une fonction du **premier** degré ! Développe toujours avant de conclure.',
+          'Une expression peut **ressembler** à une fonction du second degré sans en être une ! Développer, ' +
+          'c\'est enlever les parenthèses en faisant les multiplications. Parfois, les termes en $x^2$ (les ' +
+          'morceaux qui le contiennent) s\'annulent quand on développe. Exemple : $f(x) = (x+2)^2 - x^2$ se ' +
+          'développe en $f(x) = 4x + 4$. Le $x^2$ a disparu : c\'est une fonction du **premier** degré ! ' +
+          'Développe toujours avant de conclure.',
       },
     ],
   },
@@ -126,13 +134,18 @@ export const fonctionSecondDegre: ChapterContent = {
       id: 'etudier',
       number: 1,
       title: 'Étudier une parabole',
-      kicker: "lire les propriétés d'une parabole sur son équation",
+      kicker: 'lire les propriétés d\'une parabole sur son équation',
       titreCourt: 'Étudier une parabole',
       partie: 'La parabole : la lire, la transformer',
       essentiel: [
-        'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.',
-        'Le sommet : $x_S = -\\dfrac{b}{2a}$ et $y_S = f(x_S)$ ; l\'axe de symétrie est la droite $x = x_S$. Le domaine est toujours ℝ ; l\'image vaut $[y_S\\,;\\,{+\\infty}[$ si $a > 0$ et $]{-\\infty}\\,;\\,y_S]$ si $a < 0$.',
-        'Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.',
+        'Le signe de a donne la forme de la parabole. Si $a > 0$, elle est ouverte vers le haut et a un ' +
+        '**minimum**. Si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est ' +
+        'l\'ordonnée à l\'origine : $f(0) = c$.',
+        'Le sommet : $x_S = -\\dfrac{b}{2a}$ et $y_S = f(x_S)$. L\'axe de symétrie est la droite $x = ' +
+        'x_S$. Le domaine est toujours ℝ. L\'image vaut $[y_S\\,;\\,{+\\infty}[$ si $a > 0$ et ' +
+        '$]{-\\infty}\\,;\\,y_S]$ si $a < 0$.',
+        'Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a. Entre les zéros, il a le ' +
+        'signe opposé.',
       ],
       enTroisPhrases: [
         'La courbe de $f(x) = ax^2+bx+c$ est une **parabole**.',
@@ -140,7 +153,7 @@ export const fonctionSecondDegre: ChapterContent = {
         'Son sommet a pour abscisse $x_S = -\\dfrac{b}{2a}$ et pour ordonnée $y_S = f(x_S)$.',
       ],
       cartes: [
-        { question: 'Que t\'apprend le signe de a ?', reponse: 'L\'ouverture : vers le haut si $a > 0$ (un minimum), vers le bas si $a < 0$ (un maximum).' },
+        { question: 'Que t\'apprend le signe de a ?', reponse: 'Le sens d\'ouverture : vers le haut si $a > 0$ (un minimum), vers le bas si $a < 0$ (un maximum).' },
         { question: 'Comment calcule-t-on le sommet de $f(x) = ax^2 + bx + c$ ?', reponse: '$x_S = -\\dfrac{b}{2a}$, puis $y_S = f(x_S)$.' },
         { question: 'Quelle est l\'image de $f(x) = 3(x+1)^2 - 3$ ?', reponse: '$[-3\\,;\\,{+\\infty}[$ : $a = 3 > 0$, le sommet $S(-1\\,;\\,-3)$ est un minimum.' },
         { question: 'Quel est le signe de $f(x) = (x-1)(x-4)$ entre 1 et 4 ?', reponse: 'Négatif : entre les zéros, f(x) a le signe opposé à a, et ici $a = 1 > 0$.' },
@@ -148,33 +161,31 @@ export const fonctionSecondDegre: ChapterContent = {
       blocks: [
         { kind: 'video', title: 'Étudier une parabole (1/2) : allure, sommet et axe de symétrie', youtubeId: 'B4ht8n3qdV4' },
         { kind: 'video', title: 'Étudier une parabole (2/2) : domaine, image, zéros, signes et variations', youtubeId: 'LLeP6JrBbqA' },
-        { kind: 'subheading', text: "Le rôle du coefficient a — l'allure de la parabole" },
+        { kind: 'subheading', text: 'Le rôle du coefficient a — l\'allure de la parabole' },
         {
           kind: 'intuition',
           label: 'Une image pour ne jamais confondre',
           text:
-            "Lance une balle en l'air : elle monte, ralentit, puis redescend — sa trajectoire a " +
-            'un point le plus **haut**, jamais de point le plus bas. À l\'inverse, une bille ' +
-            "lâchée dans un bol roule vers le fond, puis remonte de l'autre côté : elle a un " +
-            'point le plus **bas**, jamais de point le plus haut. Une parabole se comporte ' +
-            'exactement pareil : ouverte vers le bas, elle a toujours un maximum ; ouverte vers ' +
-            'le haut, toujours un minimum.',
+            'Lance une balle en l\'air : elle monte, ralentit, puis redescend. Son chemin a un point le plus ' +
+            '**haut**, jamais de point le plus bas. À l\'inverse, lâche une bille dans un bol. Elle roule ' +
+            'vers le fond, puis remonte de l\'autre côté. Elle a un point le plus **bas**, jamais de point le ' +
+            'plus haut. Une parabole fait exactement pareil. Ouverte vers le bas, elle a toujours un maximum. ' +
+            'Ouverte vers le haut, elle a toujours un minimum.',
         },
         {
           kind: 'historique',
-          titre: "Galilée et la première preuve que les projectiles dessinent une parabole",
+          titre: 'Galilée et la première preuve que les projectiles dessinent une parabole',
           text:
-            "Pendant des siècles, on pensait qu'un projectile (une flèche, un boulet de canon) " +
-            'montait en ligne droite, puis retombait brusquement — deux mouvements bien ' +
-            'distincts. C\'est le physicien italien **Galilée** qui, dans son ouvrage Discours ' +
-            "concernant deux sciences nouvelles (1638), démontre pour la première fois que la " +
-            'trajectoire réelle est en fait une seule courbe continue : une **parabole**. Son ' +
-            "idée clé est de décomposer le mouvement en deux directions indépendantes — un " +
-            'déplacement horizontal à vitesse constante, et une chute verticale accélérée par ' +
-            'la gravité — et de montrer que leur combinaison dessine exactement la courbe que ' +
-            'tu étudies dans ce chapitre. C\'est l\'un des tout premiers exemples de l\'histoire ' +
-            'où une expérience physique (lâcher une bille, observer un jet d\'eau) est ' +
-            'expliquée par une seule équation mathématique.',
+            'Pendant des siècles, on pensait qu\'un objet lancé montait en ligne droite, puis retombait d\'un ' +
+            'coup. Par exemple, une flèche ou un boulet de canon. On voyait deux mouvements bien séparés. Le ' +
+            'physicien italien **Galilée** prouve le contraire en 1638, dans son livre Discours concernant ' +
+            'deux sciences nouvelles. Pour la première fois, il montre que le vrai chemin de l\'objet est une ' +
+            'seule courbe continue : une **parabole**. Son idée clé : séparer le mouvement en deux ' +
+            'directions. À l\'horizontale, l\'objet avance à vitesse constante. À la verticale, il tombe de ' +
+            'plus en plus vite, à cause de la gravité. Galilée montre que ces deux mouvements ensemble ' +
+            'dessinent exactement la courbe de ce chapitre. C\'est l\'un des premiers exemples d\'expérience ' +
+            'de physique expliquée par une seule équation. Pense à une bille qu\'on lâche, ou à un jet ' +
+            'd\'eau.',
           image: {
             src: '/images/historique/galilee.jpg',
             alt: 'Portrait de Galilée',
@@ -186,11 +197,10 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'galilee-trajectoire-widget',
           label: 'Manipule toi-même — l\'expérience de Galilée',
           caption:
-            'Lance un objet horizontalement depuis une hauteur h₀ avec une vitesse v, et ' +
-            'observe ses positions toutes les 0,2 s. À l\'horizontale, il avance de pas ' +
-            'réguliers (x = v·t) ; à la verticale, il tombe de plus en plus vite (y = h₀ − ' +
-            '5t²). En combinant les deux mouvements, comme l\'a fait Galilée, on obtient une ' +
-            'parabole.',
+            'Lance un objet à l\'horizontale depuis une hauteur h₀, avec une vitesse v. Observe ses positions ' +
+            'toutes les 0,2 s. À l\'horizontale, il avance de pas réguliers (x = v·t). À la verticale, il ' +
+            'tombe de plus en plus vite (y = h₀ − 5t²). Réunis les deux mouvements, comme l\'a fait Galilée : ' +
+            'tu obtiens une parabole.',
         },
         {
           kind: 'para',
@@ -201,10 +211,12 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'list',
           items: [
-            '**Signe de a** — si $a > 0$, la parabole est ouverte vers le haut : elle a un ' +
-              '**minimum**. Si $a < 0$, elle est ouverte vers le bas : elle a un **maximum**.',
-            '**Valeur de |a|** — plus |a| est grand, plus la parabole est **resserrée**. Plus ' +
-              '|a| est proche de 0, plus elle est **aplatie**.',
+            '**Signe de a** — si $a > 0$, la parabole est ouverte vers le haut. Elle a un **minimum** : son ' +
+              'point le plus bas. Si $a < 0$, elle est ouverte vers le bas. Elle a un **maximum** : son point ' +
+              'le plus haut.',
+            '**Valeur de |a|** — |a| est la valeur absolue de a : le nombre a sans son signe. Plus |a| est ' +
+              'grand, plus la parabole est **resserrée** (étroite). Plus |a| est proche de 0, plus elle est ' +
+              '**aplatie** (large).',
           ],
         },
         {
@@ -230,8 +242,8 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'b et c n\'ont **aucune influence** sur le sens d\'ouverture ! Seul le signe de a ' +
-            'compte. Un grand c décale juste la courbe — il ne la retourne jamais.',
+            'b et c n\'ont **aucun effet** sur le sens d\'ouverture ! Seul le signe de a compte. Un grand c ' +
+            'ne fait que décaler la courbe. Il ne la retourne jamais.',
         },
         { kind: 'subheading', text: 'Lire les signes de a, b et c sur un graphique' },
         {
@@ -239,11 +251,12 @@ export const fonctionSecondDegre: ChapterContent = {
           label: 'Méthode — trois lectures, dans cet ordre',
           items: [
             '**a** : la parabole est ouverte vers le haut ? $a > 0$. Vers le bas ? $a < 0$.',
-            '**c** : c\'est l\'**ordonnée à l\'origine**, puisque $f(0) = c$. Regarde où la courbe coupe ' +
-              'l\'axe des y : au-dessus de l\'origine, $c > 0$ ; en dessous, $c < 0$.',
-            '**b** : utilise $x_S = -\\dfrac{b}{2a}$. Si l\'axe de symétrie est à **gauche** de l\'axe des ' +
-              'y ($x_S < 0$), a et b ont le **même** signe ; à droite, des signes **opposés** ; sur l\'axe ' +
-              'des y, $b = 0$.',
+            '**c** : c\'est l\'**ordonnée à l\'origine**, car $f(0) = c$. Regarde où la courbe coupe l\'axe ' +
+              'des y. Au-dessus de l\'origine, $c > 0$. En dessous, $c < 0$.',
+            '**b** : utilise $x_S = -\\dfrac{b}{2a}$. C\'est l\'abscisse du sommet : sa valeur de x. L\'axe ' +
+              'de symétrie est la droite verticale qui passe par le sommet. Il est à **gauche** de l\'axe des y ' +
+              '($x_S < 0$) ? Alors a et b ont le **même** signe. Il est à droite ? Ils ont des signes ' +
+              '**opposés**. Il est sur l\'axe des y ? Alors $b = 0$.',
           ],
         },
         {
@@ -253,9 +266,9 @@ export const fonctionSecondDegre: ChapterContent = {
           steps: [
             { tag: 'ouverture', text: 'ouverte vers le bas : $a < 0$' },
             { tag: 'ordonnée à l\'origine', text: '$f(0) = c = 3$ : $c > 0$' },
-            { tag: 'axe à gauche', text: '$x_S = -1 < 0$ : a et b ont le même signe, donc $b < 0$ (en effet $-\\dfrac{b}{2a} = -1 \\iff b = 2a$)' },
+            { tag: 'axe à gauche', text: '$x_S = -1 < 0$ : a et b ont le même signe, donc $b < 0$. En effet, $-\\dfrac{b}{2a} = -1 \\iff b = 2a$.' },
           ],
-          result: { tag: 'résultat', text: '$a < 0$, $b < 0$, $c > 0$ — par exemple $f(x) = -x^2 - 2x + 3$' },
+          result: { tag: 'résultat', text: '$a < 0$, $b < 0$ et $c > 0$. Par exemple : $f(x) = -x^2 - 2x + 3$.' },
           illustration: {
             kind: 'curvePlot',
             curves: [{ fn: (x) => -x * x - 2 * x + 3, tone: 'accent', xMin: -3.6, xMax: 1.6 }],
@@ -285,25 +298,26 @@ export const fonctionSecondDegre: ChapterContent = {
           title: 'Lire une parabole sur un graphique',
           generatorId: 'gen123',
           description: [
-            'Une parabole est tracée sur un quadrillage : retrouve les signes de a, b et c avec les ' +
-              'trois lectures du cours, puis lis le sommet et l’axe de symétrie, les zéros, ' +
-              'l’ordonnée à l’origine et l’image de la fonction.',
+            'Une parabole est tracée sur un quadrillage. Retrouve les signes de a, b et c avec les trois ' +
+              'lectures du cours. Puis lis le sommet et l\'axe de symétrie, les zéros, l\'ordonnée à l\'origine ' +
+              'et l\'image.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 123. Lire une parabole sur un graphique »',
         },
-        { kind: 'subheading', text: "Reconnaître une fonction à partir d'un tableau de valeurs" },
+        { kind: 'subheading', text: 'Reconnaître une fonction à partir d\'un tableau de valeurs' },
         {
           kind: 'para',
           text:
-            'Parfois, tu ne connais une fonction que par un tableau de valeurs (avec des x ' +
-            'régulièrement espacés). Tu peux quand même reconnaître son type, sans connaître son ' +
-            'équation. Regarde les **accroissements** de f(x) :',
+            'Parfois, tu ne connais une fonction que par un tableau de valeurs, avec des x régulièrement ' +
+            'espacés. Tu peux quand même reconnaître son type, sans connaître son équation. Un ' +
+            '**accroissement**, c\'est de combien f(x) change d\'une colonne à la suivante. Regarde ces ' +
+            'accroissements :',
         },
         {
           kind: 'list',
           items: [
-            'accroissements de f(x) constants → f est du **premier degré**',
+            'accroissements de f(x) constants (toujours le même nombre) → f est du **premier degré**',
             'accroissements des accroissements constants → f est du **second degré**',
           ],
         },
@@ -328,8 +342,10 @@ export const fonctionSecondDegre: ChapterContent = {
           kind: 'rappel',
           label: 'Retrouver a, b et c à partir du tableau (x de 1 en 1)',
           items: [
-            'Avec un pas de 1, la différence seconde constante vaut **2a** : ici $2 = 2a$, donc $a = 1$. ' +
-              '(En effet, $f(x+1) - f(x) = 2ax + a + b$ augmente de $2a$ quand x augmente de 1.)',
+            'Les accroissements s\'appellent aussi les **différences premières**. Les accroissements des ' +
+              'accroissements sont les **différences secondes**. Avec un pas de 1 (x augmente de 1 d\'une ' +
+              'colonne à l\'autre), la différence seconde constante vaut **2a**. Ici, $2 = 2a$, donc $a = 1$. ' +
+              'En effet, $f(x+1) - f(x) = 2ax + a + b$ augmente de $2a$ quand x augmente de 1.',
             '$c = f(0) = 1$, puis $f(1) = a + b + c = 2$ donne $b = 0$ : $f(x) = x^2 + 1$.',
           ],
         },
@@ -338,20 +354,19 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'differences-secondes-widget',
           label: 'Manipule toi-même — premier ou second degré ?',
           caption:
-            'Choisis une fonction ou laisse le hasard décider, puis calcule les différences ' +
-            'premières et secondes de son tableau de valeurs. Des différences premières ' +
-            'constantes signalent une fonction du premier degré ; des différences secondes ' +
-            'constantes, une fonction du second degré. Dans ce cas, la différence seconde ' +
-            'vaut 2a, ce qui permet de retrouver a, puis b et c.',
+            'Choisis une fonction ou laisse le hasard décider. Puis calcule les différences premières et ' +
+            'secondes de son tableau de valeurs. Des différences premières constantes montrent une fonction ' +
+            'du premier degré. Des différences secondes constantes montrent une fonction du second degré. ' +
+            'Dans ce cas, la différence seconde vaut 2a. Elle permet de retrouver a, puis b et c.',
         },
         {
           kind: 'entrainement',
           title: 'Premier ou second degré ? Différences secondes',
           generatorId: 'gen124',
           description: [
-            'Un tableau de valeurs : calcule les différences premières, puis secondes, décide si la ' +
-              'fonction est du premier degré, du second degré ou ni l’un ni l’autre, et retrouve son ' +
-              'expression (la différence seconde vaut 2a, c = f(0), f(1) = a + b + c).',
+            'Un tableau de valeurs : calcule les différences premières, puis secondes. Décide si la fonction ' +
+              'est du premier degré, du second degré ou ni l\'un ni l\'autre. Puis retrouve son expression (la ' +
+              'différence seconde vaut 2a, c = f(0), f(1) = a + b + c).',
           ],
           chantier: '4e',
           whereLabel: '4e → « 124. Premier ou second degré ? Différences secondes »',
@@ -361,18 +376,18 @@ export const fonctionSecondDegre: ChapterContent = {
           kind: 'intuition',
           label: 'Tu as déjà vu ça',
           text:
-            "Un ballon lancé en l'air, un jet d'eau, une balle de basket qui file vers le " +
-            'panier : leur trajectoire dessine cette même forme, avec un point culminant, le ' +
-            "plus haut atteint. Ce point, c'est exactement le **sommet** de la parabole — un " +
-            'vrai ballon lancé revient d\'ailleurs à la fin de ce chapitre (section 3), puis dans ' +
-            '[[4e/equations-inequations-second-degre#contexte]].',
+            'Pense à un ballon lancé en l\'air, à un jet d\'eau ou à un tir au basket. Leur chemin dessine ' +
+            'cette même forme. Il passe par un point plus haut que tous les autres. Ce point, c\'est ' +
+            'exactement le **sommet** de la parabole. Un vrai ballon lancé revient d\'ailleurs à la fin de ce ' +
+            'chapitre (point 3), puis dans [[4e/equations-inequations-second-degre#contexte]].',
         },
         {
           kind: 'para',
           text:
-            'Toute parabole est **symétrique**. Elle a un axe de symétrie : une droite verticale. ' +
-            'Cette droite passe par le point le plus bas (si $a > 0$) ou le plus haut (si ' +
-            '$a < 0$) : le **sommet** $S(x_S\\,;\\,y_S)$. L\'axe de symétrie a pour équation $x = x_S$.',
+            'Toute parabole est **symétrique** : une droite verticale la coupe en deux moitiés qui se ' +
+            'reflètent comme dans un miroir. Cette droite s\'appelle l\'axe de symétrie. Elle passe par le ' +
+            'point le plus bas (si $a > 0$) ou le plus haut (si $a < 0$). Ce point, c\'est le **sommet** ' +
+            '$S(x_S\\,;\\,y_S)$. L\'axe de symétrie a pour équation $x = x_S$.',
         },
         {
           kind: 'illustration',
@@ -394,58 +409,57 @@ export const fonctionSecondDegre: ChapterContent = {
         },
         {
           kind: 'astuce',
-          label: "Astuce — retrouver l'axe sans a, b, c",
+          label: 'Astuce — retrouver l\'axe sans a, b, c',
           text:
-            'Tu connais deux points de même hauteur ? $f(x_1) = f(x_2)$ ? Alors l\'axe de ' +
-            'symétrie passe par leur **milieu** : $\\dfrac{x_1+x_2}{2}$. Exemple : $f(0) = 5$ et ' +
-            '$f(6) = 5$. L\'axe est $x = \\dfrac{0+6}{2} = 3$ — sans avoir besoin de connaître ' +
-            'a, b ni c !',
+            'Tu connais deux points de même hauteur ? $f(x_1) = f(x_2)$ ? Alors l\'axe de symétrie passe par ' +
+            'leur **milieu** : $\\dfrac{x_1+x_2}{2}$. Exemple : $f(0) = 5$ et $f(6) = 5$. L\'axe est $x = ' +
+            '\\dfrac{0+6}{2} = 3$. Pas besoin de connaître a, b ni c !',
         },
-        { kind: 'subheading', text: "D'où vient la formule de l'abscisse du sommet ?" },
+        { kind: 'subheading', text: 'D\'où vient la formule de l\'abscisse du sommet ?' },
         {
           kind: 'para',
           text:
-            'Cette même astuce du milieu permet de retrouver $x_S$ directement, à partir de a, b ' +
-            'et c, sans dessiner la courbe.',
+            'Cette astuce du milieu permet aussi de trouver $x_S$ à partir de a, b et c. Pas besoin de ' +
+            'dessiner la courbe.',
         },
         {
           kind: 'exempleLibre',
-          label: "Démonstration — l'abscisse du sommet",
+          label: 'Démonstration — l\'abscisse du sommet',
           blocks: [
             {
               kind: 'para',
               text:
-                'On veut démontrer que la parabole de $f(x) = ax^2+bx+c$ (avec $a \\neq 0$) a son ' +
-                'sommet en $x_S = -\\dfrac{b}{2a}$.',
+                'On veut démontrer (prouver dans tous les cas) que la parabole de $f(x) = ax^2+bx+c$ (avec $a ' +
+                '\\neq 0$) a son sommet en $x_S = -\\dfrac{b}{2a}$.',
             },
             {
               kind: 'para',
               text:
-                '**Étape 1 — on se débarrasse de c.** Pose $g(x) = ax^2+bx$ : la même expression, ' +
-                'avec c remplacé par 0. Pour tout x, $f(x) = g(x) + c$. La courbe de f est donc ' +
-                'celle de g décalée verticalement de c. Un décalage vertical ne change **jamais** ' +
-                'l\'abscisse du sommet : f et g ont le même $x_S$.',
+                '**Étape 1 — on se débarrasse de c.** Pose $g(x) = ax^2+bx$ : la même expression, avec 0 à la ' +
+                'place de c. Pour tout x, $f(x) = g(x) + c$. La courbe de f est donc celle de g, décalée ' +
+                'verticalement de c. Un tel décalage ne change **jamais** l\'abscisse du sommet. Donc f et g ont ' +
+                'le même $x_S$.',
             },
             {
               kind: 'para',
               text:
-                '**Étape 2 — les zéros de g.** On met x en évidence (vu en 3e) : ' +
-                '$ax^2+bx = x(ax+b)$, et $x(ax+b) = 0 \\iff x = 0$ ou $x = -\\dfrac{b}{a}$. Ce sont ' +
-                'deux points de la courbe de g à la même hauteur : 0.',
+                '**Étape 2 — les zéros de g.** On met x en évidence (vu en 3e) : on écrit x une seule fois, ' +
+                'devant une parenthèse. $ax^2+bx = x(ax+b)$, et $x(ax+b) = 0 \\iff x = 0$ ou $x = ' +
+                '-\\dfrac{b}{a}$. Ce sont deux points de la courbe de g à la même hauteur : 0.',
             },
             {
               kind: 'para',
               text:
-                '**Étape 3 — le milieu.** Deux points de même hauteur sont symétriques par rapport à ' +
-                'l\'axe : l\'axe passe par leur milieu (astuce ci-dessus). Donc ' +
-                '$x_S = \\dfrac{0 + \\left(-\\frac{b}{a}\\right)}{2} = -\\dfrac{b}{2a}$.',
+                '**Étape 3 — le milieu.** Deux points de même hauteur sont symétriques par rapport à l\'axe. ' +
+                'L\'axe passe donc par leur milieu (astuce ci-dessus). Alors $x_S = \\dfrac{0 + ' +
+                '\\left(-\\frac{b}{a}\\right)}{2} = -\\dfrac{b}{2a}$.',
             },
             {
               kind: 'para',
               text:
-                '**Conclusion.** Ce $x_S$ est celui de g, donc aussi celui de f (étape 1). ' +
-                'L\'ordonnée $y_S$, elle, dépend de c : on la calcule en remplaçant x par $x_S$ ' +
-                'dans f, $y_S = f(x_S)$.',
+                '**Conclusion.** Ce $x_S$ est celui de g, donc aussi celui de f (étape 1). L\'ordonnée $y_S$ (la ' +
+                'hauteur du sommet), elle, dépend de c. On la calcule en remplaçant x par $x_S$ dans f : $y_S = ' +
+                'f(x_S)$.',
             },
           ],
         },
@@ -485,8 +499,8 @@ export const fonctionSecondDegre: ChapterContent = {
             xAxisLabel: 'x',
             yAxisLabel: 'y',
             caption:
-              'g(x) = x² − 4x (racines 0 et 4) et f(x) = x² − 4x + 6 (aucune racine réelle) : ' +
-              'ajouter c translate la courbe verticalement, sans jamais déplacer $x_S = 2$',
+              'g(x) = x² − 4x (racines 0 et 4) et f(x) = x² − 4x + 6 (aucune racine réelle). Ajouter c ' +
+              'translate la courbe verticalement, sans jamais déplacer $x_S = 2$.',
           },
         },
         {
@@ -497,8 +511,8 @@ export const fonctionSecondDegre: ChapterContent = {
           result: {
             tag: 'ordonnée et sommet',
             text:
-              '$y_S = f(2) = 8-16+3 = -5 \\to S(2\\,;\\,-5)$ — le même résultat qu\'avec la ' +
-              'forme canonique, plus loin dans ce chapitre.',
+              '$y_S = f(2) = 8-16+3 = -5 \\to S(2\\,;\\,-5)$. Tu retrouveras ce résultat avec la forme ' +
+              'canonique, plus loin dans ce chapitre.',
           },
         },
         {
@@ -506,35 +520,35 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'parabole-widget',
           label: 'Manipule toi-même — fais varier a, b et c',
           caption:
-            'Fais varier a, b et c : la parabole, ses zéros et son image se mettent à jour ' +
-            'en direct. Coche AS, S ou OAO pour afficher l\'axe de symétrie, le sommet et ' +
-            'l\'ordonnée à l\'origine. Passe ensuite en mode Défi des signes : retrouve le ' +
-            'signe de a, de b et de c en lisant seulement le graphique — un seul essai, ' +
-            'puis la correction explique chaque signe.',
+            'Fais varier a, b et c : la parabole, ses zéros et son image changent en direct. Coche AS, S ou ' +
+            'OAO pour afficher l\'axe de symétrie, le sommet et l\'ordonnée à l\'origine. Passe ensuite en ' +
+            'mode Défi des signes. Retrouve le signe de a, de b et de c en lisant seulement le graphique. Tu ' +
+            'as un seul essai, puis la correction explique chaque signe.',
         },
         { kind: 'subheading', text: 'Domaine et image' },
         {
           kind: 'intuition',
           label: 'Pourquoi le domaine est-il toujours ℝ ?',
           text:
-            'Une fonction du second degré ne contient ni dénominateur, ni racine carrée : rien ' +
-            "qui puisse jamais empêcher un calcul, quelle que soit la valeur de x. La machine " +
-            "$ax^2+bx+c$ accepte n'importe quel nombre réel en entrée, sans jamais planter. Tu " +
-            "rencontreras plus tard des fonctions où ce n'est plus vrai — un dénominateur qui " +
-            'peut valoir 0, par exemple — où le domaine demandera un vrai calcul.',
+            'Une fonction du second degré n\'a ni dénominateur (un bas de fraction), ni racine carrée. Rien ' +
+            'ne peut donc bloquer le calcul, quelle que soit la valeur de x. La machine $ax^2+bx+c$ accepte ' +
+            'n\'importe quel nombre réel en entrée, sans jamais planter. Plus tard, tu rencontreras des ' +
+            'fonctions où ce n\'est plus vrai. Par exemple, un dénominateur peut valoir 0. Pour ces ' +
+            'fonctions, trouver le domaine demandera un vrai calcul.',
         },
         {
           kind: 'para',
           text:
-            'Le domaine, c\'est toujours ℝ. C\'est l\'un des rares faits de ce chapitre qui ne ' +
-            'dépend d\'aucun coefficient ! L\'image, elle, dépend du sommet $S(x_S\\,;\\,y_S)$ et ' +
-            'du signe de a :',
+            'Le **domaine**, c\'est l\'ensemble des valeurs de x qu\'on peut utiliser. Ici, c\'est toujours ' +
+            'ℝ. C\'est l\'un des rares faits de ce chapitre qui ne dépend d\'aucun coefficient ! ' +
+            'L\'**image**, c\'est l\'ensemble des valeurs prises par f(x). Elle dépend du sommet ' +
+            '$S(x_S\\,;\\,y_S)$ et du signe de a :',
         },
         {
           kind: 'list',
           items: [
-            '$a > 0$ — le sommet est un minimum ; $\\operatorname{im} f = [y_S\\,;\\,{+\\infty}[$.',
-            '$a < 0$ — le sommet est un maximum ; $\\operatorname{im} f = ]{-\\infty}\\,;\\,y_S]$.',
+            '$a > 0$ — le sommet est un minimum, donc $\\operatorname{im} f = [y_S\\,;\\,{+\\infty}[$.',
+            '$a < 0$ — le sommet est un maximum, donc $\\operatorname{im} f = ]{-\\infty}\\,;\\,y_S]$.',
           ],
         },
         {
@@ -565,17 +579,17 @@ export const fonctionSecondDegre: ChapterContent = {
           result: {
             tag: 'image',
             text:
-              '$\\operatorname{im} f = [-3\\,;\\,{+\\infty}[$ — la courbe ne descend jamais sous ' +
-              '$-3$, mais monte indéfiniment',
+              '$\\operatorname{im} f = [-3\\,;\\,{+\\infty}[$ : la courbe ne descend jamais sous $-3$, mais ' +
+              'elle monte sans fin.',
           },
         },
         { kind: 'subheading', text: 'Les zéros (racines) de la fonction' },
         {
           kind: 'para',
           text:
-            'Les **zéros** de f, ce sont les valeurs de x où $f(x) = 0$. Ce sont les abscisses ' +
-            'des points où la courbe coupe l\'axe des x. Une parabole peut en avoir **0, 1 ou 2** ' +
-            '— ça dépend de la position du sommet par rapport à cet axe.',
+            'Les **zéros** de f (on dit aussi les **racines**) sont les valeurs de x où $f(x) = 0$. Ce sont ' +
+            'les abscisses des points où la courbe coupe l\'axe des x. Une parabole peut en avoir **0, 1 ou ' +
+            '2**. Cela dépend de la place du sommet par rapport à cet axe.',
         },
         {
           kind: 'illustrationGroup',
@@ -622,39 +636,38 @@ export const fonctionSecondDegre: ChapterContent = {
         },
         {
           kind: 'para',
-          text: 'f(x) se factorise facilement ? Alors les zéros se lisent directement dans la forme factorisée :',
+          text: 'f(x) se factorise facilement ? Factoriser, c\'est écrire f(x) comme un produit de facteurs. Les ' +
+          'zéros se lisent alors directement dans cette forme factorisée :',
         },
         {
           kind: 'exemple',
           badge: 'zéros par factorisation',
           formula: '$f(x) = (x-1)(x-4)$',
-          steps: [{ tag: "un produit est nul si un de ses facteurs l'est", text: '$x-1=0$ ou $x-4=0$' }],
+          steps: [{ tag: 'un produit est nul si un de ses facteurs l\'est', text: '$x-1=0$ ou $x-4=0$' }],
           result: { tag: 'zéros de f', text: '$x=1$ et $x=4$' },
         },
         {
           kind: 'astuce',
           label: 'Astuce — le lien avec le sommet',
           text:
-            'La parabole est symétrique. Deux zéros $x_1$ et $x_2$ sont donc toujours à la même ' +
-            'distance de l\'axe. Leur milieu donne directement l\'abscisse du sommet ! Pour ' +
-            '$f(x) = (x-1)(x-4)$ : axe de symétrie $= \\dfrac{1+4}{2} = 2{,}5$ — sans aucun ' +
-            'autre calcul.',
+            'La parabole est symétrique. Deux zéros $x_1$ et $x_2$ sont donc toujours à la même distance de ' +
+            'l\'axe. Leur milieu donne directement l\'abscisse du sommet ! Pour $f(x) = (x-1)(x-4)$ : axe de ' +
+            'symétrie $= \\dfrac{1+4}{2} = 2{,}5$. Aucun autre calcul n\'est nécessaire.',
         },
         {
           kind: 'historique',
-          titre: "Trouver les racines... 3500 ans avant la factorisation",
+          titre: 'Trouver les racines... 3500 ans avant la factorisation',
           text:
-            "Factoriser pour trouver les zéros d'une fonction peut sembler une technique " +
-            "moderne — elle est pourtant bien plus ancienne que l'algèbre elle-même ! Des " +
-            'tablettes d\'argile babyloniennes, datées d\'environ 1800 avant J.-C., montrent ' +
-            'déjà des scribes résoudre des problèmes concrets (partager un champ, calculer une ' +
-            'aire) qui reviennent, en langage actuel, à des équations du second degré. Ils ne ' +
-            'connaissaient ni le signe =, ni les lettres x, a, b, c : chaque problème était ' +
-            'résolu par une méthode géométrique, étape par étape, en manipulant des longueurs ' +
-            'et des aires réelles plutôt que des symboles abstraits. La photo ci-contre montre ' +
-            'une tablette babylonienne du même corpus mathématique — gravée en écriture ' +
-            'cunéiforme, avec des nombres écrits en base 60 (celle qui nous a donné les 60 ' +
-            'minutes d\'une heure).',
+            'Factoriser pour trouver les zéros d\'une fonction peut sembler une technique moderne. Pourtant, ' +
+            'elle est bien plus ancienne que l\'algèbre elle-même ! Des tablettes d\'argile babyloniennes ' +
+            'datent d\'environ 1800 avant J.-C. On y voit déjà des scribes résoudre des problèmes concrets : ' +
+            'partager un champ, calculer une aire. Aujourd\'hui, on écrirait ces problèmes avec des équations ' +
+            'du second degré. Les scribes ne connaissaient ni le signe =, ni les lettres x, a, b, c. Ils ' +
+            'résolvaient chaque problème avec une méthode géométrique, étape par étape. Ils travaillaient ' +
+            'avec de vraies longueurs et de vraies aires, pas avec des symboles. La photo montre une tablette ' +
+            'babylonienne de la même époque. Elle est gravée en écriture cunéiforme, faite de petits traits ' +
+            'en forme de clous. Ses nombres sont écrits en base 60 : on compte par paquets de 60. Cette base ' +
+            'nous a donné les 60 minutes d\'une heure.',
           image: {
             src: '/images/historique/tablette-babylonienne.jpg',
             alt: 'Tablette d\'argile babylonienne couverte d\'écriture cunéiforme',
@@ -668,14 +681,14 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Tu connais les zéros ? Le tableau de signes en découle directement, grâce au signe ' +
-            'de a. Entre les zéros, la parabole a le signe opposé à a. À l\'extérieur, elle a le ' +
-            'signe de a.',
+            'Tu connais les zéros ? Alors tu peux faire le **tableau de signes**, grâce au signe de a. Ce ' +
+            'tableau dit où f(x) est positif et où il est négatif. Entre les zéros, f(x) a le signe opposé à ' +
+            'a. À l\'extérieur, il a le signe de a.',
         },
         {
           kind: 'methode',
           items: [
-            "Place les zéros (s'il y en a) sur une ligne graduée, dans l'ordre croissant.",
+            'Place les zéros (s\'il y en a) sur une ligne graduée, du plus petit au plus grand.',
             'Trouve le signe **à l’extérieur** des zéros : c’est celui de a.',
             'Trouve le signe **entre** les zéros (s’il y en a deux) : c’est l’opposé de a.',
           ],
@@ -713,8 +726,10 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Avec un seul zéro (double) ou sans zéro, il n\'y a pas d\'« entre les zéros » : f(x) a ' +
-            'le signe de a partout, sauf au zéro double où il vaut 0.',
+            'Avec un seul zéro ou sans zéro, il n\'y a pas d\'« entre les zéros ». Un zéro seul s\'appelle un ' +
+            '**zéro double**. Alors f(x) a le signe de a partout, sauf au zéro double, où il vaut 0. Le ' +
+            'dernier tableau ci-dessous est un **tableau de variation**. Il montre où f est **croissante** ' +
+            '(elle monte, ↗) et où elle est **décroissante** (elle descend, ↘).',
         },
         {
           kind: 'signTable',
@@ -792,11 +807,11 @@ export const fonctionSecondDegre: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: "Analyse d'une fonction du second degré",
+          title: 'Analyse d\'une fonction du second degré',
           generatorId: 'gen7',
           description: [
-            'Les 6 notions de cette partie, réunies en un seul exercice : coefficients, allure, ' +
-              'axe et sommet, domaine/image, racines, tableau de signes et de variation. Ton ' +
+            'Cet exercice réunit les 6 notions de cette partie : coefficients, allure, axe et sommet, domaine ' +
+              'et image. Il y a aussi les racines, le tableau de signes et le tableau de variation. Ton ' +
               'professeur peut les activer une par une.',
           ],
           chantier: '4e',
@@ -808,13 +823,17 @@ export const fonctionSecondDegre: ChapterContent = {
       id: 'transformer',
       number: 2,
       title: 'Transformer une parabole',
-      kicker: "de y = x² à n'importe quelle parabole, sans tableau de valeurs",
+      kicker: 'de y = x² à n\'importe quelle parabole, sans tableau de valeurs',
       titreCourt: 'Transformer une parabole',
       partie: 'La parabole : la lire, la transformer',
       essentiel: [
-        'Toute parabole vient de $y = x^2$ : $y = (x-p)^2$ la translate de p à l\'horizontale (attention au signe : $(x-3)^2$ va vers la **droite**), $y = x^2 + q$ de q à la verticale ; a l\'étire si $|a| > 1$, la comprime si $0 < |a| < 1$, la retourne si $a < 0$.',
-        'La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ affiche le sommet $S(x_S\\,;\\,y_S)$ ; on l\'obtient en complétant le carré, après avoir mis a en évidence si $a \\neq 1$.',
-        'Développée : on lit le point $(0\\,;\\,c)$ ; canonique : le sommet ; factorisée $a(x-x_1)(x-x_2)$ : les zéros.',
+        'Toute parabole vient de $y = x^2$. $y = (x-p)^2$ la translate de p à l\'horizontale : attention, ' +
+        '$(x-3)^2$ va vers la **droite**. $y = x^2 + q$ la translate de q à la verticale. Le coefficient ' +
+        'a l\'étire si $|a| > 1$, la comprime si $0 < |a| < 1$, la retourne si $a < 0$.',
+        'La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ montre le sommet $S(x_S\\,;\\,y_S)$. On ' +
+        'l\'obtient en complétant le carré. Si $a \\neq 1$, on met d\'abord a en évidence.',
+        'Sur la forme développée, on lit le point $(0\\,;\\,c)$. Sur la canonique, on lit le sommet. Sur ' +
+        'la factorisée $a(x-x_1)(x-x_2)$, on lit les zéros.',
       ],
       enTroisPhrases: [
         'Toute parabole s\'obtient en déplaçant, en étirant ou en retournant la courbe de $y = x^2$.',
@@ -832,24 +851,27 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Toutes les paraboles viennent d\'une seule courbe de départ : $y = x^2$, sommet à ' +
-            'l\'origine $(0\\,;\\,0)$. Elles sont juste déplacées, étirées ou retournées.',
+            'Toutes les paraboles viennent d\'une seule courbe de départ : $y = x^2$, de sommet l\'origine ' +
+            '$(0\\,;\\,0)$. On les obtient en la déplaçant, en l\'étirant ou en la retournant. Chacune de ces ' +
+            'actions s\'appelle une transformation.',
         },
         { kind: 'subheading', text: 'Les translations' },
         {
           kind: 'list',
           items: [
-            '**Translation horizontale (TH)** — $y = (x-p)^2$ déplace la courbe de p unités, à l\'horizontale.',
-            '**Translation verticale (TV)** — $y = x^2 + q$ déplace la courbe de q unités, à la verticale.',
+            '**Translation horizontale (TH)** — $y = (x-p)^2$ fait glisser la courbe de p unités, à ' +
+            'l\'horizontale. Une translation déplace la courbe sans la tourner ni la déformer.',
+            '**Translation verticale (TV)** — $y = x^2 + q$ fait glisser la courbe de q unités, à la ' +
+            'verticale.',
           ],
         },
         {
           kind: 'attention',
           label: 'Le piège du signe',
           text:
-            '$y = (x-3)^2$ déplace la courbe de **3 unités vers la droite** — pas vers la ' +
-            'gauche ! Le signe dans la parenthèse est l\'opposé du sens du déplacement. À ' +
-            'l\'inverse, $y = (x+3)^2$ déplace vers la **gauche**.',
+            '$y = (x-3)^2$ déplace la courbe de **3 unités vers la droite**, pas vers la gauche ! Le signe ' +
+            'dans la parenthèse est l\'opposé du sens du déplacement. À l\'inverse, $y = (x+3)^2$ déplace la ' +
+            'courbe vers la **gauche**.',
         },
         {
           kind: 'illustrationGroup',
@@ -891,7 +913,7 @@ export const fonctionSecondDegre: ChapterContent = {
           badge: 'translations combinées',
           formula: '$y = (x-3)^2+2$ (TH de 3, TV de 2)',
           steps: [
-            { tag: 'sommet', text: '$S(3\\,;\\,2)$ : la TH déplace le sommet de 3 vers la droite, la TV de 2 vers le haut' },
+            { tag: 'sommet', text: '$S(3\\,;\\,2)$ : la TH déplace le sommet de 3 vers la droite, et la TV de 2 vers le haut.' },
             { tag: 'axe de symétrie', text: '$x = 3$' },
           ],
           result: { tag: 'image de x = 5', text: '$(5-3)^2+2 = 4+2 = 6$' },
@@ -922,11 +944,11 @@ export const fonctionSecondDegre: ChapterContent = {
         { kind: 'subheading', text: 'Étirement, compression et symétrie' },
         {
           kind: 'intuition',
-          label: "Une image pour retenir l'effet de a",
+          label: 'Une image pour retenir l\'effet de a',
           text:
-            'Imagine une bande élastique tenue par le sommet : plus tu tires fort dessus (|a| ' +
-            'grand), plus elle se resserre et devient étroite autour de son axe. Plus tu la ' +
-            'relâches (|a| proche de 0), plus elle s\'étale et devient large et aplatie.',
+            'Imagine une bande élastique tenue par le sommet. Plus tu tires fort dessus (|a| grand), plus ' +
+            'elle se resserre autour de son axe. Elle devient étroite. Plus tu la relâches (|a| proche de 0), ' +
+            'plus elle s\'étale. Elle devient large et aplatie.',
         },
         {
           kind: 'para',
@@ -937,8 +959,8 @@ export const fonctionSecondDegre: ChapterContent = {
           items: [
             '**Étirement vertical (EV)** — si $|a| > 1$, la courbe se resserre.',
             '**Compression verticale (CV)** — si $0 < |a| < 1$, la courbe s\'aplatit.',
-            '**Symétrie d\'axe Ox (SOX)** — si a devient négatif, la courbe se retourne : ' +
-              'symétrie par rapport à l\'axe des x.',
+            '**Symétrie d\'axe Ox (SOX)** — si a devient négatif, la courbe se retourne. C\'est une symétrie ' +
+              'par rapport à l\'axe des x. La courbe se reflète comme dans un miroir posé sur cet axe.',
           ],
         },
         {
@@ -964,20 +986,20 @@ export const fonctionSecondDegre: ChapterContent = {
             xAxisLabel: 'x',
             yAxisLabel: 'y',
             caption:
-              'Même sommet (0 ; 0), même axe : y = 2x² est étirée (EV), y = 0,5x² comprimée (CV), ' +
-              'y = −x² retournée (SOX) — y = x², en gris, sert de référence.',
+              'Même sommet (0 ; 0), même axe : y = 2x² est étirée (EV), y = 0,5x² comprimée (CV), y = −x² ' +
+              'retournée (SOX). La courbe grise y = x² sert de référence.',
           },
         },
         {
           kind: 'astuce',
           label: 'Astuce — lire a sur le graphique',
           text:
-            'Pars du sommet et avance de 1 vers la droite : la courbe monte de a (elle descend si ' +
-            '$a < 0$). Pourquoi ? Sur $y = ax^2$, le point d\'abscisse 1 est $(1\\,;\\,a)$, à 1 vers ' +
-            'la droite et a vers le haut du sommet $(0\\,;\\,0)$ ; les translations déplacent ce ' +
-            'point avec le sommet. Le point « croix » est donc $(x_S+1\\,;\\,y_S+a)$. Un EV et une ' +
-            'CV peuvent aussi se combiner : seul leur rapport compte, $|a| = \\dfrac{\\text{EV}}{\\text{CV}}$ ' +
-            '(EV = 2 et CV = 4 donnent $|a| = \\dfrac{1}{2}$).',
+            'Pars du sommet et avance de 1 vers la droite : la courbe monte de a. Elle descend si $a < 0$. ' +
+            'Pourquoi ? Sur $y = ax^2$, le point d\'abscisse 1 est $(1\\,;\\,a)$. Il est à 1 vers la droite ' +
+            'et à a vers le haut du sommet $(0\\,;\\,0)$. Les translations déplacent ce point avec le sommet. ' +
+            'Le point « croix » est donc $(x_S+1\\,;\\,y_S+a)$. Un EV et une CV peuvent aussi se combiner. ' +
+            'Seul leur rapport (EV divisé par CV) compte : $|a| = \\dfrac{\\text{EV}}{\\text{CV}}$. Par ' +
+            'exemple, EV = 2 et CV = 4 donnent $|a| = \\dfrac{1}{2}$.',
         },
         {
           kind: 'illustration',
@@ -1003,8 +1025,8 @@ export const fonctionSecondDegre: ChapterContent = {
               { x: 2, y: -2, label: '2', tone: 'good', labelPos: 'right', node: false },
             ],
             caption:
-              'Du sommet S(1 ; −3), 1 vers la droite puis 2 vers le haut : la courbe passe par (2 ; −1), ' +
-              'donc a = 2 et f(x) = 2(x − 1)² − 3. Pour y = x², on ne monterait que de 1.',
+              'Du sommet S(1 ; −3), on avance de 1 vers la droite, puis de 2 vers le haut. La courbe passe par ' +
+              '(2 ; −1), donc a = 2 et f(x) = 2(x − 1)² − 3. Pour y = x², on ne monterait que de 1.',
           },
         },
         {
@@ -1012,19 +1034,17 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'transformations-widget',
           label: 'Manipule toi-même — fais varier TH, EV/CV et TV',
           caption:
-            'Règle TH, EV/CV (a négatif retourne la courbe) et TV, et compare la forme ' +
-            'canonique, dont le sommet est le point (TH ; TV), avec la forme développée ' +
-            'ax² + bx + c. Le mode Pas à ' +
-            'pas reconstruit la parabole depuis y = x², une transformation à la fois, en ' +
-            'suivant le sommet.',
+            'Règle TH, EV/CV et TV. Un a négatif retourne la courbe. Compare la forme canonique avec la forme ' +
+            'développée ax² + bx + c. Dans la forme canonique, le sommet est le point (TH ; TV). Le mode Pas ' +
+            'à pas reconstruit la parabole depuis y = x², une transformation à la fois, en suivant le sommet.',
         },
         {
           kind: 'entrainement',
           title: 'Transformations graphiques',
           generatorId: 'gen8',
           description: [
-            'Lis les translations p et q, l’étirement/la compression (EV/CV) et la symétrie (SOX) ' +
-              'directement sur un graphique interactif.',
+            'Lis les translations p et q, l\'étirement ou la compression (EV/CV) et la symétrie (SOX) sur un ' +
+              'graphique interactif.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 8. Transformations graphiques »',
@@ -1033,9 +1053,9 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Réunis les deux translations et l\'étirement dans une seule écriture. Tu obtiens la ' +
-            '**forme canonique** — la vraie carte d\'identité d\'une parabole : elle affiche ' +
-            'directement son sommet !',
+            'Réunis les deux translations et l\'étirement dans une seule écriture. Tu obtiens la **forme ' +
+            'canonique**. C\'est la vraie carte d\'identité d\'une parabole : elle montre directement son ' +
+            'sommet !',
         },
         {
           kind: 'rappel',
@@ -1064,22 +1084,20 @@ export const fonctionSecondDegre: ChapterContent = {
               xAxisLabel: 'distance au centre (m)',
               yAxisLabel: 'hauteur (m)',
               caption:
-                'Deux câbles entre les mêmes pylônes (à ±40 m du centre), même sommet S au ' +
-                'point le plus bas : plus a est grand (rouge), plus le câble est relâché et ' +
-                'remonte haut vers les pylônes ; plus a est petit (vert), plus il reste tendu, ' +
-                'proche de l\'horizontale.',
+                'Deux câbles entre les mêmes pylônes (à ±40 m du centre). Ils ont le même sommet S, au point le ' +
+                'plus bas. Plus a est grand (rouge), plus le câble est relâché et remonte haut vers les pylônes. ' +
+                'Plus a est petit (vert), plus il reste tendu, proche de l\'horizontale.',
             },
           ],
           text:
-            'Les câbles (ou chaînes) principaux d\'un pont suspendu, tirés par le poids ' +
-            'uniformément réparti du tablier qu\'ils portent, prennent naturellement la forme ' +
-            'd\'une parabole. Les ingénieurs utilisent directement la forme canonique pour la ' +
-            'modéliser : le sommet $S(x_S\\,;\\,y_S)$ correspond au point le plus bas du câble ' +
-            '(souvent au centre du pont), et le coefficient a détermine à quel point le câble ' +
-            'est « tendu » ou « relâché » entre les deux pylônes. Cette équation leur permet de ' +
-            'calculer la longueur exacte de câble nécessaire à chaque point, et la tension ' +
-            'qu\'il doit supporter — sans elle, impossible de dimensionner correctement la ' +
-            'structure.',
+            'Un pont suspendu est tenu par de grands câbles (ou chaînes). Ces câbles portent le tablier, la ' +
+            'route du pont, dont le poids est réparti de façon égale. Ils prennent alors tout seuls la forme ' +
+            'd\'une parabole. Les ingénieurs utilisent directement la forme canonique pour la décrire. Le ' +
+            'sommet $S(x_S\\,;\\,y_S)$ est le point le plus bas du câble, souvent au centre du pont. Le ' +
+            'coefficient a dit si le câble est « tendu » ou « relâché » entre les deux pylônes, les grandes ' +
+            'tours du pont. Grâce à cette équation, les ingénieurs calculent la longueur exacte de câble ' +
+            'nécessaire à chaque endroit. Ils calculent aussi la force (la tension) que le câble doit ' +
+            'supporter. Sans elle, impossible de choisir la bonne taille pour chaque pièce du pont.',
           domaines: ['Ingénierie', 'Architecture'],
           image: {
             src: '/images/application/pont-suspendu.jpg',
@@ -1090,7 +1108,7 @@ export const fonctionSecondDegre: ChapterContent = {
               'Geograph/Wikimedia Commons.',
           },
         },
-        { kind: 'para', text: 'Pour passer de la forme développée à la forme canonique, on **complète le carré** :' },
+        { kind: 'para', text: 'La forme développée, c\'est l\'écriture sans parenthèses. Pour passer de la forme développée à la forme canonique, on **complète le carré**. On fait apparaître un carré parfait : le carré d\'une parenthèse. Voici comment :' },
         {
           kind: 'exemple',
           badge: 'a = 1',
@@ -1106,15 +1124,16 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'completer-le-carre-widget',
           label: 'Manipule toi-même — pourquoi « compléter le carré » ?',
           caption:
-            'La méthode porte bien son nom : $x^2 + bx$ se dessine comme un carré et deux rectangles, et ' +
-            'il manque un petit carré $\\left(\\dfrac{b}{2}\\right)^2$ pour obtenir un grand carré de côté $x + \\dfrac{b}{2}$. C\'est ' +
-            'exactement le « $+\\,9 - 9$ » de l\'exemple ci-dessus ($b = 6$, $\\left(\\dfrac{6}{2}\\right)^2 = 9$).',
+            'La méthode porte bien son nom. $x^2 + bx$ se dessine comme un carré et deux rectangles. Il ' +
+            'manque un petit carré $\\left(\\dfrac{b}{2}\\right)^2$ pour obtenir un grand carré de côté $x + ' +
+            '\\dfrac{b}{2}$. C\'est exactement le « $+\\,9 - 9$ » de l\'exemple ci-dessus ($b = 6$, ' +
+            '$\\left(\\dfrac{6}{2}\\right)^2 = 9$).',
         },
         {
           kind: 'para',
           text:
-            'a ≠ 1 ? Alors il faut d\'abord le **mettre en évidence**, sur les deux premiers ' +
-            'termes. Ensuite seulement, tu complètes le carré :',
+            'a ≠ 1 ? Alors il faut d\'abord le **mettre en évidence** sur les deux premiers termes : ' +
+            'l\'écrire une seule fois, devant une parenthèse. Ensuite seulement, tu complètes le carré :',
         },
         {
           kind: 'exemple',
@@ -1129,16 +1148,17 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'À l\'étape 3 : le $-4$ sorti de la parenthèse doit être **multiplié par a** ! Avant ' +
-            'd\'être ajouté au c d\'origine. L\'erreur la plus fréquente : le ressortir tel quel, ' +
-            'sans multiplier par a.',
+            'À l\'étape 3, le $-4$ sorti de la parenthèse doit être **multiplié par a** ! Fais-le avant de ' +
+            'l\'ajouter au c de départ. L\'erreur la plus fréquente : le sortir tel quel, sans le multiplier ' +
+            'par a.',
         },
         {
           kind: 'attention',
           label: 'Attention — lire le sommet sur la forme canonique',
           text:
-            'Dans $f(x) = 3(x+2)^2 - 1$, le sommet est $S(-2\\,;\\,-1)$, et non $(2\\,;\\,-1)$ : écris ' +
-            '$x + 2 = x - (-2)$. C\'est le même piège du signe que pour la translation horizontale.',
+            'Dans $f(x) = 3(x+2)^2 - 1$, le sommet est $S(-2\\,;\\,-1)$, et non $(2\\,;\\,-1)$. Écris $x + 2 ' +
+            '= x - (-2)$ pour t\'en souvenir. C\'est le même piège du signe que pour la translation ' +
+            'horizontale.',
         },
         {
           kind: 'para',
@@ -1153,8 +1173,8 @@ export const fonctionSecondDegre: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On veut démontrer que toute fonction $f(x) = ax^2+bx+c$ (avec $a \\neq 0$) peut ' +
-                's\'écrire $f(x) = a(x-x_S)^2+y_S$, et trouver $x_S$ et $y_S$.',
+                'On veut démontrer que toute fonction $f(x) = ax^2+bx+c$ (avec $a \\neq 0$) peut s\'écrire $f(x) ' +
+                '= a(x-x_S)^2+y_S$. On veut aussi trouver $x_S$ et $y_S$.',
             },
             {
               kind: 'para',
@@ -1179,21 +1199,21 @@ export const fonctionSecondDegre: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Conclusion.** On écrit $x + \\dfrac{b}{2a} = x - \\left(-\\dfrac{b}{2a}\\right)$ : ' +
-                'c\'est la forme canonique, avec $x_S = -\\dfrac{b}{2a}$ (la formule de la section 1, ' +
-                'retrouvée autrement) et $y_S = c - \\dfrac{b^2}{4a}$.',
+                '**Conclusion.** On écrit $x + \\dfrac{b}{2a} = x - \\left(-\\dfrac{b}{2a}\\right)$. C\'est la ' +
+                'forme canonique, avec $x_S = -\\dfrac{b}{2a}$ et $y_S = c - \\dfrac{b^2}{4a}$. On retrouve ' +
+                'ainsi, d\'une autre façon, la formule du point 1.',
             },
           ],
         },
         {
           kind: 'para',
           text:
-            'La forme canonique explique aussi la règle de l\'image vue en section 1 : tout ' +
-            'repose sur un carré, qui n\'est jamais négatif.',
+            'La forme canonique explique aussi la règle de l\'image vue au point 1. Tout repose sur un carré, ' +
+            'qui n\'est jamais négatif.',
         },
         {
           kind: 'exempleLibre',
-          label: "Démonstration — l'image, grâce à un carré positif",
+          label: 'Démonstration — l\'image, grâce à un carré positif',
           blocks: [
             {
               kind: 'para',
@@ -1212,43 +1232,42 @@ export const fonctionSecondDegre: ChapterContent = {
               kind: 'para',
               text:
                 '**Étape 2 — on multiplie par a.** Comme $a > 0$, le sens de l\'inégalité ne change pas : ' +
-                '$a(x-x_S)^2 \\geq 0$, puis on ajoute $y_S$ : $f(x) \\geq y_S$ pour tout x. Et ' +
-                '$f(x_S) = a \\cdot 0 + y_S = y_S$ : la valeur $y_S$ est atteinte, c\'est le minimum.',
+                '$a(x-x_S)^2 \\geq 0$. On ajoute $y_S$ : $f(x) \\geq y_S$ pour tout x. Et $f(x_S) = a \\cdot 0 + ' +
+                'y_S = y_S$. La valeur $y_S$ est donc atteinte : c\'est le minimum.',
             },
             {
               kind: 'para',
               text:
-                '**Étape 3 — toute valeur au-dessus est atteinte.** Prends un nombre $k \\geq y_S$. ' +
-                'Pour $x = x_S + \\sqrt{\\dfrac{k-y_S}{a}}$, on a $(x-x_S)^2 = \\dfrac{k-y_S}{a}$, donc ' +
-                '$f(x) = a \\cdot \\dfrac{k-y_S}{a} + y_S = k$. Donc $\\operatorname{im} f = [y_S\\,;\\,{+\\infty}[$.',
+                '**Étape 3 — toute valeur au-dessus est atteinte.** Prends un nombre $k \\geq y_S$. Pour $x = x_S ' +
+                '+ \\sqrt{\\dfrac{k-y_S}{a}}$, on a $(x-x_S)^2 = \\dfrac{k-y_S}{a}$, donc $f(x) = a \\cdot ' +
+                '\\dfrac{k-y_S}{a} + y_S = k$. Ainsi, $\\operatorname{im} f = [y_S\\,;\\,{+\\infty}[$.',
             },
             {
               kind: 'para',
               text:
                 '**Autre cas.** Si $a < 0$, multiplier par a renverse l\'inégalité : $a(x-x_S)^2 \\leq 0$, donc ' +
-                '$f(x) \\leq y_S$ : $y_S$ est le maximum et, de la même façon, ' +
-                '$\\operatorname{im} f = ]{-\\infty}\\,;\\,y_S]$.',
+                '$f(x) \\leq y_S$. Alors $y_S$ est le maximum. De la même façon, $\\operatorname{im} f = ' +
+                ']{-\\infty}\\,;\\,y_S]$.',
             },
           ],
         },
         {
           kind: 'historique',
-          titre: "Le mathématicien qui a donné son nom à l'algèbre",
+          titre: 'Le mathématicien qui a donné son nom à l\'algèbre',
           text:
-            'La technique que tu viens d\'utiliser — compléter le carré — porte la marque ' +
-            "d'un seul homme : **Muhammad ibn Musa al-Khwarizmi**, qui travaille à Bagdad vers " +
-            '820. Son livre, intitulé Al-Jabr (« la réunion », en parlant des termes d\'une ' +
-            'équation), est le premier à présenter cette méthode de façon systématique, ' +
-            "expliquée en mots plutôt qu'en symboles. Le mot « al-jabr » a donné le mot " +
-            'français **algèbre** ; son propre nom, latinisé en « algorismi », a donné le mot ' +
-            '**algorithme**. Ironie de l\'histoire : la version que tu utilises — compléter le ' +
-            'carré pour révéler directement le sommet — n\'est pas différente, dans son ' +
-            'principe géométrique, de celle qu\'il décrivait déjà il y a plus de 1200 ans.',
+            'La technique que tu viens d\'utiliser, compléter le carré, vient d\'un seul homme : **Muhammad ' +
+            'ibn Musa al-Khwarizmi**. Il travaille à Bagdad vers 820. Son livre s\'intitule Al-Jabr (« la ' +
+            'réunion », en parlant des termes d\'une équation). C\'est le premier livre à présenter cette ' +
+            'méthode de façon complète et ordonnée. Il l\'explique avec des mots plutôt qu\'avec des ' +
+            'symboles. Le mot « al-jabr » a donné le mot français **algèbre**. Son propre nom, devenu « ' +
+            'algorismi » en latin, a donné le mot **algorithme**. Le plus étonnant : ta méthode pour montrer ' +
+            'le sommet suit la même idée géométrique que la sienne. Il la décrivait déjà il y a plus de 1200 ' +
+            'ans.',
           image: {
             src: '/images/historique/al-khwarizmi.jpg',
-            alt: "Page d'un manuscrit de l'Al-Jabr d'al-Khwarizmi",
+            alt: 'Page d\'un manuscrit de l\'Al-Jabr d\'al-Khwarizmi',
             caption:
-              "Page d'un manuscrit de l'Al-Jabr d'al-Khwarizmi (copie de 1342), montrant une " +
+              'Page d\'un manuscrit de l\'Al-Jabr d\'al-Khwarizmi (copie de 1342), montrant une ' +
               'résolution géométrique d\'équations du second degré. Bibliothèque bodléienne, ' +
               'domaine public.',
           },
@@ -1279,9 +1298,9 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'trois-formes-widget',
           label: 'Manipule toi-même — une parabole, trois écritures',
           caption:
-            'Une même parabole, trois écritures. Règle-la par son sommet ou par ses zéros, ' +
-            'puis clique sur une forme pour voir ce qu\'elle permet de lire directement : c ' +
-            'pour la développée, le sommet pour la canonique, les zéros pour la factorisée.',
+            'Une même parabole, trois écritures. Règle-la par son sommet ou par ses zéros. Puis clique sur ' +
+            'une forme pour voir ce qu\'on y lit directement. On lit c sur la développée, le sommet sur la ' +
+            'canonique, les zéros sur la factorisée.',
         },
         { kind: 'subheading', text: 'Retrouver l\'équation d\'une parabole' },
         {
@@ -1345,18 +1364,18 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'parabole-par-points-widget',
           label: 'Manipule toi-même — retrouver l\'équation',
           caption:
-            'Un sommet (ou deux zéros) et un point suffisent pour retrouver l\'équation ' +
-            'd\'une parabole : suis le calcul de a pas à pas. En mode Défi, lis S et P sur ' +
-            'le quadrillage et trouve a du premier coup.',
+            'Un sommet (ou deux zéros) et un point suffisent pour retrouver l\'équation d\'une parabole. Suis ' +
+            'le calcul de a pas à pas. En mode Défi, lis S et P sur le quadrillage et trouve a du premier ' +
+            'coup.',
         },
         {
           kind: 'entrainement',
           title: 'Retrouver l’équation d’une parabole',
           generatorId: 'gen125',
           description: [
-            'Un sommet et un point, deux zéros et un point, trois points ou une parabole tracée : ' +
-              'choisis la forme de départ (canonique, factorisée ou développée), calcule a (ou a et b ' +
-              'par un système), puis écris l’équation sous forme développée.',
+            'Tu reçois un sommet et un point, deux zéros et un point, trois points ou une parabole tracée. ' +
+              'Choisis la forme de départ : canonique, factorisée ou développée. Calcule a (ou a et b, grâce à ' +
+              'un système de deux équations). Puis écris l\'équation sous forme développée.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 125. Retrouver l’équation d’une parabole »',
@@ -1366,22 +1385,22 @@ export const fonctionSecondDegre: ChapterContent = {
           title: 'Forme canonique et transformations',
           generatorId: 'gen9',
           description: [
-            'Séquence complète et guidée : forme canonique, translation horizontale, ' +
-              'étirement/compression et symétrie, puis translation verticale — avec le tracé ' +
-              'cumulatif des courbes déjà confirmées.',
+            'Un exercice complet et guidé : forme canonique, translation horizontale, étirement ou ' +
+              'compression et symétrie, puis translation verticale. Les courbes déjà confirmées restent ' +
+              'tracées.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 9. Forme canonique et transformations »',
         },
         {
           kind: 'entrainement',
-          title: "Trois écritures d'une parabole",
+          title: 'Trois écritures d\'une parabole',
           generatorId: 'gen126',
           description: [
-            'Passe d\'une écriture à l\'autre : développer une forme canonique ou factorisée, ' +
-              'chercher les zéros sur la forme canonique (ou constater qu\'il n\'y en a pas), ' +
-              'mettre a en évidence et compléter le carré, lire ou calculer le sommet. Toute ' +
-              'écriture juste est acceptée, mais la forme demandée est contrôlée.',
+            'Passe d\'une écriture à l\'autre. Développe une forme canonique ou factorisée. Cherche les zéros ' +
+              'sur la forme canonique, ou vois qu\'il n\'y en a pas. Mets a en évidence et complète le carré. ' +
+              'Lis ou calcule le sommet. Toute écriture juste est acceptée, mais la forme demandée est ' +
+              'contrôlée.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 126. Trois écritures d\'une parabole »',
@@ -1391,9 +1410,9 @@ export const fonctionSecondDegre: ChapterContent = {
           title: 'Associer paraboles et équations',
           generatorId: 'gen128',
           description: [
-            'Quatre équations, quatre paraboles dans le désordre : retrouve laquelle va avec ' +
-              'laquelle en lisant le sommet, le sens, les zéros ou l\'ordonnée à l\'origine. Les ' +
-              'pièges : le signe dans la parenthèse, a et −a, a et 1⁄a, les signes des zéros.',
+            'Quatre équations, quatre paraboles dans le désordre. Retrouve laquelle va avec laquelle. Lis le ' +
+              'sommet, le sens, les zéros ou l\'ordonnée à l\'origine. Les pièges : le signe dans la ' +
+              'parenthèse, a et −a, a et 1⁄a, les signes des zéros.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 128. Associer paraboles et équations »',
@@ -1408,8 +1427,10 @@ export const fonctionSecondDegre: ChapterContent = {
       titreCourt: 'Modéliser et optimiser',
       partie: 'S\'en servir, puis réviser',
       essentiel: [
-        'Modéliser, toujours en 3 étapes : choisir la variable x, exprimer la grandeur à étudier avec cette seule variable, définir le **domaine de validité**.',
-        'L\'optimum est au sommet si son abscisse appartient au domaine de validité ; sinon, il est à une des **bornes** du domaine.',
+        'Modéliser se fait toujours en 3 étapes. On choisit la variable x. On écrit la grandeur à étudier ' +
+        'avec cette seule variable. On fixe le **domaine de validité**.',
+        'L\'optimum est au sommet si son abscisse appartient au domaine de validité. Sinon, il est à une ' +
+        'des **bornes** du domaine.',
       ],
       enTroisPhrases: [
         'On se sert de la parabole pour trouver le meilleur résultat dans un problème.',
@@ -1426,20 +1447,23 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'La fonction du second degré, ce n\'est pas juste un objet abstrait ! Elle modélise ' +
-            'des situations concrètes : une aire à optimiser, un revenu selon un prix, la ' +
-            'trajectoire d\'un objet. Il faut savoir en tirer un maximum, un minimum.',
+            'La fonction du second degré n\'est pas juste un objet de maths ! Elle décrit des situations ' +
+            'réelles : une aire, un revenu selon un prix, la trajectoire d\'un objet. Il faut alors savoir ' +
+            'trouver le meilleur résultat, un maximum ou un minimum. Ce meilleur résultat s\'appelle un ' +
+            '**optimum**.',
         },
         { kind: 'subheading', text: 'Modéliser une situation concrète' },
         {
           kind: 'para',
-          text: 'Modéliser, c\'est traduire un énoncé en une fonction $f(x)=ax^2+bx+c$. Toujours en 3 étapes :',
+          text: '**Modéliser**, c\'est traduire un énoncé en une fonction $f(x)=ax^2+bx+c$. On le fait toujours ' +
+          'en 3 étapes :',
         },
         {
           kind: 'methode',
           items: [
-            'Choisis une variable x. C’est la quantité qui varie (une longueur, un prix, un temps…).',
-            'Exprime la grandeur à étudier (une aire, un revenu, une hauteur…) avec cette seule variable.',
+            'Choisis une **variable** x : la quantité qui change (une longueur, un prix, un temps…).',
+            'Écris la grandeur à étudier avec cette seule variable. Une grandeur, c\'est ce qu\'on mesure : ' +
+            'une aire, un revenu, une hauteur…',
             'Définis le **domaine de validité** : les valeurs de x qui ont un sens dans la vraie ' +
               'situation. Jamais une longueur négative, par exemple !',
           ],
@@ -1452,13 +1476,13 @@ export const fonctionSecondDegre: ChapterContent = {
             sideLabel: 'x',
             baseLabel: 'L − 2x',
             caption:
-              'un enclos rectangulaire, adossé à un mur : avec une longueur de clôture L fixée, ' +
-              'l’aire A(x) = x(L − 2x) est une fonction du second degré de la largeur x',
+              'un enclos rectangulaire, collé à un mur. La longueur de clôture L est fixée. L\'aire A(x) = x(L ' +
+              '− 2x) est une fonction du second degré de la largeur x.',
           },
         },
         {
           kind: 'exemple',
-          badge: "en contexte — aire d'un enclos",
+          badge: 'en contexte — aire d\'un enclos',
           steps: [
             { tag: '1 — variable', text: 'x = la largeur des deux côtés perpendiculaires au mur (en mètres)' },
             { tag: '2 — fonction, avec L = 40 m de clôture disponible', text: '$A(x) = x(40-2x) = -2x^2+40x$' },
@@ -1468,17 +1492,17 @@ export const fonctionSecondDegre: ChapterContent = {
             text: '$x>0$ (une largeur) et $40-2x>0$ (une longueur) → $x \\in\\ ]0\\,;\\,20[$',
           },
         },
-        { kind: 'subheading', text: "Trouver l'optimum" },
+        { kind: 'subheading', text: 'Trouver l\'optimum' },
         {
           kind: 'intuition',
           label: 'Pourquoi il faut vérifier le domaine',
           text:
-            "Imagine un sentier de randonnée qui grimpe vers un sommet, mais qui s'arrête avant " +
-            "de l'atteindre. Le point culminant du sentier n'est pas le sommet de la montagne : " +
-            "c'est l'endroit où le sentier s'arrête, le plus haut point que tu puisses " +
-            "réellement atteindre. C'est exactement pareil pour une fonction restreinte à un " +
-            'domaine de validité : si le sommet théorique tombe hors de ce domaine, l\'optimum ' +
-            "réel est à l'endroit où le domaine s'arrête — à une borne.",
+            'Imagine un sentier de randonnée qui grimpe vers un sommet, mais qui s\'arrête avant de ' +
+            'l\'atteindre. Le point le plus haut du sentier n\'est pas le sommet de la montagne. C\'est ' +
+            'l\'endroit où le sentier s\'arrête : le point le plus haut que tu peux vraiment atteindre. ' +
+            'C\'est pareil pour une fonction limitée à un domaine de validité. Le sommet théorique, c\'est ' +
+            'celui de la parabole entière. S\'il tombe hors de ce domaine, l\'optimum réel est là où le ' +
+            'domaine s\'arrête. Il est à une borne : un bout du domaine.',
         },
         {
           kind: 'para',
@@ -1490,9 +1514,10 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'list',
           items: [
-            "L'abscisse du sommet appartient au domaine de validité ? Alors l'optimum réel est au sommet.",
-            'Sinon, la fonction est monotone sur tout le domaine. L\'optimum réel est à une des ' +
-              '**bornes** du domaine — jamais au sommet théorique !',
+            'L\'abscisse du sommet appartient au domaine de validité ? Alors l\'optimum réel est au sommet.',
+            'Sinon, la fonction est monotone sur tout le domaine : toujours croissante, ou toujours ' +
+              'décroissante. L\'optimum réel est alors à une des **bornes** du domaine, jamais au sommet ' +
+              'théorique !',
           ],
         },
         {
@@ -1512,7 +1537,7 @@ export const fonctionSecondDegre: ChapterContent = {
             { tag: 'le sommet x = 10 est hors du domaine', text: 'sur $[12\\,;\\,20[$, la fonction est entièrement décroissante : le sommet est déjà passé' },
             { tag: 'optimum à la borne gauche', text: '$A(12) = -288 + 480 = 192$' },
           ],
-          result: { tag: 'aire maximale', text: '192 m², atteinte en $x = 12$ — moins que les 200 m² du sommet, jamais plus.' },
+          result: { tag: 'aire maximale', text: '192 m², atteinte en $x = 12$. C\'est moins que les 200 m² du sommet, jamais plus.' },
           illustration: {
             // A(x) = −2x² + 40x : sommet (10 ; 200) hors de [12 ; 20[, A(12) = 192, A(20) = 0 (exclu).
             kind: 'curvePlot',
@@ -1535,21 +1560,21 @@ export const fonctionSecondDegre: ChapterContent = {
             xAxisLabel: 'x (m)',
             yAxisLabel: 'aire (m²)',
             caption:
-              'Domaine de validité [12 ; 20[ (zone verte) : la courbe y descend tout du long. Le ' +
-              'sommet x = 10 est hors du domaine, l\'optimum réel est à la borne x = 12 : 192 m².',
+              'Domaine de validité [12 ; 20[ (zone verte) : la courbe y descend tout du long. Le sommet x = 10 ' +
+              'est hors du domaine. L\'optimum réel est donc à la borne x = 12 : 192 m².',
           },
         },
         {
           kind: 'exemple',
           badge: 'trajectoire — hauteur maximale',
           formula:
-            'Un ballon est lancé depuis 25 m de haut ; sa hauteur (en m) après t secondes vaut ' +
-            '$h(t) = -5t^2 + 20t + 25$, pour $t \\in [0\\,;\\,5]$. Quelle hauteur maximale atteint-il, et quand ?',
+            'Un ballon est lancé depuis 25 m de haut. Après t secondes, sa hauteur (en m) vaut $h(t) = -5t^2 ' +
+            '+ 20t + 25$, pour $t \\in [0\\,;\\,5]$. Quelle hauteur maximale atteint-il, et quand ?',
           steps: [
             { tag: 'abscisse du sommet', text: '$t_S = -\\dfrac{20}{2\\cdot(-5)} = 2$, qui appartient au domaine' },
             { tag: 'ordonnée du sommet', text: '$h(2) = -20 + 40 + 25 = 45$' },
           ],
-          result: { tag: 'résultat', text: '45 m, au bout de 2 s. Quand touche-t-il le sol ? Il faut résoudre $h(t) = 0$ : c\'est l\'objet de [[4e/equations-inequations-second-degre#resoudre]].' },
+          result: { tag: 'résultat', text: '45 m, au bout de 2 s. Quand touche-t-il le sol ? Il faut résoudre $h(t) = 0$ : c\'est le sujet de [[4e/equations-inequations-second-degre#resoudre]].' },
           illustration: {
             // h(t) = −5t² + 20t + 25 sur [0 ; 5] : départ (0 ; 25), sommet (2 ; 45), sol en t = 5.
             kind: 'curvePlot',
@@ -1573,9 +1598,9 @@ export const fonctionSecondDegre: ChapterContent = {
           tag: 'optimisation-enclos-widget',
           label: 'Manipule toi-même — chercher l\'optimum',
           caption:
-            'Fais varier la largeur, le prix ou le temps et observe la grandeur à optimiser ' +
-            'sur la scène et sur la courbe. Le maximum est au sommet… sauf si le sommet ' +
-            'sort du domaine : restreins le domaine et vois l\'optimum glisser à la borne.',
+            'Fais varier la largeur, le prix ou le temps. Observe la grandeur à optimiser sur la scène et sur ' +
+            'la courbe. Le maximum est au sommet… sauf si le sommet sort du domaine. Réduis le domaine et ' +
+            'regarde l\'optimum glisser à la borne.',
         },
         {
           kind: 'application',
@@ -1596,27 +1621,26 @@ export const fonctionSecondDegre: ChapterContent = {
               xAxisLabel: 'prix (€)',
               yAxisLabel: 'revenu (€)',
               caption:
-                'Exemple avec une demande $q(p)=80-2p$ : le revenu $R(p)=p(80-2p)=-2p^2+80p$ ' +
-                'culmine à $p=20\\,€$ (revenu de 800 €). À 10 € comme à 30 € — deux prix très ' +
-                'différents de part et d\'autre du sommet — le revenu retombe au même niveau' +
-                '(600 €) : s\'éloigner du sommet dans un sens ou dans l\'autre coûte toujours.',
+                'Exemple avec une demande $q(p)=80-2p$ : c\'est le nombre d\'objets vendus au prix p. Le revenu ' +
+                '$R(p)=p(80-2p)=-2p^2+80p$ est le plus haut à $p=20\\,€$ (revenu de 800 €). À 10 € comme à 30 €, ' +
+                'le revenu retombe au même niveau (600 €). Ces deux prix sont pourtant très différents, de chaque ' +
+                'côté du sommet. S\'éloigner du sommet, dans un sens ou dans l\'autre, coûte toujours.',
             },
           ],
           text:
-            'Une entreprise qui baisse son prix de vente attire plus de clients, mais gagne ' +
-            'moins par vente — et inversement si elle l\'augmente. Si le nombre d\'acheteurs ' +
-            'varie de façon linéaire avec le prix, le revenu total (prix × quantité vendue) ' +
-            'est une fonction du second degré du prix, exactement comme l\'aire de l\'enclos ' +
-            'ci-dessus était une fonction de sa largeur. Trouver le prix qui maximise ce ' +
-            'revenu revient donc à trouver le sommet de cette parabole — la même démarche que ' +
-            'tu viens d\'utiliser, appliquée cette fois à une décision commerciale plutôt ' +
-            'qu\'à un aménagement de terrain. Au-delà de ce sommet, chaque euro de prix ' +
-            'supplémentaire fait perdre plus de clients qu\'il n\'en rapporte.',
+            'Une entreprise qui baisse son prix de vente attire plus de clients, mais gagne moins sur chaque ' +
+            'vente. Et c\'est l\'inverse si elle augmente son prix. Supposons que le nombre d\'acheteurs soit ' +
+            'une fonction du premier degré du prix. Alors le revenu total (prix × quantité vendue) est une ' +
+            'fonction du second degré du prix. C\'est exactement comme l\'aire de l\'enclos, qui était une ' +
+            'fonction de sa largeur. Trouver le prix qui donne le plus grand revenu revient donc à trouver le ' +
+            'sommet de cette parabole. C\'est la même démarche que pour l\'enclos, appliquée cette fois à une ' +
+            'décision commerciale. Au-delà de ce sommet, chaque euro de plus fait perdre plus de clients ' +
+            'qu\'il n\'en rapporte.',
           domaines: ['Économie', 'Gestion'],
         },
         {
           kind: 'entrainement',
-          title: "Problèmes d'optimisation",
+          title: 'Problèmes d\'optimisation',
           generatorId: 'gen55',
           description: [
             'Modélise une grandeur du second degré à partir d’une histoire (aire, revenu, ' +
@@ -1629,10 +1653,10 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une situation concrète peut aussi demander **quand** une grandeur atteint ou dépasse ' +
-            'un seuil : on résout alors une équation ou une inéquation du second degré. C\'est ' +
-            'l\'objet de [[4e/equations-inequations-second-degre#contexte]], une fois les méthodes ' +
-            'de résolution vues.',
+            'Une situation concrète peut aussi demander **quand** une grandeur atteint ou dépasse un seuil, ' +
+            'une valeur fixée. On résout alors une équation ou une inéquation du second degré. Une inéquation ' +
+            'ressemble à une équation, mais avec <, >, ≤ ou ≥ à la place de =. Tu l\'apprendras dans ' +
+            '[[4e/equations-inequations-second-degre#contexte]], une fois les méthodes de résolution vues.',
         },
       ],
     },
@@ -1640,11 +1664,12 @@ export const fonctionSecondDegre: ChapterContent = {
       id: 'revision',
       number: 4,
       title: 'Révision — vrai ou faux',
-      kicker: '350 affirmations, 10 thèmes, tout le chapitre en révision transversale',
+      kicker: '350 affirmations, 10 thèmes, tout le chapitre à réviser',
       titreCourt: 'Révision : vrai ou faux',
       partie: 'S\'en servir, puis réviser',
       essentiel: [
-        'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes de 35 affirmations, dans l\'ordre des 3 parties : un seul essai par question, la justification est toujours donnée.',
+        'Le quiz vrai/faux reprend tout le chapitre en 10 thèmes de 35 affirmations, dans l\'ordre des 3 ' +
+        'parties. Tu as un seul essai par question, et la justification est toujours donnée.',
       ],
       enTroisPhrases: [
         'Ce point reprend tout le chapitre sur la fonction du second degré.',
@@ -1660,41 +1685,40 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            '350 affirmations. 10 thèmes de 35, dans l\'ordre des 3 parties de ce chapitre : ' +
-            'coefficients et allure, lecture de a, b et c sur un graphique, tableau de valeurs et ' +
-            'différences secondes, zéros par factorisation, domaine, image et tableaux (section 1) ; ' +
-            'transformations, forme canonique et sommet, compléter le carré, trois écritures et ' +
-            'retrouver l\'équation (section 2) ; optimisation (section 3). Les équations et ' +
-            'inéquations en contexte sont révisées dans le quiz de [[4e/equations-inequations-second-degre#revision]]. Un seul essai par question. La ' +
-            'justification est toujours donnée.',
+            '350 affirmations, en 10 thèmes de 35, dans l\'ordre des 3 parties du chapitre. Point 1 : ' +
+            'coefficients et allure, lecture de a, b et c sur un graphique, tableau de valeurs et différences ' +
+            'secondes. Toujours au point 1 : zéros par factorisation, domaine, image et tableaux. Point 2 : ' +
+            'transformations, forme canonique et sommet, compléter le carré, trois écritures, retrouver ' +
+            'l\'équation. Point 3 : optimisation. Les équations et inéquations en contexte sont révisées dans ' +
+            'le quiz de [[4e/equations-inequations-second-degre#revision]]. Tu as un seul essai par question. ' +
+            'La justification est toujours donnée.',
         },
         {
           kind: 'astuce',
           text:
-            'Aucune affirmation ne demande de formule générale pour les zéros : tu ne l\'as pas ' +
-            'encore vue à ce stade ! Tous les zéros s\'obtiennent par factorisation, ou en ' +
-            'réfléchissant à la position du sommet.',
+            'Aucune affirmation ne demande de formule générale pour les zéros. Tu ne l\'as pas encore vue ! ' +
+            'Tous les zéros s\'obtiennent en factorisant, ou en réfléchissant à la place du sommet.',
         },
         {
           kind: 'entrainement',
           title: 'La fonction du second degré — quiz vrai/faux',
           generatorId: 'gen60',
           description: [
-            'Choisis un thème et teste-toi : 350 affirmations pré-écrites, une seule tentative ' +
-              'par question, justification toujours révélée.',
+            'Choisis un thème et teste-toi sur 350 affirmations déjà écrites. Tu as un seul essai par ' +
+              'question, et la justification est toujours montrée.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 60. Quiz vrai/faux — La fonction du second degré »',
         },
         {
           kind: 'entrainement',
-          title: "Détective d'erreurs : fonction du second degré",
+          title: 'Détective d\'erreurs : fonction du second degré',
           generatorId: 'gen127',
           description: [
-            'Un élève a cherché un sommet, une forme canonique, une image ou un maximum, et une ' +
-              'ligne de sa copie est fausse : trouve-la, nomme l\'erreur (b recopié sans son signe, ' +
-              '« − » de la formule oublié, nombre non multiplié par a, (x + 2)² lu S(2 ; …), image ' +
-              'avec l\'abscisse du sommet, sommet hors du domaine…), puis donne le résultat correct.',
+            'Un élève a cherché un sommet, une forme canonique, une image ou un maximum. Une ligne de sa ' +
+              'copie est fausse : trouve-la et nomme l\'erreur. Par exemple : b recopié sans son signe, « − » ' +
+              'de la formule oublié, nombre non multiplié par a. Ou encore : (x + 2)² lu S(2 ; …), image avec ' +
+              'l\'abscisse du sommet, sommet hors du domaine… Puis donne le résultat correct.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 127. Détective d\'erreurs : fonction du second degré »',
@@ -1793,9 +1817,9 @@ export const fonctionSecondDegre: ChapterContent = {
       '**Lire et reconnaître** — sur un graphique : $a$ par l\'ouverture, $c = f(0)$, $b$ par la ' +
         'position de l\'axe et le signe de $a$. Dans un tableau de valeurs ($x$ de 1 en 1) : ' +
         'différences secondes constantes, égales à $2a$.',
-      '**Sommet et axe** — $S(x_S\\,;\\,y_S)$ est le point extrémal, $x=x_S$ son axe de ' +
-        'symétrie. $x_S = -\\dfrac{b}{2a}$, $y_S = f(x_S)$. Deux points de même hauteur suffisent aussi ' +
-        'à le retrouver par leur milieu.',
+      '**Sommet et axe** — $S(x_S\\,;\\,y_S)$ est le point le plus bas ou le plus haut, $x=x_S$ son axe ' +
+        'de symétrie. $x_S = -\\dfrac{b}{2a}$, $y_S = f(x_S)$. Deux points de même hauteur suffisent ' +
+        'aussi à le retrouver par leur milieu.',
       '**Domaine et image** — $\\operatorname{dom} f = \\mathbb{R}$, toujours. ' +
         '$\\operatorname{im} f = [y_S\\,;\\,{+\\infty}[$ si $a>0$, $]{-\\infty}\\,;\\,y_S]$ si $a<0$.',
       '**Zéros et signe** — 0, 1 ou 2 racines réelles. Entre les racines : signe opposé à $a$. À ' +
@@ -1811,13 +1835,13 @@ export const fonctionSecondDegre: ChapterContent = {
     ],
     checklist: {
       items: [
-        "Ai-je développé l'expression, avant de dire que c'est bien une fonction du second degré ?",
+        'Ai-je développé l\'expression, avant de dire que c\'est bien une fonction du second degré ?',
         'Ai-je vérifié le signe de $a$, avant de parler de minimum ou de maximum ?',
         'Pour lire le signe de $b$ sur un graphique, ai-je tenu compte du signe de $a$ ?',
         'Dans $a(x+2)^2-1$, ai-je bien lu $x_S = -2$, et non $2$ ?',
         'En complétant le carré, ai-je bien redistribué $a$ sur le terme sorti de la parenthèse ?',
-        'En contexte, ai-je vérifié que le sommet (ou la borne retenue) est dans le domaine de ' +
-          'validité réel — pas seulement dans le domaine mathématique ?',
+        'En contexte, ai-je vérifié le domaine de validité réel, et pas seulement le domaine mathématique ' +
+          '? Le sommet (ou la borne choisie) doit y être.',
       ],
     },
     forward:
@@ -1825,4 +1849,5 @@ export const fonctionSecondDegre: ChapterContent = {
       'second degré. Une formule générale y donne les zéros, même quand la factorisation ' +
       'directe n\'est pas évidente.',
   },
+  lexique: lexiqueFonctionSecondDegre,
 }
