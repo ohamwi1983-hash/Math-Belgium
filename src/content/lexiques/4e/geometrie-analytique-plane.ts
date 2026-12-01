@@ -1,0 +1,360 @@
+import type { MotDuCours } from '../../types'
+
+/**
+ * « Mots du cours » du chapitre 4e « Géométrie analytique plane » (français simple, 01/12/2026). Définitions
+ * SIMPLES (1 ou 2 phrases courtes), exemples tirés du chapitre quand c'est possible, `etape` = section où le mot
+ * est expliqué (bouton « Revoir le point n »). Voir `.claude/rules/content-authoring.md`, « Français simple et
+ * mots du cours ». Pas de « déterminant » en 4e : « critère de colinéarité ».
+ */
+export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
+  // Point 1 : point et vecteur directeur
+  {
+    mot: 'vecteur directeur',
+    formes: ['vecteurs directeurs'],
+    definition: 'Une flèche non nulle posée sur la droite : elle donne sa direction.',
+    exemple: 'La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'colinéaires',
+    formes: ['colinéaire'],
+    definition: 'Deux vecteurs colinéaires ont la même direction : l\'un est un multiple de l\'autre.',
+    exemple: '$\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ et $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ sont colinéaires.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'critère de colinéarité',
+    definition: 'Le calcul qui dit si deux vecteurs sont colinéaires : les produits en croix sont égaux.',
+    exemple: '$x_u \\cdot y_v - y_u \\cdot x_v = 0$.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'équation vectorielle',
+    definition: 'L\'égalité $\\vec{AM} = t \\cdot \\vec{u}$ : M est sur la droite quand $\\vec{AM}$ est un multiple du vecteur directeur.',
+    exemple: 'Chaque valeur de t donne un point M de la droite.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'paramètre',
+    formes: ['paramètres'],
+    definition: 'Un nombre qui peut varier, comme t dans une équation paramétrique ou m dans une famille de droites.',
+    exemple: 'Avec t = 0, on obtient le point de départ ; avec t = 1, un second point.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'paramétrique',
+    formes: ['paramétriques', 'forme paramétrique'],
+    definition: 'Une écriture de la droite où x et y dépendent tous les deux d\'un même paramètre t.',
+    exemple: '$\\begin{cases} x = 1+2t \\\\ y = 1+t \\end{cases}$',
+    etape: 'reperer',
+  },
+  {
+    mot: 'implicite',
+    formes: ['forme implicite'],
+    definition: 'L\'écriture $ax + by + c = 0$ : tout est du même côté du signe =. Elle existe pour toutes les droites.',
+    exemple: '$x - 2y + 1 = 0$.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'explicite',
+    formes: ['explicites', 'forme explicite'],
+    definition: 'Une écriture où une lettre est seule d\'un côté du signe =.',
+    exemple: '$y = \\frac{1}{2}x + \\frac{1}{2}$ (explicite en y), $x = 2y - 1$ (explicite en x).',
+    etape: 'reperer',
+  },
+  {
+    mot: 'vecteur normal',
+    formes: ['vecteurs normaux'],
+    definition: 'Un vecteur perpendiculaire à la droite. Pour $ax + by + c = 0$, c\'est $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$.',
+    exemple: 'La droite $4x - 3y - 1 = 0$ a pour vecteur normal $\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}$.',
+    etape: 'reperer',
+  },
+  {
+    mot: 'orthogonal',
+    formes: ['orthogonaux', 'orthogonale', 'orthogonales', 'orthogonalité'],
+    definition: 'À angle droit. Deux vecteurs orthogonaux sont perpendiculaires.',
+    exemple: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ et $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$ sont orthogonaux.',
+    etape: 'reperer',
+  },
+  // Point 2 : lire et tracer
+  {
+    mot: 'abscisse',
+    formes: ['abscisses'],
+    definition: 'La première coordonnée d\'un point : sa position de gauche à droite.',
+    exemple: 'Le point (3 ; 2) a pour abscisse 3.',
+    etape: 'lire-tracer',
+  },
+  {
+    mot: 'ordonnée',
+    formes: ['ordonnées'],
+    definition: 'La deuxième coordonnée d\'un point : sa hauteur.',
+    exemple: 'Le point (3 ; 2) a pour ordonnée 2.',
+    etape: 'lire-tracer',
+  },
+  {
+    mot: 'forme primitive',
+    definition: 'Le vecteur directeur avec les plus petits nombres entiers possibles : on divise ses composantes par leur PGCD.',
+    exemple: 'La forme primitive de $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ est $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$.',
+    etape: 'lire-tracer',
+  },
+  {
+    mot: 'PGCD',
+    definition: 'Le plus grand commun diviseur : le plus grand nombre qui divise deux nombres.',
+    exemple: 'Le PGCD de 4 et 2 est 2.',
+    etape: 'lire-tracer',
+  },
+  // Point 3 : pente et angle
+  {
+    mot: 'pente',
+    formes: ['pentes'],
+    definition: 'De combien la droite monte (ou descend) quand on avance de 1 vers la droite.',
+    exemple: 'La droite $y = 2x - 3$ a pour pente 2.',
+    etape: 'caracteristiques',
+  },
+  {
+    mot: 'ordonnée à l\'origine',
+    definition: 'La valeur de y où la droite coupe l\'axe Oy, donc pour x = 0.',
+    exemple: 'La droite $y = \\sqrt{3}\\,x + 2$ a pour ordonnée à l\'origine 2.',
+    etape: 'caracteristiques',
+  },
+  {
+    mot: 'obtus',
+    definition: 'Un angle obtus est plus grand qu\'un angle droit (entre 90° et 180°).',
+    exemple: 'Une pente négative donne un angle obtus avec Ox, comme 135°.',
+    etape: 'caracteristiques',
+  },
+  {
+    mot: 'demi-axe positif',
+    formes: ['demi-axe'],
+    definition: 'La moitié d\'un axe, du côté des nombres positifs.',
+    exemple: 'L\'angle avec Ox se mesure à partir du demi-axe positif de Ox.',
+    etape: 'caracteristiques',
+  },
+  // Point 4 : parallèles et perpendiculaires
+  {
+    mot: 'produit scalaire',
+    definition: 'On multiplie les premières composantes, puis les deuxièmes, et on additionne. Il est nul quand les vecteurs sont orthogonaux.',
+    exemple: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix} = 2 - 2 = 0$.',
+    etape: 'relations',
+  },
+  // Point 5 : intersection
+  {
+    mot: 'sécantes',
+    formes: ['sécante'],
+    definition: 'Deux droites sécantes se coupent en un seul point.',
+    exemple: '$x - 2y + 1 = 0$ et $2x + y - 5 = 0$ se coupent en $\\left(\\frac{9}{5}\\,;\\frac{7}{5}\\right)$.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'confondues',
+    formes: ['confondue'],
+    definition: 'Deux droites confondues sont la même droite : elles ont tous leurs points en commun.',
+    exemple: '$2x - 4y + 2 = 0$ et $x - 2y + 1 = 0$ sont confondues.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'parallèles distinctes',
+    definition: 'Deux droites qui ont la même direction mais aucun point commun.',
+    exemple: '$x - 2y + 1 = 0$ et $x - 2y + 5 = 0$.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'système',
+    formes: ['systèmes'],
+    definition: 'Deux équations qu\'on doit vérifier en même temps.',
+    exemple: 'Le point commun de deux droites est la solution du système de leurs deux équations.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'substitution',
+    definition: 'On isole une inconnue dans une équation, puis on la remplace dans l\'autre.',
+    exemple: '$x = 2y - 1$, remplacé dans $2x + y - 5 = 0$.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'combinaison linéaire',
+    formes: ['combinaisons linéaires'],
+    definition: 'On additionne des multiples des deux équations pour faire disparaître une inconnue.',
+    exemple: 'Multiplier une équation par 2, puis la soustraire de l\'autre.',
+    etape: 'intersection',
+  },
+  {
+    mot: 'trajectoire',
+    formes: ['trajectoires'],
+    definition: 'Le chemin suivi par un objet qui se déplace (un mobile).',
+    exemple: 'Deux trajectoires peuvent se croiser sans que les mobiles se rencontrent.',
+    etape: 'intersection',
+  },
+  // Point 6 : distance
+  {
+    mot: 'norme',
+    definition: 'La longueur d\'un vecteur.',
+    exemple: '$\\|\\vec{CH}\\| = \\sqrt{8^2+6^2} = 10$.',
+    etape: 'distance',
+  },
+  {
+    mot: 'pied',
+    formes: ['pied de la perpendiculaire'],
+    definition: 'Le point où la perpendiculaire touche la droite.',
+    exemple: 'La perpendiculaire à d par C(−7 ; 7) a pour pied H(1 ; 1).',
+    etape: 'distance',
+  },
+  {
+    mot: 'projeté orthogonal',
+    formes: ['projeté'],
+    definition: 'Le pied de la perpendiculaire à une droite, menée par un point.',
+    exemple: 'H(1 ; 1) est le projeté orthogonal de A(3 ; 3) sur la droite $x + y - 2 = 0$.',
+    etape: 'distance',
+  },
+  {
+    mot: 'symétrique',
+    formes: ['symétriques'],
+    definition: 'Le symétrique A′ de A par rapport à une droite est le point tel que le projeté H soit le milieu de [AA′].',
+    exemple: 'Le symétrique de A(3 ; 3) par rapport à $x + y - 2 = 0$ est A′(−1 ; −1).',
+    etape: 'distance',
+  },
+  {
+    mot: 'médiatrice',
+    formes: ['médiatrices'],
+    definition: 'La droite perpendiculaire à un segment, en son milieu. Ses points sont à égale distance des deux bouts.',
+    exemple: 'La médiatrice de [AB], avec A(1 ; 2) et B(5 ; 4), est $2x + y - 9 = 0$.',
+    etape: 'distance',
+  },
+  {
+    mot: 'hauteur',
+    formes: ['hauteurs'],
+    definition: 'Dans un triangle, la droite qui passe par un sommet et qui est perpendiculaire au côté opposé.',
+    exemple: 'Dans le triangle A(0 ; 0), B(6 ; 0), C(2 ; 4), la hauteur issue de A est $x - y = 0$.',
+    etape: 'distance',
+    pasDans: ['la hauteur où', 'sa hauteur'],
+  },
+  {
+    mot: 'médiane',
+    formes: ['médianes'],
+    definition: 'Dans un triangle, la droite qui relie un sommet au milieu du côté opposé.',
+    exemple: 'La médiane issue de A passe par A et par le milieu M de [BC].',
+    etape: 'distance',
+    pasDans: ['parallèle médiane'],
+  },
+  {
+    mot: 'point de concours',
+    definition: 'Le point où trois droites se coupent toutes.',
+    exemple: 'Les trois hauteurs d\'un triangle ont un point de concours : l\'orthocentre.',
+    etape: 'distance',
+  },
+  {
+    mot: 'orthocentre',
+    definition: 'Le point où se coupent les trois hauteurs d\'un triangle.',
+    exemple: 'L\'orthocentre du triangle A(0 ; 0), B(6 ; 0), C(2 ; 4) est H(2 ; 2).',
+    etape: 'distance',
+  },
+  {
+    mot: 'centre de gravité',
+    definition: 'Le point où se coupent les trois médianes d\'un triangle. Ses coordonnées sont les moyennes de celles des sommets.',
+    exemple: '$x_G = \\dfrac{x_A+x_B+x_C}{3}$.',
+    etape: 'distance',
+  },
+  // Point 7 : lieu géométrique
+  {
+    mot: 'lieu géométrique',
+    formes: ['lieux géométriques', 'lieu', 'lieux'],
+    definition: 'L\'ensemble de tous les points qui ont une même propriété, et d\'eux seuls.',
+    exemple: 'Les points à 5 m d\'un arbre forment un cercle autour de l\'arbre.',
+    etape: 'notion-lieu',
+    pasDans: ['au lieu de'],
+  },
+  {
+    mot: 'équidistant',
+    formes: ['équidistants', 'équidistante', 'équidistantes', 'équidistance'],
+    definition: 'À la même distance de deux choses.',
+    exemple: 'Les points équidistants de A et de B forment la médiatrice de [AB].',
+    etape: 'notion-lieu',
+  },
+  {
+    mot: 'réunion',
+    definition: 'Deux ensembles pris ensemble : tout ce qui est dans l\'un ou dans l\'autre.',
+    exemple: 'Les points à la distance r d\'une droite forment la réunion de deux parallèles.',
+    etape: 'notion-lieu',
+  },
+  // Point 8 : cercle
+  {
+    mot: 'tangente',
+    formes: ['tangentes', 'tangent'],
+    definition: 'Une droite qui touche une courbe en un point, sans la traverser.',
+    exemple: 'La tangente au cercle $(x-1)^2+(y-1)^2=25$ en P(4 ; 5) est $3x + 4y - 32 = 0$.',
+    etape: 'cercle',
+  },
+  {
+    mot: 'compléter le carré',
+    formes: [
+      'compléter les carrés', 'complète le carré', 'complète les carrés', 'complètes le carré',
+      'complété le carré', 'complété les carrés',
+    ],
+    definition: 'Réécrire un morceau comme $x^2 + Dx$ sous la forme d\'un carré, moins un nombre.',
+    exemple: '$x^2 - 4x = (x-2)^2 - 4$.',
+    etape: 'cercle',
+  },
+  {
+    mot: 'trilatération',
+    definition: 'Trouver une position grâce à ses distances à plusieurs points connus : des cercles qui se coupent.',
+    exemple: 'Le GPS de ton téléphone utilise la trilatération.',
+    etape: 'cercle',
+  },
+  // Point 9 : parabole
+  {
+    mot: 'parabole',
+    formes: ['paraboles'],
+    definition: 'L\'ensemble des points à égale distance d\'un point (le foyer) et d\'une droite (la directrice).',
+    exemple: 'La parabole $(x-1)^2 = 8(y+1)$, de sommet S(1 ; −1) et de foyer F(1 ; 1).',
+    etape: 'parabole',
+  },
+  {
+    mot: 'foyer',
+    formes: ['foyers'],
+    definition: 'Le point fixe qui sert à définir une parabole. Les rayons parallèles à l\'axe s\'y rassemblent.',
+    exemple: 'La parabole $y = \\dfrac{x^2}{4}$ a pour foyer F(0 ; 1).',
+    etape: 'parabole',
+  },
+  {
+    mot: 'directrice',
+    formes: ['directrices'],
+    definition: 'La droite fixe qui sert à définir une parabole.',
+    exemple: 'La parabole $y = \\dfrac{x^2}{4}$ a pour directrice la droite $y = -1$.',
+    etape: 'parabole',
+  },
+  {
+    mot: 'sommet',
+    formes: ['sommets'],
+    definition: 'Pour une parabole : le point le plus bas ou le plus haut, à mi-chemin entre le foyer et la directrice. Pour un triangle : un de ses trois coins.',
+    exemple: 'La parabole $(y-3)^2 = 4(x+1)$ a pour sommet S(−1 ; 3).',
+    etape: 'parabole',
+  },
+  {
+    mot: 'axe de la parabole',
+    formes: ['axe d\'une parabole'],
+    definition: 'La droite qui passe par le foyer et le sommet : elle coupe la parabole en deux moitiés pareilles.',
+    exemple: 'Pour $x^2 = 4y$, l\'axe de la parabole est l\'axe Oy.',
+    etape: 'parabole',
+  },
+  {
+    mot: 'signé',
+    formes: ['signée'],
+    definition: 'Un nombre signé peut être positif ou négatif, et son signe a un sens.',
+    exemple: 'Si p est négatif, la parabole d\'axe vertical s\'ouvre vers le bas.',
+    etape: 'parabole',
+  },
+  {
+    mot: 'translation',
+    definition: 'Un glissement de la figure, sans la tourner ni changer sa taille.',
+    exemple: 'Déplacer le sommet de l\'origine vers S(1 ; −1).',
+    etape: 'parabole',
+  },
+  // Point 10 : intersection de deux lieux
+  {
+    mot: 'racine double',
+    formes: ['solution double'],
+    definition: 'Une seule solution d\'une équation du second degré, qui compte deux fois. Elle signale une tangente.',
+    exemple: '$(x-2)^2 = 0$ a la racine double $x = 2$.',
+    etape: 'lieux',
+  },
+]
