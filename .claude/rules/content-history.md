@@ -7136,3 +7136,47 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
   47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
   (2 / 5 points, paquet de 20 cartes).
+
+- **6e (6h), Chapitre 7 — Analyse combinatoire** (`analyse-combinatoire`) : **français simple + mots du cours**
+  (01/12/2026, dernier lot « les 11 chapitres restants »). Mesures avant → après (`controle-lisibilite`) : 14,7 → 10,2 mots
+  par phrase ; phrases de plus de 20 mots 26,5 % (185 / 698) → 0 % (0 / 1 092) ; plus de 25 mots 15,9 % → 0 % (aucune
+  exception) ; plus de 35 mots 3,9 % → 0 % ; mots de manuel 20 → 0 ; 10 261 → 11 145 mots (+ 8,6 %). Textes seulement
+  (`structure.mjs` : mêmes ids, 271 unités, blocs, cartes, figures, ateliers, champs non textuels, formules bloc par bloc ;
+  nombres ajoutés seulement « 1 » (« on remplace les deux lettres par 1 »), « 3 » (facteur 3 du président), « 0 » (premier
+  chiffre « n'est pas 0 », « plus grandes que 0 », terme « pas égal à 0 »), « 1er dé, 2e dé » (triplet ordonné) ; retirés « 2 » (« entre 2 cas ») et « 3 ordres de grandeur » d'une
+  légende). Aucun écart non textuel : labels (même « choisir ET ordonner », « Retour au § 1 », clés d'énoncés), badges,
+  `tag`, kickers, titres, formulaire, synthèse et `enTroisPhrases` inchangés.
+- Choix : « § 1 / 3 / 4 / 5 / 6 », « cette section », « la section suivante » → « point n », « ce point », « le point
+  suivant » ; « c'est-à-dire » → « autrement dit » ou deux-points ; « quelconque(s) » → « n'importe quel », « qui relient
+  2 sommets » ; « strictement » → « plus grandes que 0 », « même plus » ; « consécutifs » → « qui ne se suivent pas » ;
+  « explicitement » → « clairement » ; « cependant » → « mais » ; « audacieuse » → « hardie » ; « membre de gauche / droite »
+  → « côté gauche / droit de l'égalité » ; « approximation » → « valeur approchée » (sous-titre du point 3 compris) ;
+  « lorsque » → « quand » ; « à proportion constante » → « en gardant le même rapport » ; « réflexions » (collier) →
+  « retournements » ; « distinct(s) » → « tous différents » (gardé une fois, expliqué) ; « partition » → « décomposition »
+  (sommes de dés) ou « classement en catégories » (mains de poker) ; « monômes » → « termes » ; « réordonnancements »,
+  « déterminé », « équivalentes », « coïncident », « isolément », « rigoureusement », « négligeables », « d'office »,
+  « se décline », « puiser dans le pool », « fictive », « statut », « privilégiées », « prélève », « par force brute »
+  remplacés ; justifications des démonstrations « … — **raison** » → phrase à part « Raison : **…**. » ou « C'est la
+  **…**. » ; majuscules d'insistance du texte (IDENTITÉ, ÉGALES) → gras minuscule. Ajouts d'explication courts : principe
+  multiplicatif et « étapes indépendantes », arrangement, combinaison, groupement, dénombrement, polygone convexe,
+  diagonale, permutation circulaire, retournement, arrangement / combinaison avec répétition, groupe nommé, répartition
+  multinomiale, permutation avec répétition, complément, séquence et composition (ADN), indépendants, exclusif, disjoints,
+  discernable / indiscernable, équiprobable, issue, couple indissociable, inclusion-exclusion (point 2) ; binôme, terme,
+  développement, coefficient, coefficient binomial, rang, triangle de Pascal, symétrique, identité, sous-ensemble, terme
+  indépendant (point 3) ; triplet ordonné, décomposition (point 4) ; population, succès, échec, sans / avec remise,
+  événement, séquence, composition, « défectueuses » (point 5) ; épreuve, loi binomiale, distribution, seuil (point 6).
+- **Lexique** : `src/content/lexiques/6e-6h/analyse-combinatoire.ts`, 54 mots (dénombrement … espérance) ; thème
+  `combinatoire` ajouté à la fin de `vocabulaire-cours.json` (31 mots, lois hypergéométrique et binomiale, sans / avec
+  remise, épreuve, équiprobable compris) ; le chapitre déclare `combinatoire`. « binôme » seul n'est PAS au lexique (le
+  point 2 parle de binômes d'élèves) : seulement « binôme de Newton » (forme « formule du binôme »). Formes longues pour
+  départager (« arrangement avec répétition », « combinaison avec répétition », « permutation simple / avec répétition /
+  circulaire », « coefficient binomial », « terme général », « terme indépendant » avant « arrangement », « combinaison »,
+  « permutation », « coefficient », « terme », « indépendant »). `pasDans` pour « symétrie » (« cas symétriques », « une
+  symétrie de plus », « axe de symétrie ») et « événement » (« un seul événement », poignée de main). « séquence » et
+  « composition » sont expliquées dès le point 2 (ADN), renvoyées au point 5. Outils : dossier de travail
+  `fs-analyse-combinatoire/` (`dump.mjs`, `appliquer.mjs`, `rep.py`, `structure.mjs`, `mes.mjs`, `audit-combinatoire.mjs`,
+  `verif-combinatoire.mjs`). Vérifié (build de production, « Pré-rendu statique : 26 pages »,
+  paquet principal 4,08 Mio, Playwright, iPhone 13) au point 2 : 26 mots soulignés, aucun dans un titre, une formule, un
+  gras, une légende ou un tableau, bulle « disjoint » ouverte, 54 mots dans Réviser, 0 erreur console, `scrollWidth` =
+  largeur, progression d'un élève conservée (1 / 6 points, cartes `idSection:indice`). « équiprobable » n'est jamais
+  souligné au point 2 (toujours en gras là où il est défini) : il l'est au point 5.
