@@ -6797,3 +6797,32 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   « lieu » (au lieu de) ; « sommet » défini pour la parabole et pour le triangle. Vérifié (build de production,
   Playwright, iPhone 13) aux points 1, 4 et 9 — mots soulignés, bulle « produit scalaire » ouverte, 50 mots dans
   Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (3 / 11 points).
+
+- **4e, Chapitre 1 — La fonction du second degré** (`fonction-second-degre`) : **français simple + mots du cours**
+  (01/12/2026, lot des 6 chapitres de 4e restants). Mesures avant → après (`controle-lisibilite`) : 12,0 → 9,3 mots
+  par phrase ; phrases de plus de 20 mots 15,0 % (65 / 433) → 0,2 % (1 / 625, une légende de figure de 23 mots) ;
+  plus de 25 mots 9,0 % → 0 % (aucune exception) ; plus de 35 mots 3,0 % → 0 % ; mots de manuel 13 → 0
+  (« optimum » gardé : expliqué au point 3 et au lexique) ; 5 203 → 5 814 mots (+ 12 % : beaucoup de mots du cours
+  expliqués sur place). Textes seulement (`structure.mjs` : mêmes ids, blocs, cartes, figures, ateliers, formules bloc
+  par bloc ; seul écart non textuel voulu : `kicker` du point 4 « … tout le chapitre à réviser », « transversale »
+  retiré). Badges, labels et `tag` d'exemples inchangés ; `enTroisPhrases` inchangés.
+- Choix : « section n » → « point n » (intuition du sommet, démonstration de la forme canonique, image, révision) ;
+  « projectile » → « objet lancé » ; « point culminant » → « un point plus haut que tous les autres » ;
+  « uniformément réparti », « tablier », « pylônes », « dimensionner » expliqués ou remplacés (pont suspendu) ;
+  « varie de façon linéaire » → « est une fonction du premier degré du prix » ; « point extrémal » (synthèse) → « le
+  point le plus bas ou le plus haut » ; « du même corpus mathématique » → « de la même époque » (comme la légende de la
+  photo) ; incises « — … — » coupées partout. Ajouts d'explication courts : premier degré, pente, terme / terme
+  constant, coefficients, développer, valeur absolue |a|, abscisse, axe de symétrie (dès la méthode des trois
+  lectures, avant le sous-titre « Sommet et axe de symétrie »), accroissement / différences premières et secondes,
+  « pas de 1 », démontrer, mettre en évidence, domaine, image (ensemble des valeurs), racines, factoriser / facteur,
+  zéro double, tableau de signes, **tableau de variation** (croissante / décroissante : rien ne l'expliquait,
+  phrase ajoutée au paragraphe du zéro double, juste avant les tableaux), transformation, translation, symétrie
+  SOX, rapport EV / CV, forme développée, carré parfait, cunéiforme, base 60, demande q(p), optimum, modéliser,
+  variable, grandeur, sommet théorique, borne, monotone, seuil, inéquation. Thème de vocabulaire `parabole` ajouté à
+  `vocabulaire-cours.json` (16 mots : fonction du second degré … optimum) ; le chapitre déclare `fonctions` et
+  `parabole`.
+- **Lexique** : `src/content/lexiques/4e/fonction-second-degre.ts`, 51 mots (fonction du premier degré … inéquation) ;
+  `pasDans` pour « sommet » (sommet de la montagne, grimpe vers un sommet), « racine » (racine carrée), « second
+  degré » (équation(s) / inéquation du second degré). « image » y désigne l'ensemble des valeurs (im f), comme dans
+  ce chapitre. Vérifié (build de production, Playwright) : iPhone 13 au point 1 — mots soulignés, bulle ouverte,
+  51 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur.

@@ -15,6 +15,11 @@
       "chapitre": "4e/geometrie-analytique-plane",
       "themes": ["geometrie-analytique"],
       "exceptions": []
+    },
+    {
+      "chapitre": "4e/fonction-second-degre",
+      "themes": ["fonctions", "parabole"],
+      "exceptions": []
     }
   ]
 }
