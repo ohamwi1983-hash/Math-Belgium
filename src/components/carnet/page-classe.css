@@ -1,0 +1,159 @@
+/* ---------- page d'UNE classe : proposition A « Aujourd'hui d'abord » (01/12/2026) ----------
+ * Importé par `PageClasse.tsx` (après `carnet.css` et `agenda.css`, chargés par `CarnetPage`). Jetons du site
+ * seulement (clair / sombre / thèmes « Aa » suivent) ; cibles ≥ 44 px ; rien de plus large que 390 px.
+ * Téléphone : une colonne (Aujourd'hui, À surveiller, quatre blocs). Contenu ≥ 820 px : deux colonnes — à
+ * gauche Aujourd'hui puis « Où en est la classe », à droite À surveiller puis les trois autres blocs. */
+
+.pc { container-type: inline-size; container-name: pc; gap: 14px; }
+
+/* ---------- en-tête court ---------- */
+.pc-ariane { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.pc-ariane ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font: 600 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.pc-ariane li + li::before { content: '›'; margin-right: 8px; color: var(--ink-faint); }
+.pc-ariane a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; }
+.pc-ariane a:hover { color: var(--accent-ink); text-decoration: underline; }
+.pc-ariane a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pc-reperes { margin: 0; font: 600 0.82rem var(--sans); color: var(--ink-soft); }
+
+.pc-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: -6px; }
+.pc-tete-texte { min-width: 0; }
+.pc-nom { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 clamp(1.6rem, 1.3rem + 1vw, 1.9rem)/1.1 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
+.pc-nom .carnet-point { width: 13px; height: 13px; }
+.pc-meta { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.9rem; overflow-wrap: anywhere; }
+.pc-pastille {
+  display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; padding: 1px 9px; border-radius: 999px;
+  background: var(--surface-2); color: var(--ink-soft); font: 600 0.8rem var(--sans);
+}
+.pc-pastille.ok { background: var(--good-soft); color: var(--good); }
+.pc-plus { flex: none; }
+.carnet-bouton-plus { min-height: 44px; padding: 8px 14px; font-weight: 600; }
+.pc-plus .carnet-menu-liste { min-width: 270px; max-width: calc(100vw - 32px); }
+.carnet-menu-liste li.separe { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line-soft); }
+.carnet-menu-liste button:has(.carnet-menu-pastille) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.carnet-menu-pastille { flex: none; font: 600 0.75rem var(--sans); color: var(--ink-soft); }
+.pc-avis { margin: 0; }
+
+/* ---------- grille ---------- */
+.pc-grille { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pc-grille > * { min-width: 0; }
+@container pc (min-width: 820px) {
+  .pc-grille {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 18px; row-gap: 12px; align-items: start;
+  }
+  .pc-g-jour { grid-column: 1; grid-row: 1; }
+  .pc-g-ou { grid-column: 1; grid-row: 2 / span 4; }
+  .pc-g-surv { grid-column: 2; grid-row: 1; }
+  .pc-g-eval { grid-column: 2; grid-row: 2; }
+  .pc-g-diff { grid-column: 2; grid-row: 3; }
+  .pc-g-heures { grid-column: 2; grid-row: 4; }
+}
+
+/* ---------- liens soulignés (≥ 44 px) ---------- */
+.pc-lien {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  color: var(--accent-ink); font: 600 0.92rem var(--sans); text-decoration: underline; text-underline-offset: 3px; text-align: left;
+}
+.pc-lien:hover { color: var(--ink); }
+.pc-lien:focus-visible, .pc-surv-ligne:focus-visible, .pc-bascule button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pc-liens, .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pc-actions .carnet-bouton { min-height: 44px; }
+
+/* ---------- carte « Aujourd'hui » ---------- */
+.pc-jour { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.pc-jour.a-noter { border: 2px solid var(--accent); }
+.pc-jour-quand { margin: 0; font: 600 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.pc-jour-titre { margin: 4px 0; font: 600 1.15rem/1.25 var(--serif); color: var(--ink); }
+.pc-jour-texte { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.9rem; }
+.pc-jour-texte b { color: var(--ink); }
+.pc-jour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.pc-jour-actions .carnet-bouton { min-height: 48px; }
+.pc-jour-principal { font-size: 0.95rem; padding: 10px 20px; }
+@container pc (max-width: 559px) {
+  .pc-jour-actions .pc-jour-principal { flex: 1 1 100%; }
+}
+
+/* ---------- « À surveiller » ---------- */
+.pc-surv-titre { margin: 0 0 6px; font: 600 0.75rem var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+.pc-surv-liste { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
+.pc-surv-liste li + li { border-top: 1px solid var(--line-soft); }
+.pc-surv-ligne {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) 14px; gap: 10px; align-items: center; min-height: 56px; padding: 8px 12px;
+  color: var(--ink); text-decoration: none; font-size: 0.88rem;
+}
+.pc-surv-ligne:hover { background: var(--surface-2); }
+.pc-surv-ligne:focus-visible { outline-offset: -2px; }
+.pc-surv-texte { min-width: 0; overflow-wrap: anywhere; }
+.pc-surv-texte b { display: block; font-size: 0.92rem; }
+.pc-surv-detail { display: block; color: var(--ink-soft); font-size: 0.82rem; }
+.pc-surv-vide { margin: 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 14px; color: var(--ink-soft); font-size: 0.88rem; }
+.pc-chevron { color: var(--ink-faint); font-size: 1.1rem; }
+.pc-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font: 700 0.85rem var(--sans); }
+.pc-ico.devoir { background: var(--attn-soft); color: var(--attn); }
+.pc-ico.evaluation { background: var(--plan-soft); color: var(--plan-ink); }
+.pc-ico.difficulte { background: var(--accent-soft); color: var(--accent-ink); }
+.pc-ico.remise { width: auto; min-width: 30px; padding: 0 4px; background: var(--sky-soft); color: var(--sky-ink); font-size: 0.75rem; }
+.pc-rappel { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--attn-soft); color: var(--attn); font: 600 0.75rem var(--sans); white-space: nowrap; }
+
+/* ---------- blocs repliables ---------- */
+.pc-bloc { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; min-width: 0; scroll-margin-top: 16px; }
+.pc-bloc-titre { margin: 0; font: inherit; }
+.pc-bloc-tete {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 18px; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 14px;
+  border: 0; border-radius: 14px; background: none; color: var(--ink); text-align: left; cursor: pointer;
+}
+.pc-bloc.ouvert > .pc-bloc-titre .pc-bloc-tete { border-bottom: 1px solid var(--line-soft); border-radius: 14px 14px 0 0; }
+.pc-bloc-tete:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pc-bloc-nom { font: 600 1.05rem/1.2 var(--serif); }
+.pc-bloc-resume { justify-self: end; color: var(--ink-soft); font: 400 0.82rem var(--sans); text-align: right; overflow-wrap: anywhere; }
+.pc-bloc-fleche { display: inline-flex; color: var(--ink-faint); transition: transform 0.15s ease; }
+.pc-bloc.ouvert .pc-bloc-fleche { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .pc-bloc-fleche { transition: none; } }
+.pc-bloc-contenu { padding: 12px 14px 14px; min-width: 0; container-type: inline-size; container-name: pcbloc; }
+.pc-mini-barre { display: inline-block; width: 64px; height: 7px; margin-left: 8px; vertical-align: middle; border-radius: 4px; background: var(--line-soft); overflow: hidden; }
+.pc-mini-barre > span { display: block; height: 100%; border-radius: 4px; background: var(--c); }
+
+/* La carte « Difficultés signalées » garde son contenu ; seul son cadre se fond dans le bloc, et sa mise en page suit
+ * la largeur DU BLOC (colonne de droite sur ordinateur) plutôt que celle de l'écran. */
+.pc-bloc .cqc { margin: 0; padding: 0; border: 0; background: none; }
+@container pcbloc (max-width: 640px) {
+  .cqc-ligne { grid-template-columns: minmax(0, 1fr) auto; }
+  .cqc-repartition { grid-column: 1 / -1; grid-row: 2; }
+}
+/* Heures de cours : chiffres et détail l'un sous l'autre dans un bloc étroit. */
+@container pcbloc (max-width: 700px) {
+  .pc-bloc .agenda-classe-cartes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- « Où en est la classe » ---------- */
+.pc-ou { display: flex; flex-direction: column; gap: 12px; }
+.pc-bascule { display: inline-flex; align-self: flex-start; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.pc-bascule button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink-soft); font: 600 0.88rem var(--sans); cursor: pointer; }
+.pc-bascule button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.pc-bascule button:focus-visible { outline-offset: -3px; }
+.pc-ou[data-vue="seances"] .pc-ou-points, .pc-ou[data-vue="points"] .pc-ou-seances { display: none; }
+.pc-ou-seances-mot { display: none; }
+.pc-ou-seances { display: flex; flex-direction: column; gap: 4px; }
+.pc-ou-bas { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.pc-ou-bas .carnet-comparer select { min-height: 44px; }
+.pc-ou-bas .carnet-details-discret > summary { min-height: 44px; display: flex; align-items: center; }
+.pc-bloquent { display: block; font: 600 0.78rem var(--sans); color: var(--accent-ink); }
+.pc-ou .compte-bouton-lien.pc-lien { align-self: flex-start; }
+@container pc (min-width: 600px) {
+  .pc-bascule { display: none; }
+  .pc-ou[data-vue] .pc-ou-points, .pc-ou[data-vue] .pc-ou-seances { display: flex; }
+  .pc-ou-points { padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
+  .pc-ou-seances-mot { display: inline; }
+}
+
+/* ---------- « Évaluations et devoirs » ---------- */
+.pc-evals { display: flex; flex-direction: column; gap: 12px; }
+.pc-evals .agenda-a-venir { margin: 0; }
+.pc-remise { text-decoration: none; color: var(--ink); }
+.pc-matiere { padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface-2); font-size: 0.9rem; }
+.pc-matiere-titre { margin: 0 0 2px; font: 600 0.92rem var(--sans); color: var(--ink); }
+.pc-matiere-resume { margin: 0; color: var(--ink); }
+.pc-matiere .compte-vide, .pc-matiere .compte-aide { margin: 0; }
+.pc-matiere-date { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.pc-matiere-date[hidden] { display: none; }
+.pc-matiere-date input[type="date"] { min-height: 44px; }

@@ -52,14 +52,17 @@ export function heuresClasse(classe: Classe, ctx: ContexteAgenda, periodes: Peri
 }
 
 /** Page d'une classe (maquette « Classe : compteur d'heures ») : deux grands chiffres, détail ligne
- * par ligne jusqu'à la prochaine remise, et « À venir pour la classe ». */
-export function CompteurClasse({ classe, maintenant }: { classe: Classe; maintenant: Date }) {
+ * par ligne jusqu'à la prochaine remise, et « À venir pour la classe ». `sansAVenir` (page de la classe
+ * refondue le 01/12/2026) : les heures seules — « À venir » et « + Événement » vivent dans le bloc
+ * « Évaluations et devoirs ». */
+export function CompteurClasse({ classe, maintenant, sansAVenir = false }: { classe: Classe; maintenant: Date; sansAVenir?: boolean }) {
   const id = useId()
   const ctx = useCarnet()
   const a = ctx.ctxAgenda
   const r = useMemo(() => (a ? heuresClasse(classe, a, ctx.agenda.periodes, maintenant) : null), [a, classe, ctx.agenda.periodes, maintenant])
   if (!ctx.agenda.actif || !a || !r) return null
   const hebdo = horaireHebdo(classe.id, a.grilles, a.cases)
+  if (sansAVenir && hebdo.heures === 0) return null
   const aujourdhui = dateIso(maintenant)
   const aVenir = aVenirPourClasse(classe, ctx.agenda.evenements, aujourdhui).slice(0, 8)
   const detail = r.versRemise
@@ -115,7 +118,7 @@ export function CompteurClasse({ classe, maintenant }: { classe: Classe; mainten
                         <strong>
                           Prévues du {dateCourteJour(aujourdhui)} au {dateCourteJour(jusqua)}
                         </strong>
-                        <span className="agenda-ligne-detail">d’après ton horaire</span>
+                        <span className="agenda-ligne-detail">d’après votre horaire</span>
                       </span>
                       <span className="agenda-ligne-h">{c.prevues} h</span>
                     </li>
@@ -124,7 +127,7 @@ export function CompteurClasse({ classe, maintenant }: { classe: Classe; mainten
                         <span>
                           <button type="button" className="agenda-lien-evenement" onClick={() => ctx.ouvrirEvenement(l.evenement)}>
                             {titreEvenement(l.evenement)}
-                            {l.accompagne ? ' (tu accompagnes)' : ''}
+                            {l.accompagne ? ' (vous accompagnez)' : ''}
                           </button>
                           <span className="agenda-ligne-detail">{l.detail}</span>
                         </span>
@@ -143,6 +146,7 @@ export function CompteurClasse({ classe, maintenant }: { classe: Classe; mainten
             {!r.remise && <InvitationPeriodes />}
           </div>
         )}
+        {!sansAVenir && (
         <div className="agenda-a-venir">
           <h4 className="agenda-surtitre">À venir pour la {classe.nom}</h4>
           {aVenir.length === 0 ? (
@@ -158,12 +162,13 @@ export function CompteurClasse({ classe, maintenant }: { classe: Classe; mainten
             + Événement pour la {classe.nom}
           </button>
         </div>
+        )}
       </div>
     </section>
   )
 }
 
-function LigneAVenir({ e, classe, aujourdhui }: { e: Evenement; classe: Classe; aujourdhui: string }) {
+export function LigneAVenir({ e, classe, aujourdhui }: { e: Evenement; classe: Classe; aujourdhui: string }) {
   const ctx = useCarnet()
   const av = e.type === 'interrogation' ? avertissementsInterro({ date: e.du, ecoleId: classe.ecole_id, periodes: ctx.agenda.periodes, evenements: ctx.agenda.evenements, seuil: ctx.agenda.seuil, aujourdhui }) : []
   const suite =

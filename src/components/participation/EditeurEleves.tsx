@@ -109,7 +109,7 @@ export function EditeurEleves({ classeId, onChange, titre = true }: { classeId: 
             <span className="eleves-ok">
               ✓ {n} {numeros ? 'numéros' : `prénom${n > 1 ? 's' : ''}`} · gardés sur cet appareil seulement
             </span>{' '}
-            <span className="eleves-aide">jamais envoyés au site ; sur un autre appareil, recolle la liste.</span>
+            <span className="eleves-aide">jamais envoyés au site ; sur un autre appareil, recollez la liste.</span>
           </>
         ) : (
           <span className="eleves-aide">Aucune liste sur cet appareil. Tapés ou collés, un par ligne ou séparés par des virgules.</span>

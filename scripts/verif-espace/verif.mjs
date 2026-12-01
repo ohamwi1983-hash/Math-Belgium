@@ -204,9 +204,15 @@ async function parcoursComplet(browser, { mobile, sombre }) {
     verifier(vu, `fiche ouverte depuis ${quoi}`)
     await page.keyboard.press('Escape')
   }
+  // Page de la classe (01/12/2026) : « À surveiller » mène à la fiche ; `#evaluation` ouvre « Évaluations et devoirs ».
   await aller(page, `/carnet/classe/${C6B}`, '.carnet-vue-classe')
-  await page.locator('.agenda-a-venir-ligne', { hasText: 'Interro' }).first().click()
-  verifier(await page.waitForSelector('.carnet-panneau.feuille', { timeout: 8000 }).then(() => true, () => false), 'fiche ouverte depuis la page de la classe')
+  await page.locator(`.pc-surv-ligne[href*="fiche=${ev.id}"]`).first().click()
+  verifier(await page.waitForSelector('.carnet-panneau.feuille', { timeout: 8000 }).then(() => true, () => false), 'fiche ouverte depuis « À surveiller » de la page de la classe')
+  await page.keyboard.press('Escape')
+  await aller(page, '/carnet/semaine', '.carnet-vue-semaine')
+  await aller(page, `/carnet/classe/${C6B}#evaluation`, '#evaluation .agenda-a-venir-ligne')
+  await page.locator('#evaluation .agenda-a-venir-ligne', { hasText: 'Interro' }).first().click()
+  verifier(await page.waitForSelector('.carnet-panneau.feuille', { timeout: 8000 }).then(() => true, () => false), 'fiche ouverte depuis « Évaluations et devoirs » de la page de la classe (#evaluation)')
   await page.keyboard.press('Escape')
   await aller(page, '/carnet/semaine', '.carnet-vue-semaine')
   await page.locator('button[aria-label="Semaine suivante"]').click()

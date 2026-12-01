@@ -55,12 +55,12 @@ export function ActionsSeance({ seance, menuSeul = false, avecOuvrir = false }: 
       </div>
       {copie === 'ok' && (
         <p className="compte-message carnet-copie" role="status">
-          Copié : colle-le dans Smartschool (journal de classe ou message).
+          Copié : collez-le dans Smartschool (journal de classe ou message).
         </p>
       )}
       {copie === 'echec' && (
         <div className="carnet-copie" role="status">
-          <p className="compte-aide">Copie automatique impossible sur cet appareil : sélectionne le texte ci-dessous et copie-le.</p>
+          <p className="compte-aide">Copie automatique impossible sur cet appareil : sélectionnez le texte ci-dessous et copiez-le.</p>
           <textarea className="carnet-texte-copie" readOnly rows={8} value={texte} onFocus={(e) => e.currentTarget.select()} aria-label="Texte pour Smartschool" />
         </div>
       )}
@@ -106,7 +106,7 @@ export function CarteSeance({ seance, compacte = false, titreId }: { seance: Sea
           <span className="carnet-date">{dateAbregee(seance.date_seance)}</span>
           {r.horaire && <span className="carnet-horaire"> · {r.horaire}</span>}
           {' · '}
-          {r.chapitre ? r.chapitre.titre : `Chapitre retiré du site (${seance.chapitre})`}
+          {r.chapitre ? `Ch. ${r.chapitre.repere} — ${r.chapitre.titre}` : `Chapitre retiré du site (${seance.chapitre})`}
           {r.parties.map((p) => (
             <Link key={p.url + p.texte} className="carnet-sec" to={lienSection(p.url)}>
               {p.texte}
@@ -166,7 +166,7 @@ export function CarteSeance({ seance, compacte = false, titreId }: { seance: Sea
       )}
       {r.remarque && (
         <p className="carnet-seance-detail carnet-texte-libre carnet-remarque">
-          <strong>Remarque (pour toi seulement) :</strong> {r.remarque}
+          <strong>Remarque (pour vous seulement) :</strong> {r.remarque}
         </p>
       )}
       <ActionsSeance seance={seance} />
