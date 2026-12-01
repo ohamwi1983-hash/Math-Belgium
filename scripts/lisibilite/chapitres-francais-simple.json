@@ -50,6 +50,11 @@
       "chapitre": "5e-4h/fonctions-composees",
       "themes": ["fonctions", "composition"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/trigonometrie",
+      "themes": ["trigonometrie", "trigonometrie-radians"],
+      "exceptions": []
     }
   ]
 }

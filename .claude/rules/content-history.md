@@ -6997,3 +6997,41 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   partout). « asymptote » et « tangente » sans `etape` (citées dans le chapeau, la suite et un « Le sais-tu ? »).
   Vérifié (build de production, Playwright) au point 2 sur iPhone 13 : mots soulignés, bulle « étage » ouverte, 54 mots
   dans Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (2 / 5 points).
+
+- **5e (4h), Chapitre 2 — Trigonométrie** (`trigonometrie`) : **français simple + mots du cours** (01/12/2026, lot des
+  6 chapitres de 5e (4h)). Mesures avant → après (`controle-lisibilite`) : 13,1 → 9,9 mots par phrase ; phrases de plus
+  de 20 mots 18,3 % (127 / 693) → 0 % (0 / 993) ; plus de 25 mots 9,5 % → 0 % (aucune exception) ; plus de 35 mots
+  3,5 % → 0 % ; mots de manuel 15 → 0 (« quelconque » gardé dans « triangle quelconque », au lexique) ; 9 067 → 9 801
+  mots (+ 8 %). Textes seulement (`structure.mjs` : mêmes ids, 213 unités, blocs, cartes, figures, ateliers, formules
+  bloc par bloc). Seul écart non textuel voulu : étiquette « Attention — le piège central de ce point » (point 6,
+  ex-« de cette section »). Nombres : « 4 » de « vu en 4e » retirés (3 fois), « point 4 » ajouté (renvoi au tableau des
+  valeurs exactes, point 7). Badges, labels d'exemples, `tag`, `enTroisPhrases` et cartes « Teste-toi » (nombre, clés)
+  inchangés.
+- Choix : chapitre autonome (« vue en 4e », « Depuis la 4e », « que tu as résolue en 4e » retirés ; loi des cosinus et loi
+  des sinus réexpliquées en une phrase ; « En 6e » de la synthèse gardé : annonce vers la suite) ; « section précédente »,
+  « cette section » → « point précédent », « ce point » ; « les deux membres », « second membre », « membre à membre » →
+  « côtés de l'égalité », « le nombre du côté droit », « côté par côté » ; « consécutifs » → « qui se suivent » ;
+  « intercepte » → « découpe sur le cercle » ; « arbitraire », « aires élémentaires », « pavent le plan », « angle inclus »
+  (→ « angle compris », mot du cours), « équidistante », « diamétralement opposés », « l'arc complémentaire » (→ « l'arc du
+  bas » : « complémentaire » garde le sens d'angles complémentaires), « tranche » (→ « permet de choisir »),
+  « injecte », « localisée », « c'est-à-dire », « explicitement », « ainsi que », « seule ambiguïté » remplacés ;
+  « translatée » → « déplacée » (gardé entre guillemets quand c'est le mot d'un énoncé). Ajouts d'explication courts :
+  circonférence, polygone régulier / inscrit / circonscrit, arc, isocèle, secteur (part de pizza), proportionnelle
+  (point 1) ; figure composée, segment d'un polygone (point 2) ; corde, segment circulaire, loi des cosinus, angle
+  compris, obtus, triangle quelconque, loi des sinus, triangulation, théodolite (point 3) ; sinusoïde, repère orthonormé,
+  sens positif, abscisse / ordonnée, angle aigu, quadrant, paramètre, paire / impaire, argument, oscillations, mettre en
+  évidence (point 4) ; ligne moyenne, sens de variation, réticule (point 5) ; extremum (point 6) ; équation
+  trigonométrique, valeur remarquable, famille de solutions, réunion, angles complémentaires, changement de variable
+  (point 7) ; périodique, modèle, condition initiale, nacelle, système, seuil, inéquation, latitude, équinoxe, solstice
+  (point 8). **Correction d'exactitude** (point 1) : Archimède a doublé le nombre de côtés « quatre fois »
+  (6 → 12 → 24 → 48 → 96), et non « six fois ».
+- **Lexique** : `src/content/lexiques/5e-4h/trigonometrie.ts`, 56 mots (radian … inéquation) ; thème `trigonometrie`
+  réutilisé et nouveau thème `trigonometrie-radians` ajouté à la fin de `vocabulaire-cours.json` (22 mots : radian, arc,
+  secteur, segment circulaire, corde, angle au centre, polygones inscrit / circonscrit, point image, fonction sinusoïdale,
+  amplitude, pulsation, déphasage, décalages horizontal / vertical, fréquence, ligne moyenne, extremum, famille de
+  solutions, arcsin, condition initiale) — volontairement séparé de `trigonometrie` pour ne pas rendre obligatoires ces
+  mots au lexique de la 4e « Cercle trigonométrique ». Forme « quelconque » rattachée à « triangle quelconque » (mot de la
+  liste noire gardé comme vrai mot du cours).
+  Vérifié (build de production, 26 pages pré-rendues, paquet principal 4,19 Mo, Playwright) au point 4 : iPhone 13, 34 mots
+  soulignés visibles (aucun dans un titre, une formule, un tableau ou un bouton), bulle « pulsation » ouverte, 56 mots dans
+  Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (3 / 8 points, paquet de 30 cartes).

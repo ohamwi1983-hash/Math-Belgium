@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueTrigonometrie } from '../../lexiques/5e-4h/trigonometrie'
 
 const PI = Math.PI
 
@@ -22,12 +23,10 @@ export const trigonometrie: ChapterContent = {
   title: 'Trigonométrie',
   slug: 'trigonometrie',
   lede:
-    "On change d'unité pour mesurer les angles : le radian remplace le degré. Le cercle " +
-    "trigonométrique devient ton outil de référence pour résoudre des équations et des " +
-    'problèmes de géométrie. Les fonctions sinus et cosinus prennent ensuite une forme ' +
-    'paramétrée — amplitude, période, déphasage, décalage vertical. Tu peux alors modéliser ' +
-    "de vrais phénomènes périodiques : la hauteur d'une nacelle de grande roue, une marée, " +
-    'une tension électrique.',
+    "On change d'unité pour mesurer les angles : le radian remplace le degré. " +
+    "Le cercle trigonométrique devient ton outil principal pour résoudre des équations et des problèmes de géométrie. " +
+    "Ensuite, les fonctions sinus et cosinus reçoivent des réglages : amplitude, période, déphasage, décalage vertical. " +
+    "Tu peux alors décrire de vrais phénomènes qui se répètent. Par exemple : la hauteur d'une nacelle (une cabine) de grande roue, une marée, une tension électrique.",
 
   sections: [
     {
@@ -39,7 +38,8 @@ export const trigonometrie: ChapterContent = {
       partie: 'Arcs, secteurs et aires',
       essentiel: [
         'Archimède encadre π entre deux polygones réguliers à n côtés : $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$, avec $\\alpha = 180°/n$.',
-        '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.',
+        "Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon. 360° valent $2\\pi$ radians. " +
+        "$\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.",
         'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$ : θ toujours en **radians**.',
       ],
       enTroisPhrases: [
@@ -60,13 +60,15 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Le nombre π, c'est le rapport constant entre la circonférence d'un cercle et son " +
-            'diamètre. Mais comment trouver sa valeur sans instrument de mesure ? Dans ' +
-            "l'Antiquité, **Archimède** (3e siècle av. J.-C.) a eu une idée : encadrer le " +
-            'cercle entre deux polygones réguliers à $n$ côtés. Un polygone **inscrit** (à ' +
-            "l'intérieur du cercle, ses sommets touchent le cercle) et un polygone " +
-            "**circonscrit** (à l'extérieur, ses côtés touchent le cercle). Le périmètre du " +
-            'cercle est forcément entre les deux.',
+            "Le nombre π est le rapport entre la circonférence d'un cercle (son périmètre) et son diamètre. " +
+            "Ce rapport est le même pour tous les cercles. " +
+            "Mais comment trouver sa valeur sans instrument de mesure ? " +
+            "Dans l'Antiquité, **Archimède** (3e siècle av. J.-C.) a eu une idée. " +
+            "Il a encadré le cercle entre deux polygones réguliers à $n$ côtés. " +
+            "Un polygone régulier a tous ses côtés égaux et tous ses angles égaux. " +
+            "Le polygone **inscrit** est à l'intérieur du cercle : ses sommets touchent le cercle. " +
+            "Le polygone **circonscrit** est à l'extérieur : ses côtés touchent le cercle. " +
+            "Le périmètre du cercle est forcément entre les deux.",
         },
         {
           kind: 'illustration',
@@ -115,35 +117,34 @@ export const trigonometrie: ChapterContent = {
             ],
             caption:
               'hexagone inscrit (côté AB, en vert) et hexagone circonscrit (côté DE, tangent en F, ' +
-              'en accent) — le périmètre du cercle est encadré entre les deux',
+              'en accent). Le périmètre du cercle est encadré entre les deux',
           },
         },
         {
           kind: 'para',
           text:
-            'Pour un polygone régulier à $n$ côtés construit autour d\'un cercle de rayon $r$, ' +
-            'chaque côté est vu du centre C sous un **angle au centre** de $360°/n$ (l\'angle ' +
-            'au sommet du triangle isocèle CAB). Sa **moitié**, $\\alpha = 180°/n$, est l\'angle ' +
-            'en C du triangle rectangle CHB (H, milieu de [AB]) : c\'est elle qui intervient ' +
-            'dans les calculs. Le côté du polygone **inscrit** vaut ' +
-            '$|AB| = 2r\\sin\\alpha$ et le côté du polygone **circonscrit** (tangent au cercle en ' +
-            'F) vaut $|DE| = 2r\\tan\\alpha$. En multipliant par $n$ et en comparant au périmètre ' +
-            'du cercle $2\\pi r$ :',
+            "Prends un polygone régulier à $n$ côtés, construit autour d'un cercle de rayon $r$. " +
+            "Depuis le centre C, chaque côté est vu sous un **angle au centre** de $360°/n$. " +
+            "C'est l'angle au sommet du triangle isocèle CAB (un triangle qui a deux côtés égaux). " +
+            "Sa **moitié**, $\\alpha = 180°/n$, est l'angle en C du triangle rectangle CHB. " +
+            "Ici, H est le milieu de [AB]. C'est cette moitié qui sert dans les calculs. " +
+            "Le côté du polygone **inscrit** vaut $|AB| = 2r\\sin\\alpha$. " +
+            "Le côté du polygone **circonscrit** touche le cercle en F ; il vaut $|DE| = 2r\\tan\\alpha$. " +
+            "On multiplie par $n$ et on compare au périmètre du cercle, $2\\pi r$ :",
         },
         {
           kind: 'rappel',
           label: "Rappel — encadrement de π par les polygones d'Archimède",
           items: [
-            '$n \\cdot 2r\\sin\\alpha \\leq 2\\pi r \\leq n \\cdot 2r\\tan\\alpha$, soit, après ' +
-              'simplification par $2r$ : $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$ avec ' +
-              '$\\alpha = 180°/n$.',
+            "$n \\cdot 2r\\sin\\alpha \\leq 2\\pi r \\leq n \\cdot 2r\\tan\\alpha$. " +
+            "On simplifie par $2r$ : $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$, avec $\\alpha = 180°/n$.",
           ],
         },
         {
           kind: 'para',
           text:
-            "Plus $n$ est grand, plus les deux polygones se rapprochent du cercle. Et plus " +
-            "l'encadrement se resserre :",
+            "Plus $n$ est grand, plus les deux polygones se rapprochent du cercle. " +
+            "Et plus l'encadrement de π se resserre :",
         },
         {
           kind: 'featureTable',
@@ -157,28 +158,31 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Archimède est parti d'un hexagone ($n=6$). Il a doublé le nombre de côtés six " +
-            "fois, jusqu'à un polygone à 96 côtés. Il a obtenu l'encadrement historique " +
-            '$3 + \\frac{10}{71} < \\pi < 3 + \\frac{1}{7}$, soit environ $3{,}1408 < \\pi < ' +
-            "3{,}1429$. Un résultat trouvé sans aucune calculatrice, juste avec de la " +
-            'géométrie !',
+            "Archimède est parti d'un hexagone ($n=6$). " +
+            "Il a doublé le nombre de côtés quatre fois, jusqu'à un polygone à 96 côtés. " +
+            "Il a obtenu l'encadrement historique $3 + \\frac{10}{71} < \\pi < 3 + \\frac{1}{7}$. " +
+            "Cela fait environ $3{,}1408 < \\pi < 3{,}1429$. " +
+            "Un résultat trouvé sans aucune calculatrice, juste avec de la géométrie !",
         },
         {
           kind: 'atelier',
           tag: 'archimede-widget',
           label: 'Manipule toi-même — fais varier le nombre de côtés n',
           caption:
-            'Fais varier le nombre de côtés n, ou passe en mode doublement pour refaire la ' +
-            'démarche d\'Archimède : 6, 12, 24, 48 puis 96 côtés. Les périmètres inscrit ' +
-            '$n\\sin\\left(\\frac{\\pi}{n}\\right)$ et circonscrit $n\\tan\\left(\\frac{\\pi}{n}\\right)$ encadrent $\\pi$ de plus en plus près ; à 96 ' +
-            'côtés, Archimède obtenait $3 + \\dfrac{10}{71} < \\pi < 3 + \\dfrac{1}{7}$.',
+            "Fais varier le nombre de côtés n. " +
+            "Tu peux aussi passer en mode doublement pour refaire la démarche d'Archimède : 6, 12, 24, 48 puis 96 côtés. " +
+            "Les périmètres inscrit $n\\sin\\left(\\frac{\\pi}{n}\\right)$ et circonscrit $n\\tan\\left(\\frac{\\pi}{n}\\right)$ encadrent $\\pi$ de plus en plus près. " +
+            "À 96 côtés, Archimède obtenait $3 + \\dfrac{10}{71} < \\pi < 3 + \\dfrac{1}{7}$.",
         },
         {
           kind: 'entrainement',
           title: 'Encadrer π comme Archimède',
           generatorId: '5gen56',
           description: [
-            'Refais la démarche d\'Archimède avec un carré, un hexagone ou un autre polygone régulier : demi-angle au centre α, côtés 2r sin α et 2r tan α des polygones inscrit et circonscrit, encadrement n sin α ≤ π ≤ n tan α, puis doublement du nombre de côtés jusqu\'à la précision demandée (calculatrice en mode degré).',
+            "Refais la démarche d'Archimède avec un carré, un hexagone ou un autre polygone régulier. " +
+            "Calcule le demi-angle au centre α. Calcule ensuite les côtés 2r sin α et 2r tan α des polygones inscrit et circonscrit. " +
+            "Écris l'encadrement n sin α ≤ π ≤ n tan α. " +
+            "Double ensuite le nombre de côtés jusqu'à la précision demandée (calculatrice en mode degré).",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 56. Encadrer π comme Archimède »',
@@ -187,19 +191,21 @@ export const trigonometrie: ChapterContent = {
           kind: 'intuition',
           label: 'Pourquoi ne pas garder les degrés ?',
           text:
-            "Le degré est un choix arbitraire : 360, c'est à peu près le nombre de jours " +
-            "dans une année, rien de plus. Le radian, lui, vient directement du cercle. " +
-            "Imagine une ficelle de la longueur du rayon, posée sur le bord du cercle : " +
-            "l'angle qu'elle balaie, c'est exactement 1 radian. Pas de nombre choisi au " +
-            'hasard — juste le cercle lui-même qui sert de règle.',
+            "Le degré est un choix fait par les humains, sans raison mathématique. " +
+            "360, c'est à peu près le nombre de jours dans une année, rien de plus. " +
+            "Le radian, lui, vient directement du cercle. " +
+            "Imagine une ficelle aussi longue que le rayon, posée sur le bord du cercle. " +
+            "L'angle qu'elle couvre mesure exactement 1 radian. " +
+            "Pas de nombre choisi au hasard : le cercle lui-même sert de règle.",
         },
         {
           kind: 'para',
           text:
-            "Jusqu'ici, tu mesurais un angle en degrés. Le radian, c'est une autre unité, " +
-            "mieux adaptée au calcul. Un angle de $1$ radian, c'est l'angle au centre qui " +
-            "intercepte, sur un cercle, un arc de longueur égale au rayon. Le cercle complet " +
-            '(360°) correspond à $2\\pi$ radians.',
+            "Jusqu'ici, tu mesurais un angle en degrés. " +
+            "Le radian est une autre unité, mieux adaptée au calcul. " +
+            "Un arc, c'est un morceau du bord du cercle. " +
+            "Prends un angle au centre qui découpe sur le cercle un arc aussi long que le rayon. Cet angle mesure $1$ radian. " +
+            "Le cercle complet (360°) correspond à $2\\pi$ radians.",
         },
         {
           kind: 'rappel',
@@ -216,15 +222,16 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Un secteur d\'angle au centre $\\theta$ (en radians) est une part du disque. Le ' +
-                'tour complet mesure $2\\pi$ rad : le secteur représente donc la fraction ' +
-                '$\\dfrac{\\theta}{2\\pi}$ du disque, et son arc la même fraction du cercle.',
+                "Un **secteur** d'angle au centre $\\theta$ (en radians) est une part du disque, comme une part de pizza. " +
+                "Le tour complet mesure $2\\pi$ rad. " +
+                "Le secteur est donc la fraction $\\dfrac{\\theta}{2\\pi}$ du disque. " +
+                "Son arc est la même fraction du cercle.",
             },
             {
               kind: 'para',
               text:
-                'La longueur de l\'arc est proportionnelle à l\'angle : ' +
-                '$s = \\dfrac{\\theta}{2\\pi} \\times 2\\pi r = r\\theta$.',
+                "La longueur de l'arc grandit comme l'angle : elle est proportionnelle à l'angle. " +
+                "$s = \\dfrac{\\theta}{2\\pi} \\times 2\\pi r = r\\theta$.",
             },
             {
               kind: 'para',
@@ -235,9 +242,9 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Avec un angle en degrés, la fraction serait $\\dfrac{\\theta}{360}$ et on ' +
-                'obtiendrait $s = \\dfrac{\\pi r \\theta}{180}$ : une formule moins simple. C\'est ' +
-                'pour cela que $s = r\\theta$ et $A = \\frac{1}{2}r^2\\theta$ n\'acceptent que des radians.',
+                "Avec un angle en degrés, la fraction serait $\\dfrac{\\theta}{360}$. " +
+                "On obtiendrait $s = \\dfrac{\\pi r \\theta}{180}$ : une formule moins simple. " +
+                "C'est pour cela que $s = r\\theta$ et $A = \\frac{1}{2}r^2\\theta$ n'acceptent que des radians.",
             },
           ],
         },
@@ -245,11 +252,10 @@ export const trigonometrie: ChapterContent = {
           kind: 'attention',
           label: 'Attention — jamais de degrés dans les formules d\'arc et de secteur',
           text:
-            'Les formules $s = r\\theta$ (longueur d\'arc) et $A = \\frac{1}{2}r^2\\theta$ (aire de ' +
-            'secteur) utilisent **seulement** des angles en **radians** ! Un angle donné en ' +
-            'degrés ? Ta toute première étape, avant même de penser au rayon, c\'est de le ' +
-            'convertir en radians. Un θ laissé en degrés dans ces formules donne un résultat qui ' +
-            'ne veut rien dire.',
+            "Les formules $s = r\\theta$ (longueur d'arc) et $A = \\frac{1}{2}r^2\\theta$ (aire de secteur) utilisent **seulement** des angles en **radians** ! " +
+            "Un angle est donné en degrés ? " +
+            "Ta toute première étape est de le convertir en radians, avant même de penser au rayon. " +
+            "Avec un θ laissé en degrés, ces formules donnent un résultat qui ne veut rien dire.",
         },
         {
           kind: 'exemple',
@@ -298,10 +304,9 @@ export const trigonometrie: ChapterContent = {
           tag: 'radian-enroule-widget',
           label: 'Manipule toi-même : le radian, un rayon enroulé',
           caption:
-            'Fais grandir θ : le rayon r se reporte le long du cercle, un trait coloré par ' +
-            'radian. 1 rad, c\'est un arc de la longueur du rayon ; un tour complet en ' +
-            'contient 2π ≈ 6,28. L\'arc s = r·θ, l\'aire du secteur A = ½·r²·θ et l\'angle en ' +
-            'degrés s\'affichent en direct.',
+            "Fais grandir θ : le rayon r se reporte le long du cercle, un trait coloré par radian. " +
+            "1 rad, c'est un arc de la longueur du rayon. Un tour complet en contient 2π ≈ 6,28. " +
+            "L'arc s = r·θ, l'aire du secteur A = ½·r²·θ et l'angle en degrés s'affichent en direct.",
         },
         {
           kind: 'astuce',
@@ -334,7 +339,8 @@ export const trigonometrie: ChapterContent = {
       titreCourt: 'Figures composées',
       partie: 'Arcs, secteurs et aires',
       essentiel: [
-        'Une figure composée se découpe en triangles et en secteurs dont on connaît l\'aire ; on **additionne** ou on **soustrait** ces aires élémentaires.',
+        "Une figure composée se découpe en triangles et en secteurs dont on connaît l'aire. " +
+        "On **additionne** ou on **soustrait** les aires de ces morceaux.",
         'Un polygone régulier à n côtés inscrit dans un cercle donne n triangles isocèles d\'angle au centre $\\theta = \\dfrac{2\\pi}{n}$. Compte les côtés couverts par le secteur : sur trois côtés, son angle vaut $3 \\times \\dfrac{2\\pi}{n}$.',
         'Contrôle : l\'aire du cercle moins l\'aire du polygone vaut n fois l\'aire d\'un segment.',
       ],
@@ -353,11 +359,11 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une figure composée (polygone régulier inscrit dans un cercle, secteur accolé à ' +
-            'un triangle…) se traite toujours de la même façon. Tu la découpes en morceaux ' +
-            'simples — triangles, secteurs — dont tu connais déjà l\'aire. Puis tu ' +
-            '**additionnes** ou tu **soustrais** ces aires élémentaires, selon que les ' +
-            'morceaux s\'ajoutent ou se chevauchent.',
+            "Une **figure composée** est faite de plusieurs morceaux. Par exemple : un polygone régulier inscrit dans un cercle, ou un secteur collé à un triangle… " +
+            "Elle se traite toujours de la même façon. " +
+            "Tu la découpes en morceaux simples dont tu connais déjà l'aire : des triangles, des secteurs. " +
+            "Puis tu **additionnes** ou tu **soustrais** les aires de ces morceaux. " +
+            "Tu additionnes si les morceaux s'ajoutent, tu soustrais s'ils se chevauchent.",
         },
         {
           kind: 'rappel',
@@ -408,19 +414,18 @@ export const trigonometrie: ChapterContent = {
           kind: 'attention',
           label: "Attention — bien identifier l'angle du secteur demandé",
           text:
-            'L\'angle au centre d\'**un côté** du polygone vaut toujours $2\\pi/n$. Mais le ' +
-            'secteur dont on te demande l\'aire ne correspond pas forcément à un seul côté ! ' +
-            'S\'il s\'étend sur deux côtés consécutifs, son angle vaut $2 \\times 2\\pi/n$ — ' +
-            'pas $2\\pi/n$. Compte toujours, sur la figure, le nombre exact de côtés couverts ' +
-            'par le secteur, avant de calculer son angle. Ne suppose jamais que c\'est ' +
-            'automatiquement l\'angle élémentaire du polygone.',
+            "L'angle au centre d'**un côté** du polygone vaut toujours $2\\pi/n$. " +
+            "Mais le secteur demandé ne correspond pas forcément à un seul côté ! " +
+            "S'il s'étend sur deux côtés qui se suivent, son angle vaut $2 \\times 2\\pi/n$, et pas $2\\pi/n$. " +
+            "Avant de calculer son angle, compte toujours sur la figure le nombre exact de côtés couverts par le secteur. " +
+            "Ne suppose jamais que c'est l'angle d'un seul côté.",
         },
         {
           kind: 'exemple',
           badge: 'arc et secteur qui couvrent plusieurs côtés',
           formula:
-            'Un octogone régulier est inscrit dans un cercle de rayon $r = 6$ cm. Calcule la ' +
-            'longueur de l\'arc et l\'aire du secteur qui couvrent trois côtés consécutifs du polygone.',
+            "Un octogone régulier est inscrit dans un cercle de rayon $r = 6$ cm. " +
+            "Calcule la longueur de l'arc et l'aire du secteur qui couvrent trois côtés du polygone qui se suivent.",
           steps: [
             {
               tag: 'angle au centre — k côtés sur n : θ = k · 2π⁄n',
@@ -457,22 +462,22 @@ export const trigonometrie: ChapterContent = {
           kind: 'astuce',
           label: 'Astuce — vérifier par l\'aire totale',
           text:
-            'Une bonne façon de vérifier ce genre de résultat : l\'aire du cercle moins ' +
-            'l\'aire du polygone régulier doit valoir exactement $n$ fois l\'aire d\'un seul ' +
-            'segment. Ici, $6 \\times 1{,}45 \\approx 8{,}70$ cm². Compare avec ' +
-            '$\\pi r^2 - \\text{aire hexagone} = 16\\pi - 24\\sqrt{3} \\approx 50{,}27 - ' +
-            '41{,}57 \\approx 8{,}70$ cm² — ça correspond !',
+            "Voici une bonne façon de vérifier ce résultat. " +
+            "L'aire du cercle moins l'aire du polygone régulier doit valoir exactement $n$ fois l'aire d'un seul segment. " +
+            "Ce segment est la région entre un côté et son arc. " +
+            "Ici, $6 \\times 1{,}45 \\approx 8{,}70$ cm². " +
+            "Compare avec $\\pi r^2 - \\text{aire hexagone} = 16\\pi - 24\\sqrt{3} \\approx 50{,}27 - 41{,}57 \\approx 8{,}70$ cm² : ça correspond !",
         },
         {
           kind: 'atelier',
           tag: 'secteur-segment-widget',
           label: 'Manipule toi-même — secteur, triangle et segment en direct',
           caption:
-            'En mode polygone, $n$ fixe l\'angle au centre $\\theta = \\dfrac{2\\pi}{n}$ et la vérification par ' +
-            'l\'astuce ci-dessus (n × segment = cercle − polygone) s\'affiche ; en mode angle ' +
-            'libre, règle θ toi-même. Les aires du secteur, du triangle et du segment se ' +
-            'mettent à jour, et la corde est calculée par la loi des cosinus : AB² = r² + ' +
-            'r² − 2r²·cos θ.',
+            "En mode polygone, $n$ fixe l'angle au centre $\\theta = \\dfrac{2\\pi}{n}$. " +
+            "La vérification de l'astuce ci-dessus (n × segment = cercle − polygone) s'affiche aussi. " +
+            "En mode angle libre, règle θ toi-même. " +
+            "Les aires du secteur, du triangle et du segment se mettent à jour. " +
+            "La corde est calculée par la loi des cosinus : AB² = r² + r² − 2r²·cos θ.",
         },
         {
           kind: 'application',
@@ -494,22 +499,21 @@ export const trigonometrie: ChapterContent = {
               colorValueLabels: true,
               footnote: 'les 3 formes partagent le même périmètre de 6 cm',
               caption:
-                'À périmètre de cire égal (6 cm), les 3 seuls polygones réguliers qui pavent le ' +
-                "plan sans espace vide n'enferment pas la même aire — l'hexagone gagne : plus de " +
-                'surface de stockage pour la même quantité de cire.',
+                "Voici les 3 seuls polygones réguliers qui couvrent le plan sans laisser de trou. Ils ont ici le même périmètre de cire (6 cm). " +
+                "Pourtant, ils n'enferment pas la même aire. " +
+                "L'hexagone gagne : plus de surface pour stocker, avec la même quantité de cire.",
             },
           ],
           text:
-            'Les abeilles construisent leurs rayons de cire avec des cellules hexagonales — ' +
-            "et ce n'est pas un hasard. Parmi tous les polygones réguliers qui peuvent paver " +
-            'un plan sans aucun espace vide (seuls le triangle équilatéral, le carré et ' +
-            "l'hexagone le peuvent), l'hexagone est celui qui, à périmètre de cire égal, " +
-            'enferme la plus grande surface : il minimise la quantité de matière utilisée ' +
-            "pour une capacité de stockage donnée. C'est exactement le calcul d'aire de " +
-            "secteurs/triangles que tu viens de faire, appliqué à l'échelle d'une ruche " +
-            "entière. Les ingénieurs réutilisent le même principe dans les structures en nid " +
-            "d'abeilles (panneaux d'avion, cartons d'emballage) : un maximum de résistance " +
-            'pour un minimum de poids.',
+            "Les abeilles construisent leurs rayons de cire avec des cellules en forme d'hexagone. " +
+            "Ce n'est pas un hasard. " +
+            "Seuls trois polygones réguliers peuvent paver un plan (le couvrir sans laisser aucun trou). " +
+            "Ce sont le triangle équilatéral, le carré et l'hexagone. " +
+            "Avec le même périmètre de cire, l'hexagone enferme la plus grande surface. " +
+            "Il utilise donc le moins de cire possible pour la même place de stockage. " +
+            "C'est exactement le calcul d'aire de secteurs et de triangles que tu viens de faire, à l'échelle d'une ruche entière. " +
+            "Les ingénieurs utilisent la même idée dans les structures en nid d'abeilles (panneaux d'avion, cartons d'emballage). " +
+            "Ils obtiennent beaucoup de solidité pour peu de poids.",
           domaines: ['Biologie', 'Ingénierie'],
         },
         {
@@ -517,10 +521,9 @@ export const trigonometrie: ChapterContent = {
           title: 'Polygones, arcs et secteurs',
           generatorId: '5gen7',
           description: [
-            'Un cercle de rayon r porte n points régulièrement espacés (les sommets d\'un ' +
-              'polygone régulier inscrit). Calcule la circonférence et l\'aire du disque, puis ' +
-              'la longueur d\'un arc et l\'aire d\'un secteur qui couvrent un ou plusieurs ' +
-              'côtés — chacun comme une fraction du cercle complet.',
+            "Un cercle de rayon r porte n points régulièrement espacés : ce sont les sommets d'un polygone régulier inscrit. " +
+            "Calcule la circonférence et l'aire du disque. " +
+            "Puis calcule la longueur d'un arc et l'aire d'un secteur qui couvrent un ou plusieurs côtés. Écris chacun comme une fraction du cercle complet.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 7. Polygones, arcs et secteurs »',
@@ -555,19 +558,19 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Certains problèmes de géométrie combinent secteurs et **segments circulaires** ' +
-            '— la région entre une corde et l\'arc qu\'elle délimite. Parfois, tu as aussi ' +
-            'besoin de la **loi des cosinus**, pour retrouver la longueur d\'une corde ou ' +
-            'd\'un rayon à partir d\'un angle au centre.',
+            "Certains problèmes de géométrie mélangent des secteurs et des **segments circulaires**. " +
+            "Une corde est un segment qui relie deux points du cercle. " +
+            "Un segment circulaire est la région entre une corde et l'arc qu'elle coupe. " +
+            "Parfois, tu as aussi besoin de la **loi des cosinus**. " +
+            "Elle relie les trois côtés d'un triangle et un de ses angles. " +
+            "Elle sert ici à retrouver la longueur d'une corde ou d'un rayon à partir d'un angle au centre.",
         },
         {
           kind: 'rappel',
           label: "Rappel — aire d'un segment circulaire",
           items: [
-            'Un segment circulaire d\'angle au centre θ (radians) et de rayon r, tu ' +
-              'l\'obtiens en retirant, du secteur, le triangle formé par les deux rayons et ' +
-              'la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta) ' +
-              '= \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.',
+            "Pour un segment circulaire d'angle au centre θ (radians) et de rayon r, pars du secteur. " +
+            "Retire-lui le triangle formé par les deux rayons et la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta) = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
           ],
         },
         {
@@ -602,10 +605,10 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'astuce',
           text:
-            'Le triangle OAB d\'un secteur est toujours isocèle (deux côtés valent r). Sa ' +
-            'surface se calcule directement par $\\frac{1}{2}r^2\\sin(\\theta)$ — l\'aire ' +
-            'd\'un triangle à partir de deux côtés et de l\'angle inclus — sans jamais avoir ' +
-            'besoin de connaître la hauteur ni la base.',
+            "Le triangle OAB d'un secteur est toujours isocèle : deux de ses côtés valent r. " +
+            "Son aire se calcule directement par $\\frac{1}{2}r^2\\sin(\\theta)$. " +
+            "C'est l'aire d'un triangle à partir de deux côtés et de l'angle compris entre eux. " +
+            "Tu n'as besoin ni de la hauteur, ni de la base.",
         },
         { kind: 'subheading', text: 'Trois problèmes types : essuie-glace, corde connue, lentille' },
         {
@@ -614,9 +617,8 @@ export const trigonometrie: ChapterContent = {
           items: [
             'Dans le triangle isocèle formé par les deux rayons et la corde, la loi des ' +
               'cosinus s\'écrit $c^2 = r^2 + r^2 - 2r^2\\cos\\theta = 2r^2(1-\\cos\\theta)$.',
-            'Utilisée « à l\'envers », elle donne l\'angle : $\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$, ' +
-              'donc $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$ (touche $\\cos^{-1}$ ' +
-              'de la calculatrice, en mode radian pour les aires).',
+            "Utilisée « à l'envers », elle donne l'angle : $\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$, donc $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$. " +
+            "À la calculatrice, c'est la touche $\\cos^{-1}$, en mode radian pour les aires.",
             'Ensuite seulement, calcule les aires : secteur $\\frac{1}{2}r^2\\theta$, triangle ' +
               '$\\frac{1}{2}r^2\\sin\\theta$, segment = secteur − triangle.',
           ],
@@ -628,22 +630,23 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Le triangle OAB a deux côtés de longueur $r$ (les rayons OA et OB) et l\'angle ' +
-                '$\\theta$ entre eux ($0 < \\theta \\leq \\pi$). La loi des cosinus, vue en 4e, donne ' +
-                'la corde $c = |AB|$ : $c^2 = r^2 + r^2 - 2 \\cdot r \\cdot r\\cos\\theta$, donc $c^2 = 2r^2(1 - \\cos\\theta)$.',
+                "Le triangle OAB a deux côtés de longueur $r$ : les rayons OA et OB. " +
+                "L'angle entre eux est $\\theta$ ($0 < \\theta \\leq \\pi$). " +
+                "La loi des cosinus donne la corde $c = |AB|$ : $c^2 = r^2 + r^2 - 2 \\cdot r \\cdot r\\cos\\theta$, donc $c^2 = 2r^2(1 - \\cos\\theta)$.",
             },
             {
               kind: 'para',
               text:
-                'La hauteur issue de B, perpendiculaire à la droite OA, mesure $r\\sin\\theta$ ' +
-                '(si θ est obtus, elle vaut $r\\sin(\\pi - \\theta)$, et $\\sin(\\pi - \\theta) = \\sin\\theta$). ' +
-                'Donc $A_{triangle} = \\dfrac{1}{2} \\cdot r \\cdot r\\sin\\theta = \\dfrac{1}{2}r^2\\sin\\theta$.',
+                "Trace la hauteur issue de B : elle est perpendiculaire à la droite OA. " +
+                "Elle mesure $r\\sin\\theta$. " +
+                "Si θ est obtus (plus grand qu'un angle droit), elle vaut $r\\sin(\\pi - \\theta)$, et $\\sin(\\pi - \\theta) = \\sin\\theta$. " +
+                "Donc $A_{triangle} = \\dfrac{1}{2} \\cdot r \\cdot r\\sin\\theta = \\dfrac{1}{2}r^2\\sin\\theta$.",
             },
             {
               kind: 'para',
               text:
                 'Le segment est ce qui reste du secteur quand on retire le triangle : ' +
-                '$A_{segment} = \\dfrac{1}{2}r^2\\theta - \\dfrac{1}{2}r^2\\sin\\theta$, soit $A_{segment} = \\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$.',
+                '$A_{segment} = \\dfrac{1}{2}r^2\\theta - \\dfrac{1}{2}r^2\\sin\\theta$, donc $A_{segment} = \\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$.',
             },
           ],
         },
@@ -693,9 +696,9 @@ export const trigonometrie: ChapterContent = {
               { x: 1.9, y: 2.95, label: 'surface balayée', tone: 'accent', node: false, labelPos: 'above' },
             ],
             caption:
-              'le balai racle la vitre entre 10 cm et 50 cm du pivot O (distances lues depuis O), sur un ' +
-              'angle $\\theta = 120°$ : ' +
-              'la surface balayée (entre les deux arcs) est le grand secteur moins le petit',
+              "le balai racle la vitre entre 10 cm et 50 cm du pivot O, sur un angle $\\theta = 120°$. " +
+              "Les distances se lisent depuis O. " +
+              "La surface balayée, entre les deux arcs, est le grand secteur moins le petit.",
           },
         },
         {
@@ -732,18 +735,19 @@ export const trigonometrie: ChapterContent = {
               { x: 3, y: 4, label: 'r = 10', tone: 'ink', node: false, labelPos: 'right' },
             ],
             caption:
-              'la corde [AB] (12 cm) et les deux rayons forment un triangle isocèle ; l\'angle au centre ' +
-              '$\\theta$ se retrouve par la loi des cosinus « à l\'envers », le segment est la région entre ' +
-              'la corde et l\'arc AB',
+              "la corde [AB] (12 cm) et les deux rayons forment un triangle isocèle. " +
+              "L'angle au centre $\\theta$ se retrouve par la loi des cosinus « à l'envers ». " +
+              "Le segment est la région entre la corde et l'arc AB.",
           },
         },
         {
           kind: 'exemple',
           badge: 'lentille — deux segments circulaires',
           formula:
-            'Deux cercles, de rayons $r_1 = 10$ cm et $r_2 = 8$ cm, se coupent selon une corde ' +
-            'commune de longueur $c = 12$ cm ; leurs centres sont de part et d\'autre de cette ' +
-            'corde. Calcule l\'aire de la lentille, la région commune aux deux disques.',
+            "Deux cercles de rayons $r_1 = 10$ cm et $r_2 = 8$ cm se coupent. " +
+            "Ils ont une corde commune de longueur $c = 12$ cm. " +
+            "Leurs centres sont de part et d'autre de cette corde. " +
+            "Calcule l'aire de la lentille : la région commune aux deux disques.",
           steps: [
             { tag: 'segment du grand cercle (exemple précédent)', text: '$\\theta_1 \\approx 1{,}2870$ rad, $A_{seg,1} \\approx 16{,}35$ cm²' },
             { tag: 'angle au centre du petit cercle', text: '$\\cos\\theta_2 = 1 - \\dfrac{144}{2 \\times 64} = -0{,}125 \\implies \\theta_2 \\approx 97{,}18° \\approx 1{,}6961$ rad' },
@@ -779,29 +783,31 @@ export const trigonometrie: ChapterContent = {
               { x: 0, y: -6, label: 'B', tone: 'ink', labelPos: 'below' },
             ],
             caption:
-              'la corde commune [AB] (12 cm) coupe chaque disque en deux ; la lentille réunit le segment ' +
-              'du grand cercle (centre $O_1$, rayon 10, angle $\\theta_1$) situé à droite de la corde et le ' +
-              'segment du petit cercle (centre $O_2$, rayon 8, angle $\\theta_2$) situé à gauche',
+              "la corde commune [AB] (12 cm) coupe chaque disque en deux. " +
+              "La lentille réunit deux segments. " +
+              "Le premier est celui du grand cercle (centre $O_1$, rayon 10, angle $\\theta_1$), à droite de la corde. " +
+              "Le second est celui du petit cercle (centre $O_2$, rayon 8, angle $\\theta_2$), à gauche.",
           },
         },
         {
           kind: 'attention',
           label: 'Attention — une lentille, ce sont deux segments',
           text:
-            'La corde commune découpe chaque disque en deux : la lentille réunit le segment ' +
-            'du premier cercle situé du côté du second **et** le segment du second cercle situé ' +
-            'du côté du premier. Chaque segment se calcule avec **son propre** rayon et ' +
-            '**son propre** angle au centre — la corde, elle, est la même pour les deux.',
+            "La corde commune découpe chaque disque en deux. " +
+            "La lentille réunit deux segments. " +
+            "Il y a celui du premier cercle, tourné vers le second, **et** celui du second cercle, tourné vers le premier. " +
+            "Chaque segment se calcule avec **son propre** rayon et **son propre** angle au centre. " +
+            "La corde, elle, est la même pour les deux.",
         },
         {
           kind: 'atelier',
           tag: 'lentille-essuie-glace-widget',
           label: 'Manipule toi-même : lentille et essuie-glace',
           caption:
-            'Lentille : fais varier les rayons et la distance des centres ; la lentille ' +
-            'commune est la somme de deux segments circulaires de même corde c, chacun ' +
-            'calculé avec $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$ puis $\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$. Essuie-glace : la ' +
-            'surface balayée est la différence de deux secteurs de même angle, $\\dfrac{1}{2}\\theta(R^2 - r^2)$.',
+            "Lentille : fais varier les rayons et la distance des centres. " +
+            "La lentille commune est la somme de deux segments circulaires de même corde c. " +
+            "Chacun est calculé avec $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$ puis $\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$. " +
+            "Essuie-glace : la surface balayée est la différence de deux secteurs de même angle, $\\dfrac{1}{2}\\theta(R^2 - r^2)$.",
         },
         {
           kind: 'application',
@@ -820,25 +826,26 @@ export const trigonometrie: ChapterContent = {
               angleArcsAt: ['A', 'B'],
               sideLabels: { c: '50 m' },
               caption:
-                'Depuis A et B — deux points accessibles distants de 50 m — le géomètre vise le ' +
-                'point inaccessible C au théodolite et mesure seulement les deux angles en A et ' +
-                'B. Le triangle ABC est alors entièrement déterminé : un côté et deux angles ' +
-                'suffisent pour calculer les deux autres côtés.',
+                "A et B sont deux points accessibles, distants de 50 m. " +
+                "Depuis A et B, le géomètre vise au théodolite le point C, qu'il ne peut pas atteindre. " +
+                "Il mesure seulement les deux angles en A et en B. " +
+                "Le triangle ABC est alors entièrement connu. " +
+                "Un côté et deux angles suffisent pour calculer les deux autres côtés.",
             },
           ],
           text:
-            "Un géomètre qui doit connaître la largeur d'une rivière, ou la hauteur d'un " +
-            "bâtiment, ne peut évidemment pas y planter un mètre ruban. Il utilise un " +
-            "théodolite — l'instrument sur la photo — pour mesurer **uniquement** des angles, " +
-            "depuis deux points accessibles dont il connaît la distance. En reliant ces " +
-            "deux points et le point inaccessible, il obtient un triangle quelconque où il " +
-            "connaît un côté et deux angles : exactement la configuration que tu as résolue " +
-            "en 4e avec la **loi des sinus** (un côté et deux angles connus). La loi des " +
-            "cosinus de cette section sert, elle, dans l'autre configuration : deux côtés et " +
-            "l'angle compris — comme les deux rayons et l'angle au centre d'un segment " +
-            "circulaire. Le géomètre utilise ainsi la technique de " +
-            "triangulation, utilisée depuis des siècles pour cartographier des territoires " +
-            "entiers sans jamais devoir parcourir chaque distance à pied.",
+            "Un géomètre doit parfois connaître la largeur d'une rivière ou la hauteur d'un bâtiment. " +
+            "Il ne peut évidemment pas y planter un mètre ruban. " +
+            "Il utilise un théodolite, l'instrument sur la photo, pour mesurer **uniquement** des angles. " +
+            "Il vise depuis deux points accessibles dont il connaît la distance. " +
+            "Ces deux points et le point qu'il ne peut pas atteindre forment un triangle quelconque. C'est n'importe quel triangle, pas forcément rectangle. " +
+            "Dans ce triangle, il connaît un côté et deux angles. " +
+            "C'est exactement le cas que résout la **loi des sinus**. " +
+            "Elle relie chaque côté du triangle au sinus de l'angle qui lui fait face. " +
+            "La loi des cosinus de ce point sert dans l'autre cas : deux côtés et l'angle compris entre eux. " +
+            "C'est le cas des deux rayons et de l'angle au centre d'un segment circulaire. " +
+            "Cette technique s'appelle la triangulation. " +
+            "Elle sert depuis des siècles à dessiner les cartes de territoires entiers, sans parcourir chaque distance à pied.",
           domaines: ['Géomètre', 'Construction'],
         },
         {
@@ -852,26 +859,25 @@ export const trigonometrie: ChapterContent = {
               'stellarum. Domaine public.',
           },
           text:
-            "L'astronome et mathématicien arabe **Al-Battani** (858-929), originaire de " +
-            'Harran (actuelle Turquie), reprend les tables de cordes héritées de Ptolémée et ' +
-            'les reformule entièrement avec la fonction **sinus** — la même que tu utilises ' +
-            'aujourd\'hui. Son traité, le Kitab az-Zij, calcule avec une précision ' +
-            "remarquable la durée de l'année solaire et l'inclinaison de l'axe terrestre, " +
-            'des résultats encore cités par les astronomes européens des siècles plus tard. ' +
-            'Traduit en latin au 12e siècle sous le nom De scientia stellarum (« De la ' +
-            'science des étoiles », page de titre ci-contre), son travail introduit la ' +
-            'trigonométrie moderne — celle fondée sur le sinus plutôt que sur la corde — ' +
-            "dans les universités d'Europe occidentale.",
+            "L'astronome et mathématicien arabe **Al-Battani** (858-929) vient de Harran (aujourd'hui en Turquie). " +
+            "Il reprend les tables de cordes héritées de Ptolémée. " +
+            "Il les réécrit entièrement avec la fonction **sinus**, la même que tu utilises aujourd'hui. " +
+            "Son traité, le Kitab az-Zij, calcule très précisément la durée de l'année solaire et l'inclinaison de l'axe de la Terre. " +
+            "Les astronomes européens citent encore ces résultats des siècles plus tard. " +
+            "Son travail est traduit en latin au 12e siècle. " +
+            "Son titre latin est De scientia stellarum (« De la science des étoiles », page de titre ci-contre). " +
+            "Il fait entrer la trigonométrie moderne dans les universités d'Europe de l'Ouest. Elle est fondée sur le sinus plutôt que sur la corde.",
         },
         {
           kind: 'entrainement',
           title: 'Problèmes de géométrie du cercle',
           generatorId: '5gen12',
           description: [
-            'Trois problèmes : l\'aire balayée par un essuie-glace (différence de deux ' +
-              'secteurs) ; un segment circulaire (angle au centre par la loi des cosinus, puis ' +
-              'secteur − triangle) ; une lentille, aire commune à deux disques qui partagent une ' +
-              'corde. Calcule l\'angle au centre, puis les aires.',
+            "Trois problèmes. " +
+            "L'aire balayée par un essuie-glace : différence de deux secteurs. " +
+            "Un segment circulaire : angle au centre par la loi des cosinus, puis secteur − triangle. " +
+            "Une lentille : aire commune à deux disques qui partagent une corde. " +
+            "Calcule l'angle au centre, puis les aires.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 12. Problèmes de géométrie du cercle »',
@@ -886,9 +892,13 @@ export const trigonometrie: ChapterContent = {
       titreCourt: 'Paramètres d\'une sinusoïde',
       partie: 'Les fonctions sinusoïdales',
       essentiel: [
-        'Le point image de x sur le cercle trigonométrique a pour abscisse cos x et pour ordonnée sin x. sin et cos : image [−1 ; 1], période 2π ; tan : période π, non définie en $\\dfrac{\\pi}{2} + k\\pi$.',
+        "Le point image de x sur le cercle trigonométrique a pour abscisse cos x et pour ordonnée sin x. " +
+        "Les fonctions sin et cos ont pour image [−1 ; 1] et pour période 2π. " +
+        "La fonction tan a pour période π ; elle n'est pas définie en $\\dfrac{\\pi}{2} + k\\pi$.",
         '$f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
-        'Le déphasage φ n\'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. Pour tracer : une période à partir de Φ, en 4 : b, max, b, min, b (si $A > 0$).',
+        "Le déphasage φ n'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
+        "Pour tracer : découpe une période en 4 à partir de Φ. " +
+        "La courbe passe par b, max, b, min, b (si $A > 0$).",
       ],
       enTroisPhrases: [
         'Une fonction sinusoïdale se répète en vagues, comme $\\sin x$.',
@@ -908,39 +918,40 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Jusqu\'ici, le cercle servait à mesurer des longueurs et des aires. À partir ' +
-            'de maintenant, il devient une **machine à fabriquer des courbes** : fais tourner ' +
-            'un point sur le cercle trigonométrique, relève sa hauteur (son sinus) à chaque ' +
-            'instant, et reporte-la en fonction de l\'angle parcouru — le point qui tourne ' +
-            'trace la sinusoïde. Toute la suite du chapitre (paramètres, extremums, ' +
-            'équations, modélisation) repose sur ce lien entre le cercle et la courbe.',
+            "Jusqu'ici, le cercle servait à mesurer des longueurs et des aires. " +
+            "À partir de maintenant, il devient une **machine à fabriquer des courbes**. " +
+            "Fais tourner un point sur le cercle trigonométrique. " +
+            "À chaque instant, relève sa hauteur (son sinus). " +
+            "Reporte-la en fonction de l'angle parcouru : le point qui tourne trace une courbe en vagues, la sinusoïde. " +
+            "Toute la suite du chapitre repose sur ce lien entre le cercle et la courbe : paramètres, extremums, équations, modélisation.",
         },
         { kind: 'subheading', text: 'Le cercle trigonométrique, pour n\'importe quel réel' },
         {
           kind: 'intuition',
           label: 'Tu connais déjà ça',
           text:
-            'Depuis la 4e, tu sais que cos et sin donnent les coordonnées d\'un point sur le ' +
-            'cercle trigonométrique. Ici, on ne change rien à cette idée — on va juste plus ' +
-            "loin : au lieu d'un angle entre 0° et 360°, on enroule n'importe quel nombre " +
-            'réel autour du cercle, même très grand, même négatif. Le principe reste ' +
-            'exactement le même.',
+            "Tu sais peut-être déjà que cos et sin donnent les coordonnées d'un point sur le cercle trigonométrique. " +
+            "Ici, on ne change rien à cette idée. On va juste plus loin. " +
+            "Au lieu d'un angle entre 0° et 360°, on enroule n'importe quel nombre réel autour du cercle. Ce nombre peut être très grand, ou même négatif. " +
+            "Le principe reste exactement le même.",
         },
         {
           kind: 'rappel',
           label: 'Rappel — cercle trigonométrique',
           items: [
-            'Le **cercle trigonométrique**, c\'est le cercle de rayon 1, centré à l\'origine ' +
-              'd\'un repère orthonormé. Il est orienté dans le **sens positif** (le sens ' +
-              'anti-horloger). Mesurer un angle en radians, ça revient à **enrouler** la ' +
-              'droite réelle autour de ce cercle. À chaque réel $x$ correspond un unique ' +
-              'point $M$ du cercle : son **point image**. Tu l\'obtiens en parcourant, depuis ' +
-              'le point $(1;0)$, une longueur d\'arc $x$ — dans le sens positif si $x > 0$, ' +
-              'dans le sens négatif sinon. Le cercle a pour périmètre $2\\pi$. Donc deux ' +
-              'réels qui diffèrent d\'un multiple de $2\\pi$ ont le même point image.',
-            'Sur ce cercle, l\'abscisse du point image de x est $\\cos x$, et son ordonnée ' +
-              'est $\\sin x$. C\'est la vraie définition de cos et sin, pour n\'importe quel ' +
-              'réel — pas seulement pour un angle aigu d\'un triangle rectangle.',
+            "Le **cercle trigonométrique** est le cercle de rayon 1, centré à l'origine d'un repère orthonormé. " +
+            "Dans un repère orthonormé, les deux axes sont perpendiculaires et ont la même unité. " +
+            "Le cercle est orienté dans le **sens positif** : le sens inverse des aiguilles d'une montre. " +
+            "Mesurer un angle en radians revient à **enrouler** la droite des réels autour de ce cercle. " +
+            "À chaque réel $x$ correspond un seul point $M$ du cercle : son **point image**. " +
+            "Pour l'obtenir, pars du point $(1;0)$ et parcours un arc de longueur $x$. " +
+            "Tu tournes dans le sens positif si $x > 0$, dans le sens négatif sinon. " +
+            "Le cercle a pour périmètre $2\\pi$. " +
+            "Donc deux réels qui diffèrent d'un multiple de $2\\pi$ ont le même point image.",
+            "Sur ce cercle, l'abscisse (la coordonnée horizontale) du point image de x est $\\cos x$. " +
+            "Son ordonnée (la coordonnée verticale) est $\\sin x$. " +
+            "C'est la vraie définition de cos et sin, pour n'importe quel réel. " +
+            "Elle ne vaut pas seulement pour un angle aigu (plus petit qu'un angle droit) d'un triangle rectangle.",
           ],
         },
         {
@@ -973,10 +984,10 @@ export const trigonometrie: ChapterContent = {
               { angle: 11 * (PI / 6), label: '330°', sublabel: '11π⁄6', tone: 'sky' },
             ],
             caption:
-              'les angles particuliers des quatre quadrants, placés sur le cercle trigonométrique ' +
-              '(même couleur que leur angle de référence 30°/45°/60°) — la projection verticale ' +
-              '(pointillé) donne cos, la projection horizontale donne sin ; valeurs exactes dans ' +
-              'le tableau ci-dessous',
+              "les angles particuliers des quatre quadrants (les quatre quarts du cercle), placés sur le cercle trigonométrique. " +
+              "Chaque angle a la même couleur que l'angle de 30°, 45° ou 60° qui lui correspond. " +
+              "La projection verticale (pointillé) donne cos, la projection horizontale donne sin. " +
+              "Les valeurs exactes sont dans le tableau ci-dessous.",
           },
         },
         {
@@ -994,9 +1005,10 @@ export const trigonometrie: ChapterContent = {
           title: 'Angles en radians sur le cercle',
           generatorId: '5gen51',
           description: [
-            'Un angle en radians (17π⁄6, −5π⁄4, 7π⁄2…) : ramène-le dans [0 ; 2π[, place son point ' +
-              'image dans le bon quadrant, puis lis les valeurs exactes de cos et sin sur le cercle ' +
-              'quadrillé et calcule tan (ou dis pourquoi elle n\'existe pas).',
+            "On te donne un angle en radians (17π⁄6, −5π⁄4, 7π⁄2…). " +
+            "Ramène-le dans [0 ; 2π[ et place son point image dans le bon quadrant (le bon quart du cercle). " +
+            "Lis ensuite les valeurs exactes de cos et sin sur le cercle quadrillé. " +
+            "Enfin, calcule tan, ou dis pourquoi elle n'existe pas.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 51. Angles en radians sur le cercle »',
@@ -1005,23 +1017,21 @@ export const trigonometrie: ChapterContent = {
           kind: 'historique',
           titre: "Le premier catalogue d'étoiles... et les premières tables trigonométriques",
           text:
-            'Le mathématicien et astronome grec **Hipparque de Nicée** (2e siècle av. J.-C.) ' +
-            'est considéré comme le père de la trigonométrie : pour étudier les positions des ' +
-            'étoiles et prévoir les éclipses, il construit la toute première table connue ' +
-            "reliant un angle à la longueur d'une corde dans un cercle — l'ancêtre direct de " +
-            'ton tableau sin/cos/tan ci-dessus. Son catalogue recensait plus de 850 étoiles, ' +
-            'chacune localisée par ses coordonnées célestes, calculées grâce à cette toute ' +
-            'nouvelle trigonométrie. Aucun de ses écrits originaux n\'a survécu : tout ce ' +
-            "qu'on sait de son travail vient des résumés qu'en a faits Ptolémée, trois " +
-            "siècles plus tard, dans son propre traité d'astronomie.",
+            "Le mathématicien et astronome grec **Hipparque de Nicée** (2e siècle av. J.-C.) est considéré comme le père de la trigonométrie. " +
+            "Il voulait étudier la position des étoiles et prévoir les éclipses. " +
+            "Pour cela, il construit la première table connue qui relie un angle à la longueur d'une corde du cercle. " +
+            "C'est l'ancêtre direct de ton tableau sin/cos/tan ci-dessus. " +
+            "Son catalogue comptait plus de 850 étoiles. " +
+            "Chacune était placée par ses coordonnées dans le ciel, calculées grâce à cette toute nouvelle trigonométrie. " +
+            "Aucun de ses écrits originaux n'a survécu. " +
+            "Tout ce qu'on sait de son travail vient des résumés de Ptolémée. Ptolémée les a écrits trois siècles plus tard, dans son propre traité d'astronomie.",
         },
         { kind: 'subheading', text: 'Les trois fonctions de référence : sinus, cosinus, tangente' },
         {
           kind: 'para',
           text:
-            'Avant de passer à la forme paramétrée, revoyons les propriétés des trois ' +
-            'fonctions trigonométriques de base. Ce sont elles dont le point image sur le ' +
-            'cercle trigonométrique donne directement les valeurs.',
+            "Avant d'ajouter des paramètres (des nombres qu'on règle), revoyons les propriétés des trois fonctions trigonométriques de base. " +
+            "Leurs valeurs se lisent directement sur le point image du cercle trigonométrique.",
         },
         {
           kind: 'featureTable',
@@ -1036,9 +1046,10 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            '**Paire** : $\\cos(-x) = \\cos x$ (symétrie par rapport à l\'axe des ordonnées). ' +
-            '**Impaire** : $\\sin(-x) = -\\sin x$ et $\\tan(-x) = -\\tan x$ (symétrie par rapport à ' +
-            "l'origine).",
+            "**Paire** : $\\cos(-x) = \\cos x$. " +
+            "La courbe est symétrique par rapport à l'axe vertical (l'axe des ordonnées). " +
+            "**Impaire** : $\\sin(-x) = -\\sin x$ et $\\tan(-x) = -\\tan x$. " +
+            "La courbe est symétrique par rapport à l'origine.",
         },
         {
           kind: 'illustration',
@@ -1117,38 +1128,39 @@ export const trigonometrie: ChapterContent = {
           tag: 'cercle-trigo-widget',
           label: 'Manipule toi-même — le cercle trigonométrique relié au graphique',
           caption:
-            'Fais tourner x : le point parcourt le cercle et la courbe de sin, cos ou tan ' +
-            'se trace en même temps. L\'aimant accroche les angles remarquables ($\\dfrac{\\pi}{6}$, ' +
-            '$\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$…) et affiche alors les valeurs exactes, comme $\\dfrac{\\sqrt{3}}{2}$ ou $\\dfrac{\\sqrt{2}}{2}$.',
+            "Fais tourner x : le point parcourt le cercle. La courbe de sin, cos ou tan se trace en même temps. " +
+            "L'aimant accroche les angles remarquables ($\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$…). " +
+            "Il affiche alors les valeurs exactes, comme $\\dfrac{\\sqrt{3}}{2}$ ou $\\dfrac{\\sqrt{2}}{2}$.",
         },
         {
           kind: 'intuition',
           label: 'Pour visualiser',
           text:
-            "Pense à une balançoire. **L'amplitude**, c'est à quelle hauteur elle monte de " +
-            "chaque côté par rapport au repos. **La période**, c'est le temps qu'il faut " +
-            "pour faire un aller-retour complet. **Le déphasage**, c'est juste : à quel " +
-            "instant tu as commencé à regarder — si tu arrives en cours de mouvement, la " +
-            "balançoire n'est pas forcément au point bas à $t=0$. Une fonction sinusoïdale " +
-            "décrit exactement ce genre de va-et-vient régulier — la grande roue, plus loin " +
-            'dans ce chapitre, en est un autre exemple.',
+            "Pense à une balançoire. " +
+            "**L'amplitude**, c'est la hauteur à laquelle elle monte de chaque côté, par rapport au repos. " +
+            "**La période**, c'est le temps qu'il faut pour faire un aller-retour complet. " +
+            "**Le déphasage**, c'est l'instant où tu as commencé à regarder. " +
+            "Si tu arrives en plein mouvement, la balançoire n'est pas forcément au point bas à $t=0$. " +
+            "Une fonction sinusoïdale décrit exactement ce genre de va-et-vient régulier. " +
+            "La grande roue, plus loin dans ce chapitre, en est un autre exemple.",
         },
         {
           kind: 'para',
           text:
-            'Une fonction sinusoïdale s\'écrit sous la forme générale $f(x) = A \\sin(\\omega x ' +
-            '+ \\varphi) + b$ — ou avec un cosinus, c\'est la même famille de paramètres. ' +
-            'Chaque lettre a un rôle géométrique précis sur le graphique de f.',
+            "Une fonction sinusoïdale s'écrit sous la forme générale $f(x) = A \\sin(\\omega x + \\varphi) + b$. " +
+            "On peut aussi l'écrire avec un cosinus : c'est la même famille de paramètres. " +
+            "Chaque lettre a un rôle précis sur le graphique de f.",
         },
         {
           kind: 'rappel',
           label: 'Rappel — le rôle de chaque paramètre',
           items: [
-            '**A** — amplitude : demi-écart entre le maximum et le minimum, $A = \\dfrac{max - min}{2}$.',
-            '**ω** — pulsation : détermine la vitesse d\'oscillation, liée à la période par $T = \\dfrac{2\\pi}{\\omega}$.',
+            "**A** — amplitude : la moitié de l'écart entre le maximum et le minimum, $A = \\dfrac{max - min}{2}$.",
+            "**ω** — pulsation : elle règle la vitesse des oscillations (des va-et-vient). " +
+            "Elle est liée à la période par $T = \\dfrac{2\\pi}{\\omega}$.",
             '**fréquence** — nombre d\'oscillations complètes par unité de x : $\\text{fréquence} = \\dfrac{1}{T} = \\dfrac{\\omega}{2\\pi}$.',
-            '**φ** — déphasage : constante ajoutée dans l\'argument ; combiné à ω, il décale la ' +
-              'courbe horizontalement de $\\Phi = -\\dfrac{\\varphi}{\\omega}$ (et non de φ lui-même).',
+            "**φ** — déphasage : le nombre ajouté dans l'argument (ce qu'il y a entre les parenthèses du sinus). " +
+            "Avec ω, il décale la courbe horizontalement de $\\Phi = -\\dfrac{\\varphi}{\\omega}$, et non de φ lui-même.",
             '**b** — décalage vertical : valeur moyenne, $b = \\dfrac{max + min}{2}$.',
           ],
         },
@@ -1156,20 +1168,19 @@ export const trigonometrie: ChapterContent = {
           kind: 'rappel',
           label: 'Φ — le décalage horizontal (à ne pas confondre avec φ)',
           items: [
-            'Écris $f(x) = A\\sin(\\omega(x - \\Phi)) + b$. La constante $\\Phi = ' +
-              '-\\dfrac{\\varphi}{\\omega}$ te dit directement de combien d\'unités **de x** ' +
-              'la courbe de référence $\\sin$ a été translatée horizontalement.',
+            "Écris $f(x) = A\\sin(\\omega(x - \\Phi)) + b$. " +
+            "La constante $\\Phi = -\\dfrac{\\varphi}{\\omega}$ te dit de combien d'unités **de x** la courbe de $\\sin$ a été déplacée horizontalement.",
           ],
         },
         {
           kind: 'piege',
           text:
-            '**φ et Φ, ce n\'est jamais la même chose !** φ (le déphasage) est la constante ' +
-            'ajoutée **dans l\'argument** ($\\omega x + \\varphi$). Φ (le décalage ' +
-            'horizontal) est la valeur soustraite **à x** ($\\omega(x-\\Phi)$), reliée à φ ' +
-            'par $\\Phi = -\\varphi/\\omega$. Un exercice qui demande « le déphasage » veut ' +
-            'φ. Un exercice qui demande « le décalage horizontal » ou « de combien la ' +
-            'courbe est translatée » veut Φ.',
+            "**φ et Φ, ce n'est jamais la même chose !** " +
+            "Le déphasage φ est le nombre ajouté **dans l'argument** ($\\omega x + \\varphi$). " +
+            "Le décalage horizontal Φ est la valeur soustraite **à x** ($\\omega(x-\\Phi)$). " +
+            "Les deux sont reliés par $\\Phi = -\\varphi/\\omega$. " +
+            "Un exercice qui demande « le déphasage » veut φ. " +
+            "Un exercice qui demande « le décalage horizontal » ou « de combien la courbe est translatée » veut Φ.",
         },
         {
           kind: 'exempleLibre',
@@ -1186,15 +1197,15 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Décalage horizontal. On met $\\omega$ en évidence dans l\'argument : ' +
+                'Décalage horizontal. On met $\\omega$ en évidence dans l\'argument (on le sort en facteur) : ' +
                 '$\\omega x + \\varphi = \\omega\\left(x + \\dfrac{\\varphi}{\\omega}\\right) = ' +
                 '\\omega\\left(x - \\left(-\\dfrac{\\varphi}{\\omega}\\right)\\right)$.',
             },
             {
               kind: 'para',
               text:
-                'On reconnaît $\\omega(x - \\Phi)$ avec $\\Phi = -\\dfrac{\\varphi}{\\omega}$ : la courbe de ' +
-                '$A\\sin(\\omega x) + b$ est translatée de Φ unités de $x$ (vers la droite si $\\Phi > 0$).',
+                "On reconnaît $\\omega(x - \\Phi)$ avec $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
+                "La courbe de $A\\sin(\\omega x) + b$ est donc déplacée de Φ unités de $x$ (vers la droite si $\\Phi > 0$).",
             },
             {
               kind: 'para',
@@ -1208,11 +1219,11 @@ export const trigonometrie: ChapterContent = {
           kind: 'attention',
           label: 'Attention — ω n\'est pas T',
           text:
-            'La pulsation $\\omega$, c\'est simplement le nombre qui apparaît dans la ' +
-            'formule, multiplié par x. La période $T$, elle, ne s\'obtient **qu\'en passant ' +
-            'par la formule** $T = 2\\pi/\\omega$ — ce n\'est ni l\'inverse direct de ω, ni ' +
-            'égal à ω ! Une confusion fréquente : croire que « ω = 3 » veut dire « la courbe ' +
-            'se répète tous les 3 ». En réalité, elle se répète tous les $2\\pi/3$.',
+            "La pulsation $\\omega$, c'est simplement le nombre qui multiplie x dans la formule. " +
+            "La période $T$, elle, ne s'obtient **qu'en passant par la formule** $T = 2\\pi/\\omega$. " +
+            "Elle n'est ni l'inverse direct de ω, ni égale à ω ! " +
+            "Une erreur fréquente : croire que « ω = 3 » veut dire « la courbe se répète tous les 3 ». " +
+            "En réalité, elle se répète tous les $2\\pi/3$.",
         },
         {
           kind: 'exemple',
@@ -1224,40 +1235,39 @@ export const trigonometrie: ChapterContent = {
             { tag: 'déphasage', text: '$\\varphi = -\\dfrac{\\pi}{3}$' },
             { tag: 'décalage horizontal', text: '$\\Phi = -\\dfrac{\\varphi}{\\omega} = -\\dfrac{-\\pi/3}{2} = \\dfrac{\\pi}{6}$' },
           ],
-          result: { tag: 'décalage vertical', text: '$b = 1$ (valeur moyenne, équidistante de 4 et de −2)' },
+          result: { tag: 'décalage vertical', text: '$b = 1$ (valeur moyenne, à égale distance de 4 et de −2)' },
         },
         {
           kind: 'astuce',
           text:
-            'Pour ne jamais confondre A et b : A se lit avec une **soustraction** (max − ' +
-            'min, divisé par 2). b se lit avec une **addition** (max + min, divisé par 2). ' +
-            'Si tu obtiens la même formule pour les deux, relis l\'énoncé — c\'est le signe ' +
-            'd\'une erreur !',
+            "Pour ne jamais confondre A et b, regarde l'opération. A se lit avec une **soustraction** (max − min, divisé par 2). " +
+            "Le nombre b se lit avec une **addition** (max + min, divisé par 2). " +
+            "Si tu obtiens la même formule pour les deux, relis l'énoncé : c'est le signe d'une erreur !",
         },
         {
           kind: 'atelier',
           tag: 'sinusoide-widget',
           label: 'Manipule toi-même — fais varier A, T (ou ω), φ et b',
           caption:
-            'C\'est le problème direct : tu choisis les paramètres, la courbe suit, avec ses ' +
-            'encadrés Maximum/Minimum. Fais bouger un seul curseur à la fois pour voir ' +
-            'l\'effet propre à chaque paramètre. La flèche violette montre le décalage ' +
-            'horizontal réel $\\Phi = -\\dfrac{\\varphi}{\\omega}$, depuis l\'origine jusqu\'au début du motif décalé : ' +
-            'avec $\\omega \\neq 1$, $\\varphi$ et $\\Phi$ ne sont pas égaux.',
+            "C'est le problème direct : tu choisis les paramètres, la courbe suit, avec ses encadrés Maximum et Minimum. " +
+            "Fais bouger un seul curseur à la fois pour voir l'effet de chaque paramètre. " +
+            "La flèche violette montre le vrai décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
+            "Elle va de l'origine jusqu'au début du motif décalé. " +
+            "Avec $\\omega \\neq 1$, $\\varphi$ et $\\Phi$ ne sont pas égaux.",
         },
         { kind: 'subheading', text: 'Construction pas à pas du graphique' },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Trace la droite $y = b$ (la ligne moyenne) et indique l\'amplitude A de part et ' +
-              'd\'autre, en pointillés.',
-            'Partage une période complète, à partir de $\\Phi$, en 4 intervalles égaux. La ' +
-              'courbe passe alors par $b$, le maximum, $b$, le minimum, $b$ — dans cet ordre.',
-            'Cet ordre (maximum d\'abord) suppose $A > 0$ et $\\omega > 0$. Si $A < 0$, la ' +
-              'courbe est retournée : à partir de $\\Phi$, elle passe par $b$, le **minimum**, ' +
-              '$b$, le maximum, $b$.',
-            'Reporte cette portion de courbe, de façon répétitive, pour couvrir tout l\'intervalle demandé.',
+            "Trace la droite $y = b$ (la ligne moyenne). " +
+            "Indique l'amplitude A de part et d'autre, en pointillés.",
+            "Partage une période complète en 4 intervalles égaux, à partir de $\\Phi$. " +
+            "La courbe passe alors par $b$, le maximum, $b$, le minimum, $b$, dans cet ordre.",
+            "Cet ordre (maximum d'abord) suppose $A > 0$ et $\\omega > 0$. " +
+            "Si $A < 0$, la courbe est retournée. " +
+            "À partir de $\\Phi$, elle passe par $b$, le **minimum**, $b$, le maximum, $b$.",
+            "Reporte ce morceau de courbe plusieurs fois, pour couvrir tout l'intervalle demandé.",
           ],
         },
         {
@@ -1312,9 +1322,10 @@ export const trigonometrie: ChapterContent = {
           title: 'Construire une sinusoïde point par point',
           generatorId: '5gen52',
           description: [
-            'La méthode de construction pas à pas : trouve A, b, T et Φ, place les cinq points ' +
-              'd\'une période à partir de Φ sur un quadrillage gradué en fractions de π (minimum ' +
-              'd\'abord si A < 0), puis prolonge la courbe par périodicité.',
+            "Applique la méthode de construction pas à pas. Trouve A, b, T et Φ. " +
+            "Place les cinq points d'une période à partir de Φ, sur un quadrillage gradué en fractions de π. " +
+            "Si A < 0, le minimum vient d'abord. " +
+            "Prolonge ensuite la courbe en répétant le motif à chaque période.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 52. Construire une sinusoïde point par point »',
@@ -1329,8 +1340,11 @@ export const trigonometrie: ChapterContent = {
       titreCourt: 'Lecture graphique',
       partie: 'Les fonctions sinusoïdales',
       essentiel: [
-        'Sur le graphique : A et b par le maximum et le minimum, T entre deux maximums consécutifs, puis $\\omega = \\dfrac{2\\pi}{T}$.',
-        'φ par la traversée montante $x_0$ de la ligne moyenne : $\\varphi = -\\omega \\cdot x_0$ ; ou par le maximum : $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$. Ramène φ dans $]-\\pi\\,;\\pi]$, puis vérifie $f(x_{max})$.',
+        "Sur le graphique, lis A et b grâce au maximum et au minimum. " +
+        "Lis T entre deux maximums qui se suivent, puis calcule $\\omega = \\dfrac{2\\pi}{T}$.",
+        "Trouve φ là où la courbe traverse la ligne moyenne en montant, en $x_0$ : $\\varphi = -\\omega \\cdot x_0$. " +
+        "Ou par le maximum : $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$. " +
+        "Ramène φ dans $]-\\pi\\,;\\pi]$, puis vérifie $f(x_{max})$.",
         'La lecture à la traversée montante suppose $A > 0$ : vérifie le sens de variation juste après le point choisi.',
       ],
       enTroisPhrases: [
@@ -1339,7 +1353,7 @@ export const trigonometrie: ChapterContent = {
         'Puis $\\omega = \\dfrac{2\\pi}{T}$, et $\\varphi = -\\omega \\cdot x_0$, où $x_0$ est la traversée montante de la ligne moyenne.',
       ],
       cartes: [
-        { question: 'Deux maximums consécutifs en x = 1,5 et x = 5,5 : T et ω ?', reponse: '$T = 4$ et $\\omega = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.' },
+        { question: 'Deux maximums qui se suivent, en x = 1,5 et x = 5,5 : T et ω ?', reponse: '$T = 4$ et $\\omega = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.' },
         { question: '$\\omega = \\dfrac{\\pi}{2}$ et un maximum en $x = 1{,}5$ : que vaut φ ?', reponse: '$\\varphi = \\dfrac{\\pi}{2} - \\dfrac{3\\pi}{4} = -\\dfrac{\\pi}{4}$.' },
         { question: 'Pourquoi mesurer T entre deux maximums plutôt qu\'entre deux traversées ?', reponse: 'Un maximum est un point isolé et net, plus facile à pointer qu\'une traversée de la ligne moyenne.' },
       ],
@@ -1348,27 +1362,26 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Tu peux retrouver les mêmes paramètres **à partir du graphique seul**, sans ' +
-            'jamais connaître la formule au départ. L\'amplitude et le décalage vertical se ' +
-            'lisent directement sur les valeurs maximale et minimale. La période se mesure ' +
-            'entre deux répétitions identiques du motif. Le déphasage se déduit de la position ' +
-            '$x_0$ du « point de départ » du motif (la traversée montante de la ligne moyenne) : ' +
-            '$\\varphi = -\\omega \\cdot x_0$.',
+            "Tu peux retrouver les mêmes paramètres **à partir du graphique seul**, sans connaître la formule au départ. " +
+            "L'amplitude et le décalage vertical se lisent directement sur les valeurs maximale et minimale. " +
+            "La période se mesure entre deux répétitions identiques du motif. " +
+            "Le déphasage se trouve grâce à la position $x_0$ du « point de départ » du motif. " +
+            "C'est l'endroit où la courbe traverse la ligne moyenne (la droite horizontale à mi-hauteur) en montant : " +
+            "$\\varphi = -\\omega \\cdot x_0$.",
         },
         {
           kind: 'methode',
           label: 'Méthode — lire un graphique de sinusoïde',
           items: [
             'Repère le maximum et le minimum visibles : $A = (max-min)/2$, $b = (max+min)/2$.',
-            'Mesure la distance horizontale entre deux maximums consécutifs (ou deux motifs ' +
-              'identiques) : c\'est T. Puis $\\omega = 2\\pi/T$.',
-            'Repère la position $x_0$ où la courbe traverse la ligne moyenne **en montant** — ' +
-              'c\'est là que $\\sin(\\omega x+\\varphi)$ vaut 0 en croissant. Alors $\\varphi = -\\omega \\cdot x_0$.',
-            '**Variante par le maximum** (souvent plus fiable, un maximum se pointe mieux ' +
-              'qu\'une traversée) : en $x_{max}$, $\\sin(\\omega x_{max}+\\varphi) = 1$, donc ' +
-              '$\\omega x_{max} + \\varphi = \\dfrac{\\pi}{2}$ et $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$.',
-            'Ramène φ dans $]-\\pi\\,;\\pi]$ en ajoutant ou retranchant $2\\pi$ si besoin, puis ' +
-              '**vérifie** : $f(x_{max})$ doit redonner le maximum lu.',
+            "Mesure la distance horizontale entre deux maximums qui se suivent (ou deux motifs identiques) : c'est T. " +
+            "Puis $\\omega = 2\\pi/T$.",
+            "Repère la position $x_0$ où la courbe traverse la ligne moyenne **en montant**. " +
+            "C'est là que $\\sin(\\omega x+\\varphi)$ vaut 0 en croissant. Alors $\\varphi = -\\omega \\cdot x_0$.",
+            "**Variante par le maximum** : elle est souvent plus fiable, car un maximum se pointe mieux qu'une traversée. " +
+            "En $x_{max}$, $\\sin(\\omega x_{max}+\\varphi) = 1$, donc $\\omega x_{max} + \\varphi = \\dfrac{\\pi}{2}$ et $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$.",
+            "Ramène φ dans $]-\\pi\\,;\\pi]$ en ajoutant ou en enlevant $2\\pi$ si besoin. " +
+            "Puis **vérifie** : $f(x_{max})$ doit redonner le maximum lu.",
           ],
         },
         {
@@ -1405,39 +1418,38 @@ export const trigonometrie: ChapterContent = {
           tag: 'courbe-mystere-widget',
           label: 'Manipule toi-même : la courbe mystère',
           caption:
-            'Une courbe mystère y = A sin(ωx + φ) + b est tracée. Fais glisser le réticule ' +
-            'pour lire son maximum, son minimum et x₀ (il s\'aimante sur ces points), puis ' +
-            'règle A, T, φ et b jusqu\'à ce que ta courbe se superpose exactement à elle. « ' +
-            'Nouvelle courbe » en tire une autre.',
+            "Une courbe mystère y = A sin(ωx + φ) + b est tracée. " +
+            "Fais glisser le réticule (la croix de visée) pour lire son maximum, son minimum et x₀. Le réticule s'aimante sur ces points. " +
+            "Règle ensuite A, T, φ et b jusqu'à ce que ta courbe se superpose exactement à elle. " +
+            "« Nouvelle courbe » en tire une autre.",
         },
         {
           kind: 'attention',
           label: 'Attention — le sens de variation dépend du signe de A',
           text:
-            'La convention « φ se lit à la traversée **montante** de la ligne moyenne » ' +
-            'suppose $A > 0$. Si la courbe part plutôt d\'un minimum juste après une ' +
-            'traversée **descendante**, c\'est le signe qu\'il faut repérer un $A$ négatif ' +
-            '— ou choisir la traversée descendante comme point de référence. Vérifie ' +
-            'toujours le sens de variation juste après le point que tu choisis, avant de ' +
-            'lire φ ! Sinon, le déphasage trouvé est faux d\'un demi-tour.',
+            "La règle « φ se lit à la traversée **montante** de la ligne moyenne » suppose $A > 0$. " +
+            "Parfois, la courbe part d'un minimum juste après une traversée **descendante**. " +
+            "C'est le signe d'un $A$ négatif. " +
+            "Tu peux aussi choisir la traversée descendante comme point de repère. " +
+            "Vérifie toujours le sens de variation (la courbe monte-t-elle ou descend-elle ?) juste après le point choisi, avant de lire φ ! " +
+            "Sinon, le déphasage trouvé est faux d'un demi-tour.",
         },
         {
           kind: 'astuce',
           text:
-            'Mesurer la période entre deux **maximums** consécutifs est en général plus ' +
-            'fiable qu\'entre deux traversées de la ligne moyenne. Un maximum est un point ' +
-            'isolé et net sur le graphique. Une traversée de ligne moyenne, elle, est plus ' +
-            'facile à mal pointer au pixel près. Pour la même raison, la variante « φ par le ' +
-            'maximum » de la méthode est un excellent contrôle de la lecture par la traversée.',
+            "Pour mesurer la période, prends deux **maximums** qui se suivent. " +
+            "C'est en général plus fiable que deux traversées de la ligne moyenne. " +
+            "Un maximum est un point isolé et net sur le graphique. " +
+            "Une traversée de la ligne moyenne, elle, se pointe facilement un peu à côté. " +
+            "Pour la même raison, la variante « φ par le maximum » est un excellent contrôle de la lecture par la traversée.",
         },
         {
           kind: 'entrainement',
           title: 'Paramètres — lecture graphique',
           generatorId: '5gen9',
           description: [
-            'Retrouve l\'amplitude, la période, la pulsation ω, le déphasage φ, le décalage ' +
-              'horizontal Φ et le décalage vertical d\'une fonction sinusoïdale directement à ' +
-              'partir de son graphique, sans formule de départ.',
+            "Retrouve l'amplitude, la période et la pulsation ω d'une fonction sinusoïdale. Retrouve aussi le déphasage φ, le décalage horizontal Φ et le décalage vertical. " +
+            "Tu pars directement de son graphique, sans formule de départ.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 9. Paramètres — lecture graphique »',
@@ -1447,10 +1459,9 @@ export const trigonometrie: ChapterContent = {
           title: 'Associer formules et courbes',
           generatorId: '5gen53',
           description: [
-            'Quatre expressions A sin(ωx + φ) + b et leurs quatre courbes, dans le désordre : ' +
-              'retrouve l\'expression de chaque courbe en lisant la ligne moyenne, l\'amplitude, la ' +
-              'période et le décalage. Pièges : φ n\'est pas le décalage, A < 0 retourne la courbe, ' +
-              'ω n\'est pas la période.',
+            "Quatre expressions A sin(ωx + φ) + b et leurs quatre courbes sont données dans le désordre. " +
+            "Retrouve l'expression de chaque courbe : lis la ligne moyenne, l'amplitude, la période et le décalage. " +
+            "Pièges : φ n'est pas le décalage, A < 0 retourne la courbe, ω n'est pas la période.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 53. Associer formules et courbes »',
@@ -1485,32 +1496,32 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un maximum de $A\\sin(u) + b$ (avec $A > 0$) correspond à $\\sin(u) = 1$ : il ' +
-            'vaut $b + A$. Un minimum correspond à $\\sin(u) = -1$ : il vaut $b - A$. Ces deux ' +
-            'conditions ont chacune une ' +
-            'période de $2\\pi$ en u. Mais si tu cherches **tous les extremums** (maximums ' +
-            'et minimums confondus), tu réunis les deux familles — ce qui donne une ' +
-            'période effective de seulement $\\pi$.',
+            "Un extremum est un maximum ou un minimum. " +
+            "Un maximum de $A\\sin(u) + b$ (avec $A > 0$) correspond à $\\sin(u) = 1$ : il vaut $b + A$. " +
+            "Un minimum correspond à $\\sin(u) = -1$ : il vaut $b - A$. " +
+            "Ces deux conditions ont chacune une période de $2\\pi$ en u. " +
+            "Mais tu peux chercher **tous les extremums**, maximums et minimums ensemble. " +
+            "Tu réunis alors les deux familles, ce qui donne une période effective de seulement $\\pi$.",
         },
         {
           kind: 'attention',
           label: 'Attention — si A est négatif, les rôles s\'inversent',
           text:
-            'Avec $A < 0$, multiplier par $A$ retourne la courbe : le **maximum** est atteint ' +
-            'quand $\\sin(u) = -1$, et le **minimum** quand $\\sin(u) = 1$. Les valeurs ' +
-            'deviennent $b + |A|$ (maximum) et $b - |A|$ (minimum). Par exemple, ' +
-            '$g(x) = -2\\sin(x) + 1$ atteint son maximum $3$ en $x = -\\dfrac{\\pi}{2} + 2k\\pi$, ' +
-            'là où $\\sin x = -1$. Dans tous les cas : maximum $= b + |A|$, minimum $= b - |A|$.',
+            "Avec $A < 0$, multiplier par $A$ retourne la courbe. " +
+            "Le **maximum** est atteint quand $\\sin(u) = -1$, et le **minimum** quand $\\sin(u) = 1$. " +
+            "Les valeurs deviennent $b + |A|$ (maximum) et $b - |A|$ (minimum). " +
+            "Par exemple, $g(x) = -2\\sin(x) + 1$ atteint son maximum $3$ en $x = -\\dfrac{\\pi}{2} + 2k\\pi$, là où $\\sin x = -1$. " +
+            "Dans tous les cas : maximum $= b + |A|$, minimum $= b - |A|$.",
         },
         {
           kind: 'intuition',
           label: 'Pourquoi la période est divisée par deux ?',
           text:
-            'Regarde une vague : elle monte à son maximum, puis redescend à son minimum, ' +
-            'puis remonte — un maximum **et** un minimum se produisent à chaque tour complet. ' +
-            'Si tu ne comptes que les maximums, tu attends un tour entier ($2\\pi$) entre ' +
-            'deux. Mais si tu acceptes maximum **ou** minimum, tu en croises un deux fois plus ' +
-            'souvent : tous les $\\pi$, la moitié du chemin.',
+            "Regarde une vague : elle monte à son maximum, redescend à son minimum, puis remonte. " +
+            "Un maximum **et** un minimum se produisent à chaque tour complet. " +
+            "Si tu ne comptes que les maximums, tu attends un tour entier ($2\\pi$) entre deux. " +
+            "Mais si tu acceptes un maximum **ou** un minimum, tu en croises un deux fois plus souvent. " +
+            "Cela arrive tous les $\\pi$, la moitié du chemin.",
         },
         {
           kind: 'exempleLibre',
@@ -1519,17 +1530,17 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Avec $u = \\omega x + \\varphi$ et $A > 0$, les maximums correspondent à ' +
-                '$\\sin u = 1 \\iff u = \\dfrac{\\pi}{2} + 2k\\pi$, et les minimums à ' +
-                '$\\sin u = -1 \\iff u = -\\dfrac{\\pi}{2} + 2k\\pi$ (si $A < 0$, les rôles s\'échangent ' +
-                'mais les deux familles restent les mêmes).',
+                "Prends $u = \\omega x + \\varphi$ et $A > 0$. " +
+                "Les maximums correspondent à $\\sin u = 1 \\iff u = \\dfrac{\\pi}{2} + 2k\\pi$. " +
+                "Les minimums correspondent à $\\sin u = -1 \\iff u = -\\dfrac{\\pi}{2} + 2k\\pi$. " +
+                "Si $A < 0$, les rôles s'échangent, mais les deux familles restent les mêmes.",
             },
             {
               kind: 'para',
               text:
-                'Or $-\\dfrac{\\pi}{2} + 2k\\pi = \\dfrac{\\pi}{2} + (2k - 1)\\pi$. Les maximums sont donc ' +
-                'les valeurs $\\dfrac{\\pi}{2}$ plus un multiple **pair** de π, les minimums ' +
-                '$\\dfrac{\\pi}{2}$ plus un multiple **impair** de π.',
+                "Or $-\\dfrac{\\pi}{2} + 2k\\pi = \\dfrac{\\pi}{2} + (2k - 1)\\pi$. " +
+                "Les maximums sont donc les valeurs $\\dfrac{\\pi}{2}$ plus un multiple **pair** de π. " +
+                "Les minimums sont $\\dfrac{\\pi}{2}$ plus un multiple **impair** de π.",
             },
             {
               kind: 'para',
@@ -1549,13 +1560,13 @@ export const trigonometrie: ChapterContent = {
         },
         {
           kind: 'attention',
-          label: 'Attention — le piège central de cette section',
+          label: 'Attention — le piège central de ce point',
           text:
-            'Ne confonds jamais **« sin(u) = 1 seul »** (une seule famille, période $2\\pi$ ' +
-            '— les maximums uniquement) avec **« sin(u) = ±1 réunis »** (maximums et ' +
-            'minimums ensemble, période effective $\\pi$) ! Les deux formules sont ' +
-            'différentes. Répondre à « donne tous les extremums » avec la formule d\'un ' +
-            'seul type d\'extremum est une erreur très fréquente.',
+            "Ne confonds jamais deux cas. " +
+            "**« sin(u) = 1 seul »** donne une seule famille, de période $2\\pi$ : les maximums uniquement. " +
+            "**« sin(u) = ±1 réunis »** donne les maximums et les minimums ensemble, avec une période effective de $\\pi$. " +
+            "Les deux formules sont différentes. " +
+            "Répondre à « donne tous les extremums » avec la formule d'un seul type d'extremum est une erreur très fréquente.",
         },
         {
           kind: 'exemple',
@@ -1589,28 +1600,29 @@ export const trigonometrie: ChapterContent = {
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'y',
-            caption: 'maximums et minimums alternent tous les $\\dfrac{\\pi}{3}$ — c\'est la période effective des extremums réunis',
+            caption: 'maximums et minimums alternent tous les $\\dfrac{\\pi}{3}$ : c\'est la période effective des extremums réunis',
           },
         },
         {
           kind: 'astuce',
           text:
-            'Relis toujours la question ! « Donne les maximums » (une seule famille, ' +
-            'période $\\dfrac{2\\pi}{\\omega}$) n\'appelle pas la même formule que « donne tous les extremums » ' +
-            '(les deux familles réunies, période $\\dfrac{\\pi}{\\omega}$). En cas de doute, calcule les deux ' +
-            'familles séparément — c\'est plus long, mais toujours juste. Ne les réunis ' +
-            'qu\'à la toute fin, si la question le demande explicitement.',
+            "Relis toujours la question ! " +
+            "« Donne les maximums » demande une seule famille, de période $\\dfrac{2\\pi}{\\omega}$. " +
+            "« Donne tous les extremums » demande les deux familles réunies, de période $\\dfrac{\\pi}{\\omega}$. " +
+            "Ce ne sont pas les mêmes formules. " +
+            "En cas de doute, calcule les deux familles séparément : c'est plus long, mais toujours juste. " +
+            "Ne les réunis qu'à la toute fin, et seulement si la question le demande clairement.",
         },
         {
           kind: 'atelier',
           tag: 'extremums-sinusoide-widget',
           label: 'Manipule toi-même — le lien avec le cercle trigonométrique',
           caption:
-            'Les maximums correspondent toujours à sin u = 1 et les minimums à sin u = −1, ' +
-            'deux points fixes du cercle à π l\'un de l\'autre ; seule leur traduction en x ' +
-            'dépend de ω et φ. Coche « A négatif » : les rôles s\'inversent. La liste donne ' +
-            'le nombre et les abscisses des extremums dans [0 ; 2π], et leurs valeurs b ± ' +
-            '|A|.',
+            "Les maximums correspondent toujours à sin u = 1 et les minimums à sin u = −1. " +
+            "Ce sont deux points fixes du cercle, à π l'un de l'autre. " +
+            "Seule leur traduction en x dépend de ω et φ. " +
+            "Coche « A négatif » : les rôles s'inversent. " +
+            "La liste donne le nombre et les abscisses des extremums dans [0 ; 2π], et leurs valeurs b ± |A|.",
         },
         {
           kind: 'entrainement',
@@ -1668,24 +1680,24 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Pour que $\\sin x = c$ ou $\\cos x = c$ ait une solution, il faut ' +
-            '$-1 \\le c \\le 1$. Aucune condition pour $\\tan x = c$. Dans les trois cas, ' +
-            'tu détermines d\'abord un angle $\\alpha$ — à la calculatrice ou grâce à une ' +
-            'valeur remarquable. Ensuite, tu utilises la **symétrie du cercle ' +
-            'trigonométrique** pour écrire toutes les solutions. Dans ce chapitre, la lettre ' +
-            '$c$ désigne toujours le second membre, et $k$ toujours un **entier** ' +
-            '($k \\in \\mathbb{Z}$) — celui des « $+2k\\pi$ ».',
+            "Une équation trigonométrique contient l'inconnue dans un sinus, un cosinus ou une tangente. " +
+            "Pour que $\\sin x = c$ ou $\\cos x = c$ ait une solution, il faut $-1 \\le c \\le 1$. " +
+            "Il n'y a aucune condition pour $\\tan x = c$. " +
+            "Dans les trois cas, trouve d'abord un angle $\\alpha$. " +
+            "Utilise la calculatrice ou une valeur remarquable (une valeur exacte à connaître, comme celles du tableau du point 4). " +
+            "Ensuite, la **symétrie du cercle trigonométrique** te donne toutes les solutions. " +
+            "Dans ce chapitre, la lettre $c$ désigne toujours le nombre du côté droit de l'égalité. " +
+            "La lettre $k$ désigne toujours un **entier** ($k \\in \\mathbb{Z}$) : c'est celui des « $+2k\\pi$ ».",
         },
         {
           kind: 'intuition',
           label: 'Pourquoi deux solutions, en général ?',
           text:
-            'Le cercle trigonométrique est symétrique. Pour une même hauteur (un même ' +
-            'sinus), il y a presque toujours deux points sur le cercle : un à gauche, un à ' +
-            'droite — comme un reflet dans un miroir vertical. Pour une même abscisse (un ' +
-            'même cosinus), c\'est pareil, mais le miroir est horizontal cette fois. C\'est ' +
-            'cette symétrie, pas une règle à apprendre par cœur, qui donne les deux ' +
-            'familles de solutions.',
+            "Le cercle trigonométrique est symétrique. " +
+            "Pour une même hauteur (un même sinus), il y a presque toujours deux points sur le cercle. " +
+            "L'un est à gauche, l'autre à droite, comme un reflet dans un miroir vertical. " +
+            "Pour une même abscisse (un même cosinus), c'est pareil, mais le miroir est horizontal cette fois. " +
+            "C'est cette symétrie qui donne les deux familles de solutions : deux listes infinies de solutions. Ce n'est pas une règle à apprendre par cœur.",
         },
         {
           kind: 'rappel',
@@ -1718,23 +1730,24 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Soit $c \\in [-1\\,;1]$ et $\\alpha$ un réel tel que $\\sin\\alpha = c$. Sur le cercle ' +
-                'trigonométrique, le point image M de $\\alpha$ a pour ordonnée $c$.',
+                "Prends $c \\in [-1\\,;1]$ et un réel $\\alpha$ tel que $\\sin\\alpha = c$. " +
+                "Sur le cercle trigonométrique, le point image M de $\\alpha$ a pour ordonnée $c$.",
             },
             {
               kind: 'para',
               text:
-                'La droite horizontale $y = c$ coupe le cercle en M et en M\', le symétrique de M ' +
-                'par rapport à l\'axe vertical (en un seul point si $c = \\pm 1$). Aucun autre point ' +
-                'du cercle n\'a pour ordonnée $c$.',
+                "La droite horizontale $y = c$ coupe le cercle en M et en M'. " +
+                "M' est le symétrique de M par rapport à l'axe vertical. " +
+                "Si $c = \\pm 1$, il n'y a qu'un seul point. " +
+                "Aucun autre point du cercle n'a pour ordonnée $c$.",
             },
             {
               kind: 'para',
               text:
-                'Cette symétrie envoie $(1\\,;0)$ sur $(-1\\,;0)$ : l\'arc de M\' à $(-1\\,;0)$ mesure ' +
-                '$\\alpha$, comme l\'arc de $(1\\,;0)$ à M. L\'arc de $(1\\,;0)$ à M\' mesure donc ' +
-                '$\\pi - \\alpha$ : M\' est le point image de $\\pi - \\alpha$. Son ordonnée est la même que celle de M, donc $\\sin(\\pi - \\alpha) = ' +
-                '\\sin\\alpha = c$.',
+                "Cette symétrie envoie $(1\\,;0)$ sur $(-1\\,;0)$. " +
+                "L'arc de M' à $(-1\\,;0)$ mesure $\\alpha$, comme l'arc de $(1\\,;0)$ à M. " +
+                "L'arc de $(1\\,;0)$ à M' mesure donc $\\pi - \\alpha$ : M' est le point image de $\\pi - \\alpha$. " +
+                "Son ordonnée est la même que celle de M, donc $\\sin(\\pi - \\alpha) = \\sin\\alpha = c$.",
             },
             {
               kind: 'para',
@@ -1780,31 +1793,31 @@ export const trigonometrie: ChapterContent = {
               { angle: PI + 0.6, label: 'π+α', tone: 'accent' },
             ],
             connectPoints: true,
-            caption: 'tan x = c : deux points diamétralement opposés — une seule famille de solutions (période π)',
+            caption: 'tan x = c : deux points opposés sur le cercle , aux deux bouts d\'un diamètre. Ils donnent une seule famille de solutions (période π)',
           },
         },
         { kind: 'subheading', text: 'Le cas général — trig(ax+b) = c' },
         {
           kind: 'para',
           text:
-            'Résoudre $\\sin(ax+b) = c$ (ou avec un cosinus) suit toujours la même ' +
-            'démarche, en trois temps. Tu isoles l\'argument $u = ax+b$. Tu résous ' +
-            '$trig(u) = c$ à l\'aide du cercle trigonométrique (ci-dessus). Puis tu ' +
-            'reviens à x, en divisant **toute l\'équation en u** — y compris le terme de ' +
-            'période — par a. Ici, $a$ joue le rôle de $\\omega$ et $b$ celui de $\\varphi$ ' +
-            'dans $A\\sin(\\omega x+\\varphi)+b$ : ce $b$-là est un déphasage, pas le ' +
-            'décalage vertical.',
+            "Résoudre $\\sin(ax+b) = c$ (ou avec un cosinus) suit toujours la même démarche, en trois temps. " +
+            "Tu isoles l'argument $u = ax+b$ : ce qu'il y a dans les parenthèses. " +
+            "Tu résous $trig(u) = c$ avec le cercle trigonométrique (ci-dessus). " +
+            "Puis tu reviens à x. " +
+            "Pour cela, divise **toute l'équation en u** par a, y compris le terme de période. " +
+            "Ici, $a$ joue le rôle de $\\omega$ et $b$ celui de $\\varphi$ dans $A\\sin(\\omega x+\\varphi)+b$. " +
+            "Ce $b$-là est donc un déphasage, pas le décalage vertical.",
         },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
             'Pose $u = ax + b$, et réécris l\'équation en u : $trig(u) = c$.',
-            'Résous $trig(u) = c$ au cercle trigonométrique — pour cos et sin, deux ' +
-              'familles de solutions en général (une seule pour tan). Aucune solution si ' +
-              '$|c| > 1$ pour sin/cos.',
-            'Remplace u par ax+b, isole x en divisant **tout** — constante et terme ' +
-              'périodique — par a.',
+            "Résous $trig(u) = c$ au cercle trigonométrique. " +
+            "Pour cos et sin, il y a en général deux familles de solutions (une seule pour tan). " +
+            "Il n'y a aucune solution si $|c| > 1$ pour sin et cos.",
+            "Remplace u par ax+b. " +
+            "Isole x en divisant **tout** par a : la constante et le terme périodique.",
           ],
         },
         {
@@ -1836,7 +1849,7 @@ export const trigonometrie: ChapterContent = {
             // sous l'axe horizontal, au pied de la droite verticale.
             verticalLine: { x: 0.5, label: '' },
             freeLabels: [{ x: 0.66, y: -0.15, text: '1⁄2', tone: 'accent' }],
-            caption: 'les deux points du cercle où l\'abscisse (cosinus) vaut $\\dfrac{1}{2}$ — symétriques par rapport à l\'axe horizontal',
+            caption: 'les deux points du cercle où l\'abscisse (cosinus) vaut $\\dfrac{1}{2}$, symétriques par rapport à l\'axe horizontal',
           },
         },
         {
@@ -1867,7 +1880,7 @@ export const trigonometrie: ChapterContent = {
               'les 6 solutions en x dans $[0\\,;2\\pi[$ : en orange la famille ' +
               '$\\dfrac{7\\pi}{36} + \\dfrac{2k\\pi}{3}$, en vert la famille $-\\dfrac{\\pi}{36} + \\dfrac{2k\\pi}{3}$. ' +
               'Dans chaque famille, deux solutions voisines sont à $\\dfrac{2\\pi}{3}$ (un tiers de tour) ' +
-              'l\'une de l\'autre : avec $a = 3$, chaque famille donne 3 solutions par tour',
+              'l\'une de l\'autre. Avec $a = 3$, chaque famille donne 3 solutions par tour',
           },
         },
         {
@@ -1875,26 +1888,27 @@ export const trigonometrie: ChapterContent = {
           tag: 'equation-trig-widget',
           label: 'Manipule toi-même — résous trig(ax+b) = c en direct',
           caption:
-            'Choisis sin, cos ou tan, puis règle a, b (en multiples de π) et le second ' +
-            'membre c. Le cercle ne dépend que de c ; les familles de solutions, et leur ' +
-            'liste dans [0 ; 2π[, dépendent de a et b. Pour tan, les valeurs interdites ' +
-            'sont signalées.',
+            "Choisis sin, cos ou tan. " +
+            "Règle ensuite a, b (en multiples de π) et le nombre c du côté droit. " +
+            "Le cercle ne dépend que de c. " +
+            "Les familles de solutions, et leur liste dans [0 ; 2π[, dépendent de a et b. " +
+            "Pour tan, les valeurs interdites (où la tangente n'existe pas) sont signalées.",
         },
         {
           kind: 'piege',
           text:
-            'Diviser **seulement** le terme constant par a, en oubliant le « $+\\,2k\\pi$ » : ça ' +
-            'donne une famille de solutions avec la mauvaise période ($2\\pi$ au lieu de $\\dfrac{2\\pi}{a}$) ' +
-            '! Toute l\'équation en u — terme constant **et** terme périodique — passe par la ' +
-            'même division.',
+            "Diviser **seulement** le terme constant par a, en oubliant le « $+\\,2k\\pi$ » : c'est une erreur ! " +
+            "Tu obtiens une famille de solutions avec la mauvaise période ($2\\pi$ au lieu de $\\dfrac{2\\pi}{a}$). " +
+            "Toute l'équation en u passe par la même division : le terme constant **et** le terme périodique.",
         },
         {
           kind: 'attention',
           label: 'Attention — |c| > 1 : aucune solution',
           text:
-            '$\\cos(u) = 1{,}5$ n\'a **aucune** solution, car cosinus (comme sinus) ne ' +
-            'prend jamais de valeur en dehors de [−1 ; 1]. Ce n\'est pas une erreur à ' +
-            'corriger — c\'est une réponse valable : l\'ensemble des solutions est vide.',
+            "$\\cos(u) = 1{,}5$ n'a **aucune** solution. " +
+            "En effet, le cosinus (comme le sinus) ne prend jamais de valeur en dehors de [−1 ; 1]. " +
+            "Ce n'est pas une erreur à corriger : c'est une réponse valable. " +
+            "L'ensemble des solutions est vide.",
         },
         {
           kind: 'exemple',
@@ -1912,11 +1926,11 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un produit est nul dès que **l\'un** de ses facteurs est nul : $A \\cdot B = 0 ' +
-            '\\iff A = 0$ ou $B = 0$. Chaque facteur donne une équation $trig(ax+b) = c$ que tu ' +
-            'sais déjà résoudre ; l\'ensemble des solutions est la **réunion** des solutions des ' +
-            'deux facteurs. Si l\'équation n\'est pas encore factorisée, cherche un facteur ' +
-            'commun : avec $T = \\cos(x)$ par exemple, $T^2 - cT = 0$ devient $T(T-c) = 0$.',
+            "Un produit est nul dès que **l'un** de ses facteurs est nul : $A \\cdot B = 0 \\iff A = 0$ ou $B = 0$. " +
+            "Chaque facteur donne une équation $trig(ax+b) = c$ que tu sais déjà résoudre. " +
+            "L'ensemble des solutions est la **réunion** des solutions des deux facteurs : on les met toutes ensemble. " +
+            "Si l'équation n'est pas encore factorisée, cherche un facteur commun. " +
+            "Par exemple, avec $T = \\cos(x)$, $T^2 - cT = 0$ devient $T(T-c) = 0$.",
         },
         {
           kind: 'exemple',
@@ -1942,26 +1956,26 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Diviser les deux membres par $\\cos(x)$ pour « simplifier » : on perd toutes les ' +
-            'solutions de $\\cos(x) = 0$. Dans un produit nul, on ne divise jamais par un ' +
-            'facteur — on le met en évidence.',
+            "Diviser les deux côtés de l'égalité par $\\cos(x)$ pour « simplifier » est un piège. " +
+            "On perd toutes les solutions de $\\cos(x) = 0$. " +
+            "Dans un produit nul, on ne divise jamais par un facteur. On le met en évidence : on le sort en facteur.",
         },
         { kind: 'subheading', text: 'Équation du second degré en sin ou en cos' },
         {
           kind: 'para',
           text:
-            'Quand une équation mélange $\\sin^2(x)$ et $\\cos(x)$ (ou $\\cos^2(x)$ et $\\sin(x)$), ' +
-            'l\'identité $\\sin^2(x) + \\cos^2(x) = 1$ permet de tout écrire avec **une seule** ' +
-            'fonction. Un changement de variable ramène alors à une équation du second degré.',
+            "Parfois, une équation mélange $\\sin^2(x)$ et $\\cos(x)$ (ou $\\cos^2(x)$ et $\\sin(x)$). " +
+            "L'identité $\\sin^2(x) + \\cos^2(x) = 1$ permet alors de tout écrire avec **une seule** fonction. " +
+            "Un changement de variable (on remplace cette fonction par une nouvelle lettre) ramène ensuite à une équation du second degré.",
         },
         {
           kind: 'methode',
           label: 'Méthode — substitution t = cos(x) ou t = sin(x)',
           items: [
-            'Remplace $\\sin^2(x)$ par $1 - \\cos^2(x)$ (ou $\\cos^2(x)$ par $1 - \\sin^2(x)$) : ' +
-              'il ne reste qu\'une fonction trigonométrique.',
-            'Pose $t = \\cos(x)$ (ou $t = \\sin(x)$) et résous l\'équation du second degré en $t$ ' +
-              '(discriminant).',
+            "Remplace $\\sin^2(x)$ par $1 - \\cos^2(x)$ (ou $\\cos^2(x)$ par $1 - \\sin^2(x)$). " +
+            "Il ne reste alors qu'une fonction trigonométrique.",
+            "Pose $t = \\cos(x)$ (ou $t = \\sin(x)$). " +
+            "Résous l'équation du second degré en $t$, avec le discriminant.",
             '**Rejette** toute racine $t$ en dehors de $[-1\\,;1]$ : un cosinus ou un sinus ne ' +
               'prend jamais une telle valeur.',
             'Pour chaque racine restante, résous $\\cos(x) = t$ (ou $\\sin(x) = t$) au cercle ' +
@@ -1985,19 +1999,19 @@ export const trigonometrie: ChapterContent = {
           tag: 'substitution-cos-widget',
           label: 'Manipule toi-même : t = cos x, garder ou rejeter',
           caption:
-            'Règle a, b et c (ou choisis une équation) : la parabole en t montre les ' +
-            'racines, la bande verte [−1 ; 1] celles qu\'on garde, les autres sont barrées. ' +
-            'Chaque racine gardée est reportée sur le cercle trigonométrique (droite ' +
-            'verticale pour cos, horizontale pour sin) : on lit les solutions en x dans [0 ' +
-            '; 2π[.',
+            "Règle a, b et c, ou choisis une équation. " +
+            "La parabole en t montre les racines. " +
+            "La bande verte [−1 ; 1] montre celles qu'on garde ; les autres sont barrées. " +
+            "Chaque racine gardée est reportée sur le cercle trigonométrique : droite verticale pour cos, horizontale pour sin. " +
+            "On lit les solutions en x dans [0 ; 2π[.",
         },
         {
           kind: 'attention',
           label: 'Attention — une racine rejetée n\'est pas une erreur',
           text:
-            'Trouver $t = -\\dfrac{3}{2}$ ou $t = 2$ ne signifie pas que ton calcul est faux : ' +
-            'c\'est une racine de l\'équation en $t$ qui ne correspond à aucun angle. Si toutes ' +
-            'les racines sont rejetées, l\'équation n\'a aucune solution.',
+            "Trouver $t = -\\dfrac{3}{2}$ ou $t = 2$ ne veut pas dire que ton calcul est faux. " +
+            "C'est une racine de l'équation en $t$ qui ne correspond à aucun angle. " +
+            "Si toutes les racines sont rejetées, l'équation n'a aucune solution.",
         },
         {
           kind: 'exemple',
@@ -2014,9 +2028,9 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Pour résoudre $\\cos(A) = \\sin(B)$, on écrit les deux membres avec la **même** ' +
-            'fonction grâce aux angles complémentaires, puis on égale les arguments, comme au ' +
-            'cercle trigonométrique.',
+            "Pour résoudre $\\cos(A) = \\sin(B)$, écris les deux côtés avec la **même** fonction, grâce aux angles complémentaires. " +
+            "Deux angles sont complémentaires quand leur somme vaut un angle droit. " +
+            "Ensuite, égale les arguments, comme au cercle trigonométrique.",
         },
         {
           kind: 'rappel',
@@ -2045,41 +2059,41 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Pour $\\tan(A) = -\\tan(B)$, recopier le signe moins à l\'extérieur et écrire ' +
-            '$A = B + k\\pi$ : c\'est faux. On écrit d\'abord $-\\tan(B) = \\tan(-B)$, ce qui ' +
-            'donne $A = -B + k\\pi$.',
+            "Pour $\\tan(A) = -\\tan(B)$, ne recopie pas le signe moins à l'extérieur pour écrire $A = B + k\\pi$ : c'est faux. " +
+            "Écris d'abord $-\\tan(B) = \\tan(-B)$. " +
+            "Cela donne $A = -B + k\\pi$.",
         },
         {
           kind: 'atelier',
           tag: 'intersections-trig-widget',
           label: 'Manipule toi-même : les solutions sont des intersections',
           caption:
-            'Choisis une équation du cours : ses deux membres sont tracés sur [0 ; 2π[ et ' +
-            'chaque point d\'intersection est une solution, avec son abscisse exacte. Le ' +
-            'dernier réglage, sin(x) = c, montre qu\'on a deux solutions en général, une ' +
-            'seule si c = ±1, aucune si |c| > 1.',
+            "Choisis une équation du cours. " +
+            "Ses deux côtés sont tracés sur [0 ; 2π[. " +
+            "Chaque point d'intersection est une solution, avec son abscisse exacte. " +
+            "Le dernier réglage, sin(x) = c, montre trois cas. " +
+            "On a deux solutions en général, une seule si c = ±1, aucune si |c| > 1.",
         },
         {
           kind: 'attention',
           label: 'Attention — la tangente n\'existe pas partout',
           text:
-            '$\\tan(u)$ n\'est pas définie quand $u = \\dfrac{\\pi}{2} + k\\pi$. Dès qu\'une ' +
-            'équation contient une tangente (facteur d\'un produit, égalité de deux tangentes), ' +
-            'vérifie chaque valeur trouvée : si l\'argument d\'une tangente vaut ' +
-            '$\\dfrac{\\pi}{2} + k\\pi$, la valeur est **rejetée**. Par exemple, $x = ' +
-            '\\dfrac{3\\pi}{4}$ ne peut pas être solution d\'une équation contenant ' +
-            '$\\tan\\left(x - \\dfrac{\\pi}{4}\\right)$, car $\\tan\\left(\\dfrac{\\pi}{2}\\right)$ ' +
-            'n\'existe pas.',
+            "$\\tan(u)$ n'est pas définie quand $u = \\dfrac{\\pi}{2} + k\\pi$. " +
+            "Une équation contient une tangente (facteur d'un produit, égalité de deux tangentes) ? " +
+            "Vérifie alors chaque valeur trouvée. " +
+            "Si l'argument d'une tangente vaut $\\dfrac{\\pi}{2} + k\\pi$, la valeur est **rejetée**. " +
+            "Par exemple, $x = \\dfrac{3\\pi}{4}$ ne peut pas être solution d'une équation qui contient $\\tan\\left(x - \\dfrac{\\pi}{4}\\right)$. " +
+            "En effet, $\\tan\\left(\\dfrac{\\pi}{2}\\right)$ n'existe pas.",
         },
         {
           kind: 'entrainement',
           title: 'Équations trigonométriques trig(ax+b)=k',
           generatorId: '5gen10',
           description: [
-            'Résous des équations trigonométriques : trig(ax+b) = c, produit nul, second degré ' +
-              'en sin ou cos (substitution t), égalité de deux expressions (cos(A) = sin(B), ' +
-              'tan(A) = −tan(B)). Donne les familles de solutions puis les solutions dans ' +
-              '[0 ; 2π[, y compris les cas sans solution.',
+            "Résous des équations trigonométriques de quatre sortes. " +
+            "Il y a trig(ax+b) = c, le produit nul et le second degré en sin ou cos. Pour le second degré, on pose une nouvelle lettre t. " +
+            "Il y a aussi l'égalité de deux expressions (cos(A) = sin(B), tan(A) = −tan(B)). " +
+            "Donne les familles de solutions, puis les solutions dans [0 ; 2π[, y compris les cas sans solution.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 10. Équations trigonométriques trig(ax+b)=k »',
@@ -2095,7 +2109,9 @@ export const trigonometrie: ChapterContent = {
       partie: 'Équations et modélisation',
       essentiel: [
         'Toujours dans cet ordre : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $\\omega = \\dfrac{2\\pi}{T}$, puis φ par la condition initiale.',
-        'Départ hors d\'un extremum : $\\sin\\varphi = m$ a deux candidats, $\\arcsin(m)$ et $\\pi - \\arcsin(m)$ ; le sens de variation au départ tranche. Vérifie le modèle sur une deuxième donnée.',
+        "Si le départ n'est pas un extremum, $\\sin\\varphi = m$ a deux candidats : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. " +
+        "Le sens de variation au départ permet de choisir. " +
+        "Vérifie le modèle sur une deuxième donnée.",
         'Inéquation : $\\sin(u) \\geq m$ donne l\'arc du haut, $u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ ; on revient à t par $t = \\dfrac{u - \\varphi}{\\omega}$.',
       ],
       enTroisPhrases: [
@@ -2114,11 +2130,13 @@ export const trigonometrie: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Face à une situation concrète et périodique (grande roue, marée, température ' +
-            'saisonnière…), tu construis le modèle sinusoïdal toujours dans le **même ' +
-            'ordre**. D\'abord l\'amplitude et le décalage vertical, à partir des valeurs ' +
-            'extrêmes. Ensuite la période (donc la pulsation). Et enfin le déphasage φ — le ' +
-            'seul paramètre qui a besoin d\'une **condition initiale** précise, donnée par l\'énoncé.',
+            "Une situation est périodique quand elle se répète à l'identique : grande roue, marée, température au fil des saisons… " +
+            "Pour la décrire, tu construis un modèle : une fonction sinusoïdale qui colle aux données. " +
+            "Tu le construis toujours dans le **même ordre**. " +
+            "D'abord l'amplitude et le décalage vertical, à partir des valeurs extrêmes. " +
+            "Ensuite la période, donc la pulsation. " +
+            "Enfin le déphasage φ. " +
+            "C'est le seul paramètre qui a besoin d'une **condition initiale** : la valeur connue au départ, donnée par l'énoncé.",
         },
         {
           kind: 'methode',
@@ -2127,22 +2145,21 @@ export const trigonometrie: ChapterContent = {
             '$A = \\dfrac{\\text{valeur max} - \\text{valeur min}}{2}$.',
             '$b = \\dfrac{\\text{valeur max} + \\text{valeur min}}{2}$.',
             '$T$ = durée d\'un cycle complet (donnée par l\'énoncé) ⟹ $\\omega = \\dfrac{2\\pi}{T}$.',
-            'φ : injecte la condition initiale (une valeur connue à un instant connu) dans ' +
-              '$A\\sin(\\omega t+\\varphi)+b$. Résous en φ, en choisissant la solution la ' +
-              'plus simple parmi l\'infinité de solutions possibles.',
-            'Si la valeur de départ n\'est **pas** un extremum, $\\sin\\varphi = m$ a **deux** ' +
-              'solutions dans $]-\\pi\\,;\\pi]$ : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. C\'est ' +
-              'le **sens de variation** au départ (monte ou descend ?) qui tranche.',
+            "φ : place la condition initiale (une valeur connue à un instant connu) dans $A\\sin(\\omega t+\\varphi)+b$. " +
+            "Résous en φ. " +
+            "Parmi l'infinité de solutions, choisis la plus simple.",
+            "Si la valeur de départ n'est **pas** un extremum, $\\sin\\varphi = m$ a **deux** solutions dans $]-\\pi\\,;\\pi]$ : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. " +
+            "C'est le **sens de variation** au départ (monte ou descend ?) qui permet de choisir.",
           ],
         },
         {
           kind: 'rappel',
           label: 'Rappel — arcsin, l\'angle dont on connaît le sinus',
           items: [
-            'Pour $-1 \\le m \\le 1$, $\\arcsin(m)$ est **l\'angle de** $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ ' +
-              '**dont le sinus vaut** $m$ — c\'est la touche $\\sin^{-1}$ de la calculatrice (en ' +
-              'mode radian). Par exemple, $\\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$ et ' +
-              '$\\arcsin(-1) = -\\dfrac{\\pi}{2}$. L\'autre angle de même sinus est $\\pi - \\arcsin(m)$.',
+            "Pour $-1 \\le m \\le 1$, $\\arcsin(m)$ est **l'angle de** $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ **dont le sinus vaut** $m$. " +
+            "C'est la touche $\\sin^{-1}$ de la calculatrice (en mode radian). " +
+            "Par exemple, $\\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$ et $\\arcsin(-1) = -\\dfrac{\\pi}{2}$. " +
+            "L'autre angle de même sinus est $\\pi - \\arcsin(m)$.",
           ],
         },
         {
@@ -2152,9 +2169,11 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Une grande roue a un rayon de 15 m. Le centre de la roue est situé à 17 m ' +
-                'du sol. Elle fait un tour complet en 8 minutes. À l\'instant $t=0$ ' +
-                '(l\'embarquement), une nacelle se trouve à son point le plus bas.',
+                "Une grande roue a un rayon de 15 m. " +
+                "Le centre de la roue est à 17 m du sol. " +
+                "Elle fait un tour complet en 8 minutes. " +
+                "À l'instant $t=0$ (l'embarquement), une nacelle se trouve à son point le plus bas. " +
+                "La nacelle est la cabine où montent les passagers.",
             },
             {
               kind: 'illustrationGroup',
@@ -2210,9 +2229,8 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Vérification : $hauteur(4) = 15\\sin(\\pi - \\pi/2) + 17 = 15\\sin(\\pi/2)+17 ' +
-                '= 32$ m. C\'est exactement le point le plus haut, atteint après un ' +
-                'demi-tour (4 minutes) — cohérent !',
+                "Vérification : $hauteur(4) = 15\\sin(\\pi - \\pi/2) + 17 = 15\\sin(\\pi/2)+17 = 32$ m. " +
+                "C'est exactement le point le plus haut, atteint après un demi-tour (4 minutes) : c'est cohérent !",
             },
           ],
         },
@@ -2220,9 +2238,9 @@ export const trigonometrie: ChapterContent = {
           kind: 'exemple',
           badge: 'maximum atteint à un instant t₀ ≠ 0',
           formula:
-            'Dans une ville, la température moyenne mensuelle varie entre $-2$ °C et $14$ °C, avec ' +
-            'une période de 12 mois. Le maximum est atteint en juillet, à $t_0 = 7$ ($t$ en mois). ' +
-            'Détermine le modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$.',
+            "Dans une ville, la température moyenne de chaque mois varie entre $-2$ °C et $14$ °C. La période est de 12 mois. " +
+            "Le maximum est atteint en juillet, à $t_0 = 7$ ($t$ en mois). " +
+            "Détermine le modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$.",
           steps: [
             { tag: 'A et b, à partir des extrêmes', text: '$A = \\dfrac{14 - (-2)}{2} = 8$ ; $b = \\dfrac{14 + (-2)}{2} = 6$' },
             { tag: 'pulsation, avec T = 12', text: '$\\omega = \\dfrac{2\\pi}{12} = \\dfrac{\\pi}{6}$' },
@@ -2249,7 +2267,7 @@ export const trigonometrie: ChapterContent = {
             { tag: 'deux candidats dans ]−π ; π]', text: '$\\varphi_1 = \\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$ ou $\\varphi_2 = \\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$' },
             {
               tag: 'le sens de variation tranche',
-              text: 'au départ, $u = \\varphi$ ; la nacelle monte si le point du cercle monte, c\'est-à-dire si $\\cos\\varphi > 0$. Or $\\cos\\dfrac{\\pi}{6} > 0$ et $\\cos\\dfrac{5\\pi}{6} < 0$ : on garde $\\varphi = \\dfrac{\\pi}{6}$',
+              text: 'au départ, $u = \\varphi$. La nacelle monte si le point du cercle monte, donc si $\\cos\\varphi > 0$. Or $\\cos\\dfrac{\\pi}{6} > 0$ et $\\cos\\dfrac{5\\pi}{6} < 0$ : on garde $\\varphi = \\dfrac{\\pi}{6}$',
             },
             { tag: 'vérification — le maximum doit arriver bientôt', text: '$hauteur\\left(\\dfrac{4}{3}\\right) = 15\\sin\\left(\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}\\right) + 17 = 15 + 17 = 32$ m : le point haut, atteint après 1 min 20 s' },
           ],
@@ -2272,49 +2290,48 @@ export const trigonometrie: ChapterContent = {
             xAxisLabel: 't (min)',
             yAxisLabel: 'hauteur (m)',
             caption:
-              'les deux candidats passent par 24,5 m à $t = 0$ (point orange) : en vert $\\varphi = \\dfrac{\\pi}{6}$ (la nacelle monte, ' +
-              'retenu), en gris $\\varphi = \\dfrac{5\\pi}{6}$ (elle descendrait, rejeté)',
+              "les deux candidats passent par 24,5 m à $t = 0$ (point orange). " +
+              "En vert, $\\varphi = \\dfrac{\\pi}{6}$ : la nacelle monte, on le garde. " +
+              "En gris, $\\varphi = \\dfrac{5\\pi}{6}$ : elle descendrait, on le rejette.",
           },
         },
         {
           kind: 'attention',
           label: 'Attention — φ n\'est pas unique',
           text:
-            'L\'équation $\\sin(\\varphi) = -1$ a une infinité de solutions ($\\varphi = ' +
-            '-\\pi/2 + 2k\\pi$). On choisit, par convention, la plus simple — en général ' +
-            'celle qui appartient à $]-\\pi\\,;\\,\\pi]$. Mais n\'importe quelle autre ' +
-            'valeur de cette famille donnerait exactement la même fonction, puisque le ' +
-            'sinus est périodique de période 2π. Attention : ce « $+2k\\pi$ » n\'est pas la ' +
-            'seule ambiguïté. Hors d\'un extremum, $\\sin\\varphi = m$ a deux solutions ' +
-            '**vraiment différentes** dans $]-\\pi\\,;\\pi]$ (exemple ci-dessus) : elles ' +
-            'donnent deux fonctions différentes, et seul le sens de variation permet de choisir.',
+            "L'équation $\\sin(\\varphi) = -1$ a une infinité de solutions ($\\varphi = -\\pi/2 + 2k\\pi$). " +
+            "Par convention, on choisit la plus simple : en général celle qui appartient à $]-\\pi\\,;\\,\\pi]$. " +
+            "Mais n'importe quelle autre valeur de cette famille donnerait exactement la même fonction. " +
+            "En effet, le sinus a pour période 2π. " +
+            "Attention : ce « $+2k\\pi$ » n'est pas le seul piège. " +
+            "Hors d'un extremum, $\\sin\\varphi = m$ a deux solutions **vraiment différentes** dans $]-\\pi\\,;\\pi]$ (exemple ci-dessus). " +
+            "Elles donnent deux fonctions différentes, et seul le sens de variation permet de choisir.",
         },
         {
           kind: 'astuce',
           text:
-            'Une fois ton modèle construit, vérifie-le toujours sur **une deuxième donnée** ' +
-            'de l\'énoncé — ici, le point haut à t=4, un demi-tour plus tard, comme dans ' +
-            'l\'exemple ci-dessus. Une erreur de signe sur φ se détecte tout de suite si la ' +
-            'vérification donne un minimum au lieu d\'un maximum, ou l\'inverse.',
+            "Une fois ton modèle construit, vérifie-le toujours sur **une deuxième donnée** de l'énoncé. " +
+            "Ici, c'est le point haut à t=4, un demi-tour plus tard, comme dans l'exemple ci-dessus. " +
+            "Une erreur de signe sur φ se voit tout de suite. La vérification donne alors un minimum au lieu d'un maximum, ou l'inverse.",
         },
         { kind: 'subheading', text: 'Deux points de la courbe : un système en ω et φ' },
         {
           kind: 'para',
           text:
-            'Parfois, l\'énoncé ne donne ni la période ni un extremum, mais **deux points** ' +
-            '$(t_1\\,;f_1)$ et $(t_2\\,;f_2)$ de la courbe (A et b étant connus). Chaque point ' +
-            'donne une équation en ω et φ : il suffit de résoudre ce système.',
+            "Parfois, l'énoncé ne donne ni la période ni un extremum. " +
+            "Il donne plutôt **deux points** $(t_1\\,;f_1)$ et $(t_2\\,;f_2)$ de la courbe, avec A et b connus. " +
+            "Chaque point donne une équation en ω et φ : il suffit de résoudre ce système. " +
+            "Un système, ce sont deux équations à résoudre en même temps.",
         },
         {
           kind: 'methode',
           label: 'Méthode — modèle à partir de deux points (A et b connus)',
           items: [
             'Pour chaque point, isole le sinus : $\\sin(\\omega t_i + \\varphi) = \\dfrac{f_i - b}{A}$.',
-            'Si les deux points sont sur une même montée de la courbe (argument compris entre ' +
-              '$-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$), l\'argument est exactement l\'arcsin : ' +
-              '$\\omega t_i + \\varphi = \\alpha_i$ avec $\\alpha_i = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$. ' +
-              'Tu obtiens deux équations du premier degré en ω et φ.',
-            'Soustrais-les membre à membre : φ disparaît et $\\omega = \\dfrac{\\alpha_2 - \\alpha_1}{t_2 - t_1}$. ' +
+            "Les deux points sont parfois sur une même montée de la courbe (argument entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$). " +
+            "Alors l'argument est exactement l'arcsin : $\\omega t_i + \\varphi = \\alpha_i$ avec $\\alpha_i = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$. " +
+            "Tu obtiens deux équations du premier degré en ω et φ.",
+            'Soustrais-les côté par côté : φ disparaît et $\\omega = \\dfrac{\\alpha_2 - \\alpha_1}{t_2 - t_1}$. ' +
               'Remplace ensuite ω dans l\'une des deux : $\\varphi = \\alpha_1 - \\omega t_1$.',
             'Vérifie le modèle au second point.',
           ],
@@ -2325,7 +2342,7 @@ export const trigonometrie: ChapterContent = {
           formula:
             'La température (en °C) dans une serre suit un modèle $f(t) = 4\\sin(\\omega t + \\varphi) + 10$, ' +
             'avec $t$ en heures et $\\omega > 0$. À $t = 1$, il fait 10 °C ; à $t = 3$, il fait 12 °C. ' +
-            'Ces deux points sont sur une même montée de la courbe : en chacun d\'eux, l\'argument ' +
+            'Ces deux points sont sur une même montée de la courbe. En chacun d\'eux, l\'argument ' +
             '$\\omega t + \\varphi$ est compris entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$. Détermine ω et φ.',
           steps: [
             {
@@ -2369,8 +2386,8 @@ export const trigonometrie: ChapterContent = {
             xAxisLabel: 't (h)',
             yAxisLabel: 'f(t) (°C)',
             caption:
-              'les deux points connus $P_1(1\\,;10)$ et $P_2(3\\,;12)$ sont sur la même montée de la courbe : ' +
-              'leurs arguments, 0 et $\\dfrac{\\pi}{6}$, sont bien entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$. ' +
+              'les deux points connus $P_1(1\\,;10)$ et $P_2(3\\,;12)$ sont sur la même montée de la courbe. ' +
+              'Leurs arguments, 0 et $\\dfrac{\\pi}{6}$, sont bien entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$. ' +
               'Le modèle trouvé atteint son maximum en $t = 7$ et a une période de 24 h',
           },
         },
@@ -2378,17 +2395,21 @@ export const trigonometrie: ChapterContent = {
           kind: 'attention',
           label: 'Attention — arcsin ne donne qu\'un seul angle',
           text:
-            'L\'arcsin renvoie toujours un angle de $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$. ' +
-            'Écrire $\\omega t_i + \\varphi = \\arcsin(\\ldots)$ n\'est donc juste que si l\'argument est ' +
-            'dans cet intervalle — d\'où la condition « une même montée ». Sur une descente, ' +
-            'l\'argument serait $\\pi - \\alpha_i$, comme pour les deux candidats de φ plus haut.',
+            "L'arcsin renvoie toujours un angle de $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$. " +
+            "Écrire $\\omega t_i + \\varphi = \\arcsin(\\ldots)$ n'est donc juste que si l'argument est dans cet intervalle. " +
+            "D'où la condition « une même montée ». " +
+            "Sur une descente, l'argument serait $\\pi - \\alpha_i$, comme pour les deux candidats de φ plus haut.",
         },
         {
           kind: 'entrainement',
           title: 'Choisir φ quand le départ n\'est pas un extremum',
           generatorId: '5gen54',
           description: [
-            'Grande roue, roue à aubes, pédalier, marée, ressort ou lac : la grandeur ne part pas d\'un extremum. Calcule A, b et ω, isole sin φ, trouve les deux candidats arcsin m et π − arcsin m, garde celui que le sens de variation impose (monte ou descend ?), puis vérifie le modèle par l\'instant du premier maximum.',
+            "Grande roue, roue à aubes, pédalier, marée, ressort ou lac : la grandeur ne part pas d'un extremum. " +
+            "Calcule A, b et ω, puis isole sin φ. " +
+            "Trouve les deux candidats arcsin m et π − arcsin m. " +
+            "Garde celui que le sens de variation impose : monte ou descend ? " +
+            "Vérifie enfin le modèle par l'instant du premier maximum.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 54. Choisir φ quand le départ n\'est pas un extremum »',
@@ -2419,28 +2440,30 @@ export const trigonometrie: ChapterContent = {
               xAxisLabel: "jour de l'année (j)",
               yAxisLabel: 'durée du jour (h)',
               caption:
-                "Un modèle réaliste pour la Belgique — le même que dans l'atelier ci-dessous, avec " +
-                "A = 4,5 : $d(j) = 12 + 4{,}5\\sin\\left(\\dfrac{2\\pi(j-80)}{365{,}24}\\right)$, où " +
-                "j est le numéro du jour dans l'année (j = 1 le 1er janvier). Amplitude 4,5 h autour " +
-                "d'une moyenne de 12 h. Le décalage horizontal Φ = 80 place le jour moyen (12 h, " +
-                "en montant) au 80e jour, l'équinoxe de printemps ; le maximum arrive un quart de " +
-                "période plus tard (j ≈ 171, solstice d'été), le minimum trois quarts de période " +
-                "plus tard (j ≈ 354, solstice d'hiver).",
+                "Un modèle réaliste pour la Belgique, le même que dans l'atelier ci-dessous, avec A = 4,5 : $d(j) = 12 + 4{,}5\\sin\\left(\\dfrac{2\\pi(j-80)}{365{,}24}\\right)$. " +
+                "Ici, j est le numéro du jour dans l'année (j = 1 le 1er janvier). " +
+                "L'amplitude est de 4,5 h autour d'une moyenne de 12 h. " +
+                "Le décalage horizontal Φ = 80 place le jour moyen (12 h, en montant) au 80e jour. " +
+                "C'est l'équinoxe de printemps, où le jour et la nuit durent autant. " +
+                "Le maximum arrive un quart de période plus tard (j ≈ 171, solstice d'été, le jour le plus long). " +
+                "Le minimum arrive trois quarts de période plus tard (j ≈ 354, solstice d'hiver, le jour le plus court).",
             },
           ],
           text:
-            "La durée du jour (le temps entre le lever et le coucher du soleil) varie de " +
-            "façon périodique au fil de l'année — minimale au solstice d'hiver, maximale au " +
-            "solstice d'été, avec une période d'environ 365,24 jours (une année). C'est un exemple parfait de fonction sinusoïdale en contexte, " +
-            "construite selon la méthode de cette section. Le décalage vertical b vaut à peu " +
-            "près 12 heures **à toutes les latitudes** : sur l'année, le jour dure en moyenne " +
-            "autant que la nuit. C'est l'**amplitude** qui dépend de la latitude : presque " +
-            "nulle à l'équateur (le jour y dure environ 12 h toute l'année), environ 4,5 h en " +
-            "Belgique, et de plus en plus grande en s'approchant des pôles. Le déphasage, enfin, " +
-            "se cale sur l'équinoxe de printemps (le 21 mars, 80e jour de l'année), où le jour " +
-            "dure 12 h et s'allonge. Les " +
-            "météorologues et les agriculteurs utilisent ce type de modèle pour prévoir les " +
-            "heures d'ensoleillement plusieurs mois à l'avance.",
+            "La durée du jour est le temps entre le lever et le coucher du soleil. Elle varie de façon périodique au fil de l'année. " +
+            "Elle est minimale au solstice d'hiver et maximale au solstice d'été. " +
+            "Sa période est d'environ 365,24 jours (une année). " +
+            "C'est un exemple parfait de fonction sinusoïdale en contexte, construite selon la méthode de ce point. " +
+            "Le décalage vertical b vaut à peu près 12 heures **à toutes les latitudes**. " +
+            "La latitude dit à quelle distance de l'équateur on se trouve, vers le nord ou vers le sud. " +
+            "Sur l'année, le jour dure en moyenne autant que la nuit. " +
+            "C'est l'**amplitude** qui dépend de la latitude. " +
+            "Elle est presque nulle à l'équateur : le jour y dure environ 12 h toute l'année. " +
+            "Elle vaut environ 4,5 h en Belgique, et grandit encore en s'approchant des pôles. " +
+            "Le déphasage, enfin, se cale sur l'équinoxe de printemps (le 21 mars, 80e jour de l'année). " +
+            "Ce jour-là, le jour dure 12 h et s'allonge. " +
+            "Les météorologues et les agriculteurs utilisent ce type de modèle. " +
+            "Ils prévoient ainsi les heures d'ensoleillement plusieurs mois à l'avance.",
           domaines: ['Astronomie', 'Climat'],
         },
         {
@@ -2448,49 +2471,46 @@ export const trigonometrie: ChapterContent = {
           tag: 'duree-jour-latitude-widget',
           label: 'Manipule toi-même : la durée du jour selon la latitude',
           caption:
-            'Fais varier la latitude : la durée du jour au fil de l\'année est calculée avec ' +
-            'la formule astronomique $\\cos H_0 = -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$, et comparée au même ' +
-            'modèle que ci-dessus, $12 + A\\sin\\left(\\dfrac{2\\pi(j - 80)}{365{,}24}\\right)$, où $j$ est le numéro du jour ' +
-            'dans l\'année. Partout, b ≈ 12 h ; c\'est l\'amplitude A qui ' +
-            'grandit avec la latitude, jusqu\'au jour et à la nuit polaires au-delà de ' +
-            '66,5°.',
+            "Fais varier la latitude. " +
+            "La durée du jour au fil de l'année est calculée avec la formule astronomique $\\cos H_0 = -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$. " +
+            "Elle est comparée au même modèle que ci-dessus, $12 + A\\sin\\left(\\dfrac{2\\pi(j - 80)}{365{,}24}\\right)$, où $j$ est le numéro du jour dans l'année. " +
+            "Partout, b ≈ 12 h. " +
+            "C'est l'amplitude A qui grandit avec la latitude, jusqu'au jour et à la nuit polaires au-delà de 66,5°.",
         },
         { kind: 'subheading', text: 'Résoudre une inéquation f(t) ≥ y₀ ou f(t) ≤ y₀' },
         {
           kind: 'para',
           text:
-            'Une fois le modèle construit, une question fréquente est : **pendant combien de ' +
-            'temps** la grandeur dépasse-t-elle (ou reste-t-elle sous) un seuil $y_0$ ? On résout ' +
-            'alors $A\\sin(\\omega t+\\varphi)+b \\geq y_0$ avec la même démarche que pour une ' +
-            'équation (section précédente) : isoler le sinus, lire la réponse sur le cercle — un ' +
-            '**arc** cette fois, pas deux points — puis revenir à $t$.',
+            "Une fois le modèle construit, une question revient souvent. " +
+            "**Pendant combien de temps** la grandeur dépasse-t-elle un seuil $y_0$ (une valeur limite), ou reste-t-elle en dessous ? " +
+            "On résout alors une inéquation (une inégalité qui contient l'inconnue) : $A\\sin(\\omega t+\\varphi)+b \\geq y_0$. " +
+            "La démarche est la même que pour une équation (point précédent). " +
+            "Isole le sinus, puis lis la réponse sur le cercle : un **arc** cette fois, pas deux points. " +
+            "Reviens enfin à $t$.",
         },
         {
           kind: 'methode',
           label: 'Méthode — inéquation sinusoïdale',
           items: [
-            'Pose $u = \\omega t + \\varphi$ et isole le sinus : $\\sin(u) \\geq m$ (ou ' +
-              '$\\leq m$), avec $m = \\dfrac{y_0-b}{A}$ si $A > 0$ (si $A < 0$, le sens de ' +
-              'l\'inégalité s\'inverse).',
+            "Pose $u = \\omega t + \\varphi$ et isole le sinus : $\\sin(u) \\geq m$ (ou $\\leq m$). " +
+            "Ici, $m = \\dfrac{y_0-b}{A}$ si $A > 0$. " +
+            "Si $A < 0$, le sens de l'inégalité s'inverse.",
             'Si $m > 1$ ou $m < -1$, l\'inéquation est toujours vraie ou toujours fausse : ' +
               'conclus directement.',
-            'Sinon, lis l\'arc solution sur le cercle : $\\sin(u) \\geq m \\iff u \\in ' +
-              '[\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ (l\'arc du haut). Pour ' +
-              '$\\sin(u) \\leq m$, c\'est l\'arc complémentaire : $u \\in [\\pi - \\arcsin(m)\\,;' +
-              '2\\pi + \\arcsin(m)] + 2k\\pi$.',
-            'Reviens à $t$ sur chaque borne : $t = \\dfrac{u - \\varphi}{\\omega}$ (avec ' +
-              '$\\omega > 0$, l\'ordre des bornes est conservé).',
-            'Liste les intervalles qui tombent dans la fenêtre demandée, en ajoutant ou ' +
-              'retranchant des périodes $T$.',
+            "Sinon, lis l'arc solution sur le cercle : $\\sin(u) \\geq m \\iff u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ (l'arc du haut). " +
+            "Pour $\\sin(u) \\leq m$, c'est l'autre partie du cercle, l'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)] + 2k\\pi$.",
+            "Reviens à $t$ sur chaque borne : $t = \\dfrac{u - \\varphi}{\\omega}$. " +
+            "Avec $\\omega > 0$, l'ordre des bornes ne change pas.",
+            "Liste les intervalles qui tombent dans la fenêtre demandée, en ajoutant ou en enlevant des périodes $T$.",
           ],
         },
         {
           kind: 'exemple',
           badge: 'un arc, puis retour à t',
           formula:
-            'Grande roue de l\'exemple résolu (départ au point bas) : pendant les 8 premières minutes, quand la nacelle est-elle à ' +
-            'au moins 24,5 m du sol ? On résout $15\\sin\\left(\\dfrac{\\pi}{4}t - ' +
-            '\\dfrac{\\pi}{2}\\right) + 17 \\geq 24{,}5$ pour $t \\in [0\\,;8]$.',
+            "Reprends la grande roue de l'exemple résolu (départ au point bas). " +
+            "Pendant les 8 premières minutes, quand la nacelle est-elle à au moins 24,5 m du sol ? " +
+            "On résout $15\\sin\\left(\\dfrac{\\pi}{4}t - \\dfrac{\\pi}{2}\\right) + 17 \\geq 24{,}5$ pour $t \\in [0\\,;8]$.",
           steps: [
             { tag: 'isoler le sinus, avec u = πt⁄4 − π⁄2', text: '$\\sin(u) \\geq \\dfrac{24{,}5 - 17}{15} = \\dfrac{1}{2}$' },
             { tag: 'lire l\'arc du haut sur le cercle', text: '$u \\in \\left[\\dfrac{\\pi}{6}\\,;\\dfrac{5\\pi}{6}\\right] + 2k\\pi$' },
@@ -2538,9 +2558,9 @@ export const trigonometrie: ChapterContent = {
             xAxisLabel: 't (min)',
             yAxisLabel: 'hauteur (m)',
             caption:
-              'la même inéquation lue sur la courbe : la hauteur dépasse 24,5 m (droite horizontale) ' +
-              'exactement entre $t = \\dfrac{8}{3}$ et $t = \\dfrac{16}{3}$, la partie verte — l\'arc du cercle ' +
-              'devient un intervalle de temps',
+              "la même inéquation lue sur la courbe. " +
+              "La hauteur dépasse 24,5 m (droite horizontale) exactement entre $t = \\dfrac{8}{3}$ et $t = \\dfrac{16}{3}$ : c'est la partie verte. " +
+              "L'arc du cercle devient un intervalle de temps.",
           },
         },
         {
@@ -2548,25 +2568,27 @@ export const trigonometrie: ChapterContent = {
           tag: 'seuil-grande-roue-widget',
           label: 'Manipule toi-même : au-dessus du seuil sur la grande roue',
           caption:
-            'Règle le seuil $y_0$ : l\'arc de la roue où la nacelle est au-dessus (ou ' +
-            'au-dessous) du seuil s\'allume, et les intervalles de temps correspondants se ' +
-            'colorent sur la courbe $h(t) = 15\\sin\\left(\\dfrac{\\pi t}{4} - \\dfrac{\\pi}{2}\\right) + 17$, sur deux tours. Le ' +
-            'réglage de départ ($y_0 = 24{,}5$ m) reproduit l\'exemple : de 2 min 40 s à 5 min 20 ' +
-            's, soit un tiers du tour.',
+            "Règle le seuil $y_0$. " +
+            "L'arc de la roue où la nacelle est au-dessus (ou au-dessous) du seuil s'allume. " +
+            "Les intervalles de temps correspondants se colorent sur la courbe $h(t) = 15\\sin\\left(\\dfrac{\\pi t}{4} - \\dfrac{\\pi}{2}\\right) + 17$, sur deux tours. " +
+            "Le réglage de départ ($y_0 = 24{,}5$ m) reproduit l'exemple. Elle est au-dessus du seuil de 2 min 40 s à 5 min 20 s : un tiers du tour.",
         },
         {
           kind: 'piege',
           text:
-            'Pour $\\sin(u) \\leq m$, garder l\'arc $[\\arcsin(m)\\,;\\pi - \\arcsin(m)]$ : c\'est ' +
-            'l\'arc où le sinus est le **plus grand**. Dessine toujours le cercle et la droite ' +
-            'horizontale $y = m$ avant de choisir l\'arc.',
+            "Pour $\\sin(u) \\leq m$, garder l'arc $[\\arcsin(m)\\,;\\pi - \\arcsin(m)]$ est une erreur : c'est l'arc où le sinus est le **plus grand**. " +
+            "Dessine toujours le cercle et la droite horizontale $y = m$ avant de choisir l'arc.",
         },
         {
           kind: 'entrainement',
           title: 'Inéquations trigonométriques',
           generatorId: '5gen55',
           description: [
-            'Résous dans [0 ; 2π[ une inéquation sin(ax + b) ou cos(ax + b) comparée à une valeur, parfois avec un coefficient à isoler (attention au sens quand il est négatif) : lis l\'arc solution sur le cercle, reviens à x en divisant aussi la période par a, puis écris les intervalles de la fenêtre avec leurs crochets.',
+            "Résous dans [0 ; 2π[ une inéquation sin(ax + b) ou cos(ax + b) comparée à une valeur. " +
+            "Parfois, il faut d'abord isoler un coefficient (attention au sens s'il est négatif). " +
+            "Lis l'arc solution sur le cercle. " +
+            "Reviens à x en divisant aussi la période par a. " +
+            "Écris enfin les intervalles de la fenêtre avec leurs crochets.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 55. Inéquations trigonométriques »',
@@ -2576,11 +2598,11 @@ export const trigonometrie: ChapterContent = {
           tag: 'modele-sinusoidal-widget',
           label: 'Manipule toi-même — construis le modèle pas à pas',
           caption:
-            'Règle le rayon, la hauteur du centre, la période, puis la hauteur de départ h₀ ' +
-            'et le sens de la nacelle. $\\varphi$ n\'est jamais réglé directement : $\\sin\\varphi = \\dfrac{h_0 - b}{A}$ ' +
-            'donne deux candidats, $\\varphi_1 = \\arcsin m$ et $\\varphi_2 = \\pi - \\arcsin m$, et c\'est le ' +
-            'sens (montée ou descente) qui tranche. Le réglage de départ reproduit ' +
-            'l\'exemple de la grande roue.',
+            "Règle le rayon, la hauteur du centre et la période. Règle ensuite la hauteur de départ h₀ et le sens de la nacelle. " +
+            "$\\varphi$ n'est jamais réglé directement. " +
+            "$\\sin\\varphi = \\dfrac{h_0 - b}{A}$ donne deux candidats, $\\varphi_1 = \\arcsin m$ et $\\varphi_2 = \\pi - \\arcsin m$. " +
+            "C'est le sens (montée ou descente) qui permet de choisir. " +
+            "Le réglage de départ reproduit l'exemple de la grande roue.",
         },
         {
           kind: 'historique',
@@ -2593,29 +2615,25 @@ export const trigonometrie: ChapterContent = {
               'Boilly, début du 19e siècle. Domaine public.',
           },
           text:
-            'Pourquoi une sinusoïde, et pas une autre forme, pour modéliser un phénomène ' +
-            'périodique ? Le mathématicien français **Joseph Fourier** répond à cette ' +
-            'question en 1822, dans un mémoire sur la propagation de la chaleur : il ' +
-            'affirme — et illustre sur de nombreux exemples, sans le démontrer en toute ' +
-            'rigueur (la preuve viendra de **Dirichlet**, en 1829) — qu\'en combinant ' +
-            'suffisamment de sinusoïdes de fréquences ' +
-            "différentes, on peut reconstruire quasiment n'importe quel signal périodique, " +
-            'même un signal qui ne ressemble pas du tout à une sinusoïde (un signal carré, ' +
-            'un battement cardiaque, un son complexe). Ce résultat, aujourd\'hui appelé ' +
-            'analyse de Fourier, explique pourquoi la sinusoïde est **le** bloc de construction ' +
-            'fondamental de tous les phénomènes périodiques — la grande roue de cette ' +
-            "section n'en est qu'un cas particulier, le plus simple possible : une seule " +
-            'sinusoïde, sans combinaison.',
+            "Pourquoi une sinusoïde, et pas une autre forme, pour décrire un phénomène qui se répète ? " +
+            "Le mathématicien français **Joseph Fourier** répond à cette question en 1822, dans un mémoire sur la propagation de la chaleur. " +
+            "Il affirme qu'en combinant assez de sinusoïdes de fréquences différentes, on peut reconstruire presque n'importe quel signal périodique. " +
+            "Cela marche même pour un signal qui ne ressemble pas du tout à une sinusoïde. Par exemple : un signal carré, un battement du cœur, un son complexe. " +
+            "Fourier l'illustre sur de nombreux exemples, sans le démontrer en toute rigueur. " +
+            "La preuve viendra de **Dirichlet**, en 1829. " +
+            "Ce résultat s'appelle aujourd'hui l'analyse de Fourier. " +
+            "Il explique pourquoi la sinusoïde est **la** brique de base de tous les phénomènes périodiques. " +
+            "La grande roue de ce point n'en est que le cas le plus simple : une seule sinusoïde, sans combinaison.",
         },
         {
           kind: 'entrainement',
           title: 'Modéliser une fonction sinusoïdale en contexte',
           generatorId: '5gen13',
           description: [
-            'Construis pas à pas le modèle complet A sin(ωt + φ) + b : à partir d\'une grande ' +
-              'roue, d\'un maximum et d\'un minimum avec un point extremum, de deux points de ' +
-              'la courbe ou de paramètres donnés. Utilise-le ensuite pour résoudre une équation ' +
-              'f(t) = y₀, trouver des extremums ou résoudre une inéquation f(t) ≥ y₀.',
+            "Construis pas à pas le modèle complet A sin(ωt + φ) + b. " +
+            "Tu pars d'une grande roue, ou d'un maximum et d'un minimum avec un point extremum. " +
+            "Tu peux aussi partir de deux points de la courbe, ou de paramètres donnés. " +
+            "Utilise ensuite le modèle pour résoudre une équation f(t) = y₀, trouver des extremums ou résoudre une inéquation f(t) ≥ y₀.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 13. Modéliser une fonction sinusoïdale en contexte »',
@@ -2625,11 +2643,12 @@ export const trigonometrie: ChapterContent = {
           title: 'Détective d\'erreurs : trigonométrie',
           generatorId: '5gen50',
           description: [
-            'La copie d\'un élève — aire d\'un secteur, maximum d\'une sinusoïde, équation ' +
-              'sin(2x) = c ou cos(2x) = c, produit nul avec une tangente — contient une erreur : ' +
-              'trouve la ligne fausse, nomme l\'erreur (π perdu, ½ oublié, degrés au lieu de ' +
-              'radians, T = π⁄ω, φ pris pour Φ, seconde famille oubliée, 2kπ non divisé, valeur ' +
-              'interdite de la tangente…), puis donne le bon résultat.',
+            "La copie d'un élève contient une erreur. " +
+            "Elle porte sur l'aire d'un secteur, le maximum d'une sinusoïde ou une équation sin(2x) = c ou cos(2x) = c. Elle peut aussi porter sur un produit nul avec une tangente. " +
+            "Trouve la ligne fausse et nomme l'erreur. " +
+            "Par exemple : π perdu, ½ oublié, degrés au lieu de radians, T = π⁄ω, φ pris pour Φ. " +
+            "Ou encore : seconde famille oubliée, 2kπ non divisé, valeur interdite de la tangente… " +
+            "Donne ensuite le bon résultat.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 50. Détective d\'erreurs : trigonométrie »',
@@ -2639,10 +2658,12 @@ export const trigonometrie: ChapterContent = {
           title: 'Modéliser des relevés réels par une sinusoïde',
           generatorId: '5gen57',
           description: [
-            'Annuaire des marées d\'un port, durée du jour au fil de l\'année dans une ville ou ' +
-              'températures moyennes de chaque mois : lis le maximum, le minimum et la période, ' +
-              'construis le modèle A sin(ωt + φ) + b (φ par le maximum), puis prévois une valeur ' +
-              'et calcule pendant combien de temps la grandeur dépasse un seuil.',
+            "Tu pars de relevés réels. " +
+            "Ce peut être l'annuaire des marées d'un port, ou la durée du jour au fil de l'année dans une ville. " +
+            "Ce peut aussi être les températures moyennes de chaque mois. " +
+            "Lis le maximum, le minimum et la période. " +
+            "Construis le modèle A sin(ωt + φ) + b (φ par le maximum). " +
+            "Prévois ensuite une valeur et calcule pendant combien de temps la grandeur dépasse un seuil.",
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 57. Modéliser des relevés réels par une sinusoïde »',
@@ -2742,9 +2763,9 @@ export const trigonometrie: ChapterContent = {
       '**Radian** — $\\text{angle}_{\\text{rad}} = \\text{angle}_{\\text{deg}} \\times ' +
         '\\dfrac{\\pi}{180}$. Les formules $s=r\\theta$ et $A=\\dfrac{1}{2}r^2\\theta$ n\'utilisent que des ' +
         'radians ; à l\'envers, $\\theta = \\dfrac{s}{r}$ et $r = \\dfrac{2A}{s}$.',
-      '**Figures composées** — décompose en triangles et secteurs élémentaires. Additionne ou ' +
-        'soustrais selon la figure. L\'angle d\'un polygone régulier vaut $\\dfrac{2\\pi}{n}$ par côté, ' +
-        'mais un secteur peut en couvrir plusieurs : $k$ côtés donnent $k \\cdot \\dfrac{2\\pi}{n}$.',
+      "**Figures composées** — décompose en triangles et en secteurs simples. " +
+      "Additionne ou soustrais selon la figure. " +
+      "L'angle d'un polygone régulier vaut $\\dfrac{2\\pi}{n}$ par côté, mais un secteur peut en couvrir plusieurs : $k$ côtés donnent $k \\cdot \\dfrac{2\\pi}{n}$.",
       '**Géométrie du cercle** — aire d\'un segment = aire du secteur − aire du triangle ' +
         '($\\dfrac{1}{2}r^2\\sin\\theta$). Loi des cosinus pour une corde : $c^2 = 2r^2(1-\\cos\\theta)$, ' +
         'et « à l\'envers » pour retrouver l\'angle. Essuie-glace : différence de deux secteurs ; ' +
@@ -2752,26 +2773,27 @@ export const trigonometrie: ChapterContent = {
       '**Paramètres d\'une sinusoïde** — $A=\\dfrac{\\max-\\min}{2}$, $b=\\dfrac{\\max+\\min}{2}$, ' +
         '$T=\\dfrac{2\\pi}{\\omega}$ (jamais l\'inverse), fréquence $= \\dfrac{1}{T}$. Le déphasage ' +
         '$\\varphi$, combiné à $\\omega$, décale la courbe horizontalement de $\\Phi = ' +
-        '-\\dfrac{\\varphi}{\\omega}$ — jamais de $\\varphi$ lui-même.',
+        "-\\dfrac{\\varphi}{\\omega}$, jamais de $\\varphi$ lui-même.",
       '**Lecture graphique** — max/min pour trouver $A$ et $b$. Distance entre deux maximums pour ' +
         '$T$. Traversée montante de la ligne moyenne pour $\\varphi$ (en vérifiant le sens de ' +
         'variation), contrôlée par le maximum : $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{\\max}$.',
       '**Extremums** — $\\sin(u)=1$ seul (période $2\\pi$, maximums) ≠ $\\sin(u)=\\pm 1$ réunis ' +
         '(période $\\pi$, tous les extremums). Ne confonds jamais les deux formules. Valeurs : $b \\pm ' +
         '|A|$ ; si $A < 0$, le maximum correspond à $\\sin(u) = -1$.',
-      '**Équations** $\\text{trig}(ax+b)=c$ — isole l\'argument, résous au cercle trigonométrique, ' +
-        'divise tout (constante et période) par $a$, puis liste les solutions de la fenêtre demandée. ' +
+      "**Équations** $\\text{trig}(ax+b)=c$ — isole l'argument et résous au cercle trigonométrique. " +
+      "Divise tout (constante et période) par $a$, puis liste les solutions de la fenêtre demandée. " +
         '$|c|>1$ pour $\\sin$/$\\cos$ ⟹ aucune solution.',
       '**Autres équations** — produit nul : réunion des solutions de chaque facteur. Second degré ' +
         'en $\\sin$/$\\cos$ : $\\sin^2+\\cos^2=1$, poser $t$, rejeter $|t|>1$. Égalité de deux ' +
         'expressions : convertir ($\\sin\\theta=\\cos\\left(\\dfrac{\\pi}{2}-\\theta\\right)$), puis égaler ' +
         'les arguments. Avec une tangente, rejeter les valeurs où elle n\'existe pas.',
-      '**Modéliser en contexte** — $A$ et $b$ à partir des extrêmes. $T$ (donc $\\omega$) à partir ' +
-        'de la durée d\'un cycle. $\\varphi$ en dernier, à partir d\'une condition initiale précise ; ' +
-        'hors d\'un extremum, deux candidats, et le sens de variation tranche. À partir de deux points ' +
-        'sur une même montée : $\\omega t_i + \\varphi = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$, un ' +
-        'système qu\'on résout en soustrayant les deux équations. Une inéquation $f(t)\\geq y_0$ se lit ' +
-        'comme un arc du cercle, puis se ramène à $t$.',
+      "**Modéliser en contexte** — $A$ et $b$ à partir des extrêmes. " +
+      "$T$ (donc $\\omega$) à partir de la durée d'un cycle. " +
+      "$\\varphi$ en dernier, à partir d'une condition initiale précise. " +
+      "Hors d'un extremum, il y a deux candidats : le sens de variation permet de choisir. " +
+      "Avec deux points sur une même montée : $\\omega t_i + \\varphi = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$. " +
+      "On résout ce système en soustrayant les deux équations. " +
+      "Une inéquation $f(t)\\geq y_0$ se lit comme un arc du cercle, puis se ramène à $t$.",
     ],
     checklist: {
       label: 'Astuce — avant de rendre ta copie',
@@ -2785,16 +2807,15 @@ export const trigonometrie: ChapterContent = {
           'terme périodique en $2k\\pi$ ?',
         'Pour une équation en $t = \\cos x$ ou $t = \\sin x$, ai-je rejeté les racines hors de ' +
           '$[-1\\,;1]$ ? Avec une tangente, ai-je écarté les valeurs où elle n\'existe pas ?',
-        'Pour des extremums : la question porte-t-elle sur les maximums seuls, les minimums seuls, ' +
-          'ou tous les extremums réunis — et ai-je pris la bonne période ($\\dfrac{2\\pi}{\\omega}$ ou ' +
-          '$\\dfrac{\\pi}{\\omega}$) ?',
+        "Pour des extremums : la question porte-t-elle sur les maximums seuls, les minimums seuls ou tous les extremums réunis ? " +
+        "Ai-je pris la bonne période ($\\dfrac{2\\pi}{\\omega}$ ou $\\dfrac{\\pi}{\\omega}$) ?",
       ],
     },
     forward:
-      'En 6e, tu retrouveras $\\arcsin$, $\\arccos$ et $\\arctan$ — déjà utilisés ici comme touches de ' +
-      'calculatrice — étudiés comme de vraies fonctions (les fonctions cyclométriques), ainsi que les ' +
-      'dérivées de sinus et de cosinus, qui expliquent pourquoi une sinusoïde change de sens ' +
-      'exactement à ses extremums.',
+      "En 6e, tu retrouveras $\\arcsin$, $\\arccos$ et $\\arctan$, déjà utilisés ici comme touches de calculatrice. " +
+      "Tu les étudieras comme de vraies fonctions : les fonctions cyclométriques. " +
+      "Tu verras aussi les dérivées de sinus et de cosinus. " +
+      "Elles expliquent pourquoi une sinusoïde change de sens exactement à ses extremums.",
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai ou faux — tout le chapitre',
@@ -2809,4 +2830,6 @@ export const trigonometrie: ChapterContent = {
       whereLabel: '5e (4h) → « 40. Trigonométrie — quiz vrai/faux »',
     },
   },
+
+  lexique: lexiqueTrigonometrie,
 }
