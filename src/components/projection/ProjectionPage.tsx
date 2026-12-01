@@ -581,7 +581,7 @@ function VueDiapos({
   return (
     <div
       className={`projection projection--diapos${barreActive ? '' : ' inactive'}${pleinIci ? ' atelier-plein' : ''}${role === 'diapos' && enregistreAilleurs ? ' en-enregistrement' : ''}`}
-      onClick={(e) => {
+      onClick={() => {
         if (outils.stylo || outils.menuMinuteur || outils.menuExport) {
           if (outils.menuMinuteur || outils.menuExport) setOutils((o) => ({ ...o, menuMinuteur: false, menuExport: false }))
           return
