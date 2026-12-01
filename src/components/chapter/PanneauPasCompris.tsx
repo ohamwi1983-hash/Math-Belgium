@@ -1040,7 +1040,7 @@ function Garde({
         </p>
       )}
       <p className="pc-note">
-        <span aria-hidden="true">🔒</span> {questionEnvoyee === 'oui' ? 'Gardée aussi sur cet appareil.' : 'Gardée sur cet appareil. Montre-la à ton professeur en classe.'}
+        <span aria-hidden="true">🔒</span> {questionEnvoyee === 'oui' ? 'Gardée aussi sur cet appareil.' : joindre ? 'Gardée sur cet appareil. Elle partira aussi chez ton professeur, sans ton nom, avec le bouton plus bas.' : 'Gardée sur cet appareil. Montre-la à ton professeur en classe.'}
       </p>
       {option && (
         <div className="pc-prevenir">
