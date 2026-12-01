@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueAnalyseCombinatoire } from '../../lexiques/6e-6h/analyse-combinatoire'
 
 export const analyseCombinatoire: ChapterContent = {
   level: '6e (6h)',
@@ -7,11 +8,7 @@ export const analyseCombinatoire: ChapterContent = {
   title: 'Analyse combinatoire',
   slug: 'analyse-combinatoire',
   lede:
-    "Combien de mains, de mots, de podiums, de répartitions différentes — sans tout compter à " +
-    "la main ? Ce chapitre te donne les outils : arrangements et combinaisons, répartitions " +
-    "contraintes, le binôme de Newton, des problèmes combinés. Tu les appliques ensuite à deux " +
-    "situations concrètes : le tirage sans remise (loi hypergéométrique) et les épreuves " +
-    'répétées indépendantes (loi binomiale).',
+    'Combien de mains de cartes, de mots, de podiums ou de répartitions peux-tu former, sans tout compter à la main ? Ce chapitre te donne les outils : arrangements, combinaisons, répartitions avec contraintes, binôme de Newton. Tu les utilises ensuite dans des problèmes qui mélangent ces outils. Tu les appliques enfin à deux situations : le tirage sans remise (loi hypergéométrique) et les épreuves répétées indépendantes (loi binomiale).',
 
   sections: [
     {
@@ -45,41 +42,25 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: 'Définition — principe multiplicatif et factorielle',
           items: [
-            "Ton expérience se déroule en plusieurs étapes indépendantes, l'une après l'autre ? " +
-              "Le nombre total de résultats, c'est le **produit** du nombre de choix à chaque " +
-              "étape — jamais une somme. La **factorielle** de $n$, notée $n!$, compte les " +
-              'façons de ranger $n$ objets distincts : ' +
-              '$n! = n \\times (n-1) \\times \\ldots \\times 1$, avec $0!=1$ par convention.',
+            'Ton expérience se fait en plusieurs étapes, l\'une après l\'autre ? Le nombre total de résultats est le **produit** des nombres de choix de chaque étape, jamais leur somme. C\'est le principe multiplicatif. Il marche quand les étapes sont indépendantes : le nombre de choix d\'une étape ne dépend pas des choix faits avant. La **factorielle** de $n$, notée $n!$, compte les façons de ranger $n$ objets tous différents : $n! = n \\times (n-1) \\times \\ldots \\times 1$. Par convention, $0!=1$ : on le décide ainsi pour que les formules marchent toujours.',
           ],
         },
         {
           kind: 'historique',
           titre: "Qui a inventé le point d'exclamation des maths ?",
           text:
-            "Le symbole $n!$ ne vient ni de Newton ni de Pascal : il est dû au mathématicien " +
-            "strasbourgeois **Christian Kramp**, qui l'introduit en 1808 dans ses « Éléments " +
-            "d'arithmétique universelle ». Kramp justifie son choix par la simplicité : un " +
-            'ouvrage qui écrit sans cesse des produits $1 \\times 2 \\times \\ldots \\times n$ a ' +
-            "besoin d'une notation courte. Le mot « factorielle », lui, vient de **Louis " +
-            'Arbogast**, en 1800. La notation ne s\'impose pas partout d\'un coup : en ' +
-            'Angleterre, on a gardé une autre écriture (un angle tracé autour de $n$) ' +
-            "jusqu'au début du XXᵉ siècle. Ce qui frappe, c'est la croissance de ces nombres : " +
-            '$5!=120$, $10!=3\\,628\\,800$, et $20!$ dépasse déjà $2\\times10^{18}$.',
+            'Le symbole $n!$ (on lit « factorielle n ») ne vient ni de Newton ni de Pascal. On le doit au mathématicien strasbourgeois **Christian Kramp**, en 1808, dans ses « Éléments d\'arithmétique universelle ». Kramp explique son choix par la simplicité. Un livre qui écrit sans cesse des produits $1 \\times 2 \\times \\ldots \\times n$ a besoin d\'une notation courte. Le mot « factorielle », lui, vient de **Louis Arbogast**, en 1800. La notation ne s\'impose pas partout d\'un coup. En Angleterre, on a gardé une autre écriture jusqu\'au début du XXᵉ siècle : un angle tracé autour de $n$. Ces nombres grandissent très vite : $5!=120$, $10!=3\\,628\\,800$, et $20!$ dépasse déjà $2\\times10^{18}$.',
         },
         {
           kind: 'para',
           text:
-            'Dans tout ce chapitre, $n$ désigne le nombre d\'éléments **disponibles** et $p$ le ' +
-            'nombre d\'éléments **choisis**. La lettre $k$ est réservée à la suite : elle ' +
-            'numérote les termes du binôme (§ 3) et compte des succès (§ 5 et § 6).',
+            'Dans tout ce chapitre, $n$ est le nombre d\'éléments **disponibles** et $p$ le nombre d\'éléments **choisis**. La lettre $k$ sert plus tard. Elle numérote les termes du binôme (point 3) et compte des succès (points 5 et 6).',
         },
         {
           kind: 'definition',
           label: 'Arrangement Aₙᵖ — choisir ET ordonner',
           items: [
-            "Tu choisis $p$ éléments parmi $n$, et l'**ordre compte** (un podium, un mot de " +
-              "passe, une suite de rôles) ? C'est un arrangement : " +
-              '$A_n^p = \\dfrac{n!}{(n-p)!}$ $= n \\times (n-1) \\times \\ldots \\times (n-p+1)$.',
+            'Tu choisis $p$ éléments parmi $n$, et l\'**ordre compte** (un podium, un mot de passe, une suite de rôles) ? C\'est un arrangement : $A_n^p = \\dfrac{n!}{(n-p)!}$ $= n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Un arrangement est donc une liste ordonnée d\'éléments tous différents.',
           ],
         },
         {
@@ -89,23 +70,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Remplis les $p$ places une à une : $n$ choix pour la 1re, $n-1$ pour la 2e (un ' +
-                'élément est déjà pris), …, $n-p+1$ pour la $p$-ième, d\'où ' +
-                '$A_n^p = n \\times (n-1) \\times \\ldots \\times (n-p+1)$ — **principe multiplicatif**.',
+                'Remplis les $p$ places une à une. Tu as $n$ choix pour la 1re place et $n-1$ pour la 2e (un élément est déjà pris). Et ainsi de suite jusqu\'à la $p$-ième place : $n-p+1$ choix. D\'où $A_n^p = n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Raison : le **principe multiplicatif**.',
             },
             {
               kind: 'para',
               text:
-                'Multiplie et divise ce produit par $(n-p)! = (n-p) \\times \\ldots \\times 1$ : ' +
-                '$A_n^p = \\dfrac{n \\times \\ldots \\times (n-p+1) \\times (n-p)!}{(n-p)!}$ ' +
-                '— **on ne change pas un nombre en le multipliant et en le divisant par un même nombre non nul**.',
+                'Multiplie et divise ce produit par $(n-p)! = (n-p) \\times \\ldots \\times 1$ : $A_n^p = \\dfrac{n \\times \\ldots \\times (n-p+1) \\times (n-p)!}{(n-p)!}$. Raison : **un nombre ne change pas si on le multiplie puis le divise par un même nombre non nul**.',
             },
             {
               kind: 'para',
               text:
-                'Le numérateur est le produit de tous les entiers de $n$ à 1, c\'est-à-dire $n!$ : ' +
-                '$A_n^p = \\dfrac{n!}{(n-p)!}$ — **définition de la factorielle**. Pour $p=n$, on ' +
-                'retrouve $\\dfrac{n!}{0!} = n!$ grâce à $0!=1$.',
+                'Le numérateur est le produit de tous les entiers de $n$ à 1. C\'est $n!$, par **définition de la factorielle** : $A_n^p = \\dfrac{n!}{(n-p)!}$. Pour $p=n$, on retrouve $\\dfrac{n!}{0!} = n!$ grâce à $0!=1$.',
             },
           ],
         },
@@ -113,33 +88,22 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'intuition',
           label: 'Les poignées de main',
           text:
-            'Imagine une pièce où tout le monde se serre la main, une fois chacun. A serre la ' +
-            "main de B : c'est **exactement** la même poignée de main que B serre la main de A " +
-            "— un seul événement, pas deux ! Compter les poignées de main, c'est donc choisir 2 " +
-            "personnes sans se soucier de qui « commence » : l'ordre n'a aucun sens ici. C'est " +
-            'précisément ce que mesure une combinaison.',
+            'Imagine une pièce où tout le monde se serre la main, une fois chacun. A serre la main de B : c\'est **exactement** la même poignée de main que B serre la main de A. C\'est un seul événement, pas deux ! Compter les poignées de main, c\'est donc choisir 2 personnes, sans se soucier de qui « commence ». L\'ordre n\'a aucun sens ici. C\'est justement ce que compte une combinaison.',
         },
         {
           kind: 'definition',
           label: 'Combinaison Cₙᵖ — choisir SEULEMENT',
           items: [
-            "Tu choisis $p$ éléments parmi $n$, mais cette fois l'**ordre ne compte pas** (un " +
-              "comité, une main de cartes) ? C'est une combinaison : " +
-              '$C_n^p = \\dfrac{n!}{p!\\,(n-p)!} = \\dfrac{A_n^p}{p!}$.',
-            'Pourquoi diviser par $p!$ ? $A_n^p$ compte chaque groupe de $p$ éléments plusieurs ' +
-              "fois, une fois par ordre possible. Diviser par $p!$ retire justement ces " +
-              "réordonnancements internes, qui ne comptent plus une fois l'ordre ignoré.",
-            'Choisir les $p$ éléments que l\'on garde revient à choisir les $n-p$ éléments que ' +
-              'l\'on laisse : $C_n^p = C_n^{n-p}$ (**symétrie**).',
+            'Tu choisis $p$ éléments parmi $n$, mais cette fois l\'**ordre ne compte pas** (un comité, une main de cartes) ? C\'est une combinaison : $C_n^p = \\dfrac{n!}{p!\\,(n-p)!} = \\dfrac{A_n^p}{p!}$. Une combinaison est donc un groupe d\'éléments, sans ordre.',
+            'Pourquoi diviser par $p!$ ? $A_n^p$ compte chaque groupe de $p$ éléments plusieurs fois : une fois par ordre possible. Diviser par $p!$ retire ces changements d\'ordre à l\'intérieur du groupe. Ils ne comptent plus quand l\'ordre n\'a pas d\'importance.',
+            'Choisir les $p$ éléments que l\'on garde revient à choisir les $n-p$ éléments que l\'on laisse : $C_n^p = C_n^{n-p}$ (**symétrie**).',
           ],
         },
         {
           kind: 'astuce',
           label: 'La symétrie Cₙᵖ = Cₙⁿ⁻ᵖ, un raccourci de calcul',
           text:
-            'Calcule toujours le plus petit des deux côtés : $C_{20}^{14}=C_{20}^{6}$, bien plus ' +
-            'rapide à développer à la main. Si tes deux calculs ne coïncident pas, tu tiens une ' +
-            'erreur de calcul.',
+            'Calcule toujours le côté le plus simple : $C_{20}^{14}=C_{20}^{6}$, bien plus rapide à développer à la main. Si tes deux calculs ne donnent pas le même nombre, tu as fait une erreur de calcul.',
         },
         {
           kind: 'exempleLibre',
@@ -148,22 +112,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Par la formule : $C_n^{n-p} = \\dfrac{n!}{(n-p)!\\,\\big(n-(n-p)\\big)!}$ ' +
-                '$= \\dfrac{n!}{(n-p)!\\,p!}$ — **définition de** $C_n^p$ **appliquée à** $n-p$.',
+                'Par la formule : $C_n^{n-p} = \\dfrac{n!}{(n-p)!\\,\\big(n-(n-p)\\big)!}$ $= \\dfrac{n!}{(n-p)!\\,p!}$. Raison : la **définition de** $C_n^p$ **appliquée à** $n-p$.',
             },
             {
               kind: 'para',
               text:
-                'Le dénominateur contient les mêmes factorielles que celui de ' +
-                '$C_n^p = \\dfrac{n!}{p!\\,(n-p)!}$, dans l\'autre ordre, donc $C_n^{n-p} = C_n^p$ ' +
-                '— **un produit ne dépend pas de l\'ordre de ses facteurs**.',
+                'Le dénominateur contient les mêmes factorielles que celui de $C_n^p = \\dfrac{n!}{p!\\,(n-p)!}$, dans l\'autre ordre. Donc $C_n^{n-p} = C_n^p$. Raison : **un produit ne dépend pas de l\'ordre de ses facteurs**.',
             },
             {
               kind: 'para',
               text:
-                'Par dénombrement : choisir les $p$ éléments que l\'on garde revient exactement à ' +
-                'choisir les $n-p$ éléments que l\'on laisse — **à chaque groupe gardé correspond un ' +
-                'seul groupe laissé, et inversement** : les deux comptes sont égaux.',
+                'Par dénombrement (en comptant les cas) : garder $p$ éléments, c\'est la même chose que laisser les $n-p$ autres. **À chaque groupe gardé correspond un seul groupe laissé, et inversement.** Les deux nombres sont donc égaux.',
             },
           ],
         },
@@ -171,18 +130,15 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Avant tout calcul, pose-toi 3 questions, toujours dans le même ordre. Elles te ' +
-            'donnent le type exact de groupement, et donc la bonne formule.',
+            'Avant tout calcul, pose-toi 3 questions, toujours dans le même ordre. Elles te donnent le type exact de groupement, et donc la bonne formule. Un groupement, c\'est la façon dont on choisit les éléments : avec ou sans ordre, avec ou sans répétition.',
         },
         {
           kind: 'methode',
           label: 'Méthode — 3 questions, toujours dans cet ordre',
           items: [
-            "**L'ordre compte-t-il ?** Permuter les éléments choisis change-t-il le résultat ?",
+            '**L\'ordre compte-t-il ?** Si tu changes l\'ordre des éléments choisis, le résultat change-t-il ?',
             '**La répétition est-elle autorisée ?** Un même élément peut-il être choisi plusieurs fois ?',
-            '**Tous les** $n$ **éléments sont-ils utilisés ?** (c\'est-à-dire $p=n$) — cette 3e ' +
-              "question ne se pose que si l'ordre compte : sans ordre, seule la répétition " +
-              'distingue les 2 cas possibles.',
+            '**Tous les** $n$ **éléments sont-ils utilisés ?** (autrement dit, $p=n$) Cette 3e question se pose seulement si l\'ordre compte. Sans ordre, seule la répétition sépare les 2 cas possibles.',
           ],
         },
         {
@@ -201,46 +157,26 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'La question 1 coupe le tableau en 2 grandes familles',
           text:
-            '« Ordre compte » (permutation, arrangement) et « ordre ne compte pas » ' +
-            '(combinaison) forment 2 familles bien séparées — ne mélange jamais leur vocabulaire ' +
-            'pour un même groupement. Les questions 2 et 3 affinent ensuite chaque famille ' +
-            'séparément ; $A_n^p$ et $C_n^p$, déjà vus ci-dessus, sont les 2 cas sans répétition ' +
-            '— les 4 autres lignes du tableau, détaillées au fil de ce chapitre, couvrent les ' +
-            'cas avec répétition et les 2 cas de permutation.',
+            '« L\'ordre compte » (permutation, arrangement) et « l\'ordre ne compte pas » (combinaison) forment 2 familles bien séparées. Ne mélange jamais leurs mots pour un même groupement. Les questions 2 et 3 précisent ensuite chaque famille. $A_n^p$ et $C_n^p$, déjà vus plus haut, sont les 2 cas sans répétition. Les 4 autres lignes du tableau arrivent dans la suite du chapitre. Elles couvrent les cas avec répétition et les 2 cas de permutation.',
         },
         {
           kind: 'atelier',
           tag: 'ordre-repetition-widget',
           label: 'Manipule toi-même : ordre et répétition',
           caption:
-            'Choisis n lettres et la longueur p des groupements : tous les groupements ' +
-            "s'affichent en tuiles. Quand l'ordre compte, les mots faits des mêmes lettres " +
-            "sont rangés dans un même cadre ; coupe l'ordre et chaque cadre fusionne en une " +
-            "seule tuile : Aₙᵖ = Cₙᵖ × p!. Active la répétition : les cadres n'ont plus " +
-            'tous la même taille, et le tableau des quatre compteurs montre pourquoi Γₙᵖ a ' +
-            'sa propre formule.',
+            'Choisis n lettres et la longueur p des groupements : tous les groupements s\'affichent en tuiles. Quand l\'ordre compte, les mots faits des mêmes lettres sont rangés dans un même cadre. Coupe l\'ordre : chaque cadre devient une seule tuile, d\'où Aₙᵖ = Cₙᵖ × p!. Active la répétition : les cadres n\'ont plus tous la même taille. Le tableau des quatre compteurs montre alors pourquoi Γₙᵖ a sa propre formule.',
         },
         {
           kind: 'piege',
           label: 'Piège classique — distinguer choisir-et-ordonner de choisir-seulement',
           text:
-            'Face à un énoncé de dénombrement, pose-toi toujours cette question en premier : ' +
-            '« si je permute les éléments choisis, est-ce que ça change le résultat ? » Un ' +
-            "podium (1er, 2e, 3e) → $A_n^p$ : changer l'ordre change qui est 1er ! Un comité de " +
-            '3 personnes sans rôle distinct → $C_n^p$ : permuter les 3 personnes choisies ne ' +
-            'change rien au comité obtenu.',
+            'Devant un énoncé de dénombrement (une question « combien de… ? »), pose-toi d\'abord une question. « Si je change l\'ordre des éléments choisis, le résultat change-t-il ? » Exemple : un podium (1er, 2e, 3e) → $A_n^p$. Changer l\'ordre change qui est 1er ! Un comité de 3 personnes sans rôles différents → $C_n^p$. Changer l\'ordre des 3 personnes choisies ne change rien au comité.',
         },
         {
           kind: 'intuition',
           label: 'Pizza ou tiercé ?',
           text:
-            'Tu composes ta pizza en choisissant 3 garnitures parmi 8 : peu importe si tu dis ' +
-            '« olives, champignons, jambon » ou « jambon, olives, champignons », c\'est **la ' +
-            "même** pizza. L'ordre ne compte pas → une combinaison, $C_8^3$. Un tiercé, au " +
-            'contraire, distingue le 1er, le 2e et le 3e cheval : les mêmes 3 chevaux dans un ' +
-            "ordre différent donnent un tiercé **différent**. L'ordre compte → un arrangement, " +
-            '$A_8^3$. « Choisir 3 parmi 8 » dans les deux cas, mais deux résultats très ' +
-            'différents !',
+            'Tu composes ta pizza avec 3 garnitures parmi 8. Peu importe si tu dis « olives, champignons, jambon » ou « jambon, olives, champignons » : c\'est **la même** pizza. L\'ordre ne compte pas → une combinaison, $C_8^3$. Un tiercé, au contraire, sépare le 1er, le 2e et le 3e cheval. Les mêmes 3 chevaux dans un autre ordre donnent un tiercé **différent**. L\'ordre compte → un arrangement, $A_8^3$. C\'est « choisir 3 parmi 8 » dans les deux cas, mais avec deux résultats très différents !',
         },
         { kind: 'subheading', text: "L'ordre compte-t-il ? Étagère ou sac de voyage" },
         {
@@ -268,37 +204,30 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Choisir $p$ éléments sans ordre : $C_n^p$ façons — **définition de la combinaison**.',
+                'Choisir $p$ éléments sans ordre : $C_n^p$ façons. Raison : la **définition de la combinaison**.',
             },
             {
               kind: 'para',
               text:
-                'Ordonner ensuite ces $p$ éléments choisis : $p!$ façons pour chaque groupe — ' +
-                "**permutation d'un groupe déjà fixé**.",
+                'Ordonner ensuite ces $p$ éléments choisis : $p!$ façons pour chaque groupe. Raison : on **permute un groupe déjà fixé**.',
             },
             {
               kind: 'para',
               text:
-                "Choisir-puis-ordonner revient exactement à « arranger directement » : chaque " +
-                'groupe non ordonné se décline en $p!$ ordres possibles, d\'où ' +
-                '$A_n^p=C_n^p \\times p!$ — **une multiplication, jamais une somme**.',
+                'Choisir puis ordonner revient à « arranger directement ». Chaque groupe sans ordre donne $p!$ ordres possibles, d\'où $A_n^p=C_n^p \\times p!$. C\'est **une multiplication, jamais une somme**.',
             },
           ],
         },
         {
           kind: 'piege',
           text:
-            "$A_n^p=C_n^p+p!$ est **faux** — ça confond addition et multiplication ! Avec " +
-            "l'exemple ci-dessus, ça donnerait 56+6=62, très loin des 336 réels.",
+            '$A_n^p=C_n^p+p!$ est **faux** : ça confond addition et multiplication ! Avec l\'exemple plus haut, on obtiendrait 56+6=62, très loin des 336 vrais alignements.',
         },
-        { kind: 'subheading', text: 'Nombres à chiffres tous distincts — principe multiplicatif position par position' },
+        { kind: 'subheading', text: 'Nombres à chiffres tous différents — principe multiplicatif position par position' },
         {
           kind: 'methode',
           items: [
-            "Pour compter les nombres à $n$ chiffres **tous différents** (choisis parmi les chiffres de 0 à 9), " +
-              'premier chiffre non nul : remplis les positions **une à une**. Chaque position a ' +
-              "un chiffre de moins que la précédente, puisqu'un chiffre déjà utilisé n'est plus " +
-              'disponible.',
+            'Tu comptes les nombres à $n$ chiffres **tous différents**, choisis parmi les chiffres de 0 à 9. Le premier chiffre n\'est pas 0. Remplis les positions **une à une**. Chaque position a un chiffre de moins que la précédente : un chiffre déjà utilisé n\'est plus disponible.',
           ],
         },
         {
@@ -320,20 +249,13 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Pour 3 chiffres tous différents, la même méthode donne $9 \\times 9 \\times 8 = 648$. ' +
-            "Exclure 0 de **toutes** les positions (pas seulement la première) donnerait à tort " +
-            "$9 \\times 8 \\times 7 = 504$. Seul le **premier** " +
-            "chiffre doit être non nul ! 0 reste parfaitement autorisé ensuite, tant qu'il n'est " +
-            'pas répété.',
+            'Pour 3 chiffres tous différents, la même méthode donne $9 \\times 9 \\times 8 = 648$. Si tu retires 0 de **toutes** les positions (pas seulement de la première), tu trouves à tort $9 \\times 8 \\times 7 = 504$. Seul le **premier** chiffre ne peut pas être 0 ! Ensuite, 0 est permis, tant qu\'il n\'est pas répété.',
         },
         {
           kind: 'methode',
           label: 'Méthode — séparer les cas quand deux contraintes se gênent',
           items: [
-            'Quand une position est contrainte (le dernier chiffre pair, par exemple) et que le ' +
-              'premier chiffre ne peut pas être 0, le nombre de choix du premier chiffre dépend de ' +
-              'ce qu\'on a mis à la fin : **sépare les cas** (dernier chiffre nul ou non), compte ' +
-              'chaque cas, puis **additionne** — les cas ne se recouvrent pas.',
+            'Parfois, une position a une contrainte : par exemple, le dernier chiffre est pair. Si le premier chiffre ne peut pas être 0, son nombre de choix dépend du chiffre mis à la fin. **Sépare les cas** : dernier chiffre égal à 0 ou non. Compte chaque cas, puis **additionne** : un même nombre n\'est jamais dans les deux cas.',
             'Remplis toujours d\'abord la position la plus contrainte.',
           ],
         },
@@ -361,27 +283,20 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'intuition',
           label: 'Le code du cadenas',
           text:
-            "Pense au code à 4 chiffres d'un cadenas ou d'une carte bancaire. Rien n'empêche " +
-            'deux chiffres identiques : 1-1-1-1 est un code parfaitement valable, tout comme ' +
-            '3-7-3-9. Chaque position se règle indépendamment des autres, sur les 10 chiffres ' +
-            "disponibles à chaque fois — c'est exactement le principe de l'arrangement avec " +
-            'répétition.',
+            'Pense au code à 4 chiffres d\'un cadenas ou d\'une carte bancaire. Rien n\'empêche deux chiffres identiques : 1-1-1-1 est un code tout à fait valable, comme 3-7-3-9. Chaque position se règle sans tenir compte des autres, avec les 10 chiffres disponibles à chaque fois. C\'est exactement l\'idée de l\'arrangement avec répétition.',
         },
         {
           kind: 'definition',
           label: 'Définition — arrangement avec répétition Bₙᵖ = nᵖ',
           items: [
-            "Dès que la répétition est **autorisée** (un même élément peut réapparaître à " +
-              'plusieurs positions), chaque position redevient indépendante des précédentes : ' +
-              '**toujours** $n$ choix, quelle que soit la position. $B_n^p = n^p$.',
+            'La répétition est **autorisée** quand un même élément peut revenir à plusieurs positions. Chaque position ne dépend alors plus des précédentes. Il y a **toujours** $n$ choix, quelle que soit la position : $B_n^p = n^p$. C\'est un arrangement avec répétition.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'nombres de 4 chiffres écrits avec 1, 2, 5, 7, 8 et 9',
           formula:
-            'Avec les chiffres 1, 2, 5, 7, 8 et 9, combien de nombres de 4 chiffres peux-tu ' +
-            'écrire si chaque chiffre ne peut servir qu\'une fois ? Et si un chiffre peut être répété ?',
+            'Avec les chiffres 1, 2, 5, 7, 8 et 9, combien de nombres de 4 chiffres peux-tu écrire ? Chaque chiffre sert une seule fois. Et si un chiffre peut être répété ?',
           steps: [
             {
               tag: 'sans répétition : arrangement simple',
@@ -397,20 +312,14 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            "1296 > 360 n'est jamais un hasard : autoriser la répétition ne peut **qu'augmenter** " +
-            '(ou laisser égal) le nombre de possibilités. Chaque position avec répétition ' +
-            'dispose d\'au moins autant de choix que la même position sans répétition — ' +
-            'strictement plus, dès la 2e position.',
+            '1296 > 360, et ce n\'est pas un hasard. Autoriser la répétition ne peut **qu\'augmenter** le nombre de possibilités (ou le laisser égal). Avec répétition, chaque position a au moins autant de choix que sans répétition. Elle en a même plus dès la 2e position.',
         },
         { kind: 'subheading', text: "Permutation simple — un arrangement qui utilise **tous** les éléments" },
         {
           kind: 'definition',
           label: 'Définition — permutation simple Pₙ = n!',
           items: [
-            "Une **permutation simple** de $n$ éléments distincts, c'est le cas particulier de " +
-              "l'arrangement où **tous** les éléments sont utilisés ($p=n$). Il ne reste alors " +
-              "plus aucun élément à laisser de côté, seul l'**ordre** change d'une permutation à " +
-              "l'autre.",
+            'Une **permutation simple** de $n$ éléments distincts (tous différents) est un arrangement particulier : **tous** les éléments sont utilisés ($p=n$). Aucun élément n\'est laissé de côté. Seul l\'**ordre** change d\'une permutation à l\'autre.',
             '$P_n = A_n^n = n!$',
           ],
         },
@@ -418,29 +327,24 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'mots de 4 lettres avec A, E, M, R',
           formula:
-            'Combien de « mots » (avec ou sans sens) peux-tu écrire en utilisant une fois chacune ' +
-            'des 4 lettres A, E, M et R ?',
+            'Combien de « mots » (avec ou sans sens) peux-tu écrire avec les 4 lettres A, E, M et R ? Chaque lettre sert une fois.',
           steps: [{ tag: 'permutation simple', text: '$P_4 = 4! = 4 \\times 3 \\times 2 \\times 1 = 24$' }],
           result: {
             tag: 'résultat',
-            text: "24 « mots » possibles (sans que le résultat ait nécessairement un sens en français).",
+            text: '24 « mots » possibles (le résultat n\'a pas toujours un sens en français).',
           },
         },
         {
           kind: 'astuce',
           label: 'Pₙ = Aₙⁿ : une permutation est un arrangement complet',
           text:
-            "Pose $p=n$ dans la formule de l'arrangement, tu retrouves directement $P_n$ : " +
-            '$A_n^n = \\dfrac{n!}{(n-n)!} = \\dfrac{n!}{0!} = n!$ (grâce à $0!=1$). Inutile de ' +
-            'mémoriser une formule séparée !',
+            'Pose $p=n$ dans la formule de l\'arrangement : tu retrouves directement $P_n$. En effet, $A_n^n = \\dfrac{n!}{(n-n)!} = \\dfrac{n!}{0!} = n!$ (grâce à $0!=1$). Inutile de retenir une autre formule !',
         },
         { kind: 'subheading', text: "Diagonales d'un polygone" },
         {
           kind: 'definition',
           items: [
-            'Un polygone convexe à $n$ côtés a $C_n^2=\\dfrac{n(n-1)}{2}$ segments reliant 2 ' +
-              'sommets quelconques (côtés **et** diagonales). Retire les $n$ côtés eux-mêmes, il ' +
-              'reste $D(n) = \\dfrac{n(n-3)}{2}$.',
+            'Un polygone convexe n\'a pas de « creux » : tous ses sommets pointent vers l\'extérieur. S\'il a $n$ côtés, il a $C_n^2=\\dfrac{n(n-1)}{2}$ segments qui relient 2 sommets (côtés **et** diagonales). Une diagonale relie deux sommets qui ne sont pas voisins. Retire les $n$ côtés : il reste $D(n) = \\dfrac{n(n-3)}{2}$ diagonales.',
           ],
         },
         {
@@ -450,22 +354,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Un segment qui relie deux sommets est déterminé par la paire de ses extrémités, ' +
-                'sans ordre : il y en a $C_n^2 = \\dfrac{n(n-1)}{2}$ — **combinaison de 2 sommets parmi** $n$.',
+                'Un segment qui relie deux sommets est connu dès qu\'on connaît ses deux bouts, sans ordre. Il y en a donc $C_n^2 = \\dfrac{n(n-1)}{2}$. Raison : c\'est une **combinaison de 2 sommets parmi** $n$.',
             },
             {
               kind: 'para',
               text:
-                'Parmi ces segments, $n$ sont des côtés ; tous les autres relient deux sommets non ' +
-                'consécutifs — **définition d\'une diagonale**.',
+                'Parmi ces segments, $n$ sont des côtés. Tous les autres relient deux sommets qui ne se suivent pas : c\'est la **définition d\'une diagonale**.',
             },
             {
               kind: 'para',
               text:
-                '$D(n) = \\dfrac{n(n-1)}{2} - n$ $= \\dfrac{n(n-1)-2n}{2} = \\dfrac{n(n-3)}{2}$ — **même ' +
-                'dénominateur, puis mise en évidence de** $n$. Autre lecture : de chaque sommet partent ' +
-                '$n-3$ diagonales (ni vers lui-même ni vers ses deux voisins), et chaque diagonale est ' +
-                'comptée deux fois, une fois par extrémité.',
+                '$D(n) = \\dfrac{n(n-1)}{2} - n$ $= \\dfrac{n(n-1)-2n}{2} = \\dfrac{n(n-3)}{2}$. On a mis **au même dénominateur, puis mis** $n$ **en évidence**. Autre lecture : de chaque sommet partent $n-3$ diagonales (ni vers lui-même ni vers ses deux voisins). Chaque diagonale est comptée deux fois, une fois par bout.',
             },
           ],
         },
@@ -473,8 +372,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'diagonales d\'un polygone à 9 côtés, puis le sens inverse',
           formula:
-            'Combien de diagonales a un polygone convexe à 9 côtés ? Inversement, quel polygone ' +
-            'convexe a exactement 27 diagonales ?',
+            'Combien de diagonales a un polygone convexe à 9 côtés ? Dans l\'autre sens, quel polygone convexe a exactement 27 diagonales ?',
           steps: [
             { tag: 'formule', text: '$D(9) = \\dfrac{9 \\times 6}{2} = 27$' },
             {
@@ -497,9 +395,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'Ne garder que la racine positive',
           text:
-            "L'équation $n^2-3n-54=0$ admet aussi $n=-6$ comme racine algébrique — mais un " +
-            'nombre de côtés ne peut jamais être négatif ! Seule la racine **positive** a un ' +
-            "sens géométrique ; l'autre se rejette d'office, sans même la calculer en détail.",
+            'L\'équation $n^2-3n-54=0$ a aussi la racine $n=-6$. Mais un nombre de côtés n\'est jamais négatif ! Seule la racine **positive** a un sens ici. L\'autre est rejetée tout de suite, sans calcul en détail.',
         },
         {
           kind: 'illustration',
@@ -520,9 +416,7 @@ export const analyseCombinatoire: ChapterContent = {
             'Pour simplifier un quotient de factorielles, écris la plus grande comme un produit ' +
               'qui contient la plus petite : $\\dfrac{(n+1)!}{(n-1)!} = \\dfrac{(n+1) \\times n ' +
               '\\times (n-1)!}{(n-1)!}$ $= n(n+1)$.',
-            'Dans une équation, remplace $C_n^p$ ou $A_n^p$ par son produit ($A_n^2 = n(n-1)$, ' +
-              '$C_n^2 = \\dfrac{n(n-1)}{2}$), résous, puis ne garde que les solutions **entières** ' +
-              'avec $n \\geq p$.',
+            'Dans une équation, remplace $C_n^p$ ou $A_n^p$ par son produit ($A_n^2 = n(n-1)$, $C_n^2 = \\dfrac{n(n-1)}{2}$). Résous, puis garde seulement les solutions **entières** avec $n \\geq p$.',
             'Si $C_n^p=C_n^q$ avec $p\\neq q$, la symétrie $C_n^k=C_n^{n-k}$ impose $p+q=n$ : ' +
               'par exemple, $C_n^3=C_n^5$ donne $n=8$.',
           ],
@@ -551,12 +445,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'definition',
           items: [
-            'Pour $n$ objets distincts disposés en **cercle** : si seules les **rotations** ' +
-              "sont considérées équivalentes (une table), il y a $(n-1)!$ dispositions " +
-              'distinctes — fixer un objet de référence élimine les rotations. Si en plus les ' +
-              "**réflexions** sont équivalentes (un collier, un bracelet — le sens de lecture " +
-              "n'importe pas), il faut diviser par 2 : table $(n-1)!$ ; collier " +
-              '$\\dfrac{(n-1)!}{2}$ (pour $n \\geq 3$ : avec 2 objets, retourner ne change rien).',
+            'Tu places $n$ objets différents en **cercle** : c\'est une permutation circulaire. Si seules les **rotations** donnent la même disposition (une table), il y a $(n-1)!$ dispositions différentes. On fixe un objet de départ, et les rotations disparaissent. Si en plus les **retournements** donnent la même disposition (un collier, un bracelet), il faut diviser par 2. Retourner, c\'est lire le cercle dans l\'autre sens. Table : $(n-1)!$ ; collier : $\\dfrac{(n-1)!}{2}$ (pour $n \\geq 3$ : avec 2 objets, retourner ne change rien).',
           ],
         },
         {
@@ -566,15 +455,14 @@ export const analyseCombinatoire: ChapterContent = {
               kind: 'circularPermutation',
               n: 6,
               mode: 'rotation',
-              caption: 'Table (rotations seules équivalentes) — 6 personnes en cercle, $(6-1)!=120$ dispositions.',
+              caption: 'Table (seules les rotations donnent la même disposition) — 6 personnes en cercle, $(6-1)!=120$ dispositions.',
             },
             {
               kind: 'circularPermutation',
               n: 6,
               mode: 'reflection',
               caption:
-                "Collier (rotations ET réflexions équivalentes) — l'axe de symétrie identifie 2 " +
-                'dispositions de la table en une seule\u00a0: $\\dfrac{120}{2}=60$.',
+                'Collier (rotations et retournements donnent la même disposition). L\'axe de symétrie réunit 2 dispositions de la table en une seule : $\\dfrac{120}{2}=60$.',
             },
           ],
         },
@@ -585,22 +473,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Aligne d\'abord les $n$ personnes en file : $n!$ dispositions — **permutation simple**.',
+                'Aligne d\'abord les $n$ personnes en file : $n!$ dispositions. C\'est une **permutation simple**.',
             },
             {
               kind: 'para',
               text:
-                'Autour de la table, une disposition et ses rotations ne font qu\'une. Une même ' +
-                'disposition circulaire donne exactement $n$ files : on peut « couper » le cercle ' +
-                'devant chacune des $n$ personnes — **chaque disposition circulaire est comptée** ' +
-                '$n$ **fois parmi les files**.',
+                'Autour de la table, une disposition et ses rotations ne font qu\'une. Une même disposition en cercle donne exactement $n$ files. En effet, on peut « couper » le cercle devant chacune des $n$ personnes. **Chaque disposition en cercle est donc comptée** $n$ **fois parmi les files.**',
             },
             {
               kind: 'para',
               text:
-                'Donc il y a $\\dfrac{n!}{n} = (n-1)!$ dispositions autour de la table — **on divise ' +
-                'par le nombre de fois où chacune est comptée**. Autre lecture : on fixe la place ' +
-                'd\'une personne, et on range les $n-1$ autres.',
+                'Il y a donc $\\dfrac{n!}{n} = (n-1)!$ dispositions autour de la table. Raison : **on divise par le nombre de fois où chacune est comptée**. Autre lecture : on fixe la place d\'une personne, et on range les $n-1$ autres.',
             },
           ],
         },
@@ -608,9 +491,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'table ronde et collier à 7 éléments',
           formula:
-            'De combien de façons 7 personnes peuvent-elles s\'asseoir autour d\'une table ronde, ' +
-            'si seules les places relatives comptent ? De combien de façons peut-on enfiler 7 ' +
-            'perles toutes différentes sur un collier fermé ?',
+            'De combien de façons 7 personnes peuvent-elles s\'asseoir autour d\'une table ronde ? Seules les places des uns par rapport aux autres comptent. De combien de façons peut-on enfiler 7 perles toutes différentes sur un collier fermé ?',
           steps: [
             { tag: 'table : rotations équivalentes', text: '$(7-1)! = 6! = 720$ dispositions' },
             {
@@ -623,39 +504,28 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Oublier la division par 2 pour un collier (répondre 720 au lieu de 360) est ' +
-            "l'erreur la plus fréquente de ce sous-type. Un collier **n'est pas** une simple " +
-            'table : la réflexion y ajoute une symétrie supplémentaire à prendre en compte !',
+            'Oublier la division par 2 pour un collier (répondre 720 au lieu de 360) est l\'erreur la plus fréquente ici. Un collier **n\'est pas** une simple table. On peut le retourner : c\'est une symétrie de plus à prendre en compte !',
         },
         {
           kind: 'atelier',
           tag: 'table-ronde-collier-widget',
           label: 'Manipule toi-même : table ronde et collier',
           caption:
-            'Tourne et retourne une disposition de n personnes ou perles, ou touche-en deux ' +
-            "pour les échanger : le widget dit si c'est encore la même table (ou le même " +
-            'collier) et liste les n files qui se lisent sur une même table. Toutes les ' +
-            'dispositions sont énumérées pour n ≤ 5 : on en compte (n − 1)! pour une table et ' +
-            '(n − 1)! ÷ 2 pour un collier (n ≥ 3). Essaie aussi n = 2 : retourner ne change rien.',
+            'Tourne et retourne une disposition de n personnes ou perles, ou touche-en deux pour les échanger. Le widget dit si c\'est encore la même table (ou le même collier). Il liste aussi les n files qui se lisent sur une même table. Toutes les dispositions sont affichées pour n ≤ 5. Il y en a (n − 1)! pour une table et (n − 1)! ÷ 2 pour un collier (n ≥ 3). Essaie aussi n = 2 : retourner ne change rien.',
         },
         { kind: 'subheading', text: 'Combinaison avec répétitions — dernier cas de la classification' },
         {
           kind: 'definition',
           label: 'Définition — combinaison avec répétition Γₙᵖ',
           items: [
-            "Choisir $p$ éléments parmi $n$, sans tenir compte de l'ordre et avec répétition " +
-              '**autorisée** (un même élément peut être choisi plusieurs fois) : le dernier des ' +
-              '6 types de groupement du tableau de classification. Le résultat se ramène à une ' +
-              'combinaison simple de $p$ places parmi $n+p-1$ (démonstration ci-dessous) : ' +
-              '$\\Gamma_n^p = C_{n+p-1}^p = \\dfrac{(n+p-1)!}{p!\\,(n-1)!}$.',
+            'Tu choisis $p$ éléments parmi $n$, sans tenir compte de l\'ordre. La répétition est **autorisée** : un même élément peut être choisi plusieurs fois. C\'est une combinaison avec répétition, le dernier des 6 types de groupement du tableau. Le résultat revient à une combinaison simple de $p$ places parmi $n+p-1$ (démonstration plus bas) : $\\Gamma_n^p = C_{n+p-1}^p = \\dfrac{(n+p-1)!}{p!\\,(n-1)!}$.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'groupes de 3 lettres parmi 5, répétition autorisée',
           formula:
-            'Combien de groupes de 3 lettres peut-on former avec les 5 lettres A, B, C, D et E, si ' +
-            'une lettre peut être répétée et si l\'ordre des lettres ne compte pas ?',
+            'Avec les 5 lettres A, B, C, D et E, combien de groupes de 3 lettres peut-on former ? Une lettre peut être répétée, et l\'ordre des lettres ne compte pas.',
           steps: [
             {
               tag: 'par décomposition (3 distinctes, 2 + 1, 3 identiques)',
@@ -663,7 +533,7 @@ export const analyseCombinatoire: ChapterContent = {
             },
             { tag: 'par la formule (n = 5, p = 3)', text: '$\\Gamma_5^3 = C_{5+3-1}^3 = C_7^3 = 35$' },
           ],
-          result: { tag: 'conclusion', text: '35 groupes de 3 lettres, les deux méthodes concordant.' },
+          result: { tag: 'conclusion', text: '35 groupes de 3 lettres : les deux méthodes donnent le même nombre.' },
         },
         {
           kind: 'exempleLibre',
@@ -672,30 +542,22 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Un choix de $p$ éléments parmi $n$ types, avec répétition et sans ordre, est ' +
-                'décrit entièrement par le nombre d\'exemplaires pris de chaque type — **l\'ordre ' +
-                'ne compte pas, seuls les effectifs comptent**.',
+                'Tu choisis $p$ éléments parmi $n$ types, avec répétition et sans ordre. Ce choix est connu dès qu\'on sait combien d\'exemplaires on prend de chaque type. Raison : **l\'ordre ne compte pas, seuls les nombres d\'exemplaires comptent**.',
             },
             {
               kind: 'para',
               text:
-                'Code ce choix par une rangée de $p$ étoiles (les éléments choisis) et de $n-1$ ' +
-                'barres (les séparations entre les $n$ types) : les étoiles avant la 1re barre sont ' +
-                'du type 1, celles entre la 1re et la 2e barre du type 2, etc. Avec les 5 lettres ' +
-                'A, B, C, D, E et $p=3$ : $\\star\\star|\\star|||$ code A, A, B et $||\\star|\\star|\\star$ code C, D, E — ' +
-                '**chaque choix donne une seule rangée, et chaque rangée un seul choix**.',
+                'Écris ce choix avec $p$ étoiles (les éléments choisis) et $n-1$ barres (les séparations entre les $n$ types). Les étoiles avant la 1re barre sont du type 1. Celles entre la 1re et la 2e barre sont du type 2, et ainsi de suite. Prends les 5 lettres A, B, C, D, E et $p=3$. Alors $\\star\\star|\\star|||$ code A, A, B et $||\\star|\\star|\\star$ code C, D, E. **Chaque choix donne une seule rangée, et chaque rangée un seul choix.**',
             },
             {
               kind: 'para',
               text:
-                'Une rangée compte $p+(n-1)$ places, et elle est entièrement déterminée par les $p$ ' +
-                'places des étoiles — **combinaison de** $p$ **places parmi** $n+p-1$.',
+                'Une rangée a $p+(n-1)$ places. Elle est connue dès qu\'on connaît les $p$ places des étoiles. C\'est une **combinaison de** $p$ **places parmi** $n+p-1$.',
             },
             {
               kind: 'para',
               text:
-                'Donc $\\Gamma_n^p = C_{n+p-1}^p$. Pour $n=5$ et $p=3$ : $C_7^3=35$, le même ' +
-                'nombre que le comptage par décomposition ci-dessus.',
+                'Donc $\\Gamma_n^p = C_{n+p-1}^p$. Pour $n=5$ et $p=3$ : $C_7^3=35$, le même nombre que le comptage cas par cas plus haut.',
             },
           ],
         },
@@ -703,9 +565,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'piege',
           label: 'Piège classique — confondre Γₙᵖ et Cₙᵖ',
           text:
-            '$C_5^3=10$ seul (sans répétition) est bien plus petit que $\\Gamma_5^3=35$ (avec ' +
-            "répétition) ! N'utilise jamais $C_n^p$ quand l'énoncé autorise explicitement la " +
-            "répétition d'un même élément dans le groupe choisi.",
+            '$C_5^3=10$ seul (sans répétition) est bien plus petit que $\\Gamma_5^3=35$ (avec répétition) ! N\'utilise jamais $C_n^p$ quand l\'énoncé dit clairement qu\'un même élément peut être répété dans le groupe.',
         },
         {
           kind: 'exemple',
@@ -723,23 +583,14 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'Au moins un de chaque type',
           text:
-            'Si chaque type doit apparaître au moins une fois ($p \\geq n$), donne d\'abord un ' +
-            'exemplaire à chaque type : il reste $p-n$ éléments à répartir librement, d\'où ' +
-            '$\\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$. Un cornet de 6 boules avec les 4 ' +
-            'parfums présents : $C_5^3 = 10$. C\'est aussi le nombre de solutions entières ' +
-            'strictement positives de $x_1+x_2+x_3+x_4 = 6$ (et $\\Gamma_4^6$ celui des solutions ' +
-            'positives ou nulles).',
+            'Chaque type doit apparaître au moins une fois ($p \\geq n$) ? Donne d\'abord un exemplaire à chaque type. Il reste $p-n$ éléments à répartir librement, d\'où $\\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$. Un cornet de 6 boules avec les 4 parfums présents : $C_5^3 = 10$. C\'est aussi le nombre de solutions entières plus grandes que 0 de $x_1+x_2+x_3+x_4 = 6$. Et $\\Gamma_4^6$ est le nombre de solutions positives ou nulles.',
         },
         {
           kind: 'atelier',
           tag: 'etoiles-barres-widget',
           label: 'Manipule toi-même : étoiles et barres',
           caption:
-            'Glisse les barres (à la souris ou au doigt) entre les boules de glace : chaque ' +
-            'barre sépare deux parfums, et la répartition se lit en direct. Les p + n − 1 ' +
-            "places sont fixes : choisir les places des p étoiles suffit, d'où Γₙᵖ = " +
-            'Cₙ₊ₚ₋₁ᵖ répartitions. Le mode « au moins un de chaque » interdit les barres au ' +
-            'bord ou collées.',
+            'Glisse les barres (à la souris ou au doigt) entre les boules de glace. Chaque barre sépare deux parfums, et la répartition se lit en direct. Les p + n − 1 places sont fixes : il suffit de choisir les places des p étoiles. D\'où Γₙᵖ = Cₙ₊ₚ₋₁ᵖ répartitions. Le mode « au moins un de chaque » interdit les barres au bord ou collées.',
         },
         {
           kind: 'application',
@@ -762,7 +613,7 @@ export const analyseCombinatoire: ChapterContent = {
               xAxisLabel: 'longueur du mot de passe (72 caractères possibles)',
               yAxisLabel: 'nombre de mots de passe',
               footnote: 'échelle logarithmique',
-              caption: 'Chaque caractère ajouté **multiplie** l\'espace des clés par 72 — à 8 caractères (l\'exemple du texte), déjà plus de 722 mille milliards de combinaisons.',
+              caption: 'Chaque caractère ajouté **multiplie** l\'espace des clés par 72. À 8 caractères (l\'exemple du texte), il y a déjà plus de 722 mille milliards de combinaisons.',
             },
             {
               kind: 'categoricalBarChart',
@@ -775,20 +626,11 @@ export const analyseCombinatoire: ChapterContent = {
               xAxisLabel: 'type de mot de passe',
               yAxisLabel: 'espace des clés',
               footnote: 'échelle logarithmique',
-              caption: 'Un mot de passe « faible » (4 lettres minuscules) contre un « fort » (8 caractères variés) : l\'espace des clés est environ 1,6 milliard de fois plus grand ($72^8 \\div 26^4 \\approx 1{,}6 \\times 10^9$), pas juste « un peu plus dur ».',
+              caption: 'Un mot de passe « faible » (4 lettres minuscules) contre un « fort » (8 caractères variés). L\'espace des clés est environ 1,6 milliard de fois plus grand ($72^8 \\div 26^4 \\approx 1{,}6 \\times 10^9$) : c\'est bien plus qu\'« un peu plus dur ».',
             },
           ],
           text:
-            'Le principe multiplicatif que tu viens de voir est exactement ce qu\'un ' +
-            "informaticien utilise pour évaluer la solidité d'un mot de passe. Un mot de " +
-            'passe de 8 caractères choisis parmi 26 lettres minuscules, 26 majuscules, 10 ' +
-            'chiffres et environ 10 symboles courants (72 caractères possibles à chaque ' +
-            'position) compte $72^8$ possibilités — plus de 722 mille milliards. C\'est ce ' +
-            "nombre, appelé l'**espace des clés**, qu'un pirate devrait explorer pour deviner " +
-            'le mot de passe par force brute : plus il est grand, plus l\'attaque prend de ' +
-            'temps. Ajouter un seul caractère au mot de passe ne l\'allonge pas de façon ' +
-            'linéaire : il le **multiplie** par 72 — exactement le principe multiplicatif de ' +
-            'cette section, appliqué à la cybersécurité.',
+            'Le principe multiplicatif que tu viens de voir sert aussi en informatique : il mesure la solidité d\'un mot de passe. Prends un mot de passe de 8 caractères. Chaque caractère est choisi parmi 26 lettres minuscules, 26 majuscules, 10 chiffres et environ 10 symboles courants. Cela fait 72 caractères possibles à chaque position, donc $72^8$ possibilités : plus de 722 mille milliards. Ce nombre s\'appelle l\'**espace des clés**. Un pirate devrait l\'explorer en entier pour deviner le mot de passe en essayant tout. Plus il est grand, plus l\'attaque prend du temps. Ajouter un seul caractère ne fait pas qu\'ajouter un peu de travail : il **multiplie** l\'espace des clés par 72. C\'est exactement le principe multiplicatif de ce point, appliqué à la sécurité informatique.',
           domaines: ['Informatique', 'Cybersécurité'],
         },
         {
@@ -796,9 +638,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Dénombrement fondamental et arrangements',
           generatorId: '6gen43',
           description: [
-            'Entraîne-toi sur le principe multiplicatif, la factorielle, les arrangements et ' +
-              'combinaisons, les permutations circulaires, les diagonales et les combinaisons ' +
-              'avec répétitions.',
+            'Entraîne-toi sur le principe multiplicatif, la factorielle, les arrangements et les combinaisons. Tu travailles aussi les permutations circulaires, les diagonales et les combinaisons avec répétition.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 43. Dénombrement fondamental et arrangements »',
@@ -808,7 +648,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Quelle formule ? Reconnaître le groupement',
           generatorId: '6gen100',
           description: [
-            "Avant de calculer, reconnais le groupement : l'ordre compte-t-il ? la répétition est-elle permise ? tous les éléments sont-ils utilisés ? Arrangement, combinaison, permutation (simple, avec répétition, circulaire) ou répartition multinomiale, puis le calcul.",
+            'Avant de calculer, reconnais le groupement : l\'ordre compte-t-il ? La répétition est-elle permise ? Tous les éléments sont-ils utilisés ? Choisis ensuite le bon type : arrangement, combinaison, permutation (simple, avec répétition, circulaire) ou répartition multinomiale. Puis fais le calcul.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 100. Quelle formule ? Reconnaître le groupement »',
@@ -818,7 +658,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Factorielles et équations combinatoires',
           generatorId: '6gen101',
           description: [
-            'Simplifie un quotient de factorielles, résous Aₙ² = 56, Cₙ² = 45 ou Cₙ² + n = 21 en rejetant la solution négative, et utilise la symétrie pour Cₙ³ = Cₙ⁵.',
+            'Simplifie un quotient de factorielles. Résous Aₙ² = 56, Cₙ² = 45 ou Cₙ² + n = 21 en rejetant la solution négative. Utilise la symétrie pour Cₙ³ = Cₙ⁵.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 101. Factorielles et équations combinatoires »',
@@ -828,7 +668,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Étoiles et barres',
           generatorId: '6gen104',
           description: [
-            'Boules de glace, bonbons dans des boîtes, votes, solutions entières de x₁ + … + xₙ = p : code la répartition par des étoiles et des barres, puis compte avec Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, y compris avec au moins un objet par case.',
+            'Boules de glace, bonbons dans des boîtes, votes, solutions entières de x₁ + … + xₙ = p. Écris la répartition avec des étoiles et des barres. Compte ensuite avec Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, y compris avec au moins un objet par case.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 104. Étoiles et barres »',
@@ -866,21 +706,15 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: 'Définition — répartition multinomiale',
           items: [
-            '$n$ personnes (ou objets) réparties en $r$ groupes **nommés**, de tailles fixées ' +
-              '$n_1,\\ldots,n_r$ sommant à $n$ : le nombre de répartitions possibles est ' +
-              '$\\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$.',
-            'Tu peux aussi voir ce nombre comme un enchaînement de choix successifs, dans le ' +
-              'pool **restant** à chaque étape : $C_n^{n_1} \\times C_{n-n_1}^{n_2} \\times ' +
-              '\\ldots$ — jamais en répétant $n$ à chaque étape, ce qui recompterait les mêmes ' +
-              'personnes.',
+            'Tu répartis $n$ personnes (ou objets) en $r$ groupes **nommés**, de tailles fixées $n_1,\\ldots,n_r$, dont la somme fait $n$. Un groupe nommé se distingue des autres par un nom ou un rôle. Par exemple : une équipe de football, une boîte numérotée. Le nombre de répartitions possibles est $\\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$. C\'est la répartition multinomiale.',
+            'Tu peux aussi voir ce nombre comme une suite de choix, parmi les personnes **restantes** à chaque étape : $C_n^{n_1} \\times C_{n-n_1}^{n_2} \\times \\ldots$. Ne reprends jamais $n$ à chaque étape : tu compterais plusieurs fois les mêmes personnes.',
           ],
         },
         {
           kind: 'exemple',
           badge: '10 personnes en 3 groupes nommés de 5, 3 et 2',
           formula:
-            'Pour une journée sportive, 10 élèves doivent être répartis en trois équipes : 5 au ' +
-            'football, 3 au volley et 2 au tennis. Combien de répartitions sont possibles ?',
+            'Pour une journée sportive, 10 élèves sont répartis en trois équipes. Il y a 5 élèves au football, 3 au volley et 2 au tennis. Combien de répartitions sont possibles ?',
           steps: [
             {
               tag: 'par la formule',
@@ -889,9 +723,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               tag: 'par étapes successives',
               text:
-                '$C_{10}^5 \\times C_5^3 \\times C_2^2$ $= 252 \\times 10 \\times 1 = 2520$ — chaque ' +
-                "facteur puise dans les personnes **restantes** (10, puis 5, puis 2), jamais dans les " +
-                "10 d'origine à chaque fois",
+                '$C_{10}^5 \\times C_5^3 \\times C_2^2$ $= 252 \\times 10 \\times 1 = 2520$. Chaque facteur choisit parmi les personnes **restantes** (10, puis 5, puis 2), jamais parmi les 10 du départ',
             },
           ],
           result: { tag: 'conclusion', text: '2 520 répartitions.' },
@@ -903,23 +735,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Remplis les groupes l\'un après l\'autre. Le 1er groupe : $n_1$ personnes parmi ' +
-                '$n$, soit $C_n^{n_1} = \\dfrac{n!}{n_1!\\,(n-n_1)!}$ — **combinaison, l\'ordre dans un ' +
-                'groupe ne compte pas**.',
+                'Remplis les groupes l\'un après l\'autre. Le 1er groupe : $n_1$ personnes parmi $n$, soit $C_n^{n_1} = \\dfrac{n!}{n_1!\\,(n-n_1)!}$. C\'est une **combinaison : l\'ordre dans un groupe ne compte pas**.',
             },
             {
               kind: 'para',
               text:
-                'Le 2e groupe : $n_2$ personnes parmi les $n-n_1$ restantes, soit ' +
-                '$C_{n-n_1}^{n_2} = \\dfrac{(n-n_1)!}{n_2!\\,(n-n_1-n_2)!}$, et ainsi de suite jusqu\'au ' +
-                'dernier groupe — **principe multiplicatif : les choix s\'enchaînent**.',
+                'Le 2e groupe : $n_2$ personnes parmi les $n-n_1$ restantes, soit $C_{n-n_1}^{n_2} = \\dfrac{(n-n_1)!}{n_2!\\,(n-n_1-n_2)!}$. Et ainsi de suite jusqu\'au dernier groupe. Raison : le **principe multiplicatif, car les choix se suivent**.',
             },
             {
               kind: 'para',
               text:
-                'Dans le produit $\\dfrac{n!}{n_1!\\,(n-n_1)!} \\times \\dfrac{(n-n_1)!}{n_2!\\,(n-n_1-n_2)!} ' +
-                '\\times \\ldots$, chaque factorielle « restante » se simplifie avec le numérateur ' +
-                'suivant, et la dernière vaut $0! = 1$ — **simplification en chaîne**.',
+                'Regarde le produit $\\dfrac{n!}{n_1!\\,(n-n_1)!} \\times \\dfrac{(n-n_1)!}{n_2!\\,(n-n_1-n_2)!} \\times \\ldots$. Chaque factorielle des « restants » se simplifie avec le numérateur suivant. La dernière vaut $0! = 1$. Ce sont des **simplifications en chaîne**.',
             },
             {
               kind: 'para',
@@ -932,9 +758,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '$C_{10}^5 \\times C_{10}^3 \\times C_{10}^2$ — en répétant 10 à chaque étape — ' +
-            'compterait plusieurs fois les mêmes personnes dans des groupes différents ! Puise ' +
-            'toujours dans le nombre **restant** après les choix précédents.',
+            '$C_{10}^5 \\times C_{10}^3 \\times C_{10}^2$ reprend 10 à chaque étape. Ce calcul compterait plusieurs fois les mêmes personnes, dans des groupes différents ! Choisis toujours parmi le nombre **restant** après les choix précédents.',
         },
         {
           kind: 'illustration',
@@ -956,9 +780,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            'Si les groupes ont la **même taille** et **ne sont pas nommés** (des binômes, des ' +
-              'équipes sans couleur ni rôle), la multinomiale compte chaque répartition plusieurs ' +
-              'fois : une fois par façon d\'attribuer les noms aux groupes.',
+            'Parfois, les groupes ont la **même taille** et **ne sont pas nommés** : des binômes, des équipes sans couleur ni rôle. La multinomiale compte alors chaque répartition plusieurs fois. Elle la compte une fois par façon de donner des noms aux groupes.',
             'Pour $r$ groupes de même taille, il y a $r!$ façons de les nommer : divise la ' +
               'multinomiale par $r!$.',
           ],
@@ -984,30 +806,21 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Répondre 90 compte 6 fois chaque répartition : « {A, B}, {C, D}, {E, F} » et ' +
-            '« {C, D}, {A, B}, {E, F} » sont la même répartition en binômes. Ne divise que si les ' +
-            'groupes ont la même taille **et** ne sont pas distingués (5, 3 et 2 personnes ' +
-            'forment des groupes reconnaissables à leur taille : pas de division).',
+            'Répondre 90 compte 6 fois chaque répartition. Par exemple, « {A, B}, {C, D}, {E, F} » et « {C, D}, {A, B}, {E, F} » donnent les mêmes binômes. Divise seulement si les groupes ont la même taille **et** ne sont pas nommés. Avec 5, 3 et 2 personnes, on reconnaît chaque groupe à sa taille : pas de division.',
         },
         { kind: 'subheading', text: 'Permutation avec répétitions — la même formule, appliquée à des lettres' },
         {
           kind: 'definition',
           label: 'Définition — permutation avec répétitions',
           items: [
-            'Ranger $n$ éléments **dont certains sont identiques** entre eux ($n_1$ exemplaires ' +
-              "d'un premier type, $n_2$ d'un second, …, $n_r$ du $r$-ième) revient exactement à une " +
-              "répartition multinomiale : chaque type d'élément identique occupe un « groupe nommé » " +
-              "de positions, de taille fixée par son nombre d'occurrences — la **même** formule " +
-              'que ci-dessus, réinterprétée : $\\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$.',
+            'Tu ranges $n$ éléments **dont certains sont identiques** : $n_1$ exemplaires d\'un premier type, $n_2$ d\'un deuxième, …, $n_r$ du $r$-ième. C\'est une permutation avec répétition. Elle revient à une répartition multinomiale. Chaque type d\'élément occupe un « groupe nommé » de positions, de la taille de son nombre d\'exemplaires. On obtient donc la **même** formule que plus haut : $\\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'anagrammes du mot MISSISSIPPI',
           formula:
-            'Combien de mots différents (avec ou sans sens) peut-on écrire en permutant les 11 ' +
-            'lettres du mot MISSISSIPPI (1 M, 4 I, 4 S, 2 P) ? Combien de ces mots sont des ' +
-            'anagrammes, c\'est-à-dire différents du mot de départ ?',
+            'Le mot MISSISSIPPI a 11 lettres (1 M, 4 I, 4 S, 2 P). Combien de mots différents (avec ou sans sens) peut-on écrire en permutant ces lettres ? Combien de ces mots sont des anagrammes, autrement dit différents du mot de départ ?',
           steps: [
             {
               tag: 'permutations distinctes',
@@ -1021,7 +834,7 @@ export const analyseCombinatoire: ChapterContent = {
                 'MISSISSIPPI lui-même, $34\\,650-1 = 34\\,649$',
             },
           ],
-          result: { tag: 'conclusion', text: '34 650 permutations distinctes, dont 34 649 anagrammes.' },
+          result: { tag: 'conclusion', text: '34 650 permutations différentes, dont 34 649 anagrammes.' },
         },
         {
           kind: 'illustration',
@@ -1035,50 +848,34 @@ export const analyseCombinatoire: ChapterContent = {
               { letter: 'P', count: 2, tone: 'ink' },
             ],
             caption:
-              "Les 11 lettres de MISSISSIPPI : les 4 I, les 4 S et les 2 P sont interchangeables " +
-              'entre eux, d\'où la division par $4! \\times 4! \\times 2!$ dans ' +
-              '$\\dfrac{11!}{4! \\times 4! \\times 2!} = 34\\,650$, soit 34 649 anagrammes une fois le mot de départ retiré.',
+              'Les 11 lettres de MISSISSIPPI : les 4 I, les 4 S et les 2 P sont échangeables entre eux. D\'où la division par $4! \\times 4! \\times 2!$ dans $\\dfrac{11!}{4! \\times 4! \\times 2!} = 34\\,650$. On retire le mot de départ : 34 649 anagrammes.',
           },
         },
         {
           kind: 'piege',
           label: 'Piège classique — oublier de retirer le mot de départ',
           text:
-            "34 650 compte le mot MISSISSIPPI d'origine comme l'un des « mots » possibles — " +
-            "répondre 34 650 à « combien d'anagrammes ? » compte 1 de trop ! La question « combien " +
-            'de **permutations** des lettres ? » (sans exclusion) admet bien 34 650 comme ' +
-            'réponse ; seule la question sur les **anagrammes** exige de retrancher 1.',
+            '34 650 compte aussi le mot MISSISSIPPI de départ parmi les « mots » possibles. Répondre 34 650 à « combien d\'anagrammes ? » compte donc 1 de trop ! À la question « combien de **permutations** des lettres ? », la réponse 34 650 est juste. Seule la question sur les **anagrammes** demande de retirer 1.',
         },
         {
           kind: 'astuce',
           label: 'Sans lettre répétée, on retrouve n!',
           text:
-            'Si les 11 lettres étaient **toutes** distinctes (aucune répétition), la formule ' +
-            'redonnerait $\\dfrac{11!}{1! \\times 1! \\times \\ldots \\times 1!}=11!$ — ' +
-            'exactement une permutation simple. Diviser par les factorielles des effectifs ' +
-            'répétés ($4!$ pour les I, $4!$ pour les S, $2!$ pour les P) retire précisément les ' +
-            'réordonnancements internes des lettres identiques, qui ne produisent aucun mot nouveau.',
+            'Si les 11 lettres étaient **toutes** différentes, la formule redonnerait $\\dfrac{11!}{1! \\times 1! \\times \\ldots \\times 1!}=11!$ : une permutation simple. On divise par les factorielles des lettres répétées ($4!$ pour les I, $4!$ pour les S, $2!$ pour les P). Cela retire les échanges entre lettres identiques. Ces échanges ne donnent aucun mot nouveau.',
         },
         {
           kind: 'atelier',
           tag: 'anagrammes-fusion-widget',
           label: 'Manipule toi-même : anagrammes',
           caption:
-            'Tape un mot : le widget compte ses lettres et calcule n! ÷ (n₁! × n₂! × …), puis ' +
-            'retire le mot de départ pour obtenir les anagrammes (MISSISSIPPI : 34 650 mots, ' +
-            'soit 34 649 anagrammes). Pour un mot court, toutes les permutations sont ' +
-            'affichées avec des lettres identiques numérotées (P₁, P₂) ; rends-les ' +
-            'indiscernables et les permutations qui donnent le même mot fusionnent.',
+            'Tape un mot : le widget compte ses lettres et calcule n! ÷ (n₁! × n₂! × …). Il retire ensuite le mot de départ pour obtenir les anagrammes (MISSISSIPPI : 34 650 mots, soit 34 649 anagrammes). Pour un mot court, toutes les permutations sont affichées, avec les lettres identiques numérotées (P₁, P₂). Rends-les impossibles à distinguer : les permutations qui donnent le même mot se fondent en une seule.',
         },
         { kind: 'subheading', text: 'Lettres groupées : la méthode du bloc' },
         {
           kind: 'methode',
           items: [
-            'Des lettres doivent rester **côte à côte** ? Colle-les en un seul **bloc**, compte les ' +
-              'rangements des « objets » obtenus (le bloc et les autres lettres), puis multiplie par ' +
-              'le nombre d\'ordres possibles **à l\'intérieur** du bloc (1 si l\'ordre du bloc est imposé).',
-            'Deux lettres ne doivent **jamais** être côte à côte ? Passe par le complément : ' +
-              'total − (rangements où elles forment un bloc).',
+            'Des lettres doivent rester **côte à côte** ? Colle-les en un seul **bloc**. Compte les rangements des « objets » obtenus : le bloc et les autres lettres. Multiplie ensuite par le nombre d\'ordres possibles **à l\'intérieur** du bloc (1 si l\'ordre du bloc est imposé).',
+            'Deux lettres ne doivent **jamais** être côte à côte ? Passe par le complément : total − (rangements où elles forment un bloc). Le complément, c\'est tout ce qu\'on ne veut pas : on le compte, puis on le retire du total.',
           ],
         },
         {
@@ -1107,8 +904,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Oublier l\'ordre **dans** le bloc ($4! = 24$ au lieu de 144) est l\'erreur la plus ' +
-            'fréquente : les voyelles collées peuvent s\'écrire AIE, AEI, IAE… — $3! = 6$ ordres.',
+            'L\'erreur la plus fréquente : oublier l\'ordre **dans** le bloc ($4! = 24$ au lieu de 144). Les voyelles collées peuvent s\'écrire AIE, AEI, IAE… : il y a $3! = 6$ ordres.',
         },
         {
           kind: 'application',
@@ -1128,31 +924,18 @@ export const analyseCombinatoire: ChapterContent = {
                 { letter: 'C', count: 2, tone: 'ink' },
                 { letter: 'G', count: 1, tone: 'outline' },
               ],
-              caption: 'Une séquence de 10 bases de composition fixée (4 A, 3 T, 2 C, 1 G) : $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$ ordres distincts — le même calcul que pour MISSISSIPPI.',
+              caption: 'Une séquence de 10 bases dont la composition est fixée : 4 A, 3 T, 2 C, 1 G. Elle a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$ ordres différents. C\'est le même calcul que pour MISSISSIPPI.',
             },
           ],
           text:
-            'L\'ADN s\'écrit avec seulement 4 « lettres » — A, T, C et G, les quatre bases ' +
-            'azotées. Deux questions différentes se posent, et elles ne se calculent pas de la ' +
-            'même façon. **Combien de séquences de longueur** $L$ **en tout ?** Chaque position ' +
-            'reçoit l\'une des 4 bases, répétition autorisée : $4^L$ séquences, un arrangement ' +
-            'avec répétition (§ 1) — déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de ' +
-            'séquences d\'une composition donnée ?** Si l\'on impose 4 A, 3 T, 2 C et 1 G, on ' +
-            'ne fait plus que ranger ces 10 lettres : c\'est une permutation avec répétition, ' +
-            'comme pour MISSISSIPPI, et il y en a ' +
-            '$\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. À l\'échelle d\'un ' +
-            'vrai gène, long de milliers de bases, $4^L$ dépasse de très loin le nombre ' +
-            'd\'atomes de l\'univers observable (environ $10^{80}$, déjà dépassé dès $L=133$).',
+            'L\'ADN s\'écrit avec seulement 4 « lettres » : A, T, C et G, les quatre bases azotées. Deux questions différentes se posent, et elles ne se calculent pas de la même façon. **Combien de séquences de longueur** $L$ **en tout ?** Une séquence est une suite de lettres dans un ordre précis. Chaque position reçoit une des 4 bases, et la répétition est permise. Il y a donc $4^L$ séquences : c\'est un arrangement avec répétition (point 1). On en a déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de séquences d\'une composition donnée ?** La composition dit combien de fois chaque lettre apparaît. Imposons 4 A, 3 T, 2 C et 1 G. On ne fait plus que ranger ces 10 lettres. C\'est une permutation avec répétition, comme pour MISSISSIPPI : il y en a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. Un vrai gène est long de milliers de bases. Pour lui, $4^L$ dépasse de très loin le nombre d\'atomes de l\'univers observable : environ $10^{80}$, déjà dépassé dès $L=133$.',
           domaines: ['Biologie', 'Génétique'],
         },
-        { kind: 'subheading', text: "Rôles distingués — quand tous les éléments choisis n'ont pas le même statut" },
+        { kind: 'subheading', text: "Rôles différents — quand les éléments choisis n'ont pas tous le même rôle" },
         {
           kind: 'methode',
           items: [
-            "Dès qu'un des $k$ éléments choisis a un **rôle particulier** (un président parmi " +
-              'des membres, une carte « pivot » dans une main), choisis ce rôle **à part**, ' +
-              'puis le reste par une combinaison ordinaire. Une simple $C_n^k$ ignorerait la ' +
-              'distinction de rôle.',
+            'Parfois, un des $k$ éléments choisis a un **rôle particulier**. Par exemple : un président parmi des membres, une carte « pivot » dans une main. Choisis ce rôle **à part**, puis le reste par une combinaison ordinaire. Une simple $C_n^k$ oublierait que ce rôle est différent.',
           ],
         },
         {
@@ -1171,32 +954,20 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Écrire $C_{10}^3=120$ (« on choisit 3 personnes parmi 10 ») ignore que le président ' +
-            'a un rôle **distinct** des 2 vice-présidents ! La bonne valeur, 360, est 3 fois ' +
-            'plus grande — exactement le facteur qui distingue « qui est président » parmi les ' +
-            '3 choisis.',
+            'Écrire $C_{10}^3=120$ (« on choisit 3 personnes parmi 10 ») est faux. Le président a un rôle **différent** de celui des 2 vice-présidents ! La bonne valeur, 360, est 3 fois plus grande. Ce facteur 3 vient du choix du président parmi les 3 personnes choisies.',
         },
         { kind: 'subheading', text: 'Choix indépendants (ET) vs choix exclusifs (OU)' },
         {
           kind: 'intuition',
           label: 'Menu du jour ou carte des desserts ?',
           text:
-            "Au restaurant, un menu impose une entrée **et** un plat : chaque combinaison " +
-            'entrée-plat est un choix différent, et le nombre de menus possibles se ' +
-            '**multiplie** (3 entrées × 4 plats = 12 menus). À la carte des desserts, tu ' +
-            'choisis un seul dessert, parmi ceux du jour **ou** ceux de la carte permanente, ' +
-            "jamais les deux à la fois : le nombre de choix, là, s'**additionne**. Multiplier " +
-            'pour un « ET » qui combine, additionner pour un « OU » qui exclut — exactement la ' +
-            'logique des deux cas qui suivent.',
+            'Au restaurant, un menu impose une entrée **et** un plat. Chaque paire entrée-plat est un choix différent : le nombre de menus se **multiplie** (3 entrées × 4 plats = 12 menus). Pour le dessert, tu en prends un seul. Tu le prends parmi ceux du jour **ou** ceux de la carte, jamais les deux à la fois. Là, le nombre de choix s\'**additionne**. On multiplie pour un « ET » qui assemble, on additionne pour un « OU » qui exclut. C\'est exactement la logique des deux cas qui suivent.',
         },
         {
           kind: 'methode',
           items: [
-            "Un « ET » entre 2 choix **indépendants** (2 groupes séparés, chacun contribue) se " +
-              'traduit par une **multiplication**.',
-            "Un « OU » **exclusif** entre 2 cas qui ne se recouvrent jamais (tous dans le " +
-              'groupe A, ou tous dans le groupe B, jamais un mélange) se traduit par une ' +
-              '**addition**.',
+            'Un « ET » entre 2 choix **indépendants** se traduit par une **multiplication**. Indépendants veut dire : un choix ne change pas les possibilités de l\'autre (2 groupes séparés, chacun apporte sa part).',
+            'Un « OU » **exclusif** se traduit par une **addition**. Exclusif veut dire que les cas ne se recouvrent jamais. Par exemple : tous dans le groupe A, ou tous dans le groupe B, jamais un mélange. On dit aussi que les cas sont disjoints.',
           ],
         },
         {
@@ -1211,10 +982,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            "Additionner $C_8^2+C_6^2=28+15=43$ pour ce même ET est faux ! À **chacun** des 28 " +
-            'choix d\'hommes correspondent les 15 choix de femmes : un ET entre choix ' +
-            'indépendants **multiplie**. Additionner oublie presque toutes les combinaisons ' +
-            '(43 au lieu de $28 \\times 15 = 420$).',
+            'Additionner $C_8^2+C_6^2=28+15=43$ pour ce même ET est faux ! À **chacun** des 28 choix d\'hommes, on peut associer chacun des 15 choix de femmes. Un ET entre choix indépendants **multiplie**. L\'addition oublie presque toutes les possibilités (43 au lieu de $28 \\times 15 = 420$).',
         },
         {
           kind: 'exemple',
@@ -1229,21 +997,15 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            "Choisir 2 valeurs parmi $n$, répétition autorisée, sans tenir compte de l'ordre " +
-              "(comme les 2 faces d'un domino) : sépare les paires de valeurs **différentes** " +
-              '($C_n^2$) des paires « doubles » ($n$ possibilités, une par valeur) : ' +
-              '$C_n^2+n = C_{n+1}^2$.',
-            "C'est exactement une combinaison avec répétition du § 1 : $\\Gamma_n^2 = " +
-              'C_{n+2-1}^2 = C_{n+1}^2$ — les deux méthodes donnent le même nombre.',
+            'Tu choisis 2 valeurs parmi $n$, avec répétition et sans ordre (comme les 2 faces d\'un domino). Sépare les paires de valeurs **différentes** ($C_n^2$) des paires « doubles » ($n$ possibilités, une par valeur). Tu obtiens $C_n^2+n = C_{n+1}^2$.',
+            'C\'est exactement une combinaison avec répétition du point 1 : $\\Gamma_n^2 = C_{n+2-1}^2 = C_{n+1}^2$. Les deux méthodes donnent le même nombre.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'dominos à 6 valeurs',
           formula:
-            'Chaque moitié d\'un domino porte une valeur de 0 à 5, et deux dominos sont identiques ' +
-            's\'ils portent les mêmes valeurs (un domino se retourne). Combien de dominos différents ' +
-            'existe-t-il ?',
+            'Chaque moitié d\'un domino porte une valeur de 0 à 5. Deux dominos sont identiques s\'ils portent les mêmes valeurs (un domino se retourne). Combien de dominos différents existe-t-il ?',
           steps: [
             { tag: 'deux valeurs différentes', text: '$C_6^2 = 15$' },
             { tag: 'doubles', text: '6 dominos (0-0, 1-1, …, 5-5)' },
@@ -1258,39 +1020,31 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$C_n^2 + n = \\dfrac{n(n-1)}{2} + \\dfrac{2n}{2}$ $= \\dfrac{n(n-1)+2n}{2}$ — ' +
-                '**définition de** $C_n^2$**, puis même dénominateur**.',
+                '$C_n^2 + n = \\dfrac{n(n-1)}{2} + \\dfrac{2n}{2}$ $= \\dfrac{n(n-1)+2n}{2}$. On utilise la **définition de** $C_n^2$**, puis le même dénominateur**.',
             },
             {
               kind: 'para',
               text:
-                '$= \\dfrac{n(n+1)}{2} = \\dfrac{(n+1) \\times n}{2} = C_{n+1}^2$ — **mise en ' +
-                'évidence de** $n$**, puis définition de** $C_{n+1}^2$.',
+                '$= \\dfrac{n(n+1)}{2} = \\dfrac{(n+1) \\times n}{2} = C_{n+1}^2$. On **met** $n$ **en évidence, puis on reconnaît** $C_{n+1}^2$.',
             },
             {
               kind: 'para',
               text:
-                'Par dénombrement : ajoute une valeur fictive « double » aux $n$ valeurs. Choisir 2 ' +
-                'valeurs parmi ces $n+1$ revient soit à choisir 2 vraies valeurs différentes ($C_n^2$), ' +
-                'soit à choisir une vraie valeur et la valeur « double » ($n$ façons, un double) — ' +
-                '**deux cas disjoints qui couvrent tout**.',
+                'Par dénombrement : ajoute une valeur imaginaire « double » aux $n$ valeurs. Choisis 2 valeurs parmi ces $n+1$. Soit tu choisis 2 vraies valeurs différentes ($C_n^2$ façons). Soit tu choisis une vraie valeur et la valeur « double » ($n$ façons : un double). **Ces deux cas sont disjoints et couvrent tout.**',
             },
           ],
         },
         {
           kind: 'piege',
           text:
-            '$C_6^2=15$ seul oublie les 6 dominos « doubles » (0-0, 1-1, …, 5-5) ! Il faut ' +
-            '**toujours** les ajouter séparément pour retrouver le total 21.',
+            '$C_6^2=15$ seul oublie les 6 dominos « doubles » (0-0, 1-1, …, 5-5) ! Ajoute-les **toujours** à part pour retrouver le total de 21.',
         },
         { kind: 'subheading', text: 'Discernables ou indiscernables' },
         {
           kind: 'exemple',
           badge: 'résultats de 2 dés, discernables ou non',
           formula:
-            'On lance deux dés à 6 faces. Combien de résultats différents peut-on noter si les dés ' +
-            'sont de couleurs différentes (rouge et bleu) ? Et s\'ils sont identiques, ' +
-            'impossibles à distinguer ?',
+            'On lance deux dés à 6 faces. Combien de résultats différents peut-on noter si les dés sont de couleurs différentes (rouge et bleu) ? Et s\'ils sont identiques, impossibles à distinguer ?',
           steps: [
             {
               tag: 'dés discernables',
@@ -1302,35 +1056,26 @@ export const analyseCombinatoire: ChapterContent = {
                 '« 3 et 5 » et « 5 et 3 » fusionnent : $C_6^2 + 6 = 15 + 6 = 21 = C_7^2$ résultats',
             },
           ],
-          result: { tag: 'conclusion', text: '36 résultats avec des dés discernables, 21 avec des dés indiscernables.' },
+          result: { tag: 'conclusion', text: '36 résultats avec des dés discernables (qu\'on peut distinguer), 21 avec des dés indiscernables (qu\'on ne peut pas distinguer).' },
         },
         {
           kind: 'astuce',
           label: 'Rendre indiscernable réduit toujours le compte',
           text:
-            'Fusionner des cas symétriques ne peut jamais **augmenter** un dénombrement — ' +
-            "21 < 36 ici, et c'est toujours le cas. Le rapport n'est cependant pas uniforme : " +
-            'les 6 doubles ne correspondent chacun qu\'à **un seul** résultat discernable, les ' +
-            '15 paires différentes à **deux** chacune.',
+            'Réunir des cas symétriques ne peut jamais **augmenter** un dénombrement : 21 < 36 ici, et c\'est toujours le cas. Mais tous les résultats ne sont pas réunis de la même façon. Chacun des 6 doubles correspond à **un seul** résultat discernable. Chacune des 15 paires différentes correspond à **deux** résultats discernables.',
         },
         {
           kind: 'attention',
           label: 'Compter des issues n\'est pas compter des chances égales',
           text:
-            'Les 21 résultats de deux dés indiscernables ne sont **pas équiprobables** : un ' +
-            'double comme « 3 et 3 » ne sort que d\'une façon sur 36 ($\\frac{1}{36}$), une paire ' +
-            'comme « 3 et 5 » de deux façons ($\\frac{2}{36}$). Pour calculer une probabilité, ' +
-            'compte toujours des issues **équiprobables** — avec des dés, les résultats ordonnés ' +
-            '(dés discernables). C\'est tout le problème des trois dés de Galilée (§ 4).',
+            'Les 21 résultats de deux dés indiscernables ne sont **pas équiprobables** : ils n\'ont pas tous la même chance de sortir. Un double comme « 3 et 3 » sort d\'une seule façon sur 36 ($\\frac{1}{36}$). Une paire comme « 3 et 5 » sort de deux façons ($\\frac{2}{36}$). Pour une probabilité, compte toujours des issues **équiprobables**. Une issue est un résultat possible de l\'expérience. Avec des dés, prends les résultats ordonnés (dés discernables). C\'est tout le problème des trois dés de Galilée (point 4).',
         },
         { kind: 'subheading', text: 'Sélection sous contrainte — exclusion et couple indissociable' },
         {
           kind: 'methode',
           items: [
-            '2 éléments précis $X$ et $Y$ ne peuvent **jamais** être choisis ensemble ' +
-              '(exclusion) : total − (cas où $X$ et $Y$ sont **tous les deux** inclus).',
-            '$X$ et $Y$ **doivent** être choisis ensemble ou pas du tout (couple indissociable) : ' +
-              "(les deux inclus) + (les deux exclus) — 2 cas disjoints qui s'additionnent.",
+            '2 éléments précis $X$ et $Y$ ne peuvent **jamais** être choisis ensemble (exclusion). Calcule total − (cas où $X$ et $Y$ sont **tous les deux** choisis).',
+            '$X$ et $Y$ **doivent** être choisis ensemble ou pas du tout : c\'est un couple indissociable (qu\'on ne peut pas séparer). Calcule (les deux choisis) + (les deux absents) : 2 cas disjoints qui s\'additionnent.',
           ],
         },
         {
@@ -1355,11 +1100,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            "**Additionner** $C_{18}^4$ à $C_{20}^6$ (au lieu de le soustraire) pour l'exclusion " +
-            'ne retirerait rien des cas interdits ! La bonne opération retire toujours les cas ' +
-            'non voulus du total, elle ne les ajoute jamais. Les 2 résultats, 35 700 et 21 624, ' +
-            'restent d\'ailleurs bien **différents** — ce sont deux contraintes opposées, jamais ' +
-            'interchangeables.',
+            '**Additionner** $C_{18}^4$ à $C_{20}^6$ (au lieu de le soustraire) ne retirerait rien des cas interdits ! La bonne opération retire toujours du total les cas non voulus. Elle ne les ajoute jamais. Les 2 résultats, 35 700 et 21 624, sont d\'ailleurs bien **différents**. Ce sont deux contraintes opposées, qu\'on ne peut pas échanger.',
         },
         { kind: 'subheading', text: '« Au moins un » : passer par le complément' },
         {
@@ -1367,8 +1108,7 @@ export const analyseCombinatoire: ChapterContent = {
           items: [
             '« Au moins un » regroupe beaucoup de cas (exactement 1, exactement 2…). Son contraire ' +
               'n\'en a qu\'un : « aucun ». Compte donc **total − aucun**.',
-            'Le contraire de « contient le chiffre 7 » est « ne contient aucun 7 » ; celui de « au ' +
-              'moins une femme » est « que des hommes ».',
+            'Le contraire de « contient le chiffre 7 » est « ne contient aucun 7 ». Le contraire de « au moins une femme » est « que des hommes ».',
           ],
         },
         {
@@ -1388,18 +1128,13 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'piege',
           label: 'Piège classique — « une femme imposée, puis le reste »',
           text:
-            'Choisir d\'abord une femme (6 façons), puis 2 personnes parmi les 13 autres ' +
-            '($C_{13}^2 = 78$) donne $6 \\times 78 = 468$, plus que les 364 comités possibles ! Un ' +
-            'comité avec deux femmes Anne et Béa est compté deux fois : Anne « imposée » puis Béa ' +
-            'choisie, et l\'inverse. Le complément évite ces doubles comptages.',
+            'Choisir d\'abord une femme (6 façons), puis 2 personnes parmi les 13 autres ($C_{13}^2 = 78$) donne $6 \\times 78 = 468$. C\'est plus que les 364 comités possibles ! Un comité avec deux femmes, Anne et Béa, est compté deux fois. Une fois avec Anne « imposée » puis Béa choisie, une fois dans l\'autre sens. Le complément évite ces comptages en double.',
         },
         { kind: 'subheading', text: 'Deux conditions à la fois : l\'inclusion-exclusion' },
         {
           kind: 'methode',
           items: [
-            'Pour compter les objets qui ont **à la fois** deux propriétés, compte ceux qui en ' +
-              'ratent au moins une, puis retire-les du total. Les objets qui ratent **les deux** ' +
-              'sont comptés deux fois : il faut les rajouter une fois.',
+            'Tu veux compter les objets qui ont **à la fois** deux propriétés. Compte ceux qui en ratent au moins une, puis retire-les du total. Les objets qui ratent **les deux** sont comptés deux fois : rajoute-les une fois. C\'est le principe d\'inclusion-exclusion.',
             'En formule : $N(A \\text{ et } B) = \\text{total} - N(\\text{pas } A)$ $- N(\\text{pas } B)$ ' +
               '$+ N(\\text{ni } A \\text{ ni } B)$.',
           ],
@@ -1426,17 +1161,14 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Oublier de rajouter les 4 096 codes sans 0 **ni** 9 donne $10\\,000 - 2 \\times 6561 < 0$ : ' +
-            'ils ont été retirés deux fois, une fois avec les codes sans 0 et une fois avec les codes sans 9.',
+            'Tu oublies de rajouter les 4 096 codes sans 0 **ni** 9 ? Tu obtiens $10\\,000 - 2 \\times 6561 < 0$. Ces codes ont été retirés deux fois. Ils sont partis une fois avec les codes sans 0 et une fois avec les codes sans 9.',
         },
         {
           kind: 'entrainement',
           title: 'Dénombrement combiné et sélections contraintes',
           generatorId: '6gen44',
           description: [
-            'Entraîne-toi sur les répartitions multinomiales, les permutations avec ' +
-              'répétition, les rôles distingués, le ET / OU, les combinaisons avec répétition et ' +
-              'sur exclusion et couple indissociable.',
+            'Entraîne-toi sur les répartitions multinomiales, les permutations avec répétition, les rôles différents et le ET / OU. Tu travailles aussi les combinaisons avec répétition, l\'exclusion et le couple indissociable.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 44. Dénombrement combiné et sélections contraintes »',
@@ -1446,7 +1178,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Anagrammes et contraintes',
           generatorId: '6gen103',
           description: [
-            "Mots réels à lettres répétées : nombre d'anagrammes (sans oublier le mot lui-même), mots qui commencent par une lettre, voyelles groupées en un bloc, deux lettres identiques jamais côte à côte (par le complément).",
+            'Mots réels à lettres répétées : nombre d\'anagrammes (sans oublier le mot lui-même), mots qui commencent par une lettre donnée. Puis voyelles groupées en un bloc, et deux lettres identiques jamais côte à côte (par le complément).',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 103. Anagrammes et contraintes »',
@@ -1456,7 +1188,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Au moins un : le complément',
           generatorId: '6gen105',
           description: [
-            "Choisis d'abord la stratégie la plus directe (le contraire pour « au moins un », deux cas pour « au plus un », un produit pour « exactement »), puis compte avec des combinaisons, sans compter un groupe deux fois.",
+            'Choisis d\'abord la méthode la plus directe. Le contraire pour « au moins un », deux cas pour « au plus un », un produit pour « exactement ». Compte ensuite avec des combinaisons, sans compter un groupe deux fois.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 105. Au moins un : le complément »',
@@ -1493,30 +1225,15 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: 'Définition — formule du binôme de Newton',
           items: [
-            'Le développement de $(a+b)^n$ s\'écrit comme une somme de $n+1$ termes, chacun ' +
-              'piloté par un coefficient binomial : $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} ' +
-              'C_n^k \\times a^{n-k} \\times b^k$.',
-            'Le **terme général** (rang $k+1$) est $T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$ : ' +
-              "l'exposant de $a$ **décroît** ($n-k$) tandis que celui de $b$ **croît** ($k$) au " +
-              'fil du développement.',
+            'Un binôme est une somme de deux termes (deux morceaux ajoutés). Développer $(a+b)^n$, c\'est l\'écrire comme une somme : ce développement a $n+1$ termes. Le coefficient d\'un terme est le nombre écrit devant les lettres. Ici, chaque coefficient est un coefficient binomial, un nombre de combinaisons : $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$.',
+            'Le rang d\'un terme est son numéro dans le développement. Le **terme général** (de rang $k+1$) est $T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$. D\'un terme au suivant, l\'exposant de $a$ **diminue** ($n-k$) et celui de $b$ **augmente** ($k$).',
           ],
         },
         {
           kind: 'historique',
           titre: 'Le binôme qui ne porte pas le nom de son premier auteur',
           text:
-            'La formule que tu viens de voir — avec un exposant $n$ **entier** — était déjà ' +
-            'connue, sous une forme ou une autre, bien avant **Isaac Newton** : elle apparaît ' +
-            'dans les travaux de mathématiciens arabes, chinois et européens des siècles ' +
-            "précédents. L'apport propre de Newton, découvert vers 1665 mais jamais publié par " +
-            'lui-même (il le communique en 1676 dans deux lettres à Leibniz, et John Wallis ' +
-            "l'imprime en 1685), est d'une tout autre " +
-            'ampleur : il généralise la formule à des exposants **non entiers** — fractionnaires ' +
-            'ou même négatifs — en remplaçant la somme finie $C_n^k$ par une série infinie. ' +
-            "C'est cette extension audacieuse, bien plus que la formule classique enseignée " +
-            'dans ce chapitre, qui porte vraiment la marque de Newton en mathématiques — un ' +
-            "exemple de nom attaché par convention à un résultat qu'il n'a pas découvert en " +
-            'premier, mais considérablement approfondi.',
+            'La formule que tu viens de voir, avec un exposant $n$ **entier**, était connue bien avant **Isaac Newton**. On la trouve, sous une forme ou une autre, chez des mathématiciens arabes, chinois et européens des siècles précédents. Newton apporte autre chose, vers 1665. Il ne le publie pas lui-même. Il l\'explique en 1676 dans deux lettres à Leibniz, et John Wallis l\'imprime en 1685. Cet apport va beaucoup plus loin. Newton étend la formule à des exposants **non entiers**, fractionnaires ou même négatifs. La somme finie des $C_n^k$ devient alors une somme sans fin. C\'est cette extension hardie qui porte vraiment la marque de Newton, bien plus que la formule de ce chapitre. Son nom est donc attaché à un résultat qu\'il n\'a pas trouvé le premier, mais qu\'il a beaucoup approfondi.',
           image: {
             src: '/images/historique/newton.jpg',
             alt: 'Portrait d\'Isaac Newton',
@@ -1526,9 +1243,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            "$(a-b)^n \\neq a^n-b^n$ ! Tu ne peux **jamais** séparer une puissance d'une somme " +
-            "(ou d'une différence) en la puissance de chaque terme pris isolément — il faut " +
-            'toujours passer par le développement complet du binôme.',
+            '$(a-b)^n \\neq a^n-b^n$ ! Tu ne peux **jamais** couper la puissance d\'une somme (ou d\'une différence) en puissances de chaque terme. Il faut toujours passer par le développement complet du binôme.',
         },
         {
           kind: 'exempleLibre',
@@ -1536,37 +1251,27 @@ export const analyseCombinatoire: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: '$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$ — **4 facteurs identiques**.',
+              text: '$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$ : ce sont **4 facteurs identiques**.',
             },
             {
               kind: 'para',
               text:
-                'Développe sans réduire : tu obtiens 16 mots de 4 lettres ($a$ ou $b$), un par ' +
-                'façon de choisir un terme dans chaque facteur — **principe multiplicatif, 2 ' +
-                'choix × 4 facteurs =** $2^4=16$.',
+                'Développe sans réduire. Tu obtiens 16 mots de 4 lettres ($a$ ou $b$) : un par façon de choisir un terme dans chaque facteur. Raison : le **principe multiplicatif, 2 choix × 4 facteurs =** $2^4=16$.',
             },
             {
               kind: 'para',
               text:
-                'Regroupe les 16 mots par nombre de $b$ : 1 mot à 0 $b$, 4 mots à 1 $b$, 6 mots ' +
-                'à 2 $b$, 4 mots à 3 $b$, 1 mot à 4 $b$ — **énumération directe des 16 mots**.',
+                'Range les 16 mots selon leur nombre de $b$. Il y a 1 mot à 0 $b$, 4 mots à 1 $b$, 6 mots à 2 $b$, 4 mots à 3 $b$, 1 mot à 4 $b$. On a **écrit les 16 mots un par un**.',
             },
             {
               kind: 'para',
               text:
-                'Le nombre de mots à exactement $i$ lettres $b$ (et $4-i$ lettres $a$), c\'est ' +
-                'le nombre de façons de choisir les $i$ positions occupées par $b$ parmi les 4 ' +
-                "positions du mot — exactement $C_4^i$, sans besoin d'énumérer : 1, 4, 6, 4, 1 " +
-                'sont exactement $C_4^0$ à $C_4^4$. D\'où $(a+b)^4 = C_4^0a^4b^0 + C_4^1a^3b^1$ ' +
-                '$+ C_4^2a^2b^2$ $+ C_4^3a^1b^3 + C_4^4a^0b^4$.',
+                'Compte les mots qui ont exactement $i$ lettres $b$ (et $4-i$ lettres $a$). C\'est le nombre de façons de choisir les $i$ positions des $b$ parmi les 4 positions du mot : exactement $C_4^i$. Pas besoin d\'écrire les mots : 1, 4, 6, 4, 1 sont exactement $C_4^0$ à $C_4^4$. D\'où $(a+b)^4 = C_4^0a^4b^0 + C_4^1a^3b^1$ $+ C_4^2a^2b^2$ $+ C_4^3a^1b^3 + C_4^4a^0b^4$.',
             },
             {
               kind: 'para',
               text:
-                'Généralise à $n$ quelconque : développer $(a+b)^n$ ($n$ facteurs) produit des ' +
-                'monômes $a^{n-i}b^i$, chacun obtenu en choisissant, parmi les $n$ facteurs, ' +
-                'lesquels fournissent le $b$ — $C_n^i$ façons de faire ce choix pour chaque $i$, ' +
-                'exactement le coefficient annoncé par la formule.',
+                'Passe à n\'importe quel $n$ : développer $(a+b)^n$ ($n$ facteurs) donne des termes $a^{n-i}b^i$. On obtient chacun en choisissant, parmi les $n$ facteurs, ceux qui donnent le $b$. Il y a $C_n^i$ façons de faire ce choix pour chaque $i$ : c\'est exactement le coefficient de la formule.',
             },
           ],
         },
@@ -1575,10 +1280,7 @@ export const analyseCombinatoire: ChapterContent = {
           tag: 'mots-binome-widget',
           label: 'Manipule toi-même : les 2ⁿ mots de (a + b)ⁿ',
           caption:
-            'Développe (a + b)ⁿ sans réduire : chaque mot de n lettres a ou b dit dans quel ' +
-            'facteur on a pris a ou b. Regroupe les 2ⁿ mots par nombre de b : les colonnes ' +
-            'ont pour hauteurs Cₙ⁰, Cₙ¹, …, Cₙⁿ, la ligne n du triangle de Pascal. Touche ' +
-            'un mot pour voir le terme du développement auquel il contribue.',
+            'Développe (a + b)ⁿ sans réduire. Chaque mot de n lettres a ou b dit dans quel facteur on a pris a ou b. Range les 2ⁿ mots selon leur nombre de b. Les colonnes ont pour hauteurs Cₙ⁰, Cₙ¹, …, Cₙⁿ : c\'est la ligne n du triangle de Pascal. Touche un mot pour voir à quel terme du développement il participe.',
         },
         { kind: 'subheading', text: 'Développer un binôme terme par terme' },
         {
@@ -1616,16 +1318,13 @@ export const analyseCombinatoire: ChapterContent = {
           items: [
             '$C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ (pour $1 \\leq k \\leq n-1$) ; $C_n^k=C_n^{n-k}$ ; ' +
               '$\\displaystyle\\sum_{k=0}^{n} C_n^k=2^n$.',
-            'Chaque coefficient est la **somme** des deux coefficients juste au-dessus ' +
-              '(relation de Pascal) ; chaque ligne est **symétrique** ; la somme d\'une ligne ' +
-              'entière double à chaque ligne suivante.',
+            'Le triangle de Pascal range les coefficients binomiaux ligne par ligne. Chaque coefficient est la **somme** des deux coefficients juste au-dessus : c\'est la relation de Pascal. Chaque ligne est **symétrique** : elle se lit de la même façon dans les deux sens. La somme d\'une ligne double d\'une ligne à la suivante.',
           ],
         },
         {
           kind: 'para',
           text:
-            'Au § 3, $k$ numérote les termes : $C_n^k$ est le nombre de façons de choisir $k$ ' +
-            'éléments parmi $n$, et le coefficient du terme de rang $k+1$ du binôme.',
+            'Au point 3, $k$ numérote les termes. $C_n^k$ est le nombre de façons de choisir $k$ éléments parmi $n$. C\'est aussi le coefficient du terme de rang $k+1$ du binôme.',
         },
         {
           kind: 'exempleLibre',
@@ -1634,23 +1333,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$C_n^k$ compte les groupes de $k$ éléments choisis parmi $n$. Fixe un élément ' +
-                'précis, disons le dernier — **on sépare les groupes en deux cas**.',
+                '$C_n^k$ compte les groupes de $k$ éléments choisis parmi $n$. Fixe un élément précis, par exemple le dernier. **On sépare les groupes en deux cas.**',
             },
             {
               kind: 'para',
               text:
-                'Les groupes qui **contiennent** cet élément : il reste $k-1$ éléments à choisir ' +
-                'parmi les $n-1$ autres, soit $C_{n-1}^{k-1}$ groupes. Ceux qui **ne le contiennent ' +
-                'pas** : les $k$ éléments sont choisis parmi les $n-1$ autres, soit $C_{n-1}^k$ ' +
-                'groupes — **définition de la combinaison, dans chaque cas**.',
+                'Les groupes qui **contiennent** cet élément : il reste $k-1$ éléments à choisir parmi les $n-1$ autres, soit $C_{n-1}^{k-1}$ groupes. Les groupes qui **ne le contiennent pas** : les $k$ éléments sont choisis parmi les $n-1$ autres, soit $C_{n-1}^k$ groupes. Raison : la **définition de la combinaison, dans chaque cas**.',
             },
             {
               kind: 'para',
               text:
-                'Chaque groupe est dans un cas et un seul : $C_n^k = C_{n-1}^{k-1} + C_{n-1}^k$ — ' +
-                '**cas disjoints qui couvrent tout : on additionne**. (Il faut $1 \\leq k \\leq n-1$ ' +
-                'pour que les deux combinaisons existent.)',
+                'Chaque groupe est dans un cas et un seul : $C_n^k = C_{n-1}^{k-1} + C_{n-1}^k$. Raison : **des cas disjoints qui couvrent tout, donc on additionne**. (Il faut $1 \\leq k \\leq n-1$ pour que les deux combinaisons existent.)',
             },
           ],
         },
@@ -1661,27 +1354,22 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$C_{n-1}^{k-1}+C_{n-1}^k = \\dfrac{(n-1)!}{(k-1)!(n-k)!}$ ' +
-                '$+ \\dfrac{(n-1)!}{k!(n-1-k)!}$ — **définition de** $C_n^k$**, appliquée à** $n-1$.',
+                '$C_{n-1}^{k-1}+C_{n-1}^k = \\dfrac{(n-1)!}{(k-1)!(n-k)!}$ $+ \\dfrac{(n-1)!}{k!(n-1-k)!}$. On utilise la **définition de** $C_n^k$**, appliquée à** $n-1$.',
             },
             {
               kind: 'para',
               text:
-                '$= \\dfrac{(n-1)! \\times k}{k!(n-k)!} + \\dfrac{(n-1)! \\times (n-k)}{k!(n-k)!}$ ' +
-                '— **même dénominateur** $k!(n-k)!$ **aux 2 termes**.',
+                '$= \\dfrac{(n-1)! \\times k}{k!(n-k)!} + \\dfrac{(n-1)! \\times (n-k)}{k!(n-k)!}$. On met **les 2 termes au même dénominateur** $k!(n-k)!$.',
             },
             {
               kind: 'para',
               text:
-                '$= \\dfrac{(n-1) ! \\times (k+n-k)}{k!(n-k)!}$ $= \\dfrac{(n-1)! \\times n}{k!(n-k)!}$ ' +
-                '$= \\dfrac{n!}{k!(n-k)!}$ — **factorisation, puis** $(n-1)! \\times n = n!$.',
+                '$= \\dfrac{(n-1) ! \\times (k+n-k)}{k!(n-k)!}$ $= \\dfrac{(n-1)! \\times n}{k!(n-k)!}$ $= \\dfrac{n!}{k!(n-k)!}$. On **factorise, puis on utilise** $(n-1)! \\times n = n!$.',
             },
             {
               kind: 'para',
               text:
-                "Le dernier membre est exactement $C_n^k$ — la relation de Pascal n'est donc " +
-                'jamais une simple observation numérique sur le triangle, mais une IDENTITÉ ' +
-                'algébrique démontrée pour tout $n \\geq 2$ et tout $k$ de 1 à $n-1$.',
+                'Le dernier résultat est exactement $C_n^k$. La relation de Pascal n\'est donc pas une simple remarque faite sur des nombres du triangle. C\'est une **identité** : une égalité toujours vraie. Elle est démontrée par le calcul pour tout $n \\geq 2$ et tout $k$ de 1 à $n-1$.',
             },
           ],
         },
@@ -1692,21 +1380,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Au § 1, les groupes de 3 lettres parmi 5 avec répétition se comptaient par ' +
-                '$C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique la relation de Pascal deux fois : ' +
-                '$C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
+                'Au point 1, on comptait les groupes de 3 lettres parmi 5, avec répétition, par $C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique deux fois la relation de Pascal : $C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
             },
             {
               kind: 'para',
               text:
-                'En regroupant : $C_5^3+2 \\times C_5^2+C_5^1 = C_6^3+C_6^2$, puis, par Pascal une ' +
-                '3e fois, $C_6^3+C_6^2=C_7^3 = C_{5+3-1}^3$.',
+                'En regroupant : $C_5^3+2 \\times C_5^2+C_5^1 = C_6^3+C_6^2$. Puis, par Pascal une 3e fois, $C_6^3+C_6^2=C_7^3 = C_{5+3-1}^3$.',
             },
             {
               kind: 'para',
               text:
-                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$ : une vérification sur cet exemple, la ' +
-                'démonstration générale étant celle des étoiles et des barres (§ 1).',
+                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$. C\'est une vérification sur cet exemple. La démonstration générale reste celle des étoiles et des barres (point 1).',
             },
           ],
         },
@@ -1737,17 +1421,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'historique',
           titre: 'Un triangle vieux de plusieurs siècles avant Pascal',
           text:
-            "Malgré son nom, le triangle que tu viens de voir n'a pas été découvert par " +
-            '**Blaise Pascal**. Vers l\'an 1000, le Persan **al-Karaji** s\'en sert déjà pour ' +
-            'développer les puissances d\'un binôme. En Chine, **Yang Hui** le décrit en 1261 en ' +
-            'l\'attribuant à **Jia Xian** (vers 1050), et **Zhu Shijie** le reproduit en 1303. ' +
-            'En Europe, il circule bien avant Pascal : chez Apianus (1527), Stifel (1544) et ' +
-            '**Tartaglia** (1556) — en Italie, on l\'appelle encore « triangle de Tartaglia ». ' +
-            'Ce que Pascal apporte, dans son « Traité du triangle arithmétique » (écrit en ' +
-            '1654, publié en 1665), c\'est une étude systématique de ses propriétés, avec des ' +
-            'démonstrations proches de la récurrence, et son lien avec les probabilités (le ' +
-            '« problème des partis »). Un même objet, redécouvert par des civilisations qui ' +
-            'n\'avaient souvent aucun contact entre elles.',
+            'Malgré son nom, le triangle que tu viens de voir n\'a pas été découvert par **Blaise Pascal**. Vers l\'an 1000, le Persan **al-Karaji** s\'en sert déjà pour développer les puissances d\'un binôme. En Chine, **Yang Hui** le décrit en 1261 et dit qu\'il vient de **Jia Xian** (vers 1050). **Zhu Shijie** le reproduit en 1303. En Europe, il circule bien avant Pascal : chez Apianus (1527), Stifel (1544) et **Tartaglia** (1556). En Italie, on l\'appelle encore « triangle de Tartaglia ». Pascal écrit son « Traité du triangle arithmétique » en 1654 (publié en 1665). Il y étudie ses propriétés avec méthode, avec des démonstrations proches de la récurrence. Il le relie aussi aux probabilités (le « problème des partis »). C\'est un même objet, retrouvé par des peuples qui n\'avaient souvent aucun contact entre eux.',
           image: {
             src: '/images/historique/yanghui-triangle.gif',
             alt: 'Le triangle arithmétique écrit en chiffres chinois traditionnels',
@@ -1760,32 +1434,26 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'les trois propriétés sur la ligne n = 5',
           formula:
-            'Sur la ligne $n=5$ du triangle de Pascal, retrouve $C_5^2$ à partir de la ligne 4, ' +
-            'donne l\'autre coefficient de la ligne qui lui est égal, puis vérifie la somme de la ligne.',
+            'Sur la ligne $n=5$ du triangle de Pascal, retrouve $C_5^2$ à partir de la ligne 4. Donne l\'autre coefficient de la ligne qui lui est égal. Vérifie ensuite la somme de la ligne.',
           steps: [
             { tag: 'relation de Pascal', text: '$C_5^2=C_4^1+C_4^2=4+6=10$' },
             { tag: 'symétrie', text: '$C_5^2=C_5^{5-2}=C_5^3=10$' },
             { tag: 'somme de ligne', text: '$1+5+10+10+5+1=32=2^5$' },
           ],
-          result: { tag: 'conclusion', text: '$C_5^2 = C_5^3 = 10$, et la ligne 5 somme bien à $2^5 = 32$.' },
+          result: { tag: 'conclusion', text: '$C_5^2 = C_5^3 = 10$, et la somme de la ligne 5 vaut bien $2^5 = 32$.' },
         },
         {
           kind: 'piege',
           label: 'Piège classique — mauvais partenaire de symétrie',
           text:
-            '$C_5^2=C_5^4$ est **faux** ($C_5^4=5$, pas 10) ! Le bon partenaire de symétrie de ' +
-            "$C_5^2$ est $C_5^{5-2}=C_5^3$, jamais $C_5^4$ obtenu en changeant l'indice au hasard.",
+            '$C_5^2=C_5^4$ est **faux** ($C_5^4=5$, pas 10) ! Le bon symétrique de $C_5^2$ est $C_5^{5-2}=C_5^3$. Ce n\'est jamais $C_5^4$, obtenu en changeant l\'indice au hasard.',
         },
         {
           kind: 'atelier',
           tag: 'pascal-vivant-widget',
           label: 'Manipule toi-même : le triangle de Pascal vivant',
           caption:
-            "Fais grandir le triangle jusqu'à la ligne 15 et touche une case : ses deux " +
-            'parents (relation de Pascal), sa case symétrique et la somme de sa ligne, 2ⁿ, ' +
-            "s'affichent. Colorie les impairs pour voir apparaître le triangle de " +
-            'Sierpiński, ou affiche le développement de (a + b)ⁿ qui utilise la ligne ' +
-            'choisie.',
+            'Fais grandir le triangle jusqu\'à la ligne 15 et touche une case. Tu vois ses deux parents (relation de Pascal), sa case symétrique et la somme de sa ligne, 2ⁿ. Colorie les impairs pour voir apparaître le triangle de Sierpiński. Ou affiche le développement de (a + b)ⁿ qui utilise la ligne choisie.',
         },
         {
           kind: 'exempleLibre',
@@ -1794,9 +1462,9 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^ka^{n-k}b^k$ — **formule du binôme, cas général**.',
+                '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^ka^{n-k}b^k$ : c\'est la **formule du binôme, cas général**.',
             },
-            { kind: 'para', text: 'On pose $a=b=1$ — **substitution particulière**.' },
+            { kind: 'para', text: 'On remplace les deux lettres par 1 : $a=b=1$.' },
             {
               kind: 'para',
               text:
@@ -1806,8 +1474,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Le membre de gauche devient $2^n$, le membre de droite devient exactement la ' +
-                "somme des coefficients de la ligne $n$ — d'où $C_n^0+C_n^1+\\ldots+C_n^n=2^n$.",
+                'Le côté gauche de l\'égalité devient $2^n$. Le côté droit devient exactement la somme des coefficients de la ligne $n$. D\'où $C_n^0+C_n^1+\\ldots+C_n^n=2^n$.',
             },
           ],
         },
@@ -1818,23 +1485,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Une partie (un sous-ensemble) d\'un ensemble $E$ à $n$ éléments est décrite en ' +
-                'répondant, pour chaque élément, à la question « est-il dans la partie ? » — **oui ou ' +
-                'non, 2 réponses par élément**.',
+                'Une partie (un sous-ensemble) d\'un ensemble $E$ à $n$ éléments, c\'est un groupe d\'éléments pris dans cet ensemble. Pour la décrire, on se demande, pour chaque élément, s\'il est dans la partie. **Il y a 2 réponses par élément : oui ou non.**',
             },
             {
               kind: 'para',
               text:
-                'Les $n$ réponses sont indépendantes : il y a $2 \\times 2 \\times \\ldots \\times 2 = ' +
-                '2^n$ parties — **principe multiplicatif** (vide et $E$ compris).',
+                'Les $n$ réponses sont indépendantes : il y a $2 \\times 2 \\times \\ldots \\times 2 = 2^n$ parties. Raison : le **principe multiplicatif** (la partie vide et $E$ comptent aussi).',
             },
             {
               kind: 'para',
               text:
-                'En les classant par nombre d\'éléments : $C_n^0$ parties à 0 élément, $C_n^1$ à 1 ' +
-                'élément, …, $C_n^n$ à $n$ éléments — **chaque partie est comptée une fois**. Donc ' +
-                '$C_n^0 + C_n^1 + \\ldots + C_n^n = 2^n$ : une seconde preuve, par dénombrement. Sans la ' +
-                'partie vide (au moins un élément), il en reste $2^n - 1$.',
+                'Range-les selon leur nombre d\'éléments : $C_n^0$ parties à 0 élément, $C_n^1$ à 1 élément, …, $C_n^n$ à $n$ éléments. **Chaque partie est comptée une fois.** Donc $C_n^0 + C_n^1 + \\ldots + C_n^n = 2^n$ : c\'est une deuxième preuve, en comptant. Sans la partie vide (au moins un élément), il en reste $2^n - 1$.',
             },
           ],
         },
@@ -1862,10 +1523,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            'Un chemin qui va d\'un coin à l\'autre d\'un quadrillage de $m$ cases sur $n$, en ' +
-              'n\'avançant que vers la droite (D) ou vers le haut (H), est un mot de $m+n$ lettres ' +
-              'qui contient $m$ fois D et $n$ fois H : il suffit de choisir les places des H, soit ' +
-              '$C_{m+n}^n$ chemins.',
+            'Prends un quadrillage de $m$ cases sur $n$. Un chemin va d\'un coin à l\'autre en avançant seulement vers la droite (D) ou vers le haut (H). Ce chemin est un mot de $m+n$ lettres, avec $m$ fois D et $n$ fois H. Il suffit de choisir les places des H : il y a $C_{m+n}^n$ chemins.',
             'Passer par un point P : (chemins jusqu\'à P) × (chemins de P à l\'arrivée). Éviter P : ' +
               'total − chemins par P.',
           ],
@@ -1901,14 +1559,12 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'chemins de A à B : tous, par P, en évitant P',
           formula:
-            'Sur un quadrillage de 4 cases de large et 3 de haut, on va du coin A(0 ; 0) au coin ' +
-            'B(4 ; 3) en avançant d\'une case vers la droite ou vers le haut. Combien de chemins ' +
-            'existe-t-il ? Combien passent par P(2 ; 1) ? Combien évitent P ?',
+            'Prends un quadrillage de 4 cases de large et 3 de haut. On va du coin A(0 ; 0) au coin B(4 ; 3). On avance chaque fois d\'une case vers la droite ou vers le haut. Combien de chemins existe-t-il ? Combien passent par P(2 ; 1) ? Combien évitent P ?',
           steps: [
             { tag: 'tous les chemins', text: '7 pas dont 3 vers le haut : $C_7^3 = 35$' },
             {
               tag: 'par P : produit',
-              text: 'de A à P, 3 pas dont 1 vers le haut ; de P à B, 4 pas dont 2 vers le haut : $C_3^1 \\times C_4^2 = 3 \\times 6 = 18$',
+              text: 'de A à P, 3 pas dont 1 vers le haut. De P à B, 4 pas dont 2 vers le haut : $C_3^1 \\times C_4^2 = 3 \\times 6 = 18$',
             },
             { tag: 'en évitant P : complément', text: '$35 - 18 = 17$' },
           ],
@@ -1918,17 +1574,13 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'Le triangle de Pascal est caché dans le quadrillage',
           text:
-            'Écris en chaque nœud le nombre de chemins qui y mènent depuis A : chaque nœud reçoit ' +
-            'la somme de son voisin de gauche et de son voisin du dessous (on y arrive par l\'un ou ' +
-            'par l\'autre). C\'est exactement la relation de Pascal : le nœud $(i\\,;\\,j)$ porte $C_{i+j}^j$.',
+            'Écris à chaque nœud (croisement) le nombre de chemins qui y mènent depuis A. Chaque nœud reçoit la somme de son voisin de gauche et de son voisin du dessous. En effet, on y arrive par l\'un ou par l\'autre. C\'est exactement la relation de Pascal : le nœud $(i\\,;\\,j)$ porte $C_{i+j}^j$.',
         },
         { kind: 'subheading', text: 'Trouver un terme précis sans tout développer' },
         {
           kind: 'methode',
           items: [
-            "Tu cherches le coefficient d'un terme précis (un rang $k$ donné, ou une puissance " +
-              'de $x$) ? Pas besoin de développer les $n+1$ termes : calcule directement ' +
-              '$T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$ pour ce seul $k$.',
+            'Tu cherches le coefficient d\'un terme précis (un rang $k$ donné, ou une puissance de $x$) ? Pas besoin de développer les $n+1$ termes. Calcule directement $T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$ pour ce seul $k$.',
           ],
         },
         {
@@ -1948,16 +1600,13 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'piege',
           label: "Piège classique — confondre k avec l'exposant de x",
           text:
-            "Associer directement $k=2$ à « l'exposant $x^2$ cherché » est l'erreur classique ! " +
-            "L'exposant de $x$ est $5-k$, **pas** $k$. Avec $k=2$ tu obtiendrais en réalité le " +
-            'terme en $x^3$ (coefficient 80), pas celui en $x^2$.',
+            'L\'erreur classique : prendre directement $k=2$ parce qu\'on cherche $x^2$ ! L\'exposant de $x$ est $5-k$, **pas** $k$. Avec $k=2$, tu obtiendrais en fait le terme en $x^3$ (coefficient 80), pas celui en $x^2$.',
         },
         {
           kind: 'exemple',
           badge: 'terme indépendant de x dans (x² − 2/x)⁶',
           formula:
-            'Dans le développement de $\\left(x^2-\\dfrac{2}{x}\\right)^6$, existe-t-il un terme ' +
-            'indépendant de $x$ (sans $x$) ? Si oui, que vaut-il ?',
+            'Dans le développement de $\\left(x^2-\\dfrac{2}{x}\\right)^6$, existe-t-il un terme indépendant de $x$, autrement dit un terme sans $x$ ? Si oui, que vaut-il ?',
           steps: [
             {
               tag: 'terme général',
@@ -1978,17 +1627,13 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'N\'oublie ni le signe ni la puissance du coefficient : $\\left(-\\frac{2}{x}\\right)^k$ ' +
-            'apporte $(-2)^k$, pas $-2$, et $x^{-k}$ — l\'exposant de $x$ vaut $2(6-k) - k$, pas $6-k$.',
+            'N\'oublie ni le signe ni la puissance du coefficient. $\\left(-\\frac{2}{x}\\right)^k$ donne $(-2)^k$, pas $-2$, et donne $x^{-k}$. L\'exposant de $x$ vaut donc $2(6-k) - k$, pas $6-k$.',
         },
-        { kind: 'subheading', text: 'Approximation via le binôme, pour ε petit' },
+        { kind: 'subheading', text: 'Valeur approchée grâce au binôme, pour ε petit' },
         {
           kind: 'methode',
           items: [
-            'Pour $\\varepsilon$ petit — plus précisément quand $n\\varepsilon$ est petit —, seul ' +
-              'le **premier** terme non trivial du développement ($k=1$) pèse vraiment ; les ' +
-              'suivants ($\\varepsilon^2$, $\\varepsilon^3$, …) deviennent vite négligeables : ' +
-              '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$.',
+            'Prends $\\varepsilon$ petit, plus précisément avec $n\\varepsilon$ petit. Alors seul le **premier** terme utile du développement ($k=1$) compte vraiment. Les termes suivants ($\\varepsilon^2$, $\\varepsilon^3$, …) deviennent vite tout petits, et on peut les oublier : $(1+\\varepsilon)^n \\approx 1+n\\varepsilon$.',
           ],
         },
         {
@@ -2001,43 +1646,33 @@ export const analyseCombinatoire: ChapterContent = {
               text: 'avec $\\varepsilon=0{,}01$ et $n=4$ : $(1+0{,}01)^4 \\approx 1+4 \\times 0{,}01 = 1{,}04$',
             },
           ],
-          result: { tag: 'résultat', text: 'Une approximation très proche de la valeur exacte $1{,}01^4 \\approx 1{,}0406$.' },
+          result: { tag: 'résultat', text: 'Une valeur approchée très proche de la valeur exacte $1{,}01^4 \\approx 1{,}0406$.' },
         },
         {
           kind: 'astuce',
           label: '« Négligeable » ne veut jamais dire « nul »',
           text:
-            "Le terme suivant, $C_4^2 \\times 0{,}01^2 = 0{,}0006$, n'est **pas** rigoureusement nul " +
-            "— juste assez petit pour être ignoré dans une approximation. C'est précisément " +
-            'pourquoi 1,04 est une **approximation** (proche) et non la valeur **exacte** ' +
-            '(1,0406…) de $1{,}01^4$.',
+            'Le terme suivant, $C_4^2 \\times 0{,}01^2 = 0{,}0006$, n\'est **pas** égal à 0. Il est juste assez petit pour être oublié. C\'est pour cela que 1,04 est une **valeur approchée** (proche) et non la valeur **exacte** (1,0406…) de $1{,}01^4$.',
         },
         {
           kind: 'attention',
           label: 'Quand nε n\'est plus petit, l\'approximation échoue',
           text:
-            'Avec $\\varepsilon=0{,}01$ mais $n=100$, $n\\varepsilon = 1$ n\'est plus petit : ' +
-            '$1+n\\varepsilon = 2$, alors que $1{,}01^{100} \\approx 2{,}705$. Les termes en ' +
-            '$\\varepsilon^2$, $\\varepsilon^3$… ne sont plus négligeables ($C_{100}^2 \\times ' +
-            '0{,}01^2 \\approx 0{,}495$ à lui seul).',
+            'Avec $\\varepsilon=0{,}01$ mais $n=100$, $n\\varepsilon = 1$ n\'est plus petit. On a $1+n\\varepsilon = 2$, alors que $1{,}01^{100} \\approx 2{,}705$. Les termes en $\\varepsilon^2$, $\\varepsilon^3$… ne sont plus tout petits ($C_{100}^2 \\times 0{,}01^2 \\approx 0{,}495$ à lui seul).',
         },
         {
           kind: 'atelier',
           tag: 'approximation-binome-widget',
           label: 'Manipule toi-même : (1 + ε)ⁿ ≈ 1 + nε',
           caption:
-            "Règle n et ε : la valeur exacte de (1 + ε)ⁿ, l'approximation 1 + nε et l'erreur " +
-            "s'affichent, avec les premiers termes du développement. Tant que nε est petit, " +
-            'la courbe colle à la droite ; essaie 1,01¹⁰⁰ : 1 + nε = 2, alors que la valeur ' +
-            'exacte vaut environ 2,705.',
+            'Règle n et ε. La valeur exacte de (1 + ε)ⁿ, la valeur approchée 1 + nε et l\'erreur s\'affichent, avec les premiers termes du développement. Tant que nε est petit, la courbe colle à la droite. Essaie 1,01¹⁰⁰ : 1 + nε = 2, alors que la valeur exacte vaut environ 2,705.',
         },
         {
           kind: 'entrainement',
           title: 'Binôme de Newton',
           generatorId: '6gen45',
           description: [
-            "Entraîne-toi sur le développement complet, le terme général, le triangle de " +
-              "Pascal, un terme précis sans tout développer, et l'approximation pour ε petit.",
+            'Entraîne-toi sur le développement complet, le terme général et le triangle de Pascal. Tu cherches aussi un terme précis sans tout développer, et une valeur approchée pour ε petit.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 45. Binôme de Newton »',
@@ -2047,7 +1682,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Triangle de Pascal et propriétés',
           generatorId: '6gen102',
           description: [
-            "Complète une ligne du triangle, applique la symétrie et la relation de Pascal, compte les parties d'un ensemble (2ⁿ, 2ⁿ − 1…) et juge si une égalité entre coefficients est vraie ou fausse.",
+            'Complète une ligne du triangle, utilise la symétrie et la relation de Pascal. Compte les parties d\'un ensemble (2ⁿ, 2ⁿ − 1…). Dis si une égalité entre coefficients est vraie ou fausse.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 102. Triangle de Pascal et propriétés »',
@@ -2057,7 +1692,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Terme indépendant',
           generatorId: '6gen107',
           description: [
-            "Écris l'exposant de x dans le terme général, trouve le rang k qui l'annule (ou conclus qu'il n'y en a pas), puis calcule le terme indépendant.",
+            'Écris l\'exposant de x dans le terme général. Trouve le rang k qui le rend nul (ou montre qu\'il n\'y en a pas). Calcule ensuite le terme indépendant.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 107. Terme indépendant »',
@@ -2073,8 +1708,8 @@ export const analyseCombinatoire: ChapterContent = {
       titreCourt: 'Problèmes de dénombrement',
       partie: 'Le binôme et les problèmes',
       essentiel: [
-        'Identifie chaque étape, calcule son nombre de choix, puis **multiplie** les étapes indépendantes.',
-        'Pour une probabilité, compte des issues **équiprobables** : avec trois dés, 25 triplets ordonnés donnent 9 et 27 donnent 10.',
+        'Repère chaque étape, calcule son nombre de choix, puis **multiplie** les étapes indépendantes.',
+        'Pour une probabilité, compte des issues **équiprobables** (qui ont la même chance). Avec trois dés, 25 triplets ordonnés donnent 9 et 27 donnent 10.',
       ],
       enTroisPhrases: [
         'On résout des problèmes où l\'on compte toutes les possibilités.',
@@ -2094,27 +1729,22 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Les problèmes classiques de dénombrement combinent souvent **plusieurs** des ' +
-            'outils déjà vus — principe multiplicatif, multinomiale, répétition — en 2 étapes ' +
-            'ou plus. La méthode reste la même : identifie chaque étape, calcule son nombre de ' +
-            'choix, puis **multiplie** les étapes indépendantes entre elles.',
+            'Les problèmes classiques de dénombrement mélangent souvent **plusieurs** outils déjà vus : principe multiplicatif, multinomiale, répétition. Ils se font en 2 étapes ou plus. La méthode reste la même. Repère chaque étape et calcule son nombre de choix. Puis **multiplie** entre elles les étapes indépendantes.',
         },
         { kind: 'subheading', text: 'Mains de poker — jeu à 32 cartes (8 hauteurs × 4 couleurs)' },
         {
           kind: 'methode',
           label: 'Méthode — 2 étapes : la combinaison spéciale, puis le reste de la main',
           items: [
-            'Étape 1 : choisis la ou les hauteurs privilégiées **et** leurs couleurs.',
-            "Étape 2 : complète la main avec des cartes de hauteurs **encore disponibles** (les " +
-              "hauteurs déjà utilisées à l'étape 1 ne le sont plus).",
+            'Étape 1 : choisis la ou les hauteurs répétées **et** leurs couleurs.',
+            'Étape 2 : complète la main avec des cartes de hauteurs **encore disponibles**. Les hauteurs utilisées à l\'étape 1 ne le sont plus.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'mains « carré » : 4 cartes de même hauteur et 1 autre',
           formula:
-            'On distribue 5 cartes d\'un jeu de 32 cartes (8 hauteurs, du 7 à l\'as, en 4 couleurs). ' +
-            'Combien de mains contiennent un carré, c\'est-à-dire les 4 cartes d\'une même hauteur ?',
+            'On distribue 5 cartes d\'un jeu de 32 cartes (8 hauteurs, du 7 à l\'as, en 4 couleurs). Combien de mains contiennent un carré, autrement dit les 4 cartes d\'une même hauteur ?',
           steps: [
             { tag: 'étape 1 : la hauteur du carré', text: '8 hauteurs, et les 4 couleurs sont imposées : $8 \\times C_4^4 = 8$' },
             { tag: 'étape 2 : la 5e carte', text: 'une des 7 autres hauteurs, dans une des 4 couleurs : $7 \\times 4 = 28$' },
@@ -2128,8 +1758,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Même méthode pour chaque catégorie : d\'abord les hauteurs répétées et leurs ' +
-                'couleurs, puis les cartes seules, de hauteurs encore libres.',
+                'Même méthode pour chaque catégorie. D\'abord les hauteurs répétées et leurs couleurs. Puis les cartes seules, de hauteurs encore libres.',
             },
             {
               kind: 'featureTable',
@@ -2156,11 +1785,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'piege',
           label: 'Piège classique — oublier des mains ou en compter deux fois',
           text:
-            'Une partition se vérifie toujours par la somme : si les catégories ne redonnent pas ' +
-            '$C_{32}^5 = 201\\,376$, une main est oubliée ou comptée deux fois (par exemple un full ' +
-            'compté aussi comme brelan). Le classement obtenu est un **constat chiffré** : 224 ' +
-            'carrés, 1 344 fulls, 10 752 brelans, 24 192 doubles paires, 107 520 paires — et ' +
-            '57 344 mains sans répétition, plus nombreuses que les brelans et les doubles paires réunis.',
+            'Un classement en catégories se vérifie toujours par la somme. Si les catégories ne redonnent pas $C_{32}^5 = 201\\,376$, une main est oubliée ou comptée deux fois. Par exemple, un full compté aussi comme brelan. Le classement donne un **constat chiffré** : 224 carrés, 1 344 fulls, 10 752 brelans, 24 192 doubles paires, 107 520 paires. Il reste 57 344 mains sans répétition : c\'est plus que les brelans et les doubles paires réunis.',
         },
         {
           kind: 'illustration',
@@ -2181,9 +1806,7 @@ export const analyseCombinatoire: ChapterContent = {
             maxValue: 201376,
             footnote: 'échelle logarithmique',
             caption:
-              "Les 6 catégories de mains, à l'échelle logarithmique (les valeurs s'étalent sur 3 " +
-              'ordres de grandeur) : 224, 1 344, 10 752, 24 192, 107 520 et 57 344, dont la somme ' +
-              'est le total de 201 376 mains possibles.',
+              'Les 6 catégories de mains, sur une échelle logarithmique (pour voir à la fois les petits et les grands nombres). On lit 224, 1 344, 10 752, 24 192, 107 520 et 57 344. Leur somme est le total de 201 376 mains possibles.',
           },
         },
         {
@@ -2191,11 +1814,7 @@ export const analyseCombinatoire: ChapterContent = {
           tag: 'mains-poker-widget',
           label: 'Manipule toi-même : mains de poker',
           caption:
-            'Tire une main de 5 cartes dans le jeu de 32 : elle est classée (carré, full, ' +
-            'brelan, deux paires, paire, sans paire) avec le calcul en deux étapes de sa ' +
-            'catégorie. Simule ensuite 10 000 mains : les fréquences observées rejoignent ' +
-            'les probabilités exactes, et les six effectifs remplissent exactement les 201 ' +
-            '376 mains possibles.',
+            'Tire une main de 5 cartes dans le jeu de 32. Elle est classée (carré, full, brelan, deux paires, paire, sans paire), avec le calcul en deux étapes de sa catégorie. Simule ensuite 10 000 mains : les fréquences observées se rapprochent des probabilités exactes. Les six nombres de mains remplissent exactement les 201 376 mains possibles.',
         },
         {
           kind: 'application',
@@ -2217,21 +1836,11 @@ export const analyseCombinatoire: ChapterContent = {
               xAxisLabel: 'événement',
               yAxisLabel: '« 1 chance sur... »',
               footnote: 'échelle logarithmique',
-              caption: 'Gagner au loto avec une seule grille ($C_{45}^6 \\approx$ 8,1 millions) est environ 530 fois moins probable qu\'être frappé par la foudre au cours d\'une vie (environ 1 chance sur 15 300).',
+              caption: 'Gagner au loto avec une seule grille : une chance sur $C_{45}^6 \\approx$ 8,1 millions. C\'est environ 530 fois moins probable qu\'être frappé par la foudre au cours d\'une vie (environ 1 chance sur 15 300).',
             },
           ],
           text:
-            'Comme pour les mains de poker ci-dessus, gagner à un loto où tu coches 6 numéros ' +
-            'parmi 45 revient à choisir une **combinaison** précise parmi toutes celles possibles ' +
-            "— l'ordre dans lequel les numéros sortent ne compte pas. Le nombre total de " +
-            'grilles possibles est $C_{45}^6$, soit plus de 8 millions ; une seule d\'entre ' +
-            'elles rapporte le gros lot. Ta probabilité de gagner avec une seule grille est ' +
-            'donc $1/C_{45}^6$ — un nombre si petit qu\'il est souvent plus parlant de ' +
-            'l\'exprimer en comparaison (par exemple, la probabilité d\'être frappé par la ' +
-            'foudre au cours d\'une vie, environ 1 sur 15 300 : le loto est environ 530 fois ' +
-            'moins probable). C\'est exactement ce calcul de dénombrement, et pas une ' +
-            '« intuition » sur la chance, qui permet aux organismes de loterie de fixer un ' +
-            'gain cohérent avec les mises totales.',
+            'Prends un loto où tu coches 6 numéros parmi 45. Comme pour les mains de poker, gagner revient à choisir une **combinaison** précise parmi toutes les combinaisons possibles. L\'ordre de sortie des numéros ne compte pas. Le nombre total de grilles possibles est $C_{45}^6$, soit plus de 8 millions. Une seule de ces grilles rapporte le gros lot. Avec une seule grille, ta probabilité de gagner est donc $1/C_{45}^6$. Ce nombre est si petit qu\'il vaut mieux le comparer à autre chose. Par exemple, la probabilité d\'être frappé par la foudre au cours d\'une vie est d\'environ 1 sur 15 300. Le loto est environ 530 fois moins probable. C\'est ce calcul de dénombrement, et pas une « intuition » sur la chance, qui permet de fixer les gains. Les loteries choisissent ainsi des gains qui collent avec le total des mises.',
           domaines: ['Jeux', 'Statistiques'],
         },
         { kind: 'subheading', text: 'Le problème des trois dés de Galilée (vers 1620)' },
@@ -2239,24 +1848,14 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: "L'énigme historique",
           items: [
-            'Avec 3 dés à 6 faces, les sommes 9 et 10 admettent chacune exactement 6 ' +
-              '**décompositions** non ordonnées (partitions en 3 valeurs de 1 à 6) — les joueurs ' +
-              "florentins en concluaient qu'elles devaient être également probables, alors que " +
-              "l'expérience montrait le contraire. Galilée résout l'énigme en comptant les " +
-              '**triplets ordonnés** plutôt que les ' +
-              'partitions : un triplet aux 3 valeurs différentes offre $3!=6$ arrangements ' +
-              "ordonnés, un triplet avec une paire de valeurs identiques n'en offre que 3, et " +
-              "un triplet aux 3 valeurs identiques n'en offre qu'1 seul.",
+            'Avec 3 dés à 6 faces, les sommes 9 et 10 s\'écrivent chacune de 6 façons, sans compter l\'ordre. Ce sont des **décompositions** en 3 valeurs de 1 à 6. Les joueurs de Florence pensaient donc que ces deux sommes avaient la même chance. L\'expérience montrait le contraire. Galilée résout l\'énigme en comptant les **triplets ordonnés** au lieu des décompositions. Un triplet ordonné est une liste de 3 valeurs dans un ordre précis : 1er dé, 2e dé, 3e dé. Trois valeurs différentes donnent $3!=6$ triplets ordonnés. Une paire de valeurs identiques n\'en donne que 3. Trois valeurs identiques n\'en donnent qu\'1 seul.',
           ],
         },
         {
           kind: 'intuition',
           label: 'Ce que tu sais déjà',
           text:
-            'Ce problème se pose aussi en probabilités ([[6e-6h/probabilites#probabilitesensembles]]) : avec 3 dés ' +
-            'équilibrés, les 216 triplets ordonnés sont équiprobables, et $P(\\text{somme}=9) = ' +
-            '\\frac{25}{216}$ contre $P(\\text{somme}=10) = \\frac{27}{216}$. Ici, on refait le ' +
-            'comptage avec les outils du chapitre : combien d\'ordres pour chaque décomposition ?',
+            'Ce problème se pose aussi en probabilités ([[6e-6h/probabilites#probabilitesensembles]]). Avec 3 dés équilibrés, les 216 triplets ordonnés sont équiprobables. On trouve $P(\\text{somme}=9) = \\frac{25}{216}$ contre $P(\\text{somme}=10) = \\frac{27}{216}$. Ici, on refait le comptage avec les outils du chapitre : combien d\'ordres pour chaque décomposition ?',
         },
         {
           kind: 'featureTable',
@@ -2294,40 +1893,25 @@ export const analyseCombinatoire: ChapterContent = {
           result: {
             tag: 'résultat',
             text:
-              '25 triplets ordonnés pour la somme 9, contre 27 pour la somme 10 : obtenir 10 avec ' +
-              "3 dés est donc **légèrement** plus probable qu'obtenir 9 — un écart invisible si l'on " +
-              'ne compte que les 6 partitions de chaque somme, révélé seulement en comptant les ' +
-              'arrangements **ordonnés**.',
+              '25 triplets ordonnés pour la somme 9, contre 27 pour la somme 10. Obtenir 10 avec 3 dés est donc **un peu** plus probable qu\'obtenir 9. Cet écart ne se voit pas si l\'on compte seulement les 6 décompositions de chaque somme. Il apparaît quand on compte les triplets **ordonnés**.',
           },
         },
         {
           kind: 'piege',
           text:
-            "Un triplet aux valeurs toutes identiques comme {3;3;3} n'admet qu'**un seul** " +
-            'arrangement ordonné ($3!/3!=1$), jamais 6 comme un triplet aux 3 valeurs distinctes ' +
-            "! Permuter des dés qui affichent tous la même valeur ne change rien à l'issue observée.",
+            'Un triplet aux trois valeurs identiques, comme {3;3;3}, ne donne qu\'**un seul** triplet ordonné ($3!/3!=1$). Il n\'en donne jamais 6, comme un triplet aux 3 valeurs différentes ! Échanger des dés qui montrent tous la même valeur ne change rien au résultat observé.',
         },
         {
           kind: 'astuce',
           label: 'Une symétrie pour vérifier',
           text:
-            'Remplacer chaque face $v$ par $7-v$ (la face opposée) transforme un triplet de somme ' +
-            '$s$ en un triplet de somme $21-s$, et inversement : les sommes $s$ et $21-s$ ont ' +
-            'toujours le même nombre de triplets ordonnés. Ainsi 10 et 11 en ont 27 chacune, 9 et ' +
-            '12 en ont 25 chacune.',
+            'Remplace chaque face $v$ par $7-v$ (la face opposée). Un triplet de somme $s$ devient un triplet de somme $21-s$, et inversement. Les sommes $s$ et $21-s$ ont donc toujours le même nombre de triplets ordonnés. Ainsi 10 et 11 en ont 27 chacune, 9 et 12 en ont 25 chacune.',
         },
         {
           kind: 'historique',
           titre: 'Galilée et les joueurs florentins',
           text:
-            'Vers 1620, des joueurs de Florence s\'étonnent : la somme 10 sort plus souvent que la ' +
-            'somme 9 avec trois dés, alors que chacune s\'écrit de 6 façons. **Galilée**, ' +
-            'mathématicien de la cour de Toscane, répond dans un court texte, « Sur les ' +
-            'découvertes faites aux dés ». Il dresse la liste des 216 issues ordonnées et montre ' +
-            'que la somme 10 en totalise 27 contre 25 pour la somme 9 : un écart minuscule, que ' +
-            'seuls des joueurs très assidus avaient pu remarquer. C\'est l\'un des premiers ' +
-            'calculs de probabilités fondés sur un dénombrement d\'issues équiprobables, une ' +
-            'trentaine d\'années avant la correspondance de Pascal et de Fermat (1654).',
+            'Vers 1620, des joueurs de Florence s\'étonnent. Avec trois dés, la somme 10 sort plus souvent que la somme 9, alors que chacune s\'écrit de 6 façons. **Galilée**, mathématicien de la cour de Toscane, répond dans un court texte : « Sur les découvertes faites aux dés ». Il fait la liste des 216 issues ordonnées. Il montre que la somme 10 en compte 27, contre 25 pour la somme 9. L\'écart est minuscule : seuls des joueurs qui jouaient très souvent avaient pu le remarquer. C\'est un des premiers calculs de probabilités fondés sur un comptage d\'issues équiprobables. Il arrive une trentaine d\'années avant les lettres échangées par Pascal et Fermat (1654).',
           image: {
             src: '/images/historique/galilee.jpg',
             alt: 'Portrait de Galilée',
@@ -2346,8 +1930,7 @@ export const analyseCombinatoire: ChapterContent = {
             colorValueLabels: true,
             yAxisLabel: 'triplets ordonnés',
             caption:
-              '25 triplets ordonnés donnent la somme 9, contre 27 pour la somme 10 : malgré 6 ' +
-              'partitions de chaque côté, la somme 10 reste légèrement plus probable.',
+              '25 triplets ordonnés donnent la somme 9, contre 27 pour la somme 10. Malgré 6 décompositions de chaque côté, la somme 10 reste un peu plus probable.',
           },
         },
         { kind: 'subheading', text: 'Autres réemplois — multinomiale et répétition' },
@@ -2384,17 +1967,14 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            "$3^4=81$ — inverser base et exposant — n'a rien à voir avec $4^3=64$ ! C'est " +
-            'toujours le nombre de **positions** qui sert de base, et le nombre ' +
-            "d'**éléments** qui sert d'exposant, jamais l'inverse.",
+            '$3^4=81$ inverse la base et l\'exposant : ça n\'a rien à voir avec $4^3=64$ ! La base est toujours le nombre de **positions**. L\'exposant est toujours le nombre d\'**éléments** (ici, les curseurs), jamais l\'inverse.',
         },
         {
           kind: 'entrainement',
           title: 'Dénombrement combinatoire pur — problèmes',
           generatorId: '6gen46',
           description: [
-            'Entraîne-toi sur les mains de poker à 32 cartes, le problème des trois dés de ' +
-              'Galilée, les répartitions en groupes et les dispositifs à répétition.',
+            'Entraîne-toi sur les mains de poker à 32 cartes et le problème des trois dés de Galilée. Tu travailles aussi les répartitions en groupes et les réglages avec répétition.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 46. Dénombrement combinatoire pur — problèmes »',
@@ -2404,7 +1984,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Chemins dans un quadrillage',
           generatorId: '6gen106',
           description: [
-            'Compte les chemins les plus courts sur un quadrillage : de A à B, en passant par un point, ou en évitant un point fermé.',
+            'Compte les chemins les plus courts sur un quadrillage. Va de A à B, en passant par un point ou en évitant un point fermé.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 106. Chemins dans un quadrillage »',
@@ -2421,7 +2001,7 @@ export const analyseCombinatoire: ChapterContent = {
       partie: 'Des comptages aux probabilités',
       essentiel: [
         '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ pour un tirage **sans remise** ; le dénominateur est toujours $C_N^n$.',
-        'Une séquence précise se calcule par un produit de fractions ; la composition regroupe toutes les séquences qui y mènent.',
+        'Une séquence précise (un ordre donné) se calcule par un produit de fractions. La composition regroupe toutes les séquences qui y mènent.',
       ],
       enTroisPhrases: [
         'On calcule une probabilité pour des tirages **sans remise**.',
@@ -2429,7 +2009,7 @@ export const analyseCombinatoire: ChapterContent = {
         'Une séquence précise, dans un ordre donné, se calcule par un produit de fractions.',
       ],
       cartes: [
-        { question: 'Lot de 20 pièces dont 6 défectueuses ; on en prélève 5 sans remise. $P$(exactement 2 défectueuses) ?', reponse: '$\\dfrac{C_6^2 \\times C_{14}^3}{C_{20}^5} = \\dfrac{5460}{15\\,504} \\approx 0{,}352$.' },
+        { question: 'Lot de 20 pièces, dont 6 défectueuses ; on en prélève 5 sans remise. $P$(exactement 2 défectueuses) ?', reponse: '$\\dfrac{C_6^2 \\times C_{14}^3}{C_{20}^5} = \\dfrac{5460}{15\\,504} \\approx 0{,}352$.' },
         { question: 'Urne à 5 rouges et 5 bleues, 3 tirages sans remise : $P$(R, R, B dans cet ordre) ? Et $P$(2 R et 1 B) ?', reponse: '$\\dfrac{5}{36}$, puis $3 \\times \\dfrac{5}{36} = \\dfrac{5}{12}$.' },
         { question: 'Probabilité de deviner l\'ordre exact de 4 lettres tirées sans remise parmi 9 ?', reponse: '$\\dfrac{1}{A_9^4} = \\dfrac{1}{3\\,024}$.' },
       ],
@@ -2442,16 +2022,9 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: 'Définition — loi hypergéométrique',
           items: [
-            "Une population de $N$ éléments, dont $K$ sont des « succès ». Tu en tires $n$ " +
-              '**sans remise** (la composition change à chaque tirage). La probabilité ' +
-              "d'obtenir exactement $k$ succès est " +
-              '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$.',
-            'Au numérateur : les succès **choisis** parmi les succès ($C_K^k$) × les échecs ' +
-              'choisis parmi les échecs ($C_{N-K}^{n-k}$). Au dénominateur : **tous** les ' +
-              'tirages de $n$ éléments possibles, $C_N^n$ — jamais $C_N^k$.',
-            'Si $k > K$ (plus de succès demandés qu\'il n\'y en a) ou $n-k > N-K$ (plus d\'échecs ' +
-              'que d\'échecs disponibles), le numérateur est nul : $C_K^k = 0$ dès que $k > K$, ' +
-              'et $P(k) = 0$ — l\'événement est impossible.',
+            'Une population de $N$ éléments (l\'ensemble dans lequel on tire) contient $K$ « succès » : les éléments qui t\'intéressent. Tu en tires $n$ **sans remise** : un élément tiré ne revient pas, donc le contenu change à chaque tirage. La probabilité d\'obtenir exactement $k$ succès est $P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$. C\'est la loi hypergéométrique.',
+            'Au numérateur : les succès **choisis** parmi les succès ($C_K^k$) × les échecs choisis parmi les échecs ($C_{N-K}^{n-k}$). Un échec, c\'est un élément qui n\'est pas un succès. Au dénominateur : **tous** les tirages possibles de $n$ éléments, $C_N^n$. Ce n\'est jamais $C_N^k$.',
+            'Parfois $k > K$ (plus de succès demandés qu\'il n\'y en a) ou $n-k > N-K$ (plus d\'échecs demandés qu\'il n\'y en a). Le numérateur est alors nul, car $C_K^k = 0$ dès que $k > K$. Donc $P(k) = 0$ : l\'événement demandé (ce qu\'on veut obtenir) est impossible.',
           ],
         },
         {
@@ -2461,24 +2034,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Tirer $n$ éléments sans remise, sans tenir compte de l\'ordre, c\'est choisir une ' +
-                'partie à $n$ éléments parmi $N$ : $C_N^n$ tirages possibles, tous équiprobables — ' +
-                '**combinaison ; on peut ignorer l\'ordre, qui n\'intervient ni dans l\'événement ni ' +
-                'dans les cas possibles**.',
+                'Tirer $n$ éléments sans remise, sans tenir compte de l\'ordre, c\'est choisir une partie à $n$ éléments parmi $N$. Il y a $C_N^n$ tirages possibles, tous équiprobables. C\'est une **combinaison**. On peut oublier l\'ordre : il ne joue aucun rôle, ni dans l\'événement ni dans les cas possibles.',
             },
             {
               kind: 'para',
               text:
-                'Un tirage favorable contient $k$ succès choisis parmi les $K$ succès ($C_K^k$ ' +
-                'façons) **et** $n-k$ échecs choisis parmi les $N-K$ échecs ($C_{N-K}^{n-k}$ façons), ' +
-                'soit $C_K^k \\times C_{N-K}^{n-k}$ tirages favorables — **principe multiplicatif**.',
+                'Un tirage favorable contient $k$ succès choisis parmi les $K$ succès ($C_K^k$ façons). Il contient **aussi** $n-k$ échecs choisis parmi les $N-K$ échecs ($C_{N-K}^{n-k}$ façons). Cela fait $C_K^k \\times C_{N-K}^{n-k}$ tirages favorables. Raison : le **principe multiplicatif**.',
             },
             {
               kind: 'para',
               text:
-                'Les cas étant équiprobables, $P(k) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}} ' +
-                '= \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ — **définition de la probabilité ' +
-                'd\'un événement** ([[6e-6h/probabilites#probabilitesensembles]]).',
+                'Les cas sont équiprobables, donc $P(k) = \\dfrac{\\text{cas favorables}}{\\text{cas possibles}} = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$. C\'est la **définition de la probabilité d\'un événement** ([[6e-6h/probabilites#probabilitesensembles]]).',
             },
           ],
         },
@@ -2487,9 +2053,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'contrôle de 5 pièces dans un lot de 20 dont 6 défectueuses',
           formula:
-            'Un lot de 20 pièces contient 6 pièces défectueuses. Un contrôleur prélève 5 pièces au ' +
-            'hasard, sans remise. Quelle est la probabilité qu\'exactement 2 des 5 pièces soient ' +
-            'défectueuses ?',
+            'Un lot de 20 pièces contient 6 pièces défectueuses (qui ont un défaut). Un contrôleur prend 5 pièces au hasard, sans remise. Quelle est la probabilité qu\'exactement 2 des 5 pièces soient défectueuses ?',
           steps: [
             { tag: 'paramètres', text: '$N=20$ pièces, $K=6$ défectueuses (les « succès »), $n=5$ prélevées, $k=2$' },
             {
@@ -2514,11 +2078,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Les 6 valeurs ($k=0$ à 5) couvrent tous les cas possibles ; la somme **exacte** ' +
-            'des 6 fractions vaut $\\dfrac{15\\,504}{15\\,504}=1$. Ici, les arrondis à 4 décimales ' +
-            'donnent aussi $0{,}1291+0{,}3874+0{,}3522$ $+\\,0{,}1174+0{,}0135+0{,}0004=1{,}0000$ ; en ' +
-            "général, la somme d'arrondis peut s'écarter de 1 d'une unité au dernier chiffre, " +
-            "sans que ce soit le signe d'une erreur.",
+            'Les 6 valeurs ($k=0$ à 5) couvrent tous les cas possibles. La somme **exacte** des 6 fractions vaut $\\dfrac{15\\,504}{15\\,504}=1$. Ici, les arrondis à 4 décimales donnent aussi $0{,}1291+0{,}3874+0{,}3522$ $+\\,0{,}1174+0{,}0135+0{,}0004=1{,}0000$. En général, une somme d\'arrondis peut s\'écarter de 1 d\'une unité au dernier chiffre. Ce n\'est pas le signe d\'une erreur.',
         },
         {
           kind: 'illustration',
@@ -2536,27 +2096,20 @@ export const analyseCombinatoire: ChapterContent = {
             xAxisLabel: 'k (nombre de succès)',
             yAxisLabel: 'P(k)',
             caption:
-              'Distribution de $P(k)$ pour $N=20$, $K=6$, $n=5$ : maximum en $k=1$ ($0{,}3874$), ' +
-              'juste devant $k=2$ ($0{,}3522$) — les 6 valeurs somment à 1.',
+              'Distribution de $P(k)$ pour $N=20$, $K=6$, $n=5$ : maximum en $k=1$ ($0{,}3874$), juste devant $k=2$ ($0{,}3522$). La somme des 6 valeurs vaut 1.',
           },
         },
         {
           kind: 'piege',
           text:
-            "Remplacer $C_N^n$ par $C_N^k$ au dénominateur est le piège le plus fréquent de " +
-            'cette formule ! Le dénominateur compte **toujours** le nombre total de tirages de ' +
-            '$n$ éléments, quel que soit $k$.',
+            'Le piège le plus fréquent de cette formule : remplacer $C_N^n$ par $C_N^k$ au dénominateur ! Le dénominateur compte **toujours** le nombre total de tirages de $n$ éléments, quel que soit $k$.',
         },
         { kind: 'subheading', text: 'Séquence exacte vs composition — deux questions différentes' },
         {
           kind: 'methode',
           items: [
-            "La probabilité d'une **séquence** précise (un ordre de tirage donné à l'avance), " +
-              "c'est un produit de fractions décroissantes, position par position — jamais la " +
-              'formule hypergéométrique directement.',
-            'La probabilité de la **composition** correspondante (mêmes effectifs, ordre ' +
-              "libre) regroupe tous les arrangements qui y mènent : c'est elle qui utilise la " +
-              'formule hypergéométrique.',
+            'Une **séquence** est un ordre de tirage précis, donné à l\'avance. Sa probabilité est un produit de fractions qui diminuent, position par position. Ce n\'est jamais directement la formule hypergéométrique.',
+            'La **composition** dit seulement combien d\'éléments de chaque sorte on obtient, dans n\'importe quel ordre. Sa probabilité regroupe tous les ordres qui y mènent. C\'est elle qui utilise la formule hypergéométrique.',
           ],
         },
         {
@@ -2595,18 +2148,14 @@ export const analyseCombinatoire: ChapterContent = {
             bracketLabel: ['3 séquences', 'équiprobables'],
             footer: 'ordre libre : 3 × 5⁄36 = 5⁄12',
             caption:
-              'Urne à 5 rouges / 5 bleues, 3 tirages sans remise : les 3 séquences menant à ' +
-              '« 2 rouges, 1 bleue » ont chacune la même probabilité $\\frac{5}{36}$ ; leur somme ' +
-              'donne la composition, $\\frac{5}{12}$.',
+              'Urne à 5 rouges / 5 bleues, 3 tirages sans remise. Les 3 séquences qui mènent à « 2 rouges, 1 bleue » ont chacune la probabilité $\\frac{5}{36}$. Leur somme donne la composition, $\\frac{5}{12}$.',
           },
         },
         {
           kind: 'exemple',
           badge: 'urne à 5 rouges et 5 bleues : séquence RRB ou composition',
           formula:
-            'Une urne contient 5 boules rouges et 5 boules bleues. On tire 3 boules, l\'une après ' +
-            'l\'autre, sans remise. Quelle est la probabilité d\'obtenir rouge, rouge, bleue dans cet ' +
-            'ordre ? Et celle d\'obtenir 2 rouges et 1 bleue, dans n\'importe quel ordre ?',
+            'Une urne contient 5 boules rouges et 5 boules bleues. On tire 3 boules, l\'une après l\'autre, sans remise. Quelle est la probabilité d\'obtenir rouge, rouge, bleue dans cet ordre ? Et celle d\'obtenir 2 rouges et 1 bleue, dans n\'importe quel ordre ?',
           steps: [
             {
               tag: 'séquence R, R, B (cet ordre)',
@@ -2633,53 +2182,39 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Chaque ordre précis d'une même composition a la **même** probabilité — " +
-                "**produit indépendant de l'ordre**.",
+                'Chaque ordre précis d\'une même composition a la **même** probabilité. Raison : **le produit ne dépend pas de l\'ordre**.',
             },
             {
               kind: 'para',
               text:
-                "Nombre d'ordres distincts pour « 2 R + 1 B » : $C_3^2=3$ — **choix des 2 positions des " +
-                'rouges parmi les 3 tirages** (ce qui revient à choisir la position de la bleue : $C_3^1 = 3$).',
+                'Nombre d\'ordres différents pour « 2 R + 1 B » : $C_3^2=3$. On **choisit les 2 positions des rouges parmi les 3 tirages**. Cela revient à choisir la position de la bleue : $C_3^1 = 3$.',
             },
             {
               kind: 'para',
               text:
-                'La composition additionne 3 probabilités toutes ÉGALES à $\\frac{5}{36}$ : ' +
-                "d'où $3 \\times \\frac{5}{36}=\\frac{5}{12}$, exactement la valeur retrouvée par " +
-                'la formule hypergéométrique.',
+                'La composition additionne 3 probabilités toutes **égales** à $\\frac{5}{36}$. D\'où $3 \\times \\frac{5}{36}=\\frac{5}{12}$ : c\'est exactement la valeur trouvée par la formule hypergéométrique.',
             },
           ],
         },
         {
           kind: 'piege',
           text:
-            "Confondre la probabilité d'une séquence précise ($\\frac{5}{36}$) avec celle de " +
-            'la composition correspondante ($\\frac{5}{12}$), ce sont deux questions ' +
-            '**différentes** ! La composition regroupe toujours **plusieurs** séquences ' +
-            'équiprobables, sa probabilité est donc toujours **plus grande** (ou égale, si une ' +
-            "seule séquence y mène) que celle d'une séquence isolée.",
+            'La probabilité d\'une séquence précise ($\\frac{5}{36}$) et celle de la composition ($\\frac{5}{12}$) répondent à deux questions **différentes** ! La composition regroupe toujours **plusieurs** séquences équiprobables. Sa probabilité est donc toujours **plus grande** que celle d\'une seule séquence. Elle est égale seulement si une seule séquence y mène.',
         },
-        { kind: 'subheading', text: 'Séquence exacte, sans remise, éléments distincts' },
+        { kind: 'subheading', text: 'Séquence exacte, sans remise, éléments tous différents' },
         {
           kind: 'definition',
           label: 'Définition — séquence exacte sans remise',
           items: [
-            '$n$ éléments **tous distincts** : tu en tires $p$ successivement, **sans ' +
-              'remise**, et tu veux obtenir un **ordre précis** donné à l\'avance. À chaque étape, ' +
-              'un seul élément parmi ceux qui restent convient : ' +
-              '$\\dfrac{1}{n} \\times \\dfrac{1}{n-1} \\times \\ldots \\times \\dfrac{1}{n-p+1} = \\dfrac{1}{A_n^p}$.',
-            'Le dénominateur est exactement le nombre d\'arrangements du § 1 : parmi les $A_n^p$ ' +
-              'séquences ordonnées possibles, toutes équiprobables, une seule convient.',
+            'Tu as $n$ éléments **tous différents**. Tu en tires $p$ l\'un après l\'autre, **sans remise**, et tu veux un **ordre précis** donné à l\'avance. À chaque tirage, un seul élément parmi ceux qui restent convient : $\\dfrac{1}{n} \\times \\dfrac{1}{n-1} \\times \\ldots \\times \\dfrac{1}{n-p+1} = \\dfrac{1}{A_n^p}$.',
+            'Le dénominateur est exactement le nombre d\'arrangements du point 1. Il y a $A_n^p$ séquences ordonnées possibles, toutes équiprobables, et une seule convient.',
           ],
         },
         {
           kind: 'exemple',
           badge: 'deviner l\'ordre exact de 4 lettres parmi 9',
           formula:
-            'Neuf jetons portent les lettres A, B, C, D, E, F, G, H et I. On en tire 4, l\'un ' +
-            'après l\'autre, sans remise. Quelle est la probabilité d\'obtenir exactement B, A, ' +
-            'C, H, dans cet ordre ? Et si l\'on doit deviner une 5e lettre en plus ?',
+            'Neuf jetons portent les lettres A, B, C, D, E, F, G, H et I. On en tire 4, l\'un après l\'autre, sans remise. Quelle est la probabilité d\'obtenir exactement B, A, C, H, dans cet ordre ? Et si l\'on doit deviner une 5e lettre en plus ?',
           steps: [
             {
               tag: '4 lettres dans l\'ordre',
@@ -2695,36 +2230,26 @@ export const analyseCombinatoire: ChapterContent = {
           result: {
             tag: 'conclusion',
             text:
-              '$\\dfrac{1}{3\\,024}$ pour 4 lettres, $\\dfrac{1}{15\\,120}$ pour 5 : chaque lettre de ' +
-              'plus à deviner fait baisser la probabilité.',
+              '$\\dfrac{1}{3\\,024}$ pour 4 lettres, $\\dfrac{1}{15\\,120}$ pour 5 : chaque lettre de plus à deviner fait baisser la probabilité.',
           },
         },
         {
           kind: 'piege',
           text:
-            'Utiliser $\\frac{1}{n^p}$ (probabilité constante à chaque tirage, comme avec ' +
-            "remise) au lieu du produit décroissant est l'erreur classique ! Sans remise, le " +
-            "nombre d'éléments restants **diminue** à chaque tirage (9, 8, 7, 6, …) : la " +
-            'probabilité de deviner juste change donc à chaque étape.',
+            'L\'erreur classique : utiliser $\\frac{1}{n^p}$, comme si la probabilité restait la même à chaque tirage (avec remise). Il faut le produit de fractions qui changent ! Sans remise, le nombre d\'éléments restants **diminue** à chaque tirage (9, 8, 7, 6, …). La probabilité de deviner juste change donc à chaque fois.',
         },
         {
           kind: 'astuce',
           label: 'Avec ou sans remise : deux modèles différents',
           text:
-            'Avec remise, chaque tirage est **indépendant** des précédents, à probabilité ' +
-            'constante (c\'est le cadre de la loi binomiale, § 6) ; sans remise, chaque tirage ' +
-            'modifie les probabilités suivantes. Augmenter $p$ diminue **toujours** la ' +
-            "probabilité d'une séquence exacte sans remise : un choix exact de plus à deviner.",
+            'Avec remise, on remet l\'élément tiré avant de tirer à nouveau. Chaque tirage est alors **indépendant** des précédents : la probabilité reste la même. C\'est le cadre de la loi binomiale (point 6). Sans remise, chaque tirage change les probabilités suivantes. Augmenter $p$ fait **toujours** baisser la probabilité d\'une séquence exacte sans remise. En effet, il y a un choix exact de plus à deviner.',
         },
         { kind: 'subheading', text: '2 tirages hypergéométriques indépendants — loto + bonus' },
         {
           kind: 'exemple',
           badge: 'petit loto et numéro bonus',
           formula:
-            'Dans un petit loto, l\'organisateur tire 4 numéros gagnants parmi 10. Tu coches 2 ' +
-            'numéros : tu gagnes la grille si tes 2 numéros sont parmi les 4 gagnants. ' +
-            'Indépendamment, un numéro bonus est tiré parmi 5 ; tu en coches 1. Quelle est la ' +
-            'probabilité de gagner la grille **et** le bonus ?',
+            'Dans un petit loto, l\'organisateur tire 4 numéros gagnants parmi 10. Tu coches 2 numéros : tu gagnes la grille si tes 2 numéros sont parmi les 4 gagnants. De façon indépendante, un numéro bonus est tiré parmi 5 ; tu en coches 1. Quelle est la probabilité de gagner la grille **et** le bonus ?',
           steps: [
             {
               tag: 'grille : N = 10, K = 4 gagnants, n = 2 cochés, k = 2',
@@ -2741,42 +2266,27 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            '**Additionner** $\\frac{2}{15}+\\frac{1}{5}=\\frac{1}{3}$ pour un ET entre 2 ' +
-            'tirages indépendants est faux ! Un ET entre indépendants se **multiplie** ' +
-            'toujours. Ajouter une condition supplémentaire (réussir le bonus en plus de la ' +
-            'grille) ne peut jamais augmenter la probabilité : $\\frac{2}{75}$ est bien plus ' +
-            'petit que $\\frac{2}{15}$ seul.',
+            '**Additionner** $\\frac{2}{15}+\\frac{1}{5}=\\frac{1}{3}$ pour un ET entre 2 tirages indépendants est faux ! Un ET entre tirages indépendants se **multiplie** toujours. Ajouter une condition (réussir le bonus en plus de la grille) ne peut jamais augmenter la probabilité. $\\frac{2}{75}$ est bien plus petit que $\\frac{2}{15}$ seul.',
         },
         {
           kind: 'astuce',
           label: 'Hypergéométrique (sans remise) contre binomiale (indépendant)',
           text:
-            'La loi hypergéométrique modélise un tirage **sans remise** (chaque tirage modifie ' +
-            'la composition restante, donc influence le suivant). La loi binomiale, vue dans ' +
-            'la section suivante, suppose au contraire des épreuves **indépendantes** à ' +
-            'probabilité constante — typiquement avec remise, ou une population si grande que ' +
-            "le prélèvement ne la modifie presque pas. Les deux lois ne coïncident " +
-            "qu'**approximativement** lorsque $N$ est très grand devant $n$ — jamais exactement " +
-            'en général.',
+            'La loi hypergéométrique décrit un tirage **sans remise** : chaque tirage change ce qui reste, donc il influence le suivant. La loi binomiale, vue au point suivant, suppose au contraire des épreuves **indépendantes**, avec une probabilité qui ne change pas. C\'est le cas avec remise, ou avec une population si grande qu\'un tirage la change à peine. Les deux lois donnent des valeurs **proches** quand $N$ est très grand par rapport à $n$. Mais en général, elles ne sont jamais exactement égales.',
         },
         {
           kind: 'atelier',
           tag: 'hypergeometrique-binomiale-widget',
           label: 'Manipule toi-même : avec ou sans remise ?',
           caption:
-            'Règle la population N, le nombre de succès K et le nombre de tirages n : les ' +
-            "deux lois s'affichent en barres jumelées, la loi hypergéométrique (sans " +
-            'remise) et la loi binomiale de paramètre p = K⁄N (avec remise). Fais grandir N ' +
-            "à proportion K⁄N constante : l'écart entre les barres se referme. Touche une " +
-            'barre pour voir les deux calculs.',
+            'Règle la population N, le nombre de succès K et le nombre de tirages n. Les deux lois s\'affichent en barres côte à côte. D\'un côté, la loi hypergéométrique (sans remise). De l\'autre, la loi binomiale de paramètre p = K⁄N (avec remise). Fais grandir N en gardant le même rapport K⁄N : l\'écart entre les barres se referme. Touche une barre pour voir les deux calculs.',
         },
         {
           kind: 'entrainement',
           title: 'Probabilité hypergéométrique',
           generatorId: '6gen47',
           description: [
-            'Entraîne-toi sur les tirages sans remise, la séquence ordonnée contre la ' +
-              'composition, et des tirages hypergéométriques indépendants combinés.',
+            'Entraîne-toi sur les tirages sans remise, la séquence ordonnée et la composition, et des tirages hypergéométriques indépendants combinés.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 47. Probabilité hypergéométrique »',
@@ -2793,7 +2303,7 @@ export const analyseCombinatoire: ChapterContent = {
       partie: 'Des comptages aux probabilités',
       essentiel: [
         '$P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$ pour $n$ épreuves **indépendantes** de même probabilité de succès $p$.',
-        '« Exactement $k$ », « aucun » ou « tous » : un seul terme ; « au moins » ou « au plus » : une somme ou le complément, selon le nombre de termes.',
+        '« Exactement $k$ », « aucun » ou « tous » : un seul terme. « Au moins » ou « au plus » : une somme ou le complément, selon le nombre de termes.',
       ],
       enTroisPhrases: [
         'On calcule une probabilité pour des épreuves **indépendantes** qui se répètent.',
@@ -2815,10 +2325,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'definition',
           label: 'Définition — loi binomiale',
           items: [
-            'Pour $n$ épreuves **indépendantes** identiques (probabilité de succès $p$ ' +
-              "**constante** — typiquement avec remise, ou une population très grande), la " +
-              "probabilité d'obtenir exactement $k$ succès est " +
-              '$P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$.',
+            'Tu répètes $n$ fois une même épreuve : une expérience au hasard à deux résultats, succès ou échec. Les épreuves sont **indépendantes** et la probabilité de succès $p$ reste **la même**. C\'est le cas avec remise, ou avec une très grande population. La probabilité d\'obtenir exactement $k$ succès est alors $P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$. C\'est la loi binomiale.',
             '$p$ (succès) porte l\'exposant $k$ ; $(1-p)$ (échec) porte l\'exposant $n-k$ — ' +
               "jamais l'inverse.",
           ],
@@ -2827,10 +2334,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'intuition',
           label: 'Ce que tu sais déjà',
           text:
-            'En probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), les épreuves répétées se justifient par l\'arbre : ' +
-            '$P(X=k) = N_k \\times p^k(1-p)^{n-k}$, où $N_k$ est le nombre de chemins qui comptent ' +
-            'exactement $k$ succès — et tu les comptais un par un. Ce chapitre donne enfin ce ' +
-            'nombre directement : $N_k = C_n^k$.',
+            'En probabilités ([[6e-6h/probabilites#probabilitesproblemes]]), on traite les épreuves répétées avec un arbre. On écrit $P(X=k) = N_k \\times p^k(1-p)^{n-k}$, où $N_k$ est le nombre de chemins qui comptent exactement $k$ succès. Tu comptais ces chemins un par un. Ce chapitre donne enfin ce nombre directement : $N_k = C_n^k$.',
         },
         {
           kind: 'exempleLibre',
@@ -2839,23 +2343,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Un chemin de l\'arbre est une suite de $n$ résultats, S (succès) ou E (échec). Un ' +
-                'chemin à $k$ succès a la probabilité $p^k(1-p)^{n-k}$ — **produit le long d\'un ' +
-                'chemin, épreuves indépendantes** ($k$ facteurs $p$, $n-k$ facteurs $1-p$).',
+                'Un chemin de l\'arbre est une suite de $n$ résultats, S (succès) ou E (échec). Un chemin à $k$ succès a la probabilité $p^k(1-p)^{n-k}$ ($k$ facteurs $p$, $n-k$ facteurs $1-p$). Raison : **on multiplie le long d\'un chemin, car les épreuves sont indépendantes**.',
             },
             {
               kind: 'para',
               text:
-                'Un tel chemin est entièrement déterminé par les $k$ rangs (parmi les $n$ épreuves) ' +
-                'où se trouvent les succès : $N_k = C_n^k$ chemins — **combinaison de** $k$ **rangs ' +
-                'parmi** $n$**, l\'ordre de ces rangs ne compte pas**.',
+                'Un tel chemin est connu dès qu\'on connaît les $k$ rangs (parmi les $n$ épreuves) des succès. Il y a donc $N_k = C_n^k$ chemins. C\'est une **combinaison de** $k$ **rangs parmi** $n$ **: l\'ordre de ces rangs ne compte pas**.',
             },
             {
               kind: 'para',
               text:
-                'L\'événement « exactement $k$ succès » est réalisé par ces $C_n^k$ chemins, tous de ' +
-                'même probabilité : $P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$ — **somme des ' +
-                'probabilités des chemins qui réalisent l\'événement**.',
+                'L\'événement « exactement $k$ succès » est formé par ces $C_n^k$ chemins, qui ont tous la même probabilité. Donc $P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$. Raison : **on additionne les probabilités des chemins qui forment l\'événement**.',
             },
           ],
         },
@@ -2879,9 +2377,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Oublier $C_6^2=15$ donne $0{,}4^2 \\times 0{,}6^4 = 0{,}020736$, un résultat **15 fois** ' +
-            "trop petit ! Le coefficient binomial n'est jamais optionnel dès que $0<k<n$ : il " +
-            'compte les différentes **positions** possibles des $k$ succès parmi les $n$ épreuves.',
+            'Oublier $C_6^2=15$ donne $0{,}4^2 \\times 0{,}6^4 = 0{,}020736$ : un résultat **15 fois** trop petit ! Le coefficient binomial est toujours nécessaire dès que $0<k<n$. Il compte les différentes **positions** possibles des $k$ succès parmi les $n$ épreuves.',
         },
         { kind: 'subheading', text: 'Trois stratégies — terme unique, somme, complément' },
         {
@@ -2889,9 +2385,7 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Méthode — choisir la stratégie la plus courte',
           items: [
             '« Exactement $k$ », « aucun » ou « tous » : un **seul** terme, calcul direct.',
-            '« Au moins $k$ » ou « au plus $k$ » : **somme** de plusieurs termes si peu ' +
-              'nombreux, sinon passe par le **complément** (1 moins la probabilité du cas ' +
-              'contraire). Compte toujours les termes des deux côtés avant de choisir.',
+            '« Au moins $k$ » ou « au plus $k$ » : fais la **somme** de plusieurs termes s\'ils sont peu nombreux. Sinon, passe par le **complément** : 1 moins la probabilité du cas contraire. Compte toujours les termes des deux côtés avant de choisir.',
           ],
         },
         {
@@ -2932,8 +2426,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'exemple',
           badge: 'au moins 1, au plus 5, au moins 4 lancers réussis sur 6',
           formula:
-            'Même joueuse (6 lancers, $p=0{,}4$). Calcule la probabilité qu\'elle réussisse au moins ' +
-            '1 lancer, puis au plus 5, puis au moins 4, en choisissant chaque fois la stratégie la plus courte.',
+            'Même joueuse (6 lancers, $p=0{,}4$). Calcule la probabilité qu\'elle réussisse au moins 1 lancer, puis au plus 5, puis au moins 4. Choisis chaque fois la méthode la plus courte.',
           steps: [
             { tag: 'au moins 1 : complément de « aucun »', text: '$1-P(X=0) = 1-0{,}046656$ $= 0{,}953344$' },
             { tag: 'au plus 5 : complément de « tous »', text: '$1-P(X=6) = 1-0{,}004096$ $= 0{,}995904$' },
@@ -2947,19 +2440,13 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'Le complémentaire de « au plus 5 » (sur 6) est « tous réussissent » ($X=6$), ' +
-            'jamais « aucun » ($X=0$) — et le complémentaire de « au moins 4 » est « au plus ' +
-            '3 » ($X=0$, 1, 2 ou 3, donc 4 termes à retirer), jamais $1-P(X=3)$ qui ne retire ' +
-            'qu\'**un seul** terme. Identifie bien le **seuil** exact avant de choisir le ' +
-            'complément.',
+            'Le contraire de « au plus 5 » (sur 6) est « tous réussissent » ($X=6$), jamais « aucun » ($X=0$). Le contraire de « au moins 4 » est « au plus 3 » : $X=0$, 1, 2 ou 3, donc 4 termes à retirer. Ce n\'est jamais $1-P(X=3)$, qui retire **un seul** terme. Repère bien le **seuil** exact (la valeur limite) avant d\'utiliser le complément.',
         },
         {
           kind: 'astuce',
           label: 'La somme de toute la distribution vaut toujours 1',
           text:
-            '$P(0)+P(1)+\\ldots+P(6)=1$ quelle que soit la valeur de $p$ — un excellent moyen ' +
-            "de vérifier une distribution complète avant de répondre. Ça n'exige pas $p=0{,}5$ : " +
-            "l'équiprobabilité entre les issues n'est jamais requise pour que leur somme fasse 1.",
+            '$P(0)+P(1)+\\ldots+P(6)=1$, quelle que soit la valeur de $p$. C\'est un très bon moyen de vérifier une distribution complète avant de répondre. Une distribution donne la probabilité de chaque valeur possible. Pas besoin de $p=0{,}5$ : les issues n\'ont pas besoin d\'être équiprobables pour que leur somme fasse 1.',
         },
         {
           kind: 'exempleLibre',
@@ -2968,20 +2455,17 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$\\displaystyle\\sum_{k=0}^{n} P(X=k) = \\sum_{k=0}^{n} C_n^k\\, p^k (1-p)^{n-k}$ — ' +
-                '**formule de la loi binomiale**.',
+                '$\\displaystyle\\sum_{k=0}^{n} P(X=k) = \\sum_{k=0}^{n} C_n^k\\, p^k (1-p)^{n-k}$ : c\'est la **formule de la loi binomiale**.',
             },
             {
               kind: 'para',
               text:
-                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ ' +
-                'avec $a = 1-p$ et $b = p$ — **formule du binôme de Newton (§ 3)**.',
+                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ avec $a = 1-p$ et $b = p$. Raison : la **formule du binôme de Newton (point 3)**.',
             },
             {
               kind: 'para',
               text:
-                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$ — ' +
-                '**le binôme relie le § 3 au § 6**.',
+                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$. **Le binôme relie le point 3 au point 6.**',
             },
           ],
         },
@@ -2989,21 +2473,13 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'Pour p = 0,5, une distribution symétrique',
           text:
-            'Si $p = 0{,}5$, alors $P(X=k) = C_n^k \\times 0{,}5^n$ : les probabilités sont ' +
-            'proportionnelles à la ligne $n$ du triangle de Pascal, donc symétriques ' +
-            '($P(X=k) = P(X=n-k)$, par la symétrie $C_n^k = C_n^{n-k}$). Pour $p \\neq 0{,}5$, ' +
-            'cette symétrie disparaît.',
+            'Si $p = 0{,}5$, alors $P(X=k) = C_n^k \\times 0{,}5^n$. Les probabilités suivent la ligne $n$ du triangle de Pascal, multipliée par un même nombre. Elles sont donc symétriques : $P(X=k) = P(X=n-k)$, par la symétrie $C_n^k = C_n^{n-k}$. Pour $p \\neq 0{,}5$, cette symétrie disparaît.',
         },
         {
           kind: 'historique',
           titre: 'Jacques Bernoulli et l\'« art de conjecturer »',
           text:
-            'Les épreuves répétées indépendantes, à deux issues et de probabilité constante, ' +
-            'portent le nom de **Jacques Bernoulli** (1655–1705) : on parle d\'« épreuves de ' +
-            'Bernoulli ». Dans son « Art de conjecturer » (Ars Conjectandi), publié en 1713, huit ' +
-            'ans après sa mort, il étudie la combinatoire, le binôme et ces épreuves répétées, et ' +
-            'il démontre une première version de la **loi des grands nombres** : quand on répète ' +
-            'l\'épreuve un très grand nombre de fois, la fréquence des succès se rapproche de $p$.',
+            'Les épreuves répétées indépendantes, à deux résultats et de probabilité constante, portent le nom de **Jacques Bernoulli** (1655–1705). On parle d\'« épreuves de Bernoulli ». Son « Art de conjecturer » (Ars Conjectandi) paraît en 1713, huit ans après sa mort. Il y étudie la combinatoire, le binôme et ces épreuves répétées. Il démontre aussi une première version de la **loi des grands nombres**. Quand on répète l\'épreuve un très grand nombre de fois, la fréquence des succès se rapproche de $p$.',
           image: {
             src: '/images/historique/bernoulli-jacob.jpg',
             alt: 'Portrait de Jacques Bernoulli',
@@ -3013,17 +2489,14 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'La loi binomiale revient dans [[6e-6h/variables-aleatoires#loibinomiale]] : ' +
-            'tu y calculeras aussi le nombre moyen de succès, l\'espérance ' +
-            '$E(X) = np$.',
+            'La loi binomiale revient dans [[6e-6h/variables-aleatoires#loibinomiale]]. Tu y calculeras aussi le nombre moyen de succès : l\'espérance $E(X) = np$.',
         },
         {
           kind: 'entrainement',
           title: 'Probabilité binomiale et séquence exacte',
           generatorId: '6gen48',
           description: [
-            'Entraîne-toi sur la loi binomiale, les trois stratégies (terme unique, somme, ' +
-              'complément) et la séquence exacte sans remise vue au § 5.',
+            'Entraîne-toi sur la loi binomiale et les trois méthodes (terme unique, somme, complément). Revois aussi la séquence exacte sans remise du point 5.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 48. Probabilité binomiale et séquence exacte »',
@@ -3033,7 +2506,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Avec ou sans remise ? Choisir le modèle',
           generatorId: '6gen108',
           description: [
-            'Lis comment se font les tirages pour choisir la loi (binomiale avec remise, hypergéométrique sans remise), puis calcule une probabilité, y compris « au moins un » et « au plus un ».',
+            'Lis comment se font les tirages pour choisir la loi : binomiale avec remise, hypergéométrique sans remise. Calcule ensuite une probabilité, y compris « au moins un » et « au plus un ».',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 108. Avec ou sans remise ? Choisir le modèle »',
@@ -3043,7 +2516,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: "Détective d'erreurs : analyse combinatoire",
           generatorId: '6gen109',
           description: [
-            "Trouve la ligne fausse dans la copie d'un élève (ordre compté à tort, collier, dénominateur, exposants inversés, « − 1 » oublié, lettres répétées), explique l'erreur et corrige le résultat.",
+            'Trouve la ligne fausse dans la copie d\'un élève. Ordre compté à tort, collier, dénominateur, exposants inversés, « − 1 » oublié, lettres répétées : explique l\'erreur et corrige le résultat.',
           ],
           chantier: '6e-6h',
           whereLabel: "6e (6h) → « 109. Détective d'erreurs : analyse combinatoire »",
@@ -3053,6 +2526,7 @@ export const analyseCombinatoire: ChapterContent = {
     },
   ],
 
+  lexique: lexiqueAnalyseCombinatoire,
   formulaire: {
     groups: [
       {
