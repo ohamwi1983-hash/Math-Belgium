@@ -7136,3 +7136,44 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
   47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
   (2 / 5 points, paquet de 20 cartes).
+
+- **6e (6h), Chapitre 3 — Fonctions logarithmes** (`fonctions-logarithmes`) : **français simple + mots du cours**
+  (01/12/2026, dernier lot « 10 chapitres de 6e (6h) + 1 de 5e (6h) », décision du professeur : un chapitre n'est complet
+  qu'en français facile). Mesures avant → après (`controle-lisibilite`) : 11,7 → 8,5 mots par phrase ; phrases de plus de
+  20 mots 18,1 % (168 / 927) → 0,7 % (9 / 1 340) ; plus de 25 mots 10,4 % → 0 % (aucune exception) ; plus de 35 mots
+  3,5 % → 0 % ; mots de manuel 61 → 0 ; 10 867 → 11 441 mots (+ 5 %). Textes seulement, 308 passages (`structure.mjs` :
+  mêmes ids, 277 unités, blocs, cartes, figures, ateliers, champs non textuels, formules bloc par bloc ; seul écart non
+  textuel voulu : `kicker` du point 2 « appliquer logₐ ou expₐ aux deux côtés », ancien « … aux deux membres »). Badges,
+  labels, `tag`, titres, formulaire, `utilise` et `enTroisPhrases` inchangés. Réécriture faite par chemin (outil
+  `textes.mjs` du dossier `fs-fonctions-logarithmes/` : `dump` des textes évalués, `apply` qui remplace le littéral
+  par analyse TypeScript, sans recopier l'ancien texte).
+- Choix : « strictement positif » → « plus grand que 0 » (« strictement croissante / décroissante / monotone » gardés,
+  au lexique, expliqués au point 1) ; « membre(s) », « membre de droite » → « côté(s) », « côté droit » ; « c'est-à-dire »
+  → « autrement dit » ; « quelconque » → « au choix » ; « consécutifs » → « qui se suivent » ; « a priori », « optimum »,
+  « lorsque », « concrètement », « dorénavant », « proportion » remplacés ; « diverge » → « tend vers +∞ » ; « viole la
+  CE » → « ne respecte pas la CE » ; « identité » (équation) → « égalité toujours vraie » ; « comparateur » → « signe de
+  comparaison » ; « restrictions » → « ce qu'impose le logarithme » ; « compresse », « compression de fichiers » →
+  « resserre », « réduire la taille des fichiers » (« compression » est un mot du thème `fonctions`) ; « accélération »
+  (légende logistique) → « croissance de plus en plus rapide » (mot du thème `derivees`) ; **jamais « limité(e) »** pour
+  « borné / restreint » : le repérage ignore les accents, « limité » serait souligné comme « limite » (« petite fenêtre »,
+  « petit intervalle », « domaine plus petit que ℝ » ; `pasDans` « limitée à 90 » pour la route) ; « section 1 / 2 / 4 »,
+  « sections 4, 8 et 9 » → « point n », « points 4, 8 et 9 » ; majuscules d'insistance (MÊME, EST, RELATIVE, MILLIARD, ET,
+  AVANT) → gras minuscule ; phrases commençant par « ln », « log₀,₅ », « sh », « ∛x », « n sources »… réécrites (la
+  mesure ne coupe une phrase que devant une majuscule, un chiffre ou une formule). Légende de la recherche dichotomique
+  corrigée : c'est la recherche **naïve** qui sort du cadre dès n = 60 (fenêtre 0–60), l'ancien « elle sort même du
+  cadre » renvoyait à la dichotomique. Ajouts d'explication courts : injective, monotone, strictement, argument,
+  domaine / ensemble image, asymptote verticale, quotient, valeur absolue, constante, règle de la chaîne, dénominateur,
+  équivalence, CE, solution parasite, substitution, concavité (toit / bol), dérivée logarithmique, dominé, forme
+  indéterminée, continuité, paramètre, hyperbole, paire / impaire, identité fondamentale, extremum, demi-vie, intérêts
+  composés, extrapolation, amplitude, dichotomie. Thème de vocabulaire `logarithmes` ajouté à `vocabulaire-cours.json`
+  (18 mots) ; chapitre déclaré avec les thèmes `fonctions`, `derivees`, `limites` et `logarithmes`.
+- **Lexique** : `src/content/lexiques/6e-6h/fonctions-logarithmes.ts`, 57 mots (logarithme … ordonnée à l'origine) ;
+  « maximum », « minimum » sont des formes d'« extremum » ; « concave », « convexe » de « concavité » ; « paire »,
+  « impaire » de « parité » ; « asymptote horizontale » d'« asymptote » (« asymptote verticale » à part) ; « limite de
+  référence » de « limite » ; `pasDans` pour « base » (base de données, à la base, « de base »), « argument » (un autre
+  argument, argument sinus hyperbolique), « limite » (capacité limite, limitée à 90), « zéro » (de zéro), « degré » (un
+  seul degré, magnitude). « injective » n'est souligné qu'au point 2 (au point 1 il est en gras, donc défini). Vérifié
+  (build de production, « Pré-rendu statique : 26 pages », paquet principal 4,28 Mo, Playwright, iPhone 13) au point 2 :
+  17 mots soulignés, aucun dans un titre, une formule, un gras, une légende ou un tableau, bulle « solution parasite »
+  ouverte, « Revoir le point 1 » depuis « argument », 57 mots dans Réviser (ordre alphabétique), 0 erreur console,
+  `scrollWidth` = largeur, progression d'un élève conservée (2 / 10 points, paquet de 40 cartes).

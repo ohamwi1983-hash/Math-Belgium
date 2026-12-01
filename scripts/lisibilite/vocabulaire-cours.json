@@ -413,5 +413,25 @@
     { "mot": "tableau de signes" },
     { "mot": "borne", "formes": ["bornes"] },
     { "mot": "intervalle", "formes": ["intervalles"] }
+  ],
+  "logarithmes": [
+    { "mot": "logarithme", "formes": ["logarithmes"] },
+    { "mot": "base", "formes": ["bases"] },
+    { "mot": "logarithme népérien" },
+    { "mot": "logarithme décimal" },
+    { "mot": "fonction réciproque", "formes": ["fonctions réciproques", "réciproque", "réciproques"] },
+    { "mot": "exponentielle", "formes": ["exponentielles"] },
+    { "mot": "argument", "formes": ["arguments"] },
+    { "mot": "changement de base" },
+    { "mot": "solution parasite", "formes": ["solutions parasites"] },
+    { "mot": "échelle logarithmique", "formes": ["échelles logarithmiques"] },
+    { "mot": "semi-logarithmique" },
+    { "mot": "injective" },
+    { "mot": "monotone" },
+    { "mot": "croissance comparée", "formes": ["croissances comparées"] },
+    { "mot": "demi-vie", "formes": ["demi-vies"] },
+    { "mot": "croissance logistique", "formes": ["logistique"] },
+    { "mot": "dérivée logarithmique", "formes": ["dérivées logarithmiques"] },
+    { "mot": "fonction hyperbolique", "formes": ["fonctions hyperboliques"] }
   ]
 }
