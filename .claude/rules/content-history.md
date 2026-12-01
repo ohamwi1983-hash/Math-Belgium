@@ -6826,3 +6826,32 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   degré » (équation(s) / inéquation du second degré). « image » y désigne l'ensemble des valeurs (im f), comme dans
   ce chapitre. Vérifié (build de production, Playwright) : iPhone 13 au point 1 — mots soulignés, bulle ouverte,
   51 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur.
+
+- **4e, Chapitre 5 — Cercle trigonométrique & triangles quelconques** (`cercle-trigonometrique-triangles`) :
+  **français simple + mots du cours** (01/12/2026, lot « les 6 chapitres de 4e restants »). Mesures avant → après
+  (`controle-lisibilite`) : 12,6 → 10,0 mots par phrase ; phrases de plus de 20 mots 17,4 % (126 / 726) → 0,4 %
+  (4 / 977) ; plus de 25 mots 10,3 % → 0 % (aucune exception) ; mots de manuel 32 → 0 ; 9 174 → 9 797 mots (+ 7 %).
+  Textes seulement (`structure.mjs` : mêmes ids, 235 unités, blocs, cartes, figures, ateliers, formules bloc par
+  bloc ; seuls nombres ajoutés : explications « plus petit que 90° », « entre 0° compris et 360° non compris »,
+  « les deux angles font 180° ensemble », « entre 90° et 180° »). Badges, labels, `tag` et `enTroisPhrases` inchangés.
+- Choix : « section n », « la section précédente / suivante », « cette section », « dans l'ordre des sections » →
+  « point n », « le point précédent / suivant », « ce point », « des points » ; « membres » → « côtés de
+  l'égalité » ; « trancher le signe » → « choisir le signe » ; « c'est-à-dire », « ainsi que », « concrètement »,
+  « consécutifs », « strictement équivalent », « forme réciproque » (loi des sinus « à l'envers »), « diamétralement
+  opposé », « fusionnent », « supplément », « même valeur absolue », « deux amplitudes possibles », « si et seulement
+  si » remplacés ; « sans ambiguïté » / « aucune ambiguïté » → « sans hésiter », « un seul angle possible ».
+  **Gardés** (vrais mots du cours, au lexique et expliqués sur place) : « triangle quelconque » (point 6), « cas
+  ambigu » (point 6), « résultante » (point 7 : « Leur somme s'appelle la résultante : c'est la force totale »).
+  Ajouts d'explication courts : quadrant I (intro), réduire / angle réduit, quadrants numérotés de I à IV, angle
+  aigu, angle de référence, valeur exacte, corde (historique), tangente à un cercle, hypoténuse, isoler, valeurs
+  remarquables, isocèle, équilatéral, symétrie, angles associés, supplémentaire, anti-supplémentaire, équation
+  trigonométrique, |k|, période, angle obtus, nacelle, sens horaire, triangle quelconque, résoudre un triangle,
+  codes AAS / SSA (A = angle, S = côté), « non compris », angle compris, hauteur, candidats, triangle sphérique,
+  sphère céleste, cercle circonscrit, arbalétriers / faîtage / entrait, ordonnée, demi-périmètre, quadrilatère,
+  convexe, résultante, cap, élévation / dépression, angle intérieur. **Correction d'exactitude** (méthode « Sommet
+  partagé », point 7) : « Retranche à chacun la distance déjà parcourue » → « la distance qui reste à parcourir »
+  (l'exemple des navires calcule OC = OA − 10, distance restante).
+- **Lexique** : `src/content/lexiques/4e/cercle-trigonometrique-triangles.ts`, 48 mots (cercle trigonométrique …
+  angle intérieur) ; formes « quelconque », « sans ambiguïté », « ambiguïté » rattachées à « triangle quelconque » et
+  « cas ambigu » (mots de la liste noire gardés comme vrais mots du cours). Thème de vocabulaire `trigonometrie`
+  ajouté à `vocabulaire-cours.json` (35 mots, réutilisable pour la 5e « Trigonométrie »), sans radian.
