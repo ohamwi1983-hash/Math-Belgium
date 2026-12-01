@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ChapterSection } from '../../content/types'
 import { estGenerateurMigre, generatorLink } from '../../lib/generatorLink'
+import { avecDepuis, type Depuis } from '../../lib/retourGenerateur'
 import { titreCourt } from '../../lib/parcoursChapitre'
 import { EVENEMENT_SUIVI, lireEssais } from '../../lib/suiviEssais'
 import { LIBELLE_ETAT_GENERATEUR, etatGenerateur } from '../../lib/guideEleve'
@@ -12,12 +13,13 @@ import '../eleve/guideEleve.css'
 export type CarteEntrainement = Extract<ChapterSection['blocks'][number], { kind: 'entrainement' }>
 
 /** Lien vers un générateur : route interne s'il est migré, sinon nouvel onglet (même règle que la carte « S'entraîner »).
- * `nouvelOnglet` : toujours un nouvel onglet (panneau « Je n'ai pas compris ce point » : il reste ouvert). */
-export function LienGenerateur({ carte, className, children, nouvelOnglet = false }: { carte: CarteEntrainement; className: string; children: React.ReactNode; nouvelOnglet?: boolean }) {
+ * `nouvelOnglet` : toujours un nouvel onglet (panneau « Je n'ai pas compris ce point » : il reste ouvert).
+ * `depuis` : origine passée au générateur (`?depuis=`, `lib/retourGenerateur.ts`), lien interne dans l'onglet seulement. */
+export function LienGenerateur({ carte, className, children, nouvelOnglet = false, depuis }: { carte: CarteEntrainement; className: string; children: React.ReactNode; nouvelOnglet?: boolean; depuis?: Depuis }) {
   const lien = generatorLink(carte.chantier, carte.generatorId)
   if (!lien) return null
   return estGenerateurMigre(carte.chantier, carte.generatorId) && !nouvelOnglet ? (
-    <Link className={className} to={lien}>
+    <Link className={className} to={avecDepuis(lien, depuis)}>
       {children}
     </Link>
   ) : (
@@ -104,7 +106,7 @@ export function FinEtape({
         </div>
       )}
       {cartes.length === 1 && (
-        <LienGenerateur carte={cartes[0]} className="ge-bouton-plein">
+        <LienGenerateur carte={cartes[0]} className="ge-bouton-plein" depuis="point">
           M’entraîner sur ce point
         </LienGenerateur>
       )}
@@ -118,7 +120,7 @@ export function FinEtape({
               const etat = etatGenerateur(essais[c.generatorId])
               return (
                 <li key={c.generatorId}>
-                  <LienGenerateur carte={c} className="ge-fin-choix-lien">
+                  <LienGenerateur carte={c} className="ge-fin-choix-lien" depuis="point">
                     <span className="ge-fin-choix-texte">
                       <span className="ge-fin-choix-nom">{c.title}</span>
                       <span className="ge-fin-choix-meta">

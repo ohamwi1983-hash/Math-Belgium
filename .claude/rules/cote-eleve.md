@@ -716,7 +716,9 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   mesure** (l'assistant sans préréglage) — cartes en `radiogroup` (flèches) ; exercices corrigés tout de suite (cartes
   « S'entraîner » des étapes + quiz de fin) avec leur état **à revoir / nouveau / réussi** (`etatGenerateur` : même
   règle que « À retravailler » — dernier essai raté ou ≥ 2 ratés sur 3), à revoir d'abord, 6 puis « Voir les n
-  autres » ; **Interro blanche (20 min)** (`?type=blanche&duree=20`) ; « Voir ma progression ». Préréglages lus par
+  autres » ; **Interro blanche (20 min)** (`?type=blanche&duree=20`) ; « Voir ma progression ». Liens des générateurs
+  en `?depuis=entrainer` : leur « ‹ » propose « Retour à la liste des exercices » (cette page, ligne ramenée à l'écran,
+  liste dépliée si besoin) ou « Aller au point n du cours » (01/12/2026, `chapter-components.md`, « ‹ » à deux choix). Préréglages lus par
   `AssistantEleve` (`?type=feuille|blanche`, `?nombre=` 1–30, `?duree=` 20 / 30 / 50 ; valeur inconnue ignorée, rien
   d'autre ne change).
 - **Page de chapitre** (`CarteChapitre.tsx`, `ChapterPage.tsx`) : onglets sous-titrés « Le cours · point par point »,
@@ -737,7 +739,7 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   exercice »…). « N questions faites · cours : point k » (point du cours de la carte ; jamais « Question n sur N · étape k » : l'en-tête du générateur dit déjà « Étape 3 / 3 » pour ses écrans, le même mot prêtait à confusion), puces colorées (`role="img"` en mots),
   « Exercice terminé » + bilan en une phrase (`bilanExercice` : « 3 réponses justes du premier coup, 1 avec une
   aide. »), **Un autre exercice** (clique le bouton « Nouvel exercice » du générateur, sinon remonte l'appli —
-  `key`), **Revoir le cours du point k** (lien de retour de la barre), **Voir ma progression** (`/suivi?niveau=&
+  `key`), **Revoir le cours du point k** (lien de retour de la barre, sans le menu à deux choix), **Voir ma progression** (`/suivi?niveau=&
   chapitre=`) ; pastilles de compétence (`competencesGenerateur`) en boutons qui s'expliquent en une ligne
   (`EXPLICATION_COMPETENCE`). Pas de défilement automatique (le corrigé reste sous les yeux), aucun `.btn-primary`
   (sinon `CadreActions` le prendrait pour le bouton principal).

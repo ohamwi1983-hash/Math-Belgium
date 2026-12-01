@@ -1,0 +1,37 @@
+/* Retour depuis un générateur (01/12/2026, `lib/retourGenerateur.ts`) : la carte du générateur ramenée à l'écran
+ * (liste « Exercices · corrigés », point du cours, `/entrainer`) est entourée ~2,4 s. Jetons du site (clair, sombre,
+ * thèmes « Aa ») ; animations réduites : cadre fixe, sans pulsation. Écran seulement. */
+@media screen {
+  [data-exercice] {
+    scroll-margin-block: 96px;
+  }
+
+  [data-exercice-repere] {
+    border-radius: var(--radius-md, 12px);
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    animation: repere-exercice 2.4s ease-out both;
+  }
+
+  @keyframes repere-exercice {
+    0%,
+    20% {
+      outline-color: var(--accent);
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    100% {
+      outline-color: color-mix(in srgb, var(--accent) 0%, transparent);
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  :root[data-animations="reduites"] [data-exercice-repere] {
+    animation: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  [data-exercice-repere] {
+    animation: none;
+  }
+}

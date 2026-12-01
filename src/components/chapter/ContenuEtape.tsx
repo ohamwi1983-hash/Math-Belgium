@@ -9,6 +9,7 @@ import { BlockList, BlockRenderer } from './BlockRenderer'
 import { Icone } from './Icones'
 import type { NomIcone } from './Icones'
 import { estGenerateurMigre, generatorLink } from '../../lib/generatorLink'
+import { avecDepuis, idExercice, type Depuis } from '../../lib/retourGenerateur'
 import { useReglagesLecture } from '../../lib/reglagesLecture'
 import { arreter, lire, useLecture, voixDisponible } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
@@ -119,7 +120,7 @@ export function ContenuEtape({
             </div>
           )}
           {entrainements.map((b, j) => (
-            <CarteAToi key={j} bloc={b} />
+            <CarteAToi key={j} bloc={b} depuis="point" />
           ))}
         </div>
       )}
@@ -144,7 +145,7 @@ export function ColonneDroite({ blocks, ouvrirPanneau }: { blocks: Block[]; ouvr
         <CarteVideo key={`v${i}`} bloc={b} ouvrir={() => ouvrirPanneau({ type: 'video', bloc: b })} repere={rangBloc(b)} />
       ))}
       {entrainements.map((b, i) => (
-        <CarteAToi key={`e${i}`} bloc={b} compacte />
+        <CarteAToi key={`e${i}`} bloc={b} compacte depuis="point" />
       ))}
     </>
   )
@@ -522,9 +523,11 @@ function CarteVideo({ bloc, ouvrir, repere }: { bloc: BlocVideo; ouvrir: () => v
   )
 }
 
-/** Carte « À toi » : renvoie vers le générateur d'exercices de l'étape. */
-export function CarteAToi({ bloc, compacte, avecCompetences }: { bloc: BlocEntrainement; compacte?: boolean; avecCompetences?: boolean }) {
-  const href = generatorLink(bloc.chantier, bloc.generatorId)
+/** Carte « À toi » : renvoie vers le générateur d'exercices de l'étape.
+ * `depuis` : origine passée au générateur (`?depuis=`, voir `lib/retourGenerateur.ts`) — son « ‹ » propose alors de
+ * revenir ici ; `data-exercice` : la carte ramenée à l'écran au retour ; `ancre` : `id="exercice-<id>"` (liste). */
+export function CarteAToi({ bloc, compacte, avecCompetences, depuis, ancre }: { bloc: BlocEntrainement; compacte?: boolean; avecCompetences?: boolean; depuis?: Depuis; ancre?: boolean }) {
+  const href = avecDepuis(generatorLink(bloc.chantier, bloc.generatorId), depuis)
   const migre = estGenerateurMigre(bloc.chantier, bloc.generatorId)
   const libelle = (
     <>
@@ -532,7 +535,7 @@ export function CarteAToi({ bloc, compacte, avecCompetences }: { bloc: BlocEntra
     </>
   )
   return (
-    <div className="carte-atoi">
+    <div className="carte-atoi" data-exercice={bloc.generatorId} id={ancre ? idExercice(bloc.generatorId) : undefined}>
       <p className="etiquette">
         <Icone nom="cible" taille={16} />
         À toi

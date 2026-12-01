@@ -148,6 +148,116 @@
   white-space: nowrap;
 }
 
+/* « ‹ » à deux choix (01/12/2026, `RetourAChoix` de `BarreGenerateur`) : rendu par portail dans `.entrainement`.
+ * ≥ 640 px : popover ancré sous le bouton (`--menu-top/-left`, posés en JS) ; téléphone : feuille du bas sur un voile,
+ * au-dessus de la barre fixe [Aide][Valider] (z-index 400). Choix ≥ 56 px, jetons du site. */
+.entrainement .gen-barre-retour[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.entrainement .gen-retour-menu {
+  position: fixed;
+  z-index: 1000;
+  top: var(--menu-top, 68px);
+  left: var(--menu-left, 16px);
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(24, 36, 48, 0.18);
+}
+
+.entrainement .gen-retour-voile {
+  display: none;
+}
+
+.entrainement .gen-retour-titre {
+  margin: 0 4px 2px;
+  font: 600 calc(14px * var(--g-ui, 1))/1.3 var(--sans);
+  color: var(--ink-soft);
+}
+
+.entrainement .gen-retour-choix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px 8px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entrainement .gen-retour-choix-1 {
+  border: 2px solid var(--accent);
+}
+
+.entrainement .gen-retour-choix:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.entrainement .gen-retour-choix:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.entrainement .gen-retour-texte {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.entrainement .gen-retour-libelle {
+  font: 700 calc(16px * var(--g-ui, 1))/1.3 var(--sans);
+  color: var(--ink);
+}
+
+.entrainement .gen-retour-detail {
+  font: 500 calc(13.5px * var(--g-ui, 1))/1.35 var(--sans);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.entrainement .gen-retour-fleche {
+  flex: none;
+  font: 600 22px/1 var(--sans);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 639px) {
+  .entrainement .gen-retour-voile {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(12, 18, 24, 0.45);
+  }
+
+  .entrainement .gen-retour-menu {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 28px rgba(24, 36, 48, 0.2);
+  }
+}
+
 /* Vidéo explicative : sous la barre, cible de 44 px. */
 .entrainement .video-generateur-lien {
   min-height: 44px;

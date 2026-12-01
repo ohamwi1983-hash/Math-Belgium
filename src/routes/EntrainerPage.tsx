@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { LEVELS, findChapter } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
@@ -8,6 +8,7 @@ import { anneeDeDepart } from '../lib/anneeAccueil'
 import { lireDernieresEtapes } from '../lib/parcoursChapitre'
 import { EVENEMENT_SUIVI, lireEssais } from '../lib/suiviEssais'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
+import { avecDepuis, exerciceDeLEtat, idExercice, useRamenerExercice } from '../lib/retourGenerateur'
 import { estChapitreFonctionnel } from '../lib/chapitresFonctionnels'
 import { LIBELLE_ETAT_GENERATEUR, etatGenerateur, trierParEtat, type EtatGenerateur } from '../lib/guideEleve'
 import { IconeEleve } from '../components/eleve/IconesEleve'
@@ -69,9 +70,16 @@ function chapitreDeDepart(params: URLSearchParams): ChapterContent {
 export function EntrainerPage() {
   usePageNonIndexee('M’entraîner')
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
   const [chapitre, setChapitre] = useState<ChapterContent>(() => chapitreDeDepart(params))
   const [feuille, setFeuille] = useState<Feuille>('rapide')
-  const [tout, setTout] = useState(false)
+  // Retour depuis un générateur (« ‹ » → « Retour à la liste des exercices », état `{ exercice }`) : liste dépliée
+  // si ce générateur est au-delà des 6 premiers, puis sa ligne ramenée à l'écran (`useRamenerExercice`).
+  const [tout, setTout] = useState(() => {
+    const id = exerciceDeLEtat(location.state)
+    return !!id && trierParEtat(generateursDuChapitre(chapitreDeDepart(params), lireEssais())).findIndex((l) => l.id === id) >= VISIBLES
+  })
+  useRamenerExercice()
   const [essais, setEssais] = useState(lireEssais)
 
   // Essais faits dans un autre onglet (ou au retour d'un générateur) : relus.
@@ -200,9 +208,9 @@ export function EntrainerPage() {
                 )
                 const lien = generatorLink(g.chantier, g.id)
                 return (
-                  <li key={g.id}>
+                  <li key={g.id} id={idExercice(g.id)} data-exercice={g.id}>
                     {estGenerateurMigre(g.chantier, g.id) ? (
-                      <Link className="ge-ent-gen" to={lien}>
+                      <Link className="ge-ent-gen" to={avecDepuis(lien, 'entrainer')}>
                         {contenu}
                       </Link>
                     ) : (

@@ -26,6 +26,7 @@ import { BoutonLecture } from '../lecture/BoutonLecture'
 import { EcouterEtape } from '../lecture/BoutonEcouter'
 import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
 import { HoteMotsDuCours } from './MotsDuCours'
+import { useRamenerExercice } from '../../lib/retourGenerateur'
 import { clePoint, ecouterPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises } from '../../lib/pasCompris'
 
 /** « Avant de commencer : qu'est-ce qu'un vecteur ? » → « Qu'est-ce qu'un vecteur ? » (le bouton
@@ -149,6 +150,10 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   useEffect(() => {
     if (etape) ouvrir(etape.id)
   }, [etape, ouvrir])
+
+  // Retour depuis un générateur par son « ‹ » (liste des exercices ou point du cours, état `{ exercice }`) : la carte
+  // de ce générateur est ramenée à l'écran et entourée brièvement — après le `scrollTo(0, 0)` ci-dessus.
+  useRamenerExercice()
 
   // Changement de point : le panneau se ferme.
   useEffect(() => {
@@ -493,6 +498,10 @@ function EntrainerVue({ chapter, aller }: { chapter: ChapterContent; aller: Alle
   const parEtape = chapter.sections
     .map((s) => ({ s, cartes: s.blocks.filter((b): b is BlocEntrainement => b.kind === 'entrainement') }))
     .filter((x) => x.cartes.length > 0)
+  // `id="exercice-<id>"` sur la PREMIÈRE carte d'un générateur seulement (un id est unique ; le même générateur
+  // peut servir dans deux points). Retour depuis le générateur : voir `useRamenerExercice` (`ChapterPage`).
+  const vus = new Set<string>()
+  const premiere = (id: string) => (vus.has(id) ? false : (vus.add(id), true))
   return (
     <div id="panneau-entrainer" className="parcours-entrainer no-export" role="tabpanel" aria-label="S'entraîner">
       <ExerciseGeneratorSection chapter={chapter} />
@@ -507,14 +516,14 @@ function EntrainerVue({ chapter, aller }: { chapter: ChapterContent; aller: Alle
                 </LienVue>
               </p>
               {cartes.map((b, i) => (
-                <CarteAToi key={i} bloc={b} compacte avecCompetences />
+                <CarteAToi key={i} bloc={b} compacte avecCompetences depuis="exercices" ancre={premiere(b.generatorId)} />
               ))}
             </div>
           ))}
           {chapter.recap.entrainement && (
             <div className="entrainer-groupe">
               <p className="entrainer-etape">Tout le chapitre</p>
-              <CarteAToi bloc={chapter.recap.entrainement} compacte avecCompetences />
+              <CarteAToi bloc={chapter.recap.entrainement} compacte avecCompetences depuis="exercices" ancre={premiere(chapter.recap.entrainement.generatorId)} />
             </div>
           )}
         </section>

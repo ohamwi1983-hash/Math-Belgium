@@ -1,9 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { findChapter, trouverSectionGenerateur } from '../content/chaptersIndex'
 import { ENTRAINEMENT_REGISTRY, LEVEL_LABELS } from '../entrainement/registry'
 import { LienVideoGenerateur } from '../entrainement/components/LienVideoGenerateur'
-import { BarreGenerateur } from '../entrainement/components/BarreGenerateur'
+import { BarreGenerateur, type ChoixRetour } from '../entrainement/components/BarreGenerateur'
+import { lireDepuis, type EtatRetourExercice } from '../lib/retourGenerateur'
 import { CadreActions } from '../entrainement/components/CadreActions'
 import { JeBloque } from '../entrainement/components/JeBloque'
 import { EcouterAides } from '../entrainement/components/EcouterAides'
@@ -35,6 +36,7 @@ import { libelleChapitre, useOrdreChapitres } from '../lib/ordreChapitres'
  * (`ProgressionPuces`, « Ce qu'on sait déjà », `EnTeteExercice`). Aucun générateur n'est réécrit. */
 export function EntrainementPage() {
   const { chantier, generatorId } = useParams<{ chantier: string; generatorId: string }>()
+  const location = useLocation()
   const entry = generatorId ? ENTRAINEMENT_REGISTRY[generatorId] : undefined
   const racineRef = useRef<HTMLDivElement>(null)
   // Magasin du cadre (segments publiés par `ProgressionPuces`, retirés quand elle se démonte).
@@ -126,6 +128,33 @@ export function EntrainementPage() {
   const lienChapitre = `/${entry.chantier}/${entry.chapitreSlug}${section ? `#${section.id}` : ''}`
   const libelleRetour = `Retour ${section ? `à « ${section.title} »` : `au chapitre « ${entry.chapitreTitle} »`}`
 
+  // « ‹ » à deux choix (demande du professeur du 01/12/2026, `lib/retourGenerateur.ts`) : l'origine `?depuis=` dit
+  // d'où vient l'élève ; chaque choix ramène la carte de CE générateur à l'écran (état `{ exercice }`). Sans origine :
+  // lien d'avant, vers le point du cours.
+  const depuis = lireDepuis(location.search)
+  const etatRetour: EtatRetourExercice = { exercice: generatorId ?? '' }
+  const versPoint: ChoixRetour = {
+    to: lienChapitre,
+    state: etatRetour,
+    libelle: section?.number ? `${depuis === 'point' ? 'Retour au' : 'Aller au'} point ${section.number} du cours` : 'Aller au cours du chapitre',
+    detail: section ? section.title : entry.chapitreTitle,
+  }
+  const versListe: ChoixRetour =
+    depuis === 'entrainer'
+      ? {
+          to: `/entrainer?niveau=${encodeURIComponent(entry.chantier)}&chapitre=${encodeURIComponent(entry.chapitreSlug)}`,
+          state: etatRetour,
+          libelle: 'Retour à la liste des exercices',
+          detail: 'M’entraîner',
+        }
+      : {
+          to: `/${entry.chantier}/${entry.chapitreSlug}#entrainer`,
+          state: etatRetour,
+          libelle: depuis === 'point' ? 'Voir la liste des exercices' : 'Retour à la liste des exercices',
+          detail: `Exercices du chapitre « ${entry.chapitreTitle} »`,
+        }
+  const choixRetour = depuis === null ? undefined : depuis === 'point' ? [versPoint, versListe] : [versListe, versPoint]
+
   return (
     <CadreGenerateurContext.Provider value={store}>
       <SuiviEssaiContext.Provider value={noterSansPuces}>
@@ -134,6 +163,7 @@ export function EntrainementPage() {
         <BarreGenerateur
           lienChapitre={lienChapitre}
           libelleRetour={libelleRetour}
+          choix={choixRetour}
           contexte={`${LEVEL_LABELS[entry.chantier] ?? entry.chantier} · ${entry.chapitreTitle}`}
         />
         {/* Ligne du chapitre IMPRIMÉE : les générateurs écrivent « Chapitre n — Titre » (numéro du site) dans

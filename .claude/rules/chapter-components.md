@@ -1065,6 +1065,26 @@ partagé ; contenu, aides, tentatives et vérification inchangés, `SelecteurVar
 - `EntrainementPage` : `BarreGenerateur` (barre d'une ligne : retour ≥ 44 px vers la section,
   « niveau · chapitre », segments, « Étape n / N ») à la place de `SiteHeader` + fil d'Ariane + lien
   retour ; le `<h1>` du générateur reste (18 px), surtitre et ligne chapitre masqués à l'écran.
+- **« ‹ » à deux choix** (demande du professeur du 01/12/2026, `lib/retourGenerateur.ts`) : l'origine voyage dans
+  l'adresse du générateur, `?depuis=exercices` (cartes « À toi » de l'onglet `#entrainer`, `EntrainerVue`),
+  `?depuis=entrainer` (lignes de `/entrainer`), `?depuis=point` (carte « À toi » de l'étape — `ContenuEtape` /
+  `ColonneDroite` — et liens de `FinEtape`) — `avecDepuis` sur les liens INTERNES seulement (prop `depuis` de
+  `CarteAToi` / `LienGenerateur` ; `nouvelOnglet` du panneau « Je n'ai pas compris » : jamais) ; survit au
+  rechargement. Origine connue → `BarreGenerateur` rend `RetourAChoix` : « ‹ » = bouton (`aria-haspopup="dialog"`,
+  `aria-expanded`), petit dialogue « Où veux-tu aller ? » à DEUX liens ≥ 56 px — exercices / entrainer : « Retour à la
+  liste des exercices » (chapitre `#entrainer`, ou `/entrainer?niveau=&chapitre=`) puis « Aller au point n du cours »
+  (`#sectionId` ; « Aller au cours du chapitre » pour le quiz de fin) ; point : « Retour au point n du cours » puis
+  « Voir la liste des exercices ». Popover ancré sous le bouton ≥ 640 px, feuille du bas + voile sur téléphone ; rendu
+  par PORTAIL dans `.entrainement` (la barre collante, z-index 300, est un contexte d'empilement : la feuille passerait
+  sous la barre fixe [Aide][Valider]) ; focus sur le premier choix, Tab tourne, Échap / clic à côté ferment et rendent
+  le focus. Sans origine (lien direct, QR, plan, panneau « pas compris ») : lien d'avant vers le point. Chaque choix
+  pose l'état `{ exercice: id }` : `useRamenerExercice` (`ChapterPage`, après son `scrollTo(0, 0)` ; `EntrainerPage`,
+  qui déplie « Voir les n autres » si besoin) ramène au milieu de l'écran la première carte VISIBLE `[data-exercice=id]`
+  (la carte « À toi » existe dans le corps de l'étape ET dans la colonne de droite), l'entoure 2,4 s
+  (`data-exercice-repere`, `lib/retourExercice.css`, sans pulsation si animations réduites) et donne le focus à son
+  lien. Ancre stable `id="exercice-<id>"` sur la première carte d'un générateur de `#entrainer` et sur les lignes de
+  `/entrainer`. « Revoir le cours du point k » de `FinExercice` inchangé. Test : `scripts/verif-espace/verif-retour-generateur.mjs
+  dist [captures]` (iPhone 13 / 1 280 px, clair / sombre : 300 vérifications).
 - `components/cadreGenerateur.ts` : magasin externe (`useSyncExternalStore`). `ProgressionPuces`
   y PUBLIE ses segments et son `onSegmentClick` (ne dessine plus rien sur place dans ce cadre) ; la
   barre, `PanneauRappels` et `EnTeteExercice` s'y abonnent. Publier ne re-rend jamais le générateur.
