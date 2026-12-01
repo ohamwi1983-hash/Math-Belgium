@@ -61,6 +61,10 @@
 @media (max-width: 400px) {
   .entrainement .gen-barre { column-gap: 8px; }
 }
+/* Générateur projeté en classe (`?projection=1`, iframe de la projection) : ni « ‹ » ni « Aa » dans la barre. */
+.entrainement .gen-barre.gen-barre-projection {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
 
 /* ---------- Plus de majuscules d'insistance : le gras les remplace (`TexteInsistance`) ---------- */
 .entrainement strong.insistance {

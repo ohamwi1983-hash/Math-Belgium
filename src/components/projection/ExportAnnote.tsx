@@ -66,7 +66,7 @@ function texteResume(r: { diapos: number; blanches: number; exercices?: number }
   const morceaux: string[] = []
   if (r.diapos) morceaux.push(`${r.diapos} diapo${r.diapos > 1 ? 's' : ''} annotée${r.diapos > 1 ? 's' : ''}`)
   if (r.blanches) morceaux.push(`${r.blanches} page${r.blanches > 1 ? 's' : ''} blanche${r.blanches > 1 ? 's' : ''}`)
-  if (r.exercices) morceaux.push(`${r.exercices} exercice${r.exercices > 1 ? 's' : ''} au tableau`)
+  if (r.exercices) morceaux.push(`${r.exercices} page${r.exercices > 1 ? 's' : ''} d’exercice du générateur`)
   return morceaux.length ? morceaux.join(' · ') : 'Aucune annotation pour l’instant'
 }
 

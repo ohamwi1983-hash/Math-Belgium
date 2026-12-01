@@ -6,7 +6,7 @@ import { cleDiapo, clePageBlanche, nouvellePageBlanche } from '../../lib/project
 import type { ElementAnnotation, FondBlanc, PageBlanche, Trait, VueRepere } from '../../lib/projection/annotations'
 import type { VueEspace } from '../../lib/projection/vueEspace'
 import { vueDe } from '../../lib/projection/vue'
-import { clePageExercice } from '../../lib/projection/exerciceTableau'
+import { clePageDe } from '../../lib/projection/exerciceTableau'
 import type { PageExercice } from '../../lib/projection/exerciceTableau'
 
 /** État PARTAGÉ entre la fenêtre des diapos et celle du professeur (mode deux écrans). */
@@ -26,9 +26,10 @@ export interface EtatProjection {
   vues: Record<string, string>
   /** Diapo d'atelier en plein écran (l'atelier seul occupe tout l'écran) ; retombe à faux en changeant de diapo. */
   atelierPlein: boolean
-  /** « Projeter un exercice » (P1) : pages d'exercice tirées depuis une diapo « S'entraîner », par clé de diapo, dans l'ordre. */
+  /** « Projeter un exercice » : exercices du générateur projetés depuis une diapo « S'entraîner », par clé de diapo, dans l'ordre. */
   exercices: Record<string, PageExercice[]>
-  /** Page d'exercice affichée par-dessus la diapo courante (id), null = la diapo. Retombe à null en changeant de diapo. */
+  /** Générateur ouvert par-dessus la diapo courante (id de l'exercice), null = la diapo. Retombe à null en changeant de
+   * diapo ; l'écran blanc le cache sans le fermer (le générateur garde sa saisie, on le retrouve en rallumant). */
   exercice: string | null
 }
 
@@ -59,17 +60,22 @@ export function pageBlancheCourante(e: EtatProjection, diapos: Diapo[]): PageBla
   return liste.find((p) => p.id === e.vues[cle]) ?? liste[liste.length - 1] ?? null
 }
 
-/** Page d'exercice affichée par-dessus la diapo (null : la diapo ou l'écran blanc). */
-export function pageExerciceCourante(e: EtatProjection, diapos: Diapo[]): PageExercice | null {
+/** Exercice du générateur ouvert sur la diapo courante, même caché par l'écran blanc (null : aucun). */
+export function pageExerciceOuverte(e: EtatProjection, diapos: Diapo[]): PageExercice | null {
   if (!e.exercice) return null
   const cle = diapos[e.index]?.cle
   return (cle && e.exercices[cle]?.find((p) => p.id === e.exercice)) || null
 }
 
+/** Exercice du générateur affiché par-dessus la diapo (null : la diapo ou l'écran blanc). */
+export function pageExerciceCourante(e: EtatProjection, diapos: Diapo[]): PageExercice | null {
+  return e.blanc ? null : pageExerciceOuverte(e, diapos)
+}
+
 /** Clé de la page d'annotations affichée : la page blanche ouverte, sinon la diapo. */
 export function clePageCourante(e: EtatProjection, diapos: Diapo[]): string {
   const x = pageExerciceCourante(e, diapos)
-  if (x) return clePageExercice(x.id, x.page)
+  if (x) return clePageDe(x)
   const p = pageBlancheCourante(e, diapos)
   if (p) return clePageBlanche(p.id)
   return cleDiapo(diapos[e.index]?.cle ?? String(e.index))
@@ -162,8 +168,8 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       // referme quand on la quitte (→ ← gardent leur rôle : diapo suivante / précédente).
       if (apres.index !== avant.index && apres.atelierPlein) apres = { ...apres, atelierPlein: false }
       if (apres.index !== avant.index && apres.blanc && avant.blanc) apres = { ...apres, blanc: false }
-      // Page d'exercice (P1) : rattachée à sa diapo, refermée en la quittant ; l'écran blanc la remplace.
-      if (apres.exercice && (apres.index !== avant.index || (apres.blanc && !avant.blanc))) apres = { ...apres, exercice: null }
+      // Générateur projeté : rattaché à sa diapo, refermé en la quittant (l'écran blanc le cache seulement).
+      if (apres.exercice && apres.index !== avant.index) apres = { ...apres, exercice: null }
       actif.current = true
       etatRef.current = apres
       setEtat(apres)
@@ -321,7 +327,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
   const lancerMinuteur = useCallback((duree: number) => appliquer((e) => ({ ...e, minuteur: { duree, fin: Date.now() + duree * 1000 } })), [appliquer])
   const basculerAtelierPlein = useCallback((plein?: boolean) => appliquer((e) => ((plein ?? !e.atelierPlein) === e.atelierPlein ? e : { ...e, atelierPlein: plein ?? !e.atelierPlein })), [appliquer])
   const arreterMinuteur = useCallback(() => appliquer((e) => ({ ...e, minuteur: { ...e.minuteur, fin: null } })), [appliquer])
-  /** P1 : projette une nouvelle page d'exercice (ajoutée à la fin de la liste de la diapo courante). */
+  /** Projette un nouvel exercice du générateur (ajouté à la fin de la liste de la diapo courante). */
   const ouvrirExercice = useCallback(
     (p: PageExercice) =>
       appliquer((e) => {
@@ -331,14 +337,14 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       }),
     [appliquer, diapos],
   )
-  /** P1 : affiche une page d'exercice déjà tirée de cette diapo (id), ou referme l'exercice (null). */
+  /** Rouvre un exercice de cette diapo (id), ou referme le générateur (null). */
   const afficherExercice = useCallback((id: string | null) => appliquer((e) => (e.exercice === id ? e : { ...e, exercice: id, blanc: id ? false : e.blanc })), [appliquer])
-  /** P1 : modifie la page d'exercice affichée (ligne du corrigé, réponse, minuteur « Laisser chercher »). */
+  /** Modifie l'exercice ouvert (écran affiché du générateur, exercice en cours, taille au tableau). */
   const majExercice = useCallback(
     (f: (p: PageExercice) => PageExercice) =>
       appliquer((e) => {
         const cle = diapos[e.index]?.cle
-        const courante = pageExerciceCourante(e, diapos)
+        const courante = pageExerciceOuverte(e, diapos)
         if (!cle || !courante) return e
         const nouvelle = f(courante)
         if (nouvelle === courante) return e
@@ -386,6 +392,8 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     majExercice,
     oublierExercices,
     pageExercice: () => pageExerciceCourante(etat, diapos),
+    /** Exercice ouvert, même caché par l'écran blanc (le générateur reste monté). */
+    pageExerciceOuverte: () => pageExerciceOuverte(etat, diapos),
     /** Pages d'exercice de la diapo affichée, dans l'ordre. */
     pagesExercice: () => etat.exercices[diapos[etat.index]?.cle ?? ''] ?? [],
     envoyer,

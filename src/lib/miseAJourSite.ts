@@ -34,7 +34,9 @@ let enAttente = false
 let ouverte = 0
 
 function enProjection(): boolean {
-  return /\/projeter\/?$/.test(location.pathname)
+  // Page de projection, ou générateur projeté dans son iframe (`?projection=1`, « Projeter un exercice ») : un
+  // rechargement effacerait la saisie de la classe.
+  return /\/projeter\/?$/.test(location.pathname) || new URLSearchParams(location.search).get('projection') === '1' || document.documentElement.hasAttribute('data-projection-generateur')
 }
 
 /** Appelé quand un nouveau service worker a pris la main. */

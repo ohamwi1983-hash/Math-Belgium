@@ -41,6 +41,10 @@ export function EntrainementPage() {
   const racineRef = useRef<HTMLDivElement>(null)
   // Magasin du cadre (segments publiés par `ProgressionPuces`, retirés quand elle se démonte).
   const [store] = useState(creerStoreCadre)
+  // Générateur projeté en classe (`?projection=1`, iframe de la projection) : ce qui n'a rien à faire au tableau est
+  // masqué (retour, « Aa », liens hors du générateur), l'écran affiché est signalé à la projection, rien n'est noté
+  // dans « Ma progression » (ce n'est pas l'essai d'un élève). Voir `projectionGenerateur.ts`.
+  const enProjection = new URLSearchParams(location.search).get('projection') === '1'
 
   const Component = useMemo(() => (entry ? lazy(entry.importComponent) : null), [entry])
 
@@ -55,11 +59,11 @@ export function EntrainementPage() {
     () =>
       generatorId && entry
         ? observerProgression((ecrans) => {
-            noterEssai(generatorId, ecrans)
+            if (!enProjection) noterEssai(generatorId, ecrans)
             setFin(ecrans)
           })
         : null,
-    [generatorId, entry],
+    [generatorId, entry, enProjection],
   )
   useEffect(() => setFin(null), [generatorId])
   useEffect(() => {
@@ -80,10 +84,25 @@ export function EntrainementPage() {
   const signalerVerdict = useCallback((revele: boolean) => observateur?.verdict(revele), [observateur])
   const noterSansPuces = useCallback<NoterEssai>(
     (ecrans, variante) => {
-      if (generatorId && entry) noterEssai(generatorId, ecransDepuisPuces(ecrans), variante)
+      if (generatorId && entry && !enProjection) noterEssai(generatorId, ecransDepuisPuces(ecrans), variante)
     },
-    [generatorId, entry],
+    [generatorId, entry, enProjection],
   )
+  // Mode projection : module chargé à la demande (rien de plus dans le paquet principal pour un élève).
+  const tourRef = useRef(tour)
+  tourRef.current = tour
+  useEffect(() => {
+    if (!enProjection) return
+    let vivant = true
+    let arreter: (() => void) | undefined
+    void import('../entrainement/components/projectionGenerateur').then((m) => {
+      if (vivant) arreter = m.brancherProjection(store, racineRef, () => tourRef.current)
+    })
+    return () => {
+      vivant = false
+      arreter?.()
+    }
+  }, [enProjection, store])
 
   // Confort de lecture (lot G) : un réglage changé (attributs `data-*` de <html> : taille, police…), une
   // police chargée, ou le panneau « Aa » ouvert sur ordinateur (classe `lecture-panneau-ouvert` : page
@@ -164,6 +183,7 @@ export function EntrainementPage() {
           lienChapitre={lienChapitre}
           libelleRetour={libelleRetour}
           choix={choixRetour}
+          projection={enProjection}
           contexte={`${LEVEL_LABELS[entry.chantier] ?? entry.chantier} · ${entry.chapitreTitle}`}
         />
         {/* Ligne du chapitre IMPRIMÉE : les générateurs écrivent « Chapitre n — Titre » (numéro du site) dans
@@ -188,6 +208,7 @@ export function EntrainementPage() {
             lienCours={lienChapitre}
             lienProgression={`/suivi?niveau=${encodeURIComponent(entry.chantier)}&chapitre=${encodeURIComponent(entry.chapitreSlug)}`}
             relancer={() => setTour((t) => t + 1)}
+            sansLiens={enProjection}
           />
         )}
         <CadreActions racineRef={racineRef} />

@@ -904,39 +904,63 @@ largeur), vidéo sans identifiant, deux écrans (lecture sur l'écran cliqué) ;
 PowerPoint (4e ch. 1 § 1) : 25 diapos comme à l'écran, une image chacune, liens cliquables YouTube et
 générateurs, atelier exporté en disposition `cote`.
 
-**Outils par-dessus — exercice au tableau, vidéo, points de participation** (chantier O, maquettes P1, P5, P6 validées
+**Outils par-dessus — exercice au tableau (le vrai générateur depuis le 01/12/2026), vidéo, points de participation** (chantier O, maquettes P1, P5, P6 validées
 le 28/11/2026 ; vérifications : `scripts/verif-projection/` — `outils-o.mjs` + `outils-o-p5.mjs` + `outils-o-p6.mjs`,
-`purs-o.test.ts`, `sonde-exercices.ts`). Tout le code est dans le morceau chargé à la demande de la projection (le paquet
+`purs-o.test.ts`). Tout le code est dans le morceau chargé à la demande de la projection (le paquet
 principal n'a pas bougé) ; rien n'est envoyé au serveur.
-- **P1 « Projeter un exercice »** (`ExerciceTableau.tsx`, `lib/projection/exerciceTableau.ts`, `exercice-tableau.css`) :
-  bouton à côté de « Ouvrir le générateur ↗ » (diapo « S'entraîner », mode direct, `ContexteExerciceTableau` fourni par
-  la page de projection) SEULEMENT pour un générateur de CE site (`estGenerateurMigre`) qui a un adaptateur papier : le
-  registre `lib/evaluationAdapterRegistry.ts` (≈ 2,3 Mo, le même que les feuilles et évaluations) est chargé par
-  `import()` quand une telle diapo est affichée (ou une page d'exercice à montrer) — le bouton apparaît quand il est là.
-  L'exercice s'ouvre PAR-DESSUS la diapo (pas de nouvelle diapo dans la liste), comme une page blanche :
-  `EtatProjection.exercices[cléDiapo]` (`PageExercice` : `gen`, `code` 6 caractères de `codeExercice.ts` = graine +
-  variante, `n`, `pas`, `page`, `reponse`, `chercher`) et `exercice` (id affiché, retombe à null en changeant de diapo ou
-  à l'écran blanc) ; partagé entre fenêtres par l'état, conservé (`DonneesAnnotations.exercices`, lecture tolérante),
-  effacé par « Nouvelle séance ». Chaque fenêtre et l'export RETIRENT la même instance par le code (`genererAvecCode`).
-  Une seule source : énoncé papier (`enoncePapier`, sinon `construireEnonce`), corrigé « comme au tableau »
-  (`correctionDetaillee`, sinon `construireCorrection`), réponse brève. Rendu DANS la scène (filmé, photographié,
-  annotable) : énoncé en très grand (forme « texte + une formule » : titre 40 px et formule à 72 px, sinon paragraphe
-  34 px ajusté jusqu'à × 0,55, figure SVG de l'énoncé, questions a), b)…), pied « Exercice 2 · type ». Corrigé : une
-  ligne = une `EtapeCorrection` (étiquette | texte, chaîne de calcul alignée sur « = » par `decouperLigneCalcul`, figure),
-  la ligne en cours en orange, les suivantes en traits gris SANS changer la mise en page ; les lignes sont réparties sur
-  des PAGES de corrigé mesurées (`decouperCorrige`, page 1 sous l'énoncé rappelé) — la page de la ligne montrée est posée
-  dans l'état (`page`) par la fenêtre qui avance. Annotations par page : `x:<id>` (énoncé), `x:<id>:<k>` (page k du
-  corrigé). Petite barre en haut à gauche (place et style de celle de l'écran blanc, masquée avec la barre du bas ;
-  pictogrammes seuls sous 1 100 px et dans la vue du professeur) : Revenir à la diapo (Échap, après avoir rangé le
-  stylo), Montrer / Cacher la réponse, Corrigé ligne par ligne (« Corrigé 3 / 7 » ; → Espace Entrée clic = ligne
-  suivante, ← précédente), Un autre du même type (page vierge n + 1, l'autre reste), Type ▾ (variantes non retirées du
-  catalogue ; un premier tirage choisit une variante au hasard pour que « du même type » ait un sens), Laisser chercher
-  1 / 2 / 3 / 5 min (petit minuteur en haut à droite, fond à moitié transparent, rouge clignotant à 0:00, sans son),
-  ‹ n / N ›. Un écran : la réponse n'existe nulle part avant « Montrer la réponse ». Vue du professeur : « Pour toi
-  seul » (cadre mauve : réponse + corrigé complet, ✓ / ● au tableau) remplace Suivante / Notes, « Laisser chercher »,
-  gros bouton « Ligne suivante (4 / 7) ». Export annoté : après la diapo et ses pages blanches, l'énoncé puis les pages
-  du corrigé jusqu'à la plus loin montrée ou annotée (`exportPptx.tsx`, genre `exercice`, notes « Exercice 6gen9 n° 1 —
-  corrigé — après « Équations exponentielles » » + réponse) ; elles comptent dans le résumé et la boîte « Quitter ».
+- **« Projeter un exercice » = le VRAI générateur** (décision du professeur du 01/12/2026, « Remplacer » : la version
+  papier P1 du 28/11/2026 — énoncé en grand, corrigé ligne par ligne, « Montrer la réponse », « Laisser chercher », registre
+  des adaptateurs chargé à la demande — est RETIRÉE ; `ExerciceTableau.tsx`, `lib/projection/exerciceTableau.ts` (pur),
+  `exercice-tableau.css`, côté générateur `entrainement/components/projectionGenerateur.ts`) :
+  - **Bouton** à côté de « Ouvrir le générateur ↗ » (diapo « S'entraîner », mode direct, `ContexteExerciceTableau`) pour TOUT
+    générateur de CE site (`estGenerateurMigre`), jamais pour un générateur resté chez plateforme-maths. Il ouvre le
+    générateur PAR-DESSUS la diapo, dans la scène (pas de nouvelle diapo dans la liste) : `EtatProjection.exercices[cléDiapo]`
+    (`PageExercice` : `id`, `gen`, `n`, `essai`, `etape`, `total`, `taille`) + `exercice` (id ouvert ; retombe à null en
+    changeant de diapo ; l'écran blanc le CACHE sans le fermer — `pageExerciceOuverte` vs `pageExerciceCourante` —, la saisie
+    reste). Échap (après avoir rangé le stylo, et aussi depuis l'iframe hors dialogue du générateur) ou « Fermer » referme.
+    → / Espace / clic ne changent pas de diapo tant qu'il est ouvert. Conservé (`DonneesAnnotations.exercices`), effacé par
+    « Nouvelle séance ».
+  - **Iframe de même origine** vers la route réelle `/entrainement/<niveau>/<id>?projection=1` (`SceneGenerateur`) : on fait
+    l'exercice comme un élève (saisie, Aide, Je bloque, Valider, écrans, corrigé du générateur). `EntrainementPage` lit
+    `projection=1` : pas de « ‹ » ni de « Aa » dans `BarreGenerateur` (prop `projection`, grille `.gen-barre-projection` de
+    `confortLecture.css`), pas de « Revoir le cours » / « Voir ma progression » dans `FinExercice` (`sansLiens`), rien noté
+    dans « Ma progression » ; puis charge À LA DEMANDE `projectionGenerateur.ts` (paquet principal inchangé) : `<html
+    data-projection-generateur>` (les aides de lecture se taisent), thème CLAIR + réglages de lecture du site (attributs de
+    la page seulement, réglages gardés du professeur jamais écrits), et `postMessage` (même origine) de l'écran affiché
+    (« Étape k / n », calcul de `BarreGenerateur`) et de l'exercice en cours (`essai` + 1 : bouton « Nouvel exercice… »
+    touché, puces remises à zéro, appli remontée ; un même geste compté une fois, 1,5 s). En-tête du site, barre du bas, « ? »
+    et visite n'existent déjà pas dans un générateur. Aucun `App*.tsx` touché, `SelecteurVarianteDev` intact. Service
+    worker : `miseAJourSite.ts::enProjection` vaut aussi pour `?projection=1` (jamais de rechargement de l'iframe en séance).
+  - **Lisibilité** : l'iframe est rendue sur 1 280 / k × (720 − bas) / k px puis agrandie ×k (`transform`, pointeurs exacts,
+    figures et champs agrandis avec le texte) ; **A− / A+** dans la petite barre, `TAILLES_GENERATEUR` 100 / 115 / 130 / 150 /
+    175 / 200 %, **130 % d'office** (la taille du dernier exercice de la diapo est reprise). Choix plutôt que la taille du texte
+    du lot G : elle n'agrandit que le texte (figures, champs, boutons restent petits) et s'écrit dans les réglages du site. Le
+    bas de la scène caché par la barre de la projection (56 px réels) est laissé libre : [Aide][Valider] du générateur
+    restent cliquables au-dessus. Le contenu de l'iframe défile s'il dépasse.
+  - **Écrire / manipuler** : un outil de dessin pris (`enDessin` : stylo, surligneur, gomme, formes, compas, texte, copier)
+    → `.exo-generateur.en-dessin` (iframe `pointer-events: none`, focus rendu à la projection) : la couche d'annotations capte
+    tout, le générateur ne reçoit rien ; sinon clics et frappe vont au générateur. Petite barre (place et style de celle de
+    l'écran blanc, masquée avec la barre du bas ; pictogrammes seuls sous 1 100 px) : **Fermer** · **Manipuler | Écrire**
+    (l'un ou l'autre pressé ; Échap range le stylo, S le prend) · **A− 130 % A+** · **Un autre exercice** (nouvel exercice,
+    page vierge, l'iframe repart). Barres de la projection : réveillées par la souris près du haut ou du bas du générateur
+    (15 %), pas au milieu (elles se masquent et laissent voir la barre du générateur).
+  - **Pages d'annotation par écran** : `x:<id>` (premier écran du premier exercice), `x:<id>:e<essai>-<écran>` ensuite
+    (`clePageDe`) : l'écran suivant donne une page vierge, l'écran blanc puis retour retrouve les traits (un générateur ne
+    revient jamais à un écran précédent). « Nouvel exercice » du générateur ou « Un autre exercice » → page vierge.
+  - **Deux écrans** : l'état est partagé ; le générateur tourne SEULEMENT dans la fenêtre projetée (celle que voit la classe)
+    — deux générateurs auraient deux saisies différentes montrées comme identiques. Vue du professeur : cadre clair
+    `CadreGenerateurAilleurs` « Le générateur est ouvert sur l'écran de la classe » (exercice n°, étape suivie, « Fermer le
+    générateur »), annotable comme une diapo (traits synchronisés, même page par écran) ; « Au tableau » (générateur, étape) à la
+    place de « Suivante » ; boutons du bas « Fermer le générateur » / « Un autre exercice » ; A− / A+ pilotent l'écran de la classe.
+  - **Séance P1 gardée** : `pageExerciceDepuis` lit une ancienne page (`code`, `pas`…) comme un exercice au premier écran — rien
+    ne casse ; ses traits de l'énoncé (`x:<id>`) partent à l'export, ceux du corrigé (`x:<id>:<k>`) sont ignorés.
+  - **Export annoté** : une page « Exercice du générateur — titre » par écran annoté (fond blanc + titre, traits par-dessus ;
+    pas de capture de l'iframe) — `export-pipeline.md`. Résumé / boîte « Quitter » : « n pages d'exercice du générateur ».
+  - Vérifications (01/12/2026) : `purs-o.test.ts` (clés, lecture tolérante, messages) et `outils-o.mjs` p1 (build de test servi
+    en local, `/4e/fonction-second-degre/projeter`, gen7 : générateur dans la scène sans « ‹ » / « Aa », « Valider » au-dessus de
+    la barre, saisie au clic réel, Valider, stylo sans clic reçu, écran suivant vierge, écran blanc puis traits retrouvés, A+,
+    « Un autre exercice », Échap depuis l'iframe, conservation, export PDF + PowerPoint, ancienne séance P1, deux écrans,
+    1 920 × 1 080 sombre, 1 024 × 768).
 - **P5 « ● Enregistrer »** (`Enregistrement.tsx`, `lib/projection/enregistrement.ts`, `enregistrement.css`) : bouton de
   la barre (et de l'en-tête de la vue du professeur). Boîte : micros de l'appareil (`enumerateDevices` après la première
   autorisation ; dernier choisi gardé `localStorage` `projection:micro`, sinon un micro externe d'après son nom),

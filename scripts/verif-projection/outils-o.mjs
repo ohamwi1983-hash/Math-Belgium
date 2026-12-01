@@ -1,5 +1,6 @@
 /*
- * Vérification Playwright du chantier O de la projection (P1 exercice au tableau, P5 vidéo, P6 participation).
+ * Vérification Playwright du chantier O de la projection (« Projeter un exercice » = le vrai générateur dans la scène,
+ * qui remplace la version papier P1 depuis le 01/12/2026 ; P5 vidéo ; P6 participation).
  * NON importé par l'application. Usage :
  *   NODE_ENV=development npx vite build --config <copie de vite.config.ts, limite du service worker à 16 Mio> --mode test --outDir <build>
  *   node scripts/verif-projection/outils-o.mjs <build> <dossier des captures> [p1,p5,p6]
@@ -112,7 +113,8 @@ async function cibles(page, selecteur, quoi) {
   verifier(petits.length === 0, `${quoi} : cibles ≥ 44 px (${petits.slice(0, 4).join(' ; ')})`)
 }
 
-const URL_P1 = '/6e-6h/fonctions-exponentielles/projeter?etapes=equations&inclure=essentiel,entrainement'
+const URL_P1 = '/4e/fonction-second-degre/projeter?etapes=etudier&inclure=entrainement'
+const CHAPITRE_P1 = '4e/fonction-second-degre'
 
 async function ouvrirProjection(page, url) {
   await page.goto(`${BASE}${url}`, { waitUntil: 'domcontentloaded' })
@@ -122,107 +124,264 @@ async function ouvrirProjection(page, url) {
 
 // ------------------------------------------------------------------------------------------ P1
 
+/** Iframe du générateur projeté, chargée (barre du générateur affichée, mode projection posé). */
+async function cadreGenerateur(page) {
+  await page.waitForSelector('.exo-generateur iframe', { timeout: 20000 })
+  const id = await page.locator('.exo-generateur').getAttribute('data-exercice')
+  let fr = null
+  for (let i = 0; i < 100 && !fr; i++) {
+    const el = await page.$(`.exo-generateur[data-exercice="${id}"] iframe`)
+    fr = el ? await el.contentFrame() : null
+    if (!fr || !fr.url().includes('projection=1')) {
+      fr = null
+      await attendre(page, 200)
+    }
+  }
+  await fr.waitForSelector('.entrainement .gen-barre', { timeout: 30000 })
+  await fr.waitForSelector('html[data-projection-generateur]', { timeout: 10000 })
+  await fr.waitForSelector('.text-input', { timeout: 20000 })
+  await attendre(page, 700)
+  return fr
+}
+
+/** Pixels encrés du canvas du stylo de la scène (page d'annotation affichée). */
+function encre(page, scene = '.projection-scene--principale') {
+  return page.evaluate((s) => {
+    const c = document.querySelector(`${s} canvas.projection-annotations:not(.projection-annotations--fluo):not(.projection-annotations--courbes)`)
+    if (!c) return -1
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+    let n = 0
+    for (let i = 3; i < d.length; i += 16) if (d[i]) n++
+    return n
+  }, scene)
+}
+
+async function trait(page, x0, y0, x1, y1) {
+  await page.mouse.move(x0, y0)
+  await page.mouse.down()
+  for (let i = 1; i <= 14; i++) await page.mouse.move(x0 + ((x1 - x0) * i) / 14, y0 + ((y1 - y0) * i) / 14 + (i % 2) * 6)
+  await page.mouse.up()
+  await attendre(page, 250)
+}
+
+/** Coefficients a, b, c lus dans la formule f(x) = … de l'énoncé (KaTeX), écrits à la belge. */
+async function coefficients(fr) {
+  const tex = await fr.evaluate(() => [...document.querySelectorAll('annotation')].map((a) => a.textContent).find((t) => /f\s*\(\s*x\s*\)\s*=/.test(t)) ?? '')
+  const s = tex.split('=').slice(1).join('=').replace(/\s|\\,|\\;|\\!/g, '').replace(/\{,\}/g, ',').replace(/x\^\{2\}/g, 'x^2')
+  if (!s || /[a-wyz\\(]/i.test(s.replace(/x/g, ''))) return null
+  const r = { a: '0', b: '0', c: '0' }
+  for (const m of s.matchAll(/([+-]?)([^+-]+)/g)) {
+    const signe = m[1] === '-' ? '-' : ''
+    const t = m[2]
+    const coef = (u) => (u === '' ? '1' : u)
+    if (t.endsWith('x^2')) r.a = signe + coef(t.slice(0, -3))
+    else if (t.endsWith('x')) r.b = signe + coef(t.slice(0, -1))
+    else r.c = signe + t
+  }
+  return { ...r, tex }
+}
+
+async function etapeGenerateur(fr) {
+  return (await fr.locator('.gen-barre-etape').innerText().catch(() => '')).replace(/\s+/g, ' ')
+}
+
+/** Passe le premier écran (coefficients justes ; à défaut, trois essais faux puis la suite). */
+async function ecranSuivant(page, fr) {
+  const abc = await coefficients(fr)
+  const champs = fr.locator('.text-input')
+  if (abc) {
+    await champs.nth(0).fill(abc.a)
+    await champs.nth(1).fill(abc.b)
+    await champs.nth(2).fill(abc.c)
+    await fr.locator('button', { hasText: /^\s*Valider/ }).first().click()
+    await attendre(page, 900)
+  }
+  for (let i = 0; i < 5 && /Étape 1 \//.test(await etapeGenerateur(fr)); i++) {
+    const suite = fr.locator('button', { hasText: /Continuer|Écran suivant|Suivant|Étape suivante/ }).first()
+    if (await suite.count()) await suite.click()
+    else {
+      for (let k = 0; k < 3; k++) await champs.nth(k).fill('999').catch(() => {})
+      await fr.locator('button', { hasText: /^\s*Valider/ }).first().click().catch(() => {})
+    }
+    await attendre(page, 900)
+  }
+  return abc
+}
+
 async function p1(browser) {
-  console.log('\n== P1 · exercice au tableau (un écran)')
+  console.log('\n== Projeter un exercice : le vrai générateur (un écran, 1 280 × 720)')
   const { ctx, page, erreurs } = await contexte(browser)
   await ouvrirProjection(page, URL_P1)
   await page.keyboard.press('End')
   await page.waitForSelector('.diapo-entrainement-projeter', { timeout: 30000 })
-  verifier(true, 'bouton « Projeter un exercice » sur la diapo S’entraîner (6gen9, générateur de ce site)')
-  await page.mouse.move(600, 300)
-  await capture(page, 'p1-01-diapo-sentrainer')
+  verifier(true, 'bouton « Projeter un exercice » sur la diapo S’entraîner (gen7, générateur de ce site, sans adaptateur papier requis)')
   const avantIndex = await page.locator('.projection-compteur').innerText()
   await page.locator('.diapo-entrainement-projeter').click()
-  await page.waitForSelector('.exo-page .exo-surtitre', { timeout: 20000 })
-  await attendre(page, 800)
+  const fr = await cadreGenerateur(page)
   verifier((await page.locator('.projection-compteur').innerText()) === avantIndex, 'pas de nouvelle diapo dans la liste (compteur inchangé)')
-  verifier((await page.locator('.exo-reponse').count()) === 0, 'un écran : aucune réponse affichée avant « Montrer la réponse »')
-  const katex = await page.locator('.exo-page .katex-error').count()
-  verifier(katex === 0, 'énoncé : 0 .katex-error')
-  await page.mouse.move(600, 300)
-  await capture(page, 'p1-02-enonce')
-  await debordement(page, 'P1 énoncé 1 280 × 720')
-  await cibles(page, '.exo-barre button, .exo-barre select', 'petite barre de l’exercice')
-  // Laisser chercher 3 min
-  await page.locator('.exo-barre button', { hasText: 'Laisser chercher' }).click()
-  await page.locator('.exo-menu-chercher button', { hasText: '3 min' }).click()
-  await attendre(page, 600)
-  verifier(/^\s*[23]:\d\d/.test(await page.locator('.exo-chercher').innerText()), 'minuteur « Laisser chercher » affiché en haut à droite')
-  // corrigé ligne par ligne : → puis Espace
-  await page.keyboard.press('ArrowRight')
-  await attendre(page, 300)
-  await page.keyboard.press(' ')
-  await attendre(page, 500)
-  const etat = await page.evaluate(() => ({
-    courantes: document.querySelectorAll('.exo-page .exo-ligne--courante').length,
-    passees: document.querySelectorAll('.exo-page .exo-ligne--passee').length,
-    futures: document.querySelectorAll('.exo-page .exo-ligne--future').length,
-    bouton: [...document.querySelectorAll('.exo-barre button')].map((b) => b.textContent).find((t) => /Corrigé/.test(t)),
+  const vu = await fr.evaluate(() => ({
+    retour: document.querySelectorAll('.gen-barre-retour').length,
+    aa: document.querySelectorAll('.gen-barre .btn-lecture').length,
+    entete: document.querySelectorAll('.site-header').length,
+    barreEleve: document.querySelectorAll('.ge-barre').length,
+    theme: document.documentElement.getAttribute('data-theme'),
+    etape: document.querySelector('.gen-barre-etape')?.textContent ?? '',
+    sw: document.documentElement.scrollWidth,
+    w: innerWidth,
   }))
-  verifier(etat.courantes === 1 && etat.passees === 1, `corrigé : ligne 2 en cours, ligne 1 montrée (${JSON.stringify(etat)})`)
-  verifier(/Corrigé 2 \/ \d+/.test(etat.bouton || ''), `« Corrigé 2 / n » dans la petite barre (${etat.bouton})`)
-  // stylo : un trait sur la page d'exercice
-  await page.keyboard.press('s')
-  await attendre(page, 200)
-  const scene = await page.locator('.projection-scene--principale .projection-scene-cadre').boundingBox()
-  await page.mouse.move(scene.x + scene.width * 0.55, scene.y + scene.height * 0.45)
-  await page.mouse.down()
-  for (let i = 0; i < 12; i++) await page.mouse.move(scene.x + scene.width * (0.55 + i * 0.015), scene.y + scene.height * (0.45 + (i % 2) * 0.02))
-  await page.mouse.up()
-  await page.keyboard.press('Escape')
-  await attendre(page, 300)
-  verifier((await page.locator('.exo-page').count()) === 1, 'Échap range d’abord le stylo (l’exercice reste)')
-  await capture(page, 'p1-03-corrige-annote')
-  // Montrer la réponse
-  await page.mouse.move(600, 300)
-  await page.locator('.exo-barre button', { hasText: 'Montrer la réponse' }).click()
-  await attendre(page, 300)
-  verifier((await page.locator('.exo-reponse').count()) === 1, '« Montrer la réponse » : réponse affichée')
-  await capture(page, 'p1-04-reponse')
-  // Un autre du même type : nouvelle page vierge, ‹ 2 / 2 ›
-  const code1 = await page.evaluate(() => document.querySelector('.exo-page')?.getAttribute('data-page-exercice'))
-  await page.locator('.exo-barre button', { hasText: 'Un autre du même type' }).click()
-  await attendre(page, 600)
-  const code2 = await page.evaluate(() => document.querySelector('.exo-page')?.getAttribute('data-page-exercice'))
-  verifier(code1 && code2 && code1 !== code2, 'un autre exercice sur une nouvelle page')
-  verifier(/2 \/ 2/.test(await page.locator('.exo-barre .pages-compteur').innerText()), '‹ 2 / 2 › dans la petite barre')
-  verifier((await page.locator('.exo-pied').innerText()).startsWith('Exercice 2'), 'pied « Exercice 2 · … »')
-  await capture(page, 'p1-05-autre-meme-type')
-  // Échap : retour à la diapo ; recharger : tout revient
-  await page.keyboard.press('Escape')
-  await attendre(page, 300)
-  verifier((await page.locator('.exo-page').count()) === 0, 'Échap referme l’exercice (retour à la diapo)')
-  await attendre(page, 900)
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('.projection-scene--principale .diapo', { timeout: 30000 })
+  verifier(vu.retour === 0 && vu.aa === 0 && vu.entete === 0 && vu.barreEleve === 0, `générateur projeté : ni « ‹ », ni « Aa », ni en-tête, ni barre du bas (${JSON.stringify(vu)})`)
+  verifier(vu.theme === 'clair' && /Étape 1/.test(vu.etape), `générateur en thème clair, « Étape 1 / n » (${vu.theme}, ${vu.etape})`)
+  verifier(vu.sw <= vu.w, `générateur : pas de défilement horizontal dans l'iframe (${vu.sw} / ${vu.w})`)
+  verifier((await page.locator('.exo-barre button[aria-pressed="true"]', { hasText: 'Manipuler' }).count()) === 1, '« Manipuler » pressé à l’ouverture (aucun outil de dessin)')
+  const valider = await fr.locator('button', { hasText: /^\s*Valider/ }).first().boundingBox()
+  const barre = await page.locator('.projection-barre').boundingBox()
+  verifier(valider && barre && valider.y + valider.height <= barre.y + 1, `« Valider » du générateur au-dessus de la barre de la projection (${Math.round(valider?.y + valider?.height)} ≤ ${Math.round(barre?.y)})`)
+  await page.mouse.move(640, 10)
+  await capture(page, 'pg-01-generateur-repos')
+  await debordement(page, 'générateur projeté 1 280 × 720')
+  await cibles(page, '.exo-barre button', 'petite barre du générateur')
+  // Saisie : clic réel dans le champ (outil main), frappe jamais filtrée
+  const champ = fr.locator('.text-input').first()
+  await champ.click()
+  await page.keyboard.type('-3,5')
+  verifier((await champ.inputValue()) === '-3,5', `saisie tapée dans le générateur, gardée telle quelle (${await champ.inputValue()})`)
+  await page.mouse.move(640, 10)
+  await capture(page, 'pg-02-reponse-tapee')
+  // Valider (réponse fausse) : le générateur répond
+  for (let k = 1; k < 3; k++) await fr.locator('.text-input').nth(k).fill('999')
+  await fr.locator('button', { hasText: /^\s*Valider/ }).first().click()
   await attendre(page, 800)
-  await page.keyboard.press('End')
-  await page.waitForSelector('.diapo-entrainement-projeter', { timeout: 30000 })
-  const gardes = await page.evaluate(async () => {
+  const retour = await fr.evaluate(() => document.querySelector('.entrainement')?.innerText ?? '')
+  verifier(/incorrect|tentative|pas tout à fait|erreur|faux/i.test(retour), 'Valider : le générateur répond (message de vérification)')
+  // Stylo : la couche capte le pointeur, le générateur ne reçoit rien
+  await page.locator('.exo-barre button', { hasText: 'Écrire' }).click()
+  verifier((await page.locator('.exo-generateur.en-dessin').count()) === 1 && (await page.locator('.exo-barre button[aria-pressed="true"]', { hasText: 'Écrire' }).count()) === 1, '« Écrire » : outil de dessin pris, état visible')
+  await fr.evaluate(() => {
+    window.__clics = 0
+    document.addEventListener('pointerdown', () => window.__clics++, true)
+  })
+  const b = await champ.boundingBox()
+  await trait(page, b.x - 10, b.y + b.height / 2, b.x + b.width + 260, b.y + b.height / 2 - 30)
+  verifier((await fr.evaluate(() => window.__clics)) === 0, 'trait au stylo par-dessus le champ : le générateur ne reçoit aucun clic')
+  const e1 = await encre(page)
+  verifier(e1 > 0, `trait visible par-dessus le générateur (${e1} pixels)`)
+  await capture(page, 'pg-03-traits-stylo')
+  // Écran suivant → page vierge
+  await page.locator('.exo-barre button', { hasText: 'Manipuler' }).click()
+  verifier((await page.locator('.exo-generateur.en-dessin').count()) === 0, '« Manipuler » : le générateur reçoit de nouveau les clics')
+  const abc = await ecranSuivant(page, fr)
+  const et2 = await etapeGenerateur(fr)
+  verifier(/Étape 2 \//.test(et2), `écran suivant du générateur atteint (${et2} ; formule ${abc?.tex})`)
+  await attendre(page, 500)
+  verifier((await encre(page)) === 0, 'écran suivant : page d’annotation vierge')
+  await page.locator('.exo-barre button', { hasText: 'Écrire' }).click()
+  await trait(page, 300, 300, 700, 340)
+  const e2 = await encre(page)
+  verifier(e2 > 0, 'trait sur l’écran 2')
+  await page.keyboard.press('Escape')
+  await attendre(page, 200)
+  verifier((await page.locator('.exo-generateur').count()) === 1 && (await page.locator('.exo-generateur.en-dessin').count()) === 0, 'Échap range d’abord le stylo (le générateur reste)')
+  // Écran blanc puis retour : générateur intact, traits de l'écran retrouvés
+  await page.keyboard.press('b')
+  await attendre(page, 500)
+  verifier((await page.locator('.exo-generateur[aria-hidden="true"]').count()) === 1 && (await encre(page)) === 0, 'écran blanc : générateur caché (pas fermé), page blanche vierge')
+  await page.keyboard.press('b')
+  await attendre(page, 600)
+  verifier((await page.locator('.exo-generateur:not([aria-hidden])').count()) === 1 && /Étape 2 \//.test(await etapeGenerateur(fr)), 'retour de l’écran blanc : le générateur est resté sur l’écran 2')
+  verifier((await encre(page)) === e2, `retour : traits de l’écran 2 retrouvés (${await encre(page)} / ${e2})`)
+  // A+ : générateur agrandi
+  await page.mouse.move(640, 10)
+  const t0 = await page.locator('.exo-taille').innerText()
+  const k0 = await page.evaluate(() => document.querySelector('.exo-generateur-cadre').getBoundingClientRect().width / document.querySelector('.exo-generateur-cadre').offsetWidth)
+  await page.locator('.exo-barre button[aria-label="Plus grand"]').click()
+  await attendre(page, 500)
+  const t1 = await page.locator('.exo-taille').innerText()
+  const k1 = await page.evaluate(() => document.querySelector('.exo-generateur-cadre').getBoundingClientRect().width / document.querySelector('.exo-generateur-cadre').offsetWidth)
+  const pc = (t) => Number(/(\d+)\s*%/.exec(t)?.[1] ?? 0)
+  verifier(pc(t1) > pc(t0) && k1 > k0, `A+ : ${pc(t0)} % → ${pc(t1)} %, agrandissement ×${k0.toFixed(2)} → ×${k1.toFixed(2)}`)
+  verifier(/Étape 2 \//.test(await etapeGenerateur(fr)), 'A+ : le générateur garde son écran (pas rechargé)')
+  await capture(page, 'pg-04-aplus')
+  // Un autre exercice : nouvelle page vierge, générateur rechargé
+  const id1 = await page.locator('.exo-generateur').getAttribute('data-exercice')
+  await page.locator('.exo-barre button', { hasText: 'Un autre exercice' }).click()
+  await page.waitForSelector(`.exo-generateur:not([data-exercice="${id1}"])`, { timeout: 10000 })
+  const fr2 = await cadreGenerateur(page)
+  const id2 = await page.locator('.exo-generateur').getAttribute('data-exercice')
+  verifier(id1 && id2 && id1 !== id2 && /Étape 1 \//.test(await etapeGenerateur(fr2)), 'Un autre exercice : nouvel exercice du générateur')
+  verifier((await encre(page)) === 0, 'Un autre exercice : page vierge')
+  // Échap dans le générateur (focus dans l'iframe) : ferme
+  await fr2.locator('.text-input').first().click()
+  await page.keyboard.press('Escape')
+  await attendre(page, 500)
+  verifier((await page.locator('.exo-generateur').count()) === 0, 'Échap (focus dans le générateur) : retour à la diapo')
+  // Conservation
+  await attendre(page, 1200)
+  const gardes = await page.evaluate(async (cle) => {
     const r = indexedDB.open('math-belgium-projection', 1)
     const db = await new Promise((ok) => (r.onsuccess = () => ok(r.result)))
-    const t = db.transaction('annotations').objectStore('annotations').get('6e-6h/fonctions-exponentielles')
+    const t = db.transaction('annotations').objectStore('annotations').get(cle)
     const d = await new Promise((ok) => (t.onsuccess = () => ok(t.result)))
-    return { exercices: Object.values(d?.exercices ?? {}).flat().length, traits: (d?.pages ?? []).filter(([k]) => k.startsWith('x:')).length, cles: (d?.pages ?? []).map(([k]) => k) }
-  })
-  verifier(gardes.exercices === 2 && gardes.traits >= 1, `rechargement : 2 exercices et leurs traits gardés dans le navigateur (${JSON.stringify(gardes)})`)
-  // Export PowerPoint et PDF : pages d'exercice après la diapo S'entraîner
+    return { exercices: Object.values(d?.exercices ?? {}).flat().length, cles: (d?.pages ?? []).filter(([, l]) => l.length).map(([k]) => k) }
+  }, CHAPITRE_P1)
+  verifier(gardes.exercices === 2 && gardes.cles.some((k) => /^x:[a-z0-9]+$/.test(k)) && gardes.cles.some((k) => /^x:[a-z0-9]+:e0-2$/.test(k)), `traits gardés par écran du générateur (${JSON.stringify(gardes)})`)
+  // Export PDF (et PowerPoint) : pages « Exercice du générateur »
   await page.mouse.move(600, 300)
   await page.locator('.projection-barre button[aria-label^="Télécharger"]').click()
-  for (const [format, bouton] of [
-    ['pptx', 'PowerPoint annoté'],
-    ['pdf', 'PDF annoté'],
-  ]) {
+  const resume = await page.locator('.projection-palette--export').innerText()
+  verifier(/2 pages d’exercice du générateur/.test(resume), `résumé : 2 pages d’exercice du générateur (${resume.replace(/\s+/g, ' ').slice(0, 120)})`)
+  for (const [format, bouton] of [['pdf', 'PDF annoté'], ['pptx', 'PowerPoint annoté']]) {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.locator('.projection-palette--export button', { hasText: bouton }).click()])
-    const chemin = join(CAPTURES, `p1-export.${format}`)
-    await dl.saveAs(chemin)
+    await dl.saveAs(join(CAPTURES, `pg-export.${format}`))
     verifier(true, `export ${format} téléchargé (${await dl.suggestedFilename()})`)
   }
-  verifier(erreurs.length === 0, `P1 un écran : 0 erreur console (${erreurs.slice(0, 3).join(' | ')})`)
+  const sw = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+  verifier(sw, 'projection : scrollWidth = largeur')
+  verifier(erreurs.length === 0, `un écran : 0 erreur console (${erreurs.slice(0, 3).join(' | ')})`)
   await ctx.close()
 
-  // Deux écrans : vue du professeur + fenêtre des diapos
-  console.log('\n== P1 · deux écrans')
+  // Ancienne séance (version papier P1) : rien ne casse
+  console.log('\n== Ancienne séance P1')
+  const a = await contexte(browser)
+  await ouvrirProjection(a.page, URL_P1)
+  await a.page.evaluate(async (cle) => {
+    const trait = (id) => ({ id, couleur: '#1f5fa8', gomme: false, points: [[200, 200], [400, 260], [600, 220]] })
+    const d = {
+      v: 1,
+      pages: [['x:xancien1', [trait('t1')]], ['x:xancien1:1', [trait('t2')]]],
+      blanches: {},
+      vues: {},
+      fond: 'uni',
+      exercices: { 'etudier:42': [{ id: 'xancien1', gen: 'gen7', code: 'K7Q4MX', n: 1, pas: 3, page: 1, reponse: true, chercher: null }], 'autre:1': [{ id: 3 }] },
+      maj: Date.now(),
+    }
+    const r = indexedDB.open('math-belgium-projection', 1)
+    r.onupgradeneeded = () => r.result.createObjectStore('annotations')
+    const db = await new Promise((ok) => (r.onsuccess = () => ok(r.result)))
+    await new Promise((ok) => {
+      const t = db.transaction('annotations', 'readwrite')
+      t.objectStore('annotations').put(d, cle)
+      t.oncomplete = ok
+    })
+  }, CHAPITRE_P1)
+  await a.page.reload({ waitUntil: 'domcontentloaded' })
+  await a.page.waitForSelector('.projection-scene--principale .diapo', { timeout: 30000 })
+  await attendre(a.page, 800)
+  await a.page.keyboard.press('End')
+  await a.page.waitForSelector('.diapo-entrainement-projeter', { timeout: 30000 })
+  await a.page.locator('.diapo-entrainement-projeter').click()
+  await cadreGenerateur(a.page)
+  verifier(true, 'ancienne séance P1 relue : la projection et « Projeter un exercice » marchent')
+  await a.page.keyboard.press('Escape')
+  await a.page.mouse.move(600, 300)
+  await a.page.locator('.projection-barre button[aria-label^="Télécharger"]').click()
+  const [dl] = await Promise.all([a.page.waitForEvent('download', { timeout: 120000 }), a.page.locator('.projection-palette--export button', { hasText: 'PDF annoté' }).click()])
+  await dl.saveAs(join(CAPTURES, 'pg-export-ancienne.pdf'))
+  verifier(true, 'ancienne séance : export PDF sans erreur')
+  verifier(a.erreurs.length === 0, `ancienne séance : 0 erreur console (${a.erreurs.slice(0, 3).join(' | ')})`)
+  await a.ctx.close()
+
+  // Deux écrans : vue du professeur + fenêtre des diapos (même contexte)
+  console.log('\n== Deux écrans')
   const d = await contexte(browser, { largeur: 1280, hauteur: 800 })
   await ouvrirProjection(d.page, `${URL_P1}&role=prof`)
   const diapos = await d.ctx.newPage()
@@ -232,43 +391,52 @@ async function p1(browser) {
   await d.page.keyboard.press('End')
   await d.page.waitForSelector('.prof-scene .diapo-entrainement-projeter', { timeout: 30000 })
   await d.page.locator('.prof-scene .diapo-entrainement-projeter').click()
-  await d.page.waitForSelector('.prof-exo-seul .prof-exo-lignes li', { timeout: 20000 })
-  await diapos.waitForSelector('.exo-page .exo-surtitre', { timeout: 20000 })
-  verifier((await d.page.locator('.prof-exo-reponse').innerText()).trim().length > 0, 'vue du professeur : réponse « Pour toi seul » dès le tirage')
-  verifier((await diapos.locator('.prof-exo-seul, .exo-reponse').count()) === 0, 'fenêtre des diapos : ni réponse ni « Pour toi seul »')
-  await d.page.locator('.prof-navigation button', { hasText: 'Ligne suivante' }).click()
-  await d.page.locator('.prof-navigation button', { hasText: 'Ligne suivante' }).click()
+  await d.page.waitForSelector('.prof-scene .exo-ailleurs', { timeout: 20000 })
+  verifier((await d.page.locator('.exo-generateur iframe').count()) === 0, 'vue du professeur : pas de générateur (il tourne sur l’écran de la classe)')
+  verifier(/ouvert sur l’écran de la classe/.test(await d.page.locator('.exo-ailleurs').innerText()), 'vue du professeur : cadre « Le générateur est ouvert sur l’écran de la classe »')
+  const frd = await cadreGenerateur(diapos)
+  verifier((await diapos.locator('.exo-generateur iframe').count()) === 1, 'fenêtre des diapos : le vrai générateur')
+  // Trait chez le professeur → au tableau
+  await d.page.locator('.prof-stylo button[aria-label^="Stylo"]').click()
+  const ps = await d.page.locator('.prof-scene .projection-scene-cadre').boundingBox()
+  await trait(d.page, ps.x + ps.width * 0.3, ps.y + ps.height * 0.75, ps.x + ps.width * 0.7, ps.y + ps.height * 0.8)
   await attendre(diapos, 600)
-  verifier((await diapos.locator('.exo-page .exo-ligne--courante').count()) === 1 && (await diapos.locator('.exo-page .exo-ligne--passee').count()) === 1, 'fenêtre des diapos : corrigé 2 / n reçu')
-  verifier(/Ligne suivante \(3 \//.test(await d.page.locator('.prof-navigation .projection-bouton-plein').innerText()), '« Ligne suivante (3 / n) » chez le professeur')
-  await capture(d.page, 'p1-06-vue-professeur')
-  await capture(diapos, 'p1-07-fenetre-diapos')
-  verifier(d.erreurs.length === 0, `P1 deux écrans : 0 erreur console (${d.erreurs.slice(0, 3).join(' | ')})`)
+  verifier((await encre(diapos)) > 0, 'trait du professeur reçu au tableau, par-dessus le générateur')
+  await d.page.locator('.prof-stylo button[aria-label^="Stylo"]').click()
+  await capture(d.page, 'pg-05-vue-professeur')
+  await capture(diapos, 'pg-06-fenetre-diapos')
+  // Écran suivant au tableau → la vue du professeur suit
+  await diapos.bringToFront()
+  await ecranSuivant(diapos, frd)
+  await attendre(d.page, 800)
+  verifier(/étape 2/.test(await d.page.locator('.exo-ailleurs-texte').innerText()), `vue du professeur : l’écran du générateur suit (${await d.page.locator('.exo-ailleurs-texte').innerText()})`)
+  verifier((await encre(d.page, '.prof-scene')) === 0, 'vue du professeur : page vierge pour l’écran 2')
+  await d.page.bringToFront()
+  await cibles(d.page, '.exo-barre button, .prof-navigation button', 'vue du professeur')
+  await d.page.locator('.prof-navigation button', { hasText: 'Fermer le générateur' }).click()
+  await attendre(diapos, 600)
+  verifier((await diapos.locator('.exo-generateur').count()) === 0, 'Fermer (professeur) : le générateur se ferme au tableau')
+  verifier(d.erreurs.length === 0, `deux écrans : 0 erreur console (${d.erreurs.slice(0, 3).join(' | ')})`)
   await d.ctx.close()
-  // Tailles d'écran : tablette, téléphone en paysage, grand écran ; thème sombre (interface)
-  for (const [l, h, sombre] of [[1024, 768, false], [870, 400, false], [1920, 1080, true]]) {
+
+  // Grand écran, tablette ; thème sombre (la projection garde ses couleurs, le générateur reste clair)
+  for (const [l, h, sombre] of [[1920, 1080, true], [1024, 768, false]]) {
     const t = await contexte(browser, { largeur: l, hauteur: h, sombre })
     await ouvrirProjection(t.page, URL_P1)
     await t.page.keyboard.press('End')
     await t.page.waitForSelector('.diapo-entrainement-projeter', { timeout: 30000 })
     await t.page.locator('.diapo-entrainement-projeter').click()
-    await t.page.waitForSelector('.exo-page .exo-surtitre', { timeout: 20000 })
-    await t.page.keyboard.press('ArrowRight')
-    await attendre(t.page, 600)
-    await t.page.mouse.move(l / 2, h / 2)
-    await debordement(t.page, `P1 ${l} × ${h}`)
-    await cibles(t.page, '.exo-barre button, .exo-barre select', `petite barre ${l} × ${h}`)
-    await capture(t.page, `p1-08-${l}x${h}${sombre ? '-sombre' : ''}`)
-    if (l === 1920) {
-      await t.page.goto(`${BASE}${URL_P1}&role=prof`, { waitUntil: 'domcontentloaded' })
-      await t.page.waitForSelector('.prof-scene .diapo', { timeout: 30000 })
-      await t.page.keyboard.press('End')
-      await t.page.waitForSelector('.prof-scene .diapo-entrainement-projeter', { timeout: 30000 })
-      await t.page.locator('.prof-scene .diapo-entrainement-projeter').click()
-      await t.page.waitForSelector('.prof-exo-seul .prof-exo-lignes li', { timeout: 20000 })
-      await capture(t.page, 'p1-09-vue-professeur-sombre')
-    }
-    verifier(t.erreurs.length === 0, `P1 ${l} × ${h} : 0 erreur console (${t.erreurs.slice(0, 3).join(' | ')})`)
+    const ft = await cadreGenerateur(t.page)
+    await t.page.mouse.move(l / 2, 10)
+    await debordement(t.page, `générateur ${l} × ${h}`)
+    await cibles(t.page, '.exo-barre button', `petite barre ${l} × ${h}`)
+    verifier((await ft.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'clair', `${l} × ${h}${sombre ? ' sombre' : ''} : générateur clair`)
+    const v = await ft.locator('button', { hasText: /^\s*Valider/ }).first().boundingBox()
+    const bb = await t.page.locator('.projection-barre').boundingBox()
+    verifier(v && v.y + v.height <= bb.y + 1, `${l} × ${h} : « Valider » au-dessus de la barre de la projection`)
+    verifier(await t.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${l} × ${h} : scrollWidth = largeur`)
+    await capture(t.page, `pg-07-${l}x${h}${sombre ? '-sombre' : ''}`)
+    verifier(t.erreurs.length === 0, `${l} × ${h} : 0 erreur console (${t.erreurs.slice(0, 3).join(' | ')})`)
     await t.ctx.close()
   }
 }

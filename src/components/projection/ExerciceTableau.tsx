@@ -1,31 +1,32 @@
-import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ChapterContent } from '../../content/types'
-import type { Diapo as DonneesDiapo } from '../../lib/projection/diapos'
-import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from '../../entrainement/export/genererFeuilleExercices'
-import { decouperLigneCalcul, estLignePiege } from '../../entrainement/export/corrigeTableau'
 import { estGenerateurMigre } from '../../lib/generatorLink'
-import { chargerRegistre, decouperCorrige, exerciceEnCache, libelleType, nouvellePageExercice, pageDuPas, registreSiCharge, texteFragments, tirerCode, variantesProposees } from '../../lib/projection/exerciceTableau'
-import type { ExerciceProjete, PageExercice } from '../../lib/projection/exerciceTableau'
-import { insecablesFr, MathInline } from '../Math'
-import { formatDuree, useResteMinuteur } from './BarreOutils'
+import { bornerTaille, libelleEcran, lireMessageGenerateur, nouvellePageExercice, TAILLE_DEPART, TAILLES_GENERATEUR, urlGenerateurProjete } from '../../lib/projection/exerciceTableau'
+import type { MessageGenerateur, PageExercice } from '../../lib/projection/exerciceTableau'
+import type { OutilsLocaux } from './BarreOutils'
+import { basculerStylo } from './BarreOutils'
+import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
 import './exercice-tableau.css'
 
 /**
- * « Projeter un exercice » (P1, maquette validée du 28/11/2026). Un exercice du générateur de la diapo
- * « S'entraîner » s'ouvre PAR-DESSUS la diapo, comme une page blanche (pas de nouvelle diapo dans la liste) :
- * énoncé en très grand, puis corrigé « comme au tableau » révélé une ligne à la fois (→, Espace, clic), « Un autre
- * du même type » sur une page vierge, les traits du stylo gardés par page (`x:<id>`, `x:<id>:<k>`) et exportés
- * juste après la diapo. Commandes dans une petite barre en haut à gauche (même place et même style que celle de
- * l'écran blanc, masquée avec la barre du bas) ; rien n'est ajouté à la barre du bas.
+ * « Projeter un exercice » (décision du professeur du 01/12/2026 ; remplace la version papier P1 du 28/11/2026) : sur la
+ * diapo « S'entraîner », le VRAI générateur de ce site s'ouvre PAR-DESSUS la diapo, dans la scène (pas de nouvelle diapo
+ * dans la liste) — on fait l'exercice comme dans le générateur (saisie, Aide, Je bloque, Valider, écrans, corrigé), avec
+ * en plus la couche d'annotations de la projection par-dessus.
  *
- * Seulement pour les générateurs de CE site qui ont un adaptateur papier (décision du professeur) : le bouton
- * n'apparaît pas pour un générateur resté chez plateforme-maths. La réponse n'est montrée au tableau qu'après
- * « Montrer la réponse » ; en deux écrans, la vue du professeur la voit dès le tirage (« Pour toi seul »).
+ * - Une `iframe` de même origine vers la route réelle (`/entrainement/<niveau>/<id>?projection=1` : sans « ‹ » ni
+ *   « Aa », sans lien hors du générateur — `entrainement/components/projectionGenerateur.ts`). Seulement pour un
+ *   générateur de CE site (`estGenerateurMigre`), jamais pour un générateur resté chez plateforme-maths.
+ * - Écrire / manipuler : un outil de dessin pris (stylo, surligneur, gomme, formes, texte, copier) = la couche capte le
+ *   pointeur et l'iframe ne reçoit plus rien ; sinon (« Manipuler », Échap range le stylo) clics et frappe vont au
+ *   générateur. État visible dans la petite barre (deux boutons « Manipuler » / « Écrire » pressés l'un ou l'autre).
+ * - Pages d'annotation par écran du générateur (`clePageDe` : « Étape k / n » et « Nouvel exercice » signalés par
+ *   l'iframe en `postMessage`).
+ * - Deux écrans : le générateur tourne seulement dans la fenêtre PROJETÉE (celle que voit la classe) ; la vue du
+ *   professeur montre un cadre « Le générateur est ouvert sur l'écran de la classe » (jamais deux saisies différentes
+ *   montrées comme identiques), les annotations restent synchronisées.
  */
-
-type Adaptateurs = NonNullable<ReturnType<typeof registreSiCharge>>
 
 // ---------- contexte : bouton de la diapo « S'entraîner » ----------
 
@@ -44,7 +45,7 @@ export function BoutonProjeterExercice({ generatorId }: { generatorId: string })
     <button
       type="button"
       className="diapo-entrainement-projeter projection-interactif"
-      title="Tirer un exercice de ce générateur et le projeter en grand, par-dessus la diapo (Échap pour revenir)"
+      title="Faire un exercice du générateur au tableau, par-dessus la diapo (Échap pour revenir)"
       onClick={(e) => {
         e.stopPropagation()
         ctx.projeter(generatorId)
@@ -64,604 +65,262 @@ function IconeExercice() {
   )
 }
 
-// ---------- état : registre, exercice affiché, actions ----------
+// ---------- état et actions ----------
 
-/** Pagination du corrigé mesurée dans cette fenêtre (même mesure partout : px logiques), par `gen|code`. */
-const decoupages = new Map<string, number[]>()
-
-/**
- * Exercices de la projection : charge le registre des adaptateurs À LA DEMANDE (diapo « S'entraîner » d'un
- * générateur de ce site affichée, ou page d'exercice à montrer), construit l'exercice affiché et fournit les
- * actions (ligne suivante / précédente, réponse, autre du même type, type, minuteur « Laisser chercher »).
- */
-export function useExercicesProjection(chapter: ChapterContent, diapos: DonneesDiapo[], projection: Projection) {
-  const { etat } = projection
-  const d = diapos[etat.index]
+/** Exercices du générateur projetés : exercice affiché, actions (fermer, un autre, taille, écran signalé par l'iframe). */
+export function useExercicesProjection(chapter: ChapterContent, projection: Projection) {
   const page = projection.pageExercice()
-  const [reg, setReg] = useState<Adaptateurs | null>(() => registreSiCharge())
-  const [erreur, setErreur] = useState<string | null>(null)
-  const besoin = !!page || (d?.type === 'entrainement' && estGenerateurMigre(chapter.levelSlug, d.generatorId))
-  useEffect(() => {
-    if (!besoin || reg) return
-    let vivant = true
-    chargerRegistre()
-      .then((r) => vivant && setReg(r))
-      .catch(() => vivant && setErreur('Les exercices n’ont pas pu être chargés. Vérifie la connexion, puis réessaie.'))
-    return () => {
-      vivant = false
-    }
-  }, [besoin, reg])
-
-  const ex = useMemo<ExerciceProjete | Error | null>(() => {
-    if (!page || !reg) return null
-    try {
-      return exerciceEnCache(reg, page.gen, page.code)
-    } catch (e) {
-      return e instanceof Error ? e : new Error(String(e))
-    }
-  }, [page, reg])
-  const exercice = ex instanceof Error ? null : ex
-  const total = exercice?.lignes.length ?? 0
-
-  const peut = useCallback((gen: string) => !!reg?.[gen] && estGenerateurMigre(chapter.levelSlug, gen), [reg, chapter.levelSlug])
+  const ouverte = projection.pageExerciceOuverte()
+  const peut = useCallback((gen: string) => estGenerateurMigre(chapter.levelSlug, gen), [chapter.levelSlug])
   const projeter = useCallback(
-    (gen: string, varianteId?: string | null) => {
-      if (!reg?.[gen]) return
-      const n = projection.pagesExercice().length + 1
-      projection.ouvrirExercice(nouvellePageExercice(gen, tirerCode(reg[gen], varianteId), n))
+    (gen: string) => {
+      if (!estGenerateurMigre(chapter.levelSlug, gen)) return
+      const liste = projection.pagesExercice()
+      // Même taille que l'exercice précédent de cette diapo (réglée pour cette salle).
+      projection.ouvrirExercice(nouvellePageExercice(gen, liste.length + 1, liste[liste.length - 1]?.taille ?? TAILLE_DEPART))
     },
-    [reg, projection],
-  )
-  const decoupage = page ? (decoupages.get(`${page.gen}|${page.code}`) ?? [0]) : [0]
-  const allerLigne = useCallback(
-    (delta: number) =>
-      projection.majExercice((p) => {
-        const pas = Math.max(0, Math.min(total, p.pas + delta))
-        if (pas === p.pas) return p
-        return { ...p, pas, page: pageDuPas(decoupages.get(`${p.gen}|${p.code}`) ?? [0], pas) }
-      }),
-    [projection, total],
+    [projection, chapter.levelSlug],
   )
   const actions = {
-    suivante: () => allerLigne(1),
-    precedente: () => allerLigne(-1),
-    reponse: () => projection.majExercice((p) => ({ ...p, reponse: !p.reponse })),
-    autre: () => page && projeter(page.gen, exercice?.variante?.id ?? null),
-    type: (varianteId: string) => page && projeter(page.gen, varianteId),
-    chercher: (minutes: number | null) => projection.majExercice((p) => ({ ...p, chercher: minutes === null ? null : Date.now() + minutes * 60000 })),
     fermer: () => projection.afficherExercice(null),
-    aller: (delta: number) => {
-      const liste = projection.pagesExercice()
-      const i = liste.findIndex((p) => p.id === page?.id) + delta
-      if (page && i >= 0 && i < liste.length) projection.afficherExercice(liste[i].id)
-    },
+    autre: () => ouverte && projeter(ouverte.gen),
+    taille: (delta: number) => projection.majExercice((p) => (bornerTaille(p.taille + delta) === p.taille ? p : { ...p, taille: bornerTaille(p.taille + delta) })),
+    ecran: (m: MessageGenerateur) => projection.majExercice((p) => (p.essai === m.essai && p.etape === m.etape && p.total === m.total ? p : { ...p, essai: m.essai, etape: m.etape, total: m.total })),
   }
-  return { page, liste: projection.pagesExercice(), exercice, erreur: ex instanceof Error ? ex.message : erreur, reg, total, decoupage, peut, projeter, actions, contexte: { peut, projeter: (gen: string) => projeter(gen) } }
+  return { page, ouverte, actions, peut, projeter, contexte: { peut, projeter } }
 }
 
 export type ExercicesProjection = ReturnType<typeof useExercicesProjection>
 
-// ---------- rendu des fragments ----------
+/** Un outil de dessin est pris : la couche d'annotations capte le pointeur, le générateur ne reçoit rien. */
+export const enDessin = (o: OutilsLocaux) => o.stylo || !!o.texte || !!o.copier
 
-function Fragments({ fragments }: { fragments: FragmentConsigne[] }) {
-  return (
-    <>
-      {fragments.map((f, i) =>
-        f.type === 'texte' ? (
-          <Fragment key={i}>{insecablesFr(f.valeur)}</Fragment>
-        ) : (
-          <span key={i} className="exo-formule">
-            <MathInline tex={f.valeur} />
-          </span>
-        ),
-      )}
-    </>
-  )
-}
+/** Outils rangés : clics et frappe vont au générateur. */
+export const manipuler = (o: OutilsLocaux): OutilsLocaux => (enDessin(o) || o.palette || o.nuancier ? { ...o, stylo: false, palette: false, nuancier: false, texte: false, copier: false } : o)
 
-function Calcul({ lignes }: { lignes: LigneCalcul[] }) {
-  return (
-    <div className="exo-calcul">
-      {lignes.map((l, i) => {
-        const { gauche, droite } = decouperLigneCalcul(l.latex)
-        const j = l.justification === undefined ? null : typeof l.justification === 'string' ? [{ type: 'texte' as const, valeur: l.justification }] : l.justification
-        return (
-          <Fragment key={i}>
-            {droite === null ? (
-              <span className="exo-c-seule">
-                <MathInline tex={gauche} />
-              </span>
-            ) : (
-              <>
-                <span className="exo-c-g">{gauche ? <MathInline tex={gauche} /> : null}</span>
-                <span className="exo-c-d">
-                  <MathInline tex={`{}${droite}`} />
-                </span>
-              </>
-            )}
-            <span className="exo-c-j">{j ? <Fragments fragments={j} /> : null}</span>
-          </Fragment>
-        )
-      })}
-    </div>
-  )
-}
+// ---------- dans la scène ----------
 
-function Ligne({ e, etat }: { e: EtapeCorrection; etat: 'passee' | 'courante' | 'future' | 'tout' }) {
-  const piege = estLignePiege(e)
-  return (
-    <div className={`exo-ligne exo-ligne--${etat}${e.type === 'resultat' ? ' exo-ligne--resultat' : ''}${piege ? ' exo-ligne--piege' : ''}`}>
-      <span className="exo-lbl">{piege ? 'Piège' : e.label}</span>
-      <div className="exo-contenu">
-        {e.fragments.length > 0 && (
-          <div className="exo-texte">
-            <Fragments fragments={e.fragments} />
-          </div>
-        )}
-        {e.calcul && e.calcul.length > 0 && <Calcul lignes={e.calcul} />}
-        {e.figureHtml && <div className="exo-figure-ligne" dangerouslySetInnerHTML={{ __html: e.figureHtml }} />}
-      </div>
-      {etat === 'future' && <span className="exo-a-venir" aria-hidden="true" />}
-    </div>
-  )
-}
+/** Hauteur de la barre d'outils de la projection (px réels, `.projection-barre`). */
+const BARRE_PROJECTION = 56
 
-/** Énoncé « court » (un texte, une formule, un texte) : formule affichée seule, en très grand (maquette : 72 px). */
-function enonceCourt(ex: ExerciceProjete): { avant: FragmentConsigne[]; formule: string; apres: FragmentConsigne[] } | null {
-  const f = ex.enonce.enteteFragments ?? []
-  if (ex.enonce.enteteHtml || ex.enonce.questions.length > 0) return null
-  const formules = f.filter((x) => x.type === 'latex')
-  if (formules.length !== 1) return null
-  const texte = f.filter((x) => x.type === 'texte').map((x) => x.valeur).join('')
-  if (texte.length > 170 || formules[0].valeur.length > 90) return null
-  const i = f.indexOf(formules[0])
-  return { avant: f.slice(0, i), formule: formules[0].valeur, apres: f.slice(i + 1) }
-}
-
-function EnonceComplet({ ex }: { ex: ExerciceProjete }) {
-  const s = ex.enonce
-  return (
-    <>
-      {s.enteteFragments && s.enteteFragments.length > 0 && (
-        <p className="exo-enonce-texte">
-          <Fragments fragments={s.enteteFragments} />
-        </p>
-      )}
-      {s.enteteHtml && <div className="exo-figure" dangerouslySetInnerHTML={{ __html: s.enteteHtml }} />}
-      {s.questions.length > 0 && (
-        <ol className={`exo-questions${s.questions.length === 1 ? ' seule' : ''}`}>
-          {s.questions.map((q, i) => (
-            <li key={i}>
-              <Fragments fragments={q.consigne} />
-            </li>
-          ))}
-        </ol>
-      )}
-    </>
-  )
-}
-
-/** Ajuste la taille du texte (`--k`, de 1 à `min`) pour que le contenu tienne dans sa boîte (hauteur fixe). */
-function useAjuste(dependances: unknown[], min = 0.5) {
+/**
+ * Générateur dans la scène (1 280 × 720 logiques) : l'iframe est rendue sur 1 280 / k × 720 / k px puis agrandie ×k
+ * (A− / A+). Monté tant que l'exercice est ouvert (l'écran blanc le cache sans le fermer : la saisie reste).
+ */
+export function SceneGenerateur({ exo, chapter, dessin, fermer }: { exo: ExercicesProjection; chapter: ChapterContent; dessin: boolean; fermer: () => void }) {
+  const p = exo.ouverte
+  const iframe = useRef<HTMLIFrameElement>(null)
   const boite = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const el = boite.current
-    if (!el) return
-    let vivant = true
-    const ajuster = () => {
-      if (!vivant) return
-      let k = 1
-      el.style.setProperty('--k', '1')
-      for (let essai = 0; essai < 14 && el.scrollHeight > el.clientHeight + 1 && k > min; essai++) {
-        k = Math.max(min, k - 0.06)
-        el.style.setProperty('--k', String(k))
+  const [charge, setCharge] = useState(false)
+  // Bas de la scène sous la barre d'outils de la projection (56 px réels) : laissé libre, pour que la barre fixe du
+  // générateur ([Aide][Valider]) ne passe jamais dessous. En px logiques.
+  const [reserve, setReserve] = useState(0)
+  const fermerRef = useRef(fermer)
+  fermerRef.current = fermer
+  const ecranRef = useRef(exo.actions.ecran)
+  ecranRef.current = exo.actions.ecran
+  const id = p?.id
+
+  useEffect(() => setCharge(false), [id])
+
+  useEffect(() => {
+    const mesurer = () => {
+      const r = boite.current?.getBoundingClientRect()
+      if (!r || !r.height) return
+      const k = r.height / 720
+      setReserve(Math.round(Math.max(0, Math.min(120, (r.bottom - (window.innerHeight - BARRE_PROJECTION)) / k))))
+    }
+    mesurer()
+    window.addEventListener('resize', mesurer)
+    document.addEventListener('fullscreenchange', mesurer)
+    return () => {
+      window.removeEventListener('resize', mesurer)
+      document.removeEventListener('fullscreenchange', mesurer)
+    }
+  }, [id])
+
+  // Écran affiché et nouvel exercice, signalés par le générateur (même origine, cette iframe seulement).
+  useEffect(() => {
+    const surMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin || e.source !== iframe.current?.contentWindow) return
+      const m = lireMessageGenerateur(e.data)
+      if (m) ecranRef.current(m)
+    }
+    window.addEventListener('message', surMessage)
+    return () => window.removeEventListener('message', surMessage)
+  }, [])
+
+  // Un outil de dessin pris pendant que le générateur a le focus : le focus revient à la projection (raccourcis, Ctrl+Z).
+  useEffect(() => {
+    if (dessin && document.activeElement === iframe.current) iframe.current?.blur()
+  }, [dessin])
+
+  /** Iframe chargée : Échap (hors dialogue du générateur) referme ; la souris près du haut ou du bas du générateur fait
+   * revenir les barres de la projection (au milieu, elles restent masquées et laissent voir la barre du générateur). */
+  const surChargement = () => {
+    setCharge(true)
+    const w = iframe.current?.contentWindow
+    if (!w) return
+    try {
+      let dernier = 0
+      const reveiller = (e: MouseEvent) => {
+        const t = performance.now()
+        const h = w.innerHeight
+        if (t - dernier < 200 || (e.clientY > h * 0.15 && e.clientY < h * 0.85)) return
+        dernier = t
+        window.dispatchEvent(new MouseEvent('mousemove'))
       }
+      w.addEventListener('mousemove', reveiller, { passive: true })
+      w.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key !== 'Escape' || e.defaultPrevented) return
+        if (w.document.querySelector('dialog[open], [aria-modal="true"]')) return
+        fermerRef.current()
+      })
+    } catch {
+      // Autre origine (ne devrait pas arriver) : la petite barre suffit pour fermer.
     }
-    ajuster()
-    void document.fonts?.ready.then(ajuster)
-    return () => {
-      vivant = false
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, dependances)
-  return boite
-}
+  }
 
-function Surtitre({ ex, page, suite }: { ex: ExerciceProjete; page: PageExercice; suite?: boolean }) {
+  if (!p) return null
+  const k = TAILLES_GENERATEUR[p.taille] ?? 1
+  const cache = !exo.page
   return (
-    <p className="exo-surtitre">
-      Exercice au tableau · {ex.gen} · {ex.titre}
-      {suite ? ` · exercice n° ${page.n} · corrigé (suite)` : ''}
-    </p>
-  )
-}
-
-/** Hauteurs disponibles pour les lignes du corrigé (px logiques) : sous l'énoncé rappelé (page 1), sous le surtitre ensuite. */
-const BAS_LIGNES = 590
-const HAUT_PREMIERE = 108
-const HAUT_SUITE = 120
-/** Écart entre le rappel de l'énoncé et les lignes, et entre deux lignes (même valeur que la feuille de style). */
-const ECART_LIGNES = 12
-
-/**
- * Page d'exercice DANS la scène (1 280 × 720 logiques, filmée par l'enregistrement, photographiée par l'export) :
- * énoncé (page 0) ou une page du corrigé. Les lignes à venir gardent leur place (traits gris) : la mise en page ne
- * bouge pas d'une ligne à l'autre, les annotations restent à leur place.
- */
-export function ScenePageExercice({ ex, page, tout = false }: { ex: ExerciceProjete; page: PageExercice; tout?: boolean }) {
-  const cle = `${page.gen}|${page.code}`
-  const [debuts, setDebuts] = useState<number[] | null>(() => decoupages.get(cle) ?? null)
-  const mesure = useRef<HTMLDivElement>(null)
-  // Pagination du corrigé : mesurée une fois (hors écran, toutes les lignes, même largeur), polices chargées.
-  useLayoutEffect(() => {
-    const el = mesure.current
-    if (!el) return
-    let vivant = true
-    const calculer = () => {
-      if (!vivant) return
-      const tete = el.querySelector<HTMLElement>('.exo-rappel')
-      const lignes = Array.from(el.querySelectorAll<HTMLElement>('.exo-lignes > .exo-ligne'))
-      const hauteurs = lignes.map((l) => l.offsetHeight + ECART_LIGNES)
-      const hautPremiere = HAUT_PREMIERE + (tete?.offsetHeight ?? 0) + ECART_LIGNES
-      const d = decouperCorrige(hauteurs, BAS_LIGNES - hautPremiere, BAS_LIGNES - HAUT_SUITE)
-      decoupages.set(cle, d)
-      setDebuts(d)
-    }
-    calculer()
-    void document.fonts?.ready.then(calculer)
-    return () => {
-      vivant = false
-    }
-  }, [cle])
-  const d = debuts ?? [0]
-  const k = page.page > 0 ? Math.min(page.page, d.length) : 0
-  const premiere = k > 0 ? d[k - 1] : 0
-  const fin = k > 0 ? (d[k] ?? ex.lignes.length) : 0
-  return (
-    <div className="exo-page" data-page-exercice={page.id}>
-      {k === 0 ? <PageEnonce ex={ex} page={page} /> : <PageCorrige ex={ex} page={page} k={k} premiere={premiere} fin={fin} tout={tout} />}
-      {page.reponse && ex.reponse && (
-        <div className="exo-reponse" role="status">
-          <span className="exo-reponse-lbl">Réponse</span>
-          <span className="exo-reponse-texte">
-            <Fragments fragments={ex.reponse} />
-          </span>
-        </div>
-      )}
-      {/* Mesure de la pagination du corrigé (invisible, hors du flux). */}
-      <div className="exo-mesure" ref={mesure} aria-hidden="true">
-        <div className="exo-rappel">
-          <RappelEnonce ex={ex} />
-        </div>
-        <div className="exo-lignes">
-          {ex.lignes.map((e, i) => (
-            <Ligne key={i} e={e} etat="tout" />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function PageEnonce({ ex, page }: { ex: ExerciceProjete; page: PageExercice }) {
-  const court = enonceCourt(ex)
-  const boite = useAjuste([ex, court !== null], 0.55)
-  return (
-    <>
-      <Surtitre ex={ex} page={page} />
-      <div className={`exo-enonce${court ? ' exo-enonce--court' : ''}`} ref={boite}>
-        {court ? (
-          <>
-            {court.avant.length > 0 && (
-              <p className="exo-enonce-titre">
-                <Fragments fragments={court.avant} />
-              </p>
-            )}
-            <div className="exo-enonce-formule">
-              <MathInline tex={court.formule} />
-            </div>
-            {court.apres.some((f) => f.valeur.trim()) && (
-              <p className="exo-enonce-apres">
-                <Fragments fragments={court.apres} />
-              </p>
-            )}
-          </>
-        ) : (
-          <EnonceComplet ex={ex} />
-        )}
-      </div>
-      <p className="exo-pied">
-        Exercice {page.n} · {ex.variante ? `type ${libelleType(ex.variante)}` : 'tirage libre'}
-      </p>
-    </>
-  )
-}
-
-function RappelEnonce({ ex }: { ex: ExerciceProjete }) {
-  const s = ex.enonce
-  return (
-    <>
-      {s.enteteFragments && s.enteteFragments.length > 0 && <Fragments fragments={s.enteteFragments} />}
-      {s.questions.length > 0 && (
-        <span className="exo-rappel-questions">
-          {s.questions.map((q, i) => (
-            <span key={i}>
-              {s.questions.length > 1 ? `${String.fromCharCode(97 + i)}) ` : ' '}
-              <Fragments fragments={q.consigne} />
-            </span>
-          ))}
-        </span>
-      )}
-    </>
-  )
-}
-
-function PageCorrige({ ex, page, k, premiere, fin, tout }: { ex: ExerciceProjete; page: PageExercice; k: number; premiere: number; fin: number; tout: boolean }) {
-  return (
-    <>
-      <Surtitre ex={ex} page={page} suite={k > 1} />
-      <div className="exo-corps" style={{ top: k === 1 ? HAUT_PREMIERE : HAUT_SUITE }}>
-        {k === 1 && (
-          <div className="exo-rappel">
-            <RappelEnonce ex={ex} />
-          </div>
-        )}
-        <div className="exo-lignes">
-          {ex.lignes.slice(premiere, fin).map((e, j) => {
-            const i = premiere + j
-            const etat = tout ? 'tout' : i < page.pas - 1 ? 'passee' : i === page.pas - 1 ? 'courante' : 'future'
-            return <Ligne key={i} e={e} etat={etat} />
-          })}
-        </div>
-      </div>
-    </>
-  )
-}
-
-// ---------- petite barre (en haut à gauche) et minuteur « Laisser chercher » ----------
-
-const DUREES_CHERCHER = [1, 2, 3, 5]
-
-function Icone({ d, taille = 18 }: { d: ReactNode; taille?: number }) {
-  return (
-    <svg width={taille} height={taille} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {d}
-    </svg>
-  )
-}
-const I_RETOUR = <path d="M15 18l-6-6 6-6" />
-const I_OEIL = (
-  <>
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-    <circle cx="12" cy="12" r="3" />
-  </>
-)
-const I_LECTURE = <path d="M7 5l12 7-12 7z" />
-const I_AUTRE = (
-  <>
-    <path d="M3 12a9 9 0 1 0 3-6.7" />
-    <path d="M3 4v5h5" />
-  </>
-)
-const I_MINUTEUR = (
-  <>
-    <circle cx="12" cy="13" r="8" />
-    <path d="M12 9v4l2 2M9 2h6" />
-  </>
-)
-const I_SUIV = <path d="M9 6l6 6-6 6" />
-
-/**
- * Petite barre de l'exercice (en haut à gauche, même place et même style que celle de l'écran blanc ; masquée avec
- * la barre du bas) : Revenir à la diapo · Montrer la réponse · Corrigé ligne par ligne (« Corrigé 3 / 5 ») · Un autre
- * du même type · Type ▾ · Laisser chercher · ‹ n / N › (exercices de cette diapo).
- */
-export function OutilsExercice({ exo, visible }: { exo: ExercicesProjection; visible: boolean }) {
-  const { page, exercice, reg, total, actions } = exo
-  const [menu, setMenu] = useState(false)
-  const reste = useResteMinuteur(page?.chercher ?? null)
-  if (!page) return null
-  const adaptateur = reg?.[page.gen]
-  const variantes = adaptateur ? variantesProposees(adaptateur) : []
-  return (
-    <div className={`projection-blanc-outils exo-outils${visible || menu ? '' : ' masquee'}`} onClick={(e) => e.stopPropagation()}>
-      <div className="projection-blanc-barre projection-interactif exo-barre" role="toolbar" aria-label="Exercice au tableau">
-        <button type="button" className="projection-outil exo-bouton" aria-label="Revenir à la diapo" title="Revenir à la diapo (Échap)" onClick={actions.fermer}>
-          <Icone d={I_RETOUR} /> <span className="exo-libelle">Revenir à la diapo</span>
-        </button>
-        <button type="button" className={`projection-outil exo-bouton${page.reponse ? ' actif' : ''}`} aria-pressed={page.reponse} aria-label={page.reponse ? 'Cacher la réponse' : 'Montrer la réponse'} disabled={!exercice?.reponse} title={exercice?.reponse ? 'Montrer la réponse au tableau' : 'Pas de réponse brève pour cet exercice'} onClick={actions.reponse}>
-          <Icone d={I_OEIL} /> <span className="exo-libelle">{page.reponse ? 'Cacher la réponse' : 'Montrer la réponse'}</span>
-        </button>
-        <button
-          type="button"
-          className={`projection-outil exo-bouton${page.pas > 0 ? ' actif' : ''}`}
-          disabled={!exercice || page.pas >= total}
-          aria-label={page.pas > 0 ? `Corrigé ${page.pas} sur ${total} : ligne suivante` : 'Corrigé ligne par ligne'}
-          title="Montrer la ligne suivante du corrigé (→ ou Espace ; ← pour revenir)"
-          onClick={actions.suivante}
-        >
-          <Icone d={I_LECTURE} /> <span className={page.pas > 0 ? undefined : 'exo-libelle'}>{page.pas > 0 ? `Corrigé ${page.pas} / ${total}` : 'Corrigé ligne par ligne'}</span>
-        </button>
-        <button type="button" className="projection-outil exo-bouton" disabled={!exercice} aria-label="Un autre du même type" title="Tirer un autre exercice du même type, sur une page vierge (celui-ci reste)" onClick={actions.autre}>
-          <Icone d={I_AUTRE} /> <span className="exo-libelle">Un autre du même type</span>
-        </button>
-        {variantes.length > 1 && (
-          <label className="exo-type">
-            <span className="sr-only">Type d’exercice</span>
-            <select
-              value={exercice?.variante?.id ?? ''}
-              onChange={(e) => e.target.value && actions.type(e.target.value)}
-              title="Choisir le type d’exercice : un nouvel exercice de ce type est tiré"
-            >
-              {!exercice?.variante && <option value="">Tirage libre</option>}
-              {variantes.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {libelleType(v)}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <button
-          type="button"
-          className={`projection-outil exo-bouton${menu || reste !== null ? ' actif' : ''}`}
-          aria-expanded={menu}
-          aria-label={reste !== null ? `Laisser chercher : ${formatDuree(reste)}` : 'Laisser chercher'}
-          title="Laisser chercher : petit minuteur discret en haut à droite (il ne sonne pas)"
-          onClick={() => setMenu((m) => !m)}
-        >
-          <Icone d={I_MINUTEUR} /> <span className={reste !== null ? undefined : 'exo-libelle'}>{reste !== null ? formatDuree(reste) : 'Laisser chercher'}</span>
-        </button>
-        <VoisinsListe exo={exo} />
-      </div>
-      {menu && (
-        <div className="projection-palette exo-menu-chercher projection-interactif" role="group" aria-label="Laisser chercher">
-          {DUREES_CHERCHER.map((m) => (
-            <button
-              key={m}
-              type="button"
-              className="projection-duree"
-              onClick={() => {
-                actions.chercher(m)
-                setMenu(false)
-              }}
-            >
-              {m} min
-            </button>
-          ))}
-          {page.chercher !== null && (
-            <button
-              type="button"
-              className="projection-duree projection-duree--stop"
-              onClick={() => {
-                actions.chercher(null)
-                setMenu(false)
-              }}
-            >
-              Arrêter
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function VoisinsListe({ exo }: { exo: ExercicesProjection }) {
-  const { page, actions, liste } = exo
-  if (!page || liste.length < 2) return null
-  const rang = liste.findIndex((p) => p.id === page.id) + 1
-  return (
-    <>
-      <span className="projection-separateur" aria-hidden="true" />
-      <button type="button" className="projection-outil" aria-label="Exercice précédent de cette diapo" title="Exercice précédent (ses traits sont gardés)" disabled={rang <= 1} onClick={() => actions.aller(-1)}>
-        <Icone d={I_RETOUR} />
-      </button>
-      <span className="pages-compteur" aria-live="polite">
-        <span className="sr-only">Exercice </span>
-        {rang} / {liste.length}
-      </span>
-      <button type="button" className="projection-outil" aria-label="Exercice suivant de cette diapo" title="Exercice suivant" disabled={rang >= liste.length} onClick={() => actions.aller(1)}>
-        <Icone d={I_SUIV} />
-      </button>
-    </>
-  )
-}
-
-/** Petit minuteur « Laisser chercher » (en haut à droite, fond à moitié transparent ; rouge clignotant à 0:00, sans son). */
-export function ChercherAffiche({ page, onArreter }: { page: PageExercice | null; onArreter: () => void }) {
-  const reste = useResteMinuteur(page?.chercher ?? null)
-  if (!page || reste === null) return null
-  return (
-    <button
-      type="button"
-      className={`exo-chercher${reste === 0 ? ' fini' : ''}`}
-      onClick={(e) => {
-        e.stopPropagation()
-        if (reste === 0) onArreter()
-      }}
-      aria-label={reste === 0 ? 'Temps de recherche écoulé : fermer le minuteur' : `Laisser chercher : ${formatDuree(reste)}`}
-    >
-      <Icone d={I_MINUTEUR} taille={16} />
-      {formatDuree(reste)}
-    </button>
-  )
-}
-
-/** Message d'erreur (exercice impossible à tirer, registre non chargé). */
-export function ErreurExercice({ exo }: { exo: ExercicesProjection }) {
-  if (!exo.page || !exo.erreur) return null
-  return (
-    <p className="projection-message" role="status">
-      {exo.erreur}
-    </p>
-  )
-}
-
-// ---------- vue du professeur : « Pour toi seul » ----------
-
-/**
- * Vue du professeur (deux écrans) : la réponse et tout le corrigé dès le tirage, POUR LUI SEUL (cadre mauve) — la
- * fenêtre des diapos ne l'affiche jamais. Ligne au tableau marquée, lignes déjà montrées cochées ; « Laisser
- * chercher » 1, 2, 3, 5 min.
- */
-export function PanneauExerciceProf({ exo }: { exo: ExercicesProjection }) {
-  const { page, exercice, actions } = exo
-  const reste = useResteMinuteur(page?.chercher ?? null)
-  if (!page) return null
-  return (
-    <>
-      <section className="prof-exo-seul" aria-label="Pour toi seul : réponse et corrigé">
-        <p className="prof-exo-tete">
-          <span>Pour toi seul</span> <span className="prof-exo-badge">pas au tableau</span>
+    <div ref={boite} className={`exo-generateur projection-interactif${dessin ? ' en-dessin' : ''}`} data-exercice={p.id} style={cache ? { visibility: 'hidden' } : undefined} aria-hidden={cache || undefined}>
+      <iframe
+        key={p.id}
+        ref={iframe}
+        className="exo-generateur-cadre"
+        src={urlGenerateurProjete(chapter.levelSlug, p.gen)}
+        title={`Générateur ${p.gen} projeté`}
+        tabIndex={dessin || cache ? -1 : 0}
+        style={{ width: 1280 / k, height: (720 - reserve) / k, transform: `scale(${k})` }}
+        onLoad={surChargement}
+      />
+      {!charge && (
+        <p className="exo-generateur-attente" role="status">
+          Chargement du générateur {p.gen}…
         </p>
-        {!exercice ? (
-          <p className="prof-vide">{exo.erreur ?? 'Chargement de l’exercice…'}</p>
-        ) : (
-          <>
-            <p className="prof-exo-lbl">Réponse</p>
-            <div className="prof-exo-reponse">{exercice.reponse ? <Fragments fragments={exercice.reponse} /> : <span className="prof-vide">Voir la dernière ligne du corrigé.</span>}</div>
-            <p className="prof-exo-lbl">Corrigé complet</p>
-            <ol className="prof-exo-lignes">
-              {exercice.lignes.map((e, i) => (
-                <li key={i} className={i < page.pas - 1 ? 'vue' : i === page.pas - 1 ? 'courante' : ''}>
-                  <span className="prof-exo-l">{estLignePiege(e) ? 'Piège' : e.label}</span>{' '}
-                  {e.fragments.length > 0 ? <Fragments fragments={e.fragments} /> : null}
-                  {e.calcul?.map((c, j) => (
-                    <span key={j} className="prof-exo-calc">
-                      <MathInline tex={c.latex} />
-                    </span>
-                  ))}
-                  {i < page.pas - 1 && <span className="prof-exo-etat"> ✓</span>}
-                  {i === page.pas - 1 && <span className="prof-exo-etat courant"> ● au tableau</span>}
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
-      <section className="prof-minuteur" aria-label="Laisser chercher">
-        <p className="prof-etiquette">Laisser chercher{reste !== null ? ` · ${reste === 0 ? 'temps écoulé' : formatDuree(reste)}` : ''}</p>
-        <div className="prof-durees">
-          {DUREES_CHERCHER.map((m) => (
-            <button key={m} type="button" className="projection-duree" aria-pressed={page.chercher !== null && reste !== null && Math.round((page.chercher - Date.now()) / 60000) === m ? true : undefined} onClick={() => actions.chercher(m)}>
-              {m} min
-            </button>
-          ))}
-          {page.chercher !== null && (
-            <button type="button" className="projection-duree projection-duree--stop" onClick={() => actions.chercher(null)}>
-              Arrêter
-            </button>
-          )}
-        </div>
-      </section>
-    </>
+      )}
+    </div>
   )
 }
 
-/** Libellé de l'exercice pour les notes et l'export (« Exercice 6gen9 n° 1 »). */
-export function libelleExercice(page: PageExercice): string {
-  return `Exercice ${page.gen} n° ${page.n}`
+/** Vue du professeur (deux écrans) : le générateur tourne sur l'écran de la classe ; ici, un cadre clair (annotable). « Fermer »
+ * est dans la petite barre posée dessus et sous la scène (dans la scène réduite, un bouton n'atteindrait pas 44 px). */
+export function CadreGenerateurAilleurs({ exo, titre }: { exo: ExercicesProjection; titre: string }) {
+  const p = exo.page
+  if (!p) return null
+  const ecran = libelleEcran(p.essai, p.etape, p.total)
+  return (
+    <div className="exo-ailleurs" data-exercice={p.id}>
+      <p className="exo-ailleurs-surtitre">Exercice au tableau · {p.gen}</p>
+      <p className="exo-ailleurs-titre">Le générateur est ouvert sur l’écran de la classe</p>
+      <p className="exo-ailleurs-texte">
+        {titre} — exercice n° {p.n}
+        {ecran ? ` · ${ecran}` : ''}
+      </p>
+      <p className="exo-ailleurs-aide">On le manipule sur l’écran projeté. Ce que tu écris ici apparaît aussi au tableau.</p>
+    </div>
+  )
 }
 
-export { texteFragments }
+/** Page d'un écran du générateur annoté, pour l'export (PowerPoint / PDF) : fond blanc et titre, les traits par-dessus. */
+export function ScenePageGenerateur({ titre, p, essai, etape }: { titre: string; p: PageExercice; essai: number; etape: number }) {
+  const ecran = libelleEcran(essai, etape)
+  return (
+    <div className="exo-export" data-page-exercice={p.id}>
+      <p className="exo-export-surtitre">
+        Exercice du générateur · {p.gen} · exercice n° {p.n}
+        {ecran ? ` · ${ecran}` : ''}
+      </p>
+      <p className="exo-export-titre">Exercice du générateur — {titre}</p>
+    </div>
+  )
+}
+
+/** Titre d'un exercice pour les notes et l'export (« Exercice du générateur — Titre (gen14 n° 1) »). */
+export function libelleExercice(p: PageExercice, titre: string): string {
+  return `Exercice du générateur — ${titre} (${p.gen} n° ${p.n})`
+}
+
+// ---------- petite barre (en haut à gauche) ----------
+
+/**
+ * Petite barre du générateur projeté (même place et même style que celle de l'écran blanc ; masquée avec la barre du
+ * bas) : Fermer (Échap) · Manipuler | Écrire · A− 130 % A+ · Un autre exercice. Entrées nouvelles : à la fin.
+ */
+export function OutilsExercice({ exo, visible, outils, setOutils, prof = false }: { exo: ExercicesProjection; visible: boolean; outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void; prof?: boolean }) {
+  const p = exo.page
+  if (!p) return null
+  const dessin = enDessin(outils)
+  const k = TAILLES_GENERATEUR[p.taille] ?? 1
+  return (
+    <div className={`projection-blanc-outils exo-outils${visible ? '' : ' masquee'}`} onClick={(e) => e.stopPropagation()}>
+      <div className="projection-blanc-barre projection-interactif exo-barre" role="toolbar" aria-label="Générateur au tableau">
+        <button type="button" className="projection-outil exo-bouton" aria-label="Fermer le générateur" title="Fermer le générateur et revenir à la diapo (Échap)" onClick={exo.actions.fermer}>
+          <Pictogramme nom="fermer" /> <span className="exo-libelle">Fermer</span>
+        </button>
+        <span className="projection-separateur" aria-hidden="true" />
+        <span className="exo-mode" role="group" aria-label="Manipuler le générateur ou écrire dessus">
+          <button
+            type="button"
+            className={`projection-outil exo-bouton${dessin ? '' : ' actif'}`}
+            aria-pressed={!dessin}
+            title={prof ? 'Ranger le stylo (le générateur se manipule sur l’écran de la classe)' : 'Manipuler le générateur : taper, Aide, Valider… (Échap range le stylo)'}
+            onClick={() => setOutils(manipuler)}
+          >
+            <Pictogramme nom="main" /> <span className="exo-libelle-mode">Manipuler</span>
+          </button>
+          <button
+            type="button"
+            className={`projection-outil exo-bouton${dessin ? ' actif' : ''}`}
+            aria-pressed={dessin}
+            title="Écrire par-dessus le générateur (S) : il ne reçoit plus les clics"
+            onClick={() => setOutils((o) => (enDessin(o) ? o : basculerStylo(o)))}
+          >
+            <Pictogramme nom="crayon" /> <span className="exo-libelle-mode">Écrire</span>
+          </button>
+        </span>
+        <span className="projection-separateur" aria-hidden="true" />
+        <button type="button" className="projection-outil exo-bouton" aria-label="Plus petit" title="Générateur plus petit" disabled={p.taille <= 0} onClick={() => exo.actions.taille(-1)}>
+          <span className="exo-a" aria-hidden="true">
+            A−
+          </span>
+        </button>
+        <span className="exo-taille" aria-live="polite">
+          <span className="sr-only">Taille du générateur : </span>
+          {Math.round(k * 100)} %
+        </span>
+        <button type="button" className="projection-outil exo-bouton" aria-label="Plus grand" title="Générateur plus grand (lisible du fond de la classe)" disabled={p.taille >= TAILLES_GENERATEUR.length - 1} onClick={() => exo.actions.taille(1)}>
+          <span className="exo-a exo-a--grand" aria-hidden="true">
+            A+
+          </span>
+        </button>
+        <span className="projection-separateur" aria-hidden="true" />
+        <button type="button" className="projection-outil exo-bouton" aria-label="Un autre exercice" title="Un autre exercice du générateur, sur une page vierge (les traits de celui-ci sont gardés)" onClick={exo.actions.autre}>
+          <Pictogramme nom="annuler" /> <span className="exo-libelle">Un autre exercice</span>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Vue du professeur (deux écrans) : à la place de « Suivante », ce qui se passe au tableau et les deux actions. */
+export function PanneauExerciceProf({ exo, titre }: { exo: ExercicesProjection; titre: string }) {
+  const p = exo.page
+  if (!p) return null
+  const ecran = libelleEcran(p.essai, p.etape, p.total)
+  return (
+    <section className="prof-exo-seul" aria-label="Générateur au tableau">
+      <p className="prof-exo-tete">
+        <span>Au tableau</span> <span className="prof-exo-badge">générateur {p.gen}</span>
+      </p>
+      <p className="prof-exo-titre">{titre}</p>
+      <p className="prof-exo-ligne">
+        Exercice n° {p.n}
+        {ecran ? ` · ${ecran}` : ''}
+      </p>
+      <p className="prof-exo-aide">Le générateur tourne sur l’écran de la classe : on y tape, on y touche Aide et Valider. Tes traits s’y affichent aussi, une page par écran du générateur.</p>
+    </section>
+  )
+}

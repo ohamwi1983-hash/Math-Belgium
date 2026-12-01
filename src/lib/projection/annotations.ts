@@ -12,7 +12,7 @@
  * gardées et réapparaissent quand elle revient.
  */
 import type { ModeAngle } from './calculatrice'
-import { validerExercices } from './exerciceTableau'
+import { pagesAnnoteesExercice, validerExercices } from './exerciceTableau'
 import type { PageExercice } from './exerciceTableau'
 import type { Gabarit } from './gabarits'
 import type { Morceau } from './morceaux'
@@ -178,7 +178,8 @@ export interface DonneesAnnotations {
   vues: Record<string, string>
   /** Fond proposé pour une nouvelle page. */
   fond: FondBlanc
-  /** Pages d'exercice projetées (P1), par clé de diapo, dans l'ordre (facultatif : données d'avant le 28/11/2026). */
+  /** Exercices du générateur projetés, par clé de diapo, dans l'ordre (facultatif ; une séance de la version papier P1
+   * du 28/11/2026 est lue sans erreur, voir `pageExerciceDepuis`). */
   exercices?: Record<string, PageExercice[]>
   maj: number
 }
@@ -198,10 +199,10 @@ export function resumeAnnotations(d: Pick<DonneesAnnotations, 'pages' | 'blanche
   for (const [cle, l] of d.pages) if (cle.startsWith('d:') && l.length > 0) diapos++
   let blanches = 0
   for (const liste of Object.values(d.blanches)) for (const p of liste) if (pageBlancheUtile(p, pages)) blanches++
-  // Exercices projetés (P1) : comptés seulement si on les passe (ils partent tous dans l'export, même sans trait).
+  // Générateur projeté : les écrans où l'on a écrit (comptés seulement si on passe les exercices).
   if (!d.exercices) return { diapos, blanches }
   let exercices = 0
-  for (const liste of Object.values(d.exercices)) exercices += liste.length
+  for (const liste of Object.values(d.exercices)) for (const p of liste) exercices += pagesAnnoteesExercice(p, pages).length
   return { diapos, blanches, exercices }
 }
 

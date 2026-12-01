@@ -526,6 +526,11 @@ Tout passe par le cadre commun de la page d'un générateur (`EntrainementPage`)
 partagés : **aucun `App*.tsx` réécrit**, `SelecteurVarianteDev` intact (ni masqué ni retouché, il garde même
 sa taille), aucune saisie filtrée, aucun chronomètre, aucun point.
 
+**Générateur projeté en classe** (`?projection=1`, 01/12/2026 — `chapter-components.md`, « Projeter un exercice ») : même cadre,
+sans « ‹ » ni « Aa » (`BarreGenerateur` prop `projection`), sans « Revoir le cours » / « Voir ma progression » (`FinExercice`
+`sansLiens`), rien noté dans « Ma progression », thème clair et réglages du site sur la page (jamais écrits dans
+`lecture:reglages`), aides de lecture tues ; `projectionGenerateur.ts` chargé à la demande. Ce n'est jamais une page d'élève.
+
 ### Taille du texte (`src/entrainement/confortLecture.css`, chargé après `cadre.css`)
 
 - **Méthode** : les tailles de `cadre.css` / `theme.css` sont écrites `calc(Npx * var(--g-t, 1))` (texte de

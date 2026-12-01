@@ -14,6 +14,9 @@ interface Props {
   contexte: string;
   /** Origine connue (`?depuis=`, `lib/retourGenerateur.ts`) : « ‹ » ouvre un petit menu à DEUX choix au lieu du lien. */
   choix?: ChoixRetour[];
+  /** Générateur projeté en classe (`?projection=1`) : ni « ‹ » (on ferme depuis la projection) ni « Aa » (la taille se
+   * règle par A− / A+ de la projection). */
+  projection?: boolean;
 }
 
 export interface ChoixRetour {
@@ -172,7 +175,7 @@ const LIBELLES: Record<string, string> = {
  * Bouton « Aa » (confort de lecture, côté élève, lot G) en bout de barre : il ouvre le panneau commun
  * (taille, police, couleurs…), qui s'applique aussi au générateur (`confortLecture.css`).
  */
-export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix }: Props) {
+export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, projection = false }: Props) {
   const { segments, consultable } = useEtatCadre();
   const store = useStoreCadre();
   const total = segments?.length ?? 0;
@@ -180,8 +183,8 @@ export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix }
   const etape = total === 0 ? 0 : indexCourant >= 0 ? indexCourant + 1 : Math.min(total, segments!.filter(estClos).length + 1);
 
   return (
-    <div className="gen-barre no-export">
-      {choix && choix.length > 1 ? (
+    <div className={`gen-barre no-export${projection ? " gen-barre-projection" : ""}`}>
+      {projection ? null : choix && choix.length > 1 ? (
         <RetourAChoix choix={choix} libelleRetour={libelleRetour} />
       ) : (
         <Link className="gen-barre-retour" to={lienChapitre} aria-label={libelleRetour} title={libelleRetour}>
@@ -216,7 +219,7 @@ export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix }
           Étape {etape}&nbsp;/&nbsp;{total}
         </p>
       )}
-      <BoutonLecture variante="etape" />
+      {!projection && <BoutonLecture variante="etape" />}
     </div>
   );
 }

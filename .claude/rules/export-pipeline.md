@@ -47,10 +47,16 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   `jspdf` chargés à la demande), qui réutilise `toutesLesReglesCss` / `retirerPreferenceSombre` /
   `inlinerPolices` de `buildHtml.ts` (exportées pour lui) — voir `chapter-components.md`, « Mode
   projection » et « Projection annotée ». L'export du CHAPITRE reste HTML seulement.
-  Depuis le 28/11/2026 (chantier O), ce même export ajoute, juste après une diapo « S'entraîner », les pages
-  d'EXERCICE projetées (« Projeter un exercice » : l'énoncé, puis les pages du corrigé jusqu'à la plus loin montrée
-  ou annotée, tirées de nouveau par leur code avec le registre des adaptateurs, chargé à la demande) ; jamais les
-  points de participation ni la vidéo — voir `chapter-components.md`, « Outils par-dessus ».
+  Depuis le 01/12/2026 (« Projeter un exercice » = le VRAI générateur dans la scène, la version papier P1 du
+  28/11/2026 et ses pages énoncé / corrigé exportées sont retirées), ce même export ajoute, juste après une diapo
+  « S'entraîner », une page « Exercice du générateur — titre » par ÉCRAN du générateur où le professeur a écrit
+  (`pagesAnnoteesExercice`, genre `exercice`, ordre exercice puis écran) : FOND BLANC + titre (« gen7 · exercice n° 1 ·
+  étape 2 »), les traits par-dessus (`ScenePageGenerateur`), notes « Exercice du générateur — … — étape 2 — après « … » ».
+  Choix : pas de capture de l'iframe — elle ne montre que l'écran du moment (souvent fermée à l'export) et une photo de
+  chaque écran au moment où on le quitte serait lourde et fragile ; un écran sans trait n'est pas exporté. Plus aucun
+  registre d'adaptateurs chargé par la projection. Séance P1 gardée : la page `x:<id>` (énoncé) part en page blanche
+  titrée, les pages du corrigé `x:<id>:<k>` sont ignorées. Jamais les points de participation ni la vidéo — voir
+  `chapter-components.md`, « Outils par-dessus ».
   Écran blanc enrichi (28/11/2026) : gabarits et morceaux collés sont rendus DANS le fond de leur page blanche
   (`ObjetsExport`, rastérisé avec elle : sous le surligneur et le stylo, sans hachures) ; aires, tangentes, points,
   vecteurs et courbes à paramètres (valeur du moment) dans le calque du stylo (`peindreCourbes(…, elements)` +

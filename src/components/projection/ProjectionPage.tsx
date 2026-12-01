@@ -29,7 +29,7 @@ import { DialogueFinProjection, useMatiereProjection } from './MatiereFinProject
 import type { PropositionMatiere } from '../../lib/projection/matiereProjetee'
 import { BoutonPoints, PanneauPoints, ParticipationProjetee, ReglagesParticipationDialogue, useParticipation } from './Participation'
 import { BoutonEnregistrer, DialogueEnregistrer, DialogueVideoPrete, RappelEnregistrement, useEnregistrement, useEnregistrementDistant } from './Enregistrement'
-import { ChercherAffiche, ContexteExerciceTableau, ErreurExercice, OutilsExercice, PanneauExerciceProf, ScenePageExercice, useExercicesProjection } from './ExerciceTableau'
+import { CadreGenerateurAilleurs, ContexteExerciceTableau, enDessin, OutilsExercice, PanneauExerciceProf, SceneGenerateur, useExercicesProjection } from './ExerciceTableau'
 import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
@@ -464,6 +464,9 @@ function FondPage({ projection }: { projection: Projection }) {
   return <FondBlancTableau fond={p?.fond ?? projection.etat.fond} ex={p?.ex} ey={p?.ey} vue={p?.vue} carreau={p?.carreau} />
 }
 
+/** Générateur projeté ouvert : → / Espace / clic ne changent pas de diapo (on quitterait l'exercice par mégarde). */
+const rien = () => undefined
+
 /** Sélecteur des éléments qui gardent leurs clics (jamais « diapo suivante »). */
 const INTERACTIFS = 'button, a, input, select, textarea, .diapo-atelier, .projection-barre, .projection-interactif'
 
@@ -515,10 +518,10 @@ function VueDiapos({
   const barreVisible = pleinIci ? presDuBas || outils.stylo || outils.menuMinuteur || outils.menuExport || outils.ensemble : barreActive
   const glisse = useRef<{ x: number; y: number } | null>(null)
   const d = diapos[etat.index]
-  // P1 : exercice projeté par-dessus la diapo — → / Espace / clic = ligne suivante du corrigé.
-  const exo = useExercicesProjection(chapter, diapos, projection)
-  const avancer = exo.page ? exo.actions.suivante : suivant
-  const reculer = exo.page ? exo.actions.precedente : precedent
+  // Générateur projeté par-dessus la diapo : → / Espace / clic ne changent pas de diapo tant qu'il est ouvert.
+  const exo = useExercicesProjection(chapter, projection)
+  const avancer = exo.page ? rien : suivant
+  const reculer = exo.page ? rien : precedent
 
   useEffect(() => {
     if (repli) signaler('La fenêtre des diapos a été bloquée par le navigateur : projection sur un seul écran. Autorise les fenêtres surgissantes de ce site pour utiliser deux écrans.')
@@ -606,7 +609,7 @@ function VueDiapos({
           <>
             {d && <Diapo key={d.cle} diapo={d} chapter={chapter} pas={etat.pas} mode="direct" debut={etat.debut} atelier={{ plein: atelierPlein.plein, basculerPlein: atelierPlein.basculer }} />}
             <FondPage projection={projection} />
-            {exo.page && exo.exercice && <ScenePageExercice ex={exo.exercice} page={exo.page} />}
+            <SceneGenerateur exo={exo} chapter={chapter} dessin={enDessin(outils)} fermer={exo.actions.fermer} />
             <Annotations projection={projection} magasin={magasin} annotations={ann.annotations} page={ann.page} blanche={ann.blanche} outils={outils} echelle={echelle} role={role} surEcrire={surEcrire} setOutils={setOutils} />
           </>
         )}
@@ -614,9 +617,7 @@ function VueDiapos({
       </ContexteExerciceTableau.Provider>
       <MinuteurAffiche projection={projection} />
       {etat.blanc && <OutilsBlanc projection={projection} annotations={ann.annotations} outils={outils} setOutils={setOutils} visible={barreVisible} />}
-      <OutilsExercice exo={exo} visible={barreVisible} />
-      <ChercherAffiche page={exo.page} onArreter={() => exo.actions.chercher(null)} />
-      <ErreurExercice exo={exo} />
+      <OutilsExercice exo={exo} visible={barreVisible} outils={outils} setOutils={setOutils} />
       <OutilsDessin outils={outils} setOutils={setOutils} />
       {pleinIci && (
         <button
@@ -728,10 +729,11 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
   const [maintenant, setMaintenant] = useState(() => Date.now())
   const reste = useResteMinuteur(etat.minuteur.fin)
   const d = diapos[etat.index]
-  // P1 : exercice projeté ; « Pour toi seul » remplace la colonne Suivante / Notes.
-  const exo = useExercicesProjection(chapter, diapos, projection)
-  const avancer = exo.page ? exo.actions.suivante : suivant
-  const reculer = exo.page ? exo.actions.precedente : precedent
+  // Générateur projeté : il tourne sur l'écran de la classe ; ici, un cadre clair et « Au tableau » à la place de « Suivante ».
+  const exo = useExercicesProjection(chapter, projection)
+  const titreGenerateur = d?.type === 'entrainement' ? d.titre : ''
+  const avancer = exo.page ? rien : suivant
+  const reculer = exo.page ? rien : precedent
   // P5 : en deux écrans, on filme la fenêtre des diapos (choisie dans la fenêtre de partage du navigateur).
   const rec = useEnregistrement({ chapter, diapos, index: etat.index, role: 'prof', cible: () => null })
   const dialogueRec = rec.phase === 'reglages' || rec.phase === 'fini'
@@ -913,24 +915,23 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
                 <>
                   {d && (d.type === 'atelier' ? <DiapoAtelierProf diapo={d} chapter={chapter} /> : <Diapo key={d.cle} diapo={d} chapter={chapter} pas={etat.pas} mode="direct" debut={etat.debut} />)}
                   <FondPage projection={projection} />
-                  {exo.page && exo.exercice && <ScenePageExercice ex={exo.exercice} page={exo.page} />}
+                  <CadreGenerateurAilleurs exo={exo} titre={titreGenerateur} />
                   <Annotations projection={projection} magasin={magasin} annotations={ann.annotations} page={ann.page} blanche={ann.blanche} outils={outils} echelle={echelle} role="prof" surEcrire={surEcrire} setOutils={setOutils} />
                 </>
               )}
             </Scene>
             </ContexteExerciceTableau.Provider>
             {etat.blanc && <OutilsBlanc projection={projection} annotations={ann.annotations} outils={outils} setOutils={setOutils} />}
-            <OutilsExercice exo={exo} visible />
-            <ChercherAffiche page={exo.page} onArreter={() => exo.actions.chercher(null)} />
+            <OutilsExercice exo={exo} visible outils={outils} setOutils={setOutils} prof />
             <OutilsDessin outils={outils} setOutils={setOutils} />
           </div>
           {exo.page ? (
             <div className="prof-navigation">
-              <button type="button" className="projection-bouton prof-nav" onClick={reculer} disabled={exo.page.pas === 0}>
-                <Pictogramme nom="precedent" /> Ligne précédente
+              <button type="button" className="projection-bouton prof-nav" onClick={exo.actions.fermer}>
+                <Pictogramme nom="fermer" /> Fermer le générateur
               </button>
-              <button type="button" className="projection-bouton-plein prof-nav" onClick={avancer} disabled={!exo.exercice || exo.page.pas >= exo.total}>
-                {exo.page.pas >= exo.total ? 'Corrigé terminé' : `Ligne suivante (${exo.page.pas + 1} / ${exo.total})`} <Pictogramme nom="suivant" />
+              <button type="button" className="projection-bouton-plein prof-nav" onClick={exo.actions.autre}>
+                Un autre exercice <Pictogramme nom="suivant" />
               </button>
             </div>
           ) : (
@@ -950,10 +951,11 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
             <section className="prof-points" aria-label="Points de participation">
               <PanneauPoints part={part} prive onReglages={() => setReglagesPoints(true)} onFermer={() => setColonnePoints(false)} />
             </section>
-          ) : exo.page ? (
-            <PanneauExerciceProf exo={exo} />
           ) : (
           <>
+          {exo.page ? (
+            <PanneauExerciceProf exo={exo} titre={titreGenerateur} />
+          ) : (
           <section className="prof-suivante" aria-label="Suivante">
             <p className="prof-etiquette">{prochaine ? prochaine.texte : 'Fin de la projection'}</p>
             {prochaine && (
@@ -962,6 +964,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
               </Scene>
             )}
           </section>
+          )}
           <section className="prof-notes" aria-label="Notes">
             <p className="prof-etiquette">Notes{d?.type === 'exemple' ? ' · corrigé' : d?.type === 'teste' ? ' · réponse' : ''}</p>
             {d && d.notes.length > 0 ? (

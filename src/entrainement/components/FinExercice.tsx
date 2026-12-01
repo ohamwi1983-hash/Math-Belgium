@@ -6,7 +6,7 @@ import { estClos, type StoreCadre } from './cadreGenerateur'
 import '../../components/eleve/guideEleve.css'
 
 /** Bouton du générateur qui lance un nouvel exercice (libellés partagés des applis : « Nouvel exercice »…). */
-const NOUVEL_EXERCICE = /^\s*(nouvel exercice|nouvel essai|nouvelle question|nouvelle série|nouveau tirage|recommencer|un autre exercice|exercice suivant)/i
+export const NOUVEL_EXERCICE = /^\s*(nouvel exercice|nouvel essai|nouvelle question|nouvelle série|nouveau tirage|recommencer|un autre exercice|exercice suivant)/i
 
 function boutonNouvelExercice(racine: HTMLElement): HTMLButtonElement | null {
   const candidats = [...racine.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.closest('.ge-fin-ex') && !b.disabled && b.getClientRects().length > 0 && NOUVEL_EXERCICE.test(b.textContent ?? ''))
@@ -37,6 +37,7 @@ export function FinExercice({
   lienCours,
   lienProgression,
   relancer,
+  sansLiens = false,
 }: {
   ecrans: string
   fermer: () => void
@@ -50,6 +51,8 @@ export function FinExercice({
   lienProgression: string
   /** Remonte l'appli (aucun bouton « Nouvel exercice » trouvé). */
   relancer: () => void
+  /** Générateur projeté en classe : ni « Revoir le cours » ni « Voir ma progression » (on ne quitte pas le générateur). */
+  sansLiens?: boolean
 }) {
   const [explique, setExplique] = useState<Competence | null>(null)
   const carte = useRef<HTMLElement>(null)
@@ -131,12 +134,16 @@ export function FinExercice({
       <button type="button" className="ge-bouton-plein" onClick={unAutre}>
         Un autre exercice
       </button>
-      <Link className="ge-bouton-contour" to={lienCours}>
-        {etape ? `Revoir le cours du point ${etape}` : 'Revoir le cours du chapitre'}
-      </Link>
-      <Link className="ge-bouton-contour" to={lienProgression}>
-        Voir ma progression
-      </Link>
+      {!sansLiens && (
+        <>
+          <Link className="ge-bouton-contour" to={lienCours}>
+            {etape ? `Revoir le cours du point ${etape}` : 'Revoir le cours du chapitre'}
+          </Link>
+          <Link className="ge-bouton-contour" to={lienProgression}>
+            Voir ma progression
+          </Link>
+        </>
+      )}
       {explique ? (
         <p className="ge-explication" id="ge-fin-ex-explication" aria-live="polite">
           <strong>« {NOM_COMPETENCE[explique]} »</strong>, {EXPLICATION_COMPETENCE[explique]}

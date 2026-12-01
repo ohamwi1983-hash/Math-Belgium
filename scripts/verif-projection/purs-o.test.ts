@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { chapitresYouTube, descriptionVideo, horodatage, microParDefaut, nomFichierVideo, teteAvecDuree, titreVideo, jugerNiveau } from '../../src/lib/projection/enregistrement'
 import { beneficiaires, calculerScores, equipesAJour, equipesAuHasard, lireListe, listeDepuisTexte, podium, pointsPositifs, proposer, reglagesDefaut, texteListe, tirerEleve } from '../../src/lib/participation'
-import { clePageExercice, decouperCorrige, pageDuPas, pageExerciceDepuis, validerExercices } from '../../src/lib/projection/exerciceTableau'
+import { clePageExercice, libelleEcran, lireClePageExercice, lireMessageGenerateur, nouvellePageExercice, pageExerciceDepuis, pagesAnnoteesExercice, SOURCE_MESSAGE_GENERATEUR, TAILLE_DEPART, TAILLES_GENERATEUR, urlGenerateurProjete, validerExercices } from '../../src/lib/projection/exerciceTableau'
 
 let n = 0
 function test(nom: string, f: () => void) {
@@ -137,21 +137,38 @@ test('recherche au clavier : premières lettres, accents ignorés', () => {
   assert.deepEqual(proposer(['1', '2', '12'], '1'), ['1', '12'])
 })
 
-// ---------- P1 ----------
-test('pages du corrigé : découpage sans coupure, page de la ligne montrée', () => {
-  const d = decouperCorrige([100, 100, 100, 100, 100], 250, 400)
-  assert.deepEqual(d, [0, 2])
-  assert.equal(pageDuPas(d, 0), 0)
-  assert.equal(pageDuPas(d, 2), 1)
-  assert.equal(pageDuPas(d, 3), 2)
-  assert.deepEqual(decouperCorrige([900, 50], 300, 400), [0, 1])
+// ---------- « Projeter un exercice » : le vrai générateur (01/12/2026, remplace P1) ----------
+test('clés de page : une par exercice et par écran du générateur', () => {
   assert.equal(clePageExercice('x1'), 'x:x1')
-  assert.equal(clePageExercice('x1', 2), 'x:x1:2')
+  assert.equal(clePageExercice('x1', 0, 1), 'x:x1')
+  assert.equal(clePageExercice('x1', 0, 2), 'x:x1:e0-2')
+  assert.equal(clePageExercice('x1', 1, 1), 'x:x1:e1-1')
+  assert.deepEqual(lireClePageExercice('x:x1', 'x1'), { essai: 0, etape: 1 })
+  assert.deepEqual(lireClePageExercice('x:x1:e2-3', 'x1'), { essai: 2, etape: 3 })
+  // Ancienne page du corrigé P1 (`x:<id>:<k>`), autre exercice : ignorées.
+  assert.equal(lireClePageExercice('x:x1:2', 'x1'), null)
+  assert.equal(lireClePageExercice('x:x12', 'x1'), null)
+  const pages = new Map<string, unknown[]>([['x:x1:e0-2', [1]], ['x:x1', [1]], ['x:x1:e0-3', []], ['x:x1:4', [1]], ['d:a', [1]]])
+  assert.deepEqual(pagesAnnoteesExercice({ id: 'x1' }, pages).map((x) => x.cle), ['x:x1', 'x:x1:e0-2'])
 })
-test('pages d’exercice gardées : lecture tolérante', () => {
-  assert.equal(pageExerciceDepuis({ id: 'a', gen: '6gen9', code: 'pasuncode' }), null)
-  const p = pageExerciceDepuis({ id: 'a', gen: '6gen9', code: 'K7Q4MX', n: 2, pas: 3, page: 1, reponse: 1 })
-  assert.deepEqual(p, { id: 'a', gen: '6gen9', code: 'K7Q4MX', n: 2, pas: 3, page: 1, reponse: true, chercher: null })
-  assert.deepEqual(Object.keys(validerExercices({ 'd:1': [p, { id: 3 }], 'd:2': [] })), ['d:1'])
+test('exercices gardés : lecture tolérante (séance P1 comprise), taille bornée', () => {
+  assert.equal(pageExerciceDepuis({ id: 'a' }), null)
+  assert.equal(pageExerciceDepuis(null), null)
+  // Séance de la version papier P1 : lue comme un exercice du générateur au premier écran.
+  const ancienne = pageExerciceDepuis({ id: 'a', gen: '6gen9', code: 'K7Q4MX', n: 2, pas: 3, page: 1, reponse: 1, chercher: null })
+  assert.deepEqual(ancienne, { id: 'a', gen: '6gen9', n: 2, essai: 0, etape: 0, total: 0, taille: TAILLE_DEPART })
+  assert.equal(pageExerciceDepuis({ id: 'b', gen: 'gen1', taille: 99 })?.taille, TAILLES_GENERATEUR.length - 1)
+  assert.deepEqual(Object.keys(validerExercices({ 'd:1': [ancienne, { id: 3 }], 'd:2': [], 'd:3': 'x' })), ['d:1'])
+  const nouvelle = nouvellePageExercice('gen14', 1)
+  assert.ok(/^x[a-z0-9]+$/.test(nouvelle.id) && nouvelle.essai === 0 && nouvelle.taille === TAILLE_DEPART)
+})
+test('messages du générateur projeté : seulement les nôtres', () => {
+  assert.equal(lireMessageGenerateur({ type: 'ecran', essai: 1 }), null)
+  assert.equal(lireMessageGenerateur('ecran'), null)
+  assert.deepEqual(lireMessageGenerateur({ source: SOURCE_MESSAGE_GENERATEUR, type: 'ecran', essai: 1, etape: 2.7, total: -1 }), { source: SOURCE_MESSAGE_GENERATEUR, type: 'ecran', essai: 1, etape: 2, total: 0 })
+  assert.equal(libelleEcran(0, 2, 3), 'étape 2 / 3')
+  assert.equal(libelleEcran(1, 1), 'exercice 2 · étape 1')
+  assert.equal(libelleEcran(0, 0), '')
+  assert.equal(urlGenerateurProjete('4e', 'gen14'), '/entrainement/4e/gen14?projection=1')
 })
 console.log(`${n} tests réussis`)

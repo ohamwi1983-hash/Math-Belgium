@@ -50,7 +50,7 @@ function useZoneLecture(): HTMLElement | null {
     const chercher = () => {
       attente = 0
       const z = document.querySelector<HTMLElement>(SELECTEUR_ZONE)
-      setZone(z && !document.querySelector('.projection') ? z : null)
+      setZone(z && !document.querySelector('.projection') && !document.documentElement.hasAttribute('data-projection-generateur') ? z : null)
     }
     chercher()
     const obs = new MutationObserver(() => {

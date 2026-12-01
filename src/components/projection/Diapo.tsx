@@ -311,7 +311,7 @@ function corps(d: DonneesDiapo, chapter: ChapterContent, pas: number, mode: Mode
                   >
                     Ouvrir le générateur <span aria-hidden="true">↗</span>
                   </a>
-                  {/* P1 : seulement pour un générateur de ce site qui a un adaptateur papier (contexte de la projection). */}
+                  {/* « Projeter un exercice » : le vrai générateur par-dessus la diapo, pour tout générateur de ce site (contexte de la projection). */}
                   <BoutonProjeterExercice generatorId={d.generatorId} />
                 </div>
               )}
