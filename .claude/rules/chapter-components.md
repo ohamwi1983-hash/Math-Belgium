@@ -241,7 +241,7 @@ diapo précédente revient ENTIÈRE). Clavier (écouteur posé par cette page se
 blanc ; G vue d'ensemble ; Échap ferme ce qui est ouvert sinon ouvre la vue d'ensemble ; S stylo ;
 H surligneur ; Q équerre ; C compas ; K calculatrice ; Ctrl/Cmd+Z annuler ; F / F5 plein écran (aucune
 de ces lettres n'était prise). Une touche dans un champ ou un atelier (Shadow DOM compris,
-`composedPath`) lui revient ; sur un bouton, seules les lettres restent des raccourcis. Clic sur la diapo = suivant (sauf boutons, atelier, stylo actif) ;
+`composedPath`) lui revient ; sur un bouton, seules les lettres restent des raccourcis. Clic ou appui sur la diapo : RIEN (décision du professeur du 01/12/2026 — on passait à la diapo suivante par mégarde en voulant écrire ou déplacer un objet ; ne pas le remettre ; avancer = clavier / télécommande, flèches de la barre, glisser au doigt) ;
 glisser au doigt = suivant / précédent.
 - Barre du bas (`BarreOutils`) : fil « chapitre · point n · titre court », stylo, équerre, compas,
   calculatrice, minuteur (1/2/3/5/10 min, affiché en haut à droite, rouge clignotant à 0), écran blanc,
@@ -918,7 +918,7 @@ principal n'a pas bougé) ; rien n'est envoyé au serveur.
     (`PageExercice` : `id`, `gen`, `n`, `essai`, `etape`, `total`, `taille`) + `exercice` (id ouvert ; retombe à null en
     changeant de diapo ; l'écran blanc le CACHE sans le fermer — `pageExerciceOuverte` vs `pageExerciceCourante` —, la saisie
     reste). Échap (après avoir rangé le stylo, et aussi depuis l'iframe hors dialogue du générateur) ou « Fermer » referme.
-    → / Espace / clic ne changent pas de diapo tant qu'il est ouvert. Conservé (`DonneesAnnotations.exercices`), effacé par
+    → / Espace ne changent pas de diapo tant qu'il est ouvert. Conservé (`DonneesAnnotations.exercices`), effacé par
     « Nouvelle séance ».
   - **Iframe de même origine** vers la route réelle `/entrainement/<niveau>/<id>?projection=1` (`SceneGenerateur`) : on fait
     l'exercice comme un élève (saisie, Aide, Je bloque, Valider, écrans, corrigé du générateur). `EntrainementPage` lit

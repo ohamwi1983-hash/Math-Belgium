@@ -467,8 +467,6 @@ function FondPage({ projection }: { projection: Projection }) {
 /** Générateur projeté ouvert : → / Espace / clic ne changent pas de diapo (on quitterait l'exercice par mégarde). */
 const rien = () => undefined
 
-/** Sélecteur des éléments qui gardent leurs clics (jamais « diapo suivante »). */
-const INTERACTIFS = 'button, a, input, select, textarea, .diapo-atelier, .projection-barre, .projection-interactif'
 
 // ---------- un écran / fenêtre des diapos ----------
 
@@ -588,9 +586,9 @@ function VueDiapos({
           if (outils.menuMinuteur || outils.menuExport) setOutils((o) => ({ ...o, menuMinuteur: false, menuExport: false }))
           return
         }
-        const cible = e.target as HTMLElement
-        if (cible.closest(INTERACTIFS)) return
-        avancer()
+        // Décision du professeur (01/12/2026) : un appui ou un clic sur la diapo ne fait PLUS « diapo suivante » (on y
+        // passait par mégarde en voulant écrire ou déplacer un objet). Avancer : → / Espace / télécommande, flèches de la
+        // barre, glisser horizontal au doigt.
       }}
       onPointerDown={(e) => {
         if (e.pointerType !== 'mouse') glisse.current = { x: e.clientX, y: e.clientY }
@@ -743,7 +741,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
   const [reglagesPoints, setReglagesPoints] = useState(false)
   const prochaine: { diapo: DonneesDiapo; pas: number; texte: string } | null = d
     ? etat.pas < d.pas
-      ? { diapo: d, pas: etat.pas + 1, texte: 'Prochain clic : étape suivante de cette diapo' }
+      ? { diapo: d, pas: etat.pas + 1, texte: 'Touche → : étape suivante de cette diapo' }
       : diapos[etat.index + 1]
         ? { diapo: diapos[etat.index + 1], pas: 0, texte: `Diapo suivante (${etat.index + 2} / ${diapos.length})` }
         : null

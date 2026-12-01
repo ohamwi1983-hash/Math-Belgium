@@ -48,7 +48,7 @@ export function Diapo({ diapo, chapter, pas, mode, debut, atelier }: { diapo: Do
     <div ref={racine} className={`diapo theme-clair diapo--${diapo.type}`} data-mode={mode} data-cle={diapo.cle} data-plein={plein ? '' : undefined}>
       <div className="diapo-filet" aria-hidden="true" />
       <div ref={contenu} className="diapo-contenu">
-        {/* Lien nommé vers un autre chapitre : texte seul (un clic sur la diapo = diapo suivante). */}
+        {/* Lien nommé vers un autre chapitre : texte seul (un clic sur la diapo ne fait rien). */}
         <ModeLiensChapitre.Provider value="texte">
           <div className="diapo-pile">{corps(diapo, chapter, p, mode, toutVisible, debut, atelier)}</div>
         </ModeLiensChapitre.Provider>
@@ -179,7 +179,7 @@ function corps(d: DonneesDiapo, chapter: ChapterContent, pas: number, mode: Mode
                         <RichText text={l.text} />
                       </span>
                       {etat === 'future' && <span className="diapo-cache" aria-hidden="true" />}
-                      {etat === 'future' && i === revelees && mode === 'direct' && <span className="diapo-indice">→ clic ou espace pour révéler</span>}
+                      {etat === 'future' && i === revelees && mode === 'direct' && <span className="diapo-indice">→ ou Espace pour révéler</span>}
                     </span>
                   </li>
                 )
@@ -218,7 +218,7 @@ function corps(d: DonneesDiapo, chapter: ChapterContent, pas: number, mode: Mode
               })}
             </div>
           </div>
-          {!toutVisible && mode === 'direct' && reste > 0 && <p className="diapo-indice diapo-indice--bas">→ clic ou espace : la suite ({reste})</p>}
+          {!toutVisible && mode === 'direct' && reste > 0 && <p className="diapo-indice diapo-indice--bas">→ ou Espace : la suite ({reste})</p>}
         </>
       )
     }
