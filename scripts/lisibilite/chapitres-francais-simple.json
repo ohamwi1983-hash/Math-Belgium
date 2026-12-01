@@ -120,6 +120,11 @@
       "chapitre": "6e-6h/primitives-integrales",
       "themes": ["derivees", "integrales"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/variables-aleatoires",
+      "themes": ["variables-aleatoires"],
+      "exceptions": []
     }
   ]
 }

@@ -7515,3 +7515,42 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   52 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur (l'exemple de « linéarité », une
   seule formule de 385 px, élargissait tout le lexique de 11 px : coupé en deux formules), progression d'un élève
   conservée (2 / 7 points, paquet de 28 cartes).
+
+- **6e (6h), Chapitre 8 — Variables aléatoires et lois de probabilités** (`variables-aleatoires`) : **français simple + mots
+  du cours** (01/12/2026, dernier lot « 10 chapitres de 6e (6h) + 1 de 5e (6h) »). Mesures avant → après
+  (`controle-lisibilite`) : 14,5 → 10,4 mots par phrase ; phrases de plus de 20 mots 26,7 % (197 / 738) → 1,1 %
+  (12 / 1 083) ; plus de 25 mots 16,0 % → 0 % (aucune exception) ; plus de 35 mots 3,9 % → 0 % ; mots de manuel 35 → 0 ;
+  10 736 → 11 239 mots (+ 4,7 %). Textes seulement (`structure.mjs` : mêmes ids, 266 unités, blocs, cartes, figures,
+  ateliers, champs non textuels, formules bloc par bloc ; seuls écarts non textuels voulus : quatre cellules du tableau
+  « classer six variables » du point 4, « (§ 8) / (§ 2) / (§ 6) / (§ 5) » → « (point n) »). Badges, labels d'exemples,
+  `tag`, kickers, titres, formulaire, synthèse et `enTroisPhrases` inchangés.
+- Choix : « § n », « section 5 », « cette section » → « point n », « ce point » (atelier « valeur moyenne », légende du
+  contrôle qualité, historique de Moivre / Gauss / Laplace, démonstration de Z, Bayes, Poisson, choix du modèle) ;
+  « strictement positive / croissante / supérieur » → « plus grande que 0 », « croissante (elle monte sans jamais
+  stagner) », « plus grand que … (jamais égal) » ; « les deux membres » → « les deux côtés » ; « désormais » →
+  « maintenant » ; « c'est-à-dire » → « autrement dit » ou phrase coupée ; « en revanche » → « mais » ; « ainsi que » →
+  phrase coupée ; « Soit … » → « Prends … » ; « survient » → « arrive » ; « modélise » → « décrit » ; « une probabilité
+  est croissante pour l'inclusion » → « un événement plus petit a une probabilité plus petite (ou égale) » ; énoncé
+  « classer six variables » numéroté (1)–(6) ; définition binomiale en 4 phrases numérotées ; descriptions des cartes
+  6gen49–53, 6gen110–122 coupées en phrases courtes (mêmes contenus). Gardés et mis au lexique (vrais mots du cours ou
+  des générateurs) : « approximation », « proportion », « a priori » / « a posteriori ». Ajouts d'explication courts :
+  issue, dénombrable (« on peut les numéroter »), dispersion, gain net, mise, linéarité, sans remise, équiprobable,
+  transformation affine, épreuve de Bernoulli, indépendantes, cumuls, incompatibles, uniformément réparti, trotteuse,
+  loi centrée réduite (moyenne 0, écart-type 1), standardisation, quantile à 95 %, mode et médiane, tolérance, rebut,
+  probabilité conditionnelle, sinistre, « s'approcher », conventions, échantillon, recette, effectif, taux moyen
+  constant, factorielle, ruade, règle de trois. Erreur de langue corrigée dans le cours d'origine (point 2, « Ce que tu
+  sais déjà ») : « on écrit … et choisi entre » → « On choisit entre ». Thème de vocabulaire `variables-aleatoires`
+  ajouté à `vocabulaire-cours.json` (53 mots, ceux du lexique) ; le chapitre est déclaré avec ce seul thème.
+- **Lexique** : `src/content/lexiques/6e-6h/variables-aleatoires.ts`, 53 mots (variable aléatoire … seuil d'alerte) ;
+  « variable aléatoire discrète / continue » séparées de « variable aléatoire » (la forme la plus longue gagne) ;
+  « loi uniforme » est une forme de « loi uniforme continue » (au point 1, « loi uniforme » n'apparaît qu'en gras
+  ou en titre) ; « réunion » est une forme de « union » ; `pasDans` pour « mise » (« mise en évidence », « mise au même
+  dénominateur » des démonstrations). « normale » seule et « Poisson » seul ne sont PAS des formes (« C'est normal »,
+  « Siméon Denis Poisson »).
+  Piège trouvé à la vérification : une formule d'exemple trop longue dans le lexique (« variance », « espérance »,
+  « complément ») élargissait toute la liste « Les mots du cours » sur téléphone (`scrollWidth` 463 / 390) — coupée en
+  plusieurs `$…$` (aucune formule de plus de 300 px dans une fiche). Vérifié (build de production, « Pré-rendu statique :
+  26 pages », paquet principal 4,28 Mo, Playwright, iPhone 13) au point 6 : 23 mots soulignés (13 distincts), aucun dans
+  un titre, une formule, un gras, une légende ou un tableau, bulle « règle empirique » ouverte (boutons ≥ 44 px),
+  « Revoir le point 1 » depuis un mot du point 1, 53 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur
+  (point 6 et Réviser), progression d'un élève conservée (3 / 8 points, paquet de 27 cartes).
