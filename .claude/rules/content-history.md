@@ -6916,3 +6916,35 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   de production, « Pré-rendu statique : 26 pages », Playwright) : iPhone 13 au point 2 — 21 mots soulignés, aucun dans
   un titre, une formule, une légende ou un tableau, bulle « intervalle » ouverte, 50 mots dans Réviser, 0 erreur
   console, `scrollWidth` = largeur (390 px) ; ids de sections inchangés (progression des élèves conservée).
+
+- **4e, Chapitre 6 — Calcul vectoriel** (`calcul-vectoriel`) : **français simple + mots du cours** (01/12/2026, lot des
+  6 chapitres de 4e restants). Mesures avant → après (`controle-lisibilite`) : 11,5 → 9,4 mots par phrase ; phrases de
+  plus de 20 mots 12,5 % (99 / 791) → 0 % (0 / 1 015) ; plus de 25 mots 6,7 % → 0 % (aucune exception) ; plus de 35 mots
+  2,3 % → 0 % ; mots de manuel 31 → 0 (« résultante » gardé : au lexique et expliqué sur place) ; 9 065 → 9 512 mots
+  (+ 5 %). Textes seulement (`structure.mjs` : mêmes ids, 278 unités, champs non textuels, formules bloc par bloc, aucun
+  nombre changé). Seuls écarts non textuels voulus : étiquette d'étape « partir d'un seul côté et insérer D dans AB »
+  (point 6, ex-« membre »), deux cases du tableau du point 16 (« quelconque » → « n'importe laquelle »), condition du
+  formulaire « deux côtés voisins égaux ». Badges, labels, `enTroisPhrases` et cartes « Teste-toi » (nombre, clés)
+  inchangés.
+- Choix : « consécutifs » → « voisins (qui se suivent) » (côtés d'un quadrilatère, partout, comme dans `enTroisPhrases`) ;
+  « retrancher » → « soustraire » ; « membre de gauche / de droite », « les deux membres » → « côté gauche / droit de
+  l'égalité » ; « multiplication par un scalaire » → « par un réel » ; « vecteur point-à-point » → « vecteur défini par
+  deux points » ; « ambiguïté de la loi des sinus » → « le piège des deux angles possibles » ; « écart angulaire »,
+  « terme correctif », « quotients », « si, et seulement si », « c'est-à-dire », « formaliser », « approximatif »
+  remplacés ; « section n » / « cette section » / « l'ordre des sections » → « point n » / « ce point » / « des
+  points » (tous les renvois). Ajouts d'explication courts : direction (la droite qui porte la flèche) et sens (intro),
+  origine / extrémité, représentant (point 1), réel (point 3), cap, vitesse propre (point 4), télescoper, coefficient
+  (point 6), ce que disent les deux composantes (point 8), réciproque de Pythagore, vol d'oiseau (point 11), translaté
+  (point 12), critère de colinéarité, base (point 13), produit scalaire (point 14, avant l'intuition qui s'en sert),
+  distincts, déviation, angles supplémentaires, direction cardinale, intensité, tension, amont / aval, tablier, d'équerre
+  (point 17).
+- **Lexique** : `src/content/lexiques/4e/calcul-vectoriel.ts`, 56 mots (vecteur … aval) ; thème `vecteurs` ajouté à
+  `vocabulaire-cours.json` (22 mots) ; `pasDans` pour « sens » (dans les deux sens, en sens inverse, autre sens, sens de
+  parcours…), « origine » (origine du repère, dont l'origine), « distance » (distance parcourue), « milieu » (au milieu),
+  « repère » (terrain repéré : « repéré » se normalise en « repere »). « Loi des cosinus » / « loi des sinus » sans
+  `etape` (expliquées dans « Cercle trigonométrique & triangles quelconques »). Vérifié (build de production,
+  26 pages pré-rendues, Playwright) au point 14 : iPhone 13 et 1 280 px, clair / sombre / contraste — mots soulignés,
+  bulle « produit scalaire » ouverte (feuille du bas, « Écouter »), « Revoir le point 1 » depuis « norme », 56 mots dans
+  Réviser, lecture du point, impression, règle + un bloc à la fois, 0 erreur console, `scrollWidth` = largeur,
+  progression d'un élève conservée (3 / 18 points, 61 cartes). Le contrôle « une fois par bloc » du script du pilote
+  signale à tort le groupe `.tiroirs` (7 tiroirs = 7 blocs : chaque mot n'y est souligné qu'une fois par tiroir).

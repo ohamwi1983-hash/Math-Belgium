@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueCalculVectoriel } from '../../lexiques/4e/calcul-vectoriel'
 
 export const calculVectoriel: ChapterContent = {
   level: '4e',
@@ -7,11 +8,11 @@ export const calculVectoriel: ChapterContent = {
   title: 'Calcul vectoriel',
   slug: 'calcul-vectoriel',
   lede:
-    "Un vecteur, ce n'est pas un segment. C'est une **direction**, un **sens** et une " +
-    "**longueur** — rien de plus. Peu importe où tu le dessines sur la feuille ! Dans ce " +
-    "chapitre, tu vas apprendre à manipuler les vecteurs, outil après outil : les relier à des " +
-    "points, les combiner, tester leurs relations entre eux, mesurer leur longueur. Et enfin, " +
-    "les utiliser pour des situations concrètes.",
+    'Un vecteur, ce n\'est pas un segment. C\'est une **direction**, un **sens** et une ' +
+    '**longueur**, rien de plus. Peu importe où tu le dessines sur la feuille ! Dans ce chapitre, ' +
+    'tu vas apprendre à manipuler les vecteurs, un outil après l\'autre. Tu vas les relier à des ' +
+    'points, les combiner et comparer leurs directions. Tu vas aussi mesurer leur longueur. ' +
+    'Enfin, tu vas les utiliser dans des situations concrètes.',
 
   intro: {
     title: "Avant de commencer : qu'est-ce qu'un vecteur ?",
@@ -21,29 +22,29 @@ export const calculVectoriel: ChapterContent = {
         kind: 'intuition',
         label: 'Un nombre ne suffit pas toujours',
         text:
-          "Imagine qu'on te dise : « le trésor est caché à 10 mètres d'ici. » Tu ne sais " +
-          "toujours pas où creuser ! Il manque une **direction** — « 10 mètres vers le " +
-          "nord-est », par exemple. Un simple nombre décrit une longueur. Un **vecteur** " +
-          'décrit un déplacement complet : une longueur et une direction. Voilà exactement ' +
-          'ce que ce chapitre va formaliser.',
+          'Imagine qu\'on te dise : « le trésor est caché à 10 mètres d\'ici. » Tu ne sais toujours pas ' +
+          'où creuser ! Il manque une **direction**, par exemple « 10 mètres vers le nord-est ». Un ' +
+          'simple nombre décrit une longueur. Un **vecteur** décrit un déplacement complet : une ' +
+          'longueur et une direction. C\'est exactement ce que ce chapitre va préciser.',
       },
       {
         kind: 'para',
         text:
-          'Un vecteur $\\vec{AB}$ porte trois informations. Rien de plus : une **direction** ' +
-          '(la droite (AB)), un **sens** (de A vers B), une **longueur** (la distance AB). ' +
-          "Deux vecteurs sont **égaux** dès qu'ils ont ces trois informations en commun. Même " +
-          "s'ils ne sont pas dessinés au même endroit du plan !",
+          'Un vecteur $\\vec{AB}$ porte trois informations, rien de plus. Sa **direction** est la ' +
+          'droite (AB) : la droite qui porte la flèche. Son **sens** dit de quel côté va la flèche : de ' +
+          'A vers B. Sa **longueur** est la distance AB. Deux vecteurs sont **égaux** dès qu\'ils ont ' +
+          'ces trois informations en commun. C\'est vrai même s\'ils ne sont pas dessinés au même ' +
+          'endroit du plan !',
       },
       {
         kind: 'rappel',
         label: 'Ce que tu sais déjà (3e) — la translation',
         items: [
-          'En 3e, tu as déplacé des figures par une **translation** : chaque point glisse de la ' +
-            'même façon — même direction, même sens, même longueur. Ce glissement commun, c\'est ' +
-            'exactement un vecteur.',
-          'On commence par tout faire **sans repère**, avec des flèches et une règle (sections 1 à ' +
-            '7). Les composantes d\'un vecteur dans un repère arrivent ensuite, à la section 8.',
+          'En 3e, tu as déplacé des figures par une **translation**. Chaque point glisse de la même ' +
+            'façon : même direction, même sens, même longueur. Ce glissement commun, c\'est exactement un ' +
+            'vecteur.',
+          'On commence par tout faire **sans repère**, avec des flèches et une règle (points 1 à 7). ' +
+            'Les composantes d\'un vecteur dans un repère arrivent ensuite, au point 8.',
         ],
       },
     ],
@@ -58,7 +59,9 @@ export const calculVectoriel: ChapterContent = {
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
         'Un vecteur porte trois informations : une **direction**, un **sens** et une **longueur** (sa **norme**).',
-        'Deux vecteurs sont **égaux** dès qu\'ils ont la même direction, le même sens et la même longueur, où qu\'ils soient dessinés : $\\vec{AB} = \\vec{CD}$ exactement quand **ABDC** est un parallélogramme.',
+        'Deux vecteurs sont **égaux** dès qu\'ils ont la même direction, le même sens et la même ' +
+          'longueur. Peu importe où ils sont dessinés : $\\vec{AB} = \\vec{CD}$ exactement quand ' +
+          '**ABDC** est un parallélogramme.',
       ],
       enTroisPhrases: [
         'Un vecteur se dessine comme une flèche.',
@@ -75,11 +78,11 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un vecteur se note de deux façons. $\\vec{AB}$ : il est rattaché à deux points, A ' +
-            "son **origine** et B son **extrémité**. $\\vec{u}$, $\\vec{v}$… : là, seules " +
-            'comptent la direction, le sens et la longueur — sans point particulier associé. ' +
-            "Les deux notations désignent le même type d'objet. Tu peux les mélanger librement " +
-            'dans un même calcul.',
+            'Un vecteur se note de deux façons. $\\vec{AB}$ : il est rattaché à deux points. A est son ' +
+            '**origine** (le point de départ) et B son **extrémité** (le point d\'arrivée). $\\vec{u}$, ' +
+            '$\\vec{v}$… : là, seules comptent la direction, le sens et la longueur. Aucun point n\'est ' +
+            'attaché au vecteur. Les deux notations désignent le même type d\'objet. Tu peux les mélanger ' +
+            'librement dans un même calcul.',
         },
         {
           kind: 'illustration',
@@ -101,44 +104,43 @@ export const calculVectoriel: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — la norme, une longueur',
           items: [
-            "La **norme** d'un vecteur, c'est sa longueur. On la note $\\|\\vec{u}\\|$, ou " +
-              'simplement AB pour $\\vec{AB}$. Elle est toujours positive ou nulle. Tu peux la ' +
-              "mesurer à la règle sur une figure, même avant d'avoir un repère.",
+            'La **norme** d\'un vecteur, c\'est sa longueur. On la note $\\|\\vec{u}\\|$, ou simplement ' +
+              'AB pour $\\vec{AB}$. Elle est toujours positive ou nulle. Tu peux la mesurer à la règle sur ' +
+              'une figure, même sans repère.',
           ],
         },
         {
           kind: 'intuition',
           label: 'Un vecteur ne vit nulle part en particulier',
           text:
-            'Pense à une consigne du type « avance de 300 mètres vers le nord-est ». Peu ' +
-            'importe l\'endroit où tu te trouves quand tu la reçois : elle décrit toujours le ' +
-            'même déplacement. Un vecteur fonctionne pareil — il ne « vit » nulle part en ' +
-            'particulier sur la feuille. Deux flèches dessinées à des endroits complètement ' +
-            'différents peuvent donc représenter exactement le même vecteur.',
+            'Pense à une consigne comme « avance de 300 mètres vers le nord-est ». Peu importe où tu te ' +
+            'trouves quand tu la reçois : elle décrit toujours le même déplacement. Un vecteur fonctionne ' +
+            'pareil : il ne « vit » nulle part en particulier sur la feuille. Deux flèches dessinées à ' +
+            'des endroits très différents peuvent donc représenter exactement le même vecteur.',
         },
         {
           kind: 'piege',
           label: 'Un vecteur, pas un segment',
           text:
-            'Deux représentants $\\vec{AB}$ et $\\vec{CD}$ d\'un même vecteur $\\vec{u}$ ne sont ' +
-            'pas forcément superposés sur la figure. Ils sont **égaux** quand même, dès qu\'ils ' +
-            'ont la même direction, le même sens et la même longueur. Peu importe où tu choisis ' +
-            'de les dessiner !',
+            'Un représentant d\'un vecteur, c\'est une flèche qui le dessine à un endroit précis. Deux ' +
+            'représentants $\\vec{AB}$ et $\\vec{CD}$ d\'un même vecteur $\\vec{u}$ ne sont pas forcément ' +
+            'l\'un sur l\'autre sur la figure. Ils sont quand même **égaux**, dès qu\'ils ont la même ' +
+            'direction, le même sens et la même longueur. Peu importe où tu choisis de les dessiner !',
         },
         {
           kind: 'definition',
           label: 'Le vecteur nul',
           items: [
-            'Le vecteur $\\vec{AA}$, qui part d\'un point et y revient, s\'appelle le **vecteur nul**. ' +
-              'On le note $\\vec{0}$. Sa longueur vaut 0, et il n\'a ni direction ni sens.',
+            'Le vecteur $\\vec{AA}$ part d\'un point et y revient : il s\'appelle le **vecteur nul**. On ' +
+              'le note $\\vec{0}$. Sa longueur vaut 0, et il n\'a ni direction ni sens.',
           ],
         },
         {
           kind: 'para',
           text:
-            'Comment reconnaître deux vecteurs égaux sur une figure ? Par un parallélogramme : ' +
-            '$\\vec{AB} = \\vec{CD}$ exactement quand **ABDC** est un parallélogramme ' +
-            '(éventuellement aplati, si les quatre points sont alignés).',
+            'Comment reconnaître deux vecteurs égaux sur une figure ? Grâce à un parallélogramme : ' +
+            '$\\vec{AB} = \\vec{CD}$ exactement quand **ABDC** est un parallélogramme. Si les quatre ' +
+            'points sont alignés, ce parallélogramme est « aplati ».',
         },
         {
           kind: 'illustration',
@@ -168,37 +170,34 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'L\'ordre des lettres',
           text:
-            'Si $\\vec{AB} = \\vec{CD}$, le parallélogramme s\'appelle **ABDC** — on le parcourt ' +
-            'A → B → D → C — et non ABCD. Pour que ABCD soit un parallélogramme, il faut ' +
-            '$\\vec{AB} = \\vec{DC}$.',
+            'Si $\\vec{AB} = \\vec{CD}$, le parallélogramme s\'appelle **ABDC** : on le parcourt A → B → ' +
+            'D → C. Il ne s\'appelle pas ABCD. Pour que ABCD soit un parallélogramme, il faut $\\vec{AB} ' +
+            '= \\vec{DC}$.',
         },
         {
           kind: 'atelier',
           tag: 'egalite-parallelogramme-widget',
           label: 'Manipule toi-même : vecteurs égaux et parallélogramme',
           caption:
-            'Déplace A, B et C. Si AB = CD, alors ABDC est un parallélogramme : attention à ' +
-            'l\'ordre des lettres, le piège ABCD donne un quadrilatère croisé. En mode « ' +
-            'quatrième sommet », D = C − AB rend ABCD parallélogramme, et ses diagonales ' +
-            'ont le même milieu.',
+            'Déplace A, B et C. Si AB = CD, alors ABDC est un parallélogramme. Attention à l\'ordre des ' +
+            'lettres : le piège ABCD donne un quadrilatère croisé. En mode « quatrième sommet », D = C − ' +
+            'AB rend ABCD parallélogramme. Ses diagonales ont alors le même milieu.',
         },
         {
           kind: 'historique',
           titre: 'La formule gravée sur un pont, un jour d\'octobre 1843',
           text:
-            'Le 16 octobre 1843, le mathématicien irlandais **William Rowan Hamilton** se ' +
-            'promène le long du canal Royal à Dublin avec sa femme quand une idée lui vient ' +
-            'd\'un coup : une nouvelle façon de calculer avec des grandeurs ayant à la fois ' +
-            'une direction et une longueur, en trois dimensions. Pris d\'enthousiasme, il ' +
-            'grave sur-le-champ la formule centrale de sa découverte — ' +
-            '$i^2=j^2=k^2=ijk=-1$ — dans la pierre du pont de Broom Bridge. Ces ' +
-            '« quaternions » sont l\'une des premières tentatives de calculer, en trois ' +
-            'dimensions, avec des grandeurs à la fois dirigées et mesurables. Dans le plan, ' +
-            'd\'autres l\'avaient déjà fait : le Norvégien Caspar Wessel (1799) et le Suisse ' +
-            'Jean-Robert Argand (1806) avec les nombres complexes, puis l\'Italien Giusto ' +
-            'Bellavitis, dont les « équipollences » (1835) sont déjà des vecteurs du plan. ' +
-            'Simplifiée quelques décennies plus tard, l\'idée de Hamilton deviendra le ' +
-            'vecteur que tu utilises dans ce chapitre.',
+            'Le 16 octobre 1843, le mathématicien irlandais **William Rowan Hamilton** se promène à ' +
+            'Dublin. Il marche avec sa femme le long du canal Royal. Soudain, une idée lui vient d\'un ' +
+            'coup. C\'est une nouvelle façon de calculer en trois dimensions, avec des grandeurs qui ont ' +
+            'une direction et une longueur. Tout excité, il grave aussitôt la formule centrale de sa ' +
+            'découverte dans la pierre du pont de Broom Bridge : $i^2=j^2=k^2=ijk=-1$. Ces « quaternions ' +
+            '» sont un des premiers essais de calcul en trois dimensions avec de telles grandeurs. Dans ' +
+            'le plan, d\'autres l\'avaient déjà fait. Le Norvégien Caspar Wessel (1799) et le Suisse ' +
+            'Jean-Robert Argand (1806) l\'ont fait avec les nombres complexes. Puis l\'Italien Giusto ' +
+            'Bellavitis a inventé les « équipollences » (1835), qui sont déjà des vecteurs du plan. ' +
+            'Simplifiée quelques dizaines d\'années plus tard, l\'idée de Hamilton deviendra le vecteur ' +
+            'que tu utilises dans ce chapitre.',
           image: {
             src: '/images/historique/hamilton.jpg',
             alt: 'Portrait de William Rowan Hamilton',
@@ -233,10 +232,9 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Deux vecteurs sont **opposés** quand ils ont la **même direction**, la **même ' +
-            'longueur**, mais des **sens contraires**. L\'opposé de $\\vec{u}$ se note ' +
-            '$-\\vec{u}$. L\'opposé de $\\vec{AB}$ se note $-\\vec{AB}$ — ou, ce qui revient au ' +
-            'même, $\\vec{BA}$.',
+            'Deux vecteurs sont **opposés** quand ils ont la **même direction** et la **même longueur**, ' +
+            'mais des **sens contraires**. L\'opposé de $\\vec{u}$ se note $-\\vec{u}$. L\'opposé de ' +
+            '$\\vec{AB}$ se note $-\\vec{AB}$, ou bien $\\vec{BA}$ : cela revient au même.',
         },
         {
           kind: 'illustration',
@@ -274,7 +272,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Multiplier par un réel',
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
-        'Multiplier un vecteur par k ne change **jamais** sa direction : seules sa longueur et, si k est négatif, son sens changent.',
+        'Multiplier un vecteur par k ne change **jamais** sa direction. Seules sa longueur et, si k ' +
+          'est négatif, son sens changent.',
         'Deux vecteurs sont **colinéaires** quand ils ont la même direction. A, B et C sont alignés ⟺ $\\vec{AC} = k \\cdot \\vec{AB}$ pour un certain nombre k.',
       ],
       enTroisPhrases: [
@@ -293,8 +292,9 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Multiplier un vecteur par un nombre k ne change **jamais** sa **direction**. ' +
-            'Seules sa longueur, et son sens si k est négatif, sont modifiés.',
+            'Multiplier un vecteur par un nombre k ne change **jamais** sa **direction**. Seule sa ' +
+            'longueur change, et aussi son sens si k est négatif. Ce nombre k est un **réel** : ' +
+            'n\'importe quel nombre, positif, négatif ou nul.',
         },
         {
           kind: 'illustration',
@@ -317,7 +317,8 @@ export const calculVectoriel: ChapterContent = {
               { x: 1.1, y: 0.65, vectorLabel: [{ text: '0,5·' }, { text: 'AB', vector: true }], tone: 'tip', node: false, labelPos: 'above' },
               { x: -2.2, y: -1.1, vectorLabel: [{ text: '−' }, { text: 'AB', vector: true }], tone: 'bad', node: false },
             ],
-            caption: 'même direction pour les 4 vecteurs — seules la longueur et, pour $-\\vec{AB}$, le sens changent',
+            caption: 'même direction pour les 4 vecteurs. Seules la longueur et, pour $-\\vec{AB}$, le sens ' +
+              'changent',
           },
         },
         {
@@ -337,36 +338,33 @@ export const calculVectoriel: ChapterContent = {
           tag: 'multiplication-k-widget',
           label: 'Manipule toi-même : multiplier par k',
           caption:
-            'Fais varier k de −3 à 3 : k·AB reste sur la droite (AB). Sa longueur est |k| ' +
-            'fois celle de AB, et son sens s\'inverse quand k devient négatif. Le tableau ' +
-            'surligne le cas en cours, et k = 0 donne le vecteur nul.',
+            'Fais varier k de −3 à 3 : k·AB reste sur la droite (AB). Sa longueur est |k| fois celle de ' +
+            'AB. Son sens s\'inverse quand k devient négatif. Le tableau surligne le cas en cours, et k = ' +
+            '0 donne le vecteur nul.',
         },
         {
           kind: 'astuce',
           text:
-            'Pour construire $k \\cdot \\vec{AB}$ à la règle : reporte la longueur de [AB] |k| ' +
-            'fois sur la droite (AB). Dans le même sens que AB si k > 0, dans le sens opposé si ' +
-            'k < 0.',
+            'Pour construire $k \\cdot \\vec{AB}$ à la règle, reporte la longueur de [AB] |k| fois sur la ' +
+            'droite (AB). Va dans le même sens que AB si k > 0, dans le sens opposé si k < 0.',
         },
         { kind: 'subheading', text: 'Vecteurs colinéaires et points alignés' },
         {
           kind: 'para',
           text:
-            'Deux vecteurs sont **colinéaires** quand ils ont la même direction. Ils sont ' +
-            'portés par des droites parallèles, ou par la même droite. Trois points A, B et C ' +
-            'sont **alignés** exactement quand $\\vec{AB}$ et $\\vec{AC}$ (deux vecteurs de ' +
-            'même origine A) sont colinéaires. Par convention, le vecteur nul est colinéaire ' +
-            'à tous les vecteurs.',
+            'Deux vecteurs sont **colinéaires** quand ils ont la même direction. Ils sont portés par des ' +
+            'droites parallèles, ou par la même droite. Trois points A, B et C sont **alignés** ' +
+            'exactement quand $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires. Ces deux vecteurs ont la même ' +
+            'origine A. Par convention, le vecteur nul est colinéaire à tous les vecteurs.',
         },
         {
           kind: 'intuition',
           label: 'Pour se représenter la colinéarité',
           text:
-            'Deux vecteurs colinéaires, c\'est comme deux voitures qui roulent sur la même ' +
-            'route (ou sur deux routes parallèles) : peu importe leur vitesse, ou même si ' +
-            'l\'une roule en marche arrière — elles vont dans la même direction, ou dans la ' +
-            'direction exactement opposée. « Colinéaire » ne veut pas dire « identique », ' +
-            'juste « sur la même droite ».',
+            'Deux vecteurs colinéaires, c\'est comme deux voitures sur la même route, ou sur deux routes ' +
+            'parallèles. Leur vitesse n\'a pas d\'importance. L\'une peut même rouler en marche arrière. ' +
+            'Elles roulent dans le même sens ou en sens contraires, mais toujours le long de la même ' +
+            'direction. « Colinéaire » ne veut pas dire « identique », juste « sur la même droite ».',
         },
         {
           kind: 'illustration',
@@ -382,7 +380,7 @@ export const calculVectoriel: ChapterContent = {
               { x: 2, y: 1.3, label: 'B', tone: 'ink', labelPos: 'above' },
               { x: 6, y: 3.3, label: 'C', tone: 'ink', labelPos: 'above' },
             ],
-            caption: 'A, B et C alignés — $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires',
+            caption: 'A, B et C alignés : $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires',
           },
         },
         {
@@ -412,7 +410,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Additionner deux vecteurs',
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
-        '**Bout à bout** (méthode du triangle) : place $\\vec{v}$ à la suite de $\\vec{u}$ ; la somme va du point de départ au point d\'arrivée.',
+        '**Bout à bout** (méthode du triangle) : place $\\vec{v}$ à la suite de $\\vec{u}$. La somme ' +
+          'va du point de départ au point d\'arrivée.',
         '**Même origine** (méthode du parallélogramme) : $\\vec{u} + \\vec{v}$ est la diagonale du parallélogramme construit sur $\\vec{u}$ et $\\vec{v}$.',
         'L\'ordre ne compte pas : $\\vec{u} + \\vec{v} = \\vec{v} + \\vec{u}$.',
       ],
@@ -430,8 +429,8 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Il y a deux façons d'additionner deux vecteurs. Le résultat est le même — tout " +
-            "dépend de la façon dont ils sont placés l'un par rapport à l'autre.",
+            'Il y a deux façons d\'additionner deux vecteurs. Le résultat est le même. Le choix dépend de ' +
+            'la façon dont les vecteurs sont placés l\'un par rapport à l\'autre.',
         },
         {
           kind: 'illustration',
@@ -453,19 +452,19 @@ export const calculVectoriel: ChapterContent = {
               { x: 2.5, y: 2.4, vectorLabel: [{ text: 'u', vector: true }, { text: ' + ' }, { text: 'v', vector: true }], tone: 'accent', node: false },
             ],
             caption:
-              'méthode du triangle : $\\vec{v}$ placé à la suite de $\\vec{u}$ — le vecteur ' +
-              "somme relie directement le point de départ au point d'arrivée",
+              'méthode du triangle : $\\vec{v}$ placé à la suite de $\\vec{u}$. Le vecteur somme relie ' +
+              'directement le point de départ au point d\'arrivée',
           },
         },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            "Méthode du triangle — les vecteurs sont consécutifs : l'origine de $\\vec{v}$ est " +
-              "l'extrémité de $\\vec{u}$. C'est la relation de Chasles (section 6).",
-            'Méthode du parallélogramme — les vecteurs ont la même origine. Utilisée en ' +
-              'physique (section 17). La somme est la diagonale du parallélogramme construit ' +
-              'sur $\\vec{u}$ et $\\vec{v}$.',
+            'Méthode du triangle — les vecteurs se suivent : l\'origine de $\\vec{v}$ est l\'extrémité de ' +
+              '$\\vec{u}$. C\'est la relation de Chasles (point 6).',
+            'Méthode du parallélogramme — les vecteurs ont la même origine. On l\'utilise en physique ' +
+              '(point 17). La somme est la diagonale du parallélogramme construit sur $\\vec{u}$ et ' +
+              '$\\vec{v}$.',
           ],
         },
         {
@@ -491,8 +490,8 @@ export const calculVectoriel: ChapterContent = {
               { x: 3, y: 2.9, vectorLabel: [{ text: 'u', vector: true }, { text: ' + ' }, { text: 'v', vector: true }], tone: 'accent', node: false, labelPos: 'left' },
             ],
             caption:
-              'méthode du parallélogramme : $\\vec{u}$ et $\\vec{v}$ partent du même point ; la somme ' +
-              'est la diagonale issue de ce point',
+              'méthode du parallélogramme : $\\vec{u}$ et $\\vec{v}$ partent du même point. La somme est la ' +
+              'diagonale qui part de ce point',
           },
         },
         {
@@ -507,11 +506,10 @@ export const calculVectoriel: ChapterContent = {
           tag: 'somme-vecteurs-widget',
           label: 'Manipule toi-même : additionner et soustraire',
           caption:
-            'Fais glisser les extrémités de u et v, puis choisis l\'opération et la méthode. ' +
-            'Bout à bout, la somme va du point de départ au point d\'arrivée ; avec une même ' +
-            'origine, c\'est la diagonale du parallélogramme. Pour u − v, on ajoute l\'opposé ' +
-            '−v. Le calcul se fait composante par composante (section 9), et v + u donne ' +
-            'toujours le même vecteur que u + v.',
+            'Fais glisser les extrémités de u et v, puis choisis l\'opération et la méthode. Bout à bout, ' +
+            'la somme va du point de départ au point d\'arrivée. Avec une même origine, c\'est la ' +
+            'diagonale du parallélogramme. Pour u − v, on ajoute l\'opposé −v. Le calcul se fait ' +
+            'composante par composante (point 9). Et v + u donne toujours le même vecteur que u + v.',
         },
         {
           kind: 'application',
@@ -534,36 +532,35 @@ export const calculVectoriel: ChapterContent = {
                 { x: 45, y: 18, vectorLabel: [{ text: 'vitesse-sol (résultante)', vector: true }], tone: 'good', node: false },
               ],
               caption:
-                "Vecteur vitesse-air (100 km/h plein est) + vecteur vent (méthode du triangle, " +
-                "bout à bout) = vecteur vitesse-sol : environ 112,8 km/h, dévié d'environ 13° " +
-                "par rapport au cap affiché — c'est la trajectoire réellement suivie.",
+                'Vecteur vitesse-air (100 km/h plein est) + vecteur vent (méthode du triangle, bout à bout) = ' +
+                'vecteur vitesse-sol. Il vaut environ 112,8 km/h. Il est dévié d\'environ 13° par rapport au ' +
+                'cap affiché, la direction visée par le pilote. C\'est la trajectoire vraiment suivie.',
             },
           ],
           text:
-            'Un avion ne vole jamais exactement où son pilote le dirige : le vent le pousse ' +
-            'de côté. Les pilotes représentent la vitesse propre de l\'avion (par rapport à ' +
-            'l\'air) par un vecteur, et le vent par un second vecteur — l\'addition de cette ' +
-            'section (ici par la méthode du triangle, bout à bout) donne alors directement la **trajectoire ' +
-            'réelle au sol** : la somme des deux vecteurs. C\'est exactement ainsi que les ' +
-            'plans de vol sont calculés, aujourd\'hui encore assistés par ordinateur : ' +
-            'additionner le vecteur vitesse-air et le vecteur vent pour obtenir le vecteur ' +
-            'vitesse-sol, avec sa propre direction (la route réellement suivie) et sa propre ' +
-            'longueur (la vitesse réelle, qui peut être plus grande ou plus petite que la ' +
-            'vitesse affichée au tableau de bord).',
+            'Un avion ne vole jamais exactement là où son pilote le dirige : le vent le pousse de côté. ' +
+            'Les pilotes représentent la vitesse propre de l\'avion (sa vitesse par rapport à l\'air) par ' +
+            'un vecteur. Ils représentent le vent par un second vecteur. L\'addition de ce point donne ' +
+            'alors directement la **trajectoire réelle au sol** : c\'est la somme des deux vecteurs. Ici, ' +
+            'on l\'a faite par la méthode du triangle, bout à bout. Les plans de vol sont calculés ' +
+            'exactement ainsi, aujourd\'hui avec l\'aide d\'ordinateurs. On additionne le vecteur ' +
+            'vitesse-air et le vecteur vent pour obtenir le vecteur vitesse-sol. Sa direction donne la ' +
+            'route vraiment suivie. Sa longueur donne la vitesse réelle. Elle peut être plus grande ou ' +
+            'plus petite que la vitesse affichée au tableau de bord.',
           domaines: ['Aviation', 'Navigation'],
         },
         {
           kind: 'methode',
           label: 'Construire une combinaison ou placer un point',
           items: [
-            'Pour $2\\vec{u} - \\vec{v}$ à partir de O : trace $2\\vec{u}$ à partir de O, puis ' +
-              "$-\\vec{v}$ bout à bout, à partir de l'extrémité de $2\\vec{u}$. Le résultat va de O " +
-              "au point d'arrivée de la chaîne.",
-            "Pour placer M tel que $\\vec{AM} = 2\\vec{AB} - \\vec{AC}$ : construis d'abord P tel que " +
-              '$\\vec{AP} = 2\\vec{AB}$, puis trace $-\\vec{AC}$ à partir de P. Son extrémité est M ' +
+            'Pour $2\\vec{u} - \\vec{v}$ à partir de O, trace $2\\vec{u}$ à partir de O. Puis trace ' +
+              '$-\\vec{v}$ bout à bout, à partir de l\'extrémité de $2\\vec{u}$. Le résultat va de O au ' +
+              'point d\'arrivée de la chaîne.',
+            'Pour placer M tel que $\\vec{AM} = 2\\vec{AB} - \\vec{AC}$ : construis d\'abord P tel que ' +
+              '$\\vec{AP} = 2\\vec{AB}$. Puis trace $-\\vec{AC}$ à partir de P. Son extrémité est M ' +
               '(relation de Chasles : $\\vec{AM} = \\vec{AP} + \\vec{PM}$).',
-            "Si la relation est donnée avec $\\vec{MA}$, retourne-la d'abord : $\\vec{MA} = -\\vec{AM}$, " +
-              'donc chaque terme change de signe.',
+            'Si la relation est donnée avec $\\vec{MA}$, retourne-la d\'abord : $\\vec{MA} = -\\vec{AM}$. ' +
+              'Chaque terme change donc de signe.',
           ],
         },
         {
@@ -571,7 +568,9 @@ export const calculVectoriel: ChapterContent = {
           title: 'Construire une somme, une différence, un point',
           generatorId: 'gen83',
           description: [
-            "Sur la grille magnétique : construis u + v (bout à bout ou par le parallélogramme), la différence u − v, puis k·u + l·v ; place un point défini par une relation et lis les composantes d'un vecteur tracé.",
+            'Sur la grille magnétique, construis u + v (bout à bout ou par le parallélogramme). Construis ' +
+              'aussi la différence u − v, puis k·u + l·v. Place aussi un point défini par une relation et ' +
+              'lis les composantes d\'un vecteur tracé.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 83. Construire une somme, une différence, un point »',
@@ -587,8 +586,10 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Soustraire un vecteur',
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
-        'Retrancher un vecteur, c\'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$.',
-        'À partir d\'une même origine, $\\vec{u} - \\vec{v}$ va de l\'extrémité de $\\vec{v}$ à l\'extrémité de $\\vec{u}$ — dans ce sens précis.',
+        'Soustraire un vecteur, c\'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + ' +
+          '(-\\vec{v})$.',
+        'À partir d\'une même origine, $\\vec{u} - \\vec{v}$ va de l\'extrémité de $\\vec{v}$ à ' +
+          'l\'extrémité de $\\vec{u}$, dans ce sens précis.',
       ],
       enTroisPhrases: [
         'Soustraire un vecteur, c\'est ajouter son opposé.',
@@ -605,11 +606,10 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Retrancher un vecteur, c'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + " +
-            '(-\\vec{v})$. Place $\\vec{u}$ et $\\vec{v}$ à partir de la même origine. Leur ' +
-            "différence $\\vec{w} = \\vec{u} - \\vec{v}$ relie alors l'extrémité de $\\vec{v}$ " +
-            "à l'extrémité de $\\vec{u}$ — dans ce sens précis ! Vérifie : " +
-            '$\\vec{w} + \\vec{v} = \\vec{u}$.',
+            'Soustraire un vecteur, c\'est ajouter son opposé : $\\vec{u} - \\vec{v} = \\vec{u} + ' +
+            '(-\\vec{v})$. Place $\\vec{u}$ et $\\vec{v}$ à partir de la même origine. Leur différence ' +
+            '$\\vec{w} = \\vec{u} - \\vec{v}$ relie alors l\'extrémité de $\\vec{v}$ à l\'extrémité de ' +
+            '$\\vec{u}$. Attention, dans ce sens précis ! Vérifie : $\\vec{w} + \\vec{v} = \\vec{u}$.',
         },
         {
           kind: 'illustration',
@@ -644,7 +644,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Relation de Chasles',
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
-        'Une chaîne de vecteurs qui se relaient se réduit au vecteur qui va du tout premier point au tout dernier : $\\vec{AB} + \\vec{BC} = \\vec{AC}$.',
+        'Une chaîne de vecteurs qui se suivent se réduit à un seul vecteur. Il va du tout premier ' +
+          'point au tout dernier : $\\vec{AB} + \\vec{BC} = \\vec{AC}$.',
         'Une chaîne **fermée** se réduit au vecteur nul. Un vecteur écrit « à l\'envers » ? Remplace-le d\'abord par son opposé.',
       ],
       enTroisPhrases: [
@@ -662,19 +663,18 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Une chaîne de vecteurs se relaie point par point : le point d'arrivée de l'un est " +
-            "le point de départ du suivant. Elle se réduit alors à un seul vecteur — celui qui " +
-            'va directement du tout premier point au tout dernier.',
+            'Dans une chaîne de vecteurs, les vecteurs se suivent point par point. Le point d\'arrivée de ' +
+            'l\'un est le point de départ du suivant. La chaîne se réduit alors à un seul vecteur. Il va ' +
+            'directement du tout premier point au tout dernier.',
         },
         {
           kind: 'intuition',
           label: 'Une marche en deux étapes',
           text:
-            "Marche de A à B, puis de B à C : où que t'aient fait bifurquer les deux étapes, " +
-            'tu es arrivé exactement là où tu serais arrivé en marchant directement de A à C, ' +
-            'en ligne droite. C\'est tout ce que dit la relation de Chasles : ' +
-            '$\\vec{AB} + \\vec{BC} = \\vec{AC}$. Le point B, simple étape intermédiaire, ' +
-            "n'apparaît plus dans le résultat final.",
+            'Marche de A à B, puis de B à C. Peu importe le détour que tu as fait en passant par B. Tu ' +
+            'arrives exactement là où tu serais arrivé en marchant tout droit de A à C. C\'est tout ce ' +
+            'que dit la relation de Chasles : $\\vec{AB} + \\vec{BC} = \\vec{AC}$. Le point B, simple ' +
+            'passage sur le trajet, n\'apparaît plus dans le résultat final.',
         },
         {
           kind: 'illustration',
@@ -704,10 +704,11 @@ export const calculVectoriel: ChapterContent = {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            '$\\vec{A_1A_2} + \\vec{A_2A_3} + \\ldots + \\vec{A_{n-1}A_n} = \\vec{A_1A_n}$.',
+            '**Télescoper** une chaîne, c\'est garder seulement son premier et son dernier point : ' +
+              '$\\vec{A_1A_2} + \\vec{A_2A_3} + \\ldots + \\vec{A_{n-1}A_n} = \\vec{A_1A_n}$.',
             'Une chaîne **fermée** (qui revient à son point de départ) se réduit toujours au vecteur nul.',
-            'Un vecteur écrit « à l\'envers » ($\\vec{CB}$ au lieu de $\\vec{BC}$) ? ' +
-              'Remplace-le d\'abord par son opposé ($-\\vec{BC}$), avant de télescoper.',
+            'Un vecteur écrit « à l\'envers » ($\\vec{CB}$ au lieu de $\\vec{BC}$) ? Remplace-le d\'abord ' +
+              'par son opposé ($-\\vec{BC}$). Ensuite seulement, télescope.',
           ],
         },
         {
@@ -724,9 +725,9 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Une différence de vecteurs de même origine',
           text:
-            '$\\vec{AB} - \\vec{AC}$ ne vaut **pas** $\\vec{BC}$ ! Retrancher, c\'est ajouter ' +
-            'l\'opposé : $\\vec{AB} - \\vec{AC} = \\vec{AB} + \\vec{CA} = \\vec{CA} + \\vec{AB} = ' +
-            '\\vec{CB}$. Le résultat va de l\'extrémité du vecteur retranché vers celle de l\'autre.',
+            '$\\vec{AB} - \\vec{AC}$ ne vaut **pas** $\\vec{BC}$ ! Soustraire, c\'est ajouter l\'opposé : ' +
+            '$\\vec{AB} - \\vec{AC} = \\vec{AB} + \\vec{CA} = \\vec{CA} + \\vec{AB} = \\vec{CB}$. Le ' +
+            'résultat va de l\'extrémité du vecteur soustrait vers celle de l\'autre.',
         },
         {
           kind: 'exemple',
@@ -746,16 +747,16 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Soit I le milieu de [AB]. Les vecteurs $\\vec{IA}$ et $\\vec{IB}$ ont la même ' +
-                'longueur, la même direction et des sens contraires : ils sont opposés, donc ' +
-                '$\\vec{IA} + \\vec{IB} = \\vec{0}$.',
+                'Soit I le milieu de [AB]. Les vecteurs $\\vec{IA}$ et $\\vec{IB}$ ont la même longueur, la ' +
+                'même direction et des sens contraires. Ils sont donc opposés : $\\vec{IA} + \\vec{IB} = ' +
+                '\\vec{0}$.',
             },
             {
               kind: 'para',
               text:
-                'Pour un point M quelconque, insère I par Chasles dans chaque vecteur : ' +
-                '$\\vec{MA} + \\vec{MB} = (\\vec{MI} + \\vec{IA}) + (\\vec{MI} + \\vec{IB}) = ' +
-                '2\\vec{MI} + (\\vec{IA} + \\vec{IB}) = 2\\vec{MI}$.',
+                'Prends n\'importe quel point M. Insère I par Chasles dans chaque vecteur : $\\vec{MA} + ' +
+                '\\vec{MB} = (\\vec{MI} + \\vec{IA}) + (\\vec{MI} + \\vec{IB}) = 2\\vec{MI} + (\\vec{IA} + ' +
+                '\\vec{IB}) = 2\\vec{MI}$.',
             },
           ],
         },
@@ -763,20 +764,21 @@ export const calculVectoriel: ChapterContent = {
           kind: 'astuce',
           label: 'Des coefficients ? Regroupe d\'abord',
           text:
-            'Quand deux vecteurs qui se relaient ont le même coefficient, mets-le en évidence avant ' +
-            'de télescoper : $2\\vec{AB}+2\\vec{BC}-\\vec{AC}=2(\\vec{AB}+\\vec{BC})-\\vec{AC}=' +
-            '2\\vec{AC}-\\vec{AC}=\\vec{AC}$.',
+            'Le coefficient, c\'est le nombre écrit devant un vecteur. Deux vecteurs qui se suivent ont ' +
+            'le même coefficient ? Mets-le en évidence avant de télescoper : ' +
+            '$2\\vec{AB}+2\\vec{BC}-\\vec{AC}=2(\\vec{AB}+\\vec{BC})-\\vec{AC}=2\\vec{AC}-\\vec{AC}=\\vec{AC}$.',
         },
         {
           kind: 'exemple',
           badge: 'démontrer une égalité vectorielle',
           formula: 'Démontrer que $\\vec{AB}+\\vec{CD}=\\vec{AD}+\\vec{CB}$, quels que soient les points A, B, C et D.',
           steps: [
-            { tag: 'partir d\'un seul membre et insérer D dans AB', text: '$\\vec{AB}+\\vec{CD}=\\vec{AD}+\\vec{DB}+\\vec{CD}$' },
+            { tag: 'partir d\'un seul côté et insérer D dans AB', text: '$\\vec{AB}+\\vec{CD}=\\vec{AD}+\\vec{DB}+\\vec{CD}$' },
             { tag: 'réordonner pour que deux vecteurs se relaient', text: '$=\\vec{AD}+\\vec{CD}+\\vec{DB}$' },
             { tag: 'télescoper', text: '$=\\vec{AD}+\\vec{CB}$' },
           ],
-          result: { tag: 'résultat', text: 'on a transformé le membre de gauche jusqu\'à obtenir celui de droite : l\'égalité est vraie pour tous points (on ne part jamais de l\'égalité à démontrer)' },
+          result: { tag: 'résultat', text: 'on a transformé le côté gauche de l\'égalité jusqu\'à obtenir le côté droit. L\'égalité est ' +
+            'donc vraie pour tous points. On ne part jamais de l\'égalité à démontrer.' },
         },
         {
           kind: 'exemple',
@@ -793,11 +795,10 @@ export const calculVectoriel: ChapterContent = {
           tag: 'chasles-defi-widget',
           label: 'Manipule toi-même : le défi Chasles',
           caption:
-            'Réduis une expression vectorielle sur une figure : il faudra parfois ' +
-            'réordonner les vecteurs, en retourner un ou transformer une soustraction. ' +
-            'Choisis le bon résultat en un seul essai : la correction détaille le ' +
-            'télescopage et dessine la chaîne sur la figure. Attention au piège AB − AC = ' +
-            'CB, et non BC !',
+            'Réduis une expression vectorielle sur une figure. Il faudra parfois changer l\'ordre des ' +
+            'vecteurs, en retourner un ou transformer une soustraction. Choisis le bon résultat en un ' +
+            'seul essai. La correction détaille le télescopage et dessine la chaîne sur la figure. ' +
+            'Attention au piège AB − AC = CB, et non BC !',
         },
         {
           kind: 'entrainement',
@@ -812,7 +813,9 @@ export const calculVectoriel: ChapterContent = {
           title: 'Chasles sans figure : réduire et démontrer une égalité vectorielle',
           generatorId: 'gen130',
           description: [
-            'Calcul littéral sur des vecteurs nommés par deux points, sans figure : retourne et réordonne pour réduire, simplifie avec des coefficients, démontre une égalité comme AB + CD = AD + CB, insère un point (milieu, point défini par 2·MA + MB = 0).',
+            'Calcul sur des vecteurs nommés par deux points, sans figure. Retourne et réordonne pour ' +
+              'réduire, simplifie avec des coefficients, démontre une égalité comme AB + CD = AD + CB. ' +
+              'Insère aussi un point (milieu, point défini par 2·MA + MB = 0).',
           ],
           chantier: '4e',
           whereLabel: '4e → « 130. Chasles sans figure »',
@@ -828,8 +831,10 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Décomposer un vecteur',
       partie: 'Sans repère : des flèches et une règle',
       essentiel: [
-        'Décomposer $\\vec{u}$ selon deux directions non colinéaires, c\'est l\'écrire $\\vec{u} = a\\vec{v} + b\\vec{w}$ : la méthode du parallélogramme, en sens inverse.',
-        'Trace des **parallèles** aux deux directions, jamais des perpendiculaires ; un coefficient est négatif quand on va à contresens.',
+        'Décomposer $\\vec{u}$ selon deux directions non colinéaires, c\'est l\'écrire $\\vec{u} = ' +
+          'a\\vec{v} + b\\vec{w}$. C\'est la méthode du parallélogramme, en sens inverse.',
+        'Trace des **parallèles** aux deux directions, jamais des perpendiculaires. Un coefficient ' +
+          'est négatif quand on va à contresens.',
       ],
       enTroisPhrases: [
         'Décomposer un vecteur, c\'est l\'écrire avec deux autres vecteurs.',
@@ -845,9 +850,9 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Tu peux aussi faire l'inverse : décomposer un vecteur en une somme de deux " +
-            'vecteurs, chacun avec une direction imposée (deux droites non parallèles). ' +
-            "C'est encore la méthode du parallélogramme — utilisée cette fois en sens inverse.",
+            'Tu peux aussi faire l\'inverse : décomposer un vecteur en une somme de deux vecteurs. Chacun ' +
+            'a une direction imposée, donnée par deux droites non parallèles. C\'est encore la méthode du ' +
+            'parallélogramme, utilisée cette fois en sens inverse.',
         },
         {
           kind: 'illustration',
@@ -869,7 +874,8 @@ export const calculVectoriel: ChapterContent = {
               { x: 3, y: 0.7, vectorLabel: [{ text: 'w', vector: true }], tone: 'attn', node: false },
               { x: 4.2, y: 3, vectorLabel: [{ text: 'u', vector: true }], tone: 'accent', node: false },
             ],
-            caption: '$\\vec{u} = \\vec{v} + \\vec{w}$, avec $\\vec{v}$ et $\\vec{w}$ portés par deux directions distinctes',
+            caption: '$\\vec{u} = \\vec{v} + \\vec{w}$, avec $\\vec{v}$ et $\\vec{w}$ portés par deux directions ' +
+              'différentes',
           },
         },
         {
@@ -878,55 +884,56 @@ export const calculVectoriel: ChapterContent = {
           items: [
             'Trace, à partir de l\'origine de $\\vec{u}$, les deux droites qui portent les directions imposées.',
             'Par l\'extrémité de $\\vec{u}$, trace les parallèles à ces deux droites.',
-            'Chaque parallèle coupe l\'autre droite en un point : les deux vecteurs obtenus depuis ' +
-              'l\'origine sont $\\vec{v}$ et $\\vec{w}$, et $\\vec{u} = \\vec{v} + \\vec{w}$ (méthode du parallélogramme).',
+            'Chaque parallèle coupe l\'autre droite en un point. Les deux vecteurs obtenus depuis ' +
+              'l\'origine sont $\\vec{v}$ et $\\vec{w}$, et $\\vec{u} = \\vec{v} + \\vec{w}$ (méthode du ' +
+              'parallélogramme).',
           ],
         },
         {
           kind: 'para',
           text:
             'Souvent, les deux directions sont données par deux vecteurs $\\vec{v}$ et $\\vec{w}$ non ' +
-            'colinéaires. Pour décomposer $\\vec{u} = \\vec{PQ}$, trace par P la parallèle à $\\vec{v}$ et ' +
-            'par Q la parallèle à $\\vec{w}$ : elles se coupent en un point M. Alors $\\vec{PM}$ est ' +
-            'colinéaire à $\\vec{v}$ et $\\vec{MQ}$ à $\\vec{w}$ : $\\vec{PM} = a\\vec{v}$, ' +
-            '$\\vec{MQ} = b\\vec{w}$, et $\\vec{u} = a\\vec{v} + b\\vec{w}$. La valeur absolue de a est le ' +
-            'nombre de fois que la longueur de $\\vec{v}$ tient dans [PM] (de même pour b).',
+            'colinéaires. Pour décomposer $\\vec{u} = \\vec{PQ}$, trace par P la parallèle à $\\vec{v}$. ' +
+            'Trace par Q la parallèle à $\\vec{w}$. Elles se coupent en un point M. Alors $\\vec{PM}$ est ' +
+            'colinéaire à $\\vec{v}$ et $\\vec{MQ}$ à $\\vec{w}$ : $\\vec{PM} = a\\vec{v}$, $\\vec{MQ} = ' +
+            'b\\vec{w}$, et $\\vec{u} = a\\vec{v} + b\\vec{w}$. Les nombres a et b sont les coefficients ' +
+            'de la décomposition. La valeur absolue de a, c\'est le nombre de fois que la longueur de ' +
+            '$\\vec{v}$ tient dans [PM]. Pour b, c\'est pareil.',
         },
         {
           kind: 'attention',
           label: 'Le signe et le rôle des coefficients',
           text:
             'Si $\\vec{PM}$ et $\\vec{v}$ sont de sens contraires (on va « à contresens »), a est ' +
-            '**négatif** — de même pour b. Ne mélange pas les deux directions : a se lit sur le côté ' +
-            'parallèle à $\\vec{v}$, b sur le côté parallèle à $\\vec{w}$. Trace des parallèles, jamais des ' +
-            'perpendiculaires. Enfin, si $\\vec{v}$ et $\\vec{w}$ sont colinéaires, les deux directions ' +
-            'n\'en font qu\'une : la décomposition n\'est pas possible.',
+            '**négatif**. C\'est pareil pour b. Ne mélange pas les deux directions. Le coefficient a se ' +
+            'lit sur le côté parallèle à $\\vec{v}$. Le coefficient b se lit sur le côté parallèle à ' +
+            '$\\vec{w}$. Trace des parallèles, jamais des perpendiculaires. Enfin, si $\\vec{v}$ et ' +
+            '$\\vec{w}$ sont colinéaires, les deux directions n\'en font qu\'une. La décomposition est ' +
+            'alors impossible.',
         },
         {
           kind: 'atelier',
           tag: 'decomposition-vecteur-widget',
           label: 'Manipule toi-même : décomposer un vecteur',
           caption:
-            'Choisis deux directions (les vecteurs v et w) et un vecteur u, puis déplace ' +
-            'leurs extrémités. Par l\'extrémité de u, les parallèles aux deux directions ' +
-            'construisent le parallélogramme : u = a·v + b·w. Les composantes confirment le ' +
-            'résultat en résolvant un système (section 10). Si v et w sont colinéaires, la ' +
-            'décomposition est impossible. Le réglage de départ est celui de l\'exemple de ' +
-            'la section 10 : u(5 ; 1) = 3·v + 2·w.',
+            'Choisis deux directions (les vecteurs v et w) et un vecteur u, puis déplace leurs ' +
+            'extrémités. Par l\'extrémité de u, les parallèles aux deux directions construisent le ' +
+            'parallélogramme : u = a·v + b·w. Les composantes confirment le résultat en résolvant un ' +
+            'système (point 10). Si v et w sont colinéaires, la décomposition est impossible. Au départ, ' +
+            'le réglage est celui de l\'exemple du point 10 : u(5 ; 1) = 3·v + 2·w.',
         },
         {
           kind: 'historique',
           titre: 'Une théorie trop en avance sur son temps',
           text:
-            'En 1844, l\'Allemand **Hermann Grassmann**, enseignant de lycée sans poste ' +
-            'universitaire, publie « Die lineale Ausdehnungslehre » (« Théorie de ' +
-            'l\'extension linéaire ») : il y développe, bien avant tout le monde, l\'idée ' +
-            'qu\'un vecteur peut se décomposer selon plusieurs directions indépendantes — ' +
-            'exactement ce que tu viens de faire dans cette section. Le problème ? Son livre ' +
-            'est écrit dans un style si abstrait et philosophique que presque aucun ' +
-            'mathématicien de son époque ne le comprend ni ne le lit. Ses idées ne seront ' +
-            'pleinement reconnues et reprises que des décennies plus tard, une fois que ' +
-            'd\'autres auront redécouvert — en plus simple — ce qu\'il avait déjà démontré.',
+            'En 1844, l\'Allemand **Hermann Grassmann** publie « Die lineale Ausdehnungslehre » (« ' +
+            'Théorie de l\'extension linéaire »). C\'est un professeur de lycée, sans poste à ' +
+            'l\'université. Dans ce livre, il a une idée bien avant tout le monde. Un vecteur peut se ' +
+            'décomposer selon plusieurs directions indépendantes. C\'est exactement ce que tu viens de ' +
+            'faire dans ce point. Le problème ? Son livre est écrit dans un style très abstrait et ' +
+            'philosophique. Presque aucun mathématicien de son époque ne le lit ni ne le comprend. Ses ' +
+            'idées ne seront vraiment reconnues que des dizaines d\'années plus tard. D\'autres auront ' +
+            'alors redécouvert, en plus simple, ce qu\'il avait déjà démontré.',
           image: {
             src: '/images/historique/grassmann.jpg',
             alt: 'Portrait de Hermann Grassmann',
@@ -956,21 +963,20 @@ export const calculVectoriel: ChapterContent = {
                 { x: 0.5, y: 22, label: 'Ty ≈ 43,3 kN', tone: 'attn', labelPos: 'right', node: false },
               ],
               caption:
-                "Le câble tire avec une tension T = 50 kN, inclinée à 60° sur l'horizontale. " +
-                "Décomposée selon les deux directions de la poutre, sa composante verticale " +
-                "Ty donne le poids réellement supporté, sa composante horizontale Tx la " +
-                'compression transmise au tablier.',
+                'Le câble tire avec une tension T = 50 kN, inclinée à 60° sur l\'horizontale. On la décompose ' +
+                'selon les deux directions de la poutre. Sa composante verticale Ty donne le poids vraiment ' +
+                'supporté. Sa composante horizontale Tx donne la compression transmise au tablier.',
             },
           ],
           text:
-            'Dans un pont suspendu ou haubané, chaque câble tire sur le tablier selon une ' +
-            'direction oblique précise. Pour calculer si une poutre va résister, un ' +
-            'ingénieur décompose la force exercée par le câble (un vecteur) selon deux ' +
-            'directions utiles — horizontale et verticale, ou selon l\'axe de la poutre et ' +
-            'perpendiculairement à lui — exactement la méthode de cette section. La ' +
-            'composante verticale indique le poids réellement supporté, la composante ' +
-            'horizontale la compression ou la traction exercée sur la structure. Se tromper ' +
-            'dans cette décomposition peut littéralement faire s\'effondrer un ouvrage.',
+            'Dans un pont suspendu ou haubané, chaque câble tire sur le tablier, la partie du pont où ' +
+            'l\'on roule. Il tire dans une direction oblique précise. Pour savoir si une poutre va ' +
+            'résister, un ingénieur décompose la force du câble (un vecteur) selon deux directions ' +
+            'utiles. Ce peut être l\'horizontale et la verticale, ou l\'axe de la poutre et la ' +
+            'perpendiculaire à cet axe. C\'est exactement la méthode de ce point. La composante verticale ' +
+            'indique le poids vraiment supporté. La composante horizontale indique la compression ou la ' +
+            'traction exercée sur la structure. Une erreur dans cette décomposition peut vraiment faire ' +
+            's\'effondrer un ouvrage.',
           domaines: ['Ingénierie', 'Construction'],
         },
         {
@@ -978,7 +984,8 @@ export const calculVectoriel: ChapterContent = {
           title: 'Décomposer un vecteur selon deux directions',
           generatorId: 'gen82',
           description: [
-            'Écris un vecteur sous la forme u = a·v + b·w : sur une figure (réseau, parallélogramme, hexagone, quadrillage) ou en composantes, et décide si la décomposition est possible.',
+            'Écris un vecteur sous la forme u = a·v + b·w, sur une figure (réseau, parallélogramme, ' +
+              'hexagone, quadrillage) ou en composantes. Décide aussi si la décomposition est possible.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 82. Décomposer un vecteur selon deux directions »',
@@ -994,7 +1001,9 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Les composantes',
       partie: 'Dans un repère : les composantes',
       essentiel: [
-        'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**, « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.',
+        'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**. On les ' +
+          'calcule par « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A ' +
+          '\\end{pmatrix}$.',
         'Deux vecteurs sont égaux exactement quand ils ont les mêmes composantes.',
       ],
       enTroisPhrases: [
@@ -1012,9 +1021,10 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Une fois un repère choisi, tu n'as plus besoin de dessiner un vecteur pour le " +
-            'décrire. Deux nombres suffisent : ses **composantes**. Ils résument à eux seuls sa ' +
-            'direction, son sens et sa longueur.',
+            'Une fois un repère choisi, tu n\'as plus besoin de dessiner un vecteur pour le décrire. Deux ' +
+            'nombres suffisent : ses **composantes**. La première dit de combien on avance vers la droite ' +
+            'ou la gauche. La seconde dit de combien on monte ou on descend. À eux seuls, ces deux ' +
+            'nombres résument sa direction, son sens et sa longueur.',
         },
         {
           kind: 'rappel',
@@ -1037,10 +1047,11 @@ export const calculVectoriel: ChapterContent = {
           tag: 'arrivee-moins-depart-widget',
           label: 'Manipule toi-même : arrivée moins départ',
           caption:
-            'Déplace A et B sur le quadrillage : les composantes de AB se comptent en carreaux ' +
-            '(horizontalement puis verticalement) et se calculent « arrivée moins départ » : abscisse de B ' +
-            'moins abscisse de A, ordonnée de B moins ordonnée de A. Le bouton « Piège » calcule A − B : on obtient BA, le vecteur opposé. Déplace aussi P : ' +
-            'le même vecteur, tracé ailleurs, garde les mêmes composantes.',
+            'Déplace A et B sur le quadrillage. Les composantes de AB se comptent en carreaux, ' +
+            'horizontalement puis verticalement. Elles se calculent « arrivée moins départ » : abscisse ' +
+            'de B moins abscisse de A, puis pareil pour les ordonnées. Le bouton « Piège » calcule A − B ' +
+            ': on obtient BA, le vecteur opposé. Déplace aussi P : le même vecteur, tracé ailleurs, garde ' +
+            'les mêmes composantes.',
         },
         {
           kind: 'application',
@@ -1060,21 +1071,19 @@ export const calculVectoriel: ChapterContent = {
                 { x: 3.5, y: 2.6, vectorLabel: [{ text: 'v(3 ; 2)', vector: true }], tone: 'good', node: false },
               ],
               caption:
-                "À chaque image, le moteur du jeu calcule P' = P + v : le personnage en " +
-                '(2 ; 1) avec une vitesse v(3 ; 2) se retrouve en (5 ; 3) à l\'image suivante — ' +
-                'une simple addition de composantes, répétée 60 fois par seconde.',
+                'À chaque image, le moteur du jeu calcule P\' = P + v. Le personnage est en (2 ; 1) avec une ' +
+                'vitesse v(3 ; 2). À l\'image suivante, il se retrouve en (5 ; 3). C\'est une simple addition ' +
+                'de composantes, répétée 60 fois par seconde.',
             },
           ],
           text:
-            'Dans un jeu vidéo en 2D, la position d\'un personnage à l\'écran est un point ' +
-            '(x ; y), et sa vitesse de déplacement est un vecteur $(v_x ; v_y)$ — exactement ' +
-            'les composantes que tu viens de voir. À chaque image affichée (souvent 60 fois ' +
-            'par seconde), le moteur du jeu additionne simplement ce vecteur vitesse à la ' +
-            'position actuelle pour calculer la nouvelle position. Changer de direction, ' +
-            'c\'est changer les composantes du vecteur vitesse ; accélérer, c\'est ' +
-            'l\'allonger sans changer sa direction. Toute la physique d\'un jeu — gravité, ' +
-            'rebonds, collisions — se programme en manipulant des vecteurs de cette façon, ' +
-            'composante par composante.',
+            'Dans un jeu vidéo en 2D, la position d\'un personnage à l\'écran est un point (x ; y). Sa ' +
+            'vitesse de déplacement est un vecteur $(v_x ; v_y)$ : ce sont exactement les composantes que ' +
+            'tu viens de voir. Le jeu affiche souvent 60 images par seconde. À chaque image, le moteur du ' +
+            'jeu ajoute ce vecteur vitesse à la position actuelle. Il obtient ainsi la nouvelle position. ' +
+            'Changer de direction, c\'est changer les composantes du vecteur vitesse. Accélérer, c\'est ' +
+            'l\'allonger sans changer sa direction. Toute la physique d\'un jeu se programme ainsi, ' +
+            'composante par composante : la gravité, les rebonds, les collisions.',
           domaines: ['Informatique', 'Jeux vidéo'],
         },
       ],
@@ -1105,8 +1114,9 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "En repère, additionner deux vecteurs, c'est facile : additionne leurs composantes " +
-            'une à une. Ça marche aussi entre un vecteur nommé et un vecteur point-à-point.',
+            'Dans un repère, additionner deux vecteurs, c\'est facile : additionne leurs composantes une ' +
+            'à une. Ça marche aussi entre un vecteur nommé (comme u) et un vecteur défini par deux points ' +
+            '(comme AB).',
         },
         {
           kind: 'methode',
@@ -1114,8 +1124,8 @@ export const calculVectoriel: ChapterContent = {
           items: [
             'En repère — $\\vec{u} + \\vec{v} = \\begin{pmatrix} x_u+x_v \\\\ y_u+y_v \\end{pmatrix}$.',
             'Soustraction — $\\vec{u} - \\vec{v} = \\begin{pmatrix} x_u-x_v \\\\ y_u-y_v \\end{pmatrix}$ : on soustrait composante par composante.',
-            'Vecteurs mixtes — un vecteur nommé ($\\vec{u}$) et un vecteur point-à-point ' +
-              '($\\vec{AB}$) se combinent librement. Calcule juste leurs composantes séparément d\'abord.',
+            'Vecteurs mixtes — un vecteur nommé ($\\vec{u}$) et un vecteur défini par deux points ' +
+              '($\\vec{AB}$) se combinent librement. Calcule juste d\'abord leurs composantes, séparément.',
           ],
         },
         {
@@ -1153,15 +1163,16 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Multiplier un vecteur par un réel en repère, c'est simple : multiplie chacune de " +
-            'ses composantes par ce nombre. Ça marche aussi pour retrouver l\'opposé — c\'est ' +
-            'juste le cas particulier k = −1.',
+            'Dans un repère, multiplier un vecteur par un réel, c\'est simple : multiplie chacune de ses ' +
+            'composantes par ce nombre. Ça marche aussi pour trouver l\'opposé : c\'est juste le cas ' +
+            'particulier k = −1.',
         },
         {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Multiplication par un scalaire — $k \\cdot \\vec{u} = \\begin{pmatrix} k \\cdot x_u \\\\ k \\cdot y_u \\end{pmatrix}$.',
+            'Multiplication par un réel — $k \\cdot \\vec{u} = \\begin{pmatrix} k \\cdot x_u \\\\ k ' +
+              '\\cdot y_u \\end{pmatrix}$.',
           ],
         },
         {
@@ -1169,9 +1180,8 @@ export const calculVectoriel: ChapterContent = {
           label: 'Rappel — composantes opposées',
           items: [
             'Si $\\vec{u}$ a pour composantes $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$, alors ' +
-              '$-\\vec{u}$ a pour composantes $\\begin{pmatrix} -x \\\\ -y \\end{pmatrix}$ : ' +
-              '$-\\vec{u} = (-1) \\cdot \\vec{u}$. Chaque composante change juste de signe — rien ' +
-              'd\'autre ne bouge.',
+              '$-\\vec{u}$ a pour composantes $\\begin{pmatrix} -x \\\\ -y \\end{pmatrix}$ : $-\\vec{u} = ' +
+              '(-1) \\cdot \\vec{u}$. Chaque composante change juste de signe, rien d\'autre ne bouge.',
           ],
         },
         {
@@ -1188,9 +1198,9 @@ export const calculVectoriel: ChapterContent = {
           kind: 'exemple',
           badge: 'décomposer un vecteur en repère',
           formula:
-            'Décompose $\\vec{u}\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ selon ' +
-            '$\\vec{v}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$ ' +
-            '(section 7, mais par le calcul).',
+            'Décompose $\\vec{u}\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ selon $\\vec{v}\\begin{pmatrix} ' +
+            '1 \\\\ 1 \\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$ (point 7, ' +
+            'mais par le calcul).',
           steps: [
             { tag: 'chercher a et b', text: '$\\vec{u} = a\\vec{v} + b\\vec{w}$ donne $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} a + b \\\\ a - b \\end{pmatrix}$' },
             { tag: 'système', text: '$a + b = 5$ et $a - b = 1$ : en additionnant, $2a = 6$, donc $a = 3$, puis $b = 2$' },
@@ -1216,8 +1226,10 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Norme et distance',
       partie: 'Dans un repère : les composantes',
       essentiel: [
-        'La **norme** est la longueur d\'un vecteur : $\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2}$ (Pythagore dans le repère). Elle est toujours positive ou nulle.',
-        'La distance AB est la norme de $\\vec{AB}$. Après des déplacements successifs, on additionne les vecteurs puis on calcule la norme : jamais la somme des longueurs.',
+        'La **norme** est la longueur d\'un vecteur. Dans un repère, $\\|\\vec{u}\\| = \\sqrt{x_u^2 + ' +
+          'y_u^2}$ : c\'est Pythagore. Elle est toujours positive ou nulle.',
+        'La distance AB est la norme de $\\vec{AB}$. Après plusieurs déplacements, on additionne les ' +
+          'vecteurs, puis on calcule la norme. On n\'additionne jamais les longueurs.',
       ],
       enTroisPhrases: [
         'La **norme** d\'un vecteur est sa longueur.',
@@ -1268,10 +1280,10 @@ export const calculVectoriel: ChapterContent = {
           items: [
             'Norme — $\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2}$.',
             'Distance entre deux points — $AB = \\|\\vec{AB}\\| = \\sqrt{(x_B-x_A)^2 + (y_B-y_A)^2}$.',
-            'Classer un triangle — isocèle : au moins deux côtés ont la même longueur ; ' +
-              'équilatéral : les trois ; rectangle : le carré du plus grand côté égale la somme ' +
-              'des carrés des deux autres (réciproque de Pythagore) ; scalène : trois longueurs ' +
-              'toutes différentes.',
+            'Classer un triangle — isocèle : au moins deux côtés ont la même longueur. Équilatéral : les ' +
+              'trois côtés. Rectangle : le carré du plus grand côté est égal à la somme des carrés des deux ' +
+              'autres. C\'est la réciproque de Pythagore : cette égalité prouve l\'angle droit. Scalène : ' +
+              'les trois longueurs sont toutes différentes.',
           ],
         },
         {
@@ -1290,9 +1302,9 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'D\'où $\\|\\vec{AB}\\| = \\sqrt{(x_B-x_A)^2 + (y_B-y_A)^2}$. C\'est exactement ' +
-                'la formule de la norme ! Puisque $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$ ' +
-                'sont bien les composantes $\\begin{pmatrix} x_u \\\\ y_u \\end{pmatrix}$ de $\\vec{AB}$.',
+                'D\'où $\\|\\vec{AB}\\| = \\sqrt{(x_B-x_A)^2 + (y_B-y_A)^2}$. C\'est exactement la formule de ' +
+                'la norme ! En effet, $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$ sont bien les ' +
+                'composantes $\\begin{pmatrix} x_u \\\\ y_u \\end{pmatrix}$ de $\\vec{AB}$.',
             },
           ],
         },
@@ -1303,9 +1315,10 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Prends $\\vec{u}\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et un réel k. Le vecteur ' +
-                '$k \\cdot \\vec{u}$ a pour composantes $\\begin{pmatrix} kx \\\\ ky \\end{pmatrix}$ (section 10). ' +
-                'Sa norme vaut donc $\\sqrt{(kx)^2 + (ky)^2} = \\sqrt{k^2x^2 + k^2y^2} = \\sqrt{k^2(x^2 + y^2)}$.',
+                'Prends $\\vec{u}\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et un réel k. Le vecteur $k \\cdot ' +
+                '\\vec{u}$ a pour composantes $\\begin{pmatrix} kx \\\\ ky \\end{pmatrix}$ (point 10). Sa ' +
+                'norme vaut donc $\\sqrt{(kx)^2 + (ky)^2} = \\sqrt{k^2x^2 + k^2y^2} = \\sqrt{k^2(x^2 + ' +
+                'y^2)}$.',
             },
             {
               kind: 'para',
@@ -1351,17 +1364,18 @@ export const calculVectoriel: ChapterContent = {
           tag: 'distance-triangle-widget',
           label: 'Manipule toi-même : distances et nature d\'un triangle',
           caption:
-            'Déplace les sommets du triangle sur le quadrillage. Pour le côté choisi, le ' +
-            'triangle rectangle de Pythagore donne la distance exacte, simplifiée si ' +
-            'possible (√20 = 2√5). Compare les trois longueurs : le triangle est-il ' +
-            'isocèle, rectangle (réciproque de Pythagore), rectangle isocèle ou scalène ? ' +
-            'Le réglage de départ est le triangle de l\'exemple, rectangle isocèle en A.',
+            'Déplace les sommets du triangle sur le quadrillage. Pour le côté choisi, le triangle ' +
+            'rectangle de Pythagore donne la distance exacte, simplifiée si possible (√20 = 2√5). Compare ' +
+            'les trois longueurs. Le triangle est-il isocèle, rectangle (réciproque de Pythagore), ' +
+            'rectangle isocèle ou scalène ? Au départ, c\'est le triangle de l\'exemple, rectangle ' +
+            'isocèle en A.',
         },
         {
           kind: 'entrainement',
           title: 'Norme d\'un vecteur et distance entre 2 points',
           generatorId: 'gen26',
-          description: ['Calcule une norme ou une distance sous 5 variantes (vecteur donné, distance entre points, triangle isocèle/scalène, paramètre x, Pythagore en méthode alternative).'],
+          description: ['Calcule une norme ou une distance. Il y a 5 variantes : vecteur donné, distance entre ' +
+            'points, triangle isocèle ou scalène, paramètre x, Pythagore comme autre méthode.'],
           chantier: '4e',
           whereLabel: '4e → « 26. Norme d\'un vecteur et distance entre 2 points »',
         },
@@ -1369,12 +1383,12 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Sur une carte, place l\'origine au point de départ, l\'axe x vers l\'est et l\'axe y ' +
-            'vers le nord. Chaque instruction de déplacement devient alors un vecteur, et le ' +
-            'déplacement total est leur somme (relation de Chasles) : ' +
-            '$\\vec{DA} = \\vec{u}_1 + \\vec{u}_2 + \\vec{u}_3$. La distance à vol d\'oiseau ' +
-            'entre le départ et l\'arrivée est la norme $\\|\\vec{DA}\\|$, et le chemin du retour ' +
-            'est le vecteur opposé $\\vec{AD} = -\\vec{DA}$.',
+            'Sur une carte, place l\'origine du repère au point de départ. Mets l\'axe x vers l\'est et ' +
+            'l\'axe y vers le nord. Chaque instruction de déplacement devient alors un vecteur. Le ' +
+            'déplacement total est leur somme (relation de Chasles) : $\\vec{DA} = \\vec{u}_1 + ' +
+            '\\vec{u}_2 + \\vec{u}_3$. La distance à vol d\'oiseau (en ligne droite) entre le départ et ' +
+            'l\'arrivée est la norme $\\|\\vec{DA}\\|$. Le chemin du retour est le vecteur opposé ' +
+            '$\\vec{AD} = -\\vec{DA}$.',
         },
         {
           kind: 'featureTable',
@@ -1390,12 +1404,11 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Sur un quadrillage, un **pas en diagonale** va de case en case : une case vers ' +
-            'l\'ouest **et** une case vers le nord pour le nord-ouest. Ses deux composantes ' +
-            'changent donc de 1 à chaque pas : a pas vers le nord-est donnent ' +
-            '$\\begin{pmatrix} a \\\\ a \\end{pmatrix}$, vers le sud-est ' +
-            '$\\begin{pmatrix} a \\\\ -a \\end{pmatrix}$, vers le sud-ouest ' +
-            '$\\begin{pmatrix} -a \\\\ -a \\end{pmatrix}$. Attention : un tel pas mesure ' +
+            'Sur un quadrillage, un **pas en diagonale** va de case en case. Pour le nord-ouest, c\'est ' +
+            'une case vers l\'ouest **et** une case vers le nord. Ses deux composantes changent donc de 1 ' +
+            'à chaque pas. Ainsi, a pas vers le nord-est donnent $\\begin{pmatrix} a \\\\ a ' +
+            '\\end{pmatrix}$, vers le sud-est $\\begin{pmatrix} a \\\\ -a \\end{pmatrix}$, vers le ' +
+            'sud-ouest $\\begin{pmatrix} -a \\\\ -a \\end{pmatrix}$. Attention : un tel pas mesure ' +
             '$\\sqrt{1^2 + 1^2} = \\sqrt{2}$ cases, et non 1.',
         },
         {
@@ -1431,10 +1444,10 @@ export const calculVectoriel: ChapterContent = {
           kind: 'attention',
           label: 'Distance parcourue ou distance à vol d\'oiseau ?',
           text:
-            'Après 3 km vers l\'est puis 4 km vers le nord, on a **parcouru** 3 + 4 = 7 km, ' +
-            'mais on ne se trouve qu\'à $\\sqrt{3^2 + 4^2} = 5$ km du départ **à vol d\'oiseau**. ' +
-            'Additionner les longueurs des étapes ne donne jamais la distance en ligne droite : ' +
-            'on additionne les vecteurs, puis on calcule la norme du résultat.',
+            'Après 3 km vers l\'est puis 4 km vers le nord, on a **parcouru** 3 + 4 = 7 km. Mais on ne se ' +
+            'trouve qu\'à $\\sqrt{3^2 + 4^2} = 5$ km du départ **à vol d\'oiseau**. Additionner les ' +
+            'longueurs des étapes du trajet ne donne jamais la distance en ligne droite. On additionne ' +
+            'les vecteurs, puis on calcule la norme du résultat.',
         },
         {
           kind: 'atelier',
@@ -1442,15 +1455,18 @@ export const calculVectoriel: ChapterContent = {
           label: 'Manipule toi-même : la carte au trésor',
           caption:
             'Empile des pas avec la rose des vents (N, S, E, O et les diagonales). Le déplacement total ' +
-            'DA est la somme des pas ; compare la distance parcourue (somme des longueurs, √2 par pas en ' +
-            'diagonale) et la distance à vol d\'oiseau, la norme de DA. Le chemin du retour, en pointillés, ' +
-            'est AD = −DA. Le réglage de départ reprend l\'encadré : 7 km parcourus, 5 km à vol d\'oiseau.',
+            'DA est la somme des pas. Compare la distance parcourue et la distance à vol d\'oiseau. La ' +
+            'distance parcourue est la somme des longueurs, avec √2 par pas en diagonale. La distance à ' +
+            'vol d\'oiseau est la norme de DA. Le chemin du retour, en pointillés, est AD = −DA. Le ' +
+            'réglage de départ reprend l\'encadré : 7 km parcourus, 5 km à vol d\'oiseau.',
         },
         {
           kind: 'entrainement',
           title: 'Carte au trésor et randonnée : déplacements successifs',
           generatorId: 'gen86',
-          description: ['Traduis des instructions (est, nord, ouest, sud, diagonale) en vecteurs, additionne-les, calcule une distance à vol d\'oiseau, puis trouve le chemin du retour, le dernier déplacement vers une cible ou le nombre de pas à répéter.'],
+          description: ['Traduis des instructions (est, nord, ouest, sud, diagonale) en vecteurs et additionne-les. ' +
+            'Calcule une distance à vol d\'oiseau. Trouve ensuite le chemin du retour, le dernier ' +
+            'déplacement vers une cible ou le nombre de pas à répéter.'],
           chantier: '4e',
           whereLabel: '4e → « 86. Carte au trésor et randonnée : déplacements successifs »',
         },
@@ -1511,12 +1527,12 @@ export const calculVectoriel: ChapterContent = {
           label: 'Méthode',
           items: [
             'Composantes et points — « arrivée moins départ » : $\\vec{AB} = B - A$, composante par ' +
-              'composante, soit $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$. C\'est la même ' +
-              'relation, lue dans l\'autre sens, que la translation $B = A + \\vec{AB}$.',
-            'Translation — B est le translaté de A par $\\vec{u}$ : B = A + $\\vec{u}$. Donc ' +
-              '$x_B=x_A+x_u$ et $y_B=y_A+y_u$.',
-            'Milieu — M milieu de [AB] : $x_M=\\dfrac{x_A+x_B}{2}$ et $y_M=\\dfrac{y_A+y_B}{2}$. De façon ' +
-              'équivalente : $\\vec{AM} = \\vec{MB} = \\frac{1}{2}\\vec{AB}$.',
+              'composante, soit $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$. C\'est la ' +
+              'même relation que la translation $B = A + \\vec{AB}$, lue à l\'envers.',
+            'Translation — B est le translaté de A par $\\vec{u}$ : on obtient B en faisant glisser A ' +
+              'selon ce vecteur. On écrit B = A + $\\vec{u}$. Donc $x_B=x_A+x_u$ et $y_B=y_A+y_u$.',
+            'Milieu — M milieu de [AB] : $x_M=\\dfrac{x_A+x_B}{2}$ et $y_M=\\dfrac{y_A+y_B}{2}$. Autre ' +
+              'façon de le dire : $\\vec{AM} = \\vec{MB} = \\frac{1}{2}\\vec{AB}$.',
             'Relation générale — $\\vec{AM} = k \\cdot \\vec{AB}$ place toujours M sur la droite ' +
               '(AB). $k = \\frac{1}{2}$ redonne le milieu, $k = 1$ redonne B, $k = 0$ redonne A.',
           ],
@@ -1545,9 +1561,10 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Isole $x_M$ : $x_M = x_A + \\dfrac{1}{2}x_B - \\dfrac{1}{2}x_A = \\dfrac{1}{2}x_A + \\dfrac{1}{2}x_B = ' +
-                '\\dfrac{x_A + x_B}{2}$. Le même calcul sur la seconde composante donne ' +
-                '$y_M = \\dfrac{y_A + y_B}{2}$ : les coordonnées du milieu sont bien les moyennes des coordonnées de A et de B.',
+                'Isole $x_M$ : $x_M = x_A + \\dfrac{1}{2}x_B - \\dfrac{1}{2}x_A = \\dfrac{1}{2}x_A + ' +
+                '\\dfrac{1}{2}x_B = \\dfrac{x_A + x_B}{2}$. Le même calcul sur la seconde composante donne ' +
+                '$y_M = \\dfrac{y_A + y_B}{2}$. Les coordonnées du milieu sont donc bien les moyennes des ' +
+                'coordonnées de A et de B.',
             },
           ],
         },
@@ -1555,28 +1572,27 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Milieu ≠ différence de coordonnées',
           text:
-            'Les coordonnées du milieu, c\'est la **moyenne** des coordonnées de A et B. ' +
-            'Jamais leur différence ! La différence $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$ ' +
-            'donne les composantes de $\\vec{AB}$ — un objet complètement différent du milieu.',
+            'Les coordonnées du milieu, c\'est la **moyenne** des coordonnées de A et B. Jamais leur ' +
+            'différence ! La différence $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$ donne les ' +
+            'composantes de $\\vec{AB}$ : un objet complètement différent du milieu.',
         },
         {
           kind: 'atelier',
           tag: 'milieu-piege-widget',
           label: 'Manipule toi-même : placer un point grâce à un vecteur',
           caption:
-            'Trois façons de placer un point grâce à un vecteur. En mode Milieu, compare le ' +
-            'vrai milieu (la moyenne des coordonnées) au piège de la différence. En mode AM ' +
-            '= k·AB, fais varier k : M glisse sur la droite (AB) — en A pour k = 0, au ' +
-            'milieu pour k = ½, en B pour k = 1, au-delà pour k > 1. En mode Symétrique, ' +
-            'B devient le milieu de [AA′]. Le réglage de départ reproduit l\'exemple ' +
-            'ci-dessus.',
+            'Trois façons de placer un point grâce à un vecteur. En mode Milieu, compare le vrai milieu ' +
+            '(la moyenne des coordonnées) au piège de la différence. En mode AM = k·AB, fais varier k : M ' +
+            'glisse sur la droite (AB). Il est en A pour k = 0 et au milieu pour k = ½. Il est en B pour ' +
+            'k = 1, au-delà pour k > 1. En mode Symétrique, B devient le milieu de [AA′]. Le réglage de ' +
+            'départ reproduit l\'exemple ci-dessus.',
         },
         {
           kind: 'exemple',
           badge: 'quatrième sommet d\'un parallélogramme',
           formula: 'A(1 ; 1), B(5 ; 2), C(6 ; 5). Trouve D pour que ABCD soit un parallélogramme.',
           steps: [
-            { tag: 'traduire', text: 'ABCD parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (section 1)' },
+            { tag: 'traduire', text: 'ABCD parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point 1)' },
             { tag: 'composantes', text: '$\\vec{AB}\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$ et $\\vec{DC}\\begin{pmatrix} 6-x_D \\\\ 5-y_D \\end{pmatrix}$' },
             { tag: 'égaler', text: '$6 - x_D = 4$ et $5 - y_D = 1$, donc $x_D = 2$ et $y_D = 4$' },
           ],
@@ -1589,15 +1605,16 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (section 1). En composantes : ' +
-                '$x_B - x_A = x_C - x_D$ et $y_B - y_A = y_C - y_D$.',
+                'ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point 1). En composantes : $x_B - x_A ' +
+                '= x_C - x_D$ et $y_B - y_A = y_C - y_D$.',
             },
             {
               kind: 'para',
               text:
                 'Fais passer $x_A$ et $x_D$ de l\'autre côté : $x_B + x_D = x_A + x_C$. Divise par 2 : ' +
-                '$\\dfrac{x_A + x_C}{2} = \\dfrac{x_B + x_D}{2}$. De même, $\\dfrac{y_A + y_C}{2} = \\dfrac{y_B + y_D}{2}$. ' +
-                'Chaque étape se lit dans les deux sens (on ajoute, on retranche, on multiplie ou on divise par 2).',
+                '$\\dfrac{x_A + x_C}{2} = \\dfrac{x_B + x_D}{2}$. De même, $\\dfrac{y_A + y_C}{2} = ' +
+                '\\dfrac{y_B + y_D}{2}$. Chaque étape se lit dans les deux sens (on ajoute, on soustrait, on ' +
+                'multiplie ou on divise par 2).',
             },
             {
               kind: 'para',
@@ -1612,10 +1629,9 @@ export const calculVectoriel: ChapterContent = {
           tag: 'egalite-parallelogramme-widget',
           label: 'Manipule toi-même : le quatrième sommet',
           caption:
-            'Passe en mode « quatrième sommet » et déplace A, B et C : D = C − AB se ' +
-            'recalcule composante par composante, et les diagonales de ABCD gardent ' +
-            'toujours le même milieu. Place A(1 ; 1), B(5 ; 2) et C(6 ; 5) pour retrouver ' +
-            'l\'exemple ci-dessus.',
+            'Passe en mode « quatrième sommet » et déplace A, B et C. D = C − AB se recalcule composante ' +
+            'par composante. Les diagonales de ABCD gardent toujours le même milieu. Place A(1 ; 1), B(5 ' +
+            '; 2) et C(6 ; 5) pour retrouver l\'exemple ci-dessus.',
         },
         {
           kind: 'exemple',
@@ -1685,8 +1701,9 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une fois les vecteurs décrits par leurs composantes, tu peux tester la ' +
-            'colinéarité définie plus haut (section 3) par un simple calcul. Pas besoin de dessin !',
+            'Une fois les vecteurs décrits par leurs composantes, tu peux tester la colinéarité (point 3) ' +
+            'par un simple calcul. Ce test s\'appelle le **critère de colinéarité**. Pas besoin de dessin ' +
+            '!',
         },
         {
           kind: 'methode',
@@ -1717,7 +1734,7 @@ export const calculVectoriel: ChapterContent = {
             { tag: 'AB et AC', text: '$\\vec{AB}\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ et $\\vec{AC}\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$' },
             { tag: 'test', text: '$2 \\times 3 - 1 \\times 5 = 6 - 5 = 1 \\neq 0$' },
           ],
-          result: { tag: 'résultat', text: 'non nul → A, B, C ne sont pas alignés (même s\'ils en ont l\'air sur un dessin approximatif)' },
+          result: { tag: 'résultat', text: 'non nul → A, B, C ne sont pas alignés (même s\'ils en ont l\'air sur un dessin peu précis)' },
         },
         {
           kind: 'exemple',
@@ -1745,16 +1762,16 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Ces deux expressions de k sont égales : $x_v/x_u = y_v/y_u$. Multiplie les ' +
-                'deux membres par $x_u \\cdot y_u$ : $x_u \\cdot y_v = y_u \\cdot x_v$. ' +
-                'Autrement dit, $x_u \\cdot y_v - y_u \\cdot x_v = 0$.',
+                'Ces deux expressions de k sont égales : $x_v/x_u = y_v/y_u$. Multiplie les deux côtés de ' +
+                'l\'égalité par $x_u \\cdot y_u$ : $x_u \\cdot y_v = y_u \\cdot x_v$. Autrement dit, $x_u ' +
+                '\\cdot y_v - y_u \\cdot x_v = 0$.',
             },
             {
               kind: 'para',
               text:
-                'Cette forme reste valable même quand $x_u$ ou $y_u$ vaut 0. C\'est elle ' +
-                'qu\'on utilise en pratique — jamais l\'égalité de deux quotients ! Il faudrait ' +
-                'sinon vérifier d\'abord qu\'aucun dénominateur n\'est nul.',
+                'Cette forme reste valable même quand $x_u$ ou $y_u$ vaut 0. C\'est elle qu\'on utilise en ' +
+                'pratique, jamais l\'égalité de deux fractions ! Sinon, il faudrait d\'abord vérifier ' +
+                'qu\'aucun dénominateur n\'est nul.',
             },
           ],
         },
@@ -1762,20 +1779,19 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: "Ne pas confondre avec l'orthogonalité",
           text:
-            '$x_u \\cdot y_v - y_u \\cdot x_v = 0$ teste la **colinéarité**. ' +
-            '$x_u x_v + y_u y_v = 0$ teste l\'**orthogonalité** (section 14). ' +
-            'Ces deux formules se ressemblent, mais attention : elles testent deux relations très différentes !',
+            '$x_u \\cdot y_v - y_u \\cdot x_v = 0$ teste la **colinéarité**. $x_u x_v + y_u y_v = 0$ ' +
+            'teste l\'**orthogonalité** (point 14). Ces deux formules se ressemblent, mais attention : ' +
+            'elles testent deux relations très différentes !',
         },
         {
           kind: 'atelier',
           tag: 'test-colinearite-widget',
           label: 'Manipule toi-même : colinéarité ou orthogonalité ?',
           caption:
-            'A(0 ; 0) et B(2 ; 1) sont fixes : fais glisser C et bascule entre les deux ' +
-            'tests. Quand le critère de colinéarité est nul, l\'atelier donne k tel que AC = k·AB ; ' +
-            'quand le produit scalaire est nul, l\'angle droit apparaît en A et Pythagore se ' +
-            'vérifie. Le réglage de départ (C(6 ; 3)) reproduit le premier exemple de la ' +
-            'section.',
+            'A(0 ; 0) et B(2 ; 1) sont fixes : fais glisser C et passe d\'un test à l\'autre. Quand le ' +
+            'critère de colinéarité est nul, l\'atelier donne k tel que AC = k·AB. Quand le produit ' +
+            'scalaire est nul, l\'angle droit apparaît en A et Pythagore se vérifie. Le réglage de départ ' +
+            '(C(6 ; 3)) reproduit le premier exemple de ce point.',
         },
         {
           kind: 'entrainement',
@@ -1788,18 +1804,20 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'attention',
           text:
-            'Viser une cible — un objet part de A en ligne droite, dans la direction **et le sens** ' +
-            'de $\\vec{u}$. Il atteint le point C si, et seulement si, $\\vec{AC} = k \\cdot \\vec{u}$ ' +
-            'avec $k > 0$. Le critère de colinéarité nul dit seulement que C est sur la **droite** ' +
-            'du lancer : si $k < 0$, C est derrière A et l\'objet part dans le mauvais sens. Et un ' +
-            'critère non nul, même tout petit, signifie que la trajectoire passe à côté de C.',
+            'Viser une cible — un objet part de A en ligne droite, dans la direction **et le sens** de ' +
+            '$\\vec{u}$. Il atteint le point C exactement quand $\\vec{AC} = k \\cdot \\vec{u}$ avec $k > ' +
+            '0$. Un critère de colinéarité nul dit seulement que C est sur la **droite** du lancer. Si $k ' +
+            '< 0$, C est derrière A et l\'objet part dans le mauvais sens. Et un critère non nul, même ' +
+            'tout petit, veut dire que la trajectoire passe à côté de C.',
         },
         {
           kind: 'entrainement',
           title: 'Viser une cible : trajectoires rectilignes',
           generatorId: 'gen89',
           description: [
-            'Billard, laser, passe, curling : la trajectoire rectiligne touche-t-elle la cible, la frôle-t-elle, ou part-elle dans le mauvais sens ? Et quelle direction choisir pour viser juste ?',
+            'Billard, laser, passe, curling : la trajectoire en ligne droite touche-t-elle la cible, la ' +
+              'frôle-t-elle, ou part-elle dans le mauvais sens ? Et quelle direction choisir pour viser ' +
+              'juste ?',
           ],
           chantier: '4e',
           whereLabel: '4e → « 89. Viser une cible : trajectoires rectilignes »',
@@ -1808,18 +1826,22 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'La colinéarité sert aussi à **démontrer** une propriété sur une figure sans aucun ' +
-            'repère : il suffit de tout exprimer dans une base formée de deux vecteurs non ' +
-            'colinéaires de la figure (section 7), puis de comparer les coefficients.',
+            'La colinéarité sert aussi à **démontrer** une propriété sur une figure, sans aucun repère. ' +
+            'On choisit une **base** : deux vecteurs non colinéaires de la figure, qui servent à écrire ' +
+            'tous les autres (point 7). On exprime chaque vecteur dans cette base, puis on compare les ' +
+            'coefficients.',
         },
         {
           kind: 'methode',
           label: 'Démontrer avec des vecteurs',
           items: [
-            'Choisir une base adaptée : deux vecteurs non colinéaires de même origine, portés par des côtés de la figure — par exemple $(\\vec{AB}\\,;\\,\\vec{AD})$ dans un parallélogramme ABCD.',
+            'Choisir une base adaptée : deux vecteurs non colinéaires de même origine, portés par des ' +
+              'côtés de la figure. Par exemple $(\\vec{AB}\\,;\\,\\vec{AD})$ dans un parallélogramme ABCD.',
             'Exprimer chaque vecteur utile dans cette base, grâce à la relation de Chasles et aux relations de l\'énoncé.',
             'Comparer les coefficients : s\'ils sont proportionnels, $\\vec{v} = k\\,\\vec{w}$ et les vecteurs sont colinéaires.',
-            'Conclure en citant la propriété : colinéaires avec un point commun → points alignés ; colinéaires sans point commun → droites parallèles ; $\\vec{UM} = \\vec{MV}$ → M milieu de [UV] ; $\\vec{PQ} = \\vec{SR}$ → PQRS parallélogramme.',
+            'Conclure en citant la propriété. Colinéaires avec un point commun → points alignés. ' +
+              'Colinéaires sans point commun → droites parallèles. $\\vec{UM} = \\vec{MV}$ → M milieu de ' +
+              '[UV]. $\\vec{PQ} = \\vec{SR}$ → PQRS parallélogramme.',
           ],
         },
         {
@@ -1846,15 +1868,16 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Parallèles ou alignés ?',
           text:
-            'Deux vecteurs colinéaires **sans point commun** sont portés par deux droites ' +
-            'parallèles : on ne peut pas conclure à un alignement. C\'est le point commun (ici ' +
-            'l\'origine A des deux vecteurs) qui donne l\'alignement.',
+            'Deux vecteurs colinéaires **sans point commun** sont portés par deux droites parallèles. On ' +
+            'ne peut pas conclure à un alignement. C\'est le point commun qui donne l\'alignement : ici, ' +
+            'l\'origine A des deux vecteurs.',
         },
         {
           kind: 'entrainement',
           title: 'Démontrer avec des vecteurs',
           generatorId: 'gen85',
-          description: ['Démontre un alignement, un parallélisme, un milieu ou un parallélogramme sans repère : base adaptée, relation de Chasles, coefficients proportionnels.'],
+          description: ['Démontre un alignement, un parallélisme, un milieu ou un parallélogramme sans repère. ' +
+            'Utilise une base adaptée, la relation de Chasles et des coefficients proportionnels.'],
           chantier: '4e',
           whereLabel: '4e → « 85. Démontrer avec des vecteurs »',
         },
@@ -1870,7 +1893,8 @@ export const calculVectoriel: ChapterContent = {
       partie: 'Dans un repère : les composantes',
       essentiel: [
         '$\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** ⟺ $x_u \\cdot x_v + y_u \\cdot y_v = 0$ : le produit scalaire est nul. ABC est rectangle en A ⟺ $\\vec{AB} \\cdot \\vec{AC} = 0$.',
-        'Nature d\'un quadrilatère : le parallélogramme d\'abord ($\\vec{AB} = \\vec{DC}$), puis deux côtés consécutifs égaux (losange) ou un angle droit (rectangle).',
+        'Nature d\'un quadrilatère : le parallélogramme d\'abord ($\\vec{AB} = \\vec{DC}$). Ensuite, ' +
+          'deux côtés voisins égaux (losange) ou un angle droit (rectangle).',
       ],
       enTroisPhrases: [
         'On vérifie par un calcul si deux vecteurs forment un angle droit.',
@@ -1892,18 +1916,19 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Deux vecteurs sont **orthogonaux** quand ils forment un angle droit. Ce test a ' +
-            'deux usages : comparer deux vecteurs directement, ou prouver qu\'un triangle est ' +
-            'rectangle en l\'un de ses sommets.',
+            'Deux vecteurs sont **orthogonaux** quand ils forment un angle droit. Pour le vérifier, on ' +
+            'calcule leur **produit scalaire** : on multiplie les premières composantes, puis les ' +
+            'secondes, et on additionne. Ce test a deux usages. Il compare deux vecteurs directement, ou ' +
+            'il prouve qu\'un triangle est rectangle en un de ses sommets.',
         },
         {
           kind: 'intuition',
           label: 'Tu connais déjà cette idée',
           text:
-            'Tu connais déjà Pythagore : dans un triangle rectangle, $BC^2 = AB^2 + AC^2$. Le ' +
-            'produit scalaire $\\vec{AB} \\cdot \\vec{AC} = 0$ est juste une autre façon ' +
-            "d'écrire exactement la même idée — sous une forme qui se calcule directement à " +
-            'partir des composantes, sans même connaître les trois longueurs à l\'avance.',
+            'Tu connais déjà Pythagore : dans un triangle rectangle, $BC^2 = AB^2 + AC^2$. Le produit ' +
+            'scalaire $\\vec{AB} \\cdot \\vec{AC} = 0$ est juste une autre façon d\'écrire la même idée. ' +
+            'Mais il se calcule directement à partir des composantes. Tu n\'as même pas besoin de ' +
+            'connaître les trois longueurs à l\'avance.',
         },
         {
           kind: 'illustration',
@@ -1942,16 +1967,15 @@ export const calculVectoriel: ChapterContent = {
           kind: 'historique',
           titre: 'Simplifier une notation trop compliquée',
           text:
-            'Après l\'invention des quaternions par Hamilton, les scientifiques héritent ' +
-            'd\'un outil puissant mais lourd à manier pour calculer en trois dimensions. ' +
-            'Dans les années 1880, l\'Américain **Josiah Willard Gibbs** et le Britannique ' +
-            '**Oliver Heaviside**, travaillant indépendamment, débarrassent les quaternions ' +
-            'de tout ce qui ne sert pas à la physique et à l\'ingénierie : il ne reste que le ' +
-            'vecteur tel que tu le connais, avec sa notation $\\vec{u}\\cdot\\vec{v}$ pour le ' +
-            'produit scalaire — exactement le symbole que tu utilises dans cette section. ' +
-            'Beaucoup de mathématiciens de l\'époque, fidèles aux quaternions, critiquent ' +
-            'cette simplification comme une trahison — mais c\'est cette version allégée qui ' +
-            's\'impose définitivement dans les sciences et l\'ingénierie.',
+            'Après l\'invention des quaternions par Hamilton, les scientifiques ont un outil puissant. ' +
+            'Mais il est lourd à utiliser pour calculer en trois dimensions. Dans les années 1880, deux ' +
+            'savants travaillent chacun de leur côté : l\'Américain **Josiah Willard Gibbs** et le ' +
+            'Britannique **Oliver Heaviside**. Des quaternions, ils gardent seulement ce qui sert à la ' +
+            'physique et à l\'ingénierie. Il reste le vecteur tel que tu le connais, avec sa notation ' +
+            '$\\vec{u}\\cdot\\vec{v}$ pour le produit scalaire. C\'est exactement le symbole que tu ' +
+            'utilises dans ce point. Beaucoup de mathématiciens de l\'époque restent fidèles aux ' +
+            'quaternions. Ils critiquent cette simplification comme une trahison. Mais c\'est cette ' +
+            'version allégée qui s\'impose pour de bon dans les sciences et l\'ingénierie.',
         },
         {
           kind: 'exemple',
@@ -2004,7 +2028,8 @@ export const calculVectoriel: ChapterContent = {
               { x: -1.1, y: 2.8, vectorLabel: [{ text: 'OA', vector: true }, { text: '′' }], tone: 'good', node: false },
             ],
             rightAngleMarkers: [{ vertex: { x: 0, y: 0 }, arm1: { x: 2.6, y: 1 }, arm2: { x: -1, y: 2.6 } }],
-            caption: "$\\vec{OA}'$ est l'image de $\\vec{OA}$ par une rotation de 90° — toujours perpendiculaire à $\\vec{OA}$",
+            caption: '$\\vec{OA}\'$ est l\'image de $\\vec{OA}$ par une rotation de 90°. Il est toujours ' +
+              'perpendiculaire à $\\vec{OA}$',
           },
         },
         {
@@ -2025,22 +2050,22 @@ export const calculVectoriel: ChapterContent = {
               kind: 'para',
               text:
                 'Développe : $BC^2 = (x_2-x_1)^2 + (y_2-y_1)^2 = (x_1^2+y_1^2) + (x_2^2+y_2^2) - ' +
-                '2(x_1x_2+y_1y_2)$, c\'est-à-dire $BC^2 = AB^2 + AC^2 - 2(x_1x_2+y_1y_2)$.',
+                '2(x_1x_2+y_1y_2)$. Autrement dit, $BC^2 = AB^2 + AC^2 - 2(x_1x_2+y_1y_2)$.',
             },
             {
               kind: 'para',
               text:
-                'C\'est le **Pythagore généralisé** : on retrouve Pythagore exactement quand le ' +
-                'terme correctif est nul. Par Pythagore et sa réciproque, ABC est rectangle en A ' +
-                '⟺ $BC^2 = AB^2 + AC^2$ ⟺ $x_1x_2 + y_1y_2 = 0$.',
+                'C\'est le **Pythagore généralisé** : on retrouve Pythagore exactement quand le dernier terme ' +
+                'est nul. Par Pythagore et sa réciproque, ABC est rectangle en A ⟺ $BC^2 = AB^2 + AC^2$ ⟺ ' +
+                '$x_1x_2 + y_1y_2 = 0$.',
             },
             {
               kind: 'para',
               text:
-                'Pour aller plus loin : compare avec Al-Kashi ([[4e/cercle-trigonometrique-triangles#triangle]]), ' +
-                '$BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot AC \\cdot \\cos\\hat{A}$. Le produit scalaire ' +
-                'vaut donc $AB \\cdot AC \\cdot \\cos\\hat{A}$ : il est nul exactement quand ' +
-                '$\\cos\\hat{A} = 0$, c\'est-à-dire quand $\\hat{A} = 90°$.',
+                'Pour aller plus loin : compare avec Al-Kashi ' +
+                '([[4e/cercle-trigonometrique-triangles#triangle]]), $BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot ' +
+                'AC \\cdot \\cos\\hat{A}$. Le produit scalaire vaut donc $AB \\cdot AC \\cdot \\cos\\hat{A}$. ' +
+                'Il est nul exactement quand $\\cos\\hat{A} = 0$, autrement dit quand $\\hat{A} = 90°$.',
             },
           ],
         },
@@ -2052,7 +2077,7 @@ export const calculVectoriel: ChapterContent = {
             { tag: 'AB et AC', text: '$\\vec{AB}\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ et $\\vec{AC}\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$' },
             { tag: 'produit scalaire', text: '$3 \\times (-1) + 1 \\times 3 = -3 + 3 = 0$' },
           ],
-          result: { tag: 'résultat', text: 'produit scalaire nul → ABC est rectangle en A (et même isocèle, voir la section 11)' },
+          result: { tag: 'résultat', text: 'produit scalaire nul → ABC est rectangle en A (et même isocèle, voir le point 11)' },
         },
         {
           kind: 'exemple',
@@ -2085,8 +2110,8 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Deux vecteurs non nuls colinéaires ne sont donc jamais orthogonaux : pour eux, les deux tests ' +
-                'ne peuvent pas être vérifiés en même temps.',
+                'Deux vecteurs non nuls colinéaires ne sont donc jamais orthogonaux. Pour eux, les deux tests ' +
+                'ne peuvent pas être vrais en même temps.',
             },
           ],
         },
@@ -2102,18 +2127,19 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Égalité de vecteurs, norme et orthogonalité suffisent pour reconnaître un parallélogramme, ' +
-            'un losange, un rectangle ou un carré à partir des coordonnées de ses sommets. Les trois ' +
-            'tests se font **dans cet ordre** : losange et rectangle sont d\'abord des parallélogrammes.',
+            'Égalité de vecteurs, norme et orthogonalité suffisent pour reconnaître un quadrilatère à ' +
+            'partir des coordonnées de ses sommets. Est-ce un parallélogramme, un losange, un rectangle ' +
+            'ou un carré ? Les trois tests se font **dans cet ordre** : losange et rectangle sont ' +
+            'd\'abord des parallélogrammes.',
         },
         {
           kind: 'methode',
           label: "Nature d'un quadrilatère ABCD",
           items: [
-            'Parallélogramme ? — ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (même sens de ' +
-              'parcours : de A vers B, de D vers C — section 1).',
-            'Losange ? — un parallélogramme est un losange ⟺ deux côtés **consécutifs** ont la même ' +
-              'longueur : $\\|\\vec{AB}\\| = \\|\\vec{BC}\\|$.',
+            'Parallélogramme ? — ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$. Attention au sens ' +
+              'de parcours : de A vers B, de D vers C (point 1).',
+            'Losange ? — un parallélogramme est un losange ⟺ deux côtés **voisins** (qui se suivent) ont ' +
+              'la même longueur : $\\|\\vec{AB}\\| = \\|\\vec{BC}\\|$.',
             'Rectangle ? — un parallélogramme est un rectangle ⟺ il a un angle droit : ' +
               '$x_{AB} \\cdot x_{BC} + y_{AB} \\cdot y_{BC} = 0$.',
             'Carré — un parallélogramme à la fois losange et rectangle : les deux tests sont vérifiés.',
@@ -2239,17 +2265,19 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Le parallélogramme d\'abord',
           text:
-            'Un angle droit en B ou deux côtés consécutifs égaux ne prouvent **rien** tant que ABCD ' +
-            'n\'est pas un parallélogramme : un trapèze peut avoir un angle droit, un cerf-volant deux ' +
-            'côtés consécutifs égaux. Et pour le losange, comparer deux côtés **opposés** ($AB$ et ' +
-            '$DC$) ne sert à rien : ils sont toujours égaux dans un parallélogramme.',
+            'Un angle droit en B ou deux côtés voisins égaux ne prouvent **rien** tant que ABCD n\'est ' +
+            'pas un parallélogramme. Un trapèze peut avoir un angle droit, un cerf-volant deux côtés ' +
+            'voisins égaux. Et pour le losange, comparer deux côtés **opposés** ($AB$ et $DC$) ne sert à ' +
+            'rien. Ils sont toujours égaux dans un parallélogramme.',
         },
         {
           kind: 'entrainement',
           title: "Nature d'un quadrilatère",
           generatorId: 'gen84',
           description: [
-            'Parallélogramme, losange, rectangle ou carré ? Décide à partir des coordonnées des sommets : égalité de vecteurs, normes de deux côtés consécutifs et critère d\'orthogonalité — ou trouve d\'abord le quatrième sommet.',
+            'Parallélogramme, losange, rectangle ou carré ? Décide à partir des coordonnées des sommets. ' +
+              'Utilise l\'égalité de vecteurs, les normes de deux côtés voisins et le critère ' +
+              'd\'orthogonalité. Ou trouve d\'abord le quatrième sommet.',
           ],
           chantier: '4e',
           whereLabel: "4e → « 84. Nature d'un quadrilatère »",
@@ -2265,7 +2293,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Vecteurs directeurs',
       partie: 'Dans un repère : les composantes',
       essentiel: [
-        'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d : une droite en a une infinité, tous colinéaires entre eux.',
+        'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d. Une ' +
+          'droite en a une infinité, tous colinéaires entre eux.',
         'La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ ; une droite horizontale $\\begin{pmatrix} k \\\\ 0 \\end{pmatrix}$, une droite verticale $\\begin{pmatrix} 0 \\\\ k \\end{pmatrix}$, avec $k \\neq 0$.',
       ],
       enTroisPhrases: [
@@ -2282,10 +2311,10 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un **vecteur directeur** d\'une droite d, c\'est un vecteur défini par deux ' +
-            'points distincts de d — n\'importe lesquels ! Deux points quelconques d\'une même ' +
-            'droite donnent toujours des vecteurs colinéaires (section 13). Une droite a donc ' +
-            'une infinité de vecteurs directeurs. Mais ils sont tous colinéaires entre eux.',
+            'Un **vecteur directeur** d\'une droite d, c\'est un vecteur défini par deux points distincts ' +
+            '(différents) de d, n\'importe lesquels ! Deux points de la même droite donnent toujours des ' +
+            'vecteurs colinéaires (point 13). Une droite a donc une infinité de vecteurs directeurs. Mais ' +
+            'ils sont tous colinéaires entre eux.',
         },
         {
           kind: 'illustration',
@@ -2348,9 +2377,10 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Plus généralement, deux points de d d\'abscisses $x_1 \\neq x_2$ donnent le vecteur ' +
-                '$\\begin{pmatrix} x_2 - x_1 \\\\ m(x_2 - x_1) \\end{pmatrix} = (x_2 - x_1) \\cdot \\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ : ' +
-                'tous les vecteurs directeurs de d sont des multiples de $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.',
+                'Plus généralement, prends deux points de d d\'abscisses $x_1 \\neq x_2$. Ils donnent le ' +
+                'vecteur $\\begin{pmatrix} x_2 - x_1 \\\\ m(x_2 - x_1) \\end{pmatrix} = (x_2 - x_1) \\cdot ' +
+                '\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$. Tous les vecteurs directeurs de d sont donc des ' +
+                'multiples de $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.',
             },
           ],
         },
@@ -2359,17 +2389,19 @@ export const calculVectoriel: ChapterContent = {
           tag: 'vecteur-directeur-widget',
           label: 'Manipule toi-même : les vecteurs directeurs d\'une droite',
           caption:
-            'Déplace A et B : tous les vecteurs AB, BA, 2·AB… sont des vecteurs directeurs ' +
-            'de la même droite d, donc colinéaires. Le vecteur (1 ; m) se lit directement ' +
-            'sur l\'équation y = mx + p : quand x augmente de 1, y change de m. Essaie aussi ' +
-            'une droite horizontale (m = 0) et une droite verticale (pas de pente).',
+            'Déplace A et B : AB, BA, 2·AB… sont tous des vecteurs directeurs de la même droite d. Ils ' +
+            'sont donc colinéaires. Le vecteur (1 ; m) se lit sur l\'équation y = mx + p : quand x ' +
+            'augmente de 1, y change de m. Essaie aussi une droite horizontale (m = 0) et une droite ' +
+            'verticale (pas de pente).',
         },
         {
           kind: 'entrainement',
           title: "Vecteurs directeurs d'une droite",
           generatorId: 'gen129',
           description: [
-            "Lis un vecteur directeur d'une droite tracée sur un quadrillage (horizontale, verticale ou parallèle à une droite (EF)), reconnais tous les vecteurs directeurs parmi cinq vecteurs, puis lis-en un sur une équation y = mx + p.",
+            'Lis un vecteur directeur d\'une droite tracée sur un quadrillage : horizontale, verticale ou ' +
+              'parallèle à une droite (EF). Reconnais tous les vecteurs directeurs parmi cinq vecteurs. ' +
+              'Puis lis-en un sur une équation y = mx + p.',
           ],
           chantier: '4e',
           whereLabel: "4e → « 129. Vecteurs directeurs d'une droite »",
@@ -2378,8 +2410,8 @@ export const calculVectoriel: ChapterContent = {
           kind: 'rappel',
           label: 'Pour la suite — la géométrie analytique',
           items: [
-            'Le vecteur directeur sert à décrire une droite par une équation paramétrique ou ' +
-              'cartésienne. Tu le retrouveras au centre de [[4e/geometrie-analytique-plane#reperer]].',
+            'Le vecteur directeur sert à écrire les équations d\'une droite (paramétriques ou ' +
+              'cartésiennes). Tu le retrouveras au centre de [[4e/geometrie-analytique-plane#reperer]].',
           ],
         },
       ],
@@ -2393,7 +2425,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Comparer des vecteurs',
       partie: 'Comparer, appliquer, réviser',
       essentiel: [
-        'Deux vecteurs peuvent partager leur longueur, leur direction et leur sens — ou seulement une partie. L\'égalité exige les trois à la fois.',
+        'Deux vecteurs peuvent partager leur longueur, leur direction et leur sens, ou seulement une ' +
+          'partie. L\'égalité exige les trois à la fois.',
         'Même longueur ne veut **jamais** dire colinéaires.',
       ],
       enTroisPhrases: [
@@ -2444,8 +2477,8 @@ export const calculVectoriel: ChapterContent = {
           rows: [
             ['Vecteurs égaux', 'identique', 'identique', 'identique'],
             ['Vecteurs opposés (−u)', 'identique', 'identique', 'opposé'],
-            ['Colinéaires, même sens (k>0)', 'quelconque', 'identique', 'identique'],
-            ['Colinéaires, sens opposé (k<0)', 'quelconque', 'identique', 'opposé'],
+            ['Colinéaires, même sens (k>0)', 'n\'importe laquelle', 'identique', 'identique'],
+            ['Colinéaires, sens opposé (k<0)', 'n\'importe laquelle', 'identique', 'opposé'],
             ['Même norme seulement', 'identique', 'différente', 'sans objet'],
           ],
         },
@@ -2460,16 +2493,18 @@ export const calculVectoriel: ChapterContent = {
           tag: 'longueur-direction-sens-widget',
           label: 'Manipule toi-même : longueur, direction, sens',
           caption:
-            'u est fixe ; déplace l\'origine C et l\'extrémité D de v. Les trois propriétés s\'allument en ' +
-            'direct : même longueur (normes comparées), même direction (critère de colinéarité nul), ' +
-            'même sens (seulement si les directions sont les mêmes). La ligne correspondante du tableau ' +
-            'est surlignée. Essaie les raccourcis u, −u, 2u, −2u et « même norme ».',
+            'u est fixe : déplace l\'origine C et l\'extrémité D de v. Les trois propriétés s\'allument ' +
+            'en direct. Même longueur : les normes sont comparées. Même direction : le critère de ' +
+            'colinéarité est nul. Même sens : seulement si les directions sont les mêmes. La ligne ' +
+            'correspondante du tableau est surlignée. Essaie les raccourcis u, −u, 2u, −2u et « même ' +
+            'norme ».',
         },
         {
           kind: 'entrainement',
           title: 'Comparaison visuelle de vecteurs sur figure',
           generatorId: 'gen28',
-          description: ['Parmi plusieurs vecteurs dérivés de deux ou trois vecteurs de base, sélectionne ceux qui partagent une propriété (longueur, direction ou sens) avec une référence.'],
+          description: ['Plusieurs vecteurs sont construits à partir de deux ou trois vecteurs de départ. Sélectionne ' +
+            'ceux qui partagent une propriété avec une référence : longueur, direction ou sens.'],
           chantier: '4e',
           whereLabel: '4e → « 28. Comparaison visuelle de vecteurs sur figure »',
         },
@@ -2484,8 +2519,11 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'La résultante (physique)',
       partie: 'Comparer, appliquer, réviser',
       essentiel: [
-        'Deux forces ou deux vitesses s\'additionnent comme des vecteurs : leur **résultante** est la diagonale du parallélogramme.',
-        'Sa norme : $R^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\theta$, avec $\\theta$ l\'angle entre les deux vecteurs (ou par les composantes). À l\'équilibre, $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$.',
+        'Deux forces ou deux vitesses s\'additionnent comme des vecteurs. Leur somme s\'appelle la ' +
+          '**résultante** : c\'est la diagonale du parallélogramme.',
+        'Sa norme : $R^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\theta$, avec ' +
+          '$\\theta$ l\'angle entre les deux vecteurs. On peut aussi passer par les composantes. À ' +
+          'l\'équilibre, $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$.',
       ],
       enTroisPhrases: [
         'Deux forces ou deux vitesses s\'additionnent comme des vecteurs.',
@@ -2508,18 +2546,19 @@ export const calculVectoriel: ChapterContent = {
           kind: 'intuition',
           label: 'Deux personnes qui tirent un traîneau',
           text:
-            'Imagine deux personnes qui tirent un traîneau, chacune dans une direction ' +
-            "différente. Le traîneau ne part ni vers l'une, ni vers l'autre : il part dans " +
-            'une direction intermédiaire, déterminée par la force et la direction de ' +
-            'chacune des deux personnes. Cette force et cette direction combinées, c\'est ' +
-            'exactement ce que donne $\\vec{v_R} = \\vec{v_1} + \\vec{v_2}$.',
+            'Imagine deux personnes qui tirent un traîneau, chacune dans une direction différente. Le ' +
+            'traîneau ne part ni vers l\'une, ni vers l\'autre. Il part dans une direction entre les ' +
+            'deux. Cette direction dépend de la force et de la direction de chaque personne. Cette force ' +
+            'et cette direction combinées, c\'est exactement ce que donne $\\vec{v_R} = \\vec{v_1} + ' +
+            '\\vec{v_2}$.',
         },
         {
           kind: 'para',
           text:
-            'Deux forces ou deux vitesses s\'additionnent comme des vecteurs. Leur ' +
-            '**résultante** se calcule avec Al-Kashi (loi des cosinus), vue dans [[4e/cercle-trigonometrique-triangles#triangle]]. Le ' +
-            'triangle formé par les deux vecteurs et leur somme n\'est presque jamais rectangle !',
+            'Deux forces ou deux vitesses s\'additionnent comme des vecteurs. Leur somme s\'appelle la ' +
+            '**résultante**. Sa longueur se calcule avec Al-Kashi (loi des cosinus), vue dans ' +
+            '[[4e/cercle-trigonometrique-triangles#triangle]]. En effet, le triangle formé par les deux ' +
+            'vecteurs et leur somme n\'est presque jamais rectangle !',
         },
         {
           kind: 'illustration',
@@ -2543,7 +2582,7 @@ export const calculVectoriel: ChapterContent = {
               { x: 3.6, y: 1.9, vectorLabel: [{ text: 'v', vector: true }, { text: 'R' }], tone: 'accent', node: false },
             ],
             angleArcs: [{ cx: 0, cy: 0, fromDeg: 0, toDeg: 59, radiusPx: 26, label: 'θ', tone: 'accent' }],
-            caption: 'règle du parallélogramme : la résultante $\\vec{v_R}$ est la diagonale issue de O',
+            caption: 'règle du parallélogramme : la résultante $\\vec{v_R}$ est la diagonale qui part de O',
           },
         },
         {
@@ -2552,9 +2591,9 @@ export const calculVectoriel: ChapterContent = {
           items: [
             'Repérer l\'angle θ entre les deux vecteurs, mesuré depuis leur origine commune.',
             'Calculer la norme de la résultante : $R^2 = F_1^2 + F_2^2 + 2 \\cdot F_1 \\cdot F_2 \\cdot \\cos\\theta$.',
-            'Si besoin, calcule la **déviation** — l\'écart angulaire entre la résultante et ' +
-              'l\'un des deux vecteurs — par la loi des sinus. Traduis-la ensuite en direction ' +
-              'cardinale, selon le contexte de la figure.',
+            'Si besoin, calcule la **déviation** par la loi des sinus. La déviation, c\'est l\'angle ' +
+              'entre la résultante et l\'un des deux vecteurs. Traduis-la ensuite en direction cardinale ' +
+              '(nord, est…), selon le contexte de la figure.',
           ],
         },
         {
@@ -2564,11 +2603,11 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Al-Kashi s\'écrit avec un signe **moins**. Pourquoi un **plus** ici ? Dans le ' +
-                'parallélogramme, le triangle formé par $\\vec{F_1}$, le côté parallèle à ' +
-                '$\\vec{F_2}$ et la résultante a pour côtés F₁, F₂ et R. Mais l\'angle de ce ' +
-                'triangle opposé à R n\'est pas θ : c\'est **180° − θ**, car deux angles consécutifs ' +
-                'd\'un parallélogramme sont supplémentaires.',
+                'Al-Kashi s\'écrit avec un signe **moins**. Pourquoi un **plus** ici ? Regarde le triangle ' +
+                'formé par $\\vec{F_1}$, le côté parallèle à $\\vec{F_2}$ et la résultante. Ses côtés ' +
+                'mesurent F₁, F₂ et R. Mais l\'angle de ce triangle opposé à R n\'est pas θ. C\'est **180° − ' +
+                'θ**, car deux angles voisins d\'un parallélogramme sont supplémentaires : ensemble, ils ' +
+                'forment un angle plat.',
             },
             {
               kind: 'para',
@@ -2594,16 +2633,16 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Piège — une déviation de plus de 90°',
           text:
-            'La calculatrice (arcsin) renvoie toujours un angle **aigu** α₀, alors que ' +
-            '$\\sin(180° - \\alpha_0) = \\sin\\alpha_0$ : c\'est l\'ambiguïté de la loi des sinus ' +
-            'vue dans [[4e/cercle-trigonometrique-triangles#associes]] et [[4e/cercle-trigonometrique-triangles#triangle]]. Vérifie donc le signe de ' +
-            '$F_1 + F_2 \\cos\\theta$, la composante de la résultante le long de $\\vec{F_1}$ : ' +
-            's\'il est **négatif**, la résultante penche vers l\'arrière, la déviation est ' +
-            'obtuse et vaut $180° - \\alpha_0$ (et non α₀). ' +
-            'Exemple : $F_1 = 20$ N, $F_2 = 40$ N et $\\theta = 135°$ donnent ' +
-            '$R \\approx 29{,}47$ N, puis $\\sin(\\text{déviation}) = 40 \\times \\sin 135°/29{,}47$ ' +
-            '≈ 0,960. La calculatrice affiche 73,7°, mais $20 + 40 \\cos 135° \\approx -8{,}28$ ' +
-            'est négatif : la déviation vaut $180° - 73{,}7°$ = 106,3°.',
+            'La calculatrice (touche arcsin) donne toujours un angle **aigu** α₀. Or $\\sin(180° - ' +
+            '\\alpha_0) = \\sin\\alpha_0$ : c\'est le piège des deux angles possibles de la loi des ' +
+            'sinus. Tu l\'as vu dans [[4e/cercle-trigonometrique-triangles#associes]] et ' +
+            '[[4e/cercle-trigonometrique-triangles#triangle]]. Vérifie donc le signe de $F_1 + F_2 ' +
+            '\\cos\\theta$ : c\'est la composante de la résultante le long de $\\vec{F_1}$. S\'il est ' +
+            '**négatif**, la résultante penche vers l\'arrière. La déviation est alors obtuse et vaut ' +
+            '$180° - \\alpha_0$, et non α₀. Exemple : $F_1 = 20$ N, $F_2 = 40$ N et $\\theta = 135°$ ' +
+            'donnent $R \\approx 29{,}47$ N. Puis $\\sin(\\text{déviation}) = 40 \\times \\sin ' +
+            '135°/29{,}47$ ≈ 0,960. La calculatrice affiche 73,7°. Mais $20 + 40 \\cos 135° \\approx ' +
+            '-8{,}28$ est négatif : la déviation vaut $180° - 73{,}7°$ = 106,3°.',
         },
         {
           kind: 'exemple',
@@ -2618,9 +2657,9 @@ export const calculVectoriel: ChapterContent = {
           result: {
             tag: 'résultat',
             text:
-              'mêmes valeurs qu\'avec Al-Kashi. Avantage : si la première composante de R est ' +
-              'négative, la résultante penche vers l\'arrière et la déviation est obtuse — le piège ' +
-              'ci-dessus se voit d\'un coup d\'œil.',
+              'mêmes valeurs qu\'avec Al-Kashi. Avantage : si la première composante de R est négative, la ' +
+              'résultante penche vers l\'arrière. La déviation est alors obtuse : le piège ci-dessus se ' +
+              'voit d\'un coup d\'œil.',
           },
         },
         {
@@ -2628,11 +2667,11 @@ export const calculVectoriel: ChapterContent = {
           tag: 'resultante-vecteurs-widget',
           label: 'Manipule toi-même : la règle du parallélogramme',
           caption:
-            'Fais varier F₁, F₂ et l\'angle θ : le parallélogramme et la résultante R se ' +
-            'recalculent en direct, par Al-Kashi (loi des cosinus) et par les composantes. L\'angle ' +
-            '180° − θ, en violet, explique le « + » de la formule. Le bouton « Déviation ' +
-            'obtuse » montre le cas où la calculatrice se trompe d\'angle. Le réglage de ' +
-            'départ reproduit le premier exemple de la section.',
+            'Fais varier F₁, F₂ et l\'angle θ. Le parallélogramme et la résultante R se recalculent en ' +
+            'direct, par Al-Kashi (loi des cosinus) et par les composantes. L\'angle 180° − θ, en violet, ' +
+            'explique le « + » de la formule. Le bouton « Déviation obtuse » montre le cas où la ' +
+            'calculatrice se trompe d\'angle. Le réglage de départ reproduit le premier exemple de ce ' +
+            'point.',
         },
         {
           kind: 'rappel',
@@ -2647,19 +2686,20 @@ export const calculVectoriel: ChapterContent = {
           kind: 'entrainement',
           title: 'Applications physiques (résultante de vecteurs)',
           generatorId: 'gen29',
-          description: ['Calcule la norme, la déviation et la direction cardinale de la résultante de deux vecteurs (avion/vent, forces), via Al-Kashi (loi des cosinus).'],
+          description: ['Calcule la norme, la déviation et la direction cardinale de la résultante de deux vecteurs ' +
+            '(avion et vent, forces). Utilise Al-Kashi (loi des cosinus).'],
           chantier: '4e',
           whereLabel: '4e → « 29. Applications physiques (résultante de vecteurs) »',
         },
         {
           kind: 'para',
           text:
-            'Les composantes sont aussi l\'outil naturel pour **traverser une rivière**. On prend un ' +
-            'repère d\'origine au point de départ : l\'axe x le long de la rive, dans le sens du ' +
-            'courant, et l\'axe y vers l\'autre rive. Le courant de vitesse c a pour composantes ' +
-            '$\\vec{v_c}\\begin{pmatrix} c \\\\ 0 \\end{pmatrix}$, et la vitesse réelle est ' +
-            '$\\vec{v_R} = \\vec{v_p} + \\vec{v_c}$, où $\\vec{v_p}$ est la vitesse propre (par ' +
-            'rapport à l\'eau).',
+            'Les composantes sont aussi l\'outil idéal pour **traverser une rivière**. On prend un repère ' +
+            'dont l\'origine est le point de départ. L\'axe x suit la rive, dans le sens du courant, et ' +
+            'l\'axe y va vers l\'autre rive. Le courant de vitesse c a pour composantes ' +
+            '$\\vec{v_c}\\begin{pmatrix} c \\\\ 0 \\end{pmatrix}$. La vitesse réelle est $\\vec{v_R} = ' +
+            '\\vec{v_p} + \\vec{v_c}$, où $\\vec{v_p}$ est la vitesse propre. La vitesse propre, c\'est ' +
+            'la vitesse du nageur par rapport à l\'eau.',
         },
         {
           kind: 'exemple',
@@ -2673,7 +2713,8 @@ export const calculVectoriel: ChapterContent = {
             { tag: 'point d\'accostage', text: 'la composante x le fait dériver : $x_A = 0{,}6 \\cdot 50 = 30$ m' },
             { tag: 'vitesse réelle', text: '$\\|\\vec{v_R}\\| = \\sqrt{0{,}6^2 + 0{,}8^2} = 1$ m/s, donc il parcourt $1 \\cdot 50 = 50$ m' },
           ],
-          result: { tag: 'résultat', text: 'il accoste 30 m en aval du point juste en face, après 50 s.' },
+          result: { tag: 'résultat', text: 'après 50 s, il accoste 30 m en aval du point juste en face. En aval veut dire plus loin dans ' +
+            'le sens du courant.' },
         },
         {
           kind: 'illustration',
@@ -2715,23 +2756,22 @@ export const calculVectoriel: ChapterContent = {
           kind: 'piege',
           label: 'Piège — le courant ne change pas la durée',
           text:
-            'Pour la durée, on divise la largeur par la **composante y** de la vitesse, jamais par ' +
-            'la vitesse réelle : le courant fait glisser le long de la rive sans rapprocher de ' +
-            'l\'autre bord. Et pour arriver **juste en face**, il faut que la composante x de la ' +
-            'vitesse réelle soit nulle : la vitesse propre doit viser vers l\'amont, avec ' +
-            '$x_{\\vec{v_p}} = -c$, et sa composante y vient de Pythagore, ' +
-            '$y_{\\vec{v_p}} = \\sqrt{\\|\\vec{v_p}\\|^2 - c^2}$ (possible seulement si la vitesse ' +
-            'propre dépasse le courant).',
+            'Pour la durée, on divise la largeur par la **composante y** de la vitesse, jamais par la ' +
+            'vitesse réelle. Le courant fait glisser le long de la rive, sans rapprocher de l\'autre ' +
+            'bord. Pour arriver **juste en face**, la composante x de la vitesse réelle doit être nulle. ' +
+            'La vitesse propre doit donc viser vers l\'amont (contre le courant), avec $x_{\\vec{v_p}} = ' +
+            '-c$. Sa composante y vient de Pythagore : $y_{\\vec{v_p}} = \\sqrt{\\|\\vec{v_p}\\|^2 - ' +
+            'c^2}$. Ce n\'est possible que si la vitesse propre dépasse le courant.',
         },
         {
           kind: 'atelier',
           tag: 'traversee-riviere-widget',
           label: 'Manipule toi-même : traverser la rivière',
           caption:
-            'Règle le courant, la vitesse propre et l\'angle de visée : la vitesse réelle est la somme de ' +
-            'la vitesse propre et du courant. La durée ne dépend que de la composante y ; le point ' +
-            'd\'accostage, de la composante x. Le bouton « Juste en face » vise vers l\'amont (x de la ' +
-            'vitesse propre = −c), ce qui n\'est possible que si la vitesse propre dépasse le courant. Le ' +
+            'Règle le courant, la vitesse propre et l\'angle de visée. La vitesse réelle est la somme de ' +
+            'la vitesse propre et du courant. La durée ne dépend que de la composante y, le point ' +
+            'd\'accostage que de la composante x. Le bouton « Juste en face » vise vers l\'amont (x de la ' +
+            'vitesse propre = −c). Ce n\'est possible que si la vitesse propre dépasse le courant. Le ' +
             'réglage de départ reproduit l\'exemple du nageur.',
         },
         {
@@ -2747,20 +2787,22 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            '**Équilibre de forces.** Un objet soumis à plusieurs forces reste immobile quand ces ' +
-            'forces se compensent : leur somme est le vecteur nul. Avec trois forces, ' +
-            '$\\vec{F_1} + \\vec{F_2} + \\vec{F_3} = \\vec{0}$, donc $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$ : ' +
-            'la troisième force est l\'**opposée** de la résultante des deux autres, pas la résultante ' +
-            'elle-même. En composantes, on additionne $\\vec{F_1}$ et $\\vec{F_2}$, puis on change les ' +
-            'signes ; l\'intensité de $\\vec{F_3}$ est sa norme, $\\|\\vec{F_3}\\| = \\sqrt{x^2 + y^2}$.',
+            '**Équilibre de forces.** Un objet soumis à plusieurs forces reste immobile quand ces forces ' +
+            'se compensent : leur somme est le vecteur nul. Avec trois forces, $\\vec{F_1} + \\vec{F_2} + ' +
+            '\\vec{F_3} = \\vec{0}$, donc $\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$. La troisième force ' +
+            'est l\'**opposée** de la résultante des deux autres, pas la résultante elle-même. En ' +
+            'composantes, on additionne $\\vec{F_1}$ et $\\vec{F_2}$, puis on change les signes. ' +
+            'L\'intensité d\'une force, c\'est sa norme. Celle de $\\vec{F_3}$ vaut $\\|\\vec{F_3}\\| = \\sqrt{x^2 + y^2}$.',
         },
         {
           kind: 'exemple',
           badge: 'équilibre de trois forces',
           formula:
-            'Un lustre immobile est soumis à son poids $\\vec{F_1}\\begin{pmatrix} 0 \\\\ -150 \\end{pmatrix}$, ' +
-            'à la tension d\'un premier câble $\\vec{F_2}\\begin{pmatrix} -80 \\\\ 80 \\end{pmatrix}$ et à la ' +
-            'tension $\\vec{F_3}$ d\'un second câble (composantes en N, axe x horizontal, axe y vers le haut).',
+            'Un lustre immobile est soumis à trois forces. La tension d\'un câble, c\'est la force avec ' +
+            'laquelle il tire. Le poids du lustre est $\\vec{F_1}\\begin{pmatrix} 0 \\\\ -150 ' +
+            '\\end{pmatrix}$. La tension d\'un premier câble est $\\vec{F_2}\\begin{pmatrix} -80 \\\\ 80 ' +
+            '\\end{pmatrix}$. La tension d\'un second câble est $\\vec{F_3}$. Les composantes sont en N, ' +
+            'avec l\'axe x horizontal et l\'axe y vers le haut.',
           steps: [
             { tag: 'résultante', text: '$\\vec{F_1} + \\vec{F_2}\\begin{pmatrix} 0 + (-80) \\\\ -150 + 80 \\end{pmatrix} = \\begin{pmatrix} -80 \\\\ -70 \\end{pmatrix}$' },
             { tag: 'équilibre', text: '$\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$, donc $\\vec{F_3}\\begin{pmatrix} 80 \\\\ 70 \\end{pmatrix}$' },
@@ -2769,7 +2811,8 @@ export const calculVectoriel: ChapterContent = {
           ],
           result: {
             tag: 'résultat',
-            text: 'le second câble tire vers la droite et vers le haut, avec une force d\'environ 106,3 N, à 41,2° de l\'horizontale.',
+            text: 'le second câble tire vers la droite et vers le haut. Sa force vaut environ 106,3 N, à 41,2° ' +
+              'de l\'horizontale.',
           },
         },
         {
@@ -2822,15 +2865,18 @@ export const calculVectoriel: ChapterContent = {
           tag: 'equilibre-forces-widget',
           label: 'Manipule toi-même : l\'équilibre de trois forces',
           caption:
-            'Déplace les extrémités de F₁ et F₂ (un carreau = 10 N) : la force d\'équilibre F₃ = −(F₁ + F₂) ' +
-            'se recalcule, avec son intensité et son angle avec l\'horizontale. Bout à bout, les trois forces ' +
-            'forment un triangle fermé. Le bouton « Piège » prend F₃ = F₁ + F₂ : le polygone ne se ferme plus.',
+            'Déplace les extrémités de F₁ et F₂ (un carreau = 10 N). La force d\'équilibre F₃ = −(F₁ + ' +
+            'F₂) se recalcule, avec son intensité et son angle avec l\'horizontale. Bout à bout, les ' +
+            'trois forces forment un triangle fermé. Le bouton « Piège » prend F₃ = F₁ + F₂ : le polygone ' +
+            'ne se ferme plus.',
         },
         {
           kind: 'entrainement',
           title: 'Équilibre de forces en composantes',
           generatorId: 'gen90',
-          description: ['Trouve la troisième force qui équilibre les deux autres (lustre, tir à la corde, barque amarrée, anneau sur quadrillage) : condition d\'équilibre, résultante et force d\'équilibre en composantes, intensité et direction.'],
+          description: ['Trouve la troisième force qui équilibre les deux autres (lustre, tir à la corde, barque ' +
+            'amarrée, anneau sur quadrillage). Écris la condition d\'équilibre, la résultante et la force ' +
+            'd\'équilibre en composantes. Donne l\'intensité et la direction.'],
           chantier: '4e',
           whereLabel: '4e → « 90. Équilibre de forces en composantes »',
         },
@@ -2838,10 +2884,10 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Sur un plan de terrain repéré en mètres, la question ne dit jamais « colinéaire » ou ' +
-            '« orthogonal ». Elle parle de piquets **alignés**, de coin **d\'équerre**, de routes ' +
-            '**parallèles**, de point **à mi-chemin**… Le premier travail est de traduire ces mots en ' +
-            'une relation entre vecteurs ; le calcul vient ensuite.',
+            'Sur un plan de terrain repéré en mètres, la question ne dit jamais « colinéaire » ou « ' +
+            'orthogonal ». Elle parle de piquets **alignés**, de coin **d\'équerre** (à angle droit), de ' +
+            'routes **parallèles**, de point **à mi-chemin**… Le premier travail : traduire ces mots en ' +
+            'une relation entre vecteurs. Le calcul vient ensuite.',
         },
         {
           kind: 'featureTable',
@@ -2857,16 +2903,18 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'attention',
           text:
-            'Le critère est une égalité **exacte**. Un critère de colinéarité ou un produit scalaire qui vaut 2 ' +
-            'n\'est pas « presque nul » : sur le terrain, un coin à 88° ou trois piquets décalés de ' +
-            'quelques centimètres se verraient au bout de quelques mètres. Et un plan qui « a l\'air » ' +
-            'aligné ne prouve rien.',
+            'Le critère est une égalité **exacte**. Un critère de colinéarité ou un produit scalaire qui ' +
+            'vaut 2 n\'est pas « presque nul ». Sur le terrain, un coin à 88° se verrait au bout de ' +
+            'quelques mètres. Trois piquets décalés de quelques centimètres aussi. Et un plan qui « a ' +
+            'l\'air » aligné ne prouve rien.',
         },
         {
           kind: 'entrainement',
           title: 'Chantier et terrains : alignement, équerre, parallélisme, milieu',
           generatorId: 'gen88',
-          description: ['Sur un plan en mètres, reconnais l\'outil caché dans les mots (alignés, d\'équerre, parallèles, à mi-chemin), calcule les vecteurs utiles, applique le critère et réponds dans le contexte.'],
+          description: ['Sur un plan en mètres, reconnais l\'outil caché dans les mots (alignés, d\'équerre, ' +
+            'parallèles, à mi-chemin). Calcule les vecteurs utiles, applique le critère et réponds dans ' +
+            'le contexte.'],
           chantier: '4e',
           whereLabel: '4e → « 88. Chantier et terrains : alignement, équerre, parallélisme, milieu »',
         },
@@ -2881,7 +2929,8 @@ export const calculVectoriel: ChapterContent = {
       titreCourt: 'Révision : vrai ou faux',
       partie: 'Comparer, appliquer, réviser',
       essentiel: [
-        'Le quiz vrai/faux reprend tout le chapitre en 12 thèmes, dans l\'ordre des sections : il est dans l\'onglet **Réviser**, avec la fiche du chapitre et le formulaire.',
+        'Le quiz vrai ou faux reprend tout le chapitre en 12 thèmes, dans l\'ordre des points. Il est ' +
+          'dans l\'onglet **Réviser**, avec la fiche du chapitre et le formulaire.',
       ],
       enTroisPhrases: [
         'Ce point reprend tout le chapitre sur les vecteurs.',
@@ -2897,21 +2946,22 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un quiz vrai/faux qui couvre tout le chapitre : 12 thèmes de 35 affirmations, un par ' +
-            'grande notion, dans l\'ordre des sections — de la multiplication par un réel aux ' +
-            'vecteurs en contexte (déplacements, rivière, équilibre, chantier). Le quiz se fait en ' +
-            'ligne : sur la page du chapitre, onglet **Réviser**.',
+            'Un quiz vrai/faux couvre tout le chapitre : 12 thèmes de 35 affirmations, un par grande ' +
+            'notion. Les thèmes suivent l\'ordre des points, de la multiplication par un réel aux ' +
+            'vecteurs en contexte (déplacements, rivière, équilibre, chantier). Le quiz se fait en ligne ' +
+            ': sur la page du chapitre, onglet **Réviser**.',
         },
         {
           kind: 'entrainement',
           title: "Le détective d'erreurs vectoriel",
           generatorId: 'gen91',
           description: [
-            'Un élève a résolu un exercice de calcul vectoriel (norme, alignement, angle droit, ' +
-              'parallélogramme, point défini par une relation), mais une ligne de sa copie est fausse : ' +
-              'composantes calculées A − B, Chasles mal enchaîné, racine ou carré oublié dans une norme, ' +
-              'mauvais critère de colinéarité, signe faux dans le produit scalaire, AB = CD au lieu de ' +
-              'AB = DC. Trouve la ligne, nomme l\'erreur et corrige la résolution.',
+            'Un élève a résolu un exercice de calcul vectoriel : norme, alignement, angle droit, ' +
+              'parallélogramme, point défini par une relation. Mais une ligne de sa copie est fausse. ' +
+              'L\'erreur peut venir de composantes calculées A − B ou de Chasles mal enchaîné. Elle peut ' +
+              'venir d\'une racine ou d\'un carré oublié dans une norme. Ou encore d\'un mauvais critère de ' +
+              'colinéarité ou d\'un signe faux dans le produit scalaire. Ou enfin de AB = CD au lieu de AB ' +
+              '= DC. Trouve la ligne, nomme l\'erreur et corrige la résolution.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 91. Le détective d\'erreurs vectoriel »',
@@ -2919,6 +2969,8 @@ export const calculVectoriel: ChapterContent = {
       ],
     },
   ],
+
+  lexique: lexiqueCalculVectoriel,
 
   formulaire: {
     groups: [
@@ -2972,7 +3024,7 @@ export const calculVectoriel: ChapterContent = {
         formulas: [
           { text: '$\\vec{AB} = \\vec{DC}$', condition: 'ABCD est un parallélogramme' },
           { text: '$x_D = x_A + x_C - x_B$, $y_D = y_A + y_C - y_B$', condition: 'quatrième sommet D du parallélogramme ABCD' },
-          { text: '$\\|\\vec{AB}\\| = \\|\\vec{BC}\\|$', condition: 'le parallélogramme ABCD est un losange, deux côtés consécutifs égaux' },
+          { text: '$\\|\\vec{AB}\\| = \\|\\vec{BC}\\|$', condition: 'le parallélogramme ABCD est un losange, deux côtés voisins égaux' },
           { text: '$x_{AB} \\cdot x_{BC} + y_{AB} \\cdot y_{BC} = 0$', condition: 'le parallélogramme ABCD est un rectangle, angle droit en B' },
           { text: 'carré : un parallélogramme à la fois losange et rectangle' },
         ],
@@ -3020,12 +3072,12 @@ export const calculVectoriel: ChapterContent = {
 
   recap: {
     items: [
-      'Vecteur — direction, sens, longueur. $\\vec{AB} = \\vec{CD} \\iff ABDC$ est un parallélogramme. ' +
-        'Composantes $\\vec{AB} = \\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$, toujours ' +
-        'indépendantes du point où tu le dessines.',
-      'Combiner — addition (triangle ou parallélogramme) et multiplication par un scalaire, ' +
-        'composante par composante. $k>0$ conserve le sens, $k<0$ l\'inverse. Opposé : $-\\vec{u} = ' +
-        '(-1) \\cdot \\vec{u}$. Soustraire, c\'est ajouter l\'opposé.',
+      'Vecteur — direction, sens, longueur. $\\vec{AB} = \\vec{CD} \\iff ABDC$ est un ' +
+        'parallélogramme. Composantes $\\vec{AB} = \\begin{pmatrix} x_B-x_A \\\\ y_B-y_A ' +
+        '\\end{pmatrix}$ : elles ne dépendent jamais de l\'endroit où tu dessines le vecteur.',
+      'Combiner — addition (triangle ou parallélogramme) et multiplication par un réel, composante ' +
+        'par composante. $k>0$ garde le sens, $k<0$ l\'inverse. Opposé : $-\\vec{u} = (-1) \\cdot ' +
+        '\\vec{u}$. Soustraire, c\'est ajouter l\'opposé.',
       'Décomposer — selon deux directions non colinéaires, $\\vec{u} = a\\vec{v} + b\\vec{w}$ : ' +
         'parallélogramme sur la figure, système en composantes.',
       'Chasles — une chaîne de vecteurs se réduit du premier point au dernier. Une chaîne fermée se réduit au vecteur nul.',
@@ -3035,12 +3087,13 @@ export const calculVectoriel: ChapterContent = {
         '$\\vec{AM} = k \\cdot \\vec{AB}$, toujours sur la droite $(AB)$.',
       'Colinéarité — $x_uy_v-y_ux_v=0$. Orthogonalité — $x_ux_v+y_uy_v=0$. Deux tests à ne jamais confondre !',
       'Démontrer et classer — sans repère, on exprime tout dans une base de deux vecteurs non ' +
-        'colinéaires et on compare les coefficients. Nature d\'un quadrilatère : parallélogramme ' +
-        'd\'abord ($\\vec{AB} = \\vec{DC}$), puis deux côtés consécutifs égaux (losange) ou un angle ' +
-        'droit (rectangle) ; les deux à la fois, c\'est un carré.',
+        'colinéaires. Puis on compare les coefficients. Nature d\'un quadrilatère : parallélogramme ' +
+        'd\'abord ($\\vec{AB} = \\vec{DC}$), puis deux côtés voisins égaux (losange) ou un angle ' +
+        'droit (rectangle). Les deux à la fois, c\'est un carré.',
       'Vecteur directeur — tout vecteur défini par 2 points d\'une droite. Pour une même droite, ils sont tous colinéaires entre eux.',
-      'Résultante — somme vectorielle de deux forces ou vitesses. Sa norme s\'obtient par Al-Kashi (loi des cosinus), ou par les composantes.',
-      'Vecteurs en contexte — déplacements successifs : on additionne les vecteurs, la distance à ' +
+      'Résultante — somme de deux forces ou de deux vitesses. Sa norme s\'obtient par Al-Kashi (loi ' +
+        'des cosinus), ou par les composantes.',
+      'Vecteurs en contexte — déplacements successifs : on additionne les vecteurs. La distance à ' +
         'vol d\'oiseau est la norme de la somme. Rivière : $\\text{durée} = ' +
         '\\dfrac{\\text{largeur}}{\\text{composante } y \\text{ de la vitesse réelle}}$. Équilibre : ' +
         '$\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$.',
@@ -3051,15 +3104,16 @@ export const calculVectoriel: ChapterContent = {
         'Ai-je bien vérifié que les vecteurs se relaient point par point avant d\'appliquer Chasles ?',
         'Ma norme est-elle bien positive ou nulle, jamais négative ?',
         'Ai-je bien calculé le milieu comme une moyenne, jamais comme une différence de coordonnées ?',
-        'Ai-je utilisé la bonne formule — critère de colinéarité pour la colinéarité, produit scalaire pour l\'orthogonalité ?',
+        'Ai-je utilisé la bonne formule : critère de colinéarité pour la colinéarité, produit ' +
+          'scalaire pour l\'orthogonalité ?',
         'Ai-je bien écrit $\\vec{AB} - \\vec{AC} = \\vec{CB}$, et non $\\vec{BC}$ ?',
         'Dans la formule de la résultante, ai-je bien mis « $+\\,2F_1F_2\\cos\\theta$ » ($\\theta$ = ' +
           'angle entre les deux vecteurs) ?',
       ],
     },
     forward:
-      'En géométrie analytique ([[4e/geometrie-analytique-plane]]), le vecteur directeur sert à écrire les ' +
-      'équations d\'une droite, et colinéarité et orthogonalité deviennent des tests de ' +
+      'En géométrie analytique ([[4e/geometrie-analytique-plane]]), le vecteur directeur sert à ' +
+      'écrire les équations d\'une droite. Colinéarité et orthogonalité y deviennent des tests de ' +
       'parallélisme et de perpendicularité. Composantes, norme et produit scalaire reviendront ' +
       'aussi plus tard.',
     entrainement: {
