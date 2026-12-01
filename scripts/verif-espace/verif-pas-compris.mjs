@@ -727,7 +727,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   const vue = await page.evaluate(() => { const r = document.getElementById('ce-qui-coince').getBoundingClientRect(); return { top: Math.round(r.top), vh: innerHeight } })
   verifier(vue.top >= 0 && vue.top < vue.vh / 2, `clic : la page défile jusqu'à la carte (${JSON.stringify(vue)})`)
   if (!sombre && mobile) await carteClasse.screenshot({ path: join(CAPTURES, `10-bouton-ce-qui-coince-${combo}.png`) }).catch(() => {})
-  await aller(page, `/carnet/classe/${C4C}`, '.cqc')
+  await aller(page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
   const carte = page.locator('.cqc')
   const texte = await carte.innerText()
   verifier(/Difficultés signalées · 14 derniers jours/.test(texte), 'carte « Difficultés signalées · 14 derniers jours »')
@@ -808,7 +808,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   const pageDb = (await page.evaluate(() => window.__MB_FAUX_DB__())).pages_classe.find((p) => p.classe_id === 'c0000000-0000-4000-8000-0000000004c0')
   verifier(pageDb?.recevoir_pas_compris === false, 'coupé : enregistré')
   if (!mobile && !sombre) await inter.screenshot({ path: join(CAPTURES, `10-interrupteur-${combo}.png`) })
-  await aller(page, `/carnet/classe/${C4C}`, '.cqc')
+  await aller(page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
   verifier(/Réception coupée/.test(await page.locator('.cqc').innerText()), 'option coupée : la carte le dit (signalements gardés)')
   // Les autres classes (option désactivée d'office, aucun signalement) : rien.
   await aller(page, '/carnet/classe/c0000000-0000-4000-8000-0000000005a0', '.carnet-vue-classe')
@@ -829,7 +829,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Professeur sans 0015')
     const t = await contexte(browser, { options: { sans0015: true } })
-    await aller(t.page, `/carnet/classe/${C4C}`, '.cqc')
+    await aller(t.page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
     const l0 = norm(await t.page.locator('.cqc .cqc-ligne').first().innerText())
     verifier(/point 4/.test(l0) && /7 élèves/.test(l0) && /4 un passage · 2 un mot · 1 avant/.test(l0), `sans 0015 : la carte reste comme avant (${l0})`)
     verifier((await t.page.locator('.cqc-passages').count()) === 0, 'sans 0015 : pas de détail par passage')
@@ -840,7 +840,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Professeur sans 0017')
     const v17 = await contexte(browser, { options: { sans0017: true } })
-    await aller(v17.page, `/carnet/classe/${C4C}`, '.cqc')
+    await aller(v17.page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
     const l17 = norm(await v17.page.locator('.cqc .cqc-ligne').nth(0).innerText())
     verifier(/point 6/.test(l17) && /10 élèves/.test(l17), `sans 0017 : relu sans lot, une ligne = un élève comme avant (${l17.slice(0, 80)})`)
     const sel17 = (await journal(v17.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
@@ -879,7 +879,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Professeur sans 0016')
     const u = await contexte(browser, { options: { sans0016: true } })
-    await aller(u.page, `/carnet/classe/${C4C}`, '.cqc')
+    await aller(u.page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
     verifier((await u.page.locator('.cqc-questions').count()) === 0 && (await u.page.locator('.cqc-passages').count()) >= 1, 'sans 0016 : carte avec les passages, sans questions')
     const sel16 = (await journal(u.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
     // (le faux client ne journalise que les lectures réussies : celle avec `question`, refusée 42703, n'y est pas)

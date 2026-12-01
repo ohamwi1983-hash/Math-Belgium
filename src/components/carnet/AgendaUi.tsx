@@ -218,7 +218,7 @@ export function AvertissementsInterro({ avertissements, date, apres }: { avertis
 export function InvitationPeriodes() {
   return (
     <p className="compte-aide agenda-invitation-periodes">
-      Ajoute les dates de remise des points dans <Link to="/carnet/reglages">Réglages</Link> pour voir les heures d’ici la prochaine remise et être averti quand une interro tombe trop
+      Ajoutez les dates de remise des points dans <Link to="/carnet/reglages">Réglages</Link> pour voir les heures d’ici la prochaine remise et être averti quand une interro tombe trop
       tard.
     </p>
   )

@@ -1,10 +1,14 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 export interface ActionMenu {
   texte: string
   onChoisir: () => void
   danger?: boolean
   desactive?: boolean
+  /** Petite indication à droite de l'entrée (« publiée », « 22 »), lue avec elle. */
+  pastille?: string
+  /** Filet de séparation AVANT l'entrée (actions rares en fin de menu). */
+  separe?: boolean
 }
 
 /**
@@ -14,7 +18,7 @@ export interface ActionMenu {
  * bouton, sans fermer le panneau qui contiendrait le menu), Tab referme. Clic à côté : referme. Le
  * menu s'ouvre vers le haut s'il manque de place en dessous.
  */
-export function MenuActions({ libelle, actions, classe = '' }: { libelle: string; actions: ActionMenu[]; classe?: string }) {
+export function MenuActions({ libelle, actions, classe = '', etiquette }: { libelle: string; actions: ActionMenu[]; classe?: string; etiquette?: ReactNode }) {
   const id = useId()
   const [ouvert, setOuvert] = useState(false)
   const [versLeHaut, setVersLeHaut] = useState(false)
@@ -74,19 +78,19 @@ export function MenuActions({ libelle, actions, classe = '' }: { libelle: string
       <button
         ref={bouton}
         type="button"
-        className="carnet-bouton carnet-bouton-trois-points"
+        className={etiquette ? 'carnet-bouton carnet-bouton-plus' : 'carnet-bouton carnet-bouton-trois-points'}
         aria-label={libelle}
         aria-haspopup="menu"
         aria-expanded={ouvert}
         aria-controls={ouvert ? `${id}-menu` : undefined}
         onClick={basculer}
       >
-        <span aria-hidden="true">…</span>
+        {etiquette ?? <span aria-hidden="true">…</span>}
       </button>
       {ouvert && (
         <ul ref={liste} id={`${id}-menu`} role="menu" aria-label={libelle} className={`carnet-menu-liste${versLeHaut ? ' vers-le-haut' : ''}`} onKeyDown={clavier}>
           {actions.map((a) => (
-            <li key={a.texte} role="none">
+            <li key={a.texte} role="none" className={a.separe ? 'separe' : undefined}>
               <button
                 type="button"
                 role="menuitem"
@@ -97,7 +101,17 @@ export function MenuActions({ libelle, actions, classe = '' }: { libelle: string
                   a.onChoisir()
                 }}
               >
-                {a.texte}
+                {a.pastille ? (
+                  <>
+                    <span>{a.texte}</span>
+                    <span className="carnet-menu-pastille">
+                      <span className="carnet-sr"> · </span>
+                      {a.pastille}
+                    </span>
+                  </>
+                ) : (
+                  a.texte
+                )}
               </button>
             </li>
           ))}

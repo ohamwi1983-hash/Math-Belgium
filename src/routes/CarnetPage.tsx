@@ -398,11 +398,13 @@ function Carnet() {
     const surReglages = chemin === '/carnet/reglages'
     // « Annoncer une évaluation » / « Donner un devoir » porte son propre en-tête (titre et trois étapes).
     const surAnnonce = chemin === '/carnet/annoncer'
+    // La page d'UNE classe porte son propre en-tête court (fil d'Ariane « Mes classes › 4Gb », 01/12/2026).
+    const surClasse = /^\/carnet\/classe\/[^/]+\/?$/.test(chemin)
     const phraseClasses = 'Ce que tu vois avec chaque classe, quand, et ce qui l’attend.'
     return (
       <div className="carnet">
         <MenuEspace carnet={donnees ? { classes: donnees.classes, nombreSeances: (k) => donnees.seances.filter((s) => s.classe_id === k).length, aNoter } : undefined}>
-          {surAnnonce ? null : surReglages ? (
+          {surAnnonce || surClasse ? null : surReglages ? (
             <BandeauEspace
               titreId={`${idBandeau}-titre`}
               surtitre="Réglages"
@@ -1006,6 +1008,8 @@ function Carnet() {
                       cases={horaire.actif ? horaire.cases : []}
                       maintenant={maintenant}
                       onNoter={(id) => noterLibre(id)}
+                      onNoterCreneau={noterCreneau}
+                      dureeHeure={reglages.duree_heure}
                       onModifierClasse={(id, s: SaisieClasse) => agir(() => modifierClasse(client, id, s), 'Classe modifiée.')}
                       onSupprimerClasse={supprimerUneClasse}
                       ceQuiCoince={(() => {

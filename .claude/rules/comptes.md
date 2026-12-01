@@ -536,7 +536,8 @@ progression, fiches, séances à rattraper, messages, cas sans école / sans cla
   grisée) ; case notée → panneau de la séance, « Noter » → panneau pré-rempli ; téléphone : un jour à la
   fois ; « Imprimer la semaine » = `agendaPeriodeHtml` du lundi au vendredi (toutes classes, sans
   remarques) ; `Planification` (heures restantes) dessous, ancre `#heures-restantes`.
-- `PageClasse` : en-tête (niveau, h/semaine = cases de l'horaire, école, séances, « Modifier la classe »
+- `PageClasse` (REFAITE le 01/12/2026 : voir « Page d'une classe : « Aujourd'hui d'abord » » en fin de fichier ; ce qui suit
+  est l'état d'avant) : en-tête (niveau, h/semaine = cases de l'horaire, école, séances, « Modifier la classe »
   → `FormClasse` + suppression), fil par semaine (2 semaines en entier, puis lignes compactes, 4 semaines
   puis « Voir les semaines précédentes »), progression à droite (chapitre en cours, ✓ / ▸ / ○ avec dates,
   « Comparer avec » une classe du même niveau, autres chapitres, `ProgressionClasse` complète repliée),
@@ -2069,6 +2070,7 @@ changée », « Ton interro a changé », « Cette interro a été retirée par 
   (confirmation, Échap, événement et contenu retirés, page republiée), devoir (fiche, modifier, supprimer), cibles ≥ 44 px,
   aucun champ numérique, `scrollWidth` = largeur, 0 erreur console ; captures dans le dossier donné ;
 - `sonde.mjs` — ouvre une adresse et affiche le texte d'un sélecteur (débogage).
+- `verif-page-classe.mjs` — page d'UNE classe refondue (01/12/2026) : voir « Page d'une classe : « Aujourd'hui d'abord » ».
 Usage : `NODE_ENV=development npx vite build --mode test --outDir <build>` (aucune variable Supabase : en développement, le
 faux client injecté suffit) puis `node scripts/verif-espace/verif.mjs <build> <dossier-captures>`. Résultat du chantier :
 378 vérifications, 0 échec.
@@ -2113,7 +2115,8 @@ indications.
   (`CarnetPage`, message « Vous recevrez les « pas encore compris » de cette classe, sans nom. »).
 - Vue d'ensemble de Mes classes (`VueEnsembleClasses`, demande du professeur du 29/11/2026) : bouton « Difficultés signalées » (« Difficultés signalées (n) » s'il y a des signalements) juste sous « Matière vue », seulement si l'option est active ou si des signalements restent ; il mène à `/carnet/classe/:id#ce-qui-coince` (la page défile jusqu'à la carte, `id="ce-qui-coince"`).
 - Vue de la classe (Mes classes, `PageClasse`) : carte « Difficultés signalées · 14 derniers jours » (`components/carnet/
-  CeQuiCoince.tsx` + `ce-qui-coince.css`) juste sous l'en-tête — « Signalé par vos élèves, sans nom. Un élève compte une fois
+  CeQuiCoince.tsx` + `ce-qui-coince.css`) — depuis le 01/12/2026 DANS le bloc repliable « Difficultés signalées » (ancre
+  `#ce-qui-coince` sur le bloc, qui s'ouvre) et une ligne dans « À surveiller » ; avant : juste sous l'en-tête — « Signalé par vos élèves, sans nom. Un élève compte une fois
   par point. », une ligne par point (« Chapitre · point n », titre court, barre empilée par réponse `role="img"` décrite en
   mots — l'exemple `--accent`, un mot `--sky`, avant `--plan`, ne sait pas dire gris —, « 4 l'exemple · 2 un mot · 1 avant »,
   « 7 élèves »), légende, « Projeter le point n » (point le plus signalé, `projection/diapos.ts::urlProjection`, inclusions
@@ -2295,3 +2298,81 @@ Playwright `verif-pas-compris.mjs` : voir `cote-eleve.md`.
 
 **Mise en service** : SQL Editor → New query → coller TOUT `0017_pas_compris_plusieurs_passages.sql` → Run → « Success. No rows
 returned ». Rien à régler : les envois suivants portent le lot ; la carte compte les lots et détaille tous les passages.
+
+## Page d'une classe : « Aujourd'hui d'abord » (01/12/2026, décision du professeur : « A, vouvoiement partout, et regroupe séances et progression », AUCUNE migration)
+
+Maquettes validées : proposition A (téléphone 390 px et ordinateur 1 280 px), tableau « Où va chaque bloc ». `/carnet/classe/:id`
+(`components/carnet/PageClasse.tsx` + `page-classe.css`, importé par lui). RIEN n'a disparu : chaque bloc d'avant a sa place
+ci-dessous. Rien de plus n'est lu ni envoyé au serveur ; tout se calcule à partir du carnet (horaire 0003, agenda 0006, séances,
+devoirs 0007, « pas encore compris » 0014–0017).
+
+- **En-tête court** : sur la page d'UNE classe, `CarnetPage::cadre` ne pose plus le bandeau « Mes classes — journal de classe »
+  (`surClasse`, comme `surAnnonce`) ; la vue d'ensemble et les autres sous-pages le gardent. La page porte : fil d'Ariane `nav`
+  « Mes classes › 4Gb » (lien vers `/carnet`, `aria-current`) + « Période 2 · semaine 13 » (`texteReperes`), `h1` = nom de la
+  classe (pastille de couleur), ligne d'infos (niveau · h/semaine · école · n séances notées), pastille « ✓ Page des élèves
+  publiée » (ou « Page des élèves : code coupé »), bouton **« ⋯ Plus »** = `MenuActions` (prop `etiquette` : texte visible ;
+  `ActionMenu.pastille` : indication à droite lue avec l'entrée ; `separe` : filet avant l'entrée ; clavier inchangé : flèches,
+  Début / Fin, Échap rend le focus) : Modifier la classe (le formulaire d'avant, suppression comprise) · Page des élèves
+  (« publiée » / « code coupé ») · Agenda de la classe · Élèves sur cet appareil (n) — `PanneauLateral` avec `EditeurEleves`
+  (liste gardée sur l'appareil, texte d'avant) — · Imprimer l'agenda de la période (filet avant ; `construireAgenda` +
+  `agendaPeriodeHtml` de la classe, période par défaut de l'agenda « du dernier congé à aujourd'hui », sans remarques, avec
+  liens ; période vide : message ; `dureeHeure` du réglage passé par `CarnetPage`).
+- **Carte « Aujourd'hui »** (`AujourdhuiClasse.tsx::CarteAujourdhui`, `etatDuJour`) : cours le plus récent PAS ENCORE NOTÉ —
+  créneau d'aujourd'hui déjà commencé, sinon `creneauxOublies` des 14 derniers jours de classe (heures supprimées par l'agenda
+  exclues) — : « Aujourd'hui · mardi 1/12 · 5e heure » / « À rattraper · mercredi 25/11 · 1re heure », « Cours de 12h50 pas
+  encore noté » / « Cours du mercredi 25/11 (08h25) pas encore noté », SEUL bouton principal « Noter la séance de 12h50 » /
+  « Noter la séance du mer. 25/11 » (`onNoterCreneau` = `CarnetPage::noterCreneau` : panneau pré-rempli sur ce créneau),
+  « n autres séances à noter › » (`/carnet/aujourdhui`, « À rattraper »). Sans cours à noter : « Prochain cours : aujourd'hui ·
+  3e heure (10h20) — point 3 à finir / à voir » (plus tard aujourd'hui, sinon `prochainsCours`), « Projeter le point n » en
+  principal, « Noter une séance » en secondaire (principal s'il n'y a rien à projeter) ; sans horaire : « Aucun cours de la 4Gb
+  dans votre horaire » + lien Mon horaire. « Dernière fois (lun. 30/11) : Ch. 2, point 2 vu, point 3 « Signe d'un produit »
+  commencé. » = dernière séance AVEC matière vue (une séance d'annonce ne compte pas), vu / commencé d'après la progression de la
+  classe. « Projeter le point n » = `resumeClasse` + `lienProjection` (point en cours, comme le tableau de bord). Donnée absente →
+  ligne absente, rien d'inventé.
+- **« À surveiller »** (`ASurveiller`) : 3 lignes au plus, chacune un lien vers son détail — devoir à rendre le plus proche
+  (`devoirsEntre`, 28 jours ; `?devoir=`), prochaine évaluation (`prochaineInterro`, « Interro mardi 8/12 » + pastille « J−n »,
+  matière `texteMatiere(contenuEnregistre(…))`, « publiée aux élèves » si la page est publiée ; `?fiche=`), élèves qui bloquent
+  (point le plus signalé de `regrouperSignalements` : « 3 élèves bloquent sur le point 4 », titre, questions reçues, autres
+  points ; `#ce-qui-coince`, ouvre le bloc). Rien : une phrase.
+- **Quatre blocs repliables** (`BlocClasse.tsx` : `h2` > bouton `aria-expanded` / `aria-controls`, résumé chiffré visible ouvert
+  ou fermé et lu avec le titre, contenu toujours monté — l'état de la date, de la comparaison survit au repli — et masqué par
+  `hidden`). État PAR APPAREIL (`useBlocsClasse`, `localStorage` `carnet:page-classe:blocs` = `{ ouverts, vue }`, try/catch
+  partout) ; sans choix mémorisé : tout replié sur téléphone, « Où en est la classe » et « Évaluations et devoirs » ouverts dès
+  1 100 px. Ancres (ouvrent le bloc SANS mémoriser, puis le ramènent à l'écran et y mettent le focus) : `#ou-en-est`
+  (`#progression`, `#seances`), `#evaluation` (`#evaluations`, `#a-rendre`), `#ce-qui-coince`, `#heures`. `?fiche=` / `?devoir=`
+  inchangés (lus par `CarnetPage`).
+  1. **Où en est la classe** (`#ou-en-est`, résumé « Ch. 2 · 3 / 8 points » + mini-barre) : progression par point du chapitre en
+     cours (ex-« Progression » : ✓ / ▸ / ○ avec dates, « + n points », autres chapitres, « n élèves bloquent » sous un point
+     signalé) ET fil des séances (2 semaines en entier, puis lignes compactes, « Voir les semaines précédentes ») — bascule « Par
+     séance / Par point » (`aria-pressed`, mémorisée) quand le contenu fait moins de 600 px, l'un au-dessus de l'autre (points
+     d'abord) au-delà ; en bas du bloc : « Comparer avec » (classe du même niveau) et « Progression détaillée ». « Copier pour
+     Smartschool » et « … » des séances inchangés.
+  2. **Évaluations et devoirs** (`#evaluation`, résumé « 1 évaluation · 1 devoir » / « Rien d'annoncé ») : FUSION de « À venir
+     pour la 4Gb » (`LigneAVenir`, exportée de `HeuresEffectives`) + remise des points (→ `/carnet/reglages`), « À rendre en 4Gb »
+     (`ListeARendre`), Annoncer une évaluation, Donner un devoir, « Créer une évaluation sur la matière vue » (`EvaluationMatiere`
+     refait : datée d'office depuis le lendemain de la DERNIÈRE évaluation — interro passée de l'agenda ou interro « faite » d'une
+     séance —, à défaut depuis le début du chapitre en cours ; « Depuis la dernière évaluation (lun. 23/11) : 4 séances, Ch. 2
+     points 1, 2 et 3. », « Ouvrir le panneau › » = même `urlEvaluationMatiere`, « Changer la date » montre le champ et le
+     détail), « + Autre événement » (agenda actif), « Agenda de la classe › ».
+  3. **Difficultés signalées** (`#ce-qui-coince`, résumé « 5 élèves · point 2 · 14 jours » / « n points · 14 jours » / « Rien de
+     signalé » / « Réception coupée ») : la carte `CeQuiCoince` inchangée dedans (seul son cadre se fond dans le bloc ; sa mise en
+     page suit la largeur du bloc, `@container pcbloc`). Bloc absent dans les mêmes cas qu'avant la carte.
+  4. **Heures de cours** (`#heures`, résumé « 12 h avant la remise des points P2 » / « n h d'ici la fin de l'année ») :
+     `CompteurClasse sansAVenir` (bandeau sombre + détail d'avant). Absent sans agenda (0006) ou sans heure dans l'horaire.
+- **Mise en page** : une colonne sur téléphone (Aujourd'hui, À surveiller, les quatre blocs) ; contenu ≥ 820 px (`@container pc`) :
+  grille deux colonnes — Aujourd'hui puis Où en est la classe à gauche, À surveiller puis les trois autres blocs à droite — sans
+  changer l'ordre du DOM (= ordre de lecture du téléphone). Cibles ≥ 44 px, jetons du site (clair / sombre / thèmes « Aa »).
+- **Un seul nom** : « Noter la séance de 12h50 » (cours désigné) ou « Noter une séance » sur cette page ; même écriture des
+  chapitres dans le fil (lignes compactes comprises), la progression, les autres chapitres et la matière vue : « Ch. 2 — titre ».
+- **Vouvoiement** dans tous les textes de la page et de ce qu'elle monte : `CarteSeance` (copie, « Remarque (pour vous
+  seulement) »), `CompteurClasse` (« d'après votre horaire », « vous accompagnez »), `EvaluationMatiere`, `ProgressionClasse`,
+  `EditeurEleves` (aussi dans la projection), `InvitationPeriodes` (`AgendaUi`), `FormClasse` (« Choisissez une école. »).
+- **Vérification** : `scripts/verif-espace/verif-page-classe.mjs <build> [captures]` (données `donnees.mjs` + interro et « pas
+  encore compris » de la 4e C, cours de la 6e B tous notés) — iPhone 13 et 1 280 px, clair et sombre : 306 vérifications (fil
+  d'Ariane sans bandeau, infos, pastille, carte à rattraper / d'aujourd'hui / prochain cours, UN bouton principal, À surveiller et
+  ses trois liens, quatre blocs et leurs résumés, repliés d'office sur téléphone, mémoire après rechargement, bascule, deux
+  colonnes sur ordinateur, « Ch. n — titre », contenu des blocs, « Changer la date », vouvoiement, jamais « étape »,
+  `#evaluation` et `#ce-qui-coince` ouvrent le bon bloc à l'écran, `?devoir=` / `?fiche=`, lignes d'À surveiller → fiches, menu
+  Plus au clavier, élèves sur cet appareil, Modifier la classe, « Noter la séance de 08h25 » → panneau sur la 1re heure, cibles
+  ≥ 44 px, `scrollWidth` = largeur, 0 erreur console). `verif.mjs` (fiche depuis « À surveiller » et depuis `#evaluation`) et
+  `verif-pas-compris.mjs` (carte ouverte par `#ce-qui-coince`) mis à jour.
