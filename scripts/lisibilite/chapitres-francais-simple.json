@@ -40,6 +40,11 @@
       "chapitre": "4e/calcul-vectoriel",
       "themes": ["vecteurs"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/trigonometrie",
+      "themes": ["trigonometrie", "trigonometrie-radians"],
+      "exceptions": []
     }
   ]
 }

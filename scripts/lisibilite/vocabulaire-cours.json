@@ -241,5 +241,29 @@
     { "mot": "vecteur directeur", "formes": ["vecteurs directeurs"] },
     { "mot": "résultante" },
     { "mot": "déviation" }
+  ],
+  "trigonometrie-radians": [
+    { "mot": "radian", "formes": ["radians"] },
+    { "mot": "arc", "formes": ["arcs"] },
+    { "mot": "longueur d'arc", "formes": ["longueur de l'arc"] },
+    { "mot": "secteur", "formes": ["secteurs", "secteur circulaire"] },
+    { "mot": "segment circulaire", "formes": ["segments circulaires"] },
+    { "mot": "corde", "formes": ["cordes"] },
+    { "mot": "angle au centre", "formes": ["angles au centre"] },
+    { "mot": "polygone inscrit", "formes": ["inscrit"] },
+    { "mot": "polygone circonscrit", "formes": ["circonscrit"] },
+    { "mot": "point image", "formes": ["points images"] },
+    { "mot": "fonction sinusoïdale", "formes": ["fonctions sinusoïdales", "sinusoïde", "sinusoïdes"] },
+    { "mot": "amplitude" },
+    { "mot": "pulsation" },
+    { "mot": "déphasage" },
+    { "mot": "décalage horizontal" },
+    { "mot": "décalage vertical" },
+    { "mot": "fréquence" },
+    { "mot": "ligne moyenne" },
+    { "mot": "extremum", "formes": ["extremums"] },
+    { "mot": "famille de solutions", "formes": ["familles de solutions"] },
+    { "mot": "arcsin" },
+    { "mot": "condition initiale", "formes": ["conditions initiales"] }
   ]
 }
