@@ -6770,3 +6770,36 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   s'inverse), « image » (cette image), « isoler » (plein isolé). Vérifié (build de production, Playwright) : iPhone 13
   aux points 1 et 2, 1 280 px au point 3 — mots soulignés, bulle ouverte, 54 mots dans Réviser, 0 erreur console,
   `scrollWidth` = largeur.
+
+- **4e, Chapitre 2 — Équations et inéquations du second degré** (`equations-inequations-second-degre`) :
+  **français simple + mots du cours** (01/12/2026, lot « les 6 chapitres de 4e restants »). Mesures avant → après
+  (`controle-lisibilite`) : 11,7 → 9,5 mots par phrase ; phrases de plus de 20 mots 15,6 % (94 / 603) → 0 %
+  (0 / 797) ; plus de 25 mots 9,8 % → 0 % (aucune exception) ; plus de 35 mots 3,2 % → 0 % ; mots de manuel 17 → 0 ;
+  7 066 → 7 551 mots (+ 7 %). Textes seulement (`structure.mjs` : mêmes ids, 191 unités, blocs, cartes, figures,
+  ateliers, champs non textuels, formules bloc par bloc). Badges, labels, `tag`, `kicker` et `enTroisPhrases`
+  inchangés.
+- Choix : « les deux membres / second membre / membre de gauche » → « les deux côtés (de l'égalité) / côté droit /
+  côté gauche » ; « strictement positif » → « positif, jamais nul » / « plus grand que 0 » ; « optimum » → « la
+  meilleure valeur, la plus grande ou la plus petite » ; « réinjecter », « en identifiant », « accole », « traité »,
+  « généralise l'usage », « prioritaire », « viole la CE », « franchit », « pyrotechnie / projectile » remplacés ;
+  « Zéro ou deux facteurs négatifs » → « Aucun ou deux » (« zéro » reste le mot du cours) ; « la section 1 / 3 / 6 »,
+  « la section suivante », « cette section » → « le point n », « le point suivant », « ce point » ; « Isole-le
+  d'abord » (côté droit d'une inéquation rationnelle) → « Passe-le d'abord à gauche ». Ajouts d'explication courts :
+  trinôme, équation du second degré, parabole (intro), inéquation (rappel « Vocabulaire »), discriminant et
+  coefficients, mettre en évidence, différence de deux carrés, carré parfait, racine double, sommet, relations de
+  Viète, racine évidente, facteur, paramètre (énoncé de l'exemple « paramètre m »), équation bicarrée (énoncé de son
+  exemple), irrationnelles (historique Bhāskara), tableau de signes, intervalle et bornes, union, inégalité large,
+  abscisse, linéaire / quadratique / irréductible, fraction rationnelle, numérateur / dénominateur, condition
+  d'existence et valeurs interdites, PGCD, facteurs opposés, équation rationnelle, dénominateur commun, produit en
+  croix, degré, inéquation rationnelle, quotient (∄), modéliser, seuil, domaine de validité. Thème de vocabulaire
+  `equations-second-degre` ajouté à `vocabulaire-cours.json` (29 mots) ; le chapitre est déclaré avec les thèmes
+  `fonctions` et `equations-second-degre`.
+- **Lexique** : `src/content/lexiques/4e/equations-inequations-second-degre.ts`, 50 mots (trinôme … domaine de
+  validité) ; « racine carrée », « racine double », « racine évidente », « racine étrangère » séparés de « racine »
+  (la forme la plus longue gagne) ; `pasDans` pour « racine » (dix racines, racine qui ne tombe pas juste) et
+  « zéro » (égale zéro) ; pas de forme « CE » (le repérage ignore la casse : « ce » serait souligné partout) ;
+  « domaine » est une forme de « domaine de validité ».
+  « intervalle-solution » est une forme d'« intervalle » (sinon « solution » était souligné à part). Vérifié (build
+  de production, « Pré-rendu statique : 26 pages », Playwright) : iPhone 13 au point 2 — 21 mots soulignés, aucun dans
+  un titre, une formule, une légende ou un tableau, bulle « intervalle » ouverte, 50 mots dans Réviser, 0 erreur
+  console, `scrollWidth` = largeur (390 px) ; ids de sections inchangés (progression des élèves conservée).
