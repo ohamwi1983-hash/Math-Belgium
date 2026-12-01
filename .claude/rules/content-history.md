@@ -6948,3 +6948,24 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   Réviser, lecture du point, impression, règle + un bloc à la fois, 0 erreur console, `scrollWidth` = largeur,
   progression d'un élève conservée (3 / 18 points, 61 cartes). Le contrôle « une fois par bloc » du script du pilote
   signale à tort le groupe `.tiroirs` (7 tiroirs = 7 blocs : chaque mot n'y est souligné qu'une fois par tiroir).
+
+- **5e (4h), Chapitre 6 — Statistique à deux variables** (`statistique-deux-variables`) : **français simple + mots du cours**
+  (01/12/2026, lot des 6 chapitres de 5e 4h). Mesures avant → après (`controle-lisibilite`) : 14,2 → 10,2 mots par phrase ;
+  phrases de plus de 20 mots 25,5 % (153 / 601) → 0 % (0 / 873) ; plus de 25 mots 15,5 % → 0 % (aucune exception) ; plus
+  de 35 mots 3,0 % → 0 % ; mots de manuel 4 → 0 ; 8 510 → 8 912 mots (+ 4,7 %). Textes seulement (`structure.mjs` : mêmes
+  ids, 143 unités, champs non textuels, formules bloc par bloc ; seuls nombres retirés : les « 4 » de « 4e »). Badges,
+  labels (dont « Ce que tu sais déjà (4e) », « Rappel de 4e — variance et écart-type » et le badge clé « … même série
+  qu’au § 4 »), `tag`, kickers, titres, `enTroisPhrases` et cartes « Teste-toi » (nombre, clés) inchangés.
+- Choix : renvois « § n » → « point n » (texte, cartes « À toi », quiz « un par point ») ; « vu en 4e », « (4e, [[…]]) »,
+  « comme en 4e » retirés du texte (liens nommés gardés : le chapitre reste autonome) ; « simultanément », « plausible »,
+  « satisfaire » (des équations), « concilier », « popularisé », « économe », « décennie », « hâtive », « abusive »,
+  « bruitée », « commerce extérieur », « c'est-à-dire », « ainsi que », « Soit un nuage » remplacés ; descriptions des
+  cartes des générateurs (5gen77, 36, 37, 79, 38, 78, 80, 81) coupées en phrases courtes. Ajouts d'explication courts :
+  caractère, population / individus, couple (point 1), repère, abscisse / ordonnée, étendue, origine, médiane, liaison /
+  intensité, recette (point 2), effectif, pente, ordonnée à l'origine, espérance de vie, longitude (point 3), orbite,
+  concentration (point 4), quadrants, liaison linéaire (point 5), alcoolémie (point 6). Une carte « Teste-toi » nomme le
+  coefficient de détermination (« Un tableur affiche le coefficient de détermination R² = 0,81… »). Thème de vocabulaire
+  `statistique-2-variables` ajouté à `vocabulaire-cours.json` (35 mots).
+- **Lexique** : `src/content/lexiques/5e-4h/statistique-deux-variables.ts`, 48 mots (série statistique à deux variables …
+  causalité inverse) ; `pasDans` pour « moyenne » (en moyenne), « variable » (variables aléatoires) ; « droite
+  d'étalonnage » écartée (seulement en gras dans « Dans la vraie vie », jamais repérée).
