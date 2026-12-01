@@ -7100,3 +7100,39 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   limite, mot à part), « suite géométrique » (moyenne / construction géométrique), « suite arithmétique » (moyenne
   arithmétique). Mots définis en gras sur place et donc jamais soulignés dans le texte (présents dans le lexique de
   Réviser) : intérêts composés, compatible, capacité limite.
+
+- **5e (4h), Chapitre 4 — Limites et asymptotes** (`limites-asymptotes`) : **français simple + mots du cours**
+  (01/12/2026, lot « les 6 chapitres de 5e (4h) »). Mesures avant → après (`controle-lisibilite`) : 12,6 → 9,6 mots par
+  phrase ; phrases de plus de 20 mots 16,7 % (102 / 612) → 0,6 % (5 / 874) ; plus de 25 mots 8,5 % → 0 % (aucune
+  exception) ; plus de 35 mots 3,8 % → 0 % ; mots de manuel 8 → 0 ; 7 683 → 8 405 mots (+ 9 %). Textes seulement
+  (`structure.mjs` : mêmes ids, 139 unités, blocs, cartes, figures, ateliers, champs non textuels, formules bloc par bloc ;
+  seuls écarts non textuels voulus : trois labels d'encadrés sans majuscules d'insistance — « Une fonction définie en a
+  n'a pas forcément une limite en a », « Repérer la forme avant de se lancer dans le calcul », « Un point vide n'est pas
+  une asymptote verticale »). Badges, labels d'exemples, `tag`, kickers, titres, formulaire et `enTroisPhrases` inchangés.
+- Choix : « strictement inférieures / supérieures / positif » → « plus petites / plus grandes que a (jamais égales) »,
+  « plus grand que 0 », « positifs, jamais nuls » ; « c'est-à-dire » → « autrement dit » ; « indéfiniment » → « sans
+  fin » ; « diverge / divergence » → « part vers l'infini » ; « s'éteint » → « tend vers 0 » ; « négligeables » → « tout
+  petits à côté de lui » ; « redistribuant » → « développant » ; « matérialise » → « montre » ; « admet » → « a » ; « le
+  cas échéant » → « s'il y en a un » ; « Soit … » → « Prends … » ; « (4e année) » retiré (fonction inverse, chapitre
+  autonome) ; « section 1 / 2 / 5 », « cette section » → « point n », « ce point » ; majuscules d'insistance (ET, QUE,
+  EN, AUTOUR, PAS, AVANT, VRAIE, OBLIQUE, HORIZONTALE, CHAQUE, JAMAIS, UNE, FINIE, DIFFÉRENTES…) → gras minuscule ;
+  « s'il y a des racines » → « des racines carrées » (le mot « racine » garde le sens « valeur qui annule ») ; piège
+  du point 3 reformulé « la courbe part vers le haut / le bas le long de l'asymptote verticale » ; descriptions des
+  cartes 5gen20–24, 5gen64–67 et du quiz 5gen42 coupées en phrases courtes (mêmes contenus). Ajouts d'explication
+  courts : domaine et valeur interdite, intervalle, fonction rationnelle, polynôme, numérateur / dénominateur, annuler,
+  « tendre vers », limite finie / infinie, terme, terme dominant et degré, coefficient dominant, forme indéterminée,
+  factoriser, mettre en évidence, expression conjuguée (√A − B → √A + B), asymptote horizontale (parachutiste), saut,
+  abscisse / ordonnée (légende du saut), 0⁻ / 0⁺, racine double, valeur absolue, oblique, hyperbole et coniques
+  (historique), division euclidienne (quotient et reste), recouper, tableau de signes, discriminant, pente, demi-vie,
+  concentration, bout de branche, esquisse, modéliser, long terme, coût unitaire, recensement, régression, débit,
+  décroissante / croissante, image, saturation d'une enzyme, taux de variation instantané. Thème de vocabulaire
+  `limites` ajouté à `vocabulaire-cours.json` (29 mots) ; le chapitre est déclaré avec les thèmes `fonctions` et
+  `limites`.
+- **Lexique** : `src/content/lexiques/5e-4h/limites-asymptotes.ts`, 47 mots (domaine … régression) ; « racine carrée »,
+  « racine double » séparés de « racine » (forme « racine simple ») ; « terme de plus haut degré » est une forme de
+  « terme dominant » ; « en évidence » est une forme de « mettre en évidence » (repère « mets $x^2$ en évidence ») ;
+  `pasDans` pour « modèle » (« le modèle oblique » de la méthode des degrés). Vérifié (build de production, « Pré-rendu
+  statique : 26 pages », Playwright, iPhone 13) au point 2 : 37 mots soulignés, aucun dans un titre, une formule, un
+  gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
+  47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
+  (2 / 5 points, paquet de 20 cartes).

@@ -65,6 +65,11 @@
       "chapitre": "5e-4h/suites",
       "themes": ["suites"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/limites-asymptotes",
+      "themes": ["fonctions", "limites"],
+      "exceptions": []
     }
   ]
 }
