@@ -325,5 +325,30 @@
     { "mot": "famille de solutions", "formes": ["familles de solutions"] },
     { "mot": "arcsin" },
     { "mot": "condition initiale", "formes": ["conditions initiales"] }
+  ],
+  "derivees": [
+    { "mot": "dérivée", "formes": ["dérivées"] },
+    { "mot": "nombre dérivé", "formes": ["nombres dérivés"] },
+    { "mot": "fonction dérivée", "formes": ["fonctions dérivées"] },
+    { "mot": "dérivable", "formes": ["dérivables"] },
+    { "mot": "domaine de dérivabilité" },
+    { "mot": "taux d'accroissement" },
+    { "mot": "taux de variation" },
+    { "mot": "sécante", "formes": ["sécantes"] },
+    { "mot": "approximation affine" },
+    { "mot": "règle de la chaîne" },
+    { "mot": "dérivée seconde" },
+    { "mot": "concavité" },
+    { "mot": "convexe", "formes": ["convexes"] },
+    { "mot": "concave", "formes": ["concaves"] },
+    { "mot": "point critique", "formes": ["points critiques"] },
+    { "mot": "point anguleux", "formes": ["points anguleux"] },
+    { "mot": "point de rebroussement", "formes": ["rebroussement"] },
+    { "mot": "tangente verticale", "formes": ["tangentes verticales"] },
+    { "mot": "extremum absolu", "formes": ["maximum absolu", "minimum absolu"] },
+    { "mot": "coût marginal" },
+    { "mot": "recette marginale" },
+    { "mot": "coût moyen" },
+    { "mot": "accélération" }
   ]
 }

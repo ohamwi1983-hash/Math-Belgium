@@ -7035,3 +7035,34 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   Vérifié (build de production, 26 pages pré-rendues, paquet principal 4,19 Mo, Playwright) au point 4 : iPhone 13, 34 mots
   soulignés visibles (aucun dans un titre, une formule, un tableau ou un bouton), bulle « pulsation » ouverte, 56 mots dans
   Réviser, 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée (3 / 8 points, paquet de 30 cartes).
+
+- **5e (4h), Chapitre 5 — Dérivées et applications** (`derivees-applications`) : **français simple + mots du cours**
+  (01/12/2026, lot « les 6 chapitres de 5e (4h) »). Mesures avant → après (`controle-lisibilite`) : 12,6 → 10,0 mots
+  par phrase ; phrases de plus de 20 mots 19,1 % (172 / 902) → 0,9 % (11 / 1 203, toutes ≤ 23 mots) ; plus de 25 mots
+  9,1 % → 0 % (aucune exception) ; plus de 35 mots 2,8 % → 0 % ; mots de manuel 25 → 0 (« optimum » et
+  « approximation » — seulement dans « approximation affine », mot du programme — gardés, expliqués sur place et au
+  lexique) ; 11 353 → 12 050 mots (+ 6 %). Textes seulement (`structure.mjs` : mêmes ids, blocs, cartes, figures,
+  ateliers, formules bloc par bloc ; seuls écarts non textuels voulus : 4 `label` d'encadrés sans majuscules
+  d'insistance — « AVANT », « STRUCTURE », « PAS » — et le `label` de démonstration « … (point 1) », clé
+  `ENONCES_DEMONSTRATION` « Démonstration — 1⁄x et √x » toujours trouvée par `includes` ; `kicker` du point 10 sans
+  « FERMÉ », « ET »). Badges, `tag` d'exemples et `enTroisPhrases` inchangés.
+- Choix : « section n » → « point n » (11 renvois) ; « quelconque » → « n'importe quel », « en revanche » → « par
+  contre », « c'est-à-dire » → « donc » / « cela revient à », « explicitement » → « clairement », « strictement
+  positive » → « positive, sans être nulle », « approximation » seule → « valeur approchée » ; « depuis la 4e » retiré
+  (chapitre autonome) ; « immunisée », « pharmacologues », « épidémiologistes », « sertissage », « œuvres
+  caritatives », « théologie », « chaire » remplacés ou expliqués ; majuscules d'insistance → gras en minuscules ;
+  « max local » / « min local » → « maximum local » / « minimum local » ; incises « — … — » coupées. Ajouts
+  d'explication courts : pente, « tendre vers 0 », tangente, polynôme, expression conjuguée, abscisse, ordonnée,
+  racine double, approximation affine, radian, domaine, composée, extremum et « local », dérivée seconde, concavité,
+  continue, zéros, tableau de signes, parabole, asymptote, optimiser, contrainte, domaine réaliste, recette, recette
+  marginale, dichotomie, borne, intervalle fermé, extremum absolu, mobile, accélération, décélération, concentration.
+  Correction au passage : « Chaque colonne du tableau » → « Chaque ligne » (tableau de la règle de la chaîne). Thème
+  de vocabulaire `derivees` ajouté à `vocabulaire-cours.json` (23 mots : dérivée … accélération) ; le chapitre
+  déclare `fonctions` et `derivees`.
+- **Lexique** : `src/content/lexiques/5e-4h/derivees-applications.ts`, 56 mots (pente … accélération) ; formes longues
+  pour départager (« tangente horizontale / verticale » avant « tangente », « extremum absolu » avec « maximum /
+  minimum absolu » avant « maximum », « dérivée seconde » et « fonction dérivée » avant « dérivée ») ; « continue »
+  (sens « sans saut ») : aucun emploi du verbe dans le texte (« continue d'augmenter » → « augmente encore »,
+  « continue dans le même sens » → « repart ») ; « La version **continue** » du coût marginal est en gras, donc jamais
+  soulignée. Outils : dossier de travail `fs-derivees-applications/` (`dump.mjs` = tous les textes lus avec leur chemin,
+  `appliquer.mjs` = remplace une chaîne par son chemin via l'AST TypeScript, `structure.mjs`, `audit-derivees.mjs`).

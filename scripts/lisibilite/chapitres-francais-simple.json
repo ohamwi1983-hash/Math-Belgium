@@ -55,6 +55,11 @@
       "chapitre": "5e-4h/trigonometrie",
       "themes": ["trigonometrie", "trigonometrie-radians"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-4h/derivees-applications",
+      "themes": ["fonctions", "derivees"],
+      "exceptions": []
     }
   ]
 }
