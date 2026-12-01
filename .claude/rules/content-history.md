@@ -7136,3 +7136,33 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   gras, une légende ou un tableau, bulle « division euclidienne » ouverte, « Revoir le point 1 » depuis « dénominateur »,
   47 mots dans Réviser (ordre alphabétique), 0 erreur console, `scrollWidth` = largeur, progression d'un élève conservée
   (2 / 5 points, paquet de 20 cartes).
+- **6e (6h), Chapitre 9 — Lieux géométriques** (`lieux-geometriques`) : **français simple + mots du cours** (01/12/2026,
+  dernier lot « les 11 chapitres restants »). Mesures avant → après (`controle-lisibilite`) : 15,9 → 10,6 mots par phrase ;
+  phrases de plus de 20 mots 28,6 % (201 / 703) → 0 % (0 / 1 134) ; plus de 25 mots 17,6 % → 0 % (aucune exception) ;
+  mots de manuel 19 → 0 ; 11 173 → 11 994 mots (+ 7,3 %). Textes seulement (`structure.mjs` : mêmes ids, blocs, cartes,
+  figures, ateliers, formules bloc par bloc) ; 274 chaînes réécrites par un outil d'extraction / réinjection (chaînes
+  rendues, sans échappement, recousues en concaténations). Badges, labels, `tag`, kickers, titres, sous-titres et
+  `enTroisPhrases` inchangés.
+- Choix : « membre de droite / les deux membres » → « côté droit de l'égalité / les deux côtés » ; « quelconque » (11 fois)
+  → « n'importe quel », « au choix », « pas forcément perpendiculaires » ; « localiser » → « chercher une panne »,
+  « situer » ; « strictement en dessous » → « dès qu'on est en dessous » ; « ainsi que » → « voilà pourquoi » ;
+  « ambigu / sans ambiguïté » ; « trajectoire » (chapeau) → « chemin » ; « par affinité », « respectifs », « permutations
+  circulaires » (→ « en tournant les lettres »), « système linéaire » (→ « du premier degré »), « coïncident », « balayée »
+  (→ « parcourue ») remplacés ; dans les démonstrations, la justification en gras de fin de phrase (« — **…** ») devient
+  une phrase à part « Règle utilisée : **…** », et « Soit … » → « Prends … » ; majuscules d'insistance (ORTHONORMÉ,
+  AFFINE, UNIQUE, QUE, SPHÈRE, UN / DEUX / TROIS / QUATRIÈME) → minuscules ou gras ; « § n » → « point n » ; débuts de
+  phrase en minuscule dans une liste (« **triangle rectangle en** A ») mis en majuscule (sinon la mesure colle la phrase
+  à la précédente) ; « Son pied A » de l'échelle → « Son bas A » (« pied » est un mot du cours). Ajouts d'explication
+  courts : vecteur directeur / normale, repère orthonormé / affine, formes implicite / explicite, proportionnels, pente,
+  angle aigu, pied, norme, concourantes, parallèles distinctes / confondues, équidistant, cercles circonscrit / inscrit /
+  exinscrit, hypoténuse, obtusangle, cocycliques, corde, compléter les carrés, demi-périmètre, tangente, équivalence,
+  réciproque, borné, réunion, segment ouvert, restriction, substitution, premier quadrant, équation cartésienne,
+  identité, foyer et directrice (synthèse). Thème de vocabulaire `lieux` ajouté à `vocabulaire-cours.json` (28 mots) ;
+  le chapitre est déclaré avec les thèmes `geometrie-analytique` et `lieux`. Correction de clarté : dans l'exemple des
+  tangentes menées de P(0 ; 13), les deux équations sont données dans l'ordre de leurs points de contact
+  (12x − 5y + 65 = 0 touche en T₁(−60/13 ; 25/13), comme sur la figure ; l'ancien ordre les croisait).
+- **Lexique** : `src/content/lexiques/6e-6h/lieux-geometriques.ts`, 59 mots (repère orthonormé … directrice) ;
+  `pasDans` pour « hauteur » (hauteur 6, hauteur du rectangle, hauteurs de la parallèle), « corde » (corde tendue),
+  « lieu » (au lieu de), « équation cartésienne » (coordonnées cartésiennes) ; « normale » est une forme de « vecteur
+  normal », « directeur » de « vecteur directeur » ; « foyer » et « directrice » sans `etape` (expliqués dans la
+  synthèse). Vérifié (build de production, Playwright, iPhone 13) au point 2 — voir le rapport du lot.

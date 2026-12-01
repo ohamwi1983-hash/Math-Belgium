@@ -70,6 +70,11 @@
       "chapitre": "5e-4h/limites-asymptotes",
       "themes": ["fonctions", "limites"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/lieux-geometriques",
+      "themes": ["geometrie-analytique", "lieux"],
+      "exceptions": []
     }
   ]
 }
