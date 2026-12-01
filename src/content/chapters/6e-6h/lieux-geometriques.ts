@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../types'
+import { lexiqueLieuxGeometriques } from '../../lexiques/6e-6h/lieux-geometriques'
 
 export const lieuxGeometriques: ChapterContent = {
   level: '6e (6h)',
@@ -7,12 +8,12 @@ export const lieuxGeometriques: ChapterContent = {
   title: 'Lieux géométriques',
   slug: 'lieux-geometriques',
   lede:
-    "Retrouve un triangle à partir de ses milieux, ses points remarquables et sa droite d'Euler. " +
-    "Construis le cercle qui passe par trois points. Traduis en équation l'ensemble des points qui " +
-    "vérifient une même condition. Ou suis la trajectoire du point où se croisent deux droites " +
-    "mobiles : ce chapitre relie l'algèbre des droites (forme implicite $ax+by+c=0$) et des cercles " +
-    'à la grande question de la géométrie analytique — quelle équation caractérise un ensemble de ' +
-    'points défini géométriquement ?',
+    'Retrouve un triangle à partir de ses milieux, ses points remarquables et sa droite d\'Euler. ' +
+      'Construis le cercle qui passe par trois points. Traduis en équation l\'ensemble des points ' +
+      'qui vérifient une même condition. Ou suis le chemin du point où se croisent deux droites qui ' +
+      'bougent. Ce chapitre relie les équations des droites (forme implicite $ax+by+c=0$) et des ' +
+      'cercles à une grande question. Quelle équation décrit un ensemble de points défini par une ' +
+      'propriété géométrique ?',
 
   sections: [
     {
@@ -24,8 +25,11 @@ export const lieuxGeometriques: ChapterContent = {
       partie: "Le triangle et le cercle en coordonnées",
       essentiel: [
         "Dans tout ce chapitre, une droite s'écrit $ax+by+c=0$ ; deux équations de la même droite sont **proportionnelles**, et $\\mathrm{dist}(P\\,;d)=\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$.",
-        "Les médianes se coupent en $G=\\dfrac{A+B+C}{3}$, les médiatrices en $O$ (centre du cercle circonscrit), les hauteurs en $H$ ; $O$, $G$, $H$ sont alignés : $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ (droite d'Euler).",
-        "La bissectrice issue de $B$ coupe $[AC]$ en $I$ tel que $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$ ; le symétrique de $P$ par rapport à une droite est $Q=2H-P$.",
+        'Les médianes se coupent en $G=\\dfrac{A+B+C}{3}$, les médiatrices en $O$ (centre du cercle ' +
+          'circonscrit), les hauteurs en $H$. Les points $O$, $G$, $H$ sont alignés : $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
+          '(droite d\'Euler).',
+        'La bissectrice issue de $B$ coupe $[AC]$ en $I$ tel que $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$. Le ' +
+          'symétrique de $P$ par rapport à une droite est $Q=2H-P$.',
       ],
       enTroisPhrases: [
         'On calcule les points et les droites remarquables d\'un triangle avec des coordonnées.',
@@ -44,35 +48,38 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un triangle cache plusieurs points remarquables : le **centre de gravité** $G$ (où se ' +
-            'coupent les médianes), le centre $O$ du **cercle circonscrit** (médiatrices), ' +
-            "l'**orthocentre** $H$ (hauteurs), le centre $I$ du **cercle inscrit** (bissectrices), le " +
-            "pied d'une bissectrice, les sommets retrouvés à partir des milieux, le symétrique d'un " +
-            'point. La géométrie analytique les retrouve tous avec le même outil : une droite écrite ' +
-            'sous forme implicite — jamais sous forme explicite.',
+            'Un triangle cache plusieurs points remarquables. Le **centre de gravité** $G$ est le point ' +
+              'où se coupent les médianes. Le centre $O$ du **cercle circonscrit** est le point où se coupent ' +
+              'les médiatrices. L\'**orthocentre** $H$ est le point où se coupent les hauteurs. Le centre ' +
+              '$I$ du **cercle inscrit** est le point où se coupent les bissectrices. Tu calculeras aussi ' +
+              'le pied d\'une bissectrice et le symétrique d\'un point. Tu retrouveras un triangle à partir ' +
+              'de ses milieux. La géométrie analytique les retrouve tous avec le même outil : une droite ' +
+              'écrite sous forme implicite. Tous ses termes sont du même côté du signe « = ». Jamais sous ' +
+              'forme explicite (« y égale… »).',
         },
         {
           kind: 'intuition',
           label: 'Le prolongement direct de 4e',
           text:
-            "Tu as déjà presque tout l'outillage : une droite en $ax+by+c=0$, un vecteur directeur, " +
-            'une normale — exactement ce que tu as construit en géométrie analytique plane, en 4e. Ce ' +
-            'chapitre réutilise ces mêmes outils sur des figures plus riches (triangle, cercle, lieu) ' +
-            "plutôt que sur une seule droite isolée, et il ajoute ce qui manquait : la distance d'un " +
-            'point à une droite, démontrée ci-dessous, et les points remarquables du triangle.',
+            'Tu as déjà presque tous les outils : une droite en $ax+by+c=0$, un vecteur directeur, une ' +
+              'normale. Un vecteur directeur donne la direction de la droite ; une normale (ou vecteur normal) ' +
+              'lui est perpendiculaire. Tu as construit ces outils en géométrie analytique plane, en 4e. ' +
+              'Ce chapitre les utilise sur des figures plus riches : triangle, cercle, lieu. Il ajoute ce ' +
+              'qui manquait : la distance d\'un point à une droite (démontrée plus bas). Et aussi les points ' +
+              'remarquables du triangle.',
         },
         {
           kind: 'definition',
           label: 'Repère affine ou orthonormé ?',
           items: [
-            'Un repère **orthonormé** a deux axes perpendiculaires, avec la même unité sur les ' +
-              "deux — le seul repère où une distance (Pythagore), un angle (produit scalaire) ou " +
-              'une équation de cercle se calculent avec les formules habituelles.',
-            'Un repère seulement **affine** (axes quelconques, unités parfois différentes) reste ' +
-              "valable pour tout ce qui ne change pas par affinité : alignement, parallélisme, " +
-              'milieu, centre de gravité. Distances, angles et cercles y existent toujours, mais leurs ' +
-              "formules habituelles n'y sont plus valables : $\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ ne " +
-              'donne plus la distance $AB$.',
+            'Un repère **orthonormé** a deux axes perpendiculaires, avec la même unité sur les deux. C\'est ' +
+              'le seul repère où les formules habituelles marchent : distance (Pythagore), angle (produit ' +
+              'scalaire) et équation de cercle.',
+            'Un repère seulement **affine** a des axes qui ne sont pas forcément perpendiculaires, et des ' +
+              'unités parfois différentes. Il reste valable pour ce qui ne change pas quand on déforme ainsi ' +
+              ': alignement, parallélisme, milieu, centre de gravité. Les distances, les angles et les cercles ' +
+              'y existent toujours. Mais leurs formules habituelles n\'y marchent plus. Par exemple, $\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ ' +
+              'ne donne plus la distance $AB$.',
           ],
         },
         {
@@ -94,7 +101,8 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 0, y: 2.9, label: 'y', tone: 'ink', node: false, labelPos: 'right' },
                 { x: -2.3, y: 3.0, label: 'orthonormé ✓', tone: 'good', node: false, labelPos: 'right' },
               ],
-              caption: 'repère ORTHONORMÉ : un cercle y reste rond, distances et angles se calculent avec les formules usuelles',
+              caption: 'repère orthonormé : un cercle y reste rond, distances et angles se calculent avec les formules ' +
+                         'habituelles',
             },
             {
               kind: 'vectorPlane',
@@ -111,7 +119,8 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: -2.3, y: 3.0, label: 'affine : axes obliques', tone: 'accent', node: false, labelPos: 'right' },
               ],
               caption:
-                'repère seulement AFFINE (axes non perpendiculaires, unités éventuellement différentes) : les formules de distance, d’angle et de cercle ne sont plus valables',
+                'repère seulement affine (axes non perpendiculaires, unités parfois différentes) : les formules ' +
+                  'de distance, d’angle et de cercle ne marchent plus',
             },
           ],
         },
@@ -120,29 +129,29 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'repere-affine-widget',
           label: 'Manipule toi-même : repère orthonormé ou affine ?',
           caption:
-            'Règle l’angle ω entre les axes et le rapport k des unités (unité de l’axe des y = k fois ' +
-            'celle de l’axe des x). En vert, les points dont les coordonnées vérifient x² + y² = 4 : un ' +
-            'cercle de rayon 2 seulement si ω = 90° et k = 1, sinon une ellipse, comparée au vrai cercle ' +
-            '(pointillés). Promène M : la formule √(x² + y²) donne toujours 2, la vraie longueur OM non.',
+            'Règle l’angle ω entre les axes et le rapport k des unités. L’unité de l’axe des y vaut k fois ' +
+              'celle de l’axe des x. En vert : les points dont les coordonnées vérifient x² + y² = 4. C’est ' +
+              'un cercle de rayon 2 seulement si ω = 90° et k = 1. Sinon, c’est une ellipse, comparée au ' +
+              'vrai cercle (pointillés). Promène M : la formule √(x² + y²) donne toujours 2, mais pas la ' +
+              'vraie longueur OM.',
         },
         {
           kind: 'astuce',
           text:
-            "Avant d'écrire $\\mathrm{dist}(P\\,;d)=\\ldots$ ou une équation de cercle " +
-            '$x^2+y^2+Dx+Ey+F=0$, vérifie toujours que l\'énoncé annonce bien un repère ' +
-            '**orthonormé** ! Tout ce chapitre (cercles, distances, angles) suppose ce repère, sauf ' +
-            'mention contraire explicite.',
+            'Avant d\'écrire $\\mathrm{dist}(P\\,;d)=\\ldots$ ou une équation de cercle $x^2+y^2+Dx+Ey+F=0$, ' +
+              'vérifie que l\'énoncé annonce bien un repère **orthonormé** ! Tout ce chapitre (cercles, distances, ' +
+              'angles) suppose ce repère, sauf si l\'énoncé dit le contraire.',
         },
         {
           kind: 'definition',
           label: 'Convention — toute droite en forme implicite',
           items: [
-            "Dans tout ce chapitre, une droite s'écrit $ax+by+c=0$ — jamais $y=mx+p$. Cette forme " +
-              "n'a aucun cas particulier pour une droite verticale, et ramène toute intersection " +
-              'de deux droites à un simple système 2×2.',
-            'Pour comparer deux équations de la même droite, compare le triplet $(a\\,;b\\,;c)$ par ' +
-              '**proportionnalité** — jamais coefficient par coefficient. $4x+6y-10=0$ et ' +
-              '$2x+3y-5=0$ sont la même droite.',
+            'Dans tout ce chapitre, une droite s\'écrit $ax+by+c=0$, jamais $y=mx+p$. Cette forme marche ' +
+              'aussi pour une droite verticale, sans cas particulier. Et l\'intersection de deux droites devient ' +
+              'un simple système de deux équations à deux inconnues (2×2).',
+            'Pour comparer deux équations de la même droite, regarde si les triplets $(a\\,;b\\,;c)$ sont ' +
+              '**proportionnels**. L\'un doit être un multiple de l\'autre. Ne compare jamais coefficient par ' +
+              'coefficient. $4x+6y-10=0$ et $2x+3y-5=0$ sont la même droite.',
           ],
         },
         {
@@ -159,8 +168,9 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'methode',
           label: 'Vecteur directeur, vecteur normal, rotation de 90°',
           items: [
-            'Une droite de vecteur directeur $(d_x\\,;d_y)$ a pour vecteur normal $(-d_y\\,;d_x)$ : la ' +
-              'rotation de 90° du directeur — jamais le vecteur recopié tel quel !',
+            'Une droite de vecteur directeur $(d_x\\,;d_y)$ a pour vecteur normal $(-d_y\\,;d_x)$. Ce vecteur ' +
+              'normal est perpendiculaire à la droite. C\'est le directeur tourné de 90°. Ne recopie jamais ' +
+              'le vecteur tel quel !',
             'Une droite qui passe par $P(x_0\\,;y_0)$ avec pour normale $(a\\,;b)$ a pour équation ' +
               '$a(x-x_0)+b(y-y_0)=0$.',
           ],
@@ -186,9 +196,9 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: "Piège classique — parallélisme et perpendicularité ne s'échangent jamais",
           text:
-            'Pour deux droites de normales $(a_1\\,;b_1)$ et $(a_2\\,;b_2)$ : $a_1b_2-a_2b_1=0$ ⟺ ' +
-            'droites **parallèles** ; $a_1a_2+b_1b_2=0$ ⟺ droites **perpendiculaires**. Confondre ' +
-            "les deux critères, c'est l'erreur la plus fréquente de ce chapitre !",
+            'Prends deux droites de normales $(a_1\\,;b_1)$ et $(a_2\\,;b_2)$. Elles sont **parallèles** ' +
+              'exactement quand $a_1b_2-a_2b_1=0$. Elles sont **perpendiculaires** exactement quand $a_1a_2+b_1b_2=0$. ' +
+              'Confondre les deux critères, c\'est l\'erreur la plus fréquente de ce chapitre !',
         },
         {
           kind: 'illustrationGroup',
@@ -219,23 +229,24 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'relations-droites-widget',
           label: 'Manipule toi-même : parallèles, perpendiculaires ou sécantes ?',
           caption:
-            'Rappel de 4e. Règle les coefficients de deux droites ax + by + c = 0 : l’atelier lit un ' +
-            'vecteur directeur (−b ; a) de chacune, perpendiculaire à la normale (a ; b), puis teste le ' +
-            'parallélisme (critère de colinéarité, l’équivalent de a₁b₂ − a₂b₁ = 0) et la ' +
-            'perpendicularité (produit scalaire nul). Pour deux sécantes, il calcule le point ' +
-            'd’intersection pas à pas. En mode Défi, trouve la position relative en un seul essai.',
+            'Rappel de 4e. Règle les coefficients de deux droites ax + by + c = 0. L’atelier lit un vecteur ' +
+              'directeur (−b ; a) de chacune, perpendiculaire à la normale (a ; b). Puis il teste le parallélisme ' +
+              '(critère de colinéarité, comme a₁b₂ − a₂b₁ = 0) et la perpendicularité (produit scalaire nul). ' +
+              'Pour deux sécantes, il calcule le point d’intersection pas à pas. En mode Défi, trouve la ' +
+              'position des deux droites en un seul essai.',
         },
         { kind: 'subheading', text: 'Caractériser une droite par sa pente' },
         {
           kind: 'methode',
           label: 'Pente, parallélisme, perpendicularité, angle',
           items: [
-            'Si $b \\neq 0$, la droite $ax+by+c=0$ a pour pente $m=-\\dfrac{a}{b}$.',
+            'Si $b \\neq 0$, la droite $ax+by+c=0$ a pour pente $m=-\\dfrac{a}{b}$. La pente dit de combien ' +
+              'la droite monte (ou descend) quand on avance de 1 vers la droite.',
             'Parallèles ⟺ $m_1=m_2$. Perpendiculaires ⟺ $m_1 \\cdot m_2=-1$.',
-            "Angle aigu $\\theta$ entre deux droites sécantes de pentes $m_1$ et $m_2$, quand " +
-              '$1+m_1m_2\\neq0$ : $\\tan\\theta = \\left|\\dfrac{m_2-m_1}{1+m_1 m_2}\\right|$ — la valeur ' +
-              'absolue porte sur **tout** le quotient. Si $1+m_1m_2=0$, les droites sont ' +
-              'perpendiculaires : $\\theta=90^\\circ$.',
+            'Pour l\'angle aigu (plus petit que 90°) $\\theta$ entre deux droites sécantes de pentes $m_1$ ' +
+              'et $m_2$, quand $1+m_1m_2\\neq0$ : $\\tan\\theta = \\left|\\dfrac{m_2-m_1}{1+m_1 m_2}\\right|$. ' +
+              'La valeur absolue porte sur **toute** la fraction. Si $1+m_1m_2=0$, les droites sont perpendiculaires ' +
+              ': $\\theta=90^\\circ$.',
           ],
         },
         {
@@ -259,9 +270,8 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: "Piège classique — une droite verticale n'a pas de pente",
           text:
-            'Une droite $x=k$ (verticale, $b=0$) n\'a pas de pente définie ! Traite toujours ce ' +
-            "cas à part — ou raisonne uniquement avec les normales $(a\\,;b)$, qui n'ont jamais de " +
-            'cas particulier.',
+            'Une droite $x=k$ (verticale, $b=0$) n\'a pas de pente ! Traite toujours ce cas à part. Ou raisonne ' +
+              'seulement avec les normales $(a\\,;b)$ : elles n\'ont jamais de cas particulier.',
         },
         {
           kind: 'illustration',
@@ -278,8 +288,9 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'definition',
           label: "Distance d'un point à une droite",
           items: [
-            'La distance du point $P$ à la droite $d$ est la longueur $PH$, où $H$ est le pied de la ' +
-              'perpendiculaire menée de $P$ à $d$ : la plus courte distance de $P$ à un point de $d$.',
+            'La distance du point $P$ à la droite $d$ est la longueur $PH$. Le point $H$ est le pied de ' +
+              'la perpendiculaire menée de $P$ à $d$. C\'est là que cette perpendiculaire touche la droite. ' +
+              'C\'est la plus courte distance de $P$ à un point de $d$.',
             'Dans un repère orthonormé, pour $P(x_P\\,;y_P)$ et $d \\equiv ax+by+c=0$ : ' +
               '$\\mathrm{dist}(P\\,;d) = \\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$ (démontré ci-dessous).',
           ],
@@ -327,28 +338,28 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Le vecteur $\\vec{n}=(a\\,;b)$ est normal à $d$ : la perpendiculaire à $d$ menée par $P$ ' +
-                'est dirigée par $\\vec{n}$, donc son pied s\'écrit $H=(x_P+ta\\,;y_P+tb)$ pour un certain ' +
-                'réel $t$ — **droite dirigée par le vecteur normal, passant par** $P$.',
+                'Le vecteur $\\vec{n}=(a\\,;b)$ est normal à $d$. Donc la perpendiculaire à $d$ menée par $P$ ' +
+                  'a la direction de $\\vec{n}$. Son pied s\'écrit donc $H=(x_P+ta\\,;y_P+tb)$ pour un certain réel ' +
+                  '$t$. Règle utilisée : **droite dirigée par le vecteur normal, passant par** $P$.',
             },
             {
               kind: 'para',
               text:
-                '$H\\in d$ : $a(x_P+ta)+b(y_P+tb)+c=0$, soit $ax_P+by_P+c+t(a^2+b^2)=0$, donc ' +
-                '$t=-\\dfrac{ax_P+by_P+c}{a^2+b^2}$ — **le pied vérifie l\'équation de la droite** ($a^2+b^2\\neq0$).',
+                '$H\\in d$ : $a(x_P+ta)+b(y_P+tb)+c=0$, soit $ax_P+by_P+c+t(a^2+b^2)=0$, donc $t=-\\dfrac{ax_P+by_P+c}{a^2+b^2}$ ' +
+                  '($a^2+b^2\\neq0$). Règle utilisée : **le pied vérifie l\'équation de la droite**.',
             },
             {
               kind: 'para',
               text:
-                '$\\overrightarrow{PH}=t\\,\\vec{n}$, donc $PH=|t|\\sqrt{a^2+b^2}$ ' +
-                '$=\\dfrac{|ax_P+by_P+c|}{a^2+b^2}\\sqrt{a^2+b^2}$ ' +
-                '$=\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$ — **norme d\'un multiple d\'un vecteur**.',
+                '$\\overrightarrow{PH}=t\\,\\vec{n}$, donc $PH=|t|\\sqrt{a^2+b^2}$ $=\\dfrac{|ax_P+by_P+c|}{a^2+b^2}\\sqrt{a^2+b^2}$ ' +
+                  '$=\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$. Règle utilisée : **norme d\'un multiple d\'un vecteur** ' +
+                  '(la norme est la longueur du vecteur).',
             },
             {
               kind: 'para',
               text:
-                "Pour tout autre point $Q$ de $d$, le triangle $PHQ$ est rectangle en $H$ : $PQ>PH$ " +
-                '(Pythagore). $PH$ est donc bien la plus courte distance de $P$ à $d$.',
+                'Prends un autre point $Q$ de $d$. Le triangle $PHQ$ est rectangle en $H$ : $PQ>PH$ (Pythagore). ' +
+                  '$PH$ est donc bien la plus courte distance de $P$ à $d$.',
             },
           ],
         },
@@ -357,11 +368,11 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'distance-droite-widget',
           label: 'Manipule toi-même : la plus courte distance',
           caption:
-            'Rappel de 4e. Déplace C, ou les points P et R qui fixent d : la perpendiculaire par C, le ' +
-            'pied H et la distance CH se recalculent pas à pas. Compare avec la formule |ax + by + c| / ' +
-            '√(a² + b²) ci-dessus : même résultat. Fais glisser Q sur d : CQ est toujours plus long que ' +
-            'CH, sauf en H. En mode « Deux parallèles », la distance entre d et d′ est celle d’un point ' +
-            'de d′ à d.',
+            'Rappel de 4e. Déplace C, ou les points P et R qui fixent d. La perpendiculaire par C, le pied ' +
+              'H et la distance CH se recalculent pas à pas. Compare avec la formule |ax + by + c| / √(a² ' +
+              '+ b²) ci-dessus : même résultat. Fais glisser Q sur d : CQ est toujours plus long que CH, ' +
+              'sauf en H. En mode « Deux parallèles », la distance entre d et d′ est celle d’un point de ' +
+              'd′ à d.',
         },
         { kind: 'subheading', text: 'Boîte à outils — les 5 questions classiques sur les droites' },
         {
@@ -369,15 +380,16 @@ export const lieuxGeometriques: ChapterContent = {
           label: 'Comment…',
           items: [
             "**Un point** $M(x\\,;y)$ **appartient-il à** $d \\equiv ax+by+c=0$ **?** → vérifie que $ax+by+c=0$.",
-            "**Quelle est l'équation de la droite passant par deux points A, B ?** → prends le " +
-              'vecteur directeur $\\overrightarrow{AB}$, tourne-le de 90° pour la normale, puis écris ' +
-              '$a(x-x_A)+b(y-y_A)=0$.',
-            '**Comment trouver l\'intersection de deux droites ?** → résous le système 2×2. ' +
-              'Système impossible ⟺ droites parallèles distinctes ; indéterminé ⟺ droites confondues.',
-            '**Trois droites sont-elles concourantes ?** → résous le système formé par deux ' +
-              "d'entre elles, puis vérifie que le point trouvé satisfait aussi la 3e équation.",
-            '**Trois points sont-ils alignés ?** → écris l\'équation de la droite passant par ' +
-              "deux d'entre eux, puis vérifie que le 3e la vérifie aussi.",
+            '**Quelle est l\'équation de la droite passant par deux points A, B ?** → prends le vecteur ' +
+              'directeur $\\overrightarrow{AB}$. Tourne-le de 90° pour avoir la normale, puis écris $a(x-x_A)+b(y-y_A)=0$.',
+            '**Comment trouver l\'intersection de deux droites ?** → résous le système 2×2. Système impossible ' +
+              '(aucune solution) : droites parallèles distinctes. Une infinité de solutions : droites confondues ' +
+              '(la même droite).',
+            '**Trois droites sont-elles concourantes (elles passent par un même point) ?** → résous le ' +
+              'système formé par deux d\'entre elles. Puis vérifie que le point trouvé vérifie aussi la 3e ' +
+              'équation.',
+            '**Trois points sont-ils alignés ?** → écris l\'équation de la droite qui passe par deux d\'entre ' +
+              'eux. Puis vérifie que le 3e point la vérifie aussi.',
           ],
         },
         { kind: 'subheading', text: 'Les points remarquables du triangle : G, O, H et la droite d’Euler' },
@@ -385,18 +397,19 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'definition',
           label: 'Quatre familles de droites, quatre points',
           items: [
-            'Une **médiane** joint un sommet au milieu du côté opposé. Les trois médianes se coupent ' +
-              'au **centre de gravité** $G=\\dfrac{A+B+C}{3}$ (moyenne des coordonnées des sommets), ' +
-              'situé aux deux tiers de chaque médiane en partant du sommet.',
-            'La **médiatrice** d\'un côté est la perpendiculaire à ce côté en son milieu. Les trois ' +
-              'médiatrices se coupent en $O$, équidistant des trois sommets : le centre du **cercle ' +
-              'circonscrit**.',
-            'La **hauteur** issue d\'un sommet est la perpendiculaire au côté opposé passant par ce ' +
-              'sommet. Les trois hauteurs se coupent en $H$, l\'**orthocentre**.',
-            'La **bissectrice** d\'un angle le partage en deux angles égaux. Les trois bissectrices ' +
-              'se coupent en $I$, équidistant des trois côtés : le centre du **cercle inscrit** (§ 2).',
-            "**Droite d'Euler** : $O$, $G$ et $H$ sont alignés, avec $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ " +
-              '(donc $GH=2\\,OG$) ; autrement dit $H=A+B+C-2O$.',
+            'Une **médiane** joint un sommet au milieu du côté opposé. Les trois médianes se coupent au ' +
+              '**centre de gravité** $G=\\dfrac{A+B+C}{3}$. Ses coordonnées sont la moyenne des coordonnées ' +
+              'des sommets. Il est aux deux tiers de chaque médiane, en partant du sommet.',
+            'La **médiatrice** d\'un côté est la perpendiculaire à ce côté en son milieu. Les trois médiatrices ' +
+              'se coupent en $O$, équidistant des trois sommets (à la même distance des trois). C\'est le ' +
+              'centre du **cercle circonscrit** : le cercle qui passe par les trois sommets.',
+            'La **hauteur** issue d\'un sommet est la perpendiculaire au côté opposé qui passe par ce sommet. ' +
+              'Les trois hauteurs se coupent en $H$, l\'**orthocentre**.',
+            'La **bissectrice** d\'un angle le partage en deux angles égaux. Les trois bissectrices se coupent ' +
+              'en $I$, équidistant des trois côtés. C\'est le centre du **cercle inscrit** (point 2) : le ' +
+              'cercle qui touche les trois côtés, à l\'intérieur du triangle.',
+            '**Droite d\'Euler** : $O$, $G$ et $H$ sont alignés, avec $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
+              '(donc $GH=2\\,OG$). Autrement dit, $H=A+B+C-2O$.',
           ],
         },
         {
@@ -406,8 +419,8 @@ export const lieuxGeometriques: ChapterContent = {
             '**Médiane issue de A** : la droite qui passe par $A$ et par le milieu $A\'$ de $[BC]$.',
             '**Médiatrice de [BC]** : normale $\\overrightarrow{BC}$, passe par le milieu de $[BC]$.',
             '**Hauteur issue de A** : normale $\\overrightarrow{BC}$ (le côté opposé !), passe par $A$.',
-            "**G** : moyenne des sommets. **O** : intersection de deux médiatrices. **H** : intersection " +
-              'de deux hauteurs — ou directement $H=A+B+C-2O$ une fois $O$ connu. La troisième droite sert ' +
+            '**G** : moyenne des sommets. **O** : intersection de deux médiatrices. **H** : intersection ' +
+              'de deux hauteurs, ou directement $H=A+B+C-2O$ une fois $O$ connu. La troisième droite sert ' +
               'de vérification.',
           ],
         },
@@ -415,8 +428,9 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'exemple',
           badge: 'G, O, H du triangle A(0 ; 0), B(8 ; 0), C(1 ; 7)',
           formula:
-            "Pour le triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, détermine le centre de gravité $G$, le centre " +
-            "$O$ du cercle circonscrit et l'orthocentre $H$, puis vérifie que $O$, $G$ et $H$ sont alignés.",
+            'Pour le triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, détermine le centre de gravité $G$, le ' +
+              'centre $O$ du cercle circonscrit et l\'orthocentre $H$. Vérifie ensuite que $O$, $G$ et $H$ ' +
+              'sont alignés.',
           steps: [
             { tag: 'G', text: '$G=\\left(\\dfrac{0+8+1}{3}\\,;\\dfrac{0+0+7}{3}\\right)$ $=\\left(3\\,;\\dfrac{7}{3}\\right)$' },
             {
@@ -460,7 +474,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1, y: 1, label: 'H', tone: 'bad', labelPos: 'above' },
             ],
             caption:
-              "triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$ : cercle circonscrit de centre $O(4\\,;3)$ et de rayon 5 ; $O$, $G\\left(3\\,;\\frac{7}{3}\\right)$ et $H(1\\,;1)$ sur la droite d'Euler (en vert)",
+              'triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$ : cercle circonscrit de centre $O(4\\,;3)$ et de ' +
+                'rayon 5 ; $O$, $G\\left(3\\,;\\frac{7}{3}\\right)$ et $H(1\\,;1)$ sur la droite d\'Euler (en vert)',
           },
         },
         {
@@ -470,9 +485,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Soit $G=\\dfrac{A+B+C}{3}$ (coordonnées) et $A\'=\\dfrac{B+C}{2}$ le milieu de $[BC]$. Le point ' +
-                "situé aux deux tiers de $[AA']$ en partant de $A$ est $A+\\dfrac{2}{3}(A'-A)$ — **un point d'un " +
-                'segment, repéré par une fraction de sa longueur**.',
+                'Prends $G=\\dfrac{A+B+C}{3}$ (coordonnées) et $A\'=\\dfrac{B+C}{2}$, le milieu de $[BC]$. Le ' +
+                  'point situé aux deux tiers de $[AA\']$, en partant de $A$, est $A+\\dfrac{2}{3}(A\'-A)$. Règle ' +
+                  'utilisée : **un point d\'un segment, repéré par une fraction de sa longueur**.',
             },
             {
               kind: 'para',
@@ -483,9 +498,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "L'expression $\\dfrac{A+B+C}{3}$ ne change pas quand on échange les noms des sommets : le même " +
-                'calcul place $G$ sur la médiane issue de $B$ et sur celle issue de $C$. Les trois médianes ' +
-                'passent donc par $G$ — **elles sont concourantes**.',
+                'L\'expression $\\dfrac{A+B+C}{3}$ ne change pas quand on échange les noms des sommets. Le même ' +
+                  'calcul place donc $G$ sur la médiane issue de $B$ et sur celle issue de $C$. Les trois médianes ' +
+                  'passent donc par $G$ : **elles sont concourantes**.',
             },
           ],
         },
@@ -496,9 +511,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Repère orthonormé choisi : origine au milieu de $[AB]$, axe des abscisses sur $(AB)$, ' +
-                "donc $A(-a\\,;0)$ et $B(a\\,;0)$ avec $a>0$ — ce choix ne restreint rien (§ 3). La médiatrice " +
-                'de $[AB]$ est alors l\'axe des ordonnées, $x=0$.',
+                'Repère orthonormé choisi : origine au milieu de $[AB]$, axe des abscisses sur $(AB)$. Donc ' +
+                  '$A(-a\\,;0)$ et $B(a\\,;0)$ avec $a>0$. Ce choix ne fait rien perdre (point 3). La médiatrice ' +
+                  'de $[AB]$ est alors l\'axe des ordonnées, $x=0$.',
             },
             {
               kind: 'para',
@@ -509,9 +524,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Chaque étape est une **équivalence** : tout point équidistant de $A$ et de $B$ est sur la " +
-                'médiatrice, **et** tout point de la médiatrice est équidistant de $A$ et de $B$ (réciproque). ' +
-                "C'est le modèle de toute démonstration de lieu (§ 4).",
+                'Chaque étape est une **équivalence** : elle marche dans les deux sens. Tout point équidistant ' +
+                  'de $A$ et de $B$ est sur la médiatrice. **Et** tout point de la médiatrice est équidistant ' +
+                  'de $A$ et de $B$ (réciproque). C\'est le modèle de toute démonstration de lieu (point 4).',
             },
           ],
         },
@@ -522,22 +537,22 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les médiatrices de $[AB]$ et de $[AC]$ sont perpendiculaires à $(AB)$ et à $(AC)$, qui ne ' +
-                'sont pas parallèles ($A$, $B$, $C$ non alignés) : elles se coupent en un point $O$ — **deux ' +
-                'droites de normales non parallèles sont sécantes**.',
+                'Les médiatrices de $[AB]$ et de $[AC]$ sont perpendiculaires à $(AB)$ et à $(AC)$. Ces deux ' +
+                  'côtés ne sont pas parallèles ($A$, $B$, $C$ non alignés). Les deux médiatrices se coupent ' +
+                  'donc en un point $O$. Règle utilisée : **deux droites de normales non parallèles sont sécantes**.',
             },
             {
               kind: 'para',
               text:
-                '$O$ est sur la médiatrice de $[AB]$, donc $OA=OB$ ; il est sur celle de $[AC]$, donc $OA=OC$ ' +
-                '— **démonstration précédente, sens direct**. Donc $OB=OC$.',
+                '$O$ est sur la médiatrice de $[AB]$, donc $OA=OB$. Il est sur celle de $[AC]$, donc $OA=OC$. ' +
+                  'Règle utilisée : **démonstration précédente, sens direct**. Donc $OB=OC$.',
             },
             {
               kind: 'para',
               text:
-                '$OB=OC$ : $O$ est équidistant de $B$ et de $C$, donc sur la médiatrice de $[BC]$ — ' +
-                '**démonstration précédente, réciproque**. Les trois médiatrices passent par $O$, et ' +
-                '$OA=OB=OC$ : le cercle de centre $O$ passant par $A$ passe aussi par $B$ et $C$.',
+                '$OB=OC$ : $O$ est équidistant de $B$ et de $C$, donc il est sur la médiatrice de $[BC]$. Règle ' +
+                  'utilisée : **démonstration précédente, réciproque**. Les trois médiatrices passent par $O$, ' +
+                  'et $OA=OB=OC$. Le cercle de centre $O$ qui passe par $A$ passe donc aussi par $B$ et $C$.',
             },
           ],
         },
@@ -549,15 +564,15 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Repère orthonormé choisi : axe des abscisses sur $(AB)$, axe des ordonnées sur la hauteur ' +
-                'issue de $C$ ; donc $A(a\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$ avec $a\\neq b$ et $c\\neq0$. Tout ' +
-                'triangle peut être placé ainsi : **le repère ne perd pas la généralité**.',
+                  'issue de $C$. Donc $A(a\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$ avec $a\\neq b$ et $c\\neq0$. Tout triangle ' +
+                  'peut être placé ainsi : **le repère ne fait rien perdre** (on dit qu\'il ne perd pas la généralité).',
             },
             {
               kind: 'para',
               text:
                 'Hauteur issue de $C$ : $x=0$. Hauteur issue de $A$ : normale $\\overrightarrow{BC}=(-b\\,;c)$, ' +
-                'donc $-b(x-a)+cy=0$. Hauteur issue de $B$ : normale $\\overrightarrow{AC}=(-a\\,;c)$, donc ' +
-                '$-a(x-b)+cy=0$ — **une normale et un point**.',
+                  'donc $-b(x-a)+cy=0$. Hauteur issue de $B$ : normale $\\overrightarrow{AC}=(-a\\,;c)$, donc $-a(x-b)+cy=0$. ' +
+                  'Règle utilisée : **une normale et un point**.',
             },
             {
               kind: 'para',
@@ -601,9 +616,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ : les vecteurs sont colinéaires, donc $O$, $G$, $H$ ' +
-                'sont alignés, avec $OH=3\\,OG$ et $GH=2\\,OG$. Si $O=G$, alors $H=O$ aussi : les trois points ' +
-                'sont confondus (triangle équilatéral).',
+                '$\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ : les vecteurs sont colinéaires (même direction). ' +
+                  'Donc $O$, $G$, $H$ sont alignés, avec $OH=3\\,OG$ et $GH=2\\,OG$. Si $O=G$, alors $H=O$ aussi ' +
+                  ': les trois points sont confondus (triangle équilatéral).',
             },
           ],
         },
@@ -611,9 +626,10 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Où sont O et H ? Trois cas à connaître',
           text:
-            '**Triangle équilatéral** : $G$, $O$, $H$ et $I$ sont confondus. **Triangle rectangle** : $H$ est ' +
-            "le sommet de l'angle droit et $O$ le milieu de l'hypoténuse. **Triangle obtusangle** : $O$ et $H$ " +
-            'sont **à l\'extérieur** du triangle — seul $G$ (et $I$) restent toujours à l\'intérieur.',
+            '**Triangle équilatéral** : $G$, $O$, $H$ et $I$ sont confondus. **Triangle rectangle** : $H$ ' +
+              'est le sommet de l\'angle droit. $O$ est le milieu de l\'hypoténuse (le côté opposé à l\'angle ' +
+              'droit). **Triangle obtusangle** (un angle plus grand que 90°) : $O$ et $H$ sont **à l\'extérieur** ' +
+              'du triangle. Seuls $G$ et $I$ restent toujours à l\'intérieur.',
         },
         {
           kind: 'illustrationGroup',
@@ -656,7 +672,8 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 2, y: 6, label: 'H', tone: 'bad', labelPos: 'right' },
                 { x: 4, y: -2, label: 'O', tone: 'accent', labelPos: 'right' },
               ],
-              caption: 'triangle obtusangle en $C$ : les hauteurs (en rouge) se coupent en $H(2\\,;6)$, les médiatrices en $O(4\\,;-2)$, tous deux hors du triangle',
+              caption: 'triangle obtusangle en $C$ : les hauteurs (en rouge) se coupent en $H(2\\,;6)$, les médiatrices ' +
+                         'en $O(4\\,;-2)$, hors du triangle',
             },
           ],
         },
@@ -664,18 +681,18 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — hauteur et médiatrice ont la même normale',
           text:
-            'La hauteur issue de $A$ et la médiatrice de $[BC]$ ont toutes les deux pour normale ' +
-            "$\\overrightarrow{BC}$ — c'est le côté qui sert de **normale**, jamais de vecteur directeur. " +
-            'Ce qui les distingue, c\'est le point par lequel elles passent : $A$ pour la hauteur, le milieu ' +
-            "de $[BC]$ pour la médiatrice. Et $O$ n'est **pas** la moyenne des sommets : c'est $G$.",
+            'La hauteur issue de $A$ et la médiatrice de $[BC]$ ont toutes les deux pour normale $\\overrightarrow{BC}$. ' +
+              'Le côté sert de **normale**, jamais de vecteur directeur. Ce qui les distingue, c\'est le point ' +
+              'par lequel elles passent. La hauteur passe par $A$, la médiatrice par le milieu de $[BC]$. ' +
+              'Et $O$ n\'est **pas** la moyenne des sommets : c\'est $G$.',
         },
         { kind: 'subheading', text: 'Pour aller plus loin — le cercle des neuf points' },
         {
           kind: 'definition',
           items: [
             'Les milieux des trois côtés, les pieds des trois hauteurs et les milieux de $[AH]$, $[BH]$, ' +
-              '$[CH]$ sont sur un même cercle : le **cercle des neuf points**, de centre $N$, milieu de ' +
-              '$[OH]$, et de rayon $\\dfrac{R}{2}$, la moitié du rayon du cercle circonscrit.',
+              '$[CH]$ sont sur un même cercle. C\'est le **cercle des neuf points**. Son centre $N$ est le ' +
+              'milieu de $[OH]$. Son rayon vaut $\\dfrac{R}{2}$, la moitié du rayon du cercle circonscrit.',
           ],
         },
         {
@@ -708,7 +725,9 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1, y: 4, tone: 'ink' },
             ],
             caption:
-              'même triangle : milieux des côtés (verts), pieds des hauteurs (rouges), milieux de $[AH]$, $[BH]$, $[CH]$ (sans couleur) sur le cercle de centre $N(2{,}5\\,;2)$, milieu de $[OH]$, et de rayon $2{,}5=\\frac{R}{2}$',
+              'même triangle : milieux des côtés (verts), pieds des hauteurs (rouges), milieux de $[AH]$, ' +
+                '$[BH]$, $[CH]$ (sans couleur). Ils sont sur le cercle de centre $N(2{,}5\\,;2)$, milieu de ' +
+                '$[OH]$, et de rayon $2{,}5=\\frac{R}{2}$',
           },
         },
         {
@@ -725,11 +744,10 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les trois points liés au sommet $C$ : le pied de la hauteur $(0\\,;0)$, le milieu de $[AB]$ ' +
-                '$\\left(\\dfrac{a+b}{2}\\,;0\\right)$ et le milieu de $[CH]$ $\\left(0\\,;\\dfrac{c^2-ab}{2c}\\right)$. ' +
-                'Chacun est à la distance $\\rho$ de $N$, avec ' +
-                '$\\rho^2=\\left(\\dfrac{a+b}{4}\\right)^2+\\left(\\dfrac{c^2-ab}{4c}\\right)^2$ — **un seul calcul de ' +
-                'distance par point**.',
+                'Voici les trois points liés au sommet $C$. Le pied de la hauteur : $(0\\,;0)$. Le milieu de ' +
+                  '$[AB]$ : $\\left(\\dfrac{a+b}{2}\\,;0\\right)$. Le milieu de $[CH]$ : $\\left(0\\,;\\dfrac{c^2-ab}{2c}\\right)$. ' +
+                  'Chacun est à la distance $\\rho$ de $N$, avec $\\rho^2=\\left(\\dfrac{a+b}{4}\\right)^2+\\left(\\dfrac{c^2-ab}{4c}\\right)^2$. ' +
+                  'Règle utilisée : **un seul calcul de distance par point**.',
             },
             {
               kind: 'para',
@@ -741,9 +759,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "$N$ (milieu de $[OH]$) et $\\dfrac{R}{2}$ ne dépendent pas du sommet qui a servi à choisir le " +
-                'repère : le même calcul, fait à partir de $A$ puis de $B$, place leurs trois points sur ' +
-                '**le même** cercle. Les neuf points sont donc cocycliques.',
+                '$N$ (milieu de $[OH]$) et $\\dfrac{R}{2}$ ne dépendent pas du sommet qui a servi à choisir ' +
+                  'le repère. Le même calcul, fait à partir de $A$ puis de $B$, place leurs trois points sur ' +
+                  '**le même** cercle. Les neuf points sont donc cocycliques : ils sont sur un même cercle.',
             },
           ],
         },
@@ -751,36 +769,37 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'historique',
           titre: "Une droite, puis un cercle à neuf points",
           text:
-            "En **1765**, **Leonhard Euler** démontre que le centre de gravité, l'orthocentre et le centre du " +
-            'cercle circonscrit de tout triangle sont alignés (mémoire publié en 1767) — la droite porte ' +
-            "aujourd'hui son nom. En **1821**, **Charles-Julien Brianchon** et **Jean-Victor Poncelet** " +
-            'publient que les milieux des côtés et les pieds des hauteurs sont sur un même cercle ; en ' +
-            '**1822**, **Karl Wilhelm Feuerbach** montre que ce cercle est tangent au cercle inscrit et aux ' +
-            'trois cercles exinscrits. Le nom de « cercle des neuf points » est dû à **Olry Terquem**, en ' +
-            '**1842**. Plus de deux mille ans après Euclide, le triangle avait encore des secrets.',
+            'En **1765**, **Leonhard Euler** démontre que trois points de tout triangle sont alignés. Ce ' +
+              'sont le centre de gravité, l\'orthocentre et le centre du cercle circonscrit. Son mémoire est ' +
+              'publié en 1767, et la droite porte aujourd\'hui son nom. En **1821**, **Charles-Julien Brianchon** ' +
+              'et **Jean-Victor Poncelet** publient un résultat. Les milieux des côtés et les pieds des hauteurs ' +
+              'sont sur un même cercle. En **1822**, **Karl Wilhelm Feuerbach** montre que ce cercle est ' +
+              'tangent au cercle inscrit et aux trois cercles exinscrits. Le nom de « cercle des neuf points ' +
+              '» est dû à **Olry Terquem**, en **1842**. Plus de deux mille ans après Euclide, le triangle ' +
+              'avait encore des secrets.',
         },
         {
           kind: 'atelier',
           tag: 'points-remarquables-widget',
           label: 'Manipule toi-même : les points remarquables du triangle',
           caption:
-            'Fais glisser A, B et C. Allume les médianes (G, centre de gravité), les hauteurs (H, ' +
-            'orthocentre), les médiatrices (O, centre du cercle circonscrit), les bissectrices (I, centre ' +
-            'du cercle inscrit). O, G et H restent toujours alignés sur la droite d’Euler, avec GH = 2 × ' +
-            'OG. Essaie les triangles équilatéral (tout est confondu), rectangle (H au sommet de l’angle ' +
-            'droit, O au milieu de l’hypoténuse) et obtus (O et H sortent du triangle), puis le cercle ' +
-            'des neuf points.',
+            'Fais glisser A, B et C. Allume les médianes (G, centre de gravité) et les hauteurs (H, orthocentre). ' +
+              'Allume aussi les médiatrices (O, centre du cercle circonscrit) et les bissectrices (I, centre ' +
+              'du cercle inscrit). O, G et H restent toujours alignés sur la droite d’Euler, avec GH = 2 ' +
+              '× OG. Essaie le triangle équilatéral : tout est confondu. Essaie le triangle rectangle : H ' +
+              'au sommet de l’angle droit, O au milieu de l’hypoténuse. Essaie le triangle obtus : O et H ' +
+              'sortent du triangle. Regarde enfin le cercle des neuf points.',
         },
         { kind: 'subheading', text: 'Retrouver un triangle à partir des milieux de ses côtés' },
         {
           kind: 'methode',
           items: [
-            "Si $A'$, $B'$, $C'$ sont les milieux respectifs de $[BC]$, $[CA]$, $[AB]$, tu " +
-              "retrouves chaque sommet par $A = B'+C'-A'$ (et permutations circulaires pour $B$, $C$) : " +
-              "$A'B'AC'$ est un parallélogramme (théorème des milieux).",
-            'Si l\'on connaît un sommet $A$ et les médianes issues de $B$ et de $C$ : $B$ est sur sa ' +
-              'médiane, et le milieu de $[AB]$ est sur la médiane issue de $C$ — deux équations ' +
-              'linéaires qui donnent $B$ ; de même pour $C$.',
+            'Prends $A\'$, $B\'$, $C\'$, les milieux de $[BC]$, $[CA]$, $[AB]$ (dans cet ordre). Tu retrouves ' +
+              'chaque sommet par $A = B\'+C\'-A\'$, et de même pour $B$ et $C$ en tournant les lettres. Raison ' +
+              ': $A\'B\'AC\'$ est un parallélogramme (théorème des milieux).',
+            'Tu connais un sommet $A$ et les médianes issues de $B$ et de $C$ ? Le point $B$ est sur sa ' +
+              'médiane. Le milieu de $[AB]$ est sur la médiane issue de $C$. Ces deux équations du premier ' +
+              'degré donnent $B$. Fais de même pour $C$.',
           ],
         },
         {
@@ -821,7 +840,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: -1, y: 2, label: "C'", tone: 'accent', labelPos: 'left' },
             ],
             caption:
-              "triangle $ABC$ retrouvé à partir de ses 3 milieux : le parallélogramme $A'B'AC'$ (teinté) traduit $A=B'+C'-A'$",
+              'triangle $ABC$ retrouvé à partir de ses 3 milieux : le parallélogramme $A\'B\'AC\'$ (teinté) ' +
+                'traduit $A=B\'+C\'-A\'$',
           },
         },
         { kind: 'subheading', text: "Point d'une bissectrice — théorème de la bissectrice" },
@@ -829,16 +849,16 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'intuition',
           label: "Ce que fait vraiment une bissectrice",
           text:
-            "Un point sur la bissectrice d'un angle est à **égale distance** des deux côtés de " +
-            'cet angle — imagine-toi pile au milieu entre deux murs qui se referment sur toi, à ' +
-            "la même distance des deux. C'est cette égalité de distance, appliquée aux deux " +
-            "côtés issus de $B$, qui fixe la position exacte du point $I$ sur $[AC]$.",
+            'Un point sur la bissectrice d\'un angle est à **égale distance** des deux côtés de cet angle. ' +
+              'Imagine-toi pile au milieu entre deux murs qui se referment sur toi : tu es à la même distance ' +
+              'des deux. Cette égalité de distance, pour les deux côtés issus de $B$, fixe la place exacte ' +
+              'du point $I$ sur $[AC]$.',
         },
         {
           kind: 'definition',
           items: [
-            'La bissectrice issue de $B$ coupe le côté opposé $[AC]$ en un point $I$ tel que ' +
-              '$\\dfrac{AI}{IC} = \\dfrac{AB}{BC}$ — jamais au milieu de $[AC]$, sauf si le triangle est isocèle en $B$ !',
+            'La bissectrice issue de $B$ coupe le côté opposé $[AC]$ en un point $I$ tel que $\\dfrac{AI}{IC} = \\dfrac{AB}{BC}$. ' +
+              'Ce point n\'est jamais au milieu de $[AC]$, sauf si le triangle est isocèle en $B$ !',
             '$I = \\dfrac{BC \\times A + AB \\times C}{AB+BC}$',
           ],
         },
@@ -876,7 +896,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 0, y: 4, label: 'C', tone: 'ink', labelPos: 'left' },
               { x: 4 / 3, y: 4, label: 'I', tone: 'accent', labelPos: 'above' },
             ],
-            caption: "triangle $ABC$ : la bissectrice issue de $B$ partage l'angle en deux angles égaux et coupe $[AC]$ en $I$, avec $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$",
+            caption: 'triangle $ABC$ : la bissectrice issue de $B$ partage l\'angle en deux angles égaux. Elle coupe ' +
+                       '$[AC]$ en $I$, avec $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$',
           },
         },
         {
@@ -886,17 +907,17 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les triangles $ABI$ et $CBI$ ont la même hauteur issue de $B$ (la distance de $B$ à la ' +
-                'droite $(AC)$) : $\\dfrac{\\text{aire}(ABI)}{\\text{aire}(CBI)}=\\dfrac{AI}{IC}$ — **même hauteur, ' +
-                'les aires sont dans le rapport des bases**.',
+                'Les triangles $ABI$ et $CBI$ ont la même hauteur issue de $B$ : la distance de $B$ à la droite ' +
+                  '$(AC)$. Donc $\\dfrac{\\text{aire}(ABI)}{\\text{aire}(CBI)}=\\dfrac{AI}{IC}$. Règle utilisée : ' +
+                  '**même hauteur, donc les aires sont dans le rapport des bases**.',
             },
             {
               kind: 'para',
               text:
-                '$I$ est sur la bissectrice issue de $B$, donc à la même distance $\\delta$ des droites ' +
-                '$(BA)$ et $(BC)$. En prenant $[AB]$ et $[BC]$ comme bases : $\\text{aire}(ABI)=\\dfrac{AB\\cdot\\delta}{2}$ ' +
-                'et $\\text{aire}(CBI)=\\dfrac{BC\\cdot\\delta}{2}$ — **un point de la bissectrice est équidistant des ' +
-                'deux côtés**.',
+                '$I$ est sur la bissectrice issue de $B$. Il est donc à la même distance $\\delta$ des droites ' +
+                  '$(BA)$ et $(BC)$. Prends $[AB]$ et $[BC]$ comme bases : $\\text{aire}(ABI)=\\dfrac{AB\\cdot\\delta}{2}$ ' +
+                  'et $\\text{aire}(CBI)=\\dfrac{BC\\cdot\\delta}{2}$. Règle utilisée : **un point de la bissectrice ' +
+                  'est équidistant des deux côtés**.',
             },
             {
               kind: 'para',
@@ -910,24 +931,24 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — bissectrice ≠ médiane',
           text:
-            'Prendre le milieu de $[AC]$ — soit $\\left(\\dfrac{3}{2}\\,;4\\right)$ — à la place de ' +
-            '$I=\\left(\\dfrac{4}{3}\\,;4\\right)$, c\'est confondre la bissectrice avec la médiane ! Ces deux droites ' +
-            'ne coïncident que si le triangle est isocèle en $B$ (ici $AB=5 \\neq 4=BC$, donc jamais).',
+            'Prendre le milieu de $[AC]$, soit $\\left(\\dfrac{3}{2}\\,;4\\right)$, à la place de $I=\\left(\\dfrac{4}{3}\\,;4\\right)$ ' +
+              ': c\'est confondre la bissectrice avec la médiane ! Ces deux droites ne sont la même que si ' +
+              'le triangle est isocèle en $B$. Ici $AB=5 \\neq 4=BC$ : ce n\'est pas le cas.',
         },
         {
           kind: 'historique',
           titre: 'Des règles vieilles de 2300 ans',
           text:
-            "La bissectrice d'un angle, le milieu et la perpendiculaire d'un segment, les cercles inscrit " +
-            "et circonscrit d'un triangle : ces constructions ne datent pas de la géométrie analytique — " +
-            "elles figurent déjà, démontrées à la règle et au compas, dans les Éléments d'**Euclide**, " +
-            'rédigés vers 300 avant J.-C. à Alexandrie. Le centre de gravité, lui, vient d\'**Archimède** ' +
-            '(De l\'équilibre des plans, IIIe siècle avant J.-C.), et la concourance des hauteurs est absente ' +
-            "des Éléments. Euclide ne connaissait ni coordonnées ni équations : chaque propriété s'y " +
-            "démontre par un raisonnement purement géométrique, à partir d'un petit nombre d'axiomes. Ce " +
-            "que la géométrie analytique t'apporte, c'est un outil différent pour retrouver les mêmes " +
-            'résultats — pas une nouvelle géométrie, mais une nouvelle façon, souvent bien plus rapide, ' +
-            'de la calculer.',
+            'Ces constructions sont très anciennes : la bissectrice d\'un angle, le milieu et la perpendiculaire ' +
+              'd\'un segment. Et aussi les cercles inscrit et circonscrit d\'un triangle. Elles sont déjà dans ' +
+              'les Éléments d\'**Euclide**, écrits vers 300 avant J.-C. à Alexandrie. Elles y sont démontrées ' +
+              'à la règle et au compas. Le centre de gravité, lui, vient d\'**Archimède** (De l\'équilibre ' +
+              'des plans, IIIe siècle avant J.-C.). Le fait que les trois hauteurs se coupent en un même ' +
+              'point n\'est pas dans les Éléments. Euclide ne connaissait ni coordonnées ni équations. Chaque ' +
+              'propriété s\'y démontre par un raisonnement géométrique, à partir de quelques vérités de départ ' +
+              '(les axiomes). La géométrie analytique t\'apporte un autre outil pour retrouver les mêmes résultats. ' +
+              'Ce n\'est pas une nouvelle géométrie, mais une nouvelle façon de la calculer, souvent bien ' +
+              'plus rapide.',
           image: {
             src: '/images/historique/euclid.jpg',
             alt: "Détail de L'École d'Athènes représentant Euclide",
@@ -941,12 +962,12 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            "Aire d'un triangle à partir de deux vecteurs : $\\text{aire}(ABC)=\\dfrac{1}{2}\\,|x_{AB}\\,y_{AC}-y_{AB}\\,x_{AC}|$ " +
-              '(base $AB$ multipliée par la distance de $C$ à $(AB)$, divisée par 2).',
+            'Aire d\'un triangle à partir de deux vecteurs : $\\text{aire}(ABC)=\\dfrac{1}{2}\\,|x_{AB}\\,y_{AC}-y_{AB}\\,x_{AC}|$. ' +
+              'C\'est la base $AB$, multipliée par la distance de $C$ à $(AB)$, puis divisée par 2.',
             'Si $C(t)=P_0+t\\,\\vec{u}$ parcourt une droite $d$, on obtient $\\text{aire}=\\dfrac{1}{2}|K+Mt|$, avec ' +
               '$K=x_{AB}\\,y_{AP_0}-y_{AB}\\,x_{AP_0}$ et $M=x_{AB}\\,y_{u}-y_{AB}\\,x_{u}$.',
-            "Aire $=k$ ⟺ $|K+Mt|=2k$ ⟺ $K+Mt=2k$ **ou** $K+Mt=-2k$. Si $d$ n'est pas parallèle à $(AB)$ " +
-              "($M\\neq0$) et $k>0$, il y a **deux** solutions, situées de part et d'autre de $(AB)$.",
+            'Aire $=k$ ⟺ $|K+Mt|=2k$ ⟺ $K+Mt=2k$ **ou** $K+Mt=-2k$. Si $d$ n\'est pas parallèle à $(AB)$ ' +
+              '($M\\neq0$) et si $k>0$, il y a **deux** solutions. Elles sont de part et d\'autre de $(AB)$.',
           ],
         },
         {
@@ -986,38 +1007,39 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 3, y: 1, tone: 'good' },
               { x: 3.35, y: 1.5, label: 'I', tone: 'good', node: false, labelPos: 'right' },
             ],
-            caption: 'deux positions $C_1$ et $C_2$ sur $d \\equiv x=3$ donnant chacune une aire de 6, symétriques par rapport au point $I(3\\,;1)$ où $d$ coupe $(AB)$',
+            caption: 'deux positions $C_1$ et $C_2$ sur $d \\equiv x=3$ donnent chacune une aire de 6. Elles sont ' +
+                       'symétriques par rapport au point $I(3\\,;1)$ où $d$ coupe $(AB)$',
           },
         },
         {
           kind: 'attention',
           label: "Piège classique — ne garder qu'une seule solution",
           text:
-            'Répondre uniquement $C(3\\,;4)$ oublie que $C(3\\,;-2)$ convient tout autant ! Les deux solutions ' +
-            '$t=\\dfrac{\\pm2k-K}{M}$ encadrent $t_0=-\\dfrac{K}{M}$, qui donne le point $I$ où $d$ coupe $(AB)$ ' +
-            "(aire nulle) : elles sont **symétriques par rapport au point** $I$. Elles ne sont symétriques " +
-            "par rapport à la droite $(AB)$ que si $d \\perp (AB)$, comme ici. Si $d$ est parallèle à $(AB)$, " +
-            "l'aire est constante : tous les points de $d$ conviennent, ou aucun.",
+            'Répondre seulement $C(3\\,;4)$ oublie que $C(3\\,;-2)$ convient tout autant ! Les deux solutions ' +
+              '$t=\\dfrac{\\pm2k-K}{M}$ sont de part et d\'autre de $t_0=-\\dfrac{K}{M}$. Cette valeur donne ' +
+              'le point $I$ où $d$ coupe $(AB)$ (aire nulle). Les deux solutions sont donc **symétriques ' +
+              'par rapport au point** $I$. Elles ne sont symétriques par rapport à la droite $(AB)$ que si ' +
+              '$d \\perp (AB)$, comme ici. Si $d$ est parallèle à $(AB)$, l\'aire ne change pas : tous les ' +
+              'points de $d$ conviennent, ou aucun.',
         },
         {
           kind: 'atelier',
           tag: 'aire-variable-widget',
           label: 'Manipule toi-même : l’aire variable',
           caption:
-            'A(1 ; 1) et B(5 ; 1) sont fixes, C glisse sur une droite d. En bas, l’aire du triangle ABC ' +
-            'en fonction de t : un V, ½|K + Mt|. La droite « aire = k » coupe le V en deux points : deux ' +
-            'positions C₁ et C₂, symétriques par rapport au point I où d coupe (AB). Elles ne sont ' +
-            'symétriques par rapport à la droite (AB) que si d est perpendiculaire à (AB) : choisis « d ' +
-            'oblique » pour le voir. Essaie aussi k = 0, une droite qui passe par A, et une parallèle à ' +
-            '(AB).',
+            'A(1 ; 1) et B(5 ; 1) sont fixes, C glisse sur une droite d. En bas : l’aire du triangle ABC ' +
+              'en fonction de t, un V, ½|K + Mt|. La droite « aire = k » coupe le V en deux points. Ce sont ' +
+              'deux positions C₁ et C₂, symétriques par rapport au point I où d coupe (AB). Elles ne sont ' +
+              'symétriques par rapport à la droite (AB) que si d est perpendiculaire à (AB). Choisis « d ' +
+              'oblique » pour le voir. Essaie aussi k = 0, une droite qui passe par A, et une parallèle à ' +
+              '(AB).',
         },
         { kind: 'subheading', text: "Symétrique d'un point par rapport à une droite" },
         {
           kind: 'definition',
           items: [
-            "Le symétrique $Q$ d'un point $P$ par rapport à une droite $d$ vérifie $Q=2H-P$, où " +
-              '$H$ est le pied de la perpendiculaire abaissée de $P$ sur $d$ : $H$ est alors le ' +
-              'milieu de $[PQ]$.',
+            'Le symétrique $Q$ d\'un point $P$ par rapport à une droite $d$ vérifie $Q=2H-P$. Ici, $H$ est ' +
+              'le pied de la perpendiculaire menée de $P$ à $d$. Le point $H$ est alors le milieu de $[PQ]$.',
           ],
         },
         {
@@ -1049,34 +1071,35 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 4.6, y: -2.2, label: 'Q', tone: 'accent', labelPos: 'right' },
             ],
             caption:
-              'symétrique $Q$ du point $P$ par rapport à la droite $(AB)$ : $H$, pied de la perpendiculaire, est le milieu de $[PQ]$',
+              'symétrique $Q$ du point $P$ par rapport à la droite $(AB)$ : $H$, pied de la perpendiculaire, ' +
+                'est le milieu de $[PQ]$',
           },
         },
         {
           kind: 'astuce',
           text:
-            "Même si $A$, $B$, $P$ ont des coordonnées entières, $H$ a pour dénominateur $a^2+b^2$ (avec " +
-            "$(a\\,;b)$ la normale de $(AB)$) — égal à 1 seulement dans des cas très particuliers. " +
-            "Ne t'étonne jamais d'un résultat fractionnaire ici, et n'arrondis jamais avant la " +
-            'fin du calcul !',
+            'Même si $A$, $B$, $P$ ont des coordonnées entières, $H$ a pour dénominateur $a^2+b^2$, où ' +
+              '$(a\\,;b)$ est la normale de $(AB)$. Ce nombre vaut 1 seulement dans des cas très particuliers. ' +
+              'Ne t\'étonne donc jamais d\'un résultat en fraction ici, et n\'arrondis jamais avant la fin du ' +
+              'calcul !',
         },
         { kind: 'subheading', text: 'Trois constructions qui reviennent souvent' },
         {
           kind: 'methode',
           items: [
-            '**Droites passant par** $P$ **et équidistantes de** $A$ **et de** $B$ : ce sont les droites parallèles à ' +
-              '$(AB)$ ou qui passent par le milieu de $[AB]$. Si $P$ n\'est pas sur $(AB)$, il y en a deux — la ' +
-              'parallèle à $(AB)$ passant par $P$, et la droite qui passe par $P$ et par le milieu de $[AB]$ ; on ' +
-              "oublie souvent la parallèle. Si $P$ est sur $(AB)$ sans en être le milieu, ces deux droites sont " +
-              '$(AB)$ elle-même : une seule droite. Si $P$ est le milieu de $[AB]$, toute droite passant par $P$ ' +
-              'convient : une infinité.',
-            "**Carré** : la rotation de 90° envoie $\\vec{v}=(x\\,;y)$ sur $(-y\\,;x)$. Si $O$ est le centre et " +
-              '$\\vec{v}=\\overrightarrow{OA}$, les sommets sont $O+\\vec{v}$, $O+\\text{rot}(\\vec{v})$, $O-\\vec{v}$, ' +
-              '$O-\\text{rot}(\\vec{v})$ ; le centre est aussi le pied de la perpendiculaire menée d\'un sommet à ' +
-              "la diagonale qui ne le contient pas.",
-            '**Rayon réfléchi** par un miroir $d$ : le rayon issu de $P$ frappe $d$ en $M$ et repart comme s\'il ' +
-              'venait du symétrique $P\'$ de $P$ par rapport à $d$. Le rayon réfléchi est donc porté par la ' +
-              "droite $(P'M)$ (angle d'incidence = angle de réflexion).",
+            '**Droites passant par** $P$ **et équidistantes de** $A$ **et de** $B$. Ce sont les droites ' +
+              'parallèles à $(AB)$, ou qui passent par le milieu de $[AB]$. Si $P$ n\'est pas sur $(AB)$, ' +
+              'il y en a deux. La première est la parallèle à $(AB)$ passant par $P$ : on l\'oublie souvent ' +
+              '! La seconde est la droite qui passe par $P$ et par le milieu de $[AB]$. Si $P$ est sur $(AB)$ ' +
+              'sans en être le milieu, ces deux droites sont $(AB)$ elle-même : une seule droite. Si $P$ ' +
+              'est le milieu de $[AB]$, toute droite passant par $P$ convient : une infinité.',
+            '**Carré** : la rotation de 90° envoie $\\vec{v}=(x\\,;y)$ sur $(-y\\,;x)$. Si $O$ est le centre ' +
+              'et $\\vec{v}=\\overrightarrow{OA}$, les sommets sont $O+\\vec{v}$, $O+\\text{rot}(\\vec{v})$, $O-\\vec{v}$, ' +
+              '$O-\\text{rot}(\\vec{v})$. Le centre est aussi le pied de la perpendiculaire menée d\'un sommet ' +
+              'à la diagonale qui ne le contient pas.',
+            '**Rayon réfléchi** par un miroir $d$ : le rayon issu de $P$ frappe $d$ en $M$. Il repart comme ' +
+              's\'il venait du symétrique $P\'$ de $P$ par rapport à $d$. Le rayon réfléchi est donc porté ' +
+              'par la droite $(P\'M)$. L\'angle d\'arrivée (incidence) est égal à l\'angle de départ (réflexion).',
           ],
         },
         {
@@ -1103,7 +1126,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 4, y: 0, label: 'M', tone: 'ink', labelPos: 'below' },
               { x: 8, y: 0.4, label: 'd', tone: 'ink', node: false, labelPos: 'above' },
             ],
-            caption: "rayon issu de $P$, réfléchi en $M$ par le miroir $d$ : il repart dans le prolongement de $[P'M]$, $P'$ étant le symétrique de $P$",
+            caption: 'rayon issu de $P$, réfléchi en $M$ par le miroir $d$. Il repart dans le prolongement de $[P\'M]$ ' +
+                       '; $P\'$ est le symétrique de $P$',
           },
         },
         {
@@ -1119,7 +1143,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: "Points remarquables et droite d'Euler",
           generatorId: '6gen124',
           description: [
-            "Calcule le centre de gravité, une médiatrice et une hauteur en forme implicite, le centre du cercle circonscrit et l'orthocentre d'un triangle, puis le centre du cercle des neuf points sur la droite d'Euler.",
+            'Calcule le centre de gravité d\'un triangle, une médiatrice et une hauteur en forme implicite. ' +
+              'Calcule aussi le centre du cercle circonscrit et l\'orthocentre. Puis trouve le centre du cercle ' +
+              'des neuf points sur la droite d\'Euler.',
           ],
           chantier: '6e-6h',
           whereLabel: "6e (6h) → « 124. Points remarquables et droite d'Euler »",
@@ -1135,8 +1161,10 @@ export const lieuxGeometriques: ChapterContent = {
       titreCourt: "Cercles",
       partie: "Le triangle et le cercle en coordonnées",
       essentiel: [
-        "$x^2+y^2+Dx+Ey+F=0$ : centre $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$, rayon $\\sqrt{\\dfrac{D^2}{4}+\\dfrac{E^2}{4}-F}$ ; avec $m(x^2+y^2)$, on obtient un cercle, un point ou le vide.",
-        "Cercle par 2 points et un rayon : deux centres si $2r>AB$, un si $2r=AB$, aucun si $2r<AB$ ; l'incentre vaut $\\dfrac{aA+bB+cC}{a+b+c}$.",
+        '$x^2+y^2+Dx+Ey+F=0$ : centre $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$, rayon $\\sqrt{\\dfrac{D^2}{4}+\\dfrac{E^2}{4}-F}$. ' +
+          'Avec $m(x^2+y^2)$, on obtient un cercle, un point ou le vide.',
+        'Cercle par 2 points et un rayon : deux centres si $2r>AB$, un si $2r=AB$, aucun si $2r<AB$. ' +
+          'L\'incentre vaut $\\dfrac{aA+bB+cC}{a+b+c}$.',
         "Tangentes depuis $P$ extérieur : droite $a(x-x_P)+b(y-y_P)=0$ et $\\mathrm{dist}(O\\,;d)=r$, verticale comprise ; $PT=\\sqrt{OP^2-r^2}$.",
       ],
       enTroisPhrases: [
@@ -1155,34 +1183,33 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un cercle se manipule sous deux formes : la forme générale (utile quand le centre ' +
-            "est encore inconnu) et la forme centre-rayon. Les grands classiques de cette section " +
-            '— cercle par 3 points, par 2 points et un rayon, cercle qui découpe une corde donnée, ' +
-            "cercles inscrit et exinscrits d'un triangle, tangentes depuis un point extérieur — s'y " +
-            'ramènent tous.',
+            'Un cercle s\'écrit sous deux formes. La forme générale est utile quand le centre est encore ' +
+              'inconnu ; l\'autre est la forme centre-rayon. Les grands classiques de ce point s\'y ramènent ' +
+              'tous. Cercle par 3 points, par 2 points et un rayon, cercle qui découpe une corde donnée. ' +
+              'Il y a aussi les cercles inscrit et exinscrits d\'un triangle, et les tangentes menées d\'un ' +
+              'point extérieur.',
         },
         {
           kind: 'intuition',
           label: 'Le cercle, le lieu le plus simple qui soit',
           text:
-            "Reprends l'image du parc : tout le monde qui se tient exactement à 5 mètres d'un " +
-            "arbre dessine un cercle autour de lui. C'est le lieu géométrique le plus simple qui " +
-            "existe — l'ensemble de tous les points à une distance fixe (le rayon) d'un point " +
-            "fixe (le centre), comme une corde tendue autour d'un piquet planté au centre. Toute " +
-            "cette section n'est que la version algébrique de cette même idée.",
+            'Reprends l\'image du parc : les personnes qui se tiennent à 5 mètres d\'un arbre dessinent un ' +
+              'cercle autour de lui. C\'est le lieu géométrique le plus simple. C\'est l\'ensemble des points ' +
+              'à une distance fixe (le rayon) d\'un point fixe (le centre). Pense à une corde tendue autour ' +
+              'd\'un piquet planté au centre. Tout ce point n\'est que la version algébrique de cette idée.',
         },
         {
           kind: 'definition',
           label: "Deux formes d'équation",
           items: [
-            "Un cercle s'écrit soit sous forme **générale** $x^2+y^2+Dx+Ey+F=0$ (utile tant que " +
-              'le centre est encore inconnu), soit sous forme **centre-rayon** $(x-x_0)^2+(y-y_0)^2=r^2$ ' +
-              'une fois $D$, $E$, $F$ connus : centre $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$, rayon ' +
-              '$\\sqrt{\\dfrac{D^2}{4}+\\dfrac{E^2}{4}-F}$.',
-            'Une équation $m(x^2+y^2)+Dx+Ey+F=0$ ($m\\neq0$) se divise d\'abord par $m$, puis on complète ' +
-              'les carrés : $\\left(x+\\dfrac{D}{2m}\\right)^2+\\left(y+\\dfrac{E}{2m}\\right)^2=\\rho$ avec ' +
-              '$\\rho=\\dfrac{D^2+E^2}{4m^2}-\\dfrac{F}{m}$. Si $\\rho>0$ : un **cercle** de rayon $\\sqrt{\\rho}$ ; si ' +
-              '$\\rho=0$ : un seul **point** ; si $\\rho<0$ : l\'ensemble est **vide**.',
+            'Un cercle s\'écrit sous forme **générale** $x^2+y^2+Dx+Ey+F=0$, utile tant que le centre est ' +
+              'encore inconnu. Une fois $D$, $E$, $F$ connus, il s\'écrit sous forme **centre-rayon** $(x-x_0)^2+(y-y_0)^2=r^2$. ' +
+              'Centre $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$, rayon $\\sqrt{\\dfrac{D^2}{4}+\\dfrac{E^2}{4}-F}$.',
+            'Une équation $m(x^2+y^2)+Dx+Ey+F=0$ ($m\\neq0$) se divise d\'abord par $m$. Puis on complète ' +
+              'les carrés : on regroupe les termes en x, puis en y, pour faire apparaître des carrés. On ' +
+              'obtient $\\left(x+\\dfrac{D}{2m}\\right)^2+\\left(y+\\dfrac{E}{2m}\\right)^2=\\rho$ avec $\\rho=\\dfrac{D^2+E^2}{4m^2}-\\dfrac{F}{m}$. ' +
+              'Si $\\rho>0$ : un **cercle** de rayon $\\sqrt{\\rho}$ ; si $\\rho=0$ : un seul **point** ; si ' +
+              '$\\rho<0$ : l\'ensemble est **vide**.',
           ],
         },
         {
@@ -1196,8 +1223,8 @@ export const lieuxGeometriques: ChapterContent = {
           result: {
             tag: 'nature',
             text:
-              '$\\rho=0$ : l\'ensemble est le seul point $(2\\,;-1)$ — pas un cercle. Avec $+12$ au lieu de ' +
-              '$+10$, on obtiendrait $(x-2)^2+(y+1)^2=-1$ : ensemble vide.',
+              '$\\rho=0$ : l\'ensemble est le seul point $(2\\,;-1)$, pas un cercle. Avec $+12$ au lieu de $+10$, ' +
+                'on obtiendrait $(x-2)^2+(y+1)^2=-1$ : ensemble vide.',
           },
         },
         {
@@ -1205,19 +1232,19 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'cercle-equation-widget',
           label: 'Manipule toi-même : centre, rayon et équation',
           caption:
-            'Rappel de 4e. Règle le centre et le rayon, et regarde la forme générale x² + y² + Dx + Ey + ' +
-            'F = 0 se développer. Ou pars de D, E et F, et complète les carrés pour retrouver le centre ' +
-            '(−D/2 ; −E/2) et le rayon : si D²/4 + E²/4 − F est négatif, ce n’est pas un cercle (aucun ' +
-            'point) ; s’il est nul, un seul point.',
+            'Rappel de 4e. Règle le centre et le rayon, et regarde la forme générale x² + y² + Dx + Ey ' +
+              '+ F = 0 se développer. Ou pars de D, E et F, et complète les carrés pour retrouver le centre ' +
+              '(−D/2 ; −E/2) et le rayon. Si D²/4 + E²/4 − F est négatif, ce n’est pas un cercle (aucun point). ' +
+              'S’il est nul, c’est un seul point.',
         },
         { kind: 'subheading', text: 'Cercle passant par 3 points' },
         {
           kind: 'methode',
           items: [
-            'Substitue chaque point dans $x^2+y^2+Dx+Ey+F=0$ : tu obtiens un système **linéaire** ' +
-              'de 3 équations en $(D\\,;E\\,;F)$ — le terme $x^2+y^2$ de chaque point est un nombre ' +
-              'connu, à passer au second membre. Trois points non alignés déterminent toujours un ' +
-              'unique cercle : son centre est le point de concours des médiatrices (§ 1).',
+            'Remplace chaque point dans $x^2+y^2+Dx+Ey+F=0$ : tu obtiens un système de 3 équations du **premier ' +
+              'degré** en $(D\\,;E\\,;F)$. Pour chaque point, le terme $x^2+y^2$ est un nombre connu : passe-le ' +
+              'du côté droit de l\'égalité. Trois points non alignés donnent toujours un seul cercle. Son ' +
+              'centre est le point de concours des médiatrices (point 1).',
           ],
         },
         {
@@ -1243,7 +1270,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 2, y: -1, label: 'centre', tone: 'accent', labelPos: 'below' },
             ],
             caption:
-              "cercle de centre $(2\\,;-1)$ et de rayon 5 passant par $A(5\\,;3)$, $B(-3\\,;-1)$ et $C(2\\,;-6)$ — trois points non alignés déterminent toujours un unique cercle",
+              'cercle de centre $(2\\,;-1)$ et de rayon 5 passant par $A(5\\,;3)$, $B(-3\\,;-1)$ et $C(2\\,;-6)$. ' +
+                'Trois points non alignés donnent toujours un seul cercle',
           },
         },
         {
@@ -1251,27 +1279,27 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'triangle-deformable-widget',
           label: 'Manipule toi-même : le cercle par trois points',
           caption:
-            'Rappel de 4e. Fais glisser les sommets : le cercle qui passe par les trois points (le cercle ' +
-            'circonscrit au triangle) existe toujours tant que le triangle n’est pas aplati. Son diamètre ' +
-            'vaut a / sin Â = b / sin B̂ = c / sin Ĉ (loi des sinus). Quand les trois points s’alignent ' +
-            'presque, le cercle devient immense : trois points alignés n’ont pas de cercle.',
+            'Rappel de 4e. Fais glisser les sommets. Le cercle qui passe par les trois points (le cercle ' +
+              'circonscrit) existe tant que le triangle n’est pas aplati. Son diamètre vaut a / sin Â = b ' +
+              '/ sin B̂ = c / sin Ĉ (loi des sinus). Quand les trois points s’alignent presque, le cercle ' +
+              'devient immense : trois points alignés n’ont pas de cercle.',
         },
         { kind: 'subheading', text: 'Cercle passant par 2 points, rayon donné' },
         {
           kind: 'intuition',
           label: 'Pourquoi le centre est-il sur la médiatrice ?',
           text:
-            "La médiatrice de $[AB]$, c'est l'ensemble de tous les points à **égale distance** de " +
-            "$A$ et de $B$ (§ 1). Le centre d'un cercle passant par $A$ et $B$ doit être à cette même " +
-            'distance (le rayon) des deux points : il est donc forcément sur cette médiatrice.',
+            'La médiatrice de $[AB]$ est l\'ensemble de tous les points à **égale distance** de $A$ et de ' +
+              '$B$ (point 1). Le centre d\'un cercle qui passe par $A$ et $B$ est à la même distance (le rayon) ' +
+              'des deux points. Il est donc forcément sur cette médiatrice.',
         },
         {
           kind: 'methode',
           items: [
-            'Le centre est forcément sur la **médiatrice** de $[AB]$. Impose la distance $r$ ' +
-              'depuis un point de cette médiatrice : tu obtiens une équation du second degré.',
-            'Trois cas : **deux centres**, symétriques par rapport à $(AB)$, si $2r>AB$ ; **un seul** ' +
-              '(le milieu de $[AB]$) si $2r=AB$ ; **aucun** si $2r<AB$.',
+            'Le centre est forcément sur la **médiatrice** de $[AB]$. Impose la distance $r$ depuis un ' +
+              'point de cette médiatrice. Tu obtiens une équation du second degré.',
+            'Trois cas. Si $2r>AB$ : **deux centres**, symétriques par rapport à $(AB)$. Si $2r=AB$ : **un ' +
+              'seul** centre, le milieu de $[AB]$. Si $2r<AB$ : **aucun** centre.',
           ],
         },
         {
@@ -1301,26 +1329,27 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 3, y: 4, label: 'centre₁', tone: 'accent', labelPos: 'right' },
               { x: 3, y: -4, label: 'centre₂', tone: 'good', labelPos: 'right' },
             ],
-            caption: '2 cercles de rayon 5 passant par $A$ et $B$, de centres $(3\\,;4)$ et $(3\\,;-4)$, symétriques par rapport à $(AB)$',
+            caption: '2 cercles de rayon 5 passant par $A$ et $B$, de centres $(3\\,;4)$ et $(3\\,;-4)$, symétriques ' +
+                       'par rapport à $(AB)$',
           },
         },
         {
           kind: 'attention',
           label: "Piège classique — n'en retenir qu'un seul",
           text:
-            'Quand $2r>AB$, ne donner que le centre $(3\\,;4)$ oublie que $(3\\,;-4)$ répond tout aussi bien ' +
-            'à la question ! Sauf précision supplémentaire dans l\'énoncé (ex. « au-dessus de $(AB)$ »), ' +
-            'donne les deux solutions — et vérifie d\'abord, en comparant $2r$ à $AB$, combien il y en a.',
+            'Quand $2r>AB$, ne donner que le centre $(3\\,;4)$ oublie que $(3\\,;-4)$ répond aussi à la question ' +
+              '! Donne les deux solutions, sauf si l\'énoncé précise autre chose (par exemple « au-dessus ' +
+              'de $(AB)$ »). Et vérifie d\'abord combien il y en a, en comparant $2r$ à $AB$.',
         },
         {
           kind: 'atelier',
           tag: 'cercles-deux-points-widget',
           label: 'Manipule toi-même : cercles de rayon r par deux points',
           caption:
-            'Fais glisser A et B, règle le rayon r. Le centre est à distance r de A et de B : c’est un ' +
-            'point commun aux cercles de centres A et B et de rayon r (pointillés), donc un point de la ' +
-            'médiatrice de [AB]. Compare 2r à AB : deux centres si 2r > AB, un seul (le milieu) si ' +
-            '2r = AB, aucun si 2r < AB. « Exemple du cours » : A(0 ; 0), B(6 ; 0), r = 5.',
+            'Fais glisser A et B, règle le rayon r. Le centre est à distance r de A et de B. C’est donc ' +
+              'un point commun aux cercles de centres A et B et de rayon r (pointillés). C’est aussi un point ' +
+              'de la médiatrice de [AB]. Compare 2r à AB : deux centres si 2r > AB, un seul (le milieu) si ' +
+              '2r = AB, aucun si 2r < AB. « Exemple du cours » : A(0 ; 0), B(6 ; 0), r = 5.',
         },
         {
           kind: 'application',
@@ -1341,10 +1370,9 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 0, y: 3, label: 'P', tone: 'good', labelPos: 'right' },
               ],
               caption:
-                "Deux antennes A et B captent le signal avec le même retard : le " +
-                "téléphone P est à égale distance de A et de B, donc forcément quelque " +
-                "part sur la médiatrice de [AB] (en pointillés) — sans savoir encore où " +
-                "exactement sur cette droite.",
+                'Deux antennes A et B captent le signal avec le même retard. Le téléphone P est donc à égale ' +
+                  'distance de A et de B. Il est forcément sur la médiatrice de [AB] (en pointillés), mais on ' +
+                  'ne sait pas encore où sur cette droite.',
             },
             {
               kind: 'vectorPlane',
@@ -1361,21 +1389,19 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 0, y: 0.875, label: 'téléphone', tone: 'good', labelPos: 'left' },
               ],
               caption:
-                "Une troisième antenne C ajoute une troisième médiatrice : son " +
-                "intersection avec la première isole un point UNIQUE — toutes les " +
-                "antennes sont à égale distance de ce point (même cercle en fond).",
+                'Une troisième antenne C ajoute une troisième médiatrice. Son intersection avec la première ' +
+                  'donne un seul point. Toutes les antennes sont à égale distance de ce point (même cercle en ' +
+                  'fond).',
             },
           ],
           text:
-            'Quand un technicien doit localiser un défaut sur une ligne (électrique, ' +
-            'téléphonique, fibre optique) à partir de deux points de mesure A et B équidistants ' +
-            'du défaut, il sait immédiatement que ce défaut se trouve quelque part sur la ' +
-            'médiatrice de [AB] — exactement le raisonnement que tu viens de faire pour trouver ' +
-            'le centre d\'un cercle. En téléphonie mobile, le même principe sert à localiser un ' +
-            "téléphone : si deux antennes relais reçoivent son signal avec un retard identique, " +
-            "l'appareil se trouve forcément sur la médiatrice qui sépare les deux antennes. " +
-            "Ajouter une troisième antenne, avec une troisième médiatrice, suffit alors à isoler " +
-            'un point unique — la position du téléphone.',
+            'Un technicien cherche une panne sur une ligne (électrique, téléphonique, fibre optique). Il ' +
+              'a deux points de mesure A et B, à égale distance de la panne. Il sait tout de suite que la ' +
+              'panne est quelque part sur la médiatrice de [AB]. C\'est le raisonnement que tu viens de faire ' +
+              'pour trouver le centre d\'un cercle. En téléphonie mobile, le même principe sert à situer un ' +
+              'téléphone. Deux antennes relais reçoivent son signal avec le même retard ? L\'appareil est ' +
+              'alors sur la médiatrice entre les deux antennes. Une troisième antenne ajoute une troisième ' +
+              'médiatrice. Cela suffit pour trouver un seul point : la position du téléphone.',
           domaines: ['Télécommunications', 'Ingénierie'],
           image: {
             src: '/images/application/cell-tower.jpg',
@@ -1387,15 +1413,15 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            '**Deux points et une droite qui porte le centre** : le centre est à l\'intersection de la ' +
-              'médiatrice de $[AB]$ et de la droite donnée (un seul point si elles ne sont pas parallèles).',
-            '**Tangent à l\'axe des abscisses en** $(b\\,;0)$ **et passant par** $A$ : le centre est sur la ' +
-              "perpendiculaire à l'axe en ce point, donc $(b\\,;r)$ si $y_A>0$ ; la condition $\\Omega A=r$ donne " +
-              '$(b-x_A)^2+(r-y_A)^2=r^2$, où $r^2$ disparaît : $r=\\dfrac{(b-x_A)^2+y_A^2}{2y_A}$. Même idée ' +
-              "pour l'axe des ordonnées, en échangeant les rôles de $x$ et de $y$.",
-            '**Corde de longueur** $L$ **sur une droite** $d$ : la perpendiculaire menée du centre $\\Omega$ à $d$ ' +
-              'coupe la corde en son milieu, donc (Pythagore) $r^2=\\delta^2+\\left(\\dfrac{L}{2}\\right)^2$ avec ' +
-              '$\\delta=\\mathrm{dist}(\\Omega\\,;d)$.',
+            '**Deux points et une droite qui porte le centre**. Le centre est à l\'intersection de la médiatrice ' +
+              'de $[AB]$ et de la droite donnée. Il y a un seul point si ces deux droites ne sont pas parallèles.',
+            '**Tangent à l\'axe des abscisses en** $(b\\,;0)$ **et passant par** $A$. Le centre est sur la ' +
+              'perpendiculaire à l\'axe en ce point. Le centre est donc $(b\\,;r)$ si $y_A>0$. La condition ' +
+              '$\\Omega A=r$ donne $(b-x_A)^2+(r-y_A)^2=r^2$. Le terme $r^2$ disparaît des deux côtés : $r=\\dfrac{(b-x_A)^2+y_A^2}{2y_A}$. ' +
+              'Pour l\'axe des ordonnées, c\'est la même idée en échangeant les rôles de $x$ et de $y$.',
+            '**Corde de longueur** $L$ **sur une droite** $d$ : une corde est un segment qui joint deux ' +
+              'points du cercle. La perpendiculaire menée du centre $\\Omega$ à $d$ coupe la corde en son ' +
+              'milieu. Donc, par Pythagore, $r^2=\\delta^2+\\left(\\dfrac{L}{2}\\right)^2$ avec $\\delta=\\mathrm{dist}(\\Omega\\,;d)$.',
           ],
         },
         {
@@ -1447,14 +1473,15 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'definition',
           items: [
-            'Avec $a=BC$, $b=CA$, $c=AB$ (les côtés **opposés** à chaque sommet), le centre du ' +
-              "cercle inscrit (l'incentre) est le point de concours des bissectrices : " +
-              'incentre $=\\dfrac{aA+bB+cC}{a+b+c}$, rayon $=\\dfrac{\\text{aire}}{\\text{demi-périmètre}}$.',
-            'Trois droites qui forment un triangle ont **quatre** cercles tangents : le cercle inscrit et ' +
-              'trois cercles **exinscrits**, chacun tangent à un côté et aux prolongements des deux autres. ' +
-              "Le centre de l'exinscrit opposé à $A$ est $J_A=\\dfrac{-aA+bB+cC}{-a+b+c}$ (bissectrice intérieure " +
-              'en $A$, extérieures en $B$ et $C$), et son rayon vaut $\\dfrac{\\text{aire}}{p-a}$, avec $p$ le ' +
-              'demi-périmètre.',
+            'On note $a=BC$, $b=CA$, $c=AB$ : chaque côté est **opposé** au sommet de même lettre. Le centre ' +
+              'du cercle inscrit s\'appelle l\'incentre. C\'est le point de concours des bissectrices : incentre ' +
+              '$=\\dfrac{aA+bB+cC}{a+b+c}$. Et pour son rayon : rayon $=\\dfrac{\\text{aire}}{\\text{demi-périmètre}}$ ' +
+              '(le demi-périmètre est la moitié du périmètre).',
+            'Trois droites qui forment un triangle ont **quatre** cercles tangents : le cercle inscrit ' +
+              'et trois cercles **exinscrits**. Un cercle exinscrit touche un côté et les prolongements des ' +
+              'deux autres, à l\'extérieur du triangle. Le centre de l\'exinscrit opposé à $A$ est $J_A=\\dfrac{-aA+bB+cC}{-a+b+c}$. ' +
+              'Il est sur la bissectrice intérieure en $A$ et sur les bissectrices extérieures en $B$ et ' +
+              '$C$. Son rayon vaut $\\dfrac{\\text{aire}}{p-a}$, où $p$ est le demi-périmètre.',
           ],
         },
         {
@@ -1468,8 +1495,8 @@ export const lieuxGeometriques: ChapterContent = {
           result: {
             tag: 'rayon',
             text:
-              'aire $=6$, demi-périmètre $=6$, donc rayon $=1$ ; l\'exinscrit opposé à $A$ a pour centre ' +
-              '$\\dfrac{(12\\,;12)}{2}=(6\\,;6)$ et pour rayon $\\dfrac{6}{6-5}=6$',
+              'aire $=6$, demi-périmètre $=6$, donc rayon $=1$. L\'exinscrit opposé à $A$ a pour centre $\\dfrac{(12\\,;12)}{2}=(6\\,;6)$ ' +
+                'et pour rayon $\\dfrac{6}{6-5}=6$',
           },
         },
         {
@@ -1500,27 +1527,27 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'La bissectrice issue de $A$ coupe $[BC]$ en $I_A$ tel que $\\dfrac{BI_A}{I_AC}=\\dfrac{AB}{AC}=\\dfrac{c}{b}$, ' +
-                'donc $I_A=\\dfrac{bB+cC}{b+c}$ — **théorème de la bissectrice (§ 1)**.',
+                  'donc $I_A=\\dfrac{bB+cC}{b+c}$. Règle utilisée : **théorème de la bissectrice (point 1)**.',
             },
             {
               kind: 'para',
               text:
-                'Le point $I=\\dfrac{aA+bB+cC}{a+b+c}$ s\'écrit $I=\\dfrac{a\\,A+(b+c)\\,I_A}{a+(b+c)}$ : c\'est une ' +
-                'moyenne pondérée de $A$ et de $I_A$, à coefficients positifs, donc un point du segment $[AI_A]$ ' +
-                '— **le point est donc sur la bissectrice issue de** $A$.',
+                'Le point $I=\\dfrac{aA+bB+cC}{a+b+c}$ s\'écrit aussi $I=\\dfrac{a\\,A+(b+c)\\,I_A}{a+(b+c)}$. C\'est ' +
+                  'une moyenne pondérée de $A$ et de $I_A$, avec des poids positifs. C\'est donc un point du segment ' +
+                  '$[AI_A]$. Conclusion : **le point est donc sur la bissectrice issue de** $A$.',
             },
             {
               kind: 'para',
               text:
-                "L'expression de $I$ est la même quand on échange les rôles des sommets (et des côtés opposés) : " +
-                '$I$ est aussi sur les bissectrices issues de $B$ et de $C$.',
+                'L\'expression de $I$ reste la même quand on échange les rôles des sommets (et des côtés opposés). ' +
+                  'Le point $I$ est donc aussi sur les bissectrices issues de $B$ et de $C$.',
             },
             {
               kind: 'para',
               text:
-                'Sur la bissectrice issue de $A$, $I$ est équidistant de $(AB)$ et de $(AC)$ ; sur celle issue de ' +
-                "$B$, de $(BA)$ et de $(BC)$. Il est donc à la même distance $r$ des trois côtés : c'est le centre " +
-                'du cercle inscrit, de rayon $r$.',
+                'Sur la bissectrice issue de $A$, $I$ est équidistant de $(AB)$ et de $(AC)$. Sur celle issue ' +
+                  'de $B$, il est équidistant de $(BA)$ et de $(BC)$. Il est donc à la même distance $r$ des ' +
+                  'trois côtés. C\'est le centre du cercle inscrit, de rayon $r$.',
             },
           ],
         },
@@ -1528,9 +1555,10 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — incentre ≠ centre de gravité',
           text:
-            '$\\dfrac{A+B+C}{3}=\\left(1\\,;\\dfrac{4}{3}\\right)$, c\'est le **centre de gravité** — pas l\'incentre ! ' +
-            "L'incentre pondère chaque sommet par le côté opposé ($a$, $b$, $c$) : une moyenne pondérée, " +
-            'jamais une moyenne simple. Les deux points ne coïncident que pour un triangle équilatéral.',
+            '$\\dfrac{A+B+C}{3}=\\left(1\\,;\\dfrac{4}{3}\\right)$, c\'est le **centre de gravité**, pas l\'incentre ' +
+              '! L\'incentre donne à chaque sommet un poids : le côté opposé ($a$, $b$, $c$). C\'est une moyenne ' +
+              'pondérée, jamais une moyenne simple. Les deux points ne sont confondus que pour un triangle ' +
+              'équilatéral.',
         },
         {
           kind: 'illustration',
@@ -1551,39 +1579,43 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1, y: 4 / 3, label: 'G', tone: 'good', labelPos: 'above' },
             ],
             caption:
-              "l'incentre $I(1\\,;1)$ (moyenne pondérée par les côtés opposés) et le centre de gravité $G\\left(1\\,;\\dfrac{4}{3}\\right)$ (moyenne simple) sont deux points distincts",
+              'l\'incentre $I(1\\,;1)$ (moyenne pondérée par les côtés opposés) et le centre de gravité $G\\left(1\\,;\\dfrac{4}{3}\\right)$ ' +
+                '(moyenne simple) sont deux points différents',
           },
         },
         { kind: 'subheading', text: 'Droite et cercle : position relative, tangente en un point' },
         {
           kind: 'methode',
           items: [
-            'Pour un cercle de centre $\\Omega$ et de rayon $r$ et une droite $d$, compare $\\delta=\\mathrm{dist}(\\Omega\\,;d)$ ' +
-              'à $r$ : $\\delta>r$ → aucun point commun ; $\\delta=r$ → un seul (la droite est **tangente**) ; ' +
-              '$\\delta<r$ → deux points (droite **sécante**).',
-            'La **tangente** en un point $T$ du cercle est perpendiculaire au rayon $[\\Omega T]$ : elle a pour ' +
-              'normale $\\overrightarrow{\\Omega T}$, donc pour équation $(x_T-x_\\Omega)(x-x_T)$ $+(y_T-y_\\Omega)(y-y_T)=0$.',
+            'Prends un cercle de centre $\\Omega$ et de rayon $r$, et une droite $d$. Compare $\\delta=\\mathrm{dist}(\\Omega\\,;d)$ ' +
+              'à $r$. $\\delta>r$ → aucun point commun. $\\delta=r$ → un seul point : la droite est **tangente**. ' +
+              '$\\delta<r$ → deux points : la droite est **sécante**.',
+            'La **tangente** en un point $T$ du cercle est la droite qui touche le cercle en ce seul point. ' +
+              'Elle est perpendiculaire au rayon $[\\Omega T]$. Elle a donc pour normale $\\overrightarrow{\\Omega T}$, ' +
+              'et pour équation $(x_T-x_\\Omega)(x-x_T)$ $+(y_T-y_\\Omega)(y-y_T)=0$.',
           ],
         },
         { kind: 'subheading', text: "Tangentes à un cercle depuis un point extérieur" },
         {
           kind: 'methode',
           items: [
-            'Pour un cercle de centre $O$ et de rayon $r$, et un point $P$ : **aucune** tangente si $P$ est ' +
-              "intérieur ($OP<r$), **une** si $P$ est sur le cercle, **exactement deux** si $P$ est extérieur ($OP>r$).",
-            'Méthode : écris une droite générique par $P$ sous la forme $a(x-x_P)+b(y-y_P)=0$, puis ' +
-              'impose $\\mathrm{dist}(O\\,;d)=r$. Cette condition donne une équation du second degré en $a$ et $b$ ' +
-              '(homogène) : ses deux solutions, à un facteur près, sont les deux tangentes.',
-            "Pas de $y=mx+p$ : cette écriture oublie la droite verticale $x=x_P$, qui peut être l'une des " +
-              'deux tangentes. Le cas $b=0$ est examiné à part dans la forme implicite.',
+            'Prends un cercle de centre $O$ et de rayon $r$, et un point $P$. Si $P$ est intérieur ($OP<r$) ' +
+              ': **aucune** tangente. Si $P$ est sur le cercle : **une** tangente. Si $P$ est extérieur ($OP>r$) ' +
+              ': **exactement deux** tangentes.',
+            'Méthode : écris une droite qui passe par $P$ sous la forme $a(x-x_P)+b(y-y_P)=0$, puis impose ' +
+              '$\\mathrm{dist}(O\\,;d)=r$. Cette condition donne une équation du second degré en $a$ et $b$, ' +
+              'sans terme seul (elle est homogène). Ses deux solutions, à un facteur près, sont les deux ' +
+              'tangentes.',
+            'Pas de $y=mx+p$ : cette écriture oublie la droite verticale $x=x_P$, qui peut être une des ' +
+              'deux tangentes. Avec la forme implicite, on examine à part le cas $b=0$.',
           ],
         },
         {
           kind: 'astuce',
           text:
-            'Par Pythagore dans le triangle $OTP$ rectangle en $T$ ($T$ = point de contact) : ' +
-            '$PT=\\sqrt{OP^2-r^2}$, la même longueur pour les deux tangentes. Utile pour vérifier un résultat, ' +
-            'ou pour répondre directement si seule la longueur est demandée.',
+            'Par Pythagore dans le triangle $OTP$ rectangle en $T$ ($T$ = point de contact) : $PT=\\sqrt{OP^2-r^2}$. ' +
+              'C\'est la même longueur pour les deux tangentes. C\'est utile pour vérifier un résultat, ou ' +
+              'pour répondre vite si on ne demande que la longueur.',
         },
         {
           kind: 'exemple',
@@ -1599,8 +1631,9 @@ export const lieuxGeometriques: ChapterContent = {
           result: {
             tag: 'tangentes',
             text:
-              '$12x+5y-65=0$ et $12x-5y+65=0$ ; points de contact $T_1\\left(-\\dfrac{60}{13}\\,;\\dfrac{25}{13}\\right)$ et $T_2\\left(\\dfrac{60}{13}\\,;\\dfrac{25}{13}\\right)$ ' +
-              "(pieds des perpendiculaires menées de $O$) ; $PT=\\sqrt{13^2-5^2}=12$",
+              '$12x-5y+65=0$ et $12x+5y-65=0$, dans cet ordre. Points de contact : $T_1\\left(-\\dfrac{60}{13}\\,;\\dfrac{25}{13}\\right)$ ' +
+                'et $T_2\\left(\\dfrac{60}{13}\\,;\\dfrac{25}{13}\\right)$ (pieds des perpendiculaires menées de ' +
+                '$O$). Longueur : $PT=\\sqrt{13^2-5^2}=12$',
           },
         },
         {
@@ -1626,7 +1659,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 60 / 13, y: 25 / 13, label: 'T₂', tone: 'ink', labelPos: 'right' },
             ],
             caption:
-              'depuis $P(0\\,;13)$, deux tangentes au cercle de centre $O$ et de rayon 5, perpendiculaires aux rayons $[OT_1]$ et $[OT_2]$ — $PT_1=PT_2=12$',
+              'depuis $P(0\\,;13)$, deux tangentes au cercle de centre $O$ et de rayon 5, perpendiculaires ' +
+                'aux rayons $[OT_1]$ et $[OT_2]$ : $PT_1=PT_2=12$',
           },
         },
         {
@@ -1640,7 +1674,7 @@ export const lieuxGeometriques: ChapterContent = {
           ],
           result: {
             tag: 'tangentes',
-            text: '$x=5$ et $8x+15y-85=0$ ; $PT=\\sqrt{34-25}=3$ — avec $y=mx+p$, on aurait perdu $x=5$',
+            text: '$x=5$ et $8x+15y-85=0$ ; $PT=\\sqrt{34-25}=3$. Avec $y=mx+p$, on aurait perdu $x=5$',
           },
         },
         {
@@ -1669,8 +1703,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Soit $T$ un point de contact d\'une tangente menée par $P$. La tangente en $T$ est perpendiculaire ' +
-                'au rayon $[OT]$ — **propriété de la tangente** : le triangle $OTP$ est rectangle en $T$.',
+                'Prends $T$, un point de contact d\'une tangente menée par $P$. La tangente en $T$ est perpendiculaire ' +
+                  'au rayon $[OT]$. Règle utilisée : **propriété de la tangente**. Le triangle $OTP$ est donc ' +
+                  'rectangle en $T$.',
             },
             {
               kind: 'para',
@@ -1681,8 +1716,8 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Ce calcul ne dépend que de $OP$ et de $r$ : les deux tangentes menées par $P$ ont la même ' +
-                'longueur, $PT_1=PT_2$.',
+                'Ce calcul ne dépend que de $OP$ et de $r$. Les deux tangentes menées par $P$ ont donc la même ' +
+                  'longueur : $PT_1=PT_2$.',
             },
           ],
         },
@@ -1691,29 +1726,29 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'tangentes-point-widget',
           label: 'Manipule toi-même : tangentes menées par un point',
           caption:
-            'Fais glisser P autour du cercle x² + y² = 25 : aucune tangente si P est intérieur, une ' +
-            'seule s’il est sur le cercle, deux s’il est extérieur. Comme le cours, l’atelier écrit une ' +
-            'droite quelconque par P sous forme implicite (verticale comprise) et impose dist(O ; d) = 5. Essaie ' +
-            'P(5 ; 3) : b = 0 est solution, la tangente verticale x = 5 apparaît. Compare PT à ' +
-            '√(OP² − r²).',
+            'Fais glisser P autour du cercle x² + y² = 25. Aucune tangente si P est intérieur, une s’il ' +
+              'est sur le cercle, deux s’il est extérieur. Comme le cours, l’atelier écrit n’importe quelle ' +
+              'droite par P sous forme implicite (verticale comprise). Puis il impose dist(O ; d) = 5. Essaie ' +
+              'P(5 ; 3) : b = 0 est solution, la tangente verticale x = 5 apparaît. Compare PT à √(OP² − ' +
+              'r²).',
         },
         {
           kind: 'atelier',
           tag: 'droite-cercle-widget',
           label: 'Manipule toi-même : droite et cercle',
           caption:
-            'Rappel de 4e. La droite est écrite ici y = mx + p (ou x = k si elle est verticale), comme ' +
-            'dans l’exemple des tangentes ci-dessus. En remplaçant y dans l’équation du cercle, on ' +
-            'obtient une équation du second degré : Δ < 0, aucun point commun ; Δ = 0, la droite est ' +
-            'tangente ; Δ > 0, deux points. Cherche les valeurs de p qui rendent la droite tangente.',
+            'Rappel de 4e. Ici, la droite est écrite y = mx + p, ou x = k si elle est verticale. C’est ' +
+              'comme dans l’exemple des tangentes ci-dessus. En remplaçant y dans l’équation du cercle, on ' +
+              'obtient une équation du second degré. Si Δ < 0 : aucun point commun. Si Δ = 0 : la droite ' +
+              'est tangente. Si Δ > 0 : deux points. Cherche les valeurs de p qui rendent la droite tangente.',
         },
         {
           kind: 'entrainement',
           title: 'Cercles',
           generatorId: '6gen55',
           description: [
-            'Construis un cercle par 3 points, par 2 points et un rayon donné, le cercle inscrit à ' +
-              'un triangle, ou les tangentes depuis un point extérieur.',
+            'Construis un cercle par 3 points, ou par 2 points et un rayon donné. Construis aussi le cercle ' +
+              'inscrit à un triangle, ou les tangentes menées d\'un point extérieur.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 55. Cercles »',
@@ -1723,7 +1758,8 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Reconnaître droites, points et cercles remarquables',
           generatorId: '6gen125',
           description: [
-            'Sur une figure codée, nomme la droite, le point ou le cercle remarquable tracé, puis la propriété qui le caractérise (point de concours, distances égales, centre).',
+            'Sur une figure codée, nomme la droite, le point ou le cercle remarquable tracé. Donne ensuite ' +
+              'la propriété qui le caractérise : point de concours, distances égales, centre.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 125. Reconnaître droites, points et cercles remarquables »',
@@ -1733,7 +1769,8 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Tangentes et position relative droite–cercle',
           generatorId: '6gen126',
           description: [
-            "Droite sécante, tangente ou extérieure à un cercle (distance au centre), tangente en un point du cercle, tangentes issues d'un point extérieur — la verticale comprise — et longueur PT.",
+            'Droite sécante, tangente ou extérieure à un cercle (distance au centre). Tangente en un point ' +
+              'du cercle. Tangentes menées d\'un point extérieur, la verticale comprise, et longueur PT.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 126. Tangentes et position relative droite–cercle »',
@@ -1749,8 +1786,10 @@ export const lieuxGeometriques: ChapterContent = {
       titreCourt: "Démontrer en coordonnées",
       partie: "Démontrer et traduire",
       essentiel: [
-        "Démontrer par la géométrie analytique : repère adapté, paramètres génériques (des lettres), traduire la propriété en une égalité, développer les deux membres.",
-        "Un repère est adapté s'il ne perd pas la généralité : pour un triangle quelconque, $B(a\\,;0)$ et $C(a\\,;c)$ imposent un angle droit — à éviter.",
+        'Démontrer par la géométrie analytique : choisis un repère adapté et des paramètres (des lettres). ' +
+          'Traduis la propriété en une égalité, puis développe les deux côtés.',
+        'Un repère est adapté s\'il ne fait rien perdre (il ne perd pas la généralité). Pour n\'importe ' +
+          'quel triangle, $B(a\\,;0)$ et $C(a\\,;c)$ imposent un angle droit : à éviter.',
       ],
       enTroisPhrases: [
         'On démontre une propriété de géométrie par des calculs dans un repère.',
@@ -1758,49 +1797,49 @@ export const lieuxGeometriques: ChapterContent = {
         'Le repère ne doit rien ajouter, par exemple un angle droit qui n\'existe pas.',
       ],
       cartes: [
-        { question: "Pourquoi un exemple numérique ne démontre-t-il rien ?", reponse: "Il ne vérifie la propriété que pour une figure ; des lettres couvrent tous les cas." },
+        { question: "Pourquoi un exemple numérique ne démontre-t-il rien ?", reponse: 'Il ne vérifie la propriété que pour une figure. Des lettres couvrent tous les cas.' },
         { question: "Quel repère choisir pour un parallélogramme $ABCD$ ?", reponse: "$A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, puis $C=B+D-A$." },
-        { question: "$P$ et $Q$ sont les milieux de $[AB]$ et de $[BC]$. Que vaut $\\overrightarrow{PQ}$ ?", reponse: "$\\dfrac{1}{2}\\overrightarrow{AC}$ — d'où le parallélogramme de Varignon." },
+        { question: "$P$ et $Q$ sont les milieux de $[AB]$ et de $[BC]$. Que vaut $\\overrightarrow{PQ}$ ?", reponse: '$\\dfrac{1}{2}\\overrightarrow{AC}$, d\'où le parallélogramme de Varignon.' },
       ],
       blocks: [
         { kind: 'video', title: 'Démontrer par la géométrie analytique (la vidéo traite aussi le début des lieux)', youtubeId: 'zBLg2ppOiN4' },
         {
           kind: 'para',
           text:
-            "Au § 1, tu as déjà démontré par le calcul que les hauteurs d'un triangle sont concourantes et " +
-            "que $O$, $G$, $H$ sont alignés. Cette section dégage la méthode commune à toutes ces " +
-            'démonstrations, et l\'applique à quatre propriétés classiques du parallélogramme, du ' +
-            'quadrilatère, du triangle rectangle et du cercle.',
+            'Au point 1, tu as déjà démontré deux propriétés par le calcul. Les hauteurs d\'un triangle ' +
+              'sont concourantes, et $O$, $G$, $H$ sont alignés. Ce point donne la méthode commune à toutes ' +
+              'ces démonstrations. Il l\'applique ensuite à quatre propriétés connues : du parallélogramme, ' +
+              'du quadrilatère, du triangle rectangle et du cercle.',
         },
         {
           kind: 'methode',
           label: 'Méthode en 4 étapes',
           items: [
-            "Choisis un repère **adapté** à la figure — souvent un sommet à l'origine et un côté " +
-              'sur un axe, pour simplifier les calculs sans perdre en généralité.',
-            'Traduis les données en coordonnées avec des **paramètres génériques** (des lettres, ' +
-              "jamais des nombres fixés). Une propriété prouvée pour des lettres vaut pour tous " +
-              "les cas particuliers — un exemple numérique, lui, n'en prouve qu'un seul !",
-            'Traduis la propriété à démontrer en une égalité entre deux expressions calculées à ' +
-              'partir de ces paramètres (égalité de milieux, de longueurs au carré, produit scalaire nul…).',
-            'Développe les deux membres et vérifie qu\'ils coïncident, quels que soient les ' +
-              'paramètres.',
+            'Choisis un repère **adapté** à la figure : souvent un sommet à l\'origine et un côté sur un ' +
+              'axe. Les calculs sont plus simples, sans perdre aucun cas.',
+            'Traduis les données en coordonnées avec des **paramètres** : des lettres, jamais des nombres ' +
+              'fixés. Une propriété prouvée avec des lettres vaut pour tous les cas particuliers. Un exemple ' +
+              'avec des nombres n\'en prouve qu\'un seul !',
+            'Traduis la propriété à démontrer en une égalité entre deux expressions calculées avec ces ' +
+              'paramètres. Par exemple : deux milieux égaux, deux longueurs au carré égales, un produit scalaire ' +
+              'nul…',
+            'Développe les deux côtés de l\'égalité et vérifie qu\'ils sont égaux, quels que soient les paramètres.',
           ],
         },
         {
           kind: 'definition',
           label: 'Un repère qui ne perd pas la généralité',
           items: [
-            'Un repère est **adapté** quand toute figure du type étudié peut y être placée par une ' +
-              'translation et une rotation : on ne restreint alors aucun cas. Repères classiques (lettres ' +
-              'quelconques, non nulles quand il le faut) :',
-            '**triangle quelconque** : $A(0\\,;0)$, $B(b\\,;0)$, $C(c\\,;d)$ — ou, pour les hauteurs, le pied de ' +
-              "la hauteur issue de $C$ à l'origine : $A(a\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$ ; **triangle rectangle " +
-              'en** $A$ : $A(0\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$ ; **triangle isocèle en** $A$ : $A(0\\,;a)$, ' +
+            'Un repère est **adapté** quand on peut y placer toute figure du type étudié. On la fait glisser ' +
+              '(translation) et tourner (rotation). On ne perd alors aucun cas. Repères classiques (lettres ' +
+              'au choix, non nulles quand il le faut) :',
+            '**n\'importe quel triangle** : $A(0\\,;0)$, $B(b\\,;0)$, $C(c\\,;d)$. Pour les hauteurs, on met ' +
+              'le pied de la hauteur issue de $C$ à l\'origine : $A(a\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$. **Triangle ' +
+              'rectangle en** $A$ : $A(0\\,;0)$, $B(b\\,;0)$, $C(0\\,;c)$. **Triangle isocèle en** $A$ : $A(0\\,;a)$, ' +
               '$B(-b\\,;0)$, $C(b\\,;0)$.',
-            '**parallélogramme** : $A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, $C=B+D-A$ ; **rectangle** : ' +
-              '$A(0\\,;0)$, $B(a\\,;0)$, $D(0\\,;b)$ ; **cercle** : centre à l\'origine, et deux points ' +
-              'diamétralement opposés en $(\\pm r\\,;0)$.',
+            '**parallélogramme** : $A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, $C=B+D-A$. **Rectangle** : $A(0\\,;0)$, ' +
+              '$B(a\\,;0)$, $D(0\\,;b)$. **Cercle** : centre à l\'origine, et deux points diamétralement opposés ' +
+              '(aux deux bouts d\'un diamètre) en $(\\pm r\\,;0)$.',
             'Le facteur 2 dans les coordonnées évite les fractions dans les milieux.',
           ],
         },
@@ -1808,10 +1847,10 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — un repère trop particulier',
           text:
-            'Pour un triangle quelconque, poser $B(a\\,;0)$ et $C(a\\,;c)$ impose $(BC) \\perp (AB)$ : le ' +
-            "triangle est alors rectangle en $B$, et la « démonstration » ne vaut que pour ce cas. De même, " +
-            'prendre $C(c\\,;c)$ impose un angle de 45°. Avant de calculer, demande-toi : **n\'importe quel ' +
-            'triangle** peut-il être placé ainsi ?',
+            'Pour n\'importe quel triangle, poser $B(a\\,;0)$ et $C(a\\,;c)$ impose $(BC) \\perp (AB)$. Le ' +
+              'triangle est alors rectangle en $B$, et la « démonstration » ne vaut que pour ce cas. De même, ' +
+              'prendre $C(c\\,;c)$ impose un angle de 45°. Avant de calculer, demande-toi : **n\'importe quel ' +
+              'triangle** peut-il être placé ainsi ?',
         },
         {
           kind: 'exempleLibre',
@@ -1820,9 +1859,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Repère choisi : $A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, avec $a$, $b$, $c$ **quelconques** ($a\\neq0$, ' +
-                '$c\\neq0$ ; le facteur 2 évite toute fraction dans les milieux). Comme $ABCD$ est un ' +
-                'parallélogramme, $\\overrightarrow{DC}=\\overrightarrow{AB}$, donc $C=B+D-A=(2a+2b\\,;2c)$.',
+                'Repère choisi : $A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, avec $a$, $b$, $c$ **au choix** ($a\\neq0$, ' +
+                  '$c\\neq0$). Le facteur 2 évite toute fraction dans les milieux. Comme $ABCD$ est un parallélogramme, ' +
+                  '$\\overrightarrow{DC}=\\overrightarrow{AB}$, donc $C=B+D-A=(2a+2b\\,;2c)$.',
             },
             {
               kind: 'para',
@@ -1831,9 +1870,8 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Les deux milieux sont **identiques**, pour tous $a$, $b$, $c$ ! Les diagonales $[AC]$ ' +
-                'et $[BD]$ se coupent donc toujours en leur milieu commun, quel que soit le ' +
-                'parallélogramme choisi.',
+                'Les deux milieux sont **identiques**, pour tous $a$, $b$, $c$ ! Les diagonales $[AC]$ et $[BD]$ ' +
+                  'se coupent donc toujours en leur milieu commun, quel que soit le parallélogramme.',
             },
           ],
         },
@@ -1864,9 +1902,9 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'astuce',
           text:
-            'Traiter cet exemple avec des coordonnées numériques fixées (ex. $B(4\\,;0)$, $D(2\\,;3)$) ne ' +
-            'prouverait la propriété que pour ce parallélogramme précis. Garder $a$, $b$, $c$ ' +
-            'génériques, c\'est exactement ce qui transforme un exemple en démonstration.',
+            'Traiter cet exemple avec des nombres fixés (par exemple $B(4\\,;0)$, $D(2\\,;3)$) ne prouverait ' +
+              'la propriété que pour ce parallélogramme-là. Garder $a$, $b$, $c$ en lettres, c\'est ce qui ' +
+              'transforme un exemple en démonstration.',
         },
         {
           kind: 'exempleLibre',
@@ -1875,9 +1913,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Ici, aucun repère particulier n\'est nécessaire : $A$, $B$, $C$, $D$ ont des coordonnées ' +
-                'quelconques. Les milieux des côtés sont $P=\\dfrac{A+B}{2}$, $Q=\\dfrac{B+C}{2}$, $R=\\dfrac{C+D}{2}$ ' +
-                'et $S=\\dfrac{D+A}{2}$ — **coordonnées d\'un milieu**.',
+                'Ici, aucun repère particulier n\'est utile : $A$, $B$, $C$, $D$ ont des coordonnées au choix. ' +
+                  'Les milieux des côtés sont $P=\\dfrac{A+B}{2}$, $Q=\\dfrac{B+C}{2}$, $R=\\dfrac{C+D}{2}$ et $S=\\dfrac{D+A}{2}$. ' +
+                  'Règle utilisée : **coordonnées d\'un milieu**.',
             },
             {
               kind: 'para',
@@ -1888,9 +1926,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Deux côtés opposés de $PQRS$ sont représentés par le même vecteur : $PQRS$ est un ' +
-                'parallélogramme (dès que $P$, $Q$, $R$ ne sont pas alignés), et ses côtés sont parallèles ' +
-                'aux diagonales du quadrilatère, de longueur moitié.',
+                'Deux côtés opposés de $PQRS$ sont représentés par le même vecteur. Donc $PQRS$ est un parallélogramme, ' +
+                  'dès que $P$, $Q$, $R$ ne sont pas alignés. Ses côtés sont parallèles aux diagonales du quadrilatère, ' +
+                  'et deux fois plus courts.',
             },
           ],
         },
@@ -1920,7 +1958,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 5, y: 5.5, label: 'R', tone: 'accent', labelPos: 'above' },
               { x: 1, y: 2.5, label: 'S', tone: 'accent', labelPos: 'left' },
             ],
-            caption: 'quadrilatère $ABCD$ quelconque : les milieux $P$, $Q$, $R$, $S$ de ses côtés forment un parallélogramme dont les côtés $[PQ]$ et $[SR]$ sont parallèles à la diagonale $[AC]$ (pointillés)',
+            caption: 'quadrilatère $ABCD$ au choix : les milieux $P$, $Q$, $R$, $S$ de ses côtés forment un parallélogramme. ' +
+                       'Ses côtés $[PQ]$ et $[SR]$ sont parallèles à la diagonale $[AC]$ (pointillés)',
           },
         },
         {
@@ -1931,20 +1970,20 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Repère choisi : le triangle est rectangle en $A$ ; $A(0\\,;0)$, $B(2b\\,;0)$, $C(0\\,;2c)$ avec ' +
-                '$b\\neq0$ et $c\\neq0$ — tout triangle rectangle peut être placé ainsi (les deux côtés de ' +
-                "l'angle droit sur les axes).",
+                  '$b\\neq0$ et $c\\neq0$. Tout triangle rectangle peut être placé ainsi, avec les deux côtés de ' +
+                  'l\'angle droit sur les axes.',
             },
             {
               kind: 'para',
               text:
-                'Le milieu de l\'hypoténuse $[BC]$ est $M(b\\,;c)$. Alors $AM=\\sqrt{b^2+c^2}$ et ' +
-                '$BC=\\sqrt{(2b)^2+(2c)^2}=2\\sqrt{b^2+c^2}$ — **distance entre deux points**.',
+                'Le milieu de l\'hypoténuse $[BC]$ est $M(b\\,;c)$. Alors $AM=\\sqrt{b^2+c^2}$ et $BC=\\sqrt{(2b)^2+(2c)^2}=2\\sqrt{b^2+c^2}$. ' +
+                  'Règle utilisée : **distance entre deux points**.',
             },
             {
               kind: 'para',
               text:
-                'Donc $AM=\\dfrac{BC}{2}$, pour tous $b$ et $c$. Conséquence : $MA=MB=MC$, le milieu de ' +
-                "l'hypoténuse est le centre du cercle circonscrit (§ 1).",
+                'Donc $AM=\\dfrac{BC}{2}$, pour tous $b$ et $c$. Conséquence : $MA=MB=MC$. Le milieu de l\'hypoténuse ' +
+                  'est donc le centre du cercle circonscrit (point 1).',
             },
           ],
         },
@@ -1955,22 +1994,22 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Repère choisi : centre du cercle à l\'origine, rayon $r$, diamètre $[AB]$ sur l\'axe des ' +
-                'abscisses : $A(-r\\,;0)$, $B(r\\,;0)$. Soit $P(x\\,;y)$ un point du cercle, distinct de $A$ et de ' +
-                '$B$ : $x^2+y^2=r^2$.',
+                'Repère choisi : centre du cercle à l\'origine, rayon $r$, diamètre $[AB]$ sur l\'axe des abscisses ' +
+                  ': $A(-r\\,;0)$, $B(r\\,;0)$. Prends un point $P(x\\,;y)$ du cercle, différent de $A$ et de $B$ ' +
+                  ': $x^2+y^2=r^2$.',
             },
             {
               kind: 'para',
               text:
-                '$\\overrightarrow{PA}=(-r-x\\,;-y)$ et $\\overrightarrow{PB}=(r-x\\,;-y)$, donc ' +
-                '$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ $=(-r-x)(r-x)+y^2$ $=x^2-r^2+y^2$ — **produit scalaire ' +
-                'en composantes**.',
+                '$\\overrightarrow{PA}=(-r-x\\,;-y)$ et $\\overrightarrow{PB}=(r-x\\,;-y)$, donc $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}$ ' +
+                  '$=(-r-x)(r-x)+y^2$ $=x^2-r^2+y^2$. Règle utilisée : **produit scalaire en composantes**.',
             },
             {
               kind: 'para',
               text:
                 'Comme $x^2+y^2=r^2$, ce produit scalaire est nul : $(PA) \\perp (PB)$, l\'angle $\\widehat{APB}$ ' +
-                'est droit. La réciproque — et le sort de $A$ et de $B$ — est traitée au § 4, comme un lieu.',
+                  'est droit. Le sens inverse (la réciproque) est traité au point 4, comme un lieu. Le cas de ' +
+                  '$A$ et de $B$ aussi.',
             },
           ],
         },
@@ -1978,15 +2017,14 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'historique',
           titre: 'La révolution qui a transformé la géométrie en calcul',
           text:
-            'La méthode que tu viens d\'appliquer — choisir un repère, nommer les points avec ' +
-            "des lettres, puis calculer — n'a rien d'évident. Elle naît presque en même temps chez deux " +
-            'Français : **Pierre de Fermat**, qui écrit vers 1636 son Introduction aux lieux plans et ' +
-            'solides (diffusée en manuscrit, publiée après sa mort), et **René Descartes**, qui publie en ' +
-            '1637 La Géométrie, où il décrit une figure par des coordonnées et transforme un problème ' +
-            'géométrique en un problème algébrique. Les Grecs repéraient déjà certains points par deux ' +
-            'longueurs — Apollonius de Perga le fait pour les coniques — mais sans jamais en faire une ' +
-            'méthode de calcul générale. Le terme « coordonnées cartésiennes » vient du nom latinisé de ' +
-            'Descartes, Cartesius.',
+            'La méthode que tu viens d\'appliquer n\'a rien d\'évident : choisir un repère, nommer les points ' +
+              'avec des lettres, puis calculer. Elle naît presque en même temps chez deux Français. **Pierre ' +
+              'de Fermat** écrit vers 1636 son Introduction aux lieux plans et solides. Le texte circule ' +
+              'à la main et n\'est publié qu\'après sa mort. **René Descartes** publie en 1637 La Géométrie. ' +
+              'Il y décrit une figure par des coordonnées et change un problème de géométrie en problème ' +
+              'd\'algèbre. Les Grecs repéraient déjà certains points par deux longueurs : Apollonius de Perga ' +
+              'le fait pour les coniques. Mais ils n\'en ont jamais fait une méthode de calcul générale. Le ' +
+              'terme « coordonnées cartésiennes » vient du nom latin de Descartes, Cartesius.',
           image: {
             src: '/images/historique/descartes.jpg',
             alt: 'Portrait de René Descartes',
@@ -1998,7 +2036,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Démontrer par la géométrie analytique',
           generatorId: '6gen123',
           description: [
-            "Choisis un repère qui ne perd pas la généralité, calcule les coordonnées en lettres, puis établis l'égalité qui prouve la propriété : diagonales du parallélogramme, médianes, Varignon, médiane du triangle rectangle, losange.",
+            'Choisis un repère qui ne perd pas la généralité, et calcule les coordonnées avec des lettres. ' +
+              'Puis établis l\'égalité qui prouve la propriété : diagonales du parallélogramme, médianes, ' +
+              'Varignon, médiane du triangle rectangle, losange.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 123. Démontrer par la géométrie analytique »',
@@ -2014,9 +2054,13 @@ export const lieuxGeometriques: ChapterContent = {
       titreCourt: "Lieux directs",
       partie: "Démontrer et traduire",
       essentiel: [
-        "Démontrer un lieu, c'est prouver les deux inclusions (réciproque comprise) et exclure les points où la condition n'a pas de sens.",
-        "$PA^2+PB^2=k$ : seuil $\\dfrac{AB^2}{2}$, cercle, point ou vide ; $PA^2-PB^2=k$ : une droite perpendiculaire à $(AB)$ ; $PA^2=k\\cdot PB^2$ : médiatrice si $k=1$, cercle sinon.",
-        "$|x-p|+|y-q|=k$ est un losange, $|x-p|-|y-q|=k$ quatre demi-droites ; les points équidistants de deux droites sécantes forment deux droites perpendiculaires.",
+        'Démontrer un lieu, c\'est prouver deux sens : la condition donne la courbe, et la courbe donne ' +
+          'la condition (la réciproque). Il faut aussi retirer les points où la condition n\'a pas de ' +
+          'sens.',
+        '$PA^2+PB^2=k$ : seuil $\\dfrac{AB^2}{2}$, cercle, point ou vide. $PA^2-PB^2=k$ : une droite ' +
+          'perpendiculaire à $(AB)$. $PA^2=k\\cdot PB^2$ : médiatrice si $k=1$, cercle sinon.',
+        '$|x-p|+|y-q|=k$ est un losange, $|x-p|-|y-q|=k$ donne quatre demi-droites. Les points équidistants ' +
+          'de deux droites sécantes forment deux droites perpendiculaires.',
       ],
       enTroisPhrases: [
         'On trouve un lieu en traduisant directement sa condition en équation.',
@@ -2035,60 +2079,61 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un lieu géométrique se décrit en traduisant une condition en une équation (ou une ' +
-            "inéquation). Cette section couvre les lieux qui se traduisent directement en $(x\\,;y)$, sans " +
-            "aucun paramètre à éliminer. La méthode des génératrices (deux droites mobiles) fait l'objet " +
-            'de la section suivante, et les représentations paramétriques de la dernière.',
+            'Pour décrire un lieu géométrique, on traduit une condition en une équation (ou une inéquation). ' +
+              'Ce point traite les lieux qui se traduisent directement en $(x\\,;y)$, sans aucun paramètre ' +
+              'à éliminer. La méthode des génératrices (deux droites qui bougent) vient au point suivant. ' +
+              'Les représentations paramétriques viennent au dernier point.',
         },
         {
           kind: 'intuition',
           label: 'Un lieu géométrique, en une image',
           text:
-            "Reprends encore l'image du parc : un lieu géométrique, c'est l'ensemble de **tous** " +
-            'les points qui obéissent à une même règle — comme tout le monde qui se tient à ' +
-            'exactement 5 mètres d\'un arbre — et **seulement** ceux-là. Traduire un lieu en ' +
-            'équation, c\'est écrire cette règle avec $x$ et $y$ au lieu de mots.',
+            'Reprends l\'image du parc. Un lieu géométrique, c\'est l\'ensemble de **tous** les points qui ' +
+              'suivent une même règle, et **seulement** ceux-là. Par exemple, toutes les personnes qui se ' +
+              'tiennent à 5 mètres d\'un arbre. Traduire un lieu en équation, c\'est écrire cette règle avec ' +
+              '$x$ et $y$ au lieu de mots.',
         },
         {
           kind: 'definition',
           label: "Les natures les plus fréquentes d'un lieu",
           items: [
-            "L'ensemble des points qui vérifient une condition géométrique donnée s'appelle un **lieu**. " +
-              'Dans ce chapitre, les natures les plus fréquentes sont : le vide ; un point ; une droite ; deux ' +
-              'droites (sécantes ou parallèles) ; des demi-droites ou un segment ; un cercle, éventuellement ' +
-              'privé de quelques points ; une bande (la région entre deux parallèles, bords compris) ; un ' +
-              'polygone plein (carré) ou un contour de polygone (losange, octogone).',
-            "Ce n'est pas une liste fermée : une astroïde (§ 6), une parabole, une ellipse ou une hyperbole " +
-              '([[6e-6h/coniques]]) sont aussi des lieux. Identifier la nature demande souvent de distinguer des cas ' +
-              'qui se ressemblent beaucoup en apparence — un seuil, une somme ou une différence.',
+            'L\'ensemble des points qui vérifient une condition géométrique donnée s\'appelle un **lieu**. ' +
+              'Voici les natures les plus fréquentes dans ce chapitre. Le vide ; un point ; une droite ; ' +
+              'deux droites (sécantes ou parallèles) ; des demi-droites ou un segment. Un cercle, parfois ' +
+              'privé de quelques points ; une bande (la région entre deux parallèles, bords compris). Un ' +
+              'polygone plein (carré) ou le contour d\'un polygone (losange, octogone).',
+            'Cette liste n\'est pas complète. Une astroïde (point 6), une parabole, une ellipse ou une hyperbole ' +
+              '([[6e-6h/coniques]]) sont aussi des lieux. Pour trouver la nature d\'un lieu, il faut souvent ' +
+              'séparer des cas qui se ressemblent. Il y a un seuil, une somme ou une différence.',
           ],
         },
         {
           kind: 'methode',
           label: 'Méthode de traduction — sans paramètre',
           items: [
-            "Tous les lieux de cette section s'obtiennent par **traduction directe** : la " +
-              "condition de l'énoncé (une distance, une somme, un rapport, un angle droit) s'écrit " +
-              'immédiatement en $(x\\,;y)$, sans aucun paramètre à éliminer. C\'est différent des lieux de la ' +
-              'section suivante (méthode des **génératrices**, où deux droites mobiles dépendent d\'un ' +
-              'paramètre commun $\\alpha$ à éliminer) et de ceux donnés par une **représentation ' +
-              'paramétrique** (§ 6, où $x$ et $y$ dépendent séparément d\'un même paramètre).',
+            'Tous les lieux de ce point s\'obtiennent par **traduction directe**. La condition de l\'énoncé ' +
+              's\'écrit tout de suite en $(x\\,;y)$, sans paramètre à éliminer. Ce peut être une distance, ' +
+              'une somme, un rapport, un angle droit. C\'est différent des lieux du point suivant, faits avec ' +
+              'la méthode des **génératrices**. Là, deux droites qui bougent dépendent d\'un paramètre commun ' +
+              '$\\alpha$ à éliminer. C\'est aussi différent des lieux donnés par une **représentation paramétrique** ' +
+              '(point 6). Là, $x$ et $y$ dépendent d\'un même paramètre.',
           ],
         },
         {
           kind: 'methode',
           label: "Démontrer qu'un ensemble est exactement le lieu cherché",
           items: [
-            'Dire « le lieu des points vérifiant la condition est l\'ensemble $E$ », c\'est démontrer **deux** ' +
-              'choses : tout point qui vérifie la condition est dans $E$ ; **et** tout point de $E$ vérifie la ' +
-              'condition (la **réciproque**).',
-            'En coordonnées, une chaîne d\'**équivalences** (⟺) fait les deux d\'un coup — c\'est ce qu\'on a fait ' +
-              'pour la médiatrice au § 1. Attention aux étapes qui ne sont pas des équivalences : élever au carré ' +
-              'une égalité dont les membres peuvent être de signes différents, diviser par une expression qui ' +
-              's\'annule, ou parler d\'un angle, d\'une droite, d\'un triangle qui n\'existe pas pour certains points.',
-            "Ces points-là sont à **exclure** : le lieu est alors une **partie** de la courbe trouvée (un cercle " +
-              'privé de points, un segment ouvert, une demi-droite…). Conclure toujours par la description ' +
-              'exacte : la courbe, et ce qu\'on en retire.',
+            'Dire « le lieu des points qui vérifient la condition est l\'ensemble $E$ », c\'est démontrer ' +
+              '**deux** choses. Tout point qui vérifie la condition est dans $E$. **Et** tout point de $E$ ' +
+              'vérifie la condition : c\'est la **réciproque**.',
+            'En coordonnées, une chaîne d\'**équivalences** (⟺) fait les deux d\'un coup. On l\'a fait pour ' +
+              'la médiatrice au point 1. Attention aux étapes qui ne sont pas des équivalences. Par exemple ' +
+              ': élever au carré une égalité dont les côtés peuvent avoir des signes différents. Ou diviser ' +
+              'par une expression qui peut valoir 0. Ou parler d\'un angle, d\'une droite ou d\'un triangle ' +
+              'qui n\'existe pas pour certains points.',
+            'Ces points-là sont à **exclure** : le lieu est alors une **partie** de la courbe trouvée. ' +
+              'Par exemple, un cercle privé de quelques points, un segment sans ses extrémités, une demi-droite… ' +
+              'Conclus toujours par la description exacte : la courbe, et ce qu\'on lui retire.',
           ],
         },
         {
@@ -2111,23 +2156,22 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 0, y: -3.464, label: 'écarté', tone: 'bad', labelPos: 'below' },
               ],
               caption:
-                "Avec 2 satellites, les 2 cercles de distance connue se coupent en 2 " +
-                "points (ambigu). Un 3e cercle (orange) ne passe QUE par l'un des deux — " +
-                "il élimine l'ambiguïté et fixe ta position de façon unique.",
+                'Avec 2 satellites, les 2 cercles de distance connue se coupent en 2 points. On ne sait pas ' +
+                  'lequel est le bon. Un 3e cercle (orange) ne passe **que** par l\'un des deux. Il fixe ta position ' +
+                  'de façon unique.',
             },
           ],
           text:
-            'Un récepteur GPS applique, en trois dimensions, exactement le principe de cette ' +
-            'section : traduire une condition de distance en équation. Chaque satellite envoie ' +
-            'un signal daté ; le récepteur mesure le temps de trajet et en déduit sa distance ' +
-            'à ce satellite — ce qui place le récepteur quelque part sur une SPHÈRE ' +
-            "centrée sur ce satellite (l'équivalent en 3D du cercle que tu traces en 2D). Avec " +
-            'UN satellite, le lieu possible est toute une sphère ; avec DEUX, c\'est ' +
-            "l'intersection de deux sphères (un cercle) ; avec TROIS, deux points seulement " +
-            'restent possibles, dont l\'un est en général loin de la Terre. Mais l\'horloge du récepteur ' +
-            "n'est pas parfaite : un QUATRIÈME satellite sert surtout à corriger cette erreur d'horloge, " +
-            'la quatrième inconnue du problème. Le GPS ne « sait » jamais directement où tu es : il ' +
-            "calcule, comme toi, l'intersection de plusieurs lieux géométriques.",
+            'Un récepteur GPS applique, en trois dimensions, le principe de ce point : traduire une condition ' +
+              'de distance en équation. Chaque satellite envoie un signal avec l\'heure de départ. Le récepteur ' +
+              'mesure le temps de trajet et en déduit sa distance au satellite. Le récepteur est donc quelque ' +
+              'part sur une **sphère** centrée sur ce satellite. C\'est le cercle de la 2D, mais en 3D. Avec ' +
+              '**un** satellite, le lieu possible est toute une sphère. Avec **deux**, c\'est l\'intersection ' +
+              'de deux sphères : un cercle. Avec **trois**, il ne reste que deux points possibles, et l\'un ' +
+              'est en général loin de la Terre. Mais l\'horloge du récepteur n\'est pas parfaite. Un **quatrième** ' +
+              'satellite sert surtout à corriger cette erreur d\'horloge, la quatrième inconnue du problème. ' +
+              'Le GPS ne « sait » jamais directement où tu es. Comme toi, il calcule l\'intersection de plusieurs ' +
+              'lieux géométriques.',
           domaines: ['Navigation', 'Technologie'],
           image: {
             src: '/images/application/gps-satellite.jpg',
@@ -2139,12 +2183,12 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'methode',
           items: [
-            'Pour $p=2$, $q=-1$, $k=3$ : $|x-p|+|y-q|=k$ (**somme**) donne un **losange** borné. ' +
-              'Ses sommets s\'obtiennent en annulant tour à tour une seule valeur absolue — ' +
-              '$(p\\pm k\\,;q)$ et $(p\\,;q\\pm k)$ — jamais les 4 combinaisons de signes $(p\\pm k\\,;q\\pm k)$, ' +
-              "qui donneraient les sommets d'un carré ne vérifiant même pas l'équation !",
+            'Pour $p=2$, $q=-1$, $k=3$ : $|x-p|+|y-q|=k$ (**somme**) donne un **losange** borné (il tient ' +
+              'dans un cadre). Ses sommets s\'obtiennent en annulant une seule valeur absolue à la fois : ' +
+              '$(p\\pm k\\,;q)$ et $(p\\,;q\\pm k)$. Ne prends jamais les 4 combinaisons de signes $(p\\pm k\\,;q\\pm k)$. ' +
+              'Ce sont les sommets d\'un carré qui ne vérifie pas l\'équation !',
             '$|x-p|-|y-q|=k$ (**différence**) donne au contraire un lieu **non borné** : 4 demi-droites, ' +
-              'issues de $(p+k\\,;q)$ et de $(p-k\\,;q)$.',
+              'qui partent de $(p+k\\,;q)$ et de $(p-k\\,;q)$.',
           ],
         },
         {
@@ -2181,7 +2225,7 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: 5, y: -1, label: '(5;−1)', tone: 'ink', labelPos: 'right' },
                 { x: -1, y: -1, label: '(−1;−1)', tone: 'accent', labelPos: 'right' },
               ],
-              caption: 'lieu non borné $|x-2|-|y+1|=3$ : 4 demi-droites issues de $(5\\,;-1)$ et de $(-1\\,;-1)$',
+              caption: 'lieu non borné $|x-2|-|y+1|=3$ : 4 demi-droites qui partent de $(5\\,;-1)$ et de $(-1\\,;-1)$',
             },
           ],
         },
@@ -2198,10 +2242,10 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'definition',
           items: [
-            'Pour $M$ milieu de $[AB]$ et tout point $P$ : $PA^2+PB^2 = 2\\,PM^2 + \\dfrac{AB^2}{2}$ (théorème de la ' +
-              'médiane). Le lieu $PA^2+PB^2=k$ a donc un seuil, $\\dfrac{AB^2}{2}$, avec trois régimes : ' +
-              '$k>$ seuil → cercle centré en $M$, de rayon $\\sqrt{\\dfrac{k-\\text{seuil}}{2}}$ ; $k=$ seuil → le ' +
-              'point $M$ seul ; $k<$ seuil → lieu vide.',
+            'Prends $M$, le milieu de $[AB]$, et n\'importe quel point $P$ : $PA^2+PB^2 = 2\\,PM^2 + \\dfrac{AB^2}{2}$ ' +
+              '(théorème de la médiane). Le lieu $PA^2+PB^2=k$ a donc un seuil, $\\dfrac{AB^2}{2}$, et trois ' +
+              'cas. $k>$ seuil → cercle centré en $M$, de rayon $\\sqrt{\\dfrac{k-\\text{seuil}}{2}}$. $k=$ ' +
+              'seuil → le point $M$ seul. $k<$ seuil → lieu vide.',
           ],
         },
         {
@@ -2237,29 +2281,30 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Repère choisi : origine au milieu $M$ de $[AB]$, axe des abscisses sur $(AB)$ : $A(-a\\,;0)$, ' +
-                '$B(a\\,;0)$ avec $a>0$, donc $AB=2a$. Soit $P(x\\,;y)$ quelconque.',
+                  '$B(a\\,;0)$ avec $a>0$, donc $AB=2a$. Prends n\'importe quel point $P(x\\,;y)$.',
             },
             {
               kind: 'para',
               text:
-                '$PA^2+PB^2$ $=(x+a)^2+y^2+(x-a)^2+y^2$ $=2x^2+2y^2+2a^2$ — **les doubles produits s\'annulent**.',
+                '$PA^2+PB^2$ $=(x+a)^2+y^2+(x-a)^2+y^2$ $=2x^2+2y^2+2a^2$. Règle utilisée : **les doubles produits ' +
+                  's\'annulent**.',
             },
             {
               kind: 'para',
               text:
                 'Or $PM^2=x^2+y^2$ et $\\dfrac{AB^2}{2}=\\dfrac{4a^2}{2}=2a^2$ : donc $PA^2+PB^2=2\\,PM^2+\\dfrac{AB^2}{2}$. ' +
-                'Comme $PM^2\\geq0$, la somme vaut au moins $\\dfrac{AB^2}{2}$, et ne l\'atteint qu\'en $P=M$ : c\'est ' +
-                "l'origine du seuil.",
+                  'Comme $PM^2\\geq0$, la somme vaut au moins $\\dfrac{AB^2}{2}$. Elle n\'atteint cette valeur qu\'en ' +
+                  '$P=M$ : c\'est l\'origine du seuil.',
             },
           ],
         },
         {
           kind: 'astuce',
           text:
-            'Au seuil exact, le lieu n\'est pas un « tout petit cercle » mais **exactement** le ' +
-            'point $M$, rayon nul. Et strictement en dessous du seuil, le lieu est réellement ' +
-            '**vide** — aucune tolérance ! Une simple distance $PA=k$ a aussi trois régimes (cercle, point ' +
-            '$A$, vide) ; la différence est la position du seuil : $\\dfrac{AB^2}{2}$ au lieu de 0.',
+            'Au seuil exact, le lieu n\'est pas un « tout petit cercle » : c\'est **seulement** le point ' +
+              '$M$, de rayon nul. Et dès qu\'on est en dessous du seuil, le lieu est vraiment **vide**, sans ' +
+              'aucune marge ! Une simple distance $PA=k$ a aussi trois cas (cercle, point $A$, vide). La ' +
+              'différence est la place du seuil : $\\dfrac{AB^2}{2}$ au lieu de 0.',
         },
         {
           kind: 'illustrationGroup',
@@ -2301,8 +2346,8 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'definition',
           items: [
-            'Le lieu des points $P$ tels que $PA^2-PB^2=k$ est, pour tout réel $k$, une **droite ' +
-              'perpendiculaire** à $(AB)$ — sans aucun seuil. Pour $k=0$, c\'est la médiatrice de $[AB]$.',
+            'Pour tout réel $k$, le lieu des points $P$ tels que $PA^2-PB^2=k$ est une **droite perpendiculaire** ' +
+              'à $(AB)$. Il n\'y a aucun seuil. Pour $k=0$, c\'est la médiatrice de $[AB]$.',
           ],
         },
         {
@@ -2312,15 +2357,15 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Repère choisi : $A(-a\\,;0)$, $B(a\\,;0)$ avec $a>0$ (origine au milieu de $[AB]$). Pour $P(x\\,;y)$ : ' +
-                '$PA^2-PB^2$ $=(x+a)^2+y^2-(x-a)^2-y^2$ $=4ax$ — **les carrés s\'éliminent**.',
+                'Repère choisi : $A(-a\\,;0)$, $B(a\\,;0)$ avec $a>0$ (origine au milieu de $[AB]$). Pour $P(x\\,;y)$ ' +
+                  ': $PA^2-PB^2$ $=(x+a)^2+y^2-(x-a)^2-y^2$ $=4ax$. Règle utilisée : **les carrés s\'éliminent**.',
             },
             {
               kind: 'para',
               text:
-                '$PA^2-PB^2=k$ ⟺ $4ax=k$ ⟺ $x=\\dfrac{k}{4a}$ : une droite parallèle à l\'axe des ordonnées, donc ' +
-                'perpendiculaire à $(AB)$. Chaque étape est une équivalence : tous les points de cette droite, et ' +
-                'eux seuls, conviennent.',
+                '$PA^2-PB^2=k$ ⟺ $4ax=k$ ⟺ $x=\\dfrac{k}{4a}$ : une droite parallèle à l\'axe des ordonnées, ' +
+                  'donc perpendiculaire à $(AB)$. Chaque étape est une équivalence : tous les points de cette ' +
+                  'droite conviennent, et eux seuls.',
             },
           ],
         },
@@ -2338,10 +2383,10 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'definition',
           items: [
-            'Pour $A(-a\\,;0)$, $B(a\\,;0)$ et $k>0$, le lieu $PA^2=k\\cdot PB^2$ est : si $k=1$, la ' +
-              '**médiatrice** de $[AB]$ — un traitement à part, jamais une simple limite ' +
-              'numérique de la formule générale ; si $k \\neq 1$, un **cercle** centré sur l\'axe $(AB)$, de centre ' +
-              '$\\left(\\dfrac{a(k+1)}{k-1}\\,;0\\right)$ et de rayon $\\dfrac{2a\\sqrt{k}}{|k-1|}$.',
+            'Prends $A(-a\\,;0)$, $B(a\\,;0)$ et $k>0$. Si $k=1$, le lieu $PA^2=k\\cdot PB^2$ est la **médiatrice** ' +
+              'de $[AB]$. Ce cas se traite à part : ce n\'est jamais une simple limite de la formule générale. ' +
+              'Si $k \\neq 1$, c\'est un **cercle** centré sur l\'axe $(AB)$, de centre $\\left(\\dfrac{a(k+1)}{k-1}\\,;0\\right)$ ' +
+              'et de rayon $\\dfrac{2a\\sqrt{k}}{|k-1|}$.',
           ],
         },
         {
@@ -2371,7 +2416,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 5, y: 0, label: 'centre', tone: 'accent', labelPos: 'below' },
               { x: 0, y: -6.6, label: 'médiatrice (k=1)', tone: 'good', node: false, labelPos: 'right' },
             ],
-            caption: "cercle d'Apollonius pour $k=4$ (centre $(5\\,;0)$, rayon 4) et médiatrice pour $k=1$ ($x=0$, en pointillé)",
+            caption: 'cercle d\'Apollonius pour $k=4$ (centre $(5\\,;0)$, rayon 4) et médiatrice pour $k=1$ ($x=0$, ' +
+                       'en pointillé)',
           },
         },
         {
@@ -2381,20 +2427,21 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                '$PA^2=k\\,PB^2$ ⟺ $(x+a)^2+y^2=k\\left[(x-a)^2+y^2\\right]$ ⟺ ' +
-                '$(1-k)x^2+(1-k)y^2$ $+2a(1+k)x+a^2(1-k)=0$ — **développer et tout passer dans le premier membre**.',
+                '$PA^2=k\\,PB^2$ ⟺ $(x+a)^2+y^2=k\\left[(x-a)^2+y^2\\right]$ ⟺ $(1-k)x^2+(1-k)y^2$ $+2a(1+k)x+a^2(1-k)=0$. ' +
+                  'Règle utilisée : **développer et tout passer du côté gauche de l\'égalité**.',
             },
             {
               kind: 'para',
               text:
-                'Si $k=1$ : il reste $4ax=0$, soit $x=0$ — la médiatrice de $[AB]$. Si $k\\neq1$, on divise par ' +
-                '$1-k\\neq0$ : $x^2+y^2+\\dfrac{2a(1+k)}{1-k}\\,x+a^2=0$.',
+                'Si $k=1$ : il reste $4ax=0$, soit $x=0$. C\'est la médiatrice de $[AB]$. Si $k\\neq1$, on divise ' +
+                  'par $1-k\\neq0$ : $x^2+y^2+\\dfrac{2a(1+k)}{1-k}\\,x+a^2=0$.',
             },
             {
               kind: 'para',
               text:
-                'C\'est la forme générale d\'un cercle, avec $D=\\dfrac{2a(1+k)}{1-k}$, $E=0$, $F=a^2$ : centre ' +
-                '$x_0=-\\dfrac{D}{2}=\\dfrac{a(k+1)}{k-1}$, et $r^2=x_0^2-a^2$ $=a^2\\,\\dfrac{(k+1)^2-(k-1)^2}{(k-1)^2}$ $=\\dfrac{4a^2k}{(k-1)^2}$.',
+                'C\'est la forme générale d\'un cercle, avec $D=\\dfrac{2a(1+k)}{1-k}$, $E=0$, $F=a^2$. Centre ' +
+                  ': $x_0=-\\dfrac{D}{2}=\\dfrac{a(k+1)}{k-1}$. Et $r^2=x_0^2-a^2$ $=a^2\\,\\dfrac{(k+1)^2-(k-1)^2}{(k-1)^2}$ ' +
+                  '$=\\dfrac{4a^2k}{(k-1)^2}$.',
             },
             {
               kind: 'para',
@@ -2406,24 +2453,22 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'historique',
           titre: 'Le cercle qui porte un nom depuis 2200 ans',
           text:
-            'Le « cercle d\'Apollonius » que tu viens de retrouver porte le nom du ' +
-            'mathématicien grec **Apollonius de Perga** (environ 262–190 avant J.-C.), surnommé ' +
-            '« le Grand Géomètre » par ses contemporains. Son traité Coniques (tu le retrouveras ' +
-            'avec [[6e-6h/coniques]]) reste l\'un des sommets des mathématiques grecques — mais il a ' +
-            'aussi écrit un ouvrage aujourd\'hui perdu, Lieux plans, entièrement consacré à ce ' +
-            'type de problème : retrouver quelle courbe trace un point soumis à une condition de ' +
-            'distance. Le texte original a disparu, mais son contenu nous est connu grâce à ' +
-            'Pappus d\'Alexandrie, qui en a résumé les résultats plusieurs siècles plus tard — ' +
-            'c\'est ainsi que le nom d\'Apollonius est resté attaché à ce cercle précis, plus de ' +
-            'deux millénaires après sa découverte.',
+            'Le « cercle d\'Apollonius » porte le nom du mathématicien grec **Apollonius de Perga** (environ ' +
+              '262–190 avant J.-C.). À son époque, on l\'appelait « le Grand Géomètre ». Son traité Coniques ' +
+              '(tu le retrouveras avec [[6e-6h/coniques]]) est l\'un des sommets des mathématiques grecques. ' +
+              'Il a aussi écrit un livre aujourd\'hui perdu, Lieux plans, consacré à ce type de problème. ' +
+              'La question : quelle courbe trace un point qui obéit à une condition de distance ? Le texte ' +
+              'original a disparu. On connaît son contenu grâce à Pappus d\'Alexandrie, qui en a résumé les ' +
+              'résultats plusieurs siècles plus tard. Voilà pourquoi le nom d\'Apollonius est resté attaché ' +
+              'à ce cercle, plus de deux mille ans après sa découverte.',
         },
         { kind: 'subheading', text: 'Points équidistants de deux droites — les bissectrices' },
         {
           kind: 'definition',
           items: [
-            "Le lieu des points équidistants de deux droites **sécantes** $d_1 \\equiv a_1x+b_1y+c_1=0$ et " +
-              '$d_2 \\equiv a_2x+b_2y+c_2=0$ est formé de **deux droites perpendiculaires**, les bissectrices des ' +
-              'angles qu\'elles forment : $\\dfrac{a_1x+b_1y+c_1}{\\sqrt{a_1^2+b_1^2}}=\\pm\\dfrac{a_2x+b_2y+c_2}{\\sqrt{a_2^2+b_2^2}}$.',
+            'Prends deux droites **sécantes** $d_1 \\equiv a_1x+b_1y+c_1=0$ et $d_2 \\equiv a_2x+b_2y+c_2=0$. ' +
+              'Le lieu des points équidistants de ces deux droites est formé de **deux droites perpendiculaires**. ' +
+              'Ce sont les bissectrices des angles qu\'elles forment : $\\dfrac{a_1x+b_1y+c_1}{\\sqrt{a_1^2+b_1^2}}=\\pm\\dfrac{a_2x+b_2y+c_2}{\\sqrt{a_2^2+b_2^2}}$.',
             'Pour deux droites **parallèles**, le lieu est une seule droite, parallèle aux deux et à mi-chemin.',
           ],
         },
@@ -2464,21 +2509,22 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Notons $n_1=\\sqrt{a_1^2+b_1^2}$, $n_2=\\sqrt{a_2^2+b_2^2}$. $P$ est équidistant de $d_1$ et $d_2$ ⟺ ' +
-                '$\\dfrac{|a_1x+b_1y+c_1|}{n_1}=\\dfrac{|a_2x+b_2y+c_2|}{n_2}$ — **distance d\'un point à une droite (§ 1)**.',
+                'Note $n_1=\\sqrt{a_1^2+b_1^2}$ et $n_2=\\sqrt{a_2^2+b_2^2}$. $P$ est équidistant de $d_1$ et ' +
+                  '$d_2$ ⟺ $\\dfrac{|a_1x+b_1y+c_1|}{n_1}=\\dfrac{|a_2x+b_2y+c_2|}{n_2}$. Règle utilisée : **distance ' +
+                  'd\'un point à une droite (point 1)**.',
             },
             {
               kind: 'para',
               text:
-                '$|u|=|v|$ ⟺ $u=v$ ou $u=-v$ : le lieu est la réunion des ensembles ' +
-                '$\\left(\\dfrac{a_1}{n_1}\\mp\\dfrac{a_2}{n_2}\\right)x+\\left(\\dfrac{b_1}{n_1}\\mp\\dfrac{b_2}{n_2}\\right)y+\\ldots=0$.',
+                '$|u|=|v|$ ⟺ $u=v$ ou $u=-v$. Le lieu est donc la réunion (tous les points de l\'un et de l\'autre) ' +
+                  'des deux ensembles $\\left(\\dfrac{a_1}{n_1}\\mp\\dfrac{a_2}{n_2}\\right)x+\\left(\\dfrac{b_1}{n_1}\\mp\\dfrac{b_2}{n_2}\\right)y+\\ldots=0$.',
             },
             {
               kind: 'para',
               text:
-                "Ce sont deux droites : leurs normales $\\dfrac{\\vec{n}_1}{n_1}\\mp\\dfrac{\\vec{n}_2}{n_2}$ ne sont pas " +
-                'nulles, car les normales $\\vec{n}_1=(a_1\\,;b_1)$ et $\\vec{n}_2=(a_2\\,;b_2)$ ne sont pas parallèles ' +
-                '(droites sécantes).',
+                'Ce sont deux droites : leurs normales $\\dfrac{\\vec{n}_1}{n_1}\\mp\\dfrac{\\vec{n}_2}{n_2}$ ne ' +
+                  'sont pas nulles. En effet, les normales $\\vec{n}_1=(a_1\\,;b_1)$ et $\\vec{n}_2=(a_2\\,;b_2)$ ' +
+                  'ne sont pas parallèles (droites sécantes).',
             },
             {
               kind: 'para',
@@ -2496,22 +2542,22 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Repère choisi : origine au milieu de $[AB]$, $A(-r\\,;0)$, $B(r\\,;0)$. L\'angle $\\widehat{APB}$ n\'a de ' +
-                'sens que si $P\\neq A$ et $P\\neq B$ : ces deux points sont **exclus d\'office**.',
+                'Repère choisi : origine au milieu de $[AB]$, $A(-r\\,;0)$, $B(r\\,;0)$. L\'angle $\\widehat{APB}$ ' +
+                  'n\'existe que si $P\\neq A$ et $P\\neq B$ : ces deux points sont **exclus dès le départ**.',
             },
             {
               kind: 'para',
               text:
-                'Pour $P(x\\,;y)$ distinct de $A$ et de $B$ : $\\widehat{APB}$ droit ⟺ ' +
-                '$\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=0$ ⟺ $(-r-x)(r-x)+y^2=0$ ⟺ $x^2+y^2=r^2$ — **chaîne ' +
-                "d'équivalences**.",
+                'Pour $P(x\\,;y)$ différent de $A$ et de $B$ : $\\widehat{APB}$ droit ⟺ $\\overrightarrow{PA}\\cdot\\overrightarrow{PB}=0$ ' +
+                  '⟺ $(-r-x)(r-x)+y^2=0$ ⟺ $x^2+y^2=r^2$. Règle utilisée : **chaîne d\'équivalences**.',
             },
             {
               kind: 'para',
               text:
-                "L'équation $x^2+y^2=r^2$ est celle du cercle de diamètre $[AB]$. $A$ et $B$ vérifient l'équation, " +
-                'mais pas la condition : le lieu est le cercle de diamètre $[AB]$ **privé de** $A$ **et de** $B$. ' +
-                'Le § 3 démontrait le sens direct (Thalès) ; ici, les équivalences donnent aussi la réciproque.',
+                'L\'équation $x^2+y^2=r^2$ est celle du cercle de diamètre $[AB]$. Les points $A$ et $B$ vérifient ' +
+                  'l\'équation, mais pas la condition. Le lieu est donc le cercle de diamètre $[AB]$ **privé de** ' +
+                  '$A$ **et de** $B$. Le point 3 démontrait le sens direct (Thalès). Ici, les équivalences donnent ' +
+                  'aussi la réciproque.',
             },
           ],
         },
@@ -2531,7 +2577,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 3, y: 0, label: 'B', tone: 'bad', labelPos: 'right', open: true },
               { x: 1.8, y: 2.4, label: 'P', tone: 'ink', labelPos: 'above' },
             ],
-            caption: "lieu des points $P$ tels que $\\widehat{APB}$ est droit : le cercle de diamètre $[AB]$, privé de $A$ et de $B$ (points creux)",
+            caption: 'lieu des points $P$ tels que $\\widehat{APB}$ est droit. C\'est le cercle de diamètre $[AB]$, ' +
+                       'privé de $A$ et de $B$ (points creux)',
           },
         },
         { kind: 'subheading', text: 'Somme de distances simples — un seuil différent' },
@@ -2539,10 +2586,11 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — 4c au lieu de 4c²',
           text:
-            'Pour le carré $[-c\\,;c]^2$ : la somme des **carrés** des distances aux 4 droites qui portent ' +
-            'ses côtés vaut $2x^2+2y^2+4c^2$ — un cercle centré à l\'origine, de seuil $4c^2$ (comme le ' +
-            'théorème de la médiane ci-dessus). La somme des distances **simples** (non élevées au carré) a ' +
-            'pour seuil $4c$ — ne confonds jamais ces deux formules qui se ressemblent !',
+            'Pour le carré $[-c\\,;c]^2$, prends la somme des **carrés** des distances aux 4 droites qui ' +
+              'portent ses côtés. Elle vaut $2x^2+2y^2+4c^2$. Cela donne un cercle centré à l\'origine, de ' +
+              'seuil $4c^2$ (comme avec le théorème de la médiane). La somme des distances **simples** (non ' +
+              'élevées au carré) a pour seuil $4c$. Ne confonds jamais ces deux formules qui se ressemblent ' +
+              '!',
         },
         {
           kind: 'illustration',
@@ -2564,18 +2612,19 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 0.6, y: -1.0, label: 'P', tone: 'accent', node: false, labelPos: 'right' },
             ],
             caption:
-              "les 4 distances perpendiculaires d'un point $P$ aux côtés du carré $[-c\\,;c]^2$ : la somme de leurs carrés et leur somme simple ont deux seuils différents",
+              'les 4 distances perpendiculaires d\'un point $P$ aux côtés du carré $[-c\\,;c]^2$. La somme ' +
+                'de leurs carrés et leur somme simple ont deux seuils différents',
           },
         },
         {
           kind: 'definition',
           label: 'Somme des distances aux quatre côtés du carré [−c ; c]²',
           items: [
-            'Pour un point $P$ **intérieur** au carré, la somme des distances aux 4 droites qui portent les ' +
-              'côtés vaut $(c-x)+(x+c)+(c-y)+(y+c)=4c$, quelle que soit sa position ; à l\'extérieur, elle est ' +
-              'plus grande.',
-            'Trois régimes pour le lieu « somme $=k$ » : $k<4c$ → **vide** ; $k=4c$ → tout le **carré plein**, ' +
-              'bords compris ; $k>4c$ → un **octogone**, de sommets $\\left(\\pm\\left(\\dfrac{k}{2}-c\\right)\\,;\\pm c\\right)$ ' +
+            'Prends un point $P$ **intérieur** au carré. La somme de ses distances aux 4 droites qui portent ' +
+              'les côtés vaut $(c-x)+(x+c)+(c-y)+(y+c)=4c$. Ce résultat ne dépend pas de sa position. À l\'extérieur ' +
+              'du carré, la somme est plus grande.',
+            'Trois cas pour le lieu « somme $=k$ » : $k<4c$ → **vide** ; $k=4c$ → tout le **carré plein**, ' +
+              'bords compris. $k>4c$ → un **octogone**, de sommets $\\left(\\pm\\left(\\dfrac{k}{2}-c\\right)\\,;\\pm c\\right)$ ' +
               'et $\\left(\\pm c\\,;\\pm\\left(\\dfrac{k}{2}-c\\right)\\right)$.',
           ],
         },
@@ -2583,16 +2632,16 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'exemple',
           badge: 'carré plein ou octogone',
           formula:
-            'Pour le carré $[-2\\,;2]^2$, détermine le lieu des points dont la somme des distances aux 4 droites ' +
-            'portant les côtés vaut $8$, puis $12$.',
+            'Pour le carré $[-2\\,;2]^2$, prends la somme des distances d\'un point aux 4 droites qui portent ' +
+              'les côtés. Détermine le lieu des points pour lesquels cette somme vaut $8$, puis $12$.',
           steps: [
             { tag: 'seuil', text: '$4c=8$' },
             { tag: 'k = 8', text: 'seuil atteint : tout le carré plein, bords compris' },
             {
               tag: 'k = 12',
               text:
-                'à droite du carré ($x>2$, $|y|\\leq2$) : $(x-2)+(x+2)+4=12$, donc $x=4$ ; dans le coin ($x>2$, $y>2$) : ' +
-                '$2x+2y=12$, soit $x+y=6$',
+                'à droite du carré ($x>2$, $|y|\\leq2$) : $(x-2)+(x+2)+4=12$, donc $x=4$. Dans le coin ($x>2$, ' +
+                  '$y>2$) : $2x+2y=12$, soit $x+y=6$',
             },
           ],
           result: {
@@ -2641,7 +2690,7 @@ export const lieuxGeometriques: ChapterContent = {
           badge: 'bande pleine ou deux droites',
           formula:
             'Détermine le lieu des points dont la somme des distances aux droites parallèles $x=0$ et $x=5$ ' +
-            'vaut $5$, puis $8$.',
+              'vaut $5$, puis $8$.',
           steps: [
             { tag: 'traduction', text: '$|x|+|x-5|=k$ ; pour $0\\leq x\\leq5$, $|x|+|x-5|=x+5-x=5$, quel que soit $x$' },
             { tag: 'k = 5', text: 'seuil atteint (la distance entre les droites) : toute la bande $0\\leq x\\leq5$' },
@@ -2649,7 +2698,8 @@ export const lieuxGeometriques: ChapterContent = {
           ],
           result: {
             tag: 'nature',
-            text: 'pour $k=5$, la bande **pleine**, bords compris ; pour $k=8$, deux droites $x=-1{,}5$ et $x=6{,}5$ ; pour $k<5$, le vide',
+            text: 'pour $k=5$, la bande **pleine**, bords compris. Pour $k=8$, deux droites $x=-1{,}5$ et $x=6{,}5$. ' +
+                    'Pour $k<5$, le vide',
           },
         },
         {
@@ -2675,16 +2725,18 @@ export const lieuxGeometriques: ChapterContent = {
                 { from: { x: 6.5, y: -5.15625 }, to: { x: 6.5, y: 5.15625 }, tone: 'accent', arrow: false },
               ],
               caption:
-                "$k=8>5$ : le lieu devient deux droites, $x=-1{,}5$ et $x=6{,}5$ — les droites d'origine ($x=0$ et $x=5$) restent en gris",
+                '$k=8>5$ : le lieu devient deux droites, $x=-1{,}5$ et $x=6{,}5$. Les droites de départ ($x=0$ ' +
+                  'et $x=5$) restent en gris',
             },
           ],
         },
         {
           kind: 'astuce',
           text:
-            "Avec deux droites **sécantes**, il n'y a plus de seuil (le minimum 0 n'est atteint qu'au point " +
-            "d'intersection) : pour tout $k>0$, la somme des distances vaut $k$ sur un **losange** si les droites " +
-            'sont perpendiculaires (par exemple $|x|+|y|=k$ pour les deux axes), sur un **parallélogramme** sinon.',
+            'Avec deux droites **sécantes**, il n\'y a plus de seuil : la plus petite somme, 0, n\'est atteinte ' +
+              'qu\'au point d\'intersection. Pour tout $k>0$, la somme des distances vaut $k$ sur un **losange** ' +
+              'si les droites sont perpendiculaires. Par exemple $|x|+|y|=k$ pour les deux axes. Si les droites ' +
+              'ne sont pas perpendiculaires, c\'est un **parallélogramme**.',
         },
         {
           kind: 'atelier',
@@ -2692,19 +2744,19 @@ export const lieuxGeometriques: ChapterContent = {
           label: 'Manipule toi-même : trace le lieu',
           caption:
             'Choisis une condition, puis promène M : il devient vert quand il la vérifie, et laisse une ' +
-            'trace. Fais glisser k pour voir défiler les régimes : cercle, point ou vide (MA² + MB² = k) ' +
-            '; médiatrice pour k = 1 (Apollonius) ; bande pleine ou deux droites ; carré plein ou ' +
-            'octogone ; losange (somme) contre quatre demi-droites (différence). « Montrer le lieu » le ' +
-            'trace en entier, points exclus en rond vide (angle droit : A et B).',
+              'trace. Fais glisser k pour voir passer les cas : cercle, point ou vide (MA² + MB² = k) ; médiatrice ' +
+              'pour k = 1 (Apollonius). Puis : bande pleine ou deux droites ; carré plein ou octogone ; losange ' +
+              '(somme) contre quatre demi-droites (différence). « Montrer le lieu » le trace en entier, avec ' +
+              'les points exclus en rond vide (angle droit : A et B).',
         },
         {
           kind: 'entrainement',
           title: 'Lieux géométriques et élimination de paramètre',
           generatorId: '6gen56',
           description: [
-            'Traduis une condition géométrique (valeur absolue, somme de carrés de distances, ' +
-              'rapport de distances) directement en équation, reconnais un cercle, un point ou le vide, ' +
-              "puis élimine le paramètre d'une représentation paramétrique.",
+            'Traduis directement en équation une condition géométrique : valeur absolue, somme de carrés ' +
+              'de distances, rapport de distances. Reconnais un cercle, un point ou le vide, puis élimine ' +
+              'le paramètre d\'une représentation paramétrique.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 56. Lieux géométriques et élimination de paramètre »',
@@ -2714,7 +2766,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Traduire un lieu : réciproque et points exclus',
           generatorId: '6gen128',
           description: [
-            'Traduis une condition (angle droit, milieu d\'une corde, centres de cercles tangents, triangle isocèle ou rectangle) en une équation du lieu complet, puis vérifie la réciproque : combien de points faut-il exclure, lesquels, et pourquoi.',
+            'Traduis une condition en une équation du lieu complet. Par exemple : angle droit, milieu d\'une ' +
+              'corde, centres de cercles tangents, triangle isocèle ou rectangle. Vérifie ensuite la réciproque ' +
+              ': combien de points faut-il exclure, lesquels, et pourquoi ?',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 128. Traduire un lieu : réciproque et points exclus »',
@@ -2724,7 +2778,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Quelle est la nature du lieu ?',
           generatorId: '6gen127',
           description: [
-            "Reconnais la nature d'un lieu (vide, point, droite(s), cercle, bande, losange, carré plein, octogone, demi-droites) à partir de sa condition, en comparant au bon seuil, puis donne ses éléments caractéristiques.",
+            'Reconnais la nature d\'un lieu à partir de sa condition : vide, point, droite(s), cercle, bande, ' +
+              'losange, carré plein, octogone, demi-droites. Compare au bon seuil, puis donne ses éléments ' +
+              'caractéristiques.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 127. Quelle est la nature du lieu ? »',
@@ -2740,8 +2796,10 @@ export const lieuxGeometriques: ChapterContent = {
       titreCourt: "Génératrices",
       partie: "Lieux en mouvement : un paramètre à éliminer",
       essentiel: [
-        "Génératrices : écrire les deux droites en fonction de $\\alpha$, éliminer $\\alpha$, factoriser, trier singulier / parasite / propre, puis préciser la restriction.",
-        "Soustraction directe si les deux équations ont le même terme en $\\alpha$, substitution ou produit croisé sinon ; un point qui voit $[AB]$ sous un angle constant décrit un arc capable.",
+        'Génératrices : écris les deux droites en fonction de $\\alpha$, élimine $\\alpha$, factorise. ' +
+          'Trie ensuite les morceaux (singulier, parasite, propre), puis précise la restriction.',
+        'Si les deux équations ont le même terme en $\\alpha$, soustrais-les. Sinon, utilise la substitution ' +
+          'ou le produit croisé. Un point qui voit $[AB]$ sous un angle constant décrit un arc capable.',
       ],
       enTroisPhrases: [
         'Un lieu peut être tracé par le point commun de deux droites qui bougent.',
@@ -2749,7 +2807,7 @@ export const lieuxGeometriques: ChapterContent = {
         'Trie ensuite les points obtenus et précise ce qu\'il faut retirer.',
       ],
       cartes: [
-        { question: "Rectangle $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;6)$, $D(0\\,;6)$ : lieu de $(AY)\\cap(BZ)$ ?", reponse: "Le segment ouvert de $(2\\,;0)$ à $(2\\,;3)$, sur la droite $x=2$." },
+        { question: "Rectangle $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;6)$, $D(0\\,;6)$ : lieu de $(AY)\\cap(BZ)$ ?", reponse: 'Le segment ouvert (sans ses extrémités) de $(2\\,;0)$ à $(2\\,;3)$, sur la droite $x=2$.' },
         { question: "Qu'est-ce qu'un morceau singulier ?", reponse: "Un morceau où les deux génératrices coïncident pour une valeur précise de $\\alpha$." },
         { question: "Lieu du milieu d'une échelle de 6 m qui glisse contre un mur ?", reponse: "Le quart de cercle $x^2+y^2=9$, avec $x\\geq0$ et $y\\geq0$." },
       ],
@@ -2758,33 +2816,32 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Certains lieux ne se traduisent pas directement : le point cherché est l'intersection " +
-            "de deux droites qui bougent ensemble, pilotées par un même paramètre. Il faut alors " +
-            "éliminer ce paramètre pour faire apparaître l'équation du lieu.",
+            'Certains lieux ne se traduisent pas directement. Le point cherché est l\'intersection de deux ' +
+              'droites qui bougent ensemble, commandées par un même paramètre. Il faut alors éliminer ce ' +
+              'paramètre (le faire disparaître) pour obtenir l\'équation du lieu.',
         },
         {
           kind: 'intuition',
           label: 'Deux règles qui pivotent ensemble',
           text:
-            "Imagine deux règles articulées, chacune pivotant autour d'un point fixe, réglées " +
-            'pour tourner **en même temps**, au même rythme. Leur point de croisement se déplace ' +
-            "tout seul et trace un chemin — c'est exactement ce chemin, ce lieu, que la méthode " +
-            'des génératrices permet de retrouver, sans avoir à suivre les deux règles image par ' +
-            'image.',
+            'Imagine deux règles, chacune tournant autour d\'un point fixe. Elles sont réglées pour tourner ' +
+              '**en même temps**, au même rythme. Leur point de croisement se déplace tout seul et trace ' +
+              'un chemin. La méthode des génératrices permet de retrouver ce chemin, ce lieu, sans suivre ' +
+              'les deux règles image par image.',
         },
         {
           kind: 'definition',
           label: 'Méthode des génératrices',
           items: [
-            'Un point mobile est parfois défini comme l\'intersection de deux droites qui ' +
-              "dépendent toutes deux d'un même paramètre $\\alpha$ — les **génératrices**.",
-            "La méthode, en 5 étapes : (1) écris les deux équations en fonction de $\\alpha$ ; (2) " +
-              '**élimine** $\\alpha$ entre les deux pour obtenir une équation brute en $(x\\,;y)$ ; (3) ' +
-              'factorise ; (4) trie chaque morceau — **singulier** (les deux génératrices ' +
-              'coïncident pour une valeur précise de $\\alpha$ : leur « intersection » est toute une droite), ' +
-              "**parasite** (une solution algébrique qu'aucune valeur de $\\alpha$ n'atteint jamais), ou " +
-              '**propre** (il fait réellement partie du lieu) ; (5) précise la **restriction** — la portion ' +
-              'vraiment balayée quand $\\alpha$ parcourt son domaine, et les points jamais atteints.',
+            'Un point mobile est parfois défini comme l\'intersection de deux droites qui dépendent toutes ' +
+              'les deux d\'un même paramètre $\\alpha$. Ces deux droites s\'appellent les **génératrices**.',
+            'La méthode, en 5 étapes. (1) Écris les deux équations en fonction de $\\alpha$. (2) **Élimine** ' +
+              '$\\alpha$ entre les deux équations, pour obtenir une équation brute en $(x\\,;y)$. (3) Factorise. ' +
+              '(4) Trie chaque morceau. Il est **singulier** si les deux génératrices sont confondues pour ' +
+              'une valeur précise de $\\alpha$. Leur « intersection » est alors toute une droite. Il est **parasite** ' +
+              'si c\'est une solution du calcul qu\'aucune valeur de $\\alpha$ n\'atteint jamais. Il est **propre** ' +
+              's\'il fait vraiment partie du lieu. (5) Précise la **restriction** : la partie vraiment parcourue ' +
+              'quand $\\alpha$ parcourt son domaine, et les points jamais atteints.',
           ],
         },
         {
@@ -2813,22 +2870,21 @@ export const lieuxGeometriques: ChapterContent = {
                 { x: -2.1213, y: 6.6742, tone: 'bad' },
               ],
               caption:
-                "Deux radars dont les faisceaux tournent au même rythme gardent entre eux un angle " +
-                "constant (ici 45°) : le point de croisement P voit toujours le segment [AB] sous le " +
-                "même angle, et décrit un arc de cercle passant par A et B (en orange) — un « arc capable ».",
+                'Deux radars ont des faisceaux qui tournent au même rythme. L\'angle entre les deux faisceaux ' +
+                  'reste le même (ici 45°). Le point de croisement P voit donc toujours le segment [AB] sous ' +
+                  'le même angle. Il décrit un arc de cercle qui passe par A et B (en orange) : un « arc capable ' +
+                  '».',
             },
           ],
           text:
-            "Deux radars (ou deux stations de triangulation au sol) qui tournent en " +
-            'synchronisation, chacun balayant l\'horizon à la même vitesse angulaire, voient ' +
-            'leurs deux faisceaux se croiser en un point qui se déplace tout seul au fil du ' +
-            'temps — exactement la configuration des deux génératrices de cette méthode. Comme les deux ' +
-            "faisceaux tournent du même angle dans le même temps, l'angle entre eux ne change pas : le point " +
-            'de croisement décrit un arc de cercle passant par les deux radars. Les ' +
-            "marins utilisaient déjà ce principe avant l'informatique : deux phares, ou deux relevés " +
-            "d'angle successifs depuis le bateau, permettaient de retrouver par construction " +
-            "géométrique la trajectoire d'un autre navire ou la position d'un danger — les mêmes " +
-            "outils d'élimination de paramètre que tu utilises dans cette section.",
+            'Prends deux radars (ou deux stations de triangulation au sol) qui tournent ensemble, chacun ' +
+              'à la même vitesse. Leurs deux faisceaux se croisent en un point qui se déplace tout seul : ' +
+              'c\'est la situation des deux génératrices. Les deux faisceaux tournent du même angle dans le ' +
+              'même temps, donc l\'angle entre eux ne change pas. Le point de croisement décrit alors un arc ' +
+              'de cercle qui passe par les deux radars. Les marins utilisaient déjà ce principe avant l\'informatique, ' +
+              'avec deux phares ou deux mesures d\'angle faites depuis le bateau. Une construction géométrique ' +
+              'leur donnait la route d\'un autre navire ou la position d\'un danger. Ce sont les mêmes outils ' +
+              'd\'élimination d\'un paramètre que dans ce point.',
           domaines: ['Radar', 'Navigation maritime'],
           image: {
             src: '/images/application/radar.jpg',
@@ -2841,19 +2897,18 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'arc-capable-widget',
           label: 'Manipule toi-même : l’arc capable des radars',
           caption:
-            'Les radars A(−3 ; 0) et B(3 ; 0) de la figure ci-dessus. Lance-les : leurs faisceaux ' +
-            'tournent au même rythme, leur écart reste θ, et leur point de croisement P trace un arc de ' +
-            'cercle passant par A et B. Fais aussi glisser P toi-même : il devient vert quand il voit ' +
-            '[AB] sous l’angle θ. Change θ : à 90°, on retrouve le cercle de diamètre [AB] du § 4.',
+            'Les radars A(−3 ; 0) et B(3 ; 0) de la figure ci-dessus. Lance-les : leurs faisceaux tournent ' +
+              'au même rythme et leur écart reste θ. Leur point de croisement P trace un arc de cercle qui ' +
+              'passe par A et B. Fais aussi glisser P toi-même : il devient vert quand il voit [AB] sous ' +
+              'l’angle θ. Change θ : à 90°, on retrouve le cercle de diamètre [AB] du point 4.',
         },
         {
           kind: 'attention',
           label: 'Piège classique — chercher un parasite « par réflexe »',
           text:
-            "Tous les problèmes de génératrices n'ont pas forcément les 3 morceaux : certains " +
-            "n'ont aucun parasite, d'autres aucun singulier. Le statut de chaque morceau se lit " +
-            'sur la configuration géométrique réelle — jamais par habitude. Vérifie à chaque ' +
-            'fois, ne suppose jamais.',
+            'Les problèmes de génératrices n\'ont pas toujours les 3 sortes de morceaux : certains n\'ont ' +
+              'aucun parasite, d\'autres aucun singulier. Le statut de chaque morceau se lit sur la figure ' +
+              'réelle, jamais par habitude. Vérifie à chaque fois, ne suppose jamais.',
         },
         { kind: 'subheading', text: 'Exemple résolu en détail — un rectangle' },
         {
@@ -2869,23 +2924,23 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Génératrices : droite $(AY)$ → $\\alpha x - 4y=0$ ; droite $(BZ)$ → ' +
-                '$\\alpha(x-4)+4y=0$. En éliminant $\\alpha$ (de la première, $\\alpha=\\dfrac{4y}{x}$, reporté dans la ' +
-                'seconde, puis on multiplie par $x$) et en factorisant, on obtient $y(2x-4)=0$.',
+                'Génératrices : droite $(AY)$ → $\\alpha x - 4y=0$ ; droite $(BZ)$ → $\\alpha(x-4)+4y=0$. On ' +
+                  'élimine $\\alpha$ : la première donne $\\alpha=\\dfrac{4y}{x}$, qu\'on remplace dans la seconde, ' +
+                  'puis on multiplie par $x$. On factorise et on obtient $y(2x-4)=0$.',
             },
             {
               kind: 'para',
               text:
-                'Morceau $y=0$ : pour $\\alpha=0$, les deux génératrices coïncident (toutes les deux avec $(AB)$) : ' +
-                '**singulier**. Morceau $x=2$ : **propre** — remarque qu\'il ne dépend pas de la ' +
-                'hauteur 6, seulement de la largeur $AB=4$ : $x=\\dfrac{AB}{2}$.',
+                'Morceau $y=0$ : pour $\\alpha=0$, les deux génératrices sont confondues (toutes les deux avec ' +
+                  '$(AB)$). Ce morceau est **singulier**. Morceau $x=2$ : il est **propre**. Il ne dépend pas ' +
+                  'de la hauteur 6, seulement de la largeur $AB=4$ : $x=\\dfrac{AB}{2}$.',
             },
             {
               kind: 'para',
               text:
-                'Restriction : pour $\\alpha \\in \\,]0\\,;6[$, le point d\'intersection est ' +
-                '$\\left(2\\,;\\dfrac{\\alpha}{2}\\right)$ — un **segment ouvert** entre le milieu de $[AB]$, soit $(2\\,;0)$, et ' +
-                'le centre du rectangle, soit $(2\\,;3)$, ces deux extrémités étant exclues.',
+                'Restriction : pour $\\alpha \\in \\,]0\\,;6[$, le point d\'intersection est $\\left(2\\,;\\dfrac{\\alpha}{2}\\right)$. ' +
+                  'C\'est un **segment ouvert** : il va du milieu de $[AB]$, soit $(2\\,;0)$, au centre du rectangle, ' +
+                  'soit $(2\\,;3)$. Ces deux extrémités sont exclues.',
             },
           ],
         },
@@ -2919,16 +2974,16 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 2, y: 0, label: '(2;0)', tone: 'accent', labelPos: 'below', open: true },
             ],
             caption:
-              '3 positions de $\\alpha$ (1, 3, 5) : les droites $(AY)$ et $(BZ)$ se coupent toujours sur $x=2$ — le lieu est le segment ouvert entre $(2\\,;0)$ et $(2\\,;3)$ (extrémités creuses, exclues)',
+              '3 valeurs de $\\alpha$ (1, 3, 5) : les droites $(AY)$ et $(BZ)$ se coupent toujours sur $x=2$. ' +
+                'Le lieu est le segment ouvert entre $(2\\,;0)$ et $(2\\,;3)$ (extrémités creuses, exclues)',
           },
         },
         {
           kind: 'astuce',
           text:
-            "Ici, $x=2$ ne dépend pas de la hauteur du rectangle — seule la **restriction** " +
-            '(le segment réellement balayé, qui va jusqu\'à $y=3$) en dépend. Distingue toujours ' +
-            "l'équation du lieu de sa restriction : décrire un lieu sans sa restriction, c'est " +
-            'une réponse incomplète.',
+            'Ici, $x=2$ ne dépend pas de la hauteur du rectangle. Seule la **restriction** en dépend : ' +
+              'le segment vraiment parcouru, qui va jusqu\'à $y=3$. Sépare toujours l\'équation du lieu et ' +
+              'sa restriction. Décrire un lieu sans sa restriction, c\'est donner une réponse incomplète.',
         },
         {
           kind: 'atelier',
@@ -2936,10 +2991,10 @@ export const lieuxGeometriques: ChapterContent = {
           label: 'Manipule toi-même : les génératrices en mouvement',
           caption:
             'Lance l’animation ou fais glisser α : les deux génératrices tournent ensemble et leur point ' +
-            'd’intersection P laisse une trace. Pour α = 0, elles sont confondues (morceau singulier). ' +
-            'Avec les perpendiculaires, le point (1 ; 0) n’est jamais atteint ; avec les angles α et 2α, ' +
-            'P fait le tour d’un cercle sauf un point. « Montrer le lieu » donne l’équation factorisée, ' +
-            'le statut de chaque morceau et la restriction.',
+              'd’intersection P laisse une trace. Pour α = 0, elles sont confondues (morceau singulier). ' +
+              'Avec les perpendiculaires, le point (1 ; 0) n’est jamais atteint. Avec les angles α et 2α, ' +
+              'P fait le tour d’un cercle sauf un point. « Montrer le lieu » donne l’équation factorisée, ' +
+              'le statut de chaque morceau et la restriction.',
         },
         { kind: 'subheading', text: "Une médiane qui émerge d'une famille de céviennes" },
         {
@@ -2949,9 +3004,9 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Une **cévienne** est un segment qui joint un sommet d'un triangle à un point du côté opposé. " +
-                'Données : $A(0\\,;4)$, $B(0\\,;0)$, $C(6\\,;0)$ ; pour $\\alpha\\in\\,]0\\,;4[$, la parallèle à $(BC)$ ' +
-                "d'équation $y=\\alpha$ coupe $[AB]$ en $D(0\\,;\\alpha)$ et $[AC]$ en $E\\left(6-\\dfrac{3\\alpha}{2}\\,;\\alpha\\right)$.",
+                'Une **cévienne** est un segment qui joint un sommet d\'un triangle à un point du côté opposé. ' +
+                  'Données : $A(0\\,;4)$, $B(0\\,;0)$, $C(6\\,;0)$. Pour $\\alpha\\in\\,]0\\,;4[$, la parallèle à $(BC)$ ' +
+                  'd\'équation $y=\\alpha$ coupe $[AB]$ en $D(0\\,;\\alpha)$ et $[AC]$ en $E\\left(6-\\dfrac{3\\alpha}{2}\\,;\\alpha\\right)$.',
             },
             {
               kind: 'para',
@@ -2962,17 +3017,17 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Morceau $y=0$ : pour $\\alpha=0$, $(BE)$ et $(CD)$ coïncident avec $(BC)$ : **singulier**. Morceau ' +
-                "$4x+3y-12=0$ : **propre**. Il passe par $A(0\\,;4)$ et par le milieu $(3\\,;0)$ de $[BC]$ — c'est la " +
-                "**médiane** issue de $A$, qui apparaît ici comme un lieu d'intersection, sans jamais avoir été " +
-                'postulée au départ.',
+                'Morceau $y=0$ : pour $\\alpha=0$, $(BE)$ et $(CD)$ sont confondues avec $(BC)$. Ce morceau ' +
+                  'est **singulier**. Morceau $4x+3y-12=0$ : il est **propre**. Il passe par $A(0\\,;4)$ et par ' +
+                  'le milieu $(3\\,;0)$ de $[BC]$. C\'est la **médiane** issue de $A$. Elle apparaît ici comme ' +
+                  'un lieu d\'intersection, sans qu\'on l\'ait cherchée au départ.',
             },
             {
               kind: 'para',
               text:
-                'Restriction : le point d\'intersection a pour ordonnée $y=\\dfrac{4\\alpha}{8-\\alpha}$, qui croît de $0$ ' +
-                'à $4$ quand $\\alpha$ parcourt $]0\\,;4[$. Le lieu est le **segment ouvert** joignant le milieu de ' +
-                '$[BC]$ à $A$, extrémités exclues.',
+                'Restriction : le point d\'intersection a pour ordonnée $y=\\dfrac{4\\alpha}{8-\\alpha}$, qui augmente ' +
+                  'de $0$ à $4$ quand $\\alpha$ parcourt $]0\\,;4[$. Le lieu est le **segment ouvert** qui joint ' +
+                  'le milieu de $[BC]$ à $A$, sans ses extrémités.',
             },
           ],
         },
@@ -3000,7 +3055,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 2, y: 4 / 3, tone: 'accent' },
             ],
             caption:
-              'pour 2 hauteurs de la parallèle à $(BC)$ ($\\alpha=1$ et $\\alpha=2$), les céviennes $(BE)$ et $(CD)$ se coupent sur la médiane issue de $A$ — lieu : le segment ouvert, extrémités creuses',
+              'pour 2 hauteurs de la parallèle à $(BC)$ ($\\alpha=1$ et $\\alpha=2$). Les céviennes $(BE)$ ' +
+                'et $(CD)$ se coupent sur la médiane issue de $A$. Lieu : le segment ouvert, extrémités creuses',
           },
         },
         { kind: 'subheading', text: 'Un point du lieu jamais atteint — le piège du parasite' },
@@ -3011,22 +3067,22 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Données : $A(3\\,;0)$, $B(-2\\,;0)$ et $C(0\\,;\\alpha)$ variable sur l\'axe des ordonnées ($\\alpha\\neq0$). ' +
-                'Génératrices : la perpendiculaire à $(AC)$ par $A$, $-3(x-3)+\\alpha y=0$, et la perpendiculaire à ' +
-                '$(BC)$ par $B$, $2(x+2)+\\alpha y=0$.',
+                'Données : $A(3\\,;0)$, $B(-2\\,;0)$ et $C(0\\,;\\alpha)$ qui bouge sur l\'axe des ordonnées ($\\alpha\\neq0$). ' +
+                  'Première génératrice : la perpendiculaire à $(AC)$ par $A$, $-3(x-3)+\\alpha y=0$. Seconde ' +
+                  ': la perpendiculaire à $(BC)$ par $B$, $2(x+2)+\\alpha y=0$.',
             },
             {
               kind: 'para',
               text:
-                "Les deux équations ont le même terme $\\alpha y$ : en les soustrayant, $\\alpha$ disparaît d'un coup : " +
-                '$-5x+5=0$, soit $x=1$. Un seul morceau, entièrement **propre**.',
+                'Les deux équations ont le même terme $\\alpha y$. En les soustrayant, $\\alpha$ disparaît d\'un ' +
+                  'coup : $-5x+5=0$, soit $x=1$. Il n\'y a qu\'un seul morceau, entièrement **propre**.',
             },
             {
               kind: 'para',
               text:
-                'Restriction : le point d\'intersection est $\\left(1\\,;-\\dfrac{6}{\\alpha}\\right)$, et $-\\dfrac{6}{\\alpha}$ prend ' +
-                'toutes les valeurs **sauf 0**. Le point $(1\\,;0)$ n\'est jamais atteint (il faudrait un $\\alpha$ ' +
-                "infini) : c'est un point **parasite**. Le lieu est la droite $x=1$ privée de $(1\\,;0)$.",
+                'Restriction : le point d\'intersection est $\\left(1\\,;-\\dfrac{6}{\\alpha}\\right)$, et $-\\dfrac{6}{\\alpha}$ ' +
+                  'prend toutes les valeurs **sauf 0**. Le point $(1\\,;0)$ n\'est jamais atteint : il faudrait ' +
+                  'un $\\alpha$ infini. C\'est un point **parasite**. Le lieu est la droite $x=1$ privée de $(1\\,;0)$.',
             },
           ],
         },
@@ -3060,7 +3116,9 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1, y: 0, tone: 'bad', open: true },
             ],
             caption:
-              'pour $C_1(0\\,;2)$ (droites orange) et $C_2(0\\,;-3)$ (deux autres droites), les perpendiculaires à $(AC)$ en $A$ et à $(BC)$ en $B$ se coupent sur $x=1$, en $(1\\,;-3)$ et $(1\\,;2)$ — jamais au point creux $(1\\,;0)$, qui exigerait $\\alpha$ infini',
+              'pour $C_1(0\\,;2)$ (droites orange) et $C_2(0\\,;-3)$ (deux autres droites). Les perpendiculaires ' +
+                'à $(AC)$ en $A$ et à $(BC)$ en $B$ se coupent sur $x=1$. Elles se coupent en $(1\\,;-3)$ et ' +
+                '$(1\\,;2)$, jamais au point creux $(1\\,;0)$, qui demanderait un $\\alpha$ infini',
           },
         },
         { kind: 'subheading', text: 'Quand un angle double intervient — la substitution' },
@@ -3071,32 +3129,34 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Données : $A(0\\,;0)$, $B(4\\,;0)$, $\\alpha\\in\\,]0^\\circ\\,;90^\\circ[$. La droite $a$ passe par $A$ et fait ' +
-                "l'angle $\\alpha$ avec $(AB)$ ; la droite $b$ passe par $B$ et fait l'angle $2\\alpha$ avec $(AB)$ (angles " +
-                "mesurés à partir du sens des $x$ croissants). On note $t=\\tan\\alpha>0$, et $\\tan 2\\alpha=\\dfrac{2t}{1-t^2}$.",
+                'Données : $A(0\\,;0)$, $B(4\\,;0)$, $\\alpha\\in\\,]0^\\circ\\,;90^\\circ[$. La droite $a$ passe par ' +
+                  '$A$ et fait l\'angle $\\alpha$ avec $(AB)$. La droite $b$ passe par $B$ et fait l\'angle $2\\alpha$ ' +
+                  'avec $(AB)$. Les angles sont mesurés à partir du sens des $x$ croissants. On note $t=\\tan\\alpha>0$, ' +
+                  'et $\\tan 2\\alpha=\\dfrac{2t}{1-t^2}$.',
             },
             {
               kind: 'para',
               text:
-                'Génératrices : $a$ → $y=tx$ ; $b$ → $y(1-t^2)=2t(x-4)$. Les coefficients de $t$ ne sont ni égaux ni ' +
-                "proportionnels : on **substitue** $t=\\dfrac{y}{x}$ (tiré de $a$) dans $b$, puis on multiplie par $x^2$ : " +
-                '$y(x^2-y^2)=2xy(x-4)$, soit $y\\left(8x-x^2-y^2\\right)=0$.',
+                'Génératrices : $a$ → $y=tx$ ; $b$ → $y(1-t^2)=2t(x-4)$. Les coefficients de $t$ ne sont ni ' +
+                  'égaux ni proportionnels. On fait donc une **substitution** (un remplacement) : on reporte ' +
+                  '$t=\\dfrac{y}{x}$ (tiré de $a$) dans $b$. Puis on multiplie par $x^2$. On obtient $y(x^2-y^2)=2xy(x-4)$, ' +
+                  'soit $y\\left(8x-x^2-y^2\\right)=0$.',
             },
             {
               kind: 'para',
               text:
-                'Morceau $y=0$ : aucune valeur de $\\alpha$ ne donne un point de l\'axe — l\'intersection ' +
-                '$\\left(\\dfrac{8}{1+t^2}\\,;\\dfrac{8t}{1+t^2}\\right)$ a toujours $y>0$ : **parasite**. Morceau ' +
-                "$(x-4)^2+y^2=16$ : le cercle de centre $B$ et de rayon $AB=4$ (**propre**). Géométriquement : l'angle " +
-                'en $P$ vaut $2\\alpha-\\alpha=\\alpha$, le triangle $ABP$ est isocèle en $B$, donc $BP=BA$.',
+                'Morceau $y=0$ : aucune valeur de $\\alpha$ ne donne un point de l\'axe. L\'intersection $\\left(\\dfrac{8}{1+t^2}\\,;\\dfrac{8t}{1+t^2}\\right)$ ' +
+                  'a toujours $y>0$ : morceau **parasite**. Morceau $(x-4)^2+y^2=16$ : le cercle de centre $B$ ' +
+                  'et de rayon $AB=4$ (**propre**). Vu sur la figure : l\'angle en $P$ vaut $2\\alpha-\\alpha=\\alpha$. ' +
+                  'Le triangle $ABP$ est donc isocèle en $B$, donc $BP=BA$.',
             },
             {
               kind: 'para',
               text:
-                'Restriction : quand $\\alpha$ parcourt $]0^\\circ\\,;90^\\circ[$, $y>0$ et $x=\\dfrac{8}{1+t^2}$ parcourt ' +
-                '$]0\\,;8[$ : le lieu est le **demi-cercle supérieur, privé de ses extrémités** $(0\\,;0)$ et $(8\\,;0)$. ' +
-                "Pour $\\alpha=45^\\circ$, $b$ est verticale ($\\tan 90^\\circ$ n'existe pas) : on vérifie à part que $P(4\\,;4)$ est " +
-                'bien sur le cercle.',
+                'Restriction : quand $\\alpha$ parcourt $]0^\\circ\\,;90^\\circ[$, $y>0$ et $x=\\dfrac{8}{1+t^2}$ ' +
+                  'parcourt $]0\\,;8[$. Le lieu est le **demi-cercle du haut, privé de ses extrémités** $(0\\,;0)$ ' +
+                  'et $(8\\,;0)$. Pour $\\alpha=45^\\circ$, $b$ est verticale ($\\tan 90^\\circ$ n\'existe pas). On ' +
+                  'vérifie à part que $P(4\\,;4)$ est bien sur le cercle.',
             },
           ],
         },
@@ -3120,18 +3180,19 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 8, y: 0, tone: 'accent', open: true },
               { x: 6, y: 3.4641, label: 'P', tone: 'bad', labelPos: 'left' },
             ],
-            caption: 'pour $\\alpha=30^\\circ$, $a$ et $b$ (en vert) se coupent en $P(6\\,;2\\sqrt3)$ ; le lieu est le demi-cercle de centre $B$ et de rayon 4, privé de $(0\\,;0)$ et de $(8\\,;0)$',
+            caption: 'pour $\\alpha=30^\\circ$, $a$ et $b$ (en vert) se coupent en $P(6\\,;2\\sqrt3)$. Le lieu est le ' +
+                       'demi-cercle de centre $B$ et de rayon 4, privé de $(0\\,;0)$ et de $(8\\,;0)$',
           },
         },
         {
           kind: 'attention',
           label: "Piège classique — la technique d'élimination ne se généralise jamais automatiquement",
           text:
-            'Le produit croisé (ou la substitution) quand les coefficients de $\\alpha$ diffèrent, la ' +
-            'soustraction directe quand les deux génératrices ont le même terme en $\\alpha$, la substitution ' +
-            "quand un angle double $\\tan(2\\alpha)$ intervient : ces techniques ne sont pas interchangeables ! " +
-            "Appliquer aveuglément la même technique d'une configuration à l'autre peut faire apparaître un " +
-            'facteur parasite en trop — ou en perdre un.',
+            'Trois techniques, trois situations. Le produit croisé (ou la substitution) quand les coefficients ' +
+              'de $\\alpha$ sont différents. La soustraction directe quand les deux génératrices ont le même ' +
+              'terme en $\\alpha$. La substitution quand un angle double $\\tan(2\\alpha)$ intervient. Ces techniques ' +
+              'ne sont pas interchangeables ! Appliquer la même technique partout peut faire apparaître un ' +
+              'facteur parasite en trop, ou en faire perdre un.',
         },
         { kind: 'subheading', text: 'Un point qui bouge en contexte' },
         {
@@ -3140,14 +3201,14 @@ export const lieuxGeometriques: ChapterContent = {
           items: [
             'Choisis le **paramètre** qui pilote la situation (une longueur, un angle, une coordonnée) et un ' +
               'repère adapté.',
-            'Exprime les coordonnées du point mobile en fonction de ce paramètre — directement quand c\'est ' +
-              'possible (milieu, centre de gravité $\\dfrac{A+B+C}{3}$…), sinon par deux génératrices.',
-            'Élimine le paramètre, puis lis la **restriction imposée par le contexte** : longueurs positives, ' +
+            'Exprime les coordonnées du point mobile en fonction de ce paramètre. Fais-le directement quand ' +
+              'c\'est possible (milieu, centre de gravité $\\dfrac{A+B+C}{3}$…), sinon avec deux génératrices.',
+            'Élimine le paramètre. Puis lis la **restriction imposée par la situation** : longueurs positives, ' +
               'quart de plan, triangle non aplati, angle dans un intervalle.',
             'À reconnaître : un point qui voit $[AB]$ sous un angle **droit** est sur le cercle de diamètre ' +
-              '$[AB]$ (§ 4) — c\'est le cas du pied de la perpendiculaire menée d\'un point fixe à une droite qui ' +
-              'tourne autour d\'un autre point fixe ; sous un angle constant quelconque, sur un **arc capable** ' +
-              '(les radars ci-dessus).',
+              '$[AB]$ (point 4). Exemple : une droite tourne autour d\'un point fixe. Le pied de la perpendiculaire ' +
+              'menée d\'un autre point fixe à cette droite est sur un tel cercle. Sous un autre angle constant, ' +
+              'le point est sur un **arc capable** (les radars ci-dessus).',
           ],
         },
         {
@@ -3157,22 +3218,24 @@ export const lieuxGeometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Une échelle de 6 m glisse : son pied $A(a\\,;0)$ reste sur le sol (axe des abscisses), son sommet ' +
-                '$B(0\\,;b)$ contre le mur (axe des ordonnées), avec $a\\geq0$, $b\\geq0$ et $a^2+b^2=36$ (Pythagore). ' +
-                'Quel est le lieu du milieu $M$ de l\'échelle ?',
+                'Une échelle de 6 m glisse. Son bas $A(a\\,;0)$ reste sur le sol (axe des abscisses) ; son haut ' +
+                  '$B(0\\,;b)$ reste contre le mur (axe des ordonnées). On a $a\\geq0$, $b\\geq0$ et $a^2+b^2=36$ ' +
+                  '(Pythagore). Quel est le lieu du milieu $M$ de l\'échelle ?',
             },
             {
               kind: 'para',
               text:
-                '$M\\left(\\dfrac{a}{2}\\,;\\dfrac{b}{2}\\right)$ : $x=\\dfrac{a}{2}$ et $y=\\dfrac{b}{2}$, donc $a=2x$, $b=2y$, et ' +
-                '$4x^2+4y^2=36$, soit $x^2+y^2=9$ — **le paramètre est éliminé par la relation de Pythagore**.',
+                '$M\\left(\\dfrac{a}{2}\\,;\\dfrac{b}{2}\\right)$ : $x=\\dfrac{a}{2}$ et $y=\\dfrac{b}{2}$, donc $a=2x$, ' +
+                  '$b=2y$, et $4x^2+4y^2=36$, soit $x^2+y^2=9$. Règle utilisée : **le paramètre est éliminé par ' +
+                  'la relation de Pythagore**.',
             },
             {
               kind: 'para',
               text:
-                'Restriction imposée par le contexte : $x\\geq0$ et $y\\geq0$. Le lieu est le **quart de cercle** de ' +
-                "centre $O$ et de rayon 3 situé dans le premier quadrant, de $(3\\,;0)$ (échelle couchée) à $(0\\,;3)$ " +
-                '(échelle verticale).',
+                'Restriction imposée par la situation : $x\\geq0$ et $y\\geq0$. Le lieu est le **quart de cercle** ' +
+                  'de centre $O$ et de rayon 3 situé dans le premier quadrant. C\'est le quart du plan où les ' +
+                  'deux coordonnées sont positives. Il va de $(3\\,;0)$ (échelle couchée) à $(0\\,;3)$ (échelle ' +
+                  'verticale).',
             },
           ],
         },
@@ -3192,7 +3255,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1.8, y: 2.4, label: 'M', tone: 'bad', labelPos: 'right' },
               { x: 2.6, y: 1.4967, tone: 'bad' },
             ],
-            caption: "échelle de 6 m dans deux positions : son milieu $M$ reste sur le quart de cercle de centre $O$ et de rayon 3 (en orange)",
+            caption: 'échelle de 6 m dans deux positions. Son milieu $M$ reste sur le quart de cercle de centre ' +
+                       '$O$ et de rayon 3 (en orange)',
           },
         },
         {
@@ -3203,20 +3267,21 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Données : $B(0\\,;0)$, $C(6\\,;0)$ fixes, et $A(3\\,;\\alpha)$ qui parcourt la droite $x=3$, avec ' +
-                '$\\alpha\\neq0$ (sinon le triangle est aplati). Lieu du centre de gravité $G$ ?',
+                  '$\\alpha\\neq0$ (sinon le triangle est aplati). Quel est le lieu du centre de gravité $G$ ?',
             },
             {
               kind: 'para',
               text:
-                '$G=\\dfrac{A+B+C}{3}=\\left(3\\,;\\dfrac{\\alpha}{3}\\right)$ : pas besoin de génératrices, les coordonnées ' +
-                'de $G$ s\'écrivent directement. On peut aussi couper les médianes $(BN)$ et $(CM)$ ($M$, $N$ milieux ' +
-                'de $[AB]$ et de $[AC]$) : leurs équations ont le même terme en $\\alpha$, et une soustraction donne $x=3$.',
+                '$G=\\dfrac{A+B+C}{3}=\\left(3\\,;\\dfrac{\\alpha}{3}\\right)$ : pas besoin de génératrices, les ' +
+                  'coordonnées de $G$ s\'écrivent directement. On peut aussi couper les médianes $(BN)$ et $(CM)$, ' +
+                  'où $M$, $N$ sont les milieux de $[AB]$ et de $[AC]$. Leurs équations ont le même terme en ' +
+                  '$\\alpha$, et une soustraction donne $x=3$.',
             },
             {
               kind: 'para',
               text:
-                '$\\dfrac{\\alpha}{3}$ prend toutes les valeurs sauf 0 : le lieu est la droite $x=3$ **privée de** ' +
-                '$(3\\,;0)$, le point qui correspondrait au triangle aplati.',
+                '$\\dfrac{\\alpha}{3}$ prend toutes les valeurs sauf 0. Le lieu est la droite $x=3$ **privée ' +
+                  'de** $(3\\,;0)$ : ce point correspondrait au triangle aplati.',
             },
           ],
         },
@@ -3225,8 +3290,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Problèmes de lieux : méthode des génératrices',
           generatorId: '6gen57',
           description: [
-            "Élimine le paramètre commun à deux droites mobiles, factorise, puis trie " +
-              "singulier / parasite / propre et précise la restriction pour décrire le lieu de leur point d'intersection.",
+            'Élimine le paramètre commun à deux droites qui bougent, et factorise. Trie ensuite les morceaux ' +
+              '(singulier, parasite, propre) et précise la restriction : tu obtiens le lieu de leur point ' +
+              'd\'intersection.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 57. Problèmes de lieux : méthode des génératrices »',
@@ -3236,7 +3302,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Lieux en contexte : un point qui bouge',
           generatorId: '6gen130',
           description: [
-            'Une échelle qui glisse, deux radars qui tournent au même rythme, un centre de gravité, le pied d\'une perpendiculaire : exprime le point mobile, élimine le paramètre, puis précise la partie du lieu imposée par la situation.',
+            'Une échelle qui glisse, deux radars qui tournent au même rythme, un centre de gravité, le ' +
+              'pied d\'une perpendiculaire. Exprime le point mobile et élimine le paramètre. Précise ensuite ' +
+              'la partie du lieu imposée par la situation.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 130. Lieux en contexte : un point qui bouge »',
@@ -3252,8 +3320,10 @@ export const lieuxGeometriques: ChapterContent = {
       titreCourt: "Lieux paramétriques",
       partie: "Lieux en mouvement : un paramètre à éliminer",
       essentiel: [
-        "Pour $x=f(t)$, $y=g(t)$ : éliminer $t$ par une identité ($\\cos^2t+\\sin^2t=1$, $\\cos 2t=2\\cos^2t-1$), puis décrire la partie réellement balayée.",
-        "Le lieu peut être la courbe entière, une demi-courbe, un arc ou la courbe privée de points : la réciproque compte autant que l'équation.",
+        'Pour $x=f(t)$, $y=g(t)$ : élimine $t$ grâce à une identité ($\\cos^2t+\\sin^2t=1$, $\\cos 2t=2\\cos^2t-1$). ' +
+          'Décris ensuite la partie vraiment parcourue.',
+        'Le lieu peut être la courbe entière, une demi-courbe, un arc ou la courbe privée de points. ' +
+          'La réciproque compte autant que l\'équation.',
       ],
       enTroisPhrases: [
         'Un lieu peut être décrit par $x=f(t)$ et $y=g(t)$, avec un paramètre $t$.',
@@ -3263,44 +3333,46 @@ export const lieuxGeometriques: ChapterContent = {
       cartes: [
         { question: "Lieu des points $(\\cos t\\,;\\cos 2t)$ ?", reponse: "L'arc de la parabole $y=2x^2-1$ pour $x\\in[-1\\,;1]$." },
         { question: "Équation cartésienne de l'astroïde $(\\cos^3\\lambda\\,;\\sin^3\\lambda)$ ?", reponse: "$|x|^{2/3}+|y|^{2/3}=1$." },
-        { question: "$x=\\dfrac{1}{t+1}$ : quelle valeur $x$ ne prend-il jamais ?", reponse: "$0$ — le point correspondant est exclu du lieu." },
+        { question: "$x=\\dfrac{1}{t+1}$ : quelle valeur $x$ ne prend-il jamais ?", reponse: '$0$ : le point qui correspond est exclu du lieu.' },
       ],
       blocks: [
         { kind: 'video', title: 'Lieu défini par une représentation paramétrique (suite de la vidéo de la section 5)', youtubeId: 'YeIGZS6xZs0' },
         {
           kind: 'definition',
           items: [
-            'Un lieu peut être donné directement par deux équations $x=f(t)$, $y=g(t)$ — une ' +
-              '**représentation paramétrique** — plutôt que par une seule condition géométrique. ' +
-              'Pour retrouver l\'équation cartésienne du lieu, on élimine $t$ entre les deux ' +
-              'équations, le plus souvent grâce à une **identité** qui relie $f$ et $g$.',
-            "L'équation obtenue décrit en général une courbe **plus grande** que le lieu : quand $t$ parcourt " +
-              'son domaine, $x$ et $y$ ne prennent pas forcément toutes les valeurs. Le lieu peut être la courbe ' +
-              'entière, une demi-courbe, un arc, ou la courbe privée de quelques points.',
+            'Un lieu peut être donné directement par deux équations $x=f(t)$, $y=g(t)$ : c\'est une **représentation ' +
+              'paramétrique**. On part alors de ces deux équations, pas d\'une condition géométrique. Pour ' +
+              'retrouver l\'équation cartésienne du lieu (une équation sans le paramètre), on élimine $t$ ' +
+              'entre les deux équations. On utilise le plus souvent une **identité** : une égalité toujours ' +
+              'vraie qui relie $f$ et $g$.',
+            'L\'équation obtenue décrit en général une courbe **plus grande** que le lieu. En effet, quand ' +
+              '$t$ parcourt son domaine, $x$ et $y$ ne prennent pas forcément toutes les valeurs. Le lieu ' +
+              'peut être la courbe entière, une demi-courbe, un arc, ou la courbe privée de quelques points.',
           ],
         },
         {
           kind: 'methode',
           label: 'Éliminer t, puis décrire la partie balayée',
           items: [
-            "**Choisir la technique** : $\\cos^2t+\\sin^2t=1$ quand $x$ et $y$ font intervenir $\\cos t$ et " +
-              '$\\sin t$ ; $\\cos 2t=2\\cos^2t-1$ quand l\'un utilise $t$ et l\'autre $2t$ ; isoler $t$ dans ' +
-              'l\'équation la plus simple et reporter ; former un quotient ou une puissance qui fait disparaître ' +
-              '$t$ (par exemple $x=t^3$, $y=t^2$ donnent $x^2=t^6=y^3$).',
+            '**Choisir la technique** : $\\cos^2t+\\sin^2t=1$ quand $x$ et $y$ utilisent $\\cos t$ et $\\sin t$. ' +
+              '$\\cos 2t=2\\cos^2t-1$ quand l\'un utilise $t$ et l\'autre $2t$. Ou bien isoler $t$ dans l\'équation ' +
+              'la plus simple, et le remplacer dans l\'autre. Ou encore faire un quotient ou une puissance ' +
+              'qui fait disparaître $t$ : par exemple, $x=t^3$, $y=t^2$ donnent $x^2=t^6=y^3$.',
             '**Écrire l\'équation cartésienne** et reconnaître la courbe.',
-            "**Décrire la partie balayée** : chercher l'ensemble des valeurs prises par $x$ (et $y$) quand $t$ " +
-              'parcourt son domaine — une racine carrée est positive, un cosinus reste dans $[-1\\,;1]$, une ' +
-              'fraction $\\dfrac{1}{t+a}$ ne vaut jamais 0.',
-            '**Vérifier la réciproque** : chaque point de la partie annoncée est-il atteint par au moins une ' +
-              'valeur de $t$ ? C\'est la même exigence qu\'au § 4 : le lieu, tout le lieu, rien que le lieu.',
+            '**Décrire la partie parcourue** : cherche toutes les valeurs prises par $x$ (et $y$) quand ' +
+              '$t$ parcourt son domaine. Une racine carrée est positive, un cosinus reste dans $[-1\\,;1]$, ' +
+              'une fraction $\\dfrac{1}{t+a}$ ne vaut jamais 0.',
+            '**Vérifier la réciproque** : chaque point de la partie annoncée est-il atteint par au moins ' +
+              'une valeur de $t$ ? C\'est la même exigence qu\'au point 4 : le lieu, tout le lieu, rien que ' +
+              'le lieu.',
           ],
         },
         {
           kind: 'exemple',
           badge: "l'astroïde",
           formula:
-            'Détermine une équation cartésienne du lieu des points $\\left(\\cos^3\\lambda\\,;\\sin^3\\lambda\\right)$ quand ' +
-            '$\\lambda$ parcourt $[0\\,;2\\pi[$, et précise la partie balayée.',
+            'Détermine une équation cartésienne du lieu des points $\\left(\\cos^3\\lambda\\,;\\sin^3\\lambda\\right)$ ' +
+              'quand $\\lambda$ parcourt $[0\\,;2\\pi[$. Précise la partie parcourue.',
           steps: [
             { tag: 'isoler', text: 'on prend la racine cubique de chaque équation : $\\sqrt[3]{x}=\\cos\\lambda$ et $\\sqrt[3]{y}=\\sin\\lambda$' },
             {
@@ -3315,8 +3387,8 @@ export const lieuxGeometriques: ChapterContent = {
           result: {
             tag: 'astroïde',
             text:
-              'courbe fermée, à 4 « pointes » sur les axes en $(\\pm1\\,;0)$ et $(0\\,;\\pm1)$ ; la ' +
-              'restriction $\\lambda \\in [0\\,;2\\pi[$ balaie la courbe entière une seule fois',
+              'courbe fermée, à 4 « pointes » sur les axes en $(\\pm1\\,;0)$ et $(0\\,;\\pm1)$. Pour $\\lambda \\in [0\\,;2\\pi[$, ' +
+                'on parcourt la courbe entière une seule fois',
           },
         },
         {
@@ -3342,34 +3414,35 @@ export const lieuxGeometriques: ChapterContent = {
           tag: 'courbe-parametree-widget',
           label: 'Manipule toi-même : une courbe paramétrée',
           caption:
-            'Fais varier t (ou lance l’animation) : le point P trace sa courbe en orange, par-dessus la ' +
-            'courbe cartésienne complète en gris, obtenue en éliminant t. Astroïde, cercle et t + 1 ; t² ' +
-            '− 3 décrivent toute leur courbe ; x = cos t, y = cos 2t ne décrit qu’un arc de parabole, et ' +
-            'x = t², y = t⁴ une demi-parabole parcourue deux fois. L’équation seule ne dit pas tout : il ' +
-            'faut aussi la partie décrite.',
+            'Fais varier t (ou lance l’animation) : le point P trace sa courbe en orange. En gris, dessous ' +
+              ': la courbe cartésienne complète, obtenue en éliminant t. L’astroïde, le cercle et (t + 1 ' +
+              '; t² − 3) décrivent toute leur courbe. Mais x = cos t, y = cos 2t ne décrit qu’un arc de parabole. ' +
+              'Et x = t², y = t⁴ décrit une demi-parabole, parcourue deux fois. L’équation seule ne dit pas ' +
+              'tout : il faut aussi la partie décrite.',
         },
         {
           kind: 'astuce',
           text:
-            'Pour contrôler un résultat, choisis une valeur simple de $\\lambda$ (ex. $\\lambda=\\dfrac{\\pi}{2}$ ' +
-            'donne $\\cos\\lambda=0$, $\\sin\\lambda=1$, donc le point $(0\\,;1)$) et vérifie qu\'il ' +
-            "satisfait bien l'équation cartésienne obtenue — un contrôle rapide qui ne demande " +
-            'aucun nouveau calcul. Attention : $x^{2/3}$ n\'est pas défini pour $x<0$ avec une puissance ' +
-            'fractionnaire ; écris $\\left(\\sqrt[3]{x}\\right)^2$ ou $|x|^{2/3}$ pour couvrir les quatre quadrants.',
+            'Pour contrôler un résultat, choisis une valeur simple de $\\lambda$. Par exemple, $\\lambda=\\dfrac{\\pi}{2}$ ' +
+              'donne $\\cos\\lambda=0$, $\\sin\\lambda=1$, donc le point $(0\\,;1)$. Vérifie que ce point vérifie ' +
+              'bien l\'équation cartésienne obtenue. Ce contrôle rapide ne demande aucun nouveau calcul. Attention ' +
+              ': $x^{2/3}$ n\'est pas défini pour $x<0$ avec une puissance en fraction. Écris $\\left(\\sqrt[3]{x}\\right)^2$ ' +
+              'ou $|x|^{2/3}$ pour couvrir les quatre quadrants (les quatre quarts du plan).',
         },
         {
           kind: 'exemple',
           badge: 'un arc de parabole',
           formula:
-            'Détermine le lieu des points $(\\cos t\\,;\\cos 2t)$ quand $t$ parcourt $\\mathbb{R}$ : équation cartésienne et ' +
-            'partie balayée.',
+            'Détermine le lieu des points $(\\cos t\\,;\\cos 2t)$ quand $t$ parcourt $\\mathbb{R}$ : équation ' +
+              'cartésienne et partie parcourue.',
           steps: [
             { tag: 'identité', text: '$\\cos 2t=2\\cos^2t-1$, donc $y=2x^2-1$' },
             { tag: 'valeurs de x', text: '$x=\\cos t$ parcourt $[-1\\,;1]$, et chaque valeur de $[-1\\,;1]$ est atteinte' },
           ],
           result: {
             tag: 'lieu',
-            text: "l'**arc** de la parabole $y=2x^2-1$ pour $x\\in[-1\\,;1]$, de $(-1\\,;1)$ à $(1\\,;1)$ en passant par $(0\\,;-1)$ — pas la parabole entière",
+            text: 'l\'**arc** de la parabole $y=2x^2-1$ pour $x\\in[-1\\,;1]$, de $(-1\\,;1)$ à $(1\\,;1)$ en passant ' +
+                    'par $(0\\,;-1)$. Ce n\'est pas la parabole entière',
           },
         },
         {
@@ -3386,7 +3459,8 @@ export const lieuxGeometriques: ChapterContent = {
               { x: 1, y: 1, label: '(1;1)', tone: 'accent', labelPos: 'right' },
               { x: 0, y: -1, label: '(0;−1)', tone: 'accent', labelPos: 'right' },
             ],
-            caption: 'le lieu de $(\\cos t\\,;\\cos 2t)$ : seulement l’arc orange de la parabole $y=2x^2-1$ (en gris, la partie jamais atteinte)',
+            caption: 'le lieu de $(\\cos t\\,;\\cos 2t)$ : seulement l’arc orange de la parabole $y=2x^2-1$ (en gris, ' +
+                       'la partie jamais atteinte)',
           },
         },
         {
@@ -3396,7 +3470,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Détermine le lieu des points $\\left(\\dfrac{1}{t+1}\\,;\\dfrac{t+3}{t+1}\\right)$ quand $t$ parcourt ' +
             '$\\mathbb{R}\\setminus\\{-1\\}$.',
           steps: [
-            { tag: 'fraction', text: '$\\dfrac{t+3}{t+1}=1+\\dfrac{2}{t+1}$, donc $y=1+2x$ — sans même isoler $t$' },
+            { tag: 'fraction', text: '$\\dfrac{t+3}{t+1}=1+\\dfrac{2}{t+1}$, donc $y=1+2x$, sans même isoler $t$' },
             { tag: 'valeurs de x', text: '$x=\\dfrac{1}{t+1}$ prend toutes les valeurs **sauf 0**' },
           ],
           result: { tag: 'lieu', text: 'la droite $y=2x+1$, **privée du point** $(0\\,;1)$' },
@@ -3415,17 +3489,19 @@ export const lieuxGeometriques: ChapterContent = {
           kind: 'attention',
           label: 'Piège classique — la racine carrée coupe la courbe en deux',
           text:
-            'Pour $x=\\sqrt{t}+1$, $y=2t-3$ ($t\\geq0$) : $t=(x-1)^2$ donne $y=2(x-1)^2-3$, une parabole. Mais ' +
-            '$x=\\sqrt{t}+1\\geq1$ : le lieu n\'est que la **demi-parabole** $x\\geq1$. De même, ' +
-            "$x=2+3\\cos t$, $y=-1+3\\sin t$ décrit le cercle entier pour $t\\in[0\\,;2\\pi[$, mais seulement le " +
-            'demi-cercle supérieur ($y\\geq-1$) pour $t\\in[0\\,;\\pi]$.',
+            'Pour $x=\\sqrt{t}+1$, $y=2t-3$ ($t\\geq0$) : $t=(x-1)^2$ donne $y=2(x-1)^2-3$, une parabole. ' +
+              'Mais $x=\\sqrt{t}+1\\geq1$ : le lieu n\'est que la **demi-parabole** $x\\geq1$. De même, $x=2+3\\cos t$, ' +
+              '$y=-1+3\\sin t$ décrit le cercle entier pour $t\\in[0\\,;2\\pi[$. Mais il ne décrit que le demi-cercle ' +
+              'du haut ($y\\geq-1$) pour $t\\in[0\\,;\\pi]$.',
         },
         {
           kind: 'entrainement',
           title: 'Courbe paramétrée : élimination et restriction',
           generatorId: '6gen129',
           description: [
-            'Élimine t grâce à une identité (cos² t + sin² t = 1, cos 2t = 2cos² t − 1) ou en l\'isolant, trouve l\'équation cartésienne, puis décide si M décrit toute la courbe, une moitié ou un arc, et par quelle condition.',
+            'Élimine t grâce à une identité (cos² t + sin² t = 1, cos 2t = 2cos² t − 1) ou en l\'isolant. ' +
+              'Trouve l\'équation cartésienne. Décide ensuite si M décrit toute la courbe, une moitié ou un ' +
+              'arc, et grâce à quelle condition.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 129. Courbe paramétrée : élimination et restriction »',
@@ -3435,7 +3511,9 @@ export const lieuxGeometriques: ChapterContent = {
           title: 'Détective d\'erreurs : lieux, droites et cercles',
           generatorId: '6gen131',
           description: [
-            'Trouve la ligne fausse dans la copie d\'un élève (sommets du losange, théorème de la médiane, Apollonius pour k = 1, centre sans diviser par m, incentre, aire variable, tangente verticale, points exclus), explique l\'erreur et corrige.',
+            'Trouve la ligne fausse dans la copie d\'un élève, explique l\'erreur et corrige. Erreurs possibles ' +
+              ': sommets du losange, théorème de la médiane, Apollonius pour k = 1, centre sans diviser par ' +
+              'm. Ou encore : incentre, aire variable, tangente verticale, points exclus.',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 131. Détective d\'erreurs : lieux, droites et cercles »',
@@ -3568,19 +3646,20 @@ export const lieuxGeometriques: ChapterContent = {
       ],
     },
     forward:
-      "Dans [[6e-6h/coniques]], tu retrouveras ces méthodes pour les coniques : la parabole, l'ellipse et " +
-      "l'hyperbole sont elles aussi des lieux géométriques, définis par une condition de distance à un " +
-      'foyer et à une directrice.',
+      'Dans [[6e-6h/coniques]], tu retrouveras ces méthodes. La parabole, l\'ellipse et l\'hyperbole ' +
+        'sont elles aussi des lieux géométriques. Leur condition porte sur la distance à un foyer (un ' +
+        'point fixe) et à une directrice (une droite fixe).',
     entrainement: {
       kind: 'entrainement',
       title: 'Lieux géométriques — quiz vrai/faux',
       generatorId: '6gen72',
       description: [
-        'Des affirmations vrai/faux réparties par thème, qui reprennent tout ce chapitre. Un ' +
-          'seul essai par question — la justification est toujours révélée.',
+        'Des affirmations vrai/faux classées par thème, qui reprennent tout ce chapitre. Un seul essai ' +
+          'par question ; la justification est toujours montrée.',
       ],
       chantier: '6e-6h',
       whereLabel: '6e (6h) → « 72. Lieux géométriques — quiz vrai/faux »',
     },
   },
+  lexique: lexiqueLieuxGeometriques,
 }

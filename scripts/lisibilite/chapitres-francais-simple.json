@@ -105,6 +105,11 @@
       "chapitre": "6e-6h/nombres-complexes",
       "themes": ["complexes"],
       "exceptions": []
+    },
+    {
+      "chapitre": "6e-6h/lieux-geometriques",
+      "themes": ["geometrie-analytique", "lieux"],
+      "exceptions": []
     }
   ]
 }
