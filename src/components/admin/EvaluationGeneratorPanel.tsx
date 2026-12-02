@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CartoucheEcole } from '../../entrainement/export/cartouche'
 import { estConnecteActif, useCompte } from '../../lib/compteContexte'
@@ -41,6 +41,7 @@ import {
   type TypeDocx,
 } from '../../lib/evaluationLocal'
 import { construirePlanRemediation, questionsRemediables, titreSansPrefixe } from '../../lib/evaluationRemediation'
+import { differentParSerieActif, LETTRE_SERIE, ligneDeLaSerie, repartitionChoix, repartitionExercice, reprisesRepartition, type RepartitionSeries } from '../../lib/repartitionSeries'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { fractionsRepartition, texteCompetences, texteRepartition } from '../../lib/repartitionProcessus'
 import { noteCarteRepartition, ReglageRepartition, useRepartitionProfesseur } from './conception/ReglageRepartition'
@@ -560,7 +561,24 @@ export function EvaluationGeneratorPanel({
   const raisonExclusion = calculatrice === 'interdite' ? 'demande une calculatrice' : 'se fait sans calculatrice'
   const reglageSolution = calculatrice === 'interdite' ? 'Autorisée' : 'Interdite'
 
-  function nombreLigne(ligne: LigneSelection): number {
+  /** Questions encore dans la banque d'une ligne « Formule » / « Formule + démonstration » (même
+   * filtre que `construireItemsPayload`). */
+  function idValideChoix(ligne: LigneSelection): ((id: string) => boolean) | undefined {
+    if (ligne.type !== 'formule' && ligne.type !== 'demonstration') return undefined
+    const banque = (ligne.type === 'formule' ? apercusFormule : apercusDemonstration).get(cleSection(ligne.chapitreSlug, ligne.sectionId)) ?? []
+    return (id) => banque.some((q) => q.id === id)
+  }
+
+  /** « Différent pour chaque série » : la ligne telle que la SÉRIE A l'imprime (`ligneDeLaSerie`) — les
+   * totaux (questions, points, durée), l'ordre d'impression et « Ajuster au total » comptent UNE
+   * série. Case décochée : la ligne elle-même. */
+  function vueSerieA(ligne: LigneSelection): LigneSelection {
+    if (!ligne.differentParSerie) return ligne
+    return ligneDeLaSerie(ligne, nombreSeriesEffectif, 0, (cle) => varianteExclue(ligne.cle ?? '', cle), idValideChoix(ligne))
+  }
+
+  function nombreLigne(ligneSaisie: LigneSelection): number {
+    const ligne = vueSerieA(ligneSaisie)
     if (ligne.type !== 'exercice') return ligne.nombre
     return Object.entries(ligne.parVariante ?? {}).reduce((total, [cle, n]) => total + (varianteExclue(ligne.cle ?? '', cle) ? 0 : n), 0)
   }
@@ -570,7 +588,7 @@ export function EvaluationGeneratorPanel({
    * autres types, simple produit `points × nombre` (pas de notion de variante). */
   function pointsLigne(ligneSaisie: LigneSelection): number {
     // Points EFFECTIFS (automatiques, verrouillés ou ajustés) : badge, totaux, parties de l'examen.
-    const ligne = materialiser(ligneSaisie)
+    const ligne = materialiser(vueSerieA(ligneSaisie))
     if (ligne.type === 'exercice') {
       return Object.entries(ligne.parVariante ?? {}).filter(([cle]) => !varianteExclue(ligne.cle ?? '', cle)).reduce(
         (total, [varianteId, nombre]) => total + (ligne.pointsParVariante?.[varianteId] ?? ligne.points) * nombre,
@@ -724,9 +742,12 @@ export function EvaluationGeneratorPanel({
    * questions et leurs points effectifs — « Ajuster au total ». */
   function unitesDePoints(): { ligne: LigneSelection; unite: string; nombre: number; points: number; verrouille: boolean }[] {
     const res: { ligne: LigneSelection; unite: string; nombre: number; points: number; verrouille: boolean }[] = []
-    for (const l of lignes) {
-      if (nombreLigne(l) === 0) continue
-      const ajouter = (unite: string, nombre: number) => res.push({ ligne: l, unite, nombre, points: pointsUnite(l, unite), verrouille: l.modePoints?.[unite] === 'verrouille' })
+    for (const ligne of lignes) {
+      if (nombreLigne(ligne) === 0) continue
+      // « Différent pour chaque série » : seules les unités de la série A comptent (les autres séries
+      // reprennent ses points).
+      const l = vueSerieA(ligne)
+      const ajouter = (unite: string, nombre: number) => res.push({ ligne, unite, nombre, points: pointsUnite(l, unite), verrouille: l.modePoints?.[unite] === 'verrouille' })
       if (l.type === 'exercice') {
         for (const [cle, n] of Object.entries(l.parVariante ?? {})) if (n > 0 && !varianteExclue(l.cle ?? '', cle)) ajouter(cle, n)
       } else if (l.choix?.length) {
@@ -793,7 +814,8 @@ export function EvaluationGeneratorPanel({
    * le repère de la rangée) × nombre, variantes exclues non comptées ; chapitre pas encore noté :
    * constante `dureeMinutes` de l'adaptateur ; vrai/faux : 2 min par affirmation ; sinon ≈ 2,5 min
    * par point (même règle que la durée imprimée sur la copie). */
-  function dureeLigne(ligne: LigneSelection, points: number): number {
+  function dureeLigne(ligneSaisie: LigneSelection, points: number): number {
+    const ligne = vueSerieA(ligneSaisie)
     const adaptateur = ligne.type === 'exercice' ? EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] : undefined
     if (adaptateur) {
       const parVariante = Object.entries(ligne.parVariante ?? {}).filter(([cle, n]) => n > 0 && !varianteExclue(ligne.cle ?? '', cle))
@@ -1462,17 +1484,19 @@ export function EvaluationGeneratorPanel({
 
   /* Liste dans l'ordre d'impression (numérotation des documents, regroupements compris). */
   const cacheInstances = useRef(new Map<string, unknown>())
-  const actives: LigneActive[] = lignes.flatMap((l, index) => {
-    if (nombreLigne(l) === 0) return []
+  const actives: LigneActive[] = lignes.flatMap((ligne, index) => {
+    if (nombreLigne(ligne) === 0) return []
+    // « Différent pour chaque série » : la liste montre la série A.
+    const l = vueSerieA(ligne)
     const m = materialiser(l)
     if (l.type === 'exercice') {
       const variantes = Object.entries(l.parVariante ?? {})
         .filter(([cle, n]) => n > 0 && !varianteExclue(l.cle ?? '', cle))
         .map(([cle, nombre]) => ({ cle, nombre, points: m.pointsParVariante?.[cle] ?? m.points }))
-      return [{ ligne: l, index, variantes, nombre: nombreLigne(l), points: m.points }]
+      return [{ ligne, index, variantes, nombre: nombreLigne(ligne), points: m.points }]
     }
-    if (l.choix?.length) return l.choix.map((id) => ({ ligne: l, index, nombre: 1, points: m.pointsParChoix?.[id] ?? m.points }))
-    return [{ ligne: l, index, nombre: l.nombre, points: m.points }]
+    if (l.choix?.length) return l.choix.map((id) => ({ ligne, index, nombre: 1, points: m.pointsParChoix?.[id] ?? m.points }))
+    return [{ ligne, index, nombre: l.nombre, points: m.points }]
   })
   const signatureActives = JSON.stringify([actives.map((a) => [a.index, a.ligne.processus, a.variantes, a.nombre, a.points]), estExamen ? organisationExamen : '', chapitresSlugs])
   const entrees: EntreeImpression[] = useMemo(
@@ -1503,7 +1527,10 @@ export function EvaluationGeneratorPanel({
         const r = e.retraits.find((x) => x.index === i)
         if (!r) return l
         if (l.type === 'exercice') {
-          const parVariante = { ...l.parVariante, ...Object.fromEntries((r.cles ?? Object.keys(l.parVariante ?? {})).map((c) => [c, 0])) }
+          // « Différent pour chaque série » : la question de la liste (série A) représente toutes les
+          // variantes réparties — elles sont toutes retirées.
+          const cles = differentParSerieActif(l, nombreSeriesEffectif) ? Object.keys(l.parVariante ?? {}) : (r.cles ?? Object.keys(l.parVariante ?? {}))
+          const parVariante = { ...l.parVariante, ...Object.fromEntries(cles.map((c) => [c, 0])) }
           return { ...l, parVariante, nombre: sommeParVariante(parVariante) }
         }
         return { ...l, nombre: 0, choix: undefined }
@@ -1521,7 +1548,7 @@ export function EvaluationGeneratorPanel({
       if (l.type !== 'exercice' || nombreLigne(l) === 0) continue
       const adaptateur = EVALUATION_ADAPTER_REGISTRY[l.cle ?? ''] as Adaptateur | undefined
       if (!adaptateur) continue
-      for (const [cle, n] of Object.entries(l.parVariante ?? {})) {
+      for (const [cle, n] of Object.entries(vueSerieA(l).parVariante ?? {})) {
         if (n <= 0 || varianteExclue(l.cle ?? '', cle)) continue
         const options = optionsEstimation(l, cle)
         const e = estimationEnCache(adaptateur, varianteEstimation(adaptateur, cle), options?.filtre ? options.cleFiltre : undefined)
@@ -1656,6 +1683,162 @@ export function EvaluationGeneratorPanel({
       {p}
     </span>
   )
+
+  /** Case « Différent pour chaque série » (décision du professeur, 02/12/2026) : cochée → les
+   * variantes (ou questions choisies) de la ligne sont RÉPARTIES entre les séries ; d'un choix, le
+   * compteur devient « par série » (au départ : autant que possible sans reprise). Décochée : la ligne
+   * revient au comportement d'avant (choix : toutes les questions cochées dans chaque série). */
+  function basculerDifferent(cible: LigneSelection, coche: boolean) {
+    setLignes((prev) =>
+      prev.map((l) => {
+        if (!memeIdentite(l, cible)) return l
+        const { differentParSerie: _ancien, ...reste } = l
+        void _ancien
+        const choix = (l.type === 'formule' || l.type === 'demonstration') && l.choix?.length ? l.choix : null
+        if (coche) return { ...reste, differentParSerie: true, ...(choix ? { nombre: Math.max(1, Math.floor(choix.length / Math.max(2, nombreSeriesEffectif))) } : {}) }
+        return { ...reste, ...(choix ? { nombre: choix.length } : {}) }
+      }),
+    )
+    setUrlGeneree(null)
+    setGenereLocalementCompte(null)
+  }
+
+  const listeFr = (mots: string[]) => (mots.length <= 1 ? (mots[0] ?? '') : `${mots.slice(0, -1).join(', ')} et ${mots[mots.length - 1]}`)
+
+  /** Phrase des reprises d'une répartition (« la série C reprend la variante de A »). */
+  function texteReprises(r: RepartitionSeries, nomDe: (cle: string) => string, genre: 'variante' | 'question'): string {
+    return reprisesRepartition(r)
+      .map(({ serie, elements }) => {
+        const depuis = [...new Set(elements.map((e) => e.depuis))]
+        const toute = elements.length === r.series[serie].length && depuis.length === 1 && r.series[depuis[0]].length === elements.length
+        if (toute) return `la série ${LETTRE_SERIE(serie)} reprend ${elements.length > 1 ? `les ${genre}s` : `la ${genre}`} de ${LETTRE_SERIE(depuis[0])}`
+        return `la série ${LETTRE_SERIE(serie)} reprend ${listeFr(elements.map((e) => `« ${nomDe(e.element)} » (série ${LETTRE_SERIE(e.depuis)})`))}`
+      })
+      .join(', ')
+  }
+
+  /** Case et répartition affichée sous une ligne (« Série A : … · Série B : … »), seulement à partir
+   * de 2 séries. */
+  function caseDifferent(ligne: LigneSelection, contenu: ReactNode) {
+    if (estExercice || nombreSeriesEffectif < 2) return null
+    return (
+      <div className="conc-different">
+        <label className="admin-eval-checkbox-field">
+          <input type="checkbox" checked={!!ligne.differentParSerie} onChange={(e) => basculerDifferent(ligne, e.target.checked)} />
+          Différent pour chaque série
+        </label>
+        {ligne.differentParSerie && contenu}
+      </div>
+    )
+  }
+
+  /** Répartition des variantes d'un générateur entre les séries, avec ses avertissements discrets. */
+  function resumeDifferentExercice(ligne: LigneSelection, nomDe: (cle: string) => string, adaptateur: Adaptateur | undefined) {
+    const exclue = (cle: string) => varianteExclue(ligne.cle ?? '', cle)
+    const r = repartitionExercice(ligne, nombreSeriesEffectif, exclue)
+    if (!r) {
+      return <p className="conc-repartition-note">Une seule variante cochée : toutes les séries la reprennent, avec d’autres nombres. Cochez d’autres variantes pour les répartir entre les séries.</p>
+    }
+    const notes: string[] = []
+    const reprises = texteReprises(r, nomDe, 'variante')
+    if (reprises) notes.push(`${r.elements.length} variantes pour ${nombreSeriesEffectif} séries${r.parSerie > 1 ? ` (${r.parSerie} par série)` : ''} : ${reprises}.`)
+    const reference = r.series[0]
+    const ecarts: string[] = []
+    r.series.forEach((cles, s) => {
+      if (s === 0) return
+      cles.forEach((cle, j) => {
+        const ref = reference[j]
+        const n = ligne.parVariante?.[cle] ?? 0
+        const nRef = ligne.parVariante?.[ref] ?? 0
+        const p = pointsUnite(ligne, cle, false)
+        const pRef = pointsUnite(ligne, ref, false)
+        if ((n !== nRef || p !== pRef) && !ecarts.some((e) => e.startsWith(`« ${nomDe(cle)} »`)))
+          ecarts.push(`« ${nomDe(cle)} » : ${nRef} × ${nombreFrPanneau(pRef)} pt${pRef > 1 ? 's' : ''} (au lieu de ${n} × ${nombreFrPanneau(p)})`)
+      })
+    })
+    if (ecarts.length > 0) notes.push(`Même nombre d’exercices et mêmes points dans chaque série, ceux de la série A — ${ecarts.join(' ; ')}.`)
+    if (adaptateur) {
+      const durees = r.series.map((cles) =>
+        cles.reduce<number | undefined>((t, cle, j) => {
+          const d = dureeEstimeeVariante(adaptateur, varianteEstimation(adaptateur, cle), optionsEstimation(ligne, cle))
+          return t === undefined || d === undefined ? undefined : t + d * (ligne.parVariante?.[reference[j]] ?? 0)
+        }, 0),
+      )
+      if (durees.every((d): d is number => d !== undefined) && Math.max(...durees) - Math.min(...durees) >= 2)
+        notes.push(`Durées estimées différentes : ${durees.map((d, s) => `${LETTRE_SERIE(s)} ≈ ${Math.max(1, Math.round(d))} min`).join(' · ')}.`)
+    }
+    return (
+      <>
+        <ul className="conc-repartition" aria-label="Répartition entre les séries">
+          {r.series.map((cles, s) => (
+            <li key={s}>
+              <b>Série {LETTRE_SERIE(s)}</b> : {cles.map(nomDe).join(', ')}
+            </li>
+          ))}
+        </ul>
+        {notes.map((n) => (
+          <p className="conc-repartition-note" key={n}>
+            {n}
+          </p>
+        ))}
+      </>
+    )
+  }
+
+  /** Répartition des questions « Connaître » (choix ou tirage au hasard) entre les séries. */
+  function resumeDifferentQuestions(ligne: LigneSelection, banqueChoix: QuestionOuverte[] | null, disponibles: number) {
+    const r = banqueChoix ? repartitionChoix(ligne, nombreSeriesEffectif, (id) => banqueChoix.some((q) => q.id === id)) : null
+    const n = Math.max(1, ligne.nombre)
+    if (!r) {
+      const texte =
+        disponibles >= nombreSeriesEffectif * n
+          ? `Tirage au hasard, différent pour chaque série : aucune question commune (${n} par série, ${disponibles} disponibles).`
+          : disponibles <= n
+            ? `Seulement ${disponibles} question${disponibles > 1 ? 's' : ''} disponible${disponibles > 1 ? 's' : ''} : toutes les séries reçoivent les mêmes.`
+            : `${disponibles} questions disponibles pour ${nombreSeriesEffectif} séries × ${n} : le moins de reprises possible, certaines questions reviendront dans deux séries.`
+      return <p className="conc-repartition-note">{texte}</p>
+    }
+    const question = (id: string) => banqueChoix?.find((q) => q.id === id)
+    const nomDe = (id: string) => (question(id)?.titre ?? id).replace(/\$/g, '')
+    const notes: string[] = []
+    const reprises = texteReprises(r, nomDe, 'question')
+    if (reprises)
+      notes.push(
+        `${r.elements.length} question${r.elements.length > 1 ? 's' : ''} cochée${r.elements.length > 1 ? 's' : ''} pour ${nombreSeriesEffectif} séries × ${r.parSerie} : cochez-en ${nombreSeriesEffectif * r.parSerie} pour que chaque série ait les siennes ; ici, ${reprises}.`,
+      )
+    const ecarts: string[] = []
+    r.series.forEach((ids, s) => {
+      if (s === 0) return
+      ids.forEach((id, j) => {
+        const p = pointsUnite(ligne, `choix:${id}`, false)
+        const pRef = pointsUnite(ligne, `choix:${r.series[0][j]}`, false)
+        if (p !== pRef && !ecarts.some((e) => e.startsWith(`« ${nomDe(id)} »`))) ecarts.push(`« ${nomDe(id)} » : ${nombreFrPanneau(pRef)} pt${pRef > 1 ? 's' : ''} (au lieu de ${nombreFrPanneau(p)})`)
+      })
+    })
+    if (ecarts.length > 0) notes.push(`Mêmes points dans chaque série, ceux de la série A — ${ecarts.join(' ; ')}.`)
+    return (
+      <>
+        <ul className="conc-repartition" aria-label="Répartition entre les séries">
+          {r.series.map((ids, s) => (
+            <li key={s}>
+              <b>Série {LETTRE_SERIE(s)}</b> :{' '}
+              {ids.map((id, k) => (
+                <Fragment key={id}>
+                  {k > 0 && ' · '}
+                  <RichText text={question(id)?.titre ?? id} />
+                </Fragment>
+              ))}
+            </li>
+          ))}
+        </ul>
+        {notes.map((t) => (
+          <p className="conc-repartition-note" key={t}>
+            {t}
+          </p>
+        ))}
+      </>
+    )
+  }
 
   /** Rangée d'un générateur : variantes en puces (repère niveau/durée dans chaque puce), puis une
    * rangée par variante choisie (nombre, points, réglages, copies). */
@@ -1823,9 +2006,21 @@ export function EvaluationGeneratorPanel({
             </div>
           )
         })}
+        {nombreGenerateur > 0 &&
+          caseDifferent(
+            ligne,
+            resumeDifferentExercice(
+              ligne,
+              (cle) => {
+                const v = catalogue.find((x) => x.id === varianteDeCle(cle))
+                return `${v?.label ?? cle}${cle.includes('~') ? ` (${cle.split('~')[1]})` : ''}`
+              },
+              adaptateurLigne,
+            ),
+          )}
         {nombreGenerateur > 0 && (
           <p className="conc-soustotal">
-            Sous-total : {nombreGenerateur} exercice{nombreGenerateur > 1 ? 's' : ''} · ≈ {Math.max(1, Math.round(dureeLigne(ligne, pointsLigne(ligne))))} min
+            Sous-total{repartitionExercice(ligne, nombreSeriesEffectif, (c) => varianteExclue(ligne.cle ?? '', c)) ? ' par série' : ''} : {nombreGenerateur} exercice{nombreGenerateur > 1 ? 's' : ''} · ≈ {Math.max(1, Math.round(dureeLigne(ligne, pointsLigne(ligne))))} min
             {!estExercice && ` · ${nombreFrPanneau(pointsLigne(ligne))} pt${pointsLigne(ligne) > 1 ? 's' : ''}`}
           </p>
         )}
@@ -1843,11 +2038,14 @@ export function EvaluationGeneratorPanel({
     const choix = (ligne.choix ?? []).filter((id) => banqueChoix?.some((q) => q.id === id))
     const cleChoix = `${chapitreCourant.slug}|${section.id}|${ligne.type}`
     const choixOuvert = choixOuverts.has(cleChoix)
+    // « Différent pour chaque série » sur un choix : le compteur dit les questions PAR SÉRIE.
+    const differentChoix = differentParSerieActif(ligne, nombreSeriesEffectif) && choix.length > 0
     const basculerChoix = (id: string, coche: boolean) => {
       const suivant = coche ? [...choix, id] : choix.filter((c) => c !== id)
       // Ordre du cours (pas l'ordre des clics) : la feuille suit l'ordre des sections.
       const ordonne = (banqueChoix ?? []).map((q) => q.id ?? '').filter((qid) => suivant.includes(qid))
-      mettreAJourLigne(chapitreCourant.slug, section.id, ligne.type, ligne.cle, { choix: ordonne, nombre: ordonne.length })
+      const parSerie = ordonne.length === 0 ? 0 : choix.length === 0 ? 1 : Math.max(1, Math.min(ligne.nombre, ordonne.length))
+      mettreAJourLigne(chapitreCourant.slug, section.id, ligne.type, ligne.cle, { choix: ordonne, nombre: differentParSerieActif(ligne, nombreSeriesEffectif) ? parSerie : ordonne.length })
     }
     const nom = nomLigne(ligne, section)
     const idChoix = `choix-${cleChoix.replace(/[^a-z0-9]/gi, '-')}`
@@ -1879,10 +2077,11 @@ export function EvaluationGeneratorPanel({
           </span>
           <span className="conc-reglage-nombre">
             <Stepper
-              valeur={choix.length > 0 ? choix.length : ligne.nombre}
-              max={disponibles}
-              disabled={choix.length > 0}
-              nom={nom}
+              valeur={choix.length > 0 && !differentChoix ? choix.length : ligne.nombre}
+              max={differentChoix ? choix.length : disponibles}
+              min={differentChoix ? 1 : undefined}
+              disabled={choix.length > 0 && !differentChoix}
+              nom={differentParSerieActif(ligne, nombreSeriesEffectif) ? `${nom} — questions par série` : nom}
               onChange={(v) => mettreAJourLigne(chapitreCourant.slug, section.id, ligne.type, ligne.cle, { nombre: v })}
             />
             {!estExercice &&
@@ -1905,10 +2104,13 @@ export function EvaluationGeneratorPanel({
               ))}
           </span>
         </div>
+        {ligne.type !== 'vraiFaux' && (ligne.nombre > 0 || choix.length > 0) && caseDifferent(ligne, resumeDifferentQuestions(ligne, banqueChoix, disponibles))}
         {banqueChoix && banqueChoix.length > 0 && choixOuvert && (
           <fieldset className="admin-eval-choix" id={idChoix}>
             <legend>
-              {ligne.type === 'demonstration' ? 'Démonstrations à donner' : 'Formules à donner'} — les mêmes dans toutes les séries. Aucune cochée : tirage au hasard.
+              {ligne.type === 'demonstration' ? 'Démonstrations à donner' : 'Formules à donner'} —{' '}
+              {differentParSerieActif(ligne, nombreSeriesEffectif) ? 'réparties entre les séries (« Différent pour chaque série »)' : 'les mêmes dans toutes les séries'}. Aucune cochée : tirage au
+              hasard.
             </legend>
             {banqueChoix.map((q) => (
               <label className="admin-eval-choix-item" key={q.id}>

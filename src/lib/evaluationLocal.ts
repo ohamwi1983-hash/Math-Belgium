@@ -23,7 +23,7 @@ import { EVALUATION_ADAPTER_REGISTRY } from './evaluationAdapterRegistry'
 import { groupeVerdict } from '../entrainement/export/groupesVerdict'
 import { indexVariante, tirerInstance, varianteToujoursExacte } from './tirageInstance'
 import { chapitreAUneBanqueVraiFauxLocale, chargerThemeVraiFaux } from './banquesVraiFaux'
-import { LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_5E_6H, LEVELSLUG_FONCTIONNEL_6E, type EnTeteEvaluation, type ItemPayload, type LigneSelection, type QuestionOuverte } from './evaluationPayload'
+import { LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_5E_6H, LEVELSLUG_FONCTIONNEL_6E, type EnTeteEvaluation, type EntreeVariantePayload, type ItemPayload, type LigneSelection, type QuestionOuverte } from './evaluationPayload'
 
 /**
  * Génération locale (SANS passer par plateforme-maths) des documents d'une évaluation / feuille
@@ -42,7 +42,9 @@ import { LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONN
  * variante que la série A avec une autre graine (autres nombres, même difficulté), et mélange
  * l'ordre des questions à l'intérieur de chaque processus. Limite : un générateur sans catalogue
  * de variantes (entrée unique « Tirage aléatoire ») ne peut pas garantir la même famille d'une
- * série à l'autre — son tirage reste libre.
+ * série à l'autre — son tirage reste libre. Ligne « Différent pour chaque série »
+ * (`LigneSelection.differentParSerie`, `exercice.parVarianteParSerie`) : chaque série tire SES
+ * variantes (`lib/repartitionSeries.ts`), la même structure valant alors par variante.
  *
  * Historique : les empreintes (générateur + texte de l'énoncé) des exercices déjà imprimés sont
  * gardées en localStorage ; un nouveau tirage qui retombe sur un exercice déjà vu est retenté
@@ -383,6 +385,10 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
   /** Structure de chaque question de la série A (cas particulier, type de question), reproduite
    * question par question dans les autres séries — mêmes questions, autres nombres. */
   const structureParItem = new Map<number, { varianteId: string; cas: string | null; forme?: string }[]>()
+  /** « Différent pour chaque série » (`exercice.parVarianteParSerie`) : la même structure, mais PAR
+   * ENTRÉE (variante de la ligne, clé « item|clé ») — la première série qui tire une variante fixe sa
+   * structure, une série qui la reprend (moins de variantes que de séries) la reproduit. */
+  const structureParEntree = new Map<string, { varianteId: string; cas: string | null; forme?: string }[]>()
   /** Groupes « à verdict » (`groupesVerdict`, décision de l'utilisateur) : un paquet mélangé des
    * variantes membres par (item, groupe), distribué question après question, série A puis B… —
    * verdicts équilibrés sur l'ensemble des séries et différents d'une série à l'autre ; paquet
@@ -416,7 +422,9 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
         // Réglages PAR VARIANTE (décision de l'utilisateur) : chaque entrée (variante, éventuellement
         // dupliquée) a ses paramètres décochés et sa case « cas particulier » ; l'ancien réglage de
         // ligne (plans enregistrés) s'applique encore aux entrées qui n'ont pas les leurs.
-        const entrees = item.exercice.parVariante.filter((v) => v.nombre > 0)
+        // « Différent pour chaque série » : les entrées de CETTE série (sinon toutes, comme avant).
+        const parSerie = item.exercice.parVarianteParSerie
+        const entrees: (EntreeVariantePayload & { cle?: string })[] = (parSerie ? (parSerie[s] ?? parSerie[0]) : item.exercice.parVariante).filter((v) => v.nombre > 0)
         const exclusDe = (e: (typeof entrees)[number]): string[] | null =>
           adaptateur.parametresAuChoix ? (e.parametresExclus ?? item.exercice!.parametresExclus ?? []).filter((id) => idsParametres.includes(id)) : null
         const casDe = (e: (typeof entrees)[number], i: number): boolean =>
@@ -441,7 +449,46 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
           }),
         )
         let instances: InstancePlan[]
-        if (equilibre && structureA && structureA.length === questions.length) {
+        /** Série B, C… : reproduit une structure question par question (même cas particulier, même type
+         * de question ; un groupe « à verdict » qui change de variante ne garde que le cas oui / non). */
+        const reproduire = (q: (typeof questions)[number], st: { varianteId: string; cas: string | null; forme?: string }): InstancePlan => {
+          const meme = st.varianteId === q.varianteId || q.formeCommune
+          const cas = meme ? (st.cas ?? 'complet') : st.cas ? 'particulier' : 'complet'
+          return { varianteId: q.varianteId, points: q.points, graine: graineInedite(generatorId, adaptateur, q.varianteId, dejaVues, contrainteDe(cas, q.exclus, meme ? st.forme : undefined), false, vuesSerie).graine }
+        }
+        if (parSerie) {
+          // « Différent pour chaque série » : structure PAR ENTRÉE (variante de la ligne).
+          instances = []
+          entrees.forEach((e, indexEntree) => {
+            const siennes = questions.filter((q) => q.indexEntree === indexEntree)
+            const cleStructure = `${indexItem}|${e.cle ?? e.varianteId}`
+            const structure = equilibre ? structureParEntree.get(cleStructure) : undefined
+            if (structure && structure.length === siennes.length) {
+              instances.push(...siennes.map((q, k) => reproduire(q, structure[k])))
+              return
+            }
+            const tirees: InstancePlan[] = siennes.map(({ varianteId, points, exclus }) => ({ varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe('complet', exclus), false, vuesSerie).graine }))
+            if (equilibre && adaptateur.libelleCasParticulier && casDe(e, indexEntree)) {
+              for (let k = siennes.length - 1; k >= 0; k--) {
+                const essai = graineInedite(generatorId, adaptateur, tirees[k].varianteId, dejaVues, contrainteDe('particulier', siennes[k].exclus), true, vuesSerie)
+                if (essai.casParticulier && casRespecte(essai.casParticulier, 'particulier')) {
+                  tirees[k] = { ...tirees[k], graine: essai.graine }
+                  break
+                }
+              }
+            }
+            if (equilibre && adaptateur.profilInstance) {
+              structureParEntree.set(
+                cleStructure,
+                tirees.map((inst) => {
+                  const profil = adaptateur.profilInstance!(tirerInstance(adaptateur, inst.varianteId, inst.graine))
+                  return { varianteId: inst.varianteId, cas: autresCaracteristiques(profil, idsParametres), forme: profil.forme }
+                }),
+              )
+            }
+            instances.push(...tirees)
+          })
+        } else if (equilibre && structureA && structureA.length === questions.length) {
           instances = questions.map(({ varianteId, points, exclus, formeCommune }, k) => {
             // Groupe « à verdict » : la variante peut différer de la série A — on garde alors le cas
             // particulier (oui / non) mais pas la forme, propre à la variante (sauf groupe à

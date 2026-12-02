@@ -86,6 +86,7 @@ import { catalogueAvecGroupes, variantesDe } from '../entrainement/export/groupe
 import { QUESTIONS_FORMULES } from './questionsFormules'
 import { varianteToujoursExacte } from './tirageInstance'
 import { texteSansLiens } from './lienChapitre'
+import { differentParSerieActif, ligneDeLaSerie, repartirEntreSeries, repartitionChoix, repartitionExercice } from './repartitionSeries'
 import { GENERATEURS_EVALUATION_PILOTE, type GeneratorConfig } from './generateursPilote'
 
 const EVALUATION_BASE_URL_PAR_LEVELSLUG: Record<string, string> = {
@@ -2250,7 +2251,7 @@ export function nettoyerChoixIntrouvables(ligne: LigneSelection, chapitre: Chapi
     r ? Object.fromEntries(gardes.filter((id) => r[cle(id)] !== undefined).map((id) => [cle(id), r[cle(id)]])) : undefined
   if (gardes.length > 0) {
     return {
-      ligne: { ...ligne, choix: gardes, nombre: gardes.length, pointsParChoix: garder(ligne.pointsParChoix, (id) => id), modePoints: garder(ligne.modePoints, (id) => `choix:${id}`) },
+      ligne: { ...ligne, choix: gardes, nombre: ligne.differentParSerie ? Math.max(1, Math.min(ligne.nombre, gardes.length)) : gardes.length, pointsParChoix: garder(ligne.pointsParChoix, (id) => id), modePoints: garder(ligne.modePoints, (id) => `choix:${id}`) },
       perdus,
     }
   }
@@ -5101,6 +5102,13 @@ export interface LigneSelection {
    * la main ou plan rechargé, jamais écrasé ; « ajuste » = mis à l'échelle par « Ajuster au total »
    * (gardé tant qu'on ne réajuste pas). Sans effet sur les documents (seuls les points comptent). */
   modePoints?: Record<string, 'verrouille' | 'ajuste'>
+  /** Case « Différent pour chaque série » (décision du professeur, 02/12/2026 ; visible à partir de
+   * 2 séries) : exercice → variantes cochées RÉPARTIES entre les séries (A la 1re, B la 2e…) ;
+   * formule / démonstration avec un choix → questions cochées réparties, `nombre` = questions PAR
+   * série ; tirage au hasard → aucune question commune entre séries quand la banque le permet. Même
+   * nombre de questions et mêmes points dans chaque série (ceux de la série A). Absent / `false` :
+   * comportement d'avant (plans enregistrés relus à l'identique). Voir `lib/repartitionSeries.ts`. */
+  differentParSerie?: boolean
 }
 
 /** Id réel de variante d'une clé de `parVariante` (« carre~2 » → « carre ») : une variante
@@ -5125,6 +5133,15 @@ export function sommeParVariante(parVariante: Record<string, number> | undefined
   return Object.values(parVariante ?? {}).reduce((total, n) => total + n, 0)
 }
 
+/** Une entrée (variante, éventuellement dupliquée) d'une ligne d'exercice, avec SES réglages. */
+export interface EntreeVariantePayload {
+  varianteId: string
+  nombre: number
+  points: number
+  parametresExclus?: string[]
+  inclureCasParticulier?: boolean
+}
+
 export interface ItemPayload {
   processus: Processus
   titreSection: string
@@ -5134,7 +5151,12 @@ export interface ItemPayload {
   exercice?: {
     generatorId: IdGenerateurPilote
     /** Une entrée par variante (ou variante dupliquée), avec SES réglages de tirage équilibré. */
-    parVariante: { varianteId: string; nombre: number; points: number; parametresExclus?: string[]; inclureCasParticulier?: boolean }[]
+    parVariante: EntreeVariantePayload[]
+    /** « Différent pour chaque série » (`LigneSelection.differentParSerie`, au moins deux variantes) :
+     * les entrées de CHAQUE série (indice = série), `cle` = clé de la ligne (`parVariante`, copies
+     * « id~n ») qui identifie l'entrée d'une série à l'autre (même structure par variante). Absent :
+     * toutes les séries reçoivent `parVariante` (comportement d'avant). Génération locale seulement. */
+    parVarianteParSerie?: (EntreeVariantePayload & { cle: string })[][]
     /** Ancien format (réglages de ligne) : encore lu si les entrées n'ont pas leurs propres réglages. */
     inclureCasParticulier?: boolean
     parametresExclus?: string[]
@@ -5201,6 +5223,19 @@ function construireOuvertesParSerie(banque: QuestionOuverte[], nombre: number, n
     return Array.from({ length: nombreSeries }, () => selection)
   }
   return Array.from({ length: nombreSeries }, () => sansDoublonsEnonce(piocherAleatoire(banque, banque.length)).slice(0, nombre).map(pourPayload))
+}
+
+/** « Différent pour chaque série », tirage au hasard : une seule pioche mélangée, RÉPARTIE entre les
+ * séries (`repartirEntreSeries`) — aucune question commune quand la banque en a assez (séries ×
+ * nombre), sinon le moins de reprises possible ; banque trop petite pour en changer : la même
+ * sélection partout. */
+function construireOuvertesDifferentes(banque: QuestionOuverte[], nombre: number, nombreSeries: number): QuestionOuverte[][] {
+  const distinctes = sansDoublonsEnonce(piocherAleatoire(banque, banque.length))
+  if (distinctes.length <= nombre) {
+    const selection = distinctes.map(pourPayload)
+    return Array.from({ length: nombreSeries }, () => selection)
+  }
+  return repartirEntreSeries(distinctes.length, nombre, nombreSeries).map((indices) => indices.map((i) => pourPayload(distinctes[i])))
 }
 
 export interface EnTeteEvaluation {
@@ -5336,30 +5371,35 @@ export function construireItemsPayload(entete: EnTeteEvaluation, lignes: LigneSe
     if (ligne.type === 'exercice') {
       const config = generateursPourSection(ligne.chapitreSlug, ligne.sectionId).find((g) => g.generatorId === ligne.cle)
       if (!config) continue
-      const parVariante = Object.entries(ligne.parVariante ?? {})
-        .filter(
-          ([cle, nombre]) =>
-            nombre > 0 &&
-            !(entete.calculatrice === 'interdite' && varianteExigeCalculatrice(config.generatorId, varianteDeCle(cle))) &&
-            // Calculatrice autorisée : une variante toujours exacte n'est jamais tirée (pas de palier de repli).
-            !(entete.calculatrice === 'autorisee' && varianteToujoursExacte(config.generatorId, varianteDeCle(cle))),
-        )
-        .map(([cle, nombre]) => {
-          const reglages = reglagesVariante(ligne, cle)
-          return {
-            varianteId: varianteDeCle(cle),
-            nombre,
-            points: ligne.pointsParVariante?.[cle] ?? ligne.points,
-            parametresExclus: parametresAuChoix(config.generatorId).length > 0 ? reglages.parametresExclus : undefined,
-            inclureCasParticulier: reglages.inclureCasParticulier && !!libelleCasParticulier(config.generatorId),
-          }
-        })
+      const exclue = (cle: string) =>
+        (entete.calculatrice === 'interdite' && varianteExigeCalculatrice(config.generatorId, varianteDeCle(cle))) ||
+        // Calculatrice autorisée : une variante toujours exacte n'est jamais tirée (pas de palier de repli).
+        (entete.calculatrice === 'autorisee' && varianteToujoursExacte(config.generatorId, varianteDeCle(cle)))
+      const entreesDe = (l: LigneSelection) =>
+        Object.entries(l.parVariante ?? {})
+          .filter(([cle, nombre]) => nombre > 0 && !exclue(cle))
+          .map(([cle, nombre]) => {
+            const reglages = reglagesVariante(l, cle)
+            return {
+              cle,
+              varianteId: varianteDeCle(cle),
+              nombre,
+              points: l.pointsParVariante?.[cle] ?? l.points,
+              parametresExclus: parametresAuChoix(config.generatorId).length > 0 ? reglages.parametresExclus : undefined,
+              inclureCasParticulier: reglages.inclureCasParticulier && !!libelleCasParticulier(config.generatorId),
+            }
+          })
+      const parVariante = entreesDe(ligne).map(({ cle: _cle, ...entree }) => (void _cle, entree))
       if (parVariante.length === 0) continue
+      // « Différent pour chaque série » : les variantes de la ligne réparties entre les séries.
+      const parVarianteParSerie = repartitionExercice(ligne, nombreSeries, exclue)
+        ? Array.from({ length: nombreSeries }, (_, s) => entreesDe(ligneDeLaSerie(ligne, nombreSeries, s, exclue)))
+        : undefined
       items.push({
         processus: ligne.processus,
         titreSection,
         points: ligne.points,
-        exercice: { generatorId: config.generatorId, parVariante },
+        exercice: { generatorId: config.generatorId, parVariante, ...(parVarianteParSerie ? { parVarianteParSerie } : {}) },
         section: sectionRef,
       })
     } else if (ligne.type === 'vraiFaux') {
@@ -5378,10 +5418,24 @@ export function construireItemsPayload(entete: EnTeteEvaluation, lignes: LigneSe
       // `nettoyerChoixIntrouvables`) : tirage au hasard du même nombre de questions plutôt qu'une
       // ligne qui disparaîtrait sans prévenir.
       const choisies = trouvees && trouvees.length > 0 ? trouvees : null
-      const nombreTire = trouvees && trouvees.length === 0 ? ligne.choix!.length : ligne.nombre
-      const ouvertesParSerie = choisies
-        ? Array.from({ length: nombreSeries }, () => choisies.map((q) => pourPayload({ ...q, points: ligne.pointsParChoix?.[q.id ?? ''] ?? ligne.points })))
-        : construireOuvertesParSerie(banque, nombreTire, nombreSeries, ligne.type !== 'comprehension')
+      const different = differentParSerieActif(ligne, nombreSeries)
+      const nombreTire = trouvees && trouvees.length === 0 && !different ? ligne.choix!.length : ligne.nombre
+      // « Différent pour chaque série » avec un choix : questions cochées réparties (même nombre et
+      // mêmes points par série, ceux de la série A — `ligneDeLaSerie`).
+      const repartition = choisies && different ? repartitionChoix(ligne, nombreSeries, (id) => choisies.some((q) => q.id === id)) : null
+      const ouvertesParSerie = repartition
+        ? Array.from({ length: nombreSeries }, (_, s) => {
+            const vue = ligneDeLaSerie(ligne, nombreSeries, s, undefined, (id) => choisies!.some((q) => q.id === id))
+            return (vue.choix ?? []).map((id) => {
+              const q = choisies!.find((x) => x.id === id)!
+              return pourPayload({ ...q, points: vue.pointsParChoix?.[id] ?? ligne.points })
+            })
+          })
+        : choisies
+          ? Array.from({ length: nombreSeries }, () => choisies.map((q) => pourPayload({ ...q, points: ligne.pointsParChoix?.[q.id ?? ''] ?? ligne.points })))
+          : different
+            ? construireOuvertesDifferentes(banque, nombreTire, nombreSeries)
+            : construireOuvertesParSerie(banque, nombreTire, nombreSeries, ligne.type !== 'comprehension')
       if (ouvertesParSerie[0].length > 0) items.push({ processus: ligne.processus, titreSection, points: ligne.points, ouvertesParSerie, section: sectionRef })
     }
   }
@@ -5394,7 +5448,13 @@ export function buildEvaluationUrl(levelSlug: string, entete: EnTeteEvaluation, 
   if (!baseUrl) return null
 
   // `section` ne sert qu'à la génération locale : inutile d'allonger l'URL avec.
-  const items = construireItemsPayload(entete, lignes, chapitres).map(({ section: _section, ...reste }) => reste)
+  // `section` et `parVarianteParSerie` (« Différent pour chaque série » des exercices) ne servent qu'à
+  // la génération locale : plateforme-maths ne les lit pas.
+  const items = construireItemsPayload(entete, lignes, chapitres).map(({ section: _section, ...reste }) => {
+    if (!reste.exercice?.parVarianteParSerie) return reste
+    const { parVarianteParSerie: _ps, ...exercice } = reste.exercice
+    return { ...reste, exercice }
+  })
   if (items.length === 0) return null
 
   const base64 = encoderPayload({
