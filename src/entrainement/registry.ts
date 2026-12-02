@@ -53,6 +53,7 @@ const CH_5E_DERIVEES_APPLICATIONS: ChapitreInfo = { chantier: '5e-4h', chapitreS
 // adaptateur papier, corrigé, profil, et sous-dossiers `core/`, `moteur/`, `ui/`, `composants/`, `export/`) ;
 // l'infrastructure partagée (composants communs, `5e-4h/ui5e` générique, utilitaires) est IMPORTÉE.
 export const CH_56_NOMBRES_REELS_SUITES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'nombres-reels-suites', chapitreTitle: 'Nombres réels et suites' }
+export const CH_56_FONCTIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'fonctions-trigonometriques', chapitreTitle: 'Fonctions trigonométriques' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -524,4 +525,27 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen17': entree(CH_56_NOMBRES_REELS_SUITES, () => import('./5e-6h/App56gen17').then((m) => ({ default: m.App56gen17 }))),
   '56gen18': entree(CH_56_NOMBRES_REELS_SUITES, () => import('./5e-6h/App56gen18').then((m) => ({ default: m.App56gen18 }))),
   '56gen19': entree(CH_56_NOMBRES_REELS_SUITES, () => import('./5e-6h/App56gen19').then((m) => ({ default: m.App56gen19 }))),
+  // --- 5e (6h), « Fonctions trigonométriques » (squelette du coordinateur, 02/12/2026) ---
+  // Copies enrichies 56gen29–56gen42 (chantier D) : ALIAS PROVISOIRES vers les applis 5e (4h) d'origine, pour que les
+  // cartes du chapitre s'ouvrent dès maintenant. Le chantier D remplace CHAQUE ligne par sa copie
+  // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
+  // 56gen29 ← 5gen56, 56gen30 ← 5gen6, … (plan : .claude/rules/content-history.md, « 5e (6h), Fonctions trigonométriques »).
+  '56gen29': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen56').then((m) => ({ default: m.App5gen56 }))), // ⟨alias provisoire : copie 5gen56⟩
+  '56gen30': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen6').then((m) => ({ default: m.App5gen6 }))), // ⟨alias provisoire : copie 5gen6⟩
+  '56gen31': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen7').then((m) => ({ default: m.App5gen7 }))), // ⟨alias provisoire : copie 5gen7⟩
+  '56gen32': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen12').then((m) => ({ default: m.App5gen12 }))), // ⟨alias provisoire : copie 5gen12⟩
+  '56gen33': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen51').then((m) => ({ default: m.App5gen51 }))), // ⟨alias provisoire : copie 5gen51⟩
+  '56gen34': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen8').then((m) => ({ default: m.App5gen8 }))), // ⟨alias provisoire : copie 5gen8⟩
+  '56gen35': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen52').then((m) => ({ default: m.App5gen52 }))), // ⟨alias provisoire : copie 5gen52⟩
+  '56gen36': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen9').then((m) => ({ default: m.App5gen9 }))), // ⟨alias provisoire : copie 5gen9⟩
+  '56gen37': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen53').then((m) => ({ default: m.App5gen53 }))), // ⟨alias provisoire : copie 5gen53⟩
+  '56gen38': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen54').then((m) => ({ default: m.App5gen54 }))), // ⟨alias provisoire : copie 5gen54⟩
+  '56gen39': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen13').then((m) => ({ default: m.App5gen13 }))), // ⟨alias provisoire : copie 5gen13⟩
+  '56gen40': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen50').then((m) => ({ default: m.App5gen50 }))), // ⟨alias provisoire : copie 5gen50⟩
+  '56gen41': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen57').then((m) => ({ default: m.App5gen57 }))), // ⟨alias provisoire : copie 5gen57⟩
+  '56gen42': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen40').then((m) => ({ default: m.App5gen40 }))), // ⟨alias provisoire : copie 5gen40⟩
+  // Nouveaux générateurs 56gen43–56gen50 (chantier E) : une ligne chacun, à AJOUTER ici dans l'ordre, quand l'appli existe
+  // (`entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56genN')…)`). Réservés : 56gen43 degrés / radians / mesure
+  // principale ; 56gen44 repérer un angle par sin, cos ou tan ; 56gen45 angles associés ; 56gen46 caractéristiques de
+  // sin, cos, tan ; 56gen47 forme A sin(ωx + φ) + b ; 56gen48 le son ; 56gen49 règle des douzièmes ; 56gen50 oscillogramme.
 }

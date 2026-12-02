@@ -813,6 +813,10 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen17'] = versionPapier(adaptateur56gen17) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen18'] = versionPapier(adaptateur56gen18) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen19'] = versionPapier(adaptateur56gen19) as unknown as AdaptateurFeuilleExercices<never>
 
+// ⟨5e (6h) — « Fonctions trigonométriques » : réservé aux adaptateurs 56gen29–56gen42 (copies, chantier D) puis
+//   56gen43–56gen50 (nouveaux, chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un
+//   bloc par chantier.⟩
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

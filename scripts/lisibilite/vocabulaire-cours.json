@@ -794,5 +794,6 @@
     { "mot": "taux moyen", "formes": ["taux moyen constant"] },
     { "mot": "valeur la plus probable", "formes": ["valeurs les plus probables"] },
     { "mot": "seuil d'alerte", "formes": ["seuils d'alerte"] }
-  ]
+  ],
+  "trigonometrie-fonctions": []
 }

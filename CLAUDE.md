@@ -67,7 +67,7 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   carte « Ma classe » et trois portes — Mon cours avec « Reprendre » (dernière étape ouverte DE CETTE ANNÉE,
   clé `parcours:derniere-etape`), M'entraîner (`/entrainer`), Préparer mon interro (`/suivi/plan`) —, chapitres de
   l'année avec leur progression (celle des pages de chapitre, jamais envoyée). Les quatre années restent
-  dans le DOM (25 liens de chapitres dans la page pré-rendue, 26 pages pré-rendues) : ce qui est montré dépend de `<html
+  dans le DOM (26 liens de chapitres dans la page pré-rendue, 27 pages pré-rendues) : ce qui est montré dépend de `<html
   data-annee-accueil>`, posé avant le JS par le script en ligne d'`index.html` (même logique que
   `anneeDeDepart`, à garder en accord). Recherche dans l'en-tête (`components/RechercheSite.tsx`, toutes
   les pages à `SiteHeader`) : titres de chapitres, d'étapes (`title`, `titreCourt`, `kicker`) et

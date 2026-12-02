@@ -44,6 +44,7 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'statistique-deux-variables': () => import('../entrainement/5e-4h/generateurs5e/quizStatDeuxVariables5e/banque').then((m) => m.BANQUE_QUIZ_STAT_DEUX_VARIABLES_5E),
   // 5e (6h) — quiz 56gen13 (réels, suites, algèbre financière)
   'nombres-reels-suites': () => import('../entrainement/5e-6h/generateurs56/quizNombresReelsSuites/banqueChapitre').then((m) => m.BANQUE_QUIZ_NOMBRES_REELS_SUITES),
+  // ⟨réservé (chantier D, quiz 56gen42) : 'fonctions-trigonometriques': () => import('../entrainement/5e-6h/generateurs56/quizFonctionsTrigonometriques/banque')…⟩
   // 6e (6h)
   'fonctions-reciproques-cyclometriques': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsReciproquesCyclometriques/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES),
   'fonctions-exponentielles': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsExponentielles/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_EXPONENTIELLES),

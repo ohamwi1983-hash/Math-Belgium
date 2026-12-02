@@ -417,4 +417,8 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'axiomes', generatorId: '56gen17', label: 'Énoncés quantifiés et axiomes (56gen17)', processus: 1 },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'valeur-absolue', generatorId: '56gen18', label: 'Équations et inéquations avec valeurs absolues (56gen18)', processus: 2 },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'valeur-absolue', generatorId: '56gen19', label: 'Écrire sans valeur absolue (56gen19)', processus: 2 },
+  // ⟨5e (6h), « Fonctions trigonométriques » — réservé : copies 56gen29–56gen42 (chantier D, sections encadrer-pi,
+  //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
+  //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par
+  //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes.⟩
 ]
