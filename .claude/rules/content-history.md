@@ -7584,3 +7584,41 @@ ex. 16 5 h 53 + 6 × 54 min = 11 h 17 (tableau : 11 h 16) ; ex. 6 d « angle ins
 (pas 1350), théorème du XVᵉ siècle ; centre noté C puis O. Analyse croisée, enrichissement proposé de chaque copie,
 chantiers R1–R4, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-trigo/plan.md` (à recopier dans le brief de
 chaque chantier). Build : 27 pages pré-rendues, 26 liens de chapitres sur l'accueil.
+
+**Chantier G1 (02/12/2026) — trois ateliers nouveaux** : `enroulement-reels-widget` (point 5, après les blocs copiés de la
+4h et les ajouts R ; avant les cartes 56gen43 / 56gen44), `roue-velo-sinus-widget` et `ombre-rayon-cosinus-widget`
+(point 6, avant « Les trois fonctions de référence » et les courbes). Fichiers : `src/interactive/<tag>.js` +
+`register-<tag>.js`, module commun **`roue-trigo-commun.js`** (nom propre à G1, pour ne pas croiser un éventuel module
+de G2) : multiples de π (`texPi` « \dfrac{5\pi}{6} », `txtPi` « 5π⁄6 » avec U+2044), cos / sin exacts des multiples
+de 30° et 45° (`cosTexDeg`, `sinTexDeg`), et `definirRoue(tag, 'sin' | 'cos')` (les deux ateliers « roue » ne diffèrent
+que par ce mode). Briques reprises : `katex-shadow.js`, curseurs − / + de `variables-aleatoires-commun.js`, `CSS_LIEUX`
+et `lecteur`, `CSS_STAT` / `el` / `texte`, `CSS_RS` / `insecables` / `nb` / `texNb`.
+- **`enroulement-reels-widget`** (synthèses 3–4, fig. 17–18) : la droite des réels, verticale et tangente en A(1 ; 0),
+  s'enroule (curseur « Enroulement » 0–100 % ou bouton « Enrouler » / « Dérouler ») : le morceau [0 ; x] se pose sur
+  le cercle, le reste de la droite reste TANGENT au point où elle quitte le cercle (enroulement physique) ; graduations
+  qui suivent le ruban (π⁄12, nombres aux multiples de π⁄2 ; ou 0,5 et entiers en mode décimal), flèche au bout positif.
+  x de −4π à 4π (pas π⁄12, valeurs exactes) ou décimal (−6,2…6,2, plus ± 2π) ; boutons « − 2π » / « + 2π » : même point
+  M, nombre de tours ; mesure principale α dans ]−π ; π] (arc vert fléché), x = α + 2kπ, coordonnées (cos x ; sin x)
+  exactes pour les multiples de π⁄6 et π⁄4, liste x + 2kπ (k = −2…2). Chaque nouveau tour est dessiné 6 px plus loin
+  (sinon les tours se cachent) ; M reste sur le cercle, relié au réel x par un pointillé. Fenêtre FIXE (rayon 1 = 56 px).
+- **`roue-velo-sinus-widget`** (exploration 5, fig. 8) : roue de rayon 1 à 12 rayons, pipette en P₀…P₁₂ (arcs de π⁄6),
+  arc parcouru en orange reporté sur l'axe des x, hauteur (vert) reportée par une horizontale → points placés un à un
+  (P₀ à Pₖ) ; « Relier par la courbe » ; « Même sinus » / « Sinus opposé » (anneaux roses sur la roue et le repère,
+  sin(π − x) = sin x, sin(π + x) = −sin x) ; tableau de valeurs exactes rempli au fur et à mesure (défile sur téléphone).
+  Glisser la pipette au doigt / à la souris sur la roue (aimantée sur Pₖ, P₀ / P₁₂ selon le sens) ou le long de l'axe
+  des x ; curseur P (clavier), Précédent / Suivant, « Faire tourner » (lecture automatique), Tout placer, Recommencer.
+- **`ombre-rayon-cosinus-widget`** (exploration 6, fig. 9) : même roue ; l'ombre du rayon [OP] (projection orthogonale,
+  rayon de lumière en pointillé) sur le diamètre horizontal, en bleu ; elle PIVOTE d'un quart de tour (arc pointillé
+  fléché, sens positif) sur le diamètre vertical, puis se reporte par une horizontale au-dessus de x (en dessous si
+  l'ombre est à gauche de O : « elle compte en négatif ») ; « Même cosinus » (cos(−x) = cos x) / « Cosinus opposé »
+  (cos(π + x) = −cos x).
+Vérifié (build de test, vraie page du chapitre, atelier ouvert dans son panneau, iPhone 13 et 1 280 px, clair et sombre, dsf 3 ;
+`scratchpad/c56-trigo/G1-test.mjs`) : souris (glisser la pipette de P₁ à P₄), doigt (événements pointeur tactiles, boutons
+touchés), clavier (curseurs : PageUp, flèches, End) ; « Enrouler » → « arrivé sur le cercle », + 2π → « 1 tour complet »,
+3π → α = π, mode décimal 2 − 2π → α = 2 (exact) ; partenaires P₂ (sinus de P₄) et P₈ (cosinus de P₄) ; lecture
+automatique ; 0 erreur console, 0 `.katex-error`, 0 étiquette SVG rognée, 0 cible < 44 px, 0 KaTeX hors du widget (le
+tableau de valeurs défile), aucun défilement horizontal, texte visible sans `$ ^ \ / * NaN undefined Infinity [[`,
+`aria-label` sans `\ { } _ ^`. Projection (faux Supabase, 1 920 × 1 080, `G1-projection.mjs`) : les trois ateliers
+montés, 0 erreur. Valeurs recoupées par un recalcul indépendant (`G1/calculs-g1.py` : codes exacts sin / cos des kπ⁄6,
+partenaires « même » / « opposé », valeurs exactes des 65 multiples de 30° / 45° entre −4π et 4π, mesures principales et
+tours, mode décimal). Captures : `scratchpad/c56-trigo/G1/cap/`.

@@ -260,6 +260,9 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'simple-compose-widget': () => import('../../interactive/register-simple-compose-widget.js'),
   'ligne-temps-annuites-widget': () => import('../../interactive/register-ligne-temps-annuites-widget.js'),
   'simulateur-credit-widget': () => import('../../interactive/register-simulateur-credit-widget.js'),
+  'enroulement-reels-widget': () => import('../../interactive/register-enroulement-reels-widget.js'),
+  'roue-velo-sinus-widget': () => import('../../interactive/register-roue-velo-sinus-widget.js'),
+  'ombre-rayon-cosinus-widget': () => import('../../interactive/register-ombre-rayon-cosinus-widget.js'),
 }
 
 /**

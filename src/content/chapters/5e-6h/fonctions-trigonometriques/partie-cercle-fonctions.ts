@@ -184,8 +184,15 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       //     T(1 ; 2)), deux points du cercle, valeurs approchées par la calculatrice — AUCUNE résolution d'équation ni
       //     famille de solutions (décision du professeur du 02/12/2026 : les équations trigonométriques sont dans un
       //     autre chapitre de 5e (6h)).⟩
-      // ⟨atelier à poser (chantier G) : `enroulement-reels-widget` — la droite des réels s'enroule autour du cercle ; x et
-      //   x + 2kπ tombent sur le même point ; mesure principale affichée.⟩
+      {
+        kind: 'atelier',
+        tag: 'enroulement-reels-widget',
+        label: "Manipule toi-même : la droite des réels s'enroule autour du cercle",
+        caption:
+          "Choisis un réel $x$ et enroule la droite : $x$ arrive sur son point image $M$. " +
+          "Ajoute ou retire un tour de $2\\pi$ : le point $M$ ne bouge pas. " +
+          "L'atelier donne aussi la mesure principale, dans $]-\\pi\\,;\\pi]$.",
+      },
       // ⟨carte à poser (chantier E) : 56gen43 « Degrés, radians et mesure principale » (whereLabel « 43. … »).⟩
       // ⟨carte à poser (chantier E) : 56gen44 « Repérer un angle sur le cercle par son sinus, son cosinus ou sa
       //   tangente » (whereLabel « 44. … »).⟩
@@ -239,8 +246,23 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       //   • une figure par construction (cercle à 12 points + repère en regard, `illustrationGroup` ou `vectorPlane`) ;
       //   • tableau de valeurs de sin x et cos x de −2π à 2π par pas de π/4 (exploration 7 b–c ; mode RAD de la
       //     calculatrice) — un `featureTable` à 17 colonnes est trop large à 390 px : le couper en deux lignes.⟩
-      // ⟨ateliers à poser (chantier G) : `roue-velo-sinus-widget` (exploration 5) et `ombre-rayon-cosinus-widget`
-      //   (exploration 6), ici, avant les courbes.⟩
+      {
+        kind: 'atelier',
+        tag: 'roue-velo-sinus-widget',
+        label: 'Manipule toi-même : la roue de vélo dessine la courbe du sinus',
+        caption:
+          "La pipette passe par $P_0$, $P_1$, …, $P_{12}$, avec des arcs égaux de $\\dfrac{\\pi}{6}$. " +
+          "Sa hauteur se reporte dans le repère, point par point. " +
+          "Cherche aussi les positions qui ont le même sinus.",
+      },
+      {
+        kind: 'atelier',
+        tag: 'ombre-rayon-cosinus-widget',
+        label: "Manipule toi-même : l'ombre du rayon dessine la courbe du cosinus",
+        caption:
+          "Le rayon $[OP]$ tourne. Son ombre sur le diamètre horizontal donne le cosinus. " +
+          "Reporte-la dans le repère, point par point : la courbe du cosinus apparaît.",
+      },
       { kind: 'subheading', text: 'Les trois fonctions de référence : sinus, cosinus, tangente' },
       {
         kind: 'para',

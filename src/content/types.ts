@@ -260,6 +260,9 @@ export type InteractiveWidgetTag =
   | 'simple-compose-widget'
   | 'ligne-temps-annuites-widget'
   | 'simulateur-credit-widget'
+  | 'enroulement-reels-widget'
+  | 'roue-velo-sinus-widget'
+  | 'ombre-rayon-cosinus-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }
