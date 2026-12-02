@@ -2133,6 +2133,8 @@ table.feature-table--synthese { font-family: inherit; font-size: 0.94em; }
 .conc-generer { min-height: 50px; }
 .conc-actions-secondaires { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .conc-actions-secondaires .conc-bouton { padding: 8px 10px; font-size: 0.86rem; line-height: 1.25; }
+/* « (questions comprises) » : précision du bouton d'enregistrement, sur sa propre ligne, plus discrète. */
+.conc-bouton-precision { display: block; font-size: 0.78rem; font-weight: 500; opacity: 0.8; }
 .conc-note { margin: 0; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Téléphone et tablette : une colonne, panneau en feuille du bas, barre fixée en bas. */

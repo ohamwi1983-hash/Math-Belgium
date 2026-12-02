@@ -2225,6 +2225,16 @@ codes, aménagée si cochée) intitulée « Remédiation — <titre sans « Éva
 - Vérifié (Playwright, 5 chapitres 4e/5e/6e, toutes questions, n = 3) : numérotation identique à la
   copie A, mêmes générateurs/variantes/profils, 0 énoncé repris, 0 doublon, vrai/faux disjoints.
 
+## Copie figée des documents (coffre, 0019 — 02/12/2026)
+
+« Enregistrer dans mes documents (questions comprises) » garde, à côté du plan, le HTML EXACT de `genererDocumentsDepuisPlan`
+(tous les documents du panneau), vu et imprimé depuis le coffre — détail : `.claude/rules/comptes.md`, « Copie figée des
+questions ». Conséquences pour le pipeline : (1) un document doit rester AUTONOME (une seule balise `<style>` dans `<head>`,
+CSS KaTeX par `obtenirCssKatexAutonome` en tête de ce bloc — c'est lui qui est retiré au stockage et remis à l'ouverture ;
+un autre CSS KaTeX serait gardé tel quel, ≈ 1,5 Mo par document, et la copie dépasserait la limite) ; (2) le script
+`#imprimer` (`SCRIPT_IMPRESSION`) est retiré de l'aperçu du coffre, gardé pour Imprimer ; (3) changer un document ne change
+JAMAIS une copie déjà figée (voulu) — « Figer à nouveau » / « Figer les questions » refont la copie depuis les graines.
+
 ## Corrigé détaillé — comme au tableau (pilote : 6e, chapitre 5)
 
 Décision de l'utilisateur (maquette validée) : le corrigé détaillé des feuilles d'exercices et des

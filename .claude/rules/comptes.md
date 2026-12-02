@@ -3,6 +3,7 @@ paths:
   - "src/lib/supabase.ts"
   - "src/lib/compte*"
   - "src/lib/coffre*"
+  - "src/lib/questionsFigees*"
   - "src/components/compte/**"
   - "src/routes/{Connexion,Inscription,Profil,Coffre,Admin,MotDePasse,Evaluation,Carnet,Exercice,ChapterExercice,Partage,Espace,Preparer}*"
   - "src/lib/espaceProfesseur.ts"
@@ -62,6 +63,8 @@ bloc, facultatif) : `0015_pas_compris_passage.sql` (section « Le passage désig
 (section « La question de l'élève (0016) » juste après) ; PLUSIEURS passages par point, l'élève compté une fois (lot aléatoire
 par point et par appareil) : `0017_pas_compris_plusieurs_passages.sql` (section « Plusieurs passages par point (0017) » juste
 après).
+« Copie figée des questions » d'un enregistrement du coffre (texte exact des documents, vu et imprimé depuis la fiche, jamais
+partagé) : `0019_questions_figees.sql` (section « Copie figée des questions » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -2528,3 +2531,71 @@ téléphone 390 px et 1 280 px, clair et sombre ; Ma semaine et page d'une class
 après au pixel près). Étape 2 : 382 / 306 / 867 / 18 vérifications, 0 échec ; captures de Ma semaine, de la page d'une
 classe (arrivée, blocs ouverts), d'Aujourd'hui en détail, d'Annoncer, de la fiche et des sous-pages, 390 px et 1 280 px, clair
 et sombre ; `/` et `/5e-4h/suites` identiques octet pour octet avant / après.
+
+## Copie figée des questions (02/12/2026 : décision du professeur, `supabase/migrations/0019_questions_figees.sql`)
+
+Demande : « je ne peux QUE sauvegarder la conception, j'aimerais aussi sauvegarder les questions ». « Enregistrer dans mes
+documents (questions comprises) » garde le plan (réglages + graines : « Ouvrir dans le panneau » inchangé) ET le texte exact
+des documents du panneau (copie de chaque série, corrigé, grille, aménagée ; examen ; feuille d'exercices / remédiation :
+feuille + aménagée), montré et imprimé depuis la fiche du coffre sans repasser par la conception, à l'abri des mises à jour
+des générateurs. AUCUNE donnée d'élève.
+
+**Stockage — table à part, pas `plans.contenu`** (mesuré, `genererDocumentsDepuisPlan` réel) : HTML bruts 14,2 Mo pour une
+évaluation 6e de 2 séries + aménagées (8 documents), dont ≈ 1,5 Mo de CSS KaTeX autonome (polices en `data:`) PAR document ;
+sans ce CSS 2,2 Mo ; gzip + base64 ≈ 170 Ko ; 4 séries ≈ 330 Ko ; examen 4 chapitres × 2 séries (40 questions) ≈ 610 Ko ;
+feuille + aménagée ≈ 155 Ko. Ça tiendrait dans les 2 Mo de `contenu`, mais : (1) `listerPlans` (coffre ET panneau) lit le
+`contenu` de TOUS les enregistrements à chaque ouverture — chaque ligne pèserait 15 à 50 fois plus ; (2) les documents figés
+portent école, nom et logo, or le partage (0009) copie `contenu` : une table jamais lue par `lire_partage` /
+`ajouter_partage` garantit que rien de personnel ne part.
+
+**Schéma 0019** (idempotent, ne dépend que de 0001, à coller APRÈS 0018 ; « Success. No rows returned ») :
+`plans_questions_figees` — `plan_id` (clé), `proprietaire` (défaut `auth.uid()`), `fige_le` (posé par le déclencheur
+`plans_questions_figees_dater` à chaque écriture, jamais par le client), `format` (`gzip-base64` / `json`), `documents`
+(libellés seuls `[{type, serie, libelle}]`, tableau ≤ 16 Ko), `donnees` (1 à 3 000 000 caractères) ; FK composée
+`(plan_id, proprietaire) → plans (id, proprietaire)` ON DELETE CASCADE (contrainte `plans_id_proprietaire_uniq` ajoutée si
+0009 n'est pas collée) : copie d'un plan d'un autre → 23503 sans rien révéler, supprimée avec son enregistrement / le compte
+(`supprimer_mon_compte()` inchangé). RLS « le sien, compte actif » (comme `plans`) ; `anon` rien ; l'admin rien de plus.
+
+**Code** :
+- `lib/questionsFigees.ts` (PUR) : `figerDocuments` (CSS KaTeX remplacé par une marque, bloc `<style>` de chaque document
+  gardé une fois dans `styles`, grosses images `data:` — logo — une fois dans `ressources`), `restaurerDocument` (identique
+  octet pour octet, CSS KaTeX du site remis), `encoderQuestionsFigees` (`CompressionStream('gzip')` + base64 ; sans
+  compression : JSON ; > 2 900 000 caractères → `trop-gros`), `decoderQuestionsFigees` (jamais d'exception : `navigateur`
+  sans `DecompressionStream`, `illisible`), `lireQuestionsFigees` (tolérant), aides d'affichage (`seriesFigees`,
+  `documentsDeLaSerie` copie → corrigé → grille → aménagée, `documentParDefaut` = copie de la série A, `nomFichierFige`
+  ASCII). `lib/questionsFigeesDocuments.ts` : blobs du pipeline → valeur stockée, et HTML autonome
+  (`obtenirCssKatexAutonome`). `lib/coffreFigees.ts` (client injecté) : `listerDatesFigees` (plan_id + date seulement),
+  `lireFigeesDuPlan` (une ligne, pour la fiche), `enregistrerFigees` (upsert `onConflict: 'plan_id'`), `copierFigees`
+  (Dupliquer), `figeesAbsentes` / `MESSAGE_0019` (0019 absente → `{ actif: false }`, jamais bloquant).
+- Panneau (`enregistrerPlanCourant`, seul changement) : copie calculée AVANT d'insérer le plan à partir des `documents` du
+  panneau (toujours ceux de `planCourant`), puis écrite à côté ; messages « … enregistré dans vos documents. Questions
+  comprises… », sans 0019 « Pour garder aussi les questions, appliquez la migration 0019… », trop gros / panne : le plan est
+  quand même enregistré et le message le dit. Bouton « Enregistrer dans mes documents (questions comprises) ». Sans compte
+  (stockage du navigateur, `/admin` historique seulement) : inchangé — pas de copie (localStorage ≈ 5 Mo pour 60 plans, et
+  aucun écran pour la voir).
+- Coffre (`components/compte/QuestionsFigeesBloc.tsx`, `.coffre-figees-bloc` de `coffre.css`) : section « Questions » de la
+  fiche (et du tiroir ; « … » → « Voir les questions » l'amène à l'écran) : « Questions figées le mercredi 2 décembre 2026 à
+  15 h 40 : le texte exact… », pastilles Série A / B… puis Copie / Corrigé / Grille / Aménagée, aperçu = le document réel
+  (iframe `srcdoc` isolée `sandbox=""`, sans le script `#imprimer`, page de 820 px réduite à la largeur, papier blanc dans les
+  deux thèmes), « Imprimer » (lien `target=_blank` vers une URL blob `#imprimer`, jamais `window.open`), « Télécharger
+  (HTML) » (nom ASCII), « Ouvrir en grand ». RIEN n'est recalculé (aucun module du pipeline chargé). Ancien enregistrement :
+  « Questions pas encore figées… » + « Figer les questions » (pipeline chargé à la demande, graines du plan, école par défaut
+  avec son logo) ; copie illisible : « Figer à nouveau ». Dupliquer recopie la copie figée. Partage : aide « La copie figée
+  des questions (qui les porte) reste chez vous : votre collègue reçoit les exercices et peut figer ses propres documents ».
+
+**Vérifications** : `test_0019.sql` + `lancer.sh` (Postgres 16 local, faux schéma `auth`, 0001 → 0018, 0019 ×3, 0001 → 0019
+relancés : copies, contraintes, politique, droits identiques) — 32 vérifications (défaut du propriétaire, date du serveur,
+23503 / 42501 / 23514 / 23505, 3 000 000 acceptés, upsert, B et l'admin ne voient rien, `anon` refusé, partage et
+`lire_partage` / `ajouter_partage` sans copie ni école, compte désactivé, cascades plan et compte) ; tests purs (esbuild +
+node, 53) ; Playwright `scripts/verif-espace/verif-questions-figees.mjs` (faux client étendu : table, option `sans0019`,
+partages minimaux) — 71 vérifications : évaluation 2 séries + aménagée, copie gzip, `plans.contenu` sans document, 8
+documents du coffre = ceux du panneau (texte comparé), Imprimer (onglet blob, CSS KaTeX remis), Télécharger, aucun module
+lourd chargé, ancien plan figé = panneau, partage sans document ni école, Dupliquer, Supprimer, « Ouvrir dans le panneau »,
+0019 absente (coffre et panneau), iPhone 13 et 1 280 px, clair et sombre, cibles ≥ 44 px, `scrollWidth` = largeur, 0 erreur
+console. **Piège d'outil** : les scripts d'initialisation Playwright sont injectés dans l'iframe `sandbox` (« Blocked script
+execution in 'about:srcdoc' ») — filtré, et l'aperçu est contrôlé à part (ni `<script>` ni `on…=`).
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0019_questions_figees.sql` → Run → « Success. No rows
+returned » ; recharger `/evaluation` → Générer → « Enregistrer dans mes documents (questions comprises) » → Mes documents →
+section « Questions ». À vérifier contre le vrai projet : écriture de la copie (taille de requête ≈ 200–700 Ko), relecture,
+« Figer les questions » d'un ancien enregistrement.

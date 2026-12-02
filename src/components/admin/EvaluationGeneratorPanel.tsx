@@ -5,6 +5,8 @@ import { estConnecteActif, useCompte } from '../../lib/compteContexte'
 import { chapitresDansMonOrdre, numeroRepere, surtitreChapitre, useOrdreChapitres } from '../../lib/ordreChapitres'
 import { ecolesAvecLogo, useLogosEcoles } from '../../lib/logoEcole'
 import { enregistrerPlanCoffre, importerPlansLocaux, lirePlanCoffre, listerPlans, supprimerPlanCoffre, type PlanCoffre } from '../../lib/compteDonnees'
+import { enregistrerFigees, MESSAGE_0019 } from '../../lib/coffreFigees'
+import { figerDocumentsGeneres } from '../../lib/questionsFigeesDocuments'
 import { cartoucheDepuisCompte, ecoleParDefaut, messageErreur, plansLocauxAImporter } from '../../lib/compteValidation'
 import { LEVELS } from '../../content/chaptersIndex'
 import type { ChapterContent } from '../../content/types'
@@ -1255,12 +1257,29 @@ export function EvaluationGeneratorPanel({
     if (!nom) return
     if (connecte) {
       const client = compte.client
-      void enregistrerPlanCoffre(client, nom, planCourant)
-        .then(async () => {
-          setCoffre(await listerPlans(client))
-          setMessage(`« ${nom} » enregistré dans votre coffre.`)
-        })
-        .catch((e) => setErreur(messageErreur(e)))
+      const plan = planCourant
+      // « Copie figée des questions » (02/12/2026) : le texte exact des documents du panneau (ceux qu'on
+      // imprime, `documents` va toujours avec `planCourant`) est préparé AVANT l'enregistrement du plan,
+      // puis gardé à côté (table 0019). Une panne ici n'empêche jamais d'enregistrer le plan.
+      const docs = documents
+      void (async () => {
+        const figees = docs.length > 0 ? await figerDocumentsGeneres(docs).catch(() => null) : null
+        const enregistre = await enregistrerPlanCoffre(client, nom, plan)
+        let suite: string
+        if (!figees) suite = ' Les questions n’ont pas pu être figées : vous pourrez le faire depuis la fiche du document (« Figer les questions »).'
+        else if (!figees.ok) suite = ' Documents trop volumineux pour en garder une copie : les réglages et les exercices (mêmes graines) suffisent à les retrouver.'
+        else {
+          const fige = await enregistrerFigees(client, enregistre.id, figees.figees).catch(() => undefined)
+          suite =
+            fige === null
+              ? ` ${MESSAGE_0019}`
+              : fige === undefined
+                ? ' Les questions n’ont pas pu être figées : vous pourrez le faire depuis la fiche du document (« Figer les questions »).'
+                : ' Questions comprises : vous pouvez les voir et les imprimer depuis Mes documents.'
+        }
+        setCoffre(await listerPlans(client))
+        setMessage(`« ${nom} » enregistré dans vos documents.${suite}`)
+      })().catch((e) => setErreur(messageErreur(e)))
       return
     }
     try {
@@ -2802,9 +2821,21 @@ export function EvaluationGeneratorPanel({
                     className="conc-bouton"
                     onClick={enregistrerPlanCourant}
                     disabled={!planCourant}
-                    title={planCourant ? 'Enregistre le dernier tirage (mêmes exercices au rechargement)' : 'Générez la feuille (ou gardez un aperçu) d’abord : on enregistre un tirage précis.'}
+                    title={
+                      planCourant
+                        ? connecte
+                          ? 'Enregistre le dernier tirage (mêmes exercices au rechargement) et une copie figée des documents, à voir et imprimer depuis Mes documents'
+                          : 'Enregistre le dernier tirage (mêmes exercices au rechargement)'
+                        : 'Générez la feuille (ou gardez un aperçu) d’abord : on enregistre un tirage précis.'
+                    }
                   >
-                    {connecte ? 'Enregistrer dans mes documents' : 'Enregistrer dans ce navigateur'}
+                    {connecte ? (
+                      <>
+                        Enregistrer dans mes documents <span className="conc-bouton-precision">(questions comprises)</span>
+                      </>
+                    ) : (
+                      'Enregistrer dans ce navigateur'
+                    )}
                   </button>
                 </span>
                 {erreur && <p className="admin-gate-error">{erreur}</p>}
@@ -2881,7 +2912,7 @@ export function EvaluationGeneratorPanel({
                   Tout télécharger
                 </button>
                 <button type="button" onClick={enregistrerPlanCourant}>
-                  {connecte ? 'Enregistrer dans mes documents' : 'Enregistrer dans ce navigateur'}
+                  {connecte ? 'Enregistrer dans mes documents (questions comprises)' : 'Enregistrer dans ce navigateur'}
                 </button>
                 <button type="button" onClick={exporterPlanJson}>
                   Exporter la configuration (JSON)
