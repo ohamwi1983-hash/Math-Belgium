@@ -795,5 +795,29 @@
     { "mot": "valeur la plus probable", "formes": ["valeurs les plus probables"] },
     { "mot": "seuil d'alerte", "formes": ["seuils d'alerte"] }
   ],
-  "trigonometrie-fonctions": []
+  "trigonometrie-fonctions": [
+    { "mot": "mesure principale", "formes": ["mesures principales"] },
+    { "mot": "enroulement", "formes": ["enrouler", "enroule", "enroulée"] },
+    { "mot": "droite des réels" },
+    { "mot": "ensemble image" },
+    { "mot": "asymptote verticale", "formes": ["asymptotes verticales", "asymptote", "asymptotes"] },
+    { "mot": "angle inscrit", "formes": ["angles inscrits"] },
+    { "mot": "demi-corde", "formes": ["demi-cordes"] },
+    { "mot": "vitesse angulaire", "formes": ["vitesses angulaires"] },
+    { "mot": "phase à l'origine" },
+    { "mot": "mouvement circulaire uniforme" },
+    { "mot": "mouvement harmonique" },
+    { "mot": "hertz", "formes": ["Hz"] },
+    { "mot": "longueur d'onde", "formes": ["longueurs d'onde"] },
+    { "mot": "son pur", "formes": ["sons purs"] },
+    { "mot": "oscilloscope", "formes": ["oscilloscopes"] },
+    { "mot": "oscillogramme", "formes": ["oscillogrammes"] },
+    { "mot": "courant alternatif" },
+    { "mot": "marée", "formes": ["marées"] },
+    { "mot": "basse mer" },
+    { "mot": "pleine mer" },
+    { "mot": "marnage" },
+    { "mot": "heure-marée", "formes": ["heures-marées"] },
+    { "mot": "règle des douzièmes" }
+  ]
 }

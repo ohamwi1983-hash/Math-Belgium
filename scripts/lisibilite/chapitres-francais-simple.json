@@ -125,6 +125,11 @@
       "chapitre": "6e-6h/variables-aleatoires",
       "themes": ["variables-aleatoires"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/fonctions-trigonometriques",
+      "themes": ["trigonometrie", "trigonometrie-radians", "trigonometrie-fonctions"],
+      "exceptions": []
     }
   ]
 }

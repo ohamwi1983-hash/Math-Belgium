@@ -2,14 +2,10 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Fonctions trigonométriques, partie « Les fonctions sinusoïdales et leurs paramètres » (points 8 et 9).
- * Squelette du coordinateur (02/12/2026, chantier C56) : COPIE du chapitre 5e (4h) « Trigonométrie » (texte en
- * français simple, exemples et figures repris tels quels) adaptée à la 5e (6h), plus les points nouveaux du manuel
- * (chapitre « Fonctions trigonométriques », p. 66–101). Décision du professeur (02/12/2026) : les équations, les
- * inéquations et les extremums d'une sinusoïde ne sont PAS dans ce chapitre (un autre chapitre de 5e (6h) les traite).
- * Cartes : identifiants des copies 56gen29–56gen42 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-trigo/plan.md` (et `.claude/rules/content-history.md`).
+ * Base : le chapitre 5e (4h) « Trigonométrie », complété par le manuel 6h (chapitre « Fonctions
+ * trigonométriques », p. 66–101). Les équations, les inéquations et les extremums d'une sinusoïde n'y sont pas
+ * (décision du professeur, 02/12/2026). Cartes 56genN : `entrainement/registry.ts` ; historique des chantiers :
+ * `.claude/rules/content-history.md`, section C56.
  */
 const PI = Math.PI
 
@@ -394,7 +390,6 @@ export const sectionsSinusoides: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 47. Écrire une sinusoïde sous la forme A sin(ωx + φ) + b »',
       },
-      // ⟨fin-point parametres⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -592,7 +587,6 @@ export const sectionsSinusoides: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 37. Associer formules et courbes »',
       },
-      // ⟨fin-point lecture-graphique⟩
     ],
   },
 ]

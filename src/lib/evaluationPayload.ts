@@ -1079,9 +1079,80 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
     ],
   },
-  // ⟨réservé (chantier R) : 'fonctions-trigonometriques': { … } — énoncés par clé des exemples du chapitre 5e (6h), à
-  //   partir de ceux de 'trigonometrie' ci-dessous (mêmes ids de sections pour les points copiés) ; puis ajouter le
-  //   chapitre à CHAPITRES_ENONCES_VERIFIES quand tous ses exemples ont leur énoncé.⟩
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
+  // d'exemple du chapitre 5e (6h) « Fonctions trigonométriques » (`src/content/chapters/5e-6h/fonctions-trigonometriques/
+  // partie-*.ts`). Points copiés de la 4h : mêmes énoncés que 'trigonometrie' ; exemples nouveaux : énoncés écrits par
+  // le chantier R4 (02/12/2026). Aucune équation ni inéquation (hors chapitre) : seulement des valeurs et des modèles.
+  'fonctions-trigonometriques': {
+  'arcs-secteurs': [
+    { cle: 'arc et secteur de 40°', enonce: "Un cercle a un rayon $r$. Calcule, en fonction de $r$, la longueur de l'arc et l'aire du secteur d'angle au centre $40°$." },
+    { cle: 'Démonstration — longueur d\'arc et aire d\'un secteur', enonce: "Démontre que, pour un secteur circulaire de rayon $r$ et d'angle au centre $\\theta$ (en radians), la longueur de l'arc vaut $s = r\\theta$ et l'aire du secteur vaut $A = \\dfrac{1}{2}r^2\\theta$." },
+    { cle: 'conversion + arc + secteur', enonce: "Un secteur circulaire a un rayon $r = 6$ cm et un angle au centre de $60°$. Convertis cet angle en radians, puis calcule la longueur de l'arc et l'aire du secteur (valeurs exactes, puis approchées au centième)." },
+    { cle: 'arc et aire donnés', enonce: "Un secteur circulaire a un arc de longueur $s = 10$ cm et une aire $A = 40$ cm². Calcule son rayon, puis son angle au centre en radians et en degrés (valeur approchée au centième)." },
+    { cle: 'même secteur, en degrés puis en radians', enonce: "Un disque a un rayon de 20 cm. Calcule l'aire du secteur d'angle au centre $83°$, d'abord avec la formule en degrés, puis en convertissant l'angle en radians. Calcule ensuite l'aire du secteur d'angle au centre $0{,}62$ rad (valeurs approchées au centième)." },
+    { cle: 'retrouver le rayon à partir de l\'arc', enonce: "Dans un cercle, un angle au centre de $23°$ intercepte un arc de 8 cm. Calcule le rayon du cercle (valeur approchée au centième). Même question si l'angle au centre mesure $0{,}8$ rad." },
+  ],
+  'polygones': [
+    { cle: 'hexagone inscrit — segment circulaire', enonce: "Un hexagone régulier ABCDEF est inscrit dans un cercle de centre O et de rayon $r = 4$ cm. Calcule l'aire de la région comprise entre le côté [AB] et l'arc AB (valeur exacte, puis approchée au centième)." },
+    { cle: 'plusieurs côtés', enonce: "Un octogone régulier est inscrit dans un cercle de rayon $r = 6$ cm. Calcule la longueur de l'arc et l'aire du secteur qui couvrent trois côtés du polygone qui se suivent (valeurs exactes, puis approchées au centième)." },
+    { cle: 'octogone inscrit — arcs nommés par leurs sommets', enonce: "Un octogone régulier ABCDEFGH est inscrit dans un cercle de centre O et de rayon 2 ; ses sommets se suivent dans cet ordre. Calcule les longueurs des arcs AB, AD et EG, puis l'aire du secteur AOB (valeurs exactes, puis approchées au centième)." },
+  ],
+  'geometrie-cercle': [
+    { cle: 'segment circulaire + corde', enonce: "Dans un cercle de centre O et de rayon $r = 10$ cm, deux rayons OA et OB forment un angle $\\theta = \\dfrac{2\\pi}{3}$. Calcule l'aire du segment circulaire délimité par la corde [AB], puis la longueur de cette corde (valeurs approchées au centième)." },
+    { cle: 'Démonstration — la corde et l\'aire du segment', enonce: "Dans un cercle de centre O et de rayon $r$, deux rayons OA et OB forment un angle au centre $\\theta$ (en radians, $0 < \\theta \\leq \\pi$). Démontre que la corde $c = |AB|$ vérifie $c^2 = 2r^2(1 - \\cos\\theta)$, puis que l'aire du segment circulaire délimité par la corde [AB] vaut $\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$." },
+    { cle: 'essuie-glace — différence de deux secteurs', enonce: "Un essuie-glace pivote d'un angle de $120°$ ; son balai racle la vitre entre $10$ cm et $50$ cm du pivot. Calcule l'aire de la surface balayée (valeur exacte, puis approchée au centième)." },
+    { cle: 'angle au centre à partir de la corde', enonce: "Dans un cercle de rayon $r = 10$ cm, une corde mesure $c = 12$ cm. Calcule l'angle au centre qui intercepte cette corde (en degrés et en radians), puis l'aire du segment circulaire correspondant (valeurs approchées au centième)." },
+    { cle: 'lentille — deux segments circulaires', enonce: "Deux cercles de rayons $r_1 = 10$ cm et $r_2 = 8$ cm se coupent selon une corde commune de longueur $c = 12$ cm ; leurs centres sont de part et d'autre de cette corde. Calcule l'aire de la lentille, la région commune aux deux disques (valeur approchée au centième)." },
+    { cle: 'essuie-glace — le balai ne part pas du pivot', enonce: "Un balai d'essuie-glace mesure 57 cm. Il commence à 25 cm du pivot et tourne d'un angle de $105°$. Calcule l'aire de la zone balayée (valeur approchée au centième)." },
+    { cle: 'terrain de jeu — le projet convient-il ?', enonce: "Les points L, H et O sont alignés dans cet ordre. Le triangle LPO est rectangle en P, H est le pied de sa hauteur issue de P, $|LH| = 4{,}5$ m et $|HO| = 8$ m. Une zone de jeu doit mesurer au moins 2,5 ares. Le projet propose le secteur de centre O compris entre [OP] et [OQ], où Q est le symétrique de P par rapport à la perpendiculaire à (LO) en O (le plus petit des deux secteurs). Ce projet convient-il ?" },
+    { cle: 'Deux calculs d\'aire, au centième près', enonce: "a) Un disque a un rayon de 15 cm ; une corde de 20 cm le coupe en deux parties. Calcule l'aire de la plus petite. b) Deux disques de rayons 10 cm et 8 cm se coupent ; leur corde commune mesure 5 cm et leurs centres sont de part et d'autre de cette corde. Calcule l'aire de la région commune aux deux disques (valeurs approchées au centième)." },
+    { cle: 'fragment de plat — retrouver le rayon', enonce: "Un artisan trouve un morceau de plat rond. Son bord droit est une corde de 24 cm ; le bord arrondi monte à 4 cm au-dessus du milieu de cette corde (la flèche). Calcule le rayon du plat, puis le périmètre du morceau (valeur approchée au centième)." },
+  ],
+  'cercle-radian': [
+    { cle: 'mesure principale — fraction de π', enonce: "Trouve la mesure principale de l'angle orienté de mesure $\\dfrac{17\\pi}{6}$ radians." },
+    { cle: 'mesure principale — valeur décimale', enonce: "Trouve la mesure principale de l'angle orienté de mesure $-5{,}175$ rad (valeur approchée au millième)." },
+    { cle: 'même angle orienté ?', enonce: "Pour chaque paire, dis si les réels $a$ et $b$ sont des mesures du même angle orienté, en justifiant : $a = \\dfrac{5\\pi}{12}$ et $b = \\dfrac{27\\pi}{12}$ ; $a = \\dfrac{5\\pi}{4}$ et $b = -\\dfrac{3\\pi}{4}$ ; $a = -\\dfrac{7\\pi}{3}$ et $b = \\dfrac{5\\pi}{3}$ ; $a = \\dfrac{2\\pi}{11}$ et $b = \\dfrac{23\\pi}{11}$." },
+    { cle: 'conversions dans les deux sens', enonce: "Convertis en degrés $\\dfrac{16\\pi}{5}$, $-\\dfrac{17\\pi}{20}$ et $1{,}37$ rad. Convertis en radians $215°$, $1025°$ et $234{,}15°$ (valeurs exactes quand c'est possible, sinon approchées)." },
+    { cle: 'le sinus vaut 0,7', enonce: "Repère sur le cercle trigonométrique les points des angles dont le sinus vaut $0{,}7$. Donne leurs mesures principales, en radians (au millième) et en degrés (au dixième)." },
+    { cle: 'le cosinus vaut −0,3', enonce: "Repère sur le cercle trigonométrique les points des angles dont le cosinus vaut $-0{,}3$. Donne leurs mesures principales, en radians (au millième) et en degrés (au dixième)." },
+    { cle: 'la tangente vaut 2', enonce: "Repère sur le cercle trigonométrique les points des angles dont la tangente vaut $2$. Donne leurs mesures principales, en radians (au millième) et en degrés (au dixième)." },
+  ],
+  'sinus-cosinus': [
+    { cle: 'valeurs exactes par un angle associé', enonce: "Sans calculatrice, calcule les valeurs exactes de $\\sin\\dfrac{5\\pi}{6}$ et de $\\cos\\dfrac{7\\pi}{6}$, en justifiant par des angles associés." },
+  ],
+  'tangente': [
+    { cle: 'valeurs exactes de tan', enonce: "Sans calculatrice, calcule les valeurs exactes de $\\tan\\dfrac{3\\pi}{4}$ et de $\\tan\\dfrac{7\\pi}{6}$." },
+  ],
+  'parametres': [
+    { cle: 'Démonstration — la période et le décalage horizontal', enonce: "Soit $f(x) = A\\sin(\\omega x + \\varphi) + b$ avec $\\omega > 0$. Démontre que la période de $f$ vaut $T = \\dfrac{2\\pi}{\\omega}$, puis que $f(x) = A\\sin(\\omega(x - \\Phi)) + b$ avec $\\Phi = -\\dfrac{\\varphi}{\\omega}$." },
+    { cle: 'identifier les paramètres', enonce: "On donne $f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$. Détermine l'amplitude A (puis le maximum et le minimum de f), la pulsation $\\omega$, la période T, la fréquence, le déphasage $\\varphi$, le décalage horizontal $\\Phi$ et le décalage vertical b." },
+    { cle: 'pulsation qui contient π', enonce: "On donne $f(x) = 3\\sin\\left(\\pi x + \\dfrac{\\pi}{4}\\right)$. Détermine l'amplitude, le maximum et le minimum, la période, la fréquence, le déphasage $\\varphi$ et le décalage horizontal $\\Phi$." },
+    { cle: 'construction complète', enonce: "On donne $f(x) = 3\\sin(2x + \\dfrac{\\pi}{4}) + 1$. Détermine A, b, la période T et le décalage horizontal $\\Phi$, puis donne les cinq points remarquables d'une période (en partant de $\\Phi$) qui permettent de tracer la courbe." },
+    { cle: 'écrire un cosinus avec un sinus', enonce: "La hauteur d'une nacelle vaut $h(t) = 13 - 12\\cos\\left(\\dfrac{\\pi t}{40}\\right)$, en mètres, avec $t$ en secondes. Écris $h(t)$ sous la forme $A\\sin(\\omega t + \\varphi) + b$, puis donne sa période et son décalage horizontal." },
+  ],
+  'lecture-graphique': [
+    { cle: 'lecture complète sur un graphique', enonce: "Le graphique d'une fonction $f(x) = A\\sin(\\omega x + \\varphi) + b$ (avec $A > 0$ et $\\omega > 0$) présente un maximum en $(1{,}5\\,;5)$, le maximum suivant en $x = 5{,}5$, et un minimum en $(3{,}5\\,;-1)$ ; la courbe traverse sa ligne moyenne en montant en $x = 0{,}5$. Détermine A, b, $\\omega$ et $\\varphi$, puis écris $f(x)$." },
+    { cle: 'lecture graphique — une période en fraction de π', enonce: "Le graphique d'une fonction $f(x) = A\\sin(\\omega x + \\varphi) + b$ (avec $A > 0$ et $\\omega > 0$) présente un maximum en $\\left(\\dfrac{\\pi}{18}\\,;3\\right)$ et deux minimums qui se suivent, en $\\left(\\dfrac{7\\pi}{18}\\,;-1\\right)$ et $\\left(\\dfrac{19\\pi}{18}\\,;-1\\right)$ ; la courbe traverse sa ligne moyenne en montant en $x = -\\dfrac{\\pi}{9}$. Détermine A, b, $\\omega$, $\\varphi$ et le décalage horizontal $\\Phi$, puis écris $f(x)$." },
+  ],
+  'modeliser': [
+    { cle: 'Exemple résolu — une grande roue', enonce: "Une grande roue a un rayon de 15 m ; le centre de la roue est situé à 17 m du sol. Elle effectue un tour complet en 8 minutes. À l'instant $t=0$ (l'embarquement), une nacelle se trouve à son point le plus bas. Détermine le modèle complet $hauteur(t) = A\\sin(\\omega t + \\varphi) + b$ (avec $t$ en minutes), en justifiant chaque paramètre, puis vérifie ton résultat en calculant $hauteur(4)$." },
+    { cle: 'maximum atteint à un instant', enonce: "Dans une ville, la température moyenne mensuelle varie entre $-2$ °C et $14$ °C, avec une période de 12 mois ; le maximum est atteint en juillet, à $t_0 = 7$ ($t$ en mois). Détermine le modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$, avec $\\varphi \\in \\, ]-\\pi\\,;\\pi]$, puis vérifie-le à l'aide du minimum." },
+    { cle: 'départ hors d\'un extremum', enonce: "Une grande roue a un rayon de 15 m ; son centre est à 17 m du sol et elle fait un tour complet en 8 minutes. À l'instant $t = 0$, une nacelle est à $24{,}5$ m du sol et elle monte. Détermine le modèle $hauteur(t) = A\\sin(\\omega t + \\varphi) + b$ (avec $t$ en minutes) : justifie le choix de $\\varphi$ parmi les deux solutions possibles, puis vérifie ton modèle à l'aide du premier maximum." },
+    { cle: 'deux points de la courbe', enonce: "La température (en °C) dans une serre suit un modèle $f(t) = 4\\sin(\\omega t + \\varphi) + 10$, avec $t$ en heures et $\\omega > 0$. À $t = 1$, il fait 10 °C ; à $t = 3$, il fait 12 °C. En chacun de ces deux instants, l'argument $\\omega t + \\varphi$ est compris entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$. Détermine $\\omega$ et $\\varphi$, puis vérifie ton modèle." },
+    { cle: 'Exemple résolu — la grande roue du forain', enonce: "Une grande roue a 30 m de diamètre et son point le plus haut est à 32,5 m du sol ; elle fait 40 tours à l'heure. On suit un point P de la roue : au départ ($t = 0$), le rayon vers P fait un angle de 30° au-dessus de l'horizontale, et P monte. Calcule la vitesse angulaire (en degrés puis en radians par seconde), la période et la fréquence. Écris ensuite la hauteur de P sous la forme $f(t) = A\\sin(\\omega t + \\varphi) + b$ ($t$ en secondes) et donne son décalage horizontal." },
+    { cle: 'position de départ non donnée — on la choisit', enonce: "Une grande roue a un diamètre de 50 m ; son point le plus haut est à 55 m du sol et elle fait un tour en 120 secondes. Écris une fonction $h(t) = A\\sin(\\omega t + \\varphi) + b$ qui décrit la hauteur d'un point de cette roue ($t$ en secondes). Précise la position de départ que tu choisis, puis vérifie ton modèle en un deuxième instant." },
+    { cle: 'un modèle écrit avec un cosinus', enonce: "Une grande roue tourne à vitesse constante. La hauteur (en m) d'un point de la roue est $h(t) = 13 - 12\\cos\\left(\\dfrac{\\pi t}{40}\\right)$, avec $t$ en secondes. Donne la hauteur de départ, la durée d'un tour et la hauteur maximale. Écris ensuite $h$ sous la forme $A\\sin(\\omega t + \\varphi) + b$." },
+    { cle: 'température sur une journée — le sens de variation choisit', enonce: "Un jour, la température varie entre 10 °C et 30 °C, avec une période de 24 heures ($t$ en heures, $t = 0$ à minuit). Elle baisse à partir de minuit et atteint la température moyenne pour la première fois à 9 h. Détermine un modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$, puis calcule la température à midi (valeur exacte, puis approchée au centième)." },
+    { cle: 'le jour le plus long à Juneau (Alaska)', enonce: "En 2015 (365 jours), à Juneau (Alaska), le jour le plus long est le 20 juin, 171e jour de l'année : 18 h 16 min 50 s séparent le lever du coucher du soleil. Une demi-année plus tard, le jour le plus court dure 6 h 22 min 50 s. Modélise la durée du jour $d$ (en heures) en fonction du numéro $j$ du jour par $d(j) = A\\sin(\\omega j + \\varphi) + b$, puis donne le décalage horizontal et interprète-le." },
+    { cle: 'Exemple résolu — des relevés réels : les nuits à Uccle', enonce: "À Uccle, la moyenne des températures les plus basses de la nuit (relevés de 1971 à 2000) vaut, pour les mois $m = 1$ (janvier) à $m = 12$ : 0,7 ; 0,6 ; 2,9 ; 4,8 ; 8,9 ; 11,5 ; 13,6 ; 13,3 ; 10,8 ; 7,6 ; 3,7 ; 2 °C. Construis un modèle $f(m) = A\\sin(\\omega m + \\varphi) + b$ en plaçant le maximum en juillet. Compare-le ensuite aux relevés de janvier, avril, juillet et octobre, et explique l'écart d'avril." },
+  ],
+  'ondes-marees': [
+    { cle: 'deux sons purs — période, fréquence, longueur d\'onde', enonce: "Deux sons purs sont enregistrés : la pression de l'air du premier refait le même motif toutes les 10 ms, celle du second toutes les 5 ms. Quel son est le plus aigu ? Calcule la période (en secondes), la fréquence et la longueur d'onde de chaque son ($v = 344$ m/s), puis la pulsation du second." },
+    { cle: 'lire un oscillogramme', enonce: "Un oscilloscope est réglé sur 1 ms par cm et 1 V par cm. La tension (en volts) est de la forme $U(t) = a\\sin(\\omega t + \\varphi)$, avec $a > 0$ et $t$ en millisecondes. Un sommet M de la courbe est à 2 carreaux au-dessus de l'axe, en $t = 0{,}3$ ; le sommet suivant N est en $t = 2{,}7$. Donne l'expression de $U(t)$, vérifie la valeur de $U(0)$, puis calcule la fréquence de cette tension." },
+    { cle: 'un courant de 50 hertz', enonce: "Dans un circuit électrique, l'intensité du courant (en ampères) vaut $i(t) = I_{\\text{max}}\\sin(100\\pi t + \\varphi)$, avec $t$ en secondes. Sur son graphique, les sommets sont à 4 A et la courbe coupe l'axe vertical en 4. Calcule la période et la fréquence de ce courant, puis donne $I_{\\text{max}}$, $i(0)$ et l'expression de $i$." },
+    { cle: 'Exemple résolu — la hauteur de l\'eau, heure-marée par heure-marée', enonce: "Un jour, dans un port, la basse mer est à 5 h 53, avec 2,25 m d'eau ; la pleine mer est à 11 h 16, avec 11,3 m d'eau. Calcule l'heure-marée et le marnage. Avec la règle des douzièmes, calcule la hauteur d'eau à 7 h 41. Écris enfin un modèle sinusoïdal de la hauteur d'eau, avec $t$ en heures-marée depuis la basse mer." },
+  ],
+  },
   'trigonometrie': {
   'arcs-secteurs': [
     { cle: 'conversion + arc + secteur', enonce: "Un secteur circulaire a un rayon $r = 6$ cm et un angle au centre de $60°$. Convertis cet angle en radians, puis calcule la longueur de l'arc et l'aire du secteur (valeurs exactes, puis approchées au centième)." },
@@ -2098,7 +2169,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -3419,7 +3490,155 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
   },
-  // ⟨réservé (chantier R) : fonctions-trigonometriques: { … } — questions de compréhension du chapitre 5e (6h).⟩
+  'fonctions-trigonometriques': {
+    'encadrer-pi': [
+      {
+        enonce: "Pourquoi doubler le nombre de côtés des polygones d'Archimède resserre-t-il l'encadrement de π, plutôt que de le laisser inchangé ?",
+        corrige:
+          "Les deux polygones (inscrit et circonscrit) se rapprochent chacun du cercle à mesure que n augmente — leurs côtés deviennent des segments de plus en plus courts, presque confondus avec l'arc de cercle qu'ils approchent. L'écart entre leurs deux périmètres diminue donc avec n, ce qui resserre l'intervalle dans lequel π est encadré.",
+      },
+    ],
+    'arcs-secteurs': [
+      {
+        enonce: "Pourquoi un radian est-il considéré comme « sans unité » alors qu'un degré est bien une unité ?",
+        corrige:
+          "Le radian est défini comme le rapport entre la longueur d'un arc et le rayon — un rapport de deux grandeurs de même nature (deux longueurs), donc un nombre pur, sans dimension. Le degré, lui, est une fraction arbitraire du tour complet, un découpage choisi par convention et non un rapport géométrique — c'est pourquoi un angle en radians est un simple nombre réel (la formule $s=r\\theta$ n'a besoin d'aucun facteur de conversion), alors qu'un angle en degrés a besoin de son symbole ° pour être compris.",
+      },
+    ],
+    polygones: [
+      {
+        enonce: "Pourquoi calcule-t-on l'aire d'une figure composée en additionnant ou soustrayant des aires élémentaires, plutôt que par une formule directe ?",
+        corrige:
+          "Il n'existe pas de formule unique pour une forme hybride (un secteur accolé à un triangle, par exemple). On la décompose donc en morceaux simples — triangles, secteurs — dont l'aire est déjà connue, puis on additionne les parties qui s'ajoutent et on soustrait celles qui se chevauchent, selon la configuration exacte de la figure.",
+      },
+      {
+        enonce: "Pourquoi l'angle au centre couvert par un secteur n'est-il pas toujours $2\\pi/n$, l'angle élémentaire d'un seul côté du polygone ?",
+        corrige:
+          "$2\\pi/n$ correspond à l'angle d'un seul côté du polygone régulier. Mais le secteur dont on demande l'aire peut s'étendre sur plusieurs côtés consécutifs — son angle vaut alors un multiple de $2\\pi/n$, selon le nombre exact de côtés qu'il couvre sur la figure, jamais supposé égal à l'angle élémentaire sans vérification.",
+      },
+    ],
+    'geometrie-cercle': [
+      {
+        enonce: "Pourquoi obtient-on l'aire d'un segment circulaire en soustrayant l'aire du triangle de celle du secteur, et non l'inverse ?",
+        corrige:
+          "Le secteur contient à la fois le triangle (formé par les deux rayons et la corde) et le segment (la région entre la corde et l'arc) — retirer le triangle du secteur isole exactement ce qui reste, le segment. Soustraire dans l'autre sens donnerait une valeur négative, qui ne correspond à aucune aire réelle.",
+      },
+      {
+        enonce: "Pourquoi utilise-t-on la loi des cosinus, et non le théorème de Pythagore, pour calculer la longueur d'une corde à partir de l'angle au centre ?",
+        corrige:
+          "Pythagore ne s'applique qu'à un triangle rectangle. Le triangle formé par les deux rayons et la corde est isocèle, mais son angle au sommet (l'angle au centre θ) n'est en général pas de 90°. La loi des cosinus généralise Pythagore à un angle quelconque, ce qui est indispensable ici.",
+      },
+    ],
+    'cercle-radian': [
+      {
+        enonce: "Pourquoi un même point du cercle trigonométrique correspond-il à une infinité de réels ?",
+        corrige:
+          "Le cercle trigonométrique a pour longueur $2\\pi$ (son rayon vaut 1). Quand on enroule la droite des réels autour de lui, elle fait donc plusieurs tours : $x$, $x + 2\\pi$, $x - 2\\pi$… arrivent au même endroit, une fois par tour. Tous les réels $x + 2k\\pi$ ($k \\in \\mathbb{Z}$) ont le même point image.",
+      },
+      {
+        enonce: "Pourquoi choisit-on la mesure principale dans $]-\\pi\\,;\\pi]$, et pas dans $[-\\pi\\,;\\pi]$ ?",
+        corrige:
+          "Les réels $-\\pi$ et $\\pi$ diffèrent de $2\\pi$ : ils repèrent le même point du cercle. Si l'intervalle contenait ses deux bornes, ce point aurait deux mesures principales. En excluant $-\\pi$, chaque angle orienté a une seule mesure principale.",
+      },
+    ],
+    'sinus-cosinus': [
+      {
+        enonce: "Pourquoi les valeurs de $\\sin x$ et de $\\cos x$ sont-elles toujours comprises entre $-1$ et $1$ ?",
+        corrige:
+          "Ce sont l'ordonnée et l'abscisse d'un point du cercle trigonométrique, de rayon 1. Un point de ce cercle n'est jamais à plus de 1 de chaque axe : ses deux coordonnées restent dans $[-1\\,;1]$. C'est pourquoi l'ensemble image de sin et de cos est $[-1\\,;1]$.",
+      },
+      {
+        enonce: "Pourquoi a-t-on $\\sin(\\pi - a) = \\sin a$, mais $\\cos(\\pi - a) = -\\cos a$ ?",
+        corrige:
+          "Les points images de $a$ et de $\\pi - a$ sont symétriques par rapport à l'axe vertical. Cette symétrie garde la hauteur du point (son ordonnée, le sinus) et change le signe de son abscisse (le cosinus).",
+      },
+      {
+        enonce: "Pourquoi la courbe de cos est-elle celle de sin déplacée de $\\dfrac{\\pi}{2}$ vers la gauche ?",
+        corrige:
+          "Pour tout réel $x$, $\\cos x = \\sin\\left(x + \\dfrac{\\pi}{2}\\right)$ : la valeur que sin prend en $x + \\dfrac{\\pi}{2}$, cos la prend déjà en $x$. Par exemple, le maximum de sin est en $\\dfrac{\\pi}{2}$ et celui de cos en $0$ : tout le motif est avancé de $\\dfrac{\\pi}{2}$.",
+      },
+    ],
+    tangente: [
+      {
+        enonce: "Pourquoi tan a-t-elle une période de π, alors que sin et cos ont une période de 2π ?",
+        corrige:
+          "$\\tan(x+\\pi)=\\sin(x+\\pi)/\\cos(x+\\pi)$. Or $\\sin(x+\\pi)=-\\sin x$ et $\\cos(x+\\pi)=-\\cos x$ — les deux signes changent en même temps, donc leur rapport (tan) retrouve exactement sa valeur de départ après seulement un demi-tour, alors que sin et cos, eux, changent réellement de valeur après un demi-tour et ont besoin du tour complet pour revenir à l'identique.",
+      },
+      {
+        enonce: "Pourquoi la courbe de la tangente a-t-elle des asymptotes verticales en $x = \\dfrac{\\pi}{2} + k\\pi$ ?",
+        corrige:
+          "En ces réels, $\\cos x = 0$ : la tangente n'existe pas, car on ne divise pas par 0. Juste avant ou juste après, $\\cos x$ est tout petit alors que $\\sin x$ est proche de 1 ou de $-1$ : $\\tan x$ devient énorme, positif ou négatif. La courbe s'approche donc de la droite verticale sans jamais la toucher.",
+      },
+      {
+        enonce: "Pourquoi ne parle-t-on pas de l'amplitude de la fonction tangente ?",
+        corrige:
+          "L'amplitude est la moitié de l'écart entre le maximum et le minimum. La tangente prend toutes les valeurs réelles : elle n'a ni maximum ni minimum, donc pas d'amplitude.",
+      },
+    ],
+    parametres: [
+      {
+        enonce: "Pourquoi parle-t-on de « pulsation » ω plutôt que directement de la période T dans l'écriture $A\\sin(\\omega x+\\varphi)+b$ ?",
+        corrige:
+          "ω est le nombre qui multiplie directement x dans l'argument — c'est donc lui qui apparaît naturellement dans la formule. La période T, elle, est une distance en x entre deux répétitions de la courbe : une notion géométrique qui se déduit de ω par $T=2\\pi/\\omega$, mais qui n'apparaît jamais directement dans l'expression algébrique.",
+      },
+      {
+        enonce: "φ et Φ (le décalage horizontal) désignent-ils la même chose ? Justifie.",
+        corrige:
+          "Non. φ est la constante ajoutée dans l'argument, $\\omega x+\\varphi$. Φ est la valeur soustraite à x dans la forme $\\omega(x-\\Phi)$, reliée à φ par $\\Phi=-\\varphi/\\omega$. Un exercice qui demande « le déphasage » veut φ ; un exercice qui demande « le décalage horizontal » ou « de combien la courbe est translatée » veut Φ.",
+      },
+    ],
+    'lecture-graphique': [
+      {
+        enonce: "Pourquoi mesure-t-on la période entre deux maximums consécutifs plutôt qu'entre deux traversées de la ligne moyenne ?",
+        corrige:
+          "Un maximum est un point isolé et net, facile à repérer précisément sur un graphique. Une traversée de la ligne moyenne est un point de passage, plus difficile à pointer exactement au pixel près — la mesure entre deux maximums est donc en général plus fiable.",
+      },
+      {
+        enonce: "Pourquoi la méthode « lire φ à la traversée montante de la ligne moyenne » suppose-t-elle implicitement que A>0 ?",
+        corrige:
+          "Si A est négatif, la courbe est inversée : elle décroît là où le sinus de référence croît. La traversée qui serait « montante » pour A>0 devient alors « descendante ». Lire φ sur une traversée montante sans vérifier le sens de variation réel donnerait, dans ce cas, une phase fausse d'un demi-tour.",
+      },
+    ],
+    modeliser: [
+      {
+        enonce: "Pourquoi calcule-t-on toujours φ en dernier dans la construction d'un modèle sinusoïdal, jamais en premier ?",
+        corrige:
+          "A, b et ω (via T) se déduisent uniquement des valeurs extrêmes et de la durée d'un cycle — des informations globales, valables pour toute la fonction. φ, lui, dépend d'une condition à un instant précis, qu'on ne peut injecter que dans l'équation déjà complète avec les trois autres paramètres — il faut donc les connaître avant de pouvoir isoler φ.",
+      },
+      {
+        enonce: "Pourquoi une équation comme $\\sin(\\varphi)=-1$ a-t-elle une infinité de solutions, et comment choisit-on celle à garder ?",
+        corrige:
+          "Parce que le sinus est périodique de période $2\\pi$ — une infinité de valeurs de φ, toutes distantes d'un multiple de $2\\pi$, vérifient la même équation et donnent exactement la même fonction. On choisit par convention la plus simple, en général celle de l'intervalle $]-\\pi;\\pi]$.",
+      },
+      {
+        enonce: "Pourquoi, quand le départ n'est pas un extremum, la condition initiale donne-t-elle deux valeurs possibles de $\\varphi$ ? Comment choisir ?",
+        corrige:
+          "L'équation $\\sin\\varphi = m$ (avec $-1 < m < 1$) a deux solutions dans $]-\\pi\\,;\\pi]$ : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$, deux points du cercle à la même hauteur. Elles donnent deux fonctions différentes : l'une monte au départ, l'autre descend. Le sens de variation donné par l'énoncé permet de choisir : la courbe monte au départ si $\\cos\\varphi > 0$.",
+      },
+      {
+        enonce: "Un livre de physique annonce un « déphasage » de $-7{,}5$ s. Pourquoi ne peut-il pas s'agir du déphasage $\\varphi$ de ce cours ?",
+        corrige:
+          "Dans ce cours, le déphasage $\\varphi$ (la phase à l'origine) est un angle, en radians. Une durée en secondes est le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. Certains livres de physique appellent « déphasage » ce décalage : l'unité permet de reconnaître de quoi on parle.",
+      },
+    ],
+    'ondes-marees': [
+      {
+        enonce: "Pourquoi la période et la longueur d'onde d'un son ne sont-elles pas la même chose ?",
+        corrige:
+          "La période $T$ est une durée : le temps d'une vibration complète, en secondes. La longueur d'onde $\\lambda$ est une distance : le chemin parcouru par le son pendant ce temps, en mètres. La vitesse du son les relie : $\\lambda = v \\cdot T$, avec $v \\approx 344$ m/s dans l'air.",
+      },
+      {
+        enonce: "Pourquoi un son plus aigu a-t-il une longueur d'onde plus courte ?",
+        corrige:
+          "Plus un son est aigu, plus sa fréquence $f$ est grande, donc plus sa période $T = \\dfrac{1}{f}$ est petite. Dans l'air, le son va toujours à la même vitesse : pendant une période plus courte, il parcourt une distance plus courte. La longueur d'onde $\\lambda = v \\cdot T$ diminue donc.",
+      },
+      {
+        enonce: "Pourquoi la règle des douzièmes donne-t-elle une bonne valeur approchée de la hauteur de la marée ?",
+        corrige:
+          "La marée suit à peu près une sinusoïde : l'eau monte lentement près de la basse mer et de la pleine mer, et vite à mi-marée. Les parts 1, 2, 3, 3, 2 et 1 douzièmes du marnage reproduisent cette allure par une ligne brisée. Après 2, 3 et 4 heures-marée, la règle donne exactement le modèle sinusoïdal ; après 1 et 5 heures-marée, l'écart reste petit.",
+      },
+    ],
+  },
   trigonometrie: {
     'arcs-secteurs': [
       {

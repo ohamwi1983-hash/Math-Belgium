@@ -1,33 +1,26 @@
 import type { MotDuCours } from '../../types'
 
 /**
- * « Mots du cours » du chapitre 5e (6h) « Fonctions trigonométriques » — COPIE FILTRÉE du lexique 5e (4h)
- * « Trigonométrie » (squelette du coordinateur, 02/12/2026) : mots des équations et inéquations retirés (hors de ce
- * chapitre, décision du professeur), `etape` remappée sur les points du chapitre 6h. À COMPLÉTER par le chantier de
- * rédaction (mesure principale, angle orienté, enroulement, ensemble image, asymptote, angle associé, hertz, longueur
- * d'onde, marnage, heure-marée, oscillogramme…) et à relire (définitions écrites pour la 4h), avant la déclaration en
- * français simple. Voir `.claude/rules/content-authoring.md`, « Français simple et mots du cours ».
+ * « Mots du cours » du chapitre 5e (6h) « Fonctions trigonométriques » (français simple, déclaré dans
+ * `scripts/lisibilite/chapitres-francais-simple.json`). Base : le lexique 5e (4h) « Trigonométrie », relu pour ce
+ * chapitre, puis complété (mesure principale, enroulement, ensemble image, asymptote, angles associés, vitesse
+ * angulaire, hertz, longueur d'onde, son pur, marnage, heure-marée…). Rangé dans l'ordre des points ; `etape` = point où
+ * le mot est expliqué. Voir `.claude/rules/content-authoring.md`, « Français simple et mots du cours ».
  */
 export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
-  {
-    mot: 'radian',
-    formes: ['radians', 'rad'],
-    definition: 'Une unité pour mesurer les angles. Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon.',
-    exemple: '$360° = 2\\pi$ radians, donc $180° = \\pi$ radians.',
-    etape: 'arcs-secteurs',
-  },
+  // Point 1 : encadrer π.
   {
     mot: 'circonférence',
     formes: ['circonférences'],
     definition: "Le périmètre d'un cercle : la longueur de son bord.",
     exemple: 'Un cercle de rayon 6 cm a une circonférence de $12\\pi$ cm.',
-    etape: 'arcs-secteurs',
+    etape: 'encadrer-pi',
   },
   {
     mot: 'polygone régulier',
     formes: ['polygones réguliers'],
     definition: 'Un polygone dont tous les côtés sont égaux et tous les angles sont égaux.',
-    exemple: 'Le triangle équilatéral, le carré, l\'hexagone régulier.',
+    exemple: "Le triangle équilatéral, le carré, l'hexagone régulier.",
     etape: 'encadrer-pi',
   },
   {
@@ -40,16 +33,9 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   {
     mot: 'polygone circonscrit',
     formes: ['polygones circonscrits', 'circonscrit', 'circonscrits'],
-    definition: 'Un polygone placé autour d\'un cercle : chacun de ses côtés touche le cercle en un point.',
-    exemple: 'Le côté d\'un polygone circonscrit vaut $2r\\tan\\alpha$.',
+    definition: "Un polygone placé autour d'un cercle : chacun de ses côtés touche le cercle en un point.",
+    exemple: "Le côté d'un polygone circonscrit vaut $2r\\tan\\alpha$.",
     etape: 'encadrer-pi',
-  },
-  {
-    mot: 'angle au centre',
-    formes: ['angles au centre'],
-    definition: 'Un angle dont le sommet est le centre du cercle. Ses deux côtés sont des rayons.',
-    exemple: "Dans un hexagone régulier inscrit, chaque côté est vu sous un angle au centre de 60°.",
-    etape: 'arcs-secteurs',
   },
   {
     mot: 'encadrement',
@@ -59,8 +45,37 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     etape: 'encadrer-pi',
   },
   {
+    mot: 'demi-corde',
+    formes: ['demi-cordes'],
+    definition: "La moitié de la corde d'un angle 2α. Dans un cercle de rayon 1, elle vaut $\\sin\\alpha$.",
+    exemple: "Vers l'an 500, l'Indien Aryabhata dresse la première table de demi-cordes.",
+    etape: 'encadrer-pi',
+  },
+  // Point 2 : arcs et secteurs.
+  {
+    mot: 'radian',
+    formes: ['radians', 'rad'],
+    definition: 'Une unité pour mesurer les angles. Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon.',
+    exemple: '$360° = 2\\pi$ radians, donc $180° = \\pi$ radians.',
+    etape: 'arcs-secteurs',
+  },
+  {
+    mot: 'angle au centre',
+    formes: ['angles au centre'],
+    definition: 'Un angle dont le sommet est le centre du cercle. Ses deux côtés sont des rayons.',
+    exemple: 'Dans un hexagone régulier inscrit, chaque côté est vu sous un angle au centre de 60°.',
+    etape: 'arcs-secteurs',
+  },
+  {
+    mot: 'angle inscrit',
+    formes: ['angles inscrits'],
+    definition: "Un angle dont le sommet est sur le cercle. Il vaut la moitié de l'angle au centre qui intercepte le même arc.",
+    exemple: "Angle au centre de $0{,}2889$ rad : un angle inscrit sur le même arc vaut $0{,}1444$ rad.",
+    etape: 'arcs-secteurs',
+  },
+  {
     mot: 'arc',
-    formes: ['arcs'],
+    formes: ['arcs', 'arc de cercle', 'arcs de cercle'],
     definition: "Un morceau du bord d'un cercle, entre deux points.",
     exemple: 'Un quart de cercle est un arc.',
     etape: 'arcs-secteurs',
@@ -79,7 +94,14 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     exemple: '$r = 6$ cm et $\\theta = \\dfrac{\\pi}{3}$ : $A = 6\\pi \\approx 18{,}85$ cm².',
     etape: 'arcs-secteurs',
   },
-  // Point 2 : figures composées,
+  {
+    mot: 'proportionnel',
+    formes: ['proportionnelle', 'proportionnelles', 'proportionnels', 'proportionnalité'],
+    definition: "Deux grandeurs sont proportionnelles quand on passe de l'une à l'autre en multipliant toujours par le même nombre. Si l'une double, l'autre double aussi.",
+    exemple: "La longueur d'un arc est proportionnelle à son angle au centre.",
+    etape: 'arcs-secteurs',
+  },
+  // Point 3 : figures composées.
   {
     mot: 'figure composée',
     formes: ['figures composées'],
@@ -87,7 +109,7 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     exemple: 'Un segment circulaire = un secteur moins un triangle.',
     etape: 'polygones',
   },
-  // Point 3 : géométrie du cercle,
+  // Point 4 : géométrie du cercle.
   {
     mot: 'corde',
     formes: ['cordes'],
@@ -118,7 +140,7 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   {
     mot: 'angle obtus',
     formes: ['angles obtus', 'obtus'],
-    definition: 'Un angle plus grand qu\'un angle droit (90°) et plus petit qu\'un angle plat (180°).',
+    definition: "Un angle plus grand qu'un angle droit (90°) et plus petit qu'un angle plat (180°).",
     exemple: '120° est un angle obtus.',
     etape: 'geometrie-cercle',
   },
@@ -128,6 +150,14 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     definition: 'La région commune à deux disques qui se coupent. Son aire est la somme de deux segments circulaires.',
     exemple: 'Rayons 10 cm et 8 cm, corde commune 12 cm : aire ≈ 38,88 cm².',
     etape: 'geometrie-cercle',
+  },
+  {
+    mot: 'flèche',
+    formes: ['flèches'],
+    definition: "La hauteur d'un arc au-dessus de sa corde : du milieu de la corde jusqu'au sommet de l'arc.",
+    exemple: 'Corde de 24 cm et flèche de 4 cm : le rayon vaut 20 cm.',
+    etape: 'geometrie-cercle',
+    pasDans: ['flèche violette'],
   },
   {
     mot: 'triangle quelconque',
@@ -148,18 +178,38 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     exemple: 'Les géomètres dessinent les cartes de territoires entiers par triangulation.',
     etape: 'geometrie-cercle',
   },
-  // Point 4 : paramètres d'une sinusoïde,
+  // Point 5 : cercle trigonométrique et radian.
   {
     mot: 'cercle trigonométrique',
     formes: ['cercles trigonométriques'],
-    definition: "Le cercle de rayon 1, centré à l'origine d'un repère. Le point image d'un réel $x$ a pour coordonnées $(\\cos x\\,;\\sin x)$.",
+    definition: "Le cercle de rayon 1, centré à l'origine d'un repère orthonormé. Le point image d'un réel $x$ a pour coordonnées $(\\cos x\\,;\\sin x)$.",
     exemple: 'Le point image de $\\pi$ est le point $(-1\\,;0)$.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'repère orthonormé',
+    formes: ['repères orthonormés'],
+    definition: 'Un repère dont les deux axes sont perpendiculaires et ont la même unité.',
+    exemple: 'Le cercle trigonométrique est tracé dans un repère orthonormé : sinon, il serait aplati.',
     etape: 'cercle-radian',
   },
   {
     mot: 'sens positif',
     definition: "Le sens de rotation inverse des aiguilles d'une montre. On y tourne pour un réel positif.",
     exemple: 'En partant de $(1\\,;0)$, $\\dfrac{\\pi}{2}$ dans le sens positif arrive tout en haut du cercle.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'droite des réels',
+    definition: 'La droite graduée qui porte tous les nombres réels : les négatifs, 0 et les positifs.',
+    exemple: 'Son 0 est posé en $A(1\\,;0)$, puis elle s\'enroule autour du cercle.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'enroulement',
+    formes: ['enrouler', 'enroule', 'enroules', 'enroulée', 'enroulé', 'enroulant'],
+    definition: "Poser la droite des réels autour du cercle trigonométrique, sans l'étirer. Chaque réel arrive alors sur un point du cercle.",
+    exemple: 'Comme un mètre ruban enroulé autour d\'une boîte ronde de rayon 1.',
     etape: 'cercle-radian',
   },
   {
@@ -170,23 +220,18 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     etape: 'cercle-radian',
   },
   {
-    mot: 'sinus',
-    definition: "L'ordonnée (la hauteur) du point image de $x$ sur le cercle trigonométrique. Elle est toujours entre −1 et 1.",
-    exemple: '$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$.',
-    etape: 'sinus-cosinus',
+    mot: 'angle orienté',
+    formes: ['angles orientés'],
+    definition: "Un angle qui a un sens : de $[OA]$ vers $[OM]$. Il a une infinité de mesures, qui diffèrent d'un multiple de $2\\pi$.",
+    exemple: '$\\dfrac{5\\pi}{4}$ et $-\\dfrac{3\\pi}{4}$ mesurent le même angle orienté.',
+    etape: 'cercle-radian',
   },
   {
-    mot: 'cosinus',
-    definition: "L'abscisse du point image de $x$ sur le cercle trigonométrique. Elle est toujours entre −1 et 1.",
-    exemple: '$\\cos\\pi = -1$.',
-    etape: 'sinus-cosinus',
-  },
-  {
-    mot: 'tangente',
-    formes: ['tangentes'],
-    definition: 'La fonction $\\tan x = \\dfrac{\\sin x}{\\cos x}$. Elle n\'existe pas là où $\\cos x = 0$.',
-    exemple: '$\\tan\\dfrac{\\pi}{4} = 1$ ; $\\tan\\dfrac{\\pi}{2}$ n\'existe pas.',
-    etape: 'tangente',
+    mot: 'mesure principale',
+    formes: ['mesures principales'],
+    definition: "La seule mesure d'un angle orienté qui est dans l'intervalle $]-\\pi\\,;\\pi]$.",
+    exemple: 'La mesure principale de $\\dfrac{17\\pi}{6}$ est $\\dfrac{5\\pi}{6}$.',
+    etape: 'cercle-radian',
   },
   {
     mot: 'quadrant',
@@ -197,16 +242,71 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   },
   {
     mot: 'angle aigu',
-    formes: ['angles aigus', 'aigu'],
-    definition: 'Un angle plus petit qu\'un angle droit (90°).',
+    formes: ['angles aigus'],
+    definition: "Un angle plus petit qu'un angle droit (90°).",
     exemple: '30°, 45° et 60° sont des angles aigus.',
     etape: 'cercle-radian',
   },
   {
+    mot: 'sinus',
+    definition: "L'ordonnée (la hauteur) du point image de $x$ sur le cercle trigonométrique. Elle est toujours entre −1 et 1.",
+    exemple: '$\\sin\\dfrac{\\pi}{6} = \\dfrac{1}{2}$.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'cosinus',
+    definition: "L'abscisse du point image de $x$ sur le cercle trigonométrique. Elle est toujours entre −1 et 1.",
+    exemple: '$\\cos\\pi = -1$.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'valeur remarquable',
+    formes: ['valeurs remarquables', 'angle remarquable', 'angles remarquables'],
+    definition: 'Une valeur exacte de cos, sin ou tan à connaître par cœur, pour 0, $\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$, $\\dfrac{\\pi}{2}$…',
+    exemple: '$\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.',
+    etape: 'cercle-radian',
+  },
+  {
+    mot: 'équation trigonométrique',
+    formes: ['équations trigonométriques'],
+    definition: "Une équation où l'inconnue est dans un sinus, un cosinus ou une tangente. Trouver toutes ses solutions n'est pas le sujet de ce chapitre.",
+    exemple: '$\\sin x = 0{,}7$ : ici, on repère seulement ses deux points sur le cercle.',
+    etape: 'cercle-radian',
+  },
+  // Point 6 : fonctions sinus et cosinus.
+  {
     mot: 'période',
     formes: ['périodes'],
-    definition: 'La longueur après laquelle une courbe se répète exactement.',
+    definition: 'La longueur après laquelle une courbe se répète exactement. Si $x$ est un temps, c\'est la durée d\'un cycle.',
     exemple: '$\\sin x$ a pour période $2\\pi$ ; $\\tan x$ a pour période $\\pi$.',
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'périodique',
+    formes: ['périodiques'],
+    definition: "Qui se répète à l'identique, à intervalles réguliers.",
+    exemple: 'La marée et la durée du jour sont des phénomènes périodiques.',
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'amplitude',
+    formes: ['amplitudes'],
+    definition: "La moitié de l'écart entre le maximum et le minimum : $A = \\dfrac{max - min}{2}$.",
+    exemple: 'Maximum 4, minimum −2 : amplitude 3.',
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'ensemble image',
+    formes: ['ensembles images'],
+    definition: "L'ensemble de toutes les valeurs que prend une fonction.",
+    exemple: 'sin et cos ont pour ensemble image $[-1\\,;1]$ ; tan a pour ensemble image $\\mathbb{R}$.',
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'racine',
+    formes: ['racines'],
+    definition: "Un réel où la fonction vaut 0. Sa courbe y coupe l'axe horizontal.",
+    exemple: 'Les racines de sin sont $0$, $\\pi$, $-\\pi$, $2\\pi$… : les $k\\pi$.',
     etape: 'sinus-cosinus',
   },
   {
@@ -215,26 +315,64 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     definition: "Une fonction telle que $f(-x) = f(x)$. Sa courbe est symétrique par rapport à l'axe vertical.",
     exemple: '$\\cos(-x) = \\cos x$ : cos est paire.',
     etape: 'sinus-cosinus',
+    pasDans: ['deuxième paire', 'troisième paire'],
   },
   {
     mot: 'fonction impaire',
-    formes: ['fonctions impaires', 'impaire'],
+    formes: ['fonctions impaires', 'impaire', 'impair'],
     definition: "Une fonction telle que $f(-x) = -f(x)$. Sa courbe est symétrique par rapport à l'origine.",
     exemple: '$\\sin(-x) = -\\sin x$ : sin est impaire.',
     etape: 'sinus-cosinus',
   },
   {
+    mot: 'projection',
+    formes: ['projections'],
+    definition: "L'ombre d'un point ou d'un segment sur un axe, quand on le « fait tomber » perpendiculairement.",
+    exemple: "La projection du rayon $[OP]$ sur le diamètre horizontal mesure $\\cos x$.",
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'translation',
+    formes: ['translations', 'translatée'],
+    definition: 'Un déplacement qui fait glisser une figure, sans la tourner ni la déformer.',
+    exemple: 'La courbe de cos est celle de sin après une translation de $\\dfrac{\\pi}{2}$ vers la gauche.',
+    etape: 'sinus-cosinus',
+  },
+  {
+    mot: 'angle associé',
+    formes: ['angles associés'],
+    definition: "Un angle dont le point image se déduit de celui de $a$ par une symétrie du cercle ou un quart de tour. Ses sinus et cosinus sont égaux ou opposés à ceux de $a$.",
+    exemple: '$\\sin\\dfrac{5\\pi}{6} = \\sin\\left(\\pi - \\dfrac{\\pi}{6}\\right) = \\dfrac{1}{2}$.',
+    etape: 'sinus-cosinus',
+  },
+  // Point 7 : fonction tangente.
+  {
+    mot: 'tangente',
+    formes: ['tangentes', 'tangent'],
+    definition: "Le nombre $\\tan x = \\dfrac{\\sin x}{\\cos x}$, qui n'existe pas là où $\\cos x = 0$. La tangente au cercle en A est aussi la droite qui touche le cercle en A seulement : on y lit $\\tan x$.",
+    exemple: "$\\tan\\dfrac{\\pi}{4} = 1$ ; $\\tan\\dfrac{\\pi}{2}$ n'existe pas.",
+    etape: 'tangente',
+  },
+  {
+    mot: 'asymptote verticale',
+    formes: ['asymptotes verticales', 'asymptote', 'asymptotes'],
+    definition: "Une droite verticale dont la courbe s'approche de plus en plus, sans jamais la toucher.",
+    exemple: 'La courbe de tan a une asymptote verticale en $x = \\dfrac{\\pi}{2}$.',
+    etape: 'tangente',
+  },
+  // Point 8 : paramètres d'une sinusoïde.
+  {
     mot: 'fonction sinusoïdale',
-    formes: ['fonctions sinusoïdales', 'sinusoïde', 'sinusoïdes'],
+    formes: ['fonctions sinusoïdales', 'sinusoïde', 'sinusoïdes', 'sinusoïdale', 'sinusoïdales', 'sinusoïdal', 'sinusoïdaux'],
     definition: 'Une fonction de la forme $f(x) = A\\sin(\\omega x + \\varphi) + b$. Sa courbe, la sinusoïde, est une vague régulière.',
     exemple: '$f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$.',
     etape: 'parametres',
   },
   {
-    mot: 'amplitude',
-    formes: ['amplitudes'],
-    definition: "La moitié de l'écart entre le maximum et le minimum : $A = \\dfrac{max - min}{2}$.",
-    exemple: 'Maximum 4, minimum −2 : amplitude 3.',
+    mot: 'oscillation',
+    formes: ['oscillations', 'oscille', 'osciller'],
+    definition: 'Un va-et-vient complet, qui se répète.',
+    exemple: 'Le réseau électrique belge fait 50 oscillations par seconde.',
     etape: 'parametres',
   },
   {
@@ -245,14 +383,15 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   },
   {
     mot: 'fréquence',
-    definition: 'Le nombre de va-et-vient complets par unité de $x$ : $\\dfrac{1}{T}$.',
-    exemple: '$T = \\pi$ donne une fréquence de $\\dfrac{1}{\\pi}$.',
+    formes: ['fréquences'],
+    definition: 'Le nombre de cycles complets par unité de $x$ (par seconde si $x$ est un temps) : $f = \\dfrac{1}{T}$.',
+    exemple: '$T = 0{,}02$ s donne une fréquence de 50 Hz.',
     etape: 'parametres',
   },
   {
     mot: 'argument',
     definition: "Ce qu'il y a entre les parenthèses du sinus, du cosinus ou de la tangente.",
-    exemple: 'Dans $\\sin(2x + 1)$, l\'argument est $2x + 1$.',
+    exemple: "Dans $\\sin(2x + 1)$, l'argument est $2x + 1$.",
     etape: 'parametres',
   },
   {
@@ -269,7 +408,7 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   },
   {
     mot: 'décalage vertical',
-    definition: 'La valeur moyenne de la courbe : $b = \\dfrac{max + min}{2}$. C\'est la hauteur de la ligne moyenne.',
+    definition: "La valeur moyenne de la courbe : $b = \\dfrac{max + min}{2}$. C'est la hauteur de la ligne moyenne.",
     exemple: 'Maximum 4, minimum −2 : décalage vertical 1.',
     etape: 'parametres',
   },
@@ -281,48 +420,47 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
   },
   {
     mot: 'mettre en évidence',
-    formes: ['met en évidence', 'mets en évidence'],
+    formes: ['met en évidence', 'mets en évidence', 'mettant en évidence'],
     definition: 'Sortir un facteur commun devant des parenthèses.',
-    exemple: '$\\cos^2(x) - \\dfrac{1}{2}\\cos(x) = \\cos(x)\\cdot\\left(\\cos(x) - \\dfrac{1}{2}\\right)$.',
+    exemple: '$\\omega x + \\varphi = \\omega\\left(x + \\dfrac{\\varphi}{\\omega}\\right)$ : on a mis $\\omega$ en évidence.',
     etape: 'parametres',
   },
-  // Point 5 : lecture graphique,
+  {
+    mot: 'oscilloscope',
+    formes: ['oscilloscopes'],
+    definition: 'Un appareil qui montre un signal électrique ou un son sous forme de courbe, sur un écran quadrillé.',
+    exemple: 'Pour un signal simple, il affiche une sinusoïde.',
+    etape: 'parametres',
+  },
+  {
+    mot: 'étirement',
+    formes: ['étirements', 'étire'],
+    definition: "Une déformation qui allonge la courbe dans une direction. Un étirement vertical l'éloigne de sa ligne moyenne.",
+    exemple: '$y = 2\\sin x$ : étirement vertical, la courbe monte deux fois plus haut.',
+    etape: 'parametres',
+  },
+  {
+    mot: 'compression',
+    formes: ['compressions', 'comprime'],
+    definition: "Une déformation qui resserre la courbe dans une direction. Une compression horizontale raccourcit la période.",
+    exemple: '$y = \\sin(2x)$ : période $\\pi$ au lieu de $2\\pi$.',
+    etape: 'parametres',
+  },
+  {
+    mot: 'retournement',
+    formes: ['retournements', 'retournée', 'retourne'],
+    definition: 'Une symétrie qui met le haut de la courbe en bas, par rapport à sa ligne moyenne.',
+    exemple: 'Avec $A < 0$, la courbe est retournée : elle part vers le minimum.',
+    etape: 'parametres',
+  },
+  // Point 9 : lecture graphique.
   {
     mot: 'sens de variation',
     definition: 'Le fait que la courbe monte ou descende à un endroit.',
     exemple: 'Juste après une traversée montante de la ligne moyenne, la courbe monte.',
     etape: 'lecture-graphique',
   },
-  // Point 6 : extremums,
-  {
-    mot: 'extremum',
-    formes: ['extremums'],
-    definition: "Un maximum ou un minimum d'une fonction.",
-    exemple: '$2\\sin(3x + \\dfrac{\\pi}{6}) - 1$ a pour maximum 1 et pour minimum −3.',
-    etape: 'lecture-graphique',
-  },
-  // Point 7 : équations,
-  {
-    mot: 'valeur remarquable',
-    formes: ['valeurs remarquables', 'angle remarquable', 'angles remarquables'],
-    definition: 'Une valeur exacte de cos, sin ou tan à connaître par cœur, pour 0, $\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$, $\\dfrac{\\pi}{2}$…',
-    exemple: '$\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.',
-    etape: 'cercle-radian',
-  },
-  {
-    mot: 'racine',
-    formes: ['racines'],
-    definition: "Une solution d'une équation, ici de l'équation en $t$.",
-    exemple: '$2t^2 + t - 3 = 0$ a pour racines $1$ et $-\\dfrac{3}{2}$.',
-    etape: 'sinus-cosinus',
-  },
-  {
-    mot: 'périodique',
-    formes: ['périodiques'],
-    definition: 'Qui se répète à l\'identique, à intervalles réguliers.',
-    exemple: 'La marée et la durée du jour sont des phénomènes périodiques.',
-    etape: 'sinus-cosinus',
-  },
+  // Point 10 : modéliser.
   {
     mot: 'modèle',
     formes: ['modèles', 'modéliser'],
@@ -331,10 +469,24 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     etape: 'modeliser',
   },
   {
+    mot: 'extremum',
+    formes: ['extremums'],
+    definition: "Un maximum ou un minimum d'une fonction.",
+    exemple: 'Une nacelle de grande roue passe par un extremum en haut et en bas.',
+    etape: 'modeliser',
+  },
+  {
     mot: 'condition initiale',
     formes: ['conditions initiales'],
-    definition: 'Une valeur connue au départ, souvent à $t = 0$, donnée par l\'énoncé. Elle sert à trouver $\\varphi$.',
+    definition: "Une valeur connue au départ, souvent à $t = 0$, donnée par l'énoncé. Elle sert à trouver $\\varphi$.",
     exemple: 'À $t = 0$, la nacelle est à 2 m du sol.',
+    etape: 'modeliser',
+  },
+  {
+    mot: 'nacelle',
+    formes: ['nacelles'],
+    definition: "La cabine d'une grande roue, où montent les passagers.",
+    exemple: 'La nacelle part du point le plus bas, à 2 m du sol.',
     etape: 'modeliser',
   },
   {
@@ -342,5 +494,161 @@ export const lexiqueFonctionsTrigonometriques: MotDuCours[] = [
     definition: "L'angle de $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ dont le sinus vaut un nombre donné. C'est la touche $\\sin^{-1}$ de la calculatrice.",
     exemple: '$\\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$.',
     etape: 'modeliser',
+  },
+  {
+    mot: 'système',
+    formes: ['systèmes'],
+    definition: 'Plusieurs équations à résoudre en même temps.',
+    exemple: '$\\omega + \\varphi = 0$ et $3\\omega + \\varphi = \\dfrac{\\pi}{6}$ donnent $\\omega = \\dfrac{\\pi}{12}$.',
+    etape: 'modeliser',
+  },
+  {
+    mot: 'mouvement circulaire uniforme',
+    definition: 'Le mouvement d\'un point qui tourne sur un cercle, toujours à la même vitesse.',
+    exemple: "Une nacelle de grande roue qui tourne à vitesse constante.",
+    etape: 'modeliser',
+  },
+  {
+    mot: 'mouvement harmonique',
+    definition: 'Un va-et-vient régulier, décrit par une sinusoïde du temps.',
+    exemple: "Un pendule : un poids qui se balance au bout d'un fil.",
+    etape: 'modeliser',
+  },
+  {
+    mot: 'vitesse angulaire',
+    formes: ['vitesses angulaires'],
+    definition: "L'angle parcouru en une seconde, en radians par seconde : c'est $|\\omega|$.",
+    exemple: 'Une roue qui fait 40 tours par heure tourne à $\\dfrac{\\pi}{45}$ rad/s.',
+    etape: 'modeliser',
+  },
+  {
+    mot: "phase à l'origine",
+    definition: 'Le nom que les physiciens donnent au déphasage $\\varphi$. Pour une roue, c\'est l\'angle de départ du point, en radians.',
+    exemple: 'Départ à 30° au-dessus de l\'horizontale : $\\varphi = \\dfrac{\\pi}{6}$.',
+    etape: 'modeliser',
+  },
+  {
+    mot: 'hertz',
+    formes: ['Hz'],
+    definition: "L'unité de la fréquence : 1 hertz (1 Hz), c'est un cycle par seconde.",
+    exemple: 'Le réseau électrique belge oscille à 50 Hz.',
+    etape: 'modeliser',
+  },
+  {
+    mot: 'latitude',
+    formes: ['latitudes'],
+    definition: "La distance d'un lieu à l'équateur, vers le nord ou vers le sud, mesurée par un angle.",
+    exemple: 'Juneau, en Alaska, est à une latitude plus grande que la Belgique : plus près du pôle Nord.',
+    etape: 'modeliser',
+  },
+  {
+    mot: 'solstice',
+    formes: ['solstices'],
+    definition: "Le jour le plus long de l'année (solstice d'été, vers le 21 juin) ou le plus court (solstice d'hiver, vers le 21 décembre).",
+    exemple: "Au solstice d'été, la durée du jour atteint son maximum.",
+    etape: 'modeliser',
+  },
+  {
+    mot: 'équinoxe',
+    formes: ['équinoxes'],
+    definition: "Un des deux jours de l'année où le jour et la nuit durent autant : vers le 21 mars et vers le 23 septembre.",
+    exemple: "L'équinoxe de printemps tombe vers le 80e jour de l'année.",
+    etape: 'modeliser',
+  },
+  // Point 11 : son, courant alternatif, marées.
+  {
+    mot: 'pression',
+    formes: ['pressions'],
+    definition: "La force que l'air exerce sur une surface. Un son la fait varier un peu, très vite.",
+    exemple: "Pour un son pur, la pression de l'air suit une sinusoïde du temps.",
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'diapason',
+    formes: ['diapasons'],
+    definition: 'Une petite fourche en métal qui sert à accorder les instruments. Elle donne un son pur.',
+    exemple: 'Frappé, un diapason vibre et sa courbe de pression est une sinusoïde.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'son pur',
+    formes: ['sons purs'],
+    definition: "Un son dont la courbe de pression est une sinusoïde, comme celui d'un diapason.",
+    exemple: 'Deux sons purs de 100 Hz et de 200 Hz.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'aigu',
+    formes: ['aigus', 'aiguë', 'aiguës'],
+    definition: 'Se dit d\'un son haut, comme un sifflet. Plus la fréquence est grande, plus le son est aigu.',
+    exemple: 'Un son de 200 Hz est plus aigu qu\'un son de 100 Hz.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'grave',
+    formes: ['graves'],
+    definition: 'Se dit d\'un son bas, comme une grosse cloche. Plus la fréquence est petite, plus le son est grave.',
+    exemple: 'Un son de 100 Hz est plus grave qu\'un son de 200 Hz.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: "longueur d'onde",
+    formes: ["longueurs d'onde"],
+    definition: 'La distance parcourue par un son pendant une période : $\\lambda = v \\cdot T$.',
+    exemple: '$T = 0{,}005$ s dans l\'air : $\\lambda = 344 \\cdot 0{,}005 = 1{,}72$ m.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'courant alternatif',
+    formes: ['courants alternatifs', 'courant électrique alternatif', 'alternatif', 'alternatifs'],
+    definition: 'Un courant électrique qui change de sens sans arrêt, de façon régulière. Sa tension et son intensité sont des sinusoïdes du temps.',
+    exemple: 'Le courant de nos prises : 50 Hz, donc $\\omega = 100\\pi$ rad/s.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'oscillogramme',
+    formes: ['oscillogrammes'],
+    definition: "La courbe tracée par un oscilloscope : la tension en fonction du temps.",
+    exemple: 'Réglage « 1 ms par cm » : un carreau vaut 1 milliseconde en largeur.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'marée',
+    formes: ['marées'],
+    definition: 'La montée et la descente de la mer, à peu près deux fois par jour.',
+    exemple: "Dans un port, la hauteur de l'eau suit à peu près une sinusoïde.",
+    etape: 'ondes-marees',
+    pasDans: ['mi-marée'],
+  },
+  {
+    mot: 'basse mer',
+    definition: "Le niveau le plus bas de l'eau pendant une marée.",
+    exemple: "Basse mer à 5 h 53, avec 2,25 m d'eau.",
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'pleine mer',
+    definition: "Le niveau le plus haut de l'eau pendant une marée.",
+    exemple: "Pleine mer à 11 h 16, avec 11,3 m d'eau.",
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'marnage',
+    definition: "La différence de hauteur d'eau entre la pleine mer et la basse mer.",
+    exemple: '$11{,}3 - 2{,}25 = 9{,}05$ m.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'heure-marée',
+    formes: ['heures-marée', 'heures-marées'],
+    definition: "Le sixième de la durée entre la basse mer et la pleine mer. Elle dure à peu près une heure.",
+    exemple: 'La mer monte pendant 323 min : une heure-marée vaut environ 54 min.',
+    etape: 'ondes-marees',
+  },
+  {
+    mot: 'règle des douzièmes',
+    definition: 'Pendant les 6 heures-marée, la mer monte de 1, 2, 3, 3, 2 puis 1 douzième du marnage.',
+    exemple: "Après 2 heures-marée, l'eau a monté de $\\dfrac{3}{12}$ du marnage.",
+    etape: 'ondes-marees',
   },
 ]

@@ -1,15 +1,12 @@
 import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
- * 5e (6h) — Fonctions trigonométriques, partie « Le cercle trigonométrique et les fonctions trigonométriques » (points 5 à 7).
- * Squelette du coordinateur (02/12/2026, chantier C56) : COPIE du chapitre 5e (4h) « Trigonométrie » (texte en
- * français simple, exemples et figures repris tels quels) adaptée à la 5e (6h), plus les points nouveaux du manuel
- * (chapitre « Fonctions trigonométriques », p. 66–101). Décision du professeur (02/12/2026) : les équations, les
- * inéquations et les extremums d'une sinusoïde ne sont PAS dans ce chapitre (un autre chapitre de 5e (6h) les traite).
- * Cartes : identifiants des copies 56gen29–56gen42 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨carte …⟩` et `// ⟨atelier …⟩` = emplacements réservés aux chantiers E
- * et G. Garder `// ⟨fin-point …⟩` en dernière ligne de chaque `blocks`. Plan : `scratchpad/c56-trigo/plan.md` (et
- * `.claude/rules/content-history.md`).
+ * 5e (6h) — Fonctions trigonométriques, partie « Le cercle trigonométrique et les fonctions trigonométriques »
+ * (points 5 à 7).
+ * Base : le chapitre 5e (4h) « Trigonométrie », complété par le manuel 6h (chapitre « Fonctions
+ * trigonométriques », p. 66–101). Les équations, les inéquations et les extremums d'une sinusoïde n'y sont pas
+ * (décision du professeur, 02/12/2026). Cartes 56genN : `entrainement/registry.ts` ; historique des chantiers :
+ * `.claude/rules/content-history.md`, section C56.
  *
  * Rédaction des points 5, 6 et 7 (chantier R2, 02/12/2026) d'après l'exploration 3 (p. 69), les explorations 4 à 8
  * (p. 70–74), les synthèses 3 à 7 (p. 78–83) et les exercices 1, 2 et 7 (p. 91 et 93). Centre du cercle noté O
@@ -17,7 +14,7 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
  * tangente) : lecture sur le cercle et mesures principales seulement, aucune famille de solutions (les équations
  * trigonométriques sont dans un autre chapitre de 5e (6h)). Exploration 7 g : les items 3 et 7, faux exprès, sont
  * donnés en `wrongRight`. Énergie solaire (exploration 4) : moyenne des 13 hauteurs d'heure en heure, jamais
- * l'intégrale. Nombres recalculés : `scratchpad/c56-trigo/r2/calc.py`.
+ * l'intégrale.
  */
 const PI = Math.PI
 
@@ -508,7 +505,6 @@ export const sectionsCercleFonctions: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 44. Repérer un angle par son sinus, son cosinus ou sa tangente »',
       },
-      // ⟨fin-point cercle-radian⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1031,7 +1027,6 @@ export const sectionsCercleFonctions: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 45. Angles associés »',
       },
-      // ⟨fin-point sinus-cosinus⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1204,7 +1199,6 @@ export const sectionsCercleFonctions: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 46. Caractéristiques de sin, cos et tan »',
       },
-      // ⟨fin-point tangente⟩
     ],
   },
 ]

@@ -2,14 +2,10 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Fonctions trigonométriques, partie « Arcs, secteurs et aires » (points 1 à 4).
- * Squelette du coordinateur (02/12/2026, chantier C56) : COPIE du chapitre 5e (4h) « Trigonométrie » (texte en
- * français simple, exemples et figures repris tels quels) adaptée à la 5e (6h), plus les points nouveaux du manuel
- * (chapitre « Fonctions trigonométriques », p. 66–101). Décision du professeur (02/12/2026) : les équations, les
- * inéquations et les extremums d'une sinusoïde ne sont PAS dans ce chapitre (un autre chapitre de 5e (6h) les traite).
- * Cartes : identifiants des copies 56gen29–56gen42 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-trigo/plan.md` (et `.claude/rules/content-history.md`).
+ * Base : le chapitre 5e (4h) « Trigonométrie », complété par le manuel 6h (chapitre « Fonctions
+ * trigonométriques », p. 66–101). Les équations, les inéquations et les extremums d'une sinusoïde n'y sont pas
+ * (décision du professeur, 02/12/2026). Cartes 56genN : `entrainement/registry.ts` ; historique des chantiers :
+ * `.claude/rules/content-history.md`, section C56.
  */
 const PI = Math.PI
 
@@ -208,7 +204,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 29. Encadrer π comme Archimède »',
       },
-      // ⟨fin-point encadrer-pi⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -478,7 +473,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 30. Arcs et secteurs »',
       },
-      // ⟨fin-point arcs-secteurs⟩
     ],
   },
   {
@@ -617,7 +611,7 @@ export const sectionsArcs: ChapterSection[] = [
           "L'aire du cercle moins l'aire du polygone régulier doit valoir exactement $n$ fois l'aire d'un seul segment. " +
           "Ce segment est la région entre un côté et son arc. " +
           "Ici, $6 \\times 1{,}45 \\approx 8{,}70$ cm². " +
-          "Compare avec $\\pi r^2 - \\text{aire hexagone} = 16\\pi - 24\\sqrt{3} \\approx 50{,}27 - 41{,}57 \\approx 8{,}70$ cm² : ça correspond !",
+          "Compare avec $\\pi r^2 - \\text{aire hexagone} = 16\\pi - 24\\sqrt{3}$, soit environ $50{,}27 - 41{,}57 \\approx 8{,}70$ cm² : ça correspond !",
       },
       {
         kind: 'atelier',
@@ -695,7 +689,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 31. Polygones, arcs et secteurs »',
       },
-      // ⟨fin-point polygones⟩
     ],
   },
   {
@@ -738,7 +731,7 @@ export const sectionsArcs: ChapterSection[] = [
         label: "Rappel — aire d'un segment circulaire",
         items: [
           "Pour un segment circulaire d'angle au centre θ (radians) et de rayon r, pars du secteur. " +
-          "Retire-lui le triangle formé par les deux rayons et la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta) = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
+          "Retire-lui le triangle formé par les deux rayons et la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta)$, donc $A_{segment} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
         ],
       },
       {
@@ -784,7 +777,7 @@ export const sectionsArcs: ChapterSection[] = [
         label: 'Méthode — retrouver l\'angle au centre à partir de la corde',
         items: [
           'Dans le triangle isocèle formé par les deux rayons et la corde, la loi des ' +
-            'cosinus s\'écrit $c^2 = r^2 + r^2 - 2r^2\\cos\\theta = 2r^2(1-\\cos\\theta)$.',
+            'cosinus s\'écrit $c^2 = r^2 + r^2 - 2r^2\\cos\\theta$, donc $c^2 = 2r^2(1-\\cos\\theta)$.',
           "Utilisée « à l'envers », elle donne l'angle : $\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$, donc $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$. " +
           "À la calculatrice, c'est la touche $\\cos^{-1}$, en mode radian pour les aires.",
           'Ensuite seulement, calcule les aires : secteur $\\frac{1}{2}r^2\\theta$, triangle ' +
@@ -1215,7 +1208,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 32. Problèmes de géométrie du cercle »',
       },
-      // ⟨fin-point geometrie-cercle⟩
     ],
   },
 ]

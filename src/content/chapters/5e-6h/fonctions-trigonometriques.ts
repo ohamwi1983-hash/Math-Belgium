@@ -6,15 +6,15 @@ import { sectionsModeliser, recapItemsModeliser, formulaireGroupesModeliser } fr
 import { lexiqueFonctionsTrigonometriques } from '../../lexiques/5e-6h/fonctions-trigonometriques'
 
 /**
- * 5e (6h), chapitre 2 — Fonctions trigonométriques (manuel du professeur, chapitre « Fonctions trigonométriques »,
- * p. 66–101). Décision du professeur (02/12/2026) : se calquer sur le chapitre 5e (4h) « Trigonométrie » (contenu et
- * générateurs) et y ajouter ce que la 4h ne couvre pas (cercle trigonométrique et radian en détail, fonctions sinus,
- * cosinus et tangente étudiées comme fonctions, angles associés, son, courant alternatif, marées). Les équations, les
- * inéquations et les extremums d'une sinusoïde n'y sont PAS (un autre chapitre de 5e (6h) les traite).
- * Les 11 points vivent dans quatre fichiers (un par partie) pour que plusieurs chantiers les écrivent en parallèle.
- * Squelette du coordinateur (chantier C56) ; plan des chantiers : `.claude/rules/content-history.md`. Pas encore en
- * français simple déclaré (`scripts/lisibilite/chapitres-francais-simple.json`) : le chantier de rédaction le fera,
- * avec le lexique `src/content/lexiques/5e-6h/fonctions-trigonometriques.ts`. Calculatrice : Casio Graph Math+.
+ * 5e (6h) — Fonctions trigonométriques (manuel du professeur, chapitre « Fonctions trigonométriques », p. 66–101).
+ * Décision du professeur (02/12/2026) : se calquer sur le chapitre 5e (4h) « Trigonométrie » (contenu et
+ * générateurs) et y ajouter ce que la 4h ne couvre pas : cercle trigonométrique et radian en détail, fonctions sinus,
+ * cosinus et tangente étudiées comme fonctions, angles associés, son, courant alternatif, marées. Les équations, les
+ * inéquations et les extremums d'une sinusoïde n'y sont pas (un autre chapitre de 5e (6h) les traitera).
+ * Les 11 points vivent dans quatre fichiers, un par partie (`fonctions-trigonometriques/partie-*.ts`).
+ * En français simple : déclaré dans `scripts/lisibilite/chapitres-francais-simple.json`, mots du cours dans
+ * `src/content/lexiques/5e-6h/fonctions-trigonometriques.ts`. Calculatrice : Casio Graph Math+. Historique :
+ * `.claude/rules/content-history.md`, section C56.
  */
 export const fonctionsTrigonometriques: ChapterContent = {
   level: '5e (6h)',
@@ -25,7 +25,8 @@ export const fonctionsTrigonometriques: ChapterContent = {
   lede:
     "On mesure les angles en radians et on enroule la droite des réels autour du cercle trigonométrique. " +
     "Sinus, cosinus et tangente deviennent alors de vraies fonctions, qui se répètent. " +
-    "Avec quatre réglages (amplitude, période, déphasage, décalage vertical), elles décrivent une grande roue, un son, un courant électrique ou une marée.",
+    "Quatre réglages les ajustent : amplitude, période, déphasage et décalage vertical. " +
+    "Elles décrivent ainsi une grande roue, un son, un courant électrique ou une marée.",
   sections: [...sectionsArcs, ...sectionsCercleFonctions, ...sectionsSinusoides, ...sectionsModeliser],
   formulaire: {
     groups: [...formulaireGroupesArcs, ...formulaireGroupesCercleFonctions, ...formulaireGroupesSinusoides, ...formulaireGroupesModeliser],
@@ -40,13 +41,20 @@ export const fonctionsTrigonometriques: ChapterContent = {
         'Pour une sinusoïde : ai-je distingué la pulsation $\\omega$ de la période $T$ ' +
           '($T=\\dfrac{2\\pi}{\\omega}$, jamais l\'inverse) ? Et le déphasage $\\varphi$ du décalage ' +
           'horizontal $\\Phi$ ?',
-        // ⟨à rédiger (R) : une question sur la mesure principale (dans ]−π ; π], pas [0 ; 2π[) et une sur les unités
-        //   (secondes, hertz, mètres) en modélisation.⟩
+        'Pour une mesure principale : mon résultat est-il bien dans $]-\\pi\\,;\\pi]$, et pas dans $[0\\,;2\\pi[$ ? ' +
+          'Ai-je retiré ou ajouté des tours de $2\\pi$ jusqu\'à y arriver ?',
+        'Pour un modèle en physique : ai-je écrit les unités ? La période $T$ et le décalage $\\Phi$ sont des ' +
+          'durées, en secondes. La fréquence $f$ est en hertz, $\\varphi$ en radians et la longueur d\'onde ' +
+          '$\\lambda$ en mètres.',
       ],
     },
-    // ⟨à rédiger (R) : `forward` (en 6e : arcsin, arccos, arctan comme fonctions ; dérivées de sin et cos) — reprendre celui
-    //   de la 4h SANS la phrase sur les extremums ; nommer aussi le chapitre des équations trigonométriques de 5e (6h)
-    //   par un lien nommé quand il existera.⟩
+    forward:
+      "En 6e, tu retrouveras $\\arcsin$, $\\arccos$ et $\\arctan$, déjà utilisés ici comme touches de calculatrice. " +
+      "Tu les étudieras comme de vraies fonctions, les fonctions cyclométriques " +
+      "([[6e-6h/fonctions-reciproques-cyclometriques#cyclometriques]]). " +
+      "Tu verras aussi les dérivées de sinus et de cosinus, puis celles de ces nouvelles fonctions " +
+      "([[6e-6h/fonctions-reciproques-cyclometriques#derivees]]). " +
+      "Trouver toutes les solutions d'une équation trigonométrique, enfin, se fera dans un autre chapitre de 5e.",
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai ou faux — tout le chapitre',
@@ -61,6 +69,5 @@ export const fonctionsTrigonometriques: ChapterContent = {
       whereLabel: '5e (6h) → « 42. Fonctions trigonométriques — quiz vrai/faux »',
     },
   },
-  // Lexique : copie filtrée du lexique 4h (étapes remappées) — à compléter par le chantier de rédaction.
   lexique: lexiqueFonctionsTrigonometriques,
 }

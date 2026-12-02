@@ -2,14 +2,10 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Fonctions trigonométriques, partie « Modéliser des phénomènes périodiques » (points 10 et 11).
- * Squelette du coordinateur (02/12/2026, chantier C56) : COPIE du chapitre 5e (4h) « Trigonométrie » (texte en
- * français simple, exemples et figures repris tels quels) adaptée à la 5e (6h), plus les points nouveaux du manuel
- * (chapitre « Fonctions trigonométriques », p. 66–101). Décision du professeur (02/12/2026) : les équations, les
- * inéquations et les extremums d'une sinusoïde ne sont PAS dans ce chapitre (un autre chapitre de 5e (6h) les traite).
- * Cartes : identifiants des copies 56gen29–56gen42 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-trigo/plan.md` (et `.claude/rules/content-history.md`).
+ * Base : le chapitre 5e (4h) « Trigonométrie », complété par le manuel 6h (chapitre « Fonctions
+ * trigonométriques », p. 66–101). Les équations, les inéquations et les extremums d'une sinusoïde n'y sont pas
+ * (décision du professeur, 02/12/2026). Cartes 56genN : `entrainement/registry.ts` ; historique des chantiers :
+ * `.claude/rules/content-history.md`, section C56.
  */
 const PI = Math.PI
 
@@ -27,7 +23,7 @@ export const sectionsModeliser: ChapterSection[] = [
     partie: 'Modéliser des phénomènes périodiques',
     essentiel: [
       'Toujours dans cet ordre : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $\\omega = \\dfrac{2\\pi}{T}$, puis φ par la condition initiale.',
-      "Si le départ n'est pas un extremum, $\\sin\\varphi = m$ a deux candidats : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. " +
+      "Si le départ n'est pas un extremum (un maximum ou un minimum), $\\sin\\varphi = m$ a deux candidats : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. " +
       "Le sens de variation au départ permet de choisir. " +
       "Vérifie le modèle sur une deuxième donnée.",
       "En physique, $|\\omega|$ s'appelle la vitesse angulaire et $\\varphi$ la phase à l'origine. " +
@@ -621,10 +617,12 @@ export const sectionsModeliser: ChapterSection[] = [
         label: 'Manipule toi-même : la durée du jour selon la latitude',
         caption:
           "Fais varier la latitude. " +
-          "La durée du jour au fil de l'année est calculée avec la formule astronomique $\\cos H_0 = -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$. " +
-          "Elle est comparée au même modèle que ci-dessus, $12 + A\\sin\\left(\\dfrac{2\\pi(j - 80)}{365{,}24}\\right)$, où $j$ est le numéro du jour dans l'année. " +
-          "Partout, b ≈ 12 h. " +
-          "C'est l'amplitude A qui grandit avec la latitude, jusqu'au jour et à la nuit polaires au-delà de 66,5°.",
+          "La durée du jour au fil de l'année est calculée avec une formule d'astronome : $\\cos H_0 = -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$. " +
+          "Ici, $\\delta$ dit de combien le soleil est au nord ou au sud de l'équateur ce jour-là, et le jour dure $\\dfrac{2H_0}{15^\\circ}$ heures. " +
+          "Cette durée est comparée à un modèle de la même forme que ci-dessus : $12 + A\\sin\\left(\\dfrac{2\\pi(j - 80)}{365{,}24}\\right)$. " +
+          "Le nombre $j$ est le numéro du jour dans l'année, et $A$ est calculé pour la latitude choisie. " +
+          "Partout, $b \\approx 12$ h. " +
+          "C'est l'amplitude $A$ qui grandit avec la latitude, jusqu'au jour et à la nuit polaires au-delà de 66,5°.",
       },
       {
         kind: 'atelier',
@@ -925,7 +923,6 @@ export const sectionsModeliser: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 41. Modéliser des relevés réels par une sinusoïde »',
       },
-      // ⟨fin-point modeliser⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1078,6 +1075,27 @@ export const sectionsModeliser: ChapterSection[] = [
             "Une ligne verticale du quadrillage toutes les 2,5 ms.",
         },
       },
+      {
+        kind: 'atelier',
+        tag: 'onde-sonore-widget',
+        label: 'Manipule toi-même : période, fréquence et longueur d’onde d’un son',
+        caption:
+          "Règle la fréquence $f$ et l'amplitude $A$ du son. Lis la période $T = \\dfrac{1}{f}$ sur la courbe. " +
+          "Lis la longueur d'onde $\\lambda = 344 \\cdot T$ sur la bande du dessous. " +
+          'Ajoute un 2e son : le plus aigu a la plus grande fréquence.',
+      },
+      {
+        kind: 'entrainement',
+        title: "Le son : période, fréquence et longueur d'onde",
+        generatorId: '56gen48',
+        description: [
+          "Lis la période d'un son sur sa courbe de pression, ou pars de sa fréquence. " +
+          "Calcule f = 1/T, la longueur d'onde λ = 344 · T et la pulsation ω = 2πf. " +
+          'Compare deux sons : le plus aigu a la plus grande fréquence.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: "5e (6h) → « 48. Le son : période, fréquence et longueur d'onde »",
+      },
       { kind: 'subheading', text: 'Tension et courant alternatifs' },
       {
         kind: 'para',
@@ -1191,6 +1209,19 @@ export const sectionsModeliser: ChapterSection[] = [
           yAxisLabel: 'i (A)',
           caption: "un carreau vaut 0,005 s en largeur et 1 ampère en hauteur. Deux sommets qui se suivent sont à 0,02 s l'un de l'autre.",
         },
+      },
+      {
+        kind: 'entrainement',
+        title: 'Tension et courant alternatifs : lire un oscillogramme',
+        generatorId: '56gen50',
+        description: [
+          "Sur l'écran d'un oscilloscope, compte les divisions et utilise les réglages. " +
+          "Tu trouves l'amplitude et la période, puis la fréquence et ω. " +
+          'Un maximum de la courbe donne φ. ' +
+          'Pour le courant du réseau électrique, ω = 100π, donc f = 50 Hz.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 50. Tension et courant alternatifs : lire un oscillogramme »',
       },
       { kind: 'subheading', text: 'La marée et la règle des douzièmes' },
       {
@@ -1332,33 +1363,12 @@ export const sectionsModeliser: ChapterSection[] = [
       },
       {
         kind: 'atelier',
-        tag: 'onde-sonore-widget',
-        label: 'Manipule toi-même : période, fréquence et longueur d’onde d’un son',
-        caption:
-          "Règle la fréquence $f$ et l'amplitude $A$ du son. Lis la période $T = \\dfrac{1}{f}$ sur la courbe. " +
-          "Lis la longueur d'onde $\\lambda = 344 \\cdot T$ sur la bande du dessous. " +
-          'Ajoute un 2e son : le plus aigu a la plus grande fréquence.',
-      },
-      {
-        kind: 'atelier',
         tag: 'regle-douziemes-widget',
         label: 'Manipule toi-même : la règle des douzièmes',
         caption:
           'Avance heure-marée par heure-marée : la mer monte de 1, 2, 3, 3, 2 puis 1 douzième du marnage. ' +
           'Compare la ligne brisée de la règle à la courbe du modèle sinusoïdal. ' +
           'Change les heures et les hauteurs : la règle reste proche du modèle.',
-      },
-      {
-        kind: 'entrainement',
-        title: "Le son : période, fréquence et longueur d'onde",
-        generatorId: '56gen48',
-        description: [
-          "Lis la période d'un son sur sa courbe de pression, ou pars de sa fréquence. " +
-          "Calcule f = 1/T, la longueur d'onde λ = 344 · T et la pulsation ω = 2πf. " +
-          'Compare deux sons : le plus aigu a la plus grande fréquence.',
-        ],
-        chantier: '5e-6h',
-        whereLabel: "5e (6h) → « 48. Le son : période, fréquence et longueur d'onde »",
       },
       {
         kind: 'entrainement',
@@ -1372,20 +1382,6 @@ export const sectionsModeliser: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 49. Règle des douzièmes : hauteur de la marée »',
       },
-      {
-        kind: 'entrainement',
-        title: 'Tension et courant alternatifs : lire un oscillogramme',
-        generatorId: '56gen50',
-        description: [
-          "Sur l'écran d'un oscilloscope, compte les divisions et utilise les réglages. " +
-          "Tu trouves l'amplitude et la période, puis la fréquence et ω. " +
-          'Un maximum de la courbe donne φ. ' +
-          'Pour le courant du réseau électrique, ω = 100π, donc f = 50 Hz.',
-        ],
-        chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 50. Tension et courant alternatifs : lire un oscillogramme »',
-      },
-      // ⟨fin-point ondes-marees⟩
     ],
   },
 ]

@@ -7761,3 +7761,31 @@ y compris dans 11 étapes copiées de la 4h (elles défilaient dans leur cadre �
 graduation sous une courbe (son en cosinus, « 1 » et « 2 » non écrits sur l'oscillogramme, « ±4 » non écrits sur le
 courant), vérifiées iPhone 13 / 1 280 px, clair / sombre. À faire par R4 : mots du cours de ces points au lexique ; `pasDans` de « angle aigu »
 pour « son aigu » (la forme « aigu » est repérée).
+
+**Rédaction R4 — dernier passage : chapitre « complet » (02/12/2026)**. Chapitre DÉCLARÉ en français simple
+(`chapitres-francais-simple.json` : thèmes `trigonometrie`, `trigonometrie-radians`, `trigonometrie-fonctions` ; thème
+`trigonometrie-fonctions` de `vocabulaire-cours.json` rempli : 23 mots — mesure principale, enroulement, droite des réels,
+ensemble image, asymptote verticale, angle inscrit, demi-corde, vitesse angulaire, phase à l'origine, mouvements circulaire
+uniforme / harmonique, hertz, longueur d'onde, son pur, oscilloscope, oscillogramme, courant alternatif, marée, basse mer,
+pleine mer, marnage, heure-marée, règle des douzièmes). Lexique : 49 → 93 mots, rangé par point ; définitions de la 4h
+relues (« racine » = réel où la fonction vaut 0, et plus « solution de l'équation en t » ; « tangente » couvre le nombre ET
+la droite tangente au cercle ; « fréquence » en hertz ; `etape` corrigées : sinus / cosinus au point 5, amplitude au
+point 6, extremum au point 10 — expliqué sur place « (un maximum ou un minimum) »). Pièges de repérage : « aigu » du son =
+entrée à part (« angle aigu » garde seulement « angles aigus »), « grave » aussi ; `pasDans` « deuxième / troisième
+paire » (fonction paire), « mi-marée » (marée), « flèche violette » (légende d'atelier). Lede réécrit (≤ 20 mots par
+phrase). Synthèse : 2 questions ajoutées à la liste « avant de rendre ta copie » (mesure principale dans ]−π ; π] ;
+unités en physique) et `forward` (fonctions cyclométriques et leurs dérivées en 6e, liens nommés
+`[[6e-6h/fonctions-reciproques-cyclometriques#cyclometriques]]` / `#derivees` ; équations trigonométriques « dans un autre
+chapitre de 5e », sans lien : il n'existe pas encore). Notes de chantier retirées (`⟨…⟩`, `// ⟨fin-point …⟩`, en-têtes
+réécrits). Point 11 : atelier `onde-sonore` + carte 56gen48 après l'exemple des deux sons, carte 56gen50 après l'exemple du
+courant, atelier `regle-douziemes` + carte 56gen49 après l'exemple de la marée (avant : les cinq groupés à la fin) ; légende
+de l'atelier « durée du jour » précisée (δ, durée 2H₀/15°, A calculé pour la latitude). `evaluationPayload.ts` :
+`ENONCES_DEMONSTRATION['fonctions-trigonometriques']` (48 exemples, tous appariés par clé : 18 repris de la 4h, 30
+nouveaux), `QUESTIONS_COMPREHENSION` (11 points, 25 questions, dont 12 nouvelles), chapitre ajouté à
+`CHAPITRES_ENONCES_VERIFIES`. Questions « Formule » : `questionsFormules/niveau5e6h.ts` (11 points, 31 questions ; mêmes
+`id` que la 4h pour les formules reprises). Dépassements de 2–3 px des formules à indice (Iₘₐₓ, ωtᵢ) : sous la marge de
+6 px de `formulesDebordantes` (débord normal des indices KaTeX), laissés tels quels ; trois formules copiées de la 4h
+qui défilaient à 390 px (points 3 et 4 : contrôle hexagone, aire du segment, loi des cosinus) coupées avant leur second
+« = ». Vérifié sur le build (iPhone 13 en dsf 3 et 1 280 px, les 11 points, tiroirs ouverts) : 0 `$` brut, 0 `[[`, 0
+`.katex-error`, 0 formule marquée `data-deborde`, `scrollWidth` = largeur, mots soulignés, bulle « aigu » = définition
+du son, 0 erreur console.
