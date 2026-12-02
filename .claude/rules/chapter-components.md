@@ -576,6 +576,48 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   intersection, « de … à …, pas … ») ; borne illisible : message, saisie gardée.
   **Annuler** : `MagasinAnnotations.noterModif(page, avant)` (une étape par saisie de case, glisser, agrandissement,
   « + colonne ») mêlée aux retraits (`n` = ordre des actions) ; × = `retirerEpingle` généralisé (annulable).
+  **Retours du 02/12/2026 — tableau statistique tourné, tableau de variations avec f″.** **Tableau statistique** : la
+  disposition d'avant (une COLONNE par valeur, les caractéristiques x_i, n_i… en lignes) s'appelle « Horizontal » ; la
+  nouvelle, « Vertical » (une LIGNE par valeur, les caractéristiques en colonnes, « Total » en bas). `r.orientationStat`
+  (`'horizontal' | 'vertical'`, absent = horizontal : une ancienne séance se relit à l'identique) ; réglage « Disposition »
+  du menu (`gabarit-segments`, aperçu réel, retenu ; « Colonnes » → « Lignes (valeurs) », « Colonne / Ligne « Total » »
+  suivent) et bouton « Tourner » de la petite barre (`tournerStat`, annulable, deux écrans). Les deux dispositions
+  (`tableauLignes` / `tableauColonnes`) ont les MÊMES identifiants de cases (`l-<caractéristique>`, `c-<caractéristique>-j`,
+  `t-<caractéristique>`) : tourner transpose ce qui est tapé sans rien recopier. Coin haut gauche gardé ; s'il ne tient
+  plus dans la page, réduit et ramené dedans (`kVoulu` / `kAuto`, comme le cercle : le retourner lui rend sa taille si le
+  professeur ne l'a pas changée). « + colonne » / « + ligne » gardent leur sens GÉOMÉTRIQUE : une valeur de plus (colonne
+  en horizontal, ligne en vertical) ou la caractéristique suivante pas encore montrée (`prochaineLigneStat` : ligne en
+  horizontal, colonne en vertical ; titre du bouton `aideAjoutStat` : « Ajouter « Effectif cumulé » ») — « + ligne » existe
+  donc maintenant aussi pour le tableau statistique. **Tableau de variations** : ligne « f″(x) » facultative
+  (`r.derivee2`, absent = sans : les dispositions d'avant restent identiques octet pour octet, empreinte dans
+  `purs-gabarits.test.ts`), sous celle de f′ : cases `ld2`, `d2-j` (signe, hachuré), `d2z-j` (0 / ‖ sur la barre) et, dans
+  la ligne de f, une case à mi-hauteur `fm-j` sous chaque valeur intérieure (point d'inflexion). Interrupteur « Ligne du
+  signe de f″ (concavité) » du menu ; après la pose, « + ligne f″ » (petite barre) et × à droite de la ligne
+  (`basculerDerivee2` ; retirer GARDE ce qui y était tapé, caché : la remettre le fait revenir ; Ctrl+Z défait les deux) ;
+  le « + ligne » des variations s'appelle « + ligne f′ ». Présentation des manuels belges de 6e : lignes x, f′(x), f″(x),
+  f(x), les FLÈCHES COURBÉES dans la ligne de f (croissante convexe / concave, décroissante convexe / concave), « P.I. » au
+  point d'inflexion, et ∪ / ∩ dans la ligne de f″ (seuls ou après le signe : « + ∪ ») — pas de ligne « concavité » à part
+  (la flèche courbée porte déjà sens de variation ET concavité). **Symboles** (`SYMBOLES_VARIATION`, `lireSymbole`,
+  `cheminsSymbole` PURS ; `SymboleCase` de `ObjetsPage.tsx`) : dessinés en SVG 48 × 48 (trait 4,6–5, bouts ronds,
+  `currentColor`, ≈ 70 px de haut dans une case de flèche à 1 280 × 720 ; pointe = triangle plein dans le sens de la fin de la
+  courbe), JAMAIS en KaTeX (trop fin de loin) ; les quatre flèches se distinguent par leur FORME (finit raide ou à plat,
+  monte ou descend), sans la couleur. Ajout du professeur (même jour) : quatre flèches EN S, qui changent de courbure en
+  passant par un point d'inflexion (croissante, concave puis convexe / convexe puis concave ; décroissante, idem) —
+  Bézier cubique, raide → à plat → raide ou à plat → raide → à plat, petit rond creux au point d'inflexion
+  (`cheminsSymbole(...).inflexion`) ; `role="img"` + `aria-label` (« croissante et convexe »), attribut `data-symbole` (tests),
+  `data-tex` de repli (`\cup`, `\nearrow_{\cup}`…). Même rendu à l'écran, dans l'aperçu du menu et à l'export (le SVG est
+  rastérisé avec la page : PowerPoint et PDF). Petit clavier (`ClavierCase`, prop `variations`) : QUATRIÈME rangée pour le
+  tableau de variations seulement (une rangée de plus : les dix symboles ; « P.I. » et un « OK » d'une case au bout de la
+  troisième rangée, pour rester à QUATRE rangées) — ∪, ∩ et les huit flèches REMPLACENT le contenu (comme ↗ ↘, qui restent) et s'écrivent
+  en clair dans le champ (« ↗ convexe », « ↘ convexe puis concave », « ∩ ») ; « P.I. » s'AJOUTE à ce qui est tapé (« 2 P.I. ») ; place du clavier
+  calculée sur quatre rangées, jamais sous la petite barre de l'écran blanc tant que la hauteur le permet. Saisie libre (`saisieVersLatex` → `lireSymbole`, documenté) : « cvx » = ∪, « ccv » = ∩ (signe
+  devant permis : « −ccv »), « /cvx », « /ccv », « \cvx », « \ccv » (ou « ↗ convexe »…) pour les flèches ; deux
+  courbures différentes, dans l'ordre, pour une flèche en S (« /ccv cvx », « \cvx-ccv », « ↗∩∪ », « ↗ concave puis convexe ») ; les mots en toutes
+  lettres (« convexe », « croissante convexe ») restent du TEXTE ; « P.I. » / « 2 (P.I.) » → \text{P.I.}. Rien n'est calculé à
+  la place de la classe. Vérifications : `purs-gabarits.test.ts` (25 tests, dont transposition, + colonne / + ligne dans
+  chaque orientation, réduction / taille rendue, dispositions avec / sans f″, empreinte des dispositions d'avant, symboles,
+  flèches en S et sens des pointes) et `verif-gabarits-0212.mjs` (parcours complet à 1 280 × 720 dsf 2, rechargement, export PDF + PowerPoint
+  rendus en PNG, 1 024 × 768, 870 × 400, sombre, deux écrans).
 - **Nouveaux gabarits** (planche 1 de « projection 2 », validée le 29/11/2026 avec toutes ses propositions ; même magasin,
   annuler, deux écrans, conservation, export PowerPoint / PDF que les sept autres) : trois entrées À LA FIN du menu, sous un
   trait (`NOUVEAUX_GABARITS`), pastille « nouveau » jusqu'à la première pose (`estNouveau` / `marquerVu`, `localStorage`

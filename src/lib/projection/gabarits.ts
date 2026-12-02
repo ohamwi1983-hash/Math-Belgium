@@ -52,15 +52,24 @@ const DEFAUT_LIGNE_STAT: Record<LigneStat, string> = {
   frequenceCumulee: 'Fréquence cumulée',
 }
 
+/** Disposition du tableau statistique : une colonne par valeur (horizontal) ou une ligne par valeur (vertical). */
+export type OrientationStat = 'horizontal' | 'vertical'
+export const NOMS_ORIENTATION_STAT: Record<OrientationStat, { nom: string; detail: string }> = {
+  horizontal: { nom: 'Horizontal', detail: 'une colonne par valeur' },
+  vertical: { nom: 'Vertical', detail: 'une ligne par valeur' },
+}
+
 /** Réglages de taille (le dernier choix est retenu pour le prochain gabarit, voir `lireReglages`). */
 export interface ReglagesGabarit {
   /** Tableau de signes : facteurs (lignes), valeurs qui annulent (colonnes), ligne du produit. */
   facteurs: number
   valeurs: number
   produit: boolean
-  /** Tableau de variations : nombre d'intervalles, ligne du signe de la dérivée. */
+  /** Tableau de variations : nombre d'intervalles, ligne du signe de la dérivée, ligne du signe de la dérivée
+   * seconde (f″, retours du 02/12/2026 ; absente d'une ancienne séance = pas de ligne f″). */
   intervalles: number
   derivee: boolean
+  derivee2: boolean
   /** Arbre : niveaux (2 ou 3) et branches par nœud (2 ou 3 ; 3 niveaux × 3 branches = 27 feuilles : refusé). */
   niveaux: number
   branches: number
@@ -74,6 +83,9 @@ export interface ReglagesGabarit {
   colonnes: number
   lignesStat: Record<LigneStat, boolean>
   total: boolean
+  /** Tableau statistique (retours du 02/12/2026) : « horizontal » = une colonne par valeur (la disposition d'avant, et
+   * celle d'une ancienne séance) ; « vertical » = une ligne par valeur (les caractéristiques en colonnes). */
+  orientationStat: OrientationStat
   /** Tableau de valeurs : 2 lignes (x, f(x)) ou 3 (x, f(x), g(x)). */
   lignesValeurs: number
   /** Boîte à moustaches : axe gradué (de, à, pas) et une ou deux séries. */
@@ -94,6 +106,7 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   produit: true,
   intervalles: 2,
   derivee: true,
+  derivee2: false,
   niveaux: 2,
   branches: 2,
   ensembles: 2,
@@ -103,6 +116,7 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   colonnes: 5,
   lignesStat: { valeur: true, effectif: true, cumule: false, frequence: true, frequenceCumulee: false },
   total: true,
+  orientationStat: 'horizontal',
   lignesValeurs: 2,
   axeDe: 0,
   axeA: 14,
@@ -139,6 +153,7 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     produit: typeof x.produit === 'boolean' ? x.produit : d.produit,
     intervalles: borne(x.intervalles, 1, 4, d.intervalles),
     derivee: typeof x.derivee === 'boolean' ? x.derivee : d.derivee,
+    derivee2: typeof x.derivee2 === 'boolean' ? x.derivee2 : d.derivee2,
     niveaux,
     branches: niveaux === 3 ? 2 : borne(x.branches, 2, 3, d.branches),
     ensembles: borne(x.ensembles, 2, 3, d.ensembles),
@@ -148,6 +163,7 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     colonnes: borne(x.colonnes, 2, 10, d.colonnes),
     lignesStat: ls,
     total: typeof x.total === 'boolean' ? x.total : d.total,
+    orientationStat: x.orientationStat === 'vertical' ? 'vertical' : 'horizontal',
     lignesValeurs: borne(x.lignesValeurs, 2, 3, d.lignesValeurs),
     axeDe,
     axeA,
@@ -193,7 +209,8 @@ export interface Gabarit {
   angle?: string
   unite?: 'deg' | 'rad'
   voir?: Partial<VoirCercle>
-  /** Cercle réduit pour tenir dans la page quand on coche tangente / cotangente : échelle choisie par le professeur
+  /** Cercle réduit pour tenir dans la page quand on coche tangente / cotangente (et tableau statistique tourné,
+   * `tournerStat`) : échelle choisie par le professeur
    * (`kVoulu`) et échelle posée par la réduction (`kAuto`) — décocher fait regrandir le cercle jusqu'à `kVoulu`, tant
    * que le professeur n'a pas changé la taille lui-même (`k` ≠ `kAuto`). */
   kVoulu?: number
@@ -232,6 +249,125 @@ export const NOMS_GABARITS: Record<TypeGabarit, string> = {
 }
 export const TYPES_GABARITS = Object.keys(NOMS_GABARITS) as TypeGabarit[]
 
+// ---------- symboles de concavité (retours du 02/12/2026) ----------
+
+/** Convexe ∪, concave ∩ et les quatre flèches de croissance courbées du tableau de variations. */
+export type SymboleVariation =
+  | 'convexe'
+  | 'concave'
+  | 'croissanteConvexe'
+  | 'croissanteConcave'
+  | 'decroissanteConvexe'
+  | 'decroissanteConcave'
+  // Flèches en S : la courbure CHANGE en passant par un point d'inflexion (ajout du professeur, 02/12/2026).
+  | 'croissanteConcaveConvexe'
+  | 'croissanteConvexeConcave'
+  | 'decroissanteConcaveConvexe'
+  | 'decroissanteConvexeConcave'
+
+/**
+ * Les dix symboles, dans l'ordre du petit clavier : `texte` = ce que la touche écrit dans la case (et ce que le
+ * professeur voit dans le champ), `nom` = libellé lu (touche, lecteur d'écran), `latex` = écriture de repli (attribut
+ * `data-tex`) — le dessin, lui, est un SVG (`cheminsSymbole`), lisible de loin, à l'écran comme à l'export.
+ */
+export const SYMBOLES_VARIATION: { s: SymboleVariation; texte: string; nom: string; latex: string }[] = [
+  { s: 'convexe', texte: '∪', nom: 'convexe (∪)', latex: '\\cup' },
+  { s: 'concave', texte: '∩', nom: 'concave (∩)', latex: '\\cap' },
+  { s: 'croissanteConvexe', texte: '↗ convexe', nom: 'croissante et convexe', latex: '\\nearrow_{\\cup}' },
+  { s: 'croissanteConcave', texte: '↗ concave', nom: 'croissante et concave', latex: '\\nearrow_{\\cap}' },
+  { s: 'decroissanteConvexe', texte: '↘ convexe', nom: 'décroissante et convexe', latex: '\\searrow_{\\cup}' },
+  { s: 'decroissanteConcave', texte: '↘ concave', nom: 'décroissante et concave', latex: '\\searrow_{\\cap}' },
+  { s: 'croissanteConcaveConvexe', texte: '↗ concave puis convexe', nom: 'croissante, concave puis convexe', latex: '\\nearrow_{\\cap\\cup}' },
+  { s: 'croissanteConvexeConcave', texte: '↗ convexe puis concave', nom: 'croissante, convexe puis concave', latex: '\\nearrow_{\\cup\\cap}' },
+  { s: 'decroissanteConcaveConvexe', texte: '↘ concave puis convexe', nom: 'décroissante, concave puis convexe', latex: '\\searrow_{\\cap\\cup}' },
+  { s: 'decroissanteConvexeConcave', texte: '↘ convexe puis concave', nom: 'décroissante, convexe puis concave', latex: '\\searrow_{\\cup\\cap}' },
+]
+const SYMBOLE = Object.fromEntries(SYMBOLES_VARIATION.map((x) => [x.s, x])) as Record<SymboleVariation, (typeof SYMBOLES_VARIATION)[number]>
+
+/**
+ * Symbole de concavité tapé dans une case (null sinon). Mots courts acceptés (documentés) :
+ * - « ∪ » ou « cvx » = convexe, « ∩ » ou « ccv » = concave, précédés au besoin d'un signe (« + ∪ », « −ccv » : le signe de
+ *   f″ et la concavité dans la même case) ;
+ * - flèche courbée : « ↗ » ou « / » (croissante), « ↘ » ou « \ » (décroissante), puis « ∪ », « cvx », « convexe »,
+ *   « ∩ », « ccv » ou « concave » : « /cvx », « \ccv », « ↗ convexe » (ce qu'écrit la touche du clavier) ;
+ * - flèche en S (la courbure change au point d'inflexion) : deux mots de courbure DIFFÉRENTS, dans l'ordre, séparés au
+ *   besoin par une espace, « - » ou « puis » : « /ccv cvx », « \cvx-ccv », « ↗∩∪ », « ↘ convexe puis concave ».
+ * Les mots seuls « convexe », « croissante convexe »… restent du TEXTE (on peut toujours les écrire en toutes lettres).
+ */
+export function lireSymbole(saisie: string): { signe: '' | '+' | '-'; s: SymboleVariation } | null {
+  const t = saisie.replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase()
+  if (!t) return null
+  const seul = /^([+-]?)\s*(∪|∩|cvx|ccv)$/.exec(t)
+  if (seul) return { signe: seul[1] as '' | '+' | '-', s: seul[2] === '∪' || seul[2] === 'cvx' ? 'convexe' : 'concave' }
+  const fleche = /^(↗|\/|↘|\\)\s*(∪|∩|cvx|ccv|convexe|concave)(?:\s*(?:puis|-)?\s*(∪|∩|cvx|ccv|convexe|concave))?$/.exec(t)
+  if (!fleche) return null
+  const monte = fleche[1] === '↗' || fleche[1] === '/'
+  const estConvexe = (m: string) => m === '∪' || m === 'cvx' || m === 'convexe'
+  const convexe = estConvexe(fleche[2])
+  if (fleche[3] !== undefined) {
+    // Même courbure deux fois : ce n'est pas une flèche en S (on laisse le texte tel quel).
+    if (estConvexe(fleche[3]) === convexe) return null
+    return { signe: '', s: monte ? (convexe ? 'croissanteConvexeConcave' : 'croissanteConcaveConvexe') : convexe ? 'decroissanteConvexeConcave' : 'decroissanteConcaveConvexe' }
+  }
+  return { signe: '', s: monte ? (convexe ? 'croissanteConvexe' : 'croissanteConcave') : convexe ? 'decroissanteConvexe' : 'decroissanteConcave' }
+}
+
+/** Libellé lu d'un symbole (« croissante et convexe »). */
+export const nomSymbole = (s: SymboleVariation) => SYMBOLE[s].nom
+
+/**
+ * Dessin d'un symbole dans un carré de 48 × 48 (SVG, trait épais à bouts ronds, `currentColor`) : `trait` = chemin
+ * tracé, `pointe` = triangle plein de la flèche (flèches seulement). Les quatre flèches se distinguent par leur FORME
+ * (jamais la couleur seule) : la courbe part à plat et finit raide (croissante convexe, décroissante concave) ou part
+ * raide et finit à plat (croissante concave, décroissante convexe). Les quatre flèches en S (Bézier cubique) changent de
+ * courbure au milieu : `inflexion` = ce point (petit rond creux posé sur la courbe) ; elles vont raide → à plat → raide
+ * (croissante concave puis convexe, décroissante convexe puis concave) ou à plat → raide → à plat (les deux autres).
+ */
+export function cheminsSymbole(s: SymboleVariation): { trait: string; pointe?: string; inflexion?: [number, number] } {
+  if (s === 'convexe') return { trait: 'M 12 8 V 24 A 12 12 0 0 0 36 24 V 8' }
+  if (s === 'concave') return { trait: 'M 12 40 V 24 A 12 12 0 0 1 36 24 V 40' }
+  const f = (v: number) => String(Math.round(v * 10) / 10)
+  const L = 14
+  const demi = 7.5
+  /** Pointe au bout (x1, y1), dans le sens (point de contrôle → bout) ; le trait s'arrête DANS la pointe (son bout rond
+   * ne la dépasse jamais). */
+  const pointe = (cx: number, cy: number, x1: number, y1: number) => {
+    const n = Math.hypot(x1 - cx, y1 - cy)
+    const [ux, uy] = [(x1 - cx) / n, (y1 - cy) / n]
+    const [bx, by] = [x1 - ux * L, y1 - uy * L]
+    return {
+      fin: `${f(x1 - ux * (L - 4))} ${f(y1 - uy * (L - 4))}`,
+      pointe: `M ${f(bx - uy * demi)} ${f(by + ux * demi)} L ${x1} ${y1} L ${f(bx + uy * demi)} ${f(by - ux * demi)} Z`,
+    }
+  }
+  // Flèches en S : départ, deux points de contrôle (Bézier cubique), arrivée.
+  const enS: Partial<Record<SymboleVariation, number[]>> = {
+    croissanteConcaveConvexe: [5, 43, 9, 14, 39, 34, 43, 5],
+    croissanteConvexeConcave: [4, 43, 34, 43, 14, 5, 44, 5],
+    decroissanteConcaveConvexe: [4, 5, 34, 5, 14, 43, 44, 43],
+    decroissanteConvexeConcave: [5, 5, 9, 34, 39, 14, 43, 43],
+  }
+  const c = enS[s]
+  if (c) {
+    const [x0, y0, ax, ay, bx, by, x1, y1] = c
+    const p = pointe(bx, by, x1, y1)
+    return { trait: `M ${x0} ${y0} C ${ax} ${ay} ${bx} ${by} ${p.fin}`, pointe: p.pointe, inflexion: [(x0 + 3 * ax + 3 * bx + x1) / 8, (y0 + 3 * ay + 3 * by + y1) / 8] }
+  }
+  // Départ, point de contrôle (courbe de Bézier quadratique), arrivée (pointe de la flèche).
+  const geo: Record<string, [number, number, number, number, number, number]> = {
+    croissanteConvexe: [5, 43, 37, 42, 41, 6],
+    croissanteConcave: [5, 43, 7, 9, 43, 7],
+    decroissanteConvexe: [5, 5, 7, 39, 43, 41],
+    decroissanteConcave: [5, 5, 37, 6, 41, 42],
+  }
+  const [x0, y0, cx, cy, x1, y1] = geo[s]
+  const p = pointe(cx, cy, x1, y1)
+  return { trait: `M ${x0} ${y0} Q ${cx} ${cy} ${p.fin}`, pointe: p.pointe }
+}
+
+/** « P.I. » (point d'inflexion), seul ou après une valeur (« 2 P.I. », « 2 (P.I.) »). */
+const POINT_INFLEXION = /^(.*?)\s*\(?\s*p\.\s?i\.?\s*\)?$/i
+
 // ---------- saisie d'une case → LaTeX ----------
 
 const MOTS_LATEX = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'sqrt', 'frac', 'dfrac', 'overline', 'infty', 'text', 'mathrm', 'left', 'right', 'nearrow', 'searrow'])
@@ -239,6 +375,8 @@ const MOTS_LATEX = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'sqrt', 'frac', 'd
 /**
  * Texte d'une case → LaTeX affiché (KaTeX). Jamais d'erreur : ce qui n'est pas reconnu est écrit tel quel.
  * - signes du tableau : « + », « − », « 0 », « ‖ » (ou « | », « || »), « ↗ » « ↘ » ;
+ * - symboles de concavité (∪, ∩, flèches courbées : `lireSymbole`) : écriture de repli (le gabarit les DESSINE) ;
+ * - « P.I. » (point d'inflexion), seul ou après une valeur : \text{P.I.} ;
  * - « −∞ », « -inf », « +oo » ; « non A » ou « !A » → Ā ;
  * - expression (« x+3 », « (x−1)(x+3) », « 0,25 », « 1/2 ») : parseur de la calculatrice (fraction, virgule) ;
  * - sinon : texte (mots en `\text{…}`, indices « x_i » gardés).
@@ -250,6 +388,10 @@ export function saisieVersLatex(saisie: string): string {
   if (/^(‖|\|\||\|)$/.test(t)) return '\\|'
   if (t === '↗' || t === '/') return '\\nearrow'
   if (t === '↘' || t === '\\') return '\\searrow'
+  const sym = lireSymbole(t)
+  if (sym) return `${sym.signe}${sym.signe ? '\\,' : ''}${SYMBOLE[sym.s].latex}`
+  const pi = POINT_INFLEXION.exec(t)
+  if (pi) return `${pi[1].trim() ? `${saisieVersLatex(pi[1])}\\ ` : ''}\\text{P.I.}`
   const inf = /^([+-]?)\s*(∞|inf(ini)?|oo)$/i.exec(t)
   if (inf) return `${inf[1] || '+'}\\infty`
   const non = /^(?:non\s+|!)([A-Za-z])$/i.exec(t)
@@ -372,14 +514,14 @@ function tableauSignes(g: Gabarit): Disposition {
 }
 
 function tableauVariations(g: Gabarit): Disposition {
-  const { intervalles: k, derivee } = g.r
+  const { intervalles: k, derivee, derivee2 } = g.r
   const LAB = 160
   const V = 96
   const S = 130
   const HT = 66
   const HF = 160
   const w = LAB + (k + 1) * V + k * S
-  const h = HT + (derivee ? HT : 0) + HF
+  const h = HT + (derivee ? HT : 0) + (derivee2 ? HT : 0) + HF
   const formes: Forme[] = []
   const cases: CaseGabarit[] = []
   const xV = (j: number) => LAB + j * (V + S) + V / 2
@@ -388,6 +530,8 @@ function tableauVariations(g: Gabarit): Disposition {
   formes.push({ f: 'ligne', x1: LAB, y1: 0, x2: LAB, y2: h, ep: 2.5 })
   formes.push({ f: 'ligne', x1: 0, y1: HT, x2: w, y2: HT, ep: 3.5 })
   if (derivee) formes.push({ f: 'ligne', x1: 0, y1: 2 * HT, x2: w, y2: 2 * HT, ep: 2 })
+  // Ligne de f″ (retours du 02/12/2026) : sous celle de f′ (ou sous x), même dessin. Sans elle, rien ne change.
+  if (derivee2) formes.push({ f: 'ligne', x1: 0, y1: (derivee ? 3 : 2) * HT, x2: w, y2: (derivee ? 3 : 2) * HT, ep: 2 })
   const valeur = (j: number) => nomLisible(g, `v${j}`, j === 0 ? 'la valeur de gauche' : j === k ? 'la valeur de droite' : `la valeur ${j}`)
   cases.push({ id: 'x', x: 0, y: 0, w: LAB, h: HT, defaut: 'x', nom: 'en-tête de la colonne de gauche' })
   for (let j = 0; j <= k; j++) cases.push({ id: `v${j}`, x: xV(j) - V / 2, y: 0, w: V, h: HT, defaut: j === 0 ? '−∞' : j === k ? '+∞' : undefined, nom: `valeur ${j === 0 ? 'de gauche' : j === k ? 'de droite' : j}` })
@@ -399,12 +543,21 @@ function tableauVariations(g: Gabarit): Disposition {
     for (let j = 1; j < k; j++) cases.push({ id: `dz-${j}`, x: xV(j) - 26, y: y + 10, w: 52, h: HT - 20, nom: `signe sous ${valeur(j)}`, fond: true })
     y += HT
   }
+  if (derivee2) {
+    for (let j = 1; j < k; j++) formes.push({ f: 'ligne', x1: xV(j), y1: y, x2: xV(j), y2: y + HT, ep: 2 })
+    cases.push({ id: 'ld2', x: 0, y, w: LAB, h: HT, defaut: "f''(x)", nom: 'nom de la ligne du signe de la dérivée seconde' })
+    for (let j = 0; j < k; j++) cases.push({ id: `d2-${j}`, x: xS(j) - S / 2, y, w: S, h: HT, nom: `signe de f″ entre ${valeur(j)} et ${valeur(j + 1)}`, hachuree: true })
+    for (let j = 1; j < k; j++) cases.push({ id: `d2z-${j}`, x: xV(j) - 26, y: y + 10, w: 52, h: HT - 20, nom: `signe de f″ sous ${valeur(j)}`, fond: true })
+    y += HT
+  }
   cases.push({ id: 'lf', x: 0, y, w: LAB, h: HF, defaut: 'f(x)', nom: 'nom de la ligne des variations' })
   for (let j = 0; j <= k; j++) {
     cases.push({ id: `fh-${j}`, x: xV(j) - V / 2, y: y + 6, w: V, h: 52, nom: `valeur en haut sous ${valeur(j)}` })
     cases.push({ id: `fb-${j}`, x: xV(j) - V / 2, y: y + HF - 58, w: V, h: 52, nom: `valeur en bas sous ${valeur(j)}` })
   }
   for (let j = 0; j < k; j++) cases.push({ id: `fl-${j}`, x: xS(j) - S / 2 + 8, y: y + 40, w: S - 16, h: HF - 80, nom: `flèche entre ${valeur(j)} et ${valeur(j + 1)}`, hachuree: true, taille: 52 })
+  // Avec f″ : une case à mi-hauteur sous chaque valeur intérieure (point d'inflexion : valeur, « P.I. »).
+  if (derivee2) for (let j = 1; j < k; j++) cases.push({ id: `fm-${j}`, x: xV(j) - V / 2, y: y + HF / 2 - 21, w: V, h: 42, nom: `valeur à mi-hauteur sous ${valeur(j)} (point d'inflexion)`, taille: 24 })
   return { w, h, formes, cases }
 }
 
@@ -521,6 +674,31 @@ function tableauLignes(g: Gabarit, lignes: { id: string; defaut: string }[], LAB
     cases.push({ id: `l-${l.id}`, x: 0, y: i * H, w: LAB, h: H, defaut: l.defaut, nom: `nom de la ligne ${i + 1}`, taille: 24 })
     for (let j = 0; j < n; j++) cases.push({ id: `c-${l.id}-${j}`, x: LAB + j * C, y: i * H, w: C, h: H, nom: `${nomLigne}, colonne ${j + 1}`, hachuree: i > 0, taille: 26 })
     if (total) cases.push({ id: `t-${l.id}`, x: LAB + n * C, y: i * H, w: T, h: H, defaut: i === 0 ? 'Total' : undefined, nom: `${nomLigne}, total`, hachuree: i > 0, taille: 26 })
+  })
+  return { w, h, formes, cases }
+}
+
+/**
+ * Tableau statistique VERTICAL (retours du 02/12/2026) : une ligne par valeur, les caractéristiques (valeur, effectif…)
+ * en colonnes, « Total » en bas. MÊMES identifiants de cases que la disposition horizontale (`l-…` = nom de la
+ * caractéristique, `c-…-j` = valeur j, `t-…` = total) : tourner le tableau transpose ce qui est tapé sans rien recopier.
+ */
+function tableauColonnes(g: Gabarit, lignes: { id: string; defaut: string }[], C: number, HE: number, H: number, total: boolean): Disposition {
+  const n = g.r.colonnes
+  const w = lignes.length * C
+  const hT = total ? H : 0
+  const h = HE + n * H + hT
+  const formes: Forme[] = [{ f: 'rect', x: 0, y: 0, w, h, bord: TRAIT, ep: 2.5, fond: '#fff' }]
+  formes.push({ f: 'ligne', x1: 0, y1: HE, x2: w, y2: HE, ep: 2.5 })
+  for (let j = 1; j < n; j++) formes.push({ f: 'ligne', x1: 0, y1: HE + j * H, x2: w, y2: HE + j * H, ep: 1.6 })
+  if (total) formes.push({ f: 'ligne', x1: 0, y1: HE + n * H, x2: w, y2: HE + n * H, ep: 2.5 })
+  for (let i = 1; i < lignes.length; i++) formes.push({ f: 'ligne', x1: i * C, y1: 0, x2: i * C, y2: h, ep: i === 1 ? 3 : 1.6 })
+  const cases: CaseGabarit[] = []
+  lignes.forEach((l, i) => {
+    const nomCol = nomLisible(g, `l-${l.id}`, l.defaut)
+    cases.push({ id: `l-${l.id}`, x: i * C, y: 0, w: C, h: HE, defaut: l.defaut, nom: `nom de la colonne ${i + 1}`, taille: 24 })
+    for (let j = 0; j < n; j++) cases.push({ id: `c-${l.id}-${j}`, x: i * C, y: HE + j * H, w: C, h: H, nom: `${nomCol}, ligne ${j + 1}`, hachuree: i > 0, taille: 26 })
+    if (total) cases.push({ id: `t-${l.id}`, x: i * C, y: HE + n * H, w: C, h: H, defaut: i === 0 ? 'Total' : undefined, nom: `${nomCol}, total`, hachuree: i > 0, taille: 26 })
   })
   return { w, h, formes, cases }
 }
@@ -717,6 +895,7 @@ export function disposer(g: Gabarit): Disposition {
       return droite(g)
     case 'statistique': {
       const lignes = LIGNES_STAT.filter((k) => g.r.lignesStat[k]).map((k) => ({ id: k, defaut: DEFAUT_LIGNE_STAT[k] }))
+      if (g.r.orientationStat === 'vertical') return tableauColonnes(g, lignes, 210, 64, 58, g.r.total)
       return tableauLignes(g, lignes, 250, 92, 64, g.r.total)
     }
     case 'valeurs': {
@@ -764,12 +943,39 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
   return g
 }
 
+/** Tableau statistique : prochaine caractéristique pas encore montrée (ordre de `LIGNES_STAT`), null s'il n'y en a plus. */
+export function prochaineLigneStat(g: Pick<Gabarit, 'r'>): LigneStat | null {
+  return LIGNES_STAT.find((k) => !g.r.lignesStat[k]) ?? null
+}
+/** Tableau statistique : « + colonne » / « + ligne » gardent leur sens dans chaque orientation — une valeur de plus
+ * (colonne en horizontal, ligne en vertical) ou une caractéristique de plus (ligne en horizontal, colonne en vertical). */
+const sensStat = (g: Gabarit, geste: 'colonne' | 'ligne'): 'valeur' | 'caracteristique' =>
+  (g.r.orientationStat === 'vertical') === (geste === 'ligne') ? 'valeur' : 'caracteristique'
+function ajouterStat(g: Gabarit, quoi: 'valeur' | 'caracteristique'): Gabarit | null {
+  const r = { ...g.r }
+  if (quoi === 'valeur') r.colonnes = Math.min(10, r.colonnes + 1)
+  else {
+    const k = prochaineLigneStat(g)
+    if (!k) return null
+    r.lignesStat = { ...r.lignesStat, [k]: true }
+  }
+  return { ...g, r: reglagesComplets(r) }
+}
+const peutStat = (g: Gabarit, quoi: 'valeur' | 'caracteristique') => (quoi === 'valeur' ? g.r.colonnes < 10 : prochaineLigneStat(g) !== null)
+/** Ce que fait « + colonne » / « + ligne » d'un tableau statistique, dit au professeur (titre du bouton). */
+export function aideAjoutStat(g: Gabarit, geste: 'colonne' | 'ligne'): string {
+  if (sensStat(g, geste) === 'valeur') return 'Une valeur de plus'
+  const k = prochaineLigneStat(g)
+  return k ? `Ajouter « ${NOMS_LIGNES_STAT[k]} »` : 'Toutes les caractéristiques sont déjà dans le tableau'
+}
+
 /** Réglages « + colonne » / « + ligne » d'un gabarit posé (null = pas de sens pour ce type). */
 export function ajouterColonne(g: Gabarit): Gabarit | null {
   const r = { ...g.r }
   if (g.type === 'signes') r.valeurs = Math.min(4, r.valeurs + 1)
   else if (g.type === 'variations') r.intervalles = Math.min(4, r.intervalles + 1)
-  else if (g.type === 'statistique' || g.type === 'valeurs') r.colonnes = Math.min(10, r.colonnes + 1)
+  else if (g.type === 'statistique') return ajouterStat(g, sensStat(g, 'colonne'))
+  else if (g.type === 'valeurs') r.colonnes = Math.min(10, r.colonnes + 1)
   else if (g.type === 'doubleEntree') r.colonnesDE = Math.min(6, r.colonnesDE + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
@@ -779,6 +985,7 @@ export function ajouterLigne(g: Gabarit): Gabarit | null {
   if (g.type === 'signes') r.facteurs = Math.min(4, r.facteurs + 1)
   else if (g.type === 'valeurs') r.lignesValeurs = Math.min(3, r.lignesValeurs + 1)
   else if (g.type === 'variations' && !r.derivee) r.derivee = true
+  else if (g.type === 'statistique') return ajouterStat(g, sensStat(g, 'ligne'))
   else if (g.type === 'doubleEntree') r.lignesDE = Math.min(6, r.lignesDE + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
@@ -786,10 +993,46 @@ export function ajouterLigne(g: Gabarit): Gabarit | null {
 export const peutAjouterColonne = (g: Gabarit) =>
   (g.type === 'signes' && g.r.valeurs < 4) ||
   (g.type === 'variations' && g.r.intervalles < 4) ||
-  ((g.type === 'statistique' || g.type === 'valeurs') && g.r.colonnes < 10) ||
+  (g.type === 'statistique' && peutStat(g, sensStat(g, 'colonne'))) ||
+  (g.type === 'valeurs' && g.r.colonnes < 10) ||
   (g.type === 'doubleEntree' && g.r.colonnesDE < 6)
 export const peutAjouterLigne = (g: Gabarit) =>
-  (g.type === 'signes' && g.r.facteurs < 4) || (g.type === 'valeurs' && g.r.lignesValeurs < 3) || (g.type === 'variations' && !g.r.derivee) || (g.type === 'doubleEntree' && g.r.lignesDE < 6)
+  (g.type === 'signes' && g.r.facteurs < 4) ||
+  (g.type === 'valeurs' && g.r.lignesValeurs < 3) ||
+  (g.type === 'variations' && !g.r.derivee) ||
+  (g.type === 'statistique' && peutStat(g, sensStat(g, 'ligne'))) ||
+  (g.type === 'doubleEntree' && g.r.lignesDE < 6)
+
+/** Tableau de variations : ajouter / retirer la ligne de f″. Retirer GARDE ce qui y était tapé (caché) : la remettre le
+ * fait revenir ; Ctrl+Z défait l'un comme l'autre. */
+export function basculerDerivee2(g: Gabarit, avec: boolean): Gabarit | null {
+  if (g.type !== 'variations' || g.r.derivee2 === avec) return null
+  return { ...g, r: reglagesComplets({ ...g.r, derivee2: avec }) }
+}
+
+/** Page où un gabarit tourné doit tenir (px de la page : sous la petite barre, au-dessus de la barre du bas). */
+const BORNES_PAGE = { gauche: 4, droite: 1276, haut: 70, bas: 656 }
+
+/**
+ * Tourner un tableau statistique (horizontal ↔ vertical), à tout moment après la pose : les cases tapées suivent
+ * (mêmes identifiants : transposition), « Total » aussi. Le coin haut gauche reste en place ; si le tableau tourné ne
+ * tient plus dans la page, il est réduit et ramené dedans (comme le cercle trigonométrique : `kVoulu` / `kAuto`) —
+ * le retourner lui rend sa taille d'avant, tant que le professeur ne l'a pas changée lui-même.
+ */
+export function tournerStat(g: Gabarit, bornes = BORNES_PAGE): Gabarit | null {
+  if (g.type !== 'statistique') return null
+  const r = reglagesComplets({ ...g.r, orientationStat: g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical' })
+  const d = disposer({ ...g, r })
+  const voulu = g.kVoulu !== undefined && g.kAuto === g.k ? g.kVoulu : g.k
+  const k = Math.min(voulu, Math.floor(Math.min((bornes.droite - bornes.gauche) / d.w, (bornes.bas - bornes.haut) / d.h) * 1000) / 1000)
+  const x = Math.max(bornes.gauche, Math.min(Math.floor(bornes.droite - d.w * k), g.x))
+  const y = Math.max(bornes.haut, Math.min(Math.floor(bornes.bas - d.h * k), g.y))
+  const n: Gabarit = { ...g, r, k, x, y }
+  delete n.kVoulu
+  delete n.kAuto
+  if (k < voulu) Object.assign(n, { kVoulu: voulu, kAuto: k })
+  return n
+}
 
 /** Tableau à double entrée : retirer la ligne (ou la colonne) de données `i` (0 = la première) ; au moins 2 restent.
  * Les cases suivantes remontent d'un rang (contenu gardé). */
