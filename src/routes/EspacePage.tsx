@@ -17,6 +17,8 @@ import { estConnecteActif, useCompte } from '../lib/compteContexte'
 import { messageErreur } from '../lib/compteValidation'
 import { aVenir, chapitreDeLInterro, chargerDonneesEspace, coursDuJour, lienProjection, type AVenir, type CoursDuJour, type DonneesEspace } from '../lib/espaceProfesseur'
 import { nomEvaluation } from '../lib/evaluationAnnoncee'
+import { sansCouper } from '../components/carnet/sansCouper'
+import { compteursClasses, texteDevoirs, texteEvaluations, textePeriode } from '../lib/compteurEvaluations'
 import { dateLongue, heureFr, reperesEnSuite, tuileDate } from '../lib/habillageEspace'
 import { useOrdreChapitres } from '../lib/ordreChapitres'
 import { MatiereANoter, ouvrirProposition, usePropositionsGardees } from '../components/carnet/MatiereProjetee'
@@ -155,6 +157,8 @@ function TableauDeBord() {
           </section>
         </div>
 
+        {donnees && !donnees.carnetAbsent && classes.length > 0 && <CarteCompteurPeriode donnees={donnees} aujourdhui={aujourdhui} />}
+
         <section aria-label="Les quatre portes de l'espace professeur" className="ep-portes-cartes">
           {PORTES.filter((p) => p.cle !== 'tableau').map((p) => (
             <article key={p.cle} className={`ep-carte ep-porte-carte ep-porte-${p.cle}`} aria-labelledby={`${id}-${p.cle}`}>
@@ -184,6 +188,73 @@ function TableauDeBord() {
         </section>
       </MenuEspace>
     </div>
+  )
+}
+
+/**
+ * « Évaluations et devoirs de la période » (02/12/2026, demande du professeur : savoir, pour chaque classe, s'il a
+ * fait beaucoup d'évaluations et de devoirs avant la remise des points) : une ligne par classe, dans l'ordre du carnet —
+ * pastille de la classe, évaluations faites (+ à venir), devoirs donnés (dont à rendre), période de l'école de la classe
+ * et repère de la remise en jours de classe. Toute la ligne mène au compteur détaillé de la page de la classe
+ * (`#evaluation`). Logique PURE : `lib/compteurEvaluations.ts`.
+ */
+function CarteCompteurPeriode({ donnees, aujourdhui }: { donnees: DonneesEspace; aujourdhui: string }) {
+  const id = useId()
+  const lignes = useMemo(
+    () =>
+      compteursClasses({
+        classes: donnees.classes,
+        seances: donnees.seances,
+        evenements: donnees.agenda.actif ? donnees.agenda.evenements : [],
+        periodes: donnees.agenda.actif ? donnees.agenda.periodes : [],
+        aujourdhui,
+      }),
+    [donnees, aujourdhui],
+  )
+  const sansPeriode = lignes.some((l) => l.compteur.periode.sansPeriode)
+  return (
+    <section className="ep-carte ep-compteur" aria-labelledby={`${id}-titre`}>
+      <div className="ep-carte-tete">
+        <h2 id={`${id}-titre`}>Évaluations et devoirs de la période</h2>
+      </div>
+      <p className="ep-compteur-phrase">Pour chaque classe, ce que vous avez fait depuis le début de la période en cours, jusqu'à la remise des points.</p>
+      <ul className="ep-compteur-liste">
+        {lignes.map(({ classe, compteur: c, repere }) => {
+          const evals = texteEvaluations(c).replace(/^\d+ /, '')
+          const devoirs = texteDevoirs(c).replace(/^\d+ /, '')
+          return (
+            <li key={classe.id}>
+              <Link to={`/carnet/classe/${classe.id}#evaluation`} className={`ep-compteur-ligne carnet-c${couleurClasse(donnees.classes, classe.id)}`}>
+                <span className="ep-cl doux ep-compteur-classe">{classe.nom}</span>
+                <span className="ep-sr"> : </span>
+                <span className="ep-compteur-chiffre eval">
+                  <b>{c.faites}</b> {sansCouper(evals)}
+                </span>
+                <span className="ep-sr"> · </span>
+                <span className="ep-compteur-chiffre devoir">
+                  <b>{c.devoirs.length}</b> {sansCouper(devoirs)}
+                </span>
+                <span className="ep-sr"> — </span>
+                <span className="ep-compteur-periode">
+                  <strong>{c.periode.sansPeriode ? 'Depuis la rentrée' : textePeriode(c.periode)}</strong>
+                  {repere && <span>{repere}</span>}
+                  {c.periode.sansPeriode && <span>dates de remise à fixer</span>}
+                </span>
+                <IconeTrait nom="chevron" taille={18} className="ep-compteur-chevron" />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+      {sansPeriode && (
+        <p className="ep-compteur-note">
+          Sans date de remise, le compteur part de la rentrée —{' '}
+          <Link className="ep-lien" to="/carnet/reglages">
+            fixez vos dates de remise dans les réglages
+          </Link>
+        </p>
+      )}
+    </section>
   )
 }
 

@@ -23,6 +23,7 @@ import { ListeARendre } from './DevoirsARendre'
 import { EvaluationMatiere } from './EvaluationMatiere'
 import { FormClasse, type SaisieClasse } from './GestionClasses'
 import { CompteurClasse, heuresClasse, LigneAVenir, TuileDate } from './HeuresEffectives'
+import { CompteurPeriode } from './CompteurPeriode'
 import { MenuActions, type ActionMenu } from './MenuActions'
 import { ouvrirFiche, jourMois, texteReperes, trierRecentes } from './outilsCarnet'
 import { PanneauLateral } from './PanneauLateral'
@@ -41,6 +42,7 @@ const ANCRES: Record<string, CleBloc> = {
   '#evaluation': 'evaluations',
   '#evaluations': 'evaluations',
   '#a-rendre': 'evaluations',
+  '#compteur-periode': 'evaluations',
   '#ce-qui-coince': 'difficultes',
   '#heures': 'heures',
 }
@@ -291,6 +293,7 @@ export function PageClasse({
 
         <BlocClasse id="evaluation" className="pc-g-eval" titre="Évaluations et devoirs" resume={resumeEvaluations} ouvert={blocs.estOuvert('evaluations')} onBasculer={() => blocs.basculer('evaluations')}>
           <div className="pc-evals">
+            <CompteurPeriode classe={classe} seances={seancesClasse} aujourdhui={aujourdhui} />
             {(aVenir.length > 0 || remise || ctx.agenda.actif) && (
               <section className="agenda-a-venir pc-a-venir" aria-labelledby={`${id}-avenir`}>
                 <h3 id={`${id}-avenir`} className="agenda-surtitre">

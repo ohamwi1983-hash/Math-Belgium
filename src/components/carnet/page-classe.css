@@ -235,3 +235,40 @@
 .pc-bloc .agenda-compteur-sombre { background: var(--ep-nuit); color: var(--ep-sur-nuit); border-radius: var(--ep-rayon-tuile); }
 .pc-bloc .agenda-compteur-titre { color: var(--ep-sur-nuit-accent); }
 .pc-bloc .agenda-compteur-chiffres span { color: var(--ep-sur-nuit-doux); }
+
+/* ---------- compteur d'évaluations et de devoirs de la période (02/12/2026, `CompteurPeriode.tsx`) ---------- */
+.pc-compteur { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: var(--ep-rayon-tuile); background: var(--surface-2); }
+.pc-compteur-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.pc-compteur-titre { margin: 0; font: 600 1.125rem/1.3 var(--serif); color: var(--ink); }
+.pc-compteur-nav { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border-radius: 999px; background: var(--line-soft); }
+.pc-compteur-fleche {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); font: 600 1.25rem/1 var(--sans); cursor: pointer;
+}
+.pc-compteur-fleche:disabled { background: transparent; color: var(--ink-faint); cursor: default; }
+.pc-compteur-fleche:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pc-compteur-nom { min-width: 104px; text-align: center; font: 700 0.94rem var(--sans); color: var(--ink); }
+.pc-compteur-etat { font-weight: 500; color: var(--ink-soft); }
+.pc-compteur-periode { margin: 0; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.45; }
+.pc-compteur-periode .pc-lien { display: inline-flex; align-items: center; min-height: 44px; }
+.pc-compteur-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pc-compteur-chiffre { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 10px 14px; border-radius: var(--ep-rayon-bouton); background: var(--surface); border: 1px solid var(--line-soft); }
+.pc-compteur-chiffre b { font: 600 2.25rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
+.pc-compteur-chiffre.eval b { color: var(--bad); }
+.pc-compteur-chiffre span { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.35; }
+.pc-compteur-listes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pc-compteur-sous { margin: 6px 0 2px; font: 600 0.94rem var(--sans); color: var(--ink-soft); }
+.pc-compteur-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pc-compteur-liste li + li { border-top: 1px solid var(--line-soft); }
+.pc-compteur-ligne { color: var(--ink); }
+.pc-compteur-ligne:disabled { cursor: default; }
+.pc-compteur-detail { color: var(--ink-soft); font-size: 0.91rem; }
+.pc-compteur-puce { margin-left: 4px; vertical-align: 1px; }
+.pc-compteur .compte-vide { margin: 0; }
+.pc-sans-couper { white-space: nowrap; }
+@container pcbloc (min-width: 720px) {
+  .pc-compteur-listes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+@media (max-width: 420px) {
+  .pc-compteur { padding: 14px; }
+  .pc-compteur-chiffre { flex-direction: column; gap: 2px; }
+}

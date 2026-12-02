@@ -2528,3 +2528,61 @@ téléphone 390 px et 1 280 px, clair et sombre ; Ma semaine et page d'une class
 après au pixel près). Étape 2 : 382 / 306 / 867 / 18 vérifications, 0 échec ; captures de Ma semaine, de la page d'une
 classe (arrivée, blocs ouverts), d'Aujourd'hui en détail, d'Annoncer, de la fiche et des sous-pages, 390 px et 1 280 px, clair
 et sombre ; `/` et `/5e-4h/suites` identiques octet pour octet avant / après.
+
+## Compteur d'évaluations et de devoirs par classe (02/12/2026, décision du professeur : « Tableau de bord + classe », AUCUNE migration)
+
+Demande : « combien j'ai fait d'évaluations (et devoirs) pendant la période… avant la fin de la remise des points ». Rien de
+nouveau sur le serveur, aucune donnée d'élève : tout se calcule à partir du carnet (périodes et interros de 0006, séances et
+devoirs de 0002 / 0007).
+
+**Logique PURE** `lib/compteurEvaluations.ts` (léger : `agendaEvenements`, `calendrierFwb`, `carnetDevoirs::aUnDevoir` et
+`nomEvaluation.ts` — `nomEvaluation` sorti d'`evaluationAnnoncee.ts`, qui le réexporte, pour ne pas tirer la table des
+générateurs) :
+- **Période** (`periodesDeLAnnee`, `indicePeriodeEnCours`, `periodeEnCours`) : périodes du bulletin de l'école DE LA CLASSE
+  pour l'année scolaire d'aujourd'hui (triées par date) ; P1 = de la rentrée FWB (`rentreeFwb` : calendrier officiel, sinon
+  1er septembre) à sa remise ; Pn = du lendemain de la remise précédente à SA remise INCLUSE (le jour de la remise compte
+  encore pour la période) ; après la dernière remise : Pn+1 sans date (« date de remise pas encore fixée ») jusqu'au 31/07 ;
+  aucune période (0006 absente ou rien de réglé) : « depuis la rentrée » jusqu'au 31/07.
+- **Évaluations** (`compterPeriode`) : événements « Interrogation » de la classe datés dans la période (nom :
+  `nomEvaluation(intitule, type de la séance d'annonce)` → « Interro », « Contrôle-bilan », nom libre) + interros « faites »
+  notées dans une séance (`evaluation_type = 'faite'`). Jamais de double compte : une séance d'annonce (`annonce` / `bilan`)
+  n'est jamais comptée elle-même — l'évaluation est son événement, à SA date ; une annonce dont l'événement a été supprimé
+  n'est plus une évaluation ; une interro « faite » notée le JOUR d'une interro de l'agenda de la même classe est la même
+  évaluation. Faite = date ≤ aujourd'hui (aujourd'hui compris), à venir = date future : « 2 évaluations (+ 1 à venir) ».
+- **Devoirs** : séances de la classe avec `aUnDevoir` (consigne ou exercices joints) dont `date_seance` est dans la période ;
+  « à rendre » = remise ≥ aujourd'hui : « 5 devoirs (dont 1 à rendre) ». Un devoir donné en P1 et rendu en P2 compte en P1.
+- Textes : `texteEvaluations`, `texteDevoirs`, `textePeriode` (« P2, remise le 11/12 »), `bornesPeriode` (« du 17/10 au
+  11/12 »), `repereRemise` (« remise dans 7 jours de classe » = `joursDeClasse`, « remise aujourd'hui », « remise passée ») ;
+  `compteursClasses` = une ligne par classe dans l'ordre donné ; la parenthèse « (+ 1 à venir) » ne se coupe jamais
+  (`components/carnet/sansCouper.tsx`, classe `pc-sans-couper`).
+- 0006 absente : interros faites seulement, depuis la rentrée ; 0007 absente : interros de l'agenda seulement, devoirs par la
+  consigne (aucun « à rendre »). Jamais d'erreur.
+
+**Tableau de bord** (`EspacePage.tsx::CarteCompteurPeriode`, `espace-pages.css`, classes `ep-compteur*`) : carte « Évaluations
+et devoirs de la période » entre « Aujourd'hui / À venir » et les quatre portes (si au moins une classe) ; une ligne-lien par
+classe (ordre du carnet) vers `/carnet/classe/:id#evaluation` : pastille douce de la couleur de la classe, deux grands
+chiffres Fraunces (évaluations en rouge, devoirs), période + repère de la remise ; lu « 5e A : 2 évaluations (+ 1 à venir) ·
+2 devoirs — P2, remise le 18/12 remise dans 15 jours de classe ». Classe sans période : « Depuis la rentrée · dates de remise
+à fixer » et, sous la liste, « Sans date de remise, le compteur part de la rentrée — fixez vos dates de remise dans les
+réglages » (lien `/carnet/reglages`). Téléphone : classe et chevron, puis les deux chiffres côte à côte, puis la période.
+
+**Page d'une classe** (`components/carnet/CompteurPeriode.tsx`, styles en fin de `page-classe.css`, classes `pc-compteur*`) :
+EN TÊTE du bloc « Évaluations et devoirs » (`#evaluation`, aussi `#compteur-periode`) : « Compteur de la période », ‹ P1 ·
+passée › / « P2 · en cours » (boutons ronds de 44 px, `aria-label` « Période précédente : P1 », désactivés aux bouts ; absents
+sans période), « P2 · du 24/10 au 18/12 · remise dans 15 jours de classe », deux grands chiffres, puis « Évaluations »
+(tuile de date rouge, nom · chapitre, puce « à venir » / « faite en classe ») et « Devoirs donnés » (tuile, « pour le … »,
+résumé, puce « à rendre ») — deux colonnes quand le bloc fait ≥ 720 px. Chaque évaluation de l'agenda ouvre sa fiche
+(`?fiche=`), chaque devoir sa fiche (`?devoir=`), une interro « faite » sa séance (`ctx.voir`). Sans période : « Depuis la
+rentrée (24/08) — fixez vos dates de remise dans les réglages ». Le résumé du bloc (« 1 évaluation · 1 devoir » = à venir)
+est inchangé.
+
+**Vérifications** : `scripts/verif-espace/compteur-evaluations.test.ts` (esbuild + node, commande en tête du fichier : bornes
+— veille / jour / lendemain de la remise, rentrée, après la dernière remise, sans période, autre année, désordre —, repère
+de la remise et JP, double compte annonce + événement et « faite » le même jour, faite / à venir, noms, devoirs, sans 0006 /
+0007, plusieurs écoles) ; `scripts/verif-espace/verif-compteur.mjs <build> [captures]` (données de `donnees.mjs` étendues
+DANS le script : P1, 2e école sans période, interros et devoirs de la 5e A ; faux client : options `sans0006`, `sans0007`
+ajoutées à `faux-supabase.js` ; port `PORT_VERIF`, défaut 5467) — iPhone 13 et 1 280 px (dsf 2), clair et sombre : 181
+vérifications (carte : ordre, chiffres, période, « remise dans 15 jours de classe », note et lien des réglages, couleurs, lien
+→ `#evaluation` ouvert et compteur à l'écran ; page : période, chiffres, liste sans double compte, fiches `?fiche=` / `?devoir=`,
+séance d'une interro faite, ‹ P1 › ; 3e D sans période ; 0006 absente ; 0007 absente ; cibles ≥ 44 px, `scrollWidth` =
+largeur, 0 erreur console) ; logique : 63. Non-régression : `verif.mjs` 382, `verif-page-classe.mjs` 306, 0 échec.
