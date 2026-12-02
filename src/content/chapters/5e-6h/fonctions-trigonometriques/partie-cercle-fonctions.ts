@@ -476,9 +476,30 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       },
       // ⟨atelier à poser (chantier G) : `enroulement-reels-widget` — la droite des réels s'enroule autour du cercle ; x et
       //   x + 2kπ tombent sur le même point ; mesure principale affichée.⟩
-      // ⟨carte à poser (chantier E) : 56gen43 « Degrés, radians et mesure principale » (whereLabel « 43. … »).⟩
-      // ⟨carte à poser (chantier E) : 56gen44 « Repérer un angle sur le cercle par son sinus, son cosinus ou sa
-      //   tangente » (whereLabel « 44. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Degrés, radians et mesure principale',
+        generatorId: '56gen43',
+        description: [
+          "Passe des degrés aux radians, et des radians aux degrés. " +
+          "Ramène un angle dans ]−π ; π] : c'est sa mesure principale. " +
+          "Dis aussi si deux mesures repèrent le même angle orienté.",
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 43. Degrés, radians et mesure principale »',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Repérer un angle par son sinus, son cosinus ou sa tangente',
+        generatorId: '56gen44',
+        description: [
+          "On te donne sin θ, cos θ ou tan θ. " +
+          "Choisis la droite à tracer sur le cercle et repère les deux points. " +
+          "Calcule ensuite les deux mesures principales avec la calculatrice.",
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 44. Repérer un angle par son sinus, son cosinus ou sa tangente »',
+      },
       // ⟨fin-point cercle-radian⟩
     ],
   },
@@ -966,7 +987,18 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       },
       // ⟨atelier à poser (chantier G) : `angles-associes-widget` (repris de la 4e, réglé en RADIANS par un attribut
       //   additif `unite="rad"`, voir le plan) — « les quatre miroirs » en radians.⟩
-      // ⟨carte à poser (chantier E) : 56gen45 « Angles associés : sin(π − a), cos(π/2 + a)… » (whereLabel « 45. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Angles associés : sin(π − a), cos(π⁄2 + a)…',
+        generatorId: '56gen45',
+        description: [
+          "Dis si une égalité comme sin(π − a) = sin a est vraie ou fausse. " +
+          "Calcule une valeur exacte, comme sin(5π⁄6), grâce à un angle associé. " +
+          "Simplifie une expression et retrouve les points associés sur le cercle.",
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 45. Angles associés »',
+      },
       // ⟨fin-point sinus-cosinus⟩
     ],
   },
@@ -1122,7 +1154,17 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       // ⟨atelier à poser (chantier G) : `tangente-cercle-widget` — le point tourne, la droite (OM) coupe la tangente
       //   en A ; tan x = ordonnée du point d'intersection, reportée sur le graphique ; asymptotes quand (OM) est
       //   verticale.⟩
-      // ⟨carte à poser (chantier E) : 56gen46 « Caractéristiques de sin, cos et tan » (whereLabel « 46. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Caractéristiques de sin, cos et tan',
+        generatorId: '56gen46',
+        description: [
+          "Donne le domaine, la période, l'ensemble image, les racines et l'amplitude d'une fonction. " +
+          "Pour sin, cos et tan d'abord, puis pour A sin(ωx) + b, A cos(ωx) + b et A tan(ωx).",
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 46. Caractéristiques de sin, cos et tan »',
+      },
       // ⟨fin-point tangente⟩
     ],
   },

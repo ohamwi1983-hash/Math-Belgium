@@ -1259,3 +1259,50 @@ REGROUPEMENTS["56gen18"] = {
   ],
 };
 REGROUPEMENTS["56gen19"] = simple(String.raw`Écris (?<ligne>${M}) sans valeur absolue\.`, "Écris chaque expression sans valeur absolue.");
+
+// 5e (6h), « Fonctions trigonométriques », nouveaux générateurs (chantier E1, 02/12/2026). 56gen43 : la mesure est la
+// ligne (une consigne par variante et par précision) ; 56gen44 : l'égalité sin θ = c (cos, tan) ; 56gen45 : le nombre
+// (valeur exacte) ou l'expression E (simplifier) — vrai ou faux et cercle ont de vraies questions : seuls ; 56gen46 :
+// la fonction, une consigne par liste de caractéristiques.
+REGROUPEMENTS["56gen43"] = {
+  formes: [
+    { motif: re(String.raw`Un angle mesure (?<ligne>${M})\.\nDonne sa mesure en radians, sous la forme d'une fraction de ${M} irréductible\.`), consigne: "Donne la mesure en radians de chaque angle, sous la forme d'une fraction de $\\pi$ irréductible." },
+    { motif: re(String.raw`Un angle mesure (?<ligne>${M})\.\nDonne sa mesure en radians, arrondie à ${M}\.`), consigne: "Donne la mesure en radians de chaque angle, arrondie à $10^{-4}$." },
+    { motif: re(String.raw`Un angle mesure (?<ligne>${M})\.\nDonne sa mesure en degrés\.`), consigne: "Donne la mesure en degrés de chaque angle." },
+    { motif: re(String.raw`Un angle mesure (?<ligne>${M})\.\nDonne sa mesure en degrés, arrondie au centième\.`), consigne: "Donne la mesure en degrés de chaque angle, arrondie au centième." },
+    {
+      motif: re(String.raw`Un angle orienté a pour mesure (?<ligne>${M}) \(en radians\)\.\nDétermine sa mesure principale \(valeur exacte\) et le quadrant de son point image\.`),
+      consigne: "Pour chaque angle orienté (mesure en radians), détermine sa mesure principale (valeur exacte) et le quadrant de son point image.",
+    },
+    {
+      motif: re(String.raw`Un angle orienté a pour mesure (?<ligne>${M}) \(en radians\)\.\nDétermine sa mesure principale, arrondie à ${M}, et le quadrant de son point image\.`),
+      consigne: "Pour chaque angle orienté (mesure en radians), détermine sa mesure principale, arrondie à $10^{-4}$, et le quadrant de son point image.",
+    },
+    {
+      motif: re(String.raw`Deux angles orientés ont pour mesures (?<a>${M}) et (?<b>${M}) \(en radians\)\.\nCes deux mesures sont-elles celles d'un même angle orienté\s?\? Justifie\.`),
+      consigne: "Dans chaque cas, les mesures $a$ et $b$ (en radians) sont-elles celles d'un même angle orienté ? Justifie.",
+      ligne: (g) => `${g.a} et ${g.b}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen44"] = simple(
+  String.raw`Sur le cercle trigonométrique, repère les angles θ dont (?:le sinus|le cosinus|la tangente) vaut ${M} : (?<ligne>${M})\.\nDonne leurs deux mesures principales, arrondies au centième\.`,
+  "Pour chaque égalité, repère sur le cercle trigonométrique les angles θ qui la vérifient, puis donne leurs deux mesures principales, arrondies au centième.",
+);
+REGROUPEMENTS["56gen45"] = {
+  formes: [
+    { motif: re(String.raw`On considère le nombre (?<ligne>${M})\.\nDétermine sa valeur exacte à l'aide d'un angle associé\.`), consigne: "Détermine la valeur exacte de chaque nombre à l'aide d'un angle associé." },
+    {
+      motif: re(String.raw`On considère l'expression (?<ligne>${M}), où ${M} est un réel\.\nSimplifie ${M} pour l'écrire avec ${M} et ${M} seulement\.`),
+      consigne: "Simplifie chaque expression pour l'écrire avec $\\sin a$ et $\\cos a$ seulement ($a$ est un réel).",
+    },
+  ],
+};
+REGROUPEMENTS["56gen46"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<ligne>${M}) \(${M} en radians\)\.\nDonne (?<q>.+)\.`),
+      consigne: (g) => (g.q ? `Pour chaque fonction ($x$ en radians), donne ${g.q}.` : null),
+    },
+  ],
+};

@@ -548,4 +548,8 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // (`entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56genN')…)`). Réservés : 56gen43 degrés / radians / mesure
   // principale ; 56gen44 repérer un angle par sin, cos ou tan ; 56gen45 angles associés ; 56gen46 caractéristiques de
   // sin, cos, tan ; 56gen47 forme A sin(ωx + φ) + b ; 56gen48 le son ; 56gen49 règle des douzièmes ; 56gen50 oscillogramme.
+  '56gen43': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen43').then((m) => ({ default: m.App56gen43 }))),
+  '56gen44': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen44').then((m) => ({ default: m.App56gen44 }))),
+  '56gen45': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen45').then((m) => ({ default: m.App56gen45 }))),
+  '56gen46': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen46').then((m) => ({ default: m.App56gen46 }))),
 }
