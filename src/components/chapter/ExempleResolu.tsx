@@ -1,6 +1,7 @@
 import type { Block } from '../../content/types'
 import { RichText } from '../Math'
 import { Illustration } from '../illustrations/Illustration'
+import { TexteCorrigeable } from '../correction/accroche'
 
 /** Bloc "Exemple résolu" : formule de départ, étapes tagguées, résultat encadré.
  *
@@ -30,13 +31,13 @@ export function ExempleResolu({ block, className }: { block: Extract<Block, { ki
         {block.steps.map((step, i) => (
           <div className="step" key={i}>
             <span className="tag">{step.tag}</span>
-            <RichText text={step.text} />
+            <TexteCorrigeable text={step.text} objet={block} champ={`steps/${i}/text`} />
           </div>
         ))}
         {aUnResultat && (
           <div className={`exemple-result${block.result.isEmpty ? ' is-empty' : ''}`}>
             <span className="tag">{block.result.tag}</span>
-            <RichText text={block.result.text} />
+            <TexteCorrigeable text={block.result.text} objet={block} champ="result/text" />
           </div>
         )}
         {block.illustration && <Illustration spec={block.illustration} />}

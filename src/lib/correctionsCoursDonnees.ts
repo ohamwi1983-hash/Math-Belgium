@@ -264,3 +264,27 @@ export function versionsEnVigueur(toutes: VersionCorrection[]): VersionCorrectio
   }
   return [...parCle.values()]
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Éditeur du mode correction sur la page de chapitre (chantier MC-B)
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * Corrections en vigueur connues d'un chapitre, relues à chaque nouvelle liste reçue — SANS lancer de lecture
+ * (l'éditeur du mode correction : pastilles « corrigé le … », compteur « Mes corrections »).
+ */
+export function useCorrectionsChapitre(niveau: string, chapitre: string): CorrectionPublique[] {
+  useSyncExternalStore(abonner, () => version, () => 0)
+  return listeConnue(niveau, chapitre)
+}
+
+/**
+ * Cibles déjà écrites d'un chapitre (TOUTES les versions, supprimées comprises : administrateur seul). Sert au rang
+ * d'un nouveau paragraphe ajouté : un ajout supprimé (`valeur` NULL) n'est plus dans la liste publique, et son rang
+ * ne doit pas resservir (le nouveau paragraphe hériterait de son historique).
+ */
+export async function ciblesEcrites(c: SupabaseClient, niveau: string, chapitre: string): Promise<{ cible: string }[]> {
+  const { data, error } = await c.from('corrections_cours').select('cible').eq('niveau', niveau).eq('chapitre', chapitre)
+  if (error) throw erreur(error)
+  return (data ?? []) as { cible: string }[]
+}

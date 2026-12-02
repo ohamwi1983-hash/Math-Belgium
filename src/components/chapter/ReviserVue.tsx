@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { Suspense, useMemo, useRef, useState } from 'react'
 import type { ChapterContent } from '../../content/types'
 import { RichText } from '../Math'
 import { titreCourt, useEtatCartes } from '../../lib/parcoursChapitre'
@@ -8,6 +8,7 @@ import type { Aller } from './CarteChapitre'
 import { LienVue } from './CarteChapitre'
 import { PorteeMots } from '../motsDuCoursContexte'
 import { LexiqueChapitre } from './MotsDuCours'
+import { CartesCorrection, TexteCorrigeable, useCorrectionActive } from '../correction/accroche'
 
 interface Carte {
   cle: string
@@ -32,6 +33,8 @@ export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller:
     [chapter],
   )
   const fiche = chapter.sections.filter((s) => s.essentiel && s.essentiel.length > 0)
+  // Mode correction (administrateur, 0018) : toutes les cartes, question et réponse, à la place du paquet.
+  const correction = useCorrectionActive()
   const defiler = (selecteur: string) => {
     const doux = !animationsReduites()
     document.querySelector(selecteur)?.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' })
@@ -46,7 +49,14 @@ export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller:
 
   return (
     <div id="panneau-reviser" className="parcours-reviser no-export" role="tabpanel" aria-label="Réviser">
-      {cartes.length > 0 && <TesteToi chapter={chapter} cartes={cartes} />}
+      {cartes.length > 0 &&
+        (correction ? (
+          <Suspense fallback={null}>
+            <CartesCorrection chapter={chapter} />
+          </Suspense>
+        ) : (
+          <TesteToi chapter={chapter} cartes={cartes} />
+        ))}
       {fiche.length > 0 && (
         <section className="fiche-chapitre" aria-labelledby="fiche-titre">
           <h2 id="fiche-titre">La fiche du chapitre</h2>
@@ -61,7 +71,7 @@ export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller:
                   <PorteeMots valeur={s.essentiel}>
                     {s.essentiel!.map((p, i) => (
                       <p key={i} className="fiche-texte">
-                        <RichText text={p} />
+                        <TexteCorrigeable text={p} objet={s} champ={`essentiel/${i}`} />
                       </p>
                     ))}
                   </PorteeMots>

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import type { ChapterContent, ChapterSection, MotDuCours } from '../../content/types'
 import { ModeLiensChapitre, RichText } from '../Math'
 import { SansMotsDuCours } from '../motsDuCoursContexte'
+import { CorrectionActive } from '../correction/accroche'
 import { BlockRenderer } from './BlockRenderer'
 import { Essentiel, ExempleLibrePasAPas, ExemplePasAPas, LecteurVideo } from './ContenuEtape'
 import { LienGenerateur, type CarteEntrainement } from './FinEtape'
@@ -242,6 +243,8 @@ export default function PanneauPasCompris({
       >
         {ouvert && (
           <SansMotsDuCours>
+            {/* Mode correction : rien ne se corrige dans ce panneau (les « 3 phrases » se corrigent dans le point). */}
+            <CorrectionActive.Provider value={null}>
             <ModeLiensChapitre.Provider value="nouvel-onglet">
               <div className="pc-contenu">
                 <div className="pc-entete">
@@ -449,6 +452,7 @@ export default function PanneauPasCompris({
                 )}
               </div>
             </ModeLiensChapitre.Provider>
+            </CorrectionActive.Provider>
           </SansMotsDuCours>
         )}
       </dialog>

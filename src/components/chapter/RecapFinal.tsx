@@ -1,5 +1,5 @@
 import type { ChapterContent } from '../../content/types'
-import { RichText } from '../Math'
+import { TexteCorrigeable } from '../correction/accroche'
 import { ChecklistRelecture } from './ChecklistRelecture'
 import { FeatureTable } from './FeatureTable'
 import { CarteEntrainement } from './CarteEntrainement'
@@ -13,7 +13,7 @@ export function RecapFinal({ recap }: { recap: ChapterContent['recap'] }) {
         <ul>
           {recap.items.map((item, i) => (
             <li key={i}>
-              <RichText text={item} />
+              <TexteCorrigeable text={item} cible={`recap/items/${i}`} />
             </li>
           ))}
         </ul>
@@ -22,7 +22,7 @@ export function RecapFinal({ recap }: { recap: ChapterContent['recap'] }) {
       {recap.checklist && <ChecklistRelecture checklist={recap.checklist} />}
       {recap.forward && (
         <p className="forward">
-          <RichText text={recap.forward} />
+          <TexteCorrigeable text={recap.forward} cible="recap/forward" />
         </p>
       )}
       {recap.entrainement && <CarteEntrainement block={recap.entrainement} />}

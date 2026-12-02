@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import type { ChapterContent, MotDuCours } from '../../content/types'
 import { RichText } from '../Math'
 import { SansMotsDuCours, abonnerMotOuvert, fermerMot, motOuvert } from '../motsDuCoursContexte'
+import { TexteCorrigeable } from '../correction/accroche'
 import { lexiqueAlphabetique } from '../../lib/motsDuCours'
 import { arreter, lire, useLecture } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
@@ -237,12 +238,12 @@ export function LexiqueChapitre({ chapter, aller }: { chapter: ChapterContent; a
                 <dt>{m.mot}</dt>
                 <dd>
                   <p>
-                    <RichText text={m.definition} />
+                    <TexteCorrigeable text={m.definition} cible={`lexique:${m.mot}/definition`} />
                   </p>
                   {m.exemple && (
                     <p className="lexique-exemple">
                       <span className="mot-bulle-etiquette">Exemple : </span>
-                      <RichText text={m.exemple} />
+                      <TexteCorrigeable text={m.exemple} cible={`lexique:${m.mot}/exemple`} />
                     </p>
                   )}
                   {s && (

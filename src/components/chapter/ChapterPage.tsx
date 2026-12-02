@@ -1,7 +1,6 @@
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { ChapterContent, ChapterSection } from '../../content/types'
-import { RichText } from '../Math'
 import { RecapFinal } from './RecapFinal'
 import { Formulaire } from './Formulaire'
 import { ExerciseGeneratorSection } from './ExerciseGeneratorSection'
@@ -28,6 +27,8 @@ import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
 import { HoteMotsDuCours } from './MotsDuCours'
 import { useRamenerExercice } from '../../lib/retourGenerateur'
 import { clePoint, ecouterPasCompris, lirePasCompris, oublierPasCompris, sectionsPasComprises } from '../../lib/pasCompris'
+import { useEstAdmin, useModeCorrection } from '../../lib/modeCorrection'
+import { CorrectionActive, HoteCorrection, RangeeEntree, TexteCorrigeable, TroisPhrasesCorrection, useRaccourciCorrection } from '../correction/accroche'
 
 /** « Avant de commencer : qu'est-ce qu'un vecteur ? » → « Qu'est-ce qu'un vecteur ? » (le bouton
  * porte déjà « Avant de commencer »). */
@@ -84,6 +85,11 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   const numeroImprime = numeroAffiche(chapter, ordre)
   const colonneDroite = large && vue === 'etape'
   const { etat, ouvrir, marquer: marquerParcours } = useParcours(chapter)
+  // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
+  const admin = useEstAdmin()
+  const modeCorrection = useModeCorrection()
+  useRaccourciCorrection(admin)
+  const correction = useMemo(() => (modeCorrection ? { niveau: chapter.levelSlug, slug: chapter.slug } : null), [modeCorrection, chapter.levelSlug, chapter.slug])
   // « Je n'ai pas compris ce point » (29/11/2026) : points gardés « pas encore compris » sur l'appareil.
   const [pasCompris, setPasCompris] = useState<Set<string>>(() => new Set())
   useEffect(() => {
@@ -178,7 +184,13 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
     // « Mots du cours » (français simple) : soulignés dans le texte du cours si le chapitre a un lexique.
     <FournisseurMotsDuCours lexique={chapter.lexique}>
     <DesignationPassage.Provider value={designation}>
-    <div className={`chapter-layout parcours chapter-${chapter.slug}`} data-vue={vue}>
+    <CorrectionActive.Provider value={correction}>
+    <div className={`chapter-layout parcours chapter-${chapter.slug}`} data-vue={vue} {...(correction ? { 'data-correction': '' } : {})}>
+      {correction && (
+        <Suspense fallback={null}>
+          <HoteCorrection chapter={chapter} />
+        </Suspense>
+      )}
       {etape && <EnteteEtape chapter={chapter} index={indexEtape} aller={aller} />}
 
       {etape && (
@@ -209,7 +221,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
           <h1 className="chapter-title">{chapter.title}</h1>
           <p className="chapter-lede">
             <SansMotsDuCours>
-              <RichText text={chapter.lede} />
+              <TexteCorrigeable text={chapter.lede} cible="lede" />
             </SansMotsDuCours>
           </p>
         </header>
@@ -274,6 +286,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
             colonneDroite={colonneDroite}
             ouvrirPanneau={setPanneau}
             onPasEncore={ouvrirPasCompris}
+            admin={admin}
           />
         ))}
 
@@ -313,6 +326,7 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
       )}
       <HoteMotsDuCours chapter={chapter} aller={aller} />
     </div>
+    </CorrectionActive.Provider>
     </DesignationPassage.Provider>
     </FournisseurMotsDuCours>
   )
@@ -351,6 +365,7 @@ function EtapeSection({
   colonneDroite,
   ouvrirPanneau,
   onPasEncore,
+  admin,
 }: {
   section: ChapterSection
   actif: boolean
@@ -363,8 +378,10 @@ function EtapeSection({
   colonneDroite: boolean
   ouvrirPanneau: (p: Panneau) => void
   onPasEncore: () => void
+  admin: boolean
 }) {
   const designation = useDesignation() && actif
+  const correction = useContext(CorrectionActive)
   return (
     <section className={`chapter-section${actif ? ' etape-active' : ''}`} id={section.id}>
       <div className="section-head">
@@ -377,10 +394,22 @@ function EtapeSection({
         <span className="etape-meta-num">Point {section.number} · </span>≈ {duree} min
         {precedente && <> · tu as vu : {minusculeInitiale(titreCourt(precedente))}</>}
       </p>
-      {actif && <EcouterEtape numero={section.number} />}
+      {actif &&
+        (admin ? (
+          <RangeeEntree>
+            <EcouterEtape numero={section.number} />
+          </RangeeEntree>
+        ) : (
+          <EcouterEtape numero={section.number} />
+        ))}
       <div className="section-body">
         {section.kicker && <p className="section-kicker">{section.kicker}</p>}
-        {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} repere={designation ? -1 : undefined} />}
+        {section.essentiel && section.essentiel.length > 0 && <Essentiel phrases={section.essentiel} repere={designation ? -1 : undefined} section={section} />}
+        {correction && actif && (
+          <Suspense fallback={null}>
+            <TroisPhrasesCorrection section={section} />
+          </Suspense>
+        )}
         <SansMotsDuCours>
           <EtapeUtilise section={section} />
         </SansMotsDuCours>
