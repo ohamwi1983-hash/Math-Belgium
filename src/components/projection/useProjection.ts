@@ -48,6 +48,9 @@ export type MessageProjection =
   /** Toutes les annotations (réponse à une fenêtre qui s'ouvre ou se recharge ; « Nouvelle séance » : liste vide). */
   | { type: 'annotations'; de: string; toutes: [string, ElementAnnotation[]][] }
   | { type: 'instruments'; de: string; instruments: EtatInstruments }
+  /** « Copier » sur le générateur depuis la vue du professeur (02/12/2026) : la fenêtre projetée, où il tourne, répond. */
+  | { type: 'copie-demande'; de: string; demande: string; cadre: { x: number; y: number; w: number; h: number }; lasso?: [number, number][]; apercu?: boolean }
+  | { type: 'copie-reponse'; de: string; demande: string; copie?: unknown; erreur?: string }
 
 type Ecouteur = (m: MessageProjection) => void
 

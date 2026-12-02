@@ -99,6 +99,9 @@ try {
   verifier((await page.locator('.objet-pose').count()) === 0, 'P4 : puis retire le morceau collé')
   // Coller de nouveau (bouton « Coller » de la petite barre : la copie est gardée en mémoire).
   await page.keyboard.press('Escape')
+  // Petite barre masquée après un moment sans geste : la souris près du haut la réveille.
+  await page.mouse.move(640, 8)
+  await page.waitForTimeout(200)
   const coller = page.locator('.blanc-coller')
   verifier((await coller.count()) === 1, 'P4 : bouton « Coller » dans la petite barre (copie gardée)')
   await coller.click()

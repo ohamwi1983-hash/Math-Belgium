@@ -418,3 +418,15 @@
 .valeurs-cellule:focus-visible { outline: 4px solid #b65c1f; outline-offset: -4px; }
 .valeurs-brut { font: 500 20px var(--mono); }
 .valeurs-saisie { width: 100%; height: 100%; box-sizing: border-box; border: 0; outline: 4px solid #d9822b; outline-offset: -4px; background: #fff; color: #182430; font: 500 24px var(--mono); text-align: center; user-select: text; }
+
+/* ---------- morceau copié du GÉNÉRATEUR projeté (retours du 02/12/2026) : instantané HTML figé ----------
+   La racine repart de zéro (`all: initial`) et ses descendants reviennent aux styles du NAVIGATEUR (`all: revert`) : seuls
+   comptent les styles figés en ligne à la copie (en `!important` à l'affichage, `instantane.ts::styleAffiche`). Exceptions :
+   KaTeX (ses classes, sa feuille chargée partout) et l'INTÉRIEUR d'un SVG (ses attributs de présentation et sa géométrie, que
+   `revert` effacerait ; ses couleurs et polices y sont toujours figées en ligne). */
+.instantane { all: initial; display: block; position: relative; overflow: hidden; transform-origin: 0 0; pointer-events: none; color-scheme: light; user-select: none; }
+.instantane :not(.katex, .katex *, svg *) { all: revert !important; }
+.morceau-generateur { background: #fff; }
+.copie-apercu { position: absolute; pointer-events: none; box-shadow: 0 0 0 1px rgb(24 36 48 / 0.12); }
+.copie-aide { white-space: normal; line-height: 1.25; max-width: calc(var(--cible) * 9); }
+.copie-message { white-space: normal; max-width: calc(var(--cible) * 9); line-height: 1.25; color: #8a3d12; }
