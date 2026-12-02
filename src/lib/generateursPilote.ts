@@ -441,4 +441,9 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen44', label: 'Repérer un angle par son sinus, son cosinus ou sa tangente (56gen44)', processus: 1 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'sinus-cosinus', generatorId: '56gen45', label: 'Angles associés (56gen45)', processus: 2 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'tangente', generatorId: '56gen46', label: 'Caractéristiques de sin, cos et tan (56gen46)', processus: 1 },
+  // 5e (6h), « Fonctions trigonométriques » : nouveaux générateurs 56gen47–56gen50 (chantier E2, 02/12/2026).
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'parametres', generatorId: '56gen47', label: 'Écrire une sinusoïde sous la forme A sin(ωx + φ) + b (56gen47)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen48', label: "Le son : période, fréquence et longueur d'onde (56gen48)", processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen49', label: 'Règle des douzièmes : hauteur de la marée (56gen49)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen50', label: 'Tension et courant alternatifs : lire un oscillogramme (56gen50)', processus: 3 },
 ]

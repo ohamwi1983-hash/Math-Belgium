@@ -552,4 +552,8 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen44': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen44').then((m) => ({ default: m.App56gen44 }))),
   '56gen45': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen45').then((m) => ({ default: m.App56gen45 }))),
   '56gen46': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen46').then((m) => ({ default: m.App56gen46 }))),
+  '56gen47': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen47').then((m) => ({ default: m.App56gen47 }))),
+  '56gen48': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen48').then((m) => ({ default: m.App56gen48 }))),
+  '56gen49': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen49').then((m) => ({ default: m.App56gen49 }))),
+  '56gen50': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen50').then((m) => ({ default: m.App56gen50 }))),
 }

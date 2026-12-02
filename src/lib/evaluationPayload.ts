@@ -155,6 +155,7 @@ export type IdGenerateurPilote =
   // ⟨5e (6h) « Fonctions trigonométriques » : réservé — `| '56gen29' … | '56gen42'` (chantier D, une ligne) puis
   //   `| '56gen43' … | '56gen50'` (chantier E, une ligne).⟩
   | '56gen43' | '56gen44' | '56gen45' | '56gen46'
+  | '56gen47' | '56gen48' | '56gen49' | '56gen50'
 
 export type { GeneratorConfig }
 

@@ -1317,3 +1317,14 @@ REGROUPEMENTS["56gen34"] = REGROUPEMENTS["5gen8"];
 REGROUPEMENTS["56gen35"] = REGROUPEMENTS["5gen52"];
 REGROUPEMENTS["56gen36"] = REGROUPEMENTS["5gen9"];
 REGROUPEMENTS["56gen37"] = REGROUPEMENTS["5gen53"];
+// 5e (6h), « Fonctions trigonométriques », nouveaux (chantier E2, 02/12/2026) : 56gen47 — la fonction est la ligne
+// (toutes les variantes sauf la grande roue, contexte propre). 56gen48–56gen50 : données propres (courbe, réglages,
+// marée), pas de regroupement.
+REGROUPEMENTS["56gen47"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<ligne>${M})\.\nÉcris \$f\(x\)\$ sous la forme (?<forme>${M}), avec (?<prec>${M})\. Vérifie ton résultat en calculant \$f\(0\)\$ avec les deux expressions\.`),
+      consigne: (g) => `Écris chaque fonction sous la forme ${g.forme}, avec ${g.prec}. Vérifie chaque résultat en calculant $f(0)$ avec les deux expressions.`,
+    },
+  ],
+};
