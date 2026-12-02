@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import { Fragment, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { PastillesCompetences } from '../PastillesCompetences'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import type { Block } from '../../content/types'
+import type { Block, ChapterSection } from '../../content/types'
 import { RichText } from '../Math'
 import { Illustration } from '../illustrations/Illustration'
 import { BlockList, BlockRenderer } from './BlockRenderer'
@@ -15,6 +15,8 @@ import { arreter, lire, useLecture, voixDisponible } from '../../lib/voixLecture
 import { phrasesDe } from '../../lib/phrasesPage'
 import { PorteeMots, SansMotsDuCours } from '../motsDuCoursContexte'
 import { useDesignation } from './designationPassage'
+import { AjoutIci, CadreBloc, TexteCorrigeable, useCorrectionActive } from '../correction/accroche'
+import { metaBloc } from '../../lib/correctionsCours'
 
 type BlocDe<K extends Block['kind']> = Extract<Block, { kind: K }>
 export type BlocAtelier = BlocDe<'atelier'>
@@ -27,6 +29,16 @@ export type Panneau = { type: 'atelier'; bloc: BlocAtelier } | { type: 'video'; 
 /** Kinds qui ne restent PAS dans le fil de lecture à l'écran. Tous sont déjà `no-export` (jamais
  * imprimés ni exportés) — sauf les exemples, rendus aussi à leur place pour l'impression. */
 const HORS_FIL = new Set<Block['kind']>(['exemple', 'exempleLibre', 'application', 'historique', 'video', 'atelier', 'entrainement'])
+
+/** Chemin (coordonnées du code) de la liste de blocs affichée, en mode correction : `s:<id>/blocks` ou `intro/blocks`. */
+function listeDeBlocs(blocks: Block[]): string | null {
+  for (const b of blocks) {
+    const c = metaBloc(b)?.chemin
+    const m = c ? /^((?:intro|s:[^/]+)\/blocks)\//.exec(c) : null
+    if (m) return m[1]
+  }
+  return null
+}
 
 /** « Manipule toi-même — Somme de deux vecteurs » → « Somme de deux vecteurs ». */
 export function titreAtelier(b: BlocAtelier): string {
@@ -71,9 +83,17 @@ export function ContenuEtape({
   // pour l'étape affichée (rang du bloc dans la section). Sinon `undefined` : DOM inchangé.
   const designation = useDesignation() && actif
   const rangBloc = (b: Block) => (designation ? blocks.indexOf(b) : undefined)
+  // Mode correction (administrateur, 0018) : chaque bloc de premier niveau dans son cadre (barre, masquer, ajouter).
+  const correction = useCorrectionActive()
+  const listeBlocs = correction && blocks.length ? listeDeBlocs(blocks) : null
 
   return (
     <>
+      {listeBlocs && (
+        <Suspense fallback={null}>
+          <AjoutIci blocs={listeBlocs} apres={-1} />
+        </Suspense>
+      )}
       {segments.map((seg, i) => {
         const ateliers = colonneDroite ? [] : seg.filter((b): b is BlocAtelier => b.kind === 'atelier')
         const tiroirs = seg.filter((b) => b.kind === 'exemple' || b.kind === 'exempleLibre' || b.kind === 'application' || b.kind === 'historique')
@@ -83,16 +103,27 @@ export function ContenuEtape({
         const tiroirsVisibles = actif ? tiroirs : tiroirs.filter((b) => b.kind === 'application' || b.kind === 'historique')
         return (
           <Fragment key={i}>
-            {seg.map((b, j) => (
-              <Fragment key={j}>
-                {designation && !HORS_FIL.has(b.kind) && b.kind !== 'subheading' ? <span hidden data-pc-repere={rangBloc(b)} /> : null}
-                {HORS_FIL.has(b.kind) ? (
-                  b.kind === 'exemple' || b.kind === 'exempleLibre' ? <BlockRenderer block={b} enTiroir /> : null
-                ) : (
-                  <BlockRenderer block={b} />
-                )}
-              </Fragment>
-            ))}
+            {seg.map((b, j) => {
+              const rendu = HORS_FIL.has(b.kind) ? (
+                b.kind === 'exemple' || b.kind === 'exempleLibre' ? <BlockRenderer block={b} enTiroir /> : null
+              ) : (
+                <BlockRenderer block={b} />
+              )
+              return (
+                <Fragment key={j}>
+                  {designation && !HORS_FIL.has(b.kind) && b.kind !== 'subheading' ? <span hidden data-pc-repere={rangBloc(b)} /> : null}
+                  {correction ? (
+                    <Suspense fallback={rendu}>
+                      <CadreBloc bloc={b} horsFil={rendu === null}>
+                        {rendu}
+                      </CadreBloc>
+                    </Suspense>
+                  ) : (
+                    rendu
+                  )}
+                </Fragment>
+              )
+            })}
             {(ateliers.length > 0 || tiroirsVisibles.length > 0) && (
               <div className="etape-annexes no-export">
                 {ateliers.map((b, j) => (
@@ -152,7 +183,17 @@ export function ColonneDroite({ blocks, ouvrirPanneau }: { blocks: Block[]; ouvr
 }
 
 /** « L'essentiel » d'une étape (champ `essentiel` de la section), encadré orange. */
-export function Essentiel({ phrases, repere }: { phrases: string[]; /** Désignation d'un passage : −1. */ repere?: number }) {
+export function Essentiel({
+  phrases,
+  repere,
+  section,
+}: {
+  phrases: string[]
+  /** Désignation d'un passage : −1. */
+  repere?: number
+  /** Section affichée (mode correction : chaque phrase se corrige). */
+  section?: ChapterSection
+}) {
   return (
     <section className="essentiel no-export" aria-label="L'essentiel" data-pc-bloc={repere}>
       <p className="etiquette">
@@ -162,7 +203,7 @@ export function Essentiel({ phrases, repere }: { phrases: string[]; /** Désigna
       <PorteeMots valeur={phrases}>
         {phrases.map((p, i) => (
           <p key={i}>
-            <RichText text={p} />
+            <TexteCorrigeable text={p} objet={section} champ={`essentiel/${i}`} />
           </p>
         ))}
       </PorteeMots>
@@ -241,7 +282,7 @@ function TiroirBlocContenu({ bloc, repere }: { bloc: Block; repere?: number }) {
         <Tiroir repere={repere} icone="avion" ton="vraie-vie" titre={<>Dans la vraie vie : {bloc.titre}</>}>
           {bloc.image && <img className="tiroir-vignette" src={bloc.image.src} alt={bloc.image.alt} loading="lazy" />}
           <p>
-            <RichText text={bloc.text} />
+            <TexteCorrigeable text={bloc.text} objet={bloc} champ="text" />
           </p>
           {bloc.domaines.length > 0 && <p className="tiroir-domaines">{bloc.domaines.join(' · ')}</p>}
           {bloc.illustrations?.map((spec, i) => (
@@ -254,7 +295,7 @@ function TiroirBlocContenu({ bloc, repere }: { bloc: Block; repere?: number }) {
         <Tiroir repere={repere} icone="parchemin" ton="histoire" titre={<>Le sais-tu ? {bloc.titre}</>}>
           {bloc.image && <img className="tiroir-vignette" src={bloc.image.src} alt={bloc.image.alt} title={bloc.image.caption} loading="lazy" />}
           <p>
-            <RichText text={bloc.text} />
+            <TexteCorrigeable text={bloc.text} objet={bloc} champ="text" />
           </p>
         </Tiroir>
       )

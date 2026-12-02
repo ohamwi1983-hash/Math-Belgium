@@ -1,5 +1,5 @@
 import type { ChapterContent } from '../../content/types'
-import { RichText } from '../Math'
+import { TexteCorrigeable } from '../correction/accroche'
 
 export type ChecklistRelectureData = NonNullable<ChapterContent['recap']['checklist']>
 
@@ -17,7 +17,7 @@ export function ChecklistRelecture({ checklist }: { checklist: ChecklistRelectur
       <ul>
         {checklist.items.map((item, i) => (
           <li key={i}>
-            <RichText text={item} />
+            <TexteCorrigeable text={item} cible={`recap/checklist/items/${i}`} />
           </li>
         ))}
       </ul>

@@ -60,3 +60,70 @@ chapitre, textes seulement (dont lexique et « 3 phrases »), empreinte du texte
   masqués ; `npm run controle:lisibilite` (chapitres en français simple : phrases > 25 mots) ; build ; mise en ligne. Les
   corrections deviennent alors « intégrées » d'elles-mêmes (le code contient leur valeur) ; le professeur les archive
   (« Marquer comme intégrées »).
+
+## Éditeur sur la page de chapitre (chantier MC-B, 02/12/2026, maquettes 1, 2, 3, 4, 6 et 7)
+
+- **Chargé à la demande** : seul `components/correction/accroche.tsx` est importé d'office (contextes, petit magasin
+  `etatEdition` / `changerEdition`, références `lazy()`, bouton d'entrée — couleurs EN LIGNE, la feuille n'étant pas encore
+  chargée). `HoteCorrection`, `Blocs` (`CadreBloc`, `AjoutIci`, `TroisPhrasesCorrection`, `CartesCorrection`),
+  `EditeurEnPlace` → `Editeur`, `Boites`, `modeleTexte.ts`, `lib/lisibiliteDirecte.ts` et `correction.css` ne sont
+  téléchargés qu'une fois le mode OUVERT (`useModeCorrection`). Visiteur, élève, professeur non admin, admin hors mode :
+  aucun de ces morceaux (vérifié sur la liste des requêtes réseau). Hors mode : `TexteCorrigeable` rend exactement
+  `<RichText text={…} />`, `ContenuEtape` ne pose aucun cadre : même DOM qu'avant.
+- **Points d'accroche** (gabarit) : `TexteCorrigeable` (`objet` + `champ` → `cibleDuChamp`, ou `cible` en toutes lettres :
+  `lede`, `recap/…`, `lexique:<mot>/definition|exemple`) dans `BlockRenderer` (para, list), `Callouts`, `ExempleResolu`
+  (étapes, résultat — badges et tags verrouillés), `WrongRight`, `RecapFinal`, `ChecklistRelecture`, `ContenuEtape`
+  (`Essentiel`, tiroirs vraie vie / le sais-tu), `ReviserVue` (fiche ; cartes Teste-toi → `CartesCorrection`, question ET
+  réponse), `MotsDuCours::LexiqueChapitre`, `ChapterPage` (lede, `RangeeEntree` « Écouter le point » + « Corriger ce
+  texte » pour l'admin seul, Alt + C `useRaccourciCorrection`, `CorrectionActive.Provider`, `HoteCorrection`,
+  `TroisPhrasesCorrection` = « 3 phrases » et rappels « Ce point utilise » montrés DANS le point). `PanneauPasCompris` :
+  `CorrectionActive` à `null` (rien ne se corrige dans le panneau). Un même texte peut être rendu deux fois (« L'essentiel »
+  du point et la fiche du chapitre, présente dans le DOM même cachée) : `instance` (`useId`) — seul l'exemplaire touché
+  devient l'éditeur (`ouvrirTexte`, `elementCible` : l'exemplaire visible).
+- **Bandeau** (`HoteCorrection`) : « Mode correction — vos modifications sont visibles par tous dès l'enregistrement. »,
+  « Mes corrections (n) » → `/admin?onglet=corrections&chapitre=<niveau>/<slug>` (onglet du chantier MC-C), « Terminer les
+  corrections » ; « n correction(s) mise(s) de côté : le texte du code a changé » (même lien) ; aide courte (carte fixe en bas
+  à droite sur ordinateur, dans le fil sur téléphone, « J'ai compris » → `localStorage['correction:aide-vue']`) ; message
+  passager « Enregistré. Les élèves voient le nouveau texte. [Annuler] » (8 s ; Annuler = une version de plus) ;
+  historique. Textes entourés (pointillé, plein au survol / focus, crayon), `role="button"`, Tab puis Entrée ; pastille
+  « corrigé le jj/mm » ; un lien ou un mot du cours dans le texte n'agit pas (clic en capture). Exemples : l'exemple écrit
+  est montré à sa place (ses étapes se corrigent), le tiroir pas à pas est retiré.
+- **Éditeur** (`Editeur.tsx`, sur place, même police / largeur ; tout en `<span>` : valide dans un `<p>` ou un `<li>`) :
+  zone `contenteditable` dont le DOM est tenu par le module (jamais par React) ; MODÈLE pur `modeleTexte.ts` (atomes :
+  caractère gras ou non, formule, lien nommé) ; `serialiser` redonne la mini-syntaxe EXACTE de `RichText` (gras coupé autour
+  d'une formule ou d'un lien — jamais `**…$x$…**` ; `$` retiré d'une formule ; lien `[[niveau/slug#section|texte]]`, crochets
+  retirés du texte). Formules et liens en JETONS KaTeX non modifiables (espace sans chasse autour pour le curseur, jamais
+  enregistrée), effacés d'un retour arrière ; clic sur un jeton = sa boîte. Barre : Gras (Ctrl + B ; sans sélection = le mot
+  autour), Formule (Ctrl + M : boîte LaTeX + 16 touches + aperçu KaTeX, erreur signalée sans bloquer, « Retirer la formule »),
+  Lien vers un chapitre (Ctrl + K : recherche d'un point par son nom dans tous les chapitres, texte du lien facultatif,
+  « Retirer le lien »), ↶ ↷ (pile propre, Ctrl + Z / Ctrl + Y / Ctrl + Maj + Z), interrupteur « Code » (`<textarea>` de la
+  mini-syntaxe + aide). Pas de retour à la ligne (un texte = un paragraphe) ; collage en texte brut relu comme RichText ;
+  copie = mini-syntaxe. Ctrl + Entrée = enregistrer, Échap = fermer sans enregistrer (le brouillon reste), « Annuler les
+  changements » = fermer en oubliant le brouillon. Brouillon `localStorage['correction:brouillon:<niveau>/<slug>|<cible>']`
+  (« Brouillon retrouvé… Repartir du texte en ligne »). Aperçu élève en direct (`RichText` réel). Rien de changé → fermé
+  sans rien écrire ; formule illisible ou `$` seul → « Enregistrer quand même ? ». Enregistrer = `donnees.ts::
+  enregistrerTexte` → `enregistrerVersion` (nature `texte`, empreinte + origine du texte du CODE `findChapter`, valeur égale
+  au code → `null`) ; 0018 absente : message `ErreurCorrections.tableAbsente`, l'éditeur reste ouvert.
+- **Lisibilité** (`lib/lisibiliteDirecte.ts`, PUR, CONSEILLE et ne bloque jamais) : règles de `scripts/lisibilite/mesure.mjs`
+  portées (phrase > 25 mots, formule / lien = un mot, suite de nombres = un mot), mots de manuel de
+  `scripts/lisibilite/mots-de-manuel.json` (importé `?raw`, admis s'ils sont au lexique, « Remplacer par « … » » en un clic
+  quand le conseil est court), mots du cours repérés par `lib/motsDuCours.ts`. Soulignés ondulés par l'API CSS Custom
+  Highlight (`::highlight(mc-longue | mc-manuel)`, aucun nœud ajouté au texte ; navigateur sans l'API : le compteur seul) ;
+  « Montrer » sélectionne la phrase.
+- **Blocs** (`Blocs.tsx::CadreBloc`, blocs de premier niveau d'un point et de l'intro) : barre au survol / focus « Corriger ·
+  Historique · Masquer ce bloc » (téléphone : crayon rond 44 px → menu du bas) ; « + Ajouter un paragraphe ici » au début et
+  après chaque bloc (rang = suivant de TOUTES les versions écrites, `correctionsCoursDonnees.ts::ciblesEcrites` : un ajout
+  supprimé ne prête jamais son rang ni son historique) ; paragraphe ajouté marqué « ajouté par vous », modifiable,
+  « Supprimer » (confirmation, `valeur: null`) ; « Masquer ce bloc » (confirmation, `'oui'`) → bande hachurée « Masqué pour
+  les élèves. Le texte est gardé. » + « Afficher ce bloc » (`valeur: null`). Figures, tableaux, vidéos, ateliers, exercices :
+  « ne change pas ici ».
+- **Historique** (`HoteCorrection::PanneauHistorique`, `<dialog>` à droite, plein écran sur téléphone) : versions
+  (`historiqueCible`, date, « vous »), « Montrer les changements » / « Texte seul » (`differences` mot à mot), « Revenir à cette
+  version », « Revenir au texte d'origine » (`valeur: null`, l'historique reste), ajout : « Supprimer ce paragraphe ».
+- **Téléphone** (< 760 px) : éditeur plein écran (Annuler / titre / Enregistrer en haut, Modifier / Aperçu, « n conseils »,
+  barre au-dessus du clavier par `visualViewport`), boîtes en feuille du bas (touches 4 par ligne, 52 px), bandeau réduit.
+- **Vérifications** : `node scripts/verif-corrections/lancer-editeur.mjs` (modèle et lisibilité : aller-retour
+  `serialiser(analyser(t)) === t` sur TOUTES les cibles modifiables de TOUS les chapitres, gras, formule, lien, différences,
+  compteur) ; Playwright `scripts/verif-corrections/verif-editeur.mjs <build de test> [captures]` (build
+  `NODE_ENV=development vite build --mode test`, faux client avec profil administrateur et session « stockée »
+  `math-belgium-auth` ; PAS d'heure figée : le faux client date les versions par `new Date()`).

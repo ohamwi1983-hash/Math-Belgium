@@ -1,6 +1,6 @@
 import type { Block } from '../../content/types'
-import { RichText } from '../Math'
 import { Illustration } from '../illustrations/Illustration'
+import { TexteCorrigeable } from '../correction/accroche'
 
 /** Callout "Rappel" — neutre, liste à puces de rappels de théorie. */
 export function Rappel({ block }: { block: Extract<Block, { kind: 'rappel' }> }) {
@@ -10,7 +10,7 @@ export function Rappel({ block }: { block: Extract<Block, { kind: 'rappel' }> })
       <ul className="plain" style={{ marginBottom: 0 }}>
         {block.items.map((item, i) => (
           <li key={i}>
-            <RichText text={item} />
+            <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
           </li>
         ))}
       </ul>
@@ -26,7 +26,7 @@ export function Methode({ block }: { block: Extract<Block, { kind: 'methode' }> 
       <ol>
         {block.items.map((item, i) => (
           <li key={i}>
-            <RichText text={item} />
+            <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
           </li>
         ))}
       </ol>
@@ -42,13 +42,13 @@ export function Attention({ block }: { block: Extract<Block, { kind: 'attention'
         <span className="icon">⚠</span> {block.label ?? 'Attention'}
       </p>
       <p>
-        <RichText text={block.text} />
+        <TexteCorrigeable text={block.text} objet={block} champ="text" />
       </p>
       {block.items && (
         <ul>
           {block.items.map((item, i) => (
             <li key={i}>
-              <RichText text={item} />
+              <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
             </li>
           ))}
         </ul>
@@ -65,13 +65,13 @@ export function Astuce({ block }: { block: Extract<Block, { kind: 'astuce' }> })
         <span className="icon">💡</span> {block.label ?? 'Astuce'}
       </p>
       <p>
-        <RichText text={block.text} />
+        <TexteCorrigeable text={block.text} objet={block} champ="text" />
       </p>
       {block.items && (
         <ul>
           {block.items.map((item, i) => (
             <li key={i}>
-              <RichText text={item} />
+              <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
             </li>
           ))}
         </ul>
@@ -86,7 +86,7 @@ export function PiegeClassique({ block }: { block: Extract<Block, { kind: 'piege
     <div className="callout callout-piege">
       <p className="callout-label">{block.label ?? 'Piège classique'}</p>
       <p>
-        <RichText text={block.text} />
+        <TexteCorrigeable text={block.text} objet={block} champ="text" />
       </p>
     </div>
   )
@@ -98,7 +98,7 @@ export function Intuition({ block }: { block: Extract<Block, { kind: 'intuition'
     <div className="callout callout-intuition">
       <p className="callout-label">{block.label ?? 'Intuition'}</p>
       <p>
-        <RichText text={block.text} />
+        <TexteCorrigeable text={block.text} objet={block} champ="text" />
       </p>
     </div>
   )
@@ -132,7 +132,7 @@ export function Historique({ block }: { block: Extract<Block, { kind: 'historiqu
           <div className="historique-text">
             <p className="historique-titre">{block.titre}</p>
             <p>
-              <RichText text={block.text} />
+              <TexteCorrigeable text={block.text} objet={block} champ="text" />
             </p>
           </div>
         </div>
@@ -168,7 +168,7 @@ export function Application({ block }: { block: Extract<Block, { kind: 'applicat
           <div className="application-text">
             <p className="application-titre">{block.titre}</p>
             <p>
-              <RichText text={block.text} />
+              <TexteCorrigeable text={block.text} objet={block} champ="text" />
             </p>
             <ul className="application-domaines">
               {block.domaines.map((domaine, i) => (
@@ -197,7 +197,7 @@ export function Definition({ block }: { block: Extract<Block, { kind: 'definitio
       <p className="callout-label">{block.label ?? 'Définitions'}</p>
       {block.items.map((item, i) => (
         <p key={i}>
-          <RichText text={item} />
+          <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
         </p>
       ))}
     </div>

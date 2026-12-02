@@ -11,6 +11,7 @@ import { OperationChain } from './OperationChain'
 import { InteractiveWidget } from './InteractiveWidget'
 import { TablePhi } from '../TablePhi'
 import { PorteeMots, SansMotsDuCours } from '../motsDuCoursContexte'
+import { TexteCorrigeable } from '../correction/accroche'
 
 /** Blocs où aucun mot du cours n'est souligné (titres, tableaux, figures, cartes, widgets). */
 const SANS_MOTS = new Set<Block['kind']>(['subheading', 'featureTable', 'signTable', 'illustration', 'illustrationGroup', 'operationChain', 'tablePhi', 'atelier', 'entrainement', 'video'])
@@ -42,7 +43,7 @@ function BlocContenu({ block, enTiroir }: { block: Block; enTiroir?: boolean }) 
     case 'para':
       return (
         <p>
-          <RichText text={block.text} />
+          <TexteCorrigeable text={block.text} objet={block} champ="text" />
         </p>
       )
     case 'subheading':
@@ -56,7 +57,7 @@ function BlocContenu({ block, enTiroir }: { block: Block; enTiroir?: boolean }) 
         <ul className="plain">
           {block.items.map((item, i) => (
             <li key={i}>
-              <RichText text={item} />
+              <TexteCorrigeable text={item} objet={block} champ={`items/${i}`} />
             </li>
           ))}
         </ul>
