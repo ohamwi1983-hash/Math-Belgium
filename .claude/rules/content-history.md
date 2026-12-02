@@ -7732,3 +7732,32 @@ Nouveaux exemples (badges) à reprendre dans `ENONCES_DEMONSTRATION` par R4. Mot
 angle inscrit, demi-corde, étirement, compression, retournement, translation, oscilloscope, arc de cercle, secteur
 circulaire (forme), proportionnel. Piège retrouvé : la `caption` d'un `featureTable` est en texte BRUT (des `$r$`
 s'affichaient tels quels) ; seules les légendes d'illustrations passent par `RichText`.
+
+**Rédaction R3 — points 10 et 11 (02/12/2026, branche `c56-r3`, fichier `partie-modeliser.ts`)**. Point 10 (synthèse 10,
+exploration 10, exercices 17, 18, 21, 22, 23), blocs AJOUTÉS sans toucher aux blocs copiés de la 4h : après l'attention
+« arcsin », sous-titre « Vitesse angulaire, fréquence et phase à l'origine » (mouvement circulaire uniforme, mouvement
+harmonique, `definition` : |ω| vitesse angulaire, T = 2π/|ω|, f = 1/T en hertz, ω = 2πf, φ = phase à l'origine, Φ en
+secondes ; `attention` « un mot, deux sens » : le « déphasage » du manuel −φ/ω est notre décalage horizontal Φ),
+`exempleLibre` « la grande roue du forain » (40 tours/h → 4°/s = π/45 rad/s, T = 90 s, f = 1/90 Hz, tableau t → hauteur
+25 ; 28,29 ; 32,5 ; 25 ; 2,5 ; 25, f(t) = 15 sin(πt/45 + π/6) + 17,5, Φ = −7,5 s, `circleDiagram` + `curvePlot`), exemples
+« position de départ non donnée — on la choisit » (ex. 17) et « un modèle écrit avec un cosinus » (ex. 21, −cos u =
+sin(u − π/2) justifié par l'imparité et sin(π/2 − u) = cos u) ; après les deux ateliers, sous-titre « Températures et durée
+du jour », exemple « température sur une journée — le sens de variation choisit » (ex. 22 b, 27,07 °C ; 22 a et c en un
+paragraphe : −7,07 °C, 2,00 °C), exemple « le jour le plus long à Juneau (Alaska) » (A = 5,95 h, b ≈ 12,33 h, φ ≈ −1,373,
+Φ ≈ 79,75), `exempleLibre` « des relevés réels : les nuits à Uccle » (max en juillet : φ = −2π/3, modèle exact 0,6 / 7,1 /
+13,6 / 7,1 contre 0,7 / 4,8 / 13,6 / 7,6 — écart d'avril : montée 5 mois, descente 7 ; écart au plan : maximum placé en
+juillet comme la méthode du point, au lieu du modèle « m − 4,5 » proposé). 4e carte « Teste-toi » (40 tours/h) et 3e ligne
+d'`essentiel`. Point 11 entier (texte provisoire retiré) : `essentiel`, `enTroisPhrases`, 3 cartes ; son (pression,
+diapason, `definition` T / f / λ = 344·T, attention T ≠ λ, intuition de l'orage 344 · 3 = 1032 m, DJ, exemple « deux sons
+purs » 100 Hz / 200 Hz, λ 3,44 / 1,72 m, p(t) = A sin(400πt) — figure en ms) ; tension et courant (oscilloscope,
+oscillogramme, exemple « lire un oscillogramme » : **fig. 54 relue** a = 2 V, sommets en 0,3 et 2,7 ms, T = 2,4 ms,
+ω = 5π/6 rad/ms, φ = π/4, U(0) = √2 ; exemple « un courant de 50 hertz » : **fig. 55 relue** I_max = 4, i(0) = 4, φ = π/2) ;
+marée (basse mer, pleine mer, marnage, `definition` de la règle et de l'heure-marée, `exempleLibre` : tableau 2,25 →
+11,30 m, remarque 11 h 17 / 11 h 16, modèle 4,525 sin(πt/6 − π/2) + 6,775 en heures-marée, tableau règle / modèle, figure
+courbe + ligne brisée). Recap : phrase de physique ajoutée à la puce du point 10, puce « Son, courant, marées » ;
+formulaire : groupe « Ondes et marées ». Nombres : `scratchpad/c56-trigo/r3/calculs-r3.py`. Aucune équation ni inéquation :
+seulement des valeurs du modèle. Formules longues coupées en plusieurs `$…$` (aux ⟺ / ⟹ ou avant un second « = »),
+y compris dans 11 étapes copiées de la 4h (elles défilaient dans leur cadre à 390 px). Figures : aucune étiquette de
+graduation sous une courbe (son en cosinus, « 1 » et « 2 » non écrits sur l'oscillogramme, « ±4 » non écrits sur le
+courant), vérifiées iPhone 13 / 1 280 px, clair / sombre. À faire par R4 : mots du cours de ces points au lexique ; `pasDans` de « angle aigu »
+pour « son aigu » (la forme « aigu » est repérée).
