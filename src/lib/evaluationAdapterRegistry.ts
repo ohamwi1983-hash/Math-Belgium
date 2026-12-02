@@ -817,6 +817,28 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen19'] = versionPapier(adaptateur56gen19) as 
 //   56gen43–56gen50 (nouveaux, chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un
 //   bloc par chantier.⟩
 
+/** 5e (6h) — « Fonctions trigonométriques », copies enrichies 56gen29–56gen37 (chantier D1, 02/12/2026) : adaptateurs
+ * COPIÉS dans `5e-6h/generateurs56/`. */
+import { adaptateurEvaluation56gen29 as adaptateur56gen29 } from '../entrainement/5e-6h/generateurs56/archimedePi/exportEvaluation56'
+import { adaptateurEvaluation56gen30 as adaptateur56gen30 } from '../entrainement/5e-6h/generateurs56/arcsSecteurs/exportEvaluation56'
+import { adaptateurEvaluation56gen31 as adaptateur56gen31 } from '../entrainement/5e-6h/generateurs56/polygonesArcsSecteurs/exportEvaluation56'
+import { adaptateurEvaluation56gen32 as adaptateur56gen32 } from '../entrainement/5e-6h/generateurs56/geometrieCercle/exportEvaluation56'
+import { adaptateurEvaluation56gen33 as adaptateur56gen33 } from '../entrainement/5e-6h/generateurs56/anglesRadians/exportEvaluation56'
+import { adaptateurEvaluation56gen34 as adaptateur56gen34 } from '../entrainement/5e-6h/generateurs56/parametresSinusoide/exportEvaluation56'
+import { adaptateurEvaluation56gen35 as adaptateur56gen35 } from '../entrainement/5e-6h/generateurs56/sinusoidePoints/exportEvaluation56'
+import { adaptateurEvaluation56gen36 as adaptateur56gen36 } from '../entrainement/5e-6h/generateurs56/parametresSinusoideGraphique/exportEvaluation56'
+import { adaptateurEvaluation56gen37 as adaptateur56gen37 } from '../entrainement/5e-6h/generateurs56/associerCourbes/exportEvaluation56'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen29'] = versionPapier(adaptateur56gen29) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen30'] = versionPapier(adaptateur56gen30) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen31'] = versionPapier(adaptateur56gen31) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen32'] = versionPapier(adaptateur56gen32) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen33'] = versionPapier(adaptateur56gen33) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen34'] = versionPapier(adaptateur56gen34) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen35'] = versionPapier(adaptateur56gen35) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen36'] = versionPapier(adaptateur56gen36) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen37'] = versionPapier(adaptateur56gen37) as unknown as AdaptateurFeuilleExercices<never>
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

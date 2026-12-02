@@ -150,6 +150,7 @@ export type IdGenerateurPilote =
   | '56gen20' | '56gen21' | '56gen22'
   | '56gen23' | '56gen24' | '56gen25' | '56gen26' | '56gen27' | '56gen28'
   | '56gen14' | '56gen15' | '56gen16' | '56gen17' | '56gen18' | '56gen19'
+  | '56gen29' | '56gen30' | '56gen31' | '56gen32' | '56gen33' | '56gen34' | '56gen35' | '56gen36' | '56gen37'
   // ⟨5e (6h) « Fonctions trigonométriques » : réservé — `| '56gen29' … | '56gen42'` (chantier D, une ligne) puis
   //   `| '56gen43' … | '56gen50'` (chantier E, une ligne).⟩
 

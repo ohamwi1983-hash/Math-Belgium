@@ -1259,3 +1259,13 @@ REGROUPEMENTS["56gen18"] = {
   ],
 };
 REGROUPEMENTS["56gen19"] = simple(String.raw`Écris (?<ligne>${M}) sans valeur absolue\.`, "Écris chaque expression sans valeur absolue.");
+// 5e (6h), « Fonctions trigonométriques », copies 56gen29–56gen37 (chantier D1, 02/12/2026) : énoncés d'origine
+// inchangés, donc mêmes découpes que la 4h ; les variantes ajoutées ont leurs propres phrases (non regroupées si le
+// motif ne les reconnaît pas — chaque exercice garde alors son énoncé complet).
+REGROUPEMENTS["56gen30"] = REGROUPEMENTS["5gen6"];
+REGROUPEMENTS["56gen32"] = REGROUPEMENTS["5gen12"];
+REGROUPEMENTS["56gen33"] = REGROUPEMENTS["5gen51"];
+REGROUPEMENTS["56gen34"] = REGROUPEMENTS["5gen8"];
+REGROUPEMENTS["56gen35"] = REGROUPEMENTS["5gen52"];
+REGROUPEMENTS["56gen36"] = REGROUPEMENTS["5gen9"];
+REGROUPEMENTS["56gen37"] = REGROUPEMENTS["5gen53"];

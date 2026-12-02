@@ -530,15 +530,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // cartes du chapitre s'ouvrent dès maintenant. Le chantier D remplace CHAQUE ligne par sa copie
   // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
   // 56gen29 ← 5gen56, 56gen30 ← 5gen6, … (plan : .claude/rules/content-history.md, « 5e (6h), Fonctions trigonométriques »).
-  '56gen29': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen56').then((m) => ({ default: m.App5gen56 }))), // ⟨alias provisoire : copie 5gen56⟩
-  '56gen30': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen6').then((m) => ({ default: m.App5gen6 }))), // ⟨alias provisoire : copie 5gen6⟩
-  '56gen31': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen7').then((m) => ({ default: m.App5gen7 }))), // ⟨alias provisoire : copie 5gen7⟩
-  '56gen32': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen12').then((m) => ({ default: m.App5gen12 }))), // ⟨alias provisoire : copie 5gen12⟩
-  '56gen33': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen51').then((m) => ({ default: m.App5gen51 }))), // ⟨alias provisoire : copie 5gen51⟩
-  '56gen34': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen8').then((m) => ({ default: m.App5gen8 }))), // ⟨alias provisoire : copie 5gen8⟩
-  '56gen35': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen52').then((m) => ({ default: m.App5gen52 }))), // ⟨alias provisoire : copie 5gen52⟩
-  '56gen36': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen9').then((m) => ({ default: m.App5gen9 }))), // ⟨alias provisoire : copie 5gen9⟩
-  '56gen37': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen53').then((m) => ({ default: m.App5gen53 }))), // ⟨alias provisoire : copie 5gen53⟩
+  '56gen29': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen29').then((m) => ({ default: m.App56gen29 }))), // copie enrichie de 5gen56 (chantier D1)
+  '56gen30': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen30').then((m) => ({ default: m.App56gen30 }))), // copie enrichie de 5gen6 (chantier D1)
+  '56gen31': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen31').then((m) => ({ default: m.App56gen31 }))), // copie enrichie de 5gen7 (chantier D1)
+  '56gen32': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen32').then((m) => ({ default: m.App56gen32 }))), // copie enrichie de 5gen12 (chantier D1)
+  '56gen33': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen33').then((m) => ({ default: m.App56gen33 }))), // copie enrichie de 5gen51 (chantier D1)
+  '56gen34': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen34').then((m) => ({ default: m.App56gen34 }))), // copie enrichie de 5gen8 (chantier D1)
+  '56gen35': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen35').then((m) => ({ default: m.App56gen35 }))), // copie enrichie de 5gen52 (chantier D1)
+  '56gen36': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen36').then((m) => ({ default: m.App56gen36 }))), // copie enrichie de 5gen9 (chantier D1)
+  '56gen37': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen37').then((m) => ({ default: m.App56gen37 }))), // copie enrichie de 5gen53 (chantier D1)
   '56gen38': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen54').then((m) => ({ default: m.App5gen54 }))), // ⟨alias provisoire : copie 5gen54⟩
   '56gen39': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen13').then((m) => ({ default: m.App5gen13 }))), // ⟨alias provisoire : copie 5gen13⟩
   '56gen40': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen50').then((m) => ({ default: m.App5gen50 }))), // ⟨alias provisoire : copie 5gen50⟩

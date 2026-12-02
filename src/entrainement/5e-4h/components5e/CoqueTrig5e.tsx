@@ -35,6 +35,8 @@ export interface ContexteEcranTrig<E> {
 interface Props<E> {
   titre: string;
   sousTitre: string;
+  /** Sur-titre (défaut : « 5e — Entraînement ») : copies 5e (6h) « 5e (6h) — Entraînement » (absent : rien ne change). */
+  eyebrow?: string;
   /** Nom du crochet de débogage (`window.__debug5gen50`…). */
   idDebug: string;
   catalogue: { id: string; label: string }[];
@@ -133,7 +135,7 @@ export function CoqueTrig5e<E>(props: Props<E>) {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <p className="app-eyebrow">5e — Entraînement</p>
+        <p className="app-eyebrow">{props.eyebrow ?? "5e — Entraînement"}</p>
         <h1 className="app-title">{props.titre}</h1>
         <p className="app-subtitle">{props.sousTitre}</p>
         <SelecteurVarianteDev options={props.catalogue} onGenerer={(id) => recommencer(props.genererVariante(id))} />
