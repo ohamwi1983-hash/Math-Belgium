@@ -1,4 +1,7 @@
+import { adaptateurMixte } from "../../commun56/adaptateurMixte";
 import { adaptateurEvaluationArchimedePi } from "./exportEvaluation";
+import { adaptateurTableur, estTableur } from "./tableur56";
 
-/** Adaptateur papier de 56gen29 (copie de 5gen56) : celui de la copie, tirage libre, indices et `?code=` inchangés. */
-export const adaptateurEvaluation56gen29 = adaptateurEvaluationArchimedePi;
+/** Adaptateur papier de 56gen29 : celui de la copie de 5gen56 pour ses variantes (tirage libre, indices,
+ * `?code=` inchangés), puis « démarche du tableur » en fin de catalogue. */
+export const adaptateurEvaluation56gen29 = adaptateurMixte(adaptateurEvaluationArchimedePi, adaptateurTableur, estTableur);

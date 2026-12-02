@@ -158,7 +158,8 @@ export const sectionsArcs: ChapterSection[] = [
           "Refais la démarche d'Archimède avec un carré, un hexagone ou un autre polygone régulier. " +
           "Calcule le demi-angle au centre α. Calcule ensuite les côtés 2r sin α et 2r tan α des polygones inscrit et circonscrit. " +
           "Écris l'encadrement n sin α ≤ π ≤ n tan α. " +
-          "Double ensuite le nombre de côtés jusqu'à la précision demandée (calculatrice en mode degré).",
+          "Double ensuite le nombre de côtés jusqu'à la précision demandée (calculatrice en mode degré). " +
+          "Autre version : comme un tableur, double de 6 à 96 côtés avec α = π/n en radians, puis compare avec l'encadrement d'Archimède.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 29. Encadrer π comme Archimède »',
@@ -347,7 +348,9 @@ export const sectionsArcs: ChapterSection[] = [
         description: [
           'Un secteur est décrit par cinq grandeurs : rayon, angle en degrés, angle en ' +
             'radians, longueur d\'arc s et aire. Deux sont données : retrouve les trois ' +
-            'autres. Ou convertis une mesure d\'angle entre degrés et radians.',
+            'autres. Ou convertis une mesure d\'angle entre degrés et radians. ' +
+            'Avec un angle en degrés, calcule l\'arc et l\'aire sans convertir : prends la fraction θ/360° du cercle. ' +
+            'Ou partage un cercle en n arcs égaux.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 30. Arcs et secteurs »',
@@ -553,7 +556,8 @@ export const sectionsArcs: ChapterSection[] = [
         description: [
           "Un cercle de rayon r porte n points régulièrement espacés : ce sont les sommets d'un polygone régulier inscrit. " +
           "Calcule la circonférence et l'aire du disque. " +
-          "Puis calcule la longueur d'un arc et l'aire d'un secteur qui couvrent un ou plusieurs côtés. Écris chacun comme une fraction du cercle complet.",
+          "Puis calcule la longueur d'un arc et l'aire d'un secteur qui couvrent un ou plusieurs côtés. Écris chacun comme une fraction du cercle complet. " +
+          "Avec un octogone, un décagone ou un dodécagone : calcule aussi l'aire d'un triangle AOB et ce qui reste du disque hors du polygone.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 31. Polygones, arcs et secteurs »',
@@ -911,7 +915,8 @@ export const sectionsArcs: ChapterSection[] = [
           "L'aire balayée par un essuie-glace : différence de deux secteurs. " +
           "Un segment circulaire : angle au centre par la loi des cosinus, puis secteur − triangle. " +
           "Une lentille : aire commune à deux disques qui partagent une corde. " +
-          "Calcule l'angle au centre, puis les aires.",
+          "Calcule l'angle au centre, puis les aires. " +
+          "Deux problèmes du manuel en plus : une zone de jeux en secteur (convient-elle ?) et le périmètre d'un fragment de plat.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 32. Problèmes de géométrie du cercle »',

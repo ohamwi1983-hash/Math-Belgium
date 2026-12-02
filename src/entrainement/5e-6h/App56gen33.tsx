@@ -1,4 +1,8 @@
 // Copie 5e (6h) de `5e-4h/App5gen51.tsx` (56gen33 ← 5gen51, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
+import { CATALOGUE_PRINCIPALE, DEFINITION_PRINCIPALE, estPrincipale, genererPrincipale } from "./generateurs56/anglesRadians/principale56";
+import type { ExercicePrincipale, PhasePrincipale } from "./generateurs56/anglesRadians/principale56";
 import type { ReactNode } from "react";
 import type { ExerciceAnglesRadians, Quadrant } from "./generateurs56/anglesRadians/moteur/modeleAnglesRadians";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceAnglesRadians } from "./generateurs56/anglesRadians";
@@ -45,15 +49,17 @@ const RACCOURCIS = [
   { libelle: "√", mode: "ajoute" as const, texte: "√" },
 ];
 
-export function App56gen33() {
+export function App56gen33Ancienne({ premier, controle }: PropsAncienne<ExerciceAnglesRadians> = {}) {
   return (
     <CoqueTrig5e<ExerciceAnglesRadians>
       titre="Angles en radians sur le cercle"
       sousTitre="Fonctions trigonométriques"
       eyebrow="5e (6h) — Entraînement"
       idDebug="__debug56gen33"
-      catalogue={CATALOGUE_VARIANTES}
-      exerciceInitial={exerciceInitial}
+      catalogue={controle?.catalogue ?? CATALOGUE_VARIANTES}
+      auNouvelExercice={controle ? () => (controle.suivant(), true) : undefined}
+      auChoixVariante={controle ? (id) => (controle.variante(id), true) : undefined}
+      exerciceInitial={() => premier ?? exerciceInitial()}
       genererLibre={genererExerciceAnglesRadians}
       genererVariante={construireAvecVariante}
       nombreEcrans={() => 4}
@@ -140,6 +146,34 @@ export function App56gen33() {
           />
         );
       }}
+    />
+  );
+}
+
+// --- 5e (6h) : variante « mesure principale » ajoutée en fin de catalogue (chantier D1) -----------------
+const CATALOGUE_56GEN33 = [...CATALOGUE_VARIANTES, ...CATALOGUE_PRINCIPALE];
+
+/** Tirage de l'appli : « mesure principale » une fois sur trois, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen33Libre(): ExerciceAnglesRadians | ExercicePrincipale {
+  return Math.random() < 1 / 3 ? genererPrincipale() : genererExerciceAnglesRadians();
+}
+
+export function variante56gen33(id: string): ExerciceAnglesRadians | ExercicePrincipale {
+  return id === "principale" ? genererPrincipale() : construireAvecVariante(id);
+}
+
+export function App56gen33() {
+  return (
+    <AppMixte56<ExerciceAnglesRadians, ExercicePrincipale, PhasePrincipale>
+      catalogue={CATALOGUE_56GEN33}
+      genererLibreAdaptateur={genererExerciceAnglesRadians}
+      genererLibre={genererExercice56gen33Libre}
+      genererVariante={variante56gen33}
+      estNouvelle={estPrincipale}
+      genererLibreNouvelle={genererPrincipale}
+      rendreAncienne={(p) => <App56gen33Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen33", titre: "Angles en radians sur le cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_PRINCIPALE, largeurFigure: 300 }}
     />
   );
 }

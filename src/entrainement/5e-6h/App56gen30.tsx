@@ -1,4 +1,8 @@
 // Copie 5e (6h) de `5e-4h/App5gen6.tsx` (56gen30 ← 5gen6, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import { CATALOGUE_DEGRES, DEFINITION_DEGRES, estDegres, genererDegres, genererPartage } from "./generateurs56/arcsSecteurs/degres56";
+import type { ExerciceDegres, PhaseDegres } from "./generateurs56/arcsSecteurs/degres56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ExerciceArcSecteur, QuantiteArcSecteur } from "../5e-4h/core5e/arcsSecteurs.types";
@@ -103,8 +107,8 @@ interface TransitionEnAttente {
   revele: boolean;
 }
 
-export function App56gen30() {
-  const [etat, setEtat] = useState<EtatSessionArcSecteur>(sessionInitiale);
+export function App56gen30Ancienne({ premier, controle }: PropsAncienne<ExerciceArcSecteur> = {}) {
+  const [etat, setEtat] = useState<EtatSessionArcSecteur>(() => (premier ? demarrerSessionArcSecteur(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   const [enAttente, setEnAttente] = useState<TransitionEnAttente | null>(null);
   /** Consultation en lecture seule des quantités déjà closes (puces cliquables de
    * `ProgressionPuces`, mode "deuxVersTrois" uniquement — le mode "conversion" n'a qu'un seul écran,
@@ -157,6 +161,10 @@ export function App56gen30() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setNumeroExercice((n) => n + 1);
       setHistorique([]);
@@ -169,6 +177,10 @@ export function App56gen30() {
   }
 
   function forcerVariante(id: string) {
+    if (controle) {
+      controle.variante(id);
+      return;
+    }
     setEnAttente(null);
     setHistorique([]);
     setAideUtiliseeParPhase({});
@@ -208,7 +220,7 @@ export function App56gen30() {
           onSegmentClick={(index) => setFicheOuverteIndex(index)}
         />
       </header>
-      <SelecteurVarianteDev options={OPTIONS_MODE} onGenerer={forcerVariante} />
+      <SelecteurVarianteDev options={controle?.catalogue ?? OPTIONS_MODE} onGenerer={forcerVariante} />
       <main className="card">
         <div className="card-body">
           <EnTeteExercice
@@ -260,5 +272,34 @@ export function App56gen30() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : variantes « en degrés » et « cercle partagé en n arcs » ajoutées en fin de catalogue (chantier D1) ---
+const CATALOGUE_56GEN30 = [...CATALOGUE_VARIANTES_ARC_SECTEUR, ...CATALOGUE_DEGRES];
+
+/** Tirage de l'appli : une variante ajoutée une fois sur trois, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen30Libre(): ExerciceArcSecteur | ExerciceDegres {
+  const x = Math.random();
+  return x < 1 / 6 ? genererDegres() : x < 1 / 3 ? genererPartage() : genererExerciceArcSecteur();
+}
+
+export function variante56gen30(id: string): ExerciceArcSecteur | ExerciceDegres {
+  return id === "degres" ? genererDegres() : id === "partage" ? genererPartage() : genererArcSecteurAvecVariante(id);
+}
+
+export function App56gen30() {
+  return (
+    <AppMixte56<ExerciceArcSecteur, ExerciceDegres, PhaseDegres>
+      catalogue={CATALOGUE_56GEN30}
+      genererLibreAdaptateur={genererExerciceArcSecteur}
+      genererLibre={genererExercice56gen30Libre}
+      genererVariante={variante56gen30}
+      estNouvelle={estDegres}
+      genererLibreNouvelle={() => (Math.random() < 0.5 ? genererDegres() : genererPartage())}
+      rendreAncienne={(p) => <App56gen30Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen30", titre: "Arcs et secteurs", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_DEGRES }}
+    />
   );
 }

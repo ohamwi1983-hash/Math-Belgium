@@ -1,4 +1,9 @@
 // Copie 5e (6h) de `5e-4h/App5gen12.tsx` (56gen32 ← 5gen12, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import type { ExerciceGeometrieCercle } from "../5e-4h/core5e/geometrieCercle.types";
+import { CATALOGUE_CONTEXTES56, DEFINITION_CONTEXTES56, estContexte56, genererFragmentPlat, genererTerrainJeu } from "./generateurs56/geometrieCercle/contextes56";
+import type { ExerciceContexte56, PhaseContexte56 } from "./generateurs56/geometrieCercle/contextes56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
 import { useState } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_SCENARIOS, construireAvecScenarioId, genererExerciceGeometrieCercle } from "./generateurs56/geometrieCercle";
@@ -90,8 +95,8 @@ function calculerSegmentsProgression(
   });
 }
 
-export function App56gen32() {
-  const [etat, setEtat] = useState<EtatSessionGeometrieCercle>(sessionInitiale);
+export function App56gen32Ancienne({ premier, controle }: PropsAncienne<ExerciceGeometrieCercle> = {}) {
+  const [etat, setEtat] = useState<EtatSessionGeometrieCercle>(() => (premier ? demarrerSessionGeometrieCercle(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   /** Numéro d'exercice — fait partie de la `key` du champ : un nouvel exercice qui recommence par
    * la même phase remonte quand même le champ (saisie remise à zéro). */
   const [numeroExercice, setNumeroExercice] = useState(0);
@@ -139,6 +144,10 @@ export function App56gen32() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setNumeroExercice((n) => n + 1);
       setHistorique([]);
@@ -150,6 +159,10 @@ export function App56gen32() {
   }
 
   function forcerVariante(id: string) {
+    if (controle) {
+      controle.variante(id);
+      return;
+    }
     setEnAttente(null);
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
@@ -185,7 +198,7 @@ export function App56gen32() {
         <p className="app-subtitle">Fonctions trigonométriques</p>
         <ProgressionPuces segments={calculerSegmentsProgression(etat, aideUtiliseeParPhase)} onSegmentClick={(index) => setFicheOuverteIndex(index)} />
       </header>
-      <SelecteurVarianteDev options={CATALOGUE_SCENARIOS} onGenerer={forcerVariante} />
+      <SelecteurVarianteDev options={controle?.catalogue ?? CATALOGUE_SCENARIOS} onGenerer={forcerVariante} />
       <main className="card">
         <div className="card-body">
           <RecapitulatifPanel entrees={calculerRecapitulatifGeometrieCercle(etat)} />
@@ -210,5 +223,34 @@ export function App56gen32() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : contextes « terrain de jeu » et « fragment de plat » ajoutés en fin de catalogue (chantier D1) ---
+const CATALOGUE_56GEN32 = [...CATALOGUE_SCENARIOS, ...CATALOGUE_CONTEXTES56];
+
+/** Tirage de l'appli : un contexte ajouté deux fois sur cinq, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen32Libre(): ExerciceGeometrieCercle | ExerciceContexte56 {
+  const x = Math.random();
+  return x < 0.2 ? genererTerrainJeu() : x < 0.4 ? genererFragmentPlat() : genererExerciceGeometrieCercle();
+}
+
+export function variante56gen32(id: string): ExerciceGeometrieCercle | ExerciceContexte56 {
+  return id === "terrainJeu" ? genererTerrainJeu() : id === "fragmentPlat" ? genererFragmentPlat() : construireAvecScenarioId(id as ScenarioGeometrieCercle);
+}
+
+export function App56gen32() {
+  return (
+    <AppMixte56<ExerciceGeometrieCercle, ExerciceContexte56, PhaseContexte56>
+      catalogue={CATALOGUE_56GEN32}
+      genererLibreAdaptateur={genererExerciceGeometrieCercle}
+      genererLibre={genererExercice56gen32Libre}
+      genererVariante={variante56gen32}
+      estNouvelle={estContexte56}
+      genererLibreNouvelle={() => (Math.random() < 0.5 ? genererTerrainJeu() : genererFragmentPlat())}
+      rendreAncienne={(p) => <App56gen32Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen32", titre: "Problèmes de géométrie du cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_CONTEXTES56, largeurFigure: 330 }}
+    />
   );
 }

@@ -147,7 +147,8 @@ export const sectionsCercleFonctions: ChapterSection[] = [
           "On te donne un angle en radians (17π⁄6, −5π⁄4, 7π⁄2…). " +
           "Ramène-le dans [0 ; 2π[ et place son point image dans le bon quadrant (le bon quart du cercle). " +
           "Lis ensuite les valeurs exactes de cos et sin sur le cercle quadrillé. " +
-          "Enfin, calcule tan, ou dis pourquoi elle n'existe pas.",
+          "Enfin, calcule tan, ou dis pourquoi elle n'existe pas. " +
+          "Autre version : l'angle est donné en radians ou en degrés. Donne sa mesure principale dans ]−π ; π], puis lis tan sur la tangente au cercle.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 33. Angles en radians sur le cercle »',

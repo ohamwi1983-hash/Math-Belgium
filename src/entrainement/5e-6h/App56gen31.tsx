@@ -1,4 +1,8 @@
 // Copie 5e (6h) de `5e-4h/App5gen7.tsx` (56gen31 ← 5gen7, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import { CATALOGUE_INSCRIT, DEFINITION_INSCRIT, estInscrit, genererInscrit } from "./generateurs56/polygonesArcsSecteurs/inscrit56";
+import type { ExerciceInscrit, PhaseInscrit } from "./generateurs56/polygonesArcsSecteurs/inscrit56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ExercicePolygonesArcsSecteurs } from "../5e-4h/core5e/polygonesArcsSecteurs.types";
@@ -171,8 +175,8 @@ interface TransitionEnAttente {
   revele: boolean;
 }
 
-export function App56gen31() {
-  const [etat, setEtat] = useState<EtatSessionPolygonesArcsSecteurs>(sessionInitiale);
+export function App56gen31Ancienne({ premier, controle }: PropsAncienne<ExercicePolygonesArcsSecteurs> = {}) {
+  const [etat, setEtat] = useState<EtatSessionPolygonesArcsSecteurs>(() => (premier ? demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   const [enAttente, setEnAttente] = useState<TransitionEnAttente | null>(null);
   /** Consultation en lecture seule des écrans déjà clos (puces cliquables de `ProgressionPuces`) —
    * tenu ICI, à part de `EtatSessionPolygonesArcsSecteurs`, jamais dans le moteur. Remis à vide à
@@ -219,6 +223,10 @@ export function App56gen31() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setHistorique([]);
       setAideUtiliseeParPhase({});
@@ -230,6 +238,10 @@ export function App56gen31() {
   }
 
   function forcerVariante(id: string) {
+    if (controle) {
+      controle.variante(id);
+      return;
+    }
     setEnAttente(null);
     setHistorique([]);
     setAideUtiliseeParPhase({});
@@ -269,7 +281,7 @@ export function App56gen31() {
           onSegmentClick={(index) => setFicheOuverteIndex(index)}
         />
       </header>
-      <SelecteurVarianteDev options={OPTIONS_PRESENCE} onGenerer={forcerVariante} />
+      <SelecteurVarianteDev options={controle?.catalogue ?? OPTIONS_PRESENCE} onGenerer={forcerVariante} />
       <main className="card">
         <div className="card-body">
           <EnTeteExercice consigneGenerale={consigneGenerale(exercice)} blocDonnees={null} />
@@ -313,5 +325,33 @@ export function App56gen31() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : variante « polygone inscrit et figure composée » ajoutée en fin de catalogue (chantier D1) ---
+const CATALOGUE_56GEN31 = [...CATALOGUE_VARIANTES_POLYGONES, ...CATALOGUE_INSCRIT];
+
+/** Tirage de l'appli : « polygone inscrit » une fois sur quatre, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen31Libre(): ExercicePolygonesArcsSecteurs | ExerciceInscrit {
+  return Math.random() < 0.25 ? genererInscrit() : genererExercicePolygonesArcsSecteurs();
+}
+
+export function variante56gen31(id: string): ExercicePolygonesArcsSecteurs | ExerciceInscrit {
+  return id === "inscrit" ? genererInscrit() : genererPolygonesAvecVariante(id);
+}
+
+export function App56gen31() {
+  return (
+    <AppMixte56<ExercicePolygonesArcsSecteurs, ExerciceInscrit, PhaseInscrit>
+      catalogue={CATALOGUE_56GEN31}
+      genererLibreAdaptateur={genererExercicePolygonesArcsSecteurs}
+      genererLibre={genererExercice56gen31Libre}
+      genererVariante={variante56gen31}
+      estNouvelle={estInscrit}
+      genererLibreNouvelle={genererInscrit}
+      rendreAncienne={(p) => <App56gen31Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen31", titre: "Polygones, arcs et secteurs", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_INSCRIT, largeurFigure: 260 }}
+    />
   );
 }

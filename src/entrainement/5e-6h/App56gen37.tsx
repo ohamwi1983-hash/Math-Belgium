@@ -1,4 +1,8 @@
 // Copie 5e (6h) de `5e-4h/App5gen53.tsx` (56gen37 ← 5gen53, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
+import { CATALOGUE_EQUIV, DEFINITION_EQUIV, estEquiv, genererEquiv } from "./generateurs56/associerCourbes/equivalentes56";
+import type { ExerciceEquiv, PhaseEquiv } from "./generateurs56/associerCourbes/equivalentes56";
 import type { ReactNode } from "react";
 import { NOMS, fenetre, type ExerciceAssocierCourbes } from "./generateurs56/associerCourbes/moteur/modeleAssocierCourbes";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceAssocierCourbes } from "./generateurs56/associerCourbes";
@@ -37,15 +41,17 @@ function courbe(e: ExerciceAssocierCourbes, k: number): ReactNode {
   );
 }
 
-export function App56gen37() {
+export function App56gen37Ancienne({ premier, controle }: PropsAncienne<ExerciceAssocierCourbes> = {}) {
   return (
     <CoqueTrig5e<ExerciceAssocierCourbes>
       titre="Associer formules et courbes"
       sousTitre="Fonctions trigonométriques"
       eyebrow="5e (6h) — Entraînement"
       idDebug="__debug56gen37"
-      catalogue={CATALOGUE_VARIANTES}
-      exerciceInitial={exerciceInitial}
+      catalogue={controle?.catalogue ?? CATALOGUE_VARIANTES}
+      auNouvelExercice={controle ? () => (controle.suivant(), true) : undefined}
+      auChoixVariante={controle ? (id) => (controle.variante(id), true) : undefined}
+      exerciceInitial={() => premier ?? exerciceInitial()}
       genererLibre={genererExerciceAssocierCourbes}
       genererVariante={construireAvecVariante}
       nombreEcrans={() => 4}
@@ -92,6 +98,34 @@ export function App56gen37() {
           }}
         />
       )}
+    />
+  );
+}
+
+// --- 5e (6h) : variante « expressions équivalentes » ajoutée en fin de catalogue (chantier D1) ----------
+const CATALOGUE_56GEN37 = [...CATALOGUE_VARIANTES, ...CATALOGUE_EQUIV];
+
+/** Tirage de l'appli : « expressions équivalentes » une fois sur quatre, sinon le tirage d'origine (celui
+ * de l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen37Libre(): ExerciceAssocierCourbes | ExerciceEquiv {
+  return Math.random() < 0.25 ? genererEquiv() : genererExerciceAssocierCourbes();
+}
+
+export function variante56gen37(id: string): ExerciceAssocierCourbes | ExerciceEquiv {
+  return id === "equivalentes" ? genererEquiv() : construireAvecVariante(id);
+}
+
+export function App56gen37() {
+  return (
+    <AppMixte56<ExerciceAssocierCourbes, ExerciceEquiv, PhaseEquiv>
+      catalogue={CATALOGUE_56GEN37}
+      genererLibreAdaptateur={genererExerciceAssocierCourbes}
+      genererLibre={genererExercice56gen37Libre}
+      genererVariante={variante56gen37}
+      estNouvelle={estEquiv}
+      genererLibreNouvelle={genererEquiv}
+      rendreAncienne={(p) => <App56gen37Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen37", titre: "Associer formules et courbes", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_EQUIV, largeurFigure: 360 }}
     />
   );
 }

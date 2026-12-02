@@ -11,5 +11,8 @@ import type { ExerciceSinusoidePoints } from "../../../5e-4h/moteur5e/modeleSinu
  * - pas de `calcul` : tout est exact.
  */
 export function profilSinusoidePoints(e: ExerciceSinusoidePoints): ProfilInstance {
+  const e56 = e as ExerciceSinusoidePoints & { cos56?: unknown; unites56?: boolean };
+  if (e56.cos56) return { casParticulier: null, forme: `cosinus-${e.A > 0 ? "pos" : "neg"}` };
+  if (e56.unites56) return { casParticulier: null, forme: `unites-${e.A > 0 ? "pos" : "neg"}` };
   return { casParticulier: null, forme: e.variante === "sansPi" ? `sansPi-${e.A > 0 ? "pos" : "neg"}` : e.variante };
 }

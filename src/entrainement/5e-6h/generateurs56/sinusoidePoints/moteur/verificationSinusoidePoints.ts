@@ -1,15 +1,12 @@
 // Copie 5e (6h) de `5e-4h/moteur5e/verificationSinusoidePoints.ts` (56gen35 ← 5gen52, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
 import { egal, sub, val, type Rat } from "../../../../5e-4h/moteur5e/trigExact";
 import { egaux, egauxModulo, estApprochee, lireNombreTrig, type DiagnosticSaisie, type LectureNombre } from "../../../../5e-4h/moteur5e/saisieTrig";
-import { Phi, T, cadre, memePoint, pointCle, pointsPeriode, pointsReport, quart, xColonne, type ExerciceSinusoidePoints, type PointPlace } from "../../../../5e-4h/moteur5e/modeleSinusoidePoints";
+import { Phi, T, cadre, memePoint, pointCle, quart, xColonne, type ExerciceSinusoidePoints, type PointPlace } from "../../../../5e-4h/moteur5e/modeleSinusoidePoints";
+import { PhiAffiche, pointsPeriode56 as pointsPeriode, pointsReport56 as pointsReport, type ExerciceSinusoidePoints56 } from "../variantes56";
+import { msgASigne, msgBSigne, msgOrdonnees, msgOrdre } from "../ui/formatSinusoidePoints";
 import {
   MSG_AUTRE_PERIODE,
-  MSG_A_SIGNE,
-  MSG_B_SIGNE,
   MSG_DEPART,
-  MSG_ORDONNEES,
-  MSG_ORDRE_NEG,
-  MSG_ORDRE_POS,
   MSG_PAS,
   MSG_PAS_SUR_COURBE,
   MSG_PHI_PHI,
@@ -37,22 +34,22 @@ export function diagnostiquerParametres(e: E, valeurs: string[]): DiagnosticSais
   if (lus.some((x) => !x)) return { statut: "illisible" };
   const [a, b, tt, ph] = lus as LectureNombre[];
   const Tv = reel(e, T(e));
-  const Pv = reel(e, Phi(e));
+  const Pv = reel(e, PhiAffiche(e));
   const ok = [egaux(a!.valeur, e.A), egaux(b!.valeur, e.b), egaux(tt!.valeur, Tv), egauxModulo(ph!.valeur, Pv, Tv)];
   if (ok.every(Boolean)) return { statut: "correct" };
   const proches = [estApprochee(tt!, Tv), (() => { const k = Math.round((ph!.valeur - Pv) / Tv); return estApprochee(ph!, Pv + k * Tv); })()];
   if ((!ok[2] && proches[0]) || (!ok[3] && proches[1])) return { statut: "approchee" };
   const champsFaux = ok.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0);
   const w = e.enPi ? val(e.omega) : val(e.omega) * Math.PI;
-  const phiReel = val(e.phi) * Math.PI;
+  const phiReel = val((e as ExerciceSinusoidePoints56).cos56 ?? e.phi) * Math.PI;
   let message = null;
   if (!ok[2] && egaux(tt!.valeur, w)) message = MSG_T_OMEGA;
   else if (!ok[2] && egaux(tt!.valeur, 2 * Math.PI * w)) message = MSG_T_PRODUIT;
   else if (!ok[2] && egaux(tt!.valeur, Math.PI / w)) message = MSG_T_DEMI;
   else if (!ok[3] && egauxModulo(ph!.valeur, phiReel, Tv)) message = MSG_PHI_PHI;
   else if (!ok[3] && egauxModulo(ph!.valeur, -Pv, Tv)) message = MSG_PHI_SIGNE;
-  else if (!ok[0] && egaux(a!.valeur, -e.A)) message = MSG_A_SIGNE;
-  else if (!ok[1] && egaux(b!.valeur, -e.b)) message = MSG_B_SIGNE;
+  else if (!ok[0] && egaux(a!.valeur, -e.A)) message = msgASigne(e);
+  else if (!ok[1] && egaux(b!.valeur, -e.b)) message = msgBSigne(e);
   return { statut: "faux", champsFaux, message };
 }
 
@@ -84,11 +81,11 @@ export function diagnostiquerPeriode(e: E, points: PointPlace[]): DiagnosticSais
       const q = attendus.find((a) => egal(a.x, xColonne(c, p.i)))!;
       return p.y === 2 * e.b - q.y;
     });
-    return { statut: "faux", champsFaux: faux, message: inverse ? (e.A < 0 ? MSG_ORDRE_NEG : MSG_ORDRE_POS) : MSG_ORDONNEES };
+    return { statut: "faux", champsFaux: faux, message: inverse ? msgOrdre(e) : msgOrdonnees(e) };
   }
   const pas = xs.length > 1 ? sub(xs[1]!, xs[0]!) : null;
   const regulier = pas !== null && xs.every((x, k) => k === 0 || egal(sub(x, xs[k - 1]!), pas));
-  if (regulier && egal(pas!, quart(e)) && !egal(xs[0]!, Phi(e))) return { statut: "faux", champsFaux: faux, message: MSG_DEPART };
+  if (regulier && egal(pas!, quart(e)) && !egal(xs[0]!, PhiAffiche(e))) return { statut: "faux", champsFaux: faux, message: MSG_DEPART };
   if (regulier && !egal(pas!, quart(e))) return { statut: "faux", champsFaux: faux, message: MSG_PAS };
   return { statut: "faux", champsFaux: faux, message: null };
 }

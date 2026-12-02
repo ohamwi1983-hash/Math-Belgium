@@ -1,4 +1,10 @@
 // Copie 5e (6h) de `5e-4h/App5gen9.tsx` (56gen36 ← 5gen9, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
+import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
+import type { ExerciceParametresSinusoideGraphique } from "../5e-4h/core5e/parametresSinusoideGraphique.types";
+import { CATALOGUE_COURTES, CATALOGUE_OSCILLO, DEFINITION_OSCILLO, estOscillo, genererOscillo, genererPeriodesCourtes } from "./generateurs56/parametresSinusoideGraphique/variantes56";
+import type { ExerciceOscillo, PhaseOscillo } from "./generateurs56/parametresSinusoideGraphique/variantes56";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
@@ -83,8 +89,8 @@ function sessionInitiale(): EtatSessionParametresSinusoideGraphique {
   return demarrerSessionParametresSinusoideGraphique(REGLAGES_DEMO, () => premier);
 }
 
-export function App56gen36() {
-  const [etat, setEtat] = useState<EtatSessionParametresSinusoideGraphique>(sessionInitiale);
+export function App56gen36Ancienne({ premier, controle }: PropsAncienne<ExerciceParametresSinusoideGraphique> = {}) {
+  const [etat, setEtat] = useState<EtatSessionParametresSinusoideGraphique>(() => (premier ? demarrerSessionParametresSinusoideGraphique(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   const [enAttente, setEnAttente] = useState<TransitionEnAttente | null>(null);
   /** Consultation en lecture seule des phases déjà closes (puces cliquables de `ProgressionPuces`) —
    * tenu ICI, à part de `EtatSessionParametresSinusoideGraphique`, jamais dans le moteur. Remis à
@@ -126,6 +132,10 @@ export function App56gen36() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setHistorique([]);
       setAideUtiliseeParPhase({});
@@ -162,6 +172,7 @@ export function App56gen36() {
         <p className="app-eyebrow">5e (6h) — Entraînement</p>
         <h1 className="app-title">Paramètres d'une fonction sinusoïdale — lecture graphique</h1>
         <p className="app-subtitle">Fonctions trigonométriques</p>
+        {controle && <SelecteurVarianteDev options={controle.catalogue} onGenerer={(id) => controle.variante(id)} />}
         <ProgressionPuces
           segments={calculerSegmentsProgression(etat, aideUtiliseeParPhase)}
           onSegmentClick={(index) => setFicheOuverteIndex(index)}
@@ -190,5 +201,36 @@ export function App56gen36() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : variantes « périodes courtes » (mêmes écrans) et « oscillogramme » (socle d'écrans) ajoutées (chantier D1) ---
+/** Catalogue de l'appli : celui de l'adaptateur (« périodes courtes », « oscillogramme » — mêmes indices pour
+ * les `?code=`), puis « tirage d'origine », réservé au sélecteur (jamais dans un code). */
+const CATALOGUE_56GEN36 = [...CATALOGUE_COURTES, ...CATALOGUE_OSCILLO, { id: "origine", label: "Tirage d'origine (courbe en π ou en unités)" }];
+
+/** Tirage de l'appli : une variante ajoutée une fois sur trois, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen36Libre(): ExerciceParametresSinusoideGraphique | ExerciceOscillo {
+  const x = Math.random();
+  return x < 1 / 6 ? genererPeriodesCourtes() : x < 1 / 3 ? genererOscillo() : genererExerciceParametresSinusoideGraphique();
+}
+
+export function variante56gen36(id: string): ExerciceParametresSinusoideGraphique | ExerciceOscillo {
+  return id === "periodesCourtes" ? genererPeriodesCourtes() : id === "oscillogramme" ? genererOscillo() : genererExerciceParametresSinusoideGraphique();
+}
+
+export function App56gen36() {
+  return (
+    <AppMixte56<ExerciceParametresSinusoideGraphique, ExerciceOscillo, PhaseOscillo>
+      catalogue={CATALOGUE_56GEN36}
+      genererLibreAdaptateur={genererExerciceParametresSinusoideGraphique}
+      genererLibre={genererExercice56gen36Libre}
+      genererVariante={variante56gen36}
+      estNouvelle={estOscillo}
+      genererLibreNouvelle={genererOscillo}
+      rendreAncienne={(p) => <App56gen36Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen36", titre: "Paramètres d'une fonction sinusoïdale — lecture graphique", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_OSCILLO, largeurFigure: 300 }}
+    />
   );
 }

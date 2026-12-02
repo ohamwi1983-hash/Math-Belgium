@@ -1,4 +1,9 @@
 // Copie 5e (6h) de `5e-4h/App5gen8.tsx` (56gen34 ← 5gen8, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { AppMixte56 } from "./commun56/AppMixte56";
+import type { ExerciceParametresSinusoide } from "../5e-4h/core5e/parametresSinusoide.types";
+import { CATALOGUE_MANUEL, DEFINITION_MANUEL, estManuel, genererManuel } from "./generateurs56/parametresSinusoide/manuel56";
+import type { ExerciceManuel, PhaseManuel } from "./generateurs56/parametresSinusoide/manuel56";
+import type { PropsAncienne } from "./commun56/AppMixte56";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
@@ -111,8 +116,8 @@ interface TransitionEnAttente {
   revele: boolean;
 }
 
-export function App56gen34() {
-  const [etat, setEtat] = useState<EtatSessionParametresSinusoide>(sessionInitiale);
+export function App56gen34Ancienne({ premier, controle }: PropsAncienne<ExerciceParametresSinusoide> = {}) {
+  const [etat, setEtat] = useState<EtatSessionParametresSinusoide>(() => (premier ? demarrerSessionParametresSinusoide(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   const [enAttente, setEnAttente] = useState<TransitionEnAttente | null>(null);
   /** Consultation en lecture seule des phases déjà closes (puces cliquables de `ProgressionPuces`) —
    * tenu ICI, à part de `EtatSessionParametresSinusoide`, jamais dans le moteur. Remis à vide à
@@ -155,6 +160,10 @@ export function App56gen34() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setHistorique([]);
       setAideUtiliseeParPhase({});
@@ -166,6 +175,10 @@ export function App56gen34() {
   }
 
   function forcerVariante(id: string) {
+    if (controle) {
+      controle.variante(id);
+      return;
+    }
     setEnAttente(null);
     setHistorique([]);
     setAideUtiliseeParPhase({});
@@ -204,7 +217,7 @@ export function App56gen34() {
           onSegmentClick={(index) => setFicheOuverteIndex(index)}
         />
       </header>
-      <SelecteurVarianteDev options={CATALOGUE_FORMES} onGenerer={forcerVariante} />
+      <SelecteurVarianteDev options={controle?.catalogue ?? CATALOGUE_FORMES} onGenerer={forcerVariante} />
       <main className="card">
         <div className="card-body">
           <RecapitulatifPanel entrees={calculerRecapitulatifParametresSinusoide(etat)} />
@@ -228,5 +241,33 @@ export function App56gen34() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : variante « expressions du manuel » ajoutée en fin de catalogue (chantier D1) -------------
+const CATALOGUE_56GEN34 = [...CATALOGUE_FORMES, ...CATALOGUE_MANUEL];
+
+/** Tirage de l'appli : « expressions du manuel » une fois sur trois, sinon le tirage d'origine (celui de
+ * l'adaptateur et des `?code=` libres, inchangé). */
+export function genererExercice56gen34Libre(): ExerciceParametresSinusoide | ExerciceManuel {
+  return Math.random() < 1 / 3 ? genererManuel() : genererExerciceParametresSinusoide();
+}
+
+export function variante56gen34(id: string): ExerciceParametresSinusoide | ExerciceManuel {
+  return id === "manuel" ? genererManuel() : construireAvecFormeId(id as FormeAffichageSinusoide);
+}
+
+export function App56gen34() {
+  return (
+    <AppMixte56<ExerciceParametresSinusoide, ExerciceManuel, PhaseManuel>
+      catalogue={CATALOGUE_56GEN34}
+      genererLibreAdaptateur={genererExerciceParametresSinusoide}
+      genererLibre={genererExercice56gen34Libre}
+      genererVariante={variante56gen34}
+      estNouvelle={estManuel}
+      genererLibreNouvelle={() => genererManuel()}
+      rendreAncienne={(p) => <App56gen34Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen34", titre: "Paramètres d'une fonction sinusoïdale", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_MANUEL }}
+    />
   );
 }

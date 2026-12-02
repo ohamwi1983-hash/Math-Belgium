@@ -3,8 +3,9 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { neg, type Rat } from "../../../5e-4h/moteur5e/trigExact";
 import { omegaLatex } from "../../../5e-4h/moteur5e/sinusoideExacte";
-import { Phi, T, pointCle, pointsPeriode, pointsReport, quart, sinusoide, type ExerciceSinusoidePoints } from "../../../5e-4h/moteur5e/modeleSinusoidePoints";
-import { listePoints, omegaTexte, reponseParametres, souderPonctuation, xLatex } from "./ui/formatSinusoidePoints";
+import { T, pointCle, quart, sinusoide, type ExerciceSinusoidePoints } from "../../../5e-4h/moteur5e/modeleSinusoidePoints";
+import { PhiAffiche as Phi, estCos56, indicesPeriode56, pointsPeriode56 as pointsPeriode, pointsReport56 as pointsReport } from "./variantes56";
+import { listePoints, nomFonction, omegaTexte, phiLu, reponseParametres, souderPonctuation, xLatex } from "./ui/formatSinusoidePoints";
 import { figureSinusoidePoints } from "../../../5e-4h/ui5e/figureSinusoidePoints";
 import { cadre, colonneDe } from "../../../5e-4h/moteur5e/modeleSinusoidePoints";
 
@@ -52,38 +53,44 @@ export function correctionDetailleeSinusoidePoints(e: E): EtapeCorrection[] {
   const q = quart(e);
   // a)
   const a: LigneCalcul[] = [
-    ligne(`A = ${e.A}`, "coefficient devant le sinus"),
-    ligne(`b = ${e.b}`, "terme ajouté au sinus"),
+    ligne(`A = ${e.A}`, `coefficient devant le ${nomFonction(e)}`),
+    ligne(`b = ${e.b}`, `terme ajouté au ${nomFonction(e)}`),
     ...(w === "1"
       ? [ligne(`T = ${Tl}`, [f("T = \\dfrac{2\\pi}{\\omega}"), t(" avec "), f("\\omega = 1")]), ligne(`\\Phi = ${Pl}`, [f("\\Phi = -\\dfrac{\\varphi}{\\omega}"), t(" avec "), f("\\omega = 1")])]
       : [
           ligne(`T = \\dfrac{2\\pi}{${w}}`, [f("T = \\dfrac{2\\pi}{\\omega}")]),
           ligne(`= ${Tl}`),
-          ligne(`\\Phi = -\\dfrac{${phiEnLigne(e.phi)}}{${w}}`, [f("\\Phi = -\\dfrac{\\varphi}{\\omega}")]),
+          ligne(`\\Phi = -\\dfrac{${phiEnLigne(phiLu(e))}}{${w}}`, [f("\\Phi = -\\dfrac{\\varphi}{\\omega}")]),
           ligne(`= ${Pl}`),
         ]),
   ];
   // b)
   const per = pointsPeriode(e);
-  const b: LigneCalcul[] = [ligne(`x_0 = ${Pl}`, ordonnee(e, 0))];
-  for (let k = 1; k <= 4; k++) b.push(ligne(`x_${k} = ${xLatex(e, per[k - 1]!.x)} ${plus(e, q)} = ${xLatex(e, per[k]!.x)}`, ordonnee(e, k)));
+  const j0 = indicesPeriode56(e)[0]!;
+  const b: LigneCalcul[] = [ligne(`x_0 = ${Pl}`, ordonnee(e, j0))];
+  for (let k = 1; k <= 4; k++) b.push(ligne(`x_${k} = ${xLatex(e, per[k - 1]!.x)} ${plus(e, q)} = ${xLatex(e, per[k]!.x)}`, ordonnee(e, j0 + k)));
   // c)
   const rep = pointsReport(e);
   const c: LigneCalcul[] = rep.map((p) => {
-    const source = p.j < 0 ? pointCle(e, p.j + 4) : pointCle(e, p.j - 4);
-    const op = p.j < 0 ? `- ${Tl}` : `+ ${Tl}`;
-    return ligne(`x = ${xLatex(e, source.x)} ${op} = ${xLatex(e, p.x)}`, [t("même ordonnée que "), f(`x_${source.j}`), t(` : y = ${p.y < 0 ? "−" + -p.y : p.y}`)]);
+    const source = p.j < j0 ? pointCle(e, p.j + 4) : pointCle(e, p.j - 4);
+    const op = p.j < j0 ? `- ${Tl}` : `+ ${Tl}`;
+    return ligne(`x = ${xLatex(e, source.x)} ${op} = ${xLatex(e, p.x)}`, [t("même ordonnée que "), f(`x_${source.j - j0}`), t(` : y = ${p.y < 0 ? "−" + -p.y : p.y}`)]);
   });
   return [
-    utilise("a", [t("Dans "), f("f(x) = A\\sin(\\omega x + \\varphi) + b"), t(" (cours, point 4) : "), f("T = \\dfrac{2\\pi}{\\omega}"), t(" et "), f("\\Phi = -\\dfrac{\\varphi}{\\omega}"), t(".")]),
+    utilise("a", [t("Dans "), f(estCos56(e) ? "f(x) = A\\cos(\\omega x + \\varphi) + b" : "f(x) = A\\sin(\\omega x + \\varphi) + b"), t(" (cours, point 4) : "), f("T = \\dfrac{2\\pi}{\\omega}"), t(" et "), f("\\Phi = -\\dfrac{\\varphi}{\\omega}"), t(".")]),
     calcul("a", a),
     resultat("a", souderPonctuation(reponseParametres(e))),
     verification("a", [f(`${omegaLatex(s)} \\times ${Tl} = 2\\pi`), t(" : un tour complet de l'argument.")]),
     piege("a", [t("La période n'est ni "), f("\\omega"), t(" ni "), f("2\\pi\\omega"), t(", et le décalage horizontal n'est pas "), f("\\varphi"), t(".")]),
-    utilise("b", [t("Méthode de construction (cours, point 4) : à partir de "), f("\\Phi"), t(", une période partagée en 4 ; ordonnées "), f("b"), t(", "), f("b + A"), t(", "), f("b"), t(", "), f("b - A"), t(", "), f("b"), t(".")]),
+    utilise(
+      "b",
+      estCos56(e)
+        ? [t("Méthode de construction : à partir de "), f("\\Phi"), t(", une période partagée en 4 ; pour un cosinus, ordonnées "), f("b + A"), t(", "), f("b"), t(", "), f("b - A"), t(", "), f("b"), t(", "), f("b + A"), t(".")]
+        : [t("Méthode de construction (cours, point 4) : à partir de "), f("\\Phi"), t(", une période partagée en 4 ; ordonnées "), f("b"), t(", "), f("b + A"), t(", "), f("b"), t(", "), f("b - A"), t(", "), f("b"), t(".")],
+    ),
     calcul("b", b),
     { ...resultat("b", souderPonctuation(listePoints(e, per))), figureHtml: figureCorrige(e, "periode") },
-    piege("b", e.A < 0 ? [t("Avec "), f("A < 0"), t(", la courbe descend d'abord : le minimum vient avant le maximum.")] : [t("La période commence en "), f("x = \\Phi"), t(", pas en 0.")]),
+    piege("b", estCos56(e) ? [t("Pour un cosinus, la période part d'un extremum (maximum si "), f("A > 0"), t("), pas de la ligne moyenne.")] : e.A < 0 ? [t("Avec "), f("A < 0"), t(", la courbe descend d'abord : le minimum vient avant le maximum.")] : [t("La période commence en "), f("x = \\Phi"), t(", pas en 0.")]),
     utilise("c", [t("La courbe se répète tous les "), f(`T = ${Tl}`), t(" (cours, point 4) : on ajoute ou on retire "), f("T"), t(" aux abscisses, les ordonnées ne changent pas.")]),
     calcul("c", c),
     { ...resultat("c", souderPonctuation(listePoints(e, rep))), figureHtml: figureCorrige(e, "complete") },

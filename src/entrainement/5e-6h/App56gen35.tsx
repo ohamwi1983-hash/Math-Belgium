@@ -1,8 +1,9 @@
 // Copie 5e (6h) de `5e-4h/App5gen52.tsx` (56gen35 ← 5gen52, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
 import type { ReactNode } from "react";
 import type { ExerciceSinusoidePoints, PointPlace } from "../5e-4h/moteur5e/modeleSinusoidePoints";
-import { cadre, colonneDe, pointsPeriode, pointsReport } from "../5e-4h/moteur5e/modeleSinusoidePoints";
-import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceSinusoidePoints } from "./generateurs56/sinusoidePoints";
+import { cadre, colonneDe } from "../5e-4h/moteur5e/modeleSinusoidePoints";
+import { genererExerciceSinusoidePoints } from "./generateurs56/sinusoidePoints";
+import { CATALOGUE_VARIANTES_56, construireAvecVariante56, genererExercice56gen35Libre, pointsPeriode56, pointsReport56 } from "./generateurs56/sinusoidePoints/variantes56";
 import { correctionDetailleeSinusoidePoints } from "./generateurs56/sinusoidePoints/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { diagnostiquerParametres, diagnostiquerPeriode, diagnostiquerReport } from "./generateurs56/sinusoidePoints/moteur/verificationSinusoidePoints";
@@ -30,7 +31,7 @@ import { xColonne } from "../5e-4h/moteur5e/modeleSinusoidePoints";
 function exerciceInitial(): ExerciceSinusoidePoints {
   const code = lireCodeDepuisUrl();
   if (!code) return genererExerciceSinusoidePoints();
-  return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceSinusoidePoints, construireAvecVariante);
+  return genererAvecCode(code, CATALOGUE_VARIANTES_56, genererExerciceSinusoidePoints, construireAvecVariante56);
 }
 
 function paragraphe(fragments: Parameters<typeof RenduFragments>[0]["fragments"]): ReactNode {
@@ -72,16 +73,16 @@ export function App56gen35() {
       sousTitre="Fonctions trigonométriques"
       eyebrow="5e (6h) — Entraînement"
       idDebug="__debug56gen35"
-      catalogue={CATALOGUE_VARIANTES}
+      catalogue={CATALOGUE_VARIANTES_56}
       exerciceInitial={exerciceInitial}
-      genererLibre={genererExerciceSinusoidePoints}
-      genererVariante={construireAvecVariante}
+      genererLibre={genererExercice56gen35Libre}
+      genererVariante={construireAvecVariante56}
       nombreEcrans={() => 3}
       titreEcran={(_, i) => TITRES_ECRANS[i]!}
       tentativesMax={() => TENTATIVES_CHAMP}
       reponseAttendue={(e, i) => paragraphe(reponsesEcrans(e)[i]!)}
       figureApres={(e, i) =>
-        i === 0 ? undefined : figure(e, i === 1 ? "periode" : "complete", versPlaces(e, i === 1 ? pointsPeriode(e) : [...pointsPeriode(e), ...pointsReport(e)]).map((p) => ({ ...p, style: "juste" as const })))
+        i === 0 ? undefined : figure(e, i === 1 ? "periode" : "complete", versPlaces(e, i === 1 ? pointsPeriode56(e) : [...pointsPeriode56(e), ...pointsReport56(e)]).map((p) => ({ ...p, style: "juste" as const })))
       }
       corrige={correctionDetailleeSinusoidePoints}
       consigneGenerale={() => CONSIGNE_GENERALE}
@@ -118,7 +119,7 @@ export function App56gen35() {
             />
           );
         const g = geometrie(e);
-        const fixes = ecran === 2 ? versPlaces(e, pointsPeriode(e)) : [];
+        const fixes = ecran === 2 ? versPlaces(e, pointsPeriode56(e)) : [];
         return (
           <EtapePlacerPointsTrig5e
             {...communs}
