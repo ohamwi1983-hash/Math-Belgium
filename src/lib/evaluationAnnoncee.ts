@@ -22,6 +22,7 @@ import { GENERATEURS_EVALUATION_PILOTE } from './generateursPilote'
 import { competencesGenerateur } from './competencesGenerateur'
 import { generatorLink } from './generatorLink'
 import type { InterroPubliee } from './pageClasse'
+import { nomEvaluation } from './nomEvaluation'
 
 export type Competence = 1 | 2 | 3
 export const COMPETENCES: Competence[] = [1, 2, 3]
@@ -32,14 +33,9 @@ export const NOM_COMPETENCE: Record<Competence, string> = { 1: 'Connaître', 2: 
 /** Noms proposés en puces (« autre nom… » = texte libre). */
 export const NOMS_PROPOSES = ['Interro', 'Contrôle', 'Bilan'] as const
 export const NOM_MAX = 60
-const ANCIEN_BILAN = 'Contrôle-bilan'
 
-/** Nom affiché d'une évaluation d'après l'intitulé de l'événement (vide = « Interro », format d'avant compris). */
-export function nomEvaluation(intitule: string | null | undefined, typeSeance?: string | null): string {
-  const t = (intitule ?? '').replace(/\s+/g, ' ').trim()
-  if (t) return t
-  return typeSeance === 'bilan' ? ANCIEN_BILAN : 'Interro'
-}
+/** Nom affiché d'une évaluation (vide = « Interro ») : `nomEvaluation.ts`, léger, réexporté ici. */
+export { nomEvaluation }
 
 /** Intitulé enregistré : « Interro » reste vide (comme avant : les anciennes lectures disent « Interro »). */
 export function intituleDeNom(nom: string): string {

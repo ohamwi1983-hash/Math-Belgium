@@ -16,7 +16,8 @@
  *   `supprimer_question_pas_compris` PGRST202) ; `sans0017` (plusieurs passages : colonne `lot` inconnue 42703,
  *   `signaler_pas_compris` à huit arguments PGRST202 ; avec 0017 : unicité lot + passage, 30 lignes par lot, lot d'un
  *   autre point ignoré, une question par lot) ; `sans0018` (corrections du cours : `corrections_chapitre` PGRST202, table
- *   `corrections_cours` PGRST205). Table `corrections_cours` : `id`, `cree_le` (horodatage croissant), `etat` 'active' et
+ *   `corrections_cours` PGRST205) ; `sans0006` (agenda : tables `evenements`, `evenements_classes`, `periodes_bulletin`
+ *   PGRST205) ; `sans0007` (colonnes de 0007 de `seances` inconnues 42703, relues sans elles ni celles de 0008 / 0013). Table `corrections_cours` : `id`, `cree_le` (horodatage croissant), `etat` 'active' et
  *   `auteur` posés à l'insertion ; seul l'administrateur (`profils.est_admin`) y lit / écrit (42501 sinon).
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
  *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
@@ -82,6 +83,7 @@
   function erreurColonne(cols) {
     if (options.sans0013 && /evaluation_competences/.test(cols || '')) return { code: '42703', message: 'column seances.evaluation_competences does not exist' }
     if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
+    if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
     return null
   }
 
@@ -184,6 +186,7 @@
         if (!admin && this.op !== 'select') return { data: null, error: { code: '42501', message: 'new row violates row-level security policy for table "corrections_cours"' } }
         if (!admin) return { data: this.unique ? null : [], error: null }
       }
+      if (options.sans0006 && ['evenements', 'evenements_classes', 'periodes_bulletin'].includes(this.nom)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table 'public.${this.nom}' in the schema cache` } }
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
       if (this.nom === 'pas_compris_signalements' && (options.sans0016 || options.sans0015) && this.op === 'select' && /\bquestion/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.question does not exist' } }
@@ -193,6 +196,8 @@
       const maintenant = new Date().toISOString()
       if (this.op === 'select') {
         data = this.lignes().map((r) => ({ ...r }))
+        // Sans 0007 : les colonnes de 0007 / 0008 / 0013 n'existent pas (lecture sans elles).
+        if (options.sans0007 && this.nom === 'seances') data.forEach((r) => ['devoir_pour', 'devoir_generateurs', 'objectif', 'competences', 'evaluation_type', 'evaluation_parties', 'evaluation_evenement', 'evaluation_generateurs', 'evaluation_competences'].forEach((k) => delete r[k]))
         for (const [c, asc] of [...this.tri].reverse()) data.sort((a, b) => ((a[c] ?? '') < (b[c] ?? '') ? (asc ? -1 : 1) : (a[c] ?? '') > (b[c] ?? '') ? (asc ? 1 : -1) : 0))
         if (this.max !== null) data = data.slice(0, this.max)
       } else if (this.op === 'insert' || this.op === 'upsert') {
