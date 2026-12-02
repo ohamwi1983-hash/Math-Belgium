@@ -3,6 +3,9 @@ import { SiteHeader } from '../components/SiteHeader'
 import { ChapterPage } from '../components/chapter/ChapterPage'
 import { LEVELS, findChapter } from '../content/chaptersIndex'
 import { useDocumentMeta, stripRichText } from '../lib/useDocumentMeta'
+import { useChapitreCorrige } from '../lib/correctionsCoursDonnees'
+import { useModeCorrection } from '../lib/modeCorrection'
+import type { ChapterContent } from '../content/types'
 
 const BASE_URL = 'https://math-belgium.vercel.app'
 
@@ -57,7 +60,14 @@ export function ChapterRoute() {
         ]}
       />
       {/* `key` : un lien nommé vers un autre chapitre remonte la page (état de la carte, haut de page). */}
-      <ChapterPage key={path} chapter={chapter} />
+      <ChapitreCorrige key={path} chapter={chapter} />
     </>
   )
+}
+
+/** Le chapitre avec les corrections de l'administrateur (0018), appliquées une fois aux données avant l'affichage. */
+function ChapitreCorrige({ chapter }: { chapter: ChapterContent }) {
+  const correction = useModeCorrection()
+  const { chapitre } = useChapitreCorrige(chapter, { admin: correction })
+  return <ChapterPage chapter={chapitre} />
 }

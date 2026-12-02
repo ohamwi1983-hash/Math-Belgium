@@ -69,6 +69,20 @@ export function chargerSupabase(): Promise<SupabaseClient | null> {
   return promesseClient
 }
 
+/**
+ * Adresse et clé PUBLIQUE pour un appel REST direct (`fetch`, sans charger supabase-js) — lecture publique des
+ * corrections du cours (`correctionsCoursDonnees.ts`). `null` sans configuration.
+ */
+export function pointAccesPublic(): { url: string; cle: string } | null {
+  if (!configurationValide()) return null
+  return { url: URL_SUPABASE.replace(/\/+$/, ''), cle: CLE_PUBLIQUE }
+}
+
+/** Faux client de test (développement seulement), pour les lectures publiques qui passent d'habitude par `fetch`. */
+export function fauxClientDeTest(): SupabaseClient | null {
+  return fauxClient()
+}
+
 /** Vrai si une session est stockée dans ce navigateur (sans charger supabase-js). */
 export function jetonStockePresent(): boolean {
   try {

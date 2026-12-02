@@ -31,6 +31,7 @@ import { BoutonPoints, PanneauPoints, ParticipationProjetee, ReglagesParticipati
 import { BoutonEnregistrer, DialogueEnregistrer, DialogueVideoPrete, RappelEnregistrement, useEnregistrement, useEnregistrementDistant } from './Enregistrement'
 import { CadreGenerateurAilleurs, ContexteExerciceTableau, enDessin, OutilsExercice, PanneauExerciceProf, SceneGenerateur, useExercicesProjection } from './ExerciceTableau'
 import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
+import { useChapitreCorrige } from '../../lib/correctionsCoursDonnees'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
 
@@ -50,9 +51,15 @@ export function ProjectionPage() {
   if (!chapter) return <Navigate to="/" replace />
   return (
     <GardeOuPage chapter={chapter} retour={location.pathname + location.search}>
-      <Projection chapter={chapter} />
+      <ProjectionCorrigee chapter={chapter} />
     </GardeOuPage>
   )
+}
+
+/** Le chapitre projeté suit les corrections de l'administrateur (0018), comme la page du chapitre. */
+function ProjectionCorrigee({ chapter }: { chapter: ChapterContent }) {
+  const { chapitre } = useChapitreCorrige(chapter)
+  return <Projection chapter={chapitre} />
 }
 
 function GardeOuPage({ chapter, retour, children }: { chapter: ChapterContent; retour: string; children: React.ReactNode }) {

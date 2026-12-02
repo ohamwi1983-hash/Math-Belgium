@@ -15,7 +15,9 @@
  *   l'élève : colonne `question` inconnue 42703, `signaler_pas_compris` à sept arguments PGRST202,
  *   `supprimer_question_pas_compris` PGRST202) ; `sans0017` (plusieurs passages : colonne `lot` inconnue 42703,
  *   `signaler_pas_compris` à huit arguments PGRST202 ; avec 0017 : unicité lot + passage, 30 lignes par lot, lot d'un
- *   autre point ignoré, une question par lot).
+ *   autre point ignoré, une question par lot) ; `sans0018` (corrections du cours : `corrections_chapitre` PGRST202, table
+ *   `corrections_cours` PGRST205). Table `corrections_cours` : `id`, `cree_le` (horodatage croissant), `etat` 'active' et
+ *   `auteur` posés à l'insertion ; seul l'administrateur (`profils.est_admin`) y lit / écrit (42501 sinon).
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
  *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
  *   nouveau_code_classe,
@@ -74,6 +76,7 @@
       evaluation_competences: [],
     },
     evenements: { intitule: '', journee_entiere: true, heure_debut: null, heure_fin: null, toutes_classes: false, accompagne: false, classe_id: null, chapitre: null },
+    corrections_cours: { etat: 'active', empreinte: '', origine: null },
     pages_classe: { code: null, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, ...(options.sans0014 ? {} : { recevoir_pas_compris: false }) },
   }
   function erreurColonne(cols) {
@@ -175,6 +178,12 @@
     executer() {
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
       if (err && (this.nom === 'seances' || this.nom === 'pages_classe')) return { data: null, error: err }
+      if (this.nom === 'corrections_cours') {
+        if (options.sans0018) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.corrections_cours' in the schema cache" } }
+        const admin = !!utilisateur && table('profils').some((p) => p.id === utilisateur.id && p.est_admin && p.actif !== false)
+        if (!admin && this.op !== 'select') return { data: null, error: { code: '42501', message: 'new row violates row-level security policy for table "corrections_cours"' } }
+        if (!admin) return { data: this.unique ? null : [], error: null }
+      }
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
       if (this.nom === 'pas_compris_signalements' && (options.sans0016 || options.sans0015) && this.op === 'select' && /\bquestion/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.question does not exist' } }
@@ -234,6 +243,18 @@
 
   function rpc(nom, args) {
     const p = Promise.resolve().then(() => {
+      if (nom === 'corrections_chapitre') {
+        // 0018 : version en vigueur (la plus récente) de chaque cible, sans les retours à l'origine ni les intégrées.
+        if (options.sans0018) return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.corrections_chapitre(p_chapitre, p_niveau) in the schema cache' } }
+        const parCible = new Map()
+        for (const c of table('corrections_cours')) {
+          if (c.niveau !== args.p_niveau || c.chapitre !== args.p_chapitre) continue
+          const avant = parCible.get(c.cible)
+          if (!avant || c.cree_le > avant.cree_le) parCible.set(c.cible, c)
+        }
+        const data = [...parCible.values()].filter((c) => c.valeur !== null && c.etat === 'active').map((c) => ({ id: c.id, cible: c.cible, nature: c.nature, empreinte: c.empreinte, valeur: c.valeur, cree_le: c.cree_le }))
+        return { data, error: null }
+      }
       if (nom === 'lire_page_classe') {
         const code = String(args.p_code || '').replace(/[\s-]/g, '').toUpperCase()
         const page = table('pages_classe').find((x) => x.code === code)
