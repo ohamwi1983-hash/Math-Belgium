@@ -19,6 +19,10 @@
  *   `corrections_cours` PGRST205) ; `sans0006` (agenda : tables `evenements`, `evenements_classes`, `periodes_bulletin`
  *   PGRST205) ; `sans0007` (colonnes de 0007 de `seances` inconnues 42703, relues sans elles ni celles de 0008 / 0013). Table `corrections_cours` : `id`, `cree_le` (horodatage croissant), `etat` 'active' et
  *   `auteur` posés à l'insertion ; seul l'administrateur (`profils.est_admin`) y lit / écrit (42501 sinon).
+ * - Copie figée des questions (0019) : table `plans_questions_figees` (clé `plan_id`, upsert `onConflict: 'plan_id'`,
+ *   `fige_le` posé à chaque écriture, plan d'un autre ou inconnu → 23503, supprimée avec son plan) ; option `sans0019`
+ *   (table inconnue : PGRST205). Partages (0009, minimal) : `partages_plans` reçoit `jeton` (64 hex), `revoque`,
+ *   `nombre_ajouts`, `expire_le` (+ 30 jours) et perd `entete.cartouche` à l'insertion, comme le déclencheur.
  * - Requêtes chaînées : select / insert / update / delete / upsert, eq, neq, is, not(…, 'is', null), in, gte, lte,
  *   order, limit, single, maybeSingle (thenable comme supabase-js) ; rpc : lire_page_classe (+ `pas_compris`), signaler_pas_compris,
  *   nouveau_code_classe,
@@ -56,7 +60,7 @@
     return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16))
   }
   const table = (nom) => (db[nom] = db[nom] || [])
-  const SANS_ID = new Set(['pages_classe', 'carnet_reglages', 'horaires_ecoles', 'evenements_classes'])
+  const SANS_ID = new Set(['pages_classe', 'carnet_reglages', 'horaires_ecoles', 'evenements_classes', 'plans_questions_figees'])
   const DEFAUTS = {
     seances: {
       heure_fin: null,
@@ -110,9 +114,10 @@
       this.valeurs = v
       return this
     }
-    upsert(v) {
+    upsert(v, opts) {
       this.op = 'upsert'
       this.valeurs = v
+      this.conflit = opts && opts.onConflict
       return this
     }
     update(v) {
@@ -187,6 +192,17 @@
         if (!admin) return { data: this.unique ? null : [], error: null }
       }
       if (options.sans0006 && ['evenements', 'evenements_classes', 'periodes_bulletin'].includes(this.nom)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table 'public.${this.nom}' in the schema cache` } }
+      if (this.nom === 'plans_questions_figees') {
+        if (options.sans0019) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.plans_questions_figees' in the schema cache" } }
+        if (this.op === 'insert' || this.op === 'upsert') {
+          const liste = Array.isArray(this.valeurs) ? this.valeurs : [this.valeurs]
+          for (const v of liste)
+            if (!table('plans').some((pl) => pl.id === v.plan_id && utilisateur && pl.proprietaire === utilisateur.id))
+              return { data: null, error: { code: '23503', message: 'insert or update on table "plans_questions_figees" violates foreign key constraint "plans_questions_figees_plan_du_proprietaire"' } }
+          if (this.op === 'insert' && liste.some((v) => table(this.nom).some((r) => r.plan_id === v.plan_id))) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "plans_questions_figees_pkey"' } }
+        }
+        if (this.op === 'select') window.__MB_JOURNAL__.push({ op: 'select', table: this.nom, cols: this.cols })
+      }
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
       if (this.nom === 'pas_compris_signalements' && (options.sans0016 || options.sans0015) && this.op === 'select' && /\bquestion/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.question does not exist' } }
@@ -205,6 +221,19 @@
         data = liste.map((v) => {
           const ligne = { ...(DEFAUTS[this.nom] || {}), ...(SANS_ID.has(this.nom) ? {} : { id: uuid() }), proprietaire: utilisateur ? utilisateur.id : null, cree_le: maintenant, modifie_le: maintenant, ...v }
           if (this.nom === 'pages_classe' && v.contenu) ligne.publie_le = maintenant
+          if (this.nom === 'plans_questions_figees') {
+            ligne.fige_le = maintenant
+            const ex = table(this.nom).find((r) => r.plan_id === ligne.plan_id)
+            if (ex && this.op === 'upsert') return Object.assign(ex, v, { fige_le: maintenant })
+          }
+          if (this.nom === 'partages_plans') {
+            ligne.jeton = Array.from({ length: 64 }, () => '0123456789abcdef'[(Math.random() * 16) | 0]).join('')
+            Object.assign(ligne, { revoque: false, revoque_le: null, nombre_ajouts: 0, expire_le: new Date(Date.now() + 30 * 86400000).toISOString() })
+            if (ligne.contenu && ligne.contenu.entete) {
+              ligne.contenu = JSON.parse(JSON.stringify(ligne.contenu))
+              delete ligne.contenu.entete.cartouche
+            }
+          }
           if (this.op === 'upsert' && this.nom === 'carnet_reglages') {
             const ex = table(this.nom).find((r) => r.proprietaire === ligne.proprietaire)
             if (ex) return Object.assign(ex, v)
@@ -217,12 +246,16 @@
         data = this.lignes()
         for (const r of data) {
           if (this.nom === 'pages_classe' && this.valeurs.contenu && JSON.stringify(this.valeurs.contenu) !== JSON.stringify(r.contenu)) r.publie_le = maintenant
-          Object.assign(r, this.valeurs, { modifie_le: maintenant })
+          Object.assign(r, this.valeurs, { modifie_le: maintenant }, this.nom === 'plans_questions_figees' ? { fige_le: maintenant } : {})
         }
         window.__MB_JOURNAL__.push({ op: 'update', table: this.nom, valeurs: JSON.parse(JSON.stringify(this.valeurs)), ids: data.map((r) => r.id ?? r.classe_id) })
       } else if (this.op === 'delete') {
         const partants = this.lignes()
         db[this.nom] = table(this.nom).filter((r) => !partants.includes(r))
+        if (this.nom === 'plans') {
+          const ids = partants.map((r) => r.id)
+          db.plans_questions_figees = table('plans_questions_figees').filter((f) => !ids.includes(f.plan_id))
+        }
         if (this.nom === 'evenements')
           for (const e of partants) {
             for (const s of table('seances')) if (s.evaluation_evenement === e.id) s.evaluation_evenement = null

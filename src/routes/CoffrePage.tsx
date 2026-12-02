@@ -7,10 +7,14 @@ import { Champ } from '../components/compte/Champ'
 import { BandeauEspace } from '../components/compte/BandeauEspace'
 import { MenuEspace } from '../components/compte/MenuEspace'
 import { ProjectionsAnnotees } from '../components/compte/ProjectionsAnnotees'
+import { QuestionsFigeesBloc, type EtatTableFigees } from '../components/compte/QuestionsFigeesBloc'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
 import '../components/compte/profil.css'
 import '../components/compte/coffre.css'
-import { cartoucheEffectif } from '../entrainement/export/cartouche'
+import { cartoucheEffectif, type CartoucheEcole } from '../entrainement/export/cartouche'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { copierFigees, listerDatesFigees } from '../lib/coffreFigees'
+import { ecolesAvecLogo, useLogosEcoles } from '../lib/logoEcole'
 import {
   chapitresTexte,
   compteType,
@@ -136,6 +140,12 @@ function Coffre() {
   /** Bloc « Partager » d'un enregistrement : message (migration absente, erreur, lien copié…). */
   const [infoPartage, setInfoPartage] = useState<{ planId: string; texte: string; erreur?: boolean; repli?: boolean } | null>(null)
   const [aArreter, setAArreter] = useState<string | null>(null)
+  /** Copie figée des questions (0019) : dates des copies par enregistrement ; `absent` = migration pas
+   * appliquée (le coffre marche comme avant, la fiche le dit). Les données ne sont lues que pour la fiche. */
+  const [datesFigees, setDatesFigees] = useState<Record<string, string>>({})
+  const [etatFigees, setEtatFigees] = useState<EtatTableFigees>('chargement')
+  const connecte = estConnecteActif(compte)
+  const etatLogos = useLogosEcoles(connecte ? client : null, connecte ? compte.profil.id : null)
   /** Lien qui vient d'être créé : focus sur « Copier le lien » dès que le bloc est rendu. */
   const focusCopie = useRef(false)
   useEffect(() => {
@@ -181,6 +191,24 @@ function Coffre() {
   useEffect(() => {
     void rechargerPartages()
   }, [rechargerPartages])
+
+  const rechargerFigees = useCallback(async () => {
+    if (!client) return
+    try {
+      const r = await listerDatesFigees(client)
+      if (r.actif) {
+        setDatesFigees(r.dates)
+        setEtatFigees('actif')
+      } else setEtatFigees('absent')
+    } catch {
+      // Une panne de lecture des copies figées ne bloque jamais le coffre.
+      setEtatFigees('erreur')
+    }
+  }, [client])
+
+  useEffect(() => {
+    void rechargerFigees()
+  }, [rechargerFigees])
 
   // Filtres demandés par l'adresse (carnet) : appliqués une fois les plans lus, puis retirés de l'URL.
   // Le niveau n'est retenu que si le coffre en contient (sinon aucune pastille ne permettrait de l'ôter).
@@ -332,8 +360,19 @@ function Coffre() {
   }
 
   async function dupliquer(plan: PlanCoffre) {
-    const r = await agir(() => dupliquerPlan(client!, plan), (copie) => `Enregistrement dupliqué : « ${copie.titre} ».`)
-    if (r.ok) choisir(r.valeur.id)
+    const r = await agir(
+      async () => {
+        const copie = await dupliquerPlan(client!, plan)
+        // La copie figée des questions suit (même texte, même date de copie côté documents).
+        if (datesFigees[plan.id]) await copierFigees(client!, plan.id, copie.id)
+        return copie
+      },
+      (copie) => `Enregistrement dupliqué : « ${copie.titre} ».`,
+    )
+    if (r.ok) {
+      void rechargerFigees()
+      choisir(r.valeur.id)
+    }
   }
 
   async function supprimer(plan: PlanCoffre) {
@@ -403,10 +442,19 @@ function Coffre() {
   const niveaux = [...new Set(tous.map((p) => p.contenu.levelSlug))].sort((a, b) => rangNiveau(a) - rangNiveau(b))
   const filtresActifs = filtreType !== null || filtreNiveau !== null || recherche.trim() !== ''
   const cartouche = cartoucheEffectif(cartoucheDepuisCompte(compte.profil, ecoleParDefaut(compte.ecoles)))
+  // « Figer les questions » d'un enregistrement d'avant : documents produits avec l'école par défaut (et
+  // son logo s'il est connu), comme le panneau l'aurait fait.
+  const cartoucheFiger = cartoucheDepuisCompte(compte.profil, ecoleParDefaut(ecolesAvecLogo(compte.ecoles, etatLogos)))
   const surtitreMiniature = [cartouche.ecoleNom, cartouche.professeur].filter(Boolean).join(' · ')
 
   const propsFiche = (plan: PlanCoffre) => ({
     plan,
+    client,
+    etatFigees,
+    figeLe: datesFigees[plan.id],
+    cartoucheFiger,
+    onFige: (planId: string, date: string) => setDatesFigees((d) => ({ ...d, [planId]: date })),
+    onTableAbsente: () => setEtatFigees('absent'),
     partage: etatPartages === 'actif' ? partageDuPlan(partages, plan.id) : null,
     partagesPrets: etatPartages !== 'chargement',
     infoPartage: infoPartage?.planId === plan.id ? infoPartage : null,
@@ -719,6 +767,10 @@ function Coffre() {
                     setRenommage(null)
                     setASupprimer(choisi.id)
                   }}
+                  onVoirQuestions={() => {
+                    setTiroirOuvert(true)
+                    requestAnimationFrame(() => requestAnimationFrame(() => racine.current?.querySelector<HTMLElement>('.coffre-tiroir [data-bloc="questions"]')?.scrollIntoView({ block: 'start' })))
+                  }}
                   onPartagerTiroir={() => {
                     setTiroirOuvert(true)
                     const p = etatPartages === 'actif' ? partageDuPlan(partages, choisi.id) : null
@@ -783,6 +835,12 @@ function contenuCourt(r: ResumePlan): string {
 
 interface ProprietesFiche {
   plan: PlanCoffre
+  client: SupabaseClient
+  etatFigees: EtatTableFigees
+  figeLe: string | undefined
+  cartoucheFiger: CartoucheEcole
+  onFige: (planId: string, figeLe: string) => void
+  onTableAbsente: () => void
   resume: ResumePlan
   surtitre: string
   origine: PlanCoffre | null
@@ -941,6 +999,8 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
         )}
       </div>
 
+      <QuestionsFigeesBloc plan={plan} client={p.client} etatTable={p.etatFigees} figeLe={p.figeLe} cartouche={p.cartoucheFiger} onFige={p.onFige} onTableAbsente={p.onTableAbsente} />
+
       {(p.origine || p.remediations.length > 0 || remediation) && (
         <div className="coffre-fiche-bloc coffre-liee">
           {remediation &&
@@ -1060,7 +1120,8 @@ function BlocPartage(p: ProprietesFiche) {
         <>
           <p className="coffre-note">
             Votre collègue doit être connecté à son compte professeur. Il ajoute une copie à ses documents (mêmes exercices ou nouveau tirage) : vos changements ne lui parviennent pas, et
-            inversement. Votre école et votre nom ne sont pas transmis : il imprime avec les siens.
+            inversement. Votre école et votre nom ne sont pas transmis : il imprime avec les siens. La copie figée des questions (qui les porte) reste chez vous :
+            votre collègue reçoit les exercices et peut figer ses propres documents.
           </p>
           {p.confirmationArret ? (
             <div className="profil-confirmation coffre-confirmation" role="group" aria-labelledby={`${idTitre}-conf`} onKeyDown={echap}>
@@ -1133,7 +1194,15 @@ function Miniature({ surtitre, titre }: { surtitre: string; titre: string }) {
 /** Téléphone : fiche en tiroir au-dessus de la barre « Mon espace » — réduit (type, date, titre,
  * résumé, « Ouvrir dans le panneau » + « … ») ou ouvert (fiche complète). */
 function Tiroir(
-  p: ProprietesFiche & { ouvert: boolean; onBasculer: () => void; onFermer: () => void; onRenommerTiroir: () => void; onSupprimerTiroir: () => void; onPartagerTiroir: () => void },
+  p: ProprietesFiche & {
+    ouvert: boolean
+    onBasculer: () => void
+    onFermer: () => void
+    onRenommerTiroir: () => void
+    onSupprimerTiroir: () => void
+    onPartagerTiroir: () => void
+    onVoirQuestions: () => void
+  },
 ) {
   const { plan, resume } = p
   const idCorps = `${p.titreId}-corps`
@@ -1171,9 +1240,10 @@ function Tiroir(
                 Ouvrir dans le panneau
               </Link>
               <MenuActions
-                libelle={`Autres actions — « ${plan.titre} » : voir le contenu, partager, renommer, dupliquer, supprimer`}
+                libelle={`Autres actions — « ${plan.titre} » : voir le contenu, voir les questions, partager, renommer, dupliquer, supprimer`}
                 actions={[
                   { texte: 'Voir le contenu', onChoisir: p.onBasculer },
+                  { texte: 'Voir les questions', onChoisir: p.onVoirQuestions },
                   { texte: partageActif ? 'Lien de partage' : 'Partager', onChoisir: p.onPartagerTiroir, desactive: p.occupe || !p.partagesPrets },
                   { texte: 'Renommer', onChoisir: p.onRenommerTiroir, desactive: p.occupe },
                   { texte: 'Dupliquer', onChoisir: p.onDupliquer, desactive: p.occupe },

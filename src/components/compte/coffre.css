@@ -231,3 +231,24 @@
   .coffre-partage-lien .carnet-bouton { flex: 1 1 100%; }
   .coffre-partage .profil-actions .carnet-bouton { min-height: 44px; }
 }
+
+/* ---------- copie figée des questions (0019) ---------- */
+.coffre-figees { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.coffre-figees-choix { gap: 6px; }
+/* Aperçu : la page A4 (820 px de mise en page) réduite à la largeur de la fiche ; papier blanc dans les
+   deux thèmes (c'est le document imprimé). */
+.coffre-apercu {
+  position: relative; overflow: hidden; width: 100%; border: 1px solid var(--line); border-radius: var(--radius);
+  background: #fff; box-shadow: 0 1px 3px rgba(24, 36, 48, 0.08);
+}
+.coffre-apercu iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+.coffre-apercu iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.coffre-apercu > .coffre-note { padding: 12px 14px; color: #4a4f58; }
+.coffre-figees-actions { flex-wrap: wrap; }
+@media (max-width: 759px) {
+  .coffre-figees-choix .coffre-pastille { min-height: 44px; }
+  .coffre-figees-actions .carnet-bouton { min-height: 44px; flex: 1 1 40%; }
+  .coffre-figees-bloc .profil-actions .carnet-bouton { min-height: 44px; }
+  /* Pastilles de la fiche : retour à la ligne plutôt que le défilement des filtres de la liste. */
+  .coffre-figees-choix { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 0; }
+}
