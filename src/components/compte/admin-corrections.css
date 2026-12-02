@@ -1,0 +1,196 @@
+/* ---------- onglet « Corrections du cours » de l'administration (maquettes 5 et 6 du mode correction) ----------
+ * Chargé avec la page d'administration (import d'`AdminCorrections.tsx`), APRÈS `admin.css`. Jetons du site seulement
+ * (clair, sombre, thèmes « Aa ») ; l'aperçu de la liste copiée reprend le fond sombre du bandeau (`--admin-sombre`).
+ * Téléphone (< 760 px) : cartes empilées, cibles ≥ 44 px. */
+
+.adco { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.adco .admin-message:focus { outline: none; }
+.adco .admin-message:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.adco-vide, .adco-absente { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--ink); }
+.adco-absente p { margin: 0; }
+
+/* ---------- à intégrer + aperçu de la liste ---------- */
+.adco-integration { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.adco-integrer {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 20px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.adco-integrer.rappel { border: 2px solid var(--accent); }
+.adco-integrer h2 { margin: 0; font: 600 1.2rem/1.25 var(--serif); color: var(--ink); }
+.adco-integrer p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+.adco-integrer .adco-rappel { color: var(--ink); padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); }
+.adco-integrer .adco-rappel strong { color: var(--accent-ink); }
+.adco-integrer .adco-apres-copie strong { color: var(--ink); }
+.adco-copier { min-height: 44px; padding: 10px 18px; font-size: 0.95rem; }
+.adco-copie { align-self: stretch; margin: 0; }
+.adco-copie.admin-copie-repli { display: flex; flex-direction: column; gap: 8px; }
+/* `admin.css` donne `flex: 1 1 100%` au libellé (rangée) : en colonne, il prendrait toute la hauteur. */
+.adco-copie.admin-copie-repli label { flex: none; }
+.adco-repli {
+  width: 100%; box-sizing: border-box; min-height: 120px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font: 400 0.82rem/1.45 var(--mono); resize: vertical;
+}
+.adco-apercu {
+  margin: 0; padding: 14px 16px; min-width: 0; max-height: 330px; overflow: auto; border-radius: var(--radius);
+  background: var(--admin-sombre); color: var(--admin-sur-sombre); font: 400 0.8rem/1.55 var(--mono);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.adco-apercu:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.adco-apercu-details summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--accent-ink); font: 600 0.9rem var(--sans);
+}
+.adco-apercu-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- barre : puces + chapitre ---------- */
+.adco-barre { justify-content: space-between; }
+.admin-puce.adco-puce-cote[aria-pressed="false"] { border-color: var(--attn); background: var(--attn-soft); }
+.adco-chapitre { display: inline-flex; align-items: center; gap: 8px; font: 600 0.85rem var(--sans); color: var(--ink-soft); min-width: 0; }
+.adco-chapitre select {
+  min-height: 40px; max-width: 320px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font: 500 0.9rem var(--sans);
+}
+.adco-chapitre select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.adco-archiver-tout {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 14px;
+  border: 1px solid var(--line-soft); border-left: 3px solid var(--good); border-radius: var(--radius); background: var(--good-soft);
+}
+.adco-archiver-tout p { margin: 0; font-size: 0.9rem; color: var(--ink); }
+
+/* ---------- liste ---------- */
+.adco-liste { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.adco-entetes, .adco-rangee {
+  display: grid; grid-template-columns: minmax(150px, 1.05fr) minmax(0, 2fr) 104px minmax(140px, 0.95fr) 148px; gap: 12px 16px; align-items: center;
+}
+.adco-entetes { padding: 0 16px; font: 600 0.7rem/1.35 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.adco-entetes span:last-child { grid-column: 4 / span 2; }
+.adco-groupe { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+.adco-groupe-tete {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 12px 16px;
+  background: var(--surface-2); border-bottom: 1px solid var(--line-soft);
+}
+.adco-groupe-tete h3 { margin: 0; font: 600 1.05rem/1.25 var(--serif); color: var(--ink); }
+.adco-lignes { list-style: none; margin: 0; padding: 0; }
+.adco-ligne + .adco-ligne { border-top: 1px solid var(--line-soft); }
+.adco-ligne.etat-mise-de-cote { background: color-mix(in srgb, var(--attn-soft) 70%, var(--surface)); }
+.adco-ligne.etat-retiree .adco-ou, .adco-ligne.etat-retiree .adco-change { color: var(--ink-soft); }
+.adco-rangee { padding: 12px 16px; }
+.adco-ou { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.adco-ou strong { font: 700 0.92rem/1.3 var(--sans); color: var(--ink); }
+.adco-ou span { font-size: 0.82rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.adco-ou .adco-deplacee { font-size: 0.76rem; color: var(--sky-ink); }
+.adco-change { min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.adco-texte { overflow-wrap: anywhere; }
+.adco-del { text-decoration: line-through; text-decoration-thickness: 1.5px; background: var(--bad-soft); color: color-mix(in srgb, var(--bad) 55%, var(--ink)); border-radius: 3px; }
+.adco-del + .adco-ins, .adco-ins + .adco-del { margin-left: 0.3em; }
+.adco-ins { text-decoration: none; background: var(--good-soft); color: var(--ink); border-radius: 3px; box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--good) 45%, transparent); }
+.adco-puce-nature {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: var(--plan-soft); color: var(--plan-ink); font: 600 0.82rem/1.3 var(--sans);
+}
+.adco-quand { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.adco-etat { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.adco-pastille { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font: 600 0.78rem/1.3 var(--sans); white-space: nowrap; }
+.adco-point { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.adco-pastille.en-ligne { background: var(--good-soft); color: color-mix(in srgb, var(--good) 70%, var(--ink)); }
+.adco-pastille.mise-de-cote { background: var(--attn-soft); color: color-mix(in srgb, var(--attn) 75%, var(--ink)); border: 1px solid color-mix(in srgb, var(--attn) 45%, transparent); }
+.adco-pastille.a-archiver { background: var(--sky-soft); color: var(--sky-ink); }
+.adco-pastille.retiree, .adco-pastille.archivee { background: var(--line-soft); color: var(--ink-soft); }
+.adco-sous-etat { font-size: 0.78rem; color: var(--ink-soft); }
+.etat-en-ligne .adco-sous-etat { color: var(--accent-ink); font-weight: 600; }
+.adco-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.adco-actions .carnet-bouton { min-height: 40px; }
+.adco-historique { width: 40px; padding: 0; }
+/* « Marquer comme intégrée » : sous Voir / horloge, sur toute la largeur de la colonne (largeur fixe : la colonne
+   « Ce qui a changé » garde la même largeur sur toutes les lignes). */
+.adco-actions .adco-archiver { order: 1; flex: 1 1 100%; white-space: normal; line-height: 1.25; text-align: center; }
+.carnet-bouton.adco-revoir { font-weight: 700; border-color: var(--attn); }
+
+/* ---------- historique ---------- */
+.adco-historique-liste { margin: 0 16px 12px; padding: 10px 14px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface-2); }
+.adco-historique-liste ol { margin: 6px 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+.adco-historique-liste li { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; color: var(--ink); }
+.adco-sous-titre { margin: 0; font: 600 0.7rem/1.35 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- mise de côté dépliée (planche 6) ---------- */
+.adco-detail { padding: 0 16px 16px; }
+.adco-cote {
+  display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid var(--attn); border-radius: var(--radius);
+  background: var(--surface);
+}
+.adco-cote-titre { margin: 0; display: flex; align-items: center; gap: 10px; font: 700 1rem/1.3 var(--sans); color: var(--ink); }
+.adco-exclam {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--attn-soft); color: color-mix(in srgb, var(--attn) 75%, var(--ink)); font-weight: 800;
+}
+.adco-explication { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft); }
+.adco-explication strong { color: var(--ink); }
+.adco-colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.adco-colonnes.une { grid-template-columns: minmax(0, 1fr); }
+.adco-colonne { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface-2); min-width: 0; }
+.adco-colonne .adco-texte, .adco-proposition .adco-texte, .adco-apercu-eleve { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink); }
+.adco-proposition { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 2px solid var(--sky); border-radius: var(--radius); background: var(--surface); }
+.adco-proposition .adco-sous-titre { color: var(--sky-ink); }
+.adco-proposition .admin-meta { margin: 0; }
+.adco-citation { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--ink); font-size: 0.95rem; }
+.adco-pied-cote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.adco-deja { align-self: flex-start; }
+.carnet-bouton.adco-reappliquer { background: var(--sky); border-color: var(--sky); color: var(--on-sky); font-weight: 600; }
+.carnet-bouton.adco-reappliquer:hover:not(:disabled) { background: var(--sky-ink); border-color: var(--sky-ink); color: var(--on-sky); }
+.carnet-bouton.adco-tard { border-color: transparent; }
+
+.adco-editeur { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 2px solid var(--sky); border-radius: var(--radius); background: var(--surface); }
+.adco-champ {
+  width: 100%; box-sizing: border-box; min-height: 110px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink); font: 400 16px/1.5 var(--sans); resize: vertical;
+}
+.adco-champ:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.adco-editeur .admin-meta, .adco-editeur .compte-erreur-champ { margin: 0; }
+.adco-apercu-eleve { padding: 8px 12px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface-2); }
+
+.adco-confirmation { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.adco-confirmation.danger { border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); background: var(--bad-soft); }
+.adco-confirmation p { margin: 0; font-size: 0.9rem; color: var(--ink); }
+.adco-confirmation .adco-confirmation-titre { font-weight: 700; font-size: 0.95rem; }
+
+/* ---------- archivées ---------- */
+.adco-archives { display: flex; flex-direction: column; gap: 10px; }
+.adco-archives-bouton {
+  align-self: flex-start; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--accent-ink);
+  font: 600 0.92rem var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.adco-archives-bouton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.adco-archives > div { display: flex; flex-direction: column; gap: 10px; }
+.adco-groupe.archive { opacity: 0.92; }
+
+/* ---------- écran moyen : colonnes resserrées ---------- */
+@media (max-width: 1099px) {
+  .adco-integration { grid-template-columns: minmax(0, 1fr); }
+  .adco-entetes, .adco-rangee { grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr) minmax(120px, 0.9fr) 148px; }
+  .adco-entetes span:nth-child(3) { display: none; }
+  .adco-entetes span:last-child { grid-column: 3 / span 2; }
+  .adco-rangee .adco-quand { grid-column: 3; grid-row: 2; }
+  .adco-rangee .adco-etat { grid-column: 3; grid-row: 1; }
+  .adco-rangee .adco-actions { grid-column: 4; grid-row: 1 / span 2; }
+  .adco-colonnes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- téléphone : cartes empilées ---------- */
+@media (max-width: 759px) {
+  .adco-barre { flex-direction: column; align-items: stretch; }
+  .adco-chapitre { justify-content: space-between; }
+  .adco-chapitre select { min-height: 44px; max-width: none; flex: 1 1 auto; min-width: 0; }
+  .adco-rangee { grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: row dense; gap: 8px 10px; padding: 14px; }
+  .adco-rangee .adco-ou { grid-column: 1 / -1; grid-row: auto; }
+  .adco-rangee .adco-change { grid-column: 1 / -1; grid-row: auto; }
+  .adco-rangee .adco-etat { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .adco-rangee .adco-quand { grid-column: 2; grid-row: auto; align-items: flex-end; text-align: right; }
+  .adco-rangee .adco-actions { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
+  .adco-actions .carnet-bouton, .adco .carnet-bouton, .adco .profil-lien-bouton { min-height: 44px; }
+  .adco-historique { width: 44px; }
+  .adco-groupe-tete { padding: 12px 14px; }
+  .adco-detail { padding: 0 10px 12px; }
+  .adco-cote { padding: 12px; }
+  .adco-historique-liste { margin: 0 10px 12px; }
+  .adco-integrer { padding: 14px; }
+  .adco-archiver-tout .carnet-bouton { width: 100%; }
+}

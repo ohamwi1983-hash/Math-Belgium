@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import '../components/carnet/carnet.css'
 import { MenuActions } from '../components/carnet/MenuActions'
 import { PanneauLateral } from '../components/carnet/PanneauLateral'
+import { AdminCorrections, IconeCorrections, useCorrectionsAdmin } from '../components/compte/AdminCorrections'
 import { Champ } from '../components/compte/Champ'
 import { MenuEspace } from '../components/compte/MenuEspace'
 import '../components/compte/profil.css'
@@ -38,7 +39,8 @@ import { finDeJournee, formaterCode, lireEntier, messageErreur } from '../lib/co
 /**
  * Page `/admin` quand les comptes sont configurés (réservée à `profils.est_admin`, garde
  * `PageReservee admin`). Refonte du 22/11/2026 (maquette « B, tableaux » + deux ajouts de « C ») :
- * menu « Mon espace », bandeau sombre, onglets Professeurs / Codes d'invitation (`?onglet=codes`),
+ * menu « Mon espace », bandeau sombre, onglets Professeurs / Codes d'invitation (`?onglet=codes`) / Corrections du
+ * cours (`?onglet=corrections`, mode correction 0018 : `components/compte/AdminCorrections.tsx`),
  * recherche et filtres, tableau + fiche à droite (`?prof=<id>` ; tiroir sur téléphone), « par quel
  * code » chaque professeur est arrivé (jointure côté client), repère « à accompagner », panneau
  * « + Inviter ». Mêmes RPC qu'avant, aucun SQL. L'admin ne voit que des NOMBRES (jamais plans,
@@ -49,7 +51,9 @@ export function AdminComptes() {
   const client = compte.client
   const id = useId()
   const [params, setParams] = useSearchParams()
-  const onglet: 'professeurs' | 'codes' = params.get('onglet') === 'codes' ? 'codes' : 'professeurs'
+  const parametreOnglet = params.get('onglet')
+  const onglet: Onglet = parametreOnglet === 'codes' ? 'codes' : parametreOnglet === 'corrections' ? 'corrections' : 'professeurs'
+  const chapitreCorrections = onglet === 'corrections' ? params.get('chapitre') : null
   const idChoisi = onglet === 'professeurs' ? params.get('prof') : null
   const etroit = useEtroit()
 
@@ -66,6 +70,7 @@ export function AdminComptes() {
   const [aDesactiver, setADesactiver] = useState<string | null>(null)
   const [aRevoquer, setARevoquer] = useState<string | null>(null)
   const [copie, setCopie] = useState<Copie | null>(null)
+  const corrections = useCorrectionsAdmin(client)
 
   const recharger = useCallback(async () => {
     if (!client) return
@@ -128,10 +133,10 @@ export function AdminComptes() {
     }
   }
 
-  function changerOnglet(o: 'professeurs' | 'codes', focus = false) {
+  function changerOnglet(o: Onglet, focus = false) {
     setCopie(null)
     setARevoquer(null)
-    setParams(o === 'codes' ? { onglet: 'codes' } : {}, { replace: true })
+    setParams(o === 'professeurs' ? {} : { onglet: o }, { replace: true })
     if (focus) requestAnimationFrame(() => document.getElementById(`${id}-onglet-${o}`)?.focus())
   }
 
@@ -184,6 +189,38 @@ export function AdminComptes() {
     <div className="admin">
       <MenuEspace>
         <div className="admin-contenu">
+          {onglet === 'corrections' ? (
+            <section className="admin-bandeau" aria-labelledby={`${id}-titre`}>
+              <span className="admin-bandeau-icone" aria-hidden="true">
+                <IconeCorrections />
+              </span>
+              <div className="admin-bandeau-texte">
+                <p className="admin-bandeau-surtitre">ADMINISTRATION</p>
+                <h1 id={`${id}-titre`}>Corrections du cours</h1>
+                <p className="admin-bandeau-sous-titre">Ce que vous avez corrigé dans les chapitres. Seul l’administrateur voit cette page.</p>
+              </div>
+              {corrections.etat === 'pret' && corrections.comptes.toutes > 0 && (
+                <ul className="admin-bandeau-pastilles" aria-label="En bref">
+                  <li className="admin-bandeau-pastille">
+                    <span className="admin-point bleu" aria-hidden="true" />
+                    {corrections.comptes.enLigne} en ligne
+                  </li>
+                  {corrections.comptes.misesDeCote > 0 && (
+                    <li className="admin-bandeau-pastille">
+                      <span className="admin-point orange" aria-hidden="true" />
+                      {pluriel(corrections.comptes.misesDeCote, 'mise de côté', 'mises de côté')}
+                    </li>
+                  )}
+                  {corrections.comptes.aArchiver > 0 && (
+                    <li className="admin-bandeau-pastille">
+                      <span className="admin-point ciel" aria-hidden="true" />
+                      {corrections.comptes.aArchiver} à archiver
+                    </li>
+                  )}
+                </ul>
+              )}
+            </section>
+          ) : (
           <section className="admin-bandeau" aria-labelledby={`${id}-titre`}>
             <span className="admin-bandeau-icone" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" focusable="false">
@@ -220,9 +257,22 @@ export function AdminComptes() {
                     {comptesProfs.accompagner} à accompagner
                   </li>
                 )}
+                {corrections.comptes.misesDeCote > 0 && (
+                  <li className="admin-bandeau-pastille admin-pastille-corrections">
+                    <span className="admin-point orange" aria-hidden="true" />
+                    {pluriel(corrections.comptes.misesDeCote, 'correction mise de côté', 'corrections mises de côté')}
+                  </li>
+                )}
+                {corrections.rappel.afficher && (
+                  <li className="admin-bandeau-pastille admin-pastille-corrections">
+                    <span className="admin-point orange" aria-hidden="true" />
+                    {pluriel(corrections.rappel.aIntegrer, 'correction à intégrer', 'corrections à intégrer')}
+                  </li>
+                )}
               </ul>
             )}
           </section>
+          )}
 
           {(message || erreur) && (
             <p className={`admin-message ${erreur ? 'compte-erreur-champ' : 'compte-message'}`} role={erreur ? 'alert' : 'status'}>
@@ -235,16 +285,16 @@ export function AdminComptes() {
             aria-label="Administration"
             className="admin-onglets"
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
-              const ordre = ['professeurs', 'codes'] as const
-              const i = ordre.indexOf(onglet)
+              const i = ONGLETS.indexOf(onglet)
+              const n = ONGLETS.length
               const cible =
-                e.key === 'ArrowRight' ? ordre[(i + 1) % 2] : e.key === 'ArrowLeft' ? ordre[(i + 1) % 2] : e.key === 'Home' ? ordre[0] : e.key === 'End' ? ordre[1] : null
+                e.key === 'ArrowRight' ? ONGLETS[(i + 1) % n] : e.key === 'ArrowLeft' ? ONGLETS[(i + n - 1) % n] : e.key === 'Home' ? ONGLETS[0] : e.key === 'End' ? ONGLETS[n - 1] : null
               if (!cible) return
               e.preventDefault()
               changerOnglet(cible, true)
             }}
           >
-            {(['professeurs', 'codes'] as const).map((o) => (
+            {ONGLETS.map((o) => (
               <button
                 key={o}
                 type="button"
@@ -256,15 +306,28 @@ export function AdminComptes() {
                 className="admin-onglet"
                 onClick={() => onglet !== o && changerOnglet(o)}
               >
-                {o === 'professeurs' ? 'Professeurs' : 'Codes d’invitation'}
-                {(o === 'professeurs' ? professeurs : invitations) && <span className="admin-onglet-compte">{o === 'professeurs' ? profs.length : comptesCodes.tous}</span>}
+                {o === 'professeurs' ? 'Professeurs' : o === 'codes' ? 'Codes d’invitation' : 'Corrections du cours'}
+                {o === 'corrections'
+                  ? corrections.etat === 'pret' && corrections.comptes.toutes > 0 && <span className="admin-onglet-compte">{corrections.comptes.toutes}</span>
+                  : (o === 'professeurs' ? professeurs : invitations) && <span className="admin-onglet-compte">{o === 'professeurs' ? profs.length : comptesCodes.tous}</span>}
               </button>
             ))}
           </div>
 
-          {copie && !inviter && <RetourCopie copie={copie} onFermer={() => setCopie(null)} />}
+          {copie && !inviter && onglet !== 'corrections' && <RetourCopie copie={copie} onFermer={() => setCopie(null)} />}
 
-          {onglet === 'professeurs' ? (
+          {onglet === 'corrections' ? (
+            <div role="tabpanel" id={`${id}-panneau-corrections`} aria-labelledby={`${id}-onglet-corrections`} className="admin-panneau-onglet">
+              <AdminCorrections
+                donnees={corrections}
+                client={client}
+                auteur={idMoi}
+                etroit={etroit}
+                chapitre={chapitreCorrections}
+                onChapitre={(c) => setParams(c ? { onglet: 'corrections', chapitre: c } : { onglet: 'corrections' }, { replace: true })}
+              />
+            </div>
+          ) : onglet === 'professeurs' ? (
             <div role="tabpanel" id={`${id}-panneau-professeurs`} aria-labelledby={`${id}-onglet-professeurs`} className="admin-panneau-onglet">
               <div className="admin-barre">
                 <div className="admin-recherche">
@@ -496,6 +559,9 @@ export function AdminComptes() {
 }
 
 /* ------------------------------------------------------------------------- petits morceaux */
+
+type Onglet = 'professeurs' | 'codes' | 'corrections'
+const ONGLETS: readonly Onglet[] = ['professeurs', 'codes', 'corrections']
 
 interface Copie {
   code: string

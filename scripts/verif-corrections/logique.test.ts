@@ -71,6 +71,12 @@ v(cibleDuChamp(r6.chapitre.sections[0], 'essentiel/0') === `s:${s0.id}/essentiel
 v(appliquerCorrections(ch, [corr(cibleMasque(blocs, 1), 'masquer', empreinteBloc(s0.blocks[1]), 'non')]).chapitre.sections[0].blocks.length === s0.blocks.length, 'démasqué')
 // ancre changée : mise de côté
 v(appliquerCorrections(ch, [corr(cibleAjout(blocs, 0, 1), 'ajout', 'f1:00000000', 'x')]).misesDeCote.length === 1, 'ajout à ancre changée : mis de côté')
+// ajout intégré dans le code (paragraphe déjà présent dans la liste) : intégré, jamais affiché deux fois
+{
+  const ch2 = { ...ch, sections: ch.sections.map((s, i) => (i === 0 ? { ...s, blocks: [s.blocks[0], { kind: 'para' as const, text: 'Après le premier.' }, ...s.blocks.slice(1)] } : s)) }
+  const r = appliquerCorrections(ch2, [aj])
+  v(r.integrees.length === 1 && r.integrees[0].id === aj.id && r.chapitre.sections[0].blocks.length === ch2.sections[0].blocks.length, 'ajout déjà dans le code : intégré, pas en double')
+}
 v(prochainRangAjout([aj, aj2], blocs, 0) === 3 && prochainRangAjout([aj], blocs, 5) === 1, 'prochain rang')
 
 // lexique

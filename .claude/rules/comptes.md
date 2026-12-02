@@ -1171,6 +1171,8 @@ professeurs, désactiver / réactiver — jamais soi-même —, liens `/evaluati
   codes, lien utilisé par → fiche, copie relue + repli, révoquer avec Échap, générer — validations,
   arguments RPC, sans limite = null —, état vide, erreur de chargement, non-admin, page historique, cibles
   ≥ 44 px, tiroir) ; `scrollWidth` = largeur, 0 erreur console.
+- 3e onglet **« Corrections du cours »** (`?onglet=corrections`, 02/12/2026, mode correction 0018) : voir
+  `.claude/rules/mode-correction.md`, « Onglet « Corrections du cours » de l'administration ».
 
 ## Harmonisation « Mon espace » (22/11/2026 : bandeau sombre + menu unique, AUCUN SQL)
 

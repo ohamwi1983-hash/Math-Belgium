@@ -404,6 +404,13 @@ export function appliquerCorrections(
   }
   for (const c of ajouts) {
     const a = lireCibleAjout(c.cible)
+    // « Intègre mes corrections » fait : le paragraphe est déjà dans le code (même liste de blocs). Sans ce test,
+    // l'ajout s'appliquait une seconde fois (bloc d'ancrage inchangé) et le paragraphe s'affichait en double.
+    const listeCode = a ? lireCible(origine, a.blocs) : undefined
+    if (Array.isArray(listeCode) && listeCode.some((b: Block) => b.kind === 'para' && b.text === c.valeur)) {
+      res.integrees.push(c)
+      continue
+    }
     const attendu = a ? empreinteAncre(origine, a.blocs, a.apres) : null
     if (!a || attendu === null || attendu !== c.empreinte) {
       res.misesDeCote.push({ correction: c, texteActuel: null })
