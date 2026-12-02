@@ -172,9 +172,9 @@ function mode(_e: ExerciceEquiv, p: PhaseEquiv): ModeEcran {
   return {
     type: "champs",
     champs: [
-      { label: "amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex. : 1/2" },
-      { label: "période", labelLatex: "T=", placeholder: "ex. : 4π" },
-      { label: "décalage vertical", labelLatex: "b=", placeholder: "ex. : −1" },
+      { label: "amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex. : 7/2" },
+      { label: "période", labelLatex: "T=", placeholder: "ex. : 7π" },
+      { label: "décalage vertical", labelLatex: "b=", placeholder: "ex. : 5" },
     ],
   };
 }

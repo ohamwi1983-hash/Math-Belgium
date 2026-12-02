@@ -103,7 +103,9 @@ function consigneGenerale(e: ExerciceOscillo): Frag[] {
   return [
     t(`L'écran d'un oscilloscope montre une tension sinusoïdale `),
     l("U(t)=U_{\\max}\\sin(\\omega t+\\varphi)"),
-    t(`. Le temps t = 0 est sur la ligne verticale du milieu. Réglages : 1 division horizontale = ${vT(e.msDiv)} ms ; 1 division verticale = ${vT(e.vDiv)} V.`),
+    t(". L'instant "),
+    l("t=0"),
+    t(` est sur la ligne verticale du milieu. Réglages : 1 division horizontale = ${vT(e.msDiv)} ms ; 1 division verticale = ${vT(e.vDiv)} V.`),
   ];
 }
 
@@ -124,11 +126,11 @@ function consigne(_e: ExerciceOscillo, p: PhaseOscillo): Frag[] {
 
 function mode(_e: ExerciceOscillo, p: PhaseOscillo): ModeEcran {
   const c = {
-    umax: { label: "Umax", labelLatex: "U_{\\max}=", unite: "V", placeholder: "ex. : 4" },
-    periode: { label: "T", labelLatex: "T=", unite: "ms", placeholder: "ex. : 16" },
-    frequence: { label: "f", labelLatex: "f=", unite: "Hz", placeholder: "ex. : 62,5" },
-    decalage: { label: "Φ", labelLatex: "\\Phi=", unite: "ms", placeholder: "ex. : −2" },
-    phi: { label: "φ", labelLatex: "\\varphi=", unite: "rad", placeholder: "ex. : π/4" },
+    umax: { label: "Umax", labelLatex: "U_{\\max}=", unite: "V", placeholder: "ex. : 7,5" },
+    periode: { label: "T", labelLatex: "T=", unite: "ms", placeholder: "ex. : 14" },
+    frequence: { label: "f", labelLatex: "f=", unite: "Hz", placeholder: "ex. : 70" },
+    decalage: { label: "Φ", labelLatex: "\\Phi=", unite: "ms", placeholder: "ex. : −3,5" },
+    phi: { label: "φ", labelLatex: "\\varphi=", unite: "rad", placeholder: "ex. : 2π/7" },
   }[p];
   return { type: "champs", champs: [c] };
 }

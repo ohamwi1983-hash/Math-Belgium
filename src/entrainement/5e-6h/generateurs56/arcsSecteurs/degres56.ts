@@ -125,8 +125,8 @@ function consigne(e: ExerciceDegres, p: PhaseDegres): Frag[] {
 }
 
 function mode(e: ExerciceDegres, p: PhaseDegres): ModeEcran {
-  if (p === "angleDeg") return { type: "champs", champs: [{ label: "angle en degrés", labelLatex: "\\theta=", unite: "°", placeholder: "ex. : 40" }] };
-  if (p === "angleRad") return { type: "champs", champs: [{ label: "angle en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex. : 2π/9" }] };
+  if (p === "angleDeg") return { type: "champs", champs: [{ label: "angle en degrés", labelLatex: "\\theta=", unite: "°", placeholder: "ex. : 50" }] };
+  if (p === "angleRad") return { type: "champs", champs: [{ label: "angle en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex. : 2π/7" }] };
   if (p === "arc") return { type: "champs", champs: [{ label: "longueur d'un arc", labelLatex: "s\\approx", unite: "cm", placeholder: "ex. : 4,19" }] };
   if (p === "aire") return { type: "champs", champs: [{ label: "aire d'un secteur", labelLatex: "A\\approx", unite: "cm²", placeholder: "ex. : 12,57" }] };
   const g = grandeur(e, p);

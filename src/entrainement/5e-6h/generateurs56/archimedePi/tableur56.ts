@@ -97,16 +97,16 @@ function consigne(e: ExerciceTableur, p: PhaseTableur): Frag[] {
 
 function mode(e: ExerciceTableur, p: PhaseTableur): ModeEcran {
   if (p === "archimede") return { type: "choix", options: options(e) };
-  if (p === "alpha") return { type: "champs", champs: [{ label: "α", labelLatex: "\\alpha=", unite: "rad", placeholder: "ex. : π/6" }] };
+  if (p === "alpha") return { type: "champs", champs: [{ label: "α", labelLatex: "\\alpha=", unite: "rad", placeholder: "ex. : π/7" }] };
   if (p === "ligne")
     return {
       type: "champs",
       champs: [
-        { label: `${e.N} sin α`, labelLatex: `${e.N}\\sin\\alpha\\approx`, placeholder: "ex. : 3,1058" },
-        { label: `${e.N} tan α`, labelLatex: `${e.N}\\tan\\alpha\\approx`, placeholder: "ex. : 3,2154" },
+        { label: `${e.N} sin α`, labelLatex: `${e.N}\\sin\\alpha\\approx`, placeholder: "ex. : 3,1234" },
+        { label: `${e.N} tan α`, labelLatex: `${e.N}\\tan\\alpha\\approx`, placeholder: "ex. : 3,2345" },
       ],
     };
-  return { type: "champs", champs: [{ label: "nombre de côtés", labelLatex: "n=", placeholder: "ex. : 24" }] };
+  return { type: "champs", champs: [{ label: "nombre de côtés", labelLatex: "n=", placeholder: "ex. : 6" }] };
 }
 
 function diagnostiquer(e: ExerciceTableur, p: PhaseTableur, v: string[]): StatutVerification[] {

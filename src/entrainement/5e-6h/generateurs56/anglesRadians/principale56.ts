@@ -111,17 +111,17 @@ function consigne(_e: ExercicePrincipale, p: PhasePrincipale): Frag[] {
 }
 
 function mode(_e: ExercicePrincipale, p: PhasePrincipale): ModeEcran {
-  if (p === "radians") return { type: "champs", champs: [{ label: "θ en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex. : 41π/6" }] };
-  if (p === "principale") return { type: "champs", champs: [{ label: "mesure principale", labelLatex: "\\theta_p=", unite: "rad", placeholder: "ex. : −5π/6" }] };
+  if (p === "radians") return { type: "champs", champs: [{ label: "θ en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex. : 41π/7" }] };
+  if (p === "principale") return { type: "champs", champs: [{ label: "mesure principale", labelLatex: "\\theta_p=", unite: "rad", placeholder: "ex. : −2π/7" }] };
   if (p === "cosSin")
     return {
       type: "champs",
       champs: [
-        { label: "cos θ", labelLatex: "\\cos\\theta=", placeholder: "ex. : −√3/2" },
-        { label: "sin θ", labelLatex: "\\sin\\theta=", placeholder: "ex. : 1/2" },
+        { label: "cos θ", labelLatex: "\\cos\\theta=", placeholder: "valeur exacte" },
+        { label: "sin θ", labelLatex: "\\sin\\theta=", placeholder: "valeur exacte" },
       ],
     };
-  return { type: "champs", champs: [{ label: "tan θ", labelLatex: "\\tan\\theta=", placeholder: "ex. : −√3/3 ou n'existe pas" }] };
+  return { type: "champs", champs: [{ label: "tan θ", labelLatex: "\\tan\\theta=", placeholder: "valeur exacte ou « n'existe pas »" }] };
 }
 
 const cosV = (e: ExercicePrincipale) => cosExact(reduire02(e.p));

@@ -173,7 +173,7 @@ export function App56gen33() {
       estNouvelle={estPrincipale}
       genererLibreNouvelle={genererPrincipale}
       rendreAncienne={(p) => <App56gen33Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
-      configNouvelle={{ id: "56gen33", titre: "Angles en radians sur le cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_PRINCIPALE, largeurFigure: 300 }}
+      configNouvelle={{ id: "56gen33", titre: "Angles en radians sur le cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_PRINCIPALE, largeurFigure: 300, figureToujoursVisible: true }}
     />
   );
 }

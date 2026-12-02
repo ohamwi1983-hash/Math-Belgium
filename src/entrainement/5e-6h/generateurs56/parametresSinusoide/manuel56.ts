@@ -144,13 +144,13 @@ function mode(_e: ExerciceManuel, p: PhaseManuel): ModeEcran {
     return {
       type: "champs",
       champs: [
-        { label: "A", labelLatex: "A=", placeholder: "ex. : −√2" },
-        { label: "ω", labelLatex: "\\omega=", placeholder: "ex. : π/2" },
-        { label: "φ", labelLatex: "\\varphi=", placeholder: "ex. : −π/3" },
-        { label: "b", labelLatex: "b=", placeholder: "ex. : 1" },
+        { label: "A", labelLatex: "A=", placeholder: "ex. : −√7" },
+        { label: "ω", labelLatex: "\\omega=", placeholder: "ex. : 5π/7" },
+        { label: "φ", labelLatex: "\\varphi=", placeholder: "ex. : −2π/7" },
+        { label: "b", labelLatex: "b=", placeholder: "ex. : 7" },
       ],
     };
-  const c = { amplitude: ["amplitude", "\\text{amplitude}=", "ex. : 3"], periode: ["T", "T=", "ex. : π ou 4"], frequence: ["fréquence", "f=", "ex. : 1/4"], decalage: ["Φ", "\\Phi=", "ex. : −π/8"] }[p];
+  const c = { amplitude: ["amplitude", "\\text{amplitude}=", "ex. : 7/3"], periode: ["T", "T=", "ex. : 7π"], frequence: ["fréquence", "f=", "ex. : 2/7"], decalage: ["Φ", "\\Phi=", "ex. : −5π/7"] }[p];
   return { type: "champs", champs: [{ label: c[0], labelLatex: c[1], placeholder: c[2] }] };
 }
 

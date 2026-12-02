@@ -4828,3 +4828,65 @@ interdite / autorisée) : 0 débordement ni formule coupée à 680 / 820 / 1 280
 **Piège d'outil** : le serveur Vite de contrôle (`watch: null`) garde en mémoire les modules déjà transformés — le
 REDÉMARRER (et vider son `cacheDir`) après chaque modification, sinon parcours et documents testent l'ancien code ;
 de même, rebâtir le collecteur (esbuild, `NODE_PATH` vers `node_modules` pour résoudre `katex`) avant de le relancer.
+
+## 5e (6h), « Fonctions trigonométriques », chantier D1 — copies enrichies 56gen29–56gen37 (02/12/2026)
+
+- **Copies** (85 fichiers + 9 `exportEvaluation56.ts`) : 56gen29 ← 5gen56, 56gen30 ← 5gen6, 56gen31 ← 5gen7,
+  56gen32 ← 5gen12, 56gen33 ← 5gen51, 56gen34 ← 5gen8, 56gen35 ← 5gen52, 56gen36 ← 5gen9, 56gen37 ← 5gen53. L'outil
+  `copier.mjs` du dossier 56-D n'existait plus : sa méthode est reproduite (`scratchpad/c56-trigo/d1/copier.mjs` :
+  graphe des imports relatifs de `src/`, fichiers de `5e-4h/` atteints SEULEMENT depuis l'appli et l'adaptateur du
+  générateur → copiés dans `generateurs56/<nom>/{core,moteur,ui,composants,export}`, imports réécrits, en-tête « Copie
+  5e (6h) de … »). En-tête « 5e (6h) — Entraînement » / « Fonctions trigonométriques » ; crochets `__debug56genN`.
+  Deux crochets FACULTATIFS ajoutés au socle partagé `5e-4h/components5e/CoqueTrig5e.tsx` (`eyebrow`,
+  `auNouvelExercice`, `auChoixVariante` ; absents : rendu et comportement de 5gen50–53 inchangés). Alias provisoires
+  du registre remplacés ; adaptateurs dans `EVALUATION_ADAPTER_REGISTRY_56` ; union `IdGenerateurPilote` ;
+  `generateursPilote.ts` (sections `encadrer-pi` … `lecture-graphique`, processus 2/2/2/3/1/2/2/2/1) ;
+  regroupements = ceux de la 4h (56gen30, 32–37) ; **chapitre activé** dans `chapitresFonctionnels.ts`.
+- **Identité** (`identite.ts`, 60 graines × (tirage libre + chaque variante d'origine), 1 920 tirages) : instance ET
+  sorties papier (énoncé, énoncé papier, corrigé, brève, barème, profil, critères, regroupement) identiques à la 4h,
+  avant ET après les enrichissements. Nuance : `calculatriceIndispensable: true` devient la liste explicite des ids
+  (forme d'`adaptateurMixte`, même sens).
+- **Casio Graph Math+** : aucun `calcul: 'exacte'` changé dans les copies. Nouvelles variantes : `exacte` seulement
+  pour « mesure principale » (56gen33) et « expressions du manuel » (56gen34) — faisables sans calculatrice, et la
+  Casio en mode Math donnerait cos(17π/6) = −√3/2 directement : tirées seulement en « calculatrice interdite » ; les
+  variantes de calcul (tableur, degrés, partage, polygone inscrit, terrain, plat) : `calculatrice` +
+  `calculatriceIndispensable`.
+- **Variantes ajoutées** (fin de catalogue ; taux de tirage de l'appli) :
+  56gen29 `tableur` (1/4 ; doublements 6 → 96, α = π/n EXACT en radians, une ligne du tableau au dix-millième, premier
+  n dont l'écart < ε — seuils à 15 % au moins de chaque écart —, encadrement d'Archimède 3 + 10/71 < π < 3 + 1/7 jugé) ;
+  56gen30 `degres` (formes arc + aire en degrés, deux arcs, deux aires, deux rayons depuis un arc — un angle en degrés,
+  l'autre en radians) et `partage` (n arcs égaux : 360°/n, 2π/n exact, arc, aire) (1/3 à elles deux) ; 56gen31
+  `inscrit` (1/4 ; octogone / décagone / dodécagone, r = 2 et r = 1 du manuel une fois sur trois : angle AOB exact,
+  petit arc couvrant k côtés, aire du triangle AOB ½r² sin θ, aire hors du polygone) ; 56gen32 `terrainJeu` (verdict
+  « la zone convient ? » à parts égales AVANT les nombres, superficie à ≥ 5 % de l'aire, |PH|² = |OH|·|HM|, rayon,
+  angle 180° − 2 arctan, aire) et `fragmentPlat` (R = (c²/4 + f²)/(2f), angle, arc, périmètre) (2/5) ; 56gen33
+  `principale` (1/3 ; 17π/6, −23π/4… ou 1 230°, −495°… ; ]−π ; π] ; cos, sin ; tan lue sur la tangente en A, figure
+  avec T) ; 56gen34 `manuel` (1/3 ; a sin(b(x + c/b)) + d, ω en π, A = −√2 ou −√3, A sin(π(x − h)/m) ; A, ω, φ, b,
+  amplitude, T, f, Φ exacts ; φ ∈ ]−π ; π] non nul) ; 56gen35 `cosinus` et `unites` — **voie 1** (mêmes écrans de
+  placement de points) : le cosinus est tracé en interne comme A sin(ωx + φ + π/2) + b avec φ + π/2 NON ramené, pour
+  que Φ (sinus) + T/4 = −φ/ω du cosinus EXACTEMENT ; période affichée = points j = 1…5, report j = −2, −1, 0, 6
+  (`variantes56.ts::PhiAffiche`, `pointsPeriode56`, textes, messages et corrigé sensibles à la variante) ; `unites` :
+  ω = π/2, π/6, π/12 (T = 4, 12, 24) ; 56gen36 `periodesCourtes` (voie 1 ; T = 2π/3 ou π/2, Φ = −T/8, −T/4, −3T/8) et
+  `oscillogramme` (socle d'écrans ; écran quadrillé 10 × 8 divisions, ms et V par division, T = 4, 8, 16 ou 20 ms :
+  Uₘₐₓ, T, f en Hz, Φ à une période près, φ à 2π près) — 5gen9 n'avait pas de catalogue : catalogue de l'appli =
+  celui de l'adaptateur + « tirage d'origine » en dernier (jamais dans un code), sélecteur ajouté à l'appli d'origine
+  quand elle est pilotée ; 56gen37 `equivalentes` (1/4 ; quatre courbes A·g(ωx) + b, g ∈ {sin, cos, −sin, −cos},
+  A = 1/2 possible, ω = 1/2 possible, b négatif possible ; SIX expressions par angles associés, un écran par
+  expression « quelle courbe ? », puis amplitude, période, décalage vertical).
+- **Écarts au plan** : 56gen37 « ex. 9 » (paramètres qui diffèrent par expression) n'est pas une variante à part :
+  la variante d'origine « mélange » le couvre, et amplitude 1/2, x/2, b < 0 sont dans `equivalentes` ;
+  l'oscilloscope y = 2 sin x (expl. 9 a) n'est pas une variante (sans décalage, rien de nouveau à construire).
+- **Mesuré** : collecteur (`collecteur.ts`, 400 tirages par famille nouvelle, réponses RECALCULÉES depuis les seules
+  données de l'instance) : bonnes réponses jugées justes, réponse modifiée jugée fausse, option fausse refusée,
+  illisible → `parse_error`, KaTeX strict de tous les textes (écran, aides, pièges, corrigé, papier, barème), aucune
+  notation clavier / NaN / point décimal : 0 anomalie ; verdict du terrain 204 / 196 ; 56gen35 cosinus / unités :
+  paramètres, période et report justes acceptés, faux refusés. Playwright (`parcours-d1.cjs`, iPhone 13 clair et
+  1 280 px sombre, chaque variante par `?code=` ; variantes du socle : passe juste, passe fausse — illisible sans
+  tentative, réponses fausses jusqu'à la réponse révélée —, puis « Nouvel exercice » ; variantes d'origine et voie 1 :
+  ouverture) : 92 parcours, 0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », `.katex-error`, numéro de
+  chapitre. Documents réels (`docs-d1.cjs`, repris du chantier E1 ; nouvelles variantes puis variantes d'origine ;
+  évaluation 2 séries + aménagée + corrigé + grille + Word copie / corrigé / grille, feuille + aménagée, une et deux
+  colonnes, calculatrice interdite / autorisée) : 38 HTML, 0 `.katex-error`, 0 formule coupée, 0 débordement à 820
+  et 1 280 px ; à 680 px, la feuille A4 elle-même (794 px) dépasse la fenêtre, pour TOUS les documents, variantes
+  d'origine comprises (mise en page, pas contenu). Placeholders des champs hors de l'espace des tirages
+  (dénominateur 7, comme 5gen9).

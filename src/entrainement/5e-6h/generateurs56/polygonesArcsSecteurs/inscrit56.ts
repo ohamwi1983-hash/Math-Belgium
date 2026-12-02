@@ -94,7 +94,7 @@ function consigne(e: ExerciceInscrit, p: PhaseInscrit): Frag[] {
 }
 
 function mode(_e: ExerciceInscrit, p: PhaseInscrit): ModeEcran {
-  if (p === "angle") return { type: "champs", champs: [{ label: "angle AOB", labelLatex: "\\widehat{AOB}=", unite: "rad", placeholder: "ex. : π/3" }] };
+  if (p === "angle") return { type: "champs", champs: [{ label: "angle AOB", labelLatex: "\\widehat{AOB}=", unite: "rad", placeholder: "ex. : 2π/7" }] };
   if (p === "arc") return { type: "champs", champs: [{ label: "longueur de l'arc", labelLatex: "s\\approx", unite: "cm", placeholder: "ex. : 3,14" }] };
   if (p === "triangle") return { type: "champs", champs: [{ label: "aire du triangle AOB", labelLatex: "\\mathcal{A}_{AOB}\\approx", unite: "cm²", placeholder: "ex. : 1,41" }] };
   return { type: "champs", champs: [{ label: "aire hors du polygone", labelLatex: "\\mathcal{A}\\approx", unite: "cm²", placeholder: "ex. : 1,25" }] };
