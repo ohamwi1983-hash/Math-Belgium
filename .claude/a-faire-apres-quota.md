@@ -48,7 +48,7 @@ Maquettes en 5 planches du 29/11/2026 (point 4 de 4e « Statistique descriptive 
 - Diapos : texte tapé (formule rendue) et formes (rectangle, cercle, flèche). Cache à dévoiler et loupe REFUSÉS (29/11/2026).
 - Rien de retenu côté professeur hors projection (rituel, question flash, calendrier, rattrapage, cotes : refusés).
 
-## 4. Mode correction des textes par l'administrateur (décidé le 01/12/2026, REPORTÉ à plus tard par le professeur)
+## 4. Mode correction des textes par l'administrateur (décidé le 01/12/2026 — FAIT le 02/12/2026, voir `.claude/rules/mode-correction.md`)
 
 Maquettes validées (8 planches) : `scratchpad/maquette-correction/` (peut avoir disparu ; refaire à partir de ce résumé).
 Le professeur suit TOUTES les recommandations :

@@ -85,7 +85,8 @@ partagé) : `0019_questions_figees.sql` (section « Copie figée des questions �
   Restent au tutoiement les textes destinés aux élèves même vus depuis l'espace : diapos (« Teste-toi »,
   « Scanne pour t'entraîner »), consigne projetée de la page des élèves, aperçu « Publié par ton professeur »,
   « Pour t'entraîner » du texte copié pour les élèves, exemples de consignes papier (« Écris au stylo… »),
-  « Tu es élève ? » de la page de connexion. Messages SQL des migrations (`raise exception`) : inchangés.
+  « Tu es élève ? » de la page de connexion. Messages SQL des migrations (`raise exception`) : les trois qui tutoyaient (0001 `admin_definir_actif`, 0009
+  `partages_plans_avant_insertion`, 0010 `nouveau_code_classe`) sont passés au vouvoiement par 0018 (fonctions recréées).
 
 ## Configuration
 
