@@ -1,94 +1,121 @@
 /* ---------- Pages de l'espace professeur réorganisé (27/11/2026) : tableau de bord (`/espace`), « Préparer
  * un cours » (`/espace/preparer`), vue d'ensemble de « Mes classes » (`/carnet`). Importé par ces pages
- * (et par `CarnetPage`). Classes `ep-*` ; jetons du site, clair et sombre ; téléphone d'abord. */
-
-.page-tool:has(> .espace-tdb), .page-tool:has(> .espace-preparer) { padding-top: 24px; max-width: 1320px; }
+ * (et par `CarnetPage`). Classes `ep-*` ; jetons du site, clair et sombre ; téléphone d'abord.
+ * Tableau de bord et vue d'ensemble habillés le 02/12/2026 (direction A, maquettes `A-tableau-*`,
+ * `A-classes-*`) : fondations dans `espace.css`. */
 
 /* ---------- tableau de bord ---------- */
-.ep-tdb-haut { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.ep-tdb-haut { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .ep-tdb-haut > .ep-carte { display: flex; flex-direction: column; }
-.ep-carte-pied { margin: auto 0 0; padding-top: 14px; }
+.ep-carte-pied { margin: 0; padding-top: 8px; }
 .ep-vide-bloc { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .ep-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 
-.ep-cours-liste { list-style: none; margin: 4px 0 0; padding: 0; }
+/* « Aujourd'hui » : un créneau par ligne — heure en grand chiffre Fraunces, pastille de la classe, chapitre et
+ * point, état ou actions ; le cours en cours mis en avant (fond, trait cuivre). */
+.ep-cours-liste { list-style: none; margin: 2px 0 4px; padding: 0; display: flex; flex-direction: column; }
 .ep-cours {
-  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  padding: 14px 0; border-top: 1px solid var(--line-soft);
+  display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 14px 12px; border-top: 1px solid color-mix(in srgb, var(--ep-sur-nuit) 14%, transparent);
 }
-.ep-cours-heure { font: 600 1rem var(--mono); color: var(--ink-soft); }
-.ep-cours-texte { min-width: 0; display: flex; flex-direction: column; gap: 6px; color: var(--ink); overflow-wrap: anywhere; }
+.ep-cours:first-child { border-top: 0; }
+.ep-cours-heure { font: 600 1.25rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--ep-sur-nuit-accent); white-space: nowrap; }
+.ep-cours-texte { min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.ep-cours-texte p { margin: 0; }
+.ep-cours-ligne { font-size: 0.97rem; line-height: 1.4; }
+.ep-cours-ligne .ep-cl { margin-right: 6px; }
 .ep-cours-ligne strong { font-weight: 700; }
-.ep-cours-court { display: none; }
-.ep-cours-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ep-cours.supprime { color: var(--ink-faint); }
-.ep-cours.supprime .ep-cours-texte { color: var(--ink-soft); }
-.ep-cours.supprime { grid-template-columns: 64px minmax(0, 1fr); }
-.ep-cours-action { flex: none; }
+.ep-cours-sous { color: var(--ep-sur-nuit-doux); font-size: 0.94rem; line-height: 1.4; }
+.ep-cours-maintenant { display: block; margin-bottom: 4px; font: 600 0.8rem/1.3 var(--sans); color: var(--ep-sur-nuit-accent); }
+.ep-cours-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ep-nuit .ep-chip.evaluation { background: color-mix(in srgb, var(--bad) 22%, var(--ep-nuit)); color: color-mix(in srgb, var(--bad) 35%, var(--ep-sur-nuit)); }
+.ep-nuit .ep-chip.devoir { background: color-mix(in srgb, var(--accent) 22%, var(--ep-nuit)); color: color-mix(in srgb, var(--accent) 35%, var(--ep-sur-nuit)); }
+.ep-cours.maintenant {
+  background: color-mix(in srgb, var(--ep-sur-nuit) 8%, transparent); border-radius: var(--ep-rayon-tuile); border-top-color: transparent;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.ep-cours.maintenant + .ep-cours { border-top-color: transparent; }
+.ep-cours:is(.maintenant, .deux-actions) .ep-cours-act { grid-column: 2 / -1; justify-content: flex-start; }
+.ep-cours.deux-actions { align-items: start; }
+.ep-cours.deux-actions .ep-cours-heure { padding-top: 4px; }
+.ep-cours.supprime { grid-template-columns: 80px minmax(0, 1fr); }
+.ep-cours.supprime .ep-cours-heure, .ep-cours.supprime .ep-cours-ligne { color: var(--ep-sur-nuit-doux); }
+.ep-cours-etat { display: inline-flex; align-items: center; gap: 6px; color: var(--ep-sur-nuit-vert); font: 600 0.88rem var(--sans); white-space: nowrap; }
+.ep-cours-act { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ep-cours-etat + .ep-cours-act { grid-column: 2 / -1; justify-content: flex-start; }
 .ep-cours-action svg { flex: none; }
 
-.ep-avenir-liste { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+/* « À venir » : tuile de date (grand chiffre), titre, pastille douce de la classe, détail, rappel. */
+.ep-avenir-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ep-avenir-liste li + li { border-top: 1px solid var(--line-soft); }
 .ep-avenir-ligne {
-  display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 8px 6px; border-radius: 8px;
+  display: flex; align-items: flex-start; gap: 14px; min-height: 44px; padding: 12px 6px; margin: 0 -6px; border-radius: var(--ep-rayon-bouton);
   color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
 }
+.ep-avenir-liste li:first-child .ep-avenir-ligne { padding-top: 4px; }
 .ep-avenir-ligne:hover { background: var(--surface-2); }
 .ep-avenir-ligne:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ep-avenir-ligne .ep-chip { flex: none; white-space: nowrap; }
-.ep-avenir-texte { min-width: 0; }
+.ep-date {
+  flex: none; width: 52px; box-sizing: border-box; padding: 5px 0 6px; border: 1px solid var(--line-soft); border-radius: var(--ep-rayon-bouton);
+  background: var(--surface-2); color: var(--ink-soft); text-align: center; font: 500 0.75rem/1.2 var(--sans);
+}
+.ep-date b { display: block; font: 600 1.4rem/1.05 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
+.ep-date.rouge { background: var(--bad-soft); border-color: transparent; }
+.ep-date.rouge b { color: var(--bad); }
+.ep-avenir-texte { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 0.94rem; line-height: 1.4; }
+.ep-avenir-titre .ep-cl { height: 24px; min-width: 0; font-size: 0.82rem; }
+.ep-avenir-detail { color: var(--ink-soft); }
+.ep-avenir-texte .ep-rappel { margin-top: 6px; }
+.ep-avenir-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 
-/* Les quatre portes (cartes du tableau de bord). */
+/* Les quatre portes (cartes du tableau de bord) : tuile d'icône, titre, phrase, liens à chevron. */
 .ep-portes-cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.ep-porte-carte {
-  --porte: var(--ink-soft);
-  display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 20px; background: var(--surface);
-  border: 1px solid var(--line-soft); border-top: 5px solid var(--porte); border-radius: var(--ep-rayon);
-}
-.ep-porte-carte.ep-porte-classes { --porte: var(--good); }
-.ep-porte-carte.ep-porte-preparer { --porte: var(--sky); }
-.ep-porte-carte.ep-porte-documents { --porte: var(--plan); }
-.ep-porte-carte .ep-porte-icone { width: 52px; height: 52px; border-radius: 12px; }
-.ep-porte-carte .ep-porte-icone svg { width: 26px; height: 26px; }
-.ep-porte-carte h2 { margin: 0; font: 600 1.35rem/1.15 var(--serif); }
-.ep-porte-carte h2 a { color: var(--ink); text-decoration: none; }
-.ep-porte-carte h2 a:hover { color: var(--accent-ink); text-decoration: underline; }
+.ep-porte-carte { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 18px; }
+.ep-porte-carte .ep-porte-icone { width: 44px; height: 44px; border-radius: var(--ep-rayon-tuile); }
+.ep-porte-carte .ep-porte-icone svg { width: 22px; height: 22px; }
+.ep-porte-carte.ep-porte-reglages .ep-porte-icone { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line-soft); }
+.ep-porte-carte-texte { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ep-porte-carte h2 { margin: 0; font: 700 1.125rem/1.25 var(--sans); }
+.ep-porte-carte h2 a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; color: var(--ink); text-decoration: none; }
+.ep-porte-carte h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ep-porte-carte h2 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ep-porte-phrase { margin: 6px 0 0; color: var(--ink-soft); }
-.ep-porte-court { display: none; margin: 4px 0 0; color: var(--ink-soft); }
-.ep-porte-liens { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ep-porte-phrase { margin: 0; color: var(--ink-soft); font-size: 0.91rem; line-height: 1.45; }
+.ep-porte-court { display: none; margin: 0; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.4; }
+.ep-porte-liens { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
 .ep-porte-liens a {
-  display: inline-flex; gap: 6px; align-items: baseline; min-height: 36px; padding: 6px 0; color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 6px 0;
+  border-top: 1px solid var(--line-soft); color: var(--ink); font: 500 0.91rem/1.3 var(--sans); text-decoration: none;
 }
-.ep-porte-liens a span { color: var(--porte); font-weight: 700; }
-.ep-porte-liens a:hover { color: var(--accent-ink); text-decoration: underline; }
+.ep-porte-liens a .ep-ico { color: var(--ink-faint); }
+.ep-porte-liens a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ep-porte-liens a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ep-porte-chevron { display: none; color: var(--ink-faint); }
 
 @media (max-width: 1180px) {
   .ep-portes-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 980px) {
-  .ep-tdb-haut { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1040px) {
+  .ep-tdb-haut { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 @media (max-width: 759px) {
-  .page-tool:has(> .espace-tdb), .page-tool:has(> .espace-preparer) { padding-top: 12px; }
   .ep-carte { padding: 16px; }
-  .ep-cours { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; }
-  .ep-cours-detail { display: none; }
-  .ep-cours-court { display: inline; }
-  .ep-cours-action { width: 48px; min-height: 48px; padding: 0; }
-  .ep-cours-action .ep-cours-action-texte {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-  .ep-cours-action svg { width: 20px; height: 20px; }
-  .ep-avenir { order: 3; }
-  .ep-portes-cartes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .ep-porte-carte { flex-direction: row; align-items: center; gap: 16px; padding: 16px; border-top-width: 1px; border-left: 5px solid var(--porte); }
-  .ep-porte-carte .ep-porte-icone { width: 48px; height: 48px; }
-  .ep-porte-carte h2 { font: 700 1.1rem var(--sans); }
+  .ep-carte.ep-nuit { padding: 18px; }
+  .ep-cours { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 4px 12px; padding: 12px 8px; }
+  .ep-cours-heure { padding-top: 4px; font-size: 1.15rem; }
+  .ep-cours.maintenant .ep-cours-heure { padding-top: 22px; }
+  .ep-cours-etat { grid-column: 2; margin-top: 4px; }
+  .ep-cours-act, .ep-cours.maintenant .ep-cours-act, .ep-cours-etat + .ep-cours-act { grid-column: 1 / -1; justify-content: stretch; margin-top: 8px; }
+  .ep-cours-act .ep-bouton { flex: 1 1 100%; }
+  .ep-cours.maintenant .ep-cours-act .ep-bouton { flex-basis: 100%; }
+  .ep-cours:is(.maintenant, .deux-actions) .ep-cours-act { grid-column: 2 / -1; }
+  .ep-portes-cartes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ep-porte-carte { position: relative; flex-direction: row; align-items: center; gap: 14px; min-height: 72px; padding: 12px 14px; }
+  .ep-porte-carte h2 { font-size: 1.06rem; }
   .ep-porte-phrase, .ep-porte-liens { display: none; }
   .ep-porte-court { display: block; }
+  .ep-porte-carte-texte { flex: 1; gap: 2px; }
+  .ep-porte-chevron { display: block; }
   /* Toute la carte cliquable (le lien du titre s'étend). */
-  .ep-porte-carte { position: relative; }
   .ep-porte-carte h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--ep-rayon); }
 }
 
@@ -96,8 +123,8 @@
 .ep-outils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .ep-outil { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; align-items: start; scroll-margin-top: 16px; }
 .ep-outil-icone {
-  width: 60px; height: 60px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-  background: var(--sky-soft); color: var(--sky);
+  width: 60px; height: 60px; border-radius: var(--ep-rayon-tuile); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--sky-soft); color: var(--sky-ink);
 }
 .ep-outil-icone svg { width: 28px; height: 28px; }
 .ep-outil h2 { margin: 2px 0 0; font: 600 1.3rem/1.2 var(--serif); color: var(--ink); }
@@ -123,24 +150,60 @@
   .ep-projeter-form select { width: 100%; }
 }
 
-/* ---------- Mes classes : vue d'ensemble ---------- */
-.ep-classes-tete { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.ep-classes-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-.ep-classe { display: flex; flex-direction: column; gap: 10px; }
-.ep-classe-tete { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-.ep-classe-tete h3 { margin: 0; font: 600 1.45rem/1.1 var(--serif); }
+/* ---------- Mes classes : vue d'ensemble (cartes de classe) ---------- */
+/* En-tête propre à la vue d'ensemble : pastilles et « Ajouter une classe » sur la ligne sous la phrase. */
+.ep-cadre .ep-tete-ensemble > .profil-bandeau-texte { flex: 1 1 100%; }
+.ep-cadre .ep-tete-ensemble { align-items: center; }
+.ep-classes-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; align-items: start; }
+.ep-classe { display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.ep-classe-tete { display: flex; align-items: center; gap: 10px; }
+.ep-classe-point { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.ep-classe-tete h3 { margin: 0; min-width: 0; font: 700 1.75rem/1 var(--serif); overflow-wrap: anywhere; }
 .ep-classe-tete h3 a { color: var(--ink); text-decoration: none; }
-.ep-classe-tete h3 a:hover { color: var(--accent-ink); text-decoration: underline; }
+.ep-classe-tete h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ep-classe-tete h3 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ep-classe-niveau { font-family: var(--serif); }
-.ep-classe p { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
-.ep-classe .ep-classe-en-cours { color: var(--ink); }
-.ep-progres { display: block; height: 9px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
-.ep-progres > span { display: block; height: 100%; border-radius: 999px; background: var(--good); }
-.ep-classe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.ep-classe-alerte { color: var(--bad) !important; }
-
+.ep-classe-tete .ep-chip { margin-left: auto; flex: none; }
+.ep-classe p { margin: 0; overflow-wrap: anywhere; }
+.ep-classe-niveau { margin-top: -8px !important; color: var(--ink-soft); font-size: 0.91rem; }
+.ep-classe-en-cours { display: flex; flex-direction: column; gap: 2px; color: var(--ink); font-size: 0.97rem; line-height: 1.45; }
+.ep-classe-etiquette { color: var(--ink-faint); font-size: 0.94rem; }
+.ep-classe-chapitre { font: 600 1.125rem/1.3 var(--serif); }
+.ep-classe-progres { display: flex; align-items: center; gap: 10px; }
+.ep-progres { display: block; flex: 1 1 auto; min-width: 60px; height: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+.ep-progres > span { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--good)); }
+.ep-classe-progres-texte { flex: none; color: var(--ink-soft); font-size: 0.88rem; white-space: nowrap; }
+.ep-classe-infos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ep-classe-infos li { display: flex; align-items: flex-start; gap: 8px; min-height: 30px; font-size: 0.94rem; line-height: 1.45; }
+.ep-classe-infos li > .ep-ico { margin-top: 2px; color: var(--ink-faint); }
+.ep-classe-infos li > span { min-width: 0; }
+.ep-classe-alerte, .ep-classe-alerte > .ep-ico { color: var(--bad) !important; }
+.ep-classe-alerte .ep-lien-fiche { min-height: 0; padding: 0; }
+.ep-classe-faible { color: var(--ink-faint); }
+.ep-classe-ok { color: var(--good); font-weight: 600; }
+.ep-classe-ok > .ep-ico { color: var(--good) !important; }
 /* Rappels J−7 / J−2 (tableau de bord, carte de la classe), « Annoncer une évaluation » (27/11/2026). */
-.ep-rappel { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--attn-soft); color: color-mix(in srgb, var(--attn) 70%, var(--ink)); font: 600 0.78rem/1.6 var(--sans); white-space: nowrap; }
-
+.ep-rappel { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 999px; background: var(--attn-soft); color: color-mix(in srgb, var(--attn) 70%, var(--ink)); font: 600 0.8rem/1.6 var(--sans); white-space: nowrap; }
+/* Actions de la carte : lignes à chevron sous un filet (ordinateur), deux colonnes de boutons (téléphone). */
+.ep-classe-actions { list-style: none; display: flex; flex-direction: column; margin: 0 -22px -20px; padding: 0; border-top: 1px solid var(--line-soft); }
+.ep-classe-actions li + li { border-top: 1px solid var(--line-soft); }
+.ep-classe-actions .ep-bouton.ep-ligne {
+  display: flex; justify-content: flex-start; gap: 12px; width: 100%; min-height: 46px; padding: 0 22px; border: 0; border-radius: 0;
+  background: none; color: var(--ink); font: 600 0.94rem/1.25 var(--sans); white-space: normal; text-align: left;
+}
+.ep-classe-actions .ep-bouton.ep-ligne:hover { background: var(--surface-2); }
+.ep-classe-actions .ep-bouton.ep-ligne:focus-visible { outline-offset: -2px; }
+.ep-classe-actions .ep-ligne > .ep-ico:first-child { color: var(--ink-soft); }
+.ep-ligne-texte { min-width: 0; flex: 1; }
+.ep-ligne-chevron { margin-left: auto; color: var(--ink-faint); }
 .ep-carte-tete-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 759px) {
+  .ep-cadre .ep-tete-ensemble .ep-ajouter-classe { flex: 1 1 100%; }
+  .ep-classes-grille { gap: 14px; }
+  .ep-classe-actions { margin: 0; border-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ep-classe-actions li + li { border-top: 0; }
+  .ep-classe-actions li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ep-classe-actions .ep-bouton.ep-ligne {
+    min-height: 44px; height: 100%; padding: 6px 12px; gap: 8px; border: 1px solid var(--line); border-radius: var(--ep-rayon-bouton); font-size: 0.875rem;
+  }
+  .ep-ligne-chevron { display: none; }
+}

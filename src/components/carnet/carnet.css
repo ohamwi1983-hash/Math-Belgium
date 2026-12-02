@@ -3,18 +3,30 @@
  * Mêmes jetons que le reste du site (clair / sombre), rayon 3 px, Fraunces / Work Sans / IBM Plex
  * Mono ; cibles ≥ 44 px sur téléphone ; aucune largeur fixe qui dépasse 390 px. */
 
-:root { --carnet-sur-couleur: #ffffff; --carnet-a-noter: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+:root {
+  --carnet-sur-couleur: #ffffff; --carnet-a-noter: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  /* Teintes de classe propres au carnet (habillage du 02/12/2026) : vert sarcelle et olive (texte blanc ≥ 4,5:1). */
+  --carnet-sarcelle: #0f7377; --carnet-sarcelle-doux: #d9eff0; --carnet-sarcelle-encre: #0a5154;
+  --carnet-olive: #66761a; --carnet-olive-doux: #edf1d9; --carnet-olive-encre: #4b5713;
+}
 @media (prefers-color-scheme: dark) {
-  :root { --carnet-sur-couleur: #10161d; --carnet-a-noter: color-mix(in srgb, var(--accent-soft) 70%, var(--surface)); }
+  :root {
+    --carnet-sur-couleur: #10161d; --carnet-a-noter: color-mix(in srgb, var(--accent-soft) 70%, var(--surface));
+    --carnet-sarcelle: #5ec6c6; --carnet-sarcelle-doux: #10292a; --carnet-sarcelle-encre: #a2e2e2;
+    --carnet-olive: #b9cc5e; --carnet-olive-doux: #232912; --carnet-olive-encre: #d6e39c;
+  }
 }
 
-/* Couleurs des classes (rang dans la liste) : --c trait / fond plein, --c-doux fond de case, --c-encre texte. */
+/* Couleurs des classes (rang dans la liste) : --c trait / fond PLEIN (séance notée, pastille), --c-doux fond DOUX
+ * (à venir, case), --c-encre texte posé sur --c-doux ; texte sur --c : --carnet-sur-couleur.
+ * Décision du 02/12/2026 : le cuivre (--accent) est réservé aux actions, plus jamais couleur d'une classe —
+ * ciel, rose, violet, vert sarcelle, brun, olive. */
 .carnet-c0 { --c: var(--sky); --c-doux: var(--sky-soft); --c-encre: var(--sky-ink); }
-.carnet-c1 { --c: var(--accent); --c-doux: var(--accent-soft); --c-encre: var(--accent-ink); }
+.carnet-c1 { --c: var(--rose); --c-doux: color-mix(in srgb, var(--rose) 14%, var(--surface)); --c-encre: color-mix(in srgb, var(--rose) 72%, var(--ink)); }
 .carnet-c2 { --c: var(--plan); --c-doux: var(--plan-soft); --c-encre: var(--plan-ink); }
-.carnet-c3 { --c: var(--good); --c-doux: var(--good-soft); --c-encre: var(--ink); }
-.carnet-c4 { --c: var(--rose); --c-doux: color-mix(in srgb, var(--rose) 14%, var(--surface)); --c-encre: var(--ink); }
-.carnet-c5 { --c: var(--histoire); --c-doux: var(--histoire-soft); --c-encre: var(--ink); }
+.carnet-c3 { --c: var(--carnet-sarcelle); --c-doux: var(--carnet-sarcelle-doux); --c-encre: var(--carnet-sarcelle-encre); }
+.carnet-c4 { --c: var(--histoire); --c-doux: var(--histoire-soft); --c-encre: color-mix(in srgb, var(--histoire) 70%, var(--ink)); }
+.carnet-c5 { --c: var(--carnet-olive); --c-doux: var(--carnet-olive-doux); --c-encre: var(--carnet-olive-encre); }
 
 .carnet-sr {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;

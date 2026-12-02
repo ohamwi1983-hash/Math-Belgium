@@ -3,28 +3,33 @@ import { Link } from 'react-router-dom'
 import '../components/carnet/carnet.css'
 import { BandeauEspace } from '../components/compte/BandeauEspace'
 import { CartePremiersPas as CartePremiersPasCarte } from '../components/compte/CartePremiersPas'
-import { IconeCoche, IconeProjeter } from '../components/compte/IconesEspace'
+import { IconeTrait } from '../components/compte/IconesEspace'
 import { MenuEspace, PORTES } from '../components/compte/MenuEspace'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
 import '../components/compte/profil.css'
 import '../components/compte/espace-pages.css'
-import { heureCourte } from '../components/carnet/outilsCarnet'
-import { dateIso } from '../lib/carnet'
+import { texteReperes } from '../components/carnet/outilsCarnet'
+import { couleurClasse } from '../components/carnet/contexteCarnet'
+import { dateIso, numeroHeureTexte } from '../lib/carnet'
 import { dateJourLong, motifCourt } from '../lib/agendaEvenements'
 import { resumeDevoir } from '../lib/carnetDevoirs'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
 import { messageErreur } from '../lib/compteValidation'
-import { aVenir, chapitreDeLInterro, chargerDonneesEspace, coursDuJour, lienProjection, type CoursDuJour, type DonneesEspace } from '../lib/espaceProfesseur'
+import { aVenir, chapitreDeLInterro, chargerDonneesEspace, coursDuJour, lienProjection, type AVenir, type CoursDuJour, type DonneesEspace } from '../lib/espaceProfesseur'
 import { nomEvaluation } from '../lib/evaluationAnnoncee'
+import { dateLongue, heureFr, reperesEnSuite, tuileDate } from '../lib/habillageEspace'
 import { useOrdreChapitres } from '../lib/ordreChapitres'
 import { MatiereANoter, ouvrirProposition, usePropositionsGardees } from '../components/carnet/MatiereProjetee'
 
 /**
- * `/espace` — tableau de bord de l'espace professeur (maquettes « dashboard » et « téléphone » validées le
+ * `/espace` — tableau de bord de l'espace professeur (maquettes « dashboard » et « téléphone » validées le
  * 27/11/2026) : page d'arrivée après la connexion. Réservée (`PageReservee`), jamais pré-rendue ni
- * indexée. « Aujourd'hui » (cours du jour tirés de l'horaire et des séances du carnet : Projeter le
- * chapitre en cours, ou Noter la matière vue), « À venir » (évaluations, devoirs, événements, remises du
+ * indexée. « Aujourd'hui » (cours du jour tirés de l'horaire et des séances du carnet : Projeter le
+ * chapitre en cours, ou Noter la séance), « À venir » (évaluations, devoirs, événements, remises du
  * bulletin des trois semaines), puis les quatre portes. Aucune donnée inventée : tout vient du carnet.
+ * Habillage du 02/12/2026 (direction A « Même maison ») : « Premiers pas » en une ligne, « Aujourd'hui » dans
+ * une carte sombre (comme « Reprendre » côté élève) avec les heures en grands chiffres Fraunces, « À venir »
+ * avec les dates en tuiles, les quatre portes en cartes à lignes chevron.
  */
 export function EspacePage() {
   return (
@@ -55,7 +60,7 @@ function TableauDeBord() {
   const compte = useCompte()
   const client = compte.client
   const id = useId()
-  // L'ordre du professeur (« Mon ordre des chapitres ») : re-rendu quand il arrive.
+  // L'ordre du professeur (« Mon ordre des chapitres ») : re-rendu quand il arrive.
   useOrdreChapitres()
   const [donnees, setDonnees] = useState<DonneesEspace | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
@@ -85,12 +90,14 @@ function TableauDeBord() {
 
   const profil = compte.profil
   if (!profil) return null
-  const date = maintenant.toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' })
+  const reperes = texteReperes(aujourdhui)
+  const surtitre = `${dateLongue(aujourdhui)}${reperes ? ` · ${reperesEnSuite(reperes)}` : ''}`
+  const classes = donnees?.classes ?? []
 
   return (
     <div className="espace-tdb">
       <MenuEspace>
-        <BandeauEspace titreId={`${id}-titre`} surtitre={date} titre={`Bonjour ${profil.nom_affiche}`} icone={null} />
+        <BandeauEspace titreId={`${id}-titre`} surtitre={surtitre} titre={`Bonjour ${profil.nom_affiche}`} icone={null} />
 
         {erreur && (
           <div className="compte-encadre compte-erreur" role="alert">
@@ -102,32 +109,25 @@ function TableauDeBord() {
         )}
 
         <CartePremiersPas donnees={donnees} />
-        <MatiereANoter client={client} classes={donnees?.classes ?? []} onEnregistre={() => void charger()} />
+        <MatiereANoter client={client} classes={classes} onEnregistre={() => void charger()} />
 
         <div className="ep-tdb-haut">
-          <section className="ep-carte ep-aujourdhui" aria-labelledby={`${id}-auj`}>
+          <section className="ep-carte ep-nuit ep-aujourdhui" aria-labelledby={`${id}-auj`}>
             <div className="ep-carte-tete">
               <h2 id={`${id}-auj`}>Aujourd'hui</h2>
-              <Link className="ep-bouton" to="/carnet/semaine">
-                Ma semaine <span aria-hidden="true">›</span>
+              <Link className="ep-bouton clair" to="/carnet/semaine">
+                Ma semaine <IconeTrait nom="chevron" taille={16} />
               </Link>
             </div>
-            <Aujourdhui donnees={donnees} jour={jour} erreur={erreur !== null} aujourdhui={aujourdhui} />
+            <Aujourdhui donnees={donnees} jour={jour} erreur={erreur !== null} aujourdhui={aujourdhui} minutes={minutes} />
           </section>
 
           <section className="ep-carte ep-avenir" aria-labelledby={`${id}-avenir`}>
             <div className="ep-carte-tete">
               <h2 id={`${id}-avenir`}>À venir</h2>
-              {donnees && donnees.classes.length > 0 && (
-                <span className="ep-carte-tete-actions">
-                  <Link className="ep-bouton" to="/carnet/annoncer">
-                    Annoncer une évaluation
-                  </Link>
-                  <Link className="ep-bouton" to="/carnet/annoncer?quoi=devoir">
-                    Donner un devoir
-                  </Link>
-                </span>
-              )}
+              <Link className="ep-lien" to="/carnet/agenda">
+                Agenda complet
+              </Link>
             </div>
             {donnees === null ? (
               <p className="ep-vide">{erreur ? '—' : 'Chargement…'}</p>
@@ -136,35 +136,29 @@ function TableauDeBord() {
             ) : (
               <ul className="ep-avenir-liste">
                 {prochains.map((a) => (
-                  <li key={a.cle}>
-                    <Link to={a.lien} className="ep-avenir-ligne">
-                      <span className={`ep-chip${a.sorte === 'evaluation' ? ' evaluation' : ''}`}>{a.dateTexte}</span>
-                      <span className="ep-avenir-texte">
-                        {a.texte}
-                        {a.rappel && (
-                          <>
-                            {' '}
-                            <span className="ep-rappel">{a.rappel}</span>
-                          </>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
+                  <LigneAVenir key={a.cle} a={a} classes={classes} />
                 ))}
               </ul>
             )}
-            <p className="ep-carte-pied">
-              <Link className="ep-bouton" to="/carnet/agenda">
-                Agenda complet <span aria-hidden="true">›</span>
-              </Link>
-            </p>
+            {classes.length > 0 && (
+              <p className="ep-avenir-actions">
+                <Link className="ep-bouton" to="/carnet/annoncer">
+                  <IconeTrait nom="evaluation" />
+                  Annoncer une évaluation
+                </Link>
+                <Link className="ep-bouton" to="/carnet/annoncer?quoi=devoir">
+                  <IconeTrait nom="devoir" />
+                  Donner un devoir
+                </Link>
+              </p>
+            )}
           </section>
         </div>
 
         <section aria-label="Les quatre portes de l'espace professeur" className="ep-portes-cartes">
           {PORTES.filter((p) => p.cle !== 'tableau').map((p) => (
-            <article key={p.cle} className={`ep-porte-carte ep-porte-${p.cle}`} aria-labelledby={`${id}-${p.cle}`}>
-              <span className="ep-porte-icone" aria-hidden="true">
+            <article key={p.cle} className={`ep-carte ep-porte-carte ep-porte-${p.cle}`} aria-labelledby={`${id}-${p.cle}`}>
+              <span className="ep-porte-icone ep-tuile" aria-hidden="true">
                 {p.icone('bandeau')}
               </span>
               <div className="ep-porte-carte-texte">
@@ -177,12 +171,14 @@ function TableauDeBord() {
                   {p.liens.map((l) => (
                     <li key={l.to}>
                       <Link to={l.to}>
-                        <span aria-hidden="true">→</span> {l.libelle}
+                        <span>{l.libelle}</span>
+                        <IconeTrait nom="chevron" taille={16} />
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
+              <IconeTrait nom="chevron" taille={18} className="ep-porte-chevron" />
             </article>
           ))}
         </section>
@@ -191,14 +187,52 @@ function TableauDeBord() {
   )
 }
 
-function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEspace | null; jour: ReturnType<typeof coursDuJour> | null; erreur: boolean; aujourdhui: string }) {
+/** Une ligne d'« À venir » : tuile de date (grand chiffre Fraunces ; rouge pour une évaluation), titre, classe
+ * (pastille douce de sa couleur), détail, rappel J−n. Toute la ligne mène à sa page (fiche, semaine, réglages). */
+function LigneAVenir({ a, classes }: { a: AVenir; classes: DonneesEspace['classes'] }) {
+  const t = tuileDate(a.date)
+  const classe = a.classeId ? classes.find((c) => c.id === a.classeId) : undefined
+  return (
+    <li>
+      <Link to={a.lien} className={`ep-avenir-ligne ${a.sorte}`}>
+        <span className={`ep-date${a.sorte === 'evaluation' ? ' rouge' : ''}`} aria-hidden="true">
+          {t.jour}
+          <b>{t.numero}</b>
+          {t.mois}
+        </span>
+        <span className="ep-avenir-texte">
+          <span className="ep-sr">{a.dateTexte} : </span>
+          {a.titre ? (
+            <>
+              <span className="ep-avenir-titre">
+                <strong>{a.titre}</strong>
+                {classe && (
+                  <>
+                    {' · '}
+                    <span className={`ep-cl doux carnet-c${couleurClasse(classes, classe.id)}`}>{classe.nom}</span>
+                  </>
+                )}
+              </span>
+              {a.detail && <span className="ep-avenir-detail">{a.detail}</span>}
+            </>
+          ) : (
+            <span className="ep-avenir-titre">{a.texte}</span>
+          )}
+          {a.rappel && <span className="ep-rappel">{a.rappel}</span>}
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+function Aujourdhui({ donnees, jour, erreur, aujourdhui, minutes }: { donnees: DonneesEspace | null; jour: ReturnType<typeof coursDuJour> | null; erreur: boolean; aujourdhui: string; minutes: number }) {
   if (!donnees || !jour) return <p className="ep-vide">{erreur ? '—' : 'Chargement…'}</p>
   if (donnees.carnetAbsent || donnees.classes.length === 0) {
     return (
       <div className="ep-vide-bloc">
         <p className="ep-vide">Pas encore de classe : ajoutez vos classes et votre horaire de la semaine, vos cours du jour s'afficheront ici.</p>
         <Link className="ep-bouton principal" to="/carnet">
-          Mes classes <span aria-hidden="true">›</span>
+          Mes classes <IconeTrait nom="chevron" taille={16} />
         </Link>
       </div>
     )
@@ -209,10 +243,10 @@ function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEsp
         <p className="ep-vide">Votre horaire de la semaine n'est pas encore rempli : remplissez-le pour retrouver ici vos cours du jour.</p>
         <p className="ep-actions">
           <Link className="ep-bouton principal" to="/carnet/horaire">
-            Mon horaire <span aria-hidden="true">›</span>
+            Mon horaire <IconeTrait nom="chevron" taille={16} />
           </Link>
-          <Link className="ep-bouton" to="/carnet">
-            Mes classes <span aria-hidden="true">›</span>
+          <Link className="ep-bouton clair" to="/carnet">
+            Mes classes <IconeTrait nom="chevron" taille={16} />
           </Link>
         </p>
       </div>
@@ -230,67 +264,79 @@ function Aujourdhui({ donnees, jour, erreur, aujourdhui }: { donnees: DonneesEsp
             : 'Aucun cours aujourd’hui dans votre horaire.'
     return <p className="ep-vide">{texte}</p>
   }
+  // UNE action pleine dans la carte : « Noter la séance » du cours en cours s'il est à noter, sinon du premier à noter.
+  const enCours = (c: CoursDuJour) => !!c.creneau && c.creneau.debut <= minutes && minutes < c.creneau.fin
+  const aNoter = jour.cours.filter((c) => c.aNoter && !c.supprime && c.classe)
+  const plein = (aNoter.find(enCours) ?? aNoter[0])?.cle ?? null
   return (
     <>
       <ul className="ep-cours-liste">
         {jour.cours.map((c) => (
-          <LigneCours key={c.cle} c={c} aujourdhui={aujourdhui} />
+          <LigneCours key={c.cle} c={c} aujourdhui={aujourdhui} maintenant={enCours(c)} fini={!!c.creneau && c.creneau.fin <= minutes} plein={c.cle === plein} classes={donnees.classes} />
         ))}
       </ul>
       <p className="ep-carte-pied">
-        <Link className="ep-lien-fleche" to="/carnet/aujourdhui">
-          Voir la journée en détail <span aria-hidden="true">›</span>
+        <Link className="ep-lien" to="/carnet/aujourdhui">
+          Voir la journée en détail <IconeTrait nom="chevron" taille={16} />
         </Link>
       </p>
     </>
   )
 }
 
-function LigneCours({ c, aujourdhui }: { c: CoursDuJour; aujourdhui: string }) {
-  // Projection faite pendant ce cours et gardée (« Plus tard », fenêtre fermée) : « Noter la matière vue » ouvre
+function LigneCours({ c, aujourdhui, maintenant, fini, plein, classes }: { c: CoursDuJour; aujourdhui: string; maintenant: boolean; fini: boolean; plein: boolean; classes: DonneesEspace['classes'] }) {
+  // Projection faite pendant ce cours et gardée (« Plus tard », fenêtre fermée) : « Noter la séance » ouvre
   // directement sa proposition préremplie (étapes et exercices montrés), sinon le panneau de Mes classes.
   const gardees = usePropositionsGardees()
   const gardee = c.classe ? gardees.find((p) => p.classeId === c.classe!.id && p.date === aujourdhui && p.creneau.debut === c.debut) : undefined
   const nom = c.classe?.nom ?? 'Classe'
+  const couleur = c.classe ? ` carnet-c${couleurClasse(classes, c.classe.id)}` : ''
   const r = c.resume
-  const heure = heureCourte(c.debut)
+  const heure = heureFr(c.debut)
   if (c.supprime) {
     return (
-      <li className="ep-cours supprime">
+      <li className={`ep-cours supprime${couleur}`}>
         <span className="ep-cours-heure">{heure}</span>
-        <span className="ep-cours-texte">
-          <strong>{nom}</strong> · <span>Pas cours — {motifCourt(c.supprime.evenement)}</span>
-        </span>
+        <div className="ep-cours-texte">
+          <p className="ep-cours-ligne">
+            <span className="ep-cl doux">{nom}</span> <span>Pas cours — {motifCourt(c.supprime.evenement)}</span>
+          </p>
+        </div>
       </li>
     )
   }
   const etape = r?.etape
   const noterLien = `/carnet/aujourdhui?noter=${encodeURIComponent(c.classe?.id ?? '')}`
-  const projeter = r?.chapitre && !c.aNoter ? lienProjection(r.chapitre, etape?.id) : null
+  const projeter = r?.chapitre ? lienProjection(r.chapitre, etape?.id) : null
+  // Une séance notée et finie n'a plus d'action (« ✓ Notée ») ; un cours à noter propose Noter (+ Projeter) ;
+  // un cours à venir propose Projeter (sinon Noter, quand aucun chapitre n'est encore noté).
+  const montrerProjeter = !!projeter && !(c.seance && fini)
+  const montrerNoter = !!c.classe && !c.seance && (c.aNoter || !projeter)
+  const numero = c.creneau ? numeroHeureTexte(c.creneau.heureDebut, c.creneau.heureFin) : ''
+  const sous = [etape ? `« ${etape.titre} »` : '', c.aNoter ? 'matière vue à noter' : maintenant ? 'en cours' : '', c.creneau && c.creneau.nbHeures > 1 ? 'heure double' : ''].filter(Boolean)
+  const boutonNoter = (
+    <>
+      <IconeTrait nom="coche" />
+      <span className="ep-cours-action-texte">Noter la séance</span>
+    </>
+  )
   return (
-    <li className="ep-cours">
+    <li className={`ep-cours${maintenant ? ' maintenant' : ''}${montrerNoter && montrerProjeter ? ' deux-actions' : ''}${couleur}`}>
       <span className="ep-cours-heure">{heure}</span>
-      <span className="ep-cours-texte">
-        <span className="ep-cours-ligne">
-          <strong>{nom}</strong>
-          {' · '}
+      <div className="ep-cours-texte">
+        {maintenant && <span className="ep-cours-maintenant">Maintenant{numero ? ` · ${numero}` : ''}</span>}
+        <p className="ep-cours-ligne">
+          <span className="ep-cl">{nom}</span>{' '}
           {r?.chapitre ? (
-            <>
+            <strong>
               {r.titreCourt}
-              {etape && (
-                <>
-                  <span className="ep-cours-detail">{` — point ${etape.numero}`}</span>
-                  <span className="ep-cours-court">{`, point ${etape.numero}`}</span>
-                  <span className="ep-cours-detail"> « {etape.titre} »</span>
-                </>
-              )}
-            </>
+              {etape ? ` — point ${etape.numero}` : ''}
+            </strong>
           ) : (
             <span>chapitre pas encore noté</span>
           )}
-          {c.aNoter && <span className="ep-cours-detail"> — matière vue à noter</span>}
-          {c.seance && <span className="ep-cours-detail"> — matière vue notée ✓</span>}
-        </span>
+        </p>
+        {sous.length > 0 && <p className="ep-cours-sous">{sous.join(' · ')}</p>}
         {(c.devoirs.length > 0 || c.interros.length > 0) && (
           <span className="ep-cours-chips">
             {c.devoirs.map((s) => (
@@ -300,32 +346,39 @@ function LigneCours({ c, aujourdhui }: { c: CoursDuJour; aujourdhui: string }) {
             ))}
             {c.interros.map((e) => (
               <Link key={e.id} className="ep-chip evaluation" to={`/carnet/classe/${e.classe_id}?fiche=${e.id}`}>
-                {nomEvaluation(e.intitule).toLowerCase()} {dateJourLong(e.du)}
+                {nomEvaluation(e.intitule)} {dateJourLong(e.du)}
                 {chapitreDeLInterro(e) ? ` · ${chapitreDeLInterro(e)}` : ''}
                 <span className="carnet-sr"> (ouvrir la fiche)</span>
               </Link>
             ))}
           </span>
         )}
-      </span>
-      {projeter ? (
-        <Link className="ep-bouton principal ep-cours-action" to={projeter} aria-label={`Projeter ${r?.titreCourt ?? ''}${etape ? `, point ${etape.numero}` : ''} (${nom})`}>
-          <IconeProjeter />
-          <span className="ep-cours-action-texte">Projeter</span>
-        </Link>
-      ) : (
-        c.classe &&
-        (gardee ? (
-          <button type="button" className="ep-bouton ep-cours-action" onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la séance (${nom}) : proposition préremplie d'après votre projection`}>
-            <IconeCoche />
-            <span className="ep-cours-action-texte">Noter la séance</span>
-          </button>
-        ) : (
-          <Link className="ep-bouton ep-cours-action" to={noterLien} aria-label={`Noter la séance (${nom})`}>
-            <IconeCoche />
-            <span className="ep-cours-action-texte">Noter la séance</span>
-          </Link>
-        ))
+      </div>
+      {c.seance && (
+        <span className="ep-cours-etat">
+          <IconeTrait nom="coche" />
+          Notée<span className="carnet-sr"> : matière vue notée</span>
+        </span>
+      )}
+      {(montrerNoter || montrerProjeter) && (
+        <div className="ep-cours-act">
+          {montrerNoter &&
+            (gardee ? (
+              <button type="button" className={`ep-bouton ep-cours-action ${plein ? 'principal' : 'clair'}`} onClick={() => ouvrirProposition(gardee.id)} aria-label={`Noter la séance (${nom}) : proposition préremplie d'après votre projection`}>
+                {boutonNoter}
+              </button>
+            ) : (
+              <Link className={`ep-bouton ep-cours-action ${plein ? 'principal' : 'clair'}`} to={noterLien} aria-label={`Noter la séance (${nom})`}>
+                {boutonNoter}
+              </Link>
+            ))}
+          {montrerProjeter && projeter && (
+            <Link className="ep-bouton clair ep-cours-action" to={projeter} aria-label={`Projeter ${r?.titreCourt ?? ''}${etape ? `, point ${etape.numero}` : ''} (${nom})`}>
+              <IconeTrait nom="projeter" />
+              <span className="ep-cours-action-texte">Projeter</span>
+            </Link>
+          )}
+        </div>
       )}
     </li>
   )

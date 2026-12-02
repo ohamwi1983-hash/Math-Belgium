@@ -4,14 +4,17 @@ import { dateIso, libelleNiveau, type Classe, type Seance } from '../../lib/carn
 import type { DonneesHoraire } from '../../lib/carnetDonnees'
 import type { DonneesAgenda } from '../../lib/agendaDonnees'
 import { reperesClasse, resumeClasse } from '../../lib/espaceProfesseur'
+import { quandProchainCours } from '../../lib/habillageEspace'
+import { IconeTrait, type NomTrait } from '../compte/IconesEspace'
 import { couleurClasse } from './contexteCarnet'
 
 /**
- * Vue d'ensemble de « Mes classes » (`/carnet`, maquette « classes » validée le 27/11/2026) : une carte
- * par classe — niveau, chapitre en cours et étape, barre des étapes vues, prochain cours / évaluation /
- * séance à noter, et ses trois actions : Matière vue (page de la classe), Devoirs et évaluations (même
- * page, bloc « Évaluation sur la matière vue »), Page des élèves (l'ancienne page de classe à code).
- * Tout vient du carnet (aucune donnée nouvelle).
+ * Vue d'ensemble de « Mes classes » (`/carnet`, maquette « classes » validée le 27/11/2026, habillée le
+ * 02/12/2026 selon la direction A) : une carte par classe — pastille de la couleur de la classe, nom, niveau
+ * et heures par semaine, chapitre en cours et point, barre des points vus (couleur de la classe), prochain
+ * cours, prochaine évaluation (J−n), « n à noter » / « Tout est noté », puis ses actions en LIGNES À CHEVRON
+ * (téléphone : deux colonnes de boutons) : Matière vue, Difficultés signalées (n) (0014), Devoirs et
+ * évaluations, Page des élèves, Annoncer une évaluation, Donner un devoir. Tout vient du carnet.
  */
 export function VueEnsembleClasses({
   classes,
@@ -46,87 +49,141 @@ export function VueEnsembleClasses({
           const reperes = reperesClasse(c.id, donnees, aujourdhui, minutes)
           const pourcent = r.etapesTotal > 0 ? Math.round((100 * r.etapesVues) / r.etapesTotal) : 0
           const etatPage = pageEleves(c.id)
+          const heures = horaire.actif ? horaire.cases.filter((k) => k.classe_id === c.id).length : 0
+          const aNoter = reperes.aNoterNombre ?? 0
+          const difficultes = ceQuiCoince?.(c.id) ?? null
+          const actions: { to: string; icone: NomTrait; libelle: string; sr?: string }[] = [
+            { to: `/carnet/classe/${c.id}`, icone: 'liste', libelle: 'Matière vue' },
+            ...(difficultes != null ? [{ to: `/carnet/classe/${c.id}#ce-qui-coince`, icone: 'question' as const, libelle: `Difficultés signalées${difficultes > 0 ? ` (${difficultes})` : ''}` }] : []),
+            { to: `/carnet/classe/${c.id}#evaluation`, icone: 'evaluation', libelle: 'Devoirs et évaluations' },
+            { to: `/carnet/classe/${c.id}/eleves`, icone: 'page', libelle: 'Page des élèves', sr: etatPage === 'publiee' ? ' (publiée)' : etatPage === 'coupee' ? ' (code coupé)' : '' },
+            { to: `/carnet/annoncer?classe=${encodeURIComponent(c.id)}`, icone: 'plus', libelle: 'Annoncer une évaluation' },
+            { to: `/carnet/annoncer?classe=${encodeURIComponent(c.id)}&quoi=devoir`, icone: 'devoir', libelle: 'Donner un devoir' },
+          ]
           return (
             <article key={c.id} className={`ep-carte ep-classe carnet-c${couleurClasse(classes, c.id)}`} aria-labelledby={`${id}-${c.id}`}>
               <div className="ep-classe-tete">
+                <span className="ep-classe-point" aria-hidden="true" />
                 <h3 id={`${id}-${c.id}`}>
                   <Link to={`/carnet/classe/${c.id}`}>{c.nom}</Link>
                 </h3>
-                {c.niveau && <span className="ep-chip ep-classe-niveau">{libelleNiveau(c.niveau)}</span>}
+                {aNoter > 0 && (
+                  <span className="ep-chip anoter">
+                    {aNoter} à noter<span className="carnet-sr"> — {reperes.aNoter}</span>
+                  </span>
+                )}
               </div>
+              {(c.niveau || heures > 0) && (
+                <p className="ep-classe-niveau">
+                  {[c.niveau ? libelleNiveau(c.niveau) : '', heures > 0 ? `${heures} h/semaine` : ''].filter(Boolean).join(' · ')}
+                </p>
+              )}
               {r.chapitre ? (
                 <>
                   <p className="ep-classe-en-cours">
-                    En cours : {r.titreCourt}
-                    {r.etape ? `, point ${r.etape.numero}` : ''}
+                    <span className="ep-classe-etiquette">En cours</span>
+                    <span className="carnet-sr"> : </span>
+                    <strong className="ep-classe-chapitre">{r.titreCourt}</strong>
+                    {r.etape && (
+                      <span className="ep-classe-point-texte">
+                        {`point ${r.etape.numero}`} « {r.etape.titre} »
+                      </span>
+                    )}
                   </p>
                   {r.etapesTotal > 0 && (
-                    <span
-                      className="ep-progres"
-                      role="progressbar"
-                      aria-valuemin={0}
-                      aria-valuemax={r.etapesTotal}
-                      aria-valuenow={r.etapesVues}
-                      aria-label={`Points vus dans ${r.titreCourt}`}
-                      aria-valuetext={`${r.etapesVues} point${r.etapesVues > 1 ? 's' : ''} sur ${r.etapesTotal}`}
-                    >
-                      <span style={{ width: `${pourcent}%` }} />
-                    </span>
+                    <div className="ep-classe-progres">
+                      <span
+                        className="ep-progres"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={r.etapesTotal}
+                        aria-valuenow={r.etapesVues}
+                        aria-label={`Points vus dans ${r.titreCourt}`}
+                        aria-valuetext={`${r.etapesVues} point${r.etapesVues > 1 ? 's' : ''} sur ${r.etapesTotal}`}
+                      >
+                        <span style={{ width: `${pourcent}%` }} />
+                      </span>
+                      <span className="ep-classe-progres-texte">
+                        {r.etapesVues} point{r.etapesVues > 1 ? 's' : ''} sur {r.etapesTotal} vu{r.etapesVues > 1 ? 's' : ''}
+                      </span>
+                    </div>
                   )}
-                  <p>
-                    {r.etapesVues} point{r.etapesVues > 1 ? 's' : ''} sur {r.etapesTotal} vu{r.etapesVues > 1 ? 's' : ''}
-                    {reperes.prochainCours ? ` · ${reperes.prochainCours}` : ''}
-                  </p>
                 </>
               ) : (
-                <p>
-                  Aucune matière vue notée pour l'instant.
-                  {reperes.prochainCours ? ` ${reperes.prochainCours.charAt(0).toUpperCase()}${reperes.prochainCours.slice(1)}.` : ''}
-                </p>
+                <p className="ep-classe-en-cours">Aucune matière vue notée pour l'instant.</p>
               )}
-              {reperes.evaluation && (
-                <p className="ep-classe-alerte">
-                  {reperes.evaluationId ? (
-                    <Link className="ep-lien-fiche" to={`/carnet/classe/${c.id}?fiche=${reperes.evaluationId}`}>
-                      Prochaine évaluation : {reperes.evaluation}
-                      <span aria-hidden="true"> ›</span>
-                      <span className="carnet-sr"> (ouvrir la fiche)</span>
-                    </Link>
-                  ) : (
-                    reperes.evaluation
-                  )}
-                  {reperes.rappel && (
-                    <>
-                      {' '}
-                      <span className="ep-rappel">{reperes.rappel}</span>
-                    </>
-                  )}
-                </p>
-              )}
-              {reperes.aNoter && <p>{reperes.aNoter}</p>}
-              <div className="ep-classe-actions">
-                <Link className="ep-bouton" to={`/carnet/classe/${c.id}`}>
-                  Matière vue<span className="carnet-sr"> — {c.nom}</span>
-                </Link>
-                {ceQuiCoince?.(c.id) != null && (
-                  <Link className="ep-bouton" to={`/carnet/classe/${c.id}#ce-qui-coince`}>
-                    Difficultés signalées{(ceQuiCoince(c.id) ?? 0) > 0 ? ` (${ceQuiCoince(c.id)})` : ''}
-                    <span className="carnet-sr"> — {c.nom}</span>
-                  </Link>
+              <ul className="ep-classe-infos">
+                {reperes.prochain && (
+                  <li>
+                    <IconeTrait nom="horloge" />
+                    <span>
+                      Prochain cours : <strong>{quandProchainCours(reperes.prochain, aujourdhui)}</strong>
+                    </span>
+                  </li>
                 )}
-                <Link className="ep-bouton" to={`/carnet/classe/${c.id}#evaluation`}>
-                  Devoirs et évaluations<span className="carnet-sr"> — {c.nom}</span>
-                </Link>
-                <Link className="ep-bouton" to={`/carnet/classe/${c.id}/eleves`}>
-                  Page des élèves<span className="carnet-sr"> — {c.nom}{etatPage === 'publiee' ? ' (publiée)' : etatPage === 'coupee' ? ' (code coupé)' : ''}</span>
-                </Link>
-                <Link className="ep-bouton" to={`/carnet/annoncer?classe=${encodeURIComponent(c.id)}`}>
-                  Annoncer une évaluation<span className="carnet-sr"> — {c.nom}</span>
-                </Link>
-                <Link className="ep-bouton" to={`/carnet/annoncer?classe=${encodeURIComponent(c.id)}&quoi=devoir`}>
-                  Donner un devoir<span className="carnet-sr"> — {c.nom}</span>
-                </Link>
-              </div>
+                {reperes.evaluation ? (
+                  <li className="ep-classe-alerte">
+                    <IconeTrait nom="evaluation" />
+                    <span>
+                      {reperes.evaluationId ? (
+                        <Link className="ep-lien-fiche" to={`/carnet/classe/${c.id}?fiche=${reperes.evaluationId}`}>
+                          {reperes.evaluation}
+                          <span className="carnet-sr"> (prochaine évaluation : ouvrir la fiche)</span>
+                        </Link>
+                      ) : (
+                        reperes.evaluation
+                      )}
+                      {reperes.rappel && (
+                        <>
+                          {' '}
+                          <span className="ep-rappel">{reperes.rappel}</span>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                ) : (
+                  agenda.actif && (
+                    <li className="ep-classe-faible">
+                      <IconeTrait nom="evaluation" />
+                      <span>Aucune évaluation annoncée</span>
+                    </li>
+                  )
+                )}
+                {reperes.aNoter ? (
+                  // Plusieurs séances : la pastille « n à noter » le dit déjà ; une seule : laquelle.
+                  aNoter === 1 && (
+                    <li>
+                      <IconeTrait nom="liste" />
+                      <span>{reperes.aNoter.charAt(0).toUpperCase() + reperes.aNoter.slice(1)}</span>
+                    </li>
+                  )
+                ) : (
+                  heures > 0 && (
+                    <li className="ep-classe-ok">
+                      <IconeTrait nom="coche" />
+                      <span>Tout est noté</span>
+                    </li>
+                  )
+                )}
+              </ul>
+              <ul className="ep-classe-actions">
+                {actions.map((a) => (
+                  <li key={a.to}>
+                    <Link className="ep-bouton ep-ligne" to={a.to}>
+                      <IconeTrait nom={a.icone} />
+                      <span className="ep-ligne-texte">
+                        {a.libelle}
+                        <span className="carnet-sr">
+                          {' '}
+                          — {c.nom}
+                          {a.sr ?? ''}
+                        </span>
+                      </span>
+                      <IconeTrait nom="chevron" taille={16} className="ep-ligne-chevron" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </article>
           )
         })}

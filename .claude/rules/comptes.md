@@ -2384,3 +2384,88 @@ devoirs 0007, « pas encore compris » 0014–0017).
   Plus au clavier, élèves sur cet appareil, Modifier la classe, « Noter la séance de 08h25 » → panneau sur la 1re heure, cibles
   ≥ 44 px, `scrollWidth` = largeur, 0 erreur console). `verif.mjs` (fiche depuis « À surveiller » et depuis `#evaluation`) et
   `verif-pas-compris.mjs` (carte ouverte par `#ce-qui-coince`) mis à jour.
+
+## Habillage de l'espace professeur (02/12/2026, décision du professeur : direction A « Même maison » + deux emprunts à B, AUCUNE migration)
+
+Maquettes validées (`maquette-design-prof/` : `02-A-principes`, `03-A-ordinateur`, `04-A-telephone`, `08-decisions`, écrans
+`A-tableau-*`, `A-classes-*`). L'espace professeur reprend le langage de l'accueil élève ; emprunts à B : **grands chiffres
+Fraunces** pour les heures et les dates, et (Ma semaine, étape 2) le code **plein = noté / doux = à venir** (jetons prêts :
+`--c` plein, `--c-doux` doux, `--c-encre` texte sur doux, `--carnet-sur-couleur` texte sur plein). **Étape 1 (faite)** :
+fondations + tableau de bord + vue d'ensemble de Mes classes. **Étape 2 (à faire)** : Ma semaine, page d'une classe,
+Aujourd'hui en détail, agenda, annoncer, fiche — pour l'instant seulement touchées par les fondations (fond, polices, rayons,
+couleurs), mise en page inchangée. Les FONCTIONS, libellés testés et classes CSS (`ep-classe-actions`, `ep-bouton`, `carnet-*`,
+`pc-*`…) ne changent pas.
+
+**Fondations** (`components/compte/espace.css`, importé par `MenuEspace` donc par toutes les pages professeur) :
+- **Jetons** (`:root`, clair / sombre ; repris dans les deux sens par les thèmes « Aa » de `lecture.css`, ligne `--carnet-*`) :
+  `--ep-rayon` 14 (carte), `--ep-rayon-tuile` 12 (tuile d'icône), `--ep-rayon-bouton` 10 (bouton, champ), pilule 999 ;
+  carte de nuit `--ep-nuit` (#182430 / #0b1117), `--ep-sur-nuit`, `--ep-sur-nuit-doux`, `--ep-sur-nuit-accent` (cuivre clair :
+  heures, liens, « Maintenant »), `--ep-sur-nuit-vert` (« ✓ Notée ») ; `--ep-code` (IBM Plex Mono, VRAI code seulement).
+  Aucune ombre (filet `--line-soft`), sauf la barre du bas (0 −4 px 16 px à 5 %). Espacements 8 · 12 · 16 · 20 · 28 ; menu
+  232 px ; page jusqu'à 1 320 px (conception : 1 440).
+- **Fond uni** : `body:has(.ep-cadre) { background: var(--paper) }` (comme `body:has(.accueil)`) — plus de quadrillage.
+- **Rayons et polices dans tout l'espace** : `.ep-cadre:not(.compact)` et le panneau latéral (portail `.carnet-panneau-fond`)
+  redéfinissent `--radius` → 10 px (l'ancien 3 px de `carnet.css`, `profil.css`, `coffre.css`, `agenda.css`, `admin.css`…) et
+  `--mono` → Work Sans ; les cartes (`.carnet-carte`, `.carnet-bloc`, `.carnet-semaine-cadre`, `.carnet-seance`, `.profil-carte`,
+  `.coffre-liste/fiche`, `.admin-*`, `.pce-cadre`…) passent à 14 px. Un vrai code garde `--ep-code` (`.pce-code-texte`,
+  `.pce-lien-court`, `.fi-code`, `.admin-code`, `.admin-mono`, `.annonce-code`, `.be-code`). Pages de conception (`compact` :
+  panneaux `/exercice`, `/evaluation`) : seuls le menu, l'en-tête et le fond sont habillés (le panneau garde ses styles).
+- **Surtitres et étiquettes** : en gras, JAMAIS en capitales (`text-transform: none`, première lettre en majuscule) — liste dans
+  `espace.css` (`.carnet-surtitre`, `.carnet-date`, `.agenda-surtitre`, `.annonce-surtitre`, `.pc-ariane ol`, `.pc-jour-quand`,
+  `.pc-surv-titre`, `.coffre-date`, `.profil-etiquette`…). Restent en capitales : les aperçus de documents imprimés
+  (cartouche du profil, miniature du coffre).
+- **En-têtes de page** (`BandeauEspace` dans `.ep-cadre`) : surtitre Work Sans 600 14 px `--accent-ink` (« Mardi 1er décembre ·
+  période 2, semaine 13 », « Mes classes · période 2, semaine 13 »), titre Fraunces 700 40 px (30 px sur téléphone), phrase
+  16 px `--ink-soft`, pastilles en chips (`--surface-2`, filet ; « n à noter » pleine cuivre).
+- **Boutons** `.ep-bouton` (≥ 44 px, Work Sans 600, rayon 10) : contour par défaut, `principal` = plein cuivre, `clair` (sur la
+  carte de nuit), `discret` (sans contour) ; `.carnet-bouton` passe à 44 px / 600. `.ep-lien` = lien d'action souligné cuivre
+  foncé. Chips `.ep-chip` (`evaluation` rouge, `devoir`, `ok` vert, `jn` ambre, `anoter` plein cuivre). Pastille de classe
+  `.ep-cl` (pleine) / `.ep-cl.doux`. Tuile `.ep-tuile`. Icônes au trait `IconeTrait` (`IconesEspace.tsx` : chevron, horloge,
+  liste, page, plus, devoir, évaluation, projeter, question, coche).
+- **Cuivre = actions seulement** : une seule action PLEINE cuivre par bloc ; le cuivre n'est plus jamais la couleur d'une
+  classe ni d'un état choisi (menu, étape « courante » des Premiers pas). **Couleurs de classe** (`carnet.css`, rang dans la
+  liste) : `.carnet-c0` ciel, `c1` rose (était le cuivre), `c2` violet, `c3` vert sarcelle (`--carnet-sarcelle*`, était `--good`),
+  `c4` brun (`--histoire`), `c5` olive (`--carnet-olive*`) ; jetons sarcelle / olive clair + sombre + thèmes « Aa ». Vaut aussi
+  pour les écoles du profil (`ProfilPage`, `carnet-c${i % 6}`).
+- **Menu latéral** `MenuEspace` (structure et liens INCHANGÉS) : sans boîte, « Espace professeur » en gras (plus de capitales
+  mono), porte active en ENCRE PLEINE (`--ink` / `--surface`, tuile d'icône translucide), tuiles colorées (tableau de bord
+  cuivre doux, classes vert, préparer ciel, documents violet, réglages gris), sous-entrées sous un filet vertical, sous-entrée
+  active = carte blanche à filet (plus de trait cuivre). **Téléphone** : la maquette garde les trois repères (onglets, fil
+  d'Ariane de la page d'une classe, barre du bas) — rien n'est retiré ; les onglets des sous-pages deviennent une PISTE GRISE
+  (comme les onglets d'année de l'accueil : fond `--line-soft`, onglet choisi en encre pleine), qui défile seule ; barre du bas
+  inchangée (active `--accent-ink`, 500 / 700).
+
+**Tableau de bord** (`routes/EspacePage.tsx` + `espace-pages.css`, maquettes `A-tableau-pc|tel|pc-sombre`) : en-tête (date en
+toutes lettres `habillageEspace.ts::dateLongue` + repères), **Premiers pas en UNE ligne** (`CartePremiersPas` : anneau « n/6 »
+`role="progressbar"`, « Premiers pas · n réglages sur 6 », « Prochaine étape : votre ordre des chapitres (facultatif). », bouton
+PLEIN de l'étape, « Voir les 6 étapes » / « Replier les étapes » (`aria-expanded`, la grille d'avant se déplie dessous, boutons
+d'étape en contour, « Passer cette étape » gardé), « Masquer » (mémorisé comme avant) ; téléphone : bouton plein pleine
+largeur, « Voir les 6 étapes » et « Masquer » dessous — la maquette n'y montrait pas « Voir les étapes », gardé pour ne pas
+perdre « Passer cette étape »), « Matière vue à noter » (inchangée), puis **« Aujourd'hui » dans une carte de nuit** (heures
+`habillageEspace.ts::heureFr` « 10 h 20 » en Fraunces 600 20 px cuivre clair, pastille pleine de la classe, « Chapitre — point
+n », « « titre du point » · en cours / matière vue à noter / heure double », puces d'évaluation et de devoir ; cours en cours :
+« Maintenant · 3e heure », fond translucide, trait cuivre à gauche ; séance notée : « ✓ Notée » (finie : plus d'action) ; à
+noter : « Noter la séance » — PLEIN pour le cours en cours, sinon le premier à noter, les autres en contour — + « Projeter » ;
+à venir : « Projeter » (« Noter la séance » si aucun chapitre) ; « Ma semaine › », « Voir la journée en détail › ») à côté
+d'**« À venir »** (tuile de date « mer. · 2 · déc. », grand chiffre, rouge pour une évaluation ; « Interro · [5e A] » en pastille
+douce de la classe, détail, rappel J−n ; « Agenda complet » en lien ; « Annoncer une évaluation » et « Donner un devoir » en bas,
+en contour). `AVenir` gagne `titre`, `classeId`, `detail` (le `texte` d'avant reste). Puis les **quatre portes** : tuile d'icône,
+titre Work Sans 700, phrase, liens à chevron sous des filets ; téléphone : carte d'une ligne (tuile, titre, résumé, chevron,
+toute la carte cliquable).
+
+**Mes classes — vue d'ensemble** (`VueEnsembleClasses.tsx`, maquettes `A-classes-pc|tel`) : en-tête propre à `/carnet`
+(`CarnetPage::cadre`, classe `ep-tete-ensemble` : surtitre « Mes classes · période 2, semaine 13 », « Votre journal de classe »,
+phrase, chips « n séances à noter » + « n classes », « + Ajouter une classe » — les autres sous-pages gardent le bandeau d'avant
+jusqu'à l'étape 2). Carte par classe : pastille de couleur, nom (Fraunces 700 28 px, lien), chip « n à noter »
+(`RepereClasse.aNoterNombre`), « 4e · 4 h/semaine » (cases de l'horaire), « En cours » + chapitre (Fraunces) + « point n
+« titre » », barre des points vus DANS LA COULEUR DE LA CLASSE + « n points sur m vus », « Prochain cours : **aujourd'hui,
+10 h 20** » (`RepereClasse.prochain`, `quandProchainCours`), évaluation en rouge (lien vers la fiche) + rappel, « Aucune
+évaluation annoncée » (agenda actif), « Matière vue de … à noter » ou « ✓ Tout est noté » (horaire saisi) ; actions en **lignes
+à chevron** (`ul.ep-classe-actions` > `a.ep-bouton.ep-ligne`, icône, libellé + nom de la classe lu) : Matière vue, Difficultés
+signalées (n) (si l'option 0014 est active, juste sous Matière vue), Devoirs et évaluations, Page des élèves, Annoncer une
+évaluation, Donner un devoir ; téléphone : deux colonnes de boutons à contour (la dernière seule sur toute la largeur).
+
+**Vérifications** : `scripts/verif-espace/verif.mjs`, `verif-page-classe.mjs`, `verif-pas-compris.mjs`,
+`scripts/verif-projection/verif-deux-ecrans.mjs` sur le build de test ; captures dsf 3 (tableau de bord et vue d'ensemble,
+téléphone 390 px et 1 280 px, clair et sombre ; Ma semaine et page d'une classe ; `/` et un chapitre élève identiques avant /
+après au pixel près).
