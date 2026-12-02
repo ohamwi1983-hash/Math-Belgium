@@ -382,23 +382,6 @@ export const sectionsSinusoides: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 35. Construire une sinusoïde point par point »',
       },
-      // ⟨FAIT (R1, 02/12/2026 ; commentaire gardé pour ne pas toucher la ligne voisine du marqueur E, à supprimer à la
-      //   fusion) — d'après la synthèse 8 (p. 84–85), l'exploration 9 (p. 74–75) et les exercices 4 et 8 (p. 92–93) :
-      //   • `attention` « Deux écritures, mêmes idées » : le manuel écrit f(x) = a sin(bx + c) + d ; ce chapitre garde
-      //     A sin(ωx + φ) + b (celle des générateurs et de la 5e (4h)). Correspondance : a ↔ A, b ↔ ω, c ↔ φ, d ↔ b ;
-      //     le déphasage du manuel « −c/b » est notre décalage horizontal Φ = −φ/ω. Ne JAMAIS mélanger les deux lettres b ;
-      //   • `featureTable` « paramètre → transformation du graphique de sin » (synthèse 8) : |A| amplitude (étirement si
-      //     |A| > 1, compression si 0 < |A| < 1, retournement si A < 0) ; T = 2π/|ω| (compression horizontale si |ω| > 1,
-      //     étirement si 0 < |ω| < 1) ; translation horizontale de Φ = −φ/ω ; translation verticale de b ;
-      //   • exploration 9 (oscilloscope) : y = 2 sin x quand on double l'intensité du signal ; sin(bx) pour b = 2, 3, 6 :
-      //     période 2π/b ; sin(x + c) pour c = π/4, π/2, π, −π/3 : translation horizontale de −c ;
-      //   • l'exemple de la synthèse 8 (f(x) = 3 sin(2x + π/4) + 1, une période sur [−π/8 ; 7π/8], points (−π/8 ; 1),
-      //     (π/8 ; 4), (3π/8 ; 1), (5π/8 ; −2), (7π/8 ; 1)) est DÉJÀ l'exemple « Construction pas à pas » copié de la 4h :
-      //     ne pas le dupliquer ;
-      //   • exercice 8 (amplitude, déphasage, période, fréquence de neuf fonctions, dont −√2 sin(πx/2 − π/3) et
-      //     3 sin(πx + π/4)) : deux ou trois en cartes « À toi », valeurs à recalculer ;
-      //   • « Passer de cos à sin » (prépare l'exercice 21 du manuel) : cos u = sin(u + π/2) et −cos u = sin(u − π/2)
-      //     (angles associés du point 6) → h(t) = 13 − 12 cos(πt/40) = 12 sin(πt/40 − π/2) + 13.⟩
       {
         kind: 'entrainement',
         title: 'Écrire une sinusoïde sous la forme A sin(ωx + φ) + b',
