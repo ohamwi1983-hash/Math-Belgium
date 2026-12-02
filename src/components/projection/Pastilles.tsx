@@ -16,6 +16,7 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { NomPictogramme } from './Pictogrammes'
 import { PaletteTraceur } from './Traceur'
+import { CurseursSeuls } from './TraceurEnrichi'
 import { PaletteEspace, VuesEspace } from './Traceur3D'
 import { vueEspaceDe, ZOOM_MAX, ZOOM_MIN } from '../../lib/projection/vueEspace'
 import { BoutonsGabaritColler, MenuGabarit } from './ObjetsPage'
@@ -60,7 +61,7 @@ export function PastilleDessin({ outils, setOutils, idColonne }: { outils: Outil
       title={`${description} — couleurs, épaisseur, gomme (Échap : replier)`}
       onClick={(e) => {
         e.stopPropagation()
-        setOutils((o) => ({ ...o, palette: !o.palette, nuancier: false, menuFond: false, traceur: o.palette ? o.traceur : false }))
+        setOutils((o) => ({ ...o, palette: !o.palette, nuancier: false, menuFond: false, traceur: o.palette || o.traceurReduit ? o.traceur : false }))
       }}
     >
       <span className={`pastille-encre${fluo ? ' fluo' : ''}${outils.outil === 'gomme' ? ' gomme' : ''}`} style={{ ['--c' as string]: couleur }} aria-hidden="true">
@@ -449,7 +450,9 @@ export function OutilsBlanc({
   const espace = page.fond === 'espace'
   const vue3d = vueEspaceDe(page.espace)
   const zoom = (f: number) => (espace ? projection.majEspace({ ...vue3d, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue3d.zoom * f)) }) : projection.majPage({ vue: zoomer(vueDe(page), f) }))
-  const ouvert = outils.menuFond || ((repere || espace) && outils.traceur) || !!outils.menuGabarit
+  // Traceur RÉDUIT (curseurs seuls) : posé à part dans un coin, il laisse la petite barre se masquer comme d'habitude.
+  const reduit = repere && outils.traceur && !!outils.traceurReduit
+  const ouvert = outils.menuFond || (espace && outils.traceur) || (repere && outils.traceur && !reduit) || !!outils.menuGabarit
   return (
     <>
     <div className={`projection-blanc-outils${visible || ouvert ? '' : ' masquee'}`} onClick={(e) => e.stopPropagation()}>
@@ -477,7 +480,7 @@ export function OutilsBlanc({
           aria-controls={idMenu}
           aria-label={`Fond de la page : ${FONDS.find((f) => f.valeur === page.fond)?.nom.toLowerCase()}`}
           title="Fond de la page (uni, quadrillé, repère, papier pointé, repère vierge ; taille des carreaux) · supprimer la page"
-          onClick={() => setOutils((o) => ({ ...o, menuFond: !o.menuFond, traceur: false, palette: false, nuancier: false, menuGabarit: false }))}
+          onClick={() => setOutils((o) => ({ ...o, menuFond: !o.menuFond, traceur: !!o.traceurReduit && o.traceur, palette: false, nuancier: false, menuGabarit: false }))}
         >
           <Pictogramme nom={PICTO_FOND[page.fond]} />
           <Pictogramme nom="chevron-bas" taille={16} />
@@ -516,7 +519,7 @@ export function OutilsBlanc({
               aria-expanded={outils.traceur}
               aria-controls={idTraceur}
               aria-label="Traceur de fonctions"
-              title={outils.traceur ? 'Replier le traceur de fonctions' : 'Tracer une fonction sur le repère (et la liste des courbes)'}
+              title={outils.traceur ? (reduit ? 'Masquer les curseurs du traceur' : 'Replier le traceur de fonctions') : outils.traceurReduit ? 'Curseurs du traceur (panneau réduit)' : 'Tracer une fonction sur le repère (et la liste des courbes)'}
               onClick={() => setOutils((o) => ({ ...o, traceur: !o.traceur, menuFond: false, palette: false, nuancier: false, menuGabarit: false }))}
             >
               <MathInline tex="f(x)" />
@@ -616,12 +619,13 @@ export function OutilsBlanc({
         </div>
       )}
       {outils.menuGabarit && <MenuGabarit id={idGabarit} projection={projection} annotations={annotations} page={page} setOutils={setOutils} />}
-      {repere && outils.traceur && (
+      {repere && outils.traceur && !reduit && (
         <PaletteTraceur key={outils.ongletTraceur ?? 'courbes'} id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} replier={() => setOutils((o) => ({ ...o, traceur: false }))} setOutils={setOutils} />
       )}
       {espace && outils.traceur && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
     </div>
     {espace && <VuesEspace projection={projection} page={page} visible={visible || ouvert} />}
+    {reduit && <CurseursSeuls id={idTraceur} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
     </>
   )
 }

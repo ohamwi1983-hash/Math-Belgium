@@ -45,7 +45,8 @@ export async function navigateur() {
 /** Build de test servi en statique ; « dev » = serveur Vite de développement déjà lancé sur PORT (`npx vite --port 5431`). */
 export async function serveur(build) {
   if (build === 'dev') return { close() {} }
-  PORT = 5432
+  // PORT_VERIF : plusieurs suites lancées en même temps (chantiers parallèles) sans se disputer le port.
+  PORT = Number(process.env.PORT_VERIF) || 5432
   BASE = `http://localhost:${PORT}`
   return demarrerServeur(build, PORT)
 }

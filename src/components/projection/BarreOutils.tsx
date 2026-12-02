@@ -7,6 +7,7 @@ import type { MagasinInstruments } from './instruments'
 import type { FondBlanc, Projection } from './useProjection'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { SorteForme } from '../../lib/projection/posees'
+import type { CoinCurseurs } from '../../lib/projection/traceurEnrichi'
 
 export const COULEURS_STYLO = [
   { valeur: '#b23a3a', nom: 'Rouge' },
@@ -70,6 +71,11 @@ export interface OutilsLocaux {
   menuFond: boolean
   /** Menu « Gabarit ▾ » de l'écran blanc ouvert (P2). LOCAL. */
   menuGabarit?: boolean
+  /** Traceur RÉDUIT (retours du 02/12/2026) : à la place du panneau, une petite barre « curseurs seuls » posée dans un coin.
+   * Forme retenue tant que la fenêtre est ouverte (f(x) rouvre la même forme) ; jamais dans l'élément. LOCAL. */
+  traceurReduit?: boolean
+  /** Coin choisi à la main pour le panneau réduit (absent : choisi d'office là où il cache le moins le graphique). LOCAL. */
+  coinCurseurs?: CoinCurseurs
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
   ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs'
   /** Outil « Copier » pris (P4, X) : entourer un morceau de la diapo. LOCAL. */
@@ -119,7 +125,8 @@ export function Bouton({ label, picto, actif, onClick, raccourci, pastille }: { 
 /** Outil de dessin rangé : pastille, colonne et nuancier disparaissent. */
 const range = (o: OutilsLocaux): OutilsLocaux => ({ ...o, stylo: false, palette: false, nuancier: false })
 /** Outil de dessin pris : seule la pastille apparaît (maquette 1 : « toute la diapo est libre ») ; la toucher ouvre la colonne. */
-const pris = (o: OutilsLocaux, outil: OutilDessin): OutilsLocaux => ({ ...o, stylo: true, outil, menuMinuteur: false, traceur: false, menuFond: false, menuGabarit: false, copier: false, texte: false })
+// Le panneau RÉDUIT du traceur (curseurs seuls) reste : petit, posé dans un coin, on écrit à côté.
+const pris = (o: OutilsLocaux, outil: OutilDessin): OutilsLocaux => ({ ...o, stylo: true, outil, menuMinuteur: false, traceur: !!o.traceurReduit && o.traceur, menuFond: false, menuGabarit: false, copier: false, texte: false })
 /** Stylo (S) : prend / range le stylo ; depuis le compas, revient au stylo. */
 export const basculerStylo = (o: OutilsLocaux): OutilsLocaux =>
   o.stylo && o.outil !== 'compas' ? { ...range(o), menuMinuteur: false } : pris(o, o.outil === 'compas' ? 'stylo' : o.outil)
@@ -130,7 +137,7 @@ export const basculerFluo = (o: OutilsLocaux): OutilsLocaux => (o.stylo && o.out
 
 /** Texte tapé (T, planche 5) : ouvre / ferme l'éditeur ; le stylo est rangé le temps de taper. */
 export const basculerTexte = (o: OutilsLocaux): OutilsLocaux =>
-  o.texte ? { ...o, texte: false } : { ...range(o), texte: true, menuMinuteur: false, menuExport: false, traceur: false, menuFond: false, menuGabarit: false, copier: false }
+  o.texte ? { ...o, texte: false } : { ...range(o), texte: true, menuMinuteur: false, menuExport: false, traceur: !!o.traceurReduit && o.traceur, menuFond: false, menuGabarit: false, copier: false }
 
 /** Bouton « Texte » (planche 5) : juste après le stylo, dans la barre du bas et dans la petite barre du professeur. */
 export function BoutonTexte({ outils, setOutils }: { outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {

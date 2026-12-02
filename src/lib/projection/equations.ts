@@ -22,7 +22,7 @@ import { analyser, enLatex, ErreurCalcul, evaluer } from './calculatrice'
 import type { ModeAngle, Noeud } from './calculatrice'
 import { compilerXY, depuisPxX, depuisPxY, HAUTEUR_REPERE, LARGEUR_REPERE, lireFonction, traceMemorise, versPxX, versPxY } from './traceur'
 import type { Fonction, Fonction2, Polyligne, Repere } from './traceur'
-import { reconnaitre, substituer } from './traceurEnrichi'
+import { courbeModifiee, parametresDe, reconnaitre, substituer } from './traceurEnrichi'
 import type { Courbe } from './annotations'
 
 export type SorteCourbe = 'fonction' | 'equation' | 'region' | 'parametree'
@@ -258,6 +258,40 @@ function lireFonctionCourbe(s: string, mode: ModeAngle, valeurs: Record<string, 
     params = []
   }
   return { ok: true, sorte: 'fonction', latex: l.latex, saisie: l.saisie, params, f: l.f }
+}
+
+/** Texte qui pré-remplit la case quand on modifie une courbe déjà tracée (ce qui avait été tapé). */
+export function texteCourbe(c: Courbe): string {
+  return c.sorte === 'parametree' ? `(${c.saisie} ; ${c.saisieY ?? ''})` : c.saisie
+}
+
+/** Famille d'une courbe pour la modification : une fonction reste une fonction (nom f, g…, tangente, aire), une paramétrée
+ * reste paramétrée (bornes de t), une équation peut devenir une inéquation et l'inverse (nom C1, C2…). */
+const familleDe = (s: SorteCourbe) => (s === 'fonction' ? 'fonction' : s === 'parametree' ? 'parametree' : 'implicite')
+
+/**
+ * Nouvelle expression d'une courbe déjà tracée (retours du professeur du 02/12/2026) : lue comme à la création ; illisible ou
+ * d'une autre famille → message en clair (rien n'est changé) ; sinon la MÊME courbe modifiée (`courbeModifiee`).
+ */
+export function lireModification(c: Courbe, texte: string, mode: ModeAngle, maintenant = Date.now()): { ok: true; courbe: Courbe; inchangee: boolean } | { ok: false; erreur: string } {
+  const lu = lireCourbe(texte, mode)
+  if (!lu.ok) return { ok: false, erreur: lu.erreur }
+  const avant = familleDe(sorteDe(c))
+  if (familleDe(lu.sorte) !== avant) {
+    const quoi = avant === 'fonction' ? `${c.nom} est une fonction : écrivez une expression en x, par exemple x² − 2x.` : avant === 'parametree' ? `${c.nom} est une courbe paramétrée : écrivez (3cos t ; 2sin t).` : `${c.nom} est une équation ou une inéquation en x et y : écrivez par exemple x² + y² = 9.`
+    return { ok: false, erreur: `${quoi} Pour une courbe d’un autre genre, tracez-en une nouvelle.` }
+  }
+  let saisie = lu.saisie
+  let params = lu.params
+  if (lu.sorte === 'fonction') {
+    const l = lireFonction(lu.saisie, mode)
+    if (!l.ok) return { ok: false, erreur: l.erreur }
+    saisie = l.saisie
+    params = parametresDe(l.saisie)
+  }
+  const saisieY = lu.sorte === 'parametree' ? lu.saisieY : undefined
+  const inchangee = saisie === c.saisie && lu.sorte === sorteDe(c) && (saisieY ?? '') === (lu.sorte === 'parametree' ? (c.saisieY ?? '') : '')
+  return { ok: true, inchangee, courbe: inchangee ? c : courbeModifiee(c, { sorte: lu.sorte, saisie, saisieY, params }, maintenant) }
 }
 
 /** Lecture d'une courbe DÉJÀ tracée (son genre est gardé dans l'élément). */

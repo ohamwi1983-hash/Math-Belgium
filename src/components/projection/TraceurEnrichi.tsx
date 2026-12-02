@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { analyser, evaluer, ErreurCalcul } from '../../lib/projection/calculatrice'
@@ -6,31 +6,35 @@ import { clePageBlanche } from '../../lib/projection/annotations'
 import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import { lireFonction, traceMemorise, versPxX, versPxY } from '../../lib/projection/traceur'
 import {
+  arreterAnimation,
   avecTraces,
+  basculerAnimation,
+  COINS_CURSEURS,
   calculerAire,
   calculerTangente,
   COULEUR_TANGENTE,
   COULEURS_LIAISONS,
   COULEURS_POINTS,
-  debutAnimation,
+  debutAnimationDe,
   estAnimee,
   fonctionCourbe,
   latexNombre,
   latexSubstitue,
+  meilleurCoin,
   lirePoint,
   pasTriangle,
   prendrePassages,
   surCran,
   texteParametre,
-  valeurAnimee,
   valeurAnimeeDe,
   valeursCourbe,
 } from '../../lib/projection/traceurEnrichi'
-import type { Aire, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
+import type { Aire, CoinCurseurs, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
 import { ecranVersRepere, graduations, repereVue, vueDe } from '../../lib/projection/vue'
-import { coniqueDe, elementsConique, estFonction, lireCourbeElement, pointSurConique, pointsConique } from '../../lib/projection/equations'
+import { coniqueDe, elementsConique, estFonction, lireCourbeElement, pointSurConique, pointsConique, polylignesCourbe } from '../../lib/projection/equations'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
+import { useVersionAnnotations } from './magasinAnnotations'
 import { suivrePointeur } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
@@ -100,13 +104,35 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
     ['suite', 'Suite'],
     ['valeurs', 'Valeurs'],
   ]
+  // « Réduire » (retours du 02/12/2026) : 8e case de la grille des onglets (quatre + quatre ; deux colonnes en disposition
+  // compacte), HORS de la liste des onglets (`display: contents` : même grille, rôles intacts).
+  const reduire = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (prendreFocusReduire()) reduire.current?.focus()
+  }, [])
   return (
-    <div className="traceur-onglets" role="tablist" aria-label="Traceur">
-      {onglets.map(([v, l]) => (
-        <button key={v} type="button" role="tab" aria-selected={onglet === v} className="traceur-onglet" onClick={() => setOutils((o) => ({ ...o, ongletTraceur: v }))}>
-          {l}
-        </button>
-      ))}
+    <div className="traceur-onglets">
+      <div className="traceur-onglets-liste" role="tablist" aria-label="Traceur">
+        {onglets.map(([v, l]) => (
+          <button key={v} type="button" role="tab" aria-selected={onglet === v} className="traceur-onglet" onClick={() => setOutils((o) => ({ ...o, ongletTraceur: v }))}>
+            {l}
+          </button>
+        ))}
+      </div>
+      <button
+        ref={reduire}
+        type="button"
+        className="traceur-reduire"
+        aria-label="Réduire le panneau : curseurs seuls"
+        title="Réduire le panneau : garder seulement les curseurs des paramètres, dans un coin (le repère reste libre)"
+        onClick={() => {
+          focusCurseurs = true
+          setOutils((o) => ({ ...o, traceurReduit: true }))
+        }}
+      >
+        <PictoBlanc nom="reduire" taille={16} />
+        Réduire
+      </button>
     </div>
   )
 }
@@ -159,28 +185,95 @@ function Bornes({ nom, p, appliquer }: { nom: string; p: Parametre; appliquer: (
   )
 }
 
+/** Valeur affichée 10 fois par seconde pendant une animation. */
+function useTicAnimation(actif: boolean) {
+  const [, setTic] = useState(0)
+  useEffect(() => {
+    if (!actif) return
+    const t = window.setInterval(() => setTic((n) => n + 1), 100)
+    return () => window.clearInterval(t)
+  }, [actif])
+}
+
+/** Famille parcourue par l'animation en cours, à garder dans la courbe si « Laisser une trace » est coché. */
+const passagesDe = (c: Courbe) => (c.animation && c.trace ? prendrePassages(c.id) : [])
+
+/**
+ * Une ligne de curseur (panneau du traceur ET panneau réduit « curseurs seuls ») : ▶ / ⏸ (animation partagée par les deux
+ * écrans), curseur, valeur à toucher pour les bornes et le pas (sauf `t` d'une paramétrée : ses bornes sont dans son bloc).
+ */
+function LigneParametre({ courbe, n, remplacer, className, suffixe = '' }: { courbe: Courbe; n: string; remplacer: (c: Courbe) => void; className: string; suffixe?: string }) {
+  const [bornes, setBornes] = useState(false)
+  const p = courbe.params![n]
+  const enCours = courbe.animation?.nom === n
+  const v = enCours && courbe.animation ? valeurAnimeeDe(courbe, n, p, courbe.animation.debut, Date.now()) : p.v
+  const avance = courbe.sorte === 'parametree' && n === 't'
+  const texte = `${n} = ${texteParametre(v, p.pas, enCours ? 1 : 0)}`
+  return (
+    <div className={className}>
+      <div className="param-ligne">
+        <button
+          type="button"
+          className={`param-lire${enCours ? ' actif' : ''}`}
+          aria-label={enCours ? `Arrêter l’animation de ${n}${suffixe}` : `Animer ${n} de ${texteNb(p.min)} à ${texteNb(p.max)}${avance ? '' : ' et retour'}${suffixe}`}
+          title={enCours ? 'Arrêter' : avance ? 'Animer (environ 6 s)' : 'Animer (aller et retour, environ 6 s)'}
+          onClick={() => remplacer(basculerAnimation(courbe, n, Date.now(), passagesDe(courbe)))}
+        >
+          <PictoBlanc nom={enCours ? 'pause' : 'lecture'} taille={16} />
+        </button>
+        <input
+          type="range"
+          className="param-curseur"
+          aria-label={`Valeur de ${n}${suffixe}`}
+          min={p.min}
+          max={p.max}
+          step={p.pas}
+          value={v}
+          onChange={(e) => {
+            const c = enCours ? arreterAnimation(courbe, Date.now(), passagesDe(courbe)) : courbe
+            const nv = surCran(Number(e.target.value), p)
+            const params2 = { ...c.params!, [n]: { ...c.params![n], v: nv } }
+            const valeurs = Object.fromEntries(Object.entries(params2).map(([k, x]) => [k, x.v]))
+            remplacer({ ...c, params: params2, traces: c.trace ? avecTraces(c, [valeurs]) : c.traces })
+          }}
+        />
+        {avance ? (
+          <span className="param-valeur param-valeur--fixe" title="Bornes de t : dans le panneau (t de … à …)">
+            {texte}
+          </span>
+        ) : (
+          <button
+            type="button"
+            className="param-valeur"
+            aria-expanded={bornes}
+            aria-label={suffixe ? `${texte}${suffixe} : bornes et pas` : undefined}
+            title="Toucher pour changer les bornes et le pas"
+            onClick={() => setBornes((b) => !b)}
+          >
+            {texte}
+          </button>
+        )}
+      </div>
+      {bornes && !avance && (
+        <Bornes
+          nom={n}
+          p={p}
+          appliquer={(q) => remplacer({ ...courbe, params: { ...courbe.params, [n]: q }, animation: enCours ? { nom: n, debut: debutAnimationDe(courbe, n, q, Date.now()) } : courbe.animation })}
+        />
+      )}
+    </div>
+  )
+}
+
 /** Curseurs d'une courbe à paramètres : ▶ / ⏸ (animation partagée par les deux écrans), valeur, bornes, trace. */
 export function CurseursParametres({ annotations, cle, courbe, page, exclure = [] }: { annotations: MagasinAnnotations; cle: string; courbe: Courbe; page: PageBlanche; exclure?: string[] }) {
-  const [bornes, setBornes] = useState<string | null>(null)
   const params = courbe.params ?? {}
   // t d'une courbe paramétrée a son propre bloc (`TraceurEquations.tsx`).
   const noms = Object.keys(params).filter((n) => !exclure.includes(n))
-  const anime = estAnimee(courbe)
   // Pendant l'animation, la valeur affichée suit (10 fois par seconde).
-  const [, setTic] = useState(0)
-  useEffect(() => {
-    if (!anime) return
-    const t = window.setInterval(() => setTic((n) => n + 1), 100)
-    return () => window.clearInterval(t)
-  }, [anime])
+  useTicAnimation(estAnimee(courbe))
   if (noms.length === 0) return null
   const remplacer = (c: Courbe) => annotations.remplacer(cle, c)
-  const arreter = (c: Courbe): Courbe => {
-    if (!c.animation || !c.params?.[c.animation.nom]) return c
-    const p = c.params[c.animation.nom]
-    const v = surCran(valeurAnimeeDe(c, c.animation.nom, p, c.animation.debut, Date.now()), p)
-    return { ...c, params: { ...c.params, [c.animation.nom]: { ...p, v } }, animation: null, traces: c.trace ? avecTraces(c, prendrePassages(c.id)) : c.traces }
-  }
   const lecture = lireCourbeElement(courbe, page.angle)
   const fonction = estFonction(courbe)
   return (
@@ -188,52 +281,9 @@ export function CurseursParametres({ annotations, cle, courbe, page, exclure = [
       <p className="params-titre">
         Paramètres de {fonction || !lecture.ok ? <MathInline tex={courbe.nom} /> : <MathInline tex={lecture.latex} />} : {noms.join(', ')}
       </p>
-      {noms.map((n) => {
-        const p = params[n]
-        const enCours = courbe.animation?.nom === n
-        const v = enCours && courbe.animation ? valeurAnimee(p, courbe.animation.debut, Date.now()) : p.v
-        return (
-          <div key={n} className="param">
-            <div className="param-ligne">
-              <button
-                type="button"
-                className={`param-lire${enCours ? ' actif' : ''}`}
-                aria-label={enCours ? `Arrêter l’animation de ${n}` : `Animer ${n} de ${texteNb(p.min)} à ${texteNb(p.max)} et retour`}
-                title={enCours ? 'Arrêter' : 'Animer (aller et retour, environ 6 s)'}
-                onClick={() => {
-                  if (enCours) remplacer(arreter(courbe))
-                  else {
-                    const c = arreter(courbe)
-                    remplacer({ ...c, animation: { nom: n, debut: debutAnimation(c.params![n], Date.now()) } })
-                  }
-                }}
-              >
-                <PictoBlanc nom={enCours ? 'pause' : 'lecture'} taille={16} />
-              </button>
-              <input
-                type="range"
-                className="param-curseur"
-                aria-label={`Valeur de ${n}`}
-                min={p.min}
-                max={p.max}
-                step={p.pas}
-                value={v}
-                onChange={(e) => {
-                  const c = courbe.animation?.nom === n ? arreter(courbe) : courbe
-                  const nv = surCran(Number(e.target.value), p)
-                  const params2 = { ...c.params!, [n]: { ...c.params![n], v: nv } }
-                  const valeurs = Object.fromEntries(Object.entries(params2).map(([k, x]) => [k, x.v]))
-                  remplacer({ ...c, params: params2, traces: c.trace ? avecTraces(c, [valeurs]) : c.traces })
-                }}
-              />
-              <button type="button" className="param-valeur" aria-expanded={bornes === n} title="Toucher pour changer les bornes et le pas" onClick={() => setBornes((b) => (b === n ? null : n))}>
-                {n} = {texteParametre(v, p.pas, enCours ? 1 : 0)}
-              </button>
-            </div>
-            {bornes === n && <Bornes nom={n} p={p} appliquer={(q) => remplacer({ ...courbe, params: { ...params, [n]: q }, animation: courbe.animation?.nom === n ? { nom: n, debut: debutAnimation(q, Date.now()) } : courbe.animation })} />}
-          </div>
-        )
-      })}
+      {noms.map((n) => (
+        <LigneParametre key={n} courbe={courbe} n={n} remplacer={remplacer} className="param" />
+      ))}
       <label className="traceur-case param-trace">
         <input
           type="checkbox"
@@ -250,6 +300,208 @@ export function CurseursParametres({ annotations, cle, courbe, page, exclure = [
         {noms.map((n) => `${n} de ${texteNb(params[n].min)} à ${texteNb(params[n].max)}, pas ${texteNb(params[n].pas)}`).join(' · ')} · toucher la valeur : bornes
         {!lecture.ok && ` · ${lecture.erreur}`}
       </p>
+    </div>
+  )
+}
+
+// ---------- panneau RÉDUIT : curseurs seuls (retours du professeur du 02/12/2026) ----------
+
+/** Focus à donner au bouton « Réduire » du panneau quand on le rouvre depuis le panneau réduit (clavier). */
+let focusReduire = false
+/** … et au panneau réduit quand on vient de le demander (« Réduire »). */
+let focusCurseurs = false
+export const prendreFocusReduire = () => {
+  const f = focusReduire
+  focusReduire = false
+  return f
+}
+
+/** Rectangle d'un élément dans les px de son conteneur. */
+function boiteDans(e: Element, pr: DOMRect) {
+  const r = e.getBoundingClientRect()
+  return { x: r.left - pr.left, y: r.top - pr.top, l: r.width, h: r.height }
+}
+
+const NOMS_COINS: Record<CoinCurseurs, string> = { 'haut-droite': 'en haut à droite', 'bas-droite': 'en bas à droite', 'haut-gauche': 'en haut à gauche' }
+
+/**
+ * Panneau RÉDUIT du traceur (« curseurs seuls ») : à la place du grand panneau, une petite barre posée dans le coin qui cache
+ * le moins le graphique (`meilleurCoin` : courbes, axes, étiquettes ; jamais en bas à gauche, la pastille du dessin y est ; ni
+ * sous un menu ou la colonne ouverts), ou dans le coin choisi à la main (« Changer de coin »). Pour chaque courbe à paramètres :
+ * son nom dans sa couleur, une ligne par paramètre (▶ / ⏸, curseur, valeur à toucher pour les bornes). Sans paramètre : un seul
+ * bouton « Rouvrir le panneau ». Reste affiché quand on écrit (on écrit à côté) ; Échap ne le ferme pas (× ou f(x)).
+ */
+export function CurseursSeuls({ id, annotations, page, outils, setOutils }: { id?: string; annotations: MagasinAnnotations; page: PageBlanche; outils: OutilsLocaux; setOutils: SetOutils }) {
+  useVersionAnnotations(annotations)
+  const cle = clePageBlanche(page.id)
+  const toutes = annotations.courbes(cle)
+  const courbes = toutes.filter((c) => c.params && Object.keys(c.params).length > 0)
+  useTicAnimation(courbes.some(estAnimee))
+  const hote = useRef<HTMLDivElement>(null)
+  const panneau = useRef<HTMLDivElement>(null)
+  const [pose, setPose] = useState<{ coin: CoinCurseurs; style: React.CSSProperties } | null>(null)
+  // Écran bas (870 × 400) : boutons en colonne à droite des curseurs (le panneau entier, jamais de défilement).
+  const [serre, setSerre] = useState(false)
+  const hauteurNormale = useRef(0)
+  // Coins à éviter : sous les menus de la petite barre et la colonne du dessin (en haut à gauche, la colonne monte haut sur un
+  // écran bas), sous le nuancier (il s'étend vers la droite en bas).
+  const evites: CoinCurseurs[] = [...(outils.palette || outils.nuancier || outils.menuFond || outils.menuGabarit ? ['haut-gauche' as const] : []), ...(outils.nuancier ? ['bas-droite' as const] : [])]
+  const permis = COINS_CURSEURS.filter((c) => !evites.includes(c))
+  const coinManuel = outils.coinCurseurs && permis.includes(outils.coinCurseurs) ? outils.coinCurseurs : null
+  // Recalculé quand les courbes, la vue, la page ou les menus changent — PAS quand un curseur bouge (le panneau ne doit pas
+  // fuir sous le doigt).
+  const signature = [
+    page.id,
+    page.angle,
+    JSON.stringify(page.vue ?? null),
+    toutes.map((c) => `${c.id}:${c.saisie}:${c.saisieY ?? ''}:${Object.keys(c.params ?? {}).join(',')}`).join('|'),
+    permis.join(','),
+    coinManuel ?? '',
+    serre ? 'serre' : '',
+  ].join('#')
+  const placer = useRef<() => void>(() => undefined)
+  placer.current = () => {
+    const h = hote.current
+    const el = panneau.current
+    const parent = h?.offsetParent as HTMLElement | null
+    if (!h || !el || !parent) return
+    const pr = parent.getBoundingClientRect()
+    const cadre = parent.querySelector('.projection-scene--principale .projection-scene-cadre') ?? parent.querySelector('.projection-scene-cadre')
+    const barre = parent.querySelector('.projection-blanc-barre')?.getBoundingClientRect()
+    const barreBas = barre ? barre.bottom - pr.top : 62
+    const barreDroite = barre ? barre.right - pr.left : 0
+    // Barre du bas posée sur la scène (un écran) : le panneau reste au-dessus, même quand elle se masque.
+    const barreOutils = parent.querySelector(':scope > .projection-barre')
+    const bas = barreOutils ? Math.max(8, pr.bottom - barreOutils.getBoundingClientRect().top + 8) : 8
+    const [l, hh] = [el.offsetWidth, el.offsetHeight]
+    // À droite, sous la petite barre de l'écran blanc si elle s'étend jusque-là (fenêtre étroite).
+    const xDroite = pr.width - 8 - l
+    const hautDroite = barreDroite + 6 > xDroite ? barreBas + 6 : 8
+    const position: Record<CoinCurseurs, { x: number; y: number; style: React.CSSProperties; max: number }> = {
+      'haut-droite': { x: xDroite, y: hautDroite, style: { right: 8, top: hautDroite }, max: pr.height - hautDroite - bas },
+      'bas-droite': { x: xDroite, y: pr.height - bas - hh, style: { right: 8, bottom: bas }, max: pr.height - hautDroite - bas },
+      'haut-gauche': { x: 8, y: barreBas + 6, style: { left: 8, top: barreBas + 6 }, max: pr.height - barreBas - 6 - bas },
+    }
+    // Trop bas pour le panneau dans tous les coins : boutons en colonne (plus bas d'une rangée) ; assez de place : retour.
+    if (!serre) hauteurNormale.current = hh
+    const place = Math.max(...permis.map((c) => position[c].max))
+    if (!serre && courbes.length > 0 && hh > place + 1) return setSerre(true)
+    if (serre && hauteurNormale.current > 0 && hauteurNormale.current <= place - 8) return setSerre(false)
+    let coin: CoinCurseurs = coinManuel ?? permis[0]
+    if (!coinManuel && cadre) {
+      const cr = cadre.getBoundingClientRect()
+      const k = cr.width / 1280
+      const [ox, oy] = [cr.left - pr.left, cr.top - pr.top]
+      const points: [number, number, number][] = []
+      const r = repereVue(page)
+      const maintenant = Date.now()
+      for (const c of toutes) for (const ligne of polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))) for (let i = 0; i < ligne.length; i += 2) points.push([ox + ligne[i][0] * k, oy + ligne[i][1] * k, 1])
+      // Axes (et leurs graduations) : moins graves qu'une courbe, mais à laisser visibles.
+      const [ax, ay] = [versPxX(0, r), versPxY(0, r)]
+      if (ay >= 0 && ay <= 720) for (let i = 0; i <= 1280; i += 16) points.push([ox + i * k, oy + ay * k, 0.5])
+      if (ax >= 0 && ax <= 1280) for (let j = 0; j <= 720; j += 16) points.push([ox + ax * k, oy + j * k, 0.5])
+      const boites = [...parent.querySelectorAll('[class*="traceur-calque"] > :not(svg), .projection-minuteur, .part-projete')]
+        .map((e) => boiteDans(e, pr))
+        .filter((b) => b.l > 0 && b.l < cr.width * 0.9)
+      // Un coin où le panneau devrait défiler (écran bas) ne vient qu'en dernier recours.
+      coin = meilleurCoin(permis.map((c) => ({ coin: c, x: position[c].x, y: position[c].y, l, h: hh, penalite: hh > position[c].max + 1 ? 100000 : 0 })), points, boites) ?? coin
+    }
+    const p = position[coin]
+    const style: React.CSSProperties = { ...p.style, maxHeight: Math.max(120, Math.floor(p.max)) }
+    setPose((avant) => (avant && avant.coin === coin && JSON.stringify(avant.style) === JSON.stringify(style) ? avant : { coin, style }))
+  }
+  // Première pose avant l'affichage.
+  const premiere = useRef(true)
+  const vueCle = JSON.stringify(page.vue ?? null)
+  const derniereVue = useRef(vueCle)
+  useLayoutEffect(() => {
+    if (premiere.current) {
+      premiere.current = false
+      placer.current()
+      return
+    }
+    // Zoom ou déplacement de la vue : on attend qu'il s'arrête ; le reste (coin choisi, courbe ajoutée…) tout de suite.
+    const delai = pose && derniereVue.current !== vueCle ? 350 : 0
+    derniereVue.current = vueCle
+    const t = window.setTimeout(() => placer.current(), delai)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature])
+  useEffect(() => {
+    const parent = hote.current?.offsetParent
+    if (!parent) return
+    let t = 0
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(t)
+      t = window.setTimeout(() => placer.current(), 150)
+    })
+    ro.observe(parent)
+    return () => {
+      ro.disconnect()
+      window.clearTimeout(t)
+    }
+  }, [])
+  // Ouvert au clavier (« Réduire ») : le focus passe au panneau réduit au lieu de se perdre.
+  useEffect(() => {
+    if (!focusCurseurs) return
+    // (Effets lancés deux fois en développement : le drapeau n'est pris qu'au moment de donner le focus.)
+    const id = window.requestAnimationFrame(() => {
+      focusCurseurs = false
+      panneau.current?.querySelector<HTMLElement>('button, input')?.focus()
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [])
+  const rouvrir = () => {
+    focusReduire = true
+    setOutils((o) => ({ ...o, traceur: true, traceurReduit: false, menuFond: false, menuGabarit: false, palette: false, nuancier: false }))
+  }
+  const coinActuel = pose?.coin ?? permis[0]
+  const changerCoin = () => setOutils((o) => ({ ...o, coinCurseurs: permis[(permis.indexOf(coinActuel) + 1) % permis.length] }))
+  return (
+    <div
+      ref={hote}
+      className={`projection-blanc-outils traceur-reduit-hote traceur-reduit-hote--${coinActuel}`}
+      style={pose ? pose.style : { visibility: 'hidden', right: 8, top: 8 }}
+      data-coin={coinActuel}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {courbes.length === 0 ? (
+        <div ref={panneau} id={id} className="traceur-reduit traceur-reduit--seul projection-interactif" role="group" aria-label="Traceur réduit">
+          <button type="button" className="reduit-rouvrir reduit-rouvrir--seul" title="Rouvrir le panneau du traceur (aucune courbe n’a de paramètre)" onClick={rouvrir}>
+            <MathInline tex="f(x)" />
+            Rouvrir le panneau
+          </button>
+        </div>
+      ) : (
+        <div ref={panneau} id={id} className={`traceur-reduit projection-interactif${serre ? ' traceur-reduit--serre' : ''}`} role="group" aria-label="Curseurs des paramètres (panneau réduit)">
+          <div className="reduit-tete">
+            <button type="button" className="reduit-rouvrir" aria-label="Rouvrir le panneau" title="Rouvrir le grand panneau du traceur (saisie, onglets, réglages)" onClick={rouvrir}>
+              <PictoBlanc nom="agrandir" taille={18} />
+              <span className="reduit-rouvrir-texte">Rouvrir le panneau</span>
+            </button>
+            <button type="button" className="reduit-bouton" aria-label={`Changer de coin (maintenant ${NOMS_COINS[coinActuel]})`} title="Changer de coin" onClick={changerCoin}>
+              <PictoBlanc nom="coin" taille={20} />
+            </button>
+            <button type="button" className="reduit-bouton" aria-label="Masquer les curseurs" title="Masquer les curseurs (le bouton f(x) les rouvre)" onClick={() => setOutils((o) => ({ ...o, traceur: false }))}>
+              <Pictogramme nom="fermer" taille={18} />
+            </button>
+          </div>
+          <div className="reduit-corps">
+          {courbes.map((c) => (
+            <div key={c.id} className="reduit-courbe" style={{ ['--c' as string]: c.couleur }} role="group" aria-label={`Paramètres de ${c.nom}`} data-courbe={c.nom}>
+              <span className="reduit-nom" aria-hidden="true">
+                <MathInline tex={c.nom} />
+              </span>
+              <div className="reduit-params">
+                {Object.keys(c.params!).map((n) => (
+                  <LigneParametre key={n} courbe={c} n={n} remplacer={(k) => annotations.remplacer(cle, k)} className="reduit-param" suffixe={courbes.length > 1 ? ` (courbe ${c.nom})` : ''} />
+                ))}
+              </div>
+            </div>
+          ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
