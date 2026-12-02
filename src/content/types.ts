@@ -263,6 +263,10 @@ export type InteractiveWidgetTag =
   | 'enroulement-reels-widget'
   | 'roue-velo-sinus-widget'
   | 'ombre-rayon-cosinus-widget'
+  | 'angles-associes-rad-widget'
+  | 'tangente-cercle-widget'
+  | 'onde-sonore-widget'
+  | 'regle-douziemes-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

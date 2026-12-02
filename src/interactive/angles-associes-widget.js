@@ -1,3 +1,5 @@
+import { styleKatex, tex, texNombre } from './katex-shadow.js';
+
 (function () {
   "use strict";
 
@@ -11,6 +13,16 @@
    * ou diagonale y = x) et les projections ; les trois règles de la
    * famille s'écrivent en direct avec leurs valeurs. Fenêtre fixe :
    * seul le point M′ bouge. Web Component (Shadow DOM).
+   *
+   * Attribut ADDITIF `unite="rad"` (5e (6h), « Fonctions trigonométriques »,
+   * point « Les fonctions sinus et cosinus ») : θ de 0 à π⁄2 par pas de π⁄36
+   * (5°), familles π⁄2 − θ, π − θ, π + θ, −θ, 2π − θ, textes en KaTeX
+   * (valeurs exactes pour 0, π⁄6, π⁄4, π⁄3, π⁄2). La figure est la même
+   * (calculée en degrés : 5k° = kπ⁄36). SANS l'attribut, rien ne change :
+   * le rendu de la 4e reste identique, octet pour octet. L'élément
+   * <angles-associes-rad-widget> (en bas du fichier) est ce même atelier
+   * réglé d'office en radians — c'est lui que pose le bloc `atelier` du
+   * chapitre (un bloc ne transmet pas d'attribut).
    * ================================================================ */
 
   var D2R = Math.PI / 180;
@@ -25,6 +37,53 @@
     trois: { nom: "360° − θ", ecrit: "360° − θ", angle: function (t) { return 360 - t; }, miroir: "l'axe horizontal, comme pour −θ : 360° − θ et −θ désignent le même point du cercle" },
   };
   var ORDRE = ["comp", "supp", "anti", "oppose", "trois"];
+
+  /* ---------- Réglage en radians (attribut unite="rad") ---------- */
+  var DEFAUT_RAD = { theta: 30, famille: "supp" };
+  var TEX_RAD = { comp: "\\dfrac{\\pi}{2}-\\theta", supp: "\\pi-\\theta", anti: "\\pi+\\theta", oppose: "-\\theta", trois: "2\\pi-\\theta" };
+  var MIROIR_TROIS_RAD = "l'axe horizontal, comme pour −θ : 2π − θ et −θ désignent le même point du cercle";
+
+  function pgcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var r = a % b; a = b; b = r; } return a || 1; }
+
+  /** Angle en degrés (multiple de 5) → multiple de π en LaTeX : 150 → \dfrac{5\pi}{6}. */
+  function texPi(deg) {
+    var n = Math.round(deg / 5);
+    if (n === 0) return "0";
+    var g = pgcd(n, 36), p = n / g, q = 36 / g;
+    var signe = p < 0 ? "-" : "", ap = Math.abs(p);
+    var num = (ap === 1 ? "" : String(ap)) + "\\pi";
+    return q === 1 ? signe + num : signe + "\\dfrac{" + num + "}{" + q + "}";
+  }
+
+  /** Même angle en mots (aria-valuetext du curseur) : 150 → « 5 pi sur 6 ». */
+  function motsPi(deg) {
+    var n = Math.round(deg / 5);
+    if (n === 0) return "0";
+    var g = pgcd(n, 36), p = n / g, q = 36 / g;
+    var t = (p < 0 ? "moins " : "") + (Math.abs(p) === 1 ? "" : Math.abs(p) + " ") + "pi";
+    return q === 1 ? t : t + " sur " + q;
+  }
+
+  var EXACTS = [
+    [0, "0"], [0.5, "\\dfrac{1}{2}"], [Math.SQRT2 / 2, "\\dfrac{\\sqrt{2}}{2}"], [Math.sqrt(3) / 2, "\\dfrac{\\sqrt{3}}{2}"],
+    [1, "1"], [Math.sqrt(3) / 3, "\\dfrac{\\sqrt{3}}{3}"], [Math.sqrt(3), "\\sqrt{3}"],
+  ];
+  /** Valeur exacte (LaTeX) d'un sinus, cosinus ou tangente d'angle remarquable, sinon null. */
+  function exactTex(v) {
+    for (var i = 0; i < EXACTS.length; i++) {
+      if (Math.abs(Math.abs(v) - EXACTS[i][0]) < 1e-9) return (v < 0 && EXACTS[i][0] !== 0 ? "-" : "") + EXACTS[i][1];
+    }
+    return null;
+  }
+  /** « = valeur exacte » (θ remarquable), « = 0{,}5 » (juste au millième) ou « \approx 0{,}574 ». */
+  function valeurTex(v, remarquable) {
+    var e = remarquable ? exactTex(v) : null;
+    if (e !== null) return "=" + e;
+    var m = v * 1000;
+    if (Math.abs(m - Math.round(m)) < 1e-6) return "=" + texNombre(v, 3);
+    return "\\approx " + texNombre(v, 3);
+  }
+  function fn(nom, a) { return "\\" + nom + "\\left(" + a + "\\right)"; }
 
   function nombreFr(n, d) {
     var f = Math.pow(10, d);
@@ -159,6 +218,7 @@
       super();
       var shadow = this.attachShadow({ mode: "open" });
       shadow.appendChild(TEMPLATE.content.cloneNode(true));
+      this._defaut = DEFAUT;
       this._theta = DEFAUT.theta;
       this._famille = DEFAUT.famille;
       this._svg = shadow.getElementById("svg");
@@ -174,6 +234,7 @@
 
     connectedCallback() {
       var self = this;
+      if (!this._rad && (this._uniteForcee === "rad" || this.getAttribute("unite") === "rad")) this._passerEnRadians();
       this._onInput = function () { self._theta = parseInt(self._input.value, 10); self._rendre(); };
       this._onFamille = function (e) {
         var b = e.target.closest("button");
@@ -182,9 +243,9 @@
         self._rendre();
       };
       this._onReset = function () {
-        self._theta = DEFAUT.theta;
-        self._famille = DEFAUT.famille;
-        self._input.value = String(DEFAUT.theta);
+        self._theta = self._defaut.theta;
+        self._famille = self._defaut.famille;
+        self._input.value = String(self._defaut.theta);
         self._rendre();
       };
       this._input.addEventListener("input", this._onInput);
@@ -199,12 +260,38 @@
       this._reset.removeEventListener("click", this._onReset);
     }
 
+    /** Réglage en radians : une seule fois, avant le premier rendu (rien de tout ceci sans l'attribut). */
+    _passerEnRadians() {
+      this._rad = true;
+      this._defaut = DEFAUT_RAD;
+      this._theta = DEFAUT_RAD.theta;
+      this._famille = DEFAUT_RAD.famille;
+      this.shadowRoot.insertBefore(styleKatex(), this.shadowRoot.firstChild);
+      var st = document.createElement("style");
+      st.textContent = ".katex svg{background:none;border-radius:0;}.familles button small{margin-top:2px;}.curseur-valeur{min-width:64px;}.regles li{line-height:2.1;}.coords{line-height:2.1;}.titre{line-height:1.9;}";
+      this.shadowRoot.appendChild(st);
+      this._boutons.forEach(function (b) {
+        var k = b.getAttribute("data-f");
+        b.innerHTML = (k === "trois" ? "Même point que −θ ?" : FAMILLES[k].nom) + "<small>" + tex(TEX_RAD[k]) + "</small>";
+      });
+      this._input.setAttribute("step", "5");
+      // Curseur placé AVANT la figure : le panneau (dont la hauteur change avec θ) ne le déplace plus sous le doigt.
+      var curseur = this.shadowRoot.querySelector(".curseur");
+      curseur.parentNode.insertBefore(curseur, this.shadowRoot.querySelector(".disposition"));
+      st.textContent += ".curseur{margin:0 0 12px;}";
+      this._input.value = String(DEFAUT_RAD.theta);
+      this._svg.setAttribute("aria-label", "Cercle trigonométrique avec M(θ) et son angle associé, en radians");
+    }
+
     _rendre() {
       var t = this._theta;
       var k = this._famille;
       var f = FAMILLES[k];
       var a2 = f.angle(t);
-      this._valeur.textContent = t + "°";
+      if (this._rad) {
+        this._valeur.innerHTML = tex("\\theta=" + texPi(t));
+        this._input.setAttribute("aria-valuetext", "thêta égale " + motsPi(t));
+      } else this._valeur.textContent = t + "°";
       this._boutons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-f") === k ? "true" : "false"); });
 
       // ---------- SVG ----------
@@ -252,6 +339,8 @@
       s += '<text class="et-mp" x="' + lp[0] + '" y="' + (lp[1] + 4) + '" text-anchor="middle">M′</text>';
       this._svg.innerHTML = s;
 
+      if (this._rad) { this._textesRad(t, k, f, a2); return; }
+
       // ---------- textes ----------
       this._titre.textContent = "θ = " + t + "° ; M′ correspond à " + f.ecrit + " = " + angleTexte(a2) +
         (k === "oppose" ? " (même point que 360° − θ = " + (360 - t) + "°)" : "");
@@ -289,9 +378,68 @@
       if (t === 0 && k !== "comp") lignes.push('<li class="note">θ = 0° : M est sur l\'axe horizontal.</li>');
       this._regles.innerHTML = lignes.join("");
     }
+
+    /** Textes du réglage en radians (KaTeX). t et a2 restent en degrés (multiples de 5). */
+    _textesRad(t, k, f, a2) {
+      var T = texPi(t), A = texPi(a2), NB = "\u00a0";
+      var rem = t === 0 || t === 30 || t === 45 || t === 60 || t === 90;
+      this._titre.innerHTML = tex("\\theta=" + T) + " (" + t + "°)" + NB + "; M′ correspond à " + tex(TEX_RAD[k] + "=" + A) +
+        " (" + angleTexte(a2) + ")" + (k === "oppose" ? ", même point que " + tex("2\\pi-\\theta=" + texPi(360 - t)) : "");
+      function coord(nom, cls, a) {
+        var c = cosDeg(a), s = sinDeg(a);
+        var ec = rem ? exactTex(c) : null, es = rem ? exactTex(s) : null;
+        var corps = ec !== null && es !== null ? "=\\left(" + ec + "\\,;\\," + es + "\\right)" : "\\approx(" + texNombre(c, 3) + "\\,;\\," + texNombre(s, 3) + ")";
+        return '<span class="' + cls + '">' + tex(nom + "\\left(" + texPi(a) + "\\right)" + corps) + "</span>";
+      }
+      this._coords.innerHTML = coord("M", "m", t) + "<br>" + coord("M'", "mp", a2);
+      this._miroir.textContent = "Miroir" + NB + ": " + (k === "trois" ? MIROIR_TROIS_RAD : f.miroir) + ".";
+
+      var lignes = [];
+      function ligne(g, d, v) { lignes.push("<li>" + tex(g + "=" + d + valeurTex(v, rem)) + "</li>"); }
+      function phrase(html) { lignes.push("<li>" + html + "</li>"); }
+      var sA = fn("sin", A), cA = fn("cos", A), tA = fn("tan", A), sT = fn("sin", T), cT = fn("cos", T), tT = fn("tan", T);
+      var pi2 = "\\dfrac{\\pi}{2}";
+      var regleComp = tex("\\tan\\left(" + pi2 + "-\\theta\\right)=\\dfrac{1}{\\tan\\theta}");
+      if (k === "comp") {
+        ligne(sA, cT, sinDeg(a2));
+        ligne(cA, sT, cosDeg(a2));
+        if (t === 0) phrase(tex(fn("tan", pi2)) + " n'est pas définie (" + tex("\\cos" + pi2 + "=0") + ")" + NB + ": la règle " + regleComp + " ne s'applique pas, car " + tex("\\tan 0=0") + ".");
+        else if (t === 90) phrase(tex("\\tan 0=0") + ", mais " + tex(fn("tan", pi2)) + " n'est pas définie" + NB + ": la règle " + regleComp + " ne s'applique pas.");
+        else ligne(tA, "\\dfrac{1}{" + tT + "}", tanDeg(a2));
+      } else if (k === "supp") {
+        ligne(sA, sT, sinDeg(a2));
+        ligne(cA, "-" + cT, cosDeg(a2));
+        if (t === 90) phrase(tex(fn("tan", pi2)) + " n'est pas définie (" + tex("\\cos" + pi2 + "=0") + ").");
+        else ligne(tA, "-" + tT, tanDeg(a2));
+      } else if (k === "anti") {
+        ligne(sA, "-" + sT, sinDeg(a2));
+        ligne(cA, "-" + cT, cosDeg(a2));
+        if (t === 90) phrase(tex(fn("tan", pi2)) + " et " + tex(fn("tan", "\\dfrac{3\\pi}{2}")) + " ne sont pas définies (cosinus nul).");
+        else ligne(tA, tT, tanDeg(a2));
+      } else {
+        ligne(sA, "-" + sT, sinDeg(a2));
+        ligne(cA, cT, cosDeg(a2));
+        if (t === 90) phrase(tex(tA) + " n'est pas définie (cosinus nul).");
+        else ligne(tA, "-" + tT, tanDeg(a2));
+        if (k === "trois") lignes.push('<li class="note">Mêmes règles que pour ' + tex("-\\theta") + NB + ": un tour complet (" + tex("2\\pi") + ") ramène au même point. Donc " + tex(A) + " et " + tex(texPi(-t)) + " ont les mêmes sinus, cosinus et tangente.</li>");
+      }
+      if (t === 0 && k !== "comp") lignes.push('<li class="note">' + tex("\\theta=0") + NB + ": M est sur l'axe horizontal.</li>");
+      this._regles.innerHTML = lignes.join("");
+    }
   }
 
   if (!customElements.get("angles-associes-widget")) {
     customElements.define("angles-associes-widget", AnglesAssociesWidget);
+  }
+
+  /* <angles-associes-rad-widget> — le même atelier, réglé d'office en radians (5e (6h)). */
+  class AnglesAssociesRadWidget extends AnglesAssociesWidget {
+    constructor() {
+      super();
+      this._uniteForcee = "rad";
+    }
+  }
+  if (!customElements.get("angles-associes-rad-widget")) {
+    customElements.define("angles-associes-rad-widget", AnglesAssociesRadWidget);
   }
 })();

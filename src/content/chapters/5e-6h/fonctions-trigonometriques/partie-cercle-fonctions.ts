@@ -1007,8 +1007,17 @@ export const sectionsCercleFonctions: ChapterSection[] = [
           "Tu trouves environ $0{,}58$ kW : un peu plus de la moitié de la puissance de midi. " +
           "Ce calcul aide à savoir si une installation de panneaux sera rentable.",
       },
-      // ⟨atelier à poser (chantier G) : `angles-associes-widget` (repris de la 4e, réglé en RADIANS par un attribut
-      //   additif `unite="rad"`, voir le plan) — « les quatre miroirs » en radians.⟩
+      {
+        // `angles-associes-widget` de la 4e, réglé en radians (`unite="rad"`) : l'élément `angles-associes-rad-widget`.
+        kind: 'atelier',
+        tag: 'angles-associes-rad-widget',
+        label: 'Manipule toi-même : les quatre miroirs, en radians',
+        caption:
+          "Fais varier $\\theta$ de $0$ à $\\dfrac{\\pi}{2}$ et choisis une famille. M′ est le reflet de M dans un miroir. " +
+          "Pour $\\pi - \\theta$, le miroir est l'axe vertical ; pour $-\\theta$, c'est l'axe horizontal. " +
+          "Pour $\\pi + \\theta$, c'est le centre O ; pour $\\dfrac{\\pi}{2} - \\theta$, la diagonale $y = x$. " +
+          'Les règles s’écrivent en direct, avec les valeurs exactes des angles remarquables.',
+      },
       {
         kind: 'entrainement',
         title: 'Angles associés : sin(π − a), cos(π⁄2 + a)…',
@@ -1173,9 +1182,16 @@ export const sectionsCercleFonctions: ChapterSection[] = [
         ],
         result: { tag: 'résultat', text: '$\\tan\\dfrac{3\\pi}{4} = -1$ et $\\tan\\dfrac{7\\pi}{6} = \\dfrac{\\sqrt{3}}{3}$' },
       },
-      // ⟨atelier à poser (chantier G) : `tangente-cercle-widget` — le point tourne, la droite (OM) coupe la tangente
-      //   en A ; tan x = ordonnée du point d'intersection, reportée sur le graphique ; asymptotes quand (OM) est
-      //   verticale.⟩
+      {
+        kind: 'atelier',
+        tag: 'tangente-cercle-widget',
+        label: 'Manipule toi-même : la tangente lue sur le cercle',
+        caption:
+          'Fais tourner M sur le cercle. La droite $(OM)$ coupe la tangente en A au point T. ' +
+          "L'ordonnée de T est $\\tan x$ : une ligne pointillée la reporte sur la courbe de tangente. " +
+          "Quand $(OM)$ devient verticale, il n'y a plus de point T : c'est une asymptote. " +
+          'Montre aussi M′ : même droite, même point T, donc $\\tan(x + \\pi) = \\tan x$.',
+      },
       {
         kind: 'entrainement',
         title: 'Caractéristiques de sin, cos et tan',

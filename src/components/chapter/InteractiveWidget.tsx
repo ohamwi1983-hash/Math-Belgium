@@ -263,6 +263,10 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'enroulement-reels-widget': () => import('../../interactive/register-enroulement-reels-widget.js'),
   'roue-velo-sinus-widget': () => import('../../interactive/register-roue-velo-sinus-widget.js'),
   'ombre-rayon-cosinus-widget': () => import('../../interactive/register-ombre-rayon-cosinus-widget.js'),
+  'angles-associes-rad-widget': () => import('../../interactive/register-angles-associes-rad-widget.js'),
+  'tangente-cercle-widget': () => import('../../interactive/register-tangente-cercle-widget.js'),
+  'onde-sonore-widget': () => import('../../interactive/register-onde-sonore-widget.js'),
+  'regle-douziemes-widget': () => import('../../interactive/register-regle-douziemes-widget.js'),
 }
 
 /**

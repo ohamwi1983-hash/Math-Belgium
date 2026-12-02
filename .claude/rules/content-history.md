@@ -7650,3 +7650,51 @@ tableau de valeurs défile), aucun défilement horizontal, texte visible sans `$
 montés, 0 erreur. Valeurs recoupées par un recalcul indépendant (`G1/calculs-g1.py` : codes exacts sin / cos des kπ⁄6,
 partenaires « même » / « opposé », valeurs exactes des 65 multiples de 30° / 45° entre −4π et 4π, mesures principales et
 tours, mode décimal). Captures : `scratchpad/c56-trigo/G1/cap/`.
+
+### C56 — chantier G2 : ateliers `tangente-cercle`, `angles-associes` en radians, `onde-sonore`, `regle-douziemes` (02/12/2026)
+
+Quatre blocs `atelier` posés à la place des marqueurs réservés (`partie-cercle-fonctions.ts` : points 6 et 7 ;
+`partie-modeliser.ts` : point 11, `onde-sonore` puis `regle-douziemes`, ateliers validés par le professeur). Mêmes règles
+que le chantier G des « Nombres réels et suites » (fenêtres FIXES, flèches d'axes, jetons clair / sombre, Unicode « ⁄ »
+U+2044 dans les figures, KaTeX ailleurs, cibles ≥ 44 px, clavier, figure seule dans sa `<svg>`) ; modules partagés
+réutilisés (`katex-shadow.js`, curseurs − / + de `variables-aleatoires-commun.js`, `CSS_LIEUX`, `CSS_STAT`, `insecables` /
+`CSS_RS` de `nombres-reels-suites-commun.js`), aucun module commun nouveau.
+- **`angles-associes-widget` (4e) + attribut ADDITIF `unite="rad"`** : θ de 0 à π⁄2 au pas de π⁄36 (5°, curseur au pas de
+  5 en degrés internes), familles π⁄2 − θ, π − θ, π + θ, −θ, 2π − θ en KaTeX, valeurs exactes pour 0, π⁄6, π⁄4, π⁄3, π⁄2
+  (sinon « ≈ » au millième), degrés entre parenthèses (pont avec la 4e), `aria-valuetext` « thêta égale 7 pi sur 36 »,
+  curseur remonté AVANT la figure (le panneau, dont la hauteur change avec θ, ne le déplace plus sous le doigt). Un bloc
+  `atelier` ne transmet pas d'attribut : le chapitre pose l'élément `angles-associes-rad-widget` (sous-classe définie dans le
+  MÊME fichier, comme `composition-graphique-widget`, qui règle `unite="rad"` d'office). **Piège** : la règle
+  `svg{background:…}` du widget 4e s'appliquait aussi au `<svg>` du radical de KaTeX et cachait le « 3 » de √3 (fond opaque
+  posé sur la racine) — `.katex svg{background:none}` dans la feuille du réglage en radians. **4e inchangée** : sans
+  l'attribut, rien de neuf ne s'exécute ; Shadow DOM (`innerHTML`) relevé après 33 états (5 familles × θ = 0, 1, 45, 89, 90,
+  clavier, réinitialiser) à 390 et 1 280 px, clair et sombre, sur le build d'avant et d'après : 132 / 132 identiques au
+  caractère près, captures identiques à l'octet (`identite-4e.mjs`).
+- **`tangente-cercle-widget`** (point 7, manuel expl. 8 fig. 12) : cercle et graphique de y = tan x dans UNE `<svg>`, à la
+  MÊME échelle verticale (une unité = le rayon) : (OM) coupe la tangente en A au point T(1 ; tan x), segment AT rose, ligne
+  pointillée qui reporte T sur la courbe ; x de −π à π au pas de π⁄24 (curseur, − / +, clavier, glisser M sur le cercle ou
+  le point du graphique, souris et doigt) ; partie de courbe parcourue depuis 0 ; x = ±π⁄2 : (OM) verticale, asymptote
+  surlignée, « n'est pas définie » ; cos x < 0 : « c'est le prolongement de (OM) au-delà de O » ; |tan x| > 3 : T hors du
+  cadre (flèche) ; valeurs exactes de tan(kπ⁄12) (2 − √3, √3⁄3, 1, √3, 2 + √3) ; option M′ (x + π) : même droite, même T,
+  deux points du graphique, période π. Le pointeur est lu par le rectangle affiché + `viewBox`, pas `getScreenCTM`. Ligne
+  de la valeur à hauteur FIXE : sinon tan(3π⁄4) (délimiteurs plus hauts) descendait la figure de 10 px pendant qu'on
+  glissait M (le point s'éloignait du doigt).
+- **`onde-sonore-widget`** (point 11, ex. 15) : p(t) = A sin(2πft), f de 20 à 4 000 Hz (pas de 5, 10 puis 50 Hz), A de 0,2 à
+  1 Pa ; fenêtres au choix 50 / 10 / 2 / 0,5 ms ; accolade T entre deux maximums ; bande « le son dans l'air » de longueur
+  344 m/s × fenêtre (même nombre de périodes que la courbe), accolade λ ; message quand la courbe est trop serrée ou qu'une
+  période ne tient pas ; 2e son (comparaison, « octave » si fréquence double) ; T et λ notés comme la synthèse 10 (le manuel,
+  ex. 15, inverse les lettres). Formules et message à hauteur fixe (rien ne bouge sous le doigt).
+- **`regle-douziemes-widget`** (point 11, ex. 16) : basse mer (heure, hauteur), durée (240–420 min), pleine mer ; axe fixe en
+  heures-marée 0–6 (heures d'horloge dessous), hauteur 0–14 m ; ligne brisée une couleur par heure-marée + colonne des 12
+  douzièmes remplie aux mêmes couleurs ; modèle h(t) = (h_B + h_P)⁄2 − (marnage⁄2) cos(πt⁄D) en pointillé ; tableau règle /
+  modèle ; aucune question « à quelle heure ». Exemple du manuel par défaut : 3,00 ; 4,51 ; 6,78 ; 9,04 ; 10,55 ; 11,30 m
+  (modèle 2,86 et 10,69 aux 1re et 5e heures-marée, écart 15 cm) ; heure-marée exacte 323⁄6 min (53 min 50 s) et note :
+  arrondie à 54 min, la 6e heure tomberait à 11 h 17 (erreur du tableau du manuel). Verdict SOUS les réglages.
+Vérifié (`scratchpad/c56-trigo/G2/` : `verif-g2.mjs`, `identite-4e.mjs`, `calculs-g2.py`, captures `cap/verif/`) : build de
+test, vraie page du chapitre, atelier ouvert dans son panneau, iPhone 13 (390 × 664, doigt) et 1 280 px (souris), clair et
+sombre — scénarios réels (boutons, curseurs au clavier, glisser M au doigt et à la souris, fenêtres, 2e son, exemple),
+0 erreur console, 0 `.katex-error`, 0 radical masqué, 0 étiquette SVG rognée, 0 KaTeX qui déborde, 0 défilement horizontal,
+cibles ≥ 44 px, texte sans `$ ^ \ / * NaN undefined Infinity [[`, `aria` sans `\ { } _ ^`, épinglage (balayage du panneau
+par pas de 8 px : chaque contrôle entièrement visible et non recouvert à un moment, aucun couvert à l'ouverture). Valeurs
+recoupées par un recalcul indépendant (fractions exactes) : tan(kπ⁄12), T et λ (20, 440, 870, 880, 4 000 Hz), table des
+douzièmes et du modèle, 11 h 17.
