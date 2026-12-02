@@ -4828,3 +4828,83 @@ interdite / autorisée) : 0 débordement ni formule coupée à 680 / 820 / 1 280
 **Piège d'outil** : le serveur Vite de contrôle (`watch: null`) garde en mémoire les modules déjà transformés — le
 REDÉMARRER (et vider son `cacheDir`) après chaque modification, sinon parcours et documents testent l'ancien code ;
 de même, rebâtir le collecteur (esbuild, `NODE_PATH` vers `node_modules` pour résoudre `katex`) avant de le relancer.
+
+## 5e (6h), « Fonctions trigonométriques » — 56gen47–56gen50 (nouveaux, notés, chantier E2, 02/12/2026)
+
+Socle d'écrans du 5e (`AppEcransTrigo` + `DefinitionEcrans`, SANS modification : champs à trois tentatives, choix fermé
+jugé ✗ / ✓ en une tentative avec `bonneOption`, `piegeChoixRevele`, `aidesChoixDeuxNiveaux`, `parse_error` / `approchee` /
+`aReprendre` SANS tentative, corrigé « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`). Applis
+`5e-6h/App56gen47–50.tsx` (en-tête « 5e (6h) — Entraînement » / « Fonctions trigonométriques »). Code propre :
+`generateurs56/{formeSinus,son,douziemes,oscillogramme}/` (`index.ts` types + générateur, `format.ts` textes,
+`definition.ts`, `verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` avec le profil). Commun aux quatre :
+`generateurs56/communOndes/outilsOndes.ts` (multiples rationnels de π `Rat`, `reduirePhase` dans ]−π ; π], `piL`,
+`pulsationL`, `produitL` « \dfrac{\pi t}{40} », sin exact aux multiples de π/6 et π/4 `sinExact` / `bPlusASL`, lecture
+`lireAvecUnite` — « 0,0025 s », « 2,5 ms », « 440 Hz », « 2,5e-3 », « 500π », préfixe « T = » —, `nombreL` avec espace
+fine des milliers) et `communOndes/figureOndes.ts` (chaîne SVG écran = papier = corrigé : quadrillage, axes fléchés et
+nommés « t (ms) », « p (Pa) », « U », « i (A) », graduations aux seules lignes demandées, place ajoutée à gauche pour
+celles de l'axe vertical, style « écran d'oscilloscope » sans chiffres, points marqués, légende ; courbes dans un groupe
+décalé — **jamais de `<svg>` imbriqué** : dans les documents, `svg { height: auto }` le redimensionnait et la courbe ne
+passait plus par le point M marqué, bug vu sur la copie d'évaluation et corrigé). Renvois « (cours, point 8) »,
+« (cours, point 6) », « (cours, point 11) ». Registres : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_56`
+(`versionPapier`), union `IdGenerateurPilote`, `GENERATEURS_EVALUATION_PILOTE` (`parametres` processus 2 ;
+`ondes-marees` processus 2, 2, 3), `REGROUPEMENTS["56gen47"]`.
+- **56gen47 « Écrire une sinusoïde sous la forme A sin(ωx + φ) + b »** (point 8, exercice 21 d, synthèse 8). Variantes
+  `cosinus` A cos(ωx + ψ) + b, `moinsCosinus` b − A cos(ωx + ψ) (ou −A cos(…) + b), `moinsSinus` −A sin(ωx + ψ) + b,
+  `factorisee` A sin(ω(x − h)) + b (l'écriture a sin(b(x + c/b)) + d du manuel), `grandeRoue` h(t) = b − A cos(πt/D)
+  (exercice 21). Forme unique demandée : A > 0, ω > 0, φ ∈ ]−π ; π]. ψ et h multiples de π/6 ou π/4. Écrans : A et b,
+  égalité (choix fermé à cinq options FIXES : cos u = sin(u + π/2), le leurre cos u = sin(u − π/2), −cos u =
+  sin(u − π/2), −sin u = sin(u + π), distribuer ω), ω et φ (juste à 2π près hors de l'intervalle : à reprendre ; décimal
+  proche : approchée), vérification f(0) (grande roue : h(D) = b + A) en valeur exacte ou au centième. Messages : A
+  négative, b de signe changé, angle de départ gardé, décalage dans l'autre sens, −h au lieu de −ωh. Papier : la fonction
+  + « Écris f(x) sous la forme …, avec A > 0, ω > 0 et φ ∈ ]−π ; π]. Vérifie ton résultat en calculant f(0) avec les
+  deux expressions. » ; regroupé (« Écris chaque fonction… », ligne « f(x) = … ») sauf la grande roue. Pas de `calcul`
+  (la calculatrice ne réécrit pas l'expression). Niveaux (écran a = lecture ; méthode 1, 0 pour la factorisée ; piège 1
+  si coefficient négatif ou angle à ramener) : cosinus 3–4 · 9, moinsCosinus 4 · 9, moinsSinus 4 · 9, factorisée
+  2–3 · 9, grande roue 4 · 9. Angle à ramener (5 000 tirages) : 20 % (cosinus), 26 %, 47 %, 41 %.
+- **56gen48 « Le son : période, fréquence et longueur d'onde »** (point 11, exercice 15 — λ pour la longueur d'onde et T
+  pour la période, à l'inverse du manuel ; v = 344 m/s). Variantes `lireCourbe` (pression p(t) sur un quadrillage en ms
+  et Pa, période sur des lignes, fréquence entière : T, f, λ au centième, A et ω = 2πf exacte), `deuxSons` (deux courbes,
+  A en trait plein, B en pointillés ; le plus aigu tiré à parts égales AVANT les nombres — 49,8 % sur 5 000 —, amplitudes
+  toujours différentes et indépendantes du verdict : le plus fort n'est pas forcément le plus aigu ; périodes, fréquences,
+  choix, longueurs d'onde), `frequence` (f donnée : T, λ, ω, « lequel est le plus aigu ? » face à un son de période donnée
+  en ms — 49,5 %), `longueurOnde` (λ donnée : T, f, ω, « lequel a la plus grande longueur d'onde ? » face à un son de
+  fréquence donnée — 50,2 % ; écart des périodes ≥ 20 %). Période en ms (unité « ms » tapée ou nombre égal à la période en
+  ms) : message de conversion SANS tentative. Messages : demi-période, fréquence prise pour la période, ms gardées dans
+  f = 1/T ou λ = 344·T, facteur 2 ou π oublié, le plus fort pris pour le plus aigu, « plus grande fréquence = plus grande
+  longueur d'onde ». Papier : situation (+ figure en `enteteHtml`) + UNE consigne ; pas de regroupement. Profil :
+  `calculatrice` pour `frequence` / `longueurOnde`, rien sinon ; `forme` = variante. Niveaux : lireCourbe 2 · 9, deuxSons
+  3 · 9 (piège 1 constant, deux verdicts), frequence / longueurOnde 3 · 11 (deux verdicts).
+- **56gen49 « Règle des douzièmes : hauteur de la marée »** (point 11, exercice 16). Variantes `montante`,
+  `descendante`. Durée D multiple de 6 (heure-marée entière — le manuel arrondit 323/6 à 54 min et son tableau finit à
+  11 h 16 au lieu de 11 h 17), marnage multiple de 0,12 m (un douzième au centième), k de 1 à 5. Écrans : durée et
+  heure-marée (« 372 », « 6 h 12 »), marnage et fraction cumulée (1, 3, 6, 9, 11 douzièmes ; décimal arrondi : approchée),
+  heure (« 8 h 59 », « 8:59 ») et hauteur par la règle, hauteur du modèle h(t) = b ∓ A cos(πt/D) au même instant (donné
+  dans la consigne de l'écran) et écart avec la règle (nul en k = 2, 3, 4). Aucune question « à quelle heure… » (équation).
+  Messages : durée « h min » lue comme un décimal, divisé par 12, douzième de la seule heure k, un douzième par heure,
+  somme au lieu de différence, départ de la fin de la marée, calculatrice en degrés. Papier : deux VRAIES questions (règle :
+  étapes a–c ; modèle : d) ; pas de regroupement. Profil `calculatrice` + `calculatriceIndispensable` (cosinus en radians).
+  Niveau 3 · 11 dans les deux variantes. Heures et sensibilités écrites avec espaces insécables (« 7 h 42 » se coupait).
+- **56gen50 « Tension et courant alternatifs : lire un oscillogramme »** (point 11, exercices 19 et 20). Variantes
+  `oscillogramme` (écran d'oscilloscope, sensibilités 0,5–5 ms et 0,5–5 V par division, U(t) = a sin(ωt + φ) avec t EN
+  SECONDES — le manuel prend t en ms ; période de 4, 8 ou 10 divisions, fréquence entière ; écrans a, T et f, ω exacte, φ
+  par l'abscisse du maximum M : ωt_M + φ = π/2, ramené dans ]−π ; π]) et `courant` (i(t) = I_max sin(100πt + φ),
+  quadrillage de 0,0025 s : T = 0,02 s et f = 50 Hz depuis ω, I_max lu, φ par le premier maximum, i(0) exact). Messages :
+  double de l'amplitude, divisions sans la sensibilité, demi-période, ms dans f ou ω, signe de φ inversé, angle 0 au lieu
+  de π/2 au maximum, cosinus au lieu de sinus. Papier : oscillogramme UNE consigne (« Détermine l'expression de U(t)… ») ;
+  courant trois VRAIES questions (a ; b–c ; d). Pas de `calcul`. Niveau 2 · 9 (écran de lecture : amplitude).
+
+Mesures (dossier de travail `scratchpad/c56-trigo/e2` : `collecteur.ts`, `verdicts.ts`, `parcours.mjs`, `docs.mjs`) :
+collecteur 300 tirages par variante (3 900) — réponses canoniques saisies comme un élève (« − », virgule, « 5π/6 »,
+« 0,0025 s », « 6 h 12 », « 3/12 ») toutes acceptées, jamais approchées / à reprendre / ciblées ; réponses fausses
+refusées, illisible → `parse_error`, toute option fausse refusée ; KaTeX strict de toutes les consignes, aides, réponses,
+corrigés, barèmes et énoncés papier ; 0 notation clavier / NaN / point décimal / majuscule d'insistance ; barème = 4 ;
+niveau jamais provisoire ; contrôles indépendants (forme sinus = expression de départ en 5 points, φ ∈ ]−π ; π], A > 0 ;
+fréquences entières, période sur le quadrillage ; règle = modèle en k = 2, 3, 4, modèle exact aux deux bouts ; M est un
+maximum, signal(0) = i(0), M dans la première période) : 0 anomalie ; regroupement 56gen47 1 200 / 1 200 hors grande
+roue, 0 ailleurs ; `?code=` déterministe (30 graines × libre + chaque variante). Parcours réels (build de test, iPhone 13
+clair dsf 3 et 1 280 px sombre, `?code=` de chaque variante, passe fausse — aides, illisible sans tentative, trois
+réponses fausses puis réponse révélée — et passe juste) : 52 parcours, 0 défaut (scrollWidth = largeur, 0 erreur
+console, 0 `.katex-error`, 0 « $ », champs vides au nouvel exercice). Documents réels (évaluation 2 séries + aménagée +
+corrigé + grille + Word copie / corrigé / grille, calculatrice interdite — 56gen49 retiré — et autorisée, une et deux
+colonnes ; feuille + aménagée) : 20 HTML, 0 `.katex-error`, 0 débordement ni formule coupée à 680 (impression) / 820 /
+1 280 px, 8 lignes regroupées de 56gen47 par document.

@@ -256,8 +256,18 @@ export const sectionsSinusoides: ChapterSection[] = [
       //     3 sin(πx + π/4)) : deux ou trois en cartes « À toi », valeurs à recalculer ;
       //   • « Passer de cos à sin » (prépare l'exercice 21 du manuel) : cos u = sin(u + π/2) et −cos u = sin(u − π/2)
       //     (angles associés du point 6) → h(t) = 13 − 12 cos(πt/40) = 12 sin(πt/40 − π/2) + 13.⟩
-      // ⟨carte à poser (chantier E) : 56gen47 « Écrire une sinusoïde sous la forme A sin(ωx + φ) + b » (cos → sin,
-      //   signe de A, φ ramené dans ]−π ; π]) (whereLabel « 47. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Écrire une sinusoïde sous la forme A sin(ωx + φ) + b',
+        generatorId: '56gen47',
+        description: [
+          "Pars d'un cosinus, d'un signe « − » devant la fonction ou de l'écriture du manuel. " +
+          'Choisis la bonne égalité des angles associés, puis trouve ω et φ, ramené entre −π et π. ' +
+          'Vérifie enfin ton écriture en calculant la valeur en un point.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 47. Écrire une sinusoïde sous la forme A sin(ωx + φ) + b »',
+      },
       // ⟨fin-point parametres⟩
     ],
   },

@@ -421,4 +421,9 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
   //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes.⟩
+  // 5e (6h), « Fonctions trigonométriques » : nouveaux générateurs 56gen47–56gen50 (chantier E2, 02/12/2026).
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'parametres', generatorId: '56gen47', label: 'Écrire une sinusoïde sous la forme A sin(ωx + φ) + b (56gen47)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen48', label: "Le son : période, fréquence et longueur d'onde (56gen48)", processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen49', label: 'Règle des douzièmes : hauteur de la marée (56gen49)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen50', label: 'Tension et courant alternatifs : lire un oscillogramme (56gen50)', processus: 3 },
 ]

@@ -550,9 +550,43 @@ export const sectionsModeliser: ChapterSection[] = [
       // ⟨ateliers proposés (chantier G, À VALIDER par le professeur) : `regle-douziemes-widget` (marée sinusoïdale contre
       //   ligne brisée, marnage et heures réglables) ; `onde-sonore-widget` (fréquence réglable, période, λ = 344·T,
       //   son grave / aigu).⟩
-      // ⟨cartes à poser (chantier E) : 56gen48 « Le son : période, fréquence et longueur d'onde » ; 56gen49 « Règle des
-      //   douzièmes : hauteur de la marée » ; 56gen50 « Tension et courant alternatifs : lire un oscillogramme »
-      //   (whereLabel « 48. … », « 49. … », « 50. … »).⟩
+      {
+        kind: 'entrainement',
+        title: "Le son : période, fréquence et longueur d'onde",
+        generatorId: '56gen48',
+        description: [
+          "Lis la période d'un son sur sa courbe de pression, ou pars de sa fréquence. " +
+          "Calcule f = 1/T, la longueur d'onde λ = 344 · T et la pulsation ω = 2πf. " +
+          'Compare deux sons : le plus aigu a la plus grande fréquence.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: "5e (6h) → « 48. Le son : période, fréquence et longueur d'onde »",
+      },
+      {
+        kind: 'entrainement',
+        title: 'Règle des douzièmes : hauteur de la marée',
+        generatorId: '56gen49',
+        description: [
+          "Calcule la durée de la marée, l'heure-marée et le marnage. " +
+          "Additionne les douzièmes 1, 2, 3, 3, 2, 1 pour trouver la hauteur d'eau à une heure donnée. " +
+          'Compare-la ensuite au modèle sinusoïdal.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 49. Règle des douzièmes : hauteur de la marée »',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Tension et courant alternatifs : lire un oscillogramme',
+        generatorId: '56gen50',
+        description: [
+          "Sur l'écran d'un oscilloscope, compte les divisions et utilise les réglages. " +
+          "Tu trouves l'amplitude et la période, puis la fréquence et ω. " +
+          'Un maximum de la courbe donne φ. ' +
+          'Pour le courant du réseau électrique, ω = 100π, donc f = 50 Hz.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 50. Tension et courant alternatifs : lire un oscillogramme »',
+      },
       // ⟨fin-point ondes-marees⟩
     ],
   },
