@@ -305,7 +305,7 @@ function useInactivite(gele: boolean): [boolean, () => void] {
     window.clearTimeout(t.current)
     const masquer = () => {
       // Champ de la barre en cours de saisie (traceur f(x)) : la barre reste.
-      if (document.activeElement?.closest('.projection-barre, .projection-palettes, .projection-blanc-outils, .projection-nuancier') && document.activeElement.matches('input, textarea')) {
+      if (document.activeElement?.closest('.projection-barre, .projection-palettes, .projection-blanc-outils, .projection-nuancier') && document.activeElement.matches('input:not([type="range"], [type="checkbox"]), textarea')) {
         t.current = window.setTimeout(masquer, 3000)
         return
       }
@@ -439,8 +439,12 @@ const OUTILS_DEPART: OutilsLocaux = {
   menuFond: false,
 }
 
-/** Palettes repliées dès qu'on écrit sur la diapo (colonne du dessin, nuancier, traceur, menu du fond). */
-const replierPalettes = (o: OutilsLocaux): OutilsLocaux => (o.palette || o.nuancier || o.traceur || o.menuFond || o.menuGabarit ? { ...o, palette: false, nuancier: false, traceur: false, menuFond: false, menuGabarit: false } : o)
+/** Palettes repliées dès qu'on écrit sur la diapo (colonne du dessin, nuancier, traceur, menu du fond). Le traceur RÉDUIT
+ * (curseurs seuls, dans un coin) reste : on écrit à côté en gardant les curseurs sous la main. */
+const replierPalettes = (o: OutilsLocaux): OutilsLocaux => {
+  const traceur = !!o.traceurReduit && o.traceur
+  return o.palette || o.nuancier || o.traceur !== traceur || o.menuFond || o.menuGabarit ? { ...o, palette: false, nuancier: false, traceur, menuFond: false, menuGabarit: false } : o
+}
 /** Échap : d'abord ce qui est déplié (nuancier, puis colonne / menu / traceur) ; null s'il n'y a rien. */
 const echapPalettes = (o: OutilsLocaux): OutilsLocaux | null =>
   o.texte ? { ...o, texte: false } : o.nuancier ? { ...o, nuancier: false } : o.palette || o.menuFond || o.menuGabarit ? { ...o, palette: false, menuFond: false, menuGabarit: false } : null

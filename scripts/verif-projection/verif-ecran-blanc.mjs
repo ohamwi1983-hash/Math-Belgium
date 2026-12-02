@@ -104,6 +104,10 @@ try {
   await page.waitForTimeout(200)
   const coller = page.locator('.blanc-coller')
   verifier((await coller.count()) === 1, 'P4 : bouton « Coller » dans la petite barre (copie gardée)')
+  // Petite barre masquée après 3 s sans mouvement (machine lente) : la souris la réveille.
+  await page.mouse.move(300, 200)
+  await page.mouse.move(320, 210)
+  await page.waitForTimeout(250)
   await coller.click()
   await page.waitForTimeout(500)
   verifier((await page.locator('.objet-pose .morceau').count()) === 1, 'P4 : « Coller » pose le morceau sur la page ouverte')

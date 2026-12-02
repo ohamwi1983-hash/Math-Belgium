@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useCompacte } from './useCompacte'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
@@ -13,9 +13,9 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
-import { PARAMETRE_DEFAUT, parametresDe, valeursCourbe } from '../../lib/projection/traceurEnrichi'
+import { PARAMETRE_DEFAUT, parametresDe, prendrePassages, valeursCourbe } from '../../lib/projection/traceurEnrichi'
 import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTangente } from './TraceurEnrichi'
-import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, sorteDe, T_A_DEFAUT, T_DE_DEFAUT } from '../../lib/projection/equations'
+import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, lireModification, sorteDe, T_A_DEFAUT, T_DE_DEFAUT, texteCourbe } from '../../lib/projection/equations'
 import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
 import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
 
@@ -183,10 +183,54 @@ export function PaletteTraceur({
   const [erreur, setErreur] = useState<string | null>(null)
   const [choisie, setChoisie] = useState<string | null>(null)
   const idChamp = useId()
-  const nom = NOMS_COURBES.find((n) => !courbes.some((c) => c.nom === n)) ?? `f${courbes.length + 1}`
+  const champ = useRef<HTMLInputElement>(null)
+  // Modification d'une courbe déjà tracée (retours du 02/12/2026) : la case reprend son expression ; `brouillon` = ce qui était
+  // tapé avant (rendu à l'annulation).
+  const [edition, setEdition] = useState<{ id: string; brouillon: string } | null>(null)
+  const editee = edition ? courbes.find((c) => c.id === edition.id) : undefined
+  // Courbe retirée pendant la modification (×, annuler, l'autre écran) : la modification s'arrête.
+  useEffect(() => {
+    if (edition && !editee) {
+      setEdition(null)
+      setSaisie(edition.brouillon)
+    }
+  }, [edition, editee])
+  const nom = editee && estFonction(editee) ? editee.nom : NOMS_COURBES.find((n) => !courbes.some((c) => c.nom === n)) ?? `f${courbes.length + 1}`
   // Une seule case (planche 2 de « projection 2 ») : fonction, équation, inéquation ou courbe paramétrée, reconnue seule.
   const apercu = saisie.trim() ? lireCourbe(saisie, page.angle) : null
-  const genreTape = apercu?.ok ? apercu.sorte : 'fonction'
+  const genreTape = editee ? (estFonction(editee) ? 'fonction' : sorteDe(editee)) : apercu?.ok ? apercu.sorte : 'fonction'
+
+  const commencerEdition = (c: Courbe) => {
+    setEdition((e) => ({ id: c.id, brouillon: e ? e.brouillon : saisie }))
+    setSaisie(texteCourbe(c))
+    setErreur(null)
+    if (!estFonction(c)) setChoisie(c.id)
+    window.requestAnimationFrame(() => {
+      const el = champ.current
+      if (!el) return
+      el.focus()
+      el.setSelectionRange(el.value.length, el.value.length)
+    })
+  }
+  const annulerEdition = () => {
+    if (!edition) return
+    setSaisie(edition.brouillon)
+    setEdition(null)
+    setErreur(null)
+  }
+  const modifier = (c: Courbe) => {
+    const r = lireModification(c, saisie, page.angle)
+    if (!r.ok) return setErreur(r.erreur)
+    setErreur(null)
+    if (!r.inchangee) {
+      // La famille parcourue par l'animation montrait l'ancienne expression : oubliée.
+      prendrePassages(c.id)
+      annotations.noterModif(cle, c)
+      annotations.remplacer(cle, r.courbe)
+    }
+    setSaisie(edition?.brouillon ?? '')
+    setEdition(null)
+  }
 
   const tracer = () => {
     const lu = lireCourbe(saisie, page.angle)
@@ -247,6 +291,14 @@ export function PaletteTraceur({
       style={largeurScene ? ({ '--largeur-scene': `${largeurScene}px` } as React.CSSProperties) : undefined}
       role="group"
       aria-label="Traceur de fonctions sur le repère"
+      onKeyDown={(e) => {
+        // Échap pendant une modification (focus sur le crayon, la liste…) : la modification est annulée, rien d'autre.
+        if (e.key === 'Escape' && editee) {
+          e.preventDefault()
+          e.stopPropagation()
+          annulerEdition()
+        }
+      }}
     >
       {setOutils && <OngletsTraceur onglet={onglet} setOutils={setOutils} />}
       {onglet === 'points' && <OngletPoints annotations={annotations} page={page} />}
@@ -264,7 +316,8 @@ export function PaletteTraceur({
           className="traceur-ligne traceur-ligne--saisie"
           onSubmit={(e) => {
             e.preventDefault()
-            tracer()
+            if (editee) modifier(editee)
+            else tracer()
           }}
         >
           {genreTape === 'fonction' ? (
@@ -273,10 +326,11 @@ export function PaletteTraceur({
             </label>
           ) : (
             <label className="sr-only" htmlFor={idChamp}>
-              Équation, inéquation ou courbe paramétrée
+              {editee ? `Nouvelle expression de ${editee.nom}` : 'Équation, inéquation ou courbe paramétrée'}
             </label>
           )}
           <input
+            ref={champ}
             id={idChamp}
             className="traceur-saisie"
             type="text"
@@ -287,16 +341,33 @@ export function PaletteTraceur({
             placeholder="ex. x² − 2x ou x² + y² = 9"
             value={saisie}
             aria-invalid={erreur ? true : undefined}
-            aria-describedby={erreur ? `${idChamp}-erreur` : undefined}
+            aria-describedby={[erreur ? `${idChamp}-erreur` : '', editee ? `${idChamp}-edition` : ''].filter(Boolean).join(' ') || undefined}
             onChange={(e) => {
               setSaisie(normaliserSigneMoins(e.target.value))
               setErreur(null)
             }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && editee) {
+                e.preventDefault()
+                e.stopPropagation()
+                annulerEdition()
+              }
+            }}
           />
-          <button type="submit" className="projection-duree traceur-tracer">
-            Tracer
+          <button type="submit" className={`projection-duree traceur-tracer${editee ? ' traceur-tracer--modifier' : ''}`}>
+            {editee ? 'Modifier' : 'Tracer'}
           </button>
         </form>
+        {editee && (
+          <p id={`${idChamp}-edition`} className="traceur-edition" style={{ ['--c' as string]: editee.couleur }} title="La même courbe : même nom, même couleur, mêmes réglages ; tangente et aire suivent.">
+            <span>
+              Modifier <MathInline tex={editee.nom} /> : Entrée remplace, Échap annule.
+            </span>
+            <button type="button" className="projection-duree traceur-edition-annuler" onClick={annulerEdition}>
+              Annuler
+            </button>
+          </p>
+        )}
         <span className="traceur-apercu" aria-live="polite">
           {apercu?.ok ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
         </span>
@@ -309,6 +380,7 @@ export function PaletteTraceur({
         {courbes.length > 0 && (
           <ul className="traceur-liste" aria-label="Courbes tracées">
             {courbes.map((c) => {
+              const enModification = editee?.id === c.id ? ' en-modification' : ''
               if (!estFonction(c)) {
                 const le = lireCourbeElement(c, page.angle)
                 // Liste étroite : « (3 cos t ; 2 sin t) » sans « M(t) = ».
@@ -316,10 +388,13 @@ export function PaletteTraceur({
                 const nomLisible = c.sorte === 'parametree' ? `(${c.saisie} ; ${c.saisieY ?? ''})` : c.saisie
                 const strict = c.sorte === 'region' && !/<=|>=/.test(c.saisie)
                 return (
-                  <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
+                  <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}${enModification}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
                     <span className={`traceur-pastille${strict ? ' traceur-pastille--tirets' : ''}`} aria-hidden="true" />
                     <button type="button" className="traceur-choisir" aria-pressed={detail?.id === c.id} title="Toucher pour voir ses réglages" onClick={() => setChoisie(c.id)}>
                       <MathInline tex={tex} />
+                    </button>
+                    <button type="button" className="traceur-modifier" aria-label={`Modifier ${nomLisible}`} aria-pressed={!!enModification} title="Modifier l’expression (même couleur, mêmes réglages)" onClick={() => (enModification ? annulerEdition() : commencerEdition(c))}>
+                      <Pictogramme nom="crayon" taille={16} />
                     </button>
                     <button type="button" className="traceur-retirer" aria-label={`Retirer ${nomLisible}`} title="Retirer" onClick={() => annotations.retirer(cle, c.id)}>
                       <Pictogramme nom="fermer" taille={16} />
@@ -329,9 +404,22 @@ export function PaletteTraceur({
               }
               const l = lireFonction(c.saisie, page.angle)
               return (
-                <li key={c.id} className="traceur-courbe" style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
+                <li key={c.id} className={`traceur-courbe traceur-courbe--fonction${enModification}`} style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
                   <span className="traceur-pastille" aria-hidden="true" />
-                  <MathInline tex={l.ok ? `${c.nom}(x) = ${l.latex}` : `${c.nom}`} />
+                  {/* Toucher l'expression : elle revient dans la case pour être modifiée (retours du 02/12/2026). */}
+                  <button
+                    type="button"
+                    className="traceur-choisir traceur-editer"
+                    aria-label={`Modifier l’expression de ${c.nom}`}
+                    aria-pressed={!!enModification}
+                    title={`Toucher pour modifier l’expression de ${c.nom} (même couleur, mêmes réglages)`}
+                    onClick={() => (enModification ? annulerEdition() : commencerEdition(c))}
+                  >
+                    <MathInline tex={l.ok ? `${c.nom}(x) = ${l.latex}` : `${c.nom}`} />
+                    <span className="traceur-crayon" aria-hidden="true">
+                      <Pictogramme nom="crayon" taille={15} />
+                    </span>
+                  </button>
                   <button type="button" className="traceur-retirer" aria-label={`Retirer la courbe ${c.nom}`} title={`Retirer la courbe ${c.nom}`} onClick={() => annotations.retirer(cle, c.id)}>
                     <Pictogramme nom="fermer" taille={16} />
                   </button>

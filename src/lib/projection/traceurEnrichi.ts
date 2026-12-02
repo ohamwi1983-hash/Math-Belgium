@@ -234,6 +234,89 @@ export function avecTraces(c: Courbe, ajout: Record<string, number>[]): Record<s
   return [...m.values()].slice(-80)
 }
 
+/** Animation arrêtée : la lettre animée garde la valeur atteinte (posée sur un cran) ; `passages` = la famille parcourue à
+ * garder si « Laisser une trace » est coché. Sans animation, la courbe est rendue telle quelle. */
+export function arreterAnimation(c: Courbe, maintenant = Date.now(), passages: Record<string, number>[] = []): Courbe {
+  if (!c.animation || !c.params?.[c.animation.nom]) return c
+  const p = c.params[c.animation.nom]
+  const v = surCran(valeurAnimeeDe(c, c.animation.nom, p, c.animation.debut, maintenant), p)
+  return { ...c, params: { ...c.params, [c.animation.nom]: { ...p, v } }, animation: null, traces: c.trace ? avecTraces(c, passages) : c.traces }
+}
+
+/** ▶ / ⏸ d'une lettre : arrête l'animation en cours (quelle qu'elle soit), puis lance celle de `nom` si elle ne tournait pas. */
+export function basculerAnimation(c: Courbe, nom: string, maintenant = Date.now(), passages: Record<string, number>[] = []): Courbe {
+  const enCours = c.animation?.nom === nom
+  const arretee = arreterAnimation(c, maintenant, passages)
+  if (enCours || !arretee.params?.[nom]) return arretee
+  return { ...arretee, animation: { nom, debut: debutAnimationDe(arretee, nom, arretee.params[nom], maintenant) } }
+}
+
+/**
+ * Expression d'une courbe déjà tracée MODIFIÉE (retours du professeur du 02/12/2026) : la MÊME courbe (id, nom, couleur,
+ * épaisseur, options — la tangente, l'aire, le lieu ou le tableau de valeurs qui la désignent par son id suivent seuls) avec sa
+ * nouvelle saisie. Paramètres : ceux de même nom gardent valeur, bornes et pas ; les nouveaux partent de `PARAMETRE_DEFAUT` ;
+ * ceux qui ont disparu sont retirés (`t` d'une paramétrée est toujours gardé). Animation arrêtée (valeur atteinte gardée),
+ * famille effacée (elle montrait l'ancienne expression ; « Laisser une trace » reste coché et repart de la courbe actuelle),
+ * point M d'une conique oublié (il n'est peut-être plus sur la courbe).
+ */
+export function courbeModifiee(
+  c: Courbe,
+  nouvelle: { sorte: NonNullable<Courbe['sorte']>; saisie: string; saisieY?: string; params: string[] },
+  maintenant = Date.now(),
+): Courbe {
+  const arretee = arreterAnimation(c, maintenant)
+  const anciens = arretee.params ?? {}
+  const lettres = [...nouvelle.params]
+  if (nouvelle.sorte === 'parametree' && anciens.t && !lettres.includes('t')) lettres.push('t')
+  const params = Object.fromEntries(lettres.map((n) => [n, anciens[n] ? { ...anciens[n] } : { ...PARAMETRE_DEFAUT }]))
+  const res: Courbe = { ...arretee, saisie: nouvelle.saisie, animation: null }
+  if (nouvelle.sorte === 'fonction') delete res.sorte
+  else res.sorte = nouvelle.sorte
+  if (nouvelle.sorte === 'parametree') res.saisieY = nouvelle.saisieY ?? ''
+  else delete res.saisieY
+  delete res.pointM
+  if (lettres.length === 0) {
+    delete res.params
+    delete res.trace
+    delete res.traces
+    delete res.animation
+    return res
+  }
+  res.params = params
+  res.traces = res.trace ? [Object.fromEntries(Object.entries(params).map(([k, p]) => [k, p.v]))] : []
+  return res
+}
+
+/** Coins où se pose le panneau réduit du traceur (« curseurs seuls »). En bas à gauche : la pastille du dessin. */
+export type CoinCurseurs = 'haut-droite' | 'bas-droite' | 'haut-gauche'
+export const COINS_CURSEURS: CoinCurseurs[] = ['haut-droite', 'bas-droite', 'haut-gauche']
+
+/**
+ * Coin du panneau réduit qui cache le moins le graphique : pour chaque rectangle candidat (px de son conteneur), somme des
+ * poids des points qui y tombent (échantillons des courbes, axes) + 40 par étiquette touchée (noms, boîtes « a = 1 : f(x) = … »).
+ * `penalite` : coin où le panneau devrait défiler (trop bas pour lui). À égalité, l'ordre des candidats (haut à droite d'abord).
+ */
+export function meilleurCoin(
+  candidats: { coin: CoinCurseurs; x: number; y: number; l: number; h: number; penalite?: number }[],
+  points: [number, number, number][],
+  boites: { x: number; y: number; l: number; h: number }[],
+): CoinCurseurs | null {
+  let meilleur: CoinCurseurs | null = null
+  let min = Infinity
+  for (const c of candidats) {
+    const marge = 6
+    const [g, d, h, b] = [c.x - marge, c.x + c.l + marge, c.y - marge, c.y + c.h + marge]
+    let score = c.penalite ?? 0
+    for (const [x, y, poids] of points) if (x >= g && x <= d && y >= h && y <= b) score += poids
+    for (const r of boites) if (r.x < d && r.x + r.l > g && r.y < b && r.y + r.h > h) score += 40
+    if (score < min - 1e-9) {
+      min = score
+      meilleur = c.coin
+    }
+  }
+  return meilleur
+}
+
 // ---------- reconnaissance d'une valeur exacte (tolérance d'un calcul numérique) ----------
 
 const pgcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : pgcd(b, a % b))

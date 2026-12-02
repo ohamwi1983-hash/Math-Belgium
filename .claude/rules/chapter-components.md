@@ -671,6 +671,41 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   B) + composantes en pointillé. Dessin : `peindreCourbes(…, elements)` (aires et famille avant les courbes, tangentes,
   liaisons, points après) ; étiquettes KaTeX `EtiquettesTraceur` ; poignées `PoigneesTraceur` (SVG transparent au-dessus du
   déplacement de la vue, sous le stylo).
+  **Retours du 02/12/2026 — curseurs sans le grand panneau, courbe modifiée** (capture du professeur : le panneau prenait
+  presque la moitié de l'écran ; il fallait supprimer une courbe pour en changer l'expression). **Panneau réduit** : bouton
+  « Réduire » = 8e case de la grille des onglets (`.traceur-reduire`, HORS de la liste des onglets : `.traceur-onglets-liste`
+  en `display: contents`) → `OutilsLocaux.traceurReduit` (LOCAL, état de la fenêtre seulement, jamais dans l'élément ; f(x)
+  rouvre la forme retenue). `CurseursSeuls` (`TraceurEnrichi.tsx`) remplace le panneau : petite barre posée À PART (hôte
+  `.projection-blanc-outils.traceur-reduit-hote` : mêmes exclusions que la petite barre pour le zoom à deux doigts, la
+  désélection et l'enregistrement, mais jamais masquée après 3 s), « Rouvrir le panneau » (focus rendu à « Réduire »),
+  « Changer de coin » (`OutilsLocaux.coinCurseurs`), × (masquer ; f(x) les rouvre) ; par courbe à paramètres, son nom dans sa
+  couleur et une ligne par lettre (`LigneParametre`, partagée avec le panneau : ▶ / ⏸, curseur 44 px, valeur à toucher pour
+  les bornes — pas pour `t` d'une paramétrée, ses bornes restent dans son bloc) ; sans paramètre, un seul bouton « Rouvrir le
+  panneau ». Coin choisi d'office (`meilleurCoin`, PUR) : en haut à droite, en bas à droite ou en haut à gauche (jamais en bas
+  à gauche : la pastille du dessin ; pas en haut à gauche sous un menu ou la colonne ouverts, pas en bas à droite sous le
+  nuancier), celui où tombent le moins d'échantillons des courbes (`polylignesCourbe`), d'axes (poids ½) et d'étiquettes
+  (boîtes « a = 1 : f(x) = … », noms, minuteur) ; sous la petite barre si elle s'étend jusqu'à droite (fenêtre étroite) ; un
+  coin où le panneau devrait défiler ne vient qu'en dernier recours. Recalculé quand les courbes, la vue (après 350 ms), la
+  page, les menus ou la fenêtre changent — JAMAIS quand un curseur bouge (le panneau ne fuit pas sous le doigt). Écran bas
+  (870 × 400) : `traceur-reduit--serre`, boutons en colonne à droite, entier sans défilement (5 curseurs dans 268 px). Le
+  panneau réduit RESTE quand on écrit, prend un outil ou ouvre la colonne (`replierPalettes`, `pris`, `basculerTexte`,
+  pastille, menu du fond) : on écrit à côté en gardant les curseurs ; « Copier » et le menu « Gabarit » le ferment encore
+  (code d'autres chantiers). Écran de la classe : comme le panneau (rien de diffusé, la classe ne voit que la courbe). Un curseur
+  `range` ou une case à cocher qui garde le focus ne retient plus la barre du bas (`useInactivite` : seulement les champs de
+  saisie). **Courbe modifiée** : toucher l'expression d'une fonction dans la liste (`.traceur-editer`, petit crayon) ou le
+  crayon d'une équation / paramétrée (`.traceur-modifier`) remet son texte dans la case (`texteCourbe`, « (x(t) ; y(t)) » pour
+  une paramétrée), « Modifier » (orange) à la place de « Tracer », puce entourée, ligne « Modifier f : Entrée remplace, Échap
+  annule » + « Annuler » ; Échap (case ou panneau) rend le brouillon d'avant. `lireModification` (equations.ts) lit comme à la
+  création ; illisible → message, saisie gardée ; autre famille (fonction ↔ équation ↔ paramétrée ; équation ↔ inéquation
+  permis) → message ; sinon `courbeModifiee` (traceurEnrichi.ts, PUR) : MÊME élément (id, nom, couleur, épaisseur, options :
+  tangente, aire, lieu, tableau de valeurs la désignent par son id et sont recalculés seuls), paramètres de même nom gardés
+  (valeur, bornes, pas), nouveaux à `PARAMETRE_DEFAUT`, disparus retirés, animation arrêtée (`arreterAnimation`, valeur atteinte
+  sur un cran), famille effacée (« Laisser une trace » repart de la courbe actuelle), point M d'une conique oublié. Écrit par
+  `noterModif` + `remplacer` : une étape d'annuler, deux écrans, conservation, export (note « f(x) = … ») sans nouvelle
+  donnée. Panneau compact (870 × 400) : la case reste à côté des onglets (largeur selon `--largeur-scene`, bouton dessous si
+  besoin) — elle passait sous les onglets collés en haut. Vérifications : `purs-curseurs.test.ts` (8 tests purs) et
+  `verif-traceur-curseurs.mjs` (92 vérifications, dsf 2 : 1 280 × 720 au doigt et au clavier, 1 024 × 768, 870 × 400, sombre,
+  deux écrans, annuler, rechargement, PowerPoint) ; `PORT_VERIF` (commun.mjs) pour lancer plusieurs suites à la fois.
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans
@@ -897,7 +932,8 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   aire, points, rechargement, PowerPoint et PDF relus ; deux écrans (copie, gabarit, animation vue au tableau, repères
   absents chez la classe) ; 1 280 × 720, 1 920 × 1 080, 1 024 × 768, 870 × 400, thème sombre — 83 + 18 + 95 vérifications,
   0 erreur console. `useCompacte` revient à la disposition normale avec 8 px de marge (sinon va-et-vient sans fin quand la
-  hauteur offerte égale presque le contenu). Limite : à 870 × 400, le panneau du traceur avec des curseurs défile.
+  hauteur offerte égale presque le contenu). Limite : à 870 × 400, le panneau du traceur avec des curseurs défile (depuis le
+  02/12/2026, « Réduire » le remplace par les curseurs seuls, entiers sans défilement).
 
 **Vérifications** (24/11/2026, dossier de travail `projection/` : `verif.mjs`, `verif-prod.mjs`,
 `compter_pptx.py`, `comparer_prerendu.py`) : build de test (`NODE_ENV=development vite build --mode test`
