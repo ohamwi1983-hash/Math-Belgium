@@ -4,8 +4,15 @@ import assert from 'node:assert/strict'
 import {
   ajouterColonne,
   ajouterLigne,
+  aideAjoutStat,
   angleAccroche,
+  basculerDerivee2,
   cadreCercle,
+  cheminsSymbole,
+  lireSymbole,
+  saisieVersLatex,
+  SYMBOLES_VARIATION,
+  tournerStat,
   disposer,
   latexAngle,
   latexNombre,
@@ -32,6 +39,7 @@ function test(nom: string, f: () => void) {
   f()
   console.log(`ok ${++n} — ${nom}`)
 }
+const LIGNES_TOUTES = (g: Gabarit) => Object.values(g.r.lignesStat).every(Boolean)
 const avec = (g: Gabarit, cases: Record<string, string>, p: Partial<Gabarit> = {}): Gabarit => ({ ...g, ...p, cases: { ...g.cases, ...cases } })
 
 test('menu : les sept gabarits d’avant d’abord, les trois nouveaux à la fin', () => {
@@ -238,5 +246,227 @@ test('conservation : papier pointé, repère vierge et taille des carreaux relus
       ['uni', undefined],
     ],
   )
+})
+
+// ---------- retours du 02/12/2026 : tableau statistique tourné, tableau de variations avec f″ ----------
+test('réglages : une ancienne séance (sans orientation ni f″) se relit à l’identique (horizontal, sans f″)', () => {
+  const r = reglagesComplets({ colonnes: 4, derivee: false } as never)
+  assert.equal(r.orientationStat, 'horizontal')
+  assert.equal(r.derivee2, false)
+  const abime = reglagesComplets({ orientationStat: 'diagonal', derivee2: 'oui' } as never)
+  assert.deepEqual([abime.orientationStat, abime.derivee2], ['horizontal', false])
+  assert.equal(reglagesComplets({ orientationStat: 'vertical', derivee2: true }).orientationStat, 'vertical')
+  // Ancien gabarit enregistré (r sans les nouveaux champs) : même disposition que la version d'avant.
+  const ancien = nouveauGabarit('statistique', REGLAGES_DEFAUT, 's')
+  delete (ancien.r as Partial<typeof REGLAGES_DEFAUT>).orientationStat
+  const d = disposer({ ...ancien, r: reglagesComplets(ancien.r) })
+  assert.deepEqual([d.w, d.h, d.cases.length], [820, 192, 21])
+  const varAncien = nouveauGabarit('variations', REGLAGES_DEFAUT, 'v')
+  delete (varAncien.r as Partial<typeof REGLAGES_DEFAUT>).derivee2
+  const dv = disposer({ ...varAncien, r: reglagesComplets(varAncien.r) })
+  assert.deepEqual([dv.w, dv.h, dv.cases.length], [708, 292, 17])
+})
+test('empreinte : les dix gabarits, le tableau de variations (1 à 4 intervalles) et le tableau statistique (18 réglages) se disposent OCTET POUR OCTET comme avant (relevée sur 2879980)', () => {
+  const confs: [string, Partial<typeof REGLAGES_DEFAUT>][] = TYPES_GABARITS.map((t) => [t, {}])
+  for (const intervalles of [1, 2, 3, 4]) for (const derivee of [true, false]) confs.push(['variations', { intervalles, derivee }])
+  for (const colonnes of [2, 5, 10])
+    for (const total of [true, false])
+      for (const m of [1, 3, 31]) confs.push(['statistique', { colonnes, total, lignesStat: { valeur: !!(m & 1), effectif: !!(m & 2), cumule: !!(m & 4), frequence: !!(m & 8), frequenceCumulee: !!(m & 16) } }])
+  const cases = { 'd-0': '+', 'fl-0': '↗', 'fl-1': '\\', 'c-valeur-0': '12', l1: 'x+3', z10: 'non A', a0: '2', a1: '6', a2: '6', a3: '9', a4: '12', 'c0-0': '6', 'fh-0': '-inf', v1: '1/2', x: "f'(x)", y: 'Effectif n_i', z: 'convexe' }
+  let tout = ''
+  for (const [t, r] of confs) tout += JSON.stringify(disposer({ ...nouveauGabarit(t as Gabarit['type'], reglagesComplets(r), 'x'), cases, angle: '150' }))
+  let h = 0x811c9dc5
+  for (let i = 0; i < tout.length; i++) {
+    h ^= tout.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  assert.equal(h.toString(16), 'a8c45935')
+})
+test('tableau de variations : dispositions sans f″ identiques (1 à 4 intervalles, avec / sans f′), avec f″ une ligne de plus', () => {
+  for (const intervalles of [1, 2, 3, 4])
+    for (const derivee of [true, false]) {
+      const g = nouveauGabarit('variations', { ...REGLAGES_DEFAUT, intervalles, derivee }, 'v')
+      const sans = disposer(g)
+      // Sans f″ : la disposition est EXACTEMENT celle d'avant (aucune case, aucun trait ajouté).
+      assert.equal(sans.h, 66 + (derivee ? 66 : 0) + 160)
+      assert.ok(!sans.cases.some((c) => /^(ld2|d2|fm)/.test(c.id)))
+      const avec2 = disposer({ ...g, r: reglagesComplets({ ...g.r, derivee2: true }) })
+      assert.equal(avec2.w, sans.w)
+      assert.equal(avec2.h, sans.h + 66)
+      const ids = avec2.cases.map((c) => c.id)
+      assert.ok(ids.includes('ld2'))
+      assert.equal(ids.filter((id) => /^d2-/.test(id)).length, intervalles)
+      assert.equal(ids.filter((id) => /^d2z-/.test(id)).length, intervalles - 1)
+      assert.equal(ids.filter((id) => /^fm-/.test(id)).length, intervalles - 1)
+      // Les cases d'avant gardent leurs identifiants ; la ligne de f″ est juste au-dessus de celle de f.
+      for (const id of sans.cases.map((c) => c.id)) assert.ok(ids.includes(id), id)
+      const yF = avec2.cases.find((c) => c.id === 'lf')!.y
+      assert.equal(avec2.cases.find((c) => c.id === 'ld2')!.y, yF - 66)
+      assert.equal(avec2.cases.find((c) => c.id === 'ld2')!.defaut, "f''(x)")
+      // Rien n'est calculé : aucune case imposée.
+      assert.ok(avec2.cases.every((c) => c.latex === undefined && !c.inerte))
+    }
+})
+test('tableau de variations : ajouter / retirer la ligne f″ garde ce qui est tapé', () => {
+  let g = avec(nouveauGabarit('variations', REGLAGES_DEFAUT, 'v'), { 'd-0': '+', 'fl-0': '↗ convexe' })
+  assert.equal(basculerDerivee2(g, false), null)
+  g = basculerDerivee2(g, true)!
+  assert.equal(g.r.derivee2, true)
+  g = avec(g, { 'd2-0': '+', 'd2-1': '-', 'd2z-1': '0' })
+  const sans = basculerDerivee2(g, false)!
+  assert.equal(sans.r.derivee2, false)
+  assert.equal(disposer(sans).cases.some((c) => c.id.startsWith('d2')), false)
+  assert.equal(sans.cases['d2-1'], '-')
+  const remis = basculerDerivee2(sans, true)!
+  assert.deepEqual([remis.cases['d2-0'], remis.cases['d2-1'], remis.cases['d2z-1'], remis.cases['fl-0']], ['+', '-', '0', '↗ convexe'])
+  assert.equal(basculerDerivee2(nouveauGabarit('signes', REGLAGES_DEFAUT, 's'), true), null)
+})
+test('symboles : ∪ ∩ et quatre flèches courbées — touches du clavier, mots courts, signe devant ; le reste reste du texte', () => {
+  // Chaque touche écrit un texte que la lecture reconnaît (y compris les quatre flèches en S).
+  assert.deepEqual(
+    SYMBOLES_VARIATION.map((x) => lireSymbole(x.texte)?.s),
+    SYMBOLES_VARIATION.map((x) => x.s),
+  )
+  assert.deepEqual(SYMBOLES_VARIATION.map((x) => x.nom), [
+    'convexe (∪)',
+    'concave (∩)',
+    'croissante et convexe',
+    'croissante et concave',
+    'décroissante et convexe',
+    'décroissante et concave',
+    'croissante, concave puis convexe',
+    'croissante, convexe puis concave',
+    'décroissante, concave puis convexe',
+    'décroissante, convexe puis concave',
+  ])
+  // Flèches en S en mots courts.
+  assert.equal(lireSymbole('/ccv cvx')?.s, 'croissanteConcaveConvexe')
+  assert.equal(lireSymbole('/cvx-ccv')?.s, 'croissanteConvexeConcave')
+  assert.equal(lireSymbole('\\∩∪')?.s, 'decroissanteConcaveConvexe')
+  assert.equal(lireSymbole('↘ convexe puis concave')?.s, 'decroissanteConvexeConcave')
+  assert.equal(lireSymbole('/cvx cvx'), null)
+  assert.equal(saisieVersLatex('/ccv cvx'), '\\nearrow_{\\cap\\cup}')
+  assert.equal(lireSymbole('cvx')?.s, 'convexe')
+  assert.equal(lireSymbole(' CCV ')?.s, 'concave')
+  assert.deepEqual(lireSymbole('+ ∪'), { signe: '+', s: 'convexe' })
+  assert.deepEqual(lireSymbole('−ccv'), { signe: '-', s: 'concave' })
+  assert.equal(lireSymbole('/cvx')?.s, 'croissanteConvexe')
+  assert.equal(lireSymbole('/ ccv')?.s, 'croissanteConcave')
+  assert.equal(lireSymbole('\\cvx')?.s, 'decroissanteConvexe')
+  assert.equal(lireSymbole('↘∩')?.s, 'decroissanteConcave')
+  for (const t of ['convexe', 'croissante convexe', 'U', '+', '↗', '', 'x+1', 'cvxx']) assert.equal(lireSymbole(t), null, t)
+  assert.equal(saisieVersLatex('∪'), '\\cup')
+  assert.equal(saisieVersLatex('+ ∩'), '+\\,\\cap')
+  assert.equal(saisieVersLatex('↗ convexe'), '\\nearrow_{\\cup}')
+  // Les signes et flèches droites d'avant ne changent pas.
+  assert.deepEqual(['+', '-', '0', '‖', '↗', '↘', '/', '\\', '-inf'].map(saisieVersLatex), ['+', '-', '0', '\\|', '\\nearrow', '\\searrow', '\\nearrow', '\\searrow', '-\\infty'])
+  assert.equal(saisieVersLatex('convexe'), '\\text{convexe}')
+  // Point d'inflexion.
+  assert.equal(saisieVersLatex('P.I.'), '\\text{P.I.}')
+  assert.equal(saisieVersLatex('2 P.I.'), '2\\ \\text{P.I.}')
+  assert.equal(saisieVersLatex('-1 (P.I.)'), '-1\\ \\text{P.I.}')
+})
+test('symboles : dessins distincts ; la pointe suit le sens (monte / descend, finit raide / à plat)', () => {
+  const fl = ['croissanteConvexe', 'croissanteConcave', 'decroissanteConvexe', 'decroissanteConcave'] as const
+  const chemins = fl.map((s) => cheminsSymbole(s))
+  assert.equal(new Set(chemins.map((c) => c.trait)).size, 4)
+  assert.ok(chemins.every((c) => c.pointe))
+  // Pointe : sommet = 2e point du triangle ; base = milieu des deux autres → direction de la fin de la flèche.
+  const dir = (p: string) => {
+    const [ax, ay, tx, ty, bx, by] = p.match(/-?\d+(\.\d+)?/g)!.map(Number)
+    return [tx - (ax + bx) / 2, ty - (ay + by) / 2]
+  }
+  const [cc, ccv, dc, dcv] = chemins.map((c) => dir(c.pointe!))
+  assert.ok(cc[1] < 0 && Math.abs(cc[1]) > Math.abs(cc[0]), 'croissante convexe : finit raide, vers le haut')
+  assert.ok(ccv[0] > 0 && Math.abs(ccv[0]) > Math.abs(ccv[1]), 'croissante concave : finit à plat, vers la droite')
+  assert.ok(dc[0] > 0 && Math.abs(dc[0]) > Math.abs(dc[1]), 'décroissante convexe : finit à plat, vers la droite')
+  assert.ok(dcv[1] > 0 && Math.abs(dcv[1]) > Math.abs(dcv[0]), 'décroissante concave : finit raide, vers le bas')
+  assert.equal(cheminsSymbole('convexe').pointe, undefined)
+  assert.notEqual(cheminsSymbole('convexe').trait, cheminsSymbole('concave').trait)
+  assert.ok(chemins.every((c) => !c.inflexion))
+})
+test('flèches en S : dessins distincts, point d’inflexion au milieu, pointe dans le bon sens', () => {
+  const fs = ['croissanteConcaveConvexe', 'croissanteConvexeConcave', 'decroissanteConcaveConvexe', 'decroissanteConvexeConcave'] as const
+  const ch = fs.map((s) => cheminsSymbole(s))
+  const tous = [...ch, ...(['croissanteConvexe', 'croissanteConcave', 'decroissanteConvexe', 'decroissanteConcave'] as const).map((s) => cheminsSymbole(s))]
+  assert.equal(new Set(tous.map((c) => c.trait)).size, 8)
+  assert.ok(ch.every((c) => c.pointe && c.inflexion && /^M [\d.]+ [\d.]+ C /.test(c.trait)))
+  // Point d'inflexion vers le milieu du carré 48 × 48.
+  for (const c of ch) assert.ok(Math.abs(c.inflexion![0] - 24) < 4 && Math.abs(c.inflexion![1] - 24) < 4, JSON.stringify(c.inflexion))
+  const dir = (p: string) => {
+    const [ax, ay, tx, ty, bx, by] = p.match(/-?\d+(\.\d+)?/g)!.map(Number)
+    return [tx - (ax + bx) / 2, ty - (ay + by) / 2]
+  }
+  const [a, b, c, d] = ch.map((x) => dir(x.pointe!))
+  assert.ok(a[1] < 0 && Math.abs(a[1]) > Math.abs(a[0]), 'croissante, concave puis convexe : finit raide vers le haut')
+  assert.ok(b[0] > 0 && Math.abs(b[0]) > Math.abs(b[1]), 'croissante, convexe puis concave : finit à plat')
+  assert.ok(c[0] > 0 && Math.abs(c[0]) > Math.abs(c[1]), 'décroissante, concave puis convexe : finit à plat')
+  assert.ok(d[1] > 0 && Math.abs(d[1]) > Math.abs(d[0]), 'décroissante, convexe puis concave : finit raide vers le bas')
+})
+test('tableau statistique vertical : une ligne par valeur, mêmes cases (transposition), « Total » en bas', () => {
+  const h = avec(nouveauGabarit('statistique', REGLAGES_DEFAUT, 's'), { 'c-valeur-0': '12', 'c-effectif-0': '3', 'c-valeur-4': '20', 't-effectif': '25', 'l-effectif': 'n_i' })
+  const dh = disposer(h)
+  const v = tournerStat(h)!
+  assert.equal(v.r.orientationStat, 'vertical')
+  assert.deepEqual(v.cases, h.cases)
+  const dv = disposer(v)
+  assert.deepEqual(dv.cases.map((c) => c.id).sort(), dh.cases.map((c) => c.id).sort())
+  const cH = (id: string) => dh.cases.find((c) => c.id === id)!
+  const cV = (id: string) => dv.cases.find((c) => c.id === id)!
+  assert.equal(cV('t-valeur').defaut, 'Total')
+  // Transposition : en horizontal, la valeur j est en colonne j (même ligne) ; en vertical, en ligne j (même colonne).
+  assert.equal(cH('c-valeur-0').y, cH('c-valeur-4').y)
+  assert.ok(cH('c-valeur-4').x > cH('c-valeur-0').x)
+  assert.equal(cV('c-valeur-0').x, cV('c-valeur-4').x)
+  assert.ok(cV('c-valeur-4').y > cV('c-valeur-0').y)
+  assert.equal(cV('c-effectif-0').y, cV('c-valeur-0').y)
+  assert.ok(cV('c-effectif-0').x > cV('c-valeur-0').x)
+  // « Total » : dernière colonne en horizontal, dernière ligne en vertical.
+  assert.ok(cH('t-effectif').x > cH('c-effectif-4').x)
+  assert.ok(cV('t-effectif').y > cV('c-effectif-4').y)
+  assert.equal(cV('l-effectif').y, 0)
+  // Dimensions : 3 caractéristiques × 210 ; en-tête 64 + 5 valeurs × 58 + total 58.
+  assert.deepEqual([dv.w, dv.h], [630, 412])
+  // Retourner : tout revient (place, taille, cases).
+  assert.deepEqual(tournerStat(v), h)
+})
+test('tableau statistique : « + colonne » / « + ligne » gardent leur sens dans chaque orientation', () => {
+  const h = nouveauGabarit('statistique', REGLAGES_DEFAUT, 's')
+  // Horizontal : + colonne = une valeur ; + ligne = la caractéristique suivante (effectif cumulé).
+  assert.equal(ajouterColonne(h)!.r.colonnes, 6)
+  assert.equal(ajouterLigne(h)!.r.lignesStat.cumule, true)
+  assert.equal(aideAjoutStat(h, 'ligne'), 'Ajouter « Effectif cumulé »')
+  assert.equal(aideAjoutStat(h, 'colonne'), 'Une valeur de plus')
+  const v = tournerStat(h)!
+  // Vertical : + ligne = une valeur ; + colonne = la caractéristique suivante.
+  assert.equal(ajouterLigne(v)!.r.colonnes, 6)
+  assert.equal(ajouterColonne(v)!.r.lignesStat.cumule, true)
+  assert.equal(ajouterColonne(v)!.r.orientationStat, 'vertical')
+  assert.equal(aideAjoutStat(v, 'ligne'), 'Une valeur de plus')
+  let plein = h
+  for (let i = 0; i < 5; i++) plein = ajouterLigne(plein) ?? plein
+  assert.ok(LIGNES_TOUTES(plein))
+  assert.equal(peutAjouterLigne(plein), false)
+  assert.equal(ajouterLigne(plein), null)
+  assert.equal(peutAjouterColonne(tournerStat(plein)!), false)
+  assert.equal(peutAjouterLigne(tournerStat(plein)!), true)
+  let dix = v
+  for (let i = 0; i < 8; i++) dix = ajouterLigne(dix) ?? dix
+  assert.equal(dix.r.colonnes, 10)
+  assert.equal(peutAjouterLigne(dix), false)
+})
+test('tableau statistique tourné : réduit s’il ne tient plus dans la page, retourné il reprend sa taille', () => {
+  const h = nouveauGabarit('statistique', { ...REGLAGES_DEFAUT, colonnes: 10 }, 's')
+  const v = tournerStat(h)!
+  const dv = disposer(v)
+  assert.ok(v.k < h.k, `réduit (${v.k} < ${h.k})`)
+  assert.ok(v.y >= 70 && v.y + dv.h * v.k <= 656 + 1e-6)
+  assert.equal(v.kVoulu, h.k)
+  const r = tournerStat(v)!
+  assert.equal(r.k, h.k)
+  assert.equal(r.kVoulu, undefined)
+  // Taille changée à la main entre-temps : on la garde.
+  assert.equal(tournerStat({ ...v, k: 0.5 })!.k, 0.5)
+  assert.equal(tournerStat(nouveauGabarit('valeurs', REGLAGES_DEFAUT, 'x')), null)
 })
 console.log(`\n${n} tests réussis.`)

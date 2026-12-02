@@ -6,10 +6,18 @@ import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import {
+  aideAjoutStat,
   ajouterColonne,
   ajouterLigne,
   angleAccroche,
+  basculerDerivee2,
   cadreCercle,
+  cheminsSymbole,
+  lireSymbole,
+  nomSymbole,
+  NOMS_ORIENTATION_STAT,
+  SYMBOLES_VARIATION,
+  tournerStat,
   COULEURS_TRIGO,
   disposer,
   estNouveau,
@@ -41,7 +49,7 @@ import {
   texteNombre,
   TYPES_GABARITS,
 } from '../../lib/projection/gabarits'
-import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, ReglagesGabarit, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
+import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
 import { abonnerCopie, lireCopie, placerMorceau } from '../../lib/projection/morceaux'
 import { transfoPage, versEcran, versPage } from '../../lib/projection/vue'
@@ -123,6 +131,40 @@ function DessinForme({ f }: { f: Forme }) {
 }
 
 /**
+ * Symbole de concavité dessiné (∪, ∩, quatre flèches courbées : `cheminsSymbole`), en `em` de la case : trait épais à
+ * bouts ronds, `currentColor` ; même rendu à l'écran, dans l'aperçu du menu et à l'export (PowerPoint / PDF : le SVG
+ * est rastérisé avec la page). Un signe tapé devant (« + ∪ ») reste en KaTeX.
+ */
+export function SymboleCase({ signe, s, taille }: { signe?: '' | '+' | '-'; s: SymboleVariation; taille?: string }) {
+  const { trait, pointe, inflexion } = cheminsSymbole(s)
+  const fleche = !!pointe
+  const t = taille ?? (fleche ? '1.35em' : '1.05em')
+  return (
+    <span className="gabarit-symbole">
+      {signe && <MathInline tex={signe} />}
+      <svg className={`symbole-variation symbole--${s}`} viewBox="0 0 48 48" style={{ width: t, height: t }} role="img" aria-label={nomSymbole(s)}>
+        <path d={trait} fill="none" stroke="currentColor" strokeWidth={fleche ? 4.6 : 5} strokeLinecap="round" strokeLinejoin="round" />
+        {pointe && <path d={pointe} fill="currentColor" stroke="currentColor" strokeWidth={1.2} strokeLinejoin="round" />}
+        {/* Flèche en S : petit rond creux au point d'inflexion (changement de courbure). */}
+        {inflexion && <circle cx={inflexion[0]} cy={inflexion[1]} r={4.6} fill="#fff" stroke="currentColor" strokeWidth={2.4} />}
+      </svg>
+    </span>
+  )
+}
+
+/** Pictogramme « Tourner le tableau » : petit tableau et flèche en quart de tour. */
+function PictoTourner({ taille }: { taille: number }) {
+  return (
+    <svg width={taille} height={taille} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="11" width="10" height="10" rx="1" />
+      <path d="M3 16h10M8 11v10" />
+      <path d="M14 4a7 7 0 0 1 7 7" />
+      <path d="M18.5 9.5 21 11.5l2-2.6" />
+    </svg>
+  )
+}
+
+/**
  * Gabarit dessiné à l'échelle 1 (traits en SVG, cases en KaTeX). `exporter` : sans hachures ni case active.
  * Case `inerte` (étiquette, valeur calculée) : pas de `data-case` (pas de clavier) ; `calcule` : gris italique + « calculé ».
  * `poignee` : taille (px à l'échelle 1) des poignées à glisser (point M du cercle) — au moins 44 px réels.
@@ -137,6 +179,8 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
       </svg>
       {d.cases.map((c) => {
         const latex = c.latex ?? saisieVersLatex(texteCase(g, c))
+        // Symbole de concavité (∪, ∩, flèche courbée) : DESSINÉ (SVG), jamais une lettre KaTeX trop fine de loin.
+        const sym = c.latex === undefined ? lireSymbole(texteCase(g, c)) : null
         const vide = !latex
         const classes = [
           'gabarit-case',
@@ -157,10 +201,11 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
             data-case={c.inerte ? undefined : c.id}
             data-etiquette={c.inerte ? c.id : undefined}
             data-tex={latex || undefined}
+            data-symbole={sym?.s}
             style={{ left: c.x, top: c.y, width: c.w, height: c.h, fontSize: c.taille ?? 30, color: c.couleur, background: c.teinte }}
             title={exporter || c.inerte ? undefined : c.nom}
           >
-            {latex && <MathInline tex={latex} />}
+            {sym ? <SymboleCase signe={sym.signe} s={sym.s} /> : latex && <MathInline tex={latex} />}
             {c.calcule && (
               <span className="gabarit-calcule" aria-hidden="true">
                 calculé
@@ -241,7 +286,22 @@ export const aDesObjets = (elements: ElementAnnotation[]) => elements.some(estOb
 
 // ---------- calque interactif de la page blanche ----------
 
-const TOUCHES: { t: string; latex?: string; action?: 'insere' | 'remplace' | 'efface' | 'precedente' | 'suivante' | 'ok'; signe?: boolean; large?: boolean; nom: string }[] = [
+type Touche = { t: string; latex?: string; sym?: SymboleVariation; action?: 'insere' | 'remplace' | 'efface' | 'precedente' | 'suivante' | 'ok'; signe?: boolean; large?: boolean; nom: string }
+
+/** Rangées ajoutées au petit clavier, pour le tableau de variations seulement (retours du 02/12/2026) : ∪, ∩, les
+ * quatre flèches courbées et les quatre flèches en S (changement de courbure) REMPLACENT le contenu (comme ↗ ↘) ;
+ * « P.I. » (point d'inflexion) s'ajoute à ce qui est tapé. */
+const TOUCHES_VARIATIONS: Touche[] = SYMBOLES_VARIATION.map((x): Touche => ({ t: x.texte, sym: x.s, action: 'remplace', signe: true, nom: x.nom }))
+const TOUCHE_PI: Touche = { t: ' P.I.', latex: '\\text{P.I.}', nom: 'point d’inflexion (P.I.)' }
+
+/** Clavier du tableau de variations : quatre rangées seulement (il tient encore sous un tableau, même en 870 × 400) —
+ * « P.I. » et un « OK » d'une seule case au bout de la troisième rangée, les dix symboles dans la quatrième. */
+const touchesDe = (variations: boolean): Touche[] =>
+  variations
+    ? [...TOUCHES.filter((k) => k.action !== 'ok'), TOUCHE_PI, ...TOUCHES.filter((k) => k.action === 'ok').map((k) => ({ ...k, t: 'OK', large: false })), ...TOUCHES_VARIATIONS]
+    : TOUCHES
+
+const TOUCHES: Touche[] = [
   // Trois rangées de dix (clavier bas : il tient sous un tableau de signes posé en haut de la page).
   { t: '7', nom: '7' },
   { t: '8', nom: '8' },
@@ -283,7 +343,10 @@ function ClavierCase({
   cible,
   pos,
   deplacer,
+  variations = false,
 }: {
+  /** Tableau de variations : rangées ajoutées (∪, ∩, flèches courbées et en S, P.I.). */
+  variations?: boolean
   /** Poignée : glisser le clavier ailleurs (il couvre une case qu'on veut voir). */
   deplacer: (e: React.PointerEvent) => void
   c: CaseGabarit
@@ -305,7 +368,7 @@ function ClavierCase({
       const el = champ.current
       if (el && document.activeElement === el) el.setSelectionRange(n, n)
     })
-  const appui = (k: (typeof TOUCHES)[number]) => {
+  const appui = (k: Touche) => {
     const el = champ.current
     const a = el && document.activeElement === el ? (el.selectionStart ?? valeur.length) : valeur.length
     const b = el && document.activeElement === el ? (el.selectionEnd ?? valeur.length) : valeur.length
@@ -386,7 +449,7 @@ function ClavierCase({
         </span>
       </div>
       <div className="clavier-touches">
-        {TOUCHES.map((k, i) => (
+        {touchesDe(variations).map((k, i) => (
           <button
             key={i}
             type="button"
@@ -397,7 +460,7 @@ function ClavierCase({
             onPointerDown={(e) => e.preventDefault()}
             onClick={() => appui(k)}
           >
-            {k.latex ? <MathInline tex={k.latex} /> : k.t}
+            {k.sym ? <SymboleCase s={k.sym} taille={k.sym === 'convexe' || k.sym === 'concave' ? 'calc(var(--cible) * 0.5)' : 'calc(var(--cible) * 0.66)'} /> : k.latex ? <MathInline tex={k.latex} /> : k.t}
           </button>
         ))}
       </div>
@@ -1006,12 +1069,15 @@ export function CalqueObjets({
     // Clavier : sous l'objet s'il y a la place, sinon dessus, à droite, à gauche ; à défaut, le coin qui ne cache pas
     // la case touchée (et le moins possible de l'objet). Toujours dans la diapo.
     const wc = 10 * cible + 9 * 5 + 20
-    const hc = 3 * cible + 2 * 5 + 20 + cible * 1.05 + 30
+    // Tableau de variations : une rangée de plus (les dix symboles).
+    const rangees = g?.type === 'variations' ? 4 : 3
+    const hc = rangees * cible + (rangees - 1) * 5 + 20 + cible * 1.05 + 30
     const ob: [number, number, number, number] = [sx, sy, w * kz, h * kz]
     const cc: [number, number, number, number] | null = c ? [sx + c.x * kz, sy + c.y * kz, c.w * kz, c.h * kz] : null
     const recouvre = (p: P, b: [number, number, number, number]) => Math.max(0, Math.min(p[0] + wc, b[0] + b[2]) - Math.max(p[0], b[0])) * Math.max(0, Math.min(p[1] + hc, b[1] + b[3]) - Math.max(p[1], b[1]))
     // Jamais sous la barre du bas (si la hauteur le permet).
-    const dedans = (p: P): P => [borne(p[0], 4, 1276 - wc), borne(p[1], 4, Math.max(4, bas - hc))]
+    // Ni sous la petite barre de l'écran blanc (en haut) tant que la hauteur le permet (retours du 02/12/2026).
+    const dedans = (p: P): P => [borne(p[0], 4, 1276 - wc), borne(p[1], Math.max(4, Math.min(haut, bas - hc)), Math.max(4, bas - hc))]
     const essais: P[] = [
       [sx, sy + h * kz + 20],
       [sx, sy - hc - 20],
@@ -1034,7 +1100,7 @@ export function CalqueObjets({
     }
     const de = g?.type === 'doubleEntree'
     // Tableau à double entrée : × pour retirer une ligne (à droite) ou une colonne (dessous ; dessus si la barre est dessous).
-    const retraitsDE =
+    const retraitsDE: { cle: string; nom: string; x: number; y: number; faire: () => Gabarit | null }[] =
       g && d && de
         ? [
             ...(g.r.lignesDE > 2
@@ -1052,6 +1118,9 @@ export function CalqueObjets({
               : []),
           ]
         : []
+    // Tableau de variations : × à droite de la ligne de f″ pour la retirer (ce qui y est tapé est gardé, caché).
+    const c2 = g && d && g.type === 'variations' && g.r.derivee2 ? d.cases.find((x) => x.id === 'ld2') : undefined
+    if (g && c2) retraitsDE.push({ cle: 'f2', nom: 'Retirer la ligne f″', x: Math.min(sx + w * kz + marge + 6, 1276 - cible), y: sy + (c2.y + c2.h / 2) * kz - cible / 2, faire: () => basculerDerivee2(g, false) })
     const aller = (delta: number) => {
       if (!caseActive) return
       engager()
@@ -1150,10 +1219,40 @@ export function CalqueObjets({
               </button>
             </>
           )}
+          {g && g.type === 'statistique' && (
+            <button
+              type="button"
+              className="objet-bouton objet-tourner"
+              aria-label={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].detail} (${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].nom.toLowerCase()})`}
+              title={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].detail} — les cases tapées suivent (Ctrl+Z pour revenir)`}
+              onClick={() => {
+                const n = tournerStat(g)
+                if (!n) return
+                setCaseActive(null)
+                changer(n)
+              }}
+            >
+              <PictoTourner taille={Math.round(cible * 0.42)} /> Tourner
+            </button>
+          )}
+          {g && g.type === 'variations' && !g.r.derivee2 && (
+            <button
+              type="button"
+              className="objet-bouton"
+              title="Ajouter la ligne du signe de f″ (concavité)"
+              onClick={() => {
+                const n = basculerDerivee2(g, true)
+                if (n) changer(n)
+              }}
+            >
+              + ligne f″
+            </button>
+          )}
           {g && (g.type === 'signes' || g.type === 'variations' || g.type === 'statistique' || g.type === 'valeurs' || de) && (
             <button
               type="button"
               className="objet-bouton"
+              title={g.type === 'statistique' ? aideAjoutStat(g, 'colonne') : undefined}
               disabled={!peutAjouterColonne(g)}
               onClick={() => {
                 const n = ajouterColonne(g)
@@ -1166,10 +1265,11 @@ export function CalqueObjets({
               + colonne
             </button>
           )}
-          {g && (g.type === 'signes' || g.type === 'valeurs' || g.type === 'variations' || de) && (
+          {g && (g.type === 'signes' || g.type === 'valeurs' || g.type === 'variations' || g.type === 'statistique' || de) && (
             <button
               type="button"
               className="objet-bouton"
+              title={g.type === 'statistique' ? aideAjoutStat(g, 'ligne') : undefined}
               disabled={!peutAjouterLigne(g)}
               onClick={() => {
                 const n = ajouterLigne(g)
@@ -1179,7 +1279,7 @@ export function CalqueObjets({
                 engager()
               }}
             >
-              + ligne
+              {g.type === 'variations' ? '+ ligne f′' : '+ ligne'}
             </button>
           )}
           <button
@@ -1209,6 +1309,7 @@ export function CalqueObjets({
               setCaseActive(null)
             }}
             focus={focusClavier}
+            variations={g.type === 'variations'}
             cible={cible}
             pos={[borne(pc[0] + decalage[0], 4, 1276 - wc), borne(pc[1] + decalage[1], 4, 716 - hc)]}
             deplacer={(e) => {
@@ -1425,6 +1526,8 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
         <>
           <Pas nom="Intervalles" valeur={r.intervalles} min={1} max={4} changer={(v) => changer({ intervalles: v })} />
           <Interrupteur nom="Ligne du signe de f′" actif={r.derivee} changer={(v) => changer({ derivee: v })} />
+          <Interrupteur nom="Ligne du signe de f″ (concavité)" actif={r.derivee2} changer={(v) => changer({ derivee2: v })} />
+          {r.derivee2 && <p className="gabarit-aide">Petit clavier : ∪, ∩ et flèches courbées (croissante / décroissante, convexe / concave), « P.I. ».</p>}
         </>
       )
     case 'arbre':
@@ -1448,8 +1551,19 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
     case 'statistique':
       return (
         <>
-          <Pas nom="Colonnes" valeur={r.colonnes} min={2} max={10} changer={(v) => changer({ colonnes: v })} />
-          <div className="gabarit-lignes" role="group" aria-label="Lignes du tableau">
+          <div className="gabarit-segments" role="radiogroup" aria-label="Disposition du tableau">
+            <span>Disposition</span>
+            <span className="gabarit-segments-ctl">
+              {(['horizontal', 'vertical'] as OrientationStat[]).map((v) => (
+                <button key={v} type="button" role="radio" aria-checked={r.orientationStat === v} aria-label={`${NOMS_ORIENTATION_STAT[v].nom} : ${NOMS_ORIENTATION_STAT[v].detail}`} onClick={() => changer({ orientationStat: v })}>
+                  {NOMS_ORIENTATION_STAT[v].nom}
+                </button>
+              ))}
+            </span>
+            <span className="gabarit-aide">{r.orientationStat === 'vertical' ? 'Une ligne par valeur' : 'Une colonne par valeur'} (« Tourner » ensuite).</span>
+          </div>
+          <Pas nom={r.orientationStat === 'vertical' ? 'Lignes (valeurs)' : 'Colonnes'} valeur={r.colonnes} min={2} max={10} changer={(v) => changer({ colonnes: v })} />
+          <div className="gabarit-lignes" role="group" aria-label={r.orientationStat === 'vertical' ? 'Colonnes du tableau' : 'Lignes du tableau'}>
             {LIGNES_STAT.map((k) => (
               <label key={k} className="gabarit-coche">
                 <input type="checkbox" checked={r.lignesStat[k]} onChange={(e) => changer({ lignesStat: { ...r.lignesStat, [k]: e.target.checked } })} />
@@ -1458,7 +1572,7 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
             ))}
             <label className="gabarit-coche">
               <input type="checkbox" checked={r.total} onChange={(e) => changer({ total: e.target.checked })} />
-              Colonne « Total »
+              {r.orientationStat === 'vertical' ? 'Ligne « Total »' : 'Colonne « Total »'}
             </label>
           </div>
         </>

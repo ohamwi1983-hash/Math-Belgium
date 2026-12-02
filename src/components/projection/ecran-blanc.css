@@ -54,6 +54,10 @@
 .objet-pose:not(.choisi) .gabarit-case { cursor: pointer; }
 .objet-pose.choisi .gabarit-case { cursor: text; }
 .gabarit--droite .gabarit-case { display: none; }
+/* Symboles de concavité (retours du 02/12/2026) : ∪, ∩ et flèches courbées dessinés en SVG (trait épais, currentColor). */
+.gabarit-symbole { display: inline-flex; align-items: center; gap: 0.12em; line-height: 1; }
+.gabarit-symbole svg { display: block; flex: none; overflow: visible; }
+.clavier-touche .gabarit-symbole { color: #7a3c11; }
 
 /* Petit clavier d'une case */
 .gabarit-clavier {
