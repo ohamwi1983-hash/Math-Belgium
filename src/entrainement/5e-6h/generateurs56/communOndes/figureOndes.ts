@@ -89,14 +89,6 @@ export function figureOnde(s: SpecOnde): string {
       o.push(`<line x1="${f1(X(x0) - 2.5)}" y1="${f1(yp)}" x2="${f1(X(x0) + 2.5)}" y2="${f1(yp)}" stroke="${AXE}" stroke-width="0.8"/>`);
     }
   }
-  o.push(`<text x="${MARGE + W + 2}" y="${f1(Y(y0) - 6)}" font-size="${P + 1}" font-style="italic" text-anchor="end" fill="${AXE}" font-family="Times New Roman, serif" ${HALO}>${s.nomX}</text>`);
-  o.push(`<text x="${f1(X(x0) + 7)}" y="${MARGE + P - 2}" font-size="${P + 1}" font-style="italic" fill="${AXE}" font-family="Times New Roman, serif" ${HALO}>${s.nomY}</text>`);
-  for (const g of s.gradX ?? []) {
-    o.push(`<text x="${f1(X(g.x))}" y="${f1(Y(y0) + P + 3)}" font-size="${P}" text-anchor="middle" fill="${AXE}" ${POLICE} ${HALO}>${g.texte}</text>`);
-  }
-  for (const g of s.gradY ?? []) {
-    o.push(`<text x="${f1(X(x0) - 4)}" y="${f1(Y(g.y) + P / 2.8)}" font-size="${P}" text-anchor="end" fill="${AXE}" ${POLICE} ${HALO}>${g.texte}</text>`);
-  }
   // Zone de tracé rognée : verticales, puis courbes.
   const tx = (x: number) => ((x - s.xmin) / s.pasX) * c;
   const ty = (y: number) => ((s.ymax - y) / s.pasY) * c;
@@ -117,6 +109,15 @@ export function figureOnde(s: SpecOnde): string {
   // Pas de `<svg>` imbriqué : une feuille de style de document (`svg { height: auto }`) le redimensionnerait. Les
   // courbes sont échantillonnées dans la fenêtre et ne la quittent jamais (amplitude < bord du quadrillage).
   o.push(`<g transform="translate(${MARGE},${MARGE})">${z.join("")}</g>`);
+  // Noms des axes et graduations APRÈS les courbes : leur halo blanc les garde lisibles quand une courbe passe dessus.
+  o.push(`<text x="${MARGE + W + 2}" y="${f1(Y(y0) - 6)}" font-size="${P + 1}" font-style="italic" text-anchor="end" fill="${AXE}" font-family="Times New Roman, serif" ${HALO}>${s.nomX}</text>`);
+  o.push(`<text x="${f1(X(x0) + 7)}" y="${MARGE + P - 2}" font-size="${P + 1}" font-style="italic" fill="${AXE}" font-family="Times New Roman, serif" ${HALO}>${s.nomY}</text>`);
+  for (const g of s.gradX ?? []) {
+    o.push(`<text x="${f1(X(g.x))}" y="${f1(Y(y0) + P + 3)}" font-size="${P}" text-anchor="middle" fill="${AXE}" ${POLICE} ${HALO}>${g.texte}</text>`);
+  }
+  for (const g of s.gradY ?? []) {
+    o.push(`<text x="${f1(X(x0) - 4)}" y="${f1(Y(g.y) + P / 2.8)}" font-size="${P}" text-anchor="end" fill="${AXE}" ${POLICE} ${HALO}>${g.texte}</text>`);
+  }
   for (const pt of s.points ?? []) {
     const coul = pt.couleur ?? ORANGE;
     o.push(`<circle cx="${f1(X(pt.x))}" cy="${f1(Y(pt.y))}" r="3.6" fill="${coul}" stroke="#ffffff" stroke-width="1.2"/>`);
