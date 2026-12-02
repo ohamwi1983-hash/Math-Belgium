@@ -17,6 +17,8 @@ paths:
   - "src/lib/compositionEleve.ts"
   - "src/components/eleve/**"
   - "scripts/verifier-enonces-evaluation.mjs"
+  - "src/lib/repartitionSeries.ts"
+  - "scripts/verif-series/**"
 ---
 
 # Feuilles d'exercices et évaluations — méthode (pilote : 6e, chapitre 3)
@@ -231,6 +233,7 @@ testable seul) ; contrat `criteresDifficulte(instance) → CriteresDifficulte`
 - **Même structure dans toutes les séries** : la série A fixe, question par question, le cas
   particulier et le TYPE de question (`ProfilInstance.forme`, ex. gen38 : centrage / dispersion /
   interprétation / lecture) ; les autres séries reproduisent cette structure avec d'autres nombres.
+  Ligne « Différent pour chaque série » (section du même nom) : la structure vaut PAR VARIANTE.
   Paramètres au choix et cas particulier coexistent (gen1 : case « racines irrationnelles » +
   case « équation incomplète ») ; `parametresNonApplicables` pour une instance où un paramètre est
   sans objet (racines irrationnelles en mise en évidence généralisée).
@@ -2653,6 +2656,96 @@ depuis `lignesInitiales`, lignes enregistrées reprises telles quelles).
 - **Sans choix**, « Formule » et « Formule + démonstration » sont aussi tirées une seule fois pour
   toutes les séries (équité : jamais une démonstration longue pour A et une courte pour B). La
   « compréhension » garde un tirage par série.
+- **Exception : case « Différent pour chaque série »** (section suivante) — cochée, les questions choisies (ou tirées) sont
+  RÉPARTIES entre les séries au lieu d'être les mêmes partout.
+
+## Différent pour chaque série (02/12/2026)
+
+Demande du professeur : avec plusieurs séries (anti-triche), les exercices se ressemblaient trop (une ligne donnait les
+MÊMES variantes à toutes les séries) et les questions « Connaître » choisies étaient les mêmes démonstrations en A, B, C.
+Décision : **« Répartir entre les séries »** — sur chaque ligne, une case **« Différent pour chaque série »**
+(`LigneSelection.differentParSerie`, facultative), visible SEULEMENT à partir de 2 séries (évaluation et examen ; jamais en
+feuille d'exercices, toujours une série). Défaut : décochée → comportement d'avant, plan identique octet pour octet à graines
+égales (mesuré : 60 plans — items et `PlanDocument` — ancien code `c3c705b` / nouveau code, même `Math.random`, 1 / 2 / 3
+séries, interdite / autorisée, évaluation et examen : identiques). Un ancien plan (sans le champ) se relit à l'identique.
+
+**Règles (module pur `lib/repartitionSeries.ts`, seule source : panneau ET `construireItemsPayload`)** :
+- `repartirEntreSeries(total, parSerie, séries)` : place après place, chaque série prend, dans l'ordre et en tournant,
+  l'élément le MOINS utilisé qu'elle n'a pas encore. Assez d'éléments (≥ séries × parSerie) → aucun élément commun (série A
+  le 1er, B le 2e, C le 3e, puis la place suivante : A 1er et 4e, B 2e et 5e…) ; sinon usages équilibrés (écart ≤ 1), jamais
+  deux fois le même dans une série, jamais deux séries identiques quand c'est possible (4 éléments, 3 séries × 2 : A {1, 4},
+  B {2, 1}, C {3, 2}).
+- **Exercice** (`repartitionExercice`) : éléments = variantes cochées de la ligne (clés de `parVariante`, copies « id~n »
+  comprises — chaque copie a ses propres réglages —, variantes exclues par la calculatrice retirées) ; `parSerie` =
+  ⌈variantes / séries⌉ (3 variantes, 3 séries → 1 chacune ; 2 variantes, 3 séries → la série C reprend la variante de A ;
+  6 variantes, 3 séries → 2 chacune). Moins de deux variantes actives : rien à répartir (toutes les séries reprennent la
+  variante, autres nombres ; le panneau le dit).
+- **Même nombre de questions et mêmes points dans chaque série** : la SÉRIE A fixe, place par place, le nombre d'exercices
+  et les points (ceux de SA variante) ; les autres séries les reprennent avec leur variante (`ligneDeLaSerie`). Variante ×2
+  à 3 pts en A → la variante de B est aussi tirée 2 fois à 3 pts, même si sa rangée dit 1 × 4 pts (le panneau le signale :
+  « Même nombre d'exercices et mêmes points dans chaque série, ceux de la série A — « Racine double » : 2 × 3 pts (au lieu de
+  1 × 4) »). Ainsi le total, la grille et l'examen à total fixé sont les mêmes pour toutes les séries ; « Ajuster au total »
+  ne règle que les unités de la série A (somme exacte). Durées estimées différentes (≥ 2 min d'écart entre séries) : note
+  discrète « Durées estimées différentes : A ≈ 7 min · B ≈ 10 min · C ≈ 6 min ».
+- **Réglages, groupes à verdict, cas particuliers** : chaque variante garde SES réglages (paramètres décochés, case « cas
+  particulier » — la dernière question de la variante, dans la série qui la tire). Un groupe « à verdict » est une variante
+  comme une autre : réparti, puis la variante réelle de chaque question est tirée dans le paquet du groupe (inchangé).
+  **La « même structure » vaut PAR VARIANTE** (`construirePlan`, `structureParEntree`, clé « item|clé de variante ») : la
+  première série qui tire une variante fixe sa structure (cas particulier, `forme`) ; une série qui la REPREND (moins de
+  variantes que de séries) la reproduit avec d'autres nombres ; une variante propre à une série n'a rien à reproduire.
+- **« Formule » / « Formule + démonstration » avec un choix** (`repartitionChoix`) : éléments = questions cochées (encore dans
+  la banque) ; le compteur de la ligne devient « questions PAR SÉRIE » (`nombre` ; nom accessible « … — questions par
+  série » ; borné à 1…cochées) ; en cochant la case : ⌊cochées / séries⌋ (au moins 1) ; décochée : `nombre` = cochées
+  (comportement d'avant). Cochées ≥ séries × nombre → chaque série a les siennes ; sinon répartition au mieux + message
+  (« 3 questions cochées pour 4 séries × 1 : cochez-en 4 pour que chaque série ait les siennes ; ici, la série D reprend la
+  question de A. »). Points : ceux de la question de la série A à la même place (note quand une autre valait autre chose).
+  La légende de la liste « Choisir » dit « réparties entre les séries » au lieu de « les mêmes dans toutes les séries ».
+- **Tirage au hasard** (formule, démonstration, compréhension sans choix ; `construireOuvertesDifferentes`) : une pioche
+  mélangée (sans doublon d'énoncé) répartie par `repartirEntreSeries` → aucune question commune quand la banque en a assez,
+  le moins de reprises sinon, la même sélection si la banque n'a pas plus que `nombre` questions. NB : sans la case,
+  « Formule » et « Formule + démonstration » au hasard restent tirées UNE fois pour toutes les séries (équité, section
+  précédente) et la compréhension un tirage indépendant par série (doublons possibles) — la case garantit « aucune question
+  commune ». Le vrai/faux n'a pas de case (ses affirmations diffèrent déjà d'une série à l'autre : `dejaVues`).
+
+**Pipeline** : `construireItemsPayload` → exercice : `exercice.parVariante` inchangé (toutes les variantes) + `parVarianteParSerie`
+(entrées de chaque série, avec leur `cle`), seulement si la répartition s'applique ; questions : `ouvertesParSerie` (déjà par
+série). `construirePlan` lit `parVarianteParSerie[s]` (sinon l'ancien chemin, intact). Tout le reste découle du plan, sans
+changement : numérotation et regroupement a), b), c) (par série), copie, aménagée, corrigé, grille, Word, examen (parties,
+total fixé), `?code=` (chaque instance garde sa graine et sa variante réelle : le code imprimé / QR de chaque exercice rouvre
+SON exercice), anti-doublon (`empreinteSection`), remédiation (numérotation de la série A, variante de la question d'origine,
+jamais un énoncé d'aucune série), partage (`partageTirage.ts` re-tire depuis `plan.lignes`, case comprise), plan enregistré /
+rechargé (la case est dans `LigneSelection`, `chargerPlan` la garde ; `nettoyerChoixIntrouvables` borne `nombre` au lieu de le
+remettre au nombre de cochées). `buildEvaluationUrl` (repli plateforme-maths) retire `parVarianteParSerie` : ce chemin ignore la
+case pour les exercices. Composer (`composer.ts`) : inchangé — une façon de composer remplace la sélection (cases décochées) ;
+les totaux suivent dès qu'une case est cochée. Coffre : non touché (copie figée gérée ailleurs).
+
+**Panneau** (`EvaluationGeneratorPanel.tsx`, vouvoiement) : `caseDifferent` sous la ligne (générateur : après les rangées de
+variantes, avant le sous-total « Sous-total par série : … » ; questions : sous la rangée) ; cochée → liste « Série A : … »,
+« Série B : … » (noms des variantes, copies « (2) » ; titres des démonstrations / énoncés des formules en RichText) et notes
+`.conc-repartition-note` (reprises, nombre / points de la série A, durées). Totaux, durée, jauge, parties de l'examen, liste
+dans l'ordre d'impression et « Ajuster au total » comptent UNE série (`vueSerieA` = `ligneDeLaSerie(…, 0)`) ; le × d'une entrée
+de la liste retire toutes les variantes de la ligne. CSS : `.conc-different`, `.conc-repartition` (`index.css`).
+
+**Vérifié** : tests purs `node scripts/verif-series/lancer.mjs` (esbuild + node, 993 contrôles : `repartirEntreSeries` sur
+1 à 12 éléments × 2 à 6 séries × 1 à 4 places — tailles, aucun doublon dans une série, usages équilibrés, aucun commun quand
+c'est possible —, vues par série, 2 variantes pour 3 séries, variante exclue, choix et reprises, case inactive à une série ;
+plans réels 4e ch. 2 (gen67 3 variantes « différent », 3 démonstrations choisies, formules au hasard) × 12 graines : chaque
+série a SA variante, aucune démonstration ni formule commune, mêmes points, `?code=` = instance du plan (variante, graine,
+énoncé rouvert identique), plan reproductible, case décochée = 3 exercices et 3 démonstrations par série ; 2 variantes × 2 →
+C reprend A ; groupe à verdict gen1 réparti ; remédiation sans énoncé de l'évaluation). Non-régression ancien / nouveau code :
+voir plus haut. Documents réels (serveur Vite de contrôle, `construireItemsPayload` → `construirePlan` →
+`genererDocumentsDepuisPlan`, gen67 3 variantes × 2 « différent », 3 démonstrations « différent », formules au hasard
+« différent », vrai/faux, gen1 décoché) : évaluation 3 séries, la même en deux colonnes, examen 3 séries par processus à total
+fixé, feuille ; copie + aménagée + corrigé + grille par série, Word copie / corrigé / grille des 3 séries (27) : 38 HTML,
+0 débordement à 680 (média print, largeur imprimable A4) / 820 / 1 280 px, 0 `.katex-error`, 0 formule display tronquée ;
+chaque série sa variante (×2, mêmes points 20 / 20 / 20, 8 éléments chacune), aucune démonstration commune, chaque
+document de la série X porte SA démonstration et pas celle des autres, codes de la grille X = codes de la série X (4 / 4, 0
+d'une autre). Playwright (build `NODE_ENV=development vite build --mode test`, faux client, 1 280 px et iPhone 13, dsf 2) :
+54 vérifications — case absente à 1 série, visible à 2, décochée par défaut, répartition A / B / C distincte, sous-total
+par série, démonstrations (3 cochées, une par série, légende, compteur 1), 4 séries → « la série D reprend… » (exercices et
+démonstrations), génération, document de la série B, plan enregistré (case dans les lignes, une variante par série, aucune
+démonstration commune), plan rechargé (`?plan=`) → cases cochées et répartition, décocher → compteur = cochées, retour à
+une série → cases cachées ; `scrollWidth` = largeur, 0 erreur console.
 
 ## 5e ch. 2, lot G — 5gen50–5gen53 (nouveaux, notés)
 
