@@ -218,3 +218,66 @@ export function IconeCoche({ taille = 16 }: { taille?: number }) {
     </svg>
   )
 }
+
+/* ---------- Icônes au trait de l'habillage du 02/12/2026 (maquettes « direction A ») : chevrons des lignes,
+ * horloge, liste, page, plus, livre (devoir), presse-papiers (évaluation), écran (projeter), question. ---------- */
+const TRAITS = {
+  chevron: <path d="m9 6 6 6-6 6" />,
+  horloge: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  liste: <path d="m4 7 2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8" />,
+  page: (
+    <>
+      <rect x="4" y="3.5" width="16" height="17" rx="2" />
+      <path d="M8 8.5h8M8 12.5h8M8 16.5h5" />
+    </>
+  ),
+  plus: <path d="M12 5v14M5 12h14" />,
+  devoir: <path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z" />,
+  evaluation: (
+    <>
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3" />
+    </>
+  ),
+  projeter: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="1.5" />
+      <path d="m10.2 7.8 4 2.2-4 2.2zM12 16v4M8 20h8" />
+    </>
+  ),
+  question: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.4v.4" />
+    </>
+  ),
+  coche: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+} as const
+
+export type NomTrait = keyof typeof TRAITS
+
+/** Icône au trait (1,8 px), décorative. */
+export function IconeTrait({ nom, taille = 18, className }: { nom: NomTrait; taille?: number; className?: string }) {
+  return (
+    <svg
+      className={className ? `ep-ico ${className}` : 'ep-ico'}
+      width={taille}
+      height={taille}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {TRAITS[nom]}
+    </svg>
+  )
+}

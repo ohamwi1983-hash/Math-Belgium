@@ -23,6 +23,8 @@ import { PanneauLateral } from '../components/carnet/PanneauLateral'
 import { FormulaireEvenement } from '../components/carnet/FormulaireEvenement'
 import { ReglagesAgenda } from '../components/carnet/ReglagesAgenda'
 import { chapitreParDefaut, copierTexte, lireClasseMemorisee, memoriserClasse, texteReperes } from '../components/carnet/outilsCarnet'
+import { IconeTrait } from '../components/compte/IconesEspace'
+import { reperesEnSuite } from '../lib/habillageEspace'
 import '../components/carnet/carnet.css'
 import '../components/carnet/agenda.css'
 import '../components/compte/profil.css'
@@ -401,6 +403,9 @@ function Carnet() {
     // La page d'UNE classe porte son propre en-tête court (fil d'Ariane « Mes classes › 4Gb », 01/12/2026).
     const surClasse = /^\/carnet\/classe\/[^/]+\/?$/.test(chemin)
     const phraseClasses = 'Ce que vous voyez avec chaque classe, quand, et ce qui l’attend.'
+    // Vue d'ensemble (habillage du 02/12/2026) : repères dans le surtitre (« Mes classes · période 2, semaine 13 »),
+    // « n séances à noter », « n classes », « + Ajouter une classe ». Les autres sous-pages gardent leur bandeau.
+    const surEnsemble = chemin === '/carnet'
     return (
       <div className="carnet">
         <MenuEspace carnet={donnees ? { classes: donnees.classes, nombreSeances: (k) => donnees.seances.filter((s) => s.classe_id === k).length, aNoter } : undefined}>
@@ -415,21 +420,22 @@ function Carnet() {
           ) : (
             <BandeauEspace
               titreId={`${idBandeau}-titre`}
-              surtitre="Mes classes"
+              surtitre={surEnsemble && reperes ? `Mes classes · ${reperesEnSuite(reperes)}` : 'Mes classes'}
               titre="Votre journal de classe"
-              classe="espace-bandeau-carnet"
+              classe={surEnsemble ? 'espace-bandeau-carnet ep-tete-ensemble' : 'espace-bandeau-carnet'}
               icone={null}
               apresTitre={<p className="ep-phrase">{phraseClasses}</p>}
               etiquettePastilles="En bref"
               pastilles={[
-                reperes ? (
+                reperes && !surEnsemble ? (
                   <li key="reperes" className="profil-bandeau-ecole">
                     {reperes}
                   </li>
                 ) : null,
                 aNoter > 0 ? (
                   <li key="a-noter" className="profil-bandeau-ecole espace-bandeau-pastille-forte">
-                    {aNoter} à noter<span className="carnet-sr"> aujourd'hui</span>
+                    {surEnsemble ? `${aNoter} séance${aNoter > 1 ? 's' : ''} à noter` : `${aNoter} à noter`}
+                    <span className="carnet-sr"> aujourd'hui</span>
                   </li>
                 ) : null,
                 classes && classes.length > 0 ? (
@@ -439,9 +445,10 @@ function Carnet() {
                 ) : null,
               ]}
               fin={
-                classes && classes.length > 0 && chemin === '/carnet' ? (
-                  <Link className="ep-bouton" to="/carnet/classes">
-                    + Ajouter une classe
+                classes && classes.length > 0 && surEnsemble ? (
+                  <Link className="ep-bouton ep-ajouter-classe" to="/carnet/classes">
+                    <IconeTrait nom="plus" />
+                    Ajouter une classe
                   </Link>
                 ) : undefined
               }

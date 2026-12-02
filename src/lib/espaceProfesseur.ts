@@ -205,6 +205,11 @@ export interface AVenir {
   lien: string
   /** Évaluation : rappel J−7 / J−2 (« Annoncer une évaluation »), sinon absent. */
   rappel?: string
+  /** Habillage du 02/12/2026 (tableau de bord) : le texte en deux morceaux — titre (« Interro », « Devoir »,
+   * « Remise des points P2 »…), classe concernée (pastille de couleur) et détail (chapitre, devoir, qui). */
+  titre?: string
+  classeId?: string | null
+  detail?: string
 }
 
 /**
@@ -238,23 +243,23 @@ export function aVenir(
       if (e.type === 'interrogation') {
         const chap = chapitreDeLInterro(e)
         const rappel = rappelEvaluation(e.du, aujourdhui)
-        items.push({ cle: `e-${e.id}`, date, dateTexte: dateCourteJour(date), sorte: 'evaluation', texte: `${nomInterro(e)} ${nomClasse(e.classe_id)}${chap ? ` — ${chap}` : ''}`.replace(/\s+/g, ' ').trim(), lien: e.classe_id ? `/carnet/classe/${e.classe_id}?fiche=${e.id}` : '/carnet/agenda', ...(rappel ? { rappel } : {}) })
+        items.push({ cle: `e-${e.id}`, date, dateTexte: dateCourteJour(date), sorte: 'evaluation', texte: `${nomInterro(e)} ${nomClasse(e.classe_id)}${chap ? ` — ${chap}` : ''}`.replace(/\s+/g, ' ').trim(), lien: e.classe_id ? `/carnet/classe/${e.classe_id}?fiche=${e.id}` : '/carnet/agenda', ...(rappel ? { rappel } : {}), titre: nomInterro(e), classeId: e.classe_id, detail: chap })
       } else {
-        items.push({ cle: `e-${e.id}`, date, dateTexte: dateCourteJour(date), sorte: 'evenement', texte: `${titreEvenement(e)} — ${quiTexte(e, d.classes)}`, lien: '/carnet/semaine' })
+        items.push({ cle: `e-${e.id}`, date, dateTexte: dateCourteJour(date), sorte: 'evenement', texte: `${titreEvenement(e)} — ${quiTexte(e, d.classes)}`, lien: '/carnet/semaine', titre: titreEvenement(e), detail: quiTexte(e, d.classes) })
       }
     }
     const plusieursEcoles = new Set(d.agenda.periodes.map((p) => p.ecole_id)).size > 1
     for (const p of d.agenda.periodes as PeriodeBulletin[]) {
       if (p.remise < aujourdhui || p.remise > fin) continue
       const ecole = plusieursEcoles ? options.ecoles?.find((x) => x.id === p.ecole_id)?.nom : undefined
-      items.push({ cle: `p-${p.id}`, date: p.remise, dateTexte: dateCourteJour(p.remise), sorte: 'bulletin', texte: `Bulletin — remise des points P${p.numero}${ecole ? ` (${ecole})` : ''}`, lien: '/carnet/reglages' })
+      items.push({ cle: `p-${p.id}`, date: p.remise, dateTexte: dateCourteJour(p.remise), sorte: 'bulletin', texte: `Bulletin — remise des points P${p.numero}${ecole ? ` (${ecole})` : ''}`, lien: '/carnet/reglages', titre: `Remise des points P${p.numero}`, detail: ecole ?? 'Toutes les classes' })
     }
   }
   for (const s of devoirsEntre(d.seances, aujourdhui, fin)) {
     if (!s.devoir_pour) continue
     const c = findChapter(s.niveau, s.chapitre)
     const quoi = c ? titreCourtChapitre(c.slug, texteBrut(c.title)) : resumeDevoir(s, 50)
-    items.push({ cle: `d-${s.id}`, date: s.devoir_pour, dateTexte: dateCourteJour(s.devoir_pour), sorte: 'devoir', texte: `Devoir ${nomClasse(s.classe_id)}${quoi ? ` — ${quoi}` : ''}`, lien: `/carnet/classe/${s.classe_id}?devoir=${s.id}` })
+    items.push({ cle: `d-${s.id}`, date: s.devoir_pour, dateTexte: dateCourteJour(s.devoir_pour), sorte: 'devoir', texte: `Devoir ${nomClasse(s.classe_id)}${quoi ? ` — ${quoi}` : ''}`, lien: `/carnet/classe/${s.classe_id}?devoir=${s.id}`, titre: 'Devoir', classeId: s.classe_id, detail: quoi })
   }
   items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
   return items.slice(0, options.max ?? 6)
@@ -289,6 +294,9 @@ export interface RepereClasse {
   rappel?: string | null
   /** Identifiant de la prochaine évaluation (pour ouvrir sa fiche). */
   evaluationId?: string | null
+  /** Habillage du 02/12/2026 : prochain cours en données (date, minute de début), séances à noter (nombre). */
+  prochain?: { date: string; debut: number } | null
+  aNoterNombre?: number
 }
 
 /** Repères de la carte d'une classe (vue d'ensemble de « Mes classes ») : mêmes calculs que le carnet
@@ -299,7 +307,7 @@ export function reperesClasse(classeId: string, d: Pick<DonneesEspace, 'horaire'
   const evaluation = interro ? `${nomEvaluation(interro.intitule)} ${interro.du === aujourdhui ? "aujourd'hui" : dateJourLong(interro.du)}${chap ? ` · ${chap}` : ''}` : null
   const rappel = interro ? rappelEvaluation(interro.du, aujourdhui) : null
   const evaluationId = interro?.id ?? null
-  if (!d.horaire.actif) return { prochainCours: null, evaluation, evaluationId, aNoter: null, rappel }
+  if (!d.horaire.actif) return { prochainCours: null, evaluation, evaluationId, aNoter: null, rappel, prochain: null, aNoterNombre: 0 }
   const cases = d.horaire.cases.filter((c) => c.classe_id === classeId)
   const supprimee = d.agenda.actif && d.agenda.evenements.length > 0 ? predicatSuppression({ evenements: d.agenda.evenements, classes: d.classes, grilles: d.horaire.grilles }) : undefined
   const plusTard = creneauxDuJour(aujourdhui, d.horaire.grilles, cases, { supprimee })
@@ -321,5 +329,6 @@ export function reperesClasse(classeId: string, d: Pick<DonneesEspace, 'horaire'
       : oublies.length === 1
         ? `matière vue ${oublies[0].date === aujourdhui ? "d'aujourd'hui" : `de ${jourLong(oublies[0].date)} ${jourMois(oublies[0].date)}`} à noter`
         : `${oublies.length} séances à noter`
-  return { prochainCours: prochain, evaluation, evaluationId, aNoter, rappel }
+  const prochainBrut = plusTard ? { date: aujourdhui, debut: plusTard.debut } : suivant ? { date: suivant.date, debut: suivant.creneau.debut } : null
+  return { prochainCours: prochain, evaluation, evaluationId, aNoter, rappel, prochain: prochainBrut, aNoterNombre: oublies.length }
 }

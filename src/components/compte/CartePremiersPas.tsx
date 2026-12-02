@@ -13,6 +13,7 @@ import {
   premiersPasMasques,
   projectionLancee,
 } from '../../lib/premiersPas'
+import { IconeTrait } from './IconesEspace'
 import './premiers-pas.css'
 
 /** Re-rendu quand un repère local change (cet onglet : événement maison ; autres onglets : `storage`). */
@@ -50,6 +51,7 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
   const ordre = useOrdreChapitres()
   const reperes = useReperesLocaux(uid)
   const [vientDeMasquer, setVientDeMasquer] = useState(false)
+  const [ouvert, setOuvert] = useState(false)
   const note = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     if (vientDeMasquer) note.current?.focus()
@@ -77,12 +79,16 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
   const { faites, total, courante, fini } = avancement(etapes)
   if (fini) return null
 
+  // Habillage du 02/12/2026 : UNE ligne (anneau « n/6 », prochaine étape, son bouton plein, « Voir les 6 étapes »,
+  // « Masquer ») ; les six étapes se déplient sous la ligne, sans second bouton plein.
+  const r = 18
+  const tour = 2 * Math.PI * r
+  const prochaine = courante ? `${courante.titre.charAt(0).toLowerCase()}${courante.titre.slice(1)}${courante.cle === 'ordre' ? ' (facultatif)' : ''}` : ''
   return (
-    <section className="ep-carte pp" aria-labelledby={`${id}-titre`}>
-      <div className="pp-tete">
-        <h2 id={`${id}-titre`}>Premiers pas</h2>
-        <div
-          className="pp-barre"
+    <section className={`ep-carte pp${ouvert ? ' ouvert' : ''}`} aria-labelledby={`${id}-titre`}>
+      <div className="pp-ligne">
+        <span
+          className="pp-anneau"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={total}
@@ -90,24 +96,47 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
           aria-valuetext={`${faites} étape${faites > 1 ? 's' : ''} faite${faites > 1 ? 's' : ''} sur ${total}`}
           aria-labelledby={`${id}-titre`}
         >
-          <i style={{ width: `${(faites / total) * 100}%` }} />
-        </div>
-        <span className="pp-compte">
-          {faites} sur {total}
-          <span className="pp-compte-detail"> · environ 10&nbsp;minutes en tout</span>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <circle cx="22" cy="22" r={r} fill="none" className="pp-anneau-piste" strokeWidth="5" />
+            <circle cx="22" cy="22" r={r} fill="none" className="pp-anneau-plein" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${(tour * faites) / total} ${tour}`} transform="rotate(-90 22 22)" />
+          </svg>
+          <span className="pp-anneau-texte" aria-hidden="true">
+            {faites}/{total}
+          </span>
         </span>
-        <button
-          type="button"
-          className="ep-bouton pp-masquer"
-          onClick={() => {
-            setVientDeMasquer(true)
-            masquerPremiersPas(uid, true)
-          }}
-        >
-          Masquer<span className="carnet-sr"> les premiers pas</span>
-        </button>
+        <div className="pp-corps">
+          <p className="pp-titre-ligne">
+            <strong id={`${id}-titre`} className="pp-titre">
+              Premiers pas
+            </strong>
+            {' · '}
+            {faites} réglage{faites > 1 ? 's' : ''} sur {total}
+          </p>
+          {courante && <p className="pp-prochaine">Prochaine étape : {prochaine}.</p>}
+        </div>
+        <div className="pp-act">
+          {courante && (
+            <Link className="ep-bouton principal pp-principal" to={courante.action.to}>
+              {courante.action.libelle} <IconeTrait nom="chevron" taille={16} />
+            </Link>
+          )}
+          <button type="button" className="ep-bouton discret pp-voir" aria-expanded={ouvert} aria-controls={`${id}-etapes`} onClick={() => setOuvert((o) => !o)}>
+            {ouvert ? 'Replier les étapes' : `Voir les ${total} étapes`}
+          </button>
+          <button
+            type="button"
+            className="ep-bouton discret pp-masquer"
+            onClick={() => {
+              setVientDeMasquer(true)
+              masquerPremiersPas(uid, true)
+            }}
+          >
+            Masquer<span className="carnet-sr"> les premiers pas</span>
+          </button>
+        </div>
       </div>
-      <p className="pp-intro">Six réglages pour que le site travaille pour vous. Chaque étape ouvre le bon écran ; vous revenez ici ensuite.</p>
+      <div className="pp-deplie" id={`${id}-etapes`} hidden={!ouvert}>
+      <p className="pp-intro">Six réglages pour que le site travaille pour vous. Chaque étape ouvre le bon écran ; vous revenez ici ensuite. Environ 10&nbsp;minutes en tout.</p>
       <ol className="pp-etapes">
         {etapes.map((e) => {
           const enCours = courante?.cle === e.cle
@@ -125,8 +154,8 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
                 <p className="pp-etape-phrase">{e.phrase}</p>
                 {!e.fait && (
                   <p className="pp-etape-actions">
-                    <Link className={`ep-bouton${enCours ? ' principal' : ' pp-secondaire'}`} to={e.action.to}>
-                      {e.action.libelle} <span aria-hidden="true">›</span>
+                    <Link className={`ep-bouton pp-secondaire${enCours ? ' pp-etape-bouton-courant' : ''}`} to={e.action.to}>
+                      {e.action.libelle} <IconeTrait nom="chevron" taille={16} />
                     </Link>
                     {e.cle === 'ordre' && (
                       <button type="button" className="pp-passer" onClick={() => passerOrdre(uid)}>
@@ -140,6 +169,7 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
           )
         })}
       </ol>
+      </div>
       <p className="carnet-sr" aria-live="polite">
         {faites} étape{faites > 1 ? 's' : ''} sur {total} faite{faites > 1 ? 's' : ''}.
       </p>
