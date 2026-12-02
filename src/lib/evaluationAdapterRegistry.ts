@@ -817,6 +817,17 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen19'] = versionPapier(adaptateur56gen19) as 
 //   56gen43–56gen50 (nouveaux, chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un
 //   bloc par chantier.⟩
 
+/** 5e (6h) — « Fonctions trigonométriques » : nouveaux générateurs 56gen43–56gen46 (chantier E1, 02/12/2026). */
+import { adaptateurEvaluationDR as adaptateur56gen43 } from '../entrainement/5e-6h/generateurs56/degresRadians/exportEvaluation'
+import { adaptateurEvaluationRA as adaptateur56gen44 } from '../entrainement/5e-6h/generateurs56/reperageAngle/exportEvaluation'
+import { adaptateurEvaluationAA as adaptateur56gen45 } from '../entrainement/5e-6h/generateurs56/anglesAssocies/exportEvaluation'
+import { adaptateurEvaluationCT as adaptateur56gen46 } from '../entrainement/5e-6h/generateurs56/caracteristiquesTrigo/exportEvaluation'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen43'] = versionPapier(adaptateur56gen43) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen44'] = versionPapier(adaptateur56gen44) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen45'] = versionPapier(adaptateur56gen45) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen46'] = versionPapier(adaptateur56gen46) as unknown as AdaptateurFeuilleExercices<never>
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

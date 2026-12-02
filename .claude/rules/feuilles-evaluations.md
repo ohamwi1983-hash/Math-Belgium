@@ -4828,3 +4828,84 @@ interdite / autorisée) : 0 débordement ni formule coupée à 680 / 820 / 1 280
 **Piège d'outil** : le serveur Vite de contrôle (`watch: null`) garde en mémoire les modules déjà transformés — le
 REDÉMARRER (et vider son `cacheDir`) après chaque modification, sinon parcours et documents testent l'ancien code ;
 de même, rebâtir le collecteur (esbuild, `NODE_PATH` vers `node_modules` pour résoudre `katex`) avant de le relancer.
+
+## 5e (6h), « Fonctions trigonométriques » — 56gen43–56gen46 (nouveaux, notés, chantier E1, 02/12/2026)
+
+Convention de dossier du chantier D (`5e-6h/App56genN.tsx`, code propre dans `5e-6h/generateurs56/<nom>/` :
+`index.ts` types + générateur, `ui/format.ts` textes, `ui/definition.ts` contrat `DefinitionEcrans`,
+`moteur/verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` avec le profil). Socle d'écrans du 5e
+(`AppEcransTrigo`, SANS modification : choix fermés jugés ✗ / ✓ et figés par `bonneOption`, `piegeChoixRevele`,
+`aidesChoixDeuxNiveaux`, champs à trois tentatives, illisible / `approchee` / `aReprendre` SANS tentative, corrigé
+« comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`). Papier : `commun56/adaptateurEcrans56.ts`
+(énoncé = données + UNE consigne, écrans = étapes du corrigé ; 56gen45 « vrai ou faux » et « cercle » : trois
+VRAIES questions par un `enoncePapier` propre). En-tête « 5e (6h) — Entraînement » / « Fonctions trigonométriques ».
+Renvois « (cours, point n) » (5, 6, 7). Modules communs `generateurs56/communTrigo56/` : `outilsTrigo56.ts` (tirages ;
+lectures `lireRadians` — π, fractions, √, « rad » final —, `lireDegres` — « ° » ou « degrés » final —, `lireEntier`,
+préfixe « x = » / « α ≈ » retiré ; `formeFractionPi` : forme « 43π/36 » NON réduite, pour demander de simplifier ;
+écritures `piL`, `piBrutL` — énoncés à dénominateur commun comme le manuel, 27π/12 —, nombres c·πᵉ `NombrePi`,
+familles « x = π/4 + kπ/2 (k ∈ ℤ) » `familleL`) et `figureCercle56.ts` (cercle trigonométrique quadrillé au dixième,
+fond blanc, sans identifiant, écran = papier : droites y = c, x = c ou (OT) avec la tangente en A et T(1 ; c),
+étiquette de la droite loin des points, points nommés dehors ou DANS le cercle quand ils frôlent un axe). Cartes
+posées aux emplacements réservés de `partie-cercle-fonctions.ts` (points 5, 5, 6, 7) ; registres : `registry.ts`,
+`EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (sections
+`cercle-radian` ×2, `sinus-cosinus`, `tangente` ; processus 1, 1, 2, 1), `REGROUPEMENTS["56gen43"…"56gen46"]`.
+`chapitresFonctionnels.ts` reste au chantier D1 (ligne commentée).
+- **56gen43 « Degrés, radians et mesure principale »** (point 5, Connaître ; manuel ex. 2, 7, synth. 4). Variantes
+  `versRadians` (exact trois fois sur quatre : entier de degrés, 215° = 43π/36, 1 025° = 205π/36 ; sinon deux décimales,
+  234,15° ≈ 4,0867 rad au dix-millième), `versDegres` (fraction de π, 16π/5 = 576°, 3π/8 = 67,5° ; ou décimal à deux ou
+  trois décimales, 1,37 rad ≈ 78,50°), `principale` (quadrant tiré au quart AVANT les nombres, jamais sur un axe ;
+  x = α + k·2π, k ∈ ±{1…4} ; exact 17π/6 → 5π/6, ou décimal −5,175 → 1,1082), `memeAngle` (verdict à parts égales AVANT
+  les nombres ; « non » : un sur trois multiple impair de π — points opposés —, sinon écart voisin d'un tour ou
+  quelconque ; a et b au même dénominateur). Écrans : facteur (choix π/180, 180/π, π/360, 360/π) puis mesure ; k, α,
+  quadrant ; b − a, (b − a)/(2π), verdict. Fraction juste mais non irréductible ou écrite avec une virgule : à reprendre ;
+  décimal proche quand l'exact est demandé, arrondi trop court : sans tentative. Messages ciblés : facteur inversé,
+  signe, mesure juste à 2π près hors de ]−π ; π], signe de k, a − b, division par π. Papier : « Un angle mesure 215°. »
+  + « Donne sa mesure en radians, sous la forme d'une fraction de π irréductible. » (ou « arrondie à 10⁻⁴ », « en
+  degrés », « Détermine sa mesure principale… et le quadrant de son point image. », « Ces deux mesures sont-elles celles
+  d'un même angle orienté ? Justifie. ») ; regroupé (sept formes : une par variante et précision). **Profil**
+  (Casio Graph Math+ : le menu Angle convertit directement) : conversion exacte `exacte`, décimale `calculatriceDirecte`
+  (tirée ni « interdite » ni « autorisée ») ; principale décimale `calculatrice`, exacte rien ; memeAngle rien ;
+  `forme` = variante + exact / décimal, jamais le verdict ni le quadrant. Niveaux : conversions 1 · 6 (exact) ou
+  2 · 7 (décimal), principale 1 · 7 / 2 · 8 (écran « quadrant » de lecture), memeAngle 3 · 8 (méthode 1) dans les deux
+  verdicts.
+- **56gen44 « Repérer un angle par son sinus, son cosinus ou sa tangente »** (point 5, Connaître ; manuel ex. 1).
+  LECTURE GRAPHIQUE seulement (décision du 02/12/2026) : jamais de famille x + 2kπ. L'angle s'appelle θ (x et y restent
+  les coordonnées). Variantes `sinus`, `cosinus`, `tangente` ; signe de c tiré à parts égales AVANT la valeur ; |c| non
+  remarquable (0,1 à 0,95 sauf 0,5 ; tangente 0,2 à 2 sauf 1). Écrans : droite à tracer (choix : horizontale y = c,
+  verticale x = c, (OT)), quadrants des deux points (six paires), α = sin⁻¹ c (cos⁻¹, tan⁻¹) au centième, deux mesures
+  principales dans un ordre libre à 0,012 près (θ₂ calculé depuis α arrondi accepté). Figure propre à l'écran : cercle
+  seul, puis la droite, puis M et M′ (jamais la réponse de l'écran en cours) ; corrigé : figure finale sous le
+  résultat. Mesure juste à 2π près hors de ]−π ; π] : à reprendre ; réponse en degrés (calculatrice en mode degré) ou
+  arrondi trop court : sans tentative. Messages ciblés : sinus / cosinus confondus, −α pour le sinus, π − α pour le
+  cosinus, ni l'un ni l'autre pour la tangente, deux fois le même angle. Papier : « Sur le cercle trigonométrique,
+  repère les angles θ dont le sinus vaut 0,7 : sin θ = 0,7. » + « Donne leurs deux mesures principales, arrondies au
+  centième. » ; regroupé (ligne = l'égalité). Profil `calculatrice` + `calculatriceIndispensable`, `forme` = variante.
+  Niveau 3 · 9 min partout (droite et quadrants = lectures, piège constant, nombres 1).
+- **56gen45 « Angles associés »** (point 6, Appliquer ; manuel expl. 7 g). Règles du cours `regle(fn, assoc)` (−a, π − a,
+  π + a pour sin, cos, tan ; π/2 ± a pour sin, cos). Variantes `vraiFaux` (trois égalités, verdict de CHACUNE à parts
+  égales AVANT l'égalité ; fausses : signe changé, ou fonction échangée — gardée avec π/2 ± a, comme les items 3 et 7 du
+  manuel), `valeurExacte` (signe tiré à parts égales AVANT (fonction, quadrant) ; θ = π − a, π + a ou a − π, −a ou
+  2π − a, a ∈ {π/6, π/4, π/3} ; écrans angle aigu a, signe, valeur exacte — décimal proche refusé sans tentative),
+  `simplifier` (E = f₁(u₁) ± f₂(u₂) ; chaque terme en choix fermé parmi ± sin a, ± cos a, puis E tapée librement —
+  « a » remplacé par quatre valeurs, toute écriture équivalente acceptée, encore écrite avec π : à reprendre ; résultat
+  nul limité), `cercle` (M image de a, 0,3 ≤ a ≤ 0,6, et les cinq points associés nommés N, P, Q, R, S au hasard ; trois
+  questions). Message ciblé du vrai ou faux : contrôle numérique en a = π/6. Papier : valeur exacte « On considère le
+  nombre sin(5π/6). » + « Détermine sa valeur exacte à l'aide d'un angle associé. », simplifier « … Simplifie E pour
+  l'écrire avec sin a et cos a seulement. » (regroupés) ; vrai ou faux et cercle : trois vraies questions (seuls).
+  Profil : `exacte` pour la valeur exacte (mode Math de la Graph Math+), rien ailleurs ; `forme` = variante. Niveaux :
+  vraiFaux 2 · 8, valeurExacte 3 · 7 (méthode 1, piège constant, « signe » de lecture) dans les deux signes, simplifier
+  2 · 8, cercle 1 · 5 (lectures).
+- **56gen46 « Caractéristiques de sin, cos et tan »** (point 7, Connaître ; synth. 5–7). Variantes `reference` (sin, cos,
+  tan : domaine, période, ensemble image, racines, amplitude — « aucune » pour tan —, asymptotes pour tan), `sinusoide`
+  (A sin(ωx) + b, A cos(ωx) + b : période 2π/|ω| tapée, amplitude |A| tapée, ensemble image tapé en intervalle
+  — `ensemblesReels.lireEnsemble`, à l'envers : à reprendre —, racines en choix seulement si b = 0, une fois sur deux),
+  `tangente` (A tan(ωx) : période π/|ω|, domaine, racines, amplitude). ω ∈ {2, 3, 4, 1/2, 1/3, π, π/2, 2π} (période sans π
+  quand ω contient π : T = 2, 4, 1) ; jamais de décalage horizontal. Options de familles calculées, sans doublon (ω = 2 :
+  2kπ/ω = kπ écarté). Notation du cours `\text{dom}\,f`, `\text{im}\,f`. Papier : « On considère la fonction f(x) = …
+  (x en radians). » + « Donne sa période, son amplitude et son ensemble image. » (liste = écrans) ; regroupé (une
+  consigne par liste). Aucun `calcul` ; `forme` = variante (+ tan / sin-cos, + « racines »). Niveaux : référence 1 · 7–8
+  (caractéristiques à restituer comptées comme lectures, sinon 12 à 14 min pour un tableau du cours), sinusoïde 1–2 · 7–9,
+  tangente 2 · 9.
+
+Mesures (dossier de travail `c56-trigo/e1` : `outils/collecteur.ts`, `verdicts.ts`, `reponses.ts`, `parcours.cjs`,
+`docs.cjs`, `figures.ts`) : collecteur 300 tirages par variante (4 200) : KaTeX strict de toutes les consignes, options, aides, réponses, corrigés, énoncés papier, barèmes, lignes regroupées ; aucune notation clavier, NaN, point décimal, tiret pour « − » ni majuscule d'insistance ; chaque étape du corrigé a « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation) et « Résultat », une lettre par écran ; réponses justes tapées comme un élève (« −3π/4 », « 78,50° », « k = −1 », « 2 sin a », « [−4 ; 2] ») acceptées sans « à reprendre » ni message ciblé, réponses fausses refusées, illisible → `parse_error` ; contrôles indépendants (conversion, α = x − 2kπ dans ]−π ; π] et quadrant, verdict par (b − a)/(2π), f(θ₁) = f(θ₂) = c, égalités du vrai ou faux en trois valeurs de a, simplification en trois valeurs, f(x + T) = f(x) et T minimale, bornes de l'ensemble image par balayage, racines) : 0 anomalie ; barème = 4 ; niveau jamais provisoire, constant dans chaque verdict ; regroupement reconnu 100 % des variantes visées, 0 pour vrai ou faux et cercle ; `?code=` 360 / 360 reproductibles. Écritures variées (`saisies.ts`, 60 cas : « -3pi/4 », « (3/4)π », « x = … », « -6π/8 » et « -0,75π » à reprendre, « −2,3562 » approchée, « cos⁻¹(−0,45) », « arccos », degrés au lieu de radians, mesure à 2π près hors de ]−π ; π]). Verdicts sur 5 000 tirages : même angle oui 51,0 %, quadrants 25,3 / 24,5 / 24,5 / 25,7 %, c > 0 51,3 / 50,6 / 48,8 % (sinus, cosinus, tangente), vrai 50,0 %, signe positif 51,1 %. Playwright (build de test, `parcours.cjs`, iPhone 13 clair dsf 3 et 1 280 px sombre, ouverture par `?code=` de chaque variante, passe « juste » et passe « fausse » — illisible sans tentative, réponses fausses jusqu'à la réponse révélée) : 56 / 56 parcours sans défaut (0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », NaN ni `.katex-error`). Documents réels (`docs.cjs` + `controle-docs.cjs`, cinq plans : évaluation 2 séries + aménagée + corrigé + grille, une et deux colonnes, calculatrice interdite / autorisée, deux exercices par variante pour les groupes ; feuille + aménagée, une et deux colonnes ; Word copie / corrigé / grille) : 28 HTML, 0 élément hors du cadre, 0 formule coupée ou tronquée, 0 `.katex-error` à 680 (impression) / 820 / 1 280 px ; 9 Word non vides. Figures relues (`figures.ts`) : noms des points dans le cercle quand ils frôlent un axe, étiquette de la droite loin des points. `]−π ; π]` écrit `\mathopen{]}…\mathclose{]}` (sinon « ] − π » espacé comme une soustraction) ; formules courtes des options et de l'énoncé de 56gen44 groupées `{…}` (« y = » et « −0,85 » se séparaient à 390 px).

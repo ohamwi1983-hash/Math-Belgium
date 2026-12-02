@@ -421,4 +421,9 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
   //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes.⟩
+  // 5e (6h), « Fonctions trigonométriques » : nouveaux générateurs 56gen43–56gen46 (chantier E1, 02/12/2026).
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen43', label: 'Degrés, radians et mesure principale (56gen43)', processus: 1 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen44', label: 'Repérer un angle par son sinus, son cosinus ou sa tangente (56gen44)', processus: 1 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'sinus-cosinus', generatorId: '56gen45', label: 'Angles associés (56gen45)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'tangente', generatorId: '56gen46', label: 'Caractéristiques de sin, cos et tan (56gen46)', processus: 1 },
 ]
