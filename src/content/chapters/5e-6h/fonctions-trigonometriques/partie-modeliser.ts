@@ -547,9 +547,24 @@ export const sectionsModeliser: ChapterSection[] = [
       //     2,86 ; 4,51 ; 6,78 ; 9,04 ; 10,69 m — la règle est exacte aux 2e, 3e et 4e heures-marée, un peu fausse aux
       //     1re et 5e ;
       //   • figure : courbe et ligne brisée des douzièmes (fig. 53 à refaire en `curvePlot`).⟩
-      // ⟨ateliers proposés (chantier G, À VALIDER par le professeur) : `regle-douziemes-widget` (marée sinusoïdale contre
-      //   ligne brisée, marnage et heures réglables) ; `onde-sonore-widget` (fréquence réglable, période, λ = 344·T,
-      //   son grave / aigu).⟩
+      {
+        kind: 'atelier',
+        tag: 'onde-sonore-widget',
+        label: 'Manipule toi-même : période, fréquence et longueur d’onde d’un son',
+        caption:
+          "Règle la fréquence $f$ et l'amplitude $A$ du son. Lis la période $T = \\dfrac{1}{f}$ sur la courbe. " +
+          "Lis la longueur d'onde $\\lambda = 344 \\cdot T$ sur la bande du dessous. " +
+          'Ajoute un 2e son : le plus aigu a la plus grande fréquence.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'regle-douziemes-widget',
+        label: 'Manipule toi-même : la règle des douzièmes',
+        caption:
+          'Avance heure-marée par heure-marée : la mer monte de 1, 2, 3, 3, 2 puis 1 douzième du marnage. ' +
+          'Compare la ligne brisée de la règle à la courbe du modèle sinusoïdal. ' +
+          'Change les heures et les hauteurs : la règle reste proche du modèle.',
+      },
       // ⟨cartes à poser (chantier E) : 56gen48 « Le son : période, fréquence et longueur d'onde » ; 56gen49 « Règle des
       //   douzièmes : hauteur de la marée » ; 56gen50 « Tension et courant alternatifs : lire un oscillogramme »
       //   (whereLabel « 48. … », « 49. … », « 50. … »).⟩

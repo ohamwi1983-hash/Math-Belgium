@@ -349,8 +349,17 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       //   • « À quoi ça sert ? » énergie solaire (exploration 4, p. 70) : puissance proportionnelle à la hauteur du
       //     soleil, sin(15°·k) d'heure en heure de 6 h à 18 h ; moyenne des 13 valeurs ≈ 0,584 kW (1 kW à midi) ;
       //     (la moyenne exacte sur la journée, 2/π ≈ 0,637 kW, demande une intégrale : ne pas l'écrire).⟩
-      // ⟨atelier à poser (chantier G) : `angles-associes-widget` (repris de la 4e, réglé en RADIANS par un attribut
-      //   additif `unite="rad"`, voir le plan) — « les quatre miroirs » en radians.⟩
+      {
+        // `angles-associes-widget` de la 4e, réglé en radians (`unite="rad"`) : l'élément `angles-associes-rad-widget`.
+        kind: 'atelier',
+        tag: 'angles-associes-rad-widget',
+        label: 'Manipule toi-même : les quatre miroirs, en radians',
+        caption:
+          "Fais varier $\\theta$ de $0$ à $\\dfrac{\\pi}{2}$ et choisis une famille. M′ est le reflet de M dans un miroir. " +
+          "Pour $\\pi - \\theta$, le miroir est l'axe vertical ; pour $-\\theta$, c'est l'axe horizontal. " +
+          "Pour $\\pi + \\theta$, c'est le centre O ; pour $\\dfrac{\\pi}{2} - \\theta$, la diagonale $y = x$. " +
+          'Les règles s’écrivent en direct, avec les valeurs exactes des angles remarquables.',
+      },
       // ⟨carte à poser (chantier E) : 56gen45 « Angles associés : sin(π − a), cos(π/2 + a)… » (whereLabel « 45. … »).⟩
       // ⟨fin-point sinus-cosinus⟩
     ],
@@ -406,9 +415,16 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       //   • `attention` : pas d'amplitude pour tan (elle n'a ni maximum ni minimum) ;
       //   • « Pourquoi la période est π et pas 2π ? » : M et son symétrique par rapport à O ont des sinus et cosinus
       //     opposés, donc le même quotient : tan(x + π) = tan x.⟩
-      // ⟨atelier à poser (chantier G) : `tangente-cercle-widget` — le point tourne, la droite (OM) coupe la tangente
-      //   en A ; tan x = ordonnée du point d'intersection, reportée sur le graphique ; asymptotes quand (OM) est
-      //   verticale.⟩
+      {
+        kind: 'atelier',
+        tag: 'tangente-cercle-widget',
+        label: 'Manipule toi-même : la tangente lue sur le cercle',
+        caption:
+          'Fais tourner M sur le cercle. La droite $(OM)$ coupe la tangente en A au point T. ' +
+          "L'ordonnée de T est $\\tan x$ : une ligne pointillée la reporte sur la courbe de tangente. " +
+          "Quand $(OM)$ devient verticale, il n'y a plus de point T : c'est une asymptote. " +
+          'Montre aussi M′ : même droite, même point T, donc $\\tan(x + \\pi) = \\tan x$.',
+      },
       // ⟨carte à poser (chantier E) : 56gen46 « Caractéristiques de sin, cos et tan » (whereLabel « 46. … »).⟩
       // ⟨fin-point tangente⟩
     ],
