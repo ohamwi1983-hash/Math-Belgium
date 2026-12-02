@@ -35,6 +35,8 @@ export interface ContexteEcranTrig<E> {
 interface Props<E> {
   titre: string;
   sousTitre: string;
+  /** Sur-titre (défaut : « 5e — Entraînement ») : copies 5e (6h) « 5e (6h) — Entraînement » (absent : rien ne change). */
+  eyebrow?: string;
   /** Nom du crochet de débogage (`window.__debug5gen50`…). */
   idDebug: string;
   catalogue: { id: string; label: string }[];
@@ -53,6 +55,12 @@ interface Props<E> {
   consigneGenerale: (e: E) => ReactNode;
   blocDonnees: (e: E, ecran: number, ecranClos: boolean, niveauAide: number) => ReactNode;
   rendreEcran: (ctx: ContexteEcranTrig<E>) => ReactNode;
+  /** Clic sur « Nouvel exercice » : si la fonction rend `true`, l'appli parente prend la main (5e (6h),
+   * `commun56/AppMixte56.tsx`) ; absent : rien ne change. */
+  auNouvelExercice?: () => boolean;
+  /** Variante choisie dans `SelecteurVarianteDev` : si la fonction rend `true`, l'appli parente prend la
+   * main (5e (6h), `AppMixte56`) ; absent : rien ne change. */
+  auChoixVariante?: (id: string) => boolean;
 }
 
 interface TransitionEnAttente {
@@ -102,6 +110,7 @@ export function CoqueTrig5e<E>(props: Props<E>) {
   function suivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
+      if (props.auNouvelExercice?.()) return;
       recommencer(props.genererLibre());
       return;
     }
@@ -133,10 +142,10 @@ export function CoqueTrig5e<E>(props: Props<E>) {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <p className="app-eyebrow">5e — Entraînement</p>
+        <p className="app-eyebrow">{props.eyebrow ?? "5e — Entraînement"}</p>
         <h1 className="app-title">{props.titre}</h1>
         <p className="app-subtitle">{props.sousTitre}</p>
-        <SelecteurVarianteDev options={props.catalogue} onGenerer={(id) => recommencer(props.genererVariante(id))} />
+        <SelecteurVarianteDev options={props.catalogue} onGenerer={(id) => (props.auChoixVariante?.(id) ? undefined : recommencer(props.genererVariante(id)))} />
       </header>
       <main className="card">
         <ProgressionPuces segments={segmentsDepuisHistorique(historique, total, !enAttente)} onSegmentClick={(i) => setFicheOuverte(i)} />

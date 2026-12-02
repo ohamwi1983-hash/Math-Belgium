@@ -426,6 +426,16 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
   //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes.⟩
+  // 5e (6h), « Fonctions trigonométriques » : copies enrichies 56gen29–56gen37 (chantier D1, 02/12/2026).
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'encadrer-pi', generatorId: '56gen29', label: 'Encadrer π comme Archimède (56gen29)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'arcs-secteurs', generatorId: '56gen30', label: 'Arcs et secteurs (56gen30)' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'polygones', generatorId: '56gen31', label: 'Polygones, arcs et secteurs (56gen31)' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'geometrie-cercle', generatorId: '56gen32', label: 'Problèmes de géométrie du cercle (56gen32)', processus: 3 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen33', label: 'Angles en radians sur le cercle (56gen33)', processus: 1 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'parametres', generatorId: '56gen34', label: "Paramètres d'une fonction sinusoïdale (56gen34)" },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'parametres', generatorId: '56gen35', label: 'Construire une sinusoïde point par point (56gen35)', processus: 2 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'lecture-graphique', generatorId: '56gen36', label: "Lecture graphique d'une sinusoïde (56gen36)" },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'lecture-graphique', generatorId: '56gen37', label: 'Associer formules et courbes (56gen37)', processus: 1 },
   // 5e (6h), « Fonctions trigonométriques » : nouveaux générateurs 56gen43–56gen46 (chantier E1, 02/12/2026).
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen43', label: 'Degrés, radians et mesure principale (56gen43)', processus: 1 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', generatorId: '56gen44', label: 'Repérer un angle par son sinus, son cosinus ou sa tangente (56gen44)', processus: 1 },

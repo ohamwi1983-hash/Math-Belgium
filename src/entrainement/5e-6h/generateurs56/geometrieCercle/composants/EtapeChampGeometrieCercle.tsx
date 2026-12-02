@@ -1,0 +1,106 @@
+// Copie 5e (6h) de `5e-4h/components5e/EtapeChampGeometrieCercle.tsx` (56gen32 ← 5gen12, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
+import { useState } from "react";
+import type { ExerciceGeometrieCercle } from "../../../../5e-4h/core5e/geometrieCercle.types";
+import type { PhaseGeometrieCercle } from "../../../../5e-4h/moteur5e/typesGeometrieCercle";
+import { blocDonneesLatex, consigneGenerale, consignePhase, labelPhase, texteAideNiveau1, texteAideNiveau2 } from "../ui/formatGeometrieCercle";
+import { Katex } from "../../../../5e-4h/components/Katex";
+import { ValidationEcran } from "../../../../components/ValidationEcran";
+import type { ValidationEtapeProps } from "../../../../components/ValidationEcran";
+import { BoutonAide } from "../../../../5e-4h/components5e/BoutonAide";
+import { GeometrieCercleSketch } from "./GeometrieCercleSketch";
+import { aidesGeometrieCercle, messageCibleEcranCercle } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
+import { AidesTrig, RetourSaisieTrig, estLisible, useTentativeLisible } from "../../../../5e-4h/components5e/RetourSaisieTrig";
+import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
+import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
+
+interface Props {
+  exercice: ExerciceGeometrieCercle;
+  phase: PhaseGeometrieCercle;
+  tentativesUtilisees: number;
+  tentativesMax: number;
+  niveauAide: number;
+  niveauAideMax: number;
+  onActiverAide: () => void;
+  onValider: (texte: string) => void;
+  /**
+   * Statut à 3 valeurs (correct/not_equivalent/parse_error) calculé côté PRÉSENTATION uniquement,
+   * pour différencier le message affiché après une tentative échouée (même motif que 5gen2, A.1) —
+   * jamais consommé par `etapeTentatives.ts`/le score, qui reste piloté par le booléen historique
+   * `onValider` déclenche côté moteur. Optionnel : un appelant qui ne le fournit pas garde le
+   * message générique historique.
+   */
+  diagnostiquer?: (texte: string) => StatutVerification;
+  /** Présent une fois l'écran terminé (bonne réponse, ou tentatives épuisées) — gèle le
+   * champ, remplace "Valider" par le bloc `ValidationEcran` (convention CLAUDE.md,
+   * "validation/invalidation avant de passer à l'écran suivant"). */
+  validation?: ValidationEtapeProps | null;
+}
+
+/**
+ * Écran UNIQUE, paramétré par la phase courante — les 25 écrans possibles (5 scénarios) réutilisent
+ * tous ce composant, chaque écran ayant EXACTEMENT la même forme (un champ texte libre, une cible
+ * numérique). `App5gen12.tsx` doit le rendre avec `key={phase}` (leçon retenue de 5gen6/5gen7/5gen8/
+ * 5gen10/5gen11 — sans cette clé, React réutilise la même instance entre deux phases et le champ
+ * `texte` local garde la réponse de l'écran précédent). Consigne générale + bloc de données
+ * redondants sur chaque écran (convention transversale de la plateforme).
+ */
+export function EtapeChampGeometrieCercle({ exercice, phase, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation}: Props) {
+  const [texte, setTexte] = useState("");
+  const saisie = useTentativeLisible<string>();
+  const montrerErreurs = tentativesUtilisees > 0;
+  // Champ rouge après une tentative incorrecte, ou sur une saisie illisible (non décomptée).
+  const champErronee = saisie.illisible || (montrerErreurs && !!diagnostiquer && diagnostiquer(texte) !== "correct");
+
+  /** Saisie illisible (parse_error) : signalée sans consommer de tentative. */
+  function valider() {
+    if (texte.trim() === "") return;
+    saisie.tenter(texte, estLisible(diagnostiquer?.(texte)), onValider);
+  }
+  /** Exemple de format HORS de l'espace des réponses possibles : un angle de 0,05 rad est
+   * inférieur au plus petit angle tiré (10°), une aire de 2345,6 dépasse la plus grande aire tirée. */
+  const placeholder = /^(conversionRad|angleTheta|angle1|angle2)$/.test(phase) ? "ex : 0,05" : "ex : 2345,6";
+
+  return (
+    <div>
+      <EnTeteExercice
+        consigneGenerale={consigneGenerale(exercice)}
+        blocDonnees={
+          <div className="equation-box equation-box-donnees">
+            {blocDonneesLatex(exercice).map((t, i) => (
+              <Katex key={i} expression={t} />
+            ))}
+          </div>
+        }
+      />
+      <GeometrieCercleSketch exercice={exercice} />
+      <p className="prompt-text">{consignePhase(exercice, phase)}</p>
+      <div className="field field-inline">
+        <label className="field-label field-label-minuscule">{labelPhase(phase)}</label>
+        <input
+          type="text"
+          className={`text-input${champErronee ? " is-erronee" : ""}`}
+          value={texte}
+          onChange={(e) => setTexte(e.target.value)}
+          placeholder={placeholder}
+        />
+      </div>
+      <AidesTrig niveauAide={niveauAide} aides={aidesGeometrieCercle(texteAideNiveau1(phase), texteAideNiveau2(exercice, phase))} />
+      {!validation && (
+        <>
+        <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
+        <button type="button" className="btn btn-primary" disabled={texte.trim() === ""} onClick={valider}>
+          Valider
+        </button>
+        <RetourSaisieTrig
+          illisible={saisie.illisible}
+          champ={/^(conversionRad|angleTheta|angle1|angle2)$/.test(phase) ? "angleRad" : "aire"}
+          tentativesUtilisees={tentativesUtilisees}
+          tentativesMax={tentativesMax}
+          cible={montrerErreurs && saisie.soumise ? messageCibleEcranCercle(exercice, phase, saisie.soumise) : null}
+        />
+        </>
+      )}
+      {validation && <ValidationEcran {...validation} />}
+    </div>
+  );
+}

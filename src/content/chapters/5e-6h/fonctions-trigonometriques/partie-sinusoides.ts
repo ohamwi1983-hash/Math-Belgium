@@ -222,7 +222,9 @@ export const sectionsSinusoides: ChapterSection[] = [
         description: [
           'Pars d\'une expression donnée. Identifie l\'amplitude, la pulsation ω, le ' +
             'déphasage φ, la période, la fréquence, le décalage horizontal Φ et le décalage ' +
-            'vertical.',
+            'vertical. ' +
+            'Autre version : la fonction est écrite comme dans le manuel, par exemple 3 sin(2(x + π/8)) − 1 ou sin(πx/2 − π/3). ' +
+            'Écris-la d\'abord sous la forme A sin(ωx + φ) + b.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 34. Paramètres d\'une fonction sinusoïdale »',
@@ -235,7 +237,8 @@ export const sectionsSinusoides: ChapterSection[] = [
           "Applique la méthode de construction pas à pas. Trouve A, b, T et Φ. " +
           "Place les cinq points d'une période à partir de Φ, sur un quadrillage gradué en fractions de π. " +
           "Si A < 0, le minimum vient d'abord. " +
-          "Prolonge ensuite la courbe en répétant le motif à chaque période.",
+          "Prolonge ensuite la courbe en répétant le motif à chaque période. " +
+          "Tu construis aussi des cosinus A cos(ωx + φ) + b, qui partent d'un extremum, et des courbes de période 4, 12 ou 24.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 35. Construire une sinusoïde point par point »',
@@ -380,7 +383,8 @@ export const sectionsSinusoides: ChapterSection[] = [
         generatorId: '56gen36',
         description: [
           "Retrouve l'amplitude, la période et la pulsation ω d'une fonction sinusoïdale. Retrouve aussi le déphasage φ, le décalage horizontal Φ et le décalage vertical. " +
-          "Tu pars directement de son graphique, sans formule de départ.",
+          "Tu pars directement de son graphique, sans formule de départ. " +
+          "Tu lis aussi des courbes de période 2π/3 ou π/2, et l'oscillogramme d'une tension (ms et V par division).",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 36. Paramètres — lecture graphique »',
@@ -392,7 +396,8 @@ export const sectionsSinusoides: ChapterSection[] = [
         description: [
           "Quatre expressions A sin(ωx + φ) + b et leurs quatre courbes sont données dans le désordre. " +
           "Retrouve l'expression de chaque courbe : lis la ligne moyenne, l'amplitude, la période et le décalage. " +
-          "Pièges : φ n'est pas le décalage, A < 0 retourne la courbe, ω n'est pas la période.",
+          "Pièges : φ n'est pas le décalage, A < 0 retourne la courbe, ω n'est pas la période. " +
+          "Autre version : six expressions pour quatre courbes. Avec les angles associés, certaines expressions ont la même courbe.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 37. Associer formules et courbes »',
