@@ -13,6 +13,15 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
  */
 const PI = Math.PI
 
+/** Polygone d'un secteur (centre, puis points de l'arc de `deDeg` à `aDeg`) — zone teintée d'un `vectorPlane`. */
+const secteurPolygone = (cx: number, cy: number, r: number, deDeg: number, aDeg: number) => [
+  { x: cx, y: cy },
+  ...Array.from({ length: 41 }, (_, i) => {
+    const t = ((deDeg + ((aDeg - deDeg) * i) / 40) * PI) / 180
+    return { x: cx + r * Math.cos(t), y: cy + r * Math.sin(t) }
+  }),
+]
+
 export const sectionsArcs: ChapterSection[] = [
   // ═══════════════════════════════════════════════════════════════════════════════════════════
   // Point 1 — copie de la PREMIÈRE moitié du point 1 de la 4h (« Comment encadrer le nombre π ? »).
@@ -26,10 +35,20 @@ export const sectionsArcs: ChapterSection[] = [
     partie: 'Arcs, secteurs et aires',
     essentiel: [
       'Archimède encadre π entre deux polygones réguliers à n côtés : $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$, avec $\\alpha = 180°/n$.',
+      "À chaque étape, on double le nombre de côtés : l'angle α est alors divisé par 2. " +
+      "L'encadrement se resserre : à 96 côtés, $3{,}14103 < \\pi < 3{,}14271$.",
     ],
-    // ⟨à rédiger (R) : `essentiel` (2e phrase : « on double le nombre de côtés, α est divisé par 2 ») ;
-    //   `enTroisPhrases` (3 phrases) ; 2 à 4 `cartes` (p. ex. « hexagone : 6 sin 30° = 3 et 6 tan 30° = 2√3 ≈ 3,464 »,
-    //   « à 96 côtés : 3,14103… < π < 3,14271… », « pourquoi α = 180°/n ? »).⟩
+    enTroisPhrases: [
+      'Archimède coince le cercle entre deux polygones réguliers pour encadrer π.',
+      'Avec $n$ côtés et $\\alpha = \\dfrac{180^\\circ}{n}$, on a $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$.',
+      "Quand on double le nombre de côtés, α est divisé par 2 et l'encadrement se resserre.",
+    ],
+    cartes: [
+      { question: 'Hexagone régulier ($n = 6$) : quel encadrement de π obtiens-tu ?', reponse: '$6\\sin 30^\\circ = 3$ et $6\\tan 30^\\circ = 2\\sqrt{3} \\approx 3{,}464$, donc $3 \\leq \\pi \\leq 3{,}464$.' },
+      { question: 'Pourquoi $\\alpha = \\dfrac{180^\\circ}{n}$ ?', reponse: "Chaque côté est vu du centre sous un angle de $\\dfrac{360^\\circ}{n}$. L'angle α en est la moitié." },
+      { question: 'Que devient α quand on passe de 12 à 24 côtés ?', reponse: 'Il est divisé par 2 : de $15^\\circ$, il passe à $7{,}5^\\circ$.' },
+      { question: 'À 96 côtés, quel encadrement de π obtient-on ?', reponse: '$3{,}14103 < \\pi < 3{,}14271$. Archimède a écrit $3 + \\dfrac{10}{71} < \\pi < 3 + \\dfrac{1}{7}$.' },
+    ],
     blocks: [
       { kind: 'video', title: 'Arcs et secteurs (1/3) : encadrer π avec Archimède', youtubeId: 'PDFxI__g9nI' },
       { kind: 'subheading', text: 'Comment encadrer le nombre π ?' },
@@ -123,12 +142,22 @@ export const sectionsArcs: ChapterSection[] = [
           "Et plus l'encadrement de π se resserre :",
       },
       {
+        kind: 'para',
+        text:
+          "À chaque étape, on **double** le nombre de côtés. " +
+          "L'angle α est alors divisé par 2. " +
+          "Un tableur fait ce travail très vite : une ligne par doublement. " +
+          "Dans le tableau ci-dessous, les nombres sont coupés après la cinquième décimale.",
+      },
+      {
         kind: 'featureTable',
         headers: ['n côtés', 'α = 180°/n', 'minorant n·sin α', 'majorant n·tan α'],
         rows: [
-          ['6', '30°', '3,000', '3,464'],
-          ['12', '15°', '3,106', '3,215'],
-          ['96', '1,875°', '3,141', '3,143'],
+          ['6', '30°', '3', '3,46410…'],
+          ['12', '15°', '3,10582…', '3,21539…'],
+          ['24', '7,5°', '3,13262…', '3,15965…'],
+          ['48', '3,75°', '3,13935…', '3,14608…'],
+          ['96', '1,875°', '3,14103…', '3,14271…'],
         ],
       },
       {
@@ -139,6 +168,21 @@ export const sectionsArcs: ChapterSection[] = [
           "Il a obtenu l'encadrement historique $3 + \\frac{10}{71} < \\pi < 3 + \\frac{1}{7}$. " +
           "Cela fait environ $3{,}1408 < \\pi < 3{,}1429$. " +
           "Un résultat trouvé sans aucune calculatrice, juste avec de la géométrie !",
+      },
+      {
+        kind: 'historique',
+        titre: 'Des cordes aux demi-cordes : la naissance du mot « sinus »',
+        text:
+          "Le mot **trigonométrie** apparaît en 1595, chez l'Allemand Pitiscus. " +
+          "En grec, trigonos veut dire « triangle » et metron veut dire « mesure ». " +
+          "Pourtant, au début, on ne l'étudiait pas dans les triangles, mais dans le cercle, pour l'astronomie. " +
+          "Les astronomes grecs reliaient un angle au centre à la longueur de sa corde. " +
+          "Les astronomes indiens ont préféré la **demi-corde**. " +
+          "Pour un angle α, c'est la moitié de la corde de l'angle 2α. " +
+          "Dans un cercle de rayon 1, elle vaut exactement $\\sin\\alpha$. " +
+          "Vers l'an 500, l'Indien Aryabhata dresse la première table de demi-cordes. " +
+          "Son nom indien est traduit en arabe, puis en latin par le mot sinus. " +
+          "C'est le sinus que tu utilises aujourd'hui.",
       },
       {
         kind: 'atelier',
@@ -163,14 +207,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 29. Encadrer π comme Archimède »',
       },
-      // ⟨à rédiger (R) — d'après la synthèse 1 (p. 77) et l'exploration 1 (p. 68) :
-      //   • tableau n / α / n sin α / n tan α COMPLÉTÉ jusqu'à n = 96 (6 ; 12 ; 24 ; 48 ; 96) — valeurs recalculées :
-      //     n = 12 : 3,10583 < π < 3,21539 ; n = 96 : 3,14103 < π < 3,14271 (le manuel est juste) ;
-      //   • « tableur » (exploration 1 c) : une ligne par doublement, α divisé par 2 — une phrase et le tableau suffisent ;
-      //   • l'encadrement d'Archimède 3 + 10/71 < π < 3 + 1/7, soit 3,14084… < π < 3,14285… (déjà au cours 4h, garder) ;
-      //   • « Le sais-tu ? » court sur l'introduction historique du manuel (p. 66–67) : le mot « trigonométrie »
-      //     (Pitiscus, 1595), les cordes d'Hipparque, les demi-cordes indiennes (Aryabhata) → « sinus ». Le bloc
-      //     `historique` d'Hipparque est déjà au point 5 (copié de la 4h) : ne pas le dupliquer.⟩
       // ⟨fin-point encadrer-pi⟩
     ],
   },
@@ -185,12 +221,14 @@ export const sectionsArcs: ChapterSection[] = [
     titreCourt: 'Arcs et secteurs',
     partie: 'Arcs, secteurs et aires',
     essentiel: [
+      "La longueur d'un arc et l'aire d'un secteur sont proportionnelles à l'angle au centre. " +
+      "En degrés : $s = \\dfrac{\\alpha}{360^\\circ} \\times 2\\pi r$ et $A = \\dfrac{\\alpha}{360^\\circ} \\times \\pi r^2$.",
       "Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon. 360° valent $2\\pi$ radians. " +
       "$\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.",
       'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$ : θ toujours en **radians**.',
     ],
     enTroisPhrases: [
-      'On mesure les angles en radians pour calculer des arcs et des aires de secteurs.',
+      "On calcule la longueur d'un arc et l'aire d'un secteur, en degrés puis en radians.",
       'On a $360^{\\circ} = 2\\pi$ radians ; pour convertir, multiplie les degrés par $\\dfrac{\\pi}{180}$.',
       'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$, avec $\\theta$ toujours en **radians**.',
     ],
@@ -202,14 +240,61 @@ export const sectionsArcs: ChapterSection[] = [
     ],
     blocks: [
       { kind: 'video', title: 'Arcs et secteurs (2/3) : le radian, longueur d\'arc et aire d\'un secteur', youtubeId: 't1kbJB41t6I' },
-      // ⟨à rédiger (R) — AVANT le radian, d'après la synthèse 2 (p. 78) et l'exploration 2 a–f (p. 68–69) :
-      //   • `definition` : arc de cercle (portion de cercle entre deux points ; le plus petit des deux arcs se note AB
-      //     avec un arc au-dessus), secteur circulaire (portion de disque limitée par deux rayons) ;
-      //   • la longueur d'un arc et l'aire d'un secteur sont PROPORTIONNELLES à l'angle au centre :
-      //     l = (α°/360°)·2πr = (α°/180°)·πr et A = (θ°/360°)·πr² ; exemple du manuel 40° : l = 2πr/9, A = πr²/9 ;
-      //   • cercle de rayon 1 partagé en n = 2, 3, 4, 6 arcs égaux (π ; 2π/3 ; π/2 ; π/3), puis rayon 3, 5, r
-      //     (exploration 2 a–b) — un petit `featureTable` suffit ;
-      //   • transition : « en radians, ces deux formules deviennent beaucoup plus simples » → le texte copié qui suit.⟩
+      { kind: 'subheading', text: "D'abord en degrés : arcs et secteurs" },
+      {
+        kind: 'definition',
+        label: 'Définitions — arc de cercle et secteur circulaire',
+        items: [
+          "Un **arc de cercle** est un morceau du cercle, compris entre deux de ses points A et B. " +
+          "Deux points découpent toujours deux arcs. " +
+          "Le plus petit des deux s'appelle l'arc AB. " +
+          "On l'écrit souvent AB avec un petit arc au-dessus des deux lettres.",
+          "Un **secteur circulaire** est un morceau du disque, limité par deux rayons et l'arc qui les relie. " +
+          "Il a la forme d'une part de pizza.",
+          "L'**angle au centre** de l'arc ou du secteur est l'angle formé par les deux rayons, au centre du cercle.",
+        ],
+      },
+      {
+        kind: 'para',
+        text:
+          "Si l'angle au centre double, l'arc devient deux fois plus long. " +
+          "La longueur d'un arc est donc **proportionnelle** à son angle au centre. " +
+          "Le tour complet mesure $360^\\circ$ et sa longueur vaut $2\\pi r$. " +
+          "Un arc d'angle $\\alpha$ en degrés est donc la fraction $\\dfrac{\\alpha}{360^\\circ}$ du cercle : " +
+          "$s = \\dfrac{\\alpha}{360^\\circ} \\times 2\\pi r$. " +
+          "C'est pareil pour l'aire du secteur, avec l'aire $\\pi r^2$ du disque : " +
+          "$A = \\dfrac{\\alpha}{360^\\circ} \\times \\pi r^2$.",
+      },
+      {
+        kind: 'exemple',
+        badge: 'arc et secteur de 40°',
+        formula: "Un cercle a un rayon $r$. Calcule la longueur de l'arc et l'aire du secteur d'angle au centre $40^\\circ$.",
+        steps: [
+          { tag: 'fraction du cercle', text: '$\\dfrac{40^\\circ}{360^\\circ} = \\dfrac{1}{9}$ : le secteur est un neuvième du disque.' },
+          { tag: "longueur de l'arc", text: '$s = \\dfrac{1}{9} \\times 2\\pi r = \\dfrac{2\\pi r}{9}$' },
+        ],
+        result: { tag: 'aire du secteur', text: '$A = \\dfrac{1}{9} \\times \\pi r^2 = \\dfrac{\\pi r^2}{9}$' },
+      },
+      {
+        kind: 'featureTable',
+        caption:
+          "Un cercle de rayon r partagé en n arcs égaux. " +
+          "Pour r = 1, remplace simplement r par 1.",
+        headers: ['n arcs égaux', 'angle au centre', "longueur d'un arc", "aire d'un secteur"],
+        rows: [
+          ['2', '$180^\\circ$', '$\\pi r$', '$\\dfrac{\\pi r^2}{2}$'],
+          ['3', '$120^\\circ$', '$\\dfrac{2\\pi r}{3}$', '$\\dfrac{\\pi r^2}{3}$'],
+          ['4', '$90^\\circ$', '$\\dfrac{\\pi r}{2}$', '$\\dfrac{\\pi r^2}{4}$'],
+          ['6', '$60^\\circ$', '$\\dfrac{\\pi r}{3}$', '$\\dfrac{\\pi r^2}{6}$'],
+        ],
+      },
+      {
+        kind: 'para',
+        text:
+          "En degrés, ces deux formules traînent toujours le nombre 360. " +
+          "Avec une autre unité d'angle, le radian, elles deviennent beaucoup plus simples.",
+      },
+      { kind: 'subheading', text: 'Ensuite en radians : des formules plus simples' },
       {
         kind: 'intuition',
         label: 'Pourquoi ne pas garder les degrés ?',
@@ -341,6 +426,44 @@ export const sectionsArcs: ChapterSection[] = [
         text: 'Apprends ces six correspondances degré/radian par cœur : elles reviennent dans presque tous les exercices.',
       },
       {
+        kind: 'exemple',
+        badge: 'même secteur, en degrés puis en radians',
+        formula:
+          "Un disque a un rayon de 20 cm. " +
+          "Calcule l'aire du secteur d'angle au centre $83^\\circ$. " +
+          "Calcule ensuite l'aire du secteur d'angle au centre $0{,}62$ rad.",
+        steps: [
+          { tag: 'angle en degrés — fraction du disque', text: '$A = \\dfrac{83^\\circ}{360^\\circ} \\times \\pi \\times 20^2 \\approx 289{,}72$ cm²' },
+          { tag: 'contrôle en radians — 83° ≈ 1,4486 rad', text: '$A = \\dfrac{1}{2} \\times 20^2 \\times 1{,}4486 \\approx 289{,}72$ cm² : même résultat' },
+        ],
+        result: { tag: 'angle en radians — A = ½r²θ', text: '$A = \\dfrac{1}{2} \\times 20^2 \\times 0{,}62 = 124$ cm²' },
+      },
+      {
+        kind: 'exemple',
+        badge: "retrouver le rayon à partir de l'arc",
+        formula:
+          "Dans un cercle, un angle au centre de $23^\\circ$ intercepte un arc de 8 cm. " +
+          "Calcule le rayon. " +
+          "Même question si l'angle au centre mesure $0{,}8$ rad.",
+        steps: [
+          { tag: 'conversion en radians', text: '$\\theta = 23 \\times \\dfrac{\\pi}{180} \\approx 0{,}4014$ rad' },
+          { tag: 'rayon — r = s⁄θ', text: '$r = \\dfrac{8}{0{,}4014} \\approx 19{,}93$ cm' },
+        ],
+        result: { tag: 'angle de 0,8 rad', text: '$r = \\dfrac{8}{0{,}8} = 10$ cm' },
+      },
+      {
+        kind: 'attention',
+        label: "Attention — angle au centre ou angle inscrit ?",
+        text:
+          "Les formules de ce point utilisent l'**angle au centre** : son sommet est le centre du cercle. " +
+          "Un **angle inscrit** a son sommet sur le cercle. " +
+          "S'il intercepte le même arc, il vaut la moitié de l'angle au centre (vu en 3e). " +
+          "Exemple : un arc de 5,2 cm sur un cercle de rayon 18 cm. " +
+          "L'angle au centre vaut $\\dfrac{5{,}2}{18} \\approx 0{,}2889$ rad, soit environ $16{,}55^\\circ$. " +
+          "Un angle inscrit qui intercepte cet arc vaut environ $0{,}1444$ rad, soit $8{,}28^\\circ$. " +
+          "Lis donc bien de quel angle parle l'énoncé.",
+      },
+      {
         kind: 'entrainement',
         title: 'Arcs et secteurs',
         generatorId: '56gen30',
@@ -352,12 +475,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 30. Arcs et secteurs »',
       },
-      // ⟨à rédiger (R) — exercice 6 du manuel (p. 93) comme exemples ou cartes « À toi » (valeurs recalculées) :
-      //   36° et r = 15 cm : l = 3π ≈ 9,42 cm, A = 22,5π ≈ 70,69 cm² ; 62° et r = 25 cm : l ≈ 27,05 cm (0,22 rad : 5,5 cm) ;
-      //   23° interceptant 8 cm : r ≈ 19,93 cm (0,8 rad : 10 cm) ; 83° et r = 20 cm : A ≈ 289,72 cm² (0,62 rad : 124 cm²).
-      //   ⚠ exercice 6 d : le manuel dit « angle INSCRIT » interceptant 5,2 cm sur un cercle de 18 cm — angle au centre
-      //   0,2889 rad ≈ 16,55°, angle inscrit = la moitié, 0,1444 rad ≈ 8,28° : écrire « angle au centre » (ou traiter
-      //   les deux), jamais l'ambiguïté du manuel.⟩
       // ⟨fin-point arcs-secteurs⟩
     ],
   },
@@ -383,6 +500,7 @@ export const sectionsArcs: ChapterSection[] = [
       { question: 'Angle au centre d\'un côté d\'un hexagone régulier inscrit ?', reponse: '$\\dfrac{2\\pi}{6} = \\dfrac{\\pi}{3}$.' },
       { question: 'Octogone régulier inscrit : angle du secteur qui couvre 3 côtés ?', reponse: '$3 \\times \\dfrac{2\\pi}{8} = \\dfrac{3\\pi}{4}$, et non $\\dfrac{2\\pi}{8}$.' },
       { question: 'Hexagone inscrit, r = 4 cm : aire du segment entre [AB] et l\'arc AB ?', reponse: 'Secteur moins triangle équilatéral : $\\dfrac{8\\pi}{3} - 4\\sqrt{3} \\approx 1{,}45$ cm².' },
+      { question: 'Décagone régulier inscrit, rayon 1, A et B voisins : arc AB et aire du secteur AOB ?', reponse: '$\\theta = \\dfrac{2\\pi}{10} = \\dfrac{\\pi}{5}$, donc arc $\\dfrac{\\pi}{5} \\approx 0{,}63$ et aire $\\dfrac{1}{2} \\times 1^2 \\times \\dfrac{\\pi}{5} = \\dfrac{\\pi}{10} \\approx 0{,}31$.' },
     ],
     blocks: [
       { kind: 'video', title: 'Polygones, arcs et secteurs : figures composées', youtubeId: 'h-q_G5tDJ-0' },
@@ -547,6 +665,21 @@ export const sectionsArcs: ChapterSection[] = [
         domaines: ['Biologie', 'Ingénierie'],
       },
       {
+        kind: 'exemple',
+        badge: 'octogone inscrit — arcs nommés par leurs sommets',
+        formula:
+          "Un octogone régulier ABCDEFGH est inscrit dans un cercle de centre O et de rayon 2. " +
+          "Ses sommets se suivent dans cet ordre. " +
+          "Calcule les longueurs des arcs AB, AD et EG, puis l'aire du secteur AOB.",
+        steps: [
+          { tag: 'angle au centre d\'un côté — θ = 2π⁄n avec n = 8', text: '$\\theta = \\dfrac{2\\pi}{8} = \\dfrac{\\pi}{4}$' },
+          { tag: 'arc AB : 1 côté — s = rθ', text: '$s = 2 \\times \\dfrac{\\pi}{4} = \\dfrac{\\pi}{2} \\approx 1{,}57$' },
+          { tag: 'arc AD : 3 côtés (AB, BC, CD)', text: '$s = 2 \\times 3 \\times \\dfrac{\\pi}{4} = \\dfrac{3\\pi}{2} \\approx 4{,}71$' },
+          { tag: 'arc EG : 2 côtés (EF, FG)', text: '$s = 2 \\times 2 \\times \\dfrac{\\pi}{4} = \\pi \\approx 3{,}14$' },
+        ],
+        result: { tag: 'aire du secteur AOB — A = ½r²θ', text: '$A = \\dfrac{1}{2} \\times 2^2 \\times \\dfrac{\\pi}{4} = \\dfrac{\\pi}{2} \\approx 1{,}57$' },
+      },
+      {
         kind: 'entrainement',
         title: 'Polygones, arcs et secteurs',
         generatorId: '56gen31',
@@ -558,9 +691,6 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 31. Polygones, arcs et secteurs »',
       },
-      // ⟨à rédiger (R) — exercice 5 du manuel (p. 92), en exemple court ou carte « À toi » (valeurs recalculées) :
-      //   octogone régulier inscrit dans un cercle de rayon 2 : arcs AB = π/2, AD = 3π/2, EG = π ; aire du secteur
-      //   AOB = π/2 ; décagone dans un cercle de rayon 1 : arc AB = π/5 ≈ 0,628, aire du secteur AOB = π/10 ≈ 0,314.⟩
       // ⟨fin-point polygones⟩
     ],
   },
@@ -902,6 +1032,170 @@ export const sectionsArcs: ChapterSection[] = [
           "Son titre latin est De scientia stellarum (« De la science des étoiles », page de titre ci-contre). " +
           "Il fait entrer la trigonométrie moderne dans les universités d'Europe de l'Ouest. Elle est fondée sur le sinus plutôt que sur la corde.",
       },
+      { kind: 'subheading', text: "D'autres problèmes : un balai plus long, un terrain de jeu, un morceau de plat" },
+      {
+        kind: 'exemple',
+        badge: "essuie-glace — le balai ne part pas du pivot",
+        formula:
+          "Un balai d'essuie-glace mesure 57 cm. " +
+          "Il commence à 25 cm du pivot et tourne d'un angle de $105^\\circ$. " +
+          "Calcule l'aire de la zone balayée.",
+        steps: [
+          { tag: 'rayons — le balai finit à 25 + 57 cm du pivot', text: '$r_1 = 25 + 57 = 82$ cm et $r_2 = 25$ cm' },
+          { tag: 'conversion en radians', text: '$\\theta = 105 \\times \\dfrac{\\pi}{180} = \\dfrac{7\\pi}{12}$' },
+          { tag: 'grand secteur moins petit secteur', text: '$A = \\dfrac{1}{2} \\times \\dfrac{7\\pi}{12} \\times (82^2 - 25^2) = \\dfrac{1}{2} \\times \\dfrac{7\\pi}{12} \\times 6099$' },
+        ],
+        result: { tag: 'aire balayée', text: '$A \\approx 5588{,}50$ cm²' },
+      },
+      {
+        kind: 'exemple',
+        badge: 'terrain de jeu — le projet convient-il ?',
+        formula:
+          "Une zone de jeu doit mesurer au moins 2,5 ares. " +
+          "Le projet propose le secteur grisé de la figure, de centre O. " +
+          "Le triangle LPO est rectangle en P, avec $|LH| = 4{,}5$ m et $|HO| = 8$ m. " +
+          "La figure est symétrique. " +
+          "Ce projet convient-il ?",
+        steps: [
+          { tag: 'hauteur [PH] du triangle LPO, rectangle en P', text: '$|PH|^2 = |LH| \\cdot |HO| = 4{,}5 \\times 8 = 36$, donc $|PH| = 6$ m' },
+          { tag: 'rayon — Pythagore dans le triangle OHP', text: '$r = |OP| = \\sqrt{8^2 + 6^2} = 10$ m' },
+          { tag: 'angle au centre', text: '$\\tan(\\widehat{POH}) = \\dfrac{6}{8}$, donc $\\widehat{POH} \\approx 36{,}87^\\circ$ et $\\theta \\approx 180^\\circ - 2 \\times 36{,}87^\\circ = 106{,}26^\\circ \\approx 1{,}8546$ rad' },
+          { tag: 'aire du secteur — A = ½r²θ', text: '$A \\approx \\dfrac{1}{2} \\times 10^2 \\times 1{,}8546 \\approx 92{,}73$ m²' },
+        ],
+        result: { tag: 'verdict — 2,5 ares = 250 m²', text: '$92{,}73 < 250$ : le projet ne convient pas.' },
+        // Base de L(−12,5 ; 0) à R(12,5 ; 0), O au milieu ; P(−8 ; 6) et Q(8 ; 6) au-dessus de H(−8 ; 0) et K(8 ; 0).
+        // (PL) ⟂ (PO) : (−4,5 ; −6)·(8 ; −6) = 0. Rayon 10, arc de 36,87° à 143,13°. Domaine isotrope 28 × 26,25.
+        illustration: {
+          kind: 'vectorPlane',
+          xMin: -14, xMax: 14, yMin: -7, yMax: 19.25,
+          showAxes: false,
+          regions: [{ polygon: secteurPolygone(0, 0, 10, 36.87, 143.13), tone: 'accent' }],
+          curves: [{ fn: (x) => Math.sqrt(Math.max(0, 100 - x * x)), tone: 'accent', xMin: -8, xMax: 8 }],
+          vectors: [
+            { from: { x: -12.5, y: 0 }, to: { x: 12.5, y: 0 }, tone: 'ink', arrow: false },
+            { from: { x: -12.5, y: 0 }, to: { x: -8, y: 6 }, tone: 'ink', arrow: false },
+            { from: { x: 12.5, y: 0 }, to: { x: 8, y: 6 }, tone: 'ink', arrow: false },
+            { from: { x: 0, y: 0 }, to: { x: -8, y: 6 }, tone: 'accent', arrow: false },
+            { from: { x: 0, y: 0 }, to: { x: 8, y: 6 }, tone: 'accent', arrow: false },
+            { from: { x: -8, y: 6 }, to: { x: -8, y: 0 }, tone: 'faint', dashed: true, arrow: false },
+            { from: { x: 8, y: 6 }, to: { x: 8, y: 0 }, tone: 'faint', dashed: true, arrow: false },
+          ],
+          angleArcs: [{ cx: 0, cy: 0, fromDeg: 36.87, toDeg: 143.13, radiusPx: 16, label: 'θ', tone: 'accent' }],
+          rightAngleMarkers: [
+            { vertex: { x: -8, y: 0 }, arm1: { x: -8, y: 6 }, arm2: { x: 0, y: 0 } },
+            { vertex: { x: 8, y: 0 }, arm1: { x: 8, y: 6 }, arm2: { x: 0, y: 0 } },
+            { vertex: { x: -8, y: 6 }, arm1: { x: -12.5, y: 0 }, arm2: { x: 0, y: 0 } },
+            { vertex: { x: 8, y: 6 }, arm1: { x: 12.5, y: 0 }, arm2: { x: 0, y: 0 } },
+          ],
+          points: [
+            { x: -12.5, y: 0, label: 'L', tone: 'ink', labelPos: 'left' },
+            { x: 12.5, y: 0, label: 'R', tone: 'ink', labelPos: 'right' },
+            { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+            { x: -8, y: 0, label: 'H', tone: 'ink', labelPos: 'below' },
+            { x: 8, y: 0, label: 'K', tone: 'ink', labelPos: 'below' },
+            { x: -8, y: 6, label: 'P', tone: 'ink', labelPos: 'left' },
+            { x: 8, y: 6, label: 'Q', tone: 'ink', labelPos: 'right' },
+            { x: -10.25, y: -2.2, label: '4,5 m', tone: 'ink', node: false, labelPos: 'below' },
+            { x: -4, y: -2.2, label: '8 m', tone: 'ink', node: false, labelPos: 'below' },
+            { x: 4, y: -2.2, label: '8 m', tone: 'ink', node: false, labelPos: 'below' },
+            { x: 10.25, y: -2.2, label: '4,5 m', tone: 'ink', node: false, labelPos: 'below' },
+            { x: 0, y: 11, label: 'zone de jeu', tone: 'accent', node: false, labelPos: 'above' },
+          ],
+          caption:
+            "la zone de jeu est le secteur de centre O limité par les rayons [OP] et [OQ]. " +
+            "Les côtés [LP] et [OP] sont perpendiculaires, comme [RQ] et [OQ].",
+        },
+      },
+      {
+        kind: 'exempleLibre',
+        label: "Deux calculs d'aire, au centième près",
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              "**Un segment.** Un disque a un rayon de 15 cm. " +
+              "Une corde de 20 cm le coupe en deux parties. " +
+              "On cherche l'aire de la plus petite.",
+          },
+          {
+            kind: 'para',
+            text:
+              "$\\cos\\theta = 1 - \\dfrac{20^2}{2 \\times 15^2} = \\dfrac{1}{9}$, donc $\\theta \\approx 1{,}4595$ rad. " +
+              "Puis $A_{segment} = \\dfrac{1}{2} \\times 15^2 \\times (1{,}4595 - \\sin\\theta) \\approx 52{,}39$ cm².",
+          },
+          {
+            kind: 'para',
+            text:
+              "**Une lentille.** Deux disques de rayons 10 cm et 8 cm se coupent. " +
+              "Leur corde commune mesure 5 cm. " +
+              "Leurs centres sont de part et d'autre de la corde. " +
+              "Chaque disque donne un segment.",
+          },
+          {
+            kind: 'para',
+            text:
+              "Grand disque : $\\cos\\theta_1 = 1 - \\dfrac{5^2}{2 \\times 10^2} = 0{,}875$, donc $\\theta_1 \\approx 0{,}5054$ rad et $A_{seg,1} \\approx 1{,}06$ cm².",
+          },
+          {
+            kind: 'para',
+            text:
+              "Petit disque : $\\cos\\theta_2 = 1 - \\dfrac{5^2}{2 \\times 8^2} \\approx 0{,}8047$, donc $\\theta_2 \\approx 0{,}6356$ rad et $A_{seg,2} \\approx 1{,}34$ cm².",
+          },
+          {
+            kind: 'para',
+            text: 'La lentille mesure environ $1{,}06 + 1{,}34 = 2{,}40$ cm².',
+          },
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'fragment de plat — retrouver le rayon',
+        formula:
+          "Un artisan trouve un morceau de plat rond. " +
+          "Son bord droit est une corde de 24 cm. " +
+          "Le bord arrondi monte à 4 cm au-dessus de cette corde : on appelle cette hauteur la **flèche**. " +
+          "Calcule le rayon du plat, puis le périmètre du morceau.",
+        steps: [
+          { tag: 'Pythagore dans le triangle OMA (M milieu de la corde)', text: '$|OA| = r$, $|AM| = 12$ et $|OM| = r - 4$, donc $r^2 = 12^2 + (r - 4)^2$' },
+          { tag: 'rayon', text: '$r^2 = 144 + r^2 - 8r + 16 \\iff 8r = 160 \\iff r = 20$ cm' },
+          { tag: "angle au centre — loi des cosinus « à l'envers »", text: '$\\cos\\theta = 1 - \\dfrac{24^2}{2 \\times 20^2} = 0{,}28$, donc $\\theta \\approx 1{,}2870$ rad' },
+          { tag: "longueur de l'arc — s = rθ", text: '$s \\approx 20 \\times 1{,}2870 \\approx 25{,}74$ cm' },
+        ],
+        result: { tag: "périmètre — corde + arc", text: '$P \\approx 24 + 25{,}74 = 49{,}74$ cm' },
+        // Cercle de centre O(0 ; 0), rayon 20 : corde y = 16 de A(12 ; 16) à B(−12 ; 16), M(0 ; 16), sommet (0 ; 20).
+        // Angles de A et B : 53,13° et 126,87°. Domaine isotrope 32 × 30.
+        illustration: {
+          kind: 'vectorPlane',
+          xMin: -16, xMax: 16, yMin: -4, yMax: 26,
+          showAxes: false,
+          regions: [{ polygon: secteurPolygone(0, 0, 20, 53.13, 126.87).slice(1), tone: 'accent' }],
+          curves: [{ fn: (x) => Math.sqrt(Math.max(0, 400 - x * x)), tone: 'accent', xMin: -12, xMax: 12 }],
+          vectors: [
+            { from: { x: -12, y: 16 }, to: { x: 12, y: 16 }, tone: 'ink', arrow: false },
+            { from: { x: 0, y: 16 }, to: { x: 0, y: 20 }, tone: 'good', arrow: false },
+            { from: { x: 0, y: 0 }, to: { x: 12, y: 16 }, tone: 'faint', dashed: true, arrow: false },
+            { from: { x: 0, y: 0 }, to: { x: -12, y: 16 }, tone: 'faint', dashed: true, arrow: false },
+            { from: { x: 0, y: 0 }, to: { x: 0, y: 16 }, tone: 'faint', dashed: true, arrow: false },
+          ],
+          angleArcs: [{ cx: 0, cy: 0, fromDeg: 53.13, toDeg: 126.87, radiusPx: 20, tone: 'accent' }],
+          rightAngleMarkers: [{ vertex: { x: 0, y: 16 }, arm1: { x: -12, y: 16 }, arm2: { x: 0, y: 0 } }],
+          points: [
+            { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+            { x: 12, y: 16, label: 'A', tone: 'ink', labelPos: 'right' },
+            { x: -12, y: 16, label: 'B', tone: 'ink', labelPos: 'left' },
+            { x: 0, y: 16, tone: 'ink' },
+            { x: 0.7, y: 14.4, label: 'M', tone: 'ink', node: false, labelPos: 'right' },
+            { x: 1, y: 21.6, label: 'flèche 4 cm', tone: 'good', node: false, labelPos: 'right' },
+            { x: -0.6, y: 4.4, label: 'θ', tone: 'accent', node: false, labelPos: 'left' },
+            { x: -6, y: 16, label: '24 cm', tone: 'ink', node: false, labelPos: 'below' },
+            { x: 6.5, y: 7, label: 'r', tone: 'ink', node: false, labelPos: 'right' },
+          ],
+          caption:
+            "le morceau de plat (en couleur) est limité par la corde [AB] et l'arc AB. " +
+            "La flèche relie le milieu M de la corde au sommet de l'arc. " +
+            "Les rayons pointillés mènent au centre O, que l'artisan ne voit pas.",
+        },
+      },
       {
         kind: 'entrainement',
         title: 'Problèmes de géométrie du cercle',
@@ -916,25 +1210,17 @@ export const sectionsArcs: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 32. Problèmes de géométrie du cercle »',
       },
-      // ⟨à rédiger (R) — problèmes « Transférer » du manuel (p. 95–96), à ajouter comme exemples résolus ou
-      //   applications (valeurs recalculées par `scratchpad/c56-trigo/calculs.py`) :
-      //   • exercice 11 « balai de l'essuie-glace » (105°, balai de 57 cm à 25 cm du pivot) : couronne de rayons
-      //     82 et 25 cm → A = ½ · (7π/12) · (82² − 25²) ≈ 5 588,5 cm² (proche de l'exemple 4h déjà présent : le garder
-      //     comme « À toi » ou dans 56gen32) ;
-      //   • exercice 12 « terrain de jeu » : PH² = 4,5 · 8 donc PH = 6 m, rayon OP = 10 m, angle au centre
-      //     180° − 2·arctan(6/8) ≈ 106,26°, aire ≈ 92,73 m² < 2,5 ares = 250 m² → la proposition NE convient PAS ;
-      //   • exercice 13 a : segment d'un disque de rayon 15 cm et corde 20 cm : ≈ 52,39 cm² ;
-      //     exercice 13 b : lentille de deux disques (10 cm et 8 cm), corde commune 5 cm : 1,06 + 1,34 ≈ 2,40 cm² ;
-      //   • exercice 14 « fragment de plat » : corde 24 cm, flèche 4 cm → rayon (12² + 4²)/(2·4) = 20 cm, angle
-      //     2·arcsin(0,6) ≈ 1,2870 rad, arc ≈ 25,74 cm, périmètre ≈ 49,74 cm (figure : `vectorPlane` isotrope).⟩
       // ⟨fin-point geometrie-cercle⟩
     ],
   },
 ]
 
 export const recapItemsArcs: string[] = [
-  // ⟨à rédiger (R) : une puce « **Archimède** — n sin α ≤ π ≤ n tan α … » (point 1) et la longueur d'arc / l'aire
-  //   d'un secteur en degrés (point 2).⟩
+  "**Archimède** — deux polygones réguliers à $n$ côtés encadrent le cercle : " +
+    "$n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$, avec $\\alpha = \\dfrac{180^\\circ}{n}$. " +
+    "Doubler $n$ divise $\\alpha$ par 2 et resserre l'encadrement.",
+  "**Arcs et secteurs en degrés** — ils sont proportionnels à l'angle au centre $\\alpha$ : " +
+    "$s = \\dfrac{\\alpha}{360^\\circ} \\times 2\\pi r$ et $A = \\dfrac{\\alpha}{360^\\circ} \\times \\pi r^2$.",
   '**Radian** — $\\text{angle}_{\\text{rad}} = \\text{angle}_{\\text{deg}} \\times ' +
     '\\dfrac{\\pi}{180}$. Les formules $s=r\\theta$ et $A=\\dfrac{1}{2}r^2\\theta$ n\'utilisent que des ' +
     'radians ; à l\'envers, $\\theta = \\dfrac{s}{r}$ et $r = \\dfrac{2A}{s}$.',
@@ -944,10 +1230,25 @@ export const recapItemsArcs: string[] = [
   '**Géométrie du cercle** — aire d\'un segment = aire du secteur − aire du triangle ' +
     '($\\dfrac{1}{2}r^2\\sin\\theta$). Loi des cosinus pour une corde : $c^2 = 2r^2(1-\\cos\\theta)$, ' +
     'et « à l\'envers » pour retrouver l\'angle. Essuie-glace : différence de deux secteurs ; ' +
-    'lentille : somme de deux segments.',
+    'lentille : somme de deux segments. Corde $c$ et flèche $f$ connues : ' +
+    '$r^2 = \\left(\\dfrac{c}{2}\\right)^2 + (r - f)^2$ (Pythagore).',
 ]
 
 export const formulaireGroupesArcs: FormulaireGroupe[] = [
+  {
+    title: "Encadrement de π d'Archimède",
+    formulas: [
+      { text: '$n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$', condition: 'polygones réguliers inscrit et circonscrit à $n$ côtés' },
+      { text: '$\\alpha = \\dfrac{180^\\circ}{n} = \\dfrac{\\pi}{n}$', condition: "moitié de l'angle au centre d'un côté" },
+    ],
+  },
+  {
+    title: 'Arc et secteur en degrés',
+    formulas: [
+      { text: '$s = \\dfrac{\\alpha}{360^\\circ} \\times 2\\pi r$', condition: "longueur d'arc, angle au centre α en degrés" },
+      { text: '$A = \\dfrac{\\alpha}{360^\\circ} \\times \\pi r^2$', condition: 'aire du secteur, angle au centre α en degrés' },
+    ],
+  },
   {
     title: 'Radians et secteur circulaire',
     formulas: [
@@ -972,6 +1273,7 @@ export const formulaireGroupesArcs: FormulaireGroupe[] = [
       { text: '$\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$', condition: 'angle au centre à partir de la corde c' },
       { text: '$A_{balayée} = \\dfrac{1}{2}\\theta(r_1^2 - r_2^2)$', condition: 'essuie-glace — différence de deux secteurs' },
       { text: '$A_{lentille} = A_{seg,1} + A_{seg,2}$', condition: 'chaque segment avec son rayon et son angle' },
+      { text: '$r^2 = \\left(\\dfrac{c}{2}\\right)^2 + (r - f)^2$', condition: 'rayon à partir de la corde c et de la flèche f (Pythagore)' },
     ],
   },
 ]

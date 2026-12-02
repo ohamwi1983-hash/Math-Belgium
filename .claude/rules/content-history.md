@@ -7584,3 +7584,37 @@ ex. 16 5 h 53 + 6 × 54 min = 11 h 17 (tableau : 11 h 16) ; ex. 6 d « angle ins
 (pas 1350), théorème du XVᵉ siècle ; centre noté C puis O. Analyse croisée, enrichissement proposé de chaque copie,
 chantiers R1–R4, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-trigo/plan.md` (à recopier dans le brief de
 chaque chantier). Build : 27 pages pré-rendues, 26 liens de chapitres sur l'accueil.
+
+**Chantier R1 — rédaction des parties « Arcs, secteurs et aires » (points 1–4) et « Les fonctions sinusoïdales »
+(points 8–9), 02/12/2026.** Écrit en français simple (aucune phrase de plus de 20 mots dans ces points, 0 mot de la liste
+noire), chapitre PAS encore déclaré (R4). Point 1 : 2e phrase d'`essentiel`, `enTroisPhrases`, 4 cartes ; tableau
+d'Archimède complété 6 / 12 / 24 / 48 / 96 côtés (valeurs coupées après la 5e décimale, recalculées), phrase « tableur »
+(doublements), `historique` « Des cordes aux demi-cordes » (Pitiscus 1595, demi-corde = sin α pour un rayon 1, Aryabhata ;
+Hipparque reste au point 5, Al-Battani au point 4). Point 2 : AVANT le radian, sous-titres « D'abord en degrés » /
+« Ensuite en radians », `definition` arc / secteur / angle au centre (la notation « arc AB surmonté d'un arc » est dite en
+mots : `\frown` n'est pas connu du lecteur de formules), proportionnalité s = α/360° · 2πr et A = α/360° · πr², exemple
+40° (2πr/9, πr²/9), tableau « n arcs égaux » (n = 2, 3, 4, 6) ; avant la carte 56gen30 : exemples « même secteur en degrés
+puis en radians » (83° → 289,72 cm², 0,62 rad → 124 cm²) et « retrouver le rayon » (23° → 19,93 cm ; 0,8 rad → 10 cm),
+`attention` angle au centre / angle inscrit (ex. 6 d du manuel, ambigu : 0,2889 rad ≈ 16,55° au centre, la moitié
+inscrit). Point 3 : exemple « octogone ABCDEFGH de rayon 2 » (arcs AB π/2, AD 3π/2, EG π, secteur π/2), 4e carte
+(décagone : π/5, π/10). Point 4 : sous-titre « D'autres problèmes… » avant la carte 56gen32 : essuie-glace 105° (balai de
+57 cm à partir de 25 cm → rayons 82 et 25, 5588,50 cm²), terrain de jeu (|PH|² = 4,5 · 8, r = 10 m, 106,26°, 92,73 m² <
+250 m² : NE convient PAS ; figure `vectorPlane` isotrope 28 × 26,25 avec secteur teinté `regions`), `exempleLibre`
+segment (52,39 cm²) et lentille (1,06 + 1,34 = 2,40 cm²), fragment de plat (corde 24, **flèche** 4 → r = 20 cm par
+Pythagore, cos θ = 0,28, périmètre 49,74 cm ; figure isotrope 32 × 30). Aide `secteurPolygone` en tête de
+`partie-arcs.ts`. Point 8 : exemple « pulsation qui contient π » (3 sin(πx + π/4) : T = 2, fréquence 1/2, Φ = −1/4),
+sous-titre « Ce que chaque paramètre fait à la courbe de sin » : oscilloscope (exploration 9), `illustrationGroup` de
+trois `curvePlot` (2 sin x, sin 2x, sin(x + π/4) sur sin x pâle), étirement / compression / retournement / translation
+expliqués, tableau paramètre → effet (ω > 0), `attention` « deux écritures » (a sin(bx + c) + d : a ↔ A, b ↔ ω, c ↔ φ,
+d ↔ b ; le « déphasage −c/b » de ces livres = notre Φ) ; sous-titre « Passer d'un cosinus à un sinus » (cos u = sin(u + π/2),
+−cos u = sin(u − π/2), exemple h(t) = 13 − 12 cos(πt/40) = 12 sin(πt/40 − π/2) + 13, T = 80 s, Φ = 20 s) ; 4e carte
+(−√2 sin(πx/2 − π/3) : amplitude √2, T = 4, fréquence 1/4). Le marqueur R du point 8 est GARDÉ (première ligne changée en
+« FAIT ») : il touche le marqueur de carte E (56gen47), à supprimer à la fusion. Point 9 : exemple de la synthèse 9
+(2 sin(3x + π/3) + 1 : minimums 7π/18 et 19π/18, T = 2π/3, x₀ = −π/9, φ = π/3, contrôle par le maximum π/18, Φ = −π/9 ;
+`curvePlot`), `astuce` « une courbe, plusieurs expressions » (cos(−x), sin(π/2 + x), cos(x − π/2)). Synthèse : puces
+« Archimède », « Arcs et secteurs en degrés », corde + flèche, « Effet sur la courbe de sin x » ; formulaire : groupes
+« Encadrement de π d'Archimède », « Arc et secteur en degrés », « Autres écritures d'une sinusoïde », rayon par la flèche.
+Nouveaux exemples (badges) à reprendre dans `ENONCES_DEMONSTRATION` par R4. Mots du cours nouveaux pour R4 : flèche,
+angle inscrit, demi-corde, étirement, compression, retournement, translation, oscilloscope, arc de cercle, secteur
+circulaire (forme), proportionnel. Piège retrouvé : la `caption` d'un `featureTable` est en texte BRUT (des `$r$`
+s'affichaient tels quels) ; seules les légendes d'illustrations passent par `RichText`.

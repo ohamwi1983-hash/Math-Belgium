@@ -39,6 +39,7 @@ export const sectionsSinusoides: ChapterSection[] = [
       { question: '$f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$ : période et décalage horizontal ?', reponse: '$T = \\dfrac{2\\pi}{2} = \\pi$ et $\\Phi = -\\dfrac{\\varphi}{\\omega} = \\dfrac{\\pi}{6}$.' },
       { question: '$\\omega = 3$ : tous les combien la courbe se répète-t-elle ?', reponse: 'Tous les $\\dfrac{2\\pi}{3}$, pas tous les 3.' },
       { question: 'Maximum 4, minimum −2 : que valent A et b ?', reponse: '$A = \\dfrac{4-(-2)}{2} = 3$ et $b = \\dfrac{4+(-2)}{2} = 1$.' },
+      { question: '$f(x) = -\\sqrt{2}\\sin\\left(\\dfrac{\\pi x}{2} - \\dfrac{\\pi}{3}\\right)$ : amplitude, période et fréquence ?', reponse: 'Amplitude $\\sqrt{2}$ (le signe − retourne la courbe), $T = \\dfrac{2\\pi}{\\pi/2} = 4$ et fréquence $\\dfrac{1}{4}$.' },
     ],
     blocks: [
       { kind: 'video', title: 'Paramètres d\'une sinusoïde (2/2) : A, ω, φ, b et construction du graphique', youtubeId: 'HUE0XAg5ImY' },
@@ -155,6 +156,20 @@ export const sectionsSinusoides: ChapterSection[] = [
           "Si tu obtiens la même formule pour les deux, relis l'énoncé : c'est le signe d'une erreur !",
       },
       {
+        kind: 'exemple',
+        badge: 'pulsation qui contient π',
+        formula: '$f(x) = 3\\sin\\left(\\pi x + \\dfrac{\\pi}{4}\\right)$',
+        steps: [
+          { tag: 'amplitude et décalage vertical', text: '$A = 3$ et $b = 0$, donc $max = 3$ et $min = -3$' },
+          { tag: 'pulsation, période, fréquence', text: '$\\omega = \\pi \\implies T = \\dfrac{2\\pi}{\\pi} = 2$, $\\text{fréquence} = \\dfrac{1}{2}$' },
+          { tag: 'déphasage', text: '$\\varphi = \\dfrac{\\pi}{4}$' },
+        ],
+        result: {
+          tag: 'décalage horizontal',
+          text: '$\\Phi = -\\dfrac{\\varphi}{\\omega} = -\\dfrac{\\pi/4}{\\pi} = -\\dfrac{1}{4}$ : la courbe glisse de $\\dfrac{1}{4}$ vers la gauche',
+        },
+      },
+      {
         kind: 'atelier',
         tag: 'sinusoide-widget',
         label: 'Manipule toi-même — fais varier A, T (ou ω), φ et b',
@@ -164,6 +179,102 @@ export const sectionsSinusoides: ChapterSection[] = [
           "La flèche violette montre le vrai décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
           "Elle va de l'origine jusqu'au début du motif décalé. " +
           "Avec $\\omega \\neq 1$, $\\varphi$ et $\\Phi$ ne sont pas égaux.",
+      },
+      { kind: 'subheading', text: 'Ce que chaque paramètre fait à la courbe de sin' },
+      {
+        kind: 'para',
+        text:
+          "Un **oscilloscope** est un appareil qui montre un signal électrique ou un son sous forme de courbe. " +
+          "Pour un signal simple, cette courbe est une sinusoïde, par exemple $y = \\sin x$. " +
+          "Si on double la force du signal, elle devient $y = 2\\sin x$ : elle monte deux fois plus haut. " +
+          "Avec $y = \\sin(\\omega x)$, la période devient $\\dfrac{2\\pi}{\\omega}$. " +
+          "Pour $\\omega = 2$, $3$ et $6$, elle vaut $\\pi$, $\\dfrac{2\\pi}{3}$ et $\\dfrac{\\pi}{3}$. " +
+          "Avec $y = \\sin(x + \\varphi)$, la courbe glisse de $-\\varphi$ : vers la gauche si $\\varphi > 0$.",
+      },
+      {
+        kind: 'illustrationGroup',
+        items: [
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => Math.sin(x), tone: 'faint' },
+              { fn: (x) => 2 * Math.sin(x), tone: 'accent' },
+            ],
+            xMin: -PI / 2,
+            xMax: 2 * PI,
+            xTicks: [PI, 2 * PI],
+            xTickLabels: { [PI]: 'π', [2 * PI]: '2π' },
+            fixedYRange: { min: -2.4, max: 2.4 },
+            yTicks: [-2, -1, 1, 2],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: '$y = 2\\sin x$ (en couleur) et $y = \\sin x$ (en gris) : étirement vertical',
+          },
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => Math.sin(x), tone: 'faint' },
+              { fn: (x) => Math.sin(2 * x), tone: 'accent' },
+            ],
+            xMin: -PI / 2,
+            xMax: 2 * PI,
+            xTicks: [PI, 2 * PI],
+            xTickLabels: { [PI]: 'π', [2 * PI]: '2π' },
+            fixedYRange: { min: -2.4, max: 2.4 },
+            yTicks: [-2, -1, 1, 2],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: '$y = \\sin(2x)$ : période $\\pi$ au lieu de $2\\pi$, compression horizontale',
+          },
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => Math.sin(x), tone: 'faint' },
+              { fn: (x) => Math.sin(x + PI / 4), tone: 'accent' },
+            ],
+            xMin: -PI / 2,
+            xMax: 2 * PI,
+            xTicks: [PI, 2 * PI],
+            xTickLabels: { [PI]: 'π', [2 * PI]: '2π' },
+            fixedYRange: { min: -2.4, max: 2.4 },
+            yTicks: [-2, -1, 1, 2],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: '$y = \\sin\\left(x + \\dfrac{\\pi}{4}\\right)$ : translation de $\\dfrac{\\pi}{4}$ vers la gauche',
+          },
+        ],
+      },
+      {
+        kind: 'para',
+        text:
+          "Un **étirement** vertical éloigne la courbe de sa ligne moyenne, une **compression** l'en rapproche. " +
+          "À l'horizontale, un étirement allonge la période et une compression la raccourcit. " +
+          "Un **retournement** met le haut de la courbe en bas. " +
+          "Une **translation** fait glisser la courbe sans la déformer. " +
+          "Le tableau résume l'effet de chaque paramètre, avec $\\omega > 0$.",
+      },
+      {
+        kind: 'featureTable',
+        headers: ['Paramètre', "Ce qu'il donne", 'Effet sur la courbe de sin x'],
+        rows: [
+          ['$A$', 'amplitude $|A|$', 'étirement vertical si $|A| > 1$, compression verticale si $0 < |A| < 1$, retournement si $A < 0$'],
+          ['$\\omega$', 'période $T = \\dfrac{2\\pi}{\\omega}$', 'compression horizontale si $\\omega > 1$, étirement horizontal si $0 < \\omega < 1$'],
+          ['$\\varphi$ (avec $\\omega$)', 'décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$', 'translation horizontale de $\\Phi$ : vers la droite si $\\Phi > 0$'],
+          ['$b$', 'décalage vertical', 'translation verticale de $b$ : vers le haut si $b > 0$'],
+        ],
+      },
+      {
+        kind: 'attention',
+        label: 'Attention — deux écritures, les mêmes idées',
+        text:
+          "Certains livres écrivent $f(x) = a\\sin(bx + c) + d$. " +
+          "Ce chapitre écrit $f(x) = A\\sin(\\omega x + \\varphi) + b$, comme les exercices en ligne. " +
+          "Les lettres se correspondent : $a$ joue le rôle de $A$ et $b$ celui de $\\omega$. " +
+          "De même, $c$ joue le rôle de $\\varphi$ et $d$ celui de $b$. " +
+          "La lettre $b$ n'a donc **pas** le même rôle dans les deux écritures ! " +
+          "En mettant $b$ en évidence, ces livres écrivent aussi $a\\sin\\left(b\\left(x + \\dfrac{c}{b}\\right)\\right) + d$. " +
+          "Ils appellent souvent « déphasage » le nombre $-\\dfrac{c}{b}$. " +
+          "C'est notre décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$, et pas notre déphasage $\\varphi$.",
       },
       { kind: 'subheading', text: 'Construction pas à pas du graphique' },
       {
@@ -215,6 +326,34 @@ export const sectionsSinusoides: ChapterSection[] = [
           caption: 'les 5 points construits en divisant une période en 4 parties égales à partir de Φ',
         },
       },
+      { kind: 'subheading', text: "Passer d'un cosinus à un sinus" },
+      {
+        kind: 'para',
+        text:
+          "Un phénomène est parfois décrit avec un cosinus. " +
+          "Pour lire ses paramètres, on le réécrit avec un sinus. " +
+          "Les angles associés (point 6) donnent deux règles, pour tout réel $u$ : " +
+          "$\\cos u = \\sin\\left(u + \\dfrac{\\pi}{2}\\right)$ et $-\\cos u = \\sin\\left(u - \\dfrac{\\pi}{2}\\right)$.",
+      },
+      {
+        kind: 'exemple',
+        badge: 'écrire un cosinus avec un sinus',
+        formula:
+          "La hauteur d'une nacelle vaut $h(t) = 13 - 12\\cos\\left(\\dfrac{\\pi t}{40}\\right)$, en mètres, avec $t$ en secondes. " +
+          "Écris $h(t)$ sous la forme $A\\sin(\\omega t + \\varphi) + b$.",
+        steps: [
+          {
+            tag: 'règle −cos u = sin(u − π⁄2), avec u = πt⁄40',
+            text: '$-12\\cos\\left(\\dfrac{\\pi t}{40}\\right) = 12\\sin\\left(\\dfrac{\\pi t}{40} - \\dfrac{\\pi}{2}\\right)$',
+          },
+          { tag: 'paramètres', text: '$A = 12$, $\\omega = \\dfrac{\\pi}{40}$, $\\varphi = -\\dfrac{\\pi}{2}$ et $b = 13$' },
+          {
+            tag: 'période et décalage horizontal',
+            text: '$T = \\dfrac{2\\pi}{\\pi/40} = 80$ s et $\\Phi = -\\dfrac{\\varphi}{\\omega} = \\dfrac{\\pi/2}{\\pi/40} = 20$ s',
+          },
+        ],
+        result: { tag: 'forme demandée', text: '$h(t) = 12\\sin\\left(\\dfrac{\\pi}{40}t - \\dfrac{\\pi}{2}\\right) + 13$' },
+      },
       {
         kind: 'entrainement',
         title: "Paramètres d'une fonction sinusoïdale",
@@ -240,7 +379,8 @@ export const sectionsSinusoides: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 35. Construire une sinusoïde point par point »',
       },
-      // ⟨à rédiger (R) — d'après la synthèse 8 (p. 84–85), l'exploration 9 (p. 74–75) et les exercices 4 et 8 (p. 92–93) :
+      // ⟨FAIT (R1, 02/12/2026 ; commentaire gardé pour ne pas toucher la ligne voisine du marqueur E, à supprimer à la
+      //   fusion) — d'après la synthèse 8 (p. 84–85), l'exploration 9 (p. 74–75) et les exercices 4 et 8 (p. 92–93) :
       //   • `attention` « Deux écritures, mêmes idées » : le manuel écrit f(x) = a sin(bx + c) + d ; ce chapitre garde
       //     A sin(ωx + φ) + b (celle des générateurs et de la 5e (4h)). Correspondance : a ↔ A, b ↔ ω, c ↔ φ, d ↔ b ;
       //     le déphasage du manuel « −c/b » est notre décalage horizontal Φ = −φ/ω. Ne JAMAIS mélanger les deux lettres b ;
@@ -345,6 +485,53 @@ export const sectionsSinusoides: ChapterSection[] = [
         },
       },
       {
+        kind: 'exemple',
+        badge: 'lecture graphique — une période en fraction de π',
+        steps: [
+          { tag: 'maximum lu : 3 — minimum lu : −1', text: '$A = \\dfrac{3-(-1)}{2} = 2$ et $b = \\dfrac{3+(-1)}{2} = 1$' },
+          {
+            tag: 'deux minimums qui se suivent : x = 7π⁄18 puis x = 19π⁄18',
+            text: '$T = \\dfrac{19\\pi}{18} - \\dfrac{7\\pi}{18} = \\dfrac{2\\pi}{3} \\implies \\omega = \\dfrac{2\\pi}{T} = 3$',
+          },
+          {
+            tag: 'traversée montante de la ligne moyenne (y = 1) en x₀ = −π⁄9',
+            text: '$\\varphi = -\\omega \\cdot x_0 = -3 \\times \\left(-\\dfrac{\\pi}{9}\\right) = \\dfrac{\\pi}{3}$',
+          },
+          {
+            tag: 'contrôle par le maximum (x_max = π⁄18)',
+            text: '$\\varphi = \\dfrac{\\pi}{2} - 3 \\times \\dfrac{\\pi}{18} = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{6} = \\dfrac{\\pi}{3}$ : même valeur',
+          },
+          {
+            tag: 'décalage horizontal',
+            text: '$\\Phi = -\\dfrac{\\varphi}{\\omega} = -\\dfrac{\\pi}{9}$ : la courbe de $2\\sin(3x) + 1$ a glissé de $\\dfrac{\\pi}{9}$ vers la gauche',
+          },
+        ],
+        result: { tag: 'résultat', text: '$f(x) = 2\\sin\\left(3x + \\dfrac{\\pi}{3}\\right) + 1$' },
+        // f(x) = 2 sin(3x + π/3) + 1 : max en π/18 et 13π/18, min en 7π/18 et 19π/18, traversée montante en −π/9.
+        illustration: {
+          kind: 'curvePlot',
+          curves: [{ fn: (x) => 2 * Math.sin(3 * x + PI / 3) + 1, tone: 'accent' }],
+          xMin: -1.2,
+          xMax: 3.6,
+          xTicks: [-PI / 9, PI / 18, 7 * (PI / 18), 19 * (PI / 18)],
+          xTickLabels: { [-PI / 9]: '−π⁄9', [PI / 18]: 'π⁄18', [7 * (PI / 18)]: '7π⁄18', [19 * (PI / 18)]: '19π⁄18' },
+          horizontalAsymptotes: [{ y: 1, label: 'b = 1' }],
+          fixedYRange: { min: -1.6, max: 3.7 },
+          textLabels: [{ x: 0.42, y: 3.35, text: 'max', tone: 'accent', anchor: 'start' }],
+          points: [
+            { x: PI / 18, y: 3, label: '', tone: 'accent' },
+            { x: 7 * (PI / 18), y: -1, label: 'min', tone: 'bad' },
+            { x: 19 * (PI / 18), y: -1, label: 'min', tone: 'bad' },
+            { x: -PI / 9, y: 1, label: 'x₀', tone: 'good', labelPos: 'left' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            "maximum en $x = \\dfrac{\\pi}{18}$, minimums en $\\dfrac{7\\pi}{18}$ et $\\dfrac{19\\pi}{18}$ : la période vaut $\\dfrac{2\\pi}{3}$. " +
+            "La courbe traverse la ligne moyenne en montant en $x_0 = -\\dfrac{\\pi}{9}$.",
+        },
+      },
+      {
         kind: 'atelier',
         tag: 'courbe-mystere-widget',
         label: 'Manipule toi-même : la courbe mystère',
@@ -375,6 +562,16 @@ export const sectionsSinusoides: ChapterSection[] = [
           "Pour la même raison, la variante « φ par le maximum » est un excellent contrôle de la lecture par la traversée.",
       },
       {
+        kind: 'astuce',
+        label: 'Astuce — une courbe, plusieurs expressions',
+        text:
+          "Deux expressions différentes peuvent donner la même courbe. " +
+          "Par exemple, $\\cos(-x)$ et $\\sin\\left(\\dfrac{\\pi}{2} + x\\right)$ valent toutes les deux $\\cos x$. " +
+          "Et $\\cos\\left(x - \\dfrac{\\pi}{2}\\right)$ vaut $\\sin x$. " +
+          "Ce sont les angles associés du point 6. " +
+          "Quand tu associes des formules à des courbes, il peut donc y avoir plus de formules que de courbes.",
+      },
+      {
         kind: 'entrainement',
         title: 'Paramètres — lecture graphique',
         generatorId: '56gen36',
@@ -397,26 +594,20 @@ export const sectionsSinusoides: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 37. Associer formules et courbes »',
       },
-      // ⟨à rédiger (R) — d'après la synthèse 9 (p. 86) et les exercices 3, 9, 10 (p. 91–95) :
-      //   • exemple de la synthèse 9 (courbe de 2 sin(3x + π/3) + 1 : amplitude 2, décalage vertical 1, T = 2π/3 lue
-      //     entre deux minimums, décalage horizontal −π/9 ; dans notre écriture φ = −ωΦ = π/3) — figure `curvePlot`
-      //     annotée (amplitude, décalage vertical, période, décalage horizontal) ;
-      //   • « une courbe, plusieurs expressions » (exercice 3) : cos(−x) = cos x, sin(π/2 + x) = cos x,
-      //     cos(x − π/2) = sin x donnent la même courbe — renvoi aux angles associés du point 6 ;
-      //   • exercices 9 et 10 (associer six expressions à six graphiques ; retrouver l'expression de quatre graphiques)
-      //     → enrichissement de 56gen37 et 56gen36 (voir le plan), pas d'exemple supplémentaire ici.⟩
       // ⟨fin-point lecture-graphique⟩
     ],
   },
 ]
 
 export const recapItemsSinusoides: string[] = [
-  // ⟨à rédiger (R) : compléter la puce « Paramètres » par la correspondance avec l'écriture a sin(bx + c) + d du manuel
-  //   et les transformations (étirement, compression, retournement, translations).⟩
   '**Paramètres d\'une sinusoïde** — $A=\\dfrac{\\max-\\min}{2}$, $b=\\dfrac{\\max+\\min}{2}$, ' +
     '$T=\\dfrac{2\\pi}{\\omega}$ (jamais l\'inverse), fréquence $= \\dfrac{1}{T}$. Le déphasage ' +
     '$\\varphi$, combiné à $\\omega$, décale la courbe horizontalement de $\\Phi = ' +
     "-\\dfrac{\\varphi}{\\omega}$, jamais de $\\varphi$ lui-même.",
+  "**Effet sur la courbe de** $\\boldsymbol{\\sin x}$ — $|A|$ étire ou comprime verticalement, et $A < 0$ retourne la courbe. " +
+    "$\\omega$ comprime ou étire horizontalement. $\\Phi$ et $b$ font glisser la courbe (translations). " +
+    "Autre écriture : $a\\sin(bx + c) + d$, avec $a \\leftrightarrow A$, $b \\leftrightarrow \\omega$, $c \\leftrightarrow \\varphi$, $d \\leftrightarrow b$. " +
+    "Un cosinus se réécrit : $\\cos u = \\sin\\left(u + \\dfrac{\\pi}{2}\\right)$ et $-\\cos u = \\sin\\left(u - \\dfrac{\\pi}{2}\\right)$.",
   '**Lecture graphique** — max/min pour trouver $A$ et $b$. Distance entre deux maximums pour ' +
     '$T$. Traversée montante de la ligne moyenne pour $\\varphi$ (en vérifiant le sens de ' +
     'variation), contrôlée par le maximum : $\\varphi = \\dfrac{\\pi}{2} - \\omega x_{\\max}$.',
@@ -433,6 +624,17 @@ export const formulaireGroupesSinusoides: FormulaireGroupe[] = [
       { text: '$\\varphi = -\\omega \\cdot x_0$', condition: 'lecture de φ à la traversée montante de la ligne moyenne en $x_0$ (A > 0)' },
       { text: '$\\varphi = \\dfrac{\\pi}{2} - \\omega x_{max}$', condition: 'lecture de φ par le maximum (A > 0)' },
       { text: '$\\varphi \\in \\, ]-\\pi\\,;\\pi]$', condition: 'ajoute ou retranche $2\\pi$ pour y ramener φ' },
+    ],
+  },
+  {
+    title: 'Autres écritures d\'une sinusoïde',
+    formulas: [
+      {
+        text: '$a\\sin(bx + c) + d = a\\sin\\left(b\\left(x + \\dfrac{c}{b}\\right)\\right) + d$',
+        condition: 'correspondance : $a \\leftrightarrow A$, $b \\leftrightarrow \\omega$, $c \\leftrightarrow \\varphi$, $d \\leftrightarrow b$ ; décalage horizontal $-\\dfrac{c}{b}$',
+      },
+      { text: '$\\cos u = \\sin\\left(u + \\dfrac{\\pi}{2}\\right)$', condition: 'pour écrire un cosinus avec un sinus' },
+      { text: '$-\\cos u = \\sin\\left(u - \\dfrac{\\pi}{2}\\right)$', condition: 'pour écrire « moins cosinus » avec un sinus' },
     ],
   },
 ]
