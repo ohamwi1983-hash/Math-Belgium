@@ -539,11 +539,11 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen35': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen52').then((m) => ({ default: m.App5gen52 }))), // ⟨alias provisoire : copie 5gen52⟩
   '56gen36': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen9').then((m) => ({ default: m.App5gen9 }))), // ⟨alias provisoire : copie 5gen9⟩
   '56gen37': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen53').then((m) => ({ default: m.App5gen53 }))), // ⟨alias provisoire : copie 5gen53⟩
-  '56gen38': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen54').then((m) => ({ default: m.App5gen54 }))), // ⟨alias provisoire : copie 5gen54⟩
-  '56gen39': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen13').then((m) => ({ default: m.App5gen13 }))), // ⟨alias provisoire : copie 5gen13⟩
-  '56gen40': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen50').then((m) => ({ default: m.App5gen50 }))), // ⟨alias provisoire : copie 5gen50⟩
-  '56gen41': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen57').then((m) => ({ default: m.App5gen57 }))), // ⟨alias provisoire : copie 5gen57⟩
-  '56gen42': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-4h/App5gen40').then((m) => ({ default: m.App5gen40 }))), // ⟨alias provisoire : copie 5gen40⟩
+  '56gen38': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen38').then((m) => ({ default: m.App56gen38 }))),
+  '56gen39': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen39').then((m) => ({ default: m.App56gen39 }))),
+  '56gen40': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen40').then((m) => ({ default: m.App56gen40 }))),
+  '56gen41': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen41').then((m) => ({ default: m.App56gen41 }))),
+  '56gen42': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen42').then((m) => ({ default: m.App56gen42 }))),
   // Nouveaux générateurs 56gen43–56gen50 (chantier E) : une ligne chacun, à AJOUTER ici dans l'ordre, quand l'appli existe
   // (`entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56genN')…)`). Réservés : 56gen43 degrés / radians / mesure
   // principale ; 56gen44 repérer un angle par sin, cos ou tan ; 56gen45 angles associés ; 56gen46 caractéristiques de

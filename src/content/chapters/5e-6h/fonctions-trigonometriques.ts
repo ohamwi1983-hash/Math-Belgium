@@ -52,9 +52,10 @@ export const fonctionsTrigonometriques: ChapterContent = {
       title: 'Quiz vrai ou faux — tout le chapitre',
       generatorId: '56gen42',
       description: [
-        'Affirmations sur les radians, les arcs et les secteurs, le cercle trigonométrique, les fonctions sinus, cosinus ' +
-          'et tangente, les paramètres d’une sinusoïde, la lecture graphique et la modélisation. Choisis un thème, ' +
-          'réponds vrai ou faux : la justification est toujours révélée.',
+        'Huit thèmes couvrent tout le chapitre. ' +
+          'D’abord les radians et les secteurs, le cercle trigonométrique, les fonctions sinus, cosinus et tangente, les angles associés. ' +
+          'Puis les paramètres d’une sinusoïde, la lecture graphique, la modélisation, le son et les marées. ' +
+          'Choisis un thème et réponds vrai ou faux : la justification est toujours révélée.',
       ],
       chantier: '5e-6h',
       whereLabel: '5e (6h) → « 42. Fonctions trigonométriques — quiz vrai/faux »',

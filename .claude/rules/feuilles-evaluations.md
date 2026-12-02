@@ -4909,3 +4909,78 @@ posées aux emplacements réservés de `partie-cercle-fonctions.ts` (points 5, 5
 
 Mesures (dossier de travail `c56-trigo/e1` : `outils/collecteur.ts`, `verdicts.ts`, `reponses.ts`, `parcours.cjs`,
 `docs.cjs`, `figures.ts`) : collecteur 300 tirages par variante (4 200) : KaTeX strict de toutes les consignes, options, aides, réponses, corrigés, énoncés papier, barèmes, lignes regroupées ; aucune notation clavier, NaN, point décimal, tiret pour « − » ni majuscule d'insistance ; chaque étape du corrigé a « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation) et « Résultat », une lettre par écran ; réponses justes tapées comme un élève (« −3π/4 », « 78,50° », « k = −1 », « 2 sin a », « [−4 ; 2] ») acceptées sans « à reprendre » ni message ciblé, réponses fausses refusées, illisible → `parse_error` ; contrôles indépendants (conversion, α = x − 2kπ dans ]−π ; π] et quadrant, verdict par (b − a)/(2π), f(θ₁) = f(θ₂) = c, égalités du vrai ou faux en trois valeurs de a, simplification en trois valeurs, f(x + T) = f(x) et T minimale, bornes de l'ensemble image par balayage, racines) : 0 anomalie ; barème = 4 ; niveau jamais provisoire, constant dans chaque verdict ; regroupement reconnu 100 % des variantes visées, 0 pour vrai ou faux et cercle ; `?code=` 360 / 360 reproductibles. Écritures variées (`saisies.ts`, 60 cas : « -3pi/4 », « (3/4)π », « x = … », « -6π/8 » et « -0,75π » à reprendre, « −2,3562 » approchée, « cos⁻¹(−0,45) », « arccos », degrés au lieu de radians, mesure à 2π près hors de ]−π ; π]). Verdicts sur 5 000 tirages : même angle oui 51,0 %, quadrants 25,3 / 24,5 / 24,5 / 25,7 %, c > 0 51,3 / 50,6 / 48,8 % (sinus, cosinus, tangente), vrai 50,0 %, signe positif 51,1 %. Playwright (build de test, `parcours.cjs`, iPhone 13 clair dsf 3 et 1 280 px sombre, ouverture par `?code=` de chaque variante, passe « juste » et passe « fausse » — illisible sans tentative, réponses fausses jusqu'à la réponse révélée) : 56 / 56 parcours sans défaut (0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », NaN ni `.katex-error`). Documents réels (`docs.cjs` + `controle-docs.cjs`, cinq plans : évaluation 2 séries + aménagée + corrigé + grille, une et deux colonnes, calculatrice interdite / autorisée, deux exercices par variante pour les groupes ; feuille + aménagée, une et deux colonnes ; Word copie / corrigé / grille) : 28 HTML, 0 élément hors du cadre, 0 formule coupée ou tronquée, 0 `.katex-error` à 680 (impression) / 820 / 1 280 px ; 9 Word non vides. Figures relues (`figures.ts`) : noms des points dans le cercle quand ils frôlent un axe, étiquette de la droite loin des points. `]−π ; π]` écrit `\mathopen{]}…\mathclose{]}` (sinon « ] − π » espacé comme une soustraction) ; formules courtes des options et de l'énoncé de 56gen44 groupées `{…}` (« y = » et « −0,85 » se séparaient à 390 px).
+
+## 5e (6h), « Fonctions trigonométriques », chantier D2 — copies enrichies 56gen38–56gen42 (02/12/2026)
+
+- **Copies** (`copier.mjs` refait dans le dossier de travail `c56-trigo/d2`, fichiers propres + fichiers à faire
+  diverger, imports réécrits, en-tête « Copie 5e (6h) de … ») : 56gen38 ← 5gen54 (`generateurs56/phiHorsExtremum`),
+  56gen39 ← 5gen13 (`modelisationSinusoide`), 56gen40 ← 5gen50 (`detectiveTrig`, coque copiée `CoqueTrig56` : seul
+  l'en-tête « 5e (6h) — Entraînement » change), 56gen41 ← 5gen57 (`relevesSinusoide` ; `tableauHtml` reste importé de
+  la 4h), 56gen42 ← 5gen40 (`quizFonctionsTrigonometriques`). Identité AVANT enrichissement (`identite.ts`) : 1 020
+  tirages (60 graines × tirage libre + chaque variante), instance et sorties papier identiques à la 4h. Alias
+  provisoires du registre remplacés ; renvois « (cours, point n) » remis aux numéros du chapitre 6h (secteur 2,
+  paramètres 8, modéliser 10 ; `COURS_MODELISER` local à la copie de 5gen13).
+- **Retraits (équations, inéquations, extremums hors du chapitre)** : 56gen39 — phase 2 (résoudre f(t) = k,
+  extremums, inéquation) jamais tirée (`construirePhase2` → `null`, tirage de 5gen13 gardé en
+  `construirePhase2Origine`, plus appelé) ; l'appli copiée ne sert plus qu'à B1 et B3. 56gen40 — supports
+  « équation » et « produit nul » `retiree: true` (indices gardés, un code rouvre un tirage libre, filtrés du
+  sélecteur). 56gen41 — écran « durée au-dessus d'un seuil » supprimé (une inéquation). Quiz — thèmes
+  `extremumsSinusoide`, `equationsTrigonometriques`, `identitesEtFactorisation` retirés, 4 affirmations
+  « inéquation » de `geometrieEtModelisation` retirées.
+- **56gen38** : variante `roueForaine` EN FIN (exploration « La grande roue » : diamètre D, sommet H, nacelles — donnée
+  inutile —, N tours/h ⇒ T = 3600/N s entier, ω = Nπ/1800 exact ; départ à 30° au-dessus / au-dessous de
+  l'horizontale du centre ou à sa hauteur ⇒ sin φ ∈ {½ ; −½ ; 0}, mode « exact » ; écran « sin φ » : h(0) = b + A sin α
+  à calculer) ; tirage libre de l'adaptateur et des codes = celui de 5gen54, l'appli tire la roue foraine une fois
+  sur trois (`genererExercice56gen38Libre`, premier exercice par `premierExercice`). Pièges ajoutés : vitesse en
+  degrés par seconde au lieu de ω (toutes variantes), ω en radians par heure, b = sommet, angle en radians donné
+  pour son sinus.
+- **56gen39** (appli mixte `AppMixte56`, adaptateur `exportEvaluation56.ts` = `adaptateurMixte` + catalogue dans
+  l'ordre de 5gen13) : b1 0 et b3 2 = appli copiée sans phase 2 ; **b2** 1 (max, min, extremum en t₀ ⇒ A b ω, φ
+  exact ramené dans ]−π ; π], puis **f(t₁)** au centième, t₁ hors des quarts de période) et **donnee** 3 (h(t) =
+  b − A cos(πt/(T/2)), exercice 21 du manuel : tour et hauteur maximale, premier maximum (demi-tour), réécriture
+  A sin(ωt − π/2) + b, décalage horizontal Φ = T/4 s et fréquence 1/T Hz) réécrites sur le socle d'écrans
+  (`variantes56.ts`) ; **roueForaine** 4 EN FIN (vitesse en °/s puis ω, A et b, φ = −π/2, hauteurs à deux instants,
+  Φ et fréquence). Tirage libre (appli ET papier) : les cinq à parts égales.
+- **56gen40** : quatre supports EN FIN, erreur tirée AVANT les nombres (`moteur/supports56.ts`, une seule source
+  copie / écran / papier / corrigé) : `cercle` (mesure principale de (p + 2k)π puis degrés ; multiple impair de π
+  retiré, mesure laissée dans ]π ; 2π[, π rad = 360°), `associes` (sin, cos ou tan de π − a, π + a, 2π − a ;
+  décomposition fausse, signe de la formule, table confondue), `tangente` (asymptotes de tan(ωx) dans [0 ; 2π[ ;
+  période 2π, u = kπ, kπ non divisé), `son` (période en ms ⇒ f ⇒ λ = v/f ; ms mal converties, f = T, λ = v·f).
+  Résultat « valeur » ajouté au type (`ResultatDetectiveTrig`) ; « ° » et « m » finaux tolérés ; mesure principale
+  donnée en radians : message sans tentative. Le « retournement oublié (A < 0) » du plan est déjà l'erreur « ordre »
+  du support `parametres`.
+- **56gen41** : relevés EN FIN — `juneau` (18 h 16 min 50 s / 6 h 22 min 50 s, jour 171, 365 j ; lecture = conversion
+  en heures décimales, comptée comme une étape), `uccle` (12 minimales mensuelles réelles 1971–2000, maximum en
+  juillet t = 7 ; écran **écart** relevé − modèle au centième ; corrigé : comparaison sur quatre mois), `maree12`
+  (tableau de la règle des douzièmes, heure-marée de 54 / 60 / 66 min, marnage 4–10 m ; T = 2 × durée de montée ;
+  écart règle − modèle après 1 ou 5 heures-marée — nul après 2 et 4), `temp24h` (exercice 22 : minimum, première
+  moyenne montante ou deux moyennes données ⇒ t_max à déduire sur l'écran φ ; piège 1). φ ramené dans ]−π ; π] (ligne
+  « on ajoute / retire un tour » au corrigé). L'appli tire un relevé du manuel une fois sur deux.
+- **Quiz 56gen42** : huit thèmes dans l'ordre des points (arcs et secteurs 35, cercle trigonométrique 20, fonctions
+  sin / cos / tan 20, angles associés 20 — dont 5 identités reprises —, paramètres 35, lecture graphique 35, géométrie
+  et modélisation 31, son / courant / marées 20) ; nouveaux thèmes 10 vraies / 10 fausses, vérification rapide, valeurs
+  recalculées ; `nombreExercices` = taille réelle du thème. Banque `BANQUE_QUIZ_FONCTIONS_TRIGONOMETRIQUES` (appli ET
+  `lib/banquesVraiFaux.ts`), thèmes reliés aux points dans `QUIZ_THEMES_EVALUATION_PILOTE`.
+- **Registres** : adaptateurs 56gen38–41 (`versionPapier`), union `IdGenerateurPilote`, pilote (section `modeliser`,
+  processus 3 pour 56gen40 et 56gen41), cartes du point 10 et du quiz réécrites. Profils : `calcul: 'calculatrice'`
+  pour 56gen39 (socle) et 56gen41 (inchangé), 56gen38 « exacte » / « calculatrice » d'origine (roue foraine : exacte),
+  56gen40 sans `calcul` ; aucun regroupement a), b), c) (contexte propre à chaque instance, comme les 4h).
+- **Mesuré** (outils du dossier de travail `c56-trigo/d2`, à recopier : `copier.mjs`, `identite.ts`, collecteurs,
+  `parcours.ts`, `docs.cjs`, `debord.cjs`) : collecteurs 56gen38 + 56gen41 (300 tirages par variante, 3 000), 56gen40
+  (400 par support, 2 400), 56gen39 (300 par variante, 1 500) : bonnes réponses justes à chaque écran, réponse modifiée
+  fausse, illisible → `parse_error`, KaTeX strict de tous les textes (écran, aides, corrigé, papier, barème, brève),
+  aucune notation clavier / NaN / majuscule d'insistance, aucune phrase de plus de 25 mots, contrôles indépendants
+  (f(0), sens, premier maximum, y₀ = b + A sin α, mesure principale, valeur associée et asymptotes recalculées,
+  λ = 344 T, réécriture en sinus, extrema et moyennes de temp24h, écarts) : 0 anomalie ; 56gen40 : erreur visible à
+  chaque tirage, verdicts ≈ 1/3, résultat de la copie → message ciblé, variantes retirées jamais tirées ; quiz : thèmes
+  sans répétition sur une session complète, KaTeX strict, aucun doublon. Niveaux (niveau · min) : 56gen38 4–5 · 12–13
+  (roue foraine 4 · 12) ; 56gen39 b1 4 · 10, b2 5 · 9, b3 4 · 9–11, donnee 3 · 9, roue foraine 4 · 13 ; 56gen40 4 · 8
+  (tangente 4 · 8–10 selon ω, pas selon l'erreur) ; 56gen41 5 · 12–14, temp24h 6 · 12 (piège : instant du maximum à
+  déduire). Playwright (build de test, `vite preview`, iPhone 13 clair et 1 280 px sombre, ouverture par `?code=` de
+  chaque variante, deux graines, BONNES réponses saisies écran par écran jusqu'à « Nouvel exercice » — B1 et B3 de
+  56gen39 : affichage seul —, quiz : thèmes de 20 et de 35, dénominateur et absence de répétition) : 90 / 90 parcours,
+  0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », NaN ni `.katex-error`. Documents réels (serveur Vite
+  de contrôle, `construirePlan` → `genererDocumentsDepuisPlan` : évaluation 2 séries calculatrice autorisée — 4
+  générateurs, toutes leurs variantes, vrai/faux de trois thèmes — et interdite, + aménagée + corrigé + grille + Word
+  copie / corrigé ; feuille + aménagée) : 18 HTML, 0 débordement de formule, figure ou tableau, 0 formule scindée,
+  0 `.katex-error` à 680 / 820 / 1 280 px ; séries de même longueur (23 / 23, 10 / 10).

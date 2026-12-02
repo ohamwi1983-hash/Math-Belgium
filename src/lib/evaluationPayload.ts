@@ -150,6 +150,7 @@ export type IdGenerateurPilote =
   | '56gen20' | '56gen21' | '56gen22'
   | '56gen23' | '56gen24' | '56gen25' | '56gen26' | '56gen27' | '56gen28'
   | '56gen14' | '56gen15' | '56gen16' | '56gen17' | '56gen18' | '56gen19'
+  | '56gen38' | '56gen39' | '56gen40' | '56gen41'
   // ⟨5e (6h) « Fonctions trigonométriques » : réservé — `| '56gen29' … | '56gen42'` (chantier D, une ligne) puis
   //   `| '56gen43' … | '56gen50'` (chantier E, une ligne).⟩
   | '56gen43' | '56gen44' | '56gen45' | '56gen46'
@@ -400,6 +401,19 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'taux-equivalents', quizTheme: 'tauxEquivalents', label: '' },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'annuites', quizTheme: 'annuites', label: '' },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'credit', quizTheme: 'creditTaeg', label: '' },
+  // 5e (6h), « Fonctions trigonométriques » : quiz 56gen42 (chantier D2), thèmes reliés aux points du chapitre.
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'encadrer-pi', quizTheme: 'arcsEtSecteurs', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'arcs-secteurs', quizTheme: 'arcsEtSecteurs', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'polygones', quizTheme: 'arcsEtSecteurs', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'geometrie-cercle', quizTheme: 'geometrieEtModelisation', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'cercle-radian', quizTheme: 'cercleTrigonometrique', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'sinus-cosinus', quizTheme: 'fonctionsTrigonometriques', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'sinus-cosinus', quizTheme: 'anglesAssocies', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'tangente', quizTheme: 'fonctionsTrigonometriques', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'parametres', quizTheme: 'parametresSinusoide', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'lecture-graphique', quizTheme: 'graphesSinusoides', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', quizTheme: 'geometrieEtModelisation', label: '' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', quizTheme: 'sonCourantMarees', label: '' },
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

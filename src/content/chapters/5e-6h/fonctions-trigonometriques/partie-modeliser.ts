@@ -325,6 +325,7 @@ export const sectionsModeliser: ChapterSection[] = [
           "Calcule A, b et ω, puis isole sin φ. " +
           "Trouve les deux candidats arcsin m et π − arcsin m. " +
           "Garde celui que le sens de variation impose : monte ou descend ? " +
+          "Pour la roue foraine, l'angle de départ est en degrés et la vitesse en tours par heure. " +
           "Vérifie enfin le modèle par l'instant du premier maximum.",
         ],
         chantier: '5e-6h',
@@ -432,10 +433,10 @@ export const sectionsModeliser: ChapterSection[] = [
         description: [
           "Construis pas à pas le modèle complet A sin(ωt + φ) + b. " +
           "Tu pars d'une grande roue, ou d'un maximum et d'un minimum avec un point extremum. " +
-          "Tu peux aussi partir de deux points de la courbe, ou de paramètres donnés. " +
-          "Utilise ensuite le modèle pour calculer la valeur de la grandeur à un instant donné.",
-          // ⟨copie 56gen39 (chantier D) : la « phase 2 » de 5gen13 (résoudre f(t) = y₀, extremums, inéquation) est RETIRÉE ;
-          //   la technique B2 (qui force « résoudre ») reçoit une phase 2 « valeur en t₀ » à la place. Voir le plan.⟩
+          "Tu peux aussi partir de deux points de la courbe. " +
+          "Une roue foraine tourne à un nombre de tours par heure : complète un tableau de valeurs. " +
+          "Une fonction donnée en cosinus se réécrit en sinus. " +
+          "Donne aussi le décalage horizontal, la fréquence en hertz, ou une valeur du modèle.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 39. Modéliser une fonction sinusoïdale en contexte »',
@@ -446,11 +447,9 @@ export const sectionsModeliser: ChapterSection[] = [
         generatorId: '56gen40',
         description: [
           "La copie d'un élève contient une erreur. " +
-          "Elle porte sur l'aire d'un secteur ou sur les paramètres d'une sinusoïde. " +
+          "Elle porte sur un secteur, une sinusoïde, une mesure principale, un angle associé, la tangente ou un son. " +
           "Trouve la ligne fausse et nomme l'erreur. " +
-          "Par exemple : π perdu, ½ oublié, degrés au lieu de radians, T = π⁄ω, φ pris pour Φ. " +
-          // ⟨copie 56gen40 (chantier D) : supports « équation » et « produit nul » de 5gen50 RETIRÉS ; supports nouveaux
-          //   (mesure principale, angles associés, caractéristiques de tan) — voir le plan ; compléter cette liste d'erreurs.⟩
+          "Par exemple : π perdu, ½ oublié, T = π⁄ω, φ pris pour Φ, période de la tangente prise pour 2π. " +
           "Donne ensuite le bon résultat.",
         ],
         chantier: '5e-6h',
@@ -462,13 +461,11 @@ export const sectionsModeliser: ChapterSection[] = [
         generatorId: '56gen41',
         description: [
           "Tu pars de relevés réels. " +
-          "Ce peut être l'annuaire des marées d'un port, ou la durée du jour au fil de l'année dans une ville. " +
-          "Ce peut aussi être les températures moyennes de chaque mois. " +
+          "Ce peut être l'annuaire des marées d'un port, ou la durée du jour au fil de l'année, à Juneau par exemple. " +
+          "Ce peut aussi être des températures : chaque mois, à Uccle, ou au long d'une journée. " +
           "Lis le maximum, le minimum et la période. " +
           "Construis le modèle A sin(ωt + φ) + b (φ par le maximum). " +
-          "Prévois ensuite une valeur et compare-la au relevé.",
-          // ⟨copie 56gen41 (chantier D) : l'étape « pendant combien de temps la grandeur dépasse un seuil » (inéquation) de
-          //   5gen57 est RETIRÉE ; relevés ajoutés : Juneau, Uccle, marée de la règle des douzièmes. Voir le plan.⟩
+          "Prévois ensuite une valeur et compare-la au relevé ou à la règle des douzièmes.",
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 41. Modéliser des relevés réels par une sinusoïde »',
