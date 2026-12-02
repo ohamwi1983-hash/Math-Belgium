@@ -150,6 +150,8 @@ export type IdGenerateurPilote =
   | '56gen20' | '56gen21' | '56gen22'
   | '56gen23' | '56gen24' | '56gen25' | '56gen26' | '56gen27' | '56gen28'
   | '56gen14' | '56gen15' | '56gen16' | '56gen17' | '56gen18' | '56gen19'
+  // ⟨5e (6h) « Fonctions trigonométriques » : réservé — `| '56gen29' … | '56gen42'` (chantier D, une ligne) puis
+  //   `| '56gen43' … | '56gen50'` (chantier E, une ligne).⟩
 
 export type { GeneratorConfig }
 
@@ -1060,6 +1062,9 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
     ],
   },
+  // ⟨réservé (chantier R) : 'fonctions-trigonometriques': { … } — énoncés par clé des exemples du chapitre 5e (6h), à
+  //   partir de ceux de 'trigonometrie' ci-dessous (mêmes ids de sections pour les points copiés) ; puis ajouter le
+  //   chapitre à CHAPITRES_ENONCES_VERIFIES quand tous ses exemples ont leur énoncé.⟩
   'trigonometrie': {
   'arcs-secteurs': [
     { cle: 'conversion + arc + secteur', enonce: "Un secteur circulaire a un rayon $r = 6$ cm et un angle au centre de $60°$. Convertis cet angle en radians, puis calcule la longueur de l'arc et l'aire du secteur (valeurs exactes, puis approchées au centième)." },
@@ -3397,6 +3402,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
   },
+  // ⟨réservé (chantier R) : fonctions-trigonometriques: { … } — questions de compréhension du chapitre 5e (6h).⟩
   trigonometrie: {
     'arcs-secteurs': [
       {

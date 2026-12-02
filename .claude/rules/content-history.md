@@ -7554,3 +7554,33 @@ cours » ; composant : `chapter-components.md`, « Mots du cours ». Dossier de 
   un titre, une formule, un gras, une légende ou un tableau, bulle « règle empirique » ouverte (boutons ≥ 44 px),
   « Revoir le point 1 » depuis un mot du point 1, 53 mots dans Réviser, 0 erreur console, `scrollWidth` = largeur
   (point 6 et Réviser), progression d'un élève conservée (3 / 8 points, paquet de 27 cartes).
+
+## 5e (6h), Chapitre 2 — Fonctions trigonométriques : squelette et plan des chantiers (coordinateur C56, 02/12/2026)
+
+Décision du professeur : se calquer sur le 5e (4h) « Trigonométrie » (contenu, générateurs) et ajouter ce que le manuel
+6h (chapitre « Fonctions trigonométriques », p. 66–101) couvre en plus. **Équations, inéquations et extremums d'une
+sinusoïde HORS du chapitre** (un autre chapitre de 5e (6h) les traite) : points 4h 6 et 7, sous-partie « inéquation » du
+point 8, 5gen10 / 5gen11 / 5gen55 et cinq ateliers non copiés. Fichiers : `5e-6h/fonctions-trigonometriques.ts` +
+`fonctions-trigonometriques/partie-{arcs,cercle-fonctions,sinusoides,modeliser}.ts` (copie par plages du fichier 4h,
+texte en français simple tel quel), lexique `lexiques/5e-6h/fonctions-trigonometriques.ts` (copie filtrée, 49 mots).
+**11 points** : 1 `encadrer-pi` (4h pt 1, 1re moitié), 2 `arcs-secteurs` (4h pt 1, 2e moitié), 3 `polygones`,
+4 `geometrie-cercle`, **5 `cercle-radian`**, **6 `sinus-cosinus`**, **7 `tangente`** (nouveaux, avec les blocs
+« cercle » et « fonctions de référence » déplacés du 4h pt 4), 8 `parametres`, 9 `lecture-graphique`, 10 `modeliser`
+(sans l'inéquation), **11 `ondes-marees`** (nouveau). Parties « Arcs, secteurs et aires » 1–4, « Le cercle
+trigonométrique et les fonctions trigonométriques » 5–7, « Les fonctions sinusoïdales » 8–9, « Modéliser des phénomènes
+périodiques » 10–11. Textes provisoires « **Point en cours de rédaction.** » aux points 5, 6, 7, 11 ; marqueurs
+`// ⟨à rédiger (R) : …⟩` (pages du manuel, valeurs recalculées), `// ⟨carte à poser⟩`, `// ⟨atelier à poser⟩`,
+`// ⟨fin-point …⟩`. Générateurs : copies enrichies **56gen29–56gen42** (← 5gen56, 6, 7, 12, 51, 8, 52, 9, 53, 54, 13, 50,
+57, 40, ordre d'apparition ; ALIAS PROVISOIRES vers les applis 4h dans `registry.ts`, `CH_56_FONCTIONS_TRIGO`), nouveaux
+**56gen43–56gen50** (degrés / radians / mesure principale ; repérer un angle par sin, cos, tan ; angles associés ;
+caractéristiques de sin, cos, tan ; forme A sin(ωx + φ) + b ; son ; règle des douzièmes ; oscillogramme). Ateliers : 9
+repris de la 4h, `angles-associes-widget` (4e) en radians, nouveaux `enroulement-reels-widget`, `roue-velo-sinus-widget`,
+`ombre-rayon-cosinus-widget`, `tangente-cercle-widget` (+ `regle-douziemes-widget`, `onde-sonore-widget` à valider).
+Pas encore dans `chapitresFonctionnels.ts` (ligne commentée, à activer avec le premier adaptateur 56genN) ni déclaré en
+français simple. Réservations commentées : `generateursPilote.ts`, `evaluationAdapterRegistry.ts`, `evaluationPayload.ts`
+(union, `ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION`), `banquesVraiFaux.ts` ; thème vide `trigonometrie-fonctions`
+de `vocabulaire-cours.json`. **Erreurs du manuel relevées** : ex. 15 longueur d'onde notée T et période p (→ λ et T) ;
+ex. 16 5 h 53 + 6 × 54 min = 11 h 17 (tableau : 11 h 16) ; ex. 6 d « angle inscrit » ambigu ; Al-Kashi né vers 1380
+(pas 1350), théorème du XVᵉ siècle ; centre noté C puis O. Analyse croisée, enrichissement proposé de chaque copie,
+chantiers R1–R4, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-trigo/plan.md` (à recopier dans le brief de
+chaque chantier). Build : 27 pages pré-rendues, 26 liens de chapitres sur l'accueil.

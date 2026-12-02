@@ -8,4 +8,6 @@ import type { BanqueFormules } from './types'
  */
 export const FORMULES_5E_6H: BanqueFormules = {
   'nombres-reels-suites': {},
+  // « Fonctions trigonométriques » (squelette du 02/12/2026) : entrée VIDE, à remplir section par section (chantier R).
+  'fonctions-trigonometriques': {},
 }
