@@ -7584,3 +7584,31 @@ ex. 16 5 h 53 + 6 × 54 min = 11 h 17 (tableau : 11 h 16) ; ex. 6 d « angle ins
 (pas 1350), théorème du XVᵉ siècle ; centre noté C puis O. Analyse croisée, enrichissement proposé de chaque copie,
 chantiers R1–R4, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-trigo/plan.md` (à recopier dans le brief de
 chaque chantier). Build : 27 pages pré-rendues, 26 liens de chapitres sur l'accueil.
+
+**Rédaction des points 5–7 (chantier R2, 02/12/2026)** — `partie-cercle-fonctions.ts`, d'après l'exploration 3 (p. 69), les
+explorations 4–8 (p. 70–74), les synthèses 3–7 (p. 78–83) et les exercices 1, 2, 7 (p. 91, 93). Textes « Point en cours de
+rédaction » retirés. **Point 5** : définition du cercle trigonométrique (centre O partout, A(1 ; 0), sens positif), droite des
+réels tangente en A qui s'enroule (figure `vectorPlane` isotrope 3,2 × 3,0 : arcs de rayon 100 px = cercle de rayon 1,
+points images de 1 et −1), intuition « mètre ruban », point image et x + 2kπ, 1 rad ≈ 57,3° ; angle orienté, mesure principale
+dans ]−π ; π] (méthode, 17π/6 → 5π/6, −5,175 → ≈ 1,108, piège 5π/4 → −3π/4 et bornes), « même angle orienté ? » (ex. 7 :
+11π/6 non, −2π oui, 4π oui, 21π/11 non) ; tableau de proportionnalité et conversions de l'ex. 2 (576°, −153°, ≈ 78,50°,
+43π/36, 205π/36, ≈ 4,0867 rad) ; rappel copié réduit à (cos x ; sin x) + renvoi au point 7 ; « repérer un angle par son sinus,
+son cosinus ou sa tangente » (ex. 1, LECTURE seulement, mesures principales : 0,775 / 2,366 ; ±1,876 ; 1,107 / −2,034 ; tan = 2
+en `vectorPlane` 3,6 × 3,375 pour garder T(1 ; 2) dans le cadre) + `attention` « repérer, ce n'est pas résoudre ». **Point 6** :
+roue de vélo (P₀…P₁₁ en `circleAngles` mono + projections, courbe de sin sur [0 ; 2π] avec les 13 hauteurs), ombre du rayon
+(P₁ / P₁₁, courbe de cos), même sinus / sinus opposés, même cosinus / cosinus opposés ; tableau de valeurs TRANSPOSÉ (x | sin x |
+cos x, 0 → 2π par pas de π/4, 9 lignes : lisible à 390 px) + phrase « de −2π à 0, les mêmes valeurs » (écart assumé avec les 17
+colonnes de l'expl. 7 b–c) ; définitions période et amplitude ; tableau des caractéristiques refait pour sin et cos seulement
+(domaine, période, ensemble image, amplitude, racines, parité ; la ligne tan passe au point 7) ; translation cos x = sin(x + π/2)
+(figure sin gris / cos orange) ; angles associés en radians (pont « Ce que tu sais déjà » vers la 4e, figure à six points, tableau
+−a, π − a, π + a, π/2 − a, π/2 + a, astuce « essaie a = π/6 », items 3 et 7 de l'expl. 7 g en `wrongRight`, exemple sin 5π/6,
+cos 7π/6) ; `application` énergie solaire (P = sin(πt/12) kW, moyenne des 13 valeurs ≈ 0,584 kW, jamais l'intégrale).
+**Point 7** : rappel 4e et figure tan sur la tangente (triangles ORM et OAT semblables), définition tan x = sin x / cos x,
+tableau x | sin x | cos x | tan x de −π à π par pas de π/4, asymptote verticale expliquée, courbe copiée, tableau des
+caractéristiques (domaine, période π, image ℝ, racines kπ, asymptotes, impaire), intuition « pourquoi π et pas 2π »,
+`attention` pas d'amplitude, exemple tan 3π/4 et tan 7π/6. `essentiel` / `enTroisPhrases` / 4 cartes par point (la carte
+« parité » du point 6 gardée en tête), recap (3 puces) et formulaire (3 groupes : cercle et radian ; sin, cos, tan ; angles
+associés). Marqueurs `⟨atelier⟩`, `⟨carte⟩` et `⟨fin-point⟩` laissés en place. Nombres recalculés :
+`scratchpad/c56-trigo/r2/calc.py`. Mots du cours nouveaux pour R4 : angle orienté, mesure principale, enrouler / droite des
+réels, ensemble image, asymptote verticale, angles associés, translation, projection ; « amplitude » est maintenant définie au
+point 6 (`sinus-cosinus`, le lexique copié la met au point 8).
