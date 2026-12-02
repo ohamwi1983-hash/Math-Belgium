@@ -13,14 +13,18 @@ import { CarteSeance } from './CarteSeance'
 import { couleurClasse, useCarnet } from './contexteCarnet'
 import { InvitationHoraire } from './Aujourdhui'
 import { grilleSemaine, type CelluleSemaine, type JourSemaine, type RangeeSemaine } from './journeeCarnet'
-import { capitale, dateAbregee, heureCourte, ouvrirFiche, resumeSeance, texteReperes, titreSemaine, trierRecentes, useEcranLarge } from './outilsCarnet'
+import { capitale, dateAbregee, ouvrirFiche, resumeSeance, texteReperes, titreSemaine, trierRecentes, useEcranLarge } from './outilsCarnet'
 import { Planification } from './Planification'
 import { avertissementsInterro, dateCourteJour, evenementsEntre, interrosDuCreneau, motifCourt, predicatSuppression, quiTexte, texteAvertissement, titreEvenement, type Evenement } from '../../lib/agendaEvenements'
 import { CarteRemise, IconeType, PuceType } from './AgendaUi'
 import { TableauHeuresRestantes, titreChapitre } from './HeuresEffectives'
 import { nomEvaluation } from '../../lib/evaluationAnnoncee'
+import { heureFr } from '../../lib/habillageEspace'
+import { IconeTrait } from '../compte/IconesEspace'
+import { TeteSousPage } from './TeteSousPage'
 
-const JOURS = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.']
+// Habillage (02/12/2026) : « lun. » au-dessus du grand chiffre du jour.
+const JOURS_MIN = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.']
 const JOURS_LONGS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi']
 
 /**
@@ -224,6 +228,9 @@ export function MaSemaine({
           c,
           nomJour,
           <button type="button" className={`carnet-case-semaine note carnet-c${couleur}`} onClick={() => ctx.voir(s)} aria-label={`${classe?.nom}, ${nomJour}, ${quand} : séance notée, ${r.chapitre} ${r.numeros}. Ouvrir`}>
+            <span className="carnet-case-coche" aria-hidden="true">
+              <IconeTrait nom="coche" taille={14} />
+            </span>
             <strong>{classe?.nom}</strong>
             {compact && <span className="carnet-case-quand">{quand}</span>}
             <span className="carnet-case-resume">
@@ -239,7 +246,10 @@ export function MaSemaine({
         <button type="button" className={`carnet-case-semaine ${st} carnet-c${couleur}`} onClick={() => onNoter(c)} aria-label={`${classe?.nom}, ${nomJour}, ${quand} : ${st === 'a-venir' ? 'à venir' : st === 'en-cours' ? 'en cours' : 'à noter'}. Noter la séance`}>
           <strong>{classe?.nom}</strong>
           {compact && <span className="carnet-case-quand">{quand}</span>}
-          <span className="carnet-case-resume">{st === 'a-venir' ? 'à venir' : 'Noter la séance'}</span>
+          <span className="carnet-case-resume">
+            {st !== 'a-venir' && <IconeTrait nom="crayon" taille={14} />}
+            {st === 'a-venir' ? 'à venir' : 'Noter la séance'}
+          </span>
         </button>,
       )
     }
@@ -250,6 +260,9 @@ export function MaSemaine({
       const r = resumeSeance(s)
       return (
         <button type="button" className={`carnet-case-semaine note carnet-c${couleurClasse(ctx.classes, s.classe_id)}`} onClick={() => ctx.voir(s)} aria-label={`${classe?.nom}, ${nomJour} : séance notée hors horaire, ${r.chapitre}. Ouvrir`}>
+          <span className="carnet-case-coche" aria-hidden="true">
+            <IconeTrait nom="coche" taille={14} />
+          </span>
           <strong>{classe?.nom}</strong>
           <span className="carnet-case-resume">
             {r.chapitre}
@@ -266,67 +279,79 @@ export function MaSemaine({
   const etiquetteRangee = (r: RangeeSemaine) =>
     r.type === 'heure' ? (
       <>
-        H{r.numero} <span className="carnet-semaine-plage">{heureCourte(r.debut)}<span className="carnet-sr"> à {heureCourte(r.fin)}</span></span>
+        <span className="carnet-semaine-num">H{r.numero}</span> <span className="carnet-semaine-plage">{heureFr(r.debut)}<span className="carnet-sr"> à {heureFr(r.fin)}</span></span>
       </>
     ) : (
       <>
-        {LIBELLE_PAUSE[r.p.type]} <span className="carnet-semaine-plage">{heureCourte(r.p.debut)}<span className="carnet-sr"> à {heureCourte(r.p.fin)}</span></span>
+        {LIBELLE_PAUSE[r.p.type]} <span className="carnet-semaine-plage">{heureFr(r.p.debut)}<span className="carnet-sr"> à {heureFr(r.p.fin)}</span></span>
       </>
     )
 
-  // Repères de la semaine affichée, seulement s'ils diffèrent de ceux du bandeau (aujourd'hui).
-  const reperes = texteReperes(lundi) === texteReperes(aujourdhui) ? '' : texteReperes(lundi)
+  // Repères de la semaine affichée (« Période 2 · semaine 13 »), en chip à côté du titre.
+  const reperes = texteReperes(lundi)
   const pret = seancesSemaine.length > 0
+  const estCetteSemaine = lundi === cetteSemaine
 
   return (
-    <div className="carnet-vue carnet-vue-semaine">
-      <section aria-labelledby={`${id}-titre`} className="carnet-colonne">
-        <div className="carnet-vue-tete">
-          <div>
-            {reperes && <p className="carnet-surtitre">{reperes}</p>}
-            <h2 id={`${id}-titre`} className="carnet-titre-vue">
-              {titreSemaine(lundi)}
-            </h2>
-          </div>
+    <>
+      <TeteSousPage
+        classe="carnet-semaine-tete"
+        fil={[{ libelle: 'Mes classes', to: '/carnet' }, { libelle: 'Ma semaine' }]}
+        titre={titreSemaine(lundi)}
+        titreId={`${id}-titre`}
+        chips={
+          (reperes || horaireRempli) && (
+            <ul className="ep-tete-chips carnet-compte-semaine" role="status" aria-label="En bref">
+              {reperes && <li className="ep-chip">{reperes}</li>}
+              {horaireRempli && (
+                <>
+                  <li className="ep-chip ok">
+                    {notees} notée{notees > 1 ? 's' : ''}
+                  </li>
+                  <li className={aNoter > 0 ? 'ep-chip anoter' : 'ep-chip'}>{aNoter} à noter</li>
+                </>
+              )}
+            </ul>
+          )
+        }
+        actions={
           <div className="carnet-nav-periode" role="group" aria-label="Changer de semaine">
-            {horaireRempli && (
-              <p className="carnet-compte-semaine" role="status">
-                <strong className="ok">
-                  {notees} notée{notees > 1 ? 's' : ''}
-                </strong>{' '}
-                · <strong className="a-noter">{aNoter} à noter</strong>
-              </p>
-            )}
-            <button type="button" className="carnet-bouton" aria-label="Semaine précédente" onClick={() => setLundi(ajouterJours(lundi, -7))}>
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button type="button" className="carnet-bouton" disabled={lundi === cetteSemaine} onClick={() => setLundi(cetteSemaine)}>
-              Cette semaine
-            </button>
-            <button type="button" className="carnet-bouton" aria-label="Semaine suivante" onClick={() => setLundi(ajouterJours(lundi, 7))}>
-              <span aria-hidden="true">›</span>
-            </button>
+            <div className="ep-piste-semaine">
+              <button type="button" className="ep-piste-fleche" aria-label="Semaine précédente" onClick={() => setLundi(ajouterJours(lundi, -7))}>
+                <IconeTrait nom="precedent" />
+              </button>
+              <button type="button" className={`ep-piste-ici${estCetteSemaine ? ' choisie' : ''}`} disabled={estCetteSemaine} onClick={() => setLundi(cetteSemaine)}>
+                Cette semaine
+              </button>
+              <button type="button" className="ep-piste-fleche" aria-label="Semaine suivante" onClick={() => setLundi(ajouterJours(lundi, 7))}>
+                <IconeTrait nom="chevron" />
+              </button>
+            </div>
             {/* « Aujourd'hui » du carnet (heures du jour, à rattraper) : depuis la réorganisation de l'espace
              * professeur, `/carnet` est la vue d'ensemble des classes ; la journée vit sur `/carnet/aujourdhui`. */}
-            <Link className="carnet-bouton" to="/carnet/aujourdhui">
+            <Link className="ep-bouton" to="/carnet/aujourdhui">
               Aujourd'hui en détail
             </Link>
-            <button type="button" className="carnet-bouton" disabled={!pret} onClick={imprimer} title={pret ? undefined : 'Aucune séance notée cette semaine'}>
+            <button type="button" className="ep-bouton" disabled={!pret} onClick={imprimer} title={pret ? undefined : 'Aucune séance notée cette semaine'}>
+              <IconeTrait nom="imprimer" />
               Imprimer la semaine
             </button>
             <button
               type="button"
-              className="carnet-bouton principal agenda-bouton-evenement"
+              className="ep-bouton principal agenda-bouton-evenement"
               onClick={() => {
                 const d = lundi <= aujourdhui && aujourdhui <= vendredi ? aujourdhui : lundi
                 ctx.nouvelEvenement({ du: d, au: d })
               }}
             >
-              <span aria-hidden="true">+</span> Événement
+              <IconeTrait nom="plus" />
+              Événement
             </button>
           </div>
-        </div>
-
+        }
+      />
+    <div className="carnet-vue carnet-vue-semaine">
+      <section aria-labelledby={`${id}-titre`} className="carnet-colonne">
         {!horaireRempli ? (
           <InvitationHoraire actif={horaireActif} />
         ) : large ? (
@@ -338,8 +363,10 @@ export function MaSemaine({
                   <td />
                   {grille.jours.map((j, i) => (
                     <th key={j.date} scope="col" className={j.date === aujourdhui ? 'aujourdhui' : undefined}>
-                      {JOURS[i]} {Number(j.date.slice(8, 10))}
-                      {j.date === aujourdhui && <span className="carnet-aujourdhui"> · aujourd’hui</span>}
+                      <span className="carnet-jour-tete">
+                        <span className="carnet-jour-nom">{JOURS_MIN[i]}</span> <span className="carnet-jour-num">{Number(j.date.slice(8, 10))}</span>
+                      </span>
+                      {j.date === aujourdhui && <span className="carnet-aujourdhui"> aujourd’hui</span>}
                     </th>
                   ))}
                 </tr>
@@ -385,7 +412,7 @@ export function MaSemaine({
                   className="carnet-jour-onglet"
                   onClick={() => setJourActif(i)}
                 >
-                  {JOURS[i]}
+                  {JOURS_MIN[i]}
                   <span>{Number(j.date.slice(8, 10))}</span>
                 </button>
               ))}
@@ -394,10 +421,10 @@ export function MaSemaine({
               const j = grille.jours[jourActif]
               return (
                 <div role="tabpanel" id={`${id}-jour`} aria-labelledby={`${id}-onglet-${jourActif}`}>
-                  <p className="carnet-jour-titre">
+                  <h2 className="carnet-jour-titre">
                     {capitale(dateAbregee(j.date))}
                     {j.date === aujourdhui && ' · aujourd’hui'}
-                  </p>
+                  </h2>
                   {contenuEnTete(j.date)}
                   {j.cellules[0]?.type === 'conge' ? (
                     <p className="carnet-case-conge seul">{contenuCellule(j, 0, j.cellules[0], true)}</p>
@@ -442,6 +469,22 @@ export function MaSemaine({
         {!horaireRempli && seancesSemaine.length === 0 && <p className="compte-vide">Aucune séance notée du {dateCourte(lundi)} au {dateCourte(vendredi)}.</p>}
 
         {horaireRempli && (
+          <ul className="carnet-semaine-legende" aria-label="Légende">
+            <li>
+              <span className="carnet-legende-case plein" aria-hidden="true" /> Notée (couleur pleine)
+            </li>
+            <li>
+              <span className="carnet-legende-case doux" aria-hidden="true" /> À venir (couleur douce)
+            </li>
+            <li>
+              <span className="carnet-legende-case a-noter" aria-hidden="true" /> Noter la séance (contour cuivre)
+            </li>
+            <li>
+              <span className="carnet-legende-case sans" aria-hidden="true" /> Pas cours
+            </li>
+          </ul>
+        )}
+        {horaireRempli && (
           <p className="compte-aide carnet-legende">
             Clic sur une case notée : la séance s'ouvre (copier pour Smartschool, fiche, modifier). Clic sur « Noter la séance » : le panneau « Noter la séance » s'ouvre, classe, date et
             heure déjà remplies. Les congés du calendrier de la Fédération Wallonie-Bruxelles grisent les jours concernés.
@@ -462,7 +505,7 @@ export function MaSemaine({
             />
           ))}
           <section className="carnet-carte agenda-evenements-semaine" aria-labelledby={`${id}-evs`}>
-            <h3 id={`${id}-evs`} className="agenda-surtitre">
+            <h3 id={`${id}-evs`} className="ep-carte-titre">
               Événements de la semaine
             </h3>
             {evenementsSemaine.length === 0 ? (
@@ -484,6 +527,7 @@ export function MaSemaine({
         </div>
       )}
     </div>
+    </>
   )
 }
 

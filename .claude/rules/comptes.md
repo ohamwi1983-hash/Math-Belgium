@@ -2391,10 +2391,10 @@ Maquettes validées (`maquette-design-prof/` : `02-A-principes`, `03-A-ordinateu
 `A-tableau-*`, `A-classes-*`). L'espace professeur reprend le langage de l'accueil élève ; emprunts à B : **grands chiffres
 Fraunces** pour les heures et les dates, et (Ma semaine, étape 2) le code **plein = noté / doux = à venir** (jetons prêts :
 `--c` plein, `--c-doux` doux, `--c-encre` texte sur doux, `--carnet-sur-couleur` texte sur plein). **Étape 1 (faite)** :
-fondations + tableau de bord + vue d'ensemble de Mes classes. **Étape 2 (à faire)** : Ma semaine, page d'une classe,
-Aujourd'hui en détail, agenda, annoncer, fiche — pour l'instant seulement touchées par les fondations (fond, polices, rayons,
-couleurs), mise en page inchangée. Les FONCTIONS, libellés testés et classes CSS (`ep-classe-actions`, `ep-bouton`, `carnet-*`,
-`pc-*`…) ne changent pas.
+fondations + tableau de bord + vue d'ensemble de Mes classes. **Étape 2 (faite, voir plus bas)** : Ma semaine, page d'une
+classe, Aujourd'hui en détail, agenda, Mon horaire, Ajouter une classe, annoncer, fiche, page des élèves, Réglages de
+l'agenda. Les FONCTIONS, libellés testés et classes CSS (`ep-classe-actions`, `ep-bouton`, `carnet-*`, `pc-*`, `cqc-*`…) ne
+changent pas.
 
 **Fondations** (`components/compte/espace.css`, importé par `MenuEspace` donc par toutes les pages professeur) :
 - **Jetons** (`:root`, clair / sombre ; repris dans les deux sens par les thèmes « Aa » de `lecture.css`, ligne `--carnet-*`) :
@@ -2456,7 +2456,7 @@ toute la carte cliquable).
 **Mes classes — vue d'ensemble** (`VueEnsembleClasses.tsx`, maquettes `A-classes-pc|tel`) : en-tête propre à `/carnet`
 (`CarnetPage::cadre`, classe `ep-tete-ensemble` : surtitre « Mes classes · période 2, semaine 13 », « Votre journal de classe »,
 phrase, chips « n séances à noter » + « n classes », « + Ajouter une classe » — les autres sous-pages gardent le bandeau d'avant
-jusqu'à l'étape 2). Carte par classe : pastille de couleur, nom (Fraunces 700 28 px, lien), chip « n à noter »
+jusqu'à l'étape 2, qui leur a donné leur propre en-tête). Carte par classe : pastille de couleur, nom (Fraunces 700 28 px, lien), chip « n à noter »
 (`RepereClasse.aNoterNombre`), « 4e · 4 h/semaine » (cases de l'horaire), « En cours » + chapitre (Fraunces) + « point n
 « titre » », barre des points vus DANS LA COULEUR DE LA CLASSE + « n points sur m vus », « Prochain cours : **aujourd'hui,
 10 h 20** » (`RepereClasse.prochain`, `quandProchainCours`), évaluation en rouge (lien vers la fiche) + rappel, « Aucune
@@ -2465,7 +2465,64 @@ jusqu'à l'étape 2). Carte par classe : pastille de couleur, nom (Fraunces 700 
 signalées (n) (si l'option 0014 est active, juste sous Matière vue), Devoirs et évaluations, Page des élèves, Annoncer une
 évaluation, Donner un devoir ; téléphone : deux colonnes de boutons à contour (la dernière seule sur toute la largeur).
 
+**Étape 2 — sous-pages de Mes classes** (maquettes `A-semaine-pc|tel`, `A-classe-pc|tel|pc-sombre`, code plein / doux de
+`B-semaine-*`) ; styles : `components/carnet/habillage-carnet.css` (NOUVEAU, importé par `CarnetPage` APRÈS `carnet.css`,
+`agenda.css`, `profil.css`, `espace-pages.css`), section « Ma semaine » de `carnet.css`, `page-classe.css` :
+- **En-tête propre de chaque sous-page** (`components/carnet/TeteSousPage.tsx`, classes `ep-tete-sous`, `ep-fil`,
+  `ep-tete-chips`, `ep-tete-sous-actions`) au lieu du bandeau « Votre journal de classe » répété : fil `nav` « Mes classes ·
+  Ma semaine » (surtitre cuivre foncé 600 14 px, premier maillon = lien de 44 px, `aria-current` sur le dernier), `h1` Fraunces
+  700 40 px (30 px sur téléphone), phrase, chips (`ep-chip`), rangée d'actions. `CarnetPage::cadre` : bandeau seulement pour la
+  vue d'ensemble ; en-tête fixe (`teteFixe`) pour Réglages de l'agenda (fil « Réglages · Réglages de l'agenda », lien `/profil`),
+  Mon horaire, Ajouter une classe, Agenda (« Agenda d'une période ») et pour Ma semaine / Aujourd'hui pendant le chargement ;
+  aucun pour la page d'une classe, Annoncer (les leurs), Ma semaine et Aujourd'hui une fois chargés (titre = semaine / jour
+  affiché) et la page des élèves (`PageClasseEleves` : fil « Mes classes · 4e C · Page des élèves », classe `pce-tete` gardée).
+  Les anciens `h2` de section (Mon horaire, Mes classes, Agenda d'une période) restent pour les lecteurs d'écran (`carnet-sr`).
+- **Ma semaine** (`MaSemaine.tsx`, toujours `.carnet-vue-semaine`) : en-tête « Semaine du 23 au 27 novembre », chips
+  « Période 2 · semaine 12 » + « n notées » (`ep-chip ok`) + « n à noter » (`ep-chip anoter`, pleine s'il y en a ;
+  `ul.carnet-compte-semaine role=status`) ; piste grise « ‹ Cette semaine › » (`ep-piste-semaine` : flèches rondes de 44 px aux
+  MÊMES `aria-label` « Semaine précédente / suivante », « Cette semaine » blanche quand c'est la semaine affichée — désactivée
+  comme avant), « Aujourd'hui en détail », « Imprimer la semaine » (icône `imprimer`), « + Événement » plein (`ep-bouton`).
+  Grille : jour = « lun. » + GRAND CHIFFRE Fraunces (aujourd'hui : tuile encre pleine + « aujourd'hui »), heures « H1 » +
+  « 8 h 25 » en Fraunces (`habillageEspace.ts::heureFr`), pauses sous un filet pointillé ; cases : **notée = PLEINE** (`--c`,
+  texte `--carnet-sur-couleur`, coche dans un rond `carnet-case-coche`), **à venir = DOUCE** (`--c-doux` + filet de la couleur),
+  **à noter / en cours = l'ACTION** (fond de la page, contour cuivre 2 px, crayon + « Noter la séance » en cuivre foncé ; en
+  cours : fond cuivre très doux), heures sans cours / congés / supprimées **hachurées** ; heures libres sans cadre ; étiquette
+  d'évaluation (`agenda-etiquette-eval`, bouton à part) en rouge doux. Légende visuelle (`carnet-semaine-legende` : Notée
+  (couleur pleine) · À venir (couleur douce) · Noter la séance (contour cuivre) · Pas cours) au-dessus de la phrase d'aide
+  (inchangée). Téléphone : onglets de jour en piste grise (« lun. » + grand chiffre, choisi en encre pleine — texte de l'onglet
+  « lun.23 », les tests cherchent le chiffre), titre du jour en `h2` Fraunces, « Libre » sous un filet. Colonne de droite en
+  cartes A : « Heures effectives restantes » (titre Fraunces `ep-carte-titre`, classe = pastille douce `ep-cl doux` dans un
+  lien de 48 px `agenda-heures-lien`), remise des points (`agenda-remise` : carte à tuile d'icône `agenda-remise-tuile`, vaut
+  aussi pour le repère d'Aujourd'hui), « Événements de la semaine ». « Imprimer la semaine » = même `agendaPeriodeHtml`
+  (document imprimé INCHANGÉ).
+- **Page d'une classe** : fil d'Ariane souligné (Work Sans 16 px, plus de capitales), nom Fraunces 44 px (34 px téléphone),
+  « ⋯ Plus » 48 px ; **carte « Aujourd'hui » = carte de NUIT** (`--ep-nuit`, surtitre cuivre clair, titre Fraunces 28 px,
+  « Dernière fois » en `--ep-sur-nuit-doux`, bouton plein « ✓ Noter la séance … » — toujours `carnet-bouton principal`, UN
+  seul par page —, liens cuivre clair à chevron, secondaire en contour clair) ; heures à la française dans la carte
+  (`heureFr` : « Cours de 8 h 25 pas encore noté », « Noter la séance de 8 h 25 », « 3e heure (10 h 20) ») — tests mis à
+  jour ; « À surveiller » : lignes de 64 px à tuile d'icône 44 px (`IconeTrait` : devoir cuivre doux, évaluation rouge doux,
+  question violet doux) et chevron ; blocs = cartes A (titre Fraunces 22 px, résumé à droite ≤ 17 caractères par ligne,
+  mini-barre 100 px, chevron dans une tuile grise 40 px qui tourne) ; progression en **cercles** (vu : rond vert + coche
+  blanche ; commencé : anneau encre + point, titre et date en gras ; à venir : anneau gris), titre du chapitre en Fraunces
+  souligné ; séances en **cartes douces** (`--surface-2`) ; « Évaluations et devoirs » : dates en **tuiles** (`LigneAVenir`
+  prop `tuile` + `TuileDate` = `ep-date` du tableau de bord, rouge pour une évaluation ; remise des points idem, date lue
+  par `carnet-sr`), matière vue en cadre pointillé ; compteur des heures en carte de nuit.
+- **Aujourd'hui en détail** : en-tête propre (date en titre, chips repères + « Aujourd'hui »), même piste « ‹ Aujourd'hui › »
+  (« Jour précédent / suivant »), « Autre jour », « + Événement » ; « Matière vue à noter » passée par la prop `avant`
+  d'`Aujourdhui` (entre l'en-tête et la journée) ; heures « H1 » + « 8 h 25 » Fraunces, cartes 14 px ; « À rattraper » : la
+  date garde sa largeur, le bouton passe dessous dans une colonne étroite.
+- **Agenda, Mon horaire, Ajouter une classe, Réglages** : section = carte A (surface, filet, rayon 14, 22 × 24 px, ≤ 980 px),
+  sous-titres Fraunces, numéros de période neutres (plus de cuivre). **Annoncer** : étape actuelle et puces choisies en ENCRE
+  PLEINE (le cuivre reste aux actions), cartes 22 × 24 px, questions en Fraunces. **Fiche / panneau** : titre Fraunces 26 px,
+  × rond de 44 px, étiquette en pilule, lignes de la fiche dans une carte à filet.
+- **Laissé tel quel** (à revoir si le professeur le demande) : mise en page des formulaires (Mon horaire / grille, Réglages,
+  Agenda d'une période, Noter la séance), lignes d'exercices retenus d'Annoncer (fond cuivre doux), lignes « Où en sont mes
+  classes » d'Aujourd'hui (liens < 44 px, d'avant), l'heure « 08h25 → 09h15 » DANS les cases du téléphone et les cartes de
+  séance (format du carnet, partagé avec Smartschool).
+
 **Vérifications** : `scripts/verif-espace/verif.mjs`, `verif-page-classe.mjs`, `verif-pas-compris.mjs`,
 `scripts/verif-projection/verif-deux-ecrans.mjs` sur le build de test ; captures dsf 3 (tableau de bord et vue d'ensemble,
 téléphone 390 px et 1 280 px, clair et sombre ; Ma semaine et page d'une classe ; `/` et un chapitre élève identiques avant /
-après au pixel près).
+après au pixel près). Étape 2 : 382 / 306 / 867 / 18 vérifications, 0 échec ; captures de Ma semaine, de la page d'une
+classe (arrivée, blocs ouverts), d'Aujourd'hui en détail, d'Annoncer, de la fiche et des sous-pages, 390 px et 1 280 px, clair
+et sombre ; `/` et `/5e-4h/suites` identiques octet pour octet avant / après.

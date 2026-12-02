@@ -257,6 +257,17 @@ const TRAITS = {
     </>
   ),
   coche: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  /* Étape 2 de l'habillage (Ma semaine, page d'une classe, sous-pages). */
+  precedent: <path d="m15 6-6 6 6 6" />,
+  imprimer: (
+    <>
+      <path d="M7 8V3.5h10V8" />
+      <rect x="3.5" y="8" width="17" height="8.5" rx="2" />
+      <path d="M7 14h10v6.5H7z" />
+    </>
+  ),
+  drapeau: <path d="M6 21V4M6 4h10l-2 4 2 4H6" />,
+  crayon: <path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5zM13.5 7l3 3" />,
 } as const
 
 export type NomTrait = keyof typeof TRAITS

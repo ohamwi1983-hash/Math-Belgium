@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { TeteSousPage } from './TeteSousPage'
 import { qrCodeSvg } from '../../entrainement/export/qrSvg'
 import type { Classe } from '../../lib/carnet'
 import { codeAffiche, type ContenuPageClasse, type ReglagesPageClasse } from '../../lib/pageClasse'
@@ -65,13 +65,13 @@ export function PageClasseEleves({
   }, [confirmerCoupure])
 
   const tete = (
-    <header className="pce-tete">
-      <p className="pce-surtitre">
-        <Link to={`/carnet/classe/${classe.id}`}>Carnet · {classe.nom}</Link>
-      </p>
-      <h2 className="carnet-titre-vue" id={`${id}-h`}>Page des élèves</h2>
-      <p className="pce-chapeau">Vos élèves l’ouvrent avec un code, sans compte. Ils voient uniquement ce que vous cochez ici ; ils ne vous envoient rien.</p>
-    </header>
+    <TeteSousPage
+      classe="pce-tete"
+      fil={[{ libelle: 'Mes classes', to: '/carnet' }, { libelle: classe.nom, to: `/carnet/classe/${classe.id}` }, { libelle: 'Page des élèves' }]}
+      titre="Page des élèves"
+      titreId={`${id}-h`}
+      phrase="Vos élèves l’ouvrent avec un code, sans compte. Ils voient uniquement ce que vous cochez ici ; ils ne vous envoient rien."
+    />
   )
 
   if (!actif) {

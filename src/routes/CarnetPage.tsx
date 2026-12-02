@@ -24,11 +24,13 @@ import { FormulaireEvenement } from '../components/carnet/FormulaireEvenement'
 import { ReglagesAgenda } from '../components/carnet/ReglagesAgenda'
 import { chapitreParDefaut, copierTexte, lireClasseMemorisee, memoriserClasse, texteReperes } from '../components/carnet/outilsCarnet'
 import { IconeTrait } from '../components/compte/IconesEspace'
+import { TeteSousPage } from '../components/carnet/TeteSousPage'
 import { reperesEnSuite } from '../lib/habillageEspace'
 import '../components/carnet/carnet.css'
 import '../components/carnet/agenda.css'
 import '../components/compte/profil.css'
 import '../components/compte/espace-pages.css'
+import '../components/carnet/habillage-carnet.css'
 import { findChapter } from '../content/chaptersIndex'
 import { dateIso, dateLongue, type Classe, type ReglagesCarnet, type SaisieSeance, type Seance } from '../lib/carnet'
 import { dateJourLong } from '../lib/agendaEvenements'
@@ -406,17 +408,29 @@ function Carnet() {
     // Vue d'ensemble (habillage du 02/12/2026) : repères dans le surtitre (« Mes classes · période 2, semaine 13 »),
     // « n séances à noter », « n classes », « + Ajouter une classe ». Les autres sous-pages gardent leur bandeau.
     const surEnsemble = chemin === '/carnet'
+    // Sous-pages (habillage du 02/12/2026, étape 2) : un en-tête PROPRE (fil + titre) au lieu du bandeau « Votre journal de
+    // classe » répété. Ma semaine et Aujourd'hui en détail portent le leur (titre = la semaine / le jour affiché) dès que
+    // le carnet est chargé ; la page des élèves aussi (`PageClasseEleves`).
+    const mesClasses = { libelle: 'Mes classes', to: '/carnet' }
+    const teteFixe: { fil: { libelle: string; to?: string }[]; titre: string; phrase?: string } | null = surReglages
+      ? { fil: [{ libelle: 'Réglages', to: '/profil' }, { libelle: 'Réglages de l’agenda' }], titre: 'Réglages de l’agenda', phrase: 'Périodes du bulletin, texte copié pour l’agenda scolaire et écriture de l’horaire des séances.' }
+      : chemin === '/carnet/horaire'
+        ? { fil: [mesClasses, { libelle: 'Mon horaire' }], titre: 'Mon horaire', phrase: 'Votre grille horaire par école et vos classes heure par heure : le carnet en déduit la séance à noter et les heures restantes.' }
+        : chemin === '/carnet/classes'
+          ? { fil: [mesClasses, { libelle: 'Ajouter une classe' }], titre: 'Ajouter une classe', phrase: 'Ajoutez une classe ou modifiez celles que vous avez déjà.' }
+          : chemin === '/carnet/agenda'
+            ? { fil: [mesClasses, { libelle: 'Agenda' }], titre: 'Agenda d’une période' }
+            : !donnees && chemin === '/carnet/semaine'
+              ? { fil: [mesClasses, { libelle: 'Ma semaine' }], titre: 'Ma semaine' }
+              : !donnees && chemin === '/carnet/aujourdhui'
+                ? { fil: [mesClasses, { libelle: 'Aujourd’hui en détail' }], titre: 'Aujourd’hui en détail' }
+                : null
+    const tetePropre = (!!donnees && (chemin === '/carnet/semaine' || chemin === '/carnet/aujourdhui')) || /^\/carnet\/classe\/[^/]+\/eleves\/?$/.test(chemin)
     return (
       <div className="carnet">
         <MenuEspace carnet={donnees ? { classes: donnees.classes, nombreSeances: (k) => donnees.seances.filter((s) => s.classe_id === k).length, aNoter } : undefined}>
-          {surAnnonce || surClasse ? null : surReglages ? (
-            <BandeauEspace
-              titreId={`${idBandeau}-titre`}
-              surtitre="Réglages"
-              titre="Réglages de l'agenda"
-              icone={null}
-              apresTitre={<p className="ep-phrase">Périodes du bulletin, texte copié pour l'agenda scolaire et écriture de l'horaire des séances.</p>}
-            />
+          {surAnnonce || surClasse || tetePropre ? null : teteFixe ? (
+            <TeteSousPage fil={teteFixe.fil} titre={teteFixe.titre} titreId={`${idBandeau}-titre`} phrase={teteFixe.phrase} />
           ) : (
             <BandeauEspace
               titreId={`${idBandeau}-titre`}
@@ -974,9 +988,8 @@ function Carnet() {
             <Route
               path="aujourdhui"
               element={avecClasses(
-                <>
-                <MatiereANoter client={client} classes={donnees.classes} onEnregistre={() => void charger()} />
                 <Aujourdhui
+                  avant={<MatiereANoter client={client} classes={donnees.classes} onEnregistre={() => void charger()} />}
                   grilles={grilles}
                   cases={horaire.actif ? horaire.cases : []}
                   seances={donnees.seances}
@@ -985,8 +998,7 @@ function Carnet() {
                   maintenant={maintenant}
                   onNoter={noterCreneau}
                   onNoterLibre={noterLibre}
-                />
-                </>,
+                />,
               )}
             />
             <Route
@@ -1084,7 +1096,7 @@ function Carnet() {
                   sansClasse
                 ) : (
                   <section className="compte-section carnet-page-simple" aria-labelledby="carnet-classes">
-                    <h2 id="carnet-classes" className="carnet-titre-vue">
+                    <h2 id="carnet-classes" className="carnet-sr">
                       Mes classes
                     </h2>
                     {gestionClasses}
@@ -1117,7 +1129,7 @@ function Carnet() {
               path="horaire"
               element={
                 <section className="compte-section carnet-page-simple" aria-labelledby="carnet-horaire">
-                  <h2 id="carnet-horaire" className="carnet-titre-vue">
+                  <h2 id="carnet-horaire" className="carnet-sr">
                     Mon horaire
                   </h2>
                   {donnees.classes.length === 0 ? (

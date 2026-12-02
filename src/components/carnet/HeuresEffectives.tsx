@@ -19,7 +19,8 @@ import {
   type PeriodeBulletin,
 } from '../../lib/agendaEvenements'
 import { IconeType, InvitationPeriodes, PuceType } from './AgendaUi'
-import { useCarnet } from './contexteCarnet'
+import { couleurClasse, useCarnet } from './contexteCarnet'
+import { tuileDate } from '../../lib/habillageEspace'
 
 /** Titre d'un chapitre « niveau/slug » (interro). */
 export function titreChapitre(cle: string): string {
@@ -168,7 +169,7 @@ export function CompteurClasse({ classe, maintenant, sansAVenir = false }: { cla
   )
 }
 
-export function LigneAVenir({ e, classe, aujourdhui }: { e: Evenement; classe: Classe; aujourdhui: string }) {
+export function LigneAVenir({ e, classe, aujourdhui, tuile = false }: { e: Evenement; classe: Classe; aujourdhui: string; tuile?: boolean }) {
   const ctx = useCarnet()
   const av = e.type === 'interrogation' ? avertissementsInterro({ date: e.du, ecoleId: classe.ecole_id, periodes: ctx.agenda.periodes, evenements: ctx.agenda.evenements, seuil: ctx.agenda.seuil, aujourdhui }) : []
   const suite =
@@ -180,20 +181,41 @@ export function LigneAVenir({ e, classe, aujourdhui }: { e: Evenement; classe: C
   const heures = !e.journee_entiere && e.heure_debut !== null ? ` · ${e.heure_debut === e.heure_fin ? `H${e.heure_debut}` : `H${e.heure_debut}–H${e.heure_fin}`}` : ''
   return (
     <li>
-      <button type="button" className="agenda-a-venir-ligne" onClick={() => ctx.ouvrirEvenement(e)}>
-        <PuceType type={e.type} />
-        <span>
-          {e.du === e.au ? dateCourteJour(e.du) : `${dateCourteJour(e.du)} → ${dateCourteJour(e.au)}`}
-          {heures}
-          {suite}
-        </span>
-      </button>
+      {tuile ? (
+        // Page d'une classe (habillage du 02/12/2026) : date en tuile (« mar. · 8 · déc. »), puce du type, détail.
+        <button type="button" className="agenda-a-venir-ligne avec-tuile" onClick={() => ctx.ouvrirEvenement(e)}>
+          <TuileDate iso={e.du} rouge={e.type === 'interrogation'} />
+          <span className="agenda-a-venir-texte">
+            <PuceType type={e.type} />
+            <span>{[e.du !== e.au ? `jusqu’au ${dateCourteJour(e.au)}` : '', heures.replace(/^ · /, ''), suite.replace(/^ — /, '')].filter(Boolean).join(' · ')}</span>
+          </span>
+        </button>
+      ) : (
+        <button type="button" className="agenda-a-venir-ligne" onClick={() => ctx.ouvrirEvenement(e)}>
+          <PuceType type={e.type} />
+          <span>
+            {e.du === e.au ? dateCourteJour(e.du) : `${dateCourteJour(e.du)} → ${dateCourteJour(e.au)}`}
+            {heures}
+            {suite}
+          </span>
+        </button>
+      )}
       {av.map((a) => (
         <span key={a.type} className={`agenda-mini-alerte ${a.type === 'apres' ? 'apres' : 'presse'}`}>
           <IconeType type="attention" taille={13} /> {texteAvertissement(a, e.du).court}
         </span>
       ))}
     </li>
+  )
+}
+
+/** Tuile de date « mar. · 8 · déc. » (grand chiffre Fraunces ; rouge pour une évaluation) — `ep-date` du tableau de bord. */
+export function TuileDate({ iso, rouge = false }: { iso: string; rouge?: boolean }) {
+  const t = tuileDate(iso)
+  return (
+    <span className={`ep-date${rouge ? ' rouge' : ''}`}>
+      {t.jour} <b>{t.numero}</b> {t.mois}
+    </span>
   )
 }
 
@@ -259,7 +281,7 @@ export function TableauHeuresRestantes({ maintenant }: { maintenant: Date }) {
   const finJuin = lignes.some((l) => l.fin.session)
   return (
     <section className="carnet-carte agenda-tableau-heures" aria-labelledby={`${id}-titre`}>
-      <h3 id={`${id}-titre`} className="agenda-surtitre">
+      <h3 id={`${id}-titre`} className="ep-carte-titre">
         Heures effectives restantes
       </h3>
       <table>
@@ -274,7 +296,9 @@ export function TableauHeuresRestantes({ maintenant }: { maintenant: Date }) {
           {lignes.map((l) => (
             <tr key={l.k.id}>
               <th scope="row">
-                <Link to={`/carnet/classe/${l.k.id}`}>{l.k.nom}</Link>
+                <Link className="agenda-heures-lien" to={`/carnet/classe/${l.k.id}`}>
+                  <span className={`ep-cl doux carnet-c${couleurClasse(ctx.classes, l.k.id)}`}>{l.k.nom}</span>
+                </Link>
               </th>
               {dates.length > 0 && <td className="fort">{l.versRemise ? `${l.versRemise.reste} h` : '—'}</td>}
               <td>{l.versFin.reste} h</td>

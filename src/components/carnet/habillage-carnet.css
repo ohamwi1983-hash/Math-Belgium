@@ -1,0 +1,138 @@
+/* ---------- Habillage de l'espace professeur, ÉTAPE 2 (02/12/2026) : sous-pages de « Mes classes » ----------
+ * Importé par `routes/CarnetPage.tsx` APRÈS `carnet.css`, `agenda.css`, `profil.css` et `espace-pages.css` (il les
+ * complète à spécificité égale). Jetons d'`espace.css` (`--ep-*`, rayons 14 / 12 / 10, carte de nuit) ; clair, sombre
+ * et thèmes « Aa » par les jetons ; cibles ≥ 44 px ; rien de plus large que 390 px. Ma semaine : `carnet.css`
+ * (section « Ma semaine ») ; page d'une classe : `page-classe.css`. Ici : en-tête propre des sous-pages
+ * (`TeteSousPage`), piste « ‹ Cette semaine › », colonne de droite de Ma semaine, Aujourd'hui en détail, agenda,
+ * Mon horaire, Ajouter une classe, Réglages de l'agenda, page des élèves, annoncer, fiche (panneau). */
+
+/* ---------- en-tête propre d'une sous-page : fil + titre + chips + actions ---------- */
+.ep-tete-sous { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ep-fil ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font: 600 0.875rem/1.3 var(--sans); color: var(--accent-ink); }
+.ep-fil li { min-width: 0; overflow-wrap: anywhere; }
+.ep-fil li + li::before { content: '·'; margin-right: 6px; }
+/* Lien du fil : cible de 44 px sans agrandir la ligne. */
+.ep-fil a { display: inline-flex; align-items: center; min-height: 44px; margin: -13px 0; color: inherit; text-decoration: none; }
+.ep-fil a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ep-fil a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ep-tete-sous-ligne { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: -6px; }
+.ep-tete-sous-texte { min-width: 0; max-width: 100%; }
+.ep-tete-sous h1 { margin: 0; font: 700 2.5rem/1.06 var(--serif); letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+.ep-tete-sous .ep-phrase { margin: 8px 0 0; max-width: 70ch; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
+.ep-tete-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ep-tete-chips .ep-chip { padding: 4px 12px; font-size: 0.875rem; }
+.ep-tete-sous-actions { min-width: 0; }
+.ep-tete-sous-actions .carnet-nav-periode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ep-tete-sous-actions .ep-piste-semaine { margin-right: auto; }
+.ep-tete-sous-actions .carnet-date-autre input { min-height: 44px; border-radius: var(--ep-rayon-bouton); }
+
+/* Piste « ‹ Cette semaine › » (comme les onglets d'année de l'accueil) : fond gris, choix en blanc. */
+.ep-piste-semaine { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--line-soft); }
+.ep-piste-fleche {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.ep-piste-fleche:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.ep-piste-ici {
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--ink);
+  font: 600 0.94rem var(--sans); cursor: pointer; white-space: nowrap;
+}
+.ep-piste-ici:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.ep-piste-ici.choisie, .ep-piste-ici:disabled { background: var(--surface); color: var(--ink); cursor: default; opacity: 1; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+.ep-piste-fleche:focus-visible, .ep-piste-ici:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 759px) {
+  .ep-tete-sous { gap: 12px; }
+  .ep-tete-sous h1 { font-size: 1.85rem; line-height: 1.12; }
+  .ep-tete-sous-actions .carnet-nav-periode { gap: 8px; }
+  .ep-tete-sous-actions .ep-piste-semaine { display: flex; width: 100%; margin: 0; justify-content: space-between; }
+  .ep-tete-sous-actions .ep-piste-ici { flex: 1 1 auto; }
+  .ep-tete-sous-actions .carnet-nav-periode > .ep-bouton { flex: 1 1 100%; }
+  .ep-tete-sous-actions .carnet-date-autre { flex: 1 1 auto; }
+  .ep-tete-sous-actions .carnet-date-autre input { width: 100%; max-width: none; box-sizing: border-box; }
+  .carnet-jour-tete-page .carnet-nav-periode > .agenda-bouton-evenement { flex: 1 1 auto; margin-left: 0; }
+}
+
+/* ---------- colonne de droite (Ma semaine) et cartes A du carnet ---------- */
+.ep-cadre .carnet-carte { padding: 18px 20px; }
+.carnet-carte > h3.ep-carte-titre { margin: 0 0 12px; font: 600 1.3rem/1.25 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.agenda-cote-semaine { gap: 16px; }
+.agenda-tableau-heures td.fort { font-size: 1rem; }
+/* Remise des points : carte à tuile d'icône (plus de cadre pointillé). */
+.ep-cadre .agenda-remise {
+  align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--line-soft); border-radius: var(--ep-rayon);
+  background: var(--surface); color: var(--accent-ink);
+}
+.agenda-remise-tuile { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--ep-rayon-tuile); background: var(--accent-soft); color: var(--accent-ink); }
+.ep-cadre .agenda-remise svg { margin: 0; }
+.ep-cadre .agenda-remise strong { color: var(--ink); font-size: 1rem; }
+.ep-cadre .agenda-remise p { gap: 3px; font-size: 0.94rem; }
+.agenda-evenements-semaine .agenda-a-venir-ligne { min-height: 44px; }
+.ep-cadre .carnet-semaine-tete .carnet-compte-semaine { flex-basis: auto; }
+
+/* ---------- Aujourd'hui en détail : heures en grands chiffres, cartes A ---------- */
+.ep-cadre .carnet-heures { border-radius: var(--ep-rayon); overflow: hidden; }
+.ep-cadre .carnet-heure-num { font: 600 0.9rem/1.25 var(--sans); color: var(--ink); width: 7.2em; }
+.ep-cadre .carnet-heure-plage { display: block; font: 600 1.05rem/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--ink-soft); }
+.ep-cadre .carnet-heure-pause { padding: 6px 16px; font: 500 0.82rem var(--sans); }
+.ep-cadre .carnet-heure.a-noter { background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface)); }
+.ep-cadre .carnet-heure.propose { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ep-cadre .carnet-heure.propose:is(.en-cours, .note) { outline-color: var(--good); }
+.ep-cadre .carnet-compteur { font-family: var(--sans); }
+.ep-cadre .carnet-raccourcis a { min-height: 44px; border-radius: var(--ep-rayon-bouton); }
+@media (max-width: 759px) {
+  .ep-cadre .carnet-maintenant { border-radius: var(--ep-rayon); padding: 16px; }
+  .ep-cadre .carnet-heure-num { width: auto; }
+}
+
+/* ---------- Agenda, Mon horaire, Ajouter une classe, Réglages : sections en cartes A ---------- */
+.ep-cadre .carnet-contenu .carnet-agenda, .ep-cadre .carnet-agenda, .ep-cadre .carnet-page-simple { max-width: 980px; }
+.ep-cadre .carnet-agenda,
+.ep-cadre .carnet-page-simple {
+  padding: 22px 24px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--ep-rayon); box-sizing: border-box;
+}
+.ep-cadre .carnet-agenda > h3, .ep-cadre .carnet-page-simple h3, .ep-cadre .agenda-reglages > h3 { font: 600 1.3rem/1.25 var(--serif); }
+.ep-cadre .carnet-fieldset { border-radius: var(--ep-rayon-tuile); }
+.ep-cadre .carnet-fieldset > legend { font: 700 1rem var(--sans); letter-spacing: 0; text-transform: none; }
+.ep-cadre .agenda-periode-num { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-soft); box-sizing: border-box; font: 600 1rem var(--serif); }
+.ep-cadre .agenda-ajouter { color: var(--accent-ink); }
+@media (max-width: 759px) {
+  .ep-cadre .carnet-agenda, .ep-cadre .carnet-page-simple { padding: 16px; }
+}
+
+/* ---------- Page des élèves : en-tête propre (fil « Mes classes · 4e C · Page des élèves ») ---------- */
+.ep-tete-sous.pce-tete { margin: 0 0 20px; }
+
+/* ---------- Annoncer une évaluation / donner un devoir ---------- */
+/* Étape actuelle : encre pleine (le cuivre reste aux actions) ; puce choisie : encre pleine, comme les choix de l'agenda. */
+.ep-cadre .annonce-etapes li.actuelle .annonce-etape-num { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ep-cadre .annonce-puce { border-radius: var(--ep-rayon-bouton); border-width: 1px; }
+.ep-cadre .annonce-puce:hover { border-color: var(--ink-soft); }
+.ep-cadre .annonce-puce.actif { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.ep-cadre .annonce-puce.actif :is(.annonce-code, .carnet-code-gen) { color: inherit; opacity: 0.85; }
+.ep-cadre .annonce-carte { padding: 22px 24px; }
+.ep-cadre .annonce-question { font: 600 1.2rem/1.3 var(--serif); }
+.ep-cadre .annonce-etape-num.petit { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 759px) {
+  .ep-cadre .annonce-carte { padding: 16px; }
+}
+
+/* ---------- Fiche d'une évaluation / d'un devoir et panneau latéral ---------- */
+.carnet-panneau-fond .carnet-panneau-tete h2 { font: 700 1.6rem/1.2 var(--serif); }
+.carnet-panneau-fond .carnet-panneau { border-radius: var(--ep-rayon) 0 0 var(--ep-rayon); }
+.carnet-panneau-fond .carnet-fermer { width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
+.carnet-panneau-fond .fi-etiquette { border-radius: 999px; padding: 3px 12px; letter-spacing: 0; }
+.carnet-panneau-fond .fi-lignes { padding: 4px 18px; border: 1px solid var(--line-soft); border-radius: var(--ep-rayon-tuile); background: var(--surface); }
+.carnet-panneau-fond .fi-ligne:last-child { border-bottom: 0; }
+.carnet-panneau-fond .fi-ligne dt { font-weight: 600; }
+.carnet-panneau-fond .fi-eleves { border-radius: var(--ep-rayon-tuile); }
+.carnet-panneau-fond .fi-confirmer { border-radius: var(--ep-rayon-tuile); }
+@media (max-width: 759px) {
+  .carnet-panneau-fond .carnet-panneau { border-radius: 0; }
+  .carnet-panneau-fond .carnet-panneau.feuille { border-radius: 16px 16px 0 0; }
+  .carnet-panneau-fond .fi-lignes { padding: 2px 14px; }
+}
+
+/* « À rattraper » dans une colonne étroite : la date garde une largeur lisible, le bouton passe dessous au besoin. */
+.ep-cadre .carnet-rattraper-liste li { flex-wrap: wrap; row-gap: 6px; }
+.ep-cadre .carnet-rattraper-quand { flex: 1 1 110px; }

@@ -1,4 +1,7 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
+import { IconeTrait } from '../compte/IconesEspace'
+import { heureFr } from '../../lib/habillageEspace'
+import { TeteSousPage } from './TeteSousPage'
 import { Link } from 'react-router-dom'
 import { ajouterJours, jourIso } from '../../lib/calendrierFwb'
 import { dateCourte, dateIso, dateLongue, progressionClasse, type Classe, type Seance } from '../../lib/carnet'
@@ -13,7 +16,7 @@ import { BandeauEvenement, IconeType, PuceType, RepereRemise } from './AgendaUi'
 import { ResumeHeuresEffectives, titreChapitre } from './HeuresEffectives'
 import { ListeARendre, PuceARendre } from './DevoirsARendre'
 import { devoirsARendre } from '../../lib/carnetDevoirs'
-import { capitale, chapitreEnCours, dateAbregee, derniereFois, heureCourte, lireDepuisOubliees, memoriserDepuisOubliees, resumeSeance, texteReperes, trierRecentes } from './outilsCarnet'
+import { capitale, chapitreEnCours, dateAbregee, derniereFois, lireDepuisOubliees, memoriserDepuisOubliees, resumeSeance, texteReperes, trierRecentes } from './outilsCarnet'
 import { nomEvaluation } from '../../lib/evaluationAnnoncee'
 
 const OUBLIEES_VISIBLES = 12
@@ -62,6 +65,7 @@ export function Aujourdhui({
   maintenant,
   onNoter,
   onNoterLibre,
+  avant,
 }: {
   grilles: GrilleHoraire[]
   cases: CaseHoraire[]
@@ -71,6 +75,8 @@ export function Aujourdhui({
   maintenant: Date
   onNoter: (c: Creneau) => void
   onNoterLibre: (classeId?: string, date?: string) => void
+  /** Posé entre l'en-tête de la page et la journée (« Matière vue à noter »). */
+  avant?: ReactNode
 }) {
   const id = useId()
   const ctx = useCarnet()
@@ -128,8 +134,8 @@ export function Aujourdhui({
     return (
       <li key={`${c.ecole_id}-${c.heureDebut}`} className={`carnet-heure ${st}${estPropose ? ' propose' : ''}`} aria-current={estPropose && st === 'en-cours' ? 'time' : undefined}>
         <span className="carnet-heure-num">
-          {numerosCreneau(c)} <span className="carnet-heure-plage">{heureCourte(c.debut)}</span>
-          <span className="carnet-sr"> à {heureCourte(c.fin)}</span>
+          {numerosCreneau(c)} <span className="carnet-heure-plage">{heureFr(c.debut)}</span>
+          <span className="carnet-sr"> à {heureFr(c.fin)}</span>
         </span>
         <PastilleClasse classe={classe} />
         <div className="carnet-heure-texte">
@@ -185,8 +191,8 @@ export function Aujourdhui({
     return (
       <li key={`s-${x.ecole_id}-${x.heureDebut}`} className="carnet-heure supprime">
         <span className="carnet-heure-num">
-          {numerosCreneau(x)} <span className="carnet-heure-plage">{heureCourte(x.debut)}</span>
-          <span className="carnet-sr"> à {heureCourte(x.fin)}</span>
+          {numerosCreneau(x)} <span className="carnet-heure-plage">{heureFr(x.debut)}</span>
+          <span className="carnet-sr"> à {heureFr(x.fin)}</span>
         </span>
         <div className="carnet-heure-texte">
           <span className="carnet-heure-titre">
@@ -205,41 +211,55 @@ export function Aujourdhui({
   }
 
   const titre = capitale(dateLongue(jourValide).replace(/ \d{4}$/, ''))
-  // Repères du jour affiché, seulement s'ils diffèrent de ceux du bandeau (aujourd'hui) : jamais doublés.
-  const reperes = texteReperes(jourValide) === texteReperes(aujourdhui) ? '' : texteReperes(jourValide)
   const sProp = propose ? seanceDuCreneau(propose, seances) : null
 
   return (
-    <div className="carnet-vue carnet-vue-jour">
-      <section className="carnet-colonne" aria-labelledby={`${id}-titre`}>
-        <div className="carnet-vue-tete">
-          <div>
-            {reperes && <p className="carnet-surtitre">{reperes}</p>}
-            <h2 id={`${id}-titre`} className="carnet-titre-vue">
-              {titre}
-              {jourValide === aujourdhui && <span className="carnet-sr"> (aujourd’hui)</span>}
-            </h2>
-          </div>
+    <>
+      <TeteSousPage
+        classe="carnet-jour-tete-page"
+        fil={[{ libelle: 'Mes classes', to: '/carnet' }, { libelle: 'Aujourd’hui en détail' }]}
+        titre={
+          <>
+            {titre}
+            {jourValide === aujourdhui && <span className="carnet-sr"> (aujourd’hui)</span>}
+          </>
+        }
+        titreId={`${id}-titre`}
+        chips={
+          texteReperes(jourValide) ? (
+            <ul className="ep-tete-chips" aria-label="En bref">
+              <li className="ep-chip">{texteReperes(jourValide)}</li>
+              {jourValide === aujourdhui && <li className="ep-chip ok">Aujourd’hui</li>}
+            </ul>
+          ) : undefined
+        }
+        actions={
           <div className="carnet-nav-periode" role="group" aria-label="Changer de jour">
-            <button type="button" className="carnet-bouton" aria-label="Jour précédent" onClick={() => setDate(jourOuvre(jourValide, -1))}>
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button type="button" className="carnet-bouton" disabled={jourValide === aujourdhui} onClick={() => setDate(aujourdhui)}>
-              Aujourd’hui
-            </button>
-            <button type="button" className="carnet-bouton" aria-label="Jour suivant" onClick={() => setDate(jourOuvre(jourValide, 1))}>
-              <span aria-hidden="true">›</span>
-            </button>
+            <div className="ep-piste-semaine">
+              <button type="button" className="ep-piste-fleche" aria-label="Jour précédent" onClick={() => setDate(jourOuvre(jourValide, -1))}>
+                <IconeTrait nom="precedent" />
+              </button>
+              <button type="button" className={`ep-piste-ici${jourValide === aujourdhui ? ' choisie' : ''}`} disabled={jourValide === aujourdhui} onClick={() => setDate(aujourdhui)}>
+                Aujourd’hui
+              </button>
+              <button type="button" className="ep-piste-fleche" aria-label="Jour suivant" onClick={() => setDate(jourOuvre(jourValide, 1))}>
+                <IconeTrait nom="chevron" />
+              </button>
+            </div>
             <label className="carnet-date-autre">
               <span className="carnet-sr">Autre jour</span>
               <input type="date" value={jourValide} onChange={(e) => setDate(e.target.value || aujourdhui)} />
             </label>
-            <button type="button" className="carnet-bouton principal agenda-bouton-evenement" onClick={() => ctx.nouvelEvenement({ du: jourValide, au: jourValide })}>
-              <span aria-hidden="true">+</span> Événement
+            <button type="button" className="ep-bouton principal agenda-bouton-evenement" onClick={() => ctx.nouvelEvenement({ du: jourValide, au: jourValide })}>
+              <IconeTrait nom="plus" />
+              Événement
             </button>
           </div>
-        </div>
-
+        }
+      />
+      {avant}
+    <div className="carnet-vue carnet-vue-jour">
+      <section className="carnet-colonne" aria-labelledby={`${id}-titre`}>
         {evenementsDuJour.length > 0 && (
           <div className="agenda-bandeaux">
             {evenementsDuJour.map((e) => {
@@ -301,7 +321,7 @@ export function Aujourdhui({
                   ) : (
                     <li key={`l${l.de.numero}`} className="carnet-heure libre">
                       <span className="carnet-heure-num">
-                        {l.de.numero === l.a.numero ? `H${l.de.numero}` : `H${l.de.numero}–H${l.a.numero}`} <span className="carnet-heure-plage">{heureCourte(l.de.debut)}</span>
+                        {l.de.numero === l.a.numero ? `H${l.de.numero}` : `H${l.de.numero}–H${l.a.numero}`} <span className="carnet-heure-plage">{heureFr(l.de.debut)}</span>
                       </span>
                       <span>Libre</span>
                     </li>
@@ -376,6 +396,7 @@ export function Aujourdhui({
         </section>
       </aside>
     </div>
+    </>
   )
 }
 

@@ -22,7 +22,7 @@ import { couleurClasse, useCarnet } from './contexteCarnet'
 import { ListeARendre } from './DevoirsARendre'
 import { EvaluationMatiere } from './EvaluationMatiere'
 import { FormClasse, type SaisieClasse } from './GestionClasses'
-import { CompteurClasse, heuresClasse, LigneAVenir } from './HeuresEffectives'
+import { CompteurClasse, heuresClasse, LigneAVenir, TuileDate } from './HeuresEffectives'
 import { MenuActions, type ActionMenu } from './MenuActions'
 import { ouvrirFiche, jourMois, texteReperes, trierRecentes } from './outilsCarnet'
 import { PanneauLateral } from './PanneauLateral'
@@ -301,16 +301,17 @@ export function PageClasse({
                 ) : (
                   <ul>
                     {aVenir.map((e) => (
-                      <LigneAVenir key={e.id} e={e} classe={classe} aujourdhui={aujourdhui} />
+                      <LigneAVenir key={e.id} e={e} classe={classe} aujourdhui={aujourdhui} tuile />
                     ))}
                     {remise && (
                       <li>
-                        <Link className="agenda-a-venir-ligne pc-remise" to="/carnet/reglages">
-                          <span className="pc-ico remise" aria-hidden="true">
-                            P{remise.numero}
-                          </span>
-                          <span>
-                            Remise des points P{remise.numero} · {dateCourteJour(remise.remise)}
+                        <Link className="agenda-a-venir-ligne avec-tuile pc-remise" to="/carnet/reglages">
+                          <TuileDate iso={remise.remise} />
+                          <span className="agenda-a-venir-texte">
+                            <span>
+                              Remise des points P{remise.numero}
+                              <span className="carnet-sr"> · {dateCourteJour(remise.remise)}</span>
+                            </span>
                           </span>
                         </Link>
                       </li>

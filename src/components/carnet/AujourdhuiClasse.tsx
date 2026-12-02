@@ -12,14 +12,16 @@ import { regrouperSignalements } from '../../lib/pasCompris'
 import { resoudreReference } from '../../lib/lienChapitre'
 import type { SignalementPasCompris } from '../../lib/pageClasseDonnees'
 import { useCarnet } from './contexteCarnet'
-import { heureCourte, trierRecentes } from './outilsCarnet'
+import { trierRecentes } from './outilsCarnet'
+import { heureFr } from '../../lib/habillageEspace'
+import { IconeTrait } from '../compte/IconesEspace'
 
 const minutesDe = (d: Date) => d.getHours() * 60 + d.getMinutes()
 
-/** « 3e heure (10h20) » / « H1–H2 (08h25) » d'un créneau. */
+/** « 3e heure (10 h 20) » / « 1re–2e heures (8 h 25) » d'un créneau (heure à la française, habillage du 02/12/2026). */
 function heureDuCreneau(c: Creneau): string {
   const n = c.heureFin > c.heureDebut ? `${ordinal(c.heureDebut)}–${ordinal(c.heureFin)} heures` : c.heureDebut === 0 ? 'heure zéro' : `${ordinal(c.heureDebut)} heure`
-  return `${n} (${heureCourte(c.debut)})`
+  return `${n} (${heureFr(c.debut)})`
 }
 
 export interface CoursANoter {
@@ -121,8 +123,9 @@ export function CarteAujourdhui({
   const lienProjeter = (principal: boolean) =>
     projeter && (
       <Link className={principal ? 'carnet-bouton principal pc-jour-principal' : 'pc-lien'} to={projeter.href}>
+        {principal && <IconeTrait nom="projeter" />}
         Projeter le point {projeter.numero}
-        {!principal && <span aria-hidden="true">&nbsp;›</span>}
+        {!principal && <IconeTrait nom="chevron" taille={16} />}
       </Link>
     )
 
@@ -130,23 +133,24 @@ export function CarteAujourdhui({
   if (a) {
     const c = a.creneau
     const quand = a.aujourdhui ? `Aujourd'hui · ${dateJourLong(aujourdhui)} · ${heureDuCreneau(c).replace(/ \(.*$/, '')}` : `À rattraper · ${dateJourLong(c.date)} · ${heureDuCreneau(c).replace(/ \(.*$/, '')}`
-    const nom = a.aujourdhui ? `de ${heureCourte(c.debut)}` : `du ${dateCourteJour(c.date)}`
+    const nom = a.aujourdhui ? `de ${heureFr(c.debut)}` : `du ${dateCourteJour(c.date)}`
     return (
       <section className="pc-jour a-noter" aria-labelledby="pc-jour-titre">
         <p className="pc-jour-quand">{quand}</p>
         <h2 id="pc-jour-titre" className="pc-jour-titre">
-          {a.aujourdhui ? `Cours de ${heureCourte(c.debut)} pas encore noté` : `Cours du ${dateJourLong(c.date)} (${heureCourte(c.debut)}) pas encore noté`}
+          {a.aujourdhui ? `Cours de ${heureFr(c.debut)} pas encore noté` : `Cours du ${dateJourLong(c.date)} (${heureFr(c.debut)}) pas encore noté`}
         </h2>
         {derniereFois}
         <div className="pc-jour-actions">
           <button type="button" className="carnet-bouton principal pc-jour-principal" onClick={() => (onNoterCreneau ? onNoterCreneau(c) : onNoter(classe.id))}>
+            <IconeTrait nom="coche" />
             Noter la séance {nom}
           </button>
           {lienProjeter(false)}
           {a.autres > 0 && (
             <Link className="pc-lien" to="/carnet/aujourdhui">
               {a.autres === 1 ? 'Une autre séance à noter' : `${a.autres} autres séances à noter`}
-              <span aria-hidden="true">&nbsp;›</span>
+              <IconeTrait nom="chevron" taille={16} />
             </Link>
           )}
         </div>
@@ -186,7 +190,16 @@ export function CarteAujourdhui({
 function Icone({ type }: { type: 'devoir' | 'evaluation' | 'difficulte' }) {
   return (
     <span className={`pc-ico ${type}`} aria-hidden="true">
-      {type === 'devoir' ? '✎' : type === 'evaluation' ? '◆' : '!'}
+      <IconeTrait nom={type === 'devoir' ? 'devoir' : type === 'evaluation' ? 'evaluation' : 'question'} taille={20} />
+    </span>
+  )
+}
+
+/** Chevron des lignes d'« À surveiller ». */
+function Chevron() {
+  return (
+    <span className="pc-chevron" aria-hidden="true">
+      <IconeTrait nom="chevron" />
     </span>
   )
 }
@@ -239,7 +252,7 @@ export function ASurveiller({
             <b>Devoir à rendre {devoir.devoir_pour ? dateJourLong(devoir.devoir_pour) : ''}</b>
             <span className="pc-surv-detail">{resumeDevoir(devoir, 80) || `donné le ${dateCourteJour(devoir.date_seance)}`}</span>
           </span>
-          <span className="pc-chevron" aria-hidden="true">›</span>
+          <Chevron />
         </Link>
       </li>,
     )
@@ -258,7 +271,7 @@ export function ASurveiller({
             </b>
             <span className="pc-surv-detail">{[matiere, pageEleves === 'publiee' ? 'publiée aux élèves' : null].filter(Boolean).join(' · ')}</span>
           </span>
-          <span className="pc-chevron" aria-hidden="true">›</span>
+          <Chevron />
         </Link>
       </li>,
     )
@@ -278,7 +291,7 @@ export function ASurveiller({
                 .join(' · ')}
             </span>
           </span>
-          <span className="pc-chevron" aria-hidden="true">›</span>
+          <Chevron />
         </a>
       </li>,
     )

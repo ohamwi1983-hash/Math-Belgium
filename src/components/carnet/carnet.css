@@ -254,60 +254,86 @@
   .carnet-panneau-pied .carnet-bouton.principal { flex-basis: 100%; order: -1; }
 }
 
-/* ---------- Ma semaine ---------- */
-.carnet-compte-semaine { margin: 0 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
-.carnet-compte-semaine .ok { color: var(--good); }
-.carnet-compte-semaine .a-noter { color: var(--accent-ink); }
-.carnet-semaine-cadre { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 8px; overflow-x: auto; }
-.carnet-grille-semaine { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; font-size: 0.8rem; }
-.carnet-grille-semaine thead th { text-align: left; font: 600 0.82rem var(--sans); color: var(--ink-soft); padding: 4px 6px; }
-.carnet-grille-semaine thead th.aujourdhui { color: var(--ink); }
-.carnet-grille-semaine thead td { width: 84px; }
-.carnet-aujourdhui { font-weight: 400; color: var(--accent-ink); }
-.carnet-grille-semaine tbody th { text-align: left; vertical-align: top; padding: 8px 4px 0 2px; font: 600 0.75rem var(--mono); color: var(--ink-soft); }
-.carnet-semaine-plage { display: block; font-weight: 400; color: var(--ink-faint); }
-.carnet-grille-semaine td { height: 60px; vertical-align: top; padding: 0; }
-.carnet-grille-semaine tr.pause th, .carnet-grille-semaine tr.pause td { height: auto; padding: 0 2px; font: 500 0.7rem var(--mono); color: var(--ink-faint); }
-.carnet-grille-semaine tr.pause th .carnet-semaine-plage { display: inline; }
-.carnet-td-libre { border: 1px dashed var(--line-soft); border-radius: var(--radius); }
-.carnet-td-libre.occupee { border: 0; }
-.carnet-td-sans, .carnet-td-conge { background: var(--surface-2); border-radius: var(--radius); }
-.carnet-case-sans, .carnet-case-conge { display: block; padding: 6px 8px; font-size: 0.75rem; color: var(--ink-faint); }
+/* ---------- Ma semaine ---------- (habillée le 02/12/2026, étape 2 : maquette A « Ma semaine » + code de B :
+ * case PLEINE de la couleur de la classe = séance notée, case DOUCE = à venir, contour CUIVRE = « Noter la séance »
+ * (une action), heures supprimées / sans cours HACHURÉES ; heures et dates en grands chiffres Fraunces). */
+.carnet-semaine-cadre { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 14px 16px 16px; overflow-x: auto; }
+.carnet-grille-semaine { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 6px; table-layout: fixed; font-size: 0.84rem; }
+.carnet-grille-semaine thead th { text-align: center; vertical-align: bottom; padding: 2px 2px 6px; font: 500 0.875rem/1.2 var(--sans); color: var(--ink-soft); }
+.carnet-jour-tete { display: inline-flex; flex-direction: column; align-items: center; min-width: 56px; padding: 5px 12px 6px; border-radius: var(--ep-rayon-tuile, 12px); }
+.carnet-jour-nom { font: 500 0.82rem/1.2 var(--sans); }
+.carnet-jour-num { font: 600 1.6rem/1.05 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
+.carnet-grille-semaine thead th.aujourdhui .carnet-jour-tete { background: var(--ink); color: var(--surface); }
+.carnet-grille-semaine thead th.aujourdhui .carnet-jour-num { color: var(--surface); }
+.carnet-aujourdhui { display: block; margin-top: 4px; font: 600 0.8rem/1.2 var(--sans); color: var(--accent-ink); }
+.carnet-grille-semaine thead td { width: 76px; }
+.carnet-grille-semaine tbody th { text-align: left; vertical-align: top; padding: 8px 4px 0 2px; font-weight: 400; color: var(--ink-soft); }
+.carnet-semaine-num { display: block; font: 700 0.9rem/1.2 var(--sans); color: var(--ink); }
+.carnet-semaine-plage { display: block; font: 600 1.05rem/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--ink-soft); white-space: nowrap; }
+.carnet-grille-semaine td { height: 66px; vertical-align: top; padding: 0; }
+.carnet-grille-semaine tr.pause th, .carnet-grille-semaine tr.pause td { height: auto; padding: 8px 2px 2px; border-top: 1px dashed var(--line); font: 500 0.82rem var(--sans); color: var(--ink-faint); }
+.carnet-grille-semaine tr.pause th .carnet-semaine-plage { display: inline; font: inherit; color: inherit; }
+.carnet-td-libre { border-radius: var(--radius); }
+/* Heures sans cours, congés, heures supprimées : hachurées (jamais une couleur de classe). */
+.carnet-td-sans, .carnet-td-conge, .carnet-legende-case.sans, .carnet-li-sans .carnet-case-sans, .carnet-case-conge.seul {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--line) 70%, transparent) 0 1.5px, transparent 1.5px 9px), var(--surface-2);
+  border-radius: var(--radius);
+}
+.carnet-case-sans, .carnet-case-conge { display: block; padding: 8px 10px; font-size: 0.8rem; color: var(--ink-soft); }
 .carnet-case-semaine {
-  display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; min-height: 60px; padding: 7px 9px; box-sizing: border-box;
-  border: 0; border-radius: var(--radius); font: 500 0.8rem/1.3 var(--sans); text-align: left; cursor: pointer; overflow: hidden;
+  position: relative; display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; min-height: 64px; padding: 8px 10px; box-sizing: border-box;
+  border: 0; border-radius: var(--radius); font: 500 0.84rem/1.3 var(--sans); text-align: left; cursor: pointer; overflow: hidden;
 }
 .carnet-case-semaine strong { font-weight: 700; }
-.carnet-case-semaine.note { background: var(--c-doux); color: var(--c-encre); box-shadow: inset 4px 0 0 var(--c); padding-left: 12px; }
-.carnet-case-semaine.note:hover { filter: brightness(0.97); }
-.carnet-case-semaine.a-noter { border: 2px dashed var(--accent); background: var(--carnet-a-noter); color: var(--accent-ink); justify-content: center; align-items: center; text-align: center; font-weight: 600; }
-.carnet-case-semaine.en-cours { border: 2px dashed var(--good); background: var(--good-soft); color: var(--good); justify-content: center; align-items: center; text-align: center; font-weight: 600; }
-.carnet-case-semaine.a-venir { border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); }
-.carnet-case-semaine.a-venir:hover { border-color: var(--accent-soft-line); }
-.carnet-case-resume { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-.carnet-case-quand { font: 500 0.75rem var(--mono); opacity: 0.85; }
-.carnet-legende { margin: 0; }
-.carnet-restantes-bloc { flex: 1 1 100%; min-width: 0; }
-.carnet-restantes-bloc .compte-section { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 16px; }
-.carnet-restantes-bloc .compte-section h2 { font: 600 1.12rem var(--serif); }
-.carnet-jours-onglets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.carnet-jour-onglet {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 4px;
-  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 600 0.85rem var(--sans); cursor: pointer;
+/* Notée : PLEINE (couleur de la classe), coche dans un rond. */
+.carnet-case-semaine.note { background: var(--c); color: var(--carnet-sur-couleur); padding-right: 30px; }
+.carnet-case-semaine.note:hover { filter: brightness(1.07); }
+.carnet-case-coche {
+  position: absolute; top: 7px; right: 7px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--carnet-sur-couleur) 24%, transparent); color: var(--carnet-sur-couleur);
 }
-.carnet-jour-onglet span { font: 500 0.75rem var(--mono); color: var(--ink-soft); }
-.carnet-jour-onglet[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.carnet-jour-onglet[aria-selected="true"] span { color: inherit; opacity: 0.8; }
-.carnet-jour-titre { margin: 12px 0 8px; font-weight: 700; }
-.carnet-semaine-jour { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.carnet-semaine-jour > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: stretch; }
-.carnet-semaine-jour > li.pause { display: block; padding: 2px 0 2px 86px; font: 500 0.72rem var(--mono); color: var(--ink-faint); }
-.carnet-semaine-jour > li.pause .carnet-semaine-plage { display: inline; }
-.carnet-semaine-heure { font: 600 0.78rem var(--mono); color: var(--ink-soft); padding-top: 8px; }
-.carnet-semaine-jour .carnet-case-semaine { min-height: 52px; }
-.carnet-case-vide { display: block; padding: 12px; border: 1px dashed var(--line-soft); border-radius: var(--radius); color: var(--ink-faint); font-size: 0.85rem; }
-.carnet-li-sans .carnet-case-sans { background: var(--surface-2); border-radius: var(--radius); padding: 12px; }
-.carnet-case-conge.seul { background: var(--surface-2); border-radius: var(--radius); padding: 16px; margin: 0; }
+/* À venir : DOUCE. */
+.carnet-case-semaine.a-venir { background: var(--c-doux); color: var(--c-encre); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.carnet-case-semaine.a-venir:hover { box-shadow: inset 0 0 0 1.5px var(--c); }
+/* À noter (passé ou en cours) : l'ACTION — fond de la page, contour cuivre, « Noter la séance » en cuivre foncé. */
+.carnet-case-semaine:is(.a-noter, .en-cours) { background: var(--surface); box-shadow: inset 0 0 0 2px var(--accent); color: var(--ink); }
+.carnet-case-semaine.en-cours { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); }
+.carnet-case-semaine:is(.a-noter, .en-cours) .carnet-case-resume { display: flex; align-items: center; gap: 5px; color: var(--accent-ink); font-weight: 700; }
+.carnet-case-semaine:is(.a-noter, .en-cours) .carnet-case-resume svg { flex: none; }
+.carnet-case-semaine:is(.a-noter, .en-cours):hover { box-shadow: inset 0 0 0 3px var(--accent); }
+.carnet-case-resume { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.carnet-case-quand { font: 500 0.78rem var(--sans); opacity: 0.9; }
+.carnet-legende { margin: 0; }
+.carnet-semaine-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.875rem; color: var(--ink-soft); }
+.carnet-semaine-legende li { display: inline-flex; align-items: center; gap: 8px; }
+.carnet-legende-case { display: inline-block; flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; }
+.carnet-legende-case.plein { background: var(--sky); }
+.carnet-legende-case.doux { background: var(--sky-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sky) 30%, transparent); }
+.carnet-legende-case.a-noter { background: var(--surface); border: 2px solid var(--accent); }
+.carnet-legende-case.sans { border-radius: 4px; }
+.carnet-restantes-bloc { flex: 1 1 100%; min-width: 0; }
+.carnet-restantes-bloc .compte-section { background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 20px; }
+.carnet-restantes-bloc .compte-section h2 { font: 600 1.25rem var(--serif); }
+/* Téléphone : un jour à la fois, onglets en piste grise (comme les années de l'accueil), grand chiffre du jour. */
+.carnet-jours-onglets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--ep-rayon, 14px); background: var(--line-soft); }
+.carnet-jour-onglet {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: 4px; border: 0;
+  border-radius: 11px; background: transparent; color: var(--ink); font: 500 0.85rem/1.2 var(--sans); cursor: pointer;
+}
+.carnet-jour-onglet span { font: 600 1.3rem/1.05 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
+.carnet-jour-onglet[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.carnet-jour-onglet[aria-selected="true"] span { color: inherit; }
+.carnet-jour-titre { margin: 16px 0 8px; font: 700 1.25rem/1.25 var(--serif); color: var(--ink); }
+.carnet-semaine-jour { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.carnet-semaine-jour > li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.carnet-semaine-jour > li.pause { display: block; padding: 2px 0 2px 76px; font: 500 0.8rem var(--sans); color: var(--ink-faint); }
+.carnet-semaine-jour > li.pause .carnet-semaine-plage { display: inline; font: inherit; color: inherit; }
+.carnet-semaine-heure { padding-top: 8px; color: var(--ink-soft); }
+.carnet-semaine-heure .carnet-semaine-plage { font-size: 0.95rem; }
+.carnet-semaine-jour .carnet-case-semaine { min-height: 56px; }
+.carnet-case-vide { display: block; padding: 12px 2px; border-top: 1px solid var(--line-soft); color: var(--ink-faint); font-size: 0.9rem; }
+.carnet-li-sans .carnet-case-sans { padding: 12px; }
+.carnet-case-conge.seul { padding: 16px; margin: 0; }
 
 /* ---------- page d'une classe ---------- */
 .carnet-vue-classe { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 16px; }

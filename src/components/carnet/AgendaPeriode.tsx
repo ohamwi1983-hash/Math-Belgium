@@ -136,7 +136,9 @@ export function AgendaPeriode({
 
   return (
     <section className="compte-section carnet-agenda" aria-labelledby={`${id}-titre`}>
-      <h2 id={`${id}-titre`}>Agenda d'une période</h2>
+      <h2 id={`${id}-titre`} className="carnet-sr">
+        Agenda d'une période
+      </h2>
       <p className="compte-aide">Toutes les séances d'une période, semaine par semaine, avec les congés de la Fédération Wallonie-Bruxelles : à imprimer, télécharger ou copier pour Smartschool.</p>
 
       <div className="carnet-agenda-champs">

@@ -156,7 +156,9 @@ export function RepereRemise({ ecoleId, nomEcole, periodes, evenements, aujourdh
   const sansCours = texteSansCours(j.sansCours)
   return (
     <div className="agenda-remise" role="note">
-      <IconeType type="remise" taille={18} />
+      <span className="agenda-remise-tuile" aria-hidden="true">
+        <IconeType type="remise" taille={20} />
+      </span>
       <p>
         <strong>
           {nomEcole ? `${nomEcole} · ` : ''}Remise des points P{p.numero} : {dateJourLong(p.remise)}
@@ -177,7 +179,9 @@ export function CarteRemise({ ecoleId, nomEcole, periodes, aujourdhui }: { ecole
   const s = periodeSuivante(p, periodes)
   return (
     <div className="agenda-remise" role="note">
-      <IconeType type="remise" taille={18} />
+      <span className="agenda-remise-tuile" aria-hidden="true">
+        <IconeType type="remise" taille={20} />
+      </span>
       <p>
         <strong>
           {nomEcole ? `${nomEcole} · ` : ''}Remise des points P{p.numero} : {dateCourteJour(p.remise)}

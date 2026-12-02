@@ -131,7 +131,7 @@ async function parcours(browser, { mobile, sombre }) {
   verifier(/4e · 4 h\/semaine · Athénée d’essai · \d+ séances? notées?/.test(await page.locator('.pc-meta').innerText()), 'ligne d’infos (niveau, heures, école, séances)')
   verifier((await page.locator('.pc-pastille.ok').innerText()).includes('Page des élèves publiée'), 'pastille « ✓ Page des élèves publiée »')
   const jour = await page.locator('.pc-jour').innerText()
-  verifier(/Cours du mercredi 25\/11 \(08h25\) pas encore noté/.test(jour), `carte : cours à noter nommé (${jour.split('\n')[1]})`)
+  verifier(/Cours du mercredi 25\/11 \(8\sh\s25\) pas encore noté/.test(jour), `carte : cours à noter nommé (${jour.split('\n')[1]})`)
   verifier(/Dernière fois \(jeu\. 26\/11\)|Dernière fois \(lun\. 23\/11\)/.test(jour), 'carte : « Dernière fois (…) »')
   verifier(/Projeter le point \d/.test(jour), 'carte : « Projeter le point n »')
   const principaux = await page.locator('.pc .carnet-bouton.principal:visible').allInnerTexts()
@@ -305,13 +305,13 @@ async function parcours(browser, { mobile, sombre }) {
     await page.keyboard.press('Escape')
   }
 
-  // 7. 5e A : cours d'aujourd'hui à noter → « Noter la séance de 08h25 » ouvre le panneau sur ce créneau.
+  // 7. 5e A : cours d'aujourd'hui à noter → « Noter la séance de 8 h 25 » ouvre le panneau sur ce créneau.
   await aller(page, `/carnet/classe/${C5A}`)
   const j5 = (await page.locator('.pc-jour').textContent()).replace(/\s+/g, ' ')
-  verifier(/Aujourd'hui · vendredi 27\/11 · 1re heure/.test(j5) && /Cours de 08h25 pas encore noté/.test(j5), `5e A : « Cours de 08h25 pas encore noté » (${j5.slice(0, 120)})`)
-  await page.locator('.pc-jour button', { hasText: 'Noter la séance de 08h25' }).click()
+  verifier(/Aujourd'hui · vendredi 27\/11 · 1re heure/.test(j5) && /Cours de 8\sh\s25 pas encore noté/.test(j5), `5e A : « Cours de 8 h 25 pas encore noté » (${j5.slice(0, 120)})`)
+  await page.locator('.pc-jour button', { hasText: /Noter la séance de 8\sh\s25/ }).click()
   const panneau = await page.waitForSelector('.carnet-panneau', { timeout: 8000 }).then(() => true, () => false)
-  verifier(panneau, '« Noter la séance de 08h25 » ouvre le panneau')
+  verifier(panneau, '« Noter la séance de 8 h 25 » ouvre le panneau')
   if (panneau) {
     const t = await page.locator('.carnet-panneau').innerText()
     verifier(/5e A/.test(t) && /(1re heure|H1|08h25)/.test(t), 'panneau pré-rempli : 5e A, 1re heure')
@@ -322,7 +322,7 @@ async function parcours(browser, { mobile, sombre }) {
   // 8. 6e B : rien à noter → « Prochain cours », Projeter en principal, « Noter la séance » secondaire.
   await aller(page, `/carnet/classe/${C6B}`)
   const j6 = (await page.locator('.pc-jour').textContent()).replace(/\s+/g, ' ')
-  verifier(/Prochain cours : aujourd'hui · 3e heure \(10h20\) — point \d+ à (finir|voir)/.test(j6), `6e B : « Prochain cours … » (${j6.slice(0, 140)})`)
+  verifier(/Prochain cours : aujourd'hui · 3e heure \(10\sh\s20\) — point \d+ à (finir|voir)/.test(j6), `6e B : « Prochain cours … » (${j6.slice(0, 140)})`)
   const p6 = await page.locator('.pc .carnet-bouton.principal:visible').evaluateAll((l) => l.map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href') })))
   verifier(p6.length === 1 && /^Projeter le point \d+$/.test(p6[0].t) && /#projeter$/.test(p6[0].h ?? ''), `6e B : Projeter en principal (${p6.map((x) => x.t).join(' | ')})`)
   verifier((await page.locator('.pc-jour button:not(.principal)', { hasText: 'Noter la séance' }).count()) === 1, '6e B : « Noter la séance » en secondaire')
