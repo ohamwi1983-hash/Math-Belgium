@@ -422,10 +422,6 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen39', label: 'Modéliser une fonction sinusoïdale en contexte (56gen39)' },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen40', label: "Détective d'erreurs : trigonométrie (56gen40)", processus: 3 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen41', label: 'Modéliser des relevés réels (56gen41)', processus: 3 },
-  // ⟨5e (6h), « Fonctions trigonométriques » — réservé : copies 56gen29–56gen42 (chantier D, sections encadrer-pi,
-  //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
-  //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par
-  //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes.⟩
   // 5e (6h), « Fonctions trigonométriques » : copies enrichies 56gen29–56gen37 (chantier D1, 02/12/2026).
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'encadrer-pi', generatorId: '56gen29', label: 'Encadrer π comme Archimède (56gen29)', processus: 2 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'arcs-secteurs', generatorId: '56gen30', label: 'Arcs et secteurs (56gen30)' },

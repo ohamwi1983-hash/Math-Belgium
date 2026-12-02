@@ -56,9 +56,6 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E, chapitreSlug: 'lieux-geometriques' },
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E, chapitreSlug: 'coniques' },
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'nombres-reels-suites' },
-  // ⟨5e (6h) « Fonctions trigonométriques » : à DÉCOMMENTER par le chantier D dès que le premier adaptateur papier 56genN
-  //   du chapitre est câblé (`EVALUATION_ADAPTER_REGISTRY_56` + `generateursPilote.ts`) — avant, « Me préparer à
-  //   l'évaluation » ouvrirait une page sans aucun générateur.⟩
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'fonctions-trigonometriques' }, // activé par le chantier D1 (02/12/2026)
 ]
 

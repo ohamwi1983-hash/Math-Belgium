@@ -813,9 +813,6 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen17'] = versionPapier(adaptateur56gen17) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen18'] = versionPapier(adaptateur56gen18) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen19'] = versionPapier(adaptateur56gen19) as unknown as AdaptateurFeuilleExercices<never>
 
-// ⟨5e (6h) — « Fonctions trigonométriques » : réservé aux adaptateurs 56gen29–56gen42 (copies, chantier D) puis
-//   56gen43–56gen50 (nouveaux, chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un
-//   bloc par chantier.⟩
 // Chantier D2 : copies enrichies 56gen38 (← 5gen54), 56gen39 (← 5gen13, adaptateur mixte), 56gen40 (← 5gen50),
 // 56gen41 (← 5gen57). Le quiz 56gen42 n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`.
 import { adaptateurEvaluationPhiHorsExtremum as adaptateur56gen38 } from '../entrainement/5e-6h/generateurs56/phiHorsExtremum/exportEvaluation'
