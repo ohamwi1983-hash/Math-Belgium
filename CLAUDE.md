@@ -24,7 +24,11 @@ liens directs.
   (`NetworkOnly`, l'`index.html` précaché ne sert que hors connexion) pour qu'un déploiement se voie dès le
   chargement, sans vider le cache ; une page déjà ouverte n'est rechargée que si elle est ancienne, au
   changement de page suivant (jamais en projection) — `src/lib/miseAJourSite.ts`. Ne pas remettre de
-  `navigateFallback` (cache d'abord : c'est ce qui montrait l'ancienne version).
+  `navigateFallback` (cache d'abord : c'est ce qui montrait l'ancienne version). Précache réduit au SQUELETTE
+  (`index.html` + ce qu'il charge d'office, `manifestTransforms`) ; le reste de `/assets/` est gardé au passage
+  (`CacheFirst`). Ne jamais revenir à un précache de tous les fichiers : le 02/12/2026, ≈ 1 580 fichiers par appareil
+  et par déploiement ont fait dépasser le million de requêtes CDN du compte Vercel gratuit (compte suspendu). Pour la
+  même raison, regrouper les mises en ligne (un envoi par lot validé).
 
 ## Principe d'architecture : gabarit unique + contenu en données
 

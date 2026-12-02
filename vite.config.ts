@@ -1,11 +1,17 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+
+// Dossier de sortie réel (`--outDir` des builds de test compris), lu par le tri du précache ci-dessous.
+let dossierSortie = resolve('dist')
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    { name: 'retenir-dossier-sortie', configResolved: (c) => { dossierSortie = resolve(c.root, c.build.outDir) } },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
@@ -40,7 +46,26 @@ export default defineConfig({
         // le paquet ne serait plus dans le précache. `directoryIndex: null` :
         // `/` ne doit pas tomber sur l'`index.html` précaché (la route du précache passe avant les autres).
         // Rechargement d'une page déjà ouverte : `src/lib/miseAJourSite.ts`.
+        // 02/12/2026 (compte Vercel suspendu : 1 000 000 de requêtes CDN dépassées sur 30 jours) : avant, le précache
+        // contenait TOUS les js/css (≈ 1 580 fichiers, ≈ 30 Mo), retéléchargés par chaque appareil à la première visite
+        // et en grande partie après CHAQUE déploiement. Désormais : seulement le squelette — `index.html` et les
+        // fichiers qu'il charge d'office (script d'entrée, modulepreload, feuilles de style) ; tout le reste (chapitres
+        // à la demande, générateurs, ateliers, projection, polices) est gardé AU PASSAGE (`CacheFirst` ci-dessous,
+        // fichiers à empreinte donc immuables) : hors connexion, ce qui a déjà été ouvert reste disponible. Ne pas
+        // revenir à un précache de tous les fichiers.
         globPatterns: ['**/*.{js,css}', 'index.html'],
+        manifestTransforms: [
+          async (entrees) => {
+            let html = ''
+            try {
+              html = readFileSync(join(dossierSortie, 'index.html'), 'utf8')
+            } catch {
+              return { manifest: entrees, warnings: ['index.html introuvable : précache complet gardé'] }
+            }
+            const garder = entrees.filter((e) => e.url === 'index.html' || html.includes(`/${e.url}`) || !/\.(js|css)$/.test(e.url))
+            return { manifest: garder, warnings: [] }
+          },
+        ],
         navigateFallback: null,
         directoryIndex: null,
         runtimeCaching: [
@@ -49,6 +74,16 @@ export default defineConfig({
             handler: 'NetworkOnly',
             options: {
               precacheFallback: { fallbackURL: 'index.html' },
+            },
+          },
+          {
+            // Fichiers à empreinte (`/assets/…-<hash>.js|css|woff2|…`) : immuables, gardés quand la page les demande.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fichiers-du-site',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 24 * 60 * 60, purgeOnQuotaError: true },
+              cacheableResponse: { statuses: [200] },
             },
           },
         ],
