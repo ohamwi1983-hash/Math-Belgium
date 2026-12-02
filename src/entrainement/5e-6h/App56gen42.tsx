@@ -28,7 +28,7 @@ function nouvelleSession(theme: VarianteQuizTrigonometrie5e): EtatSessionQuizTri
   return demarrerSessionQuizTrigonometrie5e(reglagesPourTheme(theme), creerGenerateurSansRepetition(theme));
 }
 
-/** 5gen40 — "Trigonométrie" (quiz vrai/faux), chapitre 2, réplique mécanique du patron quiz
+/** 56gen42 — « Fonctions trigonométriques » (quiz vrai/faux, 5e (6h), copie enrichie de 5gen40), réplique mécanique du patron quiz
  * vrai/faux déjà établi au chapitre 1 (5gen39) et sur le 4e (gen59-62). Contrairement aux autres
  * générateurs, le thème (variante) n'est pas tiré au hasard : c'est l'ÉLÈVE qui le choisit sur un
  * écran d'accueil dédié. "Changer de thème" (`ResumeSessionQuizTrigonometrie5e`) ramène à CET écran
@@ -69,9 +69,9 @@ export function App56gen42() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <p className="app-eyebrow">5e — Entraînement</p>
-        <h1 className="app-title">Trigonométrie — vrai ou faux</h1>
-        <p className="app-subtitle">Chapitre 2{themeChoisi ? ` — ${CATALOGUE_VARIANTES.find((v) => v.id === themeChoisi)?.label}` : ""}</p>
+        <p className="app-eyebrow">5e (6h) — Entraînement</p>
+        <h1 className="app-title">Fonctions trigonométriques — vrai ou faux</h1>
+        <p className="app-subtitle">{themeChoisi ? (CATALOGUE_VARIANTES.find((v) => v.id === themeChoisi)?.label ?? "Fonctions trigonométriques") : "Fonctions trigonométriques"}</p>
         <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={onGenererDev} />
         {enCoursDeSession && etat && (
           <div className="progress">

@@ -3,6 +3,7 @@ import type { FragmentConsigne } from "../../../../export/genererFeuilleExercice
 import type { DonneesDetectiveTrig, IdDescriptionTrig, ResultatDetectiveTrig } from "../core/detectiveTrig.types";
 import { souderPonctuation } from "../../../../4e/ui/formatDetectiveVecteurs";
 import { ensembleLatex, piLatex, rat } from "../../../../5e-4h/moteur5e/trigExact";
+import { aideSaisieSupport56, aidesCorrectionSupport56, descriptionSupport56, enonceSupport56, estSupport56, nomErreurSupport56, precisionSupport56, prefixeSupport56, regleLigneSupport56, reglesSupport56, reponseSupport56, sectionSupport56 } from "../moteur/supports56";
 import {
   angleRadians,
   calculEquation,
@@ -36,7 +37,9 @@ export const CONSIGNE_GENERALE = "Une ligne de cette résolution est fausse. Tro
 
 /** Section du cours de la variante (renvois « (cours, § n) »). */
 export function sectionCours(e: DonneesDetectiveTrig): number {
-  return e.variante === "secteur" ? 1 : e.variante === "parametres" ? 4 : 7;
+  // Points du chapitre 5e (6h) « Fonctions trigonométriques » : arcs et secteurs 2, paramètres 8.
+  if (estSupport56(e)) return sectionSupport56(e);
+  return e.variante === "secteur" ? 2 : e.variante === "parametres" ? 8 : 7;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -48,6 +51,7 @@ export function enonceExercice(e: DonneesDetectiveTrig): Fragments {
 }
 
 function enonceBrut(e: DonneesDetectiveTrig): Fragments {
+  if (estSupport56(e)) return enonceSupport56(e);
   switch (e.variante) {
     case "secteur":
       return [t(`Un secteur circulaire a un rayon de ${e.r} cm et un angle au centre de ${e.d}°. L'élève doit calculer son aire (valeur exacte).`)];
@@ -79,10 +83,12 @@ export function lignesCopie(e: DonneesDetectiveTrig): Fragments[] {
 export function resultatLatex(r: ResultatDetectiveTrig): string {
   if (r.genre === "aire") return r.latex;
   if (r.genre === "abscisse") return piLatex(r.x);
+  if (r.genre === "valeur") return r.latex;
   return ensembleLatex(r.angles);
 }
 
 export function reponseFragments(e: DonneesDetectiveTrig, r: ResultatDetectiveTrig = resultat(e)): Fragments {
+  if (estSupport56(e)) return reponseSupport56(e, r);
   switch (e.variante) {
     case "secteur":
       return [l(`A = ${resultatLatex(r)}`), t(" cm²")];
@@ -94,10 +100,12 @@ export function reponseFragments(e: DonneesDetectiveTrig, r: ResultatDetectiveTr
 }
 
 export function prefixeChamp(e: DonneesDetectiveTrig): string {
+  if (estSupport56(e)) return prefixeSupport56(e);
   return e.variante === "secteur" ? "A =" : e.variante === "parametres" ? "x =" : "S =";
 }
 
 export function aideSaisie(e: DonneesDetectiveTrig): string {
+  if (estSupport56(e)) return aideSaisieSupport56(e);
   switch (e.variante) {
     case "secteur":
       return "Écris la valeur exacte, par exemple 6π ou 25π/4 (bouton π ou « pi »).";
@@ -117,6 +125,7 @@ export function consignesEcrans(e: DonneesDetectiveTrig): Fragments[] {
   let precision: Fragments = [t(" (valeur exacte).")];
   if (e.variante === "secteur") precision = [t(" : l'aire exacte du secteur, en cm².")];
   else if (e.variante === "parametres") precision = [t(" : une abscisse exacte où "), l("f"), t(" atteint son maximum.")];
+  else if (estSupport56(e)) precision = precisionSupport56(e);
   else precision = [t(" : toutes les solutions de "), l("[0\\,;\\,2\\pi["), t(", séparées par « ; ».")];
   return [
     [t("Quelle ligne de la copie est fausse ?")],
@@ -134,6 +143,8 @@ export function descriptionFragments(id: IdDescriptionTrig, e: DonneesDetectiveT
 }
 
 function descriptionBrute(id: IdDescriptionTrig, e: DonneesDetectiveTrig): Fragments {
+  const d56 = descriptionSupport56(id, e);
+  if (d56) return d56;
   const d = e.variante === "secteur" ? e.d : 0;
   const sinus = e.variante === "equation" && e.fonction === "sin";
   switch (id) {
@@ -252,10 +263,13 @@ function descriptionBrute(id: IdDescriptionTrig, e: DonneesDetectiveTrig): Fragm
     case "rejeterKpi":
       return [t("Il fallait aussi rejeter les valeurs "), l("x = k\\pi"), t(".")];
   }
+  // Identifiants des supports 5e (6h) : traités par `descriptionSupport56` (jamais atteint).
+  return [];
 }
 
 /** Nom court de l'erreur (réponse brève, barème). */
 export function nomErreur(e: DonneesDetectiveTrig): string {
+  if (estSupport56(e)) return nomErreurSupport56(e);
   switch (e.type) {
     case "piOublie":
       return "π perdu dans la conversion en radians";
@@ -291,6 +305,7 @@ export function nomErreur(e: DonneesDetectiveTrig): string {
 // ---------------------------------------------------------------------------------------------
 
 function reglesCopie(e: DonneesDetectiveTrig): Fragments {
+  if (estSupport56(e)) return reglesSupport56(e);
   switch (e.variante) {
     case "secteur":
       return [t("Règles utilisées dans cette copie : la conversion "), l("\\theta = d \\times \\dfrac{\\pi}{180}"), t(" et l'aire d'un secteur "), l("A = \\dfrac{1}{2}\\,r^2\\,\\theta"), t(", avec "), l("\\theta"), t(" en radians.")];
@@ -306,6 +321,7 @@ function reglesCopie(e: DonneesDetectiveTrig): Fragments {
 }
 
 function regleLigne(e: DonneesDetectiveTrig): Fragments {
+  if (estSupport56(e)) return regleLigneSupport56(e);
   switch (e.type) {
     case "piOublie":
       return [t("Rappel : "), l("\\theta_{\\text{rad}} = \\theta_{\\text{deg}} \\times \\dfrac{\\pi}{180}"), t(".")];
@@ -347,18 +363,19 @@ export function aidesEcran(e: DonneesDetectiveTrig, ecran: number): Fragments[] 
 }
 
 function aidesCorrection(e: DonneesDetectiveTrig): Fragments[] {
+  if (estSupport56(e)) return aidesCorrectionSupport56(e);
   switch (e.variante) {
     case "secteur": {
       const th = piLatex(angleRadians(e));
       return [
-        [t("Aire d'un secteur, avec l'angle en radians (cours, point 1) : "), l("A = \\dfrac{1}{2}\\,r^2\\,\\theta"), t(", où "), l("\\theta = d \\times \\dfrac{\\pi}{180}"), t(".")],
+        [t("Aire d'un secteur, avec l'angle en radians (cours, point 2) : "), l("A = \\dfrac{1}{2}\\,r^2\\,\\theta"), t(", où "), l("\\theta = d \\times \\dfrac{\\pi}{180}"), t(".")],
         [t("Ici "), l(`\\theta = ${e.d} \\times \\dfrac{\\pi}{180} = ${th}`), t(", donc "), l(`A = \\dfrac{1}{2} \\times ${e.r}^2 \\times ${th}`), t(" : il reste à calculer.")],
       ];
     }
     case "parametres": {
       const c = calculParametres(e, false);
       return [
-        [t("Construction (cours, point 4) : "), l("T = \\dfrac{2\\pi}{\\omega}"), t(", "), l("\\Phi = -\\dfrac{\\varphi}{\\omega}"), t(" ; à partir de "), l("\\Phi"), t(", le maximum vient un quart de période plus loin si "), l("A > 0"), t(", trois quarts de période plus loin si "), l("A < 0"), t(".")],
+        [t("Construction (cours, point 8) : "), l("T = \\dfrac{2\\pi}{\\omega}"), t(", "), l("\\Phi = -\\dfrac{\\varphi}{\\omega}"), t(" ; à partir de "), l("\\Phi"), t(", le maximum vient un quart de période plus loin si "), l("A > 0"), t(", trois quarts de période plus loin si "), l("A < 0"), t(".")],
         [t("Ici "), l(`T = ${piLatex(c.T)}`), t(", "), l(`\\Phi = ${piLatex(c.Phi)}`), t(" et "), l(`A ${e.A > 0 ? ">" : "<"} 0`), t(" : calcule "), l(e.A > 0 ? "\\Phi + \\dfrac{T}{4}" : "\\Phi + \\dfrac{3T}{4}"), t(".")],
       ];
     }

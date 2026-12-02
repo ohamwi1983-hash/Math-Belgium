@@ -5,14 +5,17 @@
  * adapté aux thèmes propres à ce chapitre 5e — jamais de contrat partagé entre les deux chantiers
  * (CLAUDE.md, "Chantier 5e FWB (4h)"), ni entre deux chapitres du même chantier.
  */
+/** 5e (6h), 56gen42 : thèmes « équations », « extremums » et « produit nul / substitution » retirés ; cercle
+ * trigonométrique, fonctions sin / cos / tan, angles associés et son / courant / marées ajoutés. */
 export type VarianteQuizTrigonometrie5e =
   | "arcsEtSecteurs"
+  | "cercleTrigonometrique"
+  | "fonctionsTrigonometriques"
+  | "anglesAssocies"
   | "parametresSinusoide"
   | "graphesSinusoides"
-  | "equationsTrigonometriques"
-  | "identitesEtFactorisation"
-  | "extremumsSinusoide"
-  | "geometrieEtModelisation";
+  | "geometrieEtModelisation"
+  | "sonCourantMarees";
 
 export interface QuestionVraiFaux5e {
   enonce: string;

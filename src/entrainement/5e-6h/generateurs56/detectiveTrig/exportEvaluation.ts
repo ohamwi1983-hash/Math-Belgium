@@ -40,7 +40,7 @@ function construireEnonce(e: ExerciceDetectiveTrig): SectionExercice {
 function enoncePapier(e: ExerciceDetectiveTrig): EnoncePapier {
   return {
     section: {
-      enteteFragments: [texte("Voici la résolution d'un exercice de trigonométrie rédigée par un élève.")],
+      enteteFragments: [texte(e.variante === "son" ? "Voici la résolution d'un exercice sur le son rédigée par un élève." : "Voici la résolution d'un exercice de trigonométrie rédigée par un élève.")],
       enteteHtml: copieHtml(e),
       questions: [{ consigne: [texte(CONSIGNE_GENERALE)] }],
     },
@@ -64,8 +64,17 @@ function bareme(e: ExerciceDetectiveTrig): BaremeExercice {
     { description: [texte("Valeur approchée donnée au lieu de la valeur exacte")], cout: "moitié des points de c)" },
   ];
   if (e.variante === "equation" || e.variante === "produit") erreurs.push({ description: [texte("Une solution de l'intervalle oubliée, ou une valeur hors de l'intervalle gardée")], cout: "moitié des points de c)" });
+  if (e.variante === "tangente") erreurs.push({ description: [texte("Une asymptote de l'intervalle oubliée, ou une valeur hors de l'intervalle gardée")], cout: "moitié des points de c)" });
   const acceptees: FragmentConsigne[][] =
-    e.variante === "parametres"
+    e.variante === "cercle"
+      ? [[texte("La mesure principale en degrés, avec ou sans le symbole °")]]
+      : e.variante === "associes"
+        ? [[texte("Toute écriture exacte équivalente (par exemple "), latex("\\dfrac{1}{\\sqrt{3}}"), texte(" pour "), latex("\\dfrac{\\sqrt{3}}{3}"), texte(")")]]
+        : e.variante === "son"
+          ? [[texte("La longueur d'onde en mètres, ou une valeur égale exprimée en centimètres")]]
+          : e.variante === "tangente"
+            ? [[texte("Les abscisses dans n'importe quel ordre, toute écriture exacte équivalente")]]
+            : e.variante === "parametres"
       ? [[texte("Toute abscisse où f atteint son maximum (la valeur attendue plus un multiple de la période)")]]
       : e.variante === "secteur"
         ? [[texte("Toute écriture exacte équivalente (par exemple "), latex("\\dfrac{25\\pi}{4}"), texte(" ou "), latex("6{,}25\\pi"), texte(")")]]

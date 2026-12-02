@@ -5,7 +5,9 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import { ordreComplet, type PhaseModelisationSinusoide } from "../../../5e-4h/moteur5e/typesModelisationSinusoide";
 import { formatTermesReponseAttendueModelisationSinusoide, nombreLatex } from "./ui/formatModelisationSinusoide";
 import { numerateurPhiB2 } from "./techniqueB2";
-import { COURS_MODELISER, dec, EPi, eAdd, eSub, eMul, exprLatex, finaliserCorrige, kDansIntervalle, listeLatex, q, somme } from "../../../5e-4h/ui5e/corrigeTrigonometrie2";
+/** 5e (6h) : le point « Modéliser » est le point 10 du chapitre « Fonctions trigonométriques ». */
+const COURS_MODELISER = "(cours, point 10)";
+import { dec, EPi, eAdd, eSub, eMul, exprLatex, finaliserCorrige, kDansIntervalle, listeLatex, q, somme } from "../../../5e-4h/ui5e/corrigeTrigonometrie2";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen13 (modéliser une fonction sinusoïdale en contexte)
@@ -270,7 +272,7 @@ function etapesFonction(e: E, sq: string): EtapeCorrection[] {
     lignes.push(ligne(`=${d.A}\\sin(\\omega t+\\varphi)${d.b === 0 ? "" : d.b > 0 ? `+${d.b}` : d.b}`, "A et b donnés"), ligne(`\\approx ${rhs}`, "ω et φ de l'étape précédente"));
   }
   return [
-    utilise(sq, d.technique === "b1" ? [texte(`On remplace A, ω et b dans le modèle ; aucune donnée ne fixe la position de la nacelle à t = 0 : φ reste sous forme littérale ${COURS_MODELISER}.`)] : [texte(`On remplace A, ω, φ et b dans le modèle ${COURS_MODELISER}.`)]),
+    utilise(sq, d.technique === "b1" ? [texte(`On remplace A, ω et b dans le modèle. Aucune donnée ne fixe la position de la nacelle à t = 0 : φ reste sous forme littérale ${COURS_MODELISER}.`)] : [texte(`On remplace A, ω, φ et b dans le modèle ${COURS_MODELISER}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "fonctionFinale")),
     ...(d.technique === "b1" ? [piege(sq, [texte("N'invente pas de valeur pour φ : rien dans l'énoncé ne fixe la position de la nacelle à t = 0.")])] : []),

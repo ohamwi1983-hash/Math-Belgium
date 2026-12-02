@@ -160,7 +160,7 @@ function formatArgumentUTextePrecis(omega: number, phi: number): string {
 export function consigneGeneralePartie1(exercice: ExerciceModelisationSinusoide): string {
   switch (exercice.phase1.technique) {
     case "b1":
-      return "Une nacelle tourne sur une grande roue de rayon R ; le point le plus bas de la roue est à hₛₒₗ du sol, et la roue fait un tour complet en T secondes. Construis, étape par étape, le modèle f(t) = A·sin(ωt + φ) + b de la hauteur de la nacelle (en m) en fonction du temps t (en s).";
+      return "Une nacelle tourne sur une grande roue de rayon R. Le point le plus bas de la roue est à hₛₒₗ du sol. La roue fait un tour complet en T secondes. Construis, étape par étape, le modèle f(t) = A·sin(ωt + φ) + b de la hauteur de la nacelle (en m) en fonction du temps t (en s).";
     case "b2":
       return "Construis le modèle sinusoïdal f(t)=A·sin(ωt+φ)+b à partir du maximum, du minimum et d'un point extremum connu.";
     case "b3":

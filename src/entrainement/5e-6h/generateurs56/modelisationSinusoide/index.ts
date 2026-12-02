@@ -26,7 +26,9 @@ import { genererQuestionExtremum } from "./typeExtremum";
 import { genererQuestionInequation } from "./typeInequation";
 import { genererQuestionResoudre } from "./typeResoudre";
 
-const TECHNIQUES: TechniquePhase1[] = ["b1", "b2", "b3", "donnee"];
+/** 5e (6h) : l'appli copiée ne sert plus qu'aux techniques B1 et B3, SANS phase 2 (résoudre, extremums,
+ * inéquation : hors du chapitre). B2 et « donnée » passent par le socle d'écrans (`variantes56.ts`). */
+const TECHNIQUES: TechniquePhase1[] = ["b1", "b3"];
 
 export function tirerTechnique(): TechniquePhase1 {
   return TECHNIQUES[Math.floor(Math.random() * TECHNIQUES.length)];
@@ -63,7 +65,13 @@ const PROBABILITE_PHASE2 = 0.7;
 
 const TYPES_PHASE2 = ["resoudre", "extremum", "inequation"] as const;
 
-function construirePhase2(donnees: DonneesPhase1): QuestionPhase2 | null {
+/** 5e (6h) : jamais de phase 2 (résoudre f(t) = k, extremums, inéquation : hors du chapitre). */
+function construirePhase2(_donnees: DonneesPhase1): QuestionPhase2 | null {
+  return null;
+}
+
+/** Tirage de la phase 2 de 5gen13, gardé pour mémoire (plus appelé en 5e (6h)). */
+export function construirePhase2Origine(donnees: DonneesPhase1): QuestionPhase2 | null {
   if (donnees.technique === "b1") return null;
   // "b2" : Phase 2 TOUJOURS présente ET TOUJOURS de type "resoudre" — c'est la définition même de
   // cette technique (voir l'en-tête du fichier), jamais un tirage indépendant comme pour b3/donnee.
@@ -97,21 +105,9 @@ export type Phase2ChoixDev = "resoudre" | "extremum" | "inequation" | "aucune";
  * cette technique), toujours présente pour "donnee" (sinon l'exercice n'aurait aucun écran) — un
  * choix incompatible du panneau est donc silencieusement corrigé plutôt que de produire un
  * exercice invalide. */
-export function construireAvecTechniqueEtPhase2(technique: TechniquePhase1, phase2Choix: Phase2ChoixDev): ExerciceModelisationSinusoide {
-  const phase1 = construireAvecTechniqueId(technique);
-  if (technique === "b1") return { phase1, phase2: null };
-  if (technique === "b2") return { phase1, phase2: genererQuestionResoudre(phase1.fonction, genererFenetre(phase1.fonction.omega)) };
-  const type = technique === "donnee" && phase2Choix === "aucune" ? TYPES_PHASE2[0] : phase2Choix;
-  if (type === "aucune") return { phase1, phase2: null };
-  const fenetre = genererFenetre(phase1.fonction.omega);
-  switch (type) {
-    case "resoudre":
-      return { phase1, phase2: genererQuestionResoudre(phase1.fonction, fenetre) };
-    case "extremum":
-      return { phase1, phase2: genererQuestionExtremum(phase1.fonction, fenetre) };
-    case "inequation":
-      return { phase1, phase2: genererQuestionInequation(phase1.fonction, fenetre) };
-  }
+export function construireAvecTechniqueEtPhase2(technique: TechniquePhase1, _phase2Choix: Phase2ChoixDev): ExerciceModelisationSinusoide {
+  // 5e (6h) : jamais de phase 2, quel que soit le choix du panneau.
+  return { phase1: construireAvecTechniqueId(technique), phase2: null };
 }
 
 /** Catalogue des techniques de construction — partagé par l'adaptateur d'export (variantes de la
@@ -119,9 +115,7 @@ export function construireAvecTechniqueEtPhase2(technique: TechniquePhase1, phas
  * encodé dans le code d'exercice désigne une entrée de CE tableau, dans cet ordre. */
 export const CATALOGUE_TECHNIQUES: { id: TechniquePhase1; label: string }[] = [
   { id: "b1", label: "Grande roue (A, b, ω ; φ littéral)" },
-  { id: "b2", label: "Maximum, minimum et un extremum connu" },
   { id: "b3", label: "Deux points de la courbe" },
-  { id: "donnee", label: "Fonction donnée" },
 ];
 
 /** Technique de construction imposée, la suite (présence et type de la Phase 2) tirée selon les

@@ -15,6 +15,7 @@ import {
   secondTangente,
 } from "./moteur/modeleDetectiveTrig";
 import { descriptionFragments, nomErreur, reponseFragments, sectionCours, souderPonctuation } from "./ui/formatDetectiveTrig";
+import { controleSupport56, estSupport56, resolutionSupport56, utiliseSupport56, verificationSupport56 } from "./moteur/supports56";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen50 (détective d'erreurs : trigonométrie) — règle
@@ -47,6 +48,7 @@ function par(s: string): string {
 // ---------------------------------------------------------------------------------------------
 
 function controleLigne(e: DonneesDetectiveTrig): LigneCalcul[] {
+  if (estSupport56(e)) return controleSupport56(e);
   const n = indiceLigneFausse(e) + 1;
   const copie = `ligne ${n} de la copie`;
   switch (e.variante) {
@@ -154,6 +156,7 @@ function resolutionProduit(e: ExerciceProduit): LigneCalcul[] {
 }
 
 function verificationCorrection(e: DonneesDetectiveTrig): Fragments {
+  if (estSupport56(e)) return verificationSupport56(e);
   switch (e.variante) {
     case "secteur": {
       const disque = rat(e.r * e.r);
@@ -182,6 +185,7 @@ function verificationCorrection(e: DonneesDetectiveTrig): Fragments {
 
 function utiliseCorrection(e: DonneesDetectiveTrig): Fragments {
   const s = sectionCours(e);
+  if (estSupport56(e)) return utiliseSupport56(e, s);
   switch (e.variante) {
     case "secteur":
       return [t(`Aire d'un secteur (cours, point ${s}) : `), f("A = \\dfrac{1}{2}\\,r^2\\,\\theta"), t(", avec "), f("\\theta = d \\times \\dfrac{\\pi}{180}"), t(" en radians.")];
@@ -197,6 +201,7 @@ function utiliseCorrection(e: DonneesDetectiveTrig): Fragments {
 }
 
 function resolution(e: DonneesDetectiveTrig): LigneCalcul[] {
+  if (estSupport56(e)) return resolutionSupport56(e);
   switch (e.variante) {
     case "secteur":
       return resolutionSecteur(e);
@@ -213,7 +218,7 @@ export function correctionDetailleeDetectiveTrig(e: E): EtapeCorrection[] {
   const n = indiceLigneFausse(e) + 1;
   const s = sectionCours(e);
   return [
-    utilise("a", [t(`Chaque ligne doit suivre d'une règle du cours (cours, point ${s}) ; la première qui la contredit est la ligne fausse, les suivantes n'en sont que des conséquences.`)]),
+    utilise("a", [t(`Chaque ligne doit suivre d'une règle du cours (cours, point ${s}). La première qui la contredit est la ligne fausse ; les suivantes n'en sont que des conséquences.`)]),
     calcul("a", controleLigne(e)),
     resultat("a", [t(`La ligne ${n} est fausse.`)]),
     piege("a", [t("Ne signale pas la première valeur qui paraît étrange : c'est souvent une conséquence. Cherche la ligne qui cause l'écart.")]),

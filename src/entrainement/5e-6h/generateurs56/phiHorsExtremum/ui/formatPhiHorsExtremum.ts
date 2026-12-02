@@ -100,19 +100,28 @@ export function situation(e: E): Frag[] {
   const T = TT(e);
   switch (c.id) {
     case "grandeRoue":
-      return [tx(`Une grande roue a un rayon de ${vT(e, e.r!)} m ; son centre est à ${vT(e, e.h!)} m du sol et elle fait un tour complet en ${T} minutes. À l'instant `), lx("t=0"), tx(`, une nacelle est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
+      return [tx(`Une grande roue a un rayon de ${vT(e, e.r!)} m. Son centre est à ${vT(e, e.h!)} m du sol et elle fait un tour complet en ${T} minutes. À l'instant `), lx("t=0"), tx(`, une nacelle est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
     case "roueAubes":
       return [
-        tx(`Une roue à aubes a un rayon de ${vT(e, e.r!)} m ; son axe est à ${vT(e, e.h!)} m au-dessus de la surface de l'eau et elle fait un tour en ${T} secondes. On suit l'extrémité d'une pale ; sa hauteur est comptée à partir de la surface de l'eau (négative sous l'eau). À l'instant `),
+        tx(`Une roue à aubes a un rayon de ${vT(e, e.r!)} m. Son axe est à ${vT(e, e.h!)} m au-dessus de l'eau et elle fait un tour en ${T} secondes. On suit l'extrémité d'une pale. Sa hauteur est comptée à partir de la surface de l'eau (négative sous l'eau). À l'instant `),
         lx("t=0"),
         tx(`, elle est à ${y0T(e)} et elle ${verbe(e)}.`),
       ];
     case "pedale":
-      return [tx(`La manivelle d'un pédalier mesure ${vT(e, e.r!)} cm ; l'axe du pédalier est à ${vT(e, e.h!)} cm du sol et le cycliste fait un tour de pédale en ${T} s. À l'instant `), lx("t=0"), tx(`, la pédale est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
+      return [tx(`La manivelle d'un pédalier mesure ${vT(e, e.r!)} cm. L'axe du pédalier est à ${vT(e, e.h!)} cm du sol et le cycliste fait un tour de pédale en ${T} s. À l'instant `), lx("t=0"), tx(`, la pédale est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
+    case "roueForaine": {
+      const a = e.angleDepart ?? 0;
+      const position = a === 0 ? "à la hauteur du centre de la roue" : `à ${Math.abs(a)}° ${a > 0 ? "au-dessus" : "au-dessous"} de l'horizontale qui passe par le centre de la roue`;
+      return [
+        tx(`Un forain décrit sa grande roue. Elle mesure ${vT(e, e.diametre!)} m de diamètre et son point le plus haut est à ${vT(e, e.sommet!)} m du sol. Elle porte ${e.nacelles} nacelles et fait ${e.toursHeure} tours à l'heure. À l'instant `),
+        lx("t=0"),
+        tx(`, une nacelle est ${position}. Elle ${verbe(e)}.`),
+      ];
+    }
     case "maree":
-      return [tx(`Dans un port, la hauteur d'eau varie entre ${vT(e, e.min)} m à basse mer et ${vT(e, e.max)} m à pleine mer ; on compte ${T} heures entre deux pleines mers. À l'instant `), lx("t=0"), tx(`, la hauteur d'eau est de ${y0T(e)} et la mer ${verbe(e)}.`)];
+      return [tx(`Dans un port, la hauteur d'eau varie entre ${vT(e, e.min)} m à basse mer et ${vT(e, e.max)} m à pleine mer. On compte ${T} heures entre deux pleines mers. À l'instant `), lx("t=0"), tx(`, la hauteur d'eau est de ${y0T(e)} et la mer ${verbe(e)}.`)];
     case "ressort":
-      return [tx(`Une masse suspendue à un ressort oscille verticalement : sa hauteur au-dessus du sol varie entre ${vT(e, e.min)} cm et ${vT(e, e.max)} cm, et une oscillation complète dure ${T} s. À l'instant `), lx("t=0"), tx(`, la masse est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
+      return [tx(`Une masse suspendue à un ressort oscille verticalement. Sa hauteur au-dessus du sol varie entre ${vT(e, e.min)} cm et ${vT(e, e.max)} cm. Une oscillation complète dure ${T} s. À l'instant `), lx("t=0"), tx(`, la masse est à ${y0T(e)} du sol et elle ${verbe(e)}.`)];
     default:
       return [tx(`Au fil de l'année, la température de l'eau d'un lac varie entre ${vT(e, e.min)} °C et ${vT(e, e.max)} °C, avec une période de ${T} mois. À l'instant `), lx("t=0"), tx(`, l'eau est à ${y0T(e)} et sa température ${verbe(e)}.`)];
   }
@@ -121,6 +130,7 @@ export function situation(e: E): Frag[] {
 function nomGrandeur(e: E): string {
   switch (e.contexte.id) {
     case "grandeRoue":
+    case "roueForaine":
       return "la hauteur de la nacelle (en m)";
     case "roueAubes":
       return "la hauteur de l'extrémité de la pale (en m)";
@@ -180,6 +190,7 @@ export function consigne(e: E, phase: PhasePhi): Frag[] {
     case "parametres":
       return [tx("Calcule l'amplitude "), lx("A"), tx(", le décalage vertical "), lx("b"), tx(" et la pulsation "), lx("\\omega"), tx(".")];
     case "sinus":
+      if (e.variante === "roueForaine") return [tx("Calcule la hauteur "), lx("h(0)"), tx(" de la nacelle au départ. Isole ensuite le sinus dans "), lx("h(0)=A\\sin\\varphi+b"), tx(". Que vaut "), lx("\\sin\\varphi"), tx(" ?")];
       return [tx("Écris la condition initiale "), lx(`${e.contexte.nomFonction}(0)=${vL(e, e.y0)}`), tx(" et isole le sinus. Que vaut "), lx("\\sin\\varphi"), tx(" ?")];
     case "candidats":
       return [
@@ -243,17 +254,23 @@ const par = (s: string) => (/[+-]/.test(s) ? `(${s})` : s);
 
 function maxMinL(e: E): { max: string; min: string } {
   if (e.variante === "roue") return { max: `${vL(e, e.h!)}+${vL(e, e.r!)}`, min: `${vL(e, e.h!)}-${vL(e, e.r!)}` };
+  if (e.variante === "roueForaine") return { max: vL(e, e.sommet!), min: `${vL(e, e.sommet!)}-${vL(e, e.diametre!)}` };
   return { max: vL(e, e.max), min: vL(e, e.min) };
 }
 
 export function aide1(e: E, phase: PhasePhi): AideEcran {
   switch (phase) {
     case "parametres":
-      return { texte: [tx("L'amplitude et le décalage vertical viennent des valeurs extrêmes, la pulsation de la période (cours, point 8) :")], latex: "A=\\dfrac{\\max-\\min}{2}\\qquad b=\\dfrac{\\max+\\min}{2}\\qquad \\omega=\\dfrac{2\\pi}{T}" };
+      return { texte: [tx("L'amplitude et le décalage vertical viennent des valeurs extrêmes, la pulsation de la période (cours, point 10) :")], latex: "A=\\dfrac{\\max-\\min}{2}\\qquad b=\\dfrac{\\max+\\min}{2}\\qquad \\omega=\\dfrac{2\\pi}{T}" };
     case "sinus":
+      if (e.variante === "roueForaine")
+        return {
+          texte: [tx("Le rayon qui va du centre à la nacelle fait l'angle "), lx(`${e.angleDepart}°`), tx(" avec l'horizontale (négatif sous le centre). La nacelle est donc à "), lx(`A\\sin(${e.angleDepart}°)`), tx(" au-dessus du centre :")],
+          latex: `h(0)=b+A\\sin(${e.angleDepart}°)=A\\sin\\varphi+b`,
+        };
       return { texte: [tx("Remplace "), lx("t"), tx(" par 0 dans le modèle, puis isole le sinus (retranche "), lx("b"), tx(", divise par "), lx("A"), tx(") :")], latex: `${e.contexte.nomFonction}(0)=A\\sin\\varphi+b` };
     case "candidats":
-      return { texte: [tx("Hors d'un extremum, deux angles de "), lx("]-\\pi\\,;\\pi]"), tx(" ont le même sinus, symétriques par rapport à l'axe vertical du cercle (cours, point 8) :")], latex: "\\varphi_1=\\arcsin m\\qquad \\varphi_2=\\pi-\\arcsin m" };
+      return { texte: [tx("Hors d'un extremum, deux angles de "), lx("]-\\pi\\,;\\pi]"), tx(" ont le même sinus, symétriques par rapport à l'axe vertical du cercle (cours, point 10) :")], latex: "\\varphi_1=\\arcsin m\\qquad \\varphi_2=\\pi-\\arcsin m" };
     case "choix":
       return { texte: [tx("Au départ, l'argument vaut "), lx("u=\\varphi"), tx(". Sur le cercle, le point monte quand il est à droite de l'axe vertical, c'est-à-dire quand son cosinus est positif :")], latex: "\\text{la grandeur monte}\\iff\\cos\\varphi>0" };
     case "maximum":
@@ -266,12 +283,19 @@ export function aide2(e: E, phase: PhasePhi): AideEcran | null {
   switch (phase) {
     case "parametres": {
       const { max, min } = maxMinL(e);
+      if (e.variante === "roueForaine")
+        return {
+          texte: [tx("Ici, le point le plus bas est à « sommet − diamètre ». Un tour dure "), lx(`\\dfrac{3600}{${e.toursHeure}}`), tx(" secondes, donc "), lx(`T=${TL(e)}`), tx(" :")],
+          latex: `A=\\dfrac{${max}-(${min})}{2}\\qquad b=\\dfrac{${max}+(${min})}{2}\\qquad \\omega=\\dfrac{2\\pi}{${TL(e)}}`,
+        };
       return {
         texte: [tx(e.variante === "roue" ? "Ici, le point le plus haut est à « centre + rayon », le plus bas à « centre − rayon », et un tour dure " : "Ici, avec les valeurs extrêmes de l'énoncé et une période de "), lx(`T=${TL(e)}`), tx(" :")],
         latex: `A=\\dfrac{${max}-${par(min)}}{2}\\qquad b=\\dfrac{${max}+${par(min)}}{2}\\qquad \\omega=\\dfrac{2\\pi}{${qVal(e.T) === 1 ? "T" : TL(e)}}`,
       };
     }
     case "sinus":
+      if (e.variante === "roueForaine")
+        return { texte: [tx("Ici, avec les valeurs de "), lx("A"), tx(" et "), lx("b"), tx(" :")], latex: `h(0)=${vL(e, e.b)}+${vL(e, e.A)}\\sin(${e.angleDepart}°)=${vL(e, e.y0)}\\quad\\text{donc}\\quad ${vL(e, e.A)}\\sin\\varphi+${vL(e, e.b)}=${vL(e, e.y0)}` };
       return { texte: [tx("Ici, avec les valeurs de "), lx("A"), tx(" et "), lx("b"), tx(" :")], latex: `${vL(e, e.A)}\\sin\\varphi+${vL(e, e.b)}=${vL(e, e.y0)}` };
     case "candidats":
       return {

@@ -1,5 +1,9 @@
 // Copie 5e (6h) de `5e-4h/App5gen13.tsx` (56gen39 ← 5gen13, chantier D2 du 02/12/2026) — copiée pour que les deux années puissent diverger.
 import { useState } from "react";
+import type { PropsAncienne } from "./commun56/AppMixte56";
+import { AppMixte56 } from "./commun56/AppMixte56";
+import { CATALOGUE_56GEN39, DEFINITION_56GEN39_APPLI, estModelisation56, genererExercice56gen39Libre, genererModelisation56Libre, variante56gen39 } from "./generateurs56/modelisationSinusoide/mixte56";
+import type { ExerciceModelisation56, Phase56 } from "./generateurs56/modelisationSinusoide/variantes56";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_TECHNIQUES, construireAvecTechnique, construireAvecTechniqueEtPhase2, genererExerciceModelisationSinusoide } from "./generateurs56/modelisationSinusoide";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
@@ -19,20 +23,13 @@ const LABEL_PHASE2: Record<Phase2ChoixDev, string> = {
   inequation: "Inéquation",
   aucune: "Aucune Phase 2",
 };
-const PHASE2_CHOIX: Phase2ChoixDev[] = ["resoudre", "extremum", "inequation", "aucune"];
-
+// 5e (6h) : plus de phase 2 (résoudre, extremums, inéquation hors du chapitre) ; l'appli copiée ne sert qu'à B1 et
+// B3 (B2 et « donnée » : socle d'écrans, `variantes56.ts`). Options utilisées seulement sans appli parente.
 const OPTIONS_TECHNIQUE_PHASE2 = [
-  { id: "b1|aucune", label: `${LABEL_TECHNIQUE.b1} (jamais de Phase 2)` },
-  // b2 force TOUJOURS Phase 2 = "resoudre" (c'est la définition de cette technique,
-  // `generateurs5e/modelisationSinusoide/index.ts`) — une seule entrée, jamais un choix silencieusement
-  // ignoré comme pour b3.
-  { id: "b2|resoudre", label: `${LABEL_TECHNIQUE.b2} (+ résolution f(t)=k systématique)` },
-  ...PHASE2_CHOIX.map((p2) => ({ id: `b3|${p2}`, label: `${LABEL_TECHNIQUE.b3} + ${LABEL_PHASE2[p2]}` })),
-  ...(["resoudre", "extremum", "inequation"] as Phase2ChoixDev[]).map((p2) => ({
-    id: `donnee|${p2}`,
-    label: `${LABEL_TECHNIQUE.donnee} + ${LABEL_PHASE2[p2]}`,
-  })),
+  { id: "b1|aucune", label: `${LABEL_TECHNIQUE.b1} (sans phase 2)` },
+  { id: "b3|aucune", label: `${LABEL_TECHNIQUE.b3} (sans phase 2)` },
 ];
+void LABEL_PHASE2;
 import {
   niveauAideMaxModelisation,
   tentativesMaxModelisation,
@@ -290,8 +287,8 @@ function formatReponsePaires(paires: [string, string][]): string {
   return paires.map(([a, b]) => `[${a} ; ${b}]`).join(" ∪ ");
 }
 
-export function App56gen39() {
-  const [etat, setEtat] = useState<EtatSessionModelisationSinusoide>(sessionInitiale);
+export function App56gen39Ancienne({ premier, controle }: PropsAncienne<ExerciceModelisationSinusoide> = {}) {
+  const [etat, setEtat] = useState<EtatSessionModelisationSinusoide>(() => (premier ? demarrerSessionModelisationSinusoide(REGLAGES_DEMO, () => premier) : sessionInitiale()));
   /** Numéro d'exercice — fait partie de la `key` des écrans : un nouvel exercice qui recommence
    * par la même phase remonte quand même le composant (saisie remise à zéro). */
   const [numeroExercice, setNumeroExercice] = useState(0);
@@ -339,6 +336,10 @@ export function App56gen39() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
+      if (controle) {
+        controle.suivant();
+        return;
+      }
       setEtat(nouvelleSession());
       setNumeroExercice((n) => n + 1);
       setHistorique([]);
@@ -350,6 +351,10 @@ export function App56gen39() {
   }
 
   function forcerVariante(id: string) {
+    if (controle) {
+      controle.variante(id);
+      return;
+    }
     const [technique, phase2Choix] = id.split("|") as [TechniquePhase1, Phase2ChoixDev];
     setEnAttente(null);
     setNumeroExercice((n) => n + 1);
@@ -411,12 +416,12 @@ export function App56gen39() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <p className="app-eyebrow">5e — Entraînement</p>
+        <p className="app-eyebrow">5e (6h) — Entraînement</p>
         <h1 className="app-title">Modéliser une fonction sinusoïdale en contexte</h1>
-        <p className="app-subtitle">Chapitre 2 — Trigonométrie</p>
+        <p className="app-subtitle">Fonctions trigonométriques</p>
         <ProgressionPuces segments={calculerSegmentsProgression(etat, aideUtiliseeParPhase)} onSegmentClick={(index) => setFicheOuverteIndex(index)} />
       </header>
-      <SelecteurVarianteDev options={OPTIONS_TECHNIQUE_PHASE2} onGenerer={forcerVariante} />
+      <SelecteurVarianteDev options={controle?.catalogue ?? OPTIONS_TECHNIQUE_PHASE2} onGenerer={forcerVariante} />
       <main className="card">
         <div className="card-body">
           <EnTeteExercice
@@ -629,5 +634,23 @@ export function App56gen39() {
         <FicheReponseEcran entree={historique[ficheOuverteIndex]} onFermer={() => setFicheOuverteIndex(null)} />
       )}
     </div>
+  );
+}
+
+// --- 5e (6h) : appli mixte (chantier D2) ----------------------------------------------------------------------
+// B1 et B3 : appli copiée de 5gen13 (sans phase 2) ; B2, « donnée » et « roue foraine » : socle d'écrans.
+// `?code=` : mêmes fonctions et même catalogue que l'adaptateur papier (`exportEvaluation56.ts`).
+export function App56gen39() {
+  return (
+    <AppMixte56<ExerciceModelisationSinusoide, ExerciceModelisation56, Phase56>
+      catalogue={CATALOGUE_56GEN39}
+      genererLibreAdaptateur={genererExercice56gen39Libre as () => ExerciceModelisationSinusoide}
+      genererLibre={genererExercice56gen39Libre}
+      genererVariante={variante56gen39}
+      estNouvelle={estModelisation56}
+      genererLibreNouvelle={genererModelisation56Libre}
+      rendreAncienne={(p) => <App56gen39Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
+      configNouvelle={{ id: "56gen39", titre: "Modéliser une fonction sinusoïdale en contexte", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_56GEN39_APPLI }}
+    />
   );
 }

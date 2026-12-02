@@ -417,6 +417,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'axiomes', generatorId: '56gen17', label: 'Énoncés quantifiés et axiomes (56gen17)', processus: 1 },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'valeur-absolue', generatorId: '56gen18', label: 'Équations et inéquations avec valeurs absolues (56gen18)', processus: 2 },
   { chapitreSlug: 'nombres-reels-suites', sectionId: 'valeur-absolue', generatorId: '56gen19', label: 'Écrire sans valeur absolue (56gen19)', processus: 2 },
+  // 5e (6h), « Fonctions trigonométriques » : copies enrichies 56gen38–56gen41 (chantier D2, 02/12/2026).
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen38', label: "Choisir φ quand le départ n'est pas un extremum (56gen38)" },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen39', label: 'Modéliser une fonction sinusoïdale en contexte (56gen39)' },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen40', label: "Détective d'erreurs : trigonométrie (56gen40)", processus: 3 },
+  { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', generatorId: '56gen41', label: 'Modéliser des relevés réels (56gen41)', processus: 3 },
   // ⟨5e (6h), « Fonctions trigonométriques » — réservé : copies 56gen29–56gen42 (chantier D, sections encadrer-pi,
   //   arcs-secteurs, polygones, geometrie-cercle, cercle-radian, parametres, lecture-graphique, modeliser) puis nouveaux
   //   56gen43–56gen50 (chantier E : cercle-radian, sinus-cosinus, tangente, parametres, ondes-marees). Une ligne par

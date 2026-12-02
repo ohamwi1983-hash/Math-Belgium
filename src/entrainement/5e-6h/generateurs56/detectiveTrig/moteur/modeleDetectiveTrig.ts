@@ -30,6 +30,7 @@ import {
   type Rat,
 } from "../../../../5e-4h/moteur5e/trigExact";
 import { decalage, expressionLatex, periode, type SinusoideExacte } from "../../../../5e-4h/moteur5e/sinusoideExacte";
+import { copieSupport56, estSupport56, indiceSupport56, resultatSupport56 } from "./supports56";
 
 /**
  * Modèle de 5gen50 « Détective d'erreurs : trigonométrie » : calculs EXACTS (justes et ceux de la
@@ -276,6 +277,7 @@ function copieProduit(e: ExerciceProduit): Fragments[] {
 // ---------------------------------------------------------------------------------------------
 
 export function copieEleve(e: DonneesDetectiveTrig): Fragments[] {
+  if (estSupport56(e)) return copieSupport56(e);
   switch (e.variante) {
     case "secteur":
       return copieSecteur(e);
@@ -294,6 +296,7 @@ export function nombreLignes(e: DonneesDetectiveTrig): number {
 
 /** Indice (0 = ligne 1) de la ligne fausse. */
 export function indiceLigneFausse(e: DonneesDetectiveTrig): number {
+  if (estSupport56(e)) return indiceSupport56(e);
   switch (e.type) {
     case "piOublie":
     case "periode":
@@ -321,6 +324,7 @@ export function descriptionCorrecte(e: DonneesDetectiveTrig): IdDescriptionTrig 
 
 /** Résultat final, juste (`copie = false`) ou celui de la copie. */
 export function resultat(e: DonneesDetectiveTrig, copie = false): ResultatDetectiveTrig {
+  if (estSupport56(e)) return resultatSupport56(e, copie);
   switch (e.variante) {
     case "secteur":
       return resultatSecteur(e, copie);

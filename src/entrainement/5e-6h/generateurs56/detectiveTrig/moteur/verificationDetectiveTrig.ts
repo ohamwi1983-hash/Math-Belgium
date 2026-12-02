@@ -28,6 +28,7 @@ const DEUX_PI = 2 * Math.PI;
 function valeurResultat(r: ResultatDetectiveTrig): number {
   if (r.genre === "aire") return r.valeur;
   if (r.genre === "abscisse") return val(r.x) * Math.PI;
+  if (r.genre === "valeur") return r.valeur;
   return NaN;
 }
 
@@ -56,9 +57,11 @@ export function diagnostiquerCorrection(e: ExerciceDetectiveTrig, texte: string)
     const manquantes = angles.filter((a) => !valeurs.some((v) => egaux(v, a))).length;
     return { statut: "faux", message: messageEnsemble(manquantes, enTrop) };
   }
-  const lu: LectureNombre | null = lireNombreTrig(texte);
+  // 5e (6h) : « ° » (mesure en degrés) et unité « m » finale tolérés.
+  const lu: LectureNombre | null = lireNombreTrig(e.variante === "cercle" ? texte.replace(/°|deg(r[ée]s?)?/gi, "") : e.variante === "son" ? texte.replace(/\s*m\s*$/i, "") : texte);
   if (!lu) return { statut: "illisible" };
   const attendu = valeurResultat(juste);
+  if (e.variante === "cercle" && juste.genre === "valeur" && egaux(lu.valeur, (attendu * Math.PI) / 180)) return { statut: "nonCompte", message: [{ type: "texte", valeur: "C'est la mesure principale en radians : écris-la en degrés." }] };
   if (juste.genre === "abscisse" && e.variante === "parametres") {
     const T = val(juste.periode) * Math.PI;
     if (egauxModulo(lu.valeur, attendu, T)) return { statut: "correct" };

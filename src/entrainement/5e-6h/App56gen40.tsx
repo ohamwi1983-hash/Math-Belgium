@@ -8,13 +8,14 @@ import { descriptionCorrecte, indiceLigneFausse, nombreLignes } from "./generate
 import { diagnostiquerCorrection, verifierDescription, verifierLigne } from "./generateurs56/detectiveTrig/moteur/verificationDetectiveTrig";
 import { TENTATIVES_CHAMP, TENTATIVES_CHOIX } from "../5e-4h/moteur5e/sessionEcransTrig";
 import { CONSIGNE_GENERALE, TITRES_ECRANS, aideSaisie, aidesEcran, consignesEcrans, descriptionFragments, enonceExercice, lignesCopie, prefixeChamp, reponseFragments } from "./generateurs56/detectiveTrig/ui/formatDetectiveTrig";
-import { CoqueTrig5e } from "../5e-4h/components5e/CoqueTrig5e";
+import { CoqueTrig56 } from "./generateurs56/detectiveTrig/composants/CoqueTrig56";
+import { estSupport56, suffixeSupport56 } from "./generateurs56/detectiveTrig/moteur/supports56";
 import { EtapeChampsTrig5e, SaisieTrig } from "../5e-4h/components5e/EtapesTrig5e";
 import { RenduFragments } from "../4e/components/RenduFragments";
 import { CopieEleve, EtapeDescriptionErreur, EtapeLigneFausse } from "../4e/components/EtapesDetectiveErreurs";
 
 /**
- * 5gen50 — « Détective d'erreurs : trigonométrie » (5e, chapitre 2, section `modeliser`, processus 3
+ * 56gen40 — « Détective d'erreurs : trigonométrie » (5e (6h), copie enrichie de 5gen50, point `modeliser`, processus 3
  * TRANSFÉRER), même mécanique que 5gen49 / 6gen88 / gen81. La résolution d'un exercice du chapitre par
  * un élève fictif (4 ou 5 lignes) contient UNE ligne fausse ; la suite en découle. Trois écrans :
  * 1. quelle ligne est fausse ? (choix fermé, une tentative) ;
@@ -41,11 +42,11 @@ function paragraphe(fragments: Parameters<typeof RenduFragments>[0]["fragments"]
 
 export function App56gen40() {
   return (
-    <CoqueTrig5e<ExerciceDetectiveTrig>
+    <CoqueTrig56<ExerciceDetectiveTrig>
       titre="Détective d'erreurs : trigonométrie"
-      sousTitre="Chapitre 2 — Trigonométrie"
-      idDebug="__debug5gen50"
-      catalogue={CATALOGUE_VARIANTES}
+      sousTitre="Fonctions trigonométriques"
+      idDebug="__debug56gen40"
+      catalogue={CATALOGUE_VARIANTES.filter((v) => !v.retiree)}
       exerciceInitial={exerciceInitial}
       genererLibre={genererExerciceDetectiveTrig}
       genererVariante={construireAvecVariante}
@@ -90,11 +91,11 @@ export function App56gen40() {
         return (
           <EtapeChampsTrig5e
             consigne={consignesEcrans(e)[2]!}
-            champs={[{ prefixe: prefixeChamp(e), suffixe: e.variante === "secteur" ? "cm²" : undefined, nom: "Résultat final corrigé" }]}
+            champs={[{ prefixe: prefixeChamp(e), suffixe: e.variante === "secteur" ? "cm²" : estSupport56(e) ? suffixeSupport56(e) : undefined, nom: "Résultat final corrigé" }]}
             raccourcis={[
               { libelle: "π", mode: "ajoute", texte: "π" },
               { libelle: "√", mode: "ajoute", texte: "√" },
-              ...(e.variante === "equation" || e.variante === "produit" ? [{ libelle: ";", mode: "ajoute" as const, texte: " ; " }] : []),
+              ...(e.variante === "equation" || e.variante === "produit" || e.variante === "tangente" ? [{ libelle: ";", mode: "ajoute" as const, texte: " ; " }] : []),
             ]}
             aideSaisie={aideSaisie(e)}
             aides={aidesEcran(e, 2)}

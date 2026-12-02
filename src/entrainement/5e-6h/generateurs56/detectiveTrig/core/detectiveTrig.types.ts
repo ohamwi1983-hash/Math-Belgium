@@ -17,13 +17,20 @@ import type { Rat } from "../../../../5e-4h/moteur5e/trigExact";
  * valeur interdite de la tangente gardée (§ 7, produit nul).
  */
 
-export type VarianteDetectiveTrig = "secteur" | "parametres" | "equation" | "produit";
+/** 5e (6h) : « equation » et « produit » RETIRÉES (équations hors du chapitre, gardées en place pour les indices
+ * des `?code=`) ; quatre supports AJOUTÉS EN FIN : mesure principale et conversion (« cercle »), angles associés,
+ * asymptotes de la tangente, son (fréquence et longueur d'onde). */
+export type VarianteDetectiveTrig = "secteur" | "parametres" | "equation" | "produit" | "cercle" | "associes" | "tangente" | "son";
 
 export type ErreurSecteur = "piOublie" | "demi" | "degres";
 export type ErreurParametres = "periode" | "phiPourPhi" | "ordre";
 export type ErreurEquation = "angleConfondu" | "familleOubliee" | "familleFausse" | "periodeNonDivisee";
 export type ErreurProduit = "periodeTan" | "cosZero" | "valeurInterdite";
-export type TypeErreurTrig = ErreurSecteur | ErreurParametres | ErreurEquation | ErreurProduit;
+export type ErreurCercle = "kPi" | "horsIntervalle" | "piTour";
+export type ErreurAssocies = "decomposition" | "signeAssocie" | "tableConfondue";
+export type ErreurTangente = "periodeTanAsym" | "racinesAsymptotes" | "periodeNonDiviseeTan";
+export type ErreurSon = "conversionMs" | "frequenceEgaleT" | "lambdaFV";
+export type TypeErreurTrig = ErreurSecteur | ErreurParametres | ErreurEquation | ErreurProduit | ErreurCercle | ErreurAssocies | ErreurTangente | ErreurSon;
 
 /** Leurres de l'écran 2 (toujours FAUX pour la ligne visée). */
 export type LeurreTrig =
@@ -64,7 +71,44 @@ export type LeurreTrig =
   | "cosZeroKpiSur2"
   | "produitDeuxNuls"
   | "rejeterTan"
-  | "rejeterKpi";
+  | "rejeterKpi"
+  // 5e (6h)
+  | "tourEnDegres"
+  | "diviserParDeuxPi"
+  | "ajouterPi"
+  | "principalePositive"
+  | "principaleDemi"
+  | "principaleDegres"
+  | "conversionInverseDeg"
+  | "degresSansPi"
+  | "radianTour"
+  | "referenceDegres"
+  | "referenceNegative"
+  | "referenceDouble"
+  | "associeToujoursMoins"
+  | "associeEchange"
+  | "associeQuart"
+  | "tableDegres"
+  | "tableArrondie"
+  | "tableNegative"
+  | "tanNonPeriodique"
+  | "tanPeriodeDemi"
+  | "tanPeriodeOmega"
+  | "asymTanUn"
+  | "asymCosUn"
+  | "asymAucune"
+  | "nonDiviseDepart"
+  | "multiplieOmega"
+  | "diviseDeux"
+  | "msMinute"
+  | "msMille"
+  | "msHeure"
+  | "freqDeuxPi"
+  | "freqProduit"
+  | "freqVitesse"
+  | "lambdaT"
+  | "lambdaVsurT"
+  | "lambdaFsurV";
 
 export type IdDescriptionTrig = TypeErreurTrig | LeurreTrig;
 
@@ -102,7 +146,43 @@ export interface ExerciceProduit {
   c: number;
 }
 
-export type DonneesDetectiveTrig = ExerciceSecteur | ExerciceParametres | ExerciceEquation | ExerciceProduit;
+/** Mesure principale et conversion en degrés : x = (coefficient) π, mesure principale p dans ]−π ; π]. */
+export interface ExerciceCercle {
+  variante: "cercle";
+  type: ErreurCercle;
+  x: Rat;
+}
+
+export type AngleAssocie = "piMoins" | "piPlus" | "deuxPiMoins";
+
+/** Valeur exacte d'un sinus, cosinus ou tangente par un angle associé (x = π − a, π + a ou 2π − a). */
+export interface ExerciceAssocies {
+  variante: "associes";
+  type: ErreurAssocies;
+  fn: "sin" | "cos" | "tan";
+  associe: AngleAssocie;
+  /** Angle de référence a (coefficient de π) : 1/6, 1/4 ou 1/3. */
+  a: Rat;
+  /** Décomposition écrite par la copie (erreur « decomposition ») ; sinon égale à `associe`. */
+  associeCopie: AngleAssocie;
+}
+
+/** Asymptotes verticales de f(x) = tan(ωx) dans [0 ; 2π[. */
+export interface ExerciceTangente {
+  variante: "tangente";
+  type: ErreurTangente;
+  omega: number;
+}
+
+/** Son pur : période T (ms) → fréquence et longueur d'onde (v = 344 m/s). */
+export interface ExerciceSon {
+  variante: "son";
+  type: ErreurSon;
+  /** Période en millisecondes. */
+  T: number;
+}
+
+export type DonneesDetectiveTrig = ExerciceSecteur | ExerciceParametres | ExerciceEquation | ExerciceProduit | ExerciceCercle | ExerciceAssocies | ExerciceTangente | ExerciceSon;
 
 export type ExerciceDetectiveTrig = DonneesDetectiveTrig & {
   /** Les 4 descriptions de l'écran 2, dans l'ordre d'affichage (tiré : le QR code rouvre le même). */
@@ -113,4 +193,5 @@ export type ExerciceDetectiveTrig = DonneesDetectiveTrig & {
 export type ResultatDetectiveTrig =
   | { genre: "aire"; coefPi: Rat | null; rationnel: Rat; valeur: number; latex: string }
   | { genre: "abscisse"; x: Rat; periode: Rat }
-  | { genre: "ensemble"; angles: Rat[] };
+  | { genre: "ensemble"; angles: Rat[] }
+  | { genre: "valeur"; valeur: number; latex: string };

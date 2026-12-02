@@ -44,6 +44,7 @@ const CTX = {
   pedale: { id: "pedale", variante: "roue", unite: "cm", tempsLong: "secondes", tempsCourt: "s", nomFonction: "h", verbeMonte: "monte", verbeDescend: "descend", sujet: "la pédale", phraseMax: "la pédale est-elle au plus haut", phraseMaxDecl: "la pédale est au plus haut", decimales: 1 },
   maree: { id: "maree", variante: "extremes", unite: "m", tempsLong: "heures", tempsCourt: "h", nomFonction: "h", verbeMonte: "monte", verbeDescend: "descend", sujet: "la mer", phraseMax: "la pleine mer a-t-elle lieu", phraseMaxDecl: "a lieu la pleine mer", decimales: 2 },
   ressort: { id: "ressort", variante: "extremes", unite: "cm", tempsLong: "secondes", tempsCourt: "s", nomFonction: "h", verbeMonte: "monte", verbeDescend: "descend", sujet: "la masse", phraseMax: "la masse est-elle au plus haut", phraseMaxDecl: "la masse est au plus haut", decimales: 1 },
+  roueForaine: { id: "roueForaine", variante: "roueForaine", unite: "m", tempsLong: "secondes", tempsCourt: "s", nomFonction: "h", verbeMonte: "monte", verbeDescend: "descend", sujet: "la nacelle", phraseMax: "la nacelle est-elle au plus haut", phraseMaxDecl: "la nacelle est au plus haut", decimales: 1 },
   lac: { id: "lac", variante: "extremes", unite: "°C", tempsLong: "mois", tempsCourt: "mois", nomFonction: "\\theta", verbeMonte: "augmente", verbeDescend: "diminue", sujet: "la température de l'eau", phraseMax: "l'eau est-elle la plus chaude", phraseMaxDecl: "l'eau est la plus chaude", decimales: 2 },
 } satisfies Record<string, ContextePhi & { variante: VariantePhi }>;
 
@@ -51,6 +52,10 @@ interface Tirage {
   contexte: ContextePhi;
   r?: number;
   h?: number;
+  diametre?: number;
+  sommet?: number;
+  nacelles?: number;
+  toursHeure?: number;
   A: number;
   b: number;
   T: Q;
@@ -93,6 +98,17 @@ function tirerExtremes(): Tirage {
   return { contexte: CTX.lac, A, b, T: q(12), pas: 1 };
 }
 
+/** 5e (6h), « roueForaine » (exploration « La grande roue » du manuel : 30 m de diamètre, sommet à 32,5 m,
+ * 20 nacelles, 40 tours à l'heure). Diamètre pair (A = D/2), sommet à 1 à 3 m au-dessus du diamètre (b = H − D/2),
+ * tours par heure diviseurs de 3600 : T = 3600/N s entier, ω = Nπ/1800 exact (40 tours/h → π/45 rad/s). */
+const TOURS_HEURE = [20, 24, 30, 36, 40, 45, 48, 60];
+function tirerRoueForaine(): Tirage {
+  const D = parmi([20, 24, 30, 40, 50, 60]);
+  const H = D + parmi([1, 1.5, 2, 2.5, 3]);
+  const N = parmi(TOURS_HEURE);
+  return { contexte: CTX.roueForaine, diametre: D, sommet: H, nacelles: parmi([12, 16, 18, 20, 24, 30]), toursHeure: N, A: D / 2, b: H - D / 2, T: q(3600, N), pas: 0.5 };
+}
+
 /** m = (y₀ − b)/A en rationnel exact (données à 2 décimales au plus). */
 function mExact(y0: number, b: number, A: number): Q {
   return q(Math.round((y0 - b) * 100), Math.round(A * 100));
@@ -100,7 +116,7 @@ function mExact(y0: number, b: number, A: number): Q {
 
 function construire(variante: VariantePhi, mode: ModePhi, sens: SensDepart): ExercicePhiHorsExtremum {
   for (;;) {
-    const ti = variante === "roue" ? tirerRoue() : tirerExtremes();
+    const ti = variante === "roue" ? tirerRoue() : variante === "roueForaine" ? tirerRoueForaine() : tirerExtremes();
     const { A, b } = ti;
     let y0: number;
     let m: Q;
@@ -146,6 +162,7 @@ function construire(variante: VariantePhi, mode: ModePhi, sens: SensDepart): Exe
       contexte: ti.contexte,
       r: ti.r,
       h: ti.h,
+      ...(variante === "roueForaine" ? { diametre: ti.diametre, sommet: ti.sommet, nacelles: ti.nacelles, toursHeure: ti.toursHeure, angleDepart: m.n === 0 ? 0 : m.n > 0 ? 30 : -30 } : {}),
       max: arrondi(b + A, 4),
       min: arrondi(b - A, 4),
       T: ti.T,
@@ -169,17 +186,30 @@ function construire(variante: VariantePhi, mode: ModePhi, sens: SensDepart): Exe
   }
 }
 
-export const CATALOGUE_VARIANTES: { id: IdVariantePhi; label: string }[] = [
+/** Variantes d'origine (5gen54) : tirage libre de l'adaptateur et des `?code=` libres, inchangé. */
+const CATALOGUE_ORIGINE: { id: IdVariantePhi; label: string }[] = [
   { id: "roue", label: "Roue : rayon, hauteur de l'axe, durée d'un tour" },
   { id: "extremes", label: "Valeurs extrêmes et période données (marée, ressort, lac)" },
+];
+
+/** 5e (6h) : « roueForaine » AJOUTÉE EN FIN (indices 0–1 et `?code=` d'origine inchangés). */
+export const CATALOGUE_VARIANTES: { id: IdVariantePhi; label: string }[] = [
+  ...CATALOGUE_ORIGINE,
+  { id: "roueForaine", label: "Roue foraine : diamètre, sommet, tours par heure, angle de départ en degrés" },
 ];
 
 export function construireAvecVarianteId(id: IdVariantePhi): ExercicePhiHorsExtremum {
   const sens: SensDepart = Math.random() < 0.5 ? "monte" : "descend";
   const mode: ModePhi = Math.random() < 0.5 ? "exact" : "calcul";
-  return construire(id, mode, sens);
+  // Roue foraine : angle de départ 30°, −30° ou 0° (sin φ remarquable) — toujours le mode « exact ».
+  return construire(id, id === "roueForaine" ? "exact" : mode, sens);
 }
 
 export function genererExercicePhiHorsExtremum(): ExercicePhiHorsExtremum {
-  return construireAvecVarianteId(parmi(CATALOGUE_VARIANTES).id);
+  return construireAvecVarianteId(parmi(CATALOGUE_ORIGINE).id);
+}
+
+/** Tirage de l'appli 56gen38 : « roue foraine » une fois sur trois, sinon le tirage d'origine. */
+export function genererExercice56gen38Libre(): ExercicePhiHorsExtremum {
+  return Math.random() < 1 / 3 ? construireAvecVarianteId("roueForaine") : genererExercicePhiHorsExtremum();
 }

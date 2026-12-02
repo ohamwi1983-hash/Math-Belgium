@@ -816,6 +816,16 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen19'] = versionPapier(adaptateur56gen19) as 
 // ⟨5e (6h) — « Fonctions trigonométriques » : réservé aux adaptateurs 56gen29–56gen42 (copies, chantier D) puis
 //   56gen43–56gen50 (nouveaux, chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un
 //   bloc par chantier.⟩
+// Chantier D2 : copies enrichies 56gen38 (← 5gen54), 56gen39 (← 5gen13, adaptateur mixte), 56gen40 (← 5gen50),
+// 56gen41 (← 5gen57). Le quiz 56gen42 n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`.
+import { adaptateurEvaluationPhiHorsExtremum as adaptateur56gen38 } from '../entrainement/5e-6h/generateurs56/phiHorsExtremum/exportEvaluation'
+import { adaptateurEvaluation56gen39 as adaptateur56gen39 } from '../entrainement/5e-6h/generateurs56/modelisationSinusoide/exportEvaluation56'
+import { adaptateurEvaluationDetectiveTrig as adaptateur56gen40 } from '../entrainement/5e-6h/generateurs56/detectiveTrig/exportEvaluation'
+import { adaptateurEvaluationRelevesSinusoide as adaptateur56gen41 } from '../entrainement/5e-6h/generateurs56/relevesSinusoide/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen38'] = versionPapier(adaptateur56gen38) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen39'] = versionPapier(adaptateur56gen39) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen40'] = versionPapier(adaptateur56gen40) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen41'] = versionPapier(adaptateur56gen41) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

@@ -6,7 +6,9 @@ import type { Q } from "../../../../5e-4h/ui5e/nombresTrigo";
  * exemple de la grande roue). Modèle f(t) = A sin(ωt + φ) + b, A > 0, ω > 0, φ ∈ ]−π ; π].
  */
 
-export type VariantePhi = "roue" | "extremes";
+/** 5e (6h) : « roueForaine » AJOUTÉE EN FIN de catalogue (roue foraine de l'exploration du manuel : diamètre,
+ * point le plus haut, nacelles, tours par heure, angle de départ en degrés). */
+export type VariantePhi = "roue" | "extremes" | "roueForaine";
 export type ModePhi = "exact" | "calcul";
 export type SensDepart = "monte" | "descend";
 
@@ -40,6 +42,14 @@ export interface ExercicePhiHorsExtremum {
   /** Rayon et hauteur du centre (variante « roue »). */
   r?: number;
   h?: number;
+  /** Variante « roueForaine » : diamètre (m), point le plus haut (m), nombre de nacelles (donnée inutile, comme
+   * dans le manuel), tours par heure, angle de départ en degrés (signé : au-dessus / au-dessous de l'horizontale
+   * qui passe par le centre). */
+  diametre?: number;
+  sommet?: number;
+  nacelles?: number;
+  toursHeure?: number;
+  angleDepart?: number;
   max: number;
   min: number;
   /** Période (exacte, rationnelle). */

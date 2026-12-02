@@ -73,7 +73,7 @@ function introduction(technique: TechniquePhase1): FragmentConsigne[] {
   switch (technique) {
     case "b1":
       return [
-        texte("Une nacelle tourne sur une grande roue de rayon R ; le point le plus bas de la roue est à hₛₒₗ du sol, et la roue fait un tour complet en T secondes. On modélise la hauteur de la nacelle (en m) en fonction du temps t (en s) par "),
+        texte("Une nacelle tourne sur une grande roue de rayon R. Le point le plus bas de la roue est à hₛₒₗ du sol. La roue fait un tour complet en T secondes. On modélise la hauteur de la nacelle (en m) en fonction du temps t (en s) par "),
         latex(MODELE),
         texte(", avec "),
         latex("A>0"),
@@ -97,7 +97,7 @@ function introduction(technique: TechniquePhase1): FragmentConsigne[] {
         latex(MODELE),
         texte(", avec "),
         latex("\\omega>0"),
-        texte(" ; A et b sont connus. On connaît deux points de la courbe, situés sur une même montée : en chacun d'eux, l'argument ωt + φ est compris entre −π/2 et π/2, à un multiple de 2π près."),
+        texte(" ; A et b sont connus. On connaît deux points de la courbe, situés sur une même montée. En chacun d'eux, l'argument ωt + φ est compris entre −π/2 et π/2, à un multiple de 2π près."),
       ];
     case "donnee":
       return [];

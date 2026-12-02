@@ -15,7 +15,7 @@ import { mValeurL, modeleL, omegaL, omegaTL, phi1L, phi2L, phiL, reponse, TL, tM
 type E = ExercicePhiHorsExtremum;
 const t = texte;
 const f = latex;
-const COURS = "(cours, point 8)";
+const COURS = "(cours, point 10)";
 /** « 8k », mais « k » pour une période 1. */
 const kL = (p: string) => (p === "1" ? "k" : `${p}k`);
 
@@ -25,6 +25,11 @@ function etapeA(e: E): EtapeCorrection[] {
   if (e.variante === "roue") {
     lignes.push(ligne(`\\max=${vL(e, e.h!)}+${vL(e, e.r!)}=${vL(e, e.max)}`, "centre + rayon : le point le plus haut"));
     lignes.push(ligne(`\\min=${vL(e, e.h!)}-${vL(e, e.r!)}=${vL(e, e.min)}`, "centre − rayon : le point le plus bas"));
+  }
+  if (e.variante === "roueForaine") {
+    lignes.push(ligne(`\\max=${vL(e, e.sommet!)}`, "le point le plus haut, donné"));
+    lignes.push(ligne(`\\min=${vL(e, e.sommet!)}-${vL(e, e.diametre!)}=${vL(e, e.min)}`, "sommet − diamètre : le point le plus bas"));
+    lignes.push(ligne(`T=\\dfrac{3600}{${e.toursHeure}}=${TL(e)}`, `${e.toursHeure} tours en 3600 s (une heure)`));
   }
   const ecart = e.max - e.min;
   const somme = e.max + e.min;
@@ -46,10 +51,13 @@ function etapeB(e: E): EtapeCorrection[] {
   const sq = "b";
   const nom = e.contexte.nomFonction;
   const d = e.y0 - e.b;
-  const lignes: LigneCalcul[] = [
+  const lignes: LigneCalcul[] = [];
+  if (e.variante === "roueForaine")
+    lignes.push(ligne(`h(0)=${vL(e, e.b)}+${vL(e, e.A)}\\sin(${e.angleDepart}°)=${vL(e, e.y0)}`, [t("la nacelle est à "), f(`A\\sin(${e.angleDepart}°)`), t(" au-dessus du centre")]));
+  lignes.push(
     ligne(`${nom}(0)=${vL(e, e.A)}\\sin\\varphi+${vL(e, e.b)}=${vL(e, e.y0)}`, [t("on remplace "), f("t"), t(" par 0 : "), f("\\sin(\\omega\\cdot 0+\\varphi)=\\sin\\varphi")]),
     ligne(`${vL(e, e.A)}\\sin\\varphi=${vL(e, d)}`, [t("on retranche "), f(vL(e, e.b))]),
-  ];
+  );
   const fr = `\\dfrac{${vL(e, d)}}{${vL(e, e.A)}}`;
   const m = mValeurL(e);
   lignes.push(ligne(`\\sin\\varphi=${fr}${fr === m ? "" : `=${m}`}${e.mode === "exact" || exactA(qVal(e.m), 4) ? "" : `\\approx ${nbL(qVal(e.m), 4)}`}`, [t("on divise par "), f(vL(e, e.A))]));

@@ -15,6 +15,7 @@ import type {
 import { choisir, entier, melanger, rat, val } from "../../../5e-4h/moteur5e/trigExact";
 import { calculParametres, resultat } from "./moteur/modeleDetectiveTrig";
 import { egauxModulo } from "../../../5e-4h/moteur5e/saisieTrig";
+import { LEURRES_56, tirerSupport56 } from "./moteur/supports56";
 
 /**
  * Générateur de 5gen50 « Détective d'erreurs : trigonométrie ». Tout le hasard passe par
@@ -86,6 +87,7 @@ export const LEURRES: Record<TypeErreurTrig, LeurreTrig[]> = {
   periodeTan: ["tanDeuxFamilles", "tanPiSurDeux", "tanArccos"],
   cosZero: ["cosZeroDeuxKpi", "cosZeroAucune", "cosZeroKpiSur2"],
   valeurInterdite: ["produitDeuxNuls", "rejeterTan", "rejeterKpi"],
+  ...LEURRES_56,
 };
 
 function avecOptions(d: DonneesDetectiveTrig): ExerciceDetectiveTrig {
@@ -93,11 +95,18 @@ function avecOptions(d: DonneesDetectiveTrig): ExerciceDetectiveTrig {
   return { ...d, options };
 }
 
-export const CATALOGUE_VARIANTES: { id: VarianteDetectiveTrig; label: string }[] = [
+/** 5e (6h) : « equation » et « produit » RETIRÉES (équations hors du chapitre) mais gardées à leur place
+ * (`retiree: true`, jamais montrées ni tirées) pour les indices des `?code=` ; un code d'une variante retirée rouvre
+ * un tirage libre. Quatre supports AJOUTÉS EN FIN. */
+export const CATALOGUE_VARIANTES: { id: VarianteDetectiveTrig; label: string; retiree?: boolean }[] = [
   { id: "secteur", label: "Aire d'un secteur (conversion en radians)" },
   { id: "parametres", label: "Abscisse d'un maximum d'une sinusoïde" },
-  { id: "equation", label: "Équation sin(2x) = c ou cos(2x) = c" },
-  { id: "produit", label: "Produit nul avec une tangente" },
+  { id: "equation", label: "(retirée : équation sin(2x) = c ou cos(2x) = c)", retiree: true },
+  { id: "produit", label: "(retirée : produit nul avec une tangente)", retiree: true },
+  { id: "cercle", label: "Mesure principale et conversion en degrés" },
+  { id: "associes", label: "Valeur exacte par un angle associé" },
+  { id: "tangente", label: "Asymptotes de tan(ωx) dans [0 ; 2π[" },
+  { id: "son", label: "Son : fréquence et longueur d'onde" },
 ];
 
 export function genererDetectiveTrig(variante: VarianteDetectiveTrig): ExerciceDetectiveTrig {
@@ -110,16 +119,18 @@ export function genererDetectiveTrig(variante: VarianteDetectiveTrig): ExerciceD
       return avecOptions(tirerEquation(choisir(["angleConfondu", "familleOubliee", "familleFausse", "periodeNonDivisee"] as const)));
     case "produit":
       return avecOptions(tirerProduit(choisir(["periodeTan", "cosZero", "valeurInterdite"] as const)));
+    default:
+      return avecOptions(tirerSupport56(variante));
   }
 }
 
 export function construireAvecVariante(id: string): ExerciceDetectiveTrig {
-  if (!CATALOGUE_VARIANTES.some((v) => v.id === id)) return genererExerciceDetectiveTrig();
+  if (!CATALOGUE_VARIANTES.some((v) => v.id === id && !v.retiree)) return genererExerciceDetectiveTrig();
   return genererDetectiveTrig(id as VarianteDetectiveTrig);
 }
 
 export function genererExerciceDetectiveTrig(): ExerciceDetectiveTrig {
-  return genererDetectiveTrig(choisir(CATALOGUE_VARIANTES).id);
+  return genererDetectiveTrig(choisir(CATALOGUE_VARIANTES.filter((v) => !v.retiree)).id);
 }
 
 /** Contrôle (tests) : le résultat de la copie diffère-t-il du bon résultat ? */

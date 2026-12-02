@@ -8,23 +8,23 @@
  */
 import type { ExerciceQuizTrigonometrie5e, GenerateurExerciceQuizTrigonometrie5e, QuestionVraiFaux5e, VarianteQuizTrigonometrie5e } from "./core/quizTrigonometrie5e.types";
 import { randomInt } from "./aleatoire";
-import { BANQUE_QUIZ_TRIGONOMETRIE_5E } from "./banque";
+import { BANQUE_QUIZ_FONCTIONS_TRIGONOMETRIQUES as BANQUE_QUIZ_TRIGONOMETRIE_5E } from "./banque";
 
-/** Ordre = ordre des sections du chapitre (§ 1–2, 4, 5, 6, 7, 7, puis § 3 et § 8 réunis dans le
- * dernier thème). Les thèmes sont désignés par leur id, jamais par leur rang
+/** 5e (6h) : ordre = ordre des points du chapitre (points 1–3, 5, 6–7, 6, 8, 9, puis 4 et 10 réunis, 11). Les thèmes sont désignés par leur id, jamais par leur rang
  * (`QUIZ_THEMES_EVALUATION_PILOTE`, panneau dev) : l'ordre peut changer sans casser une évaluation
  * enregistrée. */
 export const CATALOGUE_VARIANTES: { id: VarianteQuizTrigonometrie5e; label: string }[] = [
   { id: "arcsEtSecteurs", label: "Radians, arcs, secteurs et polygones" },
+  { id: "cercleTrigonometrique", label: "Cercle trigonométrique, mesure principale, degrés et radians" },
+  { id: "fonctionsTrigonometriques", label: "Fonctions sinus, cosinus et tangente" },
+  { id: "anglesAssocies", label: "Angles associés" },
   { id: "parametresSinusoide", label: "Paramètres d'une fonction sinusoïdale" },
   { id: "graphesSinusoides", label: "Lecture graphique d'une sinusoïde" },
-  { id: "extremumsSinusoide", label: "Extremums d'une fonction sinusoïdale" },
-  { id: "equationsTrigonometriques", label: "Résoudre une équation trigonométrique" },
-  { id: "identitesEtFactorisation", label: "Produit nul, substitution et égalité de deux expressions" },
   { id: "geometrieEtModelisation", label: "Géométrie du cercle et modélisation en contexte" },
+  { id: "sonCourantMarees", label: "Son, courant alternatif et marées" },
 ];
 
-/** Taille réelle de la banque d'un thème (35 aujourd'hui pour chacun des 7 thèmes) — jamais une
+/** Taille réelle de la banque d'un thème (20 à 35 selon le thème) — jamais une
  * constante fixe : `App5gen40.tsx` l'utilise pour fixer `nombreExercices`, seule façon pour
  * `creerGenerateurSansRepetition` de garder sa garantie « jamais de répétition dans une session »
  * si un thème venait à perdre ou gagner des affirmations (`.claude/rules/quiz-generators.md`). */
