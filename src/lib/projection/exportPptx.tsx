@@ -564,6 +564,17 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         }
         // Textes tapés sans formule : aussi en texte invisible (sélectionnable, cherchable), comme les textes de la diapo.
         const tp = transfoPage(blanche)
+        // Énoncé copié du générateur : son texte, invisible, sur le morceau (cherchable dans le PDF).
+        for (const x of liste) {
+          if (x.genre !== 'morceau' || !x.generateur?.texte) continue
+          const texte = versLatin1(x.generateur.texte)
+          if (!texte.trim()) continue
+          const k = PDF_L / LARGEUR
+          const [sx, sy] = versEcran(tp, [x.x, x.y])
+          pdf.setFont('helvetica', 'normal')
+          pdf.setFontSize(14 * k)
+          pdf.text(texte, sx * k, sy * k, { baseline: 'top', maxWidth: Math.max(10, x.cadre.w * x.k * k), renderingMode: 'invisible' })
+        }
         for (const x of liste) {
           if (x.genre !== 'texte' || !morceauxNatifs(x)) continue
           const texte = versLatin1(texteSimple(x))
@@ -626,7 +637,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? ['Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres]
 }

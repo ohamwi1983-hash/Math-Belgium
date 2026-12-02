@@ -858,6 +858,36 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   `usePagesEcrites`) ; pointillé d'origine du morceau 4 s au retour sur la diapo ; « Page blanche de « L'essentiel · … » » en
   haut à droite d'une page qui contient un morceau. Annuler retire d'abord le dernier trait, puis l'agrandissement, puis le
   morceau. Export : juste après la diapo d'origine.
+  **Retours du 02/12/2026 — copier l'énoncé du générateur projeté** : avant, « Copier » / « Coller sur une page blanche »
+  ne faisaient RIEN sur un générateur projeté (page d'annotation `x:…`, pas `d:…` : aucune diapo à redessiner, aucun
+  message — l'outil restait « bloqué au sein du générateur »). Désormais (`lib/projection/instantane.ts` + `copieGenerateur.ts`) :
+  même geste (rectangle ou lasso, « Copier », « Coller sur une page blanche », « Coller » de la petite barre plus tard), la
+  zone est figée en **instantané HTML/SVG** lu dans l'iframe (même origine) au moment de la copie — l'énoncé change d'un
+  exercice à l'autre, une source vivante n'aurait pas de sens. Jamais une photo : chaque bloc touché par la zone est
+  recopié à sa place, son style figé EN LIGNE (comparaison propriété par propriété, liste `PROPRIETES`, avec la copie seule
+  dans un conteneur remis à zéro — seules les différences sont écrites ; les feuilles du générateur ne sont pas chargées
+  dans la projection) ; KaTeX garde ses classes et ses styles en em (sans le MathML caché), le SVG ses attributs ; fonds et
+  bords des cadres coupés repris ; une image ou un canvas du générateur (rare) devient une image `data:`. `Morceau.generateur`
+  (facultatif : `html`, `w`, `h` en px CSS du générateur, `fond`, `gen`, `texte` lisible) ; `source` = diapo « S'entraîner »,
+  `cadre` = zone dans la scène (ramenée à la partie visible de l'iframe). Affichage `DessinInstantane` : `.instantane`
+  (`all: initial`, descendants `all: revert !important` hors KaTeX / SVG, styles affichés en `!important`) — identique à
+  l'écran, chez la classe et dans l'export. **Sécurité** : nettoyé à la copie ET à chaque affichage (`preparerHtml`,
+  `DOMParser` inerte) : balises / attributs en liste blanche, jamais `<script>`, `<iframe>`, `<a>`, `on*`, lien hors `#id`
+  (ids préfixés par instantané), `url()` seulement `#id` / image `data:`, pas d'`expression`, d'échappement, de
+  `position: fixed`. Taille : ≈ 7 ko pour l'énoncé de gen7 (limite 600 ko, sinon « Zone trop chargée… ») ; presse-papier
+  `localStorage` et conservation IndexedDB comme avant. La page blanche ouverte cache le générateur (`blanc` : il reste
+  monté, saisie gardée) ; B / Écran blanc y revient tel quel. Zone hors de l'iframe : « La zone choisie est en dehors du
+  générateur. » Pas de pointillé d'origine sur la diapo pour un tel morceau. Sur le générateur, la barre de copie sans
+  cadre se place EN BAS (l'énoncé, en haut, reste visible ; jamais sous la petite barre du générateur) et le repère « n pages
+  blanches › » sous l'en-tête du générateur (« Étape k / n » reste lisible). **Deux écrans** : sur la fenêtre projetée, tout
+  marche comme sur un écran ; depuis la vue du professeur (pas de générateur chez lui), l'outil demande un APERÇU figé de
+  l'écran de la classe (`copie-demande` / `copie-reponse` sur le canal de la projection, `useRepondreCopies` dans la fenêtre
+  des diapos ; 6 s sans réponse : « L'écran de la classe ne répond pas : copiez directement sur la fenêtre projetée. »), posé
+  sous la sélection ; « Copier » redemande la zone exacte à la fenêtre projetée. Export : le morceau dans la page blanche
+  (image nette), son texte en notes du PowerPoint (« Énoncé copié du générateur gen7 : … ») et en texte invisible du PDF.
+  Vérifications : `scripts/verif-projection/purs-copier.test.ts` (10 tests purs : nettoyage, lecture tolérante, Coller) et
+  `verif-copier-generateur.mjs` (79 vérifications : 1 280 × 720 complet, 1 024 × 768, sombre, copie piégée neutralisée, deux
+  écrans avec aperçu). `commun.mjs` lit `PORT_VERIF` (plusieurs vérifications en même temps sur la machine).
 - **Toile effacée** : un pixel est relu après le repeint d'un changement de page (`Tableau.tsx`) — dans Chromium sans
   écran, le dernier trait de la page quittée restait sinon affiché sur la suivante (constaté avec le code d'avant aussi).
 - Vérifications (28/11/2026, `scripts/verif-projection/` : `verif-ecran-blanc.mjs`, `verif-deux-ecrans.mjs`,

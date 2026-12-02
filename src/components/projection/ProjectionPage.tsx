@@ -31,6 +31,7 @@ import { BoutonPoints, PanneauPoints, ParticipationProjetee, ReglagesParticipati
 import { BoutonEnregistrer, DialogueEnregistrer, DialogueVideoPrete, RappelEnregistrement, useEnregistrement, useEnregistrementDistant } from './Enregistrement'
 import { CadreGenerateurAilleurs, ContexteExerciceTableau, enDessin, OutilsExercice, PanneauExerciceProf, SceneGenerateur, useExercicesProjection } from './ExerciceTableau'
 import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
+import { useRepondreCopies } from './copieGenerateur'
 import { useChapitreCorrige } from '../../lib/correctionsCoursDonnees'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
@@ -525,6 +526,8 @@ function VueDiapos({
   const d = diapos[etat.index]
   // Générateur projeté par-dessus la diapo : → / Espace / clic ne changent pas de diapo tant qu'il est ouvert.
   const exo = useExercicesProjection(chapter, projection)
+  // Deux écrans : la vue du professeur demande ici les copies du générateur (il ne tourne que dans cette fenêtre).
+  useRepondreCopies(projection)
   const avancer = exo.page ? rien : suivant
   const reculer = exo.page ? rien : precedent
 

@@ -8,7 +8,8 @@ import type { Copie, Morceau } from '../../lib/projection/morceaux'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
-import { selectionnerObjet, suivrePointeur } from './ObjetsPage'
+import { DessinInstantane, selectionnerObjet, suivrePointeur } from './ObjetsPage'
+import { copierDuGenerateur, demanderCopie, iframeGenerateur } from './copieGenerateur'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { Projection } from './useProjection'
@@ -18,6 +19,10 @@ import './ecran-blanc.css'
  * Outil « Copier » (planche P4 du 28/11/2026, raccourci X) : entourer un morceau de la diapo (rectangle d'office, ou
  * lasso), puis « Coller sur une page blanche » (nouvelle page de cette diapo, ouverte aussitôt) ou « Copier » (gardé en
  * mémoire : bouton « Coller » de la petite barre de l'écran blanc). Rien ne change sur la diapo elle-même.
+ *
+ * Sur le générateur projeté (retours du 02/12/2026) : même geste, la zone est figée en instantané HTML depuis l'iframe
+ * (`copieGenerateur.ts`, `lib/projection/instantane.ts`) ; en deux écrans, la vue du professeur la demande à la fenêtre
+ * projetée (aperçu figé de l'écran de la classe sous la sélection).
  */
 
 type SetOutils = (f: (o: OutilsLocaux) => OutilsLocaux) => void
@@ -93,11 +98,43 @@ export function SelectionCopie({
   const [cadre, setCadre] = useState<Cadre | null>(null)
   const [lasso, setLasso] = useState<P[] | null>(null)
   const [trace, setTrace] = useState<P[] | null>(null)
+  const [message, setMessage] = useState<string | null>(null)
+  const [occupe, setOccupe] = useState(false)
   const cible = Math.max(44, echelle > 0 ? 44 / echelle : 44)
   useEffect(() => {
     setCadre(null)
     setLasso(null)
+    setMessage(null)
   }, [page])
+  const monte = useRef(true)
+  useEffect(() => {
+    monte.current = true
+    return () => {
+      monte.current = false
+    }
+  }, [])
+  // Générateur projeté affiché (page d'annotation `x:…`) : la copie est un instantané de l'iframe.
+  const exo = page.startsWith('x:') ? projection.pageExercice() : null
+  const cleDiapo = projection.diapos[projection.etat.index]?.cle ?? null
+  // Vue du professeur en deux écrans : le générateur tourne sur l'écran de la classe — aperçu figé demandé à l'ouverture.
+  const distant = !!exo && !iframeGenerateur()
+  const [apercu, setApercu] = useState<Copie | 'attente' | null>(null)
+  useEffect(() => {
+    if (!distant) return
+    setApercu('attente')
+    let vivant = true
+    void demanderCopie(projection, { x: 0, y: 0, w: 1280, h: 720 }, undefined, true).then((r) => {
+      if (!vivant) return
+      if ('erreur' in r) {
+        setApercu(null)
+        setMessage(r.erreur)
+      } else setApercu(r.copie)
+    })
+    return () => {
+      vivant = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [distant, page])
   // Échap : efface la sélection, puis range l'outil (avant les raccourcis de la projection).
   const etat = useRef({ cadre, finir })
   etat.current = { cadre, finir }
@@ -116,9 +153,31 @@ export function SelectionCopie({
   }, [])
 
   const cleSource = page.startsWith('d:') ? page.slice(2) : null
-  const copie = (): Copie | null => {
+  const copieDiapo = (): Copie | null => {
     if (!cadre || !cleSource) return null
     return { source: cleSource, pas: projection.etat.pas, cadre: { x: Math.round(cadre.x), y: Math.round(cadre.y), w: Math.round(cadre.w), h: Math.round(cadre.h) }, ...(lasso ? { lasso: lasso.map(([a, b]) => [Math.round(a - cadre.x), Math.round(b - cadre.y)] as P) } : {}) }
+  }
+  /** Copie de la sélection : morceau de diapo (redessiné), ou instantané du générateur (ici, ou demandé à l'écran de la classe). */
+  const copie = async (): Promise<Copie | null> => {
+    if (!cadre) return null
+    if (cleSource) return copieDiapo()
+    if (!exo || !cleDiapo || occupe) return null
+    const zone = { x: Math.round(cadre.x), y: Math.round(cadre.y), w: Math.round(cadre.w), h: Math.round(cadre.h) }
+    const l = lasso ? lasso.map(([a, b]) => [Math.round(a - cadre.x), Math.round(b - cadre.y)] as P) : undefined
+    setMessage(null)
+    let r
+    if (iframeGenerateur()) r = copierDuGenerateur(zone, l, cleDiapo, projection.etat.pas, exo.gen)
+    else {
+      setOccupe(true)
+      r = await demanderCopie(projection, zone, l)
+      if (!monte.current) return null
+      setOccupe(false)
+    }
+    if ('erreur' in r) {
+      setMessage(r.erreur)
+      return null
+    }
+    return r.copie
   }
 
   const surCalque = (e: React.PointerEvent) => {
@@ -126,6 +185,7 @@ export function SelectionCopie({
     e.stopPropagation()
     e.preventDefault()
     const p0 = versDiapo(e.clientX, e.clientY)
+    if (!occupe) setMessage(null)
     if (mode === 'rectangle') {
       setLasso(null)
       suivrePointeur(
@@ -178,8 +238,8 @@ export function SelectionCopie({
     )
   }
 
-  const coller = () => {
-    const c = copie()
+  const coller = async () => {
+    const c = await copie()
     if (!c) return
     garderCopie(c)
     const idPage = projection.ouvrirNouvellePage()
@@ -189,20 +249,31 @@ export function SelectionCopie({
     finir()
     selectionnerObjet(m.id)
   }
-  const copier = () => {
-    const c = copie()
+  const copier = async () => {
+    const c = await copie()
     if (!c) return
     garderCopie(c)
     finir()
   }
 
+  const quoi = exo ? 'l’énoncé' : 'le morceau'
+  const aide =
+    apercu === 'attente'
+      ? 'Aperçu de l’écran de la classe…'
+      : `${distant && apercu ? 'Aperçu de l’écran de la classe. ' : ''}${mode === 'rectangle' ? `Tirez un cadre autour de ${quoi} à copier.` : `Entourez ${quoi} à main levée.`}`
   const contour = lasso ? `M ${lasso.map((p) => p.join(' ')).join(' L ')} Z` : cadre ? `M ${cadre.x} ${cadre.y} h ${cadre.w} v ${cadre.h} h ${-cadre.w} Z` : ''
-  const barreW = 5 * cible + 300
-  const barreY = cadre ? (cadre.y + cadre.h + 16 + cible + 16 <= 660 ? cadre.y + cadre.h + 16 : Math.max(8, cadre.y - cible - 32)) : 16
-  const barreX = cadre ? borne(cadre.x, 8, 1272 - barreW) : 640 - barreW / 2
+  const barreW = 5 * cible + 300 + (message || occupe ? (cadre ? 9 * cible : 4 * cible) : 0)
+  // Sans cadre : centrée en haut — sur le générateur, en bas (au-dessus de la barre du bas) : l'énoncé, en haut, reste visible.
+  const barreY = cadre ? (cadre.y + cadre.h + 16 + cible + 16 <= 660 ? cadre.y + cadre.h + 16 : Math.max(8, cadre.y - cible - 32)) : exo ? 720 - 64 / Math.max(echelle, 0.3) - cible - 28 : 16
+  const barreX = cadre ? borne(cadre.x, 8, 1272 - barreW) : 640
   return (
     <>
       <div className="copie-calque projection-interactif" aria-label="Copier : tirer un cadre autour du morceau voulu" onPointerDown={surCalque} onClick={(e) => e.stopPropagation()}>
+        {apercu && apercu !== 'attente' && apercu.generateur && (
+          <div className="copie-apercu" style={{ left: apercu.cadre.x, top: apercu.cadre.y, width: apercu.cadre.w, height: apercu.cadre.h }} aria-hidden="true">
+            <DessinInstantane inst={apercu.generateur} w={apercu.cadre.w} h={apercu.cadre.h} />
+          </div>
+        )}
         <svg width={1280} height={720} viewBox="0 0 1280 720" aria-hidden="true">
           {cadre && <path className="copie-voile" d={`M 0 0 H 1280 V 720 H 0 Z ${contour}`} fillRule="evenodd" />}
           {contour && <path className="copie-contour" d={contour} />}
@@ -229,7 +300,7 @@ export function SelectionCopie({
             />
           ))}
       </div>
-      <div className="copie-barre projection-interactif" role="toolbar" aria-label="Copier un morceau de la diapo" style={{ left: barreX, top: barreY, ['--cible' as string]: `${cible}px` }} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
+      <div className="copie-barre projection-interactif" role="toolbar" aria-label="Copier un morceau de la diapo" style={{ left: barreX, top: barreY, width: 'max-content', ...(cadre ? {} : { transform: 'translateX(-50%)', maxWidth: 1240 }), ['--cible' as string]: `${cible}px` }} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
         {(
           [
             ['rectangle', 'Rectangle'],
@@ -243,15 +314,20 @@ export function SelectionCopie({
         <span className="copie-sep" aria-hidden="true" />
         {cadre ? (
           <>
-            <button type="button" className="copie-bouton" onClick={copier} title="Garder en mémoire : « Coller » sur une page blanche déjà ouverte">
+            <button type="button" className="copie-bouton" onClick={() => void copier()} disabled={occupe} title="Garder en mémoire : « Coller » sur une page blanche déjà ouverte">
               Copier
             </button>
-            <button type="button" className="copie-bouton accent" onClick={coller}>
+            <button type="button" className="copie-bouton accent" onClick={() => void coller()} disabled={occupe}>
               <PictoBlanc nom="coller" taille={Math.round(cible * 0.4)} /> Coller sur une page blanche
             </button>
           </>
         ) : (
-          <span className="copie-aide">{mode === 'rectangle' ? 'Tirez un cadre autour du morceau à copier.' : 'Entourez le morceau à main levée.'}</span>
+          !message && <span className="copie-aide">{aide}</span>
+        )}
+        {(message || occupe) && (
+          <span className="copie-aide copie-message" role="status">
+            {occupe ? 'Copie depuis l’écran de la classe…' : message}
+          </span>
         )}
         <button type="button" className="copie-bouton" aria-label="Fermer l’outil Copier" title="Fermer (Échap)" onClick={finir}>
           <Pictogramme nom="fermer" taille={Math.round(cible * 0.38)} />
@@ -264,7 +340,7 @@ export function SelectionCopie({
 /** Morceaux copiés depuis cette diapo (toutes ses pages blanches). */
 function morceauxDeLaDiapo(projection: Projection, annotations: MagasinAnnotations, cle: string): Morceau[] {
   const res: Morceau[] = []
-  for (const p of projection.etat.blanches[cle] ?? []) for (const e of annotations.pages.get(clePageBlanche(p.id)) ?? []) if (e.genre === 'morceau' && e.source === cle) res.push(e)
+  for (const p of projection.etat.blanches[cle] ?? []) for (const e of annotations.pages.get(clePageBlanche(p.id)) ?? []) if (e.genre === 'morceau' && e.source === cle && !e.generateur) res.push(e)
   return res
 }
 
@@ -302,11 +378,12 @@ export function ReperesPagesBlanches({ projection, annotations, page, role, eche
             <span key={m.id} className="morceau-origine-cadre" style={{ left: m.cadre.x, top: m.cadre.y, width: m.cadre.w, height: m.cadre.h }} aria-hidden="true" />
           ),
         )}
+      {/* Sur le générateur projeté : sous son en-tête, pour laisser voir « Étape k / n ». */}
       {role !== 'diapos' && !blanche && ecrites > 0 && (
         <button
           type="button"
           className="repere-blanches projection-interactif"
-          style={{ top: minuteur ? 84 : 14, ['--cible' as string]: `${cible}px` }}
+          style={{ top: (minuteur ? 70 : 0) + (page.startsWith('x:') ? 92 : 14), ['--cible' as string]: `${cible}px` }}
           title="Rouvrir la dernière page blanche vue (B)"
           onClick={(e) => {
             e.stopPropagation()

@@ -6,6 +6,9 @@
  * tout agrandissement), comme une courbe du traceur est redessinée depuis son expression. Rien ne change sur la diapo.
  */
 
+import { instantaneDepuis } from './instantane'
+import type { InstantaneGenerateur } from './instantane'
+
 /** Morceau d'une diapo collé sur une page blanche (élément d'annotation). */
 export interface Morceau {
   genre: 'morceau'
@@ -21,10 +24,28 @@ export interface Morceau {
   x: number
   y: number
   k: number
+  /**
+   * Morceau copié du GÉNÉRATEUR projeté (02/12/2026) : instantané figé de la zone (HTML nettoyé, `instantane.ts`) au
+   * lieu d'une diapo redessinée — l'énoncé du générateur change d'un exercice à l'autre. `source` reste la clé de la
+   * diapo « S'entraîner » (la page blanche lui est rattachée), `cadre` la zone dans la scène. Facultatif.
+   */
+  generateur?: InstantaneGenerateur
 }
 
 /** Ce qui est gardé en mémoire par « Copier » (on le colle plus tard sur une page déjà ouverte). */
-export type Copie = Pick<Morceau, 'source' | 'pas' | 'cadre' | 'lasso'>
+export type Copie = Pick<Morceau, 'source' | 'pas' | 'cadre' | 'lasso' | 'generateur'>
+
+/** Lecture tolérante d'une copie (presse-papier, message de l'autre fenêtre) : null si abîmée. */
+export function copieDepuis(brut: unknown): Copie | null {
+  if (!brut || typeof brut !== 'object') return null
+  const c = brut as Partial<Copie>
+  const n = (v: unknown) => typeof v === 'number' && Number.isFinite(v)
+  if (typeof c.source !== 'string' || !c.cadre || !n(c.cadre.x) || !n(c.cadre.y) || !n(c.cadre.w) || !n(c.cadre.h) || c.cadre.w <= 0 || c.cadre.h <= 0) return null
+  const lasso = Array.isArray(c.lasso) && c.lasso.length > 2 && c.lasso.every((p) => Array.isArray(p) && n(p[0]) && n(p[1])) ? c.lasso : undefined
+  const generateur = c.generateur === undefined ? undefined : instantaneDepuis(c.generateur)
+  if (c.generateur !== undefined && !generateur) return null
+  return { source: c.source, pas: n(c.pas) ? (c.pas as number) : 0, cadre: { x: c.cadre.x, y: c.cadre.y, w: c.cadre.w, h: c.cadre.h }, ...(lasso ? { lasso } : {}), ...(generateur ? { generateur } : {}) }
+}
 
 /** Place d'un morceau collé : aussi grand que possible (×3 au plus), en haut à gauche de la page, sous la petite barre. */
 export function placerMorceau(c: Copie, id: string): Morceau {
@@ -63,8 +84,7 @@ let courante: Copie | null | undefined
 export function lireCopie(): Copie | null {
   if (courante !== undefined) return courante
   try {
-    const brut = JSON.parse(localStorage.getItem(CLE) ?? 'null') as Copie | null
-    courante = brut && typeof brut.source === 'string' && brut.cadre && brut.cadre.w > 0 && brut.cadre.h > 0 ? brut : null
+    courante = copieDepuis(JSON.parse(localStorage.getItem(CLE) ?? 'null'))
   } catch {
     courante = null
   }

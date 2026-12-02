@@ -52,6 +52,8 @@ import {
 import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
 import { abonnerCopie, lireCopie, placerMorceau } from '../../lib/projection/morceaux'
+import { instantaneDepuis, preparerHtml } from '../../lib/projection/instantane'
+import type { InstantaneGenerateur } from '../../lib/projection/instantane'
 import { transfoPage, versEcran, versPage } from '../../lib/projection/vue'
 import type { Transfo } from '../../lib/projection/vue'
 import { Diapo } from './Diapo'
@@ -232,11 +234,36 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
 }
 
 
-/** Morceau de diapo redessiné depuis sa diapo d'origine (net à tout agrandissement), découpé au cadre ou au lasso. */
+/**
+ * Instantané d'une zone du générateur projeté (02/12/2026) : HTML figé et NETTOYÉ à chaque affichage (`preparerHtml` :
+ * balises, attributs et styles autorisés seulement), agrandi à la taille `w` × `h` (px de la scène) — texte, formules
+ * KaTeX et figures SVG restent nets. La remise à zéro `.instantane` (ecran-blanc.css) l'isole des styles de la page.
+ */
+export function DessinInstantane({ inst, w, h }: { inst: InstantaneGenerateur; w: number; h: number }) {
+  const html = useMemo(() => preparerHtml(inst.html), [inst.html])
+  return (
+    <div
+      className="instantane"
+      style={{ width: inst.w, height: inst.h, transform: `scale(${w / inst.w}, ${h / inst.h})`, ...(inst.fond ? { background: inst.fond } : {}) }}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  )
+}
+
+/** Morceau de diapo redessiné depuis sa diapo d'origine (net à tout agrandissement), découpé au cadre ou au lasso ; morceau
+ * du générateur : son instantané figé. */
 export function DessinMorceau({ m, diapos, chapter }: { m: Morceau; diapos: DonneesDiapo[]; chapter: ChapterContent }) {
   const d = diapos.find((x) => x.cle === m.source)
   const { x, y, w, h } = m.cadre
   const clip = m.lasso && m.lasso.length > 2 ? `polygon(${m.lasso.map(([a, b]) => `${a}px ${b}px`).join(', ')})` : undefined
+  if (m.generateur !== undefined) {
+    const inst = instantaneDepuis(m.generateur)
+    return (
+      <div className="morceau morceau-generateur" style={{ width: w, height: h, clipPath: clip }} role="img" aria-label={inst ? `Énoncé copié du générateur : ${inst.texte}` : 'Morceau du générateur illisible'}>
+        {inst ? <DessinInstantane inst={inst} w={w} h={h} /> : <p className="morceau-absent">Morceau du générateur illisible</p>}
+      </div>
+    )
+  }
   return (
     <div className="morceau" style={{ width: w, height: h, clipPath: clip }}>
       {d ? (
@@ -1032,7 +1059,7 @@ export function CalqueObjets({
             className={`objet-pose projection-interactif${sel === o.id ? ' choisi' : ''}`}
             data-objet=""
             style={{ left: sx, top: sy, width: w * kz, height: h * kz }}
-            aria-label={g ? `${NOMS_GABARITS[g.type]} (toucher une case pour la remplir)` : 'Morceau de diapo collé'}
+            aria-label={g ? `${NOMS_GABARITS[g.type]} (toucher une case pour la remplir)` : (o as Morceau).generateur ? 'Morceau du générateur collé' : 'Morceau de diapo collé'}
             onPointerDown={(e) => surObjet(e, o, sx, sy)}
             onClick={(e) => e.stopPropagation()}
           >
