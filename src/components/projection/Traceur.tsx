@@ -303,7 +303,7 @@ export function PaletteTraceur({
       {setOutils && <OngletsTraceur onglet={onglet} setOutils={setOutils} />}
       {onglet === 'points' && <OngletPoints annotations={annotations} page={page} />}
       {onglet === 'tangente' && <OngletTangente annotations={annotations} page={page} />}
-      {onglet === 'aire' && <OngletAire annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+      {onglet === 'aire' && <OngletAire annotations={annotations} page={page} outils={outils} setOutils={setOutils} projection={projection} />}
       {onglet === 'lieu' && <OngletLieu annotations={annotations} page={page} />}
       {onglet === 'suite' && <OngletSuite annotations={annotations} page={page} projection={projection} />}
       {onglet === 'valeurs' && <OngletValeurs annotations={annotations} page={page} projection={projection} />}

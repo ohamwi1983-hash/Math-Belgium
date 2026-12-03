@@ -5,6 +5,7 @@ import type { EtatInstruments } from './instruments'
 import { cleDiapo, clePageBlanche, nouvellePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, FondBlanc, PageBlanche, Trait, VueRepere } from '../../lib/projection/annotations'
 import type { VueEspace } from '../../lib/projection/vueEspace'
+import type { VueRevolution } from '../../lib/projection/vueRevolution'
 import { vueDe } from '../../lib/projection/vue'
 import { clePageDe } from '../../lib/projection/exerciceTableau'
 import type { PageExercice } from '../../lib/projection/exerciceTableau'
@@ -262,6 +263,21 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       }, true),
     [appliquer, diapos],
   )
+  /** Vue du solide de révolution de la page affichée (03/12/2026 : aire regardée, ouverte, orientation, angle, animation,
+   * tranche ; `undefined` = aucune), partagée avec l'autre écran — au plus une fois par image pendant un geste (`differe`). */
+  const majRevolution = useCallback(
+    (revolution: VueRevolution | undefined, differe = false) =>
+      appliquer((e) => {
+        const cle = diapos[e.index]?.cle
+        const courante = pageBlanche(e)
+        if (!cle || !courante) return e
+        const { revolution: _ancienne, ...sans } = courante
+        void _ancienne
+        const nouvelle = revolution ? { ...sans, revolution } : sans
+        return { ...e, blanches: { ...e.blanches, [cle]: (e.blanches[cle] ?? []).map((x) => (x.id === courante.id ? nouvelle : x)) } }
+      }, differe),
+    [appliquer, diapos],
+  )
   /** Page blanche affichée, lue dans l'état le plus récent (gestes rapides : sans attendre le rendu). */
   const pageBlancheActuelle = useCallback(() => pageBlancheCourante(etatRef.current, diapos), [diapos])
   /** « + Nouvelle page » : la page remplie est gardée, une page vierge (même fond, même échelle) vient juste après. */
@@ -375,6 +391,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     majPage,
     majVue,
     majEspace,
+    majRevolution,
     pageBlancheActuelle,
     nouvellePage,
     ouvrirNouvellePage,

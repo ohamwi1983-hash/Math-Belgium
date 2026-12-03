@@ -15,6 +15,7 @@ import { latexCoordonnees, sansPrefixe, traceMemorise, versPxX, versPxY, xMax, x
 import type { Fonction, Repere } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { repereVue } from './vue'
+import type { Rotation } from './vueRevolution'
 
 export interface Parametre {
   v: number
@@ -75,6 +76,8 @@ export interface Aire {
   couleur?: string
   /** Numéro de l'étiquette « A₁ », « A₂ »… (entre deux courbes, zone touchée). */
   rang?: number
+  /** Volume de révolution (03/12/2026, `volumes.ts`) : l'aire tourne autour de l'axe des x, de y = k ou de l'axe des y. */
+  rotation?: Rotation
 }
 
 export const COULEUR_TANGENTE = '#b23a3a'

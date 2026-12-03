@@ -54,6 +54,8 @@ import { useVersionAnnotations } from './magasinAnnotations'
 import { suivrePointeur } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
+import { PanneauRotation } from './Revolution'
+import type { Projection } from './useProjection'
 import './ecran-blanc.css'
 
 /**
@@ -666,7 +668,7 @@ const MODES_AIRE: [NonNullable<OutilsLocaux['modeAire']>, string][] = [
  * Onglet Aire : « Sous une courbe » (P3, inchangé), « Entre deux courbes » et « Toucher une zone » (03/12/2026,
  * `lib/projection/aireCourbes.ts`). Le mode est LOCAL (`OutilsLocaux.modeAire`) : en « Toucher une zone », le repère pose une zone.
  */
-export function OngletAire({ annotations, page, outils, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils }) {
+export function OngletAire({ annotations, page, outils, setOutils, projection }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils; projection?: Projection }) {
   const mode = outils?.modeAire ?? 'sous'
   return (
     <div className="traceur-bloc onglet-aire">
@@ -689,14 +691,14 @@ export function OngletAire({ annotations, page, outils, setOutils }: { annotatio
           ))}
         </div>
       )}
-      {mode === 'sous' && <AireSous annotations={annotations} page={page} />}
-      {mode === 'entre' && <AireEntre annotations={annotations} page={page} />}
-      {mode === 'zone' && <AireZone annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+      {mode === 'sous' && <AireSous annotations={annotations} page={page} projection={projection} />}
+      {mode === 'entre' && <AireEntre annotations={annotations} page={page} projection={projection} />}
+      {mode === 'zone' && <AireZone annotations={annotations} page={page} outils={outils} setOutils={setOutils} projection={projection} />}
     </div>
   )
 }
 
-function AireSous({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
+function AireSous({ annotations, page, projection }: { annotations: MagasinAnnotations; page: PageBlanche; projection?: Projection }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
@@ -754,6 +756,7 @@ function AireSous({ annotations, page }: { annotations: MagasinAnnotations; page
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale <span className="traceur-etiquette-douce">6e</span>
           </label>
+          {projection && <PanneauRotation aire={a} annotations={annotations} cle={cle} page={page} projection={projection} />}
         </>
       )}
       <p className="traceur-aide">Glisser les deux bornes sur l’axe des x.</p>
@@ -806,7 +809,7 @@ function ResultatAireCourbes({ res }: { res: AireResolue }) {
   )
 }
 
-function AireEntre({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
+function AireEntre({ annotations, page, projection }: { annotations: MagasinAnnotations; page: PageBlanche; projection?: Projection }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const courbes = courbesBords(elements)
@@ -893,6 +896,7 @@ function AireEntre({ annotations, page }: { annotations: MagasinAnnotations; pag
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale
           </label>
+          {projection && <PanneauRotation aire={a} annotations={annotations} cle={cle} page={page} projection={projection} />}
         </>
       )}
       <p className="traceur-aide">Glissez les bornes a et b sur l’axe des x : elles s’accrochent aux points d’intersection.</p>
@@ -924,7 +928,7 @@ function useMessageZone(): MessageZone {
 /** « L'axe des x compte comme un bord » : réglage des zones de la page (la dernière), sinon celui de la fenêtre (oui d'office). */
 const axeZones = (zones: Aire[], outils?: OutilsLocaux) => (zones.length ? zones[zones.length - 1].axe !== false : outils?.aireAxe !== false)
 
-function AireZone({ annotations, page, outils, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils }) {
+function AireZone({ annotations, page, outils, setOutils, projection }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils; projection?: Projection }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const zones = elements.filter(estGenre('aire')).filter((a) => a.mode === 'zone')
@@ -985,6 +989,7 @@ function AireZone({ annotations, page, outils, setOutils }: { annotations: Magas
               />
               Écrire l’intégrale
             </label>
+            {projection && <PanneauRotation aire={z} annotations={annotations} cle={cle} page={page} projection={projection} />}
           </div>
         )
       })}

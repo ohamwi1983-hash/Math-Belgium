@@ -23,6 +23,8 @@ import type { Suite, TableValeurs } from './suites'
 import type { Espace } from './espace'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
+import type { VueRevolution } from './vueRevolution'
+import { validerVueRevolution } from './vueRevolution'
 import type { Forme, TexteTape } from './posees'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
@@ -148,6 +150,8 @@ export interface PageBlanche {
   regions?: { ou?: boolean; sansExclu?: boolean }
   /** Page « Espace (3D) » : vue (cavalière d'office, libre qui tourne, face, dessus, côté, les quatre) et zoom. */
   espace?: VueEspace
+  /** Volume de révolution (03/12/2026) : vue 3D du solide d'une aire de la page (`vueRevolution.ts`). */
+  revolution?: VueRevolution
 }
 
 
@@ -291,10 +295,12 @@ function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
   const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   const v = p.vue
   const espace = validerVueEspace(p.espace)
+  const revolution = validerVueRevolution(p.revolution)
   const vue = v && fini(v.ex) && fini(v.ey) && fini(v.cx) && fini(v.cy) && v.ex > 0 && v.ey > 0 ? { ex: v.ex, ey: v.ey, cx: v.cx, cy: v.cy } : undefined
   return {
     ...(vue ? { vue } : {}),
     ...(espace ? { espace } : {}),
+    ...(revolution ? { revolution } : {}),
     id: String(p.id),
     fond: fondLu(p.fond),
     ...(TAILLES_CARREAUX.some((t) => t.px === p.carreau) ? { carreau: p.carreau } : {}),

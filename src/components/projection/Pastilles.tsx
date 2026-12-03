@@ -18,6 +18,8 @@ import type { NomPictogramme } from './Pictogrammes'
 import { PaletteTraceur } from './Traceur'
 import { CurseursSeuls } from './TraceurEnrichi'
 import { PaletteEspace, VuesEspace } from './Traceur3D'
+import { BarreRevolution } from './Revolution'
+import { aireRevolution, VUE_REVOLUTION_DEPART, ZOOM_REVOLUTION } from '../../lib/projection/vueRevolution'
 import { vueEspaceDe, ZOOM_MAX, ZOOM_MIN } from '../../lib/projection/vueEspace'
 import { BoutonsGabaritColler, MenuGabarit } from './ObjetsPage'
 import type { FondBlanc, Projection } from './useProjection'
@@ -416,12 +418,15 @@ export function OutilsBlanc({
   outils,
   setOutils,
   visible = true,
+  classe = false,
 }: {
   projection: Projection
   annotations: MagasinAnnotations
   outils: OutilsLocaux
   setOutils: SetOutils
   visible?: boolean
+  /** Écran de la classe (deux écrans) : la barre du solide de révolution reste chez le professeur. */
+  classe?: boolean
 }) {
   const page = projection.pageBlanche()
   const liste = projection.pagesBlanches()
@@ -449,7 +454,14 @@ export function OutilsBlanc({
   const repere = page.fond === 'repere'
   const espace = page.fond === 'espace'
   const vue3d = vueEspaceDe(page.espace)
-  const zoom = (f: number) => (espace ? projection.majEspace({ ...vue3d, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue3d.zoom * f)) }) : projection.majPage({ vue: zoomer(vueDe(page), f) }))
+  // Solide de révolution montré à la place du repère (03/12/2026) : −, + et recentrer règlent la vue du solide.
+  const solide = repere && page.revolution && aireRevolution(page, annotations.liste(clePageBlanche(page.id))) ? page.revolution : null
+  const zoom = (f: number) =>
+    solide
+      ? projection.majRevolution({ ...solide, zoom: Math.max(ZOOM_REVOLUTION.min, Math.min(ZOOM_REVOLUTION.max, solide.zoom * f)) })
+      : espace
+        ? projection.majEspace({ ...vue3d, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue3d.zoom * f)) })
+        : projection.majPage({ vue: zoomer(vueDe(page), f) })
   // Traceur RÉDUIT (curseurs seuls) : posé à part dans un coin, il laisse la petite barre se masquer comme d'habitude.
   const reduit = repere && outils.traceur && !!outils.traceurReduit
   const ouvert = outils.menuFond || (espace && outils.traceur) || (repere && outils.traceur && !reduit) || !!outils.menuGabarit
@@ -534,10 +546,10 @@ export function OutilsBlanc({
             <button
               type="button"
               className="projection-outil"
-              aria-label="Recentrer : vue de départ"
-              title="Recentrer : origine au centre, échelle de départ (glisser à deux doigts ou à la souris : déplacer)"
-              disabled={estVueDepart(page)}
-              onClick={() => projection.majPage({ vue: undefined })}
+              aria-label={solide ? 'Recentrer : vue de départ du solide' : 'Recentrer : vue de départ'}
+              title={solide ? 'Vue de départ du solide (orientation et taille)' : 'Recentrer : origine au centre, échelle de départ (glisser à deux doigts ou à la souris : déplacer)'}
+              disabled={solide ? solide.zoom === 1 && solide.theta === VUE_REVOLUTION_DEPART.theta && solide.phi === VUE_REVOLUTION_DEPART.phi : estVueDepart(page)}
+              onClick={() => (solide ? projection.majRevolution({ ...solide, ...VUE_REVOLUTION_DEPART }) : projection.majPage({ vue: undefined }))}
             >
               <Pictogramme nom="recentrer" />
             </button>
@@ -625,6 +637,7 @@ export function OutilsBlanc({
       {espace && outils.traceur && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
     </div>
     {espace && <VuesEspace projection={projection} page={page} visible={visible || ouvert} />}
+    {repere && !classe && page.revolution?.ouverte && <BarreRevolution projection={projection} annotations={annotations} page={page} visible={visible || ouvert} />}
     {reduit && <CurseursSeuls id={idTraceur} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
     </>
   )

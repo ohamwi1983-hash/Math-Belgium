@@ -628,7 +628,7 @@ function VueDiapos({
       </Scene>
       </ContexteExerciceTableau.Provider>
       <MinuteurAffiche projection={projection} />
-      {etat.blanc && <OutilsBlanc projection={projection} annotations={ann.annotations} outils={outils} setOutils={setOutils} visible={barreVisible} />}
+      {etat.blanc && <OutilsBlanc projection={projection} annotations={ann.annotations} outils={outils} setOutils={setOutils} visible={barreVisible} classe={role === 'diapos'} />}
       <OutilsExercice exo={exo} visible={barreVisible} outils={outils} setOutils={setOutils} />
       <OutilsDessin outils={outils} setOutils={setOutils} />
       {pleinIci && (

@@ -1,0 +1,71 @@
+/* Volumes de révolution (03/12/2026) : vue 3D du solide à la place du repère 2D, barre de la vue, bloc « Faire tourner ».
+   La scène reste claire (écran blanc), quel que soit le thème du système, comme le traceur 3D. */
+.revolution-fond, .revolution-barre, .rotation-bloc { color-scheme: light; }
+.revolution-fond { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+.revolution-scene { position: absolute; inset: 0; background: #fff; }
+.revolution-toile { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+.revolution-geste { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: auto; touch-action: none; cursor: grab; outline: none; }
+.revolution-geste:active { cursor: grabbing; }
+.revolution-geste:focus-visible { box-shadow: inset 0 0 0 4px rgb(182 92 31 / 0.55); }
+
+/* Boîtes en notation neutre (écran de la classe aussi) : volume en haut à droite, tranche dessous. */
+.revolution-boites { position: absolute; top: 14px; right: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.revolution-boite {
+  max-width: 560px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; background: rgb(255 255 255 / 0.93);
+  border: 2px solid var(--t, #b65c1f); color: #182430; box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+}
+.revolution-boite--tranche { border-color: #182430; max-width: 420px; }
+.revolution-boite p { margin: 0; }
+.revolution-titre { font: 600 18px var(--sans, system-ui, sans-serif); color: #51626f; margin-bottom: 4px !important; }
+.revolution-titre .katex { font-size: 1em; }
+.revolution-ligne { font-size: 26px; line-height: 1.5; white-space: nowrap; }
+.revolution-ligne .katex { font-size: 1em; }
+.revolution-ligne--petite { font-size: 21px; line-height: 1.45; }
+.revolution-rappel { margin-top: 6px !important; font: 500 17px var(--sans, system-ui, sans-serif); color: #5b3d9e; }
+.revolution-alerte { margin-top: 6px !important; font: 600 17px var(--sans, system-ui, sans-serif); color: #b23a3a; max-width: 520px; white-space: normal; }
+
+/* Barre de la vue : en bas au centre (même place que la barre des vues 3D), masquée avec la petite barre. */
+.revolution-barre-zone { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
+.revolution-barre-zone.masquee { opacity: 0; }
+.revolution-barre-zone.masquee .revolution-barre { pointer-events: none; }
+.prof-scene-zone .revolution-barre-zone { bottom: 12px; }
+.revolution-barre {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: calc(100% - 16px); padding: 5px 8px; box-sizing: border-box;
+  background: rgb(255 255 255 / 0.97); border: 1px solid #dfe7ec; border-radius: 28px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.14); pointer-events: auto;
+}
+.revolution-bouton {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid #ccd8e0; border-radius: 999px;
+  background: #fff; color: #182430; font: 600 15px var(--sans, system-ui, sans-serif); cursor: pointer; justify-content: center;
+}
+.revolution-bouton--rond { padding: 0; width: 44px; }
+.revolution-bouton:hover { background: #eef2f5; }
+.revolution-bouton[aria-pressed='true'] { background: #182430; border-color: #182430; color: #fff; }
+.revolution-bouton:disabled { opacity: 0.5; cursor: default; }
+.revolution-bouton:focus-visible, .revolution-curseur input:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.revolution-curseur { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font: 600 15px var(--sans, system-ui, sans-serif); color: #182430; }
+.revolution-curseur input[type='range'] { width: 150px; height: 44px; margin: 0; accent-color: #b65c1f; cursor: pointer; }
+.revolution-valeur { display: inline-block; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .revolution-barre-zone { transition: none; } }
+@media (max-width: 960px) {
+  .revolution-curseur input[type='range'] { width: 110px; }
+  .revolution-bouton { padding: 0 10px; font-size: 14px; }
+}
+
+/* Bloc « Faire tourner » de l'onglet Aire (panneau du professeur). */
+.rotation-bloc { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px dashed #ccd8e0; }
+.rotation-faire { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.rotation-question { margin: 0; font: 600 14px var(--sans); color: #33434f; }
+.rotation-axes { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; }
+.rotation-axe { min-height: 44px; }
+.rotation-axe[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.rotation-k .traceur-saisie { max-width: 110px; }
+.rotation-resultat .katex { font-size: 1.25em; }
+.rotation-methode { color: #33434f; }
+.rotation-rappel { margin: 0; padding: 6px 10px; border-radius: 10px; background: #f1ecfa; color: #3f2a72; font: 500 14px/1.4 var(--sans); }
+.rotation-message { margin: 0; text-align: left; }
+.rotation-morceaux { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.rotation-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.rotation-actions .projection-duree, .rotation-annuler { min-height: 44px; }
+.rotation-voir.projection-duree--go { background: #182430; border-color: #182430; color: #fff; }
+.rotation-voir.projection-duree--go:hover { background: #2a3a48; }
+.rotation-retirer { border-color: #b23a3a; color: #b23a3a; }

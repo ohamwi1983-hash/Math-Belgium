@@ -21,6 +21,8 @@ import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './Traceu
 import { EtiquettesEquations } from './TraceurEquations'
 import { EtiquettesLieux, PoigneesLieux, TableauValeursPage } from './TraceurLieux'
 import { CalqueEspace } from './Traceur3D'
+import { CalqueRevolution } from './Revolution'
+import { aireRevolution } from '../../lib/projection/vueRevolution'
 import { lieuAnime } from '../../lib/projection/lieux'
 import { courbeCachee } from '../../lib/projection/suites'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
@@ -669,6 +671,8 @@ export function Annotations({
     }
     const surDown = (e: PointerEvent) => {
       if (e.pointerType !== 'touch' || !dansScene(e.clientX, e.clientY) || (e.target as Element | null)?.closest?.(exclus)) return
+      // Solide de révolution montré : ses gestes (pivoter, zoom) ont la main, le repère 2D caché ne bouge pas.
+      if (aireRevolution(projection.pageBlancheActuelle(), annotations.liste(pageRef.current))) return
       touches.current.set(e.pointerId, versDiapo(e.clientX, e.clientY))
       if (touches.current.size >= 2) {
         // Deuxième doigt : ce que le premier écrivait part, on pince (le deuxième appui n'écrit rien).
@@ -703,7 +707,7 @@ export function Annotations({
     const surRoue = (e: WheelEvent) => {
       if (!dansScene(e.clientX, e.clientY) || (e.target as Element | null)?.closest?.(exclus)) return
       const b = projection.pageBlancheActuelle()
-      if (!b || b.fond !== 'repere') return
+      if (!b || b.fond !== 'repere' || aireRevolution(b, annotations.liste(pageRef.current))) return
       e.preventDefault()
       // Molette : zoom autour du pointeur (pincer au pavé tactile = molette + Ctrl, pas plus fin).
       const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * 800 : e.deltaY
@@ -734,24 +738,29 @@ export function Annotations({
   // Paramètre animé (traceur enrichi) : courbes repeintes à chaque image, étiquettes 10 fois par seconde.
   const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime)), dessinerCourbes)
   const courbesVues = courbes.filter((c) => !courbeCachee(elementsPage, c.id))
+  // Volume de révolution (03/12/2026) : le solide d'une aire est montré À LA PLACE du repère 2D (courbes, étiquettes, poignées
+  // cachées ; le stylo, les textes posés et les épingles restent par-dessus).
+  const solide = blanche ? aireRevolution(blanche, elementsPage) : null
+  const repere2d = blanche?.fond === 'repere' && !solide
 
   return (
     <div ref={racine} className="projection-tableau" style={{ '--cible': `${Math.round(Math.max(44, echelle > 0 ? 44 / echelle : 44))}px` } as React.CSSProperties}>
       {/* Courbes du traceur SOUS le surligneur et le stylo (on écrit par-dessus), puis leurs étiquettes. */}
       {/* Repère, sans outil : glisser = déplacer la vue (un clic ne passe pas à la diapo suivante). */}
-      {repere && !actif && <div className="projection-vue projection-interactif" aria-hidden="true" onPointerDown={surVue} onClick={(e) => e.stopPropagation()} />}
+      {repere && !actif && !solide && <div className="projection-vue projection-interactif" aria-hidden="true" onPointerDown={surVue} onClick={(e) => e.stopPropagation()} />}
       {/* Traceur 3D (planche 4 de « projection 2 ») : scène SVG et gestes (tourner, zoomer, glisser un point sur son arête). */}
       {blanche?.fond === 'espace' && <CalqueEspace projection={projection} annotations={annotations} cle={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       {/* Gabarits et morceaux collés (P2, P4) : sous les courbes, le surligneur et le stylo. */}
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
-      <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" />
-      {blanche?.fond === 'repere' && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} />}
-      {blanche?.fond === 'repere' && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
-      {blanche?.fond === 'repere' && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
-      {blanche?.fond === 'repere' && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
-      {blanche?.fond === 'repere' && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} cadrer={projection.majVue} />}
-      {blanche?.fond === 'repere' && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
-      {blanche?.fond === 'repere' && <PoigneesLieux annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
+      <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" style={solide ? { visibility: 'hidden' } : undefined} />
+      {repere2d && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} />}
+      {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
+      {repere2d && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
+      {repere2d && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
+      {repere2d && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} cadrer={projection.majVue} />}
+      {repere2d && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
+      {repere2d && <PoigneesLieux annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
+      {solide && blanche && <CalqueRevolution projection={projection} annotations={annotations} cle={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasFluo} className="projection-annotations projection-annotations--fluo" aria-hidden="true" />
       <canvas
         ref={canvasStylo}

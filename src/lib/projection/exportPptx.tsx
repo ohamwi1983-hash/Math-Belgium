@@ -26,6 +26,9 @@ import type { PageExercice } from './exerciceTableau'
 import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
 import { resoudreAire, texteDeLatex } from './aireCourbes'
+import { resoudreVolume } from './volumes'
+import { aireRevolution } from './vueRevolution'
+import { SolideExport } from '../../components/projection/Revolution'
 import { NOMS_GABARITS } from './gabarits'
 import { aDesObjets, ObjetsExport } from '../../components/projection/ObjetsPage'
 import { EtiquettesTraceur } from '../../components/projection/TraceurEnrichi'
@@ -272,14 +275,16 @@ const estNatif = (e: ElementAnnotation, natifs: boolean): e is TexteTape => nati
 
 function CalqueEtiquettes({ elements, page, natifs }: { elements: ElementAnnotation[]; page: PageBlanche | null; natifs: boolean }) {
   const courbes = elements.filter((e): e is Courbe => e.genre === 'courbe')
+  // Solide de révolution montré à la place du repère : ses boîtes sont dans la scène (fond), pas d'étiquettes du repère 2D.
+  const repere2d = page?.fond === 'repere' && !aireRevolution(page, elements)
   // Page « repère » zoomée : exportée telle qu'elle est vue (dernière vue), résultats épinglés compris.
   const t = transfoPage(page)
   return (
     <>
-      {page?.fond === 'repere' && courbes.length > 0 && <EtiquettesCourbes courbes={courbes.filter((c) => !courbeCachee(elements, c.id))} page={page} />}
-      {page?.fond === 'repere' && <EtiquettesTraceur elements={elements} page={page} />}
-      {page?.fond === 'repere' && <EtiquettesEquations elements={elements} page={page} />}
-      {page?.fond === 'repere' && <EtiquettesLieux elements={elements} page={page} avecTable />}
+      {repere2d && page && courbes.length > 0 && <EtiquettesCourbes courbes={courbes.filter((c) => !courbeCachee(elements, c.id))} page={page} />}
+      {repere2d && page && <EtiquettesTraceur elements={elements} page={page} />}
+      {repere2d && page && <EtiquettesEquations elements={elements} page={page} />}
+      {repere2d && page && <EtiquettesLieux elements={elements} page={page} avecTable />}
       {elements
         .filter((e): e is Epingle => e.genre === 'epingle')
         .map((e) => {
@@ -297,7 +302,7 @@ function CalqueEtiquettes({ elements, page, natifs }: { elements: ElementAnnotat
 }
 
 const aDesEtiquettes = (elements: ElementAnnotation[], page: PageBlanche | null, natifs: boolean) =>
-  elements.some((e) => e.genre === 'epingle' || (e.genre === 'texte' && !estNatif(e, natifs))) || (page?.fond === 'repere' && (elements.some((e) => e.genre === 'courbe') || aDesElementsEnrichis(elements)))
+  elements.some((e) => e.genre === 'epingle' || (e.genre === 'texte' && !estNatif(e, natifs))) || (page?.fond === 'repere' && !aireRevolution(page, elements) && (elements.some((e) => e.genre === 'courbe') || aDesElementsEnrichis(elements)))
 
 /** Planche hors écran : chaque diapo dans son état final, chaque page blanche (fond), et les calques d'étiquettes. */
 function Planche({ elements, pages, chapter, diapos, pret, natifs }: { elements: Element[]; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[]; pret: (el: HTMLElement) => void; natifs: boolean }) {
@@ -329,6 +334,8 @@ function Planche({ elements, pages, chapter, diapos, pret, natifs }: { elements:
                   <SceneEspaceSvg espace={espaceDe(liste)} vue={vueEspaceDe(e.p.espace)} page={e.p} />
                 </div>
               )}
+              {/* Volume de révolution (03/12/2026) : le solide montré à la place du repère, avec ses boîtes (volume, tranche). */}
+              {e.genre === 'blanche' && <SolideExport elements={liste} page={e.p} />}
               {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
             </div>
             {aDesEtiquettes(liste, blanche, natifs) && (
@@ -372,7 +379,7 @@ async function calques(elements: ElementAnnotation[], page: PageBlanche | null, 
   if (avecStylo) {
     const [c, x] = toile()
     const courbes = elements.filter((e): e is Courbe => e.genre === 'courbe')
-    if (page && (courbes.length || aDesElementsEnrichis(elements))) {
+    if (page && !aireRevolution(page, elements) && (courbes.length || aDesElementsEnrichis(elements))) {
       const [cc, xc] = toile()
       peindreCourbes(xc, courbes, page, ECHELLE_IMAGE, elements)
       x.drawImage(cc, 0, 0)
@@ -581,11 +588,12 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         if (blanche)
           liste
             .filter((x): x is Aire => x.genre === 'aire')
-            .forEach((x, n) => {
+            .flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)])
+            .forEach((t, n) => {
               const k = PDF_L / LARGEUR
               pdf!.setFont('helvetica', 'normal')
               pdf!.setFontSize(12 * k)
-              pdf!.text(versLatin1(pourPdf(noteAire(x, liste, blanche))), 12 * k, (12 + n * 18) * k, { baseline: 'top', maxWidth: 1200 * k, renderingMode: 'invisible' })
+              pdf!.text(versLatin1(pourPdf(t)), 12 * k, (12 + n * 18) * k, { baseline: 'top', maxWidth: 1200 * k, renderingMode: 'invisible' })
             })
         for (const x of liste) {
           if (x.genre !== 'texte' || !morceauxNatifs(x)) continue
@@ -648,6 +656,14 @@ export function noteAire(a: Aire, liste: ElementAnnotation[], page: PageBlanche)
   return `Aire sous ${c?.nom ?? '?'} de ${borne(a.a)} à ${borne(a.b)} : ${r ? (r.ok ? texteDeLatex(r.latexValeur) : r.erreur) : 'courbe retirée'}`
 }
 
+/** Volume de révolution d'une aire (03/12/2026) en texte : « V₁ (rotation de A₁ autour de l'axe des x, méthode des rondelles) :
+ * π ∫ de 0 à 3 ([f(x)]² − [g(x)]²) dx = 18π ≈ 56,55 » ; aucune ligne pour une aire sans rotation. */
+export function noteVolume(a: Aire, liste: ElementAnnotation[], page: PageBlanche): string[] {
+  const v = resoudreVolume(a, liste, page)
+  if (!v) return []
+  return [v.ok ? v.texte : `Volume (rotation) : ${v.erreur}`]
+}
+
 /** Texte du PDF (police standard, Latin-1) : ∫, indices, ≈, π, √ écrits en lettres. */
 const pourPdf = (t: string) =>
   t
@@ -671,7 +687,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres]
 }

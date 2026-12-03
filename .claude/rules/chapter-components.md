@@ -756,6 +756,75 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   1 024 × 768, 870 × 400 au doigt, sombre, clavier, deux écrans). Limites : courbes y = f(x) seulement (pas les équations,
   régions ni paramétrées) ; zone limitée à la fenêtre visible (dézoomer pour une zone plus grande) ; balayage au 1/2 560 de la
   fenêtre (deux croisements dans la même colonne échappent).
+  **Volumes de révolution (03/12/2026)** (demande du professeur : « voir un volume généré par la rotation de l'aire sous une
+  courbe ou entre des courbes autour d'un axe » ; décision : axe des x, droite y = k, axe des y). Mots du cours de 6e
+  (« Primitives et intégrales », point « Volumes de révolution ») : méthode des disques, des rondelles (rayon extérieur /
+  intérieur, « on soustrait les carrés »), et des cylindres pour l'axe des y. Fichiers : `lib/projection/volumes.ts` (PUR :
+  région, découpage, intégrales, écritures, tranche, géométrie du maillage), `vueRevolution.ts` (LÉGER, lu par la conservation :
+  types, vue, animation, `aireRevolution`), `revolutionPeinture.ts` (canvas), `components/projection/Revolution.tsx`
+  (`PanneauRotation`, `CalqueRevolution`, `BarreRevolution`, `SceneRevolution`, `SolideExport`) + `revolution.css`.
+  **Données** : la ROTATION est un champ FACULTATIF de l'aire (`Aire.rotation = { axe: 'x' | 'k' | 'y', k?, integrale? }`,
+  lecture tolérante `rotationDe`) — poser, changer d'axe, « Écrire l'intégrale », retirer = `noterModif` + `remplacer` (Ctrl+Z,
+  deux écrans, conservation ; une ancienne aire sans `rotation` est inchangée) ; la VUE est un réglage de la page
+  (`PageBlanche.revolution = { aire, ouverte, theta, phi, zoom, angle, debut?, tranche? }`, `projection.majRevolution(v, differe)`),
+  MÊME RÈGLE que la vue du traceur 3D : partagée avec l'autre écran (au plus une fois par image pendant un geste), non annulable ;
+  l'animation est une donnée (`debut` : l'angle avance de 360° en `DUREE_TOUR` = 6 s puis s'arrête au solide complet ; chaque
+  fenêtre calcule le même angle) ; `validerVueRevolution` la relit (animation arrêtée à l'angle atteint au rechargement).
+  **Panneau** (onglet Aire, sous chaque aire, les trois modes) : « Faire tourner … » → « axe des x », « droite y = k » (champ
+  `k =` libre, jamais filtré, seul `normaliserSigneMoins`, lu par la calculatrice ; Entrée applique ; illisible : message, saisie
+  gardée), « axe des y » ; poser une rotation ouvre la vue 3D et lance l'animation ; « V = 8π ≈ 25,13 » (data-tex), « Méthode des
+  disques, autour de l'axe des x », l'intégrale, morceaux nommés (« de 0 à 1 : rayon extérieur g(x), rayon intérieur f(x) »),
+  pièges en clair, « Écrire l'intégrale (au tableau) », « Voir le solide » / « Revenir au repère 2D », « Retirer la rotation ».
+  **Vue 3D À LA PLACE du repère 2D** (choix : toute la scène, pas un panneau — le solide doit se voir de loin, sur l'écran de la
+  classe aussi ; retour simple par « Repère 2D » de la barre ou « Revenir au repère 2D » du panneau, et d'office quand la rotation
+  ou l'aire disparaît, Ctrl+Z compris) : `aireRevolution(page, éléments)` décide ; `Tableau.tsx` cache alors le canvas des courbes,
+  les étiquettes, le tableau de valeurs et les poignées 2D (`repere2d`) et ignore la molette / le pincement du repère ; le stylo,
+  les textes et les épingles restent par-dessus ; −, + et recentrer de la petite barre règlent la vue du solide. Gestes
+  (`CalqueRevolution`) : glisser (souris, un doigt) = pivoter (0,4° par px, comme le traceur 3D), deux doigts / molette = zoom,
+  clavier sur la scène focalisable (flèches 5°, Maj 15°, + / −, Début = vue de départ ; touches arrêtées : pas de diapo
+  suivante). Barre du solide (`BarreRevolution`, en bas au centre comme la barre des vues 3D, masquée avec la petite barre, JAMAIS
+  sur l'écran de la classe — `OutilsBlanc.classe`) : « Repère 2D », ▶ / ⏸ (« Rejouer » à 360°), curseur d'angle 0–360°,
+  « Tranche » + curseur de son abscisse. **Dessin** (pas de bibliothèque 3D, moteur maison comme le traceur 3D) : projection
+  orthographique θ / φ (`projeter`), contour de la région (`contourRegion`, ≈ 100 points) tourné en 48 pas pour un tour
+  (≈ 4 800 facettes), algorithme du peintre, ombrage doux deux faces ; maillage peint OPAQUE sur une toile annexe puis posé à 80 %
+  (translucide sans coutures), méridiens tous les 90°, profil de départ en pointillé, PROFIL GÉNÉRATEUR à l'angle atteint
+  (couleur de l'aire 0,42 + trait épais), axe de rotation en tirets foncés fléché et nommé (« x », « y », « y = 2 »), repère
+  discret ; cadrage par la boîte du solide COMPLET (rien ne saute pendant l'animation). Cadre : à droite du panneau du traceur et
+  au-dessus de la barre, à gauche des boîtes, mesurés toutes les 500 ms (`cadreSolide`) ; boîtes sous la petite barre quand elle
+  s'étend jusqu'à elles (870 × 400), et sous les curseurs seuls (panneau réduit) posés en haut à droite ; sans panneau (classe, export) : `CADRE_SOLIDE`. Boucle `requestAnimationFrame` seulement
+  pendant l'animation ou un curseur animé (repeinte du canvas à chaque image, étiquettes 10 fois par seconde), arrêtée ensuite.
+  **Boîtes au tableau** (notation neutre) : « rotation autour de l'axe des x », « V = 8π ≈ 25,13 » (avec l'intégrale : une ligne
+  par morceau), « on soustrait les carrés : R² − r², jamais (R − r)² » (rondelles), « la région traverse l'axe : volume du solide
+  réel » ; tranche : « x = 1 », « rayon f(x) = 1 » / « rayon extérieur … », « rayon intérieur … » / « rayon x = 1 », « hauteur
+  f(x) = 1 », « épaisseur dx » ; tranche dessinée d'épaisseur visible (1/40 de la région), balayée comme le solide, rayons R / r
+  (ou x et la hauteur) dans le plan de départ. **Calcul** (`calculerVolume`) : la région est une suite de BANDES verticales
+  (aire sous une courbe : f et l'axe ; entre deux courbes et zone touchée : les morceaux de `resoudreAire`, donc « par morceaux,
+  comme la décomposition de l'aire »). Axe y = k (k = 0 : axe des x) : découpage aux points où les bords se croisent, croisent
+  l'axe, ou où les deux rayons s'égalent ; par morceau π∫(R² − r²) avec des courbes NOMMÉES, rayon écrit positif (« f(x) − 2 »,
+  « 2 − f(x) », « −f(x) »), carrés comme au cours « [f(x)]² » ; disque si l'autre bord est l'axe des x. Axe des y : 2π∫ x (haut − bas)
+  dx, région à gauche : (−x) (dit). Intégration tanh-sinh (précise même avec √x en 0), valeur `latexValeurVolume` (multiple de π
+  jusqu'au dénominateur 60 : « 8π/3 ≈ 8,38 », sinon forme exacte de `reconnaitre`, sinon « ≈ » 0,01). **Pièges dits en clair** :
+  région qui TRAVERSE l'axe de rotation — choix : le volume du SOLIDE RÉEL, jamais refusé, jamais la somme (axe horizontal : à
+  chaque x, disque plein du rayon de la partie la plus éloignée, toujours écrit en intégrales nommées ; axe des y : à chaque
+  distance ρ, réunion des segments en x = ρ et x = −ρ, Simpson, « pas d'intégrale simple : prenez des bornes d'un seul côté ») —
+  car le solide existe bel et bien et la classe le voit ; courbes qui se croisent (rayons qui s'échangent, courbe du dessus qui
+  change) : « En x = 1, … Le calcul est découpé en morceaux » ; rappel « on soustrait les carrés » en mode rondelles
+  (`volumeDifferenceAuCarre` donne le nombre faux, pour les vérifications seulement). Mémoire de 30 résultats (`resoudreVolume`,
+  clé = aire + courbes et valeurs des paramètres (+ vue pour une zone)) : suit les curseurs animés et `courbeModifiee`, deux
+  écrans (chaque fenêtre calcule et dessine). **Export** : la page montrée en 3D est exportée avec le solide (`SolideExport` dans
+  le fond, canvas → image nette 1 920 × 1 080, boîtes comprises ; pas de courbes 2D ni d'étiquettes du repère) ; notes du
+  PowerPoint et texte invisible du PDF : `noteVolume` (« V (rotation de l'aire sous f autour de l'axe des x, méthode des disques)
+  : π ∫ de 0 à 4 [f(x)]² dx = 8π ≈ 25,13 », aussi quand la page est restée en 2D). Vérifications : `purs-volumes.test.ts`
+  (20 tests : √x → 8π, cône 9π, boule 32π/3, rondelles 18π et « (f − g)² » = 9π, croisement 4π, y = 3 → 28π/3 et y = −1 → 8π
+  recalculés à la main, région qui traverse (4π, π, partielle), cylindres 8π, à gauche, entre deux courbes π/6, axe des y
+  traversé 8π et 4π, zone 8π/15, ancienne aire, vue relue, animation, maillage) et `verif-volumes.mjs` (88 vérifications, dsf 2 :
+  axes, animation ▶ / ⏸ / curseur / fin, pivoter souris + clavier + doigt, zoom, tranche disque / cylindre / rondelle, intégrale,
+  cylindres 128π/5, y = −1 → 56π/3, y = 1 traversé 23π/6, k illisible, annuler, retirer, repère 2D, rechargement, PDF +
+  PowerPoint relus, curseur animé, 1 024 × 768, 870 × 400 au doigt, sombre, deux écrans). Limites : courbes y = f(x) seulement
+  (comme l'aire) ; pas d'axe vertical x = k autre que l'axe des y ; solide opaque dans sa propre épaisseur (l'intérieur d'une
+  rondelle se voit par les bouts ou en cours d'animation, pas à travers la paroi) ; zone touchée calculée dans la fenêtre 2D
+  gardée ; les curseurs seuls posés en bas à droite (`meilleurCoin` ne connaît pas la barre du solide) peuvent toucher le bout
+  de cette barre.
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans
