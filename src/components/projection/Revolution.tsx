@@ -628,7 +628,7 @@ export function PanneauRotation({ aire, annotations, cle, page, projection }: { 
               </div>
               <p className="traceur-aide rotation-methode">
                 {NOMS_METHODES[vol.res.methode][0].toUpperCase() + NOMS_METHODES[vol.res.methode].slice(1)}, autour de {nomAxe(rot)}
-                {vol.res.methode === 'cylindres' ? ' : rayon x, hauteur f(x) − g(x).' : vol.res.methode === 'rondelles' ? ' : disques troués (rayon extérieur, rayon intérieur).' : ' : chaque tranche est un disque.'}
+                {vol.res.methode === 'cylindres' ? (aire.mode === 'entre' ? ' : rayon x, hauteur f(x) − g(x).' : aire.mode === 'zone' ? ' : rayon x, hauteur = courbe du haut − courbe du bas.' : ' : rayon x, hauteur f(x).') : vol.res.methode === 'rondelles' ? ' : disques troués (rayon extérieur, rayon intérieur).' : ' : chaque tranche est un disque.'}
               </p>
               {vol.res.methode === 'rondelles' && (
                 <p className="rotation-rappel" role="note">
