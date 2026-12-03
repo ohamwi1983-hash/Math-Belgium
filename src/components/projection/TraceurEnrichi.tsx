@@ -1,10 +1,10 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { analyser, evaluer, ErreurCalcul } from '../../lib/projection/calculatrice'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
-import { lireFonction, traceMemorise, versPxX, versPxY } from '../../lib/projection/traceur'
+import { lireFonction, traceMemorise, versPxX, versPxY, xMax as xMaxVue, xMin as xMinVue } from '../../lib/projection/traceur'
 import {
   arreterAnimation,
   avecTraces,
@@ -30,6 +30,22 @@ import {
   valeursCourbe,
 } from '../../lib/projection/traceurEnrichi'
 import type { Aire, CoinCurseurs, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
+import {
+  COULEURS_AIRES,
+  couleurAireLibre,
+  courbesBords,
+  dansPolygone,
+  fenetreDe,
+  intersectionsCourbes,
+  latexBorne,
+  latexDecomposition,
+  latexEtiquette,
+  latexEtiquetteRepere,
+  nomBord,
+  rangAireLibre,
+  resoudreAire,
+} from '../../lib/projection/aireCourbes'
+import type { AireResolue, Morceau } from '../../lib/projection/aireCourbes'
 import { ecranVersRepere, graduations, repereVue, vueDe } from '../../lib/projection/vue'
 import { coniqueDe, elementsConique, estFonction, lireCourbeElement, pointSurConique, pointsConique, polylignesCourbe } from '../../lib/projection/equations'
 import type { OutilsLocaux } from './BarreOutils'
@@ -640,14 +656,54 @@ export function OngletTangente({ annotations, page }: { annotations: MagasinAnno
   )
 }
 
-export function OngletAire({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
+const MODES_AIRE: [NonNullable<OutilsLocaux['modeAire']>, string][] = [
+  ['sous', 'Sous une courbe'],
+  ['entre', 'Entre deux courbes'],
+  ['zone', 'Toucher une zone'],
+]
+
+/**
+ * Onglet Aire : « Sous une courbe » (P3, inchangé), « Entre deux courbes » et « Toucher une zone » (03/12/2026,
+ * `lib/projection/aireCourbes.ts`). Le mode est LOCAL (`OutilsLocaux.modeAire`) : en « Toucher une zone », le repère pose une zone.
+ */
+export function OngletAire({ annotations, page, outils, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils }) {
+  const mode = outils?.modeAire ?? 'sous'
+  return (
+    <div className="traceur-bloc onglet-aire">
+      {setOutils && (
+        <div className="aire-modes" role="radiogroup" aria-label="Quelle aire ?">
+          {MODES_AIRE.map(([v, l]) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={mode === v}
+              className="projection-duree traceur-choix aire-mode"
+              onClick={() => {
+                direMessageZone(null)
+                setOutils((o) => ({ ...o, modeAire: v }))
+              }}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      )}
+      {mode === 'sous' && <AireSous annotations={annotations} page={page} />}
+      {mode === 'entre' && <AireEntre annotations={annotations} page={page} />}
+      {mode === 'zone' && <AireZone annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+    </div>
+  )
+}
+
+function AireSous({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
   const [choix, setChoix] = useChoixCourbe(courbes)
   const c = courbes.find((k) => k.id === choix)
   if (!c) return <p className="traceur-aide">Tracez d’abord une courbe (onglet Courbes).</p>
-  const a = elements.filter(estGenre('aire')).find((x) => x.courbe === c.id)
+  const a = elements.filter(estGenre('aire')).find((x) => x.courbe === c.id && !x.mode)
   const f = fonctionCourbe(c, page)
   const res = a && f ? calculerAire(f, a.a, a.b) : null
   const maj = (n: Aire) => {
@@ -656,7 +712,7 @@ export function OngletAire({ annotations, page }: { annotations: MagasinAnnotati
   }
   const x0 = xDepart(page, 0)
   return (
-    <div className="traceur-bloc onglet-aire">
+    <>
       <ChoixCourbe courbes={courbes} choix={c.id} setChoix={setChoix} />
       <label className="traceur-case">
         <input
@@ -701,7 +757,238 @@ export function OngletAire({ annotations, page }: { annotations: MagasinAnnotati
         </>
       )}
       <p className="traceur-aide">Glisser les deux bornes sur l’axe des x.</p>
-    </div>
+    </>
+  )
+}
+
+/** Morceaux d'une aire entre courbes, dits en clair : quelle courbe est au-dessus, et l'intégrale de chaque morceau. */
+function DetailMorceaux({ res }: { res: Extract<AireResolue, { ok: true }> }) {
+  if (!res.morceaux.length) return null
+  const de = (m: Morceau) => `\\text{de } {${latexBorne(m.u)}} \\text{ à } {${latexBorne(m.v)}}`
+  const integrale = (m: Morceau) => latexDecomposition([m], res.noms)
+  const ligne = (m: Morceau, fin: string) => (
+    <>
+      <p className="aire-morceau-texte">
+        <MathInline tex={de(m)} /> : {nomBord(m.haut, res.noms)} au-dessus, {nomBord(m.bas, res.noms)} en dessous{fin}
+      </p>
+      <div className="aire-morceau-calcul" data-tex={integrale(m)}>
+        <MathInline tex={`${integrale(m)} ${m.latexValeur}`} />
+      </div>
+    </>
+  )
+  if (res.morceaux.length === 1) return <div className="aire-morceaux">{ligne(res.morceaux[0], '.')}</div>
+  return (
+    <ol className="aire-morceaux" aria-label="Aire découpée en morceaux">
+      {res.morceaux.map((m, i) => (
+        <li key={i}>{ligne(m, '')}</li>
+      ))}
+      <li className="aire-morceau-total">L’aire est la somme des morceaux.</li>
+    </ol>
+  )
+}
+
+/** Résultat d'une aire entre courbes dans le panneau : « A₁ = … » (data-tex), morceaux, message si elle n'est pas calculée. */
+function ResultatAireCourbes({ res }: { res: AireResolue }) {
+  if (!res.ok)
+    return (
+      <p className="traceur-erreur" role="status">
+        {res.erreur}
+      </p>
+    )
+  const tex = latexEtiquette(res, false)
+  return (
+    <>
+      <div className="tangente-resultat aire-resultat" aria-live="polite" data-tex={tex}>
+        <MathInline tex={tex} />
+      </div>
+      <DetailMorceaux res={res} />
+    </>
+  )
+}
+
+function AireEntre({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
+  const cle = clePageBlanche(page.id)
+  const elements = annotations.pages.get(cle) ?? []
+  const courbes = courbesBords(elements)
+  const [choixF, setChoixF] = useChoixCourbe(courbes)
+  const autres = courbes.filter((c) => c.id !== choixF)
+  const [choixG, setChoixG] = useChoixCourbe(autres)
+  const cf = courbes.find((c) => c.id === choixF)
+  const cg = autres.find((c) => c.id === choixG)
+  if (!cf || !cg) return <p className="traceur-aide">Tracez au moins deux courbes y = f(x) (onglet Courbes) : l’aire entre elles se calcule ensuite.</p>
+  const a = elements.filter(estGenre('aire')).find((x) => x.mode === 'entre' && ((x.courbe === cf.id && x.courbe2 === cg.id) || (x.courbe === cg.id && x.courbe2 === cf.id)))
+  const f = fonctionCourbe(cf, page)
+  const g = fonctionCourbe(cg, page)
+  const fen = fenetreDe(repereVue(page))
+  const xs = f && g ? intersectionsCourbes(f, g, fen.xmin, fen.xmax) : []
+  const paires = xs
+    .slice(0, -1)
+    .map((x, i) => [x, xs[i + 1]] as [number, number])
+    .slice(0, 4)
+  const res = a ? resoudreAire(a, elements, page) : null
+  const maj = (n: Aire) => {
+    if (a) annotations.noterModif(cle, a)
+    annotations.remplacer(cle, n)
+  }
+  const nouvelle = ([u, v]: [number, number]): Aire => ({ genre: 'aire', id: nouvelId(), mode: 'entre', courbe: cf.id, courbe2: cg.id, a: u, b: v, integrale: false, couleur: couleurAireLibre(elements), rang: rangAireLibre(elements) })
+  const poser = (p: [number, number]) => (a ? maj({ ...a, a: p[0], b: p[1] }) : annotations.ajouter(cle, nouvelle(p)))
+  const x0 = xDepart(page, 0)
+  const defaut: [number, number] = paires[0] ?? [x0, x0 + 2 * pasDe(page)]
+  const noms = `${cf.nom} \\text{ et } ${cg.nom}`
+  return (
+    <>
+      {courbes.length > 2 && (
+        <>
+          <div className="aire-paire">
+            <span>entre</span>
+            <ChoixCourbe courbes={courbes} choix={cf.id} setChoix={setChoixF} />
+          </div>
+          <div className="aire-paire">
+            <span>et</span>
+            <ChoixCourbe courbes={autres} choix={cg.id} setChoix={setChoixG} />
+          </div>
+        </>
+      )}
+      <p className="traceur-aide aire-intersections" data-tex={xs.map(latexBorne).join(';')}>
+        {xs.length ? (
+          <>
+            {xs.length === 1 ? 'Point d’intersection : ' : 'Points d’intersection : '}
+            <MathInline tex={`x = ${xs.slice(0, 6).map(latexBorne).join(' \\;;\\; x = ')}${xs.length > 6 ? '\\ldots' : ''}`} />
+          </>
+        ) : (
+          <>
+            <MathInline tex={noms} /> ne se coupent pas dans la fenêtre : choisissez les bornes.
+          </>
+        )}
+      </p>
+      {paires.length > 0 && (
+        <div className="aire-proposees" role="group" aria-label="Bornes proposées : entre deux points d’intersection">
+          {paires.map((p) => (
+            <button key={p.join(';')} type="button" className="projection-duree traceur-choix" aria-pressed={!!a && Math.min(a.a, a.b) === p[0] && Math.max(a.a, a.b) === p[1]} onClick={() => poser(p)}>
+              <MathInline tex={`\\text{de } {${latexBorne(p[0])}} \\text{ à } {${latexBorne(p[1])}}`} />
+            </button>
+          ))}
+        </div>
+      )}
+      <label className="traceur-case">
+        <input
+          type="checkbox"
+          checked={!!a}
+          onChange={(e) => {
+            if (e.target.checked) annotations.ajouter(cle, nouvelle(defaut))
+            else if (a) annotations.retirerEpingle(cle, a)
+          }}
+        />
+        Aire entre <MathInline tex={noms} />
+        {a && <span className="aire-pastille" style={{ ['--c' as string]: a.couleur ?? COULEURS_AIRES[0].fond }} aria-hidden="true" />}
+      </label>
+      {a && (
+        <>
+          <div className="aire-bornes">
+            <ChampValeur etiquette="de" valeur={a.a} appliquer={(v) => maj({ ...a, a: v })} />
+            <ChampValeur etiquette="à" valeur={a.b} appliquer={(v) => maj({ ...a, b: v })} />
+          </div>
+          {res && <ResultatAireCourbes res={res} />}
+          <label className="traceur-case">
+            <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
+            Écrire l’intégrale
+          </label>
+        </>
+      )}
+      <p className="traceur-aide">Glissez les bornes a et b sur l’axe des x : elles s’accrochent aux points d’intersection.</p>
+    </>
+  )
+}
+
+// Message du dernier toucher d'une zone (posé par les poignées, lu par le panneau).
+type MessageZone = { texte: string; erreur: boolean } | null
+let messageZone: MessageZone = null
+const abonnesZone = new Set<() => void>()
+function direMessageZone(m: MessageZone) {
+  if (m === messageZone) return
+  messageZone = m
+  for (const f of abonnesZone) f()
+}
+function useMessageZone(): MessageZone {
+  return useSyncExternalStore(
+    (f) => {
+      abonnesZone.add(f)
+      return () => {
+        abonnesZone.delete(f)
+      }
+    },
+    () => messageZone,
+  )
+}
+
+/** « L'axe des x compte comme un bord » : réglage des zones de la page (la dernière), sinon celui de la fenêtre (oui d'office). */
+const axeZones = (zones: Aire[], outils?: OutilsLocaux) => (zones.length ? zones[zones.length - 1].axe !== false : outils?.aireAxe !== false)
+
+function AireZone({ annotations, page, outils, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils }) {
+  const cle = clePageBlanche(page.id)
+  const elements = annotations.pages.get(cle) ?? []
+  const zones = elements.filter(estGenre('aire')).filter((a) => a.mode === 'zone')
+  const courbes = courbesBords(elements)
+  const message = useMessageZone()
+  const axe = axeZones(zones, outils)
+  if (!courbes.length) return <p className="traceur-aide">Tracez d’abord des courbes y = f(x) (onglet Courbes) : touchez ensuite une zone qu’elles ferment.</p>
+  return (
+    <>
+      <label className="traceur-case">
+        <input
+          type="checkbox"
+          checked={axe}
+          onChange={(e) => {
+            const v = e.target.checked
+            setOutils?.((o) => ({ ...o, aireAxe: v }))
+            for (const z of zones)
+              if ((z.axe !== false) !== v) {
+                annotations.noterModif(cle, z)
+                annotations.remplacer(cle, { ...z, axe: v })
+              }
+          }}
+        />
+        L’axe des x compte comme un bord
+      </label>
+      <p className="traceur-aide">Touchez l’intérieur d’une zone fermée du repère : elle se colorie et son aire s’affiche. Plusieurs zones possibles.</p>
+      {message && (
+        <p className={message.erreur ? 'traceur-erreur aire-message' : 'traceur-aide aire-message'} role="status">
+          {message.texte}
+        </p>
+      )}
+      {zones.map((z) => {
+        const res = resoudreAire(z, elements, page)
+        return (
+          <div key={z.id} className="aire-zone" style={{ ['--c' as string]: res.couleur, ['--t' as string]: res.trait }}>
+            <div className="aire-zone-tete">
+              <span className="aire-pastille" aria-hidden="true" />
+              {res.ok ? (
+                <div className="tangente-resultat aire-resultat" aria-live="polite" data-tex={latexEtiquette(res, false)}>
+                  <MathInline tex={latexEtiquette(res, false)} />
+                </div>
+              ) : (
+                <MathInline tex={`A_{${res.rang}}`} />
+              )}
+              <button type="button" className="traceur-retirer" aria-label={`Retirer la zone A${res.rang}`} title="Retirer cette zone" onClick={() => annotations.retirerEpingle(cle, z)}>
+                <Pictogramme nom="fermer" taille={16} />
+              </button>
+            </div>
+            {res.ok ? <DetailMorceaux res={res} /> : <ResultatAireCourbes res={res} />}
+            <label className="traceur-case">
+              <input
+                type="checkbox"
+                checked={z.integrale}
+                onChange={(e) => {
+                  annotations.noterModif(cle, z)
+                  annotations.remplacer(cle, { ...z, integrale: e.target.checked })
+                }}
+              />
+              Écrire l’intégrale
+            </label>
+          </div>
+        )
+      })}
+    </>
   )
 }
 
@@ -835,10 +1122,10 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
   const points = elements.filter(estGenre('point'))
   const parNom = new Map(points.map((p) => [p.nom, p]))
   const etiquettes: React.ReactNode[] = []
-  const boite = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 24) => {
-    const l = largeur(tex, taille)
+  const boite = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 24, mesure?: { l: number; lignes: number }) => {
+    const l = mesure?.l ?? largeur(tex, taille)
     etiquettes.push(
-      <span key={cle} className="traceur-boite" style={{ left: borne(x, 4, 1276 - l), top: borne(y, 4, 700 - taille * 1.8), borderColor: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className="traceur-boite" style={{ left: borne(x, 4, 1276 - l), top: borne(y, 4, 700 - taille * 1.8 * (mesure?.lignes ?? 1)), borderColor: couleur, fontSize: taille }} data-tex={tex}>
         <MathInline tex={tex} />
       </span>,
     )
@@ -869,7 +1156,49 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
       libre(`ty${t.id}`, p1x + 8, (py + p2y) / 2 - 14, `${dm >= 0 ? '+' : ''}${latexNombre(dm)}`, t.couleur, 20)
     }
   }
+  const prisesAires: { x: number; y: number; l: number; h: number }[] = []
   for (const a of elements.filter(estGenre('aire'))) {
+    if (a.mode) {
+      // Entre deux courbes, zone touchée (03/12/2026) : « A₁ = … » au centre de la zone ; trop grande pour y tenir : à droite
+      // de la zone, sinon au-dessus, en dessous, à gauche (jamais sur l'étiquette d'une autre aire). « Écrire l'intégrale » avec plusieurs morceaux : un morceau par ligne.
+      const z = resoudreAire(a, elements, page, maintenant)
+      if (!z.ok) continue
+      const { tex, lignes } = latexEtiquetteRepere(z, a.integrale)
+      const l = Math.max(...lignes.map((t) => largeur(t, 24))) + 16
+      const hb = lignes.length * 24 * 1.6 + 14
+      const px = z.contour.map(([x]) => versPxX(x, r))
+      const py = z.contour.map(([, y]) => borne(versPxY(y, r), -60, 780))
+      const [g, d, h, b] = [Math.min(...px), Math.max(...px), Math.min(...py), Math.max(...py)]
+      const [cx, cy] = [versPxX(z.centre[0], r), versPxY(z.centre[1], r)]
+      // Places essayées dans l'ordre ; la première dans le cadre qui ne chevauche pas l'étiquette d'une autre aire.
+      const places: [number, number][] = [
+        ...(l <= (d - g) * 0.95 && hb <= (b - h) * 0.9 ? [[cx - l / 2, cy - hb / 2] as [number, number]] : []),
+        [d + 16, cy - hb / 2],
+        [cx - l / 2, h - hb - 12],
+        [cx - l / 2, b + 12],
+        [g - 16 - l, cy - hb / 2],
+      ]
+      const dansCadre = ([x, y]: [number, number]) => x >= 4 && x + l <= 1276 && y >= 4 && y + hb <= 716
+      const libreDe = ([x, y]: [number, number]) => prisesAires.every((q) => x + l <= q.x || q.x + q.l <= x || y + hb <= q.y || q.y + q.h <= y)
+      let place = places.find((q) => dansCadre(q) && libreDe(q)) ?? places.find(dansCadre) ?? places[0]
+      for (let k = 0; k < 12 && !libreDe(place); k++) place = [place[0], place[1] + 40]
+      const [x0, y0] = [borne(place[0], 4, 1276 - l), borne(place[1], 4, 716 - hb)]
+      prisesAires.push({ x: x0, y: y0, l, h: hb })
+      boite(`a${a.id}`, x0, y0, tex, z.trait, 24, { l, lignes: lignes.length })
+      if (a.mode === 'entre') {
+        const axe = borne(versPxY(0, r), 20, 700)
+        for (const [k, v] of [
+          ['a', a.a],
+          ['b', a.b],
+        ] as const)
+          etiquettes.push(
+            <span key={`ab${a.id}${k}`} className="aire-borne" style={{ left: versPxX(v, r) - 15, top: axe - 15, borderColor: z.trait, color: z.trait }} aria-hidden="true">
+              {k}
+            </span>,
+          )
+      }
+      continue
+    }
     const c = courbes.find((k) => k.id === a.courbe)
     const f = c && fonctionCourbe(c, page, maintenant)
     if (!c || !f) continue
@@ -971,9 +1300,11 @@ export function PoigneesTraceur({
   const points = elements.filter(estGenre('point'))
   const fonctions = courbes.filter(estFonction)
   const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && fonctions.length > 0
+  // Onglet Aire, « Toucher une zone » (03/12/2026) : le repère entier pose une zone (déplacer la vue : fermer l'onglet).
+  const toucherZone = outils.traceur && !outils.traceurReduit && outils.ongletTraceur === 'aire' && outils.modeAire === 'zone' && courbesBords(elements).length > 0
   // Point M d'une conique (rayons focaux cochés) : il glisse sur la courbe.
   const coniquesM = courbes.filter((c) => c.sorte === 'equation' && c.commentaires?.foyers)
-  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !coniquesM.length)) return null
+  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length)) return null
   const r = repereVue(blanche)
   const v = vueDe(blanche)
   const g = graduations(v)
@@ -998,14 +1329,52 @@ export function PoigneesTraceur({
     )
   }
   const xTangente = (ev: PointerEvent) => arrondir(xRepere(ev)[0], g.pasX / 10)
-  const xBorne = (ev: PointerEvent) => {
+  const xBorne = (ev: PointerEvent, accroches: number[] = []) => {
     const x = xRepere(ev)[0]
+    // Entre deux courbes : accrochée d'abord aux points d'intersection (à 10 px), puis à la demi-graduation.
+    for (const c of accroches) if (Math.abs(versPxX(c, r) - versPxX(x, r)) <= 10) return c
     const demi = arrondir(x, g.pasX / 2)
     return Math.abs(versPxX(demi, r) - versPxX(x, r)) <= 10 ? demi : arrondir(x, g.pasX / 10)
+  }
+  const accrochesDe = (a: Aire): number[] => {
+    if (a.mode !== 'entre' || !a.courbe2) return []
+    const [cf, cg] = [courbes.find((k) => k.id === a.courbe), courbes.find((k) => k.id === a.courbe2)]
+    const [f, h] = [cf && fonctionCourbe(cf, blanche), cg && fonctionCourbe(cg, blanche)]
+    return f && h ? intersectionsCourbes(f, h, xMinVue(r), xMaxVue(r)) : []
+  }
+  const toucher = (p: P) => {
+    const zones = aires.filter((a) => a.mode === 'zone')
+    for (const z of zones) {
+      const res = resoudreAire(z, elements, blanche)
+      if (res.ok && dansPolygone(p, res.contour)) return direMessageZone({ texte: `Cette zone est déjà coloriée : A${res.rang}.`, erreur: false })
+    }
+    const z: Aire = { genre: 'aire', id: nouvelId(), courbe: '', mode: 'zone', point: p, axe: axeZones(zones, outils), a: p[0], b: p[0], integrale: false, couleur: couleurAireLibre(elements), rang: rangAireLibre(elements) }
+    const res = resoudreAire(z, elements, blanche)
+    if (!res.ok) return direMessageZone({ texte: res.erreur, erreur: true })
+    direMessageZone(null)
+    annotations.ajouter(page, { ...z, a: res.u, b: res.v })
   }
   const axe = borne(versPxY(0, r), 20, 700)
   return (
     <svg className="traceur-poignees" width={1280} height={720} viewBox="0 0 1280 720">
+      {toucherZone && (
+        <rect
+          className="poignee-zone projection-interactif"
+          x={0}
+          y={0}
+          width={1280}
+          height={720}
+          onPointerDown={(e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return
+            e.stopPropagation()
+            e.preventDefault()
+            toucher(ecranVersRepere(v, versDiapo(e.clientX, e.clientY)))
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <title>Toucher l’intérieur d’une zone fermée : la colorier et calculer son aire</title>
+        </rect>
+      )}
       {toucherCourbe &&
         fonctions.map((c) => {
           const { polylignes } = traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
@@ -1044,9 +1413,20 @@ export function PoigneesTraceur({
           </circle>
         )
       })}
-      {aires.map((a) =>
+      {aires.filter((a) => a.mode !== 'zone').map((a) =>
         (['a', 'b'] as const).map((k) => (
-          <circle key={`${a.id}${k}`} className="poignee projection-interactif poignee-borne" cx={versPxX(a[k], r)} cy={axe} r={rayon} onPointerDown={(e) => glisser(e, a, (ev, x) => ({ ...x, [k]: xBorne(ev) }))} onClick={(e) => e.stopPropagation()}>
+          <circle
+            key={`${a.id}${k}`}
+            className="poignee projection-interactif poignee-borne"
+            cx={versPxX(a[k], r)}
+            cy={axe}
+            r={rayon}
+            onPointerDown={(e) => {
+              const accroches = accrochesDe(a)
+              glisser(e, a, (ev, x) => ({ ...x, [k]: xBorne(ev, accroches) }))
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <title>{`Glisser la borne ${k} sur l’axe des x`}</title>
           </circle>
         )),

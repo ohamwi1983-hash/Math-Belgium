@@ -706,6 +706,56 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   besoin) — elle passait sous les onglets collés en haut. Vérifications : `purs-curseurs.test.ts` (8 tests purs) et
   `verif-traceur-curseurs.mjs` (92 vérifications, dsf 2 : 1 280 × 720 au doigt et au clavier, 1 024 × 768, 870 × 400, sombre,
   deux écrans, annuler, rechargement, PowerPoint) ; `PORT_VERIF` (commun.mjs) pour lancer plusieurs suites à la fois.
+  **Aire entre courbes (03/12/2026)** (demande du professeur : « représenter et calculer l'aire entre 2 courbes, voire entre 3 » ;
+  décision : les deux modes). `lib/projection/aireCourbes.ts` (PUR) ; l'onglet Aire a trois modes (`OutilsLocaux.modeAire`,
+  LOCAL ; boutons radio `.aire-modes`) : **Sous une courbe** (d'office, EXACTEMENT l'écran d'avant, `AireSous`), **Entre deux
+  courbes**, **Toucher une zone**. MÊME élément `Aire`, champs FACULTATIFS : `mode` ('entre' | 'zone' ; absent = sous une
+  courbe), `courbe2`, `point` (zone : point touché, repère), `axe` (zone ; absent = oui), `couleur`, `rang` (A₁, A₂…). Une
+  ancienne séance se relit et s'affiche à l'identique (`valider` ne touche pas aux éléments ; l'aire sans `mode` garde son
+  dessin, son étiquette « Aire = … », ses poignées). **Entre deux courbes** (courbes y = f(x) non cachées, `courbesBords`) :
+  deux courbes → f et g d'office, trois et plus → lignes « entre » / « et » ; points d'intersection sur la fenêtre
+  (`intersectionsCourbes` : `racines` + `extremums` de f − g, exportés de `traceur.ts` ; une tangence compte ; un saut
+  d'asymptote non, |f − g| vérifié ; valeurs aimantées) dits en clair et proposés comme bornes (« de −1 à 2 », couples
+  consécutifs) ; poignées a / b d'avant, accrochées d'abord aux intersections (10 px). `calculerAireEntre` : découpage aux
+  intersections STRICTEMENT entre a et b, morceaux voisins de même signe réunis (un contact ne coupe rien), Simpson par morceau,
+  ∫ (haut − bas) ≥ 0, total = somme ; panneau : « A₁ = 19/3 ≈ 6,33 » puis, par morceau, « de −2 à −1 : f au-dessus, g en
+  dessous » et son intégrale. **Toucher une zone** : « L'axe des x compte comme un bord » COCHÉ d'office (en classe, « la région
+  délimitée par la courbe et l'axe des x » est le cas le plus courant ; sans lui une zone sous une seule courbe serait « pas
+  fermée » ; une zone entre deux courbes que l'axe coupe se voit coupée — décocher, ou le mode « Entre deux courbes » qui ignore
+  l'axe) ; la case vaut pour la prochaine zone ET pour les zones de la page. Toucher le repère (`rect.poignee-zone` de
+  `PoigneesTraceur`, onglet Aire ouvert en mode zone, panneau non réduit ; il prend aussi le glisser : déplacer la vue → changer
+  d'onglet) → `regionTouchee` : balayage par colonnes (2 560 sur la fenêtre), intervalle entre le bord juste en dessous et juste
+  au-dessus, propagation à gauche et à droite en suivant l'IDENTITÉ des deux bords ; une courbe qui entre dans l'intervalle
+  (par le bas / le haut) devient le bord ; les deux bords qui se croisent (bissection, saut refusé) ou se TOUCHENT (minimum nul
+  de l'écart : x² sur l'axe en 0) referment la zone ; bord de la fenêtre atteint, rien au-dessus / en dessous, fin du domaine
+  d'un bord sans que l'écart soit nul → « Cette zone n'est pas fermée dans la fenêtre : … » (message du panneau, rien
+  d'ajouté). Changements de bord situés par bissection, morceaux = intervalles entre deux changements, ∫ (haut − bas)
+  (« f(x) », « (−f(x)) » sous l'axe). Toucher une zone déjà coloriée (point dans son contour) : dit, rien en double ; × d'une
+  zone et décocher « Aire entre » = `retirerEpingle` (Annuler les remet). **Résolution** `resoudreAire(aire, éléments, page,
+  instant)` (mémoire de 40 résultats, clé = aire + vue + courbes et valeurs des paramètres) : appelée par le dessin, les
+  étiquettes, le panneau et l'export → tout suit les curseurs animés et `courbeModifiee` (deux écrans : chaque fenêtre recalcule,
+  rien n'est diffusé image par image) ; courbe retirée / zone devenue ouverte : rien de dessiné ni d'écrit au tableau, message
+  dans le panneau. **Dessin** `peindreAiresCourbes` (appelée par `peindreCourbes` juste après `peindreAvantCourbes`, qui saute
+  désormais les aires à `mode`) : contour (haut de gauche à droite, bas de droite à gauche, remplissage `nonzero` : les lobes
+  d'une aire découpée sont tous deux remplis) à 0,38 ; bornes « entre » en pointillé entre les deux courbes. **Couleurs**
+  `COULEURS_AIRES` orange (celui d'avant) / violet / turquoise / rose, distinctes des courbes, première libre de la page (une
+  aire d'avant compte orange) ; jamais la couleur seule : étiquette « A₁ = \frac{9}{2} = 4{,}5 » (`latexValeurAire` : entier,
+  fraction de dénominateur ≤ 8 (+ décimal exact ou ≈), décimal court, π / racine via `reconnaitre`, sinon ≈ 0,01) au centre
+  de la zone si elle y tient, sinon à droite, au-dessus, en dessous, à gauche, jamais sur l'étiquette d'une autre aire ;
+  « Écrire l'intégrale » : la décomposition, un morceau par ligne (`latexEtiquetteRepere`, `aligned` + `\textstyle`). Notation
+  neutre au tableau, vouvoiement dans le panneau. **Export** : notes du PowerPoint et texte invisible du PDF (en haut à gauche de
+  la page, Latin-1 : ∫ → « intégrale ») = `noteAire` (exportPptx.tsx), aussi pour l'aire sous une courbe (« Aire sous f de 0 à
+  2 : 8/3 ≈ 2,67 »). Disposition compacte (870 × 400) : l'onglet plafonné comme la case de saisie (clamp 180–330 px selon
+  `--largeur-scene`, sinon le panneau défilait en largeur et le contenu passait sous les onglets), modes en `auto-fit`
+  (une colonne quand c'est étroit). `CurseursSeuls` inchangé (les aires restent au tableau, le panneau réduit n'y touche pas).
+  Vérifications : `purs-aire-courbes.test.ts` (20 tests : intersections x² / x + 2, sin / cos, tangence, aucune, asymptote ;
+  9/2, découpage 11/6 + 9/2 = 19/3, 2√2 ; zone x², 2 − x, axe = 5/6 recalculée à la main, triangle de droites, zones non
+  fermées ; paramètre ; ancienne aire relue) et `verif-aire-courbes.mjs` (71 vérifications, dsf 2 : bornes proposées,
+  découpage, intégrale sur plusieurs lignes, borne glissée et accrochée, zone de trois courbes, zone non fermée, deux couleurs,
+  étiquettes sans chevauchement, annuler, g modifiée puis k animé, rechargement, ancienne aire, PDF + PowerPoint relus,
+  1 024 × 768, 870 × 400 au doigt, sombre, clavier, deux écrans). Limites : courbes y = f(x) seulement (pas les équations,
+  régions ni paramétrées) ; zone limitée à la fenêtre visible (dézoomer pour une zone plus grande) ; balayage au 1/2 560 de la
+  fenêtre (deux croisements dans la même colonne échappent).
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans

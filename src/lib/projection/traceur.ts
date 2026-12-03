@@ -320,7 +320,7 @@ export function latexCoordonnees(x: number, y: number): string {
 }
 
 /** Une « jolie » valeur (fraction de petit dénominateur, multiple de π/12) très proche de x, ou x. */
-function aimanter(x: number, mieux: (c: number) => boolean): number {
+export function aimanter(x: number, mieux: (c: number) => boolean): number {
   const tol = 1e-5 * Math.max(1, Math.abs(x))
   const candidats: number[] = []
   for (let q = 1; q <= 12; q++) candidats.push(Math.round(x * q) / q)
@@ -338,7 +338,7 @@ function aimanter(x: number, mieux: (c: number) => boolean): number {
 }
 
 /** Racines de h sur [a ; b] (échantillons fins + bissection), sans les sauts de signe dus à une discontinuité. */
-function racines(h: Fonction, a: number, b: number, n = 2560): number[] {
+export function racines(h: Fonction, a: number, b: number, n = 2560): number[] {
   const res: number[] = []
   let x0 = a
   let y0 = h(a)
@@ -377,7 +377,7 @@ function racines(h: Fonction, a: number, b: number, n = 2560): number[] {
 }
 
 /** Extremums locaux de f sur [a ; b] (changement de sens de variation, affiné par section dorée). */
-function extremums(f: Fonction, a: number, b: number, n = 2560): { x: number; y: number }[] {
+export function extremums(f: Fonction, a: number, b: number, n = 2560): { x: number; y: number }[] {
   const res: { x: number; y: number }[] = []
   const xs: number[] = []
   const ys: number[] = []

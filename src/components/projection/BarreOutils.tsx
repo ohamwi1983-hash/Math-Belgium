@@ -78,6 +78,10 @@ export interface OutilsLocaux {
   coinCurseurs?: CoinCurseurs
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
   ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs'
+  /** Onglet Aire (03/12/2026) : sous une courbe (absent), entre deux courbes, toucher une zone (le repère pose une zone). LOCAL. */
+  modeAire?: 'sous' | 'entre' | 'zone'
+  /** « L'axe des x compte comme un bord » pour la prochaine zone touchée (absent = oui). LOCAL. */
+  aireAxe?: boolean
   /** Outil « Copier » pris (P4, X) : entourer un morceau de la diapo. LOCAL. */
   copier?: boolean
   /** Éditeur du texte tapé ouvert (planche 5, bouton « Texte » ou T) : nouveau texte, ou texte posé touché deux fois. LOCAL. */

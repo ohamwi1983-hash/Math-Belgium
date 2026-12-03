@@ -234,6 +234,11 @@
 }
 .projection-palette--traceur.compacte .traceur-onglet { padding: 0 2px; font-size: 12px; }
 .projection-palette--traceur.compacte .onglet-points, .projection-palette--traceur.compacte .onglet-tangente, .projection-palette--traceur.compacte .onglet-aire { width: 330px; }
+/* Onglet Aire (03/12/2026, trois modes, morceaux) : comme la case de saisie, plafonné à ce qui reste de 55 % de la scène à côté des
+   onglets (870 × 400 : ≈ 274 px) — à 330 px fixes, le panneau défilait en largeur et le contenu passait sous les onglets. */
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-aire { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.projection-palette--traceur.compacte .aire-modes { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.projection-palette--traceur.compacte .onglet-aire .traceur-case { padding-block: 4px; border-radius: 22px; line-height: 1.25; }
 .traceur-aide { margin: 0; font: 400 13px/1.4 var(--sans); color: #5b6b77; }
 .traceur-etiquette-douce { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #eef2f5; font: 500 12px var(--sans); color: #51626f; }
 .traceur-champ { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 15px var(--sans); }
@@ -245,6 +250,30 @@
 .tangente-detail { font: 400 16px var(--sans); color: #5b6b77; }
 .tangente-resultat .math-inline { overflow: visible; white-space: nowrap; }
 .aire-negative { color: #7a3c11; }
+/* Onglet Aire : trois modes (03/12/2026) — sous une courbe, entre deux courbes, toucher une zone. */
+.aire-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.aire-modes .aire-mode { min-width: 0; min-height: 44px; padding: 2px 6px; font-size: 13px; line-height: 1.15; white-space: normal; }
+.aire-modes .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.aire-modes .traceur-choix:focus-visible, .aire-proposees .traceur-choix:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.aire-paire { display: flex; align-items: center; gap: 8px; font: 600 14px var(--sans); color: #33434f; }
+.aire-paire > span { min-width: 36px; }
+.aire-intersections .math-inline { font-size: 17px; color: #182430; }
+.aire-proposees { display: flex; flex-wrap: wrap; gap: 4px; }
+.aire-proposees .traceur-choix { font-size: 15px; }
+.aire-pastille { width: 18px; height: 18px; flex: none; border-radius: 4px; background: var(--c); opacity: 0.75; box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.15); }
+.traceur-case .aire-pastille { margin-left: auto; }
+.aire-morceaux { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.aire-morceaux li { display: flex; flex-direction: column; gap: 2px; padding-left: 8px; border-left: 3px solid #e4eaee; }
+.aire-morceau-texte { margin: 0; font: 400 14px/1.35 var(--sans); color: #33434f; }
+.aire-morceau-texte .math-inline { font-size: 15px; }
+.aire-morceau-calcul { overflow-x: auto; padding: 2px 0; font-size: 16px; color: #182430; }
+.aire-morceau-total { font: 600 13px var(--sans); color: #51626f; border-left: 0 !important; padding-left: 0 !important; }
+.aire-zone { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 6px 10px; border-left: 6px solid var(--c); }
+.aire-zone-tete { display: flex; align-items: center; gap: 8px; }
+.aire-zone-tete .aire-resultat { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
+.aire-zone-tete .traceur-retirer { margin-left: auto; flex: none; }
+.aire-message { text-align: left; }
+.traceur-poignees .poignee-zone { fill: transparent; pointer-events: all; cursor: crosshair; touch-action: none; }
 .choix-courbe { flex-wrap: wrap; }
 .choix-courbe .traceur-choix[aria-checked='true'] { background: #182430; color: #fff; }
 .params { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #e4eaee; }

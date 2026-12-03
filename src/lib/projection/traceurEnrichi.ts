@@ -53,14 +53,28 @@ export interface Tangente {
   couleur: string
 }
 
-/** Aire sous une courbe entre a et b. */
+/** Aire sous une courbe entre a et b (P3). Champs FACULTATIFS du 03/12/2026 (`aireCourbes.ts`) : une aire d'avant (sans `mode`)
+ * se relit et s'affiche à l'identique. */
 export interface Aire {
   genre: 'aire'
   id: string
+  /** Sous une courbe : la courbe ; entre deux courbes : f ; zone touchée : '' (toutes les courbes y = f(x) de la page). */
   courbe: string
+  /** Bornes (sous une courbe, entre deux courbes) ; zone touchée : abscisses où elle commence et finit, à sa création. */
   a: number
   b: number
   integrale: boolean
+  /** Absent = « sous une courbe » ; « entre » : entre `courbe` et `courbe2` de a à b ; « zone » : zone fermée touchée en `point`. */
+  mode?: 'entre' | 'zone'
+  courbe2?: string
+  /** Zone touchée : le point touché (coordonnées du repère), gardé : la zone se recalcule quand une courbe change. */
+  point?: [number, number]
+  /** Zone touchée : l'axe des x compte comme un bord (absent = oui). */
+  axe?: boolean
+  /** Couleur de la zone (palette `COULEURS_AIRES`) ; absente = orange. */
+  couleur?: string
+  /** Numéro de l'étiquette « A₁ », « A₂ »… (entre deux courbes, zone touchée). */
+  rang?: number
 }
 
 export const COULEUR_TANGENTE = '#b23a3a'
@@ -528,7 +542,9 @@ export function peindreAvantCourbes(
     for (const val of toutes) for (const l of polylignes(c, val)) tracerPolyligne(x, l)
     x.globalAlpha = 1
   }
+  // Aires « sous une courbe » seulement ; entre deux courbes et zones touchées : `peindreAiresCourbes` (aireCourbes.ts).
   for (const a of elements.filter(estGenre('aire'))) {
+    if (a.mode) continue
     const c = courbes.find((k) => k.id === a.courbe)
     const f = c && fonctionCourbe(c, page, maintenant)
     if (!f) continue

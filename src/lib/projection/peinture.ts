@@ -7,6 +7,7 @@ import type { Arc, Courbe, ElementAnnotation, PageBlanche, Trait } from './annot
 import { polylignesCourbe } from './equations'
 import { peindreApresEquations, peindreRegions, tiretsCourbe } from './equationsPeinture'
 import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './traceurEnrichi'
+import { peindreAiresCourbes } from './aireCourbes'
 import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
@@ -165,6 +166,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreRegions(x, courbes, page, maintenant)
   peindreAvantLieux(x, elements, page, maintenant)
   peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
+  // Aires entre deux courbes et zones touchées (03/12/2026) : elles aussi SOUS les courbes et le stylo.
+  peindreAiresCourbes(x, elements, page, maintenant)
   for (const c of courbes) {
     const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
     x.strokeStyle = c.couleur
