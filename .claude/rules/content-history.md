@@ -7833,3 +7833,34 @@ numérateur vaut −1 + √2 ≠ 0 ; synth. 23 limites prises avant de savoir qu
 limites en 2) ; deux « fig. 23 » p. 120. Analyse croisée, enrichissement de chaque copie, écrans des nouveaux,
 chantiers R1–R4 + R5, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-limites/plan.md` (brief :
 `brief-commun.md`). Build : 28 pages pré-rendues, 27 liens de chapitres sur l'accueil.
+
+**Rédaction des points 3–6 (chantier R2, 04/12/2026)** — `partie-decouvrir.ts`, `partie-definir.ts`, d'après les explorations
+4, 6–13 (p. 106–114), les synthèses 6–13 (p. 128–140) et les exercices 3, 4 a–b, 5–8, *12, *13, 17 série 6 (p. 160–170).
+Textes « Point en cours de rédaction » retirés ; `essentiel` / `enTroisPhrases` / 4 cartes par point, recap (2 + 2 puces) et formulaire (« Limites de référence » complété : k ⁄ xⁿ, 1 ⁄ xⁿ en 0 selon
+la parité ; groupes « Définitions avec ε et δ » et « Sandwich et comparaison »). **Point 3** : suites qui convergent
+(tableau, expl. 4), suites a ∓ 1⁄10ⁿ, notation x → a⁻ ⁄ a⁺, méthode « deux suites », (2x − 5) ⁄ (x − 1)² en 1 (tableaux
+−320 … −300 020 000 ; −∞ des DEUX côtés, l'erreur « +∞ » du manuel n'est pas recopiée), 1⁄√x, 1⁄x², 1⁄x³, 1⁄x⁴ en 0
+(tableaux, figures, astuce pair ⁄ impair), ex. 3, x + cos(π⁄x) (deux suites → 1 et −0,5 : pas de limite ; figure en
+38 morceaux, un par oscillation, `morceauxOscillants`) ; renvoi du rappel « gauche ⁄ droite » corrigé (asymptotes
+verticales du point 8). **Point 4** : limite infinie, asymptote verticale puis horizontale « première rencontre »
+(définition complète au point 12), (2x − 5) ⁄ (x + 3) près de −3 et en ±10ⁿ (synth. 7–8), règle k ⁄ xⁿ, gaz parfait
+(P = 4 872,59 ⁄ V, P(0,48) ≈ 10 151 Pa), ex. 5 (f₂(0) = 10, deux fenêtres), ex. 4 a–b redessinés (3 − 1 ⁄ (x + 1) ;
+1 + 2x ⁄ (x² − 1)). **Point 5** (partie formelle complète, en douceur) : intuition « défi des deux marges », expl. 11
+(|f(x) − 3| ≤ 2|x − 1|, δ = ε ⁄ 2, figure avec bandes), adhérence ⁄ majoré ⁄ minoré (déf. 4.8 écrite avec « ∃x ∈ A »),
+bande ε ⁄ δ en trois figures (fig. 38–40 refaites : `curvePlot` + `shadedRegions` orange ⁄ verte, `yTickLabels`
+b − ε, b, b + ε — AUCUNE extension de schéma), déf. 4.11 lue en mots, quantificateurs, contre-exemple du saut (bandes),
+4.12–4.15 (figures +∞ en a et b en +∞), tableau des NEUF définitions (4 colonnes), exemples ex. 6 b (2x + 1 ; 2 + 1⁄x,
+r = 1⁄ε ; 4 ⁄ (x − 2) en 2⁻, δ = 4 ⁄ |s|), méthode « trouver δ » (|f(x) − b| ≤ k|x − a| ⇒ δ = ε ⁄ k, pour 56gen68),
+unicité (ℝ̄ « droite achevée », démonstration par ε = |b − b′| ⁄ 2 + figure des deux bandes), gauche ⁄ droite (4.17–4.18
+avec ]−∞ ; a[), th. 4.19 démontré (ex. 7), exemple fig. 45 ; « Pour aller plus loin (facultatif) » : démonstrations de la
+somme et de la composée (ex. 12 b–c), définitions A ⁄ B (ex. 13 : deux différences, deux exemples, avantage de B pour la
+composée). **Le chapitre suit la définition B du manuel** (|x − a| < δ pour tout x du domaine, x = a compris s'il en fait
+partie). Historique de Weierstrass : formule 0 < |x − a| < δ (fidèle) + « ce point en utilise une variante, la
+définition B ». **Point 6** : gendarmes, th. 4.20 (voisinage expliqué), expl. 13 (encadrements des deux côtés + en une
+ligne avec |x − 1|, figure), démonstration courte avec la bande ε (figure), sin x ⁄ x en +∞ (fig. 46), ex. 17 série 6 et
+ex. 8 ((x − 1) cos(π ⁄ (x − 1))), attention « même limite », th. 4.21 (sans la coquille « g(x ≤ f(x »), x + sin x.
+Marqueurs `⟨atelier⟩`, `⟨carte⟩`, `⟨fin-point⟩` et la carte 56gen56 laissés en place. Nombres recalculés :
+`scratchpad/c56-limites/R2/calc-r2.py`. Mots du cours nouveaux pour R5 : suite qui tend vers, x → a⁻ ⁄ a⁺, asymptote
+(définie au point 4), adhérer ⁄ adhérent, majoré, minoré, epsilon, delta, êta, quantificateur, droite achevée ℝ̄,
+unicité (UNE occurrence expliquée, point 5 : « il n'y en a qu'une »), seuil, encadrer ⁄ encadrement, voisinage, théorème
+du sandwich (des gendarmes, de l'étau), théorème de comparaison, majorer.
