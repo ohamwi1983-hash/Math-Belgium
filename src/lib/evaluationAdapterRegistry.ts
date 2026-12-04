@@ -906,6 +906,16 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen61'] = versionPapier(adaptateur56gen61) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen62'] = versionPapier(adaptateur56gen62) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen63'] = versionPapier(adaptateur56gen63) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen64'] = versionPapier(adaptateur56gen64) as unknown as AdaptateurFeuilleExercices<never>
+/** 5e (6h) — « Limites et asymptotes » : nouveaux générateurs 56gen71–56gen74 (chantier E2, 04/12/2026). */
+import { adaptateurEvaluationComposee as adaptateur56gen71 } from '../entrainement/5e-6h/generateurs56/limiteComposee/exportEvaluation'
+import { adaptateurEvaluationDiscussion as adaptateur56gen72 } from '../entrainement/5e-6h/generateurs56/discussionParametre/exportEvaluation'
+import { adaptateurEvaluationTrigoLim as adaptateur56gen73 } from '../entrainement/5e-6h/generateurs56/limitesTrigo/exportEvaluation'
+import { adaptateurEvaluationIrrationnelle as adaptateur56gen74 } from '../entrainement/5e-6h/generateurs56/asymptotesIrrationnelles/exportEvaluation'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen71'] = versionPapier(adaptateur56gen71) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen72'] = versionPapier(adaptateur56gen72) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen73'] = versionPapier(adaptateur56gen73) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen74'] = versionPapier(adaptateur56gen74) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

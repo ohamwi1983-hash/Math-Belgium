@@ -747,8 +747,16 @@ export const sectionsAsymptotes: ChapterSection[] = [
           },
         ],
       },
-      // ⟨carte à poser (chantier E) : 56gen74 « Asymptotes d'une fonction irrationnelle (+∞ et −∞ séparés) » (whereLabel
-      //   « 74. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Asymptotes d’une fonction irrationnelle',
+        generatorId: '56gen74',
+        chantier: '5e-6h',
+        description: [
+          'Trouve le domaine, puis calcule les limites en +∞ et en −∞ séparément : en −∞, √(x²) = −x. Selon le côté, la courbe a une asymptote horizontale ou oblique y = mx + p (formules de Cauchy). Avec une racine au dénominateur, cherche aussi les asymptotes verticales, d’un seul côté.',
+        ],
+        whereLabel: '5e (6h) → « 74. Asymptotes d’une fonction irrationnelle »',
+      },
       // ⟨fin-point asymptotes-irrationnelles⟩
     ],
   },

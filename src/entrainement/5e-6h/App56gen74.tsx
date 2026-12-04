@@ -1,0 +1,26 @@
+import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
+import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
+import type { ExerciceIrrationnelle } from "./generateurs56/asymptotesIrrationnelles";
+import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceIrrationnelle } from "./generateurs56/asymptotesIrrationnelles";
+import { DEFINITION_IRRATIONNELLE } from "./generateurs56/asymptotesIrrationnelles/definition";
+import type { PhaseIrrationnelle } from "./generateurs56/asymptotesIrrationnelles/format";
+
+/**
+ * `56gen74` — « Asymptotes d'une fonction irrationnelle » (5e (6h), « Limites et asymptotes », point 13, processus 2
+ * APPLIQUER ; manuel : synthèse 22, exercices 19 et 20). Socle d'écrans partagé (`AppEcransTrigo`) ; `?code=` : mêmes
+ * fonctions que l'adaptateur papier.
+ */
+const CONFIG: ConfigAppEcrans<ExerciceIrrationnelle, PhaseIrrationnelle> = {
+  id: "56gen74",
+  titre: "Asymptotes d'une fonction irrationnelle",
+  eyebrow: "5e (6h) — Entraînement",
+  sousTitre: "Limites et asymptotes",
+  definition: DEFINITION_IRRATIONNELLE,
+  catalogue: CATALOGUE_VARIANTES,
+  genererLibre: genererExerciceIrrationnelle,
+  genererVariante: construireAvecVarianteId,
+};
+
+export function App56gen74() {
+  return <AppEcransTrigo config={CONFIG} />;
+}

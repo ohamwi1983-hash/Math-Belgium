@@ -5356,3 +5356,101 @@ colonnes ; feuille + aménagée) : 20 HTML, 0 `.katex-error`, 0 débordement ni 
   1 280 px sombre, `?code=` de chaque variante ajoutée parcourue avec les bonnes réponses, variantes d'origine ouvertes,
   quiz : quatre thèmes complets) : 76 parcours, 0 erreur console, scrollWidth = largeur, aucun « $ », « [[ »,
   `.katex-error`, numéro de chapitre ni « y = ax + b ». Documents réels (serveur Vite de contrôle, `construirePlan` → `genererDocumentsDepuisPlan` : évaluation 2 séries calculatrice autorisée — 56gen59–64, toutes leurs variantes, vrai/faux de trois thèmes nouveaux — et interdite, + aménagée + corrigé + grille + Word copie / corrigé ; feuille + aménagée) : 18 HTML, 0 `.katex-error`, 0 débordement réel ni formule scindée à 680 / 820 / 1 280 px (`debord.cjs`, 54 rendus) ; séries de même longueur (51 / 51).
+## 5e (6h), « Limites et asymptotes » — 56gen71–56gen74 (nouveaux, notés, chantier E2, 04/12/2026)
+
+Socle d'écrans du 5e (`AppEcransTrigo` + `DefinitionEcrans`, SANS modification : champs à trois tentatives, choix fermés
+jugés ✗ / ✓ en une tentative (`bonneOption`, `piegeChoixRevele`, `aidesChoixDeuxNiveaux`), `parse_error` / `approchee`
+SANS tentative, corrigé « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`). Applis
+`5e-6h/App56gen71–74.tsx` (en-tête « 5e (6h) — Entraînement » / « Limites et asymptotes »). Code propre :
+`generateurs56/{limiteComposee,discussionParametre,limitesTrigo,asymptotesIrrationnelles}/` (`index.ts` types + générateur
++ fonction numérique pour les contrôles, `format.ts` textes, `definition.ts`, `verification.ts`, `corrigeDetaille.ts`,
+`exportEvaluation.ts` sur `commun56/adaptateurEcrans56.ts` : données + UNE consigne, écrans = « Étape n » du corrigé).
+Module commun `generateurs56/communLimitesCalcul/outils.ts` : valeurs de limites `Valeur` (nombre exact, `PLUS_INF`,
+`MOINS_INF`, `PAS_DE_LIMITE` = NaN) avec leur KaTeX ; lecture `lireValeurLimite` (`lireLimite` du 5e ch. 4 lot G :
+fractions, √, π, « +∞ », « inf », « plus l'infini », préfixe « lim … = » ; en plus « pas de limite », « n'existe pas »,
+« aucune », « ∄ » et « 0⁺ » / « 0+ » lus 0) ; `approcheeValeur` (décimal proche d'une valeur exacte : sans tentative) ;
+expression en r `lireExpressionR` (`evaluerExpressionGenerale` avec la variable r, comparée en cinq valeurs du bon signe) ;
+`polyL`, `angleL`, sinus / cosinus exacts des angles remarquables ; `sousL` / `limL` : fractions en `\tfrac` sous « lim »
+(un `\dfrac` y était démesuré). Asymptote oblique notée **y = mx + p** (décision du professeur). Renvois « (cours, point n) »
+(6, 7, 8, 9, 10, 11, 12, 13). Typographie : jamais « 0⁄0 » collé dans un texte — HarfBuzz met les chiffres autour de « ⁄ »
+(U+2044) en fraction et l'écran affichait « % » (« Quand a-t-on % ? ») ; écrire « 0 ⁄ 0 » (espaces) ou du KaTeX.
+Registres : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`), union `IdGenerateurPilote`,
+`GENERATEURS_EVALUATION_PILOTE` (`regles-calcul`, `binome-conjugue`, `limites-trigonometriques`,
+`asymptotes-irrationnelles`, processus 2), `REGROUPEMENTS["56gen71"…"56gen74"]` ; cartes aux emplacements réservés de
+`partie-calculer.ts` (points 7, 10, 11) et `partie-asymptotes.ts` (point 13). Aucun `calcul` (la calculatrice ne donne
+ni la limite ni la discussion) : tirés « interdite » ET « autorisée ».
+- **56gen71 « Limite d'une fonction composée »** (point 7 ; th. 4.25, ex. 17 série 7 j, ex. 24). Variantes `racine`
+  (√(R(x)) en ±∞, R de degrés égaux → a/d choisi pour que √(a/d) soit exact — 2, 3/2, √2, √3/3… — ou numérateur de
+  degré 3 → +∞ une fois sur trois), `trigo` (sin / cos de (nπx + c)/(dx + e) → angle remarquable, ou de k/x, kπ/(x − b)
+  → 0), `unCote` (√(N/((x − p)(x − q))) ou k/√(…) en p : u tend vers +∞ d'un côté, −∞ de l'autre ; côté tiré à parts
+  égales AVANT les nombres), `theoreme` (f : x sin(1/x), k/x en ±∞, (x² − a²)/(x − a), sin x / x ; g : affine ou
+  (y² − β²)/(y − β) — le théorème s'applique —, ou g « point déplacé » (c si y ≠ β, d en β) et g « saut » — il ne
+  s'applique pas ; verdict tiré à parts égales AVANT la famille). Écrans : décomposition h = g ∘ f (choix : la bonne,
+  l'ordre inversé, un « morceau » — g qui dépend encore de x, ou l'expression intérieure écrite deux fois —, ordre tiré),
+  limite de u, limite de h ; unCote : limites de u en p⁻ et p⁺, côté où h existe (choix), limite ; theoreme : limite de f,
+  hypothèses (choix « oui » / « non : g n'a pas de limite en β » / « non : f n'a pas de limite »), limite de g(f(x)) ou
+  « pas de limite » (sans le théorème : x sin(1/x) vaut 0 en 1/(kπ) → pas de limite ; k/x ne vaut jamais 0 → c ;
+  « saut » et f d'un seul côté de 0 → d ou c). Définition du cours (définition B, x = β compris) : g « point déplacé »
+  n'a pas de limite en β. Messages : ordre inversé, racine du numérateur seul, limite de h donnée pour u, π oublié,
+  calculatrice en degrés, sinus / cosinus échangés, côtés échangés, racine négative, f(x) = β infiniment souvent.
+  Papier : « On considère la limite … » + « Calcule cette limite en écrivant la fonction comme une composée g ∘ f. »,
+  « … près de x = p » + « De quel côté de ce nombre la fonction h est-elle définie ? Calcule sa limite de ce côté. »
+  (regroupés), theoreme : f, g et « Peut-on appliquer … ? Justifie, puis calcule cette limite si elle existe. » (seul).
+  Niveaux : racine / trigo 2 · 8 (méthode imposée par l'énoncé), unCote 4 · 8 et theoreme 4 · 8 (méthode 1, piège 1)
+  dans les deux verdicts.
+- **56gen72 « Discuter une limite selon un paramètre r »** (point 10 ; ex. 18 a, b). Variantes `rationnelle`
+  ((px − qr)/(c(x − a)(x − b)) en a : r₀ = pa/q, limite p/(c(a − b)) pour r = r₀, ±∞ selon le côté et le signe de
+  pa − qr sinon ; écrans r₀, cas critique, r > r₀ et r < r₀ — deux champs chacun) et `racine` ((r ± √(x² + r²)) /
+  (±(√(x² + m²) − m)) en 0, quatre combinaisons de signes à parts égales, m de 1 à 6 : forme 0 ⁄ 0 pour r ⩽ 0 ou r ⩾ 0
+  (choix parmi cinq ensembles), limite −s·m/r tapée comme une expression en r (toute écriture équivalente), puis r = 0
+  et l'autre signe : la même infinie). Ex. 18 c et d non repris (cinq cas, r à l'intérieur de la racine : trop long pour
+  un écran par cas). Messages : signe de r₀, fraction inversée, x confondu avec r, « ±∞ » pour le cas critique, facteur
+  restant oublié, même limite des deux côtés, signe du numérateur pris constant, r = 0 oublié, √(r²) = r pour r < 0.
+  Papier : « Soit r un nombre réel. On considère la limite … » + « Discute cette limite selon la valeur de r. »
+  (regroupé). Niveaux : rationnelle 4 · 10, racine 4 · 8.
+- **56gen73 « sin x ⁄ x et limites trigonométriques »** (point 11 ; synth. 23, ex. 21). Variantes `quotient`
+  (k sin(ax)/(bx), tan(ax)/(bx), sin(ax)/sin(bx) en 0 : réécriture en (constante)·sin u ⁄ u choisie parmi trois —
+  constante inversée, sin(ax) = a sin x ou « on simplifie les x » —, limite remarquable, conclusion), `unMoinsCos`
+  ((1 − cos(ax))/(bx), /(bx²) → a²/(2b), /sin(bx) : produit (1 − c)(1 + c) choisi parmi sin², cos², (1 − c)², 1 ;
+  1 + cos → 2 ; conclusion), `cotes` (k/sin x en jπ, k/cos x et k tan x en ±π/2, 3π/2, kx/(tan x + 1) en −π/4, 3π/4 :
+  numérateur, signes du dénominateur à gauche / à droite parmi quatre, deux limites infinies), `infini` (k sin(ax)/(bx)
+  → 0, cos(a/x) → 1, sin(a/x) → 0, x + k sin x → ±∞, (ax + cos x)/(bx) → a/b : outil choisi — sandwich, composée,
+  comparaison, limite remarquable — puis limite). Messages : calculatrice en degrés (c·π/180), constante oubliée ou
+  inversée, « sin 0 ⁄ 0 = 0 », facteur 1/(1 + cos) oublié, côtés échangés, signe du numérateur, « sin u ⁄ u → 1 » en
+  l'infini (piège dans les données : piège 1 pour k sin(ax)/(bx) en ±∞), « pas de limite » parce que sin oscille.
+  Papier : « On considère la limite … » + « Calcule cette limite (angles en radians). » ; cotes : « … près de x = α » +
+  « Calcule les limites de f à gauche et à droite de ce nombre (angles en radians). » (regroupés). Niveaux : quotient
+  et unMoinsCos 3 · 8, cotes 4 · 8, infini 2 · 6 (3 · 6 pour sin(ax)/(bx)).
+- **56gen74 « Asymptotes d'une fonction irrationnelle »** (point 13 ; synth. 22, ex. 19 série 2, ex. 20). Variantes
+  `affineRacine` (αx + β + s√(c²x² + dx + e) : en +∞, √ ≈ cx + d/(2c), en −∞, √ ≈ −cx − d/(2c) ; sept fois sur dix AH
+  d'un côté et AO de l'autre — synth. 22 ex. 2 —, sinon deux AO de pentes différentes ; radicande (cx − p₁)(cx − p₂)
+  — domaine ]−∞ ; r₁] ∪ [r₂ ; +∞[ — ou Δ < 0 — ℝ) et `quotientRacine` ((αx + β)/√(x² − k²) ou (αx + √(x² + e))/√(x² − k²),
+  synth. 22 ex. 3 : numérateur JAMAIS nul en ±k — pas de « 0 ⁄ 0 » fantôme, l'erreur du manuel —, AV x = k à droite et
+  x = −k à gauche, AH différentes en +∞ et −∞). Écrans : domaine (choix, ordre tiré : bonne réponse, [r₁ ; r₂], bornes
+  exclues, ℝ ; ou ℝ, [0 ; +∞[, ]0 ; +∞[ ; ou bornes ±k comprises, ]−k ; k[, ℝ ∖ {−k ; k}), limites en +∞ et −∞
+  séparées, Cauchy (m, p) du côté (des côtés) sans AH ; quotient : limites en k⁺ et (−k)⁻, puis en ±∞. Messages :
+  « |x| = −x en −∞ » (même réponse des deux côtés, pente α ± c échangée), limites échangées, ∞ − ∞ sans conjuguée,
+  p = β (terme d/(2c) oublié), « 0 ⁄ 0 » annoncé alors que le numérateur ne s'annule pas, signe d'une racine. Papier :
+  la fonction + « Détermine le domaine de f, puis les équations de toutes ses asymptotes, en distinguant +∞ et −∞. »
+  (regroupé). Niveaux : 4 · 8 (deux AO : 4 · 10), quotient 4 · 8.
+
+Mesures (dossier de travail `scratchpad/c56-limites/E2` : `collecteur.ts`, `saisies.ts`, `parcours.mjs`, `docs.mjs`,
+`apercu.ts`) : collecteur 300 tirages par variante (3 600) — KaTeX strict de toutes les consignes, options, aides, réponses,
+corrigés, énoncés papier, barèmes et lignes regroupées ; 0 notation clavier / NaN / point décimal / tiret pour « − » /
+majuscule d'insistance / signes doublés ; chaque étape du corrigé a « Ce qu'on utilise », « Calcul » (chaque ligne avec une
+relation) et « Résultat », une lettre par écran ; réponses justes tapées comme un élève (« (2)/(3) », « √(5) », « π/6 »,
+« −∞ », « pas de limite », « −5/r ») acceptées sans approchée ni message ciblé, fausses refusées, toute option fausse
+refusée, illisible → `parse_error` ; barème = 4 ; niveau jamais provisoire ; contrôles numériques indépendants (h en
+±10⁶, signes de u en p ± 10⁻⁷ et côté, limite critique et signes en r₀ ± 1, cas 0 ⁄ 0 en trois valeurs de r, f en
+10⁻⁵ / α ± 10⁻⁷ / ±10⁷, écart f − (mx + p) < 10⁻⁴ en ±10⁶, racines du radicande, AV et AH) : 0 anomalie ; verdicts :
+theoreme applicable 145 / 300, unCote à droite 160 / 300, r₀ positif 153 / 300, quatre signes de `racine` 70 à 82 ;
+regroupement 3 300 / 3 300 hors théorème ; `?code=` déterministe (30 graines × libre + chaque variante). Saisies
+(`saisies.ts`, 33 cas + 9 expressions en r : « ∞ », « +inf », « moins l'infini », « N’existe pas », « sqrt(3)/2 »,
+« 1/3π », « lim = 3/2 », « 0+ », « 0,866 » approchée, « −3r » faux) : 0 écart. Parcours réels (build de test, iPhone 13
+clair dsf 3 et 1 280 px sombre, `?code=` de chaque variante, passe fausse — aides, illisible sans tentative, trois réponses
+fausses ou choix faux puis réponse révélée — et passe juste) : 48 parcours, 0 défaut (scrollWidth = largeur, 0 erreur
+console, 0 `.katex-error`, 0 « $ », champs vides au nouvel exercice). Documents réels (évaluation 2 séries + aménagée +
+corrigé + grille + Word copie / corrigé / grille, calculatrice interdite et autorisée, une et deux colonnes ; feuille +
+aménagée, une et deux colonnes ; deux exercices par variante) : 20 HTML, 6 Word non vides, 0 `.katex-error`, 0 débordement
+ni formule coupée à 680 (impression) / 820 / 1 280 px, 22 lignes regroupées par document (24 exercices moins les deux
+« théorème »).

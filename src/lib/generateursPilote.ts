@@ -465,4 +465,9 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen62', label: 'Retrouver une fonction à partir de ses asymptotes (56gen62)', processus: 2 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', generatorId: '56gen63', label: 'Limites en contexte (56gen63)', processus: 3 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', generatorId: '56gen64', label: "Étude complète d'une fonction rationnelle (56gen64)", processus: 2 },
+  // 5e (6h), « Limites et asymptotes » : nouveaux générateurs 56gen71–56gen74 (chantier E2, 04/12/2026).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'regles-calcul', generatorId: '56gen71', label: "Limite d'une fonction composée (56gen71)", processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'binome-conjugue', generatorId: '56gen72', label: 'Discuter une limite selon un paramètre r (56gen72)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limites-trigonometriques', generatorId: '56gen73', label: 'sin x ⁄ x et limites trigonométriques (56gen73)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-irrationnelles', generatorId: '56gen74', label: "Asymptotes d'une fonction irrationnelle (56gen74)", processus: 2 },
 ]
