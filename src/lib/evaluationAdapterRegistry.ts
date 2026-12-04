@@ -872,6 +872,19 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen50'] = versionPapier(adaptateur56gen50) as 
 //   n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`) puis 56gen66–56gen74 (nouveaux,
 //   chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un bloc par chantier.⟩
 
+/** 5e (6h) — « Limites et asymptotes » : nouveaux générateurs 56gen66–56gen70 (chantier E1, 04/12/2026). */
+import { adaptateurEvaluationOF as adaptateur56gen66 } from '../entrainement/5e-6h/generateurs56/operationsFonctions/exportEvaluation'
+import { adaptateurEvaluationST as adaptateur56gen67 } from '../entrainement/5e-6h/generateurs56/suitesTableaux/exportEvaluation'
+import { adaptateurEvaluationED as adaptateur56gen68 } from '../entrainement/5e-6h/generateurs56/epsilonDelta/exportEvaluation'
+import { adaptateurEvaluationSW as adaptateur56gen69 } from '../entrainement/5e-6h/generateurs56/sandwich/exportEvaluation'
+import { adaptateurEvaluationOR as adaptateur56gen70 } from '../entrainement/5e-6h/generateurs56/operationsRbarre/exportEvaluation'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen66'] = versionPapier(adaptateur56gen66) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen67'] = versionPapier(adaptateur56gen67) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen68'] = versionPapier(adaptateur56gen68) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen69'] = versionPapier(adaptateur56gen69) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen70'] = versionPapier(adaptateur56gen70) as unknown as AdaptateurFeuilleExercices<never>
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

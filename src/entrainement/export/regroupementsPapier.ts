@@ -1332,3 +1332,32 @@ REGROUPEMENTS["56gen47"] = {
 // ⟨5e (6h), « Limites et asymptotes » : réservé — copies 56gen51–56gen64 (chantier D : `REGROUPEMENTS["56genN"] =
 // REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen66–56gen74 (chantier E). Lignes
 // AJOUTÉES ici, un bloc par chantier.⟩
+// 5e (6h), « Limites et asymptotes », nouveaux générateurs (chantier E1, 04/12/2026). 56gen69 : la limite et f sont la
+// ligne (une consigne pour le sandwich, une pour la comparaison) ; 56gen70 : les deux limites données (une consigne par
+// opération, le point de la limite reste dans la ligne) ou l'expression (« technique »). 56gen66 (données ou figure
+// propres), 56gen67 (tableau propre) et 56gen68 (marge numérique dans la consigne) : pas de regroupement.
+REGROUPEMENTS["56gen69"] = {
+  formes: [
+    {
+      motif: re(String.raw`On cherche (?<l>${M}), avec (?<f>${M})\.\nDétermine cette limite à l'aide du théorème du sandwich, si c'est possible\. Justifie\.`),
+      consigne: "Détermine chaque limite à l'aide du théorème du sandwich, si c'est possible. Justifie.",
+      ligne: (g) => `${g.l}, avec ${g.f}`,
+    },
+    {
+      motif: re(String.raw`On cherche (?<l>${M}), avec (?<f>${M})\.\nDétermine cette limite à l'aide d'un encadrement de f\(x\)\. Justifie\.`),
+      consigne: "Détermine chaque limite à l'aide d'un encadrement de f(x). Justifie.",
+      ligne: (g) => `${g.l}, avec ${g.f}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen70"] = {
+  formes: [
+    {
+      motif: re(String.raw`On sait que (?<f>${M}) et que (?<g>${M})\.\nDétermine (?<op>${M}) si les règles du cours le permettent ; sinon, nomme la forme indéterminée obtenue\.`),
+      consigne: (g) =>
+        `Dans chaque cas, détermine la limite de ${/\\cdot/.test(g.op ?? "") ? f("f(x)\\cdot g(x)") : /\\dfrac/.test(g.op ?? "") ? f("\\dfrac{f(x)}{g(x)}") : f("f(x)+g(x)")} au même point si les règles du cours le permettent ; sinon, nomme la forme indéterminée obtenue.`,
+      ligne: (g) => `${g.f} et ${g.g}`,
+    },
+    { motif: re(String.raw`On cherche la limite (?<ligne>${M})\.\nDétermine cette limite\. Précise la forme obtenue et la technique utilisée\.`), consigne: "Détermine chaque limite. Précise la forme obtenue et la technique utilisée." },
+  ],
+};

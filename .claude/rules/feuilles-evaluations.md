@@ -5229,3 +5229,117 @@ console, 0 `.katex-error`, 0 « $ », champs vides au nouvel exercice). Document
 corrigé + grille + Word copie / corrigé / grille, calculatrice interdite — 56gen49 retiré — et autorisée, une et deux
 colonnes ; feuille + aménagée) : 20 HTML, 0 `.katex-error`, 0 débordement ni formule coupée à 680 (impression) / 820 /
 1 280 px, 8 lignes regroupées de 56gen47 par document.
+
+## 5e (6h), « Limites et asymptotes » — 56gen66–56gen70 (nouveaux, notés, chantier E1, 04/12/2026)
+
+Convention de dossier du chantier D (`5e-6h/App56genN.tsx`, code propre dans `5e-6h/generateurs56/<nom>/` : `index.ts`
+types + générateur, `ui/format.ts` textes, `ui/definition.ts` contrat `DefinitionEcrans`, `moteur/verification.ts`,
+`corrigeDetaille.ts`, `exportEvaluation.ts` avec le profil). Socle d'écrans `AppEcransTrigo` SANS modification (choix
+fermés jugés ✗ / ✓ par `bonneOption`, `piegeChoixRevele`, `aidesChoixDeuxNiveaux`, champs à trois tentatives, illisible /
+`approchee` / `aReprendre` SANS tentative, corrigé « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`).
+Papier : `commun56/adaptateurEcrans56.ts` (énoncé = données + UNE consigne sans verdict, écrans = étapes du corrigé). En-tête
+« 5e (6h) — Entraînement » / « Limites et asymptotes ». Renvois « (cours, point n) » (1, 3, 5, 6, 7). Module commun
+`generateurs56/communRbarre56/` : `index.ts` (tirages ; limites dans ℝ̄ `Lim` — réel non nul, 0, 0⁺, 0⁻, ±∞ — et leurs
+écritures `limL` « 0^{+} » ; lecture `lireLim` : « +∞ », « inf », « plus l'infini », « −∞ », fractions, √, « 0⁺ » / « 0+ »
+lu 0, préfixe « lim … = » retiré ; `nExistePas`, `aucun`) et `ecriture.ts` (polynômes `polyL`, monômes, binômes x − a,
+point de la limite). Formes « k ⁄ 0⁺ », « ∞ − ∞ » écrites SANS guillemets dans KaTeX (`\text{« }` n'est pas strict),
+comme la 4h. Cartes posées aux emplacements réservés (points 1, 3, 5, 6, 7) ; registres : `registry.ts`,
+`EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (sections
+`domaine-operations`, `limite-reel`, `definition-formelle`, `sandwich-comparaison`, `regles-calcul` ; processus 2, 1, 2, 2, 1),
+`REGROUPEMENTS["56gen69"]` et `["56gen70"]`. `chapitresFonctionnels.ts` reste au chantier D1 (ligne commentée).
+- **56gen66 « Opérations sur les fonctions : domaine et zéros »** (point 1, Appliquer ; manuel synth. 3, ex. 1, 15).
+  Variantes `domaines` (ex. 1 : dom f = [a ; b], dom g = [c ; d] — chevauchement ou inclusion —, deux zéros chacun, SANS les
+  expressions ; opération tirée au tiers ; un zéro commun une fois sur deux, tiré AVANT les nombres ; au moins un zéro dans
+  la partie commune) — écrans domaine (ensemble) puis zéros (liste ou « aucun » ; pour f + g, choix fermé : « les zéros
+  communs en sont ; pour les autres, on ne peut pas savoir », pièges « zéros de f et de g » — faux : en un zéro de f seul,
+  f + g = g ≠ 0 — et « exactement les zéros communs ») ; `expressions` (ex. 15 : f = x + α, g = k ⁄ x, h = √x, i = x³ − m³ ;
+  combinaison f + g — racines entières r, s : α = −(r + s), k = rs —, f · g, f ⁄ h, f · h, g · h, i ⁄ f) — expression
+  (comparée en six points du domaine), domaine, zéros (solution hors du domaine rejetée : f ⁄ h avec −α < 0, f · h) ;
+  `graphes` (fig. 27–29 : deux fonctions affines par morceaux, nœuds aux abscisses paires et pentes paires → valeurs
+  entières à toutes les abscisses entières de [−4 ; 4] ; (f + g)(a), (f · g)(b), (f ⁄ g)(c) ; g(c) = 0 une fois sur trois,
+  tiré AVANT les courbes : « n'existe pas »). Domaine lu par `ensemblesReels.lireEnsemble` après `normaliserEnsemble`
+  (« ℝ₀ », « R0 » → ℝ ∖ {0}, « ℝ⁺ », « ℝ₀⁺ ») ; crochet fermé sur un infini : à reprendre. Figure `construireSvgFonction`
+  (f bleu plein, g orange en pointillés, légende sous le graphique, quadrillage d'une unité), écran = papier. Papier :
+  « Détermine le domaine et les zéros de f · g. Justifie. » (somme : « … Que peut-on dire de ses zéros ? Justifie. »),
+  « Écris l'expression de (f + g)(x), puis détermine son domaine et ses zéros. », « Calcule (f + g)(0), (f · g)(4) et
+  (f ⁄ g)(−3), s'ils existent. » ; pas de regroupement (données ou figure propres). Profil : `forme` = variante +
+  opération / combinaison, aucun `calcul`. Niveaux : domaines 2 · 6 (les deux verdicts), expressions 3 · 8, graphes 2 · 8.
+- **56gen67 « Limite en un réel : suites et tableaux »** (point 3, Connaître ; expl. 4, 6, 7, 10, synth. 6–8, ex. 3).
+  Variantes `reel` (verdict « la limite existe » tiré à parts égales AVANT la fonction : même signe (px + q) ⁄ (x − a)² → ±∞
+  des deux côtés, point vide (x − a)(x + p) ⁄ (x − a) ; ou signes opposés (px + q) ⁄ (x − a), saut défini par morceaux ;
+  images de a ∓ 10⁻ⁿ, n = 1, 2, 3, EXACTES par des formules sans perte — (pa + q)·10²ⁿ + ps·10ⁿ… ; écrans image manquante
+  f(a − 0,001), limite à gauche, à droite, existence), `infini` (images de ±10ⁿ arrondies à 10⁻⁴ avec les zéros ;
+  (px + q) ⁄ (x + r), (px + q) ⁄ (x² + r), (px + q) ⁄ (|x| + r) — deux asymptotes horizontales différentes —, (x² + q) ⁄ (x + r) ;
+  f constante d'un côté exclue ; écrans f(1 000) arrondi, limites en +∞ et −∞, asymptotes horizontales une / deux / aucune),
+  `deuxSuites` (expl. 10 : f(x) = b + mx + cos(π ⁄ x), suites 10⁻ⁿ → b + 1 et 3·10⁻ⁿ → b − 1 ⁄ 2 — 10ⁿ = 6k + 4 —, images
+  exactes ; écrans limite de chaque suite, existence : « non, deux suites, deux résultats »). Tableau de données de l'écran
+  (texte : « − », virgule, espaces des milliers), sur papier en KaTeX `array` (donc repris en Word) à DEUX colonnes x | f(x)
+  (en ligne, sept colonnes débordaient d'une colonne de la mise en page à deux colonnes, de 3 à 178 px), f au-dessus du
+  tableau dans UNE formule affichée après une phrase sans formule (`fragmentsEnteteHtml` n'affiche en bloc que si tout ce
+  qui précède est du texte : sinon le tableau restait collé au texte). Image exacte attendue
+  (reel) : décimal arrondi proche refusé SANS tentative ; infini : tout arrondi au moins à 10⁻⁴ accepté, plus court et proche
+  refusé SANS tentative. Profil : `forme` = variante (jamais la famille, qui dit le verdict) ; `calcul: 'calculatrice'`
+  pour `infini` seulement. Lectures (limites de chaque côté, de chaque suite) ; niveaux reel 2 · 8 (les deux verdicts),
+  infini 3 · 9, deuxSuites 2 · 6.
+- **56gen68 « Définition ε–δ : trouver δ pour un ε donné »** (point 5, Appliquer ; expl. 11, synth. 10, ex. 6). Variantes
+  `affine` (mx + p, |m| ∈ {2, 3, 4, 5, 10}, δ = ε ⁄ |m|), `oscillante` (b + k(x − a) sin(1 ⁄ (x − a)) ou cos, comme
+  l'exploration 11, |f(x) − b| ≤ |k||x − a|), `infinie` (c ⁄ (x − a) en a⁻ ou a⁺, seuil B, δ = |c| ⁄ B ; lettre B comme le
+  marqueur du point 5), `infini` (b + c ⁄ x en ±∞, r = |c| ⁄ ε). Écrans : définition (choix parmi quatre énoncés mélangés :
+  quantificateurs échangés, rôles ε ⁄ δ échangés, implication inversée ; pour les limites infinies : inégalité du mauvais
+  sens, condition des deux côtés ; à l'infini : x < r, écart > ε), constante k de l'écart, δ (ou r) pour une marge numérique,
+  δ (ou r) en fonction de ε (ou B). **TOUT δ strictement positif ≤ δ_max (tout r ≥ r_min) est juste** : vérification, pas
+  égalité ; la formule est essayée pour six marges (7 à 10⁻⁵, ou B de 0,5 à 3·10⁸). Lecture : préfixe « δ = », « δ ≤ »,
+  « r ≥ » retiré ; ε tapé « ε », « eps », « epsilon » (bouton ε) ; B ou b. Messages ciblés : δ = ε, ε multiplié par k,
+  fraction à l'envers, formule constante, arrondi d'un cheveu trop grand (« arrondis vers le bas, ou garde la fraction »).
+  Placeholders neutres (« un nombre strictement positif », « une formule avec ε ») : un exemple chiffré tombait parfois sur
+  la réponse. Papier : « Écris la définition de lim… = b. Pour ε = 0,01, trouve un nombre δ > 0 qui convient, puis donne δ en
+  fonction de ε. » (marge dans la consigne : pas de regroupement). Profil `forme` = variante (+ côté), aucun `calcul`.
+  Niveau 3 · 10 partout.
+- **56gen69 « Théorème du sandwich »** (point 6, Appliquer ; synth. 13, expl. 13, ex. 8, 17 série 6). Variantes `reel`
+  (verdict tiré à parts égales AVANT les nombres : b + k(x − a)ⁿ T(c ⁄ (x − a)), n = 1 ou 2, sandwich concluant ; ou
+  b + k T(c ⁄ (x − a)), bornes de limites différentes, aucune conclusion), `infini` (b + k T(px) ⁄ x en ±∞, ou b + k T(px)),
+  `comparaison` (mx + k T(px) en ±∞, th. 4.21). Écrans : encadrement obtenu depuis −1 ≤ T ≤ 1 (choix parmi quatre : le bon
+  et trois erreurs de calcul — facteur oublié ou inventé, valeur absolue oubliée pour x − a ou pour x < 0, b ou k oublié,
+  multiplié au lieu de divisé par x —, mélangés), limites des deux bornes (deux champs), conclusion (« même limite : f aussi »,
+  « limites différentes : pas de conclusion », « T oscille donc pas de limite » — piège —, « moyenne » ; comparaison : f tend
+  vers ±∞ / 0 / rien). Papier : « Détermine cette limite à l'aide du théorème du sandwich, si c'est possible. Justifie. »
+  (comparaison : « … à l'aide d'un encadrement de f(x) ») ; regroupé (ligne « lim f(x), avec f(x) = … »). Profil : `forme` =
+  variante (+ côté), jamais le verdict ; niveau 3 · 8 dans les deux verdicts.
+- **56gen70 « Opérations dans ℝ̄ et formes indéterminées »** (point 7, Connaître ; synth. 14, tableaux 10–12, expl. 14).
+  Variantes `somme`, `produit`, `quotient` (lim f et lim g parmi réel non nul, 0, 0⁺, 0⁻, ±∞ ; règles `operer` des tableaux
+  du cours ; k ⁄ 0 sans signe exclu ; verdict « forme indéterminée » tiré à parts égales AVANT les limites, paire tirée dans
+  la classe) — écrans nature (choix), puis la limite (champ) ou « que peut-on dire ? » (0 toujours, 1 toujours, n'existe
+  jamais, ou « il faut transformer les expressions » ✓ ; corrigé : deux exemples de même forme, deux limites) ;
+  `technique` (dix gabarits : (x² − a²) ⁄ (x − a), deux facteurs communs, quotients et polynômes à l'infini, √(x + c) − √x,
+  √(x² + cx) − x, (x − a)·p ⁄ (x² − a²), calcul direct, k ⁄ (x − a)²) — écrans forme (∞ − ∞, 0 · ∞, ∞ sur ∞, 0 sur 0,
+  aucune), technique (direct, factoriser, plus haut degré, conjuguée), limite ; corrigé avec contrôle numérique. Papier :
+  « Détermine lim(f(x) + g(x)) si les règles du cours le permettent ; sinon, nomme la forme indéterminée obtenue. » ;
+  « Détermine cette limite. Précise la forme obtenue et la technique utilisée. » ; regroupé (une consigne par opération, le
+  point de la limite reste dans la ligne). Profil `forme` = opération ou « technique|réel / infini ». Niveaux 2 · 6
+  (opérations, les deux verdicts), 3 · 8 (technique).
+
+Mesures (dossier de travail `c56-limites/E1/outils` : `collecteur.ts`, `reponses.ts`, `saisies.ts`, `parcours.cjs`,
+`capture.cjs`, `docs.cjs`, `controle-docs.cjs`, `apercu.ts`) : collecteur 300 tirages par variante (5 100) : KaTeX strict de
+toutes les consignes, options, aides, réponses, corrigés, énoncés papier, barèmes, lignes regroupées ; aucune notation
+clavier, NaN, point décimal, tiret pour « − », signes doublés, coefficient 1 écrit ni majuscule d'insistance ; chaque étape du
+corrigé a « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation), « Résultat » et UN « Piège », une lettre par
+écran ; options distinctes à l'écran ; réponses justes tapées comme un élève (et, pour 56gen68, un δ plus petit, une formule
+plus petite) acceptées sans « à reprendre », « approchée » ni message ciblé ; fausses refusées ; illisible → `parse_error` ;
+contrôles indépendants (domaines balayés au demi-entier, zéros recalculés, images exactes comparées à l'évaluation directe,
+limites latérales en a ± 10⁻⁷ et en ±10⁷, δ_max vérifié sur 200 points de chaque côté et pas maximal dépassé pour les
+affines, encadrement vrai en 300 points, limites des bornes, résultat recalculé par les règles, limite de l'expression
+« technique » évaluée près du point) : 0 anomalie ; barème = 4 ; niveau jamais provisoire, constant dans chaque verdict ;
+regroupement 56gen69 et 56gen70 reconnu 100 % ; `?code=` 440 / 440 reproductibles. Verdicts (300 par variante) : 56gen66
+zéro commun 52,0 %, quotient existant 66,7 % (visé ⅔) ; 56gen67 existe 51,7 % ; 56gen69 concluant 50,3 / 47,0 % ; 56gen70
+forme indéterminée 45,7 / 46,3 / 51,0 %. Écritures variées (`saisies.ts`, 70 cas : ℝ₀, R0, ℝ \ {0}, réunions, crochet fermé
+sur ∞ à reprendre, « x = −4 ou x = −3 », « {…} », « ∅ », « impossible », « plus l'infini », milliers espacés, arrondi court
+sans tentative, « 0⁺ », « eps/4 », « 0,25ε », « δ ≤ ε/4 », « 3/b », « x/4 » illisible, formule constante refusée) : 0 écart.
+Playwright (build de test, `parcours.cjs`, iPhone 13 clair dsf 3 et 1 280 px sombre, ouverture par `?code=` de chaque
+variante, passe « juste » et passe « fausse » — illisible sans tentative, réponses fausses jusqu'à la réponse révélée) :
+68 / 68 parcours sans défaut (0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », NaN ni `.katex-error`).
+Documents réels (`docs.cjs` + `controle-docs.cjs` + `coupees.cjs`, cinq plans : évaluation 2 séries + aménagée + corrigé +
+grille, une et deux colonnes, calculatrice interdite / autorisée, deux exercices par variante pour les groupes ; feuille +
+aménagée, une et deux colonnes ; Word copie / corrigé / grille) : 28 HTML, 0 élément hors du cadre, 0 formule coupée,
+tronquée ou qui dépasse son bloc, 0 `.katex-error` à 680 (impression) / 820 / 1 280 px ; 9 Word non vides. Données d'énoncé
+groupées `{f(x)=…}`, `{\lim … = …}` : « f(x) = −1 + 5(x + » se coupait en fin de ligne dans une colonne. Cartes : un lien
+par carte vers 56gen66–56gen70 dans les points 1, 3, 5, 6, 7 (iPhone 13, scrollWidth 390, 0 erreur).

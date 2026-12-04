@@ -232,8 +232,16 @@ export const sectionsDecouvrir: ChapterSection[] = [
           'dès que la limite à gauche et la limite à droite de ce point sont différentes. C\'est un ' +
           '**saut** dans la courbe.',
       },
-      // ⟨carte à poser (chantier E) : 56gen67 « Limite en un réel : suites et tableaux de valeurs » (whereLabel
-      //   « 67. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Limite en un réel : suites et tableaux',
+        generatorId: '56gen67',
+        description: [
+          'Complète un tableau de valeurs près de a, ou pour x très grand. Lis la limite à gauche, à droite, en +∞ ou en −∞, puis décide si la limite existe. Et un piège : deux suites qui donnent deux résultats.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 67. Limite en un réel : suites et tableaux »',
+      },
       // ⟨fin-point limite-reel⟩
     ],
   },

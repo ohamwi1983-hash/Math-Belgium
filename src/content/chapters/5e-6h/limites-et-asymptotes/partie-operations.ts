@@ -398,8 +398,16 @@ export const sectionsOperations: ChapterSection[] = [
       //     sin x ⁄ x construits depuis ceux de x et sin x (curvePlot ; sin x ⁄ x : point vide en (0 ; 1), renvoi au
       //     point 11 « Limites des fonctions trigonométriques »).
       //   Français simple dès l'écriture ; mots du cours nouveaux : somme, produit et quotient de deux fonctions.⟩
-      // ⟨carte à poser (chantier E) : 56gen66 « Opérations sur les fonctions : domaine et zéros de f + g, f · g, f ⁄ g »
-      //   (whereLabel « 66. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Opérations sur les fonctions : domaine et zéros',
+        generatorId: '56gen66',
+        description: [
+          'Sans connaître les expressions, trouve le domaine et les zéros de f + g, f · g ou f ⁄ g. Puis fais-le avec des expressions données, ou en lisant deux courbes. Piège : un zéro de g n\'est jamais dans le domaine de f ⁄ g.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 66. Opérations sur les fonctions : domaine et zéros »',
+      },
       // ⟨fin-point domaine-operations⟩
     ],
   },

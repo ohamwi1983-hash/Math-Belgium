@@ -104,7 +104,16 @@ export const sectionsDefinir: ChapterSection[] = [
       //   restent dans la marge, en rouge sinon ; « δ conseillé » affiché pour les fonctions affines ; cinq onglets
       //   (b en a, +∞ en a, −∞ en a, b en +∞, b en −∞) ; exemple du saut où aucun δ ne marche.
       //   Distinct de `aussi-pres-que-tu-veux-widget` (point 3, idée intuitive) : ici les cinq définitions formelles.⟩
-      // ⟨carte à poser (chantier E) : 56gen68 « Définition ε–δ : trouver δ pour un ε donné » (whereLabel « 68. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Définition ε–δ : trouver δ pour un ε donné',
+        generatorId: '56gen68',
+        description: [
+          'Choisis la bonne définition, écris l\'écart avec une seule constante, puis trouve un δ qui convient pour une marge donnée. Tout δ plus petit est juste aussi. Termine par δ en fonction de ε.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 68. Définition ε–δ : trouver δ pour un ε donné »',
+      },
       // ⟨fin-point definition-formelle⟩
     ],
   },
@@ -147,8 +156,16 @@ export const sectionsDefinir: ChapterSection[] = [
       // ⟨atelier à poser (chantier G) : `gendarmes-widget` — trois courbes g ≤ f ≤ h ; on resserre g et h vers L (curseur
       //   ou zoom) ; f oscille entre elles (x² sin(1 ⁄ x), x sin(1 ⁄ x), la fonction du point 5) ; la bande ε du point 5
       //   montrée : si g et h y entrent, f aussi.⟩
-      // ⟨carte à poser (chantier E) : 56gen69 « Théorème du sandwich : encadrer pour trouver la limite » (whereLabel
-      //   « 69. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Théorème du sandwich',
+        generatorId: '56gen69',
+        description: [
+          'Encadre f à partir de −1 ≤ sin ≤ 1 (ou du cosinus), calcule les limites des deux bornes, puis conclus. Parfois, les deux bornes n\'ont pas la même limite : on ne peut alors rien conclure.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 69. Théorème du sandwich »',
+      },
       // ⟨fin-point sandwich-comparaison⟩
     ],
   },

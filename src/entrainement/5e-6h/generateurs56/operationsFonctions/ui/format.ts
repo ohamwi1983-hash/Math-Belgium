@@ -1,0 +1,259 @@
+import { construireSvgFonction } from "../../../../export/svgGraph";
+import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
+import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
+import { apercuEnsemble, ensembleL, RACCOURCIS_ENSEMBLE } from "../../../../5e-4h/moteur5e/ensemblesReels";
+import { fr56, latexF } from "../../../commun56/fraction56";
+import type { Combinaison, ExerciceDomaines, ExerciceExpressions, ExerciceGraphes, ExerciceOF, Operation } from "../index";
+import { valeurNoeuds } from "../index";
+
+/**
+ * Couche C — textes de `56gen66` « Opérations sur les fonctions : domaine et zéros » : écritures, figure
+ * (deux courbes sur un quadrillage, valeurs entières aux abscisses entières), consignes, options, aides à
+ * deux niveaux (définition du cours, puis posée pour l'instance ; jamais la réponse), réponses. Source unique
+ * de l'écran, du corrigé et du papier. Renvois « (cours, point 1) ».
+ */
+
+type E = ExerciceOF;
+export type PhaseOF = "domaine" | "zeros" | "expression" | "somme" | "produit" | "quotient";
+type P = PhaseOF;
+
+export const COURS = "(cours, point 1)";
+
+export function phases(e: E): P[] {
+  if (e.variante === "domaines") return ["domaine", "zeros"];
+  if (e.variante === "expressions") return ["expression", "domaine", "zeros"];
+  return ["somme", "produit", "quotient"];
+}
+export const estChoix = (e: E, p: P): boolean => p === "zeros" && e.variante === "domaines" && e.op === "somme";
+
+/* --- écritures ------------------------------------------------------------------------------- */
+
+export const OP_L: Record<Operation, string> = { somme: "f+g", produit: "f\\cdot g", quotient: "\\dfrac{f}{g}" };
+export const COMB_L: Record<Combinaison, string> = { fPlusG: "f+g", fFoisG: "f\\cdot g", fSurH: "\\dfrac{f}{h}", fFoisH: "f\\cdot h", gFoisH: "g\\cdot h", iSurF: "\\dfrac{i}{f}" };
+/** Nom de la fonction étudiée (« f+g », « \dfrac{f}{h} »…). */
+export const nomL = (e: ExerciceDomaines | ExerciceExpressions): string => (e.variante === "domaines" ? OP_L[e.op] : COMB_L[e.combinaison]);
+/** « (f+g)(x) », « \left(\dfrac{f}{h}\right)(x) ». */
+export function appelL(nom: string, x = "x"): string {
+  return nom.startsWith("\\dfrac") ? `\\left(${nom}\\right)(${x})` : `(${nom})(${x})`;
+}
+export const domL = (nom: string): string => `\\text{dom}\\,${nom.startsWith("\\dfrac") ? nom : `(${nom})`}`;
+const intervalleFermeL = (g: number, d: number) => `[${g}\\,;${d}]`;
+const listeL = (xs: number[]) => xs.map((x) => `${x}`).join("\\text{ et }");
+export const listeEnsL = (xs: number[]): string => (xs.length === 0 ? "\\varnothing" : `\\{${xs.join("\\,;")}\\}`);
+
+export const fExprL = (e: ExerciceExpressions): string => (e.alpha > 0 ? `x+${e.alpha}` : `x-${-e.alpha}`);
+export const gExprL = (e: ExerciceExpressions): string => `${e.k < 0 ? "-" : ""}\\dfrac{${Math.abs(e.k)}}{x}`;
+export const iExprL = (e: ExerciceExpressions): string => `x^3${e.m > 0 ? "-" : "+"}${Math.abs(e.m ** 3)}`;
+
+/** Expression de la combinaison, écrite « f(x) op g(x) » avec les expressions, puis simplifiée. */
+export function expressionL(e: ExerciceExpressions): { brute: string; simple: string } {
+  const f = fExprL(e);
+  const g = gExprL(e);
+  const kAbs = Math.abs(e.k);
+  switch (e.combinaison) {
+    case "fPlusG":
+      return { brute: `${f}${e.k < 0 ? "" : "+"}${g}`, simple: `\\dfrac{x^2${e.alpha > 0 ? "+" : "-"}${Math.abs(e.alpha) === 1 ? "" : Math.abs(e.alpha)}x${e.k < 0 ? "-" : "+"}${kAbs}}{x}` };
+    case "fFoisG":
+      return { brute: `(${f})\\cdot\\left(${g}\\right)`, simple: `${e.k < 0 ? "-" : ""}\\dfrac{${kAbs === 1 ? "" : kAbs}(${f})}{x}` };
+    case "fSurH":
+      return { brute: `\\dfrac{${f}}{\\sqrt{x}}`, simple: `\\dfrac{${f}}{\\sqrt{x}}` };
+    case "fFoisH":
+      return { brute: `(${f})\\sqrt{x}`, simple: `(${f})\\sqrt{x}` };
+    case "gFoisH":
+      return { brute: `${g}\\cdot\\sqrt{x}`, simple: `${e.k < 0 ? "-" : ""}\\dfrac{${kAbs === 1 ? "" : kAbs}\\sqrt{x}}{x}` };
+    case "iSurF":
+      return { brute: `\\dfrac{${iExprL(e)}}{${f}}`, simple: `\\dfrac{${iExprL(e)}}{${f}}` };
+  }
+}
+
+/** Valeur lue sur la courbe (graphes). */
+export const fEn = (e: ExerciceGraphes, x: number): number => valeurNoeuds(e.noeudsF, x);
+export const gEn = (e: ExerciceGraphes, x: number): number => valeurNoeuds(e.noeudsG, x);
+export function valeurGraphe(e: ExerciceGraphes, p: P): number | null {
+  if (p === "somme") return fEn(e, e.xSomme) + gEn(e, e.xSomme);
+  if (p === "produit") return fEn(e, e.xProduit) * gEn(e, e.xProduit);
+  return e.quotientExiste ? fEn(e, e.xQuotient) / gEn(e, e.xQuotient) : null;
+}
+export const quotientL = (e: ExerciceGraphes): string => latexF(fr56(fEn(e, e.xQuotient), gEn(e, e.xQuotient)));
+
+/** Figure : courbes de f (trait plein, bleu) et de g (pointillés, orange) sur [−4 ; 4], quadrillage d'une unité. */
+export function figureGraphes(e: ExerciceGraphes): string {
+  const dans = (x: number) => x >= -4 - 1e-9 && x <= 4 + 1e-9;
+  return construireSvgFonction((x) => (dans(x) ? valeurNoeuds(e.noeudsF, x) : null), { xMin: -5, xMax: 5, yMin: -4, yMax: 6 }, {
+    largeur: 300,
+    hauteur: 300,
+    couleurCourbe: "#1971c2",
+    courbesSecondaires: [{ evaluer: (x) => (dans(x) ? valeurNoeuds(e.noeudsG, x) : null), couleur: "#d9480f", pointilles: true }],
+    legende: [
+      { texte: "courbe de f", couleur: "#1971c2" },
+      { texte: "courbe de g", couleur: "#d9480f", pointilles: true },
+    ],
+    legendeSous: true,
+    grille: { pasX: 1, pasY: 1, etiquetteX: 1, etiquetteY: 1 },
+  });
+}
+
+/* --- consignes ------------------------------------------------------------------------------- */
+
+export function consigneGenerale(e: E): Frag[] {
+  if (e.variante === "domaines")
+    return [
+      tx("On ne connaît pas les expressions de f et de g. On sait seulement que "),
+      lx(`\\text{dom}\\,f=${intervalleFermeL(e.a, e.b)}`),
+      tx(", que f s'annule seulement en "),
+      lx(listeL(e.zerosF)),
+      tx(", que "),
+      lx(`\\text{dom}\\,g=${intervalleFermeL(e.c, e.d)}`),
+      tx(" et que g s'annule seulement en "),
+      lx(listeL(e.zerosG)),
+      tx("."),
+    ];
+  if (e.variante === "expressions") return [tx("On considère "), lx(`{f(x)=${fExprL(e)}}`), tx(", "), lx(`{g(x)=${gExprL(e)}}`), tx(", "), lx("{h(x)=\\sqrt{x}}"), tx(" et "), lx(`{i(x)=${iExprL(e)}}`), tx(". On étudie la fonction "), lx(COMB_L[e.combinaison]), tx(".")];
+  return [tx("Le graphique montre la courbe de f (trait plein) et celle de g (pointillés), sur "), lx("[-4\\,;4]"), tx(". Les valeurs aux abscisses entières se lisent sur le quadrillage.")];
+}
+
+export function libelle(e: E, p: P): string {
+  return { domaine: "Domaine", zeros: "Zéros", expression: "Expression", somme: "Somme", produit: "Produit", quotient: "Quotient" }[p] + (e.variante === "graphes" ? " en un point" : "");
+}
+
+export function consigne(e: E, p: P): Frag[] {
+  if (e.variante === "graphes") {
+    if (p === "somme") return [tx("Calcule "), lx(appelL("f+g", `${e.xSomme}`)), tx(".")];
+    if (p === "produit") return [tx("Calcule "), lx(appelL("f\\cdot g", `${e.xProduit}`)), tx(".")];
+    return [tx("Calcule "), lx(appelL("\\dfrac{f}{g}", `${e.xQuotient}`)), tx(". Écris « n'existe pas » si ce nombre n'existe pas.")];
+  }
+  const nom = nomL(e);
+  switch (p) {
+    case "expression":
+      return [tx("Écris l'expression de "), lx(appelL(nom)), tx(".")];
+    case "domaine":
+      return [tx("Détermine le domaine de "), lx(nom), tx(".")];
+    default:
+      if (estChoix(e, p)) return [tx("Que peux-tu dire des zéros de "), lx(nom), tx(" ?")];
+      return [tx("Donne les zéros de "), lx(nom), tx(". Écris « aucun » s'il n'y en a pas.")];
+  }
+}
+
+/* --- modes ----------------------------------------------------------------------------------- */
+
+const OPTIONS_SOMME: OptionEcran[] = [
+  { id: "union", fragments: [tx("Ce sont les zéros de f et ceux de g, dans le domaine de f + g.")] },
+  { id: "communs", fragments: [tx("Ce sont exactement les zéros communs à f et à g, et aucun autre.")] },
+  { id: "surs", fragments: [tx("Les zéros communs à f et à g (s'il y en a) en sont. Pour les autres, on ne peut pas savoir sans les expressions.")] },
+  { id: "aucun", fragments: [tx("f + g n'a aucun zéro.")] },
+];
+
+/** Saisie d'ensemble : « ℝ₀ », « R0 » → ℝ ∖ {0} ; « ℝ⁺ » → [0 ; +∞[ ; « ℝ₀⁺ » → ]0 ; +∞[. */
+export function normaliserEnsemble(texte: string): string {
+  return texte
+    .replace(/(ℝ|IR|R)\s*(₀|_?0)\s*(⁺|\^?\+)/g, "]0 ; +∞[")
+    .replace(/(ℝ|IR|R)\s*(⁺|\^?\+)/g, "[0 ; +∞[")
+    .replace(/(ℝ|IR|R)\s*(₀|_0|0)(?![\d,.])/g, "ℝ ∖ {0}");
+}
+const apercuDomaine = (texte: string): string | null => apercuEnsemble(normaliserEnsemble(texte));
+
+export function mode(e: E, p: P): ModeEcran {
+  if (estChoix(e, p)) return { type: "choix", options: OPTIONS_SOMME };
+  if (p === "domaine" && e.variante !== "graphes") {
+    const champ: ChampEcran = { label: "Domaine", labelLatex: `${domL(nomL(e))}=`, placeholder: "ex. : un intervalle, ℝ ∖ {…}", apercuLatex: apercuDomaine, raccourcis: [...RACCOURCIS_ENSEMBLE, { libelle: "∖", texte: " ∖ " }, { libelle: "{", texte: "{" }, { libelle: "}", texte: "}" }] };
+    return { type: "champs", champs: [champ] };
+  }
+  if (p === "zeros") return { type: "champs", champs: [{ label: "Zéros", labelLatex: "\\text{zéros :}", placeholder: "ex. : 2 ; −1, ou « aucun »" }] };
+  if (p === "expression" && e.variante === "expressions") return { type: "champs", champs: [{ label: "Expression", labelLatex: `${appelL(COMB_L[e.combinaison])}=`, placeholder: "une expression en x", apercu: true, raccourcis: [{ libelle: "√", texte: "√(" }] }] };
+  if (e.variante === "graphes") {
+    const x = p === "somme" ? e.xSomme : p === "produit" ? e.xProduit : e.xQuotient;
+    const nom = p === "somme" ? "f+g" : p === "produit" ? "f\\cdot g" : "\\dfrac{f}{g}";
+    return { type: "champs", champs: [{ label: libelle(e, p), labelLatex: `${appelL(nom, `${x}`)}=`, placeholder: p === "quotient" ? "un nombre, ou « n'existe pas »" : "un nombre" }] };
+  }
+  return { type: "champs", champs: [] };
+}
+
+export const bonneOption = (e: E, p: P): string => (estChoix(e, p) ? "surs" : "");
+
+/* --- aides ----------------------------------------------------------------------------------- */
+
+export function aide1(e: E, p: P): AideEcran {
+  switch (p) {
+    case "domaine":
+      if (e.variante === "domaines" && e.op === "quotient") return { texte: [tx(`f ⁄ g existe là où f et g existent toutes les deux, sauf là où g s'annule ${COURS} :`)], latex: "\\text{dom}\\,\\dfrac{f}{g}=(\\text{dom}\\,f\\cap\\text{dom}\\,g)\\setminus\\{x : g(x)=0\\}" };
+      if (e.variante === "domaines") return { texte: [tx(`f + g et f · g existent là où f et g existent toutes les deux ${COURS} :`)], latex: "\\text{dom}\\,(f+g)=\\text{dom}\\,(f\\cdot g)=\\text{dom}\\,f\\cap\\text{dom}\\,g" };
+      return { texte: [tx(`Une combinaison existe là où chaque fonction existe ; pour un quotient, on retire en plus les zéros du dénominateur ${COURS}.`)] };
+    case "zeros":
+      if (e.variante === "domaines" && e.op === "somme") return { texte: [tx("Calcule f(x) + g(x) en un zéro commun, puis en un zéro de f seulement : g(x) n'y vaut pas 0.")] };
+      if (e.variante === "domaines" && e.op === "produit") return { texte: [tx("Un produit est nul exactement quand un de ses facteurs est nul. Garde seulement les nombres du domaine.")] };
+      if (e.variante === "domaines") return { texte: [tx("Un quotient est nul exactement quand son numérateur est nul et son dénominateur ne l'est pas.")] };
+      return { texte: [tx("Résous l'équation « expression = 0 », puis garde seulement les solutions qui sont dans le domaine.")] };
+    case "expression":
+      return { texte: [tx(`On remplace chaque fonction par son expression ${COURS} :`)], latex: "(f+g)(x)=f(x)+g(x)\\qquad (f\\cdot g)(x)=f(x)\\cdot g(x)\\qquad \\left(\\dfrac{f}{g}\\right)(x)=\\dfrac{f(x)}{g(x)}" };
+    case "somme":
+    case "produit":
+    case "quotient":
+      return { texte: [tx(`Lis f(x) et g(x) sur le quadrillage, puis fais l'opération ${COURS}. Un quotient n'existe pas si le dénominateur vaut 0.`)] };
+  }
+}
+
+export function aide2(e: E, p: P): AideEcran | null {
+  if (e.variante === "graphes") {
+    const x = p === "somme" ? e.xSomme : p === "produit" ? e.xProduit : e.xQuotient;
+    return { texte: [tx("Ici, monte depuis "), lx(`x=${x}`), tx(" jusqu'à chaque courbe : la courbe de f (trait plein), puis celle de g (pointillés).")] };
+  }
+  if (e.variante === "domaines") {
+    if (p === "domaine") return { texte: [tx("Ici, la partie commune des deux domaines commence à "), lx(`${Math.max(e.a, e.c)}`), tx(" et finit à "), lx(`${Math.min(e.b, e.d)}`), tx(e.op === "quotient" ? ". Regarde ensuite les zéros de g." : ".")] };
+    if (e.op === "somme") return { texte: [tx("Par exemple, en un zéro "), lx("z"), tx(" de f qui n'est pas un zéro de g : "), lx("f(z)+g(z)=0+g(z)\\neq 0"), tx(". Et ailleurs, f(x) et g(x) pourraient être opposés.")] };
+    return { texte: [tx("Ici, le domaine est "), lx(ensembleL(e.domaine)), tx(" : vérifie chaque zéro de f et de g.")] };
+  }
+  if (p === "expression") return { texte: [tx("Ici, remplace f(x), g(x), h(x) ou i(x) par leurs expressions dans "), lx(appelL(COMB_L[e.combinaison])), tx(".")] };
+  if (p === "domaine") {
+    const conds: Record<Combinaison, string> = { fPlusG: "g n'existe pas en 0.", fFoisG: "g n'existe pas en 0.", fSurH: "√x existe pour x ≥ 0, et il est au dénominateur.", fFoisH: "√x existe pour x ≥ 0 ; f existe partout.", gFoisH: "g n'existe pas en 0, √x existe pour x ≥ 0.", iSurF: "f est au dénominateur : regarde où elle s'annule." };
+    return { texte: [tx(`Ici, ${conds[e.combinaison]}`)] };
+  }
+  return { texte: [tx("Ici, l'expression simplifiée est "), lx(expressionL(e).simple), tx(".")] };
+}
+
+export function messageIllisible(e: E, p: P): string {
+  if (estChoix(e, p)) return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+  if (p === "domaine") return "Écris un intervalle ([−2 ; 5[), une réunion avec ∪, ℝ ∖ {3} ou ℝ₀. Cette saisie ne compte pas comme une tentative.";
+  if (p === "zeros") return "Écris les zéros séparés par un point-virgule (par exemple 2 ; −1), ou « aucun ». Cette saisie ne compte pas comme une tentative.";
+  if (p === "expression") return "Écris une expression en x : √(x) pour la racine, / pour diviser. Cette saisie ne compte pas comme une tentative.";
+  return "Écris un nombre (entier, fraction ou décimal à virgule), ou « n'existe pas ». Cette saisie ne compte pas comme une tentative.";
+}
+
+/* --- réponses -------------------------------------------------------------------------------- */
+
+export function reponse(e: E, p: P): Frag[] {
+  if (e.variante === "graphes") {
+    const x = p === "somme" ? e.xSomme : p === "produit" ? e.xProduit : e.xQuotient;
+    const nom = p === "somme" ? "f+g" : p === "produit" ? "f\\cdot g" : "\\dfrac{f}{g}";
+    if (p === "quotient" && !e.quotientExiste) return [lx(appelL(nom, `${x}`)), tx(" n'existe pas : "), lx(`g(${x})=0`), tx(".")];
+    const v = p === "quotient" ? quotientL(e) : `${valeurGraphe(e, p)}`;
+    return [lx(`${appelL(nom, `${x}`)}=${v}`)];
+  }
+  const nom = nomL(e);
+  if (p === "domaine") return [lx(`${domL(nom)}=${ensembleL(e.domaine)}`)];
+  if (p === "expression" && e.variante === "expressions") {
+    const ex = expressionL(e);
+    return [lx(`${appelL(nom)}=${ex.brute}${ex.brute === ex.simple ? "" : `=${ex.simple}`}`)];
+  }
+  if (estChoix(e, p) && e.variante === "domaines") {
+    return e.zeros.length > 0
+      ? [tx("Les zéros communs à f et à g en sont (ici "), lx(listeL(e.zeros)), tx(") ; pour les autres, on ne peut pas savoir sans les expressions.")]
+      : [tx("Ici, f et g n'ont aucun zéro commun dans ce domaine : on ne peut rien affirmer sur les zéros de f + g sans les expressions.")];
+  }
+  return e.zeros.length === 0 ? [tx("Aucun zéro.")] : [tx(e.zeros.length === 1 ? "Un seul zéro : " : "Zéros : "), lx(listeL(e.zeros)), tx(".")];
+}
+
+export const recap = reponse;
+
+export function explicationChoix(_e: E, _p: P): string {
+  return "En un zéro commun, f(x) + g(x) = 0 + 0 = 0. En un zéro de f seulement, f(x) + g(x) = g(x), qui n'est pas nul. Ailleurs, on ne sait pas.";
+}
+
+/** Réponse brève (papier, « Je vérifie »). */
+export function reponseBreve(e: E): Frag[] {
+  const out: Frag[] = [];
+  phases(e).forEach((p, i) => {
+    if (i > 0) out.push(tx(" ; "));
+    out.push(...reponse(e, p));
+  });
+  return out;
+}
