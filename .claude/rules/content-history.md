@@ -7965,3 +7965,40 @@ elles étaient trop petites pour lire les étiquettes). Nombres recalculés
 chaîne », « composer pour répondre : la pression double », « trois étages, avec un sinus », « les deux ordres, deux
 domaines », « même formule que x, pas la même fonction », « trois étages : h∘g∘f ». Mots à mettre au lexique (R5) :
 somme ⁄ produit ⁄ quotient de deux fonctions, seuil de rentabilité, coût moyen.
+
+**Rédaction des points 7–11 (chantier R3, 04/12/2026)** — `partie-calculer.ts`, d'après les explorations 14–17 et 19
+(p. 115–122), les synthèses 14–18 et 23 (p. 140–148, 158–159) et les exercices 9, *12, 17, 18, 21, 24 (p. 164–176).
+Textes « Point en cours de rédaction » des points 7 et 11 REMPLACÉS sur place par un vrai paragraphe (même rang de bloc).
+**Point 7** : ℝ̄ = droite achevée (paragraphe d'ouverture) ; méthode copiée passée à **4** formes indéterminées (0 · ∞ :
+écrire le produit comme un quotient, x · 1⁄x² = 1⁄x) ; les trois `featureTable` copiés corrigés SUR PLACE d'après les
+tableaux 10–12 du manuel (somme 6 lignes, produit 9 lignes avec les signes de m, quotient 7 lignes : « un infini du même
+signe ⁄ de signe contraire », « k⁄0 : +∞, −∞ ou pas de limite », la 4h écrivait « ±∞ (signe à étudier) ») ; `definition`
+th. 4.22–4.24 (« a adhère au domaine », « a un sens » = case ni rouge ni « pas de limite ») ; exemple « lire les tableaux »
+(expl. 14 : 3 + 2 = 5 en −2 ; (+∞)·(−4), −4⁄(+∞)) ; démonstration courte du th. 4.22 (ε⁄2, δ = min, inégalité
+triangulaire liée vers « Nombres réels et suites ») ; limite d'une composée : `definition` th. 4.25, `operationChain` (fig. 47
+refaite), exemple √(1 + 1⁄x²) → 1, sin(1⁄x) → 0, cos(1⁄x) → 1 ; `attention` « Pour aller plus loin » ex. 24 (x sin(1⁄x),
+g = 2 sauf g(0) = 0 : avec la définition B du point 5, g n'a pas de limite en 0). **Point 8** : polynôme en a (7x³ − 5x + 2 →
+48 en 2), continuité annoncée « dans un autre chapitre de 5e » sans lien, méthode des trois cas (synth. 16), exemple
+(x² − 5) ⁄ (x − 2) en 2 avec les suites du tableau 7 et figure, tableau 1⁄(x − a)ⁿ pair ⁄ impair ((5x − 1) ⁄ (x − 3)² → +∞),
+puis APRÈS le piège copié : f et g coïncident sans être égales (expl. 16 b–c, point vide (2 ; −1), renvoi à la
+« simplification qui ment » du point 2, figure) et ex. 9 b 1–3 (−7 ; +∞ ; 3⁄2). **Point 9** : tableau des puissances de x en
+±∞, th. 4.26, exemple expl. 15, exemple expl. 17 (trois fonctions, figure de (3x² − 7x + 2) ⁄ (x² − x − 6) : AH y = 3, AV −2
+et 3), méthode « règle du plus haut degré » (synth. 17), `attention` « seulement en ±∞ », ex. 9 a + 9 b 4, `astuce` x√x de
+degré 3⁄2 (ex. 17 série 3 f → −∞). **Point 10** : synth. 18 (−2√2, essai « (+∞) · 0 » qui échoue), ex. 17 série 5 a
+réécrit juste (2x − √(4x² − 7) = 2x(1 + √(1 − 7⁄(4x²))) pour x < 0), `astuce` racines cubiques (*série 8), sous-titre
+« Discuter une limite selon un paramètre » : ex. 18 a (r = 4⁄3 → 1⁄6 ; sinon infinis de signes contraires) et ex. 18 b
+(r ≥ 0 → +∞ ; r < 0 → −2⁄r). **Point 11** : radians et Casio Graph Math+, sin ⁄ cos sans limite en ±∞ (deux suites, renvoi
+au point 3), tangente (1⁄0⁺, 1⁄0⁻, asymptotes π⁄2 + kπ, lien nommé vers « la fonction tangente », figure), `application`
+du pendule (|P sin α| ≈ |P · α|), tableau 9 (une seule colonne « x ou −x », fonction paire), figures 25–26
+(`illustrationGroup`, point vide (0 ; 1)), démonstration par le cercle (fig. 57 en `vectorPlane` isotrope, x = 0,9) et le
+**théorème du sandwich** écrit directement (pas de « limite de chaque membre » comme le manuel), côté gauche par parité,
+remarque honnête (inégalité lue sur la figure) ; `attention` « en degrés, π⁄180 » ; ex. 21 a (2 ; 3⁄2 ; 1 ; 0 ; 1⁄2 ; 3⁄4) et
+21 b (1⁄sin x, 1⁄cos x, 2x ⁄ (tan x + 1) en −π⁄4, cos(1⁄x), x + sin x par comparaison). `essentiel` (2–3 phrases),
+`enTroisPhrases`, cartes (4 par point ; cartes copiées gardées en tête), recap (4 puces ajoutées, en KaTeX), formulaire
+(groupes « Formes indéterminées » complété, « Opérations dans ℝ̄ », « Polynômes et rationnelles », « Racines carrées »,
+« Limite d'une composée », « Limites trigonométriques »). Marqueurs `⟨à rédiger⟩` gardés, première ligne changée en
+« ⟨rédigé par R3…⟩ » (tampon contre les hunks voisins de E ⁄ G) ; marqueurs `⟨carte⟩`, `⟨atelier⟩`, `⟨fin-point⟩`, blocs
+`entrainement` et `atelier` intacts. Mots du cours nouveaux pour R5 : droite achevée, paramètre, coïncider, adhérer (déjà
+point 5), théorème du sandwich ⁄ de comparaison, force tangentielle (dans l'encart seulement), racine cubique. Nombres
+recalculés : `scratchpad/c56-limites/R3/calc-r3.py`. Remarque manuel : ex. 17 série 3 e demande une limite en −∞ d'une
+expression avec √x (non définie pour x < 0 : limite sans objet, piège voulu ou erreur ?), non reprise.
