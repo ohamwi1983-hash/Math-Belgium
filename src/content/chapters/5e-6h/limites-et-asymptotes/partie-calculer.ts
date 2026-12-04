@@ -366,9 +366,9 @@ export const sectionsCalculer: ChapterSection[] = [
         title: 'Limites, reconnaissance et calcul',
         generatorId: '56gen57',
         description: [
-          'Reconnais la nature d\'une limite : finie, forme k⁄0 donc infinie, ou forme ' +
-            'indéterminée 0⁄0 ou ∞⁄∞. Puis calcule-la : factorisation, terme dominant mis en ' +
-            'évidence, ou étude de signe, selon le cas.',
+          'Reconnais la nature d’une limite : finie, forme k⁄0 donc infinie, ou forme indéterminée 0⁄0 ou ∞⁄∞.',
+          'Puis calcule-la : factorisation, terme dominant mis en évidence ou étude de signe, selon le cas.',
+          'S’ajoutent les fonctions du manuel : polynôme, double simplification, puissance de (x − a) au dénominateur.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 57. Limites, reconnaissance et calcul »',
@@ -550,7 +550,11 @@ export const sectionsCalculer: ChapterSection[] = [
         generatorId: '56gen58',
         chantier: '5e-6h',
         description: [
-          'La résolution d’un élève contient une seule ligne fausse. L’erreur peut être « ∞⁄∞ = 1 », « ∞ − ∞ = 0 », un signe de 0⁺ ou 0⁻ faux, ou une simplification interdite. Ou bien : √(x²) = x en −∞, degrés mal comparés, asymptote oblique prise pour une horizontale, limite à gauche ou à droite oubliée. Trouve la ligne, nomme l’erreur, puis corrige la résolution.',
+          'La résolution d’un élève contient une seule ligne fausse. Trouve la ligne, nomme l’erreur, puis corrige la résolution.',
+          'L’erreur peut être « ∞⁄∞ = 1 », « ∞ − ∞ = 0 », un signe de 0⁺ ou 0⁻ faux, ou une simplification interdite.',
+          'Ou bien : √(x²) = x en −∞, degrés mal comparés, asymptote oblique prise pour une horizontale, limite à gauche ou à droite oubliée.',
+          'Erreurs du manuel en plus : « 0 · ∞ = 0 », sin u ⁄ u qui tendrait vers 0 en 0, signe de xⁿ en −∞.',
+          'Ou encore : « la limite vaut f(p) » en un nombre p où f n’existe pas.',
         ],
         whereLabel: '5e (6h) → « 58. Détective d’erreurs : limites »',
       },

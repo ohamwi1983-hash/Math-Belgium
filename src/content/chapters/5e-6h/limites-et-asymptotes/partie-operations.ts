@@ -374,10 +374,9 @@ export const sectionsOperations: ChapterSection[] = [
         generatorId: '56gen51',
         chantier: '5e-6h',
         description: [
-          'Détermine le domaine de définition de fonctions variées. Fractions, racines carrées seules ' +
-            'ou avec une fraction, racines d’indice impair, valeurs absolues.',
-          'L\'exercice te guide pour construire le domaine (aucune CE / au moins une CE, puis ' +
-            'construction pas à pas). C\'est exactement comme dans les exemples ci-dessus.',
+          'Détermine le domaine de définition de fonctions variées : fractions, racines carrées, racines d’indice impair, valeurs absolues.',
+          'Tu rencontres aussi les fonctions irrationnelles du manuel : deux racines, la racine d’un quotient, une racine au dénominateur.',
+          'L’exercice te guide : d’abord les conditions d’existence, puis le domaine, pas à pas.',
         ],
         whereLabel: '5e (6h) → « 51. Domaine de définition »',
       },
@@ -631,10 +630,9 @@ export const sectionsOperations: ChapterSection[] = [
         generatorId: '56gen52',
         chantier: '5e-6h',
         description: [
-          'Des fonctions du même type que dans les exemples ci-dessus sont tirées au hasard. À toi de ' +
-            'retrouver, étage par étage, les fonctions intermédiaires qui les forment.',
-          'Le nombre d\'étages varie d\'un exercice à l\'autre (de 2 à 4). Le champ d\'ajout de ligne ' +
-            's\'adapte, sans jamais te donner le nombre exact à l\'avance.',
+          'Des fonctions du même type que dans les exemples ci-dessus sont tirées au hasard. Retrouve, étage par étage, les fonctions qui les forment.',
+          'Le nombre d’étages varie de 2 à 4. Certaines fonctions viennent du manuel : tan(2x − 1), cos²(x/3), 1/√x…',
+          'Pour celles-là, tu calcules aussi la chaîne des valeurs en un nombre, calculatrice en mode Radian.',
         ],
         whereLabel: '5e (6h) → « 52. Décomposer une fonction composée »',
       },
@@ -644,10 +642,9 @@ export const sectionsOperations: ChapterSection[] = [
         generatorId: '56gen53',
         chantier: '5e-6h',
         description: [
-          'Deux fonctions f et g sont données ; calcule (f∘g)(a) ou (g∘f)(a). Choisis la fonction qui ' +
-            's’applique en premier et calcule la valeur intermédiaire. Décide si la seconde fonction peut ' +
-            'la recevoir (racine, dénominateur). Puis donne la valeur exacte, ou conclus que la composée ' +
-            'n’existe pas : c\'est exactement le piège ci-dessus.',
+          'Deux fonctions f et g sont données : calcule (f∘g)(a) ou (g∘f)(a). Trouve d’abord la valeur intermédiaire.',
+          'Décide si la seconde fonction peut la recevoir (racine, dénominateur). Donne la valeur exacte, ou conclus que la composée n’existe pas.',
+          'Des situations du manuel s’ajoutent : le prix d’une céramique, la pression d’un gaz comprimé.',
         ],
         whereLabel: '5e (6h) → « 53. Composée en un point »',
       },
@@ -851,11 +848,10 @@ export const sectionsOperations: ChapterSection[] = [
         generatorId: '56gen54',
         chantier: '5e-6h',
         description: [
-          'Deux fonctions f et g sont données. Écris l’expression de f∘g et/ou de g∘f, selon ce qui est ' +
-            'demandé. Puis détermine le domaine de la composée obtenue.',
-          'Les paires de fonctions varient (affines, quadratiques, racines, fractions...). La méthode ' +
-            'de la double condition reste toujours la même. Le domaine trouvé n’est pas forcément borné ' +
-            'ou non vide comme dans les exemples ci-dessus.',
+          'Deux fonctions f et g sont données. Écris l’expression de la composée demandée, puis détermine son domaine.',
+          'La méthode de la double condition reste toujours la même. Le domaine n’est pas toujours borné, ni toujours non vide.',
+          'S’ajoutent les paires du manuel, comme x² et √x, et des composées de trois fonctions.',
+          'Tu peux aussi trouver le domaine à partir de l’image de la première fonction appliquée.',
         ],
         whereLabel: '5e (6h) → « 54. Composer f et g — expressions et domaines »',
       },
@@ -956,11 +952,9 @@ export const sectionsOperations: ChapterSection[] = [
         generatorId: '56gen55',
         chantier: '5e-6h',
         description: [
-          'Deux graphes sont donnés, celui de f et celui de g. À partir d’une valeur de départ, calcule ' +
-            'la composée demandée en deux lectures, sans aucune formule.',
-          'L’exercice demande aussi si l’image existe vraiment. C\'est le piège vu ci-dessus : la ' +
-            'valeur intermédiaire sort du domaine de la seconde fonction (son graphe complet s’arrête ' +
-            'avant).',
+          'Deux graphes sont donnés, celui de f et celui de g. Calcule la composée demandée en deux lectures, sans formule.',
+          'L’exercice demande aussi si l’image existe vraiment : la valeur intermédiaire peut sortir du domaine de la seconde fonction.',
+          'Dans les graphiques du manuel, f est une racine et g un inverse : attention aux nombres où g n’est pas définie.',
         ],
         whereLabel: '5e (6h) → « 55. Composée de fonctions — lecture graphique »',
       },

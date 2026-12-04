@@ -562,14 +562,14 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // cartes du chapitre s'ouvrent dès maintenant. Le chantier D remplace CHAQUE ligne par sa copie
   // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
   // 56gen51 ← 5gen1, 56gen52 ← 5gen2, … (plan : .claude/rules/content-history.md, « 5e (6h), Limites et asymptotes »).
-  '56gen51': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen1').then((m) => ({ default: m.App5gen1 }))), // ⟨alias provisoire : copie 5gen1⟩
-  '56gen52': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen2').then((m) => ({ default: m.App5gen2 }))), // ⟨alias provisoire : copie 5gen2⟩
-  '56gen53': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen60').then((m) => ({ default: m.App5gen60 }))), // ⟨alias provisoire : copie 5gen60⟩
-  '56gen54': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen3').then((m) => ({ default: m.App5gen3 }))), // ⟨alias provisoire : copie 5gen3⟩
-  '56gen55': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen4').then((m) => ({ default: m.App5gen4 }))), // ⟨alias provisoire : copie 5gen4⟩
-  '56gen56': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen22').then((m) => ({ default: m.App5gen22 }))), // ⟨alias provisoire : copie 5gen22⟩
-  '56gen57': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen20').then((m) => ({ default: m.App5gen20 }))), // ⟨alias provisoire : copie 5gen20⟩
-  '56gen58': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen67').then((m) => ({ default: m.App5gen67 }))), // ⟨alias provisoire : copie 5gen67⟩
+  '56gen51': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen51').then((m) => ({ default: m.App56gen51 }))), // copie enrichie de 5gen1 (chantier D1)
+  '56gen52': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen52').then((m) => ({ default: m.App56gen52 }))), // copie enrichie de 5gen2 (chantier D1)
+  '56gen53': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen53').then((m) => ({ default: m.App56gen53 }))), // copie enrichie de 5gen60 (chantier D1)
+  '56gen54': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen54').then((m) => ({ default: m.App56gen54 }))), // copie enrichie de 5gen3 (chantier D1)
+  '56gen55': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen55').then((m) => ({ default: m.App56gen55 }))), // copie enrichie de 5gen4 (chantier D1)
+  '56gen56': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen56').then((m) => ({ default: m.App56gen56 }))), // copie enrichie de 5gen22 (chantier D1)
+  '56gen57': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen57').then((m) => ({ default: m.App56gen57 }))), // copie enrichie de 5gen20 (chantier D1)
+  '56gen58': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen58').then((m) => ({ default: m.App56gen58 }))), // copie enrichie de 5gen67 (chantier D1)
   '56gen59': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen64').then((m) => ({ default: m.App5gen64 }))), // ⟨alias provisoire : copie 5gen64⟩
   '56gen60': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen21').then((m) => ({ default: m.App5gen21 }))), // ⟨alias provisoire : copie 5gen21⟩
   '56gen61': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen66').then((m) => ({ default: m.App5gen66 }))), // ⟨alias provisoire : copie 5gen66⟩

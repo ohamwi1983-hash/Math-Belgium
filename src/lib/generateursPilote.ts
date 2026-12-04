@@ -449,4 +449,13 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   regles-calcul 70–71 ; binome-conjugue 72 ; limites-trigonometriques 73 ; asymptotes-irrationnelles 74). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes. Le quiz
   //   56gen65 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
+  // 5e (6h), « Limites et asymptotes » : copies enrichies 56gen51–56gen58 (chantier D1, 04/12/2026).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'domaine-operations', generatorId: '56gen51', label: 'Domaine de définition (56gen51)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'composer-decomposer', generatorId: '56gen52', label: 'Décomposer une fonction composée (56gen52)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'composer-decomposer', generatorId: '56gen53', label: 'Composée en un point (56gen53)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'composer-decomposer', generatorId: '56gen54', label: 'Composer f et g — expressions et domaines (56gen54)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'composer-decomposer', generatorId: '56gen55', label: 'Composée de fonctions — lecture graphique (56gen55)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen56', label: 'Limites et asymptotes — lecture graphique (56gen56)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-reel', generatorId: '56gen57', label: 'Limites, reconnaissance et calcul (56gen57)' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-infini', generatorId: '56gen58', label: "Détective d'erreurs : limites (56gen58)", processus: 3 },
 ]
