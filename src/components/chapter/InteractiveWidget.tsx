@@ -267,6 +267,9 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'tangente-cercle-widget': () => import('../../interactive/register-tangente-cercle-widget.js'),
   'onde-sonore-widget': () => import('../../interactive/register-onde-sonore-widget.js'),
   'regle-douziemes-widget': () => import('../../interactive/register-regle-douziemes-widget.js'),
+  'suites-approchent-widget': () => import('../../interactive/register-suites-approchent-widget.js'),
+  'bande-epsilon-delta-widget': () => import('../../interactive/register-bande-epsilon-delta-widget.js'),
+  'gendarmes-widget': () => import('../../interactive/register-gendarmes-widget.js'),
 }
 
 /**

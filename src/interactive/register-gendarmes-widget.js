@@ -1,0 +1,1 @@
+import './gendarmes-widget.js'

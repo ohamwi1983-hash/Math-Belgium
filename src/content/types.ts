@@ -267,6 +267,9 @@ export type InteractiveWidgetTag =
   | 'tangente-cercle-widget'
   | 'onde-sonore-widget'
   | 'regle-douziemes-widget'
+  | 'suites-approchent-widget'
+  | 'bande-epsilon-delta-widget'
+  | 'gendarmes-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

@@ -7833,3 +7833,48 @@ numérateur vaut −1 + √2 ≠ 0 ; synth. 23 limites prises avant de savoir qu
 limites en 2) ; deux « fig. 23 » p. 120. Analyse croisée, enrichissement de chaque copie, écrans des nouveaux,
 chantiers R1–R4 + R5, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-limites/plan.md` (brief :
 `brief-commun.md`). Build : 28 pages pré-rendues, 27 liens de chapitres sur l'accueil.
+
+**Chantier G1 (04/12/2026) — trois ateliers nouveaux** : `suites-approchent-widget` (point 3, à la place du marqueur, après
+le rappel « limite à gauche, limite à droite »), `bande-epsilon-delta-widget` (point 5, après l'historique de Weierstrass)
+et `gendarmes-widget` (point 6) ; marqueurs de cartes (E) et `// ⟨fin-point …⟩` laissés en place. Fichiers :
+`src/interactive/<tag>.js` + `register-<tag>.js`, module commun **`limites-formelles-commun.js`** (nom propre à G1 :
+`limites-commun.js` existe déjà, c'est celui des ateliers de la 5e (4h), réutilisé sans modification pour le repère à
+fenêtre fixe, les courbes, les curseurs − / + et les rangées de choix) : `valeurTableau` (« = » ou « ≈ », virgule, espace
+fine des milliers ; exacte si ≤ 6 décimales et ≤ 13 chiffres significatifs, à 2·10⁻¹⁵ près ; dès 10⁹ : « −10¹² »,
+« ≈ −3,7 · 10¹⁰ », pour que le tableau tienne à 390 px), `cheminOscillant` (x sin(1⁄x)…, pas ≈ (x − c)² ⁄ 12),
+`surligner` (courbe verte ⁄ rouge selon une condition), `flecheHorsCadre`, `CSS_FORMELLES` (bandes ε ambre, δ bleue).
+- **`suites-approchent-widget`** (expl. 4, 6, 7, 10 ; synth. 6) : cinq fonctions — (2x − 5) ⁄ (x − 1)² en 1, 1 ⁄ x³ en 0,
+  (x² − 9) ⁄ (x + 3) en −3 (point vide), le saut en 2, x + cos(π⁄x) en 0 ; n = 1 à 4 termes a ∓ 1⁄10ⁿ (curseur, − / +,
+  clavier) placés sur l'axe, images sur la courbe ou flèche au bord du cadre ; tableaux à gauche ⁄ à droite (x → a⁻ ⁄ a⁺),
+  limite devinée à partir de 3 termes (droite pointillée verte si finie) ; deuxième suite a ∓ 3⁄10ⁿ (ou « Les deux ») :
+  même résultat partout, SAUF x + cos(π⁄x) (1 et −0,5 : « deux suites, deux résultats, la limite n'existe pas », renvoi au
+  point 5) ; une seule suite : « une seule suite ne suffit pas ». Images du tableau calculées par f(a + h) écrite en h
+  (piège trouvé par le recalcul : (2x − 5) ⁄ (x − 1)² calculée en x = 1,03 perd des chiffres dans x − 1 et −3 266,67
+  passait pour exact ; cos(π⁄h) avec l'argument réduit exactement, π·10ⁿ⁄k ≡ π·(10ⁿ mod 2k)⁄k).
+- **`bande-epsilon-delta-widget`** (synth. 10, déf. 4.11 à 4.15, fig. 38 à 43 ; expl. 11, ex. 6) : cinq onglets (b en a,
+  +∞ en a, −∞ en a, b en +∞, b en −∞), la définition du manuel en KaTeX (quantificateurs ℝ₀⁺ ⁄ ℝ₀⁻, « dom f ») + sa lecture
+  en mots ; marge ε ou seuil s (bande horizontale), distance δ ou seuil r (bande verticale ⁄ demi-plan) ; la courbe dans la
+  bande verticale verte ou rouge ; verdict CALCULÉ (analytique, ou borne supérieure pour la fonction de l'exploration 11),
+  jamais lu sur les points dessinés. Exemples : 2x + 1 en 1 (« Prendre δ = ε⁄2 », le plus grand), 3 + 2(x − 1) sin(1⁄(x − 1))
+  (δ = ε⁄2 suffit : ε = 0,01 → δ = 0,005), le saut (curseur b, déf. B : x = a compté ; aucun δ pour ε ≤ 3),
+  1 ⁄ (x − 1)² et −1 ⁄ (x − 1)² (δ = 1⁄√s, 1⁄√(−s)), 1 ⁄ (x − 1) (aucun δ, ni pour +∞ ni pour −∞), 2 + 1 ⁄ x (r = 1⁄ε,
+  −1⁄ε), sin x (aucun r pour ε ≤ 1 ; tout r pour ε > 1 : « la définition demande toutes les marges »). Le conseil est arrondi
+  au pas du curseur du bon côté (δ vers le bas, r vers l'extérieur). Distinct de `aussi-pres-que-tu-veux-widget` (point 3).
+- **`gendarmes-widget`** (synth. 13, th. 4.20, expl. 13, ex. 17 série 6) : x² sin(1⁄x) (−x², x²), x sin(1⁄x) (−|x|, |x|, avec
+  le piège « −x et x » : rouge là où f n'est pas entre eux, faux pour x < 0), la fonction du point 5 (3 ∓ 2|x − 1|, sans ε ni
+  δ), sin x ⁄ x en +∞ (∓1⁄x) ; x bouge (curseur, ou toucher ⁄ glisser la figure) : g(x) ≤ f(x) ≤ h(x) en KaTeX ; marge ε
+  (liste 1 … 0,002) → δ ou r CALCULÉ où les gendarmes entrent dans la marge (√ε, ε, ε⁄2, 1⁄ε), f surlignée en vert dans la
+  bande ; loupe ×1 ⁄ ×4 ⁄ ×16 = trois fenêtres FIXES par exemple (choix, comme les fenêtres d'`onde-sonore`).
+Vérifié (`scratchpad/c56-limites/G1/` : `verif-g1.mjs`, `calculs-g1.py`, `simu.mjs`, captures `cap/`) : build de test, vraie
+page du chapitre, atelier ouvert dans son panneau, iPhone 13 (390 × 664, doigt) et 1 280 px (souris), clair et sombre, dsf 3 —
+368 vérifications, 0 échec : les 5 fonctions × 2 suites × 4 termes comparés au recalcul exact (fractions, sympy :
+−300 020 000, −299 980 000, ≈ −3 267, 10¹², ≈ −3,7 · 10¹⁰, −0,4997…), conclusions (devine ⁄ limites différentes ⁄ deux
+résultats), 52 couples (marge, distance) des 11 exemples de la bande comparés à un échantillonnage dense indépendant
+(26 oui ⁄ 26 non), conseils arrondis du bon côté, δ ⁄ r des gendarmes (√ε, ε, ε⁄2, 1⁄ε : les plus grands possibles, vérifiés)
+et g ≤ f ≤ h sur 600 000 points, piège, loupe ; boutons au doigt ⁄ à la souris, curseurs au clavier, x glissé sur la figure ;
+0 erreur console, 0 `.katex-error`, 0 étiquette SVG rognée, 0 KaTeX qui déborde (contrôlé après CHAQUE exemple : la
+formule g ≤ f ≤ h de la fonction du point 5 débordait, coupée en trois morceaux), 0 défilement horizontal, cibles ≥ 44 px,
+texte sans `$ ^ \ / * NaN undefined Infinity [[`, `aria` sans `\ { } _ ^`, épinglage (balayage du panneau par pas de
+8 px). Corrections trouvées en relisant les captures : pas de KaTeX dans `.legende` (ses règles `span` de `limites-commun.js`
+le cassent : légendes en texte), « a = 0 » posé sur le nom « y » de l'axe, « b » posé sur l'axe des x, étiquettes a ± δ et
+r gardées dans la figure.
