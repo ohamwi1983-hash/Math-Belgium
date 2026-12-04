@@ -1332,3 +1332,38 @@ REGROUPEMENTS["56gen47"] = {
 // ⟨5e (6h), « Limites et asymptotes » : réservé — copies 56gen51–56gen64 (chantier D : `REGROUPEMENTS["56genN"] =
 // REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen66–56gen74 (chantier E). Lignes
 // AJOUTÉES ici, un bloc par chantier.⟩
+
+// 5e (6h), « Limites et asymptotes », nouveaux (chantier E2, 04/12/2026) : 56gen71 (la limite est la ligne ; la fonction
+// et le point pour « un seul côté » ; le théorème a un énoncé propre), 56gen72 (la limite), 56gen73 (la limite, ou la
+// fonction et le point), 56gen74 (la fonction).
+REGROUPEMENTS["56gen71"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la limite (?<ligne>${M})\.\nCalcule cette limite en écrivant la fonction comme une composée (?<gf>${M})\.`),
+      consigne: (g) => `Calcule chaque limite en écrivant la fonction comme une composée ${g.gf}.`,
+    },
+    {
+      motif: re(String.raw`On considère la fonction (?<h>${M}), près de (?<pt>${M})\.\nDe quel côté de ce nombre la fonction \$h\$ est-elle définie \? Calcule sa limite de ce côté\.`),
+      consigne: "Pour chaque fonction, dis de quel côté du nombre indiqué elle est définie, puis calcule sa limite de ce côté.",
+      ligne: (g) => `${g.h}, près de ${g.pt}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen72"] = simple(
+  String.raw`Soit \$r\$ un nombre réel\. On considère la limite (?<ligne>${M})\.\nDiscute cette limite selon la valeur de \$r\$\.`,
+  "Soit $r$ un nombre réel. Discute chaque limite selon la valeur de $r$.",
+);
+REGROUPEMENTS["56gen73"] = {
+  formes: [
+    { motif: re(String.raw`On considère la limite (?<ligne>${M})\.\nCalcule cette limite \(angles en radians\)\.`), consigne: "Calcule chaque limite (angles en radians)." },
+    {
+      motif: re(String.raw`On considère la fonction (?<fx>${M}), près de (?<pt>${M})\.\nCalcule les limites de \$f\$ à gauche et à droite de ce nombre \(angles en radians\)\.`),
+      consigne: "Pour chaque fonction, calcule les limites à gauche et à droite du nombre indiqué (angles en radians).",
+      ligne: (g) => `${g.fx}, près de ${g.pt}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen74"] = simple(
+  String.raw`On considère la fonction (?<ligne>${M})\.\nDétermine le domaine de \$f\$, puis les équations de toutes ses asymptotes, en distinguant \$\+\\infty\$ et \$-\\infty\$\.`,
+  "Pour chaque fonction, détermine le domaine, puis les équations de toutes ses asymptotes, en distinguant $+\\infty$ et $-\\infty$.",
+);

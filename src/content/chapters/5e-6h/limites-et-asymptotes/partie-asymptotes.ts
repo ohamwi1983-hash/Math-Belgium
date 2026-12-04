@@ -431,8 +431,16 @@ export const sectionsAsymptotes: ChapterSection[] = [
       //     recalculé dans calculs.py ;
       //   • ex. 19 série 2 : x ± √(x² − 1), 2x + √(x² − 1), x√(x² − 1), −x + √(x² − 1), x + √(x² − 1) ⁄ x — associer
       //     aux graphiques (deux asymptotes différentes à gauche et à droite) ; ex. 20 f₃, f₄, f₉, f₁₃, f₁₄, f₁₅.⟩
-      // ⟨carte à poser (chantier E) : 56gen74 « Asymptotes d'une fonction irrationnelle (+∞ et −∞ séparés) » (whereLabel
-      //   « 74. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Asymptotes d’une fonction irrationnelle',
+        generatorId: '56gen74',
+        chantier: '5e-6h',
+        description: [
+          'Trouve le domaine, puis calcule les limites en +∞ et en −∞ séparément : en −∞, √(x²) = −x. Selon le côté, la courbe a une asymptote horizontale ou oblique y = mx + p (formules de Cauchy). Avec une racine au dénominateur, cherche aussi les asymptotes verticales, d’un seul côté.',
+        ],
+        whereLabel: '5e (6h) → « 74. Asymptotes d’une fonction irrationnelle »',
+      },
       // ⟨fin-point asymptotes-irrationnelles⟩
     ],
   },

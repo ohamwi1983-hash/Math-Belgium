@@ -138,7 +138,16 @@ export const sectionsCalculer: ChapterSection[] = [
       //     pas de limite ; avec la définition B du chapitre, lim g en 0 n'existe pas — c'est l'hypothèse qui manque) ;
       //     facultatif, à garder court.⟩
       // ⟨carte à poser (chantier E) : 56gen70 « Opérations dans ℝ̄ et formes indéterminées » (whereLabel « 70. … »).⟩
-      // ⟨carte à poser (chantier E) : 56gen71 « Limite d'une fonction composée » (whereLabel « 71. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Limite d’une fonction composée',
+        generatorId: '56gen71',
+        chantier: '5e-6h',
+        description: [
+          'Écris la fonction comme une composée g ∘ f, calcule la limite de la fonction intérieure, puis celle de g. Tu travailles avec une racine carrée, un sinus ou un cosinus. Parfois, la fonction n’existe que d’un côté du point. Parfois, il faut d’abord dire si le théorème s’applique.',
+        ],
+        whereLabel: '5e (6h) → « 71. Limite d’une fonction composée »',
+      },
       // ⟨fin-point regles-calcul⟩
     ],
   },
@@ -694,7 +703,16 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 59. Limites avec racines carrées : expression conjuguée »',
       },
-      // ⟨carte à poser (chantier E) : 56gen72 « Discuter une limite selon un paramètre r » (whereLabel « 72. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Discuter une limite selon un paramètre r',
+        generatorId: '56gen72',
+        chantier: '5e-6h',
+        description: [
+          'La fonction contient un nombre r inconnu. Trouve la valeur (ou les valeurs) de r qui donnent la forme 0 ⁄ 0. Calcule la limite dans ce cas, puis dans les autres cas. Attention : √(r²) = |r|, et le signe peut dépendre de r.',
+        ],
+        whereLabel: '5e (6h) → « 72. Discuter une limite selon un paramètre r »',
+      },
       // ⟨fin-point binome-conjugue⟩
     ],
   },
@@ -753,7 +771,16 @@ export const sectionsCalculer: ChapterSection[] = [
       // ⟨atelier à poser (chantier G) : `sinus-tangente-cercle-widget` — sur le cercle trigonométrique, x de 0 à π⁄2 :
       //   segment [MB] (sin x), arc AM (x), segment [AT] (tan x) en trois couleurs, longueurs affichées ; à côté, sin x ⁄ x
       //   et cos x, qui se resserrent vers 1 quand x → 0 (lien avec le sandwich).⟩
-      // ⟨carte à poser (chantier E) : 56gen73 « sin x ⁄ x et limites trigonométriques » (whereLabel « 73. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'sin x ⁄ x et limites trigonométriques',
+        generatorId: '56gen73',
+        chantier: '5e-6h',
+        description: [
+          'En 0, fais apparaître sin u ⁄ u, qui tend vers 1. Lève une forme 0 ⁄ 0 avec 1 + cos x. Donne les limites à gauche et à droite de 1 ⁄ sin x, 1 ⁄ cos x ou tan x. En l’infini, choisis le bon outil : sandwich, composée ou comparaison. Les angles sont en radians.',
+        ],
+        whereLabel: '5e (6h) → « 73. sin x ⁄ x et limites trigonométriques »',
+      },
       // ⟨fin-point limites-trigonometriques⟩
     ],
   },

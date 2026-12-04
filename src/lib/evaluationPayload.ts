@@ -157,6 +157,7 @@ export type IdGenerateurPilote =
   | '56gen47' | '56gen48' | '56gen49' | '56gen50'
   // ⟨5e (6h) « Limites et asymptotes » : réservé — `| '56gen51' … | '56gen64'` (chantier D, une ligne) puis
   //   `| '56gen66' … | '56gen74'` (chantier E, une ligne).⟩
+  | '56gen71' | '56gen72' | '56gen73' | '56gen74'
 
 export type { GeneratorConfig }
 
