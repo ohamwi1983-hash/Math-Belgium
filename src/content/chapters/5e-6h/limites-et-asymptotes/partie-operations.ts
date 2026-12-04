@@ -1,0 +1,1040 @@
+import type { ChapterSection, FormulaireGroupe } from '../../../types'
+
+/**
+ * 5e (6h) — Limites et asymptotes, partie « Opérations et composition » (points 1 et 2).
+ * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
+ * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
+ * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
+ * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
+ * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
+ * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
+ * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
+ * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
+ */
+
+export const sectionsOperations: ChapterSection[] = [
+  // ═══════════════════════════════════════════════════════════════════════════════════════════
+  // Point 1 — 4h « Fonctions : rappels et compléments », point 1 (domaine), COPIÉ tel quel (sans la carte 5gen59)
+  // + NOUVEAU : opérations sur les fonctions (manuel : synthèses 1 à 3 p. 123–126, exploration 1 p. 104,
+  // exercices 1 et 14 p. 160 et 168).
+  {
+    id: 'domaine-operations',
+    number: 1,
+    title: 'Domaine et opérations sur les fonctions',
+    kicker: 'dom f — ce que la fonction accepte ; f + g, f · g, f ⁄ g et leurs domaines',
+    titreCourt: 'Domaine et opérations',
+    partie: 'Opérations et composition',
+    essentiel: [
+      'dom f est l\'ensemble des x pour lesquels on peut calculer f(x). Un dénominateur doit être ' +
+        '$\\ne 0$. Sous une racine d\'indice pair, le radicande doit être $\\ge 0$. Une racine ' +
+        'impaire ou une valeur absolue n\'impose aucune condition.',
+      'On pose une condition par opération à risque, on résout chacune, puis on combine par **intersection**. Une racine au dénominateur impose $\\text{radicande} > 0$, une inégalité stricte.',
+      'Diviser par un nombre négatif change le sens de l\'inégalité : $-2x \\ge -6 \\iff x \\le 3$.',
+    ],
+    // ⟨à rédiger (R) : remplacer la 3e phrase d'`essentiel` (ou la fusionner avec la 2e) par une phrase sur les
+    //   opérations : « dom(f + g) = dom(f · g) = dom f ∩ dom g ; pour f ⁄ g, on retire en plus les zéros de g ».
+    //   `enTroisPhrases` : garder 3 phrases, la 3e peut devenir celle des opérations. Ajouter 1 carte (« dom f = [4 ; 7],
+    //   dom g = [5 ; 9], g s'annule en 6 et 7 : dom(f ⁄ g) ? → [5 ; 6[ ∪ ]6 ; 7[ », ex. 1 du manuel).⟩
+    enTroisPhrases: [
+      'Le domaine d\'une fonction est l\'ensemble des $x$ pour lesquels on peut calculer $f(x)$.',
+      'Un dénominateur doit être $\\ne 0$ ; sous une racine d\'indice pair, il faut $\\ge 0$.',
+      'On pose une condition par opération à risque, puis on garde l\'**intersection** des solutions.',
+    ],
+    cartes: [
+      { question: 'Quelle condition d\'existence impose $\\sqrt[3]{x-5}$ ?', reponse: 'Aucune : une racine d\'indice impair est toujours définie.' },
+      { question: 'Domaine de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$ ?', reponse: '$6-2x > 0$, donc $\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,3\\mathclose{[}$.' },
+      { question: 'Domaine de $f(x) = \\dfrac{2x+1}{x^2-5x+6}$ ?', reponse: '$\\mathbb{R}\\setminus\\{2\\,;\\,3\\}$ : on retire les zéros du dénominateur.' },
+    ],
+    blocks: [
+      {
+        kind: 'para',
+        text:
+          '**Point en cours de rédaction.** ' +
+          'Pour l\'instant, il reprend ce que la 5e (4h) dit du domaine de définition. ' +
+          'Les opérations sur les fonctions (somme, produit, quotient) arrivent bientôt.',
+      },
+      { kind: 'video', title: 'Le domaine de définition', youtubeId: 'hqFK11mLsYE' },
+      {
+        kind: 'intuition',
+        label: "Pourquoi s'en soucier ?",
+        text:
+          'Si tu oublies une condition, tu peux trouver une réponse pour un x qui n\'a en réalité aucun ' +
+          'sens ! C\'est un peu comme chercher « combien de temps pour vider une baignoire » et obtenir ' +
+          'un temps négatif. Le domaine dom f, c\'est simplement la liste des valeurs de x pour ' +
+          'lesquelles f(x) veut vraiment dire quelque chose.',
+      },
+      {
+        kind: 'para',
+        text:
+          '**dom f** est l\'ensemble de toutes les valeurs de **x** pour lesquelles **f(x)** peut ' +
+          'vraiment être calculé. La plupart du temps, une expression se calcule pour **tout** réel. Le ' +
+          'travail consiste à repérer les quelques opérations qui posent problème. Elles imposent une ' +
+          '**condition d\'existence** (CE) : une règle à respecter pour que le calcul existe.',
+      },
+      {
+        kind: 'rappel',
+        label: 'Rappel — 2 opérations à surveiller, 2 sans danger',
+        items: [
+          '**Un dénominateur** : ne doit jamais valoir 0.',
+          '**Une racine d’indice pair** (carrée, quatrième…) : le radicande (le nombre sous la racine) ' +
+            'doit être **≥ 0**.',
+          '**Une racine d’indice impair** (cubique, cinquième…) : toujours définie, aucune CE.',
+          '**Une valeur absolue** : toujours définie, aucune CE.',
+        ],
+      },
+      {
+        kind: 'intuition',
+        label: 'Pourquoi ces deux-là ?',
+        text:
+          "Un dénominateur à 0 : diviser par 0 n'a pas de sens. Essaie sur ta calculatrice, " +
+          'elle refuse ! Une racine carrée d\'un nombre négatif : aucun nombre réel, mis au ' +
+          'carré, ne donne un résultat négatif. $(-2)^2 = 4$, jamais $-4$. Donc $\\sqrt{-4}$ ' +
+          "n'existe pour aucun réel.",
+      },
+      {
+        kind: 'attention',
+        label: "Attention — large ou strict, ce n'est pas pareil",
+        text:
+          'Une racine paire impose $\\text{radicande} \\ge 0$. C’est une inégalité **large** : le 0 ' +
+          'lui-même est accepté. Un dénominateur impose $\\text{dénominateur} \\ne 0$. Ce n’est **pas** ' +
+          'une inégalité : on retire seulement des valeurs isolées. Ce sont les zéros du dénominateur ' +
+          '(les valeurs qui l’annulent), comme 2 et 3 pour $x^2-5x+6$. On ne retire jamais tout un côté ' +
+          'de la droite. Ne recopie jamais « ≠ 0 » là où il fallait « ≥ 0 », ou l\'inverse.',
+      },
+      {
+        kind: 'methode',
+        items: [
+          "Repérer, dans l'expression de f(x), chaque opération à risque (dénominateur, racine paire).",
+          'Poser une condition par opération repérée.',
+          'Résoudre chaque condition séparément.',
+          'Combiner les solutions par **intersection** (toutes les conditions à la fois).',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'domaine non borné',
+        formula: '$f(x) = \\dfrac{\\sqrt{2x+6}}{x-1}$',
+        steps: [
+          { tag: 'CE 1 — le radicande de la racine carrée', text: '$2x+6 \\ge 0 \\iff x \\ge -3$' },
+          { tag: 'CE 2 — le dénominateur', text: '$x-1 \\ne 0 \\iff x \\ne 1$' },
+        ],
+        result: {
+          tag: 'dom f — intersection des deux conditions',
+          text: '$\\operatorname{dom} f = [-3\\,;\\,1[\\ \\cup\\ ]1\\,;\\,+\\infty[$',
+        },
+        illustration: {
+          kind: 'domainLine',
+          min: -5,
+          max: 3.5,
+          segments: [
+            { from: -3, to: 1 },
+            { from: 1, to: 'max' },
+          ],
+          points: [
+            { value: -3, closed: true, label: '−3', tone: 'good' },
+            { value: 1, closed: false, label: '1', tone: 'bad' },
+          ],
+          axisLabel: 'dom f',
+          caption: 'trait plein = valeurs acceptées — rond vide = point exclu (x = 1)',
+        },
+      },
+      { kind: 'subheading', text: 'Quand la racine borne le domaine des deux côtés' },
+      {
+        kind: 'para',
+        text:
+          'Ci-dessus, la racine ne bornait le domaine que d\'un côté. Le domaine était une **réunion** ' +
+          'de deux intervalles (signe ∪) : les x de l\'un **ou** de l\'autre. Ici, la racine enferme le ' +
+          'domaine dans un segment **borné des deux côtés**. Si le point exclu par le dénominateur ' +
+          'tombe **à l\'intérieur** de ce segment, il le coupe en deux. Vérifie donc toujours qu\'il ' +
+          'est bien dedans. S\'il tombait à l\'extérieur, il n\'y aurait rien à retirer.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'domaine borné, exclusion interne',
+        formula: '$f(x) = \\dfrac{\\sqrt{9-x^2}}{x+1}$',
+        steps: [
+          { tag: 'CE 1 — le radicande de la racine carrée', text: '$9-x^2 \\ge 0 \\iff x^2 \\le 9 \\iff -3 \\le x \\le 3$' },
+          { tag: 'CE 2 — le dénominateur', text: '$x+1 \\ne 0 \\iff x \\ne -1$' },
+        ],
+        result: {
+          tag: 'dom f — intersection : on retire x = −1, qui tombe dans [−3 ; 3]',
+          text: '$\\operatorname{dom} f = [-3\\,;\\,-1[\\ \\cup\\ ]-1\\,;\\,3]$',
+        },
+        illustration: {
+          kind: 'domainLine',
+          min: -5,
+          max: 5,
+          segments: [
+            { from: -3, to: -1 },
+            { from: -1, to: 3 },
+          ],
+          points: [
+            { value: -3, closed: true, label: '−3', tone: 'good' },
+            { value: -1, closed: false, label: '−1', tone: 'bad' },
+            { value: 3, closed: true, label: '3', tone: 'good' },
+          ],
+          extraTicks: [{ value: 0, label: '0' }],
+          axisLabel: 'dom f',
+          caption: "l'exclusion x = −1 coupe l'intervalle [−3;3] en deux morceaux",
+        },
+      },
+      { kind: 'subheading', text: 'Trois autres formes à reconnaître' },
+      {
+        kind: 'exempleLibre',
+        label: 'Exemple résolu — une fraction sous une racine : le tableau de signes',
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              'Pour $f(x) = \\sqrt{\\dfrac{x-1}{x+2}}$, il faut deux choses. La fraction doit être ' +
+              '**positive ou nulle**. Et son dénominateur ne doit pas s\'annuler. On étudie le signe du ' +
+              'quotient (le résultat de la division). On s\'aide des zéros du numérateur ($x = 1$) et du ' +
+              'dénominateur ($x = -2$).',
+          },
+          {
+            kind: 'signTable',
+            caption: 'Signe de (x − 1) / (x + 2) — la double barre marque la valeur interdite x = −2',
+            rows: [
+              {
+                label: 'x',
+                cells: [
+                  { text: '−∞', tone: 'plain' },
+                  { text: '', tone: 'plain' },
+                  { text: '−2', tone: 'plain' },
+                  { text: '', tone: 'plain' },
+                  { text: '1', tone: 'plain' },
+                  { text: '', tone: 'plain' },
+                  { text: '+∞', tone: 'plain' },
+                ],
+              },
+              {
+                label: 'x − 1',
+                cells: [
+                  { text: '', tone: 'plain' },
+                  { text: '−', tone: 'neg' },
+                  { text: '−', tone: 'neg' },
+                  { text: '−', tone: 'neg' },
+                  { text: '0', tone: 'zero' },
+                  { text: '+', tone: 'pos' },
+                  { text: '', tone: 'plain' },
+                ],
+              },
+              {
+                label: 'x + 2',
+                cells: [
+                  { text: '', tone: 'plain' },
+                  { text: '−', tone: 'neg' },
+                  { text: '0', tone: 'zero' },
+                  { text: '+', tone: 'pos' },
+                  { text: '+', tone: 'pos' },
+                  { text: '+', tone: 'pos' },
+                  { text: '', tone: 'plain' },
+                ],
+              },
+              {
+                label: 'quotient',
+                cells: [
+                  { text: '', tone: 'plain' },
+                  { text: '+', tone: 'pos' },
+                  { text: '‖', tone: 'indef' },
+                  { text: '−', tone: 'neg' },
+                  { text: '0', tone: 'zero' },
+                  { text: '+', tone: 'pos' },
+                  { text: '', tone: 'plain' },
+                ],
+              },
+            ],
+          },
+          {
+            kind: 'para',
+            text:
+              'On garde les colonnes « + » et le « 0 » du numérateur, jamais la double barre : ' +
+              '$\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,-2\\mathclose{[}\\ \\cup\\ ' +
+              '[1\\,;\\,+\\infty[$. La borne $1$ est fermée : le quotient y vaut 0, et $\\sqrt{0}$ existe. ' +
+              'La borne $-2$ est ouverte : le dénominateur y est nul.',
+          },
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'racine au dénominateur — condition stricte',
+        formula: '$f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$',
+        steps: [
+          {
+            tag: 'une seule opération, deux contraintes',
+            text: 'la racine exige $6-2x \\ge 0$, le dénominateur exige $\\sqrt{6-2x} \\ne 0$ : ensemble, $6-2x > 0$',
+          },
+          {
+            tag: 'diviser par −2 : le sens de l’inégalité change',
+            text: '$-2x > -6 \\iff x < 3$',
+          },
+        ],
+        result: {
+          tag: 'dom f — inégalité stricte, 3 est exclu',
+          text: '$\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,3\\mathclose{[}$',
+        },
+        illustration: {
+          kind: 'domainLine',
+          min: -3,
+          max: 5,
+          segments: [{ from: 'min', to: 3 }],
+          points: [{ value: 3, closed: false, label: '3', tone: 'bad' }],
+          extraTicks: [{ value: 0, label: '0' }],
+          axisLabel: 'dom f',
+          caption: 'rond vide en 3 : le radicande y vaut 0, et l’on diviserait par $\\sqrt{0} = 0$',
+        },
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Démonstration — une racine au dénominateur impose radicande > 0',
+        blocks: [
+          { kind: 'para', text: '**Ce qu\'il faut montrer.** Prends $f(x) = \\dfrac{N(x)}{\\sqrt{u(x)}}$, avec un numérateur ' +
+            '$N$ défini pour tout réel. C\'est le cas d\'un polynôme (une somme de termes en x, x², x³…). ' +
+            'Les deux conditions « $u(x) \\ge 0$ » et « $\\sqrt{u(x)} \\ne 0$ » reviennent alors à une ' +
+            'seule condition : $u(x) > 0$.' },
+          { kind: 'para', text: "**Étape 1 — la racine.** $\\sqrt{u(x)}$ existe si et seulement si $u(x) \\ge 0$." },
+          { kind: 'para', text: '**Étape 2 — quand une racine vaut-elle 0 ?** Si $\\sqrt{a} = 0$, on élève au carré : $a = ' +
+            '\\left(\\sqrt{a}\\right)^2 = 0^2 = 0$. Dans l\'autre sens, $\\sqrt{0} = 0$. Donc $\\sqrt{a} ' +
+            '= 0 \\iff a = 0$. La condition du dénominateur s\'écrit donc $\\sqrt{u(x)} \\ne 0 \\iff u(x) ' +
+            '\\ne 0$.' },
+          { kind: 'para', text: '**Étape 3 — combiner.** Les deux conditions doivent être vraies en même temps : $u(x) \\ge ' +
+            '0$ **et** $u(x) \\ne 0$. Un nombre positif ou nul qui n\'est pas nul est plus grand que 0 : ' +
+            'il reste $u(x) > 0$.' },
+          { kind: 'para', text: '**Conclusion.** $\\operatorname{dom} f = \\{x : u(x) > 0\\}$, avec une inégalité **stricte** ' +
+            '(sans le « égal »). Écrire « $u(x) \\ge 0$ » garderait les valeurs qui annulent $u$. Pour ' +
+            'elles, on diviserait par $\\sqrt{0} = 0$. Pour $\\dfrac{x+4}{\\sqrt{6-2x}}$, ce serait ' +
+            'garder $x = 3$. Si le numérateur a lui-même une condition, on l\'ajoute par intersection.' },
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'dénominateur du second degré',
+        formula: '$f(x) = \\dfrac{2x+1}{x^2-5x+6}$',
+        steps: [
+          { tag: 'CE — le dénominateur ne doit pas s’annuler', text: '$x^2-5x+6 \\ne 0$' },
+          { tag: 'discriminant', text: '$\\Delta = (-5)^2 - 4\\cdot1\\cdot6 = 1$' },
+          { tag: 'racines à exclure', text: '$x = \\dfrac{5 \\pm 1}{2}$, soit $x = 2$ et $x = 3$' },
+        ],
+        result: {
+          tag: 'dom f — deux valeurs retirées',
+          text: '$\\operatorname{dom} f = \\mathbb{R}\\setminus\\{2\\,;\\,3\\}$',
+        },
+      },
+      {
+        kind: 'piege',
+        text:
+          'Pour résoudre $-2x+6 \\ge 0$, on isole x en divisant par $-2$, un nombre **négatif**. Le ' +
+          'sens de l\'inégalité **change** : $-2x \\ge -6 \\iff x \\le 3$. Écrire $x \\ge 3$ ' +
+          'inverserait tout le domaine. C\'est l\'erreur la plus fréquente sur les racines.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'detecteur-domaine-widget',
+        label: 'Manipule toi-même : le détecteur de domaine',
+        caption:
+          'Choisis une famille et règle les coefficients. Chaque condition d\'existence s\'affiche en ' +
+          'bande sur sa propre droite graduée. Leur intersection donne $\\operatorname{dom} f$. Pour ' +
+          '$\\sqrt{\\dfrac{N}{D}}$, le tableau de signes se construit en direct. Déplace x : f(x) est ' +
+          'calculé, ou l\'atelier dit pourquoi c\'est impossible (dénominateur nul, racine d\'un ' +
+          'négatif).',
+      },
+      {
+        kind: 'piege',
+        text:
+          'Une racine **impaire** (cubique, par exemple) ne demande **aucune** condition, même si elle ' +
+          'a l’air « dangereuse ». Le réflexe « racine ⟹ le radicande doit être ≥ 0 » ne vaut que ' +
+          'pour les racines d’indice **pair**.',
+      },
+      {
+        kind: 'astuce',
+        text:
+          'Même quand la racine est au dénominateur (comme ci-dessus), pose **d’abord** les deux ' +
+          'conditions : radicande $\\ge 0$ et dénominateur $\\ne 0$. Puis combine-les : c’est leur ' +
+          'intersection qui donne « radicande $> 0$ ». Écrire directement « radicande $\\ge 0$ » oublie ' +
+          'la seconde condition. On laisse alors dans le domaine la valeur qui annule le dénominateur.',
+      },
+      {
+        kind: 'historique',
+        titre: 'Qui a le droit de diviser par zéro ?',
+        text:
+          'Le mathématicien indien **Brahmagupta**, en 628, est l\'un des premiers à donner des règles ' +
+          'de calcul pour le nombre 0. Il explique les additions, les soustractions et les ' +
+          'multiplications. Sur la division, il hésite. Il pose $0 \\div 0 = 0$. Il laisse $n \\div 0$ ' +
+          'sous la forme d\'une fraction « de dénominateur nul », sans lui donner de valeur. Cinq ' +
+          'siècles plus tard, **Bhāskara II** affirme que $n \\div 0$ est une quantité infinie. Aucune ' +
+          'de ces deux règles ne tient. $n \\div 0 = q$ voudrait dire $q \\times 0 = n$, impossible si ' +
+          '$n \\ne 0$. Et $0 \\div 0 = q$ marcherait pour **tous** les nombres $q$ à la fois, puisque ' +
+          '$q \\times 0 = 0$ toujours. Il faudra attendre l\'analyse moderne pour trancher : diviser ' +
+          'par 0 n\'est tout simplement **pas défini**. C\'est exactement pour cela qu\'un dénominateur ' +
+          'ne peut jamais valoir 0 dans le domaine d\'une fonction.',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Domaine de définition',
+        generatorId: '56gen51',
+        chantier: '5e-6h',
+        description: [
+          'Détermine le domaine de définition de fonctions variées. Fractions, racines carrées seules ' +
+            'ou avec une fraction, racines d’indice impair, valeurs absolues.',
+          'L\'exercice te guide pour construire le domaine (aucune CE / au moins une CE, puis ' +
+            'construction pas à pas). C\'est exactement comme dans les exemples ci-dessus.',
+        ],
+        whereLabel: '5e (6h) → « 51. Domaine de définition »',
+      },
+      // ⟨à rédiger (R) — NOUVEAU, d'après les synthèses 1 à 3 (p. 123–126), l'exploration 1 (p. 104) et les exercices 1
+      //   et 14 (p. 160, 168) :
+      //   • `subheading` « Additionner, multiplier, diviser deux fonctions » ; `definition` (déf. 4.4 à 4.6) :
+      //     (f + g)(x) = f(x) + g(x) et (f · g)(x) = f(x) · g(x) sur dom f ∩ dom g ; (f ⁄ g)(x) = f(x) ⁄ g(x) sur
+      //     dom f ∩ dom g, sans les zéros de g ; tableau résumé (featureTable : opération | expression | domaine) ;
+      //   • figures 27–29 du manuel refaites en `curvePlot` (lecture d'une valeur : (f + g)(0) = −1 + 2 = 1,
+      //     (f · g)(5) = 7 · 0,5 = 3,5, (f ⁄ g)(5) = 8 ⁄ 4 = 2) ;
+      //   • exemple « coûts, recettes, profits » (exploration 1 : matière 12,5 UM par objet, coûts fixes 4 030 UM par
+      //     mois, vente 28 UM ; profit = recette − coût ; coût moyen 12,5 + 4 030 ⁄ x ; pour 260 objets, coût moyen
+      //     = 28 UM = prix de vente : seuil de rentabilité exact, calculs.py) ;
+      //   • exemple « domaines et zéros » (ex. 1 : dom f = [4 ; 7], dom g = [5 ; 9], zéros de f : 4 et 6, de g : 6 et 7 →
+      //     dom(f + g) = dom(f · g) = [5 ; 7] ; zéros de f · g : 6 et 7 ; dom(f ⁄ g) = [5 ; 6[ ∪ ]6 ; 7[, aucun zéro ;
+      //     zéros de f + g : on ne sait pas, sauf 6 — montrer deux exemples qui donnent des réponses différentes) ;
+      //   • `intuition` « additionner deux courbes, point par point » ; ex. 14 : graphes de x + sin x, x sin x et
+      //     sin x ⁄ x construits depuis ceux de x et sin x (curvePlot ; sin x ⁄ x : point vide en (0 ; 1), renvoi au
+      //     point 11 « Limites des fonctions trigonométriques »).
+      //   Français simple dès l'écriture ; mots du cours nouveaux : somme, produit et quotient de deux fonctions.⟩
+      // ⟨carte à poser (chantier E) : 56gen66 « Opérations sur les fonctions : domaine et zéros de f + g, f · g, f ⁄ g »
+      //   (whereLabel « 66. … »).⟩
+      // ⟨fin-point domaine-operations⟩
+    ],
+  },
+  // ═══════════════════════════════════════════════════════════════════════════════════════════
+  // Point 2 — 4h « Fonctions : rappels et compléments », points 2, 3 et 4 (composer, décomposer, domaine d'une composée,
+  // lecture graphique), COPIÉS par morceaux (sans les ateliers composer-en-un-point, commutent-affines,
+  // constructeur-composees, image-inter-domaine, sans l'associativité ni l'application informatique, sans les cartes
+  // 5gen61, 5gen62, 5gen63, 5gen58). Manuel : explorations 2 et 3 (p. 104–106), synthèses 4 et 5 (p. 126–127),
+  // exercices 2, 15, 16 (p. 160, 168).
+  {
+    id: 'composer-decomposer',
+    number: 2,
+    title: 'Composer et décomposer des fonctions',
+    kicker: '(g ∘ f)(x) = g(f(x)) — formules, domaine d\'une composée, lecture sur deux graphiques',
+    titreCourt: 'Composer, décomposer',
+    partie: 'Opérations et composition',
+    essentiel: [
+      '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$.',
+      'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.',
+      'La composée de deux fonctions affines est affine : sa pente est le produit des pentes.',
+    ],
+    // ⟨à rédiger (R) : remplacer la 3e phrase d'`essentiel` par le domaine d'une composée (« x ∈ dom g et g(x) ∈ dom f,
+    //   jamais lu sur la formule simplifiée ») — c'est ce que la suite du chapitre réutilise ; garder la phrase des
+    //   affines dans le cours.⟩
+    enTroisPhrases: [
+      'Composer deux fonctions, c\'est les appliquer l\'une après l\'autre.',
+      '$(f\\circ g)(x) = f(g(x))$ se calcule de droite à gauche : d\'abord $g$, ensuite $f$.',
+      'Pour décomposer, repère la toute dernière opération, enlève-la et recommence.',
+    ],
+    cartes: [
+      { question: '$f(x) = x+1$ et $g(x) = x^2$ : que valent $(f\\circ g)(2)$ et $(g\\circ f)(2)$ ?', reponse: '$(f\\circ g)(2) = f(4) = 5$ et $(g\\circ f)(2) = g(3) = 9$.' },
+      { question: 'Décompose $h(x) = 5 - \\sqrt[3]{|x|}$.', reponse: '$g(x) = |x|$, puis $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ : $h = f\\circ u\\circ g$.' },
+      { question: 'Quelle question te poser à chaque étage d\'une décomposition ?', reponse: '« Quelle est la toute dernière opération effectuée ? » : c\'est la fonction la plus extérieure.' },
+      { question: '$f(x) = 2x+3$ et $g(x) = x-1$ : que vaut $(f\\circ g)(x)$ ?', reponse: '$2(x-1)+3 = 2x+1$.' },
+    ],
+    blocks: [
+      { kind: 'video', title: 'Composer deux fonctions et décomposer une écriture', youtubeId: '1jMYd8KobY8' },
+      {
+        kind: 'para',
+        text:
+          'Composer deux fonctions, c\'est enchaîner deux machines : la sortie de la première devient ' +
+          'l\'entrée de la seconde. Le résultat s\'appelle la **composée**. On note $(f\\circ g)(x) = ' +
+          'f(g(x))$. On lit « f rond g », et on calcule **de droite à gauche** : d’abord g, ensuite f.',
+      },
+      {
+        kind: 'intuition',
+        label: "Pour retenir l'ordre",
+        text:
+          'Le matin, tu mets tes chaussettes, **puis** tes chaussures. Jamais l\'inverse ! ' +
+          '$(f\\circ g)(x)$, c\'est pareil : on fait g d\'abord (les chaussettes), puis f (les ' +
+          'chaussures). L\'ordre compte, toujours.',
+      },
+      { kind: 'illustration', illustration: { kind: 'compositionIntro' } },
+      {
+        kind: 'piege',
+        text:
+          'En général, $f\\circ g \\ne g\\circ f$ : l’ordre compte. Par exemple avec $f(x) = x+1$ ' +
+          'et $g(x) = x^2$ : $(f\\circ g)(2) = f(4) = 5$ alors que $(g\\circ f)(2) = g(3) = 9$.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'composition-machine-widget',
+        label: 'Manipule toi-même — la machine à composer',
+        caption:
+          'Fais glisser a et regarde la valeur « rebondir » d\'un graphe à l\'autre. Choisis l\'ordre ' +
+          '(f∘g) ou (g∘f) pour retrouver les deux résultats du piège ci-dessus (5 et 9). Le préréglage ' +
+          '« hors domaine » montre une composée qui n\'existe pas. Le préréglage « hors portion tracée ' +
+          '» montre une valeur qui existe, mais qu\'on ne peut pas lire sur le graphique. Essaie aussi ' +
+          'le mode « un seul repère + droite y = x ».',
+      },
+      {
+        kind: 'exemple',
+        badge: 'f∘g et g∘f en expressions',
+        formula: '$f(x) = x^2+1 \\qquad g(x) = 2x-3$',
+        steps: [
+          { tag: '(f∘g)(x) : g d’abord, puis f', text: '$f(g(x)) = (2x-3)^2+1 = 4x^2-12x+10$' },
+          { tag: '(g∘f)(x) : f d’abord, puis g', text: '$g(f(x)) = 2(x^2+1)-3 = 2x^2-1$' },
+          {
+            tag: 'vérification en x = 1',
+            text: '$f(g(1)) = f(-1) = 2$ et $4-12+10 = 2$ ; $g(f(1)) = g(2) = 1$ et $2-1 = 1$',
+          },
+        ],
+        result: {
+          tag: 'deux formules différentes',
+          text: '$(f\\circ g)(x) = 4x^2-12x+10 \\ne (g\\circ f)(x) = 2x^2-1$',
+        },
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Démonstration — la composée de deux fonctions affines est affine',
+        blocks: [
+          { kind: 'para', text: '**Ce qu\'il faut montrer.** Prends $f(x) = mx + p$ et $g(x) = m\'x + p\'$ (où $m$, $p$, ' +
+            '$m\'$, $p\'$ sont des réels). Une fonction affine a pour graphe une droite. Sa pente dit de ' +
+            'combien la droite monte quand x augmente de 1. Il faut montrer que $f\\circ g$ est encore ' +
+            'une fonction affine, dont la pente est le produit $m\\cdot m\'$ des deux pentes.' },
+          { kind: 'para', text: '**Étape 1 — substituer.** Substituer, c\'est remplacer. On remplace la variable de $f$ par ' +
+            'l\'expression complète de $g(x)$ : $(f\\circ g)(x) = f(g(x)) = m\\,(m\'x + p\') + p$.' },
+          { kind: 'para', text: "**Étape 2 — distribuer, puis regrouper.** $m\\,(m'x + p') + p = mm'x + mp' + p = (mm')\\,x + (mp' + p)$." },
+          { kind: 'para', text: '**Étape 3 — reconnaître la forme.** C\'est la forme $Mx + P$, avec $M = mm\'$ et $P = mp\' + ' +
+            'p$. Donc $f\\circ g$ est affine, et sa pente est le **produit des pentes**. Son ordonnée à ' +
+            'l\'origine (la hauteur où sa droite coupe l\'axe des y) vaut $mp\' + p = f(p\')$. C\'est ' +
+            'l\'image par $f$ de l\'ordonnée à l\'origine de $g$. C\'est normal : $(f\\circ g)(0) = ' +
+            'f(g(0)) = f(p\')$. Elle est définie sur $\\mathbb{R}$ : aucune condition d\'existence.' },
+          { kind: 'para', text: '**Et dans l\'autre ordre ?** De la même façon, $(g\\circ f)(x) = m\'(mx + p) + p\' = ' +
+            '(mm\')\\,x + (m\'p + p\')$. On trouve la même pente, mais une ordonnée à l\'origine en ' +
+            'général différente. Avec $f(x) = 2x + 3$ et $g(x) = x - 1$ : $(f\\circ g)(x) = 2x + 1$ et ' +
+            '$(g\\circ f)(x) = 2x + 2$. Ce sont deux droites parallèles distinctes.' },
+        ],
+      },
+      { kind: 'subheading', text: 'Décomposer : remonter d’une écriture composée vers ses étages' },
+      {
+        kind: 'para',
+        text:
+          'Dans l’autre sens : on te donne une écriture composée $h(x)$. Tu dois retrouver les ' +
+          'fonctions simples qui la reconstituent quand on les enchaîne. C\'est **décomposer** h. ' +
+          'Chaque fonction de la chaîne est un **étage**. À chaque étage, pose-toi la question : **« ' +
+          'quelle est la toute dernière opération effectuée ? »** C’est elle, la fonction la plus ' +
+          'extérieure.',
+      },
+      {
+        kind: 'methode',
+        label: 'Méthode — éplucher de l’extérieur vers l’intérieur',
+        items: [
+          'Repère la dernière opération appliquée : c’est la fonction la plus extérieure.',
+          '« Enlève-la » mentalement : il reste une écriture plus simple.',
+          'Recommence sur ce qui reste, jusqu’à arriver à une expression en x toute simple.',
+          'Relis ensuite tes étages **de l’intérieur vers l’extérieur** : c’est l’ordre d’application.',
+        ],
+      },
+      {
+        kind: 'astuce',
+        text:
+          'Donne un nom à chaque étage au fur et à mesure ($u$, $v$, $w$…), au lieu de tout garder « ' +
+          'dans ta tête ». Dès qu’il y a 3 ou 4 étages, c’est ce qui t’évite de perdre le fil. Et ça te ' +
+          'permet de relire ta décomposition étage par étage à la fin, pour la vérifier.',
+      },
+      {
+        kind: 'exemple',
+        badge: '3 étages',
+        formula: '$h(x) = 5 - \\sqrt[3]{|x|}$',
+        steps: [
+          { tag: 'Dernière opération : « 5 moins (...) »', text: 'étage extérieur : $f(t) = 5 - t$' },
+          { tag: 'Ce qui reste à l’intérieur : une racine cubique', text: 'étage du milieu : $u(t) = \\sqrt[3]{t}$' },
+          { tag: 'Ce qui reste tout au fond : une valeur absolue', text: 'étage intérieur : $g(x) = |x|$' },
+        ],
+        result: {
+          tag: 'décomposition, de l’intérieur vers l’extérieur',
+          text: '$g(x)=|x| \\to u(x)=\\sqrt[3]{x} \\to f(x)=5-x \\quad (h = f\\circ u\\circ g)$',
+        },
+      },
+      {
+        kind: 'attention',
+        label: 'Attention — aucune opération ne doit disparaître',
+        text:
+          'Chaque opération de $h$ doit se retrouver dans un étage. Ce qu’il reste « en dessous » d’un ' +
+          'étage doit être recopié **en entier**. Pas seulement le morceau qui te saute aux yeux ! Pour ' +
+          'le vérifier, recompose ta chaîne à la fin : tu dois retrouver $h(x)$ exactement.',
+      },
+      {
+        kind: 'wrongRight',
+        wrongTag: '✗ décomposition incomplète',
+        wrong:
+          '$g(x) = |x|$ puis $u(t) = \\sqrt[3]{t}$, et c’est tout : en recomposant, on obtient ' +
+          '$\\sqrt[3]{|x|}$, pas $h(x)$ — l’étage « 5 − » a été oublié',
+        rightTag: '✓ décomposition correcte',
+        right:
+          '$g(x) = |x|$, $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ appliquée après u : on retrouve ' +
+          'bien $5 - \\sqrt[3]{|x|}$, le « 5 − » est un étage à part entière',
+      },
+      {
+        kind: 'para',
+        text: 'Avec un étage de plus, la méthode ne change pas. Seul le nombre d’allers-retours augmente.',
+      },
+      {
+        kind: 'exemple',
+        badge: '4 étages',
+        formula: '$h(x) = \\sqrt{|3x-5|+2}$',
+        steps: [
+          { tag: '1 — dernière opération : la racine carrée', text: 'étage extérieur : $u(t) = \\sqrt{t}$' },
+          { tag: '2 — il reste : « ... + 2 »', text: 'étage suivant : $v(t) = t+2$' },
+          { tag: '3 — il reste : une valeur absolue', text: 'étage suivant : $w(t) = |t|$' },
+          { tag: '4 — il reste : une expression affine en x', text: 'étage intérieur : $g(x) = 3x-5$' },
+        ],
+        result: {
+          tag: 'décomposition, de l’intérieur vers l’extérieur',
+          text: '$g(x)=3x-5 \\to w(x)=|x| \\to v(x)=x+2 \\to u(x)=\\sqrt{x} \\quad (h = u\\circ v\\circ w\\circ g)$',
+        },
+        illustration: {
+          kind: 'chain',
+          stages: ['g', 'w', 'v', 'u'],
+          highlightIndex: 3,
+          outputLabel: 'h(x)',
+          caption:
+            'g agit en premier, puis w, puis v, enfin u (en couleur, la dernière opération effectuée) — h = u∘v∘w∘g',
+        },
+      },
+      {
+        kind: 'historique',
+        titre: 'Le jour où le mot « fonction » est né',
+        text:
+          'Le mot **« fonction »**, que tu utilises ici sans y penser, apparaît pour la première fois ' +
+          'en mathématiques en 1673. On le doit au philosophe et mathématicien allemand **Gottfried ' +
+          'Wilhelm Leibniz**. Au départ, il lui donne un sens encore assez vague. Il désigne ainsi une ' +
+          'grandeur géométrique qui dépend d\'une courbe. C\'est par exemple une tangente (une droite ' +
+          'qui frôle la courbe) ou une longueur. Ce n\'est pas encore la relation précise que tu ' +
+          'étudies ici. Le sens moderne arrive peu à peu, au fil du 18e et du 19e siècle. Une fonction ' +
+          'devient une règle qui associe à chaque x une seule valeur f(x).',
+        image: {
+          src: '/images/historique/leibniz.jpg',
+          alt: 'Portrait de Gottfried Wilhelm Leibniz',
+          caption:
+            'Gottfried Wilhelm Leibniz (1646–1716), portrait attribué à Bernhard Christoph ' +
+            'Francke, vers 1700.',
+        },
+      },
+      {
+        kind: 'entrainement',
+        title: 'Décomposer une fonction composée',
+        generatorId: '56gen52',
+        chantier: '5e-6h',
+        description: [
+          'Des fonctions du même type que dans les exemples ci-dessus sont tirées au hasard. À toi de ' +
+            'retrouver, étage par étage, les fonctions intermédiaires qui les forment.',
+          'Le nombre d\'étages varie d\'un exercice à l\'autre (de 2 à 4). Le champ d\'ajout de ligne ' +
+            's\'adapte, sans jamais te donner le nombre exact à l\'avance.',
+        ],
+        whereLabel: '5e (6h) → « 52. Décomposer une fonction composée »',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Composée en un point',
+        generatorId: '56gen53',
+        chantier: '5e-6h',
+        description: [
+          'Deux fonctions f et g sont données ; calcule (f∘g)(a) ou (g∘f)(a). Choisis la fonction qui ' +
+            's’applique en premier et calcule la valeur intermédiaire. Décide si la seconde fonction peut ' +
+            'la recevoir (racine, dénominateur). Puis donne la valeur exacte, ou conclus que la composée ' +
+            'n’existe pas : c\'est exactement le piège ci-dessus.',
+        ],
+        whereLabel: '5e (6h) → « 53. Composée en un point »',
+      },
+      { kind: 'subheading', text: 'Composer à partir des formules, et trouver le domaine' },
+      { kind: 'video', title: 'Composer f et g à partir de leurs expressions', youtubeId: 'j4BmqIT-L3k' },
+      {
+        kind: 'para',
+        text:
+          'Quand f et g sont données par leur formule, composer revient à **substituer** (remplacer). ' +
+          'On remplace le t de f(t) par l’expression complète de g(x). Dans f∘g, g est la **fonction ' +
+          'intérieure** (elle agit en premier) et f la **fonction extérieure**.',
+      },
+      { kind: 'subheading', text: 'Le domaine d’une composée : une double condition' },
+      {
+        kind: 'methode',
+        items: [
+          'x doit d’abord appartenir à $\\operatorname{dom} g$ (sinon g(x) n’existe même pas).',
+          'Il faut ensuite que la valeur $g(x)$ tombe dans $\\operatorname{dom} f$ (sinon f ne peut pas la recevoir).',
+          'dom(f∘g) est l’**intersection** des deux conditions.',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'substituer, puis simplifier',
+        formula: '$f(x) = \\dfrac{3}{x} \\qquad g(x) = \\dfrac{7}{4x+6}$ — calcule $(f\\circ g)(x)$ et son domaine.',
+        steps: [
+          {
+            tag: '(f∘g)(x) = f(g(x)) : on remplace x par g(x) dans f',
+            text: '$f(g(x)) = \\dfrac{3}{\\;\\dfrac{7}{4x+6}\\;}$',
+          },
+          {
+            tag: 'diviser par une fraction, c’est multiplier par son inverse',
+            text: '$f(g(x)) = 3\\cdot\\dfrac{4x+6}{7} = \\dfrac{12x+18}{7}$',
+          },
+          { tag: 'condition 1 — x ∈ dom g', text: '$4x+6 \\ne 0 \\iff x \\ne -\\dfrac{3}{2}$' },
+          {
+            tag: 'condition 2 — g(x) ∈ dom f, c.-à-d. g(x) ≠ 0',
+            text: '$\\dfrac{7}{4x+6} \\ne 0$ pour tout $x$ : le numérateur 7 ne s’annule jamais',
+          },
+        ],
+        result: {
+          tag: 'formule simplifiée et domaine',
+          text: '$(f\\circ g)(x) = \\dfrac{12x+18}{7}$ sur $\\operatorname{dom}(f\\circ g) = \\mathbb{R}\\setminus\\{-\\tfrac{3}{2}\\}$',
+        },
+      },
+      {
+        kind: 'piege',
+        text:
+          'La formule simplifiée $\\dfrac{12x+18}{7}$ se calcule pour **tout** réel, y compris $x = ' +
+          '-\\tfrac{3}{2}$. Et pourtant, $(f\\circ g)(-\\tfrac{3}{2})$ n\'existe pas, puisque ' +
+          '$g(-\\tfrac{3}{2})$ n\'existe pas. Cette exclusion vient de $\\operatorname{dom} g$. Elle ne ' +
+          'se voit plus dans la formule finale. Le domaine se lit donc toujours sur les **deux ' +
+          'conditions**, jamais sur la formule simplifiée.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'simplification-piege-widget',
+        label: 'Manipule toi-même : la simplification qui ment',
+        caption:
+          'La formule simplifiée (pointillés) se calcule partout. La vraie composée (trait plein) ' +
+          'n\'existe que sur son domaine : morceaux manquants, points creux aux valeurs exclues. ' +
+          'Déplace x pour comparer les deux : on ne lit jamais le domaine sur la formule simplifiée.',
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Démonstration — pourquoi dom(f∘g) exige x ∈ dom g et g(x) ∈ dom f',
+        blocks: [
+          { kind: 'para', text: '**Étape 1 — ce que veut dire x ∈ dom(f∘g).** Par définition, $x \\in \\operatorname{dom}(f\\circ g)$ signifie que le nombre $(f\\circ g)(x) = f(g(x))$ existe : on peut le calculer jusqu\'au bout.' },
+          { kind: 'para', text: '**Étape 2 — g d\'abord.** Pour calculer $f(g(x))$, on calcule d\'abord $g(x)$. Ce nombre n\'existe que si $x \\in \\operatorname{dom} g$ : sans lui, il n\'y a rien à donner à f. Donc, si $x \\in \\operatorname{dom}(f\\circ g)$, alors $x \\in \\operatorname{dom} g$.' },
+          { kind: 'para', text: '**Étape 3 — puis f.** Le nombre $y = g(x)$ devient l\'entrée de f. Et $f(y)$ n\'existe que ' +
+            'si $y \\in \\operatorname{dom} f$, autrement dit si $g(x) \\in \\operatorname{dom} f$. Donc, ' +
+            'si $x \\in \\operatorname{dom}(f\\circ g)$, alors $g(x) \\in \\operatorname{dom} f$.' },
+          { kind: 'para', text: '**Étape 4 — les deux conditions suffisent.** Dans l\'autre sens, suppose que $x \\in ' +
+            '\\operatorname{dom} g$ et $g(x) \\in \\operatorname{dom} f$. Alors $g(x)$ existe et f peut ' +
+            'le recevoir : $f(g(x))$ existe. Les deux conditions sont donc nécessaires **et** suffisantes ' +
+            ': il faut les deux, et elles suffisent. Ainsi, $\\operatorname{dom}(f\\circ g) = \\{x \\in ' +
+            '\\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$.' },
+          { kind: 'para', text: '**Pourquoi la formule simplifiée ne suffit pas.** Une simplification peut effacer une ' +
+            'condition. Prends $f(t) = t^2$ et $g(x) = \\sqrt{x}$. La formule simplifiée $f(g(x)) = x$ ' +
+            'semble définie partout. Pourtant, $g(x)$ n\'existe que pour $x \\ge 0$ : ' +
+            '$\\operatorname{dom}(f\\circ g) = [0\\,;+\\infty[$. Le domaine se lit sur les **deux** ' +
+            'conditions, jamais sur la seule formule finale.' },
+        ],
+      },
+      {
+        kind: 'attention',
+        label: 'Attention — le sens d’une inégalité peut se renverser',
+        text:
+          'Parfois, la deuxième condition t’oblige à isoler x dans une inégalité qui contient un signe ' +
+          'négatif. Par exemple, tu divises les deux côtés par un nombre négatif, ou tu passes un « −x ' +
+          '» de l’autre côté. Vérifie alors si le sens de l’inégalité doit **s’inverser**. C’est une ' +
+          'erreur très fréquente, juste au moment où on croit avoir fini.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'domaine non vide',
+        formula: '$f(x) = \\sqrt{-3x+6} \\qquad g(x) = \\sqrt{-2x+4}$',
+        steps: [
+          {
+            tag: '(g∘f)(x) = g(f(x)), par substitution',
+            text: '$g(f(x)) = \\sqrt{-2\\cdot\\sqrt{-3x+6}+4}$',
+          },
+          { tag: 'condition 1 — x doit appartenir à dom f', text: '$-3x+6 \\ge 0 \\iff x \\le 2$' },
+          {
+            tag: 'condition 2 — f(x) doit appartenir à dom g, c.-à-d. être ≤ 2',
+            text: '$\\sqrt{-3x+6} \\le 2 \\iff -3x+6 \\le 4 \\iff x \\ge \\tfrac{2}{3}$',
+          },
+        ],
+        result: {
+          tag: 'dom(g∘f) — intersection des deux conditions',
+          text: '$\\operatorname{dom}(g\\circ f) = \\left[\\tfrac{2}{3}\\,;\\,2\\right]$',
+        },
+      },
+      {
+        kind: 'astuce',
+        label: 'Astuce — se relire en 30 secondes',
+        text:
+          'Choisis une valeur de x **dans** le domaine trouvé (ici, x = 1 convient). Calcule $g(f(1))$ ' +
+          'à la main, étage par étage. Puis compare avec ta formule composée simplifiée, évaluée pour ' +
+          'le même x. Si les deux nombres ne sont pas d’accord, il y a une erreur quelque part dans la ' +
+          'substitution. C’est bien plus rapide que de tout relire.',
+      },
+      { kind: 'subheading', text: 'Cas particulier : quand les deux conditions ne se rencontrent jamais' },
+      {
+        kind: 'para',
+        text:
+          'Rien n’oblige les deux conditions à avoir des valeurs en commun. Parfois, ' +
+          '$\\operatorname{dom} g$ et l’ensemble des x qui envoient g(x) dans $\\operatorname{dom} f$ ' +
+          'ne se recoupent jamais. La composée n’est alors définie **nulle part** : son domaine est ' +
+          'l’**ensemble vide**, noté ∅.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'domaine vide',
+        formula: '$f(x) = \\sqrt{x-10} \\qquad g(x) = -x^2$',
+        steps: [
+          { tag: '(f∘g)(x) = f(g(x)), par substitution', text: '$f(g(x)) = \\sqrt{-x^2-10}$' },
+          { tag: 'condition 1 — x ∈ dom g', text: '$g(x) = -x^2$ existe pour tout réel : $\\operatorname{dom} g = \\mathbb{R}$' },
+          {
+            tag: 'l’image de g',
+            text: '$-x^2 \\le 0$ pour tout $x$, donc $\\operatorname{Im} g = \\mathopen{]}-\\infty\\,;\\,0]$',
+          },
+          {
+            tag: 'condition 2 — g(x) ∈ dom f = [10 ; +∞[',
+            text: '$-x^2 \\ge 10 \\iff x^2 \\le -10$ : impossible, un carré n’est jamais négatif',
+          },
+        ],
+        result: {
+          tag: 'Im g et dom f ne se rencontrent jamais',
+          text: '$\\operatorname{dom}(f\\circ g) = \\varnothing$',
+          isEmpty: true,
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [{ fn: (x: number) => -x * x, tone: 'bad' }],
+          xMin: -4,
+          xMax: 4,
+          xTicks: [-4, -2, 0, 2, 4],
+          yTicks: [-10, 0, 10],
+          fixedYRange: { min: -14, max: 14 },
+          shadedRegions: [
+            { from: -0.1, to: 0.1, upper: () => 0, lower: () => -14, tone: 'bad' },
+            { from: -0.1, to: 0.1, upper: () => 14, lower: () => 10, tone: 'good' },
+          ],
+          textLabels: [
+            { x: -0.35, y: 11.5, text: 'dom f', tone: 'good', anchor: 'end' },
+            { x: -0.35, y: -7, text: 'Im g', tone: 'bad', anchor: 'end' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'g(x)',
+          caption:
+            'Sur l\'axe des y : $\\operatorname{Im} g = \\mathopen{]}-\\infty\\,;\\,0]$ (bande rouge) ne ' +
+            'rencontre jamais $\\operatorname{dom} f = [10\\,;\\,+\\infty[$ (bande verte). Aucune valeur ' +
+            '$g(x)$ ne peut entrer dans f.',
+        },
+      },
+      {
+        kind: 'para',
+        text:
+          'Ce n’est pas une erreur de calcul. L’**image** de g ne contient que des valeurs négatives ou ' +
+          'nulles. Or $\\operatorname{dom} f$ exige une valeur d’au moins 10 : les deux ensembles ne se ' +
+          'touchent jamais. Retiens le réflexe : la deuxième condition revient à chercher où l’image de ' +
+          'g rencontre $\\operatorname{dom} f$. Une réponse « dom = ∅ » est une réponse tout à fait ' +
+          'valable.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'domaine-composee-widget',
+        label: 'Manipule toi-même — la double condition, visualisée',
+        caption:
+          'Fais glisser x : le marqueur passe au vert sur chaque droite dont la condition ' +
+          'est vérifiée. La dernière droite est celle des valeurs : l\'image de la ' +
+          'fonction intérieure en orange, le domaine de l\'extérieure en vert. La 2e ' +
+          'condition demande que la valeur tombe dans leur zone commune. Le préréglage « ' +
+          'simplification piège » montre pourquoi on ne lit jamais un domaine sur la ' +
+          'formule simplifiée.',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Composer f et g',
+        generatorId: '56gen54',
+        chantier: '5e-6h',
+        description: [
+          'Deux fonctions f et g sont données. Écris l’expression de f∘g et/ou de g∘f, selon ce qui est ' +
+            'demandé. Puis détermine le domaine de la composée obtenue.',
+          'Les paires de fonctions varient (affines, quadratiques, racines, fractions...). La méthode ' +
+            'de la double condition reste toujours la même. Le domaine trouvé n’est pas forcément borné ' +
+            'ou non vide comme dans les exemples ci-dessus.',
+        ],
+        whereLabel: '5e (6h) → « 54. Composer f et g — expressions et domaines »',
+      },
+      { kind: 'subheading', text: 'Lire une composée sur deux graphiques' },
+      { kind: 'video', title: 'Lire une composée sur un graphique', youtubeId: 'OyXADsT7-Oc' },
+      {
+        kind: 'para',
+        text:
+          'Parfois, on ne connaît f et g que par leurs graphes $C_f$ et $C_g$. On peut quand même ' +
+          'calculer $(g\\circ f)(a)$, en deux lectures l\'une après l\'autre : une par graphe.',
+      },
+      {
+        kind: 'methode',
+        label: 'Méthode — deux lectures, un report',
+        items: [
+          'Sur le graphe de **f**, place x = a et lis l’ordonnée du point (sa hauteur) : c’est f(a).',
+          'Reporte cette valeur f(a) comme nouvelle entrée, cette fois sur le graphe de **g** : ' +
+            'place-la sur son axe des x.',
+          'Sur le graphe de g, lis l’ordonnée en x = f(a) : c’est g(f(a)), la valeur cherchée.',
+        ],
+      },
+      {
+        kind: 'astuce',
+        label: 'Astuce — le réflexe « rebond »',
+        text:
+          'Trace dans ta tête (ou au crayon) une ligne **verticale** depuis x = a jusqu’à la courbe de ' +
+          'f. Puis trace une ligne **horizontale** jusqu’à l’axe des y pour lire f(a). Repars ensuite ' +
+          'de cette valeur comme d\'un nouveau x, sur l’axe des x du second graphe. Fais une verticale, ' +
+          'puis une horizontale, comme un ballon qui rebondit deux fois.',
+      },
+      {
+        kind: 'astuce',
+        label: 'Astuce — le report par la droite y = x',
+        text:
+          'Quand $C_f$ et $C_g$ sont tracées **dans le même repère**, trace aussi la droite $y = x$. ' +
+          'Pars du point $(a\\,;\\,f(a))$ de $C_f$. Une **horizontale** jusqu’à la droite $y = x$ ' +
+          't’amène au point $(f(a)\\,;\\,f(a))$, donc pile à l’abscisse $f(a)$ (sur l\'axe des x). Une ' +
+          '**verticale** jusqu’à $C_g$ donne alors $g(f(a))$. La diagonale fait le report à ta place.',
+      },
+      {
+        kind: 'atelier',
+        tag: 'composition-graphique-widget',
+        label: 'Manipule toi-même : lire une composée en rebondissant sur y = x',
+        caption:
+          'Les deux courbes sont dans le même repère. Pour (f∘g)(a), monte de a jusqu\'à la courbe de ' +
+          'g. Va à l\'horizontale jusqu\'à la droite y = x : la valeur g(a) devient une abscisse. Puis ' +
+          'monte ou descends jusqu\'à la courbe de f, et lis l\'ordonnée. Compare « hors domaine » ' +
+          '(n\'existe pas) et « hors portion tracée » (pas lisible sur ce graphique).',
+      },
+      { kind: 'illustration', illustration: { kind: 'compositionSchematic' } },
+      {
+        kind: 'exemple',
+        badge: 'lecture pas à pas',
+        formula: 'Calcul de $(g\\circ f)(2)$ à partir des deux graphes ci-dessous, sans aucune formule.',
+        steps: [
+          { tag: '① sur la courbe de f, en x = 2', text: 'on lit l’ordonnée du point : f(2) = 4' },
+          { tag: '② report', text: '4 devient la nouvelle entrée, sur l’axe des x de $C_g$ cette fois' },
+          { tag: '③ sur la courbe de g, en x = 4', text: 'on lit l’ordonnée du point : g(4) = 1' },
+        ],
+        result: {
+          tag: 'résultat',
+          text: '$(g\\circ f)(2) = g(f(2)) = g(4) = 1$',
+        },
+        illustration: {
+          kind: 'compositionNumeric',
+          fLabel: 'f',
+          gLabel: 'g',
+          a: 2,
+          fa: 4,
+          gfa: 1,
+          xMax: 6,
+          topYMax: 4,
+          bottomYMax: 2,
+          caption: 'graphes gradués — la même valeur (4) sert de sortie sur $C_f$ et d’entrée sur $C_g$',
+        },
+      },
+      {
+        kind: 'piege',
+        text:
+          'Pour $(g\\circ f)(a)$, on lit **f d’abord**, jamais g en premier. Pourtant, il est tentant ' +
+          'de lire les deux graphes « dans l’ordre où ils sont dessinés ». L’ordre de lecture suit ' +
+          'l’ordre d’écriture : le rond se lit de droite à gauche.',
+      },
+      {
+        kind: 'attention',
+        label: 'Attention — hors du domaine ou hors du dessin, ce n’est pas pareil',
+        text:
+          'Parfois, la valeur reportée $f(a)$ est **hors du domaine** de g. L’énoncé dit que g n’existe ' +
+          'pas en cette valeur, ou son graphe complet s’arrête avant. Alors $g(f(a))$ **n’existe pas**. ' +
+          'Parfois, elle tombe seulement **hors de la portion tracée** (la partie dessinée de la ' +
+          'courbe). Pourtant, g y est définie. Alors $g(f(a))$ existe bien, mais **n’est pas lisible ' +
+          'sur ce graphique**. Dans les deux cas, ne devine jamais une valeur en prolongeant la courbe ' +
+          'à l’œil.',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Composée de fonctions — lecture graphique',
+        generatorId: '56gen55',
+        chantier: '5e-6h',
+        description: [
+          'Deux graphes sont donnés, celui de f et celui de g. À partir d’une valeur de départ, calcule ' +
+            'la composée demandée en deux lectures, sans aucune formule.',
+          'L’exercice demande aussi si l’image existe vraiment. C\'est le piège vu ci-dessus : la ' +
+            'valeur intermédiaire sort du domaine de la seconde fonction (son graphe complet s’arrête ' +
+            'avant).',
+        ],
+        whereLabel: '5e (6h) → « 55. Composée de fonctions — lecture graphique »',
+      },
+      // ⟨à rédiger (R) — compléments du manuel, à placer aux bons endroits de ce point (pas tous à la fin) :
+      //   • notation du manuel g ∘ f « g après f » : c'est la même idée que f ∘ g du cours (seuls les noms changent) ;
+      //     exemple de la synthèse 4 : f(x) = 3x − 1, g(x) = √x → g ∘ f = √(3x − 1), dom [1⁄3 ; +∞[ ; f ∘ g = 3√x − 1,
+      //     dom [0 ; +∞[ ; et f(x) = x², g(x) = √x → g ∘ f = |x| sur ℝ, f ∘ g = x sur [0 ; +∞[ seulement (même formule
+      //     que x, domaines différents : à écrire) ;
+      //   • exploration 2 : céramiste A = −0,01x² + 9x + 52, V = 2,1A + 3 ; pour 8 h : A = 123,36 €, V ≈ 262,06 € ;
+      //     gaz V(t) = 0,020 − 0,001t², p = 5432 ⁄ V : p(0) = 271 600 Pa, la pression double en t = √10 ≈ 3,16 s
+      //     (calculs.py) ;
+      //   • synthèse 5 : sin²(3x − 1) décomposée en trois étages ; en 1,2 : 2,6 → sin 2,6 ≈ 0,516 → ≈ 0,266 ;
+      //   • ex. 16 (graphes de f et g) : f(g(0)) N'EXISTE PAS (g n'est pas définie en 0) — même piège que l'`attention`
+      //     « hors du domaine ou hors du dessin » ci-dessus ; ex. 15 : h ∘ g ∘ f avec f(x) = x + 4, g(x) = 2 ⁄ x,
+      //     h(x) = √x (trois étages, domaine ]−4 ; +∞[).⟩
+      // ⟨fin-point composer-decomposer⟩
+    ],
+  },
+]
+
+export const recapItemsOperations: string[] = [
+  // ⟨à rédiger (R) : une puce « **Opérations** — dom(f + g) = dom(f · g) = dom f ∩ dom g ; pour f ⁄ g, sans les zéros
+  //   de g » ; alléger les cinq puces copiées de la 4h (chapitre de limites : deux ou trois puces suffisent).⟩
+  '**Domaine de définition** — repérer les dénominateurs et les racines paires. Poser une ' +
+    'condition par risque (racine au dénominateur : stricte ; diviser par un négatif : le sens ' +
+    'change). Combiner par intersection.',
+  '**Composer** — $(f\\circ g)(x) = f(g(x))$ : $g$ agit en premier, $f$ en second (comme les ' +
+    'chaussettes avant les chaussures). L’ordre compte, mais pas la place des parenthèses : ' +
+    '$(f\\circ g)\\circ h = f\\circ (g\\circ h)$.',
+  '**Décomposer** — repérer la toute dernière opération effectuée, l’éplucher, recommencer.',
+  '**Domaine d’une composée** — $x \\in \\operatorname{dom} g$ **et** $g(x) \\in ' +
+    '\\operatorname{dom} f$ (là où l’image de $g$ rencontre $\\operatorname{dom} f$). Jamais lu ' +
+    'sur la formule simplifiée. L’intersection peut être bornée, voire vide.',
+  '**Lecture graphique** — deux lectures l’une après l’autre : la sortie de la première devient ' +
+    'l’entrée de la seconde. Hors du domaine : n’existe pas ; hors du dessin : pas lisible.',
+]
+
+export const formulaireGroupesOperations: FormulaireGroupe[] = [
+  // ⟨à rédiger (R) : groupe « Opérations sur les fonctions » (domaines de f + g, f · g, f ⁄ g).⟩
+  {
+    title: "Domaine de définition — conditions d'existence",
+    formulas: [
+      { text: 'dénominateur : $D(x) \\neq 0$', condition: 'on retire des valeurs isolées (les zéros de D), jamais un intervalle' },
+      { text: "racine d'indice pair : radicande $\\ge 0$", condition: 'inégalité large, le 0 est accepté' },
+      { text: 'racine au dénominateur : radicande $> 0$', condition: 'deux contraintes à la fois (≥ 0 et ≠ 0), donc stricte' },
+      { text: 'diviser une inégalité par un négatif : le sens change', condition: '$-2x \\ge -6 \\iff x \\le 3$' },
+      { text: "racine d'indice impair, valeur absolue : aucune CE" },
+      { text: 'plusieurs CE : intersection de leurs solutions', condition: 'toutes les conditions à la fois, jamais une union' },
+    ],
+  },
+  {
+    title: 'Signe d’un quotient, signe d’un trinôme',
+    formulas: [
+      { text: 'signe de $\\dfrac{N(x)}{D(x)}$ : tableau de signes de $N$ et de $D$, règle des signes colonne par colonne', condition: 'double barre sous les zéros de D (valeurs interdites), 0 sous ceux de N' },
+      { text: '$\\sqrt{\\dfrac{N(x)}{D(x)}}$ : garder les colonnes « + » et les zéros de N', condition: 'jamais la double barre' },
+      { text: '$ax^2 + bx + c$ avec $\\Delta > 0$ : signe de $a$ à l’extérieur des racines, signe contraire entre elles', condition: '$\\Delta = b^2 - 4ac$, racines $\\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$' },
+      { text: '$\\Delta = 0$ : signe de $a$ partout sauf à la racine (où il vaut 0) ; $\\Delta < 0$ : signe de $a$ partout', condition: 'avec $\\Delta < 0$, le trinôme ne s’annule jamais' },
+    ],
+  },
+  {
+    title: 'Composer deux fonctions',
+    formulas: [
+      { text: '$(f\\circ g)(x) = f(g(x))$', condition: 'g agit en premier, f en second' },
+      { text: '$\\operatorname{Im} f$ : l’ensemble des valeurs $f(x)$ atteintes quand x parcourt $\\operatorname{dom} f$', condition: 'sur un graphique : projection de la courbe sur l’axe des y' },
+      { text: 'fonctions de référence pour décomposer : affine, polynôme simple, puissance, racine, inverse, valeur absolue', condition: 'chaque étage est l’une d’elles' },
+      { text: '$f(x) = mx + p$, $g(x) = m\'x + p\'$ : $(f\\circ g)(x) = mm\'x + (mp\' + p)$', condition: 'composée de deux affines : affine, pente = produit des pentes' },
+      { text: 'décomposer : repérer la dernière opération effectuée, l’éplucher, recommencer' },
+    ],
+  },
+  {
+    title: "Composer f et g — domaine d'une composée",
+    formulas: [
+      { text: '$\\operatorname{dom}(f\\circ g) = \\{x \\in \\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$', condition: 'les deux conditions à la fois' },
+      { text: 'première condition : $x \\in \\operatorname{dom} g$', condition: 'sinon g(x) n’existe même pas' },
+      { text: 'deuxième condition : $g(x) \\in \\operatorname{dom} f$', condition: 'la valeur g(x) doit pouvoir être reçue par f' },
+      { text: 'image de g sans point commun avec dom f : la composée n’est définie nulle part', condition: '$\\operatorname{dom}(f\\circ g) = \\varnothing$' },
+    ],
+  },
+  {
+    title: "Lecture graphique d'une composée",
+    formulas: [
+      { text: '$(g\\circ f)(a) = g(f(a))$', condition: 'lire f(a) sur $C_f$, puis reporter cette valeur sur l’axe des x de $C_g$' },
+      { text: "image hors du domaine : $(g\\circ f)(a)$ n'existe pas", condition: 'quand f(a) sort du domaine de g' },
+      { text: 'hors de la portion tracée : pas lisible sur ce graphique', condition: 'g peut y être définie — ce n’est pas « n’existe pas »' },
+    ],
+  },
+]

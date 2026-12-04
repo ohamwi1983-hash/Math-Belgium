@@ -45,6 +45,7 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   // 5e (6h) — quiz 56gen13 (réels, suites, algèbre financière)
   'nombres-reels-suites': () => import('../entrainement/5e-6h/generateurs56/quizNombresReelsSuites/banqueChapitre').then((m) => m.BANQUE_QUIZ_NOMBRES_REELS_SUITES),
   'fonctions-trigonometriques': () => import('../entrainement/5e-6h/generateurs56/quizFonctionsTrigonometriques/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_TRIGONOMETRIQUES),
+  // ⟨réservé (chantier D, quiz 56gen65) : 'limites-et-asymptotes': () => import('../entrainement/5e-6h/generateurs56/quizLimitesAsymptotes/banque')…⟩
   // 6e (6h)
   'fonctions-reciproques-cyclometriques': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsReciproquesCyclometriques/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES),
   'fonctions-exponentielles': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsExponentielles/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_EXPONENTIELLES),

@@ -155,6 +155,8 @@ export type IdGenerateurPilote =
   | '56gen38' | '56gen39' | '56gen40' | '56gen41'
   | '56gen43' | '56gen44' | '56gen45' | '56gen46'
   | '56gen47' | '56gen48' | '56gen49' | '56gen50'
+  // ⟨5e (6h) « Limites et asymptotes » : réservé — `| '56gen51' … | '56gen64'` (chantier D, une ligne) puis
+  //   `| '56gen66' … | '56gen74'` (chantier E, une ligne).⟩
 
 export type { GeneratorConfig }
 
@@ -415,6 +417,8 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'lecture-graphique', quizTheme: 'graphesSinusoides', label: '' },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', quizTheme: 'geometrieEtModelisation', label: '' },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', quizTheme: 'sonCourantMarees', label: '' },
+  // ⟨5e (6h), « Limites et asymptotes » (slug limites-et-asymptotes) : réservé au quiz 56gen65 (chantier D) — une ligne
+  //   par thème, reliée au point du chapitre (sections domaine-operations … contexte-etude, voir le plan).⟩
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {
@@ -1078,6 +1082,10 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
     ],
   },
+  // ⟨réservé (chantier R final) : 'limites-et-asymptotes': { … } — énoncés par clé des exemples du chapitre 5e (6h)
+  //   « Limites et asymptotes », à partir de ceux de 'limites-asymptotes' (5e (4h)) et de 'fonctions-composees' pour les
+  //   blocs copiés (MÊME badge ⁄ label, mais ids de sections différents : domaine-operations, composer-decomposer,
+  //   limite-reel… — voir le plan), puis les exemples nouveaux ; enfin ajouter le chapitre à CHAPITRES_ENONCES_VERIFIES.⟩
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
   // d'exemple du chapitre 5e (6h) « Fonctions trigonométriques » (`src/content/chapters/5e-6h/fonctions-trigonometriques/
   // partie-*.ts`). Points copiés de la 4h : mêmes énoncés que 'trigonometrie' ; exemples nouveaux : énoncés écrits par
@@ -3489,6 +3497,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
   },
+  // ⟨réservé (chantier R final) : 'limites-et-asymptotes': { … } — questions de compréhension du chapitre 5e (6h)
+  //   « Limites et asymptotes » (reprendre celles de 'limites-asymptotes' et 'fonctions-composees' pour les points copiés).⟩
   'fonctions-trigonometriques': {
     'encadrer-pi': [
       {

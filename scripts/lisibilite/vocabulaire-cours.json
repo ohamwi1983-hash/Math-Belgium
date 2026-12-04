@@ -819,5 +819,6 @@
     { "mot": "marnage" },
     { "mot": "heure-marée", "formes": ["heures-marées"] },
     { "mot": "règle des douzièmes" }
-  ]
+  ],
+  "limites-formelles": []
 }

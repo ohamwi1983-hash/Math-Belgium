@@ -1328,3 +1328,7 @@ REGROUPEMENTS["56gen47"] = {
     },
   ],
 };
+
+// ⟨5e (6h), « Limites et asymptotes » : réservé — copies 56gen51–56gen64 (chantier D : `REGROUPEMENTS["56genN"] =
+// REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen66–56gen74 (chantier E). Lignes
+// AJOUTÉES ici, un bloc par chantier.⟩

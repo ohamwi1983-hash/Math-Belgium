@@ -442,4 +442,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen48', label: "Le son : période, fréquence et longueur d'onde (56gen48)", processus: 2 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen49', label: 'Règle des douzièmes : hauteur de la marée (56gen49)', processus: 2 },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen50', label: 'Tension et courant alternatifs : lire un oscillogramme (56gen50)', processus: 3 },
+  // ⟨5e (6h), « Limites et asymptotes » (slug limites-et-asymptotes) — réservé : copies 56gen51–56gen64 (chantier D :
+  //   domaine-operations 51 ; composer-decomposer 52–55 ; limites-infinies 56 ; rationnelles-reel 57 ; rationnelles-infini 58 ;
+  //   binome-conjugue 59 ; asymptotes-cauchy 60 ; lecture-graphique 61–62 ; contexte-etude 63–64) puis nouveaux
+  //   56gen66–56gen74 (chantier E : domaine-operations 66 ; limite-reel 67 ; definition-formelle 68 ; sandwich-comparaison 69 ;
+  //   regles-calcul 70–71 ; binome-conjugue 72 ; limites-trigonometriques 73 ; asymptotes-irrationnelles 74). Une ligne par
+  //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes. Le quiz
+  //   56gen65 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
 ]

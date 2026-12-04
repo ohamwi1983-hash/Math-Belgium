@@ -190,4 +190,7 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  // « Limites et asymptotes » (squelette du 04/12/2026, slug limites-et-asymptotes) : entrée VIDE, à remplir section par
+  // section (chantier R final ; reprendre les `id` de 'limites-asymptotes' et 'fonctions-composees' de niveau5e.ts).
+  'limites-et-asymptotes': {},
 }

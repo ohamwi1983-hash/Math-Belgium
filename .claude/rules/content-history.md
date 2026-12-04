@@ -7789,3 +7789,47 @@ qui défilaient à 390 px (points 3 et 4 : contrôle hexagone, aire du segment, 
 « = ». Vérifié sur le build (iPhone 13 en dsf 3 et 1 280 px, les 11 points, tiroirs ouverts) : 0 `$` brut, 0 `[[`, 0
 `.katex-error`, 0 formule marquée `data-deborde`, `scrollWidth` = largeur, mots soulignés, bulle « aigu » = définition
 du son, 0 erreur console.
+
+## 5e (6h), Chapitre 3 — Limites et asymptotes : squelette et plan des chantiers (coordinateur C56L, 04/12/2026)
+
+Décisions du professeur (04/12/2026) : se calquer sur la 5e (4h) « Limites et asymptotes » (français simple et
+générateurs) et ajouter ce que le manuel 6h (chapitre 4 « Limites et asymptotes », p. 102–179) couvre en plus ; partie A
+« Opérations et composition » reprise de la 5e (4h) « Fonctions : rappels et compléments » (+ opérations sur les
+fonctions) ; partie formelle (adhérence, ε–δ, unicité, gauche ⁄ droite, sandwich) **complète, en douceur** (bande ε ⁄ δ en
+image, démonstrations courtes, exercices « * » facultatifs) ; **continuité HORS chapitre**. **Slug `limites-et-asymptotes`**
+(et non `limites-asymptotes`, pris par la 4h : les slugs de chapitre sont uniques sur tout le site —
+`questionsFormules/index.ts`, `ENONCES_DEMONSTRATION`, `CHAPITRES_ENONCES_VERIFIES`, `generateursPilote.ts`,
+`banquesVraiFaux.ts`… sont indexés par slug seul ; point soumis au professeur). Ids de sections tous différents de ceux
+de la 4h. Fichiers : `5e-6h/limites-et-asymptotes.ts` + `limites-et-asymptotes/partie-{operations,decouvrir,definir,
+calculer,asymptotes}.ts` (copie par plages des deux fichiers 4h, texte en français simple tel quel ; script
+`scratchpad/c56-limites/construire.mjs`, à ne plus relancer), lexique `lexiques/5e-6h/limites-et-asymptotes.ts` (copie
+filtrée des deux lexiques 4h, 71 mots, étapes remappées). **15 points** : « Opérations et composition » 1 `domaine-operations`
+(4h fonctions pt 1 + opérations, nouveau), 2 `composer-decomposer` (4h fonctions pts 2–4 par morceaux) ; « Découvrir la
+limite » 3 `limite-reel` (nouveau : suites a ∓ 1⁄10ⁿ, gauche ⁄ droite, + blocs du 4h pt 1), 4 `limites-infinies` (nouveau
++ limites de référence, parachutiste, carte de la lecture graphique) ; « Définir et encadrer » 5 `definition-formelle`,
+6 `sandwich-comparaison` (nouveaux) ; « Calculer des limites » 7 `regles-calcul` (ℝ̄, formes indéterminées, composée),
+8 `rationnelles-reel`, 9 `rationnelles-infini`, 10 `binome-conjugue` (blocs du 4h pt 1 + compléments), 11
+`limites-trigonometriques` (nouveau, avec la p. 122 : pendule, tableau 9, fig. 25–26) ; « Asymptotes » 12 `asymptotes-cauchy`
+(4h pt 2 + Cauchy), 13 `asymptotes-irrationnelles` (nouveau), 14 `lecture-graphique` (4h pt 3 + construction inverse),
+15 `contexte-etude` (4h pts 4 et 5). Textes provisoires « **Point en cours de rédaction.** » aux points 1, 3, 4, 5, 6, 7,
+11, 13 ; marqueurs `// ⟨à rédiger (R) : …⟩` (pages du manuel, valeurs recalculées), `// ⟨carte à poser⟩`,
+`// ⟨atelier à poser⟩`, `// ⟨fin-point …⟩` ; `utilise` vers `5e-6h/nombres-reels-suites#limite-suite`, `#valeur-absolue`,
+`#axiomes` et `5e-6h/fonctions-trigonometriques#tangente`, `#sinus-cosinus`. Générateurs : copies enrichies
+**56gen51–56gen65** (← 5gen1, 2, 60, 3, 4, 22, 20, 67, 64, 21, 66, 65, 23, 24, 42, ordre d'apparition ; ALIAS PROVISOIRES
+vers les applis 4h dans `registry.ts`, `CH_56_LIMITES_ASYMPTOTES`) ; partie A : sélection de cinq copies (5gen59, 61, 62,
+63, 58, 5, 39 non copiés, raisons dans le plan) ; nouveaux **56gen66–56gen74** (opérations sur les fonctions ; suites et
+tableaux ; trouver δ pour ε ; sandwich ; ℝ̄ et formes indéterminées ; composée ; paramètre r ; sin x ⁄ x ; irrationnelles).
+Ateliers : 10 de la 4h « Limites » + 5 de la 4h « Fonctions » posés par la copie ; nouveaux `suites-approchent-widget`,
+`bande-epsilon-delta-widget`, `gendarmes-widget`, `sinus-tangente-cercle-widget`, `calculatrice-piege-widget` (+
+`operations-courbes-widget` à valider). Pas encore dans `chapitresFonctionnels.ts` (ligne commentée) ni déclaré en
+français simple. Réservations commentées : `generateursPilote.ts`, `evaluationAdapterRegistry.ts`, `evaluationPayload.ts`
+(union, `QUIZ_THEMES_EVALUATION_PILOTE`, `ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION`), `banquesVraiFaux.ts`,
+`regroupementsPapier.ts` ; entrée vide de `questionsFormules/niveau5e6h.ts` ; thème vide `limites-formelles` de
+`vocabulaire-cours.json`. **Erreurs du manuel relevées** (recalculées, `scratchpad/c56-limites/calculs.py`) : synth. 6
+tableau x < 1 de (2x − 5) ⁄ (x − 1)² terminé par « +∞ » (c'est −∞) ; déf. 4.8 « ∃x ∈ dom f » (→ ∃x ∈ A) ; déf. 4.17
+« ]← ; a[ » ; th. 4.21 « g(x ≤ f(x » ; synth. 22 ex. 3 « 2 ⁄ 0⁺ » (numérateur 1 + √2) et forme « 0⁄0 » en −1 alors que le
+numérateur vaut −1 + √2 ≠ 0 ; synth. 23 limites prises avant de savoir qu'elles existent (écrire le sandwich) et renvoi
+« chap. 3 » ; ex. 17 série 5 a √(1 + 7⁄x²) au lieu de √(1 − 7⁄(4x²)) ; ex. 22 d (2e AV implicite) ; ex. 23 e (AV x = 3,
+limites en 2) ; deux « fig. 23 » p. 120. Analyse croisée, enrichissement de chaque copie, écrans des nouveaux,
+chantiers R1–R4 + R5, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-limites/plan.md` (brief :
+`brief-commun.md`). Build : 28 pages pré-rendues, 27 liens de chapitres sur l'accueil.

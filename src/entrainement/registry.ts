@@ -54,6 +54,7 @@ const CH_5E_DERIVEES_APPLICATIONS: ChapitreInfo = { chantier: '5e-4h', chapitreS
 // l'infrastructure partagée (composants communs, `5e-4h/ui5e` générique, utilitaires) est IMPORTÉE.
 export const CH_56_NOMBRES_REELS_SUITES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'nombres-reels-suites', chapitreTitle: 'Nombres réels et suites' }
 export const CH_56_FONCTIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'fonctions-trigonometriques', chapitreTitle: 'Fonctions trigonométriques' }
+export const CH_56_LIMITES_ASYMPTOTES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'limites-et-asymptotes', chapitreTitle: 'Limites et asymptotes' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -556,4 +557,30 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen48': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen48').then((m) => ({ default: m.App56gen48 }))),
   '56gen49': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen49').then((m) => ({ default: m.App56gen49 }))),
   '56gen50': entree(CH_56_FONCTIONS_TRIGO, () => import('./5e-6h/App56gen50').then((m) => ({ default: m.App56gen50 }))),
+  // --- 5e (6h), « Limites et asymptotes » (squelette du coordinateur C56L, 04/12/2026) ---
+  // Copies enrichies 56gen51–56gen65 (chantier D) : ALIAS PROVISOIRES vers les applis 5e (4h) d'origine, pour que les
+  // cartes du chapitre s'ouvrent dès maintenant. Le chantier D remplace CHAQUE ligne par sa copie
+  // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
+  // 56gen51 ← 5gen1, 56gen52 ← 5gen2, … (plan : .claude/rules/content-history.md, « 5e (6h), Limites et asymptotes »).
+  '56gen51': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen1').then((m) => ({ default: m.App5gen1 }))), // ⟨alias provisoire : copie 5gen1⟩
+  '56gen52': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen2').then((m) => ({ default: m.App5gen2 }))), // ⟨alias provisoire : copie 5gen2⟩
+  '56gen53': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen60').then((m) => ({ default: m.App5gen60 }))), // ⟨alias provisoire : copie 5gen60⟩
+  '56gen54': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen3').then((m) => ({ default: m.App5gen3 }))), // ⟨alias provisoire : copie 5gen3⟩
+  '56gen55': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen4').then((m) => ({ default: m.App5gen4 }))), // ⟨alias provisoire : copie 5gen4⟩
+  '56gen56': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen22').then((m) => ({ default: m.App5gen22 }))), // ⟨alias provisoire : copie 5gen22⟩
+  '56gen57': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen20').then((m) => ({ default: m.App5gen20 }))), // ⟨alias provisoire : copie 5gen20⟩
+  '56gen58': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen67').then((m) => ({ default: m.App5gen67 }))), // ⟨alias provisoire : copie 5gen67⟩
+  '56gen59': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen64').then((m) => ({ default: m.App5gen64 }))), // ⟨alias provisoire : copie 5gen64⟩
+  '56gen60': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen21').then((m) => ({ default: m.App5gen21 }))), // ⟨alias provisoire : copie 5gen21⟩
+  '56gen61': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen66').then((m) => ({ default: m.App5gen66 }))), // ⟨alias provisoire : copie 5gen66⟩
+  '56gen62': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen65').then((m) => ({ default: m.App5gen65 }))), // ⟨alias provisoire : copie 5gen65⟩
+  '56gen63': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen23').then((m) => ({ default: m.App5gen23 }))), // ⟨alias provisoire : copie 5gen23⟩
+  '56gen64': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen24').then((m) => ({ default: m.App5gen24 }))), // ⟨alias provisoire : copie 5gen24⟩
+  '56gen65': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen42').then((m) => ({ default: m.App5gen42 }))), // ⟨alias provisoire : copie 5gen42⟩
+  // Nouveaux générateurs 56gen66–56gen74 (chantier E) : une ligne chacun, à AJOUTER ici dans l'ordre, quand l'appli existe
+  // (`entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56genN')…)`). Réservés : 56gen66 opérations sur les
+  // fonctions (domaine et zéros) ; 56gen67 limite en un réel par suites et tableaux ; 56gen68 trouver δ pour un ε donné ;
+  // 56gen69 théorème du sandwich ; 56gen70 opérations dans ℝ̄ et formes indéterminées ; 56gen71 limite d'une composée ;
+  // 56gen72 discussion selon un paramètre r ; 56gen73 sin x ⁄ x et limites trigonométriques ; 56gen74 asymptotes d'une
+  // fonction irrationnelle.
 }

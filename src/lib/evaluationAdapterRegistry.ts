@@ -868,6 +868,10 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen48'] = versionPapier(adaptateur56gen48) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen49'] = versionPapier(adaptateur56gen49) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen50'] = versionPapier(adaptateur56gen50) as unknown as AdaptateurFeuilleExercices<never>
 
+// ⟨5e (6h) — « Limites et asymptotes » : réservé aux adaptateurs 56gen51–56gen64 (copies, chantier D ; le quiz 56gen65
+//   n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`) puis 56gen66–56gen74 (nouveaux,
+//   chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un bloc par chantier.⟩
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

@@ -25,6 +25,7 @@ import { lieuxGeometriques } from './chapters/6e-6h/lieux-geometriques'
 import { coniques } from './chapters/6e-6h/coniques'
 import { nombresReelsSuites } from './chapters/5e-6h/nombres-reels-suites'
 import { fonctionsTrigonometriques } from './chapters/5e-6h/fonctions-trigonometriques'
+import { limitesEtAsymptotes } from './chapters/5e-6h/limites-et-asymptotes'
 
 export interface LevelEntry {
   slug: string
@@ -39,7 +40,7 @@ export interface LevelEntry {
 export const LEVELS: LevelEntry[] = [
   { slug: '4e', label: '4e', chapters: [fonctionSecondDegre, equationsInequationsSecondDegre, caracteristiquesFonctionsReference, statistiqueDescriptive, cercleTrigonometriqueTriangles, calculVectoriel, geometrieAnalytiquePlane, geometrieDansEspace] },
   { slug: '5e-4h', label: '5e (4h)', chapters: [fonctionsComposees, trigonometrie, suites, limitesAsymptotes, deriveesApplications, statistiqueDeuxVariables] },
-  { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques] },
+  { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, limitesEtAsymptotes] },
   { slug: '6e-6h', label: '6e (6h)', chapters: [fonctionsReciproquesCyclometriques, fonctionsExponentielles, fonctionsLogarithmes, primitivesIntegrales, nombresComplexes, probabilites, analyseCombinatoire, variablesAleatoires, lieuxGeometriques, coniques] },
 ]
 
