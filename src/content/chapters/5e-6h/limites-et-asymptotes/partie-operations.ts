@@ -433,15 +433,16 @@ export const sectionsOperations: ChapterSection[] = [
           xMin: -2.5,
           xMax: 2.5,
           xTicks: [-2, -1, 1, 2],
-          yTicks: [-1, 1, 2, 4, 6],
+          yTicks: [4, 6],
           fixedYRange: { min: -2, max: 7 },
           points: [
             { x: 0, y: -1, label: '(0 ; −1)', tone: 'bad', labelPos: 'right' },
-            { x: 0, y: 2, label: '(0 ; 2)', tone: 'good', labelPos: 'above' },
+            { x: 0, y: 2, label: '', tone: 'good' },
             { x: 0, y: 1, label: '(0 ; 1)', tone: 'accent', labelPos: 'right' },
           ],
           textLabels: [
             { x: -2.2, y: 4.6, text: 'f', tone: 'faint', anchor: 'middle' },
+            { x: -0.7, y: 2.7, text: '(0 ; 2)', tone: 'good', anchor: 'middle' },
             { x: 2.3, y: 2.3, text: 'g', tone: 'good', anchor: 'middle' },
             { x: 1.75, y: 5.6, text: 'f + g', tone: 'accent', anchor: 'end' },
           ],
@@ -580,7 +581,7 @@ export const sectionsOperations: ChapterSection[] = [
           '$28$ UM. On note $x$ le nombre de sièges fabriqués et vendus en un mois.',
         steps: [
           { tag: 'coût total et recette', text: '$C(x) = 12{,}5x + 4\\,030$ et $R(x) = 28x$' },
-          { tag: 'profit : une différence de deux fonctions', text: '$P(x) = R(x) - C(x) = 15{,}5x - 4\\,030$' },
+          { tag: 'profit : une différence de deux fonctions', text: '$P(x) = R(x) - C(x)$ $= 15{,}5x - 4\\,030$' },
           {
             tag: 'coût moyen d’un siège : un quotient',
             text: '$M(x) = \\dfrac{C(x)}{x} = 12{,}5 + \\dfrac{4\\,030}{x}$, défini pour $x > 0$',
@@ -637,65 +638,69 @@ export const sectionsOperations: ChapterSection[] = [
           'il descend en dessous. La courbe ondule donc autour de la droite $y = x$.',
       },
       {
-        kind: 'illustrationGroup',
-        items: [
-          {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x: number) => x, tone: 'faint' },
-              { fn: (x: number) => Math.sin(x), tone: 'good' },
-              { fn: (x: number) => x + Math.sin(x), tone: 'accent' },
-            ],
-            xMin: -2 * Math.PI,
-            xMax: 2 * Math.PI,
-            xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
-            xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
-            yTicks: [-6, -3, 3, 6],
-            fixedYRange: { min: -7.5, max: 7.5 },
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
-            caption:
-              '$h(x) = x + \\sin x$ (en couleur) ondule autour de $y = x$ (en gris). Elle touche la droite là où $\\sin x = 0$.',
-          },
-          {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x: number) => x, tone: 'faint' },
-              { fn: (x: number) => -x, tone: 'faint' },
-              { fn: (x: number) => x * Math.sin(x), tone: 'accent' },
-            ],
-            xMin: -2 * Math.PI,
-            xMax: 2 * Math.PI,
-            xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
-            xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
-            yTicks: [-6, -3, 3, 6],
-            fixedYRange: { min: -7.5, max: 7.5 },
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
-            caption:
-              '$i(x) = x \\sin x$ : comme $-1 \\le \\sin x \\le 1$, la courbe reste entre les droites $y = x$ et ' +
-              '$y = -x$ (en gris). Elle s\'annule en $0$, $\\pm\\pi$, $\\pm 2\\pi$.',
-          },
-          {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x: number) => Math.sin(x), tone: 'faint' },
-              { fn: (x: number) => (Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x), tone: 'accent' },
-            ],
-            xMin: -2 * Math.PI,
-            xMax: 2 * Math.PI,
-            xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
-            xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
-            yTicks: [-1, 1],
-            fixedYRange: { min: -1.4, max: 1.4 },
-            points: [{ x: 0, y: 1, label: '', tone: 'accent', style: 'open' }],
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
-            caption:
-              '$j(x) = \\dfrac{\\sin x}{x}$ n\'est pas définie en $0$ : rond vide. Près de $0$, ses valeurs se ' +
-              'rapprochent de $1$. Plus loin, elle s\'aplatit vers $0$.',
-          },
-        ],
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x, tone: 'faint' },
+            { fn: (x: number) => Math.sin(x), tone: 'good' },
+            { fn: (x: number) => x + Math.sin(x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-6, -3, 3, 6],
+          fixedYRange: { min: -7.5, max: 7.5 },
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$h(x) = x + \\sin x$ (en couleur) ondule autour de $y = x$ (en gris) ; $\\sin x$ est en vert. Elle touche la droite là où $\\sin x = 0$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x, tone: 'faint' },
+            { fn: (x: number) => -x, tone: 'faint' },
+            { fn: (x: number) => x * Math.sin(x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-6, -3, 3, 6],
+          fixedYRange: { min: -7.5, max: 7.5 },
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$i(x) = x \\sin x$ : comme $-1 \\le \\sin x \\le 1$, la courbe reste entre les droites $y = x$ et ' +
+            '$y = -x$ (en gris). Elle s\'annule en $0$, $\\pm\\pi$, $\\pm 2\\pi$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => Math.sin(x), tone: 'faint' },
+            { fn: (x: number) => (Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-1, 1],
+          fixedYRange: { min: -1.4, max: 1.4 },
+          points: [{ x: 0, y: 1, label: '', tone: 'accent', style: 'open' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$j(x) = \\dfrac{\\sin x}{x}$ n\'est pas définie en $0$ : rond vide. Près de $0$, ses valeurs se ' +
+            'rapprochent de $1$. Plus loin, elle s\'aplatit vers $0$.',
+        },
       },
       {
         kind: 'para',

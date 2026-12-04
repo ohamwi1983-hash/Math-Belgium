@@ -7855,7 +7855,10 @@ calculette (expl. 3, √(2 · 5,34 − 1) ≈ 3,11) ; sin²(3x − 1) en trois �
 [0 ; +∞[ « à écrire avec la formule ») + `piege` √(x²) = |x| (renvoi au point 10) ; ex. 15 h ∘ g ∘ f = √(2⁄(x + 4)) sur
 ]−4 ; +∞[ ; ex. 16 : f(g(0)) n'existe pas si g n'est pas définie en 0. `essentiel` (3e phrase = domaine d'une
 composée), carte « quelle question te poser » remplacée par x² ⁄ √x. Synthèse : 3 puces (au lieu de 5, sans
-l'associativité retirée du point) ; formulaire : groupe « Opérations sur les fonctions ». Nombres recalculés
+l'associativité retirée du point) ; formulaire : groupe « Opérations sur les fonctions ». Formules longues coupées en
+plusieurs `$…$` (blocs copiés de la 4h compris : 9 formules qui défilaient à 390 px) : 0 `.math-inline[data-deborde]`
+dans les points 1–2 à 390 et 1 280 px, tiroirs ouverts ; figures en blocs `illustration` séparés (en `illustrationGroup`,
+elles étaient trop petites pour lire les étiquettes). Nombres recalculés
 (`scratchpad/c56-limites/R1/verif.py`). Nouveaux badges ⁄ labels d'exemples à reprendre dans `ENONCES_DEMONSTRATION`
 (R5) : « Exemple résolu — domaines et zéros de f + g, f · g et f ⁄ g », « coûts, recettes, profits », « deux prix en
 chaîne », « composer pour répondre : la pression double », « trois étages, avec un sinus », « les deux ordres, deux
