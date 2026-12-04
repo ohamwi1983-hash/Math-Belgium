@@ -66,9 +66,9 @@ export const limitesEtAsymptotes: ChapterContent = {
       title: 'Quiz vrai ou faux — tout le chapitre',
       generatorId: '56gen65',
       description: [
-        'Affirmations sur le domaine, les opérations et la composition, les limites en un réel et à l’infini, ' +
-          'la définition avec ε et δ, le sandwich, les formes indéterminées, les limites trigonométriques et les ' +
-          'asymptotes. Choisis un thème, réponds vrai ou faux : la justification est toujours révélée.',
+        'Affirmations sur les opérations et la composition, les limites, la définition avec ε et δ, le sandwich et les calculs de limites. ' +
+          'Aussi : limites trigonométriques, asymptotes et fonctions irrationnelles. Choisis un thème et réponds vrai ou faux. ' +
+          'La justification est toujours affichée après ta réponse.',
       ],
       chantier: '5e-6h',
       whereLabel: '5e (6h) → « 65. Limites et asymptotes — quiz vrai/faux »',

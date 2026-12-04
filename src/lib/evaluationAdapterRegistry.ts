@@ -872,6 +872,21 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen50'] = versionPapier(adaptateur56gen50) as 
 //   n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`) puis 56gen66–56gen74 (nouveaux,
 //   chantier E), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS ici, un bloc par chantier.⟩
 
+/** 5e (6h) — « Limites et asymptotes » : copies enrichies 56gen59–56gen64 (chantier D2, 04/12/2026). */
+import { adaptateurEvaluationLimitesConjuguee as adaptateur56gen59 } from '../entrainement/5e-6h/generateurs56/limitesConjuguee/exportEvaluation'
+import { adaptateurEvaluationAsymptoteOblique as adaptateur56gen60 } from '../entrainement/5e-6h/generateurs56/asymptoteOblique/exportEvaluation'
+import { adaptateurEvaluationTableauLimites as adaptateur56gen61 } from '../entrainement/5e-6h/generateurs56/tableauLimitesGraphique/exportEvaluation'
+import { adaptateurEvaluationFonctionAsymptotes as adaptateur56gen62 } from '../entrainement/5e-6h/generateurs56/fonctionAsymptotes/exportEvaluation'
+import { adaptateurEvaluationLimitesContexte as adaptateur56gen63 } from '../entrainement/5e-6h/generateurs56/limitesContexte/exportEvaluation'
+import { adaptateurEvaluationEtudeComplete as adaptateur56gen64 } from '../entrainement/5e-6h/generateurs56/etudeComplete/exportEvaluation'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen59'] = versionPapier(adaptateur56gen59) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen60'] = versionPapier(adaptateur56gen60) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen61'] = versionPapier(adaptateur56gen61) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen62'] = versionPapier(adaptateur56gen62) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen63'] = versionPapier(adaptateur56gen63) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen64'] = versionPapier(adaptateur56gen64) as unknown as AdaptateurFeuilleExercices<never>
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

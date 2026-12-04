@@ -449,4 +449,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   regles-calcul 70–71 ; binome-conjugue 72 ; limites-trigonometriques 73 ; asymptotes-irrationnelles 74). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes. Le quiz
   //   56gen65 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
+  // 5e (6h), « Limites et asymptotes » : copies enrichies 56gen59–56gen64 (chantier D2, 04/12/2026).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'binome-conjugue', generatorId: '56gen59', label: 'Limites avec racines carrées : expression conjuguée (56gen59)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-cauchy', generatorId: '56gen60', label: 'Asymptote oblique : division ou formules de Cauchy (56gen60)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen61', label: 'Du tableau de limites au graphique (56gen61)', processus: 1 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen62', label: 'Retrouver une fonction à partir de ses asymptotes (56gen62)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', generatorId: '56gen63', label: 'Limites en contexte (56gen63)', processus: 3 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', generatorId: '56gen64', label: "Étude complète d'une fonction rationnelle (56gen64)", processus: 2 },
 ]
