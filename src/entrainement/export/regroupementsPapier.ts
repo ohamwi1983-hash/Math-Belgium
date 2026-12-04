@@ -1329,9 +1329,6 @@ REGROUPEMENTS["56gen47"] = {
   ],
 };
 
-// ⟨5e (6h), « Limites et asymptotes » : réservé — copies 56gen51–56gen64 (chantier D : `REGROUPEMENTS["56genN"] =
-// REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen66–56gen74 (chantier E). Lignes
-// AJOUTÉES ici, un bloc par chantier.⟩
 // 5e (6h), « Limites et asymptotes », copies 56gen51–56gen58 (chantier D1, 04/12/2026) : énoncés d'origine inchangés,
 // regroupements de la 4h (56gen58 ← 5gen67 n'en a pas).
 REGROUPEMENTS["56gen51"] = REGROUPEMENTS["5gen1"];

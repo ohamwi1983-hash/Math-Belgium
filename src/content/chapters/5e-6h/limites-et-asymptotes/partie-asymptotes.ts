@@ -3,14 +3,12 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 /**
  * 5e (6h) — Limites et asymptotes, partie « Asymptotes » (points 12 à 16 ; l'ancien point 15 a été découpé en deux
  * points 15 « En contexte » et 16 « Étude complète », réponse du professeur du 04/12/2026).
- * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
- * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
- * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
- * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
- * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
+ * Partie de base copiée des chapitres 5e (4h) « Limites et asymptotes » et « Fonctions : rappels et compléments »
+ * (texte en français simple, exemples et figures), complétée d'après le manuel 6h (chapitre « Limites et
+ * asymptotes », p. 102–179). Décisions du professeur (04/12/2026) : partie formelle complète « en douceur » ;
+ * continuité HORS de ce chapitre ; asymptote oblique notée y = mx + p. Cartes : générateurs 56gen51–56gen74
+ * (`entrainement/registry.ts`). En français simple (mots du cours : `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`).
+ * Historique : `.claude/rules/content-history.md`, section C56L.
  */
 
 export const sectionsAsymptotes: ChapterSection[] = [
@@ -505,7 +503,6 @@ export const sectionsAsymptotes: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 60. Asymptote oblique »',
       },
-      // ⟨fin-point asymptotes-cauchy⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -757,11 +754,10 @@ export const sectionsAsymptotes: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 74. Asymptotes d’une fonction irrationnelle »',
       },
-      // ⟨fin-point asymptotes-irrationnelles⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
-  // Point 14 — point 3 de la 4h « Lecture graphique », COPIÉ (sa carte 5gen22 est au point 4 ; 5gen66 → 56gen61) + les
+  // Point 14 — point 3 de la 4h « Lecture graphique », COPIÉ (cartes 5gen22 → 56gen56 et 5gen66 → 56gen61) + les
   // blocs « construction inverse » du point 5 de la 4h (carte 5gen65 → 56gen62). Manuel : exercices 4, 19 série 1,
   // 22, 23 p. 161–175.
   {
@@ -1416,14 +1412,12 @@ export const sectionsAsymptotes: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 62. Retrouver une fonction à partir de ses asymptotes »',
       },
-      // ⟨fin-point lecture-graphique⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
   // Point 15 — point 4 de la 4h « Limites en contexte » COPIÉ (carte 5gen23 → 56gen63) + contextes du manuel
-  // (exercices 25 à 29 p. 176–179). Réponse du professeur (04/12/2026, § 7 point 6) : l'ancien point 15 « Limites en
-  // contexte et étude complète » est DÉCOUPÉ en deux — ce point 15 « En contexte » (id `contexte-etude` gardé, pour ne
-  // pas casser les renvois des autres chantiers) et le point 16 « Étude complète » (`etude-fonction`, ci-dessous).
+  // (exercices 25 à 29 p. 176–179). Décision du professeur (04/12/2026) : « En contexte » et « Étude complète » sont
+  // deux points distincts, 15 (`contexte-etude`) et 16 (`etude-fonction`, ci-dessous).
   {
     id: 'contexte-etude',
     number: 15,
@@ -1808,7 +1802,6 @@ export const sectionsAsymptotes: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 63. Limites et asymptotes en contexte »',
       },
-      // ⟨fin-point contexte-etude⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -2257,9 +2250,6 @@ export const sectionsAsymptotes: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 64. Étude complète »',
       },
-      // (Atelier de ce point déjà posé par la copie : `recoupement-widget` ; ceux du point 15 : `cuve-eau-salee-widget`,
-      //  `plancher-plafond-widget`.)
-      // ⟨fin-point etude-fonction⟩
     ],
   },
 ]

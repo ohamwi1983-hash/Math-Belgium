@@ -820,5 +820,22 @@
     { "mot": "heure-marée", "formes": ["heures-marées"] },
     { "mot": "règle des douzièmes" }
   ],
-  "limites-formelles": []
+  "limites-formelles": [
+    { "mot": "suite qui tend vers", "formes": ["suites qui tendent vers"] },
+    { "mot": "adhérent", "formes": ["adhérents", "adhère", "adhèrent", "adhérer", "adhérence"] },
+    { "mot": "majoré", "formes": ["majorée", "majorés", "majorer"] },
+    { "mot": "minoré", "formes": ["minorée", "minorés", "minorer"] },
+    { "mot": "quantificateur", "formes": ["quantificateurs"] },
+    { "mot": "droite achevée" },
+    { "mot": "unicité" },
+    { "mot": "encadrement", "formes": ["encadrements", "encadrer"] },
+    { "mot": "voisinage", "formes": ["voisinages"] },
+    { "mot": "théorème du sandwich", "formes": ["théorème des gendarmes", "théorème de l'étau"] },
+    { "mot": "théorème de comparaison" },
+    { "mot": "coïncider", "formes": ["coïncident"] },
+    { "mot": "paramètre", "formes": ["paramètres"] },
+    { "mot": "racine cubique", "formes": ["racines cubiques"] },
+    { "mot": "formules de Cauchy", "formes": ["formule de Cauchy"] },
+    { "mot": "fonction irrationnelle", "formes": ["fonctions irrationnelles"] }
+  ]
 }

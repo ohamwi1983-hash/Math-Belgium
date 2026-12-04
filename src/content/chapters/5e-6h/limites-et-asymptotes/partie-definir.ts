@@ -3,15 +3,13 @@ import { branche, morceauxOscillants, type CourbeTracee } from './partie-decouvr
 
 /**
  * 5e (6h) — Limites et asymptotes, partie « Définir et encadrer » (points 5 et 6).
- * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
- * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
- * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
- * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
- * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
- * Rédaction des points 5 et 6 : chantier R2 (04/12/2026). Définition de la limite = définition B du manuel
+ * Partie de base copiée des chapitres 5e (4h) « Limites et asymptotes » et « Fonctions : rappels et compléments »
+ * (texte en français simple, exemples et figures), complétée d'après le manuel 6h (chapitre « Limites et
+ * asymptotes », p. 102–179). Décisions du professeur (04/12/2026) : partie formelle complète « en douceur » ;
+ * continuité HORS de ce chapitre ; asymptote oblique notée y = mx + p. Cartes : générateurs 56gen51–56gen74
+ * (`entrainement/registry.ts`). En français simple (mots du cours : `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`).
+ * Historique : `.claude/rules/content-history.md`, section C56L.
+ * Définition de la limite = définition B du manuel
  * (|x − a| < δ pour tout x du domaine, a compris s'il en fait partie), comme les synthèses 10 et 12 ; la définition A
  * (0 < |x − a| < δ, Weierstrass) n'apparaît que dans « Pour aller plus loin ». Nombres recalculés :
  * `scratchpad/c56-limites/R2/calc-r2.py`. Erreurs du manuel non recopiées : déf. 4.8 « ∃x ∈ dom f » (→ ∃x ∈ A),
@@ -687,7 +685,6 @@ export const sectionsDefinir: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 68. Définition ε–δ : trouver δ pour un ε donné »',
       },
-      // ⟨fin-point definition-formelle⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -900,7 +897,7 @@ export const sectionsDefinir: ChapterSection[] = [
       { kind: 'subheading', text: 'Comparer pour une limite infinie' },
       {
         kind: 'para',
-        text: R`Une fonction qui reste au-dessus d'une autre, quand celle-ci monte sans fin, monte aussi sans fin. Pour une limite infinie, une seule fonction de comparaison suffit.`,
+        text: R`Une fonction qui reste au-dessus d'une autre, quand celle-ci monte sans fin, monte aussi sans fin. C'est le **théorème de comparaison**. Pour une limite infinie, une seule fonction de comparaison suffit.`,
       },
       {
         kind: 'definition',
@@ -961,7 +958,6 @@ export const sectionsDefinir: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 69. Théorème du sandwich »',
       },
-      // ⟨fin-point sandwich-comparaison⟩
     ],
   },
 ]

@@ -1,14 +1,13 @@
 import type { MotDuCours } from '../../types'
 
 /**
- * « Mots du cours » du chapitre 5e (6h) « Limites et asymptotes » — COPIE FILTRÉE des lexiques 5e (4h) « Limites et
- * asymptotes » et « Fonctions : rappels et compléments » (squelette du coordinateur C56L, 04/12/2026) : mots des
- * contextes non repris retirés, doublons fusionnés (définition du lexique des limites gardée), `etape` remappée sur
- * les points du chapitre 6h. À COMPLÉTER par le chantier de rédaction final (adhérent, epsilon, delta, unicité,
- * encadrement, voisinage, théorème du sandwich, droite achevée, fonction irrationnelle, formules de Cauchy, somme ⁄
- * produit ⁄ quotient de fonctions, suite qui tend vers…) et à relire (définitions écrites pour la 4h ; « quotient »
- * a deux sens), avant la déclaration en français simple. Voir `.claude/rules/content-authoring.md`, « Français simple
- * et mots du cours ».
+ * « Mots du cours » du chapitre 5e (6h) « Limites et asymptotes ». Base : lexiques 5e (4h) « Limites et asymptotes »
+ * et « Fonctions : rappels et compléments » (définitions relues pour la 6h ; asymptote oblique notée y = mx + p),
+ * complétés par les mots nouveaux du manuel 6h : opérations sur les fonctions, suites, définition avec ε et δ
+ * (adhérent, majoré, quantificateur, droite achevée, unicité), sandwich et comparaison, formules de Cauchy, fonctions
+ * irrationnelles… Rangés par point (`etape` = point où le mot est expliqué). « Quotient » couvre ses deux sens (une
+ * division, un quotient de fonctions) ; « unicité » (liste noire) n'est gardé qu'ici, expliqué au point 5.
+ * Voir `.claude/rules/content-authoring.md`, « Français simple et mots du cours ».
  */
 export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
   // Point 1 : domaine-operations
@@ -66,7 +65,6 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Le signe de $\\dfrac{2x-4}{x^2+2x+5}$ : négatif avant 2, positif après.',
     etape: 'domaine-operations',
   },
-  // Point 3 : lecture graphique,
   {
     mot: 'condition d\'existence',
     formes: ['conditions d\'existence'],
@@ -131,13 +129,34 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Les zéros de $x^2-5x+6$ sont 2 et 3.',
     etape: 'domaine-operations',
   },
+  {
+    mot: 'somme de deux fonctions',
+    formes: ['somme des deux fonctions', 'produit de deux fonctions', 'produit des deux fonctions', 'quotient de deux fonctions', 'quotient des deux fonctions'],
+    definition: 'La fonction f + g, qui additionne les images : (f + g)(x) = f(x) + g(x). Le produit f · g et le quotient f ⁄ g se définissent de la même façon.',
+    exemple: 'Avec $f(x)=x^2-1$ et $g(x)=1+\\sqrt{x+1}$ : $(f+g)(0)=-1+2=1$.',
+    etape: 'domaine-operations',
+  },
+  {
+    mot: 'coût moyen',
+    formes: ['coûts moyens'],
+    definition: 'Le coût total divisé par le nombre d\'objets produits : ce que coûte un objet, en moyenne.',
+    exemple: '$M(x)=12{,}5+\\dfrac{4\\,030}{x}$ : pour 260 sièges, 28 UM par siège.',
+    etape: 'domaine-operations',
+  },
+  {
+    mot: 'seuil de rentabilité',
+    formes: ['seuils de rentabilité'],
+    definition: 'Le nombre d\'objets à partir duquel le profit devient positif.',
+    exemple: 'Avec un profit $P(x)=15{,}5x-4\\,030$, le seuil de rentabilité est de 260 objets.',
+    etape: 'domaine-operations',
+  },
   // Point 2 : composer-decomposer
   {
     mot: 'abscisse',
     formes: ['abscisses'],
     definition: 'La première coordonnée d\'un point : sa position sur l\'axe horizontal (x).',
     exemple: 'Le point $(2\\,;5)$ a pour abscisse 2.',
-    etape: 'composer-decomposer',
+    etape: 'domaine-operations',
   },
   {
     mot: 'ordonnée',
@@ -146,10 +165,9 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Le point $(2\\,;5)$ a pour ordonnée 5.',
     etape: 'composer-decomposer',
   },
-  // Point 2 : asymptote oblique,
   {
     mot: 'pente',
-    definition: 'L\'inclinaison d\'une droite : le nombre a dans y = ax + b.',
+    definition: 'L\'inclinaison d\'une droite : le nombre m dans y = mx + p.',
     exemple: 'La droite $y=2x+15$ a une pente de 2.',
     etape: 'composer-decomposer',
   },
@@ -157,7 +175,7 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     mot: 'image',
     definition: 'La valeur f(x) que la fonction donne pour un x.',
     exemple: 'Pour $P(x)=5+\\dfrac{3}{x+2}$, l\'image de 0 est 6,5.',
-    etape: 'composer-decomposer',
+    etape: 'domaine-operations',
   },
   {
     mot: 'composer',
@@ -224,14 +242,6 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     etape: 'composer-decomposer',
   },
   {
-    mot: 'translation',
-    formes: ['translations'],
-    definition: 'Un glissement d\'une courbe, sans la tourner ni la déformer.',
-    exemple: '$g(x) = x - 1$ fait glisser toutes les valeurs de 1 vers le bas.',
-    etape: 'composer-decomposer',
-  },
-  // Point 3 : composer à partir des expressions,
-  {
     mot: 'substituer',
     formes: ['substitution', 'substitue', 'substituant'],
     definition: 'Remplacer une lettre par une expression.',
@@ -245,13 +255,6 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     etape: 'composer-decomposer',
   },
   {
-    mot: 'commutative',
-    definition: 'Une opération est commutative si l\'ordre ne compte pas. La composition ne l\'est pas.',
-    exemple: '$f\\circ g \\ne g\\circ f$ en général.',
-    etape: 'composer-decomposer',
-  },
-  // Point 4 : lecture graphique,
-  {
     mot: 'reporter',
     formes: ['reporte', 'reportée', 'reporté', 'report'],
     definition: 'Prendre une valeur lue sur un axe et la placer sur un autre axe.',
@@ -264,7 +267,6 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Si $f(a)$ tombe hors de la portion tracée de $C_g$, on ne peut pas lire $g(f(a))$.',
     etape: 'composer-decomposer',
   },
-  // Point 5 : fonctions en contexte,
   // Point 3 : limite-reel
   {
     mot: 'fonction rationnelle',
@@ -315,6 +317,20 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Limite à gauche 5, limite à droite −1 : la courbe fait un saut en x = 2.',
     etape: 'limite-reel',
   },
+  {
+    mot: 'fonction de référence',
+    formes: ['fonctions de référence'],
+    definition: 'Une fonction simple à connaître par cœur, comme x², 1 ⁄ x ou √x.',
+    exemple: 'Près de 0, $\\dfrac{1}{x^2}$ tend vers $+\\infty$ des deux côtés.',
+    etape: 'limite-reel',
+  },
+  {
+    mot: 'suite qui tend vers',
+    formes: ['suites qui tendent vers', 'suite qui tend', 'suites qui tendent'],
+    definition: 'Une liste de nombres qui se rapprochent d\'un nombre, aussi près qu\'on veut.',
+    exemple: '$1{,}9$ ; $1{,}99$ ; $1{,}999$… est une suite qui tend vers 2, par la gauche.',
+    etape: 'limite-reel',
+  },
   // Point 4 : limites-infinies
   {
     mot: 'limite de référence',
@@ -336,6 +352,99 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     definition: 'Une droite horizontale y = b dont la courbe se rapproche tout à gauche ou tout à droite.',
     exemple: 'La vitesse du parachutiste a l\'asymptote horizontale y = 200 km/h.',
     etape: 'limites-infinies',
+  },
+  // Points 5 et 6 : definition-formelle, sandwich-comparaison
+  {
+    mot: 'adhérent',
+    formes: ['adhérents', 'adhère', 'adhèrent', 'adhérer', 'adhérence', 'réel adhérent', 'réels adhérents'],
+    definition: 'Un réel a est adhérent à un ensemble A si on trouve des éléments de A aussi près de a qu\'on veut. On dit aussi que a adhère à A.',
+    exemple: '$2$ adhère à $]2\\,;5]$ : il n\'y est pas, mais $2{,}01$, $2{,}001$… y sont.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'majoré',
+    formes: ['majorée', 'majorés', 'majorées', 'majorer', 'majore'],
+    definition: 'Un ensemble est majoré s\'il existe un réel plus grand que tous ses éléments. Majorer une expression, c\'est trouver plus grand qu\'elle.',
+    exemple: 'L\'intervalle $]3\\,;1\\,000]$ est majoré, par $1\\,000$ par exemple.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'minoré',
+    formes: ['minorée', 'minorés', 'minorées'],
+    definition: 'Un ensemble est minoré s\'il existe un réel plus petit que tous ses éléments.',
+    exemple: 'L\'intervalle $[-7\\,;+\\infty[$ est minoré, par $-7$. Il n\'est pas majoré.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'epsilon',
+    definition: 'La lettre grecque ε. Elle désigne une marge autour de la limite, aussi petite qu\'on veut.',
+    exemple: 'Avec $\\varepsilon=0{,}01$, on veut $|f(x)-b|<0{,}01$.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'delta',
+    definition: 'La lettre grecque δ. Elle désigne une distance autour de a, qu\'on cherche pour une marge ε donnée.',
+    exemple: 'Pour $2x+1$ en 1, la distance $\\delta=\\dfrac{\\varepsilon}{2}$ convient.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'êta',
+    definition: 'La lettre grecque η. Elle sert de deuxième distance quand δ est déjà pris.',
+    exemple: 'Limite d\'une composée : on trouve d\'abord $\\eta$ pour $g$, puis $\\delta$ pour $f$.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'quantificateur',
+    formes: ['quantificateurs'],
+    definition: 'Un symbole qui dit « pour combien » : ∀ se lit « pour tout », ∃ se lit « il existe ».',
+    exemple: '$(\\forall \\varepsilon > 0)\\,(\\exists \\delta > 0)$ : l\'ordre des quantificateurs compte.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'seuil',
+    formes: ['seuils'],
+    definition: 'Un nombre à dépasser. Pour une limite infinie, f(x) doit dépasser n\'importe quel seuil s.',
+    exemple: 'Pour $2+\\dfrac{1}{x}$ en $+\\infty$, le seuil $r=\\dfrac{1}{\\varepsilon}$ convient : au-delà, $f(x)$ est à moins de $\\varepsilon$ de 2.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'droite achevée',
+    definition: 'Les réels, plus les deux infinis −∞ et +∞. On la note ℝ̄.',
+    exemple: '$\\overline{\\mathbb{R}}=\\mathbb{R}\\cup\\{-\\infty\\,;+\\infty\\}$.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'unicité',
+    definition: 'Le fait qu\'il n\'y en ait qu\'un seul. Unicité de la limite : une fonction ne peut pas tendre vers deux valeurs à la fois.',
+    exemple: 'Si $f(x)$ tend vers $2$ quand $x$ tend vers $1$, elle ne tend pas aussi vers $4$.',
+    etape: 'definition-formelle',
+  },
+  {
+    mot: 'encadrement',
+    formes: ['encadrements', 'encadrer', 'encadre', 'encadrée'],
+    definition: 'Une fonction écrite entre deux autres : g(x) ≤ f(x) ≤ h(x). Encadrer f, c\'est trouver un tel g et un tel h.',
+    exemple: '$-x^2 \\le x^2\\sin\\dfrac{1}{x} \\le x^2$, pour tout $x \\neq 0$.',
+    etape: 'sandwich-comparaison',
+  },
+  {
+    mot: 'voisinage',
+    formes: ['voisinages'],
+    definition: 'Un petit intervalle ouvert autour d\'un nombre. Pour +∞, c\'est une demi-droite ]r ; +∞[.',
+    exemple: '$]0{,}9\\,;1{,}1[$ est un voisinage de 1.',
+    etape: 'sandwich-comparaison',
+  },
+  {
+    mot: 'théorème du sandwich',
+    formes: ['théorème des gendarmes', 'théorème de l\'étau', 'sandwich'],
+    definition: 'Si f est coincée entre g et h, et si g et h ont la même limite L, alors f tend aussi vers L. On l\'appelle aussi théorème des gendarmes.',
+    exemple: '$-x^2 \\le x^2\\sin\\dfrac{1}{x} \\le x^2$, et $\\pm x^2 \\to 0$ : donc $x^2\\sin\\dfrac{1}{x} \\to 0$ en 0.',
+    etape: 'sandwich-comparaison',
+  },
+  {
+    mot: 'théorème de comparaison',
+    definition: 'Si f reste au-dessus de g et si g tend vers +∞, alors f tend aussi vers +∞. Une seule fonction de comparaison suffit.',
+    exemple: '$x+\\sin x \\ge x-1$ et $x-1 \\to +\\infty$ : donc $x+\\sin x \\to +\\infty$.',
+    etape: 'sandwich-comparaison',
   },
   // Point 7 : regles-calcul
   {
@@ -378,6 +487,13 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     mot: 'racine double',
     definition: 'Une racine dont le facteur apparaît au carré. Près d\'elle, l\'expression ne change pas de signe.',
     exemple: '1 est une racine double de $(x-1)^2$.',
+    etape: 'rationnelles-reel',
+  },
+  {
+    mot: 'coïncider',
+    formes: ['coïncident', 'coïncide'],
+    definition: 'Deux fonctions coïncident sur un ensemble si elles y donnent les mêmes images.',
+    exemple: '$\\dfrac{x^2-5x+6}{x^2-3x+2}$ et $\\dfrac{x-3}{x-1}$ coïncident partout, sauf en 2.',
     etape: 'rationnelles-reel',
   },
   // Point 9 : rationnelles-infini
@@ -430,18 +546,40 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: '$|-5| = 5$ et $\\sqrt{x^2} = |x|$.',
     etape: 'binome-conjugue',
   },
+  {
+    mot: 'paramètre',
+    formes: ['paramètres'],
+    definition: 'Une lettre qui représente un nombre fixé, mais pas connu. On discute le résultat selon sa valeur.',
+    exemple: 'Pour $\\dfrac{2x-3r}{3x^2-12}$ en 2, la limite dépend du paramètre $r$.',
+    etape: 'binome-conjugue',
+  },
+  {
+    mot: 'racine cubique',
+    formes: ['racines cubiques'],
+    definition: 'Le nombre dont le cube donne le nombre de départ. Elle existe aussi pour un nombre négatif.',
+    exemple: '$\\sqrt[3]{27}=3$, car $3^3=27$.',
+    etape: 'binome-conjugue',
+  },
+  // Point 11 : limites-trigonometriques
+  {
+    mot: 'tangente',
+    formes: ['tangentes'],
+    definition: 'Une droite qui touche une courbe en un point, en suivant sa direction. C\'est aussi le nom de la fonction tan x = sin x ⁄ cos x.',
+    exemple: 'La fonction tangente a une asymptote verticale en chaque $x=\\dfrac{\\pi}{2}+k\\pi$.',
+    etape: 'limites-trigonometriques',
+  },
   // Point 12 : asymptotes-cauchy
   {
     mot: 'asymptote',
     formes: ['asymptotes'],
     definition: 'Une droite dont la courbe se rapproche de plus en plus, quand x ou f(x) part vers l\'infini.',
     exemple: 'La droite $y=x-2$ est une asymptote de $\\dfrac{x^2-3x+5}{x-1}$.',
-    etape: 'asymptotes-cauchy',
+    etape: 'limites-infinies',
   },
   {
     mot: 'asymptote oblique',
     formes: ['asymptotes obliques'],
-    definition: 'Une asymptote penchée, d\'équation y = ax + b avec a ≠ 0.',
+    definition: 'Une asymptote penchée, d\'équation y = mx + p avec m ≠ 0.',
     exemple: '$f(x)=\\dfrac{x^2-3x+5}{x-1}$ a l\'asymptote oblique $y=x-2$.',
     etape: 'asymptotes-cauchy',
   },
@@ -460,7 +598,7 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
   {
     mot: 'quotient',
     formes: ['quotients'],
-    definition: 'Le résultat d\'une division. Dans une division euclidienne, c\'est la partie à côté du reste.',
+    definition: 'Le résultat d\'une division : le quotient de A par B est A ⁄ B. Dans une division euclidienne, c\'est la partie à côté du reste.',
     exemple: 'Le quotient de $x^2-3x+5$ par $x-1$ est $x-2$.',
     etape: 'asymptotes-cauchy',
   },
@@ -470,6 +608,21 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     definition: 'Croiser son asymptote horizontale ou oblique en un point.',
     exemple: 'La courbe de $\\dfrac{x^2+x}{x^2+1}$ recoupe $y=1$ en $(1\\,;1)$.',
     etape: 'asymptotes-cauchy',
+  },
+  {
+    mot: 'formules de Cauchy',
+    formes: ['formule de Cauchy'],
+    definition: 'Deux formules pour l\'asymptote oblique y = mx + p, en +∞ ou en −∞ : m est la limite de f(x) ⁄ x. Puis p est la limite de f(x) − mx.',
+    exemple: '$f(x)=\\dfrac{3x^2}{2-x}$ : $m=-3$, puis $p=-6$ ; asymptote $y=-3x-6$.',
+    etape: 'asymptotes-cauchy',
+  },
+  // Point 13 : asymptotes-irrationnelles
+  {
+    mot: 'fonction irrationnelle',
+    formes: ['fonctions irrationnelles', 'irrationnelle', 'irrationnelles'],
+    definition: 'Une fonction où x apparaît sous une racine carrée.',
+    exemple: '$\\sqrt{x^2+4}-\\sqrt{x^2-4}$ est une fonction irrationnelle.',
+    etape: 'asymptotes-irrationnelles',
   },
   // Point 14 : lecture-graphique
   {
@@ -485,7 +638,13 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     exemple: 'Un médicament de demi-vie 4 h : 100 %, puis 50 % après 4 h, puis 25 % après 8 h.',
     etape: 'lecture-graphique',
   },
-  // Point 4 : limites en contexte,
+  {
+    mot: 'parabole',
+    formes: ['paraboles'],
+    definition: 'La courbe d\'une fonction du second degré, comme y = x².',
+    exemple: 'Le quotient $x^2+x+1$ donne une parabole, pas une droite : pas d\'asymptote oblique.',
+    etape: 'lecture-graphique',
+  },
   // Point 15 : contexte-etude
   {
     mot: 'modéliser',
@@ -513,6 +672,13 @@ export const lexiqueLimitesEtAsymptotes: MotDuCours[] = [
     mot: 'régression',
     definition: 'Une baisse : la grandeur part au-dessus de sa valeur à long terme et descend vers elle.',
     exemple: 'La population passe de 6 500 à presque 5 000 habitants.',
+    etape: 'contexte-etude',
+  },
+  {
+    mot: 'coût unitaire',
+    formes: ['coûts unitaires'],
+    definition: 'Le coût d\'une seule unité produite.',
+    exemple: '$C_u(x)=8+\\dfrac{240}{x}$ : le coût unitaire se rapproche de 8 €.',
     etape: 'contexte-etude',
   },
 ]

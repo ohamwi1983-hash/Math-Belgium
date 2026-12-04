@@ -155,8 +155,6 @@ export type IdGenerateurPilote =
   | '56gen38' | '56gen39' | '56gen40' | '56gen41'
   | '56gen43' | '56gen44' | '56gen45' | '56gen46'
   | '56gen47' | '56gen48' | '56gen49' | '56gen50'
-  // ⟨5e (6h) « Limites et asymptotes » : réservé — `| '56gen51' … | '56gen64'` (chantier D, une ligne) puis
-  //   `| '56gen66' … | '56gen74'` (chantier E, une ligne).⟩
   | '56gen51' | '56gen52' | '56gen53' | '56gen54' | '56gen55' | '56gen56' | '56gen57' | '56gen58'
   | '56gen59' | '56gen60' | '56gen61' | '56gen62' | '56gen63' | '56gen64'
   | '56gen71' | '56gen72' | '56gen73' | '56gen74'
@@ -421,8 +419,6 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'lecture-graphique', quizTheme: 'graphesSinusoides', label: '' },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'modeliser', quizTheme: 'geometrieEtModelisation', label: '' },
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', quizTheme: 'sonCourantMarees', label: '' },
-  // ⟨5e (6h), « Limites et asymptotes » (slug limites-et-asymptotes) : réservé au quiz 56gen65 (chantier D) — une ligne
-  //   par thème, reliée au point du chapitre (sections domaine-operations … contexte-etude, voir le plan).⟩
   // 5e (6h), « Limites et asymptotes » : quiz 56gen65 (chantier D2, 04/12/2026), thèmes reliés aux points du chapitre
   // (etudeComplete et piegesClassiques : sur l'id du point « Étude complète » une fois le point 15 découpé).
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'domaine-operations', quizTheme: 'operationsComposition', label: '' },
@@ -1106,10 +1102,153 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
     ],
   },
-  // ⟨réservé (chantier R final) : 'limites-et-asymptotes': { … } — énoncés par clé des exemples du chapitre 5e (6h)
-  //   « Limites et asymptotes », à partir de ceux de 'limites-asymptotes' (5e (4h)) et de 'fonctions-composees' pour les
-  //   blocs copiés (MÊME badge ⁄ label, mais ids de sections différents : domaine-operations, composer-decomposer,
-  //   limite-reel… — voir le plan), puis les exemples nouveaux ; enfin ajouter le chapitre à CHAPITRES_ENONCES_VERIFIES.⟩
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
+  // d'exemple du chapitre 5e (6h) « Limites et asymptotes » (`src/content/chapters/5e-6h/limites-et-asymptotes/
+  // partie-*.ts`). Blocs copiés de la 5e (4h) : mêmes énoncés que 'limites-asymptotes' et 'fonctions-composees'
+  // (asymptote oblique notée y = mx + p) ; exemples nouveaux : énoncés écrits par le chantier R5 (04/12/2026).
+  'limites-et-asymptotes': {
+    'domaine-operations': [
+      { cle: "domaine non borné", enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{\\sqrt{2x+6}}{x-1}$." },
+      { cle: "domaine borné, exclusion interne", enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{\\sqrt{9-x^2}}{x+1}$." },
+      { cle: "Exemple résolu — une fraction sous une racine : le tableau de signes", enonce: "Détermine le domaine de définition de $f(x) = \\sqrt{\\dfrac{x-1}{x+2}}$ à l'aide d'un tableau de signes." },
+      { cle: "racine au dénominateur — condition stricte", enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$." },
+      { cle: "Démonstration — une racine au dénominateur impose radicande > 0", enonce: "Pour $f(x) = \\dfrac{N(x)}{\\sqrt{u(x)}}$, où le numérateur $N$ est défini pour tout réel, démontre que les conditions « $u(x) \\ge 0$ » et « $\\sqrt{u(x)} \\ne 0$ » reviennent à la seule condition $u(x) > 0$." },
+      { cle: "dénominateur du second degré", enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{2x+1}{x^2-5x+6}$." },
+      { cle: "Exemple résolu — domaines et zéros de f + g, f · g et f ⁄ g", enonce: "On sait seulement que $\\operatorname{dom} f = [4\\,;\\,7]$, $\\operatorname{dom} g = [5\\,;\\,9]$, que les zéros de $f$ sont $4$ et $6$ et que ceux de $g$ sont $6$ et $7$. Détermine les domaines de $f + g$, $f \\cdot g$ et $\\dfrac{f}{g}$, puis ce que l'on peut dire de leurs zéros." },
+      { cle: "coûts, recettes, profits", enonce: "Une entreprise fabrique des sièges : $12{,}5$ UM de matière par siège, $4\\,030$ UM de coûts fixes par mois, et chaque siège se vend $28$ UM. Exprime le coût total $C(x)$, la recette $R(x)$, le profit $P(x)$ et le coût moyen $M(x)$ pour $x$ sièges, puis calcule $M(260)$ et $P(260)$ et interprète." },
+    ],
+    'composer-decomposer': [
+      { cle: "f∘g et g∘f en expressions", enonce: "Pour $f(x) = x^2+1$ et $g(x) = 2x-3$, écris $(f\\circ g)(x)$ et $(g\\circ f)(x)$, puis vérifie tes deux formules en $x = 1$." },
+      { cle: "Démonstration — la composée de deux fonctions affines est affine", enonce: "Démontre que la composée de deux fonctions affines $f(x) = mx + p$ et $g(x) = m'x + p'$ est une fonction affine ; donne sa pente et son ordonnée à l'origine." },
+      { cle: "3 étages", enonce: "Décompose $h(x) = 5 - \\sqrt[3]{|x|}$ en une suite de fonctions de référence, de l'intérieur vers l'extérieur." },
+      { cle: "4 étages", enonce: "Décompose $h(x) = \\sqrt{|3x-5|+2}$ en une suite de fonctions de référence, de l'intérieur vers l'extérieur." },
+      { cle: "substituer, puis simplifier", enonce: "Pour $f(x) = \\dfrac{3}{x}$ et $g(x) = \\dfrac{7}{4x+6}$, écris $(f\\circ g)(x)$ sous forme simplifiée et détermine $\\operatorname{dom}(f\\circ g)$." },
+      { cle: "Démonstration — pourquoi dom(f∘g) exige x ∈ dom g et g(x) ∈ dom f", enonce: "Démontre que $\\operatorname{dom}(f\\circ g) = \\{x \\in \\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$." },
+      { cle: "domaine non vide", enonce: "Pour $f(x) = \\sqrt{-3x+6}$ et $g(x) = \\sqrt{-2x+4}$, écris $(g\\circ f)(x)$ et détermine $\\operatorname{dom}(g\\circ f)$." },
+      { cle: "domaine vide", enonce: "Pour $f(x) = \\sqrt{x-10}$ et $g(x) = -x^2$, écris $(f\\circ g)(x)$ et détermine $\\operatorname{dom}(f\\circ g)$." },
+      { cle: "lecture pas à pas", enonce: "À partir des graphes de f et de g, calcule $(g\\circ f)(2)$ en détaillant les deux lectures successives." },
+      { cle: "deux prix en chaîne", enonce: "Un décorateur achète un vase de $x$ heures de travail $A = -0{,}01x^2 + 9x + 52$ euros et le revend $V = 2{,}1A + 3$ euros. Calcule le prix de vente d'un vase fait en $8$ heures, puis écris $V$ directement en fonction de $x$." },
+      { cle: "composer pour répondre : la pression double", enonce: "Le volume d'un gaz vaut $V(t) = 0{,}020 - 0{,}001t^2$ m³ ($0 \\le t \\le 4$) et sa pression $p = \\dfrac{5\\,432}{V}$ Pa. Écris $p$ en fonction de $t$, puis détermine quand la pression du départ a doublé." },
+      { cle: "trois étages, avec un sinus", enonce: "Décompose $f(x) = \\sin^2(3x - 1)$ en trois fonctions simples, de l'intérieur vers l'extérieur, puis calcule $f(1{,}2)$ étage par étage (angles en radians)." },
+      { cle: "les deux ordres, deux domaines", enonce: "Pour $f(x) = 3x - 1$ et $g(x) = \\sqrt{x}$, écris $(g\\circ f)(x)$ et $(f\\circ g)(x)$ et détermine le domaine de chacune." },
+      { cle: "même formule que x, pas la même fonction", enonce: "Pour $f(x) = x^2$ et $g(x) = \\sqrt{x}$, écris $(g\\circ f)(x)$ et $(f\\circ g)(x)$ avec leurs domaines. La fonction $f\\circ g$ est-elle la fonction $x \\mapsto x$ ? Justifie." },
+      { cle: "trois étages : h∘g∘f", enonce: "Pour $f(x) = x + 4$, $g(x) = \\dfrac{2}{x}$ et $h(x) = \\sqrt{x}$, écris $(h\\circ g\\circ f)(x)$ et détermine son domaine, étage par étage." },
+    ],
+    'limite-reel': [
+      { cle: "quand la limite n'existe pas — limites différentes à gauche et à droite", enonce: "Soit $f(x) = x+3$ si $x \\leq 2$, et $f(x) = x-3$ si $x > 2$. La limite $\\displaystyle\\lim_{x \\to 2} f(x)$ existe-t-elle ? Justifie à l'aide des limites à gauche et à droite." },
+      { cle: "Exemple résolu — deviner la limite de (2x − 5) ⁄ (x − 1)² en 1", enonce: "Soit $f(x) = \\dfrac{2x-5}{(x-1)^2}$. Calcule les images de $1 - \\dfrac{1}{10^n}$ et de $1 + \\dfrac{1}{10^n}$ pour $n = 1$ à $4$, devine $\\lim\\limits_{x \\to 1} f(x)$, puis explique ce résultat par le signe du numérateur et du dénominateur." },
+      { cle: "deux limites à gauche, devinées avec une suite", enonce: "À l'aide d'une suite de valeurs de $x$ qui tend vers le point par la gauche, devine $\\lim\\limits_{x \\to 2^-} \\dfrac{5x-6}{x-2}$ et $\\lim\\limits_{x \\to -1^-} \\dfrac{3x}{(x+1)^2}$." },
+      { cle: "Exemple résolu — deux suites, deux résultats : x + cos(π ⁄ x) en 0", enonce: "Soit $f(x) = x + \\cos\\dfrac{\\pi}{x}$ (angles en radians). Calcule les images des suites $0{,}1$ ; $0{,}01$ ; $0{,}001$… et $0{,}3$ ; $0{,}03$ ; $0{,}003$…, qui tendent toutes deux vers $0$. Que peux-tu en conclure pour la limite de $f$ en $0$ ?" },
+    ],
+    'limites-infinies': [
+      { cle: "Exemple résolu — la fonction (2x − 5) ⁄ (x + 3) près de −3", enonce: "Soit $f(x) = \\dfrac{2x-5}{x+3}$. À l'aide de tableaux de valeurs, détermine $\\lim\\limits_{x \\to -3^-} f(x)$ et $\\lim\\limits_{x \\to -3^+} f(x)$. La limite en $-3$ existe-t-elle ? Quelle asymptote en déduis-tu ?" },
+      { cle: "Exemple résolu — la même fonction quand x part vers l’infini", enonce: "Soit $f(x) = \\dfrac{2x-5}{x+3}$. À l'aide des images des puissances de $10$ et de leurs opposés, devine $\\lim\\limits_{x \\to +\\infty} f(x)$ et $\\lim\\limits_{x \\to -\\infty} f(x)$. Quelle asymptote en déduis-tu, et de quel côté de cette droite est la courbe ?" },
+      { cle: "un gaz qui se répand", enonce: "Deux moles d'oxygène occupent $0{,}48$ m³ à $293$ K. Sa pression vaut $P = \\dfrac{nRT}{V}$ Pa, avec $n = 2$, $R = 8{,}315$ et $T = 293$. Calcule la pression de départ, puis détermine $\\lim\\limits_{V \\to +\\infty} P(V)$ et interprète." },
+      { cle: "Exemple résolu — même limite en zéro ?", enonce: "Compare les limites en $0$ de $f_1(x) = \\dfrac{1}{x^2}$ et de $f_2(x) = \\dfrac{1}{x^2 + 0{,}1}$. Pourquoi leurs graphiques, dans une petite fenêtre, peuvent-ils tromper ?" },
+      { cle: "Exemple résolu — lire les limites et les asymptotes sur deux graphiques", enonce: "On donne les graphiques de $f(x) = 3 - \\dfrac{1}{x+1}$ et de $g(x) = 1 + \\dfrac{2x}{x^2-1}$. Traduis ce que fait chaque courbe en termes de limites, puis écris l'équation de chaque asymptote." },
+    ],
+    'definition-formelle': [
+      { cle: "trouver δ pour ε = 0,01, puis pour n'importe quel ε", enonce: "Soit $f(x) = 3 + 2(x-1)\\sin\\dfrac{1}{x-1}$. Trouve une distance $\\delta$ telle que $|x - 1| < \\delta$ entraîne $|f(x) - 3| < 0{,}01$, puis une distance $\\delta$ qui convient pour n'importe quelle marge $\\varepsilon > 0$." },
+      { cle: "quand aucun δ ne marche : le saut", enonce: "Soit $f(x) = x + 3$ si $x \\le 2$, et $f(x) = x - 3$ si $x > 2$. À l'aide de la définition avec $\\varepsilon$ et $\\delta$, explique pourquoi $f$ n'a pas de limite en $2$." },
+      { cle: "vérifier une limite avec la définition — une fonction affine", enonce: "À l'aide de la définition avec $\\varepsilon$ et $\\delta$, montre que $\\lim\\limits_{x \\to 1} (2x + 1) = 3$." },
+      { cle: "vérifier une limite à l'infini avec la définition", enonce: "À l'aide de la définition, montre que $\\lim\\limits_{x \\to +\\infty} \\left(2 + \\dfrac{1}{x}\\right) = 2$. Quel seuil $r$ convient pour $\\varepsilon = 0{,}01$ ?" },
+      { cle: "Démonstration — une limite est unique (cas réel)", enonce: "Démontre que si $f(x)$ tend vers $b$ et vers $b'$ quand $x$ tend vers le réel $a$ (avec $b$ et $b'$ réels), alors $b = b'$." },
+      { cle: "vérifier une limite infinie à gauche avec la définition", enonce: "À l'aide de la définition, montre que $\\lim\\limits_{x \\to 2^-} \\dfrac{4}{x-2} = -\\infty$. Quelle distance $\\delta$ convient pour le seuil $s = -1\\,000$ ?" },
+      { cle: "Démonstration — limites à gauche et à droite différentes : pas de limite", enonce: "Démontre que si la limite à gauche et la limite à droite de $f$ en $a$ sont deux réels différents, alors $f$ n'a pas de limite en $a$." },
+      { cle: "lire deux limites différentes sur un graphique", enonce: "Sur le graphique d'une fonction $f$, la courbe arrive à gauche de $-1$ au point $(-1\\,;2)$ et repart à droite du point vide $(-1\\,;4)$. Donne les limites à gauche et à droite de $f$ en $-1$. La limite de $f$ en $-1$ existe-t-elle ?" },
+      { cle: "Démonstration — la limite d’une somme (facultatif)", enonce: "Soit $\\lim\\limits_{x \\to a} f(x) = b$ et $\\lim\\limits_{x \\to a} g(x) = c$, avec $b$ et $c$ réels, et $a$ adhérent au domaine de $f + g$. Démontre avec $\\varepsilon$ et $\\delta$ que $\\lim\\limits_{x \\to a} \\big(f(x) + g(x)\\big) = b + c$." },
+      { cle: "Démonstration — la limite d’une fonction composée (facultatif)", enonce: "Soit $\\lim\\limits_{x \\to a} f(x) = b$ et $\\lim\\limits_{y \\to b} g(y) = c$ ($b$ et $c$ réels), et $a$ adhérent au domaine de $g \\circ f$. Démontre avec la définition que $\\lim\\limits_{x \\to a} g\\big(f(x)\\big) = c$." },
+    ],
+    'sandwich-comparaison': [
+      { cle: "la fonction du point 5, sans ε ni δ", enonce: "Soit $f(x) = 3 + 2(x-1)\\sin\\dfrac{1}{x-1}$. Encadre $f(x)$ pour $x > 1$ et pour $x < 1$, puis déduis-en $\\lim\\limits_{x \\to 1} f(x)$ par le théorème du sandwich." },
+      { cle: "Démonstration — le théorème du sandwich (cas d’un réel)", enonce: "Soit $g(x) \\le f(x) \\le h(x)$ pour tout $x$ assez proche du réel $a$, avec $\\lim\\limits_{x \\to a} g(x) = \\lim\\limits_{x \\to a} h(x) = L$ ($L$ réel). Démontre avec la définition que $\\lim\\limits_{x \\to a} f(x) = L$." },
+      { cle: "sin x ⁄ x en +∞", enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\sin x}{x}$ à l'aide d'un encadrement." },
+      { cle: "quatre limites par encadrement", enonce: "Calcule par encadrement les limites de $x^2\\sin\\dfrac{1}{x}$ en $0$, de $(x-3)^2\\cos(x^2+x+4)$ en $3$, de $\\dfrac{x\\sin(1-x)}{x^2+7x}$ en $+\\infty$ et de $(x-1)\\cos\\dfrac{\\pi}{x-1}$ en $1$." },
+      { cle: "x + sin x en +∞", enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} (x + \\sin x)$ à l'aide du théorème de comparaison." },
+    ],
+    'regles-calcul': [
+      { cle: "lire les tableaux — des limites sans aucun calcul", enonce: "Quand $x \\to -2$, $f(x) \\to 3$ et $g(x) \\to 2$. Quand $x \\to +\\infty$, $u(x) \\to +\\infty$ et $v(x) \\to -4$. Donne la limite de $f + g$ en $-2$, puis celles de $u + v$, $u \\cdot v$ et $\\dfrac{v}{u}$ en $+\\infty$, en citant la règle utilisée." },
+      { cle: "Démonstration — la limite d'une somme est la somme des limites", enonce: "Soit $\\lim\\limits_{x \\to a} f(x) = m$ et $\\lim\\limits_{x \\to a} g(x) = p$, avec $a$, $m$ et $p$ réels. Démontre avec la définition que $\\lim\\limits_{x \\to a} \\big(f(x) + g(x)\\big) = m + p$." },
+      { cle: "limite d'une composée — l'étage intérieur d'abord", enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} \\sqrt{1+\\dfrac{1}{x^2}}$, $\\lim\\limits_{x \\to +\\infty} \\sin\\dfrac{1}{x}$ et $\\lim\\limits_{x \\to +\\infty} \\cos\\dfrac{1}{x}$ à l'aide de la limite d'une fonction composée." },
+    ],
+    'rationnelles-reel': [
+      { cle: "vraie asymptote verticale — le numérateur ne s'annule PAS", enonce: "Calcule $\\displaystyle\\lim_{x \\to -3^-} \\dfrac{2x-5}{x+3}$ et $\\displaystyle\\lim_{x \\to -3^+} \\dfrac{2x-5}{x+3}$, puis interprète graphiquement le résultat." },
+      { cle: "racine double au dénominateur — même signe des deux côtés", enonce: "Calcule $\\displaystyle\\lim_{x \\to 1^-} \\dfrac{x+2}{(x-1)^2}$ et $\\displaystyle\\lim_{x \\to 1^+} \\dfrac{x+2}{(x-1)^2}$, puis interprète graphiquement. Compare avec les limites de $\\dfrac{x+2}{x-1}$ à gauche et à droite de 1." },
+      { cle: "point vide — un trou invisible sur le graphique", enonce: "Calcule $\\displaystyle\\lim_{x \\to -3} \\dfrac{x^2-9}{x+3}$, puis décris le graphique de cette fonction au voisinage de $x = -3$." },
+      { cle: "forme k⁄0 — des suites vers 2, puis le signe du dénominateur", enonce: "Calcule $\\lim\\limits_{x \\to 2^-} \\dfrac{x^2-5}{x-2}$ et $\\lim\\limits_{x \\to 2^+} \\dfrac{x^2-5}{x-2}$. La limite en $2$ existe-t-elle ?" },
+      { cle: "forme 0 ⁄ 0 — factorisation", enonce: "Calcule $\\lim\\limits_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$." },
+      { cle: "forme 0 ⁄ 0 — deux fonctions qui coïncident sans être égales", enonce: "Soit $f(x) = \\dfrac{x^2-5x+6}{x^2-3x+2}$ et $g(x) = \\dfrac{x-3}{x-1}$. Donne le domaine de $f$, calcule $\\lim\\limits_{x \\to 2} f(x)$, puis explique pourquoi $f$ et $g$ coïncident sans être égales." },
+      { cle: "trois limites à justifier — remplacer, puis choisir le bon cas", enonce: "Justifie : $\\lim\\limits_{x \\to 2} \\dfrac{3x^2-5x-2}{x^2-5x+6} = -7$ ; $\\lim\\limits_{x \\to -1^-} \\dfrac{3x^2+7x+5}{x^2-2x-3} = +\\infty$ ; $\\lim\\limits_{x \\to 1} \\dfrac{x^2+x-2}{x^3-x^2+x-1} = \\dfrac{3}{2}$." },
+    ],
+    'rationnelles-infini': [
+      { cle: "forme ∞⁄∞ — mise en évidence du terme dominant", enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ en mettant en évidence le terme dominant au numérateur et au dénominateur." },
+      { cle: "terme dominant — trois autres cas", enonce: "Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1}$, puis $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3}$, puis $\\displaystyle\\lim_{x \\to +\\infty} \\left(x^3-5x^2\\right)$." },
+      { cle: "Démonstration — degrés égaux : la limite vaut le rapport des coefficients dominants", enonce: "Soit $f(x) = \\dfrac{ax^2+bx+c}{a'x^2+b'x+c'}$, avec $a \\neq 0$ et $a' \\neq 0$. Démontre que $\\displaystyle\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to -\\infty} f(x) = \\dfrac{a}{a'}$." },
+      { cle: "polynômes — mettre la plus haute puissance en évidence", enonce: "Calcule les limites en $+\\infty$ et en $-\\infty$ de $x^4+3x^3-2x+1$, puis de $7x^3-5x+2$, en mettant la plus haute puissance de $x$ en évidence." },
+      { cle: "forme ∞⁄∞ — trois fonctions, trois résultats", enonce: "Calcule les limites en $+\\infty$ et en $-\\infty$ de $\\dfrac{3x^2-7x+2}{x^2-x-6}$, de $\\dfrac{8x}{3x^2+1}$ et de $\\dfrac{x^2-5}{x-2}$." },
+      { cle: "des résultats à justifier — le terme dominant", enonce: "Justifie : $\\lim\\limits_{x \\to +\\infty} \\left(\\dfrac{x^3}{3}-5x^2+1\\right) = +\\infty$ ; $\\lim\\limits_{x \\to -\\infty} (5x^2-4x^3+2) = +\\infty$ ; $\\lim\\limits_{x \\to +\\infty} (-3x^4+8x-2) = -\\infty$ ; $\\lim\\limits_{x \\to -\\infty} \\dfrac{4x^3-2x+1}{3x-4} = +\\infty$." },
+    ],
+    'binome-conjugue': [
+      { cle: "forme ∞−∞ — expression conjuguée", enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2+1} - x\\right)$ à l'aide de l'expression conjuguée." },
+      { cle: "forme ∞−∞ avec une limite non nulle — conjuguée, puis terme dominant", enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2+4x} - x\\right)$." },
+      { cle: "racine en −∞ — √(x²) = |x| = −x", enonce: "Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{\\sqrt{x^2+1}}{x}$, puis compare avec la limite en $+\\infty$." },
+      { cle: "forme 0 ⁄ 0 avec une racine — conjuguée au numérateur", enonce: "Calcule $\\lim\\limits_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$." },
+      { cle: "différence de deux racines — la mise en évidence seule ne suffit pas", enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} \\left(\\sqrt{2x^2-3x}-\\sqrt{2x^2+5x}\\right)$." },
+      { cle: "quotient avec des racines en −∞ — la conjuguée au dénominateur", enonce: "Calcule $\\lim\\limits_{x \\to -\\infty} \\dfrac{\\sqrt{5x^2-7x}-\\sqrt{x^2+9}}{2x+\\sqrt{4x^2-7}}$." },
+      { cle: "discuter selon r — la valeur qui donne 0 ⁄ 0", enonce: "Discute, selon la valeur du réel $r$, la limite $\\lim\\limits_{x \\to 2} \\dfrac{2x-3r}{3x^2-12}$." },
+      { cle: "discuter selon r — avec des racines carrées", enonce: "Discute, selon la valeur du réel $r$, la limite $\\lim\\limits_{x \\to 0} \\dfrac{r+\\sqrt{x^2+r^2}}{-2+\\sqrt{x^2+4}}$." },
+    ],
+    'limites-trigonometriques': [
+      { cle: "Démonstration — pourquoi sin x ⁄ x tend vers 1 en 0", enonce: "En comparant, sur le cercle trigonométrique, $\\sin x$, l'arc $x$ et $\\tan x$ pour $x \\in \\left]0\\,;\\dfrac{\\pi}{2}\\right[$, démontre que $\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$." },
+      { cle: "faire apparaître sin u ⁄ u", enonce: "Calcule en $0$ les limites de $\\dfrac{\\sin 2x}{x}$, de $\\dfrac{\\sin 3x}{2x}$, de $\\dfrac{\\tan x}{x}$ et de $\\dfrac{1-\\cos x}{x}$." },
+      { cle: "limites trigonométriques — signe de chaque côté, composée, comparaison", enonce: "Étudie $\\lim\\limits_{x \\to 0} \\dfrac{1}{\\sin x}$, $\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{1}{\\cos x}$, $\\lim\\limits_{x \\to -\\frac{\\pi}{4}} \\dfrac{2x}{\\tan x+1}$, $\\lim\\limits_{x \\to +\\infty} \\cos\\dfrac{1}{x}$ et $\\lim\\limits_{x \\to -\\infty} (x+\\sin x)$." },
+    ],
+    'asymptotes-cauchy': [
+      { cle: "asymptote oblique — deux méthodes, même résultat", enonce: "Soit $f(x) = \\dfrac{x^2-3x+5}{x-1}$. Détermine l'équation de son asymptote oblique par la division euclidienne, puis vérifie-la par le calcul des limites $m = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x}$ et $p = \\displaystyle\\lim_{x \\to +\\infty} \\left(f(x) - mx\\right)$ (formules de Cauchy)." },
+      { cle: "Démonstration — les deux méthodes donnent la même droite", enonce: "Soit $f(x) = mx+p+r(x)$, avec $m \\neq 0$ et $\\displaystyle\\lim_{x \\to +\\infty} r(x) = 0$. Démontre que $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = m$ et que $\\displaystyle\\lim_{x \\to +\\infty} \\left(f(x)-mx\\right) = p$." },
+      { cle: "asymptote oblique — dénominateur de degré 2", enonce: "Soit $f(x) = \\dfrac{2x^3+x^2-1}{x^2+1}$. Détermine son domaine, l'équation de son asymptote oblique, le point où la courbe la recoupe et la position de la courbe par rapport à cette asymptote." },
+      { cle: "Exemple résolu — au-dessus, en dessous, recoupement", enonce: "Soit $f(x) = \\dfrac{x^3+3x^2+9x+1}{x^2+2x+5}$, dont la droite $d : y = x+1$ est l'asymptote oblique. Étudie la position de la courbe de $f$ par rapport à $d$ : signe de $f(x)-(x+1)$, point de recoupement éventuel, et côté par lequel la courbe s'approche de $d$ en $-\\infty$ et en $+\\infty$." },
+      { cle: "Démonstration — les formules de Cauchy", enonce: "Démontre que la droite $y = mx + p$ ($m \\neq 0$) est asymptote oblique à la courbe de $f$ en $+\\infty$ si et seulement si $\\lim\\limits_{x \\to +\\infty} \\dfrac{f(x)}{x} = m$ et $\\lim\\limits_{x \\to +\\infty} \\big(f(x) - mx\\big) = p$." },
+      { cle: "formules de Cauchy — une asymptote oblique des deux côtés", enonce: "Soit $f(x) = \\dfrac{3x^2}{2-x}$. Détermine son asymptote oblique à l'aide des formules de Cauchy." },
+      { cle: "trois fonctions rationnelles, trois sortes d'asymptotes", enonce: "Trouve toutes les asymptotes de $f(x)=\\dfrac{3x^2-7x+2}{x^2-x-6}$, de $g(x)=\\dfrac{-3x}{x^2+1}$ et de $h(x)=\\dfrac{-x^2+5x-7}{x-3}$." },
+    ],
+    'asymptotes-irrationnelles': [
+      { cle: "irrationnelle — pas de dénominateur, la même asymptote des deux côtés", enonce: "Soit $f(x)=\\sqrt{x^2+4}-\\sqrt{x^2-4}$. Détermine son domaine et ses asymptotes." },
+      { cle: "irrationnelle — une asymptote horizontale à droite, une oblique à gauche", enonce: "Soit $f(x)=-1-2x+\\sqrt{4x^2-2x}$. Détermine son domaine et ses asymptotes, en $-\\infty$ et en $+\\infty$ séparément." },
+      { cle: "irrationnelle — deux asymptotes verticales, chacune d'un seul côté", enonce: "Soit $f(x)=\\dfrac{x+\\sqrt{x^2+1}}{\\sqrt{x^2-1}}$. Détermine son domaine et ses asymptotes." },
+      { cle: "Exemple résolu — six fonctions, deux côtés différents", enonce: "Détermine les asymptotes en $-\\infty$ et en $+\\infty$ de $f_1(x)=x+\\sqrt{x^2-1}$, $f_2(x)=2x+\\sqrt{x^2-1}$, $f_3(x)=x\\sqrt{x^2-1}$, $f_4(x)=x-\\sqrt{x^2-1}$, $f_5(x)=-x+\\sqrt{x^2-1}$ et $f_6(x)=x+\\dfrac{\\sqrt{x^2-1}}{x}$." },
+    ],
+    'lecture-graphique': [
+      { cle: "lecture directe sur un graphique", enonce: "Sur le graphique d'une fonction $f$, on observe : juste à gauche de $x = 2$, la courbe plonge vers le bas ; juste à droite, elle s'envole vers le haut ; aux deux extrémités, elle s'aplatit sur la droite d'équation $y = 1$. Traduis ces observations par des limites, puis donne les équations des asymptotes." },
+      { cle: "lecture directe — plusieurs asymptotes verticales", enonce: "Sur le graphique d'une fonction $g$, on observe : en $x = -1$, la courbe s'envole vers le haut à gauche et plonge vers le bas à droite ; en $x = 2$, elle plonge vers le bas à gauche et s'envole vers le haut à droite ; aux deux extrémités, elle s'aplatit sur l'axe des abscisses. Écris toutes les limites correspondantes et les équations des asymptotes." },
+      { cle: "lecture — une limite finie d'un seul côté (point isolé)", enonce: "Sur le graphique d'une fonction $h$, on observe : à gauche de $x = 1$, la courbe arrive sur le point plein $(1\\,;2)$ ; à droite de $x = 1$, elle s'envole vers le haut ; vers la droite, elle s'aplatit sur la droite $y = 3$ ; vers la gauche, elle plonge sans fin. Écris les limites en $1^-$, en $1^+$, en $-\\infty$ et en $+\\infty$, puis donne les asymptotes en justifiant pourquoi $x = 1$ en est une." },
+      { cle: "lecture — deux asymptotes horizontales différentes", enonce: "Sur le graphique d'une fonction $k$, on observe que la courbe s'aplatit sur la droite $y = -1$ vers la gauche et sur la droite $y = 3$ vers la droite. Écris les limites de $k$ en $-\\infty$ et en $+\\infty$ et les équations des asymptotes horizontales. Une fonction rationnelle peut-elle avoir ce comportement ? Justifie." },
+      { cle: "Démonstration — une fonction rationnelle a la même limite finie en −∞ et en +∞", enonce: "Soit $f$ une fonction rationnelle telle que $\\displaystyle\\lim_{x \\to +\\infty} f(x) = L$, avec $L$ un nombre réel. Démontre que $\\displaystyle\\lim_{x \\to -\\infty} f(x) = L$." },
+      { cle: "Exemple résolu — esquisser un graphique depuis ses limites", enonce: "Une fonction $f$ définie sur $\\mathbb{R}\\setminus\\{1\\}$ vérifie $\\displaystyle\\lim_{x \\to -\\infty} f(x) = 2$, $\\displaystyle\\lim_{x \\to 1^-} f(x) = +\\infty$, $\\displaystyle\\lim_{x \\to 1^+} f(x) = -\\infty$ et $\\displaystyle\\lim_{x \\to +\\infty} f(x) = 2$. Donne les équations des asymptotes et décris l'allure du graphique de part et d'autre de $x = 1$." },
+      { cle: "Exemple résolu — deux asymptotes et un point", enonce: "Une fonction $f(x) = \\dfrac{ax+b}{x+d}$ a pour asymptotes $x = 2$ et $y = 3$, et sa courbe passe par $A(0\\,;1)$. Détermine $a$, $b$ et $d$, puis vérifie l'asymptote verticale par une limite." },
+      { cle: "lecture — une asymptote verticale, un saut et deux asymptotes différentes", enonce: "Sur le graphique d'une fonction $g$ : la courbe monte vers $+\\infty$ des deux côtés de $x = -2$ ; en $x = 1$, elle arrive à gauche sur le point plein $(1\\,;-2)$ et repart à droite du point vide $(1\\,;1)$ ; elle s'aplatit sur $y = -3$ à gauche. Lis les limites de $g$ en $-2$ et en $1$, puis donne ses asymptotes. La droite $x = 1$ est-elle une asymptote ?" },
+      { cle: "Exemple résolu — six fonctions, six ensembles d'asymptotes", enonce: "Cherche les asymptotes de $f_1(x)=\\dfrac{2x+3}{x^2+4}$, $f_2(x)=\\dfrac{3}{x^2-4}$, $f_3(x)=1+\\dfrac{\\cos 3x}{x}$, $f_4(x)=\\dfrac{x^3+x^2+x-1}{x}$, $f_5(x)=\\dfrac{x^3-x^2+5x-1}{x^2+1}$ et $f_6(x)=\\dfrac{x^2-3x+4}{x-1}$, pour pouvoir associer chacune à son graphique." },
+      { cle: "construction inverse — une fonction à partir de ses asymptotes", enonce: "Trouve une fonction rationnelle dont le graphique a l'asymptote verticale $x=2$ et l'asymptote horizontale $y=3$, puis une autre avec l'asymptote verticale $x=-1$ et l'asymptote oblique $y=2x+1$." },
+      { cle: "construction inverse — deux asymptotes verticales", enonce: "Invente une fonction dont les asymptotes sont $x=-1$, $x=2$ et $y=2$. Invente ensuite une fonction avec l'asymptote verticale $x=-2$, l'asymptote horizontale $y=2$ et $\\lim\\limits_{x \\to 2} f(x)=+\\infty$." },
+    ],
+    'contexte-etude': [
+      { cle: "coût unitaire — une asymptote horizontale comme valeur plancher", enonce: "Une entreprise a un coût fixe de 240 € et un coût variable de 8 € par unité ; le coût unitaire (en €) vaut $C_u(x) = 8 + \\dfrac{240}{x}$ pour $x \\geq 1$ unités produites. Calcule $\\displaystyle\\lim_{x \\to +\\infty} C_u(x)$ et interprète ce résultat dans le contexte : ce coût unitaire peut-il descendre sous cette valeur ?" },
+      { cle: "Démonstration — le signe de a décide du sens", enonce: "Soit $f(x) = b + \\dfrac{a}{x+p}$, avec $a > 0$ et $p > 0$. Démontre que $f$ est décroissante sur $[0\\,;+\\infty[$ et que sa courbe ne coupe jamais la droite d'équation $y = b$." },
+      { cle: "population — régression vers une valeur à long terme", enonce: "Une ville compte $P(x) = \\dfrac{5x+13}{x+2}$ milliers d'habitants, $x$ années après un recensement. Écris $P(x)$ sous la forme $b + \\dfrac{a}{x+2}$ par division euclidienne, puis détermine la population à long terme. Augmente-t-elle ou diminue-t-elle ? Justifie." },
+      { cle: "eau salée — la concentration tend vers celle de la solution ajoutée", enonce: "Une cuve contient 100 L d'eau pure. On y verse 5 L d'eau salée par minute, à 30 g de sel par litre. Exprime la concentration $C(t)$ du mélange (en g/L) après $t$ minutes, puis détermine vers quelle valeur elle tend. La concentration dépasse-t-elle cette valeur ? Justifie." },
+      { cle: "club — une asymptote oblique en contexte", enonce: "Un club compte $N(x) = 2x + 15 - \\dfrac{8}{x+2}$ centaines d'abonnés, $x$ mois après son ouverture. Détermine l'asymptote oblique de la courbe de $N$, la position de la courbe par rapport à elle, et interprète sa pente dans le contexte." },
+      { cle: "prix de revient — une asymptote verticale sans intérêt dans le contexte", enonce: "Un service de photocopies demande $0{,}03$ € par page et $1{,}35$ € pour la reliure d'un syllabus. Exprime le coût $C(n)$ d'un syllabus de $n$ pages et le prix de revient $P(n)$ d'une page. Donne les asymptotes de $P$ et dis lesquelles ont un sens dans ce contexte." },
+      { cle: "club de loisirs — combien de mois pour dépasser 1 000 membres ?", enonce: "Un club compte $f(x)=\\dfrac{x}{4}+3-\\dfrac{1}{x+2}$ centaines de membres, $x$ mois après sa création. Combien de membres a-t-il au départ, après un mois, après un an ? Après combien de mois dépasse-t-il 1 000 membres ? Le président affirme qu'à la fin, le club gagne environ 25 membres par mois : a-t-il raison ?" },
+      { cle: "parachute — retrouver la constante de freinage", enonce: "Une parachutiste de $100$ kg subit son poids $mg$ ($g = 9{,}81$ m/s²) et le freinage de l'air $kv^2$. Sa vitesse tend vers $100$ m/s. Explique pourquoi, puis estime la constante $k$." },
+    ],
+    'etude-fonction': [
+      { cle: "étude complète d'une fonction rationnelle", enonce: "Soit $f(x) = \\dfrac{x^2-2x-3}{x-1}$. Mène l'étude complète de $f$ : domaine, nature de la valeur exclue (asymptote verticale ou point vide), limites à gauche et à droite, asymptote horizontale ou oblique." },
+      { cle: "étude complète avec un point vide et une asymptote verticale", enonce: "Soit $f(x) = \\dfrac{x^2-1}{x^2-3x+2}$. Mène l'étude complète de $f$ : domaine, nature de chaque valeur exclue (asymptote verticale ou point vide), limites à gauche et à droite, asymptote horizontale ou oblique, et recoupement éventuel de cette asymptote." },
+      { cle: "recoupement — la courbe croise son asymptote horizontale", enonce: "Soit $f(x) = \\dfrac{x^2+x}{x^2+1}$. Détermine son asymptote horizontale, puis le point où la courbe la recoupe, et la position de la courbe par rapport à cette asymptote." },
+      { cle: "étude complète — estimer f(100) et f(−100) par l'asymptote", enonce: "Soit $f(x)=\\dfrac{2x^2+3x-1}{x+2}$. Mène l'étude complète de $f$, puis donne une valeur approchée de $f(100)$ et de $f(-100)$ à l'aide de son asymptote." },
+      { cle: "étude complète — une fonction avec une racine carrée", enonce: "Soit $f(x)=\\sqrt{4x^2+3x}-2x+1$. Détermine son domaine et ses asymptotes en $-\\infty$ et en $+\\infty$, puis estime $f(100)$ et $f(-100)$." },
+    ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
   // d'exemple du chapitre 5e (6h) « Fonctions trigonométriques » (`src/content/chapters/5e-6h/fonctions-trigonometriques/
   // partie-*.ts`). Points copiés de la 4h : mêmes énoncés que 'trigonometrie' ; exemples nouveaux : énoncés écrits par
@@ -2200,7 +2339,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -3521,8 +3660,253 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
   },
-  // ⟨réservé (chantier R final) : 'limites-et-asymptotes': { … } — questions de compréhension du chapitre 5e (6h)
-  //   « Limites et asymptotes » (reprendre celles de 'limites-asymptotes' et 'fonctions-composees' pour les points copiés).⟩
+  // 5e (6h) « Limites et asymptotes » (chantier R5, 04/12/2026) : questions reprises de 'fonctions-composees' et
+  // 'limites-asymptotes' pour les points copiés (définition B : x = a compte s'il est dans le domaine ; y = mx + p),
+  // nouvelles pour les points du manuel 6h.
+  'limites-et-asymptotes': {
+    'domaine-operations': [
+      {
+        enonce:
+          "Pourquoi combine-t-on toujours plusieurs conditions d'existence par intersection, et jamais par réunion ?",
+        corrige:
+          "Chaque condition (dénominateur non nul, radicande positif ou nul…) doit être vraie en même temps que les autres pour que $f(x)$ existe : $x$ doit les vérifier toutes à la fois. C'est exactement ce que décrit l'intersection. Une réunion garderait des $x$ qui ne respectent qu'une seule condition, et pour lesquels $f(x)$ ne se calcule pas.",
+      },
+      {
+        enonce:
+          "Pourquoi le domaine de $\\dfrac{f}{g}$ est-il plus petit que celui de $f + g$, alors que les deux partent de $\\operatorname{dom} f \\cap \\operatorname{dom} g$ ?",
+        corrige:
+          "Pour calculer $f(x) + g(x)$ ou $\\dfrac{f(x)}{g(x)}$, il faut les deux nombres $f(x)$ et $g(x)$ : $x$ doit être dans les deux domaines. Mais pour le quotient, on divise par $g(x)$, et on ne divise jamais par $0$. Il faut donc retirer en plus les zéros de $g$.",
+      },
+      {
+        enonce:
+          "Les zéros de $f + g$ sont-ils les zéros communs à $f$ et à $g$ ? Justifie.",
+        corrige:
+          "Non. Un zéro commun annule bien $f + g$, mais $f(x) + g(x)$ peut aussi valoir $0$ quand $f(x)$ et $g(x)$ sont opposés et non nuls. Sans les expressions de $f$ et de $g$, on ne peut donc pas connaître tous les zéros de la somme : on sait seulement que les zéros communs en font partie.",
+      },
+    ],
+    'composer-decomposer': [
+      {
+        enonce:
+          "Pourquoi calcule-t-on $(f\\circ g)(x)$ en appliquant $g$ d'abord, puis $f$, alors que $f$ est écrite en premier ?",
+        corrige:
+          "La notation $(f\\circ g)(x) = f(g(x))$ se lit de l'intérieur vers l'extérieur : il faut d'abord connaître $g(x)$ pour pouvoir en prendre l'image par $f$. On lit « $f$ après $g$ », comme on met ses chaussettes avant ses chaussures.",
+      },
+      {
+        enonce:
+          "Pourquoi le domaine de $f\\circ g$ dépend-il à la fois de $\\operatorname{dom} g$ et de $\\operatorname{dom} f$ ?",
+        corrige:
+          "$x$ doit d'abord être dans $\\operatorname{dom} g$ pour que $g(x)$ existe. Il faut ensuite que ce nombre $g(x)$ soit dans $\\operatorname{dom} f$, sinon $f$ ne peut pas le recevoir. Les deux conditions sont nécessaires, et le domaine de la composée peut même être vide.",
+      },
+      {
+        enonce:
+          "$(\\sqrt{x})^2$ et $x$ ont la même formule simplifiée. Pourquoi ne sont-elles pas la même fonction ?",
+        corrige:
+          "Une fonction, c'est une formule et un domaine. $(\\sqrt{x})^2 = x$ seulement pour $x \\ge 0$ : la racine carrée doit exister d'abord. La fonction $x \\mapsto (\\sqrt{x})^2$ a donc le domaine $[0\\,;+\\infty[$, alors que $x \\mapsto x$ est définie sur $\\mathbb{R}$.",
+      },
+    ],
+    'limite-reel': [
+      {
+        enonce:
+          "Pourquoi une seule suite de valeurs qui tend vers $a$ ne suffit-elle pas pour être sûr de la limite de $f$ en $a$ ?",
+        corrige:
+          "La limite doit être la même quelle que soit la façon dont $x$ s'approche de $a$. Une suite particulière peut tomber sur des valeurs trompeuses : pour $x + \\cos\\dfrac{\\pi}{x}$ en $0$, la suite $0{,}1$ ; $0{,}01$… donne $1$, mais la suite $0{,}3$ ; $0{,}03$… donne $-0{,}5$. Une suite permet de deviner ; deux résultats différents prouvent qu'il n'y a pas de limite.",
+      },
+      {
+        enonce:
+          "Pourquoi étudie-t-on souvent la limite à gauche et la limite à droite séparément ?",
+        corrige:
+          "Près d'une valeur exclue, la fonction peut se comporter très différemment des deux côtés : un dénominateur change souvent de signe en passant par $0$. Si les deux limites sont égales, la limite existe et vaut ce nombre. Si elles diffèrent (un saut, ou $+\\infty$ d'un côté et $-\\infty$ de l'autre), la limite en $a$ n'existe pas.",
+      },
+    ],
+    'limites-infinies': [
+      {
+        enonce:
+          "Quelle est la différence entre une limite infinie et une limite à l'infini ? À quelle asymptote chacune correspond-elle ?",
+        corrige:
+          "Une limite infinie, c'est $f(x)$ qui part vers $\\pm\\infty$ quand $x$ s'approche d'un réel $a$ : la droite verticale $x = a$ est une asymptote verticale. Une limite à l'infini, c'est la valeur dont $f(x)$ se rapproche quand $x$ part vers $\\pm\\infty$ : si c'est un réel $b$, la droite horizontale $y = b$ est une asymptote horizontale.",
+      },
+      {
+        enonce:
+          "Pourquoi $\\dfrac{1}{x^2}$ tend-elle vers $+\\infty$ des deux côtés de $0$, alors que $\\dfrac{1}{x^3}$ tend vers $-\\infty$ à gauche et $+\\infty$ à droite ?",
+        corrige:
+          "Près de $0$, les deux dénominateurs sont minuscules : les quotients deviennent énormes. Le signe décide du reste. $x^2$ est toujours positif, donc $\\dfrac{1}{x^2} > 0$ des deux côtés. $x^3$ a le signe de $x$ : négatif à gauche de $0$, positif à droite. C'est la règle des puissances paires et impaires.",
+      },
+    ],
+    'definition-formelle': [
+      {
+        enonce:
+          "Dans la définition de $\\lim\\limits_{x \\to a} f(x) = b$, pourquoi choisit-on d'abord la marge $\\varepsilon$, puis la distance $\\delta$, et pas l'inverse ?",
+        corrige:
+          "La marge $\\varepsilon$ représente la précision exigée : elle peut être aussi petite qu'on veut, et c'est la difficulté. La distance $\\delta$ est la réponse : elle dépend de $\\varepsilon$ (par exemple $\\delta = \\dfrac{\\varepsilon}{2}$). Inverser l'ordre des quantificateurs changerait le sens : un seul $\\delta$ qui marcherait pour toutes les marges n'existe presque jamais.",
+      },
+      {
+        enonce:
+          "Pourquoi une fonction ne peut-elle pas avoir deux limites différentes en un même point ?",
+        corrige:
+          "Si $f$ tendait vers $b$ et vers $b' \\neq b$, on prendrait une marge $\\varepsilon$ égale à la moitié de l'écart entre $b$ et $b'$. Les deux bandes ne se touchent pas. Tout près de $a$, $f(x)$ devrait être dans les deux bandes à la fois : c'est impossible. La limite est donc unique.",
+      },
+      {
+        enonce:
+          "Pourquoi exige-t-on que $a$ adhère au domaine de $f$ pour parler de limite en $a$ ?",
+        corrige:
+          "Une limite décrit ce que fait $f(x)$ quand $x$ s'approche de $a$. Il faut donc qu'il existe des $x$ du domaine aussi près de $a$ qu'on veut. Si $a$ est loin du domaine (par exemple $a = -5$ pour $\\sqrt{x}$), il n'y a rien à observer près de $a$ : parler de limite n'a pas de sens.",
+      },
+    ],
+    'sandwich-comparaison': [
+      {
+        enonce:
+          "Pour appliquer le théorème du sandwich, pourquoi les deux fonctions qui encadrent $f$ doivent-elles avoir la même limite ?",
+        corrige:
+          "Le théorème coince $f$ entre $g$ et $h$. Si $g$ et $h$ tendent vers le même nombre $L$, l'espace entre elles se réduit autour de $L$ : $f$ n'a pas d'autre choix que de tendre vers $L$. Si leurs limites sont différentes, $f$ peut rester n'importe où entre les deux, et on ne peut rien conclure.",
+      },
+      {
+        enonce:
+          "Pourquoi une seule fonction suffit-elle pour montrer qu'une limite vaut $+\\infty$, alors qu'il en faut deux pour une limite finie ?",
+        corrige:
+          "Si $f(x) \\ge g(x)$ et si $g$ monte sans fin, $f$, qui reste au-dessus, monte aussi sans fin : rien ne peut la retenir vers le haut. Pour une limite finie, il faut bloquer $f$ des deux côtés, par en dessous et par au-dessus. C'est le théorème de comparaison, utilisé par exemple pour $x + \\sin x \\ge x - 1$.",
+      },
+    ],
+    'regles-calcul': [
+      {
+        enonce:
+          "Pourquoi une forme comme $\\infty - \\infty$ n'a-t-elle pas de résultat automatique, alors que $\\infty + \\infty$ en a un ?",
+        corrige:
+          "Dans $\\infty + \\infty$, les deux termes poussent dans le même sens : la somme part vers $+\\infty$. Dans $\\infty - \\infty$, ils s'opposent, et le résultat dépend de celui qui grandit le plus vite. Selon les fonctions, on peut trouver un réel, $+\\infty$ ou $-\\infty$ : il faut transformer l'expression avant de conclure.",
+      },
+      {
+        enonce:
+          "Pour calculer la limite d'une composée $g(f(x))$, pourquoi commence-t-on par l'étage intérieur ?",
+        corrige:
+          "$g$ reçoit les valeurs $f(x)$. Il faut donc d'abord savoir de quoi $f(x)$ se rapproche, par exemple $b$. Ensuite seulement on regarde ce que fait $g(y)$ quand $y$ tend vers $b$. Si $f(x)$ tend vers $0^+$ ou $0^-$, le côté compte pour l'étage suivant.",
+      },
+    ],
+    'rationnelles-reel': [
+      {
+        enonce:
+          "Quelle est la différence entre un point vide et une vraie asymptote verticale, pour une fraction dont le dénominateur s'annule en $a$ ?",
+        corrige:
+          "Tout dépend du numérateur en $a$. S'il s'annule aussi (forme $\\dfrac{0}{0}$), on simplifie par $x - a$ et la limite est souvent finie : il reste un petit trou dans la courbe, un point vide. S'il ne s'annule pas (forme $\\dfrac{k}{0}$), le quotient devient énorme : $x = a$ est une vraie asymptote verticale.",
+      },
+      {
+        enonce:
+          "Pourquoi, après avoir simplifié par $x - 2$, la fonction obtenue n'est-elle pas égale à la fonction de départ ?",
+        corrige:
+          "La simplification n'est valable que pour $x \\neq 2$. La fonction de départ n'est pas définie en $2$, la fonction simplifiée l'est souvent. Elles coïncident sur le domaine de départ, mais n'ont pas le même domaine : ce ne sont pas les mêmes fonctions. C'est pour cela qu'on peut calculer la limite en $2$ avec la forme simplifiée, mais pas dire que $f(2)$ existe.",
+      },
+    ],
+    'rationnelles-infini': [
+      {
+        enonce:
+          "Pourquoi, à l'infini, peut-on ne garder que le terme de plus haut degré d'un polynôme ?",
+        corrige:
+          "Quand $x$ devient très grand, les puissances de $x$ grandissent à des vitesses très différentes : $x^4$ écrase $x^3$, $x$ et les constantes. En mettant le terme dominant en évidence, tous les autres termes deviennent des fractions qui tendent vers $0$. Il ne reste que le terme dominant pour décider de la limite.",
+      },
+      {
+        enonce:
+          "Pourquoi la règle du plus haut degré ne s'applique-t-elle pas en un réel $a$ ?",
+        corrige:
+          "La règle vient du fait que les autres termes deviennent négligeables quand $x$ devient très grand. Près d'un réel $a$, aucun terme n'écrase les autres : ils comptent tous. En un réel, on remplace $x$ par $a$, puis on traite la forme obtenue ($\\dfrac{k}{0}$ ou $\\dfrac{0}{0}$).",
+      },
+    ],
+    'binome-conjugue': [
+      {
+        enonce:
+          "Pourquoi multiplie-t-on par l'expression conjuguée devant une forme $\\infty - \\infty$ avec des racines carrées ?",
+        corrige:
+          "La forme $\\sqrt{A} - B$ cache le fait que les deux termes presque se compensent. En multipliant en haut et en bas par $\\sqrt{A} + B$, on obtient $A - B^2$ au numérateur : la racine disparaît, et les grands termes s'annulent souvent. Il reste une forme qu'on sait traiter avec le terme dominant.",
+      },
+      {
+        enonce:
+          "Pourquoi écrit-on $\\sqrt{x^2} = -x$ quand $x$ tend vers $-\\infty$ ?",
+        corrige:
+          "Une racine carrée est toujours positive ou nulle : $\\sqrt{x^2} = |x|$. Quand $x$ est négatif, $|x| = -x$. Oublier ce signe donne une limite fausse, par exemple $1$ au lieu de $-1$ pour $\\dfrac{\\sqrt{x^2+1}}{x}$ en $-\\infty$.",
+      },
+    ],
+    'limites-trigonometriques': [
+      {
+        enonce:
+          "Pourquoi $\\sin x$ n'a-t-elle pas de limite en $+\\infty$, alors que $\\dfrac{\\sin x}{x}$ tend vers $0$ ?",
+        corrige:
+          "$\\sin x$ oscille sans fin entre $-1$ et $1$ : deux suites qui tendent vers $+\\infty$ peuvent donner deux résultats différents, donc pas de limite. Dans $\\dfrac{\\sin x}{x}$, le numérateur reste entre $-1$ et $1$ alors que le dénominateur devient énorme : par le théorème du sandwich, le quotient tend vers $0$.",
+      },
+      {
+        enonce:
+          "Pourquoi faut-il régler la calculatrice en radians pour observer que $\\dfrac{\\sin x}{x}$ tend vers $1$ en $0$ ?",
+        corrige:
+          "La limite $1$ suppose que $x$ est mesuré en radians : c'est en radians que l'arc $x$ est presque égal à $\\sin x$ pour un petit angle. En degrés, $\\sin x$ vaut environ $\\dfrac{\\pi}{180}x$ près de $0$ : le quotient tendrait vers $\\dfrac{\\pi}{180}$, pas vers $1$.",
+      },
+    ],
+    'asymptotes-cauchy': [
+      {
+        enonce:
+          "Pourquoi une asymptote oblique d'une fonction rationnelle n'existe-t-elle que si le degré du numérateur dépasse celui du dénominateur d'exactement 1 ?",
+        corrige:
+          "Si les degrés sont égaux (ou si le numérateur a un degré plus petit), le quotient tend vers un réel : l'asymptote est horizontale. Si le numérateur a 2 degrés de plus ou davantage, la fonction grandit plus vite que n'importe quelle droite : pas d'asymptote. Avec exactement 1 degré de plus, la division euclidienne donne $mx + p$ plus un reste qui tend vers $0$.",
+      },
+      {
+        enonce:
+          "Pourquoi les formules de Cauchy $m = \\lim \\dfrac{f(x)}{x}$ et $p = \\lim\\,(f(x) - mx)$ sont-elles plus générales que la division euclidienne ?",
+        corrige:
+          "La division euclidienne ne marche que pour une fraction de polynômes. Les formules de Cauchy ne demandent que de calculer deux limites : elles marchent pour toute fonction, avec des racines carrées par exemple. Pour une fonction rationnelle, les deux méthodes donnent la même droite $y = mx + p$.",
+      },
+    ],
+    'asymptotes-irrationnelles': [
+      {
+        enonce:
+          "Pourquoi faut-il chercher séparément les asymptotes en $+\\infty$ et en $-\\infty$ pour une fonction avec une racine carrée ?",
+        corrige:
+          "Loin de l'origine, $\\sqrt{x^2 + \\dots}$ se comporte comme $|x|$ : comme $x$ en $+\\infty$, mais comme $-x$ en $-\\infty$. Une même fonction peut donc avoir une asymptote horizontale d'un côté et une asymptote oblique de l'autre, comme $-1 - 2x + \\sqrt{4x^2 - 2x}$.",
+      },
+      {
+        enonce:
+          "Avant de parler de forme indéterminée en un réel, pourquoi faut-il calculer le numérateur ?",
+        corrige:
+          "Une forme $\\dfrac{0}{0}$ demande que le numérateur et le dénominateur s'annulent tous les deux. Si le numérateur vaut un nombre non nul, par exemple $-1 + \\sqrt{2} \\approx 0{,}41$, et le dénominateur tend vers $0^+$, la limite vaut directement $+\\infty$ : multiplier par la conjuguée serait inutile.",
+      },
+    ],
+    'lecture-graphique': [
+      {
+        enonce:
+          "Sur un graphique, qu'est-ce qui distingue une asymptote horizontale d'une asymptote oblique ?",
+        corrige:
+          "Avec une asymptote horizontale, la courbe s'aplatit : sa hauteur ne varie presque plus aux extrémités. Avec une asymptote oblique, la courbe continue de monter ou de descendre, de plus en plus collée à une droite penchée. Une pente non nulle n'est jamais une horizontale.",
+      },
+      {
+        enonce:
+          "Un saut sur un graphique est-il une asymptote verticale ? Justifie.",
+        corrige:
+          "Non. En un saut, les limites à gauche et à droite sont deux réels différents : la limite n'existe pas, mais rien ne part vers l'infini. Une asymptote verticale demande une limite infinie, d'au moins un côté.",
+      },
+    ],
+    'contexte-etude': [
+      {
+        enonce:
+          "Pourquoi faut-il vérifier qu'une asymptote a un sens dans le contexte avant de l'interpréter ?",
+        corrige:
+          "Une limite calculée sur la formule peut porter sur des valeurs impossibles dans la situation réelle. Pour le prix de revient d'une page $0{,}03 + \\dfrac{1{,}35}{n}$, l'asymptote $n = 0$ correspond à un syllabus de $0$ page, qui n'existe pas. Seule l'asymptote $y = 0{,}03$ a un sens : le prix d'une photocopie.",
+      },
+      {
+        enonce:
+          "Pour le coût unitaire $C_u(x) = 8 + \\dfrac{240}{x}$, pourquoi $8$ € est-il un plancher jamais atteint ? Une courbe ne peut-elle jamais toucher son asymptote ?",
+        corrige:
+          "Le terme $\\dfrac{240}{x}$ tend vers $0$ mais reste positif pour tout $x \\ge 1$ : le coût unitaire reste au-dessus de $8$ € et s'en rapproche sans l'atteindre. Ce n'est pas une règle générale : une courbe peut croiser son asymptote horizontale ou oblique, parfois plusieurs fois. Ici, c'est le signe du terme ajouté qui empêche de l'atteindre.",
+      },
+    ],
+    'etude-fonction': [
+      {
+        enonce:
+          "Pourquoi faut-il tester le numérateur avant de conclure qu'une valeur exclue donne une asymptote verticale ?",
+        corrige:
+          "Un dénominateur nul donne seulement une forme « nombre sur $0$ ». Si le numérateur s'annule aussi, le facteur commun se simplifie et la limite est souvent finie : c'est un point vide, pas une asymptote. Seul un numérateur non nul garantit une vraie asymptote verticale.",
+      },
+      {
+        enonce:
+          "Comment une asymptote oblique permet-elle d'estimer $f(100)$ sans calculer $f(100)$ exactement ?",
+        corrige:
+          "Loin de l'origine, la courbe est très proche de son asymptote : l'écart $f(x) - (mx + p)$ tend vers $0$. Pour $x = 100$, on peut donc remplacer $f(100)$ par $100m + p$. Par exemple, pour $f(x) = 2x - 1 + \\dfrac{1}{x+2}$, $f(100) \\approx 199$, avec une erreur d'environ $0{,}01$.",
+      },
+    ],
+  },
   'fonctions-trigonometriques': {
     'encadrer-pi': [
       {

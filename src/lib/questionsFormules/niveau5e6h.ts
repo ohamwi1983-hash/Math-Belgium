@@ -190,7 +190,246 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
-  // « Limites et asymptotes » (squelette du 04/12/2026, slug limites-et-asymptotes) : entrée VIDE, à remplir section par
-  // section (chantier R final ; reprendre les `id` de 'limites-asymptotes' et 'fonctions-composees' de niveau5e.ts).
-  'limites-et-asymptotes': {},
+  // « Limites et asymptotes » (chantier R5, 04/12/2026) : questions des points copiés de la 5e (4h) reprises de
+  // 'fonctions-composees' et 'limites-asymptotes' (mêmes `id` ; asymptote oblique y = mx + p), puis celles des points
+  // nouveaux (suites, définitions avec ε et δ, sandwich, composée, trigonométrie, irrationnelles, étude complète).
+  'limites-et-asymptotes': {
+    'domaine-operations': [
+      {
+        id: r`dénominateur : $D(x) \neq 0$`,
+        enonce: r`Quelle condition d'existence pose-t-on pour un dénominateur ? Pour une racine d'indice pair ? Pour une racine d'indice pair située au dénominateur ?`,
+        corrige: r`Dénominateur : $D(x) \neq 0$. Racine d'indice pair : radicande $\ge 0$. Racine au dénominateur : radicande $> 0$ (à la fois $\ge 0$ et $\neq 0$).`,
+      },
+      {
+        id: r`plusieurs CE : intersection de leurs solutions`,
+        enonce: r`Quelles expressions n'imposent aucune condition d'existence ? Quand une fonction impose plusieurs conditions, comment combine-t-on leurs solutions ?`,
+        corrige: r`Racine d'indice impair et valeur absolue : aucune CE. Plusieurs CE : on prend l'intersection de leurs solutions (toutes les conditions à la fois, jamais une union).`,
+      },
+      {
+        id: r`signe de $\dfrac{N(x)}{D(x)}$ : tableau de signes de $N$ et de $D$, règle des signes colonne par colonne`,
+        enonce: r`Comment étudie-t-on le signe de $\dfrac{N(x)}{D(x)}$ ? Qu'écrit-on dans la dernière ligne du tableau sous les zéros de $D$, et sous ceux de $N$ ?`,
+        corrige: r`Tableau de signes de $N$ et de $D$, puis règle des signes colonne par colonne ; double barre sous les zéros de $D$ (valeurs interdites), $0$ sous ceux de $N$.`,
+      },
+      {
+        id: r`$\sqrt{\dfrac{N(x)}{D(x)}}$ : garder les colonnes « + » et les zéros de N`,
+        enonce: r`Pour trouver le domaine de $\sqrt{\dfrac{N(x)}{D(x)}}$, que garde-t-on dans le tableau de signes de $\dfrac{N(x)}{D(x)}$ ?`,
+        corrige: r`Les colonnes « $+$ » et les zéros de $N$ — jamais la double barre (zéros de $D$).`,
+      },
+      {
+        id: r`$\operatorname{Im} f$ : l’ensemble des valeurs $f(x)$ atteintes quand x parcourt $\operatorname{dom} f$`,
+        enonce: r`Qu'appelle-t-on l'image $\operatorname{Im} f$ d'une fonction $f$ ? Comment la lit-on sur un graphique ?`,
+        corrige: r`L'ensemble des valeurs $f(x)$ atteintes quand $x$ parcourt $\operatorname{dom} f$ ; sur un graphique, la projection de la courbe sur l'axe des $y$.`,
+      },
+      {
+        id: r`$\operatorname{dom}(f+g) = \operatorname{dom} f \cap \operatorname{dom} g$`,
+        enonce: r`Donne le domaine de $f + g$, de $f \cdot g$ et de $\dfrac{f}{g}$ à partir de $\operatorname{dom} f$ et de $\operatorname{dom} g$.`,
+        corrige: r`$\operatorname{dom}(f+g) = \operatorname{dom}(f \cdot g) = \operatorname{dom} f \cap \operatorname{dom} g$ ; pour $\dfrac{f}{g}$, on retire en plus les zéros de $g$.`,
+      },
+      {
+        id: r`$c(x) = \dfrac{C(x)}{x}$`,
+        enonce: r`Le coût total de production de $x$ objets vaut $C(x)$. Comment obtient-on le coût unitaire $c(x)$ ? De quoi se compose le coût total ?`,
+        corrige: r`$c(x) = \dfrac{C(x)}{x}$ (un quotient, pas une composition) ; coût total $=$ coût fixe $+$ coûts qui dépendent de la quantité $x$.`,
+      },
+      {
+        id: r`$B(x) = CA(x) - C(x)$`,
+        enonce: r`$CA(x)$ est le chiffre d'affaires et $C(x)$ le coût total pour $x$ objets. Comment définit-on le bénéfice $B(x)$ ? Qu'appelle-t-on le seuil de rentabilité ?`,
+        corrige: r`$B(x) = CA(x) - C(x)$ ; le seuil de rentabilité est la plus petite solution de $B(x) = 0$.`,
+      },
+    ],
+    'composer-decomposer': [
+      {
+        id: r`$(f\circ g)(x) = f(g(x))$`,
+        enonce: r`Donne la définition de $(f\circ g)(x)$. Laquelle des deux fonctions agit en premier ?`,
+        corrige: r`$(f\circ g)(x) = f(g(x))$ : $g$ agit en premier, $f$ en second.`,
+      },
+      {
+        id: r`$f(x) = mx + p$, $g(x) = m'x + p'$ : $(f\circ g)(x) = mm'x + (mp' + p)$`,
+        enonce: r`Pour $f(x) = mx + p$ et $g(x) = m'x + p'$, donne $(f\circ g)(x)$. Quel type de fonction obtient-on, et quelle est sa pente ?`,
+        corrige: r`$(f\circ g)(x) = mm'x + (mp' + p)$ : une fonction affine, de pente $mm'$ (produit des pentes).`,
+      },
+      {
+        id: r`décomposer : repérer la dernière opération effectuée, l’éplucher, recommencer`,
+        enonce: r`Comment décompose-t-on une écriture composée $h(x)$ en fonctions de référence ?`,
+        corrige: r`On repère la dernière opération effectuée, on l'« épluche », puis on recommence sur ce qui reste ; chaque étage est une fonction de référence (affine, polynôme simple, puissance, racine, inverse, valeur absolue).`,
+      },
+      {
+        id: r`$\operatorname{dom}(f\circ g) = \{x \in \operatorname{dom} g : g(x) \in \operatorname{dom} f\}$`,
+        enonce: r`Exprime le domaine de $f\circ g$ à l'aide de $\operatorname{dom} g$ et de $\operatorname{dom} f$. Que se passe-t-il si l'image de $g$ n'a aucun point commun avec $\operatorname{dom} f$ ?`,
+        corrige: r`$\operatorname{dom}(f\circ g) = \{x \in \operatorname{dom} g : g(x) \in \operatorname{dom} f\}$ (les deux conditions à la fois) ; sinon $\operatorname{dom}(f\circ g) = \varnothing$ : la composée n'est définie nulle part.`,
+      },
+      {
+        id: r`$(g\circ f)(a) = g(f(a))$`,
+        enonce: r`Comment lit-on $(g\circ f)(a)$ à partir des graphiques $C_f$ et $C_g$ ? Quand cette valeur n'existe-t-elle pas ?`,
+        corrige: r`$(g\circ f)(a) = g(f(a))$ : on lit $f(a)$ sur $C_f$, puis on reporte cette valeur sur l'axe des $x$ de $C_g$. Elle n'existe pas si $f(a)$ sort du domaine de $g$ (une portion simplement non tracée n'est pas « n'existe pas »).`,
+      },
+    ],
+    'limite-reel': [
+      {
+        id: r`$\lim_{x\to a} f(x) = L \iff \lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x) = L$`,
+        enonce: r`Que notent $x \to a^-$ et $x \to a^+$ ? Quand la limite de $f$ en $a$ existe-t-elle ?`,
+        corrige: r`$x \to a^-$ : $x$ tend vers $a$ en restant plus petit que $a$ (à gauche) ; $x \to a^+$ : en restant plus grand (à droite). La limite en $a$ existe et vaut $L$ si les limites à gauche et à droite existent et valent toutes deux $L$.`,
+      },
+      {
+        id: r`suites $a - \dfrac{1}{10^n}$ et $a + \dfrac{1}{10^n}$`,
+        enonce: r`Comment devine-t-on une limite en $a$ à l'aide de suites ? Pourquoi une seule suite ne suffit-elle pas ?`,
+        corrige: r`On calcule les images de $a - \dfrac{1}{10^n}$ (à gauche) et de $a + \dfrac{1}{10^n}$ (à droite), pour $n = 1, 2, 3\ldots$ Une suite permet de deviner ; si deux suites qui tendent vers $a$ donnent deux résultats différents, la limite n'existe pas.`,
+      },
+    ],
+    'limites-infinies': [
+      {
+        id: r`$\lim_{x\to+\infty} x^n = +\infty$`,
+        enonce: r`Donne les limites de $x^n$ ($n \ge 1$ entier) en $+\infty$ et en $-\infty$.`,
+        corrige: r`$\displaystyle\lim_{x\to+\infty} x^n = +\infty$ ; en $-\infty$ : $+\infty$ si $n$ est pair, $-\infty$ si $n$ est impair.`,
+      },
+      {
+        id: r`$\lim_{x\to\pm\infty} 1/x = 0$`,
+        enonce: r`Donne les limites de $\dfrac{1}{x}$ en $\pm\infty$, en $0^+$ et en $0^-$.`,
+        corrige: r`$\displaystyle\lim_{x\to\pm\infty} \dfrac{1}{x} = 0$ ; $\displaystyle\lim_{x\to 0^+} \dfrac{1}{x} = +\infty$ ; $\displaystyle\lim_{x\to 0^-} \dfrac{1}{x} = -\infty$.`,
+      },
+      {
+        id: r`$\lim_{x\to\pm\infty} \dfrac{k}{x^n} = 0$`,
+        enonce: r`Donne la limite de $\dfrac{k}{x^n}$ ($k$ réel, $n \ge 1$ entier) en $\pm\infty$, puis celle de $\dfrac{1}{x^n}$ en $0^+$ et en $0^-$.`,
+        corrige: r`$\displaystyle\lim_{x\to\pm\infty} \dfrac{k}{x^n} = 0$ ; en $0^+$, $\dfrac{1}{x^n} \to +\infty$ ; en $0^-$ : $+\infty$ si $n$ est pair, $-\infty$ si $n$ est impair.`,
+      },
+    ],
+    'definition-formelle': [
+      {
+        id: r`$\lim_{x\to a} f(x) = b$ : $(\forall \varepsilon > 0)(\exists \delta > 0)(\forall x \in \mathrm{dom}\, f) : |x - a| < \delta \Rightarrow |f(x) - b| < \varepsilon$`,
+        enonce: r`Écris la définition de $\lim\limits_{x\to a} f(x) = b$ ($a$ et $b$ réels) avec $\varepsilon$ et $\delta$. Quelle condition pose-t-on sur $a$ ?`,
+        corrige: r`$a$ adhère au domaine de $f$ et $(\forall \varepsilon > 0)(\exists \delta > 0)(\forall x \in \mathrm{dom}\, f) : |x - a| < \delta \Rightarrow |f(x) - b| < \varepsilon$.`,
+      },
+      {
+        id: r`$\lim_{x\to a} f(x) = +\infty$ : $(\forall s > 0)(\exists \delta > 0)\ldots$`,
+        enonce: r`Écris la définition de $\lim\limits_{x\to a} f(x) = +\infty$, puis celle de $\lim\limits_{x\to +\infty} f(x) = b$.`,
+        corrige: r`$+\infty$ en $a$ : $(\forall s > 0)(\exists \delta > 0)(\forall x \in \mathrm{dom}\, f) : |x - a| < \delta \Rightarrow f(x) > s$. $b$ en $+\infty$ (domaine non majoré) : $(\forall \varepsilon > 0)(\exists r > 0)(\forall x \in \mathrm{dom}\, f) : x > r \Rightarrow |f(x) - b| < \varepsilon$.`,
+      },
+      {
+        id: r`$|f(x) - b| \le k\,|x - a| \Rightarrow \delta = \dfrac{\varepsilon}{k}$`,
+        enonce: r`Si $|f(x) - b| \le k\,|x - a|$ près de $a$ ($k > 0$), quelle distance $\delta$ convient pour une marge $\varepsilon$ donnée ?`,
+        corrige: r`$\delta = \dfrac{\varepsilon}{k}$ (ou plus petit) : si $|x - a| < \delta$, alors $|f(x) - b| \le k\,|x - a| < k\delta = \varepsilon$.`,
+      },
+    ],
+    'sandwich-comparaison': [
+      {
+        id: r`$g(x) \le f(x) \le h(x)$ et $\lim g = \lim h = L \Rightarrow \lim f = L$`,
+        enonce: r`Énonce le théorème du sandwich.`,
+        corrige: r`Si $g(x) \le f(x) \le h(x)$ pour tout $x$ assez proche de $\alpha$ et si $\lim\limits_{x\to\alpha} g(x) = \lim\limits_{x\to\alpha} h(x) = L$, alors $\lim\limits_{x\to\alpha} f(x) = L$.`,
+      },
+      {
+        id: r`$g(x) \le f(x)$ et $\lim g = +\infty \Rightarrow \lim f = +\infty$`,
+        enonce: r`Énonce le théorème de comparaison pour une limite $+\infty$, puis pour une limite $-\infty$.`,
+        corrige: r`Si $g(x) \le f(x)$ près de $\alpha$ et $\lim\limits_{x\to\alpha} g(x) = +\infty$, alors $\lim\limits_{x\to\alpha} f(x) = +\infty$. Si $f(x) \le h(x)$ près de $\alpha$ et $\lim\limits_{x\to\alpha} h(x) = -\infty$, alors $\lim\limits_{x\to\alpha} f(x) = -\infty$.`,
+      },
+    ],
+    'regles-calcul': [
+      {
+        id: r`$\dfrac{0}{0}$ — factoriser le facteur commun, puis simplifier`,
+        enonce: r`Comment lève-t-on une forme indéterminée $\dfrac{0}{0}$ ? Une forme $\dfrac{\infty}{\infty}$ ? Une forme $\infty - \infty$ ?`,
+        corrige: r`$\dfrac{0}{0}$ : on factorise numérateur et dénominateur par leur facteur commun, puis on simplifie. $\dfrac{\infty}{\infty}$ : on met en évidence le terme de plus haut degré, en haut et en bas. $\infty - \infty$ : terme dominant (polynômes) ou expression conjuguée (racines).`,
+      },
+      {
+        id: r`formes indéterminées : $\infty - \infty$, $0 \cdot \infty$, $\dfrac{0}{0}$, $\dfrac{\infty}{\infty}$`,
+        enonce: r`Cite les quatre formes indéterminées. Pourquoi $\dfrac{k}{0}$ ($k \neq 0$) n'en est-elle pas une ?`,
+        corrige: r`$\infty - \infty$, $0 \cdot \infty$, $\dfrac{0}{0}$ et $\dfrac{\infty}{\infty}$. $\dfrac{k}{0}$ donne $+\infty$, $-\infty$ ou pas de limite, selon le signe du dénominateur de chaque côté : le résultat se lit, ce n'est pas une forme indéterminée.`,
+      },
+      {
+        id: r`$\lim_{x\to a} f(x) = b$ et $\lim_{y\to b} g(y) = c \Rightarrow \lim_{x\to a} g(f(x)) = c$`,
+        enonce: r`Énonce le théorème de la limite d'une fonction composée.`,
+        corrige: r`Si $\lim\limits_{x\to a} f(x) = b$ et $\lim\limits_{y\to b} g(y) = c$ ($a$, $b$, $c$ dans $\overline{\mathbb{R}}$), et si $a$ adhère au domaine de $g \circ f$, alors $\lim\limits_{x\to a} g(f(x)) = c$.`,
+      },
+    ],
+    'rationnelles-reel': [
+      {
+        id: r`polynôme : $\lim_{x\to a} P(x) = P(a)$`,
+        enonce: r`Quelle est la limite d'un polynôme $P$ en un réel $a$ ? Et d'une fonction rationnelle $\dfrac{N}{D}$ quand $D(a) \neq 0$ ?`,
+        corrige: r`$\lim\limits_{x\to a} P(x) = P(a)$ ; si $D(a) \neq 0$, $\lim\limits_{x\to a} \dfrac{N(x)}{D(x)} = \dfrac{N(a)}{D(a)}$.`,
+      },
+      {
+        id: r`$\dfrac{k}{0}$ : limite infinie, signe de chaque côté`,
+        enonce: r`Que fait-on quand une fonction rationnelle donne la forme $\dfrac{k}{0}$ ($k \neq 0$) en $a$ ? Et la forme $\dfrac{0}{0}$ ?`,
+        corrige: r`$\dfrac{k}{0}$ : la limite est infinie de chaque côté ; son signe se lit sur le signe du dénominateur à gauche et à droite de $a$ (asymptote verticale $x = a$). $\dfrac{0}{0}$ : on factorise par $x - a$, on simplifie, puis on remplace (souvent un point vide).`,
+      },
+    ],
+    'rationnelles-infini': [
+      {
+        id: r`à l'infini : limite du quotient des termes de plus haut degré`,
+        enonce: r`Comment calcule-t-on la limite d'un polynôme en $\pm\infty$ ? Celle d'une fonction rationnelle ?`,
+        corrige: r`Polynôme : limite de son terme de plus haut degré. Fonction rationnelle : limite du quotient des termes de plus haut degré du numérateur et du dénominateur (seulement en $\pm\infty$).`,
+      },
+    ],
+    'binome-conjugue': [
+      {
+        id: r`$(\sqrt{A} - B)(\sqrt{A} + B) = A - B^2$`,
+        enonce: r`Par quoi multiplie-t-on $\sqrt{A} - B$ pour faire disparaître la racine carrée ? Que vaut $\sqrt{x^2}$ en $-\infty$ ?`,
+        corrige: r`Par l'expression conjuguée $\sqrt{A} + B$, en haut et en bas : $(\sqrt{A} - B)(\sqrt{A} + B) = A - B^2$. En $-\infty$, $\sqrt{x^2} = |x| = -x$.`,
+      },
+    ],
+    'limites-trigonometriques': [
+      {
+        id: r`$\lim_{x\to 0} \dfrac{\sin x}{x} = 1$`,
+        enonce: r`Donne $\lim\limits_{x\to 0} \dfrac{\sin x}{x}$ et $\lim\limits_{x\to +\infty} \dfrac{\sin x}{x}$. Dans quelle unité d'angle ?`,
+        corrige: r`$\lim\limits_{x\to 0} \dfrac{\sin x}{x} = 1$ ($x$ en radians) ; $\lim\limits_{x\to +\infty} \dfrac{\sin x}{x} = 0$ (théorème du sandwich).`,
+      },
+      {
+        id: r`$\tan$ : asymptotes $x = \dfrac{\pi}{2} + k\pi$`,
+        enonce: r`Quelles sont les asymptotes de la fonction tangente ? Les fonctions sinus et cosinus ont-elles une limite en $+\infty$ ?`,
+        corrige: r`Asymptotes verticales $x = \dfrac{\pi}{2} + k\pi$ ($k$ entier) : $\tan x \to +\infty$ à gauche, $-\infty$ à droite. $\sin x$ et $\cos x$ oscillent entre $-1$ et $1$ : pas de limite en $\pm\infty$.`,
+      },
+    ],
+    'asymptotes-cauchy': [
+      {
+        id: r`AV : $x=a$`,
+        enonce: r`À quelle condition la courbe de $f$ admet-elle une asymptote verticale $x = a$ ? Une asymptote horizontale $y = b$ ? Une asymptote oblique $y = mx + p$ ?`,
+        corrige: r`AV $x = a$ : $\displaystyle\lim_{x\to a^-} f(x) = \pm\infty$ ou $\displaystyle\lim_{x\to a^+} f(x) = \pm\infty$. AH $y = b$ : $\displaystyle\lim_{x\to\pm\infty} f(x) = b$. AO $y = mx + p$ ($m \neq 0$) : $\displaystyle\lim_{x\to\pm\infty} [f(x)-(mx+p)] = 0$.`,
+      },
+      {
+        id: r`$m = \lim_{x\to\pm\infty} \dfrac{f(x)}{x}$`,
+        enonce: r`Donne les formules de Cauchy pour l'asymptote oblique $y = mx + p$ de la courbe de $f$.`,
+        corrige: r`$m = \displaystyle\lim_{x\to\pm\infty} \dfrac{f(x)}{x}$ (réel non nul), puis $p = \displaystyle\lim_{x\to\pm\infty} [f(x)-mx]$ (réel), du même côté.`,
+      },
+      {
+        id: r`deg(N) < deg(D)`,
+        enonce: r`Pour une fonction rationnelle $f(x) = \dfrac{N(x)}{D(x)}$, quelle asymptote obtient-on en $\pm\infty$ selon les degrés de $N$ et de $D$ ?`,
+        corrige: r`Degré de $N$ < degré de $D$ : AH $y = 0$ ; degrés égaux : AH $y = b$, $b$ rapport des coefficients dominants ; degré de $N$ = degré de $D$ $+ 1$ : asymptote oblique ; au-delà : aucune asymptote.`,
+      },
+      {
+        id: r`recoupement : $f(x)=mx+p$`,
+        enonce: r`Comment cherche-t-on le point où la courbe de $f$ recoupe son asymptote oblique $y = mx + p$ ?`,
+        corrige: r`On résout $f(x) = mx + p$ : c'est là où le reste de la division euclidienne s'annule.`,
+      },
+    ],
+    'asymptotes-irrationnelles': [
+      {
+        id: r`racine carrée : asymptotes en $+\infty$ et en $-\infty$ séparément`,
+        enonce: r`Pour une fonction avec une racine carrée, comment cherche-t-on ses asymptotes à l'infini ?`,
+        corrige: r`En $+\infty$ et en $-\infty$ séparément (en $-\infty$, $\sqrt{x^2} = -x$) ; expression conjuguée devant $\infty - \infty$ ; formules de Cauchy du côté sans asymptote horizontale ; une asymptote verticale peut n'exister que d'un côté.`,
+      },
+    ],
+    'lecture-graphique': [
+      {
+        id: r`$f(x) = mx + p + \dfrac{c}{x - r}$`,
+        enonce: r`Quelle fonction a pour asymptotes la droite $x = r$ et la droite $y = mx + p$ ?`,
+        corrige: r`Par exemple $f(x) = mx + p + \dfrac{c}{x - r}$ ($c \neq 0$) ; avec $m = 0$, l'asymptote $y = p$ est horizontale.`,
+      },
+    ],
+    'contexte-etude': [
+      {
+        id: r`$f(x)=\dfrac{bx+q}{x+p} = b+\dfrac{a}{x+p}$`,
+        enonce: r`Par division euclidienne, écris $f(x) = \dfrac{bx+q}{x+p}$ sous la forme $b + \dfrac{a}{x+p}$. Quelle asymptote horizontale en découle ?`,
+        corrige: r`$f(x) = b + \dfrac{a}{x+p}$ avec $a = q - bp$ ; asymptote horizontale $y = b$.`,
+      },
+    ],
+    'etude-fonction': [
+      {
+        id: r`étude complète : domaine, AV, AH ou AO, limites aux bornes, recoupement`,
+        enonce: r`Dans quel ordre mène-t-on l'étude complète d'une fonction rationnelle ?`,
+        corrige: r`Domaine ; pour chaque valeur exclue, on teste le numérateur (point vide ou asymptote verticale) ; asymptote horizontale ou oblique ; limites à chaque borne ; recoupement de l'asymptote ; synthèse (esquisse).`,
+      },
+      {
+        id: r`$f(100) \approx 100m + p$`,
+        enonce: r`Comment estime-t-on $f(100)$ à l'aide de l'asymptote $y = mx + p$ ?`,
+        corrige: r`Loin de l'origine, l'écart $f(x) - (mx+p)$ tend vers $0$ : $f(100) \approx 100m + p$.`,
+      },
+    ],
+  },
 }

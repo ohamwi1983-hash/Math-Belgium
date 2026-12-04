@@ -8047,3 +8047,41 @@ texte sans `$ ^ \ / * NaN undefined Infinity [[`, `aria` sans `\ { } _ ^`, épin
 8 px). Corrections trouvées en relisant les captures : pas de KaTeX dans `.legende` (ses règles `span` de `limites-commun.js`
 le cassent : légendes en texte), « a = 0 » posé sur le nom « y » de l'axe, « b » posé sur l'axe des x, étiquettes a ± δ et
 r gardées dans la figure.
+
+**Chantier R5 — fusion finale de la rédaction : chapitre « complet » (04/12/2026)**. Chapitre DÉCLARÉ en français simple
+(`chapitres-francais-simple.json` : thèmes `fonctions`, `composition`, `limites`, `limites-formelles` ; thème
+`limites-formelles` de `vocabulaire-cours.json` rempli : 16 mots — suite qui tend vers, adhérent, majoré, minoré,
+quantificateur, droite achevée, unicité, encadrement, voisinage, théorème du sandwich, théorème de comparaison, coïncider,
+paramètre, racine cubique, formules de Cauchy, fonction irrationnelle). Lexique : 71 → 96 mots, rangé par point, en-tête
+réécrit ; ajoutés : somme ⁄ produit ⁄ quotient de deux fonctions (une entrée, formes « produit de deux fonctions »,
+« quotient des deux fonctions »…), coût moyen, seuil de rentabilité, coût unitaire, fonction de référence, suite qui tend
+vers, adhérent, majoré (+ « majorer une expression »), minoré, epsilon, delta, êta, quantificateur, seuil, droite achevée,
+**unicité** (liste noire : gardé ici seulement, expliqué au point 5 « il n'y en a qu'une »), encadrement, voisinage,
+théorème du sandwich (des gendarmes, de l'étau), théorème de comparaison, coïncider, paramètre, racine cubique, tangente (la
+droite ET la fonction), formules de Cauchy, fonction irrationnelle, parabole ; retirés (absents du texte) : translation,
+commutative ; asymptote oblique et pente en **y = mx + p** ; « quotient » couvre ses deux sens ; `etape` revues (image et
+abscisse au point 1, asymptote au point 4 où elle est rencontrée). Texte : « c'est-à-dire » → « autrement dit » (point 11),
+« C'est le **théorème de comparaison**. » ajouté dans la phrase d'ouverture du point 6 (le mot n'était que dans un `label`,
+non lu) ; « 0⁄0 » collé (rendu « % » par la police) → « 0 ⁄ 0 » dans tout le chapitre (kicker et vidéo du point 7, kicker
+et badges des points 8 et 10, carte 56gen57) ; légende de l'atelier `aussi-pres-que-tu-veux` (point 3) réécrite DANS LE
+CHAPITRE (widget partagé avec la 4h inchangé) : « pour tous les x de cette bande où la fonction existe », puis « L'atelier ne
+colore pas le point x = a lui-même. Ici, cela ne change rien… » (définition B du point 5). **Gardé** : la lettre p de
+b + a ⁄ (x + p) au point 15 — imposée par le curseur « Décalage p » de `plancher-plafond-widget` (partagé 4h) et par 56gen63
+(`limitesContexte`) ; à trancher par le professeur. Fichier principal : lede (une phrase ε ⁄ δ en plus), checklist + 2
+questions (racines carrées en ±∞ séparément, √(x²) = −x ; domaine d'une composée, deux conditions), `forward` (continuité
+« dans un autre chapitre de 5e », sans lien ; dérivées). Notes de chantier retirées (`⟨à rédiger⟩`, `⟨rédigé par R3⟩`,
+`⟨fin-point⟩`, commentaires de pose), en-têtes des six fichiers réécrits, commentaires de provenance mis à jour (56gen56 au
+point 14). Renvois « (point n) » relus : tous justes dans la numérotation 1–16. `evaluationPayload.ts` :
+`ENONCES_DEMONSTRATION['limites-et-asymptotes']` (109 exemples, tous appariés par clé : 44 repris de 'limites-asymptotes' et
+'fonctions-composees' — deux passés en m, p —, 65 nouveaux), chapitre ajouté à `CHAPITRES_ENONCES_VERIFIES`,
+`QUESTIONS_COMPREHENSION` (16 points, 35 questions ; la question 4h « la limite ne regarde jamais a lui-même » non reprise :
+définition B) ; commentaires de réservation retirés (union, quiz, pilote, adaptateurs, regroupements, chapitres
+fonctionnels, `registry.ts`). Questions « Formule » : `questionsFormules/niveau5e6h.ts` (16 points, 41 questions ; mêmes
+`id` que la 4h pour les formules reprises, sauf l'asymptote oblique en m, p ; associativité non reprise, retirée du point 2).
+Formulaire : dom(f∘g) = {…} coupé en trois `$…$` (il défilait dans la colonne du formulaire à 1 280 px, onglet Réviser).
+Vérifié : `controle:lisibilite` (23 789 mots, 9 mots par phrase, 0 phrase > 25 mots, 0 mot de manuel, 96 mots au lexique ;
+`--plus 20` : 26 phrases de 21 à 24 mots, dont 3 descriptions de cartes de générateurs), `controle:lecture`,
+`verifier-enonces-evaluation`, `verifier-liens-chapitres`, `tsc -b`, build complet (28 pages pré-rendues) ; Playwright sur
+le build (carte, 16 points et Réviser ; iPhone 13 et 1 280 px, clair et sombre, dsf 3) : 0 `$`, 0 `[[`, 0 « ⟨ », 0 « 0⁄0 »,
+0 `.katex-error`, `scrollWidth` = largeur, 0 erreur console, les 24 cartes 56gen51–74 présentes ; ateliers `gendarmes` et
+`aussi-pres-que-tu-veux` ouverts dans leur panneau sans erreur. Captures relues : `scratchpad/c56-limites/R5/`.

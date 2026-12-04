@@ -7,18 +7,19 @@ import { sectionsAsymptotes, recapItemsAsymptotes, formulaireGroupesAsymptotes }
 import { lexiqueLimitesEtAsymptotes } from '../../lexiques/5e-6h/limites-et-asymptotes'
 
 /**
- * 5e (6h), chapitre 3 — Limites et asymptotes (manuel du professeur, chapitre « Limites et asymptotes », p. 102–179).
+ * 5e (6h) — Limites et asymptotes (manuel du professeur, chapitre « Limites et asymptotes », p. 102–179).
  * Décisions du professeur (04/12/2026) : se calquer sur le chapitre 5e (4h) « Limites et asymptotes » (contenu en
- * français simple et générateurs) et y ajouter ce que le manuel 6h couvre en plus ; partie A « Opérations et
+ * français simple et générateurs) et y ajouter ce que le manuel 6h couvre en plus ; partie « Opérations et
  * composition » reprise du chapitre 5e (4h) « Fonctions : rappels et compléments » (+ opérations sur les fonctions) ;
- * partie formelle (adhérence, ε–δ, unicité, sandwich) COMPLÈTE, EN DOUCEUR ; continuité HORS de ce chapitre.
+ * partie formelle (adhérence, ε–δ, unicité, sandwich) complète, en douceur ; asymptote oblique notée y = mx + p ;
+ * continuité HORS de ce chapitre (un autre chapitre de 5e la traitera).
  * Slug `limites-et-asymptotes` (et non `limites-asymptotes`, déjà pris par la 5e (4h) : les slugs de chapitre sont
  * uniques sur tout le site — `lib/questionsFormules/index.ts`, `evaluationPayload.ts`, `generateursPilote.ts`,
  * `banquesVraiFaux.ts` sont indexés par slug seul).
- * Les 16 points vivent dans cinq fichiers (un par partie) pour que plusieurs chantiers les écrivent en parallèle.
- * Squelette du coordinateur (chantier C56L) ; plan des chantiers : `.claude/rules/content-history.md`. Pas encore en
- * français simple déclaré (`scripts/lisibilite/chapitres-francais-simple.json`) : le chantier de rédaction final le
- * fera, avec le lexique `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`. Calculatrice : Casio Graph Math+.
+ * Les 16 points vivent dans cinq fichiers, un par partie (`limites-et-asymptotes/partie-*.ts`).
+ * En français simple : déclaré dans `scripts/lisibilite/chapitres-francais-simple.json`, mots du cours dans
+ * `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`. Calculatrice : Casio Graph Math+. Historique :
+ * `.claude/rules/content-history.md`, section C56L.
  */
 export const limitesEtAsymptotes: ChapterContent = {
   level: '5e (6h)',
@@ -29,7 +30,8 @@ export const limitesEtAsymptotes: ChapterContent = {
   lede:
     "Une **limite** décrit ce que fait une fonction quand $x$ se rapproche d'un nombre, ou part vers $+\\infty$ ou $-\\infty$. " +
     'On commence par revoir le domaine, les opérations sur les fonctions et la composition. ' +
-    'Ensuite, tu découvres la limite avec des suites et des tableaux de valeurs, puis tu la définis avec précision. ' +
+    'Ensuite, tu découvres la limite avec des suites et des tableaux de valeurs. ' +
+    'Puis tu la définis avec précision, avec deux marges $\\varepsilon$ et $\\delta$. ' +
     'Tu apprends à la **calculer**, même devant une forme indéterminée. ' +
     "Enfin, tu trouves les **asymptotes** d'une fonction et tu mènes son étude complète.",
   sections: [...sectionsOperations, ...sectionsDecouvrir, ...sectionsDefinir, ...sectionsCalculer, ...sectionsAsymptotes],
@@ -52,15 +54,16 @@ export const limitesEtAsymptotes: ChapterContent = {
           'l\'équation finale ?',
         'Pour une lecture graphique : ai-je vérifié séparément le signe de **chaque** côté d\'une asymptote verticale ?',
         'Pour une asymptote verticale : ai-je bien vérifié que le numérateur ne s\'annule **pas** au même point ? Sinon, c\'est un point vide, pas une asymptote.',
-        // ⟨à rédiger (R) : une question sur les racines carrées (« en −∞, ai-je écrit √(x²) = −x ? ai-je cherché +∞ et −∞
-        //   séparément ? ») et une sur le domaine d'une composée (« x ∈ dom g et g(x) ∈ dom f ? »).⟩
+        'Avec une racine carrée : ai-je cherché la limite en $+\\infty$ et en $-\\infty$ **séparément** ? ' +
+          'En $-\\infty$, ai-je bien écrit $\\sqrt{x^2}=|x|=-x$ ?',
+        'Pour le domaine d\'une composée $g \\circ f$ : ai-je vérifié les deux conditions, $x \\in \\operatorname{dom} f$ ' +
+          'et $f(x) \\in \\operatorname{dom} g$ ?',
       ],
     },
-    // ⟨à rédiger (R) : `forward` définitif — la continuité (« dans un autre chapitre de 5e », sans lien tant qu'il
-    //   n'existe pas), puis les dérivées ; lien nommé quand ces chapitres de 5e (6h) existeront. Texte provisoire :⟩
     forward:
-      'Ces limites servent ensuite à étudier la **continuité** d\'une fonction, puis ses **dérivées** : ' +
-      'la vitesse à laquelle une fonction change, à un instant précis.',
+      'Ces limites servent ensuite à étudier la **continuité** d\'une fonction, dans un autre chapitre de 5e. ' +
+      'La courbe d\'une fonction continue se trace sans lever le crayon. ' +
+      'Elles servent aussi aux **dérivées**, qui mesurent la vitesse à laquelle une fonction change, à un instant précis.',
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai ou faux — tout le chapitre',
@@ -74,7 +77,5 @@ export const limitesEtAsymptotes: ChapterContent = {
       whereLabel: '5e (6h) → « 65. Limites et asymptotes — quiz vrai/faux »',
     },
   },
-  // Lexique : copie filtrée des lexiques 4h « Limites et asymptotes » et « Fonctions : rappels et compléments »
-  // (étapes remappées) — à compléter par le chantier de rédaction final.
   lexique: lexiqueLimitesEtAsymptotes,
 }

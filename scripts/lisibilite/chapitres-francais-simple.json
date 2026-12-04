@@ -130,6 +130,11 @@
       "chapitre": "5e-6h/fonctions-trigonometriques",
       "themes": ["trigonometrie", "trigonometrie-radians", "trigonometrie-fonctions"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/limites-et-asymptotes",
+      "themes": ["fonctions", "composition", "limites", "limites-formelles"],
+      "exceptions": []
     }
   ]
 }

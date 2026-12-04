@@ -72,14 +72,12 @@ export function branche(
 
 /**
  * 5e (6h) — Limites et asymptotes, partie « Découvrir la limite » (points 3 et 4).
- * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
- * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
- * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
- * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
- * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
+ * Partie de base copiée des chapitres 5e (4h) « Limites et asymptotes » et « Fonctions : rappels et compléments »
+ * (texte en français simple, exemples et figures), complétée d'après le manuel 6h (chapitre « Limites et
+ * asymptotes », p. 102–179). Décisions du professeur (04/12/2026) : partie formelle complète « en douceur » ;
+ * continuité HORS de ce chapitre ; asymptote oblique notée y = mx + p. Cartes : générateurs 56gen51–56gen74
+ * (`entrainement/registry.ts`). En français simple (mots du cours : `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`).
+ * Historique : `.claude/rules/content-history.md`, section C56L.
  */
 
 export const sectionsDecouvrir: ChapterSection[] = [
@@ -226,9 +224,10 @@ export const sectionsDecouvrir: ChapterSection[] = [
         caption:
           'Choisis une marge autour de L, aussi petite que tu veux : c\'est la bande horizontale, de ' +
           'demi-hauteur ε. Cherche ensuite une bande verticale autour de a, de demi-largeur δ. Pour tous ' +
-          'les x de cette bande, sauf x = a lui-même, la courbe doit rester dans la marge. C\'est ce que ' +
-          'veut dire « aussi près qu\'on veut ». Essaie ensuite le saut : quand la marge est petite, ' +
-          'aucune largeur ne marche.',
+          'les x de cette bande où la fonction existe, la courbe doit rester dans la marge. C\'est ce que ' +
+          'veut dire « aussi près qu\'on veut ». L\'atelier ne colore pas le point x = a lui-même. ' +
+          'Ici, cela ne change rien : au point vide, f(a) n\'existe pas. Essaie ensuite le saut : quand la ' +
+          'marge est petite, aucune largeur ne marche, même sans compter x = a.',
       },
       {
         kind: 'rappel',
@@ -555,12 +554,12 @@ export const sectionsDecouvrir: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 67. Limite en un réel : suites et tableaux »',
       },
-      // ⟨fin-point limite-reel⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
   // Point 4 — NOUVEAU (manuel : explorations 7 f–h, 8 et 9 p. 109–112, synthèses 7 et 8 p. 130–132, exercices 4 et 5
-  // p. 161–163) + blocs du point 1 de la 4h (limites de référence, parachutiste) + carte 5gen22 (lecture graphique).
+  // p. 161–163) + blocs du point 1 de la 4h (limites de référence, parachutiste). Pas de carte : la lecture graphique
+  // (56gen56) est au point 14.
   {
     id: 'limites-infinies',
     number: 4,
@@ -906,7 +905,6 @@ export const sectionsDecouvrir: ChapterSection[] = [
           },
         ],
       },
-      // ⟨fin-point limites-infinies⟩
     ],
   },
 ]

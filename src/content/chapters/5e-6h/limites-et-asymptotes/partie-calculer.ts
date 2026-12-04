@@ -2,14 +2,12 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Limites et asymptotes, partie « Calculer des limites » (points 7 à 11).
- * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
- * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
- * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
- * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
- * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
+ * Partie de base copiée des chapitres 5e (4h) « Limites et asymptotes » et « Fonctions : rappels et compléments »
+ * (texte en français simple, exemples et figures), complétée d'après le manuel 6h (chapitre « Limites et
+ * asymptotes », p. 102–179). Décisions du professeur (04/12/2026) : partie formelle complète « en douceur » ;
+ * continuité HORS de ce chapitre ; asymptote oblique notée y = mx + p. Cartes : générateurs 56gen51–56gen74
+ * (`entrainement/registry.ts`). En français simple (mots du cours : `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`).
+ * Historique : `.claude/rules/content-history.md`, section C56L.
  */
 
 export const sectionsCalculer: ChapterSection[] = [
@@ -21,7 +19,7 @@ export const sectionsCalculer: ChapterSection[] = [
     id: 'regles-calcul',
     number: 7,
     title: 'Règles de calcul, formes indéterminées et composée',
-    kicker: 'somme, produit, quotient de limites dans ℝ̄ — ∞ − ∞, 0 · ∞, 0⁄0, ∞⁄∞ — limite de g ∘ f',
+    kicker: 'somme, produit, quotient de limites dans ℝ̄ — ∞ − ∞, 0 · ∞, 0 ⁄ 0, ∞⁄∞ — limite de g ∘ f',
     titreCourt: 'Règles de calcul',
     partie: 'Calculer des limites',
     essentiel: [
@@ -44,7 +42,7 @@ export const sectionsCalculer: ChapterSection[] = [
       },
     ],
     blocks: [
-      { kind: 'video', title: 'Formes indéterminées et opérations sur les limites : 0⁄0, ∞⁄∞, ∞ − ∞', youtubeId: 'BdqbQlLk19I' },
+      { kind: 'video', title: 'Formes indéterminées et opérations sur les limites : 0 ⁄ 0, ∞⁄∞, ∞ − ∞', youtubeId: 'BdqbQlLk19I' },
       {
         kind: 'para',
         text:
@@ -287,19 +285,6 @@ export const sectionsCalculer: ChapterSection[] = [
           'Le théorème ne s\'applique pas : $g$ n\'a pas de limite en 0. ' +
           'En effet, $g(0) = 0$ alors que $g(y) = 2$ tout autour de 0 (définition du point 5).',
       },
-      // ⟨rédigé par R3 (blocs ci-dessus) — NOUVEAU, d'après l'exploration 14 et la synthèse 14 :
-      //   • `definition` ℝ̄ = ℝ ∪ {−∞ ; +∞} (droite achevée) ; compléter les trois tableaux ci-dessus pour qu'ils soient
-      //     ceux du manuel (tableaux 10 à 12 : toutes les cases de m, p, ±∞ ; la case 0 · ∞ ; le quotient « ±∞ ou ⁄ »
-      //     selon le signe du dénominateur) — GARDER les trois `featureTable` copiés (mêmes rangs de blocs), les corriger
-      //     ligne par ligne ; exploration 14 (fig. 16–17 : lim f = 3, lim g = 2 en −2 → lim(f + g) = 5) ;
-      //   • `exempleLibre` « Démonstration — la limite d'une somme est la somme des limites » (cas réel, th. 4.22,
-      //     ex. 12 b, ε ⁄ 2 pour chacune — courte) ; énoncés des th. 4.23 (produit) et 4.24 (quotient) ;
-      //   • `subheading` « Limite d'une fonction composée » ; `definition` th. 4.25 (fig. 47 refaite) ; exemples
-      //     √(1 + 1⁄x²) → 1 en +∞, sin(1⁄x) → 0 en +∞, cos(1⁄x) → 1 en +∞ (ex. 21 b 6) ;
-      //   • `attention` ex. 24 : f(x) = x sin(1⁄x) (0 en 0), g(y) = 2 si y ≠ 0, g(0) = 0 : on ne peut PAS appliquer le
-      //     théorème à g ∘ f en 0 (f vaut 0 en x = 1 ⁄ (kπ), aussi près de 0 qu'on veut : g(f(x)) saute entre 0 et 2,
-      //     pas de limite ; avec la définition B du chapitre, lim g en 0 n'existe pas — c'est l'hypothèse qui manque) ;
-      //     facultatif, à garder court.⟩
       {
         kind: 'entrainement',
         title: 'Opérations dans ℝ̄ et formes indéterminées',
@@ -320,11 +305,10 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 71. Limite d’une fonction composée »',
       },
-      // ⟨fin-point regles-calcul⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
-  // Point 8 — blocs du point 1 de la 4h (forme 0⁄0 factorisée, vraie asymptote verticale, racine double, point vide,
+  // Point 8 — blocs du point 1 de la 4h (forme 0 ⁄ 0 factorisée, vraie asymptote verticale, racine double, point vide,
   // atelier « nid-de-poule ou gouffre ? », carte 5gen20 → 56gen57) + NOUVEAU : polynôme en a, trois cas d'une
   // rationnelle en a (manuel : exploration 16 p. 116–118, synthèses 15 et 16 p. 143–146, exercices 9 b, 17 série 2,
   // 25 p. 164, 169, 176).
@@ -332,7 +316,7 @@ export const sectionsCalculer: ChapterSection[] = [
     id: 'rationnelles-reel',
     number: 8,
     title: 'Polynômes et fonctions rationnelles en un réel',
-    kicker: 'remplacer x par a ; forme k⁄0 : limite infinie, signe de chaque côté ; forme 0⁄0 : factoriser, point vide',
+    kicker: 'remplacer x par a ; forme k⁄0 : limite infinie, signe de chaque côté ; forme 0 ⁄ 0 : factoriser, point vide',
     titreCourt: 'Rationnelles en un réel',
     partie: 'Calculer des limites',
     essentiel: [
@@ -353,17 +337,6 @@ export const sectionsCalculer: ChapterSection[] = [
     ],
     blocks: [
       { kind: 'video', title: 'Point vide ou asymptote verticale ? Tester le numérateur avant de conclure', youtubeId: 'h6Ft2QTFVk4' },
-      // ⟨rédigé par R3 (blocs ci-dessous et après le piège) — NOUVEAU, AVANT l'exemple 0⁄0 copié, d'après la synthèse 15 et l'exploration 16 :
-      //   • polynôme en a : la limite est f(a) (exemple 7x³ − 5x + 2) ; dire, sans lien, que la question « limite = valeur ? »
-      //     sera étudiée avec la continuité, dans un autre chapitre (décision du professeur : continuité HORS chapitre) ;
-      //   • `methode` « rationnelle en a : trois cas » (synthèse 16) : dénominateur non nul → on remplace
-      //     ((x² − 5) ⁄ (x − 2) en 4 = 11⁄2) ; k⁄0 → infini, signe par un tableau de signes du dénominateur ; 0⁄0 →
-      //     factoriser par (x − a) ; exploration 16 : (x² − 5) ⁄ (x − 2) en 2, tableau 7 (1,9… ⁄ 2,1…), « −1⁄0⁻ » = +∞,
-      //     « −1⁄0⁺ » = −∞ (calculs.py) ; (5x − 1) ⁄ (x − 3)² en 3 → +∞ des deux côtés ;
-      //   • tableau « 1⁄xⁿ et 1⁄(x − a)ⁿ : n pair ⁄ n impair » (featureTable) ;
-      //   • exploration 16 b–c : (x² − 5x + 6) ⁄ (x² − 3x + 2) en 2 → −1 ; f et g(x) = (x − 3) ⁄ (x − 1) coïncident sur
-      //     dom f mais ne sont pas égales (domaines différents) — trou en (2 ; −1) ; lien avec le point 2 (domaine) ;
-      //   • ex. 9 b 1–3 : −7 en 2 ; +∞ en −1⁻ ; 3⁄2 en 1 (calculs.py).⟩
       {
         kind: 'para',
         text:
@@ -459,7 +432,7 @@ export const sectionsCalculer: ChapterSection[] = [
       },
       {
         kind: 'exemple',
-        badge: 'forme 0⁄0 — factorisation',
+        badge: 'forme 0 ⁄ 0 — factorisation',
         formula: '$\\displaystyle\\lim_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$',
         steps: [
           { tag: 'vérifier la forme', text: 'En $x=2$ : numérateur $2^2-5\\cdot 2+6=0$ et dénominateur $2-2=0$ → forme $\\dfrac{0}{0}$, il faut factoriser' },
@@ -625,7 +598,7 @@ export const sectionsCalculer: ChapterSection[] = [
       },
       {
         kind: 'exemple',
-        badge: 'forme 0⁄0 — deux fonctions qui coïncident sans être égales',
+        badge: 'forme 0 ⁄ 0 — deux fonctions qui coïncident sans être égales',
         formula: 'Soit $f(x) = \\dfrac{x^2-5x+6}{x^2-3x+2}$. Donne son domaine, puis calcule $\\lim\\limits_{x \\to 2} f(x)$.',
         steps: [
           {
@@ -682,7 +655,7 @@ export const sectionsCalculer: ChapterSection[] = [
           '$\\lim\\limits_{x \\to 1} \\dfrac{x^2+x-2}{x^3-x^2+x-1} = \\dfrac{3}{2}$.',
         steps: [
           {
-            tag: 'première limite — forme 0⁄0',
+            tag: 'première limite — forme 0 ⁄ 0',
             text:
               'En 2, on obtient $\\dfrac{0}{0}$. On factorise : $\\dfrac{(3x+1)(x-2)}{(x-2)(x-3)} = \\dfrac{3x+1}{x-3}$. ' +
               'Cette expression tend vers $\\dfrac{7}{-1} = -7$.',
@@ -726,14 +699,13 @@ export const sectionsCalculer: ChapterSection[] = [
         title: 'Limites, reconnaissance et calcul',
         generatorId: '56gen57',
         description: [
-          'Reconnais la nature d’une limite : finie, forme k⁄0 donc infinie, ou forme indéterminée 0⁄0 ou ∞⁄∞.',
+          'Reconnais la nature d’une limite : finie, forme k⁄0 donc infinie, ou forme indéterminée 0 ⁄ 0 ou ∞⁄∞.',
           'Puis calcule-la : factorisation, terme dominant mis en évidence ou étude de signe, selon le cas.',
           'S’ajoutent les fonctions du manuel : polynôme, double simplification, puissance de (x − a) au dénominateur.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 57. Limites, reconnaissance et calcul »',
       },
-      // ⟨fin-point rationnelles-reel⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1059,7 +1031,6 @@ export const sectionsCalculer: ChapterSection[] = [
           'Exemple : en $+\\infty$, $\\dfrac{5x^2\\sqrt{x}-2x^2-4x+4}{-x\\sqrt{x}-3x+\\sqrt{x+1}}$ se comporte comme ' +
           '$\\dfrac{5x^2\\sqrt{x}}{-x\\sqrt{x}} = -5x$. La limite vaut donc $-\\infty$.',
       },
-      // ⟨rédigé par R3 (blocs ci-dessus), d'après les explorations 15 et 17, les synthèses 15 et 17, ex. 9 a–b, 17 série 3 f.⟩
       {
         kind: 'entrainement',
         title: 'Détective d’erreurs : limites',
@@ -1074,7 +1045,6 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 58. Détective d’erreurs : limites »',
       },
-      // ⟨fin-point rationnelles-infini⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1146,7 +1116,7 @@ export const sectionsCalculer: ChapterSection[] = [
       },
       {
         kind: 'exemple',
-        badge: 'forme 0⁄0 avec une racine — conjuguée au numérateur',
+        badge: 'forme 0 ⁄ 0 avec une racine — conjuguée au numérateur',
         formula: '$\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$',
         steps: [
           {
@@ -1295,13 +1265,13 @@ export const sectionsCalculer: ChapterSection[] = [
       },
       {
         kind: 'exemple',
-        badge: 'discuter selon r — la valeur qui donne 0⁄0',
+        badge: 'discuter selon r — la valeur qui donne 0 ⁄ 0',
         formula: 'Discute $\\lim\\limits_{x \\to 2} \\dfrac{2x-3r}{3x^2-12}$ selon la valeur du réel $r$.',
         steps: [
           { tag: 'remplacer x par 2', text: 'Le numérateur vaut $4-3r$. Le dénominateur vaut $12-12 = 0$.' },
           { tag: 'chercher la valeur à part', text: 'Le numérateur s\'annule si $4-3r = 0$, donc si $r = \\dfrac{4}{3}$.' },
           {
-            tag: 'si r = 4⁄3 : forme 0⁄0',
+            tag: 'si r = 4⁄3 : forme 0 ⁄ 0',
             text:
               'Le quotient vaut $\\dfrac{2(x-2)}{3(x-2)(x+2)}$. On simplifie par $x-2$ : il reste $\\dfrac{2}{3(x+2)}$. ' +
               'Il tend vers $\\dfrac{2}{12} = \\dfrac{1}{6}$.',
@@ -1335,7 +1305,7 @@ export const sectionsCalculer: ChapterSection[] = [
             text: 'Il tend vers $r+\\sqrt{r^2} = r+|r|$. Si $r > 0$, il tend vers $2r > 0$ : la limite vaut $\\dfrac{2r}{0^+} = +\\infty$.',
           },
           {
-            tag: 'si r ≤ 0 : forme 0⁄0',
+            tag: 'si r ≤ 0 : forme 0 ⁄ 0',
             text:
               'Alors $r+|r| = 0$. On multiplie le numérateur et le dénominateur par leurs conjuguées. ' +
               'Le quotient devient $\\dfrac{\\sqrt{x^2+4}+2}{\\sqrt{x^2+r^2}-r}$.',
@@ -1352,14 +1322,13 @@ export const sectionsCalculer: ChapterSection[] = [
           text: 'Si $r \\geq 0$, la limite vaut $+\\infty$. Si $r < 0$, elle vaut $-\\dfrac{2}{r}$. Par exemple, pour $r = -2$, elle vaut 1.',
         },
       },
-      // ⟨rédigé par R3 (blocs ci-dessus), d'après la synthèse 18, l'ex. 17 séries 5 a et *8, l'ex. 18 a–b.⟩
       {
         kind: 'entrainement',
         title: 'Limites avec racines carrées : expression conjuguée',
         generatorId: '56gen59',
         chantier: '5e-6h',
         description: [
-          'Trois formes : ∞ − ∞ (différence de deux racines carrées, aussi avec un coefficient devant x²), 0⁄0 et ∞⁄∞ en −∞. ' +
+          'Trois formes : ∞ − ∞ (différence de deux racines carrées, aussi avec un coefficient devant x²), 0 ⁄ 0 et ∞⁄∞ en −∞. ' +
             'Reconnais la forme, multiplie par l’expression conjuguée, puis simplifie et conclus par une valeur exacte. ' +
             'Nouveau : une racine au numérateur et une au dénominateur, avec deux expressions conjuguées.',
         ],
@@ -1375,7 +1344,6 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 72. Discuter une limite selon un paramètre r »',
       },
-      // ⟨fin-point binome-conjugue⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1667,7 +1635,7 @@ export const sectionsCalculer: ChapterSection[] = [
             tag: 'multiplier par 1 + cos x',
             text:
               'En haut, $(1-\\cos x)(1+\\cos x)$ vaut $1-\\cos^2 x = \\sin^2 x$. ' +
-              'Donc $\\dfrac{1-\\cos x}{x} = \\dfrac{\\sin^2 x}{x(1+\\cos x)}$, c\'est-à-dire $\\dfrac{\\sin x}{x} \\cdot \\dfrac{\\sin x}{1+\\cos x}$. ' +
+              'Donc $\\dfrac{1-\\cos x}{x} = \\dfrac{\\sin^2 x}{x(1+\\cos x)}$, autrement dit $\\dfrac{\\sin x}{x} \\cdot \\dfrac{\\sin x}{1+\\cos x}$. ' +
               'Cela tend vers $1 \\cdot \\dfrac{0}{2} = 0$.',
           },
         ],
@@ -1713,26 +1681,6 @@ export const sectionsCalculer: ChapterSection[] = [
             '$\\lim\\limits_{x \\to +\\infty} \\cos\\dfrac{1}{x} = 1$ et $\\lim\\limits_{x \\to -\\infty} (x+\\sin x) = -\\infty$.',
         },
       },
-      // ⟨rédigé par R3 (blocs ci-dessus) — d'après l'exploration 19 (p. 121–122), la synthèse 23 (p. 158–159) et l'exercice 21 :
-      //   • sin et cos en ±∞ : les valeurs oscillent entre −1 et 1, pas de limite (exploration 19 a–b) ; tan : période π,
-      //     lim en (π⁄2)⁻ = +∞, en (π⁄2)⁺ = −∞, asymptotes x = π⁄2 + kπ — le manuel renvoie à « chap. 3, synth. 7, p. 83 » :
-      //     écrire un lien nommé [[5e-6h/fonctions-trigonometriques#tangente|la fonction tangente]], jamais de numéro ;
-      //   • `application` « le pendule » (exploration 19 c–d + exploration 5) : force tangentielle |P sin α| ; pour de petites
-      //     oscillations, les techniciens la remplacent par |P · α| (α en radians) : sin x ≈ x près de 0 ; figure 24
-      //     (forces) en schéma simple ou texte seul ;
-      //   • sin x ⁄ x en 0 : « 0⁄0 », pas de factorisation possible ; tableau 9 (x = ±0,5 ; ±0,2 ; ±0,1 ; ±0,01 ; ±0,001 ;
-      //     ±0,0001 → 0,9588510772 ; 0,9933466540 ; 0,9983341665 ; 0,9999833334 ; 0,9999998333 ; 0,9999999983, calculs.py ;
-      //     mêmes valeurs à gauche : fonction paire) ; figures 25 (sin x ⁄ x sur [−3π ; 4π], point vide en (0 ; 1)) et 26
-      //     (zoom sur [−1 ; 1]) en `curvePlot` ;
-      //   • `exempleLibre` « Démonstration — lim sin x ⁄ x = 1 » (synthèse 23 a–b) : sur ]0 ; π⁄2[, sin x < x < tan x
-      //     (fig. 56 graphes ; fig. 57 cercle : MB < arc AM < AT) ; diviser par sin x > 0 → cos x < sin x ⁄ x < 1 ;
-      //     THÉORÈME DU SANDWICH (point 6) en 0⁺ → 1 (le manuel « prend la limite » de chaque membre avant de savoir
-      //     qu'elle existe : écrire directement le sandwich) ; côté gauche par parité (sin(−x) ⁄ (−x) = sin x ⁄ x) ;
-      //     dire honnêtement, comme le manuel, que l'inégalité sin x < x < tan x est lue sur la figure ;
-      //   • ex. 21 a : sin 2x ⁄ x → 2 ; tan x ⁄ x → 1 ; sin x ⁄ (2x) → 1⁄2 ; sin 3x ⁄ (2x) → 3⁄2 ; 3 sin x ⁄ (4x) → 3⁄4 ;
-      //     (1 − cos x) ⁄ x → 0 ; ex. 21 b : 1 ⁄ sin x en 0 (−∞ ⁄ +∞) ; 1 ⁄ cos x en π⁄2 et 3π⁄2 ; (1 − cos x) ⁄ sin x → 0 ;
-      //     2x ⁄ (tan x + 1) en −π⁄4 (+∞ à gauche, −∞ à droite) ; cos(1⁄x) → 1 en +∞ ; x + sin x → −∞ en −∞ (calculs.py).
-      //   Calculatrice : Casio Graph Math+, mode Radian obligatoire pour le tableau.⟩
       {
         kind: 'atelier',
         tag: 'sinus-tangente-cercle-widget',
@@ -1753,7 +1701,6 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 73. sin x ⁄ x et limites trigonométriques »',
       },
-      // ⟨fin-point limites-trigonometriques⟩
     ],
   },
 ]

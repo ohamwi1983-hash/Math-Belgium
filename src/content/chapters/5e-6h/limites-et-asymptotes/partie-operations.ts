@@ -2,14 +2,12 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Limites et asymptotes, partie « Opérations et composition » (points 1 et 2).
- * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
- * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
- * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
- * professeur (04/12/2026) : partie formelle complète « en douceur » ; continuité HORS de ce chapitre.
- * Cartes : identifiants des copies 56gen51–56gen65 (plan du chantier D, alias provisoires vers les applis 4h dans
- * `entrainement/registry.ts`). Marqueurs `// ⟨à rédiger (R) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et
- * `// ⟨atelier …⟩` = emplacements réservés aux chantiers E et G. Garder `// ⟨fin-point …⟩` en dernière ligne de
- * chaque `blocks`. Plan : `scratchpad/c56-limites/plan.md` (et `.claude/rules/content-history.md`).
+ * Partie de base copiée des chapitres 5e (4h) « Limites et asymptotes » et « Fonctions : rappels et compléments »
+ * (texte en français simple, exemples et figures), complétée d'après le manuel 6h (chapitre « Limites et
+ * asymptotes », p. 102–179). Décisions du professeur (04/12/2026) : partie formelle complète « en douceur » ;
+ * continuité HORS de ce chapitre ; asymptote oblique notée y = mx + p. Cartes : générateurs 56gen51–56gen74
+ * (`entrainement/registry.ts`). En français simple (mots du cours : `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`).
+ * Historique : `.claude/rules/content-history.md`, section C56L.
  */
 
 export const sectionsOperations: ChapterSection[] = [
@@ -729,7 +727,6 @@ export const sectionsOperations: ChapterSection[] = [
           'Les points obtenus dessinent $x + \\sin x$, $x \\sin x$ ou $\\dfrac{\\sin x}{x}$. ' +
           'Pour le quotient, il n\'y a pas d\'image en 0 : la courbe a un point vide.',
       },
-      // ⟨fin-point domaine-operations⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1427,7 +1424,6 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 55. Composée de fonctions — lecture graphique »',
       },
-      // ⟨fin-point composer-decomposer⟩
     ],
   },
 ]
@@ -1486,7 +1482,7 @@ export const formulaireGroupesOperations: FormulaireGroupe[] = [
   {
     title: "Composer f et g — domaine d'une composée",
     formulas: [
-      { text: '$\\operatorname{dom}(f\\circ g) = \\{x \\in \\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$', condition: 'les deux conditions à la fois' },
+      { text: '$\\operatorname{dom}(f\\circ g) =$ $\\{x \\in \\operatorname{dom} g :$ $g(x) \\in \\operatorname{dom} f\\}$', condition: 'les deux conditions à la fois' },
       { text: 'première condition : $x \\in \\operatorname{dom} g$', condition: 'sinon g(x) n’existe même pas' },
       { text: 'deuxième condition : $g(x) \\in \\operatorname{dom} f$', condition: 'la valeur g(x) doit pouvoir être reçue par f' },
       { text: 'image de g sans point commun avec dom f : la composée n’est définie nulle part', condition: '$\\operatorname{dom}(f\\circ g) = \\varnothing$' },
