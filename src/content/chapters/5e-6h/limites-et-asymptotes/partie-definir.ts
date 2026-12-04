@@ -667,11 +667,16 @@ export const sectionsDefinir: ChapterSection[] = [
           caption: 'Karl Weierstrass (1815–1897), photographie d\'époque.',
         },
       },
-      // ⟨atelier à poser (chantier G) : `bande-epsilon-delta-widget` — on choisit ε (curseur), la bande horizontale se
-      //   resserre autour de b ; on règle δ ; les points de la courbe dans la bande verticale s'allument en vert s'ils
-      //   restent dans la marge, en rouge sinon ; « δ conseillé » affiché pour les fonctions affines ; cinq onglets
-      //   (b en a, +∞ en a, −∞ en a, b en +∞, b en −∞) ; exemple du saut où aucun δ ne marche.
-      //   Distinct de `aussi-pres-que-tu-veux-widget` (point 3, idée intuitive) : ici les cinq définitions formelles.⟩
+      {
+        kind: 'atelier',
+        tag: 'bande-epsilon-delta-widget',
+        label: 'Manipule toi-même — la bande ε et δ',
+        caption:
+          'Choisis une des cinq définitions. Règle la marge ε (ou le seuil s) : c\'est la bande horizontale. ' +
+          'Règle ensuite la distance δ (ou le seuil r) : c\'est la bande verticale. Dans la bande verticale, ' +
+          'la courbe est verte si elle respecte la marge, rouge sinon. Essaie aussi le saut, 1⁄(x − 1) et sin x. ' +
+          'Pour eux, une petite marge ne laisse aucun δ possible.',
+      },
       // ⟨carte à poser (chantier E) : 56gen68 « Définition ε–δ : trouver δ pour un ε donné » (whereLabel « 68. … »).⟩
       // ⟨fin-point definition-formelle⟩
     ],
@@ -928,9 +933,15 @@ export const sectionsDefinir: ChapterSection[] = [
           caption: R`$x + \sin x$ (orange) reste au-dessus de la droite $y = x - 1$ (vert), qui monte sans fin`,
         },
       },
-      // ⟨atelier à poser (chantier G) : `gendarmes-widget` — trois courbes g ≤ f ≤ h ; on resserre g et h vers L (curseur
-      //   ou zoom) ; f oscille entre elles (x² sin(1 ⁄ x), x sin(1 ⁄ x), la fonction du point 5) ; la bande ε du point 5
-      //   montrée : si g et h y entrent, f aussi.⟩
+      {
+        kind: 'atelier',
+        tag: 'gendarmes-widget',
+        label: 'Manipule toi-même — les deux gendarmes',
+        caption:
+          'Les deux gendarmes g et h ont la même limite L. La fonction f reste coincée entre eux. ' +
+          'Fais approcher x de a : les trois images se resserrent vers L. Choisis une marge ε. ' +
+          'Dans la bande verticale, g et h sont dans la marge, donc f aussi. Avec x sin(1⁄x), essaie le piège −x et x.',
+      },
       // ⟨carte à poser (chantier E) : 56gen69 « Théorème du sandwich : encadrer pour trouver la limite » (whereLabel
       //   « 69. … »).⟩
       // ⟨fin-point sandwich-comparaison⟩

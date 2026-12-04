@@ -485,9 +485,15 @@ export const sectionsDecouvrir: ChapterSection[] = [
         label: 'Un tableau aide à deviner, il ne prouve rien',
         text: R`Des valeurs calculées sur une seule suite peuvent tromper. Pour être sûr qu'une limite existe, il faut une définition précise. Tu la découvres au point 5, avec deux petits nombres : $\varepsilon$ et $\delta$.`,
       },
-      // ⟨atelier à poser (chantier G) : `suites-approchent-widget` — on choisit a (réel, ou 0 avec 0⁻ ⁄ 0⁺) et une
-      //   fonction ; les termes a − 1⁄10ⁿ et a + 1⁄10ⁿ se placent sur l'axe, leurs images sur la courbe et dans un tableau ;
-      //   deux suites différentes peuvent donner deux résultats (x + cos(π⁄x)).⟩
+      {
+        kind: 'atelier',
+        tag: 'suites-approchent-widget',
+        label: 'Manipule toi-même — approcher a par des suites',
+        caption:
+          'Choisis une fonction. Les valeurs de x se rapprochent de a : a − 1⁄10ⁿ à gauche, a + 1⁄10ⁿ à droite. ' +
+          'Regarde leurs images sur la courbe et dans le tableau. Ajoute ensuite une autre suite, a ∓ 3⁄10ⁿ. ' +
+          'Avec x + cos(π⁄x), les deux suites donnent deux résultats différents : la limite n\'existe pas.',
+      },
       {
         kind: 'exemple',
         badge: 'quand la limite n\'existe pas — limites différentes à gauche et à droite',

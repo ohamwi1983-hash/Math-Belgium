@@ -270,6 +270,9 @@ export type InteractiveWidgetTag =
   | 'sinus-tangente-cercle-widget'
   | 'calculatrice-piege-widget'
   | 'operations-courbes-widget'
+  | 'suites-approchent-widget'
+  | 'bande-epsilon-delta-widget'
+  | 'gendarmes-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }
