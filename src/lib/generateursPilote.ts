@@ -470,4 +470,10 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'binome-conjugue', generatorId: '56gen72', label: 'Discuter une limite selon un paramètre r (56gen72)', processus: 2 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limites-trigonometriques', generatorId: '56gen73', label: 'sin x ⁄ x et limites trigonométriques (56gen73)', processus: 2 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-irrationnelles', generatorId: '56gen74', label: "Asymptotes d'une fonction irrationnelle (56gen74)", processus: 2 },
+  // 5e (6h), « Limites et asymptotes » : nouveaux générateurs 56gen66–56gen70 (chantier E1, 04/12/2026).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'domaine-operations', generatorId: '56gen66', label: 'Opérations sur les fonctions : domaine et zéros (56gen66)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limite-reel', generatorId: '56gen67', label: 'Limite en un réel : suites et tableaux (56gen67)', processus: 1 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'definition-formelle', generatorId: '56gen68', label: 'Définition ε–δ : trouver δ pour un ε donné (56gen68)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'sandwich-comparaison', generatorId: '56gen69', label: 'Théorème du sandwich (56gen69)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'regles-calcul', generatorId: '56gen70', label: 'Opérations dans ℝ̄ et formes indéterminées (56gen70)', processus: 1 },
 ]

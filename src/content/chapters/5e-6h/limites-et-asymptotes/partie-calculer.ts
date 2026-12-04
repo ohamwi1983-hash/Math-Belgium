@@ -300,7 +300,16 @@ export const sectionsCalculer: ChapterSection[] = [
       //     théorème à g ∘ f en 0 (f vaut 0 en x = 1 ⁄ (kπ), aussi près de 0 qu'on veut : g(f(x)) saute entre 0 et 2,
       //     pas de limite ; avec la définition B du chapitre, lim g en 0 n'existe pas — c'est l'hypothèse qui manque) ;
       //     facultatif, à garder court.⟩
-      // ⟨carte à poser (chantier E) : 56gen70 « Opérations dans ℝ̄ et formes indéterminées » (whereLabel « 70. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Opérations dans ℝ̄ et formes indéterminées',
+        generatorId: '56gen70',
+        description: [
+          'Avec les limites de f et de g, calcule la limite de f + g, f · g ou f ⁄ g, ou reconnais une forme indéterminée. Puis, pour une expression, choisis la technique qui lève l\'indétermination.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 70. Opérations dans ℝ̄ et formes indéterminées »',
+      },
       {
         kind: 'entrainement',
         title: 'Limite d’une fonction composée',

@@ -583,6 +583,11 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // 56gen69 théorème du sandwich ; 56gen70 opérations dans ℝ̄ et formes indéterminées ; 56gen71 limite d'une composée ;
   // 56gen72 discussion selon un paramètre r ; 56gen73 sin x ⁄ x et limites trigonométriques ; 56gen74 asymptotes d'une
   // fonction irrationnelle.
+  '56gen66': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen66').then((m) => ({ default: m.App56gen66 }))),
+  '56gen67': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen67').then((m) => ({ default: m.App56gen67 }))),
+  '56gen68': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen68').then((m) => ({ default: m.App56gen68 }))),
+  '56gen69': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen69').then((m) => ({ default: m.App56gen69 }))),
+  '56gen70': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen70').then((m) => ({ default: m.App56gen70 }))),
   // Chantier E2 (04/12/2026) : 56gen71–56gen74.
   '56gen71': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen71').then((m) => ({ default: m.App56gen71 }))),
   '56gen72': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen72').then((m) => ({ default: m.App56gen72 }))),
