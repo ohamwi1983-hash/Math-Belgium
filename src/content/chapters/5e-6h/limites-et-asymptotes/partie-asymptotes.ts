@@ -1,7 +1,8 @@
 import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
- * 5e (6h) — Limites et asymptotes, partie « Asymptotes » (points 12 à 15).
+ * 5e (6h) — Limites et asymptotes, partie « Asymptotes » (points 12 à 16 ; l'ancien point 15 a été découpé en deux
+ * points 15 « En contexte » et 16 « Étude complète », réponse du professeur du 04/12/2026).
  * Squelette du coordinateur (04/12/2026, chantier C56L) : COPIE des chapitres 5e (4h) « Limites et asymptotes » et
  * « Fonctions : rappels et compléments » (texte en français simple, exemples et figures repris tels quels), adaptée à
  * la 5e (6h), plus les points nouveaux du manuel (chapitre « Limites et asymptotes », p. 102–179). Décisions du
@@ -25,20 +26,20 @@ export const sectionsAsymptotes: ChapterSection[] = [
     titreCourt: 'Asymptotes et Cauchy',
     partie: 'Asymptotes',
     essentiel: [
-      'AV $x=a$ : une limite infinie en a, d\'un côté suffit. AH $y=b$ : f(x) tend vers b en $+\\infty$ ou en $-\\infty$. AO $y=ax+b$ : $f(x)-(ax+b)$ tend vers 0.',
-      '$a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.',
-      'Fonction rationnelle : asymptote horizontale si deg(N) ≤ deg(D), oblique seulement si deg(N) = deg(D) + 1. Le signe de $f(x)-(ax+b)$ donne la position de la courbe.',
+      'AV $x=a$ : une limite infinie en a, d\'un côté suffit. AH $y=b$ : f(x) tend vers b en $+\\infty$ ou en $-\\infty$. AO $y=mx+p$ : $f(x)-(mx+p)$ tend vers 0.',
+      'Formules de Cauchy, pour toute fonction : $m = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $p = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - mx]$. Pour une fonction rationnelle, la division euclidienne aussi : l\'asymptote est le quotient, jamais le reste.',
+      'Fonction rationnelle : asymptote horizontale si deg(N) ≤ deg(D), oblique seulement si deg(N) = deg(D) + 1. Le signe de $f(x)-(mx+p)$ donne la position de la courbe.',
     ],
     enTroisPhrases: [
       'Une asymptote est une droite dont la courbe se rapproche sans fin.',
-      'Pour une asymptote oblique $y = ax+b$ : $a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$.',
+      'Pour une asymptote oblique $y = mx+p$ : $m = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $p = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - mx]$.',
       'Par la division euclidienne, l\'asymptote est le quotient, jamais le reste.',
     ],
     cartes: [
       { question: 'Asymptote oblique de $f(x) = \\dfrac{x^2-3x+5}{x-1}$ ?', reponse: '$f(x) = x-2 + \\dfrac{3}{x-1}$ : l\'asymptote est $y = x-2$.' },
-      { question: 'deg(N) = deg(D) : quel type d\'asymptote ?', reponse: 'Horizontale (a = 0) : y vaut le rapport des coefficients dominants.' },
-      { question: 'deg(N) = deg(D) + 2 : y a-t-il une asymptote oblique ?', reponse: 'Non : a est infini. La courbe part vers l\'infini plus vite qu\'une droite.' },
-      { question: '$f(x)-(x+1) = \\dfrac{2x-4}{x^2+2x+5}$ : où la courbe est-elle au-dessus de $y = x+1$ ?', reponse: 'Le dénominateur est toujours positif : au-dessus pour $x > 2$, en dessous pour $x < 2$, point commun $(2\\,;3)$.' },
+      { question: '$f(x)=\\dfrac{3x^2}{2-x}$ : $m$ et $p$ par les formules de Cauchy ?', reponse: '$m = -3$, puis $p = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{6x}{2-x} = -6$ : asymptote $y = -3x-6$.' },
+      { question: '$f(x) = 2x-\\dfrac{1}{3x}+1$ : quelles asymptotes ?', reponse: 'Verticale $x = 0$ et oblique $y = 2x+1$, car $\\dfrac{1}{3x} \\to 0$ en $\\pm\\infty$.' },
+      { question: 'deg(N) = deg(D) + 2 : y a-t-il une asymptote oblique ?', reponse: 'Non : m est infini. La courbe part vers l\'infini plus vite qu\'une droite.' },
     ],
     blocks: [
       { kind: 'video', title: 'Définir une asymptote : verticale, horizontale, oblique', youtubeId: 'Fa8J6v_n4Pw' },
@@ -54,7 +55,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'courbe approche d\'aussi près que tu veux, en général sans l\'atteindre. « En ' +
           'général » seulement : une courbe peut croiser son asymptote, parfois plusieurs fois. ' +
           'Ce qui compte, c\'est qu\'elle s\'en rapproche sans fin aux extrémités : tout à gauche ou ' +
-          'tout à droite du graphique. Tu le verras dans l\'étude complète, au point 15.',
+          'tout à droite du graphique. Tu le verras dans l\'étude complète, au point 16.',
       },
       {
         kind: 'definition',
@@ -68,12 +69,14 @@ export const sectionsAsymptotes: ChapterSection[] = [
             '$\\displaystyle\\lim_{x \\to a^+} f(x) = \\pm\\infty$ ou ' +
             '$\\displaystyle\\lim_{x \\to a^-} f(x) = \\pm\\infty$.',
           'Une **asymptote horizontale (AH)** d\'équation y=b existe si ' +
-            '$\\displaystyle\\lim_{x \\to +\\infty} f(x) = b$ ou ' +
-            '$\\displaystyle\\lim_{x \\to -\\infty} f(x) = b$.',
-          'Une **asymptote oblique (AO)** d\'équation $y=ax+b$ ($a \\neq 0$) existe si ' +
-            '$\\displaystyle\\lim_{x \\to +\\infty} [f(x)-(ax+b)] = 0$ ou ' +
-            '$\\displaystyle\\lim_{x \\to -\\infty} [f(x)-(ax+b)] = 0$. Oblique veut dire penchée : ni ' +
+            '$\\displaystyle\\lim_{x \\to +\\infty} f(x) = b$ (AH à droite) ou ' +
+            '$\\displaystyle\\lim_{x \\to -\\infty} f(x) = b$ (AH à gauche).',
+          'Une **asymptote oblique (AO)** d\'équation $y=mx+p$ ($m \\neq 0$) existe si ' +
+            '$\\displaystyle\\lim_{x \\to +\\infty} [f(x)-(mx+p)] = 0$ (AO à droite) ou ' +
+            '$\\displaystyle\\lim_{x \\to -\\infty} [f(x)-(mx+p)] = 0$ (AO à gauche). Oblique veut dire penchée : ni ' +
             'horizontale, ni verticale.',
+          '« À droite » veut dire en $+\\infty$, « à gauche » en $-\\infty$. Les deux côtés n\'ont pas toujours la même ' +
+            'asymptote : étudie-les séparément. Avec $m=0$, la droite $y=mx+p$ est horizontale : c\'est une AH.',
         ],
       },
       {
@@ -139,23 +142,23 @@ export const sectionsAsymptotes: ChapterSection[] = [
         kind: 'rappel',
         label: 'Rappel — condition d\'existence d\'une asymptote oblique',
         items: [
-          'Prends la droite d\'équation y=ax+b, avec a≠0. Elle est asymptote oblique à la courbe de f ' +
-            'en +∞ si $\\displaystyle\\lim_{x \\to +\\infty} [f(x)-(ax+b)] = 0$. Même chose en −∞. En pratique, ' +
-            'tu trouves a et b par deux limites, l\'une après l\'autre : $a = \\displaystyle\\lim_{x \\to \\pm\\infty} ' +
-            '\\dfrac{f(x)}{x}$ puis $b = \\displaystyle\\lim_{x \\to \\pm\\infty} [f(x) - ax]$.',
+          'Prends la droite d\'équation $y=mx+p$, avec $m \\neq 0$. Elle est asymptote oblique à la courbe de f ' +
+            'en +∞ si $\\displaystyle\\lim_{x \\to +\\infty} [f(x)-(mx+p)] = 0$. Même chose en −∞. En pratique, ' +
+            'tu trouves $m$ et $p$ par deux limites, l\'une après l\'autre : $m = \\displaystyle\\lim_{x \\to \\pm\\infty} ' +
+            '\\dfrac{f(x)}{x}$ puis $p = \\displaystyle\\lim_{x \\to \\pm\\infty} [f(x) - mx]$. Ce sont les **formules de Cauchy**, démontrées plus bas.',
         ],
       },
       {
         kind: 'methode',
         label: 'Méthode — lien avec le degré, pour une fonction rationnelle N(x) ÷ D(x)',
         items: [
-          '**deg(N) < deg(D)** ⟹ asymptote horizontale particulière : **y=0**. Ici a=0 et b=0 : la ' +
+          '**deg(N) < deg(D)** ⟹ asymptote horizontale particulière : **y=0**. Ici m=0 et p=0 : la ' +
             'fraction tend directement vers 0. Ici, deg(N) est le degré du numérateur, et deg(D) celui ' +
             'du dénominateur.',
-          '**deg(N) = deg(D)** ⟹ asymptote horizontale. Ici a=0 et b est le rapport des coefficients ' +
+          '**deg(N) = deg(D)** ⟹ asymptote horizontale. Ici m=0 et p est le rapport des coefficients ' +
             'dominants. C\'est un cas particulier du modèle oblique.',
-          '**deg(N) = deg(D)+1** ⟹ asymptote oblique (a fini, non nul).',
-          '**deg(N) ≥ deg(D)+2** ⟹ **pas** d\'asymptote de cette forme : a est infini, ou ' +
+          '**deg(N) = deg(D)+1** ⟹ asymptote oblique (m fini, non nul).',
+          '**deg(N) ≥ deg(D)+2** ⟹ **pas** d\'asymptote de cette forme : m est infini, ou ' +
             'n\'existe pas. La courbe part vers l\'infini plus vite qu\'une droite.',
           'En résumé : une asymptote horizontale existe dès que deg(N) ≤ deg(D). Une ' +
             'asymptote oblique (non horizontale) existe seulement si deg(N) = deg(D)+1, exactement.',
@@ -169,10 +172,10 @@ export const sectionsAsymptotes: ChapterSection[] = [
           { tag: 'vérifier la condition de degré', text: 'deg(numérateur)=2, deg(dénominateur)=1, soit exactement 1 de plus → asymptote oblique garantie' },
           { tag: 'méthode 1 — division euclidienne de x²−3x+5 par x−1', text: '$x^2-3x+5 = (x-1)(x-2) + 3$. Le quotient est x − 2 et le reste est 3, comme dans une division avec reste entre nombres.' },
           { tag: 'réécrire f(x)', text: '$f(x) = x-2 + \\dfrac{3}{x-1}$' },
-          { tag: 'méthode 2 — vérification par les limites : a = lim f(x) / x', text: '$a = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^2-3x+5}{x^2-x} = 1$ (rapport des coefficients dominants $x^2/x^2$)' },
-          { tag: 'b = lim (f(x) − x)', text: '$b = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{-2x+5}{x-1} = -2$ (rapport des coefficients dominants $-2x/x$)' },
+          { tag: 'méthode 2 — vérification par Cauchy : m = lim f(x) / x', text: '$m = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^2-3x+5}{x^2-x} = 1$ (rapport des coefficients dominants $x^2/x^2$)' },
+          { tag: 'p = lim (f(x) − x)', text: '$p = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{-2x+5}{x-1} = -2$ (rapport des coefficients dominants $-2x/x$)' },
         ],
-        result: { tag: 'asymptote oblique — le quotient SEUL, jamais le reste', text: '$y = x-2$' },
+        result: { tag: 'asymptote oblique — le quotient seul, jamais le reste', text: '$y = x-2$' },
         illustration: {
           kind: 'curvePlot',
           curves: [{ fn: (x) => (x * x - 3 * x + 5) / (x - 1), tone: 'accent' }],
@@ -206,37 +209,37 @@ export const sectionsAsymptotes: ChapterSection[] = [
           {
             kind: 'para',
             text:
-              'Suppose que la division euclidienne a donné $f(x) = ax+b+r(x)$, avec $a\\neq 0$. Le ' +
+              'Suppose que la division euclidienne a donné $f(x) = mx+p+r(x)$, avec $m\\neq 0$. Le ' +
               'reste $r(x)$ (le reste divisé par le dénominateur) tend vers $0$ quand $x \\to +\\infty$, ' +
               'comme $\\dfrac{3}{x-1}$ dans l\'exemple. On veut montrer que la méthode des limites ' +
-              'retrouve les mêmes $a$ et $b$.',
+              'retrouve les mêmes $m$ et $p$.',
           },
           {
             kind: 'para',
             text:
               '**1.** Divise chaque terme par $x$ ($x\\neq 0$) : ' +
-              '$\\dfrac{f(x)}{x} = \\dfrac{ax}{x}+\\dfrac{b}{x}+\\dfrac{r(x)}{x} = a+\\dfrac{b}{x}+r(x)\\cdot\\dfrac{1}{x}$.',
+              '$\\dfrac{f(x)}{x} = \\dfrac{mx}{x}+\\dfrac{p}{x}+\\dfrac{r(x)}{x}$, soit $\\dfrac{f(x)}{x} = m+\\dfrac{p}{x}+r(x)\\cdot\\dfrac{1}{x}$.',
           },
           {
             kind: 'para',
             text:
-              '**2.** Quand $x \\to +\\infty$ : $\\dfrac{b}{x} \\to 0$ (limite de référence, multipliée ' +
-              'par la constante $b$) et $r(x)\\cdot\\dfrac{1}{x} \\to 0\\cdot 0 = 0$ (produit de deux ' +
-              'limites finies). Donc $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = a+0+0 = a$ : ' +
-              'la première limite redonne le coefficient $a$ du quotient.',
+              '**2.** Quand $x \\to +\\infty$ : $\\dfrac{p}{x} \\to 0$ (limite de référence, multipliée ' +
+              'par la constante $p$) et $r(x)\\cdot\\dfrac{1}{x} \\to 0\\cdot 0 = 0$ (produit de deux ' +
+              'limites finies). Donc $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = m+0+0 = m$ : ' +
+              'la première limite redonne le coefficient $m$ du quotient.',
           },
           {
             kind: 'para',
             text:
-              '**3.** Retire $ax$ : $f(x)-ax = b+r(x)$. Quand $x \\to +\\infty$, $r(x) \\to 0$, donc ' +
-              '$\\displaystyle\\lim_{x \\to +\\infty} \\big[f(x)-ax\\big] = b+0 = b$ : la seconde limite ' +
-              'redonne la constante $b$ du quotient.',
+              '**3.** Retire $mx$ : $f(x)-mx = p+r(x)$. Quand $x \\to +\\infty$, $r(x) \\to 0$, donc ' +
+              '$\\displaystyle\\lim_{x \\to +\\infty} \\big[f(x)-mx\\big] = p+0 = p$ : la seconde limite ' +
+              'redonne la constante $p$ du quotient.',
           },
           {
             kind: 'para',
             text:
-              '**Conclusion.** Les deux méthodes mènent à la même droite $y=ax+b$. L\'écart ' +
-              '$f(x)-(ax+b) = r(x)$ tend vers $0$ : c\'est la définition d\'une asymptote ' +
+              '**Conclusion.** Les deux méthodes mènent à la même droite $y=mx+p$. L\'écart ' +
+              '$f(x)-(mx+p) = r(x)$ tend vers $0$ : c\'est la définition d\'une asymptote ' +
               'oblique. Le raisonnement est le même en $-\\infty$.',
           },
         ],
@@ -255,7 +258,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         label: 'Vérifier le degré avant de se lancer',
         text:
           'Si deg(N)=deg(D), inutile de chercher une oblique : c\'est une horizontale, avec ' +
-          'a=0. Si deg(N)≥deg(D)+2, inutile aussi : aucune droite ne peut suivre une ' +
+          'm=0. Si deg(N)≥deg(D)+2, inutile aussi : aucune droite ne peut suivre une ' +
           'courbe qui part aussi vite vers l\'infini.',
       },
       {
@@ -272,7 +275,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
             text: '$2x^3+x^2-1 = (x^2+1)(2x+1) + (-2x-2)$ ; vérification : $(x^2+1)(2x+1) = 2x^3+x^2+2x+1$, et $2x^3+x^2+2x+1-2x-2 = 2x^3+x^2-1$',
           },
           { tag: 'réécrire f(x)', text: '$f(x) = 2x+1+\\dfrac{-2x-2}{x^2+1}$ : le reste a un degré plus petit que $x^2+1$. Donc la fraction tend vers $0$ en $\\pm\\infty$.' },
-          { tag: 'recoupement — le reste s\'annule', text: '$-2x-2 = 0 \\iff x = -1$, et $f(-1) = \\dfrac{-2+1-1}{2} = -1 = 2\\cdot(-1)+1$' },
+          { tag: 'recoupement — le reste s\'annule', text: '$-2x-2 = 0 \\iff x = -1$, et $f(-1) = \\dfrac{-2+1-1}{2} = -1$. C\'est bien $2\\cdot(-1)+1$.' },
         ],
         result: {
           tag: 'conclusion',
@@ -312,7 +315,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         kind: 'methode',
         label: 'Méthode — position de la courbe par rapport à son asymptote',
         items: [
-          'Écris l\'écart $f(x)-(ax+b)$ sous la forme d\'**une seule fraction** $\\dfrac{R(x)}{D(x)}$. Pour une asymptote horizontale $y=k$, écris $f(x)-k$. Cette fraction, c\'est le reste de la division euclidienne divisé par le dénominateur.',
+          'Écris l\'écart $f(x)-(mx+p)$ sous la forme d\'**une seule fraction** $\\dfrac{R(x)}{D(x)}$. Pour une asymptote horizontale $y=k$, écris $f(x)-k$. Cette fraction, c\'est le reste de la division euclidienne divisé par le dénominateur.',
           'Étudie le **signe** de cette fraction avec un tableau de signes. Ce tableau donne le signe de chaque facteur, intervalle par intervalle. Positif : la courbe est **au-dessus** de l\'asymptote. Négatif : **en dessous**. Nul : la courbe **recoupe** son asymptote.',
           'Les points de recoupement sont les solutions de $R(x)=0$ (le dénominateur ne s\'annule pas). Leur ordonnée se lit sur l\'asymptote.',
           'Le signe de l\'écart pour $x$ très grand dit de quel côté la courbe approche son asymptote en $+\\infty$. Pour x très négatif, il dit de quel côté elle l\'approche en $-\\infty$.',
@@ -323,7 +326,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         label: 'Exemple résolu — au-dessus, en dessous, recoupement',
         blocks: [
           { kind: 'para', text: 'Prends $f(x)=\\dfrac{x^3+3x^2+9x+1}{x^2+2x+5}$. La droite $d : y=x+1$ est son asymptote oblique. Étudie la position de la courbe de $f$ par rapport à $d$.' },
-          { kind: 'para', text: '**Écart réduit au même dénominateur.** $(x+1)(x^2+2x+5)=x^3+3x^2+7x+5$, donc $f(x)-(x+1)=\\dfrac{x^3+3x^2+9x+1-(x^3+3x^2+7x+5)}{x^2+2x+5}=\\dfrac{2x-4}{x^2+2x+5}$.' },
+          { kind: 'para', text: '**Écart réduit au même dénominateur.** $(x+1)(x^2+2x+5)=x^3+3x^2+7x+5$, donc l\'écart vaut $\\dfrac{x^3+3x^2+9x+1-(x^3+3x^2+7x+5)}{x^2+2x+5}$, soit $f(x)-(x+1)=\\dfrac{2x-4}{x^2+2x+5}$.' },
           { kind: 'para', text: '**Signe.** Le discriminant du dénominateur vaut $\\Delta=2^2-4\\cdot 5=-16<0$. Le dénominateur n\'a donc pas de racine : il est toujours positif. Le signe de l\'écart est celui de $2x-4$, qui s\'annule en $x=2$.' },
           {
             kind: 'signTable',
@@ -362,23 +365,134 @@ export const sectionsAsymptotes: ChapterSection[] = [
         label: 'Reste constant, dénominateur sans racine',
         text: 'Prends un reste constant $c$, non nul, et un dénominateur qui ne s\'annule jamais. Alors l\'écart $\\dfrac{c}{D(x)}$ garde le signe de $c$. La courbe reste du même côté de son asymptote sur tout $\\mathbb{R}$ : au-dessus si $c>0$, en dessous si $c<0$. Elle ne la recoupe jamais.',
       },
-      // ⟨à rédiger (R) — compléments du manuel, aux bons endroits de ce point (garder tous les blocs copiés) :
-      //   • notation du manuel y = mx + p (le cours copié écrit y = ax + b) : choisir UNE notation pour tout le chapitre
-      //     — proposer y = mx + p comme le manuel, ou garder ax + b en donnant la correspondance une fois (à trancher
-      //     par le professeur, voir le plan § 7) ;
-      //   • `definition` 4.27 complétée : asymptote horizontale ou oblique « à droite » (en +∞) ou « à gauche » (en −∞),
-      //     m = 0 → l'oblique est horizontale ; fig. 49 ;
-      //   • exploration 18 (revue de janvier 2008) : f(x) = 0,25x + 5 − 1 ⁄ (x + 1), f(1) = 4,75 (475 abonnés), f(2) ≈ 5,17
-      //     (517, + 42), plus de 1 200 abonnés à partir de 29 mois, augmentation mensuelle → 25 (calculs.py) ; le manuel
-      //     numérote « fig. 23 » deux figures différentes (p. 120) : sans effet ici ;
-      //   • `exempleLibre` « Démonstration — les formules de Cauchy » (th. 4.28, p. 150) : m = lim f(x) ⁄ x, puis
-      //     « d asymptote ⟺ lim (f(x) − mx) = p » ; exemple 3x² ⁄ (2 − x) : m = −3, p = −6, AO y = −3x − 6 ;
-      //   • synthèse 21 : un polynôme de degré > 1 n'a pas d'asymptote ; une droite est sa propre asymptote ;
-      //     rationnelles : AV en une racine du dénominateur (après avoir vérifié le numérateur), AH si deg N ≤ deg D,
-      //     AO si deg N = deg D + 1 ; exemples (3x² − 7x + 2) ⁄ (x² − x − 6) (AH y = 3, AV x = −2 et x = 3) ; −3x ⁄ (x² + 1)
-      //     (AH y = 0) ; (−x² + 5x − 7) ⁄ (x − 3) = −x + 2 − 1 ⁄ (x − 3) (AO y = −x + 2) ;
-      //   • ex. 10 (asymptotes oui ou non : −4x ⁄ (x² + 1) ; (1 − x) ⁄ (x − 5) ; 2x − 1 ⁄ (3x) + 1 → AV x = 0, AO y = 2x + 1) ;
-      //     ex. 11 (une courbe peut-elle couper une AV ? non ; une AH ou une AO ? oui ; combien d'asymptotes au plus ?).⟩
+      { kind: 'subheading', text: 'Pour toute fonction : les formules de Cauchy' },
+      {
+        kind: 'intuition',
+        label: 'D\'où viennent m et p ?',
+        text:
+          'En janvier, une revue compte $f(x)=0{,}25x+5-\\dfrac{1}{x+1}$ centaines d\'abonnés, $x$ mois plus tard. ' +
+          'Après un mois, $f(1)=4{,}75$ : 475 abonnés. Après deux mois, $f(2)\\approx 5{,}17$ : 517 abonnés, soit 42 de plus. ' +
+          'Plus tard, le gain mensuel se stabilise vers 25 abonnés : la courbe suit la droite $y=0{,}25x+5$. ' +
+          'La pente $m=0{,}25$ est ce que $f(x)$ gagne quand $x$ grandit de 1 : c\'est pourquoi $\\dfrac{f(x)}{x}$ tend vers $m$. ' +
+          'L\'écart $f(x)-0{,}25x$ tend vers la hauteur $p=5$. La revue dépasse 1 200 abonnés à partir de 29 mois.',
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Démonstration — les formules de Cauchy',
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              'Ces formules marchent pour **toute** fonction, pas seulement pour les fractions de polynômes. ' +
+              'Elles portent le nom du mathématicien français **Augustin Louis Cauchy** (1789–1857). ' +
+              'On travaille en $+\\infty$ ; en $-\\infty$, le raisonnement est le même.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**1.** Appelle $e(x)=f(x)-(mx+p)$ l\'écart entre la courbe et la droite. Alors $f(x)=mx+p+e(x)$. ' +
+              'Dire que la droite $y=mx+p$ est asymptote, c\'est dire que $e(x) \\to 0$.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**2.** Si la droite est asymptote, divise par $x$ ($x\\neq 0$) : $\\dfrac{f(x)}{x} = m+\\dfrac{p}{x}+\\dfrac{e(x)}{x}$. ' +
+              'Quand $x \\to +\\infty$, $\\dfrac{p}{x} \\to 0$ et $\\dfrac{e(x)}{x} \\to \\dfrac{0}{+\\infty} = 0$. ' +
+              'Donc $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = m$.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**3.** Retire $mx$ : $f(x)-mx = p+e(x)$. Si $e(x) \\to 0$, alors $f(x)-mx \\to p$. ' +
+              'Dans l\'autre sens : si $f(x)-mx \\to p$, alors $e(x) = \\big(f(x)-mx\\big)-p \\to p-p = 0$.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Conclusion.** La droite $y=mx+p$ est asymptote si et seulement si $\\displaystyle\\lim_{x \\to +\\infty} \\big[f(x)-mx\\big] = p$. ' +
+              'En pratique, calcule d\'abord $m$, puis $p$. Si une des deux limites est infinie ou n\'existe pas, il n\'y a ' +
+              'pas d\'asymptote oblique. Par exemple, $f(x)=x+\\sqrt{x}$ donne $m=1$, mais $f(x)-x=\\sqrt{x} \\to +\\infty$.',
+          },
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'formules de Cauchy — une asymptote oblique des deux côtés',
+        formula: '$f(x) = \\dfrac{3x^2}{2-x}$. Détermine son asymptote oblique avec les formules de Cauchy.',
+        steps: [
+          { tag: 'm = lim f(x) / x — degrés égaux', text: '$m = \\displaystyle\\lim_{x \\to \\pm\\infty} \\dfrac{3x^2}{2x-x^2} = \\dfrac{3}{-1} = -3$ (rapport des coefficients dominants)' },
+          { tag: 'p = lim (f(x) − mx) = lim (f(x) + 3x)', text: '$p = \\displaystyle\\lim_{x \\to \\pm\\infty} \\left(\\dfrac{3x^2}{2-x}+3x\\right)$. Au même dénominateur : $\\dfrac{3x^2+6x-3x^2}{2-x} = \\dfrac{6x}{2-x}$. Degrés égaux : $p = \\dfrac{6}{-1} = -6$.' },
+          { tag: 'vérification par la division euclidienne', text: '$3x^2 = (2-x)(-3x-6)+12$, donc $f(x) = -3x-6+\\dfrac{12}{2-x}$ : même droite.' },
+        ],
+        result: { tag: 'asymptote oblique, en −∞ et en +∞', text: '$y = -3x-6$ (et l\'asymptote verticale $x=2$)' },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => (3 * x * x) / (2 - x), tone: 'accent', xMin: -8, xMax: 1.85 },
+            { fn: (x) => (3 * x * x) / (2 - x), tone: 'accent', xMin: 2.15, xMax: 10 },
+          ],
+          xMin: -8,
+          xMax: 10,
+          xTicks: [2],
+          fixedYRange: { min: -42, max: 30 },
+          verticalAsymptotes: [{ x: 2, label: 'x=2' }],
+          obliqueAsymptotes: [{ a: -3, b: -6, label: 'y=−3x−6' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption:
+            '$f(x)=\\dfrac{3x^2}{2-x}$ : au-dessus de $y=-3x-6$ à gauche de 2, en dessous à droite. ' +
+            'L\'écart vaut $\\dfrac{12}{2-x}$',
+        },
+      },
+      { kind: 'subheading', text: 'Polynômes et fonctions rationnelles : toutes les asymptotes' },
+      {
+        kind: 'methode',
+        label: 'Méthode — trouver toutes les asymptotes d\'un polynôme ou d\'une fonction rationnelle',
+        items: [
+          '**Polynôme de degré 2 ou plus** : aucune asymptote. La courbe part vers l\'infini plus vite que toute droite. ' +
+            'Une fonction constante ou du premier degré est une droite : elle est sa propre asymptote.',
+          '**Asymptotes verticales** d\'une fonction rationnelle : calcule la limite en chaque racine du dénominateur. ' +
+            'Si le numérateur ne s\'annule pas, c\'est une asymptote verticale. S\'il s\'annule aussi, simplifie : ce peut être un point vide.',
+          '**Asymptote horizontale** si deg(N) ≤ deg(D) : $y=0$ si deg(N) < deg(D), le rapport des coefficients dominants s\'ils sont égaux.',
+          '**Asymptote oblique** si deg(N) = deg(D) + 1 : par la division euclidienne ou par les formules de Cauchy.',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'trois fonctions rationnelles, trois sortes d\'asymptotes',
+        formula:
+          'Trouve toutes les asymptotes de $f(x)=\\dfrac{3x^2-7x+2}{x^2-x-6}$, de $g(x)=\\dfrac{-3x}{x^2+1}$ et de ' +
+          '$h(x)=\\dfrac{-x^2+5x-7}{x-3}$.',
+        steps: [
+          {
+            tag: 'f — asymptotes verticales',
+            text: '$x^2-x-6=(x+2)(x-3)$. Le numérateur vaut 28 en $-2$ et 8 en 3 : jamais 0. Deux asymptotes verticales, $x=-2$ et $x=3$.',
+          },
+          { tag: 'f — degrés égaux', text: '$\\displaystyle\\lim_{x \\to \\pm\\infty} f(x) = \\dfrac{3}{1} = 3$ : asymptote horizontale $y=3$' },
+          { tag: 'g — dénominateur jamais nul, degré du haut plus petit', text: '$x^2+1>0$ : aucune asymptote verticale. $\\displaystyle\\lim_{x \\to \\pm\\infty} g(x) = 0$ : asymptote horizontale $y=0$' },
+          {
+            tag: 'h — un degré de plus en haut',
+            text: 'Le numérateur vaut $-1$ en 3 : asymptote verticale $x=3$. Division : $-x^2+5x-7$ s\'écrit $(x-3)(-x+2)-1$. Donc $h(x)=-x+2-\\dfrac{1}{x-3}$.',
+          },
+        ],
+        result: {
+          tag: 'conclusion',
+          text:
+            '$f$ : $x=-2$, $x=3$ et $y=3$. $g$ : seulement $y=0$. $h$ : $x=3$ et l\'asymptote oblique $y=-x+2$, ' +
+            'car $\\dfrac{1}{x-3} \\to 0$ en $\\pm\\infty$.',
+        },
+      },
+      {
+        kind: 'astuce',
+        label: 'Couper une asymptote ? Combien d\'asymptotes au plus ?',
+        text:
+          'La courbe d\'une fonction touche une asymptote verticale $x=a$ en un point au plus. C\'est $(a\\,;f(a))$, ' +
+          'si $a$ est dans le domaine. Une fonction rationnelle ne la touche jamais : $a$ est exclu. ' +
+          'Une asymptote horizontale ou oblique peut être croisée, même une infinité de fois (point 14). ' +
+          'Il peut y avoir autant d\'asymptotes verticales que l\'on veut : la fonction tangente en a une infinité. ' +
+          'Mais de chaque côté, la courbe suit au plus **une** droite : ' +
+          'une horizontale ou une oblique, jamais les deux. Cela fait au plus deux asymptotes non verticales.',
+      },
       {
         kind: 'entrainement',
         title: 'Asymptote oblique',
@@ -401,36 +515,239 @@ export const sectionsAsymptotes: ChapterSection[] = [
     id: 'asymptotes-irrationnelles',
     number: 13,
     title: 'Asymptotes des fonctions irrationnelles',
-    kicker: 'des racines carrées : chercher en +∞ ET en −∞ séparément ; Cauchy seulement s\'il n\'y a pas d\'asymptote horizontale',
+    kicker: 'des racines carrées : chercher en +∞ et en −∞ séparément ; Cauchy seulement du côté sans asymptote horizontale',
     titreCourt: 'Fonctions irrationnelles',
     partie: 'Asymptotes',
-    // ⟨à rédiger (R) : `essentiel` (« avec une racine carrée, on calcule la limite en +∞ et en −∞ SÉPARÉMENT : les
-    //   asymptotes peuvent être différentes » ; « AV : seulement là où un dénominateur s'annule » ; « en −∞,
-    //   √(x²) = −x ») ; `enTroisPhrases` ; 2 à 4 `cartes` (p. ex. « −1 − 2x + √(4x² − 2x) en +∞ ? → −3⁄2 (AH) ;
-    //   en −∞ ? → +∞, AO y = −4x − 1⁄2 », « √(x² + 4) − √(x² − 4) a-t-elle une asymptote verticale ? → non, pas de
-    //   dénominateur »).⟩
+    essentiel: [
+      'Avec une racine carrée, calcule la limite en $+\\infty$ et en $-\\infty$ **séparément**. Les deux côtés peuvent avoir des asymptotes différentes.',
+      'Asymptote verticale seulement là où un dénominateur s\'annule, parfois d\'un seul côté. Cauchy seulement du côté où il n\'y a pas d\'asymptote horizontale.',
+      'En $-\\infty$, $\\sqrt{x^2}=|x|=-x$. Calcule le numérateur avant de parler de forme indéterminée.',
+    ],
+    enTroisPhrases: [
+      'Une fonction irrationnelle contient $x$ sous une racine carrée.',
+      'On cherche ses asymptotes en $-\\infty$ et en $+\\infty$ séparément.',
+      'En $-\\infty$, $\\sqrt{x^2}$ vaut $-x$, pas $x$.',
+    ],
+    cartes: [
+      { question: '$-1-2x+\\sqrt{4x^2-2x}$ en $+\\infty$ et en $-\\infty$ ?', reponse: '$-\\dfrac{3}{2}$ en $+\\infty$ (asymptote horizontale). $+\\infty$ en $-\\infty$, avec l\'asymptote oblique $y=-4x-\\dfrac{1}{2}$.' },
+      { question: '$\\sqrt{x^2+4}-\\sqrt{x^2-4}$ a-t-elle une asymptote verticale ?', reponse: 'Non : il n\'y a pas de dénominateur. Asymptote horizontale $y=0$ des deux côtés.' },
+      { question: 'Pour $x<0$, que vaut $\\sqrt{4x^2}$ ?', reponse: '$|2x| = -2x$ : la racine carrée d\'un carré n\'est jamais négative.' },
+      { question: '$\\dfrac{x+\\sqrt{x^2+1}}{\\sqrt{x^2-1}}$ en $-1$ : forme $\\dfrac{0}{0}$ ?', reponse: 'Non : le numérateur vaut $-1+\\sqrt{2}\\approx 0{,}41$. On a « $\\dfrac{0{,}41}{0^+}$ » $=+\\infty$.' },
+    ],
     blocks: [
       {
         kind: 'para',
         text:
-          '**Point en cours de rédaction.** ' +
-          'Les asymptotes des fonctions avec une racine carrée arrivent bientôt.',
+          'Une **fonction irrationnelle** contient $x$ sous une racine carrée, comme $\\sqrt{x^2+4}-\\sqrt{x^2-4}$. ' +
+          'Ses asymptotes se cherchent comme au point 12, avec deux précautions. Le domaine coupe souvent la droite ' +
+          'en morceaux. Et les deux côtés, $-\\infty$ et $+\\infty$, ne se ressemblent pas toujours.',
       },
-      // ⟨à rédiger (R) — d'après la synthèse 22 (p. 153–157) et les exercices 19 (série 2) et 20 :
-      //   • `methode` (synthèse 22) : AV seulement en un zéro d'un dénominateur (en calculant la limite, d'un seul côté
-      //     si le domaine l'impose) ; AH : limites en +∞ et en −∞ séparément ; AO par Cauchy (point 12), seulement du
-      //     côté où il n'y a pas d'AH ;
-      //   • exemple 1 : √(x² + 4) − √(x² − 4), dom ]−∞ ; −2] ∪ [2 ; +∞[, pas de dénominateur donc pas d'AV, binôme conjugué
-      //     → 8 ⁄ (√(x² + 4) + √(x² − 4)) → 0 : AH y = 0 des deux côtés (fig. 53) ;
-      //   • exemple 2 : −1 − 2x + √(4x² − 2x), dom ]−∞ ; 0] ∪ [1⁄2 ; +∞[ ; en +∞ → −3⁄2 (AH à droite) ; en −∞ → +∞ ;
-      //     Cauchy en −∞ : m = −4 (|x| = −x !), p = −1⁄2 : AO y = −4x − 1⁄2 à gauche (fig. 54) ;
-      //   • exemple 3 : (x + √(x² + 1)) ⁄ √(x² − 1), dom ]−∞ ; −1[ ∪ ]1 ; +∞[ ; en 1⁺ : numérateur 1 + √2 (le manuel écrit
-      //     « 2 ⁄ 0⁺ » : erreur), +∞ : AV x = 1 ; en −1⁻ : numérateur −1 + √2 ≈ 0,414 ≠ 0, donc « 0,414 ⁄ 0⁺ » = +∞
-      //     DIRECTEMENT (le manuel parle de forme « 0⁄0 » et multiplie par la conjuguée : erreur, ne pas recopier) ;
-      //     AV x = −1 ; limites d'un seul côté (le domaine l'impose) ; AH y = 2 en +∞, y = 0 en −∞ (fig. 55) ; tout
-      //     recalculé dans calculs.py ;
-      //   • ex. 19 série 2 : x ± √(x² − 1), 2x + √(x² − 1), x√(x² − 1), −x + √(x² − 1), x + √(x² − 1) ⁄ x — associer
-      //     aux graphiques (deux asymptotes différentes à gauche et à droite) ; ex. 20 f₃, f₄, f₉, f₁₃, f₁₄, f₁₅.⟩
+      {
+        kind: 'methode',
+        label: 'Méthode — les asymptotes d\'une fonction irrationnelle',
+        items: [
+          '**Domaine** : sous une racine carrée, positif ou nul ; un dénominateur, jamais nul.',
+          '**Asymptotes verticales** : seulement en un zéro d\'un dénominateur. Calcule la limite en ce nombre, ' +
+            'du côté où la fonction existe : le domaine impose parfois un seul côté.',
+          '**Asymptotes horizontales** : calcule la limite en $+\\infty$ et la limite en $-\\infty$, **séparément**. ' +
+            'Contrairement aux fonctions rationnelles, les deux résultats peuvent être différents.',
+          '**Asymptote oblique** : par les formules de Cauchy (point 12). Seulement du côté où il n\'y a pas ' +
+            'd\'asymptote horizontale : de chaque côté, la courbe suit au plus une droite.',
+        ],
+      },
+      {
+        kind: 'piege',
+        label: 'En −∞, la racine carrée de x² vaut −x',
+        text:
+          'Pour sortir $x$ d\'une racine, on écrit $\\sqrt{4x^2-2x}=\\sqrt{x^2}\\cdot\\sqrt{4-\\dfrac{2}{x}}$. ' +
+          'Or $\\sqrt{x^2}=|x|$ : c\'est $x$ si $x>0$, mais $-x$ si $x<0$. Une racine carrée n\'est jamais négative. ' +
+          'En $-\\infty$, écrire $x\\sqrt{4-\\dfrac{2}{x}}$ donne un mauvais signe, donc une mauvaise asymptote.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'irrationnelle — pas de dénominateur, la même asymptote des deux côtés',
+        formula: '$f(x)=\\sqrt{x^2+4}-\\sqrt{x^2-4}$. Détermine son domaine et ses asymptotes.',
+        steps: [
+          { tag: 'domaine', text: '$x^2+4>0$ toujours ; $x^2-4\\geq 0 \\iff x\\leq -2$ ou $x\\geq 2$. Domaine $= ]-\\infty\\,;-2] \\cup [2\\,;+\\infty[$.' },
+          { tag: 'asymptote verticale ?', text: 'Il n\'y a aucun dénominateur : aucune asymptote verticale.' },
+          {
+            tag: 'en ±∞ — forme ∞ − ∞, expression conjuguée',
+            text: '$f(x) = \\dfrac{(x^2+4)-(x^2-4)}{\\sqrt{x^2+4}+\\sqrt{x^2-4}}$, soit $f(x) = \\dfrac{8}{\\sqrt{x^2+4}+\\sqrt{x^2-4}}$',
+          },
+          { tag: 'limite — le dénominateur part vers +∞', text: '$\\displaystyle\\lim_{x \\to \\pm\\infty} f(x) = \\dfrac{8}{+\\infty} = 0$. Ici, $x^2$ ne voit pas le signe de $x$ : même calcul des deux côtés.' },
+        ],
+        result: { tag: 'conclusion', text: 'Asymptote horizontale $y=0$, en $-\\infty$ et en $+\\infty$. Aucune autre asymptote.' },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => Math.sqrt(x * x + 4) - Math.sqrt(Math.max(0, x * x - 4)), tone: 'accent', xMin: -9, xMax: -2 },
+            { fn: (x) => Math.sqrt(x * x + 4) - Math.sqrt(Math.max(0, x * x - 4)), tone: 'accent', xMin: 2, xMax: 9 },
+          ],
+          xMin: -9,
+          xMax: 9,
+          xTicks: [-2, 2],
+          fixedYRange: { min: -1, max: 3.5 },
+          horizontalAsymptotes: [{ y: 0, label: 'y=0' }],
+          points: [
+            { x: -2, y: Math.sqrt(8), label: '', tone: 'accent', style: 'filled' },
+            { x: 2, y: Math.sqrt(8), label: '(2;2,83)', tone: 'accent', style: 'filled', labelPos: 'right' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption: '$f(x)=\\sqrt{x^2+4}-\\sqrt{x^2-4}$ : deux morceaux, la même asymptote $y=0$ des deux côtés',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'irrationnelle — une asymptote horizontale à droite, une oblique à gauche',
+        formula: '$f(x)=-1-2x+\\sqrt{4x^2-2x}$. Détermine son domaine et ses asymptotes.',
+        steps: [
+          { tag: 'domaine', text: '$4x^2-2x=2x(2x-1)$ est positif ou nul pour $x\\leq 0$ ou $x\\geq \\dfrac{1}{2}$. Domaine $= ]-\\infty\\,;0] \\cup \\left[\\dfrac{1}{2}\\,;+\\infty\\right[$. Pas de dénominateur : aucune asymptote verticale.' },
+          {
+            tag: 'en +∞ — forme −∞ + ∞, expression conjuguée',
+            text: '$f(x) = \\dfrac{(-1-2x)^2-(4x^2-2x)}{-1-2x-\\sqrt{4x^2-2x}}$, soit $f(x) = \\dfrac{6x+1}{-1-2x-\\sqrt{4x^2-2x}}$',
+          },
+          {
+            tag: 'en +∞ — diviser par x > 0, donc √(x²) = x',
+            text: '$f(x) = \\dfrac{6+\\frac{1}{x}}{-\\frac{1}{x}-2-\\sqrt{4-\\frac{2}{x}}}$ tend vers $\\dfrac{6}{-2-2} = -\\dfrac{3}{2}$ : asymptote horizontale $y=-\\dfrac{3}{2}$ à droite.',
+          },
+          {
+            tag: 'en −∞ — pas d\'asymptote horizontale',
+            text: '$-1-2x \\to +\\infty$ et $\\sqrt{4x^2-2x} \\to +\\infty$ : $f(x) \\to +\\infty$. On cherche une asymptote oblique.',
+          },
+          {
+            tag: 'm — pour x < 0, √(x²) = −x',
+            text: '$\\sqrt{4x^2-2x} = -x\\sqrt{4-\\frac{2}{x}}$, donc $\\dfrac{f(x)}{x} = -\\dfrac{1}{x}-2-\\sqrt{4-\\tfrac{2}{x}}$. Quand $x \\to -\\infty$, cela tend vers $-2-2$ : $m=-4$.',
+          },
+          {
+            tag: 'p = lim (f(x) + 4x), expression conjuguée',
+            text: '$f(x)+4x = 2x-1+\\sqrt{4x^2-2x}$. Avec la conjuguée : $f(x)+4x = \\dfrac{-2x+1}{2x-1-\\sqrt{4x^2-2x}}$. Divise en haut et en bas par $x$ ($x<0$) : $\\dfrac{-2+\\frac{1}{x}}{2-\\frac{1}{x}+\\sqrt{4-\\frac{2}{x}}}$ tend vers $-\\dfrac{2}{4}$, donc $p=-\\dfrac{1}{2}$.',
+          },
+        ],
+        result: {
+          tag: 'conclusion',
+          text: 'À droite, asymptote horizontale $y=-\\dfrac{3}{2}$. À gauche, asymptote oblique $y=-4x-\\dfrac{1}{2}$. Deux côtés, deux asymptotes différentes.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => -1 - 2 * x + Math.sqrt(Math.max(0, 4 * x * x - 2 * x)), tone: 'accent', xMin: -3, xMax: 0 },
+            { fn: (x) => -1 - 2 * x + Math.sqrt(Math.max(0, 4 * x * x - 2 * x)), tone: 'accent', xMin: 0.5, xMax: 5 },
+          ],
+          xMin: -3,
+          xMax: 5,
+          xTicks: [1, 2],
+          fixedYRange: { min: -3, max: 12 },
+          obliqueAsymptotes: [
+            { a: 0, b: -1.5, label: 'y=−3/2 (en +∞)', from: 0.5 },
+            { a: -4, b: -0.5, to: 0 },
+          ],
+          points: [
+            { x: 0, y: -1, label: '', tone: 'accent', style: 'filled' },
+            { x: 0.5, y: -2, label: '', tone: 'accent', style: 'filled' },
+          ],
+          textLabels: [{ x: -2.3, y: 11.2, text: 'y=−4x−1/2', tone: 'good', anchor: 'start' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption: '$f(x)=-1-2x+\\sqrt{4x^2-2x}$ : asymptote oblique à gauche, horizontale à droite. Rien entre 0 et $\\dfrac{1}{2}$',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'irrationnelle — deux asymptotes verticales, chacune d\'un seul côté',
+        formula: '$f(x)=\\dfrac{x+\\sqrt{x^2+1}}{\\sqrt{x^2-1}}$. Détermine son domaine et ses asymptotes.',
+        steps: [
+          { tag: 'domaine — sous la racine ET au dénominateur', text: '$x^2-1>0 \\iff x<-1$ ou $x>1$. Domaine $= ]-\\infty\\,;-1[ \\cup ]1\\,;+\\infty[$. Le dénominateur s\'annule en $-1$ et en 1.' },
+          {
+            tag: 'en 1 — seulement à droite',
+            text: 'Le numérateur tend vers $1+\\sqrt{2}\\approx 2{,}41$, le dénominateur vers $0^+$. Donc $\\displaystyle\\lim_{x \\to 1^+} f(x) = +\\infty$ : asymptote verticale $x=1$.',
+          },
+          {
+            tag: 'en −1 — seulement à gauche ; d\'abord le numérateur',
+            text: 'Le numérateur tend vers $-1+\\sqrt{2}\\approx 0{,}41$ : ce n\'est **pas** 0. Donc « $\\dfrac{0{,}41}{0^+}$ » : $\\displaystyle\\lim_{x \\to -1^-} f(x) = +\\infty$, asymptote verticale $x=-1$.',
+          },
+          {
+            tag: 'en +∞ — mettre x en évidence (x > 0)',
+            text: '$f(x) = \\dfrac{x\\left(1+\\sqrt{1+\\frac{1}{x^2}}\\right)}{x\\sqrt{1-\\frac{1}{x^2}}}$ tend vers $\\dfrac{1+1}{1} = 2$ : asymptote horizontale $y=2$ à droite.',
+          },
+          {
+            tag: 'en −∞ — le numérateur a la forme −∞ + ∞',
+            text: '$x+\\sqrt{x^2+1} = \\dfrac{x^2-(x^2+1)}{x-\\sqrt{x^2+1}}$, soit $\\dfrac{-1}{x-\\sqrt{x^2+1}}$. Le dénominateur tend vers $-\\infty$ : le numérateur de $f$ tend vers 0. Divisé par $\\sqrt{x^2-1} \\to +\\infty$ : $f(x) \\to 0$, asymptote horizontale $y=0$ à gauche.',
+          },
+        ],
+        result: {
+          tag: 'conclusion',
+          text:
+            'Asymptotes verticales $x=-1$ (par la gauche) et $x=1$ (par la droite). Asymptotes horizontales $y=0$ en ' +
+            '$-\\infty$ et $y=2$ en $+\\infty$.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => (x + Math.sqrt(x * x + 1)) / Math.sqrt(Math.max(1e-12, x * x - 1)), tone: 'accent', xMin: -5, xMax: -1.002 },
+            { fn: (x) => (x + Math.sqrt(x * x + 1)) / Math.sqrt(Math.max(1e-12, x * x - 1)), tone: 'accent', xMin: 1.002, xMax: 5 },
+          ],
+          xMin: -5,
+          xMax: 5,
+          xTicks: [-1, 1],
+          fixedYRange: { min: -1, max: 6 },
+          verticalAsymptotes: [{ x: -1, label: 'x=−1' }, { x: 1, label: 'x=1' }],
+          obliqueAsymptotes: [{ a: 0, b: 2, label: 'y=2 (en +∞)', from: 1 }],
+          textLabels: [{ x: -4.8, y: 0.35, text: 'y=0 (en −∞)', tone: 'good', anchor: 'start' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption:
+            '$f(x)=\\dfrac{x+\\sqrt{x^2+1}}{\\sqrt{x^2-1}}$ : chaque asymptote verticale n\'est approchée que d\'un côté, ' +
+            'celui du domaine',
+        },
+      },
+      {
+        kind: 'attention',
+        label: 'Calcule le numérateur avant de parler de forme indéterminée',
+        text:
+          'En $-1$, on pourrait croire à une forme $\\dfrac{0}{0}$ : le dénominateur tend vers 0. Mais le numérateur vaut ' +
+          '$-1+\\sqrt{2}$, qui n\'est pas nul. Inutile de multiplier par l\'expression conjuguée : « $\\dfrac{0{,}41}{0^+}$ » ' +
+          'donne directement $+\\infty$. Une forme indéterminée se constate par le calcul, jamais à l\'œil.',
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Exemple résolu — six fonctions, deux côtés différents',
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              'Ces six fonctions ont toutes le domaine $]-\\infty\\,;-1] \\cup [1\\,;+\\infty[$ et aucune asymptote verticale. ' +
+              'Pour $f_6$, la valeur 0 n\'est pas dans le domaine. On compare leurs asymptotes en $-\\infty$ et en $+\\infty$.',
+          },
+          {
+            kind: 'featureTable',
+            caption: 'Asymptotes de six fonctions avec la racine carrée de x² − 1',
+            headers: ['fonction', 'en −∞', 'en +∞'],
+            rows: [
+              ['$f_1(x)=x+\\sqrt{x^2-1}$', '$y=0$', '$y=2x$'],
+              ['$f_2(x)=2x+\\sqrt{x^2-1}$', '$y=x$', '$y=3x$'],
+              ['$f_3(x)=x\\sqrt{x^2-1}$', 'aucune', 'aucune'],
+              ['$f_4(x)=x-\\sqrt{x^2-1}$', '$y=2x$', '$y=0$'],
+              ['$f_5(x)=-x+\\sqrt{x^2-1}$', '$y=-2x$', '$y=0$'],
+              ['$f_6(x)=x+\\dfrac{\\sqrt{x^2-1}}{x}$', '$y=x-1$', '$y=x+1$'],
+            ],
+          },
+          {
+            kind: 'para',
+            text:
+              '**Pourquoi deux côtés différents ?** Loin de l\'origine, $\\sqrt{x^2-1}$ se comporte comme $|x|$ : comme $x$ ' +
+              'en $+\\infty$, comme $-x$ en $-\\infty$. Ainsi $f_1$ ressemble à $x+x=2x$ à droite, et à $x-x$ à gauche. ' +
+              'Il faut alors la conjuguée : $f_1(x)=\\dfrac{-1}{x-\\sqrt{x^2-1}} \\to 0$ en $-\\infty$.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Le cas de** $f_6$. $\\dfrac{\\sqrt{x^2-1}}{x}$ tend vers 1 en $+\\infty$ et vers $-1$ en $-\\infty$. ' +
+              'D\'où deux asymptotes obliques parallèles : $y=x+1$ à droite, $y=x-1$ à gauche. Pour $f_3$, la valeur absolue ' +
+              'du produit grandit comme $x^2$ : plus vite que toute droite.',
+          },
+        ],
+      },
       // ⟨carte à poser (chantier E) : 56gen74 « Asymptotes d'une fonction irrationnelle (+∞ et −∞ séparés) » (whereLabel
       //   « 74. … »).⟩
       // ⟨fin-point asymptotes-irrationnelles⟩
@@ -744,6 +1061,120 @@ export const sectionsAsymptotes: ChapterSection[] = [
         ],
       },
       {
+        kind: 'exemple',
+        badge: 'lecture — une asymptote verticale, un saut et deux asymptotes différentes',
+        formula:
+          'Le graphique ci-dessous représente une fonction $g$. Lis ses limites en $x=-2$, en $x=1$, en $-\\infty$ ' +
+          'et en $+\\infty$. Quelles sont ses asymptotes ?',
+        steps: [
+          {
+            tag: 'en x=−2 — la courbe monte des deux côtés',
+            text: '$\\displaystyle\\lim_{x \\to -2^-} g(x) = +\\infty$ et $\\displaystyle\\lim_{x \\to -2^+} g(x) = +\\infty$ : asymptote verticale $x=-2$, avec le même signe des deux côtés.',
+          },
+          {
+            tag: 'en x=1 — deux limites finies différentes',
+            text: 'À gauche, la courbe arrive sur le point plein $(1\\,;-2)$ : $\\displaystyle\\lim_{x \\to 1^-} g(x) = -2 = g(1)$. À droite, elle part du point vide $(1\\,;1)$ : $\\displaystyle\\lim_{x \\to 1^+} g(x) = 1$.',
+          },
+          {
+            tag: 'en x=1 — un saut, pas une asymptote',
+            text: 'Les deux limites sont différentes : $g$ n\'a pas de limite en 1. Mais rien ne part vers l\'infini : $x=1$ n\'est **pas** une asymptote.',
+          },
+          { tag: 'à gauche — la courbe s\'aplatit sur y=−3', text: '$\\displaystyle\\lim_{x \\to -\\infty} g(x) = -3$ : asymptote horizontale $y=-3$ en $-\\infty$' },
+          { tag: 'à droite — la courbe longe une droite penchée', text: '$\\displaystyle\\lim_{x \\to +\\infty} g(x) = +\\infty$, et la courbe suit la droite $y=x-1$ : asymptote oblique en $+\\infty$' },
+        ],
+        result: {
+          tag: 'conclusion',
+          text:
+            '$x=-2$ est la seule asymptote verticale. En $x=1$, il y a un saut : pas de limite, pas d\'asymptote. ' +
+            'À gauche, asymptote horizontale $y=-3$ ; à droite, asymptote oblique $y=x-1$.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => -3 + 9 / ((x + 2) * (x + 2)), tone: 'accent', xMin: -8, xMax: -2.3 },
+            { fn: (x) => -3 + 9 / ((x + 2) * (x + 2)), tone: 'accent', xMin: -1.7, xMax: 1 },
+            { fn: (x) => x - 1 + 1 / x, tone: 'accent', xMin: 1, xMax: 7 },
+          ],
+          xMin: -8,
+          xMax: 7,
+          xTicks: [-2, 1],
+          fixedYRange: { min: -4, max: 7 },
+          verticalAsymptotes: [{ x: -2 }],
+          obliqueAsymptotes: [
+            { a: 0, b: -3, to: -2 },
+            { a: 1, b: -1, label: 'y=x−1', from: 1 },
+          ],
+          points: [
+            { x: 1, y: -2, label: '(1;−2)', tone: 'accent', style: 'filled', labelPos: 'right' },
+            { x: 1, y: 1, label: '(1;1)', tone: 'accent', style: 'open', labelPos: 'above' },
+          ],
+          textLabels: [{ x: -7.8, y: -3.6, text: 'y=−3 (en −∞)', tone: 'good', anchor: 'start' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'g(x)',
+          caption:
+            'En $x=-2$, la courbe monte des deux côtés. En $x=1$, elle saute du point plein $(1\\,;-2)$ au point vide ' +
+            '$(1\\,;1)$ : un saut, sans asymptote',
+        },
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Exemple résolu — six fonctions, six ensembles d\'asymptotes',
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              'Voici six fonctions : $f_1(x)=\\dfrac{2x+3}{x^2+4}$, $f_2(x)=\\dfrac{3}{x^2-4}$, $f_3(x)=1+\\dfrac{\\cos 3x}{x}$, ' +
+              '$f_4(x)=\\dfrac{x^3+x^2+x-1}{x}$, $f_5(x)=\\dfrac{x^3-x^2+5x-1}{x^2+1}$ et $f_6(x)=\\dfrac{x^2-3x+4}{x-1}$. ' +
+              'Pour associer chacune à son graphique, cherche d\'abord ses asymptotes.',
+          },
+          {
+            kind: 'featureTable',
+            caption: 'Les asymptotes des six fonctions',
+            headers: ['fonction', 'asymptotes verticales', 'en −∞ et en +∞'],
+            rows: [
+              ['$f_1$', 'aucune : $x^2+4>0$', '$y=0$ : le degré du haut est plus petit'],
+              ['$f_2$', '$x=-2$ et $x=2$', '$y=0$'],
+              ['$f_3$', '$x=0$', '$y=1$, car $\\dfrac{\\cos 3x}{x} \\to 0$'],
+              ['$f_4$', '$x=0$', 'aucune : $f_4(x)=x^2+x+1-\\dfrac{1}{x}$'],
+              ['$f_5$', 'aucune : $x^2+1>0$', '$y=x-1$, car $f_5(x)=x-1+\\dfrac{4x}{x^2+1}$'],
+              ['$f_6$', '$x=1$', '$y=x-2$, car $f_6(x)=x-2+\\dfrac{2}{x-1}$'],
+            ],
+          },
+          {
+            kind: 'para',
+            text:
+              '**Six réponses différentes.** Chaque graphique se reconnaît donc à ses asymptotes, sans tracer point par point. ' +
+              'Pour $f_4$, le quotient $x^2+x+1$ n\'est pas une droite : la courbe part vers l\'infini comme une parabole.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Le cas de** $f_3$ ($x$ en radians). Le nombre $\\cos 3x$ reste entre $-1$ et 1. Divisé par un $x$ qui part ' +
+              'vers $\\pm\\infty$, il tend vers 0 (théorème du sandwich, point 6). La courbe oscille autour de $y=1$ et la recoupe ' +
+              '**une infinité de fois**. Elle s\'en rapproche quand même aux extrémités : $y=1$ est bien une asymptote.',
+          },
+          {
+            kind: 'illustration',
+            illustration: {
+              kind: 'curvePlot',
+              curves: [
+                { fn: (x) => 1 + Math.cos(3 * x) / x, tone: 'accent', xMin: -10, xMax: -0.1 },
+                { fn: (x) => 1 + Math.cos(3 * x) / x, tone: 'accent', xMin: 0.1, xMax: 10 },
+              ],
+              xMin: -10,
+              xMax: 10,
+              xTicks: [],
+              fixedYRange: { min: -3, max: 5 },
+              verticalAsymptotes: [{ x: 0 }],
+              horizontalAsymptotes: [{ y: 1, label: 'y=1' }],
+              xAxisLabel: 'x',
+              yAxisLabel: 'f₃(x)',
+              caption: '$f_3(x)=1+\\dfrac{\\cos 3x}{x}$ croise son asymptote $y=1$ sans fin, de plus en plus près',
+            },
+          },
+        ],
+      },
+      {
         kind: 'piege',
         label: 'Les deux côtés d\'une même asymptote verticale n\'ont pas forcément le même signe',
         text:
@@ -845,13 +1276,13 @@ export const sectionsAsymptotes: ChapterSection[] = [
           },
           { tag: 'premier cas — AV x=2, AH y=3', text: '$f(x) = 3+\\dfrac{1}{x-2} = \\dfrac{3x-5}{x-2}$' },
           { tag: 'vérification', text: 'numérateur en $2$ : $3\\cdot 2-5 = 1 \\neq 0$ → vraie asymptote $x=2$ ; degrés égaux, rapport $\\dfrac{3}{1}$ → $y=3$' },
-          { tag: 'second cas — AV x=−1, AO y=2x+1', text: '$g(x) = 2x+1+\\dfrac{1}{x+1} = \\dfrac{2x^2+3x+2}{x+1}$ (numérateur en $-1$ : $2-3+2 = 1 \\neq 0$)' },
+          { tag: 'second cas — AV x=−1, AO y=2x+1', text: '$g(x) = 2x+1+\\dfrac{1}{x+1}$, soit $g(x) = \\dfrac{2x^2+3x+2}{x+1}$ (numérateur en $-1$ : $2-3+2 = 1 \\neq 0$)' },
         ],
         result: {
           tag: 'à retenir',
           text:
-            '$f(x) = ax+b+\\dfrac{1}{x-r}$ a pour asymptotes $x=r$ et $y=ax+b$ (horizontale si ' +
-            '$a=0$). La réponse n\'est pas unique : $3+\\dfrac{5}{x-2}$ convient aussi.',
+            '$f(x) = mx+p+\\dfrac{1}{x-r}$ a pour asymptotes $x=r$ et $y=mx+p$ (horizontale si ' +
+            '$m=0$). La réponse n\'est pas unique : $3+\\dfrac{5}{x-2}$ convient aussi.',
         },
       },
       {
@@ -896,7 +1327,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         label: 'Méthode — retrouver une fonction à partir de ses asymptotes et d\'un point',
         items: [
           'Pour $f(x)=\\dfrac{ax+b}{x+d}$ : l\'asymptote verticale $x=-d$ donne $d$, car le dénominateur s\'y annule. L\'asymptote horizontale $y=a$ donne $a$ (rapport des coefficients dominants).',
-          'Pour $f(x)=ax+b+\\dfrac{c}{x-p}$ : l\'asymptote oblique $y=ax+b$ donne $a$ et $b$ ; l\'asymptote verticale $x=p$ donne $p$.',
+          'Pour $f(x)=mx+p+\\dfrac{c}{x-r}$ : l\'asymptote oblique $y=mx+p$ donne $m$ et $p$ ; l\'asymptote verticale $x=r$ donne $r$.',
           'La dernière inconnue se trouve avec le **point** du graphe. Remplace $x$ et $f(x)$ par ses coordonnées, puis résous l\'équation du premier degré obtenue.',
           'Vérifie : la limite en la valeur exclue doit être infinie (numérateur non nul). La fonction doit aussi passer par le point.',
         ],
@@ -910,7 +1341,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           { kind: 'para', text: '**Asymptote horizontale.** En $\\pm\\infty$, $f(x)\\to\\dfrac{a}{1}=a$ : donc $a=3$.' },
           { kind: 'para', text: '**Point.** $f(0)=\\dfrac{b}{-2}=1$, donc $b=-2$ et $f(x)=\\dfrac{3x-2}{x-2}$.' },
           { kind: 'para', text: '**Vérification.** En $x=2$, le numérateur vaut $3\\cdot 2-2=4\\neq 0$ : $\\lim\\limits_{x\\to 2^+}f(x)=+\\infty$, l\'asymptote verticale est bien $x=2$ ; et $f(0)=\\dfrac{-2}{-2}=1$.' },
-          { kind: 'para', text: '**Avec une asymptote oblique.** Si $f(x)=ax+b+\\dfrac{c}{x-p}$ a pour asymptotes $y=2x-1$ et $x=1$, et passe par $(2\\,;6)$ : $a=2$, $b=-1$ et $p=1$. Puis $2\\cdot 2-1+\\dfrac{c}{1}=6$, donc $c=3$ et $f(x)=2x-1+\\dfrac{3}{x-1}$.' },
+          { kind: 'para', text: '**Avec une asymptote oblique.** Si $f(x)=mx+p+\\dfrac{c}{x-r}$ a pour asymptotes $y=2x-1$ et $x=1$, et passe par $(2\\,;6)$ : $m=2$, $p=-1$ et $r=1$. Puis $2\\cdot 2-1+\\dfrac{c}{1}=6$, donc $c=3$ et $f(x)=2x-1+\\dfrac{3}{x-1}$.' },
           {
             kind: 'illustration',
             illustration: {
@@ -934,6 +1365,37 @@ export const sectionsAsymptotes: ChapterSection[] = [
         ],
       },
       {
+        kind: 'exemple',
+        badge: 'construction inverse — deux asymptotes verticales',
+        formula:
+          'Invente une fonction dont les asymptotes sont $x=-1$, $x=2$ et $y=2$. Invente ensuite une fonction ' +
+          'avec l\'asymptote verticale $x=-2$, l\'asymptote horizontale $y=2$ et $\\lim\\limits_{x \\to 2} f(x)=+\\infty$.',
+        steps: [
+          {
+            tag: 'l\'idée — un terme qui part vers l\'infini en −1 et en 2',
+            text: '$\\dfrac{1}{(x+1)(x-2)}$ part vers $\\pm\\infty$ en $-1$ et en 2, et tend vers 0 en $\\pm\\infty$. On l\'ajoute à 2.',
+          },
+          {
+            tag: 'premier cas',
+            text: '$f(x) = 2+\\dfrac{1}{(x+1)(x-2)}$, soit $f(x) = \\dfrac{2x^2-2x-3}{x^2-x-2}$. Le numérateur vaut 1 en $-1$ et en 2 : jamais 0, donc deux vraies asymptotes verticales.',
+          },
+          {
+            tag: 'second cas — lire la donnée cachée',
+            text: '$\\lim\\limits_{x \\to 2} f(x)=+\\infty$ : la droite $x=2$ est **aussi** une asymptote verticale. L\'énoncé ne le dit pas, mais c\'est imposé.',
+          },
+          {
+            tag: 'second cas — un carré pour le même signe des deux côtés',
+            text: '$g(x) = 2+\\dfrac{1}{x+2}+\\dfrac{1}{(x-2)^2}$. En 2, le carré est positif des deux côtés : $+\\infty$ à gauche et à droite. En $-2$ : asymptote verticale. En $\\pm\\infty$ : $g(x) \\to 2$.',
+          },
+        ],
+        result: {
+          tag: 'à retenir',
+          text:
+            'Une limite infinie en $a$ donne toujours une asymptote verticale $x=a$. Avant de construire, relis les ' +
+            'données : elles doivent être cohérentes, et certaines en cachent d\'autres.',
+        },
+      },
+      {
         kind: 'entrainement',
         title: 'Retrouver une fonction à partir de ses asymptotes',
         generatorId: '56gen62',
@@ -943,28 +1405,20 @@ export const sectionsAsymptotes: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 62. Retrouver une fonction à partir de ses asymptotes »',
       },
-      // ⟨à rédiger (R) — compléments du manuel :
-      //   • ex. 4 c–g (« compléter les bulles », fig. 60–64 : limite finie d'un côté avec point plein ⁄ point vide, tan en
-      //     ±π⁄4 et ±3π⁄4 sur fig. 61, deux AV et une AH, AO des deux côtés) — à transformer en un exemple de lecture ;
-      //   • ex. 19 série 1 : associer f₁ = (2x + 3) ⁄ (x² + 4), f₂ = 3 ⁄ (x² − 4), f₃ = 1 + cos 3x ⁄ x, f₄ = (x³ + x² + x − 1) ⁄ x,
-      //     f₅ = (x³ − x² + 5x − 1) ⁄ (x² + 1), f₆ = (x² − 3x + 4) ⁄ (x − 1) à leurs graphiques (f₃ : AH y = 1 coupée une
-      //     infinité de fois) ;
-      //   • ex. 22 (inventer une expression) et ex. 23 (esquisser) — deux énoncés du manuel sont incohérents : ex. 22 d
-      //     donne AV x = −2 ET lim f = +∞ en 2 (donc une 2e AV x = 2, à dire) ; ex. 23 e donne AV x = 3 mais des
-      //     limites infinies en 2± (2 ou 3 ?) — ne pas recopier tels quels.⟩
       // ⟨fin-point lecture-graphique⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
-  // Point 15 — point 4 de la 4h « Limites en contexte » COPIÉ (carte 5gen23 → 56gen63) + point 5 de la 4h « Étude
-  // complète » COPIÉ sans la construction inverse, déplacée au point 14 (carte 5gen24 → 56gen64). Manuel : explorations 1
-  // et 8, exercices 20, 25 à 29 p. 174–179.
+  // Point 15 — point 4 de la 4h « Limites en contexte » COPIÉ (carte 5gen23 → 56gen63) + contextes du manuel
+  // (exercices 25 à 29 p. 176–179). Réponse du professeur (04/12/2026, § 7 point 6) : l'ancien point 15 « Limites en
+  // contexte et étude complète » est DÉCOUPÉ en deux — ce point 15 « En contexte » (id `contexte-etude` gardé, pour ne
+  // pas casser les renvois des autres chantiers) et le point 16 « Étude complète » (`etude-fonction`, ci-dessous).
   {
     id: 'contexte-etude',
     number: 15,
-    title: 'Limites en contexte et étude complète',
-    kicker: 'saturation, plancher, plafond, long terme ; étude complète : domaine, asymptotes, limites aux bornes, recoupement',
-    titreCourt: 'Contexte et étude',
+    title: 'Limites en contexte',
+    kicker: 'saturation, plancher, plafond, long terme ; un modèle doit garder un sens ; la calculatrice peut se tromper',
+    titreCourt: 'En contexte',
     partie: 'Asymptotes',
     essentiel: [
       'Le comportement à long terme d\'un modèle se lit comme une limite en $+\\infty$.',
@@ -979,7 +1433,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
     cartes: [
       { question: '$C_u(x) = 8 + \\dfrac{240}{x}$ : coût unitaire à long terme ?', reponse: '8 € : un plancher jamais atteint, car $\\dfrac{240}{x} > 0$.' },
       { question: '$P(x) = \\dfrac{5x+13}{x+2}$ : la population monte-t-elle ou descend-elle ?', reponse: '$P(x) = 5 + \\dfrac{3}{x+2}$, avec $3 > 0$ : elle descend vers 5 milliers.' },
-      { question: '$C(t) = \\dfrac{150t}{100+5t}$ : vers quelle concentration ?', reponse: '$\\dfrac{150}{5} = 30$ g/L, un plafond.' },
+      { question: 'Prix d\'une page $P(n) = 0{,}03+\\dfrac{1{,}35}{n}$ : asymptotes et sens ?', reponse: '$y = 0{,}03$ : le prix d\'une page descend vers 0,03 €. L\'asymptote $n = 0$ n\'a pas de sens : $n \\geq 1$.' },
       { question: '$N(x) = 2x+15-\\dfrac{8}{x+2}$ centaines d\'abonnés : évolution à long terme ?', reponse: 'Asymptote $y = 2x+15$ : environ 2 centaines d\'abonnés de plus par mois, la pente.' },
     ],
     blocks: [
@@ -1103,7 +1557,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'un recensement (un comptage des habitants). Que devient sa population à long terme ? ' +
           'Augmente-t-elle ou diminue-t-elle ?',
         steps: [
-          { tag: 'division euclidienne de 5x+13 par x+2', text: '$5x+13 = 5(x+2)+3 \\implies P(x) = 5+\\dfrac{3}{x+2}$' },
+          { tag: 'division euclidienne de 5x+13 par x+2', text: '$5x+13 = 5(x+2)+3$, donc $P(x) = 5+\\dfrac{3}{x+2}$' },
           { tag: 'limite à long terme', text: '$\\displaystyle\\lim_{x \\to +\\infty} P(x) = 5+0 = 5$' },
           { tag: 'sens — a=3 > 0 (et p=2 > 0)', text: '$P(0) = 5+\\dfrac{3}{2} = 6{,}5 > 5$ : la population part au-dessus de 5 et descend vers 5.' },
         ],
@@ -1136,7 +1590,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         steps: [
           { tag: 'concentration = masse ÷ volume', text: '$C(t) = \\dfrac{Q(t)}{V(t)} = \\dfrac{150t}{100+5t}$ (en g/L)' },
           { tag: 'limite — degrés égaux, rapport des coefficients dominants', text: '$\\displaystyle\\lim_{t \\to +\\infty} C(t) = \\dfrac{150}{5} = 30$' },
-          { tag: 'division euclidienne — le sens', text: '$150t = 30(5t+100) - 3000 \\implies C(t) = 30 - \\dfrac{3000}{100+5t}$ : toujours en dessous de 30, et de plus en plus proche' },
+          { tag: 'division euclidienne — le sens', text: '$150t = 30(5t+100) - 3000$, donc $C(t) = 30 - \\dfrac{3000}{100+5t}$ : toujours en dessous de 30, et de plus en plus proche' },
         ],
         result: {
           tag: 'interprétation',
@@ -1174,7 +1628,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'Un club compte $N(x)=2x+15-\\dfrac{8}{x+2}$ centaines d\'abonnés, $x$ mois après son ' +
           'ouverture. Comment évolue le nombre d\'abonnés à long terme ?',
         steps: [
-          { tag: 'le terme en 8 / (x+2) tend vers 0', text: '$\\displaystyle\\lim_{x \\to +\\infty} \\left[N(x)-(2x+15)\\right] = \\lim_{x \\to +\\infty} -\\dfrac{8}{x+2} = 0$' },
+          { tag: 'le terme en 8 / (x+2) tend vers 0', text: '$N(x)-(2x+15) = -\\dfrac{8}{x+2}$, qui tend vers 0 en $+\\infty$' },
           { tag: 'asymptote oblique', text: '$y = 2x+15$ — la courbe reste juste en dessous, car $-\\dfrac{8}{x+2} < 0$' },
           { tag: 'une valeur — après 12 mois', text: '$N(12) = 24+15-\\dfrac{8}{14} \\approx 38{,}43$, soit environ 3 843 abonnés' },
         ],
@@ -1223,17 +1677,115 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'coût unitaire). Mode plafond : $b + \\dfrac{a}{x + p}$ avec $a < 0$ (la population qui monte). Déplace x. ' +
           'L\'écart à l\'asymptote ne devient jamais nul, aussi grand que x devienne.',
       },
-      // ⟨à rédiger (R) — contextes du manuel (avant la carte 56gen63) :
-      //   • ex. 26 « eau salée » : citerne de 150 l, 20 l par minute d'eau à 10 g⁄l → C(t) = 200t ⁄ (150 + 20t) → 10 g⁄l
-      //     (on pouvait le prévoir : c'est la concentration de l'eau ajoutée) — proche de l'exemple copié « eau salée » :
-      //     en faire un `exemple` court ou une variante ;
-      //   • ex. 27 « prix de revient » : coût d'un syllabus 0,03n + 1,35 € ; prix d'une page 0,03 + 1,35 ⁄ n → 0,03 € (AH) ;
-      //     l'AV n = 0 n'a pas de sens dans le contexte ;
-      //   • ex. 28 « club de loisirs » : f(x) = x⁄4 + 3 − 1 ⁄ (x + 2) (centaines) : 250 membres au départ, ≈ 292 après un
-      //     mois, ≈ 593 après un an ; plus de 1 000 membres à partir de 29 mois ; AO de pente 1⁄4 → environ 25 membres par
-      //     mois (calculs.py) ;
-      //   • ex. 29 « parachute » : 100 kg, vitesse limite 100 m⁄s (fig. 84) : m g = k v² → k = 981 ⁄ 10⁴ ≈ 0,098 N·s²⁄m² ;
-      //     la tangente à l'origine a la pente g = 9,81 (lien avec l'application « parachutiste » du point 4).⟩
+      { kind: 'subheading', text: 'D\'autres situations à long terme' },
+      {
+        kind: 'astuce',
+        label: 'Prévoir la concentration sans calcul',
+        text:
+          'Une citerne contient 150 L d\'eau de pluie. On y verse 20 L d\'eau salée par minute, à 10 g de sel par litre. ' +
+          'Après $t$ minutes, il y a $200t$ grammes de sel dans $150+20t$ litres : $C(t)=\\dfrac{200t}{150+20t}$. ' +
+          'Degrés égaux : $C(t) \\to \\dfrac{200}{20} = 10$ g/L. On pouvait le prévoir. À long terme, presque toute ' +
+          'l\'eau vient de l\'eau salée ajoutée : le mélange prend sa concentration.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'prix de revient — une asymptote verticale sans intérêt dans le contexte',
+        formula:
+          'Le service de photocopies demande 0,03 € par page et 1,35 € pour la reliure d\'un syllabus. ' +
+          'Exprime le coût d\'un syllabus de $n$ pages, puis le prix de revient d\'une page. Que deviennent ses asymptotes dans ce contexte ?',
+        steps: [
+          { tag: 'coût d\'un syllabus de n pages', text: '$C(n) = 0{,}03n+1{,}35$ (en €)' },
+          { tag: 'prix de revient d\'une page = coût ÷ nombre de pages', text: '$P(n) = \\dfrac{0{,}03n+1{,}35}{n} = 0{,}03+\\dfrac{1{,}35}{n}$' },
+          { tag: 'limite en +∞ — asymptote horizontale', text: '$\\displaystyle\\lim_{n \\to +\\infty} P(n) = 0{,}03+0 = 0{,}03$ : asymptote $y=0{,}03$' },
+          { tag: 'asymptote verticale n = 0', text: '$\\dfrac{1{,}35}{n}$ part vers $+\\infty$ quand $n \\to 0^+$. Mais un syllabus a au moins une page : $n \\geq 1$.' },
+        ],
+        result: {
+          tag: 'interprétation',
+          text:
+            'Plus le syllabus est épais, plus le prix d\'une page se rapproche de 0,03 €. La reliure se partage ' +
+            'sur plus de pages : il reste le prix d\'une photocopie. L\'asymptote $n=0$ n\'a **aucun** sens ici : un syllabus de 0 page n\'existe pas.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [{ fn: (n) => 0.03 + 1.35 / n, tone: 'accent', xMin: 5, xMax: 100 }],
+          xMin: 0,
+          xMax: 100,
+          xTicks: [10, 50, 100],
+          yTicks: [0.03, 0.3],
+          yTickLabels: ['0,03', '0,3'],
+          fixedYRange: { min: 0, max: 0.4 },
+          horizontalAsymptotes: [{ y: 0.03, label: 'y=0,03' }],
+          points: [{ x: 10, y: 0.165, label: '', tone: 'accent' }],
+          textLabels: [{ x: 14, y: 0.25, text: 'P(10)=0,165 €', tone: 'accent', anchor: 'start' }],
+          xAxisLabel: 'n (pages)',
+          yAxisLabel: 'P(n) (€)',
+          caption: '$P(n)=0{,}03+\\dfrac{1{,}35}{n}$ pour $n\\geq 1$ : le prix d\'une page descend vers 0,03 €',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'club de loisirs — combien de mois pour dépasser 1 000 membres ?',
+        formula:
+          'Un club compte $f(x)=\\dfrac{x}{4}+3-\\dfrac{1}{x+2}$ centaines de membres, $x$ mois après sa création. ' +
+          'Combien de membres au départ, après un mois, après un an ? Quand dépasse-t-il 1 000 membres ? ' +
+          'Le président dit : « à la fin, on gagne environ 25 membres par mois ». A-t-il raison ?',
+        steps: [
+          { tag: 'quelques valeurs', text: '$f(0) = 3-\\dfrac{1}{2} = 2{,}5$, soit 250 membres. $f(1) \\approx 2{,}917$, soit environ 292. $f(12) \\approx 5{,}929$, soit environ 593.' },
+          { tag: 'dépasser 1 000 membres = f(x) > 10', text: '$f(28) \\approx 9{,}967 < 10$ et $f(29) \\approx 10{,}218 > 10$ : il faut 29 mois.' },
+          { tag: 'asymptote oblique', text: '$f(x)-\\left(\\dfrac{x}{4}+3\\right) = -\\dfrac{1}{x+2}$ tend vers 0 en $+\\infty$ : asymptote $y=\\dfrac{x}{4}+3$' },
+          { tag: 'pente de l\'asymptote', text: '$m=\\dfrac{1}{4}$ centaine par mois, soit 25 membres de plus chaque mois.' },
+        ],
+        result: {
+          tag: 'interprétation',
+          text:
+            'Le président a raison. À long terme, la courbe suit la droite $y=\\dfrac{x}{4}+3$ : le club gagne ' +
+            'environ 25 membres par mois. C\'est la pente $m$ de l\'asymptote, en centaines.',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'parachute — retrouver la constante de freinage',
+        formula:
+          'Une parachutiste de 100 kg (avec son équipement) tombe en chute libre. Deux forces : son poids $mg$ ' +
+          '($g=9{,}81$ m/s²) et le freinage de l\'air $kv^2$. Sa vitesse monte vers 100 m/s (voir la figure). Estime $k$.',
+        steps: [
+          { tag: 'au début — presque pas de freinage', text: 'La vitesse est petite, donc $kv^2$ aussi. La vitesse grandit de 9,81 m/s chaque seconde : la droite $v=9{,}81t$ part de l\'origine.' },
+          { tag: 'à long terme — l\'asymptote horizontale v = 100', text: 'Le freinage grandit avec la vitesse, jusqu\'à égaler le poids. Les forces s\'équilibrent : la vitesse ne change plus.' },
+          { tag: 'équilibre des forces à v = 100 m/s', text: '$kv^2 = mg$, soit $k\\cdot 100^2 = 100\\cdot 9{,}81$. Donc $k = \\dfrac{981}{10\\,000} \\approx 0{,}098$.' },
+        ],
+        result: {
+          tag: 'interprétation',
+          text:
+            '$k \\approx 0{,}098$ N·s²/m². La vitesse limite est l\'asymptote horizontale : la vitesse s\'en ' +
+            'rapproche sans jamais la dépasser. C\'est le parachutiste du point 4, vu par les forces.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (t) => 9.81 * t, tone: 'faint', xMin: 0, xMax: 11.2 },
+            { fn: (t) => 100 * Math.tanh(0.0981 * t), tone: 'accent' },
+          ],
+          xMin: 0,
+          xMax: 40,
+          xTicks: [10, 20, 30, 40],
+          yTicks: [50, 100],
+          fixedYRange: { min: 0, max: 115 },
+          horizontalAsymptotes: [{ y: 100, label: 'v=100' }],
+          textLabels: [{ x: 11.8, y: 108, text: 'v=9,81t', tone: 'faint', anchor: 'start' }],
+          xAxisLabel: 't (s)',
+          yAxisLabel: 'v (m/s)',
+          caption:
+            'La vitesse part comme la droite $v=9{,}81t$ (sans freinage), puis monte vers 100 m/s sans jamais l\'atteindre',
+        },
+      },
+      {
+        kind: 'attention',
+        label: 'La calculatrice peut se tromper près d\'une limite',
+        text:
+          'Prends $f(x)=\\dfrac{(40+x^{16})^2-1600}{x^{16}}$. En développant, $f(x)=x^{16}+80$ pour $x \\neq 0$ : la limite en 0 vaut 80. ' +
+          'Pourtant, en $x=0{,}1$, la calculatrice affiche 0. Elle calcule avec 15 chiffres : $40+10^{-16}$ devient 40, et le ' +
+          'numérateur devient 0. Un tableau de valeurs donne une idée, jamais une preuve : simplifie d\'abord (voir le point 8).',
+      },
       {
         kind: 'entrainement',
         title: 'Limites et asymptotes en contexte',
@@ -1247,7 +1799,38 @@ export const sectionsAsymptotes: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 63. Limites et asymptotes en contexte »',
       },
-      { kind: 'subheading', text: 'Étude complète d\'une fonction' },
+      // ⟨fin-point contexte-etude⟩
+    ],
+  },
+  // ═══════════════════════════════════════════════════════════════════════════════════════════
+  // Point 16 — NOUVEAU par découpe de l'ancien point 15 (réponse du professeur du 04/12/2026) : point 5 de la 4h
+  // « Étude complète » COPIÉ sans la construction inverse, déplacée au point 14 (carte 5gen24 → 56gen64, atelier
+  // `recoupement-widget` déplacés avec lui) + exercice 20 du manuel (p. 174 : deux fonctions étudiées, dont une avec une
+  // racine carrée ; images de 100 et −100 estimées par les asymptotes).
+  {
+    id: 'etude-fonction',
+    number: 16,
+    title: 'Étude complète d\'une fonction',
+    kicker: 'domaine, asymptotes verticales, horizontale ou oblique, limites aux bornes, recoupement ; estimer f(100) par une asymptote',
+    titreCourt: 'Étude complète',
+    partie: 'Asymptotes',
+    essentiel: [
+      'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; asymptotes à l\'infini ; limites à chaque borne ; recoupement ; synthèse.',
+      'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.',
+      'Avec une racine carrée, étudie $+\\infty$ et $-\\infty$ séparément. Loin de l\'origine, la courbe suit son asymptote : elle donne une valeur approchée de $f(100)$.',
+    ],
+    enTroisPhrases: [
+      'On réunit tout pour trouver toutes les asymptotes d\'une fonction.',
+      'Dans l\'ordre : domaine, numérateur en chaque valeur exclue, infini, limites aux bornes, synthèse.',
+      'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie.',
+    ],
+    cartes: [
+      { question: '$f(x) = \\dfrac{x^2-1}{x^2-3x+2}$ : que se passe-t-il en x = 1 ?', reponse: 'Un point vide $(1\\,;-2)$ : pour $x \\neq 1$, $f(x) = \\dfrac{x+1}{x-2}$.' },
+      { question: '$f(x) = \\dfrac{x^2+x}{x^2+1}$ recoupe-t-elle son asymptote $y = 1$ ?', reponse: 'Oui : $f(x) = 1 + \\dfrac{x-1}{x^2+1}$, recoupement en $(1\\,;1)$.' },
+      { question: '$f(x) = 2x-1+\\dfrac{1}{x+2}$ : valeur approchée de $f(100)$ ?', reponse: 'Environ $2\\cdot 100-1 = 199$, lu sur l\'asymptote $y = 2x-1$ (la vraie valeur : 199,0098…).' },
+      { question: '$f(x)=\\sqrt{4x^2+3x}-2x+1$ : asymptotes ?', reponse: '$y = \\dfrac{7}{4}$ en $+\\infty$ ; $y = -4x+\\dfrac{1}{4}$ en $-\\infty$. Pas d\'asymptote verticale.' },
+    ],
+    blocks: [
       { kind: 'video', title: 'Étude complète d\'une fonction rationnelle : domaine, asymptotes, limites', youtubeId: 'j413TOzZQVM' },
       {
         kind: 'para',
@@ -1268,7 +1851,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'Calcule les limites à **chaque** borne du domaine : en chaque asymptote verticale, des ' +
             'deux côtés, et en ±∞.',
           'S\'il y a une asymptote horizontale ou oblique, cherche si la courbe la **recoupe**. Résous ' +
-            '$f(x)=ax+b$ : autrement dit, « le reste de la division euclidienne vaut 0 ».',
+            '$f(x)=mx+p$ : autrement dit, « le reste de la division euclidienne vaut 0 ».',
           '**Synthétiser** : domaine, équations de toutes les asymptotes, tableau des limites.',
         ],
       },
@@ -1318,7 +1901,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           { tag: 'comparaison des degrés', text: 'deg(numérateur)=2, deg(dénominateur)=1, soit exactement 1 de plus → asymptote **oblique**' },
           {
             tag: 'division euclidienne — x²−2x−3 par x−1',
-            text: '$x^2-2x-3 = (x-1)(x-1) - 4 \\implies f(x) = (x-1) - \\dfrac{4}{x-1}$',
+            text: '$x^2-2x-3 = (x-1)(x-1) - 4$, donc $f(x) = (x-1) - \\dfrac{4}{x-1}$',
           },
           { tag: 'asymptote oblique', text: '$y = x-1$' },
           {
@@ -1487,8 +2070,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
         steps: [
           { tag: 'domaine', text: '$x^2+1 > 0$ pour tout $x$ : domaine $= \\mathbb{R}$, aucune asymptote verticale' },
           { tag: 'degrés égaux — rapport des coefficients dominants', text: 'asymptote horizontale $y = \\dfrac{1}{1} = 1$' },
-          { tag: 'division euclidienne — isoler le reste', text: '$x^2+x = 1\\cdot(x^2+1) + (x-1) \\implies f(x) = 1 + \\dfrac{x-1}{x^2+1}$' },
-          { tag: 'recoupement — le reste s\'annule', text: '$f(x) = 1 \\iff \\dfrac{x-1}{x^2+1} = 0 \\iff x = 1$, et $f(1) = 1$' },
+          { tag: 'division euclidienne — isoler le reste', text: '$x^2+x = 1\\cdot(x^2+1) + (x-1)$, donc $f(x) = 1 + \\dfrac{x-1}{x^2+1}$' },
+          { tag: 'recoupement — le reste s\'annule', text: '$f(x) = 1$ quand $\\dfrac{x-1}{x^2+1} = 0$, soit $x = 1$ ; et $f(1) = 1$' },
         ],
         result: {
           tag: 'conclusion',
@@ -1534,8 +2117,124 @@ export const sectionsAsymptotes: ChapterSection[] = [
         label: 'Recouper le résultat par 2 méthodes indépendantes',
         text:
           'Fais comme pour l\'asymptote oblique du point 12. La division euclidienne ' +
-          '**et** la méthode des limites ($a=\\lim f(x)/x$, $b=\\lim\\,[f(x)-ax]$) doivent toujours donner ' +
+          '**et** les formules de Cauchy ($m=\\lim f(x)/x$, $p=\\lim\\,[f(x)-mx]$) doivent toujours donner ' +
           '**la même** droite. C\'est un bon moyen de repérer une erreur de calcul avant de conclure.',
+      },
+      { kind: 'subheading', text: 'Étudier, puis estimer loin de l\'origine' },
+      {
+        kind: 'para',
+        text:
+          'Une asymptote sert aussi à **calculer de tête**. Loin de l\'origine, la courbe et son asymptote ' +
+          'se confondent presque. L\'équation de l\'asymptote donne donc une valeur approchée de $f(100)$ ou de $f(-100)$.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'étude complète — estimer f(100) et f(−100) par l\'asymptote',
+        formula:
+          '$f(x)=\\dfrac{2x^2+3x-1}{x+2}$. Mène l\'étude complète de f. Donne ensuite une valeur approchée ' +
+          'de $f(100)$ et de $f(-100)$.',
+        steps: [
+          { tag: 'domaine', text: '$x+2=0 \\iff x=-2$, donc domaine $= \\mathbb{R}\\setminus\\{-2\\}$' },
+          { tag: 'point vide ou vraie asymptote ? — le numérateur en x=−2', text: '$2\\cdot(-2)^2+3\\cdot(-2)-1 = 1 \\neq 0$ → $x=-2$ est une **vraie** asymptote verticale' },
+          {
+            tag: 'degrés, puis division euclidienne',
+            text: 'Le numérateur a un degré de plus : asymptote oblique. $2x^2+3x-1 = (x+2)(2x-1)+1$, donc $f(x) = 2x-1+\\dfrac{1}{x+2}$ : asymptote $y=2x-1$, en $-\\infty$ et en $+\\infty$.',
+          },
+          {
+            tag: 'limites en x=−2',
+            text: 'Le numérateur tend vers 1. $\\displaystyle\\lim_{x \\to -2^-} f(x) = \\dfrac{1}{0^-} = -\\infty$ et $\\displaystyle\\lim_{x \\to -2^+} f(x) = \\dfrac{1}{0^+} = +\\infty$.',
+          },
+          { tag: 'limites aux bornes infinies', text: '$\\displaystyle\\lim_{x \\to -\\infty} f(x) = -\\infty$ et $\\displaystyle\\lim_{x \\to +\\infty} f(x) = +\\infty$ : la courbe suit $y=2x-1$.' },
+          {
+            tag: 'estimer f(100) et f(−100) — on lit sur l\'asymptote',
+            text: 'Loin de l\'origine, $\\dfrac{1}{x+2}$ est minuscule. Donc $f(100) \\approx 2\\cdot 100-1 = 199$ et $f(-100) \\approx -201$. Les vraies valeurs : $199{,}0098\\ldots$ et $-201{,}0102\\ldots$',
+          },
+        ],
+        result: {
+          tag: 'synthèse complète',
+          text:
+            'Domaine $\\mathbb{R}\\setminus\\{-2\\}$. Asymptote verticale $x=-2$ ($-\\infty$ à gauche, $+\\infty$ à droite). ' +
+            'Asymptote oblique $y=2x-1$ des deux côtés. $f(100)\\approx 199$ et $f(-100)\\approx -201$.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => (2 * x * x + 3 * x - 1) / (x + 2), tone: 'accent', xMin: -8, xMax: -2.04 },
+            { fn: (x) => (2 * x * x + 3 * x - 1) / (x + 2), tone: 'accent', xMin: -1.96, xMax: 5 },
+          ],
+          xMin: -8,
+          xMax: 5,
+          xTicks: [-2],
+          fixedYRange: { min: -20, max: 12 },
+          verticalAsymptotes: [{ x: -2 }],
+          obliqueAsymptotes: [{ a: 2, b: -1, label: 'y=2x−1' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption:
+            '$f(x)=2x-1+\\dfrac{1}{x+2}$ : asymptote verticale $x=-2$ et asymptote oblique $y=2x-1$. ' +
+            'Plus on s\'éloigne de l\'origine, plus la courbe colle à la droite',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'étude complète — une fonction avec une racine carrée',
+        formula:
+          '$f(x)=\\sqrt{4x^2+3x}-2x+1$. Mène l\'étude complète de f : domaine, asymptotes en $-\\infty$ et ' +
+          'en $+\\infty$. Estime ensuite $f(100)$ et $f(-100)$.',
+        steps: [
+          {
+            tag: 'domaine — sous la racine, positif ou nul',
+            text: '$4x^2+3x = x(4x+3) \\geq 0$. Ce produit s\'annule en $-\\dfrac{3}{4}$ et en 0, et il est positif à l\'extérieur. Domaine $= \\left]-\\infty\\,;-\\dfrac{3}{4}\\right] \\cup [0\\,;+\\infty[$.',
+          },
+          { tag: 'asymptote verticale ?', text: 'Il n\'y a aucun dénominateur : aucune asymptote verticale (point 13).' },
+          {
+            tag: 'en +∞ — forme ∞ − ∞, expression conjuguée',
+            text: 'Pour $x>0$, avec la conjuguée, $\\sqrt{4x^2+3x}-2x$ s\'écrit $\\dfrac{3x}{\\sqrt{4x^2+3x}+2x}$. Divise par $x$ : $\\dfrac{3}{\\sqrt{4+\\frac{3}{x}}+2}$ tend vers $\\dfrac{3}{4}$. Donc $f(x) \\to \\dfrac{3}{4}+1 = \\dfrac{7}{4}$ : asymptote horizontale $y=\\dfrac{7}{4}$ en $+\\infty$.',
+          },
+          {
+            tag: 'en −∞ — pas d\'asymptote horizontale, donc Cauchy',
+            text: '$\\sqrt{4x^2+3x} \\to +\\infty$ et $-2x+1 \\to +\\infty$ : $f(x) \\to +\\infty$. Pour $x<0$, $\\sqrt{x^2} = |x| = -x$, donc $\\sqrt{4x^2+3x} = -x\\sqrt{4+\\frac{3}{x}}$. Alors $\\dfrac{f(x)}{x} = -\\sqrt{4+\\tfrac{3}{x}}-2+\\tfrac{1}{x}$ tend vers $-4$ : $m=-4$.',
+          },
+          {
+            tag: 'p = lim (f(x) + 4x) en −∞',
+            text: '$f(x)+4x = \\sqrt{4x^2+3x}+2x+1$. Avec la conjuguée, $\\sqrt{4x^2+3x}+2x$ s\'écrit $\\dfrac{3x}{\\sqrt{4x^2+3x}-2x}$. Divise par $x$ ($x<0$) : $\\dfrac{3}{-\\sqrt{4+\\frac{3}{x}}-2}$ tend vers $-\\dfrac{3}{4}$. Donc $p = -\\dfrac{3}{4}+1 = \\dfrac{1}{4}$ : asymptote oblique $y=-4x+\\dfrac{1}{4}$ en $-\\infty$.',
+          },
+          {
+            tag: 'estimer f(100) et f(−100)',
+            text: '$f(100) \\approx \\dfrac{7}{4} = 1{,}75$ (vraie valeur : $1{,}7486\\ldots$). $f(-100) \\approx 400+\\dfrac{1}{4} = 400{,}25$ (vraie valeur : $400{,}2486\\ldots$).',
+          },
+        ],
+        result: {
+          tag: 'synthèse complète',
+          text:
+            'Aucune asymptote verticale. À droite, asymptote horizontale $y=\\dfrac{7}{4}$ ; à gauche, asymptote ' +
+            'oblique $y=-4x+\\dfrac{1}{4}$. Deux côtés, deux asymptotes différentes : c\'est le cas des racines carrées (point 13).',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => Math.sqrt(Math.max(0, 4 * x * x + 3 * x)) - 2 * x + 1, tone: 'accent', xMin: -3, xMax: -0.75 },
+            { fn: (x) => Math.sqrt(Math.max(0, 4 * x * x + 3 * x)) - 2 * x + 1, tone: 'accent', xMin: 0, xMax: 6 },
+          ],
+          xMin: -3,
+          xMax: 6,
+          xTicks: [1, 2],
+          fixedYRange: { min: -1, max: 13 },
+          obliqueAsymptotes: [
+            { a: 0, b: 1.75, label: 'y=7/4 (en +∞)', from: 0 },
+            { a: -4, b: 0.25, to: -0.75 },
+          ],
+          points: [
+            { x: -0.75, y: 2.5, label: '', tone: 'accent', style: 'filled' },
+            { x: 0, y: 1, label: '', tone: 'accent', style: 'filled' },
+          ],
+          textLabels: [{ x: -2.2, y: 12.2, text: 'y=−4x+1/4', tone: 'good', anchor: 'start' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'f(x)',
+          caption:
+            '$f(x)=\\sqrt{4x^2+3x}-2x+1$ : la courbe suit $y=-4x+\\dfrac{1}{4}$ à gauche et $y=\\dfrac{7}{4}$ à droite. ' +
+            'Elle n\'existe pas entre $-\\dfrac{3}{4}$ et 0',
+        },
       },
       {
         kind: 'entrainement',
@@ -1550,42 +2249,39 @@ export const sectionsAsymptotes: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 64. Étude complète »',
       },
-      // ⟨à rédiger (R) — compléments du manuel (avant ⟨fin-point⟩) :
-      //   • ex. 20 (15 fonctions : domaine, limites, asymptotes, esquisse, images de 100 et −100) — en reprendre deux en
-      //     exemples, dont une irrationnelle (renvoi au point 13) ;
-      //   • ex. 25 : renvoi à l'atelier « calculatrice » du point 8 (une phrase).
-      //   Relire les `essentiel`, `enTroisPhrases` et `cartes` copiés du point 4 de la 4h et les compléter avec
-      //   l'étude complète (ceux du point 5 de la 4h ont été laissés de côté au squelette : en reprendre 1 ou 2).⟩
-      // (Ateliers de ce point déjà posés par la copie : `cuve-eau-salee-widget`, `plancher-plafond-widget`,
-      //  `recoupement-widget`.)
-      // ⟨fin-point contexte-etude⟩
+      // (Atelier de ce point déjà posé par la copie : `recoupement-widget` ; ceux du point 15 : `cuve-eau-salee-widget`,
+      //  `plancher-plafond-widget`.)
+      // ⟨fin-point etude-fonction⟩
     ],
   },
 ]
 
 export const recapItemsAsymptotes: string[] = [
-  '**Asymptote oblique** — $y=ax+b$, avec $a=\\lim \\dfrac{f(x)}{x}$ puis $b=\\lim\\,[f(x)-ax]$. ' +
-    'Cela revient à la division euclidienne $N=D\\times(ax+b)+\\text{reste}$. Le reste ne fait ' +
-    '**jamais** partie de l\'équation de l\'asymptote. Il y a une asymptote horizontale dès que ' +
-    '$\\deg(N)\\leq\\deg(D)$ ($y=0$ si le degré du numérateur est plus petit). Une oblique non horizontale existe ' +
-    'seulement si $\\deg(N)=\\deg(D)+1$, exactement.',
+  '**Asymptotes et formules de Cauchy** — asymptote verticale $x=a$ : une limite infinie en $a$, d\'un côté suffit. ' +
+    'Asymptote horizontale $y=b$ ou oblique $y=mx+p$, à droite ($+\\infty$) ou à gauche ($-\\infty$). Pour toute ' +
+    'fonction : $m=\\lim \\dfrac{f(x)}{x}$ puis $p=\\lim\\,[f(x)-mx]$. Pour une fonction rationnelle, c\'est aussi le ' +
+    'quotient de la division euclidienne $N=D\\times(mx+p)+\\text{reste}$. Le reste ne fait **jamais** partie de ' +
+    'l\'équation de l\'asymptote. Asymptote horizontale dès que $\\deg(N)\\leq\\deg(D)$ ($y=0$ si le degré du ' +
+    'numérateur est plus petit) ; oblique non horizontale seulement si $\\deg(N)=\\deg(D)+1$.',
+  '**Fonctions irrationnelles** — asymptote verticale seulement là où un dénominateur s\'annule, parfois d\'un seul ' +
+    'côté. Calcule les limites en $-\\infty$ et en $+\\infty$ **séparément** : les deux côtés peuvent avoir des ' +
+    'asymptotes différentes. En $-\\infty$, $\\sqrt{x^2}=|x|=-x$. Cauchy seulement du côté où il n\'y a pas ' +
+    'd\'asymptote horizontale.',
   '**Lecture graphique** — asymptote verticale : la courbe part vers $\\pm\\infty$ d\'au moins un ' +
     'côté. Les signes peuvent être différents, et de l\'autre côté une limite finie est possible. ' +
     'Asymptote horizontale : une droite plate rejointe aux extrémités, parfois différente en ' +
-    '$-\\infty$ et en $+\\infty$. Asymptote oblique : une droite penchée rejointe aux extrémités.',
+    '$-\\infty$ et en $+\\infty$. Asymptote oblique : une droite penchée rejointe aux extrémités. ' +
+    'À l\'inverse, tu sais construire une fonction à partir de ses asymptotes : $f(x)=mx+p+\\dfrac{1}{x-r}$.',
   '**Limites en contexte** — le comportement à long terme d\'un phénomène réel se traduit par ' +
     'une limite en $+\\infty$. Une asymptote horizontale, c\'est un plafond ou un plancher ' +
     'théorique. Écris $f(x)=b+\\dfrac{a}{x+p}$ (avec $p>0$) par division euclidienne. Tu obtiens à la ' +
-    'fois la valeur à long terme $b$ et le sens : croissance si $a<0$, régression si $a>0$.',
+    'fois la valeur à long terme $b$ et le sens : croissance si $a<0$, régression si $a>0$. Vérifie que ' +
+    'l\'asymptote a un sens, et ne fais pas une confiance aveugle à la calculatrice.',
   '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (test du ' +
-    'numérateur). Ensuite les degrés (horizontale ou oblique), les limites à chaque borne, et la ' +
-    'synthèse. Vérifie toujours le numérateur avant de conclure à une vraie ' +
-    'asymptote verticale. Une courbe peut croiser son asymptote horizontale ou oblique, là ' +
-    'où le reste de la division euclidienne s\'annule. À l\'inverse, tu sais construire ' +
-    'une fonction à partir de ses asymptotes : $f(x)=ax+b+\\dfrac{1}{x-r}$.',
-  // ⟨à rédiger (R) : formules de Cauchy (m, p) dans la puce « Asymptote oblique » ; puce **Fonctions irrationnelles**
-  //   (+∞ et −∞ séparés, |x| = −x en −∞) ; relier les puces « Lecture graphique », « En contexte », « Étude complète »
-  //   aux points 14 et 15. En KaTeX.⟩
+    'numérateur). Ensuite les asymptotes à l\'infini, les limites à chaque borne, et la ' +
+    'synthèse. Une courbe peut croiser son asymptote horizontale ou oblique, là ' +
+    'où le reste de la division euclidienne s\'annule. Loin de l\'origine, l\'asymptote donne une ' +
+    'valeur approchée : $f(100)\\approx 100m+p$.',
 ]
 
 export const formulaireGroupesAsymptotes: FormulaireGroupe[] = [
@@ -1593,15 +2289,15 @@ export const formulaireGroupesAsymptotes: FormulaireGroupe[] = [
     title: 'Définir une asymptote',
     formulas: [
       { text: 'AV : $x=a$', condition: '$\\lim_{x\\to a^-} f(x)=\\pm\\infty$ ou $\\lim_{x\\to a^+} f(x)=\\pm\\infty$' },
-      { text: 'AH : $y=b$', condition: '$\\lim_{x\\to\\pm\\infty} f(x)=b$' },
-      { text: 'AO : $y=ax+b$', condition: '$\\lim_{x\\to\\pm\\infty} [f(x)-(ax+b)]=0$' },
+      { text: 'AH : $y=b$', condition: '$\\lim_{x\\to+\\infty} f(x)=b$ (à droite) ou $\\lim_{x\\to-\\infty} f(x)=b$ (à gauche)' },
+      { text: 'AO : $y=mx+p$', condition: '$\\lim_{x\\to\\pm\\infty} [f(x)-(mx+p)]=0$' },
     ],
   },
   {
-    title: 'Asymptote oblique — calcul de a et b',
+    title: 'Asymptote oblique — formules de Cauchy',
     formulas: [
-      { text: '$a = \\lim_{x\\to\\pm\\infty} \\dfrac{f(x)}{x}$' },
-      { text: '$b = \\lim_{x\\to\\pm\\infty} [f(x)-ax]$' },
+      { text: '$m = \\lim_{x\\to\\pm\\infty} \\dfrac{f(x)}{x}$' },
+      { text: '$p = \\lim_{x\\to\\pm\\infty} [f(x)-mx]$' },
       { text: "le reste de la division euclidienne ne fait jamais partie de l'asymptote" },
     ],
   },
@@ -1615,12 +2311,18 @@ export const formulaireGroupesAsymptotes: FormulaireGroupe[] = [
     ],
   },
   {
+    title: 'Racines carrées à l\'infini',
+    formulas: [
+      { text: '$\\sqrt{x^2}=|x|$', condition: '$=x$ en $+\\infty$, $=-x$ en $-\\infty$' },
+      { text: '$\\sqrt{ax^2+bx+c}=|x|\\sqrt{a+\\dfrac{b}{x}+\\dfrac{c}{x^2}}$', condition: 'pour sortir $x$ de la racine' },
+    ],
+  },
+  {
     title: 'Contexte, recoupement, construction',
     formulas: [
       { text: '$f(x)=\\dfrac{bx+q}{x+p} = b+\\dfrac{a}{x+p}$', condition: 'division euclidienne : AH y=b ; avec p>0, régression si a>0, croissance si a<0' },
-      { text: 'recoupement : $f(x)=ax+b$', condition: 'là où le reste de la division euclidienne s\'annule' },
-      { text: '$f(x)=ax+b+\\dfrac{1}{x-r}$', condition: 'asymptotes x=r et y=ax+b' },
+      { text: 'recoupement : $f(x)=mx+p$', condition: 'là où le reste de la division euclidienne s\'annule' },
+      { text: '$f(x)=mx+p+\\dfrac{1}{x-r}$', condition: 'asymptotes x=r et y=mx+p' },
     ],
   },
-  // ⟨à rédiger (R) : formules de Cauchy dans la notation choisie (m, p) ; irrationnelles : √(x²) = |x|.⟩
 ]

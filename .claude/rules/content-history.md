@@ -7880,3 +7880,26 @@ par un recalcul indépendant (module `decimal` de Python, `calculs-g2.py`) : 15 
 double identiques à `calculs.out` (multiplication b · b ; le `pow` de Python arrondit (40 + x¹⁶)² autrement pour x = 0,15 —
 76,16 contre 79,62 — alors que la multiplication IEEE est correctement arrondie). Piège de test (pas du widget) : un appui
 juste après un glissé au doigt émulé (CDP) est parfois perdu — attendre 500 ms.
+
+**Chantier R4 — rédaction de la partie E « Asymptotes » (04/12/2026)** (`partie-asymptotes.ts`). **Découpe de l'ancien
+point 15** (réponse du professeur, § 7 point 6) : point 15 `contexte-etude` (id gardé pour ne pas casser les renvois des
+autres chantiers) « Limites en contexte » / « En contexte » et **nouveau point 16 `etude-fonction`** « Étude complète
+d'une fonction » / « Étude complète » (`etude-complete` est pris par la 4h) — le chapitre a donc **16 points**. Blocs de
+l'étude complète déplacés tels quels au point 16 (vidéo, méthode, enzyme, deux exemples, tableau de signes, recoupement,
+atelier `recoupement-widget`, piège, astuce, carte 56gen64) ; aucun renvoi « (point 15) » dans les autres fichiers.
+**Notation y = mx + p** partout dans le fichier (définition, rappel, méthode des degrés, exemples, démonstration copiée de
+la 4h, essentiel, cartes, synthèse, formulaire ; construction inverse mx + p + c ⁄ (x − r)) ; restent volontairement
+b + a ⁄ (x + p) au point 15 (forme du contexte, commune à l'atelier `plancher-plafond-widget` et à 56gen63) et
+(ax + b) ⁄ (x + d) au point 14 (forme de 56gen62). Point 12 : définition 4.27 à droite ⁄ à gauche et m = 0 ; exploration
+18 (revue : 475, 517, + 42, 25 par mois, 29 mois) en intuition ; démonstration des formules de Cauchy (écart e(x), sens
+direct et réciproque, contre-exemple x + √x) ; exemple 3x² ⁄ (2 − x) (m = −3, p = −6) ; synthèse 21 (polynômes, trois
+rationnelles du manuel) ; ex. 10 en cartes, ex. 11 en astuce. Point 13 entier : méthode (synthèse 22), piège √(x²) = −x,
+les trois exemples recalculés avec figures (**erreur du manuel non recopiée** : en −1, le numérateur vaut −1 + √2 ≠ 0,
+« 0,41 ⁄ 0⁺ » = +∞ directement, encadré « Calcule le numérateur avant de parler de forme indéterminée »), ex. 19 série 2
+en tableau. Point 14 : lecture inspirée de l'ex. 4 (asymptote verticale de même signe, saut sans asymptote, AH à gauche,
+AO à droite), ex. 19 série 1 en tableau + figure de 1 + cos 3x ⁄ x (AH croisée une infinité de fois), ex. 22 c–d (la
+2e asymptote verticale cachée de l'ex. 22 d est dite ; l'ex. 23 e incohérent n'est pas repris). Point 15 : ex. 26
+(astuce), 27 (photocopies, AV n = 0 sans sens), 28 (club : 250, 292, 593, 29 mois, 25 par mois), 29 (parachute,
+k = 0,0981) et ex. 25 (calculatrice à 15 chiffres) en encadré. Point 16 : ex. 20 f₇ (rationnelle) et f₉ (racine
+carrée : AH 7⁄4 à droite, AO y = −4x + 1⁄4 à gauche), images de ±100 estimées par les asymptotes. Nombres :
+`scratchpad/c56-limites/R4/calc_r4.py`.

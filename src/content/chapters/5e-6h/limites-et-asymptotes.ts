@@ -15,7 +15,7 @@ import { lexiqueLimitesEtAsymptotes } from '../../lexiques/5e-6h/limites-et-asym
  * Slug `limites-et-asymptotes` (et non `limites-asymptotes`, déjà pris par la 5e (4h) : les slugs de chapitre sont
  * uniques sur tout le site — `lib/questionsFormules/index.ts`, `evaluationPayload.ts`, `generateursPilote.ts`,
  * `banquesVraiFaux.ts` sont indexés par slug seul).
- * Les 15 points vivent dans cinq fichiers (un par partie) pour que plusieurs chantiers les écrivent en parallèle.
+ * Les 16 points vivent dans cinq fichiers (un par partie) pour que plusieurs chantiers les écrivent en parallèle.
  * Squelette du coordinateur (chantier C56L) ; plan des chantiers : `.claude/rules/content-history.md`. Pas encore en
  * français simple déclaré (`scripts/lisibilite/chapitres-francais-simple.json`) : le chantier de rédaction final le
  * fera, avec le lexique `src/content/lexiques/5e-6h/limites-et-asymptotes.ts`. Calculatrice : Casio Graph Math+.
