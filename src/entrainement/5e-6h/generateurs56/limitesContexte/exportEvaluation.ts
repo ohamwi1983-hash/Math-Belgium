@@ -150,7 +150,7 @@ function questionsPapier(exercice: ExerciceLimitesContexte): { consigne: Fragmen
             texte("Écris "),
             latex("f(x)"),
             texte(" sous la forme "),
-            latex("\\dfrac{a}{x+p}+b"),
+            latex("\\dfrac{a}{x+d}+b"),
             texte(` (division euclidienne), puis déduis-en si ${exercice.contexte.grandeurArticle} est en croissance ou en régression, et sa valeur limite à long terme.`),
           ],
           etapes: ["a", "b"],
@@ -226,7 +226,7 @@ function baremeLimitesContexte(exercice: ExerciceLimitesContexte): BaremeExercic
     case "population":
       criteres = [c("a", `Division euclidienne : a = ${exercice.a}, b = ${exercice.b}`, 1.5), c("b", "Croissance ou régression justifiée par le signe de f(0) − b", 1), c("c", "Valeur au centième et comparaison au seuil", 1.5)];
       erreurs.push({ description: [texte("Conclusion croissance/régression tirée du seul signe de a")], cout: "0 pt sur la justification de b)" });
-      acceptees.push([texte("Écriture "), latex("b+\\dfrac{a}{x+p}"), texte(" (termes dans l'autre ordre)")]);
+      acceptees.push([texte("Écriture "), latex("b+\\dfrac{a}{x+d}"), texte(" (termes dans l'autre ordre)")]);
       break;
   }
   return { reponseFinale: reponseBreveLimitesContexte(exercice), criteres, erreursFrequentes: erreurs, reponsesAcceptees: acceptees };

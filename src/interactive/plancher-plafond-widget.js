@@ -7,6 +7,10 @@
  * l'asymptote (segment vert) reste toujours strictement positif. Une
  * fenêtre FIXE par mode (le mode est un choix, jamais un curseur). Web
  * Component (Shadow DOM).
+ * Lettre du décalage configurable (curseur et son aria) : attribut `lettre`,
+ * sinon `PlancherPlafondWidget.lettreDecalage` de la classe, 'p' d'office
+ * (5e 4h, inchangé). La 5e (6h) monte <plancher-plafond-d-widget> (lettre d :
+ * le p y est celui de l'asymptote y = mx + p), `plancher-plafond-d-widget.js`.
  * ================================================================ */
 import { styleKatex, tex, texNombre, svgEl } from './katex-shadow.js'
 import { CSS_LIMITES, repere, courbe, droite, point, texte, curseur, choix, rel } from './limites-commun.js'
@@ -25,7 +29,7 @@ var MODES = {
     params: [
       { cle: 'b', min: 2, max: 10, pas: 0.5, def: 5, aria: 'Valeur à long terme b', nom: function (v) { return tex('b=' + texNombre(v, 1)) } },
       { cle: 'a', min: -20, max: -1, pas: 1, def: -3, aria: 'Coefficient a, négatif', nom: function (v) { return tex('a=' + v) } },
-      { cle: 'p', min: 1, max: 10, pas: 1, def: 2, aria: 'Décalage p', nom: function (v) { return tex('p=' + v) } },
+      { cle: 'p', min: 1, max: 10, pas: 1, def: 2, decalage: true }, // aria et nom : lettre du décalage (`_lettre`)
       { cle: 'x', min: 0, max: 30, pas: 0.5, def: 5, aria: 'Années x', nom: function (v) { return tex('x=' + texNombre(v, 1)) } },
     ],
   },
@@ -62,12 +66,19 @@ class PlancherPlafondWidget extends HTMLElement {
     this._rendre()
   }
 
+  _lettre() {
+    return this.getAttribute('lettre') || this.constructor.lettreDecalage || 'p'
+  }
+
   _controles() {
     var self = this, reg = this._sh.getElementById('reg'), v = this._v
     reg.innerHTML = ''
+    var L = this._lettre()
     MODES[this._mode].params.forEach(function (p) {
       v[p.cle] = p.def
-      curseur(reg, { min: p.min, max: p.max, pas: p.pas, valeur: p.def, aria: p.aria, largeurNom: '84px', nom: p.nom,
+      var aria = p.decalage ? 'Décalage ' + L : p.aria
+      var nom = p.decalage ? function (x) { return tex(L + '=' + x) } : p.nom
+      curseur(reg, { min: p.min, max: p.max, pas: p.pas, valeur: p.def, aria: aria, largeurNom: '84px', nom: nom,
         changer: function (x) { v[p.cle] = x; self._rendre() } })
     })
   }
@@ -106,5 +117,9 @@ class PlancherPlafondWidget extends HTMLElement {
     sh.getElementById('pan').innerHTML = h
   }
 }
+
+PlancherPlafondWidget.lettreDecalage = 'p'
+
+export { PlancherPlafondWidget }
 
 if (!customElements.get('plancher-plafond-widget')) customElements.define('plancher-plafond-widget', PlancherPlafondWidget)

@@ -17,7 +17,7 @@ import { COURS_CONTEXTE_56 as COURS_CONTEXTE, COURS_INFINI_56 as COURS_LIMITES, 
  * - club : a = valeurs réelles (f(0), f(x) puis × facteur), b = premier mois (équation, second degré,
  *   racine négative rejetée, entier suivant), c = asymptote oblique (la fraction tend vers 0),
  *   d = pente convertie ;
- * - population : a = division euclidienne du numérateur par x + p, b = croissance ou régression
+ * - population : a = division euclidienne du numérateur par x + d (champ `p` de l’instance : le décalage, écrit d dans les textes de la 6h), b = croissance ou régression
  *   (f(0) comparé à la limite b), c = valeur en l'année demandée et comparaison au seuil.
  * Les interprétations (écrans à choix) ont pour « Résultat » la phrase correcte de l'écran
  * (`formatReponseAttendueTexte`). SANS `docx` : importé par l'adaptateur ET par `App5gen23.tsx`.
@@ -46,7 +46,7 @@ export function consigneEtapeLimitesContexte(exercice: ExerciceLimitesContexte, 
       if (phase === "asymptoteOblique") return [t("Donne l'équation de l'asymptote oblique de la courbe de f en "), f("+\\infty"), t(".")];
       return [t(`Interprète la pente de l'asymptote oblique comme une évolution réelle (en ${exercice.contexte.unitePluriel} par mois).`)];
     case "population":
-      if (phase === "identification") return [t("Écris "), f("f(x)"), t(" sous la forme "), f("\\dfrac{a}{x+p}+b"), t(" (division euclidienne).")];
+      if (phase === "identification") return [t("Écris "), f("f(x)"), t(" sous la forme "), f("\\dfrac{a}{x+d}+b"), t(" (division euclidienne).")];
       if (phase === "interpreter") return [t(`Déduis-en si ${exercice.contexte.grandeurArticle} est en croissance ou en régression, et sa valeur limite.`)];
       return [t(`Évalue ${exercice.contexte.grandeurArticle} en ${exercice.anneeEval} (au centième) et compare-la au seuil de ${nombreTexte(exercice.seuil)} ${exercice.contexte.unitePourValeur}.`)];
   }

@@ -414,9 +414,9 @@ export const FORMULES_5E_6H: BanqueFormules = {
     ],
     'contexte-etude': [
       {
-        id: r`$f(x)=\dfrac{bx+q}{x+p} = b+\dfrac{a}{x+p}$`,
-        enonce: r`Par division euclidienne, écris $f(x) = \dfrac{bx+q}{x+p}$ sous la forme $b + \dfrac{a}{x+p}$. Quelle asymptote horizontale en découle ?`,
-        corrige: r`$f(x) = b + \dfrac{a}{x+p}$ avec $a = q - bp$ ; asymptote horizontale $y = b$.`,
+        id: r`$f(x)=\dfrac{bx+q}{x+d} = b+\dfrac{a}{x+d}$`,
+        enonce: r`Par division euclidienne, écris $f(x) = \dfrac{bx+q}{x+d}$ sous la forme $b + \dfrac{a}{x+d}$. Quelle asymptote horizontale en découle ?`,
+        corrige: r`$f(x) = b + \dfrac{a}{x+d}$ avec $a = q - bd$ ; asymptote horizontale $y = b$.`,
       },
     ],
     'etude-fonction': [

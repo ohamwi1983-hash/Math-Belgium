@@ -5,6 +5,8 @@
  * de a : a > 0 ⟹ f(0) > b, la grandeur DIMINUE vers b (régression) ; a < 0 ⟹ elle AUGMENTE vers b
  * (croissance). La méthode enseignée reste de comparer f(0) à la limite b (audit 5c4b, point 17 :
  * l'ancien commentaire « jamais le signe de a seul » était faux). N'importe jamais rien de `moteur5e/`.
+ * 5e (6h) : le champ `p` (type partagé avec la 4h) est le décalage, écrit d dans TOUS les textes (b + a ⁄ (x + d)) —
+ * le p du chapitre est celui de l'asymptote y = mx + p. Valeurs tirées et `?code=` inchangés.
  */
 import type { ContextePopulation, ExercicePopulation, OptionInterpretation } from "../../../5e-4h/core5e/limitesContexte.types";
 import { CONTEXTES_POPULATION } from "./contextesPopulation";

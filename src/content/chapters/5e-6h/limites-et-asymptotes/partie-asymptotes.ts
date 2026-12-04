@@ -1418,6 +1418,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
   // Point 15 — point 4 de la 4h « Limites en contexte » COPIÉ (carte 5gen23 → 56gen63) + contextes du manuel
   // (exercices 25 à 29 p. 176–179). Décision du professeur (04/12/2026) : « En contexte » et « Étude complète » sont
   // deux points distincts, 15 (`contexte-etude`) et 16 (`etude-fonction`, ci-dessous).
+  // Forme b + a ⁄ (x + d) (d = décalage, comme (ax + b) ⁄ (x + d) au point 14 ; la 4h écrit x + p) : le p du chapitre
+  // est celui de y = mx + p (décision du professeur, 04/12/2026). Atelier : `plancher-plafond-d-widget` (curseur « Décalage d »).
   {
     id: 'contexte-etude',
     number: 15,
@@ -1427,12 +1429,12 @@ export const sectionsAsymptotes: ChapterSection[] = [
     partie: 'Asymptotes',
     essentiel: [
       'Le comportement à long terme d\'un modèle se lit comme une limite en $+\\infty$.',
-      '$f(x)=\\dfrac{bx+q}{x+p}$ s\'écrit $f(x)=b+\\dfrac{a}{x+p}$ : asymptote $y=b$. Avec $p>0$, si $a>0$, f descend vers b (un plancher) ; si $a<0$, elle monte vers b (un plafond).',
+      '$f(x)=\\dfrac{bx+q}{x+d}$ s\'écrit $f(x)=b+\\dfrac{a}{x+d}$ : asymptote $y=b$. Avec $d>0$, si $a>0$, f descend vers b (un plancher) ; si $a<0$, elle monte vers b (un plafond).',
       'Vérifie que l\'asymptote a un sens dans le contexte : une production ou un temps négatif n\'en a pas.',
     ],
     enTroisPhrases: [
       'Dans un problème, la limite en $+\\infty$ dit ce qui se passe à long terme.',
-      '$f(x)=\\dfrac{bx+q}{x+p}$ s\'écrit $f(x)=b+\\dfrac{a}{x+p}$ : son asymptote est $y=b$.',
+      '$f(x)=\\dfrac{bx+q}{x+d}$ s\'écrit $f(x)=b+\\dfrac{a}{x+d}$ : son asymptote est $y=b$.',
       'Vérifie que l\'asymptote a un sens : un temps négatif n\'en a pas.',
     ],
     cartes: [
@@ -1494,13 +1496,13 @@ export const sectionsAsymptotes: ChapterSection[] = [
       },
       {
         kind: 'methode',
-        label: 'Méthode — écrire f(x) = b + a / (x + p) par division euclidienne',
+        label: 'Méthode — écrire f(x) = b + a / (x + d) par division euclidienne',
         items: [
-          'Une fonction de la forme $f(x)=\\dfrac{bx+q}{x+p}$ se réécrit en divisant $bx+q$ par ' +
-            '$x+p$. Le quotient est $b$, le reste est $a=q-bp$. Donc $f(x)=b+\\dfrac{a}{x+p}$.',
-          'La **limite à long terme** se lit tout de suite : $\\dfrac{a}{x+p} \\to 0$, donc ' +
+          'Une fonction de la forme $f(x)=\\dfrac{bx+q}{x+d}$ se réécrit en divisant $bx+q$ par ' +
+            '$x+d$. Le quotient est $b$, le reste est $a=q-bd$. Donc $f(x)=b+\\dfrac{a}{x+d}$.',
+          'La **limite à long terme** se lit tout de suite : $\\dfrac{a}{x+d} \\to 0$, donc ' +
             '$\\displaystyle\\lim_{x \\to +\\infty} f(x)=b$. C\'est l\'asymptote horizontale $y=b$.',
-          'Le **sens** aussi (avec $p>0$) : $f(0)-b=\\dfrac{a}{p}$ a le signe de $a$. Si $a>0$, ' +
+          'Le **sens** aussi (avec $d>0$) : $f(0)-b=\\dfrac{a}{d}$ a le signe de $a$. Si $a>0$, ' +
             '$f$ part au-dessus de $b$ et descend vers $b$ : c\'est une régression (une baisse). Si $a<0$, ' +
             '$f$ part en dessous et monte vers $b$ : c\'est une croissance. C\'est le signe de $a$, pas une ' +
             'intuition, qui décide.',
@@ -1513,36 +1515,36 @@ export const sectionsAsymptotes: ChapterSection[] = [
           {
             kind: 'para',
             text:
-              'Prends $f(x)=b+\\dfrac{a}{x+p}$, avec $a>0$ et $p>0$. On veut montrer deux choses. ' +
+              'Prends $f(x)=b+\\dfrac{a}{x+d}$, avec $a>0$ et $d>0$. On veut montrer deux choses. ' +
               'D\'abord, $f$ est décroissante sur $[0\\,;+\\infty[$ : quand x augmente, f(x) diminue. ' +
               'Ensuite, sa courbe ne coupe jamais la droite $y=b$.',
           },
           {
             kind: 'para',
             text:
-              '**1.** Prends deux nombres $x_1$ et $x_2$ avec $0\\leq x_1<x_2$. Ajoute $p$ partout : ' +
-              '$p\\leq x_1+p<x_2+p$. Comme $p>0$, les deux nombres $x_1+p$ et $x_2+p$ sont positifs, jamais nuls.',
+              '**1.** Prends deux nombres $x_1$ et $x_2$ avec $0\\leq x_1<x_2$. Ajoute $d$ partout : ' +
+              '$d\\leq x_1+d<x_2+d$. Comme $d>0$, les deux nombres $x_1+d$ et $x_2+d$ sont positifs, jamais nuls.',
           },
           {
             kind: 'para',
             text:
               '**2.** La fonction inverse (x ↦ 1/x), vue en 4e, est décroissante sur $]0\\,;+\\infty[$. Entre deux ' +
               'nombres positifs, le plus grand a le plus petit inverse. Donc ' +
-              '$\\dfrac{1}{x_1+p} > \\dfrac{1}{x_2+p}$.',
+              '$\\dfrac{1}{x_1+d} > \\dfrac{1}{x_2+d}$.',
           },
           {
             kind: 'para',
             text:
               '**3.** Multiplie par $a>0$ (le sens ne change pas), puis ajoute $b$ : ' +
-              '$b+\\dfrac{a}{x_1+p} > b+\\dfrac{a}{x_2+p}$, autrement dit $f(x_1) > f(x_2)$. ' +
+              '$b+\\dfrac{a}{x_1+d} > b+\\dfrac{a}{x_2+d}$, autrement dit $f(x_1) > f(x_2)$. ' +
               'Un $x$ plus grand donne une image (une valeur de f) plus petite : $f$ est décroissante sur $[0\\,;+\\infty[$.',
           },
           {
             kind: 'para',
             text:
-              '**4.** Si la courbe coupait $y=b$, on aurait $f(x)=b$, soit $\\dfrac{a}{x+p}=0$. Une ' +
+              '**4.** Si la courbe coupait $y=b$, on aurait $f(x)=b$, soit $\\dfrac{a}{x+d}=0$. Une ' +
               'fraction n\'est nulle que si son numérateur est nul : il faudrait $a=0$, ce qui est faux. ' +
-              'Mieux : $f(x)-b = \\dfrac{a}{x+p} > 0$ pour tout $x\\geq 0$, car c\'est le quotient de deux positifs. ' +
+              'Mieux : $f(x)-b = \\dfrac{a}{x+d} > 0$ pour tout $x\\geq 0$, car c\'est le quotient de deux positifs. ' +
               'La courbe reste toujours au-dessus de $y=b$, sans jamais la toucher.',
           },
           {
@@ -1564,7 +1566,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         steps: [
           { tag: 'division euclidienne de 5x+13 par x+2', text: '$5x+13 = 5(x+2)+3$, donc $P(x) = 5+\\dfrac{3}{x+2}$' },
           { tag: 'limite à long terme', text: '$\\displaystyle\\lim_{x \\to +\\infty} P(x) = 5+0 = 5$' },
-          { tag: 'sens — a=3 > 0 (et p=2 > 0)', text: '$P(0) = 5+\\dfrac{3}{2} = 6{,}5 > 5$ : la population part au-dessus de 5 et descend vers 5.' },
+          { tag: 'sens — a=3 > 0 (et d=2 > 0)', text: '$P(0) = 5+\\dfrac{3}{2} = 6{,}5 > 5$ : la population part au-dessus de 5 et descend vers 5.' },
         ],
         result: {
           tag: 'interprétation',
@@ -1671,15 +1673,15 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'Le phénomène peut descendre vers cette valeur : c\'est un **plancher**, comme le coût unitaire. ' +
           'Il peut aussi monter vers elle : c\'est un **plafond**, comme la concentration de l\'eau salée. ' +
           'Dans les deux cas, la limite donne la valeur théorique à long terme. Dans ces modèles, aucun ' +
-          'x ne l\'atteint, aussi grand soit-il. Le terme en $1/x$ (ou en $1/(x+p)$) ne s\'annule jamais.',
+          'x ne l\'atteint, aussi grand soit-il. Le terme en $1/x$ (ou en $1/(x+d)$) ne s\'annule jamais.',
       },
       {
         kind: 'atelier',
-        tag: 'plancher-plafond-widget',
+        tag: 'plancher-plafond-d-widget',
         label: 'Manipule toi-même — plancher ou plafond, jamais atteint',
         caption:
           'Mode plancher : règle le coût fixe F et le coût variable $v$ ($F = 240$, $v = 8$ : l\'exemple du ' +
-          'coût unitaire). Mode plafond : $b + \\dfrac{a}{x + p}$ avec $a < 0$ (la population qui monte). Déplace x. ' +
+          'coût unitaire). Mode plafond : $b + \\dfrac{a}{x + d}$ avec $a < 0$ (la population qui monte). Déplace x. ' +
           'L\'écart à l\'asymptote ne devient jamais nul, aussi grand que x devienne.',
       },
       { kind: 'subheading', text: 'D\'autres situations à long terme' },
@@ -1807,7 +1809,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
   // ═══════════════════════════════════════════════════════════════════════════════════════════
   // Point 16 — NOUVEAU par découpe de l'ancien point 15 (réponse du professeur du 04/12/2026) : point 5 de la 4h
   // « Étude complète » COPIÉ sans la construction inverse, déplacée au point 14 (carte 5gen24 → 56gen64, atelier
-  // `recoupement-widget` déplacés avec lui) + exercice 20 du manuel (p. 174 : deux fonctions étudiées, dont une avec une
+  // `recoupement-widget` déplacés avec lui ; ici sa variante `recoupement-k-widget`, forme (x² + kx + q) ⁄ (x² + 1) : le p
+  // du chapitre est celui de y = mx + p) + exercice 20 du manuel (p. 174 : deux fonctions étudiées, dont une avec une
   // racine carrée ; images de 100 et −100 estimées par les asymptotes).
   {
     id: 'etude-fonction',
@@ -1887,7 +1890,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'suit la démarche de ce point. Domaine : $S\\geq 0$, car c\'est une concentration. La valeur exclue ' +
           '$S=-K$ est donc hors du contexte. Les degrés sont égaux : l\'asymptote horizontale est $v=v_{max}$, la vitesse ' +
           'maximale. La division euclidienne donne $v(S)=v_{max}-\\dfrac{v_{max}\\cdot K}{K+S}$. C\'est la forme ' +
-          '$b+\\dfrac{a}{x+p}$ avec $a<0$ : la vitesse monte et reste toujours sous $v_{max}$. Et le sens ' +
+          '$b+\\dfrac{a}{x+d}$ avec $a<0$ : la vitesse monte et reste toujours sous $v_{max}$. Et le sens ' +
           'concret de $K$ ? On a $v(K)=\\dfrac{v_{max}\\cdot K}{2K}=\\dfrac{v_{max}}{2}$ : c\'est la concentration qui ' +
           'donne la **demi-vitesse**. Les biochimistes mesurent quelques vitesses et en déduisent ' +
           '$v_{max}$ et $K$. Ils comparent ainsi l\'efficacité des enzymes, ou des médicaments qui les bloquent.',
@@ -2098,11 +2101,11 @@ export const sectionsAsymptotes: ChapterSection[] = [
       },
       {
         kind: 'atelier',
-        tag: 'recoupement-widget',
+        tag: 'recoupement-k-widget',
         label: 'Manipule toi-même — où la courbe recoupe-t-elle son asymptote ?',
         caption:
-          'Règle $p$ et $q$ dans $\\dfrac{x^2 + px + q}{x^2 + 1}$. L\'asymptote reste $y = 1$. La courbe la recoupe ' +
-          'là où le reste $\\dfrac{px + q - 1}{x^2 + 1}$ s\'annule. Avec $p = 0$, plus aucun recoupement, ' +
+          'Règle $k$ et $q$ dans $\\dfrac{x^2 + kx + q}{x^2 + 1}$. L\'asymptote reste $y = 1$. La courbe la recoupe ' +
+          'là où le reste $\\dfrac{kx + q - 1}{x^2 + 1}$ s\'annule. Avec $k = 0$, plus aucun recoupement, ' +
           'sauf si $q = 1$ : la fonction vaut alors 1 partout.',
       },
       {
@@ -2272,7 +2275,7 @@ export const recapItemsAsymptotes: string[] = [
     'À l\'inverse, tu sais construire une fonction à partir de ses asymptotes : $f(x)=mx+p+\\dfrac{1}{x-r}$.',
   '**Limites en contexte** — le comportement à long terme d\'un phénomène réel se traduit par ' +
     'une limite en $+\\infty$. Une asymptote horizontale, c\'est un plafond ou un plancher ' +
-    'théorique. Écris $f(x)=b+\\dfrac{a}{x+p}$ (avec $p>0$) par division euclidienne. Tu obtiens à la ' +
+    'théorique. Écris $f(x)=b+\\dfrac{a}{x+d}$ (avec $d>0$) par division euclidienne. Tu obtiens à la ' +
     'fois la valeur à long terme $b$ et le sens : croissance si $a<0$, régression si $a>0$. Vérifie que ' +
     'l\'asymptote a un sens, et ne fais pas une confiance aveugle à la calculatrice.',
   '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (test du ' +
@@ -2318,7 +2321,7 @@ export const formulaireGroupesAsymptotes: FormulaireGroupe[] = [
   {
     title: 'Contexte, recoupement, construction',
     formulas: [
-      { text: '$f(x)=\\dfrac{bx+q}{x+p} = b+\\dfrac{a}{x+p}$', condition: 'division euclidienne : AH y=b ; avec p>0, régression si a>0, croissance si a<0' },
+      { text: '$f(x)=\\dfrac{bx+q}{x+d} = b+\\dfrac{a}{x+d}$', condition: 'division euclidienne : AH y=b ; avec d>0, régression si a>0, croissance si a<0' },
       { text: 'recoupement : $f(x)=mx+p$', condition: 'là où le reste de la division euclidienne s\'annule' },
       { text: '$f(x)=mx+p+\\dfrac{1}{x-r}$', condition: 'asymptotes x=r et y=mx+p' },
     ],

@@ -194,7 +194,7 @@ export function consignePhaseRiche(exercice: ExerciceLimitesContexte, phase: Pha
     case "population": {
       const x = exercice.anneeEval - exercice.anneeRef;
       if (phase === "identification")
-        return "Écris $f(x)$ sous la forme $\\dfrac{a}{x+p}+b$ : effectue la division euclidienne du numérateur par le dénominateur ($b$ est le quotient, $a$ le reste).";
+        return "Écris $f(x)$ sous la forme $\\dfrac{a}{x+d}+b$ : effectue la division euclidienne du numérateur par le dénominateur ($b$ est le quotient, $a$ le reste).";
       if (phase === "interpreter") return `${capitaliser(exercice.contexte.grandeurArticle)} : croissance ou régression ? Choisis la phrase correcte.`;
       return `Évalue ${exercice.contexte.grandeurArticle} en ${exercice.anneeEval}, c'est-à-dire $f(${x})$ (arrondi au centième). Cette valeur est-elle supérieure ou inférieure au seuil de ${nombreTexte(exercice.seuil)} ${exercice.contexte.unitePourValeur} ?`;
     }
@@ -257,7 +257,7 @@ export function texteAideNiveau1(exercice: ExerciceLimitesContexte, phase: Phase
       if (phase === "asymptoteOblique") return `Quand $x\\to+\\infty$, la fraction $\\dfrac{${exercice.c}}{x+${exercice.d}}$ tend vers $0$ : que reste-t-il de $f(x)$ ?`;
       return "La pente $a$ est un taux dans l'échelle du modèle : multiplie-la par le facteur de conversion.";
     case "population":
-      if (phase === "identification") return "Divise le numérateur par $x+p$ : $\\dfrac{N(x)}{x+p}=b+\\dfrac{a}{x+p}$, où $b$ est le quotient (un nombre) et $a$ le reste.";
+      if (phase === "identification") return "Divise le numérateur par $x+d$ : $\\dfrac{N(x)}{x+d}=b+\\dfrac{a}{x+d}$, où $b$ est le quotient (un nombre) et $a$ le reste.";
       if (phase === "interpreter") return "Compare la valeur de départ $f(0)$ à la limite $b$ : si $f(0)>b$, la grandeur descend vers $b$ ; si $f(0)<b$, elle monte vers $b$.";
       return "Calcule $x$ = année demandée − année de référence, évalue $f(x)$, arrondis au centième, puis compare au seuil.";
   }
@@ -311,7 +311,7 @@ export function texteAideNiveau2(exercice: ExerciceLimitesContexte, phase: Phase
       if (phase === "identification")
         return { texte: "Exemple, avec d'autres valeurs :", latex: "\\begin{gathered}\\dfrac{60x+127}{x+2}=\\dfrac{60(x+2)+7}{x+2}\\\\[4pt] =60+\\dfrac{7}{x+2} \\;\\Rightarrow\\; b=60,\\ a=7\\end{gathered}" };
       if (phase === "interpreter")
-        return { texte: "Écart entre la valeur de départ et la limite (regarde son signe) :", latex: `f(0)-b=\\dfrac{a}{p}=\\dfrac{${a}}{${p}}` };
+        return { texte: "Écart entre la valeur de départ et la limite (regarde son signe) :", latex: `f(0)-b=\\dfrac{a}{d}=\\dfrac{${a}}{${p}}` };
       return { texte: "Valeurs à utiliser (il reste à calculer) :", latex: `\\begin{gathered}x=${anneeEval}-${anneeRef}\\\\[4pt] f(x)=\\dfrac{${a}}{x+${p}}+${b}\\end{gathered}` };
     }
   }

@@ -8085,3 +8085,30 @@ Vérifié : `controle:lisibilite` (23 789 mots, 9 mots par phrase, 0 phrase > 25
 le build (carte, 16 points et Réviser ; iPhone 13 et 1 280 px, clair et sombre, dsf 3) : 0 `$`, 0 `[[`, 0 « ⟨ », 0 « 0⁄0 »,
 0 `.katex-error`, `scrollWidth` = largeur, 0 erreur console, les 24 cartes 56gen51–74 présentes ; ateliers `gendarmes` et
 `aussi-pres-que-tu-veux` ouverts dans leur panneau sans erreur. Captures relues : `scratchpad/c56-limites/R5/`.
+
+### C56L — lettre du décalage d et du coefficient k (point 15, point 16) (04/12/2026)
+
+Décision du professeur : dans ce chapitre, p est SEULEMENT l'ordonnée à l'origine de l'asymptote y = mx + p (la 5e (4h)
+reste strictement identique). Point 15 : b + a ⁄ (x + p) → **b + a ⁄ (x + d)** (d = décalage, comme (ax + b) ⁄ (x + d)
+au point 14) — `essentiel`, `enTroisPhrases`, label de la méthode (« écrire f(x) = b + a / (x + d) »), a = q − bd,
+démonstration « le signe de a décide du sens », tag « (et d=2 > 0) », astuce 1 ⁄ (x + d), légende de l'atelier,
+« Dans la vraie vie » Michaelis-Menten (point 16), synthèse, formulaire ; `ENONCES_DEMONSTRATION` (clé inchangée),
+question « Formule » (`niveau5e6h.ts` : `id` changé avec le texte). Point 16 : (x² + px + q) ⁄ (x² + 1) →
+**(x² + kx + q) ⁄ (x² + 1)** (légende de l'atelier). Ateliers partagés : lettre CONFIGURABLE, défaut 'p' (4h inchangée) —
+attribut `lettre`, sinon propriété de classe `PlancherPlafondWidget.lettreDecalage` / `RecoupementWidget.lettreCoefficient`
+(classes exportées) ; variantes `plancher-plafond-d-widget` (curseur et aria « Décalage d ») et `recoupement-k-widget`
+(curseur, aria « Coefficient k », x = (1 − q) ⁄ k, « Avec k = 0 ») = sous-classes d'une ligne, `register-…js`, fin de
+l'union `InteractiveWidgetTag` et de `REGISTER`. 56gen63 (`limitesContexte`, copie 6h) : consigne, aide 1, aide 2
+(f(0) − b = a ⁄ d), consigne d'étape du corrigé, énoncé papier, réponse acceptée « b + a ⁄ (x + d) » ; le champ `p` de
+l'instance (type partagé avec la 4h) garde son nom : valeurs tirées et `?code=` inchangés ; aucune entrée dans
+`regroupementsPapier.ts`. Quiz 56gen65 : 11 affirmations / justifications du thème contexte en b + a ⁄ (x + d), d > 0.
+**Gardés et signalés au professeur** (autres sens de p, aucune forme du point 15 / 16) : tableaux des opérations sur les
+limites (lim f = m, lim g = p) et démonstration de la somme (point 7) ; coefficients p_n … p_0 de N(x) (démonstration du
+point 11) ; « la limite vaut f(p) » (carte 56gen58) ; p(V(t)) = pression (56gen53) ; 56gen58 « on remplace x par p »,
+« limite en p » (règles et corrigés du détective) ; 56gen61 et 56gen62 « asymptote verticale x = p », p⁻ ⁄ p⁺ (aides et
+corrigés) ; libellés de variantes du sélecteur (56gen53 « c/(x − p) », 56gen59 « √(p²x² + bx + c) − px », « √(x + p) »),
+jamais modifiés. Vérifié : 56gen63 400 tirages × 4 familles (≈ 181 000 formules KaTeX strictes, 0 « p » du décalage dans
+les 400 instances « population », réponses justes acceptées 400 / 400), `tsc -b`, `verifier-liens-chapitres`,
+`verifier-enonces-evaluation`, `controle:lecture`, `controle:lisibilite`, build complet (28 pages pré-rendues) ;
+Playwright sur le build (1 280 px clair et iPhone 13 sombre, dsf 3) : 6h — d ⁄ k dans curseurs, aria, formules et légendes ;
+4h — p partout, rendu inchangé ; 0 erreur console, 0 `.katex-error`. Captures relues : `scratchpad/c56-limites/lettre/`.

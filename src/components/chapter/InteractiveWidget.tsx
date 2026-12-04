@@ -273,6 +273,8 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'suites-approchent-widget': () => import('../../interactive/register-suites-approchent-widget.js'),
   'bande-epsilon-delta-widget': () => import('../../interactive/register-bande-epsilon-delta-widget.js'),
   'gendarmes-widget': () => import('../../interactive/register-gendarmes-widget.js'),
+  'plancher-plafond-d-widget': () => import('../../interactive/register-plancher-plafond-d-widget.js'),
+  'recoupement-k-widget': () => import('../../interactive/register-recoupement-k-widget.js'),
 }
 
 /**

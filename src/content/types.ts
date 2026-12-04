@@ -273,6 +273,8 @@ export type InteractiveWidgetTag =
   | 'suites-approchent-widget'
   | 'bande-epsilon-delta-widget'
   | 'gendarmes-widget'
+  | 'plancher-plafond-d-widget'
+  | 'recoupement-k-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }
