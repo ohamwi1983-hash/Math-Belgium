@@ -1414,7 +1414,8 @@ d'élève ne remonte** (côté élève, seuls le code et la dernière version vu
 - devoirs : remise à partir d'aujourd'hui (sans date : donnés ces 7 derniers jours), 6 au plus — texte du devoir TEL
   QU'ÉCRIT (affiché en texte brut, `pre-line`), exercices joints ;
 - séances : les 3 dernières jusqu'à aujourd'hui — date, heure (si publiée), chapitre, étapes vues (sous-parties si
-  partielles) ;
+  partielles) ; depuis le 04/12/2026, suivies des séances ANTÉRIEURES du chapitre en cours (voir « Page de classe des élèves
+  refaite » en fin de fichier) ;
 - JAMAIS : remarque de séance, objectif et compétences, école, autres classes, autres événements (sorties, absences…),
   nom du professeur (ajouté par la base seulement si coché). Titres d'étapes en RichText (KaTeX côté élève), liens
   construits côté élève à partir des slugs / ids validés (aucune URL stockée).
@@ -2658,3 +2659,75 @@ execution in 'about:srcdoc' ») — filtré, et l'aperçu est contrôlé à part
 returned » ; recharger `/evaluation` → Générer → « Enregistrer dans mes documents (questions comprises) » → Mes documents →
 section « Questions ». À vérifier contre le vrai projet : écriture de la copie (taille de requête ≈ 200–700 Ko), relecture,
 « Figer les questions » d'un ancien enregistrement.
+
+## Page de classe des élèves refaite (04/12/2026 : maquette A « Ma semaine d'abord » + deux emprunts à B, AUCUNE migration)
+
+Décision du professeur (maquettes `maquettes-classe/A.html`, `B.html` du dossier de travail). L'espace professeur ne change
+pas (seuls le compte « n dernières séances » et la description de l'interrupteur « Matière vue » de `PageClasseEleves`
+disent ce qui est publié en plus). Tous les états d'avant sont gardés : saisie du code, code inconnu, code qui ne marche
+plus, hors ligne / trop d'essais (version gardée datée), 0010 absente, non configuré, aperçu `?apercu=1`, rubriques non
+publiées absentes, pied (« Rien ne t'est demandé… », code, « Quitter cette classe sur cet appareil »).
+
+**Publié en plus** (`pageClasseContenu.ts::seancesPubliees`, clés de 0010 inchangées — `v, interros, devoirs, seances`) :
+après les 3 dernières séances, les séances ANTÉRIEURES du chapitre en cours de la classe (niveau + chapitre de la dernière
+séance), dans la même liste `seances`, mêmes champs qu'avant (date, heure si publiée, niveau, chapitre, titre, étapes),
+30 au plus (`pageClasse.ts::MAX_SEANCES_PUBLIEES`, aussi la borne de lecture `lireSeances`) ; garde-fou de taille : au-delà de
+60 000 caractères, les séances antérieures partent une à une (jamais les 3 dernières). Rien de privé de plus. La
+republication automatique du carnet s'en charge (`memeContenu` voit la différence une fois, puis rien). Côté élève,
+« Mes dernières séances » n'en montre que 3 (`MAX_SEANCES_AFFICHEES`) ; une ancienne copie à 3 séances reste lue (le chapitre
+en cours n'a alors que les points de ces séances).
+
+**Gardé sur l'appareil, jamais envoyé** : case « J'ai fait mon devoir » — clé `classe:devoirs-faits` = `{ v: 1, f: [clé…] }`,
+80 coches au plus (les plus anciennes partent), clé d'un devoir = `donne_le|pour|empreinte` (FNV-1a 32 bits du texte et des
+ids des exercices joints : un devoir modifié redevient « à faire » ; la clé ne recopie pas le texte), try/catch partout ;
+oubliée avec le code (`oublierClasse` : « Quitter », code qui ne marche plus). Aperçu du professeur : la case se coche en
+mémoire seulement, la progression de l'appareil n'est pas montrée. Clés `classe:*` : `code`, `derniere`, `devoirs-faits`.
+
+**Structure** (`routes/ClassePage.tsx::VuePage`, logique PURE `lib/pageClasseVue.ts`, styles en fin de
+`components/eleve/classe.css`) :
+- **En-tête de classe** (violet `--plan` de la carte « Ma classe » de l'accueil, icône, « MA CLASSE · MATHS », nom en `<h1>`
+  `tabIndex=-1` qui reçoit le focus à l'ouverture SANS contour visible) + UNE phrase-résumé (`resumeClasse`) : interro la
+  plus proche « Interro mardi, dans 4 jours. » (nom du professeur ; « aujourd'hui », « demain (samedi) », jour de la
+  semaine jusqu'à 6 jours, « mardi 8/12 » au-delà) + devoirs non cochés à rendre avant elle « Avant, 1 devoir pour lundi. » ;
+  sans interro « 1 devoir pour lundi, dans 3 jours. » ; sinon « Rien à rendre cette semaine. » / « Tes devoirs sont faits. »
+  + « En classe, vous êtes sur le chapitre **Logarithmes**. » ; puis « Publié par ton professeur · mis à jour … ».
+- **Mes prochains jours** (`elementsFrise`) : frise verticale depuis « Aujourd'hui · <date réelle> », une puce par jour ;
+  DEVOIRS en tickets compacts (emprunt à B : « Devoir », texte du professeur en `pre-line` avec insécables, « dans 3 jours »,
+  exercice joint en lien discret, case « fait » de 52 px — vraie case à cocher, nom accessible « J'ai fait mon devoir : … —
+  pour toi seul, gardé sur ce téléphone ») ; INTERRO en grande carte DE NUIT dans les deux thèmes (jetons `--cl-nuit` /
+  `--cl-sur-nuit*` de `classe.css`, valeurs d'`espace.css`, repris sous `data-theme` ; contrastes mesurés ≥ 8:1) : nom ·
+  heure, chapitre(s), date (« date changée — avant : … »), compte à rebours, « À savoir » (points avec l'état de l'élève),
+  exercices (4 puis « Voir les n autres ») et quiz « Connaître », « Préparer mon interro » (`lienPlanRevision`). Calme : une
+  ligne « Rien d'annoncé : ni interro, ni devoir. ». Téléphone : la frise sort de sa carte, la carte de nuit prend toute la
+  largeur.
+- **Le chapitre en cours** (`chapitreEnCours` : chapitre de la dernière séance, points vus = toutes ses séances publiées,
+  dernier jour vu) : « Chapitre n » SEULEMENT si le titre publié porte le numéro du professeur (`separerNumero`), titre du
+  contenu, barre d'un segment par point (`segmentsChapitre` : compris / en cours / vu en classe), repère « ta classe en est
+  ici » (`rangClasse`), « Toi : n points compris · Ta classe : n points vus sur N », points vus avec « ✓ compris » /
+  « en cours » / « vu en classe mercredi » et la pastille « interro mardi » (emprunt à B, `pointsInterro`), « Reprendre /
+  Commencer au point n » (`pointReprise`), « M'entraîner sur ce point » (premier générateur du point), « Voir les N points du
+  chapitre », « Un point pas clair ? Prévenir sans mon nom » SEULEMENT si `pasCompris` (lien `/{niveau}/{slug}?aides=1#point`
+  : le panneau « Je n'ai pas compris ce point » et son envoi existant), « Ta progression reste sur cet appareil. ».
+  Progression = celle des pages de chapitre (`parcoursChapitre.ts::lireParcours`, clé `parcours:niveau/slug`), lecture
+  seule, relue à `storage` et au retour sur la page. Structure et générateurs du chapitre lus dans `chaptersIndex.ts`, déjà
+  dans le paquet principal (accueil, pages de chapitre) : rien de plus dans le morceau de la page.
+- **Raccourcis** (ordinateur seulement ; sur téléphone la barre du bas élève les porte) : « M'entraîner »
+  (`/entrainer?niveau=&chapitre=`), « Préparer mon interro » (plan de l'interro la plus proche, sinon `/suivi/plan`).
+- **Mes dernières séances** (`groupesSeances`) : les 3 plus récentes regroupées par chapitre (« en cours » sur le premier),
+  date + heure si publiée, points (précision « seulement : … »), « Revoir le point » et « M'entraîner » (premier générateur
+  du point, sinon pas de bouton).
+- Mise en page : une colonne ; dès 900 px, en-tête sur toute la largeur puis deux colonnes (plein : prochains jours à gauche,
+  chapitre + raccourcis + séances à droite ; calme : prochains jours puis séances à gauche, chapitre collant à droite).
+  Bouton cuivre plein : `color-mix(--accent 80 %, --accent-ink)` (≥ 4,5:1 ; 4,49 avant).
+
+**Vérifications** : `node scripts/verif-espace/tester-page-classe-eleve.mjs` (82 tests purs : dates relatives, clé et coches,
+phrase-résumé, frise, chapitre en cours, regroupement, états, pastille, copie publiée avec les séances antérieures, 30 au
+plus, `memeContenu`, lecture élève) ; `scripts/verif-espace/verif-classe-eleve.mjs <build de test> [captures]` (faux client,
+heure figée vendredi 27/11/2026 10 h, iPhone 13 et 1 280 px, clair et sombre — 250 vérifications : résumé, frise, tickets,
+contrastes de la carte de nuit, chapitre, séances 3 sur 4, raccourcis, case gardée après rechargement sans écriture serveur,
+clés locales, hors ligne / trop d'essais / 0010 absente, quitter, « Prévenir sans mon nom » seulement si activé, aperçu,
+saisie et focus sans contour, QR, rubriques non publiées, cibles ≥ 44 px, `scrollWidth`, 0 erreur console, jamais « étape »
+ni numéro de chapitre du site) ; `faux-supabase.js` : pannes de `lire_page_classe` par
+`localStorage['faux-supabase:panne-page']` ; `verif.mjs` (sélecteurs de la page des élèves mis à jour : `.cl-interro`,
+`a.cl-gen`, `a.cl-preparer`, `.cl-classe-nom`) et `verif-page-classe.mjs` repassent.
+

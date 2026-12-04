@@ -294,8 +294,13 @@ function lireDevoirs(v: unknown): DevoirPublie[] {
   })
 }
 
+/** Séances publiées : les 3 dernières + les précédentes du chapitre en cours (04/12/2026), 30 au plus. */
+export const MAX_SEANCES_PUBLIEES = 30
+/** « Mes dernières séances » de la page des élèves n'en montre que 3 (les autres servent au chapitre en cours). */
+export const MAX_SEANCES_AFFICHEES = 3
+
 function lireSeances(v: unknown): SeancePubliee[] {
-  return tableau(v, 6).flatMap((x) => {
+  return tableau(v, MAX_SEANCES_PUBLIEES).flatMap((x) => {
     const o = objet(x)
     const date = o ? dateOuNull(o.date) : null
     if (!o || !date) return []
@@ -439,10 +444,12 @@ export function texteMiseAJour(iso: string | null, maintenant: Date): string {
 
 /* --------------------------------------------------------------- mémoire de l'appareil (élève) */
 
-/** Clés `localStorage` : le code de la classe, et la dernière version vue (hors ligne). Rien d'autre :
- * ni nom, ni réponse, ni activité de l'élève. */
+/** Clés `localStorage` : le code de la classe, la dernière version vue (hors ligne) et, depuis le 04/12/2026, les
+ * cases « J'ai fait mon devoir » cochées par l'élève POUR LUI (`pageClasseVue.ts`, jamais envoyées). Rien d'autre :
+ * ni nom, ni réponse. */
 export const CLE_CODE_CLASSE = 'classe:code'
 export const CLE_DERNIERE_PAGE = 'classe:derniere'
+export const CLE_DEVOIRS_FAITS = 'classe:devoirs-faits'
 
 export interface PageGardee {
   code: string
@@ -516,6 +523,7 @@ export function oublierClasse(): void {
   try {
     localStorage.removeItem(CLE_CODE_CLASSE)
     localStorage.removeItem(CLE_DERNIERE_PAGE)
+    localStorage.removeItem(CLE_DEVOIRS_FAITS)
   } catch {
     /* rien à faire */
   }

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { TeteSousPage } from './TeteSousPage'
 import { qrCodeSvg } from '../../entrainement/export/qrSvg'
 import type { Classe } from '../../lib/carnet'
-import { codeAffiche, type ContenuPageClasse, type ReglagesPageClasse } from '../../lib/pageClasse'
+import { MAX_SEANCES_AFFICHEES, codeAffiche, type ContenuPageClasse, type ReglagesPageClasse } from '../../lib/pageClasse'
 import type { PageClasseProf } from '../../lib/pageClasseDonnees'
 import './page-classe-eleves.css'
 
@@ -114,10 +114,12 @@ export function PageClasseEleves({
     publier_nom: page?.publier_nom ?? false,
   }
   const etat = code ? 'publiee' : page ? 'coupee' : 'aucune'
+  // Les séances antérieures du chapitre en cours sont publiées aussi (04/12/2026) : les élèves n'en voient que 3.
+  const nbSeances = Math.min(apercu.seances.length, MAX_SEANCES_AFFICHEES)
   const resume = [
     reglages.publier_interros ? `${apercu.interros.length} interro${apercu.interros.length > 1 ? 's' : ''} à venir` : null,
     reglages.publier_devoirs ? `${apercu.devoirs.length} devoir${apercu.devoirs.length > 1 ? 's' : ''} à rendre` : null,
-    reglages.publier_matiere ? `${apercu.seances.length} dernière${apercu.seances.length > 1 ? 's' : ''} séance${apercu.seances.length > 1 ? 's' : ''}` : null,
+    reglages.publier_matiere ? `${nbSeances} dernière${nbSeances > 1 ? 's' : ''} séance${nbSeances > 1 ? 's' : ''}` : null,
   ].filter(Boolean)
 
   return (
@@ -214,7 +216,7 @@ export function PageClasseEleves({
             />
             <Interrupteur
               nom="Matière vue"
-              desc="Les 3 dernières séances : date et points du chapitre, avec un lien vers chaque point."
+              desc="Les 3 dernières séances : date et points du chapitre (et ceux déjà vus du chapitre en cours), avec un lien vers chaque point."
               actif={reglages.publier_matiere}
               desactive={occupe || !page}
               onChange={(v) => onReglages({ ...reglages, publier_matiere: v })}

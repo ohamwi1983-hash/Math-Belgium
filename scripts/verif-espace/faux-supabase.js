@@ -19,6 +19,8 @@
  *   `corrections_cours` PGRST205) ; `sans0006` (agenda : tables `evenements`, `evenements_classes`, `periodes_bulletin`
  *   PGRST205) ; `sans0007` (colonnes de 0007 de `seances` inconnues 42703, relues sans elles ni celles de 0008 / 0013). Table `corrections_cours` : `id`, `cree_le` (horodatage croissant), `etat` 'active' et
  *   `auteur` posés à l'insertion ; seul l'administrateur (`profils.est_admin`) y lit / écrit (42501 sinon).
+ * - Pannes de `lire_page_classe` (page des élèves) : `localStorage['faux-supabase:panne-page']` = `hors-ligne` (erreur réseau),
+ *   `trop-essais` (statut `trop_essais`, 300 s), `absente` (0010 absente : PGRST202), lu à chaque appel.
  * - Copie figée des questions (0019) : table `plans_questions_figees` (clé `plan_id`, upsert `onConflict: 'plan_id'`,
  *   `fige_le` posé à chaque écriture, plan d'un autre ou inconnu → 23503, supprimée avec son plan) ; option `sans0019`
  *   (table inconnue : PGRST205). Partages (0009, minimal) : `partages_plans` reçoit `jeton` (64 hex), `revoque`,
@@ -294,6 +296,18 @@
         return { data, error: null }
       }
       if (nom === 'lire_page_classe') {
+        // Pannes simulées (page de classe des élèves, 04/12/2026) : drapeaux lus à chaque appel pour basculer entre deux
+        // chargements sans recréer le contexte.
+        const panne = (() => {
+          try {
+            return localStorage.getItem('faux-supabase:panne-page')
+          } catch {
+            return null
+          }
+        })()
+        if (panne === 'hors-ligne') return { data: null, error: { code: '', message: 'Failed to fetch' } }
+        if (panne === 'trop-essais') return { data: { statut: 'trop_essais', reessayer_dans: 300 }, error: null }
+        if (panne === 'absente') return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.lire_page_classe(p_code) in the schema cache' } }
         const code = String(args.p_code || '').replace(/[\s-]/g, '').toUpperCase()
         const page = table('pages_classe').find((x) => x.code === code)
         if (!page) return { data: { statut: 'inconnu' }, error: null }

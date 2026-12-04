@@ -8,7 +8,10 @@
  *   générateurs « Pour t'entraîner » (retenus dans l'annonce, sinon ceux des étapes) ;
  * - devoirs à rendre (date de remise à partir d'aujourd'hui ; sans date : donnés ces 7 derniers jours),
  *   texte du devoir tel qu'écrit par le professeur et exercices en ligne joints ;
- * - les 3 dernières séances (jusqu'à aujourd'hui) : date, heure (si publiée), chapitre, étapes vues.
+ * - les 3 dernières séances (jusqu'à aujourd'hui) : date, heure (si publiée), chapitre, étapes vues ; depuis le
+ *   04/12/2026, suivies des séances ANTÉRIEURES du chapitre en cours (chapitre de la dernière séance), mêmes champs,
+ *   30 séances au plus en tout (« Le chapitre en cours » de la page des élèves : points vus en classe) ; la page des
+ *   élèves n'en montre que 3 dans « Mes dernières séances ».
  * JAMAIS : la remarque de séance, l'objectif ou les compétences, l'école, le nom du professeur (ajouté
  * par la base seulement si l'interrupteur est coché), les autres classes, les événements autres que
  * les interros (sorties, absences…).
@@ -19,13 +22,16 @@ import { generateursChapitre, jourSemaine, numeroHeureTexte, plageTexte, structu
 import { aUnDevoir } from './carnetDevoirs'
 import type { Evenement } from './agendaEvenements'
 import { heureDe, journee, plage, type GrilleHoraire } from './horaire'
-import type { ChapitrePublie, ContenuPageClasse, DevoirPublie, EtapePubliee, GenerateurPublie, InterroPubliee, SeancePubliee } from './pageClasse'
+import { MAX_SEANCES_PUBLIEES, type ChapitrePublie, type ContenuPageClasse, type DevoirPublie, type EtapePubliee, type GenerateurPublie, type InterroPubliee, type SeancePubliee } from './pageClasse'
 import { contenuEnregistre, typeDeNom, type ContenuEval } from './evaluationAnnoncee'
 import { libelleChapitre, ordreCourant } from './ordreChapitres'
 
 export const MAX_INTERROS = 3
 export const MAX_DEVOIRS = 6
 export const MAX_SEANCES = 3
+/** Taille visée de la copie publiée (la base refuse au-delà de 64 Ko) : au-delà, les séances antérieures du chapitre
+ * en cours partent, des plus anciennes aux plus récentes. */
+const TAILLE_MAX_CONTENU = 60_000
 const JOURS_DEVOIR_SANS_DATE = 7
 
 export interface DonneesPublication {
@@ -196,12 +202,16 @@ function devoirsPublies(d: DonneesPublication, seancesClasse: Seance[]): DevoirP
 }
 
 function seancesPubliees(d: DonneesPublication, seancesClasse: Seance[]): SeancePubliee[] {
-  return seancesClasse
+  const triees = seancesClasse
     // Une séance sans matière vue (annonce d'une évaluation ou d'un devoir faite hors cours, « Annoncer une
     // évaluation ») n'a rien à montrer parmi les dernières séances.
     .filter((s) => s.date_seance <= d.aujourdhui && (s.parties.length > 0 || s.generateurs.length > 0))
     .sort((a, b) => (a.date_seance > b.date_seance ? -1 : a.date_seance < b.date_seance ? 1 : (b.numero_heure ?? 0) - (a.numero_heure ?? 0) || (a.cree_le > b.cree_le ? -1 : 1)))
-    .slice(0, MAX_SEANCES)
+  // Les 3 dernières, puis les séances antérieures du chapitre en cours (chapitre de la dernière séance).
+  const tete = triees[0]
+  const anterieures = tete ? triees.slice(MAX_SEANCES).filter((s) => s.niveau === tete.niveau && s.chapitre === tete.chapitre) : []
+  return [...triees.slice(0, MAX_SEANCES), ...anterieures]
+    .slice(0, MAX_SEANCES_PUBLIEES)
     .map((s) => {
       const contenu = findChapter(s.niveau, s.chapitre)
       const structure = contenu ? structureChapitre(contenu) : []
@@ -222,7 +232,10 @@ function seancesPubliees(d: DonneesPublication, seancesClasse: Seance[]): Seance
  * sont pas cochées, et l'heure si elle ne l'est pas — ici aussi, par prudence). */
 export function construireContenuPage(d: DonneesPublication): ContenuPageClasse {
   const seancesClasse = d.seances.filter((s) => s.classe_id === d.classe.id)
-  return { v: 1, interros: interrosPubliees(d, seancesClasse), devoirs: devoirsPublies(d, seancesClasse), seances: seancesPubliees(d, seancesClasse) }
+  const contenu: ContenuPageClasse = { v: 1, interros: interrosPubliees(d, seancesClasse), devoirs: devoirsPublies(d, seancesClasse), seances: seancesPubliees(d, seancesClasse) }
+  // Garde-fou de taille (0010 : 64 Ko) : seules les séances antérieures du chapitre en cours peuvent partir.
+  while (contenu.seances.length > MAX_SEANCES && JSON.stringify(contenu).length > TAILLE_MAX_CONTENU) contenu.seances.pop()
+  return contenu
 }
 
 /** JSON à clés triées (Postgres range les clés d'un jsonb à sa façon : l'ordre ne doit pas compter). */

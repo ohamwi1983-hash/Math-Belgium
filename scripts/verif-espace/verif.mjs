@@ -232,14 +232,17 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   } else verifier(false, 'Agenda : ligne de l’interro')
 
   // 5. Côté élèves : page de classe, carte « Ma classe », plan.
-  await aller(page, `/classe?code=${CODE_6B}`, '.be')
-  const eleve = await page.locator('.cl-evaluation').first().innerText()
-  verifier(/Interro vendredi 4\/12 · 3e heure/.test(eleve) && /dans 7 jours/.test(eleve), 'page des élèves : titre, heure, dans 7 jours')
+  // Page des élèves refaite le 04/12/2026 : l'interro est la carte de nuit de « Mes prochains jours » (`.cl-interro`).
+  await aller(page, `/classe?code=${CODE_6B}`, '.cl-interro')
+  const autres = page.locator('.cl-interro .cl-plus-nuit').first()
+  if (await autres.count()) await autres.click()
+  const eleve = await page.locator('.cl-interro').first().innerText()
+  verifier(/Interro · 3e heure/i.test(eleve) && /Vendredi 4 décembre/.test(eleve) && (await page.locator('.cl-interro .cl-decompte').first().getAttribute('aria-label')) === 'dans 7 jours', 'page des élèves : nom, heure, date, dans 7 jours')
   verifier(eleve.includes('6gen147') && eleve.includes('6gen66') && !eleve.includes('6gen86'), 'page des élèves : mêmes codes')
   verifier(!/[Éé]tape/.test(eleve), 'page des élèves : jamais « étape »')
-  const liens = await page.locator('.cl-evaluation a.be-code').count()
+  const liens = await page.locator('.cl-interro a.cl-gen').count()
   verifier(liens >= 5, `codes = liens vers les générateurs (${liens})`)
-  const plan = await page.locator('.cl-evaluation a.be-bouton').getAttribute('href')
+  const plan = await page.locator('.cl-interro a.cl-preparer').first().getAttribute('href')
   verifier(/etapes=fonctions-exponentielles%23problemes,fonctions-logarithmes%23proprietes,fonctions-logarithmes%23equations/.test(plan ?? '') && /id=/.test(plan ?? ''), `lien du plan multi-chapitres (${plan})`)
   await largeurOk(page, 'page des élèves')
   if (mobile && !sombre) {
@@ -312,8 +315,8 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   verifier((await page.locator('.agenda-etiquette-eval').count()) >= 1, 'étiquette déplacée dans la case du mardi 8/12')
 
   // 7. Côté élève : « date changée », « Ton interro a changé ».
-  await aller(page, '/classe', '.be')
-  verifier(/date changée[\s\S]*avant : ven\. 4\/12/.test(await page.locator('.cl-evaluation').first().innerText()), 'page des élèves : « date changée — avant : ven. 4/12 »')
+  await aller(page, '/classe', '.cl-interro')
+  verifier(/date changée[\s\S]*avant : ven\. 4\/12/.test(await page.locator('.cl-interro').first().innerText()), 'page des élèves : « date changée — avant : ven. 4/12 »')
   await aller(page, '/', '.ge-classe')
   verifier(/date changée/.test(await page.locator('.ge-classe').innerText()), 'carte « Ma classe » : « date changée »')
   await aller(page, '/suivi/plan', '.plan-entete')
@@ -343,7 +346,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   verifier(base.seances.filter((s) => s.classe_id === C6B && s.parties.length > 0).length === 5, 'matière vue intacte (5 séances)')
   verifier(!(base.pages_classe.find((p) => p.classe_id === C6B)?.contenu?.interros ?? []).length, 'page des élèves : plus d’évaluation')
   verifier((await presse(page)) === 'L’interro de mathématiques du mardi 8/12 (6e B) est annulée.', 'message de suppression copié')
-  await aller(page, '/classe', '.cl-titre')
+  await aller(page, '/classe', '.cl-classe-nom')
   await aller(page, '/suivi/plan', '.plan-entete')
   await page.waitForSelector('.plan-avis', { timeout: 5000 }).catch(() => undefined)
   verifier(/Cette interro a été retirée par ton professeur/.test(await page.locator('main').innerText()), 'plan : « Cette interro a été retirée par ton professeur »')
