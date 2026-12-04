@@ -267,6 +267,9 @@ export type InteractiveWidgetTag =
   | 'tangente-cercle-widget'
   | 'onde-sonore-widget'
   | 'regle-douziemes-widget'
+  | 'sinus-tangente-cercle-widget'
+  | 'calculatrice-piege-widget'
+  | 'operations-courbes-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

@@ -400,6 +400,16 @@ export const sectionsOperations: ChapterSection[] = [
       //   Français simple dès l'écriture ; mots du cours nouveaux : somme, produit et quotient de deux fonctions.⟩
       // ⟨carte à poser (chantier E) : 56gen66 « Opérations sur les fonctions : domaine et zéros de f + g, f · g, f ⁄ g »
       //   (whereLabel « 66. … »).⟩
+      {
+        kind: 'atelier',
+        tag: 'operations-courbes-widget',
+        label: 'Manipule toi-même : construire une courbe point par point',
+        caption:
+          'Les courbes de $f(x) = x$ et de $g(x) = \\sin x$ sont tracées. Choisis une opération, puis déplace le repère vertical. ' +
+          'À chaque $x$, on ajoute, on multiplie ou on divise les deux hauteurs. ' +
+          'Les points obtenus dessinent $x + \\sin x$, $x \\sin x$ ou $\\dfrac{\\sin x}{x}$. ' +
+          'Pour le quotient, il n\'y a pas d\'image en 0 : la courbe a un point vide.',
+      },
       // ⟨fin-point domaine-operations⟩
     ],
   },

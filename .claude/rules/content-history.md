@@ -7833,3 +7833,50 @@ numérateur vaut −1 + √2 ≠ 0 ; synth. 23 limites prises avant de savoir qu
 limites en 2) ; deux « fig. 23 » p. 120. Analyse croisée, enrichissement de chaque copie, écrans des nouveaux,
 chantiers R1–R4 + R5, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-limites/plan.md` (brief :
 `brief-commun.md`). Build : 28 pages pré-rendues, 27 liens de chapitres sur l'accueil.
+
+### C56L — chantier G2 : ateliers `sinus-tangente-cercle`, `calculatrice-piege`, `operations-courbes` (04/12/2026)
+
+Trois blocs `atelier` : `partie-calculer.ts` (à la place des marqueurs réservés : point 8 `rationnelles-reel`,
+`calculatrice-piege` ; point 11 `limites-trigonometriques`, `sinus-tangente-cercle`) et `partie-operations.ts` (point 1,
+`operations-courbes`, VALIDÉ par le professeur le 04/12 : aucun marqueur réservé, posé juste avant `// ⟨fin-point
+domaine-operations⟩`). Tags ajoutés en fin d'`InteractiveWidgetTag` et de `REGISTER` (`InteractiveWidget.tsx`). Mêmes
+règles que les ateliers C56 (fenêtres FIXES, flèches d'axes, jetons clair / sombre, « ⁄ » U+2044 dans les figures, KaTeX
+ailleurs, cibles ≥ 44 px, clavier, figure seule dans sa `<svg>`) ; modules partagés réutilisés (`katex-shadow.js`,
+curseurs − / + de `variables-aleatoires-commun.js`, `CSS_LIEUX`, `CSS_STAT`, `insecables` / `CSS_RS`), aucun module commun
+nouveau (`limites-commun.js` de G1 non touché).
+- **`sinus-tangente-cercle-widget`** (synthèse 23, fig. 56–57) : quart de cercle (rayon 1 = 130 px), [MB] = sin x (bleu),
+  arc AM = x (orange), [AT] = tan x (rose), [OB] = cos x (violet) ; les trois longueurs « redressées » côte à côte à la même
+  échelle ; règle de 0 à 1 avec cos x et sin x ⁄ x, bande verte de l'écart à 1 ; x de 0,01 à 1,55 rad au pas de 0,01
+  (curseur, − / +, clavier, boutons « x = 1 ; 0,5 ; 0,1 ; 0,01 », glisser M au doigt / à la souris) ; T au-delà de 2 :
+  flèche. Chaînes sin x < x < tan x et cos x < sin x ⁄ x < 1 avec ASSEZ de décimales pour que les membres restent
+  différents (x = 0,01 : 0,00999983 < 0,01 < 0,01000033 ; 0,99995 < 0,999983 < 1) ; panneau : division par sin x > 0,
+  inverses, sandwich, parité ; « on lit sur la figure » (l'inégalité est lue, comme dans le manuel).
+- **`calculatrice-piege-widget`** (ex. 25, fig. 81–83) : f(x) = ((40 + x¹⁶)² − 1600) ⁄ x¹⁶ calculée TELLE QUELLE par une
+  machine au choix — 10 chiffres, 15 chiffres (« comme une Casio Graph Math+ » en interne), ordinateur (double, ≈ 16
+  chiffres, D'OFFICE : ce sont les valeurs du logiciel graphique du manuel et du cours : 80,00028211 ; 80,00001526 ;
+  80,00000029 ; 80,00006080 ; 79,97075224 ; 0 ; 0). Machines décimales SIMULÉES exactement (entiers BigInt, chaque
+  résultat arrondi à N chiffres significatifs, au plus proche) ; « une vraie calculatrice peut donner d'autres derniers
+  chiffres » est dit. Figure : courbe telle quelle (bruit puis 0) contre x¹⁶ + 80 en pointillé, point vide (0 ; 80) ;
+  fenêtres FIXES x ∈ [−1,3 ; 1,3] / zoom [−0,32 ; 0,32], y ∈ [−10 ; 130]. Tableau du manuel (x = 0,6 … 0,01, valeurs à
+  10 chiffres comme un écran, chiffres justes en vert, faux soulignés d'une vague) ; calcul pas à pas au curseur (x de
+  0,01 à 0,8) : x¹⁶, 40 + x¹⁶, carré, − 1600 (« il ne reste que n chiffres justes »), division ; 10ⁿ + 1 − 10ⁿ = 0 pour
+  n = 10 / 15 / 16 ; morale « simplifie avant de calculer » (x¹⁶(x¹⁶ + 80)). Avec 15 chiffres : 0,3 → 80,00144773,
+  0,2 → 80,87158203, 0,15 → 152,243884 ; avec 10 : 0 dès x = 0,3.
+- **`operations-courbes-widget`** (ex. 14) : f(x) = x (bleu) et g(x) = sin x (vert) ; opérations f + g, f · g, g ⁄ f
+  (= sin x ⁄ x, comme l'exercice) ; repère vertical (curseur au dixième, − / +, clavier, glisser sur la figure) : f(x),
+  g(x) et le résultat (orange), hauteurs EMPILÉES pour la somme ; « Laisser une trace » (points orange), « Toute la
+  courbe » avec bornes en pointillé (x ± 1 ; ±|x| ; ±1⁄|x|, nommées sous la figure) et point vide (0 ; 1) du quotient
+  (« on le démontre au point 11 ») ; en x = 0 : « pas d'image ». Fenêtres FIXES par opération : [−7 ; 7]² (même échelle)
+  pour somme et produit ; x ∈ [−9,4 ; 9,4], y ∈ [−1,5 ; 1,5] pour le quotient (« échelle verticale agrandie » dit sous
+  la figure).
+Vérifié (`scratchpad/c56-limites/G2/` : `verif-g2.mjs`, `pur-calc.mjs`, `calculs-g2.py`, captures `cap/`) : build de
+PRODUCTION et build de test, vraie page du chapitre, atelier ouvert dans son panneau, iPhone 13 (390 × 664, doigt, dsf 3) et
+1 280 px (souris), clair et sombre — scénarios réels (boutons, curseurs au clavier, boutons rapides, glisser M et le repère
+au doigt et à la souris, machines, fenêtres, réinitialiser) : 244 vérifications, 0 échec, 0 erreur console, 0
+`.katex-error`, 0 étiquette SVG rognée ou chevauchée, 0 KaTeX qui déborde, 0 défilement horizontal, cibles ≥ 44 px,
+texte sans `$ ^ \ / * NaN undefined Infinity [[`, `aria` sans `\ { } _ ^`, épinglage (chaque contrôle visible et non
+recouvert à un moment, aucun couvert à l'ouverture). Machine décimale testée hors navigateur (`pur-calc.mjs`) et recoupée
+par un recalcul indépendant (module `decimal` de Python, `calculs-g2.py`) : 15 et 10 chiffres identiques au chiffre près,
+double identiques à `calculs.out` (multiplication b · b ; le `pow` de Python arrondit (40 + x¹⁶)² autrement pour x = 0,15 —
+76,16 contre 79,62 — alors que la multiplication IEEE est correctement arrondie). Piège de test (pas du widget) : un appui
+juste après un glissé au doigt émulé (CDP) est parfois perdu — attendre 500 ms.

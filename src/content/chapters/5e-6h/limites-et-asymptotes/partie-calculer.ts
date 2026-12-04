@@ -351,11 +351,16 @@ export const sectionsCalculer: ChapterSection[] = [
           'dénominateur), un rond creux vert apparaît : c\'est le point vide, comblé. Sinon, une ligne ' +
           'violette pointillée montre la vraie asymptote : le gouffre, impossible à franchir.',
       },
-      // ⟨atelier à poser (chantier G) : `calculatrice-piege-widget` — ex. 25 : f(x) = ((40 + x¹⁶)² − 1600) ⁄ x¹⁶ = x¹⁶ + 80 ;
-      //   le tableau de la calculatrice donne 80,00028 ; 80,000015 ; 80,0000003 ; 80,00006 ; 79,97 ; puis 0 pour
-      //   x = 0,1 et 0,01 (calculs.py, flottants double précision : 10ⁿ + 1 − 10ⁿ = 1 jusqu'à n = 15) ; zoom sur la
-      //   courbe « écrite telle quelle » (bruit, puis 0) et sur x¹⁶ + 80 (point vide en (0 ; 80)) ; morale : simplifier
-      //   AVANT de calculer. (Casio Graph Math+ : 15 chiffres internes, 10 affichés.)⟩
+      {
+        kind: 'atelier',
+        tag: 'calculatrice-piege-widget',
+        label: 'Manipule toi-même : le piège de la calculatrice',
+        caption:
+          'La machine calcule $\\dfrac{(40 + x^{16})^2 - 1600}{x^{16}}$ telle quelle, avec un nombre fixe de chiffres. ' +
+          'Près de 0, ses valeurs deviennent fausses, puis elle affiche 0. ' +
+          'Pourtant, cette expression vaut $x^{16} + 80$ pour $x \\neq 0$. Sa limite en 0 est donc 80. ' +
+          'Change le nombre de chiffres gardés et suis le calcul pas à pas : simplifie toujours avant de calculer.',
+      },
       {
         kind: 'entrainement',
         title: 'Limites, reconnaissance et calcul',
@@ -750,9 +755,16 @@ export const sectionsCalculer: ChapterSection[] = [
       //     (1 − cos x) ⁄ x → 0 ; ex. 21 b : 1 ⁄ sin x en 0 (−∞ ⁄ +∞) ; 1 ⁄ cos x en π⁄2 et 3π⁄2 ; (1 − cos x) ⁄ sin x → 0 ;
       //     2x ⁄ (tan x + 1) en −π⁄4 (+∞ à gauche, −∞ à droite) ; cos(1⁄x) → 1 en +∞ ; x + sin x → −∞ en −∞ (calculs.py).
       //   Calculatrice : Casio Graph Math+, mode Radian obligatoire pour le tableau.⟩
-      // ⟨atelier à poser (chantier G) : `sinus-tangente-cercle-widget` — sur le cercle trigonométrique, x de 0 à π⁄2 :
-      //   segment [MB] (sin x), arc AM (x), segment [AT] (tan x) en trois couleurs, longueurs affichées ; à côté, sin x ⁄ x
-      //   et cos x, qui se resserrent vers 1 quand x → 0 (lien avec le sandwich).⟩
+      {
+        kind: 'atelier',
+        tag: 'sinus-tangente-cercle-widget',
+        label: 'Manipule toi-même : sin x, x et tan x sur le cercle',
+        caption:
+          'Sur le cercle de rayon 1, $[MB]$ mesure $\\sin x$, l\'arc $AM$ mesure $x$ et $[AT]$ mesure $\\tan x$. ' +
+          'À droite, les trois longueurs sont mises côte à côte : $\\sin x < x < \\tan x$. ' +
+          'En bas, $\\cos x$ et $\\dfrac{\\sin x}{x}$ sont placés entre 0 et 1. ' +
+          'Rapproche $x$ de 0 : les deux se resserrent vers 1. C\'est le théorème du sandwich.',
+      },
       // ⟨carte à poser (chantier E) : 56gen73 « sin x ⁄ x et limites trigonométriques » (whereLabel « 73. … »).⟩
       // ⟨fin-point limites-trigonometriques⟩
     ],
