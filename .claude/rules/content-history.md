@@ -7833,3 +7833,31 @@ numérateur vaut −1 + √2 ≠ 0 ; synth. 23 limites prises avant de savoir qu
 limites en 2) ; deux « fig. 23 » p. 120. Analyse croisée, enrichissement de chaque copie, écrans des nouveaux,
 chantiers R1–R4 + R5, D1–D2, E1–E2, G1–G2 et points à trancher : `scratchpad/c56-limites/plan.md` (brief :
 `brief-commun.md`). Build : 28 pages pré-rendues, 27 liens de chapitres sur l'accueil.
+
+### C56L — chantier R1 : partie A « Opérations et composition », points 1–2 (04/12/2026)
+
+`partie-operations.ts` seulement (blocs `entrainement` ⁄ `atelier` et marqueurs des autres chantiers non touchés).
+**Point 1** : texte provisoire retiré ; sous-titre « Additionner, multiplier, diviser deux fonctions » (synth. 3) :
+`definition` somme ⁄ produit ⁄ quotient (+ différence), « pourquoi l'intersection », `featureTable` résumé, trois
+`curvePlot` (figures 27–29 refaites : x² − 1 et 1 + √(x + 1) → (f + g)(0) = 1, la courbe commence en −1 ;
+(x + 2)(3 − x⁄2) → (f · g)(5) = 3,5, zéros −2 et 6, sommet (2 ; 8) comme au manuel ; (x + 3)⁄(x − 1) → (f ⁄ g)(5) = 2,
+AV x = 1) ; ex. 1 en `exempleLibre` (dom [5 ; 7], zéros de f · g : 6 et 7, dom f ⁄ g = [5 ; 6[ ∪ ]6 ; 7[ sans zéro, zéros de
+f + g : 6 toujours, et deux exemples (x − 4)(x − 6) avec ±(x − 6)(x − 7) → {6 ; 5,5} ou {6}) ; `piege` (zéros de f + g ≠
+zéros de f et g ; zéros de g pour f ⁄ g) ; expl. 1 en `exemple` avec figure (C, R, P = 15,5x − 4 030, coût moyen
+12,5 + 4 030⁄x, 260 sièges : 28 UM = prix, P = 0 — seuil de rentabilité ; AH 12,5 annoncée comme limite) ; ex. 14 :
+`intuition` « point par point » + trois `curvePlot` (x + sin x, x sin x entre ±x, sin x ⁄ x avec rond vide en (0 ; 1),
+renvoi au point 11). Marqueur `// ⟨atelier à poser (chantier G) : operations-courbes-widget⟩` AJOUTÉ après ces
+courbes (G2). `essentiel` (3e phrase = opérations), `enTroisPhrases`, 4e carte (ex. 1). **Point 2** : « g après f »
+(synth. 4) ; « Des fonctions en chaîne, dans des situations concrètes » (expl. 2 : céramiste 123,36 → 262,056 ≈
+262,06 € avec la formule composée −0,021x² + 18,9x + 112,2 ; gaz p(0) = 271 600 Pa, pression double en √10 ≈ 3,16 s) ;
+calculette (expl. 3, √(2 · 5,34 − 1) ≈ 3,11) ; sin²(3x − 1) en trois étages + `operationChain` 1,2 → 2,6 → ≈ 0,516 →
+≈ 0,266 (synth. 5, mode Radian) ; synth. 4 : 3x − 1 et √x (dom [1⁄3 ; +∞[ et [0 ; +∞[), x² et √x (|x| sur ℝ, x sur
+[0 ; +∞[ « à écrire avec la formule ») + `piege` √(x²) = |x| (renvoi au point 10) ; ex. 15 h ∘ g ∘ f = √(2⁄(x + 4)) sur
+]−4 ; +∞[ ; ex. 16 : f(g(0)) n'existe pas si g n'est pas définie en 0. `essentiel` (3e phrase = domaine d'une
+composée), carte « quelle question te poser » remplacée par x² ⁄ √x. Synthèse : 3 puces (au lieu de 5, sans
+l'associativité retirée du point) ; formulaire : groupe « Opérations sur les fonctions ». Nombres recalculés
+(`scratchpad/c56-limites/R1/verif.py`). Nouveaux badges ⁄ labels d'exemples à reprendre dans `ENONCES_DEMONSTRATION`
+(R5) : « Exemple résolu — domaines et zéros de f + g, f · g et f ⁄ g », « coûts, recettes, profits », « deux prix en
+chaîne », « composer pour répondre : la pression double », « trois étages, avec un sinus », « les deux ordres, deux
+domaines », « même formule que x, pas la même fonction », « trois étages : h∘g∘f ». Mots à mettre au lexique (R5) :
+somme ⁄ produit ⁄ quotient de deux fonctions, seuil de rentabilité, coût moyen.
