@@ -29,30 +29,23 @@ export const sectionsOperations: ChapterSection[] = [
         '$\\ne 0$. Sous une racine d\'indice pair, le radicande doit être $\\ge 0$. Une racine ' +
         'impaire ou une valeur absolue n\'impose aucune condition.',
       'On pose une condition par opération à risque, on résout chacune, puis on combine par **intersection**. Une racine au dénominateur impose $\\text{radicande} > 0$, une inégalité stricte.',
-      'Diviser par un nombre négatif change le sens de l\'inégalité : $-2x \\ge -6 \\iff x \\le 3$.',
+      '$f + g$ et $f \\cdot g$ sont définies sur $\\operatorname{dom} f \\cap \\operatorname{dom} g$. Pour $\\dfrac{f}{g}$, on retire en plus les zéros de $g$.',
     ],
-    // ⟨à rédiger (R) : remplacer la 3e phrase d'`essentiel` (ou la fusionner avec la 2e) par une phrase sur les
-    //   opérations : « dom(f + g) = dom(f · g) = dom f ∩ dom g ; pour f ⁄ g, on retire en plus les zéros de g ».
-    //   `enTroisPhrases` : garder 3 phrases, la 3e peut devenir celle des opérations. Ajouter 1 carte (« dom f = [4 ; 7],
-    //   dom g = [5 ; 9], g s'annule en 6 et 7 : dom(f ⁄ g) ? → [5 ; 6[ ∪ ]6 ; 7[ », ex. 1 du manuel).⟩
     enTroisPhrases: [
       'Le domaine d\'une fonction est l\'ensemble des $x$ pour lesquels on peut calculer $f(x)$.',
-      'Un dénominateur doit être $\\ne 0$ ; sous une racine d\'indice pair, il faut $\\ge 0$.',
-      'On pose une condition par opération à risque, puis on garde l\'**intersection** des solutions.',
+      'Dénominateur $\\ne 0$, racine paire $\\ge 0$ : on garde l\'**intersection** de ces conditions.',
+      '$f + g$ et $f \\cdot g$ vivent sur $\\operatorname{dom} f \\cap \\operatorname{dom} g$ ; pour $\\dfrac{f}{g}$, on retire les zéros de $g$.',
     ],
     cartes: [
       { question: 'Quelle condition d\'existence impose $\\sqrt[3]{x-5}$ ?', reponse: 'Aucune : une racine d\'indice impair est toujours définie.' },
       { question: 'Domaine de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$ ?', reponse: '$6-2x > 0$, donc $\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,3\\mathclose{[}$.' },
       { question: 'Domaine de $f(x) = \\dfrac{2x+1}{x^2-5x+6}$ ?', reponse: '$\\mathbb{R}\\setminus\\{2\\,;\\,3\\}$ : on retire les zéros du dénominateur.' },
+      {
+        question: '$\\operatorname{dom} f = [4\\,;\\,7]$, $\\operatorname{dom} g = [5\\,;\\,9]$ et $g$ s\'annule en $6$ et en $7$. Domaine de $\\dfrac{f}{g}$ ?',
+        reponse: '$[5\\,;\\,7]$ sans $6$ ni $7$ : $\\operatorname{dom} \\dfrac{f}{g} = [5\\,;\\,6\\mathclose{[}\\ \\cup\\ \\mathopen{]}6\\,;\\,7\\mathclose{[}$.',
+      },
     ],
     blocks: [
-      {
-        kind: 'para',
-        text:
-          '**Point en cours de rédaction.** ' +
-          'Pour l\'instant, il reprend ce que la 5e (4h) dit du domaine de définition. ' +
-          'Les opérations sur les fonctions (somme, produit, quotient) arrivent bientôt.',
-      },
       { kind: 'video', title: 'Le domaine de définition', youtubeId: 'hqFK11mLsYE' },
       {
         kind: 'intuition',
@@ -153,7 +146,7 @@ export const sectionsOperations: ChapterSection[] = [
         badge: 'domaine borné, exclusion interne',
         formula: '$f(x) = \\dfrac{\\sqrt{9-x^2}}{x+1}$',
         steps: [
-          { tag: 'CE 1 — le radicande de la racine carrée', text: '$9-x^2 \\ge 0 \\iff x^2 \\le 9 \\iff -3 \\le x \\le 3$' },
+          { tag: 'CE 1 — le radicande de la racine carrée', text: '$9-x^2 \\ge 0 \\iff x^2 \\le 9$ $\\iff -3 \\le x \\le 3$' },
           { tag: 'CE 2 — le dénominateur', text: '$x+1 \\ne 0 \\iff x \\ne -1$' },
         ],
         result: {
@@ -380,23 +373,342 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 51. Domaine de définition »',
       },
-      // ⟨à rédiger (R) — NOUVEAU, d'après les synthèses 1 à 3 (p. 123–126), l'exploration 1 (p. 104) et les exercices 1
-      //   et 14 (p. 160, 168) :
-      //   • `subheading` « Additionner, multiplier, diviser deux fonctions » ; `definition` (déf. 4.4 à 4.6) :
-      //     (f + g)(x) = f(x) + g(x) et (f · g)(x) = f(x) · g(x) sur dom f ∩ dom g ; (f ⁄ g)(x) = f(x) ⁄ g(x) sur
-      //     dom f ∩ dom g, sans les zéros de g ; tableau résumé (featureTable : opération | expression | domaine) ;
-      //   • figures 27–29 du manuel refaites en `curvePlot` (lecture d'une valeur : (f + g)(0) = −1 + 2 = 1,
-      //     (f · g)(5) = 7 · 0,5 = 3,5, (f ⁄ g)(5) = 8 ⁄ 4 = 2) ;
-      //   • exemple « coûts, recettes, profits » (exploration 1 : matière 12,5 UM par objet, coûts fixes 4 030 UM par
-      //     mois, vente 28 UM ; profit = recette − coût ; coût moyen 12,5 + 4 030 ⁄ x ; pour 260 objets, coût moyen
-      //     = 28 UM = prix de vente : seuil de rentabilité exact, calculs.py) ;
-      //   • exemple « domaines et zéros » (ex. 1 : dom f = [4 ; 7], dom g = [5 ; 9], zéros de f : 4 et 6, de g : 6 et 7 →
-      //     dom(f + g) = dom(f · g) = [5 ; 7] ; zéros de f · g : 6 et 7 ; dom(f ⁄ g) = [5 ; 6[ ∪ ]6 ; 7[, aucun zéro ;
-      //     zéros de f + g : on ne sait pas, sauf 6 — montrer deux exemples qui donnent des réponses différentes) ;
-      //   • `intuition` « additionner deux courbes, point par point » ; ex. 14 : graphes de x + sin x, x sin x et
-      //     sin x ⁄ x construits depuis ceux de x et sin x (curvePlot ; sin x ⁄ x : point vide en (0 ; 1), renvoi au
-      //     point 11 « Limites des fonctions trigonométriques »).
-      //   Français simple dès l'écriture ; mots du cours nouveaux : somme, produit et quotient de deux fonctions.⟩
+      { kind: 'subheading', text: 'Additionner, multiplier, diviser deux fonctions' },
+      {
+        kind: 'para',
+        text:
+          'Deux fonctions $f$ et $g$ donnent deux nombres pour le même $x$. On peut les additionner, les ' +
+          'multiplier ou les diviser. On obtient une nouvelle fonction : la **somme** $f + g$, le ' +
+          '**produit** $f \\cdot g$ ou le **quotient** $\\dfrac{f}{g}$ des deux fonctions. Une entreprise ' +
+          'fait ce calcul tous les jours : son profit est sa recette moins ses coûts.',
+      },
+      {
+        kind: 'definition',
+        label: 'Somme, produit et quotient de deux fonctions',
+        items: [
+          '**Somme** : $(f + g)(x) = f(x) + g(x)$, pour tout $x$ de $\\operatorname{dom} f \\cap \\operatorname{dom} g$.',
+          '**Produit** : $(f \\cdot g)(x) = f(x) \\cdot g(x)$, sur le même ensemble $\\operatorname{dom} f \\cap \\operatorname{dom} g$.',
+          '**Quotient** : $\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}$, sur $\\operatorname{dom} f \\cap ' +
+            '\\operatorname{dom} g$, sans les $x$ où $g(x) = 0$.',
+          'La différence $f - g$ suit la même règle que la somme : $(f - g)(x) = f(x) - g(x)$.',
+        ],
+      },
+      {
+        kind: 'para',
+        text:
+          'Pourquoi l\'**intersection** ? Pour calculer $f(x) + g(x)$, il faut les deux nombres $f(x)$ ' +
+          '**et** $g(x)$. Donc $x$ doit être dans les deux domaines à la fois. Pour le quotient, il y a ' +
+          'une condition de plus : on ne divise jamais par $0$. On retire donc les zéros de $g$.',
+      },
+      {
+        kind: 'featureTable',
+        caption: 'En résumé : domaine et expression de chaque opération',
+        headers: ['Fonction', 'Domaine', 'Expression'],
+        rows: [
+          ['$f + g$', '$\\operatorname{dom} f \\cap \\operatorname{dom} g$', '$(f + g)(x) = f(x) + g(x)$'],
+          ['$f \\cdot g$', '$\\operatorname{dom} f \\cap \\operatorname{dom} g$', '$(f \\cdot g)(x) = f(x) \\cdot g(x)$'],
+          [
+            '$\\dfrac{f}{g}$',
+            '$\\operatorname{dom} f \\cap \\operatorname{dom} g$, sans les zéros de $g$',
+            '$\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}$',
+          ],
+        ],
+      },
+      {
+        kind: 'para',
+        text:
+          'Sur un graphique, on travaille **point par point**. On choisit une abscisse $a$. On lit $f(a)$ et ' +
+          '$g(a)$ sur les deux courbes. Puis on les additionne, on les multiplie ou on les divise.',
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x * x - 1, tone: 'faint' },
+            { fn: (x: number) => 1 + Math.sqrt(x + 1), tone: 'good', xMin: -1 },
+            { fn: (x: number) => x * x + Math.sqrt(x + 1), tone: 'accent', xMin: -1 },
+          ],
+          xMin: -2.5,
+          xMax: 2.5,
+          xTicks: [-2, -1, 1, 2],
+          yTicks: [4, 6],
+          fixedYRange: { min: -2, max: 7 },
+          points: [
+            { x: 0, y: -1, label: '(0 ; −1)', tone: 'bad', labelPos: 'right' },
+            { x: 0, y: 2, label: '', tone: 'good' },
+            { x: 0, y: 1, label: '(0 ; 1)', tone: 'accent', labelPos: 'right' },
+          ],
+          textLabels: [
+            { x: -2.2, y: 4.6, text: 'f', tone: 'faint', anchor: 'middle' },
+            { x: -0.7, y: 2.7, text: '(0 ; 2)', tone: 'good', anchor: 'middle' },
+            { x: 2.3, y: 2.3, text: 'g', tone: 'good', anchor: 'middle' },
+            { x: 1.75, y: 5.6, text: 'f + g', tone: 'accent', anchor: 'end' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            'Somme : $f(x) = x^2 - 1$ (gris), $g(x) = 1 + \\sqrt{x+1}$ (vert). $(f + g)(0) = -1 + 2 = 1$. ' +
+            'La courbe de $f + g$ commence en $x = -1$, comme celle de $g$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x + 2, tone: 'faint' },
+            { fn: (x: number) => 3 - x / 2, tone: 'good' },
+            { fn: (x: number) => (x + 2) * (3 - x / 2), tone: 'accent' },
+          ],
+          xMin: -3,
+          xMax: 8,
+          xTicks: [-2, 2, 5, 6],
+          yTicks: [2, 4, 6, 8],
+          fixedYRange: { min: -2, max: 10 },
+          points: [
+            { x: 5, y: 7, label: '(5 ; 7)', tone: 'bad', labelPos: 'right' },
+            { x: 5, y: 3.5, label: '(5 ; 3,5)', tone: 'accent', labelPos: 'left' },
+            { x: 5, y: 0.5, label: '(5 ; 0,5)', tone: 'good', labelPos: 'above' },
+          ],
+          textLabels: [
+            { x: 7.6, y: 9, text: 'f', tone: 'faint', anchor: 'middle' },
+            { x: -2.6, y: 5, text: 'g', tone: 'good', anchor: 'middle' },
+            { x: 2, y: 8.8, text: 'f · g', tone: 'accent', anchor: 'middle' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            'Produit : $f(x) = x + 2$ (gris), $g(x) = 3 - \\dfrac{x}{2}$ (vert). $(f \\cdot g)(5) = 7 \\cdot 0{,}5 = 3{,}5$. ' +
+            '$f \\cdot g$ s\'annule là où $f$ ou $g$ s\'annule : en $-2$ et en $6$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x + 3, tone: 'faint' },
+            { fn: (x: number) => x - 1, tone: 'good' },
+            { fn: (x: number) => (x + 3) / (x - 1), tone: 'accent', xMax: 0.97 },
+            { fn: (x: number) => (x + 3) / (x - 1), tone: 'accent', xMin: 1.03 },
+          ],
+          xMin: -3,
+          xMax: 8,
+          xTicks: [-3, 1, 5],
+          yTicks: [2, 4, 8],
+          fixedYRange: { min: -4, max: 10 },
+          verticalAsymptotes: [{ x: 1 }],
+          points: [
+            { x: 5, y: 8, label: '(5 ; 8)', tone: 'bad', labelPos: 'right' },
+            { x: 5, y: 4, label: '(5 ; 4)', tone: 'good', labelPos: 'right' },
+            { x: 5, y: 2, label: '(5 ; 2)', tone: 'accent', labelPos: 'below' },
+          ],
+          textLabels: [
+            { x: 7.6, y: 9.4, text: 'f', tone: 'faint', anchor: 'middle' },
+            { x: 7.6, y: 5.4, text: 'g', tone: 'good', anchor: 'middle' },
+            { x: 2.2, y: 8.5, text: 'f ⁄ g', tone: 'accent', anchor: 'start' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            'Quotient : $f(x) = x + 3$ (gris), $g(x) = x - 1$ (vert). $\\left(\\dfrac{f}{g}\\right)(5) = \\dfrac{8}{4} = 2$. ' +
+            'En $x = 1$ (pointillés), $g$ vaut $0$ : $\\dfrac{f}{g}$ n\'y est pas définie, sa courbe est coupée en deux.',
+        },
+      },
+      { kind: 'subheading', text: 'Domaine et zéros, sans connaître les formules' },
+      {
+        kind: 'exempleLibre',
+        label: 'Exemple résolu — domaines et zéros de f + g, f · g et f ⁄ g',
+        blocks: [
+          {
+            kind: 'para',
+            text:
+              'On sait seulement ceci : $\\operatorname{dom} f = [4\\,;\\,7]$ et $\\operatorname{dom} g = [5\\,;\\,9]$. ' +
+              'Les zéros de $f$ sont $4$ et $6$. Ceux de $g$ sont $6$ et $7$. Que peut-on dire de $f + g$, ' +
+              '$f \\cdot g$ et $\\dfrac{f}{g}$ ?',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Les domaines.** $[4\\,;\\,7] \\cap [5\\,;\\,9] = [5\\,;\\,7]$. Donc $\\operatorname{dom}(f + g) = ' +
+              '\\operatorname{dom}(f \\cdot g) = [5\\,;\\,7]$. Pour le quotient, on retire $6$ et $7$, les zéros de ' +
+              '$g$ : $\\operatorname{dom} \\dfrac{f}{g} = [5\\,;\\,6\\mathclose{[}\\ \\cup\\ \\mathopen{]}6\\,;\\,7\\mathclose{[}$.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Les zéros du produit.** Un produit vaut $0$ quand l\'un des facteurs vaut $0$. Dans $[5\\,;\\,7]$, ' +
+              '$f$ s\'annule en $6$ et $g$ en $6$ et en $7$. Les zéros de $f \\cdot g$ sont donc $6$ et $7$. Le zéro ' +
+              '$4$ de $f$ ne compte pas : il est hors du domaine.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Les zéros du quotient.** Un quotient vaut $0$ quand son numérateur vaut $0$. Le seul zéro de $f$ ' +
+              'dans $[5\\,;\\,7]$ est $6$. Mais $6$ est retiré du domaine. Donc $\\dfrac{f}{g}$ n\'a **aucun** zéro.',
+          },
+          {
+            kind: 'para',
+            text:
+              '**Les zéros de la somme.** En $6$, $f(6) + g(6) = 0 + 0 = 0$ : $6$ est un zéro. Pour les autres, ' +
+              'on ne peut pas savoir. Deux fonctions qui respectent l\'énoncé le montrent.',
+          },
+          {
+            kind: 'list',
+            items: [
+              'Avec $f(x) = (x-4)(x-6)$ et $g(x) = (x-6)(x-7)$ : $(f + g)(x) = (x-6)(2x-11)$. Il y a deux zéros, ' +
+                '$6$ et $5{,}5$.',
+              'Avec $f(x) = (x-4)(x-6)$ et $g(x) = -(x-6)(x-7)$ : $(f + g)(x) = 3(x-6)$. Il n\'y a qu\'un zéro, $6$.',
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'piege',
+        text:
+          'Les zéros de $f + g$ ne sont **pas** les zéros de $f$ et de $g$. Une somme vaut $0$ quand $f(x) = ' +
+          '-g(x)$, pas seulement quand les deux sont nuls. Et pour $\\dfrac{f}{g}$, n\'oublie jamais de retirer ' +
+          'les zéros de $g$ du domaine.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'coûts, recettes, profits',
+        formula:
+          'Une entreprise fabrique des sièges en plastique. La matière coûte $12{,}5$ UM par siège (UM : unités ' +
+          'monétaires). Les coûts fixes (loyer, machines) valent $4\\,030$ UM par mois. Chaque siège se vend ' +
+          '$28$ UM. On note $x$ le nombre de sièges fabriqués et vendus en un mois.',
+        steps: [
+          { tag: 'coût total et recette', text: '$C(x) = 12{,}5x + 4\\,030$ et $R(x) = 28x$' },
+          { tag: 'profit : une différence de deux fonctions', text: '$P(x) = R(x) - C(x)$ $= 15{,}5x - 4\\,030$' },
+          {
+            tag: 'coût moyen d’un siège : un quotient',
+            text: '$M(x) = \\dfrac{C(x)}{x} = 12{,}5 + \\dfrac{4\\,030}{x}$, défini pour $x > 0$',
+          },
+          {
+            tag: 'pour 260 sièges',
+            text: '$M(260) = 12{,}5 + \\dfrac{4\\,030}{260}$ $= 12{,}5 + 15{,}5 = 28$ UM, et $P(260) = 4\\,030 - 4\\,030 = 0$',
+          },
+        ],
+        result: {
+          tag: 'le seuil de rentabilité',
+          text:
+            'À $260$ sièges, un siège coûte en moyenne son prix de vente : le profit est nul. Au-delà, l’entreprise gagne de l’argent.',
+        },
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => 12.5 + 4030 / x, tone: 'accent', xMin: 60 },
+            { fn: () => 28, tone: 'good' },
+          ],
+          xMin: 0,
+          xMax: 1000,
+          xTicks: [260, 500, 1000],
+          yTicks: [12.5, 28, 50],
+          yTickLabels: { 12.5: '12,5' },
+          fixedYRange: { min: 0, max: 70 },
+          horizontalAsymptotes: [{ y: 12.5 }],
+          points: [{ x: 260, y: 28, label: '', tone: 'accent' }],
+          textLabels: [
+            { x: 260, y: 19, text: '260 sièges', tone: 'accent', anchor: 'middle' },
+            { x: 990, y: 31, text: 'prix de vente : 28', tone: 'good', anchor: 'end' },
+            { x: 990, y: 19, text: 'coût moyen M(x)', tone: 'accent', anchor: 'end' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'UM',
+          caption:
+            'Le coût moyen baisse quand $x$ grandit. Il se rapproche de $12{,}5$ UM sans jamais l\'atteindre : ' +
+            'c\'est une **limite**, le sujet de la suite du chapitre.',
+        },
+      },
+      {
+        kind: 'para',
+        text:
+          'Le **seuil de rentabilité** est le nombre d\'objets à partir duquel le profit devient positif. Ici, ' +
+          'c\'est $260$ sièges.',
+      },
+      { kind: 'subheading', text: 'Construire la courbe d’une somme ou d’un produit' },
+      {
+        kind: 'intuition',
+        label: 'Additionner deux courbes, point par point',
+        text:
+          'Pour tracer $x + \\sin x$, pars de la droite $y = x$. À chaque abscisse, ajoute la hauteur de la ' +
+          'courbe de $\\sin x$. Quand $\\sin x > 0$, le point monte au-dessus de la droite. Quand $\\sin x < 0$, ' +
+          'il descend en dessous. La courbe ondule donc autour de la droite $y = x$.',
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x, tone: 'faint' },
+            { fn: (x: number) => Math.sin(x), tone: 'good' },
+            { fn: (x: number) => x + Math.sin(x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-6, -3, 3, 6],
+          fixedYRange: { min: -7.5, max: 7.5 },
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$h(x) = x + \\sin x$ (en couleur) ondule autour de $y = x$ (en gris) ; $\\sin x$ est en vert. Elle touche la droite là où $\\sin x = 0$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => x, tone: 'faint' },
+            { fn: (x: number) => -x, tone: 'faint' },
+            { fn: (x: number) => x * Math.sin(x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-6, -3, 3, 6],
+          fixedYRange: { min: -7.5, max: 7.5 },
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$i(x) = x \\sin x$ : comme $-1 \\le \\sin x \\le 1$, la courbe reste entre les droites $y = x$ et ' +
+            '$y = -x$ (en gris). Elle s\'annule en $0$, $\\pm\\pi$, $\\pm 2\\pi$.',
+        },
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x: number) => Math.sin(x), tone: 'faint' },
+            { fn: (x: number) => (Math.abs(x) < 1e-9 ? 1 : Math.sin(x) / x), tone: 'accent' },
+          ],
+          xMin: -2 * Math.PI,
+          xMax: 2 * Math.PI,
+          xTicks: [-2 * Math.PI, -Math.PI, Math.PI, 2 * Math.PI],
+          xTickLabels: { [-2 * Math.PI]: '−2π', [-Math.PI]: '−π', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+          yTicks: [-1, 1],
+          fixedYRange: { min: -1.4, max: 1.4 },
+          points: [{ x: 0, y: 1, label: '', tone: 'accent', style: 'open' }],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption:
+            '$j(x) = \\dfrac{\\sin x}{x}$ n\'est pas définie en $0$ : rond vide. Près de $0$, ses valeurs se ' +
+            'rapprochent de $1$. Plus loin, elle s\'aplatit vers $0$.',
+        },
+      },
+      {
+        kind: 'para',
+        text:
+          'Pour $\\dfrac{\\sin x}{x}$, on divise $\\sin x$ par $x$. En $x = 0$, on diviserait par $0$ : la fonction ' +
+          'n\'y existe pas. Pourtant, $\\dfrac{\\sin 0{,}1}{0{,}1} \\approx 0{,}998$ et $\\dfrac{\\sin 0{,}01}{0{,}01} ' +
+          '\\approx 0{,}99998$ (calculatrice en mode Radian). Le point 11 explique pourquoi ces valeurs ' +
+          's\'approchent de $1$.',
+      },
       // ⟨carte à poser (chantier E) : 56gen66 « Opérations sur les fonctions : domaine et zéros de f + g, f · g, f ⁄ g »
       //   (whereLabel « 66. … »).⟩
       {
@@ -428,11 +740,8 @@ export const sectionsOperations: ChapterSection[] = [
     essentiel: [
       '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$.',
       'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.',
-      'La composée de deux fonctions affines est affine : sa pente est le produit des pentes.',
+      'Domaine d\'une composée : $x \\in \\operatorname{dom} g$ **et** $g(x) \\in \\operatorname{dom} f$. On ne le lit jamais sur la formule simplifiée.',
     ],
-    // ⟨à rédiger (R) : remplacer la 3e phrase d'`essentiel` par le domaine d'une composée (« x ∈ dom g et g(x) ∈ dom f,
-    //   jamais lu sur la formule simplifiée ») — c'est ce que la suite du chapitre réutilise ; garder la phrase des
-    //   affines dans le cours.⟩
     enTroisPhrases: [
       'Composer deux fonctions, c\'est les appliquer l\'une après l\'autre.',
       '$(f\\circ g)(x) = f(g(x))$ se calcule de droite à gauche : d\'abord $g$, ensuite $f$.',
@@ -441,7 +750,10 @@ export const sectionsOperations: ChapterSection[] = [
     cartes: [
       { question: '$f(x) = x+1$ et $g(x) = x^2$ : que valent $(f\\circ g)(2)$ et $(g\\circ f)(2)$ ?', reponse: '$(f\\circ g)(2) = f(4) = 5$ et $(g\\circ f)(2) = g(3) = 9$.' },
       { question: 'Décompose $h(x) = 5 - \\sqrt[3]{|x|}$.', reponse: '$g(x) = |x|$, puis $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ : $h = f\\circ u\\circ g$.' },
-      { question: 'Quelle question te poser à chaque étage d\'une décomposition ?', reponse: '« Quelle est la toute dernière opération effectuée ? » : c\'est la fonction la plus extérieure.' },
+      {
+        question: '$f(x) = x^2$ et $g(x) = \\sqrt{x}$ : que valent $(g\\circ f)(x)$ et $(f\\circ g)(x)$ ?',
+        reponse: '$(g\\circ f)(x) = \\sqrt{x^2} = |x|$ sur $\\mathbb{R}$ ; $(f\\circ g)(x) = x$, mais seulement sur $[0\\,;+\\infty[$.',
+      },
       { question: '$f(x) = 2x+3$ et $g(x) = x-1$ : que vaut $(f\\circ g)(x)$ ?', reponse: '$2(x-1)+3 = 2x+1$.' },
     ],
     blocks: [
@@ -462,6 +774,13 @@ export const sectionsOperations: ChapterSection[] = [
           'chaussures). L\'ordre compte, toujours.',
       },
       { kind: 'illustration', illustration: { kind: 'compositionIntro' } },
+      {
+        kind: 'para',
+        text:
+          'On lit aussi $g\\circ f$ « $g$ après $f$ » : on applique $f$, puis $g$. C\'est la même idée que ' +
+          '$f\\circ g$, seuls les noms changent. Le domaine de $g\\circ f$ contient les $x$ de ' +
+          '$\\operatorname{dom} f$ dont l\'image $f(x)$ est dans $\\operatorname{dom} g$.',
+      },
       {
         kind: 'piege',
         text:
@@ -484,7 +803,7 @@ export const sectionsOperations: ChapterSection[] = [
         badge: 'f∘g et g∘f en expressions',
         formula: '$f(x) = x^2+1 \\qquad g(x) = 2x-3$',
         steps: [
-          { tag: '(f∘g)(x) : g d’abord, puis f', text: '$f(g(x)) = (2x-3)^2+1 = 4x^2-12x+10$' },
+          { tag: '(f∘g)(x) : g d’abord, puis f', text: '$f(g(x)) = (2x-3)^2+1$ $= 4x^2-12x+10$' },
           { tag: '(g∘f)(x) : f d’abord, puis g', text: '$g(f(x)) = 2(x^2+1)-3 = 2x^2-1$' },
           {
             tag: 'vérification en x = 1',
@@ -493,7 +812,7 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         result: {
           tag: 'deux formules différentes',
-          text: '$(f\\circ g)(x) = 4x^2-12x+10 \\ne (g\\circ f)(x) = 2x^2-1$',
+          text: '$(f\\circ g)(x) = 4x^2-12x+10$, alors que $(g\\circ f)(x) = 2x^2-1$',
         },
       },
       {
@@ -506,17 +825,59 @@ export const sectionsOperations: ChapterSection[] = [
             'une fonction affine, dont la pente est le produit $m\\cdot m\'$ des deux pentes.' },
           { kind: 'para', text: '**Étape 1 — substituer.** Substituer, c\'est remplacer. On remplace la variable de $f$ par ' +
             'l\'expression complète de $g(x)$ : $(f\\circ g)(x) = f(g(x)) = m\\,(m\'x + p\') + p$.' },
-          { kind: 'para', text: "**Étape 2 — distribuer, puis regrouper.** $m\\,(m'x + p') + p = mm'x + mp' + p = (mm')\\,x + (mp' + p)$." },
+          { kind: 'para', text: "**Étape 2 — distribuer, puis regrouper.** $m\\,(m'x + p') + p = mm'x + mp' + p$ $= (mm')\\,x + (mp' + p)$." },
           { kind: 'para', text: '**Étape 3 — reconnaître la forme.** C\'est la forme $Mx + P$, avec $M = mm\'$ et $P = mp\' + ' +
             'p$. Donc $f\\circ g$ est affine, et sa pente est le **produit des pentes**. Son ordonnée à ' +
             'l\'origine (la hauteur où sa droite coupe l\'axe des y) vaut $mp\' + p = f(p\')$. C\'est ' +
             'l\'image par $f$ de l\'ordonnée à l\'origine de $g$. C\'est normal : $(f\\circ g)(0) = ' +
             'f(g(0)) = f(p\')$. Elle est définie sur $\\mathbb{R}$ : aucune condition d\'existence.' },
-          { kind: 'para', text: '**Et dans l\'autre ordre ?** De la même façon, $(g\\circ f)(x) = m\'(mx + p) + p\' = ' +
+          { kind: 'para', text: '**Et dans l\'autre ordre ?** De la même façon, $(g\\circ f)(x) = m\'(mx + p) + p\'$ $= ' +
             '(mm\')\\,x + (m\'p + p\')$. On trouve la même pente, mais une ordonnée à l\'origine en ' +
             'général différente. Avec $f(x) = 2x + 3$ et $g(x) = x - 1$ : $(f\\circ g)(x) = 2x + 1$ et ' +
             '$(g\\circ f)(x) = 2x + 2$. Ce sont deux droites parallèles distinctes.' },
         ],
+      },
+      { kind: 'subheading', text: 'Des fonctions en chaîne, dans des situations concrètes' },
+      {
+        kind: 'exemple',
+        badge: 'deux prix en chaîne',
+        formula:
+          'Une céramiste vend ses vases par un décorateur. Pour un vase de $x$ heures de travail, le décorateur ' +
+          'l\'achète $A = -0{,}01x^2 + 9x + 52$ euros. Il le revend $V = 2{,}1A + 3$ euros. Quel est le prix de ' +
+          'vente d\'un vase fait en $8$ heures ?',
+        steps: [
+          { tag: 'la chaîne', text: 'heures $x$ → prix d’achat $A$ → prix de vente $V$ : le prix de vente est une composée' },
+          { tag: 'première fonction, en x = 8', text: '$A = -0{,}01 \\cdot 64 + 9 \\cdot 8 + 52$ $= -0{,}64 + 72 + 52 = 123{,}36$' },
+          { tag: 'seconde fonction, appliquée au résultat', text: '$V = 2{,}1 \\cdot 123{,}36 + 3$ $= 259{,}056 + 3 = 262{,}056$' },
+          {
+            tag: 'la formule composée, pour vérifier',
+            text: '$V(x) = 2{,}1\\left(-0{,}01x^2 + 9x + 52\\right) + 3$ $= -0{,}021x^2 + 18{,}9x + 112{,}2$, et $V(8) = 262{,}056$',
+          },
+        ],
+        result: {
+          tag: 'prix de vente',
+          text: 'Le vase fait en $8$ heures est vendu environ $262{,}06$ €.',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'composer pour répondre : la pression double',
+        formula:
+          'Un piston comprime un gaz. Après $t$ secondes ($0 \\le t \\le 4$), le volume vaut $V(t) = 0{,}020 - ' +
+          '0{,}001t^2$ (en m³). La pression vaut $p = \\dfrac{5\\,432}{V}$ (en pascals). Quand la pression du ' +
+          'départ a-t-elle doublé ?',
+        steps: [
+          { tag: 'la pression en fonction du temps : une composée', text: '$p(t) = \\dfrac{5\\,432}{0{,}020 - 0{,}001t^2}$' },
+          { tag: 'au départ, t = 0', text: '$p(0) = \\dfrac{5\\,432}{0{,}020} = 271\\,600$ Pa' },
+          {
+            tag: 'pression double : le volume doit être divisé par 2',
+            text: '$0{,}020 - 0{,}001t^2 = 0{,}010 \\iff t^2 = 10 \\iff t = \\sqrt{10}$ (car $t \\ge 0$)',
+          },
+        ],
+        result: {
+          tag: 'réponse',
+          text: 'La pression a doublé après $\\sqrt{10} \\approx 3{,}16$ secondes.',
+        },
       },
       { kind: 'subheading', text: 'Décomposer : remonter d’une écriture composée vers ses étages' },
       {
@@ -556,7 +917,7 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         result: {
           tag: 'décomposition, de l’intérieur vers l’extérieur',
-          text: '$g(x)=|x| \\to u(x)=\\sqrt[3]{x} \\to f(x)=5-x \\quad (h = f\\circ u\\circ g)$',
+          text: '$g(x)=|x|$ → $u(x)=\\sqrt[3]{x}$ → $f(x)=5-x$, donc $h = f\\circ u\\circ g$',
         },
       },
       {
@@ -594,7 +955,7 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         result: {
           tag: 'décomposition, de l’intérieur vers l’extérieur',
-          text: '$g(x)=3x-5 \\to w(x)=|x| \\to v(x)=x+2 \\to u(x)=\\sqrt{x} \\quad (h = u\\circ v\\circ w\\circ g)$',
+          text: '$g(x)=3x-5$ → $w(x)=|x|$ → $v(x)=x+2$ → $u(x)=\\sqrt{x}$, donc $h = u\\circ v\\circ w\\circ g$',
         },
         illustration: {
           kind: 'chain',
@@ -604,6 +965,36 @@ export const sectionsOperations: ChapterSection[] = [
           caption:
             'g agit en premier, puis w, puis v, enfin u (en couleur, la dernière opération effectuée) — h = u∘v∘w∘g',
         },
+      },
+      {
+        kind: 'para',
+        text:
+          'Avec une calculette simple, tu décomposes sans y penser. Pour $\\sqrt{2x - 1}$ en $x = 5{,}34$, tu ' +
+          'multiplies $5{,}34$ par $2$ et tu retires $1$. Puis tu prends la racine : $\\sqrt{9{,}68} \\approx 3{,}11$. ' +
+          'Chaque calcul est un étage : $g(x) = 2x - 1$, puis $h(t) = \\sqrt{t}$.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'trois étages, avec un sinus',
+        formula: '$f(x) = \\sin^2(3x - 1)$. Rappel : $\\sin^2 u$ veut dire $(\\sin u)^2$.',
+        steps: [
+          { tag: '1 — dernière opération : le carré', text: 'étage extérieur : $i(t) = t^2$' },
+          { tag: '2 — il reste : le sinus', text: 'étage du milieu : $h(t) = \\sin t$' },
+          { tag: '3 — il reste : une expression affine en x', text: 'étage intérieur : $g(x) = 3x - 1$' },
+          {
+            tag: 'calcul en x = 1,2, étage par étage (mode Radian)',
+            text: '$3 \\cdot 1{,}2 - 1 = 2{,}6$, puis $\\sin 2{,}6 \\approx 0{,}516$, puis $0{,}516^2 \\approx 0{,}266$',
+          },
+        ],
+        result: {
+          tag: 'décomposition, de l’intérieur vers l’extérieur',
+          text: '$f(x) = i(h(g(x)))$, autrement dit $f = i\\circ h\\circ g$',
+        },
+      },
+      {
+        kind: 'operationChain',
+        nodes: ['$1{,}2$', '$2{,}6$', '$\\approx 0{,}516$', '$\\approx 0{,}266$'],
+        operations: ['g : 3x − 1', 'h : sin', 'i : au carré'],
       },
       {
         kind: 'historique',
@@ -720,7 +1111,7 @@ export const sectionsOperations: ChapterSection[] = [
           { kind: 'para', text: '**Étape 4 — les deux conditions suffisent.** Dans l\'autre sens, suppose que $x \\in ' +
             '\\operatorname{dom} g$ et $g(x) \\in \\operatorname{dom} f$. Alors $g(x)$ existe et f peut ' +
             'le recevoir : $f(g(x))$ existe. Les deux conditions sont donc nécessaires **et** suffisantes ' +
-            ': il faut les deux, et elles suffisent. Ainsi, $\\operatorname{dom}(f\\circ g) = \\{x \\in ' +
+            ': il faut les deux, et elles suffisent. Ainsi, $\\operatorname{dom}(f\\circ g)$ $= \\{x \\in ' +
             '\\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$.' },
           { kind: 'para', text: '**Pourquoi la formule simplifiée ne suffit pas.** Une simplification peut effacer une ' +
             'condition. Prends $f(t) = t^2$ et $g(x) = \\sqrt{x}$. La formule simplifiée $f(g(x)) = x$ ' +
@@ -728,6 +1119,49 @@ export const sectionsOperations: ChapterSection[] = [
             '$\\operatorname{dom}(f\\circ g) = [0\\,;+\\infty[$. Le domaine se lit sur les **deux** ' +
             'conditions, jamais sur la seule formule finale.' },
         ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'les deux ordres, deux domaines',
+        formula: '$f(x) = 3x - 1 \\qquad g(x) = \\sqrt{x}$ — calcule $g\\circ f$ et $f\\circ g$, avec leurs domaines.',
+        steps: [
+          { tag: 'g∘f : f d’abord, puis g', text: '$(g\\circ f)(x) = g(3x - 1) = \\sqrt{3x - 1}$' },
+          { tag: 'son domaine : f(x) doit être dans dom g', text: '$3x - 1 \\ge 0 \\iff x \\ge \\dfrac{1}{3}$' },
+          { tag: 'f∘g : g d’abord, puis f', text: '$(f\\circ g)(x) = f(\\sqrt{x}) = 3\\sqrt{x} - 1$' },
+          { tag: 'son domaine : x doit être dans dom g', text: '$x \\ge 0$ ; ensuite, $f$ accepte tous les réels' },
+        ],
+        result: {
+          tag: 'deux formules, deux domaines',
+          text:
+            '$\\operatorname{dom}(g\\circ f) = \\left[\\dfrac{1}{3}\\,;+\\infty\\right[$ et $\\operatorname{dom}(f\\circ g) = [0\\,;+\\infty[$',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'même formule que x, pas la même fonction',
+        formula: '$f(x) = x^2 \\qquad g(x) = \\sqrt{x}$ — compare $g\\circ f$ et $f\\circ g$.',
+        steps: [
+          {
+            tag: 'g∘f : un carré est toujours ≥ 0',
+            text: '$(g\\circ f)(x) = \\sqrt{x^2} = |x|$, défini pour tout réel : $\\operatorname{dom}(g\\circ f) = \\mathbb{R}$',
+          },
+          {
+            tag: 'f∘g : la racine passe en premier',
+            text: '$(f\\circ g)(x) = \\left(\\sqrt{x}\\right)^2 = x$, mais seulement pour $x \\ge 0$',
+          },
+        ],
+        result: {
+          tag: 'à écrire avec la formule',
+          text:
+            '$f\\circ g : [0\\,;+\\infty[ \\to \\mathbb{R} : x \\mapsto x$. Ce n\'est pas la fonction $x \\mapsto x$ ' +
+            'sur $\\mathbb{R}$ : le domaine fait partie de la fonction.',
+        },
+      },
+      {
+        kind: 'piege',
+        text:
+          '$\\sqrt{x^2}$ ne vaut pas $x$ pour tout réel. Pour $x = -3$ : $\\sqrt{(-3)^2} = \\sqrt{9} = 3 = |-3|$. ' +
+          'Retiens $\\sqrt{x^2} = |x|$. Ce réflexe reviendra au point 10, avec les racines carrées en $-\\infty$.',
       },
       {
         kind: 'attention',
@@ -750,7 +1184,7 @@ export const sectionsOperations: ChapterSection[] = [
           { tag: 'condition 1 — x doit appartenir à dom f', text: '$-3x+6 \\ge 0 \\iff x \\le 2$' },
           {
             tag: 'condition 2 — f(x) doit appartenir à dom g, c.-à-d. être ≤ 2',
-            text: '$\\sqrt{-3x+6} \\le 2 \\iff -3x+6 \\le 4 \\iff x \\ge \\tfrac{2}{3}$',
+            text: '$\\sqrt{-3x+6} \\le 2 \\iff -3x+6 \\le 4$ $\\iff x \\ge \\tfrac{2}{3}$',
           },
         ],
         result: {
@@ -766,6 +1200,25 @@ export const sectionsOperations: ChapterSection[] = [
           'à la main, étage par étage. Puis compare avec ta formule composée simplifiée, évaluée pour ' +
           'le même x. Si les deux nombres ne sont pas d’accord, il y a une erreur quelque part dans la ' +
           'substitution. C’est bien plus rapide que de tout relire.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'trois étages : h∘g∘f',
+        formula:
+          '$f(x) = x + 4$, $g(x) = \\dfrac{2}{x}$ et $h(x) = \\sqrt{x}$ — calcule $(h\\circ g\\circ f)(x)$ et son domaine.',
+        steps: [
+          { tag: 'f d’abord, puis g, puis h', text: '$x \\to x + 4 \\to \\dfrac{2}{x + 4} \\to \\sqrt{\\dfrac{2}{x + 4}}$' },
+          { tag: 'étage f', text: '$x + 4$ existe pour tout réel' },
+          { tag: 'étage g : on ne divise pas par 0', text: '$x + 4 \\ne 0 \\iff x \\ne -4$' },
+          {
+            tag: 'étage h : le radicande doit être ≥ 0',
+            text: '$\\dfrac{2}{x + 4} \\ge 0$ ; le numérateur $2$ est positif, donc il faut $x + 4 > 0$, soit $x > -4$',
+          },
+        ],
+        result: {
+          tag: 'une condition par étage, puis l’intersection',
+          text: '$(h\\circ g\\circ f)(x) = \\sqrt{\\dfrac{2}{x + 4}}$ sur $\\mathopen{]}-4\\,;+\\infty[$',
+        },
       },
       { kind: 'subheading', text: 'Cas particulier : quand les deux conditions ne se rencontrent jamais' },
       {
@@ -947,6 +1400,14 @@ export const sectionsOperations: ChapterSection[] = [
           'à l’œil.',
       },
       {
+        kind: 'para',
+        text:
+          'Le piège arrive aussi dès la **première** lecture. Prends une fonction $g$ dont la courbe ne coupe ' +
+          'jamais l\'axe des y, comme $g(x) = \\dfrac{1}{x} - 1$. Alors $g(0)$ n\'existe pas. Donc $f(g(0))$ ' +
+          'n\'existe pas non plus, même si $f$ est définie partout. Dans l\'autre ordre, $g(f(0))$ peut très bien ' +
+          'exister.',
+      },
+      {
         kind: 'entrainement',
         title: 'Composée de fonctions — lecture graphique',
         generatorId: '56gen55',
@@ -958,42 +1419,23 @@ export const sectionsOperations: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 55. Composée de fonctions — lecture graphique »',
       },
-      // ⟨à rédiger (R) — compléments du manuel, à placer aux bons endroits de ce point (pas tous à la fin) :
-      //   • notation du manuel g ∘ f « g après f » : c'est la même idée que f ∘ g du cours (seuls les noms changent) ;
-      //     exemple de la synthèse 4 : f(x) = 3x − 1, g(x) = √x → g ∘ f = √(3x − 1), dom [1⁄3 ; +∞[ ; f ∘ g = 3√x − 1,
-      //     dom [0 ; +∞[ ; et f(x) = x², g(x) = √x → g ∘ f = |x| sur ℝ, f ∘ g = x sur [0 ; +∞[ seulement (même formule
-      //     que x, domaines différents : à écrire) ;
-      //   • exploration 2 : céramiste A = −0,01x² + 9x + 52, V = 2,1A + 3 ; pour 8 h : A = 123,36 €, V ≈ 262,06 € ;
-      //     gaz V(t) = 0,020 − 0,001t², p = 5432 ⁄ V : p(0) = 271 600 Pa, la pression double en t = √10 ≈ 3,16 s
-      //     (calculs.py) ;
-      //   • synthèse 5 : sin²(3x − 1) décomposée en trois étages ; en 1,2 : 2,6 → sin 2,6 ≈ 0,516 → ≈ 0,266 ;
-      //   • ex. 16 (graphes de f et g) : f(g(0)) N'EXISTE PAS (g n'est pas définie en 0) — même piège que l'`attention`
-      //     « hors du domaine ou hors du dessin » ci-dessus ; ex. 15 : h ∘ g ∘ f avec f(x) = x + 4, g(x) = 2 ⁄ x,
-      //     h(x) = √x (trois étages, domaine ]−4 ; +∞[).⟩
       // ⟨fin-point composer-decomposer⟩
     ],
   },
 ]
 
 export const recapItemsOperations: string[] = [
-  // ⟨à rédiger (R) : une puce « **Opérations** — dom(f + g) = dom(f · g) = dom f ∩ dom g ; pour f ⁄ g, sans les zéros
-  //   de g » ; alléger les cinq puces copiées de la 4h (chapitre de limites : deux ou trois puces suffisent).⟩
-  '**Domaine de définition** — repérer les dénominateurs et les racines paires. Poser une ' +
-    'condition par risque (racine au dénominateur : stricte ; diviser par un négatif : le sens ' +
-    'change). Combiner par intersection.',
-  '**Composer** — $(f\\circ g)(x) = f(g(x))$ : $g$ agit en premier, $f$ en second (comme les ' +
-    'chaussettes avant les chaussures). L’ordre compte, mais pas la place des parenthèses : ' +
-    '$(f\\circ g)\\circ h = f\\circ (g\\circ h)$.',
-  '**Décomposer** — repérer la toute dernière opération effectuée, l’éplucher, recommencer.',
-  '**Domaine d’une composée** — $x \\in \\operatorname{dom} g$ **et** $g(x) \\in ' +
-    '\\operatorname{dom} f$ (là où l’image de $g$ rencontre $\\operatorname{dom} f$). Jamais lu ' +
-    'sur la formule simplifiée. L’intersection peut être bornée, voire vide.',
-  '**Lecture graphique** — deux lectures l’une après l’autre : la sortie de la première devient ' +
-    'l’entrée de la seconde. Hors du domaine : n’existe pas ; hors du dessin : pas lisible.',
+  '**Domaine et opérations** — une condition par dénominateur ($\\ne 0$) et par racine paire ($\\ge 0$, ' +
+    '$> 0$ au dénominateur). On garde l’intersection. $f + g$ et $f \\cdot g$ vivent sur ' +
+    '$\\operatorname{dom} f \\cap \\operatorname{dom} g$ ; pour $\\dfrac{f}{g}$, on retire en plus les zéros de $g$.',
+  '**Composer, décomposer** — $(f\\circ g)(x) = f(g(x))$ : $g$ agit en premier, et l’ordre compte. ' +
+    'Pour décomposer, on enlève la toute dernière opération, puis on recommence.',
+  '**Domaine d’une composée** — $x \\in \\operatorname{dom} g$ **et** $g(x) \\in \\operatorname{dom} f$, ' +
+    'jamais lu sur la formule simplifiée : $(\\sqrt{x})^2 = x$ seulement sur $[0\\,;+\\infty[$. Sur deux ' +
+    'graphiques : hors du domaine, la valeur n’existe pas ; hors du dessin, elle n’est pas lisible.',
 ]
 
 export const formulaireGroupesOperations: FormulaireGroupe[] = [
-  // ⟨à rédiger (R) : groupe « Opérations sur les fonctions » (domaines de f + g, f · g, f ⁄ g).⟩
   {
     title: "Domaine de définition — conditions d'existence",
     formulas: [
@@ -1003,6 +1445,15 @@ export const formulaireGroupesOperations: FormulaireGroupe[] = [
       { text: 'diviser une inégalité par un négatif : le sens change', condition: '$-2x \\ge -6 \\iff x \\le 3$' },
       { text: "racine d'indice impair, valeur absolue : aucune CE" },
       { text: 'plusieurs CE : intersection de leurs solutions', condition: 'toutes les conditions à la fois, jamais une union' },
+    ],
+  },
+  {
+    title: 'Opérations sur les fonctions',
+    formulas: [
+      { text: '$(f + g)(x) = f(x) + g(x)$ et $(f \\cdot g)(x) = f(x) \\cdot g(x)$', condition: 'sur $\\operatorname{dom} f \\cap \\operatorname{dom} g$' },
+      { text: '$\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}$', condition: 'sur $\\operatorname{dom} f \\cap \\operatorname{dom} g$, sans les zéros de $g$' },
+      { text: 'zéros de $f \\cdot g$ : les zéros de $f$ et de $g$ qui sont dans le domaine', condition: 'un produit est nul si l’un des facteurs est nul' },
+      { text: 'zéros de $\\dfrac{f}{g}$ : les zéros de $f$ qui restent dans le domaine', condition: 'les zéros de $f + g$ ne se déduisent pas de ceux de $f$ et de $g$' },
     ],
   },
   {
