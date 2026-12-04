@@ -444,7 +444,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', generatorId: '56gen50', label: 'Tension et courant alternatifs : lire un oscillogramme (56gen50)', processus: 3 },
   // ⟨5e (6h), « Limites et asymptotes » (slug limites-et-asymptotes) — réservé : copies 56gen51–56gen64 (chantier D :
   //   domaine-operations 51 ; composer-decomposer 52–55 ; limites-infinies 56 ; rationnelles-reel 57 ; rationnelles-infini 58 ;
-  //   binome-conjugue 59 ; asymptotes-cauchy 60 ; lecture-graphique 61–62 ; contexte-etude 63–64) puis nouveaux
+  //   binome-conjugue 59 ; asymptotes-cauchy 60 ; lecture-graphique 61–62 ; contexte-etude 63 ; etude-fonction 64) puis nouveaux
   //   56gen66–56gen74 (chantier E : domaine-operations 66 ; limite-reel 67 ; definition-formelle 68 ; sandwich-comparaison 69 ;
   //   regles-calcul 70–71 ; binome-conjugue 72 ; limites-trigonometriques 73 ; asymptotes-irrationnelles 74). Une ligne par
   //   générateur, AJOUTÉE ici quand son adaptateur papier existe ; chaque chantier n'ajoute que SES lignes. Le quiz
@@ -458,4 +458,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen56', label: 'Limites et asymptotes — lecture graphique (56gen56)' },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-reel', generatorId: '56gen57', label: 'Limites, reconnaissance et calcul (56gen57)' },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-infini', generatorId: '56gen58', label: "Détective d'erreurs : limites (56gen58)", processus: 3 },
+  // 5e (6h), « Limites et asymptotes » : copies enrichies 56gen59–56gen64 (chantier D2, 04/12/2026).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'binome-conjugue', generatorId: '56gen59', label: 'Limites avec racines carrées : expression conjuguée (56gen59)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-cauchy', generatorId: '56gen60', label: 'Asymptote oblique : division ou formules de Cauchy (56gen60)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen61', label: 'Du tableau de limites au graphique (56gen61)', processus: 1 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', generatorId: '56gen62', label: 'Retrouver une fonction à partir de ses asymptotes (56gen62)', processus: 2 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', generatorId: '56gen63', label: 'Limites en contexte (56gen63)', processus: 3 },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', generatorId: '56gen64', label: "Étude complète d'une fonction rationnelle (56gen64)", processus: 2 },
 ]

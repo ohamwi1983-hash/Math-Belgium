@@ -699,7 +699,9 @@ export const sectionsCalculer: ChapterSection[] = [
         generatorId: '56gen59',
         chantier: '5e-6h',
         description: [
-          'Trois formes : ∞ − ∞ (√(x² + bx + c) − x, différence de deux racines carrées), 0⁄0 ((√(x + 9) − 3) / x) et ∞⁄∞ en −∞. Reconnais la forme. Multiplie par l’expression conjuguée, grâce au produit remarquable (A − B)(A + B) = A² − B². Ou mets x² en évidence sous la racine carrée : en −∞, √(x²) = |x| = −x. Simplifie, puis donne la limite exacte.',
+          'Trois formes : ∞ − ∞ (différence de deux racines carrées, aussi avec un coefficient devant x²), 0⁄0 et ∞⁄∞ en −∞. ' +
+            'Reconnais la forme, multiplie par l’expression conjuguée, puis simplifie et conclus par une valeur exacte. ' +
+            'Nouveau : une racine au numérateur et une au dénominateur, avec deux expressions conjuguées.',
         ],
         whereLabel: '5e (6h) → « 59. Limites avec racines carrées : expression conjuguée »',
       },

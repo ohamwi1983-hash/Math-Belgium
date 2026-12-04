@@ -5300,3 +5300,59 @@ colonnes ; feuille + aménagée) : 20 HTML, 0 `.katex-error`, 0 débordement ni 
   la fenêtre pour tous les documents, comme au chantier D1 des fonctions trigonométriques). Défaut de la 4h retrouvé tel
   quel dans la copie (non corrigé, identité) : `construireAvecCombos("racineSurFraction+fractionSousRacine")` (5gen3 et
   56gen54) échoue pour 1 graine sur 3 000 (« impossible d'obtenir une instance non dégénérée »).
+## 5e (6h), « Limites et asymptotes », chantier D2 — copies enrichies 56gen59–56gen65 (04/12/2026)
+
+- **Copies** (`copier.mjs` du chantier D1 trigo repris dans le dossier de travail `c56-limites/D2`, option `--force=` pour
+  copier un fichier partagé : 92 fichiers, en-tête « Copie 5e (6h) de … ») : 56gen59 ← 5gen64 (`generateurs56/limitesConjuguee`),
+  56gen60 ← 5gen21 (`asymptoteOblique`, profils `profilsEvaluationLimites20-21.ts` forcés pour les libellés), 56gen61 ← 5gen66
+  (`tableauLimitesGraphique`), 56gen62 ← 5gen65 (`fonctionAsymptotes`), 56gen63 ← 5gen23 (`limitesContexte`), 56gen64 ←
+  5gen24 (`etudeComplete`), 56gen65 ← 5gen42 (`quizLimitesAsymptotes`, banque forcée). En-tête « 5e (6h) — Entraînement » /
+  « Limites et asymptotes ». **Identité avant enrichissement** (`identite.ts`, 60 graines × tirage libre + chaque variante
+  d'origine) : 2 880 tirages, instance ET sorties papier identiques à la 4h ; après enrichissement, instances toujours
+  identiques (2 880 / 2 880 : codes 0–n et tirage libre de chaque adaptateur inchangés). Alias provisoires du registre
+  remplacés ; regroupements = ceux de la 4h (56gen59, 60, 62, 64).
+- **Notation y = mx + p** (décision du professeur, 04/12/2026) dans les écrans, aides, messages, corrigés, barèmes, papier et
+  libellés du panneau : 56gen60 (coefficients m et p, formules de Cauchy m = lim f(x)/x, p = lim [f(x) − mx], cases
+  « Pente m ≠ ±1 » / « Ordonnée à l'origine p ≠ 0 »), 56gen64 (écrans « m = … », « p = … », « Ordonnée à l'origine de
+  l'asymptote (p) »), 56gen63 (club : pente m de l'asymptote), 56gen61 (aides et corrigé), 56gen62 (forme oblique écrite
+  f(x) = mx + p + c/(x − r) : AV x = r, champs r, m, p), quiz (29 affirmations). Saisies : « m = 2 », « p = −3 »,
+  « y = 2x − 3 » acceptées (préfixe ignoré par `lireLimite` / `retirerMembreGauche`). La forme homographique (ax + b)/(x + d)
+  de 56gen62 garde ses lettres (pas une asymptote oblique).
+- **Renvois au cours** : module `generateurs56/coursLimitesEtAsymptotes.ts` (`COURS_*_56` : formes 7, réel 8, infini 9,
+  conjuguée 10, oblique 12, lecture 14, contexte 15, étude 16 — point 15 découpé par R4) à la place des `COURS_*` de la 4h ;
+  littéraux « (cours, point n) » des copies remis aux numéros 6h.
+- **Variantes ajoutées** (EN FIN de catalogue, tirage libre de l'adaptateur et des codes = celui de la 4h, l'appli tire la
+  nouveauté par `genererExercice56genNLibre` ; applis du socle avec `premierExercice` pour le `?code=`) :
+  56gen59 `differenceCoefficient` (F : √(qx² + ax + c) − √(qx² + bx + d), q ∈ {2, 3, 5, 6, 7} → (a − b)/(2√q), limite
+  partielle 2√q écrite exactement, `partiellesL`) et `quotientRacines` (G : (√(x + p) − n)/(√(x + r) − k) en a, deux
+  conjuguées demandées — échangées refusées avec message —, simplification par x − a, limite k/n) (1/3) ; 56gen60
+  `sommeCauchy` (f = mx + p + c/D(x) DONNÉE en somme, D = x − k ou kx, six ordres de termes ; écrans « via les limites »,
+  aides et corrigé terme à terme, forme de profil `sommeCauchy-degre1`) (1/4) ; 56gen61 `ahAo` (asymptote horizontale d'un
+  côté, oblique de l'autre ; ligne « f(x) − (mx + p) » du tableau limitée au côté oblique ; deux champs « en −∞ / en +∞ »,
+  côtés échangés refusés avec message) (1/5) ; 56gen62 `deuxAV` (f = k + n/((x − r)(x − s)), manuel ex. 22 c : r et s dans
+  un ordre libre, k, n, f(x), limite à droite de r ; figure à trois branches) (1/5) ; 56gen64 `manuel` (f₁, f₂, f₆, f₇, f₈,
+  f₁₁ de l'exercice « À la limite ? », construites par les règles du tirage ; le corrigé estime f(100) et f(−100) par
+  l'asymptote et compare à f) (1/5).
+- **Quiz 56gen65** : 15 thèmes dans l'ordre des points — six NOUVEAUX de 20 affirmations (10 vraies / 10 fausses, vérification
+  rapide) : `operationsComposition` (dont 8 reprises de la banque 5gen39), `definitionsFormelles`, `sandwichComparaison`,
+  `droiteAcheveeComposee`, `limitesTrigonometriques`, `fonctionsIrrationnelles` ; neuf thèmes 4h de 35. Banque
+  `BANQUE_QUIZ_LIMITES_ET_ASYMPTOTES` (appli ET `lib/banquesVraiFaux.ts`), 18 lignes `QUIZ_THEMES_EVALUATION_PILOTE` ;
+  `nombreExercices` = taille réelle du thème.
+- **Registres** : adaptateurs 56gen59–64 (`versionPapier`), union `IdGenerateurPilote`, pilote (binome-conjugue 59,
+  asymptotes-cauchy 60, lecture-graphique 61–62, contexte-etude 63–64 ; 56gen64, etudeComplete et piegesClassiques à
+  rattacher à l'id du point « Étude complète » après la découpe), cartes des points 10, 12, 14, 15 et du quiz réécrites.
+- **Écarts au plan** : 56gen63 sans nouveau contexte (citerne, photocopies 0,03 €, club x/4, revue, gaz parfait, parachute :
+  modèles à coefficients décimaux ou familles nouvelles, hors des écrans copiés) ; 56gen59 racines cubiques (option) non
+  faites ; 56gen60 « à droite / à gauche » non distingué (même droite des deux côtés pour une rationnelle ; traité par
+  56gen61 `ahAo` et 56gen74) ; 56gen61 « limite finie d'un seul côté, point vide » non fait ; 56gen64 : estimation de
+  f(±100) dans le corrigé seulement (pas d'écran) ; f₁₀ et f₁₂ du manuel exclues (dénominateur sans racine, ou 2 − x).
+- **Mesuré** (outils du dossier `c56-limites/D2` : `copier.mjs`, `identite.ts`, `collecteur.ts`, `quiz.ts`, `niveaux.ts`,
+  `parcours.ts`, `docs.cjs`) : collecteur 300 tirages par variante ajoutée + 30 par variante de chaque adaptateur :
+  5 706 écrans / sorties papier, réponses recalculées (limites numériques, données cohérentes, P = (mx + p)D + c, AV, AH, AO
+  et signes latéraux des fonctions du manuel), justes acceptées, modifiées refusées, illisible → `parse_error`, KaTeX strict,
+  aucune notation clavier, NaN, point décimal ni ancienne notation : 0 anomalie. Quiz : 435 affirmations, sans doublon,
+  KaTeX strict, sessions complètes sans répétition. Niveaux (niveau · min) : 56gen59 F et G 3 · 10 ; 56gen60 somme 1 · 7 ;
+  56gen61 ahAo 2 · 6 ; 56gen62 deuxAV 3–4 · 12 ; 56gen64 manuel 3–5 · 12–22. Playwright (build de test, iPhone 13 clair et
+  1 280 px sombre, `?code=` de chaque variante ajoutée parcourue avec les bonnes réponses, variantes d'origine ouvertes,
+  quiz : quatre thèmes complets) : 76 parcours, 0 erreur console, scrollWidth = largeur, aucun « $ », « [[ »,
+  `.katex-error`, numéro de chapitre ni « y = ax + b ». Documents réels (serveur Vite de contrôle, `construirePlan` → `genererDocumentsDepuisPlan` : évaluation 2 séries calculatrice autorisée — 56gen59–64, toutes leurs variantes, vrai/faux de trois thèmes nouveaux — et interdite, + aménagée + corrigé + grille + Word copie / corrigé ; feuille + aménagée) : 18 HTML, 0 `.katex-error`, 0 débordement réel ni formule scindée à 680 / 820 / 1 280 px (`debord.cjs`, 54 rendus) ; séries de même longueur (51 / 51).

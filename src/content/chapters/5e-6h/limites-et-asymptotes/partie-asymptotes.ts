@@ -498,10 +498,9 @@ export const sectionsAsymptotes: ChapterSection[] = [
         title: 'Asymptote oblique',
         generatorId: '56gen60',
         description: [
-          'Trouve l\'équation y = ax + b d\'une asymptote oblique. Utilise la division euclidienne ou la ' +
-            'méthode des limites : a = lim f(x) / x, puis b = lim (f(x) − ax). Le dénominateur est de degré ' +
-            '1 ou 2. Tu peux aussi étudier la position de la courbe par rapport à son asymptote. Signe de ' +
-            'f(x) − (ax + b), point de recoupement, côté d\'approche en −∞ et en +∞.',
+          'Trouve l’équation y = mx + p d’une asymptote oblique : par la division euclidienne, ou par les formules de Cauchy. ' +
+            'On calcule m = lim f(x) ⁄ x, puis p = lim (f(x) − mx). La fonction peut aussi être donnée comme une somme. ' +
+            'Tu peux aussi étudier la position de la courbe par rapport à son asymptote.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 60. Asymptote oblique »',
@@ -1257,7 +1256,9 @@ export const sectionsAsymptotes: ChapterSection[] = [
         generatorId: '56gen61',
         chantier: '5e-6h',
         description: [
-          'C’est le chemin inverse de la lecture graphique. Un tableau de limites est donné : choisis le seul graphique qui lui correspond parmi quatre. Les trois autres portent chacun une erreur classique. Le côté d’approche d’une asymptote verticale est inversé, ou les limites à gauche et à droite sont échangées. Ou bien l’asymptote horizontale est confondue avec une valeur atteinte, ou l’asymptote oblique est mal placée. Puis écris les équations des asymptotes.',
+          'Un tableau de limites est donné : choisis le seul graphique qui lui correspond parmi quatre. ' +
+            'Les trois autres portent chacun une erreur classique. Écris ensuite les équations des asymptotes. ' +
+            'Nouveau : une asymptote horizontale d’un côté et une asymptote oblique de l’autre.',
         ],
         whereLabel: '5e (6h) → « 61. Du tableau de limites au graphique »',
       },
@@ -1401,7 +1402,9 @@ export const sectionsAsymptotes: ChapterSection[] = [
         generatorId: '56gen62',
         chantier: '5e-6h',
         description: [
-          'La forme est donnée : (ax + b) / (x + d) ou ax + b + c / (x − p). On donne aussi ses asymptotes et un point du graphe, ou un graphique complet à lire. Traduis chaque asymptote en condition. Utilise le point pour trouver la dernière inconnue. Écris f(x), puis vérifie l’asymptote verticale par une limite.',
+          'La forme de f est donnée, avec ses asymptotes et un point du graphe, ou avec un graphique complet. ' +
+            'Traduis chaque asymptote, utilise le point, écris f(x), puis vérifie l’asymptote verticale par une limite. ' +
+            'Formes : (ax + b) ⁄ (x + d), mx + p + c ⁄ (x − r), et une forme à deux asymptotes verticales.',
         ],
         whereLabel: '5e (6h) → « 62. Retrouver une fonction à partir de ses asymptotes »',
       },
@@ -1791,10 +1794,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
         title: 'Limites et asymptotes en contexte',
         generatorId: '56gen63',
         description: [
-          'Traduis une situation concrète en limite ou en asymptote (horizontale ou oblique). Par exemple : ' +
-            'coût de production, concentration d\'eau salée, club à abonnement, population. Écris la fonction ' +
-            'sous la forme b + a / (x + p) par division euclidienne. Puis interprète le résultat ' +
-            'dans le contexte.',
+          'Traduis une situation concrète par une limite ou une asymptote : coût de production, eau salée, club, population. ' +
+            'Écris la fonction sous une forme utile, calcule la limite, puis interprète le résultat dans le contexte.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 63. Limites et asymptotes en contexte »',
@@ -2241,10 +2242,9 @@ export const sectionsAsymptotes: ChapterSection[] = [
         title: 'Étude complète',
         generatorId: '56gen64',
         description: [
-          'Mène l\'étude complète d\'une fonction rationnelle : domaine, point vide ou vraie ' +
-            'asymptote verticale, limites de chaque côté. Trouve aussi l\'asymptote horizontale ou ' +
-            'oblique (coefficients a et b). S\'il y en a un, donne le point où la courbe recoupe son ' +
-            'asymptote. Variante bonus : construire une fonction à partir de ses asymptotes.',
+          'Mène l’étude complète d’une fonction rationnelle : domaine, point vide ou asymptote verticale, limites de chaque côté. ' +
+            'Trouve l’asymptote horizontale ou oblique y = mx + p, et le point où la courbe la recoupe s’il existe. ' +
+            'Certaines fonctions viennent du manuel ; le corrigé estime alors f(100) et f(−100) grâce aux asymptotes.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 64. Étude complète »',

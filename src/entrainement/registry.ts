@@ -570,13 +570,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen56': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen56').then((m) => ({ default: m.App56gen56 }))), // copie enrichie de 5gen22 (chantier D1)
   '56gen57': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen57').then((m) => ({ default: m.App56gen57 }))), // copie enrichie de 5gen20 (chantier D1)
   '56gen58': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen58').then((m) => ({ default: m.App56gen58 }))), // copie enrichie de 5gen67 (chantier D1)
-  '56gen59': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen64').then((m) => ({ default: m.App5gen64 }))), // ⟨alias provisoire : copie 5gen64⟩
-  '56gen60': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen21').then((m) => ({ default: m.App5gen21 }))), // ⟨alias provisoire : copie 5gen21⟩
-  '56gen61': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen66').then((m) => ({ default: m.App5gen66 }))), // ⟨alias provisoire : copie 5gen66⟩
-  '56gen62': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen65').then((m) => ({ default: m.App5gen65 }))), // ⟨alias provisoire : copie 5gen65⟩
-  '56gen63': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen23').then((m) => ({ default: m.App5gen23 }))), // ⟨alias provisoire : copie 5gen23⟩
-  '56gen64': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen24').then((m) => ({ default: m.App5gen24 }))), // ⟨alias provisoire : copie 5gen24⟩
-  '56gen65': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-4h/App5gen42').then((m) => ({ default: m.App5gen42 }))), // ⟨alias provisoire : copie 5gen42⟩
+  '56gen59': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen59').then((m) => ({ default: m.App56gen59 }))),
+  '56gen60': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen60').then((m) => ({ default: m.App56gen60 }))),
+  '56gen61': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen61').then((m) => ({ default: m.App56gen61 }))),
+  '56gen62': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen62').then((m) => ({ default: m.App56gen62 }))),
+  '56gen63': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen63').then((m) => ({ default: m.App56gen63 }))),
+  '56gen64': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen64').then((m) => ({ default: m.App56gen64 }))),
+  '56gen65': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen65').then((m) => ({ default: m.App56gen65 }))),
   // Nouveaux générateurs 56gen66–56gen74 (chantier E) : une ligne chacun, à AJOUTER ici dans l'ordre, quand l'appli existe
   // (`entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56genN')…)`). Réservés : 56gen66 opérations sur les
   // fonctions (domaine et zéros) ; 56gen67 limite en un réel par suites et tableaux ; 56gen68 trouver δ pour un ε donné ;

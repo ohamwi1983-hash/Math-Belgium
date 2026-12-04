@@ -158,6 +158,7 @@ export type IdGenerateurPilote =
   // ⟨5e (6h) « Limites et asymptotes » : réservé — `| '56gen51' … | '56gen64'` (chantier D, une ligne) puis
   //   `| '56gen66' … | '56gen74'` (chantier E, une ligne).⟩
   | '56gen51' | '56gen52' | '56gen53' | '56gen54' | '56gen55' | '56gen56' | '56gen57' | '56gen58'
+  | '56gen59' | '56gen60' | '56gen61' | '56gen62' | '56gen63' | '56gen64'
 
 export type { GeneratorConfig }
 
@@ -420,6 +421,26 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-trigonometriques', sectionId: 'ondes-marees', quizTheme: 'sonCourantMarees', label: '' },
   // ⟨5e (6h), « Limites et asymptotes » (slug limites-et-asymptotes) : réservé au quiz 56gen65 (chantier D) — une ligne
   //   par thème, reliée au point du chapitre (sections domaine-operations … contexte-etude, voir le plan).⟩
+  // 5e (6h), « Limites et asymptotes » : quiz 56gen65 (chantier D2, 04/12/2026), thèmes reliés aux points du chapitre
+  // (etudeComplete et piegesClassiques : sur l'id du point « Étude complète » une fois le point 15 découpé).
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'domaine-operations', quizTheme: 'operationsComposition', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'composer-decomposer', quizTheme: 'operationsComposition', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limite-reel', quizTheme: 'gaucheDroiteExistence', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limites-infinies', quizTheme: 'gaucheDroiteExistence', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'definition-formelle', quizTheme: 'definitionsFormelles', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'sandwich-comparaison', quizTheme: 'sandwichComparaison', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'regles-calcul', quizTheme: 'operationsEtFormes', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'regles-calcul', quizTheme: 'droiteAcheveeComposee', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-reel', quizTheme: 'reconnaissanceEtCalcul', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'rationnelles-infini', quizTheme: 'reconnaissanceEtCalcul', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'binome-conjugue', quizTheme: 'reconnaissanceEtCalcul', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'limites-trigonometriques', quizTheme: 'limitesTrigonometriques', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-cauchy', quizTheme: 'asymptoteOblique', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'asymptotes-irrationnelles', quizTheme: 'fonctionsIrrationnelles', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'lecture-graphique', quizTheme: 'lectureGraphique', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', quizTheme: 'limitesEnContexte', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', quizTheme: 'etudeComplete', label: '' },
+  { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', quizTheme: 'piegesClassiques', label: '' },
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {
