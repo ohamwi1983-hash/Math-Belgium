@@ -325,18 +325,6 @@ export const sectionsDecouvrir: ChapterSection[] = [
       //     qui se ressemblent, une fenêtre bien choisie les distingue ;
       //   • « compléter les bulles » (ex. 4 a–b) : lire limites et asymptotes sur deux graphiques (curvePlot).
       //   L'application « parachutiste » ci-dessus parle déjà d'asymptote horizontale : la garder ici.⟩
-      {
-        kind: 'entrainement',
-        title: 'Limites et asymptotes — lecture graphique',
-        generatorId: '56gen56',
-        description: [
-          'Lis directement sur un graphique les limites en chaque asymptote verticale, des ' +
-            'deux côtés (une limite finie est possible). Lis aussi les limites en −∞ et en +∞. Puis ' +
-            'nomme le type et l\'équation de chaque asymptote présente. Aucun calcul.',
-        ],
-        chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 56. Limites et asymptotes — lecture graphique »',
-      },
       // ⟨fin-point limites-infinies⟩
     ],
   },

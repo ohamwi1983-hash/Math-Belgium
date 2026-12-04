@@ -5229,3 +5229,74 @@ console, 0 `.katex-error`, 0 « $ », champs vides au nouvel exercice). Document
 corrigé + grille + Word copie / corrigé / grille, calculatrice interdite — 56gen49 retiré — et autorisée, une et deux
 colonnes ; feuille + aménagée) : 20 HTML, 0 `.katex-error`, 0 débordement ni formule coupée à 680 (impression) / 820 /
 1 280 px, 8 lignes regroupées de 56gen47 par document.
+
+## 5e (6h), « Limites et asymptotes », chantier D1 — copies enrichies 56gen51–56gen58 (04/12/2026)
+
+- **Copies** (98 fichiers, `copier.mjs` du dossier de travail `c56-limites/D1`, méthode de `c56-trigo/d1`) : 56gen51 ← 5gen1
+  (`generateurs56/domaineDefinition`), 56gen52 ← 5gen2 (`decompositionFonction`), 56gen53 ← 5gen60 (`composeePoint`),
+  56gen54 ← 5gen3 (`composerFonctions`), 56gen55 ← 5gen4 (`composeeGraphique`), 56gen56 ← 5gen22 (`lectureGraphiqueLimites`),
+  56gen57 ← 5gen20 (`limitesReconnaissance`, pas `limites` : nom laissé libre aux autres chantiers), 56gen58 ← 5gen67
+  (`detectiveLimites`). En-tête « 5e (6h) — Entraînement » / « Limites et asymptotes » ; crochets `__debug56genN`. Alias
+  provisoires du registre remplacés ; adaptateurs dans `EVALUATION_ADAPTER_REGISTRY_56` (`exportEvaluation56.ts` = adaptateur
+  mixte pour 56gen51–57 ; 56gen58 garde le sien, catalogue allongé) ; union `IdGenerateurPilote` ; `generateursPilote.ts`
+  (sections `domaine-operations`, `composer-decomposer` ×4, `lecture-graphique`, `rationnelles-reel`, `rationnelles-infini` ;
+  processus 2 pour 56gen53, 3 pour 56gen58) ; regroupements = ceux de la 4h (56gen51–57 ; 5gen67 n'en a pas) ; **chapitre
+  activé** dans `chapitresFonctionnels.ts`. Carte 56gen56 DÉPLACÉE du point 4 au point 14 « lecture graphique » (décision du
+  professeur), juste après l'astuce « horizontale ou oblique » ; descriptions des huit cartes réécrites (phrases courtes).
+- **Renvois et notation** : « (cours, point n) » remis aux numéros du chapitre 6h — constantes LOCALES aux copies quand celles
+  de la 4h étaient importées (`COURS_COMPOSER` / `COURS_GRAPHIQUE` → point 2 ; `COURS_REEL` point 8, `COURS_INFINI` point 9 ;
+  `COURS_LECTURE` point 14 ; insécable gardée) ; détective : ∞⁄∞, ∞ − ∞, degrés, simplification → 9 ; signe de 0± et
+  limite latérale → 8 ; √(x²) → 10 ; asymptote oblique → 12. Asymptote oblique notée **y = mx + p** (réponse du professeur) :
+  corrigé de 56gen56 (« m = … », « p = … », « AO : y = mx + p »), aide de son écran « asymptotes » (module
+  `retoursLectureGraphiqueLimites.ts` COPIÉ dans `lectureGraphiqueLimites/ui/` : il est partagé en 4h avec les dérivées),
+  règle du support « oblique prise pour horizontale » de 56gen58.
+- **Identité** (`identite.ts`, 60 graines × (tirage libre + chaque variante d'origine), 3 960 tirages) : instance ET sorties
+  papier (énoncé, énoncé papier, corrigé, brève, barème, profil, critères, regroupement) identiques à la 4h AVANT les
+  enrichissements ; APRÈS, identiques une fois normalisés les seuls renvois « (cours, point n) » et la notation de
+  l'oblique (`identite-norm.ts`, 0 écart). Seul champ changé : `calculatriceIndispensable` (liste des variantes ajoutées
+  qui en ont besoin).
+- **Variantes ajoutées** (EN FIN de catalogue ; tirage libre de l'adaptateur et des `?code=` inchangé ; l'appli en tire une
+  une fois sur trois ; socle d'écrans `DefinitionEcrans` + `AppMixte56`, sauf 56gen58 voie 1) — outils communs
+  `generateurs56/outilsLimites56.ts` (valeur exacte, valeur arrondie, limite ± ∞, ensemble, liste, « n'existe pas »,
+  fonction de x avec sin / cos / tan / √ / |…| comparée point par point par le MÊME évaluateur que la cible) :
+  56gen51 `irr-*` (fonctions irrationnelles du manuel : √(x² + 4) − √(x² − 4), −1 − 2x + √(4x² − 2x), √((4x + 1) ⁄ (2x + 3)),
+  (3 − x) ⁄ √(x² − 2x) et leurs familles ; conditions (choix jugé), valeurs qui annulent, domaine) ; 56gen52 `etagesTrigo`
+  (tan(ax + b), cos²(x ⁄ k), sin²(ax + b), 1 ⁄ (ax + b)², 1 ⁄ √x, (ax + b)³, √(ax − b) ; nombre d'étages annoncé, toute
+  décomposition juste acceptée sauf un étage « x », ordre inverse signalé ; chaîne des valeurs en x₀ au millième en radians,
+  mode Degré signalé ; manuel : sin²(3x − 1) en 1,2 → 2,6 → 0,516 → 0,266) ; 56gen53 `ctx-ceramiste` (A(x) = −0,01x² + 9x + 52,
+  V = 2,1A + 3 : A(8) = 123,36, V ≈ 262,06 €, (V ∘ A)(x)), `ctx-gaz` (V(t) = V₀ − kt², p = 5 432 ⁄ V ; pression double à
+  t = √(V₀ ⁄ (2k)), manuel √10 ≈ 3,16 s ; volume nul signalé) et `ctx-imagesH` (h = √(ax + b) : trois images dont une qui
+  n'existe pas, valeurs exactes) ; 56gen54 `paires-*` (2x² − 1 et 1 ⁄ x : f ∘ g, g ∘ f, f ∘ f, g ∘ g = x sur ℝ \ {0} ; x² et
+  √x : x sur [0 ; +∞[, |x| sur ℝ ; ax + b et √x ; trois étages √(k ⁄ (x + c)), manuel ]−4 ; +∞[ ; valeurs interdites
+  irrationnelles écrites exactement, ±√2 ⁄ 2) puis `image-*` = « domaine par l'image » de 5gen62 (tirage importé ; textes,
+  vérification, corrigé et adaptateur COPIÉS dans `composerFonctions/domaineParImage/`, renvois point 2, deux phrases
+  raccourcies ; une définition « aiguillée » `mixte56.ts` sert les deux natures) ; 56gen55 `racineInverse` (exercice 16 :
+  f(x) = p + √(x − h) avec point plein, g(x) = w + k ⁄ (x − v) sur ]v ; +∞[ ; quatre compositions lues, dont f(g(v)) qui
+  n'existe pas, et 1 ou 2 « n'existe pas » au total ; valeurs sur le quadrillage) ; 56gen56 `formes-coteFini` (point vide
+  d'un côté, AV de l'autre), `formes-tangente` (A tan x + b près de ±π ⁄ 2, AV x = π ⁄ 2 + kπ), `formes-trou` (point vide
+  et point plein en a, AH) — figure `grapheSvg` du lot G, limites x → a⁻ ⁄ a⁺ puis asymptotes (choix jugé) ; 56gen57
+  `manuel` (polynôme 7x³ − 5x + 2, (x² − 5) ⁄ (x − 2) en 4 = 11 ⁄ 2, (3x² + 7x + 5) ⁄ (x² − 2x − 3) en −1, k ⁄ (x − a)ⁿ pair ou
+  impair, (3x² − 5x − 2) ⁄ (x² − 5x + 6) en 2 = −7, (x² − 9) ⁄ (x + 3) en −3 = −6, double simplification
+  (x³ + 2x² − x − 2) ⁄ (x² + x − 2), (x² + x − 2) ⁄ (x³ − x² + x − 1) en 1 = 3 ⁄ 2, et leurs familles ; écrans N(a) et D(a),
+  situation (choix jugé), fraction simplifiée, limite(s)) ; 56gen58 voie 1 (`moteur/supports56.ts`, catalogue d'origine
+  `CATALOGUE_ORIGINE` pour le tirage libre, supports EN FIN) : « 0 · ∞ = 0 », « limite = f(p) » en un pôle, sin u ⁄ u → 0
+  en 0, signe de xⁿ en −∞ ; groupe à verdict `groupe_erreur` étendu aux douze supports.
+- **Écarts au plan** : 56gen53 — « l'étage intermédiaire sort du domaine » est une variante (`ctx-imagesH`), les autres
+  « n'existe pas » restant aux variantes d'origine (≈ 40 %) ; 56gen55 — graphes de l'exercice 16 REFAITS (fonctions dont les
+  lectures tombent sur le quadrillage) plutôt que copiés ; 56gen56 — « deux AV » déjà couvert par la copie (2va-*).
+- **Mesuré** (outils du dossier de travail `c56-limites/D1` : `copier.mjs`, `copier62.mjs`, `identite.ts`, `identite-norm.ts`,
+  `collecteur.ts`, `reponses.ts`, `parcours.cjs`, `docs.cjs`) : collecteur, 300 tirages par famille ajoutée (22 familles,
+  6 600 tirages, + 120 de « domaine par l'image ») — réponses RECALCULÉES depuis les seules données de l'instance jugées
+  justes, réponse modifiée fausse, option fausse refusée, illisible → `parse_error`, KaTeX strict de tous les textes
+  (écran, aides, pièges, corrigé, papier, barème), barème = 4, aucune notation clavier / NaN / point décimal / phrase de
+  plus de 25 mots : 0 anomalie ; 56gen55 : 1 « n'existe pas » 144 fois, 2 « n'existe pas » 156 fois ; 56gen58 : supports
+  ajoutés tirés 998 fois sur 3 000 par l'appli. Playwright (build de test, `vite preview`, iPhone 13 clair et 1 280 px
+  sombre, chaque variante ajoutée par `?code=` — passe juste puis passe fausse : illisible sans tentative, réponses fausses
+  jusqu'à la réponse révélée, « Nouvel exercice » — ; variantes d'origine et « domaine par l'image » : ouverture) :
+  122 parcours, 0 défaut (0 erreur console, scrollWidth = largeur, aucun « $ », « [[ », NaN, `.katex-error`, numéro de
+  chapitre). Documents réels (évaluation 2 séries calculatrice interdite / autorisée, une et deux colonnes, + aménagée +
+  corrigé + grille + Word copie / corrigé / grille ; feuille + aménagée ; variantes ajoutées puis variantes d'origine) :
+  38 HTML, 0 `.katex-error`, 0 formule coupée, 0 débordement à 820 et 1 280 px (à 680 px, la page A4 de 794 px dépasse
+  la fenêtre pour tous les documents, comme au chantier D1 des fonctions trigonométriques). Défaut de la 4h retrouvé tel
+  quel dans la copie (non corrigé, identité) : `construireAvecCombos("racineSurFraction+fractionSousRacine")` (5gen3 et
+  56gen54) échoue pour 1 graine sur 3 000 (« impossible d'obtenir une instance non dégénérée »).

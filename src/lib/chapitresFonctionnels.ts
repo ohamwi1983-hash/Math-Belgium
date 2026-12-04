@@ -60,7 +60,7 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   // ⟨5e (6h) « Limites et asymptotes » : à DÉCOMMENTER par le chantier D dès que le premier adaptateur papier 56genN du
   //   chapitre est câblé (`EVALUATION_ADAPTER_REGISTRY_56` + `generateursPilote.ts`) — avant, « Me préparer à
   //   l'évaluation » ouvrirait une page sans aucun générateur.⟩
-  // { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'limites-et-asymptotes' },
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'limites-et-asymptotes' }, // activé par le chantier D1 (04/12/2026)
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

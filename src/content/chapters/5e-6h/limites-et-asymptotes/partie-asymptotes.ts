@@ -771,6 +771,18 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'que la courbe semble suivre a une pente non nulle, ce n\'est jamais une horizontale.',
       },
       {
+        kind: 'entrainement',
+        title: 'Limites et asymptotes — lecture graphique',
+        generatorId: '56gen56',
+        description: [
+          'Lis directement sur un graphique les limites près de chaque asymptote verticale, des deux côtés. Lis aussi les limites en −∞ et en +∞.',
+          'Puis nomme le type et l’équation de chaque asymptote présente. Aucun calcul.',
+          'Formes du manuel en plus : limite finie d’un seul côté (point vide), fonction tangente, point vide et point plein.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 56. Limites et asymptotes — lecture graphique »',
+      },
+      {
         kind: 'methode',
         label: 'Méthode — d\'un tableau de limites à une esquisse du graphique',
         items: [
