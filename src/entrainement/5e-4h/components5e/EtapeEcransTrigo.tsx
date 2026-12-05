@@ -179,7 +179,10 @@ function BlocAide({ aide }: { aide: AideEcran }) {
 /** « rad » s'écrit « radians » dans l'étiquette (« θ (radians) = », `formatGeometrieCercle.ts` du professeur). */
 function texteUnite(unite: string): string {
   if (/^rad(ians?)?$/.test(unite)) return "radians";
-  return unite === "°" ? "en degrés" : `en ${unite}`;
+  if (unite === "°") return "en degrés";
+  // Durée : « t (en années) = », jamais « en an ».
+  if (unite === "an" || unite === "ans") return "en années";
+  return `en ${unite}`;
 }
 
 /** Étiquette à gauche du champ : KaTeX « … = », l'unité glissée avant le signe (« C_t (en €) = ») ; sans KaTeX,
@@ -199,16 +202,19 @@ function Etiquette({ champ, latex }: { champ: ChampEcran; latex?: string }) {
   }
   if (!unite) return <Katex expression={l} />;
   const m = /^([\s\S]*?)\s*(=|\\approx|\\simeq)\s*$/.exec(l);
+  // Unité dans la police des formules (« θ (radians) = » de 5gen6, le modèle du professeur) : jamais deux polices
+  // dans une étiquette. Texte HTML et non `\\text{…}` (« € », « % », « m² » n'ont rien à faire dans du LaTeX).
+  const uniteHtml = <span className="etiquette-unite">({texteUnite(unite)})</span>;
   if (!m) {
     return (
       <>
-        <Katex expression={l} /> <span>({texteUnite(unite)})</span>
+        <Katex expression={l} /> {uniteHtml}
       </>
     );
   }
   return (
     <>
-      <Katex expression={m[1]} /> <span>({texteUnite(unite)})</span> <Katex expression={m[2]} />
+      <Katex expression={m[1]} /> {uniteHtml} <Katex expression={m[2]} />
     </>
   );
 }
@@ -680,7 +686,7 @@ export function EtapeEcransTrigo({
                 <input
                   type="text"
                   aria-label={`Borne ${cote} de l'intervalle ${i + 1}`}
-                  className={`text-input ${faux(0) ? "is-erronee" : ""}`}
+                  className={`text-input borne-intervalle ${faux(0) ? "is-erronee" : ""}`}
                   style={{ flex: "1 1 0", minWidth: 0, margin: 0 }}
                   value={l[cote]}
                   placeholder={mode.placeholders ? mode.placeholders[cote === "gauche" ? 0 : 1] : cote === "gauche" ? "ex : π/12" : "ex : 5π/12"}
@@ -721,7 +727,7 @@ export function EtapeEcransTrigo({
           )}
           {!estVide && (
             <p style={{ fontSize: "0.85rem", color: "var(--muted, #666)", margin: "2px 0 8px" }}>
-              Touche un crochet pour le retourner. Un intervalle par ligne, de gauche à droite.{mode.vide ? " Infini : « +inf » ou « -inf »." : ""}
+              Touche un crochet pour le retourner. Un intervalle par ligne, de gauche à droite. Une seule valeur, par exemple 4 : [4 ; 4].{mode.vide ? " Infini : « +inf » ou « -inf »." : ""}
             </p>
           )}
         </div>

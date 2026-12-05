@@ -127,7 +127,7 @@ export function mode(e: E, p: P): ModeEcran {
           },
         ],
       };
-    return { type: "intervalles", variable: "x", placeholders: ["ex : −√19", "ex : sqrt(19)"], vide: true };
+    return { type: "intervalles", variable: "x", placeholders: ["ex : −2√7", "ex : 2sqrt(7)"], vide: true };
   }
   return { type: "champs", champs: [{ label: "Solution", labelLatex: "x=", placeholder: "ex : −13/4" }] };
 }

@@ -4472,3 +4472,16 @@
 .entrainement .tableau-loi table { border-collapse: collapse; margin: 0 auto; }
 .entrainement .tableau-loi th, .entrainement .tableau-loi td { border: 1px solid var(--color-border); padding: 4px 8px; text-align: center; white-space: nowrap; }
 .entrainement .tableau-loi th { background: var(--color-primary-bg); }
+
+/* Unité glissée dans une étiquette KaTeX (« θ (radians) = », socle `EtapeEcransTrigo`) : même police et même taille
+   que la formule, jamais le gras de l'étiquette. */
+.entrainement .etiquette-unite {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.21em;
+}
+
+/* Bornes d'un intervalle (écran « intervalles » du socle) : deux champs côte à côte, étroits sur téléphone ; l'exemple
+   « ex : 2sqrt(7) » doit rester lisible en entier. */
+.entrainement .borne-intervalle { padding-left: 10px; padding-right: 8px; }
+.entrainement .borne-intervalle::placeholder { font-size: 0.86em; }
