@@ -87,3 +87,72 @@ Décisions de l'utilisateur (choix fait sur de vraies impressions A4 comparées)
   dans la police de secours. Il charge aussi TOUTES les polices KaTeX : la page de chapitre n'affiche
   qu'une vue à la fois (parcours, voir `chapter-components.md`), les formules masquées n'ont donc pas
   déclenché leur chargement — sans ça, 4 chapitres sortaient avec des formules mal composées.
+
+## Panneau « Imprimer le chapitre » (professeur connecté seulement, maquette A du 05/12/2026)
+
+**Décision du professeur** : le VISITEUR (élève, pas connecté) garde EXACTEMENT le menu d'avant (Imprimer, version
+aménagée, formulaire seul / aménagé, fichiers HTML A4) sans aucune mention du panneau ; le panneau n'existe que pour un
+professeur connecté — entrée « Plus de réglages d'impression… » du menu « Imprimer » (`OutilsChapitre`, `.lecture-menu-plus`)
+et de la section du bas (`ExportSection`, `.export-plus`), route réservée `/{niveau}/{slug}/imprimer`
+(`routes/ImpressionPage.tsx`, garde : `comptes.md`, « Panneau « Imprimer le chapitre » »). **Avec les réglages par défaut,
+le document est IDENTIQUE à l'impression actuelle** « Imprimer » (et « version aménagée » quand on choisit Aménagée) : même
+contenu, même mise en page, même nombre de pages, même texte (`pdftotext` comparé).
+
+**Une seule chaîne** : le panneau rend le chapitre CACHÉ (`.imp-source` : `SiteHeader` + `ChapterPage impression`, même DOM
+que la page du chapitre, corrections du cours appliquées par `useChapitreCorrige`) ; `lib/impression/document.ts::
+construireDocument` en CLONE l'en-tête et `.page` puis applique les réglages ; le résultat est posé dans `.imp-sortie`
+(affiché seulement à l'impression, `impression.css`) et les classes de `body` (`print-amenage`, `imp-taille-*`) sont posées
+tant que le panneau est ouvert (règles `@media print` seules) : la page s'imprime telle quelle (bouton → `imprimer.ts::
+imprimerPage`, qui charge Andika / Atkinson / toutes les KaTeX avant `window.print()`, comme le menu ; Ctrl+P aussi).
+Fichier : `buildHtml.ts::buildHtmlBlobDepuis(page, titre, classesCorps)` (même fichier que `buildHtmlBlob`, qui l'appelle ;
+classes du document portées par `.page`, celles de `body` recopiées).
+
+**Réglages** (`lib/impression/reglages.ts`, PUR ; gardés par chapitre : `localStorage` `impression:{niveau}/{slug}`) :
+- « Quoi imprimer ? » : chapitre entier (défaut) / points choisis (liste numéro + titre + pages estimées, Tout cocher / Tout
+  décocher, « Les points de l'évaluation du jj/mm » si une évaluation annoncée cite des points du chapitre ; « En plus » :
+  introduction, synthèse, formulaire, mots du cours) / l'essentiel (par point : titre, phrases `essentiel`, encadrés
+  définition / rappel / méthode — seulement les encadrés si pas d'`essentiel` — puis le formulaire ;
+  `MorceauxImpression.tsx::EssentielDocument`) / le formulaire (comme « Formulaire seul ») / les mots du cours (`lexique` :
+  mot, définition, exemple, groupés par point si `etape`, sinon « Pour tout le chapitre » ; `LexiqueDocument`).
+- « Dans chaque point » (texte du cours) : définitions et propriétés toujours ; exemples avec solution / sans (une
+  DÉMONSTRATION — `exempleLibre` « Démonstration — … » — reste) ; méthodes ; attention et pièges (`attention` + `piege`) ;
+  pour comprendre (`intuition`) ; « Le sais-tu ? » et « À quoi ça sert ? » DÉCOCHÉS (jamais imprimés avant : ils sont rendus
+  à leur place en texte seul, `.imp-option`, seulement dans la source du panneau — contexte `ImpressionPanneau`) ; figures.
+- « Chapitre à compléter » (décoché) : vides choisis AUTOMATIQUEMENT (`marquerVides`, ordre du chapitre entier) — mots en
+  `**gras**` du texte du cours (jamais titres, étiquettes, exemples, tableaux, légendes) → trait ; formules `$…$` des
+  encadrés définition / rappel → case ; solutions des exemples (`exemple` : énoncé et titres d'étapes gardés, lignes à la
+  place du texte des étapes, case résultat vide). Taille de chaque vide MESURÉE dans un cadre de mesure (mot + 0,9 em,
+  formule + 18 px, étapes ≥ 1,15 × leur hauteur, au moins 2 lignes ; « Place pour écrire : grande » ×1,45 / ×1,35 / ×1,6, 3
+  lignes) ; la MÊME boîte dans les deux versions : élève = vide (texte retiré du document, pas seulement caché), professeur =
+  rempli en violet (#5b2ea6 ; en noir et blanc : gras souligné) → même mise en page, mêmes pages. Texte non justifié.
+  Versions : boutons « Imprimer la version élève / professeur » et « Télécharger le fichier élève / professeur » (au lieu de
+  la bascule « Version professeur en plus » de la maquette : écart accepté) ; la version professeur n'est posée dans la page
+  que le temps de l'impression.
+- « Mise en page » : normale / aménagée ; taille petite / normale / grande (10 / 11,5 / 13,5 pt ; aménagée 12 / 14 / 16 pt) ;
+  couleur / noir et blanc (`.imp-nb` : aucun fond, encadrés en traits noirs, figures en gris) ; chaque point sur une
+  nouvelle page (défaut : non en normale, oui en aménagée — `sautPoints: null` = la règle de la version) ; page de garde avec
+  sommaire ; ligne « Nom, classe, date » ; cartouche de l'école (profil). Le cartouche, la ligne « Nom » ou la page de garde
+  remplacent l'en-tête du site en haut de la première page.
+
+**Aperçu** (`lib/impression/apercu.ts`) : cadre `iframe` de même origine ; CSS = toutes les règles du site réécrites pour
+l'écran comme l'impression les lit (`@media print` appliqués, `@media screen` ignorés, largeur évaluée à 794 px — mesuré :
+les requêtes de largeur d'une impression A4 voient la FEUILLE —, thème sombre ignoré, sauts de page → sauts de colonne) ; le
+document coule dans des colonnes de la zone imprimable A4 d'`index.css` (180 × 271 mm), rangées par trois (`column-wrap`,
+sinon une rangée) : la pagination est celle du moteur du navigateur. Piège trouvé : une boîte `overflow: hidden` (exemple
+résolu) se coupe entre deux pages à l'impression mais part entière dans une colonne → passée en `overflow: clip` +
+`display: flow-root` dans l'aperçu (`rendreFragmentables`). Nombre affiché avec « ≈ ».
+
+**Vérifications** (05/12/2026, dossier de travail `impression-panneau/` : `verif.mjs`, `commun.mjs`, `variante.mjs` ; Vite de
+développement + faux client de `scripts/verif-espace/`, session stockée simulée, `window.print` relevé) : visiteur — menu
+inchangé (4 entrées), aucune mention du panneau, `/…/imprimer` → `/connexion?retour=…` ; professeur — entrée du menu et de la
+section du bas, panneau `noindex`, vouvoiement ; vrais PDF A4 (`emulateMedia print` + `page.pdf`) comparés à l'impression
+ACTUELLE du visiteur : réglages par défaut 127 / 127 pages (5e (6h) « Limites et asymptotes »), 48 / 48 (6e « Nombres
+complexes »), 27 / 27 (4e « Statistique descriptive »), texte `pdftotext` identique ; aménagée 198 / 198, 75 / 75, 43 / 43,
+texte identique ; points choisis, lacunaire élève = professeur (15 / 15, 8 / 8 pages), noir et blanc (même nombre de pages que
+la couleur), page de garde + cartouche + ligne « Nom » (en-tête du site remplacé), l'essentiel, mots du cours, fichier HTML
+professeur ; aperçu « ≈ » égal au PDF dans 25 cas sur 27 (écart d'une page : l'essentiel de « Limites » 21 / 22, points +
+mots du cours de « Statistique » 11 / 10 ; « sans exemples » de « Nombres complexes » 39 / 40) ; 1 280 px et 390 px : 0 erreur
+console, 0 débordement horizontal, barre fixe en bas sur téléphone ; bouton « Les points de l'évaluation du 03/12 »
+(5e (4h) « Suites », interro annoncée du faux client) qui coche les deux points annoncés, absent sans évaluation ; réglages
+relus après rechargement ; « Le formulaire » = « Formulaire seul » du menu (2 / 2 pages, texte identique). Pré-rendu : 28 pages, sitemap 28 URLs, HTML des chapitres identique (hachages de fichiers mis à
+part).

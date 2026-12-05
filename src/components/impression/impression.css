@@ -1,0 +1,280 @@
+/*
+ * Panneau « Imprimer le chapitre » (professeur connecté, `routes/ImpressionPage.tsx`) et document qu'il imprime.
+ * Chargé avec le panneau seulement (morceau à la demande). Toutes les règles du DOCUMENT sont limitées à ses classes
+ * (`.imp-*`, posées par `lib/impression/document.ts`) : sans elles, rien ne change — la page du chapitre, son
+ * impression et son export ne les portent jamais.
+ */
+
+/* ---------- Ce qui ne s'affiche jamais à l'écran ---------- */
+.imp-source { display: none !important; }
+@media screen {
+  .imp-sortie { display: none !important; }
+}
+.imp-cadre-cache { position: absolute; left: -12000px; top: 0; width: 760px; height: 200px; border: 0; visibility: hidden; pointer-events: none; }
+
+/* ================================================================================================================
+   PANNEAU (écran)
+   ================================================================================================================ */
+.imp-panneau {
+  --imp-r: 10px;
+  min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans);
+  padding-bottom: 32px;
+}
+.imp-barre {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px max(16px, calc((100vw - 1240px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.imp-retour {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink);
+  font-weight: 500; font-size: 15px; text-decoration: none;
+}
+.imp-retour:hover, .imp-retour:focus-visible { border-color: var(--accent); color: var(--accent-ink); outline: none; }
+.imp-retour span { font-size: 20px; line-height: 1; }
+.imp-fil { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); min-width: 0; }
+.imp-contenu { max-width: 1240px; margin: 0 auto; padding: 22px 16px 0; }
+.imp-titre h1 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 6px; }
+.imp-titre p { margin: 0 0 20px; color: var(--ink-soft); max-width: 40em; font-size: 15.5px; line-height: 1.55; }
+.imp-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (min-width: 1000px) {
+  .imp-grille { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; }
+  .imp-apercu { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  /* Les actions restent visibles sous les miniatures, même version élève + professeur. */
+  .imp-apercu .imp-miniatures { max-height: clamp(200px, calc(100vh - 540px), 560px); }
+}
+.imp-reglages { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.imp-carte, .imp-apercu {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--imp-r); padding: 16px 16px 8px;
+}
+.imp-apercu { padding-bottom: 14px; }
+.imp-carte-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.imp-carte h2, .imp-apercu h2 { font-family: var(--serif); font-size: 1.2rem; margin: 0; }
+.imp-carte-sous { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
+.imp-compte { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+
+/* Quoi imprimer ? */
+.imp-quoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding-bottom: 8px; }
+.imp-quoi-choix {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 14px; min-height: 88px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer;
+}
+.imp-quoi-choix input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.imp-quoi-choix:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.imp-quoi-choix.coche { border: 2px solid var(--accent); background: var(--accent-soft); padding: 11px 11px 13px; }
+.imp-quoi-choix.off { opacity: 0.55; cursor: not-allowed; }
+.imp-quoi-titre { font-weight: 600; font-size: 15px; color: var(--ink); line-height: 1.3; }
+.imp-quoi-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
+.imp-quoi-choix.coche .imp-quoi-desc { color: var(--accent-ink); }
+
+/* Points */
+.imp-puces { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.imp-puce {
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2);
+  color: var(--ink); font: 500 14px var(--sans); cursor: pointer;
+}
+.imp-puce:hover, .imp-puce:focus-visible { border-color: var(--accent); color: var(--accent-ink); outline: none; }
+.imp-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.imp-point {
+  display: grid; grid-template-columns: 24px 28px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  min-height: 52px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer;
+}
+.imp-point input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.imp-point.coche { background: var(--accent-soft); border-color: var(--accent-soft-line); }
+.imp-point:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.imp-point-num { font-family: var(--mono); font-weight: 600; color: var(--accent-ink); font-size: 14px; }
+.imp-point-titre { font-size: 14.5px; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.imp-point-titre .math-inline { max-width: 100%; }
+.imp-point-pages { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.imp-sous-titre { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 8px; }
+.imp-points + .imp-sous-titre + .imp-points { margin-bottom: 8px; }
+
+/* Lignes de réglage */
+.imp-ligne { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line-soft); min-height: 60px; }
+.imp-carte-tete + .imp-ligne { border-top: 0; }
+.imp-ligne.imp-ligne-tete { border-top: 0; padding-top: 0; }
+.imp-ligne-tete h2 { margin-bottom: 4px; }
+.imp-ligne-texte { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.imp-ligne-titre { font-weight: 600; font-size: 15px; }
+.imp-ligne-desc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+.imp-ligne.off { opacity: 0.6; }
+.imp-badge {
+  display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 4px; vertical-align: 1px;
+  background: var(--plan-soft); color: var(--plan-ink); font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.imp-switch {
+  flex: none; position: relative; width: 56px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer;
+}
+.imp-switch span {
+  position: absolute; left: 4px; right: 4px; top: 10px; height: 26px; border-radius: 13px; background: var(--line); transition: background 0.15s;
+}
+.imp-switch span::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform 0.15s;
+}
+.imp-switch[aria-checked="true"] span { background: var(--good); }
+.imp-switch[aria-checked="true"] span::after { transform: translateX(22px); }
+.imp-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 8px; }
+.imp-switch:disabled { cursor: not-allowed; opacity: 0.55; }
+@media (prefers-reduced-motion: reduce) { .imp-switch span, .imp-switch span::after { transition: none; } }
+.imp-segments { flex: none; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+.imp-segments button {
+  min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-soft);
+  font: 500 14px var(--sans); cursor: pointer; white-space: nowrap;
+}
+.imp-segments button.coche { background: var(--ink); color: var(--surface); font-weight: 600; }
+.imp-segments button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 520px) {
+  .imp-ligne:has(.imp-segments) { flex-direction: column; align-items: stretch; }
+  .imp-segments { align-self: flex-start; max-width: 100%; }
+  .imp-segments button { padding: 0 11px; }
+}
+.imp-note { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+.imp-note-carte { padding: 4px 0 8px; }
+.imp-defaut { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.imp-lien { border: 0; background: none; padding: 0; min-height: 44px; color: var(--accent-ink); font: 600 14px var(--sans); text-decoration: underline; cursor: pointer; }
+
+/* Aperçu */
+.imp-apercu-tete { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.imp-apercu-pages { font-family: var(--mono); font-weight: 600; color: var(--accent-ink); font-size: 15px; }
+.imp-miniatures {
+  max-height: min(560px, 62vh); overflow-y: auto; overflow-x: hidden; border-radius: 6px; background: var(--surface-2);
+  border: 1px solid var(--line-soft); padding: 8px; scrollbar-width: thin;
+}
+.imp-miniatures-plan { position: relative; overflow: hidden; }
+.imp-cadre-apercu { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: transparent; }
+.imp-miniatures.en-calcul .imp-miniatures-plan { opacity: 0.55; transition: opacity 0.2s; }
+.imp-apercu-resume { margin: 12px 0 2px; font-weight: 600; font-size: 14.5px; }
+.imp-apercu-meta { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-soft); }
+.imp-actions { display: flex; flex-direction: column; gap: 8px; }
+.imp-bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink);
+  font: 600 15px var(--sans); cursor: pointer; text-align: center;
+}
+.imp-bouton:hover, .imp-bouton:focus-visible { border-color: var(--accent); outline: none; }
+.imp-bouton:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.imp-bouton-plein { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.imp-bouton-plein:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.imp-bouton:disabled { opacity: 0.55; cursor: wait; }
+.imp-statut { margin: 8px 0 0; min-height: 1.2em; font-size: 13.5px; color: var(--good); }
+
+/* Téléphone / tablette : aperçu en bas, barre fixe (nombre de pages, Fichier, Imprimer). */
+.imp-barre-bas { display: none; }
+@media (max-width: 999px) {
+  .imp-panneau { padding-bottom: 96px; }
+  .imp-barre-bas {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08);
+  }
+  .imp-barre-bas-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+  .imp-barre-bas-texte strong { font-family: var(--mono); color: var(--accent-ink); font-size: 15px; }
+  .imp-barre-bas-texte span { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .imp-barre-bas .imp-bouton { min-height: 48px; padding: 0 14px; }
+}
+
+/* ================================================================================================================
+   DOCUMENT IMPRIMÉ (et son aperçu, qui lit les mêmes règles)
+   ================================================================================================================ */
+@media print {
+  .imp-sortie { display: block !important; }
+  /* Taille du texte (rapport du corps imprimé, comme `index.css`). */
+  body.imp-taille-petite { font-size: 10pt !important; }
+  :root:has(body.imp-taille-petite) { font-size: calc(10pt * 16 / 17); }
+  body.imp-taille-grande { font-size: 13.5pt !important; }
+  :root:has(body.imp-taille-grande) { font-size: calc(13.5pt * 16 / 17); }
+  body.print-amenage.imp-taille-petite { font-size: 12pt !important; }
+  :root:has(body.print-amenage.imp-taille-petite) { font-size: calc(12pt * 16 / 17); }
+  body.print-amenage.imp-taille-grande { font-size: 16pt !important; }
+  :root:has(body.print-amenage.imp-taille-grande) { font-size: calc(16pt * 16 / 17); }
+  /* Chaque point sur une nouvelle page (version normale) ; à la suite (version aménagée, qui en met d'office). */
+  .imp-page.imp-saut-points > .chapter-section:not(.intro-section) { break-before: page; page-break-before: always; }
+  body.print-amenage .imp-page.imp-sans-saut .chapter-section:not(.intro-section) { break-before: auto; page-break-before: auto; }
+  /* Chapitre à compléter : jamais justifié (la justification creuse les lignes à trous). */
+  .imp-page.imp-lacunaire p, .imp-page.imp-lacunaire li { text-align: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+}
+
+/* Encadrés « Le sais-tu ? » / « À quoi ça sert ? » imprimables (texte seul). */
+.imp-option-historique { border-left-color: var(--histoire); background: var(--histoire-soft); }
+.imp-option-historique .callout-label { color: var(--histoire); }
+.imp-option-application { border-left-color: var(--sky); background: var(--sky-soft); }
+.imp-option-application .callout-label { color: var(--sky-ink); }
+.imp-option-titre { font-weight: 700; margin-bottom: 0.3em !important; }
+.imp-option-domaines { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* Vides du chapitre à compléter : MÊME boîte dans la version élève et professeur (même mise en page). */
+.imp-trou {
+  display: inline-block; max-width: 100%; height: 1.15em; vertical-align: baseline; margin: 0 0.06em;
+  border-bottom: 1.4px solid #34404a; font-weight: inherit; text-align: center; white-space: nowrap; overflow: visible;
+}
+.imp-trou.imp-rempli { height: auto; color: #5b2ea6; font-weight: 700; border-bottom-color: #5b2ea6; }
+.imp-case {
+  display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; max-width: 100%;
+  box-sizing: border-box; margin: 2px 1px; border: 1.3px dashed #6b7a85; border-radius: 3px; background: rgb(255 255 255 / 0.7);
+}
+.imp-case.imp-rempli { border-color: #8c6fd0; background: #f4f0fc; color: #5b2ea6; }
+.imp-case.imp-rempli .katex { color: #5b2ea6; }
+.imp-case .math-inline { margin-block: 0; padding-block: 0; overflow: visible; }
+.imp-lignes {
+  /* Même boîte (hauteur fixée, insécable, débordement visible) dans les deux versions : même découpage des pages. */
+  display: block; box-sizing: border-box; overflow: visible; break-inside: avoid; page-break-inside: avoid;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--imp-ligne, 24px) - 1.2px), #a3aeb5 calc(var(--imp-ligne, 24px) - 1.2px), #a3aeb5 var(--imp-ligne, 24px));
+}
+.imp-lignes.imp-rempli { color: #5b2ea6; line-height: var(--imp-ligne, 24px); }
+.imp-lignes.imp-rempli .katex { color: #5b2ea6; }
+
+/* Noir et blanc : encadrés en traits noirs, aucun fond, rien qui ne compte que sur la couleur. */
+.imp-page.imp-nb, .imp-page.imp-nb * { color: #000 !important; }
+.imp-page.imp-nb *:not(.imp-lignes) { background-color: #fff !important; }
+.imp-page.imp-nb :is(.callout, .exemple, .exemple-result, .synthese, .formulaire, .wrong-right > div, .table-scroll, .imp-essentiel, .diagram-frame, .imp-cartouche) {
+  border-color: #000 !important; background-image: none !important;
+}
+.imp-page.imp-nb .callout { border: 1px solid #000 !important; border-left: 4px solid #000 !important; }
+.imp-page.imp-nb .exemple-head { border-bottom-color: #000 !important; }
+.imp-page.imp-nb :is(table, td, th) { border-color: #000 !important; }
+.imp-page.imp-nb svg { filter: grayscale(1) contrast(1.2); }
+.imp-page.imp-nb .imp-trou { border-bottom-color: #000 !important; }
+.imp-page.imp-nb .imp-case { border-color: #000 !important; }
+.imp-page.imp-nb .imp-rempli { font-weight: 700 !important; text-decoration: underline; text-underline-offset: 2px; }
+.imp-page.imp-nb .imp-case.imp-rempli .katex { text-decoration: underline; }
+.imp-doc:has(.imp-page.imp-nb) > .site-header { filter: grayscale(1); }
+
+/* Cartouche de l'école et ligne « Nom, classe, date ». */
+.imp-cartouche {
+  display: flex; align-items: center; gap: 4mm; margin: 0 0 4mm; padding: 2.5mm 4mm;
+  border: 1.2px solid #34404a; border-radius: 3px; break-inside: avoid;
+}
+.imp-cartouche-logo img { display: block; max-height: 15mm; max-width: 32mm; object-fit: contain; }
+.imp-cartouche-texte { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.imp-cartouche-surtitre { font-size: 0.8rem; letter-spacing: 0.02em; color: #37444d; }
+.imp-cartouche-titre { font-weight: 700; font-size: 1.02rem; }
+.imp-cartouche-adresse { font-size: 0.78rem; color: #4c5960; }
+.imp-ligne-nom { display: flex; gap: 6mm; margin: 0 0 5mm; font-size: 0.95rem; color: #37444d; break-inside: avoid; }
+.imp-champ { flex: 1; padding: 0 0 1.5mm; border-bottom: 1px solid #4c5960; }
+.imp-champ-nom { flex: 2.3; }
+
+/* Page de garde avec sommaire. */
+.imp-garde { display: flex; flex-direction: column; justify-content: center; min-height: 235mm; padding: 0 4mm; break-after: page; page-break-after: always; }
+.imp-garde-niveau { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 3mm; }
+.imp-garde-titre { font-family: var(--serif); font-size: 2.6rem; line-height: 1.12; margin: 0 0 3mm; }
+.imp-garde-genre { font-size: 1.1rem; color: #37444d; margin: 0 0 12mm; }
+.imp-garde-sommaire { border-top: 1.5px solid #34404a; padding-top: 4mm; }
+.imp-garde-sommaire-titre { font-weight: 700; font-size: 1.05rem; margin: 0 0 3mm; }
+.imp-garde-sommaire ol { list-style: none; margin: 0; padding: 0; }
+.imp-garde-sommaire li { display: flex; gap: 3mm; padding: 1.4mm 0; border-bottom: 1px dotted #a3aeb5; text-align: left; }
+.imp-garde-num { flex: none; min-width: 8mm; font-weight: 700; color: var(--accent-ink); }
+
+/* « L'essentiel » et « Mots du cours ». */
+.imp-ess-point { margin-top: 16px; }
+.imp-ess-titre { font-size: 1.3rem; margin: 0 0 8px; break-after: avoid; page-break-after: avoid; }
+.imp-ess-num { color: var(--accent-ink); }
+.imp-essentiel { border-left-color: var(--accent); background: var(--accent-soft); }
+.imp-essentiel .callout-label { color: var(--accent-ink); }
+.imp-lexique { margin-top: 18px; }
+.imp-lexique-titre { margin-bottom: 8px; }
+.imp-lexique-point { margin: 14px 0 6px; break-after: avoid; page-break-after: avoid; }
+.imp-mot { padding: 5px 0 6px; border-bottom: 1px solid #c3ccd2; break-inside: avoid; page-break-inside: avoid; }
+.imp-mot p { margin: 0 0 2px; }
+.imp-mot-nom { font-weight: 700; }
+.imp-mot-ex { color: #37444d; font-size: 0.95em; }
+.imp-mot-ex-et { font-style: italic; }

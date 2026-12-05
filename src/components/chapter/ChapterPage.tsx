@@ -72,7 +72,7 @@ function decoder(fragment: string): string {
  * - tout ce qui n'existe qu'à l'écran (carte, onglets, tiroirs, cartes « Manipuler »/« À toi »,
  *   barre du bas, essentiel, Réviser) porte `no-export`.
  */
-export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
+export function ChapterPage({ chapter, impression = false }: { chapter: ChapterContent; /** Source cachée du panneau « Imprimer le chapitre » (professeur) : jamais de mode correction. */ impression?: boolean }) {
   const location = useLocation()
   const navigate = useNavigate()
   const fragment = decoder(location.hash.slice(1))
@@ -87,8 +87,8 @@ export function ChapterPage({ chapter }: { chapter: ChapterContent }) {
   const { etat, ouvrir, marquer: marquerParcours } = useParcours(chapter)
   // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
   const admin = useEstAdmin()
-  const modeCorrection = useModeCorrection()
-  useRaccourciCorrection(admin)
+  const modeCorrection = useModeCorrection() && !impression
+  useRaccourciCorrection(admin && !impression)
   const correction = useMemo(() => (modeCorrection ? { niveau: chapter.levelSlug, slug: chapter.slug } : null), [modeCorrection, chapter.levelSlug, chapter.slug])
   // « Je n'ai pas compris ce point » (29/11/2026) : points gardés « pas encore compris » sur l'appareil.
   const [pasCompris, setPasCompris] = useState<Set<string>>(() => new Set())

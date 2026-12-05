@@ -46,6 +46,8 @@ const PlanRevisionPage = lazy(() => import('./routes/PlanRevisionPage').then((m)
  * essais gardés dans le navigateur). */
 const EntrainerPage = lazy(() => import('./routes/EntrainerPage').then((m) => ({ default: m.EntrainerPage })))
 const ProjectionPage = lazy(() => import('./components/projection/ProjectionPage').then((m) => ({ default: m.ProjectionPage })))
+// Panneau « Imprimer le chapitre » (professeur connecté seulement, jamais pré-rendu).
+const ImpressionPage = lazy(() => import('./routes/ImpressionPage').then((m) => ({ default: m.ImpressionPage })))
 
 /** Nouvelle version repérée pendant que la page était ouverte : rechargée au changement de page suivant. */
 function RechargementMiseAJour() {
@@ -100,6 +102,7 @@ function App() {
           <Route path="/entrainement/:chantier/:generatorId" element={<EntrainementPage />} />
           <Route path="/:levelSlug/:chapterSlug/exercices" element={<ChapterExercicePage />} />
           <Route path="/:levelSlug/:chapterSlug/projeter" element={<ProjectionPage />} />
+          <Route path="/:levelSlug/:chapterSlug/imprimer" element={<ImpressionPage />} />
           <Route path="/:levelSlug/:chapterSlug" element={<ChapterRoute />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

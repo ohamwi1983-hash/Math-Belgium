@@ -22,7 +22,7 @@ const POLICES_IMPRESSION = [
   '700 16px "Atkinson Hyperlegible"',
 ]
 
-async function chargerPolicesImpression(): Promise<void> {
+export async function chargerPolicesImpression(): Promise<void> {
   if (!('fonts' in document)) return
   try {
     // Polices KaTeX aussi : la page de chapitre n'affiche qu'une vue à la fois (carte, une étape…),
@@ -76,4 +76,12 @@ export function imprimerFormulaireSeul(): void {
 
 export function imprimerFormulaireAmenage(): void {
   imprimerAvecClasses(['print-formulaire-only', 'print-amenage'])
+}
+
+/** Panneau « Imprimer le chapitre » (professeur) : le document est déjà en place dans la page (et les classes de
+ * `body` posées par le panneau) ; mêmes polices chargées avant la boîte d'impression que pour le menu « Imprimer ». */
+export function imprimerPage(): Promise<void> {
+  return chargerPolicesImpression().then(() => {
+    window.print()
+  })
 }

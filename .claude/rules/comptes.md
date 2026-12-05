@@ -2731,3 +2731,21 @@ ni numéro de chapitre du site) ; `faux-supabase.js` : pannes de `lire_page_clas
 `localStorage['faux-supabase:panne-page']` ; `verif.mjs` (sélecteurs de la page des élèves mis à jour : `.cl-interro`,
 `a.cl-gen`, `a.cl-preparer`, `.cl-classe-nom`) et `verif-page-classe.mjs` repassent.
 
+
+## Panneau « Imprimer le chapitre » (05/12/2026 : maquette A validée, AUCUNE migration)
+
+Route RÉSERVÉE `/{niveau}/{slug}/imprimer` (`routes/ImpressionPage.tsx`, `lazy` dans `App.tsx`) : `PageReservee` comme les
+autres pages professeur (sans session → `/connexion?retour=/{niveau}/{slug}/imprimer`, retour après la connexion ; compte
+désactivé → message), `usePageNonIndexee` (`noindex`), absente de `scripts/routes.mjs` (toujours 28 pages pré-rendues,
+sitemap inchangé). Vouvoiement (« Choisissez ce que vous voulez imprimer ») ; le texte IMPRIMÉ (cartouche, page de garde,
+mots du cours) s'adresse aux élèves. Entrées « Plus de réglages d'impression… » (menu « Imprimer » d'`OutilsChapitre` et
+section du bas `ExportSection`) : seulement si `useCompte()` (SANS `demarrer`) est `connecte` avec profil actif — un
+visiteur ne télécharge pas supabase-js et garde le menu d'avant, sans aucune mention du panneau. Lectures seules :
+cartouche (`cartoucheDepuisCompte` + école par défaut + logo 0012, comme les feuilles), ordre des chapitres (0011, numéro
+du professeur sur la page de garde et le cartouche) et, pour le bouton « Les points de l'évaluation du jj/mm »,
+`lib/impression/evaluationsChapitre.ts` : événements « Interrogation » à venir (0006, `chargerAgenda`) + séance d'annonce
+(0007, `evaluation_evenement`, `evaluation_parties`) décodés par `evaluationAnnoncee.ts::choixDepuisStockage` ; bouton
+seulement si l'évaluation cite des points de CE chapitre (2 au plus, la plus proche d'abord). Sans 0006 / 0007 ou en cas de
+panne : pas de bouton. Rien n'est écrit côté serveur ; réglages gardés par chapitre dans le navigateur
+(`localStorage` `impression:{niveau}/{slug}`, try/catch). Détail du document : `export-pipeline.md`, « Panneau
+« Imprimer le chapitre » ».

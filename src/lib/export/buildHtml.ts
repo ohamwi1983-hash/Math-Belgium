@@ -175,7 +175,12 @@ function echapperHtml(texte: string): string {
 export async function buildHtmlBlob(chapter: ChapterContent, amenage = false): Promise<Blob> {
   const page = document.querySelector('.page')
   if (!page) throw new Error('buildHtmlBlob : .page introuvable dans le DOM')
+  return buildHtmlBlobDepuis(page, chapter.title, amenage ? ['print-amenage'] : [])
+}
 
+/** Même fichier à partir d'une `.page` donnée (panneau « Imprimer le chapitre » du professeur : document déjà
+ * choisi et transformé) et des classes de `body` voulues (`print-amenage`, taille du texte du panneau). */
+export async function buildHtmlBlobDepuis(page: Element, titreDocument: string, classesCorps: string[]): Promise<Blob> {
   const clone = page.cloneNode(true) as HTMLElement
   clone.querySelectorAll('.no-export, iframe').forEach((el) => el.remove())
   // Numéro du site (repère d'écran) retiré ; le texte prévu pour l'impression s'affiche aussi à l'écran.
@@ -187,7 +192,7 @@ export async function buildHtmlBlob(chapter: ChapterContent, amenage = false): P
   clone.querySelectorAll('.mot-cours').forEach((el) => el.replaceWith(...Array.from(el.childNodes)))
 
   const css = await inlinerPolices(retirerPreferenceSombre(toutesLesReglesCss()))
-  const titre = echapperHtml(chapter.title)
+  const titre = echapperHtml(titreDocument)
 
   const html = `<!doctype html>
 <html lang="fr">
@@ -197,7 +202,7 @@ export async function buildHtmlBlob(chapter: ChapterContent, amenage = false): P
 <title>${titre}</title>
 <style>${css}${STYLE_IMPRESSION}${STYLE_DIAGRAMMES}</style>
 </head>
-<body${amenage ? ' class="print-amenage"' : ''}>
+<body${classesCorps.length ? ` class="${classesCorps.join(' ')}"` : ''}>
 ${clone.outerHTML}
 </body>
 </html>`

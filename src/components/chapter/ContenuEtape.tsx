@@ -17,6 +17,7 @@ import { PorteeMots, SansMotsDuCours } from '../motsDuCoursContexte'
 import { useDesignation } from './designationPassage'
 import { AjoutIci, CadreBloc, TexteCorrigeable, useCorrectionActive } from '../correction/accroche'
 import { metaBloc } from '../../lib/correctionsCours'
+import { EncadreImpression, useImpressionPanneau } from './impressionContexte'
 
 type BlocDe<K extends Block['kind']> = Extract<Block, { kind: K }>
 export type BlocAtelier = BlocDe<'atelier'>
@@ -86,6 +87,8 @@ export function ContenuEtape({
   // Mode correction (administrateur, 0018) : chaque bloc de premier niveau dans son cadre (barre, masquer, ajouter).
   const correction = useCorrectionActive()
   const listeBlocs = correction && blocks.length ? listeDeBlocs(blocks) : null
+  // Panneau « Imprimer le chapitre » (professeur) seulement : « Le sais-tu ? » / « À quoi ça sert ? » imprimables à leur place.
+  const impression = useImpressionPanneau()
 
   return (
     <>
@@ -105,7 +108,11 @@ export function ContenuEtape({
           <Fragment key={i}>
             {seg.map((b, j) => {
               const rendu = HORS_FIL.has(b.kind) ? (
-                b.kind === 'exemple' || b.kind === 'exempleLibre' ? <BlockRenderer block={b} enTiroir /> : null
+                b.kind === 'exemple' || b.kind === 'exempleLibre' ? (
+                  <BlockRenderer block={b} enTiroir />
+                ) : impression && (b.kind === 'historique' || b.kind === 'application') ? (
+                  <EncadreImpression block={b} />
+                ) : null
               ) : (
                 <BlockRenderer block={b} />
               )

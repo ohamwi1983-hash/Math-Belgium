@@ -19,6 +19,8 @@ import { imprimerChapitre, imprimerChapitreAmenage, imprimerFormulaireAmenage, i
  *   ne télécharge pas supabase-js et ne voit rien (même principe que `MenuCompte`).
  * - « Projeter » (professeur connecté SEULEMENT, même règle que « Carnet ») : lanceur du mode
  *   « Projeter en classe » (vue `#projeter`, voir `chapter-components.md`, « Mode projection »).
+ * - « Plus de réglages d'impression… » (professeur connecté SEULEMENT, dernière ligne du menu « Imprimer ») : panneau
+ *   `/{levelSlug}/{slug}/imprimer` (`routes/ImpressionPage.tsx`, voir `export-pipeline.md`).
  * - « Lecture » : panneau « Confort de lecture » (`lecture/BoutonLecture.tsx`, `.claude/rules/cote-eleve.md`).
  * `avantImpression` : ferme le tiroir du téléphone avant d'ouvrir la boîte d'impression.
  */
@@ -124,6 +126,12 @@ export function OutilsChapitre({ chapter, avantImpression }: { chapter: ChapterC
                   Formulaire — version aménagée
                 </button>
               </>
+            )}
+            {/* Panneau de réglage de l'impression : professeur connecté SEULEMENT (rien pour un visiteur). */}
+            {professeur && (
+              <Link role="menuitem" className="lecture-menu-plus" to={`/${chapter.levelSlug}/${chapter.slug}/imprimer`} onClick={() => setMenuOuvert(false)}>
+                Plus de réglages d’impression…
+              </Link>
             )}
           </div>
         )}

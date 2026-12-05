@@ -84,6 +84,10 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   remédiation), **Mes documents** (`/coffre`, `/partage/<jeton>`), **Réglages** (`/profil`, `/carnet/reglages`). Anciennes
   adresses inchangées ; le panneau des évaluations/examens (`/evaluation`) exige une session. Cours, générateurs et feuilles d'exercices (`/exercice`, `/{levelSlug}/{chapterSlug}/exercices`)
   restent publics (décision de l'utilisateur : les élèves s'en servent pour préparer leurs évaluations).
+- `/{levelSlug}/{chapterSlug}/imprimer` — panneau « Imprimer le chapitre » (`routes/ImpressionPage.tsx`, maquette A du
+  05/12/2026) : RÉSERVÉ au professeur connecté (garde `PageReservee`, `noindex`, non pré-rendu), entrée « Plus de réglages
+  d'impression… » du menu « Imprimer » et de la section du bas pour lui seul ; le visiteur garde le menu d'avant. Réglages par
+  défaut = impression actuelle à l'identique — voir `.claude/rules/export-pipeline.md`, « Panneau « Imprimer le chapitre » ».
 - `/classe` — page de classe à code des élèves, SANS compte (`routes/ClassePage.tsx`, publique, `noindex`, non
   pré-rendue ; `?code=` du QR retiré de l'adresse) : ce que le professeur publie depuis le carnet
   (`/carnet/classe/:id/eleves`, migration `0010_page_classe.sql`) — voir `.claude/rules/comptes.md`, « Page de classe ».

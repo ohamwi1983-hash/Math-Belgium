@@ -133,6 +133,15 @@ d'encadrés : orange (essentiel, définition, méthode, rappel), rouge (attentio
 (exemple), violet (À toi) ; astuce/intuition en neutre clair. Ordinateur (≥ 760 px) : étape = carte
 des étapes à gauche + article ≤ 760 px ; ≥ 1200 px : + colonne de droite. `OutilsChapitre`
 (Feuilles, Carnet, Projeter — ces deux-là professeur connecté seulement —, Imprimer) : bas de la carte et colonne de gauche d'une étape.
+Menu « Imprimer » : Chapitre entier · Chapitre — version aménagée · Formulaire seul · Formulaire — version aménagée (les deux
+derniers si le chapitre a un formulaire) — EXACTEMENT ça pour un visiteur ; un professeur connecté (`useCompte()` sans
+`demarrer`, profil actif, même règle que « Carnet ») a en plus, en dernière ligne sous un filet, **« Plus de réglages
+d'impression… »** (`.lecture-menu-plus`, lien vers `/{niveau}/{slug}/imprimer`) ; même lien dans la section du bas
+« Imprimer ou télécharger ce chapitre » (`ExportSection`, `.export-plus`). Rien de tout ça au pré-rendu. Panneau :
+`export-pipeline.md`, « Panneau « Imprimer le chapitre » ». Contexte `impressionContexte.tsx::ImpressionPanneau` (FAUX
+partout sauf dans la source cachée du panneau) : `ContenuEtape` y rend « Le sais-tu ? » / « À quoi ça sert ? » à leur place en
+encadré imprimable (`EncadreImpression`, `.imp-option`) ; `ChapterPage` prop `impression` (source du panneau : jamais de mode
+correction).
 Confort de lecture (25/11/2026) : « Lecture » en tête d'`OutilsChapitre`, « Aa » dans `EnteteEtape`,
 corrections « fait d'office » (sous-titre, étiquettes sans capitales, colonne ≈ 68 signes) et réglages de
 l'élève : voir `.claude/rules/cote-eleve.md`.

@@ -552,6 +552,12 @@ h1.chapter-title {
   font-family: var(--sans); font-size: 14px; color: var(--ink); cursor: pointer;
 }
 .lecture-menu-impression button:hover, .lecture-menu-impression button:focus-visible { background: var(--accent-soft); color: var(--accent-ink); outline: none; }
+/* « Plus de réglages d'impression… » (professeur connecté seulement) : dernière ligne du menu, sous un filet. */
+.lecture-menu-impression .lecture-menu-plus {
+  display: block; margin-top: 4px; padding: 10px 10px 9px; border-top: 1px solid var(--line-soft); border-radius: 0 0 4px 4px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--accent-ink); text-decoration: none;
+}
+.lecture-menu-impression .lecture-menu-plus:hover, .lecture-menu-impression .lecture-menu-plus:focus-visible { background: var(--accent-soft); outline: none; }
 
 /* ---------- sections ---------- */
 .chapter-section { margin-top: 68px; }
@@ -1209,6 +1215,8 @@ table.feature-table--synthese { font-family: inherit; font-size: 0.94em; }
   margin-top: 16px; margin-bottom: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); min-height: 1.4em;
 }
 .export-status.is-error { color: var(--bad); }
+.export-plus { margin: 14px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.export-plus a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent-ink); }
 
 /* ---------- KaTeX sizing tweak ---------- */
 .katex { font-size: 1.02em; }

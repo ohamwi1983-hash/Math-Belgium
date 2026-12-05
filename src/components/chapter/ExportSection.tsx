@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useCompte } from '../../lib/compteContexte'
 import type { ChapterContent } from '../../content/types'
 import { runExport } from '../../lib/export/runExport'
 import { imprimerChapitre, imprimerChapitreAmenage } from '../../lib/imprimer'
@@ -13,6 +15,10 @@ export function ExportSection({ chapter }: { chapter: ChapterContent }) {
   const [isError, setIsError] = useState(false)
   // Évite d'afficher le statut d'une génération déjà abandonnée si l'utilisateur relance vite.
   const requestId = useRef(0)
+  // Professeur connecté SEULEMENT : lien vers le panneau de réglage de l'impression. `useCompte()` sans `demarrer` :
+  // un visiteur sans session stockée ne télécharge rien et ne voit rien (pré-rendu inchangé).
+  const compte = useCompte()
+  const professeur = compte.etat === 'connecte' && compte.profil?.actif === true
 
   async function handleClick(amenage: boolean) {
     const id = ++requestId.current
@@ -81,6 +87,12 @@ export function ExportSection({ chapter }: { chapter: ChapterContent }) {
           <span className="export-sub">.html — s'imprime en version aménagée</span>
         </button>
       </div>
+      {professeur && (
+        <p className="export-plus">
+          <Link to={`/${chapter.levelSlug}/${chapter.slug}/imprimer`}>Plus de réglages d’impression…</Link>
+          <span> Choisir les points, l’essentiel, un chapitre à compléter, le noir et blanc, une page de garde…</span>
+        </p>
+      )}
       <p className={`export-status${isError ? ' is-error' : ''}`}>{status}</p>
     </div>
   )
