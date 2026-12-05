@@ -49,6 +49,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleePolygonesArcsSecteurs, lettrePolygone } from "./generateurs56/polygonesArcsSecteurs/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { rendreEcranInscrit } from "./generateurs56/polygonesArcsSecteurs/ecransInscrit56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -352,6 +353,7 @@ export function App56gen31() {
       genererLibreNouvelle={genererInscrit}
       rendreAncienne={(p) => <App56gen31Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen31", titre: "Polygones, arcs et secteurs", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_INSCRIT, largeurFigure: 260 }}
+      voie1={{ rendreEcran: rendreEcranInscrit }}
     />
   );
 }

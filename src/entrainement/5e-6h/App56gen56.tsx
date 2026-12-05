@@ -34,6 +34,7 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { DEFINITION_FORMES_ECRAN, rendreEcranFormes, texteSaisieFormes } from "./generateurs56/lectureGraphiqueLimites/ecransFormes56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -313,6 +314,7 @@ export function App56gen56() {
       genererLibreNouvelle={genererFormes}
       rendreAncienne={(p) => <App56gen56Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen56", titre: "Limites et asymptotes — lecture graphique", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_FORMES, largeurFigure: 360 }}
+      voie1={{ rendreEcran: rendreEcranFormes, definitionEcran: DEFINITION_FORMES_ECRAN, texteSaisie: texteSaisieFormes }}
     />
   );
 }

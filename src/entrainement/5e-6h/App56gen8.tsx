@@ -97,6 +97,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { rendreEcranFractales } from "./generateurs56/suitesClassiques/ecransFractales56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -595,6 +596,7 @@ export function App56gen8() {
       genererLibreNouvelle={genererFractale}
       rendreAncienne={(p) => <App56gen8Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen8", titre: "Problèmes classiques sur les suites", eyebrow: "5e (6h) — Entraînement", sousTitre: "Nombres réels et suites", definition: DEFINITION_FRACTALES, largeurFigure: 345 }}
+      voie1={{ rendreEcran: rendreEcranFractales }}
     />
   );
 }

@@ -221,3 +221,13 @@ Décomposition en facteurs premiers (56gen15, 56gen16), écriture périodique «
 - 05/12/2026 : audit complet (rapport de travail `scratchpad/audit-saisie/rapport.md`, parties B « Écarts » et
   C « Plan de correction ») ; lot 1 = familles ajoutées aux copies des générateurs du professeur ; lot 2 = socle +
   nouveaux générateurs + familles ajoutées aux copies de bases agent.
+- [x] 05/12/2026 : **lot 1 fait** (branche `saisie-lot1`) — les 21 familles (15 générateurs) du tableau B-1 passent par les écrans de leur
+  copie (« voie 1 ») : `commun56/AppVoie156.tsx` (cadre des applis copiées, moteur `sessionEcransTrigo` IMPORTÉ, socle
+  intact) branché par l'option `voie1` d'`AppMixte56` ; écrans de la copie montés tels quels (props facultatives
+  `surMesure` / `enTete` / `aidesSurMesure` ajoutées aux copies `EtapeTrouverQ`, `EtapeDecompositionFonction`,
+  `EtapeQuestionComposeeGraphique`, `EtapeEquationsAsymptotes`, `EtapeDomaineComposerFonctions`,
+  `EtapeFormuleComposerFonctions` — absentes, écran d'origine inchangé) ; champs de nombre = `EcranSaisieLimites`
+  (même DOM que les écrans de champ des copies) ; un paramètre par écran pour 56gen34 et 56gen39 (définition d'ÉCRAN
+  scindée, `commun56/scissionEcrans56.ts`) ; le papier lit toujours la définition d'origine (HTML identique).
+  Écart assumé : 56gen56 `formes-tangente` (asymptotes x = π/2 + kπ) — quatre lignes « AV : x = » visibles ou une
+  ligne « π/2 + kπ » acceptées. Détail : `feuilles-evaluations.md`, entrée « Saisie, lot 1 ».

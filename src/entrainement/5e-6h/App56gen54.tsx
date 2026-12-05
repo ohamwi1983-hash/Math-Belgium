@@ -59,6 +59,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieEnLatex, segmentsDepuisHistorique, type EcranClos } from "../4e/ui/historiqueProgression";
 import type { ReponseCondition } from "./generateurs56/composerFonctions/moteur/verificationComposerFonctions";
+import { rendreEcranNouveau54, texteSaisieNouveau54 } from "./generateurs56/composerFonctions/ecransNouveau54";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -376,6 +377,7 @@ export function App56gen54() {
       genererLibreNouvelle={genererNouveau54}
       rendreAncienne={(p) => <App56gen54Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen54", titre: "Composer f et g", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_NOUVEAU_54 }}
+      voie1={{ rendreEcran: rendreEcranNouveau54, texteSaisie: texteSaisieNouveau54 }}
     />
   );
 }

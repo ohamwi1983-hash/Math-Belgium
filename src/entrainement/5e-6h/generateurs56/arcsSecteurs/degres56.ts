@@ -99,7 +99,7 @@ function valeur(e: ExerciceDegres, p: PhaseDegres): number {
 }
 
 /** Grandeur demandée par l'écran : symbole, unité, angle utilisé. */
-function grandeur(e: ExerciceDegres, p: PhaseDegres): { nom: string; sym: string; unite: string; angle: "deg" | "rad" } {
+export function grandeur(e: ExerciceDegres, p: PhaseDegres): { nom: string; sym: string; unite: string; angle: "deg" | "rad" } {
   if (e.forme === "deuxRayons") return { nom: "le rayon", sym: p === "q1" ? "r_1" : "r_2", unite: "cm", angle: p === "q1" ? "deg" : "rad" };
   if (e.forme === "arcAire") return p === "q1" ? { nom: "la longueur de l'arc", sym: "s", unite: "cm", angle: "deg" } : { nom: "l'aire du secteur", sym: "A", unite: "cm²", angle: "deg" };
   if (e.forme === "deuxArcs") return { nom: "la longueur de l'arc", sym: p === "q1" ? "s_1" : "s_2", unite: "cm", angle: p === "q1" ? "deg" : "rad" };

@@ -61,7 +61,7 @@ export function genererTrigoDecomp(): ExerciceTrigoDecomp {
 // Étages canoniques : formule (évaluateur partagé), LaTeX, et valeur en radians.
 // ============================================================================
 
-interface Etage {
+export interface Etage {
   formule: string;
   latex: string;
   rad: (x: number) => number;
@@ -70,7 +70,7 @@ interface Etage {
 const affL = (a: number, b: number) => `${a === 1 ? "" : a === -1 ? "-" : a}x${b === 0 ? "" : b > 0 ? `+${b}` : `${b}`}`;
 const affF = (a: number, b: number) => `(${a})*x+(${b})`;
 
-function etages(e: ExerciceTrigoDecomp): Etage[] {
+export function etages(e: ExerciceTrigoDecomp): Etage[] {
   const { a, b } = e;
   const u: Etage = { formule: affF(a, b), latex: affL(a, b), rad: (x) => a * x + b };
   const carre: Etage = { formule: "x^2", latex: "x^2", rad: (x) => x * x };
@@ -304,3 +304,33 @@ export const adaptateurTrigoDecomp = adaptateurEcrans56<ExerciceTrigoDecomp, Pha
   profil: (e) => ({ casParticulier: null, forme: `etages-${e.forme}`, calcul: "calculatrice" }),
   calculatriceIndispensable: ["etagesTrigo"],
 });
+
+// --- Écran « voie 1 » (lot 1 du 05/12/2026, `.claude/rules/saisie-reponses.md`) ----------------------------------
+// La copie de 5gen2 (`EtapeDecompositionFonction`) ne dit PAS combien de fonctions écrire : l'élève ajoute des lignes
+// (« + Ajouter une fonction »). La définition d'ÉCRAN accepte donc toute décomposition juste en au moins deux
+// fonctions, sans étage « x » seul (le nombre canonique d'étages reste accepté : rien de ce qui était juste ne
+// devient faux). Le papier garde `DEFINITION_TRIGO_DECOMP`.
+
+function lireLignes(v: string[]): ((x: number) => number)[] | null {
+  const fs = v.map((s) => lireFonction56(s ?? ""));
+  return fs.some((f) => f === null) ? null : (fs as ((x: number) => number)[]);
+}
+
+export const DEFINITION_TRIGO_DECOMP_ECRAN: DefinitionEcrans<ExerciceTrigoDecomp, PhaseTrigo> = {
+  ...DEFINITION_TRIGO_DECOMP,
+  diagnostiquer: (e, p, v) => {
+    if (p !== "etages" || v.length === nbEtages(e)) return diagnostiquer(e, p, v);
+    const fs = lireLignes(v);
+    if (!fs) return v.map((s) => (lireFonction56(s ?? "") ? "not_equivalent" : "parse_error"));
+    const juste = v.length >= 2 && compositionJuste(e, fs);
+    return v.map(() => (juste ? "correct" : "not_equivalent"));
+  },
+  piege: (e, p, v) => {
+    if (p !== "etages" || v.length === nbEtages(e)) return piegeTrigo(e, p, v);
+    const fs = lireLignes(v);
+    if (!fs) return null;
+    if (fs.some(estIdentite)) return [t("Un étage ne peut pas être x lui-même : chaque étage transforme vraiment le nombre.")];
+    if (v.length < 2) return [t("Une décomposition demande au moins deux fonctions : la plus intérieure, puis celle qu'on lui applique.")];
+    return null;
+  },
+};

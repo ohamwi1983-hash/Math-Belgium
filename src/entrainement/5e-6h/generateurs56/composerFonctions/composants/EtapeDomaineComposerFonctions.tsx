@@ -1,6 +1,7 @@
 // Copie 5e (6h) de `5e-4h/components5e/EtapeDomaineComposerFonctions.tsx` (56gen54 ← 5gen3, chantier D1 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
 import { useState } from "react";
 import type { ReactNode } from "react";
+import type { AideTrig } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
 import type { EnsembleReelGuide } from "../../../../5e-4h/core5e/domaineDefinition.types";
 import { Katex } from "../../../../5e-4h/components/Katex";
 import { EnsembleReelGuideBuilder } from "../../../../5e-4h/components5e/EnsembleReelGuideBuilder";
@@ -40,6 +41,10 @@ interface Props {
   validation?: ValidationEtapeProps | null;
   /** Message ciblé sur le dernier ensemble faux (condition 2 oubliée, crochet…). */
   cible?: (saisi: EnsembleReelGuide) => FragmentConsigne[] | null;
+  /** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen54 `paires-*` / `image-*`, lot 1 du 05/12/2026) :
+   * énoncé et aides (KaTeX) de la famille à la place de l'en-tête et des aides d'origine. Absents : écran d'origine. */
+  enTete?: ReactNode;
+  aidesSurMesure?: AideTrig[];
 }
 
 function EtatActuelComposerFonctions({ termes }: { termes: string[] }) {
@@ -55,12 +60,12 @@ function EtatActuelComposerFonctions({ termes }: { termes: string[] }) {
 
 /** Écran guidé, réutilisé pour "domFRondG" ET "domGRondF" — même builder que 5gen1
  * (`EnsembleReelGuideBuilder`), seuls consigne/aides diffèrent selon l'appelant. */
-export function EtapeDomaineComposerFonctions({ consigne, donnees, prefixApercu, attendu, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, texteAideNiveau1, latexAideNiveau2, termesEtatActuel, onValider, validation, cible }: Props) {
+export function EtapeDomaineComposerFonctions({ consigne, donnees, prefixApercu, attendu, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, texteAideNiveau1, latexAideNiveau2, termesEtatActuel, onValider, validation, cible, enTete, aidesSurMesure }: Props) {
   const montrerErreurs = tentativesUtilisees > 0;
   const [soumis, setSoumis] = useState<EnsembleReelGuide | null>(null);
   return (
     <div>
-      <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSER_FONCTIONS} blocDonnees={donnees} />
+      {enTete ?? <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSER_FONCTIONS} blocDonnees={donnees} />}
       {termesEtatActuel !== undefined && <EtatActuelComposerFonctions termes={termesEtatActuel} />}
       <p className="prompt-text">{consigne}</p>
       <EnsembleReelGuideBuilder
@@ -72,7 +77,7 @@ export function EtapeDomaineComposerFonctions({ consigne, donnees, prefixApercu,
         avecVide
         contenuAvantValider={
           <>
-            <AidesTrig niveauAide={niveauAide} aides={[{ texte: [t(texteAideNiveau1)] }, { texte: [t("Ici :")], formules: latexAideNiveau2 ? [latexAideNiveau2] : [] }]} />
+            <AidesTrig niveauAide={niveauAide} aides={aidesSurMesure ?? [{ texte: [t(texteAideNiveau1)] }, { texte: [t("Ici :")], formules: latexAideNiveau2 ? [latexAideNiveau2] : [] }]} />
             <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
           </>
         }

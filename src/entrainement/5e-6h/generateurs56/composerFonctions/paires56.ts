@@ -122,7 +122,7 @@ function expressionL(e: ExercicePaires): string {
   return `\\sqrt{\\dfrac{${d.k}}{${affL(1, d.c!)}}}`;
 }
 
-function domaine(e: ExercicePaires): Ensemble {
+export function domaine(e: ExercicePaires): Ensemble {
   const d = e.d;
   if (e.cas === "inverseCarre") {
     const { a, b } = d as { a: number; b: number };

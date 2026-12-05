@@ -11,9 +11,25 @@ import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
 import { formatMessageErreur } from "../../../../5e-4h/ui/messageErreur";
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
 import { TexteInsistance } from "../../../../components/TexteInsistance";
+import type { ReactNode } from "react";
+import { MessageRetour } from "../../../../4e/components/RetourSaisie";
+import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
+
+/** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen2 `inserer`, lot 1 du 05/12/2026) : énoncé,
+ * consigne et aides de la famille ; saisie illisible refusée sans tentative (message au gabarit), message
+ * ciblé. Absent : écran d'origine, inchangé. */
+export interface SurMesureTrouverQ {
+  enTete: ReactNode;
+  consigne: string;
+  aides: ReactNode;
+  illisible: (valeurs: string[]) => boolean;
+  texteIllisible: string;
+  cible: (valeurs: string[]) => FragmentConsigne[] | null;
+}
 
 interface Props {
   exercice: ExerciceSuiteGeometrique;
+  surMesure?: SurMesureTrouverQ;
   tentativesUtilisees: number;
   tentativesMax: number;
   niveauAide: number;
@@ -38,16 +54,19 @@ const MAX_VALEURS = 2;
  * mathématiquement impossible sous la nouvelle construction et le bouton "aucune solution" a été
  * retiré : il n'aurait plus jamais pu être la bonne réponse, un mode qui n'était plus qu'un piège
  * dégénéré plutôt qu'un vrai cas pédagogique). */
-export function EtapeTrouverQ({ exercice, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, diagnostiquerChamp, validation}: Props) {
+export function EtapeTrouverQ({ exercice, surMesure, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, diagnostiquerChamp, validation}: Props) {
   const [valeurs, setValeurs] = useState<string[]>([""]);
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
+  const [illisible, setIllisible] = useState(false);
+  const [soumises, setSoumises] = useState<string[] | null>(null);
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = valeurs.every((v) => v.trim() !== "");
   const apresEchec = tentativesUtilisees > 0;
-  const aide2 = texteAideNiveau2(exercice, "trouverQ");
+  const aide2 = surMesure ? "" : texteAideNiveau2(exercice, "trouverQ");
 
   function modifier(i: number, valeur: string) {
     setValeurs((arr) => arr.map((v, j) => (j === i ? valeur : v)));
+    setIllisible(false);
   }
   function ajouter() {
     if (valeurs.length < MAX_VALEURS) setValeurs((arr) => [...arr, ""]);
@@ -57,13 +76,23 @@ export function EtapeTrouverQ({ exercice, tentativesUtilisees, tentativesMax, ni
   }
   function valider() {
     if (!complet) return;
+    if (surMesure) {
+      if (surMesure.illisible(valeurs)) {
+        setIllisible(true);
+        return;
+      }
+      setIllisible(false);
+      setSoumises(valeurs);
+      onValider(valeurs);
+      return;
+    }
     if (diagnostiquer) setDernierStatut(diagnostiquer(valeurs));
     onValider(valeurs);
   }
 
   return (
     <div>
-      <EnTeteExercice
+      {surMesure ? surMesure.enTete : <EnTeteExercice
         consigneGenerale={consigneGenerale(exercice)}
         blocDonnees={
           <div className="equation-box equation-box-donnees">
@@ -72,11 +101,11 @@ export function EtapeTrouverQ({ exercice, tentativesUtilisees, tentativesMax, ni
             ))}
           </div>
         }
-      />
-      <p className="prompt-text">{consignePhase(exercice, "trouverQ")}</p>
+      />}
+      <p className="prompt-text">{surMesure ? surMesure.consigne : consignePhase(exercice, "trouverQ")}</p>
 
       {valeurs.map((v, i) => {
-        const champErronee = apresEchec && !!diagnostiquerChamp && diagnostiquerChamp(i, v) !== "correct";
+        const champErronee = (illisible && v.trim() !== "") || (apresEchec && !!diagnostiquerChamp && diagnostiquerChamp(i, v) !== "correct");
         return (
           <div key={i} className="field field-inline">
             <label className="field-label field-label-minuscule">
@@ -97,7 +126,7 @@ export function EtapeTrouverQ({ exercice, tentativesUtilisees, tentativesMax, ni
         </button>
       )}
 
-      {niveauAide >= 1 && (
+      {surMesure ? surMesure.aides : niveauAide >= 1 && (
         <div className="aide-5e">
           {noteAideNiveau1(exercice, "trouverQ") && <p><TexteInsistance texte={noteAideNiveau1(exercice, "trouverQ")} /></p>}
           <Katex expression={texteAideNiveau1(exercice, "trouverQ")} block />
@@ -110,7 +139,9 @@ export function EtapeTrouverQ({ exercice, tentativesUtilisees, tentativesMax, ni
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {surMesure ? (
+          <MessageRetour illisible={illisible} texteIllisible={surMesure.texteIllisible} tentativesUtilisees={tentativesUtilisees} tentativesMax={tentativesMax} cible={montrerErreurs && soumises ? surMesure.cible(soumises) : null} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

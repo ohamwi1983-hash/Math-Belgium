@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 import { AppEcransTrigo } from "../../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import type { DefinitionEcrans } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { AppVoie156 } from "./AppVoie156";
+import type { ContexteVoie1 } from "./AppVoie156";
 
 /**
  * Appli « mixte » des copies enrichies 5e (6h) (chantier D) : les variantes d'origine gardent l'appli
@@ -32,7 +35,7 @@ export interface PropsAncienne<A> {
   controle?: ControleMixte;
 }
 
-interface Props<A, N, P extends string> {
+interface Props<A, N, P extends string, Q extends string = P> {
   catalogue: { id: string; label: string }[];
   /** Tirage libre de l'ADAPTATEUR (anciennes variantes seulement) : sert à rejouer un `?code=` libre. */
   genererLibreAdaptateur: () => A;
@@ -44,9 +47,18 @@ interface Props<A, N, P extends string> {
   /** Config du socle d'écrans pour les nouvelles variantes (sans `premierExercice` ni crochets). */
   configNouvelle: Omit<ConfigAppEcrans<N, P>, "premierExercice" | "auNouvelExercice" | "auChoixVariante" | "catalogue" | "genererLibre" | "genererVariante">;
   genererLibreNouvelle: () => N;
+  /** « Voie 1 » (`.claude/rules/saisie-reponses.md`) : la nouvelle variante passe par LES ÉCRANS D'ORIGINE de la
+   * copie (`AppVoie156`) au lieu du socle d'écrans. `definitionEcran` : définition propre à l'écran (consignes
+   * d'écran, phases scindées…) ; absente : `configNouvelle.definition`. Le papier lit toujours la définition
+   * d'origine. Absent : socle d'écrans, comme avant. */
+  voie1?: {
+    rendreEcran: (ctx: ContexteVoie1<N, Q>) => ReactNode;
+    definitionEcran?: DefinitionEcrans<N, Q>;
+    texteSaisie?: (e: N, phase: Q, valeurs: string[]) => ReactNode;
+  };
 }
 
-export function AppMixte56<A, N, P extends string>(props: Props<A, N, P>) {
+export function AppMixte56<A, N, P extends string, Q extends string = P>(props: Props<A, N, P, Q>) {
   const [courant, setCourant] = useState<{ x: A | N; cle: number }>(() => {
     const code = lireCodeDepuisUrl();
     const x = code ? genererAvecCode<A | N>(code, props.catalogue, props.genererLibreAdaptateur, props.genererVariante) : props.genererLibre();
@@ -57,6 +69,28 @@ export function AppMixte56<A, N, P extends string>(props: Props<A, N, P>) {
     suivant: () => setCourant((c) => ({ x: props.genererLibre(), cle: c.cle + 1 })),
     variante: (id) => setCourant((c) => ({ x: props.genererVariante(id), cle: c.cle + 1 })),
   };
+  if (props.estNouvelle(courant.x) && props.voie1) {
+    const c = props.configNouvelle;
+    return (
+      <AppVoie156<N, Q>
+        key={courant.cle}
+        config={{
+          id: c.id,
+          titre: c.titre,
+          eyebrow: c.eyebrow ?? "5e (6h) — Entraînement",
+          sousTitre: c.sousTitre ?? "",
+          definition: props.voie1.definitionEcran ?? (c.definition as unknown as DefinitionEcrans<N, Q>),
+          catalogue: props.catalogue,
+          premierExercice: courant.x,
+          largeurFigure: c.largeurFigure,
+          auNouvelExercice: controle.suivant,
+          auChoixVariante: controle.variante,
+          rendreEcran: props.voie1.rendreEcran,
+          texteSaisie: props.voie1.texteSaisie,
+        }}
+      />
+    );
+  }
   if (props.estNouvelle(courant.x)) {
     const x = courant.x;
     const config: ConfigAppEcrans<N, P> = {

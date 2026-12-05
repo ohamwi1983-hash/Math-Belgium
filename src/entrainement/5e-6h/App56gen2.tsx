@@ -84,6 +84,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
+import { rendreEcranInserer } from "./generateurs56/suitesGeometriques/ecransInserer56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -625,6 +626,7 @@ export function App56gen2() {
       genererLibreNouvelle={genererInserer}
       rendreAncienne={(p) => <App56gen2Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen2", titre: "Suites géométriques, formule générale et termes", eyebrow: "5e (6h) — Entraînement", sousTitre: "Nombres réels et suites", definition: DEFINITION_INSERER }}
+      voie1={{ rendreEcran: rendreEcranInserer }}
     />
   );
 }

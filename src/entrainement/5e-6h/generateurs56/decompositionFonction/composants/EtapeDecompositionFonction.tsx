@@ -8,9 +8,23 @@ import type { ValidationEtapeProps } from "../../../../components/ValidationEcra
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
 import { MESSAGES_ILLISIBLE_FONCTIONS, cibleDecomposition, decompositionIllisible } from "../../../../5e-4h/ui5e/retoursFonctions1";
 import { PiedEcranFonctions } from "../../../../5e-4h/components5e/PiedEcranFonctions";
+import type { ReactNode } from "react";
+import type { AideTrig } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
+import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
+
+/** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen52 `etagesTrigo`, lot 1 du 05/12/2026) : énoncé, aides,
+ * lecture et message ciblé de la famille ; tout le reste (consigne, lignes « g(x) = », « + Ajouter une fonction »,
+ * ligne de syntaxe, placeholder, message d'illisible) est celui de l'écran d'origine. Absent : écran d'origine. */
+export interface SurMesureDecomposition {
+  enTete: ReactNode;
+  aides: AideTrig[];
+  illisible: (lignes: string[]) => boolean;
+  cible: (lignes: string[]) => FragmentConsigne[] | null;
+}
 
 interface Props {
   exercice: ExerciceDecompositionFonction;
+  surMesure?: SurMesureDecomposition;
   tentativesUtilisees: number;
   tentativesMax: number;
   niveauAide: number;
@@ -38,7 +52,7 @@ interface Props {
 /** Écran unique de 5gen2 — add-as-needed : une ligne LaTeX libre par fonction intermédiaire,
  * l'élève décide lui-même combien de lignes soumettre (jamais pré-rempli au nombre de couches
  * réellement tirées à la génération). */
-export function EtapeDecompositionFonction({ exercice, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, motifStructure, validation}: Props) {
+export function EtapeDecompositionFonction({ exercice, surMesure, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, motifStructure, validation}: Props) {
   const [lignes, setLignes] = useState<string[]>(["", ""]);
   const [messageStructure, setMessageStructure] = useState<string | null>(null);
   const [illisible, setIllisible] = useState(false);
@@ -64,7 +78,7 @@ export function EtapeDecompositionFonction({ exercice, tentativesUtilisees, tent
   function valider() {
     if (!complet) return;
     // Une ligne illisible : message, rien n'est transmis (aucune tentative consommée).
-    if (decompositionIllisible(lignes) || diagnostiquer?.(lignes) === "parse_error") {
+    if (surMesure ? surMesure.illisible(lignes) : decompositionIllisible(lignes) || diagnostiquer?.(lignes) === "parse_error") {
       setIllisible(true);
       return;
     }
@@ -81,10 +95,16 @@ export function EtapeDecompositionFonction({ exercice, tentativesUtilisees, tent
 
   return (
     <div>
-      <p className="prompt-text">Soit la fonction f ci-dessous :</p>
-      <div className="equation-box">
-        <Katex expression={exercice.fLatex} block />
-      </div>
+      {surMesure ? (
+        surMesure.enTete
+      ) : (
+        <>
+          <p className="prompt-text">Soit la fonction f ci-dessous :</p>
+          <div className="equation-box">
+            <Katex expression={exercice.fLatex} block />
+          </div>
+        </>
+      )}
       <p className="prompt-text">
         Décompose f(x) en fonctions intermédiaires, de la plus intérieure (appliquée en premier) à la plus extérieure.
       </p>
@@ -113,7 +133,7 @@ export function EtapeDecompositionFonction({ exercice, tentativesUtilisees, tent
       </button>
       <p className="prompt-text" style={{ fontSize: "0.85rem", opacity: 0.8 }}>Saisie : sqrt(…) ou √ pour la racine carrée, cbrt(…) ou ∛ pour la racine cubique, abs(…) ou |…| pour la valeur absolue, ^ pour une puissance.</p>
       <PiedEcranFonctions
-        aides={aidesDecomposition(exercice)}
+        aides={surMesure ? surMesure.aides : aidesDecomposition(exercice)}
         niveauAide={niveauAide}
         niveauAideMax={niveauAideMax}
         onActiverAide={onActiverAide}
@@ -124,7 +144,7 @@ export function EtapeDecompositionFonction({ exercice, tentativesUtilisees, tent
         messageSansTentative={messageStructure ? `${messageStructure} Aucune tentative n'est comptée.` : undefined}
         tentativesUtilisees={montrerErreurs ? tentativesUtilisees : 0}
         tentativesMax={tentativesMax}
-        cible={soumises ? cibleDecomposition(exercice, soumises) : null}
+        cible={soumises ? (surMesure ? surMesure.cible(soumises) : cibleDecomposition(exercice, soumises)) : null}
         validation={validation}
       />
     </div>

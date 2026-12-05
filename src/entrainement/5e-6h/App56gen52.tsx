@@ -30,6 +30,8 @@ import type { EtatSessionDecompositionFonction } from "./generateurs56/decomposi
 import { EtapeDecompositionFonction } from "./generateurs56/decompositionFonction/composants/EtapeDecompositionFonction";
 import { Katex } from "../5e-4h/components/Katex";
 import { EnTeteExercice } from "../5e-4h/components5e/EnTeteExercice";
+import { rendreEcranTrigoDecomp } from "./generateurs56/decompositionFonction/ecransTrigo56";
+import { DEFINITION_TRIGO_DECOMP_ECRAN } from "./generateurs56/decompositionFonction/trigo56";
 
 const CONSIGNE_GENERALE = "Décompose cette fonction composée.";
 
@@ -211,6 +213,7 @@ export function App56gen52() {
       genererLibreNouvelle={genererTrigoDecomp}
       rendreAncienne={(p) => <App56gen52Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen52", titre: "Décomposer une fonction composée", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_TRIGO_DECOMP }}
+      voie1={{ rendreEcran: rendreEcranTrigoDecomp, definitionEcran: DEFINITION_TRIGO_DECOMP_ECRAN }}
     />
   );
 }

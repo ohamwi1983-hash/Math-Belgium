@@ -31,6 +31,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeGeometrieCercle, lettreGeometrieCercle } from "./generateurs56/geometrieCercle/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { rendreEcranContextes56 } from "./generateurs56/geometrieCercle/ecransContextes56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -251,6 +252,7 @@ export function App56gen32() {
       genererLibreNouvelle={() => (Math.random() < 0.5 ? genererTerrainJeu() : genererFragmentPlat())}
       rendreAncienne={(p) => <App56gen32Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen32", titre: "Problèmes de géométrie du cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_CONTEXTES56, largeurFigure: 330 }}
+      voie1={{ rendreEcran: rendreEcranContextes56 }}
     />
   );
 }

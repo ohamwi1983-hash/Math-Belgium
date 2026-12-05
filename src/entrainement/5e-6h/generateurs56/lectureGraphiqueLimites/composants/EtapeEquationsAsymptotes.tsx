@@ -12,9 +12,22 @@ import { normaliserSigneMoins } from "../../../../../lib/normaliserSaisie";
 import type { ValidationEtapeProps } from "../../../../components/ValidationEcran";
 import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
 import "../../../../5e-4h/components5e/lectureGraphiqueLimites.css";
+import type { ReactNode } from "react";
+import type { AideTrig } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
+import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
+
+/** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen56 `formes-*`, lot 1 du 05/12/2026) : énoncé, aides et
+ * message ciblé de la famille ; lignes « AV : x = », « AH : y = », « AO : y = », boutons d'ajout, « ✕ », case
+ * « Aucune asymptote », placeholders et message d'illisible : ceux de l'écran d'origine. Absent : écran d'origine. */
+export interface SurMesureAsymptotes {
+  enTete: ReactNode;
+  aides: AideTrig[];
+  cible: (reponse: ReponseNommerAsymptotes) => FragmentConsigne[] | null;
+}
 
 interface Props {
   exercice: ExerciceLectureGraphiqueLimites;
+  surMesure?: SurMesureAsymptotes;
   tentativesUtilisees: number;
   tentativesMax: number;
   niveauAide: number;
@@ -43,7 +56,7 @@ const TYPES: TypeAsymptote[] = ["verticale", "horizontale", "oblique"];
  * tentative fausse, aucune ligne n'est marquée (sinon le type se gagnerait par élimination) ; un verdict
  * « aucune / au moins une » faux clôt l'écran (moteur).
  */
-export function EtapeEquationsAsymptotes({ exercice, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation }: Props) {
+export function EtapeEquationsAsymptotes({ exercice, surMesure, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation }: Props) {
   const [soumise, setSoumise] = useState<ReponseNommerAsymptotes | null>(null);
   const [lignes, setLignes] = useState<LigneAsymptote[]>([]);
   const [aucune, setAucune] = useState(false);
@@ -80,7 +93,7 @@ export function EtapeEquationsAsymptotes({ exercice, tentativesUtilisees, tentat
 
   return (
     <div>
-      <EnTeteExercice consigneGenerale={consigneGenerale()} blocDonnees={<LectureGraphiqueLimitesGraph exercice={exercice} />} />
+      {surMesure ? surMesure.enTete : <EnTeteExercice consigneGenerale={consigneGenerale()} blocDonnees={<LectureGraphiqueLimitesGraph exercice={exercice} />} />}
       <p className="prompt-text">{consignePhase("nommerAsymptotes")}</p>
 
       {lignes.map((ligne, i) => {
@@ -128,7 +141,7 @@ export function EtapeEquationsAsymptotes({ exercice, tentativesUtilisees, tentat
       {fige && aucune && <p className="prompt-text">Ta réponse : aucune asymptote.</p>}
 
       <PiedEcranFonctions
-        aides={aidesLectureGraphique(exercice, "nommerAsymptotes")}
+        aides={surMesure ? surMesure.aides : aidesLectureGraphique(exercice, "nommerAsymptotes")}
         niveauAide={niveauAide}
         niveauAideMax={niveauAideMax}
         onActiverAide={onActiverAide}
@@ -138,7 +151,7 @@ export function EtapeEquationsAsymptotes({ exercice, tentativesUtilisees, tentat
         texteIllisible="Écriture non reconnue : tape un nombre (ex. 7,5) pour une asymptote verticale ou horizontale, une expression en x (ex. 5x + 12) pour une oblique. Cette saisie ne compte pas comme une tentative."
         tentativesUtilisees={tentativesUtilisees}
         tentativesMax={tentativesMax}
-        cible={soumise && tentativesUtilisees > 0 ? cibleAsymptotesNommees(exercice, soumise) : null}
+        cible={soumise && tentativesUtilisees > 0 ? (surMesure ? surMesure.cible(soumise) : cibleAsymptotesNommees(exercice, soumise)) : null}
         validation={validation}
       />
     </div>

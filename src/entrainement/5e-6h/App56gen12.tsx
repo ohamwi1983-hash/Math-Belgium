@@ -45,6 +45,7 @@ import { Katex } from "../5e-4h/components/Katex";
 import { correctionDetailleeSuiteRecurrenteAffine } from "./generateurs56/suiteRecurrenteAffine/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { rendreEcranInstable } from "./generateurs56/suiteRecurrenteAffine/ecransInstable56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -294,6 +295,7 @@ export function App56gen12() {
       genererLibreNouvelle={genererInstable}
       rendreAncienne={(p) => <App56gen12Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen12", titre: "Suite récurrente affine et point fixe", eyebrow: "5e (6h) — Entraînement", sousTitre: "Nombres réels et suites", definition: DEFINITION_INSTABLE }}
+      voie1={{ rendreEcran: rendreEcranInstable }}
     />
   );
 }

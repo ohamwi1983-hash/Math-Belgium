@@ -67,6 +67,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { DEFINITION_LIMITE_MANUEL_ECRAN, rendreEcranLimiteManuel } from "./generateurs56/limitesReconnaissance/ecransManuel57";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -580,6 +581,7 @@ export function App56gen57() {
       genererLibreNouvelle={genererLimiteManuel}
       rendreAncienne={(p) => <App56gen57Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen57", titre: "Limites, reconnaissance et calcul", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_LIMITE_MANUEL }}
+      voie1={{ rendreEcran: rendreEcranLimiteManuel, definitionEcran: DEFINITION_LIMITE_MANUEL_ECRAN }}
     />
   );
 }

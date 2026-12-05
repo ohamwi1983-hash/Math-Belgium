@@ -10,9 +10,24 @@ import { parserNombreOuFraction } from "../../../../5e-4h/moteur/verificationAna
 import { MESSAGES_ILLISIBLE_FONCTIONS, aidesComposeeGraphique, cibleComposeeGraphique } from "../../../../5e-4h/ui5e/retoursFonctions1";
 import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
 import { PiedEcranFonctions } from "../../../../5e-4h/components5e/PiedEcranFonctions";
+import type { AideTrig } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
+import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
+
+/** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen55 `racineInverse`, lot 1 du 05/12/2026) : énoncé,
+ * consigne, étiquette, aides, lecture et message ciblé de la famille ; boutons « N'existe pas » / « Existe », champ
+ * sans placeholder, message d'illisible et figeage du choix : ceux de l'écran d'origine. Absent : écran d'origine. */
+export interface SurMesureQuestionComposee {
+  enTete: ReactNode;
+  consigne: ReactNode;
+  label: ReactNode;
+  aides: AideTrig[];
+  illisible: (reponse: ReponseQuestionComposeeGraphique) => boolean;
+  cible: (reponse: ReponseQuestionComposeeGraphique) => FragmentConsigne[] | null;
+}
 
 interface Props {
   exercice: ExerciceComposeeGraphique;
+  surMesure?: SurMesureQuestionComposee;
   question: QuestionComposeeGraphique;
   /** Bloc "données" persistant (`PaireGraphesComposeeGraphique`, les 2 courbes) — rendu APRÈS la
    * consigne générale (A.2/A.9), la question spécifique venant ENSUITE (E.3 : "sous le deuxième
@@ -43,7 +58,7 @@ interface Props {
  * aucun clavier restreint imposé (E.4) — jamais un filtrage de caractères, la validation se fait
  * entièrement à la soumission (`diagnostiquer`).
  */
-export function EtapeQuestionComposeeGraphique({ exercice, question, donnees, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation}: Props) {
+export function EtapeQuestionComposeeGraphique({ exercice, question, surMesure, donnees, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation}: Props) {
   // `null` tant que l'élève n'a pas encore cliqué — aucun choix pré-sélectionné au début de chaque
   // question (retour utilisateur direct : "Existe" restait sélectionné par défaut).
   const [resultatExiste, setResultatExiste] = useState<boolean | null>(null);
@@ -72,7 +87,7 @@ export function EtapeQuestionComposeeGraphique({ exercice, question, donnees, te
       resultatValeur: resultatExiste ? resultatValeur : null,
     };
     // Valeur illisible : message, rien n'est transmis (aucune tentative consommée).
-    if (diagnostiquer?.(reponse) === "parse_error") {
+    if (surMesure ? surMesure.illisible(reponse) : diagnostiquer?.(reponse) === "parse_error") {
       setIllisible(true);
       return;
     }
@@ -80,15 +95,18 @@ export function EtapeQuestionComposeeGraphique({ exercice, question, donnees, te
     setSoumise(reponse);
     onValider(reponse);
   }
-  const cible =
-    soumise && soumise.resultatExiste === question.resultatExiste
+  const cible = surMesure
+    ? soumise && montrerErreurs
+      ? surMesure.cible(soumise)
+      : null
+    : soumise && soumise.resultatExiste === question.resultatExiste
       ? cibleComposeeGraphique(exercice, question, { resultatExiste: soumise.resultatExiste, valeur: soumise.resultatValeur === null ? null : parserNombreOuFraction(soumise.resultatValeur) })
       : null;
 
   return (
     <div>
-      <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSEE_GRAPHIQUE} blocDonnees={donnees} />
-      <p className="prompt-text">{consigneQuestion(question)}</p>
+      {surMesure ? surMesure.enTete : <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSEE_GRAPHIQUE} blocDonnees={donnees} />}
+      <p className="prompt-text">{surMesure ? surMesure.consigne : consigneQuestion(question)}</p>
       <div className="options-grid">
         <button type="button" className={`btn ${resultatExiste === false ? "toggle-active" : ""}`} disabled={existenceFigee || !!validation} onClick={() => setResultatExiste(false)}>
           N'existe pas
@@ -100,7 +118,7 @@ export function EtapeQuestionComposeeGraphique({ exercice, question, donnees, te
       {resultatExiste === true && (
         <div className="field-row contenu-conditionnel">
           <div className="field field-inline">
-            <label className="field-label field-label-minuscule">{labelChampResultat(question)}</label>
+            <label className="field-label field-label-minuscule">{surMesure ? surMesure.label : labelChampResultat(question)}</label>
             <input
               type="text"
               className={`text-input${resultatValeurErronee ? " is-erronee" : ""}`}
@@ -115,7 +133,7 @@ export function EtapeQuestionComposeeGraphique({ exercice, question, donnees, te
         </div>
       )}
       <PiedEcranFonctions
-        aides={aidesComposeeGraphique(question)}
+        aides={surMesure ? surMesure.aides : aidesComposeeGraphique(question)}
         niveauAide={niveauAide}
         niveauAideMax={niveauAideMax}
         onActiverAide={onActiverAide}

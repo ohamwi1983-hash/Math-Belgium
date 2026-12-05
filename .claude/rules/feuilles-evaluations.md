@@ -5567,3 +5567,44 @@ aménagée, une et deux colonnes ; Word copie / corrigé / grille) : 28 HTML, 0 
 tronquée ou qui dépasse son bloc, 0 `.katex-error` à 680 (impression) / 820 / 1 280 px ; 9 Word non vides. Données d'énoncé
 groupées `{f(x)=…}`, `{\lim … = …}` : « f(x) = −1 + 5(x + » se coupait en fin de ligne dans une colonne. Cartes : un lien
 par carte vers 56gen66–56gen70 dans les points 1, 3, 5, 6, 7 (iPhone 13, scrollWidth 390, 0 erreur).
+
+## 5e (6h) — Saisie, lot 1 : familles ajoutées remises sur les écrans de leur copie (05/12/2026)
+
+Règle : `.claude/rules/saisie-reponses.md` (« voie 1 »). Périmètre : tableau B-1 de l'audit — 56gen2 `inserer`, 56gen8
+`koch`/`sierpinski`, 56gen12 `instable`, 56gen30 `degres`/`partage`, 56gen31 `inscrit`, 56gen32 `terrainJeu`/`fragmentPlat`,
+56gen34 `manuel`, 56gen36 `oscillogramme`, 56gen39 `b2`/`donnee`/`roueForaine`, 56gen51 `irr-*`, 56gen52 `etagesTrigo`,
+56gen54 `paires-*`/`image-*`, 56gen55 `racineInverse`, 56gen56 `formes-*`, 56gen57 `manuel`.
+
+- **Mécanisme** : `AppMixte56` reçoit l'option `voie1 = { rendreEcran, definitionEcran?, texteSaisie? }` ; la nouvelle
+  variante est alors rendue par `commun56/AppVoie156.tsx` (cadre des applis copiées : en-tête, puces, « Ce qu'on sait
+  déjà », `SelecteurVarianteDev` sous l'en-tête) avec le moteur `sessionEcransTrigo` importé (le socle `AppEcransTrigo`
+  n'est pas touché, lot 2). `rendreEcran` (fichier `generateurs56/<nom>/ecrans<Famille>56.tsx`) monte les écrans de la
+  copie ; le contexte fournit énoncé, aides, tentatives, lecture (`illisible`, `approchee`, `aReprendre`, `cible`),
+  `valider` et `cloreSurChoix` (choix fermé faux à l'intérieur d'un écran de champ — « N'existe pas / Existe » de 5gen4,
+  « Aucune asymptote » de 5gen22 : l'écran se clôt tout de suite, comme dans la copie).
+- **Écrans** : `commun56/ecransVoie1.tsx` — `ecranChamps` (= `EcranSaisieLimites`, même DOM que les écrans de champ des
+  copies : « étiquette KaTeX = [champ] », « ex : … », pied commun), `EcranChoixColonne` (choix à phrases longues, comme
+  `EtapeQCMClassique`), `EcranListeValeurs` (« x = » + « + Ajouter une valeur »), `EcranEnsembleVoie1`
+  (`EnsembleReelGuideBuilder`) ; conversions `guideVersTexte` / `guideVersLignes` (ensemble construit → texte lu par
+  `lireEnsemble` / lignes lues par `lireEnsembleSaisi`, bornes en fractions exactes). Copies montées telles quelles avec des
+  props FACULTATIVES (absentes : écran d'origine inchangé) : `EtapeTrouverQ` (`surMesure`), `EtapeDecompositionFonction`
+  (`surMesure`), `EtapeQuestionComposeeGraphique` (`surMesure`), `EtapeEquationsAsymptotes` (`surMesure`),
+  `EtapeDomaineComposerFonctions` / `EtapeFormuleComposerFonctions` (`enTete`, `aidesSurMesure`).
+- **Définitions d'ÉCRAN** (le papier garde la définition d'origine, l'adaptateur n'est pas touché) : 56gen34
+  `DEFINITION_MANUEL_ECRAN` (A, ω, φ, b sur quatre écrans) et 56gen39 `DEFINITION_56GEN39_ECRAN`
+  (`scinderDefinition` de `commun56/scissionEcrans56.ts` : un écran par champ, statut et message ciblé du champ, corrigé
+  de la phase d'origine renuméroté) ; 56gen52 `DEFINITION_TRIGO_DECOMP_ECRAN` (nombre d'étages libre, ≥ 2, sans étage
+  « x ») ; 56gen56 `DEFINITION_FORMES_ECRAN` (asymptotes nommées, trois tentatives) ; 56gen57
+  `DEFINITION_LIMITE_MANUEL_ECRAN` (limites k ⁄ 0 = choix fermé ±∞). La vérification accepte tout ce qu'elle acceptait.
+- **Ce qui change pour l'élève** : plus aucune liste « ; », ensemble tapé, mot « n'existe pas » à taper, rangée de boutons
+  ∞ / ∪ / ℝ / « / », consigne dans le placeholder ni « ex. : » dans ces familles ; messages d'illisible de la copie
+  (`MESSAGES_ILLISIBLE_TRIG`, `MESSAGES_ILLISIBLE_LIMITES`, `MESSAGES_ILLISIBLE_FONCTIONS`, ceux de 5gen22 pour les
+  asymptotes et les limites lues). 56gen56 `formes-tangente` : l'écran de 5gen22 n'a pas de « k » — les quatre asymptotes
+  visibles (« AV : x = » −3π/2, −π/2, π/2, 3π/2) ou une ligne « π/2 + kπ » (« pi/2+k*pi ») sont acceptées.
+- **Mesuré** : `tsc -b` ; collecteur (`scratchpad/saisie-lot1/outils/collecteur.ts`) 150 tirages par générateur
+  (≈ 9 000 écrans) : réponse attendue acceptée par l'écran (conversions comprises), fausse refusée, illisible →
+  `parse_error` : 0 anomalie (hors une coïncidence d'angle modulo 2π de la définition d'origine) ; `?code=` + sorties de
+  l'adaptateur (4 840 tirages, toutes variantes) identiques à la base 79616a7 ; 30 documents HTML réels (évaluation 2 séries,
+  aménagée, corrigé, grille, feuille) identiques à la base (polices embarquées mises à part) ; Playwright (build de test,
+  iPhone 13 clair + 1 280 px sombre, 124 parcours justes / faux) : 0 erreur console, 0 débordement, réponses justes
+  acceptées, illisible → message au gabarit sans tentative, « Incorrect — tentative 1/3 », réponse révélée.

@@ -1,6 +1,7 @@
 // Copie 5e (6h) de `5e-4h/components5e/EtapeFormuleComposerFonctions.tsx` (56gen54 ← 5gen3, chantier D1 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
 import { useState } from "react";
 import type { ReactNode } from "react";
+import type { AideTrig } from "../../../../5e-4h/ui5e/aidesTrigonometrie";
 import { ApercuExpressionLatex } from "../../../../5e-4h/components/ApercuExpressionLatex";
 import { Katex } from "../../../../5e-4h/components/Katex";
 import type { ValidationEtapeProps } from "../../../../components/ValidationEcran";
@@ -55,6 +56,10 @@ interface Props {
    * champ, remplace "Valider" par le bloc `ValidationEcran` (convention CLAUDE.md,
    * "validation/invalidation avant de passer à l'écran suivant"). */
   validation?: ValidationEtapeProps | null;
+  /** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen54 `paires-*` / `image-*`, lot 1 du 05/12/2026) :
+   * énoncé et aides (KaTeX) de la famille à la place de l'en-tête et des aides d'origine. Absents : écran d'origine. */
+  enTete?: ReactNode;
+  aidesSurMesure?: AideTrig[];
 }
 
 function EtatActuelComposerFonctions({ termes }: { termes: string[] }) {
@@ -70,7 +75,7 @@ function EtatActuelComposerFonctions({ termes }: { termes: string[] }) {
 
 /** Écran à champ de texte libre, réutilisé pour "fRondG" ET "gRondF" (même structure, seuls le
  * texte de consigne/placeholder/aide diffèrent selon l'appelant). */
-export function EtapeFormuleComposerFonctions({ consigne, donnees, placeholder, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, texteAideNiveau1, latexAideNiveau2, termesEtatActuel, onValider, diagnostiquer, cible, validation}: Props) {
+export function EtapeFormuleComposerFonctions({ consigne, donnees, placeholder, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, texteAideNiveau1, latexAideNiveau2, termesEtatActuel, onValider, diagnostiquer, cible, validation, enTete, aidesSurMesure}: Props) {
   const [texte, setTexte] = useState("");
   const [dernierStatut, setDernierStatut] = useState<StatutVerificationFormuleSimplifiee | null>(null);
   const [soumis, setSoumis] = useState<string | null>(null);
@@ -93,7 +98,7 @@ export function EtapeFormuleComposerFonctions({ consigne, donnees, placeholder, 
 
   return (
     <div>
-      <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSER_FONCTIONS} blocDonnees={donnees} />
+      {enTete ?? <EnTeteExercice consigneGenerale={CONSIGNE_GENERALE_COMPOSER_FONCTIONS} blocDonnees={donnees} />}
       {termesEtatActuel !== undefined && <EtatActuelComposerFonctions termes={termesEtatActuel} />}
       <p className="prompt-text">{consigne}</p>
       <ApercuExpressionLatex texte={texte} />
@@ -108,7 +113,7 @@ export function EtapeFormuleComposerFonctions({ consigne, donnees, placeholder, 
         placeholder={placeholder}
       />
       <PiedEcranFonctions
-        aides={[{ texte: [t(texteAideNiveau1)] }, { texte: [t("La substitution, encore à simplifier :")], formules: latexAideNiveau2 ? [latexAideNiveau2] : [] }]}
+        aides={aidesSurMesure ?? [{ texte: [t(texteAideNiveau1)] }, { texte: [t("La substitution, encore à simplifier :")], formules: latexAideNiveau2 ? [latexAideNiveau2] : [] }]}
         niveauAide={niveauAide}
         niveauAideMax={niveauAideMax}
         onActiverAide={onActiverAide}

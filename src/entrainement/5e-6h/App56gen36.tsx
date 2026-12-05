@@ -32,6 +32,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeParametresSinusoideGraphique } from "./generateurs56/parametresSinusoideGraphique/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { rendreEcranOscillo } from "./generateurs56/parametresSinusoideGraphique/ecransOscillo56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -231,6 +232,7 @@ export function App56gen36() {
       genererLibreNouvelle={genererOscillo}
       rendreAncienne={(p) => <App56gen36Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen36", titre: "Paramètres d'une fonction sinusoïdale — lecture graphique", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_OSCILLO, largeurFigure: 300 }}
+      voie1={{ rendreEcran: rendreEcranOscillo }}
     />
   );
 }

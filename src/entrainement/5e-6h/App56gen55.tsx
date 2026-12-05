@@ -40,6 +40,7 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { rendreEcranRacineInverse } from "./generateurs56/composeeGraphique/ecransRacineInverse56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -278,6 +279,7 @@ export function App56gen55() {
       genererLibreNouvelle={genererRacineInverse}
       rendreAncienne={(p) => <App56gen55Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen55", titre: "Composée de fonctions — lecture graphique", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_RACINE_INVERSE, largeurFigure: 460 }}
+      voie1={{ rendreEcran: rendreEcranRacineInverse }}
     />
   );
 }

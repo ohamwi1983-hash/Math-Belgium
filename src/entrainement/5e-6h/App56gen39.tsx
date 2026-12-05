@@ -104,6 +104,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeModelisationSinusoide } from "./generateurs56/modelisationSinusoide/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { DEFINITION_56GEN39_ECRAN, rendreEcranModelisation56 } from "./generateurs56/modelisationSinusoide/ecransModelisation56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -642,7 +643,7 @@ export function App56gen39Ancienne({ premier, controle }: PropsAncienne<Exercice
 // `?code=` : mêmes fonctions et même catalogue que l'adaptateur papier (`exportEvaluation56.ts`).
 export function App56gen39() {
   return (
-    <AppMixte56<ExerciceModelisationSinusoide, ExerciceModelisation56, Phase56>
+    <AppMixte56<ExerciceModelisationSinusoide, ExerciceModelisation56, Phase56, string>
       catalogue={CATALOGUE_56GEN39}
       genererLibreAdaptateur={genererExercice56gen39Libre as () => ExerciceModelisationSinusoide}
       genererLibre={genererExercice56gen39Libre}
@@ -651,6 +652,7 @@ export function App56gen39() {
       genererLibreNouvelle={genererModelisation56Libre}
       rendreAncienne={(p) => <App56gen39Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen39", titre: "Modéliser une fonction sinusoïdale en contexte", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_56GEN39_APPLI }}
+      voie1={{ rendreEcran: rendreEcranModelisation56, definitionEcran: DEFINITION_56GEN39_ECRAN }}
     />
   );
 }

@@ -102,7 +102,7 @@ const numL = (e: ExerciceIrr) => polyL([e.d.a!, e.d.b!]);
 const denL = (e: ExerciceIrr) => polyL([e.d.c!, e.d.dd!]);
 
 /** Racines du radicande (ou zéros du numérateur et du dénominateur), triées. */
-function racines(e: ExerciceIrr): number[] {
+export function racines(e: ExerciceIrr): number[] {
   const d = e.d;
   if (e.forme === "deuxRacines") return [-d.a!, d.a!];
   if (e.forme === "affineRacine") return [0, -d.q! / d.p!].sort((x, y) => x - y);
@@ -110,7 +110,7 @@ function racines(e: ExerciceIrr): number[] {
   return [-d.b! / d.a!, -d.dd! / d.c!].sort((x, y) => x - y);
 }
 
-function domaine(e: ExerciceIrr): Ensemble {
+export function domaine(e: ExerciceIrr): Ensemble {
   const d = e.d;
   const [r1, r2] = racines(e) as [number, number];
   if (e.forme === "racineQuotient") {

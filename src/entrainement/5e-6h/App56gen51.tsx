@@ -39,6 +39,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { cibleCE5gen1 } from "../5e-4h/ui5e/retoursFonctions1";
 import { RenduFragments } from "../4e/components/RenduFragments";
+import { rendreEcranIrr } from "./generateurs56/domaineDefinition/ecransIrr56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -371,6 +372,7 @@ export function App56gen51() {
       genererLibreNouvelle={genererIrr}
       rendreAncienne={(p) => <App56gen51Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen51", titre: "Domaine de définition", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_IRR }}
+      voie1={{ rendreEcran: rendreEcranIrr }}
     />
   );
 }

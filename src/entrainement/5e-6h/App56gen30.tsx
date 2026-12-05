@@ -44,6 +44,7 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { rendreEcranDegres } from "./generateurs56/arcsSecteurs/ecransDegres56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -300,6 +301,7 @@ export function App56gen30() {
       genererLibreNouvelle={() => (Math.random() < 0.5 ? genererDegres() : genererPartage())}
       rendreAncienne={(p) => <App56gen30Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen30", titre: "Arcs et secteurs", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_DEGRES }}
+      voie1={{ rendreEcran: rendreEcranDegres }}
     />
   );
 }

@@ -6,6 +6,7 @@ import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrige
 import { div, mul, neg, piLatex, rat, ratLatex, val, type Rat } from "../../../5e-4h/moteur5e/trigExact";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
 import { choisir56, estDecimaleSeule, lireT56, statutT56 } from "../communTrigo56";
+import { correctionScindee } from "../../commun56/scissionEcrans56";
 
 /**
  * 56gen34, variante AJOUTÉE EN FIN de catalogue « Expressions du manuel » (manuel 5e (6h), synthèse 8,
@@ -310,3 +311,63 @@ export function phiValide(e: ExerciceManuel): boolean {
   const v = val(e.phi);
   return v !== 0 && v > -1 && v <= 1 && Math.abs(valNP(Phi(e)) + valPhi(e) / valOmega(e)) < 1e-9 && Number.isFinite(val(mul(e.phi, rat(1))));
 }
+
+// --- Écrans « voie 1 » (lot 1 du 05/12/2026, `.claude/rules/saisie-reponses.md`) ----------------------------------
+// La copie de 5gen8 demande UN paramètre par écran (« Amplitude = », « ω = », « φ = », « b = ») : la phase « forme »
+// (A, ω, φ, b) est scindée en quatre écrans POUR L'ÉCRAN seulement. Le papier garde `DEFINITION_MANUEL` (mêmes
+// étapes, même barème, mêmes consignes) ; vérification, aides et corrigé viennent des mêmes fonctions.
+
+export const APPROCHEE_EXACTE_MANUEL = "C'est une valeur approchée : on demande la valeur exacte (fraction, π ou racine carrée, par exemple 5pi/7 ou −sqrt(7)). Cette saisie ne compte pas comme une tentative.";
+export type PhaseManuelEcran = "formeA" | "formeOmega" | "formePhi" | "formeB" | Exclude<PhaseManuel, "forme">;
+const SOUS_FORME = ["formeA", "formeOmega", "formePhi", "formeB"] as const;
+const indexForme = (p: PhaseManuelEcran) => SOUS_FORME.indexOf(p as (typeof SOUS_FORME)[number]);
+const origine = (p: PhaseManuelEcran): PhaseManuel => (indexForme(p) >= 0 ? "forme" : (p as PhaseManuel));
+
+/** Valeurs à transmettre à la définition d'origine pour l'écran `p` (les autres paramètres laissés vides). */
+function versForme(p: PhaseManuelEcran, v: string[]): string[] {
+  const i = indexForme(p);
+  return i < 0 ? v : SOUS_FORME.map((_, j) => (j === i ? (v[0] ?? "") : ""));
+}
+
+export const DEFINITION_MANUEL_ECRAN: DefinitionEcrans<ExerciceManuel, PhaseManuelEcran> = {
+  phases: () => [...SOUS_FORME, "amplitude", "periode", "frequence", "decalage"],
+  estChoix: () => false,
+  mode: (e, p) => {
+    const i = indexForme(p);
+    const m = mode(e, origine(p));
+    return i >= 0 && m.type === "champs" ? { type: "champs", champs: [m.champs[i]] } : m;
+  },
+  libelle: (e, p) => (indexForme(p) >= 0 ? ["Coefficient A", "Pulsation ω", "Déphasage φ", "Décalage vertical b"][indexForme(p)] : DEFINITION_MANUEL.libelle(e, origine(p))),
+  consigneGenerale,
+  consigne: (e, p) => consigne(e, origine(p)),
+  approchee: (e, p, v) => {
+    const i = indexForme(p);
+    if (i < 0) return approchee(e, origine(p), v);
+    const c = cibles(e, "forme")[i];
+    if (!estDecimaleSeule(v[0] ?? "")) return null;
+    const x = lireT56(v[0]);
+    return x !== null && Math.abs(x - c) > 1e-9 && Math.abs(x - c) < 0.01 * Math.max(1, Math.abs(c)) ? APPROCHEE_EXACTE_MANUEL : null;
+  },
+  aide1: (e, p) => aide1(e, origine(p)),
+  aide2: (e, p) => aide2(e, origine(p)),
+  diagnostiquer: (e, p, v) => {
+    const i = indexForme(p);
+    return i < 0 ? diagnostiquer(e, origine(p), v) : [statutT56(v[0] ?? "", cibles(e, "forme")[i])];
+  },
+  piege: (e, p, v) => {
+    const i = indexForme(p);
+    if (i < 0) return piegeManuel(e, origine(p), v);
+    if (i === 1) return null;
+    if (i === 3) return null;
+    // A (i = 0) : signe ; φ (i = 2) : argument non développé — même texte que l'écran regroupé.
+    return piegeManuel(e, "forme", i === 0 ? versForme(p, v) : ["", "", v[0] ?? "", ""]);
+  },
+  messageIllisible: (e, p) => DEFINITION_MANUEL.messageIllisible(e, origine(p)),
+  reponseAttendue: (e, p) => {
+    const i = indexForme(p);
+    if (i < 0) return reponseAttendue(e, origine(p));
+    return [[l(`A=${aL(e)}`)], [l(`\\omega=${npL(e.omega)}`)], [l(`\\varphi=${piLatex(e.phi)}`)], [l(`b=${e.b}`)]][i];
+  },
+  recap: (e, p) => DEFINITION_MANUEL_ECRAN.reponseAttendue(e, p),
+  correction: (e) => correctionScindee(correction(e), [4, 1, 1, 1, 1]),
+};

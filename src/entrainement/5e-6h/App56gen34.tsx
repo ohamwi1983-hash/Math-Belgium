@@ -33,6 +33,9 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeParametresSinusoide, LETTRE_SINUSOIDE } from "./generateurs56/parametresSinusoide/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { rendreEcranManuel } from "./generateurs56/parametresSinusoide/ecransManuel56";
+import { DEFINITION_MANUEL_ECRAN } from "./generateurs56/parametresSinusoide/manuel56";
+import type { PhaseManuelEcran } from "./generateurs56/parametresSinusoide/manuel56";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -259,7 +262,7 @@ export function variante56gen34(id: string): ExerciceParametresSinusoide | Exerc
 
 export function App56gen34() {
   return (
-    <AppMixte56<ExerciceParametresSinusoide, ExerciceManuel, PhaseManuel>
+    <AppMixte56<ExerciceParametresSinusoide, ExerciceManuel, PhaseManuel, PhaseManuelEcran>
       catalogue={CATALOGUE_56GEN34}
       genererLibreAdaptateur={genererExerciceParametresSinusoide}
       genererLibre={genererExercice56gen34Libre}
@@ -268,6 +271,7 @@ export function App56gen34() {
       genererLibreNouvelle={() => genererManuel()}
       rendreAncienne={(p) => <App56gen34Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen34", titre: "Paramètres d'une fonction sinusoïdale", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_MANUEL }}
+      voie1={{ rendreEcran: rendreEcranManuel, definitionEcran: DEFINITION_MANUEL_ECRAN }}
     />
   );
 }
