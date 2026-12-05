@@ -98,7 +98,7 @@ export function consigne(e: E, phase: PhaseDomaineParImage): Frag[] {
   }
 }
 
-export const MODE_ENSEMBLE: ModeEcran = { type: "intervalles", variable: "x", placeholders: ["ex. : −inf", "ex. : 3/2"], vide: true };
+export const MODE_ENSEMBLE: ModeEcran = { type: "intervalles", variable: "x", placeholders: ["ex : −inf", "ex : 3/2"], vide: true };
 
 // ============================================================================
 // Aides (deux niveaux, jamais la réponse).

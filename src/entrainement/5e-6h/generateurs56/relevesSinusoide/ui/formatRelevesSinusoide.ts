@@ -162,27 +162,27 @@ export function champs(e: E, phase: PhaseReleves): ChampEcran[] {
   switch (phase) {
     case "lecture":
       return [
-        { label: "max", labelLatex: "\\max =", unite: u, placeholder: e.variante === "juneau" ? "ex. : 15,5" : "ex. : 4,6" },
-        { label: "min", labelLatex: "\\min =", unite: u, placeholder: "ex. : 0,8" },
-        { label: "T", labelLatex: "T =", unite: uniteLongue(e), placeholder: "ex. : 12,4" },
+        { label: "max", labelLatex: "\\max =", unite: u, placeholder: e.variante === "juneau" ? "ex : 15,5" : "ex : 4,6" },
+        { label: "min", labelLatex: "\\min =", unite: u, placeholder: "ex : 0,8" },
+        { label: "T", labelLatex: "T =", unite: uniteLongue(e), placeholder: "ex : 12,4" },
       ];
     case "parametres":
       return [
-        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex. : 1,9" },
-        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex. : 2,7" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex. : 2π/12,4 ou 0,5067" },
+        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 1,9" },
+        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : 2,7" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : 2π/12,4 (ou 2pi/12,4) ou 0,5067" },
       ];
     case "phase":
       if (e.variante === "temp24h")
         return [
-          { label: "t max", labelLatex: "t_{\\max} =", unite: "h", placeholder: "ex. : 14" },
-          { label: "φ", labelLatex: "\\varphi =", placeholder: "ex. : −1,37" },
+          { label: "t max", labelLatex: "t_{\\max} =", unite: "h", placeholder: "ex : 14" },
+          { label: "φ", labelLatex: "\\varphi =", placeholder: "ex : −1,37" },
         ];
-      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex. : −1,37" }];
+      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex : −1,37" }];
     case "prevision":
-      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) =`, unite: u, placeholder: "ex. : 3,41" }];
+      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) =`, unite: u, placeholder: "ex : 3,41" }];
     case "ecart":
-      return [{ label: "écart", labelLatex: "\\text{écart} =", unite: u, placeholder: "ex. : −0,35" }];
+      return [{ label: "écart", labelLatex: "\\text{écart} =", unite: u, placeholder: "ex : −0,35" }];
   }
 }
 

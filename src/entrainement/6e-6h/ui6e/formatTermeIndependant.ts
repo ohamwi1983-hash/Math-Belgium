@@ -54,9 +54,15 @@ export function consigne(e: E, p: P): Frag[] {
   return [t("Donne le terme indépendant de "), l("x"), t(" (écris "), l("0"), t(" si aucun terme ne convient).")];
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « aucun » se choisit par un bouton, il ne s'écrit plus. */
+export function consigneEcran(e: E, p: P): Frag[] {
+  if (p === "k") return [t("Pour quelle valeur de "), l("k"), t(" cet exposant est-il nul ? Si aucun entier "), l("k"), t(" de "), l("0"), t(" à "), l(`${e.n}`), t(" ne convient, choisis « Aucun ».")];
+  return consigne(e, p);
+}
+
 export function champs(_e: E, p: P): ChampEcran[] {
   if (p === "exposant") return [{ label: "Exposant de x dans le terme général", placeholder: "expression en k" }];
-  if (p === "k") return [{ label: "Valeur de k", labelLatex: "k=", placeholder: "entier, ou « aucun »", raccourcis: [{ libelle: "aucun", texte: "aucun" }] }];
+  if (p === "k") return [{ label: "Valeur de k", labelLatex: "k=", placeholder: "entier", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun", existe: "Un entier k convient" } }];
   return [{ label: "Terme indépendant", placeholder: "nombre entier" }];
 }
 
@@ -93,6 +99,7 @@ export const DEFINITION_TI: DefinitionEcrans<E, P> = {
   libelle,
   consigneGenerale,
   consigne,
+  consigneEcran,
   approchee,
   aide1,
   aide2,

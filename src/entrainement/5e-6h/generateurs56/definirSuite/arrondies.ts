@@ -206,11 +206,11 @@ export const DEFINITION_ARRONDIES: DefinitionEcrans<ExerciceArrondies, PhaseArro
       return {
         type: "champs",
         champs: [
-          { label: `raison ${motRaison(e)}`, labelLatex: `${motRaison(e)}\\approx`, placeholder: "valeur approchée" },
-          { label: `u${e.rang}`, labelLatex: `u_{${e.rang}}\\approx`, placeholder: "estimation", unite: e.unite },
+          { label: `raison ${motRaison(e)}`, labelLatex: `${motRaison(e)}\\approx`, placeholder: "ex : 1,08" },
+          { label: `u${e.rang}`, labelLatex: `u_{${e.rang}}\\approx`, placeholder: "ex : 712,4", unite: e.unite },
         ],
       };
-    return { type: "champs", champs: [0, 1, 2, 3].map((i) => ({ label: p === "ecarts" ? `écart ${i + 1}` : `quotient ${i + 1}`, labelLatex: p === "ecarts" ? `u_{${i + 2}}-u_{${i + 1}}=` : `\\dfrac{u_{${i + 2}}}{u_{${i + 1}}}\\approx`, placeholder: "nombre" })) };
+    return { type: "champs", champs: [0, 1, 2, 3].map((i) => ({ label: p === "ecarts" ? `écart ${i + 1}` : `quotient ${i + 1}`, labelLatex: p === "ecarts" ? `u_{${i + 2}}-u_{${i + 1}}=` : `\\dfrac{u_{${i + 2}}}{u_{${i + 1}}}\\approx`, placeholder: "ex : 3,25" })) };
   },
   libelle: (_e, p) => ({ ecarts: "Écarts successifs", quotients: "Quotients successifs", nature: "Nature approchée", prevision: "Raison et estimation" })[p],
   consigneGenerale,
@@ -234,7 +234,7 @@ export const DEFINITION_ARRONDIES: DefinitionEcrans<ExerciceArrondies, PhaseArro
           : { texte: [t(`Prends pour ${motRaison(e)} une valeur proche des ${e.nature === "geometrique" ? "quotients" : "écarts"} trouvés, puis prolonge ${e.rang - 5} fois depuis `), l(`u_5=${vL(e, e.valeurs[4])}`), t(".")] },
   diagnostiquer,
   piege: piegeArrondies,
-  messageIllisible: () => "Écris un nombre décimal (avec une virgule). Cette saisie ne compte pas comme une tentative.",
+  messageIllisible: () => "Nombre non reconnu : écris un nombre décimal, par exemple 1,08 (virgule ou point). Cette saisie ne compte pas comme une tentative.",
   reponseAttendue,
   recap: (e, p) => reponseAttendue(e, p),
   piegeChoixRevele: true,

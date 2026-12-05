@@ -137,7 +137,7 @@ export function aidesEcran(e: E, ecran: number): Fragments[] {
 }
 
 export function aideSaisie(): string {
-  return "Écris des valeurs exactes, par exemple 3π/2, −π/8 ou 1/2 (bouton π ou « pi »).";
+  return "Écris des valeurs exactes, par exemple 3π/2 (ou 3pi/2), −π/8 ou 1/2.";
 }
 
 // ---------------------------------------------------------------------------------------------

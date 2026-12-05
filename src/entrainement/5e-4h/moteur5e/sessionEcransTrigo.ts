@@ -85,3 +85,12 @@ export function soumettreEcran<E, P extends string>(def: DefinitionEcrans<E, P>,
   }
   return { ...etat, etapeCourante: demarrerEtapeTentatives(), niveauAide: 0, phase: phases[i + 1], revelesPartiels, derniereTransitionRevelee: revele };
 }
+
+/** Choix fermé faux À L'INTÉRIEUR d'un écran de champ (mode `existence` du socle : « N'existe pas / Existe ») :
+ * l'écran se clôt tout de suite, réponse révélée — la même saisie fausse est transmise jusqu'à la clôture (le
+ * moteur compte trois tentatives sur un champ), comme `cloreSurChoix` de `5e-6h/commun56/AppVoie156.tsx`. */
+export function cloreEcran<E, P extends string>(def: DefinitionEcrans<E, P>, etat: EtatSessionEcrans<E, P>, valeurs: string[]): EtatSessionEcrans<E, P> {
+  let s = soumettreEcran(def, etat, valeurs);
+  for (let k = 0; k < 10 && s.phase === etat.phase && !s.terminee && s.exerciceCourant === etat.exerciceCourant; k++) s = soumettreEcran(def, s, valeurs);
+  return s;
+}

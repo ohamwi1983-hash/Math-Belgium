@@ -5,12 +5,12 @@ import { PiedEcranFonctions } from "../../5e-4h/components5e/PiedEcranFonctions"
 import type { ChampSaisieLimites } from "../../5e-4h/components5e/EcranSaisieLimites";
 import { EcranChoixLimites, EcranSaisieLimites } from "../../5e-4h/components5e/EcranSaisieLimites";
 import type { Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
-import { encoderLigne, VALEUR_VIDE } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { guideVersLignes, guideVersTexte, nombreVersTexte } from "../../5e-4h/ui5e/ensembleGuideTexte";
 import type { ContexteVoie1 } from "./AppVoie156";
 import { RenduFragments } from "../../4e/components/RenduFragments";
 import { MessageRetour } from "../../4e/components/RetourSaisie";
 import { EnsembleReelGuideBuilder } from "../../5e-4h/components5e/EnsembleReelGuideBuilder";
-import type { EnsembleReelGuide } from "../../5e-4h/core5e/domaineDefinition.types";
+
 import { AidesTrig } from "../../5e-4h/components5e/RetourSaisieTrig";
 import { BoutonAide } from "../../5e-4h/components5e/BoutonAide";
 import { Katex } from "../../5e-4h/components/Katex";
@@ -161,40 +161,8 @@ export function optionsDe<E, P extends string>(ctx: ContexteVoie1<E, P>): { id: 
   return m.type === "choix" ? m.options.map((o) => ({ id: o.id, fragments: fr(o.fragments) })) : [];
 }
 
-/** Ensemble construit par `EnsembleReelGuideBuilder` → texte lu par `lireEnsemble` (« ℝ », « ℝ ∖ {a ; b} »,
- * « ]−∞ ; a] ∪ [b ; +∞[ », « ∅ ») : la définition de la famille juge ce texte, comme avant. */
-export function guideVersTexte(g: EnsembleReelGuide): string {
-  if (g.forme === "reel") return "ℝ";
-  if (g.forme === "prive_points") return `ℝ ∖ {${g.points.map(nombreVersTexte).join(" ; ")}}`;
-  if (g.morceaux.length === 0) return "∅";
-  return g.morceaux
-    .map((m) => `${m.infInclus && m.inf !== null ? "[" : "]"}${m.inf === null ? "-∞" : nombreVersTexte(m.inf)} ; ${m.sup === null ? "+∞" : nombreVersTexte(m.sup)}${m.supInclus && m.sup !== null ? "]" : "["}`)
-    .join(" ∪ ");
-}
-
-/** Borne lue par le constructeur (entier, décimal ou fraction a/b) → écriture exacte « a/b » (les lecteurs
- * rationnels des familles comparent des fractions exactes). */
-export function nombreVersTexte(x: number): string {
-  if (Number.isInteger(x)) return String(x);
-  for (let d = 2; d <= 10000; d++) {
-    const n = Math.round(x * d);
-    if (Math.abs(n / d - x) < 1e-12 * Math.max(1, Math.abs(x))) return `${n}/${d}`;
-  }
-  return String(x);
-}
-
-/** Ensemble construit → lignes d'intervalles encodées (mode « intervalles » du socle, lecture `lireEnsembleSaisi`). */
-export function guideVersLignes(g: EnsembleReelGuide): string[] {
-  const ligne = (o: "[" | "]", a: string, b: string, f: "[" | "]") => encoderLigne({ ouvrant: o, gauche: a, droite: b, fermant: f });
-  if (g.forme === "reel") return [ligne("]", "-inf", "+inf", "[")];
-  if (g.forme === "prive_points") {
-    const pts = [...g.points].sort((a, b) => a - b).map(nombreVersTexte);
-    const bornes = ["-inf", ...pts, "+inf"];
-    return bornes.slice(0, -1).map((a, i) => ligne("]", a, bornes[i + 1], "["));
-  }
-  if (g.morceaux.length === 0) return [VALEUR_VIDE];
-  return g.morceaux.map((m) => ligne(m.infInclus && m.inf !== null ? "[" : "]", m.inf === null ? "-inf" : nombreVersTexte(m.inf), m.sup === null ? "+inf" : nombreVersTexte(m.sup), m.supInclus && m.sup !== null ? "]" : "["));
-}
+/** Conversions d'un ensemble construit (partagées avec le mode « ensemble » du socle, lot 2). */
+export { guideVersLignes, guideVersTexte, nombreVersTexte };
 
 /** Domaine construit avec `EnsembleReelGuideBuilder` (« ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », [« ∅ (vide) »]),
  * comme l'écran du domaine des copies de 5gen1 et 5gen3 (`EtapeDomfDomaineDefinition`, `EtapeDomaineComposerFonctions`). */

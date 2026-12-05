@@ -87,21 +87,21 @@ export function champs(_e: E, phase: PhaseDouziemes): ChampEcran[] {
   switch (phase) {
     case "duree":
       return [
-        { label: "durée de la marée", labelLatex: "\\text{durée}=", unite: "min", placeholder: "ex. : 372 ou 6 h 12" },
-        { label: "heure-marée", labelLatex: "\\text{heure-marée}=", unite: "min", placeholder: "ex. : 62" },
+        { label: "durée de la marée", labelLatex: "\\text{durée}=", unite: "min", placeholder: "ex : 391 ou 6 h 31" },
+        { label: "heure-marée", labelLatex: "\\text{heure-marée}=", unite: "min", placeholder: "ex : 62" },
       ];
     case "marnage":
       return [
-        { label: "marnage", labelLatex: "\\text{marnage}=", unite: "m", placeholder: "ex. : 9,12" },
-        { label: "fraction du marnage", labelLatex: "\\text{fraction}=", placeholder: "ex. : 3/12" },
+        { label: "marnage", labelLatex: "\\text{marnage}=", unite: "m", placeholder: "ex : 9,12" },
+        { label: "fraction du marnage", labelLatex: "\\text{fraction}=", placeholder: "ex : 3/12" },
       ];
     case "hauteur":
       return [
-        { label: "heure", labelLatex: "\\text{heure}=", placeholder: "ex. : 8 h 59" },
-        { label: "hauteur d'eau", labelLatex: "\\text{hauteur}=", unite: "m", placeholder: "ex. : 4,53" },
+        { label: "heure", labelLatex: "\\text{heure}=", placeholder: "ex : 8 h 59 ou 8:59" },
+        { label: "hauteur d'eau", labelLatex: "\\text{hauteur}=", unite: "m", placeholder: "ex : 4,53" },
       ];
     case "modele":
-      return [{ label: "hauteur selon le modèle", labelLatex: `h(${e0(_e)})=`, unite: "m", placeholder: "ex. : 4,38" }];
+      return [{ label: "hauteur selon le modèle", labelLatex: `h(${e0(_e)})=`, unite: "m", placeholder: "ex : 4,38" }];
   }
 }
 const e0 = (e: E) => `${e.k * heureMaree(e)}`;
@@ -142,10 +142,10 @@ export function aide2(e: E, phase: PhaseDouziemes): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseDouziemes): string {
-  if (phase === "duree") return "Durée non reconnue : écris un nombre de minutes (372) ou une durée comme 6 h 12. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "hauteur") return "Saisie non reconnue : écris l'heure comme 8 h 59 (ou 8:59) et la hauteur comme 4,53. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "marnage") return "Saisie non reconnue : écris le marnage comme 9,12 et la fraction comme 3/12 ou 1/4. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris une hauteur comme 4,38. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "duree") return "Durée non reconnue : écris un nombre de minutes ou une durée, par exemple 372 ou 6 h 12. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "hauteur") return "Heure ou hauteur non reconnue : écris l'heure, par exemple 8 h 59 (ou 8:59), et la hauteur, par exemple 4,53. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "marnage") return "Nombre non reconnu : écris le marnage, par exemple 9,12, et la fraction, par exemple 3/12 ou 1/4. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris une hauteur, par exemple 4,38. Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------

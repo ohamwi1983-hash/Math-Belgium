@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { Borne, ExerciceSW } from "../index";
@@ -75,15 +76,11 @@ function optionsConclusion(e: E): OptionEcran[] {
   ];
 }
 
-const RACCOURCIS = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-];
 
 export function mode(e: E, p: P): ModeEcran {
   if (p === "encadrement") return { type: "choix", options: e.options.map((o) => ({ id: o.id, fragments: [lx(encadrementL(o))] })) };
   if (p === "conclusion") return { type: "choix", options: optionsConclusion(e) };
-  const champ = (nom: string): ChampEcran => ({ label: `Limite de ${nom}`, labelLatex: `${limL(e)}${nom}(x)=`, placeholder: "un nombre, +∞ ou −∞", raccourcis: RACCOURCIS });
+  const champ = (nom: string): ChampEcran => ({ label: `Limite de ${nom}`, labelLatex: `${limL(e)}${nom}(x)=`, placeholder: "ex : 2,5", saisie: { type: "limite" } });
   return { type: "champs", champs: [champ("g"), champ("h")] };
 }
 
@@ -138,8 +135,8 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (estChoix(e, p)) return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre (entier, fraction ou décimal à virgule), +∞ ou −∞ dans chaque case. Cette saisie ne compte pas comme une tentative.";
+  if (estChoix(e, p)) return "";
+  return MESSAGES_56.limite;
 }
 
 /* --- réponses -------------------------------------------------------------------------------- */

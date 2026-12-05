@@ -5,6 +5,7 @@ import type { DefinitionEcrans, Frag } from "../ui5e/ecransTrigo.types";
 import { decoderLigne, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
 import {
   activerAideEcran,
+  cloreEcran,
   demarrerSessionEcrans,
   niveauAideMaxEcran,
   soumettreEcran,
@@ -62,6 +63,8 @@ interface TransitionEnAttente<E, P extends string> {
   revele: boolean;
   /** Dernière saisie (choix fermé faux : message ciblé avec la réponse, `piegeChoixRevele`). */
   valeurs: string[];
+  /** Choix « N'existe pas / Existe » faux dans un écran de champ (mode `existence`) : écran clos tout de suite. */
+  choixFaux?: boolean;
 }
 
 /** « Ce qu'on sait déjà » : valeurs CONFIRMÉES des écrans clos (jamais la saisie de l'élève). */
@@ -89,6 +92,7 @@ function texteSaisie<E, P extends string>(def: DefinitionEcrans<E, P>, e: E, pha
     const o = mode.options.find((x) => x.id === valeurs[0]);
     return o ? <Fragments fragments={o.fragments} /> : valeurs[0];
   }
+  if (mode.type === "ensemble") return valeurs[0];
   if (mode.type === "intervalles") {
     if (valeurs.length === 1 && valeurs[0] === VALEUR_VIDE) return "∅";
     return valeurs
@@ -154,7 +158,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
     setCompteur((c) => c + 1);
   }
 
-  function terminerEtape(nouvel: EtatSessionEcrans<E, P>, valeurs: string[]) {
+  function terminerEtape(nouvel: EtatSessionEcrans<E, P>, valeurs: string[], choixFaux = false) {
     const transition = nouvel.phase !== etat.phase || nouvel.terminee !== etat.terminee || nouvel.exerciceCourant !== etat.exerciceCourant;
     if (!transition) {
       setEtat(nouvel);
@@ -172,7 +176,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
         reponseAttendue: revele ? <ReponseAttendue fragments={def.reponseAttendue(e, phase)} /> : undefined,
       },
     ]);
-    setEnAttente({ etatSuivant: nouvel, revele, valeurs });
+    setEnAttente({ etatSuivant: nouvel, revele, valeurs, choixFaux });
   }
 
   function suivant() {
@@ -207,6 +211,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
         labelSuivant: enAttente.etatSuivant.terminee ? "Nouvel exercice" : "Écran suivant",
         onSuivant: suivant,
         corrigeDetaille: corrigeDetailleEcranCourant(),
+        ...(enAttente.choixFaux && enAttente.revele ? { messageRevele: "Ce n'était pas le bon choix (une seule tentative sur un choix fermé)." } : {}),
         ...(choix && enAttente.revele
           ? { messageRevele: `Ce n'était pas le bon choix (une seule tentative sur un choix fermé).${def.explicationChoix ? ` ${def.explicationChoix(e, phase)}` : ""}` }
           : {}),
@@ -263,7 +268,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
           key={`${compteur}-${phase}`}
           consigneGenerale={def.consigneGenerale(e)}
           blocDonnees={blocDonnees}
-          consigneEcran={def.consigne(e, phase)}
+          consigneEcran={def.consigneEcran ? def.consigneEcran(e, phase) : def.consigne(e, phase)}
           mode={def.mode(e, phase)}
           aide1={def.aide1(e, phase)}
           aide2={def.aide2(e, phase)}
@@ -281,7 +286,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
           bonneOption={choix && def.bonneOption ? def.bonneOption(e, phase) : undefined}
           apercuEnonce={def.apercuEnonce ? def.apercuEnonce(e) : undefined}
           figureToujoursVisible={config.figureToujoursVisible && figure ? <FigureSvg svg={figure} largeurMax={config.largeurFigure} /> : undefined}
-          onValider={(v) => terminerEtape(soumettreEcran(def, etat, v), v)}
+          onValider={(v, clore) => terminerEtape(clore ? cloreEcran(def, etat, v) : soumettreEcran(def, etat, v), v, clore)}
         />
       </main>
       {ficheOuverte !== null && historique[ficheOuverte] && <FicheReponseEcran entree={historique[ficheOuverte]} onFermer={() => setFicheOuverte(null)} />}

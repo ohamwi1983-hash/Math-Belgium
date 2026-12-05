@@ -10,7 +10,7 @@ import type { ExerciceInscrit, PhaseInscrit } from "./inscrit56";
  * `MESSAGES_ILLISIBLE_TRIG` de la copie.
  */
 
-const EX = "ex : 7π/11";
+const EX = "ex : 7π/11 ou 7pi/11";
 
 export function rendreEcranInscrit(ctx: ContexteVoie1<ExerciceInscrit, PhaseInscrit>) {
   const { exercice: e, phase: p } = ctx;

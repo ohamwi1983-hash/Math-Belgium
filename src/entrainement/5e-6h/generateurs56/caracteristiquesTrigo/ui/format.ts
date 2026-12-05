@@ -1,6 +1,7 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
-import { apercuEnsemble, RACCOURCIS_ENSEMBLE } from "../../../../5e-4h/moteur5e/ensemblesReels";
+
 import { familleL, npL, q, qL } from "../../communTrigo56/outilsTrigo56";
 import type { NombrePi, Q } from "../../communTrigo56/outilsTrigo56";
 import type { ExerciceCT, ExerciceSinusoide, ExerciceTangente } from "../index";
@@ -197,16 +198,16 @@ export function mode(e: E, p: P): ModeEcran {
       return { type: "choix", options: optionsDomaine(e) };
     case "image":
       return e.variante === "sinusoide"
-        ? { type: "champs", champs: [{ label: "Ensemble image", labelLatex: "\\text{im}\\,f=", placeholder: "ex. : [−2 ; 4]", apercuLatex: apercuEnsemble, raccourcis: RACCOURCIS_ENSEMBLE }] }
+        ? { type: "ensemble", prefixApercu: "\\text{im}\\,f=" }
         : { type: "choix", options: OPTIONS_IMAGE };
     case "racines":
       return { type: "choix", options: optionsRacines(e) };
     case "amplitude":
-      return e.variante === "sinusoide" ? { type: "champs", champs: [{ label: "Amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex. : 5/2" }] } : { type: "choix", options: optionsAmplitude(e) };
+      return e.variante === "sinusoide" ? { type: "champs", champs: [{ label: "Amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex : 5/2" }] } : { type: "choix", options: optionsAmplitude(e) };
     case "asymptotes":
       return { type: "choix", options: optionsAsymptotes(e) };
     case "periode":
-      return { type: "champs", champs: [{ label: "Période", labelLatex: "T=", placeholder: "ex. : 2π/3", raccourcis: [{ libelle: "π", texte: "π" }] }] };
+      return { type: "champs", champs: [{ label: "Période", labelLatex: "T=", placeholder: "ex : 2π/7 ou 2pi/7" }] };
   }
 }
 
@@ -271,10 +272,10 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, p: P): string {
-  if (p === "periode") return "Écris un nombre exact, avec π si besoin (par exemple 2π/3 ou 4). Cette saisie ne compte pas comme une tentative.";
-  if (p === "amplitude") return "Écris un nombre, par exemple 3 ou 1/2. Cette saisie ne compte pas comme une tentative.";
-  if (p === "image") return "Écris un intervalle avec des crochets, par exemple [−2 ; 4]. Cette saisie ne compte pas comme une tentative.";
-  return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+  if (p === "periode") return MESSAGES_56.valeurExacte;
+  if (p === "amplitude") return MESSAGES_56.nombre;
+  if (p === "image") return "Ensemble non reconnu : construis l'intervalle avec les boutons, par exemple [−2 ; 4]. Cette saisie ne compte pas comme une tentative.";
+  return "";
 }
 
 /* --- réponses ------------------------------------------------------------------------------- */

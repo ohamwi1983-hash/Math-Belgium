@@ -186,9 +186,9 @@ export function aidesEcran(e: E, ecran: number): Fragments[] {
 }
 
 export function aideSaisie(ecran: number): string {
-  if (ecran === 0) return "Écris l'angle exact en radians, par exemple 5π/6 (bouton π ou « pi »).";
-  if (ecran === 2) return "Écris des valeurs exactes, par exemple −√3/2 ou 1/2 (boutons √ et π).";
-  return "Écris une valeur exacte, par exemple −√3/3, ou utilise le bouton « n'existe pas ».";
+  if (ecran === 0) return "Écris l'angle exact en radians, par exemple 5π/6 ou 5pi/6.";
+  if (ecran === 2) return "Écris des valeurs exactes, par exemple −√3/2 (ou -sqrt(3)/2) ou 1/2.";
+  return "Choisis « N'existe pas » ou « Existe » ; puis écris la valeur exacte, par exemple −√3/3 (ou -sqrt(3)/3).";
 }
 
 // ---------------------------------------------------------------------------------------------

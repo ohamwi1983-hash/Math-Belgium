@@ -114,28 +114,28 @@ export function consigne(e: E, p: P): Frag[] {
 export function champs(e: E, p: P): ChampEcran[] {
   switch (p) {
     case "tauxMensuel":
-      return [{ label: "taux mensuel", labelLatex: `${IM}=`, unite: "%", placeholder: "ex. : 0,286" }];
+      return [{ label: "taux mensuel", labelLatex: `${IM}=`, unite: "%", placeholder: "ex : 0,286" }];
     case "mensualite":
-      return [{ label: "mensualité", labelLatex: "m=", unite: "€", placeholder: "ex. : 861,67" }];
+      return [{ label: "mensualité", labelLatex: "m=", unite: "€", placeholder: "ex : 861,67" }];
     case "capital":
-      return [{ label: "montant empruntable", labelLatex: "C=", unite: "€", placeholder: "ex. : 4 517,32" }];
+      return [{ label: "montant empruntable", labelLatex: "C=", unite: "€", placeholder: "ex : 4 517,32" }];
     case "cout":
-      return [{ label: "coût du crédit", labelLatex: "", unite: "€", placeholder: "ex. : 340,04" }];
+      return [{ label: "coût du crédit", labelLatex: "\\text{coût}=", unite: "€", placeholder: "ex : 340,04" }];
     case "ligne1":
     case "ligne2":
       return [
-        { label: "intérêts", labelLatex: "I=", unite: "€", placeholder: "ex. : 4,98" },
-        { label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex. : 70,02" },
-        { label: "capital restant dû", labelLatex: "R=", unite: "€", placeholder: "ex. : 1 669,98" },
+        { label: "intérêts", labelLatex: "I=", unite: "€", placeholder: "ex : 4,98" },
+        { label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex : 70,02" },
+        { label: "capital restant dû", labelLatex: "R=", unite: "€", placeholder: "ex : 1 669,98" },
       ];
     case "amortissement":
-      return [{ label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex. : 200" }];
+      return [{ label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex : 200" }];
     case "interet1":
-      return [{ label: "intérêt du premier mois", labelLatex: "I_1=", unite: "€", placeholder: "ex. : 48" }];
+      return [{ label: "intérêt du premier mois", labelLatex: "I_1=", unite: "€", placeholder: "ex : 48" }];
     case "mensualiteK":
-      return [{ label: "mensualité", labelLatex: `m_{${e.rang}}=`, unite: "€", placeholder: "ex. : 230,40" }];
+      return [{ label: "mensualité", labelLatex: `m_{${e.rang}}=`, unite: "€", placeholder: "ex : 230,40" }];
     case "totalInterets":
-      return [{ label: "total des intérêts", labelLatex: "", unite: "€", placeholder: "ex. : 1 464" }];
+      return [{ label: "total des intérêts", labelLatex: "\\text{total des intérêts}=", unite: "€", placeholder: "ex : 1 464" }];
     default:
       return [];
   }

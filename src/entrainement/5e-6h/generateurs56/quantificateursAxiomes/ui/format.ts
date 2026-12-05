@@ -102,7 +102,7 @@ export function aide2(e: E, p: P): AideEcran {
 }
 
 export function messageIllisible(): string {
-  return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+  return "";
 }
 
 export function reponse(e: E, p: P): Frag[] {

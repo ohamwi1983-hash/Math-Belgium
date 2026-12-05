@@ -259,48 +259,48 @@ function champs(e: E, p: Phase56): ChampEcran[] {
   switch (p) {
     case "parametres":
       return [
-        { label: "A", labelLatex: "A =", placeholder: "ex. : 7" },
-        { label: "b", labelLatex: "b =", placeholder: "ex. : 3" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex. : π/12 ou 0,26" },
+        { label: "A", labelLatex: "A =", placeholder: "ex : 7" },
+        { label: "b", labelLatex: "b =", placeholder: "ex : 3" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : π/12 (ou pi/12) ou 0,26" },
       ];
     case "phi":
-      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex. : π/6 ou −1,05" }];
+      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex : π/6 (ou pi/6) ou −1,05" }];
     case "valeur":
-      return [{ label: "valeur", labelLatex: `f(${e.t1}) =`, placeholder: "ex. : 4,27" }];
+      return [{ label: "valeur", labelLatex: `f(${e.t1}) =`, placeholder: "ex : 4,27" }];
     case "lecture":
       return [
-        { label: "durée d'un tour", labelLatex: "T =", unite: "s", placeholder: "ex. : 60" },
-        { label: "hauteur maximale", labelLatex: "h_{\\max} =", unite: "m", placeholder: "ex. : 25" },
+        { label: "durée d'un tour", labelLatex: "T =", unite: "s", placeholder: "ex : 60" },
+        { label: "hauteur maximale", labelLatex: "h_{\\max} =", unite: "m", placeholder: "ex : 25" },
       ];
     case "tmax":
-      return [{ label: "instant", labelLatex: "t =", unite: "s", placeholder: "ex. : 30" }];
+      return [{ label: "instant", labelLatex: "t =", unite: "s", placeholder: "ex : 30" }];
     case "reecrire":
       return [
-        { label: "A", labelLatex: "A =", placeholder: "ex. : 12" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex. : π/40" },
-        { label: "φ", labelLatex: "\\varphi =", placeholder: "ex. : π/3" },
-        { label: "b", labelLatex: "b =", placeholder: "ex. : 13" },
+        { label: "A", labelLatex: "A =", placeholder: "ex : 12" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : π/40 ou pi/40" },
+        { label: "φ", labelLatex: "\\varphi =", placeholder: "ex : π/3 ou pi/3" },
+        { label: "b", labelLatex: "b =", placeholder: "ex : 13" },
       ];
     case "caracteristiques":
       return [
-        { label: "décalage horizontal", labelLatex: "\\Phi =", unite: "s", placeholder: "ex. : 15" },
-        { label: "fréquence", labelLatex: "f =", unite: "Hz", placeholder: "ex. : 1/60 ou 0,0167" },
+        { label: "décalage horizontal", labelLatex: "\\Phi =", unite: "s", placeholder: "ex : 15" },
+        { label: "fréquence", labelLatex: "f =", unite: "Hz", placeholder: "ex : 1/60 ou 0,0167" },
       ];
     case "vitesse":
       return [
-        { label: "vitesse en degrés par seconde", labelLatex: "\\text{vitesse} =", unite: "°/s", placeholder: "ex. : 6" },
-        { label: "vitesse en radians par seconde", labelLatex: "\\omega =", unite: "rad/s", placeholder: "ex. : π/30" },
+        { label: "vitesse en degrés par seconde", labelLatex: "\\text{vitesse} =", unite: "°/s", placeholder: "ex : 6" },
+        { label: "vitesse en radians par seconde", labelLatex: "\\omega =", unite: "rad/s", placeholder: "ex : π/30 ou pi/30" },
       ];
     case "ab":
       return [
-        { label: "A", labelLatex: "A =", unite: "m", placeholder: "ex. : 15" },
-        { label: "b", labelLatex: "b =", unite: "m", placeholder: "ex. : 17,5" },
+        { label: "A", labelLatex: "A =", unite: "m", placeholder: "ex : 15" },
+        { label: "b", labelLatex: "b =", unite: "m", placeholder: "ex : 17,5" },
       ];
     case "tableau": {
       const [t1, t2] = e.instants!;
       return [
-        { label: `hauteur à ${t1} s`, labelLatex: `h(${t1}) =`, unite: "m", placeholder: "ex. : 21,4" },
-        { label: `hauteur à ${t2} s`, labelLatex: `h(${t2}) =`, unite: "m", placeholder: "ex. : 30,1" },
+        { label: `hauteur à ${t1} s`, labelLatex: `h(${t1}) =`, unite: "m", placeholder: "ex : 21,4" },
+        { label: `hauteur à ${t2} s`, labelLatex: `h(${t2}) =`, unite: "m", placeholder: "ex : 30,1" },
       ];
     }
   }

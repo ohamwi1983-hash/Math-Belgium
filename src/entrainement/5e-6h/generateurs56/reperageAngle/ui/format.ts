@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { figureCercle56 } from "../../communTrigo56/figureCercle56";
@@ -94,12 +95,12 @@ export function optionsDroite(e: E): OptionEcran[] {
 export function mode(e: E, p: P): ModeEcran {
   if (p === "droite") return { type: "choix", options: optionsDroite(e) };
   if (p === "quadrants") return { type: "choix", options: QUADRANTS_PAIRES.map((id) => ({ id, fragments: [tx(NOM_PAIRE[id])] })) };
-  if (p === "reference") return { type: "champs", champs: [{ label: "Angle de la calculatrice", labelLatex: "\\alpha\\approx", unite: "rad", placeholder: "ex. : 0,52" }] };
+  if (p === "reference") return { type: "champs", champs: [{ label: "Angle de la calculatrice", labelLatex: "\\alpha\\approx", unite: "rad", placeholder: "ex : 0,52" }] };
   return {
     type: "champs",
     champs: [
-      { label: "Première mesure", labelLatex: "\\theta_1\\approx", unite: "rad", placeholder: "ex. : 0,52" },
-      { label: "Deuxième mesure", labelLatex: "\\theta_2\\approx", unite: "rad", placeholder: "ex. : 2,62" },
+      { label: "Première mesure", labelLatex: "\\theta_1\\approx", unite: "rad", placeholder: "ex : 0,52" },
+      { label: "Deuxième mesure", labelLatex: "\\theta_2\\approx", unite: "rad", placeholder: "ex : 2,62" },
     ],
   };
 }
@@ -148,8 +149,8 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, p: P): string {
-  if (p === "droite" || p === "quadrants") return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre décimal à virgule (en radians), par exemple −2,35. Cette saisie ne compte pas comme une tentative.";
+  if (p === "droite" || p === "quadrants") return "";
+  return MESSAGES_56.angleRad;
 }
 
 export function reponse(e: E, p: P): Frag[] {

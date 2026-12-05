@@ -184,14 +184,14 @@ function consigne(e: ExerciceContexte56, p: PhaseContexte56): Frag[] {
 }
 
 const CHAMPS: Record<Exclude<PhaseContexte56, "verdict">, { label: string; labelLatex: string; unite: string; placeholder: string }> = {
-  hauteur: { label: "|PH|", labelLatex: "|PH|\\approx", unite: "m", placeholder: "ex. : 7,5" },
-  rayon: { label: "|OP|", labelLatex: "|OP|\\approx", unite: "m", placeholder: "ex. : 12,5" },
-  angle: { label: "angle POP'", labelLatex: "\\widehat{POP'}\\approx", unite: "°", placeholder: "ex. : 95,4" },
-  aire: { label: "aire", labelLatex: "\\mathcal{A}\\approx", unite: "m²", placeholder: "ex. : 120,5" },
-  rayonPlat: { label: "R", labelLatex: "R\\approx", unite: "cm", placeholder: "ex. : 17,25" },
-  anglePlat: { label: "angle au centre", labelLatex: "\\theta\\approx", unite: "°", placeholder: "ex. : 64,2" },
-  arc: { label: "arc", labelLatex: "s\\approx", unite: "cm", placeholder: "ex. : 30,1" },
-  perimetre: { label: "périmètre", labelLatex: "P\\approx", unite: "cm", placeholder: "ex. : 52,3" },
+  hauteur: { label: "|PH|", labelLatex: "|PH|\\approx", unite: "m", placeholder: "ex : 7,5" },
+  rayon: { label: "|OP|", labelLatex: "|OP|\\approx", unite: "m", placeholder: "ex : 12,5" },
+  angle: { label: "angle POP'", labelLatex: "\\widehat{POP'}\\approx", unite: "°", placeholder: "ex : 95,4" },
+  aire: { label: "aire", labelLatex: "\\mathcal{A}\\approx", unite: "m²", placeholder: "ex : 120,5" },
+  rayonPlat: { label: "R", labelLatex: "R\\approx", unite: "cm", placeholder: "ex : 17,25" },
+  anglePlat: { label: "angle au centre", labelLatex: "\\theta\\approx", unite: "°", placeholder: "ex : 64,2" },
+  arc: { label: "arc", labelLatex: "s\\approx", unite: "cm", placeholder: "ex : 30,1" },
+  perimetre: { label: "périmètre", labelLatex: "P\\approx", unite: "cm", placeholder: "ex : 52,3" },
 };
 
 function mode(e: ExerciceContexte56, p: PhaseContexte56): ModeEcran {

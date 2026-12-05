@@ -1,7 +1,9 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { construireSvgFonction } from "../../../../export/svgGraph";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
-import { apercuEnsemble, ensembleL, RACCOURCIS_ENSEMBLE } from "../../../../5e-4h/moteur5e/ensemblesReels";
+import { ensembleL } from "../../../../5e-4h/moteur5e/ensemblesReels";
+import { aideSaisie } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { fr56, latexF } from "../../../commun56/fraction56";
 import type { Combinaison, ExerciceDomaines, ExerciceExpressions, ExerciceGraphes, ExerciceOF, Operation } from "../index";
 import { valeurNoeuds } from "../index";
@@ -134,6 +136,14 @@ export function consigne(e: E, p: P): Frag[] {
   }
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « aucun » et « n'existe pas » se choisissent par des boutons, ils ne
+ * s'écrivent plus (le papier garde `consigne`). */
+export function consigneEcran(e: E, p: P): Frag[] {
+  if (e.variante === "graphes" && p === "quotient") return [tx("Calcule "), lx(appelL("\\dfrac{f}{g}", `${e.xQuotient}`)), tx(", si ce nombre existe.")];
+  if (e.variante !== "graphes" && p === "zeros" && !estChoix(e, p)) return [tx("Détermine les zéros de "), lx(nomL(e)), tx(" : un champ par zéro.")];
+  return consigne(e, p);
+}
+
 /* --- modes ----------------------------------------------------------------------------------- */
 
 const OPTIONS_SOMME: OptionEcran[] = [
@@ -150,20 +160,19 @@ export function normaliserEnsemble(texte: string): string {
     .replace(/(ℝ|IR|R)\s*(⁺|\^?\+)/g, "[0 ; +∞[")
     .replace(/(ℝ|IR|R)\s*(₀|_0|0)(?![\d,.])/g, "ℝ ∖ {0}");
 }
-const apercuDomaine = (texte: string): string | null => apercuEnsemble(normaliserEnsemble(texte));
 
 export function mode(e: E, p: P): ModeEcran {
   if (estChoix(e, p)) return { type: "choix", options: OPTIONS_SOMME };
   if (p === "domaine" && e.variante !== "graphes") {
-    const champ: ChampEcran = { label: "Domaine", labelLatex: `${domL(nomL(e))}=`, placeholder: "ex. : un intervalle, ℝ ∖ {…}", apercuLatex: apercuDomaine, raccourcis: [...RACCOURCIS_ENSEMBLE, { libelle: "∖", texte: " ∖ " }, { libelle: "{", texte: "{" }, { libelle: "}", texte: "}" }] };
-    return { type: "champs", champs: [champ] };
+    return { type: "ensemble", prefixApercu: `${domL(nomL(e))}=` };
   }
-  if (p === "zeros") return { type: "champs", champs: [{ label: "Zéros", labelLatex: "\\text{zéros :}", placeholder: "ex. : 2 ; −1, ou « aucun »" }] };
-  if (p === "expression" && e.variante === "expressions") return { type: "champs", champs: [{ label: "Expression", labelLatex: `${appelL(COMB_L[e.combinaison])}=`, placeholder: "une expression en x", apercu: true, raccourcis: [{ libelle: "√", texte: "√(" }] }] };
+  if (p === "zeros") return { type: "champs", champs: [{ label: "Zéro", labelLatex: "x=", placeholder: "ex : −7/2", saisie: { type: "liste", ajouter: "+ Ajouter un zéro", aucune: { libelle: "Aucun zéro", auMoinsUne: "Au moins un zéro", valeur: "aucun" } } }] };
+  if (p === "expression" && e.variante === "expressions") return { type: "champs", champs: [{ label: "Expression", labelLatex: `${appelL(COMB_L[e.combinaison])}=`, placeholder: "ex : 3x^2 − √x ou 3x^2 − sqrt(x)", apercu: true, aideSaisie: aideSaisie({ racine: true, puissance: true }) }] };
   if (e.variante === "graphes") {
     const x = p === "somme" ? e.xSomme : p === "produit" ? e.xProduit : e.xQuotient;
     const nom = p === "somme" ? "f+g" : p === "produit" ? "f\\cdot g" : "\\dfrac{f}{g}";
-    return { type: "champs", champs: [{ label: libelle(e, p), labelLatex: `${appelL(nom, `${x}`)}=`, placeholder: p === "quotient" ? "un nombre, ou « n'existe pas »" : "un nombre" }] };
+    const champ: ChampEcran = { label: libelle(e, p), labelLatex: `${appelL(nom, `${x}`)}=`, placeholder: "ex : 7/2" };
+    return { type: "champs", champs: [p === "quotient" ? { ...champ, saisie: { type: "existence", valeur: "n'existe pas" } } : champ] };
   }
   return { type: "champs", champs: [] };
 }
@@ -211,11 +220,11 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (estChoix(e, p)) return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  if (p === "domaine") return "Écris un intervalle ([−2 ; 5[), une réunion avec ∪, ℝ ∖ {3} ou ℝ₀. Cette saisie ne compte pas comme une tentative.";
-  if (p === "zeros") return "Écris les zéros séparés par un point-virgule (par exemple 2 ; −1), ou « aucun ». Cette saisie ne compte pas comme une tentative.";
-  if (p === "expression") return "Écris une expression en x : √(x) pour la racine, / pour diviser. Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre (entier, fraction ou décimal à virgule), ou « n'existe pas ». Cette saisie ne compte pas comme une tentative.";
+  if (estChoix(e, p)) return "";
+  if (p === "domaine") return "Ensemble non reconnu : construis-le avec les boutons, par exemple ℝ (sauf) 3 ou l'intervalle [−2 ; 5[. Cette saisie ne compte pas comme une tentative.";
+  if (p === "zeros") return MESSAGES_56.liste;
+  if (p === "expression") return MESSAGES_56.expression;
+  return MESSAGES_56.nombre;
 }
 
 /* --- réponses -------------------------------------------------------------------------------- */

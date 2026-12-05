@@ -1,7 +1,7 @@
 import type { ExerciceConjuguee, FormeIndeterminee } from "../core5e/limitesConjuguee";
 import { cible, forme, limite, partielles, produit } from "../core5e/limitesConjuguee";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { coefX, exacteL, limiteL, limL, parL, plusL, polyL } from "./ecrituresLimitesLotG";
 
 /**
@@ -260,18 +260,15 @@ export function optionsForme(): OptionEcran[] {
   return (["infMoinsInf", "zeroSurZero", "infSurInf", "aucune"] as const).map((id) => ({ id, fragments: FORMES[id] }));
 }
 
-export const RACCOURCIS_LIMITE = [
-  { libelle: "√", texte: "√" },
-  { libelle: "∞", texte: "∞" },
-  { libelle: "−", texte: "−" },
-];
+/** Rappel de syntaxe des champs de limite (remplace l'ancienne rangée de boutons √ / ∞ / −, lot 2 de la saisie). */
+export const AIDE_SAISIE_LIMITE = aideSaisie({ racine: true, infini: true });
 
 export function champsPartielles(e: E): ChampEcran[] {
   const m = modeSimplification(e);
   const [n, d] = m === "divX" ? ["Numérateur ÷ x tend vers", "Dénominateur ÷ x tend vers"] : m === "simplifier" ? ["Numérateur simplifié tend vers", "Dénominateur simplifié tend vers"] : ["Numérateur tend vers", "Dénominateur tend vers"];
   return [
-    { label: n, placeholder: "ex. : 3, −2 ou +∞", raccourcis: RACCOURCIS_LIMITE },
-    { label: d, placeholder: "ex. : 2√3 ou +∞", raccourcis: RACCOURCIS_LIMITE },
+    { label: n, placeholder: "ex. : 3, −2 ou +∞", aideSaisie: AIDE_SAISIE_LIMITE },
+    { label: d, placeholder: "ex. : 2√3 ou +∞", aideSaisie: AIDE_SAISIE_LIMITE },
   ];
 }
 

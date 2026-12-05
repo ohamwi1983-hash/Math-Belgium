@@ -44,11 +44,6 @@ function paragraphe(fragments: Parameters<typeof RenduFragments>[0]["fragments"]
   );
 }
 
-const RACCOURCIS = [
-  { libelle: "π", mode: "ajoute" as const, texte: "π" },
-  { libelle: "√", mode: "ajoute" as const, texte: "√" },
-];
-
 export function App56gen33Ancienne({ premier, controle }: PropsAncienne<ExerciceAnglesRadians> = {}) {
   return (
     <CoqueTrig5e<ExerciceAnglesRadians>
@@ -103,7 +98,6 @@ export function App56gen33Ancienne({ premier, controle }: PropsAncienne<Exercice
               {...communs}
               consigne={consignesEcrans(e)[0]!}
               champs={[{ prefixe: "\\theta_0 =", nom: "Angle dans [0 ; 2π[" }]}
-              raccourcis={RACCOURCIS}
               aideSaisie={aideSaisie(0)}
               diagnostiquer={(v) => diagnostiquerReduction(e, v[0]!)}
               onValider={(ok, v) => conclure(ok, <p style={{ margin: 0 }}><SaisieTrig texte={v[0]!} /></p>)}
@@ -119,7 +113,6 @@ export function App56gen33Ancienne({ premier, controle }: PropsAncienne<Exercice
                 { prefixe: "\\cos\\theta =", nom: "cos θ" },
                 { prefixe: "\\sin\\theta =", nom: "sin θ" },
               ]}
-              raccourcis={RACCOURCIS}
               aideSaisie={aideSaisie(2)}
               diagnostiquer={(v) => diagnostiquerCosSin(e, v)}
               onValider={(ok, v) =>
@@ -138,7 +131,7 @@ export function App56gen33Ancienne({ premier, controle }: PropsAncienne<Exercice
             {...communs}
             consigne={consignesEcrans(e)[3]!}
             champs={[{ prefixe: "\\tan\\theta =", nom: "tan θ" }]}
-            raccourcis={[...RACCOURCIS, { libelle: "n'existe pas", mode: "remplit", texte: "n'existe pas" }]}
+            existence={{ valeur: "n'existe pas" }}
             aideSaisie={aideSaisie(3)}
             diagnostiquer={(v) => diagnostiquerTangente(e, v[0]!)}
             onValider={(ok, v) => conclure(ok, <p style={{ margin: 0 }}>{/existe/i.test(v[0]!) ? v[0] : <SaisieTrig texte={v[0]!} />}</p>)}

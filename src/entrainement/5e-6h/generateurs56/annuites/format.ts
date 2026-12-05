@@ -110,17 +110,17 @@ export function consigne(e: E, p: P): Frag[] {
 export function champs(e: E, p: P): ChampEcran[] {
   switch (p) {
     case "valeur":
-      return [{ label: "valeur acquise", labelLatex: `V_{${nbVersements(e)}}=`, unite: "€", placeholder: "ex. : 6 370,96" }];
+      return [{ label: "valeur acquise", labelLatex: `V_{${nbVersements(e)}}=`, unite: "€", placeholder: "ex : 6 370,96" }];
     case "cherchee":
-      return [{ label: "capital au 31 décembre", labelLatex: "", unite: "€", placeholder: "ex. : 6 562,09" }];
+      return [{ label: "capital au 31 décembre", labelLatex: "\\text{capital}=", unite: "€", placeholder: "ex : 6 562,09" }];
     case "interets":
-      return [{ label: "intérêts", labelLatex: "", unite: "€", placeholder: "ex. : 370,96" }];
+      return [{ label: "intérêts", labelLatex: "I=", unite: "€", placeholder: "ex : 370,96" }];
     case "capital":
-      return [{ label: "montant empruntable", labelLatex: "V_0=", unite: "€", placeholder: "ex. : 7 259,79" }];
+      return [{ label: "montant empruntable", labelLatex: "V_0=", unite: "€", placeholder: "ex : 7 259,79" }];
     case "versement":
-      return [{ label: "versement annuel", labelLatex: "a=", unite: "€", placeholder: "ex. : 1 884,57" }];
+      return [{ label: "versement annuel", labelLatex: "a=", unite: "€", placeholder: "ex : 1 884,57" }];
     case "tauxMensuel":
-      return [{ label: "taux mensuel", labelLatex: "i_{\\text{mensuel}}=", unite: "%", placeholder: "ex. : 0,247" }];
+      return [{ label: "taux mensuel", labelLatex: "i_{\\text{mensuel}}=", unite: "%", placeholder: "ex : 0,247" }];
     default:
       return [];
   }

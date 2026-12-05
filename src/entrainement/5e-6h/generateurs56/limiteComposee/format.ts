@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { ExerciceComposee, ExerciceRacine, ExerciceTheoreme, ExerciceTrigo, ExerciceUnCote } from "./index";
@@ -150,22 +151,28 @@ export function consigne(e: E, phase: PhaseComposee): Frag[] {
   }
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « pas de limite » se choisit par le bouton « la limite n'existe pas ». */
+export function consigneEcran(e: E, phase: PhaseComposee): Frag[] {
+  if (phase === "limiteH" && e.variante === "theoreme") return [tx("Calcule "), lx(limL(versL(e), "g\\big(f(x)\\big)")), tx(". Si elle n'existe pas, choisis « la limite n'existe pas ».")];
+  return consigne(e, phase);
+}
+
 export function champs(e: E, phase: PhaseComposee): ChampEcran[] {
   switch (phase) {
     case "limiteU":
-      return [{ label: "limite de u", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}u=`, placeholder: e.variante === "trigo" ? "ex. : π/4 ou 0" : "ex. : 3/2 ou +∞" }];
+      return [{ label: "limite de u", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}u=`, ...(e.variante === "trigo" ? { placeholder: "ex : π/7 ou pi/7" } : { placeholder: "ex : 5/2", saisie: { type: "limite" } }) }];
     case "limitesU": {
       const u = e as ExerciceUnCote;
       return [
-        { label: "limite de u à gauche", labelLatex: `\\lim\\limits_{x\\to ${u.p}^{-}}u=`, placeholder: "ex. : −∞" },
-        { label: "limite de u à droite", labelLatex: `\\lim\\limits_{x\\to ${u.p}^{+}}u=`, placeholder: "ex. : +∞" },
+        { label: "limite de u à gauche", labelLatex: `\\lim\\limits_{x\\to ${u.p}^{-}}u=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite de u à droite", labelLatex: `\\lim\\limits_{x\\to ${u.p}^{+}}u=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     }
     case "limiteF":
-      return [{ label: "limite de f", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}f(x)=`, placeholder: "ex. : 0" }];
+      return [{ label: "limite de f", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } }];
     case "limiteH":
-      if (e.variante === "theoreme") return [{ label: "limite de g(f(x))", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}g\\big(f(x)\\big)=`, placeholder: "ex. : 2 ou pas de limite" }];
-      return [{ label: "limite de h", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}h(x)=`, placeholder: e.variante === "trigo" ? "ex. : √3/2" : "ex. : √2 ou +∞" }];
+      if (e.variante === "theoreme") return [{ label: "limite de g(f(x))", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}g\\big(f(x)\\big)=`, placeholder: "ex : 5/2", saisie: { type: "limite", nExistePas: "pas de limite" } }];
+      return [{ label: "limite de h", labelLatex: `\\lim\\limits_{x\\to ${versL(e)}}h(x)=`, ...(e.variante === "trigo" ? { placeholder: "ex : √7/4 ou sqrt(7)/4" } : { placeholder: "ex : √7 ou sqrt(7)", saisie: { type: "limite" } }) }];
     default:
       return [];
   }
@@ -290,9 +297,9 @@ export function aide2(e: E, phase: PhaseComposee): AideEcran | null {
 }
 
 export function messageIllisible(e: E, phase: PhaseComposee): string {
-  if (phase === "limiteH" && e.variante === "theoreme") return "Réponse non reconnue : écris un nombre comme 2 ou −1, +∞, −∞, ou « pas de limite ». Cette saisie ne compte pas comme une tentative.";
-  if (e.variante === "trigo") return "Valeur non reconnue : écris par exemple π/3, 0, √3/2 ou 1/2. Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact comme 3/2 ou √2, ou bien +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "limiteH" && e.variante === "theoreme") return MESSAGES_56.limiteExiste;
+  if (e.variante === "trigo") return MESSAGES_56.valeurExacte;
+  return MESSAGES_56.limiteExacte;
 }
 
 /* ------------------------------------------------------------------------------------------------

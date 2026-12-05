@@ -1,7 +1,7 @@
 import type { Exercice100, Phase100, Type100 } from "../core6e/quelleFormule";
 import { REPONSES_100, estCollier, phases100, valeur100 } from "../core6e/quelleFormule";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
-import { lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { aideSaisie, lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
 import { AL, CL, GL, mil, multinomialeLatex } from "./nombresCombinatoireLotH";
 import { descriptionLettres } from "../core6e/motsLotH";
 
@@ -252,7 +252,7 @@ export function bonneOption100(e: E, p: P): string {
 }
 
 export function champs100(): ChampEcran[] {
-  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", raccourcis: [{ libelle: "!", texte: "!" }] }];
+  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 /** Formule du type appliquée à l'instance (LaTeX, sans le résultat). */

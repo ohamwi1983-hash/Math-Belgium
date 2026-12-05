@@ -104,7 +104,6 @@ export function App56gen35() {
                 { prefixe: "T =", nom: "T" },
                 { prefixe: "\\Phi =", nom: "Φ" },
               ]}
-              raccourcis={[{ libelle: "π", mode: "ajoute", texte: "π" }]}
               aideSaisie={aideSaisie()}
               diagnostiquer={(v) => diagnostiquerParametres(e, v)}
               onValider={(ok, v) =>

@@ -139,23 +139,23 @@ export function consigne(e: E, p: P): Frag[] {
 export function champs(e: E, p: P): ChampEcran[] {
   switch (p) {
     case "valeur":
-      return [{ label: "valeur acquise", labelLatex: `C_{${e.n}}=`, unite: "€", placeholder: "ex. : 59 384,31" }];
+      return [{ label: "valeur acquise", labelLatex: `C_{${e.n}}=`, unite: "€", placeholder: "ex : 59 384,31" }];
     case "interets":
-      return [{ label: "intérêts", labelLatex: "I=", unite: "€", placeholder: "ex. : 9 384,31" }];
+      return [{ label: "intérêts", labelLatex: "I=", unite: "€", placeholder: "ex : 9 384,31" }];
     case "capital":
-      return [{ label: "montant à placer", labelLatex: "C_0=", unite: "€", placeholder: "ex. : 12 516,26" }];
+      return [{ label: "montant à placer", labelLatex: "C_0=", unite: "€", placeholder: "ex : 12 516,26" }];
     case "taux":
-      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex. : 2,45" }];
+      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 2,45" }];
     case "annees":
-      return [{ label: "nombre d'années", labelLatex: "n=", unite: "ans", placeholder: "ex. : 12" }];
+      return [{ label: "nombre d'années", labelLatex: "n=", unite: "ans", placeholder: "ex : 12" }];
     case "montant":
-      return [{ label: "capital atteint", labelLatex: "", unite: "€", placeholder: "ex. : 1 506,39" }];
+      return [{ label: "capital atteint", labelLatex: "\\text{capital}=", unite: "€", placeholder: "ex : 1 506,39" }];
     case "composes":
-      return [{ label: "valeur acquise après les années entières", labelLatex: `C_{${e.n}}=`, unite: "€", placeholder: "ex. : 2 121,80" }];
+      return [{ label: "valeur acquise après les années entières", labelLatex: `C_{${e.n}}=`, unite: "€", placeholder: "ex : 2 121,80" }];
     case "simple":
-      return [{ label: "intérêt simple", labelLatex: "I=", unite: "€", placeholder: "ex. : 15,91" }];
+      return [{ label: "intérêt simple", labelLatex: "I=", unite: "€", placeholder: "ex : 15,91" }];
     case "total":
-      return [{ label: "valeur acquise", labelLatex: "C=", unite: "€", placeholder: "ex. : 2 137,71" }];
+      return [{ label: "valeur acquise", labelLatex: "C=", unite: "€", placeholder: "ex : 2 137,71" }];
     default:
       return [];
   }

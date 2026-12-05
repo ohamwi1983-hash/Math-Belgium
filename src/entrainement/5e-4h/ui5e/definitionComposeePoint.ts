@@ -1,6 +1,7 @@
 import type { ExerciceComposeePoint } from "../core5e/composeePoint";
 import { nomExt } from "../core5e/composeePoint";
 import type { DefinitionEcrans } from "./ecransTrigo.types";
+import { aideSaisie } from "./ecransTrigo.types";
 import type { PhaseComposeePoint } from "./formatComposeePoint";
 import { aide1, aide2, composeeL, consigne, consigneGenerale, libelle, messageIllisible, optionsExistence, phases, recap, reponse, SYMBOLES_FONCTION } from "./formatComposeePoint";
 import { approchee, diagnostiquer, piege } from "../moteur5e/verificationComposeePoint";
@@ -28,7 +29,7 @@ export const DEFINITION_COMPOSEE_POINT: DefinitionEcrans<ExerciceComposeePoint, 
       };
     return {
       type: "champs",
-      champs: [{ label: "Valeur exacte", labelLatex: `${composeeL(e)}=`, placeholder: "ex. : √5, 3/4 ou 2√3/3", apercuLatex: apercuNombre, raccourcis: [{ libelle: "√", texte: "√" }] }],
+      champs: [{ label: "Valeur exacte", labelLatex: `${composeeL(e)}=`, placeholder: "ex. : √5, 3/4 ou 2√3/3", apercuLatex: apercuNombre, aideSaisie: aideSaisie({ racine: true }) }],
     };
   },
   libelle,

@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { egalOuEnvironL, formeFractionPi, nbL, piBrutL, piL, qL } from "../../communTrigo56/outilsTrigo56";
@@ -124,7 +125,6 @@ const OPTIONS_VERDICT: OptionEcran[] = [
   { id: "non", fragments: [tx("Non, ce sont deux angles orientés différents.")] },
 ];
 
-const RACCOURCI_PI = [{ libelle: "π", texte: "π" }];
 /** Aperçu KaTeX d'une fraction de π tapée (« 43π/36 » → 43π sur 36). */
 export function apercuPi(texte: string): string | null {
   const f = formeFractionPi(texte);
@@ -132,12 +132,12 @@ export function apercuPi(texte: string): string | null {
 }
 
 function champMesure(e: E, p: P): ChampEcran {
-  if (p === "mesure" && e.variante === "versDegres") return { label: "Mesure en degrés", labelLatex: "\\text{mesure}=", unite: "°", placeholder: e.exact ? "ex. : 135" : "ex. : 45,84" };
-  if (p === "mesure") return e.variante === "versRadians" && e.exact ? { label: "Mesure en radians", labelLatex: "\\text{mesure}=", unite: "rad", placeholder: "ex. : 5π/6", apercuLatex: apercuPi, raccourcis: RACCOURCI_PI } : { label: "Mesure en radians", labelLatex: "\\text{mesure}\\approx", unite: "rad", placeholder: "ex. : 2,0944" };
-  if (p === "tours") return { label: "k", labelLatex: "k=", placeholder: "ex. : −2" };
-  if (p === "principale") return e.variante === "principale" && e.exact ? { label: "Mesure principale", labelLatex: "\\alpha=", placeholder: "ex. : −3π/4", apercuLatex: apercuPi, raccourcis: RACCOURCI_PI } : { label: "Mesure principale", labelLatex: "\\alpha\\approx", placeholder: "ex. : −2,3562" };
-  if (p === "difference") return { label: "b − a", labelLatex: "b-a=", placeholder: "ex. : 4π/3", apercuLatex: apercuPi, raccourcis: RACCOURCI_PI };
-  return { label: "(b − a) / 2π", labelLatex: "\\dfrac{b-a}{2\\pi}=", placeholder: "ex. : 3/2" };
+  if (p === "mesure" && e.variante === "versDegres") return { label: "Mesure en degrés", labelLatex: "\\text{mesure}=", unite: "°", placeholder: e.exact ? "ex : 135" : "ex : 45,84" };
+  if (p === "mesure") return e.variante === "versRadians" && e.exact ? { label: "Mesure en radians", labelLatex: "\\text{mesure}=", unite: "rad", placeholder: "ex : 5π/7 ou 5pi/7", apercuLatex: apercuPi } : { label: "Mesure en radians", labelLatex: "\\text{mesure}\\approx", unite: "rad", placeholder: "ex : 2,0944" };
+  if (p === "tours") return { label: "k", labelLatex: "k=", placeholder: "ex : −2" };
+  if (p === "principale") return e.variante === "principale" && e.exact ? { label: "Mesure principale", labelLatex: "\\alpha=", placeholder: "ex : −5π/7 ou -5pi/7", apercuLatex: apercuPi } : { label: "Mesure principale", labelLatex: "\\alpha\\approx", placeholder: "ex : −2,3562" };
+  if (p === "difference") return { label: "b − a", labelLatex: "b-a=", placeholder: "ex : 9π/7 ou 9pi/7", apercuLatex: apercuPi };
+  return { label: "(b − a) / 2π", labelLatex: "\\dfrac{b-a}{2\\pi}=", placeholder: "ex : 3/2" };
 }
 
 export function mode(e: E, p: P): ModeEcran {
@@ -210,12 +210,12 @@ function valeurXLocale(e: ExercicePrincipale): number {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (p === "mesure" && e.variante === "versDegres") return "Écris une mesure en degrés : un nombre, avec une virgule si besoin (par exemple 67,5). Cette saisie ne compte pas comme une tentative.";
-  if (p === "facteur" || p === "quadrant" || p === "verdict") return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  if (p === "tours") return "Écris un nombre entier, par exemple 2 ou −3. Cette saisie ne compte pas comme une tentative.";
-  if (p === "mesure") return "Écris un nombre : une fraction de π (5π/6), un entier ou un décimal à virgule. Cette saisie ne compte pas comme une tentative.";
-  if (p === "quotient") return "Écris un nombre, par exemple 3, −2 ou 11/12. Cette saisie ne compte pas comme une tentative.";
-  return "Écris une mesure avec π (par exemple −3π/4) ou un décimal à virgule. Cette saisie ne compte pas comme une tentative.";
+  if (p === "mesure" && e.variante === "versDegres") return MESSAGES_56.angleDeg;
+  if (p === "facteur" || p === "quadrant" || p === "verdict") return "";
+  if (p === "tours") return MESSAGES_56.entier;
+  if (p === "mesure") return MESSAGES_56.angleRad;
+  if (p === "quotient") return MESSAGES_56.nombre;
+  return MESSAGES_56.angleRad;
 }
 
 /* --- réponses ------------------------------------------------------------------------------- */

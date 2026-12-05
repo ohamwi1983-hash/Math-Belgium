@@ -228,32 +228,26 @@ function consigne(e: ExerciceLimiteManuel, p: PhaseManuel): Frag[] {
   return [t("Donne la valeur exacte de "), l(`${L(e)}f(x)`), t(".")];
 }
 
-const RACC = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-  { libelle: "/", texte: "/" },
-];
-
 function mode(e: ExerciceLimiteManuel, p: PhaseManuel): ModeEcran {
   if (p === "nature") return { type: "choix", options: options(e) };
   if (p === "substitution")
     return {
       type: "champs",
       champs: [
-        { label: "Numérateur en a", labelLatex: `N(${e.a})=`, placeholder: "ex. : 3" },
-        { label: "Dénominateur en a", labelLatex: `D(${e.a})=`, placeholder: "ex. : 0" },
+        { label: "Numérateur en a", labelLatex: `N(${e.a})=`, placeholder: "ex : 3" },
+        { label: "Dénominateur en a", labelLatex: `D(${e.a})=`, placeholder: "ex : 0" },
       ],
     };
-  if (p === "simplifiee") return { type: "champs", champs: [{ label: "Fraction simplifiée", labelLatex: "f(x)=", placeholder: "ex. : (3x+1)/(x-3)", apercu: true }] };
+  if (p === "simplifiee") return { type: "champs", champs: [{ label: "Fraction simplifiée", labelLatex: "f(x)=", placeholder: "ex : (3x+1)/(x-3)", apercu: true }] };
   if (nature(e) === "k0")
     return {
       type: "champs",
       champs: [
-        { label: "Limite à gauche", labelLatex: `${L(e, "-")}f(x)=`, placeholder: "ex. : +∞", raccourcis: RACC },
-        { label: "Limite à droite", labelLatex: `${L(e, "+")}f(x)=`, placeholder: "ex. : −∞", raccourcis: RACC },
+        { label: "Limite à gauche", labelLatex: `${L(e, "-")}f(x)=`, placeholder: "ex : 13/7" },
+        { label: "Limite à droite", labelLatex: `${L(e, "+")}f(x)=`, placeholder: "ex : 13/7" },
       ],
     };
-  return { type: "champs", champs: [{ label: "Limite", labelLatex: `${L(e)}f(x)=`, placeholder: "ex. : 7/2", raccourcis: RACC }] };
+  return { type: "champs", champs: [{ label: "Limite", labelLatex: `${L(e)}f(x)=`, placeholder: "ex : 13/7" }] };
 }
 
 function diagnostiquer(e: ExerciceLimiteManuel, p: PhaseManuel, v: string[]): StatutVerification[] {

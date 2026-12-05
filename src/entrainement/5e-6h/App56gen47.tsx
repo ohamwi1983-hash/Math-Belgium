@@ -2,8 +2,7 @@ import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceFormeSinus } from "./generateurs56/formeSinus";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceFormeSinus } from "./generateurs56/formeSinus";
-import { DEFINITION_FORME_SINUS } from "./generateurs56/formeSinus/definition";
-import type { PhaseFormeSinus } from "./generateurs56/formeSinus/format";
+import { DEFINITION_FORME_SINUS_ECRAN } from "./generateurs56/formeSinus/ecran";
 
 /**
  * `56gen47` — « Écrire une sinusoïde sous la forme A sin(ωx + φ) + b » (5e (6h), « Fonctions trigonométriques »,
@@ -11,12 +10,12 @@ import type { PhaseFormeSinus } from "./generateurs56/formeSinus/format";
  * ramené dans ]−π ; π], vérification en un point. Socle d'écrans partagé (`AppEcransTrigo`) ; `?code=` : mêmes
  * fonctions que l'adaptateur papier.
  */
-const CONFIG: ConfigAppEcrans<ExerciceFormeSinus, PhaseFormeSinus> = {
+const CONFIG: ConfigAppEcrans<ExerciceFormeSinus, string> = {
   id: "56gen47",
   titre: "Écrire une sinusoïde sous la forme A sin(ωx + φ) + b",
   eyebrow: "5e (6h) — Entraînement",
   sousTitre: "Fonctions trigonométriques",
-  definition: DEFINITION_FORME_SINUS,
+  definition: DEFINITION_FORME_SINUS_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceFormeSinus,
   genererVariante: construireAvecVarianteId,

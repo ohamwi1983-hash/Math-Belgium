@@ -1,7 +1,7 @@
 import type { ExerciceDerivabilite, PolyU, VerdictDerivabilite } from "../core5e/derivabilite";
 import { deriveeEnA, enX, f, fa, limDroite, limGauche, limTauxDroite, limTauxGauche, unilaterale, verdict } from "../core5e/derivabilite";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { polyL } from "./ecrituresLimitesLotG";
 import type { SpecRepere } from "./figureLotHDerivees";
 import { COULEUR_REPERE, COULEUR_TANGENTE, repereSvg } from "./figureLotHDerivees";
@@ -157,7 +157,7 @@ export function consigne(e: E, p: PhaseDerivabilite): Frag[] {
   return [tx("Écris une équation de la tangente à la courbe de f au point d'abscisse "), lx(`${a}`), tx(".")];
 }
 
-const champLimite = (cote: "g" | "d"): ChampEcran => ({ label: cote === "g" ? "Limite à gauche" : "Limite à droite", labelLatex: `${cote === "g" ? LIM_G : LIM_D}\\,\\dfrac{f(a+h)-f(a)}{h}=`, placeholder: "ex. : 3, −2 ou +∞", raccourcis: [{ libelle: "+∞", texte: "+∞" }, { libelle: "−∞", texte: "−∞" }] });
+const champLimite = (cote: "g" | "d"): ChampEcran => ({ label: cote === "g" ? "Limite à gauche" : "Limite à droite", labelLatex: `${cote === "g" ? LIM_G : LIM_D}\\,\\dfrac{f(a+h)-f(a)}{h}=`, placeholder: "ex. : 3, −2 ou +∞", aideSaisie: aideSaisie({ infini: true }) });
 
 export function champs(e: E, p: PhaseDerivabilite): ChampEcran[] {
   const a = e.a;
@@ -169,9 +169,9 @@ export function champs(e: E, p: PhaseDerivabilite): ChampEcran[] {
   }
   if (p === "gauche" || p === "droite") {
     const c = p === "gauche" ? "g" : "d";
-    return [{ label: "Taux simplifié (en h)", labelLatex: "\\dfrac{f(a+h)-f(a)}{h}=", placeholder: "ex. : 2h + 3 ou 2/√h", raccourcis: [{ libelle: "h", texte: "h" }, { libelle: "√", texte: "√" }] }, champLimite(c)];
+    return [{ label: "Taux simplifié (en h)", labelLatex: "\\dfrac{f(a+h)-f(a)}{h}=", placeholder: "ex. : 2h + 3 ou 2/√h", aideSaisie: aideSaisie({ racine: true }) }, champLimite(c)];
   }
-  return [{ label: "Équation de la tangente", labelLatex: "y=", placeholder: "ex. : 3x − 1", raccourcis: [{ libelle: "x", texte: "x" }] }];
+  return [{ label: "Équation de la tangente", labelLatex: "y=", placeholder: "ex. : 3x − 1" }];
 }
 
 export function optionsVerdict(_e: E): OptionEcran[] {

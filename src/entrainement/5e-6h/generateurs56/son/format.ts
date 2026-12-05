@@ -143,32 +143,32 @@ export function consigne(e: E, phase: PhaseSon): Frag[] {
 export function champs(_e: E, phase: PhaseSon): ChampEcran[] {
   switch (phase) {
     case "periode":
-      return [{ label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex. : 0,004" }];
+      return [{ label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,004" }];
     case "frequence":
-      return [{ label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex. : 250" }];
+      return [{ label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 250" }];
     case "longueur":
-      return [{ label: "longueur d'onde λ", labelLatex: "\\lambda=", unite: "m", placeholder: "ex. : 1,38" }];
+      return [{ label: "longueur d'onde λ", labelLatex: "\\lambda=", unite: "m", placeholder: "ex : 1,38" }];
     case "expression":
       return [
-        { label: "amplitude A", labelLatex: "A=", unite: "Pa", placeholder: "ex. : 0,5" },
-        { label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex. : 500π" },
+        { label: "amplitude A", labelLatex: "A=", unite: "Pa", placeholder: "ex : 0,5" },
+        { label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex : 700π ou 700pi" },
       ];
     case "pulsation":
-      return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex. : 500π" }];
+      return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex : 700π ou 700pi" }];
     case "periodes":
       return [
-        { label: "période du son A", labelLatex: "T_A=", unite: "s", placeholder: "ex. : 0,004" },
-        { label: "période du son B", labelLatex: "T_B=", unite: "s", placeholder: "ex. : 0,0025" },
+        { label: "période du son A", labelLatex: "T_A=", unite: "s", placeholder: "ex : 0,004" },
+        { label: "période du son B", labelLatex: "T_B=", unite: "s", placeholder: "ex : 0,0025" },
       ];
     case "frequences":
       return [
-        { label: "fréquence du son A", labelLatex: "f_A=", unite: "Hz", placeholder: "ex. : 250" },
-        { label: "fréquence du son B", labelLatex: "f_B=", unite: "Hz", placeholder: "ex. : 400" },
+        { label: "fréquence du son A", labelLatex: "f_A=", unite: "Hz", placeholder: "ex : 250" },
+        { label: "fréquence du son B", labelLatex: "f_B=", unite: "Hz", placeholder: "ex : 400" },
       ];
     case "longueurs":
       return [
-        { label: "longueur d'onde du son A", labelLatex: "\\lambda_A=", unite: "m", placeholder: "ex. : 1,38" },
-        { label: "longueur d'onde du son B", labelLatex: "\\lambda_B=", unite: "m", placeholder: "ex. : 0,86" },
+        { label: "longueur d'onde du son A", labelLatex: "\\lambda_A=", unite: "m", placeholder: "ex : 1,38" },
+        { label: "longueur d'onde du son B", labelLatex: "\\lambda_B=", unite: "m", placeholder: "ex : 0,86" },
       ];
     default:
       return [];
@@ -259,8 +259,8 @@ export function aide2(e: E, phase: PhaseSon): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseSon): string {
-  if (phase === "expression" || phase === "pulsation") return "Valeur non reconnue : écris par exemple 0,5 pour A et 500π (ou 500pi) pour ω. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre comme 0,0025 ou 2,5e-3, avec ou sans unité. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "expression" || phase === "pulsation") return "Nombre non reconnu : écris un nombre, par exemple 0,5 ou 500π (ou 500pi). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,0025 ou 2,5e-3 (l'unité est facultative). Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -300,4 +300,40 @@ export const recap = reponse;
 /** Période du premier son exacte en secondes (la valeur T = 1/f peut être périodique). */
 export function periodeReponseL(e: E): string {
   return `T${egalOuEnviron(periodeS(T1(e)), 7)}\\ \\text{s}`;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Un paramètre par écran (décision du professeur du 05/12/2026, comme 5gen8) : consigne et aides de chaque écran
+ * de la définition d'écran (`ecran.ts`) ; le papier garde les phases d'origine.
+ * ---------------------------------------------------------------------------------------------- */
+
+const NOM_SON = ["A", "B"];
+
+export function consigneParametre(e: E, phase: PhaseSon, i: number): Frag[] | null {
+  switch (phase) {
+    case "expression":
+      return i === 0
+        ? [tx("La pression s'écrit "), lx("p(t)=A\\sin(\\omega t)"), tx(", avec "), lx("t"), tx(" en secondes. Donne l'amplitude "), lx("A"), tx(", en pascals.")]
+        : [tx("La pression s'écrit "), lx("p(t)=A\\sin(\\omega t)"), tx(", avec "), lx("t"), tx(" en secondes. Donne la valeur exacte de "), lx("\\omega"), tx(", en rad/s.")];
+    case "periodes":
+      return [tx(`Lis la période du son ${NOM_SON[i]} sur le graphique et donne-la en secondes.`)];
+    case "frequences":
+      return [tx(`Calcule la fréquence du son ${NOM_SON[i]}, en hertz.`)];
+    case "longueurs":
+      return [tx(`Calcule la longueur d'onde du son ${NOM_SON[i]}, en mètres, au centième.`)];
+    default:
+      void e;
+      return null;
+  }
+}
+
+export function aide1Parametre(e: E, phase: PhaseSon, i: number): AideEcran | null {
+  if (phase !== "expression") return null;
+  void e;
+  return i === 0 ? { texte: [tx("L'amplitude est la valeur maximale de la pression.")] } : { texte: [tx("La pulsation vient de la fréquence :")], latex: "\\omega=\\dfrac{2\\pi}{T}=2\\pi f" };
+}
+
+export function aide2Parametre(e: E, phase: PhaseSon, i: number): AideEcran | null | undefined {
+  if (phase !== "expression") return undefined;
+  return i === 0 ? { texte: [tx(`Ici, lis la hauteur d'un maximum (un carreau vaut ${nombreFigure(e.pasPa)} Pa).`)] } : { texte: [tx("Ici :")], latex: `\\omega=2\\pi\\cdot ${nombreL(frequenceDe(T1(e)))}` };
 }

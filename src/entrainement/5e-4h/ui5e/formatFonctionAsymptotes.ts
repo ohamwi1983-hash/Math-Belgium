@@ -1,7 +1,7 @@
 import type { ExerciceFonctionAsymptotes } from "../core5e/fonctionAsymptotes";
 import { estGraphique, estOblique, FENETRE, fonction, limiteDroite, numerateurEnP } from "../core5e/fonctionAsymptotes";
 import type { AideEcran, ChampEcran, Frag } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { limiteL, limL, parL, plusL, pointC, polyL } from "./ecrituresLimitesLotG";
 import type { SpecGraphe } from "./figureLimitesLotG";
 import { grapheSvg } from "./figureLimitesLotG";
@@ -107,19 +107,14 @@ export function consigne(e: E, p: PhaseFonctionAsymptotes): Frag[] {
   return [tx("Vérifie que "), lx(avL(e)), tx(" est bien une asymptote verticale : donne "), lx(`${limL(pointC(e.d.p, "+"))}f(x)`), tx(".")];
 }
 
-const RACCOURCIS_X = [
-  { libelle: "x", texte: "x" },
-  { libelle: "/", texte: "/" },
-  { libelle: "( )", texte: "()" },
-];
 
 export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
   const ob = estOblique(e);
   if (p === "av") return [ob ? { label: "p", labelLatex: "p=", placeholder: "ex. : 9" } : { label: "d", labelLatex: "d=", placeholder: "ex. : 9" }];
   if (p === "horiz") return ob ? [{ label: "a", labelLatex: "a=", placeholder: "ex. : 7" }, { label: "b", labelLatex: "b=", placeholder: "ex. : −8" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex. : 7" }];
   if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex. : 15" }];
-  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex. : 3x − 2 + 5/(x + 4)" : "ex. : (3x − 2)/(x + 4)", apercu: true, raccourcis: RACCOURCIS_X }];
-  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex. : +∞ ou −∞", raccourcis: [{ libelle: "+∞", texte: "+∞" }, { libelle: "−∞", texte: "−∞" }] }];
+  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex. : 3x − 2 + 5/(x + 4)" : "ex. : (3x − 2)/(x + 4)", apercu: true }];
+  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex. : +∞ ou −∞", aideSaisie: aideSaisie({ infini: true }) }];
 }
 
 export function aide1(e: E, p: PhaseFonctionAsymptotes): AideEcran {

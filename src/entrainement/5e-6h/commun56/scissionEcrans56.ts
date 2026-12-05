@@ -1,6 +1,17 @@
 import type { EtapeCorrection } from "../../export/genererFeuilleExercices";
 import { lettreEtape } from "../../export/corrigeTableau";
-import type { DefinitionEcrans, Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
+import type { AideEcran, DefinitionEcrans, Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
+
+/** Textes propres à un écran scindé (lot 2 de la saisie, décision du professeur du 05/12/2026 : un paramètre de
+ * sinusoïde par écran, chaque écran avec sa consigne et son aide, comme 5gen8 / 5gen13) ; absents (ou `null`) : ceux
+ * de la phase d'origine. Le papier garde la définition d'origine. */
+export interface TextesEcranScinde<E, P extends string> {
+  consigne?: (e: E, p: P, i: number) => Frag[] | null;
+  aide1?: (e: E, p: P, i: number) => AideEcran | null;
+  /** `undefined` : aide 2 de la phase d'origine ; `null` : pas d'aide 2. */
+  aide2?: (e: E, p: P, i: number) => AideEcran | null | undefined;
+  messageIllisible?: (e: E, p: P, i: number) => string | null;
+}
 
 /**
  * « Un paramètre par écran » (copies de 5gen8, 5gen9, 5gen13 — `.claude/rules/saisie-reponses.md`, A-12) pour une
@@ -52,7 +63,7 @@ function couperReponse(f: Frag[]): Frag[][] {
  * est jugé par le statut de SON champ (la définition d'origine juge champ par champ), avec le message ciblé de son
  * champ ; aides et corrigé de la phase d'origine. Le papier garde la définition d'origine.
  */
-export function scinderDefinition<E, P extends string>(def: DefinitionEcrans<E, P>, libelleChamp: (e: E, p: P, i: number) => string): DefinitionEcrans<E, string> {
+export function scinderDefinition<E, P extends string>(def: DefinitionEcrans<E, P>, libelleChamp: (e: E, p: P, i: number) => string, textes?: TextesEcranScinde<E, P>): DefinitionEcrans<E, string> {
   const champsDe = (e: E, p: P) => {
     const m = def.mode(e, p);
     return m.type === "champs" ? m.champs : [];
@@ -78,15 +89,25 @@ export function scinderDefinition<E, P extends string>(def: DefinitionEcrans<E, 
     },
     consigneGenerale: (e) => def.consigneGenerale(e),
     consigne: (e, q) => def.consigne(e, orig(q).phase),
-    aide1: (e, q) => def.aide1(e, orig(q).phase),
-    aide2: (e, q) => def.aide2(e, orig(q).phase),
+    aide1: (e, q) => {
+      const { phase, champ } = orig(q);
+      return (champ !== null ? textes?.aide1?.(e, phase, champ) : null) ?? def.aide1(e, phase);
+    },
+    aide2: (e, q) => {
+      const { phase, champ } = orig(q);
+      const a = champ !== null ? textes?.aide2?.(e, phase, champ) : undefined;
+      return a !== undefined ? a : def.aide2(e, phase);
+    },
     diagnostiquer: (e, q, v) => {
       const { phase, champ } = orig(q);
       const s = def.diagnostiquer(e, phase, versOrigine(e, q, v));
       return champ === null ? s : [s[champ] ?? "parse_error"];
     },
     piege: (e, q, v) => def.piege(e, orig(q).phase, versOrigine(e, q, v)),
-    messageIllisible: (e, q) => def.messageIllisible(e, orig(q).phase),
+    messageIllisible: (e, q) => {
+      const { phase, champ } = orig(q);
+      return (champ !== null ? textes?.messageIllisible?.(e, phase, champ) : null) ?? def.messageIllisible(e, phase);
+    },
     reponseAttendue: (e, q) => {
       const { phase, champ } = orig(q);
       const r = def.reponseAttendue(e, phase);
@@ -97,6 +118,11 @@ export function scinderDefinition<E, P extends string>(def: DefinitionEcrans<E, 
     recap: (e, q) => self.reponseAttendue(e, q),
     correction: (e) => correctionScindee(def.correction(e), def.phases(e).map((p) => nombre(e, p))),
   };
+  if (textes?.consigne || def.consigneEcran)
+    self.consigneEcran = (e, q) => {
+      const { phase, champ } = orig(q);
+      return (champ !== null ? textes?.consigne?.(e, phase, champ) : null) ?? (def.consigneEcran ? def.consigneEcran(e, phase) : def.consigne(e, phase));
+    };
   if (def.figure) self.figure = (e, q) => def.figure!(e, orig(q).phase);
   if (def.tableau) self.tableau = (e) => def.tableau!(e);
   if (def.approchee) self.approchee = (e, q, v) => def.approchee!(e, orig(q).phase, versOrigine(e, q, v));

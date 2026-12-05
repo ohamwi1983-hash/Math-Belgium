@@ -1,8 +1,8 @@
 import type { ExerciceGraphiqueDerivee } from "../core5e/graphiqueDerivee";
 import { ensembleConcave, ensembleConvexe, ensembleNegatif, ensemblePositif, extremums, FENETRE_FP, fp, morceaux } from "../core5e/graphiqueDerivee";
-import { apercuEnsemble, ensembleL, RACCOURCIS_ENSEMBLE } from "../moteur5e/ensemblesReels";
+import { apercuEnsemble, ensembleL } from "../moteur5e/ensemblesReels";
 import type { AideEcran, ChampEcran, Frag } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import type { SpecRepere } from "./figureLotHDerivees";
 import { COULEUR_REPERE, COULEUR_TANGENTE, repereSvg } from "./figureLotHDerivees";
 
@@ -112,7 +112,7 @@ export function consigne(_e: E, p: PhaseGraphiqueDerivee): Frag[] {
   return [tx("Donne les abscisses des points d'inflexion de f.")];
 }
 
-const ENSEMBLE = (label: string, labelLatex: string): ChampEcran => ({ label, labelLatex, placeholder: "ex. : ]−∞ ; 2[ ∪ ]5 ; +∞[ ou ∅", apercuLatex: apercuEnsemble, raccourcis: RACCOURCIS_ENSEMBLE });
+const ENSEMBLE = (label: string, labelLatex: string): ChampEcran => ({ label, labelLatex, placeholder: "ex. : ]−∞ ; 2[ ∪ ]5 ; +∞[ ou ∅", apercuLatex: apercuEnsemble, aideSaisie: aideSaisie({ ensemble: true }) });
 
 export function champs(_e: E, p: PhaseGraphiqueDerivee): ChampEcran[] {
   if (p === "signe") return [ENSEMBLE("f′(x) > 0 sur", "f'(x)>0\\text{ sur}"), ENSEMBLE("f′(x) < 0 sur", "f'(x)<0\\text{ sur}")];

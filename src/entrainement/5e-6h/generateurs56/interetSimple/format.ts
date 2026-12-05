@@ -134,19 +134,19 @@ export function consigne(e: E, p: P): Frag[] {
 export function champs(_e: E, p: P): ChampEcran[] {
   switch (p) {
     case "jours":
-      return [{ label: "nombre de jours", labelLatex: "n=", unite: "jours", placeholder: "ex. : 68" }];
+      return [{ label: "nombre de jours", labelLatex: "n=", unite: "jours", placeholder: "ex : 68" }];
     case "duree":
-      return [{ label: "t", labelLatex: "t=", unite: "an", placeholder: "ex. : 5/12" }];
+      return [{ label: "t", labelLatex: "t=", unite: "an", placeholder: "ex : 5/12" }];
     case "interet":
-      return [{ label: "intérêt", labelLatex: "I=", unite: "€", placeholder: "ex. : 7,39" }];
+      return [{ label: "intérêt", labelLatex: "I=", unite: "€", placeholder: "ex : 7,39" }];
     case "valeur":
-      return [{ label: "valeur acquise", labelLatex: "C_t=", unite: "€", placeholder: "ex. : 1 307,39" }];
+      return [{ label: "valeur acquise", labelLatex: "C_t=", unite: "€", placeholder: "ex : 1 307,39" }];
     case "capital":
-      return [{ label: "capital placé", labelLatex: "C_0=", unite: "€", placeholder: "ex. : 2 340" }];
+      return [{ label: "capital placé", labelLatex: "C_0=", unite: "€", placeholder: "ex : 2 340" }];
     case "taux":
-      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex. : 3,05" }];
+      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 3,05" }];
     case "dureeMois":
-      return [{ label: "durée en mois", labelLatex: "", unite: "mois", placeholder: "ex. : 7" }];
+      return [{ label: "durée en mois", labelLatex: "\\text{durée}=", unite: "mois", placeholder: "ex : 7" }];
     default:
       return [];
   }

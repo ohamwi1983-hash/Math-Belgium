@@ -211,46 +211,46 @@ export const OPTIONS_NATURE: OptionEcran[] = [
 export function champs(e: E, phase: PhaseSigma): ChampEcran[] {
   switch (phase) {
     case "terme":
-      return [{ label: "terme général u_i", labelLatex: "u_i=", placeholder: "ex. : 4i + 1", apercu: true }];
+      return [{ label: "terme général u_i", labelLatex: "u_i=", placeholder: "ex : 4i + 1", apercu: true }];
     case "borne":
-      return [{ label: "borne supérieure n", labelLatex: "n=", placeholder: "ex. : 15" }];
+      return [{ label: "borne supérieure n", labelLatex: "n=", placeholder: "ex : 15" }];
     case "valeur":
     case "total":
-      return [{ label: "valeur de S", labelLatex: "S=", placeholder: "ex. : 345" }];
+      return [{ label: "valeur de S", labelLatex: "S=", placeholder: "ex : 345" }];
     case "nbTermes":
-      return [{ label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex. : 6" }];
+      return [{ label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex : 6" }];
     case "extremes":
       return [
-        { label: "premier terme", labelLatex: `${uL(e.k)}=`, placeholder: "ex. : 4" },
-        { label: "dernier terme", labelLatex: `${uL(e.m)}=`, placeholder: "ex. : 39" },
+        { label: "premier terme", labelLatex: `${uL(e.k)}=`, placeholder: "ex : 4" },
+        { label: "dernier terme", labelLatex: `${uL(e.m)}=`, placeholder: "ex : 39" },
       ];
     case "elements":
       return e.terme.kind === "geo"
         ? [
-            { label: "premier terme", labelLatex: "\\text{premier terme}=", placeholder: "ex. : 6" },
-            { label: "raison", labelLatex: "q=", placeholder: "ex. : 2" },
-            { label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex. : 7" },
+            { label: "premier terme", labelLatex: "\\text{premier terme}=", placeholder: "ex : 6" },
+            { label: "raison", labelLatex: "q=", placeholder: "ex : 2" },
+            { label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex : 7" },
           ]
         : [
-            { label: "premier terme", labelLatex: "\\text{premier terme}=", placeholder: "ex. : 5" },
-            { label: "dernier terme", labelLatex: "\\text{dernier terme}=", placeholder: "ex. : 62" },
-            { label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex. : 20" },
+            { label: "premier terme", labelLatex: "\\text{premier terme}=", placeholder: "ex : 5" },
+            { label: "dernier terme", labelLatex: "\\text{dernier terme}=", placeholder: "ex : 62" },
+            { label: "nombre de termes", labelLatex: "\\text{nombre de termes}=", placeholder: "ex : 20" },
           ];
     case "partieGeo":
-      return [{ label: "partie géométrique", labelLatex: "\\text{partie géométrique}=", placeholder: "ex. : 1 020" }];
+      return [{ label: "partie géométrique", labelLatex: "\\text{partie géométrique}=", placeholder: "ex : 1 020" }];
     case "partieArith":
-      return [{ label: "partie arithmétique", labelLatex: "\\text{partie arithmétique}=", placeholder: "ex. : 56" }];
+      return [{ label: "partie arithmétique", labelLatex: "\\text{partie arithmétique}=", placeholder: "ex : 56" }];
     case "extremesN":
       return [
-        { label: "premier terme", labelLatex: "u_1=", placeholder: "ex. : 7" },
-        { label: "dernier terme en fonction de n", labelLatex: "u_n=", placeholder: "ex. : 3n + 4", apercu: true },
+        { label: "premier terme", labelLatex: "u_1=", placeholder: "ex : 7" },
+        { label: "dernier terme en fonction de n", labelLatex: "u_n=", placeholder: "ex : 3n + 4", apercu: true },
       ];
     case "sommeN":
-      return [{ label: "somme en fonction de n", labelLatex: "S_n=", placeholder: "ex. : n(3n + 5)/2", apercu: true }];
+      return [{ label: "somme en fonction de n", labelLatex: "S_n=", placeholder: "ex : n(3n + 5)/2", apercu: true }];
     case "nouvelleBorne":
-      return [{ label: "borne supérieure de j", labelLatex: "j\\ \\text{va jusqu'à}", placeholder: "ex. : 12" }];
+      return [{ label: "borne supérieure de j", labelLatex: "j_{\\max}=", placeholder: "ex : 12" }];
     case "nouveauTerme":
-      return [{ label: "terme général en fonction de j", labelLatex: "\\text{terme}=", placeholder: "ex. : 2j + 7", apercu: true }];
+      return [{ label: "terme général en fonction de j", labelLatex: "\\text{terme}=", placeholder: "ex : 2j + 7", apercu: true }];
     default:
       return [];
   }

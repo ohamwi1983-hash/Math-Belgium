@@ -198,7 +198,7 @@ export function champs(e: E, p: PhaseLectureTangente): ChampEcran[] {
   const a = aDe(e);
   if (p === "valeur") return [{ label: `f(${a})`, labelLatex: `f(${a})=`, placeholder: "ex. : −2" }];
   if (p === "pente") return [{ label: `f′(${a})`, labelLatex: `f'(${a})=`, placeholder: "ex. : 3/2 ou −2" }];
-  return [{ label: "Équation de t", labelLatex: "t\\;:\\;y=", placeholder: "ex. : 2x − 3 ou 1/2x + 1", raccourcis: [{ libelle: "x", texte: "x" }] }];
+  return [{ label: "Équation de t", labelLatex: "t\\;:\\;y=", placeholder: "ex. : 2x − 3 ou 1/2x + 1" }];
 }
 
 /** Phrase d'une option « comparer ». */

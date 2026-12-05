@@ -126,11 +126,11 @@ function consigne(_e: ExerciceOscillo, p: PhaseOscillo): Frag[] {
 
 function mode(_e: ExerciceOscillo, p: PhaseOscillo): ModeEcran {
   const c = {
-    umax: { label: "Umax", labelLatex: "U_{\\max}=", unite: "V", placeholder: "ex. : 7,5" },
-    periode: { label: "T", labelLatex: "T=", unite: "ms", placeholder: "ex. : 14" },
-    frequence: { label: "f", labelLatex: "f=", unite: "Hz", placeholder: "ex. : 70" },
-    decalage: { label: "Φ", labelLatex: "\\Phi=", unite: "ms", placeholder: "ex. : −3,5" },
-    phi: { label: "φ", labelLatex: "\\varphi=", unite: "rad", placeholder: "ex. : 2π/7" },
+    umax: { label: "Umax", labelLatex: "U_{\\max}=", unite: "V", placeholder: "ex : 7,5" },
+    periode: { label: "T", labelLatex: "T=", unite: "ms", placeholder: "ex : 14" },
+    frequence: { label: "f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 70" },
+    decalage: { label: "Φ", labelLatex: "\\Phi=", unite: "ms", placeholder: "ex : −3,5" },
+    phi: { label: "φ", labelLatex: "\\varphi=", unite: "rad", placeholder: "ex : 2π/7 ou 2pi/7" },
   }[p];
   return { type: "champs", champs: [c] };
 }

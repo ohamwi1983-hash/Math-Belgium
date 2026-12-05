@@ -172,9 +172,9 @@ function mode(_e: ExerciceEquiv, p: PhaseEquiv): ModeEcran {
   return {
     type: "champs",
     champs: [
-      { label: "amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex. : 7/2" },
-      { label: "période", labelLatex: "T=", placeholder: "ex. : 7π" },
-      { label: "décalage vertical", labelLatex: "b=", placeholder: "ex. : 5" },
+      { label: "amplitude", labelLatex: "\\text{amplitude}=", placeholder: "ex : 7/2" },
+      { label: "période", labelLatex: "T=", placeholder: "ex : 7π ou 7pi" },
+      { label: "décalage vertical", labelLatex: "b=", placeholder: "ex : 5" },
     ],
   };
 }
@@ -248,7 +248,7 @@ export const DEFINITION_EQUIV: DefinitionEcrans<ExerciceEquiv, PhaseEquiv> = {
   aide2,
   diagnostiquer,
   piege: piegeEquiv,
-  messageIllisible: () => "Écris une valeur exacte, comme 1/2, 4π ou −1. Cette saisie ne compte pas comme une tentative.",
+  messageIllisible: () => "Nombre non reconnu : écris une valeur exacte, par exemple 1/2, 4π (ou 4pi) ou −1. Cette saisie ne compte pas comme une tentative.",
   reponseAttendue,
   recap: (e, p) => reponseAttendue(e, p),
   piegeChoixRevele: true,

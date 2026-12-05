@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, DefinitionEcrans, Frag, ModeEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { StatutVerification } from "../../../5e-4h/moteur/statutVerification";
@@ -146,20 +147,26 @@ function consigne(e: ExerciceContexte, p: PhaseContexte): Frag[] {
   return [t("Calcule "), l(`h\\left(${e.xs![i]!.L}\\right)`), t(" (valeur exacte), ou écris « n'existe pas ».")];
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « n'existe pas » se choisit par un bouton (comme 5gen4). */
+function consigneEcran(e: ExerciceContexte, p: PhaseContexte): Frag[] {
+  if (e.variante === "imagesH") return [t("Calcule "), l(`h\\left(${e.xs![PHASES.indexOf(p)]!.L}\\right)`), t(" (valeur exacte), si cette image existe.")];
+  return consigne(e, p);
+}
+
 function mode(e: ExerciceContexte, p: PhaseContexte): ModeEcran {
   const d = e.d;
   if (e.variante === "ceramiste") {
-    if (p === "e1") return { type: "champs", champs: [{ label: "Prix d'achat", labelLatex: `A(${d.x0})=`, unite: "€", placeholder: "ex. : 120,5" }] };
-    if (p === "e2") return { type: "champs", champs: [{ label: "Prix de vente", labelLatex: `V\\big(A(${d.x0})\\big)\\approx`, unite: "€", placeholder: "ex. : 250,75" }] };
-    return { type: "champs", champs: [{ label: "Prix de vente en fonction de x", labelLatex: "(V\\circ A)(x)=", placeholder: "ex. : -0,02x² + 18x + 110", apercu: true }] };
+    if (p === "e1") return { type: "champs", champs: [{ label: "Prix d'achat", labelLatex: `A(${d.x0})=`, unite: "€", placeholder: "ex : 120,5" }] };
+    if (p === "e2") return { type: "champs", champs: [{ label: "Prix de vente", labelLatex: `V\\big(A(${d.x0})\\big)\\approx`, unite: "€", placeholder: "ex : 250,75" }] };
+    return { type: "champs", champs: [{ label: "Prix de vente en fonction de x", labelLatex: "(V\\circ A)(x)=", placeholder: "ex : -0,02x² + 18x + 110", apercu: true }] };
   }
   if (e.variante === "gaz") {
-    if (p === "e1") return { type: "champs", champs: [{ label: "Volume", labelLatex: `V(${d.t0})=`, unite: "m³", placeholder: "ex. : 0,015" }] };
-    if (p === "e2") return { type: "champs", champs: [{ label: "Pression", labelLatex: `p\\big(V(${d.t0})\\big)\\approx`, unite: "Pa", placeholder: "ex. : 350000" }] };
-    return { type: "champs", champs: [{ label: "Instant", labelLatex: "t\\approx", unite: "s", placeholder: "ex. : 2,45" }] };
+    if (p === "e1") return { type: "champs", champs: [{ label: "Volume", labelLatex: `V(${d.t0})=`, unite: "m³", placeholder: "ex : 0,015" }] };
+    if (p === "e2") return { type: "champs", champs: [{ label: "Pression", labelLatex: `p\\big(V(${d.t0})\\big)\\approx`, unite: "Pa", placeholder: "ex : 350000" }] };
+    return { type: "champs", champs: [{ label: "Instant", labelLatex: "t\\approx", unite: "s", placeholder: "ex : 2,45" }] };
   }
   const i = PHASES.indexOf(p);
-  return { type: "champs", champs: [{ label: "Image", labelLatex: `h\\left(${e.xs![i]!.L}\\right)=`, placeholder: "ex. : √5 ou n'existe pas", raccourcis: [{ libelle: "√", texte: "√" }, { libelle: "n'existe pas", texte: "n'existe pas" }] }] };
+  return { type: "champs", champs: [{ label: "Image", labelLatex: `h\\left(${e.xs![i]!.L}\\right)=`, placeholder: "ex : √7 ou sqrt(7)", saisie: { type: "existence", valeur: "n'existe pas" } }] };
 }
 
 function diagnostiquer(e: ExerciceContexte, p: PhaseContexte, v: string[]): StatutVerification[] {
@@ -312,12 +319,13 @@ export const DEFINITION_CONTEXTE: DefinitionEcrans<ExerciceContexte, PhaseContex
         : `Image ${PHASES.indexOf(p) + 1}`,
   consigneGenerale,
   consigne,
+  consigneEcran,
   approchee,
   aide1,
   aide2,
   diagnostiquer,
   piege: piegeContexte,
-  messageIllisible: (e, p) => (e.variante === "ceramiste" && p === "e3" ? "Expression non reconnue : écris un polynôme comme -0,02x² + 18x + 110. Cette saisie ne compte pas comme une tentative." : e.variante === "imagesH" ? "Écris une valeur exacte (2, √3) ou « n'existe pas ». Cette saisie ne compte pas comme une tentative." : "Écris un nombre (virgule ou point décimal). Cette saisie ne compte pas comme une tentative."),
+  messageIllisible: (e, p) => (e.variante === "ceramiste" && p === "e3" ? "Expression non reconnue : vérifie les parenthèses, les signes et la place de x, par exemple -0,02x^2 + 18x + 110. Cette saisie ne compte pas comme une tentative." : e.variante === "imagesH" ? MESSAGES_56.valeurExacte : "Nombre non reconnu : écris un nombre, par exemple 2,45 (virgule ou point). Cette saisie ne compte pas comme une tentative."),
   reponseAttendue,
   recap: reponseAttendue,
   correction,

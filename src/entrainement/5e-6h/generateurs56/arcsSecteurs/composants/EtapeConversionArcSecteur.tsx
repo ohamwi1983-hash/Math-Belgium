@@ -49,7 +49,7 @@ export function EtapeConversionArcSecteur({ exercice, tentativesUtilisees, tenta
       <ApercuExpressionLatex texte={texte} label={labelReponseConversion(exercice)} />
       <div className="field field-inline">
         <label className="field-label field-label-minuscule">{labelReponseConversion(exercice)}</label>
-        <input type="text" className={`text-input${texteErronee ? " is-erronee" : ""}`} value={texte} onChange={(e) => setTexte(e.target.value)} placeholder={exercice.direction === "degVersRad" ? "ex : 5π" : "ex : 37,5"} />
+        <input type="text" className={`text-input${texteErronee ? " is-erronee" : ""}`} value={texte} onChange={(e) => setTexte(e.target.value)} placeholder={exercice.direction === "degVersRad" ? "ex : 5π ou 5pi" : "ex : 37,5"} />
       </div>
       <AidesTrig niveauAide={niveauAide} aides={aidesConversion(latexAideConversionNiveau2(exercice))} />
       {!validation && (

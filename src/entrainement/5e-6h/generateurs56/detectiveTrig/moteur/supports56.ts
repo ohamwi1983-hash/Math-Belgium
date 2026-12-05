@@ -358,9 +358,9 @@ export function aideSaisieSupport56(e: Support56): string {
     case "cercle":
       return "Écris la mesure principale en degrés, par exemple −30 ou 150.";
     case "associes":
-      return "Écris la valeur exacte, par exemple −√3/2 ou √3 (bouton √).";
+      return "Écris la valeur exacte, par exemple −√3/2 (ou -sqrt(3)/2) ou √3.";
     case "tangente":
-      return "Écris toutes les abscisses séparées par « ; », par exemple π/4 ; 3π/4.";
+      return "Écris chaque abscisse dans sa case (+ Ajouter une solution), par exemple π/4 (ou pi/4).";
     case "son":
       return "Écris la longueur d'onde en mètres, par exemple 0,86.";
   }

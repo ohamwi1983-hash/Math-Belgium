@@ -129,31 +129,31 @@ export function champs(e: E, phase: PhaseHeron): ChampEcran[] {
     switch (phase) {
       case "rect2":
         return [
-          { label: "longueur a₂", labelLatex: "a_2=", placeholder: "ex. : 5,5" },
-          { label: "largeur", labelLatex: `\\dfrac{${e.A}}{a_2}=`, placeholder: "ex. : 3,2727" },
+          { label: "longueur a₂", labelLatex: "a_2=", placeholder: "ex : 5,5" },
+          { label: "largeur", labelLatex: `\\dfrac{${e.A}}{a_2}=`, placeholder: "ex : 3,2727" },
         ];
       case "encadrement":
         return [
-          { label: "minorant", labelLatex: "\\text{minorant}=", placeholder: "ex. : 4,1036" },
-          { label: "majorant", labelLatex: "\\text{majorant}=", placeholder: "ex. : 4,3864" },
+          { label: "minorant", labelLatex: "\\text{minorant}=", placeholder: "ex : 4,1036" },
+          { label: "majorant", labelLatex: "\\text{majorant}=", placeholder: "ex : 4,3864" },
         ];
       case "etapes":
-        return [{ label: "numéro du rectangle", labelLatex: "n=", placeholder: "ex. : 6" }];
+        return [{ label: "numéro du rectangle", labelLatex: "n=", placeholder: "ex : 6" }];
       default:
-        return [{ label: `valeur approchée de √${e.A}`, labelLatex: `${racineL(e)}\\approx`, placeholder: "ex. : 4,2426" }];
+        return [{ label: `valeur approchée de √${e.A}`, labelLatex: `${racineL(e)}\\approx`, placeholder: "ex : 4,2426" }];
     }
   }
   switch (phase) {
     case "carre1":
     case "carre2":
       return [
-        { label: "u", labelLatex: "u=", placeholder: "ex. : 4" },
-        { label: "v", labelLatex: "v=", placeholder: "ex. : 2" },
+        { label: "u", labelLatex: "u=", placeholder: "ex : 4" },
+        { label: "v", labelLatex: "v=", placeholder: "ex : 2" },
       ];
     case "fraction":
-      return [{ label: `fraction proche de √${e.P}`, labelLatex: `\\sqrt{${e.P}}\\approx`, placeholder: "ex. : 17/12" }];
+      return [{ label: `fraction proche de √${e.P}`, labelLatex: `\\sqrt{${e.P}}\\approx`, placeholder: "ex : 17/12" }];
     default:
-      return [{ label: "écart", labelLatex: "\\text{écart}\\approx", placeholder: "ex. : 2,5·10^-3" }];
+      return [{ label: "écart", labelLatex: "\\text{écart}\\approx", placeholder: "ex : 2,5*10^-3" }];
   }
 }
 
@@ -231,9 +231,9 @@ export function messageIllisible(e: E, phase: PhaseHeron): string {
   if (phase === "etapes") return "Nombre non reconnu : écris un numéro de rectangle entier, par exemple 5. Cette saisie ne compte pas comme une tentative.";
   if (phase === "carre1" || phase === "carre2") return "Nombre non reconnu : écris des nombres entiers, par exemple 28 et 16. Cette saisie ne compte pas comme une tentative.";
   if (phase === "fraction") return "Fraction non reconnue : écris-la avec une barre, par exemple 97/56. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "ecart") return "Nombre non reconnu : écris par exemple 9,2·10^-5 ou 0,000092. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "ecart") return "Nombre non reconnu : écris un nombre, par exemple 0,000092 ou 9,2*10^-5. Cette saisie ne compte pas comme une tentative.";
   void e;
-  return "Nombre non reconnu : écris un nombre décimal comme 4,2426 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre décimal, par exemple 4,2426 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------

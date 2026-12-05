@@ -489,9 +489,9 @@ export function libellePhase(e: ExerciceDefinirSuite, phase: PhaseDefinirSuite):
 // Champs.
 // ============================================================================
 
-const PH_N = "ex. : 3n + 7";
-const PH_U = "ex. : 2u + 1 (u pour uₙ)";
-const PH_NOMBRE = "ex. : 12 ou −7/3";
+const PH_N = "ex : 3n + 7";
+const PH_U = "ex : 2u + 1 (u pour uₙ)";
+const PH_NOMBRE = "ex : 12 ou −7/3";
 
 export function champsEcran(e: ExerciceDefinirSuite, phase: PhaseDefinirSuite): ChampDef[] {
   const termes = e.variante === "nature-termes" ? e.termes : [];
@@ -515,11 +515,11 @@ export function champsEcran(e: ExerciceDefinirSuite, phase: PhaseDefinirSuite): 
     case "difference":
       return [{ label: "uₙ₊₁ − uₙ =", labelLatex: "u_{n+1}-u_n=", placeholder: e.variante === "nature-recurrence" ? PH_U : PH_N, type: e.variante === "nature-recurrence" ? "un" : "n" }];
     case "quotient":
-      return [{ label: "uₙ₊₁ / uₙ =", labelLatex: "\\dfrac{u_{n+1}}{u_n}=", placeholder: e.variante === "nature-recurrence" ? PH_U : "ex. : (n + 2)/(n + 1)", type: e.variante === "nature-recurrence" ? "un" : "n" }];
+      return [{ label: "uₙ₊₁ / uₙ =", labelLatex: "\\dfrac{u_{n+1}}{u_n}=", placeholder: e.variante === "nature-recurrence" ? PH_U : "ex : (n + 2)/(n + 1)", type: e.variante === "nature-recurrence" ? "un" : "n" }];
     case "ecarts":
-      return termes.slice(1).map((_, i) => ({ label: `u${indiceTexte(i + 2)} − u${indiceTexte(i + 1)} =`, labelLatex: `u_{${i + 2}}-u_{${i + 1}}=`, placeholder: "ex. : −4", type: "nombre" as const }));
+      return termes.slice(1).map((_, i) => ({ label: `u${indiceTexte(i + 2)} − u${indiceTexte(i + 1)} =`, labelLatex: `u_{${i + 2}}-u_{${i + 1}}=`, placeholder: "ex : −4", type: "nombre" as const }));
     case "rapports":
-      return termes.slice(1).map((_, i) => ({ label: `u${indiceTexte(i + 2)} / u${indiceTexte(i + 1)} =`, labelLatex: `\\dfrac{u_{${i + 2}}}{u_{${i + 1}}}=`, placeholder: "ex. : 3 ou 5/2", type: "nombre" as const }));
+      return termes.slice(1).map((_, i) => ({ label: `u${indiceTexte(i + 2)} / u${indiceTexte(i + 1)} =`, labelLatex: `\\dfrac{u_{${i + 2}}}{u_{${i + 1}}}=`, placeholder: "ex : 3 ou 5/2", type: "nombre" as const }));
     case "verdict":
       return [];
   }

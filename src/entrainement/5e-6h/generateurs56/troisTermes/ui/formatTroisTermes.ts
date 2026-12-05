@@ -233,16 +233,16 @@ export function champsEcran(e: ExerciceTroisTermes, phase: PhaseTroisTermes): Ch
     case "relation":
       return [];
     case "equation":
-      return [{ label: "Équation réduite (membre de gauche)", suffixeLatex: "=0", placeholder: "expression en x" }];
+      return [{ label: "Équation réduite (membre de gauche)", suffixeLatex: "=0", placeholder: "ex : 7x^2 − 3x" }];
     case "solutions":
-      return [{ label: "x", labelLatex: "x=", placeholder: "valeur de x" }];
+      return [{ label: "x", labelLatex: "x=", placeholder: "ex : 13/4" }];
     case "termes": {
       const lettre = e.variante === "arithmetique" ? "r" : "q";
       return analyser(e).valables.flatMap((x): ChampDef[] => [
-        { label: `a (x = ${x})`, labelLatex: "a=", placeholder: "valeur de a", groupeLatex: `x=${nb(x)}` },
-        { label: `b (x = ${x})`, labelLatex: "b=", placeholder: "valeur de b" },
-        { label: `c (x = ${x})`, labelLatex: "c=", placeholder: "valeur de c" },
-        { label: `${lettre} (x = ${x})`, labelLatex: `${lettre}=`, placeholder: "raison" },
+        { label: `a (x = ${x})`, labelLatex: "a=", placeholder: "ex : 13/4", groupeLatex: `x=${nb(x)}` },
+        { label: `b (x = ${x})`, labelLatex: "b=", placeholder: "ex : 13/4" },
+        { label: `c (x = ${x})`, labelLatex: "c=", placeholder: "ex : 13/4" },
+        { label: `${lettre} (x = ${x})`, labelLatex: `${lettre}=`, placeholder: "ex : −7/2" },
       ]);
     }
   }

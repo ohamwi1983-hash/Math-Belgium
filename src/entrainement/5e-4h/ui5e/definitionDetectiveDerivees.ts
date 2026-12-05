@@ -1,7 +1,7 @@
 import type { ExerciceDetectiveDerivees } from "../core5e/detectiveDerivees.types";
 import type { DefinitionEcrans } from "./ecransTrigo.types";
 import type { PhaseDetectiveDerivees } from "./formatDetectiveDerivees";
-import { aide1, aide2, champs, consigne, consigneGenerale, explicationChoix, libelle, messageIllisible, numeroLigneFausse, optionsErreur, optionsLigne, PHASES, recap, reponse } from "./formatDetectiveDerivees";
+import { aide1, aide2, champs, consigne, consigneEcran, consigneGenerale, explicationChoix, libelle, messageIllisible, numeroLigneFausse, optionsErreur, optionsLigne, PHASES, recap, reponse } from "./formatDetectiveDerivees";
 import { copie } from "../moteur5e/modeleDetectiveDerivees";
 import { diagnostiquer, piege } from "../moteur5e/verificationDetectiveDerivees";
 import { correctionDetailleeDetectiveDerivees } from "../generateurs5e/detectiveDerivees/corrigeDetaille";
@@ -19,6 +19,7 @@ export const DEFINITION_DETECTIVE_DERIVEES: DefinitionEcrans<ExerciceDetectiveDe
   consigneGenerale,
   copie: (e, p) => ({ lignes: copie(e).lignes, signalee: p === "ligne" ? null : copie(e).ligneFausse }),
   consigne,
+  consigneEcran,
   aide1,
   aide2,
   aidesChoixDeuxNiveaux: true,

@@ -142,9 +142,9 @@ function consigne(e: ExerciceInstable, p: PhaseInstable): Frag[] {
 }
 function mode(e: ExerciceInstable, p: PhaseInstable): ModeEcran {
   if (p === "comportement") return { type: "choix", options: options(e) };
-  if (p === "u2") return { type: "champs", champs: [{ label: "u2", labelLatex: "u_2=", placeholder: "valeur exacte (fraction)" }] };
-  if (p === "facteur") return { type: "champs", champs: [{ label: "k", labelLatex: "k=", placeholder: "nombre" }] };
-  return { type: "champs", champs: [{ label: `e${e.n}`, labelLatex: `e_{${e.n}}\\approx`, placeholder: "ex. 2930 ou 0,0003" }] };
+  if (p === "u2") return { type: "champs", champs: [{ label: "u2", labelLatex: "u_2=", placeholder: "ex : 7/3" }] };
+  if (p === "facteur") return { type: "champs", champs: [{ label: "k", labelLatex: "k=", placeholder: "ex : 2,5" }] };
+  return { type: "champs", champs: [{ label: `e${e.n}`, labelLatex: `e_{${e.n}}\\approx`, placeholder: "ex : 2930 ou 0,0003" }] };
 }
 function diagnostiquer(e: ExerciceInstable, p: PhaseInstable, v: string[]): StatutVerification[] {
   if (p === "comportement") return [v[0] === bonne(e) ? "correct" : "not_equivalent"];

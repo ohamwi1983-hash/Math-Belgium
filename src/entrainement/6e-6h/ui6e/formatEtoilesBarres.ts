@@ -1,7 +1,7 @@
 import type { Exercice104, Phase104 } from "../core6e/etoilesBarres";
 import { barres, pLibre, reponse104, symboles } from "../core6e/etoilesBarres";
 import type { AideEcran, ChampEcran, Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
-import { lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { aideSaisie, lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
 import { CL, GL, mil } from "./nombresCombinatoireLotH";
 
 /**
@@ -105,7 +105,7 @@ export function champs104(e: E, p: P): ChampEcran[] {
       { label: "Symboles en tout", labelLatex: "\\text{symboles}=", placeholder: "étoiles + barres" },
       { label: "Barres", labelLatex: "\\text{barres}=", placeholder: "nombre de barres" },
     ];
-  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", raccourcis: [{ libelle: "!", texte: "!" }] }];
+  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 export function reponse104Frag(e: E, p: P): Frag[] {

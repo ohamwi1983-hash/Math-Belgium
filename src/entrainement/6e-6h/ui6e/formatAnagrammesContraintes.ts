@@ -1,7 +1,7 @@
 import type { Exercice103, Phase103 } from "../core6e/anagrammesContraintes";
 import { consonnesDe, effectifs, effectifsCollees, nbOccurrences, phases103, sansUne, valeur103, voyellesDe } from "../core6e/anagrammesContraintes";
 import type { AideEcran, ChampEcran, Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
-import { lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { aideSaisie, lx, tx } from "../../5e-4h/ui5e/ecransTrigo.types";
 import { mil, multinomialeLatex } from "./nombresCombinatoireLotH";
 import { descriptionLettres } from "../core6e/motsLotH";
 
@@ -89,7 +89,7 @@ export function consigne103(e: E, p: P): Frag[] {
 }
 
 export function champs103(_e: E, p: P): ChampEcran[] {
-  return [{ label: libelle103(_e, p), labelLatex: "N=", placeholder: "nombre ou calcul", raccourcis: [{ libelle: "!", texte: "!" }] }];
+  return [{ label: libelle103(_e, p), labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 /** Calcul de l'écran (LaTeX, sans le résultat). */

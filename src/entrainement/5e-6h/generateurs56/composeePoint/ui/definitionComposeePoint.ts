@@ -25,11 +25,11 @@ export const DEFINITION_COMPOSEE_POINT: DefinitionEcrans<ExerciceComposeePoint, 
       return {
         type: "champs",
         symboles: { label: "Fonction appliquée d'abord", options: SYMBOLES_FONCTION },
-        champs: [{ label: `Son image de ${e.a}`.replace("-", "−"), placeholder: "ex. : 5", apercuLatex: apercuNombre }],
+        champs: [{ label: `Son image de ${e.a}`.replace("-", "−"), placeholder: "ex : 5", apercuLatex: apercuNombre }],
       };
     return {
       type: "champs",
-      champs: [{ label: "Valeur exacte", labelLatex: `${composeeL(e)}=`, placeholder: "ex. : √5, 3/4 ou 2√3/3", apercuLatex: apercuNombre, raccourcis: [{ libelle: "√", texte: "√" }] }],
+      champs: [{ label: "Valeur exacte", labelLatex: `${composeeL(e)}=`, placeholder: "ex : √7 ou sqrt(7)", apercuLatex: apercuNombre, raccourcis: [{ libelle: "√", texte: "√" }] }],
     };
   },
   libelle,

@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { limL, limLP } from "../../communRbarre56";
@@ -144,22 +145,18 @@ const OPTIONS_FORME: OptionEcran[] = [
 ];
 const OPTIONS_TECHNIQUE: OptionEcran[] = (["direct", "factoriser", "dominant", "conjugue"] as Technique[]).map((t) => ({ id: t, fragments: [tx(NOMS_TECHNIQUES[t])] }));
 
-const CHAMP_LIMITE: ChampEcran = {
-  label: "Limite",
-  labelLatex: "\\text{limite}=",
-  placeholder: "un nombre, +∞ ou −∞",
-  raccourcis: [
-    { libelle: "+∞", texte: "+∞" },
-    { libelle: "−∞", texte: "−∞" },
-  ],
-};
+/** Champ de limite (lot 2 de la saisie) : étiquette complète en KaTeX, limite finie tapée, ±∞ par boutons (5gen20). */
+function champLimite(e: E): ChampEcran {
+  const labelLatex = e.variante === "technique" ? `${limTechL(e)}\\left(${expressionL(e)}\\right)=` : `${limOperationL(e)}=`;
+  return { label: "Limite", labelLatex, placeholder: "ex : 2,5", saisie: { type: "limite" } };
+}
 
 export function mode(e: E, p: P): ModeEcran {
   if (p === "nature") return { type: "choix", options: OPTIONS_NATURE };
   if (p === "forme") return { type: "choix", options: OPTIONS_FORME };
   if (p === "technique") return { type: "choix", options: OPTIONS_TECHNIQUE };
   if (p === "resultat" && estChoix(e, p)) return { type: "choix", options: OPTIONS_FI };
-  return { type: "champs", champs: [CHAMP_LIMITE] };
+  return { type: "champs", champs: [champLimite(e)] };
 }
 
 export function bonneOption(e: E, p: P): string {
@@ -325,8 +322,8 @@ export function transformeeL(e: ExerciceTechnique): string {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (estChoix(e, p)) return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre (entier, fraction ou décimal à virgule), +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  if (estChoix(e, p)) return "";
+  return MESSAGES_56.limite;
 }
 
 /* --- réponses -------------------------------------------------------------------------------- */

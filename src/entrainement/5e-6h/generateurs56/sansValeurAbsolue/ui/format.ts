@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { q, qL } from "../../communReels/outilsReels";
@@ -63,11 +64,11 @@ export function mode(_e: E, p: P): ModeEcran {
     return {
       type: "champs",
       champs: [
-        { label: "Plus petit zéro", labelLatex: "z_1=", placeholder: "ex. : −3/2" },
-        { label: "Plus grand zéro", labelLatex: "z_2=", placeholder: "ex. : 1" },
+        { label: "Plus petit zéro", labelLatex: "z_1=", placeholder: "ex : −3/2" },
+        { label: "Plus grand zéro", labelLatex: "z_2=", placeholder: "ex : 1" },
       ],
     };
-  return { type: "champs", champs: [{ label: "Expression de f(x) sur cet intervalle", labelLatex: `f(x)=`, placeholder: "ex. : −3x − 2", apercu: true }] };
+  return { type: "champs", champs: [{ label: "Expression de f(x) sur cet intervalle", labelLatex: `f(x)=`, placeholder: "ex : −3x − 2", apercu: true }] };
 }
 
 /** Valeur test entière (ou demi-entière) dans l'intervalle i. */
@@ -95,8 +96,8 @@ export function aide2(e: E, p: P): AideEcran {
 }
 
 export function messageIllisible(_e: E, p: P): string {
-  if (p === "zeros") return "Écris deux nombres (par exemple −3/2 et 1). Cette saisie ne compte pas comme une tentative.";
-  return "Écris une expression en x, par exemple −3x − 2. Cette saisie ne compte pas comme une tentative.";
+  if (p === "zeros") return MESSAGES_56.nombre;
+  return MESSAGES_56.expression;
 }
 
 export function reponse(e: E, p: P): Frag[] {

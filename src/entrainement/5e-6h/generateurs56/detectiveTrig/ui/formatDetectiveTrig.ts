@@ -108,11 +108,11 @@ export function aideSaisie(e: DonneesDetectiveTrig): string {
   if (estSupport56(e)) return aideSaisieSupport56(e);
   switch (e.variante) {
     case "secteur":
-      return "Écris la valeur exacte, par exemple 6π ou 25π/4 (bouton π ou « pi »).";
+      return "Écris la valeur exacte, par exemple 6π ou 25π/4 (ou 25pi/4).";
     case "parametres":
       return "Écris une abscisse exacte, par exemple 5π/12 ou −π/8.";
     default:
-      return "Écris toutes les solutions séparées par « ; », par exemple π/6 ; 5π/6.";
+      return "Écris chaque solution dans sa case (+ Ajouter une solution), par exemple π/6 (ou pi/6).";
   }
 }
 

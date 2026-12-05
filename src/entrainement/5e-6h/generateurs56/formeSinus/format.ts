@@ -140,16 +140,16 @@ export function champs(e: E, phase: PhaseFormeSinus): ChampEcran[] {
   switch (phase) {
     case "amplitude":
       return [
-        { label: "amplitude A", labelLatex: "A=", placeholder: "ex. : 2" },
-        { label: "décalage vertical b", labelLatex: "b=", placeholder: "ex. : −1" },
+        { label: "amplitude A", labelLatex: "A=", placeholder: "ex : 2" },
+        { label: "décalage vertical b", labelLatex: "b=", placeholder: "ex : −1" },
       ];
     case "phase":
       return [
-        { label: "pulsation ω", labelLatex: "\\omega=", placeholder: "ex. : π/2 ou 3" },
-        { label: "déphasage φ", labelLatex: "\\varphi=", placeholder: "ex. : −π/6" },
+        { label: "pulsation ω", labelLatex: "\\omega=", placeholder: "ex : 3π/7 ou 3pi/7" },
+        { label: "déphasage φ", labelLatex: "\\varphi=", placeholder: "ex : −2π/7 ou -2pi/7" },
       ];
     default:
-      return [{ label: `${nomF(e)}(${e.x0})`, labelLatex: `${nomF(e)}(${e.x0})=`, placeholder: "ex. : 1 + √3 ou 2,73" }];
+      return [{ label: `${nomF(e)}(${e.x0})`, labelLatex: `${nomF(e)}(${e.x0})=`, placeholder: "ex : 1 + √7 ou 1 + sqrt(7)" }];
   }
 }
 
@@ -233,9 +233,9 @@ export function aide2(e: E, phase: PhaseFormeSinus): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseFormeSinus): string {
-  if (phase === "phase") return "Valeur non reconnue : écris par exemple 2 pour ω et −π/3 ou -pi/3 pour φ. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "verifier") return "Valeur non reconnue : écris par exemple 1 + √3, 5/2 ou 2,73. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre comme 3 ou −2. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "phase") return "Nombre non reconnu : écris un nombre exact, par exemple 2 ou −π/3 (ou -pi/3). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "verifier") return "Nombre non reconnu : écris un nombre, par exemple 1 + √3 (ou 1 + sqrt(3)), 5/2 ou 2,73. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 3 ou −2. Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -277,3 +277,36 @@ export const phiBrutL = (e: E) => piL(e.phiBrut);
 export const reductionNecessaire = (e: E) => valeurRat(e.phiBrut) !== valeurRat(e.phi);
 export const sinX0L = (e: E) => sinExactL(e.sinPhiX0);
 export const argX0Rat = (e: E) => (e.variante === "grandeRoue" ? plus({ n: 1, d: 1 }, e.phi) : e.phi);
+
+/* ------------------------------------------------------------------------------------------------
+ * Un paramètre par écran (décision du professeur du 05/12/2026, comme 5gen8) : consigne et aides de chaque écran
+ * de la définition d'écran (`ecran.ts`) ; le papier garde les phases d'origine.
+ * ---------------------------------------------------------------------------------------------- */
+
+export function consigneParametre(e: E, phase: PhaseFormeSinus, i: number): Frag[] | null {
+  if (phase === "amplitude") return i === 0 ? [tx("Donne l'amplitude "), lx("A"), tx(" (un nombre positif).")] : [tx("Donne le décalage vertical "), lx("b"), tx(".")];
+  if (phase === "phase") return i === 0 ? [tx("Donne la pulsation "), lx("\\omega"), tx(".")] : [tx("Donne le déphasage "), lx("\\varphi"), tx(", ramené dans "), lx("\\left]-\\pi\\,;\\pi\\right]"), tx(".")];
+  void e;
+  return null;
+}
+
+export function aide1Parametre(e: E, phase: PhaseFormeSinus, i: number): AideEcran | null {
+  if (phase === "amplitude")
+    return i === 0
+      ? { texte: [tx(`Dans A sin(ωx + φ) + b, l'amplitude A est la moitié de l'écart entre le maximum et le minimum : elle est toujours positive ${COURS_8}.`)] }
+      : { texte: [tx(`Dans A sin(ωx + φ) + b, le décalage vertical b est la valeur autour de laquelle la courbe oscille ${COURS_8}.`)] };
+  if (phase === "phase" && i === 0) return { texte: [tx("Dans A sin(ωx + φ) + b, la pulsation ω est le nombre qui multiplie la variable dans l'argument du sinus.")] };
+  void e;
+  return null;
+}
+
+export function aide2Parametre(e: E, phase: PhaseFormeSinus, i: number): AideEcran | null | undefined {
+  if (phase === "amplitude") {
+    if (i === 1) return { texte: [tx("Ici, b est le terme constant de l'expression.")] };
+    if (e.variante === "moinsSinus" || e.variante === "moinsCosinus" || e.variante === "grandeRoue")
+      return { texte: [tx("Ici, le coefficient devant la fonction trigonométrique est négatif : "), lx("A"), tx(" est sa valeur absolue ; le signe « − » sera pris en charge par l'angle.")] };
+    return { texte: [tx("Ici, lis le coefficient devant la fonction trigonométrique.")] };
+  }
+  if (phase === "phase" && i === 0) return e.variante === "factorisee" ? { texte: [tx("Ici, "), lx("\\omega"), tx(" est le facteur devant la parenthèse.")] } : aide2(e, phase);
+  return undefined;
+}

@@ -141,10 +141,10 @@ export function tropArrondi(brut: string, cibles: number[], d: number, tol: numb
 }
 
 export const MESSAGE_MONTANT =
-  "Montant non reconnu : écris un nombre comme 1 307,39 (virgule ou point, le signe € est facultatif). Cette saisie ne compte pas comme une tentative.";
+  "Montant non reconnu : écris un nombre, par exemple 1 307,39 (virgule ou point, le signe € est facultatif). Cette saisie ne compte pas comme une tentative.";
 export const MESSAGE_TAUX =
-  "Taux non reconnu : écris un nombre comme 3,5 (en %) ou 0,035 (écriture décimale). Cette saisie ne compte pas comme une tentative.";
-export const MESSAGE_ENTIER = "Nombre non reconnu : écris un nombre entier comme 68. Cette saisie ne compte pas comme une tentative.";
+  "Taux non reconnu : écris un nombre, par exemple 3,5 (en %) ou 0,035 (écriture décimale). Cette saisie ne compte pas comme une tentative.";
+export const MESSAGE_ENTIER = "Nombre non reconnu : écris un nombre entier, par exemple 68. Cette saisie ne compte pas comme une tentative.";
 
 /* ----------------------------------------------------------------------------------------------
  * Tirages

@@ -2,7 +2,7 @@ import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceIrrationnelle } from "./generateurs56/asymptotesIrrationnelles";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceIrrationnelle } from "./generateurs56/asymptotesIrrationnelles";
-import { DEFINITION_IRRATIONNELLE } from "./generateurs56/asymptotesIrrationnelles/definition";
+import { DEFINITION_IRRATIONNELLE_ECRAN } from "./generateurs56/asymptotesIrrationnelles/ecran";
 import type { PhaseIrrationnelle } from "./generateurs56/asymptotesIrrationnelles/format";
 
 /**
@@ -15,7 +15,7 @@ const CONFIG: ConfigAppEcrans<ExerciceIrrationnelle, PhaseIrrationnelle> = {
   titre: "Asymptotes d'une fonction irrationnelle",
   eyebrow: "5e (6h) — Entraînement",
   sousTitre: "Limites et asymptotes",
-  definition: DEFINITION_IRRATIONNELLE,
+  definition: DEFINITION_IRRATIONNELLE_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceIrrationnelle,
   genererVariante: construireAvecVarianteId,

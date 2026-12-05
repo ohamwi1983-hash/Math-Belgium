@@ -143,13 +143,13 @@ export function champs(_e: E, p: P): ChampEcran[] {
     case "tauxA":
     case "tauxB":
     case "tauxNet":
-      return [{ label: "taux", labelLatex: "", unite: "%", placeholder: "ex. : 5,72" }];
+      return [{ label: "taux", labelLatex: "\\text{taux}=", unite: "%", placeholder: "ex : 5,72" }];
     case "brut":
-      return [{ label: "intérêt brut", labelLatex: "I_{\\text{brut}}=", unite: "€", placeholder: "ex. : 87,50" }];
+      return [{ label: "intérêt brut", labelLatex: "I_{\\text{brut}}=", unite: "€", placeholder: "ex : 87,50" }];
     case "net":
-      return [{ label: "intérêt net", labelLatex: "I_{\\text{net}}=", unite: "€", placeholder: "ex. : 61,25" }];
+      return [{ label: "intérêt net", labelLatex: "I_{\\text{net}}=", unite: "€", placeholder: "ex : 61,25" }];
     case "valeur":
-      return [{ label: "valeur", labelLatex: "V=", unite: "€", placeholder: "ex. : 14 532,18" }];
+      return [{ label: "valeur", labelLatex: "V=", unite: "€", placeholder: "ex : 14 532,18" }];
     default:
       return [];
   }

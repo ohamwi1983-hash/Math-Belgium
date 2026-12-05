@@ -1,8 +1,8 @@
 import type { ExerciceDetectiveFonctions } from "../core5e/detectiveFonctions.types";
 import { copie, descriptionFragments, DESCRIPTION_CORRECTE, nombreLignes } from "../moteur5e/modeleDetectiveFonctions";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
-import { apercuEnsemble, RACCOURCIS_ENSEMBLE } from "../moteur5e/ensemblesReels";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
+import { apercuEnsemble } from "../moteur5e/ensemblesReels";
 import { saisieTrigVersLatex } from "../moteur5e/saisieTrig";
 
 /**
@@ -50,7 +50,7 @@ function apercuNombre(t: string): string | null {
 
 export function champ(e: E): ChampEcran {
   const v = copie(e).valeur;
-  if (v.genre === "ensemble") return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuEnsemble, raccourcis: RACCOURCIS_ENSEMBLE };
+  if (v.genre === "ensemble") return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuEnsemble, aideSaisie: aideSaisie({ ensemble: true }) };
   if (v.genre === "expression") return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercu: true };
   return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuNombre };
 }

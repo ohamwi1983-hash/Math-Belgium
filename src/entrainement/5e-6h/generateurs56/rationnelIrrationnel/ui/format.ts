@@ -72,7 +72,7 @@ export function aide2(e: E, p: P): AideEcran {
 }
 
 export function messageIllisible(): string {
-  return "Choisis un des quatre ensembles. Cette saisie ne compte pas comme une tentative.";
+  return "";
 }
 
 /** « A = 2\sqrt{3} \in ℝ∖ℚ ». */

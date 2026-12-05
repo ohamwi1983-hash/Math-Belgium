@@ -157,10 +157,10 @@ function options(e: ExerciceFractale): OptionEcran[] {
 function mode(e: ExerciceFractale, p: PhaseFractale): ModeEcran {
   if (p === "limitePerimetre" || p === "limites") return { type: "choix", options: options(e) };
   const champs = {
-    nombre: { label: e.famille56 === "koch" ? "nombre de côtés" : "nombre de triangles", labelLatex: e.famille56 === "koch" ? `N_{${e.n}}=` : `T_{${e.n}}=`, placeholder: "entier" },
-    perimetre: { label: "périmètre", labelLatex: `P_{${e.n}}=`, placeholder: "nombre", unite: "cm" },
-    aire: { label: "aire", labelLatex: `A_{${e.n}}=`, placeholder: "nombre", unite: "cm²" },
-    aireLimite: { label: "facteur", labelLatex: "\\lim A_n=", placeholder: "nombre ou fraction", unite: "× A₀" },
+    nombre: { label: e.famille56 === "koch" ? "nombre de côtés" : "nombre de triangles", labelLatex: e.famille56 === "koch" ? `N_{${e.n}}=` : `T_{${e.n}}=`, placeholder: "ex : 4096" },
+    perimetre: { label: "périmètre", labelLatex: `P_{${e.n}}=`, placeholder: "ex : 2,5", unite: "cm" },
+    aire: { label: "aire", labelLatex: `A_{${e.n}}=`, placeholder: "ex : 2,5", unite: "cm²" },
+    aireLimite: { label: "facteur", labelLatex: "\\lim A_n=", placeholder: "ex : 13/7", unite: "× A₀" },
   } as const;
   return { type: "champs", champs: [champs[p as keyof typeof champs]] };
 }
