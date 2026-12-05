@@ -66,7 +66,7 @@ export const DEFINITION_IRRATIONNELLE_ECRAN: DefinitionEcrans<E, P> = {
     CAUCHY.includes(p)
       ? [tx("En "), lx(infL(p)), tx(", "), lx("f"), tx(" tend vers l'infini. Calcule "), lx(`m=\\lim\\limits_{x\\to ${infL(p)}}\\dfrac{f(x)}{x}`), tx(" et "), lx(`p=\\lim\\limits_{x\\to ${infL(p)}}\\big(f(x)-mx\\big)`), tx(", puis écris l'équation de l'asymptote oblique.")]
       : p === "domaine"
-        ? [tx("Détermine le domaine de "), lx("f"), tx(" : construis-le.")]
+        ? [tx("Exprime le domaine de définition de "), lx("f"), tx(" en notation ensembliste.")]
         : D.consigne(e, p),
   diagnostiquer: (e, p, v) => {
     if (p === "domaine") {
