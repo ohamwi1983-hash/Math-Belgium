@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { ChapterContent } from '../../content/types'
 import { useCompte } from '../../lib/compteContexte'
@@ -27,6 +27,10 @@ import { imprimerChapitre, imprimerChapitreAmenage, imprimerFormulaireAmenage, i
 export function OutilsChapitre({ chapter, avantImpression }: { chapter: ChapterContent; avantImpression?: () => void }) {
   const [menuOuvert, setMenuOuvert] = useState(false)
   const conteneurRef = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  // Menu « Imprimer » ouvert vers le HAUT quand, vers le bas, il passerait sous la barre du bas du téléphone
+  // (`.ge-barre`, fixe) ou sous le bord de l'écran — sinon ses dernières lignes sont inaccessibles.
+  const [versHaut, setVersHaut] = useState(false)
   const aUnFormulaire = !!chapter.formulaire
   const compte = useCompte()
   const professeur = compte.etat === 'connecte' && compte.profil?.actif === true
@@ -50,6 +54,28 @@ export function OutilsChapitre({ chapter, avantImpression }: { chapter: ChapterC
       document.removeEventListener('mousedown', fermerSiDehors)
       document.removeEventListener('keydown', fermerSurEchap)
     }
+  }, [menuOuvert])
+
+  useLayoutEffect(() => {
+    if (!menuOuvert) {
+      setVersHaut(false)
+      return
+    }
+    const menu = menuRef.current
+    const conteneur = conteneurRef.current
+    if (!menu || !conteneur) return
+    const barre = document.querySelector('.ge-barre')
+    const hautBarre = barre && getComputedStyle(barre).display !== 'none' ? barre.getBoundingClientRect().top : window.innerHeight
+    const limiteBas = Math.min(window.innerHeight, hautBarre) - 8
+    const haut = menu.offsetHeight
+    const outils = conteneur.getBoundingClientRect()
+    if (outils.bottom + 6 + haut <= limiteBas) return
+    if (outils.top - 6 - haut >= 8) {
+      setVersHaut(true)
+      return
+    }
+    // Pas la place au-dessus non plus : on fait défiler juste assez pour voir tout le menu.
+    window.scrollBy({ top: outils.bottom + 6 + haut - limiteBas })
   }, [menuOuvert])
 
   function lancer(impression: () => void) {
@@ -110,7 +136,7 @@ export function OutilsChapitre({ chapter, avantImpression }: { chapter: ChapterC
           <span>Imprimer</span>
         </button>
         {menuOuvert && (
-          <div className="lecture-menu-impression" role="menu">
+          <div ref={menuRef} className={`lecture-menu-impression${versHaut ? ' vers-haut' : ''}`} role="menu">
             <button type="button" role="menuitem" onClick={() => lancer(imprimerChapitre)}>
               Chapitre entier
             </button>
