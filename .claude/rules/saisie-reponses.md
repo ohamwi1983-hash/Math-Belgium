@@ -284,5 +284,13 @@ du 05/12/2026).
   `liste`) et `EtapeCorrectionDetectiveSuites` (boutons ±∞ / « La somme n'existe pas » = choix). Un paramètre de sinusoïde
   par écran (56gen47, 48, 50). Papier et `?code=` identiques (300 générateurs). Détail : `feuilles-evaluations.md`,
   entrée « Saisie, lot 2 ».
+- [x] 05/12/2026 (après le lot 2, demande du professeur) : **56gen18** construit l'ensemble des solutions avec SON constructeur
+  (`EnsembleReelGuideBuilder`, comme 5gen1) — « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « Valeur(s) », « ∅ (vide) » —, équations
+  ET inéquations (une seule façon dans le générateur). Deux props FACULTATIVES ajoutées au constructeur (absentes : rien ne change
+  chez le professeur) : `avecValeurs` (bouton « Valeur(s) » : un champ par valeur, « + Ajouter une valeur », aperçu « {…} » ;
+  transmis comme des intervalles réduits à un point) et `onValiderTexte` (mode EXACT : bornes et valeurs avec √ / π gardées telles
+  qu'écrites, ensemble transmis en texte lu par `ensemblesReels.lireEnsemble`, aperçu √ en KaTeX, rappel « Valeur exacte : une racine
+  s'écrit √7 ou sqrt(7), une fraction 5/2. »). Socle : `mode: { type: "ensemble", …, avecValeurs, exact }`. Reste à aligner si le
+  professeur le demande : la famille « domaine par l'image » de 5e (6h) (`composerFonctions/domaineParImage`, intervalles tapés).
 - Écran du socle `EtapeEcransExp` (copie 6e de 6gen144–147, 152–155) : non touché (pas de `raccourcis`), étiquettes
   encore au-dessus du champ — à aligner si le professeur le demande.
