@@ -37,7 +37,7 @@ function optionsSlots(slots: SlotCE[]): OptionPolynomeLatex[] {
  * `.text-input.is-erronee` ailleurs sur la plateforme) si la valeur actuellement sélectionnée vient
  * d'être jugée fausse après une tentative ratée. `placeholder` (optionnel) force un premier état
  * "non choisi", value=`""`, retiré de la liste dès qu'une vraie valeur est sélectionnée. */
-function ComboboxTexte({
+export function ComboboxTexte({
   options,
   valeur,
   onChange,

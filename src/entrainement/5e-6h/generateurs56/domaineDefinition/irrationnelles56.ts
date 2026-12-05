@@ -309,3 +309,69 @@ export const adaptateurIrr = adaptateurEcrans56<ExerciceIrr, PhaseIrr>({
   criteres: () => ({ methode: 1, piege: 0, nombres: 0 }),
   profil: (e) => ({ casParticulier: null, forme: `irr-${e.forme}` }),
 });
+
+// ============================================================================
+// Écran « conditions d'existence » à la façon du professeur (5gen1, `EtapeCEDomaineDefinition`) : expression choisie
+// dans une liste + type de condition (≠ 0, ≥ 0, > 0), une ligne par condition. Le papier garde `optionsConditions`.
+// ============================================================================
+
+/** Expression proposée dans la liste : condition attendue (`attendu`), facultative (radicande toujours positif,
+ * décision A du professeur : l'écrire est juste aussi) ou distracteur (`attendu` absent). */
+export interface SlotCEIrr {
+  id: string;
+  texte: string;
+  attendu?: "≠" | "≥" | ">";
+  facultatif?: boolean;
+}
+
+/** Polynôme en texte brut, comme les listes du professeur (« 2x^2 + 12x + 16 », « x - 6 »). */
+const polyTexte = (c: number[]) => polyL(c).replace(/(?<=[^\s(^])([+-])/g, " $1 ");
+
+export function slotsCEIrr(e: ExerciceIrr): SlotCEIrr[] {
+  const d = e.d;
+  const rad = polyTexte(radicande(e));
+  if (e.forme === "deuxRacines")
+    return [
+      { id: "r2", texte: rad, attendu: "≥" },
+      { id: "r1", texte: `x^2 + ${d.p}`, attendu: "≥", facultatif: true },
+    ];
+  if (e.forme === "affineRacine") {
+    const aff = polyTexte([d.n!, d.m!]);
+    return [
+      { id: "rad", texte: rad, attendu: "≥" },
+      { id: "aff", texte: aff },
+      { id: "tout", texte: `${aff} + √(${rad})` },
+    ];
+  }
+  if (e.forme === "racineQuotient") {
+    const n = polyTexte([d.a!, d.b!]);
+    const dd = polyTexte([d.c!, d.dd!]);
+    return [
+      { id: "quot", texte: `(${n})/(${dd})`, attendu: "≥" },
+      { id: "den", texte: dd, attendu: "≠" },
+      { id: "num", texte: n },
+    ];
+  }
+  return [
+    { id: "rad", texte: rad, attendu: ">" },
+    { id: "num", texte: polyTexte([-1, d.k!]) },
+  ];
+}
+
+/** Même jugement que `verifierCE` (5gen1) : chaque condition attendue sur sa propre ligne, ordre indifférent ; « ≥ » et
+ * « ≠ » sur la même expression valent « > » ; une condition facultative peut être écrite (juste) ou omise ; un
+ * distracteur ou une condition de trop rend la réponse fausse. */
+export function verifierCEIrr(e: ExerciceIrr, reponse: { aucuneCE: true } | { aucuneCE: false; lignes: { slotId: string; symbole: "≠" | "≥" | ">" }[] }): boolean {
+  if (reponse.aucuneCE) return false;
+  const slots = slotsCEIrr(e);
+  const parSlot = new Map<string, string[]>();
+  for (const l of reponse.lignes) parSlot.set(l.slotId, [...(parSlot.get(l.slotId) ?? []), l.symbole]);
+  for (const [id, symboles] of parSlot) {
+    const slot = slots.find((s) => s.id === id);
+    if (!slot?.attendu) return false;
+    const distincts = new Set(symboles);
+    const effectif = symboles.length === 1 ? symboles[0] : symboles.length === 2 && distincts.has("≥") && distincts.has("≠") ? ">" : null;
+    if (effectif !== slot.attendu) return false;
+  }
+  return slots.every((s) => !s.attendu || s.facultatif || parSlot.has(s.id));
+}
