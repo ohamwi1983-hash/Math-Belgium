@@ -1,0 +1,223 @@
+---
+paths:
+  - "src/entrainement/**"
+---
+
+# Saisie des réponses dans les générateurs — LA FAÇON DU PROFESSEUR (obligatoire)
+
+Décision du professeur (05/12/2026, après un audit qui a trouvé ≈ 24 familles ajoutées et 32 nouveaux générateurs
+qui inventaient leur propre façon de demander la réponse) : **tout générateur nouveau et toute famille (variante)
+ajoutée à un générateur existant demande la réponse EXACTEMENT comme les générateurs du professeur.** On n'invente
+jamais une autre manière (pas de liste tapée avec « ; », pas d'ensemble tapé en entier, pas de mot à taper,
+pas de rangée de boutons qui insèrent ∞ / π / √ dans un champ, pas de consigne dans le placeholder).
+
+## Règle d'or
+
+1. **Famille ajoutée à un générateur existant (copie ou non)** : elle RÉUTILISE LES ÉCRANS de ce générateur
+   (« voie 1 » : modèles conformes 56gen60 `sommeCauchy`, 56gen64 `manuel`, 56gen11 `malthus`, 56gen36
+   `periodesCourtes`). Dans un même générateur, deux façons de saisir sont interdites.
+2. **Générateur nouveau** : il reprend l'écran du générateur DU PROFESSEUR le plus proche (composants listés en
+   A-14) et la convention ci-dessous. Références « du professeur » : écrans faits sur mesure de `4e/`,
+   `5e-4h/` (5gen1–35, 39–43), `6e-6h/` (6gen1–≈99). ATTENTION : le socle `AppEcransTrigo` / `EtapeEcransTrigo`
+   et 5gen44–81, 6gen100–163, gen92–135 ont été créés par des agents : ce ne sont PAS des références.
+3. **Décisions du professeur sur les points où ses générateurs variaient** :
+   - **Limite dans un générateur nouveau : comme 5gen20** — limite infinie = choix fermé par boutons « +∞ » / « −∞ »,
+     « la limite n'existe pas » = bouton, limite finie = champ « \lim … = » avec « ex : 2,5 ». Jamais de mot à
+     taper, jamais de bouton qui insère « ∞ » dans un champ. Dans une COPIE : la façon de la copie (5gen22 : on tape
+     « ex : 7,5 ou −∞ » ; 6e : boutons +∞ / −∞ / 0 / « Valeur finie »).
+   - **Asymptote dans un générateur nouveau : l'élève TAPE l'équation entière** (« AV : » puis « ex : x=11 »,
+     « ex : y=2x+1 », comme `EtapeAVEtudeComplete` / `EtapeAsymptoteInfiniEtudeComplete`). Dans une copie : la façon
+     de la copie (5gen22 : « AV : x = » dans l'étiquette).
+   - **Socle `AppEcransTrigo` : remis à la façon du professeur partout** (étiquette KaTeX « q = » à gauche du champ,
+     « ex : », messages au gabarit) — chantier de correction en cours (lot 2).
+4. **Contrôle avant toute fusion** (coordinateur) : relire chaque écran nouveau contre cette règle ; un écart = la
+   fusion est refusée.
+
+## A-0. Règles communes à tout écran de saisie
+
+1. **Consigne d'écran** : une phrase à l'impératif et au tutoiement, au-dessus des champs (`<p className="prompt-text">`).
+   Verbes du professeur, par fréquence (20 fichiers `ui5e/format*` de référence) : **Calcule** 55, **Détermine** 27,
+   Donne 23, Résous 15, Quel/Quelle 25, Écris 13, Pose 7, Exprime 6, Choisis 5, Complète 4.
+   La précision demandée et la forme attendue vont DANS la consigne :
+   - « Calcule l'aire A₁ du grand secteur (arrondis à l'unité près). » (`5e-4h/ui5e/formatGeometrieCercle.ts:103`) ;
+   - « Résous, trouve n (un rang est toujours un entier positif, aucun arrondi accepté). » (`5e-4h/ui5e/formatSuiteArithmetique.ts:340`) ;
+   - « Exprime la formule générale uₙ, avec u₁ et r substitués (utilise "n" comme variable). » (`…formatSuiteArithmetique.ts:320`) ;
+   - « Détermine la limite à gauche, puis la limite à droite. » (`5e-4h/ui5e/formatLimites.ts:335`).
+2. **Étiquette** : la grandeur cherchée en KaTeX suivie de « = », à gauche du champ et sur la même ligne
+   (`<div className="field field-inline">` + `<label className="field-label field-label-minuscule"><Katex …/>`).
+   Exemples : « u_n = », « q = », « \lim_{x\to 3^-} f(x)= », « N(x) = », « θ (radians) = », « A₁ = ».
+   Voir `5e-4h/components5e/EtapeChampSimpleSuiteArithmetique.tsx:77-89`, `EcranSaisieLimites.tsx:96-121`,
+   `5e-4h/ui5e/formatGeometrieCercle.ts:77-95`. L'unité est dans l'étiquette (« θ (radians) = ») ou dans la consigne.
+3. **Placeholder** : toujours un EXEMPLE, de la forme **`ex : <exemple>`** (« ex », sans point, espace, deux-points).
+   L'exemple est choisi HORS de l'espace des tirages, pour ne jamais souffler une réponse (commentaires explicites :
+   `EtapeChampSimpleSuiteArithmetique.tsx:54-62`, `EtapeChampGeometrieCercle.tsx:58-60`,
+   `ui5e/formatParametresSinusoide.ts:225-236`, `EtapeChampSimpleModelisation.tsx:39-48`).
+   Compte : 4e = 214 « ex : » contre 0 « ex. : ». Le placeholder ne contient pas la consigne.
+   Rares exceptions descriptives chez le professeur : « valeur exclue » (`EnsembleReelGuideBuilder.tsx:208`,
+   `EtapeListeNombresEtudeComplete.tsx:69`), « borne inf » / « borne sup » (`EtapeListerIntervalles.tsx:66,73`),
+   « nombre ou ±inf » (`App5gen24.tsx:383`), « arrondi au dixième » (`App5gen35.tsx:386`).
+4. **Frappe libre** : `type="text"`, jamais bloquée, seul `normaliserSigneMoins` est appliqué (CLAUDE.md).
+   « Valider » reste grisé tant qu'un champ est vide.
+5. **Saisie illisible** (`parse_error`) : rien n'est transmis au moteur et aucune tentative n'est comptée
+   (`useTentativeLisible`, `4e/components/RetourSaisie.tsx:44-63`). Le message suit TOUJOURS ce gabarit :
+   **« <Nature> non reconnu(e) : écris …, par exemple … (…). Cette saisie ne compte pas comme une tentative. »**
+   Exemples :
+   - `4e/components/RetourSaisie.tsx:17-40` : « Nombre non reconnu : écris un angle en degrés, par exemple 135 ou 47,5 (le symbole ° est facultatif). » ;
+   - `5e-4h/components5e/RetourSaisieTrig.tsx:25-38` : « Nombre non reconnu : écris un angle en radians, par exemple 5π/6 ou 2,62. », « Solutions non reconnues : … » ;
+   - `5e-4h/ui5e/retoursLimites.ts:13-24` : « Limite non reconnue : écris un nombre (par exemple −3 ou 7/2), +∞ ou −∞ (« +inf », « -inf » sont acceptés). » ;
+   - `5e-4h/ui5e/retoursFonctions1.ts:44-50`.
+   Valeur approchée alors que la forme exacte est demandée : « C'est une valeur approchée : on demande la valeur
+   exacte (…). Cette saisie ne compte pas comme une tentative. » (`retoursLimites.ts:22`, `RetourSaisie.tsx:35`).
+6. **Réponse fausse** : un message ciblé sur l'erreur du cours, puis « Incorrect — tentative n/3, réessaie. »
+   (`5e-4h/ui/messageErreur.ts:12-17`). Trois tentatives pour un champ, une seule pour un choix fermé.
+7. **Aides** : le bouton « Aide » (`BoutonAide`) ouvre deux niveaux.
+8. **Aperçu KaTeX en direct** au-dessus d'un champ d'expression (`ApercuExpressionLatex`), par exemple « N(x) = »
+   avec `apercu: true` (`App5gen20.tsx:335-336`).
+
+## A-1. Nombre (entier, décimal, fraction)
+
+- Un champ par nombre ; étiquette KaTeX « u_{12} = » ; placeholder « ex : 13/7 ou 2,4 », « ex : 12 », « ex : 2,5 ».
+  Exemples : `EtapeChampSimpleSuiteArithmetique.tsx:62`, `EtapeChampSimpleModelisation.tsx:42-48`,
+  `4e/ui/formatCaracteristiquesDroite.ts:372-376` (`PLACEHOLDER_COORDONNEE = "ex : 7/2"`, `PLACEHOLDER_ANGLE = "ex : 40"`).
+- Accepté : virgule ou point, fraction a/b, « − » normalisé ; parfois les milliers.
+  Message : « Nombre non reconnu : écris un nombre, par exemple −3, 7/2 ou 2,5. » (`retoursFonctions1.ts:45`).
+- Arrondi : la précision est dans la consigne (« arrondis à l'unité près »), pas dans le placeholder.
+
+## A-2. Valeur exacte (racine, π)
+
+- Placeholder qui montre une écriture tapable : « ex : 2√11 ou rac(44) » (`4e/ui/formatDeplacementsSuccessifs.ts:251`),
+  « ex : −rac(2)/2 » (`4e/components/EtapesValeurExacte.tsx:143`), « ex : 6sqrt(5) pour 6√5 » (`4e/components/EtapeZeros.tsx:104`),
+  « ex : 5pi/7 » (`5e-4h/ui5e/formatParametresSinusoide.ts:230`), « ex : 2π/5 » (`5e-4h/components5e/EtapeSolutionsEgalite.tsx:72`).
+- **Pas tranché** : le professeur écrit tantôt le symbole (π, √ : 47 placeholders), tantôt la syntaxe clavier
+  (pi, sqrt, rac, ^ : 155). Un seul bouton d'insertion chez lui : « √ » qui insère « rac( »
+  (`4e/components/EtapesValeurExacte.tsx:148-157`), avec une ligne d'aide sous le champ « Valeur exacte : fraction
+  a/b, racine rac(…) (ou le bouton √), parenthèses. ». Aucune rangée de boutons π, √, ∞… dans les écrans 5e du professeur.
+
+## A-3. Expression algébrique, fonction
+
+- Étiquette « f'(x) = », « N(x) = », « D(x) = », placeholder en syntaxe clavier : « ex : 6x^5 − sin(x) »
+  (`EtapeCalculerFonctionDerivee.tsx:84`), « ex : 2(x − 7)(x + 9) » (`App5gen20.tsx:335`), « ex : 2x^2 - 5x + 3 » (4e).
+- Aperçu KaTeX au-dessus du champ.
+- Message « Expression non reconnue : vérifie les parenthèses, les signes et la place de x. »
+  (`RetourSaisie.tsx:38`, `retoursLimites.ts:16`).
+- Rappel de syntaxe en petit texte sous le champ quand il faut : « Saisie : sqrt(…) ou √ pour la racine carrée,
+  cbrt(…) ou ∛ …, abs(…) ou |…| …, ^ pour une puissance. » (`5e-4h/components5e/EtapeDecompositionFonction.tsx:113`).
+- Nombre de fonctions d'une décomposition NON annoncé : on ajoute des lignes avec « + Ajouter une fonction »
+  (`EtapeDecompositionFonction.tsx:100,111`).
+
+## A-4. Équation de droite, d'asymptote
+
+- Asymptotes d'un graphique (5gen22) : des boutons ajoutent une ligne « AV : x = », « AH : y = », « AO : y = » ;
+  placeholder « ex : 7,5 » (AV/AH) ou « ex : 5x + 12 » (AO) ; « × » retire une ligne ; case « Aucune asymptote ».
+  Le nombre de lignes ne trahit rien. Voir `5e-4h/components5e/EtapeEquationsAsymptotes.tsx:86-137` et le libellé
+  « Écriture non reconnue : tape un nombre (ex. 7,5) pour une asymptote verticale ou horizontale, une expression en x
+  (ex. 5x + 12) pour une oblique. » (ligne 137).
+- Droite y = … : étiquette « y = » et placeholder « ex : 7x − 11 » (`App5gen21.tsx:372`). Message : « Équation non
+  reconnue : écris l'expression de la droite, par exemple 2x − 3 (le « y = » est facultatif). » (`retoursLimites.ts:19`).
+- **Pas tranché** : « x = » est tantôt dans l'étiquette (5gen22), tantôt tapé par l'élève (« AV : » puis
+  « ex : x=11 », `EtapeAVEtudeComplete.tsx:83-89` ; « AH : » + liste horizontale/oblique + « ex : y=9 »,
+  `EtapeAsymptoteInfiniEtudeComplete.tsx:72-83`). 4e : « ex : 7x-y+50=0 » (`4e/ui/formatRelationsDroites.ts:384`).
+
+## A-5. Limite (réel, +∞, −∞, n'existe pas, à gauche / à droite)
+
+- Étiquette toujours complète en KaTeX : « \lim_{x\to 3^{-}} f(x)= », « \lim_{x\to +\infty} f(x)= »
+  (`5e-4h/ui5e/formatLectureGraphiqueLimites.ts:39-45`) ou « \lim = » (`formatLimites.ts:313-317`). La gauche /
+  droite s'écrit en exposant ⁻ / ⁺ dans l'étiquette, avec un champ par limite.
+- **Trois manières chez le professeur (pas tranché)** :
+  1. 5gen22 (lecture graphique) : champ libre, placeholder « ex : 7,5 ou −∞ », on TAPE ±∞ (« inf », « +inf »
+     acceptés), aucun bouton (`EtapeComportementsLimites.tsx:64-90`). 5gen24 : « nombre ou ±inf » (`App5gen24.tsx:383`).
+  2. 5gen20 (calcul) : limite infinie = CHOIX FERMÉ entre deux boutons « +∞ » / « −∞ » (`App5gen20.tsx:270-273`).
+     Gauche et droite = deux questions à boutons (`App5gen20.tsx:364-378`). « la limite n'existe pas » = un BOUTON
+     d'option (`App5gen20.tsx:380-391`). Limite finie = champ « \lim = » avec « ex : 2,5 » (`App5gen20.tsx:435`).
+  3. 6e (6gen6) : boutons « +∞ », « −∞ », « 0 » et « Valeur finie », ce dernier ouvrant un champ « ex : 3/2 »
+     (`6e-6h/components6e/EtapeReponseLimite.tsx:9,79-95`).
+  Constante des trois : **jamais de mot à taper** (« n'existe pas », « aucun ») et **jamais de boutons qui insèrent
+  « ∞ » dans un champ**.
+
+## A-6. Intervalle, domaine, ensemble
+
+- **Construction guidée, jamais d'ensemble tapé en entier** (`5e-4h/components5e/EnsembleReelGuideBuilder.tsx`,
+  commentaire de tête : « jamais de LaTeX libre à parser ») :
+  - boutons de forme « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) » (lignes 184-200) ;
+  - « ℝ (sauf) » ouvre un champ par valeur exclue (placeholder « valeur exclue ») avec « + Ajouter un point » (lignes 208, 229-230) ;
+  - « Intervalle(s) » ouvre des morceaux : bouton crochet « [ » / « ] » qui bascule, champ de borne, boutons
+    « −∞ » / « +∞ » qui basculent, « + Ajouter un morceau » (`5e-4h/components/MorceauFractionInput.tsx:50-74`,
+    `ListeMorceauxFractionInput.tsx:30-31`) ;
+  - aperçu KaTeX de l'ensemble construit.
+- Variante 4e : boutons crochets, deux champs de borne et « Dans la borne choisie : −∞ / +∞ », avec l'aide « Touche
+  un crochet pour le choisir ou le retourner. Une borne : un nombre, une fraction comme 5/2, ou ∞. »
+  (`4e/components/EtapesTransformationsEnsembles.tsx:198-225`).
+- Domaine écrit « x ≠ … » ligne par ligne, avec « + Ajouter une valeur exclue » (`EtapeListeNombresEtudeComplete.tsx:65-78`).
+
+## A-7. Couple, coordonnées
+
+- Un champ par coordonnée : « x_0 = », « y_0 = », placeholder « ex : −2 », plus un bouton « Aucun point commun »
+  (`App5gen21.tsx:484-514`). 4e : `PLACEHOLDER_COORDONNEE = "ex : 7/2"` partout. Jamais « (x ; y) » tapé dans un seul champ.
+
+## A-8. Plusieurs réponses (liste)
+
+- D'abord le choix « Aucune solution » / « Au moins une solution », puis UN champ par valeur (placeholder
+  « solution 1, ex : −3 »), « × » pour retirer, « + Ajouter une solution », aperçu « S = {…} »
+  (`4e/components/EtapeZeros.tsx:139-190`).
+- Deux valeurs possibles de q : « q = » puis « + Ajouter une autre valeur » → « q₁ = », « q₂ = »
+  (`5e-4h/components5e/EtapeTrouverQ.tsx:76-96`). Solutions trigonométriques : une ligne par solution,
+  « + Ajouter une solution » (`EtapeSolutionsEquationTrig.tsx:87`).
+- **Exception** : le message « Solutions non reconnues : écris chaque valeur …, séparées par « ; » » existe
+  (`RetourSaisieTrig.tsx:36`, `retoursLimites.ts:20`), mais l'écran de saisie lui-même ajoute des lignes. La liste
+  tapée avec « ; » n'est pas la manière du professeur.
+
+## A-9. « Existe / n'existe pas », « aucun »
+
+- Deux boutons « N'existe pas » / « Existe » ; « Existe » ouvre le champ « f(g(−7)) = » sans placeholder
+  (`5e-4h/components5e/EtapeQuestionComposeeGraphique.tsx:90-112`). Consigne : « Calcule (f∘g)(−7) = f(g(−7)),
+  si cette image existe. » (`5e-4h/ui5e/formatComposeeGraphique.ts:25`).
+- De même : bouton « Aucun point commun » (`App5gen21.tsx:513`), case « Aucune asymptote »
+  (`EtapeEquationsAsymptotes.tsx:121-123`), bouton « Aucune solution » (`EtapeZeros.tsx:142`).
+
+## A-10. Choix (QCM, boutons, listes déroulantes)
+
+- Boutons `btn` / `toggle-active` dans une grille `.options-grid` (plusieurs par ligne quand ils sont courts) ;
+  options en KaTeX si besoin (`EcranSaisieLimites.tsx:155-200` `EcranChoixLimites`, `EtapeQCMClassique.tsx:56-89`).
+  Une tentative.
+- Liste déroulante rare (`<select className="ce-select">`, `EtapeAsymptoteInfiniEtudeComplete.tsx:72`).
+- Consigne : « Choisis ta réponse. », « De quel type de limite s'agit-il ? » (`formatLimites.ts:331`).
+
+## A-11. Vrai / faux
+
+- Deux boutons « Vrai » / « Faux » (`5e-4h/components5e/EtapeQuestionQuizSuites5e.tsx:24-28`), une tentative.
+  (Respecté par les nouveaux générateurs : `OPTIONS_VF`.)
+
+## A-12. Angle, radian
+
+- Étiquette avec l'unité : « θ (radians) = » (`formatGeometrieCercle.ts:78`) ; placeholder « ex : 0,05 »
+  (`EtapeChampGeometrieCercle.tsx:60`) ou « ex : 2π/5 » (exact).
+- Messages : « Nombre non reconnu : écris un angle en radians, par exemple 5π/6 ou 2,62. » ; degrés : « …par exemple
+  135 ou 37,5. » (`RetourSaisieTrig.tsx:26-27`).
+- Sinusoïdes : UN paramètre par écran (« Amplitude = », « ω = », « T = », « φ = », « b = »),
+  `5e-4h/ui5e/formatParametresSinusoide.ts:211-236` (5gen8) et `EtapeChampSimpleModelisation.tsx:42-48` (5gen13).
+
+## A-13. Signe
+
+- Boutons « + » / « − » dans les tableaux de signes (4e, 5e) ; pas de saisie libre. (Pas d'écart relevé.)
+
+## A-14. Composants et fonctions à réutiliser
+
+`components5e/EcranSaisieLimites.tsx` (`EcranSaisieLimites`, `EcranChoixLimites`), `components5e/PiedEcranFonctions.tsx`,
+`4e/components/RetourSaisie.tsx` (`useTentativeLisible`, `MessageRetour`, `MESSAGE_*`), `components5e/RetourSaisieTrig.tsx`
+(`MESSAGES_ILLISIBLE_TRIG`), `ui5e/retoursLimites.ts` (`MESSAGES_ILLISIBLE_LIMITES`), `ui5e/retoursFonctions1.ts`,
+`components5e/EnsembleReelGuideBuilder.tsx`, `components/MorceauFractionInput.tsx`, `components/ListeMorceauxFractionInput.tsx`,
+`components5e/EtapeEquationsAsymptotes.tsx`, `components5e/EtapeQuestionComposeeGraphique.tsx`, `components5e/EtapeTrouverQ.tsx`,
+`4e/components/EtapeZeros.tsx`, `components/ApercuExpressionLatex.tsx`, `ui/messageErreur.ts::formatMessageErreur`,
+`lib/normaliserSaisie.ts::normaliserSigneMoins`.
+
+
+## Cas sans référence chez le professeur
+
+Décomposition en facteurs premiers (56gen15, 56gen16), écriture périodique « 0,1(6) » (56gen16), heure « 8 h 59 »
+(56gen49) : champ libre avec « ex : … » (exemple hors tirages) et message au gabarit, en attendant l'avis du professeur.
+
+## Historique
+
+- 05/12/2026 : audit complet (rapport de travail `scratchpad/audit-saisie/rapport.md`, parties B « Écarts » et
+  C « Plan de correction ») ; lot 1 = familles ajoutées aux copies des générateurs du professeur ; lot 2 = socle +
+  nouveaux générateurs + familles ajoutées aux copies de bases agent.
