@@ -393,7 +393,7 @@ export const DEFINITION_MC: DefinitionEcrans<E, PhaseMC> = {
   consigneGenerale,
   figure,
   consigne,
-  consigneEcran: avecValeurExacte(consigne, (_e, p) => p === "grandeur" || p === "distance" || p === "distances"),
+  consigneEcran: avecValeurExacte(avecValeurExacte(consigne, (_e, p) => p === "grandeur" || p === "distance"), (_e, p) => p === "distances", " Donne les valeurs exactes."),
   approchee,
   aide1,
   aide2,

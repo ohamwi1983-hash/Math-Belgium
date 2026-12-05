@@ -16,7 +16,7 @@ export const DEFINITION_127: DefinitionEcrans<Exercice127, Phase127> = {
   consigneGenerale: consigneGenerale127,
   figure: (e) => figure127(e),
   consigne: consigne127,
-  consigneEcran: avecValeurExacte(consigne127, (e, p) => p === "elements" && e.nature === "cercle"),
+  consigneEcran: avecValeurExacte(consigne127, (e, p) => p === "elements" && e.nature === "cercle", " Donne le rayon en valeur exacte."),
   approchee: approchee127,
   aide1: aide1_127,
   aide2: aide2_127,

@@ -364,5 +364,6 @@ du 05/12/2026).
   - **56gen46** (définition d'ÉCRAN `caracteristiquesTrigo/ui/definitionEcran.ts`) : racines, valeurs exclues, asymptotes =
     une SÉRIE par ligne « ex : π/5 + kπ/7 ou pi/5 + kpi/7 », « + Ajouter une série » (comme 5gen10, lecture `lireReseau` du
     professeur ; découpage libre : « kπ » = « 2kπ » et « π + 2kπ ») ; domaine « ℝ (tout) / ℝ (sauf) » puis « x ≠ … » (5gen24) ;
-    asymptotes « Aucune / Au moins une asymptote verticale » puis « AV : » + équation tapée (A-4) ; amplitude « N'existe pas /
+    asymptotes « Aucune / Au moins une asymptote verticale » puis « AV : » + équation tapée (A-4 ; « ex : x = π/5 + kπ/7 »
+    seul : avec la seconde écriture, le placeholder était tronqué à 390 px — « pi » est rappelé sous le champ) ; amplitude « N'existe pas /
     Existe » + « amplitude = » (5gen4) pour toutes les familles ; ensemble image construit pour toutes les familles.

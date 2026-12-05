@@ -5670,5 +5670,9 @@ Règle : `.claude/rules/saisie-reponses.md` (Historique, « lot 4 fait »). **Le
   6gen123–143 : placeholders et `consigneEcran` seulement.
 - **Vérification modifiée** (seul l'écran juge des réponses ; le papier n'en dépend pas) : `6e-6h/moteur6e/lectureLieuxLotH2.ts::proportionnelle`,
   écart relatif au lieu d'absolu (6gen142 acceptait n'importe quelle équation « … = 1 » avec a = 60, b = 80).
-- **Mesuré** : voir le rapport du lot 4 (`scratchpad/saisie-lot4/`) — sorties de l'adaptateur et `?code=` de 426 générateurs
-  (32 868 tirages) identiques à la base 3d561a4.
+- **Mesuré** : sorties de l'adaptateur et `?code=` de 426 générateurs (32 868 tirages, toutes variantes) identiques à la base
+  3d561a4 ; collecteur (153 applis, 200 tirages, ≈ 100 000 écrans) : aucun écran juste avant et faux après, illisible toujours
+  refusé (73 237 / 73 237), ≈ 108 000 exemples tapés — aucun jugé juste, aucun illisible ; contrôles dédiés de 5gen60, 5gen63,
+  6gen157 et 56gen46 (16 392) ; `npm run build` passe (28 pages pré-rendues) ; Playwright (iPhone 13 clair + 1 280 px sombre) :
+  0 erreur console, 0 débordement, parcours « Bonne réponse » pour 5gen60, 5gen63 (existe / n'existe pas), 6gen157, 56gen46.
+  Captures : `scratchpad/saisie-lot4/captures/`.

@@ -73,7 +73,7 @@ export function consigne(_e: E, p: PhaseTD): Frag[] {
 }
 
 export function champs(_e: E, p: PhaseTD): ChampEcran[] {
-  if (p === "pente") return [{ label: "Pente f′(x_P)", labelLatex: "f'(x_P)=", placeholder: "ex : −7√3/11 ou -7sqrt(3)/11" }];
+  if (p === "pente") return [{ label: "Pente f′(x_P)", labelLatex: "f'(x_P)=", placeholder: "ex : −7√3/11 ou −7sqrt(3)/11" }];
   if (p === "tangente") return [{ label: "Tangente en P", placeholder: "ex : 7x − 3y + 41 = 0" }];
   return [{ label: "Tangente en Q", placeholder: "ex : 7x − 3y + 41 = 0" }];
 }

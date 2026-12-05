@@ -158,7 +158,7 @@ export const DEFINITION_KE: DefinitionEcrans<E, PhaseKE> = {
   consigneGenerale,
   figure,
   consigne,
-  consigneEcran: avecValeurExacte(consigne, (_e, p) => p === "axes" || p === "petitAxe"),
+  consigneEcran: avecValeurExacte(avecValeurExacte(consigne, (_e, p) => p === "petitAxe"), (_e, p) => p === "axes", " Donne les valeurs exactes."),
   approchee,
   aide1,
   aide2,

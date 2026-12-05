@@ -35,7 +35,8 @@ const R_TOUT = "ℝ";
 const AUCUNE = "aucune";
 const SEPARATEUR = " ; ";
 const PH_SERIE = "ex : π/5 + kπ/7 ou pi/5 + kpi/7";
-const PH_ASYMPTOTE = "ex : x = π/5 + kπ/7 ou x = pi/5 + kpi/7";
+// Une seule écriture (sinon tronquée à 390 px derrière « AV : ») ; « pi » est rappelé juste sous le champ (AIDE_SERIE).
+const PH_ASYMPTOTE = "ex : x = π/5 + kπ/7";
 const AIDE_SERIE = "Saisie : π s'écrit π ou pi, k est un entier quelconque (kπ, 2kπ, kπ/3…).";
 
 /** Série attendue c + k·p (p > 0). */
