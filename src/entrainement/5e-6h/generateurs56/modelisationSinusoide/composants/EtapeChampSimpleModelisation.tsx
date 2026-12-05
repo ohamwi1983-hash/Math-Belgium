@@ -44,7 +44,7 @@ const PLACEHOLDERS: Partial<Record<PhaseModelisationSinusoide, string>> = {
   amplitude: "ex : 2,5",
   decalage: "ex : 7,5",
   pulsation: "ex : 1,3",
-  phi: "ex : 3π/5",
+  phi: "ex : 3π/5 ou 3pi/5",
   fonctionFinale: "ex : 7sin(0,4t − 0,9) + 2",
   poserExtremum: "ex : 1,2 + kπ/4",
   isolerTExtremum: "ex : 4,7 + 2,5k",

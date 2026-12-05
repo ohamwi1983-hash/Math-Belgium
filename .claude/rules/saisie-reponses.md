@@ -29,7 +29,19 @@ pas de rangée de boutons qui insèrent ∞ / π / √ dans un champ, pas de con
      « ex : y=2x+1 », comme `EtapeAVEtudeComplete` / `EtapeAsymptoteInfiniEtudeComplete`). Dans une copie : la façon
      de la copie (5gen22 : « AV : x = » dans l'étiquette).
    - **Socle `AppEcransTrigo` : remis à la façon du professeur partout** (étiquette KaTeX « q = » à gauche du champ,
-     « ex : », messages au gabarit) — chantier de correction en cours (lot 2).
+     « ex : », messages au gabarit) — FAIT au lot 2 (voir « Socle d'écrans » ci-dessous).
+   - **Décisions du 05/12/2026 (fin du lot 2)** :
+     - **Sinusoïdes : UN paramètre par écran** dans les nouveaux générateurs (comme 5gen8 / 5gen13), chaque écran avec
+       sa consigne et son aide. Mécanisme : définition d'ÉCRAN `scinderDefinition` (`5e-6h/commun56/scissionEcrans56.ts`,
+       3ᵉ argument `TextesEcranScinde` : consigne, aide 1, aide 2, message par écran) ; le papier et les `?code=` gardent la
+       définition d'origine. Fait : 56gen47 (A, b ; ω, φ), 56gen48 (A, ω ; son A, son B), 56gen50 (T, f) ; 56gen34 et
+       56gen39 au lot 1. 56gen49 (règle des douzièmes : durée / heure-marée, marnage / fraction, heure / hauteur) ne
+       regroupe pas de paramètres de sinusoïde : inchangé. Les autres regroupements (N(x)/D(x), Q/R, f(a)/f'(a)…) restent.
+     - **π et racines : les DEUX écritures dans le placeholder** — « ex : 5π/7 ou 5pi/7 », « ex : √3 ou sqrt(3) »
+       (« ex : π/4 (ou pi/4) ou 0,79 » quand l'exemple a déjà deux formes) ; les deux sont acceptées.
+     - **Cas sans référence (facteurs premiers, 0,1(6), 8 h 59)** : champ libre, « ex : … » hors tirages, aucun bouton,
+       toutes les écritures raisonnables acceptées (2^3*3^2, 2³·3², 2^3·3^2, 2^3 3^2 ; 8h59, 8 h 59, 8:59 ; 7,1(45)) et
+       message au gabarit.
 4. **Contrôle avant toute fusion** (coordinateur) : relire chaque écran nouveau contre cette règle ; un écart = la
    fusion est refusée.
 
@@ -211,10 +223,41 @@ pas de rangée de boutons qui insèrent ∞ / π / √ dans un champ, pas de con
 `lib/normaliserSaisie.ts::normaliserSigneMoins`.
 
 
+## Socle d'écrans `AppEcransTrigo` / `EtapeEcransTrigo` (après le lot 2)
+
+Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les écrans à la façon du professeur. Contrat
+`5e-4h/ui5e/ecransTrigo.types.ts` :
+- **Étiquette** : `labelLatex` (« q= ») À GAUCHE du champ, sur la même ligne (`field field-inline`) ; `unite` glissée dans
+  l'étiquette avant le signe (« C_t (en €) = », « θ (radians) = », « mesure (en degrés) = ») ; sans `labelLatex`, le
+  libellé en texte (l'unité n'est jamais doublée). Toujours donner un `labelLatex` complet (limites : « \lim_{x\to a^-}f(x)= »).
+- **Placeholder** : un exemple « ex : … » hors tirages ; jamais la consigne. La précision ou la forme attendue va dans la
+  consigne ; si la consigne du papier ne doit pas changer, `consigneEcran` (facultatif) la remplace à l'écran.
+- **Plus de `raccourcis`** (supprimés) : aucune rangée de boutons qui insèrent ∞ / π / √ / ∪ / « ; » / un mot. π, √, ∞ se
+  tapent (pi, sqrt, inf) ; `aideSaisie` (texte sous le champ, fonction `aideSaisie({ pi, racine, infini, ensemble,
+  puissance, factorielle })`) rappelle la syntaxe quand l'exemple ne la montre pas.
+- **Modes de saisie** (`ChampEcran.saisie`, ADDITIFS ; chacun transmet au moteur UNE chaîne, celle que la vérification
+  lisait déjà) :
+  - `{ type: "liste", ajouter, aucune?, etiquette?, joindre? }` — un champ par valeur (« x₁ = », « x₂ = »), « × »,
+    « + Ajouter … », choix préalable « Aucune … / Au moins une … » (comme `EtapeTrouverQ`, `EtapeZeros`) ; valeurs
+    jointes par « ; » (ou `joindre`) ;
+  - `{ type: "existence", valeur }` — « N'existe pas / Existe » puis le champ (comme 5gen4) ; un choix faux clôt l'écran
+    (une tentative) quand l'écran n'a que ce champ ;
+  - `{ type: "limite", nExistePas? }` — comme 5gen20 : limite finie tapée (« ex : 2,5 »), boutons « +∞ » / « −∞ » (CHOIX :
+    le champ est vidé), bouton « la limite n'existe pas » quand c'est une réponse possible.
+- **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
+  « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
+  Bornes irrationnelles (√) : écran « intervalles » (crochets à bascule, bornes tapées, « ∅ ensemble vide »), converti par
+  `lignesVersTexte`.
+- **Choix** : grille `.options-grid` (deux par ligne quand toutes les options sont courtes, sinon une colonne) ; plus de
+  message « Choisis une des propositions » (`messageIllisible` vide permis sur un choix).
+- **Messages d'illisible** 5e (6h) : `5e-6h/commun56/messages56.ts` (`MESSAGES_56` = ceux du professeur + limite, liste,
+  décomposition, écriture périodique…).
+
 ## Cas sans référence chez le professeur
 
 Décomposition en facteurs premiers (56gen15, 56gen16), écriture périodique « 0,1(6) » (56gen16), heure « 8 h 59 »
-(56gen49) : champ libre avec « ex : … » (exemple hors tirages) et message au gabarit, en attendant l'avis du professeur.
+(56gen49) : champ libre avec « ex : … » (exemple hors tirages), sans bouton, message au gabarit (décision du professeur
+du 05/12/2026).
 
 ## Historique
 
@@ -231,3 +274,15 @@ Décomposition en facteurs premiers (56gen15, 56gen16), écriture périodique «
   scindée, `commun56/scissionEcrans56.ts`) ; le papier lit toujours la définition d'origine (HTML identique).
   Écart assumé : 56gen56 `formes-tangente` (asymptotes x = π/2 + kπ) — quatre lignes « AV : x = » visibles ou une
   ligne « π/2 + kπ » acceptées. Détail : `feuilles-evaluations.md`, entrée « Saisie, lot 1 ».
+- [x] 05/12/2026 : **lot 2 fait** — socle `AppEcransTrigo` remis à la façon du professeur PARTOUT (5gen54–81, 6gen100–163,
+  5e (6h)) : étiquette à gauche, unité dans l'étiquette, `raccourcis` supprimés (`aideSaisie`), modes `liste` /
+  `existence` / `limite` / `ensemble`, choix en grille, `consigneEcran`, `cloreEcran` (choix « N'existe pas » faux). Les
+  générateurs du socle qui comptaient sur un bouton pour écrire un MOT passent au mode correspondant (5gen72 « aucun »,
+  6gen107 « aucun », 56gen33/53/55/66/71) ; 4h et 6e : seulement ce qu'imposait le socle (rappel de syntaxe à la place des
+  boutons). 32 nouveaux générateurs 5e (6h) et familles B-3 / héritées corrigés (« ex : », exemples, messages au gabarit,
+  limites comme 5gen20, listes, ensembles construits) ; écrans copiés `EtapesTrig5e` (props facultatives `existence`,
+  `liste`) et `EtapeCorrectionDetectiveSuites` (boutons ±∞ / « La somme n'existe pas » = choix). Un paramètre de sinusoïde
+  par écran (56gen47, 48, 50). Papier et `?code=` identiques (300 générateurs). Détail : `feuilles-evaluations.md`,
+  entrée « Saisie, lot 2 ».
+- Écran du socle `EtapeEcransExp` (copie 6e de 6gen144–147, 152–155) : non touché (pas de `raccourcis`), étiquettes
+  encore au-dessus du champ — à aligner si le professeur le demande.

@@ -1,5 +1,6 @@
 import type { StatutVerification } from "../moteur/statutVerification";
 import type { EtapeCorrection } from "../../export/genererFeuilleExercices";
+import type { EnsembleReelGuide } from "../core5e/domaineDefinition.types";
 
 /**
  * Contrat commun des générateurs « à écrans » du 5e ch. 2 (lot G de l'audit : 5gen54 φ hors d'un
@@ -16,20 +17,67 @@ export const tx = (valeur: string): Frag => ({ type: "texte", valeur });
 export const lx = (valeur: string): Frag => ({ type: "latex", valeur });
 
 export interface ChampEcran {
-  /** Texte brut (aria-label, fiche « lecture seule »). */
+  /** Texte brut (aria-label, fiche « lecture seule » ; étiquette affichée quand `labelLatex` est vide). */
   label: string;
-  /** Étiquette en KaTeX (« A = », « \varphi_1 = »). */
+  /** Étiquette en KaTeX, « = » compris (« A = », « \varphi_1 = ») : affichée À GAUCHE du champ, sur la même
+   * ligne (`field field-inline`, comme les écrans du professeur). */
   labelLatex?: string;
+  /** Unité, écrite DANS l'étiquette à la manière du professeur : « C_t (en €) = », « θ (radians) = » ; jamais
+   * doublée quand l'étiquette en texte la contient déjà. */
   unite?: string;
+  /** Toujours un EXEMPLE « ex : … », choisi hors des tirages (`.claude/rules/saisie-reponses.md`, A-0.3). */
   placeholder: string;
   /** Aperçu KaTeX en direct au-dessus du champ (saisie d'une expression : 6gen148, 6gen149). */
   apercu?: boolean;
   /** Aperçu KaTeX propre au champ (ensemble, nombre… : 5gen58–5gen60) — `null` : rien d'affiché. */
   apercuLatex?: (texte: string) => string | null;
-  /** Boutons qui AJOUTENT un texte en fin de champ (« [ », « ∞ », « ∪ », « ℝ »…) : 5gen58–5gen60.
-   * Ils ne restreignent jamais ce qu'on tape. */
-  raccourcis?: { libelle: string; texte: string }[];
+  /** Rappel de syntaxe en petit texte sous le champ (« Saisie : pi pour π, sqrt(…) pour √… »), comme
+   * `EtapeDecompositionFonction` du professeur. Remplace les anciennes rangées de boutons `raccourcis` (supprimées
+   * au lot 2 de la saisie : aucune rangée de boutons qui insère ∞ / π / √ dans un champ). */
+  aideSaisie?: string;
+  /** Façon de saisir la réponse (absente : un champ texte). Chaque façon transmet au moteur UNE chaîne — celle
+   * que la vérification lisait déjà quand l'élève la tapait (liste jointe par « ; », « n'existe pas », « +∞ »…) :
+   * `diagnostiquer`, `?code=` et papier inchangés. */
+  saisie?: SaisieChamp;
 }
+
+/**
+ * Modes de saisie du professeur ajoutés au socle (lot 2 de la saisie, `.claude/rules/saisie-reponses.md`) :
+ * - `liste` : un champ par valeur (« x₁ = », « x₂ = »), « × », « + Ajouter une valeur », précédés au besoin du choix
+ *   « Aucune … / Au moins une … » (`EtapeTrouverQ`, `EtapeZeros`) ;
+ * - `existence` : « N'existe pas / Existe » puis le champ (`EtapeQuestionComposeeGraphique`, 5gen4) ; un choix
+ *   faux clôt l'écran (une tentative sur un choix fermé) quand l'écran n'a que ce champ ;
+ * - `limite` : comme 5gen20 — limite finie tapée dans le champ (« ex : 2,5 »), limite infinie choisie par les boutons
+ *   « +∞ » / « −∞ », « la limite n'existe pas » en bouton quand c'est une réponse possible.
+ */
+export type SaisieChamp =
+  | {
+      type: "liste";
+      /** Libellé du bouton d'ajout (défaut « + Ajouter une valeur »). */
+      ajouter?: string;
+      /** Étiquette KaTeX de la ligne i (0-based) sur n lignes (défaut : « x = », puis « x_{1} = », « x_{2} = »). */
+      etiquette?: (i: number, n: number) => string;
+      /** Choix préalable « Aucune … » / « Au moins une … » ; `valeur` : chaîne transmise pour « Aucune ». */
+      aucune?: { libelle: string; auMoinsUne: string; valeur: string };
+      /** Lignes → chaîne transmise (défaut : jointes par « ; »). */
+      joindre?: (valeurs: string[]) => string;
+    }
+  | {
+      type: "existence";
+      /** Chaîne transmise pour « N'existe pas » (celle que lisait la vérification). */
+      valeur: string;
+      /** Libellés des deux boutons (défaut « N'existe pas » / « Existe »). */
+      nExistePas?: string;
+      existe?: string;
+    }
+  | {
+      type: "limite";
+      /** Bouton « la limite n'existe pas » : chaîne transmise (absent : pas de bouton). */
+      nExistePas?: string;
+      /** Chaînes transmises pour +∞ / −∞ (défaut « +∞ », « −∞ »). */
+      plus?: string;
+      moins?: string;
+    };
 
 export interface OptionEcran {
   id: string;
@@ -55,6 +103,9 @@ export interface LigneIntervalle {
 
 export type ModeEcran =
   | { type: "champs"; champs: ChampEcran[]; symboles?: { label: string; options: { id: string; latex: string }[] } }
+  /** Ensemble CONSTRUIT (`EnsembleReelGuideBuilder` : « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »),
+   * jamais tapé (lot 2 de la saisie) ; transmis comme le texte lu par `lireEnsemble` (`ensembleGuideTexte.ts`). */
+  | { type: "ensemble"; prefixApercu: string; avecVide?: boolean; versTexte?: (g: EnsembleReelGuide) => string }
   | { type: "choix"; options: OptionEcran[] }
   | {
       type: "intervalles";
@@ -84,6 +135,9 @@ export interface DefinitionEcrans<E, P extends string> {
   figure?(e: E, phase: P): string | null;
   tableau?(e: E): TableauDonnees | null;
   consigne(e: E, phase: P): Frag[];
+  /** Consigne affichée à l'ÉCRAN quand elle doit dire plus que celle du papier (forme attendue, précision : lot 2 de
+   * la saisie, la consigne ne va plus dans le placeholder) ; absente : `consigne`. Le papier lit toujours `consigne`. */
+  consigneEcran?(e: E, phase: P): Frag[];
   /** Saisie lisible mais APPROCHÉE (ou dans une autre unité) alors que la forme exacte est demandée :
    * message, AUCUNE tentative consommée (`null` sinon) — 5gen58–5gen60, 6gen156–6gen159. */
   approchee?(e: E, phase: P, valeurs: string[]): string | null;
@@ -97,6 +151,8 @@ export interface DefinitionEcrans<E, P extends string> {
   aReprendre?(e: E, phase: P, valeurs: string[]): Frag[] | null;
   /** Message ciblé sur une erreur du cours trahie par la réponse fausse (jamais la réponse). */
   piege(e: E, phase: P, valeurs: string[]): Frag[] | null;
+  /** Saisie illisible, au gabarit « <Nature> non reconnu(e) : écris …, par exemple … . Cette saisie ne compte pas
+   * comme une tentative. » ; jamais affiché sur un choix fermé (chaîne vide permise). */
   messageIllisible(e: E, phase: P): string;
   reponseAttendue(e: E, phase: P): Frag[];
   /** Valeur confirmée affichée dans « Ce qu'on sait déjà ». */
@@ -120,6 +176,18 @@ export interface DefinitionEcrans<E, P extends string> {
   /** Résumé court de l'énoncé pour le bandeau replié (une ligne, ex. 6gen106 « Quadrillage 7 × 4, de A
    * à B, en évitant P ») ; absent : aperçu automatique (`CadreActions::apercuEnonce`). */
   apercuEnonce?(e: E): Frag[];
+}
+
+/** Rappels de syntaxe usuels (`ChampEcran.aideSaisie`) : π, √, ∞ se TAPENT (« pi », « sqrt », « inf »). */
+export function aideSaisie(o: { pi?: boolean; racine?: boolean; infini?: boolean; ensemble?: boolean; puissance?: boolean; factorielle?: boolean }): string {
+  const p: string[] = [];
+  if (o.pi) p.push("pi pour π");
+  if (o.racine) p.push("sqrt(…) pour √");
+  if (o.puissance) p.push("^ pour une puissance");
+  if (o.factorielle) p.push("! pour une factorielle");
+  if (o.infini) p.push("+inf et -inf pour +∞ et −∞");
+  if (o.ensemble) p.push("U pour ∪, R pour ℝ, {} pour ∅, inf pour ∞");
+  return `Saisie : ${p.join(", ")}.`;
 }
 
 /** Valeur unique transmise au moteur quand l'élève choisit « ∅ » (écran « intervalles » avec `vide`). */

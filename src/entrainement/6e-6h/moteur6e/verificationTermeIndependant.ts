@@ -23,7 +23,7 @@ const l = lx;
 
 export function messageIllisible(_e: E, p: P): string {
   if (p === "exposant") return "Expression non reconnue : écris l'exposant en fonction de k, par exemple 12 − 3k. Cette saisie ne compte pas comme une tentative.";
-  if (p === "k") return "Valeur non reconnue : écris un entier, ou « aucun ». Cette saisie ne compte pas comme une tentative.";
+  if (p === "k") return "Valeur non reconnue : écris un entier, par exemple 4. Cette saisie ne compte pas comme une tentative.";
   return "Nombre non reconnu : écris un entier (ou un calcul comme C(9,6)·64), ou 0. Cette saisie ne compte pas comme une tentative.";
 }
 

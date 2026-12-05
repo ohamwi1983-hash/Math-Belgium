@@ -1,9 +1,10 @@
 import type { ExerciceLireDomaine } from "../core5e/lireDomaineImage";
 import type { DefinitionEcrans } from "./ecransTrigo.types";
+import { aideSaisie } from "./ecransTrigo.types";
 import type { PhaseLireDomaine } from "./formatLireDomaine";
 import { aide1, aide2, consigne, consigneGenerale, explication, libelle, messageIllisible, optionsExistence, PHASES, recap, reponse } from "./formatLireDomaine";
 import { figureLireDomaine } from "./figureLireDomaine";
-import { apercuEnsemble, RACCOURCIS_ENSEMBLE } from "../moteur5e/ensemblesReels";
+import { apercuEnsemble } from "../moteur5e/ensemblesReels";
 import { diagnostiquer, piege } from "../moteur5e/verificationLireDomaine";
 import { correctionDetailleeLireDomaine } from "../generateurs5e/lireDomaineImage/corrigeDetaille";
 
@@ -21,7 +22,7 @@ export const DEFINITION_LIRE_DOMAINE: DefinitionEcrans<ExerciceLireDomaine, Phas
           labelLatex: p === "domaine" ? "\\operatorname{dom}f=" : "\\operatorname{Im}f=",
           placeholder: "ex. : [−3 ; 2[ ∪ ]2 ; 5]",
           apercuLatex: apercuEnsemble,
-          raccourcis: RACCOURCIS_ENSEMBLE,
+          aideSaisie: aideSaisie({ ensemble: true }),
         },
       ],
     };

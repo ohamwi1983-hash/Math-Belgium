@@ -31,6 +31,12 @@ export function consigne(e: E, p: PhaseDetectiveDerivees): Frag[] {
   return [tx(`Corrige la résolution à partir de la ligne ${numeroLigneFausse(e)} : donne l'abscisse du maximum local et celle du minimum local de f (écris « aucun » s'il n'y en a pas).`)];
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « aucun » se choisit par un bouton, il ne s'écrit plus. */
+export function consigneEcran(e: E, p: PhaseDetectiveDerivees): Frag[] {
+  if (p === "correction" && copie(e).valeur.genre !== "droite") return [tx(`Corrige la résolution à partir de la ligne ${numeroLigneFausse(e)} : donne l'abscisse du maximum local et celle du minimum local de f (choisis « Aucun » s'il n'y en a pas).`)];
+  return consigne(e, p);
+}
+
 export function optionsLigne(e: E): OptionEcran[] {
   return Array.from({ length: nombreLignes(e) }, (_, i) => ({ id: `L${i + 1}`, fragments: [tx(`Ligne ${i + 1}`)] }));
 }
@@ -39,16 +45,12 @@ export function optionsErreur(e: E): OptionEcran[] {
   return e.options.map((id) => ({ id, fragments: descriptionFragments(id, e) }));
 }
 
-const RACCOURCIS_EXT = [
-  { libelle: "aucun", texte: "aucun" },
-  { libelle: "−", texte: "−" },
-];
 
 export function champs(e: E): ChampEcran[] {
   if (copie(e).valeur.genre === "droite") return [{ label: "Tangente", labelLatex: "y=", placeholder: "ex. : 3x − 1/2", apercu: true }];
   return [
-    { label: "Abscisse du maximum local", labelLatex: "x_{\\max}=", placeholder: "ex. : −2 ou aucun", raccourcis: RACCOURCIS_EXT },
-    { label: "Abscisse du minimum local", labelLatex: "x_{\\min}=", placeholder: "ex. : 3 ou aucun", raccourcis: RACCOURCIS_EXT },
+    { label: "Abscisse du maximum local", labelLatex: "x_{\\max}=", placeholder: "ex. : −2", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun maximum local", existe: "Un maximum local" } },
+    { label: "Abscisse du minimum local", labelLatex: "x_{\\min}=", placeholder: "ex. : 3", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun minimum local", existe: "Un minimum local" } },
   ];
 }
 
@@ -65,7 +67,7 @@ export const recap = reponse;
 export function messageIllisible(e: E, p: PhaseDetectiveDerivees): string {
   void p;
   if (copie(e).valeur.genre === "droite") return "Équation non reconnue : écris la droite avec x, par exemple 3x − 1/2 (ou y = 3x − 1/2). Cette saisie ne compte pas comme une tentative.";
-  return "Abscisse non reconnue : écris un nombre (−2, 3, 1/2) ou « aucun ». Cette saisie ne compte pas comme une tentative.";
+  return "Abscisse non reconnue : écris un nombre, par exemple −2, 3 ou 1/2. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(e: E, p: PhaseDetectiveDerivees): AideEcran {

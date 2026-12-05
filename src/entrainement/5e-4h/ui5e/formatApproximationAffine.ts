@@ -1,7 +1,7 @@
 import type { ExerciceApproximationAffine } from "../core5e/approximationAffine";
 import { approximation, erreur, fa, fpa, nombre, valeurCalculatrice } from "../core5e/approximationAffine";
 import type { AideEcran, ChampEcran, Frag } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { decL, decT, parD, sciL } from "./ecrituresApplicationsDerivees";
 
 /**
@@ -162,18 +162,12 @@ export function consigne(e: E, p: PhaseApproximationAffine): Frag[] {
   ];
 }
 
-const RACCOURCIS_F = [
-  { libelle: "x", texte: "x" },
-  { libelle: "√", texte: "√(" },
-  { libelle: "/", texte: "/" },
-  { libelle: "( )", texte: "()" },
-];
 
 export function champs(e: E, p: PhaseApproximationAffine): ChampEcran[] {
   const F = nomF(e);
   if (p === "ah")
     return [
-      { label: "a", labelLatex: "a=", placeholder: estTrigo(e) ? "ex. : 0 ou π" : "ex. : 9", unite: e.contexte ? "cm" : undefined, raccourcis: estTrigo(e) ? [{ libelle: "π", texte: "π" }] : undefined },
+      { label: "a", labelLatex: "a=", placeholder: estTrigo(e) ? "ex. : 0 ou π" : "ex. : 9", unite: e.contexte ? "cm" : undefined, aideSaisie: estTrigo(e) ? aideSaisie({ pi: true }) : undefined },
       { label: "h", labelLatex: "h=", placeholder: "ex. : −0,03", unite: e.contexte ? "cm" : undefined },
     ];
   if (p === "derivee")
@@ -183,7 +177,7 @@ export function champs(e: E, p: PhaseApproximationAffine): ChampEcran[] {
         labelLatex: `${F}'(x)=`,
         placeholder: estTrigo(e) ? "ex. : −sin x" : "ex. : 4x³ ou 1/(2√x)",
         apercu: !estTrigo(e),
-        raccourcis: estTrigo(e) ? [{ libelle: "sin", texte: "sin x" }, { libelle: "cos", texte: "cos x" }, { libelle: "/", texte: "/" }, { libelle: "²", texte: "²" }] : RACCOURCIS_F,
+        aideSaisie: estTrigo(e) ? aideSaisie({ puissance: true }) : aideSaisie({ racine: true, puissance: true }),
       },
     ];
   if (p === "valeurs")

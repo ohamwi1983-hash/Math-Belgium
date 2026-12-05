@@ -1,7 +1,7 @@
 import type { ExerciceOptimisationDistance, MotifSigne } from "../core5e/optimisationDistance";
 import { modele, racineKxL, VITESSES } from "../core5e/optimisationDistance";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { nbL, nbT } from "./nombresTrigo";
 
 /**
@@ -108,10 +108,10 @@ export function champs(e: E, p: PhaseOptimisationDistance): ChampEcran[] {
   const N = m.nomL;
   if (p === "modele") return [{ label: `${m.nomT}(x)`, labelLatex: `${N}(x)=`, placeholder: e.variante === "sauveteur" ? "ex. : x/5 + racine((40 − x)^2 + 9^2)/2" : "ex. : (x − 1)^2 + 2x", apercu: true }];
   if (p === "derivee") return [{ label: `${m.nomT}′(x)`, labelLatex: `${N}'(x)=`, placeholder: "expression en x", apercu: true }];
-  if (p === "critique") return [{ label: "x₀", labelLatex: "x_0=", placeholder: "ex. : 5/2 ou √3", raccourcis: [{ libelle: "√", texte: "√" }, { libelle: "−", texte: "−" }], ...(m.uniteX ? { unite: m.uniteX } : {}) }];
+  if (p === "critique") return [{ label: "x₀", labelLatex: "x_0=", placeholder: "ex. : 5/2 ou √3", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) }];
   return [
-    { label: "Valeur de x", labelLatex: m.labelX, placeholder: "ex. : 3", raccourcis: [{ libelle: "√", texte: "√" }], ...(m.uniteX ? { unite: m.uniteX } : {}) },
-    { label: "Valeur minimale", labelLatex: m.labelVal, placeholder: m.valExacte ? "valeur exacte, ex. : 2√3" : "ex. : 24,6", raccourcis: m.valExacte ? [{ libelle: "√", texte: "√" }] : undefined, ...(m.uniteVal ? { unite: m.uniteVal } : {}) },
+    { label: "Valeur de x", labelLatex: m.labelX, placeholder: "ex. : 3", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) },
+    { label: "Valeur minimale", labelLatex: m.labelVal, placeholder: m.valExacte ? "valeur exacte, ex. : 2√3" : "ex. : 24,6", aideSaisie: m.valExacte ? aideSaisie({ racine: true }) : undefined, ...(m.uniteVal ? { unite: m.uniteVal } : {}) },
   ];
 }
 

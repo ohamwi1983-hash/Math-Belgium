@@ -110,17 +110,17 @@ export function consigne(e: E, p: P): Frag[] {
 
 export function mode(e: E, p: P): ModeEcran {
   if (p === "definition") return { type: "choix", options: e.options.map((o) => ({ id: o.id, fragments: [lx(o.latex)] })) };
-  if (p === "majorer") return { type: "champs", champs: [{ label: "k", labelLatex: "k=", placeholder: "un nombre positif" }] };
+  if (p === "majorer") return { type: "champs", champs: [{ label: "k", labelLatex: "k=", placeholder: "ex : 0,7" }] };
   if (p === "seuilNum") {
     const r = e.variante === "infini";
-    return { type: "champs", champs: [{ label: r ? "r" : "δ", labelLatex: r ? "r=" : "\\delta=", placeholder: "un nombre strictement positif" }] };
+    return { type: "champs", champs: [{ label: r ? "r" : "δ", labelLatex: r ? "r=" : "\\delta=", placeholder: "ex : 0,05" }] };
   }
   const champ: ChampEcran = {
     label: e.variante === "infini" ? "r en fonction de ε" : e.variante === "infinie" ? "δ en fonction de B" : "δ en fonction de ε",
     labelLatex: `${seuilLettre(e)}=`,
-    placeholder: e.variante === "infinie" ? "une formule avec B" : "une formule avec ε",
+    placeholder: e.variante === "infinie" ? "ex : 7/B" : "ex : ε/7 ou eps/7",
     apercuLatex: apercuFormule(e),
-    raccourcis: e.variante === "infinie" ? [{ libelle: "B", texte: "B" }] : [{ libelle: "ε", texte: "ε" }],
+    ...(e.variante === "infinie" ? {} : { aideSaisie: "Saisie : eps pour ε." }),
   };
   return { type: "champs", champs: [champ] };
 }
@@ -179,9 +179,12 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (p === "definition") return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  if (p === "seuilFormule") return `Écris une formule avec la lettre ${e.variante === "infinie" ? "B" : "ε"} (bouton sous le champ), comme ${e.variante === "infinie" ? "B" : "ε"} divisé par un nombre, ou un nombre divisé par ${e.variante === "infinie" ? "B" : "ε"}. Cette saisie ne compte pas comme une tentative.`;
-  return "Écris un nombre : entier, décimal à virgule ou fraction. Cette saisie ne compte pas comme une tentative.";
+  if (p === "definition") return "";
+  if (p === "seuilFormule")
+    return e.variante === "infinie"
+      ? "Expression non reconnue : écris une formule en B, par exemple 7/B. Cette saisie ne compte pas comme une tentative."
+      : "Expression non reconnue : écris une formule en ε, par exemple ε/7 (ou eps/7). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,05 ou 1/20. Cette saisie ne compte pas comme une tentative.";
 }
 
 /* --- réponses -------------------------------------------------------------------------------- */

@@ -146,10 +146,10 @@ const l = lx;
 
 function mode(e: ExerciceTrigoDecomp, p: PhaseTrigo): ModeEcran {
   if (p === "etages") {
-    const champs: ChampEcran[] = etages(e).map((_, i) => ({ label: `Étage ${i + 1}`, labelLatex: `${NOMS[i]}(x)=`, placeholder: i === 0 ? "ex. : 2x − 1" : "ex. : sin(x) ou x²", apercu: true }));
+    const champs: ChampEcran[] = etages(e).map((_, i) => ({ label: `Étage ${i + 1}`, labelLatex: `${NOMS[i]}(x)=`, placeholder: i === 0 ? "ex : 2x − 1" : "ex : sin(x) ou x²", apercu: true }));
     return { type: "champs", champs };
   }
-  const champs: ChampEcran[] = etages(e).map((_, i) => ({ label: `Valeur ${i + 1}`, labelLatex: i === nbEtages(e) - 1 ? `f(${decL(e.x0, 2)})\\approx` : `${chaineL(e, i)}\\approx`, placeholder: "ex. : 0,516" }));
+  const champs: ChampEcran[] = etages(e).map((_, i) => ({ label: `Valeur ${i + 1}`, labelLatex: i === nbEtages(e) - 1 ? `f(${decL(e.x0, 2)})\\approx` : `${chaineL(e, i)}\\approx`, placeholder: "ex : 0,516" }));
   return { type: "champs", champs };
 }
 

@@ -15,10 +15,10 @@ import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerifica
  * « ex : 5*pi/6 ou 2.62 » était parfois la réponse attendue). */
 const PLACEHOLDERS: Record<QuantiteArcSecteur, string> = {
   thetaDeg: "ex : 37,5",
-  thetaRad: "ex : π/50",
+  thetaRad: "ex : π/50 ou pi/50",
   r: "ex : 1,5",
-  l: "ex : π/50",
-  A: "ex : π/50",
+  l: "ex : π/50 ou pi/50",
+  A: "ex : π/50 ou pi/50",
 };
 
 interface Props {

@@ -1,7 +1,7 @@
 import type { ExerciceFonctionConditions, NatureConditions } from "../core5e/fonctionConditions";
 import { idSysteme, optionsNature, systemes } from "../core5e/fonctionConditions";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { parL, plusL, polyL } from "./ecrituresLimitesLotG";
 import { systemeL } from "./ecrituresApplicationsDerivees";
 
@@ -97,10 +97,6 @@ export function optionsNatureEcran(e: E): OptionEcran[] {
   return optionsNature(e).map((n) => ({ id: n, fragments: [tx(libelleNature(n, e))] }));
 }
 
-const RACCOURCIS_X = [
-  { libelle: "x", texte: "x" },
-  { libelle: "x²", texte: "x²" },
-];
 
 export function champs(e: E, p: PhaseFonctionConditions): ChampEcran[] {
   if (p === "directes")
@@ -113,7 +109,7 @@ export function champs(e: E, p: PhaseFonctionConditions): ChampEcran[] {
       { label: "a", labelLatex: "a=", placeholder: "ex. : 2" },
       { label: "b", labelLatex: "b=", placeholder: "ex. : −6" },
     ];
-  return [{ label: estInflexion(e) ? "f″(x)" : "f′(x)", labelLatex: `${deriveeEtudiee(e)}(x)=`, placeholder: estInflexion(e) ? "ex. : 12x − 6" : "ex. : 6x² − 12x + 1", apercu: true, raccourcis: RACCOURCIS_X }];
+  return [{ label: estInflexion(e) ? "f″(x)" : "f′(x)", labelLatex: `${deriveeEtudiee(e)}(x)=`, placeholder: estInflexion(e) ? "ex. : 12x − 6" : "ex. : 6x² − 12x + 1", apercu: true, aideSaisie: aideSaisie({ puissance: true }) }];
 }
 
 /** Équation substituée (« 3a·2² + 2b·2 + (−3) = 0 ») d'une condition, pour l'aide et le corrigé. */

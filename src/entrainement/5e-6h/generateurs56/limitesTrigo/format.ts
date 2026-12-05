@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { ExerciceCotes, ExerciceInfini, ExerciceQuotient, ExerciceTrigoLim, ExerciceUnMoinsCos } from "./index";
@@ -151,18 +152,18 @@ export function consigne(e: E, phase: PhaseTrigoLim): Frag[] {
 export function champs(e: E, phase: PhaseTrigoLim): ChampEcran[] {
   switch (phase) {
     case "limiteRef":
-      return [{ label: "limite remarquable", labelLatex: `\\lim\\limits_{x\\to 0}${refL((e as ExerciceQuotient).a)}=`, placeholder: "ex. : 1" }];
+      return [{ label: "limite remarquable", labelLatex: `\\lim\\limits_{x\\to 0}${refL((e as ExerciceQuotient).a)}=`, placeholder: "ex : 1" }];
     case "facteur":
-      return [{ label: "limite de 1 + cos", labelLatex: `\\lim\\limits_{x\\to 0}\\left(1+${trigL("cos", (e as ExerciceUnMoinsCos).a)}\\right)=`, placeholder: "ex. : 2" }];
+      return [{ label: "limite de 1 + cos", labelLatex: `\\lim\\limits_{x\\to 0}\\left(1+${trigL("cos", (e as ExerciceUnMoinsCos).a)}\\right)=`, placeholder: "ex : 2" }];
     case "numerateur":
-      return [{ label: "limite du numérateur", labelLatex: `\\lim\\limits_{x\\to ${sousL(pointL(e))}}${numerateurL(e as ExerciceCotes)}=`, placeholder: "ex. : 2 ou −π/2" }];
+      return [{ label: "limite du numérateur", labelLatex: `\\lim\\limits_{x\\to ${sousL(pointL(e))}}${numerateurL(e as ExerciceCotes)}=`, placeholder: "ex : 3 ou −π/7 (ou -pi/7)" }];
     case "limites":
       return [
-        { label: "limite à gauche", labelLatex: `${limL(e, "f(x)", "^{-}")}=`, placeholder: "ex. : −∞" },
-        { label: "limite à droite", labelLatex: `${limL(e, "f(x)", "^{+}")}=`, placeholder: "ex. : +∞" },
+        { label: "limite à gauche", labelLatex: `${limL(e, "f(x)", "^{-}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite à droite", labelLatex: `${limL(e, "f(x)", "^{+}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     case "conclure":
-      return [{ label: "limite de f", labelLatex: `${limL(e)}=`, placeholder: e.variante === "infini" ? "ex. : 0 ou +∞" : "ex. : 3/2" }];
+      return [{ label: "limite de f", labelLatex: `${limL(e)}=`, placeholder: "ex : 5/2", ...(e.variante === "infini" ? { saisie: { type: "limite" as const } } : {}) }];
     default:
       return [];
   }
@@ -312,9 +313,9 @@ export function aide2(e: E, phase: PhaseTrigoLim): AideEcran | null {
 }
 
 export function messageIllisible(e: E, phase: PhaseTrigoLim): string {
-  if (phase === "numerateur") return "Valeur non reconnue : écris par exemple 2, −1 ou −π/2. Cette saisie ne compte pas comme une tentative.";
-  if (e.variante === "cotes" || e.variante === "infini") return "Valeur non reconnue : écris un nombre exact, +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact comme 3/2 ou 0. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "numerateur") return "Nombre non reconnu : écris un nombre exact, par exemple 2, −1 ou −π/2 (ou -pi/2). Cette saisie ne compte pas comme une tentative.";
+  if (e.variante === "cotes" || e.variante === "infini") return MESSAGES_56.limite;
+  return "Nombre non reconnu : écris un nombre exact, par exemple 3/2 ou 0. Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------

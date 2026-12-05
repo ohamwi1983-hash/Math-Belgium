@@ -129,18 +129,18 @@ export function consigne(e: E, phase: PhaseOscillo): Frag[] {
 export function champs(e: E, phase: PhaseOscillo): ChampEcran[] {
   switch (phase) {
     case "amplitude":
-      return [{ label: tension(e) ? "amplitude a" : "intensité maximale", labelLatex: `${nomA(e)}=`, unite: unite(e), placeholder: "ex. : 3" }];
+      return [{ label: tension(e) ? "amplitude a" : "intensité maximale", labelLatex: `${nomA(e)}=`, unite: unite(e), placeholder: "ex : 3" }];
     case "periode":
       return [
-        { label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex. : 0,004" },
-        { label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex. : 250" },
+        { label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,004" },
+        { label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 250" },
       ];
     case "pulsation":
-      return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex. : 500π" }];
+      return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex : 700π ou 700pi" }];
     case "phase":
-      return [{ label: "déphasage φ", labelLatex: "\\varphi=", placeholder: "ex. : −π/4" }];
+      return [{ label: "déphasage φ", labelLatex: "\\varphi=", placeholder: "ex : −2π/7 ou -2pi/7" }];
     case "valeur0":
-      return [{ label: "i(0)", labelLatex: "i(0)=", unite: "A", placeholder: "ex. : √2 ou 1,41" }];
+      return [{ label: "i(0)", labelLatex: "i(0)=", unite: "A", placeholder: "ex : √7 ou sqrt(7)" }];
   }
 }
 
@@ -186,9 +186,9 @@ export function aide2(e: E, phase: PhaseOscillo): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseOscillo): string {
-  if (phase === "phase") return "Valeur non reconnue : écris un angle comme −π/4 ou -pi/4. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "pulsation") return "Valeur non reconnue : écris par exemple 500π ou 500pi. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre comme 0,004 ou 2,5e-3, avec ou sans unité. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "phase") return "Nombre non reconnu : écris un angle en radians, par exemple −π/4 (ou -pi/4). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "pulsation") return "Nombre non reconnu : écris un nombre exact, par exemple 500π (ou 500pi). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,004 ou 2,5e-3 (l'unité est facultative). Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -221,3 +221,27 @@ export function recap(e: E, phase: PhaseOscillo): Frag[] {
 
 /** ωt_M en multiple de π (pour le corrigé). */
 export const omegaTM = (e: E) => rat(2 * e.j, e.n);
+
+/* ------------------------------------------------------------------------------------------------
+ * Un paramètre par écran (décision du professeur du 05/12/2026, comme 5gen8) : la période, puis la fréquence.
+ * ---------------------------------------------------------------------------------------------- */
+
+export function consigneParametre(e: E, phase: PhaseOscillo, i: number): Frag[] | null {
+  if (phase !== "periode") return null;
+  if (i === 1) return [tx("Calcule la fréquence "), lx("f"), tx(" (en hertz).")];
+  return tension(e) ? [tx("Lis la période "), lx("T"), tx(" (en secondes).")] : [tx("À partir de "), lx("\\omega=100\\pi"), tx(", calcule la période "), lx("T"), tx(" (en secondes). Vérifie-la sur le graphique.")];
+}
+
+export function aide1Parametre(e: E, phase: PhaseOscillo, i: number): AideEcran | null {
+  if (phase !== "periode") return null;
+  if (i === 1) return { texte: [tx(`La fréquence est l'inverse de la période ${COURS_11} :`)], latex: "f=\\dfrac{1}{T}" };
+  return tension(e)
+    ? { texte: [tx(`La période est l'écart entre deux maximums qui se suivent : divisions × sensibilité horizontale, puis conversion en secondes ${COURS_11}.`)] }
+    : { texte: [tx(`La pulsation donne la période ${COURS_11} :`)], latex: "T=\\dfrac{2\\pi}{\\omega}" };
+}
+
+export function aide2Parametre(e: E, phase: PhaseOscillo, i: number): AideEcran | null | undefined {
+  if (phase !== "periode") return undefined;
+  if (i === 1) return { texte: [tx("Ici, divise 1 par la période trouvée, en secondes.")] };
+  return aide2(e, phase);
+}

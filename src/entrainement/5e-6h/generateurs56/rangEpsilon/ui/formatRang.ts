@@ -173,17 +173,17 @@ export function consigne(e: E, phase: PhaseRang): Frag[] {
 export function champs(e: E, phase: PhaseRang): ChampEcran[] {
   switch (phase) {
     case "limite":
-      return e.variante === "fibonacci" ? [{ label: "Φ", labelLatex: "\\Phi=", placeholder: "ex. : (1 + √5)/2" }] : [{ label: "limite ℓ", labelLatex: "\\ell=", placeholder: "ex. : 3/2" }];
+      return e.variante === "fibonacci" ? [{ label: "Φ", labelLatex: "\\Phi=", placeholder: "ex : (1 + √7)/3 ou (1 + sqrt(7))/3" }] : [{ label: "limite ℓ", labelLatex: "\\ell=", placeholder: "ex : 3/2" }];
     case "ecart":
-      return [{ label: "écart en fonction de n", labelLatex: "|u_n-\\ell|=", placeholder: "ex. : 5/(2n + 1)", apercu: true }];
+      return [{ label: "écart en fonction de n", labelLatex: "|u_n-\\ell|=", placeholder: "ex : 5/(2n + 1)", apercu: true }];
     case "inequation":
-      return [{ label: "B", labelLatex: "n>", placeholder: "ex. : 999" }];
+      return [{ label: "B", labelLatex: "n>", placeholder: "ex : 999" }];
     case "premier":
-      return [{ label: "premier rang n", labelLatex: "n=", placeholder: "ex. : 12" }];
+      return [{ label: "premier rang n", labelLatex: "n=", placeholder: "ex : 12" }];
     case "rang":
-      return [{ label: "rang m", labelLatex: "m=", placeholder: "ex. : 11" }];
+      return [{ label: "rang m", labelLatex: "m=", placeholder: "ex : 11" }];
     case "terme":
-      return [{ label: `v${(e as { n0: number }).n0}`, labelLatex: `v_{${(e as { n0: number }).n0}}=`, placeholder: "ex. : 8/5" }];
+      return [{ label: `v${(e as { n0: number }).n0}`, labelLatex: `v_{${(e as { n0: number }).n0}}=`, placeholder: "ex : 8/5" }];
   }
 }
 
@@ -248,7 +248,7 @@ export function messageIllisible(_e: E, phase: PhaseRang): string {
   if (phase === "ecart") return "Expression non reconnue : écris une expression en n, par exemple 5/(2n + 1) ou 3·0,8^n. Cette saisie ne compte pas comme une tentative.";
   if (phase === "premier" || phase === "rang") return "Nombre non reconnu : écris un rang entier, par exemple 27. Cette saisie ne compte pas comme une tentative.";
   if (phase === "terme") return "Fraction non reconnue : écris-la avec une barre, par exemple 8/5. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre, une fraction comme 3/2 ou une racine comme (1 + √5)/2. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 3/2 ou (1 + √5)/2 (ou (1 + sqrt(5))/2). Cette saisie ne compte pas comme une tentative.";
 }
 
 /* ------------------------------------------------------------------------------------------------

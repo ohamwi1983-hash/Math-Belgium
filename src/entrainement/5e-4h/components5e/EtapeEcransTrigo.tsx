@@ -4,7 +4,7 @@ import { Katex } from "../components/Katex";
 import { ApercuExpressionLatex } from "../components/ApercuExpressionLatex";
 import type { StatutVerification } from "../moteur/statutVerification";
 import { formatMessageErreur } from "../ui/messageErreur";
-import type { AideEcran, Frag, LigneIntervalle, ModeEcran, TableauDonnees } from "../ui5e/ecransTrigo.types";
+import type { AideEcran, ChampEcran, Frag, LigneIntervalle, ModeEcran, SaisieChamp, TableauDonnees } from "../ui5e/ecransTrigo.types";
 import { decoderLigne, encoderLigne, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
@@ -13,6 +13,8 @@ import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { ariaOptionChoixFerme, classeOptionChoixFerme } from "../../4e/ui/choixFige";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { EnsembleReelGuideBuilder } from "./EnsembleReelGuideBuilder";
+import { guideVersTexte } from "../ui5e/ensembleGuideTexte";
 
 /** Espaces insécables avant « ? ! : ; » et après « « » : le signe ne passe jamais seul à la ligne. */
 function espacesInsecables(texte: string): string {
@@ -95,7 +97,9 @@ interface Props {
   niveauAide: number;
   niveauAideMax: number;
   onActiverAide: () => void;
-  onValider: (valeurs: string[]) => void;
+  /** `clore` : choix « N'existe pas / Existe » faux (mode `existence`, écran à un seul champ) — l'écran se clôt tout
+   * de suite, réponse révélée (une seule tentative sur un choix fermé, comme 5gen4). */
+  onValider: (valeurs: string[], clore?: boolean) => void;
   diagnostiquer: (valeurs: string[]) => StatutVerification[];
   piege: (valeurs: string[]) => Frag[] | null;
   /** Forme à reprendre (juste en valeur) : message, aucune tentative (optionnel). */
@@ -118,6 +122,35 @@ function valeursInitiales(mode: ModeEcran): string[] {
   if (mode.type === "champs") return Array.from({ length: mode.champs.length + (mode.symboles ? 1 : 0) }, () => "");
   if (mode.type === "intervalles") return [encoderLigne(LIGNE_VIDE)];
   return [""];
+}
+
+/** État d'un champ à mode de saisie (`ChampEcran.saisie`) : lignes tapées et bouton choisi. */
+interface EtatSaisie {
+  lignes: string[];
+  choix: string | null;
+}
+
+const SIGNE_PLUS = "+∞";
+const SIGNE_MOINS = "−∞";
+
+/** Chaîne transmise au moteur pour un champ à mode de saisie — `null` tant que l'écran est incomplet. */
+function valeurSaisie(s: SaisieChamp, etat: EtatSaisie): string | null {
+  if (s.type === "liste") {
+    if (s.aucune && etat.choix === "aucune") return s.aucune.valeur;
+    if (s.aucune && etat.choix === null) return null;
+    const lignes = etat.lignes.map((l) => l.trim());
+    if (lignes.length === 0 || lignes.some((l) => l === "")) return null;
+    return s.joindre ? s.joindre(lignes) : lignes.join(" ; ");
+  }
+  if (s.type === "existence") {
+    if (etat.choix === "non") return s.valeur;
+    if (etat.choix !== "oui") return null;
+    return etat.lignes[0].trim() || null;
+  }
+  if (etat.choix === "plus") return s.plus ?? SIGNE_PLUS;
+  if (etat.choix === "moins") return s.moins ?? SIGNE_MOINS;
+  if (etat.choix === "nexiste" && s.nExistePas) return s.nExistePas;
+  return etat.lignes[0].trim() || null;
 }
 
 /** Aperçu KaTeX fourni par le générateur (`ChampEcran.apercuLatex`) : rien tant que la saisie est
@@ -143,12 +176,76 @@ function BlocAide({ aide }: { aide: AideEcran }) {
   );
 }
 
+/** « rad » s'écrit « radians » dans l'étiquette (« θ (radians) = », `formatGeometrieCercle.ts` du professeur). */
+function texteUnite(unite: string): string {
+  if (/^rad(ians?)?$/.test(unite)) return "radians";
+  return unite === "°" ? "en degrés" : `en ${unite}`;
+}
+
+/** Étiquette à gauche du champ : KaTeX « … = », l'unité glissée avant le signe (« C_t (en €) = ») ; sans KaTeX,
+ * le libellé en texte, l'unité ajoutée seulement s'il ne la contient pas déjà. `latex` remplace `labelLatex`
+ * (lignes d'une liste : « x_{1} = »). */
+function Etiquette({ champ, latex }: { champ: ChampEcran; latex?: string }) {
+  const l = latex ?? champ.labelLatex ?? "";
+  const unite = champ.unite;
+  if (!l) {
+    const doublee = unite ? champ.label.toLowerCase().includes(unite.toLowerCase()) : true;
+    return (
+      <>
+        {champ.label}
+        {unite && !doublee && ` (${texteUnite(unite)})`}
+      </>
+    );
+  }
+  if (!unite) return <Katex expression={l} />;
+  const m = /^([\s\S]*?)\s*(=|\\approx|\\simeq)\s*$/.exec(l);
+  if (!m) {
+    return (
+      <>
+        <Katex expression={l} /> <span>({texteUnite(unite)})</span>
+      </>
+    );
+  }
+  return (
+    <>
+      <Katex expression={m[1]} /> <span>({texteUnite(unite)})</span> <Katex expression={m[2]} />
+    </>
+  );
+}
+
+/** Base KaTeX d'une étiquette « x = » (sans le signe), pour numéroter les lignes d'une liste. */
+function baseEtiquette(champ: ChampEcran): string {
+  const l = champ.labelLatex ?? "";
+  const m = /^([\s\S]*?)\s*=\s*$/.exec(l);
+  return m ? m[1] : l || "x";
+}
+
+function etiquetteLigne(champ: ChampEcran, i: number, n: number): string {
+  const s = champ.saisie;
+  if (s && s.type === "liste" && s.etiquette) return s.etiquette(i, n);
+  const base = baseEtiquette(champ);
+  if (n === 1) return `${base} =`;
+  return base.includes("_") ? `${base}\\;(${i + 1}) =` : `${base}_{${i + 1}} =`;
+}
+
+/** Longueur visible approximative d'une option (texte + KaTeX sans commandes) : options courtes = en grille. */
+function longueurOption(f: Frag[]): number {
+  return f.reduce((n, x) => n + (x.type === "texte" ? x.valeur.length : x.valeur.replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s]/g, "").length), 0);
+}
+const OPTION_COURTE = 16;
+
+/** Style d'une étiquette en TEXTE (sans KaTeX) : elle peut passer à la ligne sur un téléphone. */
+const ETIQUETTE_TEXTE: CSSProperties = { whiteSpace: "normal", flex: "0 1 auto", minWidth: 0 };
+
 /**
- * Écran partagé des générateurs 5gen54–5gen57 : énoncé (consigne générale, figure, tableau) →
- * consigne de l'écran → champs / choix fermé / intervalles → aide à deux niveaux → « Valider ».
- * Saisie jamais filtrée (pas d'`inputMode`, pas de `type="number"`), seule transformation :
- * `normaliserSigneMoins`. Saisie illisible (`parse_error`) : message de lecture, AUCUNE tentative
- * consommée. Choix fermé : une seule tentative. L'appli change la `key` à chaque écran.
+ * Écran partagé du socle d'écrans (5gen54–5gen81, 6gen100–6gen163, 5e (6h)) : énoncé (consigne générale, figure,
+ * tableau) → consigne de l'écran → champs / choix fermé / intervalles / ensemble construit → aide à deux niveaux →
+ * « Valider ». Façon du professeur (`.claude/rules/saisie-reponses.md`, lot 2 de la saisie) : étiquette KaTeX « q = » à
+ * GAUCHE du champ sur la même ligne (`field field-inline`), unité dans l'étiquette, placeholder « ex : … », rappel de
+ * syntaxe sous le champ (jamais de rangée de boutons qui insèrent ∞ / π / √), choix courts en grille (`options-grid`),
+ * modes `liste`, `existence`, `limite` (champ) et `ensemble` (écran). Saisie jamais filtrée (pas d'`inputMode`, pas de
+ * `type="number"`), seule transformation : `normaliserSigneMoins`. Saisie illisible (`parse_error`) : message de
+ * lecture, AUCUNE tentative consommée. Choix fermé : une seule tentative. L'appli change la `key` à chaque écran.
  */
 export function EtapeEcransTrigo({
   consigneGenerale,
@@ -174,6 +271,7 @@ export function EtapeEcransTrigo({
   figureToujoursVisible,
 }: Props) {
   const [valeurs, setValeurs] = useState<string[]>(() => valeursInitiales(mode));
+  const [etats, setEtats] = useState<EtatSaisie[]>(() => (mode.type === "champs" ? mode.champs.map(() => ({ lignes: [""], choix: null })) : []));
   const [statutsSoumis, setStatutsSoumis] = useState<StatutVerification[] | null>(null);
   const [messagePiege, setMessagePiege] = useState<Frag[] | null>(null);
   const [erreurLecture, setErreurLecture] = useState<string | null>(null);
@@ -183,6 +281,17 @@ export function EtapeEcransTrigo({
   const gele = !!validation;
   const decalage = mode.type === "champs" && mode.symboles ? 1 : 0;
 
+  /** Valeurs transmises au moteur : champs à mode de saisie composés (`null` : incomplet). */
+  function valeursCourantes(): (string | null)[] {
+    if (mode.type !== "champs") return valeurs;
+    return valeurs.map((v, i) => {
+      const k = i - decalage;
+      const champ = k >= 0 ? mode.champs[k] : undefined;
+      return champ?.saisie ? valeurSaisie(champ.saisie, etats[k]) : v;
+    });
+  }
+  const courantes = valeursCourantes();
+
   const toutRempli =
     mode.type === "intervalles"
       ? estVide ||
@@ -190,70 +299,272 @@ export function EtapeEcransTrigo({
           const l = decoderLigne(v);
           return l.gauche.trim() !== "" && l.droite.trim() !== "";
         })
-      : valeurs.every((v) => v.trim() !== "");
+      : courantes.every((v) => v !== null && v.trim() !== "");
+
+  function effacerMessages() {
+    setErreurLecture(null);
+    setFormeAReprendre(null);
+  }
 
   function changer(index: number, valeur: string) {
     setValeurs((prev) => prev.map((v, i) => (i === index ? normaliserSigneMoins(valeur) : v)));
-    setErreurLecture(null);
-    setFormeAReprendre(null);
+    effacerMessages();
+  }
+
+  function changerEtat(k: number, modif: (e: EtatSaisie) => EtatSaisie) {
+    setEtats((prev) => prev.map((x, j) => (j === k ? modif(x) : x)));
+    effacerMessages();
   }
 
   function changerLigne(index: number, modif: Partial<LigneIntervalle>) {
     setValeurs((prev) => prev.map((v, i) => (i === index ? encoderLigne({ ...decoderLigne(v), ...modif }) : v)));
-    setErreurLecture(null);
-    setFormeAReprendre(null);
+    effacerMessages();
   }
 
-  function valider() {
-    if (!toutRempli || gele) return;
-    const statuts = diagnostiquer(valeurs);
+  /** Choix « N'existe pas / Existe » faux, sur un écran à un seul champ : l'écran se clôt (une tentative). */
+  function choixExistenceFaux(statuts: StatutVerification[]): boolean {
+    if (mode.type !== "champs" || mode.champs.length !== 1 || decalage !== 0) return false;
+    const s = mode.champs[0].saisie;
+    if (!s || s.type !== "existence" || statuts.every((x) => x === "correct")) return false;
+    if (etats[0].choix === "non") return true;
+    const avecNon = diagnostiquer([s.valeur]);
+    return avecNon.length > 0 && avecNon.every((x) => x === "correct");
+  }
+
+  function soumettre(v: string[]) {
+    if (gele) return;
+    const statuts = diagnostiquer(v);
     if (statuts.includes("parse_error")) {
-      setErreurLecture(messageIllisible);
+      setErreurLecture(messageIllisible || null);
       setFormeAReprendre(null);
       return;
     }
-    const approx = approchee ? approchee(valeurs) : null;
+    const approx = approchee ? approchee(v) : null;
     if (approx) {
       setErreurLecture(approx);
       return;
     }
     setErreurLecture(null);
-    const reprendre = aReprendre ? aReprendre(valeurs) : null;
+    const reprendre = aReprendre ? aReprendre(v) : null;
     if (reprendre) {
       setFormeAReprendre(reprendre);
       return;
     }
     setFormeAReprendre(null);
     setStatutsSoumis(statuts);
-    setMessagePiege(statuts.every((s) => s === "correct") ? null : piege(valeurs));
-    onValider(valeurs);
+    setMessagePiege(statuts.every((s) => s === "correct") ? null : piege(v));
+    onValider(v, choixExistenceFaux(statuts));
+  }
+
+  function valider() {
+    if (!toutRempli) return;
+    soumettre(courantes as string[]);
   }
 
   function faux(i: number): boolean {
     return montrerErreurs && statutsSoumis !== null && (statutsSoumis[i] ?? statutsSoumis[0]) !== "correct";
   }
 
-  function saisie(i: number, label: string, placeholder: string, style?: CSSProperties) {
+  function saisie(i: number, label: string, placeholder: string, valeur: string, onChange: (v: string) => void, opts?: { style?: CSSProperties; desactive?: boolean }) {
     return (
       <input
         type="text"
         aria-label={label}
         className={`text-input ${faux(i) ? "is-erronee" : ""}`}
-        style={style}
-        value={valeurs[i]}
+        style={opts?.style}
+        value={valeur}
         placeholder={placeholder}
-        disabled={gele}
+        disabled={gele || opts?.desactive}
         autoComplete="off"
         autoCapitalize="off"
         autoCorrect="off"
         spellCheck={false}
-        onChange={(e) => changer(i, e.target.value)}
+        onChange={(e) => onChange(normaliserSigneMoins(e.target.value))}
         onKeyDown={(e) => {
           if (e.key === "Enter") valider();
         }}
       />
     );
   }
+
+  /** Bouton d'un choix (grille `options-grid`, marqueur rond du thème). */
+  function boutonChoix(cle: string, actif: boolean, erreur: boolean, contenu: ReactNode, onClick: () => void) {
+    return (
+      <button key={cle} type="button" aria-pressed={actif} className={`btn ${actif ? "toggle-active" : ""} ${erreur ? "is-erronee" : ""}`} disabled={gele} onClick={onClick}>
+        {contenu}
+      </button>
+    );
+  }
+
+  function aideSous(champ: ChampEcran) {
+    if (!champ.aideSaisie || gele) return null;
+    return (
+      <p className="prompt-text" style={{ fontSize: "0.85rem", opacity: 0.8 }}>
+        {champ.aideSaisie}
+      </p>
+    );
+  }
+
+  function classeEtiquette(champ: ChampEcran, latex?: string) {
+    return { className: "field-label field-label-minuscule", style: latex || champ.labelLatex ? undefined : ETIQUETTE_TEXTE };
+  }
+
+  /** Champ simple : « étiquette = [champ] » sur une ligne. */
+  function rendreChampSimple(champ: ChampEcran, k: number) {
+    const i = k + decalage;
+    return (
+      <div key={k} data-champ={k}>
+        {champ.apercu && !gele && <ApercuExpressionLatex texte={valeurs[i]} label={champ.label} />}
+        {champ.apercuLatex && !gele && <ApercuPropre latex={champ.apercuLatex(valeurs[i] ?? "")} />}
+        <div className="field field-inline">
+          <label {...classeEtiquette(champ)}>
+            <Etiquette champ={champ} />
+          </label>
+          {saisie(i, champ.label, champ.placeholder, valeurs[i] ?? "", (v) => changer(i, v))}
+        </div>
+        {aideSous(champ)}
+      </div>
+    );
+  }
+
+  /** Liste : « x₁ = », « x₂ = »…, « × », « + Ajouter une valeur », choix « Aucune / Au moins une » au besoin. */
+  function rendreListe(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "liste" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    const ouverte = !s.aucune || etat.choix === "auMoins";
+    const erreur = faux(i);
+    return (
+      <div key={k} data-champ={k}>
+        {s.aucune && (
+          <div className="options-grid" role="group" aria-label={champ.label}>
+            {boutonChoix("aucune", etat.choix === "aucune", erreur && etat.choix === "aucune", s.aucune.libelle, () => changerEtat(k, (x) => ({ ...x, choix: "aucune" })))}
+            {boutonChoix("auMoins", etat.choix === "auMoins", false, s.aucune.auMoinsUne, () => changerEtat(k, (x) => ({ ...x, choix: "auMoins" })))}
+          </div>
+        )}
+        {ouverte && (
+          <div className="contenu-conditionnel">
+            {etat.lignes.map((ligne, j) => {
+              const latex = etiquetteLigne(champ, j, etat.lignes.length);
+              return (
+                <div key={j}>
+                  {champ.apercuLatex && !gele && <ApercuPropre latex={champ.apercuLatex(ligne)} />}
+                  <div className="field field-inline">
+                    <label {...classeEtiquette(champ, latex)}>
+                      <Etiquette champ={champ} latex={latex} />
+                    </label>
+                    {saisie(i, `${champ.label} ${j + 1}`, champ.placeholder, ligne, (v) => changerEtat(k, (x) => ({ ...x, lignes: x.lignes.map((l, m) => (m === j ? v : l)) })))}
+                    {etat.lignes.length > 1 && !gele && (
+                      <button type="button" className="btn liste-morceaux-retirer" aria-label={`Retirer la valeur ${j + 1}`} onClick={() => changerEtat(k, (x) => ({ ...x, lignes: x.lignes.filter((_, m) => m !== j) }))}>
+                        ×
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            {!gele && (
+              <button type="button" className="btn" onClick={() => changerEtat(k, (x) => ({ ...x, lignes: [...x.lignes, ""] }))}>
+                {s.ajouter ?? "+ Ajouter une valeur"}
+              </button>
+            )}
+            {aideSous(champ)}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /** Existence : « N'existe pas / Existe », puis « étiquette = [champ] ». */
+  function rendreExistence(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "existence" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    const erreur = faux(i);
+    return (
+      <div key={k} data-champ={k}>
+        <div className="options-grid" role="group" aria-label={champ.label}>
+          {boutonChoix("non", etat.choix === "non", erreur && etat.choix === "non", s.nExistePas ?? "N'existe pas", () => changerEtat(k, (x) => ({ ...x, choix: "non" })))}
+          {boutonChoix("oui", etat.choix === "oui", false, s.existe ?? "Existe", () => changerEtat(k, (x) => ({ ...x, choix: "oui" })))}
+        </div>
+        {etat.choix === "oui" && (
+          <div className="contenu-conditionnel">
+            {champ.apercuLatex && !gele && <ApercuPropre latex={champ.apercuLatex(etat.lignes[0])} />}
+            <div className="field field-inline">
+              <label {...classeEtiquette(champ)}>
+                <Etiquette champ={champ} />
+              </label>
+              {saisie(i, champ.label, champ.placeholder, etat.lignes[0], (v) => changerEtat(k, (x) => ({ ...x, lignes: [v] })))}
+            </div>
+            {aideSous(champ)}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  /** Limite (comme 5gen20) : limite finie tapée, +∞ / −∞ / « la limite n'existe pas » par boutons. Taper vide le
+   * bouton choisi ; choisir un bouton vide le champ (jamais de ∞ inséré dans le champ). */
+  function rendreLimite(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "limite" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    const erreur = faux(i);
+    const choisir = (c: string) => changerEtat(k, (x) => ({ lignes: [""], choix: x.choix === c ? null : c }));
+    return (
+      <div key={k} data-champ={k}>
+        <div className="field field-inline">
+          <label {...classeEtiquette(champ)}>
+            <Etiquette champ={champ} />
+          </label>
+          {saisie(i, champ.label, champ.placeholder, etat.lignes[0], (v) => changerEtat(k, () => ({ lignes: [v], choix: null })))}
+        </div>
+        <div className="options-grid" role="group" aria-label={`${champ.label} : limite infinie ou inexistante`} style={{ marginBottom: 8 }}>
+          {boutonChoix("plus", etat.choix === "plus", erreur && etat.choix === "plus", <Katex expression="+\infty" />, () => choisir("plus"))}
+          {boutonChoix("moins", etat.choix === "moins", erreur && etat.choix === "moins", <Katex expression="-\infty" />, () => choisir("moins"))}
+          {s.nExistePas && boutonChoix("nexiste", etat.choix === "nexiste", erreur && etat.choix === "nexiste", "la limite n'existe pas", () => choisir("nexiste"))}
+        </div>
+        {aideSous(champ)}
+      </div>
+    );
+  }
+
+  const blocAides =
+    niveauAide >= 1 ? (
+      <div className="aide-5e">
+        <BlocAide aide={aide1} />
+        {niveauAide >= 2 && aide2 && <BlocAide aide={aide2} />}
+      </div>
+    ) : null;
+
+  const messages = (
+    <>
+      {erreurLecture && (
+        <p className="alert-error" role="alert">
+          {erreurLecture}
+        </p>
+      )}
+      {!erreurLecture && formeAReprendre && (
+        <p className="alert-error" role="alert">
+          <span>
+            <Fragments fragments={formeAReprendre} />
+          </span>
+        </p>
+      )}
+      {!erreurLecture && !formeAReprendre && montrerErreurs && (
+        <p className="alert-error" role="alert">
+          <span>
+            {formatMessageErreur(tentativesUtilisees, tentativesMax, "not_equivalent")}
+            {messagePiege && (
+              <>
+                {" "}
+                <Fragments fragments={messagePiege} />
+              </>
+            )}
+          </span>
+        </p>
+      )}
+    </>
+  );
+
+  const optionsCourtes = mode.type === "choix" && mode.options.every((o) => longueurOption(o.fragments) <= OPTION_COURTE);
 
   return (
     <div>
@@ -272,50 +583,23 @@ export function EtapeEcransTrigo({
           {mode.symboles && (
             <div className="field">
               <span className="field-label field-label-minuscule">{mode.symboles.label}</span>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label={mode.symboles.label}>
-                {mode.symboles.options.map((o) => (
-                  <button
-                    key={o.id}
-                    type="button"
-                    aria-pressed={valeurs[0] === o.id}
-                    className={`btn ${valeurs[0] === o.id ? "toggle-active" : ""} ${montrerErreurs && valeurs[0] === o.id && faux(0) ? "is-erronee" : ""}`}
-                    style={{ minWidth: 48, minHeight: 44 }}
-                    disabled={gele}
-                    onClick={() => changer(0, o.id)}
-                  >
-                    <Katex expression={o.latex} />
-                  </button>
-                ))}
+              <div className="options-grid" role="group" aria-label={mode.symboles.label}>
+                {mode.symboles.options.map((o) => boutonChoix(o.id, valeurs[0] === o.id, montrerErreurs && valeurs[0] === o.id && faux(0), <Katex expression={o.latex} />, () => changer(0, o.id)))}
               </div>
             </div>
           )}
-          {mode.champs.map((champ, k) => (
-            <div key={k}>
-              {champ.apercu && !gele && <ApercuExpressionLatex texte={valeurs[k + decalage]} label={champ.label} />}
-              {champ.apercuLatex && !gele && <ApercuPropre latex={champ.apercuLatex(valeurs[k + decalage] ?? "")} />}
-            <div className="field">
-              <label className="field-label field-label-minuscule">
-                {champ.labelLatex ? <Katex expression={champ.labelLatex} /> : champ.label}
-                {champ.unite && <span> (en {champ.unite})</span>}
-              </label>
-              {saisie(k + decalage, champ.label, champ.placeholder)}
-              {champ.raccourcis && !gele && (
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 6 }} role="group" aria-label={`Raccourcis de saisie : ${champ.label}`}>
-                  {champ.raccourcis.map((r) => (
-                    <button key={r.libelle} type="button" className="btn" style={{ minWidth: 44, minHeight: 44, padding: "0 10px" }} onClick={() => changer(k + decalage, (valeurs[k + decalage] ?? "") + r.texte)}>
-                      {r.libelle}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            </div>
-          ))}
+          {mode.champs.map((champ, k) => {
+            const s = champ.saisie;
+            if (s?.type === "liste") return rendreListe(champ, k, s);
+            if (s?.type === "existence") return rendreExistence(champ, k, s);
+            if (s?.type === "limite") return rendreLimite(champ, k, s);
+            return rendreChampSimple(champ, k);
+          })}
         </div>
       )}
 
       {mode.type === "choix" && (
-        <div className="options-grid-compact" style={{ gridTemplateColumns: "1fr" }}>
+        <div className="options-grid" style={optionsCourtes ? undefined : { gridTemplateColumns: "1fr" }}>
           {mode.options.map((option) => (
             <button
               key={option.id}
@@ -329,7 +613,7 @@ export function EtapeEcransTrigo({
               }
               disabled={gele}
               onClick={() => changer(0, option.id)}
-              style={{ whiteSpace: "normal", maxWidth: "100%", textAlign: "left", minHeight: 44 }}
+              style={{ whiteSpace: "normal", maxWidth: "100%", textAlign: "left", justifyContent: optionsCourtes ? undefined : "flex-start", minHeight: 44, overflow: "hidden" }}
             >
               <span>
                 <Fragments fragments={option.fragments} />
@@ -339,20 +623,37 @@ export function EtapeEcransTrigo({
         </div>
       )}
 
+      {mode.type === "ensemble" && (
+        <>
+          <EnsembleReelGuideBuilder
+            prefixApercu={mode.prefixApercu}
+            avecVide={mode.avecVide}
+            apresEchec={montrerErreurs}
+            validation={validation}
+            contenuAvantValider={
+              <>
+                {blocAides}
+                <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
+              </>
+            }
+            onValider={(g) => soumettre([(mode.versTexte ?? guideVersTexte)(g)])}
+          />
+          {!validation && messages}
+        </>
+      )}
+
       {mode.type === "intervalles" && (
         <div>
           {mode.vide && (
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "6px 0" }}>
+            <div className="options-grid" style={{ margin: "6px 0" }}>
               <button
                 type="button"
                 className={`btn ${estVide ? "toggle-active" : ""} ${estVide && faux(0) ? "is-erronee" : ""}`}
-                style={{ minHeight: 44 }}
                 aria-pressed={estVide}
                 disabled={gele}
                 onClick={() => {
                   setValeurs(estVide ? [encoderLigne(LIGNE_VIDE)] : [VALEUR_VIDE]);
-                  setErreurLecture(null);
-                  setFormeAReprendre(null);
+                  effacerMessages();
                 }}
               >
                 <Katex expression={"\\varnothing"} />
@@ -360,51 +661,52 @@ export function EtapeEcransTrigo({
               </button>
             </div>
           )}
-          {!estVide && valeurs.map((v, i) => {
-            const l = decoderLigne(v);
-            const crochet = (cote: "ouvrant" | "fermant") => (
-              <button
-                type="button"
-                className="btn"
-                disabled={gele}
-                aria-label={`${cote === "ouvrant" ? "Crochet gauche" : "Crochet droit"} de l'intervalle ${i + 1} : ${l[cote] === "[" ? "[" : "]"} (touche pour changer)`}
-                style={{ minWidth: 40, minHeight: 44, padding: "0 8px", fontSize: "1.25rem", fontFamily: "serif" }}
-                onClick={() => changerLigne(i, { [cote]: l[cote] === "[" ? "]" : "[" })}
-              >
-                {l[cote]}
-              </button>
-            );
-            const champ = (cote: "gauche" | "droite") => (
-              <input
-                type="text"
-                aria-label={`Borne ${cote} de l'intervalle ${i + 1}`}
-                className={`text-input ${faux(0) ? "is-erronee" : ""}`}
-                style={{ flex: "1 1 0", minWidth: 0, margin: 0 }}
-                value={l[cote]}
-                placeholder={mode.placeholders ? mode.placeholders[cote === "gauche" ? 0 : 1] : cote === "gauche" ? "ex. : π/12" : "ex. : 5π/12"}
-                disabled={gele}
-                autoComplete="off"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                onChange={(e) => changerLigne(i, { [cote]: normaliserSigneMoins(e.target.value) })}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") valider();
-                }}
-              />
-            );
-            return (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 4, margin: "6px 0", maxWidth: "100%" }}>
-                {i > 0 && <span style={{ fontFamily: "serif", fontSize: "1.1rem", width: 16, textAlign: "center" }}>∪</span>}
-                {i === 0 && <span style={{ width: 16 }} />}
-                {crochet("ouvrant")}
-                {champ("gauche")}
-                <span style={{ fontWeight: 600 }}>;</span>
-                {champ("droite")}
-                {crochet("fermant")}
-              </div>
-            );
-          })}
+          {!estVide &&
+            valeurs.map((v, i) => {
+              const l = decoderLigne(v);
+              const crochet = (cote: "ouvrant" | "fermant") => (
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={gele}
+                  aria-label={`${cote === "ouvrant" ? "Crochet gauche" : "Crochet droit"} de l'intervalle ${i + 1} : ${l[cote] === "[" ? "[" : "]"} (touche pour changer)`}
+                  style={{ minWidth: 40, minHeight: 44, padding: "0 8px", fontSize: "1.25rem", fontFamily: "serif" }}
+                  onClick={() => changerLigne(i, { [cote]: l[cote] === "[" ? "]" : "[" })}
+                >
+                  {l[cote]}
+                </button>
+              );
+              const champ = (cote: "gauche" | "droite") => (
+                <input
+                  type="text"
+                  aria-label={`Borne ${cote} de l'intervalle ${i + 1}`}
+                  className={`text-input ${faux(0) ? "is-erronee" : ""}`}
+                  style={{ flex: "1 1 0", minWidth: 0, margin: 0 }}
+                  value={l[cote]}
+                  placeholder={mode.placeholders ? mode.placeholders[cote === "gauche" ? 0 : 1] : cote === "gauche" ? "ex : π/12" : "ex : 5π/12"}
+                  disabled={gele}
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  onChange={(e) => changerLigne(i, { [cote]: normaliserSigneMoins(e.target.value) })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") valider();
+                  }}
+                />
+              );
+              return (
+                <div key={i} style={{ display: "flex", alignItems: "center", gap: 4, margin: "6px 0", maxWidth: "100%" }}>
+                  {i > 0 && <span style={{ fontFamily: "serif", fontSize: "1.1rem", width: 16, textAlign: "center" }}>∪</span>}
+                  {i === 0 && <span style={{ width: 16 }} />}
+                  {crochet("ouvrant")}
+                  {champ("gauche")}
+                  <span style={{ fontWeight: 600 }}>;</span>
+                  {champ("droite")}
+                  {crochet("fermant")}
+                </div>
+              );
+            })}
           {!gele && !estVide && (
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "6px 0 10px" }}>
               <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => setValeurs((p) => [...p, encoderLigne(LIGNE_VIDE)])}>
@@ -425,47 +727,21 @@ export function EtapeEcransTrigo({
         </div>
       )}
 
-      {niveauAide >= 1 && (
-        <div className="aide-5e">
-          <BlocAide aide={aide1} />
-          {niveauAide >= 2 && aide2 && <BlocAide aide={aide2} />}
-        </div>
-      )}
-
-      {!validation && (
+      {mode.type !== "ensemble" && (
         <>
-          <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
-          <button type="button" className="btn btn-primary" disabled={!toutRempli} onClick={valider}>
-            Valider
-          </button>
-          {erreurLecture && (
-            <p className="alert-error" role="alert">
-              {erreurLecture}
-            </p>
+          {blocAides}
+          {!validation && (
+            <>
+              <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
+              <button type="button" className="btn btn-primary" disabled={!toutRempli} onClick={valider}>
+                Valider
+              </button>
+              {messages}
+            </>
           )}
-          {!erreurLecture && formeAReprendre && (
-            <p className="alert-error" role="alert">
-              <span>
-                <Fragments fragments={formeAReprendre} />
-              </span>
-            </p>
-          )}
-          {!erreurLecture && !formeAReprendre && montrerErreurs && (
-            <p className="alert-error" role="alert">
-              <span>
-                {formatMessageErreur(tentativesUtilisees, tentativesMax, "not_equivalent")}
-                {messagePiege && (
-                  <>
-                    {" "}
-                    <Fragments fragments={messagePiege} />
-                  </>
-                )}
-              </span>
-            </p>
-          )}
+          {validation && <ValidationEcran {...validation} />}
         </>
       )}
-      {validation && <ValidationEcran {...validation} />}
     </div>
   );
 }

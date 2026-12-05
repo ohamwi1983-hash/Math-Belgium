@@ -85,7 +85,7 @@ function consigne(e: ExerciceInserer, p: PhaseInserer): Frag[] {
   return [t(e.k === 1 ? "Écris le nombre inséré" : "Écris les nombres insérés, dans l'ordre"), t(" (avec la raison positive s'il y en a deux).")];
 }
 
-const champsTermes = (e: ExerciceInserer) => Array.from({ length: e.k }, (_, i) => ({ label: `u${i + 2}`, labelLatex: `u_{${i + 2}}=`, placeholder: "nombre" }));
+const champsTermes = (e: ExerciceInserer) => Array.from({ length: e.k }, (_, i) => ({ label: `u${i + 2}`, labelLatex: `u_{${i + 2}}=`, placeholder: "ex : 13/7" }));
 
 function diagnostiquer(e: ExerciceInserer, p: PhaseInserer, v: string[]) {
   if (p === "puissance") return [statutNombre56(v[0], valF(qk(e)))];
@@ -143,9 +143,9 @@ export const DEFINITION_INSERER: DefinitionEcrans<ExerciceInserer, PhaseInserer>
   estChoix: () => false,
   mode: (e, p) =>
     p === "puissance"
-      ? { type: "champs", champs: [{ label: `q puissance ${e.k + 1}`, labelLatex: `q^{${e.k + 1}}=`, placeholder: "nombre ou fraction" }] }
+      ? { type: "champs", champs: [{ label: `q puissance ${e.k + 1}`, labelLatex: `q^{${e.k + 1}}=`, placeholder: "ex : 13/7" }] }
       : p === "raisons"
-        ? { type: "champs", champs: [{ label: "q", labelLatex: "q=", placeholder: "ex. : 2 ou 2 ; −2" }] }
+        ? { type: "champs", champs: [{ label: "q", labelLatex: "q=", placeholder: "ex : 2 ou 2 ; −2" }] }
         : { type: "champs", champs: champsTermes(e) },
   libelle: (_e, p) => (p === "puissance" ? "Puissance de q" : p === "raisons" ? "Raison(s)" : "Termes insérés"),
   consigneGenerale,

@@ -1,7 +1,7 @@
 import type { ExerciceDetectiveLimites } from "../core5e/detectiveLimites.types";
 import { copie, descriptionFragments, nombreLignes } from "../moteur5e/modeleDetectiveLimites";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 
 /**
  * Couche C — textes de `5gen67` « Détective d'erreurs : limites » : consignes, options, champs de
@@ -41,16 +41,11 @@ export function optionsErreur(e: E): OptionEcran[] {
   return e.options.map((id) => ({ id, fragments: descriptionFragments(id, e) }));
 }
 
-const RACCOURCIS = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-  { libelle: "/", texte: "/" },
-];
 
 export function champs(e: E): ChampEcran[] {
   const v = copie(e).valeur;
   if (v.genre === "droite") return [{ label: "Asymptote", labelLatex: "y=", placeholder: "ex. : 4x − 7", apercu: true }];
-  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex. : 5/7, 0 ou +∞", raccourcis: RACCOURCIS }));
+  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex. : 5/7, 0 ou +∞", aideSaisie: aideSaisie({ infini: true }) }));
 }
 
 export function reponse(e: E, p: PhaseDetectiveLimites): Frag[] {

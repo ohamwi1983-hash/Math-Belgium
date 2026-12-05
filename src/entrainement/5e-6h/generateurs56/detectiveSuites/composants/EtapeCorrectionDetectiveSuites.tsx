@@ -63,8 +63,10 @@ export function EtapeCorrectionDetectiveSuites({
   ...aides
 }: Props) {
   const [texte, setTexte] = useState("");
+  /** Choix par bouton (« +∞ », « −∞ », « n'existe pas ») : transmis tel quel, le champ est vidé (lot 2 de la saisie). */
+  const [choix, setChoix] = useState<string | null>(null);
   const fige = !!validation;
-  const complet = texte.trim() !== "";
+  const complet = choix !== null || texte.trim() !== "";
   const souligne = !fige && erronee;
 
   return (
@@ -90,15 +92,27 @@ export function EtapeCorrectionDetectiveSuites({
             spellCheck={false}
             value={texte}
             disabled={fige}
-            onChange={(ev) => setTexte(normaliserSigneMoins(ev.target.value))}
+            onChange={(ev) => {
+              setTexte(normaliserSigneMoins(ev.target.value));
+              setChoix(null);
+            }}
           />
           {unite && <span style={{ whiteSpace: "nowrap" }}>{unite}</span>}
         </div>
         {raccourcis.length > 0 && !fige && (
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="group" aria-label="Raccourcis de saisie">
+          <div className="options-grid" role="group" aria-label="Autres réponses possibles">
             {raccourcis.map((r) => (
-              <button key={r} type="button" className="btn" style={{ minHeight: 44 }} onClick={() => setTexte(r)}>
-                {r}
+              <button
+                key={r}
+                type="button"
+                aria-pressed={choix === r}
+                className={`btn ${choix === r ? "toggle-active" : ""}`}
+                onClick={() => {
+                  setChoix(choix === r ? null : r);
+                  setTexte("");
+                }}
+              >
+                {r === "+∞" ? <Katex expression="+\\infty" /> : r === "−∞" ? <Katex expression="-\\infty" /> : r === "n'existe pas" ? "La somme n'existe pas" : r}
               </button>
             ))}
           </div>
@@ -110,17 +124,17 @@ export function EtapeCorrectionDetectiveSuites({
             {aideSaisie}
           </p>
           <BlocAides {...aides} />
-          <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => complet && onValider(texte)}>
+          <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => complet && onValider(choix ?? texte)}>
             Valider
           </button>
           {nonComptee === "parse_error" && (
             <p className="alert-error" role="alert">
-              Écriture non reconnue : écris un nombre (virgule décimale, fraction 16/3){raccourcis.length > 0 ? " ou utilise un bouton" : ""}. Aucune tentative n'est comptée.
+              Nombre non reconnu : écris un nombre, par exemple 16/3 ou 331,5{raccourcis.length > 0 ? ", ou choisis un bouton" : ""}. Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === "approchee" && (
             <p className="alert-error" role="alert">
-              C'est une valeur approchée : donne la valeur exacte (fraction ou entier). Aucune tentative n'est comptée.
+              C'est une valeur approchée : on demande la valeur exacte (fraction ou entier, par exemple 16/3). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === null && tentativesUtilisees > 0 && (

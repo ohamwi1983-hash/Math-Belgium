@@ -144,11 +144,11 @@ export function optionsGraphique(): OptionEcran[] {
 }
 
 export function champs(e: E, p: PhaseTableauLimites): ChampEcran[] {
-  if (p === "av") return e.sit.av.length > 1 ? [{ label: "Première asymptote verticale", labelLatex: "x=", placeholder: "ex. : 6" }, { label: "Seconde asymptote verticale", labelLatex: "x=", placeholder: "ex. : 9" }] : [{ label: "Asymptote verticale", labelLatex: "x=", placeholder: "ex. : 6" }];
-  if (estMixte(e)) return [{ label: "En −∞", labelLatex: "\\text{en }-\\infty :\\ y=", placeholder: "ex. : 6 ou 3x + 4", apercu: true }, { label: "En +∞", labelLatex: "\\text{en }+\\infty :\\ y=", placeholder: "ex. : −6 ou 2x − 1", apercu: true }];
-  if (estOblique(e.sit)) return [{ label: "Asymptote oblique", labelLatex: "y=", placeholder: "ex. : 3x + 4", apercu: true }];
-  if (e.variante === "deuxAh") return [{ label: "En −∞", labelLatex: "\\text{en }-\\infty :\\ y=", placeholder: "ex. : 6" }, { label: "En +∞", labelLatex: "\\text{en }+\\infty :\\ y=", placeholder: "ex. : −6" }];
-  return [{ label: "Asymptote horizontale", labelLatex: "y=", placeholder: "ex. : 6" }];
+  if (p === "av") return e.sit.av.length > 1 ? [{ label: "Première asymptote verticale", labelLatex: "x=", placeholder: "ex : 6" }, { label: "Seconde asymptote verticale", labelLatex: "x=", placeholder: "ex : 9" }] : [{ label: "Asymptote verticale", labelLatex: "x=", placeholder: "ex : 6" }];
+  if (estMixte(e)) return [{ label: "En −∞", labelLatex: "\\text{en }-\\infty :\\ y=", placeholder: "ex : 6 ou 3x + 4", apercu: true }, { label: "En +∞", labelLatex: "\\text{en }+\\infty :\\ y=", placeholder: "ex : −6 ou 2x − 1", apercu: true }];
+  if (estOblique(e.sit)) return [{ label: "Asymptote oblique", labelLatex: "y=", placeholder: "ex : 3x + 4", apercu: true }];
+  if (e.variante === "deuxAh") return [{ label: "En −∞", labelLatex: "\\text{en }-\\infty :\\ y=", placeholder: "ex : 6" }, { label: "En +∞", labelLatex: "\\text{en }+\\infty :\\ y=", placeholder: "ex : −6" }];
+  return [{ label: "Asymptote horizontale", labelLatex: "y=", placeholder: "ex : 6" }];
 }
 
 const coteT = (c: 0 | 1) => (c === 0 ? "à gauche" : "à droite");

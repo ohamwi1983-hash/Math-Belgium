@@ -59,13 +59,13 @@ export function EtapeCercleEntier({ exercice, tentativesUtilisees, tentativesMax
           className={`text-input${circonferenceErronee ? " is-erronee" : ""}`}
           value={circonference}
           onChange={(e) => setCirconference(e.target.value)}
-          placeholder="ex : 7π/11"
+          placeholder="ex : 7π/11 ou 7pi/11"
         />
       </div>
       <ApercuExpressionLatex texte={aire} label="Aire =" />
       <div className="field field-inline">
         <label className="field-label field-label-minuscule">Aire =</label>
-        <input type="text" className={`text-input${aireErronee ? " is-erronee" : ""}`} value={aire} onChange={(e) => setAire(e.target.value)} placeholder="ex : 7π/11" />
+        <input type="text" className={`text-input${aireErronee ? " is-erronee" : ""}`} value={aire} onChange={(e) => setAire(e.target.value)} placeholder="ex : 7π/11 ou 7pi/11" />
       </div>
       <AidesTrig niveauAide={niveauAide} aides={aidesPolygone(exercice, "cercleEntier")} />
       {!validation && (

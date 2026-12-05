@@ -4,7 +4,7 @@ import type { StatutVerification } from "../../../5e-4h/moteur/statutVerificatio
 import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import type { Ensemble } from "../../../5e-4h/moteur5e/ensemblesReels";
-import { apercuEnsemble, ensembleL, intervalle, lireEnsemble, normaliser, RACCOURCIS_ENSEMBLE } from "../../../5e-4h/moteur5e/ensemblesReels";
+import { apercuEnsemble, ensembleL, intervalle, lireEnsemble, normaliser } from "../../../5e-4h/moteur5e/ensemblesReels";
 import { polyL } from "../../../5e-4h/ui5e/ecrituresLimitesLotG";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
 import { choisir, entier, fracL, lireListe56, melanger, statutEnsemble56, statutListe56, st } from "../outilsLimites56";
@@ -190,8 +190,8 @@ function consigne(e: ExerciceIrr, p: PhaseIrr): Frag[] {
 
 function mode(e: ExerciceIrr, p: PhaseIrr): ModeEcran {
   if (p === "conditions") return { type: "choix", options: options(e) };
-  if (p === "racines") return { type: "champs", champs: [{ label: "Valeurs qui annulent", labelLatex: "x=", placeholder: "ex. : −2 ; 1/2" }] };
-  return { type: "champs", champs: [{ label: "Domaine", labelLatex: "\\operatorname{dom}f=", placeholder: "ex. : ]−∞ ; −2] ∪ [2 ; +∞[", apercuLatex: apercuEnsemble, raccourcis: RACCOURCIS_ENSEMBLE }] };
+  if (p === "racines") return { type: "champs", champs: [{ label: "Valeurs qui annulent", labelLatex: "x=", placeholder: "ex : −2 ; 1/2" }] };
+  return { type: "champs", champs: [{ label: "Domaine", labelLatex: "\\operatorname{dom}f=", placeholder: "ex : ]−∞ ; −2] ∪ [2 ; +∞[", apercuLatex: apercuEnsemble }] };
 }
 
 function diagnostiquer(e: ExerciceIrr, p: PhaseIrr, v: string[]): StatutVerification[] {

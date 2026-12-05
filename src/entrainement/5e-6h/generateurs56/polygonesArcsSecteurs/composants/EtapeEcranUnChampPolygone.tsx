@@ -54,7 +54,7 @@ export function EtapeEcranUnChampPolygone({ exercice, phase, tentativesUtilisees
       <p className="prompt-text">{consignePhase(phase)}</p>
       <PolygoneCercleSketch r={exercice.r} n={exercice.n} surlignage={surlignagePourPhase(exercice, phase)} />
       <ApercuExpressionLatex texte={texte} />
-      <input type="text" className={`text-input${texteErronee ? " is-erronee" : ""}`} value={texte} onChange={(e) => setTexte(e.target.value)} placeholder="ex : 7π/11" />
+      <input type="text" className={`text-input${texteErronee ? " is-erronee" : ""}`} value={texte} onChange={(e) => setTexte(e.target.value)} placeholder="ex : 7π/11 ou 7pi/11" />
       <AidesTrig niveauAide={niveauAide} aides={aidesPolygone(exercice, phase)} />
       {!validation && (
         <>

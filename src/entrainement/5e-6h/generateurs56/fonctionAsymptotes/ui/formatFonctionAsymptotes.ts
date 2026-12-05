@@ -1,4 +1,5 @@
 // Copie 5e (6h) de `5e-4h/ui5e/formatFonctionAsymptotes.ts` (56gen62 ← 5gen65, chantier D2 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import type { ExerciceFonctionAsymptotes } from "../core/fonctionAsymptotes";
 import { estDeuxAV, estGraphique, estOblique, FENETRE, fonction, limiteDroite, numerateurEnP } from "../core/fonctionAsymptotes";
 import type { AideEcran, ChampEcran, Frag } from "../../../../5e-4h/ui5e/ecransTrigo.types";
@@ -126,21 +127,16 @@ export function consigne(e: E, p: PhaseFonctionAsymptotes): Frag[] {
   return [tx("Vérifie que "), lx(avL(e)), tx(" est bien une asymptote verticale : donne "), lx(`${limL(pointC(e.d.p, "+"))}f(x)`), tx(".")];
 }
 
-const RACCOURCIS_X = [
-  { libelle: "x", texte: "x" },
-  { libelle: "/", texte: "/" },
-  { libelle: "( )", texte: "()" },
-];
 
 export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
   const ob = estOblique(e);
-  if (estDeuxAV(e) && p === "av") return [{ label: "r", labelLatex: "r=", placeholder: "ex. : −7" }, { label: "s", labelLatex: "s=", placeholder: "ex. : 9" }];
-  if (estDeuxAV(e) && p === "horiz") return [{ label: "k", labelLatex: "k=", placeholder: "ex. : 7" }];
-  if (p === "av") return [ob ? { label: "r", labelLatex: "r=", placeholder: "ex. : 9" } : { label: "d", labelLatex: "d=", placeholder: "ex. : 9" }];
-  if (p === "horiz") return ob ? [{ label: "m", labelLatex: "m=", placeholder: "ex. : 7" }, { label: "p", labelLatex: "p=", placeholder: "ex. : −8" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex. : 7" }];
-  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex. : 15" }];
-  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex. : 3x − 2 + 5/(x + 4)" : "ex. : (3x − 2)/(x + 4)", apercu: true, raccourcis: RACCOURCIS_X }];
-  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex. : +∞ ou −∞", raccourcis: [{ libelle: "+∞", texte: "+∞" }, { libelle: "−∞", texte: "−∞" }] }];
+  if (estDeuxAV(e) && p === "av") return [{ label: "r", labelLatex: "r=", placeholder: "ex : −7" }, { label: "s", labelLatex: "s=", placeholder: "ex : 9" }];
+  if (estDeuxAV(e) && p === "horiz") return [{ label: "k", labelLatex: "k=", placeholder: "ex : 7" }];
+  if (p === "av") return [ob ? { label: "r", labelLatex: "r=", placeholder: "ex : 9" } : { label: "d", labelLatex: "d=", placeholder: "ex : 9" }];
+  if (p === "horiz") return ob ? [{ label: "m", labelLatex: "m=", placeholder: "ex : 7" }, { label: "p", labelLatex: "p=", placeholder: "ex : −8" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex : 7" }];
+  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex : 15" }];
+  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex : 3x − 2 + 5/(x + 4)" : "ex : (3x − 2)/(x + 4)", apercu: true }];
+  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } }];
 }
 
 export function aide1(e: E, p: PhaseFonctionAsymptotes): AideEcran {
@@ -194,7 +190,7 @@ export function reponse(e: E, p: PhaseFonctionAsymptotes): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseFonctionAsymptotes): string {
-  if (p === "fonction") return "Expression non reconnue : écris f(x) avec x, par exemple (3x − 2)/(x + 4) ou 2x + 1 + 3/(x − 2). Cette saisie ne compte pas comme une tentative.";
-  if (p === "verifier") return "Limite non reconnue : écris +∞ ou −∞ (ou « inf », « -inf »), ou un nombre. Cette saisie ne compte pas comme une tentative.";
+  if (p === "fonction") return "Expression non reconnue : vérifie les parenthèses, les signes et la place de x, par exemple (3x − 2)/(x + 4). Cette saisie ne compte pas comme une tentative.";
+  if (p === "verifier") return MESSAGES_56.limite;
   return "Nombre non reconnu : écris un entier, par exemple 3 ou −2. Cette saisie ne compte pas comme une tentative.";
 }

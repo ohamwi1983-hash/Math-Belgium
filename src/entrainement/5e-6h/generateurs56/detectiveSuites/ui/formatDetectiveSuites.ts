@@ -155,8 +155,8 @@ export function raccourcisChamp(e: DonneesDetectiveSuites): string[] {
 /** Rappel de saisie (texte brut : c'est précisément ce qu'il faut taper). */
 export function aideSaisie(e: DonneesDetectiveSuites): string {
   if (e.variante === "pourcentage" && e.mode === "calcul") return "Écris un nombre entier (arrondi à l'unité), par exemple 15 791.";
-  if (e.variante === "convergence" && e.support === "limite") return "Écris un nombre exact (fraction 3/2, entier), ou +∞ / −∞ avec les boutons.";
-  if (e.variante === "convergence") return "Écris une valeur exacte (fraction 16/3, entier), ou « n'existe pas » avec le bouton.";
+  if (e.variante === "convergence" && e.support === "limite") return "Écris un nombre exact (fraction 3/2, entier), ou choisis +∞ ou −∞.";
+  if (e.variante === "convergence") return "Écris une valeur exacte (fraction 16/3, entier), ou choisis « La somme n'existe pas ».";
   return "Écris une valeur exacte : un entier, un décimal (331,5) ou une fraction (45/32).";
 }
 

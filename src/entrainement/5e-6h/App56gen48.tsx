@@ -2,8 +2,7 @@ import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceSon } from "./generateurs56/son";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceSon } from "./generateurs56/son";
-import { DEFINITION_SON } from "./generateurs56/son/definition";
-import type { PhaseSon } from "./generateurs56/son/format";
+import { DEFINITION_SON_ECRAN } from "./generateurs56/son/ecran";
 
 /**
  * `56gen48` — « Le son : période, fréquence et longueur d'onde » (5e (6h), « Fonctions trigonométriques », point 11,
@@ -11,12 +10,12 @@ import type { PhaseSon } from "./generateurs56/son/format";
  * longueur d'onde λ = 344·T, pulsation ou comparaison de deux sons. Socle d'écrans partagé ; `?code=` : mêmes
  * fonctions que l'adaptateur papier.
  */
-const CONFIG: ConfigAppEcrans<ExerciceSon, PhaseSon> = {
+const CONFIG: ConfigAppEcrans<ExerciceSon, string> = {
   id: "56gen48",
   titre: "Le son : période, fréquence et longueur d'onde",
   eyebrow: "5e (6h) — Entraînement",
   sousTitre: "Fonctions trigonométriques",
-  definition: DEFINITION_SON,
+  definition: DEFINITION_SON_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceSon,
   genererVariante: construireAvecVarianteId,

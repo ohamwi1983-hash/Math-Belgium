@@ -1,7 +1,8 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { decomposer, decompositionL } from "../../communReels/outilsReels";
-import { RACCOURCIS_DECOMPOSITION, apercuDecomposition } from "../../irrationaliteRacine/ui/format";
+import { AIDE_SAISIE_DECOMPOSITION, apercuDecomposition } from "../../irrationaliteRacine/ui/format";
 import { developpementL, lireDecimale } from "../core/decimales";
 import { PHASES_PAR_VARIANTE } from "../core/types";
 import type { ExerciceDecimale, PhaseDecimale } from "../core/types";
@@ -134,19 +135,19 @@ function apercuDecimale(texte: string): string | null {
 export function mode(e: E, p: P): ModeEcran {
   switch (p) {
     case "ecriture":
-      return { type: "champs", champs: [{ label: "Écriture décimale", labelLatex: `${fracL(e.num, e.den)}=`, placeholder: "ex. : 0,1(6)", apercuLatex: apercuDecimale, raccourcis: [{ libelle: "(", texte: "(" }, { libelle: ")", texte: ")" }] }] };
+      return { type: "champs", champs: [{ label: "Écriture décimale", labelLatex: `${fracL(e.num, e.den)}=`, placeholder: "ex : 7,1(45)", apercuLatex: apercuDecimale }] };
     case "longueur":
-      return { type: "champs", champs: [{ label: "Nombre de chiffres de la période", placeholder: "un naturel" }] };
+      return { type: "champs", champs: [{ label: "Nombre de chiffres de la période", labelLatex: "\\text{nombre de chiffres}=", placeholder: "ex : 17" }] };
     case "difference": {
       const [a, b] = [e.k + e.p, e.k];
-      return { type: "champs", champs: [{ label: "Différence", labelLatex: `${puissanceX(a)}-${puissanceX(b)}=`, placeholder: "un nombre" }] };
+      return { type: "champs", champs: [{ label: "Différence", labelLatex: `${puissanceX(a)}-${puissanceX(b)}=`, placeholder: "ex : 31,5" }] };
     }
     case "fraction":
-      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: "x=", placeholder: "ex. : 47/22", apercuLatex: apercuFraction }] };
+      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: "x=", placeholder: "ex : 47/22", apercuLatex: apercuFraction }] };
     case "simplifier":
-      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: `${fracL(e.numDonne, e.denDonne)}=`, placeholder: "ex. : 7/20", apercuLatex: apercuFraction }] };
+      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: `${fracL(e.numDonne, e.denDonne)}=`, placeholder: "ex : 7/20", apercuLatex: apercuFraction }] };
     case "denominateur":
-      return { type: "champs", champs: [{ label: "Décomposition du dénominateur", labelLatex: `${e.den}=`, placeholder: "ex. : 2² · 5", apercuLatex: apercuDecomposition, raccourcis: RACCOURCIS_DECOMPOSITION }] };
+      return { type: "champs", champs: [{ label: "Décomposition du dénominateur", labelLatex: `${e.den}=`, placeholder: "ex : 2^3 * 7^2", apercuLatex: apercuDecomposition, aideSaisie: AIDE_SAISIE_DECOMPOSITION }] };
     default:
       return { type: "choix", options: options(e, p) };
   }
@@ -212,17 +213,17 @@ export function aide2(e: E, p: P): AideEcran {
 export function messageIllisible(_e: E, p: P): string {
   switch (p) {
     case "ecriture":
-      return "Écris un nombre décimal, la période entre parenthèses (par exemple 0,1(6) ou 3,(142857)). Cette saisie ne compte pas comme une tentative.";
+      return MESSAGES_56.periodique;
     case "longueur":
     case "difference":
-      return "Écris un nombre entier. Cette saisie ne compte pas comme une tentative.";
+      return MESSAGES_56.entier;
     case "fraction":
     case "simplifier":
-      return "Écris une fraction avec une barre oblique (par exemple 7/20) ou un entier. Cette saisie ne compte pas comme une tentative.";
+      return MESSAGES_56.fraction;
     case "denominateur":
-      return "Écris un produit de nombres, par exemple 2² · 5 ou 2 · 2 · 5. Cette saisie ne compte pas comme une tentative.";
+      return MESSAGES_56.decomposition;
     default:
-      return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+      return "";
   }
 }
 

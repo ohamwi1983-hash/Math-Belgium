@@ -50,7 +50,7 @@ export function diagnostiquerTangente(e: ExerciceAnglesRadians, texte: string): 
   const tg = tangente(e);
   if (estNexistePas(texte)) return tg ? { statut: "faux", message: MSG_TAN_EXISTE } : { statut: "correct" };
   const lu = lireNombreTrig(texte);
-  if (!lu) return { statut: "illisible", message: "Écriture non reconnue : écris une valeur exacte (par exemple −√3/3) ou utilise le bouton « n'existe pas ». Cette saisie ne compte pas comme une tentative." };
+  if (!lu) return { statut: "illisible", message: "Nombre non reconnu : écris une valeur exacte, par exemple −√3/3 (ou -sqrt(3)/3). Cette saisie ne compte pas comme une tentative." };
   if (!tg) return { statut: "faux", message: MSG_TAN_INEXISTANTE };
   if (egaux(lu.valeur, tg.valeur)) return { statut: "correct" };
   if (estApprochee(lu, tg.valeur)) return { statut: "approchee" };

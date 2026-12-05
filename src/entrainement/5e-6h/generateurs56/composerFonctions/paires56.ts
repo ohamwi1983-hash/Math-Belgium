@@ -4,7 +4,7 @@ import type { StatutVerification } from "../../../5e-4h/moteur/statutVerificatio
 import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import type { Ensemble } from "../../../5e-4h/moteur5e/ensemblesReels";
-import { apercuEnsemble, ensembleL, intervalle, lireEnsemble, normaliser, R, RACCOURCIS_ENSEMBLE } from "../../../5e-4h/moteur5e/ensemblesReels";
+import { apercuEnsemble, ensembleL, intervalle, lireEnsemble, normaliser, R } from "../../../5e-4h/moteur5e/ensemblesReels";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
 import { choisir, entier, fracL, lireFonction56, memesFonctions56, POINTS56, st, statutEnsemble56 } from "../outilsLimites56";
 
@@ -157,8 +157,8 @@ function consigneGenerale(e: ExercicePaires): Frag[] {
 }
 
 function mode(_e: ExercicePaires, p: PhasePaires): ModeEcran {
-  if (p === "expression") return { type: "champs", champs: [{ label: "Expression", labelLatex: "(\\ldots)(x)=", placeholder: "ex. : 1/(2x²−1)", apercu: true }] };
-  return { type: "champs", champs: [{ label: "Domaine", labelLatex: "\\operatorname{dom}=", placeholder: "ex. : ]−4 ; +∞[", apercuLatex: apercuEnsemble, raccourcis: RACCOURCIS_ENSEMBLE }] };
+  if (p === "expression") return { type: "champs", champs: [{ label: "Expression", labelLatex: "(\\ldots)(x)=", placeholder: "ex : 1/(2x²−1)", apercu: true }] };
+  return { type: "champs", champs: [{ label: "Domaine", labelLatex: "\\operatorname{dom}=", placeholder: "ex : ]−4 ; +∞[", apercuLatex: apercuEnsemble }] };
 }
 
 function diagnostiquer(e: ExercicePaires, p: PhasePaires, v: string[]): StatutVerification[] {

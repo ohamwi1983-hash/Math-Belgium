@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { ExerciceDiscussion, ExerciceRacine, ExerciceRationnelle } from "./index";
@@ -100,21 +101,21 @@ export function champs(e: E, phase: PhaseDiscussion): ChampEcran[] {
   const a = pointL(e);
   switch (phase) {
     case "critique":
-      return [{ label: "valeur critique r₀", labelLatex: "r_0=", placeholder: "ex. : 4/3" }];
+      return [{ label: "valeur critique r₀", labelLatex: "r_0=", placeholder: "ex : 4/3" }];
     case "casCritique":
-      return [{ label: "limite pour r = r₀", labelLatex: `${limFL(e)}=`, placeholder: "ex. : 1/6" }];
+      return [{ label: "limite pour r = r₀", labelLatex: `${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } }];
     case "plusGrand":
     case "plusPetit":
       return [
-        { label: `limite à gauche de ${a}`, labelLatex: `${limFL(e, "^{-}")}=`, placeholder: "ex. : −∞" },
-        { label: `limite à droite de ${a}`, labelLatex: `${limFL(e, "^{+}")}=`, placeholder: "ex. : +∞" },
+        { label: `limite à gauche de ${a}`, labelLatex: `${limFL(e, "^{-}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: `limite à droite de ${a}`, labelLatex: `${limFL(e, "^{+}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     case "casFI":
-      return [{ label: "limite en fonction de r", labelLatex: `${limFL(e)}=`, placeholder: "ex. : −3/r" }];
+      return [{ label: "limite en fonction de r", labelLatex: `${limFL(e)}=`, placeholder: "ex : −7/r" }];
     case "autres":
       return [
-        { label: "limite pour r = 0", labelLatex: "r=0\\ :\\ ", placeholder: "ex. : +∞" },
-        { label: "limite pour l'autre signe de r", labelLatex: `${autreSigneL(e as ExerciceRacine)}\\ :\\ `, placeholder: "ex. : −∞" },
+        { label: "limite pour r = 0", labelLatex: `\\text{pour } r=0 :\\ ${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite pour l'autre signe de r", labelLatex: `\\text{pour } ${autreSigneL(e as ExerciceRacine)} :\\ ${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     default:
       return [];
@@ -185,8 +186,8 @@ export function aide2(e: E, phase: PhaseDiscussion): AideEcran | null {
 
 export function messageIllisible(_e: E, phase: PhaseDiscussion): string {
   if (phase === "casFI") return "Expression non reconnue : écris une expression en r, par exemple −3/r ou 2/(3r). Cette saisie ne compte pas comme une tentative.";
-  if (phase === "critique") return "Nombre non reconnu : écris par exemple 4/3 ou −2. Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact comme 1/6, ou bien +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "critique") return "Nombre non reconnu : écris un nombre, par exemple 4/3 ou −2. Cette saisie ne compte pas comme une tentative.";
+  return MESSAGES_56.limite;
 }
 
 /* ------------------------------------------------------------------------------------------------

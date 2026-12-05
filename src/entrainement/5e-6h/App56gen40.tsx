@@ -92,11 +92,7 @@ export function App56gen40() {
           <EtapeChampsTrig5e
             consigne={consignesEcrans(e)[2]!}
             champs={[{ prefixe: prefixeChamp(e), suffixe: e.variante === "secteur" ? "cm²" : estSupport56(e) ? suffixeSupport56(e) : undefined, nom: "Résultat final corrigé" }]}
-            raccourcis={[
-              { libelle: "π", mode: "ajoute", texte: "π" },
-              { libelle: "√", mode: "ajoute", texte: "√" },
-              ...(e.variante === "equation" || e.variante === "produit" || e.variante === "tangente" ? [{ libelle: ";", mode: "ajoute" as const, texte: " ; " }] : []),
-            ]}
+            liste={e.variante === "equation" || e.variante === "produit" || e.variante === "tangente" ? { ajouter: "+ Ajouter une solution", prefixe: (i, n) => (n === 1 ? "x =" : `x_{${i + 1}} =`) } : undefined}
             aideSaisie={aideSaisie(e)}
             aides={aidesEcran(e, 2)}
             niveauAide={niveauAide}

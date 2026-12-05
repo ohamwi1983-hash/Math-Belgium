@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, DefinitionEcrans, Frag, ModeEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { StatutVerification } from "../../../5e-4h/moteur/statutVerification";
@@ -110,18 +111,24 @@ function consigne(_e: ExercicePrincipale, p: PhasePrincipale): Frag[] {
   return [t("La droite (OM) coupe la tangente au cercle en A au point T. Donne la valeur exacte de "), l("\\tan\\theta"), t(", ou écris « n'existe pas ».")];
 }
 
+/** Consigne à l'écran (lot 2 de la saisie) : « n'existe pas » se choisit par un bouton. */
+function consigneEcran(e: ExercicePrincipale, p: PhasePrincipale): Frag[] {
+  if (p === "tangente") return [t("La droite (OM) coupe la tangente au cercle en A au point T. Calcule la valeur exacte de "), l("\\tan\\theta"), t(", si elle existe.")];
+  return consigne(e, p);
+}
+
 function mode(_e: ExercicePrincipale, p: PhasePrincipale): ModeEcran {
-  if (p === "radians") return { type: "champs", champs: [{ label: "θ en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex. : 41π/7" }] };
-  if (p === "principale") return { type: "champs", champs: [{ label: "mesure principale", labelLatex: "\\theta_p=", unite: "rad", placeholder: "ex. : −2π/7" }] };
+  if (p === "radians") return { type: "champs", champs: [{ label: "θ en radians", labelLatex: "\\theta=", unite: "rad", placeholder: "ex : 41π/7 ou 41pi/7" }] };
+  if (p === "principale") return { type: "champs", champs: [{ label: "mesure principale", labelLatex: "\\theta_p=", unite: "rad", placeholder: "ex : −2π/7 ou -2pi/7" }] };
   if (p === "cosSin")
     return {
       type: "champs",
       champs: [
-        { label: "cos θ", labelLatex: "\\cos\\theta=", placeholder: "valeur exacte" },
-        { label: "sin θ", labelLatex: "\\sin\\theta=", placeholder: "valeur exacte" },
+        { label: "cos θ", labelLatex: "\\cos\\theta=", placeholder: "ex : −√7/4 ou -sqrt(7)/4" },
+        { label: "sin θ", labelLatex: "\\sin\\theta=", placeholder: "ex : −√7/4 ou -sqrt(7)/4" },
       ],
     };
-  return { type: "champs", champs: [{ label: "tan θ", labelLatex: "\\tan\\theta=", placeholder: "valeur exacte ou « n'existe pas »" }] };
+  return { type: "champs", champs: [{ label: "tan θ", labelLatex: "\\tan\\theta=", placeholder: "ex : −√7/3 ou -sqrt(7)/3", saisie: { type: "existence", valeur: "n'existe pas" } }] };
 }
 
 const cosV = (e: ExercicePrincipale) => cosExact(reduire02(e.p));
@@ -227,12 +234,13 @@ export const DEFINITION_PRINCIPALE: DefinitionEcrans<ExercicePrincipale, PhasePr
   consigneGenerale,
   figure: (e, p) => (p === "tangente" ? figureTangente(e) : p === "cosSin" ? figureCercleRadians({ reduit: reduire02(e.p) }) : figureCercleRadians({ reduit: null })),
   consigne,
+  consigneEcran,
   approchee,
   aide1,
   aide2,
   diagnostiquer,
   piege: piegePrincipale,
-  messageIllisible: (_e, p) => (p === "tangente" ? "Écris une valeur exacte (comme √3/3 ou −1) ou « n'existe pas ». Cette saisie ne compte pas comme une tentative." : "Écris une valeur exacte, comme 5π/6, −√2/2 ou 1/2. Cette saisie ne compte pas comme une tentative."),
+  messageIllisible: () => MESSAGES_56.valeurExacte,
   reponseAttendue,
   recap: (e, p) => reponseAttendue(e, p),
   correction,

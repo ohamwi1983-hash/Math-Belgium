@@ -5608,3 +5608,33 @@ Règle : `.claude/rules/saisie-reponses.md` (« voie 1 »). Périmètre : tablea
   aménagée, corrigé, grille, feuille) identiques à la base (polices embarquées mises à part) ; Playwright (build de test,
   iPhone 13 clair + 1 280 px sombre, 124 parcours justes / faux) : 0 erreur console, 0 débordement, réponses justes
   acceptées, illisible → message au gabarit sans tentative, « Incorrect — tentative 1/3 », réponse révélée.
+
+## 5e (6h) — Saisie, lot 2 : socle d'écrans, nouveaux générateurs, familles B-3 (05/12/2026)
+
+Règle : `.claude/rules/saisie-reponses.md` (section « Socle d'écrans » et décisions du 05/12/2026). **Le papier n'est pas
+concerné** : seul l'écran change ; tout ce que lit l'adaptateur (`consigne`, réponses, corrigé, barème, tirages) est intact.
+
+- **Socle** (`EtapeEcransTrigo`, `ecransTrigo.types.ts`, `sessionEcransTrigo.ts`, `AppEcransTrigo`) : étiquette à gauche
+  (`field field-inline`), unité dans l'étiquette, `raccourcis` supprimés (→ `aideSaisie`), modes `liste` / `existence` /
+  `limite` / `ensemble`, choix en grille, `consigneEcran` (consigne d'ÉCRAN ; le papier lit toujours `consigne`),
+  `cloreEcran`. Chaque mode transmet la chaîne que la vérification lisait déjà (liste jointe par « ; », « n'existe pas »,
+  « +∞ », texte d'ensemble) : `diagnostiquer` inchangé (sauf 56gen18 : lignes d'intervalles converties par
+  `lignesVersTexte` avant la lecture d'origine).
+- **Définitions d'ÉCRAN** (le papier garde la définition d'origine) : 56gen47 `DEFINITION_FORME_SINUS_ECRAN`, 56gen48
+  `DEFINITION_SON_ECRAN`, 56gen50 `DEFINITION_OSCILLO_ECRAN` (un paramètre par écran, `scinderDefinition` + textes par écran),
+  56gen74 `DEFINITION_IRRATIONNELLE_ECRAN` (asymptote oblique tapée « y = mx + p », jugée sur m et p).
+- **Mesuré** : `?code=` + sorties de l'adaptateur de TOUS les générateurs 5e (4h), 5e (6h), 6e (6h) (300 générateurs, 24 972
+  tirages, toutes variantes) identiques à la base ec19dec ; documents HTML réels (évaluation 2 séries, aménagée, corrigé, grille,
+  feuille) des 44 générateurs 5e (6h) touchés : chapitres « Fonctions trigonométriques » et « Limites et asymptotes » identiques
+  (22/22) ; « Nombres réels et suites » (8 documents) diffère d'un tirage à l'autre AUSSI entre deux passages du même code
+  (ordre des sections non reproductible de l'outil), l'égalité des sorties de l'adaptateur couvre ces générateurs ; collecteur
+  (145 applis du socle, 40 tirages, ≈ 18 000 écrans, mêmes graines base / lot 2) : aucun écran où la réponse attendue était
+  acceptée avant et ne l'est plus, illisible toujours refusé, choix fermés à une seule bonne option ; contrôles d'ensembles
+  (56gen46, 56gen66, 56gen18) : 1 743 justes, 0 anomalie ; Playwright (build de test, iPhone 13 clair + 1 280 px sombre, 61 générateurs : les 44 de 5e (6h) sur le socle et un
+  échantillon de 5gen55–76 et 6gen100–162, toutes variantes, passes juste / fausse) : 1 171 parcours, 0 erreur console,
+  0 débordement, aucune étiquette au-dessus du champ, aucun bouton d'insertion, réponses justes acceptées, illisible → message
+  au gabarit sans tentative, « Incorrect — tentative 1/3 », réponse révélée ; 80 écrans dont l'outil ne sait pas reconstruire la
+  réponse (intervalles de 5gen55, ensemble tapé de 5gen59, relation de 5gen60, heure de 56gen49…) ne sont parcourus qu'en partie ;
+  un défaut réel corrigé (56gen23 à 1 280 px : la racine KaTeX d'une option débordait sur l'option voisine,
+  `overflow: hidden` sur les options) puis 180 parcours sans défaut ; écrans copiés hors socle (56gen4, 7, 9, 10, 33, 35, 40 ; 5gen50–52) :
+  156 ouvertures sans défaut.

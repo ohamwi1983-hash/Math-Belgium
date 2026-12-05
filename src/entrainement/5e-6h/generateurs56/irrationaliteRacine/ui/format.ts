@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { decompositionL, racineSymbole } from "../../communReels/outilsReels";
@@ -86,17 +87,18 @@ export function bonneOptionId(e: E, p: P): string {
 export const estChoix = (_e: E, p: P): boolean => p === "hypothese" || p === "exposants" || p === "conclusion";
 
 export function mode(e: E, p: P): ModeEcran {
-  if (p === "elever") return { type: "champs", champs: [{ label: `Nombre qui multiplie n${e.k === 2 ? "²" : "³"}`, labelLatex: `${mkL(e)}=\\ ?\\cdot ${nkL(e)}\\qquad ?=`, placeholder: "un naturel" }] };
+  if (p === "elever") return { type: "champs", champs: [{ label: `Nombre qui multiplie n${e.k === 2 ? "²" : "³"}`, labelLatex: `${mkL(e)}=\\ ?\\cdot ${nkL(e)}\\qquad ?=`, placeholder: "ex : 2024" }] };
   if (p === "facteurs")
     return {
       type: "champs",
-      champs: [{ label: `Décomposition de ${e.N}`, labelLatex: `${e.N}=`, placeholder: "ex. : 2³ · 3²", apercuLatex: apercuDecomposition, raccourcis: RACCOURCIS_DECOMPOSITION }],
+      champs: [{ label: `Décomposition de ${e.N}`, labelLatex: `${e.N}=`, placeholder: "ex : 2^5 * 7^3", apercuLatex: apercuDecomposition, aideSaisie: AIDE_SAISIE_DECOMPOSITION }],
     };
   return { type: "choix", options: options(e, p) };
 }
 
-/** Boutons qui AJOUTENT « · » ou un exposant en fin de champ (jamais de « ^ » visible). */
-export const RACCOURCIS_DECOMPOSITION = [{ libelle: "·", texte: " · " }, ..."²³⁴⁵⁶⁷⁸⁹".split("").map((c) => ({ libelle: c, texte: c }))];
+/** Rappel de syntaxe d'une décomposition en facteurs premiers (lot 2 de la saisie : plus de boutons « · », « ² »…) ;
+ * `lireDecomposition` accepte 2^3*3^2, 2^3 · 3^2, 2³·3², 2^3 3^2. */
+export const AIDE_SAISIE_DECOMPOSITION = "Saisie : * ou une espace entre deux facteurs, ^ pour une puissance (2³ s'écrit 2^3).";
 
 /** Aperçu KaTeX de la décomposition saisie (rien si illisible). */
 export function apercuDecomposition(texte: string): string | null {
@@ -141,9 +143,9 @@ export function aide2(e: E, p: P): AideEcran {
 }
 
 export function messageIllisible(_e: E, p: P): string {
-  if (p === "elever") return "Écris un naturel (sans racine ni lettre). Cette saisie ne compte pas comme une tentative.";
-  if (p === "facteurs") return "Écris un produit de nombres, par exemple 2³ · 3² ou 2 · 2 · 2 · 3 · 3. Cette saisie ne compte pas comme une tentative.";
-  return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+  if (p === "elever") return MESSAGES_56.naturel;
+  if (p === "facteurs") return MESSAGES_56.decomposition;
+  return "";
 }
 
 export function reponse(e: E, p: P): Frag[] {

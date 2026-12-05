@@ -1,7 +1,7 @@
 import type { ExerciceTauxInstantane } from "../core5e/tauxInstantane";
 import { contexte, deriveeCoefs, tauxInstantane, tauxMoyen, valeur } from "../core5e/tauxInstantane";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { lx, tx } from "./ecransTrigo.types";
+import { aideSaisie, lx, tx } from "./ecransTrigo.types";
 import { decL, decT, net, polyDL } from "./ecrituresApplicationsDerivees";
 
 /**
@@ -112,7 +112,7 @@ export function champs(e: E, p: PhaseTauxInstantane): ChampEcran[] {
   const f = F(e);
   const v = V(e);
   if (p === "moyen") return [{ label: "Taux moyen", labelLatex: "\\text{taux moyen}=", placeholder: "ex. : 2,5 ou 5/2" }];
-  if (p === "derivee") return [{ label: `${f}′(${v})`, labelLatex: `${f}'(${v})=`, placeholder: `ex. : −3${v}² + 12${v}`, apercu: false, raccourcis: [{ libelle: v, texte: v }, { libelle: `${v}²`, texte: `${v}²` }] }];
+  if (p === "derivee") return [{ label: `${f}′(${v})`, labelLatex: `${f}'(${v})=`, placeholder: `ex. : −3${v}² + 12${v}`, apercu: false, aideSaisie: aideSaisie({ puissance: true }) }];
   return [{ label: `${f}′(${e.a})`, labelLatex: `${f}'(${e.a})=`, placeholder: "ex. : −4" }];
 }
 

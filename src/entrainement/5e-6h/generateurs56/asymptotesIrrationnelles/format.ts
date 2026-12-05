@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../commun56/messages56";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { CoteAsymptote, ExerciceAffineRacine, ExerciceIrrationnelle, ExerciceQuotientRacine } from "./index";
@@ -110,20 +111,20 @@ export function champs(e: E, phase: PhaseIrrationnelle): ChampEcran[] {
     case "limites":
     case "horizontales":
       return [
-        { label: "limite en plus l'infini", labelLatex: "\\lim\\limits_{x\\to+\\infty}f(x)=", placeholder: "ex. : −3/2 ou +∞" },
-        { label: "limite en moins l'infini", labelLatex: "\\lim\\limits_{x\\to-\\infty}f(x)=", placeholder: "ex. : +∞ ou 0" },
+        { label: "limite en plus l'infini", labelLatex: "\\lim\\limits_{x\\to+\\infty}f(x)=", placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite en moins l'infini", labelLatex: "\\lim\\limits_{x\\to-\\infty}f(x)=", placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     case "cauchyPlus":
     case "cauchyMoins":
       return [
-        { label: "pente m", labelLatex: "m=", placeholder: "ex. : −4" },
-        { label: "ordonnée à l'origine p", labelLatex: "p=", placeholder: "ex. : −1/2" },
+        { label: "pente m", labelLatex: "m=", placeholder: "ex : −4" },
+        { label: "ordonnée à l'origine p", labelLatex: "p=", placeholder: "ex : −1/2" },
       ];
     case "verticales": {
       const k = (e as ExerciceQuotientRacine).k;
       return [
-        { label: `limite à droite de ${k}`, labelLatex: `\\lim\\limits_{x\\to ${k}^{+}}f(x)=`, placeholder: "ex. : +∞" },
-        { label: `limite à gauche de −${k}`, labelLatex: `\\lim\\limits_{x\\to -${k}^{-}}f(x)=`, placeholder: "ex. : −∞" },
+        { label: `limite à droite de ${k}`, labelLatex: `\\lim\\limits_{x\\to ${k}^{+}}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: `limite à gauche de −${k}`, labelLatex: `\\lim\\limits_{x\\to -${k}^{-}}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
       ];
     }
     default:
@@ -247,8 +248,8 @@ export function facteursL(e: ExerciceAffineRacine): string {
 }
 
 export function messageIllisible(_e: E, phase: PhaseIrrationnelle): string {
-  if (phase === "cauchyPlus" || phase === "cauchyMoins") return "Nombre non reconnu : écris par exemple −4 ou −1/2. Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact comme −3/2, ou bien +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "cauchyPlus" || phase === "cauchyMoins") return "Nombre non reconnu : écris un nombre, par exemple −4 ou −1/2. Cette saisie ne compte pas comme une tentative.";
+  return MESSAGES_56.limite;
 }
 
 /* ------------------------------------------------------------------------------------------------

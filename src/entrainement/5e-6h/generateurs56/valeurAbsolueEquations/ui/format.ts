@@ -1,6 +1,7 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
-import { lireEnsemble, RACCOURCIS_ENSEMBLE } from "../../../../5e-4h/moteur5e/ensemblesReels";
+import { lireEnsemble } from "../../../../5e-4h/moteur5e/ensemblesReels";
 import { lireValeur } from "../../../../5e-4h/moteur5e/lectureValeurTrigo";
 import { ensembleXL, nombreExactL } from "../../communReels/ensemblesExacts";
 import { qL } from "../../communReels/outilsReels";
@@ -94,7 +95,6 @@ export function options(e: E): OptionEcran[] {
   return e.options.map((s) => ({ id: s, fragments: optionL(e, s) }));
 }
 
-export const RACCOURCIS_ABS = [...RACCOURCIS_ENSEMBLE, { libelle: "{", texte: "{" }, { libelle: "}", texte: "}" }, { libelle: "√", texte: "√" }, { libelle: "∖", texte: " ∖ " }];
 
 /** Saisie « x = 3 ou x = −5 » ramenée à « {3 ; −5} » (lue ensuite comme un ensemble). */
 export function versEnsembleTexte(texte: string): string {
@@ -114,8 +114,22 @@ export function apercuEnsembleExact(texte: string): string | null {
 
 export function mode(e: E, p: P): ModeEcran {
   if (p === "traduire") return { type: "choix", options: options(e) };
-  if (p === "ensemble") return { type: "champs", champs: [{ label: "Ensemble des solutions", labelLatex: "S=", placeholder: "ex. : {−3 ; 7} ou ]1 ; 4[", apercuLatex: apercuEnsembleExact, raccourcis: RACCOURCIS_ABS }] };
-  return { type: "champs", champs: [{ label: "Solution", labelLatex: "x=", placeholder: "ex. : −3/2", raccourcis: [] }] };
+  if (p === "ensemble") {
+    if (e.variante === "equation" || e.variante === "deuxAbsolues")
+      return {
+        type: "champs",
+        champs: [
+          {
+            label: "Solution",
+            labelLatex: "x=",
+            placeholder: "ex : −13/4",
+            saisie: { type: "liste", ajouter: "+ Ajouter une solution", aucune: { libelle: "Aucune solution", auMoinsUne: "Au moins une solution", valeur: "∅" }, joindre: (v) => `{${v.join(" ; ")}}` },
+          },
+        ],
+      };
+    return { type: "intervalles", variable: "x", placeholders: ["ex : −√19", "ex : sqrt(19)"], vide: true };
+  }
+  return { type: "champs", champs: [{ label: "Solution", labelLatex: "x=", placeholder: "ex : −13/4" }] };
 }
 
 export function aide1(e: E, p: P): AideEcran {
@@ -153,10 +167,10 @@ export function aide2(e: E, p: P): AideEcran {
   }
 }
 
-export function messageIllisible(_e: E, p: P): string {
-  if (p === "ensemble") return "Écris un ensemble : des nombres entre accolades ({−3 ; 7}), des intervalles (]1 ; 4] ∪ [5 ; +∞[), ℝ, ℝ ∖ {2} ou ∅. Cette saisie ne compte pas comme une tentative.";
-  if (p === "traduire") return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre (−3, 5/2…). Cette saisie ne compte pas comme une tentative.";
+export function messageIllisible(e: E, p: P): string {
+  if (p === "ensemble") return e.variante === "equation" || e.variante === "deuxAbsolues" ? MESSAGES_56.liste : MESSAGES_56.intervalles;
+  if (p === "traduire") return "";
+  return MESSAGES_56.nombre;
 }
 
 export function reponse(e: E, p: P): Frag[] {

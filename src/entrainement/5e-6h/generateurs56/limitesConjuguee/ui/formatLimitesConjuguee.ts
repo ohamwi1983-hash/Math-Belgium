@@ -1,8 +1,9 @@
 // Copie 5e (6h) de `5e-4h/ui5e/formatLimitesConjuguee.ts` (56gen59 ← 5gen64, chantier D2 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import type { ExerciceConjuguee, FormeIndeterminee } from "../core/limitesConjuguee";
 import { cible, forme, limite, partielles, produit } from "../core/limitesConjuguee";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
-import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
+import { aideSaisie, lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { coefX, exacteL, limiteL, limL, parL, plusL, polyL } from "../../../../5e-4h/ui5e/ecrituresLimitesLotG";
 
 /**
@@ -306,18 +307,15 @@ export function optionsForme(): OptionEcran[] {
   return (["infMoinsInf", "zeroSurZero", "infSurInf", "aucune"] as const).map((id) => ({ id, fragments: FORMES[id] }));
 }
 
-export const RACCOURCIS_LIMITE = [
-  { libelle: "√", texte: "√" },
-  { libelle: "∞", texte: "∞" },
-  { libelle: "−", texte: "−" },
-];
+/** Rappel de syntaxe (remplace l'ancienne rangée de boutons √ / ∞ / −, lot 2 de la saisie). */
+export const AIDE_SAISIE_RACINE = aideSaisie({ racine: true });
 
 export function champsPartielles(e: E): ChampEcran[] {
   const m = modeSimplification(e);
   const [n, d] = m === "divX" ? ["Numérateur ÷ x tend vers", "Dénominateur ÷ x tend vers"] : m === "simplifier" ? ["Numérateur simplifié tend vers", "Dénominateur simplifié tend vers"] : ["Numérateur tend vers", "Dénominateur tend vers"];
   return [
-    { label: n, placeholder: "ex. : 3, −2 ou +∞", raccourcis: RACCOURCIS_LIMITE },
-    { label: d, placeholder: "ex. : 2√3 ou +∞", raccourcis: RACCOURCIS_LIMITE },
+    { label: n, placeholder: "ex : 5/2", saisie: { type: "limite" }, aideSaisie: AIDE_SAISIE_RACINE },
+    { label: d, placeholder: "ex : 2√7 ou 2sqrt(7)", saisie: { type: "limite" } },
   ];
 }
 
@@ -383,7 +381,7 @@ export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseConjuguee): string {
   if (p === "transformer") return "Expression non reconnue : écris une expression en x, par exemple √(x²+3x+1) + x, 3x + 1 ou −x (racine : √ ou sqrt). Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact (3/2, −1/4, √3/6) ou un infini (+∞, −∞, « inf »). Cette saisie ne compte pas comme une tentative.";
+  return MESSAGES_56.limiteExacte;
 }
 
 export const MESSAGE_APPROCHEE = "C'est une valeur approchée : donne la valeur exacte (fraction ou racine, par exemple 3/2 ou √3/6). Cette saisie ne compte pas comme une tentative.";

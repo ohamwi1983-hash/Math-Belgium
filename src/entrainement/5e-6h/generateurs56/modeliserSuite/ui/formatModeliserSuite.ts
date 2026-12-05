@@ -277,21 +277,21 @@ export function champsEcran(e: ExerciceModeliserSuite, phase: PhaseModeliserSuit
     case "nature":
       return [];
     case "premierTerme":
-      return [{ label: "u1", labelLatex: "u_1=", unite, placeholder: "premier terme" }];
+      return [{ label: "u1", labelLatex: "u_1=", unite, placeholder: "ex : 1 250" }];
     case "raison":
-      return e.nature === "arithmetique" ? [{ label: "r", labelLatex: "r=", placeholder: "raison" }] : [{ label: "q", labelLatex: "q=", placeholder: "ex. 1,03" }];
+      return e.nature === "arithmetique" ? [{ label: "r", labelLatex: "r=", placeholder: "ex : −7/2" }] : [{ label: "q", labelLatex: "q=", placeholder: "ex : 1,03" }];
     case "rang":
-      return [{ label: "n", labelLatex: "n=", placeholder: "rang" }];
+      return [{ label: "n", labelLatex: "n=", placeholder: "ex : 17" }];
     case "terme":
-      return e.variante === "terme" ? [{ label: `u${e.rang}`, labelLatex: `u_{${e.rang}}=`, unite, placeholder: "valeur" }] : [];
+      return e.variante === "terme" ? [{ label: `u${e.rang}`, labelLatex: `u_{${e.rang}}=`, unite, placeholder: "ex : 1 517,25" }] : [];
     case "nombreTermes":
-      return [{ label: "N", labelLatex: "N=", placeholder: "nombre de termes" }];
+      return [{ label: "N", labelLatex: "N=", placeholder: "ex : 17" }];
     case "somme":
-      return e.variante === "somme" ? [{ label: `S${e.nombre}`, labelLatex: `S_{${e.nombre}}=`, unite, placeholder: "total" }] : [];
+      return e.variante === "somme" ? [{ label: `S${e.nombre}`, labelLatex: `S_{${e.nombre}}=`, unite, placeholder: "ex : 15 172,5" }] : [];
     case "tableau":
-      return e.variante === "seuil" ? e.rangsTable.map((k) => ({ label: `u${k}`, labelLatex: `u_{${k}}`, unite, placeholder: "" })) : [];
+      return e.variante === "seuil" ? e.rangsTable.map((k) => ({ label: `u${k}`, labelLatex: `u_{${k}}`, unite, placeholder: "ex : 1 250" })) : [];
     case "annee":
-      return [{ label: "Année", placeholder: "année" }];
+      return [{ label: "Année", placeholder: "ex : 2031" }];
   }
 }
 

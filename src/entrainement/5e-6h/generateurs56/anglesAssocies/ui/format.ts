@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, Frag, ModeEcran, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { figureCercle56 } from "../../communTrigo56/figureCercle56";
@@ -185,23 +186,15 @@ function optionsLettres(e: ExerciceCercle): OptionEcran[] {
     .map((l) => ({ id: l, fragments: [tx(`Le point ${l}`)] }));
 }
 
-const RACCOURCIS_VALEUR = [
-  { libelle: "√", texte: "√" },
-  { libelle: "π", texte: "π" },
-];
-const RACCOURCIS_EXPR = [
-  { libelle: "sin a", texte: "sin a" },
-  { libelle: "cos a", texte: "cos a" },
-];
 
 export function mode(e: E, p: P): ModeEcran {
   if (e.variante === "vraiFaux") return { type: "choix", options: OPTIONS_VF };
   if (e.variante === "cercle") return { type: "choix", options: optionsLettres(e) };
   if (p === "signe") return { type: "choix", options: OPTIONS_SIGNE };
   if (p === "terme1" || p === "terme2") return { type: "choix", options: OPTIONS_TERME };
-  if (p === "reference") return { type: "champs", champs: [{ label: "Angle aigu a", labelLatex: "a=", placeholder: "ex. : π/4", raccourcis: [{ libelle: "π", texte: "π" }] }] };
-  if (p === "valeur") return { type: "champs", champs: [{ label: "Valeur exacte", labelLatex: e.variante === "valeurExacte" ? `${appelValeurL(e)}=` : "", placeholder: "ex. : −√2/2", raccourcis: RACCOURCIS_VALEUR }] };
-  return { type: "champs", champs: [{ label: "E simplifiée", labelLatex: "E=", placeholder: "ex. : 2 sin a − cos a", raccourcis: RACCOURCIS_EXPR }] };
+  if (p === "reference") return { type: "champs", champs: [{ label: "Angle aigu a", labelLatex: "a=", placeholder: "ex : π/7 ou pi/7" }] };
+  if (p === "valeur") return { type: "champs", champs: [{ label: "Valeur exacte", labelLatex: e.variante === "valeurExacte" ? `${appelValeurL(e)}=` : "", placeholder: "ex : −√7/4 ou -sqrt(7)/4" }] };
+  return { type: "champs", champs: [{ label: "E simplifiée", labelLatex: "E=", placeholder: "ex : 3 sin a − cos a" }] };
 }
 
 export function bonneOption(e: E, p: P): string {
@@ -267,10 +260,10 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, p: P): string {
-  if (p === "reference") return "Écris un angle avec π, par exemple π/4. Cette saisie ne compte pas comme une tentative.";
-  if (p === "valeur") return "Écris un nombre exact, par exemple −√3/2 ou 1/2. Cette saisie ne compte pas comme une tentative.";
-  if (p === "resultat") return "Écris une expression avec sin a et cos a, par exemple 2 sin a − cos a, ou 0. Cette saisie ne compte pas comme une tentative.";
-  return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
+  if (p === "reference") return MESSAGES_56.angleRad;
+  if (p === "valeur") return MESSAGES_56.valeurExacte;
+  if (p === "resultat") return "Expression non reconnue : vérifie les parenthèses, les signes et la place de a, par exemple 3 sin a − cos a (ou 0). Cette saisie ne compte pas comme une tentative.";
+  return "";
 }
 
 /* --- réponses ------------------------------------------------------------------------------- */

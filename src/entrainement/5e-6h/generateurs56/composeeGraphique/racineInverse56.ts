@@ -116,7 +116,7 @@ function consigne(e: ExerciceRacineInverse, p: PhaseRacineInverse): Frag[] {
 
 function mode(e: ExerciceRacineInverse, p: PhaseRacineInverse): ModeEcran {
   const q = e.questions[indice(p)]!;
-  return { type: "champs", champs: [{ label: "Valeur", labelLatex: `${appel(q)}=`, placeholder: "ex. : 3 ou n'existe pas", raccourcis: [{ libelle: "n'existe pas", texte: "n'existe pas" }] }] };
+  return { type: "champs", champs: [{ label: "Valeur", labelLatex: `${appel(q)}=`, placeholder: "ex : 7/2", saisie: { type: "existence", valeur: "n'existe pas" } }] };
 }
 
 function diagnostiquer(e: ExerciceRacineInverse, p: PhaseRacineInverse, v: string[]): StatutVerification[] {

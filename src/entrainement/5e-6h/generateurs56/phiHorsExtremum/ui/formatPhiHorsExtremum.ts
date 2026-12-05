@@ -214,19 +214,19 @@ export function champs(e: E, phase: PhasePhi): ChampEcran[] {
   switch (phase) {
     case "parametres":
       return [
-        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex. : 15" },
-        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex. : 17" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex. : π/4 ou 0,79" },
+        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 15" },
+        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : 17" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : π/4 (ou pi/4) ou 0,79" },
       ];
     case "sinus":
-      return [{ label: "sin φ", labelLatex: "\\sin\\varphi =", placeholder: e.mode === "exact" ? "ex. : 1/2" : "ex. : 0,35" }];
+      return [{ label: "sin φ", labelLatex: "\\sin\\varphi =", placeholder: e.mode === "exact" ? "ex : 1/2" : "ex : 0,35" }];
     case "candidats":
       return [
-        { label: "φ₁", labelLatex: "\\varphi_1 =", placeholder: e.mode === "exact" ? "ex. : π/6" : "ex. : 0,36" },
-        { label: "φ₂", labelLatex: "\\varphi_2 =", placeholder: e.mode === "exact" ? "ex. : 5π/6" : "ex. : 2,78" },
+        { label: "φ₁", labelLatex: "\\varphi_1 =", placeholder: e.mode === "exact" ? "ex : π/6 ou pi/6" : "ex : 0,36" },
+        { label: "φ₂", labelLatex: "\\varphi_2 =", placeholder: e.mode === "exact" ? "ex : 5π/6 ou 5pi/6" : "ex : 2,78" },
       ];
     case "maximum":
-      return [{ label: "t", labelLatex: "t =", unite: e.contexte.tempsLong, placeholder: "ex. : 4/3 ou 1,33" }];
+      return [{ label: "t", labelLatex: "t =", unite: e.contexte.tempsLong, placeholder: "ex : 4/3 ou 1,33" }];
     default:
       return [];
   }

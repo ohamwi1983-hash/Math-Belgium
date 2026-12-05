@@ -44,7 +44,7 @@ function ecran(e: ExerciceModelisation56, p: Phase56, i: number | null): Ecran {
     case "parametres":
       return [A_, B_, { consigne: [t("Calcule la pulsation "), l("\\omega"), t(" (valeur exacte ou arrondie au centième).")], label: "\\omega =", placeholder: "ex : 1,3" }][i ?? 0];
     case "phi":
-      return { consigne: null, label: "\\varphi =", placeholder: "ex : 3π/5" };
+      return { consigne: null, label: "\\varphi =", placeholder: "ex : 3π/5 ou 3pi/5" };
     case "valeur":
       return { consigne: null, label: `f(${e.t1}) =`, placeholder: "ex : 23,15" };
     case "lecture":
@@ -57,7 +57,7 @@ function ecran(e: ExerciceModelisation56, p: Phase56, i: number | null): Ecran {
       return [
         { consigne: [...forme, t("Détermine "), l("A"), t(".")], label: "A =", placeholder: "ex : 2,35" },
         { consigne: [...forme, t("Détermine "), l("\\omega"), t(" (valeur exacte).")], label: "\\omega =", placeholder: "ex : 1,3" },
-        { consigne: [...forme, t("Détermine "), l("\\varphi"), t(" (valeur exacte).")], label: "\\varphi =", placeholder: "ex : 3π/5" },
+        { consigne: [...forme, t("Détermine "), l("\\varphi"), t(" (valeur exacte).")], label: "\\varphi =", placeholder: "ex : 3π/5 ou 3pi/5" },
         { consigne: [...forme, t("Détermine "), l("b"), t(".")], label: "b =", placeholder: "ex : 7,15" },
       ][i ?? 0];
     case "caracteristiques":

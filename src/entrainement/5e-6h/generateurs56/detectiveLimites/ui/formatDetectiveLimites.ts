@@ -1,4 +1,5 @@
 // Copie 5e (6h) de `5e-4h/ui5e/formatDetectiveLimites.ts` (56gen58 ← 5gen67, chantier D1 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import type { ExerciceDetectiveLimites } from "../core/detectiveLimites.types";
 import { copie, descriptionFragments, nombreLignes } from "../moteur/modeleDetectiveLimites";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../../../5e-4h/ui5e/ecransTrigo.types";
@@ -42,16 +43,11 @@ export function optionsErreur(e: E): OptionEcran[] {
   return e.options.map((id) => ({ id, fragments: descriptionFragments(id, e) }));
 }
 
-const RACCOURCIS = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-  { libelle: "/", texte: "/" },
-];
 
 export function champs(e: E): ChampEcran[] {
   const v = copie(e).valeur;
-  if (v.genre === "droite") return [{ label: "Asymptote", labelLatex: "y=", placeholder: "ex. : 4x − 7", apercu: true }];
-  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex. : 5/7, 0 ou +∞", raccourcis: RACCOURCIS }));
+  if (v.genre === "droite") return [{ label: "Asymptote", labelLatex: "y=", placeholder: "ex : 4x − 7", apercu: true }];
+  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex : 5/7", saisie: { type: "limite" } }));
 }
 
 export function reponse(e: E, p: PhaseDetectiveLimites): Frag[] {
@@ -64,8 +60,8 @@ export const recap = reponse;
 
 export function messageIllisible(e: E, p: PhaseDetectiveLimites): string {
   void p;
-  if (copie(e).valeur.genre === "droite") return "Équation non reconnue : écris la droite avec x, par exemple 2x − 3 (ou y = 2x − 3). Cette saisie ne compte pas comme une tentative.";
-  return "Limite non reconnue : écris un nombre exact (3/2, −1, 0) ou un infini (+∞, −∞, « inf »). Cette saisie ne compte pas comme une tentative.";
+  if (copie(e).valeur.genre === "droite") return MESSAGES_56.droite;
+  return MESSAGES_56.limite;
 }
 
 export const MESSAGE_APPROCHEE = "C'est une valeur approchée : donne la valeur exacte (fraction, par exemple 2/3). Cette saisie ne compte pas comme une tentative.";

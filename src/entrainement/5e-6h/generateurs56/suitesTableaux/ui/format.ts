@@ -1,3 +1,4 @@
+import { MESSAGES_56 } from "../../../commun56/messages56";
 import { lx, tx } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import type { AideEcran, ChampEcran, Frag, ModeEcran, OptionEcran, TableauDonnees } from "../../../../5e-4h/ui5e/ecransTrigo.types";
 import { nbL, nbT } from "../../../commun56/lecture56";
@@ -135,10 +136,6 @@ export function consigne(e: E, p: P): Frag[] {
 
 /* --- modes ----------------------------------------------------------------------------------- */
 
-const RACCOURCIS = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-];
 
 function optionsExiste(e: E): OptionEcran[] {
   if (e.variante === "deuxSuites")
@@ -163,7 +160,7 @@ const OPTIONS_ASYMPTOTE: OptionEcran[] = [
 export function mode(e: E, p: P): ModeEcran {
   if (p === "existe") return { type: "choix", options: optionsExiste(e) };
   if (p === "asymptote") return { type: "choix", options: OPTIONS_ASYMPTOTE };
-  if (p === "image") return { type: "champs", champs: [{ label: "Image", labelLatex: `f(${xImageL(e)})${e.variante === "reel" ? "=" : "\\approx"}`, placeholder: "un nombre" }] };
+  if (p === "image") return { type: "champs", champs: [{ label: "Image", labelLatex: `f(${xImageL(e)})${e.variante === "reel" ? "=" : "\\approx"}`, placeholder: "ex : 7,5" }] };
   const labels: Record<string, string> = {
     gauche: `\\lim\\limits_{x\\to ${e.a}^-}f(x)=`,
     droite: `\\lim\\limits_{x\\to ${e.a}^+}f(x)=`,
@@ -172,7 +169,7 @@ export function mode(e: E, p: P): ModeEcran {
     suite1: "\\lim f(x_n)=",
     suite2: "\\lim f(y_n)=",
   };
-  const champ: ChampEcran = { label: libelle(e, p), labelLatex: labels[p], placeholder: "un nombre, +∞ ou −∞", raccourcis: RACCOURCIS };
+  const champ: ChampEcran = { label: libelle(e, p), labelLatex: labels[p], placeholder: "ex : 2,5", saisie: { type: "limite" } };
   return { type: "champs", champs: [champ] };
 }
 
@@ -241,9 +238,9 @@ export function aide2(e: E, p: P): AideEcran | null {
 }
 
 export function messageIllisible(e: E, p: P): string {
-  if (estChoix(e, p)) return "Choisis une des propositions. Cette saisie ne compte pas comme une tentative.";
-  if (p === "image") return "Écris un nombre, avec une virgule si besoin (par exemple −2 998,5). Cette saisie ne compte pas comme une tentative.";
-  return "Écris un nombre (entier, fraction ou décimal à virgule), +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  if (estChoix(e, p)) return "";
+  if (p === "image") return "Nombre non reconnu : écris un nombre, par exemple −2 998,5 ou 7/2. Cette saisie ne compte pas comme une tentative.";
+  return MESSAGES_56.limite;
 }
 
 /* --- réponses -------------------------------------------------------------------------------- */

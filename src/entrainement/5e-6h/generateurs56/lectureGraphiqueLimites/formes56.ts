@@ -191,14 +191,9 @@ function consigneGenerale(e: ExerciceFormes): Frag[] {
   return [t("Le graphique représente une fonction f. Un point vide n'appartient pas au graphe, un point plein en fait partie. Les droites en pointillés sont des asymptotes.")];
 }
 
-const RACC = [
-  { libelle: "+∞", texte: "+∞" },
-  { libelle: "−∞", texte: "−∞" },
-];
-
 function mode(e: ExerciceFormes, p: PhaseFormes): ModeEcran {
   if (p === "asymptotes") return { type: "choix", options: options(e) };
-  const champs: ChampEcran[] = demandes(e).map((dm) => ({ label: dm.label, labelLatex: dm.labelL, placeholder: "ex. : 2 ou +∞", raccourcis: RACC }));
+  const champs: ChampEcran[] = demandes(e).map((dm) => ({ label: dm.label, labelLatex: dm.labelL, placeholder: "ex : 7,5 ou −∞" }));
   return { type: "champs", champs };
 }
 
