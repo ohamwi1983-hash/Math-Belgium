@@ -289,8 +289,8 @@ export const DEFINITION_TL: DefinitionEcrans<E, PhaseTL> = {
   mode: (_e, p) => {
     if (p === "nombre") return { type: "choix", options: optionsNombre() };
     if (p === "raison") return { type: "choix", options: optionsRaison() };
-    if (p === "points") return { type: "champs", champs: [{ label: "Points exclus", placeholder: "(… ; …)", saisie: listePoints() }] };
-    return { type: "champs", champs: [{ label: "Équation du lieu complet", placeholder: "équation en x et y" }] };
+    if (p === "points") return { type: "champs", champs: [{ label: "Points exclus", placeholder: "ex : (−13 ; 7/2)", saisie: listePoints() }] };
+    return { type: "champs", champs: [{ label: "Équation du lieu complet", placeholder: "ex : x^2 + y^2 − 7x + 3y = 0" }] };
   },
   libelle,
   consigneGenerale,

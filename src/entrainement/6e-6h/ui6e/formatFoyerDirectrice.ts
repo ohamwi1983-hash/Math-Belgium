@@ -44,8 +44,8 @@ export const options135 = (): OptionEcran[] => [
 export const bonneOption135 = (e: E) => e.nature;
 
 export function champs135(_e: E, p: Ph): ChampEcran[] {
-  if (p === "equation") return [{ label: "Équation cartésienne", placeholder: "équation en x et y, avec « = »", apercuLatex: apercuLibre }];
-  if (p === "sommet") return [{ label: "Sommet S", labelLatex: "S=", placeholder: "(… ; …)", apercuLatex: apercuLibre }];
+  if (p === "equation") return [{ label: "Équation cartésienne", placeholder: "ex : x^2/50 + y^2/17 = 1", apercuLatex: apercuLibre }];
+  if (p === "sommet") return [{ label: "Sommet S", labelLatex: "S=", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuLibre }];
   return [];
 }
 

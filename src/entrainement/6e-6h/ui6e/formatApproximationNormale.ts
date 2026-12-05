@@ -111,7 +111,7 @@ export function options(e: E, p: P): OptionEcran[] {
 export function champs(e: E, p: P): ChampEcran[] {
   if (p === "parametres")
     return [
-      { label: "Espérance μ", labelLatex: "\\mu=", placeholder: "ex : 1 037,3" },
+      { label: "Espérance μ", labelLatex: "\\mu=", placeholder: "ex : 1037,3" },
       { label: "Écart-type σ", labelLatex: "\\sigma=", placeholder: "ex : 37,13" },
     ];
   if (p === "bornes")

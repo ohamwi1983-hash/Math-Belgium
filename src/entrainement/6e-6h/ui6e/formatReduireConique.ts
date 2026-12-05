@@ -83,13 +83,13 @@ export const OPTIONS_NATURE: { id: string; texte: string }[] = [
 export const options134 = (): OptionEcran[] => OPTIONS_NATURE.map((o) => ({ id: o.id, fragments: [t(o.texte)] }));
 export const bonneOption134 = (e: E) => `${e.C.nature}-${e.C.axe}`;
 
-const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() });
-const champDroite = (label: string): ChampEcran => ({ label, placeholder: "équation, avec « = »", apercuLatex: apercuLibre });
+const champPoints = (label: string): ChampEcran => ({ label, placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuLibre, saisie: listePoints() });
+const champDroite = (label: string): ChampEcran => ({ label, placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuLibre });
 
 export function champs134(_e: E, p: Ph): ChampEcran[] {
   switch (p) {
     case "centre":
-      return [{ label: "Point Ω", labelLatex: "\\Omega=", placeholder: "(… ; …)", apercuLatex: apercuLibre }];
+      return [{ label: "Point Ω", labelLatex: "\\Omega=", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuLibre }];
     case "reduite":
       return [champDroite("Équation réduite en x′ et y′")];
     case "sommets":
@@ -105,7 +105,7 @@ export function champs134(_e: E, p: Ph): ChampEcran[] {
     case "directrice":
       return [champDroite("Directrice d")];
     case "parametre":
-      return [{ label: "Paramètre p", labelLatex: "p=", placeholder: "nombre exact", apercuLatex: apercuLibre }];
+      return [{ label: "Paramètre p", labelLatex: "p=", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuLibre }];
     default:
       return [];
   }

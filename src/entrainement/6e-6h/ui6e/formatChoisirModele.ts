@@ -137,7 +137,7 @@ export function options(e: E, p: P): OptionEcran[] {
 
 export function champs(e: E, p: P): ChampEcran[] {
   if (p === "parametres") {
-    const c = (label: string, labelLatex: string, placeholder = "ex : 1 037,3"): ChampEcran => ({ label, labelLatex, placeholder });
+    const c = (label: string, labelLatex: string, placeholder = "ex : 1037,3"): ChampEcran => ({ label, labelLatex, placeholder });
     switch (e.variante) {
       case "binomiale":
         return [c("Nombre d'épreuves n", "n=", "ex : 137"), c("Probabilité d'un succès p", "p=", "ex : 7/137 ou 0,0511")];

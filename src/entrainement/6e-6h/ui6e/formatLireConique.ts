@@ -133,8 +133,8 @@ export function bonneOption132(e: E, p: Ph): string {
   return e.C.nature === "parabole" ? idSens(e.C) : e.C.axe;
 }
 
-const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() });
-const champDroite = (label: string): ChampEcran => ({ label, placeholder: "équation, avec « = »", apercuLatex: apercuLibre });
+const champPoints = (label: string): ChampEcran => ({ label, placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuLibre, saisie: listePoints() });
+const champDroite = (label: string): ChampEcran => ({ label, placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuLibre });
 
 export function champs132(_e: E, p: Ph): ChampEcran[] {
   switch (p) {
@@ -143,7 +143,7 @@ export function champs132(_e: E, p: Ph): ChampEcran[] {
     case "foyers":
       return [champPoints("Foyers")];
     case "excentricite":
-      return [{ label: "Excentricité e", labelLatex: "e=", placeholder: "nombre exact", apercuLatex: apercuLibre }];
+      return [{ label: "Excentricité e", labelLatex: "e=", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuLibre }];
     case "asymptotes":
       return [champDroite("Première asymptote"), champDroite("Seconde asymptote")];
     case "directrice":

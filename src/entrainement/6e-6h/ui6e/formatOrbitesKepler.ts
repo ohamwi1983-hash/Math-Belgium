@@ -5,6 +5,7 @@ import type { Pt } from "./outilsConiquesLotH2";
 import { COULEURS, figureSchema, l, milliersL, milliersT, nL, t } from "./outilsConiquesLotH2";
 import { approchee, diagnostiquer, messageIllisible, piege } from "../moteur6e/verificationOrbitesKepler";
 import { correctionDetailleeKE } from "../generateurs6e/orbitesKepler/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /**
  * Couche C — textes de `6gen141` « Orbites et ellipses : Kepler » : situation (jamais la position du corps
@@ -82,10 +83,10 @@ export function consigne(e: E, p: PhaseKE): Frag[] {
 
 export function champs(e: E, p: PhaseKE): ChampEcran[] {
   const u = unite(e);
-  if (p === "axes") return [{ label: "a", labelLatex: "a=", unite: u, placeholder: "valeur exacte" }, { label: "c", labelLatex: "c=", unite: u, placeholder: "valeur exacte" }];
-  if (p === "foyer") return [{ label: `Coordonnées de ${mots(e).nom}`, placeholder: "(… ; …)" }];
-  if (p === "excentricite") return [{ label: "Excentricité", labelLatex: "e=", placeholder: "fraction" }];
-  return [{ label: "b", labelLatex: "b=", unite: u, placeholder: "valeur exacte" }];
+  if (p === "axes") return [{ label: "a", labelLatex: "a=", unite: u, placeholder: "ex : 4√7 ou 4sqrt(7)" }, { label: "c", labelLatex: "c=", unite: u, placeholder: "ex : 4√7 ou 4sqrt(7)" }];
+  if (p === "foyer") return [{ label: `Coordonnées de ${mots(e).nom}`, placeholder: "ex : (−13 ; 7/2)" }];
+  if (p === "excentricite") return [{ label: "Excentricité", labelLatex: "e=", placeholder: "ex : 11/13" }];
+  return [{ label: "b", labelLatex: "b=", unite: u, placeholder: "ex : 4√7 ou 4sqrt(7)" }];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -157,6 +158,7 @@ export const DEFINITION_KE: DefinitionEcrans<E, PhaseKE> = {
   consigneGenerale,
   figure,
   consigne,
+  consigneEcran: avecValeurExacte(consigne, (_e, p) => p === "axes" || p === "petitAxe"),
   approchee,
   aide1,
   aide2,

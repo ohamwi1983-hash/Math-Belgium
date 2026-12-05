@@ -73,9 +73,9 @@ export function consigne(_e: E, p: PhaseLO): Frag[] {
 }
 
 export function champs(_e: E, p: PhaseLO): ChampEcran[] {
-  if (p === "difference") return [{ label: "Différence des distances", labelLatex: "|PA-PB|=", unite: "km", placeholder: "valeur" }];
-  if (p === "equation") return [{ label: "Équation de l'hyperbole", placeholder: "équation en x et y" }];
-  return [{ label: "Positions possibles", placeholder: "(… ; …)", saisie: listePoints() }];
+  if (p === "difference") return [{ label: "Différence des distances", labelLatex: "|PA-PB|=", unite: "km", placeholder: "ex : 437" }];
+  if (p === "equation") return [{ label: "Équation de l'hyperbole", placeholder: "ex : x^2/50 + y^2/17 = 1" }];
+  return [{ label: "Positions possibles", placeholder: "ex : (−13 ; 7/2)", saisie: listePoints() }];
 }
 
 export function optionsBranche(): OptionEcran[] {
@@ -158,6 +158,9 @@ export const DEFINITION_LO: DefinitionEcrans<E, PhaseLO> = {
   consigneGenerale,
   figure,
   consigne,
+  // Écran (lot 4 de la saisie) : les positions se saisissent une par ligne (« + Ajouter un point »), pas séparées
+  // par « ; » comme sur le papier.
+  consigneEcran: (e, p) => (p === "position" ? [t("Donne la ou les positions possibles du navire sur sa route, un point par ligne.")] : consigne(e, p)),
   approchee,
   aide1,
   aide2,

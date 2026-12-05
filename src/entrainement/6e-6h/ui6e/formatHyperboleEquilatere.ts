@@ -53,9 +53,9 @@ export function consigne137(_e: E, p: Ph): Frag[] {
 export function champs137(_e: E, p: Ph): ChampEcran[] {
   if (p === "c" || p === "k" || p === "a2") {
     const lb: Record<string, [string, string]> = { c: ["Demi-distance focale c", "c="], k: ["Constante k", "k="], a2: ["Constante a²", "a^2="] };
-    return [{ label: lb[p]![0], labelLatex: lb[p]![1], placeholder: "nombre exact", apercuLatex: apercuLibre }];
+    return [{ label: lb[p]![0], labelLatex: lb[p]![1], placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuLibre }];
   }
-  return [{ label: LIBELLE[p], placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() }];
+  return [{ label: LIBELLE[p], placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuLibre, saisie: listePoints() }];
 }
 
 export const messageIllisible137 = (_e: E, p: Ph): string => (p === "c" || p === "k" || p === "a2" ? ILLISIBLE.nombre : ILLISIBLE.points);

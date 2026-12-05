@@ -6,6 +6,7 @@ import { copie, descriptionFragments, nombreLignes } from "../moteur6e/modeleDet
 import { l, t } from "./outilsLieuxLotH2";
 import { approchee, aReprendre, diagnostiquer, messageIllisible, piege } from "../moteur6e/verificationDetectiveLieux";
 import { correctionDetailleeDL } from "../generateurs6e/detectiveLieux/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /**
  * Couche C — textes de `6gen131` « Détective d'erreurs : lieux, droites et cercles » : consignes,
@@ -45,8 +46,8 @@ export function optionsErreur(e: E): OptionEcran[] {
 
 export function champs(e: E): ChampEcran[] {
   const c = copie(e);
-  const ph = { points: "(… ; …) ; (… ; …)", nombre: "valeur exacte", equation: e.variante === "tangente" ? "… ou …" : "équation en x et y" }[c.type];
-  return [{ label: "Correction", placeholder: c.type === "points" ? "(… ; …)" : ph, ...(c.type === "points" ? { saisie: listePoints() } : {}) }];
+  const ph = { points: "ex : (−13 ; 7/2)", nombre: "ex : 3√11 ou 3sqrt(11)", equation: e.variante === "tangente" ? "ex : y = 7x − 41 ou y = −x + 13" : "ex : x^2 + y^2 − 7x + 3y = 0" }[c.type];
+  return [{ label: "Correction", placeholder: ph, ...(c.type === "points" ? { saisie: listePoints() } : {}) }];
 }
 
 export function reponse(e: E, p: PhaseDL): Frag[] {
@@ -94,6 +95,7 @@ export const DEFINITION_DL: DefinitionEcrans<E, PhaseDL> = {
   consigneGenerale,
   copie: (e, p) => ({ lignes: copie(e).lignes, signalee: p === "ligne" ? null : copie(e).ligneFausse }),
   consigne,
+  consigneEcran: avecValeurExacte(consigne, (e, p) => p === "correction" && copie(e).type === "nombre"),
   approchee,
   aReprendre,
   aide1,

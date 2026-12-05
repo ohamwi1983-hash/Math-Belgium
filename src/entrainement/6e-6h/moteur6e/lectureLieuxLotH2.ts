@@ -112,7 +112,9 @@ export function proportionnelle(F: (p: Pt) => number, P: (p: Pt) => number, poin
     if (rapport === null) {
       if (Math.abs(r) < 1e-9) return false;
       rapport = r;
-    } else if (Math.abs(r - rapport) > 1e-7 * Math.max(1, Math.abs(rapport))) return false;
+      // Écart RELATIF au rapport (lot 4 de la saisie) : avec un rapport petit (grands coefficients, 6gen142 : a = 60,
+      // b = 80), l'ancien écart absolu de 1e-7 laissait passer n'importe quelle équation « … = 1 ».
+    } else if (Math.abs(r - rapport) > 1e-7 * Math.abs(rapport)) return false;
     utiles++;
   }
   return utiles >= 4;

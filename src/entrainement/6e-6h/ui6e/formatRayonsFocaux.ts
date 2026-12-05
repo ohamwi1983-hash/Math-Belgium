@@ -68,7 +68,7 @@ export function champs136(_e: E, p: Ph): ChampEcran[] {
     aire: ["Aire du triangle FPF′", "\\mathcal{A}="],
   };
   const lb = labels[p];
-  return lb ? [{ label: lb[0], labelLatex: lb[1], placeholder: "nombre exact", apercuLatex: apercuLibre }] : [];
+  return lb ? [{ label: lb[0], labelLatex: lb[1], placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuLibre }] : [];
 }
 
 export const messageIllisible136 = (): string => ILLISIBLE.nombre;

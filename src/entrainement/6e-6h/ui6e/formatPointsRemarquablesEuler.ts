@@ -61,8 +61,8 @@ export function consigne124(_e: E, p: Ph): Frag[] {
 export const estPhasePoint = (p: Ph) => p === "G" || p === "O" || p === "H" || p === "N";
 
 export function champs124(_e: E, p: Ph): ChampEcran[] {
-  if (estPhasePoint(p)) return [{ label: `Coordonnées de ${p}`, labelLatex: `${p}=`, placeholder: "(… ; …)", apercuLatex: apercuPoint }];
-  return [{ label: LIBELLES[p], placeholder: "équation, avec « = »", apercuLatex: apercuDroite }];
+  if (estPhasePoint(p)) return [{ label: `Coordonnées de ${p}`, labelLatex: `${p}=`, placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoint }];
+  return [{ label: LIBELLES[p], placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite }];
 }
 
 export const messageIllisible124 = (_e: E, p: Ph) => (estPhasePoint(p) ? ILLISIBLE.point : ILLISIBLE.droite);

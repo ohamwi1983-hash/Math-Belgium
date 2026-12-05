@@ -6,6 +6,7 @@ import { branchesConique, COULEURS, coordL, equationConiqueL, fenetrePoints, fig
 import { droiteL } from "./outilsLieuxLotH2";
 import { approchee, diagnostiquer, messageIllisible, piege } from "../moteur6e/verificationMiroirsContexte";
 import { correctionDetailleeMC } from "../generateurs6e/miroirsContexte/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /**
  * Couche C — textes de `6gen140` « Miroirs en contexte » : situations (jamais le nom de la conique :
@@ -192,13 +193,13 @@ export function consigne(e: E, p: PhaseMC): Frag[] {
 }
 
 export function champs(_e: E, p: PhaseMC): ChampEcran[] {
-  if (p === "equation") return [{ label: "Équation de la conique", placeholder: "équation en x et y" }];
-  if (p === "grandeur" || p === "distance") return [{ label: "Longueur", unite: "cm", placeholder: "valeur exacte" }];
-  if (p === "tangente" || p === "reflechi") return [{ label: p === "tangente" ? "Tangente en P" : "Rayon réfléchi", placeholder: "équation en x et y" }];
-  if (p === "pointT") return [{ label: "Coordonnées de T", placeholder: "(… ; …)" }];
+  if (p === "equation") return [{ label: "Équation de la conique", placeholder: "ex : x^2/50 + y^2/17 = 1" }];
+  if (p === "grandeur" || p === "distance") return [{ label: "Longueur", unite: "cm", placeholder: "ex : 4√7 ou 4sqrt(7)" }];
+  if (p === "tangente" || p === "reflechi") return [{ label: p === "tangente" ? "Tangente en P" : "Rayon réfléchi", placeholder: "ex : 7x − 3y + 41 = 0" }];
+  if (p === "pointT") return [{ label: "Coordonnées de T", placeholder: "ex : (−13 ; 7/2)" }];
   return [
-    { label: "FT", labelLatex: "FT=", unite: "cm", placeholder: "valeur exacte" },
-    { label: "FP", labelLatex: "FP=", unite: "cm", placeholder: "valeur exacte" },
+    { label: "FT", labelLatex: "FT=", unite: "cm", placeholder: "ex : 4√7 ou 4sqrt(7)" },
+    { label: "FP", labelLatex: "FP=", unite: "cm", placeholder: "ex : 4√7 ou 4sqrt(7)" },
   ];
 }
 
@@ -392,6 +393,7 @@ export const DEFINITION_MC: DefinitionEcrans<E, PhaseMC> = {
   consigneGenerale,
   figure,
   consigne,
+  consigneEcran: avecValeurExacte(consigne, (_e, p) => p === "grandeur" || p === "distance" || p === "distances"),
   approchee,
   aide1,
   aide2,

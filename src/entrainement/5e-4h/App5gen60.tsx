@@ -6,9 +6,9 @@ import { DEFINITION_COMPOSEE_POINT } from "./ui5e/definitionComposeePoint";
 import type { PhaseComposeePoint } from "./ui5e/formatComposeePoint";
 
 /**
- * `5gen60` — « Composée en un point » (5e ch. 1, § 2, processus 2 APPLIQUER). Trois écrans : la
- * fonction appliquée d'abord et la valeur intermédiaire ; l'existence (choix fermé, une tentative,
- * verdict « n'existe pas » ≈ 40 %) ; la valeur exacte (si la composée existe — trois puces dans les
+ * `5gen60` — « Composée en un point » (5e ch. 1, § 2, processus 2 APPLIQUER). Deux écrans : la
+ * fonction appliquée d'abord et la valeur intermédiaire ; l'existence et la valeur exacte sur le même
+ * écran (« N'existe pas » / « Existe », comme 5gen4 ; verdict « n'existe pas » ≈ 40 %, deux écrans dans les
  * deux cas). `?code=` : mêmes fonctions que `generateurs5e/composeePoint/exportEvaluation.ts`.
  */
 const CONFIG: ConfigAppEcrans<ExerciceComposeePoint, PhaseComposeePoint> = {
@@ -18,7 +18,7 @@ const CONFIG: ConfigAppEcrans<ExerciceComposeePoint, PhaseComposeePoint> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceComposeePoint,
   genererVariante: construireAvecVarianteId,
-  nombrePuces: 3,
+  nombrePuces: 2,
   sousTitre: "Chapitre 1 — Fonctions : rappels et compléments",
 };
 

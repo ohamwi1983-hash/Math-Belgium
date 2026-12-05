@@ -71,6 +71,14 @@ export type SaisieChamp =
       existe?: string;
     }
   | {
+      /** Choix entre quelques boutons POUR CE CHAMP, l'étiquette (KaTeX) au-dessus — comme les lignes « Croissante /
+       * Décroissante » de 6gen21 (`EtapeCroissanceGrilleCLog`, une ligne par intervalle, `options-grid-compact`). Un
+       * écran à plusieurs champs « boutons » garde les tentatives d'un écran à champs (lot 4 de la saisie). */
+      type: "boutons";
+      /** `valeur` : chaîne transmise au moteur ; `libelle` : texte du bouton. */
+      options: { valeur: string; libelle: string }[];
+    }
+  | {
       type: "limite";
       /** Bouton « la limite n'existe pas » : chaîne transmise (absent : pas de bouton). */
       nExistePas?: string;

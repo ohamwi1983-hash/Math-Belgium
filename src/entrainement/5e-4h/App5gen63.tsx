@@ -8,8 +8,9 @@ import type { PhaseComposeeDiagonale } from "./ui5e/formatComposeeDiagonale";
 
 /**
  * `5gen63` — « Composée sur un seul repère (droite y = x) » (5e ch. 1, § 4, processus 2
- * APPLIQUER). Cf, Cg et y = x dans le même repère : première lecture, report par la diagonale,
- * existence (verdict 50/50), seconde lecture. Socle d'écrans du 5e ch. 2 (`AppEcransTrigo`) ;
+ * APPLIQUER). Cf, Cg et y = x dans le même repère : première lecture, puis report par la diagonale,
+ * existence et seconde lecture sur le même écran (« N'existe pas » / « Existe », comme 5gen4 ; verdict
+ * 50/50, deux écrans dans les deux cas). Socle d'écrans du 5e ch. 2 (`AppEcransTrigo`) ;
  * `?code=` : mêmes fonctions que l'adaptateur papier.
  */
 const CONFIG: ConfigAppEcrans<ExerciceComposeeDiagonale, PhaseComposeeDiagonale> = {
@@ -20,7 +21,7 @@ const CONFIG: ConfigAppEcrans<ExerciceComposeeDiagonale, PhaseComposeeDiagonale>
   genererLibre: genererExerciceComposeeDiagonale,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteComposeeDiagonale),
   largeurFigure: 380,
-  nombrePuces: 3,
+  nombrePuces: 2,
   sousTitre: "Chapitre 1 — Fonctions : rappels et compléments",
 };
 

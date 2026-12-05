@@ -101,21 +101,21 @@ export function champs126(_e: E, p: Ph): ChampEcran[] {
   switch (p) {
     case "centreRayon":
       return [
-        { label: "Centre Ω", labelLatex: "\\Omega=", placeholder: "(… ; …)", apercuLatex: apercuPoint },
-        { label: "Rayon r", labelLatex: "r=", placeholder: "nombre exact", apercuLatex: apercuNombre },
+        { label: "Centre Ω", labelLatex: "\\Omega=", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoint },
+        { label: "Rayon r", labelLatex: "r=", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuNombre },
       ];
     case "centre":
-      return [{ label: "Centre Ω", labelLatex: "\\Omega=", placeholder: "(… ; …)", apercuLatex: apercuPoint }];
+      return [{ label: "Centre Ω", labelLatex: "\\Omega=", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoint }];
     case "distance":
-      return [{ label: "Distance d(Ω ; d)", labelLatex: "d(\\Omega\\,;d)=", placeholder: "nombre exact", apercuLatex: apercuNombre }];
+      return [{ label: "Distance d(Ω ; d)", labelLatex: "d(\\Omega\\,;d)=", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuNombre }];
     case "longueur":
-      return [{ label: "Longueur PT", labelLatex: "PT=", placeholder: "nombre exact", apercuLatex: apercuNombre }];
+      return [{ label: "Longueur PT", labelLatex: "PT=", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuNombre }];
     case "tangente":
-      return [{ label: "Tangente en T", placeholder: "équation, avec « = »", apercuLatex: apercuDroite }];
+      return [{ label: "Tangente en T", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite }];
     case "tangentes":
       return [
-        { label: "Première tangente", placeholder: "équation, avec « = »", apercuLatex: apercuDroite },
-        { label: "Seconde tangente", placeholder: "équation, avec « = »", apercuLatex: apercuDroite },
+        { label: "Première tangente", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite },
+        { label: "Seconde tangente", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite },
       ];
     case "position":
       return [];

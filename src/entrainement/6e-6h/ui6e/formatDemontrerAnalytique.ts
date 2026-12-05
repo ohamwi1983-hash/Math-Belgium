@@ -173,8 +173,8 @@ function apercuPointLettres(s: string): string | null {
 export function champs123(e: E, p: Ph): ChampEcran[] {
   return champs123Modele(e, p).map((c) =>
     c.type === "point"
-      ? { label: c.label, labelLatex: `${c.nom.startsWith("milieu") ? `\\text{${c.nom}}` : c.nom}=`, placeholder: "(… ; …)", apercuLatex: apercuPointLettres }
-      : { label: c.label, labelLatex: `${c.nom}=`, placeholder: `expression en ${LETTRES_123[e.support].join(", ")}`, apercu: true },
+      ? { label: c.label, labelLatex: `${c.nom.startsWith("milieu") ? `\\text{${c.nom}}` : c.nom}=`, placeholder: "ex : (3a ; −b/5)", apercuLatex: apercuPointLettres }
+      : { label: c.label, labelLatex: `${c.nom}=`, placeholder: LETTRES_123[e.support].includes("c") ? "ex : 3ab − 7c^2" : "ex : 7a^2 − 3b^2", apercu: true },
   );
 }
 

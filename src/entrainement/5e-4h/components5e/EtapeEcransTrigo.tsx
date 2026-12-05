@@ -147,6 +147,7 @@ function valeurSaisie(s: SaisieChamp, etat: EtatSaisie): string | null {
     if (etat.choix !== "oui") return null;
     return etat.lignes[0].trim() || null;
   }
+  if (s.type === "boutons") return etat.choix;
   if (etat.choix === "plus") return s.plus ?? SIGNE_PLUS;
   if (etat.choix === "moins") return s.moins ?? SIGNE_MOINS;
   if (etat.choix === "nexiste" && s.nExistePas) return s.nExistePas;
@@ -279,6 +280,8 @@ export function EtapeEcransTrigo({
   const [valeurs, setValeurs] = useState<string[]>(() => valeursInitiales(mode));
   const [etats, setEtats] = useState<EtatSaisie[]>(() => (mode.type === "champs" ? mode.champs.map(() => ({ lignes: [""], choix: null })) : []));
   const [statutsSoumis, setStatutsSoumis] = useState<StatutVerification[] | null>(null);
+  /** Valeurs de la dernière soumission (champs « boutons » : un choix n'est rouge que s'il n'a pas changé depuis). */
+  const [valeursSoumises, setValeursSoumises] = useState<string[] | null>(null);
   const [messagePiege, setMessagePiege] = useState<Frag[] | null>(null);
   const [erreurLecture, setErreurLecture] = useState<string | null>(null);
   const [formeAReprendre, setFormeAReprendre] = useState<Frag[] | null>(null);
@@ -358,6 +361,7 @@ export function EtapeEcransTrigo({
     }
     setFormeAReprendre(null);
     setStatutsSoumis(statuts);
+    setValeursSoumises(v);
     setMessagePiege(statuts.every((s) => s === "correct") ? null : piege(v));
     onValider(v, choixExistenceFaux(statuts));
   }
@@ -507,6 +511,25 @@ export function EtapeEcransTrigo({
     );
   }
 
+  /** Boutons propres au champ (comme les lignes « Croissante / Décroissante » de 6gen21, `EtapeCroissanceGrilleCLog`) :
+   * l'étiquette KaTeX au-dessus, les boutons en `options-grid-compact` ; un choix refusé reste rouge tant qu'il n'a pas
+   * changé. */
+  function rendreBoutons(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "boutons" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    const refuse = faux(i) && valeursSoumises !== null && valeursSoumises[i] === etat.choix;
+    return (
+      <div key={k} data-champ={k} className="field">
+        <p className="field-label field-label-minuscule">
+          <Etiquette champ={champ} />
+        </p>
+        <div className="options-grid-compact" role="group" aria-label={champ.label}>
+          {s.options.map((o) => boutonChoix(o.valeur, etat.choix === o.valeur, refuse && etat.choix === o.valeur, o.libelle, () => changerEtat(k, (x) => ({ ...x, choix: o.valeur }))))}
+        </div>
+      </div>
+    );
+  }
+
   /** Limite (comme 5gen20) : limite finie tapée, +∞ / −∞ / « la limite n'existe pas » par boutons. Taper vide le
    * bouton choisi ; choisir un bouton vide le champ (jamais de ∞ inséré dans le champ). */
   function rendreLimite(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "limite" }>) {
@@ -599,6 +622,7 @@ export function EtapeEcransTrigo({
             if (s?.type === "liste") return rendreListe(champ, k, s);
             if (s?.type === "existence") return rendreExistence(champ, k, s);
             if (s?.type === "limite") return rendreLimite(champ, k, s);
+            if (s?.type === "boutons") return rendreBoutons(champ, k, s);
             return rendreChampSimple(champ, k);
           })}
         </div>

@@ -153,9 +153,9 @@ export function consigne(e: E, p: PhasePD): Frag[] {
 }
 
 export function champs(_e: E, p: PhasePD): ChampEcran[] {
-  if (p === "equation") return [{ label: "Équation en x et k", placeholder: "équation en x et k" }];
+  if (p === "equation") return [{ label: "Équation en x et k", placeholder: "ex : 3x^2 + 5kx − 7 = 0" }];
   if (p === "condition") return [{ label: "Valeurs de k", labelLatex: "k=", placeholder: "ex : −17/3", saisie: listeValeurs("k", { libelle: "Aucune valeur de k", auMoinsUne: "Au moins une valeur", valeur: "aucune" }) }];
-  return [{ label: "Points communs", placeholder: "(… ; …)", saisie: listePoints({ libelle: "Aucun point commun", auMoinsUne: "Au moins un point commun", valeur: "aucun" }) }];
+  return [{ label: "Points communs", placeholder: "ex : (−13 ; 7/2)", saisie: listePoints({ libelle: "Aucun point commun", auMoinsUne: "Au moins un point commun", valeur: "aucun" }) }];
 }
 
 export function optionsPosition(): OptionEcran[] {

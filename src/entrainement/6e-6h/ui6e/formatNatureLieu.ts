@@ -112,21 +112,21 @@ export function typeChamp127(n: Nature127): TypeChamp127 {
 export function champs127(e: E, _p: Ph): ChampEcran[] {
   switch (typeChamp127(e.nature)) {
     case "point":
-      return [{ label: "Coordonnées du point", placeholder: "(… ; …)", apercuLatex: apercuPoint }];
+      return [{ label: "Coordonnées du point", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoint }];
     case "droite":
-      return [{ label: "Équation de la droite", placeholder: "équation, avec « = »", apercuLatex: apercuDroite }];
+      return [{ label: "Équation de la droite", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite }];
     case "deuxDroites":
       return [
-        { label: "Première droite", placeholder: "équation, avec « = »", apercuLatex: apercuDroite },
-        { label: "Seconde droite", placeholder: "équation, avec « = »", apercuLatex: apercuDroite },
+        { label: "Première droite", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite },
+        { label: "Seconde droite", placeholder: "ex : 7x − 3y + 41 = 0", apercuLatex: apercuDroite },
       ];
     case "cercle":
       return [
-        { label: "Centre", placeholder: "(… ; …)", apercuLatex: apercuPoint },
-        { label: "Rayon", placeholder: "nombre exact", apercuLatex: apercuNombre },
+        { label: "Centre", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoint },
+        { label: "Rayon", placeholder: "ex : 3√11 ou 3sqrt(11)", apercuLatex: apercuNombre },
       ];
     case "points":
-      return [{ label: e.nature === "demiDroites" ? "Origines" : "Sommets", placeholder: "(… ; …)", apercuLatex: apercuPoints, saisie: listePoints() }];
+      return [{ label: e.nature === "demiDroites" ? "Origines" : "Sommets", placeholder: "ex : (−13 ; 7/2)", apercuLatex: apercuPoints, saisie: listePoints() }];
   }
 }
 

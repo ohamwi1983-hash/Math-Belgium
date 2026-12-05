@@ -340,7 +340,7 @@ export const DEFINITION_CP: DefinitionEcrans<E, PhaseCP> = {
     if (p === "identite") return { type: "choix", options: optionsIdentite() };
     if (p === "partie") return { type: "choix", options: optionsPartie(e) };
     if (p === "condition") return { type: "choix", options: optionsCondition(e) };
-    return { type: "champs", champs: [{ label: "Équation cartésienne", placeholder: "équation en x et y" }] };
+    return { type: "champs", champs: [{ label: "Équation cartésienne", placeholder: "ex : x^2 + y^2 − 7x + 3y = 0" }] };
   },
   libelle,
   consigneGenerale,

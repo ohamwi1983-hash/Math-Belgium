@@ -186,11 +186,11 @@ export function consigne(e: E, p: PhaseLC): Frag[] {
 export function champs(e: E, p: PhaseLC): ChampEcran[] {
   const m = mobile(e);
   if (p === "parametre") {
-    if (ecranCoordonnees(e)) return [{ label: `Abscisse de ${m}`, labelLatex: `x_${m}=`, placeholder: `en fonction de ${parametre(e)}` }, { label: `Ordonnée de ${m}`, labelLatex: `y_${m}=`, placeholder: `en fonction de ${parametre(e)}` }];
-    return [{ label: "Équation de la génératrice", placeholder: "équation en x, y et m" }];
+    if (ecranCoordonnees(e)) return [{ label: `Abscisse de ${m}`, labelLatex: `x_${m}=`, placeholder: `ex : 7${parametre(e)} − 11` }, { label: `Ordonnée de ${m}`, labelLatex: `y_${m}=`, placeholder: `ex : 7${parametre(e)} − 11` }];
+    return [{ label: "Équation de la génératrice", placeholder: "ex : 3mx − 7y + m = 0" }];
   }
-  if (p === "equation") return [{ label: "Équation du lieu complet", placeholder: "équation en x et y" }];
-  return [{ label: "Extrémités ou point exclu", placeholder: "(… ; …)", saisie: listePoints() }];
+  if (p === "equation") return [{ label: "Équation du lieu complet", placeholder: "ex : x^2 + y^2 − 7x + 3y = 0" }];
+  return [{ label: "Extrémités ou point exclu", placeholder: "ex : (−13 ; 7/2)", saisie: listePoints() }];
 }
 
 // ---------------------------------------------------------------------------------------------

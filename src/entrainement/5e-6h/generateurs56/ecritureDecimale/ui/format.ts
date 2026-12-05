@@ -140,7 +140,7 @@ export function mode(e: E, p: P): ModeEcran {
       return { type: "champs", champs: [{ label: "Nombre de chiffres de la période", labelLatex: "\\text{nombre de chiffres}=", placeholder: "ex : 17" }] };
     case "difference": {
       const [a, b] = [e.k + e.p, e.k];
-      return { type: "champs", champs: [{ label: "Différence", labelLatex: `${puissanceX(a)}-${puissanceX(b)}=`, placeholder: "ex : 31,5" }] };
+      return { type: "champs", champs: [{ label: "Différence", labelLatex: `${puissanceX(a)}-${puissanceX(b)}=`, placeholder: "ex : 1234567" }] };
     }
     case "fraction":
       return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: "x=", placeholder: "ex : 47/22", apercuLatex: apercuFraction }] };

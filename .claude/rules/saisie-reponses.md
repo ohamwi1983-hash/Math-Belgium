@@ -243,7 +243,10 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
   - `{ type: "existence", valeur }` — « N'existe pas / Existe » puis le champ (comme 5gen4) ; un choix faux clôt l'écran
     (une tentative) quand l'écran n'a que ce champ ;
   - `{ type: "limite", nExistePas? }` — comme 5gen20 : limite finie tapée (« ex : 2,5 »), boutons « +∞ » / « −∞ » (CHOIX :
-    le champ est vidé), bouton « la limite n'existe pas » quand c'est une réponse possible.
+    le champ est vidé), bouton « la limite n'existe pas » quand c'est une réponse possible ;
+  - `{ type: "boutons", options }` (lot 4) — quelques boutons PROPRES AU CHAMP, l'étiquette KaTeX au-dessus, en
+    `options-grid-compact` : les lignes « Croissante / Décroissante » de 6gen21 (`EtapeCroissanceGrilleCLog`), un champ par
+    intervalle ; un choix refusé reste rouge tant qu'il n'a pas changé ; tentatives d'un écran à champs (trois).
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran
@@ -332,12 +335,34 @@ du 05/12/2026).
   - **Gardé volontairement** (le professeur fait de même au 6e ch. 9, `textesLieux.ts` : « (… ; …) », « valeur exacte »,
     « … = … », « audit G3 : indications de FORMAT, jamais une valeur possible ») : les placeholders de format des points,
     équations et nombres exacts de 6gen123–143 (coniques, lieux) — à trancher par le professeur (A-0.3 demande un exemple).
+    → tranché le 05/12/2026 : EXEMPLES (lot 4, ci-dessous).
     Les cases de la table de Φ (6gen116 « ligne », « colonne ») gardent « par exemple 0,7 » : toute valeur écrivable y est
     une réponse possible.
   - **Tâche « le même problème ailleurs »** (notion demandée par un QCM là où le professeur la fait saisir) : corrigé
     56gen74 (domaine d'une fonction irrationnelle : choix entre quatre ensembles → constructeur, comme 5gen1 ; l'ensemble
-    construit est rapporté à l'option du papier qu'il égale, messages ciblés gardés). Laissés, avec recommandation :
-    56gen46 (domaine, racines, asymptotes en « + kπ » : le constructeur n'a pas de k ; amplitude « 1 | 2 | Aucune » →
-    pourrait devenir « N'existe pas / Existe » + « Amplitude = »), 6gen157 `variations` (QCM de quatre phrases ; le
-    professeur, 6gen21, fait choisir croissante / décroissante intervalle par intervalle), 56gen72 `formeFI` (conditions sur
-    r), 5gen60 / 5gen63 (existence sur un écran à part, puis la valeur : proche de 5gen4).
+    construit est rapporté à l'option du papier qu'il égale, messages ciblés gardés). Laissés au lot 3 : 56gen46, 6gen157
+    `variations`, 5gen60 / 5gen63 → faits au lot 4 (ci-dessous) ; 56gen72 `formeFI` (conditions sur r) : **laissé par
+    décision du professeur** (05/12/2026, « ne pas toucher »).
+- [x] 05/12/2026 : **lot 4 fait** (décisions du professeur du 05/12/2026) — papier et `?code=` identiques (426 générateurs,
+  32 868 tirages, sorties de l'adaptateur comparées à la base 3d561a4) :
+  - **Coniques et lieux 6gen123–143 : des EXEMPLES** à la place des formats (« (… ; …) » → « ex : (−13 ; 7/2) », « équation,
+    avec « = » » → « ex : 7x − 3y + 41 = 0 », « équation en x et y » → « ex : x^2/50 + y^2/17 = 1 » (conique) ou « ex : x^2 +
+    y^2 − 7x + 3y = 0 » (lieu), « nombre exact » → « ex : 3√11 ou 3sqrt(11) », « valeur exacte » → « ex : 4√7 ou 4sqrt(7) »,
+    « fraction » → « ex : 11/13 », « en fonction de t » → « ex : 7t − 11 »…). Précision « valeur exacte » passée dans la
+    consigne d'ÉCRAN (`ui6e/consigneValeurExacte.ts::avecValeurExacte`, `consigneEcran`) quand la consigne ne la disait pas.
+    `textesLieux.ts` (6gen54–63 du professeur) NON touché. Exemples contrôlés par le collecteur (200 tirages) : jamais justes,
+    toujours LISIBLES (le taper donne une réponse fausse, pas une saisie illisible). Il a trouvé 6gen142 (« x^2/50 + y^2/17 = 1 »
+    jugé juste) : `lectureLieuxLotH2.ts::proportionnelle` comparait les rapports avec un écart ABSOLU de 1e-7 — avec de grands
+    coefficients (a = 60, b = 80), toute équation « … = 1 » passait ; écart désormais RELATIF (réponses exactes toujours justes).
+    Mêmes contrôles ailleurs : « 1 037,3 » illisible (6gen118–120, 122 → « 1037,3 »), « 31,5 » illisible pour un entier (56gen16
+    → « 1234567 »). Reste descriptif : 6gen116 « par exemple 0,7 » (toute valeur écrivable y est une réponse possible).
+  - **5gen60, 5gen63** : existence et valeur sur le MÊME écran, comme 5gen4 (mode `existence` : « N'existe pas » / « Existe »
+    ouvre le champ, choix faux = écran clos) ; TOUJOURS deux écrans (le nombre d'écrans ne trahit plus le verdict) ; aides de
+    l'écran identiques que la composée existe ou non ; messages ciblés du choix d'existence gardés.
+  - **6gen157 `variations`** : comme 6gen21 (`EtapeCroissanceGrilleCLog`), « Croissante / Décroissante » intervalle par
+    intervalle (nouveau mode `boutons` du socle) ; jugement exact par intervalle.
+  - **56gen46** (définition d'ÉCRAN `caracteristiquesTrigo/ui/definitionEcran.ts`) : racines, valeurs exclues, asymptotes =
+    une SÉRIE par ligne « ex : π/5 + kπ/7 ou pi/5 + kpi/7 », « + Ajouter une série » (comme 5gen10, lecture `lireReseau` du
+    professeur ; découpage libre : « kπ » = « 2kπ » et « π + 2kπ ») ; domaine « ℝ (tout) / ℝ (sauf) » puis « x ≠ … » (5gen24) ;
+    asymptotes « Aucune / Au moins une asymptote verticale » puis « AV : » + équation tapée (A-4) ; amplitude « N'existe pas /
+    Existe » + « amplitude = » (5gen4) pour toutes les familles ; ensemble image construit pour toutes les familles.

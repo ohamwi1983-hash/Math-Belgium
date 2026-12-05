@@ -65,7 +65,7 @@ export function champs(e: E, p: P): ChampEcran[] {
           { label: "z₂", labelLatex: "z_2=", placeholder: "ex : 3,71" },
         ]
       : [{ label: "z", labelLatex: "z=", placeholder: "ex : 3,71" }];
-  return [{ label: p === "sigma" ? "Écart-type σ" : "Moyenne μ", labelLatex: p === "sigma" ? "\\sigma=" : "\\mu=", placeholder: "ex : 1 037,3", unite: ctx(e).unite }];
+  return [{ label: p === "sigma" ? "Écart-type σ" : "Moyenne μ", labelLatex: p === "sigma" ? "\\sigma=" : "\\mu=", placeholder: "ex : 1037,3", unite: ctx(e).unite }];
 }
 
 export function reponse(e: E, p: P): Frag[] {

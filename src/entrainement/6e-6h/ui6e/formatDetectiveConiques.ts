@@ -6,6 +6,7 @@ import { copie, descriptionFragments, nombreLignes } from "../moteur6e/modeleDet
 import { l, t } from "./outilsConiquesLotH2";
 import { approchee, diagnostiquer, messageIllisible, piege } from "../moteur6e/verificationDetectiveConiques";
 import { correctionDetailleeDC } from "../generateurs6e/detectiveConiques/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /**
  * Couche C — textes de `6gen143` « Détective d'erreurs : coniques » : consignes,
@@ -45,8 +46,8 @@ export function optionsErreur(e: E): OptionEcran[] {
 
 export function champs(e: E): ChampEcran[] {
   const c = copie(e);
-  const ph = { points: "(… ; …) ; (… ; …)", nombre: "valeur exacte", equation: "équation en x et y" }[c.type];
-  return [{ label: "Correction", placeholder: c.type === "points" ? "(… ; …)" : ph, ...(c.type === "points" ? { saisie: listePoints() } : {}) }];
+  const ph = { points: "ex : (−13 ; 7/2)", nombre: "ex : 3√11 ou 3sqrt(11)", equation: "ex : 7x − 3y + 41 = 0" }[c.type];
+  return [{ label: "Correction", placeholder: ph, ...(c.type === "points" ? { saisie: listePoints() } : {}) }];
 }
 
 export function reponse(e: E, p: PhaseDC): Frag[] {
@@ -94,6 +95,7 @@ export const DEFINITION_DC: DefinitionEcrans<E, PhaseDC> = {
   consigneGenerale,
   copie: (e, p) => ({ lignes: copie(e).lignes, signalee: p === "ligne" ? null : copie(e).ligneFausse }),
   consigne,
+  consigneEcran: avecValeurExacte(consigne, (e, p) => p === "correction" && copie(e).type === "nombre"),
   approchee,
   aide1,
   aide2,

@@ -5657,3 +5657,18 @@ Règle : `.claude/rules/saisie-reponses.md` (Historique, « lot 3 fait »). **Le
   dans les générateurs 5gen / 6gen touchés ; `npm run build` passe (28 pages pré-rendues) ; Playwright (builds de test base / lot 3,
   iPhone 13 clair + 1 280 px sombre, 24 écrans cibles atteints en épuisant les écrans précédents + 6 modèles du professeur) : 0 erreur
   console, 0 débordement horizontal. Captures : `scratchpad/saisie-lot3/captures/`.
+
+## 5e (4h), 5e (6h) et 6e (6h) — Saisie, lot 4 : décisions du professeur du 05/12/2026
+
+Règle : `.claude/rules/saisie-reponses.md` (Historique, « lot 4 fait »). **Le papier n'est pas concerné** : seul l'écran change.
+
+- **Définitions d'ÉCRAN** (le papier lit toujours la définition d'origine ou les `format….ts`) : 56gen46
+  `caracteristiquesTrigo/ui/definitionEcran.ts::DEFINITION_ECRAN_CT` (le papier garde `DEFINITION_CT`, ses choix et ses consignes) ;
+  5gen60 / 5gen63 : `definitionComposeePoint.ts` / `definitionComposeeDiagonale.ts` ne servent qu'à l'écran (deux écrans, existence +
+  valeur ensemble) — l'adaptateur lit `formatComposeePoint.ts` / `formatComposeeDiagonale.ts` (trois questions, inchangées) ;
+  6gen157 : écran « variations » en boutons par intervalle, le papier garde la phrase des variations ; coniques et lieux
+  6gen123–143 : placeholders et `consigneEcran` seulement.
+- **Vérification modifiée** (seul l'écran juge des réponses ; le papier n'en dépend pas) : `6e-6h/moteur6e/lectureLieuxLotH2.ts::proportionnelle`,
+  écart relatif au lieu d'absolu (6gen142 acceptait n'importe quelle équation « … = 1 » avec a = 60, b = 80).
+- **Mesuré** : voir le rapport du lot 4 (`scratchpad/saisie-lot4/`) — sorties de l'adaptateur et `?code=` de 426 générateurs
+  (32 868 tirages) identiques à la base 3d561a4.

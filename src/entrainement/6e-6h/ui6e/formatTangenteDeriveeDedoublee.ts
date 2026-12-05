@@ -6,6 +6,7 @@ import { branchesConique, COULEURS, coefL, coordL, equationConiqueL, fenetrePoin
 import { droiteL } from "./outilsLieuxLotH2";
 import { diagnostiquer, messageIllisible, approchee, piege } from "../moteur6e/verificationTangenteDeriveeDedoublee";
 import { correctionDetailleeTD } from "../generateurs6e/tangenteDeriveeDedoublee/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /**
  * Couche C — textes de `6gen138` « Tangente par la dérivée et forme dédoublée » : énoncé, consignes des
@@ -72,9 +73,9 @@ export function consigne(_e: E, p: PhaseTD): Frag[] {
 }
 
 export function champs(_e: E, p: PhaseTD): ChampEcran[] {
-  if (p === "pente") return [{ label: "Pente f′(x_P)", labelLatex: "f'(x_P)=", placeholder: "valeur exacte" }];
-  if (p === "tangente") return [{ label: "Tangente en P", placeholder: "équation en x et y" }];
-  return [{ label: "Tangente en Q", placeholder: "équation en x et y" }];
+  if (p === "pente") return [{ label: "Pente f′(x_P)", labelLatex: "f'(x_P)=", placeholder: "ex : −7√3/11 ou -7sqrt(3)/11" }];
+  if (p === "tangente") return [{ label: "Tangente en P", placeholder: "ex : 7x − 3y + 41 = 0" }];
+  return [{ label: "Tangente en Q", placeholder: "ex : 7x − 3y + 41 = 0" }];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -162,6 +163,7 @@ export const DEFINITION_TD: DefinitionEcrans<E, PhaseTD> = {
   consigneGenerale,
   figure,
   consigne,
+  consigneEcran: avecValeurExacte(consigne, (_e, p) => p === "pente"),
   approchee,
   aide1,
   aide2,

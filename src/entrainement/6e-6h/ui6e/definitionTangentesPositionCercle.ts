@@ -18,6 +18,7 @@ import {
 } from "./formatTangentesPositionCercle";
 import { approchee126, diagnostiquer126, piege126 } from "../moteur6e/verificationTangentesPositionCercle";
 import { correctionDetaillee126 } from "../generateurs6e/tangentesPositionCercle/corrigeDetaille";
+import { avecValeurExacte } from "./consigneValeurExacte";
 
 /** `6gen126` sur le socle d'écrans partagé : écrans à champs (trois tentatives, illisible et valeur
  * approchée sans tentative) et choix fermé de la position (une tentative, jugé ✗ / ✓). */
@@ -29,6 +30,7 @@ export const DEFINITION_126: DefinitionEcrans<Exercice126, Phase126> = {
   consigneGenerale: consigneGenerale126,
   figure: figure126,
   consigne: consigne126,
+  consigneEcran: avecValeurExacte(consigne126, (_e, p) => p === "longueur" || p === "centreRayon"),
   approchee: approchee126,
   aide1: aide1_126,
   aide2: aide2_126,
