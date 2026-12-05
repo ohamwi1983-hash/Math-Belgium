@@ -1,24 +1,35 @@
 import type { ExerciceDomaineParImage } from "../core5e/domaineParImage";
 import type { DefinitionEcrans } from "./ecransTrigo.types";
 import type { PhaseDomaineParImage } from "./formatDomaineParImage";
-import { aide1, aide2, consigne, consigneGenerale, libelle, messageIllisible, MODE_ENSEMBLE, phases, recap, reponse } from "./formatDomaineParImage";
-import { aReprendre, diagnostiquer, piege } from "../moteur5e/verificationDomaineParImage";
+import { aide1, aide2, consigne, consigneGenerale, libelle, messageIllisible, phases, recap, reponse } from "./formatDomaineParImage";
+import { lignesDeSaisie } from "./ensembleGuideTexte";
+import { aReprendre as aReprendreLignes, diagnostiquer as diagnostiquerLignes, piege as piegeLignes } from "../moteur5e/verificationDomaineParImage";
 import { correctionDetailleeDomaineParImage } from "../generateurs5e/domaineParImage/corrigeDetaille";
 
+/** Aperçu de l'ensemble construit, écran par écran. */
+const PREFIXES: Record<PhaseDomaineParImage, string> = {
+  image: "\\operatorname{Im} g=",
+  domaine: "\\operatorname{dom} f=",
+  valeurs: "\\operatorname{Im} g\\cap\\operatorname{dom} f=",
+  composee: "\\operatorname{dom}(f\\circ g)=",
+};
+
 /** `5gen62` : quatre écrans d'ensemble (Im g, dom f, Im g ∩ dom f, dom(f∘g)), bouton ∅ toujours
- * présent (le domaine vide n'est jamais trahi par l'écran). */
+ * présent (le domaine vide n'est jamais trahi par l'écran). Lot 3 de la saisie : chaque ensemble est CONSTRUIT avec le
+ * constructeur du professeur (`EnsembleReelGuideBuilder`, « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) ») ;
+ * son texte est converti en lignes d'intervalles (`lignesDeSaisie`), lues par la vérification d'origine. */
 export const DEFINITION_DOMAINE_PAR_IMAGE: DefinitionEcrans<ExerciceDomaineParImage, PhaseDomaineParImage> = {
   phases,
   estChoix: () => false,
-  mode: () => MODE_ENSEMBLE,
+  mode: (_e, p) => ({ type: "ensemble", prefixApercu: PREFIXES[p], avecVide: true }),
   libelle,
   consigneGenerale,
   consigne,
   aide1,
   aide2,
-  diagnostiquer,
-  aReprendre,
-  piege,
+  diagnostiquer: (e, p, v) => diagnostiquerLignes(e, p, lignesDeSaisie(v)),
+  aReprendre: (e, p, v) => aReprendreLignes(e, p, lignesDeSaisie(v)),
+  piege: (e, p, v) => piegeLignes(e, p, lignesDeSaisie(v)),
   messageIllisible: () => messageIllisible(),
   reponseAttendue: reponse,
   recap,

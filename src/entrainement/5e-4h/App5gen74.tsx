@@ -2,8 +2,7 @@ import { AppEcransTrigo } from "./components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "./components5e/AppEcransTrigo";
 import type { ExerciceGraphiqueDerivee } from "./core5e/graphiqueDerivee";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceGraphiqueDerivee } from "./generateurs5e/graphiqueDerivee";
-import { DEFINITION_GRAPHIQUE_DERIVEE } from "./ui5e/definitionGraphiqueDerivee";
-import type { PhaseGraphiqueDerivee } from "./ui5e/formatGraphiqueDerivee";
+import { DEFINITION_GRAPHIQUE_DERIVEE_ECRAN } from "./ui5e/definitionGraphiqueDerivee";
 
 /**
  * `5gen74` — « Du graphique de f′ aux variations de f » (5e ch. 5, § 6, processus 2 APPLIQUER) :
@@ -11,10 +10,10 @@ import type { PhaseGraphiqueDerivee } from "./ui5e/formatGraphiqueDerivee";
  * Socle `AppEcransTrigo` ; `?code=` : mêmes fonctions que
  * `generateurs5e/graphiqueDerivee/exportEvaluation.ts`.
  */
-const CONFIG: ConfigAppEcrans<ExerciceGraphiqueDerivee, PhaseGraphiqueDerivee> = {
+const CONFIG: ConfigAppEcrans<ExerciceGraphiqueDerivee, string> = {
   id: "5gen74",
   titre: "Du graphique de f′ aux variations de f",
-  definition: DEFINITION_GRAPHIQUE_DERIVEE,
+  definition: DEFINITION_GRAPHIQUE_DERIVEE_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceGraphiqueDerivee,
   genererVariante: construireAvecVarianteId,

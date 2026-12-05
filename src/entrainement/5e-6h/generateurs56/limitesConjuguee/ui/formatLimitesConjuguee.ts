@@ -314,8 +314,8 @@ export function champsPartielles(e: E): ChampEcran[] {
   const m = modeSimplification(e);
   const [n, d] = m === "divX" ? ["Numérateur ÷ x tend vers", "Dénominateur ÷ x tend vers"] : m === "simplifier" ? ["Numérateur simplifié tend vers", "Dénominateur simplifié tend vers"] : ["Numérateur tend vers", "Dénominateur tend vers"];
   return [
-    { label: n, placeholder: "ex : 5/2", saisie: { type: "limite" }, aideSaisie: AIDE_SAISIE_RACINE },
-    { label: d, placeholder: "ex : 2√7 ou 2sqrt(7)", saisie: { type: "limite" } },
+    { label: n, placeholder: "ex : 17/13", saisie: { type: "limite" }, aideSaisie: AIDE_SAISIE_RACINE },
+    { label: d, placeholder: "ex : 2√13 ou 2sqrt(13)", saisie: { type: "limite" } },
   ];
 }
 

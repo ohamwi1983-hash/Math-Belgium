@@ -130,15 +130,15 @@ export function champs(e: E, p: P): ChampEcran[] {
   if (p === "parametres")
     return e.modele === "binomiale"
       ? [
-          { label: "Nombre de tirages n", labelLatex: "n=", placeholder: "entier" },
-          { label: "Probabilité d'un succès p", labelLatex: "p=", placeholder: "fraction ou décimal" },
+          { label: "Nombre de tirages n", labelLatex: "n=", placeholder: "ex : 137" },
+          { label: "Probabilité d'un succès p", labelLatex: "p=", placeholder: "ex : 7/137 ou 0,0511" },
         ]
       : [
-          { label: "Taille de la population N", labelLatex: "N=", placeholder: "entier" },
-          { label: "Succès dans la population K", labelLatex: "K=", placeholder: "entier" },
-          { label: "Éléments tirés n", labelLatex: "n=", placeholder: "entier" },
+          { label: "Taille de la population N", labelLatex: "N=", placeholder: "ex : 137" },
+          { label: "Succès dans la population K", labelLatex: "K=", placeholder: "ex : 137" },
+          { label: "Éléments tirés n", labelLatex: "n=", placeholder: "ex : 137" },
         ];
-  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "fraction, ou quatre décimales" }];
+  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 7/1 037 ou 0,0067" }];
 }
 
 export const nomModele = (m: ModeleASR) => (m === "binomiale" ? "loi binomiale" : "loi hypergéométrique");

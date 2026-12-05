@@ -1,7 +1,7 @@
 import type { ExerciceFonctionAsymptotes } from "../core5e/fonctionAsymptotes";
 import { estGraphique, estOblique, FENETRE, fonction, limiteDroite, numerateurEnP } from "../core5e/fonctionAsymptotes";
 import type { AideEcran, ChampEcran, Frag } from "./ecransTrigo.types";
-import { aideSaisie, lx, tx } from "./ecransTrigo.types";
+import { lx, tx } from "./ecransTrigo.types";
 import { limiteL, limL, parL, plusL, pointC, polyL } from "./ecrituresLimitesLotG";
 import type { SpecGraphe } from "./figureLimitesLotG";
 import { grapheSvg } from "./figureLimitesLotG";
@@ -110,11 +110,11 @@ export function consigne(e: E, p: PhaseFonctionAsymptotes): Frag[] {
 
 export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
   const ob = estOblique(e);
-  if (p === "av") return [ob ? { label: "p", labelLatex: "p=", placeholder: "ex. : 9" } : { label: "d", labelLatex: "d=", placeholder: "ex. : 9" }];
-  if (p === "horiz") return ob ? [{ label: "a", labelLatex: "a=", placeholder: "ex. : 7" }, { label: "b", labelLatex: "b=", placeholder: "ex. : −8" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex. : 7" }];
-  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex. : 15" }];
-  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex. : 3x − 2 + 5/(x + 4)" : "ex. : (3x − 2)/(x + 4)", apercu: true }];
-  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex. : +∞ ou −∞", aideSaisie: aideSaisie({ infini: true }) }];
+  if (p === "av") return [ob ? { label: "p", labelLatex: "p=", placeholder: "ex : 2,5" } : { label: "d", labelLatex: "d=", placeholder: "ex : 2,5" }];
+  if (p === "horiz") return ob ? [{ label: "a", labelLatex: "a=", placeholder: "ex : 2,5" }, { label: "b", labelLatex: "b=", placeholder: "ex : −2,5" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex : 2,5" }];
+  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex : 2,5" }];
+  if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex : 7x − 13 + 11/(x + 17)" : "ex : (7x − 13)/(x + 17)", apercu: true }];
+  return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex : 2,5", saisie: { type: "limite" } }];
 }
 
 export function aide1(e: E, p: PhaseFonctionAsymptotes): AideEcran {
@@ -156,6 +156,6 @@ export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseFonctionAsymptotes): string {
   if (p === "fonction") return "Expression non reconnue : écris f(x) avec x, par exemple (3x − 2)/(x + 4) ou 2x + 1 + 3/(x − 2). Cette saisie ne compte pas comme une tentative.";
-  if (p === "verifier") return "Limite non reconnue : écris +∞ ou −∞ (ou « inf », « -inf »), ou un nombre. Cette saisie ne compte pas comme une tentative.";
+  if (p === "verifier") return "Limite non reconnue : écris un nombre, par exemple −3 ou 7/2 ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
   return "Nombre non reconnu : écris un entier, par exemple 3 ou −2. Cette saisie ne compte pas comme une tentative.";
 }

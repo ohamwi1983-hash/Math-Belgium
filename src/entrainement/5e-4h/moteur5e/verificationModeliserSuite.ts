@@ -99,9 +99,9 @@ export function verifierEcran(e: ExerciceModeliserSuite, phase: PhaseModeliserSu
 
 /** Message d'une saisie non lue (aucune tentative décomptée). */
 export function messageIllisible(phase: PhaseModeliserSuite): string {
-  if (phase === "annee") return "Écriture non reconnue — écris une année, par exemple 2031 ; aucune tentative n'a été comptée.";
-  if (phase === "rang" || phase === "nombreTermes") return "Écriture non reconnue — écris un nombre entier ; aucune tentative n'a été comptée.";
-  return "Écriture non reconnue — écris un nombre (virgule décimale, par exemple 1,04) ; aucune tentative n'a été comptée.";
+  if (phase === "annee") return "Année non reconnue : écris une année, par exemple 2031. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "rang" || phase === "nombreTermes") return "Nombre non reconnu : écris un nombre entier, par exemple 17. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 1,04 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

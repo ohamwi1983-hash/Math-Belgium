@@ -61,9 +61,9 @@ export const bonneOption = (e: E): string => (applicable(e) ? "oui" : "nul");
 
 export function champs(e: E, phase: PhaseReciproque): ChampEcran[] {
   const y = y0L(e);
-  if (phase === "x0") return [{ label: "x₀ =", labelLatex: `x_0=f^{-1}(${y})=`, placeholder: "ex. : 3/2" }];
-  if (phase === "derivee") return [{ label: "f′(x₀) =", labelLatex: `f'(x_0)=`, placeholder: "ex. : 5/2" }];
-  return [{ label: "(f⁻¹)′(y₀) =", labelLatex: `(f^{-1})'(${y})=`, placeholder: "ex. : 2/5" }];
+  if (phase === "x0") return [{ label: "x₀ =", labelLatex: `x_0=f^{-1}(${y})=`, placeholder: "ex : 13/7" }];
+  if (phase === "derivee") return [{ label: "f′(x₀) =", labelLatex: `f'(x_0)=`, placeholder: "ex : 17/13" }];
+  return [{ label: "(f⁻¹)′(y₀) =", labelLatex: `(f^{-1})'(${y})=`, placeholder: "ex : 13/17" }];
 }
 
 export function reponse(e: E, phase: PhaseReciproque): Frag[] {
@@ -80,7 +80,7 @@ export const recap = reponse;
 
 export function messageIllisible(_e: E, phase: PhaseReciproque): string {
   void phase;
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures : 3/2, −1, π/2, e, 1/(e+2)). Cela ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris une valeur exacte, par exemple 3/2, −1, π/2 ou 1/(e+2). Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(e: E, phase: PhaseReciproque): AideEcran {

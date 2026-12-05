@@ -151,7 +151,7 @@ export function libellesTermes(e: E): [string, string] {
   }
 }
 
-const PLACEHOLDER = "un nombre, ou C(n, k)";
+const PLACEHOLDER = "ex : 1 037 ou C(23, 9)";
 
 export function champs(e: E, p: P): ChampEcran[] {
   if (p === "termes") {

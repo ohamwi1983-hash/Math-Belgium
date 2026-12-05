@@ -50,16 +50,16 @@ export function consigne(_e: E, phase: PhaseGrapheReciproque): Frag[] {
 
 export function champs(_e: E, phase: PhaseGrapheReciproque): ChampEcran[] {
   if (phase === "point") return [
-    { label: "abscisse de A′", labelLatex: "x_{A'}=", placeholder: "ex. : 7" },
-    { label: "ordonnée de A′", labelLatex: "y_{A'}=", placeholder: "ex. : −7" },
+    { label: "abscisse de A′", labelLatex: "x_{A'}=", placeholder: "ex : 2,5" },
+    { label: "ordonnée de A′", labelLatex: "y_{A'}=", placeholder: "ex : −2,5" },
   ];
   if (phase === "ensembles") return [
-    { label: "domaine de f⁻¹", labelLatex: "\\mathrm{dom}\\,f^{-1}=", placeholder: "ex. : ]0 ; 7]" },
-    { label: "image de f⁻¹", labelLatex: "\\mathrm{im}\\,f^{-1}=", placeholder: "ex. : [−7 ; 0[" },
+    { label: "domaine de f⁻¹", labelLatex: "\\mathrm{dom}\\,f^{-1}=", placeholder: "ex : ]0 ; 7]" },
+    { label: "image de f⁻¹", labelLatex: "\\mathrm{im}\\,f^{-1}=", placeholder: "ex : [−7 ; 0[" },
   ];
   return [
-    { label: "pente de la tangente à f en A", labelLatex: "m_{f}=", placeholder: "ex. : 4/5" },
-    { label: "pente de la tangente à f⁻¹ en A′", labelLatex: "m_{f^{-1}}=", placeholder: "ex. : 5/4" },
+    { label: "pente de la tangente à f en A", labelLatex: "m_{f}=", placeholder: "ex : 13/7" },
+    { label: "pente de la tangente à f⁻¹ en A′", labelLatex: "m_{f^{-1}}=", placeholder: "ex : 7/13" },
   ];
 }
 
@@ -78,9 +78,9 @@ export function reponse(e: E, phase: PhaseGrapheReciproque): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, phase: PhaseGrapheReciproque): string {
-  if (phase === "ensembles") return "Je n'arrive pas à lire un intervalle (exemples d'écritures : [−2 ; 3], ]1 ; 4], [0;5[). Cela ne compte pas comme une tentative.";
-  if (phase === "pente") return "Je n'arrive pas à lire une pente (exemples d'écritures : 3/2, −2, 0,5). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire une coordonnée (exemples d'écritures : 3, −2). Cela ne compte pas comme une tentative.";
+  if (phase === "ensembles") return "Borne non reconnue : écris chaque borne comme un nombre, par exemple −2, 3/2 ou 0,5. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "pente") return "Pente non reconnue : écris un nombre, par exemple 3/2, −2 ou 0,5. Cette saisie ne compte pas comme une tentative.";
+  return "Coordonnée non reconnue : écris un nombre, par exemple 3 ou −2. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(_e: E, phase: PhaseGrapheReciproque): AideEcran {

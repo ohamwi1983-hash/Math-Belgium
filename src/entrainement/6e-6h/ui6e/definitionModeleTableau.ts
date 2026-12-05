@@ -24,4 +24,8 @@ export const DEFINITION_MODELE_TABLEAU: DefinitionEcrans<ExerciceModeleTableau, 
   recap,
   explicationChoix: (e) => explicationChoix(e),
   correction: correctionDetailleeModeleTableau,
+  // Socle 5e (lot 3 de la saisie) : comportement de l'ancienne copie 6e gardé (deux niveaux d'aide sur un choix fermé,
+  // message ciblé affiché avec la réponse révélée d'un choix faux).
+  aidesChoixDeuxNiveaux: true,
+  piegeChoixRevele: true,
 };

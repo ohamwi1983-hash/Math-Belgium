@@ -101,21 +101,21 @@ export function champs(e: E, phase: PhaseDiscussion): ChampEcran[] {
   const a = pointL(e);
   switch (phase) {
     case "critique":
-      return [{ label: "valeur critique r₀", labelLatex: "r_0=", placeholder: "ex : 4/3" }];
+      return [{ label: "valeur critique r₀", labelLatex: "r_0=", placeholder: "ex : 13/7" }];
     case "casCritique":
-      return [{ label: "limite pour r = r₀", labelLatex: `${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } }];
+      return [{ label: "limite pour r = r₀", labelLatex: `${limFL(e)}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } }];
     case "plusGrand":
     case "plusPetit":
       return [
-        { label: `limite à gauche de ${a}`, labelLatex: `${limFL(e, "^{-}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
-        { label: `limite à droite de ${a}`, labelLatex: `${limFL(e, "^{+}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: `limite à gauche de ${a}`, labelLatex: `${limFL(e, "^{-}")}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
+        { label: `limite à droite de ${a}`, labelLatex: `${limFL(e, "^{+}")}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
       ];
     case "casFI":
       return [{ label: "limite en fonction de r", labelLatex: `${limFL(e)}=`, placeholder: "ex : −7/r" }];
     case "autres":
       return [
-        { label: "limite pour r = 0", labelLatex: `\\text{pour } r=0 :\\ ${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
-        { label: "limite pour l'autre signe de r", labelLatex: `\\text{pour } ${autreSigneL(e as ExerciceRacine)} :\\ ${limFL(e)}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite pour r = 0", labelLatex: `\\text{pour } r=0 :\\ ${limFL(e)}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
+        { label: "limite pour l'autre signe de r", labelLatex: `\\text{pour } ${autreSigneL(e as ExerciceRacine)} :\\ ${limFL(e)}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
       ];
     default:
       return [];

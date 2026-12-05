@@ -1,4 +1,5 @@
 import type { AideEcran, ChampEcran, DefinitionEcrans, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import type { BrancheLO, ExerciceLO, PhaseLO } from "../core6e/hyperboleLoran";
 import { deltaT, intersectionsRoute, PHASES_LO, positions } from "../core6e/hyperboleLoran";
 import type { Pt } from "./outilsConiquesLotH2";
@@ -74,7 +75,7 @@ export function consigne(_e: E, p: PhaseLO): Frag[] {
 export function champs(_e: E, p: PhaseLO): ChampEcran[] {
   if (p === "difference") return [{ label: "Différence des distances", labelLatex: "|PA-PB|=", unite: "km", placeholder: "valeur" }];
   if (p === "equation") return [{ label: "Équation de l'hyperbole", placeholder: "équation en x et y" }];
-  return [{ label: "Positions possibles", placeholder: "(… ; …) ; (… ; …)" }];
+  return [{ label: "Positions possibles", placeholder: "(… ; …)", saisie: listePoints() }];
 }
 
 export function optionsBranche(): OptionEcran[] {

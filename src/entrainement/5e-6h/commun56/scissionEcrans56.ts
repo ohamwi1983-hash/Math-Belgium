@@ -63,12 +63,19 @@ function couperReponse(f: Frag[]): Frag[][] {
  * est jugé par le statut de SON champ (la définition d'origine juge champ par champ), avec le message ciblé de son
  * champ ; aides et corrigé de la phase d'origine. Le papier garde la définition d'origine.
  */
-export function scinderDefinition<E, P extends string>(def: DefinitionEcrans<E, P>, libelleChamp: (e: E, p: P, i: number) => string, textes?: TextesEcranScinde<E, P>): DefinitionEcrans<E, string> {
+export function scinderDefinition<E, P extends string>(
+  def: DefinitionEcrans<E, P>,
+  libelleChamp: (e: E, p: P, i: number) => string,
+  textes?: TextesEcranScinde<E, P>,
+  /** Phases à scinder (lot 3 de la saisie : 5gen54, 5gen57 — les deux candidats φ₁, φ₂ « dans n'importe quel ordre »
+   * restent sur un écran) ; absent : toutes les phases à plusieurs champs (comportement d'origine). */
+  phasesAScinder?: readonly P[],
+): DefinitionEcrans<E, string> {
   const champsDe = (e: E, p: P) => {
     const m = def.mode(e, p);
     return m.type === "champs" ? m.champs : [];
   };
-  const nombre = (e: E, p: P) => (def.estChoix(e, p) ? 1 : Math.max(1, champsDe(e, p).length));
+  const nombre = (e: E, p: P) => (def.estChoix(e, p) || (phasesAScinder !== undefined && !phasesAScinder.includes(p)) ? 1 : Math.max(1, champsDe(e, p).length));
   const orig = (q: string) => decoderPhaseScindee(q) as { phase: P; champ: number | null };
   /** Valeurs complètes pour la définition d'origine : la saisie à la place du champ i, les autres vides. */
   const versOrigine = (e: E, q: string, v: string[]) => {

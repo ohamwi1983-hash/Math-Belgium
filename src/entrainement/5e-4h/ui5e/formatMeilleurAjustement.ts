@@ -168,28 +168,28 @@ export function consigne(e: E, p: PhaseMeilleur): Frag[] {
 export function champs(e: E, p: PhaseMeilleur): ChampEcran[] {
   switch (p) {
     case "ecart":
-      return [{ label: "écart", labelLatex: "y-(ax+b)=", placeholder: "ex. : −0,7" }];
+      return [{ label: "écart", labelLatex: "y-(ax+b)=", placeholder: "ex : −137,5" }];
     case "pointMoyen":
       return [
-        { label: "x̄", labelLatex: "\\bar{x}=", placeholder: "ex. : 5,5" },
-        { label: "ȳ", labelLatex: "\\bar{y}=", placeholder: "ex. : 11,25" },
+        { label: "x̄", labelLatex: "\\bar{x}=", placeholder: "ex : 1 037,5" },
+        { label: "ȳ", labelLatex: "\\bar{y}=", placeholder: "ex : 1 037,5" },
       ];
     case "somme1":
-      return [{ label: "S₁", labelLatex: "S_1=", placeholder: "ex. : 4,86" }];
+      return [{ label: "S₁", labelLatex: "S_1=", placeholder: "ex : 1 037,5" }];
     case "somme2":
-      return [{ label: "S₂", labelLatex: "S_2=", placeholder: "ex. : 4,86" }];
+      return [{ label: "S₂", labelLatex: "S_2=", placeholder: "ex : 1 037,5" }];
     case "correlations":
       return [
-        { label: "r avec les huit points", labelLatex: "r_{\\text{tous}}=", placeholder: "ex. : 0,812" },
-        { label: "r sans le point aberrant", labelLatex: "r_{\\text{sans}}=", placeholder: "ex. : 0,975" },
+        { label: "r avec les huit points", labelLatex: "r_{\\text{tous}}=", placeholder: "ex : 0,013" },
+        { label: "r sans le point aberrant", labelLatex: "r_{\\text{sans}}=", placeholder: "ex : 0,013" },
       ];
     case "droite":
       return [
-        { label: "a", labelLatex: "a=", placeholder: "ex. : 9,84" },
-        { label: "b", labelLatex: "b=", placeholder: "ex. : 215,3" },
+        { label: "a", labelLatex: "a=", placeholder: "ex : 1 037,5" },
+        { label: "b", labelLatex: "b=", placeholder: "ex : 1 037,5" },
       ];
     case "prevision":
-      return [{ label: "prévision", labelLatex: "y\\approx", unite: contexteAberrant(e).unite || undefined, placeholder: "ex. : 640" }];
+      return [{ label: "prévision", labelLatex: "y\\approx", unite: contexteAberrant(e).unite || undefined, placeholder: "ex : 1 037,5" }];
     default:
       return [];
   }
@@ -276,7 +276,7 @@ export function aide2(e: E, p: PhaseMeilleur): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, _p: PhaseMeilleur): string {
-  return "Nombre non reconnu : écris un nombre décimal comme 4,86 ou −0,7 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre décimal, par exemple 4,86 ou −0,7 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 export function reponse(e: E, p: PhaseMeilleur): Frag[] {

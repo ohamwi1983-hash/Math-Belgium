@@ -5638,3 +5638,22 @@ concerné** : seul l'écran change ; tout ce que lit l'adaptateur (`consigne`, r
   un défaut réel corrigé (56gen23 à 1 280 px : la racine KaTeX d'une option débordait sur l'option voisine,
   `overflow: hidden` sur les options) puis 180 parcours sans défaut ; écrans copiés hors socle (56gen4, 7, 9, 10, 33, 35, 40 ; 5gen50–52) :
   156 ouvertures sans défaut.
+
+## 5e (4h) et 6e (6h) — Saisie, lot 3 : générateurs agents (05/12/2026)
+
+Règle : `.claude/rules/saisie-reponses.md` (Historique, « lot 3 fait »). **Le papier n'est pas concerné** : seul l'écran change
+(définitions d'ÉCRAN, `consigneEcran`, placeholders, messages, modes de saisie) ; l'adaptateur lit les mêmes fonctions.
+
+- **Socle** : 6gen144–147 et 6gen152–155 passent sur `AppEcransTrigo` (`ui6e/ecransExp.types.ts` réexporte le contrat du
+  socle) ; copie `AppEcransExp` / `EtapeEcransExp` / `sessionEcransExp` retirée.
+- **Définitions d'ÉCRAN** (le papier lit la définition d'origine ou les `format….ts`) : 5gen54 `DEFINITION_PHI_HORS_EXTREMUM_ECRAN`,
+  5gen57 `DEFINITION_RELEVES_SINUSOIDE_ECRAN`, 56gen38 / 56gen41 `…_ECRAN` (A, b, ω sur trois écrans) ; 5gen74
+  `DEFINITION_GRAPHIQUE_DERIVEE_ECRAN` (un ensemble construit par écran, listes d'abscisses) ; 6gen154 (domaine, image construits) ;
+  `avecEnsemblesConstruits` (6gen144, 152, 157, 158, 159) et définitions de 5gen58, 5gen59, 5gen62 (+ copie 5e (6h)), 56gen74.
+- **Mesuré** : `?code=` + sorties de l'adaptateur de 426 générateurs (5gen, 56gen, 6gen et gen de 4e ; 32 868 tirages, toutes
+  variantes) identiques à la base 4637226 ; collecteur (153 applis du socle, 200 tirages, ≈ 98 000 écrans, mêmes graines) : aucun
+  écran juste avant et faux après, illisible toujours refusé (70 527 / 70 527), ensembles construits justes 4 213 / 4 213 (base :
+  419 réponses attendues non reconstruites par l'outil sur les anciens écrans tapés), exemples des placeholders jamais jugés justes
+  dans les générateurs 5gen / 6gen touchés ; `npm run build` passe (28 pages pré-rendues) ; Playwright (builds de test base / lot 3,
+  iPhone 13 clair + 1 280 px sombre, 24 écrans cibles atteints en épuisant les écrans précédents + 6 modèles du professeur) : 0 erreur
+  console, 0 débordement horizontal. Captures : `scratchpad/saisie-lot3/captures/`.

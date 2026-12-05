@@ -106,12 +106,12 @@ export function optionsSigne(e: E): OptionEcran[] {
 export function champs(e: E, p: PhaseOptimisationDistance): ChampEcran[] {
   const m = modele(e);
   const N = m.nomL;
-  if (p === "modele") return [{ label: `${m.nomT}(x)`, labelLatex: `${N}(x)=`, placeholder: e.variante === "sauveteur" ? "ex. : x/5 + racine((40 − x)^2 + 9^2)/2" : "ex. : (x − 1)^2 + 2x", apercu: true }];
-  if (p === "derivee") return [{ label: `${m.nomT}′(x)`, labelLatex: `${N}'(x)=`, placeholder: "expression en x", apercu: true }];
-  if (p === "critique") return [{ label: "x₀", labelLatex: "x_0=", placeholder: "ex. : 5/2 ou √3", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) }];
+  if (p === "modele") return [{ label: `${m.nomT}(x)`, labelLatex: `${N}(x)=`, placeholder: e.variante === "sauveteur" ? "ex : x/5 + racine((40 − x)^2 + 9^2)/2" : "ex : (x − 1)^2 + 2x", apercu: true }];
+  if (p === "derivee") return [{ label: `${m.nomT}′(x)`, labelLatex: `${N}'(x)=`, placeholder: "ex : 1 − 13/x^2", apercu: true }];
+  if (p === "critique") return [{ label: "x₀", labelLatex: "x_0=", placeholder: "ex : 13/7 ou √11 (ou sqrt(11))", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) }];
   return [
-    { label: "Valeur de x", labelLatex: m.labelX, placeholder: "ex. : 3", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) },
-    { label: "Valeur minimale", labelLatex: m.labelVal, placeholder: m.valExacte ? "valeur exacte, ex. : 2√3" : "ex. : 24,6", aideSaisie: m.valExacte ? aideSaisie({ racine: true }) : undefined, ...(m.uniteVal ? { unite: m.uniteVal } : {}) },
+    { label: "Valeur de x", labelLatex: m.labelX, placeholder: "ex : 13/7", aideSaisie: aideSaisie({ racine: true }), ...(m.uniteX ? { unite: m.uniteX } : {}) },
+    { label: "Valeur minimale", labelLatex: m.labelVal, placeholder: m.valExacte ? "ex : 7√11 ou 7sqrt(11)" : "ex : 71,3", aideSaisie: m.valExacte ? aideSaisie({ racine: true }) : undefined, ...(m.uniteVal ? { unite: m.uniteVal } : {}) },
   ];
 }
 
@@ -137,8 +137,8 @@ export function reponse(e: E, p: PhaseOptimisationDistance): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseOptimisationDistance): string {
-  if (p === "modele" || p === "derivee") return "Expression non reconnue : écris-la avec x, par exemple (x − 3)^2 + 2x ou racine(x^2 + 9). Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre (5, −1/2, 2,4) ou une racine (2√3). Cette saisie ne compte pas comme une tentative.";
+  if (p === "modele" || p === "derivee") return "Expression non reconnue : écris une expression en x, par exemple (x − 3)^2 + 2x ou racine(x^2 + 9). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 5, −1/2, 2,4 ou 2√3 (« sqrt(3) » est accepté). Cette saisie ne compte pas comme une tentative.";
 }
 
 export const MESSAGE_APPROCHEE = "C'est une valeur approchée : donne la valeur exacte (fraction ou racine, par exemple √7/2). Cette saisie ne compte pas comme une tentative.";

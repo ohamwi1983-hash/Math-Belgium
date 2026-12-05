@@ -61,11 +61,11 @@ export function champs(e: E, p: P): ChampEcran[] {
   if (p === "z")
     return e.variante === "systeme"
       ? [
-          { label: "z₁", labelLatex: "z_1=", placeholder: "au centième" },
-          { label: "z₂", labelLatex: "z_2=", placeholder: "au centième" },
+          { label: "z₁", labelLatex: "z_1=", placeholder: "ex : 3,71" },
+          { label: "z₂", labelLatex: "z_2=", placeholder: "ex : 3,71" },
         ]
-      : [{ label: "z", labelLatex: "z=", placeholder: "au centième" }];
-  return [{ label: p === "sigma" ? "Écart-type σ" : "Moyenne μ", labelLatex: p === "sigma" ? "\\sigma=" : "\\mu=", placeholder: "au dixième", unite: ctx(e).unite }];
+      : [{ label: "z", labelLatex: "z=", placeholder: "ex : 3,71" }];
+  return [{ label: p === "sigma" ? "Écart-type σ" : "Moyenne μ", labelLatex: p === "sigma" ? "\\sigma=" : "\\mu=", placeholder: "ex : 1 037,3", unite: ctx(e).unite }];
 }
 
 export function reponse(e: E, p: P): Frag[] {

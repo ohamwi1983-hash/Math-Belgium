@@ -246,20 +246,20 @@ export function champsEcran(e: ExerciceSommeInfinie, phase: PhaseSommeInfinie): 
   const u = unite(e);
   switch (phase) {
     case "premierTerme":
-      return [{ label: "u1", labelLatex: "u_1=", placeholder: u ? `valeur en ${u}` : "ex. 0,05 ou 5/100" }];
+      return [{ label: "u1", labelLatex: "u_1=", placeholder: "ex : 0,05 ou 5/100" }];
     case "raison":
-      return [{ label: "q", labelLatex: "q=", placeholder: "ex. 1/10 ou 0,1" }];
+      return [{ label: "q", labelLatex: "q=", placeholder: "ex : 1/10 ou 0,1" }];
     case "sommeInfinie":
-      return [{ label: "S∞", labelLatex: "S_\\infty=", placeholder: u ? `valeur exacte en ${u}` : "valeur exacte (fraction)" }];
+      return [{ label: "S∞", labelLatex: "S_\\infty=", placeholder: "ex : 49/9" }];
     case "reponse":
       switch (e.variante) {
         case "periodique":
-          return [{ label: "x", labelLatex: "x=", placeholder: "fraction irréductible" }];
+          return [{ label: "x", labelLatex: "x=", placeholder: "ex : 41/333" }];
         case "rebonds":
         case "zenon":
-          return [{ label: `Distance (${u})`, placeholder: `distance en ${u}` }];
+          return [{ label: `Distance (${u})`, placeholder: "ex : 12,5" }];
         case "figures":
-          return [{ label: "Aire non coloriée (cm²)", placeholder: "aire en cm²" }];
+          return [{ label: "Aire non coloriée (cm²)", placeholder: "ex : 12,5" }];
       }
   }
 }

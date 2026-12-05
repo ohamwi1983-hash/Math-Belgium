@@ -146,19 +146,19 @@ export function verifierEcran(e: ExerciceTroisTermes, phase: PhaseTroisTermes, v
 
 /** Message d'une saisie non lue (aucune tentative décomptée). */
 export function messageIllisible(phase: PhaseTroisTermes): string {
-  if (phase === "equation") return "Expression non reconnue — écris une expression en x, par exemple 2x² − 3x + 1 ; aucune tentative n'a été comptée.";
-  return "Écriture non reconnue — écris un nombre (fraction comme 3/4 acceptée) ; aucune tentative n'a été comptée.";
+  if (phase === "equation") return "Expression non reconnue : écris une expression en x, par exemple 2x² − 3x + 1. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 2,5 ou 3/4. Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Écriture refusée SANS consommer de tentative (forme demandée non respectée), ou `null`. */
 export function refusFormat(e: ExerciceTroisTermes, phase: PhaseTroisTermes, valeurs: string[]): string | null {
   if (phase !== "equation") return null;
   const texte = valeurs[0] ?? "";
-  if (estSolutionDirecte(texte, "x")) return "Écris l'équation réduite, pas directement la valeur de x : tu la calculeras à l'écran suivant ; aucune tentative n'a été comptée.";
+  if (estSolutionDirecte(texte, "x")) return "Écris l'équation réduite, pas directement la valeur de x : tu la calculeras à l'écran suivant. Cette saisie ne compte pas comme une tentative.";
   const lecture = lireEquation(texte);
-  if (lecture.statut === "second-membre") return "Ramène tous les termes dans le membre de gauche : l'équation doit avoir la forme … = 0 ; aucune tentative n'a été comptée.";
+  if (lecture.statut === "second-membre") return "Ramène tous les termes dans le membre de gauche : l'équation doit avoir la forme … = 0. Cette saisie ne compte pas comme une tentative.";
   if (lecture.statut === "poly" && proportionnel(lecture.poly, equationBrute(e)) && !estReduite(texte)) {
-    return "Ton équation est juste mais pas encore réduite : développe (plus de parenthèses) et regroupe les termes semblables ; aucune tentative n'a été comptée.";
+    return "Ton équation est juste mais pas encore réduite : développe (plus de parenthèses) et regroupe les termes semblables. Cette saisie ne compte pas comme une tentative.";
   }
   return null;
 }

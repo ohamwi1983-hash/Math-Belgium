@@ -138,10 +138,10 @@ const avecPi = (e: E) => e.variante !== "segment" && e.variante !== "rendezVous"
 
 export function champs(e: E, p: P): ChampEcran[] {
   const aide = avecPi(e) && p !== "rayon" ? AIDE_PI : undefined;
-  if (p === "proba") return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex. : 3/8 ou π/6", aideSaisie: aide }];
-  if (p === "rayon") return [{ label: "Rayon r", labelLatex: "r=", unite: "cm", placeholder: "ex. : 4" }];
-  if (e.variante === "segment") return [{ label: libelle(e, p), labelLatex: "\\ell=", unite: "cm", placeholder: "ex. : 7" }];
-  return [{ label: libelle(e, p), labelLatex: "\\mathcal{A}=", unite: e.variante === "rendezVous" ? "min²" : "cm²", placeholder: avecPi(e) ? "ex. : 36π" : "ex. : 900", aideSaisie: aide }];
+  if (p === "proba") return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 7/137 ou π/13 (ou pi/13)", aideSaisie: aide }];
+  if (p === "rayon") return [{ label: "Rayon r", labelLatex: "r=", unite: "cm", placeholder: "ex : 2,5" }];
+  if (e.variante === "segment") return [{ label: libelle(e, p), labelLatex: "\\ell=", unite: "cm", placeholder: "ex : 2,5" }];
+  return [{ label: libelle(e, p), labelLatex: "\\mathcal{A}=", unite: e.variante === "rendezVous" ? "min²" : "cm²", placeholder: avecPi(e) ? "ex : 37π ou 37pi" : "ex : 1 037", aideSaisie: aide }];
 }
 
 /** Réponse attendue de l'écran (LaTeX). */

@@ -39,7 +39,7 @@ export function optionsErreur(e: E): OptionEcran[] {
 }
 
 export function champs(e: E): ChampEcran[] {
-  return [{ label: "Probabilité cherchée", labelLatex: "P=", placeholder: copie(e).decimal ? "ex. : 0,25" : "ex. : 3/8" }];
+  return [{ label: "Probabilité cherchée", labelLatex: "P=", placeholder: copie(e).decimal ? "ex : 0,0511" : "ex : 7/137" }];
 }
 
 export function reponse(e: E, p: PhaseDetectiveProba): Frag[] {

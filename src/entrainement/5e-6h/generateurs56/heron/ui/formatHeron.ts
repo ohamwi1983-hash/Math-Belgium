@@ -129,31 +129,31 @@ export function champs(e: E, phase: PhaseHeron): ChampEcran[] {
     switch (phase) {
       case "rect2":
         return [
-          { label: "longueur a₂", labelLatex: "a_2=", placeholder: "ex : 5,5" },
-          { label: "largeur", labelLatex: `\\dfrac{${e.A}}{a_2}=`, placeholder: "ex : 3,2727" },
+          { label: "longueur a₂", labelLatex: "a_2=", placeholder: "ex : 1 037,5" },
+          { label: "largeur", labelLatex: `\\dfrac{${e.A}}{a_2}=`, placeholder: "ex : 1 037,3" },
         ];
       case "encadrement":
         return [
-          { label: "minorant", labelLatex: "\\text{minorant}=", placeholder: "ex : 4,1036" },
-          { label: "majorant", labelLatex: "\\text{majorant}=", placeholder: "ex : 4,3864" },
+          { label: "minorant", labelLatex: "\\text{minorant}=", placeholder: "ex : 37,0135" },
+          { label: "majorant", labelLatex: "\\text{majorant}=", placeholder: "ex : 37,0137" },
         ];
       case "etapes":
-        return [{ label: "numéro du rectangle", labelLatex: "n=", placeholder: "ex : 6" }];
+        return [{ label: "numéro du rectangle", labelLatex: "n=", placeholder: "ex : 37" }];
       default:
-        return [{ label: `valeur approchée de √${e.A}`, labelLatex: `${racineL(e)}\\approx`, placeholder: "ex : 4,2426" }];
+        return [{ label: `valeur approchée de √${e.A}`, labelLatex: `${racineL(e)}\\approx`, placeholder: "ex : 37,0135" }];
     }
   }
   switch (phase) {
     case "carre1":
     case "carre2":
       return [
-        { label: "u", labelLatex: "u=", placeholder: "ex : 4" },
-        { label: "v", labelLatex: "v=", placeholder: "ex : 2" },
+        { label: "u", labelLatex: "u=", placeholder: "ex : 37" },
+        { label: "v", labelLatex: "v=", placeholder: "ex : 13" },
       ];
     case "fraction":
-      return [{ label: `fraction proche de √${e.P}`, labelLatex: `\\sqrt{${e.P}}\\approx`, placeholder: "ex : 17/12" }];
+      return [{ label: `fraction proche de √${e.P}`, labelLatex: `\\sqrt{${e.P}}\\approx`, placeholder: "ex : 137/97" }];
     default:
-      return [{ label: "écart", labelLatex: "\\text{écart}\\approx", placeholder: "ex : 2,5*10^-3" }];
+      return [{ label: "écart", labelLatex: "\\text{écart}\\approx", placeholder: "ex : 7,1*10^-9" }];
   }
 }
 

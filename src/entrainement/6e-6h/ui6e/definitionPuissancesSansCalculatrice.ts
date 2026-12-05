@@ -23,4 +23,8 @@ export const DEFINITION_PUISSANCES: DefinitionEcrans<ExercicePuissances, PhasePu
   recap,
   explicationChoix,
   correction: correctionDetailleePuissances,
+  // Socle 5e (lot 3 de la saisie) : comportement de l'ancienne copie 6e gardé (deux niveaux d'aide sur un choix fermé,
+  // message ciblé affiché avec la réponse révélée d'un choix faux).
+  aidesChoixDeuxNiveaux: true,
+  piegeChoixRevele: true,
 };

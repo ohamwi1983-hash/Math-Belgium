@@ -111,24 +111,24 @@ export function options(e: E, p: P): OptionEcran[] {
 export function champs(e: E, p: P): ChampEcran[] {
   if (p === "parametres")
     return [
-      { label: "Espérance μ", labelLatex: "\\mu=", placeholder: "nombre" },
-      { label: "Écart-type σ", labelLatex: "\\sigma=", placeholder: "au centième" },
+      { label: "Espérance μ", labelLatex: "\\mu=", placeholder: "ex : 1 037,3" },
+      { label: "Écart-type σ", labelLatex: "\\sigma=", placeholder: "ex : 37,13" },
     ];
   if (p === "bornes")
     return deuxBornes(e)
       ? [
-          { label: "Borne corrigée b₁", labelLatex: "b_1=", placeholder: "nombre" },
-          { label: "Borne corrigée b₂", labelLatex: "b_2=", placeholder: "nombre" },
+          { label: "Borne corrigée b₁", labelLatex: "b_1=", placeholder: "ex : 37,2" },
+          { label: "Borne corrigée b₂", labelLatex: "b_2=", placeholder: "ex : 37,2" },
         ]
-      : [{ label: "Borne corrigée b", labelLatex: "b=", placeholder: "nombre" }];
+      : [{ label: "Borne corrigée b", labelLatex: "b=", placeholder: "ex : 37,2" }];
   if (p === "z")
     return deuxBornes(e)
       ? [
-          { label: "z₁", labelLatex: "z_1=", placeholder: "au centième" },
-          { label: "z₂", labelLatex: "z_2=", placeholder: "au centième" },
+          { label: "z₁", labelLatex: "z_1=", placeholder: "ex : 3,71" },
+          { label: "z₂", labelLatex: "z_2=", placeholder: "ex : 3,71" },
         ]
-      : [{ label: "z", labelLatex: "z=", placeholder: "au centième" }];
-  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "quatre décimales" }];
+      : [{ label: "z", labelLatex: "z=", placeholder: "ex : 3,71" }];
+  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 0,0137" }];
 }
 
 /** σ en LaTeX : exacte si entière ou décimale courte, sinon « \sqrt{24}\approx 4{,}90 ». */

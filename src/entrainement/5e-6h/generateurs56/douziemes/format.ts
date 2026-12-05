@@ -88,12 +88,12 @@ export function champs(_e: E, phase: PhaseDouziemes): ChampEcran[] {
     case "duree":
       return [
         { label: "durée de la marée", labelLatex: "\\text{durée}=", unite: "min", placeholder: "ex : 391 ou 6 h 31" },
-        { label: "heure-marée", labelLatex: "\\text{heure-marée}=", unite: "min", placeholder: "ex : 62" },
+        { label: "heure-marée", labelLatex: "\\text{heure-marée}=", unite: "min", placeholder: "ex : 137" },
       ];
     case "marnage":
       return [
-        { label: "marnage", labelLatex: "\\text{marnage}=", unite: "m", placeholder: "ex : 9,12" },
-        { label: "fraction du marnage", labelLatex: "\\text{fraction}=", placeholder: "ex : 3/12" },
+        { label: "marnage", labelLatex: "\\text{marnage}=", unite: "m", placeholder: "ex : 13,77" },
+        { label: "fraction du marnage", labelLatex: "\\text{fraction}=", placeholder: "ex : 13/17" },
       ];
     case "hauteur":
       return [

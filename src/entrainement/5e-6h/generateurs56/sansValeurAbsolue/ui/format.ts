@@ -64,11 +64,11 @@ export function mode(_e: E, p: P): ModeEcran {
     return {
       type: "champs",
       champs: [
-        { label: "Plus petit zéro", labelLatex: "z_1=", placeholder: "ex : −3/2" },
-        { label: "Plus grand zéro", labelLatex: "z_2=", placeholder: "ex : 1" },
+        { label: "Plus petit zéro", labelLatex: "z_1=", placeholder: "ex : −17/3" },
+        { label: "Plus grand zéro", labelLatex: "z_2=", placeholder: "ex : 17/3" },
       ],
     };
-  return { type: "champs", champs: [{ label: "Expression de f(x) sur cet intervalle", labelLatex: `f(x)=`, placeholder: "ex : −3x − 2", apercu: true }] };
+  return { type: "champs", champs: [{ label: "Expression de f(x) sur cet intervalle", labelLatex: `f(x)=`, placeholder: "ex : −13x + 7", apercu: true }] };
 }
 
 /** Valeur test entière (ou demi-entière) dans l'intervalle i. */

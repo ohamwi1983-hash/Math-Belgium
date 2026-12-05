@@ -130,17 +130,17 @@ export function consigne(e: E, p: PhasePointMoyen): Frag[] {
 export function champs(e: E, p: PhasePointMoyen): ChampEcran[] {
   if (p === "g")
     return [
-      { label: "x̄ =", labelLatex: "\\bar{x}=", placeholder: "ex. : 4,25" },
-      { label: "ȳ =", labelLatex: "\\bar{y}=", placeholder: "ex. : 12,5" },
+      { label: "x̄ =", labelLatex: "\\bar{x}=", placeholder: "ex : 1 037,5" },
+      { label: "ȳ =", labelLatex: "\\bar{y}=", placeholder: "ex : 1 037,5" },
     ];
-  if (p === "somme") return [{ label: `Somme des ${e.manquants[0]!.coord}ᵢ =`, labelLatex: `\\sum ${e.manquants[0]!.coord}_i=`, placeholder: "ex. : 37,7" }];
-  if (p === "valeur") return [{ label: "Valeur effacée", labelLatex: `${xi(e.manquants[0]!)}=`, placeholder: "ex. : 6,1" }];
-  if (p === "xManquant") return [{ label: "Abscisse effacée", labelLatex: `${xi(manquantDe(e, "x")!)}=`, placeholder: "ex. : 6,1" }];
-  if (p === "yManquant") return [{ label: "Ordonnée effacée", labelLatex: `${xi(manquantDe(e, "y")!)}=`, placeholder: "ex. : 15,2" }];
-  if (p === "pente") return [{ label: "a =", labelLatex: "a=", placeholder: "ex. : 0,75" }];
-  if (p === "equation") return [{ label: "Équation", labelLatex: "\\text{Droite de Mayer : }", placeholder: "ex. : y = 0,75x + 2,1" }];
-  if (p === "prevY") return [{ label: "y =", labelLatex: "y=", placeholder: "ex. : 8,35" }];
-  return [{ label: "x ≈", labelLatex: "x\\approx", placeholder: "ex. : 6,47" }];
+  if (p === "somme") return [{ label: `Somme des ${e.manquants[0]!.coord}ᵢ =`, labelLatex: `\\sum ${e.manquants[0]!.coord}_i=`, placeholder: "ex : 1 037,5" }];
+  if (p === "valeur") return [{ label: "Valeur effacée", labelLatex: `${xi(e.manquants[0]!)}=`, placeholder: "ex : 1 037,5" }];
+  if (p === "xManquant") return [{ label: "Abscisse effacée", labelLatex: `${xi(manquantDe(e, "x")!)}=`, placeholder: "ex : 1 037,5" }];
+  if (p === "yManquant") return [{ label: "Ordonnée effacée", labelLatex: `${xi(manquantDe(e, "y")!)}=`, placeholder: "ex : 1 037,5" }];
+  if (p === "pente") return [{ label: "a =", labelLatex: "a=", placeholder: "ex : −137,5" }];
+  if (p === "equation") return [{ label: "Équation", labelLatex: "\\text{Droite de Mayer : }", placeholder: "ex : y = −137,5x + 1 037,5" }];
+  if (p === "prevY") return [{ label: "y =", labelLatex: "y=", placeholder: "ex : 1 037,5" }];
+  return [{ label: "x ≈", labelLatex: "x\\approx", placeholder: "ex : 1 037,5" }];
 }
 
 export function aide1(e: E, p: PhasePointMoyen): AideEcran {
@@ -194,8 +194,8 @@ export function reponse(e: E, p: PhasePointMoyen): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhasePointMoyen): string {
-  if (p === "equation") return "Équation non reconnue : écris-la sous la forme y = ax + b, par exemple y = 0,75x + 2,1. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre décimal avec une virgule (par exemple 6,25) ou une fraction. Cette saisie ne compte pas comme une tentative.";
+  if (p === "equation") return "Équation non reconnue : écris l'équation sous la forme y = ax + b, par exemple y = 0,75x + 2,1. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 6,25 ou 7/13 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Coordonnées « (3\,;4) » d'un point (rappel du corrigé). */

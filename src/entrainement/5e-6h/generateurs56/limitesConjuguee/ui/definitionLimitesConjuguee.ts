@@ -20,7 +20,7 @@ function champsTransformer(e: ExerciceConjuguee): ChampEcran[] {
   if (e.sous === "E1") return [{ label: "Facteur devant la racine", placeholder: "ex : 2x", apercu: true }];
   if (e.sous === "G")
     return [
-      { label: "Conjuguée du numérateur", placeholder: "ex : √(x + 7) + 2 ou sqrt(x + 7) + 2", apercu: true, aideSaisie: AIDE_SAISIE_EXPR },
+      { label: "Conjuguée du numérateur", placeholder: "ex : √(x + 13) + 7 ou sqrt(x + 13) + 7", apercu: true, aideSaisie: AIDE_SAISIE_EXPR },
       { label: "Conjuguée du dénominateur", placeholder: "ex : √(x − 1) + 5 ou sqrt(x − 1) + 5", apercu: true },
     ];
   return [

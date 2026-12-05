@@ -6,8 +6,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ExerciceRelevesSinusoide } from "./generateurs56/relevesSinusoide/core/relevesSinusoide";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen41Libre, genererExerciceRelevesSinusoide } from "./generateurs56/relevesSinusoide";
 import type { IdVarianteReleves } from "./generateurs56/relevesSinusoide";
-import { DEFINITION_RELEVES_SINUSOIDE } from "./generateurs56/relevesSinusoide/ui/definitionRelevesSinusoide";
-import type { PhaseReleves } from "./generateurs56/relevesSinusoide/ui/formatRelevesSinusoide";
+import { DEFINITION_RELEVES_SINUSOIDE_ECRAN } from "./generateurs56/relevesSinusoide/ui/definitionRelevesSinusoide";
 
 /**
  * `56gen41` — « Modéliser des relevés réels par une sinusoïde » (5e (6h), « Fonctions trigonométriques », point
@@ -25,12 +24,12 @@ function premierExercice(): ExerciceRelevesSinusoide {
 
 export function App56gen41() {
   const [premier] = useState(premierExercice);
-  const config: ConfigAppEcrans<ExerciceRelevesSinusoide, PhaseReleves> = {
+  const config: ConfigAppEcrans<ExerciceRelevesSinusoide, string> = {
     id: "56gen41",
     titre: "Modéliser des relevés réels par une sinusoïde",
     eyebrow: "5e (6h) — Entraînement",
     sousTitre: "Fonctions trigonométriques",
-    definition: DEFINITION_RELEVES_SINUSOIDE,
+    definition: DEFINITION_RELEVES_SINUSOIDE_ECRAN,
     catalogue: CATALOGUE_VARIANTES,
     genererLibre: genererExercice56gen41Libre,
     genererVariante: VARIANTE,

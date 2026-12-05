@@ -134,7 +134,7 @@ export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
   if (estDeuxAV(e) && p === "horiz") return [{ label: "k", labelLatex: "k=", placeholder: "ex : 7" }];
   if (p === "av") return [ob ? { label: "r", labelLatex: "r=", placeholder: "ex : 9" } : { label: "d", labelLatex: "d=", placeholder: "ex : 9" }];
   if (p === "horiz") return ob ? [{ label: "m", labelLatex: "m=", placeholder: "ex : 7" }, { label: "p", labelLatex: "p=", placeholder: "ex : −8" }] : [{ label: "a", labelLatex: "a=", placeholder: "ex : 7" }];
-  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex : 15" }];
+  if (p === "point") return [{ label: inconnuePoint(e), labelLatex: `${inconnuePoint(e)}=`, placeholder: "ex : 2,5" }];
   if (p === "fonction") return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: ob ? "ex : 3x − 2 + 5/(x + 4)" : "ex : (3x − 2)/(x + 4)", apercu: true }];
   return [{ label: "Limite à droite", labelLatex: `${limL(pointC(e.d.p, "+"))}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } }];
 }

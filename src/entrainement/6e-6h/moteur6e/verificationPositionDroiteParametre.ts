@@ -17,8 +17,8 @@ type E = ExercicePD;
 
 export function messageIllisible(_e: E, p: PhasePD): string {
   if (p === "equation") return "Équation non reconnue : écris une égalité en x et k seulement (y est remplacé), par exemple 25x² + 18kx + 9k² − 144 = 0. Cette saisie ne compte pas comme une tentative.";
-  if (p === "condition") return "Valeurs non reconnues : écris par exemple k = ±5, 3 ; −3, 3/2, ou « aucune ». Cette saisie ne compte pas comme une tentative.";
-  return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (3 ; 0) ; (0 ; 4), ou « aucun ». Cette saisie ne compte pas comme une tentative.";
+  if (p === "condition") return "Valeur non reconnue : écris une valeur de k par champ, par exemple 5, −3 ou 3/2. Cette saisie ne compte pas comme une tentative.";
+  return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (3 ; 0) ou (0 ; 4). Cette saisie ne compte pas comme une tentative.";
 }
 
 export function approchee(e: E, p: PhasePD, valeurs: string[]): string | null {

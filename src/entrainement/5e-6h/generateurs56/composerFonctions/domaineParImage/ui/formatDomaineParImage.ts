@@ -1,7 +1,7 @@
 // Copie 5e (6h) de `5e-4h/ui5e/formatDomaineParImage.ts` (variante « domaine par l'image » de 56gen54 ← 5gen62, chantier D1 « Limites et asymptotes » du 04/12/2026) — renvois au cours de la 5e (6h).
 import type { ExerciceDomaineParImage, Exterieure, Interieure } from "../../../../../5e-4h/core5e/domaineParImage";
 import { ensembleL } from "../../../../../5e-4h/moteur5e/ensembleSaisi";
-import type { AideEcran, Frag, ModeEcran } from "../../../../../5e-4h/ui5e/ecransTrigo.types";
+import type { AideEcran, Frag } from "../../../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../../../5e-4h/ui5e/ecransTrigo.types";
 
 /**
@@ -98,7 +98,6 @@ export function consigne(e: E, phase: PhaseDomaineParImage): Frag[] {
   }
 }
 
-export const MODE_ENSEMBLE: ModeEcran = { type: "intervalles", variable: "x", placeholders: ["ex : −inf", "ex : 3/2"], vide: true };
 
 // ============================================================================
 // Aides (deux niveaux, jamais la réponse).
@@ -192,7 +191,7 @@ export function aide2(e: E, phase: PhaseDomaineParImage): AideEcran | null {
 }
 
 export function messageIllisible(): string {
-  return "Borne non reconnue : écris un nombre (3, −1/2, 0,5) ou un infini (« +inf », « -inf » ou « ∞ »). Cette saisie ne compte pas comme une tentative.";
+  return "Borne non reconnue : écris chaque borne comme un nombre, par exemple 3, −1/2 ou 0,5 (pour l'infini, touche −∞ ou +∞). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

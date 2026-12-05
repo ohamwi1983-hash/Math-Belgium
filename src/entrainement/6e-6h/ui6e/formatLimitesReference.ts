@@ -291,7 +291,8 @@ export function libelle(_e: E, phase: PhaseLimitesRef): string {
 }
 
 export function champs(e: E): ChampEcran[] {
-  return [{ label: "Valeur de la limite", labelLatex: `${limExprL(e)}=`, placeholder: "ex. : 7/4, 2 ln 3, -inf" }];
+  // Lot 3 de la saisie : limite infinie = boutons « +∞ » / « −∞ » (comme 5gen20 du professeur), jamais tapée.
+  return [{ label: "Valeur de la limite", labelLatex: `${limExprL(e)}=`, placeholder: "ex : 7/13 ou 2ln(7)", saisie: { type: "limite" } }];
 }
 
 export function options(phase: PhaseLimitesRef): OptionEcran[] {
@@ -308,7 +309,7 @@ export function reponse(e: E, phase: PhaseLimitesRef): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(): string {
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures acceptées : 3/2, −4, 2ln(3), ln(5)−ln(2), +∞, -inf). Cela ne compte pas comme une tentative.";
+  return "Limite non reconnue : écris un nombre, par exemple 3/2, −4, 2ln(3) ou ln(5)−ln(2) ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

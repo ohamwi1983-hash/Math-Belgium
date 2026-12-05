@@ -53,13 +53,13 @@ export function optionsCorrection(e: E): OptionEcran[] {
 
 export function champs(e: E): ChampEcran[] {
   const v = copie(e).valeur;
-  if (v.genre === "droite") return [{ label: "Droite", labelLatex: "y=", placeholder: "ex. : 1,25x + 3,5", apercu: true }];
+  if (v.genre === "droite") return [{ label: "Droite", labelLatex: "y=", placeholder: "ex : −137,5x + 1 037,5", apercu: true }];
   if (v.genre === "point")
     return [
-      { label: "x̄", labelLatex: "\\bar{x}=", placeholder: "ex. : 6,5" },
-      { label: "ȳ", labelLatex: "\\bar{y}=", placeholder: "ex. : 12,25" },
+      { label: "x̄", labelLatex: "\\bar{x}=", placeholder: "ex : 1 037,5" },
+      { label: "ȳ", labelLatex: "\\bar{y}=", placeholder: "ex : 1 037,5" },
     ];
-  return [{ label: "r", labelLatex: "r=", placeholder: "ex. : 0,87" }];
+  return [{ label: "r", labelLatex: "r=", placeholder: "ex : 0,013" }];
 }
 
 export function reponse(e: E, p: PhaseDetectiveStat): Frag[] {
@@ -76,8 +76,8 @@ export const recap = reponse;
 
 export function messageIllisible(e: E, _p: PhaseDetectiveStat): string {
   const v = copie(e).valeur;
-  if (v.genre === "droite") return "Équation non reconnue : écris la droite avec x, par exemple 1,25x + 3,5 (ou y = 1,25x + 3,5). Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre comme 6,5 ou −0,87 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  if (v.genre === "droite") return "Équation non reconnue : écris l'expression de la droite, par exemple 1,25x + 3,5 (le « y = » est facultatif). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 6,5 ou −0,87 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(e: E, p: PhaseDetectiveStat): AideEcran {

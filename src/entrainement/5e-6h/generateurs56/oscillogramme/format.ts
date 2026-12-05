@@ -129,11 +129,11 @@ export function consigne(e: E, phase: PhaseOscillo): Frag[] {
 export function champs(e: E, phase: PhaseOscillo): ChampEcran[] {
   switch (phase) {
     case "amplitude":
-      return [{ label: tension(e) ? "amplitude a" : "intensité maximale", labelLatex: `${nomA(e)}=`, unite: unite(e), placeholder: "ex : 3" }];
+      return [{ label: tension(e) ? "amplitude a" : "intensité maximale", labelLatex: `${nomA(e)}=`, unite: unite(e), placeholder: "ex : 13,7" }];
     case "periode":
       return [
-        { label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,004" },
-        { label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 250" },
+        { label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,0137" },
+        { label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 137" },
       ];
     case "pulsation":
       return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex : 700π ou 700pi" }];

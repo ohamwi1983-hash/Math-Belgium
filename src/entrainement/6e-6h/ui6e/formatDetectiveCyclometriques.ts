@@ -44,7 +44,16 @@ export function optionsErreur(e: E): OptionEcran[] {
 }
 
 export function champs(e: E): ChampEcran[] {
-  return copie(e).valeurs.map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercu: v.genre === "fonction" }));
+  return copie(e).valeurs.map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: placeholderEcran(v), apercu: v.genre === "fonction", ...(v.genre === "ensemble" ? { saisie: SAISIE_SOLUTIONS } : {}) }));
+}
+
+/** Lot 3 de la saisie : solutions = « Aucune solution / Au moins une solution » puis un champ par solution (comme `EtapeZeros`
+ * du professeur), jamais une liste tapée avec « ; » ni « ∅ » tapé ; placeholder = un EXEMPLE (jamais « valeur exacte »). */
+const SAISIE_SOLUTIONS = { type: "liste", ajouter: "+ Ajouter une solution", aucune: { libelle: "Aucune solution", auMoinsUne: "Au moins une solution", valeur: "∅" } } as const;
+function placeholderEcran(v: { genre: string; placeholder: string }): string {
+  if (v.genre === "ensemble") return "ex : −17/3";
+  if (v.genre === "fonction") return "ex : √(13 − x²) ou sqrt(13-x^2)";
+  return "ex : 13/7, √13/7 ou 3π/13";
 }
 
 export function reponse(e: E, phase: PhaseDetectiveCyclo): Frag[] {
@@ -58,10 +67,10 @@ export const recap = reponse;
 export function messageIllisible(e: E, phase: PhaseDetectiveCyclo): string {
   void phase;
   const genres = new Set(copie(e).valeurs.map((v) => v.genre));
-  if (genres.has("fonction")) return "Je n'arrive pas à lire ta réponse (exemples d'écritures acceptées : −6/sqrt(1−36x²), 6/(1+36x²), (x+7)/6, 2√3/3). Cela ne compte pas comme une tentative.";
-  if (genres.has("ensemble")) return "Je n'arrive pas à lire ton ensemble (exemples : 2 ; −1, ou 5, ou ∅ s'il n'y a pas de solution). Cela ne compte pas comme une tentative.";
-  if (genres.has("intervalle")) return "Je n'arrive pas à lire une borne (exemples : −1/3, 2−π/2, π). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire ta réponse (exemples : 7π/12, −π/4, 3/2). Cela ne compte pas comme une tentative.";
+  if (genres.has("fonction")) return "Expression non reconnue : écris une expression en x ou une valeur exacte, par exemple 6/(1+36x²), (x+7)/6 ou 2√3/3. Cette saisie ne compte pas comme une tentative.";
+  if (genres.has("ensemble")) return "Solution non reconnue : écris une solution par champ, par exemple 5 ou −1. Cette saisie ne compte pas comme une tentative.";
+  if (genres.has("intervalle")) return "Borne non reconnue : écris chaque borne comme une valeur exacte, par exemple −1/3, 2−π/2 ou π. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris une valeur exacte, par exemple 7π/12, −π/4 ou 3/2. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(e: E, phase: PhaseDetectiveCyclo): AideEcran {

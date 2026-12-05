@@ -41,7 +41,17 @@ export function optionsErreur(e: E): OptionEcran[] {
 }
 
 export function champs(e: E): ChampEcran[] {
-  return copie(e).valeurs.map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder }));
+  return copie(e).valeurs.map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: placeholderEcran(v), ...(v.genre === "ensemble" ? { saisie: SAISIE_SOLUTIONS } : v.genre === "limite" ? { saisie: { type: "limite" as const } } : {}) }));
+}
+
+/** Lot 3 de la saisie : solutions = « Aucune solution / Au moins une solution » puis un champ par solution (comme `EtapeZeros`
+ * du professeur) ; limite infinie = boutons « +∞ » / « −∞ » (comme 5gen20) ; placeholder = un EXEMPLE hors tirages. */
+const SAISIE_SOLUTIONS = { type: "liste", ajouter: "+ Ajouter une solution", aucune: { libelle: "Aucune solution", auMoinsUne: "Au moins une solution", valeur: "∅" } } as const;
+function placeholderEcran(v: { genre: string; placeholder: string }): string {
+  if (v.genre === "ensemble") return "ex : −17/3";
+  if (v.genre === "limite") return "ex : −17/3";
+  if (v.genre === "fonction") return "ex : 13e^(−7x) ou 13*e^(-7x)";
+  return "ex : 13/7 ou 1 037,13";
 }
 
 export function reponse(e: E, phase: PhaseDetectiveExp): Frag[] {
@@ -55,11 +65,11 @@ export const recap = reponse;
 export function messageIllisible(e: E, phase: PhaseDetectiveExp): string {
   void phase;
   const genres = new Set(copie(e).valeurs.map((v) => v.genre));
-  if (genres.has("fonction")) return "Je n'arrive pas à lire ta réponse (exemples d'écritures acceptées : 6*ln(2)*2^(3x−3), −10e^(−2x), 6ln2). Cela ne compte pas comme une tentative.";
-  if (genres.has("ensemble")) return "Je n'arrive pas à lire ton ensemble (exemples : 2 ; −1, ou 5/3, ou ∅ s'il n'y a pas de solution). Cela ne compte pas comme une tentative.";
-  if (genres.has("intervalle")) return "Je n'arrive pas à lire une borne (exemples : −∞, 3/2, −4). Cela ne compte pas comme une tentative.";
-  if (genres.has("limite")) return "Je n'arrive pas à lire ta réponse (exemples : 0, 3/2, +∞, -inf). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire ta réponse (exemples : 0,85 ; 12282,5 ; 3/2). Cela ne compte pas comme une tentative.";
+  if (genres.has("fonction")) return "Expression non reconnue : écris une expression en x ou une valeur exacte, par exemple −10e^(−2x), 6*ln(2)*2^(3x−3) ou 6ln2. Cette saisie ne compte pas comme une tentative.";
+  if (genres.has("ensemble")) return "Solution non reconnue : écris une solution par champ, par exemple 2 ou 5/3. Cette saisie ne compte pas comme une tentative.";
+  if (genres.has("intervalle")) return "Borne non reconnue : écris chaque borne comme un nombre, par exemple 3/2 ou −4. Cette saisie ne compte pas comme une tentative.";
+  if (genres.has("limite")) return "Limite non reconnue : écris un nombre, par exemple 0 ou 3/2 ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,85, 12282,5 ou 3/2. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1(e: E, phase: PhaseDetectiveExp): AideEcran {

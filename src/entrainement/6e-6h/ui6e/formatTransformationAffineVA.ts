@@ -73,15 +73,15 @@ export function champs111(_e: E, p: P): ChampEcran[] {
   switch (p) {
     case "coefficients":
       return [
-        { label: "a", labelLatex: "a=", placeholder: "nombre" },
-        { label: "b", labelLatex: "b=", placeholder: "nombre" },
+        { label: "a", labelLatex: "a=", placeholder: "ex : 1 037,3" },
+        { label: "b", labelLatex: "b=", placeholder: "ex : 1 037,3" },
       ];
     case "esperance":
-      return [{ label: "E(Y)", labelLatex: "E(Y)=", placeholder: "valeur exacte" }];
+      return [{ label: "E(Y)", labelLatex: "E(Y)=", placeholder: "ex : 17/37" }];
     case "variance":
-      return [{ label: "V(Y)", labelLatex: "V(Y)=", placeholder: "valeur exacte" }];
+      return [{ label: "V(Y)", labelLatex: "V(Y)=", placeholder: "ex : 17/37" }];
     case "ecartType":
-      return [{ label: "σ(Y)", labelLatex: "\\sigma(Y)=", placeholder: "valeur exacte" }];
+      return [{ label: "σ(Y)", labelLatex: "\\sigma(Y)=", placeholder: "ex : 17/37" }];
   }
 }
 
@@ -103,7 +103,7 @@ export function reponse111(e: E, p: P): Frag[] {
 
 export const recap111 = (e: E, p: P): Frag[] => (p === "coefficients" ? [l(aXb(e))] : reponse111(e, p));
 
-export const messageIllisible111 = (): string => "Nombre non reconnu : écris un nombre (par exemple 68, −2,5 ou 3/4). Cela ne compte pas comme une tentative.";
+export const messageIllisible111 = (): string => "Nombre non reconnu : écris un nombre, par exemple 68, −2,5 ou 3/4. Cette saisie ne compte pas comme une tentative.";
 
 export function aide1_111(_e: E, p: P): AideEcran {
   switch (p) {

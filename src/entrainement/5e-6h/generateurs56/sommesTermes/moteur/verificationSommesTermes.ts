@@ -58,9 +58,9 @@ export function verifierEcran(e: ExerciceSommesTermes, phase: PhaseSommesTermes,
 /** Message d'une saisie non lue (aucune tentative décomptée). */
 export function messageIllisible(phase: PhaseSommesTermes): string {
   if (phase === "formuleGenerale") {
-    return "Expression non reconnue — écris une expression en n, par exemple 5n + 3 ; aucune tentative n'a été comptée.";
+    return "Expression non reconnue : écris une expression en n, par exemple 5n + 3. Cette saisie ne compte pas comme une tentative.";
   }
-  return "Écriture non reconnue — écris un nombre (virgule décimale, fraction comme 3/4) ; aucune tentative n'a été comptée.";
+  return "Nombre non reconnu : écris un nombre, par exemple 2,5 ou 3/4 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

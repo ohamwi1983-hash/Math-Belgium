@@ -97,15 +97,15 @@ export function consigne104(e: E, p: P): Frag[] {
 export function champs104(e: E, p: P): ChampEcran[] {
   if (p === "np")
     return [
-      { label: "n, nombre de cases", labelLatex: "n=", placeholder: "nombre de cases" },
-      { label: e.variante === "auMoinsUn" ? "p, objets restants" : "p, nombre d'objets", labelLatex: "p=", placeholder: e.variante === "auMoinsUn" ? "objets restants" : "nombre d'objets" },
+      { label: "n, nombre de cases", labelLatex: "n=", placeholder: "ex : 37" },
+      { label: e.variante === "auMoinsUn" ? "p, objets restants" : "p, nombre d'objets", labelLatex: "p=", placeholder: "ex : 37" },
     ];
   if (p === "codage")
     return [
-      { label: "Symboles en tout", labelLatex: "\\text{symboles}=", placeholder: "étoiles + barres" },
-      { label: "Barres", labelLatex: "\\text{barres}=", placeholder: "nombre de barres" },
+      { label: "Symboles en tout", labelLatex: "\\text{symboles}=", placeholder: "ex : 37" },
+      { label: "Barres", labelLatex: "\\text{barres}=", placeholder: "ex : 37" },
     ];
-  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
+  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "ex : 1 037", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 export function reponse104Frag(e: E, p: P): Frag[] {

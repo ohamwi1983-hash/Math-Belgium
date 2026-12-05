@@ -167,26 +167,26 @@ export function champs(e: E, p: PhaseApproximationAffine): ChampEcran[] {
   const F = nomF(e);
   if (p === "ah")
     return [
-      { label: "a", labelLatex: "a=", placeholder: estTrigo(e) ? "ex. : 0 ou π" : "ex. : 9", unite: e.contexte ? "cm" : undefined, aideSaisie: estTrigo(e) ? aideSaisie({ pi: true }) : undefined },
-      { label: "h", labelLatex: "h=", placeholder: "ex. : −0,03", unite: e.contexte ? "cm" : undefined },
+      { label: "a", labelLatex: "a=", placeholder: estTrigo(e) ? "ex : π/7 ou pi/7" : "ex : 2,5", unite: e.contexte ? "cm" : undefined, aideSaisie: estTrigo(e) ? aideSaisie({ pi: true }) : undefined },
+      { label: "h", labelLatex: "h=", placeholder: "ex : −0,007", unite: e.contexte ? "cm" : undefined },
     ];
   if (p === "derivee")
     return [
       {
         label: `${F}′(x)`,
         labelLatex: `${F}'(x)=`,
-        placeholder: estTrigo(e) ? "ex. : −sin x" : "ex. : 4x³ ou 1/(2√x)",
+        placeholder: estTrigo(e) ? "ex : −7sin(x)" : "ex : 7x^6 ou 1/(7√x)",
         apercu: !estTrigo(e),
         aideSaisie: estTrigo(e) ? aideSaisie({ puissance: true }) : aideSaisie({ racine: true, puissance: true }),
       },
     ];
   if (p === "valeurs")
     return [
-      { label: `${F}(${aT(e)})`, labelLatex: `${F}(${aL(e)})=`, placeholder: "ex. : 3", unite: unite(e) || undefined },
-      { label: `${F}′(${aT(e)})`, labelLatex: `${F}'(${aL(e)})=`, placeholder: "ex. : 0,5 ou 1/4" },
+      { label: `${F}(${aT(e)})`, labelLatex: `${F}(${aL(e)})=`, placeholder: "ex : 13/7", unite: unite(e) || undefined },
+      { label: `${F}′(${aT(e)})`, labelLatex: `${F}'(${aL(e)})=`, placeholder: "ex : 2/13" },
     ];
-  if (p === "approx") return [{ label: nombreT(e), labelLatex: `${nombreL(e)}\\approx`, placeholder: "ex. : 3,012", unite: unite(e) || undefined }];
-  return [{ label: "Erreur commise", labelLatex: "\\text{erreur}\\approx", placeholder: "ex. : 0,00041 ou 4,1·10^-4", unite: unite(e) || undefined }];
+  if (p === "approx") return [{ label: nombreT(e), labelLatex: `${nombreL(e)}\\approx`, placeholder: "ex : 7,013", unite: unite(e) || undefined }];
+  return [{ label: "Erreur commise", labelLatex: "\\text{erreur}\\approx", placeholder: "ex : 0,00000031 ou 3,1·10^-7", unite: unite(e) || undefined }];
 }
 
 /** Texte brut du nombre à estimer (aria-label). */
@@ -246,8 +246,8 @@ export const recap = reponse;
 export function messageIllisible(e: E, p: PhaseApproximationAffine): string {
   if (p === "derivee")
     return estTrigo(e)
-      ? "Expression non reconnue : écris par exemple cos x, −sin x ou 1/cos²x. Cette saisie ne compte pas comme une tentative."
-      : "Expression non reconnue : écris par exemple 5x^4, −1/x^2 ou 1/(2√x). Cette saisie ne compte pas comme une tentative.";
-  if (p === "erreur") return "Nombre non reconnu : écris par exemple 0,00041 ou 4,1·10^-4. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre, par exemple 4, −0,03, 1/4 ou π. Cette saisie ne compte pas comme une tentative.";
+      ? "Expression non reconnue : écris une expression en x, par exemple cos x, −sin x ou 1/cos²x. Cette saisie ne compte pas comme une tentative."
+      : "Expression non reconnue : écris une expression en x, par exemple 5x^4, −1/x^2 ou 1/(2√x) (« sqrt » est accepté). Cette saisie ne compte pas comme une tentative.";
+  if (p === "erreur") return "Nombre non reconnu : écris un nombre, par exemple 0,00041 ou 4,1·10^-4. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 4, −0,03, 1/4 ou π (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
 }

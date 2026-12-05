@@ -198,15 +198,15 @@ export function champs(e: E, p: PhaseModeliser): ChampEcran[] {
   switch (p) {
     case "equation":
       return [
-        { label: "a", labelLatex: "a=", placeholder: e.stats.a < 0 ? "ex. : −0,153" : "ex. : 0,153" },
-        { label: "b", labelLatex: "b=", placeholder: "ex. : 2,47" },
+        { label: "a", labelLatex: "a=", placeholder: e.stats.a < 0 ? "ex : −137,5" : "ex : −137,5" },
+        { label: "b", labelLatex: "b=", placeholder: "ex : 1 037,5" },
       ];
     case "correlation":
-      return [{ label: "r", labelLatex: "r=", placeholder: "ex. : 0,912" }];
+      return [{ label: "r", labelLatex: "r=", placeholder: "ex : 0,013" }];
     case "prevision":
-      return [{ label: "prévision", labelLatex: "y\\approx", unite: c.uniteY || undefined, placeholder: "ex. : 12,4" }];
+      return [{ label: "prévision", labelLatex: "y\\approx", unite: c.uniteY || undefined, placeholder: "ex : 1 037,5" }];
     case "seuil":
-      return [{ label: "x", labelLatex: "x\\approx", unite: c.uniteX || undefined, placeholder: "ex. : 23,5" }];
+      return [{ label: "x", labelLatex: "x\\approx", unite: c.uniteX || undefined, placeholder: "ex : 1 037,5" }];
     default:
       return [];
   }
@@ -288,7 +288,7 @@ export function aide2(e: E, p: PhaseModeliser): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, _p: PhaseModeliser): string {
-  return "Nombre non reconnu : écris un nombre décimal comme 0,153 ou −2,47 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre décimal, par exemple 0,153 ou −2,47 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 export function reponse(e: E, p: PhaseModeliser): Frag[] {

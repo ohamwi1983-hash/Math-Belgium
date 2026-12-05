@@ -67,7 +67,7 @@ export function verifierEcran(e: ExerciceSommeInfinie, phase: PhaseSommeInfinie,
 }
 
 export function messageIllisible(): string {
-  return "Écriture non reconnue — écris un nombre (virgule décimale) ou une fraction comme 3/11 ; aucune tentative n'a été comptée.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,25 ou 3/11 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Fraction « a/b » écrite telle quelle (signe éventuel), ou entier ; `null` sinon. */
@@ -88,13 +88,13 @@ export function refusFormat(e: ExerciceSommeInfinie, phase: PhaseSommeInfinie, v
   if (v === null) return null;
   const cible = valeurAttendue(e, phase);
   if (!egal(v, cible) && !estDecimalCourt(cible) && !texte.includes("/") && Math.abs(v - valeur(cible)) <= Math.max(0.005 * Math.abs(valeur(cible)), 6e-5)) {
-    return "C'est une valeur approchée : on demande la valeur EXACTE, écris-la sous forme de fraction ; aucune tentative n'a été comptée.";
+    return "C'est une valeur approchée : on demande la valeur EXACTE, écris-la sous forme de fraction. Cette saisie ne compte pas comme une tentative.";
   }
   if (phase === "reponse" && e.variante === "periodique" && egal(v, cible)) {
     const f = fractionEcrite(texte);
-    if (f === null) return "Ta réponse a la bonne valeur, mais elle doit s'écrire comme UNE fraction a/b (un seul numérateur, un seul dénominateur) ; aucune tentative n'a été comptée.";
+    if (f === null) return "Ta réponse a la bonne valeur, mais elle doit s'écrire comme UNE fraction a/b (un seul numérateur, un seul dénominateur). Cette saisie ne compte pas comme une tentative.";
     if (f.den !== 1 && pgcd(f.num, f.den) !== 1) {
-      return "Ta fraction est égale au nombre, mais elle n'est pas irréductible : simplifie-la (divise le numérateur et le dénominateur par un diviseur commun) ; aucune tentative n'a été comptée.";
+      return "Ta fraction est égale au nombre, mais elle n'est pas irréductible : simplifie-la (divise le numérateur et le dénominateur par un diviseur commun). Cette saisie ne compte pas comme une tentative.";
     }
   }
   return null;

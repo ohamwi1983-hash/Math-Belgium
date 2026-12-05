@@ -2,6 +2,7 @@ import type { Exercice137, Phase137 } from "../core6e/hyperboleEquilatere";
 import { branchesXY, c137, conique137, foyers137, phases137, sommets137, sommetsXY137 } from "../core6e/hyperboleEquilatere";
 import { exL, nomPtExL, valP } from "../core6e/coniquesLotH1";
 import type { AideEcran, ChampEcran, Frag } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import { ILLISIBLE, figureRepere, l, nb, t } from "./outilsLieuxLotH1";
 import { COULEURS } from "./outilsLieuxLotH2";
 import { figureConique } from "./figureConiquesLotH1";
@@ -54,7 +55,7 @@ export function champs137(_e: E, p: Ph): ChampEcran[] {
     const lb: Record<string, [string, string]> = { c: ["Demi-distance focale c", "c="], k: ["Constante k", "k="], a2: ["Constante a²", "a^2="] };
     return [{ label: lb[p]![0], labelLatex: lb[p]![1], placeholder: "nombre exact", apercuLatex: apercuLibre }];
   }
-  return [{ label: LIBELLE[p], placeholder: "(… ; …) ; (… ; …)", apercuLatex: apercuLibre }];
+  return [{ label: LIBELLE[p], placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() }];
 }
 
 export const messageIllisible137 = (_e: E, p: Ph): string => (p === "c" || p === "k" || p === "a2" ? ILLISIBLE.nombre : ILLISIBLE.points);

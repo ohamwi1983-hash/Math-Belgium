@@ -123,11 +123,11 @@ export function options(e: E): OptionEcran[] {
 export function champs(e: E, phase: PhaseTangenteExpo): ChampEcran[] {
   switch (phase) {
     case "image":
-      return [{ label: "image", labelLatex: `f(${n(e.x0)}) =`, placeholder: "ex. : 7/4" }];
+      return [{ label: "image", labelLatex: `f(${n(e.x0)}) =`, placeholder: "ex : 13/7" }];
     case "pente":
-      return [{ label: "pente", labelLatex: `f'(${n(e.x0)}) =`, placeholder: "ex. : 7ln(6) ou 12,54", apercu: true }];
+      return [{ label: "pente", labelLatex: `f'(${n(e.x0)}) =`, placeholder: "ex : 13ln(7) ou 25,3", apercu: true }];
     default:
-      return [{ label: "tangente", labelLatex: "\\text{Tangente :}", placeholder: "ex. : y = 7ln(6)·x − 4", apercu: true }];
+      return [{ label: "tangente", labelLatex: "\\text{Tangente :}", placeholder: "ex : y = 13ln(7)·x − 2", apercu: true }];
   }
 }
 

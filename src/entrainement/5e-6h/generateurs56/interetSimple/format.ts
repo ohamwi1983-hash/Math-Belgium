@@ -136,7 +136,7 @@ export function champs(_e: E, p: P): ChampEcran[] {
     case "jours":
       return [{ label: "nombre de jours", labelLatex: "n=", unite: "jours", placeholder: "ex : 68" }];
     case "duree":
-      return [{ label: "t", labelLatex: "t=", unite: "an", placeholder: "ex : 5/12" }];
+      return [{ label: "t", labelLatex: "t=", unite: "an", placeholder: "ex : 7/13" }];
     case "interet":
       return [{ label: "intérêt", labelLatex: "I=", unite: "€", placeholder: "ex : 7,39" }];
     case "valeur":
@@ -144,9 +144,9 @@ export function champs(_e: E, p: P): ChampEcran[] {
     case "capital":
       return [{ label: "capital placé", labelLatex: "C_0=", unite: "€", placeholder: "ex : 2 340" }];
     case "taux":
-      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 3,05" }];
+      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 13,77" }];
     case "dureeMois":
-      return [{ label: "durée en mois", labelLatex: "\\text{durée}=", unite: "mois", placeholder: "ex : 7" }];
+      return [{ label: "durée en mois", labelLatex: "\\text{durée}=", unite: "mois", placeholder: "ex : 137" }];
     default:
       return [];
   }

@@ -53,7 +53,7 @@ export function approchee110(e: E, p: P, valeurs: string[]): string | null {
 export function aReprendre110(e: E, p: P, valeurs: string[]): Frag[] | null {
   if (p !== "ecartType") return null;
   const v = valeurs[0] ?? "";
-  if (contientRacine(v) && vaut(v, ecartType(e.loi))) return [t("C'est la bonne valeur, mais calcule la racine : l'écart-type est ici un nombre décimal. Cela ne compte pas comme une tentative.")];
+  if (contientRacine(v) && vaut(v, ecartType(e.loi))) return [t("C'est la bonne valeur, mais calcule la racine : l'écart-type est ici un nombre décimal. Cette saisie ne compte pas comme une tentative.")];
   return null;
 }
 

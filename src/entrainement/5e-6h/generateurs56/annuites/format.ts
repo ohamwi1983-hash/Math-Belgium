@@ -120,7 +120,7 @@ export function champs(e: E, p: P): ChampEcran[] {
     case "versement":
       return [{ label: "versement annuel", labelLatex: "a=", unite: "€", placeholder: "ex : 1 884,57" }];
     case "tauxMensuel":
-      return [{ label: "taux mensuel", labelLatex: "i_{\\text{mensuel}}=", unite: "%", placeholder: "ex : 0,247" }];
+      return [{ label: "taux mensuel", labelLatex: "i_{\\text{mensuel}}=", unite: "%", placeholder: "ex : 13,77" }];
     default:
       return [];
   }

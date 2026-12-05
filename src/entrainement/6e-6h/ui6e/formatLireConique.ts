@@ -3,6 +3,7 @@ import { SITUATIONS, phases132 } from "../core6e/lireConique";
 import type { Conique, Nature } from "../core6e/coniquesLotH1";
 import { aEx, asymptoteL, asymptotes, bEx, cEx, directriceL, directrices, equationReduiteL, excentricite, exL, foyers, nomPtExL, sommets } from "../core6e/coniquesLotH1";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import { ILLISIBLE, l, nb, t } from "./outilsLieuxLotH1";
 import { figureConique } from "./figureConiquesLotH1";
 import { apercuLibre } from "../moteur6e/saisieConiquesLotH1";
@@ -132,7 +133,7 @@ export function bonneOption132(e: E, p: Ph): string {
   return e.C.nature === "parabole" ? idSens(e.C) : e.C.axe;
 }
 
-const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …) ; (… ; …)", apercuLatex: apercuLibre });
+const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() });
 const champDroite = (label: string): ChampEcran => ({ label, placeholder: "équation, avec « = »", apercuLatex: apercuLibre });
 
 export function champs132(_e: E, p: Ph): ChampEcran[] {

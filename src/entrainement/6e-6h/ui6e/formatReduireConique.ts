@@ -3,6 +3,7 @@ import { phases134, polyDonne } from "../core6e/reduireConique";
 import type { Conique } from "../core6e/coniquesLotH1";
 import { aEx, asymptoteL, asymptotes, bEx, centre, directriceL, directrices, equationReduiteL, exL, foyers, nomPtExL, ptExL, sommets } from "../core6e/coniquesLotH1";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import { ILLISIBLE, l, nb, somme, t } from "./outilsLieuxLotH1";
 import { equationPolyL } from "./outilsLieuxLotH2";
 import { figureConique } from "./figureConiquesLotH1";
@@ -82,7 +83,7 @@ export const OPTIONS_NATURE: { id: string; texte: string }[] = [
 export const options134 = (): OptionEcran[] => OPTIONS_NATURE.map((o) => ({ id: o.id, fragments: [t(o.texte)] }));
 export const bonneOption134 = (e: E) => `${e.C.nature}-${e.C.axe}`;
 
-const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …) ; (… ; …)", apercuLatex: apercuLibre });
+const champPoints = (label: string): ChampEcran => ({ label, placeholder: "(… ; …)", apercuLatex: apercuLibre, saisie: listePoints() });
 const champDroite = (label: string): ChampEcran => ({ label, placeholder: "équation, avec « = »", apercuLatex: apercuLibre });
 
 export function champs134(_e: E, p: Ph): ChampEcran[] {

@@ -171,10 +171,10 @@ export function verifierEcran(e: ExerciceDefinirSuite, phase: PhaseDefinirSuite,
 /** Message d'une saisie non lue (aucune tentative décomptée). */
 export function messageIllisible(e: ExerciceDefinirSuite, phase: PhaseDefinirSuite, valeurs: string[]): string {
   const types = attendusEcran(e, phase).map((a) => a.type);
-  if (valeurs.some((v) => /x/i.test(v))) return "La variable de rang s'appelle n, pas x : réécris ton expression avec n. Aucune tentative n'a été comptée.";
-  if (types.includes("nombre") && valeurs.some((v) => /[a-z]/i.test(v))) return "On attend un nombre (entier, décimal ou fraction), sans lettre. Aucune tentative n'a été comptée.";
-  if (types.includes("un")) return "Écriture non reconnue — écris u pour uₙ, n pour le rang, et vérifie les parenthèses. Aucune tentative n'a été comptée.";
-  return "Écriture non reconnue — vérifie les parenthèses et l'écriture des puissances et des fractions. Aucune tentative n'a été comptée.";
+  if (valeurs.some((v) => /x/i.test(v))) return "La variable de rang s'appelle n, pas x : réécris ton expression avec n. Cette saisie ne compte pas comme une tentative.";
+  if (types.includes("nombre") && valeurs.some((v) => /[a-z]/i.test(v))) return "Nombre non reconnu : écris un nombre sans lettre, par exemple 12, 2,5 ou −7/3. Cette saisie ne compte pas comme une tentative.";
+  if (types.includes("un")) return "Expression non reconnue : écris u pour uₙ et n pour le rang, par exemple 2u + 1, et vérifie les parenthèses. Cette saisie ne compte pas comme une tentative.";
+  return "Expression non reconnue : vérifie les parenthèses, les puissances et les fractions, par exemple 3n + 7 ou (n + 2)/(n + 1). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

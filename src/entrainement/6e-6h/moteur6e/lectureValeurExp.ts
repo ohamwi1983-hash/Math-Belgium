@@ -147,4 +147,4 @@ export function estApprochee(texte: string, attendu: number): boolean {
 
 /** Message commun « valeur approchée » (aucune tentative consommée). */
 export const MESSAGE_APPROCHEE =
-  "Ta valeur est une valeur approchée : on demande la valeur exacte (fraction, puissance, ln, e…). Cela ne compte pas comme une tentative.";
+  "C'est une valeur approchée : on demande la valeur exacte (fraction, puissance, ln, e…). Cette saisie ne compte pas comme une tentative.";

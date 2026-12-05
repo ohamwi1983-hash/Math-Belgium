@@ -155,12 +155,12 @@ export function libelle(e: E, phase: PhasePuissances): string {
 
 export function champs(e: E, phase: PhasePuissances): ChampEcran[] {
   if (e.variante === "simplifier") {
-    if (phase === "exposant") return [{ label: "Exposant n", labelLatex: "n=", placeholder: "ex. : 7" }];
-    return [{ label: "Valeur exacte de E", labelLatex: "E=", placeholder: "ex. : 1/49" }];
+    if (phase === "exposant") return [{ label: "Exposant n", labelLatex: "n=", placeholder: "ex : −17" }];
+    return [{ label: "Valeur exacte de E", labelLatex: "E=", placeholder: "ex : 2/13" }];
   }
   const ex = e as ExerciceInverse;
-  if (phase === "exposant") return [{ label: "Exposant (expression en x)", labelLatex: `f(x)=${ex.a}^{\\,\\ldots}\\quad\\text{exposant :}`, placeholder: "ex. : 5x + 4" }];
-  return [{ label: `Valeur exacte de f(${ex.x0})`, labelLatex: `f(${ex.x0})=`, placeholder: "ex. : 1/49" }];
+  if (phase === "exposant") return [{ label: "Exposant (expression en x)", labelLatex: `f(x)=${ex.a}^{\\,\\ldots}\\quad\\text{exposant :}`, placeholder: "ex : 13x − 7" }];
+  return [{ label: `Valeur exacte de f(${ex.x0})`, labelLatex: `f(${ex.x0})=`, placeholder: "ex : 2/13" }];
 }
 
 export function options(e: ExerciceComparer, phase: PhasePuissances): OptionEcran[] {
@@ -179,8 +179,8 @@ export function idAttendu(e: ExerciceComparer, phase: PhasePuissances): string {
 }
 
 export function messageIllisible(e: E, phase: PhasePuissances): string {
-  if (e.variante === "inverse" && phase === "exposant") return "Je n'arrive pas à lire ton exposant (exemples d'écritures acceptées : 2x − 3, −x, 3*x + 1). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures acceptées : 9, −2, 1/8, 2^(−3), 1+√3−√3). Cela ne compte pas comme une tentative.";
+  if (e.variante === "inverse" && phase === "exposant") return "Exposant non reconnu : écris une expression en x, par exemple 2x − 3, −x ou 3*x + 1. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 9, −2, 1/8 ou 2^(−3). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

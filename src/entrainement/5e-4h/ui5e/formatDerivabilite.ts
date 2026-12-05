@@ -157,21 +157,21 @@ export function consigne(e: E, p: PhaseDerivabilite): Frag[] {
   return [tx("Écris une équation de la tangente à la courbe de f au point d'abscisse "), lx(`${a}`), tx(".")];
 }
 
-const champLimite = (cote: "g" | "d"): ChampEcran => ({ label: cote === "g" ? "Limite à gauche" : "Limite à droite", labelLatex: `${cote === "g" ? LIM_G : LIM_D}\\,\\dfrac{f(a+h)-f(a)}{h}=`, placeholder: "ex. : 3, −2 ou +∞", aideSaisie: aideSaisie({ infini: true }) });
+const champLimite = (cote: "g" | "d"): ChampEcran => ({ label: cote === "g" ? "Limite à gauche" : "Limite à droite", labelLatex: `${cote === "g" ? LIM_G : LIM_D}\\,\\dfrac{f(a+h)-f(a)}{h}=`, placeholder: "ex : 13/7", saisie: { type: "limite" } });
 
 export function champs(e: E, p: PhaseDerivabilite): ChampEcran[] {
   const a = e.a;
   if (p === "continuite") {
-    const fA: ChampEcran = { label: `f(${a})`, labelLatex: `f(${a})=`, placeholder: "ex. : −2" };
-    const lg: ChampEcran = { label: "Limite à gauche", labelLatex: `\\lim\\limits_{x\\to ${a}^-}f(x)=`, placeholder: "ex. : 3" };
-    const ld: ChampEcran = { label: "Limite à droite", labelLatex: `\\lim\\limits_{x\\to ${a}^+}f(x)=`, placeholder: "ex. : 3" };
+    const fA: ChampEcran = { label: `f(${a})`, labelLatex: `f(${a})=`, placeholder: "ex : 17/3" };
+    const lg: ChampEcran = { label: "Limite à gauche", labelLatex: `\\lim\\limits_{x\\to ${a}^-}f(x)=`, placeholder: "ex : 17/3" };
+    const ld: ChampEcran = { label: "Limite à droite", labelLatex: `\\lim\\limits_{x\\to ${a}^+}f(x)=`, placeholder: "ex : 17/3" };
     return unilaterale(e) ? [fA, ld] : [fA, lg, ld];
   }
   if (p === "gauche" || p === "droite") {
     const c = p === "gauche" ? "g" : "d";
-    return [{ label: "Taux simplifié (en h)", labelLatex: "\\dfrac{f(a+h)-f(a)}{h}=", placeholder: "ex. : 2h + 3 ou 2/√h", aideSaisie: aideSaisie({ racine: true }) }, champLimite(c)];
+    return [{ label: "Taux simplifié (en h)", labelLatex: "\\dfrac{f(a+h)-f(a)}{h}=", placeholder: "ex : 7h + 13 ou 7/√h (ou 7/sqrt(h))", aideSaisie: aideSaisie({ racine: true }) }, champLimite(c)];
   }
-  return [{ label: "Équation de la tangente", labelLatex: "y=", placeholder: "ex. : 3x − 1" }];
+  return [{ label: "Équation de la tangente", labelLatex: "y=", placeholder: "ex : 7x − 13" }];
 }
 
 export function optionsVerdict(_e: E): OptionEcran[] {
@@ -223,7 +223,7 @@ export function reponse(e: E, p: PhaseDerivabilite): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseDerivabilite): string {
-  if (p === "tangente") return "Équation non reconnue : écris le second membre en x, par exemple 3x − 1. Cette saisie ne compte pas comme une tentative.";
-  if (p === "gauche" || p === "droite") return "Saisie non reconnue : écris le taux en h (par exemple 2h + 3, 3 + 2/h ou 2/√h) et une limite (un nombre, +∞ ou −∞). Cette saisie ne compte pas comme une tentative.";
+  if (p === "tangente") return "Équation non reconnue : écris l'expression de la tangente, par exemple 3x − 1 (le « y = » est facultatif). Cette saisie ne compte pas comme une tentative.";
+  if (p === "gauche" || p === "droite") return "Saisie non reconnue : écris le taux en h, par exemple 2h + 3, 3 + 2/h ou 2/√h, et une limite, par exemple 3 (pour une limite infinie, touche +∞ ou −∞). Cette saisie ne compte pas comme une tentative.";
   return "Nombre non reconnu : écris un nombre, par exemple −2 ou 3. Cette saisie ne compte pas comme une tentative.";
 }

@@ -111,9 +111,9 @@ export function optionsInterpretation(e: E): OptionEcran[] {
 export function champs(e: E, p: PhaseTauxInstantane): ChampEcran[] {
   const f = F(e);
   const v = V(e);
-  if (p === "moyen") return [{ label: "Taux moyen", labelLatex: "\\text{taux moyen}=", placeholder: "ex. : 2,5 ou 5/2" }];
-  if (p === "derivee") return [{ label: `${f}′(${v})`, labelLatex: `${f}'(${v})=`, placeholder: `ex. : −3${v}² + 12${v}`, apercu: false, aideSaisie: aideSaisie({ puissance: true }) }];
-  return [{ label: `${f}′(${e.a})`, labelLatex: `${f}'(${e.a})=`, placeholder: "ex. : −4" }];
+  if (p === "moyen") return [{ label: "Taux moyen", labelLatex: "\\text{taux moyen}=", placeholder: "ex : 17/13 ou 1,31" }];
+  if (p === "derivee") return [{ label: `${f}′(${v})`, labelLatex: `${f}'(${v})=`, placeholder: `ex : −7${v}^2 + 13${v}`, apercu: false, aideSaisie: aideSaisie({ puissance: true }) }];
+  return [{ label: `${f}′(${e.a})`, labelLatex: `${f}'(${e.a})=`, placeholder: "ex : 17/13" }];
 }
 
 export function aide1(e: E, p: PhaseTauxInstantane): AideEcran {

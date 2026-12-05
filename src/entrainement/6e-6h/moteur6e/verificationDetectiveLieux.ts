@@ -16,7 +16,7 @@ type E = ExerciceDL;
 
 export function messageIllisible(e: E): string {
   const type = copie(e).type;
-  if (type === "points") return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (1 ; 2) ; (−3 ; 0). Cette saisie ne compte pas comme une tentative.";
+  if (type === "points") return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (1 ; 2) ou (−3 ; 0). Cette saisie ne compte pas comme une tentative.";
   if (type === "nombre") return "Valeur non reconnue : écris un nombre exact, par exemple 3, 5/2 ou √13. Cette saisie ne compte pas comme une tentative.";
   return "Équation non reconnue : écris une égalité en x et y, par exemple 2x − y + 3 = 0 (deux droites : x = 4 ou 3x − 4y + 5 = 0). Cette saisie ne compte pas comme une tentative.";
 }

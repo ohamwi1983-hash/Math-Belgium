@@ -101,15 +101,15 @@ export function optionsNatureEcran(e: E): OptionEcran[] {
 export function champs(e: E, p: PhaseFonctionConditions): ChampEcran[] {
   if (p === "directes")
     return [
-      { label: "c", labelLatex: "c=", placeholder: "ex. : −4" },
-      { label: "d", labelLatex: "d=", placeholder: "ex. : 3" },
+      { label: "c", labelLatex: "c=", placeholder: "ex : 2,5" },
+      { label: "d", labelLatex: "d=", placeholder: "ex : −2,5" },
     ];
   if (p === "resolution")
     return [
-      { label: "a", labelLatex: "a=", placeholder: "ex. : 2" },
-      { label: "b", labelLatex: "b=", placeholder: "ex. : −6" },
+      { label: "a", labelLatex: "a=", placeholder: "ex : 2,5" },
+      { label: "b", labelLatex: "b=", placeholder: "ex : −2,5" },
     ];
-  return [{ label: estInflexion(e) ? "f″(x)" : "f′(x)", labelLatex: `${deriveeEtudiee(e)}(x)=`, placeholder: estInflexion(e) ? "ex. : 12x − 6" : "ex. : 6x² − 12x + 1", apercu: true, aideSaisie: aideSaisie({ puissance: true }) }];
+  return [{ label: estInflexion(e) ? "f″(x)" : "f′(x)", labelLatex: `${deriveeEtudiee(e)}(x)=`, placeholder: estInflexion(e) ? "ex : 14x − 9" : "ex : 7x^2 − 13x + 11", apercu: true, aideSaisie: aideSaisie({ puissance: true }) }];
 }
 
 /** Équation substituée (« 3a·2² + 2b·2 + (−3) = 0 ») d'une condition, pour l'aide et le corrigé. */

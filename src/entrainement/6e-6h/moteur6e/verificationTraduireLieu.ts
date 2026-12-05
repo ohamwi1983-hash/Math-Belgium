@@ -19,7 +19,7 @@ type E = ExerciceTL;
 const proche = (f: (p: Pt) => number, P: Poly) => proportionnelle(f, (p) => evalPoly(P, p.x, p.y));
 
 export function messageIllisible(_e: E, p: PhaseTL): string {
-  if (p === "points") return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (1 ; 2) ; (−3 ; 0). Cette saisie ne compte pas comme une tentative.";
+  if (p === "points") return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (1 ; 2) ou (−3 ; 0). Cette saisie ne compte pas comme une tentative.";
   return "Équation non reconnue : écris une égalité en x et y, par exemple x² + y² − 4x + 2 = 0 ou y = 2x − 1 (deux droites : x = 1 ou y = 2). Cette saisie ne compte pas comme une tentative.";
 }
 

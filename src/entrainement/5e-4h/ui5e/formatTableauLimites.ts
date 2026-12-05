@@ -132,10 +132,12 @@ export function optionsGraphique(): OptionEcran[] {
 }
 
 export function champs(e: E, p: PhaseTableauLimites): ChampEcran[] {
-  if (p === "av") return e.sit.av.length > 1 ? [{ label: "Première asymptote verticale", labelLatex: "x=", placeholder: "ex. : 6" }, { label: "Seconde asymptote verticale", labelLatex: "x=", placeholder: "ex. : 9" }] : [{ label: "Asymptote verticale", labelLatex: "x=", placeholder: "ex. : 6" }];
-  if (estOblique(e.sit)) return [{ label: "Asymptote oblique", labelLatex: "y=", placeholder: "ex. : 3x + 4", apercu: true }];
-  if (e.variante === "deuxAh") return [{ label: "En −∞", labelLatex: "\\text{en }-\\infty :\\ y=", placeholder: "ex. : 6" }, { label: "En +∞", labelLatex: "\\text{en }+\\infty :\\ y=", placeholder: "ex. : −6" }];
-  return [{ label: "Asymptote horizontale", labelLatex: "y=", placeholder: "ex. : 6" }];
+  // Asymptotes : l'élève TAPE l'équation entière (« AV : » puis « ex : x = 17/3 »), comme `EtapeAVEtudeComplete` du professeur
+  // (lot 3 de la saisie) ; le nombre seul reste accepté.
+  if (p === "av") return e.sit.av.length > 1 ? [{ label: "Première asymptote verticale", labelLatex: "\\text{AV}_1 :", placeholder: "ex : x = 17/3" }, { label: "Seconde asymptote verticale", labelLatex: "\\text{AV}_2 :", placeholder: "ex : x = −17/3" }] : [{ label: "Asymptote verticale", labelLatex: "\\text{AV} :", placeholder: "ex : x = 17/3" }];
+  if (estOblique(e.sit)) return [{ label: "Asymptote oblique", labelLatex: "\\text{AO} :", placeholder: "ex : y = 7x − 13" }];
+  if (e.variante === "deuxAh") return [{ label: "En −∞", labelLatex: "\\text{AH en }-\\infty :", placeholder: "ex : y = 17/3" }, { label: "En +∞", labelLatex: "\\text{AH en }+\\infty :", placeholder: "ex : y = −17/3" }];
+  return [{ label: "Asymptote horizontale", labelLatex: "\\text{AH} :", placeholder: "ex : y = 17/3" }];
 }
 
 const coteT = (c: 0 | 1) => (c === 0 ? "à gauche" : "à droite");
@@ -200,7 +202,7 @@ export function reponse(e: E, p: PhaseTableauLimites): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(e: E, p: PhaseTableauLimites): string {
-  if (p === "horiz" && estOblique(e.sit)) return "Équation non reconnue : écris la droite avec x, par exemple 2x − 1 (ou y = 2x − 1). Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un entier, par exemple 3 ou −2. Cette saisie ne compte pas comme une tentative.";
+  if (p === "horiz" && estOblique(e.sit)) return "Équation non reconnue : écris l'équation de la droite, par exemple y = 2x − 1. Cette saisie ne compte pas comme une tentative.";
+  return "Équation non reconnue : écris l'équation de l'asymptote, par exemple x = 3 ou y = −2. Cette saisie ne compte pas comme une tentative.";
 }
 

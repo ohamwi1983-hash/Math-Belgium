@@ -252,7 +252,7 @@ export function bonneOption100(e: E, p: P): string {
 }
 
 export function champs100(): ChampEcran[] {
-  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
+  return [{ label: "Nombre cherché", labelLatex: "N=", placeholder: "ex : 1 037", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 /** Formule du type appliquée à l'instance (LaTeX, sans le résultat). */

@@ -112,10 +112,10 @@ export function champs(e: E, p: P): ChampEcran[] {
           { label: "Ligne (unité et dixième)", labelLatex: "\\text{ligne}", placeholder: "par exemple 0,7" },
           { label: "Colonne (centième)", labelLatex: "\\text{colonne}", placeholder: "par exemple 0,05" },
         ]
-      : [{ label: "Valeur de la table la plus proche", labelLatex: "\\text{case}", placeholder: "quatre décimales" }];
-  if (p === "valeur") return [{ label: e.variante === "directe" ? `Φ(${zL(e.a).replace("{,}", ",")})` : "Probabilité", labelLatex: e.variante === "directe" ? `${phiL(e.a)}=` : "P=", placeholder: "quatre décimales" }];
-  if (p === "cible") return [{ label: "Probabilité à chercher dans la table", labelLatex: "\\Phi(t)=", placeholder: "quatre décimales" }];
-  return [{ label: "z", labelLatex: "z=", placeholder: "au centième" }];
+      : [{ label: "Valeur de la table la plus proche", labelLatex: "\\text{case}", placeholder: "ex : 0,0137" }];
+  if (p === "valeur") return [{ label: e.variante === "directe" ? `Φ(${zL(e.a).replace("{,}", ",")})` : "Probabilité", labelLatex: e.variante === "directe" ? `${phiL(e.a)}=` : "P=", placeholder: "ex : 0,0137" }];
+  if (p === "cible") return [{ label: "Probabilité à chercher dans la table", labelLatex: "\\Phi(t)=", placeholder: "ex : 0,0137" }];
+  return [{ label: "z", labelLatex: "z=", placeholder: "ex : 3,71" }];
 }
 
 export function reponse(e: E, p: P): Frag[] {

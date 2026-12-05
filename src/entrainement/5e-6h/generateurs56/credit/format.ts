@@ -129,9 +129,9 @@ export function champs(e: E, p: P): ChampEcran[] {
         { label: "capital restant dû", labelLatex: "R=", unite: "€", placeholder: "ex : 1 669,98" },
       ];
     case "amortissement":
-      return [{ label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex : 200" }];
+      return [{ label: "amortissement", labelLatex: "A=", unite: "€", placeholder: "ex : 1 037,37" }];
     case "interet1":
-      return [{ label: "intérêt du premier mois", labelLatex: "I_1=", unite: "€", placeholder: "ex : 48" }];
+      return [{ label: "intérêt du premier mois", labelLatex: "I_1=", unite: "€", placeholder: "ex : 1 037,37" }];
     case "mensualiteK":
       return [{ label: "mensualité", labelLatex: `m_{${e.rang}}=`, unite: "€", placeholder: "ex : 230,40" }];
     case "totalInterets":

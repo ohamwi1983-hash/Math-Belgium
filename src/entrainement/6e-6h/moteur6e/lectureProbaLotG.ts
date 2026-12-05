@@ -40,10 +40,10 @@ export function probabiliteApprochee(texte: string, attendu: number): boolean {
 }
 
 export const MESSAGE_APPROCHEE_PROBA =
-  "Ta valeur est une valeur approchée : on demande la probabilité exacte (une fraction, ou un décimal s'il est exact). Cela ne compte pas comme une tentative.";
+  "C'est une valeur approchée : on demande la probabilité exacte (une fraction, ou un décimal s'il est exact). Cette saisie ne compte pas comme une tentative.";
 
 export const MESSAGE_ILLISIBLE_PROBA =
-  "Je n'arrive pas à lire ta réponse (exemples d'écritures : 3/20, 0,15, 15 %). Cela ne compte pas comme une tentative.";
+  "Probabilité non reconnue : écris une fraction, un décimal ou un pourcentage, par exemple 3/20, 0,15 ou 15 %. Cette saisie ne compte pas comme une tentative.";
 
 /** Valeur égale (à 1e-9) à l'une des valeurs candidates (messages ciblés). */
 export function vaut(texte: string, candidat: number): boolean {

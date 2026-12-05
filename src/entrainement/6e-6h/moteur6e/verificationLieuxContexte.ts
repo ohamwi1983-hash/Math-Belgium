@@ -22,7 +22,7 @@ const valeursParam = (e: E): number[] => (e.variante === "echelle" ? [0.6, 1.7, 
 export function messageIllisible(e: E, p: PhaseLC): string {
   if (p === "parametre" && ecranCoordonnees(e)) return `Expression non reconnue : écris une expression en ${parametre(e)}, par exemple ${e.variante === "echelle" ? "a/2 ou √(36 − a²)/2" : "1 + t ou (4 + 3t)/3"}. Cette saisie ne compte pas comme une tentative.`;
   if (p === "parametre") return "Équation non reconnue : écris une égalité en x, y et m, par exemple y = −(x − 3)/m ou x + m(y − 2) = 0. Cette saisie ne compte pas comme une tentative.";
-  if (p === "extremites") return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (3 ; 0) ; (0 ; 3). Cette saisie ne compte pas comme une tentative.";
+  if (p === "extremites") return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (3 ; 0) ou (0 ; 3). Cette saisie ne compte pas comme une tentative.";
   return "Équation non reconnue : écris une égalité en x et y, par exemple x² + y² = 9 ou 2x − y + 1 = 0. Cette saisie ne compte pas comme une tentative.";
 }
 

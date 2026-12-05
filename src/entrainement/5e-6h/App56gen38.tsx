@@ -6,8 +6,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum/core/phiHorsExtremum";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen38Libre, genererExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum";
 import type { IdVariantePhi } from "./generateurs56/phiHorsExtremum";
-import { DEFINITION_PHI_HORS_EXTREMUM } from "./generateurs56/phiHorsExtremum/ui/definitionPhiHorsExtremum";
-import type { PhasePhi } from "./generateurs56/phiHorsExtremum/ui/formatPhiHorsExtremum";
+import { DEFINITION_PHI_HORS_EXTREMUM_ECRAN } from "./generateurs56/phiHorsExtremum/ui/definitionPhiHorsExtremum";
 
 /**
  * `56gen38` — « Choisir φ quand le départ n'est pas un extremum » (5e (6h), « Fonctions trigonométriques »,
@@ -27,12 +26,12 @@ function premierExercice(): ExercicePhiHorsExtremum {
 
 export function App56gen38() {
   const [premier] = useState(premierExercice);
-  const config: ConfigAppEcrans<ExercicePhiHorsExtremum, PhasePhi> = {
+  const config: ConfigAppEcrans<ExercicePhiHorsExtremum, string> = {
     id: "56gen38",
     titre: "Choisir φ quand le départ n'est pas un extremum",
     eyebrow: "5e (6h) — Entraînement",
     sousTitre: "Fonctions trigonométriques",
-    definition: DEFINITION_PHI_HORS_EXTREMUM,
+    definition: DEFINITION_PHI_HORS_EXTREMUM_ECRAN,
     catalogue: CATALOGUE_VARIANTES,
     genererLibre: genererExercice56gen38Libre,
     genererVariante: VARIANTE,

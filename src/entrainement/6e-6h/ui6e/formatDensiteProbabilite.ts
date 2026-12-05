@@ -111,9 +111,9 @@ export function consigne113(e: E, p: P): Frag[] {
 }
 
 export function champs113(_e: E, p: P): ChampEcran[] {
-  if (p === "k") return [{ label: "k", labelLatex: "k=", placeholder: "valeur exacte" }];
-  if (p === "esperance") return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "valeur exacte" }];
-  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "valeur exacte" }];
+  if (p === "k") return [{ label: "k", labelLatex: "k=", placeholder: "ex : 17/37" }];
+  if (p === "esperance") return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "ex : 17/37" }];
+  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 17/37" }];
 }
 
 export function reponse113(e: E, p: P): Frag[] {
@@ -131,7 +131,7 @@ export function reponse113(e: E, p: P): Frag[] {
 
 export const recap113 = reponse113;
 
-export const messageIllisible113 = (): string => "Nombre non reconnu : écris une fraction (par exemple 3/16) ou un décimal exact. Cela ne compte pas comme une tentative.";
+export const messageIllisible113 = (): string => "Nombre non reconnu : écris une fraction, par exemple 3/16 ou un décimal exact. Cette saisie ne compte pas comme une tentative.";
 
 export function aide1_113(e: E, p: P): AideEcran {
   switch (p) {

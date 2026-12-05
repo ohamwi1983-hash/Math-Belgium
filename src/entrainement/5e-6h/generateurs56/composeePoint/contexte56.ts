@@ -161,12 +161,12 @@ function mode(e: ExerciceContexte, p: PhaseContexte): ModeEcran {
     return { type: "champs", champs: [{ label: "Prix de vente en fonction de x", labelLatex: "(V\\circ A)(x)=", placeholder: "ex : -0,02x² + 18x + 110", apercu: true }] };
   }
   if (e.variante === "gaz") {
-    if (p === "e1") return { type: "champs", champs: [{ label: "Volume", labelLatex: `V(${d.t0})=`, unite: "m³", placeholder: "ex : 0,015" }] };
+    if (p === "e1") return { type: "champs", champs: [{ label: "Volume", labelLatex: `V(${d.t0})=`, unite: "m³", placeholder: "ex : 1,37" }] };
     if (p === "e2") return { type: "champs", champs: [{ label: "Pression", labelLatex: `p\\big(V(${d.t0})\\big)\\approx`, unite: "Pa", placeholder: "ex : 350000" }] };
-    return { type: "champs", champs: [{ label: "Instant", labelLatex: "t\\approx", unite: "s", placeholder: "ex : 2,45" }] };
+    return { type: "champs", champs: [{ label: "Instant", labelLatex: "t\\approx", unite: "s", placeholder: "ex : 137,3" }] };
   }
   const i = PHASES.indexOf(p);
-  return { type: "champs", champs: [{ label: "Image", labelLatex: `h\\left(${e.xs![i]!.L}\\right)=`, placeholder: "ex : √7 ou sqrt(7)", saisie: { type: "existence", valeur: "n'existe pas" } }] };
+  return { type: "champs", champs: [{ label: "Image", labelLatex: `h\\left(${e.xs![i]!.L}\\right)=`, placeholder: "ex : √13 ou sqrt(13)", saisie: { type: "existence", valeur: "n'existe pas" } }] };
 }
 
 function diagnostiquer(e: ExerciceContexte, p: PhaseContexte, v: string[]): StatutVerification[] {

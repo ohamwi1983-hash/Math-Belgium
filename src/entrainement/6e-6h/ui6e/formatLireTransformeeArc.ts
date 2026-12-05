@@ -138,12 +138,12 @@ export function consigne(e: E, phase: PhaseLireTransformee): Frag[] {
 export function champs(_e: E, phase: PhaseLireTransformee): ChampEcran[] {
   if (phase === "mn")
     return [
-      { label: "m", labelLatex: "m=", placeholder: "ex. : 1/2" },
-      { label: "n", labelLatex: "n=", placeholder: "ex. : -3/2" },
+      { label: "m", labelLatex: "m=", placeholder: "ex : 7/13" },
+      { label: "n", labelLatex: "n=", placeholder: "ex : −13/7" },
     ];
   return [
-    { label: "k", labelLatex: "k=", placeholder: "ex. : -2 ou 1/2" },
-    { label: "c", labelLatex: "c=", placeholder: "ex. : π/4" },
+    { label: "k", labelLatex: "k=", placeholder: "ex : −7/13" },
+    { label: "c", labelLatex: "c=", placeholder: "ex : 3π/13 ou 3pi/13" },
   ];
 }
 

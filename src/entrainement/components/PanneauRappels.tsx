@@ -29,7 +29,7 @@ const TONS = { correcte: "réussi", aide: "réussi avec aide", revele: "réponse
  * ✗ rouge (révélée). « Revoir › » (cible ≥ 48 px) ouvre la même `FicheReponseEcran` que le clic sur
  * la puce d'avant — seulement quand la correspondance ligne ↔ écran est sûre (`useLignesRappel`) et
  * que le générateur a une fiche ; sinon rien n'est inventé. Partagé par les `RecapitulatifPanel` des
- * trois chantiers et les socles d'écrans (`AppEcransTrigo`, `AppEcransExp`).
+ * trois chantiers et les socles d'écrans (`AppEcransTrigo`).
  */
 export function PanneauRappels({ entrees }: { entrees: EntreeRappel[] }) {
   const lignes = useLignesRappel(entrees.map((e) => e.revele));

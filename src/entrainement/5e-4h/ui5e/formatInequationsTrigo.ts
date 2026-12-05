@@ -143,17 +143,17 @@ export function consigne(e: E, phase: PhaseInequation): Frag[] {
 export function champs(_e: E, phase: PhaseInequation): ChampEcran[] {
   switch (phase) {
     case "isoler":
-      return [{ label: "m", labelLatex: "m =", placeholder: "ex. : 1/2 ou −√3/2" }];
+      return [{ label: "m", labelLatex: "m =", placeholder: "ex : 2/7 ou −√5/3 (ou -sqrt(5)/3)" }];
     case "arc":
       return [
-        { label: "u₁", labelLatex: "u_1 =", placeholder: "ex. : π/6" },
-        { label: "u₂", labelLatex: "u_2 =", placeholder: "ex. : 5π/6" },
+        { label: "u₁", labelLatex: "u_1 =", placeholder: "ex : 2π/7 ou 2pi/7" },
+        { label: "u₂", labelLatex: "u_2 =", placeholder: "ex : 9π/7 ou 9pi/7" },
       ];
     case "retour":
       return [
-        { label: "x₁", labelLatex: "x_1 =", placeholder: "ex. : π/4" },
-        { label: "x₂", labelLatex: "x_2 =", placeholder: "ex. : 7π/12" },
-        { label: "p", labelLatex: "p =", placeholder: "ex. : π" },
+        { label: "x₁", labelLatex: "x_1 =", placeholder: "ex : π/7 ou pi/7" },
+        { label: "x₂", labelLatex: "x_2 =", placeholder: "ex : 4π/7 ou 4pi/7" },
+        { label: "p", labelLatex: "p =", placeholder: "ex : 2π/7 ou 2pi/7" },
       ];
     default:
       return [];
@@ -227,8 +227,8 @@ export function aide2(e: E, phase: PhaseInequation): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseInequation): string {
-  if (phase === "isoler") return "Nombre non reconnu : écris une valeur comme 1/2, −√3/2 ou 0,87. Cette saisie ne compte pas comme une tentative.";
-  return "Angle non reconnu : écris un angle en radians comme π/6, −5π/12 ou 2π/3 (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "isoler") return "Nombre non reconnu : écris un nombre, par exemple 2/7, −√5/3 ou 0,87 (« sqrt(5) » est accepté). Cette saisie ne compte pas comme une tentative.";
+  return "Angle non reconnu : écris un angle en radians, par exemple 2π/7, −5π/7 ou 9pi/7 (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

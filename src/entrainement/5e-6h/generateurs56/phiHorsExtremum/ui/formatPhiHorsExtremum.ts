@@ -214,19 +214,19 @@ export function champs(e: E, phase: PhasePhi): ChampEcran[] {
   switch (phase) {
     case "parametres":
       return [
-        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 15" },
-        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : 17" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : π/4 (ou pi/4) ou 0,79" },
+        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 13,7" },
+        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : 17,3" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : π/13 (ou pi/13) ou 0,24" },
       ];
     case "sinus":
-      return [{ label: "sin φ", labelLatex: "\\sin\\varphi =", placeholder: e.mode === "exact" ? "ex : 1/2" : "ex : 0,35" }];
+      return [{ label: "sin φ", labelLatex: "\\sin\\varphi =", placeholder: e.mode === "exact" ? "ex : −2/9" : "ex : 0,013" }];
     case "candidats":
       return [
-        { label: "φ₁", labelLatex: "\\varphi_1 =", placeholder: e.mode === "exact" ? "ex : π/6 ou pi/6" : "ex : 0,36" },
-        { label: "φ₂", labelLatex: "\\varphi_2 =", placeholder: e.mode === "exact" ? "ex : 5π/6 ou 5pi/6" : "ex : 2,78" },
+        { label: "φ₁", labelLatex: "\\varphi_1 =", placeholder: e.mode === "exact" ? "ex : 2π/9 ou 2pi/9" : "ex : 0,47" },
+        { label: "φ₂", labelLatex: "\\varphi_2 =", placeholder: e.mode === "exact" ? "ex : 7π/9 ou 7pi/9" : "ex : 2,67" },
       ];
     case "maximum":
-      return [{ label: "t", labelLatex: "t =", unite: e.contexte.tempsLong, placeholder: "ex : 4/3 ou 1,33" }];
+      return [{ label: "t", labelLatex: "t =", unite: e.contexte.tempsLong, placeholder: "ex : 137/3 ou 45,67" }];
     default:
       return [];
   }
@@ -314,9 +314,9 @@ export function aide2(e: E, phase: PhasePhi): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhasePhi): string {
-  if (phase === "parametres") return "Nombre non reconnu : écris un nombre comme 15, 2,5 ou π/4 (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
-  if (phase === "candidats") return "Angle non reconnu : écris un angle en radians comme π/6, −5π/6 ou 0,36. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre comme 1/2, 0,35 ou 4/3. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "parametres") return "Nombre non reconnu : écris un nombre, par exemple 13,7, 2,5 ou π/13 (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "candidats") return "Angle non reconnu : écris un angle en radians, par exemple 2π/9, −7π/9 ou 0,47 (« π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple −2/9, 0,29 ou 137/3 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

@@ -111,8 +111,8 @@ export function champs(e: E, phase: PhaseIrrationnelle): ChampEcran[] {
     case "limites":
     case "horizontales":
       return [
-        { label: "limite en plus l'infini", labelLatex: "\\lim\\limits_{x\\to+\\infty}f(x)=", placeholder: "ex : 5/2", saisie: { type: "limite" } },
-        { label: "limite en moins l'infini", labelLatex: "\\lim\\limits_{x\\to-\\infty}f(x)=", placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite en plus l'infini", labelLatex: "\\lim\\limits_{x\\to+\\infty}f(x)=", placeholder: "ex : 17/13", saisie: { type: "limite" } },
+        { label: "limite en moins l'infini", labelLatex: "\\lim\\limits_{x\\to-\\infty}f(x)=", placeholder: "ex : 17/13", saisie: { type: "limite" } },
       ];
     case "cauchyPlus":
     case "cauchyMoins":
@@ -123,8 +123,8 @@ export function champs(e: E, phase: PhaseIrrationnelle): ChampEcran[] {
     case "verticales": {
       const k = (e as ExerciceQuotientRacine).k;
       return [
-        { label: `limite à droite de ${k}`, labelLatex: `\\lim\\limits_{x\\to ${k}^{+}}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
-        { label: `limite à gauche de −${k}`, labelLatex: `\\lim\\limits_{x\\to -${k}^{-}}f(x)=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: `limite à droite de ${k}`, labelLatex: `\\lim\\limits_{x\\to ${k}^{+}}f(x)=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
+        { label: `limite à gauche de −${k}`, labelLatex: `\\lim\\limits_{x\\to -${k}^{-}}f(x)=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
       ];
     }
     default:

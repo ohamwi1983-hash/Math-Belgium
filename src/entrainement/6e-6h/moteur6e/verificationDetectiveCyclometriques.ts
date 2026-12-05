@@ -70,7 +70,7 @@ export function approchee(e: E, phase: PhaseDetectiveCyclo, valeurs: string[]): 
   const c = copie(e);
   for (let i = 0; i < c.valeurs.length; i++) {
     const v = c.valeurs[i];
-    if (v.genre === "nombre" && estApprochee(valeurs[i] ?? "", v.nombre!)) return "Ta valeur est une valeur approchée : on demande la valeur exacte (fraction, racine, π). Cela ne compte pas comme une tentative.";
+    if (v.genre === "nombre" && estApprochee(valeurs[i] ?? "", v.nombre!)) return "C'est une valeur approchée : on demande la valeur exacte (fraction, racine, π). Cette saisie ne compte pas comme une tentative.";
   }
   return null;
 }

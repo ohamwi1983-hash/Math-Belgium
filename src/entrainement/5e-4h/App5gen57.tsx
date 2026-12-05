@@ -3,8 +3,7 @@ import type { ConfigAppEcrans } from "./components5e/AppEcransTrigo";
 import type { ExerciceRelevesSinusoide } from "./core5e/relevesSinusoide";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceRelevesSinusoide } from "./generateurs5e/relevesSinusoide";
 import type { IdVarianteReleves } from "./generateurs5e/relevesSinusoide";
-import { DEFINITION_RELEVES_SINUSOIDE } from "./ui5e/definitionRelevesSinusoide";
-import type { PhaseReleves } from "./ui5e/formatRelevesSinusoide";
+import { DEFINITION_RELEVES_SINUSOIDE_ECRAN } from "./ui5e/definitionRelevesSinusoide";
 
 /**
  * `5gen57` — « Modéliser des relevés réels par une sinusoïde » (5e ch. 2, § 8, processus 3
@@ -12,10 +11,10 @@ import type { PhaseReleves } from "./ui5e/formatRelevesSinusoide";
  * max, min et T, calculer A, b, ω, puis φ par le maximum, prévoir une valeur, calculer la durée
  * au-dessus d'un seuil. `?code=` : mêmes fonctions que l'adaptateur papier.
  */
-const CONFIG: ConfigAppEcrans<ExerciceRelevesSinusoide, PhaseReleves> = {
+const CONFIG: ConfigAppEcrans<ExerciceRelevesSinusoide, string> = {
   id: "5gen57",
   titre: "Modéliser des relevés réels par une sinusoïde",
-  definition: DEFINITION_RELEVES_SINUSOIDE,
+  definition: DEFINITION_RELEVES_SINUSOIDE_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceRelevesSinusoide,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteReleves),

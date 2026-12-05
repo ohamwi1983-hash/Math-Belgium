@@ -162,25 +162,25 @@ export function champs(e: E, phase: PhaseReleves): ChampEcran[] {
   switch (phase) {
     case "lecture":
       return [
-        { label: "max", labelLatex: "\\max =", unite: u, placeholder: e.variante === "juneau" ? "ex : 15,5" : "ex : 4,6" },
-        { label: "min", labelLatex: "\\min =", unite: u, placeholder: "ex : 0,8" },
-        { label: "T", labelLatex: "T =", unite: uniteLongue(e), placeholder: "ex : 12,4" },
+        { label: "max", labelLatex: "\\max =", unite: u, placeholder: "ex : 41,7" },
+        { label: "min", labelLatex: "\\min =", unite: u, placeholder: "ex : −13,7" },
+        { label: "T", labelLatex: "T =", unite: uniteLongue(e), placeholder: "ex : 13,7" },
       ];
     case "parametres":
       return [
-        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 1,9" },
-        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : 2,7" },
-        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : 2π/12,4 (ou 2pi/12,4) ou 0,5067" },
+        { label: "A", labelLatex: "A =", unite: u, placeholder: "ex : 27,7" },
+        { label: "b", labelLatex: "b =", unite: u, placeholder: "ex : −13,7" },
+        { label: "ω", labelLatex: "\\omega =", placeholder: "ex : 2π/13,7 (ou 2pi/13,7) ou 0,4586" },
       ];
     case "phase":
       if (e.variante === "temp24h")
         return [
-          { label: "t max", labelLatex: "t_{\\max} =", unite: "h", placeholder: "ex : 14" },
-          { label: "φ", labelLatex: "\\varphi =", placeholder: "ex : −1,37" },
+          { label: "t max", labelLatex: "t_{\\max} =", unite: "h", placeholder: "ex : 25,5" },
+          { label: "φ", labelLatex: "\\varphi =", placeholder: "ex : 2,93" },
         ];
-      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex : −1,37" }];
+      return [{ label: "φ", labelLatex: "\\varphi =", placeholder: "ex : 2,93" }];
     case "prevision":
-      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) =`, unite: u, placeholder: "ex : 3,41" }];
+      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) =`, unite: u, placeholder: "ex : 41,37" }];
     case "ecart":
       return [{ label: "écart", labelLatex: "\\text{écart} =", unite: u, placeholder: "ex : −0,35" }];
   }
@@ -251,7 +251,7 @@ export function aide2(e: E, phase: PhaseReleves): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, _phase: PhaseReleves): string {
-  return "Nombre non reconnu : écris un nombre comme 4,6, −1,37 ou 2π/12,4 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 41,7, −1,3 ou 2π/13,7 (virgule ou point ; « π » ou « pi »). Cette saisie ne compte pas comme une tentative.";
 }
 
 function egal(x: number, dec: number): string {

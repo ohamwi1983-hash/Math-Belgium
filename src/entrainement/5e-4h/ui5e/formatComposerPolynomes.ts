@@ -190,15 +190,15 @@ export function consigne(e: E, phase: PhaseComposerPolynomes): Frag[] {
 export function champs(e: E, phase: PhaseComposerPolynomes): ChampEcran[] {
   switch (phase) {
     case "substitution":
-      return [{ label: "f(g(x))", labelLatex: "f\\big(g(x)\\big) =", placeholder: "ex. : 3(x + 1)² − 2", apercu: true }];
+      return [{ label: "f(g(x))", labelLatex: "f\\big(g(x)\\big) =", placeholder: "ex : 7(x − 13)² + 11", apercu: true }];
     case "fog":
-      return [{ label: "(f∘g)(x)", labelLatex: "(f\\circ g)(x) =", placeholder: "ex. : −3x² + 5x − 1", apercu: true }];
+      return [{ label: "(f∘g)(x)", labelLatex: "(f\\circ g)(x) =", placeholder: "ex : 7x² − 13x + 11", apercu: true }];
     case "gof":
-      return [{ label: "(g∘f)(x)", labelLatex: "(g\\circ f)(x) =", placeholder: "ex. : 2x² + x − 7", apercu: true }];
+      return [{ label: "(g∘f)(x)", labelLatex: "(g\\circ f)(x) =", placeholder: "ex : 7x² + 13x − 11", apercu: true }];
     case "point":
       return [
-        { label: `g(${e.a})`, labelLatex: `g(${e.a}) =`, placeholder: "ex. : −5" },
-        { label: `(f∘g)(${e.a})`, labelLatex: `(f\\circ g)(${e.a}) =`, placeholder: "ex. : 26" },
+        { label: `g(${e.a})`, labelLatex: `g(${e.a}) =`, placeholder: "ex : −7/3" },
+        { label: `(f∘g)(${e.a})`, labelLatex: `(f\\circ g)(${e.a}) =`, placeholder: "ex : 13/7" },
       ];
     default:
       return [];
@@ -273,8 +273,8 @@ export function aide2(e: E, phase: PhaseComposerPolynomes): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseComposerPolynomes): string {
-  if (phase === "point") return "Nombre non reconnu : écris un entier comme −7 ou 25. Cette saisie ne compte pas comme une tentative.";
-  return "Expression non reconnue : écris un polynôme en x comme 4x² − 12x + 10 ou 3(2x − 1)² + 5 (« x^2 » ou « x² »). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "point") return "Nombre non reconnu : écris un nombre entier, par exemple −7 ou 25. Cette saisie ne compte pas comme une tentative.";
+  return "Expression non reconnue : écris un polynôme en x, par exemple 4x² − 12x + 10 ou 3(2x − 1)² + 5 (« x^2 » ou « x² »). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

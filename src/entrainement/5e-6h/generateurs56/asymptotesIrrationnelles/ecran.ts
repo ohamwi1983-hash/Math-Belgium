@@ -6,6 +6,8 @@ import { MESSAGES_56 } from "../../commun56/messages56";
 import type { ExerciceIrrationnelle } from "./index";
 import type { PhaseIrrationnelle } from "./format";
 import { DEFINITION_IRRATIONNELLE } from "./definition";
+import { optionsDomaine } from "./format";
+import { egaux, lireEnsemble } from "../../../5e-4h/moteur5e/ensemblesReels";
 
 /**
  * `56gen74` — définition d'ÉCRAN (lot 2 de la saisie, décision du professeur : une asymptote se TAPE en entier dans un
@@ -28,14 +30,49 @@ function versMP(texte: string): string[] | null | "pas" {
 }
 const infL = (p: P) => (p === "cauchyPlus" ? "+\\infty" : "-\\infty");
 
+/** LaTeX d'une option de domaine (« \mathopen{]}-\infty\,;\,-2\mathclose{]}\cup… ») → écriture lue par `lireEnsemble`. */
+function texteOption(latex: string): string {
+  return latex
+    .replace(/\\mathopen\{([[\]])\}/g, "$1")
+    .replace(/\\mathclose\{([[\]])\}/g, "$1")
+    .replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
+    .replace(/\\,/g, " ")
+    .replace(/\\\{/g, "{")
+    .replace(/\\\}/g, "}");
+}
+
+/**
+ * Domaine CONSTRUIT (lot 3 de la saisie, tâche « le même problème ailleurs » : le domaine se construit avec le constructeur
+ * du professeur, comme 5gen1, au lieu d'un choix entre quatre ensembles) → id de l'option du papier qu'il égale (« bonne »,
+ * ou un distracteur : la vérification d'origine garde ses messages ciblés), « autre » s'il n'en égale aucune ; `null` si
+ * illisible.
+ */
+function idDomaine(e: E, texte: string): string | null {
+  const lu = lireEnsemble(texte);
+  if (!lu) return null;
+  for (const o of optionsDomaine(e)) {
+    const l = o.fragments[0]?.type === "latex" ? lireEnsemble(texteOption(o.fragments[0].valeur)) : null;
+    if (l && lu.defauts.length === 0 && egaux(lu.ensemble, l.ensemble)) return o.id;
+  }
+  return "autre";
+}
+
 export const DEFINITION_IRRATIONNELLE_ECRAN: DefinitionEcrans<E, P> = {
   ...D,
-  mode: (e, p) => (CAUCHY.includes(p) ? { type: "champs", champs: [{ label: "Asymptote oblique", labelLatex: `\\text{AO en }${infL(p)} :`, placeholder: "ex : y=2x+1" }] } : D.mode(e, p)),
+  mode: (e, p) =>
+    p === "domaine" ? { type: "ensemble", prefixApercu: "\\text{dom}\\,f=" } : CAUCHY.includes(p) ? { type: "champs", champs: [{ label: "Asymptote oblique", labelLatex: `\\text{AO en }${infL(p)} :`, placeholder: "ex : y=2x+1" }] } : D.mode(e, p),
+  estChoix: (e, p) => (p === "domaine" ? false : D.estChoix(e, p)),
   consigneEcran: (e, p): Frag[] =>
     CAUCHY.includes(p)
       ? [tx("En "), lx(infL(p)), tx(", "), lx("f"), tx(" tend vers l'infini. Calcule "), lx(`m=\\lim\\limits_{x\\to ${infL(p)}}\\dfrac{f(x)}{x}`), tx(" et "), lx(`p=\\lim\\limits_{x\\to ${infL(p)}}\\big(f(x)-mx\\big)`), tx(", puis écris l'équation de l'asymptote oblique.")]
-      : D.consigne(e, p),
+      : p === "domaine"
+        ? [tx("Détermine le domaine de "), lx("f"), tx(" : construis-le.")]
+        : D.consigne(e, p),
   diagnostiquer: (e, p, v) => {
+    if (p === "domaine") {
+      const id = idDomaine(e, v[0] ?? "");
+      return id === null ? ["parse_error"] : D.diagnostiquer(e, p, [id]);
+    }
     if (!CAUCHY.includes(p)) return D.diagnostiquer(e, p, v);
     const mp = versMP(v[0] ?? "");
     if (mp === null) return ["parse_error"];
@@ -47,9 +84,13 @@ export const DEFINITION_IRRATIONNELLE_ECRAN: DefinitionEcrans<E, P> = {
     return null;
   },
   piege: (e, p, v) => {
+    if (p === "domaine") {
+      const id = idDomaine(e, v[0] ?? "");
+      return id === null ? null : D.piege(e, p, [id]);
+    }
     if (!CAUCHY.includes(p)) return D.piege(e, p, v);
     const mp = versMP(v[0] ?? "");
     return Array.isArray(mp) ? D.piege(e, p, mp) : null;
   },
-  messageIllisible: (e, p) => (CAUCHY.includes(p) ? MESSAGES_56.asymptote : D.messageIllisible(e, p)),
+  messageIllisible: (e, p) => (CAUCHY.includes(p) ? MESSAGES_56.asymptote : p === "domaine" ? "Ensemble non reconnu : construis-le avec les boutons, par exemple Intervalle(s) puis ]−∞ ; −2] et [2 ; +∞[. Cette saisie ne compte pas comme une tentative." : D.messageIllisible(e, p)),
 };

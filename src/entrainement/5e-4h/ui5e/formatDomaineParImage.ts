@@ -1,6 +1,6 @@
 import type { ExerciceDomaineParImage, Exterieure, Interieure } from "../core5e/domaineParImage";
 import { ensembleL } from "../moteur5e/ensembleSaisi";
-import type { AideEcran, Frag, ModeEcran } from "./ecransTrigo.types";
+import type { AideEcran, Frag } from "./ecransTrigo.types";
 import { lx, tx } from "./ecransTrigo.types";
 
 /**
@@ -97,7 +97,6 @@ export function consigne(e: E, phase: PhaseDomaineParImage): Frag[] {
   }
 }
 
-export const MODE_ENSEMBLE: ModeEcran = { type: "intervalles", variable: "x", placeholders: ["ex. : −inf", "ex. : 3/2"], vide: true };
 
 // ============================================================================
 // Aides (deux niveaux, jamais la réponse).
@@ -191,7 +190,7 @@ export function aide2(e: E, phase: PhaseDomaineParImage): AideEcran | null {
 }
 
 export function messageIllisible(): string {
-  return "Borne non reconnue : écris un nombre (3, −1/2, 0,5) ou un infini (« +inf », « -inf » ou « ∞ »). Cette saisie ne compte pas comme une tentative.";
+  return "Borne non reconnue : écris chaque borne comme un nombre, par exemple 3, −1/2 ou 0,5 (pour l'infini, touche −∞ ou +∞). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

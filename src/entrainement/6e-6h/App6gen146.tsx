@@ -1,5 +1,5 @@
-import { AppEcransExp } from "./components6e/AppEcransExp";
-import type { ConfigAppEcrans } from "./components6e/AppEcransExp";
+import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
+import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExercicePuissances } from "./core6e/puissancesSansCalculatrice.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercicePuissances } from "./generateurs6e/puissancesSansCalculatrice";
 import { DEFINITION_PUISSANCES } from "./ui6e/definitionPuissancesSansCalculatrice";
@@ -20,8 +20,10 @@ const CONFIG: ConfigAppEcrans<ExercicePuissances, PhasePuissances> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExercicePuissances,
   genererVariante: construireAvecVariante,
+  eyebrow: "6e — Entraînement",
+  sousTitre: "Chapitre 2 — Fonctions exponentielles",
 };
 
 export function App6gen146() {
-  return <AppEcransExp config={CONFIG} />;
+  return <AppEcransTrigo config={CONFIG} />;
 }

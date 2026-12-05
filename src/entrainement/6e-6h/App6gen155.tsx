@@ -1,5 +1,5 @@
-import { AppEcransExp } from "./components6e/AppEcransExp";
-import type { ConfigAppEcrans } from "./components6e/AppEcransExp";
+import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
+import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceDeriveeReciproque } from "./core6e/deriveeReciproquePoint.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceReciproque } from "./generateurs6e/deriveeReciproquePoint";
 import { DEFINITION_RECIPROQUE } from "./ui6e/definitionDeriveeReciproquePoint";
@@ -19,9 +19,10 @@ const CONFIG: ConfigAppEcrans<ExerciceDeriveeReciproque, PhaseReciproque> = {
   genererLibre: genererExerciceReciproque,
   genererVariante: construireAvecVariante,
   nombrePuces: 4,
+  eyebrow: "6e — Entraînement",
   sousTitre: "Chapitre 1 — Fonctions réciproques & cyclométriques",
 };
 
 export function App6gen155() {
-  return <AppEcransExp config={CONFIG} />;
+  return <AppEcransTrigo config={CONFIG} />;
 }

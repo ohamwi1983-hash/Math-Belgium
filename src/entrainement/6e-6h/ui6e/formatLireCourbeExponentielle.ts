@@ -110,13 +110,13 @@ export function consigne(e: E, phase: PhaseLireCourbeExpo): Frag[] {
 export function champs(_e: E, phase: PhaseLireCourbeExpo): ChampEcran[] {
   switch (phase) {
     case "asymptote":
-      return [{ label: "asymptote", labelLatex: "\\text{Asymptote :}", placeholder: "ex. : y = 7" }];
+      return [{ label: "asymptote", labelLatex: "\\text{Asymptote :}", placeholder: "ex : y = 2,5" }];
     case "k":
-      return [{ label: "k", labelLatex: "k =", placeholder: "ex. : 5" }];
+      return [{ label: "k", labelLatex: "k =", placeholder: "ex : 2,5" }];
     case "a":
-      return [{ label: "a", labelLatex: "a =", placeholder: "ex. : 6 ou 1/6" }];
+      return [{ label: "a", labelLatex: "a =", placeholder: "ex : 13 ou 1/13" }];
     case "expression":
-      return [{ label: "f(x) =", labelLatex: "f(x) =", placeholder: "ex. : 5*6^x − 7", apercu: true }];
+      return [{ label: "f(x) =", labelLatex: "f(x) =", placeholder: "ex : 2,5*13^x − 7", apercu: true }];
   }
 }
 

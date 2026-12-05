@@ -1,6 +1,7 @@
 import type { Condition127, Exercice127, Famille127, Nature127, Phase127 } from "../core6e/natureLieu";
 import { OPTIONS_127, elements127, phases127, sommetsOctogone } from "../core6e/natureLieu";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import type { D, P } from "./outilsLieuxLotH1";
 import { ILLISIBLE, apercuDroite, apercuNombre, apercuPoint, apercuPoints, coordL, equationCours, figureAuto, l, membreL, nb, pointsL, t } from "./outilsLieuxLotH1";
 
@@ -125,7 +126,7 @@ export function champs127(e: E, _p: Ph): ChampEcran[] {
         { label: "Rayon", placeholder: "nombre exact", apercuLatex: apercuNombre },
       ];
     case "points":
-      return [{ label: e.nature === "demiDroites" ? "Origines" : "Sommets", placeholder: "(… ; …) ; (… ; …) ; …", apercuLatex: apercuPoints }];
+      return [{ label: e.nature === "demiDroites" ? "Origines" : "Sommets", placeholder: "(… ; …)", apercuLatex: apercuPoints, saisie: listePoints() }];
   }
 }
 

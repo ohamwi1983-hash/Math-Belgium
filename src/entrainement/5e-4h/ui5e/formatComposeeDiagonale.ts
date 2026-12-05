@@ -59,8 +59,8 @@ export function consigne(e: E, phase: PhaseComposeeDiagonale): Frag[] {
 }
 
 export function champs(_e: E, phase: PhaseComposeeDiagonale): ChampEcran[] {
-  if (phase === "premiere") return [{ label: "image lue", placeholder: "ex. : −3" }];
-  if (phase === "valeur") return [{ label: "valeur lue", placeholder: "ex. : 4" }];
+  if (phase === "premiere") return [{ label: "image lue", placeholder: "ex : 2,5" }];
+  if (phase === "valeur") return [{ label: "valeur lue", placeholder: "ex : 2,5" }];
   return [];
 }
 
@@ -118,7 +118,7 @@ export function aide2(e: E, phase: PhaseComposeeDiagonale): AideEcran | null {
 }
 
 export function messageIllisible(): string {
-  return "Nombre non reconnu : écris un entier comme −3 ou 4. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre entier, par exemple −3 ou 4. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function reponse(e: E, phase: PhaseComposeeDiagonale): Frag[] {

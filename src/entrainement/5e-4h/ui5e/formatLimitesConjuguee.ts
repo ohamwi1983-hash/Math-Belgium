@@ -262,13 +262,16 @@ export function optionsForme(): OptionEcran[] {
 
 /** Rappel de syntaxe des champs de limite (remplace l'ancienne rangée de boutons √ / ∞ / −, lot 2 de la saisie). */
 export const AIDE_SAISIE_LIMITE = aideSaisie({ racine: true, infini: true });
+/** Champs de limite en mode `limite` : l'infini se choisit par bouton, seule la racine se tape. */
+export const AIDE_SAISIE_RACINE = aideSaisie({ racine: true });
 
 export function champsPartielles(e: E): ChampEcran[] {
   const m = modeSimplification(e);
   const [n, d] = m === "divX" ? ["Numérateur ÷ x tend vers", "Dénominateur ÷ x tend vers"] : m === "simplifier" ? ["Numérateur simplifié tend vers", "Dénominateur simplifié tend vers"] : ["Numérateur tend vers", "Dénominateur tend vers"];
   return [
-    { label: n, placeholder: "ex. : 3, −2 ou +∞", aideSaisie: AIDE_SAISIE_LIMITE },
-    { label: d, placeholder: "ex. : 2√3 ou +∞", aideSaisie: AIDE_SAISIE_LIMITE },
+    // Limite infinie : boutons « +∞ » / « −∞ » (mode `limite`, comme 5gen20 du professeur) — lot 3 de la saisie.
+    { label: n, placeholder: "ex : −7/3 ou 2√13", aideSaisie: AIDE_SAISIE_RACINE, saisie: { type: "limite" } },
+    { label: d, placeholder: "ex : 2√13 ou 2sqrt(13)", aideSaisie: AIDE_SAISIE_RACINE, saisie: { type: "limite" } },
   ];
 }
 
@@ -329,8 +332,8 @@ export function reponse(e: E, p: PhaseConjuguee): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseConjuguee): string {
-  if (p === "transformer") return "Expression non reconnue : écris une expression en x, par exemple √(x²+3x+1) + x, 3x + 1 ou −x (racine : √ ou sqrt). Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris un nombre exact (3/2, −1/4, √3/6) ou un infini (+∞, −∞, « inf »). Cette saisie ne compte pas comme une tentative.";
+  if (p === "transformer") return "Expression non reconnue : écris une expression en x, par exemple √(x²+3x+1) + x, 3x + 1 ou −x (« √ » ou « sqrt »). Cette saisie ne compte pas comme une tentative.";
+  return "Valeur non reconnue : écris un nombre exact, par exemple 3/2, −1/4 ou √3/6 (« sqrt(3)/6 » est accepté) ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
 }
 
 export const MESSAGE_APPROCHEE = "C'est une valeur approchée : donne la valeur exacte (fraction ou racine, par exemple 3/2 ou √3/6). Cette saisie ne compte pas comme une tentative.";

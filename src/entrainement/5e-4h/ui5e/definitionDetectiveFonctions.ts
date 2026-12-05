@@ -13,6 +13,9 @@ export const DEFINITION_DETECTIVE_FONCTIONS: DefinitionEcrans<ExerciceDetectiveF
   mode: (e, p) => {
     if (p === "ligne") return { type: "choix", options: optionsLigne(e) };
     if (p === "erreur") return { type: "choix", options: optionsErreur(e) };
+    // Domaine : construit avec le constructeur du professeur (lot 3 de la saisie), transmis comme le texte lu par `lireEnsemble`.
+    const v = copie(e).valeur;
+    if (v.genre === "ensemble") return { type: "ensemble", prefixApercu: v.labelLatex, avecVide: true };
     return { type: "champs", champs: [champ(e)] };
   },
   libelle,

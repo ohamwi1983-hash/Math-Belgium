@@ -140,8 +140,8 @@ export function champs(e: E, phase: PhaseFormeSinus): ChampEcran[] {
   switch (phase) {
     case "amplitude":
       return [
-        { label: "amplitude A", labelLatex: "A=", placeholder: "ex : 2" },
-        { label: "décalage vertical b", labelLatex: "b=", placeholder: "ex : −1" },
+        { label: "amplitude A", labelLatex: "A=", placeholder: "ex : 13/7" },
+        { label: "décalage vertical b", labelLatex: "b=", placeholder: "ex : −13/7" },
       ];
     case "phase":
       return [

@@ -152,18 +152,18 @@ export function consigne(e: E, phase: PhaseTrigoLim): Frag[] {
 export function champs(e: E, phase: PhaseTrigoLim): ChampEcran[] {
   switch (phase) {
     case "limiteRef":
-      return [{ label: "limite remarquable", labelLatex: `\\lim\\limits_{x\\to 0}${refL((e as ExerciceQuotient).a)}=`, placeholder: "ex : 1" }];
+      return [{ label: "limite remarquable", labelLatex: `\\lim\\limits_{x\\to 0}${refL((e as ExerciceQuotient).a)}=`, placeholder: "ex : 7/13" }];
     case "facteur":
-      return [{ label: "limite de 1 + cos", labelLatex: `\\lim\\limits_{x\\to 0}\\left(1+${trigL("cos", (e as ExerciceUnMoinsCos).a)}\\right)=`, placeholder: "ex : 2" }];
+      return [{ label: "limite de 1 + cos", labelLatex: `\\lim\\limits_{x\\to 0}\\left(1+${trigL("cos", (e as ExerciceUnMoinsCos).a)}\\right)=`, placeholder: "ex : 7/13" }];
     case "numerateur":
-      return [{ label: "limite du numérateur", labelLatex: `\\lim\\limits_{x\\to ${sousL(pointL(e))}}${numerateurL(e as ExerciceCotes)}=`, placeholder: "ex : 3 ou −π/7 (ou -pi/7)" }];
+      return [{ label: "limite du numérateur", labelLatex: `\\lim\\limits_{x\\to ${sousL(pointL(e))}}${numerateurL(e as ExerciceCotes)}=`, placeholder: "ex : 13/7 ou −π/7 (ou -pi/7)" }];
     case "limites":
       return [
-        { label: "limite à gauche", labelLatex: `${limL(e, "f(x)", "^{-}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
-        { label: "limite à droite", labelLatex: `${limL(e, "f(x)", "^{+}")}=`, placeholder: "ex : 5/2", saisie: { type: "limite" } },
+        { label: "limite à gauche", labelLatex: `${limL(e, "f(x)", "^{-}")}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
+        { label: "limite à droite", labelLatex: `${limL(e, "f(x)", "^{+}")}=`, placeholder: "ex : 17/13", saisie: { type: "limite" } },
       ];
     case "conclure":
-      return [{ label: "limite de f", labelLatex: `${limL(e)}=`, placeholder: "ex : 5/2", ...(e.variante === "infini" ? { saisie: { type: "limite" as const } } : {}) }];
+      return [{ label: "limite de f", labelLatex: `${limL(e)}=`, placeholder: "ex : 17/13", ...(e.variante === "infini" ? { saisie: { type: "limite" as const } } : {}) }];
     default:
       return [];
   }

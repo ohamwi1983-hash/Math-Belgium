@@ -78,7 +78,7 @@ export function estApprochee(brut: string, attendu: number): boolean {
 }
 
 export const MESSAGE_APPROCHEE =
-  "Ta valeur est une valeur approchée : on demande la valeur exacte (une fraction, ou un décimal s'il est exact). Cela ne compte pas comme une tentative.";
+  "C'est une valeur approchée : on demande la valeur exacte (une fraction, ou un décimal s'il est exact). Cette saisie ne compte pas comme une tentative.";
 
 /**
  * Valeur à donner ARRONDIE au centième (ou exacte) : `correct` si la saisie vaut la valeur exacte, ou
@@ -96,7 +96,7 @@ export function statutArrondiCentieme(brut: string, exact: number): StatutVerifi
   return "not_equivalent";
 }
 
-export const MESSAGE_TROP_ARRONDI = "Ta valeur est trop arrondie : donne-la arrondie au centième (deux décimales). Cela ne compte pas comme une tentative.";
+export const MESSAGE_TROP_ARRONDI = "Ta valeur est trop arrondie : donne-la arrondie au centième (deux décimales). Cette saisie ne compte pas comme une tentative.";
 
 /** La saisie vaut-elle (à 1e-9) la valeur candidate (messages ciblés) ? */
 export function vaut(brut: string, candidat: number): boolean {

@@ -125,18 +125,19 @@ export function champs(_e: E, p: P): ChampEcran[] {
   switch (p) {
     case "lambda":
     case "lambdaAjuste":
-      return [{ label: "λ", labelLatex: "\\lambda=", placeholder: "nombre" }];
+      return [{ label: "λ", labelLatex: "\\lambda=", placeholder: "ex : 37,13" }];
     case "esperance":
       return [
-        { label: "E(X)", labelLatex: "E(X)=", placeholder: "nombre" },
-        { label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "au centième" },
+        { label: "E(X)", labelLatex: "E(X)=", placeholder: "ex : 37,13" },
+        { label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "ex : 37,13" },
       ];
     case "mode":
-      return [{ label: "Valeur(s) la plus probable", labelLatex: "k=", placeholder: "entier (ou deux, séparés par « ; »)" }];
+      // Une ou deux valeurs : « k = », puis « + Ajouter une valeur » (comme `EtapeTrouverQ` du professeur) — lot 3 de la saisie.
+      return [{ label: "Valeur(s) la plus probable", labelLatex: "k=", placeholder: "ex : 137", saisie: { type: "liste", ajouter: "+ Ajouter une autre valeur" } }];
     case "seuil":
-      return [{ label: "Seuil k", labelLatex: "k=", placeholder: "entier" }];
+      return [{ label: "Seuil k", labelLatex: "k=", placeholder: "ex : 137" }];
     default:
-      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "quatre décimales" }];
+      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 0,0137" }];
   }
 }
 
@@ -208,6 +209,8 @@ export const DEFINITION_PL: DefinitionEcrans<E, P> = {
   libelle,
   consigneGenerale,
   consigne,
+  // Lot 3 de la saisie : une valeur par champ (« + Ajouter une autre valeur »), plus de liste tapée (le papier garde `consigne`).
+  consigneEcran: (e, p) => (p === "mode" ? [t("Quelle est la valeur la plus probable de "), l("X"), t(" ? S'il y en a deux, ajoute une autre valeur.")] : consigne(e, p)),
   approchee,
   aide1,
   aide2,

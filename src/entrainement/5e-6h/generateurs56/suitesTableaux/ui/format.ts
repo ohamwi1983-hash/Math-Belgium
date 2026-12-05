@@ -169,7 +169,7 @@ export function mode(e: E, p: P): ModeEcran {
     suite1: "\\lim f(x_n)=",
     suite2: "\\lim f(y_n)=",
   };
-  const champ: ChampEcran = { label: libelle(e, p), labelLatex: labels[p], placeholder: "ex : 2,5", saisie: { type: "limite" } };
+  const champ: ChampEcran = { label: libelle(e, p), labelLatex: labels[p], placeholder: "ex : 17/13", saisie: { type: "limite" } };
   return { type: "champs", champs: [champ] };
 }
 

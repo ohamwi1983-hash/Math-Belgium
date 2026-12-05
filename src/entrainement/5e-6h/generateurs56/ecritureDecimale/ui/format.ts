@@ -145,7 +145,7 @@ export function mode(e: E, p: P): ModeEcran {
     case "fraction":
       return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: "x=", placeholder: "ex : 47/22", apercuLatex: apercuFraction }] };
     case "simplifier":
-      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: `${fracL(e.numDonne, e.denDonne)}=`, placeholder: "ex : 7/20", apercuLatex: apercuFraction }] };
+      return { type: "champs", champs: [{ label: "Fraction irréductible", labelLatex: `${fracL(e.numDonne, e.denDonne)}=`, placeholder: "ex : 13/137", apercuLatex: apercuFraction }] };
     case "denominateur":
       return { type: "champs", champs: [{ label: "Décomposition du dénominateur", labelLatex: `${e.den}=`, placeholder: "ex : 2^3 * 7^2", apercuLatex: apercuDecomposition, aideSaisie: AIDE_SAISIE_DECOMPOSITION }] };
     default:

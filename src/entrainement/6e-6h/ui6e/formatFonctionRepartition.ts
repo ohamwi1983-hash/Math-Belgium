@@ -181,14 +181,14 @@ export function consigne112(e: E, p: P): Frag[] {
 export function champs112(e: E, p: P): ChampEcran[] {
   switch (p) {
     case "repartition":
-      return e.valeurs!.map((x) => ({ label: `F(${x})`, labelLatex: `F(${x})=`, placeholder: "valeur exacte" }));
+      return e.valeurs!.map((x) => ({ label: `F(${x})`, labelLatex: `F(${x})=`, placeholder: "ex : 17/37" }));
     case "intervalle":
     case "queue":
     case "proba":
     case "intervalleC":
-      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "valeur exacte" }];
+      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 17/37" }];
     case "densite":
-      return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: "expression en x", apercu: true }];
+      return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: "ex : 3x^2/37", apercu: true }];
     default:
       return [];
   }
@@ -228,8 +228,8 @@ export function reponse112(e: E, p: P): Frag[] {
 export const recap112 = (e: E, p: P): Frag[] => (p === "choix" ? [l(`F=F_${e.numeroValide}`)] : reponse112(e, p));
 
 export function messageIllisible112(_e: E, p: P): string {
-  if (p === "densite") return "Expression non reconnue : écris une expression en x (par exemple 2x/9 ou 3x²/8). Cela ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre (par exemple 0,35 ou 7/16). Cela ne compte pas comme une tentative.";
+  if (p === "densite") return "Expression non reconnue : écris une expression en x, par exemple 2x/9 ou 3x²/8. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,35 ou 7/16. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1_112(_e: E, p: P): AideEcran {

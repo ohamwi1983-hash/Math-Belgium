@@ -71,23 +71,23 @@ export function consigne(e: E, phase: PhaseArchimede): Frag[] {
   }
 }
 
-export function champs(e: E, phase: PhaseArchimede): ChampEcran[] {
+export function champs(_e: E, phase: PhaseArchimede): ChampEcran[] {
   switch (phase) {
     case "angle":
-      return [{ label: "α", labelLatex: "\\alpha =", unite: "degrés", placeholder: "ex. : 30" }];
+      return [{ label: "α", labelLatex: "\\alpha =", unite: "degrés", placeholder: "ex : 17" }];
     case "cotes":
       return [
-        { label: "|AB|", labelLatex: "|AB| =", unite: "cm", placeholder: "ex. : 5,18" },
-        { label: "|DE|", labelLatex: "|DE| =", unite: "cm", placeholder: "ex. : 5,36" },
+        { label: "|AB|", labelLatex: "|AB| =", unite: "cm", placeholder: "ex : 4,37" },
+        { label: "|DE|", labelLatex: "|DE| =", unite: "cm", placeholder: "ex : 4,73" },
       ];
     case "encadrement":
     case "doublement":
       return [
-        { label: "minorant", labelLatex: "\\text{minorant} =", placeholder: "ex. : 3,106" },
-        { label: "majorant", labelLatex: "\\text{majorant} =", placeholder: "ex. : 3,215" },
+        { label: "minorant", labelLatex: "\\text{minorant} =", placeholder: "ex : 3,017" },
+        { label: "majorant", labelLatex: "\\text{majorant} =", placeholder: "ex : 3,317" },
       ];
     case "precision":
-      return [{ label: "nombre de côtés", labelLatex: "\\text{nombre de côtés} =", placeholder: `ex. : ${8 * e.n}` }];
+      return [{ label: "nombre de côtés", labelLatex: "\\text{nombre de côtés} =", placeholder: "ex : 37" }];
   }
 }
 
@@ -125,8 +125,8 @@ export function aide2(e: E, phase: PhaseArchimede): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseArchimede): string {
-  if (phase === "precision") return "Nombre non reconnu : écris un nombre entier de côtés, par exemple 48. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre décimal comme 3,106 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "precision") return "Nombre non reconnu : écris un nombre entier de côtés, par exemple 37. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre décimal, par exemple 3,017 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }
 
 function egalOuEnviron(x: number, dec: number): string {

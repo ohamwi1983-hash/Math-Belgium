@@ -113,12 +113,12 @@ export function mode(e: E, p: P): ModeEcran {
   if (p === "majorer") return { type: "champs", champs: [{ label: "k", labelLatex: "k=", placeholder: "ex : 0,7" }] };
   if (p === "seuilNum") {
     const r = e.variante === "infini";
-    return { type: "champs", champs: [{ label: r ? "r" : "δ", labelLatex: r ? "r=" : "\\delta=", placeholder: "ex : 0,05" }] };
+    return { type: "champs", champs: [{ label: r ? "r" : "δ", labelLatex: r ? "r=" : "\\delta=", placeholder: r ? "ex : 0,0137" : "ex : 137" }] };
   }
   const champ: ChampEcran = {
     label: e.variante === "infini" ? "r en fonction de ε" : e.variante === "infinie" ? "δ en fonction de B" : "δ en fonction de ε",
     labelLatex: `${seuilLettre(e)}=`,
-    placeholder: e.variante === "infinie" ? "ex : 7/B" : "ex : ε/7 ou eps/7",
+    placeholder: e.variante === "infinie" ? "ex : 137B^2" : "ex : 137ε ou 137eps",
     apercuLatex: apercuFormule(e),
     ...(e.variante === "infinie" ? {} : { aideSaisie: "Saisie : eps pour ε." }),
   };

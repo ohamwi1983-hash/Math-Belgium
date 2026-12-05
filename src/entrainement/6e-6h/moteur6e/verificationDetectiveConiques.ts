@@ -17,7 +17,7 @@ type E = ExerciceDC;
 
 export function messageIllisible(e: E): string {
   const type = copie(e).type;
-  if (type === "points") return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (5 ; 0) ; (−5 ; 0). Cette saisie ne compte pas comme une tentative.";
+  if (type === "points") return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (5 ; 0) ou (−5 ; 0). Cette saisie ne compte pas comme une tentative.";
   if (type === "nombre") return "Valeur non reconnue : écris un nombre exact, par exemple 4/5. Cette saisie ne compte pas comme une tentative.";
   return "Équation non reconnue : écris une égalité en x et y, par exemple 3x + 5y = 25. Cette saisie ne compte pas comme une tentative.";
 }

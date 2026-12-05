@@ -1,5 +1,7 @@
 import type { ExerciceRelevesSinusoide } from "../core5e/relevesSinusoide";
-import type { DefinitionEcrans, TableauDonnees } from "./ecransTrigo.types";
+import type { DefinitionEcrans, Frag, TableauDonnees } from "./ecransTrigo.types";
+import { lx, tx } from "./ecransTrigo.types";
+import { scinderDefinition } from "../../5e-6h/commun56/scissionEcrans56";
 import type { PhaseReleves } from "./formatRelevesSinusoide";
 import { aide1, aide2, champs, consigne, consigneGenerale, libelle, messageIllisible, PHASES_RELEVES, recap, reponse, tableau } from "./formatRelevesSinusoide";
 import { diagnostiquer, piege } from "../moteur5e/verificationRelevesSinusoide";
@@ -23,6 +25,25 @@ export const DEFINITION_RELEVES_SINUSOIDE: DefinitionEcrans<ExerciceRelevesSinus
   recap,
   correction: correctionDetailleeRelevesSinusoide,
 };
+
+/**
+ * Définition d'ÉCRAN de `5gen57` (lot 3 de la saisie, décision du professeur du 05/12/2026 : UN paramètre de sinusoïde par
+ * écran, comme 5gen8 / 5gen13) : A, puis b, puis ω. La lecture du tableau (max, min, T) reste sur un écran. Le papier et
+ * les `?code=` gardent `DEFINITION_RELEVES_SINUSOIDE`.
+ */
+export const DEFINITION_RELEVES_SINUSOIDE_ECRAN = scinderDefinition<ExerciceRelevesSinusoide, PhaseReleves>(
+  DEFINITION_RELEVES_SINUSOIDE,
+  (e, p, i) => (p === "parametres" ? LIBELLES_PARAMETRES[i] : libelle(e, p)),
+  { consigne: (_e, p, i) => (p === "parametres" ? CONSIGNES_PARAMETRES[i] : null) },
+  ["parametres"],
+);
+
+export const LIBELLES_PARAMETRES = ["Amplitude A", "Décalage vertical b", "Pulsation ω"];
+export const CONSIGNES_PARAMETRES: Frag[][] = [
+  [tx("Calcule l'amplitude "), lx("A"), tx(".")],
+  [tx("Calcule le décalage vertical "), lx("b"), tx(".")],
+  [tx("Calcule la pulsation "), lx("\\omega"), tx(" (valeur exacte ou arrondie à quatre décimales).")],
+];
 
 const echapper = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 

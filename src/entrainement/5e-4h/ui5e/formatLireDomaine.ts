@@ -95,7 +95,7 @@ export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseLireDomaine): string {
   void p;
-  return "Ensemble non reconnu : écris des intervalles avec leurs crochets, par exemple [−3 ; 2[ ∪ ]2 ; 5], ]−∞ ; 4] ou ℝ. Cette saisie ne compte pas comme une tentative.";
+  return "Ensemble non reconnu : construis-le avec les boutons, par exemple Intervalle(s) puis [−3 ; 2[ et ]2 ; 5]. Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Explication d'un choix fermé faux (écran 3), selon l'endroit où tombe a. */

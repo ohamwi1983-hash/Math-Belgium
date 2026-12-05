@@ -237,27 +237,27 @@ export function consigneEcran(e: ExerciceSommesTermes, phase: PhaseSommesTermes)
 export function champsEcran(e: ExerciceSommesTermes, phase: PhaseSommesTermes): ChampDef[] {
   switch (phase) {
     case "nombreTermes":
-      return [{ label: "Nombre de termes N", labelLatex: "N=", placeholder: "nombre de termes" }];
+      return [{ label: "Nombre de termes N", labelLatex: "N=", placeholder: "ex : 17" }];
     case "termesExtremes":
       return e.variante === "arith-indices"
         ? [
-            { label: `u${e.p}`, labelLatex: `${u(e.p)}=`, placeholder: "premier terme" },
-            { label: `u${e.n}`, labelLatex: `${u(e.n)}=`, placeholder: "dernier terme" },
+            { label: `u${e.p}`, labelLatex: `${u(e.p)}=`, placeholder: "ex : 13/4" },
+            { label: `u${e.n}`, labelLatex: `${u(e.n)}=`, placeholder: "ex : 13/4" },
           ]
         : [];
     case "premierTerme":
-      return e.variante === "geom-indices" ? [{ label: `u${e.p}`, labelLatex: `${u(e.p)}=`, placeholder: "premier terme de la somme" }] : [];
+      return e.variante === "geom-indices" ? [{ label: `u${e.p}`, labelLatex: `${u(e.p)}=`, placeholder: "ex : 13/4" }] : [];
     case "raison":
-      return estGeom(e) ? [{ label: "q", labelLatex: "q=", placeholder: "ex. 3 ou 1/3" }] : [{ label: "r", labelLatex: "r=", placeholder: "raison" }];
+      return estGeom(e) ? [{ label: "q", labelLatex: "q=", placeholder: "ex : 7 ou 1/7" }] : [{ label: "r", labelLatex: "r=", placeholder: "ex : −7/2" }];
     case "formuleGenerale":
-      return [{ label: "un", labelLatex: "u_n=", placeholder: "expression en n" }];
+      return [{ label: "un", labelLatex: "u_n=", placeholder: "ex : 7n − 3" }];
     case "bornesMultiples":
       return [
-        { label: "Plus petit multiple", placeholder: "premier terme" },
-        { label: "Plus grand multiple", placeholder: "dernier terme" },
+        { label: "Plus petit multiple", placeholder: "ex : 1 001" },
+        { label: "Plus grand multiple", placeholder: "ex : 9 996" },
       ];
     case "somme":
-      return [{ label: "S", labelLatex: "S=", placeholder: "valeur exacte" }];
+      return [{ label: "S", labelLatex: "S=", placeholder: "ex : 1023/512" }];
   }
 }
 

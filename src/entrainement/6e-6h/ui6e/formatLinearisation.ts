@@ -311,7 +311,7 @@ export function consigneEcran(e: ExerciceLinearisation, phase: PhaseLinearisatio
 // Champs, options, libellés.
 // ============================================================================
 
-const PLACEHOLDER = "ex. : 1,234";
+const PLACEHOLDER = "ex : 1,234";
 
 export function champsEcran(e: ExerciceLinearisation, phase: PhaseLinearisation): ChampDef[] {
   const [i, j] = e.lignes;
@@ -338,7 +338,7 @@ export function champsEcran(e: ExerciceLinearisation, phase: PhaseLinearisation)
     case "prevision": {
       const nom = e.typePrevision === "valeur" ? (e.ambiante > 0 ? "T" : def.varYTexte) : def.varXTexte;
       const nomLatex = e.typePrevision === "valeur" ? (e.ambiante > 0 ? "T" : y) : x;
-      return [{ label: nom, labelLatex: nomLatex, placeholder: "ex. : 12,5", unite: unitePrevision(e) === "10⁵ km" ? "× 10⁵ km" : unitePrevision(e) }];
+      return [{ label: nom, labelLatex: nomLatex, placeholder: "ex : 12,5", unite: unitePrevision(e) === "10⁵ km" ? "× 10⁵ km" : unitePrevision(e) }];
     }
   }
 }

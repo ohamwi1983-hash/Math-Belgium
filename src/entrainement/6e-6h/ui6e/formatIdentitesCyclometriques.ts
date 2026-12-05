@@ -87,8 +87,8 @@ export function bonneOption(e: E): string {
 }
 
 export function champs(e: E): ChampEcran[] {
-  if (e.variante === "litteral") return [{ label: "f(x) =", labelLatex: "f(x)=", placeholder: "ex. : x/√(1+x²)", apercu: true }];
-  return [{ label: "A =", labelLatex: "A=", placeholder: e.variante === "arcTrig" ? "ex. : 7π/12" : "ex. : 3√5/7" }];
+  if (e.variante === "litteral") return [{ label: "f(x) =", labelLatex: "f(x)=", placeholder: "ex : 7x/√(13−x²) ou 7x/sqrt(13-x^2)", apercu: true }];
+  return [{ label: "A =", labelLatex: "A=", placeholder: e.variante === "arcTrig" ? "ex : 7π/13 ou 7pi/13" : "ex : 3√13/17 ou 3sqrt(13)/17" }];
 }
 
 /** Réponse attendue de l'écran 2 (LaTeX). */
@@ -108,9 +108,9 @@ export const recap = reponse;
 
 export function messageIllisible(e: E, phase: PhaseIdentites): string {
   void phase;
-  if (e.variante === "arcTrig") return "Je n'arrive pas à lire ta réponse (exemples d'écritures : 7π/12, −π/4, 2pi/3). Cela ne compte pas comme une tentative.";
-  if (e.variante === "trigArc") return "Je n'arrive pas à lire ta réponse (exemples d'écritures : 3√5/7, −4/5, sqrt(3)/3). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire ton expression (exemples d'écritures : x/√(1+x²), sqrt(1−x^2), 1/sqrt(1+x²)). Cela ne compte pas comme une tentative.";
+  if (e.variante === "arcTrig") return "Angle non reconnu : écris un angle en radians, par exemple 7π/12, −π/4 ou 2pi/3. Cette saisie ne compte pas comme une tentative.";
+  if (e.variante === "trigArc") return "Nombre non reconnu : écris une valeur exacte, par exemple 3√5/7, −4/5 ou sqrt(3)/3. Cette saisie ne compte pas comme une tentative.";
+  return "Expression non reconnue : écris une expression en x, par exemple x/√(1+x²), sqrt(1−x^2) ou 1/sqrt(1+x²). Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

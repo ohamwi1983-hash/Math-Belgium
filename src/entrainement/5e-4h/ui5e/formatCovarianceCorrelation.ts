@@ -106,11 +106,11 @@ export function consigne(e: E, p: PhaseCorrelation): Frag[] {
 const C = (label: string, labelLatex: string, placeholder: string): ChampEcran => ({ label, labelLatex, placeholder });
 
 export function champs(e: E, p: PhaseCorrelation): ChampEcran[] {
-  if (p === "covEcarts") return [C("Cov(x, y) =", "\\operatorname{Cov}(x,y)=", "ex. : 3,6")];
-  if (p === "covProduits") return [C("Moyenne des produits xᵢyᵢ =", "\\dfrac{1}{n}\\sum x_iy_i=", "ex. : 51,6"), C("Cov(x, y) =", "\\operatorname{Cov}(x,y)=", "ex. : 3,6")];
-  if (p === "sigmas") return [C("σx ≈", "\\sigma_x\\approx", "ex. : 1,41"), C("σy ≈", "\\sigma_y\\approx", "ex. : 2,83")];
-  if (p === "r") return [C("r ≈", "r\\approx", e.dr === 3 ? "ex. : 0,912" : "ex. : 0,91")];
-  return [C("Cov(x, y) ≈", "\\operatorname{Cov}(x,y)\\approx", "ex. : 42,19")];
+  if (p === "covEcarts") return [C("Cov(x, y) =", "\\operatorname{Cov}(x,y)=", "ex : 1 037,5")];
+  if (p === "covProduits") return [C("Moyenne des produits xᵢyᵢ =", "\\dfrac{1}{n}\\sum x_iy_i=", "ex : 1 037,5"), C("Cov(x, y) =", "\\operatorname{Cov}(x,y)=", "ex : 1 037,5")];
+  if (p === "sigmas") return [C("σx ≈", "\\sigma_x\\approx", "ex : 1 037,5"), C("σy ≈", "\\sigma_y\\approx", "ex : 1 037,5")];
+  if (p === "r") return [C("r ≈", "r\\approx", e.dr === 3 ? "ex : 0,013" : "ex : 0,01")];
+  return [C("Cov(x, y) ≈", "\\operatorname{Cov}(x,y)\\approx", "ex : 1 037,5")];
 }
 
 export function aide1(e: E, p: PhaseCorrelation): AideEcran {
@@ -151,5 +151,5 @@ export function reponse(e: E, p: PhaseCorrelation): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(): string {
-  return "Nombre non reconnu : écris un nombre décimal avec une virgule (par exemple 0,91), une fraction ou une racine (√2). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,13, 7/13 ou √2 (virgule ou point ; « sqrt(2) » est accepté). Cette saisie ne compte pas comme une tentative.";
 }

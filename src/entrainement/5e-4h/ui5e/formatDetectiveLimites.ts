@@ -1,7 +1,7 @@
 import type { ExerciceDetectiveLimites } from "../core5e/detectiveLimites.types";
 import { copie, descriptionFragments, nombreLignes } from "../moteur5e/modeleDetectiveLimites";
 import type { AideEcran, ChampEcran, Frag, OptionEcran } from "./ecransTrigo.types";
-import { aideSaisie, lx, tx } from "./ecransTrigo.types";
+import { lx, tx } from "./ecransTrigo.types";
 
 /**
  * Couche C — textes de `5gen67` « Détective d'erreurs : limites » : consignes, options, champs de
@@ -44,8 +44,8 @@ export function optionsErreur(e: E): OptionEcran[] {
 
 export function champs(e: E): ChampEcran[] {
   const v = copie(e).valeur;
-  if (v.genre === "droite") return [{ label: "Asymptote", labelLatex: "y=", placeholder: "ex. : 4x − 7", apercu: true }];
-  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex. : 5/7, 0 ou +∞", aideSaisie: aideSaisie({ infini: true }) }));
+  if (v.genre === "droite") return [{ label: "Asymptote", labelLatex: "y=", placeholder: "ex : 7x − 13", apercu: true }];
+  return v.labels.map((lab, i) => ({ label: v.genre === "deux" ? (i === 0 ? "Limite à gauche" : "Limite à droite") : "Limite", labelLatex: lab, placeholder: "ex : −13/7", saisie: { type: "limite" } }));
 }
 
 export function reponse(e: E, p: PhaseDetectiveLimites): Frag[] {
@@ -59,7 +59,7 @@ export const recap = reponse;
 export function messageIllisible(e: E, p: PhaseDetectiveLimites): string {
   void p;
   if (copie(e).valeur.genre === "droite") return "Équation non reconnue : écris la droite avec x, par exemple 2x − 3 (ou y = 2x − 3). Cette saisie ne compte pas comme une tentative.";
-  return "Limite non reconnue : écris un nombre exact (3/2, −1, 0) ou un infini (+∞, −∞, « inf »). Cette saisie ne compte pas comme une tentative.";
+  return "Limite non reconnue : écris un nombre exact, par exemple 3/2, −1 ou 0 ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
 }
 
 export const MESSAGE_APPROCHEE = "C'est une valeur approchée : donne la valeur exacte (fraction, par exemple 2/3). Cette saisie ne compte pas comme une tentative.";

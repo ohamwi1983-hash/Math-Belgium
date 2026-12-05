@@ -112,17 +112,17 @@ export function consigne(_e: E, p: PhaseGraphiqueDerivee): Frag[] {
   return [tx("Donne les abscisses des points d'inflexion de f.")];
 }
 
-const ENSEMBLE = (label: string, labelLatex: string): ChampEcran => ({ label, labelLatex, placeholder: "ex. : ]−∞ ; 2[ ∪ ]5 ; +∞[ ou ∅", apercuLatex: apercuEnsemble, aideSaisie: aideSaisie({ ensemble: true }) });
+const ENSEMBLE = (label: string, labelLatex: string): ChampEcran => ({ label, labelLatex, placeholder: "ex : ]−∞ ; 2[ ∪ ]5 ; +∞[ ou ∅", apercuLatex: apercuEnsemble, aideSaisie: aideSaisie({ ensemble: true }) });
 
 export function champs(_e: E, p: PhaseGraphiqueDerivee): ChampEcran[] {
   if (p === "signe") return [ENSEMBLE("f′(x) > 0 sur", "f'(x)>0\\text{ sur}"), ENSEMBLE("f′(x) < 0 sur", "f'(x)<0\\text{ sur}")];
   if (p === "extremums")
     return [
-      { label: "Maximum local en x =", labelLatex: "\\text{maximum local en }x=", placeholder: "ex. : −1 ou aucun" },
-      { label: "Minimum local en x =", labelLatex: "\\text{minimum local en }x=", placeholder: "ex. : 2 ou aucun" },
+      { label: "Maximum local en x =", labelLatex: "\\text{maximum local en }x=", placeholder: "ex : −1 ou aucun" },
+      { label: "Minimum local en x =", labelLatex: "\\text{minimum local en }x=", placeholder: "ex : 2 ou aucun" },
     ];
   if (p === "concavite") return [ENSEMBLE("f convexe sur", "f\\text{ convexe sur}"), ENSEMBLE("f concave sur", "f\\text{ concave sur}")];
-  return [{ label: "Points d'inflexion en x =", labelLatex: "x=", placeholder: "ex. : 1 ou −2 ; 1" }];
+  return [{ label: "Points d'inflexion en x =", labelLatex: "x=", placeholder: "ex : 1 ou −2 ; 1" }];
 }
 
 export function aide1(_e: E, p: PhaseGraphiqueDerivee): AideEcran {
@@ -158,6 +158,6 @@ export function reponse(e: E, p: PhaseGraphiqueDerivee): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseGraphiqueDerivee): string {
-  if (p === "signe" || p === "concavite") return "Ensemble non reconnu : écris une réunion d'intervalles, par exemple ]−∞ ; 2[ ∪ ]5 ; +∞[, ou ℝ, ℝ \\ {1}, ∅. Cette saisie ne compte pas comme une tentative.";
-  return "Abscisses non reconnues : écris un ou plusieurs nombres séparés par « ; » (par exemple −1 ; 3), ou « aucun ». Cette saisie ne compte pas comme une tentative.";
+  if (p === "signe" || p === "concavite") return "Ensemble non reconnu : construis-le avec les boutons, par exemple Intervalle(s) puis ]−∞ ; 2[ et ]5 ; +∞[. Cette saisie ne compte pas comme une tentative.";
+  return "Abscisse non reconnue : écris un nombre dans chaque champ, par exemple −17/3 ou 2,5. Cette saisie ne compte pas comme une tentative.";
 }

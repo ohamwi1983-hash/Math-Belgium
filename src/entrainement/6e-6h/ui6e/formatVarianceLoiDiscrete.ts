@@ -113,22 +113,22 @@ export function consigne110(_e: E, p: P): Frag[] {
 export function champs110(_e: E, p: P): ChampEcran[] {
   switch (p) {
     case "esperance":
-      return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "valeur exacte" }];
+      return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "ex : 17/37" }];
     case "carres":
-      return [{ label: "E(X²)", labelLatex: "E(X^2)=", placeholder: "valeur exacte" }];
+      return [{ label: "E(X²)", labelLatex: "E(X^2)=", placeholder: "ex : 17/37" }];
     case "variance":
-      return [{ label: "V(X)", labelLatex: "V(X)=", placeholder: "valeur exacte" }];
+      return [{ label: "V(X)", labelLatex: "V(X)=", placeholder: "ex : 17/37" }];
     case "ecartType":
-      return [{ label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "nombre décimal" }];
+      return [{ label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "ex : 37,13" }];
     case "esperances":
       return [
-        { label: "E(X)", labelLatex: "E(X)=", placeholder: "jeu A" },
-        { label: "E(Y)", labelLatex: "E(Y)=", placeholder: "jeu B" },
+        { label: "E(X)", labelLatex: "E(X)=", placeholder: "ex : 17/37" },
+        { label: "E(Y)", labelLatex: "E(Y)=", placeholder: "ex : 17/37" },
       ];
     case "variances":
       return [
-        { label: "V(X)", labelLatex: "V(X)=", placeholder: "jeu A" },
-        { label: "V(Y)", labelLatex: "V(Y)=", placeholder: "jeu B" },
+        { label: "V(X)", labelLatex: "V(X)=", placeholder: "ex : 17/37" },
+        { label: "V(Y)", labelLatex: "V(Y)=", placeholder: "ex : 17/37" },
       ];
     case "verdict":
       return [];
@@ -175,8 +175,8 @@ export function reponse110(e: E, p: P): Frag[] {
 export const recap110 = (e: E, p: P): Frag[] => (p === "verdict" ? [t(`Le jeu ${e.plusRisque}`)] : reponse110(e, p));
 
 export function messageIllisible110(_e: E, p: P): string {
-  if (p === "ecartType") return "Nombre non reconnu : écris un nombre décimal (par exemple 1,5). Cela ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre (par exemple 3,85, −1,2 ou 7/4). Cela ne compte pas comme une tentative.";
+  if (p === "ecartType") return "Nombre non reconnu : écris un nombre décimal, par exemple 1,5. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 3,85, −1,2 ou 7/4. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1_110(_e: E, p: P): AideEcran {

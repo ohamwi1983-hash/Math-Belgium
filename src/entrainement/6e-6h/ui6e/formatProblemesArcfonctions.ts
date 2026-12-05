@@ -161,9 +161,9 @@ export function champs(e: E, phase: PhaseProblemesArcfonctions): ChampEcran[] {
   const g = nomGrandeur(e, phase);
   if (estLongueur(e, phase)) {
     const exact = e.variante === "angle-de-vue";
-    return [{ label: g.texte, labelLatex: `${g.latex}${exact ? "=" : "\\approx"}`, unite: "m", placeholder: exact ? "ex. : 2,45 ou √6" : "ex. : 1,25" }];
+    return [{ label: g.texte, labelLatex: `${g.latex}${exact ? "=" : "\\approx"}`, unite: "m", placeholder: exact ? "ex : 2√13 ou 2sqrt(13)" : "ex : 13,71" }];
   }
-  return [{ label: g.texte, labelLatex: `${g.latex}\\approx`, unite: "degrés", placeholder: "ex. : 32,5" }];
+  return [{ label: g.texte, labelLatex: `${g.latex}\\approx`, unite: "degrés", placeholder: "ex : 137,1" }];
 }
 
 // --- Écritures communes (aides, réponses, corrigé) -------------------------------------------

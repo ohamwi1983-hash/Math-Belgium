@@ -54,8 +54,8 @@ export function approchee(e: E, phase: PhaseModeleTableau, valeurs: string[]): s
     const voulues = phase === "rapports" ? 2 : ctx(e).entier ? 0 : 2;
     if (phase !== "parametres" && tapees < voulues && Math.abs(v - att[i]) <= 0.5 * 10 ** -tapees + 1e-9) {
       return phase === "rapports"
-        ? "Ta valeur est trop arrondie : donne le rapport exact, ou arrondi au centième. Cela ne compte pas comme une tentative."
-        : `Ta valeur est trop arrondie : on demande ${ctx(e).entier ? "l'arrondi à l'unité" : "l'arrondi au centième"}. Cela ne compte pas comme une tentative.`;
+        ? "Ta valeur est trop arrondie : donne le rapport exact, ou arrondi au centième. Cette saisie ne compte pas comme une tentative."
+        : `Ta valeur est trop arrondie : on demande ${ctx(e).entier ? "l'arrondi à l'unité" : "l'arrondi au centième"}. Cette saisie ne compte pas comme une tentative.`;
     }
   }
   return null;

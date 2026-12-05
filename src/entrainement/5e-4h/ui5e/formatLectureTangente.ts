@@ -196,9 +196,9 @@ export function consigne(e: E, p: PhaseLectureTangente): Frag[] {
 
 export function champs(e: E, p: PhaseLectureTangente): ChampEcran[] {
   const a = aDe(e);
-  if (p === "valeur") return [{ label: `f(${a})`, labelLatex: `f(${a})=`, placeholder: "ex. : −2" }];
-  if (p === "pente") return [{ label: `f′(${a})`, labelLatex: `f'(${a})=`, placeholder: "ex. : 3/2 ou −2" }];
-  return [{ label: "Équation de t", labelLatex: "t\\;:\\;y=", placeholder: "ex. : 2x − 3 ou 1/2x + 1" }];
+  if (p === "valeur") return [{ label: `f(${a})`, labelLatex: `f(${a})=`, placeholder: "ex : 17/3" }];
+  if (p === "pente") return [{ label: `f′(${a})`, labelLatex: `f'(${a})=`, placeholder: "ex : −13/7" }];
+  return [{ label: "Équation de t", labelLatex: "t\\;:\\;y=", placeholder: "ex : 7x − 13" }];
 }
 
 /** Phrase d'une option « comparer ». */
@@ -258,7 +258,7 @@ export function reponse(e: E, p: PhaseLectureTangente): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseLectureTangente): string {
-  if (p === "equation") return "Équation non reconnue : écris le second membre en x, par exemple 2x − 3 ou 1/2x + 1. Cette saisie ne compte pas comme une tentative.";
+  if (p === "equation") return "Équation non reconnue : écris l'expression de la droite, par exemple 2x − 3 ou 1/2x + 1 (le « y = » est facultatif). Cette saisie ne compte pas comme une tentative.";
   return "Nombre non reconnu : écris un nombre, par exemple −2, 1,5 ou 3/2. Cette saisie ne compte pas comme une tentative.";
 }
 

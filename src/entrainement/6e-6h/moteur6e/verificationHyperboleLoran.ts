@@ -16,7 +16,7 @@ type E = ExerciceLO;
 
 export function messageIllisible(_e: E, p: PhaseLO): string {
   if (p === "difference") return "Valeur non reconnue : écris un nombre de kilomètres, par exemple 60. Cette saisie ne compte pas comme une tentative.";
-  if (p === "position") return "Points non reconnus : écris-les entre parenthèses, séparés par « ; », par exemple (50 ; 48) ; (50 ; −48). Cette saisie ne compte pas comme une tentative.";
+  if (p === "position") return "Point non reconnu : écris chaque point entre parenthèses, un par ligne, par exemple (50 ; 48) ou (50 ; −48). Cette saisie ne compte pas comme une tentative.";
   return "Équation non reconnue : écris une égalité en x et y, par exemple x²/900 − y²/1600 = 1. Cette saisie ne compte pas comme une tentative.";
 }
 

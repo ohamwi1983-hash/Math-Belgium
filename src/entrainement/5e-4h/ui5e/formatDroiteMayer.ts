@@ -86,18 +86,18 @@ export function consigne(e: E, p: PhaseDroiteMayer): Frag[] {
 const CHAMP = (label: string, labelLatex: string, placeholder: string): ChampEcran => ({ label, labelLatex, placeholder });
 
 export function champs(e: E, p: PhaseDroiteMayer): ChampEcran[] {
-  if (p === "partage") return [CHAMP("Effectif du premier groupe", "\\text{Effectif du 1}^{\\text{er}}\\text{ groupe : }", "ex. : 4"), CHAMP("Plus grande abscisse du premier groupe", "\\text{Plus grande abscisse : }", "ex. : 120")];
+  if (p === "partage") return [CHAMP("Effectif du premier groupe", "\\text{Effectif du 1}^{\\text{er}}\\text{ groupe : }", "ex : 17"), CHAMP("Plus grande abscisse du premier groupe", "\\text{Plus grande abscisse : }", "ex : 1 037,5")];
   if (p === "groupes")
     return [
-      CHAMP("x̄₁ =", "\\bar{x}_1=", "ex. : 95"),
-      CHAMP("ȳ₁ =", "\\bar{y}_1=", "ex. : 5,4"),
-      CHAMP("x̄₂ =", "\\bar{x}_2=", "ex. : 166,25"),
-      CHAMP("ȳ₂ =", "\\bar{y}_2=", "ex. : 7,2"),
+      CHAMP("x̄₁ =", "\\bar{x}_1=", "ex : 1 037,5"),
+      CHAMP("ȳ₁ =", "\\bar{y}_1=", "ex : 1 037,5"),
+      CHAMP("x̄₂ =", "\\bar{x}_2=", "ex : 1 037,5"),
+      CHAMP("ȳ₂ =", "\\bar{y}_2=", "ex : 1 037,5"),
     ];
-  if (p === "pente") return [CHAMP("a ≈", "a\\approx", `ex. : ${e.da === 4 ? "0,0253" : e.da === 3 ? "0,253" : "2,53"}`)];
-  if (p === "equation") return [CHAMP("Équation", "\\text{Droite de Mayer : }", e.da === 4 ? "ex. : y = 0,0253x + 2,99" : "ex. : y = 0,253x + 2,99")];
-  if (p === "g") return [CHAMP("x̄ =", "\\bar{x}=", "ex. : 130,63"), CHAMP("ȳ =", "\\bar{y}=", "ex. : 6,3")];
-  return [CHAMP("Prévision", "y\\approx", "ex. : 5,2")];
+  if (p === "pente") return [CHAMP("a ≈", "a\\approx", "ex : −137,5")];
+  if (p === "equation") return [CHAMP("Équation", "\\text{Droite de Mayer : }", e.da === 4 ? "ex : y = −137,5x + 1 037,5" : "ex : y = −137,5x + 1 037,5")];
+  if (p === "g") return [CHAMP("x̄ =", "\\bar{x}=", "ex : 1 037,5"), CHAMP("ȳ =", "\\bar{y}=", "ex : 1 037,5")];
+  return [CHAMP("Prévision", "y\\approx", "ex : 1 037,5")];
 }
 
 export function aide1(_e: E, p: PhaseDroiteMayer): AideEcran {
@@ -132,6 +132,6 @@ export function reponse(e: E, p: PhaseDroiteMayer): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseDroiteMayer): string {
-  if (p === "equation") return "Équation non reconnue : écris-la sous la forme y = ax + b, par exemple y = 0,253x + 2,99. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre décimal avec une virgule (par exemple 5,4). Cette saisie ne compte pas comme une tentative.";
+  if (p === "equation") return "Équation non reconnue : écris l'équation sous la forme y = ax + b, par exemple y = −137,5x + 1 037,5. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre décimal, par exemple 5,4 ou 1 037,5 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }

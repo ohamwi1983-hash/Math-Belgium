@@ -277,11 +277,13 @@ export function consigne(e: E, phase: PhaseEtudeCyclo): Frag[] {
 export function champs(e: E, phase: PhaseEtudeCyclo): ChampEcran[] {
   switch (phase) {
     case "derivee":
-      return [{ label: "f′(x)", labelLatex: "f'(x)=", placeholder: e.variante === "arc-racine" ? "ex. : (1-x)/√(1-x²)" : "ex. : 1/(1+x²)-x", apercu: true }];
+      return [{ label: "f′(x)", labelLatex: "f'(x)=", placeholder: e.variante === "arc-racine" ? "ex : (1-x)/√(1-x²)" : "ex : 1/(1+x²)-x", apercu: true }];
     case "zeros":
-      return [{ label: "zéros de f′", labelLatex: "x=", placeholder: "ex. : -√3 ; √3 ou aucune" }];
+      // Lot 3 de la saisie : « Aucun zéro / Au moins un zéro », puis un champ par zéro (comme `EtapeZeros` du professeur).
+      return [{ label: "zéros de f′", labelLatex: "x=", placeholder: "ex : −√7 ou -sqrt(7)", saisie: { type: "liste", ajouter: "+ Ajouter un zéro", aucune: { libelle: "Aucun zéro", auMoinsUne: "Au moins un zéro", valeur: "aucune" } } }];
     case "valeurs":
-      return valeursDemandees(e).map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: "ex. : π/3 - √3 ou +∞" }));
+      // Limite infinie : boutons « +∞ » / « −∞ » (mode `limite`, comme 5gen20 du professeur) — lot 3 de la saisie.
+      return valeursDemandees(e).map((v) => ({ label: v.label, labelLatex: v.labelLatex, placeholder: "ex : π/7 − √5 ou pi/7 - sqrt(5)", saisie: { type: "limite" } }));
     default:
       return [];
   }
@@ -379,10 +381,10 @@ export function aide2(e: E, phase: PhaseEtudeCyclo): AideEcran | null {
 }
 
 export function messageIllisible(_e: E, phase: PhaseEtudeCyclo): string {
-  if (phase === "domaine") return "Borne non reconnue : écris par exemple -1, π/2, +∞ ou -∞. Cette saisie ne compte pas comme une tentative.";
-  if (phase === "derivee") return "Expression non reconnue : écris par exemple (1-x²)/(1+x²), arctan(x/2)+2x/(4+x²) ou 1/√(1-x²). Cette saisie ne compte pas comme une tentative.";
-  if (phase === "zeros") return "Liste non reconnue : écris les valeurs séparées par « ; » (par exemple -√3 ; √3), ou « aucune ». Cette saisie ne compte pas comme une tentative.";
-  return "Valeur non reconnue : écris une valeur exacte, par exemple π/3 - √3, -π/2 ou +∞. Cette saisie ne compte pas comme une tentative.";
+  if (phase === "domaine") return "Borne non reconnue : écris chaque borne comme une valeur exacte, par exemple -1, π/2 ou √3 (« pi », « sqrt » acceptés). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "derivee") return "Expression non reconnue : écris une expression en x, par exemple (1-x²)/(1+x²), arctan(x/2)+2x/(4+x²) ou 1/√(1-x²). Cette saisie ne compte pas comme une tentative.";
+  if (phase === "zeros") return "Valeur non reconnue : écris une valeur exacte par champ, par exemple -√3 ou 1/2 (« sqrt » accepté). Cette saisie ne compte pas comme une tentative.";
+  return "Valeur non reconnue : écris une valeur exacte, par exemple π/3 - √3 ou -π/2 ; pour une limite infinie, touche +∞ ou −∞. Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Réponse attendue (fragments) — écran, récapitulatif, papier, corrigé. */

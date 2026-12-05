@@ -113,23 +113,23 @@ export function consigne115(e: E, p: P): Frag[] {
 export function champs115(_e: E, p: P): ChampEcran[] {
   switch (p) {
     case "densite":
-      return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: "valeur exacte" }];
+      return [{ label: "f(x)", labelLatex: "f(x)=", placeholder: "ex : 17/37" }];
     case "proba":
     case "probaInv":
-      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "valeur exacte" }];
+      return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 17/37" }];
     case "esperance":
-      return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "valeur exacte" }];
+      return [{ label: "E(X)", labelLatex: "E(X)=", placeholder: "ex : 17/37" }];
     case "dispersion":
       return [
-        { label: "V(X)", labelLatex: "V(X)=", placeholder: "valeur exacte" },
-        { label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "exacte ou au centième" },
+        { label: "V(X)", labelLatex: "V(X)=", placeholder: "ex : 17/37" },
+        { label: "σ(X)", labelLatex: "\\sigma(X)=", placeholder: "ex : √37/13 (ou sqrt(37)/13) ou 0,47" },
       ];
     case "longueur":
-      return [{ label: "b − a", labelLatex: "b-a=", placeholder: "nombre" }];
+      return [{ label: "b − a", labelLatex: "b-a=", placeholder: "ex : 1 037,3" }];
     case "bornes":
       return [
-        { label: "a", labelLatex: "a=", placeholder: "nombre" },
-        { label: "b", labelLatex: "b=", placeholder: "nombre" },
+        { label: "a", labelLatex: "a=", placeholder: "ex : 1 037,3" },
+        { label: "b", labelLatex: "b=", placeholder: "ex : 1 037,3" },
       ];
   }
 }
@@ -156,7 +156,7 @@ export function reponse115(e: E, p: P): Frag[] {
 
 export const recap115 = reponse115;
 
-export const messageIllisible115 = (): string => "Nombre non reconnu : écris un nombre (par exemple 25, 2/15 ou √12). Cela ne compte pas comme une tentative.";
+export const messageIllisible115 = (): string => "Nombre non reconnu : écris un nombre, par exemple 25, 2/15 ou √12. Cette saisie ne compte pas comme une tentative.";
 
 export function aide1_115(_e: E, p: P): AideEcran {
   switch (p) {

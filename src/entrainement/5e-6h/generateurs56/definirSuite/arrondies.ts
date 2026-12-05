@@ -207,7 +207,7 @@ export const DEFINITION_ARRONDIES: DefinitionEcrans<ExerciceArrondies, PhaseArro
         type: "champs",
         champs: [
           { label: `raison ${motRaison(e)}`, labelLatex: `${motRaison(e)}\\approx`, placeholder: "ex : 1,08" },
-          { label: `u${e.rang}`, labelLatex: `u_{${e.rang}}\\approx`, placeholder: "ex : 712,4", unite: e.unite },
+          { label: `u${e.rang}`, labelLatex: `u_{${e.rang}}\\approx`, placeholder: "ex : 1 037,3", unite: e.unite },
         ],
       };
     return { type: "champs", champs: [0, 1, 2, 3].map((i) => ({ label: p === "ecarts" ? `écart ${i + 1}` : `quotient ${i + 1}`, labelLatex: p === "ecarts" ? `u_{${i + 2}}-u_{${i + 1}}=` : `\\dfrac{u_{${i + 2}}}{u_{${i + 1}}}\\approx`, placeholder: "ex : 3,25" })) };

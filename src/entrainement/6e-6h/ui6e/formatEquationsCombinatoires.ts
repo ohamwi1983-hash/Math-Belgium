@@ -150,9 +150,10 @@ function optionsBrutes(e: E): OptionEcran[] {
 }
 
 export function champs101(e: E, p: P): ChampEcran[] {
-  if (p === "polynome") return [{ label: "Polynôme en n", labelLatex: `${membreGauche(e)}=`, placeholder: "expression en n", apercu: true }];
-  if (p === "racines") return [{ label: "Deux solutions", labelLatex: "n_1\\,;\\,n_2=", placeholder: "deux nombres séparés par ;" }];
-  return [{ label: libelle101(e, p), labelLatex: `${inconnue101(e)}=`, placeholder: "nombre entier" }];
+  if (p === "polynome") return [{ label: "Polynôme en n", labelLatex: `${membreGauche(e)}=`, placeholder: "ex : n(n − 7)/2", apercu: true }];
+  // Deux solutions : un champ par solution (« n = », puis « + Ajouter une solution »), comme `EtapeZeros` du professeur.
+  if (p === "racines") return [{ label: "Solutions", labelLatex: "n=", placeholder: "ex : −137", saisie: { type: "liste", ajouter: "+ Ajouter une solution" } }];
+  return [{ label: libelle101(e, p), labelLatex: `${inconnue101(e)}=`, placeholder: "ex : 137" }];
 }
 
 export function reponse101(e: E, p: P): Frag[] {
@@ -175,8 +176,8 @@ export const recap101 = reponse101;
 
 export function messageIllisible101(_e: E, p: P): string {
   if (p === "polynome") return "Expression non reconnue : écris un polynôme en n, par exemple n(n − 1) ou n² + 3n. Cette saisie ne compte pas comme une tentative.";
-  if (p === "racines") return "Solutions non reconnues : écris deux nombres entiers séparés par « ; », par exemple 4 ; −3. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre entier. Cette saisie ne compte pas comme une tentative.";
+  if (p === "racines") return "Solution non reconnue : écris un nombre entier dans chaque champ, par exemple 4 ou −3. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre entier, par exemple 137. Cette saisie ne compte pas comme une tentative.";
 }
 
 export function aide1_101(e: E, p: P): AideEcran {

@@ -87,7 +87,7 @@ export function consigne(e: E, phase: Phase160): Frag[] {
   return [t("Les événements "), l("A"), t(" et "), l("B"), t(" sont-ils indépendants, incompatibles, ou ni l'un ni l'autre ?")];
 }
 
-const PH = "ex. : 3/20 ou 0,15";
+const PH = "ex : 7/137 ou 0,0511";
 
 export function champs(_e: E, phase: Phase160): ChampEcran[] {
   if (phase === "probas")
@@ -124,7 +124,7 @@ export function reponse(e: E, phase: Phase160): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(): string {
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures : 3/20, 0,15, 15 %). Cela ne compte pas comme une tentative.";
+  return "Probabilité non reconnue : écris une fraction, un décimal ou un pourcentage, par exemple 3/20, 0,15 ou 15 %. Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

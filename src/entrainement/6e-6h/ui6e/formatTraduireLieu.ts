@@ -1,4 +1,5 @@
 import type { AideEcran, DefinitionEcrans, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import type { ExerciceTL, PhaseTL, RaisonTL } from "../core6e/traduireLieu";
 import { cercleLieu, droitesLieu, exclus, mobile, normeD, phases, pointK, polyLieu, raison } from "../core6e/traduireLieu";
 import type { D, Pt, SpecFigure } from "./outilsLieuxLotH2";
@@ -288,7 +289,7 @@ export const DEFINITION_TL: DefinitionEcrans<E, PhaseTL> = {
   mode: (_e, p) => {
     if (p === "nombre") return { type: "choix", options: optionsNombre() };
     if (p === "raison") return { type: "choix", options: optionsRaison() };
-    if (p === "points") return { type: "champs", champs: [{ label: "Points exclus", placeholder: "(… ; …)" }] };
+    if (p === "points") return { type: "champs", champs: [{ label: "Points exclus", placeholder: "(… ; …)", saisie: listePoints() }] };
     return { type: "champs", champs: [{ label: "Équation du lieu complet", placeholder: "équation en x et y" }] };
   },
   libelle,

@@ -44,9 +44,9 @@ export function diagnostiquer(e: E, phase: PhaseIdentites, valeurs: string[]): S
 export function approchee(e: E, phase: PhaseIdentites, valeurs: string[]): string | null {
   if (phase !== "valeur") return null;
   const s = valeurs[0] ?? "";
-  if (FONCTION.test(s.replace(/sqrt/gi, ""))) return "Ta réponse contient encore sin, cos, tan ou une arcfonction : simplifie-la jusqu'au bout. Cela ne compte pas comme une tentative.";
+  if (FONCTION.test(s.replace(/sqrt/gi, ""))) return "Ta réponse contient encore sin, cos, tan ou une arcfonction : simplifie-la jusqu'au bout. Cette saisie ne compte pas comme une tentative.";
   if (e.variante !== "litteral" && estApprochee(s, valeurAttendue(e)))
-    return "Ta valeur est une valeur approchée : on demande la valeur exacte (fraction, racine, π). Cela ne compte pas comme une tentative.";
+    return "C'est une valeur approchée : on demande la valeur exacte (fraction, racine, π). Cette saisie ne compte pas comme une tentative.";
   return null;
 }
 

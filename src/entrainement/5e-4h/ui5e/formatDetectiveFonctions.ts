@@ -52,7 +52,9 @@ export function champ(e: E): ChampEcran {
   const v = copie(e).valeur;
   if (v.genre === "ensemble") return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuEnsemble, aideSaisie: aideSaisie({ ensemble: true }) };
   if (v.genre === "expression") return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercu: true };
-  return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuNombre };
+  // Valeur d'une composée : « N'existe pas / Existe » puis le champ, comme 5gen4 du professeur (la copie conclut à tort
+  // « n'existe pas ») — lot 3 de la saisie.
+  return { label: v.label, labelLatex: v.labelLatex, placeholder: v.placeholder, apercuLatex: apercuNombre, saisie: { type: "existence", valeur: "n'existe pas" } };
 }
 
 export function reponse(e: E, p: PhaseDetectiveFonctions): Frag[] {
@@ -66,8 +68,8 @@ export const recap = reponse;
 export function messageIllisible(e: E, p: PhaseDetectiveFonctions): string {
   void p;
   const g = copie(e).valeur.genre;
-  if (g === "ensemble") return "Ensemble non reconnu : écris des intervalles avec leurs crochets, par exemple ]−∞ ; 3], [−2 ; 5], ℝ \\ {4} ou ∅. Cette saisie ne compte pas comme une tentative.";
-  if (g === "expression") return "Expression non reconnue : vérifie les parenthèses, les signes et la place de x (par exemple 4x² − 12x + 10). Cette saisie ne compte pas comme une tentative.";
+  if (g === "ensemble") return "Ensemble non reconnu : construis-le avec les boutons, par exemple ℝ (sauf) puis 4, ou Intervalle(s) puis ]−∞ ; 3]. Cette saisie ne compte pas comme une tentative.";
+  if (g === "expression") return "Expression non reconnue : vérifie les parenthèses, les signes et la place de x, par exemple 4x² − 12x + 10 (« x^2 » ou « x² »). Cette saisie ne compte pas comme une tentative.";
   return "Nombre non reconnu : écris un nombre, par exemple 46 ou −7. Cette saisie ne compte pas comme une tentative.";
 }
 

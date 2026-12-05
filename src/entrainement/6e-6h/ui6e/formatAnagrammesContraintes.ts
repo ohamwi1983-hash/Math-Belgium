@@ -89,7 +89,7 @@ export function consigne103(e: E, p: P): Frag[] {
 }
 
 export function champs103(_e: E, p: P): ChampEcran[] {
-  return [{ label: libelle103(_e, p), labelLatex: "N=", placeholder: "nombre ou calcul", aideSaisie: aideSaisie({ factorielle: true }) }];
+  return [{ label: libelle103(_e, p), labelLatex: "N=", placeholder: "ex : 1 037", aideSaisie: aideSaisie({ factorielle: true }) }];
 }
 
 /** Calcul de l'écran (LaTeX, sans le résultat). */

@@ -61,9 +61,9 @@ export function consigneEcran(e: E, p: P): Frag[] {
 }
 
 export function champs(_e: E, p: P): ChampEcran[] {
-  if (p === "exposant") return [{ label: "Exposant de x dans le terme général", placeholder: "expression en k" }];
-  if (p === "k") return [{ label: "Valeur de k", labelLatex: "k=", placeholder: "entier", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun", existe: "Un entier k convient" } }];
-  return [{ label: "Terme indépendant", placeholder: "nombre entier" }];
+  if (p === "exposant") return [{ label: "Exposant de x dans le terme général", placeholder: "ex : 37 − 7k" }];
+  if (p === "k") return [{ label: "Valeur de k", labelLatex: "k=", placeholder: "ex : 137", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun", existe: "Un entier k convient" } }];
+  return [{ label: "Terme indépendant", placeholder: "ex : −1 037" }];
 }
 
 export function reponse(e: E, p: P): Frag[] {

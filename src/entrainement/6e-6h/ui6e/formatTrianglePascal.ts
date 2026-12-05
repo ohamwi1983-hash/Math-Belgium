@@ -160,7 +160,7 @@ export function options102(p: P): OptionEcran[] {
 export const bonneOption102 = (e: E, p: P): string => (p === "verdict" ? (e.vrai ? "vrai" : "faux") : e.propriete);
 
 export function champs102(e: E, p: P): ChampEcran[] {
-  return [{ label: libelle102(e, p), labelLatex: "N=", placeholder: "nombre ou calcul" }];
+  return [{ label: libelle102(e, p), labelLatex: "N=", placeholder: "ex : 1 037 ou C(23, 9)" }];
 }
 
 export function reponse102(e: E, p: P): Frag[] {

@@ -134,10 +134,10 @@ export function apercuPi(texte: string): string | null {
 function champMesure(e: E, p: P): ChampEcran {
   if (p === "mesure" && e.variante === "versDegres") return { label: "Mesure en degrés", labelLatex: "\\text{mesure}=", unite: "°", placeholder: e.exact ? "ex : 135" : "ex : 45,84" };
   if (p === "mesure") return e.variante === "versRadians" && e.exact ? { label: "Mesure en radians", labelLatex: "\\text{mesure}=", unite: "rad", placeholder: "ex : 5π/7 ou 5pi/7", apercuLatex: apercuPi } : { label: "Mesure en radians", labelLatex: "\\text{mesure}\\approx", unite: "rad", placeholder: "ex : 2,0944" };
-  if (p === "tours") return { label: "k", labelLatex: "k=", placeholder: "ex : −2" };
+  if (p === "tours") return { label: "k", labelLatex: "k=", placeholder: "ex : −37" };
   if (p === "principale") return e.variante === "principale" && e.exact ? { label: "Mesure principale", labelLatex: "\\alpha=", placeholder: "ex : −5π/7 ou -5pi/7", apercuLatex: apercuPi } : { label: "Mesure principale", labelLatex: "\\alpha\\approx", placeholder: "ex : −2,3562" };
   if (p === "difference") return { label: "b − a", labelLatex: "b-a=", placeholder: "ex : 9π/7 ou 9pi/7", apercuLatex: apercuPi };
-  return { label: "(b − a) / 2π", labelLatex: "\\dfrac{b-a}{2\\pi}=", placeholder: "ex : 3/2" };
+  return { label: "(b − a) / 2π", labelLatex: "\\dfrac{b-a}{2\\pi}=", placeholder: "ex : 13/7" };
 }
 
 export function mode(e: E, p: P): ModeEcran {

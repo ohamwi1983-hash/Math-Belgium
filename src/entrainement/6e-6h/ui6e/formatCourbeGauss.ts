@@ -193,9 +193,9 @@ export function bonneOption(e: E, p: P): string {
 export const lettreJuste = (e: E): string => LETTRES[e.ordre.indexOf(indexJuste(e))]!;
 
 export function champs(e: E, p: P): ChampEcran[] {
-  if (p === "k") return [{ label: "Nombre d'écarts-types k", labelLatex: "k=", placeholder: "entier" }];
+  if (p === "k") return [{ label: "Nombre d'écarts-types k", labelLatex: "k=", placeholder: "ex : 7" }];
   void e;
-  return [{ label: "Pourcentage", labelLatex: "\\%", placeholder: "par exemple 34,15" }];
+  return [{ label: "Pourcentage", labelLatex: "\\%", placeholder: "ex : 37,13" }];
 }
 
 export function reponse(e: E, p: P): Frag[] {

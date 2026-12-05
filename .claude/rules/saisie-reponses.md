@@ -246,8 +246,9 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
     le champ est vidé), bouton « la limite n'existe pas » quand c'est une réponse possible.
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
-  Bornes irrationnelles (√) : écran « intervalles » (crochets à bascule, bornes tapées, « ∅ ensemble vide »), converti par
-  `lignesVersTexte`.
+  Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran
+  « intervalles » : `avecEnsemblesConstruits` / `lignesDeSaisie` (`ui5e/ensembleGuideTexte.ts`) convertissent le texte
+  construit en lignes (lot 3). L'écran « intervalles » ne reste que pour 5gen55 (fenêtre [0 ; 2π[).
 - **Choix** : grille `.options-grid` (deux par ligne quand toutes les options sont courtes, sinon une colonne) ; plus de
   message « Choisis une des propositions » (`messageIllisible` vide permis sur un choix).
 - **Messages d'illisible** 5e (6h) : `5e-6h/commun56/messages56.ts` (`MESSAGES_56` = ceux du professeur + limite, liste,
@@ -298,4 +299,45 @@ du 05/12/2026).
   « + Ajouter une condition », une tentative. `slotsCEIrr` / `verifierCEIrr` (`irrationnelles56.ts`) jugent comme `verifierCE`
   (« ≥ » + « ≠ » = « > », radicande toujours positif facultatif : décision A). Le papier garde `optionsConditions`.
 - Écran du socle `EtapeEcransExp` (copie 6e de 6gen144–147, 152–155) : non touché (pas de `raccourcis`), étiquettes
-  encore au-dessus du champ — à aligner si le professeur le demande.
+  encore au-dessus du champ — à aligner si le professeur le demande. → fait au lot 3 (ci-dessous).
+- [x] 05/12/2026 : **lot 3 fait** (C-11 : générateurs agents de 5e (4h) 5gen36–38, 44–81 et de 6e (6h) 6gen100–163) :
+  - **Socle unique** : 6gen144–147 et 6gen152–155 passent sur `AppEcransTrigo` (comme 6gen148–151, 156–163) ;
+    `ui6e/ecransExp.types.ts` ne fait plus que réexporter le contrat du socle ; `AppEcransExp`, `EtapeEcransExp`,
+    `sessionEcransExp` retirés (deux niveaux d'aide sur un choix et message ciblé du choix faux gardés :
+    `aidesChoixDeuxNiveaux`, `piegeChoixRevele`). Étiquette KaTeX à gauche, unité dans l'étiquette, tous les modes.
+  - **Placeholders** : plus aucun « ex. : » dans `5e-4h/` et `6e-6h/` ; les descriptifs (« nombre ou calcul », « quatre
+    décimales », « au centième », « valeur exacte », « entier »…) deviennent des EXEMPLES (la précision est déjà dans la
+    consigne) ; π et √ écrits des deux façons. Exemples CONTRÔLÉS hors tirages par le collecteur (200 tirages par
+    générateur : l'exemple tapé dans son champ n'est jugé juste nulle part) — il a aussi trouvé ≈ 25 générateurs 5e (6h)
+    du lot 2 dont l'exemple pouvait être une vraie réponse (corrigés). Attention aux réponses approchées : la tolérance de
+    la vérification compte (12,37 était jugé juste pour 12,4).
+  - **Messages** au gabarit (« … non reconnu(e) : écris …, par exemple … . Cette saisie ne compte pas comme une
+    tentative. ») ; « Je n'arrive pas à lire… » / « Cela ne compte pas… » / « Ta valeur est une valeur approchée » de 6e
+    remplacés.
+  - **Ensembles construits** (constructeur du professeur, mode exact quand les bornes ont √ / π) au lieu des intervalles ou
+    ensembles tapés : 5gen58 (domaine), 5gen59 (domaine, image), 5gen62 et sa copie 5e (6h) « domaine par l'image »,
+    5gen74 (signe de f′, concavité : un ensemble par écran), 6gen144 / 6gen152 (intervalle corrigé), 6gen154 (domaine,
+    image de f⁻¹), 6gen157 (domaine), 6gen158 (domaine, image), 6gen159 (restriction, domaine de g). Vérifications
+    d'origine intactes : le texte construit est converti en lignes (`ensembleGuideTexte.ts::lignesDeSaisie`,
+    `avecEnsemblesConstruits`). **Gardé** : 5gen55 (intervalles d'une fenêtre [0 ; 2π[ : « ℝ », « ℝ (sauf) » et les
+    infinis du constructeur n'y ont pas de sens ; l'écran « intervalles » est déjà construit — crochets à bascule, bornes
+    tapées, une ligne par intervalle).
+  - **Plus de mot ni de ∞ à taper** : limites infinies par boutons (mode `limite`, comme 5gen20) dans 5gen64, 65, 67, 75,
+    6gen144, 145, 157 ; listes « Aucun … / Au moins un … » + un champ par valeur dans 5gen74, 6gen101, 6gen121, 6gen139,
+    6gen144, 6gen152, 6gen157 ; points un par ligne (« + Ajouter un point », `ui6e/saisieListePoints.ts`) dans
+    6gen127, 128, 130–132, 134, 137, 139, 142, 143 ; existence « N'existe pas / Existe » (comme 5gen4) dans 5gen58 `portion`.
+  - **Asymptote tapée en entier** (« AV : » puis « ex : x = 17/3 ») dans 5gen66 (le nombre seul reste accepté).
+  - **Un paramètre de sinusoïde par écran** : 5gen54 et 5gen57 (A, b, ω), et leurs copies 5e (6h) 56gen38, 56gen41
+    (`scinderDefinition`, nouvel argument facultatif `phasesAScinder`).
+  - **Gardé volontairement** (le professeur fait de même au 6e ch. 9, `textesLieux.ts` : « (… ; …) », « valeur exacte »,
+    « … = … », « audit G3 : indications de FORMAT, jamais une valeur possible ») : les placeholders de format des points,
+    équations et nombres exacts de 6gen123–143 (coniques, lieux) — à trancher par le professeur (A-0.3 demande un exemple).
+    Les cases de la table de Φ (6gen116 « ligne », « colonne ») gardent « par exemple 0,7 » : toute valeur écrivable y est
+    une réponse possible.
+  - **Tâche « le même problème ailleurs »** (notion demandée par un QCM là où le professeur la fait saisir) : corrigé
+    56gen74 (domaine d'une fonction irrationnelle : choix entre quatre ensembles → constructeur, comme 5gen1 ; l'ensemble
+    construit est rapporté à l'option du papier qu'il égale, messages ciblés gardés). Laissés, avec recommandation :
+    56gen46 (domaine, racines, asymptotes en « + kπ » : le constructeur n'a pas de k ; amplitude « 1 | 2 | Aucune » →
+    pourrait devenir « N'existe pas / Existe » + « Amplitude = »), 6gen157 `variations` (QCM de quatre phrases ; le
+    professeur, 6gen21, fait choisir croissante / décroissante intervalle par intervalle), 56gen72 `formeFI` (conditions sur
+    r), 5gen60 / 5gen63 (existence sur un écran à part, puis la valeur : proche de 5gen4).

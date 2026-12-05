@@ -137,12 +137,12 @@ export function options(e: E, p: P): OptionEcran[] {
 
 export function champs(e: E, p: P): ChampEcran[] {
   if (p === "parametres") {
-    const c = (label: string, labelLatex: string, placeholder = "nombre"): ChampEcran => ({ label, labelLatex, placeholder });
+    const c = (label: string, labelLatex: string, placeholder = "ex : 1 037,3"): ChampEcran => ({ label, labelLatex, placeholder });
     switch (e.variante) {
       case "binomiale":
-        return [c("Nombre d'épreuves n", "n=", "entier"), c("Probabilité d'un succès p", "p=", "fraction ou décimal")];
+        return [c("Nombre d'épreuves n", "n=", "ex : 137"), c("Probabilité d'un succès p", "p=", "ex : 7/137 ou 0,0511")];
       case "hypergeometrique":
-        return [c("Population N", "N=", "entier"), c("Succès dans la population K", "K=", "entier"), c("Éléments tirés n", "n=", "entier")];
+        return [c("Population N", "N=", "ex : 137"), c("Succès dans la population K", "K=", "ex : 137"), c("Éléments tirés n", "n=", "ex : 137")];
       case "poisson":
         return [c("Paramètre λ", "\\lambda=")];
       case "normale":
@@ -151,7 +151,7 @@ export function champs(e: E, p: P): ChampEcran[] {
         return [c("Borne a", "a="), c("Borne b", "b=")];
     }
   }
-  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "fraction, ou quatre décimales" }];
+  return [{ label: "Probabilité", labelLatex: "P=", placeholder: "ex : 7/1 037 ou 0,0067" }];
 }
 
 /** Écriture de la loi avec ses paramètres (« \mathcal{B}(10\,;\tfrac14) », « \lambda = 2{,}5 »). */

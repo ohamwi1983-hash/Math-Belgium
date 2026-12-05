@@ -184,7 +184,7 @@ function copieS(e: E): CopieDetective {
     regles: ["nombre sous la racine positif ou nul", `on retranche ${c} des deux membres`, `on divise les deux membres par −${k}`, "on écrit l'ensemble des x obtenus"],
     regleCours: { texte: [t("Multiplier ou diviser les deux membres d'une inégalité par un nombre négatif change son sens :")], latex: "a<b\\ \\text{ et }\\ c<0\\ \\Longrightarrow\\ ca>cb" },
     aideCorrection: { texte: [t("Reprends à partir de la ligne 3 : divise par "), l(`-${k}`), t(" en changeant le sens, puis écris l'intervalle (crochet fermé : la borne vérifie « ≥ 0 »).")] },
-    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex. : ]−∞ ; 3]", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
+    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex : ]−∞ ; 3]", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
     copieEnsemble: faux,
     piege: [t("C'est le domaine de la copie : en divisant par "), l(`-${k}`), t(", le sens « ≥ » devient « ≤ ».")],
     corrigeA: {
@@ -224,7 +224,7 @@ function copieT(e: E): CopieDetective {
     regles: ["deux conditions : racine et dénominateur", "on réunit les deux conditions en une seule", `on ${p > 0 ? "retranche" : "ajoute"} ${Math.abs(p)}`, "on écrit l'ensemble des x obtenus"],
     regleCours: { texte: [t("Racine au dénominateur : le nombre sous la racine doit être positif ou nul et la racine non nulle, donc :")], latex: "\\dfrac{N}{\\sqrt{A}}\\text{ existe}\\iff A>0" },
     aideCorrection: { texte: [t("Reprends à partir de la ligne 2 avec la condition stricte "), l(`${rad}>0`), t(", puis isole x : la borne est-elle comprise ?")] },
-    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex. : ]2 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
+    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex : ]2 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
     copieEnsemble: faux,
     piege: [t("C'est le domaine de la copie : pour "), l(`x=${bL}`), t(", "), l(`\\sqrt{0}=0`), t(" serait au dénominateur.")],
     corrigeA: {
@@ -264,7 +264,7 @@ function copieU(e: E): CopieDetective {
     regles: ["première racine : nombre positif ou nul", "seconde racine : nombre positif ou nul", "on combine les deux conditions", "on simplifie l'ensemble"],
     regleCours: { texte: [t("Une somme existe si chacun de ses termes existe : on garde les x qui vérifient les deux conditions à la fois :")], latex: "\\operatorname{dom}f=D_1\\cap D_2" },
     aideCorrection: { texte: [t("Reprends à partir de la ligne 3 : quels x sont à la fois "), l(`\\geq ${a}`), t(" et "), l(`\\leq ${b}`), t(" ? Il se peut qu'il n'y en ait aucun.")] },
-    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex. : [−2 ; 5] ou ∅", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
+    valeur: { genre: "ensemble", label: "dom f", labelLatex: "\\operatorname{dom}f=", placeholder: "ex : [−2 ; 5] ou ∅", ensemble: juste, latex: `\\operatorname{dom}f=${ensembleL(juste)}` },
     copieEnsemble: reunionCopie,
     piege: [t("C'est le domaine de la copie : pour "), l(`x=${x0}`), t(", "), l(`\\sqrt{${b}-${parN(x0)}}`), t(" n'existe pas.")],
     corrigeA: {
@@ -301,7 +301,7 @@ function copieC1(e: E): CopieDetective {
     regles: ["on remplace x par g(x) dans f", "la fonction intérieure g doit exister", "on conclut le domaine"],
     regleCours: { texte: [t("Domaine d'une composée : deux conditions, la fonction intérieure existe et sa valeur est acceptée par la fonction extérieure :")], latex: "x\\in\\operatorname{dom}(f\\circ g)\\iff x\\in\\operatorname{dom}g\\ \\text{ et }\\ g(x)\\in\\operatorname{dom}f" },
     aideCorrection: { texte: [t("Ajoute la condition 2 : le dénominateur de "), l("f(g(x))"), t(" ne doit pas s'annuler, "), l(`\\sqrt{${g}}\\neq ${k}`), t(". Élève au carré pour trouver la valeur à retirer.")] },
-    valeur: { genre: "ensemble", label: "dom (f∘g)", labelLatex: "\\operatorname{dom}(f\\circ g)=", placeholder: "ex. : [−3 ; 1[ ∪ ]1 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}(f\\circ g)=${ensembleL(juste)}` },
+    valeur: { genre: "ensemble", label: "dom (f∘g)", labelLatex: "\\operatorname{dom}(f\\circ g)=", placeholder: "ex : [−3 ; 1[ ∪ ]1 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}(f\\circ g)=${ensembleL(juste)}` },
     copieEnsemble: faux,
     piege: [t("C'est le domaine de la copie : pour "), l(`x=${ex}`), t(", le dénominateur "), l(`\\sqrt{${linSub(ex, p)}}-${k}`), t(" est nul.")],
     corrigeA: {
@@ -331,7 +331,7 @@ function copieC2(e: E): CopieDetective {
     regles: ["on remplace x par g(x) dans f", "on simplifie le carré d'une racine", "on lit le domaine"],
     regleCours: { texte: [t("Domaine d'une composée : on le lit sur l'écriture de départ f(g(x)), avant de simplifier ; la fonction intérieure doit exister :")], latex: "x\\in\\operatorname{dom}(f\\circ g)\\iff x\\in\\operatorname{dom}g\\ \\text{ et }\\ g(x)\\in\\operatorname{dom}f" },
     aideCorrection: { texte: [t("Reprends à la ligne 3 : pour quels x "), l(`\\sqrt{${rad}}`), t(" existe-t-il ? La condition 2 ("), l("\\operatorname{dom}f=\\mathbb{R}"), t(") est toujours vraie.")] },
-    valeur: { genre: "ensemble", label: "dom (f∘g)", labelLatex: "\\operatorname{dom}(f\\circ g)=", placeholder: "ex. : [2 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}(f\\circ g)=${ensembleL(juste)}` },
+    valeur: { genre: "ensemble", label: "dom (f∘g)", labelLatex: "\\operatorname{dom}(f\\circ g)=", placeholder: "ex : [2 ; +∞[", ensemble: juste, latex: `\\operatorname{dom}(f\\circ g)=${ensembleL(juste)}` },
     copieEnsemble: R,
     piege: [t("C'est le domaine de la copie : pour "), l(`x=${x0}`), t(", "), l(`g(${x0})`), t(" n'existe pas, donc "), l(`f\\big(g(${x0})\\big)`), t(" non plus.")],
     corrigeA: {
@@ -384,7 +384,7 @@ function copieO(e: E): CopieDetective {
     regles: ["définition de la composée", `on remplace x par ${A}(x)`, "on développe et on réduit"],
     regleCours: { texte: [t("Une composée se lit de droite à gauche : la fonction écrite à droite du rond s'applique d'abord :")], latex: `(${A}\\circ ${B})(x)=${A}\\big(${B}(x)\\big)` },
     aideCorrection: { texte: [t("Reprends dès la ligne 1 : remplace x par "), l(`${B}(x)=${B === "g" ? gL : fL}`), t(" dans "), l(`${A}(x)`), t(", puis développe et réduis.")] },
-    valeur: { genre: "expression", label: `(${A}∘${B})(x)`, labelLatex: `(${A}\\circ ${B})(x)=`, placeholder: "ex. : 4x² − 12x + 10", fonction: ev(bon), latex: `(${A}\\circ ${B})(x)=${bonL}` },
+    valeur: { genre: "expression", label: `(${A}∘${B})(x)`, labelLatex: `(${A}\\circ ${B})(x)=`, placeholder: "ex : 4x² − 12x + 10", fonction: ev(bon), latex: `(${A}\\circ ${B})(x)=${bonL}` },
     copieFonction: ev(faux),
     piege: [t("C'est le résultat de la copie : il correspond à "), l(`(${B}\\circ ${A})(x)`), t(", l'autre ordre.")],
     corrigeA: {
@@ -413,7 +413,7 @@ function copieP(e: E): CopieDetective {
     regles: ["définition de la composée", "on calcule la valeur intermédiaire", "on situe cette valeur sur le graphe de g", "on conclut"],
     regleCours: { texte: [t("Une composée n'existe pas seulement si la valeur intermédiaire sort du domaine de la seconde fonction ; hors de la portion tracée, elle existe mais ne se lit pas :")], latex: `(g\\circ f)(a)\\text{ existe}\\iff f(a)\\in\\operatorname{dom}g` },
     aideCorrection: { texte: [t("Reprends à la ligne 4 : "), l("g"), t(" est définie sur "), l("\\mathbb{R}"), t(", calcule "), l(`g(${fa})`), t(" avec sa formule.")] },
-    valeur: { genre: "nombre", label: `(g∘f)(${a})`, labelLatex: `(g\\circ f)(${a})=`, placeholder: "ex. : 46", nombre: res, latex: `(g\\circ f)(${a})=${res}` },
+    valeur: { genre: "nombre", label: `(g∘f)(${a})`, labelLatex: `(g\\circ f)(${a})=`, placeholder: "ex : −7/3", nombre: res, latex: `(g\\circ f)(${a})=${res}` },
     piege: [t("La valeur existe : "), l(`${fa}\\in\\mathbb{R}=\\operatorname{dom}g`), t(". Calcule-la avec la formule de "), l("g"), t(".")],
     corrigeA: {
       utilise: [t("On compare la valeur intermédiaire au domaine de "), l("g"), t(" (pas à la portion tracée).")],

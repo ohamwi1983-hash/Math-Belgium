@@ -85,7 +85,7 @@ export function consigne(_e: E, p: Phase161): Frag[] {
 }
 
 export function champs(_e: E, p: Phase161): ChampEcran[] {
-  return [{ label: p === "pA" ? "P(G_A) =" : "P(G_B) =", labelLatex: p === "pA" ? "P(G_A)=" : "P(G_B)=", placeholder: "ex. : 11/36" }];
+  return [{ label: p === "pA" ? "P(G_A) =" : "P(G_B) =", labelLatex: p === "pA" ? "P(G_A)=" : "P(G_B)=", placeholder: "ex : 7/137" }];
 }
 
 export function options(): OptionEcran[] {
@@ -116,7 +116,7 @@ export function reponse(e: E, p: Phase161): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(): string {
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures : 11/36, 5/12, 0,25). Cela ne compte pas comme une tentative.";
+  return "Probabilité non reconnue : écris une fraction ou un décimal, par exemple 11/36, 5/12 ou 0,25. Cette saisie ne compte pas comme une tentative.";
 }
 
 /** Le jeu se traite-t-il par l'événement contraire (« au moins un ») ? */

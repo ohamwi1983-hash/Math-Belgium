@@ -107,14 +107,14 @@ export function consigne(e: E, p: PhaseMoindresCarres): Frag[] {
 const C = (label: string, labelLatex: string, placeholder: string): ChampEcran => ({ label, labelLatex, placeholder });
 
 export function champs(e: E, p: PhaseMoindresCarres): ChampEcran[] {
-  if (p === "g") return [C("x̄ =", "\\bar{x}=", "ex. : 4"), C("ȳ =", "\\bar{y}=", "ex. : 12")];
-  if (p === "ecarts") return [C("Somme des XᵢYᵢ =", "\\sum X_iY_i=", "ex. : 18"), C("Somme des Xᵢ² =", "\\sum X_i^2=", "ex. : 28")];
-  if (p === "pente") return [C("a =", "a=", "ex. : 0,6")];
-  if (p === "equation") return [C("b =", "b=", "ex. : 2,2"), C("Équation", "\\text{Équation : }", "ex. : y = 0,6x + 2,2")];
-  if (p === "prevision") return [C("y =", "y=", "ex. : 7,6")];
-  if (p === "coefs") return [C("a ≈", "a\\approx", e.da === 4 ? "ex. : 0,0266" : "ex. : 0,108"), C("b ≈", "b\\approx", "ex. : 2,82")];
-  if (p === "prevY") return [C("y ≈", "y\\approx", "ex. : 5,2")];
-  return [C("x ≈", "x\\approx", "ex. : 150,4")];
+  if (p === "g") return [C("x̄ =", "\\bar{x}=", "ex : 1 037,5"), C("ȳ =", "\\bar{y}=", "ex : 1 037,5")];
+  if (p === "ecarts") return [C("Somme des XᵢYᵢ =", "\\sum X_iY_i=", "ex : 1 037,5"), C("Somme des Xᵢ² =", "\\sum X_i^2=", "ex : 1 037,5")];
+  if (p === "pente") return [C("a =", "a=", "ex : −137,5")];
+  if (p === "equation") return [C("b =", "b=", "ex : 1 037,5"), C("Équation", "\\text{Équation : }", "ex : y = −137,5x + 1 037,5")];
+  if (p === "prevision") return [C("y =", "y=", "ex : 1 037,5")];
+  if (p === "coefs") return [C("a ≈", "a\\approx", e.da === 4 ? "ex : −137,5" : "ex : −137,5"), C("b ≈", "b\\approx", "ex : 1 037,5")];
+  if (p === "prevY") return [C("y ≈", "y\\approx", "ex : 1 037,5")];
+  return [C("x ≈", "x\\approx", "ex : 1 037,5")];
 }
 
 export function aide1(_e: E, p: PhaseMoindresCarres): AideEcran {
@@ -156,6 +156,6 @@ export function reponse(e: E, p: PhaseMoindresCarres): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, p: PhaseMoindresCarres): string {
-  if (p === "equation") return "Saisie non reconnue : écris b comme un nombre (par exemple 2,2) et l'équation sous la forme y = ax + b. Cette saisie ne compte pas comme une tentative.";
-  return "Nombre non reconnu : écris un nombre décimal avec une virgule (par exemple 0,6) ou une fraction. Cette saisie ne compte pas comme une tentative.";
+  if (p === "equation") return "Saisie non reconnue : écris b comme un nombre, par exemple 2,2, et l'équation sous la forme y = ax + b, par exemple y = 0,6x + 2,2. Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 0,6 ou 7/13 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
 }

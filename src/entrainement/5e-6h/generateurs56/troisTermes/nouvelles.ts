@@ -189,9 +189,9 @@ function mode(e: ExerciceTermes56, p: Phase56gen5): ModeEcran {
   if (p === "systeme") return { type: "choix", options: options(e) };
   if (p === "inconnues")
     return e.famille56 === "quatre-somme"
-      ? { type: "champs", champs: [{ label: "u1", labelLatex: "u_1=", placeholder: "ex : 7/2" }, { label: "r", labelLatex: "r=", placeholder: "ex : 7/2" }] }
-      : { type: "champs", champs: [{ label: "q", labelLatex: "q=", placeholder: "ex : 7/2" }, { label: "u1", labelLatex: "u_1=", placeholder: "ex : 7/2", saisie: { type: "liste", ajouter: "+ Ajouter une autre valeur", etiquette: (i, n) => (n === 1 || i === 0 ? "u_1 =" : "u_1' =") } }] };
-  if (p === "termes") return { type: "champs", champs: [1, 2, 3, 4].map((i) => ({ label: `u${i}`, labelLatex: `u_${i}=`, placeholder: "ex : 7/2" })) };
+      ? { type: "champs", champs: [{ label: "u1", labelLatex: "u_1=", placeholder: "ex : 13/7" }, { label: "r", labelLatex: "r=", placeholder: "ex : 13/7" }] }
+      : { type: "champs", champs: [{ label: "q", labelLatex: "q=", placeholder: "ex : 13/7" }, { label: "u1", labelLatex: "u_1=", placeholder: "ex : 13/7", saisie: { type: "liste", ajouter: "+ Ajouter une autre valeur", etiquette: (i, n) => (n === 1 || i === 0 ? "u_1 =" : "u_1' =") } }] };
+  if (p === "termes") return { type: "champs", champs: [1, 2, 3, 4].map((i) => ({ label: `u${i}`, labelLatex: `u_${i}=`, placeholder: "ex : 13/7" })) };
   if (p === "carre") return { type: "champs", champs: [{ label: "q au carré", labelLatex: "q^{2}=", placeholder: "ex : (1 + √7)/3 ou (1 + sqrt(7))/3", apercu: true }] };
   if (p === "cote") return { type: "champs", champs: [{ label: coteDemande(e as ExerciceTriangle), labelLatex: (e as ExerciceTriangle).donne === "petit" ? "aq^{2}=" : "a=", placeholder: "ex : 3√7 ou 3sqrt(7)", unite: "cm", apercu: true }] };
   return { type: "champs", champs: [{ label: "côté moyen", labelLatex: "aq\\approx", placeholder: "ex : 12,47", unite: "cm" }] };

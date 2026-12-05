@@ -1,4 +1,5 @@
 import type { AideEcran, ChampEcran, DefinitionEcrans, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import type { ExerciceLC, NatureLC, PhaseLC } from "../core6e/lieuxContexte";
 import { cercleLieu, coordonnees, droiteGravite, ecranCoordonnees, extremites, generatrice, mobile, nature, parametre, PHASES, polyLieu } from "../core6e/lieuxContexte";
 import type { Pt, SpecFigure } from "./outilsLieuxLotH2";
@@ -189,7 +190,7 @@ export function champs(e: E, p: PhaseLC): ChampEcran[] {
     return [{ label: "Équation de la génératrice", placeholder: "équation en x, y et m" }];
   }
   if (p === "equation") return [{ label: "Équation du lieu complet", placeholder: "équation en x et y" }];
-  return [{ label: "Extrémités ou point exclu", placeholder: "(… ; …) ; (… ; …)" }];
+  return [{ label: "Extrémités ou point exclu", placeholder: "(… ; …)", saisie: listePoints() }];
 }
 
 // ---------------------------------------------------------------------------------------------

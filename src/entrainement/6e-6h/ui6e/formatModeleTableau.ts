@@ -114,18 +114,18 @@ export function libelle(_e: E, phase: PhaseModeleTableau): string {
 
 export function champs(e: E, phase: PhaseModeleTableau): ChampEcran[] {
   const L = ctx(e).lettre;
-  if (phase === "rapports") return [1, 2, 3].map((i) => ({ label: `Rapport ${L}${i}/${L}${i - 1}`, labelLatex: `\\dfrac{${L}_${i}}{${L}_${i - 1}}=`, placeholder: "ex. : 0,25" }));
+  if (phase === "rapports") return [1, 2, 3].map((i) => ({ label: `Rapport ${L}${i}/${L}${i - 1}`, labelLatex: `\\dfrac{${L}_${i}}{${L}_${i - 1}}=`, placeholder: "ex : 0,137" }));
   if (phase === "parametres")
     return e.genre === "exponentiel"
       ? [
-          { label: "b", labelLatex: "b=", placeholder: "ex. : 7" },
-          { label: "a", labelLatex: "a=", placeholder: "ex. : 0,25" },
+          { label: "b", labelLatex: "b=", placeholder: "ex : 1 037,13" },
+          { label: "a", labelLatex: "a=", placeholder: "ex : 0,137" },
         ]
       : [
-          { label: "m", labelLatex: "m=", placeholder: "ex. : −7" },
-          { label: "p", labelLatex: "p=", placeholder: "ex. : 7" },
+          { label: "m", labelLatex: "m=", placeholder: "ex : −1,37" },
+          { label: "p", labelLatex: "p=", placeholder: "ex : 13,7" },
         ];
-  return [{ label: `Prévision de ${L} pour t = ${e.T}`, labelLatex: `f(${e.T})\\approx`, unite: ctx(e).unite, placeholder: "ex. : 12,34" }];
+  return [{ label: `Prévision de ${L} pour t = ${e.T}`, labelLatex: `f(${e.T})\\approx`, unite: ctx(e).unite, placeholder: "ex : 1 037,13" }];
 }
 
 export function options(): OptionEcran[] {
@@ -155,8 +155,8 @@ export function reponse(e: E, phase: PhaseModeleTableau): Frag[] {
 export const recap = reponse;
 
 export function messageIllisible(_e: E, phase: PhaseModeleTableau): string {
-  if (phase === "prevision") return "Je n'arrive pas à lire ta prévision (écris un nombre, par exemple 1708,59). Cela ne compte pas comme une tentative.";
-  return "Je n'arrive pas à lire ta réponse (exemples d'écritures acceptées : 1,5 ; 3/2 ; 0,8 ; 4/5). Cela ne compte pas comme une tentative.";
+  if (phase === "prevision") return "Nombre non reconnu : écris un nombre, par exemple 1708,59 (virgule ou point). Cette saisie ne compte pas comme une tentative.";
+  return "Nombre non reconnu : écris un nombre, par exemple 1,5, 3/2 ou 0,8. Cette saisie ne compte pas comme une tentative.";
 }
 
 // ============================================================================

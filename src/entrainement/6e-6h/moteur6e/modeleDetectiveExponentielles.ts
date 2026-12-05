@@ -258,8 +258,8 @@ function scenarioL(e: E): CopieDetective {
     regleCours: { texte: [t("Dérivée d'une exponentielle composée (cours, point 2) :")], latex: "\\left(a^{u}\\right)'=u'\\cdot\\ln a\\cdot a^{u}" },
     aideCorrection: { texte: [t("Ici "), l(`u'(x)=${m}`), t(" et "), l(`\\ln a=${lnA}`), t(" : remplace dans "), l("c\\cdot u'\\cdot\\ln a\\cdot a^{u}"), t(".")] },
     valeurs: [
-      { genre: "fonction", label: "f'(x)", labelLatex: "f'(x)=", placeholder: "ex. : 7*ln(5)*5^(2x)", fonction: (x) => cm * Math.log(a) * a ** (m * x + p), latex: `f'(x)=${cm}${lnA}\\cdot ${a}^{${u}}`, exacte: true },
-      { genre: "nombre", label: `f'(${x0})`, labelLatex: `f'(${x0})=`, placeholder: "ex. : 7ln5", nombre: cm * Math.log(a), latex: `f'(${x0})=${cm}${lnA}`, exacte: true },
+      { genre: "fonction", label: "f'(x)", labelLatex: "f'(x)=", placeholder: "ex : 7*ln(5)*5^(2x)", fonction: (x) => cm * Math.log(a) * a ** (m * x + p), latex: `f'(x)=${cm}${lnA}\\cdot ${a}^{${u}}`, exacte: true },
+      { genre: "nombre", label: `f'(${x0})`, labelLatex: `f'(${x0})=`, placeholder: "ex : 7ln5", nombre: cm * Math.log(a), latex: `f'(${x0})=${cm}${lnA}`, exacte: true },
     ],
     valeursCopie: [NaN, cm],
     piege: [t("Garder "), l(`${cm}`), t(" sans le facteur "), l(lnA), t(" : seule la base e se dérive « sans rien changer ».")],
@@ -301,8 +301,8 @@ function scenarioS(e: E): CopieDetective {
     regleCours: { texte: [t("Dérivée d'une exponentielle composée (cours, point 2) :")], latex: "\\left(e^{u}\\right)'=u'\\cdot e^{u}" },
     aideCorrection: { texte: [t("Dérive d'abord "), l(`u(x)=-${k}x`), t(" (attention au signe), puis remplace dans "), l("c\\cdot u'\\cdot e^{u}"), t(".")] },
     valeurs: [
-      { genre: "fonction", label: "f'(x)", labelLatex: "f'(x)=", placeholder: "ex. : -7e^(-3x)", fonction: (x) => -ck * Math.exp(-k * x), latex: `f'(x)=-${ck}e^{-${k}x}`, exacte: true },
-      { genre: "nombre", label: "f'(0)", labelLatex: "f'(0)=", placeholder: "ex. : 7", nombre: -ck, latex: `f'(0)=-${ck}`, exacte: true },
+      { genre: "fonction", label: "f'(x)", labelLatex: "f'(x)=", placeholder: "ex : -7e^(-3x)", fonction: (x) => -ck * Math.exp(-k * x), latex: `f'(x)=-${ck}e^{-${k}x}`, exacte: true },
+      { genre: "nombre", label: "f'(0)", labelLatex: "f'(0)=", placeholder: "ex : 7", nombre: -ck, latex: `f'(0)=-${ck}`, exacte: true },
     ],
     valeursCopie: [NaN, ck],
     piege: [t("Oublier le signe : la dérivée de "), l(`-${k}x`), t(" est "), l(`-${k}`), t(", donc "), l("f"), t(" est décroissante.")],
@@ -399,7 +399,7 @@ function scenarioR(e: E): CopieDetective {
     regles: ["substitution t = aˣ", "résolution du trinôme en t", "retour à x", "même base de chaque côté", "ensemble des solutions"],
     regleCours: { texte: [t("Une exponentielle est toujours strictement positive (cours, point 4) :")], latex: "a^{x}>0\\ \\text{pour tout réel}\\ x" },
     aideCorrection: { texte: [t("Pour chaque valeur de "), l("t"), t(", résous "), l(`${a}^{x}=t`), t(" ; une valeur négative de "), l("t"), t(" ne donne aucune solution.")] },
-    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex. : 5 ; -1   (ou ∅)", ensemble: [k], latex: ensembleL([k]), exacte: true }],
+    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex : 5 ; -1   (ou ∅)", ensemble: [k], latex: ensembleL([k]), exacte: true }],
     valeursCopie: [],
     piege: [t("Écrire "), l(`-${a ** j}=${a}^{-${j}}`), t(" : une puissance de base positive n'est jamais négative.")],
     corrigeA: {
@@ -437,7 +437,7 @@ function scenarioP1(e: E): CopieDetective {
     regles: [`${c} écrit comme une puissance de ${a}`, "puissance d'une puissance", "principe d'équivalence (même base)", "équation du premier degré"],
     regleCours: { texte: [t("Règle (4) des puissances (cours, point 1) :")], latex: "\\left(a^{r}\\right)^{s}=a^{r\\cdot s}" },
     aideCorrection: { texte: [t("Écris "), l(`\\left(${a}^{2}\\right)^{${g}}=${a}^{2(${g})}`), t(", développe l'exposant, puis égale les exposants.")] },
-    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex. : 5/3", ensemble: [rj], latex: ensembleL([rj]), exacte: true }],
+    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex : 5/3", ensemble: [rj], latex: ensembleL([rj]), exacte: true }],
     valeursCopie: [rw],
     piege: [t("Additionner les exposants : "), l("\\left(a^{2}\\right)^{u}=a^{2u}"), t(", pas "), l("a^{2+u}"), t(".")],
     corrigeA: {
@@ -479,7 +479,7 @@ function scenarioP2(e: E): CopieDetective {
     regles: ["produit de deux puissances de même base", "principe d'équivalence (même base)", "on développe", "équation du second degré"],
     regleCours: { texte: [t("Règle (1) des puissances (cours, point 1) :")], latex: "a^{r}\\cdot a^{s}=a^{r+s}" },
     aideCorrection: { texte: [t("Additionne les exposants : "), l(`${A}^{x}\\cdot ${A}^{${affineL(1, p)}}=${A}^{x+(${affineL(1, p)})}`), t(", puis égale les exposants.")] },
-    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex. : 5/3", ensemble: [x], latex: ensembleL([x]), exacte: true }],
+    valeurs: [{ genre: "ensemble", label: "S", labelLatex: "S=", placeholder: "ex : 5/3", ensemble: [x], latex: ensembleL([x]), exacte: true }],
     valeursCopie: [],
     piege: [t("Multiplier les exposants d'un produit : "), l("a^{x}\\cdot a^{y}"), t(" vaut "), l("a^{x+y}"), t(", pas "), l("a^{x\\cdot y}"), t(".")],
     corrigeA: {
@@ -522,7 +522,7 @@ function scenarioD(e: E): CopieDetective {
     regles: ["limite de chaque morceau", "comparaison de croissance", "conclusion", "interprétation graphique"],
     regleCours: { texte: [t("Règle de dominance (cours, point 1) : pour "), l("a>1"), t(" et tout entier "), l("n"), t(" :")], latex: "\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{x^{n}}{a^{x}}=0" },
     aideCorrection: quot ? { texte: [t("C'est exactement la forme de la règle de dominance, avec "), l(`n=${n}`), t(" et "), l(`a=${A}`), t(".")] } : { texte: [t("Mets "), l(`${A}^{x}`), t(" en évidence :")], latex: `${A}^{x}\\left(1-\\dfrac{x^{${n}}}{${A}^{x}}\\right)` },
-    valeurs: [{ genre: "limite", label: "La limite", labelLatex: `${lim}${quot ? expr : `\\left(${expr}\\right)`}=`, placeholder: "ex. : 3, +inf, -inf", nombre: quot ? 0 : Infinity, latex: `${lim}${quot ? expr : `\\left(${expr}\\right)`}=${quot ? "0" : "+\\infty"}`, exacte: true }],
+    valeurs: [{ genre: "limite", label: "La limite", labelLatex: `${lim}${quot ? expr : `\\left(${expr}\\right)`}=`, placeholder: "ex : 3, +inf, -inf", nombre: quot ? 0 : Infinity, latex: `${lim}${quot ? expr : `\\left(${expr}\\right)`}=${quot ? "0" : "+\\infty"}`, exacte: true }],
     valeursCopie: [quot ? Infinity : -Infinity],
     piege: [t("Croire qu'un grand exposant suffit : toute exponentielle de base > 1 finit par dépasser "), l(`x^{${n}}`), t(".")],
     corrigeA: {
@@ -570,7 +570,7 @@ function scenarioC(e: E): CopieDetective {
     regleCours: { texte: [t("Une évolution de "), l("p\\,\\%"), t(" par période multiplie par un facteur constant (cours, point 7) :")], latex: "r=1+\\dfrac{p}{100}\\ \\text{(hausse)},\\qquad r=1-\\dfrac{p}{100}\\ \\text{(baisse)}" },
     aideCorrection: { texte: [t("Ici c'est une baisse de "), l(`${p}\\,\\%`), t(" : "), l(`r=1-\\dfrac{${p}}{100}`), t(", puis remplace "), l("t"), t(" par "), l(`${n}`), t(".")] },
     valeurs: [
-      { genre: "nombre", label: "r", labelLatex: "r=", placeholder: "ex. : 1,07", nombre: r, latex: `r=${decL(r)}`, exacte: true },
+      { genre: "nombre", label: "r", labelLatex: "r=", placeholder: "ex : 1,07", nombre: r, latex: `r=${decL(r)}`, exacte: true },
       { genre: "nombre", label: `${G}(${n})`, labelLatex: `${G}(${n})=`, placeholder: "valeur exacte", nombre: v, latex: `${G}(${n})=${milliers(v, 4)}`, exacte: true },
     ],
     valeursCopie: [rFaux, vFaux],
@@ -612,7 +612,7 @@ function scenarioT(e: E): CopieDetective {
     regleCours: { texte: [t("Dans un modèle exponentiel, le rapport de deux valeurs consécutives est constant et vaut "), l("a"), t(" (cours, point 7) :")], latex: "a=\\dfrac{f(1)}{f(0)}" },
     aideCorrection: { texte: [t("Calcule "), l(`\\dfrac{${decL(ys[1], 4)}}{${decL(b)}}`), t(", puis remplace "), l("t"), t(" par "), l(`${T}`), t(" dans "), l("b\\cdot a^{t}"), t(".")] },
     valeurs: [
-      { genre: "nombre", label: "a", labelLatex: "a=", placeholder: "ex. : 1,07", nombre: a, latex: `a=${decL(a, 4)}`, exacte: true },
+      { genre: "nombre", label: "a", labelLatex: "a=", placeholder: "ex : 1,07", nombre: a, latex: `a=${decL(a, 4)}`, exacte: true },
       { genre: "nombre", label: `f(${T})`, labelLatex: `f(${T})=`, placeholder: "valeur exacte", nombre: pred, latex: `f(${T})=${decL(pred, 6)}`, exacte: true },
     ],
     valeursCopie: [dif, predFaux],

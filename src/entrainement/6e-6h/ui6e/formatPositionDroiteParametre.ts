@@ -1,4 +1,5 @@
 import type { AideEcran, ChampEcran, DefinitionEcrans, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints, listeValeurs } from "./saisieListePoints";
 import type { ExercicePD, PhasePD, VerdictPD } from "../core6e/positionDroiteParametre";
 import { coefs, degreChute, PHASES_PD, points, valeursTangence, VERDICTS } from "../core6e/positionDroiteParametre";
 import type { Pt } from "./outilsConiquesLotH2";
@@ -153,8 +154,8 @@ export function consigne(e: E, p: PhasePD): Frag[] {
 
 export function champs(_e: E, p: PhasePD): ChampEcran[] {
   if (p === "equation") return [{ label: "Équation en x et k", placeholder: "équation en x et k" }];
-  if (p === "condition") return [{ label: "Valeurs de k", labelLatex: "k=", placeholder: "… ; … ou « aucune »" }];
-  return [{ label: "Points communs", placeholder: "(… ; …) ; (… ; …) ou « aucun »" }];
+  if (p === "condition") return [{ label: "Valeurs de k", labelLatex: "k=", placeholder: "ex : −17/3", saisie: listeValeurs("k", { libelle: "Aucune valeur de k", auMoinsUne: "Au moins une valeur", valeur: "aucune" }) }];
+  return [{ label: "Points communs", placeholder: "(… ; …)", saisie: listePoints({ libelle: "Aucun point commun", auMoinsUne: "Au moins un point commun", valeur: "aucun" }) }];
 }
 
 export function optionsPosition(): OptionEcran[] {
@@ -243,6 +244,8 @@ export const DEFINITION_PD: DefinitionEcrans<E, PhasePD> = {
   consigneGenerale,
   figure,
   consigne,
+  // Lot 3 de la saisie : « Aucun point commun » se choisit par un bouton, il ne s'écrit plus (le papier garde `consigne`).
+  consigneEcran: (e, p) => (p === "points" ? [t("Donne les coordonnées des points communs à "), l(`d_{${nL(e.k0)}}`), t(" et à "), l("\\Gamma"), t(", un point par ligne.")] : consigne(e, p)),
   approchee,
   aide1,
   aide2,

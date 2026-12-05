@@ -37,7 +37,7 @@ export function diagnostiquer(e: E, phase: PhaseReciproque, valeurs: string[]): 
 export function approchee(e: E, phase: PhaseReciproque, valeurs: string[]): string | null {
   if (phase === "theoreme") return null;
   if (estApprochee(sansPrefixe(valeurs[0] ?? ""), valeurAttendue(e, phase)))
-    return "Ta valeur est une valeur approchée : on demande la valeur exacte (fraction, e, π). Cela ne compte pas comme une tentative.";
+    return "C'est une valeur approchée : on demande la valeur exacte (fraction, e, π). Cette saisie ne compte pas comme une tentative.";
   return null;
 }
 

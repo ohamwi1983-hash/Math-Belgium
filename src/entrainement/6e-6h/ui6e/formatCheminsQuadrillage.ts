@@ -76,13 +76,13 @@ export function consigne(e: E, p: P): Frag[] {
   }
 }
 
-const PLACEHOLDER = "un nombre, ou C(n, k)";
+const PLACEHOLDER = "ex : 1 037 ou C(23, 9)";
 
 export function champs(_e: E, p: P): ChampEcran[] {
   if (p === "pas")
     return [
-      { label: "Déplacements en tout", placeholder: "nombre" },
-      { label: "Déplacements vers le haut", placeholder: "nombre" },
+      { label: "Déplacements en tout", placeholder: "ex : 37" },
+      { label: "Déplacements vers le haut", placeholder: "ex : 37" },
     ];
   return [{ label: "Nombre de chemins", placeholder: PLACEHOLDER }];
 }

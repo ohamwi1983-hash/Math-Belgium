@@ -47,7 +47,8 @@ export function optionsErreur(e: E): OptionEcran[] {
 
 export function champs(e: E): ChampEcran[] {
   const c = copie(e);
-  const ph: Record<string, string> = { exacte: "valeur exacte", dec4: "quatre décimales", pourcent: "en %", centieme: "au centième" };
+  // Lot 3 de la saisie : un EXEMPLE hors des tirages (la précision est dans la consigne).
+  const ph: Record<string, string> = { exacte: "ex : 17/1 037", dec4: "ex : 0,0137", pourcent: "ex : 0,37", centieme: "ex : 1 037,13" };
   return [{ label: "Valeur corrigée", labelLatex: c.precision === "pourcent" ? "\\%" : "=", placeholder: ph[c.precision]! }];
 }
 

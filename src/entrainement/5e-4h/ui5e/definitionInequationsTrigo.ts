@@ -12,7 +12,9 @@ export const DEFINITION_INEQUATIONS_TRIGO: DefinitionEcrans<ExerciceInequationTr
   estChoix: (_e, p) => p === "conclusion",
   mode: (e, p) => {
     if (p === "conclusion") return { type: "choix", options: optionsConclusion() };
-    if (p === "intervalles") return { type: "intervalles", variable: "x" };
+    // Lot 3 de la saisie : les intervalles d'une fenêtre [0 ; 2π[ restent construits sur l'écran « intervalles » (crochets à
+    // bascule, bornes tapées, une ligne par intervalle) : « ℝ », « ℝ (sauf) » et les infinis du constructeur n'y ont pas de sens.
+    if (p === "intervalles") return { type: "intervalles", variable: "x", placeholders: ["ex : 2π/7", "ex : 9pi/7"] };
     if (p === "isoler") return { type: "champs", champs: champs(e, p), symboles: { label: "Symbole", options: SYMBOLES_ECRAN } };
     return { type: "champs", champs: champs(e, p) };
   },

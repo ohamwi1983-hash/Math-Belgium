@@ -169,8 +169,8 @@ export function consigne(e: E, phase: PhaseRestreindre): Frag[] {
 }
 
 export function champs(e: E, phase: PhaseRestreindre): ChampEcran[] {
-  if (phase === "valeur") return [{ label: "g(y₀)", labelLatex: `g\\left(${(e as ExTrig).y0.l}\\right)=`, placeholder: "ex. : 5π/6" }];
-  return [{ label: "g(x)", labelLatex: "g(x)=", placeholder: e.variante === "trinome" ? "ex. : 2-√(x+3)" : `ex. : π-${ARC[(e as ExTrig).variante]}(x)`, apercu: true }];
+  if (phase === "valeur") return [{ label: "g(y₀)", labelLatex: `g\\left(${(e as ExTrig).y0.l}\\right)=`, placeholder: "ex : 7π/13 ou 7pi/13" }];
+  return [{ label: "g(x)", labelLatex: "g(x)=", placeholder: e.variante === "trinome" ? "ex : 7-√(x+13) ou 7-sqrt(x+13)" : `ex : 2π/13-${ARC[(e as ExTrig).variante]}(x)`, apercu: true }];
 }
 
 export function aide1(e: E, phase: PhaseRestreindre): AideEcran {

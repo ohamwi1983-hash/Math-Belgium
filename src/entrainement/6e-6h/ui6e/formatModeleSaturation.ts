@@ -81,18 +81,18 @@ export function consigne(e: E, phase: PhaseModeleSaturation): Frag[] {
 export function champs(e: E, phase: PhaseModeleSaturation): ChampEcran[] {
   switch (phase) {
     case "rapport":
-      return [{ label: "r", labelLatex: "r =", placeholder: "ex. : 5/7" }];
+      return [{ label: "r", labelLatex: "r =", placeholder: "ex : 13/17" }];
     case "limite":
       return [
-        { label: "L", labelLatex: "L =", placeholder: "ex. : 17" },
-        { label: "C", labelLatex: "C =", placeholder: "ex. : −49" },
+        { label: "L", labelLatex: "L =", placeholder: "ex : 1 037" },
+        { label: "C", labelLatex: "C =", placeholder: "ex : −1 037" },
       ];
     case "q":
-      return [{ label: "q", labelLatex: "q \\approx", placeholder: "ex. : 0,9123" }];
+      return [{ label: "q", labelLatex: "q \\approx", placeholder: "ex : 0,1373" }];
     case "prevision":
-      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) \\approx`, unite: uniteGrandeur(e), placeholder: "ex. : 41,7" }];
+      return [{ label: "prévision", labelLatex: `${nomF(e)}(${e.tPrev}) \\approx`, unite: uniteGrandeur(e), placeholder: "ex : 1 037,3" }];
     case "seuil":
-      return [{ label: "instant", labelLatex: "t \\approx", unite: uniteTemps(e), placeholder: "ex. : 12,6" }];
+      return [{ label: "instant", labelLatex: "t \\approx", unite: uniteTemps(e), placeholder: "ex : 137,3" }];
   }
 }
 

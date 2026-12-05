@@ -143,11 +143,11 @@ export function consigne(e: E, phase: PhaseSon): Frag[] {
 export function champs(_e: E, phase: PhaseSon): ChampEcran[] {
   switch (phase) {
     case "periode":
-      return [{ label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,004" }];
+      return [{ label: "période T", labelLatex: "T=", unite: "s", placeholder: "ex : 0,0137" }];
     case "frequence":
-      return [{ label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 250" }];
+      return [{ label: "fréquence f", labelLatex: "f=", unite: "Hz", placeholder: "ex : 137" }];
     case "longueur":
-      return [{ label: "longueur d'onde λ", labelLatex: "\\lambda=", unite: "m", placeholder: "ex : 1,38" }];
+      return [{ label: "longueur d'onde λ", labelLatex: "\\lambda=", unite: "m", placeholder: "ex : 13,7" }];
     case "expression":
       return [
         { label: "amplitude A", labelLatex: "A=", unite: "Pa", placeholder: "ex : 0,5" },
@@ -157,18 +157,18 @@ export function champs(_e: E, phase: PhaseSon): ChampEcran[] {
       return [{ label: "pulsation ω", labelLatex: "\\omega=", unite: "rad/s", placeholder: "ex : 700π ou 700pi" }];
     case "periodes":
       return [
-        { label: "période du son A", labelLatex: "T_A=", unite: "s", placeholder: "ex : 0,004" },
-        { label: "période du son B", labelLatex: "T_B=", unite: "s", placeholder: "ex : 0,0025" },
+        { label: "période du son A", labelLatex: "T_A=", unite: "s", placeholder: "ex : 0,0137" },
+        { label: "période du son B", labelLatex: "T_B=", unite: "s", placeholder: "ex : 0,0137" },
       ];
     case "frequences":
       return [
-        { label: "fréquence du son A", labelLatex: "f_A=", unite: "Hz", placeholder: "ex : 250" },
-        { label: "fréquence du son B", labelLatex: "f_B=", unite: "Hz", placeholder: "ex : 400" },
+        { label: "fréquence du son A", labelLatex: "f_A=", unite: "Hz", placeholder: "ex : 137" },
+        { label: "fréquence du son B", labelLatex: "f_B=", unite: "Hz", placeholder: "ex : 137" },
       ];
     case "longueurs":
       return [
-        { label: "longueur d'onde du son A", labelLatex: "\\lambda_A=", unite: "m", placeholder: "ex : 1,38" },
-        { label: "longueur d'onde du son B", labelLatex: "\\lambda_B=", unite: "m", placeholder: "ex : 0,86" },
+        { label: "longueur d'onde du son A", labelLatex: "\\lambda_A=", unite: "m", placeholder: "ex : 13,7" },
+        { label: "longueur d'onde du son B", labelLatex: "\\lambda_B=", unite: "m", placeholder: "ex : 13,7" },
       ];
     default:
       return [];

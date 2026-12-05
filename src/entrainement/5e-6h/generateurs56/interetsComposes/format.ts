@@ -145,9 +145,9 @@ export function champs(e: E, p: P): ChampEcran[] {
     case "capital":
       return [{ label: "montant à placer", labelLatex: "C_0=", unite: "€", placeholder: "ex : 12 516,26" }];
     case "taux":
-      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 2,45" }];
+      return [{ label: "taux annuel", labelLatex: "i=", unite: "%", placeholder: "ex : 13,77" }];
     case "annees":
-      return [{ label: "nombre d'années", labelLatex: "n=", unite: "ans", placeholder: "ex : 12" }];
+      return [{ label: "nombre d'années", labelLatex: "n=", unite: "ans", placeholder: "ex : 137" }];
     case "montant":
       return [{ label: "capital atteint", labelLatex: "\\text{capital}=", unite: "€", placeholder: "ex : 1 506,39" }];
     case "composes":

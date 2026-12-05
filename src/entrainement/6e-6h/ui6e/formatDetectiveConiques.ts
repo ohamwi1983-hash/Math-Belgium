@@ -1,4 +1,5 @@
 import type { AideEcran, ChampEcran, DefinitionEcrans, Frag, OptionEcran } from "../../5e-4h/ui5e/ecransTrigo.types";
+import { listePoints } from "./saisieListePoints";
 import type { ExerciceDC, PhaseDC } from "../core6e/detectiveConiques";
 import { PHASES_DC } from "../core6e/detectiveConiques";
 import { copie, descriptionFragments, nombreLignes } from "../moteur6e/modeleDetectiveConiques";
@@ -45,7 +46,7 @@ export function optionsErreur(e: E): OptionEcran[] {
 export function champs(e: E): ChampEcran[] {
   const c = copie(e);
   const ph = { points: "(… ; …) ; (… ; …)", nombre: "valeur exacte", equation: "équation en x et y" }[c.type];
-  return [{ label: "Correction", placeholder: ph }];
+  return [{ label: "Correction", placeholder: c.type === "points" ? "(… ; …)" : ph, ...(c.type === "points" ? { saisie: listePoints() } : {}) }];
 }
 
 export function reponse(e: E, p: PhaseDC): Frag[] {

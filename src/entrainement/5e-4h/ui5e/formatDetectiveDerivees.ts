@@ -47,10 +47,10 @@ export function optionsErreur(e: E): OptionEcran[] {
 
 
 export function champs(e: E): ChampEcran[] {
-  if (copie(e).valeur.genre === "droite") return [{ label: "Tangente", labelLatex: "y=", placeholder: "ex. : 3x − 1/2", apercu: true }];
+  if (copie(e).valeur.genre === "droite") return [{ label: "Tangente", labelLatex: "y=", placeholder: "ex : 7x − 13/2", apercu: true }];
   return [
-    { label: "Abscisse du maximum local", labelLatex: "x_{\\max}=", placeholder: "ex. : −2", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun maximum local", existe: "Un maximum local" } },
-    { label: "Abscisse du minimum local", labelLatex: "x_{\\min}=", placeholder: "ex. : 3", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun minimum local", existe: "Un minimum local" } },
+    { label: "Abscisse du maximum local", labelLatex: "x_{\\max}=", placeholder: "ex : −17/3", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun maximum local", existe: "Un maximum local" } },
+    { label: "Abscisse du minimum local", labelLatex: "x_{\\min}=", placeholder: "ex : 17/3", saisie: { type: "existence", valeur: "aucun", nExistePas: "Aucun minimum local", existe: "Un minimum local" } },
   ];
 }
 
@@ -66,7 +66,7 @@ export const recap = reponse;
 
 export function messageIllisible(e: E, p: PhaseDetectiveDerivees): string {
   void p;
-  if (copie(e).valeur.genre === "droite") return "Équation non reconnue : écris la droite avec x, par exemple 3x − 1/2 (ou y = 3x − 1/2). Cette saisie ne compte pas comme une tentative.";
+  if (copie(e).valeur.genre === "droite") return "Équation non reconnue : écris l'expression de la droite, par exemple 3x − 1/2 (le « y = » est facultatif). Cette saisie ne compte pas comme une tentative.";
   return "Abscisse non reconnue : écris un nombre, par exemple −2, 3 ou 1/2. Cette saisie ne compte pas comme une tentative.";
 }
 

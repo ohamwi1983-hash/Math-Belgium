@@ -57,11 +57,11 @@ export function champs(e: E, phase: PhaseInteretsComposes): ChampEcran[] {
   const u = monnaie(e);
   switch (phase) {
     case "capitaux":
-      return e.frequences.map((n) => ({ label: `K${n}`, labelLatex: `K_{${n}}\\approx`, unite: u, placeholder: "ex. : 1 234,56" }));
+      return e.frequences.map((n) => ({ label: `K${n}`, labelLatex: `K_{${n}}\\approx`, unite: u, placeholder: "ex : 1 234,56" }));
     case "limite":
-      return [{ label: "limite", labelLatex: "K_{\\infty}=", unite: u, placeholder: "ex. : 700e^0,3 ou 944,90", apercu: true }];
+      return [{ label: "limite", labelLatex: "K_{\\infty}=", unite: u, placeholder: "ex : 700e^0,3 ou 944,90", apercu: true }];
     case "taux":
-      return [{ label: "taux", labelLatex: "\\text{taux}\\approx", unite: "%", placeholder: "ex. : 7,25" }];
+      return [{ label: "taux", labelLatex: "\\text{taux}\\approx", unite: "%", placeholder: "ex : 7,25" }];
   }
 }
 
