@@ -4485,3 +4485,6 @@
    « ex : 2sqrt(7) » doit rester lisible en entier. */
 .entrainement .borne-intervalle { padding-left: 10px; padding-right: 8px; }
 .entrainement .borne-intervalle::placeholder { font-size: 0.86em; }
+
+/* Rappel d'écriture sous le constructeur d'ensemble en mode exact (56gen18 : bornes avec √). */
+.entrainement .ensemble-aide-saisie { margin: 4px 0 10px; font-size: 0.85rem; color: var(--ink-soft, #51626f); }

@@ -28,4 +28,5 @@ export const MESSAGES_56 = {
   decomposition: "Produit non reconnu : écris les facteurs premiers séparés par * (ou un espace), avec ^ pour une puissance, par exemple 2^3 * 5^2." + FIN,
   periodique: "Nombre non reconnu : écris un nombre décimal, la période entre parenthèses, par exemple 7,1(45)." + FIN,
   asymptote: "Équation non reconnue : écris l'équation entière de l'asymptote, par exemple x=11 ou y=2x+1." + FIN,
+  ensembleExact: "Ensemble non reconnu : écris chaque borne ou valeur comme un nombre exact, par exemple −3, 5/2 ou √7 (ou sqrt(7))." + FIN,
 } as const;

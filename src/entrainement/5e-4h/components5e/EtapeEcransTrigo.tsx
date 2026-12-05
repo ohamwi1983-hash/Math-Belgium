@@ -634,6 +634,8 @@ export function EtapeEcransTrigo({
           <EnsembleReelGuideBuilder
             prefixApercu={mode.prefixApercu}
             avecVide={mode.avecVide}
+            avecValeurs={mode.avecValeurs}
+            onValiderTexte={mode.exact ? (t) => soumettre([t]) : undefined}
             apresEchec={montrerErreurs}
             validation={validation}
             contenuAvantValider={
@@ -727,7 +729,7 @@ export function EtapeEcransTrigo({
           )}
           {!estVide && (
             <p style={{ fontSize: "0.85rem", color: "var(--muted, #666)", margin: "2px 0 8px" }}>
-              Touche un crochet pour le retourner. Un intervalle par ligne, de gauche à droite. Une seule valeur, par exemple 4 : [4 ; 4].{mode.vide ? " Infini : « +inf » ou « -inf »." : ""}
+              Touche un crochet pour le retourner. Un intervalle par ligne, de gauche à droite.{mode.vide ? " Infini : « +inf » ou « -inf »." : ""}
             </p>
           )}
         </div>

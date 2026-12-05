@@ -105,7 +105,16 @@ export type ModeEcran =
   | { type: "champs"; champs: ChampEcran[]; symboles?: { label: string; options: { id: string; latex: string }[] } }
   /** Ensemble CONSTRUIT (`EnsembleReelGuideBuilder` : « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »),
    * jamais tapé (lot 2 de la saisie) ; transmis comme le texte lu par `lireEnsemble` (`ensembleGuideTexte.ts`). */
-  | { type: "ensemble"; prefixApercu: string; avecVide?: boolean; versTexte?: (g: EnsembleReelGuide) => string }
+  | {
+      type: "ensemble";
+      prefixApercu: string;
+      avecVide?: boolean;
+      versTexte?: (g: EnsembleReelGuide) => string;
+      /** Bouton « Valeur(s) » (valeurs isolées, aperçu « {…} »), 56gen18. */
+      avecValeurs?: boolean;
+      /** Bornes et valeurs EXACTES (√, π) : l'ensemble est transmis tel qu'écrit (texte lu par `lireEnsemble`). */
+      exact?: boolean;
+    }
   | { type: "choix"; options: OptionEcran[] }
   | {
       type: "intervalles";

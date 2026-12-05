@@ -41,30 +41,63 @@ function formatValeurApercu(valeur: string): string {
   return texte === "" ? PLACEHOLDER : texte;
 }
 
-function formatMorceauApercu(m: EtatMorceauFraction): string {
+/** Mode `exact` : saisie tapée → aperçu KaTeX (« sqrt(7) », « √7 » → √7 ; « pi » → π). Rien n'est lu ici : la
+ * vérification du générateur lit le texte transmis. */
+function texteVersLatex(valeur: string): string {
+  const t = valeur.trim();
+  if (t === "") return PLACEHOLDER;
+  return t
+    .replace(/sqrt\s*\(([^()]*)\)/gi, "\\sqrt{$1}")
+    .replace(/√\s*\(([^()]*)\)/g, "\\sqrt{$1}")
+    .replace(/√\s*([0-9]+(?:[.,][0-9]+)?|[a-z])/gi, "\\sqrt{$1}")
+    .replace(/\bpi\b|π/gi, "\\pi ")
+    .replace(/\*/g, "\\cdot ");
+}
+
+function formatMorceauApercu(m: EtatMorceauFraction, exact = false): string {
   const gauche = crochetGaucheEffectifFraction(m) ?? "?";
   const droite = crochetDroitEffectifFraction(m) ?? "?";
-  const inf = m.borneGaucheMode === "-inf" ? "-\\infty" : formatValeurApercu(m.borneGaucheValeur);
-  const sup = m.borneDroiteMode === "+inf" ? "+\\infty" : formatValeurApercu(m.borneDroiteValeur);
+  const val = exact ? texteVersLatex : formatValeurApercu;
+  const inf = m.borneGaucheMode === "-inf" ? "-\\infty" : val(m.borneGaucheValeur);
+  const sup = m.borneDroiteMode === "+inf" ? "+\\infty" : val(m.borneDroiteValeur);
   return `${gauche}${inf}\\,;\\,${sup}${droite}`;
 }
 
-function formatApercuEnsemble(forme: FormeEnsemble | null, points: string[], morceaux: EtatListeMorceauxFraction): string | null {
+function formatApercuEnsemble(forme: FormeEnsemble | "valeurs" | null, points: string[], morceaux: EtatListeMorceauxFraction, exact = false): string | null {
   if (forme === null) return null;
+  const val = exact ? texteVersLatex : formatValeurApercu;
   if (forme === "reel") return "\\mathbb{R}";
-  if (forme === "prive_points") return `\\mathbb{R} \\setminus \\{${points.map(formatValeurApercu).join("\\,;\\,")}\\}`;
-  return morceaux.map(formatMorceauApercu).join(" \\cup ");
+  if (forme === "prive_points") return `\\mathbb{R} \\setminus \\{${points.map(val).join("\\,;\\,")}\\}`;
+  if (forme === "valeurs") return `\\{${points.map(val).join("\\,;\\,")}\\}`;
+  return morceaux.map((m) => formatMorceauApercu(m, exact)).join(" \\cup ");
 }
 
 /** Version "bloc fitter" (point 1.3) de l'aperçu — un fragment par morceau, jamais un unique bloc
  * `\cup`-joint non-wrappable dès que l'union compte plusieurs morceaux (même principe que
  * `formatTermesEnsembleReelLatex`, `ui5e/formatDomaineDefinition.ts`). */
-function formatTermesApercuEnsemble(forme: FormeEnsemble | null, points: string[], morceaux: EtatListeMorceauxFraction): string[] | null {
+function formatTermesApercuEnsemble(forme: FormeEnsemble | "valeurs" | null, points: string[], morceaux: EtatListeMorceauxFraction, exact = false): string[] | null {
   if (forme !== "intervalles" || morceaux.length <= 1) {
-    const apercu = formatApercuEnsemble(forme, points, morceaux);
+    const apercu = formatApercuEnsemble(forme, points, morceaux, exact);
     return apercu === null ? null : [apercu];
   }
-  return morceaux.map((m, i) => formatMorceauApercu(m) + (i < morceaux.length - 1 ? " \\cup" : ""));
+  return morceaux.map((m, i) => formatMorceauApercu(m, exact) + (i < morceaux.length - 1 ? " \\cup" : ""));
+}
+
+/** Mode `exact` : l'ensemble construit écrit en texte, tel que le lit `ensemblesReels.lireEnsemble`
+ * (« ℝ », « ℝ ∖ {a ; b} », « [a ; b] ∪ ]c ; +∞[ », « {a ; b} », « ∅ ») — les bornes gardent leur écriture exacte. */
+function texteEnsemble(forme: FormeEnsemble | "valeurs" | "vide", points: string[], morceaux: EtatListeMorceauxFraction): string {
+  const v = (x: string) => x.trim();
+  if (forme === "reel") return "ℝ";
+  if (forme === "vide") return "∅";
+  if (forme === "prive_points") return `ℝ ∖ {${points.map(v).join(" ; ")}}`;
+  if (forme === "valeurs") return `{${points.map(v).join(" ; ")}}`;
+  return morceaux
+    .map((m) => {
+      const g = m.borneGaucheMode === "-inf" ? "-∞" : v(m.borneGaucheValeur);
+      const d = m.borneDroiteMode === "+inf" ? "+∞" : v(m.borneDroiteValeur);
+      return `${crochetGaucheEffectifFraction(m)}${g} ; ${d}${crochetDroitEffectifFraction(m)}`;
+    })
+    .join(" ∪ ");
 }
 
 /** `Morceau` (contrat 4e, crochets francophones) → `MorceauEnsemble` (contrat propre à 5gen1) —
@@ -105,13 +138,24 @@ interface Props {
    * particulier du cours). Toujours proposé sur les écrans concernés, jamais seulement quand la
    * réponse est vide (il ne doit rien trahir). Absent par défaut (comportement inchangé ailleurs). */
   avecVide?: boolean;
+  /** Bouton « Valeur(s) » (ensemble de valeurs isolées, une ligne par valeur, « + Ajouter une valeur », aperçu
+   * « {…} ») — 56gen18, où les solutions d'une inéquation peuvent se réduire à un nombre. Absent par défaut. */
+  avecValeurs?: boolean;
+  /** Mode EXACT (bornes et valeurs avec √ ou π, 56gen18) : rien n'est converti en nombre ; l'ensemble est transmis en
+   * texte (`texteEnsemble`) à `onValiderTexte`, et la vérification du générateur le lit (une saisie illisible n'y
+   * compte pas comme une tentative). Absent par défaut : `onValider` reçoit l'`EnsembleReelGuide` comme avant. */
+  onValiderTexte?: (texte: string) => void;
 }
 
 /** Audit 5e ch. 1 (lot B) : « Valider » n'est plus grisé sans explication — une saisie incomplète ou
  * illisible affiche un message et n'est JAMAIS transmise (aucune tentative consommée). */
 const FIN_SANS_TENTATIVE = " Cette saisie ne compte pas comme une tentative.";
-function messageIncomplet(forme: FormeEnsemble | "vide" | null, points: string[], morceaux: EtatListeMorceauxFraction): string {
+function messageIncomplet(forme: FormeEnsemble | "valeurs" | "vide" | null, points: string[], morceaux: EtatListeMorceauxFraction): string {
   if (forme === null) return "Choisis d'abord la forme de l'ensemble (ℝ, ℝ privé de valeurs, ou intervalle(s))." + FIN_SANS_TENTATIVE;
+  if (forme === "valeurs") {
+    if (points.some((p) => p.trim() === "")) return "Écris chaque valeur (ou retire la ligne vide avec ×)." + FIN_SANS_TENTATIVE;
+    return "Valeur non reconnue : écris chaque nombre, par exemple −3, 5/2 ou 2,5." + FIN_SANS_TENTATIVE;
+  }
   if (forme === "prive_points") {
     if (points.some((p) => p.trim() === "")) return "Écris chaque valeur exclue (ou retire la ligne vide avec ×)." + FIN_SANS_TENTATIVE;
     return "Valeur non reconnue : écris chaque nombre, par exemple −3, 5/2 ou 2,5." + FIN_SANS_TENTATIVE;
@@ -123,14 +167,15 @@ function messageIncomplet(forme: FormeEnsemble | "vide" | null, points: string[]
   return "Borne non reconnue : écris chaque borne comme un nombre, par exemple −3, 5/2 ou 2,5." + FIN_SANS_TENTATIVE;
 }
 
-export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: disabledProp = false, contenuAvantValider, attendu, apresEchec = false, validation, avecVide = false }: Props) {
+export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: disabledProp = false, contenuAvantValider, attendu, apresEchec = false, validation, avecVide = false, avecValeurs = false, onValiderTexte }: Props) {
+  const exact = onValiderTexte !== undefined;
   const disabled = disabledProp || !!validation;
-  const [forme, setForme] = useState<FormeEnsemble | "vide" | null>(null);
+  const [forme, setForme] = useState<FormeEnsemble | "valeurs" | "vide" | null>(null);
   const [points, setPoints] = useState<string[]>([""]);
   const [morceaux, setMorceaux] = useState<EtatListeMorceauxFraction>(etatListeFractionInitiale());
   const [message, setMessage] = useState<string | null>(null);
 
-  function choisirForme(nouvelleForme: FormeEnsemble | "vide") {
+  function choisirForme(nouvelleForme: FormeEnsemble | "valeurs" | "vide") {
     setForme(nouvelleForme);
     setPoints([""]);
     setMorceaux(etatListeFractionInitiale());
@@ -148,11 +193,20 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
     : null;
   const pointsErronee =
     apresEchec && attendu !== undefined && forme === "prive_points" && (saisieActuellePoints === null || !verifierEnsembleReelGuide(saisieActuellePoints, attendu));
+  // Mode exact : complet dès que tout est écrit et chaque crochet choisi (la lecture revient au générateur).
+  const morceauxEcrits = morceaux.every(
+    (m) =>
+      crochetGaucheEffectifFraction(m) !== null &&
+      crochetDroitEffectifFraction(m) !== null &&
+      (m.borneGaucheMode === "-inf" || m.borneGaucheValeur.trim() !== "") &&
+      (m.borneDroiteMode === "+inf" || m.borneDroiteValeur.trim() !== ""),
+  );
+  const pointsEcrits = points.length > 0 && points.every((p) => p.trim() !== "");
   const complet =
     forme === "reel" ||
     forme === "vide" ||
-    (forme === "prive_points" && points.length > 0 && pointsValides.every((v) => v !== null)) ||
-    (forme === "intervalles" && listeIntervalles !== null);
+    ((forme === "prive_points" || forme === "valeurs") && (exact ? pointsEcrits : points.length > 0 && pointsValides.every((v) => v !== null))) ||
+    (forme === "intervalles" && (exact ? morceauxEcrits : listeIntervalles !== null));
 
   function valider() {
     if (forme === null || !complet) {
@@ -160,6 +214,10 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
       return;
     }
     setMessage(null);
+    if (onValiderTexte) return onValiderTexte(texteEnsemble(forme, points, morceaux));
+    // Valeurs isolées : intervalles réduits à un point, [a ; a] (lu comme {a} par `lireEnsemble`).
+    if (forme === "valeurs")
+      return onValider({ forme: "intervalles", points: [], morceaux: (pointsValides as number[]).map((x) => ({ inf: x, sup: x, infInclus: true, supInclus: true })) });
     if (forme === "reel") return onValider({ forme: "reel", points: [], morceaux: [] });
     // Ensemble vide : une réunion de ZÉRO intervalle (forme canonique déjà reconnue par
     // `verifierEnsembleReelGuide`, rendue « ∅ » par `formatEnsembleReelLatex`).
@@ -168,7 +226,7 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
     onValider({ forme: "intervalles", points: [], morceaux: (listeIntervalles as Morceau[]).map(morceauEnsembleDepuisMorceau) });
   }
 
-  const termesApercu = forme === "vide" ? ["\\varnothing"] : formatTermesApercuEnsemble(forme, points, morceaux);
+  const termesApercu = forme === "vide" ? ["\\varnothing"] : formatTermesApercuEnsemble(forme, points, morceaux, exact);
 
   return (
     <div className="ensemble-reel-builder">
@@ -191,6 +249,11 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
         <button type="button" className={forme === "intervalles" ? "btn toggle-active" : "btn"} disabled={disabled} onClick={() => choisirForme("intervalles")}>
           Intervalle(s)
         </button>
+        {avecValeurs && (
+          <button type="button" className={forme === "valeurs" ? "btn toggle-active" : "btn"} disabled={disabled} onClick={() => choisirForme("valeurs")}>
+            Valeur(s)
+          </button>
+        )}
         {avecVide && (
           <button type="button" className={forme === "vide" ? "btn toggle-active" : "btn"} disabled={disabled} onClick={() => choisirForme("vide")}>
             ∅ (vide)
@@ -198,14 +261,14 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
         )}
       </div>
 
-      {forme === "prive_points" && (
+      {(forme === "prive_points" || forme === "valeurs") && (
         <div className="liste-morceaux contenu-conditionnel">
           {points.map((p, i) => (
             <div key={i} className="liste-morceaux-ligne">
               <input
                 type="text"
                 className={`text-input${pointsErronee ? " is-erronee" : ""}`}
-                placeholder="valeur exclue"
+                placeholder={forme === "valeurs" ? "valeur" : "valeur exclue"}
                 value={p}
                 disabled={disabled}
                 onChange={(e) => {
@@ -217,7 +280,7 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
                 <button
                   type="button"
                   className="btn liste-morceaux-retirer"
-                  aria-label={`Retirer le point ${i + 1}`}
+                  aria-label={forme === "valeurs" ? `Retirer la valeur ${i + 1}` : `Retirer le point ${i + 1}`}
                   disabled={disabled}
                   onClick={() => setPoints((arr) => arr.filter((_, j) => j !== i))}
                 >
@@ -227,7 +290,7 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
             </div>
           ))}
           <button type="button" className="btn liste-morceaux-ajouter" disabled={disabled} onClick={() => setPoints((arr) => [...arr, ""])}>
-            + Ajouter un point
+            {forme === "valeurs" ? "+ Ajouter une valeur" : "+ Ajouter un point"}
           </button>
         </div>
       )}
@@ -242,6 +305,10 @@ export function EnsembleReelGuideBuilder({ onValider, prefixApercu, disabled: di
             }}
           />
         </div>
+      )}
+
+      {exact && forme !== null && forme !== "reel" && forme !== "vide" && (
+        <p className="ensemble-aide-saisie">Valeur exacte : une racine s'écrit √7 ou sqrt(7), une fraction 5/2.</p>
       )}
 
       {!validation && (

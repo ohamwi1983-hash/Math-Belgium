@@ -114,21 +114,10 @@ export function apercuEnsembleExact(texte: string): string | null {
 
 export function mode(e: E, p: P): ModeEcran {
   if (p === "traduire") return { type: "choix", options: options(e) };
-  if (p === "ensemble") {
-    if (e.variante === "equation" || e.variante === "deuxAbsolues")
-      return {
-        type: "champs",
-        champs: [
-          {
-            label: "Solution",
-            labelLatex: "x=",
-            placeholder: "ex : −13/4",
-            saisie: { type: "liste", ajouter: "+ Ajouter une solution", aucune: { libelle: "Aucune solution", auMoinsUne: "Au moins une solution", valeur: "∅" }, joindre: (v) => `{${v.join(" ; ")}}` },
-          },
-        ],
-      };
-    return { type: "intervalles", variable: "x", placeholders: ["ex : −2√7", "ex : 2sqrt(7)"], vide: true };
-  }
+  // Ensemble des solutions construit à la façon du professeur (5gen1) : « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) »,
+  // « Valeur(s) » (aperçu « {…} »), « ∅ (vide) » ; bornes exactes (√) transmises telles qu'écrites. Même écran pour les
+  // équations et les inéquations (une seule façon de saisir dans le générateur).
+  if (p === "ensemble") return { type: "ensemble", prefixApercu: "S =", avecVide: true, avecValeurs: true, exact: true };
   return { type: "champs", champs: [{ label: "Solution", labelLatex: "x=", placeholder: "ex : −13/4" }] };
 }
 
@@ -167,8 +156,8 @@ export function aide2(e: E, p: P): AideEcran {
   }
 }
 
-export function messageIllisible(e: E, p: P): string {
-  if (p === "ensemble") return e.variante === "equation" || e.variante === "deuxAbsolues" ? MESSAGES_56.liste : MESSAGES_56.intervalles;
+export function messageIllisible(_e: E, p: P): string {
+  if (p === "ensemble") return MESSAGES_56.ensembleExact;
   if (p === "traduire") return "";
   return MESSAGES_56.nombre;
 }
