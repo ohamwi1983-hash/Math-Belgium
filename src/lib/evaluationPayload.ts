@@ -159,6 +159,7 @@ export type IdGenerateurPilote =
   | '56gen59' | '56gen60' | '56gen61' | '56gen62' | '56gen63' | '56gen64'
   | '56gen71' | '56gen72' | '56gen73' | '56gen74'
   | '56gen66' | '56gen67' | '56gen68' | '56gen69' | '56gen70'
+  | '56gen75' | '56gen76' | '56gen77' | '56gen78' | '56gen79' | '56gen80'
 
 export type { GeneratorConfig }
 
@@ -439,6 +440,13 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'contexte-etude', quizTheme: 'limitesEnContexte', label: '' },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', quizTheme: 'etudeComplete', label: '' },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'etude-fonction', quizTheme: 'piegesClassiques', label: '' },
+  // 5e (6h), « Continuité » : quiz 56gen81 (chantier GÉNÉRATEURS, 06/12/2026), un thème par point ; les pièges avec le dernier.
+  { chapitreSlug: 'continuite', sectionId: 'continuite-reel', quizTheme: 'continuiteReel', label: '' },
+  { chapitreSlug: 'continuite', sectionId: 'critere-epsilon-delta', quizTheme: 'critereEpsilonDelta', label: '' },
+  { chapitreSlug: 'continuite', sectionId: 'continuite-intervalle', quizTheme: 'continuiteIntervalle', label: '' },
+  { chapitreSlug: 'continuite', sectionId: 'partie-entiere', quizTheme: 'partieEntiere', label: '' },
+  { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'valeursIntermediaires', label: '' },
+  { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'piegesClassiques', label: '' },
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

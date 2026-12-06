@@ -58,6 +58,7 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'nombres-reels-suites' },
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'fonctions-trigonometriques' }, // activé par le chantier D1 (02/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'limites-et-asymptotes' }, // activé par le chantier D1 (04/12/2026)
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'continuite' }, // activé par le chantier GÉNÉRATEURS (06/12/2026)
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

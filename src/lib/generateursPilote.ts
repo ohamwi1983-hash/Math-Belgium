@@ -469,4 +469,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'definition-formelle', generatorId: '56gen68', label: 'Définition ε–δ : trouver δ pour un ε donné (56gen68)', processus: 2 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'sandwich-comparaison', generatorId: '56gen69', label: 'Théorème du sandwich (56gen69)', processus: 2 },
   { chapitreSlug: 'limites-et-asymptotes', sectionId: 'regles-calcul', generatorId: '56gen70', label: 'Opérations dans ℝ̄ et formes indéterminées (56gen70)', processus: 1 },
+  // 5e (6h), « Continuité » : nouveaux générateurs 56gen75–56gen80 (chantier GÉNÉRATEURS, 06/12/2026).
+  { chapitreSlug: 'continuite', sectionId: 'continuite-reel', generatorId: '56gen75', label: 'Continue en a ? (56gen75)', processus: 2 },
+  { chapitreSlug: 'continuite', sectionId: 'continuite-reel', generatorId: '56gen76', label: 'Rendre f continue : le paramètre (56gen76)', processus: 2 },
+  { chapitreSlug: 'continuite', sectionId: 'critere-epsilon-delta', generatorId: '56gen80', label: 'Trouver δ pour ε (56gen80)', processus: 2 },
+  { chapitreSlug: 'continuite', sectionId: 'partie-entiere', generatorId: '56gen77', label: 'La partie entière (56gen77)', processus: 2 },
+  { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen78', label: 'Valeurs intermédiaires et Bolzano (56gen78)', processus: 2 },
+  { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen79', label: 'Dichotomie (56gen79)', processus: 2 },
 ]

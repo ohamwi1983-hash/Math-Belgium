@@ -1407,3 +1407,55 @@ REGROUPEMENTS["56gen70"] = {
     { motif: re(String.raw`On cherche la limite (?<ligne>${M})\.\nDétermine cette limite\. Précise la forme obtenue et la technique utilisée\.`), consigne: "Détermine chaque limite. Précise la forme obtenue et la technique utilisée." },
   ],
 };
+
+// 5e (6h), « Continuité », nouveaux générateurs (chantier GÉNÉRATEURS, 06/12/2026). 56gen75 : la fonction et le réel ;
+// 56gen76 : la fonction et le réel de raccord ; 56gen78 : la fonction (ou l'équation, ou les deux fonctions) et
+// l'intervalle ; 56gen79 : la fonction et l'intervalle, la précision dans la consigne (une consigne par précision).
+// 56gen77 (trois nombres, une équation et un réel propres à l'instance) et 56gen80 (marge dans la consigne) : pas de
+// regroupement.
+REGROUPEMENTS["56gen75"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) et le réel (?<a>${M})\.\nLa fonction \$f\$ est-elle continue en \$a\$ \? Justifie à l'aide de la définition\.`),
+      consigne: "Dans chaque cas, la fonction $f$ est-elle continue en $a$ ? Justifie à l'aide de la définition.",
+      ligne: (g) => `${g.f} et ${g.a}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen76"] = {
+  formes: [
+    {
+      motif: re(String.raw`Soit \$a\$ un nombre réel\. On considère la fonction (?<f>${M})\.\nDétermine la ou les valeurs du paramètre \$a\$ pour lesquelles \$f\$ est continue en (?<c>${M}), s'il y en a\.`),
+      consigne: "Soit $a$ un nombre réel. Pour chaque fonction, détermine la ou les valeurs du paramètre $a$ pour lesquelles $f$ est continue au réel indiqué, s'il y en a.",
+      ligne: (g) => `${g.f}, en ${g.c}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen78"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) sur l'intervalle (?<i>${M})\.\nÀ l'aide du théorème de Bolzano, que peux-tu affirmer sur les zéros de \$f\$ dans (?<o>${M}) \? Justifie\.`),
+      consigne: "À l'aide du théorème de Bolzano, que peux-tu affirmer sur les zéros de chaque fonction $f$ à l'intérieur de l'intervalle indiqué ? Justifie.",
+      ligne: (g) => `${g.f} sur ${g.i}`,
+    },
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) et l'équation (?<eq>${M}) sur (?<i>${M})\.\nÀ l'aide du théorème de Bolzano, que peux-tu affirmer sur les solutions de cette équation dans (?<o>${M}) \? Justifie\.`),
+      consigne: "À l'aide du théorème de Bolzano, que peux-tu affirmer sur les solutions de chaque équation à l'intérieur de l'intervalle indiqué ? Justifie.",
+      ligne: (g) => `${g.f} : l'équation ${g.eq} sur ${g.i}`,
+    },
+    {
+      motif: re(String.raw`On considère les fonctions (?<f>${M}) et (?<g>${M}), sur (?<i>${M})\.\nÀ l'aide du théorème de Bolzano, que peux-tu affirmer sur les points d'intersection de leurs graphiques d'abscisse comprise dans (?<o>${M}) \? Justifie\.`),
+      consigne: "Dans chaque cas, que peux-tu affirmer, à l'aide du théorème de Bolzano, sur les points d'intersection des graphiques de $f$ et $g$ d'abscisse intérieure à l'intervalle indiqué ? Justifie.",
+      ligne: (g) => `${g.f} et ${g.g}, sur ${g.i}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen79"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) sur l'intervalle (?<i>${M})(?<r> \(angles en radians\))?\.\nSi c'est possible, détermine par dichotomie un zéro de \$f\$ à (?<p>${M}) près\. Sinon, justifie\.`),
+      consigne: (g) => `Si c'est possible, détermine par dichotomie un zéro de chaque fonction à ${g.p} près. Sinon, justifie.`,
+      ligne: (g) => `${g.f} sur ${g.i}${g.r ? " (angles en radians)" : ""}`,
+    },
+  ],
+};

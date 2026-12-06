@@ -55,6 +55,7 @@ const CH_5E_DERIVEES_APPLICATIONS: ChapitreInfo = { chantier: '5e-4h', chapitreS
 export const CH_56_NOMBRES_REELS_SUITES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'nombres-reels-suites', chapitreTitle: 'Nombres réels et suites' }
 export const CH_56_FONCTIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'fonctions-trigonometriques', chapitreTitle: 'Fonctions trigonométriques' }
 export const CH_56_LIMITES_ASYMPTOTES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'limites-et-asymptotes', chapitreTitle: 'Limites et asymptotes' }
+export const CH_56_CONTINUITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'continuite', chapitreTitle: 'Continuité' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -587,4 +588,12 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen72': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen72').then((m) => ({ default: m.App56gen72 }))),
   '56gen73': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen73').then((m) => ({ default: m.App56gen73 }))),
   '56gen74': entree(CH_56_LIMITES_ASYMPTOTES, () => import('./5e-6h/App56gen74').then((m) => ({ default: m.App56gen74 }))),
+  // 5e (6h), « Continuité » : nouveaux générateurs 56gen75–56gen81 (chantier GÉNÉRATEURS, 06/12/2026).
+  '56gen75': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen75').then((m) => ({ default: m.App56gen75 }))),
+  '56gen76': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen76').then((m) => ({ default: m.App56gen76 }))),
+  '56gen77': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen77').then((m) => ({ default: m.App56gen77 }))),
+  '56gen78': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen78').then((m) => ({ default: m.App56gen78 }))),
+  '56gen79': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen79').then((m) => ({ default: m.App56gen79 }))),
+  '56gen80': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen80').then((m) => ({ default: m.App56gen80 }))),
+  '56gen81': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen81').then((m) => ({ default: m.App56gen81 }))),
 }

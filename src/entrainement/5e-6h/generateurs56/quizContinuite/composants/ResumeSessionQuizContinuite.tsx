@@ -1,0 +1,60 @@
+// Copie (56gen81, « Continuité », 06/12/2026) de la copie 5e (6h) du quiz 56gen65 (`quizLimitesAsymptotes`) — même mécanique, banque propre.
+import type { ResultatExerciceQuizContinuite } from "../moteur/typesQuizContinuite";
+import { TexteRiche5e } from "../../../../5e-4h/components5e/TexteRiche5e";
+
+interface Props {
+  resultats: ResultatExerciceQuizContinuite[];
+  onRecommencer: () => void;
+  onChangerTheme: () => void;
+}
+
+function libelleVraiFaux(reponse: boolean): string {
+  return reponse ? "Vrai" : "Faux";
+}
+
+/** Récapitulatif final à plat, coloré (convention CLAUDE.md) : seulement le nombre
+ * de bonnes réponses, plus aucun score depuis le retrait du comptage des points —
+ * `onChangerTheme` ramène à l'écran de choix du thème DE CE générateur, jamais à l'accueil global
+ * de la plateforme (voir `App5gen42.tsx`). */
+export function ResumeSessionQuizContinuite({ resultats, onRecommencer, onChangerTheme }: Props) {
+  const nombreCorrectes = resultats.filter((r) => r.score === 100).length;
+
+  return (
+    <div>
+      <h2 className="result-title">Thème terminé</h2>
+      <p className="result-subtitle">
+        {nombreCorrectes} / {resultats.length} bonnes réponses
+      </p>
+      <div className="summary-table-scroll">
+        <table className="summary-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Affirmation</th>
+              <th>Ta réponse</th>
+              <th>Correcte</th>
+            </tr>
+          </thead>
+          <tbody>
+            {resultats.map((resultat, index) => (
+              <tr key={index}>
+                <td>{index + 1}</td>
+                <td>
+                  <TexteRiche5e texte={resultat.question.enonce} />
+                </td>
+                <td>{libelleVraiFaux(resultat.reponseChoisie)}</td>
+                <td>{resultat.score === 100 ? "✓" : "✗"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <button type="button" className="btn btn-primary" onClick={onRecommencer}>
+        Refaire ce thème
+      </button>
+      <button type="button" className="btn" onClick={onChangerTheme}>
+        Changer de thème
+      </button>
+    </div>
+  );
+}
