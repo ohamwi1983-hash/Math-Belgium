@@ -2270,6 +2270,48 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'le carré tournant : l’aire ne tend pas vers 0', enonce: "On part d'un carré de $10$ cm de côté. On trace à l'intérieur un carré dont chaque sommet est sur un côté du premier, à $1$ cm d'un sommet, puis on recommence indéfiniment. Exprime le côté $c_{n+1}$ en fonction de $c_n$. La suite des aires tend-elle vers $0$ ? Justifie." },
     ],
   },
+  // Appariement PAR CLÉ — la clé est le badge (ou le label) du bloc d'exemple du chapitre 5e (6h) « Continuité »
+  // (`src/content/chapters/5e-6h/continuite/partie-*.ts`). Énoncés écrits par le chantier COURS (06/12/2026).
+  'continuite': {
+    'continuite-reel': [
+      { cle: 'lire les limites du tarif de parking', enonce: "Un parking coûte : gratuit le premier quart d'heure, $1{,}50$ € jusqu'à $1$ h, $3$ € jusqu'à $2$ h, $4{,}20$ € jusqu'à $3$ h, $4{,}70$ € jusqu'à $4$ h et $5{,}20$ € jusqu'à $5$ h. On note $P(t)$ le prix pour une durée $t$ (en heures). Détermine les limites à gauche et à droite de $P$ en $t = 2$, en $t = 4$ et en $t = 4{,}3$, puis dis en lesquels de ces réels $P$ est continue." },
+      { cle: 'cinq fonctions en 2 : continues ou non ?', enonce: "Les fonctions suivantes sont-elles continues en $2$ ? $f_1(x) = x^2$ si $x \\neq 2$ et $f_1(2) = 1$ ; $f_2(x) = \\sin\\dfrac{1}{x-2}$ si $x \\neq 2$ et $f_2(2) = 0$ ; $f_3(x) = \\dfrac{\\sin(x-2)}{x-2}$ si $x \\neq 2$ et $f_3(2) = 1$ ; $f_4(x) = 2x - 3$ si $x < 2$ et $3x + 1$ si $x \\geq 2$ ; $f_5(x) = x + 1$ si $x \\leq 2$ et $x - 2$ si $x > 2$. Justifie chaque réponse." },
+      { cle: 'trois fonctions par morceaux en 0', enonce: "Les fonctions suivantes sont-elles continues en $0$ ? a) $f(x) = 2x + 3$ si $x < 0$, $f(x) = x^2$ si $x \\geq 0$ ; b) $f(x) = 5x - 3$ si $x < 0$, $f(x) = 4x^2 - 3$ si $x \\geq 0$ ; c) $f(0) = 4$ et $f(x) = 3(x^2 + 4)$ si $x \\neq 0$. Justifie chaque réponse." },
+      { cle: 'deux valeurs du paramètre qui recollent les morceaux', enonce: "Détermine la ou les valeurs du paramètre $a$ pour lesquelles la fonction $f(x) = (ax)^2 - a$ si $x \\leq 2$, $f(x) = ax + 4$ si $x > 2$, est continue." },
+      { cle: 'une seule valeur : un sinus divisé par x', enonce: "Détermine la ou les valeurs du paramètre $a$ pour lesquelles la fonction $f(x) = ax^2 - a$ si $x \\leq 0$, $f(x) = \\dfrac{(ax + 3)\\sin x}{x}$ si $x > 0$, est continue." },
+    ],
+    'critere-epsilon-delta': [
+      { cle: 'démontrer que 2x + 3 est continue en 4', enonce: "À l'aide du critère de continuité, démontre que la fonction $f(x) = 2x + 3$ est continue en $4$." },
+      { cle: 'Démonstration — 4x − 1 est continue en 3', enonce: "À l'aide du critère de continuité, démontre que la fonction $f(x) = 4x - 1$ est continue en $3$." },
+      { cle: 'Démonstration — x² est continue en 2', enonce: "À l'aide du critère de continuité, démontre que la fonction $f(x) = x^2$ est continue en $2$." },
+      { cle: 'Démonstration — x et les fonctions constantes sont continues en tout réel', enonce: "À l'aide du critère de continuité, démontre que la fonction $f(x) = x$ et toute fonction constante définie sur $\\mathbb{R}$ sont continues en tout réel $a$." },
+      { cle: 'quand aucun δ ne convient : un saut', enonce: "À l'aide du critère de continuité, démontre que la fonction $f(x) = 2x - 3$ si $x < 2$, $f(x) = 3x + 1$ si $x \\geq 2$, n'est pas continue en $2$." },
+      { cle: 'Démonstration — la somme de deux fonctions continues en a (facultatif)', enonce: "Démontre que la somme de deux fonctions continues en un réel $a$ est continue en $a$." },
+      { cle: 'Démonstration — le produit de deux fonctions continues (facultatif)', enonce: "Démontre que le produit de deux fonctions partout continues est une fonction partout continue." },
+      { cle: 'Démonstration — le quotient de deux fonctions continues (facultatif)', enonce: "Démontre que le quotient de deux fonctions partout continues est une fonction partout continue." },
+      { cle: 'Démonstration — deux définitions de la limite, deux continuités ? (facultatif)', enonce: "Certains livres définissent la limite avec $0 < |x - a| < \\delta$ et demandent que $a$ adhère au domaine privé de $a$ (définition A). La définition « $f$ est continue en $a$ si $a \\in \\mathrm{dom}\\, f$ et $\\lim\\limits_{x \\to a} f(x) = f(a)$ » garde-t-elle le même sens avec cette définition de la limite ? Si oui, démontre-le ; sinon, donne un contre-exemple." },
+    ],
+    'continuite-intervalle': [
+      { cle: 'Démonstration — la composée de deux fonctions continues est continue', enonce: "Démontre que si $f$ est continue en $a$ et $g$ continue en $f(a)$, alors $g \\circ f$ est continue en $a$." },
+      { cle: 'Démonstration — les polynômes et les fonctions rationnelles sont partout continus', enonce: "Démontre que toute fonction puissance $x \\mapsto x^n$ ($n \\in \\mathbb{N}_0$), toute fonction polynôme et toute fonction rationnelle sont partout continues." },
+      { cle: 'pourquoi cette fonction est partout continue', enonce: "Justifie que la fonction $f(x) = \\dfrac{x^3 + x + \\sqrt{1 - x^2}}{\\sin x}$ est partout continue, et donne son domaine." },
+      { cle: 'une forme 0 ⁄ 0 qui recolle : le binôme conjugué', enonce: "Soit $f(-1) = 3$ et $f(x) = \\dfrac{4 - \\sqrt{-4x + 12}}{\\sqrt{8 - x} - \\sqrt{-2x + 7}}$ si $x \\neq -1$. Détermine le domaine de continuité de $f$." },
+      { cle: 'une forme 0 ⁄ 0 qui ne recolle pas', enonce: "Soit $f(2) = 4$ et $f(x) = \\dfrac{\\sqrt{4 - x} - \\sqrt{x}}{x - 2}$ si $x \\neq 2$. Détermine le domaine de continuité de $f$." },
+    ],
+    'partie-entiere': [
+      { cle: 'trois parties entières, dont un nombre négatif', enonce: "Calcule $E(5{,}432)$, $E(-7{,}637)$ et $E(\\pi)$, où $E$ désigne la fonction partie entière." },
+      { cle: 'résoudre une équation avec une partie entière', enonce: "Résous l'équation $E(2x - 1) = 3$, où $E$ désigne la fonction partie entière." },
+      { cle: 'où la partie entière est-elle continue ?', enonce: "Détermine le domaine de continuité de la fonction partie entière $E$. Justifie." },
+      { cle: 'la partie décimale D(x) = x − E(x)', enonce: "Soit $D(x) = x - E(x)$, où $E$ désigne la fonction partie entière. Détermine les valeurs prises par $D$, puis son domaine de continuité." },
+    ],
+    'valeurs-intermediaires': [
+      { cle: 'un zéro positif et un zéro négatif', enonce: "Soit $h(x) = 4x^6 + 5x^4 + 3x^2 - 3$. Montre que $h$ a au moins un zéro positif et un zéro négatif, puis que $5$ est l'image d'au moins un nombre positif et d'au moins un nombre négatif." },
+      { cle: 'deux graphiques qui se coupent', enonce: "Soient $f(x) = 4x^7 + 3x^6 + 5x + 1$ et $g(x) = 2x^4 - x^3 + 2x - 1$. Montre que leurs graphiques ont au moins un point d'intersection d'abscisse strictement comprise entre $-1$ et $1$." },
+      { cle: "Démonstration — une fonction continue qui ne s'annule pas garde son signe", enonce: "Démontre que si $f$ est continue sur $[a\\,;b]$ et si $f(x) \\neq 0$ pour tout $x \\in [a\\,;b]$, alors $f$ est de signe constant sur $\\left]a\\,;b\\right[$." },
+      { cle: 'Démonstration — deux fonctions dont la différence change de signe se croisent', enonce: "Démontre que si $f$ et $g$ sont continues sur $[a\\,;b]$ et si $g(a) - f(a)$ et $g(b) - f(b)$ sont de signes contraires, alors il existe un réel $c$ compris entre $a$ et $b$ tel que $f(c) = g(c)$." },
+      { cle: 'encadrer un zéro de x⁵ + x³ + 1 au dix-millième', enonce: "Soit $f(x) = x^5 + x^3 + 1$. Montre que $f$ a un zéro dans $\\left]-1\\,;0\\right[$, puis détermine une valeur approchée de ce zéro à un dix-millième près par dichotomie." },
+    ],
+  },
 }
 
 /**
@@ -5446,6 +5488,59 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Pourquoi les propriétés optiques des trois coniques dépendent-elles directement de leur définition par distance (foyer/directrice ou foyers) ?",
         corrige:
           "La loi de la réflexion compare l'angle d'incidence et l'angle de réflexion par rapport à la tangente. Les démonstrations de ces propriétés optiques (point 6 : triangle isocèle $FPT$ pour la parabole, symétrique d'un foyer par rapport à la tangente pour l'ellipse) s'appuient précisément sur l'égalité de distances qui définit chaque conique (égale distance à un foyer et une directrice pour la parabole, somme ou différence de distances à deux foyers pour l'ellipse et l'hyperbole) — c'est cette structure métrique qui produit, via la tangente, l'égalité d'angles caractéristique de chaque miroir.",
+      },
+    ],
+  },
+  // 5e (6h) « Continuité » (chantier COURS, 06/12/2026).
+  'continuite': {
+    'continuite-reel': [
+      {
+        enonce: "Pourquoi compare-t-on $f(a)$ avec la limite à gauche ET la limite à droite pour décider si $f$ est continue en $a$ ?",
+        corrige: "Les limites à gauche et à droite ne regardent que les $x$ différents de $a$ : elles disent où va la courbe de chaque côté. La valeur $f(a)$ dit où est le point de la courbe en $a$. La fonction est continue en $a$ si la courbe arrive au même endroit des deux côtés ET si le point $(a\\,;f(a))$ est exactement là. Un saut (limites différentes) ou un point isolé (limites égales mais différentes de $f(a)$) rend $f$ discontinue en $a$.",
+      },
+      {
+        enonce: "La fonction $x \\mapsto \\dfrac{1}{x}$ est « partout continue », alors qu'on lève le crayon en $0$ pour tracer sa courbe. Explique.",
+        corrige: "« Partout continue » veut dire continue en tout réel de son domaine. Le domaine de $\\dfrac{1}{x}$ est $\\mathbb{R}_0$ : la question de la continuité en $0$ ne se pose pas. En tout autre réel, la fonction est continue. Lever le crayon n'est qu'une image : on juge avec la définition.",
+      },
+    ],
+    'critere-epsilon-delta': [
+      {
+        enonce: "Pourquoi ne peut-on pas démontrer que $f(x) = 2x + 3$ est continue en $4$ en écrivant $\\lim\\limits_{x \\to 4}(2x + 3) = 2 \\cdot 4 + 3 = 11$ ?",
+        corrige: "Remplacer $x$ par $4$ dans la limite, c'est dire que la limite en $4$ est égale à l'image de $4$, donc supposer que $f$ est continue en $4$. C'est justement ce qu'on veut prouver. Il faut revenir à la définition de la limite : pour tout $\\varepsilon > 0$, trouver $\\delta > 0$ tel que $|x - 4| < \\delta$ entraîne $|f(x) - 11| < \\varepsilon$.",
+      },
+      {
+        enonce: "Pour $f(x) = x^2$ en $2$, pourquoi commence-t-on par imposer $|x - 2| < 1$ avant de choisir $\\delta$ ?",
+        corrige: "L'écart vaut $|x^2 - 4| = |x - 2| \\cdot |x + 2|$. Le facteur $|x + 2|$ dépend de $x$ : il faut le borner par un nombre fixe. Si $|x - 2| < 1$, alors $|x + 2| < 5$, et l'écart est plus petit que $5\\,|x - 2|$. On prend alors $\\delta$ égal au plus petit de $1$ et de $\\dfrac{\\varepsilon}{5}$.",
+      },
+    ],
+    'continuite-intervalle': [
+      {
+        enonce: "Pour trouver le domaine de continuité d'une fonction définie par morceaux, pourquoi suffit-il d'étudier les points de raccord ?",
+        corrige: "Sur chaque intervalle ouvert, la fonction est donnée par une seule formule, obtenue par sommes, produits, quotients et composées de fonctions continues : elle y est continue. Seuls les points où l'on passe d'une formule à l'autre peuvent poser problème. On les étudie avec $f(a)$ et les limites à gauche et à droite.",
+      },
+    ],
+    'partie-entiere': [
+      {
+        enonce: "Pourquoi $E(-7{,}637)$ vaut-il $-8$ et non $-7$ ?",
+        corrige: "$E(x)$ est le plus grand entier inférieur ou égal à $x$. Sur la droite des réels, $-7{,}637$ est entre $-8$ et $-7$ : $-8 \\leq -7{,}637 < -7$. Le nombre $-7$ est plus grand que $-7{,}637$, il ne convient pas. La règle « le nombre devant la virgule » ne vaut que pour les nombres positifs.",
+      },
+      {
+        enonce: "Pourquoi la fonction partie entière est-elle discontinue en chaque entier, mais continue ailleurs ?",
+        corrige: "Entre deux entiers $n$ et $n + 1$, $E$ est constante et vaut $n$ : elle est continue. En un entier $n$, juste avant, $E(x) = n - 1$ ; juste après et en $n$, $E(x) = n$. La limite à gauche ($n - 1$) est différente de $E(n) = n$ : la courbe saute.",
+      },
+    ],
+    'valeurs-intermediaires': [
+      {
+        enonce: "Pourquoi le théorème des valeurs intermédiaires exige-t-il que $f$ soit continue sur l'intervalle FERMÉ $[a\\,;b]$, et pas seulement sur $\\left]a\\,;b\\right[$ ?",
+        corrige: "Si $f$ n'est pas continue en $a$, sa courbe peut sauter juste après $a$ : $f(a)$ est sous $k$, puis la courbe repart au-dessus de $k$ sans jamais valoir $k$. La continuité en $a$ et en $b$ relie les valeurs $f(a)$ et $f(b)$ au reste de la courbe.",
+      },
+      {
+        enonce: "Si $f$ est continue sur $[a\\,;b]$ et $f(a) \\cdot f(b) > 0$, peut-on dire que $f$ n'a pas de zéro entre $a$ et $b$ ?",
+        corrige: "Non, on ne peut rien affirmer. Le théorème de Bolzano ne s'applique pas, mais il peut y avoir des zéros. Par exemple, $f(x) = x^2 - 1$ sur $[-2\\,;2]$ : $f(-2) \\cdot f(2) = 9 > 0$, et pourtant $f$ s'annule en $-1$ et en $1$.",
+      },
+      {
+        enonce: "Pourquoi la dichotomie permet-elle d'encadrer un zéro aussi finement qu'on veut ?",
+        corrige: "À chaque étape, on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe : par Bolzano, elle contient encore un zéro. La longueur est divisée par $2$ à chaque étape : après $n$ étapes, elle vaut $\\dfrac{b - a}{2^n}$, qui devient plus petite que n'importe quelle précision. Pour $[-1\\,;0]$ et une précision de $10^{-4}$, il faut $14$ étapes.",
       },
     ],
   },

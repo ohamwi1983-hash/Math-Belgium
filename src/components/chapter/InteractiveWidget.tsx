@@ -275,6 +275,9 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'gendarmes-widget': () => import('../../interactive/register-gendarmes-widget.js'),
   'plancher-plafond-d-widget': () => import('../../interactive/register-plancher-plafond-d-widget.js'),
   'recoupement-k-widget': () => import('../../interactive/register-recoupement-k-widget.js'),
+  'recoller-morceaux-widget': () => import('../../interactive/register-recoller-morceaux-widget.js'),
+  'partie-entiere-widget': () => import('../../interactive/register-partie-entiere-widget.js'),
+  'dichotomie-bolzano-widget': () => import('../../interactive/register-dichotomie-bolzano-widget.js'),
 }
 
 /**

@@ -8112,3 +8112,82 @@ les 400 instances « population », réponses justes acceptées 400 / 400), `tsc
 `verifier-enonces-evaluation`, `controle:lecture`, `controle:lisibilite`, build complet (28 pages pré-rendues) ;
 Playwright sur le build (1 280 px clair et iPhone 13 sombre, dsf 3) : 6h — d ⁄ k dans curseurs, aria, formules et légendes ;
 4h — p partout, rendu inchangé ; 0 erreur console, 0 `.katex-error`. Captures relues : `scratchpad/c56-limites/lettre/`.
+
+## 5e (6h), Chapitre 4 — Continuité (chantier COURS, 06/12/2026)
+
+Décisions du professeur (06/12/2026, brief `scratchpad/c56-continuite/brief-commun.md`) : **slug `continuite`** (libre sur
+tout le site), titre « Continuité », placé APRÈS « Limites et asymptotes » dans `LEVELS` (5e-6h) ; **5 points, un par
+synthèse** du manuel (chapitre « Continuité », p. 180–193) ; partie formelle complète, en douceur (comme C56L) ;
+générateurs **56gen75–56gen81** construits en parallèle par le chantier GÉNÉRATEURS (cartes posées ici). Fichiers :
+`5e-6h/continuite.ts` (en-tête, intro « une courbe sans saut », synthèse, formulaire, quiz 56gen81 en
+`recap.entrainement`) + `continuite/partie-point.ts` (points 1–2, partie « Continuité en un point » ; exporte
+`morceauxOscillants`, copie locale de celui de C56L pour garder les chapitres indépendants) +
+`continuite/partie-intervalle.ts` (points 3–5, partie « Continuité sur un intervalle »), lexique
+`lexiques/5e-6h/continuite.ts` (40 mots).
+- **Point 1 `continuite-reel`** « Continuité en un réel » : intuition « sans lever le crayon », exploration 1 (parking :
+  `featureTable` des tarifs, escalier `curvePlot` à ronds pleins À DROITE de chaque marche — prix « ≤ 1 h » —, limites en
+  2, 4, 4,3), déf. 5.1, méthode « f(a), limite à gauche, limite à droite », astuce « définition B » (en un réel du domaine,
+  une limite qui existe vaut f(a) : on compare donc les limites LATÉRALES à f(a)), exploration 2 f1–f5 en 2 (tableau +
+  cinq figures compactes : point isolé, oscillation sin(1⁄(x − 2)), sin(x − 2)⁄(x − 2), deux sauts ; f6 = partie entière
+  au point 4), ex. 1 a–c en 0, domaine de continuité dom_c f ⊂ dom f, « partout continue » + rappel des fonctions partout
+  continues, piège « lever le crayon » (1⁄x), historique Euler (fonctions « mixtes », image `euler.jpg`), paramètre :
+  méthode, ex. 5 a ((ax)² − a ⁄ ax + 4 : 4a² − 3a − 4 = 0, a = (3 ± √73)⁄8 ≈ −0,693 ou 1,443), ex. 5 b (a = −3,
+  sin x⁄x → 1), attention « aucune valeur » (x² + a² ⁄ x − 1). Atelier `recoller-morceaux-widget`, cartes 56gen75, 56gen76.
+- **Point 2 `critere-epsilon-delta`** « Le critère ε–δ » : pourquoi « 2 · 4 + 3 » suppose la continuité, intuition du défi
+  des deux marges (lien nommé `definition-formelle`), critère 5.2, bande ε ⁄ δ en deux figures (continue ; saut), exemple
+  2x + 3 en 4 (δ = ε⁄2), méthode « trouver δ » (|f(x) − f(a)| ≤ k|x − a|, |x − a| < 1 d'abord pour un écart du second
+  degré), ex. 6 a–d (4x − 1 en 3 : ε⁄4 ; x² en 2 : min(1 ; ε⁄5) ; x : ε ; constante : tout δ), contre-exemple du saut
+  (ε = 1), historique Cauchy (1823) et Bolzano (|f(x + w) − f(x)|, image `cauchy.jpg`), « Pour aller plus loin
+  (facultatif) » : somme, produit (borne M = |f(a)| + 1), quotient (|g(x)| > |g(a)|⁄2) — ex. 2 a–c —, ex. *12 (définitions
+  A ⁄ B : même continuité sauf en un point isolé du domaine, contre-exemple dom f = {0} ∪ [1 ; 2], f(0) = 5). Carte 56gen80.
+- **Point 3 `continuite-intervalle`** : déf. 5.3, √(1 − x²) sur [−1 ; 1] (fig. 1, continuité aux bornes par la définition
+  B), opérations (somme, produit, quotient si g(a) ≠ 0, composée), démonstration de la composée (η), ex. 7 (puissances de
+  proche en proche, polynômes, rationnelles), exemple de la synthèse 1 ((x³ + x + √(1 − x²))⁄sin x, domaine
+  [−1 ; 1] \ {0}), piège « partout continue ≠ continue sur ℝ », méthode du domaine de continuité d'une fonction par
+  morceaux, ex. 4 c (binôme conjugué : limite 3 = f(−1), dom_c = ]−∞ ; 3]), ex. 4 d (−√2⁄2 ≠ 4, dom_c = [0 ; 2[ ∪ ]2 ; 4]),
+  ex. 4 a, b, e en liste + deux figures (sin(1⁄x), x sin(1⁄x) entre ±|x|). Aucune carte (brief).
+- **Point 4 `partie-entiere`** : intuition « ton âge », déf. 5.4 (max{n ∈ ℤ : n ≤ x}, E(x) = n ⟺ n ≤ x < n + 1),
+  E(5,432) = 5, E(−7,637) = −8, E(π) = 3, piège des négatifs (E(−0,5) = −1), astuce Casio Graph Math+ (Intg, pas Int),
+  équation E(2x − 1) = 3 → [2 ; 2,5[, escalier (rond plein à GAUCHE de chaque marche), dom_c E = ℝ \ ℤ, ex. 4 f
+  D(x) = x − E(x) (scie, discontinue aux entiers). Atelier `partie-entiere-widget`, carte 56gen77.
+- **Point 5 `valeurs-intermediaires`** : intuition « randonnée 200 m → 900 m », th. 5.5 + fig. 2 (droite y = k), attention
+  + fig. 3 (saut en a : continuité exigée sur [a ; b] FERMÉ ; conclusion [a ; b] plus faible permise), Bolzano th. 5.6 +
+  fig. 4, les 4 remarques (la 4e corrigée), continuité à droite ⁄ à gauche, piège x² − 1 sur [−2 ; 2] (produit 9 > 0, deux
+  zéros), ex. 10 (h(0) = −3, h(±1) = 9 ; g = h − 5 : −8, 4, 4), méthode f(x) = k ⁄ f(x) = g(x), ex. 9 (h(−1) = −5,
+  h(1) = 11), ex. 3 a–b en démonstrations (ils utilisent Bolzano : au point 5 et non au point 3 comme le brief le
+  suggérait), dichotomie (méthode, exploration 3 : f(−0,5) = 0,84375, tableau des 5 premières étapes, 14 étapes →
+  −0,83765 < c < −0,83758, c ≈ −0,8376), astuce calculatrice, tableau de l'ex. 8 (a ≈ −1,282 ; b x = 1 exactement ; c
+  arctan 3 ≈ 1,249 ; d aucune racine ; e ≈ 0,7391), piège « dichotomie impossible », application ex. 11 (gravitation
+  continue en R, G·m_T⁄R² ≈ 9,81), historique Bolzano 1817 (sans image : aucun portrait dans `public/images/historique`).
+  Atelier `dichotomie-bolzano-widget`, cartes 56gen78, 56gen79.
+- **Ateliers** (`src/interactive/`, modules partagés `katex-shadow.js`, `limites-commun.js`, `limites-formelles-commun.js`,
+  `insecables` ; tags en fin d'`InteractiveWidgetTag` et de `REGISTER`) : `recoller-morceaux-widget` (quatre fonctions :
+  deux valeurs, sin x⁄x, 2x + a ⁄ x² − 3 → a = −4, aucune ; curseur du paramètre, rond plein = image du raccord, rond vide
+  = limite de l'autre morceau, saut rouge mesuré, équation et boutons « Prendre a = … » exacts ; fenêtres FIXES par
+  fonction), `partie-entiere-widget` (escalier E, scie D ou les deux ; x au curseur (pas 0,01), − ⁄ +, clavier, toucher ⁄
+  glisser la figure ; « juste avant n ⁄ n ⁄ juste après n » ; limites latérales en un entier), `dichotomie-bolzano-widget`
+  (**nom propre** : `dichotomie-widget` existe déjà en 5e (4h) « Dérivées et applications ») — x⁵ + x³ + 1 sur [−1 ; 0],
+  cos x − x, x⁷ + x⁴ + 3, (x² + 1) + ∛(x²) « impossible » ; Bolzano d'abord, « Étape suivante » ⁄ « Encore 5 étapes »,
+  bande verte, milieu, tableau des étapes, longueur (b − a)⁄2ⁿ, valeur approchée donnée seulement quand les deux bornes ont
+  le même arrondi au dix-millième ; loupe ×1 ⁄ ×10 ⁄ ×100 = fenêtres FIXES centrées sur le zéro.
+- **Français simple** : déclaré (`chapitres-francais-simple.json`, thèmes `fonctions`, `limites`, `limites-formelles` et
+  le NOUVEAU thème `continuite` de `vocabulaire-cours.json` : continue, discontinue, domaine de continuité, partout
+  continue, continue sur un intervalle, continue à droite, fonction par morceaux, point de raccord, point isolé, critère de
+  continuité, partie entière, théorème des valeurs intermédiaires, théorème de Bolzano, dichotomie).
+- `evaluationPayload.ts` : `ENONCES_DEMONSTRATION['continuite']` (28 exemples, appariés par clé ; vérifiés en mode strict
+  en ajoutant TEMPORAIREMENT le chapitre à `CHAPITRES_ENONCES_VERIFIES` — liste laissée au chantier GÉNÉRATEURS,
+  propriétaire du reste du fichier), `QUESTIONS_COMPREHENSION['continuite']` (12 questions). Banque « Formule » :
+  `questionsFormules/niveau5e6h.ts` (12 questions).
+- **Erreurs du manuel non recopiées** : p. 188, remarque 4 « théorèmes 5.4 et 5.5 » (→ les deux théorèmes du point, 5.5
+  et 5.6) ; ex. 8 b (x³ − ∛x a pour zéro positif 1 exactement, sans dichotomie) ; ex. 8 d (≥ 1 : aucune racine). Nombres
+  recalculés : `scratchpad/c56-continuite/cours/calculs.py` (exploration 3 et ex. 8 a, c, e par dichotomie ; ex. 4 c, d, e ;
+  ex. 5 a ; ex. 9, 10, 11).
+- **Vérifié** : `tsc -b`, `verifier-liens-chapitres`, `verifier-enonces-evaluation`, `controle:lecture`, `controle:lisibilite`
+  (5 859 mots, 8,9 mots par phrase, 0 phrase > 25 mots, 0 mot de manuel, 40 mots au lexique), contrôle propre au chantier
+  (`scratchpad/c56-continuite/cours/verif-texte.mjs` : 1 385 chaînes, KaTeX strict, 0 gras contenant `$`, 0 `$` orphelin),
+  build complet (29 pages pré-rendues). Playwright sur le build (`verif-rendu.mjs`, `tiroirs.mjs`) : carte, 5 points, Réviser,
+  28 tiroirs d'exemples tout montrés, 3 ateliers ouverts dans leur panneau et manipulés (boutons, curseurs au clavier,
+  15 étapes de dichotomie, loupe, cas impossible) ; iPhone 13 et 1 280 px, clair et sombre, dsf 2 : 0 `$`, 0 `[[`,
+  0 `.katex-error`, 0 formule qui défile (`data-deborde`, 12 formules coupées en plusieurs `$…$`), 0 étiquette SVG rognée,
+  0 défilement horizontal, 0 erreur console, les 7 cartes 56gen75–81 présentes, cibles des ateliers ≥ 44 px. Captures relues :
+  `scratchpad/c56-continuite/cours/cap/`.

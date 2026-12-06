@@ -837,5 +837,21 @@
     { "mot": "racine cubique", "formes": ["racines cubiques"] },
     { "mot": "formules de Cauchy", "formes": ["formule de Cauchy"] },
     { "mot": "fonction irrationnelle", "formes": ["fonctions irrationnelles"] }
+  ],
+  "continuite": [
+    { "mot": "continue", "formes": ["continues", "continu", "continus", "continuité", "fonction continue", "fonctions continues"] },
+    { "mot": "discontinue", "formes": ["discontinues", "discontinu", "discontinus"] },
+    { "mot": "domaine de continuité" },
+    { "mot": "partout continue", "formes": ["partout continues", "partout continu", "partout continus"] },
+    { "mot": "continue sur un intervalle", "formes": ["continue sur", "continues sur", "continu sur"] },
+    { "mot": "continue à droite", "formes": ["continue à gauche"] },
+    { "mot": "fonction par morceaux", "formes": ["fonctions par morceaux", "par morceaux"] },
+    { "mot": "point de raccord", "formes": ["points de raccord"] },
+    { "mot": "point isolé", "formes": ["points isolés"] },
+    { "mot": "critère de continuité" },
+    { "mot": "partie entière", "formes": ["parties entières", "fonction partie entière"] },
+    { "mot": "théorème des valeurs intermédiaires", "formes": ["valeurs intermédiaires"] },
+    { "mot": "théorème de Bolzano" },
+    { "mot": "dichotomie" }
   ]
 }

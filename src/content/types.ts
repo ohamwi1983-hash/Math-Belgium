@@ -275,6 +275,9 @@ export type InteractiveWidgetTag =
   | 'gendarmes-widget'
   | 'plancher-plafond-d-widget'
   | 'recoupement-k-widget'
+  | 'recoller-morceaux-widget'
+  | 'partie-entiere-widget'
+  | 'dichotomie-bolzano-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

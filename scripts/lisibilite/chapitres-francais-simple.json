@@ -135,6 +135,11 @@
       "chapitre": "5e-6h/limites-et-asymptotes",
       "themes": ["fonctions", "composition", "limites", "limites-formelles"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/continuite",
+      "themes": ["fonctions", "limites", "limites-formelles", "continuite"],
+      "exceptions": []
     }
   ]
 }

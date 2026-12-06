@@ -432,4 +432,77 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  // « Continuité » (chantier COURS, 06/12/2026) : définitions, critère ε–δ, opérations, partie entière, théorèmes.
+  continuite: {
+    'continuite-reel': [
+      {
+        id: r`continue en a`,
+        enonce: r`Quelles sont les deux conditions pour qu'une fonction $f$ soit continue en un réel $a$ ?`,
+        corrige: r`$a \in \mathrm{dom}\, f$ et $\lim\limits_{x \to a} f(x) = f(a)$.`,
+      },
+      {
+        id: r`domaine de continuité`,
+        enonce: r`Qu'appelle-t-on le domaine de continuité d'une fonction $f$ ? Comment le note-t-on, et quel lien a-t-il avec le domaine de $f$ ?`,
+        corrige: r`L'ensemble des réels en lesquels $f$ est continue, noté $\mathrm{dom}_c f$ ; on a $\mathrm{dom}_c f \subset \mathrm{dom}\, f$.`,
+      },
+      {
+        id: r`paramètre au point de raccord`,
+        enonce: r`Une fonction par morceaux dépend d'un paramètre. Quelle équation écris-tu au point de raccord $a$ pour la rendre continue ?`,
+        corrige: r`$f(a)$, calculée avec le morceau qui contient $a$, égale la limite de l'autre morceau en $a$.`,
+      },
+    ],
+    'critere-epsilon-delta': [
+      {
+        id: r`critère de continuité`,
+        enonce: r`Énonce le critère de continuité d'une fonction $f$ en un réel $a$, avec $\varepsilon$ et $\delta$.`,
+        corrige: r`$a \in \mathrm{dom}\, f$ et $(\forall \varepsilon \in \mathbb{R}_0^+)$ $(\exists \delta \in \mathbb{R}_0^+)$ $(\forall x \in \mathrm{dom}\, f) :$ $|x - a| < \delta \Rightarrow |f(x) - f(a)| < \varepsilon$.`,
+      },
+      {
+        id: r`delta pour mx + p`,
+        enonce: r`Pour démontrer que $f(x) = mx + p$ ($m \neq 0$) est continue en $a$, quel $\delta$ peut-on associer à une marge $\varepsilon$ ?`,
+        corrige: r`$|f(x) - f(a)| = |m|\,|x - a|$, donc $\delta = \dfrac{\varepsilon}{|m|}$ convient.`,
+      },
+    ],
+    'continuite-intervalle': [
+      {
+        id: r`continue sur un intervalle`,
+        enonce: r`Soit $I$ un intervalle inclus dans le domaine de $f$. Quand dit-on que $f$ est continue sur $I$ ?`,
+        corrige: r`Quand $f$ est continue en tout réel de $I$.`,
+      },
+      {
+        id: r`opérations sur les fonctions continues`,
+        enonce: r`$f$ et $g$ sont continues en $a$. Que peut-on dire de $f + g$, de $f \cdot g$ et de $\dfrac{f}{g}$ en $a$ ?`,
+        corrige: r`$f + g$ et $f \cdot g$ sont continues en $a$ ; $\dfrac{f}{g}$ aussi, si $g(a) \neq 0$.`,
+      },
+    ],
+    'partie-entiere': [
+      {
+        id: r`partie entière`,
+        enonce: r`Donne la définition de la partie entière $E(x)$ d'un réel $x$, puis la double inégalité qui la caractérise.`,
+        corrige: r`$E(x) = \max\{n \in \mathbb{Z} : n \leq x\}$, le plus grand entier inférieur ou égal à $x$ ; $E(x) = n \iff n \in \mathbb{Z}$ et $n \leq x < n + 1$.`,
+      },
+      {
+        id: r`domaine de continuité de E`,
+        enonce: r`Quel est le domaine de continuité de la fonction partie entière $E$ ?`,
+        corrige: r`$\mathrm{dom}_c E = \mathbb{R} \setminus \mathbb{Z}$ : $E$ est discontinue en chaque entier.`,
+      },
+    ],
+    'valeurs-intermediaires': [
+      {
+        id: r`théorème des valeurs intermédiaires`,
+        enonce: r`Énonce le théorème des valeurs intermédiaires pour une fonction $f$ et deux réels $a$, $b$ de son domaine.`,
+        corrige: r`Si $f$ est continue sur $[a\,;b]$ et si $f(a) < k < f(b)$ ou $f(a) > k > f(b)$, alors il existe $c \in \left]a\,;b\right[$ tel que $f(c) = k$.`,
+      },
+      {
+        id: r`théorème de Bolzano`,
+        enonce: r`Énonce le théorème de Bolzano.`,
+        corrige: r`Si $f$ est continue sur $[a\,;b]$ et si $f(a) \cdot f(b) < 0$, alors il existe $c \in \left]a\,;b\right[$ tel que $f(c) = 0$.`,
+      },
+      {
+        id: r`longueur après n étapes de dichotomie`,
+        enonce: r`On applique la dichotomie à partir de l'intervalle $[a\,;b]$. Quelle est la longueur de l'intervalle obtenu après $n$ étapes ?`,
+        corrige: r`$\dfrac{b - a}{2^n}$.`,
+      },
+    ],
+  },
 }
