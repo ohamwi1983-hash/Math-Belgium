@@ -48,6 +48,8 @@ const EntrainerPage = lazy(() => import('./routes/EntrainerPage').then((m) => ({
 const ProjectionPage = lazy(() => import('./components/projection/ProjectionPage').then((m) => ({ default: m.ProjectionPage })))
 // Panneau « Imprimer le chapitre » (professeur connecté seulement, jamais pré-rendu).
 const ImpressionPage = lazy(() => import('./routes/ImpressionPage').then((m) => ({ default: m.ImpressionPage })))
+// « Capsules vocales » (prompteur + enregistreur, administrateur seulement, 100 % dans le navigateur, jamais pré-rendu).
+const AdminCapsulesPage = lazy(() => import('./routes/AdminCapsulesPage').then((m) => ({ default: m.AdminCapsulesPage })))
 
 /** Nouvelle version repérée pendant que la page était ouverte : rechargée au changement de page suivant. */
 function RechargementMiseAJour() {
@@ -72,6 +74,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/capsules" element={<AdminCapsulesPage />} />
           <Route path="/exercice" element={<ExercicePage />} />
           <Route path="/evaluation" element={<EvaluationPage />} />
           <Route path="/connexion" element={<ConnexionPage />} />

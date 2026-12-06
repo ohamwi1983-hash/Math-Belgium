@@ -88,6 +88,10 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   05/12/2026) : RÉSERVÉ au professeur connecté (garde `PageReservee`, `noindex`, non pré-rendu), entrée « Plus de réglages
   d'impression… » du menu « Imprimer » et de la section du bas pour lui seul ; le visiteur garde le menu d'avant. Réglages par
   défaut = impression actuelle à l'identique — voir `.claude/rules/export-pipeline.md`, « Panneau « Imprimer le chapitre » ».
+- `/admin/capsules` — outil « Capsules vocales » de l'ADMINISTRATEUR (`routes/AdminCapsulesPage.tsx`, garde `PageReservee admin`
+  comme `/admin`, `noindex`, non pré-rendu, `lazy`) : prompteur + enregistreur de voix scène par scène, .zip des audios +
+  `durees.json`, 100 % dans le navigateur — voir `.claude/rules/comptes.md`, « Capsules vocales », et `docs/capsules-vocales.md`
+  (format du script).
 - `/classe` — page de classe à code des élèves, SANS compte (`routes/ClassePage.tsx`, publique, `noindex`, non
   pré-rendue ; `?code=` du QR retiré de l'adresse) : ce que le professeur publie depuis le carnet
   (`/carnet/classe/:id/eleves`, migration `0010_page_classe.sql`) — voir `.claude/rules/comptes.md`, « Page de classe ».

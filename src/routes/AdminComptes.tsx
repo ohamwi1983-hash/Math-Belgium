@@ -234,6 +234,9 @@ export function AdminComptes() {
               <p className="admin-bandeau-liens">
                 Concevoir : <Link to="/evaluation">évaluations et examens</Link> · <Link to="/exercice">feuilles d’exercices</Link>
               </p>
+              <p className="admin-bandeau-liens">
+                Outil : <Link to="/admin/capsules">capsules vocales</Link> (prompteur et enregistreur de voix)
+              </p>
             </div>
             {professeurs && invitations && (
               <ul className="admin-bandeau-pastilles" aria-label="En bref">

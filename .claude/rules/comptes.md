@@ -2749,3 +2749,34 @@ seulement si l'évaluation cite des points de CE chapitre (2 au plus, la plus pr
 panne : pas de bouton. Rien n'est écrit côté serveur ; réglages gardés par chapitre dans le navigateur
 (`localStorage` `impression:{niveau}/{slug}`, try/catch). Détail du document : `export-pipeline.md`, « Panneau
 « Imprimer le chapitre » ».
+
+## Capsules vocales (06/12/2026 : outil de l'administrateur, AUCUNE migration)
+
+Route `/admin/capsules` (`routes/AdminCapsulesPage.tsx`, `lazy` dans `App.tsx`) : MÊME garde que `/admin` — `PageCompte`
+(`noindex`) + `PageReservee admin` (sans session → `/connexion?retour=%2Fadmin%2Fcapsules` ; compte désactivé → message ;
+professeur non administrateur → « Page réservée à l'administrateur du site » ; Supabase non configuré → « Connexion
+indisponible »). Absente de `scripts/routes.mjs` (28 pages pré-rendues, sitemap inchangé), aucun poids dans le paquet
+principal (l'icône micro est dans `MenuEspace.tsx`, pas dans `IconesEspace.tsx` qui est chargé partout). Entrées, admin
+seulement : `MenuEspace` (ligne « Capsules vocales » sous « Administration », `porteDe` = `admin`, `aria-current` à l'adresse
+exacte) et lien « Outil : capsules vocales » du bandeau de `/admin` (le seul chemin sur téléphone, où `MenuEspace` n'affiche
+pas l'administration). Vouvoiement ; « Vos enregistrements restent sur cet appareil. » dans le bandeau.
+- **100 % côté client** : l'outil n'appelle JAMAIS Supabase ni le réseau (la garde lit seulement le profil, comme `/admin`).
+  Prises dans IndexedDB (`lib/capsules/stockage.ts` : base `capsules-vocales`, magasin `prises`, clé `<id du script>::<id de
+  scène>` ; sans IndexedDB, en mémoire avec un avertissement), dernier script dans `localStorage['capsules:dernier-script']`.
+- Code : `lib/capsules/script.ts` (PUR : validation du JSON, modèle de rythme IDENTIQUE au prototype du professeur,
+  identifiant `chapitre/etape/slug-du-titre` sinon `h-<FNV-1a>`, `durees.json`), `lib/capsules/zip.ts` (zip « stored » +
+  CRC-32 à table, noms UTF-8), `components/capsules/CapsulesVocales.tsx` + `capsules.css` (après `carnet.css`, `profil.css`,
+  `admin.css`). Format du script, règles d'écriture du texte, contenu du .zip : `docs/capsules-vocales.md`.
+- Écarts voulus avec le prototype : durée mesurée SANS le temps de pause (l'enregistreur est mis en pause) ; pause désactivée
+  pendant le compte à rebours ; chaque prise garde sa vitesse (`wpm` par prise dans `durees.json`, `cible_s` à cette
+  vitesse) et l'empreinte du texte (« Le texte de cette scène a changé depuis la prise ») ; fichiers numérotés par `id`.
+- Micro demandé seulement dans un geste (iOS), `AudioContext` repris dans le geste, format `audio/webm;codecs=opus` →
+  `audio/mp4` → `audio/ogg;codecs=opus`, flux coupé en quittant la page, verrou de veille pendant lecture et enregistrement.
+- Vérifié (Playwright, build `NODE_ENV=development vite build --mode test` + `scripts/verif-espace/faux-supabase.js`,
+  Chromium avec faux micro ; 1 280 px et 390 × 800, clair et sombre) : 69 vérifications — chargement, JSON invalides, enregistrement à 190 mots/min, pause
+  exclue, zip (`unzip -t`, `durees.json`), rechargement, Refaire / Arrêter, barre d'espace, micro refusé
+  (`--deny-permission-prompts`, Chromium « nouveau headless » : l’ancien renvoie NotSupportedError), visiteur / professeur non
+  administrateur refusés, 0 erreur console, aucun appel réseau ; build de production (`vite preview`) : visiteur redirigé, accueil
+  sans entrée ni supabase-js (10) ; logique pure (rythme identique au prototype à 90–190 mots/min, validations, CRC-32) : 31.
+  Pas testé : le vrai micro d’un smartphone.
+

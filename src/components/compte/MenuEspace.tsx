@@ -137,6 +137,17 @@ export const PORTES: Porte[] = [
   },
 ]
 
+/** Micro (outil « Capsules vocales » de l'administrateur). Ici et non dans `IconesEspace` : ce fichier-là est
+ * dans le paquet principal (menu du compte), celui-ci est chargé avec les pages professeur seulement. */
+function IconeMicro() {
+  return (
+    <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="espace-menu-icone">
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+    </svg>
+  )
+}
+
 /** Porte de la page affichée (`null` : page hors de l'espace professeur). */
 export function porteDe(chemin: string): CleEspace | null {
   const c = chemin.replace(/\/+$/, '') || '/'
@@ -145,7 +156,7 @@ export function porteDe(chemin: string): CleEspace | null {
   if (c === '/carnet' || c.startsWith('/carnet/')) return 'classes'
   if (c === '/espace/preparer' || c === '/exercice' || c === '/evaluation' || pageExercicesChapitre(c)) return 'preparer'
   if (c === '/coffre' || c.startsWith('/partage/')) return 'documents'
-  if (c === '/admin') return 'admin'
+  if (c === '/admin' || c === '/admin/capsules') return 'admin'
   return null
 }
 
@@ -258,9 +269,17 @@ export function MenuEspace({ children, carnet, compact = false }: { children: Re
         <ul className="ep-rare">
           {admin && (
             <li>
-              <Link to="/admin" className="ep-rare-lien" aria-current={active === 'admin' ? 'page' : undefined} {...titre('Administration')}>
+              <Link to="/admin" className="ep-rare-lien" aria-current={chemin === '/admin' ? 'page' : undefined} {...titre('Administration')}>
                 <IconeAdmin />
                 <span className="ep-libelle">Administration</span>
+              </Link>
+            </li>
+          )}
+          {admin && (
+            <li>
+              <Link to="/admin/capsules" className="ep-rare-lien" aria-current={chemin === '/admin/capsules' ? 'page' : undefined} {...titre('Capsules vocales')}>
+                <IconeMicro />
+                <span className="ep-libelle">Capsules vocales</span>
               </Link>
             </li>
           )}
