@@ -5676,3 +5676,101 @@ Règle : `.claude/rules/saisie-reponses.md` (Historique, « lot 4 fait »). **Le
   6gen157 et 56gen46 (16 392) ; `npm run build` passe (28 pages pré-rendues) ; Playwright (iPhone 13 clair + 1 280 px sombre) :
   0 erreur console, 0 débordement, parcours « Bonne réponse » pour 5gen60, 5gen63 (existe / n'existe pas), 6gen157, 56gen46.
   Captures : `scratchpad/saisie-lot4/captures/`.
+
+## 5e (6h) — Continuité, 56gen75–81 (nouveaux, notés, chantier GÉNÉRATEURS, 06/12/2026)
+
+Convention de dossier du chantier D (`5e-6h/App56genN.tsx`, code propre dans `5e-6h/generateurs56/<nom>/` : `index.ts`
+types + générateur + fonction numérique pour les contrôles, `format.ts` textes, `definition.ts`, `verification.ts`,
+`corrigeDetaille.ts`, `exportEvaluation.ts` sur `commun56/adaptateurEcrans56.ts`). Socle d'écrans `AppEcransTrigo` SANS
+modification, écrans à la façon du professeur (`saisie-reponses.md`) : étiquette KaTeX à gauche, « ex : » hors tirages
+(contrôlé), messages au gabarit, une tentative sur un choix (`bonneOption` ✗ / ✓, `piegeChoixRevele`, `aidesChoixDeuxNiveaux`),
+trois sur un champ, illisible / approchée SANS tentative, deux niveaux d'aide (propriété du cours, puis posée pour l'instance,
+jamais la réponse), corrigé « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`. En-tête « 5e (6h) —
+Entraînement » / « Continuité ». Chapitre `continuite` référencé par son slug (`CH_56_CONTINUITE` du registre) : le fichier de
+chapitre et les cartes `entrainement` sont au chantier COURS. Module commun `generateurs56/communContinuite/` (`coursPoint`
+« (cours, point n) », `casesL` définition par morceaux, `substPoly` x remplacé par un nombre, conclusion « continue / non
+continue en a » à quatre options dans l'ordre des critères — continue, a ∉ dom, pas de limite, limite ≠ image —, messages
+ciblés et explications partagés par 56gen75 et 56gen77). Registres : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_56`
+(`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (sections `continuite-reel` ×2, `critere-epsilon-delta`,
+`partie-entiere`, `valeurs-intermediaires` ×2, processus 2), `QUIZ_THEMES_EVALUATION_PILOTE` (un thème par point, les pièges
+avec le point 5), `banquesVraiFaux.ts` (`continuite`), `chapitresFonctionnels.ts` (feuilles et évaluations générées
+localement), `REGROUPEMENTS["56gen75"|"56gen76"|"56gen78"|"56gen79"]`. `CHAPITRES_ENONCES_VERIFIES` laissé au chantier COURS.
+- **56gen75 « Continue en a ? »** (point 1 ; ex. 1, 4, exploration 2). Variantes `morceaux` (deux polynômes, ou √(x + s) à
+  droite, ligne fermée « x ⩽ a » / « x ⩾ a » tirée ; verdict continue / pas de limite tiré AVANT), `pointIsole` (quotient
+  simplifiable, k(x² + m), sin(kx) ⁄ (mx), q·x·sin(1 ⁄ x) ; ou sin(1 ⁄ x), cos(1 ⁄ x) sans limite ; f(a) = c égal ou non à la
+  limite ; verdicts continue 40 % / limite ≠ image 40 % / pas de limite 20 %), `horsDomaine` (quotient simplifiable, k ⁄ (x − a),
+  k ⁄ (x − a)², sin(kx) ⁄ (mx) en 0). TROIS écrans toujours : f(a) (« N'existe pas / Existe », comme 5gen4), limites à gauche et
+  à droite (comme 5gen20 : finie tapée « ex : 2,5 », ±∞ et « la limite n'existe pas » par boutons), conclusion (quatre options).
+  Messages : mauvaise ligne (« ⩽ » / « ⩾ »), f(a) donné pour la limite, côtés échangés, « bornée donc limite », dénominateur
+  nul, 0 ⁄ 0 pris pour ∞, sin(kx) ⁄ x pris égal à 1. Papier : la fonction et le réel + « La fonction f est-elle continue en a ?
+  Justifie à l'aide de la définition. » (regroupé : « Dans chaque cas… »). Niveau 3 · 8 dans TOUTES les variantes (piège 1
+  partout : en `horsDomaine` la limite peut exister sans f(a) — sinon la feuille trahissait le verdict « domaine » par un 2).
+- **56gen76 « Rendre f continue : le paramètre »** (point 1 ; ex. 5). Variantes `lineaire` (k·a·x + p ⁄ q·x + m·a : 0 solution
+  ⅓ — même coefficient de a, égalité impossible — ou 1), `quadratique` ((ax)² + u·a ⁄ v·a·x + w : 0 (Δ < 0), 1 (racine double),
+  2 entières, ou 2 irrationnelles (p ± q√m) ⁄ d comme le manuel), `sinus` (a·x² + a² + t·a, ou a·x² + t·a, ⁄ (a·x + m)·sin(nx) ⁄ x
+  en 0 : limite m·n). Nombre de solutions tiré AVANT les nombres. Écrans : f(c) et lim_{x→c⁺} f(x) en fonction de a
+  (expressions en a, comparées en six valeurs ; x écrit = faux ciblé), l'équation (« ex : 2a^3 − 1 = 5a » ; juste si membre de
+  gauche − membre de droite est un multiple non nul de T(a) ; sans solution, toute égalité impossible est équivalente), les
+  valeurs (« Aucune valeur / Au moins une valeur » + un champ par valeur « a = », « a₁ = », « ex : 7/9 », √ accepté, décimal
+  proche d'une racine irrationnelle refusé SANS tentative). Messages : lignes échangées, (a·c)² = c·a², limite de sin(nx) ⁄ x
+  prise égale à 1 ou à 0, valeur manquante, signe. Papier : « Détermine la ou les valeurs du paramètre a pour lesquelles f est
+  continue en c, s'il y en a. » (regroupé, c dans la ligne). Niveau 4 · 8 partout.
+- **56gen77 « La partie entière »** (point 4 ; synth. 4, ex. 4 f). Variantes `E` (E(x) = k, continuité de E) et `D`
+  (E(px + q) = k avec p ∈ {2, 3, −1}, continuité de D(x) = x − E(x)) ; a entier ou non tiré à parts égales AVANT. Écrans : trois
+  parties entières (décimal positif, décimal NÉGATIF — piège du manuel —, kπ ou ±√n ; « ex : 47 »), l'équation (ensemble
+  construit avec `EnsembleReelGuideBuilder` — bornes rationnelles, pas de mode exact ; crochets jugés), limites à gauche et à
+  droite en a (comme 5gen20), conclusion (options de 56gen75 avec E ou D). Papier : définition de E (et de D) + « Calcule …,
+  résous …, … est-elle continue en a ? Justifie. » (pas de regroupement). Niveau 3 · 9 (images = lecture).
+- **56gen78 « Valeurs intermédiaires et Bolzano »** (point 5 ; th. 5.5, 5.6, fig. 3, ex. 9, 10). Variantes `bolzano`
+  (polynôme et f(a)·f(b) < 0 ½, polynôme et même signe ¼, f NON continue ¼ : m + k ⁄ (x − d) avec |m| < |k| ou saut d'une
+  fonction par morceaux, SANS zéro dans ]a ; b[ — contrôlé), `valeurK` (g = f − k ; ¾ / ¼), `intersection` (h = f − g ; ¾ / ¼).
+  Écrans : (se ramener à un zéro : choix entre g = f − k, f, f + k, f(k) ; ou h = f − g, f·g, f + g, f ⁄ g, ordre tiré), images
+  aux bornes (entiers), continuité sur [a ; b] (choix), signe du produit (choix), conclusion (« il existe au moins un c… »,
+  « le théorème ne permet rien d'affirmer », « aucun zéro », « exactement un »). Papier : « À l'aide du théorème de Bolzano,
+  que peux-tu affirmer sur … dans ]a ; b[ ? Justifie. » (trois formes regroupées, l'intervalle dans la ligne). Niveau 3 · 10
+  (bolzano) et 3 · 12, constant dans chaque verdict (`sansCharge`).
+- **56gen79 « Dichotomie »** (point 5 ; exploration 3, ex. 8). Variantes `polynome` (x⁵ + x³ + c, x³ + x + c, x³ + 2x + c,
+  x⁷ + x + c, croissantes : un seul zéro dans [n ; n + 1], jamais près d'un entier) et `trigo` (cos x − x, 3 − tan x sur
+  [1 ; 1,5], 2 sin x − x, cos x − x², x + sin x − 1, cos x − 2x, radians) ; une fois sur cinq (tirée AVANT) le cas
+  « impossible » de l'ex. 8 d (x⁴ + x² + c, x⁶ + 3x² + c, 2x⁴ + x² + c, x² + 1 + ∛(x²), 2 ou 3 + sin x / cos x : f > 0). Écrans :
+  images aux bornes (exactes, ou au centième pour trigo), « Peut-on commencer ? » (oui / même signe / pas continue), deux pas
+  (milieu m, signe de f(m) et nouvel intervalle par boutons propres au champ — mode `boutons`), nombre de pas pour une amplitude
+  < 10⁻ᵖ (p = 2, 3, 4), valeur approchée (toute valeur à moins de 10⁻ᵖ du zéro) ; cas impossible : images, « commencer ? »,
+  zéros de f (« aucun : f(x) > 0 pour tout x » contre « aucun car f(a)·f(b) > 0 » — remarque 3 —, « intervalle plus petit »,
+  « plus de pas »), puces fixes à six (`nombrePuces`). |f(m)| > 10⁻⁴ exigé (pas d'ambiguïté à la calculatrice). Papier : « Si
+  c'est possible, détermine par dichotomie un zéro de f à 0,01 près. Sinon, justifie. » (même consigne dans les deux verdicts ;
+  regroupé par précision). `calcul: 'calculatrice'`, `calculatriceIndispensable: true`. Niveau 5 · 14 dans les deux verdicts
+  (`criteresDifficulte` fixe : cinq transformations + une lecture, `sansCharge`).
+- **56gen80 « Trouver δ pour ε »** (point 2 ; synth. 2, ex. 6) — copie adaptée de 56gen68 (`epsilonDelta` → `deltaContinuite`) :
+  critère 5.2 (|x − a| < δ ⇒ |f(x) − f(a)| < ε, « ∀x ∈ dom f »), variantes `affine` (δ = ε ⁄ |m|), `constante` (k = 0, TOUT δ > 0,
+  toute formule positive), `carre` (x² + p en a ≠ 0 : |x + a| < 2|a| + 1 si |x − a| < 1, δ = min(1 ; ε ⁄ (2|a| + 1)) ; juste :
+  tout δ ⩽ √(a² + ε) − |a|). Écrans : critère (choix parmi quatre : quantificateurs, rôles, implication), constante k, δ pour
+  ε = 0,01…, δ en fonction de ε (« min(1 ; eps/5) » et « min(1, …) » lus ; six marges de 7 à 10⁻⁵). Exemples hors réponses :
+  « ex : 0 » pour la constante (tout δ > 0 y est juste), « ex : 7eps − 1 » (négatif pour les petites marges). Messages : δ = ε,
+  ε multiplié par k, « min » oublié, formule négative ou constante. Papier : « Écris le critère de continuité de f en a. Pour
+  ε = …, trouve un nombre δ > 0 qui convient, puis donne δ en fonction de ε. » (marge dans la consigne : pas de regroupement).
+  Niveau 3 · 10.
+- **56gen81 « Vrai ou faux : continuité »** — copie de la mécanique du quiz 56gen65 (`quizContinuite/`), banque propre de 96
+  affirmations (six thèmes : un par point + pièges classiques, 8 vraies et 8 fausses chacun), vérification rapide seulement
+  (`quiz-generators.md`), `nombreExercices` = taille réelle du thème.
+
+Mesures (dossier de travail `scratchpad/c56-continuite/generateurs/` : `outils/collecteur.ts`, `verif.py`, `outils/parcours.mjs`,
+`outils/docs.mjs`) : collecteur 300 tirages par variante (4 800) — KaTeX strict de toutes les consignes, étiquettes, options,
+aides, réponses, corrigés, énoncés papier, barèmes et lignes regroupées ; 0 notation clavier / NaN / point décimal / tiret /
+majuscule d'insistance ; corrigé : une lettre par écran, « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation),
+« Résultat », un « Piège » ; 28 739 réponses justes tapées de plusieurs façons (« f(−1) = 3 », fraction, √, membres échangés,
+équation ×(−2), autre δ plus petit, √(a² + ε) − |a|, « min(1, epsilon/k) »…) acceptées sans approchée ni message ciblé ;
+fausses refusées ; illisible → `parse_error` ; exemple du placeholder jamais juste et toujours lisible ; barème = 4 ; niveau
+jamais provisoire ; `?code=` 660 / 660 ; contrôles numériques indépendants (limites en a ± 10⁻⁷, verdict recalculé, continuité
+pour chaque a solution et discontinuité hors solution, E par `floor`, crochets aux bornes, images aux bornes, aucun zéro dans
+le contre-exemple, zéro et nombre de pas, δ du cours vérifié sur 401 points et δmax dépassé) : 0 anomalie ; Python (`verif.py`,
+960 tirages relus) : racines de T, parties entières et ensembles en `Fraction`, images, zéros par bissection, nombre de pas,
+δ : 0 écart. Erreurs du manuel recalculées : p. 188 rem. 4 (5.5 et 5.6), ex. 8 b (x = 1 exactement), ex. 8 d (≥ 1, aucune
+racine), ex. 8 a ≈ −1,2824, 8 c ≈ 1,2490, 8 e ≈ 0,7391, exploration 3 ≈ −0,8376, ex. 9 ≈ −0,5544, ex. 10 ≈ ±0,6905, ex. 5 a
+(3 ± √73) ⁄ 8. Playwright (build de test, iPhone 13 clair dsf 2 et 1 280 px sombre, `?code=` de chaque variante ×2, réponse
+JUSTE donnée par l'interface — « Existe », boutons ±∞, « Au moins une valeur » + « + Ajouter une valeur », constructeur
+d'ensembles, boutons de champ, choix —, passe illisible sur le premier écran à champs ; quiz : un thème entier, 16 / 16) :
+66 parcours, 255 écrans validés, 0 défaut (0 erreur console, scrollWidth = largeur, 0 `.katex-error`, 0 « $ »). Documents
+réels (évaluation 2 séries + aménagée + corrigé + grille + Word copie / corrigé / grille, calculatrice interdite et autorisée,
+une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux exercices par variante + trois vrai/faux) : 20 HTML,
+6 Word non vides, 0 `.katex-error`, 0 débordement ni formule coupée à 680 / 820 / 1 280 px, 18 à 21 lignes regroupées.

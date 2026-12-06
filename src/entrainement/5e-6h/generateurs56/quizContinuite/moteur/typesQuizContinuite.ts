@@ -1,0 +1,31 @@
+// Copie (56gen81, « Continuité », 06/12/2026) de la copie 5e (6h) du quiz 56gen65 (`quizLimitesAsymptotes`) — même mécanique, banque propre.
+/**
+ * Couche B (5e) — types de session pour "Limites et asymptotes" (quiz vrai/faux, chapitre 4, 5gen42).
+ * Structure identique au quiz vrai/faux du chapitre 3 (`moteur5e/typesQuizSuites5e.ts`, 5gen41), du
+ * chapitre 2 (`moteur5e/typesQuizTrigonometrie5e.ts`, 5gen40) et du chapitre 1
+ * (`moteur5e/typesQuizFonctions5e.ts`, 5gen39) : **mono-écran, une seule tentative** (jamais de
+ * `niveauAide` : avec 2 réponses possibles, aucune aide progressive n'a de sens ici — CLAUDE.md,
+ * "Aide progressive additive... max=0 → pas de bouton"). `ReglagesSession5e`
+ * (`core5e/session5e.types.ts`), jamais le `ReglagesSession` du 4e.
+ */
+import type { ExerciceQuizContinuite, GenerateurExerciceQuizContinuite, QuestionVraiFaux5e, VarianteQuizContinuite } from "../core/quizContinuite.types";
+import type { ReglagesSession5e } from "../../../../5e-4h/core5e/session5e.types";
+import type { EtatEtapeTentatives } from "../../../../5e-4h/moteur/etapeTentatives";
+
+export interface ResultatExerciceQuizContinuite {
+  variante: VarianteQuizContinuite;
+  question: QuestionVraiFaux5e;
+  reponseChoisie: boolean;
+  score: number;
+  revele: boolean;
+}
+
+export interface EtatSessionQuizContinuite {
+  reglages: ReglagesSession5e;
+  generateur: GenerateurExerciceQuizContinuite;
+  indexExercice: number;
+  exerciceCourant: ExerciceQuizContinuite;
+  etapeCourante: EtatEtapeTentatives;
+  resultats: ResultatExerciceQuizContinuite[];
+  terminee: boolean;
+}
