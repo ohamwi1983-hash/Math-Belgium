@@ -1722,7 +1722,8 @@ export function analyserLecture(tex: string): AnalyseLecture {
   try {
     const a = new Analyseur(jetons(tex))
     const arbre = structurer(a.suite('fin'))
-    const lecture = joindre(new Lecteur().suite(arbre))
+    // Contractions du français : « minimum de le couple » → « minimum du couple ».
+    const lecture = joindre(new Lecteur().suite(arbre)).replace(/\bde le\b/g, 'du').replace(/\bde les\b/g, 'des')
     return { lecture, inconnues: a.inconnues }
   } catch {
     return { lecture: texteDeRepli(tex), inconnues: ['(erreur)'] }

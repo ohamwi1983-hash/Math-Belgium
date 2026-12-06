@@ -61,7 +61,7 @@ export const limitesEtAsymptotes: ChapterContent = {
       ],
     },
     forward:
-      'Ces limites servent ensuite à étudier la **continuité** d\'une fonction, dans un autre chapitre de 5e. ' +
+      'Ces limites servent ensuite à étudier la **continuité** d\'une fonction ([[5e-6h/continuite]]). ' +
       'La courbe d\'une fonction continue se trace sans lever le crayon. ' +
       'Elles servent aussi aux **dérivées**, qui mesurent la vitesse à laquelle une fonction change, à un instant précis.',
     entrainement: {

@@ -348,7 +348,7 @@ export const sectionsCalculer: ChapterSection[] = [
         text:
           'Pour beaucoup de fonctions simples, la limite en un réel $a$ du domaine vaut aussi $f(a)$. ' +
           'Mais ce n\'est pas toujours vrai : pense au saut du point 3. ' +
-          'Cette question s\'appelle la **continuité**. Tu l\'étudieras dans un autre chapitre de 5e.',
+          'Cette question s\'appelle la **continuité**. Tu l\'étudieras dans [[5e-6h/continuite|le chapitre sur la continuité]].',
       },
       {
         kind: 'para',
