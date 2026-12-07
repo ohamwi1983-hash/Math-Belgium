@@ -2460,7 +2460,47 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'aucun extremum pour 9x³ + px − 2', enonce: "Pour quelles valeurs du paramètre $p$ la fonction $g(x) = 9x^3 + px - 2$ n'admet-elle aucun extremum ? Justifie." },
     ],
     // (séparateur)
-    // ⟨chantier R3 : regle-hospital … vitesses-taux-lies⟩
+    // Chantier R3 (points 12–16) : blocs copiés de la 4h = énoncés de 'derivees-applications' (même clé), puis les nouveaux.
+    'regle-hospital': [
+      { cle: 'forme 0 ⁄ 0 avec un sinus', enonce: "Calcule $\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x}$ à l'aide de la règle de L'Hospital, après avoir vérifié la forme indéterminée." },
+      { cle: 'forme ∞ ⁄ ∞ avec la tangente', enonce: "Calcule $\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{-3+\\tan^4 x}{2+\\tan^2 x}$ à l'aide de la règle de L'Hospital, après avoir vérifié la forme indéterminée." },
+      { cle: 'deux côtés, deux limites', enonce: "Étudie $\\lim\\limits_{x \\to 0} \\dfrac{x^3+2x}{x^4+\\sin^2 x}$ : calcule la limite à gauche et la limite à droite de $0$, puis conclus sur l'existence de la limite en $0$." },
+      { cle: 'limite en +∞ par la règle', enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} \\dfrac{1-\\cos\\frac{1}{x}}{\\sin\\frac{1}{x}}$ à l'aide de la règle de L'Hospital." },
+    ],
+    'approximation-newton': [
+      { cle: "approximation affine d'une puissance", enonce: "Estime $1{,}02^3$ sans calculatrice à l'aide de la tangente à la courbe de $f(x) = x^3$ au point d'abscisse $1$, puis compare à la valeur exacte." },
+      { cle: 'tangente qui estime', enonce: "Soit $f(x) = -2x^3+7x^2-9$. Détermine la tangente à la courbe de $f$ au point d'abscisse $2$, puis estime $f(2{,}1)$ et $f(1{,}99)$ à l'aide de cette tangente. Compare aux valeurs données par la calculatrice." },
+      { cle: 'la formule de Newton-Raphson', enonce: "Démontre que la tangente à la courbe de $f$ au point $A(x_1\\,;f(x_1))$, avec $f'(x_1) \\neq 0$, coupe l'axe des abscisses en $x_2 = x_1-\\dfrac{f(x_1)}{f'(x_1)}$." },
+      { cle: 'quatre décimales', enonce: "Montre que $f(x) = x^3-2x-5$ admet un zéro dans $[2\\,;3]$, puis détermine ce zéro avec 4 décimales exactes par la méthode de Newton-Raphson, en partant de $x_1 = 3$." },
+    ],
+    'optimiser-geometrie': [
+      { cle: 'rectangle de périmètre fixé', enonce: "Un rectangle a un périmètre de 40 m. Détermine ses dimensions pour que son aire soit maximale, en justifiant la nature de l'extremum par un tableau de signes." },
+      { cle: 'boîte sans couvercle', enonce: "Dans un carton carré de 30 cm de côté, on découpe un carré de côté $x$ à chaque coin, puis on relève les bords pour former une boîte sans couvercle. Détermine $x$ pour que le volume de la boîte soit maximal, en justifiant la nature de l'extremum, et calcule ce volume." },
+      { cle: 'affiche avec marges', enonce: "Une affiche contient une zone imprimée rectangulaire de 32 dm², entourée d'une marge de 1 dm à gauche et à droite et de 2 dm en haut et en bas. Détermine les dimensions de la zone imprimée qui rendent la surface totale de l'affiche minimale, et donne cette surface." },
+      { cle: "le plus proche", enonce: "Détermine le point $M$ de la courbe de $f(x) = \\sqrt{x}$ le plus proche du point $A(4{,}5\\,;0)$, et la distance $AM$." },
+      { cle: "le rectangle d’aire maximale est un carré", enonce: "Démontre qu'à périmètre fixé, le rectangle d'aire maximale est un carré. Démontre ensuite qu'une canette cylindrique de volume $V$ fixé utilise le moins de métal (fond, couvercle et paroi) quand sa hauteur vaut le double de son rayon." },
+      { cle: 'gouttière', enonce: "Une feuille de zinc large de 36 cm est pliée en trois bandes de 12 cm pour former une gouttière ; les deux bords sont relevés du même angle $\\alpha$ par rapport au prolongement du fond. Exprime l'aire de la section en fonction de $\\alpha$, puis détermine l'angle qui la rend maximale et cette aire maximale." },
+      { cle: 'station d’épuration', enonce: "Deux usines A et B sont situées à 4 km et à 2 km d'une route droite ; leurs pieds sur la route sont distants de 6 km. Une station d'épuration S, au bord de la route, est reliée à chaque usine par un tuyau droit. Détermine la position de S qui rend la longueur totale des tuyaux minimale, et cette longueur." },
+    ],
+    'cout-marginal-benefice': [
+      { cle: 'discret vs dérivée', enonce: "Le coût total de production de $q$ unités vaut $C(q) = q^2 + 4q + 100$ €. Calcule le coût marginal en $q = 10$ de deux façons, $C(11) - C(10)$ et $C'(10)$, puis l'écart en pourcentage entre les deux." },
+      { cle: 'bougies', enonce: "Un artisan fabrique $q$ bougies par jour ($q \\leq 125$), avec 60 € de coûts fixes et $2{,}5q-0{,}01q^2$ € de coûts variables. Calcule le coût moyen des 100 premières bougies, puis le coût de la 101ᵉ bougie par $C(101)-C(100)$ et par $C'(100)$." },
+      { cle: 'tonne suivante', enonce: "Le coût total de production de $q$ tonnes vaut $C(q) = 0{,}05q^3-q^2+11q+2\\,450$ € ($q \\leq 80$). Compare $C(51)-C(50)$ et $C'(50)$ (écart en pourcentage de $C'(50)$), puis détermine, par la méthode de Newton-Raphson, la production qui rend le coût moyen minimal." },
+      { cle: 'bénéfice maximal, vérification', enonce: "Un produit se vend au prix $p(x) = 50 - x$ € l'unité pour $x$ unités vendues ; le coût total vaut $C(x) = x^2 + 10x + 20$ €. Détermine la quantité qui maximise le bénéfice, vérifie que la recette marginale égale alors le coût marginal, et calcule ce bénéfice maximal." },
+      { cle: "Rm = Cm ; coût moyen minimal", enonce: "Démontre que, si le bénéfice $B(x) = R(x) - C(x)$ est maximal en une quantité $x$ intérieure à son domaine, alors $R'(x) = C'(x)$. Démontre ensuite que, si le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est minimal en $q$, alors $C'(q) = C_M(q)$." },
+      { cle: 'coût moyen minimal, par dichotomie', enonce: "Le coût total vaut $C(q) = q^3 - 6q^2 + 20q + 50$ (en centaines d'euros, $q$ en centaines d'unités). Établis l'équation qui donne le minimum du coût moyen $C_M(q) = \\dfrac{C(q)}{q}$, puis approche sa solution par dichotomie à partir de l'intervalle $[4\\,;5]$, en quatre étapes." },
+      { cle: 'loyers', enonce: "Un propriétaire loue 30 appartements à 800 € par semaine ; chaque hausse de 40 € du loyer lui fait perdre un locataire. Détermine le loyer qui rend la recette maximale, et cette recette." },
+    ],
+    'vitesses-taux-lies': [
+      { cle: "unité et signe", enonce: "La température d'une serre vaut $T(t) = -0{,}5t^2 + 4t + 12$ (en °C, $t$ en heures, $t \\in [0\\,;8]$). Calcule le taux de variation moyen de $T$ entre $t = 2$ et $t = 4$, puis $T'(3)$ et $T'(6)$, en précisant leur unité, et interprète leur signe." },
+      { cle: 'position, vitesse, accélération', enonce: "Un mobile a pour position $s(t) = -t^2 + 8t$ (en m, $t$ en s, $t \\in [0\\,;8]$). Détermine sa vitesse et son accélération, l'instant où il s'arrête et sa position à cet instant, puis décris le sens de son mouvement." },
+      { cle: 'accélération moyenne', enonce: "La vitesse d'une voiture vaut $v(t) = 20+1{,}5t-0{,}04t^2$ (en m/s, $t$ en s). Calcule son accélération moyenne entre $t = 1$ et $t = 16$, puis entre $t = 1$ et $t = 3$, et enfin son accélération à l'instant $t = 1$. Que constates-tu ?" },
+      { cle: 'atteindre une distance', enonce: "Une voiture déjà lancée a pour position $s(t) = t^2 + 4t$ (en m, $t$ en s) jusqu'à un repère situé à 45 m du départ ; elle roule ensuite à vitesse constante jusqu'à l'arrivée, à 115 m du départ. Quand franchit-elle le repère ? À quelle vitesse (en m/s et en km/h) ? Quand arrive-t-elle ?" },
+      { cle: 'distance de freinage', enonce: "Une voiture roulant à 14 m/s freine avec une décélération constante de 7 m/s² : sa position depuis le début du freinage vaut $s(t) = 14t - 3{,}5t^2$ (en m, $t$ en s). Détermine l'instant de l'arrêt et la distance de freinage, puis refais le calcul pour une vitesse initiale de 21 m/s. Que constates-tu ?" },
+      { cle: "on s’arrête après v₀² / (2a)", enonce: "Une voiture roule à la vitesse $v_0$ (en m/s) et freine avec une décélération constante $a > 0$ (en m/s²) : sa position vaut $s(t) = v_0\\,t - \\dfrac{a}{2}\\,t^2$. Démontre que sa distance de freinage vaut $\\dfrac{v_0^2}{2a}$, puis explique ce que devient cette distance quand la vitesse double." },
+      { cle: 'échelle qui glisse', enonce: "Une échelle de 10 m est appuyée contre un mur vertical ; son pied s'éloigne du mur à 0,1 m/s. À quelle vitesse le haut de l'échelle descend-il quand le pied est à 3 m du mur ?" },
+      { cle: 'entonnoir', enonce: "Un entonnoir conique, pointe en bas, a une hauteur de 8 cm et un rayon de 4 cm ; il se vide à 40 cm³/s. À quelle vitesse le niveau de l'eau baisse-t-il quand l'eau a une hauteur de 6 cm ?" },
+    ],
   },
 }
 
@@ -5892,7 +5932,77 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
     // (séparateur)
-    // ⟨chantier R3 : points 12–16⟩
+    // Chantier R3 (points 12–16) : questions de 'derivees-applications' pour les blocs copiés, puis les nouvelles.
+    'regle-hospital': [
+      {
+        enonce: "Pourquoi faut-il vérifier que la limite est bien une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ avant d'appliquer la règle de L'Hospital ?",
+        corrige: "Hors de ces formes, la règle ne s'applique pas et peut donner un résultat faux. Pour $\\dfrac{\\sqrt2-2\\cos x}{\\tan^2 x-1}$ en $\\dfrac{3\\pi}{4}$, le numérateur vaut $2\\sqrt2$ : la limite vaut $+\\infty$ à gauche et $-\\infty$ à droite, alors que la règle donnerait $-\\dfrac{\\sqrt2}{4}$.",
+      },
+      {
+        enonce: "Pourquoi, près de $a$, le quotient $\\dfrac{f(x)}{g(x)}$ de deux fonctions nulles en $a$ ressemble-t-il au quotient $\\dfrac{f'(a)}{g'(a)}$ ?",
+        corrige: "Près de $a$, chaque courbe se confond avec sa tangente. Comme $f(a) = g(a) = 0$, on a $f(x) \\approx f'(a)(x-a)$ et $g(x) \\approx g'(a)(x-a)$. Le facteur $(x-a)$ se simplifie dans le quotient, qui vaut alors presque $\\dfrac{f'(a)}{g'(a)}$.",
+      },
+    ],
+    'approximation-newton': [
+      {
+        enonce: "Pourquoi l'approximation affine $f(a+h) \\approx f(a) + f'(a)\\,h$ devient-elle meilleure quand $h$ diminue ?",
+        corrige: "Près de $a$, la courbe et sa tangente se confondent de plus en plus. L'erreur diminue bien plus vite que $h$ : diviser $h$ par 10 divise l'erreur par environ 100. Pour $f(x) = -2x^3+7x^2-9$ en $2$, l'erreur vaut $0{,}052$ pour $h = 0{,}1$ et $0{,}0005$ pour $h = -0{,}01$.",
+      },
+      {
+        enonce: "La méthode de Newton-Raphson donne-t-elle toujours un zéro de $f$ ? Justifie.",
+        corrige: "Non. Si une tangente est presque horizontale, la valeur suivante part très loin ; la suite peut aussi tourner en rond. Pour $f(x) = x^3-2x+2$ depuis $x_1 = 0$, on trouve $x_2 = 1$, puis $x_3 = 0$ : on revient au départ. Il faut vérifier que les valeurs se stabilisent.",
+      },
+    ],
+    'optimiser-geometrie': [
+      {
+        enonce:
+          "Pourquoi faut-il toujours utiliser la contrainte pour exprimer la grandeur à optimiser en fonction d'une SEULE variable, avant de pouvoir la dériver ?",
+        corrige:
+          "La dérivée, telle qu'étudiée dans ce chapitre, ne se définit que pour une fonction d'une seule variable — dériver une expression qui dépend encore de deux variables indépendantes n'a pas de sens ici. La contrainte donnée dans l'énoncé est justement la relation qui permet d'éliminer une variable au profit de l'autre, ramenant le problème à une fonction d'une seule variable.",
+      },
+      {
+        enonce:
+          "Trouver x tel que $A'(x) = 0$ suffit-il à garantir que cette valeur donne un MAXIMUM de l'aire plutôt qu'un minimum ? Qu'est-ce qui permet de le confirmer ?",
+        corrige:
+          "Non — $A'(x) = 0$ ne donne qu'un point critique, un simple candidat. Il faut ensuite confirmer sa nature, par le tableau de signes de $A'$ autour de ce point : $A'$ doit passer de $+$ à $-$ pour un maximum. Sans cette étape, rien ne distingue mathématiquement un maximum d'un minimum, ou même d'un point critique sans extremum.",
+      },
+      {
+        enonce: "Pour la station d'épuration, pourquoi comparer aussi les valeurs de $L$ aux bornes $x = 0$ et $x = 6$ ?",
+        corrige: "Sur un intervalle fermé, le minimum peut se trouver à une borne. Ici, $L'$ s'annule en $x = 4$ et passe de $-$ à $+$ : $L(4) = 6\\sqrt2 \\approx 8{,}49$ km est plus petit que $L(0) \\approx 10{,}32$ km et que $L(6) \\approx 9{,}21$ km. La comparaison confirme le minimum.",
+      },
+    ],
+    'cout-marginal-benefice': [
+      {
+        enonce:
+          "Pourquoi la quantité qui maximise la recette $R(x)$ n'est-elle, en général, pas la même que celle qui maximise le bénéfice $B(x)$ ?",
+        corrige:
+          "Maximiser $R(x)$ seule ignore totalement le coût de production, alors que le bénéfice est $B(x) = R(x)-C(x)$. Une quantité peut augmenter la recette tout en augmentant le coût encore plus vite, ce qui diminue le bénéfice net : $R'(x) = 0$ et $B'(x) = 0$ sont deux conditions portant sur deux fonctions différentes, qui n'ont aucune raison de se résoudre pour la même valeur de x.",
+      },
+      {
+        enonce:
+          "Que représente, en termes économiques, l'écart entre le coût marginal discret $C(q+1)-C(q)$ et la dérivée $C'(q)$ ?",
+        corrige:
+          "$C'(q)$ est une vitesse instantanée de variation du coût exactement au niveau de production q, alors que $C(q+1)-C(q)$ est la variation réelle provoquée par une unité ENTIÈRE supplémentaire — un taux de variation moyen sur tout un intervalle de longueur 1, pas en un seul point. Les deux coïncident seulement dans la limite où l'unité ajoutée serait infinitésimale, ce qu'elle n'est jamais en pratique.",
+      },
+    ],
+    'vitesses-taux-lies': [
+      {
+        enonce:
+          "En quoi la vitesse et l'accélération sont-elles toutes deux des dérivées, mais de nature différente l'une par rapport à l'autre ?",
+        corrige:
+          "La vitesse $v(t) = s'(t)$ est la dérivée PREMIÈRE de la position : elle mesure le taux de variation instantané de la position. L'accélération $a(t) = v'(t) = s''(t)$ est la dérivée de la vitesse, donc la dérivée SECONDE de la position : elle mesure le taux de variation de la vitesse elle-même, pas de la position directement. Chacune est une dérivée par rapport au temps, mais appliquée à une grandeur différente.",
+      },
+      {
+        enonce:
+          "Une vitesse négative signifie-t-elle que le mobile ralentit ? Justifie en reliant ta réponse au signe de l'accélération.",
+        corrige:
+          "Non — $v(t) < 0$ signifie seulement que le mobile se déplace dans le sens négatif, pas qu'il ralentit. Ralentir signifie que la valeur ABSOLUE de la vitesse diminue, ce qui dépend de la comparaison des signes de $v(t)$ et de $a(t)$ : si les deux sont du même signe, le mobile accélère (même en reculant plus vite) ; s'ils sont de signes opposés, il ralentit. Le signe de v seul ne permet jamais cette conclusion.",
+      },
+      {
+        enonce: "Dans un problème de taux liés, pourquoi ne faut-il remplacer par les valeurs de l'instant qu'après avoir dérivé la relation ?",
+        corrige: "La relation, par exemple $V = \\dfrac{\\pi h^3}{12}$, est vraie à tout instant : on peut donc la dériver par rapport au temps. Si l'on remplace d'abord $h$ par $6$, on obtient $V = 18\\pi$, une constante, dont la dérivée vaut $0$ : on perd toute l'information sur les vitesses.",
+      },
+    ],
   },
 }
 

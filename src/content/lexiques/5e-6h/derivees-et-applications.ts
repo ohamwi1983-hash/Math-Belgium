@@ -516,7 +516,25 @@ const motsAppliquer: MotDuCours[] = [
     exemple: 'Pour $v(t) = -2t+8$, l\'accélération vaut $-2$ m/s².',
     etape: 'vitesses-taux-lies',
   },
-  // ⟨mots à ajouter (points 12–16, chantier R3)⟩
+  {
+    mot: 'règle de L\'Hospital',
+    definition: 'Pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$, la limite de $\\dfrac{f}{g}$ est celle de $\\dfrac{f\'}{g\'}$, si cette seconde limite existe.',
+    exemple: '$\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x}$ $= \\lim\\limits_{x \\to 0} \\dfrac{-1+2\\sin x\\cos x}{2x+\\cos x-x\\sin x}$ $= -1$.',
+    etape: 'regle-hospital',
+  },
+  {
+    mot: 'méthode de Newton-Raphson',
+    formes: ['Newton-Raphson'],
+    definition: 'Une méthode pour approcher un zéro de f : on suit la tangente jusqu\'à l\'axe des abscisses, puis on recommence. On calcule $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$.',
+    exemple: 'Pour $x^3-2x-5$ depuis 3 : $2{,}36$, puis $2{,}127$… jusqu\'au zéro $2{,}0945$.',
+    etape: 'approximation-newton',
+  },
+  {
+    mot: 'taux liés',
+    definition: 'Des vitesses de variation liées entre elles, parce que les grandeurs sont liées par une relation.',
+    exemple: 'Une échelle glisse : $x^2+y^2 = 100$ donne $2x\\,x\'+2y\\,y\' = 0$.',
+    etape: 'vitesses-taux-lies',
+  },
 ]
 
 export const lexiqueDeriveesEtApplications: MotDuCours[] = [...motsNombreDerive, ...motsCalculer, ...motsEtudier, ...motsAppliquer]

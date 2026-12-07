@@ -21,7 +21,22 @@ export const sectionsAppliquer: ChapterSection[] = [
     kicker: 'formes « 0 ⁄ 0 » et « ∞ ⁄ ∞ » : lim f ⁄ g = lim f′ ⁄ g′ ; à gauche, à droite, en ±∞ ; quand la règle ne s\'applique pas',
     titreCourt: 'L\'Hospital',
     partie: 'Limites, approximations et applications',
-    // ⟨à rédiger (R3) : `essentiel` (1 à 3 phrases), `enTroisPhrases` (exactement 3), 2 à 4 `cartes`.⟩
+    essentiel: [
+      'Pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : $\\lim\\limits_{x \\to a} \\dfrac{f(x)}{g(x)} =$ $\\lim\\limits_{x \\to a} \\dfrac{f\'(x)}{g\'(x)}$, si cette seconde limite existe (un nombre, $+\\infty$ ou $-\\infty$).',
+      'On dérive f et g **séparément**, jamais le quotient. La règle vaut aussi à gauche, à droite et en $\\pm\\infty$.',
+      'Vérifie toujours la forme d\'abord : sans forme indéterminée, la règle donne un résultat faux.',
+    ],
+    enTroisPhrases: [
+      'Certaines limites donnent « 0 sur 0 » ou « infini sur infini ».',
+      'On remplace alors f et g par leurs dérivées, puis on recalcule la limite.',
+      'Vérifie d\'abord la forme indéterminée : sinon, la règle donne un résultat faux.',
+    ],
+    cartes: [
+      { question: 'Que vaut $\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ : $\\dfrac{-1+2\\sin x\\cos x}{2x+\\cos x-x\\sin x} \\to \\dfrac{-1}{1} = -1$.' },
+      { question: 'Où est l\'erreur ? « Pour la règle de L\'Hospital, je dérive le quotient $\\dfrac{f}{g}$ avec la règle du quotient. »', reponse: 'On dérive f et g **séparément** : on calcule la limite de $\\dfrac{f\'}{g\'}$, pas celle de $\\left(\\dfrac{f}{g}\\right)\'$.' },
+      { question: 'Peut-on appliquer la règle à $\\dfrac{\\sqrt2-2\\cos x}{\\tan^2 x-1}$ en $\\dfrac{3\\pi}{4}$ ?', reponse: 'Non : le numérateur vaut $2\\sqrt2$, pas 0. Ce n\'est pas une forme indéterminée : $+\\infty$ à gauche, $-\\infty$ à droite.' },
+      { question: 'Quelles sont les conditions de la règle de L\'Hospital ?', reponse: 'Une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ ; $g\'(x) \\neq 0$ près de a ; la limite de $\\dfrac{f\'}{g\'}$ existe.' },
+    ],
     utilise: [
       { cible: '5e-6h/limites-et-asymptotes#regles-calcul', poids: 'indispensable', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas. Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
       { cible: '5e-6h/limites-et-asymptotes#limites-trigonometriques', poids: 'utile' },
@@ -29,19 +44,142 @@ export const sectionsAppliquer: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: '**Point en cours de rédaction.** Ici, tu vas calculer certaines limites difficiles grâce aux dérivées. La méthode s\'appelle la règle de L\'Hospital.',
+        text: 'Tu sais déjà lever certaines formes indéterminées ([[5e-6h/limites-et-asymptotes#regles-calcul|les règles de calcul des limites]]). Tu factorises, tu simplifies ou tu mets en évidence. Mais certaines limites résistent. Par exemple, $\\dfrac{x^2-4}{\\sin(\\pi x)}$ donne $\\dfrac{0}{0}$ en 2, et on ne sait pas factoriser le sinus. Les dérivées donnent alors une méthode simple : la **règle de L\'Hospital**.',
       },
-      // ⟨à rédiger (R3) : exploration 15 en intuition (f et g nulles en 3, leurs tangentes : près de 3, f ⁄ g ≈
-      //   rapport des pentes — justification par l'approximation affine du point 13 : f(x) ≈ f′(a)(x − a)) ;
-      //   théorème 6.22 avec TOUTES ses conditions (dérivables autour de a, g′ ≠ 0, lim f′⁄g′ existe dans ℝ̄) ;
-      //   exemples du manuel recalculés : (−x + sin²x) ⁄ (x² + x cos x) en 0 → −1 ; (−3 + tan⁴x) ⁄ (2 + tan²x) en
-      //   π⁄2 → +∞ ; variantes à gauche ⁄ à droite : (x³ + 2x) ⁄ (x⁴ + sin²x) → +∞ en 0⁺, −∞ en 0⁻, pas de limite en
-      //   0 ; en +∞ : (1 − cos(1⁄x)) ⁄ sin(1⁄x) → 0 ; remarque : inutile pour k ⁄ ±∞ ; `piege` « appliquer la règle
-      //   sans forme indéterminée » (exercice 22 j : numérateur 2√2 ≠ 0, ±∞ selon le côté) et « f′⁄g′ sans limite »
-      //   (22 f : x cos x ⁄ (x³ − 1) → 0 par le sandwich) ; exercice 22 a–i (calculs.py : √2⁄4 ; 4⁄π ; ±∞ ; 0 ; −2 ⁄
-      //   (6 + 3π) ; 0 ; 0 ; 1 ; 0) ; historique : règle trouvée par Jean Bernoulli (1667–1748), publiée par le
-      //   marquis de L'Hospital (1696) ; lien nommé vers [[5e-6h/limites-et-asymptotes#regles-calcul|les formes
-      //   indéterminées]].⟩
+      {
+        kind: 'intuition',
+        label: 'Pourquoi le quotient des pentes ?',
+        text: 'Prends deux fonctions f et g nulles en a, comme sur la figure. Près de a, chaque courbe se confond avec sa tangente (point 2). Comme $f(a) = 0$, la tangente à f a pour équation $y = f\'(a)\\,(x-a)$. Donc $f(x) \\approx f\'(a)\\,(x-a)$ et, de même, $g(x) \\approx g\'(a)\\,(x-a)$. Le facteur $(x-a)$ se simplifie : $\\dfrac{f(x)}{g(x)} \\approx \\dfrac{f\'(a)}{g\'(a)}$. Près de a, le quotient des fonctions vaut presque le quotient des pentes de leurs tangentes.',
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => 3 * (x - 3), tone: 'faint', xMin: 1.7, xMax: 4.6 },
+            { fn: (x) => 0.5 * (x - 3), tone: 'faint', xMin: 1.5, xMax: 4.5 },
+            { fn: (x) => 3 * (x - 3) + 0.5 * (x - 3) ** 2, tone: 'accent', xMin: 1.5, xMax: 4.5 },
+            { fn: (x) => 0.5 * (x - 3) + 0.15 * (x - 3) ** 3, tone: 'good', xMin: 1.5, xMax: 4.5 },
+          ],
+          xMin: 1.4,
+          xMax: 4.6,
+          xTicks: [3, 4],
+          fixedYRange: { min: -4, max: 6 },
+          points: [{ x: 3, y: 0, label: '', tone: 'bad' }],
+          textLabels: [
+            { x: 4.35, y: 5.6, text: 'f', tone: 'accent', anchor: 'start' },
+            { x: 4.4, y: 1.7, text: 'g', tone: 'good', anchor: 'start' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption: 'Les courbes de f (orange) et de g (vert) passent toutes les deux par $(3\\,;0)$. Leurs tangentes en 3, en gris, ont pour pentes 3 et $0{,}5$. Près de 3, $\\dfrac{f(x)}{g(x)}$ se rapproche de $\\dfrac{3}{0{,}5} = 6$.',
+        },
+      },
+      {
+        kind: 'definition',
+        label: 'Règle de L\'Hospital (admise)',
+        items: [
+          'Soit a un réel. Les fonctions f et g sont dérivables sur un intervalle ouvert autour de a, sauf peut-être en a.',
+          '**Si** $\\lim\\limits_{x \\to a} f(x) = \\lim\\limits_{x \\to a} g(x) = 0$, ou si $\\lim\\limits_{x \\to a} g(x) = +\\infty$ ou $-\\infty$ ;',
+          'si $g\'(x) \\neq 0$ sur cet intervalle, sauf peut-être en a ;',
+          'si $\\lim\\limits_{x \\to a} \\dfrac{f\'(x)}{g\'(x)}$ existe : un nombre réel, $+\\infty$ ou $-\\infty$ ;',
+          '**alors** $\\lim\\limits_{x \\to a} \\dfrac{f(x)}{g(x)} =$ $\\lim\\limits_{x \\to a} \\dfrac{f\'(x)}{g\'(x)}$.',
+        ],
+      },
+      {
+        kind: 'methode',
+        label: 'Appliquer la règle de L\'Hospital',
+        items: [
+          'Remplace x par a. Vérifie que tu obtiens bien $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : sinon, la règle ne s\'applique pas.',
+          'Dérive le numérateur et le dénominateur **séparément** : $f\'(x)$ et $g\'(x)$. Ne dérive jamais le quotient.',
+          'Calcule la limite de $\\dfrac{f\'(x)}{g\'(x)}$. Si c\'est encore une forme indéterminée, recommence.',
+          'Si le résultat dépend du côté, calcule la limite à gauche et la limite à droite.',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'forme 0 ⁄ 0 avec un sinus',
+        formula: 'Calcule $\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x}$.',
+        steps: [
+          { tag: 'vérifier la forme', text: '$-0+\\sin^2 0 = 0$ et $0^2+0 \\cdot \\cos 0 = 0$ : forme $\\dfrac{0}{0}$' },
+          { tag: 'dériver séparément', text: '$(-x+\\sin^2 x)\' = -1+2\\sin x\\cos x$ et $(x^2+x\\cos x)\' = 2x+\\cos x-x\\sin x$' },
+          { tag: 'limite du nouveau quotient', text: '$\\lim\\limits_{x \\to 0} \\dfrac{-1+2\\sin x\\cos x}{2x+\\cos x-x\\sin x}$ $= \\dfrac{-1+0}{0+1-0} = -1$' },
+        ],
+        result: { tag: 'conclusion', text: '$\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x} = -1$' },
+      },
+      {
+        kind: 'exemple',
+        badge: 'forme ∞ ⁄ ∞ avec la tangente',
+        formula: 'Calcule $\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{-3+\\tan^4 x}{2+\\tan^2 x}$.',
+        steps: [
+          { tag: 'vérifier la forme', text: 'quand $x \\to \\dfrac{\\pi}{2}$, $\\tan^2 x \\to +\\infty$ : forme $\\dfrac{+\\infty}{+\\infty}$' },
+          { tag: 'dériver séparément (règle de la chaîne)', text: '$(-3+\\tan^4 x)\' = \\dfrac{4\\tan^3 x}{\\cos^2 x}$ et $(2+\\tan^2 x)\' = \\dfrac{2\\tan x}{\\cos^2 x}$' },
+          { tag: 'simplifier, puis passer à la limite', text: '$\\dfrac{4\\tan^3 x}{\\cos^2 x} \\cdot \\dfrac{\\cos^2 x}{2\\tan x} = 2\\tan^2 x \\to +\\infty$' },
+        ],
+        result: { tag: 'conclusion', text: '$\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{-3+\\tan^4 x}{2+\\tan^2 x} = +\\infty$' },
+      },
+      {
+        kind: 'attention',
+        label: 'Utile seulement pour 0 ⁄ 0 et ∞ ⁄ ∞',
+        text: 'En pratique, on utilise la règle pour les formes $\\dfrac{0}{0}$ et $\\dfrac{\\infty}{\\infty}$. Elle est inutile pour un nombre divisé par l\'infini : $\\dfrac{k}{\\pm\\infty} = 0$ directement. Les formes $\\infty \\cdot 0$ et $\\infty-\\infty$ s\'écrivent d\'abord comme un quotient. Par exemple, $x^2\\tan x+\\dfrac{x^2}{\\cos x} = \\dfrac{x^2(\\sin x+1)}{\\cos x}$ donne $\\dfrac{0}{0}$ en $\\dfrac{3\\pi}{2}$.',
+      },
+      { kind: 'subheading', text: 'À gauche, à droite et en l\'infini' },
+      {
+        kind: 'para',
+        text: 'La règle vaut aussi pour une limite à gauche ($x \\to a^-$), à droite ($x \\to a^+$), en $+\\infty$ ou en $-\\infty$. On vérifie la forme de la même façon.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'deux côtés, deux limites',
+        formula: 'Calcule $\\lim\\limits_{x \\to 0} \\dfrac{x^3+2x}{x^4+\\sin^2 x}$, si elle existe.',
+        steps: [
+          { tag: 'vérifier la forme', text: 'le numérateur et le dénominateur valent 0 en 0 : forme $\\dfrac{0}{0}$' },
+          { tag: 'dériver séparément', text: '$\\dfrac{3x^2+2}{4x^3+2\\sin x\\cos x}$ : le numérateur tend vers 2, le dénominateur vers 0' },
+          { tag: 'à droite, x > 0', text: '$4x^3+2\\sin x\\cos x > 0$ : la limite vaut $\\dfrac{2}{0^+} = +\\infty$' },
+          { tag: 'à gauche, x < 0', text: '$4x^3+2\\sin x\\cos x < 0$ : la limite vaut $\\dfrac{2}{0^-} = -\\infty$' },
+        ],
+        result: { tag: 'conclusion', text: 'les deux côtés donnent des limites différentes : la limite en 0 n\'existe pas.' },
+      },
+      {
+        kind: 'exemple',
+        badge: 'limite en +∞ par la règle',
+        formula: 'Calcule $\\lim\\limits_{x \\to +\\infty} \\dfrac{1-\\cos\\frac{1}{x}}{\\sin\\frac{1}{x}}$.',
+        steps: [
+          { tag: 'vérifier la forme', text: '$\\dfrac{1}{x} \\to 0$, donc $1-\\cos\\dfrac{1}{x} \\to 0$ et $\\sin\\dfrac{1}{x} \\to 0$ : forme $\\dfrac{0}{0}$' },
+          { tag: 'dériver séparément (règle de la chaîne)', text: '$\\left(1-\\cos\\dfrac{1}{x}\\right)\' = -\\dfrac{1}{x^2}\\sin\\dfrac{1}{x}$ et $\\left(\\sin\\dfrac{1}{x}\\right)\' = -\\dfrac{1}{x^2}\\cos\\dfrac{1}{x}$' },
+          { tag: 'simplifier par −1⁄x²', text: '$\\dfrac{\\sin\\frac{1}{x}}{\\cos\\frac{1}{x}} = \\tan\\dfrac{1}{x} \\to \\tan 0 = 0$' },
+        ],
+        result: { tag: 'conclusion', text: '$\\lim\\limits_{x \\to +\\infty} \\dfrac{1-\\cos\\frac{1}{x}}{\\sin\\frac{1}{x}} = 0$' },
+      },
+      {
+        kind: 'piege',
+        label: 'Appliquer la règle sans forme indéterminée',
+        text: 'Compare $\\dfrac{\\sqrt2+2\\cos x}{\\tan^2 x-1}$ et $\\dfrac{\\sqrt2-2\\cos x}{\\tan^2 x-1}$ en $\\dfrac{3\\pi}{4}$. La première donne $\\dfrac{0}{0}$, et la règle donne la limite $\\dfrac{\\sqrt2}{4}$. Dans la seconde, le numérateur vaut $\\sqrt2+\\sqrt2 = 2\\sqrt2$, pas 0. Ce n\'est **pas** une forme indéterminée : un nombre est divisé par un dénominateur qui tend vers 0. La limite vaut $+\\infty$ à gauche et $-\\infty$ à droite. Ici, la règle donnerait $-\\dfrac{\\sqrt2}{4}$ : un résultat faux. Vérifie toujours la forme avant de dériver.',
+      },
+      {
+        kind: 'attention',
+        label: 'Quand f′ ⁄ g′ n\'a pas de limite',
+        text: 'La règle demande aussi que la limite de $\\dfrac{f\'}{g\'}$ existe. Sinon, elle ne dit rien : il faut une autre méthode. Par exemple, en $+\\infty$, $\\dfrac{x+\\sin x}{x}$ est une forme $\\dfrac{\\infty}{\\infty}$. Le quotient des dérivées, $1+\\cos x$, n\'a pas de limite. Pourtant, $\\dfrac{x+\\sin x}{x} = 1+\\dfrac{\\sin x}{x}$ tend vers 1, car $\\dfrac{\\sin x}{x}$ tend vers 0.',
+      },
+      {
+        kind: 'para',
+        text: 'Pour t\'entraîner, calcule ces limites s\'il y a lieu, avec la règle de L\'Hospital ou une autre méthode. La réponse suit chaque limite.',
+      },
+      {
+        kind: 'list',
+        items: [
+          '$\\lim\\limits_{x \\to 2} \\dfrac{x^2-4}{\\sin(\\pi x)}$ : $\\dfrac{4}{\\pi}$.',
+          '$\\lim\\limits_{x \\to 0} \\dfrac{2x}{\\sin^2 x}$ : $-\\infty$ à gauche, $+\\infty$ à droite, donc pas de limite.',
+          '$\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{\\sqrt{\\sin x}-1}{\\cos x}$ : 0.',
+          '$\\lim\\limits_{x \\to \\frac{\\pi}{4}} \\dfrac{2x+\\tan 2x}{3x+\\tan 2x}$ : 1.',
+          '$\\lim\\limits_{x \\to 0} \\dfrac{2x+x^{-2}}{4x+x^{-4}}$ : 0. Ici, multiplier d\'abord par $x^4$ est plus simple.',
+        ],
+      },
+      {
+        kind: 'historique',
+        titre: 'Une règle achetée : Jean Bernoulli et le marquis de L\'Hospital',
+        text: 'La règle porte le nom du marquis **Guillaume de L\'Hospital**, un noble français. En 1696, il publie le premier livre de calcul différentiel. Mais la règle a été trouvée par son professeur, le Suisse **Jean Bernoulli** (1667–1748). L\'Hospital le payait pour recevoir ses découvertes et pouvoir s\'en servir. Après la mort du marquis, Bernoulli a réclamé la règle comme la sienne. Des lettres retrouvées bien plus tard lui ont donné raison.',
+      },
       // ⟨atelier facultatif : aucun prévu (le chantier G peut en proposer un : « zoom sur f et g près de a »).⟩
       {
         kind: 'entrainement',
@@ -65,7 +203,22 @@ export const sectionsAppliquer: ChapterSection[] = [
     kicker: 'f(a + h) ≈ f(a) + h·f′(a) près de a ; zéros d\'une fonction : x₂ = x₁ − f(x₁) ⁄ f′(x₁), et on recommence',
     titreCourt: 'Approximation et Newton',
     partie: 'Limites, approximations et applications',
-    // ⟨à rédiger (R3) : `essentiel` (1 à 3 phrases), `enTroisPhrases` (exactement 3), 2 à 4 `cartes`.⟩
+    essentiel: [
+      'Près de a, la tangente remplace la courbe : $f(a+h) \\approx f(a)+f\'(a)\\,h$ pour h petit. L\'erreur commise est d\'autant plus petite que h est petit.',
+      'Méthode de Newton-Raphson : la tangente en $x_1$ coupe l\'axe des abscisses en $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$. On recommence depuis $x_2$.',
+      'En quelques étapes, on approche un zéro de f, bien plus vite que par dichotomie. Mais la méthode ne marche pas toujours : vérifie que les valeurs se stabilisent.',
+    ],
+    enTroisPhrases: [
+      'La tangente donne des valeurs approchées d\'une fonction juste à côté d\'un point connu.',
+      'Pour approcher un zéro, on suit la tangente jusqu\'à l\'axe, puis on recommence.',
+      'On calcule $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$ ; la méthode peut parfois tourner en rond.',
+    ],
+    cartes: [
+      { question: '$f(x) = -2x^3+7x^2-9$ : valeur approchée de $f(2{,}1)$ par la tangente en 2 ?', reponse: '$f(2) = 3$ et $f\'(2) = 4$ : $f(2{,}1) \\approx 3+4 \\cdot 0{,}1 = 3{,}4$ (vraie valeur : $3{,}348$).' },
+      { question: 'Près de 0, quelle approximation affine de $\\sqrt{1+x}$ ?', reponse: '$\\sqrt{1+x} \\approx 1+\\dfrac{x}{2}$.' },
+      { question: 'Où est l\'erreur ? « Newton-Raphson : $x_2 = x_1-\\dfrac{f\'(x_1)}{f(x_1)}$. »', reponse: 'La fraction est à l\'envers : $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$.' },
+      { question: '$f(x) = x^3-2x-5$ et $x_1 = 3$ : que vaut $x_2$ ?', reponse: '$f(3) = 16$ et $f\'(3) = 25$ : $x_2 = 3-\\dfrac{16}{25} = 2{,}36$.' },
+    ],
     utilise: [
       { cible: '5e-6h/continuite#valeurs-intermediaires', poids: 'utile' },
     ],
@@ -85,7 +238,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         formula: 'Estime $1{,}02^3$ sans calculatrice, à l\'aide de la tangente à $f(x) = x^3$ en $a = 1$.',
         steps: [
           { tag: 'valeur et pente en a = 1', text: '$f(1) = 1$ ; $f\'(x) = 3x^2 \\implies f\'(1) = 3$' },
-          { tag: 'approximation avec h = 0,02', text: '$f(1{,}02) \\approx f(1) + f\'(1) \\cdot 0{,}02 = 1 + 0{,}06 = 1{,}06$' },
+          { tag: 'approximation avec h = 0,02', text: '$f(1{,}02) \\approx f(1) + f\'(1) \\cdot 0{,}02$ $= 1 + 0{,}06 = 1{,}06$' },
         ],
         result: {
           tag: 'contrôle',
@@ -105,10 +258,34 @@ export const sectionsAppliquer: ChapterSection[] = [
         caption:
           'Choisis $\\sqrt{x}$ en 4, $x^5$ en 1 ou $\\dfrac{1}{x}$ en 1, puis fais varier h. Le segment rouge est l\'erreur commise entre $f(a+h)$ et $f(a)+f\'(a)\\,h$. Le tableau montre que $\\dfrac{\\text{erreur}}{h^2}$ se stabilise quand h devient petit. Diviser h par 10 divise l\'erreur par environ 100.',
       },
-      // ⟨à rédiger (R3) : exercice 19 (partiellement résolu) — −2x³ + 7x² − 9 près de (2 ; 3) : tangente y − 3 = 4(x
-      //   − 2), f(2,1) ≈ 3,4 (vraie valeur 3,348), f(1,99) ≈ 2,96 (2,9595) ; b. √(x + 3) en 1,01 et 0,99 (2,0025 ;
-      //   1,9975) ; 1 ⁄ (x² + 1) en 3,01 et 2,99 (0,0994 ; 0,1006) ; c. près de 0 : (1 + x)⁴ ≈ 1 + 4x, √(1 + x) ≈ 1
-      //   + x⁄2, 1 ⁄ (1 + x) ≈ 1 − x, sin x ≈ x, erreurs en 0,03 (≈ 0,0055 ; 0,00011 ; 0,00087 ; 0,0000045).⟩
+      {
+        kind: 'exemple',
+        badge: 'tangente qui estime f(2,1) et f(1,99)',
+        formula: 'Soit $f(x) = -2x^3+7x^2-9$. Estime $f(2{,}1)$ et $f(1{,}99)$ à l\'aide de la tangente au point $(2\\,;3)$.',
+        steps: [
+          { tag: 'valeur et pente en a = 2', text: '$f(2) = -16+28-9 = 3$ ; $f\'(x) = -6x^2+14x$, donc $f\'(2) = -24+28 = 4$' },
+          { tag: 'tangente', text: '$y-3 = 4(x-2)$, soit $y = 4x-5$' },
+          { tag: 'h = 0,1, puis h = −0,01', text: '$f(2{,}1) \\approx 3+4 \\cdot 0{,}1 = 3{,}4$ ; $f(1{,}99) \\approx 3+4 \\cdot (-0{,}01) = 2{,}96$' },
+        ],
+        result: {
+          tag: 'contrôle à la calculatrice',
+          text: 'les vraies valeurs sont $3{,}348$ et $2{,}9595$. Les erreurs valent $0{,}052$ et $0{,}0005$ : avec h dix fois plus petit, l\'erreur est environ cent fois plus petite.',
+        },
+      },
+      {
+        kind: 'para',
+        text: 'Avec $a = 0$, la formule donne des valeurs approchées très utiles. Par exemple, $(1+x)^4$ vaut 1 en 0, et sa dérivée $4(1+x)^3$ vaut 4 en 0. Donc $(1+x)^4 \\approx 1+4x$ quand x est proche de 0. Le tableau donne aussi l\'erreur commise pour $x = 0{,}03$.',
+      },
+      {
+        kind: 'featureTable',
+        headers: ['Fonction', 'Près de 0', 'Erreur pour x = 0,03'],
+        rows: [
+          ['$(1+x)^4$', '$\\approx 1+4x$', '$\\approx 0{,}0055$'],
+          ['$\\sqrt{1+x}$', '$\\approx 1+\\dfrac{x}{2}$', '$\\approx 0{,}000\\,11$'],
+          ['$\\dfrac{1}{1+x}$', '$\\approx 1-x$', '$\\approx 0{,}000\\,87$'],
+          ['$\\sin x$ (x en radians)', '$\\approx x$', '$\\approx 0{,}000\\,004\\,5$'],
+        ],
+      },
       // (copié de la 5e (4h), point 2 « tangentes », blocs 21)
       {
         kind: 'entrainement',
@@ -122,13 +299,101 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 95. Approximation affine »',
       },
-      // ⟨à rédiger (R3) : `subheading` « Approcher un zéro : la méthode de Newton-Raphson » — exercice 20 : figure
-      //   64 refaite (tangente en A(x₁ ; f(x₁)), elle coupe l'axe en x₂, puis B…) ; formule x₂ = x₁ − f(x₁) ⁄ f′(x₁)
-      //   DÉMONTRÉE à partir de l'équation de la tangente (le manuel écrit f′(x₁) ⁄ f(x₁) : ERREUR) ; tableau de x³
-      //   − 2x − 5 depuis 3 : 2,36 ; 2,12719678 ; 2,09513604 ; 2,09455167 ; 2,09455148 → 2,0945 ; mise en garde (la
-      //   suite ne converge pas toujours : tangente qui revient en x₁) ; comparaison avec la dichotomie (lien nommé
-      //   vers [[5e-6h/continuite#valeurs-intermediaires|Bolzano et la dichotomie]]) ; exercice 20 b (1,32472 ;
-      //   −0,32219 ; 0,73909) ; calculatrice Casio Graph Math+ (Ans).⟩
+      { kind: 'subheading', text: 'Approcher un zéro : la méthode de Newton-Raphson' },
+      {
+        kind: 'para',
+        text: 'Tu sais encadrer un zéro par dichotomie ([[5e-6h/continuite#valeurs-intermediaires|Bolzano et la dichotomie]]). Chaque étape divise l\'intervalle par 2 : c\'est sûr, mais lent. La tangente permet d\'aller beaucoup plus vite.',
+      },
+      {
+        kind: 'intuition',
+        label: 'L\'idée : suivre la tangente jusqu\'à l\'axe',
+        text: 'Pars d\'un nombre $x_1$ proche du zéro cherché. Près du point $A(x_1\\,;f(x_1))$, la courbe se confond avec sa tangente. Cette tangente coupe l\'axe des abscisses en un nombre $x_2$, plus proche du zéro. On recommence au point $B(x_2\\,;f(x_2))$ : on obtient $x_3$, et ainsi de suite.',
+      },
+      {
+        kind: 'illustration',
+        illustration: {
+          kind: 'curvePlot',
+          curves: [
+            { fn: (x) => 16 + 25 * (x - 3), tone: 'good', xMin: 2.2, xMax: 3.08 },
+            { fn: (x) => 3.424256 + 14.7088 * (x - 2.36), tone: 'faint', xMin: 1.95, xMax: 2.5 },
+            { fn: (x) => x ** 3 - 2 * x - 5, tone: 'accent', xMin: 1.8, xMax: 3.1 },
+          ],
+          xMin: 1.75,
+          xMax: 3.15,
+          xTicks: [2.127, 2.36, 3],
+          xTickLabels: { 2.127: 'x₃', 2.36: 'x₂', 3: 'x₁' },
+          yTicks: [5, 10, 15],
+          fixedYRange: { min: -4, max: 18 },
+          axisOfSymmetry: { x: 2.36, label: '' },
+          points: [
+            { x: 3, y: 16, label: 'A', tone: 'good', labelPos: 'left' },
+            { x: 2.36, y: 3.424256, label: 'B', tone: 'good', labelPos: 'left' },
+            { x: 2.0946, y: 0, label: 'zéro', tone: 'bad', labelPos: 'above' },
+          ],
+          xAxisLabel: 'x',
+          yAxisLabel: 'y',
+          caption: 'La courbe de $f(x) = x^3-2x-5$. La tangente en A (verte) coupe l\'axe en $x_2 = 2{,}36$. La tangente en B (grise) coupe l\'axe en $x_3 \\approx 2{,}127$, déjà proche du zéro, environ $2{,}0946$.',
+        },
+      },
+      {
+        kind: 'exempleLibre',
+        label: 'Démonstration — la formule de Newton-Raphson, à partir de l’équation de la tangente',
+        blocks: [
+          { kind: 'para', text: 'La tangente au point $A(x_1\\,;f(x_1))$ a pour équation $y = f(x_1)+f\'(x_1)\\,(x-x_1)$ (point 2).' },
+          { kind: 'para', text: 'Elle coupe l\'axe des abscisses là où $y = 0$. On suppose $f\'(x_1) \\neq 0$. Sinon, la tangente est horizontale et ne coupe pas l\'axe.' },
+          { kind: 'para', text: 'On résout $0 = f(x_1)+f\'(x_1)\\,(x-x_1)$. On divise par $f\'(x_1)$ : $x-x_1 = -\\dfrac{f(x_1)}{f\'(x_1)}$.' },
+          { kind: 'para', text: 'Donc $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$. De la même façon, $x_3 = x_2-\\dfrac{f(x_2)}{f\'(x_2)}$, et ainsi de suite.' },
+        ],
+      },
+      {
+        kind: 'methode',
+        label: 'Méthode de Newton-Raphson',
+        items: [
+          'Vérifie qu\'un zéro existe : f est continue et change de signe sur un intervalle. Choisis $x_1$ dans cet intervalle.',
+          'Calcule $f\'(x)$, puis $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$.',
+          'Recommence avec la même formule : $x_3$, $x_4$…',
+          'Arrête-toi quand deux valeurs qui se suivent ont les mêmes décimales, autant que la précision demandée.',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'Newton-Raphson, quatre décimales',
+        formula: 'Détermine, avec 4 décimales exactes, le zéro de $f(x) = x^3-2x-5$ situé dans $[2\\,;3]$.',
+        steps: [
+          { tag: 'un zéro existe', text: '$f(2) = -1 < 0$ et $f(3) = 16 > 0$ ; f est continue : un zéro se trouve dans $[2\\,;3]$ (Bolzano)' },
+          { tag: 'dérivée et départ', text: '$f\'(x) = 3x^2-2$ ; on part de $x_1 = 3$' },
+          { tag: 'première étape', text: '$x_2 = 3-\\dfrac{f(3)}{f\'(3)} = 3-\\dfrac{16}{25} = 2{,}36$' },
+          { tag: 'étapes suivantes', text: '$x_3 \\approx 2{,}127\\,196\\,78$ ; $x_4 \\approx 2{,}095\\,136\\,04$ ; $x_5 \\approx 2{,}094\\,551\\,67$ ; $x_6 \\approx 2{,}094\\,551\\,48$' },
+        ],
+        result: {
+          tag: 'conclusion',
+          text: '$x_5$ et $x_6$ ont les mêmes quatre premières décimales : le zéro vaut $2{,}0945$, avec 4 décimales exactes. Partie de $[2\\,;3]$, la dichotomie demande environ 14 étapes pour cette précision.',
+        },
+      },
+      {
+        kind: 'astuce',
+        label: 'À la calculatrice (Casio Graph Math+)',
+        text: 'Tape 3, puis EXE. Tape ensuite la formule avec la touche Ans à la place de $x_1$ : $\\text{Ans}-\\dfrac{\\text{Ans}^3-2\\,\\text{Ans}-5}{3\\,\\text{Ans}^2-2}$. Chaque appui sur EXE donne la valeur suivante : $2{,}36$, puis $2{,}127\\,196\\,78$… Pour une fonction trigonométrique, règle d\'abord la calculatrice en mode Radian.',
+      },
+      {
+        kind: 'piege',
+        label: 'La méthode ne marche pas toujours',
+        text: 'Si une tangente est presque horizontale, $x_2$ part très loin. La suite peut aussi tourner en rond. Par exemple, prends $f(x) = x^3-2x+2$ et $x_1 = 0$. On trouve $x_2 = 0-\\dfrac{2}{-2} = 1$, puis $x_3 = 1-\\dfrac{1}{1} = 0$ : on revient au départ, sans fin. Vérifie toujours que les valeurs se stabilisent. Sinon, change de point de départ ou reviens à la dichotomie.',
+      },
+      {
+        kind: 'para',
+        text: 'Pour t\'entraîner, avec la calculatrice. La réponse suit chaque question.',
+      },
+      {
+        kind: 'list',
+        items: [
+          'Estime $\\sqrt{4{,}01}$ et $\\sqrt{3{,}99}$ avec la tangente à $\\sqrt{x+3}$ en 1 : $2{,}0025$ et $1{,}9975$.',
+          'Estime $\\dfrac{1}{x^2+1}$ en $3{,}01$ et en $2{,}99$ avec la tangente en 3 : $0{,}0994$ et $0{,}1006$.',
+          'Zéro de $x^3-x-1$ dans $[1\\,;2]$, arrondi à $10^{-5}$ : $1{,}324\\,72$.',
+          'Zéro de $x^3+3x+1$ dans $[-1\\,;0]$, arrondi à $10^{-5}$ : $-0{,}322\\,19$.',
+          'Zéro de $x-\\cos x$ dans $[0\\,;1]$, en radians, arrondi à $10^{-5}$ : $0{,}739\\,09$.',
+        ],
+      },
       {
         kind: 'atelier',
         tag: 'newton-raphson-widget',
@@ -158,10 +423,8 @@ export const sectionsAppliquer: ChapterSection[] = [
     kicker: 'une seule variable, son domaine réaliste, dérivée nulle, nature par le tableau de signes ; distance et temps minimaux',
     titreCourt: 'Optimisation',
     partie: 'Limites, approximations et applications',
-    // ⟨à revoir (R3) : `essentiel`, `enTroisPhrases` et `cartes` copiés du point 8 de la 4h ; les ajuster au contenu
-    //   de CE point (ajouts du manuel 6h, blocs déplacés).⟩
     essentiel: [
-      'Grâce à la contrainte, exprime la grandeur à optimiser en fonction d\'**une** seule variable, sur son domaine réaliste. Résous ensuite « dérivée = 0 ».',
+      'Grâce à la contrainte, exprime la grandeur à optimiser en fonction d\'**une** seule variable, sur son domaine réaliste. Cette variable peut être une longueur ou un angle. Résous ensuite « dérivée = 0 ».',
       'Confirme la nature de l\'optimum par le tableau de signes de la dérivée. Il faut + puis − pour un maximum, − puis + pour un minimum : ne le suppose jamais.',
       'Pour une distance, on minimise $AM^2$ : même point optimal, et pas de racine à dériver. Si le zéro de la dérivée sort du domaine, l\'optimum est à une borne.',
     ],
@@ -174,7 +437,7 @@ export const sectionsAppliquer: ChapterSection[] = [
       { question: 'Rectangle de périmètre 40 m : quelle aire maximale ?', reponse: '$A(x) = x(20-x)$, maximale en $x = 10$ : un carré de 100 m².' },
       { question: 'Où est l\'erreur ? « L\'aire vaut $A = xy$ : je la dérive par rapport à x. »', reponse: 'Il faut d\'abord éliminer une variable avec la contrainte ($y = 20-x$), **avant** de dériver.' },
       { question: 'Boîte du carton de 30 cm : $V\'(x) = (30-2x)(30-6x)$. Quelle racine garder ?', reponse: '$x = 5$ : la racine $x = 15$ sort du domaine $]0\\,;15[$.' },
-      { question: 'Pourquoi minimiser $AM^2$ plutôt que AM ?', reponse: 'Le point optimal est le même, et il n\'y a plus de racine à dériver.' },
+      { question: 'Gouttière : $A\'(\\alpha) = 144(2\\cos\\alpha-1)(\\cos\\alpha+1)$ sur $\\left]0\\,;\\dfrac{\\pi}{2}\\right]$. Quel angle donne l\'aire maximale ?', reponse: '$\\alpha = \\dfrac{\\pi}{3}$, soit $60^\\circ$ : $A\'$ y passe de + à −. L\'aire vaut alors $108\\sqrt3 \\approx 187$ cm².' },
     ],
     blocks: [
       // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
@@ -233,9 +496,9 @@ export const sectionsAppliquer: ChapterSection[] = [
           { tag: 'contrainte — x = largeur imprimée, y = hauteur imprimée (en dm)', text: '$x \\cdot y = 32 \\iff y = \\dfrac{32}{x}$, avec $x > 0$' },
           {
             tag: 'surface totale en fonction de x seul — dimensions de l\'affiche : x+2 et y+4',
-            text: '$S(x) = (x+2)\\left(\\dfrac{32}{x}+4\\right) = 4x + \\dfrac{64}{x} + 40$',
+            text: '$S(x) = (x+2)\\left(\\dfrac{32}{x}+4\\right)$ $= 4x + \\dfrac{64}{x} + 40$',
           },
-          { tag: 'dériver et résoudre S\'(x)=0', text: '$S\'(x) = 4 - \\dfrac{64}{x^2} = 0 \\iff x^2 = 16 \\iff x = 4$ (on rejette $x = -4$)' },
+          { tag: 'dériver et résoudre S\'(x)=0', text: '$S\'(x) = 4 - \\dfrac{64}{x^2} = 0$ $\\iff x^2 = 16 \\iff x = 4$ (on rejette $x = -4$)' },
           { tag: 'nature — tableau de signes de S\'', text: '$S\'(x) < 0$ pour $0 < x < 4$ et $S\'(x) > 0$ pour $x > 4$ ⟹ minimum en $x = 4$' },
         ],
         result: {
@@ -253,7 +516,7 @@ export const sectionsAppliquer: ChapterSection[] = [
           { tag: 'volume en fonction de x seul', text: '$V(x) = x(30-2x)^2$' },
           {
             tag: "dériver (règle du produit) et résoudre V'(x) = 0",
-            text: "$V'(x) = (30-2x)^2 + x \\cdot 2(30-2x)(-2) = (30-2x)(30-6x)$ : $V'(x) = 0 \\iff x = 15$ (hors du domaine) ou $x = 5$",
+            text: "$V'(x) = (30-2x)^2$ $+ x \\cdot 2(30-2x)(-2)$ $= (30-2x)(30-6x)$ : $V'(x) = 0 \\iff x = 15$ (hors du domaine) ou $x = 5$",
           },
           { tag: "nature — tableau de signes de V'", text: "$V' > 0$ sur $]0\\,;5[$ et $V' < 0$ sur $]5\\,;15[$ : maximum en $x = 5$" },
         ],
@@ -324,11 +587,18 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 96. Optimisation géométrique »',
       },
-      // ⟨à rédiger (R3) : UN ou DEUX exemples du manuel au plus (le point ne doit pas dépasser 12 minutes) — au
-      //   choix : exercice 30 (gouttière : A(α) = 144 sin α (1 + cos α), α = 60°, A = 108√3 ≈ 187,06 cm²), exercice
-      //   45 (pyramide autour d'une boîte 10 × 10 × 8 : x = 15 cm, h = 24 cm, V = 1 800 cm³), exercice 46 b
-      //   (cylindre dans un cône h = 24, R = 8 : rayon 16⁄3, hauteur 8, V = 2 048π⁄9) ; les autres en liste « Pour
-      //   t'entraîner ».⟩
+      {
+        kind: 'exemple',
+        badge: 'gouttière — angle qui maximise la section',
+        formula: 'Pour faire une gouttière, on plie une feuille de zinc large de 36 cm en trois bandes de 12 cm. Les deux bords sont relevés du même angle α par rapport au prolongement du fond. Quel angle rend l\'aire de la section maximale ?',
+        steps: [
+          { tag: 'la section est un trapèze', text: 'hauteur $12\\sin\\alpha$ ; petite base 12 ; grande base $12+2 \\cdot 12\\cos\\alpha$, avec $\\alpha \\in \\left]0\\,;\\dfrac{\\pi}{2}\\right]$' },
+          { tag: 'aire en fonction de α seul', text: '$A(\\alpha) = \\dfrac{12+12+24\\cos\\alpha}{2} \\cdot 12\\sin\\alpha$ $= 144\\sin\\alpha\\,(1+\\cos\\alpha)$' },
+          { tag: 'dériver (règle du produit), puis factoriser', text: '$A\'(\\alpha) = 144(\\cos\\alpha+\\cos^2\\alpha-\\sin^2\\alpha)$ $= 144(2\\cos^2\\alpha+\\cos\\alpha-1)$ $= 144(2\\cos\\alpha-1)(\\cos\\alpha+1)$' },
+          { tag: 'nature — tableau de signes de A′', text: '$\\cos\\alpha+1 > 0$ ; $2\\cos\\alpha-1$ s\'annule en $\\alpha = \\dfrac{\\pi}{3}$, positif avant, négatif après : maximum' },
+        ],
+        result: { tag: 'conclusion', text: '$\\alpha = \\dfrac{\\pi}{3}$, soit $60^\\circ$ : aire maximale $A = 144 \\cdot \\dfrac{\\sqrt3}{2} \\cdot \\dfrac{3}{2} = 108\\sqrt3 \\approx 187{,}06$ cm²' },
+      },
       // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 13, 14)
       {
         kind: 'methode',
@@ -370,8 +640,22 @@ export const sectionsAppliquer: ChapterSection[] = [
           caption: 'La courbe de $f(x) = \\sqrt{x}$ et le segment [AM], le plus court entre A et la courbe.',
         },
       },
-      // ⟨à rédiger (R3) : exercice 37 (station d'épuration : L(x) = √(16 + x²) + √(4 + (6 − x)²), minimum en x = 4,
-      //   L = 6√2 ≈ 8,49 km) ou exercice 38 (désert : rejoindre la piste à 15 − 20⁄√3 ≈ 3,45 km de la ville).⟩
+      {
+        kind: 'exemple',
+        badge: 'station d’épuration — tuyaux les plus courts',
+        formula: 'Deux usines A et B sont à 4 km et à 2 km d\'une route droite. Leurs pieds sur la route sont distants de 6 km. On construit une station d\'épuration S au bord de la route, reliée à chaque usine par un tuyau droit. Où placer S pour que la longueur totale des tuyaux soit minimale ?',
+        steps: [
+          { tag: 'longueur en fonction de x — x = distance de S au pied de A (en km)', text: '$L(x) = \\sqrt{16+x^2}+\\sqrt{4+(6-x)^2}$, avec $x \\in [0\\,;6]$' },
+          { tag: 'dériver — (√u)′ = u′ ⁄ (2√u)', text: '$L\'(x) = \\dfrac{x}{\\sqrt{16+x^2}}-\\dfrac{6-x}{\\sqrt{4+(6-x)^2}}$' },
+          { tag: 'résoudre L′(x) = 0', text: '$x\\sqrt{4+(6-x)^2} = (6-x)\\sqrt{16+x^2}$ ; au carré : $4x^2 = 16(6-x)^2$ ; les deux côtés sont positifs, donc $2x = 4(6-x)$ et $x = 4$' },
+          { tag: 'nature et bornes', text: '$L\'(0) < 0$ et $L\'(6) > 0$ : L décroît, puis croît ; minimum en $x = 4$. Aux bornes, $L(0) \\approx 10{,}32$ et $L(6) \\approx 9{,}21$' },
+        ],
+        result: { tag: 'conclusion', text: 'S à 4 km du pied de A : $L(4) = \\sqrt{32}+\\sqrt8 = 6\\sqrt2 \\approx 8{,}49$ km. Les deux tuyaux font alors le même angle avec la route.' },
+      },
+      {
+        kind: 'para',
+        text: 'Pour t\'entraîner : une boîte de $10 \\times 10 \\times 8$ cm entre dans une pyramide à base carrée de côté x. Le volume de la pyramide est minimal pour $x = 15$ cm : sa hauteur vaut 24 cm et son volume 1 800 cm³. Autre défi : on place un cylindre dans un cône de hauteur 24 cm et de rayon 8 cm. Son volume est maximal pour un rayon de $\\dfrac{16}{3}$ cm et une hauteur de 8 cm.',
+      },
       // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 15)
       {
         kind: 'entrainement',
@@ -397,12 +681,10 @@ export const sectionsAppliquer: ChapterSection[] = [
     kicker: 'coût marginal ≈ C′(q) ; bénéfice maximal ⟺ Rm = Cm ; coût moyen minimal ⟺ Cm = coût moyen',
     titreCourt: 'Économie',
     partie: 'Limites, approximations et applications',
-    // ⟨à revoir (R3) : `essentiel`, `enTroisPhrases` et `cartes` copiés du point 9 de la 4h ; les ajuster au contenu
-    //   de CE point (ajouts du manuel 6h, blocs déplacés).⟩
     essentiel: [
       'Le coût marginal $C\'(q)$ est proche du coût de l\'unité suivante, $C(q+1)-C(q)$, sans lui être égal. On compare les deux par un écart en % de $C\'(q)$.',
       'Bénéfice maximal : $B\'(x) = 0$, avec B′ qui passe de + à −. Cela revient à $R\'(x) = C\'(x)$ (recette marginale = coût marginal).',
-      'Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est minimal quand $C\'(q) = C_M(q)$. La dichotomie approche la solution en coupant l\'intervalle en deux à chaque étape.',
+      'Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est minimal quand $C\'(q) = C_M(q)$. La dichotomie ou la méthode de Newton-Raphson approchent la solution de cette équation.',
     ],
     enTroisPhrases: [
       'On applique les dérivées aux coûts, aux recettes et aux bénéfices.',
@@ -412,7 +694,7 @@ export const sectionsAppliquer: ChapterSection[] = [
     cartes: [
       { question: '$C(q) = q^2+4q+100$ : que valent $C\'(10)$ et $C(11)-C(10)$ ?', reponse: '24 € et 25 € : écart $\\approx 4{,}2\\,\\%$ de $C\'(10)$.' },
       { question: 'Où est l\'erreur ? « $R\'(x) = 0$ donne la quantité qui maximise le bénéfice. »', reponse: '$R\'(x) = 0$ maximise la recette seule ; le bénéfice demande $R\'(x) = C\'(x)$.' },
-      { question: 'Où le coût marginal est-il minimal ?', reponse: 'Là où $C\'\'(q) = 0$, avec C″ qui passe de − à +.' },
+      { question: 'Bougies : $C(q) = -0{,}01q^2+2{,}5q+60$. Que valent $C(101)-C(100)$ et $C\'(100)$ ?', reponse: '$0{,}49$ € et $0{,}50$ € : la dérivée est une très bonne valeur approchée du coût de la bougie suivante.' },
       { question: 'Dichotomie partie d\'un intervalle de largeur 1 : largeur après 4 étapes ?', reponse: '$\\dfrac{1}{16} = 0{,}0625$ : le milieu est à moins de $0{,}04$ de la racine.' },
     ],
     utilise: [
@@ -447,13 +729,39 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'rappel',
         label: 'Rappel — écart en pourcentage',
         items: [
-          'Pour comparer les deux estimations, on calcule l\'écart en pourcentage de la dérivée : $\\text{écart} = \\dfrac{|C(q+1) - C(q) - C\'(q)|}{|C\'(q)|} \\times 100\\,\\%$. Selon la fonction de coût et la quantité q, il peut être de quelques pour cent ou bien plus grand. La dérivée ne donne qu\'une valeur approchée du coût de l\'unité suivante.',
+          'Pour comparer les deux estimations, on calcule l\'écart en pourcentage de la dérivée : $\\text{écart} =$ $\\dfrac{|C(q+1) - C(q) - C\'(q)|}{|C\'(q)|}$ $\\times 100\\,\\%$. Selon la fonction de coût et la quantité q, il peut être de quelques pour cent ou bien plus grand. La dérivée ne donne qu\'une valeur approchée du coût de l\'unité suivante.',
         ],
       },
-      // ⟨à rédiger (R3) : exercice 27 (bougies : C_T(q) = −0,01q² + 2,5q + 60 ; coût moyen des 100 premières 2,10 €
-      //   ; C_m(100) = C_T(101) − C_T(100) = 0,49 € ; C_T′(100) = 0,50 € ; note du manuel sur les fonctions de coût
-      //   traitées comme continues) ; exercice 31 (C_T(q) = 0,05q³ − q² + 11q + 2 450 : C_m(50) = 292,55 €, C_T′(50)
-      //   = 286 €, écart ≈ 2,24 % ; coût moyen minimal en q ≈ 32,79 t où coût marginal = coût moyen ≈ 106,69 €).⟩
+      {
+        kind: 'exemple',
+        badge: 'bougies — coût moyen et coût de la bougie suivante',
+        formula: 'Un artisan fabrique q bougies par jour, avec $q \\leq 125$. Ses coûts fixes valent 60 € ; ses coûts variables valent $2{,}5q-0{,}01q^2$ €. Calcule le coût moyen des 100 premières bougies. Calcule ensuite le coût de la 101ᵉ bougie de deux façons.',
+        steps: [
+          { tag: 'coût total', text: '$C(q) = -0{,}01q^2+2{,}5q+60$' },
+          { tag: 'coût moyen pour q = 100', text: '$C(100) = -100+250+60 = 210$ € ; $\\dfrac{210}{100} = 2{,}10$ € par bougie' },
+          { tag: 'coût de la 101ᵉ bougie', text: '$C(101) = -102{,}01+252{,}5+60 = 210{,}49$ € ; $C(101)-C(100) = 0{,}49$ €' },
+          { tag: 'par la dérivée', text: '$C\'(q) = -0{,}02q+2{,}5$, donc $C\'(100) = 0{,}50$ €' },
+        ],
+        result: {
+          tag: 'conclusion',
+          text: 'la dérivée donne une très bonne valeur approchée du coût de la bougie suivante : $0{,}50$ € au lieu de $0{,}49$ €. On traite q comme un nombre réel, alors qu\'on fabrique des bougies entières : c\'est le modèle qui le permet.',
+        },
+      },
+      {
+        kind: 'exemple',
+        badge: 'tonne suivante, puis coût moyen minimal par Newton-Raphson',
+        formula: 'Le coût total de production de q tonnes vaut $C(q) = 0{,}05q^3-q^2+11q+2\\,450$ €, avec $q \\leq 80$. Compare $C(51)-C(50)$ et $C\'(50)$. Trouve ensuite la production qui rend le coût moyen minimal.',
+        steps: [
+          { tag: 'coût de la 51ᵉ tonne, de deux façons', text: '$C(51)-C(50) = 292{,}55$ € ; $C\'(q) = 0{,}15q^2-2q+11$, donc $C\'(50) = 286$ €' },
+          { tag: 'écart, en % de la dérivée', text: '$\\dfrac{292{,}55-286}{286} \\times 100 \\approx 2{,}29\\,\\%$' },
+          { tag: 'coût moyen et sa dérivée', text: '$C_M(q) = 0{,}05q^2-q+11+\\dfrac{2\\,450}{q}$ ; $C_M\'(q) = 0{,}1q-1-\\dfrac{2\\,450}{q^2}$' },
+          { tag: 'C_M′(q) = 0 — on multiplie par q²', text: '$0{,}1q^3-q^2-2\\,450 = 0$. Par Newton-Raphson depuis $q_1 = 30$ : $q_2 \\approx 33{,}10$ ; $q_3 \\approx 32{,}79$ ; $q_4 \\approx 32{,}79$' },
+        ],
+        result: {
+          tag: 'conclusion',
+          text: '$0{,}1q^3-q^2-2\\,450$ passe de − à +, comme $C_M\'$ : le coût moyen est minimal pour $q \\approx 32{,}79$ tonnes. Il vaut alors environ $106{,}69$ € par tonne, comme le coût marginal $C\'(q)$.',
+        },
+      },
       // (copié de la 5e (4h), point 9 « contexte-economique », blocs 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
       {
         kind: 'rappel',
@@ -467,9 +775,9 @@ export const sectionsAppliquer: ChapterSection[] = [
         badge: 'bénéfice maximal, vérification Rm=Cm',
         formula: 'Prix $p(x) = 50-x$ (€, décroissant avec la quantité), coût $C(x) = x^2+10x+20$. Détermine la quantité qui maximise le bénéfice.',
         steps: [
-          { tag: 'recette', text: '$R(x) = x \\cdot p(x) = x(50-x) = 50x - x^2$' },
-          { tag: 'bénéfice B(x)=R(x)−C(x)', text: '$B(x) = (50x-x^2) - (x^2+10x+20) = -2x^2 + 40x - 20$' },
-          { tag: 'dériver et résoudre B\'(x)=0', text: '$B\'(x) = -4x + 40 = 0 \\iff x = 10$ ; B\' passe de + à − en 10 : bien un maximum' },
+          { tag: 'recette', text: '$R(x) = x \\cdot p(x) = x(50-x)$ $= 50x - x^2$' },
+          { tag: 'bénéfice B(x)=R(x)−C(x)', text: '$B(x) = (50x-x^2) - (x^2+10x+20)$ $= -2x^2 + 40x - 20$' },
+          { tag: 'dériver et résoudre B\'(x)=0', text: '$B\'(x) = -4x + 40 = 0$ $\\iff x = 10$ ; B\' passe de + à − en 10 : bien un maximum' },
         ],
         result: {
           tag: 'vérification par égalité des marginales',
@@ -555,14 +863,14 @@ export const sectionsAppliquer: ChapterSection[] = [
           { tag: 'condition — coût marginal = coût moyen', text: '$C_M\'(q) = 0 \\iff q\\,C\'(q) - C(q) = 0$' },
           {
             tag: 'équation réduite',
-            text: '$q(3q^2-12q+20) - (q^3-6q^2+20q+50) = 2q^3 - 6q^2 - 50 = 0$ : aucune racine évidente',
+            text: '$q(3q^2-12q+20)$ $-\\,(q^3-6q^2+20q+50)$ $= 2q^3 - 6q^2 - 50 = 0$ : aucune racine évidente',
           },
           { tag: 'intervalle de départ', text: '$P(q) = 2q^3 - 6q^2 - 50$ : $P(4) = -18 < 0$ et $P(5) = 50 > 0$ ⟹ racine dans $[4\\,;5]$' },
           {
             tag: 'quatre étapes de dichotomie',
             text:
-              '$P(4{,}5) \\approx 10{,}75 > 0 \\to [4\\,;4{,}5]$ ; $P(4{,}25) \\approx -4{,}84 < 0 \\to [4{,}25\\,;4{,}5]$ ; ' +
-              '$P(4{,}375) \\approx 2{,}64 > 0 \\to [4{,}25\\,;4{,}375]$ ; $P(4{,}3125) \\approx -1{,}18 < 0 \\to [4{,}3125\\,;4{,}375]$',
+              '$P(4{,}5) \\approx 10{,}75 > 0$ $\\to [4\\,;4{,}5]$ ; $P(4{,}25) \\approx -4{,}84 < 0$ $\\to [4{,}25\\,;4{,}5]$ ; ' +
+              '$P(4{,}375) \\approx 2{,}64 > 0$ $\\to [4{,}25\\,;4{,}375]$ ; $P(4{,}3125) \\approx -1{,}18 < 0$ $\\to [4{,}3125\\,;4{,}375]$',
           },
         ],
         result: {
@@ -577,9 +885,21 @@ export const sectionsAppliquer: ChapterSection[] = [
         caption:
           'Clique « Étape suivante » : l\'intervalle qui contient la racine est coupé en deux. On garde la moitié où P change de signe. La largeur est divisée par 2 à chaque étape. 4 étapes donnent déjà q ≈ 4,34, comme dans l\'exemple.',
       },
-      // ⟨à rédiger (R3) : exercice 42 (30 appartements à 800 € ⁄ semaine, + 40 € = un de moins loué : loyer 1 000 €,
-      //   recette 25 000 €) ; la dichotomie ci-dessus peut être remplacée par Newton-Raphson (point 13) : une
-      //   phrase.⟩
+      {
+        kind: 'para',
+        text: 'La méthode de Newton-Raphson (point 13) approche la même racine bien plus vite. Depuis $q_1 = 4$, elle donne $q_2 = 4{,}375$, puis $q_3 \\approx 4{,}333$ : déjà au millième près.',
+      },
+      {
+        kind: 'exemple',
+        badge: 'loyers — recette maximale',
+        formula: 'Un propriétaire loue 30 appartements à 800 € par semaine. Chaque hausse de 40 € du loyer lui fait perdre un locataire. Quel loyer rend la recette maximale ?',
+        steps: [
+          { tag: 'recette après n hausses de 40 €', text: '$R(n) = (800+40n)(30-n)$, avec $n \\in [0\\,;30]$' },
+          { tag: 'développer et dériver', text: '$R(n) = -40n^2+400n+24\\,000$ ; $R\'(n) = -80n+400$' },
+          { tag: 'résoudre R′(n) = 0', text: '$n = 5$ ; $R\'$ passe de + à − : maximum' },
+        ],
+        result: { tag: 'conclusion', text: 'loyer de $800+5 \\cdot 40 = 1\\,000$ € pour 25 appartements loués : recette maximale de $25\\,000$ € par semaine.' },
+      },
       // (copié de la 5e (4h), point 9 « contexte-economique », blocs 15)
       {
         kind: 'entrainement',
@@ -605,23 +925,21 @@ export const sectionsAppliquer: ChapterSection[] = [
     kicker: 'taux moyen ⁄ taux instantané et leurs unités ; v = s′, a = v′ ; débit, vitesse de réaction ; taux liés',
     titreCourt: 'Vitesses et taux liés',
     partie: 'Limites, approximations et applications',
-    // ⟨à revoir (R3) : `essentiel`, `enTroisPhrases` et `cartes` copiés du point 11 de la 4h ; les ajuster au
-    //   contenu de CE point (ajouts du manuel 6h, blocs déplacés).⟩
     essentiel: [
-      '$v(t) = s\'(t)$ et $a(t) = v\'(t) = s\'\'(t)$ ; la position est maximale ou minimale quand v s\'annule en changeant de signe.',
+      'Un taux de variation s\'exprime en unité de f **par** unité de la variable. $v(t) = s\'(t)$ et $a(t) = v\'(t) = s\'\'(t)$ ; la position est maximale ou minimale quand v s\'annule en changeant de signe.',
       '$v < 0$ : le mobile recule. Il ralentit quand $|v|$ diminue, donc quand v et a sont de signes contraires.',
-      'On rejette un temps négatif. $1$ m/s $= 3{,}6$ km/h. À décélération constante, la distance de freinage est proportionnelle au carré de la vitesse.',
+      'Taux liés : écris la relation entre les grandeurs et dérive-la par rapport au temps, avec la règle de la chaîne. Remplace ensuite par les valeurs de l\'instant.',
     ],
     enTroisPhrases: [
-      'On étudie un mobile avec sa position, sa vitesse et son accélération.',
-      'La vitesse est la dérivée de la position : $v(t) = s\'(t)$, puis $a(t) = v\'(t)$.',
-      'Si $v < 0$, le mobile recule ; on rejette un temps négatif.',
+      'Une dérivée mesure la vitesse à laquelle une grandeur change.',
+      'La vitesse est la dérivée de la position, l\'accélération celle de la vitesse.',
+      'Pour des taux liés, dérive la relation d\'abord, puis remplace par les valeurs.',
     ],
     cartes: [
       { question: '$s(t) = -t^2+8t$ : quand le mobile s\'arrête-t-il, et où ?', reponse: '$v(t) = -2t+8 = 0$ en $t = 4$ s, à la position $s(4) = 16$ m.' },
       { question: 'Où est l\'erreur ? « $v(t) < 0$, donc le mobile ralentit. »', reponse: '$v < 0$ veut dire qu\'il recule ; il ralentit seulement si v et a sont de signes contraires.' },
-      { question: '14 m/s, en km/h ?', reponse: '$14 \\times 3{,}6 = 50{,}4$ km/h.' },
-      { question: 'La vitesse est multipliée par 1,5 : et la distance de freinage ?', reponse: 'Elle est multipliée par $1{,}5^2 = 2{,}25$.' },
+      { question: 'Échelle de 10 m : $x^2+y^2 = 100$. Que donne la dérivée par rapport au temps ?', reponse: '$2x\\,x\'+2y\\,y\' = 0$, donc $y\' = -\\dfrac{x\\,x\'}{y}$.' },
+      { question: 'Où est l\'erreur ? « Entonnoir : en $h = 6$, $V = 18\\pi$, donc $V\' = 0$. »', reponse: 'On a remplacé trop tôt. On dérive d\'abord $V = \\dfrac{\\pi h^3}{12}$, puis on remplace h par 6.' },
     ],
     blocks: [
       // (copié de la 5e (4h), point 11 « vitesse-position », blocs 0)
@@ -649,7 +967,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         items: [
           '**Définition** : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$',
           '**Lecture graphique** : pente de la tangente en $A$, c\'est la limite de la sécante $(AB)$ quand $B$ glisse vers $A$.',
-          '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir point 16).',
+          '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir plus bas dans ce point).',
         ],
       },
       {
@@ -735,11 +1053,20 @@ export const sectionsAppliquer: ChapterSection[] = [
             '$v(t)=s\'(t)=-2t+8$ — la position est maximale **exactement** quand la vitesse s\'annule (t=4 s). La vitesse est positive avant (le mobile avance), négative après (il recule).',
         },
       },
-      // ⟨à rédiger (R3) : exploration 5 (accélération moyenne ⁄ instantanée d'une voiture lue sur la figure 7) ;
-      //   synthèse 16 — le tableau des grandeurs (distance ⁄ temps → vitesse ; vitesse ⁄ temps → accélération ;
-      //   volume ⁄ temps → débit ; coût ⁄ quantité → coût marginal ; concentration ⁄ temps → vitesse de réaction ;
-      //   longueur d'une barre ⁄ température → coefficient de dilatation) : COMPLÉTER le `featureTable` copié
-      //   ci-dessous plutôt qu'en ajouter un second.⟩
+      {
+        kind: 'exemple',
+        badge: 'accélération moyenne, puis instantanée',
+        formula: 'La vitesse d\'une voiture vaut $v(t) = 20+1{,}5t-0{,}04t^2$ (en m/s, t en s). Calcule son accélération moyenne entre $t = 1$ et $t = 16$, puis entre $t = 1$ et $t = 3$. Calcule ensuite son accélération à l\'instant $t = 1$.',
+        steps: [
+          { tag: 'entre t = 1 et t = 16', text: '$v(1) = 21{,}46$ ; $v(16) = 33{,}76$ ; $\\dfrac{33{,}76-21{,}46}{16-1} = 0{,}82$ m/s²' },
+          { tag: 'entre t = 1 et t = 3', text: '$v(3) = 24{,}14$ ; $\\dfrac{24{,}14-21{,}46}{3-1} = 1{,}34$ m/s²' },
+          { tag: 'à l\'instant t = 1', text: '$a(t) = v\'(t) = 1{,}5-0{,}08t$, donc $a(1) = 1{,}42$ m/s²' },
+        ],
+        result: {
+          tag: 'interprétation',
+          text: 'entre 1 et $1+h$, l\'accélération moyenne vaut $1{,}42-0{,}04h$. Plus l\'intervalle est court, plus elle se rapproche de $a(1)$. La pente de la sécante devient celle de la tangente.',
+        },
+      },
       // (copié de la 5e (4h), point 11 « vitesse-position », blocs 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
       {
         kind: 'rappel',
@@ -753,8 +1080,9 @@ export const sectionsAppliquer: ChapterSection[] = [
         headers: ['Fonction', 'Variable', 'Dérivée'],
         rows: [
           ['Distance parcourue', 'temps', 'vitesse instantanée'],
+          ['Vitesse', 'temps', 'accélération'],
           ['Volume', 'temps', 'débit'],
-          ['Coût de production', 'quantité produite', 'coût marginal (section 9)'],
+          ['Coût de production', 'quantité produite', 'coût marginal (point 15)'],
           ['Concentration d\'un produit de réaction', 'temps', 'vitesse de réaction (pour un réactif, l\'opposé de la dérivée : sa concentration diminue)'],
           ['Longueur d\'une barre métallique', 'température', 'allongement par degré : $\\alpha \\cdot L_0$ (α = coefficient de dilatation)'],
         ],
@@ -774,7 +1102,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'astuce',
         label: 'La position est extrémale exactement quand v=0',
         text:
-          'Comme pour tout extremum (point 8), la position s(t) est maximale ou minimale quand sa dérivée v(t) s\'annule **et** change de signe. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
+          'Comme pour tout extremum (point 8), la position s(t) est maximale ou minimale quand sa dérivée v(t) change de signe. À cet instant, v(t) s\'annule. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
       },
       {
         kind: 'exemple',
@@ -852,11 +1180,51 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 100. Vitesse et position »',
       },
-      // ⟨à rédiger (R3) : `subheading` « Des grandeurs liées : les taux liés » — méthode (relation entre les
-      //   grandeurs, dériver par rapport au temps avec la règle de la chaîne, remplacer) ; exercice 36 (échelle de
-      //   10 m, pied à 0,1 m ⁄ s : en x = 3 m, le haut descend à 3·0,1 ⁄ √91 ≈ 0,031 m ⁄ s ; la vitesse du haut
-      //   augmente sans cesse) ; exercice 28 (entonnoir h = 8, R = 4, débit 40 cm³ ⁄ s : V = πh³ ⁄ 12, h′ = −40 ⁄
-      //   (9π) ≈ −1,41 cm ⁄ s en h = 6) ; exercice 35 b (xy = 3 : y′ = −3x′ ⁄ x² = −6 unités ⁄ s en x = 1).⟩
+      { kind: 'subheading', text: 'Des grandeurs liées : les taux liés' },
+      {
+        kind: 'para',
+        text: 'Parfois, deux grandeurs changent en même temps et une relation les lie. Leurs vitesses de variation sont alors liées, elles aussi : on parle de **taux liés**. Par exemple, une échelle glisse le long d\'un mur : quand son pied s\'éloigne, son haut descend.',
+      },
+      {
+        kind: 'methode',
+        label: 'Résoudre un problème de taux liés',
+        items: [
+          'Nomme les grandeurs qui varient avec le temps t. Écris la relation qui les lie : Pythagore, un volume…',
+          'Dérive les deux côtés de cette relation par rapport au temps. Chaque grandeur est une fonction de t : utilise la règle de la chaîne. Par exemple, $(x^2)\' = 2x\\,x\'$, où $x\'$ est la vitesse de variation de x.',
+          'Remplace ensuite par les valeurs de l\'instant demandé, puis isole la vitesse cherchée. Son signe dit si la grandeur augmente ou diminue.',
+        ],
+      },
+      {
+        kind: 'exemple',
+        badge: 'échelle qui glisse le long d’un mur',
+        formula: 'Une échelle de 10 m est appuyée contre un mur vertical. Son pied glisse sur le sol et s\'éloigne du mur à 0,1 m/s. À quelle vitesse le haut de l\'échelle descend-il quand le pied est à 3 m du mur ?',
+        steps: [
+          { tag: 'relation — x = distance du pied au mur, y = hauteur du haut (en m)', text: '$x^2+y^2 = 100$ (Pythagore)' },
+          { tag: 'dériver par rapport au temps', text: '$2x\\,x\'+2y\\,y\' = 0$, donc $y\' = -\\dfrac{x\\,x\'}{y}$' },
+          { tag: 'remplacer : x = 3 et x′ = 0,1', text: '$y = \\sqrt{100-9} = \\sqrt{91}$ ; $y\' = -\\dfrac{3 \\cdot 0{,}1}{\\sqrt{91}} \\approx -0{,}031$ m/s' },
+        ],
+        result: { tag: 'conclusion', text: 'le haut descend à environ 3,1 cm/s ($y\' < 0$). Plus le pied s\'éloigne, plus y est petit et plus le haut descend vite.' },
+      },
+      {
+        kind: 'exemple',
+        badge: 'entonnoir qui se vide',
+        formula: 'Un entonnoir a la forme d\'un cône, pointe en bas : hauteur 8 cm, rayon du haut 4 cm. Il se vide à 40 cm³/s. À quelle vitesse le niveau de l\'eau baisse-t-il quand l\'eau a une hauteur de 6 cm ?',
+        steps: [
+          { tag: 'relation — h = hauteur de l\'eau, r = rayon de sa surface (en cm)', text: 'par Thalès, $r = \\dfrac{h}{2}$ ; volume d\'eau $V = \\dfrac{1}{3}\\pi r^2 h = \\dfrac{\\pi h^3}{12}$' },
+          { tag: 'dériver par rapport au temps', text: '$V\' = \\dfrac{\\pi h^2}{4}\\,h\'$, avec $V\' = -40$ cm³/s (le volume diminue)' },
+          { tag: 'remplacer : h = 6', text: '$-40 = \\dfrac{36\\pi}{4}\\,h\' = 9\\pi\\,h\'$, donc $h\' = -\\dfrac{40}{9\\pi} \\approx -1{,}41$ cm/s' },
+        ],
+        result: { tag: 'conclusion', text: 'à cet instant, le niveau baisse d\'environ 1,41 cm par seconde.' },
+      },
+      {
+        kind: 'piege',
+        label: 'Remplacer trop tôt',
+        text: 'Ne remplace jamais par les valeurs de l\'instant **avant** de dériver. Avec $h = 6$, on aurait $V = 18\\pi$, une constante, et sa dérivée serait 0 : c\'est faux. La relation doit rester vraie à tout instant pour qu\'on puisse la dériver.',
+      },
+      {
+        kind: 'para',
+        text: 'Pour t\'entraîner : un point se déplace sur la courbe $xy = 3$. En $x = 1$, son abscisse augmente de 2 unités par seconde. Montre que son ordonnée diminue alors de 6 unités par seconde.',
+      },
       {
         kind: 'entrainement',
         title: 'Taux liés : des vitesses qui dépendent l\'une de l\'autre',
@@ -873,22 +1241,32 @@ export const sectionsAppliquer: ChapterSection[] = [
 ]
 
 export const recapItemsAppliquer: string[] = [
-  // ⟨à revoir (R3) : puces copiées de la synthèse de la 4h ; les compléter avec les ajouts du manuel 6h de cette
-  //   partie (en KaTeX, voir « Synthèses en KaTeX »).⟩
+  '**Règle de L\'Hospital** — pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : $\\lim\\limits_{x \\to a} \\dfrac{f(x)}{g(x)} =$ $\\lim\\limits_{x \\to a} \\dfrac{f\'(x)}{g\'(x)}$, si cette limite existe. On dérive $f$ et $g$ séparément, après avoir vérifié la forme. Aussi à gauche, à droite et en $\\pm\\infty$.',
+  '**Approximation et Newton-Raphson** — $f(a+h) \\approx f(a)+f\'(a)\\,h$ pour $h$ petit. Pour approcher un zéro : $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$, et on recommence. On s\'arrête quand les décimales se stabilisent ; la suite ne converge pas toujours.',
+  '**Taux liés** — relation entre les grandeurs, puis dérivée par rapport au temps (règle de la chaîne). Les valeurs de l\'instant se remplacent après avoir dérivé.',
   '**Applications en contexte** — optimisation géométrique : dérivée nulle, nature par le tableau de signes. Coût marginal $C\'(q)$ et écart en %, bénéfice maximal ⟺ $\\text{Rm} = \\text{Cm}$, coût moyen minimal ⟺ $\\text{Cm} = C_M$ (dichotomie si besoin). Extrema **bornés** : compare aussi aux bornes de l\'intervalle. Vitesse $v=s\'$, accélération $a=v\'=s\'\'$, $1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}$.',
 ]
 
 export const formulaireGroupesAppliquer: FormulaireGroupe[] = [
-  // ⟨à revoir (R3) : groupes copiés du formulaire de la 4h ; n'y mettre QUE les formules dont les générateurs de
-  //   cette partie ont besoin.⟩
+  {
+      title: 'L\'Hospital, approximation et Newton-Raphson',
+      formulas: [
+        {
+          text: '$\\lim\\limits_{x \\to a} \\dfrac{f(x)}{g(x)} =$ $\\lim\\limits_{x \\to a} \\dfrac{f\'(x)}{g\'(x)}$',
+          condition: 'forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$, $g\'$ ne s\'annule pas près de a, la seconde limite existe ; aussi à gauche, à droite, en $\\pm\\infty$',
+        },
+        { text: '$f(a+h) \\approx f(a) + f\'(a)\\,h$', condition: 'approximation affine, pour h petit' },
+        { text: '$x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$', condition: 'méthode de Newton-Raphson : on recommence depuis $x_2$' },
+      ],
+    },
   {
       title: 'Applications économiques et physiques',
       formulas: [
         { text: '$C\'(q) \\approx C(q+1) - C(q)$', condition: 'coût marginal, en q unités' },
-        { text: '$\\text{écart} = \\dfrac{|C(q+1)-C(q)-C\'(q)|}{|C\'(q)|} \\times 100\\,\\%$', condition: 'écart entre les deux estimations du coût marginal' },
+        { text: '$\\text{écart} =$ $\\dfrac{|C(q+1)-C(q)-C\'(q)|}{|C\'(q)|}$ $\\times 100\\,\\%$', condition: 'écart entre les deux estimations du coût marginal' },
         { text: '$R\'(x) = C\'(x)$', condition: 'bénéfice maximal — recette marginale = coût marginal' },
         { text: '$C_M(q) = \\dfrac{C(q)}{q}$', condition: 'coût moyen — minimal quand $C\'(q) = C_M(q)$' },
-        { text: '$v(t) = s\'(t) \\quad a(t) = v\'(t) = s\'\'(t)$' },
+        { text: '$v(t) = s\'(t)$ $\\quad a(t) = v\'(t) = s\'\'(t)$' },
         { text: '$1$ m/s $= 3{,}6$ km/h' },
       ],
     },
@@ -900,14 +1278,15 @@ export const formulaireGroupesAppliquer: FormulaireGroupe[] = [
           condition: 'taux de variation moyen ou instantané (°C/h, m/s, €/pièce) ; $f\'(a) > 0$ : la grandeur augmente',
         },
         {
-          text: '$f(x_0) = y_0 \\quad f\'(x_0) = m \\quad f\'\'(x_1) = 0$',
+          text: '$f(x_0) = y_0$ $\\quad f\'(x_0) = m$ $\\quad f\'\'(x_1) = 0$',
           condition: 'pour $f(x) = ax^3+bx^2+cx+d$ : point $(x_0\\,;y_0)$ de la courbe, tangente de pente m en $x_0$ (horizontale si $m = 0$), point d\'inflexion en $x_1$ ; $f(0) = d$ et $f\'(0) = c$',
         },
         {
-          text: '$AM^2 = (x-x_A)^2 + (f(x)-y_A)^2$',
+          text: '$AM^2 = (x-x_A)^2$ $+ (f(x)-y_A)^2$',
           condition: 'distance de $M(x\\,;f(x))$ au point A : on minimise $AM^2$',
         },
         { text: '$t = \\dfrac{d}{v}$', condition: 'temps sur une portion parcourue à vitesse constante' },
+        { text: '$(x^2)\' = 2x\\,x\'$', condition: 'taux liés : x dépend du temps, $x\'$ est sa vitesse de variation (règle de la chaîne)' },
       ],
     },
 ]

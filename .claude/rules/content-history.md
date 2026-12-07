@@ -8372,3 +8372,39 @@ taux moyen, taux instantané, réel isolé (A) ; exposant rationnel, radical, ra
 (34 exemples des points 1–5, 18 repris de 'derivees-applications', appariement vérifié en mode strict en ajoutant TEMPORAIREMENT le
 chapitre à `CHAPITRES_ENONCES_VERIFIES`, retiré ensuite), `QUESTIONS_COMPREHENSION` (11 questions), « Formule » (15 questions,
 mêmes `id` que la 4h pour les formules reprises). Durées : 10, 8, 8, 8, 5 min. Une trentaine de formules longues (blocs copiés compris) coupées en plusieurs `$…$`, formulaire des parties A et B « une formule par morceau » (les `\quad` débordaient dans Réviser) : 0 `[data-deborde]` dans les points 1–5 et dans les formules A ⁄ B de Réviser, à 390 et 1 280 px, clair et sombre, tiroirs ouverts (seule reste la formule « écart » de la partie D). Kicker du point 3 sans « ^ ». Nombres recalculés : `scratchpad/c56-derivees/R1/verif.py`.
+
+### C56D — chantier R3 : partie D « Limites, approximations et applications », points 12–16 (07/12/2026)
+
+`partie-appliquer.ts` (blocs `entrainement` ⁄ `atelier` et marqueurs des autres chantiers non touchés), liste `motsAppliquer`,
+repères R3 de `ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION` et `questionsFormules/niveau5e6h.ts`. Nombres recalculés :
+`scratchpad/c56-derivees/R3/verif.py` (sympy). **Point 12** (texte provisoire remplacé au même rang) : pont vers les formes
+indéterminées (lien nommé), `intuition` (expl. 15 : tangentes y = f′(a)(x − a), quotient des pentes) + `curvePlot` (f, g nulles en 3,
+pentes 3 et 0,5 → 6), `definition` règle 6.22 ADMISE avec toutes ses conditions, `methode`, exemples synth. 15 ((−x + sin²x) ⁄
+(x² + x cos x) → −1 ; (−3 + tan⁴x) ⁄ (2 + tan²x) → +∞ ; (x³ + 2x) ⁄ (x⁴ + sin²x) : ±∞, pas de limite ; (1 − cos(1⁄x)) ⁄ sin(1⁄x) → 0
+en +∞), `attention` « seulement 0 ⁄ 0 et ∞ ⁄ ∞ » (k ⁄ ±∞ ; ∞ · 0 réécrit en quotient, ex. 22 g), `piege` ex. 22 a ⁄ j (2√2 ≠ 0 :
+±∞, la règle donnerait −√2⁄4), `attention` « f′ ⁄ g′ sans limite » avec (x + sin x) ⁄ x en +∞ (le plan citait 22 f, x cos x ⁄
+(x³ − 1) : là, f′ ⁄ g′ = (cos x − x sin x) ⁄ (3x²) → 0, la règle MARCHE — exemple remplacé), liste ex. 22 b, c, d, h, i, historique
+Bernoulli ⁄ L'Hospital (1696, contrat, lettres). **Point 13** : ex. 19 a (tangente y = 4x − 5, 3,4 ⁄ 3,348 ; 2,96 ⁄ 2,9595 :
+h ÷ 10 → erreur ÷ ≈ 100), tableau des approximations près de 0 (ex. 19 c, erreurs en 0,03) ; « Approcher un zéro : la méthode de
+Newton-Raphson » : lien vers Bolzano et la dichotomie, `intuition`, figure 64 refaite (x³ − 2x − 5, tangentes en 3 et 2,36),
+démonstration de x₂ = x₁ − f(x₁) ⁄ f′(x₁) depuis l'équation de la tangente (erreur du manuel f′ ⁄ f évitée, reprise en carte
+« Où est l'erreur ? »), méthode, exemple ex. 20 a (2,36 ; 2,127 196 78 ; … → 2,0945 ; dichotomie ≈ 14 étapes), Casio Graph
+Math+ (Ans, mode Radian), piège du cycle (x³ − 2x + 2 depuis 0), « Pour t'entraîner » (ex. 19 b, ex. 20 b : 1,324 72 ;
+−0,322 19 ; 0,739 09). **Point 14** : ex. 30 gouttière (A′ = 144(2 cos α − 1)(cos α + 1), 60°, 108√3 ≈ 187,06 cm²) et ex. 37
+station d'épuration (x = 4, 6√2 ≈ 8,49 km, bornes 10,32 ⁄ 9,21) ; ex. 45 et 46 b en une ligne. **Point 15** : ex. 27 bougies (2,10 € ;
+0,49 € ⁄ 0,50 €), ex. 31 (292,55 € ⁄ 286 € : écart **2,29 %** en % de la dérivée, convention du cours — le manuel divise par
+292,55 et trouve 2,24 % ; coût moyen minimal q ≈ 32,79 t PAR NEWTON-RAPHSON depuis 30, ≈ 106,69 €), Newton sur 2q³ − 6q² − 50
+(4 → 4,375 → 4,333), ex. 42 loyers (1 000 €, 25 000 €). **Point 16** : renvoi « (voir point 16) » DANS le point 16 corrigé,
+« coût marginal (section 9) » → « (point 15) », ligne « vitesse ⁄ temps → accélération » ajoutée au `featureTable` copié
+(synth. 16), expl. 5 en exemple (modèle v(t) = 20 + 1,5t − 0,04t² au lieu de la figure 7 à lire : 0,82 ; 1,34 ; a(1) = 1,42 ;
+1,42 − 0,04h), « Des grandeurs liées : les taux liés » : méthode, ex. 36 échelle (y′ ≈ −0,031 m⁄s), ex. 28 entonnoir
+(−40 ⁄ (9π) ≈ −1,41 cm⁄s), piège « remplacer trop tôt » (V = 18π), ex. 35 b en une ligne. En-têtes : `essentiel`,
+`enTroisPhrases`, `cartes` des points 12–13 écrits, ceux des points 14–16 ajustés (gouttière, bougies, taux liés). Synthèse :
+3 puces ajoutées (L'Hospital ; approximation et Newton-Raphson ; taux liés) ; formulaire : groupe « L'Hospital, approximation
+et Newton-Raphson » (l'approximation affine peut aussi rester dans le groupe de R1 : à dédoublonner à la fusion) + (x²)′ = 2x·x′.
+Lexique : règle de L'Hospital, méthode de Newton-Raphson, taux liés. Durées (dureeEtape) : 4 ⁄ 6 ⁄ 11 ⁄ 9 ⁄ 11 min avant les
+cartes 56gen106–108 et l'atelier `newton-raphson-widget` (point 16 : 11,2 min exactes ; point 13 : ≈ 7 avec l'atelier).
+Formules longues coupées en plusieurs `$…$` (exemples des tiroirs, blocs copiés de la 4h compris : 1,02³, affiche, boîte, recette,
+bénéfice, coût moyen, dichotomie, rappel « écart » ; formulaire D : L'Hospital, écart, v ⁄ a, conditions, AM² ; exemple du lexique) :
+0 `[data-deborde]` dans les points 12–16 et dans le formulaire D de Réviser à 390 px, clair et sombre (reste dans Réviser : la
+ligne (sin x)′ ; (cos x)′ ; (tan x)′ de la partie B).
