@@ -511,7 +511,52 @@ export const FORMULES_5E_6H: BanqueFormules = {
   'derivees-et-applications': {
     // ⟨chantier R1 : points 1–5⟩
     // (séparateur)
-    // ⟨chantier R2 : points 6–11⟩
+    // ⟨chantier R2 : points 6–11⟩ — rédigé (07/12/2026) : `id` de 'derivees-applications' repris pour les formules copiées.
+    'points-non-derivables': [
+      {
+        id: r`$\lim\limits_{h \to 0} \dfrac{f(a+h)-f(a)}{h} = \pm\infty$`,
+        enonce: r`$f$ est continue en $a$. Que disent les limites du taux d'accroissement à gauche et à droite pour une tangente verticale, un point de rebroussement et un point anguleux ?`,
+        corrige: r`Tangente verticale : $\lim\limits_{h \to 0} \dfrac{f(a+h)-f(a)}{h} = +\infty$ ou $-\infty$. Rebroussement : limites à gauche et à droite infinies et différentes. Point anguleux : limites à gauche et à droite différentes, pas toutes deux infinies.`,
+      },
+    ],
+    'lagrange-croissance': [
+      {
+        id: r`$f'(c) = \dfrac{f(b)-f(a)}{b-a}$`,
+        enonce: r`Énonce le théorème de Lagrange, puis le théorème de Rolle.`,
+        corrige: r`Si $f$ est continue sur $[a\,;b]$ et dérivable sur $]a\,;b[$, il existe $c \in\, ]a\,;b[$ tel que $f'(c) = \dfrac{f(b)-f(a)}{b-a}$. Si de plus $f(a) = f(b)$, il existe $c \in\, ]a\,;b[$ tel que $f'(c) = 0$ (Rolle).`,
+      },
+      {
+        id: r`$f'(x) > 0$`,
+        enonce: r`Que peut-on dire de $f$ sur un intervalle où $f'(x) > 0$ ? Où $f'(x) < 0$ ? Où $f''(x) > 0$ ? Où $f''(x) < 0$ ?`,
+        corrige: r`$f' > 0$ : $f$ strictement croissante ; $f' < 0$ : $f$ strictement décroissante ; $f'' > 0$ : concavité vers le haut, $f$ convexe (« bol », $\cup$) ; $f'' < 0$ : concavité vers le bas, $f$ concave (« dôme », $\cap$).`,
+      },
+    ],
+    'extremums-etude-locale': [
+      {
+        id: r`$f'(a) = 0$ et f' change de signe`,
+        enonce: r`À quelle condition $f$ a-t-elle un extremum local en $a$ ? Et un point d'inflexion en $a$ ?`,
+        corrige: r`Extremum local : $f'(a) = 0$ et $f'$ change de signe en $a$. Point d'inflexion : $f''(a) = 0$ et $f''$ change de signe en $a$.`,
+      },
+      {
+        id: r`$f(x) \leq f(a)$ sur un intervalle ouvert contenant $a$`,
+        enonce: r`Quand dit-on que $f(a)$ est un maximum local de $f$ ? Et un minimum local ?`,
+        corrige: r`Maximum local : il existe un intervalle ouvert $I$ contenant $a$ tel que $f(x) \leq f(a)$ pour tout $x \in I \cap \text{dom}\, f$. Minimum local : $f(x) \geq f(a)$.`,
+      },
+    ],
+    'concavite-inflexion': [
+      {
+        id: r`concavité vers le haut : $f'$ croissante`,
+        enonce: r`Quand dit-on que $f$ tourne sa concavité vers le haut sur un intervalle $I$ ? Vers le bas ? Qu'est-ce qu'un point d'inflexion ?`,
+        corrige: r`Vers le haut ($\cup$) : $f'$ est croissante sur $I$. Vers le bas ($\cap$) : $f'$ est décroissante sur $I$. Un point d'inflexion est un point où $f$ est continue et où la concavité change de sens (la tangente peut y être verticale).`,
+      },
+    ],
+    'etude-complete-derivees': [
+      {
+        id: r`conditions sur $ax^3+bx^2+cx+d$`,
+        enonce: r`On cherche $f(x) = ax^3+bx^2+cx+d$. Quelle équation traduit chaque condition : la courbe passe par $(x_0\,;y_0)$ ; la tangente en $x_0$ a la pente $m$ ; la tangente en $x_0$ est horizontale ; la courbe a un point d'inflexion en $x_1$ ?`,
+        corrige: r`$f(x_0) = y_0$ ; $f'(x_0) = m$ ; $f'(x_0) = 0$ ; $f''(x_1) = 0$, avec $f'(x) = 3ax^2+2bx+c$ et $f''(x) = 6ax+2b$.`,
+      },
+    ],
     // (séparateur)
     // ⟨chantier R3 : points 12–16⟩
   },
