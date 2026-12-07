@@ -613,16 +613,16 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen90': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen90').then((m) => ({ default: m.App56gen90 }))), // copie enrichie de 5gen30 (chantier D1)
   '56gen91': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen91').then((m) => ({ default: m.App56gen91 }))), // copie enrichie de 5gen74 (chantier D1)
   // Chantier D2 : 56gen92–56gen101 (le chantier D1 a 56gen82–56gen91 ci-dessus).
-  '56gen92': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen31').then((m) => ({ default: m.App5gen31 }))), // ⟨alias provisoire : copie 5gen31⟩
-  '56gen93': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen69').then((m) => ({ default: m.App5gen69 }))), // ⟨alias provisoire : copie 5gen69⟩
-  '56gen94': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen72').then((m) => ({ default: m.App5gen72 }))), // ⟨alias provisoire : copie 5gen72⟩
-  '56gen95': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen68').then((m) => ({ default: m.App5gen68 }))), // ⟨alias provisoire : copie 5gen68⟩
-  '56gen96': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen32').then((m) => ({ default: m.App5gen32 }))), // ⟨alias provisoire : copie 5gen32⟩
-  '56gen97': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen71').then((m) => ({ default: m.App5gen71 }))), // ⟨alias provisoire : copie 5gen71⟩
-  '56gen98': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen33').then((m) => ({ default: m.App5gen33 }))), // ⟨alias provisoire : copie 5gen33⟩
-  '56gen99': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen70').then((m) => ({ default: m.App5gen70 }))), // ⟨alias provisoire : copie 5gen70⟩
-  '56gen100': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen35').then((m) => ({ default: m.App5gen35 }))), // ⟨alias provisoire : copie 5gen35⟩
-  '56gen101': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen43').then((m) => ({ default: m.App5gen43 }))), // ⟨alias provisoire : copie 5gen43⟩
+  '56gen92': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen92').then((m) => ({ default: m.App56gen92 }))),
+  '56gen93': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen93').then((m) => ({ default: m.App56gen93 }))),
+  '56gen94': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen94').then((m) => ({ default: m.App56gen94 }))),
+  '56gen95': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen95').then((m) => ({ default: m.App56gen95 }))),
+  '56gen96': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen96').then((m) => ({ default: m.App56gen96 }))),
+  '56gen97': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen97').then((m) => ({ default: m.App56gen97 }))),
+  '56gen98': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen98').then((m) => ({ default: m.App56gen98 }))),
+  '56gen99': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen99').then((m) => ({ default: m.App56gen99 }))),
+  '56gen100': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen100').then((m) => ({ default: m.App56gen100 }))),
+  '56gen101': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen101').then((m) => ({ default: m.App56gen101 }))),
   // Nouveaux générateurs 56gen102–56gen108 (chantiers E1, E2) : une ligne chacun, AJOUTÉE sous le repère de SON chantier
   // (`entree(CH_56_DERIVEES, () => import('./5e-6h/App56genN')…)`), dans l'ordre. Réservés : 56gen102 puissances à
   // exposant rationnel et radicaux ; 56gen103 dériver une composée (racines, puissances, trigonométrie) ; 56gen104

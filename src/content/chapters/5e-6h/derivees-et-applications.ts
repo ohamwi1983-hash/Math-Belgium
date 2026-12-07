@@ -70,8 +70,9 @@ export const deriveesEtApplications: ChapterContent = {
       title: 'Vrai ou faux : dérivées et applications',
       generatorId: '56gen101',
       description: [
-        'Affirmations sur le nombre dérivé, les tangentes, les règles de dérivation, les points non dérivables, Lagrange, les variations et la concavité, ' +
-          'la règle de L\'Hospital, l\'approximation et les applications. Choisis un thème et réponds vrai ou faux. La justification est toujours affichée après ta réponse.',
+        'Vingt thèmes, dans l\'ordre des points du cours : nombre dérivé, tangentes, règles, composée, points non dérivables, Lagrange. ' +
+          'Puis variations, concavité, étude complète, règle de L\'Hospital, Newton-Raphson et applications. ' +
+          'Choisis un thème et réponds vrai ou faux. La justification s\'affiche toujours après ta réponse.',
       ],
       chantier: '5e-6h',
       whereLabel: '5e (6h) → « 101. Vrai ou faux : dérivées et applications »',

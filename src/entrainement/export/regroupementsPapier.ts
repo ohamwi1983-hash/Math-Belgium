@@ -1470,7 +1470,9 @@ REGROUPEMENTS["56gen85"] = REGROUPEMENTS["5gen27"];
 REGROUPEMENTS["56gen87"] = REGROUPEMENTS["5gen29"];
 REGROUPEMENTS["56gen90"] = REGROUPEMENTS["5gen30"];
 // (séparateur)
-// ⟨chantier D2⟩
+// ⟨chantier D2⟩ copies 56gen92–56gen100 (07/12/2026) : regroupements de la 4h (seuls 5gen68 et 5gen69 en ont).
+REGROUPEMENTS["56gen93"] = REGROUPEMENTS["5gen69"];
+REGROUPEMENTS["56gen95"] = REGROUPEMENTS["5gen68"];
 // (séparateur)
 // ⟨chantier E1⟩
 // 5e (6h), « Dérivées et applications », nouveaux générateurs 56gen102–56gen105 (chantier E1, 07/12/2026). La donnée

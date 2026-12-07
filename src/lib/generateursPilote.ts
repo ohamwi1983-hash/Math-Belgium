@@ -492,6 +492,15 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', generatorId: '56gen91', label: 'Du graphique de f′ aux variations de f (56gen91)', processus: 2 },
   // (séparateur)
   // ⟨chantier D2 : 56gen92–56gen100⟩
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen92', label: 'Étudier une fonction (56gen92)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen93', label: 'Déterminer une fonction par des conditions (56gen93)', processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen94', label: "Détective d'erreurs : dérivées (56gen94)", processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', generatorId: '56gen95', label: 'Approximation affine (56gen95)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'optimiser-geometrie', generatorId: '56gen96', label: 'Optimisation géométrique (56gen96)', processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'optimiser-geometrie', generatorId: '56gen97', label: 'Optimisation : distance et temps minimaux (56gen97)', processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'cout-marginal-benefice', generatorId: '56gen98', label: 'Contexte économique (56gen98)', processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen99', label: 'Taux de variation instantané en contexte (56gen99)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen100', label: 'Vitesse et position (56gen100)', processus: 3 },
   // (séparateur)
   // ⟨chantier E1 : 56gen102–56gen105⟩
   { chapitreSlug: 'derivees-et-applications', sectionId: 'fonction-derivee-usuelles', generatorId: '56gen102', label: 'Puissances à exposant rationnel et radicaux (56gen102)', processus: 1 },
