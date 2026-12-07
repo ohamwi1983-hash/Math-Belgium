@@ -1465,7 +1465,9 @@ REGROUPEMENTS["56gen79"] = {
 // Lignes AJOUTÉES sous le repère de SON chantier.⟩
 // ⟨chantier D1⟩
 // (séparateur)
-// ⟨chantier D2⟩
+// ⟨chantier D2⟩ copies 56gen92–56gen100 (07/12/2026) : regroupements de la 4h (seuls 5gen68 et 5gen69 en ont).
+REGROUPEMENTS["56gen93"] = REGROUPEMENTS["5gen69"];
+REGROUPEMENTS["56gen95"] = REGROUPEMENTS["5gen68"];
 // (séparateur)
 // ⟨chantier E1⟩
 // (séparateur)

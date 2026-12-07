@@ -1231,7 +1231,10 @@ export const sectionsEtudier: ChapterSection[] = [
         generatorId: '56gen94',
         chantier: '5e-6h',
         description: [
-          'La résolution d’un élève contient une seule ligne fausse. Ce peut être une règle mal appliquée : (uv)′ = u′v′, numérateur du quotient inversé, dérivée de l’intérieur oubliée ou (1/x)′ = 1/x². Ou une erreur d’étude : « − a » oublié dans la tangente, signe du trinôme f′ inversé, solution −k oubliée. Ou encore un zéro de f′ sans changement de signe pris pour un extremum. Trouve la ligne, nomme l’erreur, puis corrige la résolution.',
+          'La résolution d’un élève contient une seule ligne fausse. Trouve-la, nomme l’erreur, puis corrige la résolution. ' +
+            'L’erreur peut venir d’une règle mal appliquée : produit, quotient, chaîne, 1/x, ou facteur r oublié dans (xʳ)′. ' +
+            'Elle peut aussi venir de l’étude : « − a » oublié dans la tangente, signe de f′ inversé, solution oubliée. ' +
+            'Ou encore d’un zéro de f′ pris pour un extremum.',
         ],
         whereLabel: '5e (6h) → « 94. Détective d’erreurs : dérivées »',
       },

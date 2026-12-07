@@ -106,7 +106,9 @@ export const sectionsAppliquer: ChapterSection[] = [
         title: 'Approximation affine',
         generatorId: '56gen95',
         description: [
-          'Estime √4,02, 1,02⁵, 1/0,98 ou sin 0,1 sans calculatrice grâce à la tangente. Choisis a et h, calcule f(a) et f′(a), puis f(a) + f′(a)·h. Mesure ensuite l\'erreur commise. Aussi en contexte : un cube ou une plaque qui grandit en chauffant.',
+          'Estime √4,02, 1,02⁵, 1/0,98 ou sin 0,1 sans calculatrice, grâce à la tangente. Choisis a et h, calcule f(a) et f′(a), puis f(a) + f′(a)·h. ' +
+            'Mesure ensuite l\'erreur commise. Aussi avec √(x + 3), 1/(x² + 1) ou un polynôme du troisième degré. ' +
+            'Et en contexte : un cube ou une plaque qui grandit en chauffant.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 95. Approximation affine »',
@@ -296,7 +298,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         title: 'Optimisation géométrique',
         generatorId: '56gen96',
         description: [
-          'Maximise ou minimise une aire ou une surface sous contrainte : trapèze (angle α), cylindre, affiche avec marges, fenêtre surmontée d\'un demi-cercle. Exprime la grandeur en fonction d\'une seule variable et dérive. Justifie ensuite la nature de l\'extremum par le tableau de signes.',
+          'Maximise ou minimise une aire sous contrainte : trapèze (angle α), cylindre, affiche avec marges, fenêtre en demi-cercle. Exprime la grandeur en fonction d\'une seule variable et dérive. Justifie ensuite la nature de l\'extremum par le tableau de signes.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 96. Optimisation géométrique »',
@@ -356,7 +358,9 @@ export const sectionsAppliquer: ChapterSection[] = [
         generatorId: '56gen97',
         chantier: '5e-6h',
         description: [
-          'Point d’une courbe le plus proche d’un point (on minimise AM²), sauveteur qui court puis nage, câble qui passe par la rive. Construis la fonction, dérive-la et résous f′(x) = 0. Étudie le signe de la dérivée sur le domaine réaliste et compare aux bornes.',
+          'Trouve le point d’une courbe le plus proche d’un point, en minimisant AM². Aide un sauveteur qui court puis nage. ' +
+            'Place une pompe ou une station d’épuration pour raccourcir les tuyaux. Construis la fonction, dérive-la et résous f′(x) = 0. ' +
+            'Étudie le signe de la dérivée sur le domaine réaliste et compare aux bornes.',
         ],
         whereLabel: '5e (6h) → « 97. Optimisation : distance et temps minimaux »',
       },
@@ -648,7 +652,9 @@ export const sectionsAppliquer: ChapterSection[] = [
         title: 'Taux de variation instantané en contexte',
         generatorId: '56gen99',
         description: [
-          'Température, altitude d\'un drone, bénéfice, population : calcule le taux de variation moyen sur un intervalle. Calcule ensuite le taux instantané f′(a), donne son unité et interprète son signe dans le contexte.',
+          'Température, drone, bénéfice, population, débit d\'un bassin, vitesse d\'une réaction, dilatation de l\'eau. ' +
+            'Calcule le taux de variation moyen sur un intervalle. Calcule ensuite le taux instantané f′(a). ' +
+            'Donne son unité et interprète son signe dans le contexte.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 99. Taux de variation instantané en contexte »',

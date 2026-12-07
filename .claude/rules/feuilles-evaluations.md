@@ -5774,3 +5774,81 @@ d'ensembles, boutons de champ, choix —, passe illisible sur le premier écran 
 réels (évaluation 2 séries + aménagée + corrigé + grille + Word copie / corrigé / grille, calculatrice interdite et autorisée,
 une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux exercices par variante + trois vrai/faux) : 20 HTML,
 6 Word non vides, 0 `.katex-error`, 0 débordement ni formule coupée à 680 / 820 / 1 280 px, 18 à 21 lignes regroupées.
+
+## 5e (6h), « Dérivées et applications », chantier D2 — copies enrichies 56gen92–56gen101 (07/12/2026)
+
+- **Copies** (`copier.mjs` du dossier de travail `c56-derivees/D2`, repris de `c56-limites/D2`, option `--force=` pour un
+  fichier partagé : 115 fichiers, en-tête « Copie 5e (6h) de … ») : 56gen92 ← 5gen31 (`generateurs56/etudierFonction`),
+  56gen93 ← 5gen69 (`fonctionConditions`), 56gen94 ← 5gen72 (`detectiveDerivees`), 56gen95 ← 5gen68 (`approximationAffine`),
+  56gen96 ← 5gen32 (`optimisationGeometrique`), 56gen97 ← 5gen71 (`optimisationDistance`), 56gen98 ← 5gen33
+  (`contexteEconomique`), 56gen99 ← 5gen70 (`tauxInstantane`), 56gen100 ← 5gen35 (`vitessePosition`), 56gen101 ← 5gen43
+  (`quizDeriveesApplications`, banque et types forcés). En-tête « 5e (6h) — Entraînement » / « Dérivées et applications »
+  (plus de « Chapitre 5 ») ; crochets `__debug56genN` (socle). **Identité avant enrichissement** (`identite.ts`, 60 graines ×
+  tirage libre + chaque variante d'origine) : 3 420 tirages, instance ET sorties papier identiques à la 4h ; après
+  enrichissement, identiques une fois normalisés les seuls renvois « (cours, point n) » et la notation de l'oblique
+  (`identite-norm.ts`, 0 écart). Alias provisoires du registre remplacés ; adaptateurs (`versionPapier`), union
+  `IdGenerateurPilote`, pilote (`etude-complete-derivees` ×3, `approximation-newton`, `optimiser-geometrie` ×2,
+  `cout-marginal-benefice`, `vitesses-taux-lies` ×2 ; processus de la 4h) ; regroupements = ceux de la 4h (56gen93 ← 5gen69,
+  56gen95 ← 5gen68 ; les autres n'en ont pas).
+- **Renvois et notation** : module `generateurs56/renvoisCoursEtudeApplications.ts` (`COURS_*_56` : tangente 2, usuelles 3,
+  règles 4, chaîne 5, « points 4 et 5 », signe de f′ 7, étude locale 8, concavité 9, étude complète 11, approximation 13,
+  optimisation 14, économie 15, vitesse 16) à la place des `COURS_*` de `5e-4h/ui5e/corrigeDerivees2.ts` (importés sous le
+  même nom, `COURS_X_56 as COURS_X`) ; contextes f″ de 56gen92 → 9, quotient + chaîne → « points 4 et 5 » ; littéraux
+  « (cours, point n) » des copies remis un par un (56gen93 : extremum 8, inflexion 9, « points 4 et 9 » ; 56gen94 : produit
+  et quotient 4, chaîne 5, trinôme 7, « points 7 et 8 » ; 56gen95 : approximation 13 ; 56gen97 : optimisation 14, chaîne 5 ;
+  56gen99 : taux moyen ⁄ instantané 16). Asymptote oblique notée **y = mx + p** (corrigé de 56gen92, quiz).
+- **Profils pour la Casio Graph Math+** : revus, inchangés — 56gen94 `exacte` (la calculatrice donne directement la tangente
+  — Sketch ⁄ Tangent — et les extremums — G-Solve), 56gen97 `calculatrice` pour le sauveteur, `exacte` ailleurs (G-Solve
+  donne le minimum) ; les autres copies sans `calcul` (sans objet) ; variantes ajoutées : pas de `calcul`.
+- **Variantes ajoutées** (EN FIN de catalogue, sur les ÉCRANS de la copie — voie 1 ; tirage libre de l'adaptateur et des
+  codes = celui de la 4h, `VARIANTES_ORIGINE` ; l'appli tire la nouveauté par `genererExercice56genNLibre`, `premierExercice`
+  pour le `?code=`) : 56gen94 `puissanceRationnelle` (famille tangente, groupe `groupe_erreur_tangente` : f(x) = k·ⁿ√(xᵐ) en
+  a = bⁿ, ligne fausse « (x^(m⁄n))′ = x^(m⁄n − 1) », facteur r oublié — l'erreur du manuel ¹¹√x⁷ — ; trois descriptions
+  leurres, corrigé, tangente de la copie refusée avec message) (1/5) ; 56gen95 `manuel` (√(x + c) avec a + c carré parfait,
+  √(1 + x) près de 0 compris ; 1 ⁄ (x² + 1) en ±1, ±2, ±3 ; p·x³ + q·x² + r près d'un entier — exercice « approximation
+  affine » du manuel : f(1,01), f(2,99), −2x³ + 7x² − 9 près de 2 ; aides et corrigé par la règle de la chaîne, messages
+  « facteur 2 », « u′ oublié », « constante ») (1/4) ; 56gen97 `station` (instance de la famille `cable` avec `d.station = 1`,
+  comme `malthus` : usines à a et b km d'une route, longueur minimale c√r écrite exactement — exercice « station
+  d'épuration », 4 km ⁄ 2 km ⁄ 6 km → x = 4, 6√2 ; AM et MB en valeur exacte, aussi pour le câble, même texte quand ils sont
+  entiers) (1/5) ; 56gen99 `debit` (V(t) = −t² + 2k·t + V₀, L ⁄ min), `reaction` (C(t) = −t³ + 3k·t² + δ, mmol ⁄ L par seconde),
+  `dilatation` (V(T) = 0,5T² − 4T + γ, cm³ ⁄ °C, volume minimal à 4 °C) — grandeurs de la synthèse « taux de variation en
+  contexte », nom propre du taux dans l'énoncé (débit, vitesse de réaction, coefficient de dilatation) ; taux moyen 0 ou ±1
+  rejeté (un message ciblé tombait sur la bonne réponse) ; la vérification lit la variable en minuscules (« T ») (1/3).
+  Niveau · durée (`niveauEtDuree`, 200 tirages) identiques aux variantes d'origine : 56gen94 3 · 8 ; 56gen95 4–5 · 13 ;
+  56gen97 4 · 14 ; 56gen99 3 · 12.
+- **Quiz 56gen101** : 20 thèmes dans l'ordre des points — dix de la 4h (35, 18 V ⁄ 17 F) et dix NOUVEAUX de 16 (8 V ⁄ 8 F,
+  vérification rapide) : `definitionFormelle`, `exposantsRationnels`, `derivableContinue`, `composee`, `pointsNonDerivables`,
+  `lagrangeRolle`, `concavite`, `hospital`, `newtonRaphson`, `tauxLies` ; banque `BANQUE_QUIZ_DERIVEES_ET_APPLICATIONS`
+  (appli ET `lib/banquesVraiFaux.ts`), 24 lignes `QUIZ_THEMES_EVALUATION_PILOTE` (chaque thème relié à au moins un point) ;
+  `nombreExercices` = taille réelle du thème ; valeurs recalculées (`verif-quiz.py`, sympy, 38 contrôles).
+- **Cartes** réécrites : 56gen94, 95, 97, 99 (variantes ajoutées), 56gen96 (phrase raccourcie), quiz.
+- **Écarts au plan** : 56gen92, 93, 96, 98, 100 sans variante ajoutée — écrans faits sur mesure (5gen31, 32, 33, 35) ou
+  exemples du manuel hors des écrans de la copie : ex. 26 (tableau récapitulatif f″, |x − 2|) demande un écran nouveau dans
+  l'appli de 5gen31 ; ex. 29 a (toboggan) a des coefficients non entiers (x³ ⁄ 16 − 3x² ⁄ 8 + 2) alors que 5gen69 tire et lit
+  des entiers ; ex. 48 ⁄ 49 b (famille, condition sur p) n'ont pas l'écran « système » ; ex. 30 (gouttière) est DÉJÀ la
+  variante « trapèze » de 5gen32 ; ex. 34, 45, 46 b, 27, 31, 42, exploration 5 et l'oscillateur demandent des familles
+  nouvelles dans les applis sur mesure. 56gen94 : un seul support ajouté (Newton f′ ⁄ f, composée, L'Hospital sans forme
+  indéterminée : valeur corrigée = un nombre ou une limite, hors des deux familles « tangente » ⁄ « extremums » ; « f′(a) = 0
+  donc extremum » existe déjà, `sansChangement`). 56gen97 : désert (ex. 38) non ajouté (ses vitesses donnent 20 ⁄ √3, hors
+  des vitesses « décimales » du sauveteur), deux avions (ex. 40) non plus.
+- **Mesuré** (outils du dossier `c56-derivees/D2` : `copier.mjs`, `identite.ts`, `identite-norm.ts`, `collecteur.ts`,
+  `quiz.ts`, `niveaux.ts`, `verif-quiz.py`, `parcours.ts`, `docs.cjs`) : collecteur 300 tirages par variante ajoutée + 30 par
+  variante de chaque adaptateur (10 890 écrans ⁄ sorties) — réponses RECALCULÉES depuis les données (racine carrée parfaite,
+  décimaux exacts, erreur dans la plage, taux entier, minimum de la dilatation à 4 °C, x₀ de la station par balayage,
+  longueur c√r non entière, pente exacte k·m·b^(m − n) ⁄ n), justes acceptées (aussi « y = … », « 6sqrt(2) »), modifiées
+  refusées, options fausses refusées, illisible → `parse_error`, exemple du placeholder jamais juste, message illisible au
+  gabarit, aucun message ciblé sur une réponse juste, KaTeX strict de tous les textes, barème = 4, aucun renvoi > 16 ni
+  numéro de chapitre : 0 anomalie ; part des variantes ajoutées au tirage libre de l'appli 0,25 ⁄ 0,34 ⁄ 0,20 ⁄ 0,21. Quiz :
+  510 affirmations, sans doublon, KaTeX strict, sessions complètes sans répétition, 0 anomalie. Playwright (build de test, `vite
+  preview`, iPhone 13 clair dsf 3 et 1 280 px sombre ; `?code=` de chaque variante ajoutée parcouru avec les BONNES réponses
+  — choix compris —, passe illisible sur le premier écran à champs : message au gabarit, aucune tentative comptée ; variantes
+  d'origine et applis sur mesure 56gen92, 93, 96, 98, 100 ouvertes ; quiz : thèmes `definitionFormelle` et `tauxLies`
+  (16 ⁄ 16) et `calculParDefinition` (35 ⁄ 35) sans répétition, bon dénominateur) : 98 parcours, 0 défaut (0 erreur console,
+  scrollWidth = largeur, aucun « $ », « [[ », `.katex-error`, numéro de chapitre ni « y = ax + b », en-tête « 5e (6h) »).
+  Documents réels (serveur Vite de contrôle, `construirePlan` → `genererDocumentsDepuisPlan` : évaluation 2 séries calculatrice
+  autorisée — 56gen92–100, toutes leurs variantes, vrai ⁄ faux `lagrangeRolle`, `hospital`, `tauxLies` — et interdite — six
+  générateurs, vrai ⁄ faux `composee`, `pointsNonDerivables`, `exposantsRationnels` —, + aménagée + corrigé + grille + Word
+  copie ⁄ corrigé ; feuille + aménagée) : 18 HTML, séries de même longueur (43 ⁄ 43, 40 ⁄ 40), toutes les variantes ajoutées
+  présentes, 0 `.katex-error`, 0 « $ », 0 débordement réel ni formule scindée à 680 ⁄ 820 ⁄ 1 280 px (`debord.cjs` de
+  `c56-limites/D2`, 54 rendus ; à 680 px la page A4 de 794 px dépasse la fenêtre, comme aux chantiers précédents).
+  `controle:lecture`, `controle:lisibilite` (chapitre déclaré : 0 phrase > 25 mots), liens nommés, énoncés : verts.

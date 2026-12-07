@@ -947,6 +947,26 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen80'] = versionPapier(adaptateur56gen80) as 
 // ⟨chantier D1 : 56gen82–56gen91⟩
 // (séparateur)
 // ⟨chantier D2 : 56gen92–56gen100⟩
+/** 5e (6h) — « Dérivées et applications » : copies enrichies 56gen92–56gen100 (chantier D2, 07/12/2026). */
+import { adaptateurEvaluationEtudierFonction as adaptateur56gen92 } from '../entrainement/5e-6h/generateurs56/etudierFonction/exportEvaluation'
+import { adaptateurEvaluationFonctionConditions as adaptateur56gen93 } from '../entrainement/5e-6h/generateurs56/fonctionConditions/exportEvaluation'
+import { adaptateurEvaluationDetectiveDerivees as adaptateur56gen94 } from '../entrainement/5e-6h/generateurs56/detectiveDerivees/exportEvaluation'
+import { adaptateurEvaluationApproximationAffine as adaptateur56gen95 } from '../entrainement/5e-6h/generateurs56/approximationAffine/exportEvaluation'
+import { adaptateurEvaluationOptimisationGeometrique as adaptateur56gen96 } from '../entrainement/5e-6h/generateurs56/optimisationGeometrique/exportEvaluation'
+import { adaptateurEvaluationOptimisationDistance as adaptateur56gen97 } from '../entrainement/5e-6h/generateurs56/optimisationDistance/exportEvaluation'
+import { adaptateurEvaluationContexteEconomique as adaptateur56gen98 } from '../entrainement/5e-6h/generateurs56/contexteEconomique/exportEvaluation'
+import { adaptateurEvaluationTauxInstantane as adaptateur56gen99 } from '../entrainement/5e-6h/generateurs56/tauxInstantane/exportEvaluation'
+import { adaptateurEvaluationVitessePosition as adaptateur56gen100 } from '../entrainement/5e-6h/generateurs56/vitessePosition/exportEvaluation'
+
+EVALUATION_ADAPTER_REGISTRY_56['56gen92'] = versionPapier(adaptateur56gen92) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen93'] = versionPapier(adaptateur56gen93) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen94'] = versionPapier(adaptateur56gen94) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen95'] = versionPapier(adaptateur56gen95) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen96'] = versionPapier(adaptateur56gen96) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen97'] = versionPapier(adaptateur56gen97) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen98'] = versionPapier(adaptateur56gen98) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen99'] = versionPapier(adaptateur56gen99) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen100'] = versionPapier(adaptateur56gen100) as unknown as AdaptateurFeuilleExercices<never>
 // (séparateur)
 // ⟨chantier E1 : 56gen102–56gen105⟩
 // (séparateur)

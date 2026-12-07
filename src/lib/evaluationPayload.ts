@@ -165,6 +165,7 @@ export type IdGenerateurPilote =
   // ⟨chantier D1⟩
   // (séparateur)
   // ⟨chantier D2⟩
+  | '56gen92' | '56gen93' | '56gen94' | '56gen95' | '56gen96' | '56gen97' | '56gen98' | '56gen99' | '56gen100'
   // (séparateur)
   // ⟨chantier E1⟩
   // (séparateur)
@@ -458,6 +459,32 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'piegesClassiques', label: '' },
   // ⟨5e (6h), « Dérivées et applications » (slug derivees-et-applications) : réservé au quiz 56gen101 (chantier D2) — une
   //   ligne par thème, reliée au point du chapitre (sections nombre-derive … vitesses-taux-lies, voir le plan).⟩
+  // 5e (6h), « Dérivées et applications » : quiz 56gen101 (chantier D2, 07/12/2026), thèmes reliés aux points du chapitre
+  // (dix thèmes de la 4h, dix nouveaux).
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'calculParDefinition', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'definitionFormelle', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'equation-tangente', quizTheme: 'tangentes', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'fonction-derivee-usuelles', quizTheme: 'exposantsRationnels', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'fonction-derivee-usuelles', quizTheme: 'fonctionDerivee', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'regles-derivation', quizTheme: 'fonctionDerivee', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'regles-derivation', quizTheme: 'derivableContinue', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'derivee-composee', quizTheme: 'composee', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'points-non-derivables', quizTheme: 'pointsNonDerivables', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lagrange-croissance', quizTheme: 'lagrangeRolle', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lagrange-croissance', quizTheme: 'reconnaissanceGraphique', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'extremums-etude-locale', quizTheme: 'etudeLocaleEtGraphique', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'extremums-etude-locale', quizTheme: 'extremaBornes', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', quizTheme: 'concavite', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', quizTheme: 'reconnaissanceGraphique', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', quizTheme: 'etudeLocaleEtGraphique', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', quizTheme: 'etudeComplete', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'regle-hospital', quizTheme: 'hospital', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', quizTheme: 'newtonRaphson', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', quizTheme: 'tangentes', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'optimiser-geometrie', quizTheme: 'optimisation', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'cout-marginal-benefice', quizTheme: 'economie', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', quizTheme: 'mouvement', label: '' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', quizTheme: 'tauxLies', label: '' },
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {
