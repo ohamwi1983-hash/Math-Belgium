@@ -5774,3 +5774,64 @@ d'ensembles, boutons de champ, choix —, passe illisible sur le premier écran 
 réels (évaluation 2 séries + aménagée + corrigé + grille + Word copie / corrigé / grille, calculatrice interdite et autorisée,
 une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux exercices par variante + trois vrai/faux) : 20 HTML,
 6 Word non vides, 0 `.katex-error`, 0 débordement ni formule coupée à 680 / 820 / 1 280 px, 18 à 21 lignes regroupées.
+
+## 5e (6h), « Dérivées et applications », chantier D1 — copies enrichies 56gen82–56gen91 (07/12/2026)
+
+- **Copies** (119 fichiers, `copier.mjs` du dossier de travail `c56-derivees/D1`, repris de `c56-limites/D1`) : 56gen82 ← 5gen26
+  (`generateurs56/definitionDerivee`), 56gen83 ← 5gen28 (`tangentes`), 56gen84 ← 5gen73 (`lectureTangente`), 56gen85 ← 5gen27
+  (`fonctionDerivee`), 56gen86 ← 5gen75 (`derivabilite`), 56gen87 ← 5gen29 (`etudeLocale`), 56gen88 ← 5gen34 (`extremaBornes`),
+  56gen89 ← 5gen25 (`association`), 56gen90 ← 5gen30 (`lectureGraphiqueDerivees`), 56gen91 ← 5gen74 (`graphiqueDerivee`). En-tête
+  « 5e (6h) — Entraînement » ⁄ « Dérivées et applications » ; crochets `__debug56genN`. Alias provisoires du registre remplacés ;
+  adaptateurs dans `EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`) ; union `IdGenerateurPilote` ; `generateursPilote.ts`
+  (sections `nombre-derive`, `equation-tangente` ×2, `regles-derivation`, `points-non-derivables`, `extremums-etude-locale` ×2,
+  `concavite-inflexion`, `lecture-graphique-fprime` ×2 ; processus de la 4h : 1 pour 56gen84, 2 pour 56gen86 et 56gen91, 3 pour
+  56gen88) ; regroupements = ceux de la 4h (56gen82, 83, 85, 87, 90) ; **chapitre activé** dans `chapitresFonctionnels.ts`.
+  Descriptions des dix cartes réécrites (phrases courtes, variantes ajoutées nommées).
+- **Identité** (`identite.ts`, 60 graines × (tirage libre + chaque variante d'origine), 5 040 tirages) : instance ET sorties papier
+  (énoncé, énoncé papier, corrigé, brève, barème, profil, critères, regroupement) identiques à la 4h AVANT les enrichissements ;
+  APRÈS, identiques une fois normalisés les renvois « (cours, point n) » et, pour 56gen86, le verdict « point de rebroussement »
+  ajouté à la liste de l'énoncé papier et à la règle du corrigé (`identite-norm.ts`, 0 écart).
+- **Renvois au cours** remis à la numérotation 6h (16 points) : constantes LOCALES aux corrigés à la place des `COURS_*` importés de
+  `ui5e/corrigeDerivees1|2` — définition 1, tangentes 2, dérivées usuelles 3, règles 4 (dont « dérivable donc continue »), chaîne
+  5, nombres dérivés à gauche ⁄ à droite et points non dérivables 6, signe de f′ 7, extremums et étude locale 8 (ex-points 5 et 10
+  de la 4h), concavité 9, lecture graphique 10.
+- **Profils revus pour la Casio Graph Math+** : aucun `calcul: 'exacte'` dans les dix copies (déjà retirés en 4h) ; la Graph Math+
+  donne f′(a) numérique (d⁄dx) mais la démarche est demandée partout : rien à changer. 56gen88 garde `calculatriceIndispensable`.
+- **Variantes ajoutées** (EN FIN de catalogue, sur les ÉCRANS de la copie — voie 1 ; tirage libre de l'adaptateur et des `?code=`
+  = celui de la 4h ; l'appli tire la nouveauté par `genererExercice56genNLibre`, un `?code=` libre rejoue le tirage d'origine) :
+  56gen82 `racineLineaire` (1⁄4 ; f(x) = k√(px + c), p de 2 à 5, pa + c = s² — exercice « utiliser la définition » du manuel,
+  √(2x + 6) en 5 → f′(5) = 1⁄4 ; famille « racine » avec un facteur `p` FACULTATIF, types locaux `definitionDerivee/core/types56.ts` ;
+  taux k·p ⁄ (√(ph + s²) + s) ; message de forme propre) ; 56gen84 `penteFine` (1⁄4 ; pente de t en tiers ou en quarts, B à trois
+  ou quatre carreaux de A ; ≈ deux tiers des tirages acceptés ont une pente négative) ; 56gen86 `absolueCarre` (c|x² − r²| + b en
+  ±r, demi-pentes ∓2|a|c — exploration 11), `rebroussement` (c√|x − a| + b : taux −c ⁄ √(−h) et c ⁄ √h) et `produitAbsolue`
+  (c(x − a)|x − a| + mx + p : dérivable, f′(a) = m) (1⁄3, un tiers chacune) — verdict « point de rebroussement » (cours, point 6)
+  proposé pour TOUTES les variantes (sinon l'option trahirait la variante), messages ciblés du verdict, corrigé et figure (deux
+  branches, demi-tangente verticale commune) ; 56gen91 `affine` (1⁄5 ; f′(x) = k(x − h), f parabole : un extremum, convexe ou
+  concave sur ℝ, aucun point d'inflexion — dérivées −2x et 2x − 1 de l'exercice « à chaque fonction, sa dérivée »).
+- **Écarts au plan** (§ 3.1, enrichissements « proposés ») : 56gen82 — « borne du domaine » (√(2x + 6) en −3) non faite : l'écran
+  « limite » de la copie n'a pas de bouton « n'existe pas » ; vitesse instantanée couverte par 56gen99 ⁄ 56gen100. 56gen83 — x² + 5x − 2,
+  x²(x + 2) et la double tangence (exercice 47) sont déjà dans les familles d'origine ; √(5x + 3) en 3 (f(3) = 3√2) et
+  (1 + sin x) ⁄ (1 + cos x) sortent des écrans (valeurs exactes en nombres entiers). 56gen84 — tangente verticale non faite (écrans
+  « f′(a) = » et « y = … ») : couverte par 56gen86. 56gen85 — radicaux et exposants rationnels non faits : un nouveau noyau aurait
+  touché une vingtaine d'aiguillages de types partagés avec la 4h ; dérivation des radicaux couverte par 56gen102 (E1). 56gen87,
+  56gen88 — non faits : le générateur (`index.ts`) est partagé en 4h avec d'autres générateurs (copie supplémentaire nécessaire),
+  l'exercice 43 a des coefficients décimaux (moteur à coefficients entiers) et le point non dérivable de √(x³ + x²) demande un écran
+  nouveau (couvert par 56gen105) ; l'exercice 39 (minimum à une borne) est trigonométrique. 56gen89 — l'exercice 11 est déjà la famille
+  « graphe ↔ énoncé verbal » ; « trois colonnes » = écran nouveau. 56gen90 — exercice 12 (rebroussement, anguleux sur le graphique) :
+  figures nouvelles, non fait. 56gen91 — exercice 24 b (choisir le graphique de f) : écran de choix nouveau, non fait.
+- **Mesuré** (outils du dossier `c56-derivees/D1` : `copier.mjs`, `identite.ts`, `identite-norm.ts`, `t82.ts`, `t84.ts`, `t86.ts`,
+  `t91.ts`, `parcours.cjs`, `docs.cjs`) : 300 tirages par variante ajoutée (6 variantes, 1 800 tirages) — réponses RECALCULÉES
+  indépendamment (dérivée par différences finies, carré parfait sous la racine, limites du taux à 10⁻⁸, coefficients de f′) jugées
+  justes à chaque écran, réponse modifiée refusée, facteur p oublié refusé (56gen82), forme non réduite refusée sans tentative,
+  illisible → `parse_error`, exemples des champs jamais justes (56gen84), message ciblé pour chaque verdict faux (56gen86), KaTeX
+  strict de tous les textes (écran, aides, réponses, corrigé, papier, barème ; 68 400 formules) : 0 anomalie.
+  Playwright (build de test `--mode test`, `vite preview`, iPhone 13 clair et 1 280 px sombre ; dix applis, variantes d'origine
+  première et dernière et variantes ajoutées ouvertes par `?code=` ; 56gen84 `penteFine` et les trois variantes de 56gen86 :
+  passe juste complète — boutons ±∞ du mode `limite`, verdict — jusqu'à « Nouvel exercice », passe fausse — illisible sans
+  tentative, réponses fausses jusqu'à la réponse révélée —) : 60 parcours, 0 défaut (0 erreur console, scrollWidth = largeur,
+  aucun « $ », « [[ », NaN, `.katex-error` ni numéro de chapitre).
+  Documents réels (serveur Vite de contrôle, `construirePlan` → `genererDocumentsDepuisPlan` : évaluation 2 séries calculatrice
+  interdite (deux colonnes) ⁄ autorisée, deux exercices par variante ajoutée, + aménagée + corrigé + grille + Word copie ⁄ corrigé ⁄
+  grille ; feuille + aménagée, une et deux colonnes ; puis TOUTES les variantes d'origine des dix copies) : 38 HTML, 12 Word non
+  vides, 0 `.katex-error`, 0 formule coupée ni tronquée, 0 débordement à 820 et 1 280 px (à 680 px, la page A4 de 794 px dépasse
+  la fenêtre pour tous les documents, comme aux chantiers D1 précédents).
