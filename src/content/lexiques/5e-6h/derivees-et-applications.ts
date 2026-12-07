@@ -120,6 +120,33 @@ const motsNombreDerive: MotDuCours[] = [
     exemple: '$x^4-2x^2+1 = (x-1)^2(x+1)^2$ a deux racines doubles, 1 et −1.',
     etape: 'equation-tangente',
   },
+  {
+    mot: 'accroissement',
+    formes: ['accroissements'],
+    definition: 'La différence $\\Delta x = b-a$ quand x passe de a à b (ou la variation $\\Delta y$ qui lui correspond). Il peut être négatif ou nul.',
+    exemple: 'Quand x passe de 2 à $1{,}6$ : $\\Delta x = -0{,}4$.',
+    etape: 'nombre-derive',
+  },
+  {
+    mot: 'taux moyen',
+    definition: 'Le quotient $\\dfrac{\\Delta y}{\\Delta x}$ entre deux valeurs de la variable : la pente de la sécante.',
+    exemple: 'Pour l\'épidémie, le taux moyen sur $[0\\,;3]$ vaut 63 malades par jour.',
+    etape: 'nombre-derive',
+  },
+  {
+    mot: 'taux instantané',
+    formes: ['taux ponctuel'],
+    definition: 'Le taux en une seule valeur de la variable : la limite du taux moyen quand h tend vers 0. C\'est le nombre dérivé.',
+    exemple: 'La vitesse instantanée du ressort en $t = 1$ vaut environ $0{,}427$ cm/s.',
+    etape: 'nombre-derive',
+  },
+  {
+    mot: 'réel isolé',
+    formes: ['réels isolés'],
+    definition: 'Un réel du domaine qui est seul, loin des autres réels du domaine. Une fonction n\'est jamais dérivable en un réel isolé.',
+    exemple: 'Dans $\\{0\\} \\cup [1\\,;2]$, le réel 0 est isolé.',
+    etape: 'nombre-derive',
+  },
   // ⟨mots à ajouter (points 1–2, chantier R1)⟩
 ]
 
@@ -171,6 +198,26 @@ const motsCalculer: MotDuCours[] = [
     definition: 'La règle pour dériver une composée : si $f(x) = g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$.',
     exemple: '$\\big((2x-1)^3\\big)\' = 2 \\cdot 3(2x-1)^2 = 6(2x-1)^2$.',
     etape: 'derivee-composee',
+  },
+  {
+    mot: 'exposant rationnel',
+    formes: ['exposants rationnels', 'puissance à exposant rationnel', 'puissances à exposant rationnel'],
+    definition: 'Un exposant qui est une fraction d\'entiers. Pour $a > 0$, $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$.',
+    exemple: '$\\sqrt{2} = 2^{\\frac{1}{2}}$ et $8^{\\frac{2}{3}} = \\sqrt[3]{64} = 4$.',
+    etape: 'fonction-derivee-usuelles',
+  },
+  {
+    mot: 'radical',
+    formes: ['radicaux'],
+    definition: 'Une racine n-ième, notée $\\sqrt[n]{b}$. Le nombre n est l\'indice du radical.',
+    exemple: '$\\sqrt[3]{5^5} \\cdot \\sqrt[6]{5^2} = 5^{\\frac{5}{3}} \\cdot 5^{\\frac{1}{3}} = 25$.',
+    etape: 'fonction-derivee-usuelles',
+  },
+  {
+    mot: 'raisonnement par récurrence',
+    definition: 'On montre qu\'une formule est vraie pour 1, puis qu\'elle passe de n à $n+1$. Elle est alors vraie pour tous les entiers.',
+    exemple: '$(x^n)\' = n\\,x^{n-1}$, de proche en proche grâce à $x^{n+1} = x \\cdot x^n$.',
+    etape: 'regles-derivation',
   },
   // ⟨mots à ajouter (points 3–5, chantier R1)⟩
 ]

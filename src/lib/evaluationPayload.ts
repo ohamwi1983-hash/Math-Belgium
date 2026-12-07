@@ -2339,7 +2339,52 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // ids de sections différents), puis les exemples nouveaux. Chaque chantier R remplace SON repère. Le coordinateur
   // ajoute le chapitre à CHAPITRES_ENONCES_VERIFIES à la fusion.
   'derivees-et-applications': {
-    // ⟨chantier R1 : nombre-derive, equation-tangente, fonction-derivee-usuelles, regles-derivation, derivee-composee⟩
+    // Chantier R1 (points 1–5) : énoncés des exemples copiés de la 5e (4h) repris de 'derivees-applications' (même
+    // badge ⁄ label), puis ceux des exemples nouveaux (manuel 6h).
+    'nombre-derive': [
+      { cle: 'une épidémie', enonce: "Pendant une épidémie, le nombre de malades vaut $N(t) = 24t^2 - t^3 + 50$, où $t$ compte les jours. Calcule la variation de $N$ et son taux moyen sur $[0\\,;3]$, $[3\\,;6]$, $[6\\,;9]$, $[9\\,;12]$, puis sur $[0\\,;12]$ et sur $[12\\,;18]$. Interprète la différence entre variation et taux moyen." },
+      { cle: 'accroissements négatifs', enonce: "Soit $f(x) = x^2 + 5x - 8$. La variable $x$ passe de $2$ à $1{,}6$. Calcule $\\Delta x$, $\\Delta y$ et le taux moyen $\\dfrac{\\Delta y}{\\Delta x}$, puis interprète son signe sur le graphique." },
+      { cle: 'sur une fonction quadratique', enonce: "Soit $f(x) = x^2 - 3$. Calcule $f'(2)$ par la définition : $f(2)$, puis $f(2+h)$ développé, le taux d'accroissement simplifié, et enfin sa limite quand $h \\to 0$." },
+      { cle: 'au bout d\'un ressort', enonce: "La position d'une masse accrochée à un ressort vaut $E(t) = \\sin(1{,}21\\,t)$ ($E$ en cm, $t$ en secondes, angle en radians). Calcule sa vitesse moyenne entre $1$ et $1 + h$ pour $h = 0{,}1$, $0{,}01$, $0{,}001$ et pour les valeurs opposées, puis estime sa vitesse instantanée à l'instant $t = 1$." },
+      { cle: 'sur une fonction rationnelle', enonce: "Soit $f(x) = \\dfrac{2x+1}{x-1}$. Calcule $f'(2)$ par la définition, en simplifiant le taux d'accroissement par $h$ avant de passer à la limite." },
+      { cle: 'avec une racine (expression conjuguée)', enonce: "Soit $f(x) = \\sqrt{x+5}$. Calcule $f'(4)$ par la définition du nombre dérivé." },
+      { cle: 'quand le nombre dérivé n\'existe pas', enonce: "Soit $f(x) = \\sqrt{2x+6}$, définie pour $x \\geq -3$. Étudie, par la définition, l'existence de $f'(-3)$, puis calcule $f'(5)$." },
+    ],
+    'equation-tangente': [
+      { cle: 'tangente en un point donné', enonce: "Soit $f(x) = x^2 - 2x + 1$. Détermine l'équation de la tangente à la courbe de $f$ au point d'abscisse $3$." },
+      { cle: 'puis la tracer avec sa pente', enonce: "Soit $f(x) = x^3 - 2x + 1$. Détermine l'équation de la tangente à la courbe de $f$ au point d'abscisse $1{,}5$, puis explique comment la tracer à l'aide de sa pente." },
+      { cle: 'aucune tangente horizontale', enonce: "Soit $f(x) = x^3 - 3x^2 + 6x$. La courbe de $f$ admet-elle des tangentes horizontales ? Justifie." },
+      { cle: 'sur une tangente tracée', enonce: "La courbe d'une fonction $f$ passe par le point $A(1\\,;2)$ ; sa tangente en A passe aussi par le point $B(3\\,;1)$. Donne $f(1)$ et $f'(1)$, puis l'équation de la tangente en A." },
+      { cle: 'double tangence', enonce: "Soit $f(x) = x^4 - 2x^2 + 2x + 1$. Détermine la tangente à la courbe de $f$ au point d'abscisse $1$, puis montre que cette droite est aussi tangente à la courbe en un second point, que tu détermineras." },
+      { cle: 'a est racine double de f(x) − t(x)', enonce: "Soit $f$ une fonction polynomiale et $t(x) = f(a) + f'(a)(x-a)$ sa tangente au point d'abscisse $a$. Démontre que $f(x) - t(x)$ est divisible par $(x-a)^2$." },
+    ],
+    'fonction-derivee-usuelles': [
+      { cle: 'obtenue directement par la définition', enonce: "Soit $f(x) = 2x^2 - 3x$. Détermine $f'(x)$ à partir de la définition, comme limite du taux d'accroissement $\\dfrac{f(x+h)-f(x)}{h}$." },
+      { cle: 'toutes les pentes', enonce: "Soit $f(x) = -2x^2 + 3x$. Détermine $f'(x)$ par la définition, puis la pente de la tangente à la courbe de $f$ aux points d'abscisses $1$, $2$, $-1$ et $\\dfrac{3}{4}$. Que se passe-t-il en $\\dfrac{3}{4}$ ?" },
+      { cle: 'puis k, x, kx', enonce: "Démontre, à partir de la définition du nombre dérivé, que $(x^2)' = 2x$, que $(k)' = 0$, $(x)' = 1$ et $(kx)' = k$, puis que $(x^n)' = n\\,x^{n-1}$ pour tout entier $n \\geq 2$, à l'aide de la factorisation de $a^n - b^n$." },
+      { cle: 'Démonstration — 1⁄x et √x', enonce: "Démontre, à partir de la définition du nombre dérivé, que pour $f(x) = \\dfrac{1}{x}$ (avec $x \\neq 0$), $f'(x) = -\\dfrac{1}{x^2}$, et que pour $f(x) = \\sqrt{x}$ (avec $x > 0$), $f'(x) = \\dfrac{1}{2\\sqrt{x}}$." },
+      { cle: 'radicaux de même base', enonce: "Calcule sans calculatrice, en écrivant chaque radical comme une puissance : $\\sqrt[3]{5^5} \\cdot \\sqrt[6]{5^2}$, $\\sqrt[4]{7^3} \\cdot \\sqrt[8]{49}$ et $\\dfrac{\\sqrt[3]{10\\,000}}{\\sqrt[6]{100\\,000}} \\cdot \\sqrt{10}$." },
+      { cle: 'sans calculatrice', enonce: "Calcule sans calculatrice $\\left(\\dfrac{1}{16}\\right)^{\\frac{5}{2}}$ et $0{,}0625^{-\\frac{1}{4}}$." },
+      { cle: 'dériver un radical', enonce: "Calcule la dérivée de $f(x) = \\sqrt[11]{x^7}$ pour $x > 0$, en passant par une puissance à exposant rationnel, et écris le résultat avec un radical." },
+    ],
+    'regles-derivation': [
+      { cle: 'dérivable en a est continue', enonce: "Démontre qu'une fonction dérivable en $a$ est continue en $a$. La réciproque est-elle vraie ? Justifie." },
+      { cle: '|x| en 0', enonce: "Soit $f(x) = |x|$. Montre que $f$ est continue en $0$, mais qu'elle n'est pas dérivable en $0$, en étudiant le taux d'accroissement à gauche et à droite." },
+      { cle: "(k·u)′ = k·u′ et (u + v)′ = u′ + v′", enonce: "Démontre, à partir de la définition du nombre dérivé, que $(k \\cdot u)' = k \\cdot u'$ et que $(u+v)' = u' + v'$." },
+      { cle: 'le produit non', enonce: "Soient $f(x) = x^2 + 2x + 1$ et $g(x) = \\dfrac{1}{x}$. Calcule $(f \\cdot g)'(x)$ en développant d'abord le produit, puis compare avec $f'(x) \\cdot g'(x)$ et avec $f'(x)\\,g(x) + f(x)\\,g'(x)$. Que conclus-tu ?" },
+      { cle: "la dérivée d’un produit", enonce: "Démontre, à partir de la définition du nombre dérivé, que $(uv)' = u'v + uv'$ pour deux fonctions $u$ et $v$ dérivables." },
+      { cle: "la dérivée d’un quotient", enonce: "Démontre, à partir de la définition du nombre dérivé, que $\\left(\\dfrac{1}{v}\\right)' = -\\dfrac{v'}{v^2}$, puis déduis-en que $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$." },
+      { cle: "(tan x)′", enonce: "Démontre que $(\\tan x)' = \\dfrac{1}{\\cos^2 x}$ là où $\\cos x \\neq 0$, puis que $(\\tan x)' = 1 + \\tan^2 x$." },
+      { cle: 'règle du produit', enonce: "Calcule la dérivée de $f(x) = (2x+1)(x^2-3)$ à l'aide de la règle du produit, puis réduis le résultat." },
+      { cle: 'règle du quotient', enonce: "Calcule la dérivée de $f(x) = \\dfrac{x^2+1}{x-2}$ à l'aide de la règle du quotient, puis réduis le numérateur." },
+      { cle: 'avec sinus et cosinus', enonce: "Calcule la dérivée de $f(x) = \\dfrac{2+\\sin x}{2+\\cos x}$ et simplifie le numérateur." },
+    ],
+    'derivee-composee': [
+      { cle: 'règle de la chaîne', enonce: "Calcule la dérivée de $f(x) = (2x-1)^3$ en identifiant la fonction intérieure et la fonction extérieure." },
+      { cle: 'puis avec un cube', enonce: "Calcule la dérivée de $f(x) = \\sin(x^2+1)$, puis celle de $q(x) = (3x^2-7x)^3$, en identifiant chaque fois la fonction intérieure et la fonction extérieure." },
+      { cle: 'le carré d\'un sinus', enonce: "Calcule la dérivée de $f(x) = \\sin^2(3x+2)$ en décomposant la fonction en trois étages." },
+      { cle: 'une racine d\'un quotient', enonce: "Calcule la dérivée de $f(x) = \\sqrt{\\dfrac{2+x}{2-x}}$ pour $-2 < x < 2$, puis simplifie-la." },
+    ],
     // (séparateur)
     // ⟨chantier R2 : points-non-derivables … etude-complete-derivees⟩ — rédigé (07/12/2026) : énoncés des blocs copiés
     // de 'derivees-applications' repris (même clé), puis les exemples nouveaux.
@@ -5625,7 +5670,84 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
   // 5e (6h) « Dérivées et applications » (squelette C56D) : questions de compréhension par point ; reprendre celles de
   // 'derivees-applications' pour les points copiés (nouveaux ids de sections). Chaque chantier R remplace SON repère.
   'derivees-et-applications': {
-    // ⟨chantier R1 : points 1–5⟩
+    // Chantier R1 (points 1–5) : questions de 'derivees-applications' reprises (texte allégé, sans majuscules
+    // d'insistance), puis questions sur les ajouts du manuel 6h.
+    'nombre-derive': [
+      {
+        enonce:
+          "Le taux d'accroissement $\\dfrac{f(a+h)-f(a)}{h}$ donne toujours la forme $\\frac{0}{0}$ si on y remplace directement $h$ par 0. Pourquoi cela n'empêche-t-il pas $f'(a)$ d'exister ?",
+        corrige:
+          "Le numérateur $f(a+h)-f(a)$ tend vers 0 en même temps que le dénominateur $h$ : c'est une forme indéterminée, pas une preuve que la limite n'existe pas. On simplifie d'abord par $h$ ; l'expression simplifiée n'a plus rien d'indéterminé, et sa limite donne $f'(a)$.",
+      },
+      {
+        enonce:
+          "Un accroissement $\\Delta x$ peut-il être négatif ? Que dit alors le signe du taux moyen $\\dfrac{\\Delta y}{\\Delta x}$ ?",
+        corrige:
+          "Oui : si $x$ passe de 2 à $1{,}6$, $\\Delta x = -0{,}4$. Le signe du taux moyen dit si la sécante monte (taux positif) ou descend (taux négatif). Pour $x^2+5x-8$, $\\Delta y = -3{,}44$ et le taux vaut $8{,}6 > 0$ : la sécante monte.",
+      },
+      {
+        enonce:
+          "$f(x) = \\sqrt{2x+6}$ est définie en $-3$. Pourquoi n'est-elle pas dérivable en $-3$ ?",
+        corrige:
+          "Le taux d'accroissement en $-3$ vaut $\\dfrac{\\sqrt{2}}{\\sqrt{h}}$ (avec $h > 0$) et tend vers $+\\infty$. Pour être dérivable, la limite doit être un nombre réel : ici elle est infinie, la tangente est verticale.",
+      },
+    ],
+    'equation-tangente': [
+      {
+        enonce:
+          "Pourquoi la pente d'une tangente ne s'obtient-elle jamais avec deux points distincts de la courbe, même très proches ?",
+        corrige:
+          "Deux points distincts donnent la pente d'une sécante, pas celle de la tangente. La tangente est la position limite des sécantes quand le second point se rapproche du premier ($h \\to 0$). Tant que les points restent séparés, on calcule un taux moyen, pas $f'(a)$.",
+      },
+      {
+        enonce:
+          "Si la tangente en un point a une pente nulle, $f$ est-elle constante autour de ce point ? Justifie avec $f(x) = x^2-2x+1$.",
+        corrige:
+          "Non. $f(x) = x^2-2x+1$ a une tangente horizontale seulement en $x = 1$ : elle décroît avant 1 et croît après 1. Une pente nulle décrit la courbe en ce point seulement, pas autour.",
+      },
+    ],
+    'fonction-derivee-usuelles': [
+      {
+        enonce:
+          "Pourquoi le domaine de dérivabilité d'une fonction peut-il être plus petit que son domaine ? Illustre avec $\\sqrt{x}$.",
+        corrige:
+          "Une fonction peut être définie en un point sans que la limite du taux d'accroissement y existe dans $\\mathbb{R}$. $\\sqrt{x}$ est définie en 0, mais son taux d'accroissement en 0 tend vers $+\\infty$ (tangente verticale) : $0 \\in \\text{dom}\\, f$, mais $0 \\notin \\text{dom}_d f$.",
+      },
+      {
+        enonce:
+          "Pourquoi définit-on $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$ seulement pour $a > 0$ ?",
+        corrige:
+          "Pour $a < 0$, deux écritures de la même fraction donneraient deux résultats : $(-8)^{\\frac{1}{3}}$ vaudrait $\\sqrt[3]{-8} = -2$, mais $(-8)^{\\frac{2}{6}}$ vaudrait $\\sqrt[6]{64} = 2$. Avec $a > 0$, le résultat ne dépend pas de l'écriture de la fraction ; $\\sqrt[3]{-8}$ reste écrit comme un radical.",
+      },
+    ],
+    'regles-derivation': [
+      {
+        enonce:
+          "Une fonction dérivable en $a$ est continue en $a$. Une fonction continue en $a$ est-elle toujours dérivable en $a$ ? Justifie.",
+        corrige:
+          "Non. $|x|$ est continue en 0, mais son taux d'accroissement $\\dfrac{|h|}{h}$ vaut $-1$ à gauche et $1$ à droite : il n'a pas de limite en 0. La courbe y fait un coin.",
+      },
+      {
+        enonce:
+          "Pourquoi $(u \\cdot v)'$ n'est-elle pas égale à $u' \\cdot v'$ ? Que néglige cette erreur ?",
+        corrige:
+          "Quand $x$ avance, le produit change parce que $u$ change (pondéré par la valeur de $v$) et parce que $v$ change (pondéré par la valeur de $u$) : c'est $u'v+uv'$. Avec $f = x^2+2x+1$ et $g = \\dfrac{1}{x}$, $(fg)' = 1-\\dfrac{1}{x^2}$, alors que $f' \\cdot g' = -\\dfrac{2x+2}{x^2}$.",
+      },
+    ],
+    'derivee-composee': [
+      {
+        enonce:
+          "Pourquoi $(\\sin 2x)'$ vaut-il $2\\cos 2x$ et pas $\\cos 2x$ ?",
+        corrige:
+          "$\\sin 2x$ est une composée : l'intérieure $u(x) = 2x$, l'extérieure sinus. On dérive l'extérieure en gardant l'intérieur, $\\cos 2x$, puis on multiplie par la dérivée de l'intérieur, $u'(x) = 2$. Le résultat se retrouve avec $\\sin 2x = 2\\sin x\\cos x$ et la règle du produit.",
+      },
+      {
+        enonce:
+          "Pour dériver $\\sin^2(3x+2)$, combien de dérivées multiplie-t-on ? Lesquelles ?",
+        corrige:
+          "Trois, une par étage : le carré ($2\\sin(3x+2)$), le sinus ($\\cos(3x+2)$) et l'intérieur ($3$). Donc $f'(x) = 6\\sin(3x+2)\\cos(3x+2)$.",
+      },
+    ],
     // (séparateur)
     // ⟨chantier R2 : points 6–11⟩ — rédigé (07/12/2026) : questions de 'derivees-applications' reprises, puis nouvelles.
     'points-non-derivables': [
