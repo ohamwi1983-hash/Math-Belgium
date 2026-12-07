@@ -163,6 +163,7 @@ export type IdGenerateurPilote =
   // ⟨5e (6h) « Dérivées et applications » : réservé — une ligne par chantier : D1 `| '56gen82' … | '56gen91'`,
   //   D2 `| '56gen92' … | '56gen100'`, E1 `| '56gen102' … | '56gen105'`, E2 `| '56gen106' | '56gen107' | '56gen108'`.⟩
   // ⟨chantier D1⟩
+  | '56gen82' | '56gen83' | '56gen84' | '56gen85' | '56gen86' | '56gen87' | '56gen88' | '56gen89' | '56gen90' | '56gen91'
   // (séparateur)
   // ⟨chantier D2⟩
   // (séparateur)
