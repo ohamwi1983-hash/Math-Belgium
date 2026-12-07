@@ -19,7 +19,7 @@ import type {
   ExerciceDefinitionDeriveeRacine,
   ExerciceDefinitionDeriveeRationnelleLineaire,
   ExerciceDefinitionDeriveeRationnelleSimple,
-} from "../../../5e-4h/core5e/definitionDerivee.types";
+} from "./core/types56";
 import type { FractionExacte } from "../../../5e-4h/core5e/limites.types";
 import { entierAleatoire, entierNonNul, reduireFraction } from "../../../5e-4h/generateurs5e/limites/fraction";
 
@@ -116,9 +116,25 @@ export function genererRacine(): ExerciceDefinitionDeriveeRacine {
   return { famille: "racine", k, c: 3, a: 6 };
 }
 
-/** √(a + c), entier par construction. */
+/** √(pa + c), entier par construction (p = 1 pour la famille d'origine). */
 export function racineEnA(e: ExerciceDefinitionDeriveeRacine): number {
-  return Math.round(Math.sqrt(e.a + e.c));
+  return Math.round(Math.sqrt((e.p ?? 1) * e.a + e.c));
+}
+
+/** 5e (6h), variante `racineLineaire` (chantier D1) : f(x) = k√(px + c), p de 2 à 5, pa + c = s² (s de 2 à 5),
+ * comme √(2x + 6) en 5 dans l'exercice « utiliser la définition » du manuel (f′(5) = 1⁄4). */
+export function genererRacineLineaire(): ExerciceDefinitionDeriveeRacine {
+  const k = tirerUn([1, 1, 2, 3]);
+  for (let essai = 0; essai < 400; essai++) {
+    const p = entierAleatoire(2, 5);
+    const s = entierAleatoire(2, 5);
+    const a = entierAleatoire(-6, 8);
+    const c = s * s - p * a;
+    // a ≠ 0 (f(0 + h) n'exerce pas la substitution), c ≠ 0 et |c| modeste.
+    if (a === 0 || c === 0 || Math.abs(c) > 20) continue;
+    return { famille: "racine", k, c, a, p };
+  }
+  return { famille: "racine", k: 1, c: 6, a: 5, p: 2 };
 }
 
 // ============================================================================
@@ -138,7 +154,7 @@ export function valeurFonction(exercice: ExerciceDefinitionDerivee, x: number): 
     case "quadratiqueComplete":
       return exercice.m * x * x + exercice.n * x + exercice.p;
     case "racine":
-      return exercice.k * Math.sqrt(x + exercice.c);
+      return exercice.k * Math.sqrt((exercice.p ?? 1) * x + exercice.c);
   }
 }
 
@@ -183,7 +199,7 @@ export function deriveeExacte(exercice: ExerciceDefinitionDerivee, a: number): F
     case "quadratiqueComplete":
       return reduireFraction(2 * exercice.m * a + exercice.n, 1);
     case "racine":
-      return reduireFraction(exercice.k, 2 * racineEnA(exercice));
+      return reduireFraction(exercice.k * (exercice.p ?? 1), 2 * racineEnA(exercice));
   }
 }
 
@@ -219,6 +235,11 @@ export function genererExerciceDefinitionDeriveeLibre(): ExerciceDefinitionDeriv
   return genererExerciceDefinitionDerivee();
 }
 
+/** 5e (6h) : tirage libre de l'appli — `racineLineaire` une fois sur quatre, sinon le tirage libre de la 4h. */
+export function genererExercice56gen82Libre(): ExerciceDefinitionDerivee {
+  return Math.random() < 1 / 4 ? genererRacineLineaire() : genererExerciceDefinitionDeriveeLibre();
+}
+
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
   { id: "affine", label: "1. Affine — f(x) = mx + p" },
   { id: "quadratique", label: "2. Quadratique — f(x) = mx² + p" },
@@ -226,9 +247,12 @@ export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
   { id: "rationnelleLineaire", label: "4. Rationnelle linéaire — f(x) = (mx + p)/(x − q)" },
   { id: "quadratiqueComplete", label: "5. Quadratique complète — f(x) = mx² + nx + p" },
   { id: "racine", label: "6. Racine — f(x) = k√(x + c)" },
+  // 5e (6h) : ajoutée en fin de catalogue (chantier D1).
+  { id: "racineLineaire", label: "7. Racine d'un binôme — f(x) = k√(px + c)" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceDefinitionDerivee {
+  if (id === "racineLineaire") return genererRacineLineaire();
   if (id === "affine" || id === "quadratique" || id === "rationnelleSimple" || id === "rationnelleLineaire" || id === "quadratiqueComplete" || id === "racine") {
     return genererExerciceDefinitionDerivee(id);
   }

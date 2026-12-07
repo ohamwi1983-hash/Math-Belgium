@@ -142,6 +142,7 @@ export function aide2(e: E, p: PhaseGraphiqueDerivee): AideEcran | null {
     if (e.zeros.length === 0) return { texte: [tx("Ici f′ ne s'annule jamais : f′ peut-elle changer de signe ?")] };
     return { texte: [tx("Pour chacun des zéros "), ...listeL(e.zeros.map((z) => z.x)), tx(", regarde le signe de f′ juste avant et juste après (ton tableau de signes).")] };
   }
+  if (p === "concavite" && e.inflexions.length === 0) return { texte: [tx("Ici la courbe de f′ est une droite : monte-t-elle ou descend-elle, et cela change-t-il quelque part ?")] };
   if (p === "concavite") return { texte: [tx("Repère le point le plus haut ou le plus bas de la courbe de f′ "), ...(e.inflexions.length > 1 ? [tx("(il y en a deux)")] : []), tx(" : avant et après, f′ monte-t-elle ou descend-elle ?")] };
   return { texte: [tx("Cherche les sommets (points le plus haut ou le plus bas localement) de la courbe de f′ — pas ses zéros.")] };
 }

@@ -3,7 +3,7 @@
  * Couche B (5e) — moteur de session pour 5gen26 ("Calculer f'(a) par la définition"). N'importe
  * jamais rien de `src/generateurs5e/`.
  */
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import type { ReglagesSession5e } from "../../../../5e-4h/core5e/session5e.types";
 import { demarrerEtapeTentatives, soumettreEtapeTentatives } from "../../../../5e-4h/moteur/etapeTentatives";
 import type { ReglagesEtape } from "../../../../5e-4h/moteur/etapeTentatives";

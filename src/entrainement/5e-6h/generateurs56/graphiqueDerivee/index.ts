@@ -29,6 +29,12 @@ function developper(k: number, racines: number[]): number[] {
 }
 
 export function construire(variante: VarianteGraphiqueDerivee): ExerciceGraphiqueDerivee {
+  if (variante === "affine") {
+    // 5e (6h) : f′(x) = k(x − h), k ∈ {±1, ±2, ±1/2}, h de −3 à 3.
+    const k = parmi([1, -1, 2, -2, 0.5, -0.5]);
+    const h = entier(-3, 3);
+    return { variante, coefs: developper(k, [h]), zeros: [{ x: h, double: false }], inflexions: [] };
+  }
   if (variante === "deuxZeros") {
     const [d, k] = parmi([[1, 1], [1, -1], [2, 1], [2, -1], [2, 0.5], [2, -0.5]] as const);
     const h = entier(-2, 2);
@@ -58,13 +64,23 @@ export const CATALOGUE_VARIANTES: { id: VarianteGraphiqueDerivee; label: string 
   { id: "zeroDouble", label: "Parabole : f′ s'annule sans changer de signe (palier)" },
   { id: "sansZero", label: "Parabole : f′ ne s'annule pas" },
   { id: "cubique", label: "Cubique : un zéro double et un zéro simple" },
+  // 5e (6h) : ajoutée en fin de catalogue (chantier D1).
+  { id: "affine", label: "Droite : f′ s'annule une fois, f est une parabole" },
 ];
+
+/** Les quatre variantes d'origine (tirage libre de l'adaptateur et des `?code=` inchangé). */
+const ORIGINE = CATALOGUE_VARIANTES.slice(0, 4);
 
 export function construireAvecVarianteId(id: string): ExerciceGraphiqueDerivee {
   const v = CATALOGUE_VARIANTES.find((x) => x.id === id);
-  return construire(v ? v.id : parmi(CATALOGUE_VARIANTES).id);
+  return construire(v ? v.id : parmi(ORIGINE).id);
 }
 
 export function genererExerciceGraphiqueDerivee(): ExerciceGraphiqueDerivee {
-  return construire(parmi(CATALOGUE_VARIANTES).id);
+  return construire(parmi(ORIGINE).id);
+}
+
+/** 5e (6h) : tirage libre de l'APPLI — `affine` une fois sur cinq (comme une variante de plus). */
+export function genererExercice56gen91Libre(): ExerciceGraphiqueDerivee {
+  return Math.random() < 1 / 5 ? construire("affine") : genererExerciceGraphiqueDerivee();
 }

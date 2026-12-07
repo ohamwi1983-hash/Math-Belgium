@@ -3,9 +3,14 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceDerivabilite, PolyU } from "./core/derivabilite";
 import { deriveeEnA, enX, fa, limDroite, limTauxDroite, limTauxGauche, unilaterale, verdict } from "./core/derivabilite";
-import { COURS_DEFINITION, COURS_DERIVEE, COURS_SIGNE, COURS_TANGENTES } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { polyL } from "../../../5e-4h/ui5e/ecrituresLimitesLotG";
-import { aPlusH, figureVerdict, limD, limG, limiteL, reponse, tangenteL, tauxL, xMoinsA } from "./ui/formatDerivabilite";
+import { aPlusH, coefL, figureVerdict, limD, limG, limiteL, reponse, tangenteL, tauxL, xMoinsA } from "./ui/formatDerivabilite";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_DEFINITION = "(cours, point 6)";
+const COURS_DERIVEE = "(cours, point 6)";
+const COURS_SIGNE = "(cours, point 6)";
+const COURS_TANGENTES = "(cours, point 2)";
+const COURS_CONTINUE = "(cours, point 4)";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen75`, une lettre par écran : a) f(a) et limites
@@ -42,6 +47,11 @@ function etapeA(e: E): EtapeCorrection[] {
   if (e.variante === "racine") {
     L.push(ligne(`f(${a})=${e.c === 1 ? "" : e.c === -1 ? "-" : `${e.c}\\cdot `}\\sqrt{${a}-${par(a)}}${e.b === 0 ? "" : e.b > 0 ? `+${e.b}` : e.b}`, "on remplace x par a"), ligne(`=${fa(e)}`, "√0 = 0"));
     L.push(ligne(`\\lim\\limits_{x\\to ${a}^+}f(x)=${fa(e)}`, "x − a tend vers 0, la racine aussi"));
+  } else if (e.variante === "absolueCarre" || e.variante === "rebroussement" || e.variante === "produitAbsolue") {
+    // 5e (6h) : variantes ajoutées (chantier D1) — une seule expression, valable des deux côtés de a.
+    const zero = e.variante === "absolueCarre" ? `\\left|${par(a)}^2-${(e.r ?? 1) ** 2}\\right|=0` : e.variante === "rebroussement" ? `\\sqrt{\\left|${a}-${par(a)}\\right|}=0` : `(${a}-${par(a)})\\left|${a}-${par(a)}\\right|=0`;
+    L.push(ligne(zero, "on remplace x par a"), ligne(`f(${a})=${fa(e)}`, e.variante === "produitAbsolue" ? "il reste le terme du premier degré" : "il reste la constante"));
+    L.push(ligne(`\\lim\\limits_{x\\to ${a}^-}f(x)=\\lim\\limits_{x\\to ${a}^+}f(x)=${fa(e)}`, "la même expression des deux côtés, qui tend vers f(a)"));
   } else if (e.variante === "absolue") {
     const q = e.q;
     const sq = a === 0 ? `${q[2]}` : substitutionX(q, a);
@@ -59,7 +69,7 @@ function etapeA(e: E): EtapeCorrection[] {
   }
   const continue_ = verdict(e) !== "discontinue";
   return [
-    utilise("a", [t("f est continue en a si "), f("\\lim\\limits_{x\\to a^-}f(x)=\\lim\\limits_{x\\to a^+}f(x)=f(a)"), t(` ; une fonction dérivable en a y est continue ${COURS_SIGNE}.`)]),
+    utilise("a", [t("f est continue en a si "), f("\\lim\\limits_{x\\to a^-}f(x)=\\lim\\limits_{x\\to a^+}f(x)=f(a)"), t(` ; une fonction dérivable en a y est continue ${COURS_CONTINUE}.`)]),
     calcul("a", L),
     resultat("a", [...reponse(e, "continuite"), t(continue_ ? " : f est continue en a." : " : f n'est pas continue en a (saut).")]),
     piege("a", [t(e.variante.startsWith("morceaux") ? "Calculer la limite à droite avec le premier morceau, ou f(a) avec le second." : "Croire qu'une fonction continue est forcément dérivable : c'est la suite qui décide.")]),
@@ -103,6 +113,29 @@ function etapeTaux(e: E, cote: "g" | "d", lettre: string): EtapeCorrection[] {
       ligne(`\\dfrac{f(${aPlusH(a)})-f(${a})}{h}=${tauxL(e, cote)}`, "on simplifie par h"),
       ligne(`${cote === "g" ? limG : limD}\\dfrac{f(${aPlusH(a)})-f(${a})}{h}=${limiteL(lim)}`, "h remplacé par 0"),
     ];
+  } else if (e.variante === "rebroussement") {
+    // 5e (6h) : |h| = −h à gauche, h à droite ; h = −(√(−h))² à gauche.
+    const c = coefL(e.c);
+    const sous = cote === "g" ? "-h" : "h";
+    L = [
+      ligne(`\\left|${aPlusH(a)}-${par(a)}\\right|=|h|=${sous}`, cote === "g" ? "h < 0" : "h > 0"),
+      ligne(`f(${aPlusH(a)})-f(${a})=${c}\\sqrt{${sous}}`, `le terme ${e.b} s'en va`.replace(/-(\d)/g, "−$1")),
+      ligne(`\\dfrac{f(${aPlusH(a)})-f(${a})}{h}=${tauxL(e, cote)}`, cote === "g" ? "h = −√(−h) · √(−h)" : "h = √h · √h"),
+      ligne(`${cote === "g" ? limG : limD}${tauxL(e, cote)}=${limiteL(lim)}`, cote === "g" ? "√(−h) tend vers 0⁺" : "√h tend vers 0⁺"),
+    ];
+  } else if (e.variante === "absolueCarre" || e.variante === "produitAbsolue") {
+    // 5e (6h) : la valeur absolue se retire selon le signe, puis taux polynomial.
+    const p = cote === "g" ? e.gauche : e.droite;
+    const enlever =
+      e.variante === "absolueCarre"
+        ? ligne(`(${aPlusH(a)})^2-${(e.r ?? 1) ** 2}=h^2${a > 0 ? "+" : "-"}${Math.abs(2 * a)}h`, (cote === "g") === (a > 0) ? "négatif pour h tout près de 0 : la valeur absolue change le signe" : "positif pour h tout près de 0 : la valeur absolue ne change rien")
+        : ligne(`h\\left|h\\right|=${cote === "g" ? "-h^2" : "h^2"}`, cote === "g" ? "h < 0" : "h > 0");
+    L = [
+      enlever,
+      ligne(`f(${aPlusH(a)})-f(${a})=${polyL([p[0], p[1], 0], "h")}`, "on retire f(a) et on réduit"),
+      ligne(`\\dfrac{f(${aPlusH(a)})-f(${a})}{h}=${tauxL(e, cote)}`, "on simplifie par h"),
+      ligne(`${cote === "g" ? limG : limD}\\dfrac{f(${aPlusH(a)})-f(${a})}{h}=${limiteL(lim)}`, "h remplacé par 0"),
+    ];
   } else L = lignesTauxPoly(e, cote === "g" ? e.gauche : e.droite, cote);
   return [
     utilise(lettre, [t(`Le nombre dérivé à ${cote === "g" ? "gauche" : "droite"} est la limite du taux d'accroissement quand h tend vers 0 ${cote === "g" ? "par valeurs négatives" : "par valeurs positives"} : `), f(`${cote === "g" ? limG : limD}\\dfrac{f(a+h)-f(a)}{h}`), t(` ${COURS_DEFINITION}.`)]),
@@ -121,15 +154,16 @@ function etapeVerdict(e: E, lettre: string): EtapeCorrection[] {
     derivable: "deux limites finies et égales : f′(a) existe",
     anguleux: "deux limites finies différentes : deux demi-tangentes",
     verticale: "limite infinie : tangente verticale, pas de nombre dérivé",
+    rebroussement: "deux limites infinies de signes contraires : point de rebroussement",
     discontinue: `f(a) = ${fa(e)} mais f tend vers ${limDroite(e)} à droite : saut`.replace(/-(\d)/g, "−$1"),
   };
   L.push(ligne(v === "derivable" ? `f'(${e.a})=${deriveeEnA(e)}` : `f'(${e.a})\\text{ n'existe pas}`, justification[v]));
   return [
-    utilise(lettre, [t("f est dérivable en a si les nombres dérivés à gauche et à droite existent (finis) et sont égaux ; deux pentes différentes : point anguleux ; taux qui tend vers l'infini : tangente verticale ; pas continue : pas dérivable "), t(`${COURS_SIGNE}.`)]),
+    utilise(lettre, [t("f est dérivable en a si les nombres dérivés à gauche et à droite existent (finis) et sont égaux ; deux pentes différentes : point anguleux ; taux qui tend vers l'infini : tangente verticale ; deux limites infinies de signes contraires : point de rebroussement ; pas continue : pas dérivable "), t(`${COURS_SIGNE}.`)]),
     { ...calcul(lettre, L), figureHtml: figureVerdict(e) },
     resultat(lettre, reponse(e, "verdict")),
     ...(v === "anguleux" ? [verification(lettre, [t("f est pourtant continue en a (étape 1) : continue ne veut pas dire dérivable.")])] : []),
-    piege(lettre, [t(v === "verticale" ? "Conclure « dérivable » parce que la tangente existe : elle est verticale, sa pente n'est pas un nombre." : "Conclure « dérivable » parce que f est continue.")]),
+    piege(lettre, [t(v === "rebroussement" ? "Conclure « tangente verticale » sans regarder les signes : ici, les deux limites infinies sont de signes contraires." : v === "verticale" ? "Conclure « dérivable » parce que la tangente existe : elle est verticale, sa pente n'est pas un nombre." : "Conclure « dérivable » parce que f est continue.")]),
   ];
 }
 

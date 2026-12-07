@@ -6,8 +6,6 @@ import { ORDRE_ECRANS_EXTREMA_BORNES, type EcranExtremaBornes } from "./moteur/t
 import { formatReponseAttenduePhaseLatex } from "./ui/formatExtremaBornes";
 import { construireSvgTableauVariations } from "./export/svgTableauVariations";
 import {
-  COURS_BORNE,
-  COURS_SIGNE,
   f,
   finaliserDerivees,
   lignesDeriveePoly,
@@ -29,6 +27,9 @@ import {
   type Q,
 } from "../../../5e-4h/ui5e/corrigeDerivees2";
 import { derivativeCoeffs, evalPoly } from "../../../5e-4h/generateurs5e/extremaBornes";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_BORNE = "(cours, point 8)";
+const COURS_SIGNE = "(cours, point 7)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen34 (extrema en contexte borné) — règle

@@ -44,7 +44,7 @@ function enoncePapier(e: E): EnoncePapier {
         f(`a=${e.a}`),
         t(" (nombres dérivés à gauche et à droite). Si f est dérivable en "),
         f(`${e.a}`),
-        t(", donne une équation de la tangente en ce point ; sinon, précise pourquoi (point anguleux, tangente verticale, discontinuité)."),
+        t(", donne une équation de la tangente en ce point ; sinon, précise pourquoi (point anguleux, point de rebroussement, tangente verticale, discontinuité)."),
       ],
       questions: [],
     },

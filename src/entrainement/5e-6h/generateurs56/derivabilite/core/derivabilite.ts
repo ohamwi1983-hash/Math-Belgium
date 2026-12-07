@@ -12,8 +12,19 @@
  * limites γ₁ et γ₂, taux à gauche α₁h + β₁, taux à droite α₂h + β₂ + (γ₂ − γ₁)/h.
  */
 
-export type VarianteDerivabilite = "morceauxDerivable" | "morceauxAnguleux" | "morceauxDiscontinu" | "absolue" | "racine";
-export type VerdictDerivabilite = "derivable" | "anguleux" | "verticale" | "discontinue";
+export type VarianteDerivabilite = "morceauxDerivable" | "morceauxAnguleux" | "morceauxDiscontinu" | "absolue" | "racine" | VarianteDerivabilite56;
+export type VerdictDerivabilite = "derivable" | "anguleux" | "verticale" | "discontinue" | "rebroussement";
+
+/**
+ * 5e (6h) — variantes ajoutées EN FIN de catalogue (chantier D1, 07/12/2026 ; définitions du cours, point 6) :
+ * - `absolueCarre` : f(x) = c|x² − r²| + k en a = ±r : point anguleux, demi-pentes ∓2|a|c (exploration 11, |x² − 1|) ;
+ * - `rebroussement` : f(x) = c√|x − a| + b : taux −c ⁄ √(−h) à gauche, c ⁄ √h à droite, limites infinies de signes
+ *   contraires : point de rebroussement ;
+ * - `produitAbsolue` : f(x) = c(x − a)|x − a| + q(x), q de degré ≤ 1 : dérivable, f′(a) = q′(a) (le « x|x| » du cours).
+ * Les morceaux de part et d'autre de a restent écrits dans la base u = x − a (`gauche`, `droite`) : le taux d'une
+ * variante polynomiale par morceaux se calcule comme avant. `r` : absolueCarre seulement.
+ */
+export type VarianteDerivabilite56 = "absolueCarre" | "rebroussement" | "produitAbsolue";
 
 /** Polynôme de degré ≤ 2 dans la base u = x − a : [α, β, γ]. */
 export type PolyU = [number, number, number];
@@ -28,12 +39,17 @@ export interface ExerciceDerivabilite {
   c: number;
   q: [number, number, number];
   b: number;
+  /** 5e (6h), absolueCarre : f(x) = c|x² − r²| + b (r > 0). */
+  r?: number;
 }
 
 type E = ExerciceDerivabilite;
 
 export function verdict(e: E): VerdictDerivabilite {
   if (e.variante === "racine") return "verticale";
+  if (e.variante === "rebroussement") return "rebroussement";
+  if (e.variante === "absolueCarre") return "anguleux";
+  if (e.variante === "produitAbsolue") return "derivable";
   if (e.variante === "absolue" || e.variante === "morceauxAnguleux") return "anguleux";
   if (e.variante === "morceauxDiscontinu") return "discontinue";
   return "derivable";
@@ -50,21 +66,25 @@ export function enX(p: PolyU, a: number): [number, number, number] {
 
 export function f(e: E, x: number): number {
   if (e.variante === "racine") return x < e.a ? NaN : e.c * Math.sqrt(x - e.a) + e.b;
+  if (e.variante === "rebroussement") return e.c * Math.sqrt(Math.abs(x - e.a)) + e.b;
+  if (e.variante === "absolueCarre") return e.c * Math.abs(x * x - (e.r ?? 1) ** 2) + e.b;
+  if (e.variante === "produitAbsolue") return e.c * (x - e.a) * Math.abs(x - e.a) + e.q[1] * x + e.q[2];
   return x <= e.a ? val(e.gauche, x - e.a) : val(e.droite, x - e.a);
 }
 
-export const fa = (e: E): number => (e.variante === "racine" ? e.b : e.gauche[2]);
-export const limGauche = (e: E): number => e.gauche[2];
-export const limDroite = (e: E): number => (e.variante === "racine" ? e.b : e.droite[2]);
+const sansMorceaux = (e: E): boolean => e.variante === "racine" || e.variante === "rebroussement";
+export const fa = (e: E): number => (sansMorceaux(e) ? e.b : e.gauche[2]);
+export const limGauche = (e: E): number => (sansMorceaux(e) ? e.b : e.gauche[2]);
+export const limDroite = (e: E): number => (sansMorceaux(e) ? e.b : e.droite[2]);
 
 /** Taux d'accroissement (f(a + h) − f(a))/h. */
 export function taux(e: E, h: number): number {
   return (f(e, e.a + h) - fa(e)) / h;
 }
 
-export const limTauxGauche = (e: E): number => e.gauche[1];
+export const limTauxGauche = (e: E): number => (e.variante === "rebroussement" ? (e.c > 0 ? -Infinity : Infinity) : e.gauche[1]);
 export function limTauxDroite(e: E): number {
-  if (e.variante === "racine") return e.c > 0 ? Infinity : -Infinity;
+  if (e.variante === "racine" || e.variante === "rebroussement") return e.c > 0 ? Infinity : -Infinity;
   const saut = e.droite[2] - e.gauche[2];
   if (saut !== 0) return saut > 0 ? Infinity : -Infinity;
   return e.droite[1];

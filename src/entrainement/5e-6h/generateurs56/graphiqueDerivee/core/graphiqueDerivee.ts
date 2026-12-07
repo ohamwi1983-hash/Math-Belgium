@@ -15,7 +15,10 @@ import { intervalle, normaliser } from "../../../../5e-4h/moteur5e/ensemblesReel
  * Les trois premières forment le groupe à verdict « nombre d'extremums » (même allure de parabole).
  */
 
-export type VarianteGraphiqueDerivee = "deuxZeros" | "zeroDouble" | "sansZero" | "cubique";
+/** 5e (6h) : `affine` ajoutée EN FIN de catalogue (chantier D1, 07/12/2026) — f′(x) = k(x − h), une droite (f est une
+ * parabole, comme les dérivées −2x et 2x − 1 de l'exercice « à chaque fonction, sa dérivée » du manuel) : un extremum,
+ * f″ = k constante, f convexe (ou concave) sur ℝ, aucun point d'inflexion. */
+export type VarianteGraphiqueDerivee = "deuxZeros" | "zeroDouble" | "sansZero" | "cubique" | "affine";
 
 export interface ZeroDerivee {
   x: number;

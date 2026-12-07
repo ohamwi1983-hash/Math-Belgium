@@ -39,6 +39,17 @@ const PENTES: [number, number][] = [
   [-3, 2],
   [-2, 1],
 ];
+/** 5e (6h), `penteFine` : pentes en tiers ou en quarts, positives ou négatives (≈ deux tiers des tirages acceptés sont négatifs). */
+const PENTES_FINES: [number, number][] = [
+  [1, 3],
+  [2, 3],
+  [1, 4],
+  [3, 4],
+  [-1, 3],
+  [-2, 3],
+  [-1, 4],
+  [-3, 4],
+];
 const C2 = [0.25, -0.25, 0.5, -0.5, 1 / 3, -1 / 3];
 const C3 = [0, 0, 1 / 8, -1 / 8, 1 / 12, -1 / 12];
 
@@ -59,9 +70,9 @@ function courbeAutour(ia: number, ja: number, dp: number, dq: number, w: number)
   return null;
 }
 
-function tirerDirect(variante: "direct" | "echelle"): ExerciceLectureTangente | null {
-  const [sx, sy] = variante === "direct" ? [1, 1] : parmi([[1, 2], [2, 1]] as const);
-  const [dp, dq] = parmi(PENTES);
+function tirerDirect(variante: "direct" | "echelle" | "penteFine"): ExerciceLectureTangente | null {
+  const [sx, sy] = variante === "echelle" ? parmi([[1, 2], [2, 1]] as const) : [1, 1];
+  const [dp, dq] = parmi(variante === "penteFine" ? PENTES_FINES : PENTES);
   const ia = entier(-3, 3);
   const ja = entier(-3, 3);
   if (Math.abs(ia + dq) > FENETRE - 1 || Math.abs(ja + dp) > FENETRE - 1) return null;
@@ -150,13 +161,22 @@ export const CATALOGUE_VARIANTES: { id: VarianteLectureTangente; label: string }
   { id: "direct", label: "Tangente tracée, même échelle sur les deux axes" },
   { id: "echelle", label: "Tangente tracée, échelles différentes en x et en y" },
   { id: "inverse", label: "Tangente donnée par son équation : choisir le graphique" },
+  // 5e (6h) : ajoutée en fin de catalogue (chantier D1).
+  { id: "penteFine", label: "Tangente tracée, pente en tiers ou en quarts" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceLectureTangente {
   const v = CATALOGUE_VARIANTES.find((x) => x.id === id);
-  return construire(v ? v.id : parmi(CATALOGUE_VARIANTES).id);
+  return construire(v ? v.id : parmi(CATALOGUE_VARIANTES.slice(0, 3)).id);
 }
 
+/** Tirage libre de l'ADAPTATEUR et des `?code=` : les trois variantes d'origine seulement (codes imprimés
+ * inchangés). */
 export function genererExerciceLectureTangente(): ExerciceLectureTangente {
-  return construire(parmi(CATALOGUE_VARIANTES).id);
+  return construire(parmi(CATALOGUE_VARIANTES.slice(0, 3)).id);
+}
+
+/** Tirage libre de l'APPLI (5e (6h)) : `penteFine` une fois sur quatre (comme une variante de plus). */
+export function genererExercice56gen84Libre(): ExerciceLectureTangente {
+  return Math.random() < 1 / 4 ? construire("penteFine") : genererExerciceLectureTangente();
 }

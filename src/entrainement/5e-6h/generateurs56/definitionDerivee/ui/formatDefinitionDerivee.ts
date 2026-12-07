@@ -9,7 +9,7 @@
  * UNE SEULE valeur de `a` par exercice (voir `prompt5gen26unevaleurareecriture.md`) — la valeur est
  * TOUJOURS substituée dans les consignes/labels, jamais affichée sous forme générique "f(a)".
  */
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import type { FractionExacte } from "../../../../5e-4h/core5e/limites.types";
 import { deriveeExacte, racineEnA, valeurExacte } from "..";
 import { pgcd } from "../../../../5e-4h/generateurs5e/limites/fraction";
@@ -100,7 +100,7 @@ export function formatFDeXLatex(exercice: ExerciceDefinitionDerivee): string {
     case "quadratiqueComplete":
       return `f(x)=${formatPolynomeVarLatex([exercice.p, exercice.n, exercice.m], "x")}`;
     case "racine":
-      return `f(x)=${exercice.k === 1 ? "" : exercice.k}\\sqrt{${formatPolynomeVarLatex([exercice.c, 1], "x")}}`;
+      return `f(x)=${exercice.k === 1 ? "" : exercice.k}\\sqrt{${formatPolynomeVarLatex([exercice.c, exercice.p ?? 1], "x")}}`;
   }
 }
 
@@ -237,7 +237,7 @@ export function texteAideNiveau1(exercice: ExerciceDefinitionDerivee, ecran: Ecr
           latex: "f(a+h)=m(a+h)^2+n(a+h)+p, \\quad (a+h)^2=a^2+2ah+h^2",
         };
       case "racine":
-        return { texte: "Remplace $x$ par $a+h$ sous la racine, puis réduis la somme sous la racine :", latex: "f(a+h)=k\\sqrt{(a+h)+c}" };
+        return { texte: "Remplace $x$ par $a+h$ sous la racine, puis réduis la somme sous la racine :", latex: (exercice.p ?? 1) === 1 ? "f(a+h)=k\\sqrt{(a+h)+c}" : "f(a+h)=k\\sqrt{p(a+h)+c}" };
     }
   }
   if (ecran === "quotient") {
@@ -297,7 +297,7 @@ export function formatDeveloppementConfirmeLatex(exercice: ExerciceDefinitionDer
       return formatPolynomeHLatex([exercice.m * a * a + exercice.n * a + exercice.p, 2 * exercice.m * a + exercice.n, exercice.m]);
     case "racine": {
       const s = racineEnA(exercice);
-      return `${exercice.k === 1 ? "" : exercice.k}\\sqrt{h+${s * s}}`;
+      return `${exercice.k === 1 ? "" : exercice.k}\\sqrt{${(exercice.p ?? 1) === 1 ? "h" : `${exercice.p}h`}+${s * s}}`;
     }
   }
 }
@@ -344,7 +344,7 @@ export function formatQuotientConfirmeLatex(exercice: ExerciceDefinitionDerivee,
       return formatPolynomeHLatex([2 * exercice.m * a + exercice.n, exercice.m]);
     case "racine": {
       const s = racineEnA(exercice);
-      return `\\dfrac{${exercice.k}}{\\sqrt{h+${s * s}}+${s}}`;
+      return `\\dfrac{${exercice.k * (exercice.p ?? 1)}}{\\sqrt{${(exercice.p ?? 1) === 1 ? "h" : `${exercice.p}h`}+${s * s}}+${s}}`;
     }
   }
 }

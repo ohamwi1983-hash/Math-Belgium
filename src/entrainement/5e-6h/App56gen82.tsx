@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
-import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceDefinitionDerivee, genererExerciceDefinitionDeriveeLibre } from "./generateurs56/definitionDerivee";
+import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceDefinitionDerivee, genererExercice56gen82Libre } from "./generateurs56/definitionDerivee";
 import { aidesDefinitionDerivee, cibleDefinitionDerivee } from "./generateurs56/definitionDerivee/ui/retoursDefinitionDerivee";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeDefinitionDerivee, lettreEcranDefinitionDerivee } from "./generateurs56/definitionDerivee/corrigeDetaille";
@@ -26,7 +26,7 @@ import {
   diagnostiquerValeurFA,
   refusSaisieDefinitionDerivee,
 } from "./generateurs56/definitionDerivee/moteur/verificationDefinitionDerivee";
-import type { ExerciceDefinitionDerivee } from "../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "./generateurs56/definitionDerivee/core/types56";
 import { EtapeChampLibreDerivee } from "./generateurs56/definitionDerivee/composants/EtapeChampLibreDerivee";
 import { EtapeDevelopperDerivee } from "./generateurs56/definitionDerivee/composants/EtapeDevelopperDerivee";
 import { formatReponseAttendueEcranLatex, labelLimite, labelQuotient, nombreTexte } from "./generateurs56/definitionDerivee/ui/formatDefinitionDerivee";
@@ -44,7 +44,7 @@ const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 
 function nouvelleSession(): EtatSessionDefinitionDerivee {
   // Tirage libre de l'appli : les familles de fin de catalogue (quadratique complète, racine) une
   // fois sur trois ; les `?code=` gardent le tirage de l'adaptateur.
-  return demarrerSessionDefinitionDerivee(REGLAGES_DEMO, genererExerciceDefinitionDeriveeLibre);
+  return demarrerSessionDefinitionDerivee(REGLAGES_DEMO, genererExercice56gen82Libre);
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER

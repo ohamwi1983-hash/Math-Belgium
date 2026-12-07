@@ -3,9 +3,11 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceLectureTangente } from "./core/lectureTangente";
 import { aDe, echellesDifferentes, faDe, fpaQ, NOMS_POINTS, pointB, positionBonGraphique, pQ, yPoint } from "./core/lectureTangente";
-import { COURS_LECTURE, COURS_TANGENTES } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { q, qL, qMul, qSub } from "../../../5e-4h/ui5e/nombresTrigo";
 import { affineL, droiteCandidat, equationL, figureBonCandidat, figureComparer, figurePente, parN, reponse } from "./ui/formatLectureTangente";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_LECTURE = "(cours, point 10)";
+const COURS_TANGENTES = "(cours, point 2)";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen73`, une lettre par écran : a) f(a) lu (ou calculé

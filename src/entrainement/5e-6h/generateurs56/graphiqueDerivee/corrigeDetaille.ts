@@ -4,8 +4,11 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceGraphiqueDerivee } from "./core/graphiqueDerivee";
 import { ensembleConcave, ensembleConvexe, extremums, fp, fpp, morceaux } from "./core/graphiqueDerivee";
 import { intervalleL } from "../../../5e-4h/moteur5e/ensemblesReels";
-import { COURS_LECTURE, COURS_SIGNE } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { figureExtremumsFp, figureZeros, reponse, tableauSignesL } from "./ui/formatGraphiqueDerivee";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_LECTURE = "(cours, point 10)";
+const COURS_SIGNE = "(cours, point 8)";
+const COURS_CONCAVITE = "(cours, point 9)";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen74`, une lettre par écran : a) zéros lus puis signe
@@ -68,7 +71,7 @@ function etapeC(e: E): EtapeCorrection[] {
     L.push(ligne(`f'\\text{ ${croit ? "croissante" : "décroissante"} sur }${ouvert(m.g, m.d)}`, croit ? "f″ > 0 : f convexe" : "f″ < 0 : f concave"));
   }
   return [
-    utilise("c", [t("f″ est la dérivée de f′ : là où f′ croît, "), f("f''>0"), t(" et f est convexe ; là où f′ décroît, "), f("f''<0"), t(` et f est concave ${COURS_SIGNE}.`)]),
+    utilise("c", [t("f″ est la dérivée de f′ : là où f′ croît, "), f("f''>0"), t(" et f est convexe ; là où f′ décroît, "), f("f''<0"), t(` et f est concave ${COURS_CONCAVITE}.`)]),
     { ...calcul("c", L), figureHtml: figureExtremumsFp(e) },
     resultat("c", [t("f convexe sur "), f(ensembleConvexeL(e)), t(" ; f concave sur "), f(ensembleConcaveL(e))]),
     piege("c", [t("Lire la concavité sur le signe de f′ : le signe de f′ donne les variations de f, ses variations donnent la concavité de f.")]),
@@ -83,6 +86,8 @@ function reponseLatex(ens: { g: number; d: number; gF: boolean; dF: boolean }[])
 
 function etapeD(e: E): EtapeCorrection[] {
   const L = e.inflexions.map((x) => ligne(`x=${x}`, `sommet de la courbe de f′ (y = ${fp(e, x)}) : f″ change de signe`.replace(/-/g, "−")));
+  // 5e (6h), variante affine : f′ est une droite, f″ garde le signe de sa pente.
+  if (L.length === 0) L.push(ligne(`f''(x)=${`${e.coefs[0]}`.replace(".", "{,}")}`, "f′ est une droite : f″ vaut sa pente partout, sans changer de signe"));
   return [
     utilise("d", [t("Un point d'inflexion de f est un point où f″ change de signe, donc où f′ passe de croissante à décroissante (ou l'inverse) : un extremum de f′ "), t(`${COURS_LECTURE}.`)]),
     calcul("d", L),

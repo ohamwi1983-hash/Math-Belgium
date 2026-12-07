@@ -5,12 +5,16 @@ import { construireSvgFonction, type OptionsSvgFonction, type ViewBoxSvg } from 
 import { lettreCorrecte, nombreElementsAssociation, type ExerciceAssociation, type FonctionVarieeAssociation, type PolynomeAssociation } from "../../../5e-4h/core5e/association.types";
 import { cadrageVariee, deriveeVariee, domaineVariee, evaluerVariee, exclusionVariee, extremumsVariee, nombreTexte, X_MAX_VARIEE, X_MIN_VARIEE } from "./fonctionsVariees";
 import { monomesDe } from "../../../5e-4h/ui5e/corrigeLimites";
-import { COURS_DERIVEE, COURS_SIGNE, dixiemeL, dixiemeT, f, finaliser, jf, par, sansDoublons, somme, t } from "../../../5e-4h/ui5e/corrigeDerivees1";
+import { dixiemeL, dixiemeT, f, finaliser, jf, par, sansDoublons, somme, t } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { evaluerPolynome } from "../../../5e-4h/generateurs5e/domaineDefinition/polynome";
 import { derivee, formeCubique } from "./index";
 import { specJustification, OPTIONS_SINGULARITE } from "./moteur/justificationAssociation";
 import { consigneJustificationAssociation } from "./ui/retoursAssociation";
 import { fragmentsRiches5e } from "../../../5e-4h/ui5e/retoursDerivees";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_DERIVEE = "(cours, points 3 à 5)";
+const COURS_SIGNE = "(cours, point 7)";
+const COURS_NON_DERIVABLE = "(cours, point 6)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen25 (association graphique/mots ↔ signe de f′/f″) —
@@ -382,7 +386,7 @@ export function correctionDetailleeAssociation(e: ExerciceAssociation): EtapeCor
       return ligne(`${i + 1}\\to ${lettreDe(e, i)}`, "pente de f lue sur le graphique : signe de f′ zone par zone");
     });
     return finaliser([
-      utilise("a", [t("Là où f monte, f′ > 0 ; là où elle descend, f′ < 0. En un coin, une tangente verticale, un rebroussement, un saut ou un trou, f′ n'existe pas "), t(COURS_DERIVEE), t(".")]),
+      utilise("a", [t("Là où f monte, f′ > 0 ; là où elle descend, f′ < 0. En un coin, une tangente verticale, un rebroussement, un saut ou un trou, f′ n'existe pas "), t(COURS_NON_DERIVABLE), t(".")]),
       calcul("a", lignes, [], "Association"),
       resultat("a", [f(lignes.map((l) => l.latex).join(",\\ "))]),
       ...etapesJustification(e),

@@ -13,7 +13,7 @@
  * "nombre exact" (f(a), f'(a)), et la même technique "substitution littérale + evaluerExpressionGenerale"
  * que `diagnostiquerConstructionC` (5gen23) pour les 2 champs symboliques en h.
  */
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import { evaluerExpressionGenerale } from "../../../../5e-4h/moteur/expressionGenerale";
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
 import { diagnostiquerNombre } from "../../../../5e-4h/moteur5e/verificationAsymptoteOblique";
@@ -36,7 +36,7 @@ export function valeurFonction(exercice: ExerciceDefinitionDerivee, x: number): 
     case "quadratiqueComplete":
       return exercice.m * x * x + exercice.n * x + exercice.p;
     case "racine":
-      return exercice.k * Math.sqrt(x + exercice.c);
+      return exercice.k * Math.sqrt((exercice.p ?? 1) * x + exercice.c);
   }
 }
 
@@ -55,7 +55,7 @@ export function valeurDeriveeExacte(exercice: ExerciceDefinitionDerivee, a: numb
     case "quadratiqueComplete":
       return 2 * exercice.m * a + exercice.n;
     case "racine":
-      return exercice.k / (2 * Math.sqrt(a + exercice.c));
+      return (exercice.k * (exercice.p ?? 1)) / (2 * Math.sqrt((exercice.p ?? 1) * a + exercice.c));
   }
 }
 
@@ -73,7 +73,7 @@ function surPole(exercice: ExerciceDefinitionDerivee, a: number, h: number): boo
   if (exercice.famille === "rationnelleSimple") return Math.abs(a + h) < 1e-6;
   if (exercice.famille === "rationnelleLineaire") return Math.abs(a + h - exercice.q) < 1e-6;
   // √(a + c + h) : seulement là où la racine existe (a + c ≥ 1, certains h valent −1,3).
-  if (exercice.famille === "racine") return a + exercice.c + h <= 1e-6;
+  if (exercice.famille === "racine") return (exercice.p ?? 1) * (a + h) + exercice.c <= 1e-6;
   return false;
 }
 
@@ -186,6 +186,8 @@ export const MESSAGE_FORME_DEVELOPPEMENT_POLYNOME = "Développe complètement f(
 export const MESSAGE_FORME_DEVELOPPEMENT_RATIONNELLE =
   "Réduis f(a + h) : écris un seul numérateur et un seul dénominateur, chacun développé et réduit (sans parenthèses à l'intérieur).";
 export const MESSAGE_FORME_DEVELOPPEMENT_RACINE = "Réduis la somme sous la racine : écris f(a + h) sous la forme k√(h + nombre).";
+/** 5e (6h), variante racineLineaire : k√(ph + nombre). */
+export const MESSAGE_FORME_DEVELOPPEMENT_RACINE_P = "Réduis la somme sous la racine : il ne doit rester qu'un terme en h et un nombre, comme dans k√(3h + 16).";
 export const MESSAGE_FORME_QUOTIENT =
   "Simplifie encore le taux d'accroissement : il ne doit plus rester de facteur h à simplifier, l'expression doit pouvoir être calculée pour h = 0.";
 
@@ -200,7 +202,7 @@ export function controlerFormeDeveloppement(texte: string, exercice: ExerciceDef
     return analyse.profondeurMax === 0 ? null : MESSAGE_FORME_DEVELOPPEMENT_POLYNOME;
   }
   // Racine : « √(h + 9) » garde ses parenthèses ; seule la somme sous la racine doit être réduite.
-  if (exercice.famille === "racine") return /√\s*\([^()]*\+[^()]*\+|sqrt\s*\([^()]*\+[^()]*\+/i.test(texte.replace(/\s+/g, "")) ? MESSAGE_FORME_DEVELOPPEMENT_RACINE : null;
+  if (exercice.famille === "racine") return /√\s*\([^()]*\+[^()]*\+|sqrt\s*\([^()]*\+[^()]*\+/i.test(texte.replace(/\s+/g, "")) ? ((exercice.p ?? 1) === 1 ? MESSAGE_FORME_DEVELOPPEMENT_RACINE : MESSAGE_FORME_DEVELOPPEMENT_RACINE_P) : null;
   if (analyse.profondeurMax > 1) return MESSAGE_FORME_DEVELOPPEMENT_RATIONNELLE;
   const groupesValides = analyse.groupes.every((g) => g.apres === "/" || g.avant === "/");
   return groupesValides ? null : MESSAGE_FORME_DEVELOPPEMENT_RATIONNELLE;

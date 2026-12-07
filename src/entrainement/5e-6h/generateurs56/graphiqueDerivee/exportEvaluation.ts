@@ -74,7 +74,7 @@ function bareme(e: E): BaremeExercice {
  * paraboles (groupe à verdict) ; la cubique a sa propre forme (deux points d'inflexion). Tout est
  * exact (pas de `calcul`), aucun cas particulier. */
 export function profilGraphiqueDerivee(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante === "cubique" ? "cubique" : "parabole" };
+  return { casParticulier: null, forme: e.variante === "cubique" ? "cubique" : e.variante === "affine" ? "affine" : "parabole" };
 }
 
 export const adaptateurEvaluationGraphiqueDerivee: AdaptateurFeuilleExercices<E> = {

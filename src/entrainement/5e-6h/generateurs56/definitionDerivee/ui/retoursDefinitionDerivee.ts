@@ -7,7 +7,7 @@
  * f'(a)…). Le refus sans tentative est dans le moteur (`refusSaisieDefinitionDerivee`).
  */
 import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import { evaluerExpressionGenerale } from "../../../../5e-4h/moteur/expressionGenerale";
 import { lireNombreDerivees } from "../../../../5e-4h/moteur5e/saisieDerivees";
 import { valeurDeriveeExacte, valeurFonction } from "../moteur/verificationDefinitionDerivee";
@@ -47,8 +47,12 @@ function niveau2(e: ExerciceDefinitionDerivee, ecran: EcranDefinitionDerivee): A
           texte: [t("Ici, remplace "), l("x"), t(" par "), l(`${a}+h`), t(" au numérateur et au dénominateur, puis réduis chacun :")],
           formules: [`f(${a}+h)=\\dfrac{${coefDevant(e.m, ah)}${plusConst(e.p)}}{${e.q === 0 ? `${a}+h` : `${ah}${plusConst(-e.q)}`}}`],
         };
-      case "racine":
-        return { texte: [t("Ici, remplace "), l("x"), t(" par "), l(`${a}+h`), t(" sous la racine, puis réduis la somme :")], formules: [`f(${a})=${kRacine(e.k)}\\sqrt{${a}${plusConst(e.c)}}\\qquad f(${a}+h)=${kRacine(e.k)}\\sqrt{${ah}${plusConst(e.c)}}`] };
+      case "racine": {
+        // 5e (6h) : facteur p devant x (variante racineLineaire), absent = 1.
+        const p = e.p ?? 1;
+        const fois = (v: string) => (p === 1 ? v : `${p}\\cdot ${v.startsWith("-") || v.includes("+") ? `(${v})` : v}`);
+        return { texte: [t("Ici, remplace "), l("x"), t(" par "), l(`${a}+h`), t(" sous la racine, puis réduis la somme :")], formules: [`f(${a})=${kRacine(e.k)}\\sqrt{${fois(`${a}`)}${plusConst(e.c)}}\\qquad f(${a}+h)=${kRacine(e.k)}\\sqrt{${p === 1 ? ah : `${p}(${a}+h)`}${plusConst(e.c)}}`] };
+      }
     }
   }
   const fa = valeurExacte(e, a);
@@ -58,7 +62,7 @@ function niveau2(e: ExerciceDefinitionDerivee, ecran: EcranDefinitionDerivee): A
   if (ecran === "quotient") {
     if (e.famille === "racine") {
       const s = racineEnA(e);
-      const r = `\\sqrt{h+${s * s}}`;
+      const r = `\\sqrt{${(e.p ?? 1) === 1 ? "h" : `${e.p}h`}+${s * s}}`;
       return {
         texte: [t("Ici, multiplie le numérateur et le dénominateur par "), l(`${r}+${s}`), t(" :")],
         formules: [`\\dfrac{${dev}${moinsFa}}{h}=${e.k === 1 ? "" : `${e.k}\\cdot`}\\dfrac{\\left(${r}-${s}\\right)\\left(${r}+${s}\\right)}{h\\left(${r}+${s}\\right)}`],

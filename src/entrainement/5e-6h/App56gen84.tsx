@@ -1,8 +1,10 @@
 // Copie 5e (6h) de `5e-4h/App5gen73.tsx` (56gen84 ← 5gen73, chantier D1 « Dérivées et applications » du 07/12/2026) — copiée pour que les deux années puissent diverger.
+import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
+import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceLectureTangente } from "./generateurs56/lectureTangente/core/lectureTangente";
-import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLectureTangente } from "./generateurs56/lectureTangente";
+import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen84Libre, genererExerciceLectureTangente } from "./generateurs56/lectureTangente";
 import { DEFINITION_LECTURE_TANGENTE } from "./generateurs56/lectureTangente/ui/definitionLectureTangente";
 import type { PhaseLectureTangente } from "./generateurs56/lectureTangente/ui/formatLectureTangente";
 
@@ -12,13 +14,15 @@ import type { PhaseLectureTangente } from "./generateurs56/lectureTangente/ui/fo
  * comparaison des nombres dérivés en trois points ; variante inverse : tangente donnée par son
  * équation, choisir le graphique. Socle `AppEcransTrigo` ; `?code=` : mêmes fonctions que
  * `generateurs5e/lectureTangente/exportEvaluation.ts`.
+ * 5e (6h) : variante `penteFine` (pente de t en tiers ou en quarts) ajoutée EN FIN de catalogue, mêmes écrans ;
+ * l'appli la tire une fois sur quatre. Un `?code=` libre rejoue le tirage d'origine (celui de l'adaptateur papier).
  */
 const CONFIG: ConfigAppEcrans<ExerciceLectureTangente, PhaseLectureTangente> = {
   id: "56gen84",
   titre: "Lire f(a) et f′(a) sur un graphique",
   definition: DEFINITION_LECTURE_TANGENTE,
   catalogue: CATALOGUE_VARIANTES,
-  genererLibre: genererExerciceLectureTangente,
+  genererLibre: genererExercice56gen84Libre,
   genererVariante: construireAvecVarianteId,
   largeurFigure: 360,
   sousTitre: "Dérivées et applications",
@@ -26,5 +30,9 @@ const CONFIG: ConfigAppEcrans<ExerciceLectureTangente, PhaseLectureTangente> = {
 };
 
 export function App56gen84() {
-  return <AppEcransTrigo config={CONFIG} />;
+  const [premier] = useState(() => {
+    const code = lireCodeDepuisUrl();
+    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceLectureTangente, construireAvecVarianteId) : genererExercice56gen84Libre();
+  });
+  return <AppEcransTrigo config={{ ...CONFIG, premierExercice: premier }} />;
 }

@@ -1,12 +1,10 @@
 // Copie 5e (6h) de `5e-4h/generateurs5e/definitionDerivee/corrigeDetaille.ts` (56gen82 ← 5gen26, chantier D1 « Dérivées et applications » du 07/12/2026) — copiée pour que les deux années puissent diverger.
 import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise, verification } from "../../../export/corrigeTableau";
-import type { ExerciceDefinitionDerivee } from "../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "./core/types56";
 import { ordreEcrans, type EcranDefinitionDerivee } from "./moteur/typesDefinitionDerivee";
 import { formatReponseAttendueEcranLatex, nombreTexte } from "./ui/formatDefinitionDerivee";
 import {
-  COURS_DEFINITION,
-  COURS_DERIVEE,
   coefFacteur,
   dernierMembre,
   f,
@@ -26,6 +24,9 @@ import {
   type Q,
 } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { deriveeExacte, racineEnA, valeurExacte } from "./index";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_DEFINITION = "(cours, point 1)";
+const COURS_DERIVEE = "(cours, points 3 et 4)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen26 (calculer f'(a) par la définition) — règle
@@ -99,7 +100,7 @@ function lignesFA(e: ExerciceDefinitionDerivee): LigneCalcul[] {
       const s = racineEnA(e);
       const k = e.k === 1 ? "" : `${e.k}`;
       return sansDoublons([
-        ligne(`${g}=${k}\\sqrt{${a}${e.c > 0 ? `+${e.c}` : e.c}}`, `on remplace x par ${nombreTexte(a)}`),
+        ligne(`${g}=${k}\\sqrt{${(e.p ?? 1) === 1 ? a : `${e.p}\\cdot ${par(a)}`}${e.c > 0 ? `+${e.c}` : e.c}}`, `on remplace x par ${nombreTexte(a)}`),
         ligne(`=${k}\\sqrt{${s * s}}`, "on calcule sous la racine"),
         ligne(`=${qL(v)}`, e.k === 1 ? undefined : `${e.k}\u00a0×\u00a0${s}`),
       ]);
@@ -167,8 +168,9 @@ function lignesFAH(e: ExerciceDefinitionDerivee): LigneCalcul[] {
       const s = racineEnA(e);
       const k = e.k === 1 ? "" : `${e.k}`;
       return sansDoublons([
-        ligne(`${g}=${k}\\sqrt{(${ah})${e.c > 0 ? `+${e.c}` : e.c}}`, [t("on remplace x par "), f(ah)]),
-        ligne(`=${k}\\sqrt{h+${s * s}}`, "on réduit sous la racine"),
+        ligne(`${g}=${k}\\sqrt{${(e.p ?? 1) === 1 ? "" : e.p}(${ah})${e.c > 0 ? `+${e.c}` : e.c}}`, [t("on remplace x par "), f(ah)]),
+        ...((e.p ?? 1) === 1 ? [] : [ligne(`=${k}\\sqrt{${e.p! * a}+${e.p}h${e.c > 0 ? `+${e.c}` : e.c}}`, "on distribue")]),
+        ligne(`=${k}\\sqrt{${(e.p ?? 1) === 1 ? "h" : `${e.p}h`}+${s * s}}`, "on réduit sous la racine"),
       ]);
     }
     case "rationnelleSimple":
@@ -280,7 +282,9 @@ function lignesQuotientRacine(e: ExerciceDefinitionDerivee & { famille: "racine"
   const a = e.a;
   const s = racineEnA(e);
   const S = s * s;
-  const r = `\\sqrt{h+${S}}`;
+  const p = e.p ?? 1;
+  const ph = p === 1 ? "h" : `${p}h`;
+  const r = `\\sqrt{${ph}+${S}}`;
   const k = e.k === 1 ? "" : `${e.k}`;
   const kfois = e.k === 1 ? "" : `${e.k}\\cdot`;
   const ks = e.k * s;
@@ -288,9 +292,9 @@ function lignesQuotientRacine(e: ExerciceDefinitionDerivee & { famille: "racine"
     ligne(`\\dfrac{f(${a}+h)-f(${a})}{h}=\\dfrac{${k}${r}-${ks}}{h}`, jf("on soustrait ", { l: `f(${a})=${ks}` })),
     ...(e.k === 1 ? [] : [ligne(`=${kfois}\\dfrac{${r}-${s}}{h}`, `on met ${e.k} en évidence`)]),
     ligne(`=${kfois}\\dfrac{\\left(${r}-${s}\\right)\\left(${r}+${s}\\right)}{h\\left(${r}+${s}\\right)}`, [t("on multiplie par l'expression conjuguée "), f(`${r}+${s}`)]),
-    ligne(`=${kfois}\\dfrac{(h+${S})-${S}}{h\\left(${r}+${s}\\right)}`, jf("", { l: "(A-B)(A+B)=A^2-B^2" })),
-    ligne(`=${kfois}\\dfrac{h}{h\\left(${r}+${s}\\right)}`, "on réduit le numérateur"),
-    ligne(`=\\dfrac{${e.k}}{${r}+${s}}`, "on simplifie par h (h ≠ 0)"),
+    ligne(`=${kfois}\\dfrac{(${ph}+${S})-${S}}{h\\left(${r}+${s}\\right)}`, jf("", { l: "(A-B)(A+B)=A^2-B^2" })),
+    ligne(`=${kfois}\\dfrac{${ph}}{h\\left(${r}+${s}\\right)}`, "on réduit le numérateur"),
+    ligne(`=\\dfrac{${e.k * p}}{${r}+${s}}`, "on simplifie par h (h ≠ 0)"),
   ]);
 }
 
@@ -341,10 +345,12 @@ function lignesVerification(e: ExerciceDefinitionDerivee): LigneCalcul[] {
       ]);
     case "racine": {
       const s = racineEnA(e);
-      const xc = polyV([e.c, 1]);
+      const xc = polyV([e.c, e.p ?? 1]);
       return sansDoublons([
-        ligne(`f'(x)=\\dfrac{${e.k}}{2\\sqrt{${xc}}}`, jf("règle ", { l: "\\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}" })),
-        ligne(`f'(${a})=\\dfrac{${e.k}}{2\\sqrt{${s * s}}}`, `on remplace x par ${nombreTexte(a)}`),
+        (e.p ?? 1) === 1
+          ? ligne(`f'(x)=\\dfrac{${e.k}}{2\\sqrt{${xc}}}`, jf("règle ", { l: "\\left(\\sqrt{x}\\right)'=\\frac{1}{2\\sqrt{x}}" }))
+          : ligne(`f'(x)=\\dfrac{${e.k * e.p!}}{2\\sqrt{${xc}}}`, jf("règle de la chaîne ", { l: "\\left(\\sqrt{u}\\right)'=\\frac{u'}{2\\sqrt{u}}" })),
+        ligne(`f'(${a})=\\dfrac{${e.k * (e.p ?? 1)}}{2\\sqrt{${s * s}}}`, `on remplace x par ${nombreTexte(a)}`),
         ligne(`=${val}`),
       ]);
     }

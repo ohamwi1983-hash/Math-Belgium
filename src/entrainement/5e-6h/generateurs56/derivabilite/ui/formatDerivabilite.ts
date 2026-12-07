@@ -32,8 +32,21 @@ export const xMoinsA = (a: number): string => (a === 0 ? "x" : a > 0 ? `x-${a}` 
 export const aPlusH = (a: number): string => (a === 0 ? "h" : `${a}+h`);
 
 /** Second membre de f en LaTeX. */
+/** « +3 », « -2 », « » (constante ajoutée). */
+const plusC = (v: number): string => (v === 0 ? "" : v > 0 ? `+${v}` : `${v}`);
+/** Coefficient devant un facteur (« », « - », « 2 »). */
+export const coefL = (c: number): string => (c === 1 ? "" : c === -1 ? "-" : `${c}`);
+
 export function fL(e: E): string {
   const a = e.a;
+  // 5e (6h) : variantes ajoutées (chantier D1).
+  if (e.variante === "absolueCarre") return `${coefL(e.c)}\\left|x^2-${(e.r ?? 1) ** 2}\\right|${plusC(e.b)}`;
+  if (e.variante === "rebroussement") return `${coefL(e.c)}\\sqrt{\\left|${xMoinsA(a)}\\right|}${plusC(e.b)}`;
+  if (e.variante === "produitAbsolue") {
+    const facteur = a === 0 ? "x\\left|x\\right|" : `(${xMoinsA(a)})\\left|${xMoinsA(a)}\\right|`;
+    const q = polyL([e.q[1], e.q[2]]);
+    return `${coefL(e.c)}${facteur}${q === "0" ? "" : q.startsWith("-") ? q : `+${q}`}`;
+  }
   if (e.variante === "racine") {
     const coef = e.c === 1 ? "" : e.c === -1 ? "-" : `${e.c}`;
     return `${coef}\\sqrt{${xMoinsA(a)}}${e.b === 0 ? "" : e.b > 0 ? `+${e.b}` : `${e.b}`}`;
@@ -54,6 +67,12 @@ export const limiteT = (v: number): string => (v === Infinity ? "+∞" : v === -
 
 /** Taux simplifié en h (LaTeX), côté gauche ou droit. */
 export function tauxL(e: E, cote: "g" | "d"): string {
+  if (e.variante === "rebroussement") {
+    const k = Math.abs(e.c);
+    // À gauche (h < 0) : c√(−h) ⁄ h = −c ⁄ √(−h) ; à droite : c ⁄ √h.
+    const neg = cote === "g" ? e.c > 0 : e.c < 0;
+    return `${neg ? "-" : ""}\\dfrac{${k}}{\\sqrt{${cote === "g" ? "-h" : "h"}}}`;
+  }
   if (e.variante === "racine") return e.c === 1 ? "\\dfrac{1}{\\sqrt{h}}" : e.c === -1 ? "-\\dfrac{1}{\\sqrt{h}}" : `${e.c < 0 ? "-" : ""}\\dfrac{${Math.abs(e.c)}}{\\sqrt{h}}`;
   const p: PolyU = cote === "g" ? e.gauche : e.droite;
   const saut = cote === "g" ? 0 : e.droite[2] - e.gauche[2];
@@ -74,8 +93,11 @@ export const PHRASES_VERDICT: Record<VerdictDerivabilite, string> = {
   anguleux: "f n'est pas dérivable en a : point anguleux.",
   verticale: "f n'est pas dérivable en a : tangente verticale.",
   discontinue: "f n'est pas continue en a, donc pas dérivable en a.",
+  rebroussement: "f n'est pas dérivable en a : point de rebroussement.",
 };
-export const ORDRE_VERDICTS: VerdictDerivabilite[] = ["derivable", "anguleux", "verticale", "discontinue"];
+/** 5e (6h) : « point de rebroussement » (cours, point 6) proposé pour TOUTES les variantes (sinon l'option
+ * trahirait la variante). */
+export const ORDRE_VERDICTS: VerdictDerivabilite[] = ["derivable", "anguleux", "rebroussement", "verticale", "discontinue"];
 
 /** Tangente (verdict dérivable) : y = f′(a)(x − a) + f(a), réduite. */
 export function tangenteL(e: E): string {
@@ -93,9 +115,9 @@ export function figureVerdict(e: E): string {
   // Lot H (brief 5e ch. 5) : fenêtre centrée sur A, échelle verticale choisie pour que les deux
   // demi-tangentes (tracées sur 2 unités) restent lisibles — avant, x ∈ [a − 4 ; a + 4] et y à ±5 en
   // carreaux d'une unité : des pentes −10 et −4 paraissaient verticales.
-  const pentes = e.variante === "racine" ? [1] : [limTauxGauche(e), verdict(e) !== "discontinue" ? limTauxDroite(e) : 0].filter((m) => Number.isFinite(m));
+  const pentes = e.variante === "racine" || e.variante === "rebroussement" ? [1] : [limTauxGauche(e), verdict(e) !== "discontinue" ? limTauxDroite(e) : 0].filter((m) => Number.isFinite(m));
   const M = Math.max(1, ...pentes.map((m) => Math.abs(m)));
-  const sauts = e.variante !== "racine" && verdict(e) === "discontinue" ? Math.abs(limDroite(e) - fa(e)) : 0;
+  const sauts = e.variante !== "racine" && e.variante !== "rebroussement" && verdict(e) === "discontinue" ? Math.abs(limDroite(e) - fa(e)) : 0;
   const demiHauteur = Math.max(4, 2 * M + 1, sauts + 2);
   const sy = [1, 2, 5, 10, 20, 50].find((p) => (2 * demiHauteur) / p <= 12) ?? 100;
   const y0 = Math.round(fa(e) / sy) * sy;
@@ -116,6 +138,11 @@ export function figureVerdict(e: E): string {
   if (e.variante === "racine") {
     s.courbes.push({ f: (x) => f(e, x), de: a });
     s.segments = [{ x1: a, y1: y0 - 2.5, x2: a, y2: y0 + 2.5, couleur: COULEUR_TANGENTE, pointilles: true }];
+  } else if (e.variante === "rebroussement") {
+    // 5e (6h) : deux branches qui repartent dans le même sens, demi-tangente verticale commune.
+    s.courbes.push({ f: (x) => f(e, x), a });
+    s.courbes.push({ f: (x) => f(e, x), de: a + 1e-6 });
+    s.segments = [{ x1: a, y1: fa(e), x2: a, y2: fa(e) + 2.5 * Math.sign(e.c), couleur: COULEUR_TANGENTE, pointilles: true }];
   } else {
     s.courbes.push({ f: (x) => f(e, x), a });
     s.courbes.push({ f: (x) => f(e, x), de: a + 1e-6 });
@@ -182,7 +209,7 @@ export function optionsVerdict(_e: E): OptionEcran[] {
 export function aide1(_e: E, p: PhaseDerivabilite): AideEcran {
   if (p === "continuite") return { texte: [tx("f est continue en a si les limites à gauche et à droite existent et valent toutes deux f(a). Pour chaque limite, utilise l'expression de f de CE côté-là de a.")] };
   if (p === "gauche" || p === "droite") return { texte: [tx("Le nombre dérivé à " + (p === "gauche" ? "gauche" : "droite") + " est la limite du taux d'accroissement quand h tend vers 0 " + (p === "gauche" ? "par valeurs négatives" : "par valeurs positives") + " :")], latex: `${p === "gauche" ? LIM_G : LIM_D}\\dfrac{f(a+h)-f(a)}{h}` };
-  if (p === "verdict") return { texte: [tx("f est dérivable en a seulement si les nombres dérivés à gauche et à droite existent (finis) et sont ÉGAUX. Rappel : dérivable ⟹ continue ; continue ne suffit pas.")] };
+  if (p === "verdict") return { texte: [tx("f est dérivable en a seulement si les nombres dérivés à gauche et à droite existent (finis) et sont ÉGAUX. Rappel : dérivable ⟹ continue ; continue ne suffit pas. Deux limites infinies de signes contraires : point de rebroussement.")] };
   return { texte: [tx("La tangente en a passe par "), lx("(a\\,;f(a))"), tx(" et a pour pente f′(a) :")], latex: "y=f'(a)\\,(x-a)+f(a)" };
 }
 
@@ -191,12 +218,23 @@ export function aide2(e: E, p: PhaseDerivabilite): AideEcran | null {
   if (p === "continuite") {
     if (unilaterale(e)) return { texte: [tx("Remplace x par "), lx(`${a}`), tx(" sous la racine : "), lx(`\\sqrt{${a}-${a < 0 ? `(${a})` : a}}`), tx(" vaut 0.")] };
     if (e.variante === "absolue") return { texte: [tx("En "), lx(`x=${a}`), tx(", "), lx(`\\left|${xMoinsA(a)}\\right|=0`), tx(" : il reste la partie sans valeur absolue, des deux côtés.")] };
+    // 5e (6h) : variantes ajoutées (chantier D1).
+    if (e.variante === "absolueCarre") return { texte: [tx("En "), lx(`x=${a}`), tx(", "), lx(`x^2-${(e.r ?? 1) ** 2}=0`), tx(" : la valeur absolue vaut 0, des deux côtés.")] };
+    if (e.variante === "rebroussement") return { texte: [tx("En "), lx(`x=${a}`), tx(", "), lx(`\\sqrt{\\left|${xMoinsA(a)}\\right|}=0`), tx(" ; près de a, des deux côtés, la racine tend aussi vers 0.")] };
+    if (e.variante === "produitAbsolue") return { texte: [tx("En "), lx(`x=${a}`), tx(", le produit "), lx(a === 0 ? "x\\left|x\\right|" : `(${xMoinsA(a)})\\left|${xMoinsA(a)}\\right|`), tx(" vaut 0 : il reste "), lx(polyL([e.q[1], e.q[2]])), tx(".")] };
     return { texte: [tx("À gauche (et en "), lx(`x=${a}`), tx("), f(x) vaut "), lx(polyL(enX(e.gauche, a))), tx(" ; à droite, "), lx(polyL(enX(e.droite, a))), tx(". Remplace x par "), lx(`${a}`), tx(" dans chacun.")] };
   }
   if (p === "gauche" || p === "droite") {
     const cote = p === "gauche" ? "g" : "d";
     if (e.variante === "racine") return { texte: [tx("Ici "), lx(`f(${aPlusH(a)})-f(${a})=${e.c === 1 ? "" : e.c === -1 ? "-" : e.c}\\sqrt{h}`), tx(" ; divise par h, puis regarde ce que devient "), lx("\\dfrac{1}{\\sqrt{h}}"), tx(" quand h devient très petit.")] };
     if (e.variante === "absolue") return { texte: [tx(p === "gauche" ? "Pour h < 0, " : "Pour h > 0, "), lx(p === "gauche" ? "|h|=-h" : "|h|=h"), tx(" : remplace "), lx(`\\left|${aPlusH(a)}-${a < 0 ? `(${a})` : a}\\right|`), tx(" par "), lx(p === "gauche" ? "-h" : "h"), tx(", puis simplifie par h.")] };
+    // 5e (6h) : variantes ajoutées (chantier D1).
+    if (e.variante === "absolueCarre") {
+      const negatif = (p === "gauche") === (a > 0);
+      return { texte: [tx("En x = a + h, "), lx(`x^2-${(e.r ?? 1) ** 2}=h^2${a > 0 ? "+" : "-"}${Math.abs(2 * a)}h`), tx(p === "gauche" ? ". Pour h < 0 tout près de 0, cette quantité est " : ". Pour h > 0 tout près de 0, cette quantité est "), tx(negatif ? "négative : la valeur absolue change son signe." : "positive : la valeur absolue ne change rien."), tx(" Retire f(a), puis simplifie par h.")] };
+    }
+    if (e.variante === "rebroussement") return { texte: [tx(p === "gauche" ? "Pour h < 0, " : "Pour h > 0, "), lx(p === "gauche" ? "|h|=-h" : "|h|=h"), tx(" : "), lx(`f(${aPlusH(a)})-f(${a})=${coefL(e.c)}\\sqrt{${p === "gauche" ? "-h" : "h"}}`), tx(p === "gauche" ? ". Divise par h, en écrivant h = −(√(−h))²." : ". Divise par h, en écrivant h = (√h)².")] };
+    if (e.variante === "produitAbsolue") return { texte: [tx(p === "gauche" ? "Pour h < 0, " : "Pour h > 0, "), lx(p === "gauche" ? "h\\left|h\\right|=-h^2" : "h\\left|h\\right|=h^2"), tx(" : retire f(a), puis simplifie par h.")] };
     return { texte: [tx(`Remplace x par a + h dans le morceau de ${p === "gauche" ? "gauche" : "droite"}, retire f(${a}) = ${fa(e)}`.replace(/-(\d)/g, "−$1")), tx(", puis divise par h"), ...(cote === "d" && e.droite[2] !== e.gauche[2] ? [tx(" (attention : la valeur du morceau de droite en a n'est pas f(a))")] : []), tx(".")] };
   }
   if (p === "verdict") {

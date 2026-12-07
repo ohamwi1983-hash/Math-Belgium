@@ -9,7 +9,7 @@
  * passages" (voir `prompt5gen26unevaleurareecriture.md`), `ORDRE_COMPLET` n'a plus besoin d'une
  * dimension supplémentaire.
  */
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import type { ReglagesSession5e } from "../../../../5e-4h/core5e/session5e.types";
 import type { EtatEtapeTentatives } from "../../../../5e-4h/moteur/etapeTentatives";
 

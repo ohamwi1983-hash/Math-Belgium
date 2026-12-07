@@ -13,7 +13,10 @@ import { q, qMul, qSub, qVal } from "../../../../5e-4h/ui5e/nombresTrigo";
  * carreaux est fausse), `inverse` (t donnée par son équation : choisir le graphique de f).
  */
 
-export type VarianteLectureTangente = "direct" | "echelle" | "inverse";
+/** 5e (6h) : `penteFine` ajoutée EN FIN de catalogue (chantier D1, 07/12/2026) — même écrans que `direct`, pente de t
+ * en tiers ou en quarts (± 1⁄3, ± 2⁄3, ± 1⁄4, ± 3⁄4 : comme les pentes lues de l'exercice « vrai ou faux » du manuel),
+ * B à trois ou quatre carreaux de A. */
+export type VarianteLectureTangente = "direct" | "echelle" | "inverse" | "penteFine";
 
 /** Courbe et point de tangence, en carreaux. */
 export interface CourbeTangente {

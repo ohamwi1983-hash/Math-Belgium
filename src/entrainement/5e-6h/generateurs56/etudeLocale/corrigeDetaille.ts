@@ -7,8 +7,6 @@ import { tableauFPrimeAttendu, tableauFSecondeAttendu } from "../../../5e-4h/mot
 import { formatDLatexPublic, formatEnteteColonnesTableau, formatFDeXLatex, formatFPrimeDeXLatex, formatFSecondeDeXLatex, formatRacineLatex, formatReponseAttenduePhaseLatex } from "../../../5e-4h/ui5e/formatEtudeLocale";
 import { lignesDeriveePoly } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import {
-  COURS_ETUDE,
-  COURS_SIGNE,
   centrePlusRacine,
   f,
   finaliser,
@@ -31,6 +29,10 @@ import {
   type Fragments,
   type ZoneTableau,
 } from "../../../5e-4h/ui5e/corrigeDerivees1";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_ETUDE = "(cours, point 8)";
+const COURS_SIGNE = "(cours, points 7 et 8)";
+const COURS_CONCAVITE = "(cours, point 9)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen29 (étude locale) — règle
@@ -280,7 +282,7 @@ function resultatsNature(e: ExerciceEtudeLocale, mode: "fprime" | "fseconde"): F
   return liste(lignes);
 }
 
-const COURS_DERIVEE_ETUDE = "(cours, point 3)";
+const COURS_DERIVEE_ETUDE = "(cours, points 3 et 4)";
 
 export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCorrection[] {
   const etapes: EtapeCorrection[] = [];
@@ -370,7 +372,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       }
       case "resoudreFSeconde":
         etapes.push(
-          utilise(l, [t("Les candidats points d'inflexion sont les zéros de "), f("f''(x)"), t(` (donnée) ${COURS_ETUDE}.`)]),
+          utilise(l, [t("Les candidats points d'inflexion sont les zéros de "), f("f''(x)"), t(` (donnée) ${COURS_CONCAVITE}.`)]),
           calcul(l, lignesZerosFSeconde(e)),
           resultat(l, [f(formatReponseAttenduePhaseLatex(e, "resoudreFSeconde")[0])]),
         );
@@ -378,7 +380,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       case "tableauFSeconde": {
         const { attendu, ent, zones } = entetes(e, "fseconde");
         etapes.push(
-          utilise(l, [t(`Là où f″ > 0, f est convexe (∪) ; là où f″ < 0, concave (∩). Un zéro de f″ est un point d'inflexion si f″ y change de signe ${COURS_SIGNE}.`)]),
+          utilise(l, [t(`Là où f″ > 0, f est convexe (∪) ; là où f″ < 0, concave (∩). Un zéro de f″ est un point d'inflexion si f″ y change de signe ${COURS_CONCAVITE}.`)]),
           calcul(l, lignesSigne(e, "fseconde")),
           resultat(l, [f(tableauSignesEtudeLatex(attendu, ent, "fseconde"))], "Tableau de signes"),
           resultat(l, [...phraseSens(zones, "fseconde"), t(" "), ...resultatsNature(e, "fseconde"), t(".")]),
@@ -387,7 +389,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
         break;
       }
       case "inflexions": {
-        etapes.push(utilise(l, [t("Ordonnée du point d'inflexion : "), f("f(x_0)"), t(` — on remplace dans f(x), pas dans f″(x) ${COURS_ETUDE}.`)]));
+        etapes.push(utilise(l, [t("Ordonnée du point d'inflexion : "), f("f(x_0)"), t(` — on remplace dans f(x), pas dans f″(x) ${COURS_CONCAVITE}.`)]));
         e.racinesFSeconde.forEach((r, i) => {
           if (e.classificationFSeconde[i] !== "pi") return;
           etapes.push(calcul(l, lignesValeur(e, r, "x_0"), [], `f(${racineEnTexte(formatRacineLatex(r))})`));

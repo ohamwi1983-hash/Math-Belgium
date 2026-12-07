@@ -1,6 +1,6 @@
 // Copie 5e (6h) de `5e-4h/components5e/EtapeDevelopperDerivee.tsx` (56gen82 ← 5gen26, chantier D1 « Dérivées et applications » du 07/12/2026) — copiée pour que les deux années puissent diverger.
 import { useState } from "react";
-import type { ExerciceDefinitionDerivee } from "../../../../5e-4h/core5e/definitionDerivee.types";
+import type { ExerciceDefinitionDerivee } from "../core/types56";
 import type { ReponseDevelopper } from "../moteur/sessionDefinitionDerivee";
 import { consigneGenerale, formatTermesDonneesLatex, labelFA, labelFAH, questionSpecifiqueEcran } from "../ui/formatDefinitionDerivee";
 import { Katex } from "../../../../5e-4h/components/Katex";

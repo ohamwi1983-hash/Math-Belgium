@@ -5,8 +5,6 @@ import type { ExerciceTangente, ExerciceTangenteDoubleTangence, ExerciceTangente
 import { ordreEcransTangente, type EcranTangente } from "./moteur/typesTangentes";
 import { conditionContactLatex, formatFDeXLatex, formatFPrimeDeXLatex, formatReponseAttenduePhaseLatex, pointPLatex } from "./ui/formatTangentes";
 import {
-  COURS_DERIVEE,
-  COURS_TANGENTES,
   dernierMembre,
   droiteEntiere,
   f,
@@ -30,6 +28,10 @@ import {
   type Q,
 } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { coeffsTangente, deriveeFDoubleTangence, deriveeFPointDonne, deriveeFTangente, valeurFDoubleTangence, valeurFPointDonne, valeurFTangente } from "../../../5e-4h/generateurs5e/tangentes";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_DERIVEE = "(cours, point 3)";
+const COURS_TANGENTES = "(cours, point 2)";
+const COURS_CHAINE = "(cours, point 5)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen28 (tangentes) — règle
@@ -128,7 +130,7 @@ function etapesPointDonne(e: ExerciceTangentePointDonne): EtapeCorrection[] {
       calcul(L("deriver"), lignesDeriveePoly("f'(x)", e.coeffs).lignes),
     );
   } else {
-    etapes.push(utilise(L("deriver"), [t("Règle de la chaîne pour une racine : "), f("(\\sqrt{u})'=\\frac{u'}{2\\sqrt{u}}"), t(`, ici u est du premier degré ${COURS_DERIVEE}.`)]), calcul(L("deriver"), lignesDeriveeRadicale(e)));
+    etapes.push(utilise(L("deriver"), [t("Règle de la chaîne pour une racine : "), f("(\\sqrt{u})'=\\frac{u'}{2\\sqrt{u}}"), t(`, ici u est du premier degré ${COURS_CHAINE}.`)]), calcul(L("deriver"), lignesDeriveeRadicale(e)));
   }
   if (!e.deriveeDonnee) etapes.push(resultat(L("deriver"), [f(fPrime)]));
   // f(a) et f'(a).

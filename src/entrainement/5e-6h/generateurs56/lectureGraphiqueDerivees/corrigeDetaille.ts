@@ -7,8 +7,6 @@ import { listeAsymptotes } from "../../../5e-4h/moteur5e/typesLectureGraphiqueLi
 import { pointsTangenteHorizontale, tableauFPrimeAttendu, tableauFSecondeAttendu } from "./moteur/verificationLectureGraphiqueDerivees";
 import { formatEnteteColonnesTableauFPrime, formatEnteteColonnesTableauFSeconde, formatReponseAttenduePhaseLatex, abscisseInflexionLatex } from "./ui/formatLectureGraphiqueDerivees";
 import {
-  COURS_LECTURE,
-  COURS_SIGNE,
   dixiemeL,
   dixiemeT,
   f,
@@ -21,6 +19,9 @@ import {
   type Fragments,
 } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { svgLectureGraphiqueDerivees } from "./figure";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_LECTURE = "(cours, point 10)";
+const COURS_SIGNE = "(cours, points 7 et 8)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen30 (lecture graphique — dérivées) — règle

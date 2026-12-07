@@ -4,9 +4,14 @@ import { calcul, ligne, piege, resultat, utilise, verification } from "../../../
 import type { AtomeDerivable, ExerciceFonctionDerivee, TypeDerivee } from "../../../5e-4h/core5e/fonctionDerivee.types";
 import type { EcranFonctionDerivee } from "./moteur/typesFonctionDerivee";
 import { formatReponseAttendueCalculerLatex, formatTermesReponseAttendueDecomposerLatex } from "./ui/formatFonctionDerivee";
-import { COURS_DERIVEE, coefFacteur, dernierMembre, droiteTropLongue, f, finaliser, jf, liste, par, sansDoublons, t, type Fragments } from "../../../5e-4h/ui5e/corrigeDerivees1";
+import { coefFacteur, dernierMembre, droiteTropLongue, f, finaliser, jf, liste, par, sansDoublons, t, type Fragments } from "../../../5e-4h/ui5e/corrigeDerivees1";
 import { formatPolynomeLatex } from "../../../5e-4h/generateurs5e/domaineDefinition/polynome";
 import { formatAtomeLatex, formatDeriveeAtomeLatex, formatDeriveeBruteFDeXLatex, formatDeriveeFDeXLatex, formatExterieurEnULatex, formatFDeXLatex, formatInterieurLatex } from "./index";
+// 5e (6h) : renvois au cours remis à la numérotation du chapitre « Dérivées et applications » (chantier D1, 07/12/2026).
+const COURS_DERIVEE = "(cours, points 3 à 5)";
+const COURS_USUELLES = "(cours, points 3 et 4)";
+const COURS_REGLES = "(cours, point 4)";
+const COURS_CHAINE = "(cours, point 5)";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen27 (fonction dérivée) — règle
@@ -131,7 +136,7 @@ function etapeReconnaissance(e: ExerciceFonctionDerivee): EtapeCorrection[] {
       f("(uv)'"),
       t(" ; un quotient → "),
       f("\\left(\\frac{u}{v}\\right)'"),
-      t(` ; une seule expression appliquée à autre chose que x → règle de la chaîne ${COURS_DERIVEE}.`),
+      t(` ; une seule expression appliquée à autre chose que x → règle de la chaîne ${COURS_CHAINE}.`),
     ]),
     calcul("a", lignes),
     resultat("a", [...e.typesAcceptes.flatMap((ty, i) => [...(i > 0 ? [t(" ou ")] : []), ...libelleType(ty)]), t("."), ...(ambigu ? [t(" Les deux lectures sont correctes.")] : [])]),
@@ -262,13 +267,13 @@ function lignesCalcul(e: ExerciceFonctionDerivee): LigneCalcul[] {
 function texteRegle(e: ExerciceFonctionDerivee): Fragments {
   switch (e.famille) {
     case "reglebase":
-      return [t("Dérivées de référence "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}"), t(", "), f("(\\sin x)'=\\cos x"), t(", "), f("(\\cos x)'=-\\sin x"), t(` ; la dérivée d'une somme est la somme des dérivées ${COURS_DERIVEE}.`)];
+      return [t("Dérivées de référence "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}"), t(", "), f("(\\sin x)'=\\cos x"), t(", "), f("(\\cos x)'=-\\sin x"), t(` ; la dérivée d'une somme est la somme des dérivées ${COURS_USUELLES}.`)];
     case "produit":
-      return [t("Dérivée d'un produit "), f("(uv)'=u'v+uv'"), t(` : on dérive d'abord u et v ${COURS_DERIVEE}.`)];
+      return [t("Dérivée d'un produit "), f("(uv)'=u'v+uv'"), t(` : on dérive d'abord u et v ${COURS_REGLES}.`)];
     case "quotient":
-      return [t("Dérivée d'un quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}"), t(` : on dérive d'abord u et v ${COURS_DERIVEE}.`)];
+      return [t("Dérivée d'un quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}"), t(` : on dérive d'abord u et v ${COURS_REGLES}.`)];
     case "composee":
-      return [t("Règle de la chaîne "), f("(g(u))'=g'(u)\\cdot u'"), t(` : on dérive l'extérieure en gardant l'intérieure, puis on multiplie par la dérivée de l'intérieure ${COURS_DERIVEE}.`)];
+      return [t("Règle de la chaîne "), f("(g(u))'=g'(u)\\cdot u'"), t(` : on dérive l'extérieure en gardant l'intérieure, puis on multiplie par la dérivée de l'intérieure ${COURS_CHAINE}.`)];
   }
 }
 
