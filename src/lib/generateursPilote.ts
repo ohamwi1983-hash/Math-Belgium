@@ -484,6 +484,10 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   // ⟨chantier D2 : 56gen92–56gen100⟩
   // (séparateur)
   // ⟨chantier E1 : 56gen102–56gen105⟩
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'fonction-derivee-usuelles', generatorId: '56gen102', label: 'Puissances à exposant rationnel et radicaux (56gen102)', processus: 1 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'derivee-composee', generatorId: '56gen103', label: 'Dériver une composée : racines, puissances et trigonométrie (56gen103)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lagrange-croissance', generatorId: '56gen104', label: 'Théorèmes de Lagrange et de Rolle (56gen104)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', generatorId: '56gen105', label: 'Points critiques : extremum, inflexion ou point non dérivable (56gen105)', processus: 2 },
   // (séparateur)
   // ⟨chantier E2 : 56gen106–56gen108⟩
 ]

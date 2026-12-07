@@ -629,6 +629,10 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // Lagrange et Rolle ; 56gen105 points critiques (extremum, inflexion, point non dérivable) ; 56gen106 règle de
   // L'Hospital ; 56gen107 méthode de Newton-Raphson ; 56gen108 taux liés.
   // ⟨chantier E1 : 56gen102–56gen105 ici⟩
+  '56gen102': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen102').then((m) => ({ default: m.App56gen102 }))),
+  '56gen103': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen103').then((m) => ({ default: m.App56gen103 }))),
+  '56gen104': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen104').then((m) => ({ default: m.App56gen104 }))),
+  '56gen105': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen105').then((m) => ({ default: m.App56gen105 }))),
   // (séparateur — ne pas retirer : les deux chantiers E écrivent de part et d'autre)
   // ⟨chantier E2 : 56gen106–56gen108 ici⟩
 }

@@ -5774,3 +5774,88 @@ d'ensembles, boutons de champ, choix —, passe illisible sur le premier écran 
 réels (évaluation 2 séries + aménagée + corrigé + grille + Word copie / corrigé / grille, calculatrice interdite et autorisée,
 une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux exercices par variante + trois vrai/faux) : 20 HTML,
 6 Word non vides, 0 `.katex-error`, 0 débordement ni formule coupée à 680 / 820 / 1 280 px, 18 à 21 lignes regroupées.
+
+## 5e (6h), « Dérivées et applications » — 56gen102–56gen105 (nouveaux, notés, chantier E1, 07/12/2026)
+
+Convention de dossier du chantier D (`5e-6h/App56genN.tsx`, code propre dans `5e-6h/generateurs56/<nom>/` : `index.ts` types +
+générateur, `format.ts` textes, `definition.ts`, `verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` sur
+`commun56/adaptateurEcrans56.ts`). Socle `AppEcransTrigo` SANS modification, écrans à la façon du professeur (`saisie-reponses.md`) :
+étiquette KaTeX à gauche (« f′(x) = », « g′(u) = », « r = », « c = »), « ex : » hors tirages (contrôlé), messages au gabarit, une
+tentative sur un choix (`bonneOption`, `piegeChoixRevele`), trois sur un champ, illisible / approchée / à reprendre SANS tentative, deux
+niveaux d'aide, corrigé « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`. En-tête « 5e (6h) — Entraînement » /
+« Dérivées et applications ». Renvois « (cours, point n) » en numérotation 6h (3, 5, 6, 7, 8, 9). Module commun
+`generateurs56/communDerivees56/` : nombres DUAUX (`Dual`, `powQ` à signe préservé pour q impair, `sinD`, `cosD`, `tanD`, `polyD` —
+valeur ET dérivée exactes d'une fonction écrite une fois : toutes les cibles « f′(x) = », « u′(x) = », « g′(u) = » en viennent) et
+lecture des saisies `preparerSaisie` / `lireFonction` (variable x ou u ; l'évaluateur partagé `evaluerExpressionGenerale` lit sin, cos,
+tan en DEGRÉS : l'argument de chaque appel trigonométrique est réécrit × 180 ⁄ π AVANT, évaluateur non touché ; « sin^2(x) »,
+« sin²(x) », « sin x », « sin 2x », « sinx », « ∛ », « ∜ », « ⁵√ », « x⁷ », « 3x√x », « xsin(x) » lus ; l'autre lettre — x dans g(u) —
+est une réponse fausse ciblée), `memesValeurs` (6 à 8 points du domaine, tolérance relative 10⁻⁷), `lireListeD` (mode `liste` du
+socle), `decimalApproche`. Registres : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`), union `IdGenerateurPilote`,
+`generateursPilote.ts` (sections `fonction-derivee-usuelles` processus 1, `derivee-composee`, `lagrange-croissance`,
+`concavite-inflexion` processus 2), `REGROUPEMENTS["56gen102"…"56gen105"]` ; cartes posées aux emplacements réservés (points 3, 5, 9) et,
+faute d'emplacement, juste avant `// ⟨fin-point lagrange-croissance⟩` (point 7).
+- **56gen102 « Puissances à exposant rationnel et radicaux »** (point 3 ; synth. 6, expl. 8–9, ex. 6, 14, 15 série 1). Bases des
+  puissances TOUJOURS > 0 (décision du professeur, 07/12) ; x > 0. Variantes `calculer` (a^(m ⁄ n) avec a = kⁿ, (1 ⁄ a)^(m ⁄ n),
+  (ⁿ√(k^q))ᵖ, décimal à exposant négatif 0,0625^(−1 ⁄ 4) — au plus quatre décimales —, produit ⁄ quotient de radicaux de même base
+  « Marie, Arthur », (a^(1 ⁄ p))^q ; écrans « A = kʳ : r = » puis A exact), `ecrire` (radical → exposant r de x ; xˢ → radical, une
+  réponse juste sans racine est « à reprendre »), `deriver` (c·ⁿ√(xᵐ), c ⁄ ⁿ√(xᵐ), c·xᵃ·ⁿ√(xᵐ) ; écrans r puis f′(x) — message ciblé
+  « il manque le facteur r » : l'erreur du manuel sur la racine onzième de x⁷, rappelée dans le Piège du corrigé), `vraiFaux` (deux
+  égalités de thèmes différents — définition, produit, puissance de puissance, ⁿ√(aⁿ) = |a| ou a selon la parité, a^((q + p) ⁄ q) =
+  a·ᵠ√(aᵖ), inverse —, chaque verdict tiré à parts égales AVANT les nombres). Papier : « Calcule la valeur exacte de A sans
+  calculatrice, en l'écrivant d'abord comme une puissance d'un nombre entier. », « Écris f(x) sous la forme d'une puissance de x, puis
+  écris g(x) avec un radical. », « Écris f(x) avec une puissance de x, puis calcule f′(x). », « Ces égalités sont-elles vraies ou
+  fausses ? Justifie. » ; regroupé (sauf vrai ⁄ faux). Profil : `calcul: 'exacte'` pour `calculer` seulement (la Graph Math+ donne la
+  fraction), `forme` = variante (+ forme). Niveaux 1–3 · 6 min (piège lu dans les données : exposant négatif, inverse, valeur absolue).
+- **56gen103 « Dériver une composée : racines, puissances et trigonométrie »** (point 5 ; synth. 9, expl. 10 c, ex. 16). Lettres du
+  cours : u intérieure, g extérieure. Familles `puissance` ((ax + b)ⁿ, (ax² + bx + c)ⁿ, k ⁄ (ax + b)ⁿ), `racine` (√(trinôme),
+  k√(ax + b), ∛(ax² + b), √((p + x) ⁄ (p − x)), 1 ⁄ √(ax + b)), `trigo` (tan kx, cos(ax + b), sin(trinôme), sin²(ax + b), cos³ kx —
+  radians), `melange` (∛(m + sin(ax² + b)), k tan √x, √(m + cos x), (m + sin x)ⁿ). Quatre écrans : u(x) et g(u) (toute décomposition
+  valable non triviale acceptée — les écrans suivants rappellent celle du cours), u′(x), g′(u), f′(x) (forme brute g′(u(x))·u′(x) ou
+  simplifiée). Messages : fonctions échangées, x dans g, u′ oublié, g′(x)·u′(x), signe du cosinus, 2 de la racine. Papier : « Calcule
+  f′(x) (angles en radians). » ; regroupé (précision « Les angles sont en radians. »). Méthode 0, piège 0.
+- **56gen104 « Théorèmes de Lagrange et de Rolle »** (point 7 ; synth. 11, expl. 12, ex. 29 b ; théorèmes admis). Variantes
+  `hypotheses` (s'applique ou non tiré à parts égales AVANT : polynôme, √(x − a) sur [a ; b] — dérivable seulement sur ]a ; b] : il
+  s'applique —, |x − c| et k ⁄ (x − c) avec c hors de l'intervalle ; |x − c| et ∛(x − c) avec c dans ]a ; b[, k ⁄ (x − c), saut ; écrans
+  continue ? dérivable ? conclusion à quatre options — au moins un c ✓, rien ⁄ aucun ⁄ exactement un), `trouverC` (trinôme : c = milieu ;
+  cubique construite pour que f′(x) = taux ait ses racines (3S ± √(9D² + 3w²)) ⁄ 6 — toboggan 2 ± 2 ⁄ √3 compris —, une parfois hors de
+  ]a ; b[ à rejeter ; √x sur [p² ; q²] ; k ⁄ x sur [a ; b], ab carré : c = √(ab), −√(ab) rejeté ; écrans taux exact, f′(x), valeurs de c
+  en mode `liste`), `rolle` (α(x − a)(x − b) + k, p(x − a)(x − b)(x − r) + k, k sin x sur [0 ; π], k cos x sur [0 ; 2π] ; écrans f(a) et
+  f(b), f′(x), valeurs de c), `contexte` (toboggan, TGV, voiture : moyenne avec unité dans l'étiquette, puis « au moins un point ⁄
+  instant » contre « au milieu », « partout », « rien sans la formule »). Résolution exacte par `parametreContinuite::resoudre`.
+  Papier : « Peut-on appliquer le théorème de Lagrange à f sur cet intervalle ? Justifie, et dis ce qu'il permet d'affirmer. » (même
+  consigne dans les deux verdicts), « Détermine tous les réels c ∈ ]a ; b[ où la tangente … est parallèle à la sécante … », « Vérifie que
+  f(a) = f(b), puis … horizontale. » ; regroupé (sauf contexte). Niveaux : hypothèses 4 · 8 dans les trois verdicts (`sansCharge`),
+  trouverC ⁄ rolle 2–3 · 8 (piège lu sur la FORME cubique ⁄ inverse, jamais sur le nombre de solutions), contexte 2 · 6.
+- **56gen105 « Points critiques : extremum, inflexion ou point non dérivable »** (point 9 ; synth. 10, 12–14, ex. 11, 12, 21).
+  Variantes `polynome` (cubique à deux extremums, p(3x⁴ − 4sx³) + t, p(x⁴ − 2m²x²) + t, p(x − r)³ + t, p(x − r)⁴ + t), `rationnelle`
+  (kx ⁄ (x² + m²), x² + 2c³ ⁄ x et (x² + m²) ⁄ x — 0 hors du domaine, message ciblé), `nonDerivable` (∛((x² − m²)²), ∛(x³ − kx²) — ex. 21.6,
+  √(x³ + kx²) — ex. 21.5, borne −k exclue ; toutes dérivables par la règle de la chaîne), `concavite` (0, 1, 2 ou 3 points d'inflexion :
+  (x − r)⁴ + sx + t sans inflexion, kx ⁄ (x² + m²) en 0 et ±m√3). Écrans : f′(x), réels critiques (« Aucun ⁄ Au moins un réel
+  critique » + un champ par valeur), nature (mode `boutons`, une ligne par réel : trois boutons « maximum ⁄ minimum ⁄ inflexion à
+  tangente horizontale » si f′ s'annule, « anguleux ⁄ rebroussement ⁄ tangente verticale » sinon) ; concavité : f′(x), f″(x), points
+  d'inflexion. Papier : « Détermine les points critiques de f et la nature de chacun … Justifie. », « Calcule f″(x) et détermine les
+  points d'inflexion de f, s'il y en a. Justifie. » ; regroupé. Piège 1 dans TOUTES les variantes (sinon le niveau imprimé trahissait
+  « aucun point d'inflexion ») : 4 · 8 partout.
+
+Mesures (dossier de travail `scratchpad/c56-derivees/E1/outils` : `collecteur.ts`, `gens*.ts`, `saisie.ts`, `apercu.ts`, `dump.ts`,
+`verif.py`, `parcours.mjs`, `docs.mjs`, `coupees.mjs`) : collecteur 300 tirages par variante (4 800) — KaTeX strict de toutes les
+consignes, étiquettes, options, aides, réponses, corrigés (lignes ENTIÈRES et découpées à leur relation, comme le papier), énoncés
+papier, barèmes, lignes regroupées ; 0 notation clavier, NaN, point décimal, tiret, coefficient 1, majuscule d'insistance ; une lettre
+par écran avec « Ce qu'on utilise », « Calcul », « Résultat », un « Piège » ; ≈ 21 000 réponses justes tapées comme un élève (forme
+brute et simplifiée, radical ou puissance, autre décomposition, ordre des valeurs, « f′(x) = », décimal exact) acceptées sans
+approchée, « à reprendre » ni message ciblé ; fausses refusées, illisible → `parse_error`, exemple du placeholder jamais juste et
+toujours lisible ; barème = 4 ; niveau jamais provisoire, constant dans chaque verdict ; regroupement 100 % des variantes visées ;
+`?code=` 400 / 400 ; contrôles numériques indépendants (formules LaTeX réévaluées : dérivées numériques, g(u(x)) = f(x), taux, f(a) =
+f(b), valeurs de c et balayage de f′ − taux sur ]a ; b[, continuité et dérivabilité recalculées en c, natures recalculées par le signe de
+f′ et les taux à gauche ⁄ à droite, inflexions par balayage de f″) : 0 anomalie. Verdicts : hypothèses s'applique 53 %, vrai ⁄ faux VV 20 /
+VF 25 / FV 23 / FF 32 %, points d'inflexion 0 ⁄ 1 ⁄ 2 ⁄ 3 ≈ un quart chacun. Python (`verif.py`, sympy, 780 tirages) : valeurs exactes de A,
+xʳ, dérivées symboliques, valeurs de c (solve), natures (limites latérales), inflexions : 0 écart (5 signalements « f(0) ≠ f(π) » =
+π transmis en flottant à l'outil, sin(π) ≈ 10⁻¹⁶). Playwright (serveur de développement — le build de test `NODE_ENV=development`
+dépassait 4 Go de mémoire —, iPhone 13 clair dsf 3 et 1 280 px sombre, deux `?code=` par variante, réponse JUSTE par l'interface —
+champs, listes « Au moins un… » + « + Ajouter une valeur », boutons de nature, choix —, passe illisible et passe fausse) : 64 parcours,
+188 écrans, 0 erreur console, 0 débordement, 0 `.katex-error` ⁄ « $ » ⁄ NaN, illisible sans tentative, « tentative 1/3 » (une réponse
+fausse SANS racine à l'écran « avec un radical » est « à reprendre », sans tentative — voulu). Documents réels (évaluation 2 séries +
+aménagée + corrigé + grille + Word copie ⁄ corrigé ⁄ grille, calculatrice interdite et autorisée, une et deux colonnes ; feuille +
+aménagée, une et deux colonnes ; deux exercices par variante) : 20 HTML, 6 Word non vides, 0 `.katex-error`, 0 débordement ni formule
+coupée à 680 ⁄ 820 ⁄ 1 280 px, 26 à 28 lignes regroupées. Deux défauts trouvés ainsi et corrigés : « f′(c − h)\ > 0 » coupé par
+l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ » qui dépassait sa colonne à 680 px.
