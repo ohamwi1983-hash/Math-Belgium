@@ -121,7 +121,7 @@ export const sectionsEtudier: ChapterSection[] = [
         title: 'Dérivable ou non en a ?',
         generatorId: '56gen86',
         description: [
-          'Étudie la continuité d\'une fonction en a, puis ses nombres dérivés à gauche et à droite. Est-elle dérivable ? Y a-t-il un point anguleux, une tangente verticale ou un saut ? Fonctions par morceaux, |x − a| et √(x − a).',
+          'Étudie la continuité de f en a, puis ses nombres dérivés à gauche et à droite. Conclus : dérivable, point anguleux, point de rebroussement, tangente verticale ou saut ? Fonctions par morceaux, avec |x − a|, |x² − 1|, √(x − a) ou √|x − a|.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 86. Dérivable ou non en a ? »',
@@ -793,7 +793,7 @@ export const sectionsEtudier: ChapterSection[] = [
         title: 'Association graphique/mots ↔ signe de f′/f″',
         generatorId: '56gen89',
         description: [
-          'Associe un graphique de f à son graphique de f′, ou à une description de f′/f″ en mots. Tu reconnais directement le lien entre le signe de la dérivée et l\'allure de la courbe. Sur des polynômes, des fonctions rationnelles, des racines et des sinus. En niveau avancé : points anguleux, rebroussements et tangentes verticales.',
+          'Associe un graphique de f à son graphique de f′, ou à une description de f′ et f″ en mots. Tu relies le signe de la dérivée à l\'allure de la courbe. Polynômes, fractions, racines et sinus. En niveau avancé : points anguleux, points de rebroussement et tangentes verticales.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 89. Association graphique/mots ↔ signe de f′/f″ »',
@@ -1001,7 +1001,7 @@ export const sectionsEtudier: ChapterSection[] = [
         title: 'Du graphique de f′ aux variations de f',
         generatorId: '56gen91',
         description: [
-          'Seul le graphique de f′ est donné. Déduis-en le signe de f′ et les extremums de f (attention aux zéros sans changement de signe). Trouve aussi sa concavité et ses points d\'inflexion.',
+          'Seul le graphique de f′ est donné : une parabole, une cubique ou une droite. Déduis-en le signe de f′ et les extremums de f. Attention aux zéros sans changement de signe. Trouve aussi la concavité de f et ses points d\'inflexion.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 91. Du graphique de f′ aux variations de f »',

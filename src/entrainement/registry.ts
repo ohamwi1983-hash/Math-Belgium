@@ -602,16 +602,16 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // les cartes du chapitre s'ouvrent dès maintenant. Chaque chantier D remplace SES lignes par sa copie
   // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
   // Correspondances : scratchpad/c56-derivees/plan.md, § 3 (et .claude/rules/content-history.md).
-  '56gen82': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen26').then((m) => ({ default: m.App5gen26 }))), // ⟨alias provisoire : copie 5gen26⟩
-  '56gen83': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen28').then((m) => ({ default: m.App5gen28 }))), // ⟨alias provisoire : copie 5gen28⟩
-  '56gen84': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen73').then((m) => ({ default: m.App5gen73 }))), // ⟨alias provisoire : copie 5gen73⟩
-  '56gen85': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen27').then((m) => ({ default: m.App5gen27 }))), // ⟨alias provisoire : copie 5gen27⟩
-  '56gen86': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen75').then((m) => ({ default: m.App5gen75 }))), // ⟨alias provisoire : copie 5gen75⟩
-  '56gen87': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen29').then((m) => ({ default: m.App5gen29 }))), // ⟨alias provisoire : copie 5gen29⟩
-  '56gen88': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen34').then((m) => ({ default: m.App5gen34 }))), // ⟨alias provisoire : copie 5gen34⟩
-  '56gen89': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen25').then((m) => ({ default: m.App5gen25 }))), // ⟨alias provisoire : copie 5gen25⟩
-  '56gen90': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen30').then((m) => ({ default: m.App5gen30 }))), // ⟨alias provisoire : copie 5gen30⟩
-  '56gen91': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen74').then((m) => ({ default: m.App5gen74 }))), // ⟨alias provisoire : copie 5gen74⟩
+  '56gen82': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen82').then((m) => ({ default: m.App56gen82 }))), // copie enrichie de 5gen26 (chantier D1)
+  '56gen83': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen83').then((m) => ({ default: m.App56gen83 }))), // copie enrichie de 5gen28 (chantier D1)
+  '56gen84': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen84').then((m) => ({ default: m.App56gen84 }))), // copie enrichie de 5gen73 (chantier D1)
+  '56gen85': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen85').then((m) => ({ default: m.App56gen85 }))), // copie enrichie de 5gen27 (chantier D1)
+  '56gen86': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen86').then((m) => ({ default: m.App56gen86 }))), // copie enrichie de 5gen75 (chantier D1)
+  '56gen87': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen87').then((m) => ({ default: m.App56gen87 }))), // copie enrichie de 5gen29 (chantier D1)
+  '56gen88': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen88').then((m) => ({ default: m.App56gen88 }))), // copie enrichie de 5gen34 (chantier D1)
+  '56gen89': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen89').then((m) => ({ default: m.App56gen89 }))), // copie enrichie de 5gen25 (chantier D1)
+  '56gen90': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen90').then((m) => ({ default: m.App56gen90 }))), // copie enrichie de 5gen30 (chantier D1)
+  '56gen91': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen91').then((m) => ({ default: m.App56gen91 }))), // copie enrichie de 5gen74 (chantier D1)
   // Chantier D2 : 56gen92–56gen101 (le chantier D1 a 56gen82–56gen91 ci-dessus).
   '56gen92': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen31').then((m) => ({ default: m.App5gen31 }))), // ⟨alias provisoire : copie 5gen31⟩
   '56gen93': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen69').then((m) => ({ default: m.App5gen69 }))), // ⟨alias provisoire : copie 5gen69⟩

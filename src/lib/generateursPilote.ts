@@ -480,6 +480,16 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   //   sous le repère de SON chantier quand son adaptateur papier existe (sections : plan § 3). Le quiz 56gen101 passe
   //   par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
   // ⟨chantier D1 : 56gen82–56gen91⟩
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', generatorId: '56gen82', label: 'Calculer f′(a) par la définition (56gen82)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'equation-tangente', generatorId: '56gen83', label: 'Tangentes (56gen83)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'equation-tangente', generatorId: '56gen84', label: 'Lire f(a) et f′(a) sur un graphique (56gen84)', processus: 1 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'regles-derivation', generatorId: '56gen85', label: 'Fonction dérivée (56gen85)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'points-non-derivables', generatorId: '56gen86', label: 'Dérivable ou non en a ? (56gen86)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'extremums-etude-locale', generatorId: '56gen87', label: 'Étude locale (56gen87)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'extremums-etude-locale', generatorId: '56gen88', label: 'Extremums en contexte borné (56gen88)', processus: 3 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', generatorId: '56gen89', label: 'Association graphique/mots ↔ signe de f′/f″ (56gen89)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', generatorId: '56gen90', label: 'Lecture graphique — dérivées (56gen90)' },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', generatorId: '56gen91', label: 'Du graphique de f′ aux variations de f (56gen91)', processus: 2 },
   // (séparateur)
   // ⟨chantier D2 : 56gen92–56gen100⟩
   // (séparateur)

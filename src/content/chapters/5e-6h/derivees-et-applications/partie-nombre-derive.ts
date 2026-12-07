@@ -202,7 +202,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         title: 'Calculer f′(a) par la définition',
         generatorId: '56gen82',
         description: [
-          'Calcule f(a) et f(a+h), simplifie le taux d\'accroissement, puis passe à la limite pour obtenir f′(a). Sur des fonctions du premier degré, du second degré et rationnelles (k⁄x, k⁄x², (mx + p) / (x − q)).',
+          'Calcule f(a) et f(a + h), puis simplifie le taux d\'accroissement. Passe ensuite à la limite pour trouver f′(a). Fonctions du premier et du second degré, fractions comme k⁄x ou (mx + p) ⁄ (x − q), racines comme √(2x + 6).',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 82. Calculer f′(a) par la définition »',
@@ -441,7 +441,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         title: 'Tangentes',
         generatorId: '56gen83',
         description: [
-          'Écris l\'équation de la tangente en un point donné. Trouve les points où la tangente est horizontale. Ou trouve le second point de contact d\'une double tangence, en calculant la pente en ce point.',
+          'Écris l\'équation de la tangente en un point donné. Trouve les points où la tangente est horizontale. Ou trouve le second point de contact d\'une double tangence.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 83. Tangentes »',
@@ -451,7 +451,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         title: 'Lire f(a) et f′(a) sur un graphique',
         generatorId: '56gen84',
         description: [
-          'Une courbe et sa tangente sont tracées en A. Lis f(a), puis calcule f′(a) avec deux points de la tangente (attention à l\'échelle). Écris l\'équation de la tangente, puis compare les nombres dérivés en trois points. Ou l\'inverse : la tangente est donnée, retrouve le bon graphique.',
+          'Une courbe et sa tangente en A sont tracées. Lis f(a), puis calcule f′(a) avec deux points de la tangente. Attention à l\'échelle et aux pentes comme 2⁄3 ou −3⁄4. Écris l\'équation de la tangente. Ou l\'inverse : la tangente est donnée, retrouve le bon graphique.',
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 84. Lire f(a) et f′(a) sur un graphique »',

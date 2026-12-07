@@ -62,7 +62,7 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   // ⟨5e (6h) « Dérivées et applications » : à DÉCOMMENTER par le chantier D1 dès que le premier adaptateur papier 56genN
   //   du chapitre est câblé (`EVALUATION_ADAPTER_REGISTRY_56` + `generateursPilote.ts`) — avant, « Me préparer à
   //   l'évaluation » ouvrirait une page sans aucun générateur.⟩
-  // { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'derivees-et-applications' },
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'derivees-et-applications' }, // activé par le chantier D1 (07/12/2026)
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

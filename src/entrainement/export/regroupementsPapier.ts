@@ -1464,6 +1464,11 @@ REGROUPEMENTS["56gen79"] = {
 // REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen102–56gen108 (chantiers E1, E2).
 // Lignes AJOUTÉES sous le repère de SON chantier.⟩
 // ⟨chantier D1⟩
+REGROUPEMENTS["56gen82"] = REGROUPEMENTS["5gen26"];
+REGROUPEMENTS["56gen83"] = REGROUPEMENTS["5gen28"];
+REGROUPEMENTS["56gen85"] = REGROUPEMENTS["5gen27"];
+REGROUPEMENTS["56gen87"] = REGROUPEMENTS["5gen29"];
+REGROUPEMENTS["56gen90"] = REGROUPEMENTS["5gen30"];
 // (séparateur)
 // ⟨chantier D2⟩
 // (séparateur)
