@@ -973,6 +973,12 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen91'] = versionPapier(adaptateur56gen91) as 
 // ⟨chantier E1 : 56gen102–56gen105⟩
 // (séparateur)
 // ⟨chantier E2 : 56gen106–56gen108⟩
+import { adaptateurEvaluationHospital as adaptateur56gen106 } from '../entrainement/5e-6h/generateurs56/regleHospital/exportEvaluation'
+import { adaptateurEvaluationNewton as adaptateur56gen107 } from '../entrainement/5e-6h/generateurs56/newtonRaphson/exportEvaluation'
+import { adaptateurEvaluationTL as adaptateur56gen108 } from '../entrainement/5e-6h/generateurs56/tauxLies/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen106'] = versionPapier(adaptateur56gen106) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen107'] = versionPapier(adaptateur56gen107) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen108'] = versionPapier(adaptateur56gen108) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

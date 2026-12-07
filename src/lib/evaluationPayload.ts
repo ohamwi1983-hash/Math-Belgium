@@ -170,6 +170,7 @@ export type IdGenerateurPilote =
   // ⟨chantier E1⟩
   // (séparateur)
   // ⟨chantier E2⟩
+  | '56gen106' | '56gen107' | '56gen108'
 
 export type { GeneratorConfig }
 

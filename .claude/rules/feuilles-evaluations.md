@@ -5835,3 +5835,97 @@ une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux exercic
   grille ; feuille + aménagée, une et deux colonnes ; puis TOUTES les variantes d'origine des dix copies) : 38 HTML, 12 Word non
   vides, 0 `.katex-error`, 0 formule coupée ni tronquée, 0 débordement à 820 et 1 280 px (à 680 px, la page A4 de 794 px dépasse
   la fenêtre pour tous les documents, comme aux chantiers D1 précédents).
+
+## 5e (6h), « Dérivées et applications » — 56gen106–56gen108 (nouveaux, notés, chantier E2, 07/12/2026)
+
+Convention de dossier du chantier D (`5e-6h/App56genN.tsx`, code propre dans `5e-6h/generateurs56/<nom>/` : `index.ts`
+types + générateur, `format.ts` textes, `definition.ts`, `verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` sur
+`commun56/adaptateurEcrans56.ts`). Socle d'écrans `AppEcransTrigo` SANS modification, écrans à la façon du professeur
+(`saisie-reponses.md`) : étiquette KaTeX à gauche (« f′(x) = », « x₂ ≈ », « h′ (en cm/s) = »), « ex : » hors tirages
+(contrôlé), aperçu KaTeX des expressions, rappel de syntaxe sous le champ, limites comme 5gen20 (finie tapée, ±∞ et « la
+limite n'existe pas » par boutons), choix jugés ✗ / ✓ en une tentative (`bonneOption`, `piegeChoixRevele`,
+`aidesChoixDeuxNiveaux`), trois tentatives sur un champ, illisible / trop arrondi SANS tentative, deux niveaux d'aide
+(propriété du cours, puis posée pour l'instance, jamais la réponse), corrigé « comme au tableau » après chaque réponse,
+`?code=` par `genererAvecCode`. En-tête « 5e (6h) — Entraînement » / « Dérivées et applications », renvois « (cours,
+point 12 ⁄ 13 ⁄ 16) ». Module commun `generateurs56/communApplicationsDerivees/` : `coursPoint`, `lireFonctionX` (évaluateur
+du 6e `expressionExponentielle` — trigonométrie en RADIANS, l'évaluateur du 5e lit sin / cos en degrés —, préfixe « f′(x) = »
+retiré, virgule décimale, « sin²x », « sin^2(3x) », « tan⁴x » réécrits avant lecture : l'évaluateur ne lisait pas une
+puissance collée au nom de la fonction), comparaison en six points (écart relatif 10⁻⁷), `decimalesEcrites` (trop arrondi).
+Registres : `registry.ts` (`CH_56_DERIVEES`), `EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`), union `IdGenerateurPilote`,
+`generateursPilote.ts` (`regle-hospital` et `approximation-newton` processus 2, `vitesses-taux-lies` processus 3),
+`REGROUPEMENTS["56gen106"|"56gen107"]` ; cartes aux emplacements réservés de `partie-appliquer.ts` (points 12, 13, 16).
+- **56gen106 « Règle de L'Hospital »** (point 12 ; synth. 15, expl. 15, ex. 22). Variantes `zeroSurZero` ((xⁿ − aⁿ) ⁄ sin πx
+  — ex. 22 b —, (px + sin²x) ⁄ (x² + qx cos x) — synth. 15 ex. 1 —, (√(x + b) − c) ⁄ (x − a), tan(px) ⁄ sin(qx),
+  (√2 + 2 cos x) ⁄ (tan²x − 1) en 3π ⁄ 4 — ex. 22 a —, (xᵐ − aᵐ) ⁄ (xⁿ − aⁿ)), `infiniSurInfini` ((p tan x + k) ⁄ (q tan x + m)
+  et (tan⁴x + k) ⁄ (tan²x + m) en π ⁄ 2 — synth. 15 ex. 2 —, (px + k tan 2x) ⁄ (qx + m tan 2x) en π ⁄ 4 — ex. 22 h —, k√x + c et
+  px + q en +∞), `lateral` (f′ ⁄ g′ → k ⁄ 0 : côtés contraires — (x³ + px) ⁄ (x⁴ + sin²x) de la synth. 15 b, px ⁄ sin²(qx) de
+  l'ex. 22 c, (xⁿ − aⁿ) ⁄ (x − a)² — ou même infini des deux côtés — sin(px) ⁄ (qx − sin qx), (xⁿ − aⁿ) ⁄ (x − a)³ — ; verdict tiré
+  AVANT, moitié-moitié), `deuxFois` ((1 − cos px) ⁄ (qx²), (cos px − 1) ⁄ sin²(qx), (ax² + b) ⁄ (cx² + dx) en ±∞, racine double
+  (x − a)²(x + b) ⁄ ((x − a)²(x + c))). Dans chaque variante, une fois sur cinq (tirée AVANT), le PIÈGE de l'ex. 22 j : une
+  expression qui ressemble (signe changé, cos à la place de sin…) mais dont la forme n'est PAS indéterminée (numérateur non
+  nul, ou dénominateur non nul : (√2 − 2 cos x) ⁄ (tan²x − 1) donne +∞ à gauche et −∞ à droite, tan(px) ⁄ cos(qx) → 0…).
+  Écrans : forme (choix « 0 ⁄ 0 », « ∞ ⁄ ∞ », « pas une forme indéterminée : on calcule directement »), f′ et g′ (deux champs),
+  [f″ et g″], limite (un champ) ou limites à gauche, à droite et en a (trois champs, « la limite n'existe pas » sur le
+  troisième) ; piège : forme, limites de f et de g, limite. Puces fixes à quatre (`NOMBRE_PUCES`). Messages : dérivée du
+  QUOTIENT tapée (détectée numériquement), f′ et g′ échangées, fonction recopiée sans être dérivée, règle de la chaîne, quotient
+  à l'envers, côtés échangés, côtés différents ⇒ pas de limite, forme non indéterminée (limites de f et g rappelées). Papier :
+  « On considère la limite … (angles en radians). » + « Calcule cette limite, à l'aide de la règle de L'Hospital s'il y a
+  lieu. » (même consigne avec ou sans piège ; regroupé, la limite est la ligne). Aucun `calcul` (la calculatrice ne donne
+  pas la limite exacte). Niveau constant dans chaque variante (piège compris : `criteresDifficulte` fixe, méthode 1, piège 1,
+  `sansCharge`) : 4 · 8 min, 4 · 10 pour `deuxFois`.
+- **56gen107 « Méthode de Newton-Raphson »** (point 13 ; ex. 20, formule CORRIGÉE x₂ = x₁ − f(x₁) ⁄ f′(x₁) — le manuel écrit
+  f′ ⁄ f). Variantes `polynome` (x³ + px + q à un seul zéro réel loin d'un entier, dont les trois fonctions de l'ex. 20 ; départ
+  entier à moins de 1,6 du zéro, suite qui converge en huit pas au plus sans tangente presque horizontale), `trigo`
+  (x − cos x, cos x − 2x, 2 sin x − x, x + sin x − 1, x − 2 cos x, cos x − x², 3 sin x − x ; radians), `cycle` (mise en garde de
+  l'ex. 20 : f(x) = u³ − 2t²u + 2t³, u = x − s, départ s ou s + t, la suite tourne en rond s → s + t → s ; t = 1, s = 0 donne
+  x³ − 2x + 2 depuis 0). Tirage libre 2 ⁄ 5, 2 ⁄ 5, 1 ⁄ 5. Cinq écrans dans tous les cas : f′(x), formule (choix : la bonne, f′ ⁄ f
+  — l'erreur du manuel en leurre —, signe +, produit), x₂ puis x₃ au millionième (à 10⁻⁶ près ; x₃ calculé depuis x₂ exact OU
+  arrondi accepté ; décimal plus court proche = « trop arrondi » sans tentative), zéro à 10⁻⁴ près (« quand deux valeurs
+  successives ont les mêmes quatre décimales ») ou, pour le cycle, conclusion (choix : « la suite tourne en rond… »,
+  « x₁ est un zéro », « il suffit de continuer », « f n'a aucun zéro »). Messages : formule inversée, signe, x₂ recopié pour x₃,
+  mode radian, x₃ donné pour le zéro, f(x₁) ≠ 0. Corrigé : formule DÉMONTRÉE depuis l'équation de la tangente, pas de calcul
+  f(xᵢ), f′(xᵢ), xᵢ₊₁, suite à huit décimales jusqu'aux quatre décimales stables, contrôle f(zéro) ≈ 0 ; cycle : x₃ = x₁,
+  f(x₁) ≠ 0, x₄ = x₂. Papier : « On considère la fonction … et le départ x₁ = … » + « Applique la méthode de Newton-Raphson :
+  calcule x₂ et x₃ (arrondis au millionième). Si la suite s'approche d'un zéro de f, donne ce zéro à 10⁻⁴ près ; sinon,
+  explique ce qui se passe. » (même consigne pour le cycle ; regroupé). `calcul: 'calculatrice'`, `calculatriceIndispensable`.
+  Niveau 4 · 12 min dans les trois variantes (quatre étapes + la formule comptée comme lecture, méthode 0, piège 1, nombres 1,
+  `sansCharge`).
+- **56gen108 « Taux liés : des vitesses qui dépendent l'une de l'autre »** (point 16 ; ex. 28, 35 b, 36). Variantes (contextes)
+  `echelle` (x² + y² = L², L de 5 à 25, triplets pythagoriciens ou racines — √91 de l'ex. 36 — ; vitesse du haut quand le pied
+  glisse, ou du pied quand le haut descend : signe = sens, moitié-moitié), `entonnoir` (cône pointe en bas, Thalès r = kh,
+  k = 1 ⁄ 2, 1 ⁄ 3, 2 ⁄ 3, V = πk²h³ ⁄ 3 ; on vide ou on remplit ; ex. 28 : −40 ⁄ (9π) ≈ −1,415 cm ⁄ s), `hyperbole` (xy = k,
+  y′ = −k·x′ ⁄ x² ; ex. 35 b : −6), `ballon` (V = 4πr³ ⁄ 3, on gonfle ou on dégonfle). Trois écrans : relation (choix : la bonne,
+  somme, carré oublié, r = h, rayon fixe, rapport non élevé au carré, aire de la sphère…), relation dérivée (choix : la bonne,
+  règle de la chaîne oubliée, constante dérivée, valeur de l'instant remplacée AVANT de dériver, produit des dérivées, exposant
+  non descendu), valeur (y à l'instant puis la vitesse pour l'échelle et l'hyperbole ; exacte — fraction, √, π — ou décimale
+  à un demi-millième ; plus court proche = « trop arrondi » sans tentative). Ordre des options tiré avec l'exercice. Messages :
+  signe ≠ sens, grandeur de l'instant à calculer d'abord, et un message par leurre. Papier : la situation et sa question +
+  « Réponds en dérivant par rapport au temps une relation entre les grandeurs (valeur exacte, ou arrondie au millième). »
+  (contexte propre : pas de regroupement). Aucun `calcul` (valeur exacte acceptée). Niveaux : échelle et entonnoir 5 · 11 min
+  (méthode 2 : Pythagore, Thalès), hyperbole et ballon 4 · 9 (méthode 1 : relation donnée ou connue).
+
+Mesures (dossier de travail `scratchpad/c56-derivees/E2/outils` : `collecteur.ts`, `verif.py`, `parcours.mjs`, `docs.mjs`) :
+collecteur 300 tirages par variante (3 300) — KaTeX strict de toutes les consignes, étiquettes, options, aides, réponses,
+corrigés, énoncés papier, barèmes et lignes regroupées ; 0 notation clavier / NaN / point décimal / tiret / majuscule
+d'insistance ; corrigé : une lettre par écran, « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation, au plus neuf
+lignes), « Résultat », un « Piège » ; ≈ 21 000 réponses justes tapées comme un élève (dérivées relues depuis le LaTeX du
+corrigé — « ((1)/(cos^(2)x)) », « sin^(2)x » —, préfixe « f′(x) = », fraction, √, π, x₂ à huit décimales ou x₃ depuis x₂
+arrondi, zéro tronqué, vitesse exacte ou à trois et cinq décimales) acceptées sans approchée ni message ciblé ; fausses
+refusées ; illisible → `parse_error` ; exemple du placeholder jamais juste et toujours lisible ; barème = 4 ; niveau jamais
+provisoire et constant dans chaque verdict ; `?code=` 420 / 420 ; contrôles numériques indépendants (dérivées f′, g′, f″, g″
+contre la dérivée numérique en six points, forme 0 ⁄ 0 ou ∞ ⁄ ∞ en a + 10⁻⁵, limites en a ± 10⁻⁴ / 10⁻⁶ et en ±10⁷, limites
+de f et g du piège, x₂ par la dérivée numérique, f(zéro) < 10⁻⁹, quatre décimales stables, x₃ = x₁ du cycle, vitesse des taux
+liés par dérivation numérique d'une simulation dans le temps, écriture exacte relue = valeur, signe = sens) : 0 anomalie.
+Verdicts : piège 20 à 25 % par variante, côtés contraires ⁄ même infini 44 ⁄ 35 % (+ 21 % de piège), diminue ⁄ augmente 46 à
+54 %. Python (`verif.py`, sympy, 280 tirages relus depuis le LaTeX de l'énoncé) : limites (à gauche, à droite, en ±∞), dérivée
+de Newton, x₂ et x₃ exacts, zéro (`nsolve`), cycle : 0 écart — il a trouvé un défaut que le collecteur ne voyait pas (énoncés
+« xⁿ ± c » écrits au degré n + 1 alors que la fonction calculée était de degré n : corrigé). Manuel recalculé : ex. 20 a
+(2,36 ; 2,12719678 ; 2,09513604 ; 2,09455167 ; 2,09455148), ex. 22 a (√2 ⁄ 4) et j (+∞ à gauche, −∞ à droite), ex. 28
+(−40 ⁄ (9π) ≈ −1,4147), ex. 35 b (−6), ex. 36 (−3√91 ⁄ 910 ≈ −0,0314). Parcours réels (build de test, iPhone 13 clair dsf 3 et
+1 280 px sombre, `?code=` de chaque variante × 3 : passe juste par l'interface — champs, boutons ±∞ et « la limite n'existe
+pas », choix —, passe illisible sur le premier écran à champs, passe fausse — trois réponses fausses ou un choix faux, réponse
+révélée) : 66 parcours, 218 écrans validés, 22 passes fausses, 0 défaut (0 erreur console, scrollWidth = largeur, 0
+`.katex-error`, 0 « $ »). Documents réels (évaluation 2 séries + aménagée + corrigé + grille + Word copie ⁄ corrigé ⁄ grille,
+calculatrice interdite — 56gen107 exclu — et autorisée, une et deux colonnes ; feuille + aménagée, une et deux colonnes ; deux
+exercices par variante) : 20 HTML, 6 Word non vides, 0 `.katex-error`, 0 débordement ni formule coupée à 680 ⁄ 820 ⁄ 1 280 px,
+8 à 14 lignes regroupées par document.

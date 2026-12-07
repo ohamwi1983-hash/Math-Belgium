@@ -496,4 +496,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   // ⟨chantier E1 : 56gen102–56gen105⟩
   // (séparateur)
   // ⟨chantier E2 : 56gen106–56gen108⟩
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'regle-hospital', generatorId: '56gen106', label: "Règle de L'Hospital (56gen106)", processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', generatorId: '56gen107', label: 'Méthode de Newton-Raphson (56gen107)', processus: 2 },
+  { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen108', label: 'Taux liés : des vitesses qui dépendent l’une de l’autre (56gen108)', processus: 3 },
 ]
