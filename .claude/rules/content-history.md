@@ -8233,3 +8233,46 @@ exemples de la composée ; renvois « chapitre 8 », « chapitre 4 » ; ex. 15 �
 famille b = −2a, pas des valeurs). Analyse croisée, enrichissement de chaque copie, écrans des nouveaux, chantiers R1–R3, D1–D2,
 E1–E2, G et contrôles : `scratchpad/c56-derivees/plan.md` (brief : `brief-commun.md`, notes : `notes-manuel.md`). Build : 30 pages
 pré-rendues, 29 liens de chapitres sur l'accueil.
+
+### C56D — chantier R1 : parties A et B, points 1–5 (07/12/2026)
+
+`partie-nombre-derive.ts`, `partie-calculer.ts`, listes `motsNombreDerive` ⁄ `motsCalculer` du lexique, repères R1 de
+`evaluationPayload.ts` (`ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION`) et de `questionsFormules/niveau5e6h.ts`. Blocs
+`entrainement` (D), marqueurs `⟨carte à poser⟩` (E, points 3 et 5) et `⟨fin-point⟩` intacts ; nouveaux blocs posés JUSTE AVANT
+chaque marqueur `⟨à rédiger (R1)⟩`, dont seule la première ligne devient « ⟨rédigé par R1 (ci-dessus)…⟩ » (tampon contre les hunks
+voisins d'E ; notes à retirer à la fusion finale). **Point 1** : « Accroissements et taux moyen » (synth. 1 : Δx, Δy, taux moyen =
+pente de la sécante, accroissement négatif ou nul, « taux d'accroissement » = « taux de variation ») ; exemple épidémie (expl. 1,
+N(t) = 24t² − t³ + 50 : 189 ⁄ 63, 459 ⁄ 153, 567 ⁄ 189, 513 ⁄ 171, 1 728 ⁄ 144, 216 ⁄ 36, figure à deux sécantes) ; ex. 2
+(Δx = −0,4, Δy = −3,44, taux 8,6) ; `definition` 6.1–6.2 (« taux instantané »), réel isolé ; expl. 4 en exemple (ressort
+E(t) = sin 1,21t, vitesses moyennes des deux côtés → ≈ 0,427, valeur exacte 1,21 cos 1,21 ≈ 0,4272 annoncée au point 5) ;
+astuce taux moyen ⁄ instantané (ex. 3) ; ex. 5 A : √(2x + 6) en −3 (taux √2 ⁄ √h → +∞, pas dérivable ; f′(5) = 1⁄4) + liste
+« Pour t'entraîner » (−2⁄27 ; −3 ; −16). **Point 2** : écriture T_a ≡ y − f(a) = f′(a)(x − a) ; synth. 3 (x³ − 2x + 1 en 1,5 :
+y = 4,75x − 5,75, TRACÉ par la pente, figure avec le pas « +1 ⁄ +4,75 » — segment vertical = courbe sur [2,5 ; 2,5 + 10⁻⁹]) ;
+astuce « tracer une tangente dont on connaît la pente » (ex. 8 : pente nulle, −9⁄4, tangente verticale) ; ex. 17 a, b, e en liste.
+L'approximation affine est partie au point 13 (R3) : retirée de l'`essentiel`, des cartes, de la synthèse et du formulaire de la
+partie A. **Point 3** : `definition` 6.3–6.4, expl. 3 (−2x² + 3x : f′ = 3 − 4x, −1, −5, 7, 0) ; démonstration « (x²)′ = 2x, puis
+k, x, kx et xⁿ » par la DÉFINITION (factorisation aⁿ − bⁿ, n termes) — bloc copié du 4h « (x²)′, (x³)′, xⁿ par le produit »
+DÉPLACÉ ici et réécrit (la preuve par récurrence devient une astuce au point 4 : une seule démonstration par règle) ; sin et cos
+ADMIS, lus sur le graphique (figure sin ⁄ cos avec trois tangentes, pentes 1, 0, −1), attention « radians seulement » (Casio
+Graph Math+, mode Radian) ; « Puissances à exposant rationnel » : intuition des puissances de 2, déf. 6.5 pour **a > 0**
+(8^(2⁄3) = 4, 16^(−1⁄4) = 1⁄2), attention base négative (∛(−8) = −2 reste un radical ; (−8)^(1⁄3) ≠ (−8)^(2⁄6)), règles admises,
+expl. 9 (Marie 25, Arthur 7, 10), ex. 14 b, f (1⁄1 024 ; 2), astuce calculatrice (5^(2⁄3) ≈ 2,924), piège ex. 6 (∛(a²⁷) = a⁹,
+⁴√(a⁴) = |a|), (xʳ)′ = r·xʳ⁻¹ admis (contrôle sur √x), exemple **corrigé** (¹¹√x⁷)′ = 7 ⁄ (11 · ¹¹√x⁴), ex. 15 série 1 g, h ;
+historique Newton (fluxions), Leibniz (dx, dy), Lagrange 1797 (« fonction dérivée », f′(x)) avec le portrait `newton.jpg` (au lieu
+de l'intro facultative : fichier principal non touché). **Point 4** : théorème 6.6 + démonstration copiée réécrite à la façon du
+manuel (f(x) = (f(x) − f(a)) ⁄ (x − a) · (x − a) + f(a)), exemple |x| en 0 (−1 ⁄ 1, figure) ; théorèmes 6.7–6.9 avec leurs
+conditions (réel non isolé, g(x) ≠ 0) ; expl. 10 a–b en exemple ((fg)′ = 1 − 1⁄x² ≠ f′g′) ; démonstrations copiées gardées
+(somme et produit = celles du manuel ; quotient par 1⁄v, la preuve directe du manuel dite en astuce, avec (k·f)′ comme cas du
+produit) ; tableau mnémotechnique (x² + 4x ; 3x cos x ; (5x − 1) ⁄ x² → (2 − 5x) ⁄ x³ ; 3x²) ; attention « une formule ne vaut que
+là où tout existe » ; ex. 15 série 3 g ((2 + sin x) ⁄ (2 + cos x) → (2 cos x + 2 sin x + 1) ⁄ (2 + cos x)²) + liste. **Point 5** :
+intuition expl. 10 c (sin 2x = 2 sin x cos x DONNÉE, sans renvoi numéroté, → (sin 2x)′ = 2 cos 2x ; lien nommé vers « composer et
+décomposer ») ; théorème 6.10 ADMIS avec les lettres du théorème (f intérieure, g extérieure) + attention « f désigne souvent la
+fonction entière : on appelle u l'intérieure » (au lieu des lettres g, h du manuel) ; ligne uʳ ajoutée au tableau des cas usuels ;
+synth. 9 (2x cos(x² + 1) ; 3(3x² − 7x)²(6x − 7), fonction notée q pour éviter k) ; ex. 16 : sin²(3x + 2) en trois étages,
+√((2 + x) ⁄ (2 − x)) → 2 ⁄ ((2 − x)√(4 − x²)) ; liste (cos³ 2x, x² sin(1⁄x), ∛(2 + sin(2x² + 1)) — base ≥ 1 > 0). En-têtes
+(`essentiel`, `enTroisPhrases`, 4 `cartes`) des cinq points écrits ou revus. Synthèse : 3 puces (A) et 5 puces (B) en KaTeX ;
+formulaire : groupe nouveau « Puissances à exposant rationnel », g ∘ f, conditions (radians, v ≠ 0). Lexique (+7) : accroissement,
+taux moyen, taux instantané, réel isolé (A) ; exposant rationnel, radical, raisonnement par récurrence (B). `ENONCES_DEMONSTRATION`
+(34 exemples des points 1–5, 18 repris de 'derivees-applications', appariement vérifié en mode strict en ajoutant TEMPORAIREMENT le
+chapitre à `CHAPITRES_ENONCES_VERIFIES`, retiré ensuite), `QUESTIONS_COMPREHENSION` (11 questions), « Formule » (15 questions,
+mêmes `id` que la 4h pour les formules reprises). Durées : 10, 8, 8, 8, 5 min. Une trentaine de formules longues (blocs copiés compris) coupées en plusieurs `$…$`, formulaire des parties A et B « une formule par morceau » (les `\quad` débordaient dans Réviser) : 0 `[data-deborde]` dans les points 1–5 et dans les formules A ⁄ B de Réviser, à 390 et 1 280 px, clair et sombre, tiroirs ouverts (seule reste la formule « écart » de la partie D). Kicker du point 3 sans « ^ ». Nombres recalculés : `scratchpad/c56-derivees/R1/verif.py`.

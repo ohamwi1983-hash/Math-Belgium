@@ -509,7 +509,93 @@ export const FORMULES_5E_6H: BanqueFormules = {
   // point (reprendre les `id` de 'derivees-applications' de niveau5e.ts pour les points copiés) ; chaque chantier R
   // remplace SON repère.
   'derivees-et-applications': {
-    // ⟨chantier R1 : points 1–5⟩
+    // Chantier R1 (points 1–5) : mêmes `id` que 'derivees-applications' (niveau5e.ts) pour les formules reprises,
+    // puis les formules nouvelles (taux moyen, exposant rationnel, dérivable ⇒ continue, g ∘ f).
+    'nombre-derive': [
+      {
+        id: r`$\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$`,
+        enonce: r`Donne le taux moyen de $f$ sur l'intervalle $[a\,;a+h]$. Que représente-t-il sur le graphique ?`,
+        corrige: r`$\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$ : c'est la pente de la sécante qui passe par $(a\,;f(a))$ et $(a+h\,;f(a+h))$.`,
+      },
+      {
+        id: r`$f'(a) = \displaystyle\lim_{h \to 0} \dfrac{f(a+h)-f(a)}{h}$`,
+        enonce: r`Donne la définition du nombre dérivé $f'(a)$ comme limite d'un taux d'accroissement. Quand dit-on que $f$ est dérivable en $a$ ?`,
+        corrige: r`$f'(a) = \displaystyle\lim_{h \to 0} \dfrac{f(a+h)-f(a)}{h}$ ; $f$ est dérivable en $a$ si cette limite existe et est un nombre réel.`,
+      },
+    ],
+    'equation-tangente': [
+      {
+        id: r`$y = f(a) + f'(a)(x-a)$`,
+        enonce: r`Donne l'équation de la tangente à la courbe de $f$ au point d'abscisse $a$. Quand cette tangente est-elle horizontale ?`,
+        corrige: r`$y = f(a) + f'(a)(x-a)$ ; elle est horizontale si $f'(a) = 0$.`,
+      },
+      {
+        id: r`$f(x) - t(x) = (x-a)^2 \cdot Q(x)$`,
+        enonce: r`$f$ est une fonction polynomiale et $t$ sa tangente au point d'abscisse $a$. Quelle forme a $f(x) - t(x)$ ?`,
+        corrige: r`$f(x) - t(x) = (x-a)^2 \cdot Q(x)$ : racine (au moins) double au point de contact ; une racine double de $Q$ donne un second point de tangence.`,
+      },
+      {
+        id: r`$f'(a) = m$`,
+        enonce: r`On cherche les points de la courbe de $f$ où la tangente a une pente $m$ donnée. Quelle équation résout-on ?`,
+        corrige: r`$f'(a) = m$ : ses solutions sont les abscisses $a$ des points de contact ; la tangente y est $y = f(a) + m(x-a)$.`,
+      },
+      {
+        id: r`$y_P = f(a) + f'(a)(x_P - a)$`,
+        enonce: r`Une tangente à la courbe de $f$, au point d'abscisse $a$, passe par un point $P(x_P\,;y_P)$ hors de la courbe. Quelle équation vérifie $a$ ?`,
+        corrige: r`$y_P = f(a) + f'(a)(x_P - a)$ : on remplace $x$ et $y$ par les coordonnées de $P$ dans l'équation de la tangente, puis on résout en $a$.`,
+      },
+    ],
+    'fonction-derivee-usuelles': [
+      {
+        id: r`$(x^n)' = n x^{n-1} \quad (\sqrt{x})' = \dfrac{1}{2\sqrt{x}} \quad \left(\frac{1}{x}\right)' = -\dfrac{1}{x^2}$`,
+        enonce: r`Donne les dérivées de $x^n$, de $\sqrt{x}$ et de $\dfrac{1}{x}$.`,
+        corrige: r`$(x^n)' = n x^{n-1}$, $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$, $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$.`,
+      },
+      {
+        id: r`$(\sin x)' = \cos x \quad (\cos x)' = -\sin x \quad (\tan x)' = \dfrac{1}{\cos^2 x}$`,
+        enonce: r`Donne les dérivées de $\sin x$, de $\cos x$ et de $\tan x$. Dans quelle unité d'angle ces formules sont-elles vraies ?`,
+        corrige: r`$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(\tan x)' = \dfrac{1}{\cos^2 x}$, avec $x$ en radians.`,
+      },
+      {
+        id: r`$a^{\frac{m}{n}} = \sqrt[n]{a^m}$`,
+        enonce: r`Comment définit-on $a^{\frac{m}{n}}$ ($m$ entier, $n$ naturel non nul) ? Pour quels réels $a$ ?`,
+        corrige: r`$a^{\frac{m}{n}} = \sqrt[n]{a^m}$, pour $a > 0$.`,
+      },
+      {
+        id: r`$(x^r)' = r\,x^{r-1}$`,
+        enonce: r`Que vaut la dérivée de $x^r$, pour $r$ rationnel et $x > 0$ ?`,
+        corrige: r`$(x^r)' = r\,x^{r-1}$. Par exemple, $\left(x^{\frac{7}{11}}\right)' = \dfrac{7}{11}\,x^{-\frac{4}{11}}$.`,
+      },
+    ],
+    'regles-derivation': [
+      {
+        id: r`dérivable en $a$ ⇒ continue en $a$`,
+        enonce: r`Quel lien y a-t-il entre « $f$ est dérivable en $a$ » et « $f$ est continue en $a$ » ?`,
+        corrige: r`Si $f$ est dérivable en $a$, alors $f$ est continue en $a$. L'inverse est faux : $|x|$ est continue en $0$, mais pas dérivable en $0$.`,
+      },
+      {
+        id: r`$(uv)' = u'v+uv'$`,
+        enonce: r`Donne la dérivée d'un produit $uv$ et celle d'un quotient $\dfrac{u}{v}$.`,
+        corrige: r`$(uv)' = u'v+uv'$ et $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$, là où $v \neq 0$.`,
+      },
+    ],
+    'derivee-composee': [
+      {
+        id: r`$(g \circ f)'(x) = g'(f(x)) \cdot f'(x)$`,
+        enonce: r`Que vaut la dérivée de la composée $g \circ f$ (« $g$ après $f$ ») en un réel $x$ ?`,
+        corrige: r`$(g \circ f)'(x) = g'(f(x)) \cdot f'(x)$, si $f$ est dérivable en $x$ et $g$ dérivable en $f(x)$.`,
+      },
+      {
+        id: r`$f(x)=g(u(x)) \Rightarrow f'(x) = u'(x) \cdot g'(u(x))$`,
+        enonce: r`Si $f(x) = g(u(x))$, que vaut $f'(x)$ ?`,
+        corrige: r`$f'(x) = u'(x) \cdot g'(u(x))$ (règle de la chaîne).`,
+      },
+      {
+        id: r`$(u^n)' = n u^{n-1} u' \quad (\sqrt{u})' = \dfrac{u'}{2\sqrt{u}} \quad \left(\frac{1}{u}\right)' = -\dfrac{u'}{u^2}$`,
+        enonce: r`Donne les dérivées de $u^n$, de $\sqrt{u}$ et de $\dfrac{1}{u}$, où $u$ est une fonction de $x$.`,
+        corrige: r`$(u^n)' = n u^{n-1} u'$, $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$, $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$.`,
+      },
+    ],
     // (séparateur)
     // ⟨chantier R2 : points 6–11⟩
     // (séparateur)
