@@ -21,6 +21,7 @@ import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { COULEUR_AIRE, fonctionCourbe, reconnaitre, valeursCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
 import { courbeCachee } from './suites'
+import { lireCourbeElement } from './equations'
 import { repereVue } from './vue'
 
 // ---------- couleurs, numéros ----------
@@ -216,6 +217,12 @@ export interface Bord {
   f: Fonction
 }
 
+/** Mur d'une zone : une droite verticale x = c, tapée comme une équation (« x = 3 ») — demande du professeur du 07/12/2026. */
+export interface Mur {
+  id: string
+  x: number
+}
+
 export interface Fenetre {
   xmin: number
   xmax: number
@@ -229,7 +236,7 @@ export function fenetreDe(r: Repere): Fenetre {
 
 export type RaisonZone = 'ouverte' | 'courbe' | 'domaine'
 export type ResultatZone =
-  | { ok: true; morceaux: Morceau[]; total: number; latexTotal: string; de: number; a: number }
+  | { ok: true; morceaux: Morceau[]; total: number; latexTotal: string; de: number; a: number; murs?: string[] }
   | { ok: false; raison: RaisonZone; erreur: string }
 
 export const MESSAGES_ZONE: Record<RaisonZone, string> = {
@@ -299,9 +306,9 @@ function minimum(d: Fonction, u: number, v: number): [number, number] {
   return [x, d(x)]
 }
 
-type DemiBalayage = { ok: true; fin: number; changements: Changement[] } | { ok: false; raison: RaisonZone }
+type DemiBalayage = { ok: true; fin: number; changements: Changement[]; mur?: string } | { ok: false; raison: RaisonZone }
 
-function demiBalayage(bords: Bord[], x0: number, bas0: number, haut0: number, dir: 1 | -1, fen: Fenetre): DemiBalayage {
+function demiBalayage(bords: Bord[], x0: number, bas0: number, haut0: number, dir: 1 | -1, fen: Fenetre, murs: Mur[] = []): DemiBalayage {
   const pas = (fen.xmax - fen.xmin) / 2560
   const tolEcart = 1e-7 * Math.max(1e-9, fen.ymax - fen.ymin)
   const changements: Changement[] = []
@@ -313,7 +320,22 @@ function demiBalayage(bords: Bord[], x0: number, bas0: number, haut0: number, di
   let ecart = vals[haut] - vals[bas]
   for (let n = 0; n < 6000; n++) {
     const x1 = x + dir * pas
-    if (dir > 0 ? x1 > fen.xmax : x1 < fen.xmin) return { ok: false, raison: 'ouverte' }
+    // Une droite verticale x = c rencontrée dans ce pas : la zone s'y referme (le mur relie toujours les deux bords).
+    const mur = murs
+      .filter((m) => (dir > 0 ? m.x > x && m.x <= x1 : m.x < x && m.x >= x1))
+      .sort((p, q) => dir * (p.x - q.x))[0]
+    const xPas = mur ? mur.x : x1
+    if (dir > 0 ? xPas > fen.xmax : xPas < fen.xmin) return { ok: false, raison: 'ouverte' }
+    if (mur) {
+      const e = bords[haut].f(mur.x) - bords[bas].f(mur.x)
+      if (!Number.isFinite(e)) return { ok: false, raison: 'domaine' }
+      // Les deux bords se croisent avant le mur dans ce même pas : la zone se referme au croisement.
+      if (e <= 0) {
+        const xc = bissection((t) => bords[haut].f(t) - bords[bas].f(t), x, mur.x)
+        return { ok: true, fin: xc, changements }
+      }
+      return { ok: true, fin: mur.x, changements, mur: mur.id }
+    }
     const v1 = bords.map((b) => b.f(x1))
     const vb = v1[bas]
     const vh = v1[haut]
@@ -385,7 +407,7 @@ function demiBalayage(bords: Bord[], x0: number, bas0: number, haut0: number, di
  * morceaux [u ; v] avec leur bord du haut et du bas (ids des bords), et l'aire de chacun. Zone qui touche le bord de la fenêtre,
  * qui n'a rien au-dessus ou en dessous, ou qui s'arrête sur la fin du domaine d'une courbe : refusée (raison dite).
  */
-export function regionTouchee(bords: Bord[], [x0, y0]: [number, number], fen: Fenetre): ResultatZone {
+export function regionTouchee(bords: Bord[], [x0, y0]: [number, number], fen: Fenetre, murs: Mur[] = []): ResultatZone {
   const refus = (raison: RaisonZone): ResultatZone => ({ ok: false, raison, erreur: MESSAGES_ZONE[raison] })
   if (!(x0 > fen.xmin && x0 < fen.xmax && y0 > fen.ymin && y0 < fen.ymax)) return refus('ouverte')
   const vals = bords.map((b) => b.f(x0))
@@ -400,9 +422,10 @@ export function regionTouchee(bords: Bord[], [x0, y0]: [number, number], fen: Fe
     if (v > y0 && (haut < 0 || v < vals[haut])) haut = k
   }
   if (bas < 0 || haut < 0 || vals[bas] < fen.ymin || vals[haut] > fen.ymax) return refus('ouverte')
-  const g = demiBalayage(bords, x0, bas, haut, -1, fen)
+  if (murs.some((m) => Math.abs(m.x - x0) <= 1e-9 * Math.max(1, fen.xmax - fen.xmin))) return refus('courbe')
+  const g = demiBalayage(bords, x0, bas, haut, -1, fen, murs)
   if (!g.ok) return refus(g.raison)
-  const d = demiBalayage(bords, x0, bas, haut, 1, fen)
+  const d = demiBalayage(bords, x0, bas, haut, 1, fen, murs)
   if (!d.ok) return refus(d.raison)
   // Bords par morceaux, de gauche à droite.
   const segments = (cote: 'bas' | 'haut', depart: number) => {
@@ -445,7 +468,8 @@ export function regionTouchee(bords: Bord[], [x0, y0]: [number, number], fen: Fe
     m.latexValeur = latexValeurAire(m.valeur)
   }
   const total = morceaux.reduce((t, m) => t + m.valeur, 0)
-  return { ok: true, morceaux, total, latexTotal: latexValeurAire(total), de: g.fin, a: d.fin }
+  const mursTouches = [g.mur, d.mur].filter((m): m is string => !!m)
+  return { ok: true, morceaux, total, latexTotal: latexValeurAire(total), de: g.fin, a: d.fin, murs: mursTouches }
 }
 
 /** Point dans un polygone (règle pair-impair). */
@@ -491,20 +515,71 @@ export function courbesBords(elements: ElementAnnotation[]): Courbe[] {
   return elements.filter((e): e is Courbe => e.genre === 'courbe' && (!e.sorte || e.sorte === 'fonction') && !courbeCachee(elements, e.id))
 }
 
+/** Équations de la page (« x = 3 », « y = 0 », « y = 2x + 1 ») qui peuvent fermer une zone touchée. */
+export function equationsBords(elements: ElementAnnotation[]): Courbe[] {
+  return elements.filter((e): e is Courbe => e.genre === 'courbe' && e.sorte === 'equation' && !courbeCachee(elements, e.id))
+}
+
+/**
+ * Ce qu'une équation F(x ; y) = 0 apporte à une zone touchée (demande du professeur du 07/12/2026 : f(x) = x, la droite x = 3
+ * et y = 0 ne fermaient pas la zone) :
+ * - F ne dépend pas de y (« x = 3 », « x² = 4 ») : des MURS verticaux x = c, aux racines de F(x ; 0) dans la fenêtre ;
+ * - F affine en y avec un coefficient non nul (« y = 0 », « 2y = x + 1 ») : un BORD y = −F(x ; 0) ⁄ (F(x ; 1) − F(x ; 0)) ;
+ * - sinon (cercle, ellipse…) : rien (la zone touchée reste bordée par des fonctions de x).
+ */
+export function bordsEquation(c: Courbe, page: PageBlanche, fen: Fenetre, maintenant = Date.now()): { f?: Fonction; murs: number[] } {
+  const lu = lireCourbeElement(c, page.angle, valeursCourbe(c, maintenant))
+  if (lu.ok && lu.sorte === 'fonction') return { f: lu.f, murs: [] }
+  if (!lu.ok || lu.sorte !== 'equation') return { murs: [] }
+  const F = lu.F
+  const largeur = fen.xmax - fen.xmin
+  const hauteur = fen.ymax - fen.ymin
+  const xs = Array.from({ length: 9 }, (_, i) => fen.xmin + ((i + 0.5) * largeur) / 9)
+  const ys = [fen.ymin + 0.17 * hauteur, fen.ymin + 0.53 * hauteur, fen.ymin + 0.91 * hauteur]
+  const proche = (p: number, q: number) => Math.abs(p - q) <= 1e-9 * Math.max(1, Math.abs(p), Math.abs(q))
+  let teste = 0
+  let sansY = true
+  let affine = true
+  for (const x of xs) {
+    const v = ys.map((y) => F(x, y))
+    if (!v.every(Number.isFinite)) continue
+    teste++
+    if (!(proche(v[0], v[1]) && proche(v[1], v[2]))) sansY = false
+    const p1 = (v[1] - v[0]) / (ys[1] - ys[0])
+    const p2 = (v[2] - v[1]) / (ys[2] - ys[1])
+    if (!proche(p1, p2) || proche(p1, 0)) affine = false
+  }
+  if (teste < 2) return { murs: [] }
+  if (sansY) {
+    const g: Fonction = (x) => F(x, 0)
+    const murs = racines(g, fen.xmin, fen.xmax).map((r) => aimanter(r, (t) => Math.abs(g(t)) <= Math.abs(g(r)) + 1e-12))
+    return { murs }
+  }
+  if (affine) {
+    const f: Fonction = (x) => {
+      const a = F(x, 1) - F(x, 0)
+      return a === 0 ? NaN : -F(x, 0) / a
+    }
+    return { f, murs: [] }
+  }
+  return { murs: [] }
+}
+
 /** Une aire « entre deux courbes » ou « zone touchée » de la page, calculée avec les courbes du moment (paramètres animés). */
 export function resoudreAire(a: Aire, elements: ElementAnnotation[], page: PageBlanche, maintenant = Date.now()): AireResolue {
   const courbes = courbesBords(elements)
+  const equations = equationsBords(elements)
   const r = repereVue(page)
-  const cle = JSON.stringify([a, page.angle, r.ex, r.ey, r.cx, r.cy, courbes.map((c) => [c.id, c.nom, c.saisie, valeursCourbe(c, maintenant)])])
+  const cle = JSON.stringify([a, page.angle, r.ex, r.ey, r.cx, r.cy, [...courbes, ...equations].map((c) => [c.id, c.nom, c.saisie, valeursCourbe(c, maintenant)])])
   const deja = memoire.get(cle)
   if (deja) return deja
-  const res = calculer(a, courbes, page, r, maintenant)
+  const res = calculer(a, courbes, page, r, maintenant, equations)
   if (memoire.size > 40) memoire.delete(memoire.keys().next().value as string)
   memoire.set(cle, res)
   return res
 }
 
-function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, maintenant: number): AireResolue {
+function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, maintenant: number, equations: Courbe[] = []): AireResolue {
   const couleur = typeof a.couleur === 'string' ? a.couleur : COULEUR_AIRE
   const base = { rang: typeof a.rang === 'number' ? a.rang : 1, couleur, trait: traitAire(couleur) }
   const fonctions = new Map<string, Fonction>()
@@ -512,7 +587,7 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
     const f = fonctionCourbe(c, page, maintenant)
     if (f) fonctions.set(c.id, f)
   }
-  const noms: Record<string, string> = Object.fromEntries(courbes.map((c) => [c.id, c.nom]))
+  const noms: Record<string, string> = Object.fromEntries([...courbes, ...equations].map((c) => [c.id, c.nom]))
   noms[BORD_AXE] = '0'
   const fen = fenetreDe(r)
   if (a.mode === 'entre') {
@@ -548,9 +623,15 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
   const p = a.point
   if (!Array.isArray(p) || p.length !== 2 || !p.every(Number.isFinite)) return { ...base, ok: false, erreur: 'Point touché illisible : touchez la zone de nouveau.' }
   const bords: Bord[] = [...fonctions].map(([id, f]) => ({ id, f }))
+  const murs: Mur[] = []
+  for (const e of equations) {
+    const be = bordsEquation(e, page, fen, maintenant)
+    if (be.f) bords.push({ id: e.id, f: be.f })
+    for (const x of be.murs) murs.push({ id: e.id, x })
+  }
   if (a.axe !== false) bords.push({ id: BORD_AXE, f: () => 0 })
   if (bords.length < 2) return { ...base, ok: false, erreur: MESSAGES_ZONE.ouverte }
-  const res = regionTouchee(bords, p as [number, number], fen)
+  const res = regionTouchee(bords, p as [number, number], fen, murs)
   if (!res.ok) return { ...base, ok: false, erreur: res.erreur }
   const parId = new Map(bords.map((b) => [b.id, b.f]))
   const haut: [number, number][] = []
@@ -576,7 +657,7 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
     }
   }
   const centre: [number, number] = sp > 0 ? [sx / sp, sy / sp] : [p[0], p[1]]
-  const quels = [...new Set(res.morceaux.flatMap((m) => [m.haut, m.bas]))].map((id) => (id === BORD_AXE ? 'l’axe des x' : noms[id]))
+  const quels = [...new Set([...res.morceaux.flatMap((m) => [m.haut, m.bas]), ...(res.murs ?? [])])].map((id) => (id === BORD_AXE ? 'l’axe des x' : noms[id]))
   return terminer(base, res.morceaux, res.total, res.latexTotal, noms, [...haut, ...bas.reverse()], centre, res.de, res.a, `zone entre ${quels.join(', ')}`)
 }
 

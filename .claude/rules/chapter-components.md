@@ -738,7 +738,12 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   (par le bas / le haut) devient le bord ; les deux bords qui se croisent (bissection, saut refusé) ou se TOUCHENT (minimum nul
   de l'écart : x² sur l'axe en 0) referment la zone ; bord de la fenêtre atteint, rien au-dessus / en dessous, fin du domaine
   d'un bord sans que l'écart soit nul → « Cette zone n'est pas fermée dans la fenêtre : … » (message du panneau, rien
-  d'ajouté). Changements de bord situés par bissection, morceaux = intervalles entre deux changements, ∫ (haut − bas)
+  d'ajouté). **Équations comme bords (07/12/2026, signalé par le professeur : « f(x) = x, la droite x = 3 : ça ne sélectionne pas
+  l'aire », même avec y = 0)** : `equationsBords` + `bordsEquation` — une équation qui ne dépend pas de y (« x = 3 », « x² = 4 »)
+  donne des MURS verticaux (racines de F(x ; 0) dans la fenêtre, aimantées) qui referment la zone (`Mur`, `demiBalayage` s'arrête
+  au mur ; croisement des bords dans le même pas : au croisement) ; une équation affine en y (« y = 0 », « 2y = x + 1 ») donne un
+  bord y = −F(x ; 0) ⁄ (F(x ; 1) − F(x ; 0)) ; cercle, ellipse… : rien. Mur nommé dans « zone entre … » ; point touché SUR un mur →
+  « Touchez l'intérieur ». Tests : `purs-aire-courbes.test.ts` (21–24), `verif-aire-droite-verticale.mjs`. Changements de bord situés par bissection, morceaux = intervalles entre deux changements, ∫ (haut − bas)
   (« f(x) », « (−f(x)) » sous l'axe). Toucher une zone déjà coloriée (point dans son contour) : dit, rien en double ; × d'une
   zone et décocher « Aire entre » = `retirerEpingle` (Annuler les remet). **Résolution** `resoudreAire(aire, éléments, page,
   instant)` (mémoire de 40 résultats, clé = aire + vue + courbes et valeurs des paramètres) : appelée par le dessin, les

@@ -212,4 +212,50 @@ test('ancienne aire (sans les champs du 03/12/2026) relue à l’identique : mê
   assert.deepEqual(valider(JSON.parse(JSON.stringify(brut2)))!.pages[0][1][2], entre)
 })
 
+// ---------- droites verticales et équations comme bords (07/12/2026) ----------
+
+test('zone fermée par une droite verticale : y = x, x = 3 (équation) et l’axe, touchée en (2 ; 0,5) → 9/2', () => {
+  // Signalé par le professeur le 07/12/2026 : « x = 3 » (une équation) était ignoré, la zone restait « ouverte ».
+  const elements: ElementAnnotation[] = [
+    courbe('cf', 'f', 'x'),
+    courbe('cx', 'g', 'x = 3', { sorte: 'equation' }),
+    { genre: 'aire', id: 'z', mode: 'zone', point: [2, 0.5], courbe: '', a: 0, b: 0, integrale: false } as Aire,
+  ]
+  const r = resoudreAire(elements[2] as Aire, elements, page)
+  assert.ok(r.ok, r.ok ? '' : r.erreur)
+  if (!r.ok) return
+  assert.ok(proche(r.total, 4.5, 1e-10) && r.u === 0 && r.v === 3, JSON.stringify([r.total, r.u, r.v]))
+  assert.equal(r.latexTotal, '= \\frac{9}{2} = 4{,}5')
+  assert.match(r.texte, /g/)
+})
+test('zone sans l’axe, fermée par y = 0 tapé comme équation et x = 3 → 9/2 ; sans x = 3 → zone ouverte', () => {
+  const avec = (extra: Courbe[]): ElementAnnotation[] => [
+    courbe('cf', 'f', 'x'),
+    ...extra,
+    { genre: 'aire', id: 'z', mode: 'zone', point: [2, 0.5], axe: false, courbe: '', a: 0, b: 0, integrale: false } as Aire,
+  ]
+  const els = avec([courbe('cx', 'g', 'x = 3', { sorte: 'equation' }), courbe('cy', 'h', 'y = 0', { sorte: 'equation' })])
+  const r = resoudreAire(els[els.length - 1] as Aire, els, page)
+  assert.ok(r.ok && proche(r.total, 4.5, 1e-10), JSON.stringify(r))
+  const sans = avec([courbe('cy', 'h', 'y = 0', { sorte: 'equation' })])
+  assert.ok(!resoudreAire(sans[sans.length - 1] as Aire, sans, page).ok)
+})
+test('deux murs x = −1 et x = 2 sous x² + 1, au-dessus de l’axe → 6 ; un cercle n’est pas un bord', () => {
+  const r = regionTouchee(bords(['p', (x) => x * x + 1], ['axe', () => 0]), [0, 0.5], fen, [
+    { id: 'a', x: -1 },
+    { id: 'b', x: 2 },
+  ])
+  assert.ok(r.ok && proche(r.total, 6, 1e-10) && r.de === -1 && r.a === 2, JSON.stringify(r))
+  const els: ElementAnnotation[] = [
+    courbe('cf', 'f', 'x'),
+    courbe('cc', 'k', 'x^2 + y^2 = 9', { sorte: 'equation' }),
+    { genre: 'aire', id: 'z', mode: 'zone', point: [2, 0.5], courbe: '', a: 0, b: 0, integrale: false } as Aire,
+  ]
+  assert.ok(!resoudreAire(els[2] as Aire, els, page).ok)
+})
+test('point touché sur la droite verticale → « Touchez l’intérieur d’une zone »', () => {
+  const r = regionTouchee(bords(['f', (x) => x], ['axe', () => 0]), [3, 0.5], fen, [{ id: 'm', x: 3 }])
+  assert.ok(!r.ok && r.raison === 'courbe')
+})
+
 console.log(`\n${n} tests réussis.`)

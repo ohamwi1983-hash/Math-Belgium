@@ -34,6 +34,7 @@ import {
   COULEURS_AIRES,
   couleurAireLibre,
   courbesBords,
+  equationsBords,
   dansPolygone,
   fenetreDe,
   intersectionsCourbes,
@@ -932,10 +933,10 @@ function AireZone({ annotations, page, outils, setOutils, projection }: { annota
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const zones = elements.filter(estGenre('aire')).filter((a) => a.mode === 'zone')
-  const courbes = courbesBords(elements)
+  const courbes = [...courbesBords(elements), ...equationsBords(elements)]
   const message = useMessageZone()
   const axe = axeZones(zones, outils)
-  if (!courbes.length) return <p className="traceur-aide">Tracez d’abord des courbes y = f(x) (onglet Courbes) : touchez ensuite une zone qu’elles ferment.</p>
+  if (!courbes.length) return <p className="traceur-aide">Tracez d’abord des courbes y = f(x) ou des droites x = 3 (onglet Courbes) : touchez ensuite une zone qu’elles ferment.</p>
   return (
     <>
       <label className="traceur-case">
@@ -1306,7 +1307,7 @@ export function PoigneesTraceur({
   const fonctions = courbes.filter(estFonction)
   const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && fonctions.length > 0
   // Onglet Aire, « Toucher une zone » (03/12/2026) : le repère entier pose une zone (déplacer la vue : fermer l'onglet).
-  const toucherZone = outils.traceur && !outils.traceurReduit && outils.ongletTraceur === 'aire' && outils.modeAire === 'zone' && courbesBords(elements).length > 0
+  const toucherZone = outils.traceur && !outils.traceurReduit && outils.ongletTraceur === 'aire' && outils.modeAire === 'zone' && courbesBords(elements).length + equationsBords(elements).length > 0
   // Point M d'une conique (rayons focaux cochés) : il glisse sur la courbe.
   const coniquesM = courbes.filter((c) => c.sorte === 'equation' && c.commentaires?.foyers)
   if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length)) return null
