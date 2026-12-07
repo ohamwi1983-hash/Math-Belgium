@@ -2340,7 +2340,52 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   'derivees-et-applications': {
     // ⟨chantier R1 : nombre-derive, equation-tangente, fonction-derivee-usuelles, regles-derivation, derivee-composee⟩
     // (séparateur)
-    // ⟨chantier R2 : points-non-derivables … etude-complete-derivees⟩
+    // ⟨chantier R2 : points-non-derivables … etude-complete-derivees⟩ — rédigé (07/12/2026) : énoncés des blocs copiés
+    // de 'derivees-applications' repris (même clé), puis les exemples nouveaux.
+    'points-non-derivables': [
+      { cle: 'deux pentes en −1 pour |x² − 1|', enonce: "Soit $f(x) = |x^2 - 1|$. Calcule les limites à gauche et à droite du taux d'accroissement de $f$ en $-1$ et précise la nature du point $(-1\\,;0)$. Étudie ensuite $g(x) = \\sqrt{x+2}$ en $-2$." },
+      { cle: 'Dérivée à gauche et à droite', enonce: "Étudie la dérivabilité de $f(x) = |x-2|$ en $a = 2$, puis celle de $g(x) = \\sqrt{x}$ en $a = 0$ : calcule les nombres dérivés à gauche et à droite (ou à droite seulement si la fonction n'est pas définie à gauche) et précise la nature du point (point anguleux, tangente verticale)." },
+      { cle: 'classer trois points', enonce: "Précise la nature du point d'abscisse $0$ de la courbe de $f(x) = \\sqrt{x^3 + x^2}$, puis celle des points d'abscisses $0$ et $1$ de la courbe de $g(x) = \\sqrt[3]{x^3 - x^2}$ (point anguleux, point de rebroussement ou tangente verticale). Justifie par les limites du taux d'accroissement." },
+      { cle: 'une fonction dérivable en un seul réel', enonce: "Soit $f(x) = x^2$ si $x$ est rationnel et $f(x) = -x^2$ sinon. Démontre que $f$ est dérivable en $0$ et que $f'(0) = 0$, puis qu'elle n'est dérivable en aucun autre réel." },
+    ],
+    'lagrange-croissance': [
+      { cle: 'trouver le réel c du théorème de Lagrange', enonce: "Soit $f(x) = x^3 - 3x$ sur $[-2\\,;2]$. Vérifie que le théorème de Lagrange s'applique, puis détermine tous les réels $c$ de $]-2\\,;2[$ tels que $f'(c) = \\dfrac{f(2) - f(-2)}{2 - (-2)}$." },
+      { cle: 'une pente de 50 % sur un toboggan', enonce: "Un toboggan descend de 2 m de haut sur 4 m de long, sans bosse ni coin. Démontre qu'en un endroit au moins, sa pente vaut $-\\frac{1}{2}$." },
+      { cle: 'si f′ > 0 sur un intervalle I', enonce: "Démontre, à l'aide du théorème de Lagrange, que si $f$ est dérivable sur un intervalle $I$ et si $f'(x) > 0$ pour tout $x$ de $I$, alors $f$ est strictement croissante sur $I$." },
+      { cle: 'si f′ < 0 sur un intervalle I', enonce: "Démontre que si $f$ est dérivable sur un intervalle $I$ et si $f'(x) < 0$ pour tout $x$ de $I$, alors $f$ est strictement décroissante sur $I$." },
+      { cle: 'en passant de + à −', enonce: "Soit $f$ dérivable sur $]a - r\\,;a + r[$, avec $f'(a) = 0$, $f' > 0$ à gauche de $a$ et $f' < 0$ à droite. Démontre, à l'aide du théorème de Lagrange, que $f$ admet un maximum local en $a$." },
+      { cle: 'sur une cubique', enonce: "Soit $f(x) = x^3 - 3x$. Étudie le signe de $f'(x)$, puis déduis-en les variations de $f$ et ses extremums locaux." },
+    ],
+    'extremums-etude-locale': [
+      { cle: "extremum intérieur", enonce: "Soit $f$ une fonction dérivable en un point $a$ intérieur à son domaine, où elle admet un maximum local. Démontre que $f'(a) = 0$." },
+      { cle: 'tableau de signes complet', enonce: "Pour $f(x) = x^3 - 3x$, dresse le tableau de signes complet de $f'$, déduis-en les variations de $f$, puis classe chaque zéro de $f'$ (maximum local ou minimum local) en donnant la valeur de $f$." },
+      { cle: 'point critique SANS extremum', enonce: "Soit $f(x) = x^3 + 2$. Montre que $f'(0) = 0$, puis détermine si $f$ admet un extremum en $x = 0$. Justifie par le signe de $f'$." },
+      { cle: 'racines irrationnelles', enonce: "Soit $f(x) = x^3 - 3x^2 - 3x + 1$. Détermine et classe les extremums locaux de $f$, en donnant leurs abscisses et les valeurs de $f$ sous forme exacte." },
+      { cle: 'domaine et colonnes ∄', enonce: "Soit $f(x) = \\dfrac{4}{(x-1)^2 - 4}$. Détermine le domaine de $f$, calcule $f'(x)$, dresse le tableau de signes de $f'$ (avec les valeurs exclues) et déduis-en les extremums locaux de $f$." },
+      { cle: 'intervalle fermé', enonce: "Soit $f(t) = t^3 - 6t^2 + 9t + 2$ sur l'intervalle $[0\\,;5]$. Détermine le maximum absolu et le minimum absolu de $f$ sur cet intervalle, et les valeurs de $t$ où ils sont atteints." },
+      { cle: 'traverser un lac', enonce: "Pour traverser un lac rond de 2 km de diamètre jusqu'au point opposé, on rame à 2,5 km/h selon un angle $\\theta$, puis on marche à 5 km/h le long du bord. Le temps vaut $T(\\theta) = 0{,}8\\cos\\theta + 0{,}4\\,\\theta$ (en heures), $\\theta \\in [0\\,;\\frac{\\pi}{2}]$. Détermine le trajet le plus rapide." },
+    ],
+    'concavite-inflexion': [
+      { cle: 'tangentes au-dessus ou en dessous de la courbe', enonce: "Soit $f(x) = \\dfrac{x^3}{3} - 2x^2 + 3x + 1$. Détermine la position de la courbe par rapport à ses tangentes en $\\frac{1}{2}$ et en $\\frac{7}{2}$, puis étudie le signe de $f''$ et donne les coordonnées du point d'inflexion." },
+      { cle: 'si f″ > 0 sur un intervalle I', enonce: "Démontre que si $f''(x) > 0$ pour tout $x$ d'un intervalle $I$, alors la concavité de $f$ est tournée vers le haut sur $I$." },
+      { cle: "tableau de f″ : concavité", enonce: "Soit $f(x) = x^3 - 3x^2 - 3x + 1$. Calcule $f''(x)$, dresse son tableau de signes et détermine la concavité de $f$ ainsi que les coordonnées de son point d'inflexion." },
+      { cle: 'esquisser une courbe près d', enonce: "On sait que $f(0) = 2$, $f'(0) = 1$ et $f''(0) = 2$, et que $f''$ reste positive près de $0$. Esquisse la courbe de $f$ sur $[-1\\,;1]$ en justifiant." },
+    ],
+    'lecture-graphique-fprime': [
+      { cle: 'lecture directe', enonce: "Le graphique d'une fonction $f$ (sans formule) décroît jusqu'à un point A, croît de A jusqu'à un point B, puis décroît après B. Entre A et B, la courbe a d'abord la forme d'un bol, puis celle d'un dôme, le changement se faisant en un point P. Décris les variations de $f$, ses extremums locaux, le signe de $f'$, sa concavité et le signe de $f''$, puis indique la nature du point P." },
+      { cle: "n'est PAS un extremum", enonce: "Le graphique d'une fonction $f$ (sans formule) croît partout ; en un point C, la tangente à la courbe est horizontale. Que vaut $f'$ en C ? Le point C est-il un extremum ? Justifie à l'aide du signe de $f'$ de part et d'autre de C." },
+      { cle: "lire le graphique de f′", enonce: "On connaît seulement le graphique de la dérivée : $f'(x) = x^2 - x - 2$, une parabole qui coupe l'axe des abscisses en $-1$ et en $2$ et atteint son minimum en $x = \\frac{1}{2}$. Sans chercher $f$, détermine ses variations, ses extremums locaux, sa concavité et l'abscisse de son point d'inflexion." },
+      { cle: 'à chaque fonction, sa dérivée', enonce: "Associe chacune des fonctions $-x^2$, $3x^2 - x^3$, $-x$ et $x^2 - x$ à sa dérivée parmi $6x - 3x^2$, $-2x$, $-1$ et $2x - 1$, en justifiant par les variations de chaque fonction." },
+    ],
+    'etude-complete-derivees': [
+      { cle: 'avec asymptote oblique', enonce: "Soit $f(x) = \\dfrac{x^2-2x+5}{x-1}$. Mène l'étude complète de $f$ : domaine, limites et asymptotes, dérivée et extremums (avec leurs coordonnées), concavité, puis allure du graphique." },
+      { cle: 'fonction polynomiale', enonce: "Soit $f(x) = x^3 - 3x^2 + 4$. Mène l'étude complète de $f$ : domaine et limites, dérivée et extremums, concavité et point d'inflexion, points d'intersection avec les axes, puis allure du graphique." },
+      { cle: 'avec un tableau récapitulatif', enonce: "Soit $f(x) = \\dfrac{x^2 - 3x + 2}{x^2}$. Mène l'étude complète de $f$ : domaine, zéros, asymptotes, signes de $f'$ et de $f''$ réunis dans un tableau récapitulatif, extremum et point d'inflexion, puis allure du graphique." },
+      { cle: "quatre conditions", enonce: "Détermine la fonction $f(x) = ax^3 + bx^2 + cx + d$ dont la courbe passe par $A(0\\,;2)$ et par $B(2\\,;0)$, dont la tangente en A a pour pente $-3$ et qui a un point d'inflexion en $x = 1$. Vérifie ensuite la nature du point d'abscisse 1." },
+      { cle: "le profil d'un toboggan", enonce: "Un toboggan descend de 2 m de haut sur 4 m de long ; sa pente est horizontale au départ et à l'arrivée. Détermine un profil $f(x) = ax^3 + bx^2 + cx + d$, avec $x \\in [0\\,;4]$, puis l'endroit où sa pente est la plus forte." },
+      { cle: 'une même tangente en 1 et en −1', enonce: "Soit $f(x) = ax^4 + bx^2 + x + 3$. Détermine les valeurs des paramètres $a$ et $b$ pour lesquelles les tangentes à la courbe de $f$ aux points d'abscisses $1$ et $-1$ sont confondues, et donne cette tangente commune." },
+      { cle: 'aucun extremum pour 9x³ + px − 2', enonce: "Pour quelles valeurs du paramètre $p$ la fonction $g(x) = 9x^3 + px - 2$ n'admet-elle aucun extremum ? Justifie." },
+    ],
     // (séparateur)
     // ⟨chantier R3 : regle-hospital … vitesses-taux-lies⟩
   },
@@ -5581,7 +5626,121 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
   'derivees-et-applications': {
     // ⟨chantier R1 : points 1–5⟩
     // (séparateur)
-    // ⟨chantier R2 : points 6–11⟩
+    // ⟨chantier R2 : points 6–11⟩ — rédigé (07/12/2026) : questions de 'derivees-applications' reprises, puis nouvelles.
+    'points-non-derivables': [
+      {
+        enonce:
+          "Une fonction continue en $a$ est-elle toujours dérivable en $a$ ? Justifie avec un exemple, puis explique ce que signifient deux demi-tangentes différentes.",
+        corrige:
+          "Non : $|x|$ est continue en $0$, mais le taux d'accroissement tend vers $-1$ à gauche et vers $1$ à droite. Ces deux limites sont les pentes des deux demi-tangentes, une de chaque côté du point. Comme elles sont différentes, il n'existe pas un nombre unique $f'(0)$ : c'est un point anguleux. Seul le sens « dérivable donc continue » est vrai.",
+      },
+      {
+        enonce:
+          "Quelle différence y a-t-il entre une tangente verticale et un point de rebroussement, si on regarde les limites du taux d'accroissement ?",
+        corrige:
+          "Pour une tangente verticale, la limite du taux d'accroissement existe et vaut $+\\infty$ (ou $-\\infty$) des deux côtés : la courbe traverse la droite $x = a$, comme $\\sqrt[3]{x}$ en $0$. Pour un point de rebroussement, les limites à gauche et à droite sont infinies mais de signes contraires : la courbe arrive verticalement des deux côtés et repart en arrière, comme $\\sqrt{|x|}$ en $0$.",
+      },
+    ],
+    'lagrange-croissance': [
+      {
+        enonce:
+          "Le théorème de Lagrange exige que $f$ soit continue sur $[a\\,;b]$ et dérivable sur $]a\\,;b[$. Montre par un exemple que la conclusion peut être fausse si $f$ n'est pas dérivable en un point de $]a\\,;b[$.",
+        corrige:
+          "Prends $f(x) = |x|$ sur $[-1\\,;1]$ : $f$ est continue et $f(-1) = f(1)$, donc la sécante est horizontale. Mais $f$ n'est pas dérivable en $0$, et sa pente vaut $-1$ ou $1$ : aucune tangente n'est horizontale. Sans l'hypothèse de dérivabilité, le réel $c$ annoncé n'existe pas.",
+      },
+      {
+        enonce:
+          "Pourquoi le théorème « $f' > 0$ sur $I$ implique $f$ strictement croissante sur $I$ » exige-t-il que $I$ soit un intervalle ? Pense à $f(x) = -\\dfrac{1}{x}$.",
+        corrige:
+          "La démonstration applique le théorème de Lagrange sur $[x_1\\,;x_2]$, qui doit être entièrement dans le domaine où $f$ est dérivable. Pour $f(x) = -\\dfrac{1}{x}$, $f'(x) = \\dfrac{1}{x^2} > 0$ sur $\\mathbb{R}_0$, mais $f(-1) = 1 > f(1) = -1$ : $f$ n'est pas croissante sur $\\mathbb{R}_0$, qui n'est pas un intervalle. Elle l'est sur $]-\\infty\\,;0[$ et sur $]0\\,;+\\infty[$ séparément.",
+      },
+    ],
+    'extremums-etude-locale': [
+      {
+        enonce:
+          "Pour une fonction dérivable, pourquoi la condition $f'(a) = 0$ est-elle nécessaire mais pas suffisante pour affirmer que f admet un extremum en un point a intérieur à son domaine ?",
+        corrige:
+          "Pour une fonction dérivable en un point intérieur, elle est nécessaire car un sommet ou un creux lisse a une tangente horizontale — sinon la courbe continuerait encore à monter ou à descendre, donc ne serait pas encore à un extremum. Mais elle n'est pas suffisante : une tangente horizontale peut aussi correspondre à un simple replat où $f'$ s'annule sans changer de signe, la courbe continuant alors dans le même sens. $f'(a) = 0$ seule ne distingue jamais ces deux cas — seul un vrai changement de signe de $f'$ le fait.",
+      },
+      {
+        enonce:
+          "Si $f'(a) = 0$, suffit-il de regarder le signe de $f'$ d'UN SEUL côté de $a$ pour conclure qu'il y a (ou non) un extremum en a ? Justifie.",
+        corrige:
+          "Non — il faut comparer les DEUX côtés. Connaître le signe d'un seul côté ne renseigne que sur le sens de variation local de ce côté-là ; cela ne dit rien de ce qui se passe de l'autre côté, qui peut aussi bien changer de signe (extremum) que le garder (pas d'extremum). Seule la comparaison des deux côtés permet de trancher.",
+      },
+      {
+        enonce:
+          "Pourquoi un maximum absolu sur un intervalle fermé $[a\\,;b]$ peut-il se trouver à une borne, sans que $f'$ s'y annule ?",
+        corrige:
+          "La condition $f'(x) = 0$ ne s'applique qu'aux extremums LOCAUX, atteints à l'intérieur de l'intervalle, où la courbe doit changer de sens des deux côtés. Une borne n'a qu'un seul côté à l'intérieur de l'intervalle : f peut y être encore strictement croissante (ou décroissante) juste avant, sans jamais redescendre après puisqu'il n'y a pas d'« après ». Rien n'exige alors que $f'$ s'y annule pour que ce soit tout de même la plus grande (ou la plus petite) valeur atteinte.",
+      },
+      {
+        enonce:
+          "Le maximum local trouvé par le tableau de signes de $f'$ est-il nécessairement le maximum absolu de f sur $[a\\,;b]$ ? Justifie.",
+        corrige:
+          "Non — rien ne le garantit. Le tableau de signes ne renseigne que sur les variations à l'intérieur de l'intervalle ; il ne compare jamais ces valeurs à celles prises aux bornes. Le maximum absolu est le plus grand nombre parmi TOUTES les valeurs candidates réunies — extremums locaux ET valeurs aux deux bornes — un maximum local peut très bien être dépassé par la valeur à une borne.",
+      },
+    ],
+    'concavite-inflexion': [
+      {
+        enonce:
+          "En quoi un point d'inflexion diffère-t-il fondamentalement d'un extremum local, même si les deux sont des points particuliers de la courbe ?",
+        corrige:
+          "Un extremum correspond à un changement de DIRECTION ($f'$ change de signe) : la courbe monte puis redescend, ou l'inverse. Un point d'inflexion correspond à un changement de CONCAVITÉ ($f''$ change de signe) : la courbe garde le même sens de variation, mais passe d'une forme de bol à une forme de dôme — sa tangente peut même y être oblique, pas forcément horizontale. Les deux notions reposent sur deux dérivées différentes et ne se recouvrent que par coïncidence.",
+      },
+      {
+        enonce:
+          "Pour une fonction polynomiale comme $f(x) = x^3+2$, pourquoi un point critique qui n'est PAS un extremum est-il un point d'inflexion à tangente horizontale ?",
+        corrige:
+          "Si $f'$ ne change pas de signe en $a$, $f$ continue de croître (ou de décroître) de part et d'autre — ce n'est donc pas un extremum. La tangente y est horizontale et le sens de variation ne change pas : pour un polynôme, la courbe traverse cette tangente au lieu de rebondir sur elle, et $f''$ change de signe en $a$ (pour $x^3+2$ : $f''(x) = 6x$) — c'est une inflexion, à pente nulle. Pour une fonction quelconque, on le vérifie par le signe de $f''$.",
+      },
+      {
+        enonce:
+          "La concavité est définie à l'aide de $f'$ (croissante ou décroissante). Pourquoi le signe de $f''$ suffit-il alors à la trouver ?",
+        corrige:
+          "$f''$ est la dérivée de $f'$. Si $f'' > 0$ sur un intervalle, le théorème « dérivée positive implique fonction strictement croissante », appliqué à $f'$, dit que $f'$ est croissante : la concavité est tournée vers le haut. Si $f'' < 0$, $f'$ est décroissante : concavité vers le bas. Mais un point d'inflexion peut exister là où $f''$ n'existe pas, comme pour $\\sqrt[3]{x}$ en $0$.",
+      },
+    ],
+    'lecture-graphique-fprime': [
+      {
+        enonce:
+          "Sur un graphique de f, sans aucune formule, comment distingues-tu visuellement un simple ralentissement de la croissance d'un véritable extremum ?",
+        corrige:
+          "Un ralentissement se voit par une pente qui diminue mais reste du MÊME signe — la courbe continue à monter, juste moins vite, sans jamais changer de sens. Un extremum, lui, exige que la courbe change réellement de direction : elle doit arrêter de monter pour redescendre, ou l'inverse. Le critère décisif n'est donc jamais « la pente a changé », mais « la courbe a changé de sens ».",
+      },
+      {
+        enonce:
+          "En lisant uniquement un graphique de f, peux-tu distinguer un point d'inflexion à tangente horizontale d'un véritable minimum local ? Comment ?",
+        corrige:
+          "Oui, en observant le comportement de la courbe de part et d'autre du point à tangente horizontale. Si elle descend avant et remonte après, c'est un minimum. Si elle monte (ou descend) sans interruption des deux côtés, malgré le replat horizontal, c'est un point d'inflexion. Le replat lui-même ne permet jamais de trancher — seul le sens de la courbe autour de lui le permet.",
+      },
+      {
+        enonce:
+          "Le graphique de $f'$ suffit-il pour tracer exactement la courbe de $f$ ? Justifie.",
+        corrige:
+          "Non : $f$ et $f + k$ ont la même dérivée pour tout réel $k$. Le graphique de $f'$ donne les variations, les extremums et la concavité de $f$, mais pas sa hauteur : il faut connaître au moins un point de $f$, par exemple $f(0)$, pour placer la courbe.",
+      },
+    ],
+    'etude-complete-derivees': [
+      {
+        enonce:
+          "Pourquoi faut-il déterminer le domaine de f AVANT de calculer et d'étudier le signe de $f'$, plutôt qu'à la fin pour simplement vérifier ?",
+        corrige:
+          "Parce que les valeurs exclues du domaine de f sont aussi exclues du domaine de $f'$ — un tableau de signes construit sans cette information risquerait de traiter une valeur interdite comme n'importe quel autre réel, et d'y laisser une flèche de variation enjamber un point où f n'est même pas définie.",
+      },
+      {
+        enonce:
+          "Deux morceaux de courbe séparés par une asymptote verticale semblent parfois se prolonger visuellement l'un dans l'autre. Pourquoi le tableau de variations ne doit-il jamais les relier par une seule flèche ?",
+        corrige:
+          "Parce que f n'est tout simplement pas définie au point d'exclusion : il n'existe aucune valeur $f(a)$ à cet endroit, donc aucune continuité réelle entre les deux morceaux, même si leur allure graphique le suggère. Une flèche affirme implicitement que f est définie et monotone sur tout l'intervalle qu'elle couvre — l'étendre par-dessus une valeur exclue affirmerait quelque chose de faux.",
+      },
+      {
+        enonce:
+          "Pour $f(x) = ax^4 + bx^2 + x + 3$, les tangentes en $1$ et en $-1$ sont confondues dès que $b = -2a$. Pourquoi la réponse n'est-elle pas un seul couple $(a\\,;b)$ ?",
+        corrige:
+          "Les deux tangentes ont toujours le même terme constant $-3a - b + 3$ ; seule l'égalité des pentes impose une condition, $8a + 4b = 0$. Une seule équation pour deux inconnues laisse une infinité de solutions : une famille, $b = -2a$ pour tout réel $a$, avec la tangente commune $y = x + 3 - a$.",
+      },
+    ],
     // (séparateur)
     // ⟨chantier R3 : points 12–16⟩
   },

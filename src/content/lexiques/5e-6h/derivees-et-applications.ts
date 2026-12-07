@@ -289,15 +289,15 @@ const motsEtudier: MotDuCours[] = [
   },
   {
     mot: 'convexe',
-    formes: ['convexes'],
-    definition: 'En forme de bol (∪) : la courbe reste au-dessus de ses tangentes. C\'est le cas quand $f\'\' > 0$.',
+    formes: ['convexes', 'concavité vers le haut', 'concavité tournée vers le haut'],
+    definition: 'En forme de bol (∪) : on dit aussi « concavité tournée vers le haut ». La courbe reste au-dessus de ses tangentes, et f′ est croissante.',
     exemple: '$f(x) = x^3-3x$ est convexe pour $x > 0$, car $f\'\'(x) = 6x > 0$.',
     etape: 'concavite-inflexion',
   },
   {
     mot: 'concave',
-    formes: ['concaves'],
-    definition: 'En forme de dôme (∩) : la courbe reste en dessous de ses tangentes. C\'est le cas quand $f\'\' < 0$.',
+    formes: ['concaves', 'concavité vers le bas', 'concavité tournée vers le bas'],
+    definition: 'En forme de dôme (∩) : on dit aussi « concavité tournée vers le bas ». La courbe reste en dessous de ses tangentes, et f′ est décroissante.',
     exemple: '$f(x) = x^3-3x$ est concave pour $x < 0$.',
     etape: 'concavite-inflexion',
   },
@@ -322,7 +322,68 @@ const motsEtudier: MotDuCours[] = [
     exemple: '$f(x) = (x-1)+\\dfrac{4}{x-1}$ a pour asymptotes $x = 1$ et $y = x-1$.',
     etape: 'etude-complete-derivees',
   },
-  // ⟨mots à ajouter (points 6–11, chantier R2)⟩
+  // Mots ajoutés par le chantier R2 (points 6–11, 07/12/2026).
+  {
+    mot: 'demi-tangente',
+    formes: ['demi-tangentes'],
+    definition: 'La tangente d\'un seul côté d\'un point : sa pente est la limite du taux d\'accroissement à gauche, ou à droite.',
+    exemple: '$|x^2-1|$ a deux demi-tangentes en $-1$, de pentes $-2$ et $2$.',
+    etape: 'points-non-derivables',
+  },
+  {
+    mot: 'théorème de Lagrange',
+    formes: ['théorème des accroissements finis'],
+    definition: 'Si f est continue sur $[a\\,;b]$ et dérivable sur $]a\\,;b[$, une tangente est parallèle à la sécante : il existe c avec $f\'(c) = \\dfrac{f(b)-f(a)}{b-a}$.',
+    exemple: 'Pour $x^3-3x$ sur $[-2\\,;2]$ : $c = \\pm\\dfrac{2\\sqrt{3}}{3}$.',
+    etape: 'lagrange-croissance',
+  },
+  {
+    mot: 'théorème de Rolle',
+    definition: 'Si f est continue sur $[a\\,;b]$, dérivable sur $]a\\,;b[$ et si $f(a) = f(b)$, il existe c dans $]a\\,;b[$ avec $f\'(c) = 0$.',
+    exemple: 'La tangente en c est horizontale.',
+    etape: 'lagrange-croissance',
+  },
+  {
+    mot: 'strictement',
+    formes: ['strictement croissante', 'strictement croissantes', 'strictement décroissante', 'strictement décroissantes'],
+    definition: 'Au sens strict, sans égalité. Strictement croissante : si $x_1 < x_2$, alors $f(x_1) < f(x_2)$.',
+    exemple: 'Si $f\' > 0$ sur un intervalle, f y est strictement croissante.',
+    etape: 'lagrange-croissance',
+  },
+  {
+    mot: 'intervalle ouvert',
+    formes: ['intervalles ouverts'],
+    definition: 'Un intervalle qui ne contient pas ses bornes, noté avec des crochets tournés vers l\'extérieur.',
+    exemple: '$]a-1\\,;a+1[$ ne contient ni $a-1$ ni $a+1$.',
+    etape: 'extremums-etude-locale',
+  },
+  {
+    mot: 'tableau récapitulatif',
+    definition: 'Un seul tableau qui réunit les signes de f′ et de f″, les variations et la concavité de f.',
+    exemple: 'Pour $\\dfrac{x^2-3x+2}{x^2}$ : minimum en $\\frac{4}{3}$, point d\'inflexion en $2$.',
+    etape: 'etude-complete-derivees',
+  },
+  {
+    mot: 'fonction paire',
+    formes: ['fonctions paires'],
+    definition: 'Une fonction telle que $f(-x) = f(x)$ : sa courbe est la même à gauche et à droite de l\'axe vertical.',
+    exemple: '$x^2$ et $x^4 - 3x^2$ sont des fonctions paires.',
+    etape: 'etude-complete-derivees',
+  },
+  {
+    mot: 'fonction impaire',
+    formes: ['fonctions impaires'],
+    definition: 'Une fonction telle que $f(-x) = -f(x)$.',
+    exemple: '$x^3 - 3x$ est une fonction impaire.',
+    etape: 'etude-complete-derivees',
+  },
+  {
+    mot: 'paramètre',
+    formes: ['paramètres'],
+    definition: 'Une lettre qui remplace un nombre fixe dans l\'expression d\'une fonction.',
+    exemple: 'Dans $9x^3 + px - 2$, p est un paramètre.',
+    etape: 'etude-complete-derivees',
+  },
 ]
 
 // Partie D (points 12–16, chantier R3).

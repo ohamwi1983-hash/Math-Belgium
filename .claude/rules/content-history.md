@@ -8282,3 +8282,50 @@ sur téléphone), cibles ≥ 44 px, texte sans `$ ^ \ / * NaN undefined Infinity
 recoupées par sympy : c de Lagrange (cubique [0 ; 4], [0 ; 3], [−0,4 ; 4,4], [0,5 ; 4] ; sinus [0,5 ; 5] → 1,896 et 4,387 ;
 Rolle b = 3 et π − 0,5 ; saut 1,45), limites et taux des cinq fonctions, suites de Newton (2,09455148 ; 1,32471796 ;
 0,73908513 ; cycle 0 → 1 → 0), dichotomie 14.
+
+**Rédaction des points 6–11 (chantier R2, 07/12/2026)** — `partie-etudier.ts` et liste `motsEtudier` du lexique, d'après les
+explorations 11–14 (p. 204–208), les synthèses 10–14 (p. 219–224) et les exercices 10, 11, 13*, 18, 21, 23, 24, 26, 29, 39, 47–49
+(p. 232–254). Marqueurs `⟨à rédiger (R2)⟩` remplacés par une ligne « ⟨rédigé par R2 : …⟩ » (tampon contre les hunks voisins de
+D ⁄ E ⁄ G) ; blocs `entrainement`, `⟨atelier à poser⟩`, `⟨carte à poser⟩` et `⟨fin-point⟩` intacts. Chaînes nouvelles en
+`String.raw` (`const R`). **Point 6** : ouverture « dérivable ⟹ continue, pas l'inverse » (renvoi au point 4) ; exploration 11 en
+exemple (|x² − 1| en −1 : taux 2 − h et h − 2, demi-tangentes −2 et 2 ; √(x + 2) en −2 : 1 ⁄ √h → +∞), deux figures ; `definition`
+6.11–6.13 (limites du taux à gauche ⁄ à droite) ; figure 29 refaite (UNE formule lisse 1,5√|x − 1| + 0,8∛(x + 3,5) + 0,3x − 1,6 :
+A(−3,5) tangente verticale et inflexion, B(1) rebroussement ; morceau affine de pente −1,5 après C(3) : point anguleux, demi-tangentes
+en vert — un premier jet en morceaux créait un coin parasite au raccord, vu sur la capture) ;
+ex. 21 (5–6) : √(x³ + x²) = |x|√(x + 1) anguleux en 0 (−1 ⁄ 1), ∛(x³ − x²) : taux ∛((h − 1) ⁄ h) → +∞ à gauche, −∞ à droite
+(rebroussement), ∛((1 + h)² ⁄ h²) → +∞ en 1 (tangente verticale), figure ; « Pour aller plus loin (facultatif) » : ex. 13*
+démontré (dérivable en 0 seulement, dom_d f = {0}) ; en-tête écrit (`essentiel`, `enTroisPhrases`, 4 cartes). Ex. 12 (indication
+« lim f′(x) = ±∞ », théorème non vu) non repris. **Point 7** : sous-titre Lagrange, intuition du train (50 → 80 m ⁄ s entre 200 et
+800 s : 0,05 m ⁄ s², nombres d'image, pas lus sur la fig. 14), théorème de Lagrange ADMIS (« théorème des accroissements finis »),
+exemple x³ − 3x sur [−2 ; 2] (sécante y = x, c = ±2√3 ⁄ 3, tangentes y = x ± 16√3 ⁄ 9, figure 30 refaite), `attention` + deux
+figures (figures 16–17 : pic 2 − 2|x|, saut de h), théorème de Rolle, exemple toboggan (ex. 29 b : pente moyenne −1 ⁄ 2 ; avec
+la cubique du point 11, c = 2 ∓ 2√3 ⁄ 3 ≈ 0,85 et 3,15), historique Rolle 1691 ⁄ Lagrange 1797 (sans image : aucun portrait dans
+`public/images/historique`) ; puis figure f ⁄ f′ de l'exploration 13 (x³ ⁄ 3 − 2x² + 3x + 1, max (1 ; 7 ⁄ 3), min (3 ; 1)),
+théorème 6.18 (« strictement croissante » expliqué), démonstrations repliables 6.18 (conclusion **sur I**, pas « sur ]a ; b[ »
+comme le manuel), ex. 10 b (décroissante) et ex. 10 c (maximum local par Lagrange de chaque côté de a) ; l'exemple copié x³ − 3x
+ne garde que f′ (badge « signe de f′ sur une cubique », f″ renvoyée au point 9) ; paragraphe d'ouverture et en-tête réécrits.
+**Point 8** : `definition` 6.16–6.17 + absolu + extremum (intervalle ouvert expliqué) ; `attention` copiée corrigée (« le point 8
+montre » → « plus bas », x³ + 2) ; sous-titre raccourci ; ex. 21 (1–4) en « Pour t'entraîner » ; ex. 39 (lac : T′ = 0 en π ⁄ 6 est
+un MAXIMUM ≈ 0,90 h, le plus rapide est tout à pied π ⁄ 5 ≈ 0,63 h) ; ex. 43 non repris (budget : 12 min ; il est dans 56gen88) ;
+en-tête réécrit (4e carte : le lac). **Point 9** : ouverture, exploration 14 en exemple (tangentes en 1 ⁄ 2 et 7 ⁄ 2, pentes 5 ⁄ 4,
+au-dessus ⁄ en dessous, PI (2 ; 5 ⁄ 3)), `definition` 6.19–6.21 (« concavité tournée vers le haut ⁄ le bas » = convexe ⁄ concave
+de la 4h), règles a–b démontrées (théorème du point 7 appliqué à f′), `attention` « point d'inflexion à tangente verticale »
+(∛x + x ⁄ 2 − 5 en 0, ex. 23 c ; point A de la figure du point 6), tableau de l'ex. 11 (six allures ↔ signes de f′ et f″),
+ex. 23 e en exemple (esquisse, f″ supposée positive près de 0) et 23 f avec l'intervalle CORRIGÉ [−2 ; 0] (tangente
+y = −2x − 1,5) ; en-tête écrit. **Point 10** : renvoi copié « points 4 et 5 » → « points 7 à 9 » ; méthode « du graphique de f à
+celui de f′ » (ex. 24 a) + figure (x³ ⁄ 6 − x² ⁄ 4 − x + 1 et f′ = (x − 2)(x + 1) ⁄ 2, quadrillage), astuce « f et f + 3 ont la même
+dérivée » (ex. 24 b), ex. 18 en exemple (quatre courbes ↔ 6x − 3x², −2x, −1, 2x − 1). Ex. 9 non repris (même exercice que 56gen89 ⁄
+56gen91). **Point 11** : astuce en y = mx + p ; ex. 26 en exemple (domaine ℝ₀, AV x = 0, AH y = 1, f′ = (3x − 4) ⁄ x³,
+f″ = (−6x + 12) ⁄ x⁴, **tableau récapitulatif** `signTable` à quatre lignes, min (4 ⁄ 3 ; −1 ⁄ 8), PI (2 ; 0), f′(2) = 1 ⁄ 4, figure
+avec la tangente au PI) ; astuce fonction paire ⁄ impaire ⁄ périodique ; ex. 29 a (toboggan x³ ⁄ 16 − 3x² ⁄ 8 + 2, pente maximale
+−3 ⁄ 4 en 2) ; sous-titre « Fonctions à paramètres » : ex. 48 en FAMILLE (b = −2a pour tout a, tangente commune y = x + 3 − a ; le
+manuel demande « les valeurs »), ex. 49 b (p ≥ 0), ex. 49 a et c en « Pour t'entraîner » (m = 320 ⁄ 3 ; m = 7 ⁄ 4, vérifié par le
+signe de f′) ; ex. 25 non repris ; en-tête (3e phrase, 4e carte). Synthèse : 5 puces (points non dérivables, Lagrange ⁄ Rolle,
+signe de f′ ⁄ f″ « strictement », étude locale + bornes, étude complète + tableau récapitulatif + y = mx + p) ; formulaire : groupes
+« Points non dérivables », « Lagrange et Rolle », « Signe de f′ et de f″ », « Extremum absolu », « Asymptote oblique ». Lexique :
++9 mots (demi-tangente, théorème de Lagrange ⁄ des accroissements finis, théorème de Rolle, **strictement** — liste noire, gardé
+au lexique et expliqué au point 7 —, intervalle ouvert, tableau récapitulatif, fonction paire, fonction impaire, paramètre) ;
+convexe ⁄ concave gagnent les formes « concavité (tournée) vers le haut ⁄ le bas ». Registres (repères R2) :
+`ENONCES_DEMONSTRATION` (32 énoncés, 14 repris de 'derivees-applications' par clé, appariement complet vérifié en ajoutant
+TEMPORAIREMENT le chapitre à `CHAPITRES_ENONCES_VERIFIES`), `QUESTIONS_COMPREHENSION` (17 questions, 10 reprises),
+`questionsFormules/niveau5e6h.ts` (7 questions, 3 `id` repris). Nombres recalculés : `scratchpad/c56-derivees/R2/calc-r2.py`.
