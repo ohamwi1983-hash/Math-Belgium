@@ -108,11 +108,13 @@ export const sectionsEtudier: ChapterSection[] = [
       //   (demi-pentes −1 et 1) ; ∛(x³ − x²) : rebroussement en (0 ; 0), tangente verticale en (1 ; 0) (calculs.py)
       //   ; exercice 12 (figure 57 : rebroussement en 1, « indication : lim f′(x) = ±∞ en 1± ») ; exercice 13* en
       //   approfondissement facultatif (x² sur ℚ, −x² ailleurs : dérivable seulement en 0, f′(0) = 0).⟩
-      // ⟨atelier à poser (chantier G) : `demi-tangentes-widget` — NOUVEAU (chantier G) : la sécante de pente (f(a +
-      //   h) − f(a)) ⁄ h, h > 0 puis h < 0, et ses deux positions limites (demi-tangentes) sur quatre fonctions : |x
-      //   − 1| + 1 (anguleux), √|x| (rebroussement), ∛x (tangente verticale), x² (dérivable : les deux
-      //   demi-tangentes se confondent) ; pentes à gauche ⁄ à droite affichées (nombre ou ±∞) et verdict
-      //   (définitions 6.11 à 6.13).⟩
+      {
+        kind: 'atelier',
+        tag: 'demi-tangentes-widget',
+        label: 'Manipule toi-même : les demi-tangentes à gauche et à droite',
+        caption:
+          'Choisis une fonction et fais varier h. La sécante passe par A et par M. Rapproche h de 0 par la droite, puis par la gauche : les deux demi-tangentes apparaissent. Compare les deux limites du taux. Tu trouves un point où f est dérivable, un point anguleux, un point de rebroussement ou une tangente verticale.',
+      },
       // (copié de la 5e (4h), point 4 « signe-derivees », blocs 16)
       {
         kind: 'entrainement',
@@ -177,10 +179,13 @@ export const sectionsEtudier: ChapterSection[] = [
       //   fonction qui saute en b) ; théorème 6.15 de Rolle (f(a) = f(b) ⇒ f′(c) = 0, figure 31) ; exercice 29 b
       //   (toboggan de 2 m sur 4 m : pente moyenne −1⁄2, donc au moins un endroit à 50 % de pente descendante ; avec
       //   la cubique du a, c = 2 ± 2⁄√3 ≈ 0,845 et 3,155 — calculs.py).⟩
-      // ⟨atelier à poser (chantier G) : `lagrange-rolle-widget` — NOUVEAU (chantier G) : on déplace a et b sur la
-      //   courbe (cubique, sinus, fonction à pic anguleux, fonction qui saute) ; la sécante et la (les) tangente(s)
-      //   parallèle(s) en c ; valeurs de c affichées ; « hypothèses vérifiées ? » (continue sur [a ; b], dérivable
-      //   sur ]a ; b[) ; cas f(a) = f(b) : Rolle, tangente horizontale.⟩
+      {
+        kind: 'atelier',
+        tag: 'lagrange-rolle-widget',
+        label: 'Manipule toi-même : une tangente parallèle à la sécante',
+        caption:
+          'Choisis une courbe, puis déplace a et b. Les tangentes vertes sont parallèles à la sécante (AB), en un réel c entre a et b. Le panneau vérifie les deux hypothèses du théorème de Lagrange. Mets le pic ou le saut entre a et b : plus aucune tangente ne convient. Le bouton « Rolle » choisit b pour que f(a) = f(b).',
+      },
       // (copié de la 5e (4h), point 4 « signe-derivees », blocs 3)
       {
         kind: 'rappel',

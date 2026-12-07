@@ -8233,3 +8233,52 @@ exemples de la composée ; renvois « chapitre 8 », « chapitre 4 » ; ex. 15 �
 famille b = −2a, pas des valeurs). Analyse croisée, enrichissement de chaque copie, écrans des nouveaux, chantiers R1–R3, D1–D2,
 E1–E2, G et contrôles : `scratchpad/c56-derivees/plan.md` (brief : `brief-commun.md`, notes : `notes-manuel.md`). Build : 30 pages
 pré-rendues, 29 liens de chapitres sur l'accueil.
+
+### C56D — chantier G : ateliers `demi-tangentes`, `lagrange-rolle`, `newton-raphson` (07/12/2026)
+
+Trois blocs `atelier` à la place des marqueurs réservés : `partie-etudier.ts` (point 6 `points-non-derivables`,
+`demi-tangentes-widget` ; point 7 `lagrange-croissance`, `lagrange-rolle-widget`) et `partie-appliquer.ts` (point 13
+`approximation-newton`, `newton-raphson-widget`) ; légendes en Unicode, phrases ≤ 20 mots. Tags ajoutés en fin
+d'`InteractiveWidgetTag` et de `REGISTER`. Mêmes règles que les ateliers C56 (fenêtres FIXES par fonction, flèches d'axes,
+jetons clair / sombre, « ⁄ » U+2044 dans les figures, KaTeX ailleurs, cibles ≥ 44 px, clavier, figure seule dans sa `<svg>`) ;
+modules partagés réutilisés sans modification (`katex-shadow.js`, `repere` ⁄ `courbe` ⁄ `curseur` ⁄ `choix` de `limites-commun.js`,
+`CSS_FORMELLES`, `texRacine`, `txtFixe`, `insecables`), aucun module commun nouveau.
+- **`demi-tangentes-widget`** (synthèse 10, déf. 6.11–6.13) : sécante (AM), M d'abscisse a + h ; h parmi ±2 ; 1,5 ; 1 ; 0,75 ;
+  0,5 ; 0,3 ; 0,2 ; 0,1 ; 0,05 ; 0,02 ; 0,01 ; 0,005 ; 0,001, jamais 0 (curseur qui saute 0, − / +, clavier, glisser M,
+  boutons « Vers 0 par la droite ⁄ la gauche » animés — d'un coup si les animations sont réduites) ; la demi-tangente d'un côté
+  apparaît quand |h| ≤ 0,01 de ce côté (bleue à droite, large et dessous ; violette à gauche, fine et dessus : les deux restent
+  visibles quand elles se superposent, rebroussement) ; « Montrer les deux demi-tangentes » ; les deux limites du taux écrites
+  (nombre, +∞, −∞), verdict quand les deux sont trouvées. Fonctions : |x − 1| + 1 en 1 (anguleux, −1 ⁄ 1), **|x² − 1| en −1**
+  (anguleux, −2 ⁄ 2, exploration 11 ; ajout au plan : les côtés sont courbes, la sécante tourne vraiment), √|x| en 0
+  (rebroussement), ∛x en 0 (tangente verticale ; « aussi un point d'inflexion (voir le point 9) »), x² en 1 (dérivable, f′(1) = 2).
+- **`lagrange-rolle-widget`** (synthèse 11, exploration 12) : a et b au dixième (curseurs, − / +, clavier, glisser A ou B — le
+  plus proche), écart ≥ 0,2 ; sécante (AB) et TOUTES les tangentes parallèles en c ∈ ]a ; b[ (vertes, rappels pointillés, noms
+  a, b, c₁, c₂ dans la marge du bas sur deux rangées) ; hypothèses ✓ ⁄ ✗ avec la raison ; bouton « Rolle : f(a) = f(b) » (b le plus
+  proche à droite par balayage + dichotomie, sinon a à gauche, sinon message). Courbes : cubique (x³ − 6x² + 9x) ⁄ 2 + 1 (forme
+  de la fig. 30 ; c = 2 ± √(3K) ⁄ 30 avec K = 100(a² + ab + b² − 6a − 6b + 12), EXACT quand a et b sont des dixièmes : sur
+  [0 ; 4], c = 2 ± 2√3 ⁄ 3 ≈ 0,845 et 3,155 — les mêmes que le toboggan de l'ex. 29 b, f′ ne diffère que d'une constante) ; sinus
+  (cos c = m ; Rolle : c = π ⁄ 2 écrit exactement) ; pic 3 − 1,5|x − 2| (fig. 16 : 2 entre a et b ⇒ |pente| < 1,5, aucune
+  tangente ; d'un même côté, « chaque c convient », la courbe est un segment) ; saut 2 + x² ⁄ 4 sur [0 ; 2[ puis (x − 2)² ⁄ 4 − 1 ⁄ 2
+  (fig. 17 : h′ ≥ 0 mais pente de (AB) négative si le saut est dans ]a ; b] ; sinon c = (a + b) ⁄ 2 ; Rolle impossible, dit).
+- **`newton-raphson-widget`** (ex. 20, fig. 64) : x₁ au vingtième (curseur, − / +, clavier, toucher la figure à la loupe ×1) ;
+  « Étape suivante » : tangente (les anciennes pâlies), point sur l'axe, verticale vers la courbe ; noms xᵢ le long de l'axe
+  (le plus récent d'abord, sans chevauchement ; « x₁ = x₃ » quand la méthode tourne en rond) ; formule démontrée depuis la
+  tangente, étape en KaTeX (« = » si exacte), tableau i, xᵢ, f(xᵢ), f′(xᵢ), xᵢ₊₁ à 8 décimales ; arrêt quand deux valeurs
+  successives ont les mêmes quatre premières décimales (« 2,0945… »), comparaison « Newton : 5 étapes, dichotomie : 14 » ; échecs
+  dits (tangente horizontale, valeurs qui partent loin, cycle, 12 étapes). Loupe ×1 ⁄ ×10 ⁄ ×100 : fenêtres FIXES, ×10 et ×100
+  centrées sur le zéro. Fonctions : x³ − 2x − 5 depuis 3, x³ − x − 1 depuis 2, x − cos x depuis 1 (radians), x³ − 2x + 2 depuis 0.
+**Bug trouvé au test au doigt (iPhone 13), corrigé dans les trois ateliers** : les boîtes invisibles d'une fraction KaTeX
+(`\dfrac`, `.vlist`) débordent vers le haut et volaient l'appui sur les boutons placés juste au-dessus (« Sinus », « Pic » ne
+répondaient pas : `touchstart` reçu par un `SPAN` de la formule) — `.katex{pointer-events:none;}` dans la feuille de chaque
+atelier (rien de cliquable dans une formule ; un bouton qui contient du KaTeX reçoit l'appui). À surveiller dans tout nouvel
+atelier qui pose une grande fraction sous une rangée de boutons.
+Vérifié (`scratchpad/c56-derivees/G/` : `verif-g.mjs` assemblé par `assembler.py` depuis `c56-limites/G2/verif-g2.mjs`,
+`calculs-g.py` ⁄ `.out`, captures `cap/`) : build de test, vraie page du chapitre, atelier ouvert dans son panneau, iPhone 13
+(390 × 664, doigt, dsf 3) et 1 280 px (souris), clair et sombre — scénarios réels (choix, curseurs au clavier, animation vers 0,
+glisser M ⁄ A, toucher la figure, Rolle, loupe, réinitialiser) : 276 vérifications (un appui juste après un glissé au doigt émulé, perdu une fois, repassé : 104 / 104),
+0 erreur console, 0 `.katex-error`,
+0 étiquette SVG rognée ou chevauchée, 0 KaTeX qui déborde, 0 défilement horizontal (le tableau de Newton défile dans son cadre
+sur téléphone), cibles ≥ 44 px, texte sans `$ ^ \ / * NaN undefined Infinity [[`, `aria` sans `\ { } _ ^`, épinglage. Valeurs
+recoupées par sympy : c de Lagrange (cubique [0 ; 4], [0 ; 3], [−0,4 ; 4,4], [0,5 ; 4] ; sinus [0,5 ; 5] → 1,896 et 4,387 ;
+Rolle b = 3 et π − 0,5 ; saut 1,45), limites et taux des cinq fonctions, suites de Newton (2,09455148 ; 1,32471796 ;
+0,73908513 ; cycle 0 → 1 → 0), dichotomie 14.

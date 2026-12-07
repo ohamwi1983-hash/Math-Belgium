@@ -278,6 +278,9 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'recoller-morceaux-widget': () => import('../../interactive/register-recoller-morceaux-widget.js'),
   'partie-entiere-widget': () => import('../../interactive/register-partie-entiere-widget.js'),
   'dichotomie-bolzano-widget': () => import('../../interactive/register-dichotomie-bolzano-widget.js'),
+  'demi-tangentes-widget': () => import('../../interactive/register-demi-tangentes-widget.js'),
+  'lagrange-rolle-widget': () => import('../../interactive/register-lagrange-rolle-widget.js'),
+  'newton-raphson-widget': () => import('../../interactive/register-newton-raphson-widget.js'),
 }
 
 /**

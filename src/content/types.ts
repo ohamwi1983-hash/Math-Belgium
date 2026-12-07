@@ -278,6 +278,9 @@ export type InteractiveWidgetTag =
   | 'recoller-morceaux-widget'
   | 'partie-entiere-widget'
   | 'dichotomie-bolzano-widget'
+  | 'demi-tangentes-widget'
+  | 'lagrange-rolle-widget'
+  | 'newton-raphson-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

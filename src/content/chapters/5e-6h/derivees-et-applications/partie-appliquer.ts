@@ -118,10 +118,13 @@ export const sectionsAppliquer: ChapterSection[] = [
       //   suite ne converge pas toujours : tangente qui revient en x₁) ; comparaison avec la dichotomie (lien nommé
       //   vers [[5e-6h/continuite#valeurs-intermediaires|Bolzano et la dichotomie]]) ; exercice 20 b (1,32472 ;
       //   −0,32219 ; 0,73909) ; calculatrice Casio Graph Math+ (Ans).⟩
-      // ⟨atelier à poser (chantier G) : `newton-raphson-widget` — NOUVEAU (chantier G) : on choisit x₁ (glisser ou
-      //   curseur) ; « Étape suivante » trace la tangente, son point d'intersection avec l'axe, la verticale jusqu'à
-      //   la courbe ; tableau xᵢ, f(xᵢ), f′(xᵢ), xᵢ₊₁ ; fonctions : x³ − 2x − 5 (exercice 20), x³ − x − 1, x − cos
-      //   x, et un cas qui tourne en rond (x³ − 2x + 2 depuis 0 : 0 → 1 → 0) ; fenêtres FIXES, loupe ×1 ⁄ ×10.⟩
+      {
+        kind: 'atelier',
+        tag: 'newton-raphson-widget',
+        label: 'Manipule toi-même : la méthode de Newton-Raphson',
+        caption:
+          'Choisis x₁, puis avance étape par étape. La tangente en (xᵢ ; f(xᵢ)) coupe l\'axe des x en xᵢ₊₁, plus près du zéro. Le tableau donne les valeurs à 8 décimales. La loupe montre les dernières étapes de près. Essaie x³ − 2x + 2 depuis 0 : la méthode tourne en rond.',
+      },
       // ⟨carte à poser (chantier E) : 56gen107 « Méthode de Newton-Raphson » (whereLabel « 107. … »).⟩
       // ⟨fin-point approximation-newton⟩
     ],
