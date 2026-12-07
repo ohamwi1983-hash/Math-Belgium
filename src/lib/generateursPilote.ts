@@ -476,4 +476,14 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'partie-entiere', generatorId: '56gen77', label: 'La partie entière (56gen77)', processus: 2 },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen78', label: 'Valeurs intermédiaires et Bolzano (56gen78)', processus: 2 },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen79', label: 'Dichotomie (56gen79)', processus: 2 },
+  // ⟨5e (6h), « Dérivées et applications » (slug derivees-et-applications) — réservé, une ligne par générateur AJOUTÉE
+  //   sous le repère de SON chantier quand son adaptateur papier existe (sections : plan § 3). Le quiz 56gen101 passe
+  //   par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
+  // ⟨chantier D1 : 56gen82–56gen91⟩
+  // (séparateur)
+  // ⟨chantier D2 : 56gen92–56gen100⟩
+  // (séparateur)
+  // ⟨chantier E1 : 56gen102–56gen105⟩
+  // (séparateur)
+  // ⟨chantier E2 : 56gen106–56gen108⟩
 ]

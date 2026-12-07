@@ -505,4 +505,14 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  // « Dérivées et applications » (squelette C56D du 06/12/2026, slug derivees-et-applications) : à remplir point par
+  // point (reprendre les `id` de 'derivees-applications' de niveau5e.ts pour les points copiés) ; chaque chantier R
+  // remplace SON repère.
+  'derivees-et-applications': {
+    // ⟨chantier R1 : points 1–5⟩
+    // (séparateur)
+    // ⟨chantier R2 : points 6–11⟩
+    // (séparateur)
+    // ⟨chantier R3 : points 12–16⟩
+  },
 }

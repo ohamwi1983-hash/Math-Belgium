@@ -160,6 +160,15 @@ export type IdGenerateurPilote =
   | '56gen71' | '56gen72' | '56gen73' | '56gen74'
   | '56gen66' | '56gen67' | '56gen68' | '56gen69' | '56gen70'
   | '56gen75' | '56gen76' | '56gen77' | '56gen78' | '56gen79' | '56gen80'
+  // ⟨5e (6h) « Dérivées et applications » : réservé — une ligne par chantier : D1 `| '56gen82' … | '56gen91'`,
+  //   D2 `| '56gen92' … | '56gen100'`, E1 `| '56gen102' … | '56gen105'`, E2 `| '56gen106' | '56gen107' | '56gen108'`.⟩
+  // ⟨chantier D1⟩
+  // (séparateur)
+  // ⟨chantier D2⟩
+  // (séparateur)
+  // ⟨chantier E1⟩
+  // (séparateur)
+  // ⟨chantier E2⟩
 
 export type { GeneratorConfig }
 
@@ -447,6 +456,8 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'partie-entiere', quizTheme: 'partieEntiere', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'valeursIntermediaires', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'piegesClassiques', label: '' },
+  // ⟨5e (6h), « Dérivées et applications » (slug derivees-et-applications) : réservé au quiz 56gen101 (chantier D2) — une
+  //   ligne par thème, reliée au point du chapitre (sections nombre-derive … vitesses-taux-lies, voir le plan).⟩
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {
@@ -2319,6 +2330,17 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'Démonstration — deux fonctions dont la différence change de signe se croisent', enonce: "Démontre que si $f$ et $g$ sont continues sur $[a\\,;b]$ et si $g(a) - f(a)$ et $g(b) - f(b)$ sont de signes contraires, alors il existe un réel $c$ compris entre $a$ et $b$ tel que $f(c) = g(c)$." },
       { cle: 'encadrer un zéro de x⁵ + x³ + 1 au dix-millième', enonce: "Soit $f(x) = x^5 + x^3 + 1$. Montre que $f$ a un zéro dans $\\left]-1\\,;0\\right[$, puis détermine une valeur approchée de ce zéro à un dix-millième près par dichotomie." },
     ],
+  },
+  // 5e (6h) « Dérivées et applications » (squelette C56D, 06/12/2026) : énoncés par clé (badge ⁄ label du bloc) des
+  // exemples du chapitre ; pour les blocs copiés de la 5e (4h), reprendre ceux de 'derivees-applications' (MÊME badge,
+  // ids de sections différents), puis les exemples nouveaux. Chaque chantier R remplace SON repère. Le coordinateur
+  // ajoute le chapitre à CHAPITRES_ENONCES_VERIFIES à la fusion.
+  'derivees-et-applications': {
+    // ⟨chantier R1 : nombre-derive, equation-tangente, fonction-derivee-usuelles, regles-derivation, derivee-composee⟩
+    // (séparateur)
+    // ⟨chantier R2 : points-non-derivables … etude-complete-derivees⟩
+    // (séparateur)
+    // ⟨chantier R3 : regle-hospital … vitesses-taux-lies⟩
   },
 }
 
@@ -5551,6 +5573,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige: "À chaque étape, on coupe l'intervalle en deux et on garde la moitié où $f$ change de signe : par Bolzano, elle contient encore un zéro. La longueur est divisée par $2$ à chaque étape : après $n$ étapes, elle vaut $\\dfrac{b - a}{2^n}$, qui devient plus petite que n'importe quelle précision. Pour $[-1\\,;0]$ et une précision de $10^{-4}$, il faut $14$ étapes.",
       },
     ],
+  },
+  // 5e (6h) « Dérivées et applications » (squelette C56D) : questions de compréhension par point ; reprendre celles de
+  // 'derivees-applications' pour les points copiés (nouveaux ids de sections). Chaque chantier R remplace SON repère.
+  'derivees-et-applications': {
+    // ⟨chantier R1 : points 1–5⟩
+    // (séparateur)
+    // ⟨chantier R2 : points 6–11⟩
+    // (séparateur)
+    // ⟨chantier R3 : points 12–16⟩
   },
 }
 

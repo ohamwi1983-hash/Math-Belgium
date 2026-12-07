@@ -8191,3 +8191,45 @@ générateurs **56gen75–56gen81** construits en parallèle par le chantier GÉ
   0 `.katex-error`, 0 formule qui défile (`data-deborde`, 12 formules coupées en plusieurs `$…$`), 0 étiquette SVG rognée,
   0 défilement horizontal, 0 erreur console, les 7 cartes 56gen75–81 présentes, cibles des ateliers ≥ 44 px. Captures relues :
   `scratchpad/c56-continuite/cours/cap/`.
+
+## 5e (6h), Chapitre 5 — Dérivées et applications : squelette et plan des chantiers (coordinateur C56D, 06/12/2026)
+
+Décisions du professeur (06/12/2026) : titre « Dérivées et applications », placé APRÈS « Continuité » ; partir de la 5e (4h)
+« Dérivées et applications » (français simple, points, ateliers, générateurs recopiés en 56genN) + ce que le manuel 6h
+(chapitre 6, p. 194–254) couvre en plus ; démonstrations complètes, en douceur (dérivées usuelles par la définition, 6.6,
+6.7–6.9, 6.18, ex. 10), Lagrange et la composée admis. **Slug `derivees-et-applications`** (`derivees-applications` est celui
+de la 4h ; slugs uniques sur tout le site). Ids des 16 points tous différents des 231 ids du site. Fichiers :
+`5e-6h/derivees-et-applications.ts` + `derivees-et-applications/partie-{nombre-derive,calculer,etudier,appliquer}.ts` (blocs du
+fichier 4h copiés TELS QUELS et redistribués par `scratchpad/c56-derivees/construire.py` — découpe `blocs4h.py` —, à ne plus
+relancer ; ligne « copié de la 5e (4h), point n « id », blocs … » avant chaque groupe), lexique
+`lexiques/5e-6h/derivees-et-applications.ts` (56 mots de la 4h, étapes remappées, QUATRE listes — une par partie et par chantier
+de rédaction — concaténées). **16 points** en quatre parties : « Le nombre dérivé et la tangente » 1 `nombre-derive` (4h pt 1),
+2 `equation-tangente` (4h pt 2 sans l'approximation) ; « Calculer des dérivées » 3 `fonction-derivee-usuelles` (4h pt 3 début +
+exposants rationnels, nouveau), 4 `regles-derivation` (règles et démonstrations du 4h pt 3 + dérivable ⇒ continue du 4h pt 4),
+5 `derivee-composee` (chaîne du 4h pt 3) ; « Étudier une fonction avec ses dérivées » 6 `points-non-derivables` (4h pt 4 +
+déf. 6.11–6.13), 7 `lagrange-croissance` (Lagrange, Rolle, 6.18 démontré — nouveau — + intro et signe de f′ du 4h pt 4),
+8 `extremums-etude-locale` (4h pt 5 sans f″ ni conditions + 4h pt 10 entier), 9 `concavite-inflexion` (f″ des 4h pts 4–5 +
+déf. 6.19–6.21), 10 `lecture-graphique-fprime` (4h pt 6), 11 `etude-complete-derivees` (4h pt 7 + fonction par conditions,
+paramètres) ; « Limites, approximations et applications » 12 `regle-hospital` (nouveau, texte provisoire), 13
+`approximation-newton` (approximation du 4h pt 2 + Newton-Raphson, nouveau), 14 `optimiser-geometrie` (4h pt 8), 15
+`cout-marginal-benefice` (4h pt 9), 16 `vitesses-taux-lies` (4h pt 11 + taux moyen ⁄ instantané du 4h pt 3 + taux liés).
+Durée de chaque point ≤ 12 min (le plus long point de la 4h). Liens 4h remplacés par des liens 6h (`regles-calcul`,
+`etude-fonction`, `asymptotes-cauchy`), 16 renvois « point n » renumérotés un par un, `utilise` vers des étapes 6h
+(« Limites et asymptotes », « Continuité », « Fonctions trigonométriques »). Marqueurs `// ⟨à rédiger (R1|R2|R3) : …⟩` (pages
+du manuel, valeurs recalculées), `// ⟨à revoir …⟩`, `// ⟨carte à poser⟩`, `// ⟨atelier à poser⟩`, `// ⟨fin-point …⟩`.
+**Déclaré en français simple dès le squelette** (thèmes `fonctions`, `derivees` ; 11 960 mots, 0 phrase > 25 mots) ; thème vide
+`derivees-formelles` réservé dans `vocabulaire-cours.json`. Générateurs : copies **56gen82–56gen101** (← 5gen26, 28, 73, 27, 75,
+29, 34, 25, 30, 74, 31, 69, 72, 68, 32, 71, 33, 70, 35, 43, ordre d'apparition ; ALIAS PROVISOIRES vers les applis 4h dans
+`registry.ts`, `CH_56_DERIVEES`) ; nouveaux **56gen102–56gen108** (exposants rationnels ; composée ; Lagrange et Rolle ; points
+critiques ; L'Hospital ; Newton-Raphson ; taux liés). Ateliers : les 15 de la 4h posés par la copie ; nouveaux
+`demi-tangentes-widget`, `lagrange-rolle-widget`, `newton-raphson-widget` (`secante-tangente` et `f-fprime-fseconde` existaient
+déjà). Repères PAR CHANTIER séparés par une ligne « (séparateur) » dans `registry.ts`, `generateursPilote.ts`,
+`evaluationAdapterRegistry.ts`, `evaluationPayload.ts` (union ; `ENONCES_DEMONSTRATION` et `QUESTIONS_COMPREHENSION` :
+objets vides à repères R1 ⁄ R2 ⁄ R3), `regroupementsPapier.ts`, `questionsFormules/niveau5e6h.ts` ; repère unique dans
+`QUIZ_THEMES_EVALUATION_PILOTE`, `banquesVraiFaux.ts`, `chapitresFonctionnels.ts` (ligne commentée). **Erreurs du manuel
+relevées** (recalculées, `scratchpad/c56-derivees/calculs.py`) : (¹¹√x⁷)′ sans le facteur 7⁄11 (→ 7 ⁄ (11 · ¹¹√x⁴)), déf. 6.5
+confuse pour a < 0 ; 6.18 conclu « sur ]a ; b[ » (→ sur I) ; ex. 20 x₂ = x₁ − f′(x₁) ⁄ f(x₁) (→ f(x₁) ⁄ f′(x₁)) ; lettres g, h des
+exemples de la composée ; renvois « chapitre 8 », « chapitre 4 » ; ex. 15 « ²√ » ; ex. 23 f (intervalle sans −1) ; ex. 48 (une
+famille b = −2a, pas des valeurs). Analyse croisée, enrichissement de chaque copie, écrans des nouveaux, chantiers R1–R3, D1–D2,
+E1–E2, G et contrôles : `scratchpad/c56-derivees/plan.md` (brief : `brief-commun.md`, notes : `notes-manuel.md`). Build : 30 pages
+pré-rendues, 29 liens de chapitres sur l'accueil.

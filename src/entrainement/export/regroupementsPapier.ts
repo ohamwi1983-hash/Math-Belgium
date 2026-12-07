@@ -1459,3 +1459,14 @@ REGROUPEMENTS["56gen79"] = {
     },
   ],
 };
+
+// ⟨5e (6h), « Dérivées et applications » : réservé — copies 56gen82–56gen100 (chantiers D1, D2 : `REGROUPEMENTS["56genN"] =
+// REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen102–56gen108 (chantiers E1, E2).
+// Lignes AJOUTÉES sous le repère de SON chantier.⟩
+// ⟨chantier D1⟩
+// (séparateur)
+// ⟨chantier D2⟩
+// (séparateur)
+// ⟨chantier E1⟩
+// (séparateur)
+// ⟨chantier E2⟩

@@ -56,6 +56,7 @@ export const CH_56_NOMBRES_REELS_SUITES: ChapitreInfo = { chantier: '5e-6h', cha
 export const CH_56_FONCTIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'fonctions-trigonometriques', chapitreTitle: 'Fonctions trigonométriques' }
 export const CH_56_LIMITES_ASYMPTOTES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'limites-et-asymptotes', chapitreTitle: 'Limites et asymptotes' }
 export const CH_56_CONTINUITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'continuite', chapitreTitle: 'Continuité' }
+export const CH_56_DERIVEES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'derivees-et-applications', chapitreTitle: 'Dérivées et applications' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -596,4 +597,38 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen79': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen79').then((m) => ({ default: m.App56gen79 }))),
   '56gen80': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen80').then((m) => ({ default: m.App56gen80 }))),
   '56gen81': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen81').then((m) => ({ default: m.App56gen81 }))),
+  // --- 5e (6h), « Dérivées et applications » (squelette du coordinateur C56D, 06/12/2026) ---
+  // Copies enrichies 56gen82–56gen101 (chantiers D1, D2) : ALIAS PROVISOIRES vers les applis 5e (4h) d'origine, pour que
+  // les cartes du chapitre s'ouvrent dès maintenant. Chaque chantier D remplace SES lignes par sa copie
+  // (`import('./5e-6h/App56genN')`) — même clé, même chapitre : aucune autre ligne de ce fichier à toucher.
+  // Correspondances : scratchpad/c56-derivees/plan.md, § 3 (et .claude/rules/content-history.md).
+  '56gen82': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen26').then((m) => ({ default: m.App5gen26 }))), // ⟨alias provisoire : copie 5gen26⟩
+  '56gen83': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen28').then((m) => ({ default: m.App5gen28 }))), // ⟨alias provisoire : copie 5gen28⟩
+  '56gen84': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen73').then((m) => ({ default: m.App5gen73 }))), // ⟨alias provisoire : copie 5gen73⟩
+  '56gen85': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen27').then((m) => ({ default: m.App5gen27 }))), // ⟨alias provisoire : copie 5gen27⟩
+  '56gen86': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen75').then((m) => ({ default: m.App5gen75 }))), // ⟨alias provisoire : copie 5gen75⟩
+  '56gen87': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen29').then((m) => ({ default: m.App5gen29 }))), // ⟨alias provisoire : copie 5gen29⟩
+  '56gen88': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen34').then((m) => ({ default: m.App5gen34 }))), // ⟨alias provisoire : copie 5gen34⟩
+  '56gen89': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen25').then((m) => ({ default: m.App5gen25 }))), // ⟨alias provisoire : copie 5gen25⟩
+  '56gen90': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen30').then((m) => ({ default: m.App5gen30 }))), // ⟨alias provisoire : copie 5gen30⟩
+  '56gen91': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen74').then((m) => ({ default: m.App5gen74 }))), // ⟨alias provisoire : copie 5gen74⟩
+  // Chantier D2 : 56gen92–56gen101 (le chantier D1 a 56gen82–56gen91 ci-dessus).
+  '56gen92': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen31').then((m) => ({ default: m.App5gen31 }))), // ⟨alias provisoire : copie 5gen31⟩
+  '56gen93': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen69').then((m) => ({ default: m.App5gen69 }))), // ⟨alias provisoire : copie 5gen69⟩
+  '56gen94': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen72').then((m) => ({ default: m.App5gen72 }))), // ⟨alias provisoire : copie 5gen72⟩
+  '56gen95': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen68').then((m) => ({ default: m.App5gen68 }))), // ⟨alias provisoire : copie 5gen68⟩
+  '56gen96': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen32').then((m) => ({ default: m.App5gen32 }))), // ⟨alias provisoire : copie 5gen32⟩
+  '56gen97': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen71').then((m) => ({ default: m.App5gen71 }))), // ⟨alias provisoire : copie 5gen71⟩
+  '56gen98': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen33').then((m) => ({ default: m.App5gen33 }))), // ⟨alias provisoire : copie 5gen33⟩
+  '56gen99': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen70').then((m) => ({ default: m.App5gen70 }))), // ⟨alias provisoire : copie 5gen70⟩
+  '56gen100': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen35').then((m) => ({ default: m.App5gen35 }))), // ⟨alias provisoire : copie 5gen35⟩
+  '56gen101': entree(CH_56_DERIVEES, () => import('./5e-4h/App5gen43').then((m) => ({ default: m.App5gen43 }))), // ⟨alias provisoire : copie 5gen43⟩
+  // Nouveaux générateurs 56gen102–56gen108 (chantiers E1, E2) : une ligne chacun, AJOUTÉE sous le repère de SON chantier
+  // (`entree(CH_56_DERIVEES, () => import('./5e-6h/App56genN')…)`), dans l'ordre. Réservés : 56gen102 puissances à
+  // exposant rationnel et radicaux ; 56gen103 dériver une composée (racines, puissances, trigonométrie) ; 56gen104
+  // Lagrange et Rolle ; 56gen105 points critiques (extremum, inflexion, point non dérivable) ; 56gen106 règle de
+  // L'Hospital ; 56gen107 méthode de Newton-Raphson ; 56gen108 taux liés.
+  // ⟨chantier E1 : 56gen102–56gen105 ici⟩
+  // (séparateur — ne pas retirer : les deux chantiers E écrivent de part et d'autre)
+  // ⟨chantier E2 : 56gen106–56gen108 ici⟩
 }

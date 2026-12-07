@@ -853,5 +853,6 @@
     { "mot": "théorème des valeurs intermédiaires", "formes": ["valeurs intermédiaires"] },
     { "mot": "théorème de Bolzano" },
     { "mot": "dichotomie" }
-  ]
+  ],
+  "derivees-formelles": []
 }

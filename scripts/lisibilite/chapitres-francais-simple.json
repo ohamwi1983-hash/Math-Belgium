@@ -140,6 +140,11 @@
       "chapitre": "5e-6h/continuite",
       "themes": ["fonctions", "limites", "limites-formelles", "continuite"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/derivees-et-applications",
+      "themes": ["fonctions", "derivees"],
+      "exceptions": []
     }
   ]
 }
