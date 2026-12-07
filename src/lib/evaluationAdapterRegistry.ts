@@ -971,6 +971,14 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen91'] = versionPapier(adaptateur56gen91) as 
 // ⟨chantier D2 : 56gen92–56gen100⟩
 // (séparateur)
 // ⟨chantier E1 : 56gen102–56gen105⟩
+import { adaptateurEvaluationPuissances as adaptateur56gen102 } from '../entrainement/5e-6h/generateurs56/puissancesRationnelles/exportEvaluation'
+import { adaptateurEvaluationComposee as adaptateur56gen103 } from '../entrainement/5e-6h/generateurs56/deriveeComposee56/exportEvaluation'
+import { adaptateurEvaluationLagrange as adaptateur56gen104 } from '../entrainement/5e-6h/generateurs56/lagrangeRolle/exportEvaluation'
+import { adaptateurEvaluationPoints as adaptateur56gen105 } from '../entrainement/5e-6h/generateurs56/pointsCritiques/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen102'] = versionPapier(adaptateur56gen102) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen103'] = versionPapier(adaptateur56gen103) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen104'] = versionPapier(adaptateur56gen104) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen105'] = versionPapier(adaptateur56gen105) as unknown as AdaptateurFeuilleExercices<never>
 // (séparateur)
 // ⟨chantier E2 : 56gen106–56gen108⟩
 import { adaptateurEvaluationHospital as adaptateur56gen106 } from '../entrainement/5e-6h/generateurs56/regleHospital/exportEvaluation'

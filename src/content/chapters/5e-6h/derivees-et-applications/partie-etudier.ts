@@ -565,6 +565,16 @@ export const sectionsEtudier: ChapterSection[] = [
           caption: 'f(x)=x³−3x — vert = f′>0 (croissante), rouge = f′<0 (décroissante)',
         },
       },
+      {
+        kind: 'entrainement',
+        title: 'Théorèmes de Lagrange et de Rolle',
+        generatorId: '56gen104',
+        description: [
+          'Le théorème s\'applique-t-il ? Vérifie la continuité sur [a ; b] et la dérivabilité sur ]a ; b[. Puis trouve les réels c où la tangente est parallèle à la sécante, ou horizontale (Rolle). Aussi en contexte : toboggan, TGV, voiture.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 104. Théorèmes de Lagrange et de Rolle »',
+      },
       // ⟨fin-point lagrange-croissance⟩
     ],
   },
@@ -1264,8 +1274,16 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 89. Association graphique/mots ↔ signe de f′/f″ »',
       },
-      // ⟨carte à poser (chantier E) : 56gen105 « Points critiques : extremum, inflexion ou point non dérivable »
-      //   (whereLabel « 105. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Points critiques : extremum, inflexion ou point non dérivable',
+        generatorId: '56gen105',
+        description: [
+          'Calcule f′ et trouve les réels où f′ s\'annule ou n\'existe pas. Dis ensuite ce qui s\'y passe : maximum, minimum, inflexion, point anguleux, rebroussement ou tangente verticale. Aussi : f″ et les points d\'inflexion.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 105. Points critiques : extremum, inflexion ou point non dérivable »',
+      },
       // ⟨fin-point concavite-inflexion⟩
     ],
   },

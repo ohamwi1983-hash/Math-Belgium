@@ -168,6 +168,7 @@ export type IdGenerateurPilote =
   // ⟨chantier D2⟩
   // (séparateur)
   // ⟨chantier E1⟩
+  | '56gen102' | '56gen103' | '56gen104' | '56gen105'
   // (séparateur)
   // ⟨chantier E2⟩
   | '56gen106' | '56gen107' | '56gen108'

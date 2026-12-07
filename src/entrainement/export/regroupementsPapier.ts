@@ -1473,6 +1473,71 @@ REGROUPEMENTS["56gen90"] = REGROUPEMENTS["5gen30"];
 // ⟨chantier D2⟩
 // (séparateur)
 // ⟨chantier E1⟩
+// 5e (6h), « Dérivées et applications », nouveaux générateurs 56gen102–56gen105 (chantier E1, 07/12/2026). La donnée
+// propre (le nombre A, la fonction et son intervalle ou son domaine) va dans la ligne ; jamais pour les vrai / faux de
+// 56gen102 (deux égalités, déjà une paire) ni pour les contextes de 56gen104 (situation propre).
+REGROUPEMENTS["56gen102"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère le nombre (?<A>${M})\.\nCalcule la valeur exacte de \$A\$ sans calculatrice, en l'écrivant d'abord comme une puissance d'un nombre entier\.`),
+      consigne: "Calcule la valeur exacte de chaque nombre sans calculatrice, en l'écrivant d'abord comme une puissance d'un nombre entier.",
+      ligne: (g) => `${g.A}`,
+    },
+    {
+      motif: re(String.raw`Pour \$x>0\$, on considère (?<f>${M}) et (?<g>${M})\.\nÉcris \$f\(x\)\$ sous la forme d'une puissance de \$x\$, puis écris \$g\(x\)\$ avec un radical\.`),
+      consigne: "Pour $x>0$, écris chaque fonction $f$ sous la forme d'une puissance de $x$, puis chaque fonction $g$ avec un radical.",
+      ligne: (g) => `${g.f} et ${g.g}`,
+    },
+    {
+      motif: re(String.raw`Pour \$x>0\$, on considère la fonction (?<f>${M})\.\nÉcris \$f\(x\)\$ avec une puissance de \$x\$, puis calcule \$f'\(x\)\$\.`),
+      consigne: "Pour $x>0$, écris chaque fonction avec une puissance de $x$, puis calcule sa dérivée.",
+      ligne: (g) => `${g.f}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen103"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M})\.\nCalcule \$f'\(x\)\$(?<p_radians> \(angles en radians\))?\.`),
+      consigne: "Calcule la dérivée de chaque fonction.",
+      ligne: (g) => `${g.f}`,
+    },
+  ],
+  precisions: { radians: { texte: "Les angles sont en radians." } },
+};
+REGROUPEMENTS["56gen104"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) sur l'intervalle (?<i>${M})\.\nPeut-on appliquer le théorème de Lagrange à \$f\$ sur cet intervalle \? Justifie, et dis ce qu'il permet d'affirmer\.`),
+      consigne: "Peut-on appliquer le théorème de Lagrange à chaque fonction sur l'intervalle indiqué ? Justifie, et dis ce qu'il permet d'affirmer.",
+      ligne: (g) => `${g.f} sur ${g.i}`,
+    },
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) sur l'intervalle (?<i>${M})\.\nDétermine tous les réels (?<c>${M}) où la tangente au graphique de \$f\$ est parallèle à la sécante passant par les points d'abscisses (?<a>${M}) et (?<b>${M})\.`),
+      consigne: "Pour chaque fonction, détermine tous les réels $c$ intérieurs à l'intervalle indiqué où la tangente est parallèle à la sécante qui joint les points du graphique situés aux deux bornes.",
+      ligne: (g) => `${g.f} sur ${g.i}`,
+    },
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) sur l'intervalle (?<i>${M})\.\nVérifie que (?<eq>${M}), puis détermine tous les réels (?<c>${M}) où la tangente au graphique de \$f\$ est horizontale\.`),
+      consigne: "Pour chaque fonction, vérifie qu'elle prend la même valeur aux deux bornes de l'intervalle indiqué, puis détermine tous les réels $c$ intérieurs à cet intervalle où la tangente est horizontale.",
+      ligne: (g) => `${g.f} sur ${g.i}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen105"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}), de domaine (?<d>${M})\.\nDétermine les points critiques de \$f\$ et la nature de chacun : extremum, inflexion à tangente horizontale ou point non dérivable\. Justifie\.`),
+      consigne: "Détermine les points critiques de chaque fonction et la nature de chacun : extremum, inflexion à tangente horizontale ou point non dérivable. Justifie.",
+      ligne: (g) => `${g.f}, de domaine ${g.d}`,
+    },
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}), de domaine (?<d>${M})\.\nCalcule \$f''\(x\)\$ et détermine les points d'inflexion de \$f\$, s'il y en a\. Justifie\.`),
+      consigne: "Pour chaque fonction, calcule sa dérivée seconde et détermine ses points d'inflexion, s'il y en a. Justifie.",
+      ligne: (g) => `${g.f}, de domaine ${g.d}`,
+    },
+  ],
+};
 // (séparateur)
 // ⟨chantier E2⟩
 // 5e (6h), « Dérivées et applications », nouveaux (chantier E2, 07/12/2026) : 56gen106 (la limite est la ligne, même

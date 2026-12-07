@@ -143,8 +143,16 @@ export const sectionsCalculer: ChapterSection[] = [
       //   facteur 7⁄11) ; exercice 6 (vrai ⁄ faux : ∛(a²⁷) = a⁹ ≠ a³ ; ⁴√(a⁴) = |a| ; a^(4⁄3) = a∛a pour a ≥ 0 ;
       //   ∛(⁴√(a⁶)) = √a) ; exercice 14 (5 ; 1⁄1 024 ; 6 ; 4∛4 ; 3 ; 2 ; 100 ; 6) ; calculatrice Casio Graph Math+ ;
       //   exercice 15 série 1 g–i (radicaux ; ⚠ « ²√(x³) » du manuel = √(x³)).⟩
-      // ⟨carte à poser (chantier E) : 56gen102 « Puissances à exposant rationnel et radicaux » (whereLabel « 102.
-      //   … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Puissances à exposant rationnel et radicaux',
+        generatorId: '56gen102',
+        description: [
+          'Écris un radical comme une puissance, et une puissance comme un radical. Calcule de tête des nombres comme ∛(5⁵) · ⁶√(5²). Dérive c·ⁿ√(xᵐ) en passant par xʳ, sans oublier le facteur r. Et des égalités à juger : vraies ou fausses ?',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 102. Puissances à exposant rationnel et radicaux »',
+      },
       // ⟨fin-point fonction-derivee-usuelles⟩
     ],
   },
@@ -413,8 +421,16 @@ export const sectionsCalculer: ChapterSection[] = [
       //   − 7)) avec les MÊMES lettres que le théorème (intérieure f, extérieure g — le manuel les appelle g et h,
       //   ce qui se confond avec l'énoncé) ; exercice 16 : une racine (√((2 + x) ⁄ (2 − x))), une trigonométrique
       //   (sin²(3x + 2), cos³ 2x), un mélange (x² sin(1⁄x), ∛(2 + sin(2x² + 1))).⟩
-      // ⟨carte à poser (chantier E) : 56gen103 « Dériver une composée : racines, puissances et trigonométrie »
-      //   (whereLabel « 103. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Dériver une composée : racines, puissances et trigonométrie',
+        generatorId: '56gen103',
+        description: [
+          'Décompose f en une fonction intérieure u et une fonction extérieure g. Calcule u′, puis g′, puis f′ avec la règle de la chaîne. Sur des puissances, des racines, sin, cos, tan (en radians) et des mélanges.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 103. Dériver une composée : racines, puissances et trigonométrie »',
+      },
       // ⟨fin-point derivee-composee⟩
     ],
   },
