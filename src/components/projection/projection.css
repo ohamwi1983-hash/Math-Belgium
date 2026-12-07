@@ -447,6 +447,23 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .projection-barre.masquee { opacity: 0; transform: translateY(100%); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .projection-barre { transition: none; } }
 .projection-fil { flex: 1; min-width: 0; font: 500 13px var(--mono); color: #51626f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Boutons de la barre : défilent à l'horizontale quand l'écran est trop étroit (téléphone, 07/12/2026). */
+.projection-barre-defile {
+  flex: 0 1 auto; min-width: 0; height: 100%; display: flex; align-items: center; gap: 4px; overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
+}
+.projection-barre-defile::-webkit-scrollbar { display: none; }
+.projection-barre-defile.cache-droite { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.projection-barre-defile.cache-gauche { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.projection-barre-defile.cache-gauche.cache-droite {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+.projection-barre-defile > * { flex: none; }
+@media (max-width: 820px) {
+  .projection-fil { display: none; }
+  .projection-barre { padding: 0 6px; justify-content: flex-end; }
+}
 .projection-outil {
   position: relative; min-width: 44px; height: 44px; border: 0; border-radius: 3px; background: transparent; color: #51626f; display: inline-flex;
   align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0 10px; font: 600 14px var(--sans);

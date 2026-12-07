@@ -701,7 +701,11 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   pastille, menu du fond) : on écrit à côté en gardant les curseurs ; « Copier » et le menu « Gabarit » le ferment encore
   (code d'autres chantiers). Écran de la classe : comme le panneau (rien de diffusé, la classe ne voit que la courbe). Un curseur
   `range` ou une case à cocher qui garde le focus ne retient plus la barre du bas (`useInactivite` : seulement les champs de
-  saisie). **Courbe modifiée** : toucher l'expression d'une fonction dans la liste (`.traceur-editer`, petit crayon) ou le
+  saisie). **Barre du bas sur téléphone (07/12/2026, signalé par le professeur : « le menu en bas à droite dépasse la largeur de
+  l'écran »)** : les boutons de `BarreOutils` sont dans `.projection-barre-defile` (défile à l'horizontale, barre de défilement
+  cachée, fondu sur le bord quand des boutons sont cachés : `useBoutsCaches`) ; les palettes restent HORS du cadre (sinon
+  coupées) ; sous 820 px le fil « chapitre · point » est masqué. Test : `verif-barre-telephone.mjs` (844 × 390, 390 × 844, 1 280).
+  **Courbe modifiée** : toucher l'expression d'une fonction dans la liste (`.traceur-editer`, petit crayon) ou le
   crayon d'une équation / paramétrée (`.traceur-modifier`) remet son texte dans la case (`texteCourbe`, « (x(t) ; y(t)) » pour
   une paramétrée), « Modifier » (orange) à la place de « Tracer », puce entourée, ligne « Modifier f : Entrée remplace, Échap
   annule » + « Annuler » ; Échap (case ou panneau) rend le brouillon d'avant. `lireModification` (equations.ts) lit comme à la

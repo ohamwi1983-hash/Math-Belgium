@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Pictogramme } from './Pictogrammes'
 import type { NomPictogramme } from './Pictogrammes'
@@ -172,6 +172,29 @@ export function BoutonsInstruments({ outils, setOutils, magasin }: { outils: Out
   )
 }
 
+/** Des boutons sont-ils cachés à gauche / à droite du cadre qui défile ? (fondu sur le bord : on devine qu'il y a une suite). */
+function useBoutsCaches(ref: { current: HTMLDivElement | null }) {
+  const [bouts, setBouts] = useState({ gauche: false, droite: false })
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const mesurer = () => {
+      const gauche = el.scrollLeft > 2
+      const droite = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+      setBouts((b) => (b.gauche === gauche && b.droite === droite ? b : { gauche, droite }))
+    }
+    mesurer()
+    el.addEventListener('scroll', mesurer, { passive: true })
+    const ro = new ResizeObserver(mesurer)
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', mesurer)
+      ro.disconnect()
+    }
+  }, [ref])
+  return bouts
+}
+
 /**
  * Barre d'outils du bas (maquettes Titre / Essentiel / Exemple / Teste, outils D1–D3) : fil « chapitre · point n ·
  * titre », stylo / surligneur (palette), équerre, compas, calculatrice, minuteur, écran blanc (fond
@@ -213,6 +236,8 @@ export function BarreOutils({
 }) {
   const { etat, suivant, precedent, basculerBlanc, lancerMinuteur, arreterMinuteur } = projection
   const reste = useResteMinuteur(etat.minuteur.fin)
+  const defile = useRef<HTMLDivElement>(null)
+  const bouts = useBoutsCaches(defile)
   return (
     <div className={`projection-barre${visible ? '' : ' masquee'}`} role="toolbar" aria-label="Outils de projection" onClick={(e) => e.stopPropagation()}>
       <span className="projection-fil">{fil}</span>
@@ -248,6 +273,9 @@ export function BarreOutils({
         </div>
       )}
       </div>
+      {/* Boutons dans un cadre qui défile à l'horizontale : sur un téléphone, la barre dépassait l'écran et la fin (points,
+          ‹ n / N ›, quitter) était inaccessible (signalé par le professeur le 07/12/2026). Les palettes restent dehors. */}
+      <div ref={defile} className={`projection-barre-defile${bouts.gauche ? ' cache-gauche' : ''}${bouts.droite ? ' cache-droite' : ''}`}>
       {boutonCopier}
       <Bouton label="Stylo d'annotation" picto="crayon" actif={outils.stylo && outils.outil !== 'compas'} onClick={() => setOutils(basculerStylo)} raccourci="S ; surligneur : H" />
       <BoutonTexte outils={outils} setOutils={setOutils} />
@@ -288,6 +316,7 @@ export function BarreOutils({
       <Bouton label="Suivant" picto="suivant" onClick={suivant} raccourci="→" />
       <span className="projection-separateur" aria-hidden="true" />
       <Bouton label="Quitter la projection" picto="fermer" onClick={quitter} />
+      </div>
     </div>
   )
 }
