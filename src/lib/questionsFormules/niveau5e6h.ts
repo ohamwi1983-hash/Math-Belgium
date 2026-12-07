@@ -513,6 +513,77 @@ export const FORMULES_5E_6H: BanqueFormules = {
     // (séparateur)
     // ⟨chantier R2 : points 6–11⟩
     // (séparateur)
-    // ⟨chantier R3 : points 12–16⟩
+    // Chantier R3 (points 12–16) : `id` de 'derivees-applications' (niveau5e.ts) pour les blocs copiés, sauf l'approximation
+    // affine et l'unité d'un taux (ids propres : ils pourraient aussi être repris aux points 2 et 3 par le chantier R1).
+    'regle-hospital': [
+      {
+        id: r`$\lim\limits_{x \to a} \dfrac{f(x)}{g(x)} = \lim\limits_{x \to a} \dfrac{f'(x)}{g'(x)}$`,
+        enonce: r`Énonce la règle de L'Hospital : pour quelles formes s'applique-t-elle, et à quelles conditions ?`,
+        corrige: r`Pour une forme $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$ en $a$ : si $f$ et $g$ sont dérivables près de $a$, si $g'(x) \neq 0$ près de $a$ et si $\lim\limits_{x \to a} \dfrac{f'(x)}{g'(x)}$ existe, alors $\lim\limits_{x \to a} \dfrac{f(x)}{g(x)} = \lim\limits_{x \to a} \dfrac{f'(x)}{g'(x)}$. Elle vaut aussi à gauche, à droite et en $\pm\infty$.`,
+      },
+    ],
+    'approximation-newton': [
+      {
+        id: r`approximation affine : $f(a+h) \approx f(a) + f'(a)\,h$`,
+        enonce: r`Donne l'approximation affine de $f(a+h)$ pour $h$ petit.`,
+        corrige: r`$f(a+h) \approx f(a) + f'(a)\,h$ : on remplace la courbe par sa tangente en $a$.`,
+      },
+      {
+        id: r`$x_2 = x_1 - \dfrac{f(x_1)}{f'(x_1)}$`,
+        enonce: r`Méthode de Newton-Raphson : comment obtient-on $x_2$ à partir de $x_1$ ? D'où vient cette formule ?`,
+        corrige: r`$x_2 = x_1 - \dfrac{f(x_1)}{f'(x_1)}$ : c'est l'abscisse du point où la tangente en $(x_1\,;f(x_1))$ coupe l'axe des abscisses, avec $f'(x_1) \neq 0$. On recommence depuis $x_2$.`,
+      },
+    ],
+    'optimiser-geometrie': [
+      {
+        id: r`$AM^2 = (x-x_A)^2 + (f(x)-y_A)^2$`,
+        enonce: r`$M(x\,;f(x))$ est un point de la courbe de $f$ et $A(x_A\,;y_A)$ un point fixe. Comment exprime-t-on la distance $AM$, et quelle fonction minimise-t-on pour trouver le point le plus proche ?`,
+        corrige: r`$AM^2 = (x-x_A)^2 + (f(x)-y_A)^2$ (Pythagore) ; on minimise $D(x) = AM^2$, qui a le même point optimal que $AM$, puis on prend la racine.`,
+      },
+      {
+        id: r`$t = \dfrac{d}{v}$`,
+        enonce: r`Quel temps faut-il pour parcourir une distance $d$ à vitesse constante $v$ ? Et pour un trajet en deux portions, à deux vitesses différentes ?`,
+        corrige: r`$t = \dfrac{d}{v}$ ; sur un trajet en deux portions, on additionne les deux temps : $t = \dfrac{d_1}{v_1} + \dfrac{d_2}{v_2}$.`,
+      },
+    ],
+    'cout-marginal-benefice': [
+      {
+        id: r`$C'(q) \approx C(q+1) - C(q)$`,
+        enonce: r`Que représente $C'(q)$ pour une fonction de coût $C$ ? Comment calcule-t-on l'écart en pourcentage entre $C'(q)$ et $C(q+1) - C(q)$ ?`,
+        corrige: r`Le coût marginal : $C'(q) \approx C(q+1) - C(q)$ ; $\text{écart} = \dfrac{|C(q+1)-C(q)-C'(q)|}{|C'(q)|} \times 100\,\%$.`,
+      },
+      {
+        id: r`$R'(x) = C'(x)$`,
+        enonce: r`$R$ est la recette et $C$ le coût de production de $x$ unités. Quelle égalité vérifie la production qui rend le bénéfice maximal ?`,
+        corrige: r`$R'(x) = C'(x)$ : recette marginale $=$ coût marginal (car $B'(x) = R'(x) - C'(x) = 0$).`,
+      },
+      {
+        id: r`$C_M(q) = \dfrac{C(q)}{q}$`,
+        enonce: r`Donne le coût moyen $C_M(q)$. Quand est-il minimal ?`,
+        corrige: r`$C_M(q) = \dfrac{C(q)}{q}$ ; il est minimal quand $C'(q) = C_M(q)$.`,
+      },
+    ],
+    'vitesses-taux-lies': [
+      {
+        id: r`unité d'un taux de variation`,
+        enonce: r`Une température $T(t)$ est mesurée en °C, le temps $t$ en heures. Dans quelle unité s'exprime le taux de variation instantané $T'(a)$, et que dit son signe ?`,
+        corrige: r`En °C/h : unité de $T$ par unité de $t$. Si $T'(a) > 0$, la température augmente à l'instant $a$ ; si $T'(a) < 0$, elle diminue.`,
+      },
+      {
+        id: r`$v(t) = s'(t) \quad a(t) = v'(t) = s''(t)$`,
+        enonce: r`La position $s(t)$ décrit un mouvement en ligne droite. Exprime la vitesse $v(t)$ et l'accélération $a(t)$ à l'aide de $s$. Comment convertit-on une vitesse de m/s en km/h ?`,
+        corrige: r`$v(t) = s'(t)$ et $a(t) = v'(t) = s''(t)$ ; $1$ m/s $= 3{,}6$ km/h (on multiplie par $3{,}6$).`,
+      },
+      {
+        id: r`$d = \dfrac{v_0^2}{2a}$`,
+        enonce: r`Une voiture roule à la vitesse $v_0$ (en m/s) quand elle freine, avec une décélération constante $a$ (en m/s²). Quelle est sa distance de freinage ? Que devient-elle si la vitesse double ?`,
+        corrige: r`$d = \dfrac{v_0^2}{2a}$ : elle est proportionnelle au carré de la vitesse, donc multipliée par 4 si la vitesse double.`,
+      },
+      {
+        id: r`taux liés : $2x\,x' + 2y\,y' = 0$`,
+        enonce: r`Deux grandeurs $x$ et $y$, fonctions du temps, vérifient $x^2 + y^2 = 100$. Quelle relation lie leurs vitesses de variation $x'$ et $y'$ ?`,
+        corrige: r`On dérive par rapport au temps avec la règle de la chaîne : $2x\,x' + 2y\,y' = 0$, donc $y' = -\dfrac{x\,x'}{y}$ (avec $y \neq 0$). On remplace par les valeurs de l'instant seulement après avoir dérivé.`,
+      },
+    ],
   },
 }
