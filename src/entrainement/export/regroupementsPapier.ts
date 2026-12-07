@@ -1470,3 +1470,24 @@ REGROUPEMENTS["56gen79"] = {
 // ⟨chantier E1⟩
 // (séparateur)
 // ⟨chantier E2⟩
+// 5e (6h), « Dérivées et applications », nouveaux (chantier E2, 07/12/2026) : 56gen106 (la limite est la ligne, même
+// consigne que la forme soit indéterminée ou non), 56gen107 (la fonction et le départ). 56gen108 : contexte propre à
+// chaque instance, pas de regroupement.
+REGROUPEMENTS["56gen106"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la limite (?<l>${M})(?<r> \(angles en radians\))?\.\nCalcule cette limite, à l'aide de la règle de L'Hospital s'il y a lieu\.`),
+      consigne: "Calcule chaque limite, à l'aide de la règle de L'Hospital s'il y a lieu.",
+      ligne: (g) => `${g.l}${g.r ? " (angles en radians)" : ""}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen107"] = {
+  formes: [
+    {
+      motif: re(String.raw`On considère la fonction (?<f>${M}) et le départ (?<x>${M})(?<r> \(angles en radians\))?\.\nApplique la méthode de Newton-Raphson : calcule \$x_\{2\}\$ et \$x_\{3\}\$ \(arrondis au millionième\)\. Si la suite s'approche d'un zéro de \$f\$, donne ce zéro à \$10\^\{-4\}\$ près ; sinon, explique ce qui se passe\.`),
+      consigne: "Pour chaque fonction, applique la méthode de Newton-Raphson depuis le départ indiqué : calcule $x_{2}$ et $x_{3}$ (arrondis au millionième). Si la suite s'approche d'un zéro de $f$, donne ce zéro à $10^{-4}$ près ; sinon, explique ce qui se passe.",
+      ligne: (g) => `${g.f}, départ ${g.x}${g.r ? " (angles en radians)" : ""}`,
+    },
+  ],
+};

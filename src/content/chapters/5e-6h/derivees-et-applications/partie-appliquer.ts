@@ -43,7 +43,16 @@ export const sectionsAppliquer: ChapterSection[] = [
       //   marquis de L'Hospital (1696) ; lien nommé vers [[5e-6h/limites-et-asymptotes#regles-calcul|les formes
       //   indéterminées]].⟩
       // ⟨atelier facultatif : aucun prévu (le chantier G peut en proposer un : « zoom sur f et g près de a »).⟩
-      // ⟨carte à poser (chantier E) : 56gen106 « Règle de L'Hospital » (whereLabel « 106. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Règle de L\'Hospital',
+        generatorId: '56gen106',
+        description: [
+          'Cherche d\'abord la forme de la limite : 0 sur 0, infini sur infini, ou pas de forme indéterminée. Si la règle s\'applique, dérive le numérateur et le dénominateur chacun de son côté, parfois deux fois. Calcule ensuite la limite, à gauche et à droite si le signe change. Attention : la règle ne s\'applique pas à toutes les limites.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 106. Règle de L\'Hospital »',
+      },
       // ⟨fin-point regle-hospital⟩
     ],
   },
@@ -122,7 +131,16 @@ export const sectionsAppliquer: ChapterSection[] = [
       //   curseur) ; « Étape suivante » trace la tangente, son point d'intersection avec l'axe, la verticale jusqu'à
       //   la courbe ; tableau xᵢ, f(xᵢ), f′(xᵢ), xᵢ₊₁ ; fonctions : x³ − 2x − 5 (exercice 20), x³ − x − 1, x − cos
       //   x, et un cas qui tourne en rond (x³ − 2x + 2 depuis 0 : 0 → 1 → 0) ; fenêtres FIXES, loupe ×1 ⁄ ×10.⟩
-      // ⟨carte à poser (chantier E) : 56gen107 « Méthode de Newton-Raphson » (whereLabel « 107. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Méthode de Newton-Raphson',
+        generatorId: '56gen107',
+        description: [
+          'Calcule la dérivée, choisis la bonne formule, puis calcule x₂ et x₃ au millionième avec ta calculatrice. Continue jusqu\'à quatre décimales stables pour trouver le zéro. Fonctions : polynômes du troisième degré, fonctions trigonométriques en radians, et un départ où la suite tourne en rond.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 107. Méthode de Newton-Raphson »',
+      },
       // ⟨fin-point approximation-newton⟩
     ],
   },
@@ -830,8 +848,16 @@ export const sectionsAppliquer: ChapterSection[] = [
       //   10 m, pied à 0,1 m ⁄ s : en x = 3 m, le haut descend à 3·0,1 ⁄ √91 ≈ 0,031 m ⁄ s ; la vitesse du haut
       //   augmente sans cesse) ; exercice 28 (entonnoir h = 8, R = 4, débit 40 cm³ ⁄ s : V = πh³ ⁄ 12, h′ = −40 ⁄
       //   (9π) ≈ −1,41 cm ⁄ s en h = 6) ; exercice 35 b (xy = 3 : y′ = −3x′ ⁄ x² = −6 unités ⁄ s en x = 1).⟩
-      // ⟨carte à poser (chantier E) : 56gen108 « Taux liés : des vitesses qui dépendent l'une de l'autre »
-      //   (whereLabel « 108. … »).⟩
+      {
+        kind: 'entrainement',
+        title: 'Taux liés : des vitesses qui dépendent l\'une de l\'autre',
+        generatorId: '56gen108',
+        description: [
+          'Une échelle qui glisse, un entonnoir qui se vide, un point qui se déplace sur une courbe, un ballon qu\'on gonfle. Choisis la relation entre les grandeurs, puis sa dérivée par rapport au temps. Calcule enfin la vitesse cherchée, avec son signe : négative si la grandeur diminue.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 108. Taux liés : des vitesses qui dépendent l\'une de l\'autre »',
+      },
       // ⟨fin-point vitesses-taux-lies⟩
     ],
   },

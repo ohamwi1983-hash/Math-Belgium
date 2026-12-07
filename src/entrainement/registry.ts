@@ -631,4 +631,7 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   // ⟨chantier E1 : 56gen102–56gen105 ici⟩
   // (séparateur — ne pas retirer : les deux chantiers E écrivent de part et d'autre)
   // ⟨chantier E2 : 56gen106–56gen108 ici⟩
+  '56gen106': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen106').then((m) => ({ default: m.App56gen106 }))),
+  '56gen107': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen107').then((m) => ({ default: m.App56gen107 }))),
+  '56gen108': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen108').then((m) => ({ default: m.App56gen108 }))),
 }
