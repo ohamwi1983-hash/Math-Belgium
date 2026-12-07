@@ -1,16 +1,18 @@
 import type { MotDuCours } from '../../types'
 
 /**
- * « Mots du cours » du chapitre 5e (6h) « Dérivées et applications » (slug derivees-et-applications). Squelette du
- * coordinateur (06/12/2026) : COPIE du lexique de la 5e (4h) « Dérivées et applications » (56 mots), `etape` remappée
- * sur les 16 points, rangée en QUATRE listes — une par partie, chacune propriété d'un chantier de rédaction (ajouts
- * dans SA liste seulement : nombre dérivé formel, dérivable, exposant rationnel, radical, Lagrange, Rolle, point
- * critique, concavité tournée vers le haut ⁄ le bas, règle de L'Hospital, Newton-Raphson, taux liés, débit…).
+ * « Mots du cours » du chapitre 5e (6h) « Dérivées et applications » (slug derivees-et-applications). Base : le lexique
+ * de la 5e (4h) « Dérivées et applications » (56 mots, `etape` remappée sur les 16 points), complété par les mots
+ * nouveaux du manuel 6h (75 mots en tout) : accroissement, taux moyen ⁄ instantané, réel isolé, exposant rationnel,
+ * radical, raisonnement par récurrence, demi-tangente, théorèmes de Lagrange et de Rolle, « strictement » (liste noire :
+ * gardé ici, expliqué au point 7), intervalle ouvert, tableau récapitulatif, fonction paire ⁄ impaire, paramètre, règle
+ * de L'Hospital, méthode de Newton-Raphson, taux liés. Quatre listes, une par partie du chapitre (`etape` = point où le
+ * mot est expliqué) ; asymptote oblique notée y = mx + p, comme dans « Limites et asymptotes ».
  * Définitions SIMPLES (1 ou 2 phrases courtes), exemples tirés du chapitre. Voir `.claude/rules/content-authoring.md`,
- * « Français simple et mots du cours ». ⚠ Relire « asymptote » (notation y = mx + p de « Limites et asymptotes »).
+ * « Français simple et mots du cours ».
  */
 
-// Partie A (points 1–2, chantier R1).
+// Partie A « Le nombre dérivé et la tangente » (points 1–2).
 const motsNombreDerive: MotDuCours[] = [
   {
     mot: 'pente',
@@ -147,10 +149,9 @@ const motsNombreDerive: MotDuCours[] = [
     exemple: 'Dans $\\{0\\} \\cup [1\\,;2]$, le réel 0 est isolé.',
     etape: 'nombre-derive',
   },
-  // ⟨mots à ajouter (points 1–2, chantier R1)⟩
 ]
 
-// Partie B (points 3–5, chantier R1).
+// Partie B « Calculer des dérivées » (points 3–5).
 const motsCalculer: MotDuCours[] = [
   {
     mot: 'domaine',
@@ -219,10 +220,9 @@ const motsCalculer: MotDuCours[] = [
     exemple: '$(x^n)\' = n\\,x^{n-1}$, de proche en proche grâce à $x^{n+1} = x \\cdot x^n$.',
     etape: 'regles-derivation',
   },
-  // ⟨mots à ajouter (points 3–5, chantier R1)⟩
 ]
 
-// Partie C (points 6–11, chantier R2).
+// Partie C « Étudier une fonction avec ses dérivées » (points 6–11).
 const motsEtudier: MotDuCours[] = [
   {
     mot: 'point anguleux',
@@ -369,7 +369,7 @@ const motsEtudier: MotDuCours[] = [
     exemple: '$f(x) = (x-1)+\\dfrac{4}{x-1}$ a pour asymptotes $x = 1$ et $y = x-1$.',
     etape: 'etude-complete-derivees',
   },
-  // Mots ajoutés par le chantier R2 (points 6–11, 07/12/2026).
+  // Mots nouveaux du manuel 6h (points 6–11).
   {
     mot: 'demi-tangente',
     formes: ['demi-tangentes'],
@@ -433,7 +433,7 @@ const motsEtudier: MotDuCours[] = [
   },
 ]
 
-// Partie D (points 12–16, chantier R3).
+// Partie D « Limites, approximations et applications » (points 12–16).
 const motsAppliquer: MotDuCours[] = [
   {
     mot: 'approximation affine',

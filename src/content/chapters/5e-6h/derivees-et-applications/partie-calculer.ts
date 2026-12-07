@@ -2,13 +2,13 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Dérivées et applications, partie « Calculer des dérivées » (points 3 à 5).
- * Squelette du coordinateur (06/12/2026, chantier C56D) : COPIE du chapitre 5e (4h) « Dérivées et applications »
- * (texte en français simple, exemples, figures et ateliers repris tels quels, blocs redistribués entre les points)
- * + marqueurs des ajouts du manuel 6h (chapitre « Dérivées et applications », p. 194–254). Décisions du professeur
- * (06/12/2026) : partir de la 4h + ajouts 6h ; démonstrations complètes, en douceur ; Lagrange et la composée admis.
- * Cartes : copies 56gen82–56gen101 (alias provisoires vers les applis 4h dans `entrainement/registry.ts`) ;
- * marqueurs `// ⟨à rédiger (R…) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et `// ⟨atelier …⟩` = chantiers E et G.
- * Garder `// ⟨fin-point …⟩` en dernière ligne de chaque `blocks`. Plan : `scratchpad/c56-derivees/plan.md`.
+ * Base : le chapitre 5e (4h) « Dérivées et applications » (texte en français simple, exemples, figures et ateliers repris,
+ * blocs redistribués entre les points, renvois « point n » renumérotés), complété par le manuel 6h (chapitre « Dérivées
+ * et applications », p. 194–254 ; chantier R1, 07/12/2026) : domaine de dérivabilité, (x²)′ et xⁿ par la définition,
+ * sin et cos admis (lus sur les graphiques), exposants rationnels (a > 0), théorèmes 6.6–6.9 démontrés, composée admise
+ * (f intérieure, g extérieure). Historique de la dérivée (Newton, Leibniz, Lagrange) au point 3.
+ * Décisions du professeur (06/12/2026) : démonstrations complètes, en douceur (blocs repliables) ; Lagrange et la
+ * composée admis. Cartes : générateurs 56gen82–56gen108. Historique : `.claude/rules/content-history.md`, section C56D.
  */
 
 export const sectionsCalculer: ChapterSection[] = [
@@ -42,7 +42,6 @@ export const sectionsCalculer: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#limites-trigonometriques', poids: 'utile' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 0, 2, 3, 4)
       { kind: 'video', title: 'La fonction dérivée : dérivabilité, taux de variation, dérivées de référence', youtubeId: 'ln0Bj-SX6K0' },
       {
         kind: 'intuition',
@@ -97,10 +96,6 @@ export const sectionsCalculer: ChapterSection[] = [
         ],
         result: { tag: 'l\'intérêt de f′', text: 'Un seul calcul donne toutes les pentes. En $\\dfrac{3}{4}$, la pente est nulle : c\'est le sommet de la parabole, à tangente horizontale.' },
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 4 — `definition` 6.3 (domaine de dérivabilité dom_d f ⊂ dom f) et 6.4 (fonction
-      //   dérivée, dom f′ = dom_d f) ; exploration 3 (−2x² + 3x : f′(x) = 3 − 4x ; f′(1) = −1, f′(2) = −5, f′(−1) =
-      //   7, f′(3⁄4) = 0) ; l'exemple 2x² − 3x ci-dessus est celui du manuel.⟩
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 10, 11)
       { kind: 'subheading', text: 'Dérivées de référence' },
       {
         kind: 'featureTable',
@@ -131,12 +126,6 @@ export const sectionsCalculer: ChapterSection[] = [
           { kind: 'para', text: 'Quand $h \\to 0$, chacun des n termes tend vers $x^{n-1}$. Le taux tend donc vers $n\\,x^{n-1}$. Donc $(x^n)\' = n\\,x^{n-1}$.' },
         ],
       },
-      // ⟨rédigé par R1 (ci-dessus et ci-dessous) : synthèse 5 — démonstration COMPLÈTE de (x²)′ = 2x par la définition (taux 2x + h), puis
-      //   exercice 5 B en douceur (k, x, kx, xⁿ par aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + … + bⁿ⁻¹), 1⁄x, √x : réutiliser la
-      //   démonstration copiée ci-dessous) ; sin et cos : lus sur les graphiques (exploration 7, figures 10–11) et
-      //   ADMIS ici — le manuel renvoie leur démonstration à un autre chapitre (« chapitre 8 » : jamais de numéro) ;
-      //   (tan x)′ est démontré au point 4 (quotient).⟩
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 12)
       {
         kind: 'exempleLibre',
         label: 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)',
@@ -312,14 +301,6 @@ export const sectionsCalculer: ChapterSection[] = [
           caption: 'Isaac Newton (1642–1727), portrait par Godfrey Kneller, 1689.',
         },
       },
-      // ⟨rédigé par R1 (ci-dessus) : `subheading` « Puissances à exposant rationnel » — synthèse 6, explorations 8–9 :
-      //   définition 6.5 a^(m⁄n) = ⁿ√(aᵐ) POUR a > 0 (m ∈ ℤ, n ∈ ℕ₀ ; la condition du manuel sur les négatifs est
-      //   confuse : (−8)^(2⁄6) ≠ (−8)^(1⁄3) — garder ∛(−8) = −2 comme radical) ; règles de calcul sur les puissances
-      //   (Marie : ∛(5⁵)·⁶√(5²) = 25 ; Arthur : ⁴√(7³)·⁸√49 = 7 ; ∛10 000 ⁄ ⁶√100 000 · √10 = 10) ; (xʳ)′ = r·xʳ⁻¹
-      //   admis pour r rationnel ; exemple CORRIGÉ (¹¹√x⁷)′ = 7⁄11 · x^(−4⁄11) = 7 ⁄ (11 · ¹¹√x⁴) (le manuel perd le
-      //   facteur 7⁄11) ; exercice 6 (vrai ⁄ faux : ∛(a²⁷) = a⁹ ≠ a³ ; ⁴√(a⁴) = |a| ; a^(4⁄3) = a∛a pour a ≥ 0 ;
-      //   ∛(⁴√(a⁶)) = √a) ; exercice 14 (5 ; 1⁄1 024 ; 6 ; 4∛4 ; 3 ; 2 ; 100 ; 6) ; calculatrice Casio Graph Math+ ;
-      //   exercice 15 série 1 g–i (radicaux ; ⚠ « ²√(x³) » du manuel = √(x³)).⟩
       {
         kind: 'entrainement',
         title: 'Puissances à exposant rationnel et radicaux',
@@ -330,7 +311,6 @@ export const sectionsCalculer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 102. Puissances à exposant rationnel et radicaux »',
       },
-      // ⟨fin-point fonction-derivee-usuelles⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -363,7 +343,6 @@ export const sectionsCalculer: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#regles-calcul', poids: 'utile', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas. Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 1)
       { kind: 'video', title: 'Règles de dérivation : somme, produit, quotient et règle de la chaîne', youtubeId: 'a-iBVzWtiO8' },
       { kind: 'subheading', text: 'Dérivable, donc continue' },
       {
@@ -373,11 +352,6 @@ export const sectionsCalculer: ChapterSection[] = [
           'Si f est dérivable en a, alors f est continue en a ([[5e-6h/continuite#continuite-reel|la continuité en un réel]]) : $\\lim\\limits_{x \\to a} f(x) = f(a)$.',
         ],
       },
-      // ⟨rédigé par R1 (ci-dessus et ci-dessous) : `subheading` « Dérivable, donc continue » — th. 6.6 et sa démonstration (synthèse 7, celle
-      //   copiée ci-dessous, à aligner sur le manuel : f(x) = (f(x) − f(a)) ⁄ (x − a) · (x − a) + f(a)) ; réciproque
-      //   fausse : |x| en 0 (taux −1 à gauche, 1 à droite, figure 28) ; lien nommé vers
-      //   [[5e-6h/continuite#continuite-reel|la continuité]].⟩
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 11)
       {
         kind: 'exempleLibre',
         label: 'Démonstration — une fonction dérivable en a est continue en a',
@@ -416,7 +390,6 @@ export const sectionsCalculer: ChapterSection[] = [
           caption: '$f(x) = |x|$ : une courbe sans saut en 0, mais avec un coin. À gauche la pente vaut $-1$, à droite elle vaut 1.',
         },
       },
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 13, 14, 15, 16, 17, 18, 19)
       { kind: 'subheading', text: 'Règles de calcul' },
       {
         kind: 'definition',
@@ -518,13 +491,6 @@ export const sectionsCalculer: ChapterSection[] = [
         label: 'Une formule de dérivée ne vaut que là où tout existe',
         text: 'Les formules s\'appliquent seulement là où les deux côtés de l\'égalité existent. Par exemple, $\\sqrt{x}$ est définie en 0, mais $\\dfrac{1}{2\\sqrt{x}}$ ne l\'est pas : la formule ne dit rien en 0. En cas de doute, reviens aux conditions des théorèmes.',
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 8 — les trois théorèmes 6.7, 6.8, 6.9 énoncés avec leurs conditions (x non isolé
-      //   dans dom f ∩ dom g ; g(x) ≠ 0) ; démonstrations du manuel EN DOUCEUR (artifice « − f(x)g(x + h) + f(x)g(x
-      //   + h) » pour le produit ; dénominateur h·g(x)·g(x + h) pour le quotient), en blocs repliables, en plus de
-      //   celles copiées (garder une seule démonstration par règle : choisir la plus simple et dire l'autre en
-      //   astuce) ; remarque « les formules ne valent que si les deux membres ont le même domaine » ; tableau
-      //   mnémotechnique du manuel (x² + 4x ; 3x cos x ; (5x − 1) ⁄ x² → (2 − 5x) ⁄ x³ ; 3x²) ; exploration 10 a–b.⟩
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 24, 25, 26, 27, 28, 29)
       {
         kind: 'exemple',
         badge: 'règle du produit',
@@ -590,9 +556,6 @@ export const sectionsCalculer: ChapterSection[] = [
         text:
           '**Pour t\'entraîner.** $(\\sin x \\cos x)\' = \\cos^2 x-\\sin^2 x$ (règle du produit). $\\left(\\dfrac{4x^2+2}{3x-5}\\right)\' = \\dfrac{2(6x^2-20x-3)}{(3x-5)^2}$ (règle du quotient). $(x^2\\cos x)\' = 2x\\cos x-x^2\\sin x$.',
       },
-      // ⟨rédigé par R1 (ci-dessus) : exercice 15 séries 2 et 3 (produits, quotients, trigonométriques) — deux ou trois exemples
-      //   de plus, dont un quotient trigonométrique ((2 + sin x) ⁄ (2 + cos x)).⟩
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 34, 35)
       {
         kind: 'historique',
         titre: 'Le premier manuel qui réunit tout le calcul différentiel',
@@ -615,7 +578,6 @@ export const sectionsCalculer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 85. Fonction dérivée »',
       },
-      // ⟨fin-point regles-derivation⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -666,12 +628,6 @@ export const sectionsCalculer: ChapterSection[] = [
         label: 'Attention aux lettres',
         text: 'Dans les exemples, f désigne souvent la fonction entière, comme $f(x) = (2x-1)^3$. On appelle alors u la fonction intérieure. Le théorème s\'écrit : si $f(x) = g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$. C\'est la même règle, avec d\'autres noms.',
       },
-      // ⟨rédigé par R1 (ci-dessus) : exploration 10 c en intuition (sin 2x = 2 sin x cos x ; choisir la bonne formule parmi
-      //   quatre) — les formules de sin 2x et cos 2x ne sont pas encore vues en 5e (6h) : les DONNER, sans renvoi
-      //   numéroté ; renvoi à l'exploration des « fonctions en chaîne » par un lien nommé vers
-      //   [[5e-6h/limites-et-asymptotes#composer-decomposer|composer et décomposer]] ; théorème 6.10 ADMIS (comme le
-      //   manuel) ; notation du manuel g ∘ f (« g après f ») gardée.⟩
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 20, 21, 22, 23, 30, 31, 32, 33)
       { kind: 'subheading', text: 'La règle de la chaîne : cas particuliers courants' },
       {
         kind: 'featureTable',
@@ -775,10 +731,6 @@ export const sectionsCalculer: ChapterSection[] = [
         text:
           '**Pour t\'entraîner.** $(\\cos^3 2x)\' = -6\\cos^2(2x)\\,\\sin(2x)$. $\\left(x^2\\sin\\dfrac{1}{x}\\right)\' = 2x\\sin\\dfrac{1}{x}-\\cos\\dfrac{1}{x}$ (produit, puis chaîne). Avec un exposant rationnel : $\\sqrt[3]{2+\\sin(2x^2+1)} = \\big(2+\\sin(2x^2+1)\\big)^{\\frac{1}{3}}$ a pour dérivée $\\dfrac{4x\\cos(2x^2+1)}{3\\sqrt[3]{\\big(2+\\sin(2x^2+1)\\big)^2}}$.',
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 9, exemples 1 et 2 (sin(x² + 1) → 2x cos(x² + 1) ; (3x² − 7x)³ → 3(3x² − 7x)²(6x
-      //   − 7)) avec les MÊMES lettres que le théorème (intérieure f, extérieure g — le manuel les appelle g et h,
-      //   ce qui se confond avec l'énoncé) ; exercice 16 : une racine (√((2 + x) ⁄ (2 − x))), une trigonométrique
-      //   (sin²(3x + 2), cos³ 2x), un mélange (x² sin(1⁄x), ∛(2 + sin(2x² + 1))).⟩
       {
         kind: 'entrainement',
         title: 'Dériver une composée : racines, puissances et trigonométrie',
@@ -789,7 +741,6 @@ export const sectionsCalculer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 103. Dériver une composée : racines, puissances et trigonométrie »',
       },
-      // ⟨fin-point derivee-composee⟩
     ],
   },
 ]

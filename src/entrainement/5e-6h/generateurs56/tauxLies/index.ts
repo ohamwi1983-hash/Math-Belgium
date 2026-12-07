@@ -114,7 +114,7 @@ function echelle(): ExerciceTL {
   const v = parmi([0.1, 0.2, 0.3, 0.5]);
   const [k, d] = dixiemes(v);
   const situation: Frag[] = [
-    tx(`Une échelle de ${L} m est appuyée contre un mur vertical, son pied posé sur le sol horizontal. On note `),
+    tx(`Une échelle de ${L} m est appuyée contre un mur vertical, son pied posé sur le sol horizontal. On note `),
     lx("x"),
     tx(" la distance du pied au mur et "),
     lx("y"),
@@ -123,7 +123,7 @@ function echelle(): ExerciceTL {
     tx(" et "),
     lx("y'"),
     tx(" sont leurs vitesses de variation (en m ⁄ s). "),
-    tx(haut ? `Le pied glisse et s'éloigne du mur à ${nbT(v, 1)} m ⁄ s.` : `Le haut de l'échelle glisse vers le bas à ${nbT(v, 1)} m ⁄ s.`),
+    tx(haut ? `Le pied glisse et s'éloigne du mur à ${nbT(v, 1)} m ⁄ s.` : `Le haut de l'échelle glisse vers le bas à ${nbT(v, 1)} m ⁄ s.`),
   ];
   const question: Frag[] = haut
     ? [tx("À quelle vitesse le haut de l'échelle descend-il quand "), lx(`x=${x}`), tx(" m ?")]
@@ -199,8 +199,8 @@ function entonnoir(): ExerciceTL {
   return {
     variante: "entonnoir",
     situation: [
-      tx(`Un entonnoir a la forme d'un cône, pointe en bas : sa hauteur est ${H} cm et le rayon de son bord ${R} cm. `),
-      tx(vide ? `Le liquide s'écoule par la pointe à ${D} cm³ par seconde. ` : `On le remplit à ${D} cm³ par seconde. `),
+      tx(`Un entonnoir a la forme d'un cône, pointe en bas : sa hauteur est ${H} cm et le rayon de son bord ${R} cm. `),
+      tx(vide ? `Le liquide s'écoule par la pointe à ${D} cm³ par seconde. ` : `On le remplit à ${D} cm³ par seconde. `),
       tx("On note "),
       lx("h"),
       tx(" la hauteur du liquide et "),
@@ -296,7 +296,7 @@ function ballon(): ExerciceTL {
   return {
     variante: "ballon",
     situation: [
-      tx(gonfle ? `On gonfle un ballon sphérique : son volume augmente de ${D} cm³ par seconde. ` : `Un ballon sphérique se dégonfle : son volume diminue de ${D} cm³ par seconde. `),
+      tx(gonfle ? `On gonfle un ballon sphérique : son volume augmente de ${D} cm³ par seconde. ` : `Un ballon sphérique se dégonfle : son volume diminue de ${D} cm³ par seconde. `),
       tx("On note "),
       lx("r"),
       tx(" son rayon (en cm) et "),

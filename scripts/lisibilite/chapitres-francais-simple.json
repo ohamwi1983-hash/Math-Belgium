@@ -143,7 +143,7 @@
     },
     {
       "chapitre": "5e-6h/derivees-et-applications",
-      "themes": ["fonctions", "derivees"],
+      "themes": ["fonctions", "derivees", "derivees-formelles"],
       "exceptions": []
     }
   ]

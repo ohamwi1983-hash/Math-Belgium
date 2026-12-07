@@ -2,13 +2,14 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Dérivées et applications, partie « Limites, approximations et applications » (points 12 à 16).
- * Squelette du coordinateur (06/12/2026, chantier C56D) : COPIE du chapitre 5e (4h) « Dérivées et applications »
- * (texte en français simple, exemples, figures et ateliers repris tels quels, blocs redistribués entre les points)
- * + marqueurs des ajouts du manuel 6h (chapitre « Dérivées et applications », p. 194–254). Décisions du professeur
- * (06/12/2026) : partir de la 4h + ajouts 6h ; démonstrations complètes, en douceur ; Lagrange et la composée admis.
- * Cartes : copies 56gen82–56gen101 (alias provisoires vers les applis 4h dans `entrainement/registry.ts`) ;
- * marqueurs `// ⟨à rédiger (R…) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et `// ⟨atelier …⟩` = chantiers E et G.
- * Garder `// ⟨fin-point …⟩` en dernière ligne de chaque `blocks`. Plan : `scratchpad/c56-derivees/plan.md`.
+ * Base : le chapitre 5e (4h) « Dérivées et applications » (texte en français simple, exemples, figures et ateliers repris,
+ * blocs redistribués entre les points, renvois « point n » renumérotés), complété par le manuel 6h (chapitre « Dérivées
+ * et applications », p. 194–254 ; chantier R3, 07/12/2026) : règle de L'Hospital (admise), approximation affine et
+ * méthode de Newton-Raphson (formule démontrée depuis la tangente ; atelier `newton-raphson`), optimisation, économie,
+ * vitesses et taux liés. Nombres recalculés : `scratchpad/c56-derivees/R3/verif.py`.
+ * Décisions du professeur (06/12/2026) : démonstrations complètes, en douceur (blocs repliables) ; Lagrange et la
+ * composée admis. Cartes : générateurs 56gen95–56gen100, 56gen106–56gen108. Historique : `.claude/rules/content-history.md`,
+ * section C56D.
  */
 
 export const sectionsAppliquer: ChapterSection[] = [
@@ -180,7 +181,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         titre: 'Une règle achetée : Jean Bernoulli et le marquis de L\'Hospital',
         text: 'La règle porte le nom du marquis **Guillaume de L\'Hospital**, un noble français. En 1696, il publie le premier livre de calcul différentiel. Mais la règle a été trouvée par son professeur, le Suisse **Jean Bernoulli** (1667–1748). L\'Hospital le payait pour recevoir ses découvertes et pouvoir s\'en servir. Après la mort du marquis, Bernoulli a réclamé la règle comme la sienne. Des lettres retrouvées bien plus tard lui ont donné raison.',
       },
-      // ⟨atelier facultatif : aucun prévu (le chantier G peut en proposer un : « zoom sur f et g près de a »).⟩
       {
         kind: 'entrainement',
         title: 'Règle de L\'Hospital',
@@ -191,7 +191,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 106. Règle de L\'Hospital »',
       },
-      // ⟨fin-point regle-hospital⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -223,7 +222,6 @@ export const sectionsAppliquer: ChapterSection[] = [
       { cible: '5e-6h/continuite#valeurs-intermediaires', poids: 'utile' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 2 « tangentes », blocs 14, 15, 16, 17, 18)
       { kind: 'subheading', text: 'La tangente, meilleure approximation de la courbe' },
       {
         kind: 'rappel',
@@ -286,7 +284,6 @@ export const sectionsAppliquer: ChapterSection[] = [
           ['$\\sin x$ (x en radians)', '$\\approx x$', '$\\approx 0{,}000\\,004\\,5$'],
         ],
       },
-      // (copié de la 5e (4h), point 2 « tangentes », blocs 21)
       {
         kind: 'entrainement',
         title: 'Approximation affine',
@@ -411,7 +408,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 107. Méthode de Newton-Raphson »',
       },
-      // ⟨fin-point approximation-newton⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -440,7 +436,6 @@ export const sectionsAppliquer: ChapterSection[] = [
       { question: 'Gouttière : $A\'(\\alpha) = 144(2\\cos\\alpha-1)(\\cos\\alpha+1)$ sur $\\left]0\\,;\\dfrac{\\pi}{2}\\right]$. Quel angle donne l\'aire maximale ?', reponse: '$\\alpha = \\dfrac{\\pi}{3}$, soit $60^\\circ$ : $A\'$ y passe de + à −. L\'aire vaut alors $108\\sqrt3 \\approx 187$ cm².' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
       { kind: 'video', title: 'Optimisation géométrique : maximiser une aire sous contrainte avec la dérivée', youtubeId: 'rFeq-NezwlM' },
       {
         kind: 'methode',
@@ -599,7 +594,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         ],
         result: { tag: 'conclusion', text: '$\\alpha = \\dfrac{\\pi}{3}$, soit $60^\\circ$ : aire maximale $A = 144 \\cdot \\dfrac{\\sqrt3}{2} \\cdot \\dfrac{3}{2} = 108\\sqrt3 \\approx 187{,}06$ cm²' },
       },
-      // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 13, 14)
       {
         kind: 'methode',
         label: 'Minimiser une distance ou un temps',
@@ -656,7 +650,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'para',
         text: 'Pour t\'entraîner : une boîte de $10 \\times 10 \\times 8$ cm entre dans une pyramide à base carrée de côté x. Le volume de la pyramide est minimal pour $x = 15$ cm : sa hauteur vaut 24 cm et son volume 1 800 cm³. Autre défi : on place un cylindre dans un cône de hauteur 24 cm et de rayon 8 cm. Son volume est maximal pour un rayon de $\\dfrac{16}{3}$ cm et une hauteur de 8 cm.',
       },
-      // (copié de la 5e (4h), point 8 « optimisation-geometrique », blocs 15)
       {
         kind: 'entrainement',
         title: 'Optimisation : distance et temps minimaux',
@@ -669,7 +662,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 97. Optimisation : distance et temps minimaux »',
       },
-      // ⟨fin-point optimiser-geometrie⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -701,7 +693,6 @@ export const sectionsAppliquer: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#domaine-operations', poids: 'utile', rappel: 'Le coût moyen $\\dfrac{C(x)}{x}$ est un quotient de deux fonctions. L\'entreprise est rentable quand le bénéfice, recette moins coût, est positif.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 9 « contexte-economique », blocs 0, 1, 2, 3)
       { kind: 'video', title: 'Contexte économique : coût marginal, recette marginale et bénéfice maximal', youtubeId: 'viSlSAGAl10' },
       {
         kind: 'rappel',
@@ -739,7 +730,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         steps: [
           { tag: 'coût total', text: '$C(q) = -0{,}01q^2+2{,}5q+60$' },
           { tag: 'coût moyen pour q = 100', text: '$C(100) = -100+250+60 = 210$ € ; $\\dfrac{210}{100} = 2{,}10$ € par bougie' },
-          { tag: 'coût de la 101ᵉ bougie', text: '$C(101) = -102{,}01+252{,}5+60 = 210{,}49$ € ; $C(101)-C(100) = 0{,}49$ €' },
+          { tag: 'coût de la 101ᵉ bougie', text: '$C(101) = -102{,}01+252{,}5+60$ $= 210{,}49$ € ; $C(101)-C(100) = 0{,}49$ €' },
           { tag: 'par la dérivée', text: '$C\'(q) = -0{,}02q+2{,}5$, donc $C\'(100) = 0{,}50$ €' },
         ],
         result: {
@@ -762,7 +753,6 @@ export const sectionsAppliquer: ChapterSection[] = [
           text: '$0{,}1q^3-q^2-2\\,450$ passe de − à +, comme $C_M\'$ : le coût moyen est minimal pour $q \\approx 32{,}79$ tonnes. Il vaut alors environ $106{,}69$ € par tonne, comme le coût marginal $C\'(q)$.',
         },
       },
-      // (copié de la 5e (4h), point 9 « contexte-economique », blocs 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
       {
         kind: 'rappel',
         label: 'Rappel — bénéfice maximal : égalité des marginales',
@@ -900,7 +890,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         ],
         result: { tag: 'conclusion', text: 'loyer de $800+5 \\cdot 40 = 1\\,000$ € pour 25 appartements loués : recette maximale de $25\\,000$ € par semaine.' },
       },
-      // (copié de la 5e (4h), point 9 « contexte-economique », blocs 15)
       {
         kind: 'entrainement',
         title: 'Contexte économique',
@@ -913,7 +902,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 98. Contexte économique »',
       },
-      // ⟨fin-point cout-marginal-benefice⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -942,9 +930,7 @@ export const sectionsAppliquer: ChapterSection[] = [
       { question: 'Où est l\'erreur ? « Entonnoir : en $h = 6$, $V = 18\\pi$, donc $V\' = 0$. »', reponse: 'On a remplacé trop tôt. On dérive d\'abord $V = \\dfrac{\\pi h^3}{12}$, puis on remplace h par 6.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 11 « vitesse-position », blocs 0)
       { kind: 'video', title: 'Vitesse et position : s, v = s\', a = v\' et interprétation du mouvement', youtubeId: 'iSGuNQqjnxc' },
-      // (copié de la 5e (4h), point 3 « fonction-derivee », blocs 5, 6, 7, 8, 9, 36)
       {
         kind: 'rappel',
         label: 'Rappel — interpréter le nombre dérivé (et le comparer au taux de variation)',
@@ -998,7 +984,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 99. Taux de variation instantané en contexte »',
       },
-      // (copié de la 5e (4h), point 11 « vitesse-position », blocs 1, 2, 3, 4)
       {
         kind: 'rappel',
         label: 'Rappel — dériver la position donne la vitesse, dériver la vitesse donne l\'accélération',
@@ -1067,7 +1052,6 @@ export const sectionsAppliquer: ChapterSection[] = [
           text: 'entre 1 et $1+h$, l\'accélération moyenne vaut $1{,}42-0{,}04h$. Plus l\'intervalle est court, plus elle se rapproche de $a(1)$. La pente de la sécante devient celle de la tangente.',
         },
       },
-      // (copié de la 5e (4h), point 11 « vitesse-position », blocs 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
       {
         kind: 'rappel',
         label: 'La vitesse n\'est qu\'UN exemple parmi d\'autres grandeurs reliées par une dérivée',
@@ -1235,7 +1219,6 @@ export const sectionsAppliquer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 108. Taux liés : des vitesses qui dépendent l\'une de l\'autre »',
       },
-      // ⟨fin-point vitesses-taux-lies⟩
     ],
   },
 ]

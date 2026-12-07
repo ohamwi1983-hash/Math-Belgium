@@ -160,18 +160,9 @@ export type IdGenerateurPilote =
   | '56gen71' | '56gen72' | '56gen73' | '56gen74'
   | '56gen66' | '56gen67' | '56gen68' | '56gen69' | '56gen70'
   | '56gen75' | '56gen76' | '56gen77' | '56gen78' | '56gen79' | '56gen80'
-  // ⟨5e (6h) « Dérivées et applications » : réservé — une ligne par chantier : D1 `| '56gen82' … | '56gen91'`,
-  //   D2 `| '56gen92' … | '56gen100'`, E1 `| '56gen102' … | '56gen105'`, E2 `| '56gen106' | '56gen107' | '56gen108'`.⟩
-  // ⟨chantier D1⟩
   | '56gen82' | '56gen83' | '56gen84' | '56gen85' | '56gen86' | '56gen87' | '56gen88' | '56gen89' | '56gen90' | '56gen91'
-  // (séparateur)
-  // ⟨chantier D2⟩
   | '56gen92' | '56gen93' | '56gen94' | '56gen95' | '56gen96' | '56gen97' | '56gen98' | '56gen99' | '56gen100'
-  // (séparateur)
-  // ⟨chantier E1⟩
   | '56gen102' | '56gen103' | '56gen104' | '56gen105'
-  // (séparateur)
-  // ⟨chantier E2⟩
   | '56gen106' | '56gen107' | '56gen108'
 
 export type { GeneratorConfig }
@@ -460,8 +451,6 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'partie-entiere', quizTheme: 'partieEntiere', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'valeursIntermediaires', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'piegesClassiques', label: '' },
-  // ⟨5e (6h), « Dérivées et applications » (slug derivees-et-applications) : réservé au quiz 56gen101 (chantier D2) — une
-  //   ligne par thème, reliée au point du chapitre (sections nombre-derive … vitesses-taux-lies, voir le plan).⟩
   // 5e (6h), « Dérivées et applications » : quiz 56gen101 (chantier D2, 07/12/2026), thèmes reliés aux points du chapitre
   // (dix thèmes de la 4h, dix nouveaux).
   { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'calculParDefinition', label: '' },
@@ -2361,10 +2350,10 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'encadrer un zéro de x⁵ + x³ + 1 au dix-millième', enonce: "Soit $f(x) = x^5 + x^3 + 1$. Montre que $f$ a un zéro dans $\\left]-1\\,;0\\right[$, puis détermine une valeur approchée de ce zéro à un dix-millième près par dichotomie." },
     ],
   },
-  // 5e (6h) « Dérivées et applications » (squelette C56D, 06/12/2026) : énoncés par clé (badge ⁄ label du bloc) des
-  // exemples du chapitre ; pour les blocs copiés de la 5e (4h), reprendre ceux de 'derivees-applications' (MÊME badge,
-  // ids de sections différents), puis les exemples nouveaux. Chaque chantier R remplace SON repère. Le coordinateur
-  // ajoute le chapitre à CHAPITRES_ENONCES_VERIFIES à la fusion.
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
+  // d'exemple du chapitre 5e (6h) « Dérivées et applications » (`src/content/chapters/5e-6h/derivees-et-applications/
+  // partie-*.ts`). Blocs copiés de la 5e (4h) : mêmes énoncés que 'derivees-applications' (même badge, ids de sections
+  // 6h) ; exemples nouveaux du manuel 6h : énoncés écrits par les chantiers R1, R2, R3 (07/12/2026).
   'derivees-et-applications': {
     // Chantier R1 (points 1–5) : énoncés des exemples copiés de la 5e (4h) repris de 'derivees-applications' (même
     // badge ⁄ label), puis ceux des exemples nouveaux (manuel 6h).
@@ -2412,8 +2401,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'le carré d\'un sinus', enonce: "Calcule la dérivée de $f(x) = \\sin^2(3x+2)$ en décomposant la fonction en trois étages." },
       { cle: 'une racine d\'un quotient', enonce: "Calcule la dérivée de $f(x) = \\sqrt{\\dfrac{2+x}{2-x}}$ pour $-2 < x < 2$, puis simplifie-la." },
     ],
-    // (séparateur)
-    // ⟨chantier R2 : points-non-derivables … etude-complete-derivees⟩ — rédigé (07/12/2026) : énoncés des blocs copiés
+    // Chantier R2 (points 6–11, 07/12/2026) : énoncés des blocs copiés
     // de 'derivees-applications' repris (même clé), puis les exemples nouveaux.
     'points-non-derivables': [
       { cle: 'deux pentes en −1 pour |x² − 1|', enonce: "Soit $f(x) = |x^2 - 1|$. Calcule les limites à gauche et à droite du taux d'accroissement de $f$ en $-1$ et précise la nature du point $(-1\\,;0)$. Étudie ensuite $g(x) = \\sqrt{x+2}$ en $-2$." },
@@ -2459,7 +2447,6 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'une même tangente en 1 et en −1', enonce: "Soit $f(x) = ax^4 + bx^2 + x + 3$. Détermine les valeurs des paramètres $a$ et $b$ pour lesquelles les tangentes à la courbe de $f$ aux points d'abscisses $1$ et $-1$ sont confondues, et donne cette tangente commune." },
       { cle: 'aucun extremum pour 9x³ + px − 2', enonce: "Pour quelles valeurs du paramètre $p$ la fonction $g(x) = 9x^3 + px - 2$ n'admet-elle aucun extremum ? Justifie." },
     ],
-    // (séparateur)
     // Chantier R3 (points 12–16) : blocs copiés de la 4h = énoncés de 'derivees-applications' (même clé), puis les nouveaux.
     'regle-hospital': [
       { cle: 'forme 0 ⁄ 0 avec un sinus', enonce: "Calcule $\\lim\\limits_{x \\to 0} \\dfrac{-x+\\sin^2 x}{x^2+x\\cos x}$ à l'aide de la règle de L'Hospital, après avoir vérifié la forme indéterminée." },
@@ -2571,7 +2558,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5734,8 +5721,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
     ],
   },
-  // 5e (6h) « Dérivées et applications » (squelette C56D) : questions de compréhension par point ; reprendre celles de
-  // 'derivees-applications' pour les points copiés (nouveaux ids de sections). Chaque chantier R remplace SON repère.
+  // 5e (6h) « Dérivées et applications » (chantiers R1, R2, R3, 07/12/2026) : questions de 'derivees-applications'
+  // reprises pour les points copiés (ids de sections 6h), nouvelles pour les ajouts du manuel 6h.
   'derivees-et-applications': {
     // Chantier R1 (points 1–5) : questions de 'derivees-applications' reprises (texte allégé, sans majuscules
     // d'insistance), puis questions sur les ajouts du manuel 6h.
@@ -5815,8 +5802,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Trois, une par étage : le carré ($2\\sin(3x+2)$), le sinus ($\\cos(3x+2)$) et l'intérieur ($3$). Donc $f'(x) = 6\\sin(3x+2)\\cos(3x+2)$.",
       },
     ],
-    // (séparateur)
-    // ⟨chantier R2 : points 6–11⟩ — rédigé (07/12/2026) : questions de 'derivees-applications' reprises, puis nouvelles.
+    // Chantier R2 (points 6–11, 07/12/2026) : questions de 'derivees-applications' reprises, puis nouvelles.
     'points-non-derivables': [
       {
         enonce:
@@ -5931,7 +5917,6 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Les deux tangentes ont toujours le même terme constant $-3a - b + 3$ ; seule l'égalité des pentes impose une condition, $8a + 4b = 0$. Une seule équation pour deux inconnues laisse une infinité de solutions : une famille, $b = -2a$ pour tout réel $a$, avec la tangente commune $y = x + 3 - a$.",
       },
     ],
-    // (séparateur)
     // Chantier R3 (points 12–16) : questions de 'derivees-applications' pour les blocs copiés, puis les nouvelles.
     'regle-hospital': [
       {

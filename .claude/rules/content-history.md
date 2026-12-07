@@ -8408,3 +8408,45 @@ Formules longues coupées en plusieurs `$…$` (exemples des tiroirs, blocs copi
 bénéfice, coût moyen, dichotomie, rappel « écart » ; formulaire D : L'Hospital, écart, v ⁄ a, conditions, AM² ; exemple du lexique) :
 0 `[data-deborde]` dans les points 12–16 et dans le formulaire D de Réviser à 390 px, clair et sombre (reste dans Réviser : la
 ligne (sin x)′ ; (cos x)′ ; (tan x)′ de la partie B).
+
+### C56D — fusion finale : chapitre « complet » (coordinateur, 07/12/2026)
+
+Les 8 chantiers (R1–R3, D1–D2, E1–E2, G) fusionnés dans `claude/new-session-bez93e`, puis : thème `derivees-formelles` de
+`vocabulaire-cours.json` rempli (16 mots ajoutés aux lexiques par R1–R3 : accroissement, taux moyen, taux instantané, réel
+isolé, exposant rationnel, radical, demi-tangente, théorème de Lagrange ⁄ des accroissements finis, théorème de Rolle,
+intervalle ouvert, tableau récapitulatif, fonction paire, fonction impaire, règle de L'Hospital, méthode de Newton-Raphson,
+taux liés — « paramètre » est déjà dans `limites-formelles`, « strictement » dans la liste noire, « récurrence » dans un autre
+thème) et ajouté à la déclaration (`fonctions`, `derivees`, `derivees-formelles`) ; lexique : 75 mots, en-tête réécrit.
+`'derivees-et-applications'` ajouté à `CHAPITRES_ENONCES_VERIFIES` (appariement strict vert). Fichier principal : lede gardé,
+**intro écrite** « Avant de commencer : un toboggan sans bosse » (manuel p. 194–195 : pente nulle au départ et à l'arrivée,
+`curvePlot` du profil x³ ⁄ 16 − 3x² ⁄ 8 + 2 sur [0 ; 4] — celui de l'exemple du point 11 —, pente d'un point comme limite de
+pentes de sécantes, Newton et Leibniz, Lagrange 1797 en une phrase avec renvoi au point 3 où R1 a posé l'historique, « tu
+trouveras le profil de ce toboggan au point 11 ») ; checklist + 2 questions (L'Hospital : forme 0 ⁄ 0 ou ∞ ⁄ ∞ ; Lagrange ⁄
+Rolle : continue sur [a ; b] et dérivable sur ]a ; b[), « produit/quotient » → « produit ou quotient » ; `forward` réécrit en
+KaTeX avec liens nommés vers les chapitres de 6e (exponentielles, logarithmes, primitives et intégrales). Notes de chantier
+retirées : 86 lignes de commentaires `// ⟨…⟩` (à rédiger, rédigé par, carte ⁄ atelier à poser, fin-point, à revoir, atelier facultatif) et 48
+lignes « (copié de la 5e (4h)…) » des quatre parties, 2 marqueurs du lexique, en-têtes des quatre parties et du lexique
+réécrits (0 « ⟨ » dans `src/content/chapters/5e-6h/derivees-et-applications*`) ; registres partagés nettoyés comme en C56L
+(repères `⟨chantier …⟩` et lignes « (séparateur) » de `registry.ts` — plus d'alias : les 27 entrées 56gen82–108 pointent vers
+`./5e-6h/App56genN` —, `generateursPilote.ts`, `evaluationAdapterRegistry.ts`, `evaluationPayload.ts` (union, quiz, en-têtes
+des énoncés ⁄ questions), `questionsFormules/niveau5e6h.ts`, `regroupementsPapier.ts`, `chapitresFonctionnels.ts`).
+**Défauts trouvés et corrigés** : 3 formules qui débordaient à 390 px (point 11 : f′(x) = −3x² + 6x − 3 = −3(x − 1)² ;
+4a + 2b + 1 = −4a − 2b + 1 ⟺ 8a + 4b = 0 ⟺ b = −2a, aussi à 1 280 px, réécrite « …, autrement dit …, ou encore … » ; point 15 :
+C(101) = … = 210,49) coupées en plusieurs `$…$` ; le formulaire de Réviser ((sin x)′ ; (cos x)′ ; (tan x)′, « écart ») ne
+déborde plus (déjà coupé par R1 ⁄ R3). **56gen102** (écran « avec un radical ») : `aReprendre` répondait « C'est juste en
+valeur, mais il faut écrire g(x) avec une racine » à TOUTE réponse sans racine, même fausse (le socle l'appelle avant le
+verdict) — désormais seulement si la réponse est juste (trouvé par la passe « fausse » du parcours d'E1). Espaces
+insécables entre nombre et unité dans les énoncés de 56gen108 (« 5 cm » coupé en fin de ligne à 390 px) et 56gen104
+(contextes toboggan ⁄ TGV ⁄ voiture). Build complet : une fois sur trois « JavaScript heap out of memory » à
+`--max-old-space-size=4096` juste après « built in » (le site fusionné est près de la limite ; 6144 passe, 4096 a repassé
+deux fois). Vérifié : `tsc -b`, `verifier-liens-chapitres` (120 liens, 131 « utilise »), `verifier-enonces-evaluation`,
+`controle:lecture` (51 370 formules), `controle:lisibilite` (20 843 mots, 9,4 mots par phrase, 0 phrase > 25 mots, 0 mot de
+manuel, 75 mots ; `--plus 20` : 10 phrases de 21 à 23 mots), durées des 16 points 10 ⁄ 8 ⁄ 8 ⁄ 8 ⁄ 5 ⁄ 7 ⁄ 8 ⁄ 12 ⁄ 7 ⁄ 6 ⁄
+8 ⁄ 4 ⁄ 7 ⁄ 11 ⁄ 9 ⁄ 11 min (≤ 12), build complet (30 pages pré-rendues) ; Playwright sur `vite preview` du build
+(`scratchpad/c56-derivees/integ/` : `verif-page.mjs`, `verif-gens.mjs`, `parcours-e1.mjs`, captures) — carte, intro, 16 points,
+Réviser, S'entraîner et `/exercices`, tous les tiroirs ouverts, iPhone 13 et 1 280 px, clair et sombre : 80 vues, 0 `$`, 0
+`[[`, 0 « ⟨ », 0 `.katex-error`, 0 `[data-deborde]`, 0 figure ou formule hors de l'écran, `scrollWidth` = largeur, 0 erreur
+console ; les 27 générateurs 56gen82–108 ouverts DEPUIS LEUR CARTE (titre de la carte = titre de l'appli, 0 erreur, 0
+`.katex-error`) ; 56gen102–105 : 64 parcours justes complets (4 variantes × 2 codes × iPhone ⁄ 1 280 px, 188 écrans,
+54 saisies illisibles sans tentative, 19 réponses fausses « tentative 1/3 »), 0 défaut ; ateliers `demi-tangentes`,
+`lagrange-rolle`, `newton-raphson` ouverts dans leur panneau sans erreur. Captures relues : `scratchpad/c56-derivees/integ/`.

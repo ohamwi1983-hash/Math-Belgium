@@ -2,13 +2,11 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Dérivées et applications, partie « Étudier une fonction avec ses dérivées » (points 6 à 11).
- * Squelette du coordinateur (06/12/2026, chantier C56D) : COPIE du chapitre 5e (4h) « Dérivées et applications »
- * (texte en français simple, exemples, figures et ateliers repris tels quels, blocs redistribués entre les points)
- * + marqueurs des ajouts du manuel 6h (chapitre « Dérivées et applications », p. 194–254). Décisions du professeur
- * (06/12/2026) : partir de la 4h + ajouts 6h ; démonstrations complètes, en douceur ; Lagrange et la composée admis.
- * Cartes : copies 56gen82–56gen101 (alias provisoires vers les applis 4h dans `entrainement/registry.ts`) ;
- * marqueurs `// ⟨à rédiger (R…) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et `// ⟨atelier …⟩` = chantiers E et G.
- * Garder `// ⟨fin-point …⟩` en dernière ligne de chaque `blocks`. Plan : `scratchpad/c56-derivees/plan.md`.
+ * Base : le chapitre 5e (4h) « Dérivées et applications » (texte en français simple, exemples, figures et ateliers repris,
+ * blocs redistribués entre les points, renvois « point n » renumérotés), complété par le manuel 6h (chapitre « Dérivées
+ * et applications », p. 194–254) : définitions 6.11–6.13 (figure 29 refaite), Lagrange et Rolle admis avec
+ * contre-exemples, définitions 6.16–6.17 et 6.19–6.21, tableau récapitulatif, fonctions à paramètres ; ateliers nouveaux
+ * `demi-tangentes` (point 6) et `lagrange-rolle` (point 7). Cartes : générateurs 56gen86–56gen94, 56gen104, 56gen105.
  * Rédaction de la partie C (chantier R2, 07/12/2026) : synthèses 10–14, explorations 11–14, exercices 9–13, 18, 21,
  * 23–26, 29, 39, 43, 47–49 ; démonstrations du théorème 6.18 (conclusion « sur I ») et de l'exercice 10 ; Lagrange et
  * Rolle admis. Nombres recalculés : `scratchpad/c56-derivees/R2/calc-r2.py`.
@@ -53,12 +51,10 @@ export const sectionsEtudier: ChapterSection[] = [
       { cible: '5e-6h/continuite#continuite-reel', poids: 'utile' },
     ],
     blocks: [
-      // ⟨rédigé par R2 : exploration 11, synthèse 10 (définitions 6.11 à 6.13, figure 29), exercices 21 (5–6) et 13*.⟩
       {
         kind: 'para',
         text: R`Au point 4, tu as vu : si f est dérivable en a, elle est continue en a. L'inverse est faux. Une fonction continue en a peut ne pas avoir de nombre dérivé en a. Ce point montre où et pourquoi.`,
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 10, 12, 14)
       {
         kind: 'rappel',
         label: 'Quand f′(a) n\'existe pas : point anguleux, rebroussement, tangente verticale',
@@ -214,7 +210,6 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: 'Pour une fonction définie par morceaux, on prend de chaque côté de a le morceau qui s\'y applique. Si f fait un saut en a, elle n\'est même pas continue : elle ne peut pas être dérivable.' },
         ],
       },
-      // ⟨rédigé par R2 : exercice 21 (5 et 6), exercice 13* en approfondissement.⟩
       {
         kind: 'exempleLibre',
         label: 'Exemple résolu — classer trois points : √(x³ + x²) en 0, ∛(x³ − x²) en 0 et en 1',
@@ -263,7 +258,6 @@ export const sectionsEtudier: ChapterSection[] = [
         caption:
           'Choisis une fonction et fais varier h. La sécante passe par A et par M. Rapproche h de 0 par la droite, puis par la gauche : les deux demi-tangentes apparaissent. Compare les deux limites du taux. Tu trouves un point où f est dérivable, un point anguleux, un point de rebroussement ou une tangente verticale.',
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 16)
       {
         kind: 'entrainement',
         title: 'Dérivable ou non en a ?',
@@ -274,7 +268,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 86. Dérivable ou non en a ? »',
       },
-      // ⟨fin-point points-non-derivables⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -306,7 +299,6 @@ export const sectionsEtudier: ChapterSection[] = [
       { cible: '5e-6h/continuite#continuite-intervalle', poids: 'indispensable' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 0, 1, 2)
       { kind: 'video', title: 'Signe de f′ et de f″ : variations, extremums, concavité, point d\'inflexion', youtubeId: 'oSM5X-KVRrk' },
       {
         kind: 'para',
@@ -319,7 +311,6 @@ export const sectionsEtudier: ChapterSection[] = [
         text:
           'Au sommet d\'une colline, la pente est nulle : c\'est plat pendant un instant, avant de redescendre. Même chose au fond d\'une vallée. Un extremum, c\'est un maximum (le point le plus haut des environs) ou un minimum (le plus bas). Voilà pourquoi un extremum d\'une courbe sans pointe a une tangente **horizontale** : $f\'(a)=0$. Mais attention, une pente nulle ne suffit pas. Il faut aussi que la pente change vraiment de signe autour de ce point. Sinon, ce n\'est qu\'un replat, pas un vrai sommet.',
       },
-      // ⟨rédigé par R2 : synthèse 11 (Lagrange et Rolle admis, figures 30, 16, 17), exploration 12, exercice 29 b.⟩
       { kind: 'subheading', text: 'Une tangente parallèle à une sécante : le théorème de Lagrange' },
       {
         kind: 'intuition',
@@ -454,7 +445,6 @@ export const sectionsEtudier: ChapterSection[] = [
         caption:
           'Choisis une courbe, puis déplace a et b. Les tangentes vertes sont parallèles à la sécante (AB), en un réel c entre a et b. Le panneau vérifie les deux hypothèses du théorème de Lagrange. Mets le pic ou le saut entre a et b : plus aucune tangente ne convient. Le bouton « Rolle » choisit b pour que f(a) = f(b).',
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 3)
       { kind: 'subheading', text: 'Signe de f′ et sens de variation' },
       {
         kind: 'illustration',
@@ -490,7 +480,6 @@ export const sectionsEtudier: ChapterSection[] = [
           '$f\'(a) = 0$ **et** f′ **change de signe** en a ⟹ f admet un **extremum local** en a. C\'est un maximum si f′ passe de + à −, un minimum si f′ passe de − à +. Local veut dire : le plus haut ou le plus bas tout près de a, pas forcément sur toute la courbe. Ce cas vaut pour une fonction dérivable, en un point à l\'intérieur de son domaine. Les points où f′(a) n\'existe pas sont vus plus bas.',
         ],
       },
-      // ⟨rédigé par R2 : synthèse 13 (théorème 6.18 démontré, conclusion « sur I »), exercice 10, exploration 13.⟩
       {
         kind: 'definition',
         label: 'Théorème — signe de f′ et croissance',
@@ -528,7 +517,6 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: R`Sur tout l'intervalle $]a-r\,;a+r[$, $f(x) \leq f(a)$ : f a un maximum local en a (définition au point 8). Si f′ passe de − à +, les inégalités changent de sens : c'est un minimum local.` },
         ],
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 5)
       {
         kind: 'exemple',
         badge: 'signe de f′ sur une cubique',
@@ -575,7 +563,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 104. Théorèmes de Lagrange et de Rolle »',
       },
-      // ⟨fin-point lagrange-croissance⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -607,7 +594,6 @@ export const sectionsEtudier: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#domaine-operations', poids: 'utile', rappel: 'dom f est l\'ensemble des x pour lesquels f(x) peut être calculé. Un dénominateur doit être $\\ne 0$, le radicande d\'une racine d\'indice pair doit être $\\ge 0$ ; une racine impaire ou une valeur absolue n\'impose aucune condition.' },
     ],
     blocks: [
-      // ⟨rédigé par R2 : synthèse 12 (définitions 6.16 et 6.17), exercices 21 (1–4) et 39.⟩
       {
         kind: 'definition',
         label: 'Maximum et minimum, local ou absolu',
@@ -618,7 +604,6 @@ export const sectionsEtudier: ChapterSection[] = [
           R`Le **maximum absolu** est la plus grande valeur de f sur tout son domaine, s'il existe. Le **minimum absolu** est la plus petite. Un **extremum** est un maximum ou un minimum.`,
         ],
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 7, 8)
       {
         kind: 'attention',
         label: 'f′(a)=0 ne garantit pas un extremum',
@@ -636,7 +621,6 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: 'Les deux hypothèses comptent. À une borne (une extrémité) d\'un intervalle fermé, un seul côté existe (voir plus loin dans ce point). En un point anguleux comme $|x|$ en 0, les deux limites diffèrent et $f\'(0)$ n\'existe pas.' },
         ],
       },
-      // (copié de la 5e (4h), point 5 « etude-locale », blocs 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12)
       { kind: 'video', title: 'Étude locale : tableau de signes de f′, extremums et points critiques', youtubeId: 'MqocKqLTkqY' },
       {
         kind: 'methode',
@@ -887,7 +871,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 87. Étude locale (extremums et points critiques) »',
       },
-      // ⟨rédigé par R2 : exercice 21 (1 à 4).⟩
       {
         kind: 'astuce',
         label: 'Pour t\'entraîner : quatre études locales',
@@ -899,7 +882,6 @@ export const sectionsEtudier: ChapterSection[] = [
           R`$x^2 + \dfrac{1}{x}$ : un seul extremum, un minimum local en $\dfrac{1}{\sqrt[3]{2}}$.`,
         ],
       },
-      // (copié de la 5e (4h), point 10 « extrema-bornes », blocs 0, 1, 2, 3, 4, 5, 6, 7)
       { kind: 'video', title: 'Extrema sur un intervalle fermé : comparer extremums locaux et valeurs aux bornes', youtubeId: 'qyRa-UM5VS0' },
       {
         kind: 'attention',
@@ -992,7 +974,6 @@ export const sectionsEtudier: ChapterSection[] = [
           text: R`Le trajet le plus rapide est tout à pied : $\dfrac{\pi}{5} \approx 0{,}63$ h. Le point critique donne le trajet le plus lent ! Il faut toujours vérifier sa nature et comparer aux bornes.`,
         },
       },
-      // (copié de la 5e (4h), point 10 « extrema-bornes », blocs 8)
       {
         kind: 'entrainement',
         title: 'Extrema en contexte borné',
@@ -1003,7 +984,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 88. Extrema en contexte borné »',
       },
-      // ⟨fin-point extremums-etude-locale⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1032,7 +1012,6 @@ export const sectionsEtudier: ChapterSection[] = [
       { question: R`$\sqrt[3]{x}$ a-t-elle un point d'inflexion en $0$ ?`, reponse: R`Oui : la concavité change de sens en $0$. La tangente y est verticale, et f″ n'existe pas en $0$.` },
     ],
     blocks: [
-      // ⟨rédigé par R2 : exploration 14, synthèse 14 (définitions 6.19 à 6.21, règles a–c démontrées), exercices 11 et 23.⟩
       {
         kind: 'para',
         text: R`Le signe de f′ dit si la courbe monte ou descend (point 7). Mais deux courbes qui montent peuvent avoir des formes différentes : en bol ou en dôme. Cette forme s'appelle la **concavité**.`,
@@ -1085,7 +1064,6 @@ export const sectionsEtudier: ChapterSection[] = [
         kind: 'para',
         text: R`La **dérivée seconde** f″ est la dérivée de f′. Son signe donne souvent la concavité, grâce au théorème du point 7 appliqué à f′.`,
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 4, 6, 9)
       {
         kind: 'rappel',
         label: 'Signe de f″ et concavité de f',
@@ -1116,7 +1094,6 @@ export const sectionsEtudier: ChapterSection[] = [
         text:
           'Ne mélange jamais les deux lectures. Le signe de f′ renseigne sur la **direction** de la courbe (monte/descend). Le signe de f″ renseigne sur sa **forme** (bol/dôme). Un extremum se lit sur f′, un point d\'inflexion se lit sur f″. Jamais l\'inverse !',
       },
-      // (copié de la 5e (4h), point 5 « etude-locale », blocs 10)
       {
         kind: 'exempleLibre',
         label: 'Exemple résolu — tableau de f″ : concavité et point d\'inflexion',
@@ -1175,7 +1152,6 @@ export const sectionsEtudier: ChapterSection[] = [
         label: 'Un point d\'inflexion peut avoir une tangente verticale',
         text: R`Prends $f(x) = \sqrt[3]{x} + \dfrac{x}{2} - 5$ près de $0$. Le taux d'accroissement en $0$ tend vers $+\infty$ : la tangente en $(0\,;-5)$ est verticale. Ici, $f''(x) = -\dfrac{2}{9\sqrt[3]{x^5}}$ n'existe pas en $0$. Pourtant f″ est positive avant $0$ et négative après. La concavité change de sens : $(0\,;-5)$ est un point d'inflexion. Au point 6, le point A de la figure est aussi un point d'inflexion à tangente verticale.`,
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 13)
       {
         kind: 'application',
         titre: "Trouver le moment où une épidémie progresse le plus vite",
@@ -1216,7 +1192,6 @@ export const sectionsEtudier: ChapterSection[] = [
           'Pendant une épidémie, le nombre total de personnes touchées $N(t)$ augmente d\'abord lentement, puis de plus en plus vite. Ensuite, il ralentit quand une grande partie de la population est protégée : c\'est une courbe en S. Le nombre de **nouveaux cas** par semaine est sa dérivée $N\'(t)$. Le moment où ces nouveaux cas sont les plus nombreux, c\'est le « pic » de l\'épidémie. C\'est un maximum de $N\'$, donc un point d\'inflexion de $N$. On le repère par le changement de signe de $N\'\'(t)$. C\'est la même lecture que tu viens de faire sur f′ et f″. Les épidémiologistes, les spécialistes des épidémies, surveillent de près ce point. Tant que $N\'\'(t) > 0$, l\'épidémie accélère. Dès que $N\'\'(t) < 0$, elle ralentit, même si le nombre total de cas augmente encore.',
         domaines: ['Santé publique', 'Biologie'],
       },
-      // ⟨rédigé par R2 : exercice 11 (tableau des six allures), exercice 23 (esquisser localement).⟩
       { kind: 'subheading', text: 'Décrire une courbe avec les signes de f′ et de f″' },
       {
         kind: 'para',
@@ -1263,7 +1238,6 @@ export const sectionsEtudier: ChapterSection[] = [
           caption: R`Une esquisse possible : la courbe passe par $(0\,;2)$, touche la tangente $y = x + 2$ (en vert) et reste au-dessus.`,
         },
       },
-      // (copié de la 5e (4h), point 4 « signe-derivees », blocs 15)
       {
         kind: 'entrainement',
         title: 'Association graphique/mots ↔ signe de f′/f″',
@@ -1284,7 +1258,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 105. Points critiques : extremum, inflexion ou point non dérivable »',
       },
-      // ⟨fin-point concavite-inflexion⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1316,7 +1289,6 @@ export const sectionsEtudier: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#lecture-graphique', poids: 'utile', rappel: 'Sur un graphique : une verticale le long de laquelle la courbe part vers ±∞ (un seul côté suffit), une horizontale ou une oblique que la courbe rejoint aux extrémités.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 6 « lecture-graphique-derivees », blocs 0, 1, 2, 3, 4, 5, 6, 7, 8)
       { kind: 'video', title: 'Lecture graphique : variations, extremums, concavité et points d\'inflexion sans calcul', youtubeId: '3OzjZmJUmCU' },
       {
         kind: 'para',
@@ -1464,7 +1436,6 @@ export const sectionsEtudier: ChapterSection[] = [
         caption:
           'Règle la parabole de $f\'$ (sens et zéros). Puis prédis, intervalle par intervalle, si f est croissante ou décroissante, et si elle est convexe ou concave. « Afficher f » révèle la courbe et juge chaque réponse. Essaie deux zéros égaux : $f\'$ s\'annule sans changer de signe.',
       },
-      // ⟨rédigé par R2 : exercice 24 (tracer f′ depuis f, et l'inverse), exercice 18.⟩
       { kind: 'subheading', text: 'Tracer l\'allure de f′ à partir du graphique de f' },
       {
         kind: 'methode',
@@ -1531,7 +1502,6 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: R`**B** descend jusqu'en $0$, monte jusqu'en $2$, puis redescend. C'est $6x - 3x^2 = 3x(2-x)$ : négative avant $0$, positive entre $0$ et $2$, négative après $2$.` },
         ],
       },
-      // (copié de la 5e (4h), point 6 « lecture-graphique-derivees », blocs 9, 10)
       {
         kind: 'entrainement',
         title: 'Lecture graphique — dérivées et applications',
@@ -1552,7 +1522,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 91. Du graphique de f′ aux variations de f »',
       },
-      // ⟨fin-point lecture-graphique-fprime⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -1585,7 +1554,6 @@ export const sectionsEtudier: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#asymptotes-cauchy', poids: 'indispensable', rappel: 'Asymptote oblique $y = mx + p$ : $m = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $p = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - mx]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 7 « etudier-fonction », blocs 0, 1, 2, 3, 4, 5, 6)
       { kind: 'video', title: 'Étudier une fonction : démarche complète, tableau de variations, asymptotes et synthèse', youtubeId: 'R-cGVkXmkxI' },
       {
         kind: 'para',
@@ -1718,7 +1686,6 @@ export const sectionsEtudier: ChapterSection[] = [
           caption: 'f(x) = x³ − 3x² + 4 : maximum (0;4), minimum (2;0) sur l\'axe (racine double), point d\'inflexion (1;2).',
         },
       },
-      // ⟨rédigé par R2 : exercice 26 (tableau récapitulatif), remarque sur les fonctions paires, impaires, périodiques.⟩
       {
         kind: 'exempleLibre',
         label: 'Exemple résolu — étude complète avec un tableau récapitulatif',
@@ -1829,7 +1796,6 @@ export const sectionsEtudier: ChapterSection[] = [
         label: 'Gagner du temps avec une fonction paire, impaire ou périodique',
         text: R`Une fonction paire vérifie $f(-x) = f(x)$ : sa courbe est la même à gauche et à droite de l'axe vertical. Une fonction impaire vérifie $f(-x) = -f(x)$. Pour elles, étudie f pour $x \geq 0$, puis complète le graphique. Une fonction périodique s'étudie sur une seule période.`,
       },
-      // (copié de la 5e (4h), point 7 « etudier-fonction », blocs 7, 8)
       {
         kind: 'atelier',
         tag: 'etude-complete-widget',
@@ -1847,7 +1813,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 92. Étudier une fonction »',
       },
-      // (copié de la 5e (4h), point 5 « etude-locale », blocs 13, 14)
       {
         kind: 'astuce',
         label: 'Retrouver une fonction à partir de conditions',
@@ -1862,11 +1827,10 @@ export const sectionsEtudier: ChapterSection[] = [
           { tag: 'dérivées', text: '$f\'(x) = 3ax^2+2bx+c$ ; $f\'\'(x) = 6ax+2b$' },
           { tag: 'traduire chaque condition par une équation', text: '$f(0) = d = 2$ ; $f\'(0) = c = -3$ ; $f\'\'(1) = 6a+2b = 0$ ; $f(2) = 8a+4b-6+2 = 0$' },
           { tag: 'résoudre le système', text: '$b = -3a$, puis $8a-12a = 4 \\iff a = -1$, et $b = 3$' },
-          { tag: 'vérifier le point d\'inflexion', text: '$f\'\'(x) = -6x+6$ change bien de signe en 1 (+ puis −) ; $f\'(x) = -3x^2+6x-3 = -3(x-1)^2$ : la tangente y est horizontale, sans extremum' },
+          { tag: 'vérifier le point d\'inflexion', text: '$f\'\'(x) = -6x+6$ change bien de signe en 1 (+ puis −) ; $f\'(x) = -3x^2+6x-3$ $= -3(x-1)^2$ : la tangente y est horizontale, sans extremum' },
         ],
         result: { tag: 'fonction trouvée', text: '$f(x) = -x^3+3x^2-3x+2$ ; contrôle : $f(2) = -8+12-6+2 = 0$ ✓' },
       },
-      // ⟨rédigé par R2 : exercice 29 a, exercices 48 et 49 (paramètres).⟩
       {
         kind: 'exemple',
         badge: 'le profil d\'un toboggan',
@@ -1890,7 +1854,7 @@ export const sectionsEtudier: ChapterSection[] = [
         steps: [
           { tag: 'dériver', text: R`$f'(x) = 4ax^3 + 2bx + 1$, donc $f'(1) = 4a + 2b + 1$ et $f'(-1) = -4a - 2b + 1$.` },
           { tag: 'les deux tangentes', text: R`En $1$ : $y = (4a+2b+1)x - 3a - b + 3$. En $-1$ : $y = (-4a-2b+1)x - 3a - b + 3$.` },
-          { tag: 'comparer', text: R`Les deux équations ont toujours le même terme constant, $-3a - b + 3$. Les pentes le sont si $4a + 2b + 1 = -4a - 2b + 1 \iff 8a + 4b = 0 \iff b = -2a$.` },
+          { tag: 'comparer', text: R`Les deux équations ont toujours le même terme constant, $-3a - b + 3$. Les pentes le sont si $4a + 2b + 1 = -4a - 2b + 1$, autrement dit $8a + 4b = 0$, ou encore $b = -2a$.` },
         ],
         result: {
           tag: 'une famille',
@@ -1917,7 +1881,6 @@ export const sectionsEtudier: ChapterSection[] = [
           R`$f(x) = \dfrac{mx^2 - 5x}{2x^2 - 4x - 6}$ a un maximum en $x = 2$ : $f'(2) = 0$ donne $m = \dfrac{7}{4}$. Vérifie ensuite que f′ passe de + à − en $2$.`,
         ],
       },
-      // (copié de la 5e (4h), point 5 « etude-locale », blocs 15)
       {
         kind: 'entrainement',
         title: 'Déterminer une fonction par des conditions',
@@ -1928,7 +1891,6 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 93. Déterminer une fonction par des conditions »',
       },
-      // (copié de la 5e (4h), point 7 « etudier-fonction », blocs 9)
       {
         kind: 'entrainement',
         title: 'Détective d’erreurs : dérivées',
@@ -1942,7 +1904,6 @@ export const sectionsEtudier: ChapterSection[] = [
         ],
         whereLabel: '5e (6h) → « 94. Détective d’erreurs : dérivées »',
       },
-      // ⟨fin-point etude-complete-derivees⟩
     ],
   },
 ]

@@ -54,9 +54,12 @@ export function approchee(e: E, p: P, v: string[]): string | null {
 }
 
 /** Réponse juste écrite sans radical (« x^(3/4) » recopié) : à reprendre, sans tentative. */
-export function aReprendre(_e: E, p: P, v: string[]): Frag[] | null {
+export function aReprendre(e: E, p: P, v: string[]): Frag[] | null {
   if (p !== "versRadical") return null;
   if (/√|∛|∜|sqrt|cbrt|rac|racine/i.test(v[0] ?? "")) return null;
+  // Seulement une réponse JUSTE en valeur (le socle appelle `aReprendre` avant le verdict) : une réponse fausse sans
+  // racine reste une réponse fausse (une tentative, message ciblé éventuel), jamais « C'est juste en valeur ».
+  if (!diagnostiquer(e, p, v).every((s) => s === "correct")) return null;
   return [tx("C'est juste en valeur, mais il faut écrire "), lx("g(x)"), tx(" avec une racine (√, ∛, ∜, ou rac5(…) pour la racine cinquième), sans exposant fractionnaire.")];
 }
 

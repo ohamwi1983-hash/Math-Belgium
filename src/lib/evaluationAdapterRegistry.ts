@@ -941,10 +941,8 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen78'] = versionPapier(adaptateur56gen78) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen79'] = versionPapier(adaptateur56gen79) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen80'] = versionPapier(adaptateur56gen80) as unknown as AdaptateurFeuilleExercices<never>
 
-// ⟨5e (6h) — « Dérivées et applications » : réservé aux adaptateurs 56gen82–56gen100 (copies, chantiers D1, D2 ; le quiz
-//   56gen101 n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`) puis 56gen102–56gen108 (nouveaux,
-//   chantiers E1, E2), `versionPapier(...)` comme ci-dessus ; imports et lignes AJOUTÉS sous le repère de SON chantier.⟩
-// ⟨chantier D1 : 56gen82–56gen91⟩
+// 5e (6h) — « Dérivées et applications » : adaptateurs 56gen82–56gen100 (copies, chantiers D1, D2 ; le quiz 56gen101 n'a
+// pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`) puis 56gen102–56gen108 (nouveaux, chantiers E1, E2).
 /** 5e (6h) — « Dérivées et applications », copies enrichies 56gen82–56gen91 (chantier D1, 07/12/2026) : adaptateurs COPIÉS
  * dans `5e-6h/generateurs56/`. */
 import { adaptateurEvaluationDefinitionDerivee as adaptateur56gen82 } from '../entrainement/5e-6h/generateurs56/definitionDerivee/exportEvaluation'
@@ -967,8 +965,6 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen88'] = versionPapier(adaptateur56gen88) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen89'] = versionPapier(adaptateur56gen89) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen90'] = versionPapier(adaptateur56gen90) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen91'] = versionPapier(adaptateur56gen91) as unknown as AdaptateurFeuilleExercices<never>
-// (séparateur)
-// ⟨chantier D2 : 56gen92–56gen100⟩
 /** 5e (6h) — « Dérivées et applications » : copies enrichies 56gen92–56gen100 (chantier D2, 07/12/2026). */
 import { adaptateurEvaluationEtudierFonction as adaptateur56gen92 } from '../entrainement/5e-6h/generateurs56/etudierFonction/exportEvaluation'
 import { adaptateurEvaluationFonctionConditions as adaptateur56gen93 } from '../entrainement/5e-6h/generateurs56/fonctionConditions/exportEvaluation'
@@ -989,8 +985,7 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen97'] = versionPapier(adaptateur56gen97) as 
 EVALUATION_ADAPTER_REGISTRY_56['56gen98'] = versionPapier(adaptateur56gen98) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen99'] = versionPapier(adaptateur56gen99) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen100'] = versionPapier(adaptateur56gen100) as unknown as AdaptateurFeuilleExercices<never>
-// (séparateur)
-// ⟨chantier E1 : 56gen102–56gen105⟩
+/** Nouveaux 56gen102–56gen105 (chantier E1, 07/12/2026). */
 import { adaptateurEvaluationPuissances as adaptateur56gen102 } from '../entrainement/5e-6h/generateurs56/puissancesRationnelles/exportEvaluation'
 import { adaptateurEvaluationComposee as adaptateur56gen103 } from '../entrainement/5e-6h/generateurs56/deriveeComposee56/exportEvaluation'
 import { adaptateurEvaluationLagrange as adaptateur56gen104 } from '../entrainement/5e-6h/generateurs56/lagrangeRolle/exportEvaluation'
@@ -999,8 +994,7 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen102'] = versionPapier(adaptateur56gen102) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen103'] = versionPapier(adaptateur56gen103) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen104'] = versionPapier(adaptateur56gen104) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen105'] = versionPapier(adaptateur56gen105) as unknown as AdaptateurFeuilleExercices<never>
-// (séparateur)
-// ⟨chantier E2 : 56gen106–56gen108⟩
+/** Nouveaux 56gen106–56gen108 (chantier E2, 07/12/2026). */
 import { adaptateurEvaluationHospital as adaptateur56gen106 } from '../entrainement/5e-6h/generateurs56/regleHospital/exportEvaluation'
 import { adaptateurEvaluationNewton as adaptateur56gen107 } from '../entrainement/5e-6h/generateurs56/newtonRaphson/exportEvaluation'
 import { adaptateurEvaluationTL as adaptateur56gen108 } from '../entrainement/5e-6h/generateurs56/tauxLies/exportEvaluation'

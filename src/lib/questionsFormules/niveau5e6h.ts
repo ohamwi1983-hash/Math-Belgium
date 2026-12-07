@@ -505,9 +505,8 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
-  // « Dérivées et applications » (squelette C56D du 06/12/2026, slug derivees-et-applications) : à remplir point par
-  // point (reprendre les `id` de 'derivees-applications' de niveau5e.ts pour les points copiés) ; chaque chantier R
-  // remplace SON repère.
+  // « Dérivées et applications » (chantiers R1, R2, R3, 07/12/2026 ; slug derivees-et-applications) : mêmes `id` que
+  // 'derivees-applications' (niveau5e.ts) pour les formules reprises de la 5e (4h), puis les formules nouvelles.
   'derivees-et-applications': {
     // Chantier R1 (points 1–5) : mêmes `id` que 'derivees-applications' (niveau5e.ts) pour les formules reprises,
     // puis les formules nouvelles (taux moyen, exposant rationnel, dérivable ⇒ continue, g ∘ f).
@@ -596,8 +595,7 @@ export const FORMULES_5E_6H: BanqueFormules = {
         corrige: r`$(u^n)' = n u^{n-1} u'$, $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$, $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$.`,
       },
     ],
-    // (séparateur)
-    // ⟨chantier R2 : points 6–11⟩ — rédigé (07/12/2026) : `id` de 'derivees-applications' repris pour les formules copiées.
+    // Chantier R2 (points 6–11, 07/12/2026) : `id` de 'derivees-applications' repris pour les formules copiées.
     'points-non-derivables': [
       {
         id: r`$\lim\limits_{h \to 0} \dfrac{f(a+h)-f(a)}{h} = \pm\infty$`,
@@ -643,9 +641,8 @@ export const FORMULES_5E_6H: BanqueFormules = {
         corrige: r`$f(x_0) = y_0$ ; $f'(x_0) = m$ ; $f'(x_0) = 0$ ; $f''(x_1) = 0$, avec $f'(x) = 3ax^2+2bx+c$ et $f''(x) = 6ax+2b$.`,
       },
     ],
-    // (séparateur)
     // Chantier R3 (points 12–16) : `id` de 'derivees-applications' (niveau5e.ts) pour les blocs copiés, sauf l'approximation
-    // affine et l'unité d'un taux (ids propres : ils pourraient aussi être repris aux points 2 et 3 par le chantier R1).
+    // affine et l'unité d'un taux (ids propres).
     'regle-hospital': [
       {
         id: r`$\lim\limits_{x \to a} \dfrac{f(x)}{g(x)} = \lim\limits_{x \to a} \dfrac{f'(x)}{g'(x)}$`,

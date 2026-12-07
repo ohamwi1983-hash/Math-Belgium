@@ -854,5 +854,22 @@
     { "mot": "théorème de Bolzano" },
     { "mot": "dichotomie" }
   ],
-  "derivees-formelles": []
+  "derivees-formelles": [
+    { "mot": "accroissement", "formes": ["accroissements"] },
+    { "mot": "taux moyen" },
+    { "mot": "taux instantané", "formes": ["taux ponctuel"] },
+    { "mot": "réel isolé", "formes": ["réels isolés"] },
+    { "mot": "exposant rationnel", "formes": ["exposants rationnels", "puissance à exposant rationnel", "puissances à exposant rationnel"] },
+    { "mot": "radical", "formes": ["radicaux"] },
+    { "mot": "demi-tangente", "formes": ["demi-tangentes"] },
+    { "mot": "théorème de Lagrange", "formes": ["théorème des accroissements finis"] },
+    { "mot": "théorème de Rolle" },
+    { "mot": "intervalle ouvert", "formes": ["intervalles ouverts"] },
+    { "mot": "tableau récapitulatif" },
+    { "mot": "fonction paire", "formes": ["fonctions paires"] },
+    { "mot": "fonction impaire", "formes": ["fonctions impaires"] },
+    { "mot": "règle de L'Hospital" },
+    { "mot": "méthode de Newton-Raphson", "formes": ["Newton-Raphson"] },
+    { "mot": "taux liés" }
+  ]
 }

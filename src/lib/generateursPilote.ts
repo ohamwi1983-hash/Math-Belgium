@@ -476,10 +476,8 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'partie-entiere', generatorId: '56gen77', label: 'La partie entière (56gen77)', processus: 2 },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen78', label: 'Valeurs intermédiaires et Bolzano (56gen78)', processus: 2 },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen79', label: 'Dichotomie (56gen79)', processus: 2 },
-  // ⟨5e (6h), « Dérivées et applications » (slug derivees-et-applications) — réservé, une ligne par générateur AJOUTÉE
-  //   sous le repère de SON chantier quand son adaptateur papier existe (sections : plan § 3). Le quiz 56gen101 passe
-  //   par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).⟩
-  // ⟨chantier D1 : 56gen82–56gen91⟩
+  // 5e (6h), « Dérivées et applications » (slug derivees-et-applications, chantiers D1, D2, E1, E2, 07/12/2026). Le quiz
+  // 56gen101 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).
   { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', generatorId: '56gen82', label: 'Calculer f′(a) par la définition (56gen82)' },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'equation-tangente', generatorId: '56gen83', label: 'Tangentes (56gen83)' },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'equation-tangente', generatorId: '56gen84', label: 'Lire f(a) et f′(a) sur un graphique (56gen84)', processus: 1 },
@@ -490,8 +488,6 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', generatorId: '56gen89', label: 'Association graphique/mots ↔ signe de f′/f″ (56gen89)' },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', generatorId: '56gen90', label: 'Lecture graphique — dérivées (56gen90)' },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'lecture-graphique-fprime', generatorId: '56gen91', label: 'Du graphique de f′ aux variations de f (56gen91)', processus: 2 },
-  // (séparateur)
-  // ⟨chantier D2 : 56gen92–56gen100⟩
   { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen92', label: 'Étudier une fonction (56gen92)' },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen93', label: 'Déterminer une fonction par des conditions (56gen93)', processus: 3 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'etude-complete-derivees', generatorId: '56gen94', label: "Détective d'erreurs : dérivées (56gen94)", processus: 3 },
@@ -501,14 +497,10 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'derivees-et-applications', sectionId: 'cout-marginal-benefice', generatorId: '56gen98', label: 'Contexte économique (56gen98)', processus: 3 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen99', label: 'Taux de variation instantané en contexte (56gen99)', processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen100', label: 'Vitesse et position (56gen100)', processus: 3 },
-  // (séparateur)
-  // ⟨chantier E1 : 56gen102–56gen105⟩
   { chapitreSlug: 'derivees-et-applications', sectionId: 'fonction-derivee-usuelles', generatorId: '56gen102', label: 'Puissances à exposant rationnel et radicaux (56gen102)', processus: 1 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'derivee-composee', generatorId: '56gen103', label: 'Dériver une composée : racines, puissances et trigonométrie (56gen103)', processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'lagrange-croissance', generatorId: '56gen104', label: 'Théorèmes de Lagrange et de Rolle (56gen104)', processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'concavite-inflexion', generatorId: '56gen105', label: 'Points critiques : extremum, inflexion ou point non dérivable (56gen105)', processus: 2 },
-  // (séparateur)
-  // ⟨chantier E2 : 56gen106–56gen108⟩
   { chapitreSlug: 'derivees-et-applications', sectionId: 'regle-hospital', generatorId: '56gen106', label: "Règle de L'Hospital (56gen106)", processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', generatorId: '56gen107', label: 'Méthode de Newton-Raphson (56gen107)', processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen108', label: 'Taux liés : des vitesses qui dépendent l’une de l’autre (56gen108)', processus: 3 },

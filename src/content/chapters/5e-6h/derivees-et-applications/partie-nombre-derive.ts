@@ -2,13 +2,12 @@ import type { ChapterSection, FormulaireGroupe } from '../../../types'
 
 /**
  * 5e (6h) — Dérivées et applications, partie « Le nombre dérivé et la tangente » (points 1 à 2).
- * Squelette du coordinateur (06/12/2026, chantier C56D) : COPIE du chapitre 5e (4h) « Dérivées et applications »
- * (texte en français simple, exemples, figures et ateliers repris tels quels, blocs redistribués entre les points)
- * + marqueurs des ajouts du manuel 6h (chapitre « Dérivées et applications », p. 194–254). Décisions du professeur
- * (06/12/2026) : partir de la 4h + ajouts 6h ; démonstrations complètes, en douceur ; Lagrange et la composée admis.
- * Cartes : copies 56gen82–56gen101 (alias provisoires vers les applis 4h dans `entrainement/registry.ts`) ;
- * marqueurs `// ⟨à rédiger (R…) : …⟩` = chantier de rédaction ; `// ⟨carte …⟩` et `// ⟨atelier …⟩` = chantiers E et G.
- * Garder `// ⟨fin-point …⟩` en dernière ligne de chaque `blocks`. Plan : `scratchpad/c56-derivees/plan.md`.
+ * Base : le chapitre 5e (4h) « Dérivées et applications » (texte en français simple, exemples, figures et ateliers repris,
+ * blocs redistribués entre les points, renvois « point n » renumérotés), complété par le manuel 6h (chapitre « Dérivées
+ * et applications », p. 194–254 ; chantier R1, 07/12/2026) : accroissements et taux moyen, définitions 6.1–6.2 (taux
+ * instantané, réel isolé), écriture T_a ≡ y − f(a) = f′(a)(x − a) ; l'approximation affine est au point 13.
+ * Décisions du professeur (06/12/2026) : démonstrations complètes, en douceur (blocs repliables) ; Lagrange et la
+ * composée admis. Cartes : générateurs 56gen82–56gen108. Historique : `.claude/rules/content-history.md`, section C56D.
  */
 
 export const sectionsNombreDerive: ChapterSection[] = [
@@ -41,7 +40,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
       { cible: '5e-6h/limites-et-asymptotes#regles-calcul', poids: 'indispensable', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas. Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 1 « definition-derivee », blocs 0, 1)
       { kind: 'video', title: 'Calculer f′(a) par la définition : taux d\'accroissement, sécante et tangente', youtubeId: 'H1pEUBMk200' },
       {
         kind: 'intuition',
@@ -117,13 +115,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
           text: '$\\dfrac{\\Delta y}{\\Delta x} = \\dfrac{-3{,}44}{-0{,}4} = 8{,}6$. Les deux accroissements sont négatifs, donc le taux est positif : la sécante monte.',
         },
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 1 — accroissements Δx = h = b − a et Δy = f(b) − f(a) (figures 24–25 du manuel en
-      //   `curvePlot`), « un accroissement peut être négatif ou nul », taux moyen Δy ⁄ Δx = pente de la sécante
-      //   (« taux d'accroissement » = « taux de variation ») ; exploration 1 en exemple (épidémie N(t) = 24t² − t³ +
-      //   50 : variations 189 ; 459 ; 567 ; 513 et taux 63 ; 153 ; 189 ; 171 sur [0 ; 3], [3 ; 6], [6 ; 9], [9 ; 12]
-      //   ; 1 728 et 144 sur [0 ; 12] ; 36 sur [12 ; 18] — calculs.py) ; exercice 2 (x² + 5x − 8 de 2 à 1,6 : Δy =
-      //   −3,44, taux 8,6).⟩
-      // (copié de la 5e (4h), point 1 « definition-derivee », blocs 2, 3, 4, 5, 6, 7, 8)
       {
         kind: 'rappel',
         label: 'Rappel — définition du nombre dérivé',
@@ -236,13 +227,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
           'Taux instantané : nombre dérivé, vitesse instantanée, débit instantané, pente de la tangente.',
         ],
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 2 — `definition` 6.1 (f dérivable en a ∈ dom f si la limite du taux existe et
-      //   n'est pas infinie) et 6.2 (nombre dérivé f′(a)) ; remarque : pas de nombre dérivé en un réel isolé du
-      //   domaine (dire « un réel seul, loin des autres réels du domaine ») ; exploration 4 (oscillateur E(t) =
-      //   sin(1,21t), radians : vitesses moyennes 0,7476 ; 0,1577 ; −0,5234 ; puis 0,3577 ; 0,4203 ; 0,4265 →
-      //   vitesse instantanée 1,21 cos 1,21 ≈ 0,4272 cm ⁄ s) ; exercice 3 (taux moyen ⁄ taux instantané : trier les
-      //   mots).⟩
-      // (copié de la 5e (4h), point 1 « definition-derivee », blocs 9, 10, 11, 12, 13)
       {
         kind: 'methode',
         label: 'Le squelette, valable pour toute fonction',
@@ -307,9 +291,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
         text:
           '**Pour t\'entraîner.** Calcule par la définition : $f\'(3)$ pour $f(x) = \\dfrac{1}{x^2}$ (réponse : $-\\dfrac{2}{27}$) ; $f\'(0)$ pour $f(x) = \\dfrac{3x}{x-1}$ (réponse : $-3$) ; $f\'(1)$ pour $f(x) = 1-8x^2$ (réponse : $-16$).',
       },
-      // ⟨rédigé par R1 (ci-dessus) : exercice 5 A en exemples courts (1⁄x² en 3 : −2⁄27 ; 3x ⁄ (x − 1) en 0 : −3 ; √(2x + 6) en
-      //   5 : 1⁄4 et en −3 : taux √2 ⁄ √h → +∞, pas de nombre dérivé — renvoi au point 6).⟩
-      // (copié de la 5e (4h), point 1 « definition-derivee », blocs 14, 15)
       {
         kind: 'historique',
         titre: 'Le vrai premier inventeur de la dérivée ?',
@@ -331,7 +312,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 82. Calculer f′(a) par la définition »',
       },
-      // ⟨fin-point nombre-derive⟩
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -363,7 +343,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
       { cible: '5e-6h/fonctions-trigonometriques#cercle-radian', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
     ],
     blocks: [
-      // (copié de la 5e (4h), point 2 « tangentes », blocs 0, 1, 2, 3, 4, 5)
       { kind: 'video', title: 'Équation d\'une tangente : y = f(a) + f′(a)(x − a), tangente horizontale, tangente ≠ sécante', youtubeId: 'fD-HtssXw2w' },
       {
         kind: 'intuition',
@@ -467,10 +446,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
             '$f(x) = x^3-2x+1$ et sa tangente en $A(1{,}5\\,;1{,}375)$. Depuis A, on avance de 1 et on monte de $f\'(1{,}5) = 4{,}75$. On arrive en B, un second point de la tangente.',
         },
       },
-      // ⟨rédigé par R1 (ci-dessus) : synthèse 3 — écriture du manuel T_a ≡ y − f(a) = f′(a)(x − a) dite une fois ; exemple y =
-      //   x³ − 2x + 1 en 1,5 (f(1,5) = 1,375 ; f′(1,5) = 4,75 ; T ≡ y = 4,75x − 5,75) et le TRACÉ par un point et la
-      //   pente (1 vers la droite, 4,75 vers le haut, figure 27 en `curvePlot`).⟩
-      // (copié de la 5e (4h), point 2 « tangentes », blocs 6, 7, 8, 9, 10)
       {
         kind: 'methode',
         label: 'Tangente horizontale',
@@ -547,11 +522,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
         text:
           '**Pour t\'entraîner.** Tangente à $y = x^2+5x-2$ au point d\'abscisse 1 (réponse : $y = 7x-3$). Tangente à $y = x^2(x+2)$ au point d\'abscisse $-1$ (réponse : $y = -x$). Après les points 4 et 5, tu pourras traiter $\\sqrt{5x+3}$ en 3, ou $\\dfrac{1+\\sin x}{1+\\cos x}$ en $\\dfrac{\\pi}{2}$ (réponse : $y = 2x-\\pi+2$).',
       },
-      // ⟨rédigé par R1 (ci-dessus) : exercices 7 et 8 (lire ⁄ tracer des tangentes ; f′(−2) = 0 ; f′(−1⁄2) = −9⁄4 ; taux infini
-      //   en 1 → tangente verticale, renvoi au point 6) ; exercice 17 (a. y = 7x − 3 ; b. y = −x ; c. √(5x + 3) en 3
-      //   : y = (5√2 ⁄ 12)x + 7√2 ⁄ 4 ; e. y = 2x − π + 2). L'exemple « double tangence » ci-dessous EST l'exercice
-      //   47.⟩
-      // (copié de la 5e (4h), point 2 « tangentes », blocs 11, 12, 13, 19, 20, 22)
       {
         kind: 'exemple',
         badge: 'une droite tangente en deux points (double tangence)',
@@ -637,7 +607,6 @@ export const sectionsNombreDerive: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 84. Lire f(a) et f′(a) sur un graphique »',
       },
-      // ⟨fin-point equation-tangente⟩
     ],
   },
 ]

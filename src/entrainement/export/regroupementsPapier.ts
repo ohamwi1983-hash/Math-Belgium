@@ -1460,21 +1460,16 @@ REGROUPEMENTS["56gen79"] = {
   ],
 };
 
-// ⟨5e (6h), « Dérivées et applications » : réservé — copies 56gen82–56gen100 (chantiers D1, D2 : `REGROUPEMENTS["56genN"] =
-// REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé) puis nouveaux 56gen102–56gen108 (chantiers E1, E2).
-// Lignes AJOUTÉES sous le repère de SON chantier.⟩
-// ⟨chantier D1⟩
+// 5e (6h), « Dérivées et applications » : copies 56gen82–56gen91 (chantier D1, 07/12/2026) —
+// `REGROUPEMENTS["56genN"] = REGROUPEMENTS["5genM"]` quand l'énoncé d'origine est inchangé.
 REGROUPEMENTS["56gen82"] = REGROUPEMENTS["5gen26"];
 REGROUPEMENTS["56gen83"] = REGROUPEMENTS["5gen28"];
 REGROUPEMENTS["56gen85"] = REGROUPEMENTS["5gen27"];
 REGROUPEMENTS["56gen87"] = REGROUPEMENTS["5gen29"];
 REGROUPEMENTS["56gen90"] = REGROUPEMENTS["5gen30"];
-// (séparateur)
-// ⟨chantier D2⟩ copies 56gen92–56gen100 (07/12/2026) : regroupements de la 4h (seuls 5gen68 et 5gen69 en ont).
+// Copies 56gen92–56gen100 (chantier D2, 07/12/2026) : regroupements de la 4h (seuls 5gen68 et 5gen69 en ont).
 REGROUPEMENTS["56gen93"] = REGROUPEMENTS["5gen69"];
 REGROUPEMENTS["56gen95"] = REGROUPEMENTS["5gen68"];
-// (séparateur)
-// ⟨chantier E1⟩
 // 5e (6h), « Dérivées et applications », nouveaux générateurs 56gen102–56gen105 (chantier E1, 07/12/2026). La donnée
 // propre (le nombre A, la fonction et son intervalle ou son domaine) va dans la ligne ; jamais pour les vrai / faux de
 // 56gen102 (deux égalités, déjà une paire) ni pour les contextes de 56gen104 (situation propre).
@@ -1540,8 +1535,6 @@ REGROUPEMENTS["56gen105"] = {
     },
   ],
 };
-// (séparateur)
-// ⟨chantier E2⟩
 // 5e (6h), « Dérivées et applications », nouveaux (chantier E2, 07/12/2026) : 56gen106 (la limite est la ligne, même
 // consigne que la forme soit indéterminée ou non), 56gen107 (la fonction et le départ). 56gen108 : contexte propre à
 // chaque instance, pas de regroupement.

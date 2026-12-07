@@ -42,17 +42,17 @@ const cT = (c: number) => String(c).replace("-", "−");
 export function grandeur(e: E): { nom: string; labelLatex: string; unite: string; valeurT: string; valeurL: string } {
   const v = valF(e.taux);
   if (e.contexte === "toboggan") return { nom: "la pente", labelLatex: "p_{\\text{moy}}=", unite: "", valeurT: decT(v), valeurL: decL(v) };
-  if (e.contexte === "tgv") return { nom: "l'accélération", labelLatex: "a_{\\text{moy}}=", unite: "m ⁄ s²", valeurT: `${decT(v)} m ⁄ s²`, valeurL: `${decL(v)}\\ \\text{m}/\\text{s}^{2}` };
-  return { nom: "la vitesse", labelLatex: "v_{\\text{moy}}=", unite: "km ⁄ h", valeurT: `${decT(v)} km ⁄ h`, valeurL: `${decL(v)}\\ \\text{km}/\\text{h}` };
+  if (e.contexte === "tgv") return { nom: "l'accélération", labelLatex: "a_{\\text{moy}}=", unite: "m ⁄ s²", valeurT: `${decT(v)} m ⁄ s²`, valeurL: `${decL(v)}\\ \\text{m}/\\text{s}^{2}` };
+  return { nom: "la vitesse", labelLatex: "v_{\\text{moy}}=", unite: "km ⁄ h", valeurT: `${decT(v)} km ⁄ h`, valeurL: `${decL(v)}\\ \\text{km}/\\text{h}` };
 }
 
 export function situation(e: E): Frag[] {
   const d = e.donnees;
   if (e.contexte === "toboggan")
-    return [tx(`Un toboggan descend de ${decT(d[0])} m sur une longueur horizontale de ${decT(d[1])} m. Sa forme est le graphique d'une fonction dérivable `), lx("h"), tx(" (en mètres), avec "), lx(`h(0)=${decL(d[0])}`), tx(" et "), lx(`h(${decL(d[1])})=0`), tx(".")];
+    return [tx(`Un toboggan descend de ${decT(d[0])} m sur une longueur horizontale de ${decT(d[1])} m. Sa forme est le graphique d'une fonction dérivable `), lx("h"), tx(" (en mètres), avec "), lx(`h(0)=${decL(d[0])}`), tx(" et "), lx(`h(${decL(d[1])})=0`), tx(".")];
   if (e.contexte === "tgv")
-    return [tx("La vitesse "), lx("v(t)"), tx(" d'un TGV (en m ⁄ s) est une fonction dérivable du temps "), lx("t"), tx(" (en secondes). À "), lx(`t=${d[0]}`), tx(` s, il roule à ${d[2]} m ⁄ s ; à `), lx(`t=${d[1]}`), tx(` s, à ${d[3]} m ⁄ s.`)];
-  return [tx(`Une voiture parcourt ${d[0]} km en ${decT(d[1])} heure${d[1] >= 2 ? "s" : ""}. Sa position `), lx("d(t)"), tx(" (en km) est une fonction dérivable du temps "), lx("t"), tx(" (en heures).")];
+    return [tx("La vitesse "), lx("v(t)"), tx(" d'un TGV (en m ⁄ s) est une fonction dérivable du temps "), lx("t"), tx(" (en secondes). À "), lx(`t=${d[0]}`), tx(` s, il roule à ${d[2]} m ⁄ s ; à `), lx(`t=${d[1]}`), tx(` s, à ${d[3]} m ⁄ s.`)];
+  return [tx(`Une voiture parcourt ${d[0]} km en ${decT(d[1])} heure${d[1] >= 2 ? "s" : ""}. Sa position `), lx("d(t)"), tx(" (en km) est une fonction dérivable du temps "), lx("t"), tx(" (en heures).")];
 }
 
 /* ------------------------------------------------------------------------------------------------
