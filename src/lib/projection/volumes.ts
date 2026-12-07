@@ -25,7 +25,7 @@ import type { Fonction } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { COULEUR_AIRE, fonctionCourbe, reconnaitre, valeursCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
-import { BORD_AXE, courbesBords, latexBorne, resoudreAire, texteDeLatex, traitAire } from './aireCourbes'
+import { BORD_AXE, bordsEquation, courbesBords, equationsBords, fenetreDe, latexBorne, resoudreAire, texteDeLatex, traitAire } from './aireCourbes'
 import { repereVue } from './vue'
 import { rotationDe } from './vueRevolution'
 import type { Rotation } from './vueRevolution'
@@ -477,6 +477,12 @@ export function regionDeAire(a: Aire, elements: ElementAnnotation[], page: PageB
     const f = fonctionCourbe(c, page, maintenant)
     if (f) fonctions.set(c.id, f)
   }
+  // Équations « y = 0 », « 2y = x + 1 » qui bordent une zone touchée (07/12/2026) ; les murs x = c n'ont pas de fonction.
+  const fen = fenetreDe(repereVue(page))
+  for (const e of equationsBords(elements)) {
+    const f = bordsEquation(e, page, fen, maintenant).f
+    if (f) fonctions.set(e.id, f)
+  }
   const bandes = r.morceaux.map((m) => ({ u: m.u, v: m.v, a: m.haut, b: m.bas }))
   return { ok: true, region: { bandes, fonctions, noms: r.noms, u: bandes[0].u, v: bandes[bandes.length - 1].v }, rang: r.rang, quoi: `A${indice(r.rang)}` }
 }
@@ -488,7 +494,7 @@ export function resoudreVolume(a: Aire, elements: ElementAnnotation[], page: Pag
   const rotation = rotationDe(a)
   if (!rotation) return null
   const r = repereVue(page)
-  const courbes = courbesBords(elements)
+  const courbes = [...courbesBords(elements), ...equationsBords(elements)]
   const cle = JSON.stringify([a, page.angle, a.mode === 'zone' ? [r.ex, r.ey, r.cx, r.cy] : 0, courbes.map((c) => [c.id, c.nom, c.saisie, valeursCourbe(c, maintenant)])])
   const deja = memoire.get(cle)
   if (deja) return deja
