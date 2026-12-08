@@ -21,7 +21,8 @@ import {
   latexCourt,
   latexObjet,
   latexSolide,
-  lireSaisie,
+  lireSaisieEspace,
+  nomPointLibre,
   NOMS_SOLIDES,
   nouvelEspace,
   poserSolide,
@@ -35,6 +36,10 @@ import {
   ZOOM_MIN,
 } from '../../lib/projection/espace'
 import type { Cadre, Espace, ModeVue, ObjetEspace, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import { DOMAINE_DEFAUT, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
+import type { SurfaceEspace } from '../../lib/projection/surfaces'
+import type { ModeAngle } from '../../lib/projection/calculatrice'
+import { ColonneSurfacesHtml, ColonneSurfacesSvg, OngletSurfaces } from './SurfacesEspace'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
@@ -77,6 +82,33 @@ export function cadreVue(zone?: ZoneUtile): Cadre {
   const y = Math.max(CADRE_VUE.y, Math.min(zone.haut + 12, H / 2 - 100))
   return { ...CADRE_VUE, y, h: Math.max(160, Math.min(CADRE_VUE.y + CADRE_VUE.h, zone.bas - 36) - y) }
 }
+/** Cadre de la FIGURE (vue simple) : avec des surfaces montrées, une colonne à droite garde encarts et légendes. Les poignées
+ * utilisent le même cadre que le dessin. */
+export function cadreFigure(espace: Espace | null, bas?: ZoneUtile): Cadre {
+  const plein = cadreVue(bas)
+  return espace && surfacesDe(espace).some((s) => !s.cache) ? partagerCadre(plein).figure : plein
+}
+
+/** Instant d'une animation de surface (≈ 30 images par seconde) ; 0 sans animation. */
+function useInstantAnime(actif: boolean): number {
+  const [t, setT] = useState(0)
+  useEffect(() => {
+    if (!actif) return
+    let id = 0
+    let dernier = 0
+    const tour = (now: number) => {
+      if (now - dernier > 33) {
+        dernier = now
+        setT(Date.now())
+      }
+      id = requestAnimationFrame(tour)
+    }
+    id = requestAnimationFrame(tour)
+    return () => cancelAnimationFrame(id)
+  }, [actif])
+  return actif ? t : 0
+}
+
 /** « Les quatre » : quatre cadres sous la petite barre, au-dessus de la barre des vues. */
 function cadresQuatre(zone?: ZoneUtile): Cadre[] {
   const haut = zone ? Math.max(78, Math.min(zone.haut + 10, H / 2 - 100)) : 78
@@ -91,7 +123,22 @@ function Primitives({ prims }: { prims: Primitive[] }) {
   return (
     <>
       {prims.map((p, i) => {
-        if (p.k === 'poly') return <polygon key={i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill} fillOpacity={p.opacite} stroke={p.stroke ?? 'none'} strokeWidth={p.ep ?? 0} strokeLinejoin="round" data-role={p.role} />
+        if (p.k === 'poly') return <polygon key={i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill} fillOpacity={p.opacite} stroke={p.stroke ?? 'none'} strokeWidth={p.ep ?? p.filet ?? 0} strokeOpacity={p.opaciteTrait} strokeLinejoin="round" data-role={p.role} />
+        if (p.k === 'ligne')
+          return (
+            <polyline
+              key={i}
+              points={p.pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')}
+              fill="none"
+              stroke={p.stroke}
+              strokeWidth={p.ep}
+              strokeLinejoin="round"
+              strokeLinecap={p.cache ? 'butt' : 'round'}
+              strokeDasharray={p.cache ? `${Math.max(7, p.ep * 2.6)} ${Math.max(6, p.ep * 2.2)}` : undefined}
+              data-role={p.role}
+              data-cache={p.cache ? 'oui' : undefined}
+            />
+          )
         if (p.k === 'seg') {
           const [ax, ay] = p.a
           const [bx, by] = p.b
@@ -153,20 +200,32 @@ function Primitives({ prims }: { prims: Primitive[] }) {
 }
 
 /** Scène d'une page « Espace » : la vue choisie, ou les quatre vues dans quatre cadres. Même composant à l'export. */
-export function SceneEspaceSvg({ espace, vue, page, bas }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche; bas?: ZoneUtile }) {
+export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche; bas?: ZoneUtile; instant?: number; allege?: boolean }) {
   const e = espace ?? nouvelEspace('vide')
-  const vues = useMemo(() => {
+  const angle: ModeAngle = page?.angle === 'deg' ? 'deg' : 'rad'
+  const avecSurfaces = surfacesDe(e).some((s) => !s.cache)
+  const { vues, colonne, maillage } = useMemo(() => {
     const plein = cadreVue(bas)
-    if (vue.mode !== 'quatre') return [{ cadre: plein, sc: scene(e, vue.mode, vue, plein), titre: null as null | { titre: string; sous?: string } }]
-    return cadresQuatre(bas).map((c, i) => {
-      const def = CADRES_QUATRE[i]
-      const inner = { x: c.x + 8, y: c.y + 30, w: c.w - 16, h: c.h - 36 }
-      return { cadre: c, sc: scene(e, def.mode, { ...vue, zoom: vue.zoom * 0.92 }, inner, { etiquettes: def.mode === 'cavaliere' }), titre: { titre: def.titre, sous: def.sous } }
-    })
-  }, [e, vue, bas])
+    // Surfaces : maillage allégé pendant une animation, un peu plus fin quand on zoome.
+    const options = { angle, maintenant: instant || undefined, maillage: allege ? MAILLAGE_ANIME : Math.min(60, Math.round(MAILLAGE * Math.max(1, Math.min(1.5, vue.zoom)))) }
+    if (vue.mode !== 'quatre') {
+      const { figure, colonne } = avecSurfaces ? partagerCadre(plein) : { figure: plein, colonne: null }
+      return { vues: [{ cadre: figure, sc: scene(e, vue.mode, vue, figure, options), titre: null as null | { titre: string; sous?: string } }], colonne, maillage: options.maillage }
+    }
+    return {
+      colonne: null,
+      maillage: Math.min(options.maillage, 28),
+      vues: cadresQuatre(bas).map((c, i) => {
+        const def = CADRES_QUATRE[i]
+        const inner = { x: c.x + 8, y: c.y + 30, w: c.w - 16, h: c.h - 36 }
+        return { cadre: c, sc: scene(e, def.mode, { ...vue, zoom: vue.zoom * 0.92 }, inner, { ...options, etiquettes: def.mode === 'cavaliere', maillage: Math.min(options.maillage, 28) }), titre: { titre: def.titre, sous: def.sous } }
+      }),
+    }
+  }, [e, vue, bas, angle, instant, allege, avecSurfaces])
   const principale = vues[0].sc
   return (
-    <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id}>
+    <>
+    <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id} data-maillage={avecSurfaces ? maillage : undefined} data-theta={vue.mode === 'libre' ? Math.round(vue.theta) : undefined} data-phi={vue.mode === 'libre' ? Math.round(vue.phi) : undefined}>
       {vues.map(({ cadre, sc, titre }, i) => (
         <g key={i}>
           {titre && (
@@ -203,7 +262,10 @@ export function SceneEspaceSvg({ espace, vue, page, bas }: { espace: Espace | nu
           {principale.section.sorte === 'vide' ? 'le plan ne coupe pas le solide' : principale.section.sorte === 'point' ? 'le plan touche le solide en un sommet' : 'le plan touche le solide le long d’une arête'}
         </text>
       )}
+      {colonne && principale.surfaces.length > 0 && <ColonneSurfacesSvg preps={principale.surfaces} colonne={colonne} echelle={principale.echelleZ} />}
     </svg>
+    {colonne && principale.surfaces.length > 0 && <ColonneSurfacesHtml preps={principale.surfaces} colonne={colonne} echelle={principale.echelleZ} />}
+    </>
   )
 }
 
@@ -244,6 +306,10 @@ export function CalqueEspace({
   const doigts = useRef(new Map<number, P2>())
   const pince = useRef<{ d0: number; z0: number } | null>(null)
   const actif = outils.stylo
+  // Surfaces animées (paramètre, coupe, point) : la scène suit à chaque image, maillage allégé (les deux écrans calculent la
+  // même valeur au même instant).
+  const anime = !!espace && surfacesAnimees(surfacesDe(espace))
+  const instant = useInstantAnime(anime)
   // Petite barre et barre des vues (même scène : plein écran ou zone du professeur) : la figure se cadre entre les deux,
   // bords mesurés en px de la diapo (les barres ont une taille fixe à l'écran : sur un écran bas, elles prennent une plus
   // grande part de la diapo).
@@ -351,7 +417,8 @@ export function CalqueEspace({
   const poignees = useMemo(() => {
     if (!espace || vue.mode === 'quatre' || actif) return []
     const r = resoudre(espace)
-    const sc = scene(espace, vue.mode, vue, cadreVue(bas))
+    if (!espace.objets.some((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))) return []
+    const sc = scene(espace, vue.mode, vue, cadreFigure(espace, bas))
     return espace.objets
       .filter((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))
       .map((o) => {
@@ -364,7 +431,7 @@ export function CalqueEspace({
   return (
     <>
       <div ref={fond} className="espace-fond" aria-hidden={false}>
-        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} bas={bas} />
+        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} bas={bas} instant={anime ? instant : undefined} allege={anime} />
       </div>
       {!actif && (
         <div
@@ -446,7 +513,7 @@ export function VuesEspace({ projection, page, visible = true }: { projection: P
 
 // ---------- panneau « 3D » ----------
 
-type Onglet = 'objets' | 'solides' | 'positions'
+type Onglet = 'objets' | 'solides' | 'positions' | 'surfaces'
 let dernierOnglet: Onglet = 'objets'
 
 /** Couleur d'un nouvel objet : points bleus, vecteurs rouges, droites gris foncé, plans chacun la sienne. */
@@ -458,15 +525,34 @@ function couleurPour(sorte: ObjetEspace['sorte'], objets: ObjetEspace[]): string
   return sorte === 'point' ? COULEURS_ESPACE.point : sorte === 'vecteur' ? COULEURS_ESPACE.vecteur : COULEURS_ESPACE.droite
 }
 
-function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp }: { annotations: MagasinAnnotations; cle: string; espace: Espace | null; quatrieme: boolean; exemple: string; idChamp: string }) {
+/** Noms pris sur la page : points (sommets compris), objets, surfaces et points posés sur elles. */
+function nomsPris(e: Espace, r: ReturnType<typeof resoudre>): string[] {
+  return [...r.points.keys(), ...e.objets.map((o) => o.nom), ...surfacesDe(e).flatMap((s) => [s.nom, ...(s.points ?? []).map((p) => p.nom)])]
+}
+
+/** Nouvelle surface tapée : sa teinte (la première libre), domaine [−3 ; 3] × [−3 ; 3], un curseur par paramètre. */
+function nouvelleSurface(lu: { nom: string; saisie: string; params: string[] }, deja: SurfaceEspace[]): SurfaceEspace {
+  const prises = deja.map((s) => s.teinte)
+  return {
+    id: `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
+    nom: lu.nom,
+    saisie: lu.saisie,
+    teinte: TEINTES.find((t) => !prises.includes(t)) ?? TEINTES[deja.length % TEINTES.length],
+    domaine: [...DOMAINE_DEFAUT] as [number, number, number, number],
+    ...(lu.params.length ? { params: Object.fromEntries(lu.params.map((p) => [p, nouveauParametre()])), animation: null } : {}),
+  }
+}
+
+function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp, angle = 'rad', apresSurface }: { annotations: MagasinAnnotations; cle: string; espace: Espace | null; quatrieme: boolean; exemple: string; idChamp: string; angle?: ModeAngle; apresSurface?: () => void }) {
   const [saisie, setSaisie] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
   const e = espace ?? nouvelEspace('')
   const r = resoudre(e)
+  const surfaces = surfacesDe(e)
   const ctx = {
     points: [...r.points.keys()],
     vecteurs: [...r.vecteurs.keys()],
-    pris: [...r.points.keys(), ...e.objets.map((o) => o.nom)],
+    pris: nomsPris(e, r),
     quatrieme,
     longueur: (a: string, b: string) => {
       const pa = r.points.get(a)
@@ -474,13 +560,29 @@ function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp }: {
       return pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z) : null
     },
   }
-  const apercu = saisie.trim() ? lireSaisie(saisie, ctx) : null
+  const apercu = saisie.trim() ? lireSaisieEspace(saisie, ctx, surfaces, angle) : null
   const placer = () => {
-    const lu = lireSaisie(saisie, ctx)
+    const lu = lireSaisieEspace(saisie, ctx, surfaces, angle)
     if (!lu.ok) return setErreur(lu.erreur)
     setErreur(null)
-    const id = `o${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
-    modifier(annotations, cle, (x) => ({ ...x, objets: [...x.objets, { id, nom: lu.nom, sorte: lu.sorte, def: lu.def, couleur: couleurPour(lu.sorte, x.objets) } as ObjetEspace] }))
+    if (lu.sorte === 'surface') {
+      modifier(annotations, cle, (x) => ({ ...x, surfaces: [...surfacesDe(x), nouvelleSurface(lu, surfacesDe(x))] }))
+      apresSurface?.()
+    } else if (lu.sorte === 'pointSurface') {
+      const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
+      modifier(annotations, cle, (x) => ({
+        ...x,
+        surfaces: surfacesDe(x).map((s) => {
+          if (s.nom !== lu.surface) return s
+          const [a, b, c, d] = s.domaine
+          return { ...s, points: [...(s.points ?? []), { id, nom: lu.nom, params: { x: { v: lu.x, min: a, max: b, pas: 0.1 }, y: { v: lu.y, min: c, max: d, pas: 0.1 } }, animation: null }] }
+        }),
+      }))
+      apresSurface?.()
+    } else {
+      const id = `o${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
+      modifier(annotations, cle, (x) => ({ ...x, objets: [...x.objets, { id, nom: lu.nom, sorte: lu.sorte, def: lu.def, couleur: couleurPour(lu.sorte, x.objets) } as ObjetEspace] }))
+    }
     setSaisie('')
   }
   return (
@@ -593,7 +695,11 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
     ['objets', 'Objets'],
     ['solides', 'Solides'],
     ['positions', 'Positions'],
+    // Surfaces z = f(x ; y) (08/12/2026) : à la fin des onglets.
+    ['surfaces', 'Surfaces'],
   ]
+  const angle: ModeAngle = page.angle === 'deg' ? 'deg' : 'rad'
+  const surfaces = surfacesDe(e)
   // Largeur : au plus 55 % de la SCÈNE (un pourcentage CSS se rapporterait à la petite colonne des outils, trop étroite).
   const ref = useRef<HTMLDivElement>(null)
   const [largeur, setLargeur] = useState<number | null>(null)
@@ -618,7 +724,7 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
       <div className="espace-contenu" role="tabpanel">
         {onglet === 'objets' && (
           <>
-            <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={idChamp} exemple={quatrieme ? 'A(2 ; 1 ; 3) · droite AB · plan ABC' : 'A(2 ; 1 ; 3) · d : A + k·u · x + y + z = 3'} />
+            <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={idChamp} angle={angle} apresSurface={() => setOnglet('surfaces')} exemple={quatrieme ? 'A(2 ; 1 ; 3) · droite AB · plan ABC' : 'A(2 ; 1 ; 3) · d : A + k·u · x + y + z = 3'} />
             {e.objets.length > 0 && (
               <ul className="traceur-liste espace-liste" aria-label="Objets placés">
                 {e.objets.map((o) => (
@@ -638,6 +744,21 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
         )}
         {onglet === 'solides' && <OngletSolides annotations={annotations} cle={cle} espace={e} quatrieme={quatrieme} idChamp={idChamp} />}
         {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} />}
+        {onglet === 'surfaces' && (
+          <OngletSurfaces
+            surfaces={surfaces}
+            angle={angle}
+            pris={nomsPris(e, r)}
+            nomPoint={nomPointLibre}
+            changer={(f) => modifier(annotations, cle, (x) => ({ ...x, surfaces: f(surfacesDe(x)) }))}
+            direct={(f) => {
+              // Curseurs (paramètres, k, x et y d'un point) : comme le traceur 2D, sans entrée d'annulation à chaque cran.
+              const avant = espaceDe(annotations.liste(cle))
+              if (avant) annotations.remplacer(cle, { ...avant, surfaces: f(surfacesDe(avant)) })
+            }}
+            champ={<ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-f`} angle={angle} exemple="z = x² − y² · P(1 ; 2) sur f" />}
+          />
+        )}
       </div>
     </div>
   )

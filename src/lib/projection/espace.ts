@@ -31,6 +31,9 @@ import { analyser, ErreurCalcul, evaluer } from './calculatrice'
 import type { Noeud } from './calculatrice'
 import { compilerXY } from './traceur'
 import { latexNombre } from './traceurEnrichi'
+import { dessinerSurfaces, echelleZ, estPremierDegre, fonctionSurface, lirePointSurface, lireSurface, MAILLAGE, NOMS_SURFACES, preparerSurfaces, surfacesDe } from './surfaces'
+import type { RenduSurfaces, SurfaceEspace, SurfacePreparee } from './surfaces'
+import type { ModeAngle } from './calculatrice'
 
 export type V = Point3D
 export type Coord = [number, number, number]
@@ -76,6 +79,9 @@ export interface Espace {
   lecture: boolean
   /** Cartes de positions relatives cachées (clé « id1|id2 ») : la classe cherche d'abord. */
   masquees?: string[]
+  /** Surfaces z = f(x ; y) (08/12/2026, `surfaces.ts`) — FACULTATIF : une page d'avant (sans ce champ) est relue et dessinée
+   * à l'identique. */
+  surfaces?: SurfaceEspace[]
 }
 
 export type { ModeVue, VueEspace } from './vueEspace'
@@ -596,6 +602,55 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
   }
 }
 
+export type LectureEspace =
+  | Lecture
+  | { ok: true; sorte: 'surface'; nom: string; saisie: string; params: string[]; latex: string }
+  | { ok: true; sorte: 'pointSurface'; nom: string; surface: string; x: number; y: number; latex: string }
+
+/**
+ * Saisie du champ de la page « Espace (3D) » avec les surfaces (08/12/2026) : « z = x² − y² », « f(x ; y) = sin(x)·cos(y) »,
+ * l'expression seule (« x² − y² »), « P(1 ; 2) sur f » ; tout le reste comme avant (`lireSaisie`). « z = x + y » (premier
+ * degré, sans paramètre) reste un PLAN, comme avant.
+ */
+export function lireSaisieEspace(saisie: string, ctx: ContexteSaisie, surfaces: SurfaceEspace[] = [], angle: ModeAngle = 'rad'): LectureEspace {
+  const s = saisie.replace(/[−–—]/g, '-').replace(/ /g, ' ').trim()
+  const connues = surfaces.map((x) => {
+    const f = fonctionSurface(x, angle, {})
+    return { nom: x.nom, domaine: x.domaine, valeur: (a: number, b: number) => (f ? f(a, b) : NaN) }
+  })
+  const pris = [...ctx.pris, ...surfaces.flatMap((x) => [x.nom, ...(x.points ?? []).map((p) => p.nom)])]
+  const pt = lirePointSurface(s, pris, connues, nomPointLibre)
+  if (pt) return pt.ok ? { ok: true, sorte: 'pointSurface', nom: pt.nom, surface: pt.surface, x: pt.x, y: pt.y, latex: pt.latex } : pt
+  const nomSurface = (nom: string | null): LectureEspace | string => {
+    if (nom && pris.includes(nom)) return { ok: false, erreur: `Le nom ${nom} est déjà pris.` }
+    return nom ?? nomLibre(pris, NOMS_SURFACES)
+  }
+  if (/^\s*[a-zA-Z]\s*\(\s*x\s*[;,]\s*y\s*\)\s*=/.test(s) || (/^\s*z\s*=/.test(s) && !/z/.test(s.replace(/^\s*z\s*=/, '')))) {
+    const lu = lireSurface(s, angle)
+    if (!lu.ok) return lu
+    // « z = x + y » sans paramètre : un plan, lu comme avant.
+    if (!(lu.nom === null && lu.params.length === 0 && estPremierDegre(lu.saisie, angle))) {
+      const nom = nomSurface(lu.nom)
+      if (typeof nom !== 'string') return nom
+      return { ok: true, sorte: 'surface', nom, saisie: lu.saisie, params: lu.params, latex: `${nom}(x\\,;y) = ${lu.latex}` }
+    }
+  }
+  const avant = lireSaisie(saisie, ctx)
+  if (avant.ok || s.includes('=') || s.includes(';')) {
+    // « P(1 ; 2) » sans « sur f » : deux coordonnées, une surface sur la page → on dit comment l'écrire.
+    if (!avant.ok && surfaces.length && /^[A-Z]'?\s*\([^();]*;[^();]*\)\s*$/.test(s)) return { ok: false, erreur: `Un point de l’espace a trois coordonnées. Sur une surface : ${s.replace(/\s*$/, '')} sur ${surfaces[0].nom}.` }
+    return avant
+  }
+  // Expression seule en x et y (« x² − y² ») : une surface.
+  const seule = lireSurface(s, angle, true)
+  if (seule.ok && (/x/.test(seule.saisie) || /y/.test(seule.saisie)) && !seule.params.some((p) => /[A-Z]/.test(p))) {
+    const nom = nomSurface(null)
+    if (typeof nom !== 'string') return nom
+    return { ok: true, sorte: 'surface', nom, saisie: seule.saisie, params: seule.params, latex: `${nom}(x\\,;y) = ${seule.latex}` }
+  }
+  return avant
+}
+
 // ---------- positions relatives ----------
 
 export type Position =
@@ -1019,20 +1074,25 @@ export function pointCache(s: Solide3D, p: V, obs: V): boolean {
 /** Morceaux visibles / cachés d'un segment [a, b] (solide convexe). */
 export function morceaux(s: Solide3D | null, a: V, b: V, obs: V): { a: V; b: V; cache: boolean }[] {
   if (!s) return [{ a, b, cache: false }]
+  return morceauxPar(a, b, (p) => pointCache(s, p, obs))
+}
+
+/** Morceaux visibles / cachés d'un segment [a, b] selon un test « caché » (solide, surfaces). */
+export function morceauxPar(a: V, b: V, estCache: (p: V) => boolean): { a: V; b: V; cache: boolean }[] {
   const N = 96
   const res: { a: V; b: V; cache: boolean }[] = []
   const at = (t: number) => additionner3D(a, multiplierScalaire3D(soustraire3D(b, a), t))
   let debut = 0
-  let etat = pointCache(s, at(0.5 / N), obs)
+  let etat = estCache(at(0.5 / N))
   for (let i = 1; i < N; i++) {
-    const e = pointCache(s, at((i + 0.5) / N), obs)
+    const e = estCache(at((i + 0.5) / N))
     if (e === etat) continue
     // Affinage du changement par bissection.
     let lo = (i - 0.5) / N
     let hi = (i + 0.5) / N
     for (let k = 0; k < 20; k++) {
       const mid = (lo + hi) / 2
-      if (pointCache(s, at(mid), obs) === etat) lo = mid
+      if (estCache(at(mid)) === etat) lo = mid
       else hi = mid
     }
     const t = (lo + hi) / 2
@@ -1095,7 +1155,9 @@ export function boite(lo: number, hi: number): Solide3D {
 
 export type P2 = [number, number]
 export type Primitive =
-  | { k: 'poly'; pts: P2[]; fill: string; opacite: number; stroke?: string; ep?: number; role: string }
+  | { k: 'poly'; pts: P2[]; fill: string; opacite: number; stroke?: string; ep?: number; role: string; filet?: number; opaciteTrait?: number }
+  /** Polyligne (courbe de coupe d'une surface) : un pointillé continu quand elle est cachée. */
+  | { k: 'ligne'; pts: P2[]; stroke: string; ep: number; cache?: boolean; role: string }
   | { k: 'seg'; a: P2; b: P2; stroke: string; ep: number; cache?: boolean; fleche?: boolean; role: string; tirets?: string }
   | { k: 'pt'; p: P2; couleur: string; r: number; cache?: boolean; role: string; nom?: string; anneau?: boolean }
   | {
@@ -1140,6 +1202,10 @@ export interface Scene {
   etapes: EtapeSection[]
   noms: Map<string, V>
   nature: string | null
+  /** Surfaces montrées, préparées (légendes, encarts de la colonne de droite). */
+  surfaces: SurfacePreparee[]
+  /** Échelle de l'axe des z (1 : repère orthonormé ; ½, ⅓… quand une surface est très haute pour son domaine). */
+  echelleZ: number
 }
 
 /**
@@ -1148,22 +1214,60 @@ export interface Scene {
  * droites (coupées à la boîte, parties cachées en pointillé), vecteurs, points (pointillés de lecture), intersections
  * surlignées. Mise à l'échelle INDÉPENDANTE de l'angle (sphère englobante) : rien ne saute pendant la rotation.
  */
-export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<VueEspace, 'theta' | 'phi' | 'zoom'>, cadre: Cadre, options: { etiquettes?: boolean } = {}): Scene {
+export function scene(
+  e: Espace,
+  mode: Exclude<ModeVue, 'quatre'>,
+  vue: Pick<VueEspace, 'theta' | 'phi' | 'zoom'>,
+  cadre: Cadre,
+  options: { etiquettes?: boolean; angle?: ModeAngle; maintenant?: number; maillage?: number } = {},
+): Scene {
   const r = resoudre(e)
-  const pr = projecteur(mode, vue.theta, vue.phi)
   const s = r.solide
   const L = longueurAxes(r)
   const lo = -1
   const hi = L + 0.5
+  // Surfaces z = f(x ; y) montrées (08/12/2026) : sans elles, rien ne change (page d'avant dessinée à l'identique).
+  const surfs = surfacesDe(e)
+  const preps = surfs.some((x) => !x.cache) ? preparerSurfaces(surfs, options.angle ?? 'rad', options.maintenant ?? Date.now(), options.maillage ?? MAILLAGE) : []
+  // Échelle de l'axe des z (surface très haute, pas de solide) : la projection de TOUTE la scène est celle de (x ; y ; sz·z) — axes,
+  // points, droites, plans restent cohérents (une tangente reste tangente). Direction de vue ramenée au repère : (ox ; oy ; oz / sz),
+  // qui sert aux faces vues, aux parties cachées et à la profondeur.
+  const sz = preps.length && !s ? echelleZ(preps) : 1
+  const pr0 = projecteur(mode, vue.theta, vue.phi)
+  const pr: Projecteur =
+    sz === 1
+      ? pr0
+      : (() => {
+          const o = { x: pr0.obs.x, y: pr0.obs.y, z: pr0.obs.z / sz }
+          return { proj: (p: V) => pr0.proj({ x: p.x, y: p.y, z: p.z * sz }), obs: multiplierScalaire3D(o, 1 / norme(o)) }
+        })()
+  const comps: (keyof V)[] = ['x', 'y', 'z']
+  // Axes avec des surfaces : des deux côtés de l'origine, assez longs pour le domaine et les hauteurs montrées.
+  const bornesAxes = preps.length
+    ? comps.map((c): [number, number] => [Math.min(0, Math.floor(Math.min(...preps.map((p) => p.bas[c])))), Math.max(1, Math.ceil(Math.max(...preps.map((p) => p.haut[c]))), e.objets.some((o) => o.sorte === 'point') || s ? L : 1)])
+    : null
   // Centre et rayon : la boîte du repère (si les axes sont montrés ou sans solide), sinon le solide et les objets.
   const pointsCadre: V[] = []
-  if (e.axes || !s) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
+  if (bornesAxes) {
+    if (e.axes)
+      bornesAxes.forEach(([a, b], i) => {
+        for (const t of [a, b]) {
+          const p = { x: 0, y: 0, z: 0 }
+          p[comps[i]] = t
+          pointsCadre.push(p)
+        }
+      })
+    for (const p of preps) for (const x of [p.bas.x, p.haut.x]) for (const y of [p.bas.y, p.haut.y]) for (const z of [p.bas.z, p.haut.z]) pointsCadre.push({ x, y, z })
+  } else if (e.axes || !s) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
   if (s) pointsCadre.push(...Object.values(s.sommets))
   for (const o of e.objets) if (o.sorte === 'point' && !o.cache && r.points.get(o.nom)) pointsCadre.push(r.points.get(o.nom)!)
-  const mn = { x: Math.min(...pointsCadre.map((p) => p.x)), y: Math.min(...pointsCadre.map((p) => p.y)), z: Math.min(...pointsCadre.map((p) => p.z)) }
-  const mx = { x: Math.max(...pointsCadre.map((p) => p.x)), y: Math.max(...pointsCadre.map((p) => p.y)), z: Math.max(...pointsCadre.map((p) => p.z)) }
-  const centre = multiplierScalaire3D(additionner3D(mn, mx), 0.5)
-  const rayon = Math.max(0.5, ...pointsCadre.map((p) => norme(soustraire3D(p, centre))))
+  // Sphère englobante dans le repère DESSINÉ (z multiplié par l'échelle des z).
+  const pc = sz === 1 ? pointsCadre : pointsCadre.map((p) => ({ x: p.x, y: p.y, z: p.z * sz }))
+  const mn = { x: Math.min(...pc.map((p) => p.x)), y: Math.min(...pc.map((p) => p.y)), z: Math.min(...pc.map((p) => p.z)) }
+  const mx = { x: Math.max(...pc.map((p) => p.x)), y: Math.max(...pc.map((p) => p.y)), z: Math.max(...pc.map((p) => p.z)) }
+  const centreDessin = multiplierScalaire3D(additionner3D(mn, mx), 0.5)
+  const rayon = Math.max(0.5, ...pc.map((p) => norme(soustraire3D(p, centreDessin))))
+  const centre = sz === 1 ? centreDessin : { x: centreDessin.x, y: centreDessin.y, z: centreDessin.z / sz }
   const k = ((0.46 * Math.min(cadre.w, cadre.h)) / rayon) * vue.zoom
   const [uc, vc] = pr.proj(centre)
   const ecran = (p: V): P2 => {
@@ -1172,13 +1276,53 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
   }
   const prims: Primitive[] = []
   const obs = pr.obs
+  // Surfaces : facettes (ordre du peintre) sous tout le reste ; axes, droites et points cachés par elles en pointillé.
+  const rendu: RenduSurfaces | null = preps.length ? dessinerSurfaces(preps, ecran, obs, { etiquettes: options.etiquettes }) : null
+  if (rendu) prims.push(...rendu.facettes)
   const coupe = (a: V, b: V, stroke: string, ep: number, role: string, fleche = false) => {
-    const m = morceaux(s, a, b, obs)
+    const m = rendu ? morceauxPar(a, b, (p) => (s ? pointCache(s, p, obs) : false) || rendu.cache(p)) : morceaux(s, a, b, obs)
     m.forEach((x, i) => prims.push({ k: 'seg', a: ecran(x.a), b: ecran(x.b), stroke, ep, cache: x.cache, role, fleche: fleche && i === m.length - 1 }))
   }
 
+  // Axes avec des surfaces : des deux côtés de l'origine, sans sol quadrillé (la surface le traverse), graduations « − ».
+  if (e.axes && bornesAxes) {
+    const o = ecran(v3([0, 0, 0]))
+    // Nombres des graduations : jamais l'un sur l'autre (près de l'origine, les trois axes se croisent).
+    const nombres: P2[] = []
+    comps.forEach((c, ia) => {
+      const nom = c
+      const [a, b] = bornesAxes[ia]
+      const fin = { x: 0, y: 0, z: 0 }
+      fin[c] = b + 0.6
+      const deb = { x: 0, y: 0, z: 0 }
+      deb[c] = a - 0.4
+      coupe(deb, fin, '#33434f', 2.5, `axe-${nom}`, true)
+      const et = { x: 0, y: 0, z: 0 }
+      et[c] = b + 1
+      const pe = ecran(et)
+      if (Math.hypot(pe[0] - o[0], pe[1] - o[1]) > 20) prims.push({ k: 'txt', p: pe, texte: nom, couleur: '#182430', taille: 30, italique: true, ancre: 'middle', role: `nom-axe-${nom}` })
+      // Pas des graduations selon la longueur DESSINÉE de l'axe (axe des z réduit : moins de graduations).
+      const ech = c === 'z' ? sz : 1
+      const dessin = (b - a) * ech
+      const base = dessin > 16 ? 5 : dessin > 9 ? 2 : 1
+      const pas = [1, 2, 5, 10, 20, 50, 100].find((x) => x >= base / ech - 1e-9) ?? 100
+      for (let i = Math.ceil(a / pas) * pas; i <= b; i += pas) {
+        if (i === 0) continue
+        const g = { x: 0, y: 0, z: 0 }
+        g[c] = i
+        const pg = ecran(g)
+        if (Math.hypot(pg[0] - o[0], pg[1] - o[1]) < 8) continue
+        prims.push({ k: 'pt', p: pg, couleur: '#33434f', r: 2.5, role: 'graduation' })
+        const pn: P2 = [pg[0] + (c === 'z' ? -16 : 0), pg[1] + (c === 'z' ? 5 : 22)]
+        if (nombres.some((q) => Math.abs(q[0] - pn[0]) < 22 && Math.abs(q[1] - pn[1]) < 15)) continue
+        nombres.push(pn)
+        prims.push({ k: 'txt', p: pn, texte: String(i).replace('-', '−'), couleur: '#6b7a86', taille: 15, ancre: 'middle', role: 'nombre' })
+      }
+    })
+  }
+
   // Axes et sol quadrillé.
-  if (e.axes) {
+  if (e.axes && !bornesAxes) {
     for (let i = 0; i <= L; i++) {
       prims.push({ k: 'seg', a: ecran(v3([i, 0, 0])), b: ecran(v3([i, L, 0])), stroke: '#c9d3da', ep: 1, role: 'sol' })
       prims.push({ k: 'seg', a: ecran(v3([0, i, 0])), b: ecran(v3([L, i, 0])), stroke: '#c9d3da', ep: 1, role: 'sol' })
@@ -1327,6 +1471,9 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
     } else if (c.position.sorte === 'secants-point') prims.push({ k: 'pt', p: ecran(c.position.point), couleur: COULEURS_ESPACE.intersection, r: 7, anneau: true, role: 'intersection-point' })
   }
 
+  // Surfaces : plans et courbes de coupe, lignes de niveau, plans tangents, points posés sur elles.
+  if (rendu) prims.push(...rendu.dessus)
+
   // Points posés (pointillés de lecture des coordonnées).
   const centreS = s ? multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length) : null
   for (const o of e.objets) {
@@ -1342,7 +1489,7 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
       tir(sol, { x: p.x, y: 0, z: 0 })
       tir(sol, { x: 0, y: p.y, z: 0 })
     }
-    const cache = s ? pointCache(s, p, obs) : false
+    const cache = (s ? pointCache(s, p, obs) : false) || (rendu ? rendu.cache(p) : false)
     const surSolide = r.surArete.has(o.nom) || ('milieu' in o.def && s && s.sommets[o.def.milieu[0]] && s.sommets[o.def.milieu[1]])
     const couleur = surSolide ? COULEURS_ESPACE.section : o.couleur
     prims.push({ k: 'pt', p: ecran(p), couleur, r: 7, cache, role: `point-${o.nom}`, nom: o.nom })
@@ -1370,7 +1517,7 @@ export function scene(e: Espace, mode: Exclude<ModeVue, 'quatre'>, vue: Pick<Vue
       finales.push(copie)
     }
   }
-  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature }
+  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature, surfaces: preps, echelleZ: sz }
 }
 
 // ---------- placement des étiquettes (points, droite d'intersection) ----------
@@ -1426,7 +1573,7 @@ export function placerEtiquettes(prims: Primitive[], cadre: Cadre): Primitive[] 
   const segs: { a: P2; b: P2; m: number; poids: number }[] = []
   const boites: Boite[] = []
   for (const p of prims) {
-    if (p.k === 'seg') segs.push({ a: p.a, b: p.b, m: p.ep / 2 + 3, poids: p.role === 'sol' ? 1 : p.role === 'lecture' || p.role === 'appui' ? 25 : 100 })
+    if (p.k === 'seg') segs.push({ a: p.a, b: p.b, m: p.ep / 2 + 3, poids: p.role === 'sol' || p.role.startsWith('filet-') ? 1 : p.role === 'lecture' || p.role === 'appui' ? 25 : 100 })
     else if (p.k === 'poly' && p.ep) p.pts.forEach((q, i) => segs.push({ a: q, b: p.pts[(i + 1) % p.pts.length], m: 2, poids: 15 }))
     else if (p.k === 'pt') boites.push(gonfler([p.p[0], p.p[1], p.p[0], p.p[1]], p.r + (p.anneau ? 8 : 0) + 2))
     else if (p.k === 'txt' && !p.de && !p.long) boites.push(boiteTexte(p))

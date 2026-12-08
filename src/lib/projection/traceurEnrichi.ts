@@ -87,6 +87,10 @@ export const COULEURS_LIAISONS: Record<Liaison['sorte'], string> = { vecteur: '#
 
 // ---------- paramètres ----------
 
+/** Ce qui porte des paramètres animés : une courbe, et aussi (08/12/2026) une surface z = f(x ; y), sa coupe (k) et ses
+ * points (x, y) du traceur 3D — mêmes curseurs, mêmes animations (`surfaces.ts`). */
+export type AvecParametres = Pick<Courbe, 'id' | 'params' | 'animation' | 'sorte' | 'trace' | 'traces'>
+
 export const PARAMETRE_DEFAUT: Parametre = { v: 1, min: -5, max: 5, pas: 0.5 }
 /** Durée d'un aller-retour de l'animation (ms). */
 export const PERIODE_ANIMATION = 6000
@@ -116,25 +120,25 @@ export function debutAnimation(p: Parametre, maintenant: number): number {
 
 /** Paramètre t d'une courbe paramétrée : il AVANCE (dent de scie, de la borne de départ à l'autre, puis recommence) pour que
  * le point M(t) laisse sa trace ; les autres paramètres font l'aller-retour. */
-const avanceSeul = (c: Courbe, nom: string) => c.sorte === 'parametree' && nom === 't'
+const avanceSeul = (c: AvecParametres, nom: string) => c.sorte === 'parametree' && nom === 't'
 
-export function valeurAnimeeDe(c: Courbe, nom: string, p: Parametre, debut: number, maintenant: number): number {
+export function valeurAnimeeDe(c: AvecParametres, nom: string, p: Parametre, debut: number, maintenant: number): number {
   if (!avanceSeul(c, nom)) return valeurAnimee(p, debut, maintenant)
   const phase = ((((maintenant - debut) % PERIODE_ANIMATION) + PERIODE_ANIMATION) % PERIODE_ANIMATION) / PERIODE_ANIMATION
   return p.min + (p.max - p.min) * phase
 }
 
-export function debutAnimationDe(c: Courbe, nom: string, p: Parametre, maintenant: number): number {
+export function debutAnimationDe(c: AvecParametres, nom: string, p: Parametre, maintenant: number): number {
   if (!avanceSeul(c, nom)) return debutAnimation(p, maintenant)
   // Depuis la fin : on repart du début (le point refait tout le chemin).
   const t = p.max > p.min ? (p.v - p.min) / (p.max - p.min) : 0
   return maintenant - (t >= 0.999 ? 0 : Math.max(0, t)) * PERIODE_ANIMATION
 }
 
-export const estAnimee = (c: Courbe) => !!c.animation && !!c.params?.[c.animation.nom]
+export const estAnimee = (c: AvecParametres) => !!c.animation && !!c.params?.[c.animation.nom]
 
 /** Valeurs des paramètres d'une courbe à l'instant `maintenant` (animation comprise) ; undefined sans paramètre. */
-export function valeursCourbe(c: Courbe, maintenant = Date.now()): Record<string, number> | undefined {
+export function valeursCourbe(c: AvecParametres, maintenant = Date.now()): Record<string, number> | undefined {
   if (!c.params || Object.keys(c.params).length === 0) return undefined
   const res: Record<string, number> = {}
   for (const [k, p] of Object.entries(c.params)) res[k] = c.animation?.nom === k ? valeurAnimeeDe(c, k, p, c.animation.debut, maintenant) : p.v
@@ -228,7 +232,7 @@ function cleValeurs(v: Record<string, number>) {
     .join(',')
 }
 
-function noterPassage(c: Courbe, valeurs: Record<string, number>) {
+function noterPassage(c: AvecParametres, valeurs: Record<string, number>) {
   if (!c.animation || !c.params || avanceSeul(c, c.animation.nom)) return
   const p = c.params[c.animation.nom]
   const v = { ...valeurs, [c.animation.nom]: surCran(valeurs[c.animation.nom], p) }
@@ -245,7 +249,7 @@ export function prendrePassages(id: string): Record<string, number>[] {
 }
 
 /** Ajoute des valeurs aux traces d'une courbe (sans doublon, 80 au plus). */
-export function avecTraces(c: Courbe, ajout: Record<string, number>[]): Record<string, number>[] {
+export function avecTraces(c: AvecParametres, ajout: Record<string, number>[]): Record<string, number>[] {
   const m = new Map((c.traces ?? []).map((v) => [cleValeurs(v), v]))
   for (const v of ajout) m.set(cleValeurs(v), v)
   return [...m.values()].slice(-80)
@@ -253,7 +257,7 @@ export function avecTraces(c: Courbe, ajout: Record<string, number>[]): Record<s
 
 /** Animation arrêtée : la lettre animée garde la valeur atteinte (posée sur un cran) ; `passages` = la famille parcourue à
  * garder si « Laisser une trace » est coché. Sans animation, la courbe est rendue telle quelle. */
-export function arreterAnimation(c: Courbe, maintenant = Date.now(), passages: Record<string, number>[] = []): Courbe {
+export function arreterAnimation<C extends AvecParametres>(c: C, maintenant = Date.now(), passages: Record<string, number>[] = []): C {
   if (!c.animation || !c.params?.[c.animation.nom]) return c
   const p = c.params[c.animation.nom]
   const v = surCran(valeurAnimeeDe(c, c.animation.nom, p, c.animation.debut, maintenant), p)
@@ -261,7 +265,7 @@ export function arreterAnimation(c: Courbe, maintenant = Date.now(), passages: R
 }
 
 /** ▶ / ⏸ d'une lettre : arrête l'animation en cours (quelle qu'elle soit), puis lance celle de `nom` si elle ne tournait pas. */
-export function basculerAnimation(c: Courbe, nom: string, maintenant = Date.now(), passages: Record<string, number>[] = []): Courbe {
+export function basculerAnimation<C extends AvecParametres>(c: C, nom: string, maintenant = Date.now(), passages: Record<string, number>[] = []): C {
   const enCours = c.animation?.nom === nom
   const arretee = arreterAnimation(c, maintenant, passages)
   if (enCours || !arretee.params?.[nom]) return arretee

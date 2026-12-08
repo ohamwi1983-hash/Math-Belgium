@@ -1017,6 +1017,58 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   barre en 870 × 400 ; aucune étiquette de point sur une droite / un vecteur ni sur une autre étiquette (cube + A′ + d + u + I,
   J, K, quadrilatères tournés comparés par SAT), A′ près de son point ; deux « droite d’intersection » (π₁ ∩ π₂, π₂ ∩ π₃) sans
   chevauchement, parallèles à leur droite et à moins de 75 px, la carte cachée cache son étiquette.
+  **Surfaces z = f(x ; y) (08/12/2026)** (demande du professeur, construit directement ; `lib/projection/surfaces.ts` PUR,
+  `components/projection/SurfacesEspace.tsx`). **Données** : champ FACULTATIF `Espace.surfaces` (`SurfaceEspace` : `nom` f, g…,
+  `saisie` en x et y, `teinte` vif / feu / vert / violet, `domaine` [xmin, xmax, ymin, ymax] (défaut [−3 ; 3]²), `cache`,
+  `params` + `animation` comme une courbe, `coupe` `{axe x | y | z, params.k, animation}`, `niveaux`, `points` `{nom, params.x,
+  params.y, animation, tangent}`), toujours lu par `surfacesDe` (lecture tolérante : donnée abîmée ignorée) — une page SANS
+  surface est relue et dessinée À L'IDENTIQUE (toute la nouveauté de `scene()` est gardée par « surfaces montrées » ; contrôlé
+  contre la version d'avant : 100 scènes égales). **Saisie** : même champ (« Objets » et onglet « Surfaces », `lireSaisieEspace`
+  autour de `lireSaisie`, inchangé) : « z = x² − y² », « f(x ; y) = sin(x)·cos(y) », « f(x,y) = … », l'expression seule
+  (« x² − y² »), « P(1 ; 2) sur f » ; « z = x + y » (premier degré SANS paramètre) reste un PLAN comme avant (refusé en 4e) ;
+  toute autre lettre que x, y = paramètre ; mode des angles de la page ; message clair, saisie gardée. Placer une surface
+  ouvre l'onglet « Surfaces » (À LA FIN des onglets : Objets, Solides, Positions, Surfaces) : carte par surface (pastille du
+  dégradé, KaTeX, œil, × qui retire aussi coupe et points), domaine en deux champs (« −3 ; 3 », `lireIntervalle`), curseurs
+  des paramètres, « Couper par » aucune / x = k / y = k / z = k + curseur k, « Lignes de niveau », points (curseurs x et y,
+  « z = f(1 ; 2) = −3 », case « Plan tangent en P » et son équation), « + Point sur f ». **Curseurs** : `LigneParametre` et
+  `useTicAnimation` de `TraceurEnrichi.tsx` RÉUTILISÉS (exportés ; fonctions d'animation de `traceurEnrichi.ts` rendues
+  génériques, `AvecParametres` = id, params, animation…) : la surface, sa coupe (k) et ses points (x, y) sont des objets à
+  paramètres, animables ▶ (deux écrans : même valeur au même instant) ; comme au 2D, un cran de curseur n'ajoute pas
+  d'entrée d'annulation (le reste : `modifier` → Ctrl+Z). **Dessin** (`preparerSurfaces` indépendant de la vue, puis
+  `dessinerSurfaces`) : maillage 40 × 40 (24 × 24 pendant une animation, jusqu'à 60 au zoom ; `data-maillage` sur le SVG),
+  cases coloriées selon la hauteur en 24 BANDES (chaque case raide découpée le long des lignes de niveau des bandes : jamais de
+  dents de scie), ombre légère selon la pente, dessous plus sombre ; ordre du peintre par profondeur HORIZONTALE (exact pour un
+  graphe ; le centre 3D se trompait sur les pentes plus raides que le regard) ; filet ≈ 10 lignes par direction dessiné
+  par-dessus, parties vues seulement ; trous où f n'est pas définie, saute ou explose (percentiles 2–98 %, `facette` → null,
+  jamais de facette géante). Index d'occlusion à l'écran (profondeur interpolée par triangle) : axes, droites et points cachés
+  par une surface en pointillé, comme derrière un solide (`morceauxPar`, `morceaux` inchangé). Avec des surfaces : axes des deux
+  côtés de l'origine, sans sol quadrillé, graduations « − » (pas selon la longueur dessinée, nombres jamais l'un sur l'autre).
+  **Axe des z réduit** (`echelleZ`) : quand la hauteur dépasse 1,2 × le domaine (selle sur [−3 ; 3]² : z de −9 à 9), échelle
+  ronde ½, ⅓, ¼, ⅕, 1/10 ou 1/20 appliquée à la PROJECTION de toute la scène (repère non orthonormé comme ex / ey du 2D ; vue
+  ramenée au repère par (ox ; oy ; oz / sz) pour faces vues, parties cachées et profondeur ; une tangente reste tangente),
+  jamais avec un solide ; écrite dans la légende (« axe des z réduit : échelle 1/3 »). Surface à paramètres : cadrage et
+  échelle sur les hauteurs atteintes aussi aux bornes des curseurs — rien ne saute pendant l'animation (prix : figure plus
+  plate pour un petit a). **Coupes** : courbe épaisse rouge SUR la surface (partie cachée en pointillé continu, primitive
+  `ligne`), plan de coupe translucide ; x = k / y = k : équation « z = f(k ; y) » avec k remplacé, polynôme (degré ≤ 4)
+  simplifié et coefficients exacts quand c'en est un (« z = −y² + 1 »), sinon l'expression substituée (« z = sin(1)·cos(y) ») ;
+  z = k : « ligne de niveau f(x ; y) = k », marching squares (grille 160², segments reliés par `chainer`). Lignes de niveau :
+  niveaux ronds réguliers (`niveauxReguliers`), parties vues. **Point** : z lu exact (`reconnaitre`) sinon ≈ au centième ;
+  plan tangent par différences centrées, refusé si f n'y est pas dérivable (pointe), coefficients aimantés (fraction de
+  dénominateur ≤ 12), « z = 2x − 4y + 3 » ou « z ≈ … » ; petit carré translucide (côté borné quand le plan est très penché).
+  **Colonne de droite** (vue simple, `partagerCadre` : la figure se décale à gauche ; `cadreFigure` sert aussi aux poignées) :
+  encart(s) « à plat » de la coupe en haut (repère orthonormé pour une ligne de niveau ; la courbe ENTIÈRE pour x = k / y = k,
+  valeurs extrêmes écrites), points lus (« P(1 ; 2 ; −3) », plan tangent), légendes en bas (dégradé, z min / z max, « coupée »,
+  échelle) — titres et équations en KaTeX posés sur la scène (`ColonneSurfacesHtml`, nets à l'export). **Export** : même scène ;
+  notes du PowerPoint : expression et domaine, coupe et équation, niveaux, points et plans tangents (vrai « − »). **Palette
+  compacte** (hauteur ≤ 460 px : téléphone paysage, 870 × 400) : les quatre onglets en une rangée au-dessus du contenu (il
+  défile seul), cibles 44 px. Vérifications (08/12/2026) : `scripts/verif-projection/purs-surfaces.test.ts` (14 tests purs :
+  saisies justes / illisibles / paramètres / point « sur f », maillage et trous (1/(x² + y²), √(1 − x² − y²)), échelle des z,
+  coupes x = k, y = k exactes, ligne de niveau x² + y² = 4 ≈ cercle de rayon 2, P(1 ; 2) de la selle : z = −3 et plan
+  z = 2x − 4y + 3, animation partagée, scène, cohabitation, conservation) et `verif-surfaces-3d.mjs` (59 vérifications, dsf 2 :
+  saisie, rotation, vues, coupe x = k puis y = 1 + encart, curseur k au clavier, lignes de niveau, point + plan tangent, Ctrl+Z,
+  œil, ×, deuxième surface animée (maillage allégé), rechargement, PowerPoint (notes) / PDF, 870 × 400 sombre, téléphone 844 × 390
+  au doigt, deux écrans (animation et coupe au tableau), 0 erreur console) ; `verif-traceur-3d.mjs` compte maintenant quatre
+  onglets (81 vérifications).
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre
