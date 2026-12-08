@@ -1,14 +1,15 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
+import { decouper } from '../../lib/projection/calculatrice'
 import type { Courbe, ElementAnnotation, PageBlanche, VueRepere } from '../../lib/projection/annotations'
 import { estFonction, lireCourbeElement } from '../../lib/projection/equations'
 import { balayeA, CONSTRUCTIONS, debutAnimationLieu, positionM, supportDe, uDepuisCurseur } from '../../lib/projection/lieux'
 import type { Construction, Lieu, Support } from '../../lib/projection/lieux'
-import { COULEUR_EQUATION, COULEUR_FAUX, COULEUR_M, COULEUR_TRACE, etatLieu, lectureSuite, limiteDe, termesSuite, toileImpossible } from '../../lib/projection/lieuxPeinture'
-import { abscissesTable, cadrageValeurs, jugerImage, latexImage, latexTerme, N_MAX, normaliserSuite, toile, vueSuite } from '../../lib/projection/suites'
-import type { Suite, TableValeurs } from '../../lib/projection/suites'
+import { COULEUR_EQUATION, COULEUR_FAUX, COULEUR_M, COULEUR_TRACE, etatLieu, etatSuites, lectureSuite, limiteDe, termesSuite, toileImpossible } from '../../lib/projection/lieuxPeinture'
+import { abscissesTable, cadrageValeurs, couleurLibreSuite, decalagesPoints, formeSuite, jugerImage, latexImage, latexTerme, N_MAX, nomLibre, nomSuite, normaliserSuite, tableauTermes, toile, valeurTerme, vueSuite, vueSuites } from '../../lib/projection/suites'
+import type { FormeSuite, LectureSuite, NomSuite, Suite, TableValeurs } from '../../lib/projection/suites'
 import { depuisPxX, depuisPxY, lireFonction, versPxX, versPxY } from '../../lib/projection/traceur'
 import { fonctionCourbe } from '../../lib/projection/traceurEnrichi'
 import { ecranVersRepere, repereVue, vueDe } from '../../lib/projection/vue'
@@ -385,13 +386,75 @@ export function OngletLieu({ annotations, page }: { annotations: MagasinAnnotati
 
 // ---------- onglet Suite ----------
 
+/** Cadrage d'une page de suites (« Cadrer la vue », ajout, retrait, toile) : la suite seule comme avant, plusieurs en points ou la toile. */
+function cadrageSuites(liste: Suite[], page: PageBlanche): VueRepere | null {
+  const vis = liste.length >= 2 ? liste.filter((s) => !s.cachee) : liste
+  const lues = vis.flatMap((s) => {
+    const l = lectureSuite(s, page)
+    return l.ok ? [{ s, l }] : []
+  })
+  if (!lues.length) return null
+  const toile = liste.length >= 2 ? lues.find(({ s, l }) => s.toile && !toileImpossible(l)) : null
+  if (liste.length < 2 || toile) {
+    const { s, l } = toile ?? lues[0]
+    const vue = toile ? 'deux' : toileImpossible(l) ? 'points' : s.vue
+    return vueSuite(termesSuite(s, l), vue, limiteDe(s, l)?.valeur ?? null, Math.max(5, s.n))
+  }
+  return vueSuites(
+    lues.map(({ s, l }) => termesSuite(s, l)),
+    lues.map(({ s, l }) => limiteDe(s, l)?.valeur ?? null),
+    Math.max(5, ...lues.map(({ s }) => s.n)),
+  )
+}
+
+/** La case montre-t-elle une forme explicite (« vₙ = ») plutôt qu'une récurrence (« vₙ₊₁ = » et v₀) ? */
+function formeExplicite(saisie: string, nom: NomSuite): boolean {
+  const { texte, explicite } = normaliserSuite(saisie, nom)
+  if (explicite !== null) return explicite
+  try {
+    const lettres = decouper(texte, { variable: true, parametres: true }).flatMap((j) => (j.t === 'param' ? [j.v] : []))
+    return !lettres.includes(nom) && lettres.includes('n')
+  } catch {
+    return !texte.includes(nom) && /n/.test(texte)
+  }
+}
+
+/**
+ * Onglet Suite : une suite seule = le panneau d'avant (+ « Ajouter une suite ») ; plusieurs (demande du professeur, 08/12/2026,
+ * jusqu'à quatre : u, v, w, t) = liste des suites (forme, relation, Modifier, œil, ×), « Terme suivant » pour toutes, tableau
+ * des termes côte à côte et réglages de la suite choisie (son terme suivant, sa limite, sa toile).
+ */
 export function OngletSuite({ annotations, page, projection }: { annotations: MagasinAnnotations; page: PageBlanche; projection: Projection }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
-  const suite = elements.find(estGenre('suite'))
+  const suites = elements.filter(estGenre('suite'))
+  const cadrer = (liste: Suite[]) => {
+    const vue = cadrageSuites(liste, page)
+    if (vue) projection.majPage({ vue })
+  }
+  /** Nouvelle suite (u, v, w ou t) : couleur et forme libres, au même rang que les autres. */
+  const ajouter = (nom: NomSuite, saisie: string, u0: string): string | null => {
+    const brouillon: Suite = { genre: 'suite', id: nouvelId(), nom, saisie: saisie.trim(), u0: u0.trim(), vue: 'deux', n: Math.max(0, ...suites.map((s) => s.n)), limite: false, couleur: couleurLibreSuite(suites), toile: false }
+    const l = lectureSuite(brouillon, page)
+    if (!l.ok) return l.erreur
+    const s: Suite = { ...brouillon, vue: toileImpossible(l) ? 'points' : 'deux' }
+    annotations.ajouter(cle, s)
+    cadrer([...suites, s])
+    return null
+  }
+  if (suites.length >= 2) return <PlusieursSuites key={cle} annotations={annotations} page={page} cle={cle} suites={suites} cadrer={cadrer} ajouter={ajouter} />
+  return <SuiteSeule key={cle} annotations={annotations} page={page} cle={cle} suite={suites[0]} cadrer={cadrer} ajouter={ajouter} />
+}
+
+type PropsSuites = { annotations: MagasinAnnotations; page: PageBlanche; cle: string; cadrer: (liste: Suite[]) => void; ajouter: (nom: NomSuite, saisie: string, u0: string) => string | null }
+
+/** Une seule suite : le panneau d'avant, à l'identique, et en bas « Ajouter une suite » (pour comparer). */
+function SuiteSeule({ annotations, page, cle, suite, cadrer, ajouter }: PropsSuites & { suite: Suite | undefined }) {
+  const nom = suite ? nomSuite(suite) : 'u'
   const [saisie, setSaisie] = useState(suite?.saisie ?? '0,7u + 3')
   const [u0, setU0] = useState(suite?.u0 ?? '2')
   const [erreur, setErreur] = useState<string | null>(null)
+  const [ajout, setAjout] = useState(false)
   const id = useId()
   useEffect(() => {
     if (suite) {
@@ -399,22 +462,16 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
       setU0(suite.u0)
     }
   }, [suite?.saisie, suite?.u0]) // eslint-disable-line react-hooks/exhaustive-deps
-  const explicite = normaliserSuite(saisie).explicite === true || (!/u/.test(normaliserSuite(saisie).texte) && /n/.test(saisie))
-  const cadrer = (s: Suite) => {
-    const l = lectureSuite(s, page)
-    if (!l.ok) return
-    const vue = toileImpossible(l) ? 'points' : s.vue
-    projection.majPage({ vue: vueSuite(termesSuite(s, l), vue, limiteDe(s, l)?.valeur ?? null, Math.max(5, s.n)) })
-  }
+  const explicite = formeExplicite(saisie, nom)
   const valider = () => {
-    const brouillon: Suite = { genre: 'suite', id: suite?.id ?? nouvelId(), saisie: saisie.trim(), u0: u0.trim(), vue: suite?.vue ?? 'deux', n: suite?.n ?? 0, limite: suite?.limite ?? false, couleur: suite?.couleur ?? COULEUR_M }
+    const brouillon: Suite = { ...(suite ?? {}), genre: 'suite', id: suite?.id ?? nouvelId(), saisie: saisie.trim(), u0: u0.trim(), vue: suite?.vue ?? 'deux', n: suite?.n ?? 0, limite: suite?.limite ?? false, couleur: suite?.couleur ?? COULEUR_M }
     const l = lectureSuite(brouillon, page)
     if (!l.ok) return setErreur(l.erreur)
     setErreur(null)
     if (!suite) {
       const s = { ...brouillon, vue: toileImpossible(l) ? ('points' as const) : brouillon.vue }
       annotations.ajouter(cle, s)
-      cadrer(s)
+      cadrer([s])
     } else if (brouillon.saisie !== suite.saisie || brouillon.u0 !== suite.u0) {
       annotations.noterModif(cle, suite)
       annotations.remplacer(cle, brouillon)
@@ -429,8 +486,8 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
       }}
     >
       <div className="traceur-champ">
-        <label htmlFor={id} data-tex={explicite ? 'u_n =' : 'u_{n+1} ='}>
-          <MathInline tex={explicite ? 'u_n =' : 'u_{n+1} ='} />
+        <label htmlFor={id} data-tex={explicite ? `${nom}_n =` : `${nom}_{n+1} =`}>
+          <MathInline tex={explicite ? `${nom}_n =` : `${nom}_{n+1} =`} />
         </label>
         <input
           id={id}
@@ -452,7 +509,7 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
       {!explicite && (
         <div className="traceur-champ">
           <label htmlFor={`${id}-u0`}>
-            <MathInline tex="u_0 =" />
+            <MathInline tex={`${nom}_0 =`} />
           </label>
           <input
             id={`${id}-u0`}
@@ -497,6 +554,7 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
   const sansToile = l.ok && toileImpossible(l)
   const lim = l.ok ? limiteDe(suite, l) : null
   const t = l.ok ? termesSuite(suite, l) : []
+  const libre = nomLibre([suite])
   return (
     <div className="traceur-bloc onglet-suite">
       {champs}
@@ -517,10 +575,14 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
           if (sansToile && v !== 'points') return
           const n = { ...suite, vue: v }
           maj(n)
-          cadrer(n)
+          cadrer([n])
         }}
       />
-      {sansToile && <p className="traceur-aide">La toile se trace pour une relation <MathInline tex="u_{n+1} = f(u_n)" /> seulement.</p>}
+      {sansToile && (
+        <p className="traceur-aide">
+          La toile se trace pour une relation <MathInline tex={`${nom}_{n+1} = f(${nom}_n)`} /> seulement.
+        </p>
+      )}
       <div className="lieu-ligne">
         <button type="button" className="projection-duree suite-suivant" disabled={!l.ok || suite.n >= N_MAX} onClick={() => maj({ ...suite, n: suite.n + 1 })}>
           Terme suivant
@@ -537,8 +599,8 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
       <p className="params-titre">Termes calculés</p>
       <div className="suite-termes" aria-live="polite">
         {t.slice(0, suite.n + 1).map((v, k) => (
-          <span key={k} className="suite-terme" data-tex={latexTerme(k, v)}>
-            <MathInline tex={latexTerme(k, v)} />
+          <span key={k} className="suite-terme" data-tex={latexTerme(k, v, nom)}>
+            <MathInline tex={latexTerme(k, v, nom)} />
           </span>
         ))}
       </div>
@@ -547,11 +609,347 @@ export function OngletSuite({ annotations, page, projection }: { annotations: Ma
         <button type="button" className="projection-duree" onClick={() => maj({ ...suite, n: 0 })} disabled={suite.n === 0}>
           Recommencer
         </button>
-        <button type="button" className="projection-duree" onClick={() => cadrer(suite)}>
+        <button type="button" className="projection-duree" onClick={() => cadrer([suite])}>
           Cadrer la vue
         </button>
         <button type="button" className="projection-duree lieu-retirer" onClick={() => annotations.retirer(cle, suite.id)}>
           <Pictogramme nom="fermer" taille={16} /> Retirer
+        </button>
+      </div>
+      {libre &&
+        (ajout ? (
+          <FormulaireSuite nom={libre} couleur={couleurLibreSuite([suite])} depart={{ saisie: '', u0: '' }} valider={(s, u) => ajouter(libre, s, u)} fermer={() => setAjout(false)} />
+        ) : (
+          <button type="button" className="projection-duree suite-ajouter" onClick={() => setAjout(true)} title="Une autre suite sur le même repère, pour comparer">
+            <Pictogramme nom="plus" taille={16} /> Ajouter une suite
+          </button>
+        ))}
+    </div>
+  )
+}
+
+/**
+ * Case d'une suite nouvelle (« Tracer ») ou modifiée (« Modifier », même couleur, mêmes réglages) : relation et premier terme
+ * tapés librement (jamais bloqués), message clair si illisible, Entrée valide, Échap ou « Annuler » referme.
+ */
+function FormulaireSuite({ nom, couleur, depart, modifier = false, valider, fermer }: { nom: NomSuite; couleur: string; depart: { saisie: string; u0: string }; modifier?: boolean; valider: (saisie: string, u0: string) => string | null; fermer: () => void }) {
+  const [saisie, setSaisie] = useState(depart.saisie)
+  const [u0, setU0] = useState(depart.u0)
+  const [erreur, setErreur] = useState<string | null>(null)
+  const id = useId()
+  const champ = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const el = champ.current
+    if (!el) return
+    el.focus()
+    el.setSelectionRange(el.value.length, el.value.length)
+  }, [])
+  const explicite = formeExplicite(saisie, nom)
+  const echap = (ev: React.KeyboardEvent) => {
+    if (ev.key !== 'Escape') return
+    ev.preventDefault()
+    ev.stopPropagation()
+    fermer()
+  }
+  return (
+    <form
+      className="suite-champs suite-formulaire"
+      style={{ ['--c' as string]: couleur }}
+      onKeyDown={echap}
+      onSubmit={(ev) => {
+        ev.preventDefault()
+        const e = valider(saisie, u0)
+        setErreur(e)
+        if (!e) fermer()
+      }}
+    >
+      <p className="traceur-edition" id={`${id}-quoi`}>
+        <span>
+          {modifier ? 'Modifier la suite' : 'Nouvelle suite'} <MathInline tex={nom} /> : Entrée {modifier ? 'remplace' : 'trace'}, Échap annule.
+        </span>
+        <button type="button" className="projection-duree traceur-edition-annuler" onClick={fermer}>
+          Annuler
+        </button>
+      </p>
+      <div className="traceur-champ">
+        <label htmlFor={id} data-tex={explicite ? `${nom}_n =` : `${nom}_{n+1} =`}>
+          <MathInline tex={explicite ? `${nom}_n =` : `${nom}_{n+1} =`} />
+        </label>
+        <input
+          ref={champ}
+          id={id}
+          className="traceur-saisie"
+          type="text"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          placeholder={`ex. 1,2${nom} ou 3 + 0,5n`}
+          value={saisie}
+          aria-invalid={erreur ? true : undefined}
+          aria-describedby={`${id}-quoi${erreur ? ` ${id}-erreur` : ''}`}
+          onChange={(ev) => {
+            setSaisie(normaliserSigneMoins(ev.target.value))
+            setErreur(null)
+          }}
+        />
+      </div>
+      {!explicite && (
+        <div className="traceur-champ">
+          <label htmlFor={`${id}-u0`}>
+            <MathInline tex={`${nom}_0 =`} />
+          </label>
+          <input
+            id={`${id}-u0`}
+            className="traceur-saisie suite-u0"
+            type="text"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            placeholder="ex. 1"
+            value={u0}
+            onChange={(ev) => {
+              setU0(normaliserSigneMoins(ev.target.value))
+              setErreur(null)
+            }}
+          />
+        </div>
+      )}
+      <button type="submit" className={`projection-duree traceur-tracer${modifier ? ' traceur-tracer--modifier' : ''}`}>
+        {modifier ? 'Modifier' : 'Tracer'}
+      </button>
+      {erreur && (
+        <p id={`${id}-erreur`} className="traceur-erreur" role="alert">
+          {erreur}
+        </p>
+      )}
+      <p className="traceur-aide">
+        Écrire « {nom}n » ou « {nom} » pour le terme, n pour le rang, la virgule pour les décimales. Forme explicite aussi : « 3 + 0,5n ».
+      </p>
+    </form>
+  )
+}
+
+/** Tableau des termes côte à côte (n, uₙ, vₙ…) : les termes montrés de chaque suite ; le bas suit le dernier rang. */
+function TableauTermes({ lues }: { lues: { s: Suite; t: number[] }[] }) {
+  const lignes = tableauTermes(lues.map(({ s, t }) => ({ n: s.n, t })))
+  const cadre = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const c = cadre.current
+    if (c) c.scrollTop = c.scrollHeight
+  }, [lignes.length])
+  if (!lues.length) return null
+  return (
+    <div ref={cadre} className="suite-tableau-cadre" tabIndex={0} aria-label="Termes calculés, côte à côte">
+      <table className="suite-tableau">
+        <thead>
+          <tr>
+            <th scope="col" data-tex="n">
+              <MathInline tex="n" />
+            </th>
+            {lues.map(({ s }) => (
+              <th key={s.id} scope="col" data-tex={`${nomSuite(s)}_n`} style={{ ['--c' as string]: s.couleur }}>
+                <MarqueSuite forme={formeSuite(s)} couleur={s.couleur} taille={14} />
+                <MathInline tex={`${nomSuite(s)}_n`} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lignes.map(({ k, valeurs }) => (
+            <tr key={k}>
+              <th scope="row">{k}</th>
+              {valeurs.map((v, i) => {
+                const t = v === null ? null : valeurTerme(v)
+                const tex = v === null ? '' : t ? (t.exact ? t.tex : `\\approx ${t.tex}`) : '\\text{—}'
+                return (
+                  <td key={lues[i].s.id} data-tex={tex}>
+                    {tex && <MathInline tex={tex} />}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** Plusieurs suites sur la même page. */
+function PlusieursSuites({ annotations, page, cle, suites, cadrer, ajouter }: PropsSuites & { suites: Suite[] }) {
+  const [choisie, setChoisie] = useState<string | null>(null)
+  /** Case ouverte : « ajout » (nouvelle suite) ou l'id de la suite modifiée. */
+  const [ouvert, setOuvert] = useState<string | null>(null)
+  const libre = nomLibre(suites)
+  const detail = suites.find((s) => s.id === choisie) ?? suites[suites.length - 1]
+  const modifiee = ouvert && ouvert !== 'ajout' ? suites.find((s) => s.id === ouvert) : undefined
+  // Suite retirée pendant sa modification (×, annuler, l'autre écran) : la case se referme.
+  useEffect(() => {
+    if (ouvert && ouvert !== 'ajout' && !modifiee) setOuvert(null)
+  }, [ouvert, modifiee])
+  const lues = suites.flatMap((s) => {
+    if (s.cachee) return []
+    const l = lectureSuite(s, page)
+    return l.ok ? [{ s, l, t: termesSuite(s, l) }] : []
+  })
+  const avecToile = (s: Suite) => {
+    const l = lectureSuite(s, page)
+    return l.ok && !toileImpossible(l)
+  }
+  /** Suite dont la toile est tracée (une seule à la fois) ; null : toutes en points. */
+  const modeToile = (liste: Suite[]) => liste.find((s) => !s.cachee && s.toile && avecToile(s))?.id ?? null
+  /** Changements de plusieurs suites d'un seul geste : un seul « Annuler » ; vue recadrée si la toile apparaît ou disparaît. */
+  const changer = (nouvelles: Suite[]) => {
+    const avant = suites.filter((s) => nouvelles.some((n) => n.id === s.id && n !== s))
+    if (!avant.length) return
+    annotations.noterModifs(cle, avant)
+    for (const n of nouvelles) if (avant.some((s) => s.id === n.id)) annotations.remplacer(cle, n)
+    const apres = suites.map((s) => nouvelles.find((n) => n.id === s.id) ?? s)
+    if (modeToile(apres) !== modeToile(suites)) cadrer(apres)
+  }
+  const avancer = suites.filter((s) => !s.cachee && s.n < N_MAX && lectureSuite(s, page).ok)
+  const nMontre = Math.max(0, ...lues.map(({ s }) => s.n))
+  const retirer = (s: Suite) => {
+    annotations.retirerEpingle(cle, s)
+    if (choisie === s.id) setChoisie(null)
+    cadrer(suites.filter((x) => x.id !== s.id))
+  }
+  const ld = detail ? lectureSuite(detail, page) : null
+  const limD = detail && ld?.ok ? limiteDe(detail, ld) : null
+  const nomD = detail ? nomSuite(detail) : 'u'
+  const toilePossible = !!ld?.ok && !toileImpossible(ld)
+  return (
+    <div className="traceur-bloc onglet-suite onglet-suites">
+      <ul className="traceur-liste suite-liste" aria-label="Suites tracées">
+        {suites.map((s) => {
+          const nom = nomSuite(s)
+          const l = lectureSuite(s, page)
+          const tex = l.ok ? legendeSuite(l) : nom
+          const enModif = ouvert === s.id
+          return (
+            <li key={s.id} className={`traceur-courbe suite-ligne${detail?.id === s.id ? ' choisie' : ''}${enModif ? ' en-modification' : ''}${s.cachee ? ' cachee' : ''}`} style={{ ['--c' as string]: s.couleur }} data-tex={tex} data-nom={nom}>
+              <MarqueSuite forme={formeSuite(s)} couleur={s.couleur} />
+              <button type="button" className="traceur-choisir" aria-pressed={detail?.id === s.id} aria-label={`Réglages de la suite ${nom}`} title="Toucher pour voir ses réglages" onClick={() => setChoisie(s.id)}>
+                <MathInline tex={tex} />
+              </button>
+              <button type="button" className="traceur-modifier" aria-label={`Modifier la suite ${nom}`} aria-pressed={enModif} title="Modifier la relation (même couleur, mêmes réglages)" onClick={() => setOuvert(enModif ? null : s.id)}>
+                <Pictogramme nom="crayon" taille={16} />
+              </button>
+              <button type="button" className="traceur-retirer suite-oeil" aria-pressed={!s.cachee} aria-label={s.cachee ? `Montrer la suite ${nom}` : `Cacher la suite ${nom}`} title={s.cachee ? 'Montrer' : 'Cacher'} onClick={() => changer([{ ...s, cachee: !s.cachee }])}>
+                <Pictogramme nom={s.cachee ? 'masquer' : 'oeil'} taille={18} />
+              </button>
+              <button type="button" className="traceur-retirer" aria-label={`Retirer la suite ${nom}`} title="Retirer" onClick={() => retirer(s)}>
+                <Pictogramme nom="fermer" taille={16} />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      {modifiee && (
+        <FormulaireSuite
+          key={modifiee.id}
+          nom={nomSuite(modifiee)}
+          couleur={modifiee.couleur}
+          depart={{ saisie: modifiee.saisie, u0: modifiee.u0 }}
+          modifier
+          valider={(saisie, u0) => {
+            const n: Suite = { ...modifiee, saisie: saisie.trim(), u0: u0.trim() }
+            const l = lectureSuite(n, page)
+            if (!l.ok) return l.erreur
+            if (n.saisie !== modifiee.saisie || n.u0 !== modifiee.u0) changer([{ ...n, vue: toileImpossible(l) ? 'points' : n.vue, toile: !!n.toile && !toileImpossible(l) }])
+            return null
+          }}
+          fermer={() => setOuvert(null)}
+        />
+      )}
+      {!modifiee &&
+        libre &&
+        (ouvert === 'ajout' ? (
+          <FormulaireSuite
+            key={libre}
+            nom={libre}
+            couleur={couleurLibreSuite(suites)}
+            depart={{ saisie: '', u0: '' }}
+            valider={(saisie, u0) => {
+              const e = ajouter(libre, saisie, u0)
+              if (!e) setChoisie(null)
+              return e
+            }}
+            fermer={() => setOuvert(null)}
+          />
+        ) : (
+          <button type="button" className="projection-duree suite-ajouter" onClick={() => setOuvert('ajout')} title="Une autre suite sur le même repère, pour comparer">
+            <Pictogramme nom="plus" taille={16} /> Ajouter une suite
+          </button>
+        ))}
+      {!libre && <p className="traceur-aide">Quatre suites au plus sur une page (u, v, w, t) : retirez-en une pour en tracer une autre.</p>}
+      <div className="lieu-ligne">
+        <button
+          type="button"
+          className="projection-duree suite-suivant suite-suivant-toutes"
+          disabled={!avancer.length}
+          onClick={() => changer(avancer.map((s) => ({ ...s, n: s.n + 1 })))}
+        >
+          Terme suivant pour toutes
+        </button>
+        <span className="lieu-mot" data-tex={`n = ${nMontre}`}>
+          jusqu’à <MathInline tex={`n = ${nMontre}`} />
+        </span>
+      </div>
+      <p className="params-titre">Termes calculés</p>
+      <TableauTermes lues={lues} />
+      {detail && (
+        <div className="suite-detail" style={{ ['--c' as string]: detail.couleur }}>
+          <p className="params-titre suite-detail-titre">
+            <MarqueSuite forme={formeSuite(detail)} couleur={detail.couleur} taille={14} /> Suite <MathInline tex={nomD} />
+            {detail.cachee ? ' (cachée)' : ''}
+          </p>
+          {!ld?.ok && (
+            <p className="traceur-erreur" role="alert">
+              {ld && !ld.ok ? ld.erreur : ''}
+            </p>
+          )}
+          <div className="lieu-ligne">
+            <button type="button" className="projection-duree suite-suivant-une" aria-label={`Terme suivant de ${nomD}`} disabled={!ld?.ok || detail.n >= N_MAX} onClick={() => changer([{ ...detail, n: detail.n + 1 }])}>
+              Terme suivant de <MathInline tex={nomD} />
+            </button>
+            <span className="lieu-mot" data-tex={`n = ${detail.n}`}>
+              <MathInline tex={`n = ${detail.n}`} />
+            </span>
+          </div>
+          <div className="lieu-ligne">
+            <label className={`traceur-case${limD ? '' : ' grise'}`}>
+              <input type="checkbox" aria-label={`Limite de ${nomD}`} disabled={!limD} checked={!!limD && detail.limite} onChange={(ev) => changer([{ ...detail, limite: ev.target.checked }])} />
+              Limite
+            </label>
+            <label className={`traceur-case${toilePossible ? '' : ' grise'}`}>
+              <input
+                type="checkbox"
+                aria-label={`Toile de ${nomD}`}
+                disabled={!toilePossible}
+                checked={toilePossible && !!detail.toile}
+                onChange={(ev) => changer(suites.map((s) => (s.id === detail.id ? { ...s, toile: ev.target.checked } : ev.target.checked && s.toile ? { ...s, toile: false } : s)))}
+              />
+              Toile
+            </label>
+          </div>
+          {!limD && ld?.ok && <p className="traceur-aide">Pas de limite finie visible : la case « Limite » reste grisée.</p>}
+          {ld?.ok && !toilePossible && (
+            <p className="traceur-aide">
+              La toile se trace pour une relation <MathInline tex={`${nomD}_{n+1} = f(${nomD}_n)`} /> seulement.
+            </p>
+          )}
+          {toilePossible && <p className="traceur-aide">Toile : une suite à la fois ; les points de toutes passent dans le petit repère.</p>}
+        </div>
+      )}
+      <div className="lieu-ligne">
+        <button type="button" className="projection-duree" disabled={!suites.some((s) => s.n > 0)} onClick={() => changer(suites.map((s) => (s.n > 0 ? { ...s, n: 0 } : s)))}>
+          Recommencer
+        </button>
+        <button type="button" className="projection-duree" onClick={() => cadrer(suites)}>
+          Cadrer la vue
         </button>
       </div>
     </div>
@@ -897,16 +1295,19 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
   /** Place prise par les étiquettes déjà posées (les suivantes l'évitent). */
   const occupees: Rect[] = []
   let rang = 0
-  const boite = (cle: string, tex: string, couleur: string, x?: number, y?: number, taille = 24) => {
-    const l = largeur(tex, taille)
+  /** Boîte bordée de la couleur ; `forme` : légende d'une suite parmi plusieurs (sa forme de point devant la relation). */
+  const boite = (cle: string, tex: string, couleur: string, x?: number, y?: number, taille = 24, forme?: FormeSuite) => {
+    const l = largeur(tex, taille) + (forme ? Math.round(taille * 1.15) : 0)
     const gx = borne(x ?? 1262 - l, 4, 1276 - l)
     const gy = borne(y ?? 70 + rang++ * 62, 4, 600)
     occupees.push([gx, gy, gx + l, gy + taille * 1.25 + 14])
     morceaux.push(
-      <span key={cle} className="traceur-boite" style={{ left: gx, top: gy, borderColor: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className={`traceur-boite${forme ? ' suite-legende' : ''}`} style={{ left: gx, top: gy, borderColor: couleur, fontSize: taille }} data-tex={tex} data-forme={forme}>
+        {forme && <MarqueSuite forme={forme} couleur={couleur} taille={Math.round(taille * 0.85)} />}
         <MathInline tex={tex} />
       </span>,
     )
+    return [gx, gy, gx + l, gy + taille * 1.25 + 14] as Rect
   }
   const libre = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 28, classe = 'traceur-libre') => {
     const gx = borne(x, 2, 1250)
@@ -935,15 +1336,33 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
     if (e.M) libre(`m${l.id}`, versPxX(e.M[0], r) - 42, versPxY(e.M[1], r) - 58, 'M', COULEUR_M, 32, 'traceur-libre traceur-nom-point')
     if (e.P) libre(`p${l.id}`, versPxX(e.P[0], r) + 10, versPxY(e.P[1], r) + 6, 'P', COULEUR_TRACE, 32, 'traceur-libre traceur-nom-point')
   }
-  for (const s of elements.filter(estGenre('suite'))) {
+  // Suites : une seule = exactement comme avant ; plusieurs (08/12/2026) = la légende de chacune (sa forme + sa relation), puis
+  // la toile de celle qui l'a (et le petit repère de toutes) ou les limites de chacune, à droite près de leur pointillé.
+  const es = etatSuites(elements, page)
+  if (es.plusieurs) {
+    for (const { s, l } of es.lues) boite(`s${s.id}`, legendeSuite(l), s.couleur, undefined, undefined, 24, formeSuite(s))
+    if (!es.toile)
+      for (const { s, l, lim } of es.lues) {
+        if (!lim) continue
+        const tex = `\\ell_{${l.nom}} = ${lim.latex}`
+        const w = largeur(tex, 24)
+        const y0 = versPxY(lim.valeur, r) - 56
+        // Deux limites voisines : la seconde boîte se pose au-dessous (ou au-dessus) de la première, jamais dessus.
+        const y = [y0, y0 + 64, y0 - 54, y0 + 118, y0 - 108].find((y) => !occupees.some((o) => seCoupent(o, [1100, borne(y, 4, 600), 1100 + w, borne(y, 4, 600) + 44]))) ?? y0
+        boite(`l${s.id}`, tex, s.couleur, 1100, y, 24)
+      }
+  }
+  for (const s of es.plusieurs ? (es.toile ? [{ ...es.toile.s, vue: 'deux' as const }] : []) : elements.filter(estGenre('suite'))) {
     const l = lectureSuite(s, page)
     if (!l.ok) continue
+    const nom = l.nom
     const t = termesSuite(s, l)
     const lim = s.limite ? limiteDe(s, l) : null
     const avecToile = s.vue !== 'points' && !toileImpossible(l)
-    boite(`s${s.id}`, l.recurrence ? `${l.latex},\\ u_0 = ${latexImage(l.u0)}` : l.latex, s.couleur)
+    if (!es.plusieurs) boite(`s${s.id}`, legendeSuite(l), s.couleur)
     if (avecToile) {
-      if (lim) boite(`l${s.id}`, `\\ell = ${lim.latex}`, COULEUR_EQUATION, versPxX(lim.valeur, r) - largeur(`\\ell = ${lim.latex}`, 26) - 14, versPxY(lim.valeur, r) - 56, 26)
+      const texL = `${es.plusieurs ? `\\ell_{${nom}}` : '\\ell'} = ${lim?.latex}`
+      if (lim) boite(`l${s.id}`, texL, COULEUR_EQUATION, versPxX(lim.valeur, r) - largeur(texL, 26) - 14, versPxY(lim.valeur, r) - 56, 26)
       const axe = versPxY(0, r)
       const xsTermes: number[] = []
       for (let k = 0; k <= Math.min(s.n, t.length - 1) && Number.isFinite(t[k]); k++) xsTermes.push(versPxX(t[k], r))
@@ -952,8 +1371,8 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
         const w = largeurTerme(e.k, e.taille)
         occupees.push([e.gauche, e.haut, e.gauche + w, e.haut + e.taille * 1.2])
         morceaux.push(
-          <span key={`u${s.id}${e.k}`} className="traceur-libre suite-indice" style={{ left: e.gauche, top: e.haut, color: COULEUR_TRACE, fontSize: e.taille }} data-tex={`u_{${e.k}}`}>
-            <MathInline tex={`u_{${e.k}}`} />
+          <span key={`u${s.id}${e.k}`} className="traceur-libre suite-indice" style={{ left: e.gauche, top: e.haut, color: COULEUR_TRACE, fontSize: e.taille }} data-tex={`${nom}_{${e.k}}`}>
+            <MathInline tex={`${nom}_{${e.k}}`} />
           </span>,
         )
         if (Math.abs(e.gauche + w / 2 - e.x) > 3) traits.push(<line key={e.k} x1={e.gauche + w / 2} y1={e.haut + e.taille * 1.15} x2={e.x} y2={axe - 2} stroke={COULEUR_TRACE} strokeWidth={1.5} />)
@@ -1029,11 +1448,12 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
       )
       if (ppX) libre(`yx${s.id}`, ppX[0], ppX[1], 'y = x', '#5b6b77', 22)
       // y = f(x) : loin du croisement des deux droites (au bord de la zone visible, du côté libre), sans chevauchement.
-      const texF = `y = ${l.latex.replace(/^u_\{n\+1\} = /, '').replace(/u_n/g, 'x')}`
+      const texF = `y = ${l.latex.replace(`${nom}_{n+1} = `, '').split(`${nom}_n`).join('x')}`
       const ppF = lelong(ligneF, texF, 22, ([sx, sy]) => (croisement ? Math.hypot(sx - croisement[0], sy - croisement[1]) : sx))
       if (ppF) libre(`yf${s.id}`, ppF[0], ppF[1], texF, s.couleur, 22)
     } else if (lim) boite(`l${s.id}`, `\\ell = ${lim.latex}`, COULEUR_EQUATION, 1100, versPxY(lim.valeur, r) - 56, 24)
-    if (s.vue === 'deux' && avecToile) morceaux.push(<EncartSuite key={`e${s.id}`} s={s} t={t} lim={lim?.valeur ?? null} />)
+    if (s.vue === 'deux' && avecToile)
+      morceaux.push(<EncartSuite key={`e${s.id}`} series={es.plusieurs ? es.lues.map((e) => ({ s: e.s, t: e.t, lim: e.lim?.valeur ?? null })) : [{ s, t, lim: lim?.valeur ?? null }]} plusieurs={es.plusieurs} />)
   }
   for (const t of elements.filter(estGenre('valeurs'))) {
     if (t.office || !t.placer) continue
@@ -1060,11 +1480,14 @@ export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false
 }
 
 /** Vue « les deux » : petit repère (n ; uₙ) en bas à gauche de la page (termes montrés pleins, suivants en gris clair). */
-function EncartSuite({ s, t, lim }: { s: Suite; t: number[]; lim: number | null }) {
+function EncartSuite({ series, plusieurs = false }: { series: { s: Suite; t: number[]; lim: number | null }[]; plusieurs?: boolean }) {
   const [X, Y, L, H] = [16, 360, 600, 236]
-  const nMax = Math.max(10, s.n + 5)
-  const vals = t.slice(0, nMax + 1).filter(Number.isFinite)
-  if (lim !== null) vals.push(lim)
+  const nMax = Math.max(10, ...series.map((e) => e.s.n + 5))
+  const vals: number[] = []
+  for (const { t, lim } of series) {
+    vals.push(...t.slice(0, nMax + 1).filter(Number.isFinite))
+    if (lim !== null) vals.push(lim)
+  }
   const hi = Math.max(1, ...vals)
   const lo = Math.min(0, ...vals)
   const pasY = (() => {
@@ -1077,6 +1500,9 @@ function EncartSuite({ s, t, lim }: { s: Suite; t: number[]; lim: number | null 
   const py = (u: number) => b - ((u - lo) / (hi - lo || 1)) * (b - h)
   const graduations: number[] = []
   for (let v = Math.ceil(lo / pasY) * pasY; v <= hi + 1e-9; v += pasY) graduations.push(Math.round(v * 1e6) / 1e6)
+  // « u_n » (une suite) ; « u_n, v_n » (plusieurs : les suites montrées).
+  const texAxe = series.map(({ s }) => `${nomSuite(s)}_n`).join(',\\ ') || 'u_n'
+  const seule = series[0]
   return (
     <>
       <svg className="suite-encart" width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }}>
@@ -1103,21 +1529,72 @@ function EncartSuite({ s, t, lim }: { s: Suite; t: number[]; lim: number | null 
             ) : null}
           </g>
         ))}
-        {lim !== null && <line x1={px(0)} y1={py(lim)} x2={d} y2={py(lim)} stroke={COULEUR_EQUATION} strokeWidth={2.5} strokeDasharray="9 7" />}
-        {t.slice(0, nMax + 1).map((v, k) =>
-          Number.isFinite(v) && v >= lo - 1e-9 && v <= hi + 1e-9 ? (
-            k <= s.n ? <circle key={k} cx={px(k)} cy={py(v)} r={8} fill={s.couleur} stroke="#fff" strokeWidth={2} /> : <circle key={k} cx={px(k)} cy={py(v)} r={7} fill="#fff" stroke="#9fb0bd" strokeWidth={2.5} />
-          ) : null,
-        )}
+        {series.map(({ s, lim }) => (lim !== null ? <line key={`l${s.id}`} x1={px(0)} y1={py(lim)} x2={d} y2={py(lim)} stroke={plusieurs ? s.couleur : COULEUR_EQUATION} strokeWidth={2.5} strokeDasharray="9 7" /> : null))}
+        {!plusieurs &&
+          seule &&
+          seule.t.slice(0, nMax + 1).map((v, k) =>
+            Number.isFinite(v) && v >= lo - 1e-9 && v <= hi + 1e-9 ? (
+              k <= seule.s.n ? <circle key={k} cx={px(k)} cy={py(v)} r={8} fill={seule.s.couleur} stroke="#fff" strokeWidth={2} /> : <circle key={k} cx={px(k)} cy={py(v)} r={7} fill="#fff" stroke="#9fb0bd" strokeWidth={2.5} />
+            ) : null,
+          )}
+        {plusieurs && <PointsSuites series={series} nMax={nMax} px={px} py={py} lo={lo} hi={hi} />}
       </svg>
-      <span className="traceur-libre" style={{ left: px(0) + 8, top: h - 20, fontSize: 22 }} data-tex="u_n">
-        <MathInline tex="u_n" />
+      <span className="traceur-libre" style={{ left: px(0) + 8, top: h - 20, fontSize: 22 }} data-tex={texAxe}>
+        <MathInline tex={texAxe} />
       </span>
       <span className="traceur-libre" style={{ left: d - 4, top: b - 38, fontSize: 22 }} data-tex="n">
         <MathInline tex="n" />
       </span>
     </>
   )
+}
+
+/** Relation d'une suite écrite sur le repère : « uₙ₊₁ = …, u₀ = 2 » ou « vₙ = … ». */
+const legendeSuite = (l: Extract<LectureSuite, { ok: true }>) => (l.recurrence ? `${l.latex},\\ ${l.nom}_0 = ${latexImage(l.u0)}` : l.latex)
+
+/** Forme d'un point de suite en SVG (mêmes proportions que `formePoint` du canvas). */
+function FormeSvg({ forme, cx, cy, r, ...props }: { forme: FormeSuite; cx: number; cy: number; r: number } & React.SVGProps<SVGElement>) {
+  const p = props as React.SVGProps<SVGPolygonElement>
+  if (forme === 'rond') return <circle cx={cx} cy={cy} r={r} {...(props as React.SVGProps<SVGCircleElement>)} />
+  if (forme === 'carre') return <rect x={cx - r * 0.9} y={cy - r * 0.9} width={r * 1.8} height={r * 1.8} {...(props as React.SVGProps<SVGRectElement>)} />
+  if (forme === 'triangle') {
+    const R = r * 1.3
+    return <polygon points={`${cx},${cy - R} ${cx + R * 0.866},${cy + R * 0.5} ${cx - R * 0.866},${cy + R * 0.5}`} strokeLinejoin="round" {...p} />
+  }
+  const R = r * 1.25
+  return <polygon points={`${cx},${cy - R} ${cx + R},${cy} ${cx},${cy + R} ${cx - R},${cy}`} strokeLinejoin="round" {...p} />
+}
+
+/** Pastille d'une suite (panneau, légende sur le repère) : sa forme de point, à sa couleur. */
+export function MarqueSuite({ forme, couleur, taille = 18 }: { forme: FormeSuite; couleur: string; taille?: number }) {
+  const c = taille / 2
+  return (
+    <svg className="suite-marque" width={taille} height={taille} viewBox={`0 0 ${taille} ${taille}`} aria-hidden="true">
+      <FormeSvg forme={forme} cx={c} cy={forme === 'triangle' ? c + taille * 0.08 : c} r={taille * 0.36} fill={couleur} stroke="#fff" strokeWidth={1.5} />
+    </svg>
+  )
+}
+
+/** Petit repère de plusieurs suites : chaque suite à sa forme et à sa couleur, deux points d'un même rang écartés s'ils se touchent. */
+function PointsSuites({ series, nMax, px, py, lo, hi }: { series: { s: Suite; t: number[] }[]; nMax: number; px: (n: number) => number; py: (u: number) => number; lo: number; hi: number }) {
+  const formes: React.ReactNode[] = []
+  for (let k = 0; k <= nMax; k++) {
+    const ys = series.map(({ t }) => (Number.isFinite(t[k]) && t[k] >= lo - 1e-9 && t[k] <= hi + 1e-9 ? py(t[k]) : null))
+    const dx = decalagesPoints(ys, 14, 12)
+    for (const montre of [false, true])
+      series.forEach(({ s }, i) => {
+        const y = ys[i]
+        if (y === null || (k <= s.n) !== montre) return
+        formes.push(
+          montre ? (
+            <FormeSvg key={`${s.id}-${k}`} forme={formeSuite(s)} cx={px(k) + dx[i]} cy={y} r={8} fill={s.couleur} stroke="#fff" strokeWidth={2} data-suite={nomSuite(s)} />
+          ) : (
+            <FormeSvg key={`${s.id}-${k}`} forme={formeSuite(s)} cx={px(k) + dx[i]} cy={y} r={7} fill="#fff" stroke="#9fb0bd" strokeWidth={2.5} data-suite={nomSuite(s)} />
+          ),
+        )
+      })
+  }
+  return <>{formes}</>
 }
 
 // ---------- poignées : M glissé sur sa courbe, points du tableau ----------

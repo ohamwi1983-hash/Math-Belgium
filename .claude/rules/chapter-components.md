@@ -945,6 +945,32 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   cachée puis montrée, rechargement, PowerPoint / PDF rendus, deux écrans — la trace avance aussi au tableau ; correctifs du 30/11/2026 : boîtes des étiquettes de la suite disjointes,
   u₀ … u₉ tous présents, onglets en 1 280 × 560, point faux (3 ; −40) jamais caché) ; suites
   d'avant relancées (`verif-traceur-p2` et `verif-ecran-blanc` comptent maintenant les quatre onglets d'avant EN TÊTE).
+  **Plusieurs suites sur le même graphique (08/12/2026)** (demande du professeur : comparer une géométrique et une arithmétique ;
+  construit directement). Jusqu'à QUATRE `Suite` par page, nommées `u`, `v`, `w`, `t` (`Suite.nom`, ABSENT = u : une page d'avant
+  n'a aucun champ nouveau), chacune à sa couleur (`PALETTE_SUITES` = palette des courbes, bleu d'abord) et à sa forme de point
+  (`FORMES_SUITES` : rond, carré, triangle, losange ; `formePoint` au canvas, `FormeSvg` / `MarqueSuite` en SVG). **Une suite
+  seule = exactement comme avant** (panneau, `vue` points / toile / les deux, rendu) — `verif-suites-ancienne.mjs` relit la
+  conservation faite par le build d'AVANT et compare les rendus au pixel près (les trois vues) ; seul ajout au panneau : « Ajouter
+  une suite ». **Plusieurs** (`etatSuites` de `lieuxPeinture.ts`, `plusieurs` = au moins deux suites, même cachées) : liste
+  (forme, relation, crayon « Modifier » comme une courbe — Entrée remplace, Échap / « Annuler » —, œil `Suite.cachee`, ×
+  annulable par `retirerEpingle`) ; légende de chaque suite montrée en haut à droite (forme + relation) ; termes de toutes en points
+  sur le repère (n ; uₙ), fantômes à leur forme ; deux points d'un même rang qui se toucheraient (moins de 18 px) écartés de 16 px
+  (`decalagesPoints`) ; « Terme suivant pour toutes » (UN Ctrl+Z : `noterModifs` du magasin, modifications groupées par leur
+  numéro) et « Terme suivant de v » (suite choisie) ; tableau des termes côte à côte (`tableauTermes`, n | uₙ | vₙ…, cases vides
+  au-delà du n de chaque suite, défile, en-tête collé) ; « Limite » par suite (pointillé et boîte `\ell_{v}` de sa couleur, boîtes
+  de limites voisines l'une sous l'autre) ; **toile par suite** (`Suite.toile`, case « Toile » : une seule à la fois — cocher
+  l'une décoche l'autre —, grisée pour une forme explicite ; la toile prend le repère en vue « les deux », les points de TOUTES
+  vont dans le petit repère `EncartSuite`) ; vue recadrée (`cadrageSuites`, `vueSuites`) à l'ajout, au retrait, quand la toile
+  apparaît ou disparaît. Saisie : `lireSuite(…, nom)` / `normaliserSuite(…, nom)` lisent v, w, t comme u (« 1,2vn », « v(n+1) = »,
+  « vₙ = 3 + 0,5n »), sans prendre une fin de mot pour le terme (« sqrt n » pour t) ; lettre d'une autre suite → « Lettre u :
+  cette case est celle de la suite v… ». Une nouvelle suite part au rang des autres. Téléphone 844 × 390 : bloc de l'onglet
+  plafonné à ce qui reste de 55 % de la scène (comme l'onglet Aire ; à 330 px il passait SOUS les onglets collés). Vérifications :
+  `purs-suites.test.ts` (12 tests purs : noms, couleurs, formes, saisies v / w / t, messages, suite d'avant inchangée, exemple —
+  la géométrique dépasse l'arithmétique à n = 13 —, décalages, tableau, vues, état de la page, annuler groupé),
+  `verif-suites-plusieurs.mjs` (65 vérifications, dsf 2 : légendes, couleurs, formes, n = 13, Ctrl+Z groupé, pixels du canvas,
+  points écartés, œil, Modifier, toile de u + petit repère, quatre suites, deux limites égales sans chevauchement, cibles,
+  rechargement, PowerPoint / PDF, téléphone clair / sombre au doigt, deux écrans) et `verif-suites-ancienne.mjs` (8, deux builds) ;
+  `verif-traceur-p3` (107), `purs-p3` relancés. Limite : onglets Lieu et Valeurs gardent leurs 330 px à 844 × 390.
 - **Traceur 3D** (planche 4 de « projection 2 », validée le 29/11/2026 avec toutes ses propositions ; `lib/projection/espace.ts`
   PUR, `vueEspace.ts` (vue seule, LÉGER : lu par la conservation), `components/projection/Traceur3D.tsx` + `espace3d.css`).
   **Ouverture** : fond « Espace (3D) » À LA FIN du menu « fond ▾ » (pastille « nouveau », `FONDS_NOUVEAUX`), le bouton f(x)
