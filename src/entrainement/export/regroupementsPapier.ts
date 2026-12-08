@@ -1560,3 +1560,24 @@ REGROUPEMENTS["56gen107"] = {
 // 5gen80 en ont).
 REGROUPEMENTS["56gen110"] = REGROUPEMENTS["5gen76"];
 REGROUPEMENTS["56gen116"] = REGROUPEMENTS["5gen80"];
+// 5e (6h), « Équations et inéquations trigonométriques » (08/12/2026) : copies 56gen119 ← 5gen10, 56gen120 ← 5gen55,
+// 56gen121 ← 5gen11 (regroupements de la 4h) ; nouveaux 56gen122–56gen125 : voir plus bas.
+REGROUPEMENTS["56gen119"] = REGROUPEMENTS["5gen10"];
+REGROUPEMENTS["56gen120"] = REGROUPEMENTS["5gen55"];
+REGROUPEMENTS["56gen121"] = REGROUPEMENTS["5gen11"];
+// 5e (6h), « Équations et inéquations trigonométriques » : nouveaux 56gen122–56gen125 (08/12/2026). 56gen122 : une forme par
+// variante (valeur exacte, quadrants, produit ⁄ somme) ; 56gen123–56gen125 : l'équation ⁄ l'inéquation est la ligne, la
+// consigne est la même pour toutes les instances (même sans solution).
+REGROUPEMENTS["56gen122"] = {
+  formes: [
+    { motif: re(String.raw`\n?Calcule la valeur exacte de (?<ligne>${M}) à l'aide d'une formule d'addition, sans calculatrice\.`), consigne: "Calcule la valeur exacte de chaque nombre à l'aide d'une formule d'addition, sans calculatrice." },
+    { motif: re(String.raw`On sait que (?<d>.+?)\.\nCalcule la valeur exacte de (?<c>${M})\.`), consigne: "Dans chaque cas, calcule la valeur exacte du nombre demandé.", ligne: (g) => `${g.d} ; on cherche ${g.c}` },
+    { motif: re(String.raw`\n?Transforme (?<ligne>${M}) en produit\.`), consigne: "Transforme chaque expression en produit." },
+    { motif: re(String.raw`\n?Transforme (?<ligne>${M}) en somme ou en différence\.`), consigne: "Transforme chaque expression en somme ou en différence." },
+  ],
+};
+REGROUPEMENTS["56gen123"] = { formes: [{ motif: re(String.raw`On considère l'équation (?<ligne>${M})\.\n(?<c>Résous cette équation .+)`), consigne: (g) => chaque(g.c, "cette équation", "chaque équation") }] };
+REGROUPEMENTS["56gen124"] = {
+  formes: [{ motif: re(String.raw`On considère l'équation (?<ligne>${M})\.\n(?<c>Résous cette équation .+)`), consigne: (g) => chaque(g.c?.replace("son premier membre", "le premier membre"), "cette équation", "chaque équation") }],
+};
+REGROUPEMENTS["56gen125"] = { formes: [{ motif: re(String.raw`On considère l'inéquation (?<ligne>${M})\.\n(?<c>Résous cette inéquation .+)`), consigne: (g) => chaque(g.c, "cette inéquation", "chaque inéquation") }] };

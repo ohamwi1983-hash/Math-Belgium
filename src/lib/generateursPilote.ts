@@ -514,4 +514,12 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen115', label: 'Modéliser et prévoir en contexte (56gen115)', processus: 3 },
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen116', label: 'Corrélation ou causalité ? (56gen116)', processus: 3 },
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen117', label: "Détective d'erreurs : statistique à deux variables (56gen117)", processus: 3 },
+  // 5e (6h), « Équations et inéquations trigonométriques » (08/12/2026) : copies 56gen119–56gen121 (processus de la 4h), nouveaux 56gen122–56gen125.
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'equations-elementaires', generatorId: '56gen119', label: 'Équations trigonométriques trig(ax+b)=k (56gen119)' },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'inequations-trigonometriques', generatorId: '56gen120', label: 'Inéquations trigonométriques (56gen120)' },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'extremums-sinusoide', generatorId: '56gen121', label: "Extremums d'une fonction sinusoïdale (56gen121)" },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'formules-addition', generatorId: '56gen122', label: 'Formules trigonométriques (56gen122)' },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'equations-formules', generatorId: '56gen123', label: 'Équations avec formules (56gen123)' },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'a-cos-b-sin', generatorId: '56gen124', label: 'a·cos x + b·sin x = c (56gen124)' },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'inequations-trigonometriques', generatorId: '56gen125', label: 'Inéquations sur le cercle (56gen125)' },
 ]
