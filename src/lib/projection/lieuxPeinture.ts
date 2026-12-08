@@ -9,8 +9,8 @@ import { tracerImplicite } from './equations'
 import type { LectureCourbe } from './equations'
 import { balayeA, colleALaTrace, coordonneesP, equationLieu, lireObjet, pointsLieu, positionM, preparer, supportDe } from './lieux'
 import type { EquationLieu, Lieu, Preparation, Pt, Support } from './lieux'
-import { abscissesTable, jugerImage, lireSuite, limiteSuite, termes, toile } from './suites'
-import type { LectureSuite, Suite, TableValeurs } from './suites'
+import { abscissesTable, decalagesPoints, formeSuite, jugerImage, lireSuite, limiteSuite, nomSuite, termes, toile } from './suites'
+import type { FormeSuite, LectureSuite, Suite, TableValeurs } from './suites'
 import { depuisPxY, echantillonner, versPxX, versPxY, xMax, xMin } from './traceur'
 import type { Polyligne, Repere } from './traceur'
 import { fonctionCourbe } from './traceurEnrichi'
@@ -174,7 +174,10 @@ export function peindreAvantLieux(x: Ctx, elements: ElementAnnotation[], page: P
 export function peindreApresLieux(x: Ctx, elements: ElementAnnotation[], courbes: Courbe[], page: PageBlanche, maintenant = Date.now()) {
   const r = repereVue(page)
   for (const l of elements.filter(estGenre('lieu'))) peindreLieu(x, etatLieu(l, elements, page, maintenant), r)
-  for (const s of elements.filter(estGenre('suite'))) peindreSuite(x, s, page, r)
+  const es = etatSuites(elements, page)
+  // Une suite seule : exactement comme avant ; plusieurs : points de toutes (formes distinctes) ou la toile de l'une.
+  if (!es.plusieurs) for (const s of elements.filter(estGenre('suite'))) peindreSuite(x, s, page, r)
+  else peindreSuites(x, es, page, r)
   for (const t of elements.filter(estGenre('valeurs'))) peindreValeurs(x, t, courbes, page, r)
 }
 
@@ -225,15 +228,114 @@ function peindreLieu(x: Ctx, e: EtatLieu, r: Repere) {
 // ---------- suites ----------
 
 export function lectureSuite(s: Suite, page: PageBlanche): LectureSuite {
-  return memoriser(`suite|${s.saisie}|${s.u0}|${page.angle}`, () => lireSuite(s.saisie, s.u0, page.angle))
+  return memoriser(`suite|${nomSuite(s)}|${s.saisie}|${s.u0}|${page.angle}`, () => lireSuite(s.saisie, s.u0, page.angle, nomSuite(s)))
 }
 /** Termes à montrer : u₀ … u_n révélés, puis 5 fantômes (gris clair). */
 export function termesSuite(s: Suite, l: Extract<LectureSuite, { ok: true }>): number[] {
-  return memoriser(`termes|${s.saisie}|${s.u0}|${s.n}`, () => termes(l, Math.max(10, s.n + 5)))
+  return memoriser(`termes|${nomSuite(s)}|${s.saisie}|${s.u0}|${s.n}`, () => termes(l, Math.max(10, s.n + 5)))
 }
 export const toileImpossible = (l: Extract<LectureSuite, { ok: true }>) => !l.recurrence || l.dependN
 export function limiteDe(s: Suite, l: Extract<LectureSuite, { ok: true }>) {
-  return memoriser(`lim|${s.saisie}|${s.u0}`, () => limiteSuite(l))
+  return memoriser(`lim|${nomSuite(s)}|${s.saisie}|${s.u0}`, () => limiteSuite(l))
+}
+
+/** Suite montrée et lisible, avec ce qu'il faut pour la dessiner. */
+export interface SuiteLue {
+  s: Suite
+  l: Extract<LectureSuite, { ok: true }>
+  t: number[]
+  /** Limite montrée (case « Limite » cochée et limite finie). */
+  lim: { valeur: number; latex: string } | null
+}
+export interface EtatSuites {
+  /** Au moins deux suites sur la page (même cachées) : une suite seule garde l'affichage d'avant (`vue`). */
+  plusieurs: boolean
+  /** Suites montrées (œil ouvert) et lisibles, dans l'ordre de la page. */
+  lues: SuiteLue[]
+  /** Plusieurs suites : celle dont la toile est tracée (une seule à la fois) ; null = toutes en points. */
+  toile: SuiteLue | null
+}
+
+/** Ce que la page montre de ses suites (canvas, étiquettes, panneau, cadrage). */
+export function etatSuites(elements: ElementAnnotation[], page: PageBlanche): EtatSuites {
+  const toutes = elements.filter(estGenre('suite'))
+  const plusieurs = toutes.length >= 2
+  const lues: SuiteLue[] = []
+  for (const s of toutes) {
+    if (plusieurs && s.cachee) continue
+    const l = lectureSuite(s, page)
+    if (!l.ok) continue
+    lues.push({ s, l, t: termesSuite(s, l), lim: s.limite ? limiteDe(s, l) : null })
+  }
+  const toile = plusieurs ? (lues.find((x) => x.s.toile && !toileImpossible(x.l)) ?? null) : null
+  return { plusieurs, lues, toile }
+}
+
+/** Point d'une suite à sa forme (rond, carré, triangle, losange), centré sur `p`, d'aire voisine pour un même `rayon`. */
+export function formePoint(x: Ctx, forme: FormeSuite, p: Pt, rayon: number, fond: string, bord: string, epaisseur: number) {
+  if (forme === 'rond') return rond(x, p, rayon, fond, bord, epaisseur)
+  const [cx, cy] = p
+  x.beginPath()
+  if (forme === 'carre') {
+    const d = rayon * 0.9
+    x.rect(cx - d, cy - d, 2 * d, 2 * d)
+  } else if (forme === 'triangle') {
+    const R = rayon * 1.3
+    x.moveTo(cx, cy - R)
+    x.lineTo(cx + R * 0.866, cy + R * 0.5)
+    x.lineTo(cx - R * 0.866, cy + R * 0.5)
+    x.closePath()
+  } else {
+    const R = rayon * 1.25
+    x.moveTo(cx, cy - R)
+    x.lineTo(cx + R, cy)
+    x.lineTo(cx, cy + R)
+    x.lineTo(cx - R, cy)
+    x.closePath()
+  }
+  x.fillStyle = fond
+  x.fill()
+  x.strokeStyle = bord
+  x.lineWidth = epaisseur
+  x.lineJoin = 'round'
+  x.stroke()
+}
+
+/**
+ * Plusieurs suites (08/12/2026) : la toile de l'une (case « Toile », vue « les deux » : leurs points vont dans le petit repère) ou
+ * leurs termes en points sur le repère (n ; uₙ), chaque suite à sa couleur et à sa forme ; deux points d'un même rang qui se
+ * toucheraient sont légèrement écartés (`decalagesPoints`) ; limites en pointillé de la couleur de la suite.
+ */
+function peindreSuites(x: Ctx, es: EtatSuites, page: PageBlanche, r: Repere) {
+  if (es.toile) return peindreSuite(x, { ...es.toile.s, vue: 'deux' }, page, r)
+  x.save()
+  x.lineCap = 'round'
+  for (const { s, lim } of es.lues) {
+    if (!lim) continue
+    x.strokeStyle = s.couleur
+    x.lineWidth = 3
+    x.setLineDash([12, 9])
+    tracer(x, [
+      [-10, versPxY(lim.valeur, r)],
+      [1290, versPxY(lim.valeur, r)],
+    ])
+    x.setLineDash([])
+  }
+  const kMax = Math.max(0, ...es.lues.map((e) => e.t.length))
+  for (let k = 0; k < kMax; k++) {
+    const ys = es.lues.map((e) => (Number.isFinite(e.t[k]) ? borneY(versPxY(e.t[k], r)) : null))
+    const dx = decalagesPoints(ys, 18, 16)
+    // Les fantômes d'abord : un terme montré passe toujours devant.
+    for (const montre of [false, true])
+      es.lues.forEach((e, i) => {
+        const y = ys[i]
+        if (y === null || (k <= e.s.n) !== montre) return
+        const p: Pt = [versPxX(k, r) + dx[i], y]
+        if (montre) formePoint(x, formeSuite(e.s), p, 10, e.s.couleur, '#fff', 2)
+        else formePoint(x, formeSuite(e.s), p, 8, '#fff', '#9fb0bd', 3)
+      })
+  }
+  x.restore()
 }
 
 function peindreSuite(x: Ctx, s: Suite, page: PageBlanche, r: Repere) {
@@ -275,7 +377,7 @@ function peindreSuite(x: Ctx, s: Suite, page: PageBlanche, r: Repere) {
   x.strokeStyle = s.couleur
   x.lineWidth = 5
   const f = (v: number) => l.f(v, 0)
-  for (const p of memoriser(`suite-f|${s.saisie}|${cleVue(r)}`, () => echantillonner(f, r))) tracer(x, p)
+  for (const p of memoriser(`suite-f|${nomSuite(s)}|${s.saisie}|${cleVue(r)}`, () => echantillonner(f, r))) tracer(x, p)
   if (lim) {
     x.strokeStyle = COULEUR_EQUATION
     x.lineWidth = 3

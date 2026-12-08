@@ -433,6 +433,37 @@
 .suite-suivant:hover:not(:disabled) { background: #a9521a; }
 .suite-termes { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 10px; border-radius: 8px; background: #f4f6f8; font-size: 19px; color: #182430; }
 .suite-termes .math-inline { overflow: visible; white-space: nowrap; }
+/* Plusieurs suites (08/12/2026) : liste (forme, relation, Modifier, œil, ×), case d'ajout, tableau des termes côte à côte. */
+/* Comme l'onglet Aire : à côté des onglets, plafonné à ce qui reste de 55 % de la scène (téléphone 844 × 390 : 180 px) — à 330 px
+   fixes, le bloc passait SOUS les onglets collés en haut (« Ajouter une suite » caché derrière « Réduire »). */
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-suite { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.suite-marque { flex: none; overflow: visible; }
+.traceur-boite.suite-legende { display: inline-flex; align-items: center; gap: 0.3em; }
+.suite-ajouter { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }
+.onglet-suites .suite-liste { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+/* Ligne étroite (téléphone) : la relation sur toute la largeur, Modifier / œil / × à la ligne, à droite. */
+.suite-ligne { flex-wrap: wrap; padding-left: 10px; gap: 0 4px; min-width: 0; max-width: 100%; box-sizing: border-box; border-radius: 22px; }
+.suite-ligne .traceur-choisir { flex: 1 1 120px; justify-content: flex-start; }
+.suite-ligne .traceur-modifier { margin-left: auto; }
+.suite-ligne.choisie { background: #f4f7fa; box-shadow: inset 0 0 0 1px var(--c); }
+.suite-ligne.en-modification { box-shadow: 0 0 0 3px var(--c); }
+.suite-ligne.cachee .traceur-choisir, .suite-ligne.cachee .suite-marque { opacity: 0.45; }
+.suite-ligne.cachee { border-style: dashed; }
+.suite-oeil[aria-pressed='false'] { color: #8a97a1; }
+.suite-formulaire { padding: 8px; border: 2px solid var(--c); border-radius: 10px; background: #fbfcfd; }
+.suite-formulaire .traceur-edition { border-left-color: var(--c); }
+.suite-suivant-une { display: inline-flex; align-items: center; gap: 6px; }
+.suite-tableau-cadre { max-height: 228px; overflow: auto; border-radius: 8px; background: #f4f6f8; color: #182430; }
+.suite-tableau-cadre:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.suite-tableau { width: 100%; border-collapse: collapse; font-size: 17px; font-variant-numeric: tabular-nums; }
+.suite-tableau th, .suite-tableau td { padding: 3px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid #dde4ea; }
+.suite-tableau thead th { position: sticky; top: 0; z-index: 1; background: #e8edf1; text-align: center; font-weight: 600; border-bottom: 2px solid var(--c, #182430); }
+.suite-tableau thead th .suite-marque { vertical-align: -1px; margin-right: 4px; }
+.suite-tableau tbody th { text-align: center; color: #51626f; font: 600 15px var(--mono); }
+.suite-tableau .math-inline { overflow: visible; white-space: nowrap; }
+.suite-detail { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 3px solid var(--c); }
+.suite-detail-titre { display: flex; align-items: center; gap: 6px; }
+.suite-detail-titre .katex { font-size: 1.15em; color: #182430; }
 .valeurs-bornes .lieu-champ { width: 56px; }
 /* Tableau de valeurs posé sur la page (px logiques), au-dessus de la barre du bas. */
 .valeurs-page { position: absolute; display: flex; flex-direction: column; border: 2px solid #182430; background: #fff; color: #182430; font: 400 26px var(--serif); color-scheme: light; }

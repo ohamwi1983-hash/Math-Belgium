@@ -2,7 +2,8 @@
  * Suites et tableau de valeurs relié à la courbe (planche 3 de « projection 2 », validée le 29/11/2026), PUR :
  * - SUITE : uₙ₊₁ = f(uₙ) (« 0,7u+3 », « un » ou « u » pour uₙ, virgule décimale) avec u₀, ou forme explicite (« 2×1,5^n ») ;
  *   termes en points (n ; uₙ), toile d'araignée entre y = f(x) et y = x, UN PAS PAR CLIC (« Terme suivant »), limite
- *   (point fixe, quand la suite converge) ;
+ *   (point fixe, quand la suite converge) ; PLUSIEURS suites sur la même page (u, v, w, t ; 08/12/2026) : noms, couleurs,
+ *   formes, points d'un même rang écartés, tableau des termes côte à côte ;
  * - TABLEAU DE VALEURS : bornes et pas modifiables, images tapées par la classe (jugées : un point faux est signalé) ou
  *   remplies d'office, colonne et point reliés.
  * Tout est un ÉLÉMENT de la page (des textes et des nombres) : annuler, deux écrans, export, conservation.
@@ -27,19 +28,76 @@ export interface Suite {
   n: number
   limite: boolean
   couleur: string
+  /** Nom (u, v, w, t) ; absent sur une page d'avant = u. Plusieurs suites sur la même page (08/12/2026). */
+  nom?: NomSuite
+  /** Cachée (œil) : ni dessinée, ni dans la légende, ni dans le tableau des termes. */
+  cachee?: boolean
+  /** Toile de CETTE suite quand la page en a plusieurs (une seule à la fois ; une suite seule suit `vue`, comme avant). */
+  toile?: boolean
 }
 
 export const N_MAX = 40
+
+// ---------- plusieurs suites sur la même page (demande du professeur, 08/12/2026) ----------
+
+/** Noms des suites d'une page, dans l'ordre où on les ajoute (quatre au plus). */
+export const NOMS_SUITES = ['u', 'v', 'w', 't'] as const
+export type NomSuite = (typeof NOMS_SUITES)[number]
+export const SUITES_MAX = NOMS_SUITES.length
+/** Forme des points de chaque suite : deux suites au même rang ne se confondent jamais. */
+export type FormeSuite = 'rond' | 'carre' | 'triangle' | 'losange'
+export const FORMES_SUITES: Record<NomSuite, FormeSuite> = { u: 'rond', v: 'carre', w: 'triangle', t: 'losange' }
+/** Couleurs des suites : la palette des courbes du traceur, dans le même ordre (bleu, rouge, vert, noir). */
+export const PALETTE_SUITES = ['#1d52a8', '#b23a3a', '#2f7a4f', '#182430']
+
+/** Nom d'une suite (u pour une page d'avant, sans nom). */
+export const nomSuite = (s: { nom?: string }): NomSuite => ((NOMS_SUITES as readonly string[]).includes(s.nom ?? '') ? (s.nom as NomSuite) : 'u')
+export const formeSuite = (s: { nom?: string }): FormeSuite => FORMES_SUITES[nomSuite(s)]
+/** Premier nom pas encore pris sur la page ; null quand les quatre le sont. */
+export const nomLibre = (suites: { nom?: string }[]): NomSuite | null => NOMS_SUITES.find((n) => !suites.some((s) => nomSuite(s) === n)) ?? null
+/** Couleur d'une nouvelle suite : la première de la palette pas encore prise. */
+export const couleurLibreSuite = (suites: { couleur: string }[]): string => PALETTE_SUITES.find((c) => !suites.some((s) => s.couleur.toLowerCase() === c)) ?? PALETTE_SUITES[suites.length % PALETTE_SUITES.length]
+
+/**
+ * Décalage horizontal (px) des points d'un même rang n : ceux de suites différentes qui se toucheraient (ordonnées à moins de
+ * `seuil` px) sont écartés de `ecart` px les uns des autres, centrés sur le rang ; un point seul ne bouge pas.
+ */
+export function decalagesPoints(ys: (number | null)[], seuil = 18, ecart = 10): number[] {
+  const res = ys.map(() => 0)
+  const ordre = ys.map((y, i) => [y, i] as const).filter((p): p is readonly [number, number] => p[0] !== null && Number.isFinite(p[0])).sort((a, b) => a[0] - b[0])
+  let groupe: number[] = []
+  const vider = () => {
+    const g = [...groupe].sort((a, b) => a - b)
+    g.forEach((i, j) => (res[i] = (j - (g.length - 1) / 2) * ecart))
+    groupe = []
+  }
+  ordre.forEach(([y, i], j) => {
+    if (groupe.length && y - ordre[j - 1][0] >= seuil) vider()
+    groupe.push(i)
+  })
+  if (groupe.length) vider()
+  return res
+}
+
+/** Tableau des termes côte à côte : une ligne par rang (0 … le plus grand n montré), une case par suite (null au-delà de son n). */
+export function tableauTermes(series: { n: number; t: number[] }[]): { k: number; valeurs: (number | null)[] }[] {
+  const nMax = Math.max(-1, ...series.map((s) => s.n))
+  const lignes: { k: number; valeurs: (number | null)[] }[] = []
+  for (let k = 0; k <= nMax; k++) lignes.push({ k, valeurs: series.map((s) => (k <= s.n && k < s.t.length ? s.t[k] : null)) })
+  return lignes
+}
 export type LectureSuite =
-  | { ok: true; recurrence: boolean; dependN: boolean; f: (u: number, n: number) => number; latex: string; u0: number; saisie: string }
+  | { ok: true; recurrence: boolean; dependN: boolean; f: (u: number, n: number) => number; latex: string; u0: number; saisie: string; nom: NomSuite }
   | { ok: false; erreur: string }
 
-/** « un+1 = », « u(n+1)= », « u_{n+1} = » en tête retirés ; uₙ, u_n, u(n), « un » → u. */
-export function normaliserSuite(s: string): { texte: string; explicite: boolean | null } {
+/** « un+1 = », « u(n+1)= », « u_{n+1} = » en tête retirés ; uₙ, u_n, u(n), « un » → u (v, w, t de même pour leur suite). */
+export function normaliserSuite(s: string, nom: NomSuite = 'u'): { texte: string; explicite: boolean | null } {
   let t = s.trim().replace(/[−–—]/g, '-')
   let explicite: boolean | null = null
-  const tete = /^u\s*(?:_?\s*\{?\s*n\s*\+\s*1\s*\}?|\(\s*n\s*\+\s*1\s*\)|ₙ₊₁)\s*=/i
-  const teteExpl = /^u\s*(?:_?\s*\{?\s*n\s*\}?|\(\s*n\s*\)|ₙ)\s*=/i
+  // Une lettre d'une autre suite ne se confond pas avec une fin de mot (« sqrt n » n'est pas « t »).
+  const L = nom === 'u' ? '' : '(?<![a-zA-Z])'
+  const tete = new RegExp(`^${nom}\\s*(?:_?\\s*\\{?\\s*n\\s*\\+\\s*1\\s*\\}?|\\(\\s*n\\s*\\+\\s*1\\s*\\)|ₙ₊₁)\\s*=`, 'i')
+  const teteExpl = new RegExp(`^${nom}\\s*(?:_?\\s*\\{?\\s*n\\s*\\}?|\\(\\s*n\\s*\\)|ₙ)\\s*=`, 'i')
   if (tete.test(t)) {
     t = t.replace(tete, '')
     explicite = false
@@ -48,10 +106,10 @@ export function normaliserSuite(s: string): { texte: string; explicite: boolean 
     explicite = true
   }
   t = t
-    .replace(/uₙ/g, 'u')
-    .replace(/u\s*\(\s*n\s*\)/g, 'u')
-    .replace(/u\s*_\s*\{?\s*n\s*\}?/g, 'u')
-    .replace(/u\s*n(?![a-z])/g, 'u')
+    .replace(new RegExp(`${L}${nom}ₙ`, 'g'), nom)
+    .replace(new RegExp(`${L}${nom}\\s*\\(\\s*n\\s*\\)`, 'g'), nom)
+    .replace(new RegExp(`${L}${nom}\\s*_\\s*\\{?\\s*n\\s*\\}?`, 'g'), nom)
+    .replace(new RegExp(`${L}${nom}\\s*n(?![a-z])`, 'g'), nom)
     .replace(/[×·]/g, '*')
   return { texte: t, explicite }
 }
@@ -87,10 +145,13 @@ export function lireValeurSimple(t: string): number | null {
   }
 }
 
-/** Lit la relation de récurrence (ou la forme explicite) et u₀ ; message clair sinon (rien n'est effacé). */
-export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'rad'): LectureSuite {
-  const { texte, explicite } = normaliserSuite(saisie)
-  if (!texte) return { ok: false, erreur: 'Écrivez la relation, par exemple « 0,7u + 3 ».' }
+/** Lit la relation de récurrence (ou la forme explicite) et u₀ ; message clair sinon (rien n'est effacé). `nom` : lettre de la suite. */
+export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'rad', nom: NomSuite = 'u'): LectureSuite {
+  const { texte, explicite } = normaliserSuite(saisie, nom)
+  if (!texte) return { ok: false, erreur: `Écrivez la relation, par exemple « 0,7${nom} + 3 ».` }
+  // « uₙ₊₁ = … » tapé dans la case de v : ce n'est pas la tête de cette suite.
+  const autreTete = /^([uvwt])\s*(?:_?\s*\{?\s*n\s*(?:\+\s*1\s*)?\}?|\(\s*n\s*(?:\+\s*1\s*)?\)|ₙ₊₁|ₙ)\s*=/i.exec(texte)
+  if (autreTete && autreTete[1].toLowerCase() !== nom) return { ok: false, erreur: `Cette case est celle de la suite ${nom} : écrivez ${nom} pour le terme (« 1,2${nom} ») et n pour le rang.` }
   let arbre: Noeud
   try {
     arbre = analyser(texte, { variable: true, parametres: true })
@@ -107,18 +168,22 @@ export function lireSuite(saisie: string, u0Texte: string, mode: ModeAngle = 'ra
   } catch {
     /* déjà lu */
   }
-  if (avecX) return { ok: false, erreur: 'Écrivez u pour le terme (« 0,7u + 3 ») et n pour le rang, pas x.' }
-  const autres = [...lettres].filter((l) => l !== 'u' && l !== 'n')
-  if (autres.length) return { ok: false, erreur: `Lettre inconnue : ${autres[0]}. Seules u (le terme) et n (le rang) sont permises.` }
-  const recurrence = lettres.has('u') && explicite !== true
-  if (lettres.has('u') && explicite === true) return { ok: false, erreur: 'Une forme explicite s’écrit avec n seulement (« 2 × 1,5^n »).' }
-  const F = compilerXY(arbre, mode, {}, 'u', 'n')
+  if (avecX) return { ok: false, erreur: `Écrivez ${nom} pour le terme (« 0,7${nom} + 3 ») et n pour le rang, pas x.` }
+  const autres = [...lettres].filter((l) => l !== nom && l !== 'n')
+  if (autres.length) {
+    const l = autres[0]
+    if ((NOMS_SUITES as readonly string[]).includes(l)) return { ok: false, erreur: `Lettre ${l} : cette case est celle de la suite ${nom}. Écrivez ${nom} pour le terme (« 1,2${nom} ») et n pour le rang.` }
+    return { ok: false, erreur: `Lettre inconnue : ${l}. Seules ${nom} (le terme) et n (le rang) sont permises.` }
+  }
+  const recurrence = lettres.has(nom) && explicite !== true
+  if (lettres.has(nom) && explicite === true) return { ok: false, erreur: 'Une forme explicite s’écrit avec n seulement (« 2 × 1,5^n »).' }
+  const F = compilerXY(arbre, mode, {}, nom, 'n')
   const f = (u: number, n: number) => F(n, u)
-  const latexDroite = enLatex(renommer(renommer(arbre, 'u', 'u_n'), 'n', 'n'), mode, { fractions: true })
-  if (!recurrence) return { ok: true, recurrence: false, dependN: true, f, latex: `u_n = ${latexDroite}`, u0: f(0, 0), saisie: texte }
+  const latexDroite = enLatex(renommer(renommer(arbre, nom, `${nom}_n`), 'n', 'n'), mode, { fractions: true })
+  if (!recurrence) return { ok: true, recurrence: false, dependN: true, f, latex: `${nom}_n = ${latexDroite}`, u0: f(0, 0), saisie: texte, nom }
   const u0 = lireValeurSimple(u0Texte)
-  if (u0 === null) return { ok: false, erreur: 'Écrivez le premier terme u₀ (un nombre).' }
-  return { ok: true, recurrence: true, dependN: lettres.has('n'), f, latex: `u_{n+1} = ${latexDroite}`, u0, saisie: texte }
+  if (u0 === null) return { ok: false, erreur: `Écrivez le premier terme ${nom}₀ (un nombre).` }
+  return { ok: true, recurrence: true, dependN: lettres.has('n'), f, latex: `${nom}_{n+1} = ${latexDroite}`, u0, saisie: texte, nom }
 }
 
 /** Termes u₀ … u_N (NaN dès qu'un terme n'existe pas). */
@@ -146,13 +211,19 @@ export function limiteSuite(l: Extract<LectureSuite, { ok: true }>): { valeur: n
   return { valeur: a, latex: reconnaitre(a, 1e-7) ?? `\\approx ${String(Math.round(a * 100) / 100).replace('.', '{,}')}` }
 }
 
-/** « u_3 \approx 7{,}26 » : terme exact quand il a au plus deux décimales, sinon arrondi au centième. */
-export function latexTerme(k: number, v: number): string {
-  if (!Number.isFinite(v)) return `u_{${k}} \\text{ n’existe pas}`
+/** Valeur d'un terme : exacte quand elle a au plus deux décimales, sinon arrondie au centième (« ≈ ») ; null s'il n'existe pas. */
+export function valeurTerme(v: number): { exact: boolean; tex: string } | null {
+  if (!Number.isFinite(v)) return null
   const r2 = Math.round(v * 100) / 100
   const exact = Math.abs(v - r2) < 1e-9 * Math.max(1, Math.abs(v))
-  const txt = String(r2 === 0 ? 0 : r2).replace('.', '{,}')
-  return `u_{${k}} ${exact ? '=' : '\\approx'} ${txt}`
+  return { exact, tex: String(r2 === 0 ? 0 : r2).replace('.', '{,}') }
+}
+
+/** « u_3 \approx 7{,}26 » : terme exact quand il a au plus deux décimales, sinon arrondi au centième. */
+export function latexTerme(k: number, v: number, nom: NomSuite = 'u'): string {
+  const t = valeurTerme(v)
+  if (!t) return `${nom}_{${k}} \\text{ n’existe pas}`
+  return `${nom}_{${k}} ${t.exact ? '=' : '\\approx'} ${t.tex}`
 }
 
 /** Toile d'araignée : (u₀ ; 0) → (u₀ ; u₁) → (u₁ ; u₁) → (u₁ ; u₂) → … jusqu'au pas `k`. */
@@ -183,6 +254,18 @@ export function pasJoli(etendue: number, carreaux: number): number {
 export function vueSuite(t: number[], mode: Suite['vue'], limite: number | null, nVisibles: number): VueRepere {
   const vals = t.slice(0, Math.max(2, nVisibles + 1)).filter(Number.isFinite)
   if (limite !== null) vals.push(limite)
+  return vueDepuisValeurs(vals, mode, nVisibles)
+}
+
+/** Plusieurs suites en points sur le même repère : leurs valeurs montrées (et leurs limites) tiennent toutes dans la vue. */
+export function vueSuites(ts: number[][], limites: (number | null)[], nVisibles: number): VueRepere {
+  const vals: number[] = []
+  for (const t of ts) vals.push(...t.slice(0, Math.max(2, nVisibles + 1)).filter(Number.isFinite))
+  for (const l of limites) if (l !== null) vals.push(l)
+  return vueDepuisValeurs(vals, 'points', nVisibles)
+}
+
+function vueDepuisValeurs(vals: number[], mode: Suite['vue'], nVisibles: number): VueRepere {
   const lo = Math.min(0, ...vals)
   const hi = Math.max(0, ...vals)
   if (mode === 'points') {

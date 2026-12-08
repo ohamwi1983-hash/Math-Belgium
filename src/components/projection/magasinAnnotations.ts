@@ -133,6 +133,15 @@ export class MagasinAnnotations {
     pile.push({ avant: copier(avant), longueur: this.liste(page).length, n: ++this.compteur })
     this.modifs.set(page, pile)
   }
+  /** Plusieurs éléments modifiés d'un seul geste (« Terme suivant » de toutes les suites) : UN « Annuler » les remet tous. */
+  noterModifs(page: string, avants: ElementAnnotation[]) {
+    if (!avants.length) return
+    const pile = this.modifs.get(page) ?? []
+    const n = ++this.compteur
+    const longueur = this.liste(page).length
+    for (const avant of avants) pile.push({ avant: copier(avant), longueur, n })
+    this.modifs.set(page, pile)
+  }
   annuler(page: string) {
     const l = this.liste(page)
     const pile = this.retraits.get(page)
@@ -142,8 +151,12 @@ export class MagasinAnnotations {
     const modif = modifs?.[modifs.length - 1]
     if (modif && l.length <= modif.longueur && (!dernier || (dernier.n ?? 0) < modif.n)) {
       modifs!.pop()
-      if (l.some((x) => x.id === modif.avant.id)) {
-        this.remplacer(page, modif.avant)
+      // Geste groupé (`noterModifs`) : toutes ses modifications sont défaites ensemble.
+      const groupe = [modif]
+      while (modifs!.length && modifs![modifs!.length - 1].n === modif.n) groupe.push(modifs!.pop()!)
+      const presentes = groupe.filter((m) => l.some((x) => x.id === m.avant.id))
+      if (presentes.length) {
+        for (const m of presentes) this.remplacer(page, m.avant)
         return
       }
     }
