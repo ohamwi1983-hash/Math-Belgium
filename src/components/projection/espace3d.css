@@ -93,3 +93,35 @@
 .blanc-3d { font: 700 15px var(--sans); }
 .blanc-3d.actif { background: #182430; color: #fff; }
 .espace-texte { font-family: var(--sans, system-ui, sans-serif); }
+
+/* Surfaces z = f(x ; y) (08/12/2026) : colonne de droite de la scène (encarts, points lus, légendes) et onglet « Surfaces ». */
+.espace-colonne-html { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; color: #182430; }
+.espace-encart-titre, .espace-boite-point { position: absolute; box-sizing: border-box; font: 500 17px/1.35 var(--sans, system-ui, sans-serif); }
+.espace-encart-titre .math-inline, .espace-boite-point .math-inline { white-space: nowrap; }
+.espace-encart-equation { font-size: 19px; color: #b23a3a; margin-top: 2px; }
+.espace-boite-tangent { font-size: 16px; color: #1d52a8; margin-top: 2px; }
+.espace-legende-texte { font: 500 14px var(--mono, ui-monospace, monospace); fill: #33434f; font-variant-numeric: tabular-nums; }
+.espace-legende-note { font: italic 500 12px var(--sans, system-ui, sans-serif); fill: #6b7a86; }
+.espace-surface { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid #dfe7ec; border-radius: 12px; background: #fbfcfd; }
+.espace-surface--cachee .espace-surface-tete .math-inline { opacity: 0.45; }
+.projection-palette--espace .espace-surface-tete { height: auto; min-height: 44px; border-radius: 16px; }
+.projection-palette--espace .espace-surface-tete .math-inline { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.5; }
+.espace-surface-pastille { flex: none; width: 28px; height: 14px; border-radius: 7px; border: 1px solid rgb(24 36 48 / 0.25); }
+.espace-domaines { gap: 6px 12px; }
+.espace-domaine { flex-wrap: wrap; }
+.espace-domaine i { font-family: KaTeX_Math, 'Times New Roman', serif; font-size: 17px; }
+.espace-domaine .traceur-saisie { width: 92px; min-height: 44px; box-sizing: border-box; }
+.espace-libelle { font: 600 14px var(--sans); color: #33434f; }
+.espace-coupe { padding-left: 2px; }
+.espace-point-surface { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-left: 4px solid #1d52a8; border-radius: 6px; background: #f1f5fb; }
+.espace-point-tete { display: flex; align-items: center; gap: 6px; font-size: 17px; }
+.espace-point-tete .math-inline { flex: 1 1 auto; min-width: 0; white-space: normal; }
+.espace-tangent { margin: 0; font-size: 17px; color: #1d52a8; }
+.espace-ajout { align-self: flex-start; }
+/* Écran bas (téléphone en paysage, 870 × 400) : les quatre onglets passent en une rangée au-dessus du contenu (palette compacte),
+   le contenu défile seul ; cibles gardées à 44 px. */
+@media (max-height: 460px) {
+  .projection-blanc-outils .projection-palette--espace { flex-direction: column; gap: 6px; padding: 8px; }
+  .espace-onglets { flex-direction: row; width: auto; overflow-x: auto; scrollbar-width: none; flex: none; }
+  .espace-onglet { flex: 1 0 auto; padding: 0 10px; font-size: 13px; }
+}

@@ -29,7 +29,7 @@ import {
   valeurAnimeeDe,
   valeursCourbe,
 } from '../../lib/projection/traceurEnrichi'
-import type { Aire, CoinCurseurs, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
+import type { AvecParametres, Aire, CoinCurseurs, Liaison, Parametre, PointRepere, Tangente } from '../../lib/projection/traceurEnrichi'
 import {
   COULEURS_AIRES,
   couleurAireLibre,
@@ -205,7 +205,7 @@ function Bornes({ nom, p, appliquer }: { nom: string; p: Parametre; appliquer: (
 }
 
 /** Valeur affichée 10 fois par seconde pendant une animation. */
-function useTicAnimation(actif: boolean) {
+export function useTicAnimation(actif: boolean) {
   const [, setTic] = useState(0)
   useEffect(() => {
     if (!actif) return
@@ -215,13 +215,13 @@ function useTicAnimation(actif: boolean) {
 }
 
 /** Famille parcourue par l'animation en cours, à garder dans la courbe si « Laisser une trace » est coché. */
-const passagesDe = (c: Courbe) => (c.animation && c.trace ? prendrePassages(c.id) : [])
+const passagesDe = (c: AvecParametres) => (c.animation && c.trace ? prendrePassages(c.id) : [])
 
 /**
  * Une ligne de curseur (panneau du traceur ET panneau réduit « curseurs seuls ») : ▶ / ⏸ (animation partagée par les deux
  * écrans), curseur, valeur à toucher pour les bornes et le pas (sauf `t` d'une paramétrée : ses bornes sont dans son bloc).
  */
-function LigneParametre({ courbe, n, remplacer, className, suffixe = '' }: { courbe: Courbe; n: string; remplacer: (c: Courbe) => void; className: string; suffixe?: string }) {
+export function LigneParametre<C extends AvecParametres>({ courbe, n, remplacer, className, suffixe = '' }: { courbe: C; n: string; remplacer: (c: C) => void; className: string; suffixe?: string }) {
   const [bornes, setBornes] = useState(false)
   const p = courbe.params![n]
   const enCours = courbe.animation?.nom === n

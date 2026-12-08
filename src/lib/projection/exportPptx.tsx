@@ -10,6 +10,7 @@ import { espaceDe, SceneEspaceSvg } from '../../components/projection/Traceur3D'
 import { vueEspaceDe } from './vueEspace'
 import { latexObjet, latexSolide, resoudre, scene } from './espace'
 import type { Espace } from './espace'
+import { notesSurface, preparerSurfaces, surfacesDe } from './surfaces'
 import { EtiquettesCourbes } from '../../components/projection/Traceur'
 import { MathInline } from '../../components/Math'
 import { inlinerPolices, retirerPreferenceSombre, toutesLesReglesCss } from '../export/buildHtml'
@@ -632,14 +633,15 @@ const PDF_L = 720
 const PDF_H = 405
 
 /** Notes du présentateur : titre de la diapo, corrigé / réponse ; page blanche : sa place et ses courbes. */
-/** Notes d'une page « Espace (3D) » : solide, objets tapés (en texte), section et sa nature. */
-function notesEspace(x: Espace): string[] {
+/** Notes d'une page « Espace (3D) » : solide, objets tapés (en texte), section et sa nature, surfaces (08/12/2026). */
+function notesEspace(x: Espace, angle: PageBlanche['angle'] = 'rad'): string[] {
   const r = resoudre(x)
   const l = [...(x.solide ? [latexEnTexte(latexSolide(x.solide))] : []), ...x.objets.map((o) => latexEnTexte(latexObjet(o, r)))]
   if (x.section) {
     const sc = scene(x, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, { x: 0, y: 0, w: 1280, h: 720 })
     l.push(`Section par le plan ${'noms' in x.section ? x.section.noms.join('') : (x.objets.find((o) => o.id === (x.section as { plan: string }).plan)?.nom ?? '')}${sc.nature ? ` : ${sc.nature}` : ''}`)
   }
+  for (const sp of preparerSurfaces(surfacesDe(x), angle === 'deg' ? 'deg' : 'rad')) l.push(...notesSurface(sp, latexEnTexte))
   return l
 }
 
@@ -687,7 +689,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x, e.p.angle) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres]
 }

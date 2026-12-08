@@ -147,7 +147,7 @@ try {
   await page.waitForTimeout(400)
   verifier((await page.locator('.projection-palette--espace').count()) === 1, 'Espace choisi : le panneau « 3D » se déplie')
   verifier((await page.locator('.blanc-3d').textContent()) === '3D', 'Petite barre : bouton « 3D » (au lieu de f(x))')
-  verifier((await page.locator('.espace-onglet').allTextContents()).join(',') === 'Objets,Solides,Positions', 'Onglets Objets, Solides, Positions')
+  verifier((await page.locator('.espace-onglet').allTextContents()).join(',') === 'Objets,Solides,Positions,Surfaces', 'Onglets Objets, Solides, Positions, Surfaces (08/12/2026 : à la fin)')
   verifier((await page.locator('.espace-vue').allTextContents()).join(',') === 'libre,cavalière,face,dessus,côté,les quatre', 'Barre des vues : libre, cavalière, face, dessus, côté, les quatre')
   verifier((await page.locator('.espace-vue[aria-pressed="true"]').textContent()) === 'cavalière', 'Vue de départ : perspective cavalière (comme au cours)')
   verifier((await page.locator('.espace-svg').getAttribute('data-mode')) === 'cavaliere', 'Scène en cavalière')
