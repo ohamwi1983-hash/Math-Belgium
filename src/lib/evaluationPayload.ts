@@ -165,6 +165,7 @@ export type IdGenerateurPilote =
   | '56gen102' | '56gen103' | '56gen104' | '56gen105'
   | '56gen106' | '56gen107' | '56gen108'
   | '56gen109' | '56gen110' | '56gen111' | '56gen112' | '56gen113' | '56gen114' | '56gen115' | '56gen116' | '56gen117'
+  | '56gen119' | '56gen120' | '56gen121' | '56gen122' | '56gen123' | '56gen124' | '56gen125'
 
 export type { GeneratorConfig }
 

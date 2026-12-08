@@ -58,6 +58,7 @@ export const CH_56_LIMITES_ASYMPTOTES: ChapitreInfo = { chantier: '5e-6h', chapi
 export const CH_56_CONTINUITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'continuite', chapitreTitle: 'Continuité' }
 export const CH_56_DERIVEES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'derivees-et-applications', chapitreTitle: 'Dérivées et applications' }
 export const CH_56_STATISTIQUE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'statistique-a-deux-variables', chapitreTitle: 'Statistique à deux variables' }
+export const CH_56_EQUATIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'equations-inequations-trigonometriques', chapitreTitle: 'Équations et inéquations trigonométriques' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -641,4 +642,12 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen116': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen116').then((m) => ({ default: m.App56gen116 }))), // copie de 5gen80
   '56gen117': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen117').then((m) => ({ default: m.App56gen117 }))), // copie de 5gen81
   '56gen118': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen118').then((m) => ({ default: m.App56gen118 }))), // copie de 5gen82
+  // --- 5e (6h), « Équations et inéquations trigonométriques » (08/12/2026) : COPIES de 5gen10, 5gen55, 5gen11, puis nouveaux ---
+  '56gen119': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen119').then((m) => ({ default: m.App56gen119 }))), // copie de 5gen10
+  '56gen120': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen120').then((m) => ({ default: m.App56gen120 }))), // copie de 5gen55
+  '56gen121': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen121').then((m) => ({ default: m.App56gen121 }))), // copie de 5gen11
+  '56gen122': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen122').then((m) => ({ default: m.App56gen122 }))),
+  '56gen123': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen123').then((m) => ({ default: m.App56gen123 }))),
+  '56gen124': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen124').then((m) => ({ default: m.App56gen124 }))),
+  '56gen125': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen125').then((m) => ({ default: m.App56gen125 }))),
 }

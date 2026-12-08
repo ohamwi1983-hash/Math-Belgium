@@ -6125,3 +6125,115 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   `c56-stat/integ` : `verif-page.mjs`, `verif-gens.mjs`) : les dix générateurs ouverts DEPUIS LEUR CARTE du chapitre (iPhone 13,
   build complet servi par `vite preview`) — titre de la carte = titre de l'appli, en-tête « 5e (6h) », 0 erreur console,
   0 `.katex-error`, 0 NaN, `scrollWidth` = largeur ; les sept ateliers du chapitre ouverts dans leur panneau sans erreur.
+
+## 5e (6h), « Équations et inéquations trigonométriques » — copies 56gen119–56gen121, nouveaux 56gen122–56gen125 (08/12/2026)
+
+- **Copies identiques** (52 fichiers, `copier.mjs` du dossier de travail `c56-eqtrig/generateurs/outils`, repris de
+  `c56-derivees/D1`, en-tête « Copie 5e (6h) de … ») : 56gen119 ← 5gen10 (`generateurs56/equationsTrigonometriques`, point 4),
+  56gen120 ← 5gen55 (`inequationsTrigo`, point 7), 56gen121 ← 5gen11 (`extremumsSinusoide`, point 8). En-tête « 5e (6h) —
+  Entraînement » ⁄ « Équations et inéquations trigonométriques » (plus de « Chapitre 2 — Trigonométrie ») ; `id` du socle
+  « 56gen120 ». **Renvois au cours** remis à la numérotation 6h par des constantes LOCALES (méthode D1) : `COURS_EQUATIONS`
+  « (cours, point 4) » dans le corrigé de 56gen119 (la 4h importait le point 7), `COURS_EXTREMUMS` « (cours, point 8) » dans
+  celui de 56gen121 (point 6 en 4h), « (cours, point 7) » dans l'aide et le corrigé de 56gen120 (point 8 en 4h). Aucune
+  calculatrice nommée dans les textes des trois copies (calculatrice intégrée générique) : rien à changer pour la Casio
+  Graph Math+ ; profils `calcul` inchangés. Identité (`identite.ts`, 60 graines × (tirage libre + chaque variante),
+  660 tirages, instance ET sorties papier) : 0 écart une fois les renvois « (cours, point n) » normalisés.
+- **Convention des nouveaux** : celle du chantier D (`5e-6h/App56genN.tsx`, code dans `5e-6h/generateurs56/<nom>/` : `index.ts`
+  types + générateur, `format.ts` textes, `definition.ts`, `verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` sur
+  `commun56/adaptateurEcrans56.ts`) ; socle d'écrans `AppEcransTrigo` SANS modification ; écrans à la façon du professeur
+  (`saisie-reponses.md`) : étiquette KaTeX à gauche, « ex : » hors tirages (contrôlé), messages au gabarit, choix jugés ✗ ⁄ ✓
+  en une tentative (`bonneOption`, `piegeChoixRevele`, `aidesChoixDeuxNiveaux`), trois tentatives sur un champ, illisible ⁄
+  approchée SANS tentative, deux niveaux d'aide (propriété du cours, puis posée pour l'instance, jamais la réponse), corrigé
+  « comme au tableau » après chaque réponse, `?code=` par `genererAvecCode`. **Séries de solutions saisies comme 5gen10** :
+  « Aucune solution ⁄ Au moins une série d'angles », puis « x = » par ligne, « ex : π/5 + kπ/7 ou pi/5 + kpi/7 », « + Ajouter
+  une série », lecture `lireReseau` du professeur, réunions comparées (« kπ » = « 2kπ » et « π + 2kπ ») — exactes à 10⁻⁶
+  près (décimal proche = « valeur approchée » sans tentative) ou au centième. Module commun
+  `generateurs56/communEquationsTrigo/` : `coursPoint` (points 1–8), nombres EXACTS à racines `Rad` (somme de c·√n, produit,
+  quotient par p + q√n rendu rationnel, écriture `radL` au dénominateur commun « \dfrac{\sqrt{6}-\sqrt{2}}{4} », « 2+\sqrt{3} »),
+  sin ⁄ cos ⁄ tan exacts des multiples de π ⁄ 6 et π ⁄ 4, arcsin ⁄ arctan remarquables, angles mixtes qπ + r (déphasages
+  entiers « 3x − 4 »), `elementaires.ts` (trig(kx) = v → séries exactes ou arrondies), `series.ts` (lecture, comparaison des
+  réunions à tolérance donnée, champ « séries »). Registres : `registry.ts` (`CH_56_EQUATIONS_TRIGO`),
+  `EVALUATION_ADAPTER_REGISTRY_56` (56gen119–125, `versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts`
+  (`equations-elementaires`, `inequations-trigonometriques` ×2, `extremums-sinusoide`, `formules-addition`, `equations-formules`,
+  `a-cos-b-sin` ; processus de la 4h pour les copies), `chapitresFonctionnels.ts` (**chapitre activé**), `REGROUPEMENTS` (copies =
+  ceux de 5gen10, 5gen55, 5gen11 ; nouveaux : voir chaque générateur). Pas de quiz (aucune banque vrai ⁄ faux demandée).
+- **56gen122 « Formules trigonométriques »** (points 1–3 ; ex. 5 A et B, synth. 1–5). Variantes `valeurExacte` (sin, cos ou
+  tan de 15°, 75°, 105°, 165°, 195°, 255°, 285°, 435° = 405° + 30°, π ⁄ 12, 5π ⁄ 12, 7π ⁄ 12, 11π ⁄ 12, 13π ⁄ 12, 17π ⁄ 12, 19π ⁄ 12,
+  −π ⁄ 12 ; écrans : décomposition en deux angles remarquables — choix, leurres 2 × θ ⁄ 2, (θ + 10°) − 10°, 3 × θ ⁄ 3 —,
+  formule — choix : la bonne, sin a ± sin b (exploration 1), signe changé, formule d'une autre fonction —, valeur exacte
+  « ex : (√7 − 1)/5 » avec le rappel « Saisie : sqrt(…) pour √ »), `quadrants` (sin a ou cos a et cos b ou sin b donnés avec
+  l'intervalle — degrés ou radians —, valeurs 3 ⁄ 5, 5 ⁄ 13, 8 ⁄ 17, 7 ⁄ 25, 1 ⁄ 3, 2 ⁄ 3, 1 ⁄ 4, 2 ⁄ 5 (écrite « −0,4 » comme le
+  manuel) ; écrans : l'autre nombre de a (signe !), de b, puis sin(a ± b), cos(a ± b), sin 2a, cos 2a ou tan 2a), `produitSomme`
+  (sin px ± sin qx, cos px ± cos qx → produit ; sin ax cos bx, cos cos, sin sin → somme ; écrans : la formule — choix du SECOND
+  MEMBRE parmi les quatre formules —, les deux angles « (p + q) ⁄ 2 = », « (p − q) ⁄ 2 = » ou « a − b = », « a + b = », expressions
+  en x comparées en quatre points, signe libre quand l'angle est porté par un cosinus). Messages : sin(a + b) = sin a + sin b,
+  signe du quadrant, carré donné au lieu de la racine, angles échangés, demi-somme non divisée par 2. Papier : « Calcule la
+  valeur exacte de … à l'aide d'une formule d'addition, sans calculatrice. », « On sait que … Calcule la valeur exacte de … »,
+  « Transforme … en produit ⁄ en somme ou en différence. » (quatre formes regroupées). `valeurExacte` : `calcul: 'exacte'` (la
+  Graph Math+ affiche sin 15° exact en mode Math). Niveaux : valeur exacte 3 · 8, quadrants 3 · 8 (deux angles) ⁄ 2 · 6 (angle
+  double), produit ⁄ somme 1 · 6.
+- **56gen123 « Équations avec formules »** (point 5 ; synth. 7, 8, 9, ex. 7). Variantes `duplication` (sin 2x + c·sin x = 0 ou
+  + c·cos x = 0, c ∈ {±1, ±√2, ±√3, ±2}, parfois écrite « sin 2x = 2 sin x » ; écrans : transformation — choix : mise en évidence
+  juste, 2 oublié, division par le facteur (solutions perdues), sin 2x = 2 sin x —, équations simples — choix : « ou », « et »,
+  signe, facteur oublié —, solutions), `simpson` (sin px ± sin qx = 0, cos px ± cos qx = 0, et sin x + sin 2x + sin 3x = 0 ⁄ cos
+  du manuel ; leurres : angles non divisés par 2, autre formule, sin p + sin q = sin(p + q)), `secondDegre` (A·t² + B·t + C, t =
+  cos x ou sin x, racines dans {0, ±1 ⁄ 2, ±1, ±3 ⁄ 2, ±2, 3}, une au moins dans [−1 ; 1] ; écrite telle quelle, avec sin² ⁄ cos² à
+  remplacer — « cos²x − sin²x − 3 cos x − 1 = 0 » de la synthèse 8 — ou avec cos 2x ; écrans : équation en t — choix : leurres
+  sin² = 1 + cos², constante oubliée, cos 2x = 2 cos² x, cos 2x = 1 − 2 cos² x, signe —, valeurs de t (« t₁ = », « t₂ = »,
+  « + Ajouter une valeur », TOUTES les racines même hors de [−1 ; 1]), solutions), `homogene` (a sin²x + b sin x cos x + c cos²x
+  = 0 ; racines en tan rationnelles — arctan 2 ≈ 1,11 —, ±√3, ±√3 ⁄ 3, ou a = 0 un quart des fois : cos x = 0 DONNE des solutions ;
+  écrans : « cos x = 0 ? » — choix : aucune solution, on peut diviser ⁄ des solutions, on les garde ⁄ inutile de vérifier —,
+  équation en t = tan x — choix : 1 ⁄ tan x (division par sin²), signes, terme du milieu —, valeurs de t, solutions). Papier :
+  « On considère l'équation … Résous cette équation dans ℝ (valeurs exactes si possible, sinon arrondies au centième). »
+  (regroupée). `calcul: 'calculatrice'` pour les racines arctan non remarquables. Niveaux : duplication et Simpson 3 · 8,
+  second degré 4 · 8 (piège 1 constant : racine à écarter possible), homogène 4 · 10 ⁄ 5 · 11 (arrondis).
+- **56gen124 « a·cos x + b·sin x = c »** (point 6 ; expl. 5, synth. 10, ex. 7 série 5). Convention du manuel : a cos x + b sin x =
+  r sin(x + θ), r = √(a² + b²), **sin θ = a ⁄ r, cos θ = b ⁄ r** (tan θ = a ⁄ b, quadrant donné par les signes : le manuel
+  n'écrit que tan θ, valable pour a, b > 0). Variantes `remarquable` ((1 ; √3), (√3 ; 1), (1 ; 1) × λ, signes tirés : θ multiple
+  de π ⁄ 12, c ⁄ r ∈ {±1 ⁄ 2, ±√2 ⁄ 2, ±√3 ⁄ 2, ±1}), `approche` (a, b entiers non proportionnels — (5 ; 2), (3 ; 4)… —, θ et
+  solutions au centième, valeurs jamais à un demi-centième d'un arrondi), `aucune` (c entier, c² > a² + b², base de l'une ou de
+  l'autre). Écrans : r (exact, « ex : 3√7 ou 3sqrt(7) »), θ (« θ (radians) = », à 2π près ; exact si remarquable, sinon au
+  centième), l'équation (choix : r sin(x + θ), r sin(x − θ), r cos(x + θ), (a² + b²) sin(x + θ)), solutions (« Aucune solution ⁄
+  Au moins une série d'angles »). Messages : a² + b² sans racine, a + b, θ décalé de π (arctan sans le quadrant), a et b
+  échangés, valeurs de x + θ données pour x, une série oubliée, période π. Papier : « … en écrivant son premier membre sous la
+  forme r sin(x + θ) (valeurs exactes si possible, sinon arrondies au centième). » (regroupée ; même consigne sans solution).
+  Niveaux : 4 · 10 (exact), 5 · 11 (arrondis).
+- **56gen125 « Inéquations sur le cercle »** (point 7 ; synth. 11, ex. 8). trig(mx + p) ⋚ a dans ℝ, m de 1 à 6, p = 0, ±π ⁄ k ou
+  un entier (« cos(3x − 4) »). Variantes `remarquable` (sin, cos), `approche` (a décimal), `tangente` (remarquable ou non ;
+  extrémité ±π ⁄ 2 toujours ouverte), `special` (|a| ⩾ 1 : toujours vraie, impossible, ou un seul point — sin(6x + 3) ⩽ −1 —, un
+  tiers de « point » ; « tout sauf un point » écarté). Écrans : nature (choix : un arc, un seul point, tous les points (S = ℝ),
+  aucun (S = ∅)) ; arc : u₁, u₂ dans le sens trigonométrique (u₁ à une période près, u₂ jugé avec u₁ : même tour), retour à x :
+  x₁, x₂ (même règle) et T = période ⁄ m (exacte), crochets (choix entre quatre ensembles ⋃ₖ ]x₁ + kT ; x₂ + kT[…) ; point : u₀
+  puis la série. Puces fixes à quatre. Exemples « kπ/7 ou kpi/7 » choisis loin de la réponse (même à une période près).
+  Messages : arc complémentaire, u₂ < u₁, plus d'un tour, symétries sin (α, π − α) ⁄ cos (±β), période non divisée,
+  déphasage retiré après la division, signe, asymptote de la tangente. Papier : « On considère l'inéquation … Résous cette
+  inéquation dans ℝ à l'aide du cercle trigonométrique (valeurs exactes si possible, sinon arrondies au centième). » (regroupée,
+  même consigne pour toutes les natures). Cas particulier (`special`, « Inéquation toujours vraie, impossible ou réduite à un
+  point ») : critères FIXES (4 · 8) — une, deux ou trois étapes selon la nature, le niveau de la feuille ne la trahit pas.
+  Niveaux : 3 · 10 (exact), 4 · 11 (arrondis).
+- **Mesuré** (dossier de travail `c56-eqtrig/generateurs/outils` : `collecteur.ts`, `identite.ts`, `parcours.mjs`, `docs.mjs` ;
+  `manuel.py` sympy) : collecteur 300 tirages par variante (4 200) — KaTeX strict de toutes les consignes, étiquettes, options,
+  aides, réponses, corrigés, énoncés papier, barèmes et lignes regroupées ; 0 notation clavier ⁄ NaN ⁄ point décimal ⁄ tiret ⁄
+  majuscule d'insistance ⁄ numéro de chapitre ; renvois « (cours, point n) » dans les points du générateur ; corrigé : une lettre
+  par écran, « Ce qu'on utilise », « Calcul » (chaque ligne avec une relation), « Résultat », un « Piège » ; 23 650 réponses
+  justes tapées comme un élève (écriture clavier « (√6 − √2)/4 », LaTeX recopié, séries coupées en deux — période doublée —,
+  « x = » de tête, θ + 2π, arc et bornes décalés d'une période, ordre des racines inversé, « (8x)/2 ») acceptées sans approchée
+  ni message ciblé ; fausses refusées ; illisible → `parse_error` ; exemple du placeholder jamais juste et toujours lisible ;
+  barème = 4 ; niveau jamais provisoire ; `?code=` 540 ⁄ 540 ; contrôles numériques indépendants (valeur = Math.sin ⁄ cos ⁄ tan de
+  l'angle, sin² + cos² = 1 et quadrant, cible recalculée par atan2, identité produit ⁄ somme en quatre points ; équations : chaque
+  série annule l'équation de départ — relue depuis son LaTeX — ET chaque zéro de [0 ; 2π] (balayage 20 000 points, bissection,
+  zéros doubles) est dans une série ; racines de t ; r sin(x + θ) = a cos x + b sin x, |c| > r pour « aucune » ; inéquations :
+  vérité numérique sur 4 000 points de [−2π ; 2π] = appartenance à l'ensemble, crochets aux extrémités, point solution) :
+  0 anomalie. Répartition : 56gen123 homogène exact 12 % ; 56gen125 tangente exacte 78 %, cas particulier tout ⁄ aucun ⁄ point
+  30 ⁄ 32 ⁄ 38 %. Phrases des textes de l'élève : aucune de plus de 25 mots (`phrases.ts`, 7 entre 21 et 24). Parcours réels
+  (build de test, iPhone 13 clair dsf 2 et 1 280 px sombre ; `?code=` de chaque variante × 3 : passe juste par l'interface —
+  choix, champs, « Aucune solution ⁄ Au moins une série d'angles » et « + Ajouter une série ⁄ valeur » —, passe illisible sur le
+  premier écran à champs, passe fausse — trois réponses fausses ou un choix faux, réponse révélée — ; copies 56gen119–121 ouvertes
+  quatre fois chacune, en-tête vérifié) : 24 ouvertures, 84 parcours, 255 écrans validés, 28 passes fausses, 0 défaut (0 erreur
+  console, scrollWidth = largeur, 0 `.katex-error`, 0 « $ », 0 numéro de chapitre). Documents réels (serveur Vite de contrôle,
+  `construirePlan` → `genererDocumentsDepuisPlan`, les sept générateurs, toutes leurs variantes : évaluation 2 séries + aménagée
+  + corrigé + grille + Word copie ⁄ corrigé ⁄ grille, calculatrice interdite et autorisée (deux colonnes) ; feuille + aménagée,
+  une et deux colonnes) : 20 HTML, 6 Word non vides, 0 `.katex-error`, 0 débordement à 680 ⁄ 820 ⁄ 1 280 px, 17 à 42 lignes
+  regroupées ; une formule de 56gen119 (famille « produit » héritée de 5gen10, « (cos(x + 1) − 0,7)(tan(x + π/3) + √3/3) = 0 »)
+  dépasse de 21 px sa colonne en feuille DEUX colonnes à 680 px — copie identique à la 4h, laissée telle quelle. Données des
+  quadrants de 56gen122 écrites en formules séparées (une seule formule dépassait de 10 px en deux colonnes).
