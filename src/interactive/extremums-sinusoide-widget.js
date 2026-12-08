@@ -51,6 +51,7 @@
     '.ligne-select{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin-bottom:14px;}' +
     '.ligne-select label{font-weight:600;color:var(--ink,#241f1a);}' +
     'select{max-width:100%;min-width:0;font:inherit;padding:6px 10px;border-radius:var(--radius,3px);border:1px solid var(--line,#e2d8c8);background:var(--surface,#fff);color:var(--ink,#241f1a);}' +
+    'select,button{min-height:44px;}input[type="range"]{min-height:44px;margin:0;}' + // cibles ≥ 44 px (08/12/2026)
     '.panneaux{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:14px;}' +
     '.panneau{background:var(--surface-2,#faf6f0);border-radius:var(--radius,3px);padding:6px;}' +
     '#svg-cercle{width:100%;max-width:220px;height:auto;display:block;}' +

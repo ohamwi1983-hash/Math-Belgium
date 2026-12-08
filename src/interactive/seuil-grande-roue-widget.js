@@ -111,6 +111,7 @@
     ".ligne{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;}" +
     ".ligne label{font-weight:600;color:var(--ink,#241f1a);}" +
     "select{font:inherit;padding:6px 10px;border-radius:var(--radius,3px);border:1px solid var(--line,#e2d8c8);background:var(--surface,#fff);color:var(--ink,#241f1a);}" +
+    'select,button{min-height:44px;}input[type="range"]{min-height:44px;margin:0;}' + // cibles ≥ 44 px (08/12/2026)
     ".curseur{display:flex;flex-direction:column;gap:6px;}" +
     ".curseur label{font-family:var(--serif,serif);font-style:italic;font-weight:700;color:var(--accent-ink,#7a3212);}" +
     ".curseur-row{display:flex;align-items:center;gap:12px;}" +
@@ -263,7 +264,7 @@
       var yAxe = py(0);
       svg.appendChild(el("line", { x1: G_X0, x2: G_X1, y1: yAxe, y2: yAxe, class: "axe", "marker-end": "url(#fleche)" }));
       svg.appendChild(el("line", { x1: G_X0, x2: G_X0, y1: py(Y_MIN), y2: MARGE_H - 4, class: "axe", "marker-end": "url(#fleche)" }));
-      svg.appendChild(el("text", { x: G_X1 - 2, y: yAxe + 24, "text-anchor": "end", class: "etiq" }, "t (min)"));
+      svg.appendChild(el("text", { x: G_X1 - 2, y: yAxe + 31, "text-anchor": "end", class: "etiq" }, "t (min)"));
       svg.appendChild(el("text", { x: G_X0 + 6, y: MARGE_H + 6, class: "etiq" }, "h (m)"));
       [0, 2, 4, 6, 8, 10, 12, 14, 16].forEach(function (t) {
         var x = pxT(t);

@@ -78,6 +78,7 @@
     '.formule-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}' +
     '.formule{font-family:var(--serif,serif);font-style:italic;font-size:1.1rem;font-weight:600;color:var(--ink,#241f1a);}' +
     '.formule-row select{font-family:inherit;font-size:1.05rem;font-weight:700;color:var(--accent-ink,#7a3212);background:var(--surface,#fff);border:1px solid var(--line,#e2d8c8);border-radius:var(--radius,3px);padding:3px 8px;cursor:pointer;}' +
+    'select,button{min-height:44px;}input[type="range"]{min-height:44px;margin:0;}' + // cibles ≥ 44 px (08/12/2026)
     '.graphe-zone{display:flex;justify-content:center;margin-bottom:12px;}' +
     'svg{width:100%;max-width:240px;height:auto;background:var(--surface-2,#faf6f0);border-radius:var(--radius,3px);}' +
     '.axe{stroke:var(--ink-soft,#6b6055);stroke-width:1.3;}' +
