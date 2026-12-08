@@ -1,5 +1,7 @@
 // Tests des parties PURES des surfaces z = f(x ; y) du traceur 3D (08/12/2026) : lecture des saisies, maillage et trous, coupes
 // et lignes de niveau, point et plan tangent, paramètres, conservation (une page sans surface relue et dessinée à l'identique).
+// Relations F(x ; y ; z) = G(x ; y ; z) (08/12/2026) : lecture (plan et z = f(x ; y) comme avant), marching cubes, coupes et
+// leurs équations, scène, conservation, notes.
 // NON importé par l'application :
 //   npx esbuild scripts/verif-projection/purs-surfaces.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=<tmp>/surfaces.mjs && node <tmp>/surfaces.mjs
 import assert from 'node:assert/strict'
@@ -27,9 +29,11 @@ import {
   preparerSurfaces,
   surfacesAnimees,
   surfacesDe,
+  tracerEncart,
   valeursSurface,
 } from '../../src/lib/projection/surfaces'
 import type { SurfaceEspace } from '../../src/lib/projection/surfaces'
+import { coupeRelation, equationCoupeRelation, estPlanRelation, fonctionRelation, maillerRelation } from '../../src/lib/projection/surfacesImplicites'
 import { arreterAnimation, basculerAnimation, valeursCourbe } from '../../src/lib/projection/traceurEnrichi'
 
 let n = 0
@@ -75,10 +79,13 @@ test('Paramètres : « z = a·x² + y² » → curseur a (y n’est pas un param
 })
 
 test('Saisies illisibles : message clair, rien n’est effacé ; « z = x + y » reste un plan comme avant', () => {
-  for (const s of ['z = x² + * y', 'z = 2z + x²', 'z = ', 'f(x ; y) = x = y']) {
+  for (const s of ['z = x² + * y', 'z = ', 'f(x ; y) = x = y']) {
     const l = lireSaisieEspace(s, ctx())
     assert.ok(!l.ok && l.erreur.length > 10, `${s} → ${JSON.stringify(l)}`)
   }
+  // z des deux côtés (08/12/2026) : ce n'est plus une erreur, c'est une relation F(x ; y ; z) = G(x ; y ; z).
+  const zz = lireSaisieEspace('z = 2z + x²', ctx())
+  assert.ok(zz.ok && zz.sorte === 'relation', JSON.stringify(zz))
   assert.ok(estPremierDegre('x + y') && estPremierDegre('2x - 4y + 3') && !estPremierDegre('x² - y²') && !estPremierDegre('x·y'))
   const plan = lireSaisieEspace('z = x + y', ctx())
   assert.ok(plan.ok && plan.sorte === 'plan', JSON.stringify(plan))
@@ -349,6 +356,151 @@ test('Conservation : une page sans surface est relue et dessinée À L’IDENTIQ
   const vue = { theta: 30, phi: 25, zoom: 1 }
   assert.deepEqual(scene(JSON.parse(JSON.stringify(avec)), 'libre', vue, CADRE, { maintenant: 5 }).prims, scene(avec, 'libre', vue, CADRE, { maintenant: 5 }).prims)
   assert.ok(net(latexSurface({ nom: 'f', saisie: 'x² - y²' })).startsWith('f(x\\,;y) = x^{2}'))
+})
+
+// ---------- relations F(x ; y ; z) = G(x ; y ; z) (08/12/2026) ----------
+
+const rel = (saisie: string, autres: Partial<SurfaceEspace> = {}): SurfaceEspace => ({ id: `r-${saisie}`, nom: 'S1', saisie, teinte: 'vif', domaine: [-4, 4, -4, 4], domaineZ: [-4, 4], relation: true, ...autres })
+const BOITE: [number, number, number, number, number, number] = [-4, 4, -4, 4, -4, 4]
+const F3 = (saisie: string, valeurs: Record<string, number> = {}) => fonctionRelation({ saisie }, 'rad', valeurs)!
+
+test('Relations : cône, sphère, cylindre, ellipsoïde, hyperboloïde, paraboloïde « x = y² + z² » ; plan et z = f(x ; y) comme avant', () => {
+  for (const t of ['z² = x² + y²', 'x² + y² + z² = 9', 'x² + y² = 4', 'x²/4 + y²/9 + z² = 1', 'z² − x² − y² = 1', 'x = y² + z²', 'y = x²']) {
+    const l = lireSaisieEspace(t, ctx())
+    assert.ok(l.ok && l.sorte === 'relation' && l.nom === 'S1' && l.latex.startsWith('S_{1} : '), `${t} → ${JSON.stringify(l)}`)
+  }
+  const sph = lireSaisieEspace('x² + y² + z² = 9', ctx())
+  assert.ok(sph.ok && sph.sorte === 'relation' && sph.saisie === 'x² + y² + z² = 9' && net(sph.latex) === 'S_{1} : x^{2} + y^{2} + z^{2} = 9', JSON.stringify(sph))
+  // Premier degré sans paramètre : un PLAN, comme avant (et refusé en 4e comme avant).
+  const p = lireSaisieEspace('x + y + z = 3', ctx())
+  assert.ok(p.ok && p.sorte === 'plan')
+  const p4 = lireSaisieEspace('x + y + z = 3', ctx({ quatrieme: true }))
+  assert.ok(!p4.ok && /En 4e/.test(p4.erreur))
+  // « z = … » sans z à droite : surface-fonction (point, plan tangent) comme avant.
+  const f1 = lireSaisieEspace('z = x² + y²', ctx())
+  assert.ok(f1.ok && f1.sorte === 'surface')
+  const z2 = lireSaisieEspace('z = x + y', ctx())
+  assert.ok(z2.ok && z2.sorte === 'plan')
+  // Droite paramétrique (« ; ») : inchangée.
+  const d = lireSaisieEspace('(x ; y ; z) = (2 ; 1 ; 3) + k(1 ; 2 ; −1)', ctx())
+  assert.ok(d.ok && d.sorte === 'droite')
+  // Paramètres, nom donné, noms libres.
+  const a = lireSaisieEspace('x² + y² = a·z²', ctx())
+  assert.ok(a.ok && a.sorte === 'relation' && JSON.stringify(a.params) === '["a"]', JSON.stringify(a))
+  const nomme = lireSaisieEspace('S : x² + y² + z² = 9', ctx())
+  assert.ok(nomme.ok && nomme.nom === 'S')
+  const deux = lireSaisieEspace('z² = x² + y²', ctx({ pris: ['S1'] }))
+  assert.ok(deux.ok && deux.nom === 'S2')
+  // Lecture tolérante : « − », espaces ; messages clairs, la saisie n'est pas touchée.
+  for (const [t, motif] of [['x² + y² = ', /à droite/], ['= x² + y²', /à gauche/], ['x² + y = z = 1', /un seul « = »/], ['x² + * y = 4', /Exemple/], ['A² + x = 1', /pas connue/]] as const) {
+    const l = lireSaisieEspace(t, ctx())
+    assert.ok(!l.ok && motif.test(l.erreur), `${t} → ${JSON.stringify(l)}`)
+  }
+  // Point et plan tangent : seulement sur une surface-fonction.
+  const pt = lireSaisieEspace('P(1 ; 2) sur S1', ctx(), [rel('x² + y² + z² = 9')])
+  assert.ok(!pt.ok && /non disponibles|pas disponibles/.test(pt.erreur), JSON.stringify(pt))
+})
+
+test('Marching cubes : sphère x² + y² + z² = 9 (points à 3 près de 0,01, normales vers l’extérieur), cylindre, trous', () => {
+  const m = maillerRelation(F3('x² + y² + z² = 9'), BOITE, 32)
+  assert.ok(m.polys.length > 1500, `${m.polys.length} polygones`)
+  let ecart = 0
+  let dehors = 0
+  for (const p of m.polys) {
+    for (const q of p.pts) ecart = Math.max(ecart, Math.abs(Math.hypot(q.x, q.y, q.z) - 3))
+    const c = p.pts[0]
+    if (c.x * p.n.x + c.y * p.n.y + c.z * p.n.z > 0) dehors++
+    assert.ok(p.pts.length >= 3 && p.pts.length <= 12)
+  }
+  assert.ok(ecart < 0.01, `écart ${ecart}`)
+  assert.equal(dehors, m.polys.length)
+  assert.ok(proche(m.zmin, -3, 0.01) && proche(m.zmax, 3, 0.01), `${m.zmin} ${m.zmax}`)
+  // Plus léger pendant un geste.
+  assert.ok(maillerRelation(F3('x² + y² + z² = 9'), BOITE, 16).polys.length < m.polys.length / 3)
+  // Cylindre x² + y² = 4 : tous les points sur le cercle de rayon 2, sur toute la hauteur de la boîte.
+  const cyl = maillerRelation(F3('x² + y² = 4'), BOITE, 24)
+  assert.ok(cyl.polys.every((p) => p.pts.every((q) => Math.abs(Math.hypot(q.x, q.y) - 2) < 0.02)))
+  assert.ok(proche(cyl.zmin, -4) && proche(cyl.zmax, 4))
+  // Trous : √(x) = z n'existe que pour x ≥ 0 (aucun polygone de l'autre côté), jamais d'erreur ; ensemble vide : aucun polygone.
+  const racine = maillerRelation(F3('√(x) = z'), BOITE, 20)
+  assert.ok(racine.trous > 0 && racine.polys.every((p) => p.pts.every((q) => q.x >= -1e-9)))
+  assert.equal(maillerRelation(F3('x² + y² + z² = -1'), BOITE, 16).polys.length, 0)
+  assert.ok(estPlanRelation('x + 2y - z = 4') && !estPlanRelation('x² + y = 1'))
+})
+
+test('Coupes d’une relation : cône par z = 2 → cercle x² + y² = 4 (marching squares) ; équations simplifiées', () => {
+  const c = coupeRelation(F3('z² = x² + y²'), BOITE, 'z', 2)
+  assert.ok(c.courbes.length >= 1 && c.segs.length > 100)
+  for (const l of c.courbes) for (const p of l) assert.ok(Math.abs(Math.hypot(p.x, p.y) - 2) < 0.01 && p.z === 2)
+  const eq = (s: string, axe: 'x' | 'y' | 'z', k: number, v: Record<string, number> = {}) => equationCoupeRelation({ saisie: s }, axe, k, 'rad', v)
+  assert.equal(eq('z² = x² + y²', 'z', 2), 'x^{2} + y^{2} = 4')
+  assert.equal(eq('x² + y² + z² = 9', 'x', 1), 'y^{2} + z^{2} = 8')
+  assert.equal(eq('x²/4 + y²/9 + z² = 1', 'z', 0), '\\frac{x^{2}}{4} + \\frac{y^{2}}{9} = 1')
+  assert.equal(eq('z² - x² - y² = 1', 'y', 0), 'z^{2} - x^{2} = 1')
+  assert.equal(eq('x = y² + z²', 'x', 2), 'y^{2} + z^{2} = 2')
+  assert.equal(eq('2x² + 2y² = 8 + 0z', 'z', 1), 'x^{2} + y^{2} = 4')
+  assert.equal(eq('x² + y² = a·z²', 'z', 1, { a: 2 }), 'x^{2} + y^{2} = 2')
+  // Pas un polynôme : la relation avec k remplacé.
+  assert.ok(/\\sin/.test(eq('sin(x) + y = z', 'x', 1) ?? ''))
+  // Encart « à plat » : repère orthonormé, lettres du plan de coupe.
+  const sp = preparerSurfaces([rel('z² = x² + y²', { coupe: { id: 'c', axe: 'z', params: { k: { v: 2, min: -4, max: 4, pas: 0.1 } }, animation: null } })], 'rad', 5)[0]
+  assert.equal(sp.coupe?.equation, 'x^{2} + y^{2} = 4')
+  assert.deepEqual(sp.coupe?.plat?.lettres, ['x', 'y'])
+  const tr = tracerEncart(sp, { x: 0, y: 0, w: 200, h: 100 })!
+  const rayons = tr.segs.flat().map(([u, v]) => Math.hypot(u - 100, v - 50))
+  assert.ok(Math.max(...rayons) - Math.min(...rayons) < 0.5, 'le cercle reste un cercle dans l’encart')
+})
+
+test('Scène avec une relation : facettes coloriées (ordre du peintre), axes cachés en pointillé, filet, coupe ; paramètres animés', () => {
+  const e = espaceSurfaces([rel('x² + y² + z² = 9', { coupe: { id: 'c', axe: 'z', params: { k: { v: 1, min: -4, max: 4, pas: 0.1 } }, animation: null } })])
+  const vue = { theta: 30, phi: 25, zoom: 1 }
+  const sc = scene(e, 'libre', vue, CADRE, { maintenant: 5 })
+  const fac = sc.prims.filter((p) => p.k === 'poly' && p.role === 'surface-S1') as Extract<Primitive, { k: 'poly' }>[]
+  assert.ok(fac.length > 1500, `${fac.length}`)
+  assert.ok(new Set(fac.map((p) => p.fill)).size > 20, 'couleurs selon la hauteur')
+  assert.ok(sc.prims.some((p) => p.k === 'seg' && p.role === 'filet-S1'), 'filet')
+  assert.ok(sc.prims.some((p) => p.k === 'seg' && p.role.startsWith('axe-') && p.cache), 'axes en partie cachés par la sphère')
+  assert.ok(sc.prims.some((p) => p.k === 'ligne' && p.role === 'coupe-S1') && sc.prims.some((p) => p.role === 'plan-coupe-S1'))
+  assert.equal(sc.echelleZ, 1)
+  // Maillage allégé (geste, animation) : moins de facettes, même cadrage.
+  const leger = scene(e, 'libre', vue, CADRE, { maintenant: 5, maillageRelation: 16 })
+  assert.ok(leger.prims.filter((p) => p.role === 'surface-S1').length < fac.length / 3)
+  assert.deepEqual(leger.ecran({ x: 1, y: 2, z: 3 }), sc.ecran({ x: 1, y: 2, z: 3 }))
+  // Paramètre animé : x² + y² = a·z² (a : curseur, valeur partagée par les deux écrans au même instant).
+  const cone = rel('x² + y² = a·z²', { params: { a: { v: 1, min: 0.5, max: 2, pas: 0.1 } }, animation: null })
+  const anime = basculerAnimation(cone, 'a', 1000)
+  const v1 = valeursSurface(anime, 1500).a
+  const v2 = valeursSurface(anime, 3000).a
+  assert.ok(v1 !== v2)
+  const s1 = scene(espaceSurfaces([anime]), 'libre', vue, CADRE, { maintenant: 1500, maillageRelation: 16 })
+  const s2 = scene(espaceSurfaces([anime]), 'libre', vue, CADRE, { maintenant: 3000, maillageRelation: 16 })
+  assert.notDeepEqual(s1.prims.filter((p) => p.role === 'surface-S1'), s2.prims.filter((p) => p.role === 'surface-S1'))
+  assert.ok(surfacesAnimees([anime]))
+  // Avec une surface-fonction et un plan : tout cohabite.
+  const mix = { ...espaceSurfaces([rel('x² + y² = 4'), surf('x² - y²')]), objets: [{ id: 'p', nom: 'pi1', sorte: 'plan', def: { eq: [0, 0, 1, 1] }, couleur: '#d9822b' }] } as Espace
+  const sm = scene(mix, 'libre', vue, CADRE, { maintenant: 5 })
+  assert.ok(sm.prims.some((p) => p.role === 'surface-S1') && sm.prims.some((p) => p.role === 'surface-f') && sm.prims.some((p) => p.role === 'plan-p'))
+})
+
+test('Conservation et notes : relation relue à l’identique (JSON), lecture tolérante ; notes du PowerPoint', () => {
+  const avec = espaceSurfaces([rel('z² = x² + y²', { coupe: { id: 'c', axe: 'z', params: { k: { v: 2, min: -4, max: 4, pas: 0.1 } }, animation: null } })])
+  const vue = { theta: 40, phi: 20, zoom: 1 }
+  assert.deepEqual(scene(JSON.parse(JSON.stringify(avec)), 'libre', vue, CADRE, { maintenant: 5 }).prims, scene(avec, 'libre', vue, CADRE, { maintenant: 5 }).prims)
+  const lu = surfacesDe({ surfaces: [{ id: 'r', nom: 'S1', saisie: 'x² + y² + z² = 9', relation: true, domaine: 'abîmé', domaineZ: [3, -3], niveaux: true, points: [{ id: 'p', nom: 'P', params: { x: { v: 1, min: -3, max: 3, pas: 0.1 }, y: { v: 1, min: -3, max: 3, pas: 0.1 } } }] }] })
+  assert.equal(lu.length, 1)
+  assert.equal(lu[0].relation, true)
+  assert.deepEqual(lu[0].domaine, [-4, 4, -4, 4])
+  assert.deepEqual(lu[0].domaineZ, [-4, 4])
+  assert.equal(lu[0].niveaux, undefined)
+  assert.equal(lu[0].points, undefined)
+  // Une surface-fonction d'avant n'a ni `relation` ni `domaineZ` : relue exactement comme avant.
+  const f0 = surfacesDe({ surfaces: [surf('x² - y²')] })[0]
+  assert.ok(!('relation' in f0) && !('domaineZ' in f0))
+  const sp = preparerSurfaces(surfacesDe(avec), 'rad', 5)[0]
+  const notes = notesSurface(sp, (t) => t.replace(/\\,|\{|\}|\\left|\\right/g, '').replace(/\^2/g, '²'))
+  assert.ok(/S_1 : z² = x² \+ y² dans \[−4 ; 4\] × \[−4 ; 4\] × \[−4 ; 4\]/.test(notes[0]), notes[0])
+  assert.ok(/Coupe de S1 par z = 2 : x² \+ y² = 4/.test(notes[1]), notes[1])
+  assert.ok(latexSurface(rel('x² + y² = 4')).startsWith('S_{1} : '))
 })
 
 console.log(`\n${n} tests réussis.`)

@@ -13,10 +13,12 @@ import {
   faceVisible,
   lireEquationPlan,
   lireSaisie,
+  modifierObjetEspace,
   morceaux,
   natureSection,
   nommerSection,
   nouvelEspace,
+  ordonnerObjets,
   planParPoints,
   poserSolide,
   pointCache,
@@ -27,6 +29,7 @@ import {
   resoudre,
   scene,
   sectionSolide,
+  texteEdition,
   tourner,
   validerVueEspace,
 } from '../../src/lib/projection/espace'
@@ -343,6 +346,144 @@ test('outils : direction propre, vue gardée relue', () => {
   assert.deepEqual(directionPropre(v(0.5, 1, -1.5)), v(1, 2, -3))
   assert.deepEqual(validerVueEspace({ mode: 'libre', theta: 12, phi: 200, zoom: 99 }), { mode: 'libre', theta: 12, phi: 90, zoom: 5 })
   assert.equal(validerVueEspace({ mode: 'n’importe' }), undefined)
+})
+
+// ---------- modifier un objet tapé (08/12/2026, « comme le traceur 2D ») ----------
+
+const obj = (o: Partial<ObjetEspace> & Pick<ObjetEspace, 'id' | 'nom' | 'sorte'>): ObjetEspace => ({ couleur: '#1d52a8', ...o }) as ObjetEspace
+const page = (objets: ObjetEspace[], autres: Partial<Espace> = {}): Espace => ({ ...nouvelEspace('e'), objets, ...autres })
+
+test('Modifier : texte remis dans la case pour chaque objet, relu à l’identique (rien ne change)', () => {
+  const e = page([
+    obj({ id: 'a', nom: 'A', sorte: 'point', def: { c: [2, -1, 1.5] } }),
+    obj({ id: 'b', nom: 'B', sorte: 'point', def: { c: [0, 1 / 3, 3] } }),
+    obj({ id: 'i', nom: 'I', sorte: 'point', def: { milieu: ['A', 'B'] } }),
+    obj({ id: 'u', nom: 'u', sorte: 'vecteur', def: { c: [1, 2, -1] } }),
+    obj({ id: 'ab', nom: 'AB', sorte: 'vecteur', def: { de: 'A', a: 'B' } }),
+    obj({ id: 'd', nom: 'd', sorte: 'droite', def: { point: 'A', dir: 'u' } }),
+    obj({ id: 'g', nom: 'g', sorte: 'droite', def: { point: [2, 1, 3], dir: [1, 2, -1] } }),
+    obj({ id: 'e', nom: 'e', sorte: 'droite', def: { par: ['A', 'B'] } }),
+    obj({ id: 'p', nom: 'pi1', sorte: 'plan', def: { eq: [1, -2, 1, 3] } }),
+    obj({ id: 'q', nom: 'pi2', sorte: 'plan', def: { par: ['A', 'B', 'I'] } }),
+  ])
+  const attendus: Record<string, string> = {
+    a: 'A(2 ; -1 ; 1,5)',
+    b: 'B(0 ; 1/3 ; 3)',
+    i: 'I milieu de [AB]',
+    u: 'vecteur u(1 ; 2 ; -1)',
+    ab: 'vecteur AB',
+    d: 'd : A + k·u',
+    g: 'g : (2 ; 1 ; 3) + k(1 ; 2 ; -1)',
+    e: 'droite AB',
+    p: 'pi1 : x - 2y + z = 3',
+    q: 'plan ABI',
+  }
+  for (const o of e.objets) {
+    const t = texteEdition(e, { genre: 'objet', id: o.id })
+    assert.equal(t, attendus[o.id], o.id)
+    const m = modifierObjetEspace(e, { genre: 'objet', id: o.id }, t!, false)
+    assert.ok(m.ok && m.inchange, `${o.id} : ${JSON.stringify(m)}`)
+  }
+  // Point sur une arête : distance remise (« J sur [BC], BJ = 1 »).
+  const cube = poserSolide(page([]), { sorte: 'cube', dims: [4] })
+  const avecJ = { ...cube, objets: [obj({ id: 'j', nom: 'J', sorte: 'point', def: { arete: ['B', 'C'], t: 0.25 } })] }
+  assert.equal(texteEdition(avecJ, { genre: 'objet', id: 'j' }), 'J sur [BC], BJ = 1')
+  assert.equal(texteEdition(avecJ, { genre: 'objet', id: 'absent' }), null)
+})
+
+test('Modifier un point : MÊME objet (id, nom, couleur) ; la droite et le plan qui l’utilisent suivent ; une étape', () => {
+  const e = page([
+    obj({ id: 'a', nom: 'A', sorte: 'point', def: { c: [1, 0, 0] }, couleur: '#123456' }),
+    obj({ id: 'b', nom: 'B', sorte: 'point', def: { c: [0, 1, 0] } }),
+    obj({ id: 'd', nom: 'd', sorte: 'droite', def: { par: ['A', 'B'] } }),
+  ])
+  const m = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'A(3 ; 0 ; 0)', false)
+  assert.ok(m.ok && !m.inchange)
+  if (!m.ok) return
+  const a = m.espace.objets.find((o) => o.id === 'a')!
+  assert.equal(a.nom, 'A')
+  assert.equal(a.couleur, '#123456')
+  assert.deepEqual(a.def, { c: [3, 0, 0] })
+  assert.deepEqual(resoudre(m.espace).droites.get('d')!.p, { x: 3, y: 0, z: 0 })
+  assert.equal(e.objets[0].def && (e.objets[0].def as { c: number[] }).c[0], 1, 'la page d’avant n’est pas touchée (annuler)')
+  // Un autre nom tapé : le nom reste (on modifie A, on ne le renomme pas).
+  const m2 = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'K(3 ; 0 ; 0)', false)
+  assert.ok(m2.ok && m2.espace.objets[0].nom === 'A')
+})
+
+test('Modifier : illisible, autre famille, boucle → message (rien n’est changé) ; ordre refait quand un point utilise un point posé après', () => {
+  const e = page([
+    obj({ id: 'a', nom: 'A', sorte: 'point', def: { c: [1, 0, 0] } }),
+    obj({ id: 'b', nom: 'B', sorte: 'point', def: { c: [0, 1, 0] } }),
+    obj({ id: 'i', nom: 'I', sorte: 'point', def: { milieu: ['A', 'B'] } }),
+    obj({ id: 'c', nom: 'C', sorte: 'point', def: { c: [0, 0, 4] } }),
+  ])
+  const ill = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'A(1 ; 2', false)
+  assert.ok(!ill.ok && ill.erreur.length > 10)
+  const fam = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'droite BC', false)
+  assert.ok(!fam.ok && /On modifie le point A/.test(fam.erreur), JSON.stringify(fam))
+  const boucle = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'A milieu de [IB]', false)
+  assert.ok(!boucle.ok && /I dépend de A/.test(boucle.erreur), JSON.stringify(boucle))
+  const soi = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'A milieu de [AB]', false)
+  assert.ok(!soi.ok)
+  // A devient le milieu de [BC] (C est posé après) : A passe après C, tout se résout.
+  const m = modifierObjetEspace(e, { genre: 'objet', id: 'a' }, 'A milieu de [BC]', false)
+  assert.ok(m.ok)
+  if (!m.ok) return
+  assert.deepEqual(m.espace.objets.map((o) => o.nom), ['B', 'C', 'A', 'I'])
+  const r = resoudre(m.espace)
+  assert.deepEqual(r.points.get('A'), { x: 0, y: 0.5, z: 2 })
+  assert.deepEqual(r.points.get('I'), { x: 0, y: 0.75, z: 1 })
+  assert.deepEqual(ordonnerObjets(e.objets), e.objets)
+  // Plan par équation modifié ; refusé en 4e comme à la création.
+  const p = page([obj({ id: 'p', nom: 'pi1', sorte: 'plan', def: { eq: [1, 1, 1, 3] } })])
+  const mp = modifierObjetEspace(p, { genre: 'objet', id: 'p' }, 'pi1 : 2x + z = 4', false)
+  assert.ok(mp.ok && JSON.stringify(mp.espace.objets[0].def) === JSON.stringify({ eq: [2, 0, 1, 4] }) && mp.espace.objets[0].nom === 'pi1')
+  assert.ok(!modifierObjetEspace(p, { genre: 'objet', id: 'p' }, 'x + z = 4', true).ok)
+})
+
+test('Modifier une surface : même id, teinte, domaine, coupe ; paramètres gardés par nom ; fonction ↔ relation ; point posé', () => {
+  const coupe = { id: 'c', axe: 'x' as const, params: { k: { v: 1, min: -3, max: 3, pas: 0.1 } }, animation: null }
+  const f = { id: 's', nom: 'f', saisie: 'a·x² + y²', teinte: 'feu' as const, domaine: [-2, 2, -3, 3] as [number, number, number, number], params: { a: { v: 2, min: 0, max: 4, pas: 0.5 } }, animation: { nom: 'a', debut: 0 }, coupe, niveaux: true, points: [{ id: 'p', nom: 'P', params: { x: { v: 1, min: -2, max: 2, pas: 0.1 }, y: { v: 1, min: -3, max: 3, pas: 0.1 } }, animation: null }] }
+  const e = page([], { surfaces: [f] })
+  assert.equal(texteEdition(e, { genre: 'surface', id: 's' }), 'f(x ; y) = a·x² + y²')
+  const m = modifierObjetEspace(e, { genre: 'surface', id: 's' }, 'f(x ; y) = a·x² - b·y²', false, 'rad', 1000)
+  assert.ok(m.ok && !m.inchange)
+  if (!m.ok) return
+  const s = m.espace.surfaces![0]
+  assert.equal(s.id, 's')
+  assert.equal(s.nom, 'f')
+  assert.equal(s.teinte, 'feu')
+  assert.deepEqual(s.domaine, [-2, 2, -3, 3])
+  assert.deepEqual(s.coupe, coupe)
+  assert.equal(s.niveaux, true)
+  assert.equal(s.points?.length, 1)
+  assert.deepEqual(Object.keys(s.params!), ['a', 'b'])
+  assert.equal(s.params!.a.max, 4, 'a garde ses bornes')
+  assert.equal(s.animation, null, 'animation arrêtée')
+  // « z = … » relu pareil ; même texte : rien ne change.
+  assert.ok((modifierObjetEspace(e, { genre: 'surface', id: 's' }, 'z = a·x² + y²', false) as { inchange?: boolean }).inchange)
+  // Fonction → relation : nom S1, boîte en z, points et lignes de niveau partis ; la coupe reste.
+  const r = modifierObjetEspace(e, { genre: 'surface', id: 's' }, 'x² + y² + z² = 4', false)
+  assert.ok(r.ok)
+  if (!r.ok) return
+  const sr = r.espace.surfaces![0]
+  assert.ok(sr.relation && sr.nom === 'S1' && sr.id === 's' && sr.teinte === 'feu' && !sr.points && !sr.niveaux && sr.coupe)
+  assert.deepEqual(sr.domaineZ, [-4, 4])
+  assert.equal(texteEdition(r.espace, { genre: 'surface', id: 's' }), 'S1 : x² + y² + z² = 4')
+  // Relation modifiée : z² = x² + y² (même nom).
+  const r2 = modifierObjetEspace(r.espace, { genre: 'surface', id: 's' }, 'S1 : z² = x² + y²', false)
+  assert.ok(r2.ok && r2.espace.surfaces![0].saisie === 'z² = x² + y²' && r2.espace.surfaces![0].nom === 'S1')
+  // Un plan à la place d'une surface : autre famille.
+  const pl = modifierObjetEspace(e, { genre: 'surface', id: 's' }, 'x + y + z = 1', false)
+  assert.ok(!pl.ok && /On modifie la surface f/.test(pl.erreur))
+  // Point posé sur f : P(1 ; 1) sur f → P(−1 ; 2) sur f (mêmes bornes) ; texte remis dans la case.
+  assert.equal(texteEdition(e, { genre: 'point', surface: 's', id: 'p' }), 'P(1 ; 1) sur f')
+  const mp = modifierObjetEspace(e, { genre: 'point', surface: 's', id: 'p' }, 'P(-1 ; 2) sur f', false)
+  assert.ok(mp.ok)
+  if (!mp.ok) return
+  const p = mp.espace.surfaces![0].points![0]
+  assert.ok(p.id === 'p' && p.nom === 'P' && p.params.x.v === -1 && p.params.y.v === 2 && p.params.x.min === -2)
 })
 
 console.log(`\n${n} tests réussis.`)

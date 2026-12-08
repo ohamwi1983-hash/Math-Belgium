@@ -17,7 +17,7 @@ import { Pictogramme } from './Pictogrammes'
 import type { NomPictogramme } from './Pictogrammes'
 import { PaletteTraceur } from './Traceur'
 import { CurseursSeuls } from './TraceurEnrichi'
-import { PaletteEspace, VuesEspace } from './Traceur3D'
+import { PaletteEspace, PaletteEspaceReduite, VuesEspace } from './Traceur3D'
 import { BarreRevolution } from './Revolution'
 import { aireRevolution, VUE_REVOLUTION_DEPART, ZOOM_REVOLUTION } from '../../lib/projection/vueRevolution'
 import { vueEspaceDe, ZOOM_MAX, ZOOM_MIN } from '../../lib/projection/vueEspace'
@@ -506,7 +506,7 @@ export function OutilsBlanc({
               aria-expanded={outils.traceur}
               aria-controls={idTraceur}
               aria-label="Traceur 3D : objets, solides, positions"
-              title={outils.traceur ? 'Replier le traceur 3D' : 'Traceur 3D : points, vecteurs, droites, plans, solides et sections, positions relatives'}
+              title={outils.traceur ? (outils.traceurReduit ? 'Masquer le panneau réduit du traceur 3D' : 'Replier le traceur 3D') : outils.traceurReduit ? 'Traceur 3D (panneau réduit : objets et curseurs)' : 'Traceur 3D : points, vecteurs, droites, plans, solides et sections, positions relatives'}
               onClick={() => setOutils((o) => ({ ...o, traceur: !o.traceur, menuFond: false, palette: false, nuancier: false, menuGabarit: false }))}
             >
               3D
@@ -634,7 +634,9 @@ export function OutilsBlanc({
       {repere && outils.traceur && !reduit && (
         <PaletteTraceur key={outils.ongletTraceur ?? 'courbes'} id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} replier={() => setOutils((o) => ({ ...o, traceur: false }))} setOutils={setOutils} />
       )}
-      {espace && outils.traceur && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+      {espace && outils.traceur && !outils.traceurReduit && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+      {/* Traceur 3D réduit (08/12/2026) : objets (œil) et curseurs dans une petite barre, à la place du panneau. */}
+      {espace && outils.traceur && !!outils.traceurReduit && <PaletteEspaceReduite id={idTraceur} annotations={annotations} page={page} setOutils={setOutils} />}
     </div>
     {espace && <VuesEspace projection={projection} page={page} visible={visible || ouvert} />}
     {repere && !classe && page.revolution?.ouverte && <BarreRevolution projection={projection} annotations={annotations} page={page} visible={visible || ouvert} />}

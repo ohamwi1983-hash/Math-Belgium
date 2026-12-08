@@ -19,6 +19,8 @@ import type { Fonction2 } from './traceur'
 import { PARAMETRE_DEFAUT, reconnaitre, substituer, valeursCourbe } from './traceurEnrichi'
 import type { Parametre } from './traceurEnrichi'
 import type { Cadre, P2, Primitive, V } from './espace'
+import { DOMAINE_RELATION, DOMAINE_Z_RELATION, latexRelation, MAILLAGE_RELATION, notesRelation, preparerRelation } from './surfacesImplicites'
+import type { RelationPreparee } from './surfacesImplicites'
 
 // ---------- données ----------
 
@@ -70,6 +72,11 @@ export interface SurfaceEspace {
   /** Lignes de niveau z = k régulières dessinées sur la surface. */
   niveaux?: boolean
   points?: PointSurface[]
+  /** Relation F(x ; y ; z) = G(x ; y ; z) (08/12/2026, `surfacesImplicites.ts`) : `saisie` garde les deux membres
+   * (« x² + y² + z² = 9 ») ; pas de point ni de lignes de niveau. FACULTATIF : absent = surface z = f(x ; y), comme avant. */
+  relation?: true
+  /** Relation : bornes de z de la boîte (x et y : `domaine`). */
+  domaineZ?: [number, number]
 }
 
 export const DOMAINE_DEFAUT: [number, number, number, number] = [-3, 3, -3, 3]
@@ -101,7 +108,9 @@ export function surfacesDe(e: { surfaces?: unknown }): SurfaceEspace[] {
     if (!brut || typeof brut !== 'object') continue
     const s = brut as Partial<SurfaceEspace>
     if (typeof s.id !== 'string' || typeof s.nom !== 'string' || typeof s.saisie !== 'string') continue
-    const d = Array.isArray(s.domaine) && s.domaine.length === 4 && s.domaine.every(fini) && s.domaine[1] > s.domaine[0] && s.domaine[3] > s.domaine[2] ? (s.domaine as [number, number, number, number]) : DOMAINE_DEFAUT
+    const rel = s.relation === true
+    const d = Array.isArray(s.domaine) && s.domaine.length === 4 && s.domaine.every(fini) && s.domaine[1] > s.domaine[0] && s.domaine[3] > s.domaine[2] ? (s.domaine as [number, number, number, number]) : rel ? DOMAINE_RELATION : DOMAINE_DEFAUT
+    const dz = Array.isArray(s.domaineZ) && s.domaineZ.length === 2 && s.domaineZ.every(fini) && s.domaineZ[1] > s.domaineZ[0] ? (s.domaineZ as [number, number]) : DOMAINE_Z_RELATION
     const params: Record<string, Parametre> = {}
     if (s.params && typeof s.params === 'object') for (const [k, p] of Object.entries(s.params)) {
       const q = parametreLu(p)
@@ -113,7 +122,7 @@ export function surfacesDe(e: { surfaces?: unknown }): SurfaceEspace[] {
       if (k) coupe = { id: typeof s.coupe.id === 'string' ? s.coupe.id : `${s.id}-c`, axe: s.coupe.axe, params: { k }, animation: animLue(s.coupe.animation, { k }) }
     }
     const points: PointSurface[] = []
-    if (Array.isArray(s.points))
+    if (Array.isArray(s.points) && !rel)
       for (const p of s.points) {
         if (!p || typeof p !== 'object' || typeof p.id !== 'string' || typeof p.nom !== 'string') continue
         const x = parametreLu(p.params?.x)
@@ -129,8 +138,9 @@ export function surfacesDe(e: { surfaces?: unknown }): SurfaceEspace[] {
       ...(s.cache ? { cache: true } : {}),
       ...(Object.keys(params).length ? { params, animation: animLue(s.animation, params) } : {}),
       ...(coupe ? { coupe } : {}),
-      ...(s.niveaux ? { niveaux: true } : {}),
+      ...(s.niveaux && !rel ? { niveaux: true } : {}),
       ...(points.length ? { points } : {}),
+      ...(rel ? { relation: true as const, domaineZ: [...dz] as [number, number] } : {}),
     })
   }
   return res
@@ -202,8 +212,9 @@ export function estPremierDegre(expr: string, mode: ModeAngle = 'rad'): boolean 
   }
 }
 
-/** LaTeX de la surface : « f(x\,;y) = x^{2} - y^{2} ». */
-export function latexSurface(s: Pick<SurfaceEspace, 'nom' | 'saisie'>, mode: ModeAngle = 'rad'): string {
+/** LaTeX de la surface : « f(x\,;y) = x^{2} - y^{2} » (relation : « S_{1} : x^{2} + y^{2} + z^{2} = 9 »). */
+export function latexSurface(s: Pick<SurfaceEspace, 'nom' | 'saisie' | 'relation'>, mode: ModeAngle = 'rad'): string {
+  if (s.relation) return latexRelation(s, mode)
   try {
     return `${s.nom}(x\\,;y) = ${enLatex(analyser(s.saisie, { variable: true, parametres: true }), mode, { fractions: true })}`
   } catch {
@@ -737,16 +748,32 @@ export interface SurfacePreparee {
   haut: V
   /** Coupe : courbes sur la surface (dans la boîte), courbe ENTIÈRE pour l'encart « à plat » (x = k, y = k), ligne de niveau
    * fine (z = k), équation. */
-  coupe: { axe: 'x' | 'y' | 'z'; k: number; courbes: V[][]; courbes2D: V[][]; segments2D: [P2, P2][]; equation: string | null } | null
+  coupe: {
+    axe: 'x' | 'y' | 'z'
+    k: number
+    courbes: V[][]
+    courbes2D: V[][]
+    segments2D: [P2, P2][]
+    equation: string | null
+    /** Relation : encart « à plat » en repère orthonormé, bornes et lettres des deux autres variables. */
+    plat?: { u: [number, number]; v: [number, number]; lettres: [string, string] }
+  } | null
   niveaux: { k: number; segs: [V, V][] }[]
   points: PointPrepare[]
+  /** Relation F = G : polygones du maillage (marching cubes), filet, boîte. */
+  rel?: RelationPreparee
 }
 
 /** Tout ce qui ne dépend pas de la vue : maillage, coupes, lignes de niveau, points et plans tangents (surfaces montrées). */
-export function preparerSurfaces(liste: SurfaceEspace[], mode: ModeAngle, maintenant = Date.now(), n = MAILLAGE): SurfacePreparee[] {
+export function preparerSurfaces(liste: SurfaceEspace[], mode: ModeAngle, maintenant = Date.now(), n = MAILLAGE, nRelation = MAILLAGE_RELATION): SurfacePreparee[] {
   const res: SurfacePreparee[] = []
   for (const s of liste) {
     if (s.cache) continue
+    if (s.relation) {
+      const r = preparerRelation(s, mode, maintenant, nRelation)
+      if (r) res.push(r)
+      continue
+    }
     const valeurs = valeursSurface(s, maintenant)
     const f = fonctionSurface(s, mode, valeurs)
     if (!f) continue
@@ -882,9 +909,29 @@ export function dessinerSurfaces(preps: SurfacePreparee[], ecran: (p: V) => P2, 
   let taille = 1
   // Grilles du filet (dessinées après coup, parties vues seulement).
   const filets: { s: SurfaceEspace; segs: [V, V][] }[] = []
+  // Relations F = G (pas de graphe) : l'ordre du peintre se fait par la profondeur 3D ; avec elles, les surfaces-fonctions
+  // aussi (une seule clé de tri commune). Sans relation : exactement comme avant.
+  const avecRelations = preps.some((sp) => sp.rel)
   for (const sp of preps) {
     const { m, s } = sp
     taille = Math.max(taille, m.dom[1] - m.dom[0], m.dom[3] - m.dom[2])
+    if (sp.rel) {
+      taille = Math.max(taille, m.zhi - m.zlo)
+      const plageR = Math.max(m.zmax - m.zmin, 1e-9)
+      for (const { pts, n } of sp.rel.polys) {
+        const c = pts.reduce((acc, p) => ({ x: acc.x + p.x / pts.length, y: acc.y + p.y / pts.length, z: acc.z + p.z / pts.length }), { x: 0, y: 0, z: 0 })
+        const dessous = dot(n, obs) < 0
+        const ombre = (0.82 + 0.18 * Math.abs(dot(n, lumiere))) * (dessous ? 0.8 : 1)
+        const bd = Math.max(0, Math.min(BANDES - 1, Math.floor(((c.z - m.zmin) / plageR) * BANDES)))
+        const fill = couleurHauteur(s.teinte, (bd + 0.5) / BANDES, ombre)
+        const e = pts.map(ecran)
+        const profs = pts.map((p) => dot(p, obs))
+        const moy = profs.reduce((x, y) => x + y, 0) / profs.length
+        items.push({ prof: moy, cle: moy, prim: { k: 'poly', pts: e, fill, opacite: 1, stroke: fill, filet: 0.7, role: `surface-${s.nom}` }, e, profs })
+      }
+      filets.push({ s, segs: sp.rel.filet })
+      continue
+    }
     const plage = Math.max(m.zhi - m.zlo, 1e-9)
     for (let i = 0; i < m.n; i++)
       for (let j = 0; j < m.n; j++) {
@@ -908,7 +955,7 @@ export function dessinerSurfaces(preps: SurfacePreparee[], ecran: (p: V) => P2, 
         const zs = pts.map((p) => p.z)
         const b0 = Math.max(0, Math.min(BANDES - 1, Math.floor((Math.min(...zs) - m.zlo) / h)))
         const b1 = Math.max(0, Math.min(BANDES - 1, Math.floor((Math.max(...zs) - m.zlo) / h - 1e-9)))
-        const cle = cleCase(c)
+        const cle = avecRelations ? dot(c, obs) : cleCase(c)
         for (let bd = b0; bd <= b1; bd++) {
           const morceau = b0 === b1 ? pts : bandeZ(pts, m.zlo + bd * h, m.zlo + (bd + 1) * h)
           if (morceau.length < 3) continue
@@ -917,7 +964,7 @@ export function dessinerSurfaces(preps: SurfacePreparee[], ecran: (p: V) => P2, 
           const profs = morceau.map((p) => dot(p, obs))
           const moy = profs.reduce((x, y) => x + y, 0) / profs.length
           // Bord de la couleur du morceau : pas de fin liseré blanc entre deux morceaux voisins.
-          items.push({ prof: moy, cle: cle + 1e-6 * moy, prim: { k: 'poly', pts: e, fill, opacite: 1, stroke: fill, filet: 0.7, role: `surface-${s.nom}` }, e, profs })
+          items.push({ prof: moy, cle: avecRelations ? cle : cle + 1e-6 * moy, prim: { k: 'poly', pts: e, fill, opacite: 1, stroke: fill, filet: 0.7, role: `surface-${s.nom}` }, e, profs })
         }
       }
     // Filet : une ligne de grille toutes les `pas` facettes (≈ 10 par direction, jamais une moirure de 40 lignes).
@@ -1058,7 +1105,13 @@ export function tracerEncart(sp: SurfacePreparee, zone: Cadre): { segs: [P2, P2]
   let segs2: [P2, P2][]
   let lettres: [string, string]
   let extremes: [number, number] | null = null
-  if (c.axe === 'z') {
+  if (c.plat) {
+    // Relation : le plan de coupe dans la boîte (repère orthonormé : un cercle reste un cercle).
+    hu = c.plat.u
+    hv = c.plat.v
+    segs2 = c.segments2D
+    lettres = c.plat.lettres
+  } else if (c.axe === 'z') {
     hu = [a, b]
     hv = [cc, d]
     segs2 = c.segments2D
@@ -1081,7 +1134,7 @@ export function tracerEncart(sp: SurfacePreparee, zone: Cadre): { segs: [P2, P2]
   let kv = zone.h / (hv[1] - hv[0])
   let ox = zone.x
   let oy = zone.y
-  if (c.axe === 'z') {
+  if (c.axe === 'z' || c.plat) {
     const k = Math.min(ku, kv)
     ox += (zone.w - k * (hu[1] - hu[0])) / 2
     oy += (zone.h - k * (hv[1] - hv[0])) / 2
@@ -1099,6 +1152,7 @@ export const nouveauParametre = (): Parametre => ({ ...PARAMETRE_DEFAUT })
 
 /** Notes du PowerPoint (texte) d'une surface : expression, domaine, coupe, points lus et plans tangents. */
 export function notesSurface(sp: SurfacePreparee, versTexte: (t: string) => string): string[] {
+  if (sp.rel) return notesRelation(sp, versTexte)
   const { s, m } = sp
   // Vrai signe moins dans les notes (« z = 2x − 4y + 3 »).
   const texteLatex = (t: string) => versTexte(t).replace(/-/g, '−')

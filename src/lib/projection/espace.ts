@@ -30,9 +30,11 @@ import { ANGLE_CAVALIER, COEFFICIENT_REDUCTION, projeterPoint3D } from '../../en
 import { analyser, ErreurCalcul, evaluer } from './calculatrice'
 import type { Noeud } from './calculatrice'
 import { compilerXY } from './traceur'
-import { latexNombre } from './traceurEnrichi'
+import { arreterAnimation, latexNombre, PARAMETRE_DEFAUT } from './traceurEnrichi'
+import type { Parametre } from './traceurEnrichi'
 import { dessinerSurfaces, echelleZ, estPremierDegre, fonctionSurface, lirePointSurface, lireSurface, MAILLAGE, NOMS_SURFACES, preparerSurfaces, surfacesDe } from './surfaces'
 import type { RenduSurfaces, SurfaceEspace, SurfacePreparee } from './surfaces'
+import { DOMAINE_Z_RELATION, estPlanRelation, lireRelation, MAILLAGE_RELATION, NOMS_RELATIONS } from './surfacesImplicites'
 import type { ModeAngle } from './calculatrice'
 
 export type V = Point3D
@@ -605,6 +607,8 @@ export function lireSaisie(saisie: string, ctx: ContexteSaisie): Lecture {
 export type LectureEspace =
   | Lecture
   | { ok: true; sorte: 'surface'; nom: string; saisie: string; params: string[]; latex: string }
+  /** Relation F(x ; y ; z) = G(x ; y ; z) qui n'est ni « z = f(x ; y) » ni un plan (08/12/2026, `surfacesImplicites.ts`). */
+  | { ok: true; sorte: 'relation'; nom: string; saisie: string; params: string[]; latex: string }
   | { ok: true; sorte: 'pointSurface'; nom: string; surface: string; x: number; y: number; latex: string }
 
 /**
@@ -614,7 +618,10 @@ export type LectureEspace =
  */
 export function lireSaisieEspace(saisie: string, ctx: ContexteSaisie, surfaces: SurfaceEspace[] = [], angle: ModeAngle = 'rad'): LectureEspace {
   const s = saisie.replace(/[−–—]/g, '-').replace(/ /g, ' ').trim()
-  const connues = surfaces.map((x) => {
+  // « P(1 ; 2) sur S1 » : point et plan tangent seulement sur une surface z = f(x ; y).
+  const surRelation = /^(?:[A-Z]'?)?\s*\([^()]*\)\s*(?:[Ss]ur|∈|appartient\s+à)\s*(?:la\s+surface\s+)?(?:de\s+)?([a-zA-Z]\d?)\s*$/.exec(s)
+  if (surRelation && surfaces.some((x) => x.relation && x.nom === surRelation[1])) return { ok: false, erreur: `Point et plan tangent ne sont pas disponibles sur ${surRelation[1]} (pas une fonction z = f(x ; y)) : seulement sur une surface z = f(x ; y).` }
+  const connues = surfaces.filter((x) => !x.relation).map((x) => {
     const f = fonctionSurface(x, angle, {})
     return { nom: x.nom, domaine: x.domaine, valeur: (a: number, b: number) => (f ? f(a, b) : NaN) }
   })
@@ -636,6 +643,17 @@ export function lireSaisieEspace(saisie: string, ctx: ContexteSaisie, surfaces: 
     }
   }
   const avant = lireSaisie(saisie, ctx)
+  // Relation F(x ; y ; z) = G(x ; y ; z) (08/12/2026) : ce qui n'est lu ni comme « z = f(x ; y) » ni comme un objet d'avant
+  // (plan du premier degré compris, refusé en 4e comme avant).
+  if (!avant.ok && s.includes('=') && !s.includes(';') && /[xyz]/.test(s)) {
+    const rel = lireRelation(s, angle)
+    if (rel.ok && !(rel.params.length === 0 && estPlanRelation(rel.saisie, angle))) {
+      const nom = rel.nom && pris.includes(rel.nom) ? null : (rel.nom ?? nomLibre(pris, NOMS_RELATIONS))
+      if (!nom) return { ok: false, erreur: `Le nom ${rel.nom} est déjà pris.` }
+      return { ok: true, sorte: 'relation', nom, saisie: rel.saisie, params: rel.params, latex: `${nom.replace(/^([A-Za-z])(\d+)$/, '$1_{$2}')} : ${rel.latex}` }
+    }
+    if (!rel.ok) return rel
+  }
   if (avant.ok || s.includes('=') || s.includes(';')) {
     // « P(1 ; 2) » sans « sur f » : deux coordonnées, une surface sur la page → on dit comment l'écrire.
     if (!avant.ok && surfaces.length && /^[A-Z]'?\s*\([^();]*;[^();]*\)\s*$/.test(s)) return { ok: false, erreur: `Un point de l’espace a trois coordonnées. Sur une surface : ${s.replace(/\s*$/, '')} sur ${surfaces[0].nom}.` }
@@ -649,6 +667,225 @@ export function lireSaisieEspace(saisie: string, ctx: ContexteSaisie, surfaces: 
     return { ok: true, sorte: 'surface', nom, saisie: seule.saisie, params: seule.params, latex: `${nom}(x\\,;y) = ${seule.latex}` }
   }
   return avant
+}
+
+// ---------- modifier un objet tapé (08/12/2026, « comme le traceur 2D ») ----------
+
+/** Noms pris sur la page : points (sommets compris), objets, surfaces et points posés sur elles. */
+export function nomsPrisEspace(e: Espace, r: Resolu = resoudre(e)): string[] {
+  return [...r.points.keys(), ...e.objets.map((o) => o.nom), ...surfacesDe(e).flatMap((s) => [s.nom, ...(s.points ?? []).map((p) => p.nom)])]
+}
+
+/** Contexte de lecture du champ de la page ; `sauf` : noms libérés (l'objet qu'on modifie garde son nom). */
+export function contexteEspace(e: Espace, quatrieme: boolean, sauf: string[] = []): ContexteSaisie {
+  const r = resoudre(e)
+  return {
+    points: [...r.points.keys()],
+    vecteurs: [...r.vecteurs.keys()],
+    pris: nomsPrisEspace(e, r).filter((n) => !sauf.includes(n)),
+    quatrieme,
+    longueur: (a: string, b: string) => {
+      const pa = r.points.get(a)
+      const pb = r.points.get(b)
+      return pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z) : null
+    },
+  }
+}
+
+/** Objet en cours de modification : un objet tapé, une surface (fonction ou relation), un point posé sur une surface. */
+export type CibleEdition = { genre: 'objet'; id: string } | { genre: 'surface'; id: string } | { genre: 'point'; surface: string; id: string }
+
+/** Nombre remis dans la case : décimal court, sinon fraction simple (« 1/3 »), sinon six décimales. */
+function texteEdite(v: number): string {
+  const r = Math.round(v * 1000) / 1000
+  if (Math.abs(r - v) < 1e-9) return texteNombre(v).replace('−', '-')
+  for (let q = 2; q <= 12; q++) if (Math.abs(v * q - Math.round(v * q)) < 1e-9) return `${Math.round(v * q)}/${q}`
+  return String(Math.round(v * 1e6) / 1e6).replace('.', ',')
+}
+const tripletEdite = (c: Coord) => `(${c.map(texteEdite).join(' ; ')})`
+
+/** Texte remis dans la case pour modifier un objet (relu comme à la création) ; null si l'objet n'existe plus. */
+export function texteEdition(e: Espace, cible: CibleEdition): string | null {
+  if (cible.genre === 'objet') {
+    const o = e.objets.find((x) => x.id === cible.id)
+    if (!o) return null
+    if (o.sorte === 'point') {
+      const d = o.def
+      if ('c' in d) return `${o.nom}${tripletEdite(d.c)}`
+      if ('milieu' in d) return `${o.nom} milieu de [${d.milieu.join('')}]`
+      const r = resoudre(e)
+      const [a, b] = [r.points.get(d.arete[0]), r.points.get(d.arete[1])]
+      const L = a && b ? norme(soustraire3D(b, a)) : null
+      return L ? `${o.nom} sur [${d.arete.join('')}], ${d.arete[0]}${o.nom} = ${texteEdite(L * d.t)}` : `${o.nom} sur [${d.arete.join('')}]`
+    }
+    if (o.sorte === 'vecteur') return 'c' in o.def ? `vecteur ${o.nom}${tripletEdite(o.def.c)}` : `vecteur ${o.def.de}${o.def.a}`
+    if (o.sorte === 'droite') {
+      const d = o.def
+      if ('par' in d) return `droite ${d.par.join('')}`
+      const p = typeof d.point === 'string' ? d.point : tripletEdite(d.point)
+      const u = typeof d.dir === 'string' ? `·${d.dir}` : tripletEdite(d.dir)
+      return `${o.nom} : ${p} + k${u}`
+    }
+    const d = o.def
+    if ('par' in d) return `plan ${d.par.join('')}`
+    const [a, b, c, k] = d.eq
+    const termes: string[] = []
+    ;([[a, 'x'], [b, 'y'], [c, 'z']] as [number, string][]).forEach(([co, l]) => {
+      if (nul(co, 1e-12)) return
+      const t = `${Math.abs(co) === 1 ? '' : texteEdite(Math.abs(co))}${l}`
+      termes.push(termes.length === 0 ? (co < 0 ? `-${t}` : t) : co < 0 ? `- ${t}` : `+ ${t}`)
+    })
+    return `${o.nom} : ${termes.join(' ')} = ${texteEdite(k)}`
+  }
+  const surfaces = surfacesDe(e)
+  if (cible.genre === 'surface') {
+    const s = surfaces.find((x) => x.id === cible.id)
+    if (!s) return null
+    return s.relation ? `${s.nom} : ${s.saisie}` : `${s.nom}(x ; y) = ${s.saisie}`
+  }
+  const s = surfaces.find((x) => x.id === cible.surface)
+  const p = s?.points?.find((x) => x.id === cible.id)
+  return s && p ? `${p.nom}(${texteEdite(p.params.x.v)} ; ${texteEdite(p.params.y.v)}) sur ${s.nom}` : null
+}
+
+/** Nom (LaTeX) et couleur de l'objet modifié, pour la ligne « Modifier … : Entrée remplace, Échap annule ». */
+export function nomEdition(e: Espace, cible: CibleEdition): { tex: string; couleur: string } | null {
+  if (cible.genre === 'objet') {
+    const o = e.objets.find((x) => x.id === cible.id)
+    return o ? { tex: latexNom(o), couleur: o.couleur } : null
+  }
+  const s = surfacesDe(e).find((x) => x.id === (cible.genre === 'surface' ? cible.id : cible.surface))
+  if (!s) return null
+  const couleur = DEGRADES_PASTILLE[s.teinte] ?? '#1f9a8a'
+  if (cible.genre === 'surface') return { tex: lettre(s.nom), couleur }
+  const p = s.points?.find((x) => x.id === cible.id)
+  return p ? { tex: p.nom, couleur: '#1d52a8' } : null
+}
+const DEGRADES_PASTILLE: Record<string, string> = { vif: '#1f9a8a', feu: '#d6662a', vert: '#3d9e68', violet: '#8a62c2' }
+
+/** Noms (points, vecteurs) qu'une définition utilise. */
+function nomsUtilises(def: ObjetEspace['def']): string[] {
+  const d = def as Record<string, unknown>
+  const res: string[] = []
+  for (const k of ['milieu', 'arete', 'par']) if (Array.isArray(d[k])) res.push(...(d[k] as string[]))
+  for (const k of ['point', 'dir', 'de', 'a']) if (typeof d[k] === 'string') res.push(d[k] as string)
+  return res
+}
+
+/** Ce qui dépend (de proche en proche) d'un nom : droite par ce point, milieu, plan… */
+function dependants(objets: ObjetEspace[], nom: string): Set<string> {
+  const res = new Set([nom])
+  let change = true
+  while (change) {
+    change = false
+    for (const o of objets) if (!res.has(o.nom) && nomsUtilises(o.def).some((n) => res.has(n))) {
+      res.add(o.nom)
+      change = true
+    }
+  }
+  return res
+}
+
+/** Ordre des objets tel que chacun vienne après ceux qu'il utilise (stable : l'ordre d'avant quand il convient). */
+export function ordonnerObjets(objets: ObjetEspace[]): ObjetEspace[] {
+  const definis = new Set(objets.filter((o) => o.sorte === 'point' || o.sorte === 'vecteur').map((o) => o.nom))
+  const reste = [...objets]
+  const res: ObjetEspace[] = []
+  const places = new Set<string>()
+  while (reste.length) {
+    const i = reste.findIndex((o) => nomsUtilises(o.def).every((n) => places.has(n) || !definis.has(n) || n === o.nom))
+    if (i < 0) {
+      res.push(...reste)
+      break
+    }
+    const [o] = reste.splice(i, 1)
+    res.push(o)
+    places.add(o.nom)
+  }
+  return res.every((o, i) => o === objets[i]) ? objets : res
+}
+
+/** Surfaces vues par la relecture d'une modification : sans l'objet modifié (son nom est libre, il le garde). */
+export function surfacesSans(surfaces: SurfaceEspace[], cible: CibleEdition): SurfaceEspace[] {
+  if (cible.genre === 'surface') return surfaces.filter((s) => s.id !== cible.id)
+  if (cible.genre === 'point') return surfaces.map((s) => (s.id === cible.surface ? { ...s, points: (s.points ?? []).filter((p) => p.id !== cible.id) } : s))
+  return surfaces
+}
+
+export type ResultatModification = { ok: true; espace: Espace; inchange: boolean } | { ok: false; erreur: string }
+
+const QUOI: Record<ObjetEspace['sorte'], [string, string]> = {
+  point: ['le point', 'un point, par exemple A(2 ; 1 ; 3)'],
+  vecteur: ['le vecteur', 'un vecteur, par exemple vecteur u(1 ; 2 ; −1)'],
+  droite: ['la droite', 'une droite, par exemple droite AB ou d : A + k·u'],
+  plan: ['le plan', 'un plan, par exemple plan ABC ou x + y + z = 3'],
+}
+
+/**
+ * Modifier un objet tapé « comme le traceur 2D » : le texte est relu comme à la création ; illisible → message (saisie gardée) ;
+ * autre famille → message ; sinon le MÊME objet (id, nom, couleur, caché) avec sa nouvelle définition — ce qui en dépend (droite
+ * par ce point, milieu, plan, section, coupes et points d'une surface) suit seul. Une surface garde son id, sa teinte, son
+ * domaine, sa coupe ; paramètres de même nom gardés, nouveaux à leurs valeurs de départ, disparus retirés, animation arrêtée ;
+ * fonction ↔ relation permis (les points et lignes de niveau d'une fonction partent avec elle, le nom suit la famille).
+ */
+export function modifierObjetEspace(e: Espace, cible: CibleEdition, saisie: string, quatrieme: boolean, angle: ModeAngle = 'rad', maintenant = Date.now()): ResultatModification {
+  const surfaces = surfacesDe(e)
+  if (cible.genre === 'objet') {
+    const o = e.objets.find((x) => x.id === cible.id)
+    if (!o) return { ok: false, erreur: 'Cet objet n’existe plus.' }
+    const lu = lireSaisieEspace(saisie, contexteEspace(e, quatrieme, [o.nom]), surfaces, angle)
+    if (!lu.ok) return lu
+    if (lu.sorte !== o.sorte) return { ok: false, erreur: `On modifie ${QUOI[o.sorte][0]} ${o.nom.replace(/^pi/, 'π')} : écrivez ${QUOI[o.sorte][1]}.` }
+    const def = lu.def as ObjetEspace['def']
+    const boucle = nomsUtilises(def).find((n) => dependants(e.objets, o.nom).has(n))
+    if (boucle) return { ok: false, erreur: boucle === o.nom ? `${o.nom} ne peut pas se définir à partir de lui-même.` : `${boucle} dépend de ${o.nom} : ${o.nom} ne peut pas se définir à partir de ${boucle}.` }
+    // Vecteur par deux points : son nom suit ses points (« vecteur AC ») ; sinon le nom reste.
+    const nom = o.sorte === 'vecteur' && 'de' in def && lu.nom !== o.nom && !nomsPrisEspace(e).includes(lu.nom) ? lu.nom : o.nom
+    // Même définition (à 1e-9 près : « 1/3 » relu) : rien ne change.
+    const arrondi = (d: unknown) => JSON.stringify(d, (_k, v) => (typeof v === 'number' ? Math.round(v * 1e9) / 1e9 : v))
+    if (arrondi(def) === arrondi(o.def) && nom === o.nom) return { ok: true, espace: e, inchange: true }
+    const objets = ordonnerObjets(e.objets.map((x) => (x.id === o.id ? ({ ...x, nom, def } as ObjetEspace) : x)))
+    return { ok: true, espace: { ...e, objets }, inchange: false }
+  }
+  if (cible.genre === 'point') {
+    const s = surfaces.find((x) => x.id === cible.surface)
+    const p = s?.points?.find((x) => x.id === cible.id)
+    if (!s || !p) return { ok: false, erreur: 'Ce point n’existe plus.' }
+    const lu = lireSaisieEspace(saisie, contexteEspace(e, quatrieme, [p.nom]), surfacesSans(surfaces, cible), angle)
+    if (!lu.ok) return lu
+    if (lu.sorte !== 'pointSurface') return { ok: false, erreur: `On modifie le point ${p.nom} posé sur ${s.nom} : écrivez par exemple ${p.nom}(1 ; 2) sur ${s.nom}.` }
+    if (lu.surface === s.nom && Math.abs(lu.x - p.params.x.v) < 1e-12 && Math.abs(lu.y - p.params.y.v) < 1e-12 && !p.animation) return { ok: true, espace: e, inchange: true }
+    const cibleS = surfaces.find((x) => x.nom === lu.surface)!
+    const [a, b, c, d] = cibleS.domaine
+    const borne = (q: Parametre, v: number, lo: number, hi: number): Parametre => ({ ...q, min: lo, max: hi, v })
+    const nouveau = { ...p, params: { x: borne(p.params.x, lu.x, a, b), y: borne(p.params.y, lu.y, c, d) }, animation: null }
+    const liste = surfaces.map((x) => {
+      if (x.id === s.id && x.id === cibleS.id) return { ...x, points: (x.points ?? []).map((q) => (q.id === p.id ? nouveau : q)) }
+      if (x.id === s.id) return { ...x, points: (x.points ?? []).filter((q) => q.id !== p.id) }
+      if (x.id === cibleS.id) return { ...x, points: [...(x.points ?? []), nouveau] }
+      return x
+    })
+    return { ok: true, espace: { ...e, surfaces: liste }, inchange: false }
+  }
+  const s = surfaces.find((x) => x.id === cible.id)
+  if (!s) return { ok: false, erreur: 'Cette surface n’existe plus.' }
+  const autres = surfaces.filter((x) => x.id !== s.id)
+  const lu = lireSaisieEspace(saisie, contexteEspace(e, quatrieme, [s.nom]), autres, angle)
+  if (!lu.ok) return lu
+  if (lu.sorte !== 'surface' && lu.sorte !== 'relation')
+    return { ok: false, erreur: `On modifie la surface ${s.nom} : écrivez une surface, par exemple z = x² − y² ou x² + y² + z² = 9${lu.sorte === 'plan' ? ' (ceci est un plan : placez-le comme un nouvel objet)' : ''}.` }
+  const relation = lu.sorte === 'relation'
+  if (lu.saisie === s.saisie && relation === !!s.relation) return { ok: true, espace: e, inchange: true }
+  // Paramètres : même nom gardés (valeur, bornes, pas), nouveaux à leurs valeurs de départ ; animation arrêtée.
+  const arretee = arreterAnimation(s, maintenant)
+  const params = Object.fromEntries(lu.params.map((n) => [n, arretee.params?.[n] ?? { ...PARAMETRE_DEFAUT }]))
+  const pris = nomsPrisEspace(e).filter((n) => n !== s.nom)
+  const nom = relation === !!s.relation ? s.nom : nomLibre(pris, relation ? NOMS_RELATIONS : NOMS_SURFACES)
+  const base: SurfaceEspace = { id: s.id, nom, saisie: lu.saisie, teinte: s.teinte, domaine: s.domaine, ...(s.cache ? { cache: true } : {}), ...(lu.params.length ? { params, animation: null } : {}), ...(s.coupe ? { coupe: s.coupe } : {}) }
+  const nouvelle: SurfaceEspace = relation
+    ? { ...base, relation: true, domaineZ: s.domaineZ ?? DOMAINE_Z_RELATION }
+    : { ...base, ...(s.niveaux && !s.relation ? { niveaux: true } : {}), ...(s.points && !s.relation ? { points: s.points } : {}) }
+  return { ok: true, espace: { ...e, surfaces: surfaces.map((x) => (x.id === s.id ? nouvelle : x)) }, inchange: false }
 }
 
 // ---------- positions relatives ----------
@@ -1219,7 +1456,7 @@ export function scene(
   mode: Exclude<ModeVue, 'quatre'>,
   vue: Pick<VueEspace, 'theta' | 'phi' | 'zoom'>,
   cadre: Cadre,
-  options: { etiquettes?: boolean; angle?: ModeAngle; maintenant?: number; maillage?: number } = {},
+  options: { etiquettes?: boolean; angle?: ModeAngle; maintenant?: number; maillage?: number; maillageRelation?: number } = {},
 ): Scene {
   const r = resoudre(e)
   const s = r.solide
@@ -1228,7 +1465,7 @@ export function scene(
   const hi = L + 0.5
   // Surfaces z = f(x ; y) montrées (08/12/2026) : sans elles, rien ne change (page d'avant dessinée à l'identique).
   const surfs = surfacesDe(e)
-  const preps = surfs.some((x) => !x.cache) ? preparerSurfaces(surfs, options.angle ?? 'rad', options.maintenant ?? Date.now(), options.maillage ?? MAILLAGE) : []
+  const preps = surfs.some((x) => !x.cache) ? preparerSurfaces(surfs, options.angle ?? 'rad', options.maintenant ?? Date.now(), options.maillage ?? MAILLAGE, options.maillageRelation ?? MAILLAGE_RELATION) : []
   // Échelle de l'axe des z (surface très haute, pas de solide) : la projection de TOUTE la scène est celle de (x ; y ; sz·z) — axes,
   // points, droites, plans restent cohérents (une tangente reste tangente). Direction de vue ramenée au repère : (ox ; oy ; oz / sz),
   // qui sert aux faces vues, aux parties cachées et à la profondeur.

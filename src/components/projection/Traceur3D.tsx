@@ -4,6 +4,8 @@
  * des vues (libre, cavalière, face, dessus, côté, les quatre), scène SVG nette (écran ET export), rotation au doigt / à la
  * souris, zoom (deux doigts, molette, − / +), points glissés sur leur arête. Géométrie PURE : `lib/projection/espace.ts`.
  * Chargé avec la projection seulement (jamais dans le paquet principal).
+ * 08/12/2026 : relations F = G (`surfacesImplicites.ts`, maillage allégé pendant un geste), modifier un objet tapé (crayon,
+ * « Modifier », Entrée / Échap, comme le traceur 2D), panneau réduit (`PaletteEspaceReduite` : objets et œil, curseurs).
  */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MathInline } from '../Math'
@@ -15,6 +17,7 @@ import {
   CADRE_VUE,
   CADRES_QUATRE,
   cartesPositions,
+  contexteEspace,
   COULEURS_ESPACE,
   COULEURS_PLANS,
   dimsParDefaut,
@@ -22,12 +25,17 @@ import {
   latexObjet,
   latexSolide,
   lireSaisieEspace,
+  modifierObjetEspace,
+  nomEdition,
   nomPointLibre,
   NOMS_SOLIDES,
+  nomsPrisEspace,
   nouvelEspace,
   poserSolide,
   resoudre,
   scene,
+  surfacesSans,
+  texteEdition,
   texteNombre,
   tourner,
   tSurSegment,
@@ -35,11 +43,14 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from '../../lib/projection/espace'
-import type { Cadre, Espace, ModeVue, ObjetEspace, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
-import { DOMAINE_DEFAUT, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
+import type { Cadre, CibleEdition, Espace, ModeVue, ObjetEspace, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import { couleurTeinte, DEGRADES, DOMAINE_DEFAUT, latexSurface, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
 import type { SurfaceEspace } from '../../lib/projection/surfaces'
+import { DOMAINE_RELATION, DOMAINE_Z_RELATION, MAILLAGE_RELATION, MAILLAGE_RELATION_LEGER } from '../../lib/projection/surfacesImplicites'
 import type { ModeAngle } from '../../lib/projection/calculatrice'
 import { ColonneSurfacesHtml, ColonneSurfacesSvg, OngletSurfaces } from './SurfacesEspace'
+import { LigneParametre, useTicAnimation } from './TraceurEnrichi'
+import { PictoBlanc } from './PictosEcranBlanc'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
@@ -107,6 +118,27 @@ function useInstantAnime(actif: boolean): number {
     return () => cancelAnimationFrame(id)
   }, [actif])
   return actif ? t : 0
+}
+
+/**
+ * La vue vient de changer (rotation, zoom — ici ou sur l'autre écran) : jusqu'à 250 ms après, le maillage des relations
+ * F = G est allégé (rotation fluide), puis affiné. Seulement quand une relation est montrée (sinon rien ne change).
+ */
+function useVueEnMouvement(vue: VueEspace, actif: boolean): boolean {
+  const [bouge, setBouge] = useState(false)
+  const premier = useRef(true)
+  const cle = `${vue.mode}|${vue.theta}|${vue.phi}|${vue.zoom}`
+  useEffect(() => {
+    if (premier.current) {
+      premier.current = false
+      return
+    }
+    if (!actif) return
+    setBouge(true)
+    const t = window.setTimeout(() => setBouge(false), 250)
+    return () => window.clearTimeout(t)
+  }, [cle, actif])
+  return actif && bouge
 }
 
 /** « Les quatre » : quatre cadres sous la petite barre, au-dessus de la barre des vues. */
@@ -204,10 +236,14 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
   const e = espace ?? nouvelEspace('vide')
   const angle: ModeAngle = page?.angle === 'deg' ? 'deg' : 'rad'
   const avecSurfaces = surfacesDe(e).some((s) => !s.cache)
+  // Relations F = G (marching cubes) : maillage allégé pendant un geste ou une animation, affiné ensuite.
+  const avecRelations = surfacesDe(e).some((s) => !s.cache && s.relation)
+  const leger = useVueEnMouvement(vue, avecRelations)
+  const maillageRelation = allege || leger ? MAILLAGE_RELATION_LEGER : vue.mode === 'quatre' ? 20 : MAILLAGE_RELATION
   const { vues, colonne, maillage } = useMemo(() => {
     const plein = cadreVue(bas)
     // Surfaces : maillage allégé pendant une animation, un peu plus fin quand on zoome.
-    const options = { angle, maintenant: instant || undefined, maillage: allege ? MAILLAGE_ANIME : Math.min(60, Math.round(MAILLAGE * Math.max(1, Math.min(1.5, vue.zoom)))) }
+    const options = { angle, maintenant: instant || undefined, maillage: allege ? MAILLAGE_ANIME : Math.min(60, Math.round(MAILLAGE * Math.max(1, Math.min(1.5, vue.zoom)))), maillageRelation }
     if (vue.mode !== 'quatre') {
       const { figure, colonne } = avecSurfaces ? partagerCadre(plein) : { figure: plein, colonne: null }
       return { vues: [{ cadre: figure, sc: scene(e, vue.mode, vue, figure, options), titre: null as null | { titre: string; sous?: string } }], colonne, maillage: options.maillage }
@@ -221,11 +257,11 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
         return { cadre: c, sc: scene(e, def.mode, { ...vue, zoom: vue.zoom * 0.92 }, inner, { ...options, etiquettes: def.mode === 'cavaliere', maillage: Math.min(options.maillage, 28) }), titre: { titre: def.titre, sous: def.sous } }
       }),
     }
-  }, [e, vue, bas, angle, instant, allege, avecSurfaces])
+  }, [e, vue, bas, angle, instant, allege, avecSurfaces, maillageRelation])
   const principale = vues[0].sc
   return (
     <>
-    <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id} data-maillage={avecSurfaces ? maillage : undefined} data-theta={vue.mode === 'libre' ? Math.round(vue.theta) : undefined} data-phi={vue.mode === 'libre' ? Math.round(vue.phi) : undefined}>
+    <svg className="espace-svg" width={L} height={H} viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Espace (3D), vue ${NOMS_VUES[vue.mode]}`} data-mode={vue.mode} data-page={page?.id} data-maillage={avecSurfaces ? maillage : undefined} data-maillage-relation={avecRelations ? maillageRelation : undefined} data-theta={vue.mode === 'libre' ? Math.round(vue.theta) : undefined} data-phi={vue.mode === 'libre' ? Math.round(vue.phi) : undefined}>
       {vues.map(({ cadre, sc, titre }, i) => (
         <g key={i}>
           {titre && (
@@ -515,6 +551,11 @@ export function VuesEspace({ projection, page, visible = true }: { projection: P
 
 type Onglet = 'objets' | 'solides' | 'positions' | 'surfaces'
 let dernierOnglet: Onglet = 'objets'
+/** Focus à donner (clavier) : au panneau réduit après « Réduire », à « Réduire » après « Agrandir ». */
+let focusReduit3D = false
+let focusReduire3D = false
+type ChampEdition = { edition: Edition | null; finirEdition: () => void }
+type Crayon = (o: ObjetEspace) => () => void
 
 /** Couleur d'un nouvel objet : points bleus, vecteurs rouges, droites gris foncé, plans chacun la sienne. */
 function couleurPour(sorte: ObjetEspace['sorte'], objets: ObjetEspace[]): string {
@@ -526,46 +567,108 @@ function couleurPour(sorte: ObjetEspace['sorte'], objets: ObjetEspace[]): string
 }
 
 /** Noms pris sur la page : points (sommets compris), objets, surfaces et points posés sur elles. */
-function nomsPris(e: Espace, r: ReturnType<typeof resoudre>): string[] {
-  return [...r.points.keys(), ...e.objets.map((o) => o.nom), ...surfacesDe(e).flatMap((s) => [s.nom, ...(s.points ?? []).map((p) => p.nom)])]
-}
+const nomsPris = (e: Espace, r: ReturnType<typeof resoudre>): string[] => nomsPrisEspace(e, r)
 
-/** Nouvelle surface tapée : sa teinte (la première libre), domaine [−3 ; 3] × [−3 ; 3], un curseur par paramètre. */
-function nouvelleSurface(lu: { nom: string; saisie: string; params: string[] }, deja: SurfaceEspace[]): SurfaceEspace {
+/** Nouvelle surface tapée : sa teinte (la première libre), domaine [−3 ; 3] × [−3 ; 3] (relation : boîte [−4 ; 4]³), un curseur
+ * par paramètre. */
+function nouvelleSurface(lu: { sorte: 'surface' | 'relation'; nom: string; saisie: string; params: string[] }, deja: SurfaceEspace[]): SurfaceEspace {
   const prises = deja.map((s) => s.teinte)
   return {
     id: `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
     nom: lu.nom,
     saisie: lu.saisie,
     teinte: TEINTES.find((t) => !prises.includes(t)) ?? TEINTES[deja.length % TEINTES.length],
-    domaine: [...DOMAINE_DEFAUT] as [number, number, number, number],
+    domaine: [...(lu.sorte === 'relation' ? DOMAINE_RELATION : DOMAINE_DEFAUT)] as [number, number, number, number],
     ...(lu.params.length ? { params: Object.fromEntries(lu.params.map((p) => [p, nouveauParametre()])), animation: null } : {}),
+    ...(lu.sorte === 'relation' ? { relation: true as const, domaineZ: [...DOMAINE_Z_RELATION] as [number, number] } : {}),
   }
 }
 
-function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp, angle = 'rad', apresSurface }: { annotations: MagasinAnnotations; cle: string; espace: Espace | null; quatrieme: boolean; exemple: string; idChamp: string; angle?: ModeAngle; apresSurface?: () => void }) {
-  const [saisie, setSaisie] = useState('')
-  const [erreur, setErreur] = useState<string | null>(null)
+/** Modification en cours (« comme le traceur 2D ») : l'objet visé ; `jeton` change à chaque nouveau départ. */
+type Edition = { cible: CibleEdition; jeton: number }
+/** Nom de l'objet modifié (libéré pour la relecture : il garde son nom). */
+function nomCible(e: Espace, c: CibleEdition): string | null {
+  if (c.genre === 'objet') return e.objets.find((o) => o.id === c.id)?.nom ?? null
+  const s = surfacesDe(e).find((x) => x.id === (c.genre === 'surface' ? c.id : c.surface))
+  return c.genre === 'surface' ? (s?.nom ?? null) : (s?.points?.find((p) => p.id === c.id)?.nom ?? null)
+}
+const memeCible = (a: CibleEdition | undefined, b: CibleEdition) => !!a && a.genre === b.genre && a.id === b.id
+
+function ChampObjet({
+  annotations,
+  cle,
+  espace,
+  quatrieme,
+  exemple,
+  idChamp,
+  angle = 'rad',
+  apresSurface,
+  edition = null,
+  finirEdition,
+}: {
+  annotations: MagasinAnnotations
+  cle: string
+  espace: Espace | null
+  quatrieme: boolean
+  exemple: string
+  idChamp: string
+  angle?: ModeAngle
+  apresSurface?: () => void
+  edition?: Edition | null
+  finirEdition?: () => void
+}) {
   const e = espace ?? nouvelEspace('')
-  const r = resoudre(e)
+  // Modification (« comme le traceur 2D ») : la case reprend le texte de l'objet ; `brouillon` = ce qui était tapé avant (rendu
+  // à la fin de la modification).
+  const texteDepart = edition ? texteEdition(e, edition.cible) : null
+  const [saisie, setSaisie] = useState(texteDepart ?? '')
+  const [erreur, setErreur] = useState<string | null>(null)
+  const brouillon = useRef<string | null>(texteDepart !== null ? '' : null)
+  const champ = useRef<HTMLInputElement>(null)
+  const jeton = edition?.jeton ?? 0
+  useEffect(() => {
+    if (!edition) {
+      if (brouillon.current !== null) {
+        setSaisie(brouillon.current)
+        brouillon.current = null
+        setErreur(null)
+      }
+      return
+    }
+    if (brouillon.current === null) brouillon.current = saisie
+    setSaisie(texteEdition(e, edition.cible) ?? '')
+    setErreur(null)
+    const id = window.requestAnimationFrame(() => {
+      const el = champ.current
+      if (!el) return
+      el.focus()
+      el.setSelectionRange(el.value.length, el.value.length)
+    })
+    return () => window.cancelAnimationFrame(id)
+  }, [jeton]) // eslint-disable-line react-hooks/exhaustive-deps
+  const libre = edition ? nomCible(e, edition.cible) : null
+  const ctx = contexteEspace(e, quatrieme, libre ? [libre] : [])
   const surfaces = surfacesDe(e)
-  const ctx = {
-    points: [...r.points.keys()],
-    vecteurs: [...r.vecteurs.keys()],
-    pris: nomsPris(e, r),
-    quatrieme,
-    longueur: (a: string, b: string) => {
-      const pa = r.points.get(a)
-      const pb = r.points.get(b)
-      return pa && pb ? Math.hypot(pa.x - pb.x, pa.y - pb.y, pa.z - pb.z) : null
-    },
-  }
-  const apercu = saisie.trim() ? lireSaisieEspace(saisie, ctx, surfaces, angle) : null
+  const nomModifie = edition ? nomEdition(e, edition.cible) : null
+  const apercu = saisie.trim() ? lireSaisieEspace(saisie, ctx, edition ? surfacesSans(surfaces, edition.cible) : surfaces, angle) : null
   const placer = () => {
+    if (edition) {
+      const cible = edition.cible
+      const m = modifierObjetEspace(e, cible, saisie, quatrieme, angle)
+      if (!m.ok) return setErreur(m.erreur)
+      setErreur(null)
+      if (!m.inchange)
+        modifier(annotations, cle, (x) => {
+          const m2 = modifierObjetEspace(x, cible, saisie, quatrieme, angle)
+          return m2.ok && !m2.inchange ? m2.espace : x
+        })
+      finirEdition?.()
+      return
+    }
     const lu = lireSaisieEspace(saisie, ctx, surfaces, angle)
     if (!lu.ok) return setErreur(lu.erreur)
     setErreur(null)
-    if (lu.sorte === 'surface') {
+    if (lu.sorte === 'surface' || lu.sorte === 'relation') {
       modifier(annotations, cle, (x) => ({ ...x, surfaces: [...surfacesDe(x), nouvelleSurface(lu, surfacesDe(x))] }))
       apresSurface?.()
     } else if (lu.sorte === 'pointSurface') {
@@ -598,6 +701,7 @@ function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp, ang
           Objet à placer
         </label>
         <input
+          ref={champ}
           id={idChamp}
           className="traceur-saisie espace-champ"
           type="text"
@@ -608,16 +712,33 @@ function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp, ang
           placeholder={exemple}
           value={saisie}
           aria-invalid={erreur ? true : undefined}
-          aria-describedby={erreur ? `${idChamp}-erreur` : undefined}
+          aria-describedby={[erreur ? `${idChamp}-erreur` : '', edition ? `${idChamp}-edition` : ''].filter(Boolean).join(' ') || undefined}
           onChange={(ev) => {
             setSaisie(normaliserSigneMoins(ev.target.value))
             setErreur(null)
           }}
+          onKeyDown={(ev) => {
+            if (ev.key === 'Escape' && edition) {
+              ev.preventDefault()
+              ev.stopPropagation()
+              finirEdition?.()
+            }
+          }}
         />
-        <button type="submit" className="projection-duree traceur-tracer">
-          Placer
+        <button type="submit" className={`projection-duree traceur-tracer${edition ? ' traceur-tracer--modifier' : ''}`}>
+          {edition ? 'Modifier' : 'Placer'}
         </button>
       </form>
+      {edition && nomModifie && (
+        <p id={`${idChamp}-edition`} className="traceur-edition espace-edition" style={{ ['--c' as string]: nomModifie.couleur }} title="Le même objet : même nom, même couleur ; ce qui en dépend suit.">
+          <span>
+            Modifier <MathInline tex={nomModifie.tex} /> : Entrée remplace, Échap annule.
+          </span>
+          <button type="button" className="projection-duree traceur-edition-annuler" onClick={() => finirEdition?.()}>
+            Annuler
+          </button>
+        </p>
+      )}
       <span className="traceur-apercu espace-apercu" aria-live="polite">
         {apercu?.ok ? <MathInline tex={apercu.latex} /> : null}
       </span>
@@ -630,13 +751,18 @@ function ChampObjet({ annotations, cle, espace, quatrieme, exemple, idChamp, ang
   )
 }
 
-function LigneObjet({ o, r, annotations, cle, oeil }: { o: ObjetEspace; r: ReturnType<typeof resoudre>; annotations: MagasinAnnotations; cle: string; oeil?: boolean }) {
+function LigneObjet({ o, r, annotations, cle, oeil, editer, enModification }: { o: ObjetEspace; r: ReturnType<typeof resoudre>; annotations: MagasinAnnotations; cle: string; oeil?: boolean; editer?: () => void; enModification?: boolean }) {
   const tex = latexCourt(o).length > 60 ? latexCourt(o) : latexObjet(o, r)
   const nomLisible = o.sorte === 'plan' ? `le plan ${o.nom.replace(/^pi/, 'π')}` : o.sorte === 'droite' ? `la droite ${o.nom}` : o.sorte === 'vecteur' ? `le vecteur ${o.nom}` : `le point ${o.nom}`
   return (
-    <li className={`traceur-courbe espace-objet${o.cache ? ' espace-objet--cache' : ''}`} style={{ ['--c' as string]: o.couleur }} data-sorte={o.sorte} data-nom={o.nom}>
+    <li className={`traceur-courbe espace-objet${o.cache ? ' espace-objet--cache' : ''}${enModification ? ' en-modification' : ''}`} style={{ ['--c' as string]: o.couleur }} data-sorte={o.sorte} data-nom={o.nom}>
       <span className="traceur-pastille" aria-hidden="true" />
       <MathInline tex={o.sorte === 'droite' || o.sorte === 'plan' ? latexCourt(o) : tex} />
+      {editer && (
+        <button type="button" className="traceur-modifier espace-modifier" aria-label={`Modifier ${nomLisible}`} aria-pressed={!!enModification} title="Modifier (même nom, même couleur ; ce qui en dépend suit)" onClick={editer}>
+          <Pictogramme nom="crayon" taille={16} />
+        </button>
+      )}
       {oeil && (
         <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!o.cache} aria-label={o.cache ? `Montrer ${nomLisible}` : `Cacher ${nomLisible}`} title={o.cache ? 'Montrer' : 'Cacher'} onClick={() => modifier(annotations, cle, (x) => ({ ...x, objets: x.objets.map((y) => (y.id === o.id ? { ...y, cache: !y.cache } : y)) }))}>
           <Pictogramme nom={o.cache ? 'masquer' : 'oeil'} taille={18} />
@@ -678,7 +804,6 @@ function LigneObjet({ o, r, annotations, cle, oeil }: { o: ObjetEspace; r: Retur
 export function PaletteEspace({ id, projection, annotations, page, outils, setOutils }: { id?: string; projection: Projection; annotations: MagasinAnnotations; page: PageBlanche; outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
   useVersionAnnotations(annotations)
   void outils
-  void setOutils
   const cle = clePageBlanche(page.id)
   const espace = espaceDe(annotations.liste(cle))
   // Onglet gardé quand on replie / rouvre le panneau (LOCAL à la fenêtre).
@@ -700,6 +825,25 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
   ]
   const angle: ModeAngle = page.angle === 'deg' ? 'deg' : 'rad'
   const surfaces = surfacesDe(e)
+  // Modifier un objet tapé (08/12/2026, « comme le traceur 2D ») : crayon d'une ligne → son texte revient dans la case de
+  // l'onglet, « Modifier » (orange), Entrée remplace, Échap annule. LOCAL à la fenêtre (rien n'est écrit avant « Modifier »).
+  const [edition, setEdition] = useState<Edition | null>(null)
+  const jetons = useRef(0)
+  const finirEdition = () => setEdition(null)
+  const editer = (cible: CibleEdition, vers: Onglet) => {
+    if (memeCible(edition?.cible, cible)) return finirEdition()
+    setOnglet(vers)
+    setEdition({ cible, jeton: ++jetons.current })
+  }
+  // Objet retiré pendant la modification (×, Annuler, l'autre écran) : la modification s'arrête.
+  const cibleDisparue = !!edition && texteEdition(e, edition.cible) === null
+  useEffect(() => {
+    if (cibleDisparue) setEdition(null)
+  }, [cibleDisparue])
+  const enModif = (c: CibleEdition) => memeCible(edition?.cible, c)
+  const ongletDe = (o: ObjetEspace): Onglet => (e.solide && o.sorte === 'point' && ('milieu' in o.def || 'arete' in o.def) ? 'solides' : 'objets')
+  const crayon = (o: ObjetEspace) => () => editer({ genre: 'objet', id: o.id }, ongletDe(o))
+  const champEdition = { edition, finirEdition }
   // Largeur : au plus 55 % de la SCÈNE (un pourcentage CSS se rapporterait à la petite colonne des outils, trop étroite).
   const ref = useRef<HTMLDivElement>(null)
   const [largeur, setLargeur] = useState<number | null>(null)
@@ -712,23 +856,63 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
     ro.observe(scene)
     return () => ro.disconnect()
   }, [])
+  // Rouvert depuis le panneau réduit (« Agrandir ») au clavier : le focus revient sur « Réduire ».
+  const reduire = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (focusReduire3D) {
+      focusReduire3D = false
+      reduire.current?.focus()
+    }
+  }, [])
   return (
-    <div ref={ref} id={id} className="projection-palette projection-palette--espace projection-interactif" role="group" aria-label="Traceur 3D" style={largeur ? { width: largeur, maxWidth: 'none' } : undefined}>
-      <div className="espace-onglets" role="tablist" aria-label="Traceur 3D" aria-orientation="vertical">
-        {onglets.map(([v, l]) => (
-          <button key={v} type="button" role="tab" aria-selected={onglet === v} className="espace-onglet" onClick={() => setOnglet(v)}>
-            {l}
-          </button>
-        ))}
+    <div
+      ref={ref}
+      id={id}
+      className="projection-palette projection-palette--espace projection-interactif"
+      role="group"
+      aria-label="Traceur 3D"
+      style={largeur ? { width: largeur, maxWidth: 'none' } : undefined}
+      onKeyDown={(ev) => {
+        // Échap pendant une modification (focus sur le crayon, la liste…) : la modification est annulée, rien d'autre.
+        if (ev.key === 'Escape' && edition) {
+          ev.preventDefault()
+          ev.stopPropagation()
+          finirEdition()
+        }
+      }}
+    >
+      <div className="espace-onglets">
+        <div className="espace-onglets-liste" role="tablist" aria-label="Traceur 3D" aria-orientation="vertical">
+          {onglets.map(([v, l]) => (
+            <button key={v} type="button" role="tab" aria-selected={onglet === v} className="espace-onglet" onClick={() => setOnglet(v)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        {/* « Réduire » (08/12/2026, comme le traceur 2D) : une petite barre (objets et œil, curseurs) à la place du panneau. */}
+        <button
+          ref={reduire}
+          type="button"
+          className="espace-reduire"
+          aria-label="Réduire le panneau : objets et curseurs seuls"
+          title="Réduire le panneau : garder la liste des objets (œil) et les curseurs, la figure libre"
+          onClick={() => {
+            focusReduit3D = true
+            setOutils((o) => ({ ...o, traceurReduit: true }))
+          }}
+        >
+          <PictoBlanc nom="reduire" taille={16} />
+          Réduire
+        </button>
       </div>
       <div className="espace-contenu" role="tabpanel">
         {onglet === 'objets' && (
           <>
-            <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={idChamp} angle={angle} apresSurface={() => setOnglet('surfaces')} exemple={quatrieme ? 'A(2 ; 1 ; 3) · droite AB · plan ABC' : 'A(2 ; 1 ; 3) · d : A + k·u · x + y + z = 3'} />
+            <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={idChamp} angle={angle} apresSurface={() => setOnglet('surfaces')} exemple={quatrieme ? 'A(2 ; 1 ; 3) · droite AB · plan ABC' : 'A(2 ; 1 ; 3) · d : A + k·u · x + y + z = 3'} {...champEdition} />
             {e.objets.length > 0 && (
               <ul className="traceur-liste espace-liste" aria-label="Objets placés">
                 {e.objets.map((o) => (
-                  <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil={o.sorte === 'plan' || o.sorte === 'droite'} />
+                  <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil={o.sorte === 'plan' || o.sorte === 'droite'} editer={crayon(o)} enModification={enModif({ genre: 'objet', id: o.id })} />
                 ))}
               </ul>
             )}
@@ -742,8 +926,8 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
             </label>
           </>
         )}
-        {onglet === 'solides' && <OngletSolides annotations={annotations} cle={cle} espace={e} quatrieme={quatrieme} idChamp={idChamp} />}
-        {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} />}
+        {onglet === 'solides' && <OngletSolides annotations={annotations} cle={cle} espace={e} quatrieme={quatrieme} idChamp={idChamp} champEdition={champEdition} crayon={crayon} enModif={enModif} />}
+        {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} crayon={crayon} enModif={enModif} />}
         {onglet === 'surfaces' && (
           <OngletSurfaces
             surfaces={surfaces}
@@ -756,7 +940,9 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
               const avant = espaceDe(annotations.liste(cle))
               if (avant) annotations.remplacer(cle, { ...avant, surfaces: f(surfacesDe(avant)) })
             }}
-            champ={<ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-f`} angle={angle} exemple="z = x² − y² · P(1 ; 2) sur f" />}
+            editer={(c) => editer(c, 'surfaces')}
+            enModif={enModif}
+            champ={<ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-f`} angle={angle} exemple="z = x² − y² · x² + y² + z² = 9 · P(1 ; 2) sur f" {...champEdition} />}
           />
         )}
       </div>
@@ -809,7 +995,7 @@ function Dimensions({ annotations, cle, espace }: { annotations: MagasinAnnotati
   )
 }
 
-function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annotations: MagasinAnnotations; cle: string; espace: Espace; quatrieme: boolean; idChamp: string }) {
+function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdition, crayon, enModif }: { annotations: MagasinAnnotations; cle: string; espace: Espace; quatrieme: boolean; idChamp: string; champEdition?: ChampEdition; crayon?: Crayon; enModif?: (c: CibleEdition) => boolean }) {
   const s = espace.solide
   const r = resoudre(espace)
   const sc = useMemo(() => (s && espace.section ? scene(espace, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, CADRE_PLEIN) : null), [espace, s])
@@ -853,7 +1039,7 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annot
           {pointsSolide.length > 0 && (
         <ul className="traceur-liste espace-liste" aria-label="Points sur les arêtes">
           {pointsSolide.map((o) => (
-            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} />
+            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} editer={crayon?.(o)} enModification={enModif?.({ genre: 'objet', id: o.id })} />
           ))}
         </ul>
       )}
@@ -884,7 +1070,7 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annot
       {s && (
         <>
           <Dimensions key={s.sorte} annotations={annotations} cle={cle} espace={espace} />
-          <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-s`} exemple="I milieu de [AB] · J sur [BC], BJ = 1" />
+          <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-s`} exemple="I milieu de [AB] · J sur [BC], BJ = 1" {...champEdition} />
           {!parFaces && listePoints}
           <div className="espace-section">
             <label className="traceur-case espace-case">
@@ -958,7 +1144,7 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp }: { annot
   )
 }
 
-function OngletPositions({ annotations, cle, espace }: { annotations: MagasinAnnotations; cle: string; espace: Espace }) {
+function OngletPositions({ annotations, cle, espace, crayon, enModif }: { annotations: MagasinAnnotations; cle: string; espace: Espace; crayon?: Crayon; enModif?: (c: CibleEdition) => boolean }) {
   const r = resoudre(espace)
   const objets = espace.objets.filter((o) => (o.sorte === 'plan' && r.plans.has(o.id)) || (o.sorte === 'droite' && r.droites.has(o.id)))
   const cartes = cartesPositions(espace, r)
@@ -969,7 +1155,7 @@ function OngletPositions({ annotations, cle, espace }: { annotations: MagasinAnn
       {objets.length > 0 && (
         <ul className="traceur-liste espace-liste" aria-label="Droites et plans">
           {objets.map((o) => (
-            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil />
+            <LigneObjet key={o.id} o={o} r={r} annotations={annotations} cle={cle} oeil editer={crayon?.(o)} enModification={enModif?.({ genre: 'objet', id: o.id })} />
           ))}
         </ul>
       )}
@@ -1006,5 +1192,100 @@ function OngletPositions({ annotations, cle, espace }: { annotations: MagasinAnn
         </>
       )}
     </>
+  )
+}
+
+// ---------- panneau RÉDUIT (08/12/2026, « comme le traceur 2D ») ----------
+
+/**
+ * Panneau 3D réduit : à la place du grand panneau, une petite barre — « Agrandir », × (masquer : le bouton 3D la rouvre), la
+ * liste des objets montrables (surfaces, plans, droites) avec leur œil, et les curseurs (paramètres, coupe k, x et y des points
+ * posés sur une surface : ▶ / ⏸, animés comme dans le grand panneau). La figure reste libre ; reste quand on écrit.
+ */
+export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?: string; annotations: MagasinAnnotations; page: PageBlanche; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
+  useVersionAnnotations(annotations)
+  const cle = clePageBlanche(page.id)
+  const e = espaceDe(annotations.liste(cle)) ?? nouvelEspace('')
+  const angle: ModeAngle = page.angle === 'deg' ? 'deg' : 'rad'
+  const surfaces = surfacesDe(e)
+  useTicAnimation(surfacesAnimees(surfaces))
+  const objets = e.objets.filter((o) => o.sorte === 'plan' || o.sorte === 'droite')
+  const changer = (f: (l: SurfaceEspace[]) => SurfaceEspace[]) => modifier(annotations, cle, (x) => ({ ...x, surfaces: f(surfacesDe(x)) }))
+  // Curseurs : comme le grand panneau, sans entrée d'annulation à chaque cran.
+  const direct = (f: (l: SurfaceEspace[]) => SurfaceEspace[]) => {
+    const avant = espaceDe(annotations.liste(cle))
+    if (avant) annotations.remplacer(cle, { ...avant, surfaces: f(surfacesDe(avant)) })
+  }
+  const surCe = (sid: string, f: (s: SurfaceEspace) => SurfaceEspace) => (l: SurfaceEspace[]) => l.map((s) => (s.id === sid ? f(s) : s))
+  const panneau = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!focusReduit3D) return
+    const raf = window.requestAnimationFrame(() => {
+      focusReduit3D = false
+      panneau.current?.querySelector<HTMLElement>('button, input')?.focus()
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [])
+  const agrandir = () => {
+    focusReduire3D = true
+    setOutils((o) => ({ ...o, traceur: true, traceurReduit: false, menuFond: false, menuGabarit: false, palette: false, nuancier: false }))
+  }
+  const avecCurseurs = surfaces.filter((s) => !s.cache && ((s.params && Object.keys(s.params).length > 0) || s.coupe || (s.points ?? []).length > 0))
+  const nomPlan = (o: ObjetEspace) => `${o.sorte === 'plan' ? 'le plan' : 'la droite'} ${o.nom.replace(/^pi/, 'π')}`
+  return (
+    <div ref={panneau} id={id} className="traceur-reduit espace-reduit projection-interactif" role="group" aria-label="Traceur 3D réduit : objets et curseurs" onClick={(ev) => ev.stopPropagation()}>
+      <div className="reduit-tete">
+        <button type="button" className="reduit-rouvrir" aria-label="Agrandir le panneau" title="Agrandir : le panneau complet du traceur 3D (saisie, onglets, réglages)" onClick={agrandir}>
+          <PictoBlanc nom="agrandir" taille={18} />
+          <span className="reduit-rouvrir-texte">Agrandir</span>
+        </button>
+        <button type="button" className="reduit-bouton" aria-label="Masquer le panneau réduit" title="Masquer (le bouton 3D le rouvre)" onClick={() => setOutils((o) => ({ ...o, traceur: false }))}>
+          <Pictogramme nom="fermer" taille={18} />
+        </button>
+      </div>
+      <div className="reduit-corps">
+        {surfaces.length + objets.length === 0 && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
+        {surfaces.length + objets.length > 0 && (
+          <ul className="espace-reduit-liste" aria-label="Objets (œil : montrer ou cacher)">
+            {surfaces.map((s) => (
+              <li key={s.id} className={`espace-reduit-objet${s.cache ? ' espace-reduit-objet--cache' : ''}`} data-surface={s.nom}>
+                <span className="espace-surface-pastille" aria-hidden="true" style={{ background: `linear-gradient(90deg, ${DEGRADES[s.teinte].join(', ')})` }} />
+                <MathInline tex={latexSurface(s, angle)} />
+                <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!s.cache} aria-label={s.cache ? `Montrer la surface ${s.nom}` : `Cacher la surface ${s.nom}`} title={s.cache ? 'Montrer' : 'Cacher'} onClick={() => changer(surCe(s.id, (x) => ({ ...x, cache: !x.cache })))}>
+                  <Pictogramme nom={s.cache ? 'masquer' : 'oeil'} taille={18} />
+                </button>
+              </li>
+            ))}
+            {objets.map((o) => (
+              <li key={o.id} className={`espace-reduit-objet${o.cache ? ' espace-reduit-objet--cache' : ''}`} data-nom={o.nom} style={{ ['--c' as string]: o.couleur }}>
+                <span className="traceur-pastille" aria-hidden="true" />
+                <MathInline tex={latexCourt(o)} />
+                <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!o.cache} aria-label={o.cache ? `Montrer ${nomPlan(o)}` : `Cacher ${nomPlan(o)}`} title={o.cache ? 'Montrer' : 'Cacher'} onClick={() => modifier(annotations, cle, (x) => ({ ...x, objets: x.objets.map((y) => (y.id === o.id ? { ...y, cache: !y.cache } : y)) }))}>
+                  <Pictogramme nom={o.cache ? 'masquer' : 'oeil'} taille={18} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {avecCurseurs.map((s) => (
+          <div key={s.id} className="reduit-courbe" style={{ ['--c' as string]: couleurTeinte(s.teinte) }} role="group" aria-label={`Curseurs de ${s.nom}`} data-courbe={s.nom}>
+            <span className="reduit-nom" aria-hidden="true">
+              <MathInline tex={s.nom.replace(/^([A-Za-z])(\d+)$/, '$1_{$2}')} />
+            </span>
+            <div className="reduit-params">
+              {Object.keys(s.params ?? {}).map((n) => (
+                <LigneParametre key={n} courbe={s} n={n} className="reduit-param" suffixe={` (surface ${s.nom})`} remplacer={(x) => direct(surCe(s.id, () => x))} />
+              ))}
+              {s.coupe && <LigneParametre key={s.coupe.id} courbe={s.coupe} n="k" className="reduit-param" suffixe={` (coupe de ${s.nom} par ${s.coupe.axe} = k)`} remplacer={(cp) => direct(surCe(s.id, (x) => ({ ...x, coupe: cp })))} />}
+              {(s.points ?? []).flatMap((p) =>
+                (['x', 'y'] as const).map((n) => (
+                  <LigneParametre key={`${p.id}-${n}`} courbe={p} n={n} className="reduit-param" suffixe={` (point ${p.nom})`} remplacer={(q) => direct(surCe(s.id, (x) => ({ ...x, points: (x.points ?? []).map((w) => (w.id === q.id ? q : w)) })))} />
+                )),
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }

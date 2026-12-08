@@ -3,6 +3,9 @@
  * « Espace (3D) », facettes et légende, rotation au glisser, curseur animé (z = a·x² + y²), coupe x = k + encart « à plat »,
  * coupe y = 1, lignes de niveau, point P(1 ; 2) et plan tangent, œil et ×, Annuler, deux écrans, rechargement, export PDF relu,
  * 1 280 × 720, 870 × 400 sombre, téléphone 844 × 390 au doigt ; 0 erreur console. Captures en dsf 2. NON importé par l'application.
+ * 08/12/2026 : relations F = G (cône, coupe z = 2 → x² + y² = 4, sphère, maillage allégé pendant le geste), modifier (crayon,
+ * « Modifier », Entrée, Échap, Ctrl+Z, point A et sa droite), panneau réduit (liste et œil, curseurs, Agrandir), téléphone,
+ * deux écrans.
  * Usage : node scripts/verif-projection/verif-surfaces-3d.mjs <build | dev> <dossier des captures>
  */
 import { mkdir, stat, writeFile } from 'node:fs/promises'
@@ -303,6 +306,200 @@ verifier(erreurs.length === 0, `0 erreur console (${erreurs.slice(0, 5).join(' |
 await writeFile(join(CAPTURES, 'erreurs-console.txt'), erreurs.join('\n'))
 await ctx.close()
 
+// ---------- relations F = G, modifier, panneau réduit (08/12/2026) ----------
+{
+  const { ctx: cr, page: pr, erreurs: er } = await contexte(browser, { dsf: 2 })
+  const titreEncart = async (nom) => ((await pr.locator(`[data-role="titre-encart-${nom}"]`).textContent()) ?? '').replace(/[\s\u200b]+/g, '')
+  try {
+    await projeter(pr, CH6)
+    await ouvrirEspace(pr)
+    // Saisie d'une relation dans le champ « Objets » : le cône z² = x² + y².
+    await pr.locator('.espace-champ').first().fill('z² = x² + y²')
+    await pr.waitForTimeout(150)
+    verifier((await pr.locator('.espace-apercu .katex').count()) === 1, 'Relation : aperçu KaTeX « S₁ : z² = x² + y² »')
+    await pr.locator('.espace-saisie').first().getByRole('button', { name: 'Placer' }).click()
+    await pr.waitForTimeout(600)
+    verifier((await pr.locator('.espace-onglet[aria-selected="true"]').textContent()) === 'Surfaces', 'Relation placée : l’onglet « Surfaces » s’ouvre')
+    const nc = await nbRole(pr, 'surface-S1')
+    verifier(nc > 800, `Cône z² = x² + y² : maillage par marching cubes dessiné (${nc} facettes)`)
+    const coul = await pr.locator('.espace-svg polygon[data-role="surface-S1"]').evaluateAll((els) => new Set(els.map((e) => e.getAttribute('fill'))).size)
+    verifier(coul > 20, `Facettes coloriées selon la hauteur (${coul} couleurs)`)
+    verifier((await pr.locator('.espace-svg').getAttribute('data-maillage-relation')) === '32', 'Au repos : maillage fin (32 cubes par côté)')
+    verifier((await nbRole(pr, 'filet-S1')) > 50, 'Filet : coupes régulières par x, y, z = constante')
+    const carte = ((await pr.locator('.espace-surface[data-surface="S1"]').textContent()) ?? '').replace(/[\s\u200b]+/g, '')
+    verifier(/S1:z2=x2\+y2/.test(carte) && /nondisponibles/.test(carte), `Carte : « S₁ : z² = x² + y² » ; point et plan tangent « non disponibles » (${carte.slice(0, 80)})`)
+    verifier((await pr.getByLabel('Lignes de niveau').count()) === 0 && (await pr.locator('.espace-ajout').count()) === 0, 'Relation : ni « Lignes de niveau » ni « + Point »')
+    verifier((await pr.locator('.espace-surface[data-surface="S1"] .espace-domaine').count()) === 3, 'Relation : boîte en x, y et z (trois champs)')
+    await placer(pr, 'P(1 ; 2) sur S1')
+    const errPt = (await pr.locator('.projection-palette--espace .traceur-erreur').first().textContent()) ?? ''
+    verifier(/disponibles/.test(errPt) && (await pr.locator('.espace-champ').first().inputValue()) === 'P(1 ; 2) sur S1', `« P(1 ; 2) sur S1 » : message clair (non disponible), saisie gardée (${errPt.slice(0, 70)})`)
+    await pr.locator('.espace-champ').first().fill('')
+    // Rotation : maillage allégé pendant le geste, affiné ensuite.
+    await pr.locator('.espace-vue', { hasText: 'libre' }).click()
+    await pr.waitForTimeout(400)
+    const av = await empreinte(pr)
+    const [gx, gy] = await ecran(pr, [1100, 300])
+    await pr.mouse.move(gx, gy)
+    await pr.mouse.down()
+    const pendant = []
+    for (let i = 1; i <= 8; i++) {
+      await pr.mouse.move(gx - i * 12, gy + i * 3)
+      pendant.push(await pr.locator('.espace-svg').getAttribute('data-maillage-relation'))
+    }
+    await pr.mouse.up()
+    await pr.waitForTimeout(600)
+    verifier(pendant.includes('16') && (await pr.locator('.espace-svg').getAttribute('data-maillage-relation')) === '32' && (await empreinte(pr)) !== av, `Rotation : maillage allégé pendant le geste (${[...new Set(pendant)].join(', ')}), affiné après`)
+    await orienter(pr, 35, 22)
+    // Coupe z = k → cercle x² + y² = k².
+    await pr.locator('.espace-segment', { hasText: 'z = k' }).click()
+    await pr.waitForTimeout(300)
+    const kk = pr.getByRole('slider', { name: /Valeur de k/ })
+    await kk.focus()
+    for (let i = 0; i < 10; i++) await pr.keyboard.press('ArrowRight')
+    await pr.waitForTimeout(400)
+    const t1 = await titreEncart('S1')
+    verifier(/CoupedeS1parz=2/.test(t1) && /x2\+y2=4/.test(t1), `Coupe du cône par z = 2 : le cercle x² + y² = 4 (${t1.slice(0, 70)})`)
+    verifier((await nbRole(pr, 'coupe-S1')) >= 1 && (await nbRole(pr, 'plan-coupe-S1')) === 1 && (await pr.locator('.espace-svg [data-role="encart-courbe"]').count()) > 50, 'Coupe : courbe sur la surface, plan de coupe, encart « à plat » (marching squares)')
+    await capturer(pr, 'R1-cone-coupe-z2')
+    // Sphère : axes cachés par elle en pointillé.
+    await placer(pr, 'x² + y² + z² = 9')
+    verifier((await nbRole(pr, 'surface-S2')) > 800, 'Deuxième relation S₂ : sphère x² + y² + z² = 9')
+    await pr.locator('.espace-surface[data-surface="S1"] .espace-oeil').click()
+    await pr.waitForTimeout(300)
+    const axesCaches = await pr.locator('.espace-svg [data-role^="axe-"][data-cache="oui"]').count()
+    verifier(axesCaches >= 1, `Sphère : axes cachés par elle en pointillé (${axesCaches} morceaux)`)
+    await capturer(pr, 'R2-sphere')
+    await pr.getByRole('button', { name: 'Retirer la surface S2 (avec sa coupe et ses points)' }).click()
+    await pr.locator('.espace-surface[data-surface="S1"] .espace-oeil').click()
+    await pr.waitForTimeout(300)
+
+    // ---------- modifier (comme le traceur 2D) ----------
+    await pr.locator('.espace-surface[data-surface="S1"] .espace-editer').click()
+    await pr.waitForTimeout(300)
+    const champ = pr.locator('.espace-champ').first()
+    verifier((await champ.inputValue()) === 'S1 : z² = x² + y²', `Crayon : le texte revient dans la case (« ${await champ.inputValue()} »)`)
+    const bouton = pr.locator('.espace-saisie').first().locator('button[type="submit"]')
+    verifier((await bouton.textContent()) === 'Modifier' && /traceur-tracer--modifier/.test((await bouton.getAttribute('class')) ?? ''), 'Bouton « Modifier » (orange) à la place de « Placer »')
+    verifier(/Entrée remplace, Échap annule/.test((await pr.locator('.espace-edition').textContent()) ?? ''), 'Ligne « Modifier S₁ : Entrée remplace, Échap annule » + Annuler')
+    const tf0 = await pr.locator('.espace-svg polygon[data-role="surface-S1"]').first().getAttribute('fill')
+    await champ.fill('S1 : z² = 2x² + 2y²')
+    await champ.press('Enter')
+    await pr.waitForTimeout(500)
+    const t2 = await titreEncart('S1')
+    verifier(/x2\+y2=2/.test(t2) && (await pr.locator('.espace-surface').count()) === 1, `Entrée remplace : la coupe suit (z = 2 → x² + y² = 2) (${t2.slice(0, 60)})`)
+    verifier((await champ.inputValue()) === '' && (await bouton.textContent()) === 'Placer', 'Après « Modifier » : la case reprend ce qui était tapé avant, « Placer » revient')
+    verifier((await pr.locator('.espace-svg polygon[data-role="surface-S1"]').count()) > 500 && tf0 !== null, 'Même surface (même nom S₁, même teinte)')
+    // Ctrl+Z (hors de la case : dans la case, il défait la frappe).
+    await pr.evaluate(() => document.activeElement?.blur())
+    await pr.keyboard.press('Control+z')
+    await pr.waitForTimeout(400)
+    verifier(/x2\+y2=4/.test(await titreEncart('S1')), 'Ctrl+Z : la relation d’avant revient (une seule étape)')
+    // Échap annule.
+    await pr.locator('.espace-surface[data-surface="S1"] .espace-editer').click()
+    await pr.waitForTimeout(200)
+    await champ.fill('n’importe quoi =')
+    await champ.press('Escape')
+    await pr.waitForTimeout(200)
+    verifier((await champ.inputValue()) === '' && /x2\+y2=4/.test(await titreEncart('S1')), 'Échap : modification annulée, rien n’a changé')
+    // Modifier un point : la droite qui l'utilise suit.
+    await onglet(pr, 'Objets')
+    await placer(pr, 'A(1 ; 0 ; 0)')
+    await placer(pr, 'B(0 ; 2 ; 0)')
+    await placer(pr, 'droite AB')
+    const d0 = await pr.locator('.espace-svg [data-role^="droite-"] line').first().getAttribute('x1')
+    await pr.getByRole('button', { name: 'Modifier le point A' }).click()
+    await pr.waitForTimeout(250)
+    verifier((await champ.inputValue()) === 'A(1 ; 0 ; 0)', `Crayon du point A : « ${await champ.inputValue()} »`)
+    await champ.fill('droite AB')
+    await champ.press('Enter')
+    await pr.waitForTimeout(250)
+    const errFam = (await pr.locator('.projection-palette--espace .traceur-erreur').first().textContent()) ?? ''
+    verifier(/On modifie le point A/.test(errFam) && (await champ.inputValue()) === 'droite AB', `Autre famille : message clair, saisie gardée (${errFam.slice(0, 60)})`)
+    await champ.fill('A(3 ; 0 ; 0)')
+    await champ.press('Enter')
+    await pr.waitForTimeout(400)
+    const d1 = await pr.locator('.espace-svg [data-role^="droite-"] line').first().getAttribute('x1')
+    verifier(d1 !== d0 && ((await pr.locator('.espace-objet[data-nom="A"]').textContent()) ?? '').replace(/\s+/g, '').includes('A(3;0;0)'), 'Point A modifié : la droite (AB) suit')
+    const cibleM = await pluspetiteCible(pr, '.projection-palette--espace button:not(.sr-only)')
+    verifier(cibleM >= 44, `Crayons et boutons ≥ 44 px (${cibleM})`)
+    await capture(pr, CAPTURES, 'R3-modifier-panneau')
+
+    // ---------- réduire ----------
+    await onglet(pr, 'Surfaces')
+    await placer(pr, 'x² + y² = a·z²')
+    await pr.locator('.espace-reduire').click()
+    await pr.waitForTimeout(400)
+    verifier((await pr.locator('.projection-palette--espace').count()) === 0 && (await pr.locator('.espace-reduit').count()) === 1, 'Réduire : la petite barre à la place du panneau')
+    const lignes = await pr.locator('.espace-reduit-objet').count()
+    verifier(lignes === 3, `Panneau réduit : la liste des objets (S₁, S₂, (AB)) (${lignes})`)
+    verifier((await pr.locator('.espace-reduit').getByRole('slider', { name: /Valeur de a/ }).count()) === 1 && (await pr.locator('.espace-reduit').getByRole('slider', { name: /Valeur de k/ }).count()) === 1, 'Panneau réduit : curseurs a (S₂) et k (coupe de S₁)')
+    verifier(await pr.evaluate(() => document.activeElement?.closest('.espace-reduit') !== null), 'Réduire au clavier : le focus passe dans la petite barre')
+    await pr.locator('.espace-reduit-objet[data-surface="S1"] .espace-oeil').click()
+    await pr.waitForTimeout(300)
+    verifier((await nbRole(pr, 'surface-S1')) === 0, 'Œil du panneau réduit : S₁ cachée')
+    await pr.locator('.espace-reduit-objet[data-surface="S1"] .espace-oeil').click()
+    await pr.waitForTimeout(300)
+    await pr.locator('.espace-reduit').getByRole('button', { name: /^Animer a de/ }).click()
+    await pr.waitForTimeout(500)
+    const e1 = await empreinte(pr)
+    await pr.waitForTimeout(500)
+    verifier((await empreinte(pr)) !== e1 && (await pr.locator('.espace-svg').getAttribute('data-maillage-relation')) === '16', 'Curseur animé depuis le panneau réduit : la relation suit (maillage allégé)')
+    await pr.locator('.espace-reduit').getByRole('button', { name: /^Arrêter l’animation de a/ }).click()
+    const reduitBox = await pr.locator('.espace-reduit').boundingBox()
+    verifier(reduitBox && reduitBox.width <= 310 && (await dansFenetre(pr, '.espace-reduit')), `Petite barre : étroite et dans la fenêtre (${Math.round(reduitBox?.width ?? 0)} px)`)
+    const cibleR = await pluspetiteCible(pr, '.espace-reduit button')
+    verifier(cibleR >= 44, `Panneau réduit : cibles ≥ 44 px (${cibleR})`)
+    await pr.mouse.move(640, 700)
+    await capture(pr, CAPTURES, 'R4-panneau-reduit')
+    await pr.getByRole('button', { name: 'Agrandir le panneau' }).click()
+    await pr.waitForTimeout(300)
+    verifier((await pr.locator('.projection-palette--espace').count()) === 1 && (await pr.locator('.espace-reduit').count()) === 0, 'Agrandir : le panneau complet revient')
+    verifier(await pr.evaluate(() => document.activeElement?.classList.contains('espace-reduire')), 'Agrandir au clavier : le focus revient sur « Réduire »')
+    // Rechargement : la relation et sa coupe reviennent.
+    await pr.waitForTimeout(1200)
+    await pr.reload({ waitUntil: 'domcontentloaded' })
+    await pr.waitForSelector('.projection-scene-diapo .diapo', { timeout: 40000 })
+    await pr.waitForTimeout(800)
+    await pr.keyboard.press('b')
+    await pr.waitForTimeout(900)
+    verifier((await nbRole(pr, 'surface-S1')) > 500 && (await nbRole(pr, 'coupe-S1')) >= 1, 'Rechargement : la relation et sa coupe reviennent')
+  } catch (e) {
+    console.error(e)
+    verifier(false, `Relations, exception : ${e.message}`)
+    await pr.screenshot({ path: join(CAPTURES, 'erreur-relations.png') }).catch(() => {})
+  }
+  verifier(er.length === 0, `Relations : 0 erreur console (${er.slice(0, 3).join(' | ')})`)
+  await cr.close()
+}
+
+// ---------- téléphone : relation et panneau réduit au doigt ----------
+{
+  const { ctx: ct, page: pt, erreurs: et } = await contexte(browser, { largeur: 844, hauteur: 390, toucher: true, dsf: 2 })
+  try {
+    await projeter(pt, CH6)
+    await ouvrirEspace(pt)
+    await panneau(pt)
+    await pt.locator('.espace-champ').first().fill('x²/4 + y²/9 + z² = 1')
+    await pt.locator('.espace-saisie').first().getByRole('button', { name: 'Placer' }).tap()
+    await pt.waitForTimeout(600)
+    verifier((await nbRole(pt, 'surface-S1')) > 300, 'Téléphone : ellipsoïde placé au doigt')
+    await pt.locator('.espace-reduire').tap()
+    await pt.waitForTimeout(400)
+    verifier((await pt.locator('.espace-reduit').count()) === 1 && (await dansFenetre(pt, '.espace-reduit')), 'Téléphone : panneau réduit dans la fenêtre')
+    const cibleT = await pluspetiteCible(pt, '.espace-reduit button')
+    verifier(cibleT >= 44, `Téléphone : cibles du panneau réduit ≥ 44 px (${cibleT})`)
+    await capture(pt, CAPTURES, 'R5-telephone-reduit')
+    await pt.getByRole('button', { name: 'Agrandir le panneau' }).tap()
+    await pt.waitForTimeout(300)
+    verifier((await pt.locator('.projection-palette--espace').count()) === 1, 'Téléphone : « Agrandir » au doigt')
+  } catch (e) {
+    console.error(e)
+    verifier(false, `Téléphone relations, exception : ${e.message}`)
+  }
+  verifier(et.length === 0, `Téléphone relations : 0 erreur console (${et.slice(0, 3).join(' | ')})`)
+  await ct.close()
+}
+
 // ---------- écran bas, sombre (870 × 400) ----------
 {
   const { ctx: cb, page: pb, erreurs: eb } = await contexte(browser, { largeur: 870, hauteur: 400, sombre: true, dsf: 2 })
@@ -412,6 +609,21 @@ await ctx.close()
     verifier((await classe.locator('.projection-palette--espace').count()) === 0, 'Deux écrans : le panneau reste chez le professeur')
     await capture(prof, CAPTURES, 'D-1-prof')
     await capture(classe, CAPTURES, 'D-2-classe')
+    // Relation et modification (08/12/2026) : au tableau aussi.
+    await placer(prof, 'x² + y² + z² = 9')
+    await prof.waitForTimeout(800)
+    verifier((await classe.locator('.espace-svg polygon[data-role="surface-S1"]').count()) > 500, 'Deux écrans : la relation (sphère) apparaît au tableau')
+    await prof.locator('.espace-surface[data-surface="S1"] .espace-editer').click()
+    await prof.locator('.espace-champ').first().fill('S1 : x² + y² + z² = 4')
+    await prof.locator('.espace-champ').first().press('Enter')
+    await prof.waitForTimeout(900)
+    const zmax = ((await classe.locator('.espace-svg [data-role="legende-S1"]').textContent()) ?? '').replace(/\s+/g, '')
+    verifier(/zmax=2/.test(zmax), `Deux écrans : la relation modifiée suit au tableau (${zmax.slice(0, 40)})`)
+    await prof.locator('.espace-reduire').click()
+    await prof.waitForTimeout(400)
+    verifier((await prof.locator('.espace-reduit').count()) === 1 && (await classe.locator('.espace-reduit').count()) === 0, 'Deux écrans : le panneau réduit reste chez le professeur')
+    await capture(prof, CAPTURES, 'D-3-prof-reduit')
+    await capture(classe, CAPTURES, 'D-4-classe-relation')
   } catch (e) {
     console.error(e)
     verifier(false, `Deux écrans, exception : ${e.message}`)

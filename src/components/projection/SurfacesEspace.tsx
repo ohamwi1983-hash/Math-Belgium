@@ -30,7 +30,8 @@ import {
   valeursSurface,
 } from '../../lib/projection/surfaces'
 import type { CoupeSurface, PointSurface, SurfaceEspace, SurfacePreparee } from '../../lib/projection/surfaces'
-import type { Cadre } from '../../lib/projection/espace'
+import { DOMAINE_Z_RELATION, latexNomRelation } from '../../lib/projection/surfacesImplicites'
+import type { Cadre, CibleEdition } from '../../lib/projection/espace'
 import { LigneParametre, useTicAnimation } from './TraceurEnrichi'
 import { Pictogramme } from './Pictogrammes'
 
@@ -52,7 +53,12 @@ export function ColonneSurfacesSvg({ preps, colonne, echelle = 1 }: { preps: Sur
             <g key={i} data-role={`legende-${s.nom}`}>
               <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} fill="#ffffff" stroke="#dfe7ec" strokeWidth={1.5} />
               <text x={c.x + 18} y={c.y + 27} className="espace-lettre" fontSize={26} fill="#182430" textAnchor="middle">
-                {s.nom}
+                {s.relation ? s.nom.replace(/\d+$/, '') : s.nom}
+                {s.relation && /\d$/.test(s.nom) && (
+                  <tspan fontSize={16} dy={6} fontStyle="normal">
+                    {s.nom.replace(/^\D+/, '')}
+                  </tspan>
+                )}
               </text>
               {Array.from({ length: n }, (_, k) => (
                 <rect key={k} x={x0 + (w * k) / n} y={c.y + 10} width={w / n + 0.6} height={16} fill={couleurHauteur(s.teinte, (k + 0.5) / n)} />
@@ -67,6 +73,11 @@ export function ColonneSurfacesSvg({ preps, colonne, echelle = 1 }: { preps: Sur
               {m.coupee && (
                 <text x={x0} y={c.y + 60} className="espace-legende-note">
                   surface coupée au-delà
+                </text>
+              )}
+              {b.sp.rel && !b.sp.rel.polys.length && (
+                <text x={x0} y={c.y + 60} className="espace-legende-note" data-role="relation-vide">
+                  aucun point dans la boîte
                 </text>
               )}
               {echelle < 1 && (
@@ -135,11 +146,18 @@ export function ColonneSurfacesHtml({ preps, colonne, echelle = 1 }: { preps: Su
           )
         }
         const cp = b.sp.coupe!
-        const titre = cp.axe === 'z' ? `\\text{Ligne de niveau } ${b.sp.s.nom}(x\\,;y) = ${latexNb(cp.k)}` : `\\text{Coupe de } ${b.sp.s.nom} \\text{ par } ${cp.axe} = ${latexNb(cp.k)}`
+        const rel = !!b.sp.rel
+        const titre = rel
+          ? `\\text{Coupe de } ${latexNomRelation(b.sp.s.nom)} \\text{ par } ${cp.axe} = ${latexNb(cp.k)}`
+          : cp.axe === 'z'
+            ? `\\text{Ligne de niveau } ${b.sp.s.nom}(x\\,;y) = ${latexNb(cp.k)}`
+            : `\\text{Coupe de } ${b.sp.s.nom} \\text{ par } ${cp.axe} = ${latexNb(cp.k)}`
+        // Relation : l'équation n'a de sens que si le plan coupe la surface dans la boîte.
+        const vide = rel && cp.segments2D.length === 0
         return (
           <div key={i} className="espace-encart-titre" data-role={`titre-encart-${b.sp.s.nom}`} style={{ left: c.x + 10, top: c.y + 6, width: c.w - 20 }}>
             <MathInline tex={titre} />
-            <div className="espace-encart-equation">{cp.equation ? <MathInline tex={cp.equation} /> : cp.axe === 'z' ? 'aucun point à cette hauteur' : ''}</div>
+            <div className="espace-encart-equation">{vide ? 'aucun point dans ce plan (dans la boîte)' : cp.equation ? <MathInline tex={cp.equation} /> : cp.axe === 'z' ? 'aucun point à cette hauteur' : ''}</div>
           </div>
         )
       })}
@@ -209,15 +227,40 @@ const NOMS_COUPES: ['aucune' | 'x' | 'y' | 'z', string][] = [
   ['z', 'z = k'],
 ]
 
-function CarteSurface({ s, angle, changer, direct, pris, nomPoint }: { s: SurfaceEspace; angle: ModeAngle; changer: Changer; direct: Changer; pris: string[]; nomPoint: (pris: string[]) => string }) {
+function CarteSurface({
+  s,
+  angle,
+  changer,
+  direct,
+  pris,
+  nomPoint,
+  editer,
+  enModif,
+}: {
+  s: SurfaceEspace
+  angle: ModeAngle
+  changer: Changer
+  direct: Changer
+  pris: string[]
+  nomPoint: (pris: string[]) => string
+  editer?: (c: CibleEdition) => void
+  enModif?: (c: CibleEdition) => boolean
+}) {
   const valeurs = valeursSurface(s)
-  const f = fonctionSurface(s, angle, valeurs)
+  const rel = !!s.relation
+  const f = rel ? null : fonctionSurface(s, angle, valeurs)
   const [a, b, c, d] = s.domaine
+  const [zb, zh] = s.domaineZ ?? DOMAINE_Z_RELATION
   const nomLisible = `la surface ${s.nom}`
+  const enModification = !!enModif?.({ genre: 'surface', id: s.id })
   const choisirCoupe = (axe: 'aucune' | 'x' | 'y' | 'z') => {
     if (axe === 'aucune') return changer((l) => surCe(l, s.id, (x) => ({ ...x, coupe: undefined })))
     let k: Parametre
-    if (axe === 'z') {
+    if (rel) {
+      // Relation : k parcourt la boîte (cône coupé par z = 1 : un cercle de rayon 1).
+      const [lo, hi] = axe === 'x' ? [a, b] : axe === 'y' ? [c, d] : [zb, zh]
+      k = { v: Math.max(lo, Math.min(hi, 1)), min: lo, max: hi, pas: 0.1 }
+    } else if (axe === 'z') {
       const m = f ? maillage(f, s.domaine, 24) : null
       let [lo, hi] = m ? [Math.floor(m.zmin), Math.ceil(m.zmax)] : [-5, 5]
       if (hi <= lo) [lo, hi] = [lo - 1, hi + 1]
@@ -239,9 +282,26 @@ function CarteSurface({ s, angle, changer, direct, pris, nomPoint }: { s: Surfac
   const remplacerPoint = (p: PointSurface) => direct((l) => surCe(l, s.id, (x) => ({ ...x, points: (x.points ?? []).map((q) => (q.id === p.id ? p : q)) })))
   return (
     <section className={`espace-surface${s.cache ? ' espace-surface--cachee' : ''}`} data-surface={s.nom} aria-label={`Surface ${s.nom}`}>
-      <div className="traceur-courbe espace-objet espace-surface-tete" style={{ ['--c' as string]: couleurTeinte(s.teinte) }}>
+      <div className={`traceur-courbe espace-objet espace-surface-tete${enModification ? ' en-modification' : ''}`} style={{ ['--c' as string]: couleurTeinte(s.teinte) }}>
         <span className="espace-surface-pastille" aria-hidden="true" style={{ background: `linear-gradient(90deg, ${DEGRADES[s.teinte].join(', ')})` }} />
-        <MathInline tex={latexSurface(s, angle)} />
+        {editer ? (
+          // Toucher l'expression : elle revient dans la case pour être modifiée (08/12/2026, comme le traceur 2D).
+          <button
+            type="button"
+            className="traceur-choisir traceur-editer espace-editer"
+            aria-label={`Modifier ${rel ? 'la relation' : 'l’expression de'} ${s.nom}`}
+            aria-pressed={enModification}
+            title={`Toucher pour modifier ${s.nom} (même teinte, même domaine ; coupe et points suivent)`}
+            onClick={() => editer({ genre: 'surface', id: s.id })}
+          >
+            <MathInline tex={latexSurface(s, angle)} />
+            <span className="traceur-crayon" aria-hidden="true">
+              <Pictogramme nom="crayon" taille={15} />
+            </span>
+          </button>
+        ) : (
+          <MathInline tex={latexSurface(s, angle)} />
+        )}
         <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!s.cache} aria-label={s.cache ? `Montrer ${nomLisible}` : `Cacher ${nomLisible}`} title={s.cache ? 'Montrer' : 'Cacher'} onClick={() => changer((l) => surCe(l, s.id, (x) => ({ ...x, cache: !x.cache })))}>
           <Pictogramme nom={s.cache ? 'masquer' : 'oeil'} taille={18} />
         </button>
@@ -252,6 +312,7 @@ function CarteSurface({ s, angle, changer, direct, pris, nomPoint }: { s: Surfac
       <div className="espace-dims-ligne espace-domaines" role="group" aria-label={`Domaine de ${s.nom}`}>
         <ChampDomaine lettre="x" a={a} b={b} appliquer={(p, q) => changer((l) => surCe(l, s.id, (x) => ({ ...x, domaine: [p, q, x.domaine[2], x.domaine[3]], coupe: x.coupe?.axe === 'x' ? { ...x.coupe, params: { k: borner(x.coupe.params.k, p, q) } } : x.coupe, points: x.points?.map((pt) => ({ ...pt, params: { ...pt.params, x: borner(pt.params.x, p, q) } })) })))} />
         <ChampDomaine lettre="y" a={c} b={d} appliquer={(p, q) => changer((l) => surCe(l, s.id, (x) => ({ ...x, domaine: [x.domaine[0], x.domaine[1], p, q], coupe: x.coupe?.axe === 'y' ? { ...x.coupe, params: { k: borner(x.coupe.params.k, p, q) } } : x.coupe, points: x.points?.map((pt) => ({ ...pt, params: { ...pt.params, y: borner(pt.params.y, p, q) } })) })))} />
+        {rel && <ChampDomaine lettre="z" a={zb} b={zh} appliquer={(p, q) => changer((l) => surCe(l, s.id, (x) => ({ ...x, domaineZ: [p, q], coupe: x.coupe?.axe === 'z' ? { ...x.coupe, params: { k: borner(x.coupe.params.k, p, q) } } : x.coupe })))} />}
       </div>
       {s.params && Object.keys(s.params).length > 0 && (
         <div className="params" role="group" aria-label={`Paramètres de ${s.nom}`}>
@@ -274,18 +335,26 @@ function CarteSurface({ s, angle, changer, direct, pris, nomPoint }: { s: Surfac
           <LigneParametre key={s.coupe.id} courbe={s.coupe} n="k" className="param" suffixe={` (coupe de ${s.nom} par ${s.coupe.axe} = k)`} remplacer={(cp) => direct((l) => surCe(l, s.id, (x) => ({ ...x, coupe: cp })))} />
         </div>
       )}
+      {!rel && (
       <label className="traceur-case espace-case">
         <input type="checkbox" checked={!!s.niveaux} onChange={(e) => changer((l) => surCe(l, s.id, (x) => ({ ...x, niveaux: e.target.checked })))} />
         Lignes de niveau
       </label>
-      {(s.points ?? []).map((p) => {
+      )}
+      {rel && <p className="espace-aide espace-non-disponible">Point et plan tangent : non disponibles ici (seulement pour une surface z = f(x ; y)).</p>}
+      {!rel && (s.points ?? []).map((p) => {
         const v = valeursCourbe(p) ?? { x: p.params.x.v, y: p.params.y.v }
         const z = f ? f(v.x, v.y) : NaN
         const t = p.tangent && f ? planTangent(f, v.x, v.y) : null
         return (
           <div key={p.id} className="espace-point-surface" data-nom={p.nom}>
-            <div className="espace-point-tete">
+            <div className={`espace-point-tete${enModif?.({ genre: 'point', surface: s.id, id: p.id }) ? ' en-modification' : ''}`}>
               <MathInline tex={Number.isFinite(z) ? `${p.nom} : z = ${s.nom}\\left(${latexNb(v.x)}\\,;\\,${latexNb(v.y)}\\right) = ${latexNb(z)}` : `${p.nom} : ${s.nom} \\text{ n’est pas définie ici}`} />
+              {editer && (
+                <button type="button" className="traceur-modifier espace-modifier" aria-label={`Modifier le point ${p.nom}`} aria-pressed={!!enModif?.({ genre: 'point', surface: s.id, id: p.id })} title="Modifier : P(x ; y) sur la surface" onClick={() => editer({ genre: 'point', surface: s.id, id: p.id })}>
+                  <Pictogramme nom="crayon" taille={16} />
+                </button>
+              )}
               <button type="button" className="traceur-retirer" aria-label={`Retirer le point ${p.nom}`} title="Retirer" onClick={() => changer((l) => surCe(l, s.id, (x) => ({ ...x, points: (x.points ?? []).filter((q) => q.id !== p.id) })))}>
                 <Pictogramme nom="fermer" taille={16} />
               </button>
@@ -300,22 +369,44 @@ function CarteSurface({ s, angle, changer, direct, pris, nomPoint }: { s: Surfac
           </div>
         )
       })}
-      <button type="button" className="espace-puce espace-ajout" onClick={ajouterPoint}>
-        + Point sur {s.nom}
-      </button>
+      {!rel && (
+        <button type="button" className="espace-puce espace-ajout" onClick={ajouterPoint}>
+          + Point sur {s.nom}
+        </button>
+      )}
     </section>
   )
 }
 
-export function OngletSurfaces({ surfaces, angle, changer, direct, champ, pris, nomPoint }: { surfaces: SurfaceEspace[]; angle: ModeAngle; changer: Changer; direct: Changer; champ: ReactNode; pris: string[]; nomPoint: (pris: string[]) => string }) {
+export function OngletSurfaces({
+  surfaces,
+  angle,
+  changer,
+  direct,
+  champ,
+  pris,
+  nomPoint,
+  editer,
+  enModif,
+}: {
+  surfaces: SurfaceEspace[]
+  angle: ModeAngle
+  changer: Changer
+  direct: Changer
+  champ: ReactNode
+  pris: string[]
+  nomPoint: (pris: string[]) => string
+  editer?: (c: CibleEdition) => void
+  enModif?: (c: CibleEdition) => boolean
+}) {
   // Pendant une animation, les valeurs affichées suivent (10 fois par seconde).
   useTicAnimation(surfacesAnimees(surfaces))
   return (
     <>
       {champ}
-      {surfaces.length === 0 && <p className="espace-aide">Tapez une surface : z = x² − y², z = sin(x)·cos(y), f(x ; y) = a·x² + y² (a : un curseur).</p>}
+      {surfaces.length === 0 && <p className="espace-aide">Tapez une surface : z = x² − y², z = sin(x)·cos(y), f(x ; y) = a·x² + y² (a : un curseur), ou une relation en x, y, z : x² + y² + z² = 9, z² = x² + y².</p>}
       {surfaces.map((s) => (
-        <CarteSurface key={s.id} s={s} angle={angle} changer={changer} direct={direct} pris={pris} nomPoint={nomPoint} />
+        <CarteSurface key={s.id} s={s} angle={angle} changer={changer} direct={direct} pris={pris} nomPoint={nomPoint} editer={editer} enModif={enModif} />
       ))}
     </>
   )

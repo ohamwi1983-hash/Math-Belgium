@@ -1069,6 +1069,54 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   œil, ×, deuxième surface animée (maillage allégé), rechargement, PowerPoint (notes) / PDF, 870 × 400 sombre, téléphone 844 × 390
   au doigt, deux écrans (animation et coupe au tableau), 0 erreur console) ; `verif-traceur-3d.mjs` compte maintenant quatre
   onglets (81 vérifications).
+  **Relations F = G, modifier, panneau réduit (08/12/2026, « comme le traceur 2D »)** (demande du professeur ; module PUR
+  `lib/projection/surfacesImplicites.ts`). **Relations** « z² = x² + y² », « x² + y² + z² = 9 », « x² + y² = 4 », « x²/4 + y²/9 +
+  z² = 1 », « z² − x² − y² = 1 », « x = y² + z² » (et « S : … » nommée) : MÊME `SurfaceEspace`, champs FACULTATIFS `relation: true`
+  + `domaineZ` (boîte d'office [−4 ; 4]³, trois champs x / y / z ; `saisie` garde les deux membres) — sans eux, rien ne change
+  (surface-fonction d'avant relue telle quelle). Lecture (`lireSaisieEspace`) : ce qui n'est lu ni comme « z = f(x ; y) » (sans z
+  à droite, inchangé) ni par `lireSaisie` (objet d'avant ; « ax + by + cz = d » SANS paramètre reste un PLAN, refusé en 4e comme
+  avant ; « ; » = droite) devient une relation (`lireRelation`, un seul « = », lettres autres que x, y, z = curseurs ; noms S₁,
+  S₂…) ; « z = 2z + x² » n'est plus une erreur (relation). **Dessin** : marching cubes dans la boîte (`maillerRelation` : grille de
+  F − G par tranches de z, une compilation par z ; dans chaque cube, points de passage sur les arêtes reliés FACE PAR FACE — face
+  ambiguë tranchée par son centre, même décision pour les deux cubes : pas de fente — en boucles, un polygone par boucle ;
+  normale de Newell tournée vers F − G > 0 ; cube touchant un point non défini = trou) ; facettes coloriées selon la hauteur en
+  24 bandes (z du centre), ombre selon la pente, face arrière plus sombre ; ordre du peintre par la profondeur 3D (avec une
+  relation, les surfaces-fonctions aussi : une seule clé) ; filet = coupes régulières par x, y, z = constante ; index d'occlusion
+  commun (axes, droites, points cachés en pointillé). Maillage (+ filet, coupe) GARDÉ EN MÉMOIRE (la vue tourne : seulement
+  projeté ; sphère ≈ 19 ms par image comme une selle) ; 32 cubes par côté au repos, 16 pendant un geste ou une animation
+  (`useVueEnMouvement` : 250 ms après le dernier changement de vue, ici ou sur l'autre écran), 20 dans « les quatre »
+  (`data-maillage-relation`). Paramètres animés par les curseurs existants (« x² + y² = a·z² »). **Coupes** x ⁄ y ⁄ z = k
+  (k parcourt la boîte) : marching squares dans le plan de coupe (`coupeRelation`, grille 120²), courbe sur la surface + encart
+  « à plat » en repère orthonormé (`coupe.plat`) ; équation (`equationCoupeRelation`) : polynôme en (u ; v) reconnu
+  (`polynome2`, degré ≤ 4 par lettre) écrit simplifié — constante positive à droite, termes positifs d'abord, entiers divisés
+  par leur PGCD, fractions « \frac{x^{2}}{4} » (cône par z = 2 : « x² + y² = 4 » ; sphère par x = 1 : « y² + z² = 8 ») ; sinon la
+  relation avec k remplacé ; « aucun point dans ce plan » si rien ne coupe. Point et plan tangent, lignes de niveau : seulement
+  pour les surfaces-fonctions (carte : « non disponibles » ; « P(1 ; 2) sur S1 » → message). Notes PowerPoint : relation, boîte,
+  coupe et équation. **Modifier** (objets tapés, surfaces, relations, plans, droites, points, points sur une surface) : crayon
+  `.traceur-modifier` sur chaque ligne (Objets, Solides, Positions — qui ouvre l'onglet de la case) et sur un point posé ;
+  expression d'une surface touchée (`.traceur-editer`) ; le texte revient dans la case (`texteEdition` : « A(2 ; −1 ; 1,5) »,
+  « 1/3 », « J sur [BC], BJ = 1 », « d : A + k·u », « pi1 : x − 2y + z = 3 », « f(x ; y) = … », « S1 : … », « P(1 ; 1) sur f »),
+  « Modifier » orange, ligne « Modifier … : Entrée remplace, Échap annule » + Annuler, crayon re-touché ou Échap (case ou panneau)
+  = annuler, brouillon d'avant rendu ; état LOCAL au panneau (`Edition`), arrêté si l'objet disparaît. `modifierObjetEspace`
+  (PUR) relit comme à la création (nom libéré : `contexteEspace(…, sauf)`, `surfacesSans`) : illisible / autre famille / boucle
+  (« I dépend de A ») → message, saisie gardée ; sinon MÊME objet (id, nom, couleur, caché ; un vecteur « AB » suit ses points),
+  ordre des objets refait si besoin (`ordonnerObjets` : chacun après ce qu'il utilise) — droites, plans, milieux, section,
+  coupes et points d'une surface suivent seuls ; surface : id, teinte, domaine, coupe, niveaux, points gardés, paramètres de même
+  nom gardés, nouveaux à `PARAMETRE_DEFAUT`, animation arrêtée ; fonction ↔ relation permis (nom suit la famille, points et
+  niveaux partent). Écrit par `modifier` (`noterModif` + `remplacer`) : une étape d'annuler, deux écrans, conservation.
+  **Réduire** : bouton `.espace-reduire` sous les onglets (liste en `display: contents`) → MÊME drapeau LOCAL
+  `OutilsLocaux.traceurReduit` que le 2D (reste quand on écrit ou prend un outil ; le bouton 3D masque / rouvre la forme
+  retenue) ; `PaletteEspaceReduite` (dans `.projection-blanc-outils`, à la place du panneau, ≤ 300 px, défile seule) :
+  « Agrandir » (focus rendu à « Réduire »), × (masquer), liste des surfaces, plans et droites avec leur œil (annulable), curseurs
+  (paramètres, k de la coupe, x et y des points ; `LigneParametre`, ▶ / ⏸) ; focus donné à la petite barre au clavier ; rien au
+  tableau. Choix : l'axe des z réduit (`echelleZ`) s'applique aussi à une relation quand une surface-fonction très haute est sur
+  la page (une sphère s'aplatit, l'échelle est écrite dans la légende). Vérifications : `purs-surfaces.test.ts` (19 tests :
+  + lectures, sphère à 0,01 près et normales, cylindre, trous, coupes et équations, encart, scène, animation, conservation,
+  notes), `purs-p4.test.ts` (19 tests : + textes remis et relus à l'identique, point A et sa droite, famille, boucle, ordre,
+  plan, surface et point posé), `verif-surfaces-3d.mjs` (106 vérifications, dsf 2 : + cône, maillage allégé pendant le geste,
+  coupe z = 2 → x² + y² = 4, sphère et axes cachés, crayon / Modifier / Entrée / Ctrl+Z / Échap, point A et (AB), réduire
+  (liste, œil, curseur animé, Agrandir, focus), rechargement, téléphone 844 × 390 au doigt, deux écrans) et `verif-traceur-3d.mjs`
+  (85 vérifications : + π₃ modifié depuis Positions, panneau réduit des plans).
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre
