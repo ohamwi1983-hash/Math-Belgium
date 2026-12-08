@@ -6092,3 +6092,36 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   présentes, 0 `.katex-error`, 0 « $ », 0 débordement réel ni formule scindée à 680 ⁄ 820 ⁄ 1 280 px (`debord.cjs` de
   `c56-limites/D2`, 54 rendus ; à 680 px la page A4 de 794 px dépasse la fenêtre, comme aux chantiers précédents).
   `controle:lecture`, `controle:lisibilite` (chapitre déclaré : 0 phrase > 25 mots), liens nommés, énoncés : verts.
+
+## 5e (6h), « Statistique à deux variables » — copies 56gen109–56gen118 (08/12/2026)
+
+- **Copies identiques, sans enrichissement** (décision du professeur : le chapitre 4h couvre déjà le manuel 6h). 77 fichiers,
+  `copier.mjs` du dossier de travail `c56-stat/work` (repris de `c56-derivees/D2`, en-tête « Copie 5e (6h) de … ») : 56gen109 ← 5gen77
+  (`generateurs56/pointMoyenStat`), 56gen110 ← 5gen76 (`lireNuage`), 56gen111 ← 5gen36 (`droiteMayer`), 56gen112 ← 5gen37
+  (`moindresCarres`), 56gen113 ← 5gen79 (`meilleurAjustement`), 56gen114 ← 5gen38 (`covarianceCorrelation`), 56gen115 ← 5gen78
+  (`modeliserPrevoir`), 56gen116 ← 5gen80 (`correlationCausalite`), 56gen117 ← 5gen81 (`detectiveStatistique`), 56gen118 ← 5gen82
+  (`quizStatDeuxVariables`, banque et types forcés : banque renommée `BANQUE_QUIZ_STATISTIQUE_A_DEUX_VARIABLES`, importée sous
+  l'ancien nom dans `index.ts`) — numérotés dans l'ordre d'apparition des cartes. En-tête « 5e (6h) — Entraînement » ⁄
+  « Statistique à deux variables » (plus de « Chapitre 6 ») ; `id` du socle et crochets `__debug56genN`. Hors en-têtes des dix
+  applis, les 66 autres fichiers copiés sont identiques à leurs originaux, chemins d'import mis à part (`diffcode.py`).
+- **Registres** : `registry.ts` (`CH_56_STATISTIQUE`), `EVALUATION_ADAPTER_REGISTRY_56` (56gen109–117, `versionPapier` ; le quiz
+  n'a pas d'adaptateur), union `IdGenerateurPilote`, `generateursPilote.ts` (sections et processus de la 4h :
+  `nuage-et-point-moyen` 2, `ajuster-affine-ou-pas` 1, `droite-de-mayer` 2, `droite-moindres-carres` 2 et 3,
+  `covariance-et-correlation` 2, `interpreter-la-liaison` 3 ×3), `chapitresFonctionnels.ts` (**chapitre activé**),
+  `banquesVraiFaux.ts` + six lignes `QUIZ_THEMES_EVALUATION_PILOTE` (slug `statistique-a-deux-variables`, sans `quizChapitre`),
+  `regroupementsPapier.ts` (= ceux de la 4h : 56gen110 ← 5gen76, 56gen116 ← 5gen80). Renvois « (cours, point n) » : inchangés
+  (mêmes six points dans le même ordre).
+- **Calculatrice** (seul écart au « copie identique ») : les textes que l'élève lit nommaient la TI-30XB (listes L1 ⁄ L2,
+  « 2-Var Stats ») ; ils nomment la Casio Graph Math+ de la 6h (menu Statistiques, List 1 ⁄ List 2, calcul à deux variables,
+  régression « ax+b »), 18 remplacements (`calculatrice.py`) : aides de 56gen112, 56gen113, 56gen114 ; corrigés de 56gen112,
+  56gen113, 56gen114, 56gen115 ; messages de 56gen112 et 56gen115 ; deux affirmations du quiz (régression ax + b → a, b et r :
+  vrai ; covariance affichée directement : faux). Profils `calcul` revus pour la Graph Math+ : inchangés (elle donne aussi
+  x̄, ȳ, σ, a, b et r directement ; pas de droite de Mayer). Commentaires de code laissés tels quels.
+- **Identité** (`identite.ts`, 60 graines × (tirage libre + chaque variante d'origine), 2 700 tirages, instance ET sorties papier
+  — énoncé, énoncé papier, corrigé, brève, barème, profil, critères, regroupement) : 0 écart AVANT le changement de calculatrice ;
+  APRÈS, 0 écart une fois les 18 textes de calculatrice normalisés (`identite-norm.ts`) ; banque du quiz (6 thèmes,
+  210 affirmations) identique à la 4h après la même normalisation.
+- **Mesuré** (outils du dossier `c56-stat/work` : `copier.mjs`, `diffcode.py`, `calculatrice.py`, `identite.ts`, `identite-norm.ts` ;
+  `c56-stat/integ` : `verif-page.mjs`, `verif-gens.mjs`) : les dix générateurs ouverts DEPUIS LEUR CARTE du chapitre (iPhone 13,
+  build complet servi par `vite preview`) — titre de la carte = titre de l'appli, en-tête « 5e (6h) », 0 erreur console,
+  0 `.katex-error`, 0 NaN, `scrollWidth` = largeur ; les sept ateliers du chapitre ouverts dans leur panneau sans erreur.

@@ -504,4 +504,14 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'derivees-et-applications', sectionId: 'regle-hospital', generatorId: '56gen106', label: "Règle de L'Hospital (56gen106)", processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'approximation-newton', generatorId: '56gen107', label: 'Méthode de Newton-Raphson (56gen107)', processus: 2 },
   { chapitreSlug: 'derivees-et-applications', sectionId: 'vitesses-taux-lies', generatorId: '56gen108', label: 'Taux liés : des vitesses qui dépendent l’une de l’autre (56gen108)', processus: 3 },
+  // 5e (6h), « Statistique à deux variables » : copies 56gen109–56gen117 de la 4h (08/12/2026), mêmes processus.
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'nuage-et-point-moyen', generatorId: '56gen109', label: 'Point moyen et valeurs manquantes (56gen109)', processus: 2 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'ajuster-affine-ou-pas', generatorId: '56gen110', label: 'Lire un nuage de points (56gen110)', processus: 1 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'droite-de-mayer', generatorId: '56gen111', label: 'Droite de Mayer (56gen111)', processus: 2 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'droite-moindres-carres', generatorId: '56gen112', label: 'Droite des moindres carrés (56gen112)', processus: 2 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'droite-moindres-carres', generatorId: '56gen113', label: 'Quel est le meilleur ajustement ? (56gen113)', processus: 3 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'covariance-et-correlation', generatorId: '56gen114', label: 'Covariance et coefficient de corrélation (56gen114)', processus: 2 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen115', label: 'Modéliser et prévoir en contexte (56gen115)', processus: 3 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen116', label: 'Corrélation ou causalité ? (56gen116)', processus: 3 },
+  { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', generatorId: '56gen117', label: "Détective d'erreurs : statistique à deux variables (56gen117)", processus: 3 },
 ]

@@ -1002,6 +1002,27 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen106'] = versionPapier(adaptateur56gen106) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen107'] = versionPapier(adaptateur56gen107) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen108'] = versionPapier(adaptateur56gen108) as unknown as AdaptateurFeuilleExercices<never>
 
+// 5e (6h) — « Statistique à deux variables » : adaptateurs 56gen109–56gen117, COPIES des adaptateurs de la 5e (4h) dans
+// `5e-6h/generateurs56/` (08/12/2026 ; le quiz 56gen118 n'a pas d'adaptateur : ses vrai/faux viennent de `lib/banquesVraiFaux.ts`).
+import { adaptateurEvaluationPointMoyen as adaptateur56gen109 } from '../entrainement/5e-6h/generateurs56/pointMoyenStat/exportEvaluation'
+import { adaptateurEvaluationLireNuage as adaptateur56gen110 } from '../entrainement/5e-6h/generateurs56/lireNuage/exportEvaluation'
+import { adaptateurEvaluationDroiteMayer as adaptateur56gen111 } from '../entrainement/5e-6h/generateurs56/droiteMayer/exportEvaluation'
+import { adaptateurEvaluationMoindresCarres as adaptateur56gen112 } from '../entrainement/5e-6h/generateurs56/moindresCarres/exportEvaluation'
+import { adaptateurEvaluationMeilleurAjustement as adaptateur56gen113 } from '../entrainement/5e-6h/generateurs56/meilleurAjustement/exportEvaluation'
+import { adaptateurEvaluationCorrelation as adaptateur56gen114 } from '../entrainement/5e-6h/generateurs56/covarianceCorrelation/exportEvaluation'
+import { adaptateurEvaluationModeliserPrevoir as adaptateur56gen115 } from '../entrainement/5e-6h/generateurs56/modeliserPrevoir/exportEvaluation'
+import { adaptateurEvaluationCorrelationCausalite as adaptateur56gen116 } from '../entrainement/5e-6h/generateurs56/correlationCausalite/exportEvaluation'
+import { adaptateurEvaluationDetectiveStatDeuxVariables as adaptateur56gen117 } from '../entrainement/5e-6h/generateurs56/detectiveStatistique/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen109'] = versionPapier(adaptateur56gen109) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen110'] = versionPapier(adaptateur56gen110) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen111'] = versionPapier(adaptateur56gen111) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen112'] = versionPapier(adaptateur56gen112) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen113'] = versionPapier(adaptateur56gen113) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen114'] = versionPapier(adaptateur56gen114) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen115'] = versionPapier(adaptateur56gen115) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen116'] = versionPapier(adaptateur56gen116) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen117'] = versionPapier(adaptateur56gen117) as unknown as AdaptateurFeuilleExercices<never>
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

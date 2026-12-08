@@ -1556,3 +1556,7 @@ REGROUPEMENTS["56gen107"] = {
     },
   ],
 };
+// 5e (6h), « Statistique à deux variables » : copies 56gen109–56gen118 (08/12/2026) ; regroupements de la 4h (seuls 5gen76 et
+// 5gen80 en ont).
+REGROUPEMENTS["56gen110"] = REGROUPEMENTS["5gen76"];
+REGROUPEMENTS["56gen116"] = REGROUPEMENTS["5gen80"];

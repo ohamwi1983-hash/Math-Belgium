@@ -8450,3 +8450,46 @@ console ; les 27 générateurs 56gen82–108 ouverts DEPUIS LEUR CARTE (titre de
 `.katex-error`) ; 56gen102–105 : 64 parcours justes complets (4 variantes × 2 codes × iPhone ⁄ 1 280 px, 188 écrans,
 54 saisies illisibles sans tentative, 19 réponses fausses « tentative 1/3 »), 0 défaut ; ateliers `demi-tangentes`,
 `lagrange-rolle`, `newton-raphson` ouverts dans leur panneau sans erreur. Captures relues : `scratchpad/c56-derivees/integ/`.
+
+## 5e (6h) — Statistique à deux variables : copie de la 4h (08/12/2026)
+
+Décision du professeur (08/12/2026) : comparer avec la 5e (4h) et, s'il n'y a rien à ajouter, copier son contenu. Comparaison
+du coordinateur (manuel 6h, chapitre « Statistique à deux variables », p. 255–285 : intro, explorations 1–6, synthèses 1–8,
+exercices 1–23) : la 4h couvre déjà tout. **Slug `statistique-a-deux-variables`** (`statistique-deux-variables` = la 4h),
+titre « Statistique à deux variables », placé APRÈS « Dérivées et applications » dans `LEVELS` (5e-6h). Fichiers :
+`5e-6h/statistique-a-deux-variables.ts` (copie du fichier 4h, script `scratchpad/c56-stat/work/chapitre.py`) et
+`lexiques/5e-6h/statistique-a-deux-variables.ts` (49 mots : les 48 de la 4h, étapes remappées, + « sigma »). **Adapté** :
+en-tête ; ids des six points, tous différents de ceux de la 4h (`nuage-et-point-moyen`, `ajuster-affine-ou-pas`,
+`droite-de-mayer`, `droite-moindres-carres`, `covariance-et-correlation`, `interpreter-la-liaison`) ; cartes « S'entraîner »
+vers 56gen109–56gen118 (`chantier: '5e-6h'`, `whereLabel` « 5e (6h) → « 109. … » ») ; aucun lien vers un chapitre 5e (4h) dans
+la 4h (seulement `[[4e/…]]`, gardés), aucun `utilise` ; **calculatrice Casio Graph Math+** à la place de la TI-30XB (méthode
+Mayer « List 1 ⁄ List 2, calcul à deux variables » ; `essentiel` du point 4 ; carte « Sx ou σx » ; contrôle de l'exemple à la
+main ; méthode « À la Casio Graph Math+ : a, b et r dans le menu Statistiques » — listes, EXE, calcul à deux variables,
+régression « ax+b » et le piège « a+bx » qui échange a et b, noms des menus prudents — ; badge et étape de l'exemple
+« consommation selon la puissance » — la clé d'énoncé « consommation selon la puissance » est gardée — ; piège « Sx au lieu
+de σx » (sx à l'écran) ; méthode « À la calculatrice : r se lit, la covariance se calcule »). Conventions de la 4h gardées
+(σ ÷ n ; Mayer, n impair : k puis k + 1 ; « très forte » de 0,98 à 1 exclu, « parfaite » réservé à |r| = 1 — le manuel écrit
+« parfaite » pour 0,98 < r < 1, non recopié). **Ajouts** : (1) encadré `definition` « Propriétés — le symbole Σ » (synthèse 4
+du manuel, p. 265) au point 4, juste avant « Démonstration — pour une pente fixée… », première démonstration qui s'en sert :
+Σ résume une somme, Σa = n·a (n termes égaux à a), Σ(a xᵢ + b yᵢ) = a Σxᵢ + b Σyᵢ, exemple Σ(xᵢ − x̄) = 0 (le contrôle ΣXᵢ = 0
+du tableau des écarts) ; mot « sigma » au lexique, thème `statistique-2-variables-6h` de `vocabulaire-cours.json` ; (2) « Le
+sais-tu ? » (`historique`) « La bière américaine et les bébés japonais » au point 6, après « la troisième variable cachée »
+(exploration 6 : Watzlawick, bière de la côte ouest et mortalité infantile au Japon vers 1950, cause commune = vague de
+chaleur). **Formules qui débordaient** (héritées de la 4h, 56 relevés `[data-deborde]` sur la page 4h comme sur la copie, 23 formules
+distinctes, 390 px et 1 280 px) : coupées dans la COPIE seulement (script `debord.py`, appliqué après `chapitre.py`) — une
+formule « a = b = c » devient « $a = b$ $= c$ » (coupure au niveau 0 avant chaque relation suivante ; formulaire : « \qquad »
+→ « ; ») ; points moyens G₁, G₂ des exemples « espérance de vie » et « n impair » réécrits « $G_1$ a pour abscisse … et pour
+ordonnée … : $G_1(3\,;78{,}515)$ » ; même mathématique, la 4h n'est pas touchée (elle garde ses 56 débords). Les deux ajouts
+et la calculatrice ont été raccourcis pour garder les durées de la 4h :
+6 ⁄ 7 ⁄ 9 ⁄ 11 ⁄ 11 ⁄ 9 min (point 4 : 1 888 mots, seuil de 12 min à 1 890). Déclaré en français simple (thèmes
+`statistique-2-variables`, `statistique-2-variables-6h`) : 9 095 mots, 10,2 mots par phrase, 0 phrase > 20 mots, 0 mot de
+manuel. Registres par clé (ids renommés) : `ENONCES_DEMONSTRATION` (23 énoncés de la 4h, clés inchangées),
+`QUESTIONS_COMPREHENSION`, `CHAPITRES_ENONCES_VERIFIES`, `questionsFormules/niveau5e6h.ts` (20 questions de la 4h).
+Générateurs : copies 56gen109–56gen118 (`.claude/rules/feuilles-evaluations.md`, « 5e (6h), « Statistique à deux variables » —
+copies 56gen109–56gen118 »). Build : 31 pages pré-rendues, 30 liens de chapitres sur l'accueil.
+Vérifié : `tsc -b`, `verifier-liens-chapitres` (123 liens, 131 « utilise »), `verifier-enonces-evaluation`, `controle:lecture`
+(51 957 formules), `controle:lisibilite` (`--plus 20` : 0 phrase), build complet (31 pages pré-rendues, 30 liens de chapitres sur
+l'accueil) ; Playwright sur `vite preview` du build (`scratchpad/c56-stat/integ/verif-page.mjs`) — carte, 6 points, Réviser,
+S'entraîner, `/exercices`, tous les tiroirs ouverts, iPhone 13 et 1 280 px, clair et sombre : 40 vues, 0 `$`, 0 `[[`,
+0 `.katex-error`, 0 `[data-deborde]`, 0 élément hors de l'écran, `scrollWidth` = largeur, 0 erreur console. Captures relues :
+`scratchpad/c56-stat/integ/`.

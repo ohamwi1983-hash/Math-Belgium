@@ -48,6 +48,7 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'limites-et-asymptotes': () => import('../entrainement/5e-6h/generateurs56/quizLimitesAsymptotes/banque').then((m) => m.BANQUE_QUIZ_LIMITES_ET_ASYMPTOTES),
   continuite: () => import('../entrainement/5e-6h/generateurs56/quizContinuite/banque').then((m) => m.BANQUE_QUIZ_CONTINUITE),
   'derivees-et-applications': () => import('../entrainement/5e-6h/generateurs56/quizDeriveesApplications/banque').then((m) => m.BANQUE_QUIZ_DERIVEES_ET_APPLICATIONS),
+  'statistique-a-deux-variables': () => import('../entrainement/5e-6h/generateurs56/quizStatDeuxVariables/banque').then((m) => m.BANQUE_QUIZ_STATISTIQUE_A_DEUX_VARIABLES),
   // 6e (6h)
   'fonctions-reciproques-cyclometriques': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsReciproquesCyclometriques/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES),
   'fonctions-exponentielles': () => import('../entrainement/6e-6h/generateurs6e/quizFonctionsExponentielles/banque').then((m) => m.BANQUE_QUIZ_FONCTIONS_EXPONENTIELLES),

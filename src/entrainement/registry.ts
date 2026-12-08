@@ -57,6 +57,7 @@ export const CH_56_FONCTIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitre
 export const CH_56_LIMITES_ASYMPTOTES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'limites-et-asymptotes', chapitreTitle: 'Limites et asymptotes' }
 export const CH_56_CONTINUITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'continuite', chapitreTitle: 'Continuité' }
 export const CH_56_DERIVEES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'derivees-et-applications', chapitreTitle: 'Dérivées et applications' }
+export const CH_56_STATISTIQUE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'statistique-a-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -629,4 +630,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen106': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen106').then((m) => ({ default: m.App56gen106 }))),
   '56gen107': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen107').then((m) => ({ default: m.App56gen107 }))),
   '56gen108': entree(CH_56_DERIVEES, () => import('./5e-6h/App56gen108').then((m) => ({ default: m.App56gen108 }))),
+  // --- 5e (6h), « Statistique à deux variables » (08/12/2026) : COPIES identiques des dix générateurs de la 5e (4h) ---
+  '56gen109': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen109').then((m) => ({ default: m.App56gen109 }))), // copie de 5gen77
+  '56gen110': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen110').then((m) => ({ default: m.App56gen110 }))), // copie de 5gen76
+  '56gen111': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen111').then((m) => ({ default: m.App56gen111 }))), // copie de 5gen36
+  '56gen112': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen112').then((m) => ({ default: m.App56gen112 }))), // copie de 5gen37
+  '56gen113': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen113').then((m) => ({ default: m.App56gen113 }))), // copie de 5gen79
+  '56gen114': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen114').then((m) => ({ default: m.App56gen114 }))), // copie de 5gen38
+  '56gen115': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen115').then((m) => ({ default: m.App56gen115 }))), // copie de 5gen78
+  '56gen116': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen116').then((m) => ({ default: m.App56gen116 }))), // copie de 5gen80
+  '56gen117': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen117').then((m) => ({ default: m.App56gen117 }))), // copie de 5gen81
+  '56gen118': entree(CH_56_STATISTIQUE, () => import('./5e-6h/App56gen118').then((m) => ({ default: m.App56gen118 }))), // copie de 5gen82
 }

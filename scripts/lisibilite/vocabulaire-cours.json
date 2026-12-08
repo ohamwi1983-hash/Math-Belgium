@@ -871,5 +871,8 @@
     { "mot": "règle de L'Hospital" },
     { "mot": "méthode de Newton-Raphson", "formes": ["Newton-Raphson"] },
     { "mot": "taux liés" }
+  ],
+  "statistique-2-variables-6h": [
+    { "mot": "sigma", "formes": ["symbole sigma"] }
   ]
 }
