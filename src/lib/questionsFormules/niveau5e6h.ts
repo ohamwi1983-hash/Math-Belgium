@@ -829,4 +829,128 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  // « Équations et inéquations trigonométriques » (chantier COURS, 08/12/2026) : questions des points 4, 5, 7 et 8 reprises
+  // de la 5e (4h) (mêmes `id`), puis celles des formules nouvelles (addition, angle double, Carnot, Simpson, a cos x + b sin x).
+  'equations-inequations-trigonometriques': {
+    'formules-addition': [
+      {
+        id: r`$\cos(a - b) = \cos a\cos b + \sin a\sin b$`,
+        enonce: r`Donne les formules de $\cos(a - b)$ et de $\cos(a + b)$.`,
+        corrige: r`$\cos(a - b) = \cos a\cos b + \sin a\sin b$ et $\cos(a + b) = \cos a\cos b - \sin a\sin b$.`,
+      },
+      {
+        id: r`$\sin(a + b) = \sin a\cos b + \cos a\sin b$`,
+        enonce: r`Donne les formules de $\sin(a + b)$ et de $\sin(a - b)$.`,
+        corrige: r`$\sin(a + b) = \sin a\cos b + \cos a\sin b$ et $\sin(a - b) = \sin a\cos b - \cos a\sin b$.`,
+      },
+      {
+        id: r`$\tan(a \pm b) = \dfrac{\tan a \pm \tan b}{1 \mp \tan a\tan b}$`,
+        enonce: r`Donne les formules de $\tan(a + b)$ et de $\tan(a - b)$, avec leur condition.`,
+        corrige: r`$\tan(a + b) = \dfrac{\tan a + \tan b}{1 - \tan a\tan b}$ et $\tan(a - b) = \dfrac{\tan a - \tan b}{1 + \tan a\tan b}$, quand les tangentes existent.`,
+      },
+    ],
+    'duplication-carnot': [
+      {
+        id: r`$\sin 2a = 2\sin a\cos a$`,
+        enonce: r`Donne les formules de $\sin 2a$ et de $\tan 2a$.`,
+        corrige: r`$\sin 2a = 2\sin a\cos a$ et $\tan 2a = \dfrac{2\tan a}{1 - \tan^2 a}$.`,
+      },
+      {
+        id: r`$\cos 2a = \cos^2 a - \sin^2 a$`,
+        enonce: r`Donne les trois écritures de $\cos 2a$.`,
+        corrige: r`$\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1 = 1 - 2\sin^2 a$.`,
+      },
+      {
+        id: r`$\cos^2 a = \dfrac{1 + \cos 2a}{2}$`,
+        enonce: r`Donne les formules de Carnot : $\cos^2 a$ et $\sin^2 a$ en fonction de $\cos 2a$.`,
+        corrige: r`$\cos^2 a = \dfrac{1 + \cos 2a}{2}$ et $\sin^2 a = \dfrac{1 - \cos 2a}{2}$.`,
+      },
+    ],
+    'produit-somme': [
+      {
+        id: r`$\sin a\cos b = \dfrac{1}{2}\big(\sin(a - b) + \sin(a + b)\big)$`,
+        enonce: r`Écris les produits $\sin a\cos b$, $\cos a\cos b$ et $\sin a\sin b$ comme des sommes.`,
+        corrige: [
+          r`$\sin a\cos b = \dfrac{1}{2}\big(\sin(a - b) + \sin(a + b)\big)$`,
+          r`$\cos a\cos b = \dfrac{1}{2}\big(\cos(a - b) + \cos(a + b)\big)$`,
+          r`$\sin a\sin b = \dfrac{1}{2}\big(\cos(a - b) - \cos(a + b)\big)$`,
+        ],
+      },
+      {
+        id: r`$\sin p + \sin q = 2\sin\dfrac{p + q}{2}\cos\dfrac{p - q}{2}$`,
+        enonce: r`Donne les formules de Simpson pour $\sin p + \sin q$ et $\sin p - \sin q$.`,
+        corrige: r`$\sin p + \sin q = 2\sin\dfrac{p + q}{2}\cos\dfrac{p - q}{2}$ et $\sin p - \sin q = 2\cos\dfrac{p + q}{2}\sin\dfrac{p - q}{2}$.`,
+      },
+      {
+        id: r`$\cos p - \cos q = -2\sin\dfrac{p + q}{2}\sin\dfrac{p - q}{2}$`,
+        enonce: r`Donne les formules de Simpson pour $\cos p + \cos q$ et $\cos p - \cos q$.`,
+        corrige: r`$\cos p + \cos q = 2\cos\dfrac{p + q}{2}\cos\dfrac{p - q}{2}$ et $\cos p - \cos q = -2\sin\dfrac{p + q}{2}\sin\dfrac{p - q}{2}$.`,
+      },
+    ],
+    'equations-elementaires': [
+      {
+        id: r`$\sin x = c \Rightarrow x=\alpha+2k\pi$ ou $x=(\pi-\alpha)+2k\pi$`,
+        enonce: r`Donne toutes les solutions de $\sin x = c$, à l'aide d'une solution particulière $\alpha$ ($k \in \mathbb{Z}$). Quand cette équation n'a-t-elle aucune solution ?`,
+        corrige: r`$x = \alpha + 2k\pi$ ou $x = (\pi - \alpha) + 2k\pi$ ; aucune solution si $|c| > 1$.`,
+      },
+      {
+        id: r`$\cos x = c \Rightarrow x=\alpha+2k\pi$ ou $x=-\alpha+2k\pi$`,
+        enonce: r`Donne toutes les solutions de $\cos x = c$, puis celles de $\tan x = c$, à l'aide d'une solution particulière $\alpha$ ($k \in \mathbb{Z}$).`,
+        corrige: r`$\cos x = c$ : $x = \alpha + 2k\pi$ ou $x = -\alpha + 2k\pi$ (aucune solution si $|c| > 1$) ; $\tan x = c$ : $x = \alpha + k\pi$ (une seule famille).`,
+      },
+      {
+        id: r`$\sin\theta = \cos\left(\frac{\pi}{2}-\theta\right)$, $\;-\tan\theta = \tan(-\theta)$`,
+        enonce: r`Complète : $\sin\theta = \cos(\ldots)$ et $-\tan\theta = \tan(\ldots)$.`,
+        corrige: r`$\sin\theta = \cos\left(\dfrac{\pi}{2}-\theta\right)$ et $-\tan\theta = \tan(-\theta)$.`,
+      },
+      {
+        id: r`$\tan u$ existe $\iff u \neq \frac{\pi}{2}+k\pi$`,
+        enonce: r`Pour quelles valeurs de $u$ l'expression $\tan u$ existe-t-elle ?`,
+        corrige: r`$\tan u$ existe $\iff u \neq \dfrac{\pi}{2}+k\pi$, $k \in \mathbb{Z}$.`,
+      },
+    ],
+    'equations-formules': [
+      {
+        id: r`$\sin^2 x + \cos^2 x = 1$`,
+        enonce: r`Pour résoudre une équation du second degré en $\sin x$ et $\cos x$, quelle identité et quelle substitution utilise-t-on ? Quelles valeurs de l'inconnue auxiliaire rejette-t-on ?`,
+        corrige: r`$\sin^2 x + \cos^2 x = 1$ pour n'avoir plus qu'une seule fonction, puis on pose $t = \cos x$ (ou $t = \sin x$) ; on rejette les valeurs telles que $|t| > 1$.`,
+      },
+      {
+        id: r`homogène : $t = \tan x$`,
+        enonce: r`Comment résout-on une équation homogène en $\sin x$ et $\cos x$, comme $\cos^2 x + \sin x\cos x - 2\sin^2 x = 0$ ?`,
+        corrige: r`On vérifie que $\cos x = 0$ ne donne aucune solution, on divise par $\cos^2 x$, puis on pose $t = \tan x$ : $1 + t - 2t^2 = 0$.`,
+      },
+    ],
+    'a-cos-b-sin': [
+      {
+        id: r`$a\cos x + b\sin x = r\sin(x + \theta)$`,
+        enonce: r`Comment écrit-on $a\cos x + b\sin x$ avec un seul sinus ? Quand l'équation $a\cos x + b\sin x = c$ a-t-elle des solutions ?`,
+        corrige: r`$a\cos x + b\sin x = r\sin(x + \theta)$, avec $r = \sqrt{a^2 + b^2}$, $\cos\theta = \dfrac{b}{r}$ et $\sin\theta = \dfrac{a}{r}$ ; des solutions seulement si $c^2 \leq a^2 + b^2$.`,
+      },
+    ],
+    'inequations-trigonometriques': [
+      {
+        id: r`$\sin u \geq m \iff u \in [\arcsin m\,;\pi-\arcsin m]+2k\pi$`,
+        enonce: r`Pour $-1 < m < 1$, donne les solutions de l'inéquation $\sin u \ge m$.`,
+        corrige: r`$\sin u \ge m \iff u \in [\arcsin m\,;\pi-\arcsin m]+2k\pi$, $k \in \mathbb{Z}$ (l'arc du haut du cercle).`,
+      },
+      {
+        id: r`$\tan u < m \iff u \in \left]-\frac{\pi}{2}\,;\arctan m\right[+k\pi$`,
+        enonce: r`Donne les solutions de l'inéquation $\tan u < m$.`,
+        corrige: r`$\tan u < m \iff u \in \left]-\dfrac{\pi}{2}\,;\arctan m\right[+k\pi$, $k \in \mathbb{Z}$.`,
+      },
+    ],
+    'extremums-sinusoide': [
+      {
+        id: r`$max = b + |A|$, $\ min = b - |A|$`,
+        enonce: r`Donne le maximum et le minimum de $f(x) = A\sin(\omega x + \varphi) + b$.`,
+        corrige: r`$max = b + |A|$ et $min = b - |A|$ (si $A < 0$, le maximum correspond à $\sin(u) = -1$).`,
+      },
+      {
+        id: r`$\sin(u) = 1$`,
+        enonce: r`Avec $u = \omega x + \varphi$ et $A > 0$, quelle équation en $u$ donne les maximums seuls de $A\sin(u) + b$ ? Les minimums seuls ? Tous les extremums ?`,
+        corrige: r`Maximums : $\sin(u) = 1 \iff u = \dfrac{\pi}{2} + 2k\pi$ ; minimums : $\sin(u) = -1 \iff u = -\dfrac{\pi}{2} + 2k\pi$ ; tous : $|\sin(u)| = 1 \iff u = \dfrac{\pi}{2} + k\pi$.`,
+      },
+    ],
+  },
 }

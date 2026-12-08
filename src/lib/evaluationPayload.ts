@@ -2539,6 +2539,74 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'entonnoir', enonce: "Un entonnoir conique, pointe en bas, a une hauteur de 8 cm et un rayon de 4 cm ; il se vide à 40 cm³/s. À quelle vitesse le niveau de l'eau baisse-t-il quand l'eau a une hauteur de 6 cm ?" },
     ],
   },
+  'equations-inequations-trigonometriques': {
+  // 5e (6h), « Équations et inéquations trigonométriques » (chantier COURS, 08/12/2026). Appariement PAR CLÉ (build
+  // strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est un morceau du badge du bloc `exemple` ou du label de
+  // l'`exempleLibre`. Énoncés des points 4, 5, 7 et 8 repris de 'trigonometrie' (5e 4h) quand l'exemple est le même.
+    'formules-addition': [
+      { cle: 'Démonstration — cos(a − b) à partir de AB² = CP²', enonce: "Sur le cercle trigonométrique de centre O, on place $A(\\cos a\\,;\\sin a)$, $B(\\cos b\\,;\\sin b)$, $C\\big(\\cos(a-b)\\,;\\sin(a-b)\\big)$ et $P(1\\,;0)$. Justifie que $AB = CP$, puis calcule $AB^2$ et $CP^2$ avec les coordonnées. Déduis-en que $\\cos(a-b) = \\cos a\\cos b + \\sin a\\sin b$." },
+      { cle: 'Démonstration — cos(a + b), sin(a ± b) et tan(a ± b)', enonce: "À partir de la formule $\\cos(a-b) = \\cos a\\cos b + \\sin a\\sin b$ et des angles associés, démontre les formules de $\\cos(a+b)$, $\\sin(a-b)$, $\\sin(a+b)$, puis celle de $\\tan(a+b)$ en précisant ses conditions d'existence." },
+      { cle: 'une autre preuve avec la loi des cosinus', enonce: "Dans le triangle OAB, avec $O$ le centre du cercle trigonométrique, $A(\\cos a\\,;\\sin a)$ et $B(\\cos b\\,;\\sin b)$, calcule $AB^2$ de deux façons : avec la loi des cosinus, puis comme distance entre deux points. Déduis-en la formule de $\\cos(a-b)$." },
+      { cle: 'sin 15° = sin(45° − 30°)', enonce: "Calcule la valeur exacte de $\\sin 15^\\circ$ à l'aide d'une formule d'addition." },
+      { cle: 'sin(a + b) avec les quadrants', enonce: "On sait que $\\sin a = -0{,}4$ avec $180^\\circ < a < 270^\\circ$, et $\\cos b = \\dfrac{1}{3}$ avec $0^\\circ < b < 90^\\circ$. Calcule les valeurs exactes de $\\sin(a+b)$ et de $\\cos(a+b)$, puis une valeur approchée de $\\tan(a+b)$." },
+      { cle: 'le théorème de Ptolémée et sin(a + b)', enonce: "Démontre le théorème de Ptolémée : dans un quadrilatère ABCD inscrit dans un cercle, $AB \\cdot CD + AD \\cdot BC = AC \\cdot BD$. Applique-le ensuite au cas où [AC] est un diamètre de longueur 1, avec $\\widehat{BAC} = b$ et $\\widehat{DAC} = a$, pour retrouver la formule de $\\sin(a+b)$." },
+    ],
+    'duplication-carnot': [
+      { cle: 'Démonstration — les formules de duplication', enonce: "À partir des formules d'addition, démontre que $\\sin 2a = 2\\sin a\\cos a$, que $\\tan 2a = \\dfrac{2\\tan a}{1 - \\tan^2 a}$, et que $\\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a$." },
+      { cle: 'angle aigu : sin a = 0,6', enonce: "On sait que $\\sin a = 0{,}6$ et que $a$ est un angle aigu. Calcule $\\sin 2a$, $\\cos 2a$ et $\\tan 2a$." },
+      { cle: 'tan a = 5⁄3 dans le troisième quadrant', enonce: "On sait que $\\tan a = \\dfrac{5}{3}$ et que $\\pi < a < \\dfrac{3\\pi}{2}$. Calcule les valeurs exactes de $\\sin 2a$, $\\cos 2a$ et $\\tan 2a$." },
+      { cle: 'Démonstration — les formules de Carnot', enonce: "Démontre les formules de Carnot : $\\cos^2 a = \\dfrac{1 + \\cos 2a}{2}$ et $\\sin^2 a = \\dfrac{1 - \\cos 2a}{2}$." },
+      { cle: 'cos 15° par Carnot', enonce: "À l'aide d'une formule de Carnot, calcule la valeur exacte de $\\cos 15^\\circ$." },
+      { cle: 'sin 3a = 3 sin a − 4 sin³ a', enonce: "Teste l'égalité $\\sin 3a = 3\\sin a - 4\\sin^3 a$ pour une valeur de $a$, puis démontre que c'est une identité." },
+      { cle: 'une égalité qui n’est pas une identité', enonce: "L'égalité $2\\cos^2 x + 2 = 1 - \\sin 2x$ est-elle une identité ? Justifie." },
+    ],
+    'produit-somme': [
+      { cle: 'Démonstration — un produit devient une somme', enonce: "À partir des formules d'addition, démontre que $\\sin a\\cos b = \\dfrac{1}{2}\\big(\\sin(a-b) + \\sin(a+b)\\big)$, $\\cos a\\cos b = \\dfrac{1}{2}\\big(\\cos(a-b) + \\cos(a+b)\\big)$ et $\\sin a\\sin b = \\dfrac{1}{2}\\big(\\cos(a-b) - \\cos(a+b)\\big)$." },
+      { cle: 'cos 3x cos x en somme', enonce: "Écris $\\cos 3x\\cos x$ comme une somme de cosinus." },
+      { cle: 'les formules de Simpson, avec p = a + b et q = a − b', enonce: "En posant $p = a + b$ et $q = a - b$, démontre les formules de Simpson : $\\sin p + \\sin q = 2\\sin\\dfrac{p+q}{2}\\cos\\dfrac{p-q}{2}$, puis $\\sin p - \\sin q$, $\\cos p + \\cos q$ et $\\cos p - \\cos q$." },
+      { cle: 'sin 5x + sin 3x en produit', enonce: "Écris $\\sin 5x + \\sin 3x$ et $\\cos 5x - \\cos x$ comme des produits." },
+      { cle: 'la dérivée de sin par une formule de Simpson', enonce: "À l'aide d'une formule de Simpson et de la limite $\\lim\\limits_{t \\to 0} \\dfrac{\\sin t}{t} = 1$, démontre que la dérivée de la fonction sinus en un réel $a$ vaut $\\cos a$." },
+    ],
+    'equations-elementaires': [
+      { cle: 'Démonstration — les solutions de sin x = c par symétrie', enonce: "Soit $c \\in [-1\\,;1]$ et $\\alpha$ un réel tel que $\\sin\\alpha = c$. Démontre que $\\sin x = c \\iff x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$, avec $k \\in \\mathbb{Z}$." },
+      { cle: 'deux familles de solutions', enonce: "Résous $2\\cos(3x - \\dfrac{\\pi}{4}) = 1$ dans $\\mathbb{R}$, puis donne les solutions qui appartiennent à $[0\\,;2\\pi[$." },
+      { cle: 'tangente — une seule famille', enonce: "Résous $\\tan\\left(2x - \\dfrac{\\pi}{3}\\right) = 1$ dans $[0\\,;2\\pi[$." },
+      { cle: 'reconnaître un sinus connu', enonce: "Résous $\\sin\\left(2x + \\dfrac{\\pi}{5}\\right) = \\dfrac{\\sqrt{3}}{2}$ dans $\\mathbb{R}$." },
+      { cle: '2 cos(x⁄3 − π⁄4) = 1,2', enonce: "On donne $f(x) = 2\\cos\\left(\\dfrac{x}{3} - \\dfrac{\\pi}{4}\\right)$. Calcule sa période, puis les abscisses des points d'intersection de sa courbe avec la droite $y = 1{,}2$ (valeurs approchées au dix-millième)." },
+      { cle: 'convertir, puis égaler les arguments', enonce: "Résous $\\cos(2x) = \\sin(x)$ dans $[0\\,;2\\pi[$." },
+      { cle: 'cos(2x + 1) = cos(3x − 2)', enonce: "Résous $\\cos(2x + 1) = \\cos(3x - 2)$ dans $\\mathbb{R}$." },
+      { cle: 'tan(2x + 1) = tan(3x − 2)', enonce: "Résous $\\tan(2x + 1) = \\tan(3x - 2)$ dans $\\mathbb{R}$, en tenant compte des conditions d'existence des tangentes." },
+    ],
+    'equations-formules': [
+      { cle: 'produit nul — réunion des solutions', enonce: "Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$." },
+      { cle: 'à factoriser d\'abord', enonce: "Résous $\\cos^2(x) - \\dfrac{1}{2}\\cos(x) = 0$ dans $[0\\,;2\\pi[$." },
+      { cle: 'sin 2x + sin x = 0, de deux façons', enonce: "Résous $\\sin 2x + \\sin x = 0$ dans $\\mathbb{R}$ de deux façons : avec la formule de l'angle double, puis en écrivant $\\sin 2x = \\sin(-x)$. Vérifie que les deux réponses donnent les mêmes solutions." },
+      { cle: 'sin x + sin 2x + sin 3x = 0 par Simpson', enonce: "Résous $\\sin x + \\sin 2x + \\sin 3x = 0$ dans $\\mathbb{R}$." },
+      { cle: 'une racine à rejeter', enonce: "Résous $2\\sin^2(x) - \\cos(x) + 1 = 0$ dans $[0\\,;2\\pi[$." },
+      { cle: 'deux racines gardées', enonce: "Résous $2\\sin^2(x) - 3\\sin(x) + 1 = 0$ dans $[0\\,;2\\pi[$." },
+      { cle: 'éliminer sin² x', enonce: "Résous $\\cos^2 x - \\sin^2 x - 3\\cos x - 1 = 0$ dans $\\mathbb{R}$." },
+      { cle: 'homogène de degré 3', enonce: "Résous $\\sin x\\cos^2 x + \\sin^2 x\\cos x - 2\\sin^3 x = 0$ dans $\\mathbb{R}$." },
+    ],
+    'a-cos-b-sin': [
+      { cle: 'l’armoire', enonce: "Une armoire de 2,50 m de haut et de 1,50 m de large doit passer sous une porte de 2,20 m de haut. On la penche d'un angle $\\alpha$ ($0 \\leq \\alpha \\leq \\dfrac{\\pi}{2}$) : sa hauteur vaut alors $h(\\alpha) = 2{,}5\\sin\\alpha + 1{,}5\\cos\\alpha$. Écris $h(\\alpha)$ sous la forme $r\\sin(\\alpha + \\theta)$, puis détermine l'angle maximum pour que l'armoire passe sous la porte." },
+      { cle: 'Démonstration — a cos x + b sin x = r sin(x + θ)', enonce: "Soit $a$ et $b$ deux réels non nuls et $r = \\sqrt{a^2 + b^2}$. Démontre qu'il existe un angle $\\theta$ tel que $a\\cos x + b\\sin x = r\\sin(x + \\theta)$ pour tout réel $x$, puis que l'équation $a\\cos x + b\\sin x = c$ a des solutions seulement si $c^2 \\leq a^2 + b^2$." },
+      { cle: 'cos x + √3 sin x = 1', enonce: "Résous $\\cos x + \\sqrt{3}\\sin x = 1$ dans $\\mathbb{R}$." },
+      { cle: '2 sin x − 3 cos x = 3', enonce: "Résous $2\\sin x - 3\\cos x = 3$ dans $\\mathbb{R}$." },
+      { cle: 'aucune solution : c² > a² + b²', enonce: "L'équation $\\sin x + 2\\cos x = 3\\sqrt{2}$ a-t-elle des solutions ? Justifie." },
+    ],
+    'inequations-trigonometriques': [
+      { cle: 'sin 3x < 1⁄2 sur le cercle', enonce: "Résous $\\sin 3x < \\dfrac{1}{2}$ dans $\\mathbb{R}$ à l'aide du cercle trigonométrique." },
+      { cle: 'cos(3x − 4) < −√3⁄2', enonce: "Résous $\\cos(3x - 4) < -\\dfrac{\\sqrt{3}}{2}$ dans $\\mathbb{R}$." },
+      { cle: 'tan(5x − 3) < 7', enonce: "Résous $\\tan(5x - 3) < 7$ dans $\\mathbb{R}$." },
+      { cle: 'un arc, puis retour à t', enonce: "Une grande roue a un rayon de 15 m, son centre est à 17 m du sol et elle fait un tour complet en 8 minutes ; la hauteur d'une nacelle (en m) est $hauteur(t) = 15\\sin\\left(\\dfrac{\\pi}{4}t - \\dfrac{\\pi}{2}\\right) + 17$, avec $t$ en minutes. Pendant les 8 premières minutes, quand la nacelle est-elle à au moins 24,5 m du sol ? Résous $hauteur(t) \\geq 24{,}5$ pour $t \\in [0\\,;8]$." },
+      { cle: 'chaud et froid', enonce: "Pendant une journée, la température (en °C, $t$ en heures après minuit) suit un modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$. Le maximum vaut 10 °C, le minimum vaut −2 °C et il est atteint à 3 h ; la température baisse en début de nuit. Détermine $f(t)$, puis la durée pendant laquelle il a gelé et les heures où il a fait plus de 8 °C." },
+    ],
+    'extremums-sinusoide': [
+      { cle: 'Démonstration — les extremums réunis reviennent tous les π', enonce: "Soit $f(x) = A\\sin(\\omega x + \\varphi) + b$ avec $A \\neq 0$ et $\\omega > 0$. Démontre que les abscisses de tous les extremums de $f$ (maximums et minimums réunis) forment une seule famille, de période $\\dfrac{\\pi}{\\omega}$." },
+      { cle: 'maximums, minimums, puis extremums réunis', enonce: "On donne $f(x) = 2\\sin(3x + \\dfrac{\\pi}{6}) - 1$. Détermine séparément les abscisses des maximums, puis celles des minimums, puis tous les extremums réunis ($k \\in \\mathbb{Z}$)." },
+      { cle: 'un tunnel sous une montagne', enonce: "La coupe d'une montagne a un profil $y = a\\sin(bx + c) + d$ (en m). Le sommet est 250 m au-dessus d'une voie ferrée ($y = 0$) et le fond de la vallée est 50 m sous la voie, 700 m plus loin. La voie entre dans la montagne en $O(0\\,;0)$, où le profil monte. Détermine $a$, $b$, $c$ et $d$, puis la longueur du tunnel et celle du pont, au mètre près. Que deviennent-elles si l'on rehausse la voie de 50 m ?" },
+    ],
+  },
 }
 
 /**
@@ -2608,7 +2676,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -6111,6 +6179,90 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Dans un problème de taux liés, pourquoi ne faut-il remplacer par les valeurs de l'instant qu'après avoir dérivé la relation ?",
         corrige: "La relation, par exemple $V = \\dfrac{\\pi h^3}{12}$, est vraie à tout instant : on peut donc la dériver par rapport au temps. Si l'on remplace d'abord $h$ par $6$, on obtient $V = 18\\pi$, une constante, dont la dérivée vaut $0$ : on perd toute l'information sur les vitesses.",
+      },
+    ],
+  },
+  'equations-inequations-trigonometriques': {
+  // 5e (6h), « Équations et inéquations trigonométriques » (chantier COURS, 08/12/2026) ; questions des points 4, 5 et 8
+  // reprises de 'trigonometrie' (5e 4h).
+    'formules-addition': [
+      {
+        enonce: "Pourquoi $\\sin(a+b)$ n'est-il pas égal, en général, à $\\sin a + \\sin b$ ?",
+        corrige: "Le sinus n'est pas une fonction « linéaire » : il ne se distribue pas sur une somme. Un contre-exemple suffit : $\\sin\\dfrac{\\pi}{6} + \\sin\\dfrac{\\pi}{3} = \\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2} \\approx 1{,}366$, alors que $\\sin\\dfrac{\\pi}{2} = 1$. La bonne formule mélange sinus et cosinus : $\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b$.",
+      },
+      {
+        enonce: "Dans la démonstration de $\\cos(a-b)$, pourquoi les cordes [AB] et [CP] ont-elles la même longueur ?",
+        corrige: "Une rotation de centre O et d'angle $-b$ envoie B sur $P(1\\,;0)$ et A sur le point image de $a - b$, c'est-à-dire C. Une rotation garde les longueurs, donc $AB = CP$. Autrement dit, les deux cordes interceptent des arcs de même mesure $a - b$.",
+      },
+    ],
+    'duplication-carnot': [
+      {
+        enonce: "Pourquoi $\\cos 2a$ a-t-il trois écritures, et comment choisir la bonne ?",
+        corrige: "La formule d'addition donne $\\cos 2a = \\cos^2 a - \\sin^2 a$. L'identité $\\cos^2 a + \\sin^2 a = 1$ permet de remplacer $\\sin^2 a$ ou $\\cos^2 a$ : on obtient $2\\cos^2 a - 1$ ou $1 - 2\\sin^2 a$. On choisit celle qui ne garde qu'une seule fonction, celle de l'énoncé (par exemple pour une équation en $\\cos x$ seulement).",
+      },
+      {
+        enonce: "Pour savoir si une égalité trigonométrique est une identité, pourquoi un seul test raté suffit-il, alors qu'un test réussi ne suffit pas ?",
+        corrige: "Une identité doit être vraie pour TOUTES les valeurs permises : une seule valeur où elle est fausse (un contre-exemple) prouve qu'elle n'en est pas une. À l'inverse, une égalité peut être vraie pour une valeur par hasard ($2\\cos^2 x + 2 = 1 - \\sin 2x$ n'est vraie pour aucune valeur, mais d'autres le sont pour quelques-unes) : il faut alors une démonstration, valable pour tout $x$.",
+      },
+    ],
+    'produit-somme': [
+      {
+        enonce: "Pourquoi les formules de Simpson sont-elles utiles pour résoudre une équation comme $\\sin x + \\sin 3x = 0$ ?",
+        corrige: "Elles transforment une SOMME en PRODUIT : $\\sin x + \\sin 3x = 2\\sin 2x\\cos x$. Or on sait résoudre un produit nul (chaque facteur nul), alors qu'une somme de sinus d'angles différents ne se résout pas directement.",
+      },
+      {
+        enonce: "Dans les formules de Simpson, pourquoi trouve-t-on des demi-sommes $\\dfrac{p+q}{2}$ et des demi-différences $\\dfrac{p-q}{2}$ ?",
+        corrige: "Elles viennent de $\\sin(a+b) + \\sin(a-b) = 2\\sin a\\cos b$, où l'on renomme $p = a + b$ et $q = a - b$. Pour retrouver $a$ et $b$, on additionne et on soustrait : $a = \\dfrac{p+q}{2}$ et $b = \\dfrac{p-q}{2}$.",
+      },
+    ],
+    'equations-elementaires': [
+      {
+        enonce: "Pourquoi $\\cos(x)=t$ et $\\sin(x)=t$ ont-elles en général deux familles de solutions, alors que $\\tan(x)=t$ n'en a qu'une seule ?",
+        corrige: "Le cercle trigonométrique est symétrique : pour une même ordonnée (sinus), il y a en général deux points distincts, symétriques par rapport à l'axe vertical ; pour une même abscisse (cosinus), deux points symétriques par rapport à l'axe horizontal. tan, définie comme le quotient sin/cos, prend la même valeur en deux points diamétralement opposés du cercle, qui ne forment qu'une seule famille, de période π.",
+      },
+      {
+        enonce: "Pourquoi faut-il diviser par a aussi bien le terme constant que le terme de période ($2k\\pi$) en revenant de u à x ?",
+        corrige: "L'équation en u comprend une infinité de solutions, toutes espacées de $2\\pi$ (le « $+2k\\pi$ »). En remplaçant u par ax+b et en isolant x, cet espacement doit lui aussi être divisé par a — sinon, les solutions trouvées en x auraient la mauvaise période ($2\\pi$ au lieu de $2\\pi/a$), une erreur fréquente qui ne touche que la constante sans corriger l'espacement.",
+      },
+    ],
+    'equations-formules': [
+      {
+        enonce: "Pourquoi ne faut-il jamais diviser les deux membres d'une équation par $\\cos x$ pour « simplifier » ?",
+        corrige: "Diviser par $\\cos x$ suppose $\\cos x \\neq 0$ : on perd sans le voir toutes les solutions de $\\cos x = 0$. On met plutôt $\\cos x$ en évidence et on résout le produit nul. Dans une équation homogène, on peut diviser, mais seulement après avoir vérifié que $\\cos x = 0$ ne donne aucune solution.",
+      },
+      {
+        enonce: "Après le changement de variable $t = \\cos x$, pourquoi rejette-t-on une racine comme $t = 2$, sans que ce soit une erreur de calcul ?",
+        corrige: "L'équation en $t$ est une équation du second degré ordinaire : ses racines peuvent prendre n'importe quelle valeur. Mais $t$ représente un cosinus, qui reste toujours entre $-1$ et $1$ : $\\cos x = 2$ n'a aucune solution. La racine est juste pour l'équation en $t$, mais ne correspond à aucun angle.",
+      },
+    ],
+    'a-cos-b-sin': [
+      {
+        enonce: "Pourquoi l'équation $a\\cos x + b\\sin x = c$ n'a-t-elle aucune solution quand $c^2 > a^2 + b^2$ ?",
+        corrige: "On a $a\\cos x + b\\sin x = r\\sin(x + \\theta)$ avec $r = \\sqrt{a^2 + b^2}$. Comme un sinus reste entre $-1$ et $1$, cette expression reste entre $-r$ et $r$. Si $|c| > r$, c'est-à-dire $c^2 > a^2 + b^2$, elle ne peut jamais valoir $c$.",
+      },
+      {
+        enonce: "Pour l'armoire de 2,50 m sur 1,50 m, que représentent $r = \\sqrt{2{,}5^2 + 1{,}5^2}$ et l'angle $\\theta$ ?",
+        corrige: "$r \\approx 2{,}92$ m est la longueur de la diagonale de l'armoire (Pythagore). $\\theta \\approx 31^\\circ$ est l'angle entre cette diagonale et le grand côté : quand le grand côté fait l'angle $\\alpha$ avec le sol, la diagonale fait l'angle $\\alpha + \\theta$, et la hauteur vaut $r\\sin(\\alpha + \\theta)$.",
+      },
+    ],
+    'inequations-trigonometriques': [
+      {
+        enonce: "Pourquoi les solutions d'une inéquation trigonométrique sont-elles des intervalles, alors que celles d'une équation sont des points ?",
+        corrige: "Une équation $\\sin u = m$ demande une hauteur précise : seuls un ou deux points du cercle conviennent. Une inéquation $\\sin u < m$ demande toutes les hauteurs plus petites : tout un arc du cercle convient. Un arc correspond à un intervalle d'angles, répété à chaque tour.",
+      },
+      {
+        enonce: "Pour $\\sin 3x < \\dfrac{1}{2}$, pourquoi écrit-on l'arc de $\\dfrac{5\\pi}{6}$ à $\\dfrac{13\\pi}{6}$, et pas de $\\dfrac{5\\pi}{6}$ à $\\dfrac{\\pi}{6}$ ?",
+        corrige: "Un encadrement $\\alpha < u < \\beta$ demande $\\alpha < \\beta$. En partant de $\\dfrac{5\\pi}{6}$ et en tournant dans le sens positif, on passe par le bas du cercle et on arrive au point de $\\dfrac{\\pi}{6}$ après avoir dépassé $2\\pi$ : ce point correspond alors à $\\dfrac{\\pi}{6} + 2\\pi = \\dfrac{13\\pi}{6}$.",
+      },
+    ],
+    'extremums-sinusoide': [
+      {
+        enonce: "Pourquoi la période « effective » des extremums réunis (maximums et minimums) est-elle la moitié de celle des maximums seuls ?",
+        corrige: "Une oscillation atteint un maximum ET un minimum à chaque tour complet (période $2\\pi$ en u pour chacun séparément). En acceptant l'un OU l'autre, on en croise donc deux fois plus souvent dans le même intervalle — la période entre deux extremums quelconques, maximum ou minimum, est divisée par deux.",
+      },
+      {
+        enonce: "Pourquoi « donne les maximums » et « donne tous les extremums » ne correspondent-ils jamais à la même formule ?",
+        corrige: "Les maximums seuls viennent de la condition $\\sin(u)=1$ (une seule famille, période $2\\pi$). Tous les extremums réunis viennent de $|\\sin(u)|=1$, c'est-à-dire $\\sin(u)=\\pm1$ (les deux familles ensemble, période effective $\\pi$) — deux conditions mathématiquement différentes, qui donnent donc deux formules différentes.",
       },
     ],
   },

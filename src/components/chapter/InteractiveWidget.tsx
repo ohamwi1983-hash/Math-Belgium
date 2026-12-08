@@ -281,6 +281,8 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'demi-tangentes-widget': () => import('../../interactive/register-demi-tangentes-widget.js'),
   'lagrange-rolle-widget': () => import('../../interactive/register-lagrange-rolle-widget.js'),
   'newton-raphson-widget': () => import('../../interactive/register-newton-raphson-widget.js'),
+  'formule-addition-widget': () => import('../../interactive/register-formule-addition-widget.js'),
+  'a-cos-b-sin-widget': () => import('../../interactive/register-a-cos-b-sin-widget.js'),
 }
 
 /**

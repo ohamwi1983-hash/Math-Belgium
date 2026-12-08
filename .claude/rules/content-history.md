@@ -8493,3 +8493,73 @@ l'accueil) ; Playwright sur `vite preview` du build (`scratchpad/c56-stat/integ/
 S'entraîner, `/exercices`, tous les tiroirs ouverts, iPhone 13 et 1 280 px, clair et sombre : 40 vues, 0 `$`, 0 `[[`,
 0 `.katex-error`, 0 `[data-deborde]`, 0 élément hors de l'écran, `scrollWidth` = largeur, 0 erreur console. Captures relues :
 `scratchpad/c56-stat/integ/`.
+
+## 5e (6h) — Équations et inéquations trigonométriques (chantier COURS, 08/12/2026)
+
+Décisions du professeur (08/12/2026, brief `scratchpad/c56-eqtrig/brief-commun.md`) : **slug
+`equations-inequations-trigonometriques`** (libre sur tout le site), titre « Équations et inéquations trigonométriques »,
+placé APRÈS « Statistique à deux variables » dans `LEVELS` (5e-6h, `chapterNumber` 7) ; **8 points en 3 parties** ; points 4, 5,
+7 (seconde moitié) et 8 = textes de la 5e (4h) « Trigonométrie » que « Fonctions trigonométriques » (C56) avait écartés
+(équations, inéquation f(t) ≥ y₀, extremums) ; démonstrations complètes, en douceur, repliables (`exempleLibre`
+« Démonstration — … »). Manuel : chapitre « Équations et inéquations trigonométriques », p. 286–309. Fichiers :
+`5e-6h/equations-inequations-trigonometriques.ts` (en-tête, intro « des formules pour résoudre », synthèse, formulaire,
+checklist, `forward` vers « Primitives et intégrales » et « Nombres complexes ») + `equations-inequations-trigonometriques/
+partie-{formules,equations,inequations}.ts`, lexique `lexiques/5e-6h/equations-inequations-trigonometriques.ts` (42 mots).
+- **Partie A « Formules trigonométriques »** — point 1 `formules-addition` : exploration 1 (`wrongRight` sin(a + b) ≠ sin a +
+  sin b avec π⁄6 et π⁄3 ; cos 3π⁄7 ≈ 0,2225…), exploration 2 (figure `vectorPlane` a = 210°, b = 130° ; démonstration par la
+  rotation d'angle −b puis AB² = CP²), synthèse 1 (`definition` des six formules), démonstration de cos(a + b), sin(a ± b),
+  tan(a ± b), astuce des signes, exercice 1 (loi des cosinus, facultatif), exemples sin 15° et ex. 5 A b (quadrants :
+  sin(a + b) = −(2 + 2√42)⁄15, cos(a + b) = (4√2 − √21)⁄15, tan ≈ −13,93), « Pour t'entraîner » (tan 75°, cos 7π⁄12, sin 435°…),
+  historique Ptolémée (Almageste), facultatif : théorème de Ptolémée démontré (point E, deux paires de triangles semblables) et
+  sin(a + b) tiré du quadrilatère à diamètre [AC] = 1 (figure). Atelier `formule-addition-widget`. Point 2 `duplication-carnot` :
+  duplication + démonstration, ex. 5 B a (0,96 ; 0,28 ; 24⁄7) et b (15⁄17 ; −8⁄17 ; −15⁄8), Carnot + démonstration, cos 15° par
+  Carnot (√(2 + √3)⁄2), historique Carnot (Anvers, Carnotstraat), « Vérifier une identité » (sin 3a démontrée ; 2cos² x + 2 =
+  1 − sin 2x fausse en x = 0), application montgolfière (ex. 16 : tan α = 0,484, tan 2α ≈ 1,2641, ≈ 78 m). Point 3
+  `produit-somme` : produit → somme + démonstration, Simpson démontrées par p = a + b, q = a − b (et tan p ± tan q), exemples,
+  piège du signe de cos p − cos q, historique Simpson, application deux ondes (ex. 14 : 6·10⁻⁴ sin 2x cos 4t, ≈ 5,99·10⁻⁵ cos 4t
+  en x = 0,05), facultatif : dérivée de sin par Simpson (lien `[[5e-6h/derivees-et-applications#fonction-derivee-usuelles]]`,
+  où elle était admise, et `limites-trigonometriques`). Carte 56gen122 aux trois points.
+- **Partie B « Résoudre des équations »** — point 4 `equations-elementaires` : blocs 4h (tableau « Quelle méthode ? » refait
+  avec les points 4–6, sin ⁄ cos ⁄ tan = c, trig(ax + b) = c, égalité de deux expressions, ateliers `equation-trig-widget`,
+  `intersections-trig-widget`), synthèse 6 (sin(2x + π⁄5) = √3⁄2 ; cos(2x + 1) = cos(3x − 2) ; tan(2x + 1) = tan(3x − 2) avec
+  les conditions d'existence), exploration 4 (2 cos(x⁄3 − π⁄4) = 1,2 : T = 6π, ≈ 5,1381 et 18,4239 dans [0 ; 6π[), ex. 3, 10 et
+  7 série 6 en liste ; carte 56gen119. Point 5 `equations-formules` : produit nul et second degré (4h, atelier
+  `substitution-cos-widget`), synthèse 7 (sin 2x + sin x = 0 de deux façons ; Simpson), synthèse 8 + remarque (cos² − sin² −
+  3cos − 1 = 0), synthèse 9 (équations homogènes : vérifier cos x ≠ 0, t = tan x ; −0,4636 + kπ), ex. 7 séries 1–4 et 6 en
+  liste ; carte 56gen123. Point 6 `a-cos-b-sin` : exploration 5 (l'armoire, figure `vectorPlane` à 15°, r = √8,5 ≈ 2,9155 =
+  diagonale, θ ≈ 30,96°, α ≤ 0,3146 rad ≈ 18°), synthèse 10 (θ par cos θ = b⁄r et sin θ = a⁄r, démonstration algébrique),
+  attention « tan θ ne suffit pas » (b < 0), exemples cos x + √3 sin x = 1, 2 sin x − 3 cos x = 3 (x ≈ 1,9656 ou π), sin x +
+  2cos x = 3√2 (∅) ; atelier `a-cos-b-sin-widget`, carte 56gen124.
+- **Partie C « Inéquations et extremums »** — point 7 `inequations-trigonometriques` : méthode du cercle en 6 étapes
+  (synthèse 11, sin 3x < 1⁄2, figure `circleAngles` arc de 5π⁄6 à 13π⁄6), piège de l'ordre des bornes, ex. 8 b et f en exemples,
+  attention « toujours ⁄ jamais vraie » (8 c, 8 h), « Pour t'entraîner » (8 d, e, g), carte 56gen125 ; puis la sous-partie 4h
+  (méthode du graphique, grande roue — modèle redonné, lien vers `modeliser`, atelier `seuil-grande-roue-widget`), ex. 13
+  (6 sin(πt⁄12 − 3π⁄4) + 4 : gel ≈ 6 h 26, > 8 °C de 11 h 47 à 18 h 13), ex. 15 (port) et 18 (ombre, ≈ 15,6 s) en liste ;
+  carte 56gen120. Point 8 `extremums-sinusoide` : point 4h (atelier `extremums-sinusoide-widget`), ex. 9 en liste, tunnel
+  (ex. 11 : a = 150, d = 100, b = π⁄700, c = −arcsin(2⁄3), t₁ ≈ 1025 m, p₁ ≈ 375 m ; voie rehaussée 851 ⁄ 549 m) ; carte 56gen121.
+- **Ateliers nouveaux** (`src/interactive/`, tags en fin d'`InteractiveWidgetTag` et de `REGISTER` ; modules partagés
+  `katex-shadow.js`, `limites-commun.js`, `CSS_FORMELLES`, `texPi` de `roue-trigo-commun.js`, `insecables`, aucun module
+  nouveau) : `formule-addition-widget` (a, b au pas de π⁄36, − ⁄ +, clavier, glisser A ou B ; cordes [AB] ⁄ [CP], angle a − b
+  deux fois, AB² et CP² puis cos(a − b) = cos a cos b + sin a sin b ; exemples π⁄3 et π⁄4 → 0,9659, a = b ; points confondus
+  « A = B ») ; `a-cos-b-sin-widget` (a, b au pas 0,5, c au pas 0,1 ; courbes superposées, droite y = c et intersections dans
+  [0 ; 2π[, petite figure du point (b ; a), r et θ ; exemples exacts du cours ; « Pas de solution » si |c| > r). Fenêtres
+  FIXES, `.katex{pointer-events:none}`, cibles ≥ 44 px, figure seule dans sa `<svg>`.
+- **Français simple** : déclaré (thèmes `trigonometrie`, `trigonometrie-radians`, `trigonometrie-fonctions` et le NOUVEAU
+  thème `trigonometrie-equations` : formule d'addition, angle double, formules de duplication, de Carnot, de Simpson,
+  linéariser, identité, équation homogène, inéquation, produit nul, changement de variable, arctan). Registres (par clé) :
+  `ENONCES_DEMONSTRATION` (47 énoncés), `QUESTIONS_COMPREHENSION` (16 questions, points 4, 5 et 8 repris de la 4h),
+  `CHAPITRES_ENONCES_VERIFIES`, `questionsFormules/niveau5e6h.ts` (20 questions, `id` de la 4h repris).
+- **Manuel** : renvois « chapitre 3 », « cours de 6e » non repris (liens nommés) ; synthèse 10 « tan θ = a ⁄ b » insuffisant si
+  b < 0 ; ex. 6 série 2 b vraie seulement avec a³ comme angle (cos 2a³ = cos(2·a³)) ; ex. 6 FAUSSES (« teste ») : série 2 c
+  (x = 0 : 4 ≠ 1), série 2 g (sin 7x + sin 3x = 2 sin 5x cos 2x ≠ sin 6x + sin 4x), série 3 e et série 3 h ; ex. 7 série 3 b
+  « cos x + cos 2x + cos x » (sans doute cos 3x), non repris ; ex. 7 série 2 f (2 ⁄ (1 − tan(π⁄4) tan x)) non repris ; pièges voulus
+  gardés (ex. 3 a 6, ex. 8 c, 8 h). Toutes les solutions des synthèses 6 à 11 vérifiées justes. Nombres recalculés :
+  `scratchpad/c56-eqtrig/cours/calculs.py` (sympy).
+
+Vérifié (08/12/2026) : `tsc -b` OK ; `verifier-liens-chapitres` OK (129 liens nommés, 140 « utilise ») ;
+`verifier-enonces-evaluation` OK ; `controle:lecture` OK ; `controle:lisibilite` OK (6 674 mots, 895 phrases, 7,5 mots par
+phrase, 0 phrase > 25 mots, 42 mots du cours) ; durées 6 / 3 / 3 / 11 / 6 / 4 / 7 / 6 min ; build complet OK (32 pages
+pré-rendues). Aperçu construit, iPhone 13 et 1280 px, clair et sombre, carte + 8 points + Réviser + S'entraîner + feuille
+d'exercices, tiroirs ouverts (48 vues) : 0 « $ », 0 « [[ », 0 erreur KaTeX, 0 formule débordante, 0 défilement horizontal,
+0 erreur console. Ateliers : les deux nouveaux sans défaut ; les ateliers 4h repris gardent leurs cibles < 44 px et le
+chevauchement « t (min) » de `seuil-grande-roue` (antérieurs, non modifiés ici).

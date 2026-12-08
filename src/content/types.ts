@@ -281,6 +281,8 @@ export type InteractiveWidgetTag =
   | 'demi-tangentes-widget'
   | 'lagrange-rolle-widget'
   | 'newton-raphson-widget'
+  | 'formule-addition-widget'
+  | 'a-cos-b-sin-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

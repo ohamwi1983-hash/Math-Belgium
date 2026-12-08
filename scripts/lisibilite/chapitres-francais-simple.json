@@ -150,6 +150,11 @@
       "chapitre": "5e-6h/statistique-a-deux-variables",
       "themes": ["statistique-2-variables", "statistique-2-variables-6h"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/equations-inequations-trigonometriques",
+      "themes": ["trigonometrie", "trigonometrie-radians", "trigonometrie-fonctions", "trigonometrie-equations"],
+      "exceptions": []
     }
   ]
 }

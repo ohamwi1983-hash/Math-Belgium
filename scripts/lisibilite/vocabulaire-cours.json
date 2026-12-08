@@ -874,5 +874,19 @@
   ],
   "statistique-2-variables-6h": [
     { "mot": "sigma", "formes": ["symbole sigma"] }
+  ],
+  "trigonometrie-equations": [
+    { "mot": "formule d'addition", "formes": ["formules d'addition"] },
+    { "mot": "angle double", "formes": ["angles doubles"] },
+    { "mot": "formules de duplication", "formes": ["formule de duplication"] },
+    { "mot": "formules de Carnot", "formes": ["formule de Carnot"] },
+    { "mot": "linéariser", "formes": ["linéarisation"] },
+    { "mot": "formules de Simpson", "formes": ["formule de Simpson"] },
+    { "mot": "identité", "formes": ["identités"] },
+    { "mot": "équation homogène", "formes": ["équations homogènes"] },
+    { "mot": "inéquation", "formes": ["inéquations"] },
+    { "mot": "produit nul", "formes": ["produits nuls"] },
+    { "mot": "changement de variable", "formes": ["changements de variable"] },
+    { "mot": "arctan" }
   ]
 }

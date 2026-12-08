@@ -29,6 +29,7 @@ import { limitesEtAsymptotes } from './chapters/5e-6h/limites-et-asymptotes'
 import { continuite } from './chapters/5e-6h/continuite'
 import { deriveesEtApplications } from './chapters/5e-6h/derivees-et-applications'
 import { statistiqueADeuxVariables } from './chapters/5e-6h/statistique-a-deux-variables'
+import { equationsInequationsTrigonometriques } from './chapters/5e-6h/equations-inequations-trigonometriques'
 
 export interface LevelEntry {
   slug: string
@@ -43,7 +44,7 @@ export interface LevelEntry {
 export const LEVELS: LevelEntry[] = [
   { slug: '4e', label: '4e', chapters: [fonctionSecondDegre, equationsInequationsSecondDegre, caracteristiquesFonctionsReference, statistiqueDescriptive, cercleTrigonometriqueTriangles, calculVectoriel, geometrieAnalytiquePlane, geometrieDansEspace] },
   { slug: '5e-4h', label: '5e (4h)', chapters: [fonctionsComposees, trigonometrie, suites, limitesAsymptotes, deriveesApplications, statistiqueDeuxVariables] },
-  { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, limitesEtAsymptotes, continuite, deriveesEtApplications, statistiqueADeuxVariables] },
+  { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, limitesEtAsymptotes, continuite, deriveesEtApplications, statistiqueADeuxVariables, equationsInequationsTrigonometriques] },
   { slug: '6e-6h', label: '6e (6h)', chapters: [fonctionsReciproquesCyclometriques, fonctionsExponentielles, fonctionsLogarithmes, primitivesIntegrales, nombresComplexes, probabilites, analyseCombinatoire, variablesAleatoires, lieuxGeometriques, coniques] },
 ]
 
