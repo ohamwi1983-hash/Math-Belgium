@@ -3302,7 +3302,7 @@ export function EvaluationGeneratorPanel({
                                 autoComplete="off"
                                 className="admin-eval-points-input"
                                 value={totauxCompetence[p]}
-                                placeholder={p === 2 ? '12,5' : '5'}
+                                placeholder={nombreFrPanneau(pointsParProcessus[p - 1])}
                                 aria-describedby={`eval-total-p${p}-aide`}
                                 onChange={(e) => {
                                   const v = normaliserSigneMoins(e.target.value)
