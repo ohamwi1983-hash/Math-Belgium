@@ -187,7 +187,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   await page.locator('.carnet-panneau button', { hasText: 'Copier le texte' }).click()
   await page.waitForTimeout(500)
   verifier((await presse(page)) === copie1, 'fiche : « Copier le texte » = texte de l’annonce')
-  const prep = await page.locator('.carnet-panneau a', { hasText: 'Préparer l’évaluation' }).getAttribute('href')
+  const prep = await page.locator('.carnet-panneau a', { hasText: 'Préparer le document' }).getAttribute('href')
   verifier(/fonctions-exponentielles:problemes/.test(decodeURIComponent(prep ?? '')) && /fonctions-logarithmes:proprietes,equations/.test(decodeURIComponent(prep ?? '')), 'Préparer l’évaluation : les deux chapitres dans ?matiere=')
   await page.keyboard.press('Escape')
   await largeurOk(page, 'Ma semaine')

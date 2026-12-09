@@ -313,7 +313,9 @@ export function normaliserRecherche(texte: string): string {
  * titre complet et court), titre de l'évaluation d'origine d'une remédiation. */
 export function texteRecherche(plan: PlanResumable): string {
   const chapitres = chapitresDuPlan(plan.contenu).flatMap((c) => [c.numero !== null ? `ch ${c.numero} chapitre ${c.numero}` : '', c.titre, c.court])
-  return ` ${normaliserRecherche([plan.titre, TYPES[plan.type]?.singulier ?? '', niveauCourt(plan.contenu.levelSlug), ...chapitres, plan.contenu.remediation?.titreSource ?? ''].join(' '))} `
+  // Classe du carnet (rattachement, 09/12/2026) : « 4gb » trouve les documents de la 4Gb.
+  const classe = typeof plan.contenu.rattachement?.classeNom === 'string' ? plan.contenu.rattachement.classeNom : ''
+  return ` ${normaliserRecherche([plan.titre, TYPES[plan.type]?.singulier ?? '', niveauCourt(plan.contenu.levelSlug), ...chapitres, plan.contenu.remediation?.titreSource ?? '', classe].join(' '))} `
 }
 
 /** La recherche (normalisée) correspond-elle ? Expression entière au début d'un mot (« ch 6 » —

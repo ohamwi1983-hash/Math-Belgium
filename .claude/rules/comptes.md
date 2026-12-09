@@ -4,6 +4,8 @@ paths:
   - "src/lib/compte*"
   - "src/lib/coffre*"
   - "src/lib/questionsFigees*"
+  - "src/lib/documentConception*"
+  - "scripts/verif-panneau-eval/**"
   - "src/components/compte/**"
   - "src/routes/{Connexion,Inscription,Profil,Coffre,Admin,MotDePasse,Evaluation,Carnet,Exercice,ChapterExercice,Partage,Espace,Preparer}*"
   - "src/lib/espaceProfesseur.ts"
@@ -68,6 +70,10 @@ partagé) : `0019_questions_figees.sql` (section « Copie figée des questions �
 Annotations de projection PAR CLASSE gardées dans le compte, « Cours projetés » publiés sur la page de classe (lecture seule +
 PDF stocké) et toutes les séances de l'année sur la page de classe : `0020_annotations_projection.sql` (section « Annotations de
 projection par classe, cours projetés et séances de l'année (0020) » en fin de fichier).
+Document en cours du panneau (nom, classe, date, « Reprendre » / récents), document RATTACHÉ à une évaluation annoncée (clé
+`plans.contenu.rattachement`, sans migration), versions d'un document (10 au plus, « Revenir à cette version ») et version de
+rattrapage : `0021_versions_documents.sql` (section « Document en cours, rattachement au carnet et versions (0021) » en fin de
+fichier).
 
 ## Décisions de l'utilisateur
 
@@ -2888,3 +2894,84 @@ publiés ; 1 Go de Storage gratuit ≈ 900 cours pour tout le projet (« Retirer
 (le seau `projections` apparaît dans Storage). À vérifier contre le vrai projet : envoi des annotations et version, lecture sur un
 autre navigateur, publication (PDF dans `projections/<prof>/<classe>/…`, URL signée qui s'ouvre sur un téléphone sans compte),
 « Retirer » (fichier supprimé), et que les politiques de Storage acceptent `storage.foldername` (fonction de Supabase).
+
+## Document en cours, rattachement au carnet et versions (0021) — 09/12/2026
+
+Demande du professeur : la sauvegarde du panneau (`/evaluation`, `/exercice`) était « trop basique et peu intuitive ». Trois
+améliorations choisies (PAS l'enregistrement automatique) : (a) nom, classe et date en haut du panneau, repris dans Mes documents
+et le nom des fichiers ; (b) « Reprendre » / récents dans le panneau ; (c) document lié au carnet + versions. Le panneau lui-même
+(bloc « Document », « Tout effacer », total par compétence) : `.claude/rules/feuilles-evaluations.md`, « Panneau de conception :
+document en cours, « Tout effacer », total par compétence ». Vouvoiement partout ; AUCUNE donnée d'élève ; aucune clé secrète.
+
+**Stockage — ce qui réutilise `plans`, ce qui demande 0021** :
+- **Rattachement** (classe du carnet : id + nom ; évaluation annoncée : `evenements.id` ; rôle « rattrapage » + document d'origine)
+  : clé FACULTATIVE `plans.contenu.rattachement` (`PlanDocument.rattachement`, lecture tolérante
+  `lib/documentConception.ts::lireRattachement`) — AUCUNE migration : quelques dizaines d'octets, lus par la fiche du carnet avec
+  un filtre jsonb côté serveur (`documentConceptionDonnees.ts::documentsDeLEvenement` :
+  `.eq('contenu->rattachement->>evenementId', id)` — seules les lignes rattachées sont lues). Le nom de la classe est gardé à
+  côté de l'id pour l'affichage (classe renommée ou supprimée). JAMAIS partagé : `partages.ts::planSansCartouche` retire la clé
+  (le partage ne transmet « rien sur les classes ni le carnet ») et 0021 le garantit côté base.
+- **Versions** : table `plans_versions` (0021) — pas une liste dans `contenu` : la liste du coffre et du panneau lit `contenu` de
+  TOUS les enregistrements à chaque ouverture (dix versions la rendraient jusqu'à dix fois plus lourde) et le partage (0009) copie
+  `contenu` (l'historique partirait avec un lien).
+
+**Schéma 0021** (`supabase/migrations/0021_versions_documents.sql`, idempotent, à coller APRÈS 0020 ; ne dépend que de 0001,
+0009 facultative ; « Success. No rows returned ») :
+
+| Table | Colonnes | Règles |
+| --- | --- | --- |
+| `plans_versions` | `id`, `plan_id`, `proprietaire` (défaut `auth.uid()`), `numero` (1, 2, 3… par document), `enregistre_le`, `motif` (`enregistrement` / `creation` / `retour` / `rattrapage`), `titre` (1–200), `contenu` jsonb (objet ≤ 2 Mo) | FK composée `(plan_id, proprietaire) → plans (id, proprietaire)` ON DELETE CASCADE (`plans_id_proprietaire_uniq` ajoutée si absente) : document d'un autre → 23503 ; unique `(plan_id, numero)` ; déclencheurs SECURITY INVOKER `plans_versions_numeroter` (numéro et date posés par la base, verrou sur le plan) et `plans_versions_borner` (**10 versions au plus** : les plus anciennes partent) |
+
+Droits : `authenticated` `select`, `delete`, `insert (plan_id, motif, titre, contenu)` SEULEMENT (numéro, date, propriétaire →
+42501), pas d'`update` ; `anon` rien ; RLS « la sienne, compte actif » comme `plans` ; l'administrateur ne voit rien de plus.
+Partage : si `partages_plans` existe, déclencheur `partages_plans_sans_rattachement` (à CÔTÉ de celui de 0009, qui n'est pas
+modifié : recoller 0009 ne le retire pas) → `contenu - 'rattachement'`. `supprimer_mon_compte()` inchangé (cascade).
+
+**0021 pas appliquée** : `listerVersions` / `ajouterVersion` → `{ actif: false }` / `null` (PGRST205 / 42P01 / « schema cache »,
+`tableAbsente`) ; « Enregistrer » met quand même le document à jour et ajoute « Pour garder les versions de vos documents,
+appliquez la migration 0021… » (`MESSAGE_0021`) ; la section « Versions » de la fiche affiche ce même message. Rattachement,
+« Reprendre », récents, classe, rattrapage : marchent sans 0021.
+
+**Code** :
+- `lib/documentConception.ts` (PUR et léger, importé par le panneau, le coffre et la fiche du carnet) : `RattachementDocument`,
+  `lireRattachement`, `titreParDefaut`, `dateRelative` / `texteModifie` (« modifiée hier », « le 2 décembre »),
+  `typesDuPanneau`, `documentsRecents`, `parametresPreparation` / `lirePreparation` (paramètres de « Préparer le document »),
+  `libelleMotif`, `titreRattrapage`, `VERSIONS_MAX` = 10.
+- `lib/documentConceptionDonnees.ts` (client injecté) : `listerClassesConception` + `classesDeLAnnee` (classes du carnet ; 0002
+  absente → aucune), `listerVersions` (dates seules), `ajouterVersion`, `revenirAVersion` (le document reprend contenu et titre de
+  la version, une version « retour » est gardée, la copie figée 0019 — qui correspondait à l'autre version — est retirée : la fiche
+  propose « Figer les questions », mêmes graines donc mêmes exercices), `documentsDeLEvenement`, `MESSAGE_0021`.
+- `compteDonnees.ts::mettreAJourPlanCoffre` (update `type`, `titre`, `contenu` ; logo jamais stocké, comme à la création).
+- Panneau (`EvaluationGeneratorPanel`) : document ouvert `documentCourant` (`coffre` / `navigateur`), « Enregistrer » = mise à jour
+  + version (`creation` puis `enregistrement`), « Enregistrer comme nouveau document » ; paramètres du carnet lus avec `?matiere=`
+  puis retirés de l'adresse.
+- **Coffre** (`routes/CoffrePage.tsx`) : étiquettes de la fiche « Classe 4Gb », « Date du document : 14/12/2026 », « Lié à une
+  évaluation de Mes classes », « Version de rattrapage » ; recherche sur le nom de la classe (`coffreResume.ts::texteRecherche`) ;
+  section **« Versions »** (`components/compte/VersionsDocument.tsx`, après « Questions ») : « Version 3 · mercredi 9 décembre
+  2026 à 15 h 40 · enregistrement » (titre de la version s'il diffère), « la plus récente », « Revenir à cette version »
+  (confirmation DANS la fiche, focus sur Annuler, Échap), « 10 versions au plus… » ; bouton **« Faire une version de
+  rattrapage »** (copie au NOUVEAU tirage par le pipeline du panneau — `partageTirage.ts::nouveauTirage`, `import()` à la demande
+  — même structure, mêmes points, mêmes séries et options, nommée « … — rattrapage » et imprimée « … — rattrapage », rattachée à la
+  même classe / évaluation, rôle `rattrapage`, version `rattrapage` ; désactivé pour une remédiation ; ses questions se figent
+  depuis sa fiche) ; `?voir=questions` (lien « Imprimer » de la fiche du carnet) amène la section « Questions » à l'écran puis est
+  retiré de l'adresse.
+- **Fiche d'une évaluation annoncée** (`components/carnet/FicheEvaluation.tsx`) : « Préparer l'évaluation » devient **« Préparer
+  le document »** (lien `?matiere=` d'avant + `evenement`, `date`, `comp` — seulement si une ou deux compétences —, `nom`) ; ligne
+  **« Document »** (`useDocumentsRattaches`, lue à part : une panne ne bloque jamais la fiche) : « Interro 5e A — Suites · modifié
+  aujourd'hui — Ouvrir (`/evaluation?plan=`) / Imprimer (`/coffre?id=…&voir=questions`) », puis les rattrapages ; le bouton devient
+  « Préparer un autre document ». Supprimer l'évaluation ne supprime pas ses documents (« Ce qui reste » le disait déjà).
+- Faux client (`scripts/verif-espace/faux-supabase.js`) : table `plans_versions` (numéro, date, borne de 10, colonnes interdites,
+  23503, cascade), option `sans0021`, filtre jsonb `->` / `->>` dans `eq`, `rattachement` retiré à l'insertion d'un partage.
+
+**Vérifications** :
+- SQL (Postgres 16 local, faux schémas `auth` / `storage`, 0001 → 0021, 0021 ×3, 0001 / 0009 / 0019 relancés après) : 20 vérifications (dossier de travail `sql0021/` : 12 enregistrements → 10 versions gardées, numéros 3 → 12 et date posés par la base, propriétaire par défaut, numéro / date choisis par le client 42501, update 42501, plan d'un autre 23503, titre vide / contenu non objet / motif inconnu 23514, B ne lit ni ne supprime les versions de A, filtre jsonb `contenu->'rattachement'->>'evenementId'`, partage : `rattachement` retiré par la base, `anon` 42501, compte désactivé : rien, cascade du plan ; droits relus : `SELECT, DELETE` + `INSERT (contenu, motif, plan_id, titre)` ; les deux déclencheurs de `partages_plans` présents après avoir recollé 0009).
+- Tests purs : `node scripts/verif-panneau-eval/lancer.mjs` (73, voir `feuilles-evaluations.md`).
+- Playwright `scripts/verif-panneau-eval/verif-panneau.mjs` (build `NODE_ENV=development vite build --mode test`, faux client,
+  1 280 px et iPhone 13, clair et sombre) : 111 vérifications — nom proposé « Évaluation 6e B — … » (classe du carnet, classes de l'année seulement), sans classe = titre d'avant, date ; « Tout effacer » (confirmation dans le panneau, focus « Garder », Échap, effacé, nom et classe gardés, « Annuler » rend la sélection) ; total par compétence 20 puis 12,5 (exact, autres compétences intactes, total général qui suit, message), compétence sans question, saisie illisible, total général ensuite (30, proportions) ; Générer, Enregistrer (version 1, rattaché à la 6e B, titre imprimé = nom), « Enregistrer les modifications » (même document, version 2), « Enregistrer comme nouveau document » ; rechargement → « Reprendre : … (modifiée aujourd'hui) », « Récents (2) », repris (nom, classe, mêmes codes d'exercices et mêmes points) ; « Nouveau document » + Annuler ; fiche du carnet → « Préparer le document » (lien : évaluation, date, nom, classe) → panneau prérempli « Interro 5e A — Suites », 5e A, 3/12, exercices de l'annonce → enregistré rattaché → fiche « Document : … Ouvrir / Imprimer » (liens), « Préparer un autre document » ; version 2 (nom changé) → coffre (étiquettes classe / date / lien), « Versions » (2) → revenir à la version 1 (titre et exercices revenus, version « retour », 3 versions) → « Faire une version de rattrapage » (même structure et mêmes points, autre tirage, rattachée, « … — rattrapage ») → fiche : document puis rattrapage ; partage sans `rattachement` ; ancien document (sans clé) relu : nom = titre du coffre, aucune classe, mêmes codes, enregistré sans clé ajoutée, exercices et lignes identiques ; sans 0021 : enregistré + message, « Versions » : message ; téléphone (sombre) : cibles ≥ 44 px (bloc document, panier, fiche), `scrollWidth` = largeur ; 0 erreur console, aucune fenêtre `prompt`. Captures relues : `scratchpad/panneau-eval/`.
+- Suites relancées : `verif-questions-figees.mjs` (71 ; nom saisi dans le bloc au lieu de la fenêtre), `verif.mjs` (382 ; « Préparer le document »), `verif-compteur.mjs` (181), `verif-page-classe.mjs` (306), `scripts/verif-series/lancer.mjs` (993) — 0 échec.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0021_versions_documents.sql` → Run → « Success. No rows returned » ;
+recharger `/evaluation` → Générer → « Enregistrer dans mes documents » → changer un réglage → Générer → « Enregistrer les
+modifications » → Mes documents → section « Versions » (2 versions) → « Revenir à cette version ». À vérifier contre le vrai
+projet : numéro et date posés par la base, borne de 10, filtre jsonb de la fiche du carnet (`contenu->rattachement->>evenementId`),
+partage sans `rattachement`.

@@ -1818,6 +1818,10 @@ function grilleExamenHtml(entete: EnteteEvaluation, examen: ExamenDocument, item
   const parties = partiesDuDocument(examen, items);
   const total = parties.reduce((t, p) => t + totalPartie(p), 0);
   const resume = `${parties.map((p) => `${p.romain} ${echapperHtml(p.titreCourt)} : ${nombreFr(totalPartie(p))}`).join(" · ")} · <b>Total ${nombreFr(total)}</b>`;
+  // Examen « par chapitre » : les parties ne disent pas les compétences — leur total en plus (09/12/2026, « total par
+  // compétence »), seulement s'il y en a au moins deux. « Par processus » : les parties SONT les compétences.
+  const competences = totauxParProcessus(items);
+  const resumeComplet = examen.organisation === "chapitre" && competences.length > 1 ? `${resume}<br>${competences.map((t) => `${nomProcessusHtml(t.processus, NOM_PROCESSUS_EXAMEN[t.processus])} ${nombreFr(t.total)}`).join(" · ")}` : resume;
   const blocs = parties
     .map((partie) => {
       const qs = partie.questions
@@ -1835,7 +1839,7 @@ function grilleExamenHtml(entete: EnteteEvaluation, examen: ExamenDocument, item
     entete.serieLettre,
     parties.map((p) => ({ titre: `Partie ${p.romain} · ${p.titre}`, points: totalPartie(p), questions: p.questions.map(({ element, numero }) => ({ item: element, numero })) })),
   );
-  return `<div class="grille"><div class="tete-grille${classeLogo(entete)}">${logoHtml(entete)}<div><span class="surtitre">Document professeur · Examen · Série <strong>${echapperHtml(entete.serieLettre)}</strong></span><h1>Grille de correction — ${echapperHtml(titreExamen(entete))}</h1></div><span class="sans" style="font-size:8.5pt;color:#4a4f58">${resume}</span></div>${reponses}${blocs}
+  return `<div class="grille"><div class="tete-grille${classeLogo(entete)}">${logoHtml(entete)}<div><span class="surtitre">Document professeur · Examen · Série <strong>${echapperHtml(entete.serieLettre)}</strong></span><h1>Grille de correction — ${echapperHtml(titreExamen(entete))}</h1></div><span class="sans" style="font-size:8.5pt;color:#4a4f58">${resumeComplet}</span></div>${reponses}${blocs}
 <div class="regle"><span class="sans">RÈGLE</span><span>Une erreur n'est pénalisée qu'une fois : si une valeur fausse est réutilisée correctement dans la suite, la suite rapporte ses points.</span></div>
 <div class="pied"><span>${echapperHtml(examenDeSession(examen.session))} · ${echapperHtml(dateEnToutesLettres(entete.date))}</span><span>Ne pas distribuer aux élèves</span></div></div>`;
 }

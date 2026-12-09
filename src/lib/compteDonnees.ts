@@ -229,6 +229,12 @@ export async function enregistrerPlanCoffre(c: SupabaseClient, titre: string, pl
   return verifier(await c.from('plans').insert({ type: typeDuPlan(plan), titre: titre.trim(), contenu: planSansLogo(plan) }).select('id, type, titre, contenu, cree_le, modifie_le').single()) as PlanCoffre
 }
 
+/** Met à jour un document du coffre (même enregistrement : « Enregistrer » sur un document déjà ouvert, retour à une
+ * version). Logo jamais stocké, comme à la création. */
+export async function mettreAJourPlanCoffre(c: SupabaseClient, id: string, titre: string, plan: PlanDocument): Promise<PlanCoffre> {
+  return verifier(await c.from('plans').update({ type: typeDuPlan(plan), titre: titre.trim().slice(0, 200), contenu: planSansLogo(plan) }).eq('id', id).select('id, type, titre, contenu, cree_le, modifie_le').single()) as PlanCoffre
+}
+
 export async function lirePlanCoffre(c: SupabaseClient, id: string): Promise<PlanCoffre | null> {
   return verifier(await c.from('plans').select('id, type, titre, contenu, cree_le, modifie_le').eq('id', id).maybeSingle()) as PlanCoffre | null
 }

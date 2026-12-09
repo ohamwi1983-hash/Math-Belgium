@@ -252,3 +252,12 @@
   /* Pastilles de la fiche : retour à la ligne plutôt que le défilement des filtres de la liste. */
   .coffre-figees-choix { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 0; }
 }
+
+/* Versions d'un document (0021, 09/12/2026) : une ligne par version, « Revenir à cette version ». */
+.coffre-versions-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.coffre-versions-liste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 0.88rem; }
+.coffre-versions-liste li.actif { background: var(--accent-soft); }
+.coffre-versions-texte { min-width: 0; overflow-wrap: anywhere; }
+.coffre-versions-motif { color: var(--ink-soft); }
+.coffre-versions-actuelle { font-size: 0.78rem; font-weight: 700; color: var(--good); text-transform: uppercase; letter-spacing: 0.05em; }
+.coffre-versions-liste .carnet-bouton { min-height: 44px; }

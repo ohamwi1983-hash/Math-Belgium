@@ -1,13 +1,16 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CartoucheEcole } from '../../entrainement/export/cartouche'
 import { estConnecteActif, useCompte } from '../../lib/compteContexte'
 import { chapitresDansMonOrdre, numeroRepere, surtitreChapitre, useOrdreChapitres } from '../../lib/ordreChapitres'
 import { ecolesAvecLogo, useLogosEcoles } from '../../lib/logoEcole'
-import { enregistrerPlanCoffre, importerPlansLocaux, lirePlanCoffre, listerPlans, supprimerPlanCoffre, type PlanCoffre } from '../../lib/compteDonnees'
+import { enregistrerPlanCoffre, importerPlansLocaux, lirePlanCoffre, listerPlans, mettreAJourPlanCoffre, supprimerPlanCoffre, type PlanCoffre } from '../../lib/compteDonnees'
 import { enregistrerFigees, MESSAGE_0019 } from '../../lib/coffreFigees'
 import { figerDocumentsGeneres } from '../../lib/questionsFigeesDocuments'
-import { cartoucheDepuisCompte, ecoleParDefaut, messageErreur, plansLocauxAImporter } from '../../lib/compteValidation'
+import { cartoucheDepuisCompte, ecoleParDefaut, messageErreur, plansLocauxAImporter, typeDuPlan } from '../../lib/compteValidation'
+import { ajusterUnites, messageAjustement as texteAjustement, type UnitePoints } from '../../lib/ajusterPoints'
+import { documentsRecents, lirePreparation, lireRattachement, texteModifie, titreParDefaut, typesDuPanneau, type GenreDocument, type RattachementDocument } from '../../lib/documentConception'
+import { ajouterVersion, classesDeLAnnee, listerClassesConception, MESSAGE_0021, type ClasseConception } from '../../lib/documentConceptionDonnees'
 import { LEVELS } from '../../content/chaptersIndex'
 import type { ChapterContent } from '../../content/types'
 import { declencherTelechargement } from '../../entrainement/export/telechargerBlob'
@@ -63,7 +66,6 @@ import {
   lireHeure,
   lireTotal,
   mettreAEchelle,
-  mettreAEchelleParGroupes,
   partiesExamen,
   sessionParDefaut,
   titreCourtChapitre,
@@ -244,6 +246,41 @@ function Stepper({
   )
 }
 
+/** Confirmation DANS le panneau (« Tout effacer », « Nouveau document ») : focus sur « Garder », Échap = garder. */
+function ConfirmationRemise({ titre, texte, oui, onOui, onNon }: { titre: string; texte: string; oui: string; onOui: () => void; onNon: () => void }) {
+  const garder = useRef<HTMLButtonElement>(null)
+  const id = useId()
+  useEffect(() => garder.current?.focus(), [])
+  return (
+    <div
+      className="conc-confirmer"
+      role="alertdialog"
+      aria-labelledby={`${id}-t`}
+      aria-describedby={`${id}-d`}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          e.stopPropagation()
+          onNon()
+        }
+      }}
+    >
+      <p id={`${id}-t`} className="conc-confirmer-titre">
+        {titre}
+      </p>
+      <p id={`${id}-d`}>{texte}</p>
+      <div className="conc-confirmer-boutons">
+        <button type="button" className="conc-bouton conc-bouton-danger" onClick={onOui}>
+          {oui}
+        </button>
+        <button type="button" className="conc-bouton" ref={garder} onClick={onNon}>
+          Garder
+        </button>
+      </div>
+    </div>
+  )
+}
+
 /** `mode==='exercice'` : page `/exercice` (publique, accessible aux élèves) — feuille d'exercices
  * sans numéro, calculatrice, ni séries anti-triche (voir `EnTeteEvaluation.mode`). `'evaluation'`
  * (défaut) = page `/admin` historique.
@@ -276,7 +313,25 @@ export function EvaluationGeneratorPanel({
    * voir `EVALUATION_BASE_URL_PAR_LEVELSLUG`) : coché via `.admin-eval-chapitre-chip`, jamais un
    * `<select>` simple dès que `!verrouille`. En mode `verrouille`, reste figé à `[verrouille.chapitreSlug]`. */
   const [chapitresSlugs, setChapitresSlugs] = useState<string[]>(verrouille ? [verrouille.chapitreSlug] : [CHAPITRE_FONCTIONNEL_SLUG])
+  /** Nom du document (en haut du panneau, 09/12/2026) : tant que le professeur ne l'a pas changé (`titreModifie`
+   * faux), le nom PROPOSÉ (`titreParDefaut` : « Évaluation 4Gb — Fonction du second degré ») suit la classe et les
+   * chapitres ; imprimé en titre des copies, repris dans Mes documents et le nom des fichiers. */
   const [titre, setTitre] = useState('')
+  const [titreModifie, setTitreModifie] = useState(false)
+  /** Classe du carnet (professeur connecté) et évaluation annoncée à laquelle le document est rattaché (fiche du
+   * carnet → « Préparer le document »). `classeNomGarde` : nom lu dans un document rouvert (classe renommée ou
+   * supprimée depuis, ou carnet pas encore lu). `nomCarnet` : nom de l'évaluation annoncée (« Interro »…). */
+  const [classeId, setClasseId] = useState<string | null>(null)
+  const [classeNomGarde, setClasseNomGarde] = useState<string | null>(null)
+  const [evenementId, setEvenementId] = useState<string | null>(null)
+  const [nomCarnet, setNomCarnet] = useState<string | null>(null)
+  /** Document ouvert (coffre ou navigateur) : « Enregistrer » le met à jour (et garde une version, 0021). */
+  const [documentCourant, setDocumentCourant] = useState<{ id: string; lieu: 'coffre' | 'navigateur'; titre: string; modifie: string; rattachement: RattachementDocument | null } | null>(null)
+  /** « Tout effacer » / « Nouveau document » : confirmation DANS le panneau, puis « Annuler » qui rend l'état d'avant. */
+  const [confirmerRemise, setConfirmerRemise] = useState<'selection' | 'nouveau' | null>(null)
+  const [annulable, setAnnulable] = useState<{ texte: string; ou: 'panier' | 'document'; restaurer: () => void } | null>(null)
+  const [recentsOuverts, setRecentsOuverts] = useState(false)
+  const [classes, setClasses] = useState<ClasseConception[] | null>(null)
   const [heuresSemaine, setHeuresSemaine] = useState(heuresSemaineDefaut(niveauHeuresVerrouille?.niveau ?? '6e', niveauHeuresVerrouille?.heures ?? '6H'))
   const [calculatrice, setCalculatrice] = useState<'interdite' | 'autorisee'>('interdite')
   const [nombreSeries, setNombreSeries] = useState(1)
@@ -760,41 +815,31 @@ export function EvaluationGeneratorPanel({
   }
 
   const [totalVoulu, setTotalVoulu] = useState('')
-  const [messageAjustement, setMessageAjustement] = useState<{ texte: string; erreur: boolean } | null>(null)
+  /** Totaux saisis PAR COMPÉTENCE (texte tel que tapé, 09/12/2026) — « Ajuster » de chaque compétence. */
+  const [totauxCompetence, setTotauxCompetence] = useState<Record<Processus, string>>({ 1: '', 2: '', 3: '' })
+  /** Dernier message d'ajustement ; `processus` : celui d'une compétence (affiché sous sa rangée). */
+  const [messageAjustement, setMessageAjustement] = useState<{ texte: string; erreur: boolean; processus?: Processus } | null>(null)
 
-  /** « Ajuster au total » : les questions NON verrouillées sont mises à l'échelle proportionnellement
-   * (demi-points, jamais 0 pt, somme exacte — `mettreAEchelleParGroupes`, généralisation de
-   * `mettreAEchelle` de l'examen) pour que le total des points vaille le total saisi. */
-  function ajusterAuTotal() {
-    const lecture = lireTotal(normaliserSigneMoins(totalVoulu))
+  /** Unités de points sous la forme lue par `lib/ajusterPoints.ts` (même ordre que `unitesDePoints`). */
+  const unitesPures = (unites: ReturnType<typeof unitesDePoints>): UnitePoints[] => unites.map((u) => ({ processus: u.ligne.processus, points: u.points, nombre: u.nombre, verrouille: u.verrouille }))
+
+  /** « Ajuster au total » — général (`processus` absent) ou d'UNE compétence : les questions NON verrouillées de la
+   * portée sont mises à l'échelle (demi-points, jamais 0 pt, somme exacte — `lib/ajusterPoints.ts::ajusterUnites`,
+   * mêmes règles que `mettreAEchelle` de l'examen) pour que leur total vaille la saisie. Le général garde les
+   * proportions entre compétences ; celui d'une compétence ne touche qu'elle (le total général suit). */
+  function ajusterAuTotal(processus?: Processus) {
+    const lecture = lireTotal(normaliserSigneMoins(processus ? totauxCompetence[processus] : totalVoulu))
     if (lecture.etat !== 'ok') {
-      setMessageAjustement({ texte: lecture.etat === 'vide' ? 'Écrivez le total voulu, par exemple 20 ou 40.' : lecture.message, erreur: true })
+      setMessageAjustement({ texte: lecture.etat === 'vide' ? 'Écrivez le total voulu, par exemple 20 ou 12,5.' : lecture.message, erreur: true, processus })
       return
     }
     const unites = unitesDePoints()
-    const libres = unites.filter((u) => !u.verrouille)
-    const fixe = unites.filter((u) => u.verrouille).reduce((t, u) => t + u.points * u.nombre, 0)
-    if (libres.length === 0) {
-      setMessageAjustement({ texte: unites.length === 0 ? 'Choisissez d’abord des questions.' : 'Toutes les questions sont verrouillées : déverrouillez-en (cadenas) pour les ajuster.', erreur: true })
-      return
-    }
-    const cible = lecture.valeur - fixe
-    const questionsLibres = libres.reduce((t, u) => t + u.nombre, 0)
-    const res = cible >= questionsLibres * 0.5 ? mettreAEchelleParGroupes(libres.map((u) => u.points), libres.map((u) => u.nombre), cible) : null
-    if (!res) {
-      const minimum = fixe + questionsLibres * 0.5
-      setMessageAjustement({
-        texte:
-          cible < questionsLibres * 0.5
-            ? `Total trop petit : ${nombreFrPanneau(minimum)} pts au moins (${questionsLibres} question${questionsLibres > 1 ? 's' : ''} non verrouillée${questionsLibres > 1 ? 's' : ''} à 0,5 pt${fixe > 0 ? `, plus ${nombreFrPanneau(fixe)} pts verrouillés` : ''}).`
-            : `Somme exacte impossible avec ces nombres de questions (une même variante ou un même vrai/faux vaut le même nombre de points pour chacune de ses questions) : essayez ${nombreFrPanneau(lecture.valeur + 0.5)} ou ${nombreFrPanneau(lecture.valeur - 0.5)}.`,
-        erreur: true,
-      })
-      return
-    }
+    const r = ajusterUnites(unitesPures(unites), lecture.valeur, processus)
+    setMessageAjustement({ texte: texteAjustement(r, lecture.valeur, processus), erreur: !r.ok, processus })
+    if (!r.ok) return
     setLignes((prev) =>
       prev.map((l) => {
-        const siennes = libres.map((u, k) => ({ u, p: res[k] })).filter(({ u }) => memeIdentite(u.ligne, l))
+        const siennes = unites.map((u, k) => ({ u, p: r.points[k] })).filter((x): x is { u: (typeof unites)[number]; p: number } => x.p !== null && memeIdentite(x.u.ligne, l))
         if (siennes.length === 0) return l
         let n: LigneSelection = { ...l, modePoints: { ...l.modePoints } }
         for (const { u, p } of siennes) {
@@ -808,7 +853,6 @@ export function EvaluationGeneratorPanel({
     )
     setUrlGeneree(null)
     setGenereLocalementCompte(null)
-    setMessageAjustement({ texte: `Points ajustés : total ${nombreFrPanneau(lecture.valeur)} pts${fixe > 0 ? ` (dont ${nombreFrPanneau(fixe)} pts verrouillés, inchangés)` : ''}.`, erreur: false })
   }
 
   /** Durée indicative d'une ligne, en minutes — exercice : durée par exercice de la grille commune,
@@ -902,6 +946,13 @@ export function EvaluationGeneratorPanel({
   const lectureDuree = lireDuree(dureeExamen)
   const apercuHoraire = horaireExamen(heureDepart, dureeExamen)
   const sessionDefaut = sessionParDefaut(date)
+  const genreDocument: GenreDocument = estExercice ? 'exercice' : estExamen ? 'examen' : 'evaluation'
+  const classeChoisie = classeId ? (classes?.find((c) => c.id === classeId) ?? null) : null
+  const classeNom = classeChoisie?.nom ?? (classeId ? classeNomGarde : null)
+  /** Nom proposé d'office ; sans classe : exactement le titre d'avant (documents identiques). */
+  const titreAuto = titreParDefaut({ genre: genreDocument, nom: estExamen ? null : nomCarnet, classe: classeNom, chapitres: chapitres.map((c) => c.title), session: session.trim() || sessionDefaut })
+  const titreAffiche = titreModifie ? titre : titreAuto
+  const titreEffectif = (titreModifie && titre.trim()) || titreAuto
 
   /** Bouton « Aller au réglage » des variantes exclues par la calculatrice (« demande une calculatrice »
    * en interdite, « se fait sans calculatrice » en autorisée) : fait défiler jusqu'au sélecteur
@@ -920,8 +971,9 @@ export function EvaluationGeneratorPanel({
     window.setTimeout(() => setCalculatriceSurlignee(false), 2600)
   }
 
+  /** Nom des fichiers : le nom du document (en haut du panneau) ; une remédiation garde le sien. */
   function nomBase(plan: PlanDocument): string {
-    return slugFichier(plan.entete.titre)
+    return slugFichier(plan.remediation ? plan.entete.titre : titreEffectif || plan.entete.titre)
   }
 
   function nomFichier(plan: PlanDocument, doc: DocumentGenere): string {
@@ -1032,8 +1084,21 @@ export function EvaluationGeneratorPanel({
     requestAnimationFrame(() => blocDocuments.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 
-  /** Recharge un plan enregistré : la sélection du panneau ET les graines (mêmes exercices). */
-  function chargerPlan(plan: PlanDocument) {
+  /** Recharge un plan enregistré : la sélection du panneau ET les graines (mêmes exercices). `doc` : document du coffre
+   * ou du navigateur ainsi ouvert — « Enregistrer » le mettra à jour ; son nom, sa classe et son évaluation du carnet
+   * (`rattachement`) reviennent en haut du panneau. Sans `doc` (import JSON) : nouveau document, nom = titre du plan. */
+  function chargerPlan(plan: PlanDocument, doc?: { id: string; lieu: 'coffre' | 'navigateur'; titre: string; modifie: string }) {
+    const rattachement = lireRattachement(plan.rattachement)
+    setDocumentCourant(doc ? { ...doc, rattachement } : null)
+    setTitre(doc?.titre ?? plan.entete.titre)
+    setTitreModifie(true)
+    setClasseId(connecte ? (rattachement?.classeId ?? null) : null)
+    setClasseNomGarde(rattachement?.classeNom ?? null)
+    setEvenementId(connecte ? (rattachement?.evenementId ?? null) : null)
+    setNomCarnet(null)
+    setAnnulable(null)
+    setConfirmerRemise(null)
+    setRecentsOuverts(false)
     // Connecté : l'école enregistrée dans le plan est resélectionnée si elle est toujours dans le profil.
     let cartoucheCharge: CartoucheEcole | undefined
     if (connecte) {
@@ -1098,7 +1163,6 @@ export function EvaluationGeneratorPanel({
         : null,
     )
     setLignes([...base.map((b) => lignesPlan.find((l) => memeLigne(l, b)) ?? b), ...lignesPlan.filter((l) => !base.some((b) => memeLigne(l, b)))].map(verrouillee))
-    setTitre(plan.entete.titre)
     setDate(plan.entete.date)
     if (plan.entete.numero !== undefined) setNumero(plan.entete.numero)
     setHeuresSemaine(plan.entete.heuresSemaine)
@@ -1124,6 +1188,17 @@ export function EvaluationGeneratorPanel({
 
   // Coffre du compte : chargé dès la connexion.
   const clientCoffre = connecte ? compte.client : null
+  // Classes du carnet (liste « Classe » en haut du panneau) : lues une fois connecté ; carnet absent → aucune.
+  useEffect(() => {
+    if (!clientCoffre) return
+    let annule = false
+    listerClassesConception(clientCoffre)
+      .then((r) => !annule && setClasses(r.actif ? r.classes : []))
+      .catch(() => !annule && setClasses([]))
+    return () => {
+      annule = true
+    }
+  }, [clientCoffre])
   useEffect(() => {
     if (!clientCoffre) return
     let annule = false
@@ -1147,7 +1222,7 @@ export function EvaluationGeneratorPanel({
           setErreur('Enregistrement introuvable dans vos documents.')
           return
         }
-        chargerPlan(p.contenu)
+        chargerPlan(p.contenu, { id: p.id, lieu: 'coffre', titre: p.titre, modifie: p.modifie_le })
         setMessage(`« ${p.titre} » chargé depuis votre coffre.`)
         const suivant = new URLSearchParams(params)
         suivant.delete('plan')
@@ -1182,7 +1257,9 @@ export function EvaluationGeneratorPanel({
     const classe = (suivant.get('classe') ?? '').trim().slice(0, 40)
     const cid = suivant.get('cid') ?? ''
     if (/^[0-9a-f-]{36}$/i.test(cid)) setClasseCarnetId(cid)
-    ;['matiere', 'depuis', 'classe', 'cid'].forEach((k) => suivant.delete(k))
+    // « Préparer le document » (fiche d'une évaluation annoncée) : évaluation, date, compétences, nom (09/12/2026).
+    const preparation = lirePreparation((k) => suivant.get(k))
+    ;['matiere', 'depuis', 'classe', 'cid', 'evenement', 'date', 'comp', 'nom'].forEach((k) => suivant.delete(k))
     setParams(suivant, { replace: true })
     if (!m || !nh || chapitresCarnet.length === 0) {
       setErreur('Matière vue illisible : choisissez les chapitres à la main.')
@@ -1222,6 +1299,17 @@ export function EvaluationGeneratorPanel({
     setFiltreProcessus('tout')
     setUrlGeneree(null)
     setGenereLocalementCompte(null)
+    // Document NOUVEAU, nom proposé d'office ; classe du carnet (et, depuis une fiche, évaluation rattachée).
+    setDocumentCourant(null)
+    setTitreModifie(false)
+    if (/^[0-9a-f-]{36}$/i.test(cid)) {
+      setClasseId(cid)
+      setClasseNomGarde(classe || null)
+    }
+    if (preparation.date) setDate(preparation.date)
+    setEvenementId(preparation.evenementId)
+    setNomCarnet(preparation.nom)
+    if (preparation.competences) setReglageCompetences({ cochees: preparation.competences, parts: null })
     const sections = m.chapitres.reduce((t, c) => t + c.sections.length, 0)
     setBandeauCarnet(
       `Matière vue${classe ? ` en ${classe}` : ''}${depuis ? ` depuis le ${depuis}` : ''} : ${sections} point${sections > 1 ? 's' : ''}, ` +
@@ -1261,6 +1349,7 @@ export function EvaluationGeneratorPanel({
   }
 
   async function supprimerEnregistrement(id: string) {
+    if (documentCourant?.id === id) setDocumentCourant(null)
     if (!connecte) {
       setEnregistrees(supprimerPlanEnregistre(id))
       return
@@ -1273,20 +1362,45 @@ export function EvaluationGeneratorPanel({
     }
   }
 
-  function enregistrerPlanCourant() {
+  /** Rattachement écrit dans le plan enregistré (professeur connecté) : classe, évaluation annoncée, et le rôle
+   * « rattrapage » d'un document rouvert qui en était un. Rien → la clé est absente (plan comme avant). */
+  function rattachementCourant(): RattachementDocument | null {
+    if (!connecte) return null
+    const r: RattachementDocument = {}
+    if (classeId) {
+      r.classeId = classeId
+      if (classeNom) r.classeNom = classeNom
+    }
+    if (evenementId) r.evenementId = evenementId
+    const ancien = documentCourant?.rattachement
+    if (ancien?.role === 'rattrapage') {
+      r.role = 'rattrapage'
+      if (ancien.rattrapageDe) r.rattrapageDe = ancien.rattrapageDe
+    }
+    return Object.keys(r).length > 0 ? r : null
+  }
+
+  /** « Enregistrer » (09/12/2026) : sans fenêtre de saisie — le NOM est celui du haut du panneau. Document déjà ouvert
+   * (coffre, navigateur) : il est MIS À JOUR ; sinon (ou `commeNouveau`) : nouveau document. Connecté : chaque
+   * enregistrement garde une version (0021, 10 au plus) et la copie figée des questions (0019). */
+  function enregistrerPlanCourant(commeNouveau = false) {
     if (!planCourant) return
-    const nom = window.prompt('Nom de cet enregistrement :', planCourant.entete.titre)
-    if (!nom) return
+    const nom = titreEffectif.trim().slice(0, 200)
+    const { rattachement: _ancien, ...sansRattachement } = planCourant
+    void _ancien
+    const ratt = rattachementCourant()
+    const plan: PlanDocument = ratt ? { ...sansRattachement, rattachement: ratt } : sansRattachement
+    const cible = commeNouveau ? null : documentCourant
     if (connecte) {
       const client = compte.client
-      const plan = planCourant
       // « Copie figée des questions » (02/12/2026) : le texte exact des documents du panneau (ceux qu'on
       // imprime, `documents` va toujours avec `planCourant`) est préparé AVANT l'enregistrement du plan,
       // puis gardé à côté (table 0019). Une panne ici n'empêche jamais d'enregistrer le plan.
       const docs = documents
       void (async () => {
         const figees = docs.length > 0 ? await figerDocumentsGeneres(docs).catch(() => null) : null
-        const enregistre = await enregistrerPlanCoffre(client, nom, plan)
+        const enregistre = cible?.lieu === 'coffre' ? await mettreAJourPlanCoffre(client, cible.id, nom, plan) : await enregistrerPlanCoffre(client, nom, plan)
+        const version = await ajouterVersion(client, enregistre.id, nom, plan, cible?.lieu === 'coffre' ? 'enregistrement' : 'creation').catch(() => undefined)
         let suite: string
         if (!figees) suite = ' Les questions n’ont pas pu être figées : vous pourrez le faire depuis la fiche du document (« Figer les questions »).'
         else if (!figees.ok) suite = ' Documents trop volumineux pour en garder une copie : les réglages et les exercices (mêmes graines) suffisent à les retrouver.'
@@ -1299,17 +1413,101 @@ export function EvaluationGeneratorPanel({
                 ? ' Les questions n’ont pas pu être figées : vous pourrez le faire depuis la fiche du document (« Figer les questions »).'
                 : ' Questions comprises : vous pouvez les voir et les imprimer depuis Mes documents.'
         }
+        if (version === null) suite += ` ${MESSAGE_0021}`
         setCoffre(await listerPlans(client))
-        setMessage(`« ${nom} » enregistré dans vos documents.${suite}`)
+        setDocumentCourant({ id: enregistre.id, lieu: 'coffre', titre: enregistre.titre, modifie: enregistre.modifie_le, rattachement: ratt })
+        setTitre(enregistre.titre)
+        setTitreModifie(true)
+        setMessage(`« ${nom} » ${cible?.lieu === 'coffre' ? 'mis à jour' : 'enregistré'} dans vos documents${version ? ` (version ${version.numero})` : ''}.${suite}`)
       })().catch((e) => setErreur(messageErreur(e)))
       return
     }
     try {
-      setEnregistrees(enregistrerPlan(nom, planCourant))
-      setMessage(`« ${nom} » enregistré dans ce navigateur.`)
+      const liste = enregistrerPlan(nom, plan, cible?.lieu === 'navigateur' ? cible.id : undefined)
+      setEnregistrees(liste)
+      const entree = liste[0]
+      setDocumentCourant({ id: entree.id, lieu: 'navigateur', titre: nom, modifie: entree.enregistreLe, rattachement: null })
+      setTitre(nom)
+      setTitreModifie(true)
+      setMessage(`« ${nom} » ${cible?.lieu === 'navigateur' ? 'mis à jour' : 'enregistré'} dans ce navigateur.`)
     } catch (e) {
       setErreur((e as Error).message)
     }
+  }
+
+  /** Remet la sélection à zéro (« Tout effacer ») — ni la mise en page, ni le cartouche, ni le document ouvert. */
+  function effacerSelection(): LigneSelection[] {
+    const avant = lignes
+    setLignes(lignesInitiales(chapitres))
+    setComposition(null)
+    setMessageAjustement(null)
+    setTotalVoulu('')
+    setTotauxCompetence({ 1: '', 2: '', 3: '' })
+    setUrlGeneree(null)
+    setGenereLocalementCompte(null)
+    return avant
+  }
+
+  /** Confirmation de « Tout effacer » / « Nouveau document » ; un « Annuler » rend l'état d'avant. */
+  function confirmerRemiseAZero(quoi: 'selection' | 'nouveau') {
+    const avant = {
+      lignes: effacerSelection(),
+      titre,
+      titreModifie,
+      classeId,
+      classeNomGarde,
+      evenementId,
+      nomCarnet,
+      documentCourant,
+      date,
+      planCourant,
+      documents,
+      genere: genereLocalementCompte,
+    }
+    if (quoi === 'nouveau') {
+      setDocumentCourant(null)
+      setTitre('')
+      setTitreModifie(false)
+      setClasseId(null)
+      setClasseNomGarde(null)
+      setEvenementId(null)
+      setNomCarnet(null)
+      setDate(aujourdhui())
+      setPlanCourant(null)
+      setDocuments([])
+      setMessage(null)
+      setAvisPlan(null)
+    }
+    setConfirmerRemise(null)
+    setAnnulable({
+      ou: quoi === 'nouveau' ? 'document' : 'panier',
+      texte: quoi === 'nouveau' ? 'Nouveau document : sélection, nom, classe et date remis à zéro (mise en page et école gardées).' : 'Sélection effacée : la mise en page, l’école et le nom du document sont gardés.',
+      restaurer: () => {
+        setLignes(avant.lignes)
+        if (quoi === 'nouveau') {
+          setTitre(avant.titre)
+          setTitreModifie(avant.titreModifie)
+          setClasseId(avant.classeId)
+          setClasseNomGarde(avant.classeNomGarde)
+          setEvenementId(avant.evenementId)
+          setNomCarnet(avant.nomCarnet)
+          setDocumentCourant(avant.documentCourant)
+          setDate(avant.date)
+          setPlanCourant(avant.planCourant)
+          setDocuments(avant.documents)
+          setGenereLocalementCompte(avant.genere)
+        }
+        setAnnulable(null)
+      },
+    })
+  }
+
+  /** Ouvre un document récent (coffre ou navigateur) dans le panneau. */
+  function ouvrirRecent(r: { id: string; lieu: 'coffre' | 'navigateur'; titre: string; modifie: string; plan: PlanDocument }) {
+    setMessage(null)
+    setErreur(null)
+    chargerPlan(r.plan, { id: r.id, lieu: r.lieu, titre: r.titre, modifie: r.modifie })
+    setMessage(`« ${r.titre} » rouvert : « Enregistrer » le mettra à jour.`)
   }
 
   function exporterPlanJson() {
@@ -1330,12 +1528,8 @@ export function EvaluationGeneratorPanel({
    * « Aperçu » ; `null` si aucune question n'est choisie. */
   function preparerGeneration(): { levelSlug: string; entete: EnTeteEvaluation; lignesPoints: LigneSelection[]; chapitresPayload: ChapitreAvecSections[]; items: ReturnType<typeof construireItemsPayload> } | null {
     if (chapitres.length === 0 || !levelSlug) return null
-    const titreFinal =
-      titre ||
-      (estExamen ? `Examen — ${session.trim() || sessionDefaut}` : '') ||
-      (chapitres.length === 1
-        ? `${estExercice ? "Feuille d'exercices" : 'Évaluation'} — ${chapitres[0].title}`
-        : `${estExercice ? "Feuille d'exercices" : 'Évaluation'} — ${chapitres.length} chapitres`)
+    // Nom du haut du panneau (proposé d'office : sans classe, exactement le titre d'avant).
+    const titreFinal = titreEffectif
     const niveauLabel = niveauEntry?.label ?? niveau
     // Points EFFECTIFS écrits dans les lignes (automatiques, verrouillés ou ajustés) ; feuille
     // d'exercices : sans points, lignes telles quelles (sans l'état propre au panneau).
@@ -2375,8 +2569,174 @@ export function EvaluationGeneratorPanel({
   }, [onResume, nomEcoleChoisie, libelleNiveau, nombreImprime, unite])
   const pct = (x: number, total: number) => (total > 0 ? Math.round((x / total) * 100) : 0)
 
+  /** « Reprendre » / récents (09/12/2026) : les 5 derniers documents du même type (coffre, ou ce navigateur sans
+   * compte) ; page d'un chapitre : seulement ceux de ce chapitre. */
+  const recentsPanneau = documentsRecents(
+    (connecte
+      ? (coffre ?? []).map((p) => ({ id: p.id, lieu: 'coffre' as const, type: p.type as string, titre: p.titre, modifie: p.modifie_le, plan: p.contenu }))
+      : enregistrees.map((e) => ({ id: e.id, lieu: 'navigateur' as const, type: typeDuPlan(e.plan) as string, titre: e.nom, modifie: e.enregistreLe, plan: e.plan }))
+    ).filter((r) => !verrouille || (r.plan.levelSlug === verrouille.levelSlug && (r.plan.chapitresSlugs ?? []).includes(verrouille.chapitreSlug))),
+    typesDuPanneau(mode),
+  ).map((r) => ({ ...r, genre: (r.type === 'examen' ? 'examen' : r.type === 'exercice' ? 'exercice' : 'evaluation') as GenreDocument, classe: lireRattachement(r.plan.rattachement)?.classeNom ?? null }))
+  /** Proposé à l'ouverture, tant que rien n'est commencé (ni sélection, ni document, ni lien du carnet). */
+  const reprendre = !documentCourant && totalNombre === 0 && !planCourant && !bandeauCarnet ? (recentsPanneau[0] ?? null) : null
+  /** Classes de l'année choisie (la classe d'un document rouvert reste proposée même d'une autre année). */
+  const optionsClasses = (() => {
+    const liste = classesDeLAnnee(classes ?? [], levelSlug)
+    if (classeId && !liste.some((c) => c.id === classeId)) {
+      const autre = classes?.find((c) => c.id === classeId)
+      return [...liste, autre ?? { id: classeId, nom: classeNomGarde ?? 'Classe retirée du carnet', niveau: null }]
+    }
+    return liste
+  })()
+
   return (
     <div className={`admin-eval conc${panneauMobile ? ' conc-panier-ouvert' : ''}`}>
+      {/* ---------- Document : reprendre / récents, nom, classe, date (09/12/2026) ---------- */}
+      <section className="conc-document" aria-labelledby="conc-document-titre">
+        <h2 id="conc-document-titre" className="sr-only">
+          Document
+        </h2>
+        <div className="conc-document-barre">
+          {documentCourant ? (
+            <p className="conc-document-etat" role="status">
+              <span className="conc-document-etiquette">Document ouvert</span> <b>{documentCourant.titre}</b>
+              <span className="conc-document-meta">
+                {' '}
+                · {documentCourant.lieu === 'coffre' ? 'dans Mes documents' : 'dans ce navigateur'}, {texteModifie(documentCourant.modifie, genreDocument)}
+              </span>
+            </p>
+          ) : reprendre ? (
+            <p className="conc-document-etat">
+              <span className="conc-document-etiquette">Reprendre</span> <b>{reprendre.titre}</b> <span className="conc-document-meta">({texteModifie(reprendre.modifie, reprendre.genre)})</span>{' '}
+              <button type="button" className="conc-bouton conc-bouton-principal conc-document-reprendre" onClick={() => ouvrirRecent(reprendre)}>
+                Reprendre
+              </button>
+            </p>
+          ) : (
+            <p className="conc-document-etat">
+              <span className="conc-document-etiquette">Nouveau document</span>
+              <span className="conc-document-meta"> · {connecte ? 'enregistré dans Mes documents à la première sauvegarde' : 'enregistré dans ce navigateur à la première sauvegarde'}</span>
+            </p>
+          )}
+          <span className="conc-document-actions">
+            {recentsPanneau.length > 0 && (
+              <button type="button" className="conc-bouton" aria-expanded={recentsOuverts} aria-controls="conc-recents" onClick={() => setRecentsOuverts((v) => !v)}>
+                Récents ({recentsPanneau.length}) <span aria-hidden="true">{recentsOuverts ? '▴' : '▾'}</span>
+              </button>
+            )}
+            {(documentCourant || totalNombre > 0 || planCourant) && (
+              <button type="button" className="conc-bouton" aria-expanded={confirmerRemise === 'nouveau'} onClick={() => setConfirmerRemise('nouveau')}>
+                Nouveau document
+              </button>
+            )}
+          </span>
+        </div>
+        {recentsOuverts && recentsPanneau.length > 0 && (
+          <ul id="conc-recents" className="conc-recents" aria-label={`Derniers documents (${connecte ? 'Mes documents' : 'ce navigateur'})`}>
+            {recentsPanneau.map((r) => (
+              <li key={r.id}>
+                <button type="button" className="conc-recent" aria-current={documentCourant?.id === r.id || undefined} onClick={() => ouvrirRecent(r)}>
+                  <span className="conc-recent-titre">{r.titre}</span>
+                  <span className="conc-recent-meta">
+                    {r.genre === 'examen' ? 'Examen' : r.genre === 'exercice' ? 'Feuille d’exercices' : 'Évaluation'}
+                    {r.classe ? ` · ${r.classe}` : ''} · {texteModifie(r.modifie, r.genre)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {confirmerRemise === 'nouveau' && (
+          <ConfirmationRemise
+            titre="Commencer un nouveau document ?"
+            texte={`Les ${nombreImprime} ${unite}${nombreImprime > 1 ? 's' : ''} choisi${estExercice ? '' : 'e'}${nombreImprime > 1 ? 's' : ''}, le nom, la classe et la date repartent à zéro${documentCourant ? ` (« ${documentCourant.titre} » reste dans ${documentCourant.lieu === 'coffre' ? 'Mes documents' : 'ce navigateur'})` : ''}. La mise en page et l’école sont gardées.`}
+            oui="Nouveau document"
+            onOui={() => confirmerRemiseAZero('nouveau')}
+            onNon={() => setConfirmerRemise(null)}
+          />
+        )}
+        {annulable?.ou === 'document' && (
+          <p className="conc-composition conc-annulable" role="status">
+            <span>{annulable.texte}</span>
+            <button type="button" className="admin-eval-lien-bouton" onClick={annulable.restaurer}>
+              Annuler
+            </button>
+          </p>
+        )}
+        <div className="conc-document-champs">
+          <div className="admin-eval-tf conc-champ-titre">
+            <label htmlFor="eval-titre">Nom du document</label>
+            <input
+              id="eval-titre"
+              type="text"
+              autoComplete="off"
+              value={titreAffiche}
+              aria-describedby="eval-titre-aide"
+              onChange={(e) => {
+                setTitre(e.target.value)
+                setTitreModifie(true)
+              }}
+              onBlur={() => {
+                if (!titre.trim()) setTitreModifie(false)
+              }}
+            />
+            <span id="eval-titre-aide" className="conc-document-aide">
+              {titreModifie && titre.trim() !== titreAuto ? (
+                <>
+                  Proposé : « {titreAuto} »{' '}
+                  <button
+                    type="button"
+                    className="admin-eval-lien-bouton"
+                    onClick={() => {
+                      setTitre('')
+                      setTitreModifie(false)
+                    }}
+                  >
+                    Reprendre ce nom
+                  </button>
+                </>
+              ) : (
+                <>Imprimé en titre{estExercice ? ' de la feuille' : ' des copies'}, repris dans {connecte ? 'Mes documents' : 'la liste des enregistrements'} et le nom des fichiers.</>
+              )}
+            </span>
+          </div>
+          {connecte && classes !== null && (classes.length > 0 || classeId) && (
+            <div className="admin-eval-tf conc-champ-classe">
+              <label htmlFor="eval-classe">Classe</label>
+              <select
+                id="eval-classe"
+                value={classeId ?? ''}
+                onChange={(e) => {
+                  const id = e.target.value || null
+                  setClasseId(id)
+                  setClasseNomGarde(id ? (classes.find((c) => c.id === id)?.nom ?? null) : null)
+                }}
+              >
+                <option value="">Aucune</option>
+                {optionsClasses.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nom}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div className="admin-eval-tf conc-champ-date">
+            <label htmlFor="eval-date">Date</label>
+            <input id="eval-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </div>
+        </div>
+        {evenementId && (
+          <p className="conc-document-lien">
+            Pour l’évaluation annoncée dans Mes classes{nomCarnet ? ` (« ${nomCarnet} »${classeNom ? `, ${classeNom}` : ''})` : classeNom ? ` (${classeNom})` : ''} : une fois enregistré, ce document apparaît dans sa fiche.{' '}
+            <button type="button" className="admin-eval-lien-bouton" onClick={() => setEvenementId(null)}>
+              Ne pas le rattacher
+            </button>
+          </p>
+        )}
+      </section>
+
       {bandeauCarnet && (
         <div className="admin-eval-carnet">
           <p role="status">{bandeauCarnet}</p>
@@ -2479,28 +2839,6 @@ export function EvaluationGeneratorPanel({
               </div>
             </div>
           )}
-          <div className="admin-eval-tf conc-champ-titre">
-            <label htmlFor="eval-titre">{estExamen ? "Nom de l'examen (fichiers)" : `Titre ${estExercice ? "de la feuille d'exercices" : "de l'évaluation"}`}</label>
-            <input
-              id="eval-titre"
-              type="text"
-              placeholder={
-                estExamen
-                  ? `Examen — ${session.trim() || sessionDefaut}`
-                  : chapitres.length === 1
-                    ? `${estExercice ? "Feuille d'exercices" : 'Évaluation'} — ${chapitres[0].title}`
-                    : chapitres.length > 1
-                      ? `${estExercice ? "Feuille d'exercices" : 'Évaluation'} — ${chapitres.length} chapitres`
-                      : 'Titre'
-              }
-              value={titre}
-              onChange={(e) => setTitre(e.target.value)}
-            />
-          </div>
-          <div className="admin-eval-tf">
-            <label htmlFor="eval-date">Date</label>
-            <input id="eval-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          </div>
           {!estExercice && !estExamen && (
             <div className="admin-eval-tf conc-champ-court">
               <label htmlFor="eval-numero">N°</label>
@@ -2805,10 +3143,37 @@ export function EvaluationGeneratorPanel({
             <aside className="conc-panier" id="conc-panier" aria-label={nomPanier}>
               <div className="conc-panier-tete">
                 <h2>{nomPanier}</h2>
+                <button
+                  type="button"
+                  className="conc-bouton conc-tout-effacer"
+                  disabled={totalNombre === 0}
+                  aria-expanded={confirmerRemise === 'selection'}
+                  title={totalNombre === 0 ? 'Rien à effacer' : 'Retirer toutes les questions choisies'}
+                  onClick={() => setConfirmerRemise('selection')}
+                >
+                  Tout effacer
+                </button>
                 <button type="button" className="conc-bouton conc-bouton-discret conc-panier-fermer" onClick={() => setPanneauMobile(false)}>
                   Fermer
                 </button>
               </div>
+              {confirmerRemise === 'selection' && (
+                <ConfirmationRemise
+                  titre={`Retirer les ${nombreImprime} ${unite}${nombreImprime > 1 ? 's' : ''} choisi${estExercice ? '' : 'e'}${nombreImprime > 1 ? 's' : ''} ?`}
+                  texte="Pour recommencer la conception à zéro. La mise en page, les consignes, l’école et le nom du document ne changent pas ; « Annuler » rend la sélection juste après."
+                  oui="Tout effacer"
+                  onOui={() => confirmerRemiseAZero('selection')}
+                  onNon={() => setConfirmerRemise(null)}
+                />
+              )}
+              {annulable?.ou === 'panier' && (
+                <p className="conc-composition conc-annulable" role="status">
+                  <span>{annulable.texte}</span>
+                  <button type="button" className="admin-eval-lien-bouton" onClick={annulable.restaurer}>
+                    Annuler
+                  </button>
+                </p>
+              )}
               <div className="conc-chiffres">
                 <div>
                   <b>{nombreImprime}</b>
@@ -2908,7 +3273,7 @@ export function EvaluationGeneratorPanel({
                             setMessageAjustement(null)
                           }}
                         />
-                        <button type="button" className="conc-bouton" onClick={ajusterAuTotal} disabled={estExamen && modeTotalExamen === 'fixe'}>
+                        <button type="button" className="conc-bouton" onClick={() => ajusterAuTotal()} disabled={estExamen && modeTotalExamen === 'fixe'}>
                           Ajuster au total{lireTotal(normaliserSigneMoins(totalVoulu)).etat === 'ok' ? ` (${totalVoulu} pts)` : ''}
                         </button>
                       </span>
@@ -2916,8 +3281,54 @@ export function EvaluationGeneratorPanel({
                     <span id="eval-ajuster-aide" className={`admin-eval-aide${messageAjustement?.erreur ? ' admin-eval-aide-erreur' : ''}`} role={messageAjustement?.erreur ? 'alert' : 'status'}>
                       {estExamen && modeTotalExamen === 'fixe'
                         ? 'Total fixé par partie : les points sont déjà mis à l’échelle partie par partie à l’impression.'
-                        : (messageAjustement?.texte ?? 'Questions non verrouillées mises à l’échelle (demi-points) ; cadenas fermé = points gardés.')}
+                        : ((!messageAjustement?.processus ? messageAjustement?.texte : null) ?? 'Questions non verrouillées mises à l’échelle (demi-points) ; cadenas fermé = points gardés.')}
                     </span>
+                    {!(estExamen && modeTotalExamen === 'fixe') && totalNombre > 0 && (
+                      <fieldset className="conc-ajuster-competences">
+                        <legend>Total par compétence</legend>
+                        {([1, 2, 3] as const).map((p) => (
+                          <div className="conc-ajuster-comp" key={p}>
+                            <span className="conc-ajuster-comp-nom">
+                              {pastille(p, true)}
+                              {LABEL_PROCESSUS[p]} <b>{nombreFrPanneau(pointsParProcessus[p - 1])} pts</b>
+                            </span>
+                            <span className="admin-eval-ajuster-ligne">
+                              <label className="sr-only" htmlFor={`eval-total-p${p}`}>
+                                Total voulu — {LABEL_PROCESSUS[p]}
+                              </label>
+                              <input
+                                id={`eval-total-p${p}`}
+                                type="text"
+                                autoComplete="off"
+                                className="admin-eval-points-input"
+                                value={totauxCompetence[p]}
+                                placeholder={p === 2 ? '12,5' : '5'}
+                                aria-describedby={`eval-total-p${p}-aide`}
+                                onChange={(e) => {
+                                  const v = normaliserSigneMoins(e.target.value)
+                                  setTotauxCompetence((t) => ({ ...t, [p]: v }))
+                                  if (messageAjustement?.processus === p) setMessageAjustement(null)
+                                }}
+                              />
+                              <button type="button" className="conc-bouton" aria-label={`Ajuster le total ${LABEL_PROCESSUS[p]}`} onClick={() => ajusterAuTotal(p)}>
+                                Ajuster
+                              </button>
+                            </span>
+                            <span
+                              id={`eval-total-p${p}-aide`}
+                              className={`admin-eval-aide${messageAjustement?.processus === p && messageAjustement.erreur ? ' admin-eval-aide-erreur' : ''}`}
+                              role={messageAjustement?.processus === p && messageAjustement.erreur ? 'alert' : 'status'}
+                            >
+                              {messageAjustement?.processus === p ? messageAjustement.texte : ''}
+                            </span>
+                          </div>
+                        ))}
+                        <p className="admin-eval-aide conc-ajuster-regle">
+                          Chaque total ne règle que les questions de sa compétence : les autres ne bougent pas, le total général suit. « Ajuster au total » (au-dessus) met à l’échelle toutes
+                          les compétences en gardant leurs proportions : le dernier réglage l’emporte.
+                        </p>
+                      </fieldset>
+                    )}
                   </div>
                   {estExamen && partiesPanneau.length > 0 && (
                     <div className="conc-jauge-bloc">
@@ -3021,7 +3432,8 @@ export function EvaluationGeneratorPanel({
                   <button
                     type="button"
                     className="conc-bouton"
-                    onClick={enregistrerPlanCourant}
+                    data-action="enregistrer"
+                    onClick={() => enregistrerPlanCourant()}
                     disabled={!planCourant}
                     title={
                       planCourant
@@ -3032,13 +3444,26 @@ export function EvaluationGeneratorPanel({
                     }
                   >
                     {connecte ? (
-                      <>
-                        Enregistrer dans mes documents <span className="conc-bouton-precision">(questions comprises)</span>
-                      </>
+                      documentCourant?.lieu === 'coffre' ? (
+                        <>
+                          Enregistrer les modifications <span className="conc-bouton-precision">(nouvelle version)</span>
+                        </>
+                      ) : (
+                        <>
+                          Enregistrer dans mes documents <span className="conc-bouton-precision">(questions comprises)</span>
+                        </>
+                      )
+                    ) : documentCourant?.lieu === 'navigateur' ? (
+                      'Enregistrer les modifications'
                     ) : (
                       'Enregistrer dans ce navigateur'
                     )}
                   </button>
+                  {documentCourant && planCourant && (
+                    <button type="button" className="conc-bouton conc-bouton-discret" data-action="enregistrer-nouveau" onClick={() => enregistrerPlanCourant(true)}>
+                      Enregistrer comme nouveau document
+                    </button>
+                  )}
                 </span>
                 {erreur && <p className="admin-gate-error">{erreur}</p>}
                 {urlGeneree && (
@@ -3113,8 +3538,8 @@ export function EvaluationGeneratorPanel({
                 <button type="button" onClick={() => toutTelecharger(planCourant, documents)}>
                   Tout télécharger
                 </button>
-                <button type="button" onClick={enregistrerPlanCourant}>
-                  {connecte ? 'Enregistrer dans mes documents (questions comprises)' : 'Enregistrer dans ce navigateur'}
+                <button type="button" onClick={() => enregistrerPlanCourant()}>
+                  {documentCourant ? 'Enregistrer les modifications' : connecte ? 'Enregistrer dans mes documents (questions comprises)' : 'Enregistrer dans ce navigateur'}
                 </button>
                 <button type="button" onClick={exporterPlanJson}>
                   Exporter la configuration (JSON)
@@ -3158,7 +3583,7 @@ export function EvaluationGeneratorPanel({
                   </span>
                 </span>
                 <span className="admin-eval-documents-actions">
-                  <button type="button" onClick={() => chargerPlan(e.plan)}>
+                  <button type="button" onClick={() => chargerPlan(e.plan, { id: e.id, lieu: connecte ? 'coffre' : 'navigateur', titre: e.nom, modifie: e.enregistreLe })}>
                     Recharger (mêmes exercices)
                   </button>
                   {!e.plan.remediation && (
@@ -3266,7 +3691,7 @@ export function EvaluationGeneratorPanel({
 
       {apercu && (
         <ApercuDocument
-          titre={titre || (estExercice ? "Feuille d'exercices" : estExamen ? 'Examen' : 'Évaluation')}
+          titre={titreEffectif}
           documents={apercu.docs}
           enCours={apercu.enCours}
           erreur={apercu.erreur}

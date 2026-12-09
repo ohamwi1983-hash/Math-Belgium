@@ -38,6 +38,10 @@
  *   (`https://stockage.faux.test/…`) — fichiers en mémoire (`__MB_FAUX_STOCKAGE__`), tailles dans `db.storage` ; rpc
  *   `lire_cours_projetes` / `lire_cours_projete` ; option `sans0020` (PGRST205 / PGRST202) ; panne réseau des annotations :
  *   `localStorage['faux-supabase:panne-annotations'] = 'hors-ligne'`.
+ * - Versions des documents (0021) : table `plans_versions` (`numero` +1 par document et `enregistre_le` posés par la base,
+ *   10 au plus par document — les plus anciennes partent —, plan d'un autre ou inconnu → 23503, supprimées avec leur plan) ;
+ *   option `sans0021` (table inconnue : PGRST205). Filtre jsonb `eq('contenu->rattachement->>evenementId', id)` (chemins
+ *   `->` / `->>` lus dans la ligne). Partages : la clé `rattachement` du contenu est retirée (déclencheur de 0021).
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
 ;(function () {
@@ -150,6 +154,16 @@
       return this
     }
     eq(c, v) {
+      // Chemin jsonb « contenu->rattachement->>evenementId » (PostgREST) : lu dans la ligne.
+      if (/->/.test(c)) {
+        const morceaux = c.split(/->>?/)
+        this.filtres.push((r) => {
+          let x = r
+          for (const m of morceaux) x = x == null ? undefined : x[m]
+          return x === v
+        })
+        return this
+      }
       this.filtres.push((r) => r[c] === v)
       return this
     }
@@ -212,6 +226,26 @@
         if (!admin) return { data: this.unique ? null : [], error: null }
       }
       if (options.sans0006 && ['evenements', 'evenements_classes', 'periodes_bulletin'].includes(this.nom)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table 'public.${this.nom}' in the schema cache` } }
+      if (this.nom === 'plans_versions') {
+        if (options.sans0021) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.plans_versions' in the schema cache" } }
+        if (this.op === 'update') return { data: null, error: { code: '42501', message: 'permission denied for table plans_versions' } }
+        if (this.op === 'insert') {
+          const v = Array.isArray(this.valeurs) ? this.valeurs[0] : this.valeurs
+          if (Object.keys(v).some((k) => !['plan_id', 'motif', 'titre', 'contenu'].includes(k))) return { data: null, error: { code: '42501', message: 'permission denied for table plans_versions' } }
+          if (!table('plans').some((pl) => pl.id === v.plan_id && utilisateur && pl.proprietaire === utilisateur.id))
+            return { data: null, error: { code: '23503', message: 'insert or update on table "plans_versions" violates foreign key constraint "plans_versions_plan_du_proprietaire"' } }
+          const siennes = table('plans_versions').filter((r) => r.plan_id === v.plan_id)
+          const numero = siennes.reduce((m, r) => Math.max(m, r.numero), 0) + 1
+          const ligne = { id: uuid(), proprietaire: utilisateur.id, motif: 'enregistrement', ...JSON.parse(JSON.stringify(v)), numero, enregistre_le: new Date().toISOString() }
+          table('plans_versions').push(ligne)
+          db.plans_versions = table('plans_versions').filter((r) => r.plan_id !== v.plan_id || r.numero > numero - 10)
+          window.__MB_JOURNAL__.push({ op: 'insert', table: this.nom, valeurs: [{ plan_id: v.plan_id, motif: ligne.motif, titre: ligne.titre }] })
+          sauver()
+          const { contenu: _c, ...sans } = ligne
+          void _c
+          return this.unique ? { data: { ...sans }, error: null } : { data: [{ ...sans }], error: null }
+        }
+      }
       if (this.nom === 'plans_questions_figees') {
         if (options.sans0019) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.plans_questions_figees' in the schema cache" } }
         if (this.op === 'insert' || this.op === 'upsert') {
@@ -298,6 +332,7 @@
             if (ligne.contenu && ligne.contenu.entete) {
               ligne.contenu = JSON.parse(JSON.stringify(ligne.contenu))
               delete ligne.contenu.entete.cartouche
+              delete ligne.contenu.rattachement
             }
           }
           if (this.op === 'upsert' && this.nom === 'carnet_reglages') {
@@ -321,6 +356,7 @@
         if (this.nom === 'plans') {
           const ids = partants.map((r) => r.id)
           db.plans_questions_figees = table('plans_questions_figees').filter((f) => !ids.includes(f.plan_id))
+          db.plans_versions = table('plans_versions').filter((f) => !ids.includes(f.plan_id))
         }
         if (this.nom === 'evenements')
           for (const e of partants) {

@@ -19,6 +19,9 @@ paths:
   - "scripts/verifier-enonces-evaluation.mjs"
   - "src/lib/repartitionSeries.ts"
   - "scripts/verif-series/**"
+  - "src/lib/ajusterPoints.ts"
+  - "src/lib/documentConception*"
+  - "scripts/verif-panneau-eval/**"
 ---
 
 # Feuilles d'exercices et évaluations — méthode (pilote : 6e, chapitre 3)
@@ -1843,7 +1846,9 @@ Panneau des évaluations et des examens (pas la feuille d'exercices, qui n'a pas
   demi-points, jamais 0) avec le reste absorbé par les plus petits pas sur les unités de n questions
   (une variante de 3 exercices change le total par pas de 1,5) ; `null` → message (« total trop
   petit : n pts au moins », « somme exacte impossible avec ces nombres de questions : essaie … ») ;
-  illisible → message de `lireTotal`. Testé seul (20 000 tirages : somme exacte, ≥ 0,5, demi-points ;
+  illisible → message de `lireTotal`. Depuis le 09/12/2026, logique commune `lib/ajusterPoints.ts` et **total PAR
+  COMPÉTENCE** en plus (section « Panneau de conception : document en cours, « Tout effacer », total par compétence »).
+  Testé seul (20 000 tirages : somme exacte, ≥ 0,5, demi-points ;
   identique à `mettreAEchelle` quand toutes les unités valent une question). Examen « total fixé par
   partie » : bouton désactivé avec une note (les points sont déjà mis à l'échelle partie par partie
   à l'impression, `itemsDuDocument`) — les deux mécanismes ne se contredisent jamais.
@@ -4663,6 +4668,77 @@ mesurée avec l'ancienne répartition ; 25 / 50 / 25 : de 42 à 59 min, médiane
   dossier de travail `conception-prof/` (`nonreg.cjs`, `uifeuille.cjs`, `facons.cjs`,
   `captures.cjs`, `connecte.cjs`).
 
+
+## Panneau de conception : document en cours, « Tout effacer », total par compétence (09/12/2026)
+
+Demandes du professeur : (1) un bouton de remise à zéro des questions choisies ; (2) « Ajuster au total » PAR COMPÉTENCE (20,
+12,5, tout nombre saisi) ; (3) une sauvegarde moins « basique » — trois améliorations choisies : nom / classe / date en haut du
+panneau, « Reprendre » / récents, document lié au carnet + versions (PAS d'enregistrement automatique). Partie comptes (0021,
+coffre, fiche du carnet) : `.claude/rules/comptes.md`, « Document en cours, rattachement au carnet et versions (0021) ».
+
+- **Bloc « Document »** en tête du panneau (`EvaluationGeneratorPanel`, `.conc-document`, évaluation / examen / feuille) :
+  barre d'état (« Nouveau document », « Document ouvert : X · dans Mes documents, modifiée hier », ou « Reprendre : X (modifiée
+  hier) » + bouton), « Récents (n) » (les 5 derniers documents du MÊME type : feuilles sur `/exercice`, évaluations ET examens
+  sur `/evaluation` ; page d'un chapitre : ceux de ce chapitre ; connecté : le coffre, sinon ce navigateur), « Nouveau
+  document » ; puis **Nom du document**, **Classe** (connecté, classes du carnet de l'année choisie — celles sans année
+  aussi ; aucune de l'année → toutes ; « Aucune ») et **Date** (le champ Date de l'en-tête y a été déplacé, comme le Titre).
+  Le champ Titre de l'en-tête a disparu : son rôle est repris par le Nom (imprimé en titre des copies, repris dans Mes
+  documents ET dans le nom des fichiers — `nomBase` ; une remédiation garde le sien).
+- **Nom proposé d'office** (`lib/documentConception.ts::titreParDefaut`) : « Évaluation 4Gb — Fonction du second degré »,
+  « Contrôle 5e A — Suites » (nom de l'évaluation annoncée, depuis la fiche du carnet), « Examen 4Gb — Session de juin 2027 ».
+  **Sans classe : EXACTEMENT le titre d'avant** (« Évaluation — <chapitre> », « … — 2 chapitres », « Examen — <session> ») →
+  documents identiques. Tant que le professeur ne l'a pas changé (`titreModifie`), il suit la classe et les chapitres ; changé :
+  « Proposé : « … » · Reprendre ce nom » ; vidé puis quitté : le nom proposé revient. `titreEffectif` alimente l'en-tête
+  (`preparerGeneration`), l'aperçu et les fichiers.
+- **« Enregistrer » sans fenêtre de saisie** (plus de `window.prompt`) : le nom est celui du bloc. Document ouvert (coffre ou
+  navigateur) → MIS À JOUR (« Enregistrer les modifications (nouvelle version) ») ; sinon nouveau document ; bouton discret
+  « Enregistrer comme nouveau document » quand un document est ouvert. Connecté : version gardée à chaque enregistrement (0021)
+  et copie figée des questions (0019) comme avant ; message « « X » mis à jour dans vos documents (version 3). Questions
+  comprises… » (sans 0021 : la phrase de migration en plus). Sans compte (`/admin` historique) : « Enregistrer dans ce
+  navigateur » garde sa place — nom et date oui, classe et carnet non ; `evaluationLocal.ts::enregistrerPlan(nom, plan, id?)`
+  REMPLACE l'enregistrement ouvert (remis en tête), pas de versions. Documents ouverts par « Reprendre », « Récents »,
+  `?plan=`, « Recharger (mêmes exercices) » ; un import JSON ouvre un NOUVEAU document (nom = titre du plan).
+- **`PlanDocument.rattachement`** (facultatif) : classe (id + nom), évaluation annoncée (`evenementId`), rôle « rattrapage » +
+  document d'origine. Posé SEULEMENT à l'enregistrement (`rattachementCourant`), jamais lu par le pipeline (documents identiques
+  avec ou sans) ; un plan sans la clé se relit à l'identique ; un document rouvert garde son rôle de rattrapage.
+- **« Tout effacer »** (en-tête « Mon évaluation / Mon examen / Ma feuille », grisé sans question) : confirmation DANS le
+  panneau (`ConfirmationRemise`, `role="alertdialog"`, focus sur « Garder », Échap = garder), puis bandeau « Sélection effacée :
+  la mise en page, l'école et le nom du document sont gardés. » + **« Annuler »** qui rend la sélection (comme les « Façons de
+  composer »). Remet `lignesInitiales(chapitres)` ; ne touche ni aux options de mise en page, ni aux consignes, ni à l'école /
+  cartouche, ni au nom / classe / date, ni aux documents générés. **« Nouveau document »** : même confirmation, remet aussi le
+  nom (proposé), la classe, l'évaluation du carnet, la date (aujourd'hui), oublie le document ouvert et les documents générés ;
+  « Annuler » rend tout.
+- **Total par compétence** (panneau « Mon évaluation » / « Mon examen », sous « Ajuster au total », `fieldset` « Total par
+  compétence ») : une rangée par compétence (pastille, nom, points actuels — ceux de la barre par processus, série A), champ texte
+  libre (`lireTotal`, `normaliserSigneMoins`, jamais de champ numérique ; « 20 », « 12,5 ») et « Ajuster ». Logique PURE
+  `lib/ajusterPoints.ts::ajusterUnites(unités, cible, processus?)` (aussi utilisée par le total général, même message
+  `messageAjustement`) : seules les unités NON verrouillées de la compétence sont mises à l'échelle (`mettreAEchelleParGroupes` :
+  proportionnelles, demi-points, 0,5 pt au moins par question, somme exacte, rangées verrouillées comptées telles quelles) ; les
+  autres compétences ne bougent pas, le total général suit ; unités ajustées en `modePoints: 'ajuste'` (comme le total).
+  **Ce qui l'emporte** : le DERNIER réglage — le total général met à l'échelle toutes les compétences du même facteur et GARDE
+  leurs proportions (à l'arrondi près ; dit dans le message « Les proportions entre compétences sont gardées » et sous les
+  rangées). Refus avec message : compétence sans question (« Aucune question Transférer dans la sélection : ajoutez-en avant
+  d'ajuster son total. »), toutes verrouillées, total trop petit (minimum calculé), somme exacte impossible (« essayez 13 ou
+  12 »), saisie illisible (message de `lireTotal`, rien n'est écrasé). **Séries** : les unités sont celles de la SÉRIE A
+  (`unitesDePoints` → `vueSerieA`) — « Différent pour chaque série » : les autres séries reprennent ses points (vérifié : 3
+  séries, Appliquer 12,5 dans chacune). **Examen** : total libre → comme l'évaluation ; total fixé par partie → masqué comme le
+  total général (les parties sont mises à l'échelle à l'impression). **Documents** : la copie d'évaluation et sa grille
+  impriment déjà le total par compétence (tableau « Points » par processus, résumé de la grille) ; examen « par processus » :
+  les parties sont les compétences ; examen « par chapitre » : la grille HTML ajoute une ligne « Connaître 5 · Appliquer 10 ·
+  Transférer 5 » sous le résumé des parties (`grilleExamenHtml`, seulement avec ≥ 2 compétences ; copie, corrigé, Word
+  inchangés).
+- **Depuis la fiche du carnet** (« Préparer le document », paramètres `evenement`, `date`, `comp`, `nom` ajoutés au lien
+  `?matiere=` + `classe` / `cid` — `documentConception.ts::parametresPreparation` / `lirePreparation`, lecture tolérante) : classe,
+  date, chapitres, points, exercices, compétences cochées (`reglageCompetences`), nom proposé « Interro 5e A — Suites », ligne
+  « Pour l'évaluation annoncée dans Mes classes (« Interro », 5e A) : une fois enregistré, ce document apparaît dans sa fiche. ·
+  Ne pas le rattacher ». Le lien `?matiere=` d'avant (sans ces paramètres) garde son comportement ; `cid` seul choisit déjà la
+  classe.
+- **Vérifié** : tests purs `node scripts/verif-panneau-eval/lancer.mjs` (73 : totaux par compétence 20 / 12,5 sur chaque
+  compétence, verrou compté tel quel, compétence sans question, toutes verrouillées, trop petit, inexacte, total général =
+  proportions, ordre des réglages, 4 000 tirages au hasard exacts ; 3 séries « différent » → 12,5 dans chacune via `construirePlan`
+  ; rattrapage même structure / autre tirage ; nom proposé avec / sans classe ; dates relatives ; récents ; paramètres du carnet
+  aller-retour ; rattachement tolérant et jamais partagé ; enregistrement du navigateur remplacé ; ancien plan relu) ; Playwright
+  `scripts/verif-panneau-eval/verif-panneau.mjs` (voir `comptes.md`).
 
 ## Coupures autour des formules (papier, 25/11/2026)
 

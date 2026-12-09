@@ -138,6 +138,8 @@ async function cibles(page, selecteur, quoi) {
 /** Génère l'évaluation (2 séries + aménagée) dans le panneau ; renvoie les 8 documents (libellé → HTML). */
 async function genererEvaluation(page) {
   await aller(page, MATIERE, '.conc-generer', 1500)
+  // Nom du document en haut du panneau (09/12/2026 : plus de fenêtre de saisie à l'enregistrement).
+  await page.locator('#eval-titre').fill(TITRE)
   await page.locator('button[aria-label="Augmenter — séries"]').first().click()
   await page.locator('button[aria-controls="conc-options"]').first().click()
   await page.locator('#eval-amenagee').check()
@@ -174,7 +176,7 @@ async function phaseFonctionnelle(browser) {
   await bouton.click()
   await page.waitForFunction(() => /enregistré dans vos documents/.test(document.querySelector('.conc-actions')?.textContent ?? ''), null, { timeout: 30000 })
   const message = await page.locator('.conc-actions .admin-eval-lien').last().innerText()
-  verifier(/« Évaluation figée — logarithmes » enregistré dans vos documents\. Questions comprises/.test(message), `message : ${message}`)
+  verifier(/« Évaluation figée — logarithmes » enregistré dans vos documents(?: \(version \d+\))?\. Questions comprises/.test(message), `message : ${message}`)
   let base = await db(page)
   const plan = base.plans.find((p) => p.titre === TITRE)
   verifier(!!plan, 'plan enregistré')
@@ -380,7 +382,7 @@ async function phaseSans0019(browser, base, planId) {
   await page.locator('.conc-actions-secondaires button', { hasText: 'Enregistrer dans mes documents' }).click()
   await page.waitForFunction(() => /enregistré dans vos documents/.test(document.querySelector('.conc-actions')?.textContent ?? ''), null, { timeout: 30000 })
   const message = await page.locator('.conc-actions .admin-eval-lien').last().innerText()
-  verifier(/enregistré dans vos documents\. Pour garder aussi les questions, appliquez la migration 0019/.test(message), 'panneau sans 0019 : plan enregistré, message de migration')
+  verifier(/enregistré dans vos documents(?: \(version \d+\))?\. Pour garder aussi les questions, appliquez la migration 0019/.test(message), 'panneau sans 0019 : plan enregistré, message de migration')
   const apres = await db(page)
   verifier(apres.plans.length === avant + 1 && !(apres.plans_questions_figees ?? []).length, 'panneau sans 0019 : plan enregistré sans copie figée')
   verifier(erreurs.length === 0, `sans 0019 : 0 erreur console ${erreurs.slice(0, 3).join(' | ')}`)

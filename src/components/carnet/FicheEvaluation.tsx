@@ -10,6 +10,10 @@ import { contenuEnregistre, dansJours, designation, exercicesDevoir, heureOrdina
 import { interroPubliee } from '../../lib/pageClasseContenu'
 import { lienPlanRevision } from '../../lib/pageClasse'
 import { useCarnet } from './contexteCarnet'
+import { estConnecteActif, useCompte } from '../../lib/compteContexte'
+import { routeDuPlan, type TypePlan } from '../../lib/compteValidation'
+import { dateRelative, parametresPreparation } from '../../lib/documentConception'
+import { documentsDeLEvenement, type DocumentRattache } from '../../lib/documentConceptionDonnees'
 import type { EtatPageEleves, TextesAnnonce } from './AnnoncerEvaluation'
 import './fiche.css'
 
@@ -95,6 +99,26 @@ function Confirmation({
   )
 }
 
+/** Documents du coffre rattachés à cette évaluation (09/12/2026 : « Préparer le document » puis « Enregistrer ») :
+ * « Document : Évaluation 4Gb — Ouvrir / Imprimer », puis les versions de rattrapage. Lus à part : une panne (ou un
+ * carnet sans compte) n'empêche jamais la fiche de s'afficher. */
+function useDocumentsRattaches(evenementId: string): DocumentRattache[] | null {
+  const compte = useCompte()
+  const client = estConnecteActif(compte) ? compte.client : null
+  const [docs, setDocs] = useState<DocumentRattache[] | null>(null)
+  useEffect(() => {
+    if (!client) return
+    let fini = false
+    documentsDeLEvenement(client, evenementId)
+      .then((d) => !fini && setDocs(d))
+      .catch(() => !fini && setDocs([]))
+    return () => {
+      fini = true
+    }
+  }, [client, evenementId])
+  return docs
+}
+
 function Ligne({ titre, children }: { titre: string; children: ReactNode }) {
   return (
     <div className="fi-ligne">
@@ -108,7 +132,7 @@ function Ligne({ titre, children }: { titre: string; children: ReactNode }) {
  * Fiche d'une évaluation annoncée (maquette « fiche-eval » 2 et 5, 28/11/2026), dans `PanneauLateral` (feuille du bas
  * sur téléphone) : nom et classe, date, heure, « dans n jours », rappel J−n, compétences, chapitres → points →
  * exercices, ce qui est publié, « annoncée le … », « Ce que voient vos élèves » (le bloc publié) ; Modifier,
- * Préparer l'évaluation, Copier le texte, et à part en rouge « Supprimer l'évaluation… » (confirmation dans la fiche).
+ * Préparer le document (panneau prérempli, document rattaché : ligne « Document » — Ouvrir / Imprimer), Copier le texte, et à part en rouge « Supprimer l'évaluation… » (confirmation dans la fiche).
  */
 export function FicheEvaluation({
   evenement,
@@ -156,6 +180,10 @@ export function FicheEvaluation({
           classe.id,
         )
       : null
+  // « Préparer le document » : le panneau s'ouvre prérempli (classe, date, chapitres, points, exercices, compétences,
+  // nom) et le document enregistré est RATTACHÉ à cette évaluation.
+  const lienDocument = preparer ? `${preparer}&${new URLSearchParams(parametresPreparation({ evenementId: evenement.id, date: evenement.du, competences: contenu.competences, nom: contenu.nom })).toString()}` : null
+  const documents = useDocumentsRattaches(evenement.id)
   const annonceeLe = seance?.date_seance ?? (evenement.cree_le ? evenement.cree_le.slice(0, 10) : null)
   const passee = evenement.du < aujourdhui
   return (
@@ -240,6 +268,29 @@ export function FicheEvaluation({
                 </span>
               </Ligne>
               {annonceeLe && <Ligne titre="Annoncée">le {jourLong(annonceeLe)}</Ligne>}
+              {documents && documents.length > 0 && (
+                <Ligne titre={documents.length > 1 ? 'Documents' : 'Document'}>
+                  <ul className="fi-documents">
+                    {documents.map((d) => (
+                      <li key={d.id}>
+                        <span className="fi-document-nom">
+                          <strong>{d.titre}</strong>
+                          {d.rattachement.role === 'rattrapage' && !/rattrapage$/.test(d.titre) ? ' · rattrapage' : ''}
+                          <span className="fi-aide"> · modifié {dateRelative(d.modifie_le, maintenant)}</span>
+                        </span>
+                        <span className="fi-document-actions">
+                          <Link className="ep-bouton" to={`${routeDuPlan(d.type as TypePlan)}?plan=${encodeURIComponent(d.id)}`} aria-label={`Ouvrir « ${d.titre} » dans le panneau`}>
+                            Ouvrir
+                          </Link>
+                          <Link className="ep-bouton" to={`/coffre?id=${encodeURIComponent(d.id)}&voir=questions`} aria-label={`Imprimer « ${d.titre} » (Mes documents)`}>
+                            Imprimer
+                          </Link>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Ligne>
+              )}
             </dl>
             <details className="fi-eleves">
               <summary>Ce que voient vos élèves</summary>
@@ -249,9 +300,9 @@ export function FicheEvaluation({
               <button type="button" className="ep-bouton principal" disabled={occupe} onClick={onModifier}>
                 Modifier
               </button>
-              {preparer && (
-                <Link className="ep-bouton" to={preparer}>
-                  Préparer l’évaluation <span aria-hidden="true">›</span>
+              {lienDocument && (
+                <Link className="ep-bouton" to={lienDocument} data-action="preparer-document">
+                  {documents && documents.length > 0 ? 'Préparer un autre document' : 'Préparer le document'} <span aria-hidden="true">›</span>
                 </Link>
               )}
               <button type="button" className="ep-bouton" onClick={() => onCopier(textesBloc(publiee, { classe: classe.nom, lienPlan: plan }))}>

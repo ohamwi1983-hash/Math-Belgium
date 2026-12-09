@@ -1,4 +1,5 @@
 import type { AdaptateurFeuilleExercices, ProfilInstance, BaremeExercice, EnoncePapier, BlocCorrection, CritereBareme, EtapeCorrection, FragmentConsigne, PrecisionRegroupement, RegroupementInstance, SectionExercice, TitrePapier } from '../entrainement/export/genererFeuilleExercices'
+import type { RattachementDocument } from './documentConception'
 import { texte } from '../entrainement/export/fragmentsDocx'
 import {
   genererEvaluationBlanche,
@@ -125,6 +126,10 @@ export interface PlanDocument {
      * peu d'énoncés, déjà tous dans l'évaluation) : moins d'exercices que demandé, jamais de répétition. */
     incompletes?: number[]
   }
+  /** Document en cours du panneau (09/12/2026, `lib/documentConception.ts`) : classe du carnet, évaluation annoncée
+   * à laquelle il est rattaché, document d'origine d'une version de rattrapage. FACULTATIF : posé seulement à
+   * l'enregistrement, jamais lu par le pipeline (documents identiques avec ou sans), jamais partagé. */
+  rattachement?: RattachementDocument
 }
 
 /* ----------------------------------------------------------------------------------------------
@@ -1269,9 +1274,12 @@ export function lirePlansEnregistres(): PlanEnregistre[] {
   }
 }
 
-export function enregistrerPlan(nom: string, plan: PlanDocument): PlanEnregistre[] {
-  const entree: PlanEnregistre = { id: `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`, nom, enregistreLe: new Date().toISOString(), plan }
-  const liste = [entree, ...lirePlansEnregistres()].slice(0, 60)
+/** Enregistre dans le navigateur ; avec `id` (document déjà ouvert), REMPLACE cet enregistrement (remis en tête). */
+export function enregistrerPlan(nom: string, plan: PlanDocument, id?: string): PlanEnregistre[] {
+  const existants = lirePlansEnregistres()
+  const garde = id && existants.some((p) => p.id === id) ? id : null
+  const entree: PlanEnregistre = { id: garde ?? `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`, nom, enregistreLe: new Date().toISOString(), plan }
+  const liste = [entree, ...existants.filter((p) => p.id !== garde)].slice(0, 60)
   try {
     localStorage.setItem(CLE_ENREGISTREES, JSON.stringify(liste))
   } catch {

@@ -8,6 +8,9 @@ import { BandeauEspace } from '../components/compte/BandeauEspace'
 import { MenuEspace } from '../components/compte/MenuEspace'
 import { ProjectionsAnnotees } from '../components/compte/ProjectionsAnnotees'
 import { QuestionsFigeesBloc, type EtatTableFigees } from '../components/compte/QuestionsFigeesBloc'
+import { VersionsDocument } from '../components/compte/VersionsDocument'
+import { lireRattachement, titreRattrapage } from '../lib/documentConception'
+import { ajouterVersion } from '../lib/documentConceptionDonnees'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
 import '../components/compte/profil.css'
 import '../components/compte/coffre.css'
@@ -37,7 +40,7 @@ import {
   type ResumePlan,
 } from '../lib/coffreResume'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
-import { dupliquerPlan, importerPlansLocaux, listerPlans, renommerPlan, supprimerPlanCoffre, type PlanCoffre } from '../lib/compteDonnees'
+import { dupliquerPlan, enregistrerPlanCoffre, importerPlansLocaux, listerPlans, renommerPlan, supprimerPlanCoffre, type PlanCoffre } from '../lib/compteDonnees'
 import { cartoucheDepuisCompte, ecoleParDefaut, erreurTitrePlan, messageErreur, plansLocauxAImporter, routeDuPlan, type PlanLocal, type TypePlan } from '../lib/compteValidation'
 import { arreterPartage, creerPartage, etatPartage, listerPartages, partageDuPlan, PartagesAbsents, texteAjouts, urlPartage, type PartagePlan } from '../lib/partages'
 
@@ -230,6 +233,24 @@ function Coffre() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une fois, à la première lecture des plans
   }, [plans])
 
+  // `?voir=questions` (fiche d'une évaluation du carnet → « Imprimer ») : la section « Questions » de la fiche est
+  // amenée à l'écran une fois les plans lus, puis le paramètre est retiré de l'adresse.
+  const voirQuestions = useRef(params.get('voir') === 'questions')
+  useEffect(() => {
+    if (!plans || !voirQuestions.current) return
+    voirQuestions.current = false
+    setParams(
+      (prec) => {
+        const p = new URLSearchParams(prec)
+        p.delete('voir')
+        return p
+      },
+      { replace: true },
+    )
+    window.setTimeout(() => racine.current?.querySelector<HTMLElement>('.coffre-fiche [data-bloc="questions"]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une fois, à la première lecture des plans
+  }, [plans])
+
   const liens = useMemo(() => liensRemediation(plans ?? []), [plans])
   const resumes = useMemo(() => new Map((plans ?? []).map((p) => [p.id, resumerPlan(p.contenu, p.type)])), [plans])
   const textes = useMemo(() => new Map((plans ?? []).map((p) => [p.id, texteRecherche(p)])), [plans])
@@ -375,6 +396,34 @@ function Coffre() {
     }
   }
 
+  /** « Faire une version de rattrapage » (09/12/2026) : copie du document avec un AUTRE tirage (même structure, mêmes
+   * points, mêmes séries : pipeline du panneau, `partageTirage.ts::nouveauTirage`, chargé à la demande), nommée
+   * « … — rattrapage », rattachée à la même classe / évaluation du carnet. Ses questions se figent ensuite depuis sa fiche. */
+  async function rattrapage(plan: PlanCoffre) {
+    const r = await agir(
+      async () => {
+        const { nouveauTirage } = await import('../lib/partageTirage')
+        const tire = await nouveauTirage(plan.contenu)
+        const ratt = lireRattachement(plan.contenu.rattachement) ?? {}
+        const titre = titreRattrapage(plan.titre)
+        const contenu = { ...tire, entete: { ...tire.entete, titre: titreRattrapage(plan.contenu.entete.titre), ...(plan.contenu.entete.cartouche ? { cartouche: plan.contenu.entete.cartouche } : {}) }, rattachement: { ...ratt, role: 'rattrapage' as const, rattrapageDe: plan.id } }
+        const cree = await enregistrerPlanCoffre(client!, titre, contenu)
+        await ajouterVersion(client!, cree.id, titre, contenu, 'rattrapage').catch(() => null)
+        return cree
+      },
+      (cree) => `Version de rattrapage créée : « ${cree.titre} » — autre tirage, même structure et mêmes points. Figez ses questions (section « Questions ») pour l’imprimer depuis sa fiche.`,
+    )
+    if (r.ok) choisir(r.valeur.id)
+  }
+
+  async function revenu(plan: PlanCoffre, texte: string) {
+    await recharger()
+    void rechargerFigees()
+    setErreur(null)
+    setMessage(texte)
+    choisir(plan.id)
+  }
+
   async function supprimer(plan: PlanCoffre) {
     const suivant = visibles[visibles.findIndex((p) => p.id === plan.id) + 1] ?? visibles.find((p) => p.id !== plan.id) ?? null
     const r = await agir(() => supprimerPlanCoffre(client!, plan.id), `« ${plan.titre} » supprimé de votre coffre.`)
@@ -494,6 +543,8 @@ function Coffre() {
       focusDans('[data-action="renommer"]')
     },
     onDupliquer: () => void dupliquer(plan),
+    onRattrapage: () => void rattrapage(plan),
+    onRevenu: (p: PlanCoffre, texte: string) => void revenu(p, texte),
     onSupprimer: () => {
       setRenommage(null)
       setASupprimer(plan.id)
@@ -856,6 +907,10 @@ interface ProprietesFiche {
   onValiderRenommage: (e: FormEvent) => void
   onAnnulerRenommage: () => void
   onDupliquer: () => void
+  /** « Faire une version de rattrapage » (autre tirage, même structure et mêmes points). */
+  onRattrapage: () => void
+  /** Après « Revenir à cette version » (section « Versions », 0021). */
+  onRevenu: (plan: PlanCoffre, texte: string) => void
   onSupprimer: () => void
   onAnnulerSuppression: () => void
   onConfirmerSuppression: () => void
@@ -885,6 +940,7 @@ function PastilleType({ type }: { type: TypePlan }) {
 /** Fiche de l'enregistrement choisi (colonne de droite, ou tiroir ouvert sur téléphone). */
 function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
   const { plan, resume } = p
+  const rattachement = lireRattachement(plan.contenu.rattachement)
   const annuler = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (p.confirmation) annuler.current?.focus()
@@ -897,6 +953,11 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
     resume.calculatrice ? `Calculatrice ${resume.calculatrice === 'interdite' ? 'interdite' : 'autorisée'}` : '',
     plan.contenu.entete.typeDocument === 'examen' && plan.contenu.entete.session?.trim() ? plan.contenu.entete.session.trim() : '',
     plan.contenu.entete.versionAmenagee ? 'Version aménagée' : '',
+    // Document en cours du panneau (09/12/2026) : classe du carnet, date du document, évaluation annoncée.
+    rattachement?.classeNom ? `Classe ${rattachement.classeNom}` : '',
+    /^\d{4}-\d{2}-\d{2}$/.test(plan.contenu.entete.date ?? '') ? `Date du document : ${plan.contenu.entete.date.split('-').reverse().join('/')}` : '',
+    rattachement?.evenementId ? 'Lié à une évaluation de Mes classes' : '',
+    rattachement?.role === 'rattrapage' ? 'Version de rattrapage' : '',
   ].filter(Boolean)
   const totalProcessus = resume.parProcessus.reduce((t, n) => t + n, 0)
   const remediation = plan.contenu.remediation
@@ -1001,6 +1062,8 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
 
       <QuestionsFigeesBloc plan={plan} client={p.client} etatTable={p.etatFigees} figeLe={p.figeLe} cartouche={p.cartoucheFiger} onFige={p.onFige} onTableAbsente={p.onTableAbsente} />
 
+      <VersionsDocument client={p.client} plan={plan} occupe={p.occupe} onRevenu={p.onRevenu} />
+
       {(p.origine || p.remediations.length > 0 || remediation) && (
         <div className="coffre-fiche-bloc coffre-liee">
           {remediation &&
@@ -1058,6 +1121,16 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
             )}
             <button type="button" className="carnet-bouton" disabled={p.occupe} onClick={p.onDupliquer}>
               Dupliquer
+            </button>
+            <button
+              type="button"
+              className="carnet-bouton"
+              data-action="rattrapage"
+              disabled={p.occupe || !!remediation}
+              title={remediation ? 'Une feuille de remédiation ne se re-tire pas.' : 'Copie avec un autre tirage : même structure, mêmes points, nommée « … — rattrapage »'}
+              onClick={p.onRattrapage}
+            >
+              Faire une version de rattrapage
             </button>
             <button type="button" className="carnet-bouton coffre-danger" data-action="supprimer" disabled={p.occupe} onClick={p.onSupprimer}>
               Supprimer…

@@ -103,7 +103,10 @@ function erreurPartage(brute: unknown): Error {
 export function planSansCartouche(plan: PlanDocument): PlanDocument {
   const { cartouche: _retire, ...entete } = plan.entete
   void _retire
-  return { ...plan, entete }
+  // Classe du carnet et évaluation annoncée (`rattachement`, 09/12/2026) : jamais partagées (0021 le garantit aussi).
+  const { rattachement: _classe, ...reste } = plan
+  void _classe
+  return { ...reste, entete }
 }
 
 export function resumePartage(plan: PlanDocument, type: TypePlan): ResumePartage {
