@@ -240,7 +240,7 @@
 }
 .diapo-atelier-plein:hover { background: #ece9f8; }
 .diapo-atelier { position: relative; flex: 1; min-height: 0; overflow: hidden; overscroll-behavior: contain; background: #fff; border: 1px solid #e4eaee; border-radius: 6px; }
-.diapo-atelier.defile { overflow-y: auto; scroll-behavior: smooth; }
+.diapo-atelier.defile { overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
 .diapo-atelier-place { position: absolute; left: 0; top: 0; }
 /* Disposition `defile` (atelier très haut) : figure et premier réglage en grand, la suite défile ; une pastille le dit. */
 .diapo-atelier-suite {

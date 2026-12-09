@@ -58,6 +58,17 @@ const FEUILLE = `
 [${ATTR_LARGE}] { max-width: none !important; }
 `
 
+/** Largeur d'une barre de défilement CLASSIQUE (Chrome / Edge sous Windows : ≈ 15–17 px), 0 quand elles se
+ * superposent au contenu (macOS, tablettes, téléphones). Sonde posée un instant dans la zone. */
+function largeurBarre(zone: HTMLElement): number {
+  const sonde = document.createElement('div')
+  sonde.style.cssText = 'position:absolute;left:0;top:0;width:100px;height:100px;overflow:scroll;visibility:hidden;pointer-events:none'
+  zone.appendChild(sonde)
+  const l = sonde.offsetWidth - sonde.clientWidth
+  sonde.remove()
+  return Math.max(0, l)
+}
+
 const deuxImages = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
 
 function fondVisible(st: CSSStyleDeclaration): boolean {
@@ -150,6 +161,15 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
   let enCours = false
   let relancer = false
   let raf = 0
+  let barre: number | null = null
+  /** Taille extérieure de la zone (bordure comprise) lors du dernier choix : seule une VRAIE variation la relance. */
+  let tailleChoix: [number, number] = [0, 0]
+  /** Instants des derniers changements de zoom de `reajuster` (plafond : au-delà, le zoom ne fait plus que baisser). */
+  let changements: number[] = []
+  /** Plafond atteint : le zoom ne remonte plus jusqu'au prochain choix complet. */
+  let fige = false
+  /** Fin du dernier choix complet (`performance.now()`). */
+  let finChoix = 0
   let feuillePosee: ShadowRoot | null = null
   const nettoyages: (() => void)[] = []
 
@@ -261,9 +281,23 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
       })
   }
 
+  /**
+   * Surface utile de la zone, INDÉPENDANTE de la présence d'une barre de défilement (Clignotement, 09/12/2026) :
+   * taille extérieure moins les bordures ; en `defile`, la barre (classique) est toujours retirée de la largeur,
+   * qu'elle soit déjà affichée ou non. Sans barre affichée, identique à `clientWidth` / `clientHeight` d'avant.
+   */
+  const tailleZone = (mode: ModeDisposition): [number, number] => {
+    const st = getComputedStyle(zone)
+    const bx = (parseFloat(st.borderLeftWidth) || 0) + (parseFloat(st.borderRightWidth) || 0)
+    const by = (parseFloat(st.borderTopWidth) || 0) + (parseFloat(st.borderBottomWidth) || 0)
+    if (barre === null) barre = largeurBarre(zone)
+    return [zone.offsetWidth - bx - (mode === 'defile' ? barre : 0), zone.offsetHeight - by]
+  }
+
   const zoomPour = (m: Mesure, mode: ModeDisposition) => {
-    const lz = zone.clientWidth - 2 * MARGE
-    const hz = zone.clientHeight - 2 * MARGE
+    const [l, h] = tailleZone(mode)
+    const lz = l - 2 * MARGE
+    const hz = h - 2 * MARGE
     if (mode === 'defile') return Math.min(ZOOM_MAX, lz / m.l, hz / Math.max(1, m.figBas - m.y + 8))
     return Math.min(ZOOM_MAX, lz / m.l, hz / m.h)
   }
@@ -271,9 +305,11 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
   const placer = () => {
     if (!choix) return
     const { mesure: m, zoom: z, mode } = choix
-    const lz = zone.clientWidth
-    const hz = zone.clientHeight
-    const tient = m.h * z <= hz - 2 * MARGE + 1
+    const [lz, hz] = tailleZone(mode)
+    // `pile` et `cote` tiennent PAR CONSTRUCTION (zoom calé sur la hauteur) : l'arrondi du zoom au centième (vers
+    // le haut, jusqu'à 0,5 % de la hauteur) ne doit pas les faire passer en défilement — c'était la boucle du
+    // clignotement : défilement → barre → zone plus étroite → nouveau choix → plus de défilement → barre partie…
+    const tient = mode !== 'defile' || m.h * z <= hz - 2 * MARGE + 1
     hote.style.zoom = String(z)
     place.style.left = `${Math.round((lz - m.l * z) / 2 - m.x * z)}px`
     place.style.top = `${Math.round((tient ? (hz - m.h * z) / 2 : MARGE) - m.y * z)}px`
@@ -300,6 +336,7 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
       return
     }
     enCours = true
+    tailleChoix = [zone.offsetWidth, zone.offsetHeight]
     try {
       place.style.opacity = '0'
       retirerCote(el)
@@ -329,7 +366,7 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
       let meilleur = candidats.reduce((a, c) => (c.score > a.score * (c.mode === 'cote' && a.mode === 'pile' ? 1.15 : 1.02) ? c : a))
       const zd = zoomPour(pile, 'defile')
       const scoreDefile = pile.fig[0] * pile.fig[1] * zd * zd
-      if (pile.h * zd > zone.clientHeight && scoreDefile > meilleur.score * 1.6 && pile.figBas > pile.y) {
+      if (pile.h * zd > tailleZone('pile')[1] && scoreDefile > meilleur.score * 1.6 && pile.figBas > pile.y) {
         meilleur = { mode: 'defile', colonne: 0, zoom: zd, mesure: pile, score: scoreDefile }
       }
       if (meilleur.mode === 'cote') {
@@ -341,6 +378,9 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
         meilleur.zoom = zoomPour(meilleur.mesure, 'cote')
       }
       choix = { mode: meilleur.mode, colonne: meilleur.colonne, zoom: Math.round(meilleur.zoom * 100) / 100, mesure: meilleur.mesure }
+      changements = []
+      fige = false
+      finChoix = performance.now()
       placer()
       surChoix?.({ mode: choix.mode, zoom: choix.zoom, figure: [Math.round(choix.mesure.fig[0] * choix.zoom), Math.round(choix.mesure.fig[1] * choix.zoom)] })
     } finally {
@@ -366,7 +406,22 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
     if (!m) return
     const a = choix.mesure
     if (Math.abs(m.l - a.l) < 3 && Math.abs(m.h - a.h) < 3 && Math.abs(m.x - a.x) < 3 && Math.abs(m.y - a.y) < 3) return
-    choix = { ...choix, mesure: m, zoom: Math.round(zoomPour(m, choix.mode) * 100) / 100 }
+    // Hystérésis : le zoom baisse dès qu'il le faut (tout doit tenir), mais ne remonte que pour un gain d'au moins
+    // 4 % — sinon un curseur qu'on fait glisser (texte un peu plus court, un peu plus long) fait « pomper » l'atelier.
+    // Pendant la 1,5 s qui suit un choix complet (polices, rendu tardif du widget), il remonte librement : mêmes
+    // dispositions qu'avant le 09/12/2026.
+    // Plafond : la taille mesurée (non zoomée) peut dépendre du zoom lui-même (une ligne qui passe ou non à la ligne
+    // selon l'arrondi des polices : 720 px à ×0,80, 749 px à ×0,83 pour `cercles-deux-points-widget`) — ×0,80 → ×0,83 →
+    // ×0,80… à chaque image. Plus de 4 changements en 2 s : le zoom ne remonte plus (baisse seule = converge) jusqu'au
+    // prochain choix complet.
+    const t = performance.now()
+    changements = changements.filter((c) => t - c < 2000)
+    if (changements.length >= 4) fige = true
+    const nouveau = Math.round(zoomPour(m, choix.mode) * 100) / 100
+    const monte = !fige && (nouveau > choix.zoom * 1.04 || (t - finChoix < 1500 && nouveau > choix.zoom))
+    const zoom = nouveau < choix.zoom || monte ? nouveau : choix.zoom
+    if (zoom !== choix.zoom) changements.push(t)
+    choix = { ...choix, mesure: m, zoom }
     placer()
   }
   const planifier = () => {
@@ -386,22 +441,26 @@ export function disposerAtelier(zone: HTMLElement, place: HTMLElement, hote: HTM
     await document.fonts?.ready
     if (!vivant) return
     await choisir()
-    // Zone redimensionnée (plein écran de l'atelier) : nouvelle disposition. Le premier rappel (immédiat) est ignoré.
-    let premier = true
+    // Zone redimensionnée (plein écran de l'atelier) : nouvelle disposition. Seule compte la taille EXTÉRIEURE
+    // (`border-box`, comparée à celle du dernier choix, ≥ 2 px) : une barre de défilement qui apparaît ou disparaît
+    // ne change que la boîte intérieure et ne relance plus rien. Anti-rebond de 100 ms (transition du plein écran).
+    let attente = 0
     const roZone = new ResizeObserver(() => {
-      if (premier) {
-        premier = false
-        return
-      }
-      void choisir()
+      window.clearTimeout(attente)
+      attente = window.setTimeout(() => {
+        if (!vivant) return
+        if (Math.abs(zone.offsetWidth - tailleChoix[0]) < 2 && Math.abs(zone.offsetHeight - tailleChoix[1]) < 2) return
+        void choisir()
+      }, 100)
     })
-    roZone.observe(zone)
+    roZone.observe(zone, { box: 'border-box' })
     const roWidget = new ResizeObserver(planifier)
     roWidget.observe(el)
     const mo = new MutationObserver(planifier)
     mo.observe(sr, { childList: true, subtree: true })
     zone.addEventListener('scroll', marquerFin, { passive: true })
     nettoyages.push(() => {
+      window.clearTimeout(attente)
       roZone.disconnect()
       roWidget.disconnect()
       mo.disconnect()

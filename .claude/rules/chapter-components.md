@@ -221,6 +221,41 @@ passe au-dessus du texte ; PAS de `text-transform: uppercase` sur les étiquette
   `condition-initiale-widget` « choisis la bonne piste ») : figure à 1 920 × 1 080 de 456–672 px de
   large à 827–1 134 px (×1,5 à ×1,9) ; 7 en `cote`, 2 en `pile` (déjà larges), 1 en `defile`
   (`multiplication-k-widget` : repère + curseur k en ×1,53, tableau et lecture dessous).
+  **Clignotement (09/12/2026)** — « des ateliers qui clignotent sur la diapo » : détecteur
+  `scripts/verif-projection/verif-ateliers-clignotement.mjs` (chaque diapo d'atelier de chaque chapitre,
+  `?inclure=ateliers`, 1 280 × 720 / 1 920 × 1 080 / 870 × 400 ; 6 s au repos avec la barre du bas qui se masque puis
+  revient, puis les deux premiers curseurs poussés min / max / milieu ; MutationObserver sur l'opacité de
+  `.diapo-atelier-place`, le `zoom` de l'hôte, la position, `data-disposition`, `defile`). Barres de défilement
+  CLASSIQUES (Chrome / Edge sous Windows) : `--hide-scrollbars`, mis d'office par Playwright en headless, est retiré —
+  sinon la première boucle ne se voit pas (c'est pourquoi les vérifications d'avant ne l'avaient jamais vue). Avant :
+  sur 1 050 diapos (350 × 3 tailles), 18 clignotaient AU REPOS (6 ateliers, aux trois tailles : `resultante-vecteurs`,
+  `traversee-riviere`, `fibonacci-nombre-d-or` ×2 — ≈ 30–36 recalculs complets en 6 s, atelier blanc une image sur deux
+  — ; `cercles-deux-points`, `reduire-translation` — 170–370 changements de zoom en 6 s, à chaque image) et 215 de plus
+  dès qu'on touchait un curseur (73 diapos, 57 ateliers ; 209 fois un recalcul complet, atelier blanc, pendant le glissé). Deux causes :
+  1. **Boucle zone ↔ barre de défilement** : le zoom arrondi au centième peut dépasser d'un cheveu (≤ 0,5 %) la hauteur
+     → `tient` faux → classe `defile` (`overflow-y: auto`) → la barre apparaît → la boîte intérieure de la zone
+     rétrécit de 15 px → `roZone` relançait `choisir()` (opacité à 0, zoom 1) → le choix fait SANS la barre tient → plus
+     de `defile` → la barre part → `roZone` → … toutes les ≈ 175 ms. Un curseur qui change un peu la taille du contenu
+     (`reajuster`) y faisait entrer presque n'importe quel atelier.
+  2. **Rétroaction du zoom** : la taille mesurée (non zoomée) dépend du zoom lui-même (lignes qui passent ou non à la
+     ligne selon l'arrondi des polices : `cercles-deux-points` mesure 720 px de haut à ×0,80 et 749 px à ×0,83) →
+     `reajuster` alternait ×0,80 / ×0,83 à chaque image (aussi sans barre classique : macOS, tablettes).
+  Correction (aucun widget modifié) : `pile` et `cote` tiennent PAR CONSTRUCTION (jamais `defile` pour un arrondi) ;
+  surface utile `tailleZone(mode)` = taille extérieure moins les bordures, indépendante de la barre (identique à
+  `clientWidth` d'avant quand il n'y a pas de barre), la barre classique (`largeurBarre`, sonde mesurée une fois) étant
+  toujours retirée en `defile` ; `roZone` observe la `border-box`, ne relance `choisir()` que si la taille extérieure a
+  changé d'au moins 2 px depuis le dernier choix (plein écran, fenêtre), anti-rebond de 100 ms ; `overflow-x: hidden`
+  en `defile` (pas de barre horizontale) ; `reajuster` : le zoom baisse dès qu'il le faut mais ne remonte que pour un
+  gain ≥ 4 % (hystérésis ; libre pendant la 1,5 s qui suit un choix complet, comme avant), et plus du tout après 4
+  changements en 2 s (plafond `fige` : baisse seule = converge) jusqu'au prochain choix complet. Le critère du détecteur
+  pour un « va-et-vient » du défilement : deux bascules à moins de 200 ms (une bascule par cran de curseur, ≥ 250 ms,
+  suit le contenu : `bayes-test-medical`, `pascal-vivant`, légitime). Après : 0 clignotement au repos, 0 aux curseurs
+  sur les 1 050 diapos. Mode + zoom identiques diapo par diapo pour 811 des 817 diapos qui ne clignotaient pas ; les 6
+  autres = `binomiale-positions` (`defile`, ×2,13 → ×2,11 : la barre classique est désormais retirée de la largeur dès le
+  choix : le contenu ne passe plus sous elle ; identique sans barre classique) ; 162 diapos (38 ateliers, `cote` / `pile`) perdent
+  seulement une classe `defile` inutile due à l'arrondi (barre de défilement pour quelques pixels). Les 6 ateliers qui clignotaient gardent
+  leur mode (zoom à ±0,03, la valeur basse de leur ancienne oscillation). Plein écran de l'atelier toujours
+  recalculé (`resultante-vecteurs` ×0,74 → ×0,89 → ×0,74, aucun recalcul au repos).
   **Plein écran de l'atelier** (`EtatProjection.atelierPlein`, partagé ; retombe à faux en changeant de
   diapo) : l'atelier seul sur toute la diapo (`.diapo[data-plein]` : ni titre ni filet, marge 6 px,
   nouvelle disposition mesurée), API Fullscreen demandée dans la fenêtre où l'on clique si la page n'y est
