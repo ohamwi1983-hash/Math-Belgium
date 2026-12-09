@@ -65,6 +65,9 @@ par point et par appareil) : `0017_pas_compris_plusieurs_passages.sql` (section 
 après).
 « Copie figée des questions » d'un enregistrement du coffre (texte exact des documents, vu et imprimé depuis la fiche, jamais
 partagé) : `0019_questions_figees.sql` (section « Copie figée des questions » en fin de fichier).
+Annotations de projection PAR CLASSE gardées dans le compte, « Cours projetés » publiés sur la page de classe (lecture seule +
+PDF stocké) et toutes les séances de l'année sur la page de classe : `0020_annotations_projection.sql` (section « Annotations de
+projection par classe, cours projetés et séances de l'année (0020) » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -1415,7 +1418,10 @@ d'élève ne remonte** (côté élève, seuls le code et la dernière version vu
   QU'ÉCRIT (affiché en texte brut, `pre-line`), exercices joints ;
 - séances : les 3 dernières jusqu'à aujourd'hui — date, heure (si publiée), chapitre, étapes vues (sous-parties si
   partielles) ; depuis le 04/12/2026, suivies des séances ANTÉRIEURES du chapitre en cours (voir « Page de classe des élèves
-  refaite » en fin de fichier) ;
+  refaite » en fin de fichier) ; depuis le 09/12/2026, TOUTES les séances de l'année scolaire (rentrée FWB → aujourd'hui,
+  250 au plus, plus récentes d'abord ; « Voir les séances précédentes » côté élève, et « Revoir le cours de ce jour » sous une
+  séance dont la projection annotée a été publiée — section « Annotations de projection par classe… (0020) » en fin de
+  fichier) ;
 - JAMAIS : remarque de séance, objectif et compétences, école, autres classes, autres événements (sorties, absences…),
   nom du professeur (ajouté par la base seulement si coché). Titres d'étapes en RichText (KaTeX côté élève), liens
   construits côté élève à partir des slugs / ids validés (aucune URL stockée).
@@ -2780,3 +2786,105 @@ pas l'administration). Vouvoiement ; « Vos enregistrements restent sur cet appa
   sans entrée ni supabase-js (10) ; logique pure (rythme identique au prototype à 90–190 mots/min, validations, CRC-32) : 31.
   Pas testé : le vrai micro d’un smartphone.
 
+
+## Annotations de projection par classe, cours projetés et séances de l'année (0020) — 09/12/2026
+
+Demandes du professeur (09/12/2026) : (1) « J'ai plusieurs classes de 4e (4Gb, 4Ge). Si je projette le cours pour la 4Gb et
+que je fais des annotations, elle sera différente de la projection pour la 4Ge ? » → oui ; « j'aimerais ne pas les perdre si
+je passe à un autre navigateur » ; (2) publier la projection annotée d'une classe sur sa PAGE DE CLASSE (élèves sans compte) :
+lecture seule ET PDF stocké, seulement avec son accord, jusqu'à ce qu'il la retire ; (3) page de classe : « Voir les séances
+précédentes » (toute l'année) et « Revoir le cours de ce jour » sous chaque séance dont la projection a été publiée.
+Côté projection (classe, conservation, synchronisation, conflit, lecture seule) : `.claude/rules/chapter-components.md`,
+« Projection annotée ». AUCUNE donnée d'élève : seulement les traits, textes et pages blanches du professeur.
+
+**Schéma 0020** (`supabase/migrations/0020_annotations_projection.sql`, UN fichier, idempotent, à coller APRÈS 0019 ; suppose
+0001, 0002 et 0010 ; « Success. No rows returned ») :
+
+| Objet | Contenu | Règles |
+| --- | --- | --- |
+| `projection_annotations` | `prof_id` (défaut `auth.uid()`), `chapitre` (`niveau/slug`), `classe_id` (NULL = « Sans classe »), `classe_cle` (générée : id en texte ou `''`), `format` (`gzip-base64` / `json`), `donnees`, `taille`, `version`, `maj`, `cree_le` | unique `(prof_id, chapitre, classe_cle)` (NULL ne casse pas l'unicité) ; ≤ 2 Mo (`taille` et `char_length(donnees)`) ; chapitre au format d'un slug ; FK COMPOSÉE `(classe_id, prof_id) → classes (id, proprietaire)` on delete cascade (classe d'un autre : 23503 sans rien révéler) ; déclencheur : `version` +1 et `maj = now()` à chaque écriture (posés par la base), propriétaire / chapitre / classe immuables, 300 lignes au plus par professeur |
+| `projection_publications` | `prof_id`, `classe_id` (non NULL), `chapitre`, `titre` (≤ 200, numéro du professeur s'il numérote, jamais celui du site), `jour` (date de Bruxelles, défaut), `choix` (points + inclusions projetés, objet ≤ 8 Ko), `format`, `donnees` (COPIE FIGÉE), `taille`, `pdf_chemin`, `pdf_taille` (≤ 15 Mio), `pdf_url` (https, ≤ 2 000), `pdf_expire`, `publie_le` | unique `(prof_id, classe_id, chapitre, jour)` : republier le même jour REMPLACE ; FK composée vers la classe (cascade) ; déclencheur : chemin du PDF imposé `<prof>/<classe>/<publication>.pdf` (sinon 23514 « Chemin du PDF invalide »), 200 publications et 250 Mo de PDF au plus par professeur (23514, message en français), `publie_le` posé quand la copie change |
+| seau Storage `projections` | PRIVÉ, `application/pdf` seulement, 15 Mio par fichier (`insert … on conflict (id) do update` : remis à ses réglages à chaque exécution) | politiques sur `storage.objects` (supprimées puis recréées) : le professeur ne lit / ajoute / remplace / supprime que sous SON dossier (`(storage.foldername(name))[1] = auth.uid()`), compte actif ; `anon` : rien (aucune liste possible) |
+| `page_classe_par_code(code)` | interne, SECURITY DEFINER, `search_path = ''`, AUCUN client ne l'exécute | MÊMES protections que `lire_page_classe` (0010) : code normalisé, compte du professeur actif, essais RATÉS comptés dans les MÊMES compteurs `essais_page_classe` (30 par IP hachée / 10 min, 600 pour tout le site / heure ; au-delà « trop_essais » SANS regarder le code) |
+| `lire_cours_projetes(code)` | `anon` + `authenticated` | `{statut:'ok', cours:[{id, chapitre, titre, jour, publie_le, pdf}]}` (60 au plus, plus récents d'abord) ; jamais les annotations |
+| `lire_cours_projete(code, id)` | `anon` + `authenticated` | une publication DE LA CLASSE DU CODE : `choix`, `format`, `donnees`, `pdf_url` si encore valable ; id inconnu / d'une autre classe / mal formé → `absent` (non compté : il faut déjà le bon code) |
+| `pages_classe_contenu_valide` | 64 Ko → **256 Ko** (toutes les séances de l'année) | mêmes clés seules, mêmes listes ; `drop constraint if exists … add constraint` ; relancer 0010 ensuite ne rétrécit rien |
+
+Droits : `anon` rien sur les tables ; `authenticated` : `select`, `delete` ; `insert (chapitre, classe_id, format, donnees, taille)` /
+`update (format, donnees, taille)` sur les annotations, `insert (classe_id, chapitre, titre, choix, format, donnees, taille)` /
+`update (titre, choix, format, donnees, taille, pdf_*)` sur les publications (droits de colonne : propriétaire, version, dates →
+42501). RLS : le sien, compte actif (`prof_id = auth.uid() and est_actif()`) ; l'administrateur ne voit rien de plus.
+`supprimer_mon_compte()` inchangé : lignes en cascade avec le profil (les PDF restent alors dans le seau ; « Retirer » les supprime).
+**Vérifié** sur Postgres 16 local (faux schémas `auth` / `storage`, 0001 → 0020, 0020 ×3, 0010 relancé après 0020) : insertions
+« Sans classe » / 4Gb / 4Ge, doublon 23505, version +1, version périmée → 0 ligne, `prof_id` 42501, classe d'un autre 23503,
+plus de 2 Mo 23514, chapitre mal formé 23514, publication + doublon du jour 23505, chemin du PDF d'un autre 23514, fichier dans le
+dossier d'un autre refusé (RLS), un autre professeur ne voit / ne modifie / ne supprime rien, fonction interne refusée,
+`anon` 42501 sur les tables, lecture par code (liste, un cours, id inconnu / mal formé → absent, mauvais code → inconnu), 31
+essais ratés → « trop_essais » même avec le bon code, page de classe 234 Ko acceptée / 300 Ko refusée, cascade de la classe.
+
+**Synchronisation** (`lib/projection/annotationsCompte.ts`, `synchroCompte.ts`, `synchroAnnotations.ts` PUR) : le navigateur
+reste la source immédiate (IndexedDB) ; envoi 5 s après le dernier changement (au plus 30 s), à la page cachée et en quittant,
+`fetch` keepalive à la fermeture (≤ 60 Ko : clé publique + jeton de session, PATCH filtré sur la version) ; lecture au lancement ;
+décision par EMPREINTE du contenu (`decider`) ; conflit → le plus récent gardé, l'autre mis de côté dans le navigateur et
+proposé (« Garder celle-ci / Reprendre l'autre »). Les annotations « Sans classe » d'avant partent au compte au premier
+lancement. 0020 absente (PGRST205 / PGRST202 / 42P01 / « schema cache ») : tout marche comme avant, indicateur « Gardées dans
+ce navigateur ». Requêtes : une lecture par chapitre et classe au lancement, puis au plus un envoi toutes les 5 s pendant qu'on
+écrit (aucune rafale : une ligne par chapitre et classe, version entière remplacée).
+
+**Taille mesurée** (`node scripts/verif-projection/tester-annotations-classe.mjs`, traits réalistes : 35 à 145 points au dixième) :
+séance typique (14 diapos × 6 traits, 2 pages blanches) JSON 140 Ko → **60 Ko** compressés (43 %) ; séance chargée (30 diapos ×
+15 traits, 6 pages blanches + courbes) 799 Ko → **341 Ko** ; la borne de 2 Mo = séance démesurée (120 diapos × 60 traits ≈
+5,1 Mo, refusée proprement : « Trop volumineuses pour votre compte »). 500 Mo de base : ≈ 8 000 séances typiques.
+
+**Cours projetés** (`lib/projection/publicationsCours.ts`) : `publierCours` (copie figée encodée ; ligne du jour reprise si elle
+existe ; PDF ALLÉGÉ fabriqué chez le professeur — images 1 280 × 720, JPEG 0,72 — envoyé `upsert` au chemin imposé, URL signée
+365 jours ; PDF > 15 Mo ou refusé : publié sans PDF, avec un message ; ancien PDF retiré s'il ne correspond plus), `listerCoursClasse`,
+`retirerCours` (fichier PUIS ligne), `placePdf`, `renouvelerUrls` (URL qui expire dans moins de 60 jours re-signée à l'ouverture
+de la page des élèves du carnet). **Pourquoi une URL signée longue et pas courte** : Postgres ne sait pas signer une URL de
+Storage (il faudrait la clé secrète, jamais dans le site) et une politique `anon` sur le seau permettrait de LISTER tous les
+fichiers ; le professeur (propriétaire) signe à la publication, seules les fonctions à code la donnent, « Retirer » supprime le
+fichier (l'URL meurt avec lui). Limite : une URL recopiée reste valable jusqu'au retrait (comme un PDF téléchargé).
+- Fin de projection (vue qui pilote) : « Publier ces annotations sur la page de la 4Gb ? Oui, publier / Pas cette fois » DANS
+  la boîte existante (Matière vue proposée ou « Télécharger vos annotations ? ») — jamais une boîte de plus, rien sans accord.
+- Page des élèves du carnet (`/carnet/classe/:id/eleves`, `components/carnet/CoursProjetesProf.tsx`) : « Cours projetés publiés »
+  par chapitre, plus récents d'abord, date, « PDF 412 Ko » / « sans PDF », place des PDF « … sur 250 Mo », « Retirer »
+  (confirmation dans la ligne, Échap / Annuler) ; 0020 absente : « collez … 0020 … ».
+- Page de classe (`/classe`) : carte « Cours projetés » (par chapitre, plus récents d'abord, « · PDF ») lue par
+  `lire_cours_projetes` seulement une fois la page confirmée par le serveur (jamais pour un code douteux) ; « Revoir le cours de
+  ce jour » sous une séance (même chapitre, même jour : `pageClasseVue.ts::coursDuJour`). « Voir comme un élève » : même
+  affichage (état de navigation `{ code, apercu }` vers la lecture seule, rien n'est gardé).
+- Lecture seule `/classe/cours/:id` (`components/projection/RevoirCours.tsx`, publique, `noindex`, non pré-rendue, `lazy`) : code
+  de l'appareil (`classe:code`) ou de la page qui y mène ; aucun outil, rien d'enregistré, rien d'écrit côté serveur ; « Télécharger
+  en PDF » (fabriqué sur l'appareil de l'élève) et « PDF du professeur ». Mauvais code : « Le code de ta classe ne marche plus » ;
+  publication retirée : « Ce cours n'est plus publié ».
+
+**Séances de l'année sur la page de classe** (`pageClasseContenu.ts::seancesPubliees`) : toutes les séances de la classe depuis la
+rentrée FWB (`carnetAgenda.ts::rentreeDe`, les 3 dernières toujours), 250 au plus (`MAX_SEANCES_PUBLIEES`), plus récentes d'abord,
+compactes (date, heure si publiée, chapitre, points vus) ; jamais publié : inchangé (remarque, objectif, compétences, école…).
+Mesuré : 150 séances d'une année ≈ 34 Ko (un point par séance, heure publiée). Copie > 240 Ko : les plus anciennes partent
+(`pageClasse.ts::rognerContenu`). **0020 pas collée** (limite de 64 Ko de 0010) : `publierContenu` réessaie aussitôt avec la copie
+rognée à 60 Ko (les plus anciennes séances partent, jamais les 3 dernières) — limite : la comparaison avec la copie complète
+republie alors à chaque ouverture du carnet jusqu'à 0020. Côté élève (`ClassePage.tsx::DernieresSeances`,
+`pageClasseVue.ts::groupesPrecedentes`) : sous les 3 dernières, « Voir les séances précédentes (n) » déplie les séances
+antérieures regroupées par chapitre (groupes consécutifs), plus récentes d'abord, par tranches de 15 (« Voir plus (k encore) »),
+« Masquer les séances précédentes » ; carnet : résumé « 3 dernières séances (et n précédentes de l'année, derrière « Voir les
+séances précédentes ») ».
+
+**Vérifications** : `node scripts/verif-projection/tester-annotations-classe.mjs` (logique pure) ;
+`scripts/verif-projection/verif-annotations-classe.mjs <build de test> <captures>` (Playwright, faux Supabase étendu : tables
+`projection_annotations` / `projection_publications`, Storage en mémoire, `lire_cours_projetes` / `lire_cours_projete`, options
+`sans0020`, panne `localStorage['faux-supabase:panne-annotations'] = 'hors-ligne'`, « serveur » remplacé au prochain chargement
+`localStorage['faux-supabase:db-suivante']` pour simuler deux navigateurs) — 70 vérifications pures, 103 Playwright (heure figée
+mercredi 9/12/2026 8 h 40 : 4e C proposée ; ancienne conservation « Sans classe » relue à l'identique ; 4e C / 4e D distinctes,
+rechargement, « Nouvelle séance » d'une seule classe ; autre navigateur ; hors ligne puis `online` ; conflit et « Reprendre
+l'autre » ; deux écrans ; export PDF ; publication, page de classe téléphone clair / sombre, séances précédentes par tranches, lien
+du jour, lecture seule, PDF de l'élève, mauvais code, « Voir comme un élève », « Retirer » ; visiteur). Suites relancées :
+`verif-ecran-blanc` (83), `verif-deux-ecrans` (18), `verif-classe-eleve` (250), `verif-page-classe` (306),
+`tester-page-classe-eleve.mjs` (82, attentes passées à « toute l'année »).
+**PDF publié mesuré** (25 diapos, une annotée) : **1,1 Mo** allégé (export plein : 2,7 Mo) → 250 Mo par professeur ≈ 220 cours
+publiés ; 1 Go de Storage gratuit ≈ 900 cours pour tout le projet (« Retirer » libère la place ; plafond SQL par professeur).
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0020_annotations_projection.sql` → Run → « Success. No rows returned »
+(le seau `projections` apparaît dans Storage). À vérifier contre le vrai projet : envoi des annotations et version, lecture sur un
+autre navigateur, publication (PDF dans `projections/<prof>/<classe>/…`, URL signée qui s'ouvre sur un téléphone sans compte),
+« Retirer » (fichier supprimé), et que les politiques de Storage acceptent `storage.foldername` (fonction de Supabase).

@@ -10,7 +10,7 @@
  * DEFINER, seule porte ouverte à `anon`) : seules les rubriques publiées, limite d'essais.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { lireReponsePageClasse, REGLAGES_PAGE_DEFAUT, type ContenuPageClasse, type ReglagesPageClasse, type ReponsePageClasse } from './pageClasse'
+import { lireReponsePageClasse, REGLAGES_PAGE_DEFAUT, rognerContenu, TAILLE_MAX_CONTENU_0010, type ContenuPageClasse, type ReglagesPageClasse, type ReponsePageClasse } from './pageClasse'
 
 export interface PageClasseProf extends ReglagesPageClasse {
   classe_id: string
@@ -110,7 +110,11 @@ export async function enregistrerReglagesPage(c: SupabaseClient, classeId: strin
 }
 
 export async function publierContenu(c: SupabaseClient, classeId: string, contenu: ContenuPageClasse): Promise<string | null> {
-  const { data, error } = await c.from('pages_classe').update({ contenu }).eq('classe_id', classeId).select('publie_le').maybeSingle()
+  let { data, error } = await c.from('pages_classe').update({ contenu }).eq('classe_id', classeId).select('publie_le').maybeSingle()
+  // 0020 pas encore collée : la base refuse au-delà de 64 Ko (toutes les séances de l'année) → les plus anciennes partent.
+  if (error && String(error.code) === '23514' && /pages_classe_contenu/i.test(String(error.message ?? '')) && JSON.stringify(contenu).length > TAILLE_MAX_CONTENU_0010) {
+    ;({ data, error } = await c.from('pages_classe').update({ contenu: rognerContenu(contenu, TAILLE_MAX_CONTENU_0010) }).eq('classe_id', classeId).select('publie_le').maybeSingle())
+  }
   if (error) throw new ErreurPageClasse(error)
   const d = data as { publie_le?: unknown } | null
   return d && typeof d.publie_le === 'string' ? d.publie_le : new Date().toISOString()

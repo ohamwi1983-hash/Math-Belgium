@@ -32,6 +32,9 @@ export interface EtatProjection {
   /** Générateur ouvert par-dessus la diapo courante (id de l'exercice), null = la diapo. Retombe à null en changeant de
    * diapo ; l'écran blanc le cache sans le fermer (le générateur garde sa saisie, on le retrouve en rallumant). */
   exercice: string | null
+  /** Classe de la projection (09/12/2026 : annotations PAR CLASSE ; id d'une classe du carnet, null = « Sans classe »).
+   * Partagée : en deux écrans, la fenêtre de la classe suit la classe choisie dans la vue du professeur. */
+  classe: string | null
 }
 
 export type { Arc, Courbe, ElementAnnotation, Epingle, FondBlanc, PageBlanche, Trait } from '../../lib/projection/annotations'
@@ -92,7 +95,7 @@ export function clePageCourante(e: EtatProjection, diapos: Diapo[]): string {
  * l'état ; seule une fenêtre « active » (le professeur, ou une fenêtre qui a déjà agi / reçu un état)
  * répond. Rien n'est envoyé hors du navigateur.
  */
-export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Role, initial?: Pick<EtatProjection, 'fond' | 'blanches' | 'vues'> & { exercices?: Record<string, PageExercice[]> }) {
+export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Role, initial?: Pick<EtatProjection, 'fond' | 'blanches' | 'vues'> & { exercices?: Record<string, PageExercice[]> }, classe: string | null = null) {
   const [etat, setEtat] = useState<EtatProjection>(() => ({
     index: 0,
     pas: 0,
@@ -105,6 +108,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     atelierPlein: false,
     exercices: initial?.exercices ?? {},
     exercice: null,
+    classe,
   }))
   const etatRef = useRef(etat)
   etatRef.current = etat
@@ -141,7 +145,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       if (m.type === 'etat') {
         actif.current = true
         const n = Math.max(0, Math.min(diapos.length - 1, m.etat.index))
-        const etatRecu = { ...m.etat, index: n, fond: m.etat.fond ?? 'uni', blanches: m.etat.blanches ?? {}, vues: m.etat.vues ?? {}, atelierPlein: !!m.etat.atelierPlein, exercices: m.etat.exercices ?? {}, exercice: m.etat.exercice ?? null }
+        const etatRecu = { ...m.etat, index: n, fond: m.etat.fond ?? 'uni', blanches: m.etat.blanches ?? {}, vues: m.etat.vues ?? {}, atelierPlein: !!m.etat.atelierPlein, exercices: m.etat.exercices ?? {}, exercice: m.etat.exercice ?? null, classe: m.etat.classe ?? null }
         etatRef.current = etatRecu
         setEtat(etatRecu)
       } else if (m.type === 'demande') {
@@ -373,6 +377,13 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
   )
   /** « Nouvelle séance » : plus aucune page d'exercice. */
   const oublierExercices = useCallback(() => appliquer((e) => (Object.keys(e.exercices).length || e.exercice ? { ...e, exercices: {}, exercice: null } : e)), [appliquer])
+  /** Autres annotations posées sur place (autre classe, version du compte, « Reprendre l'autre ») : pages blanches, vues,
+   * fond, exercices projetés et classe ; écran blanc et générateur refermés (leurs pages ne sont plus les mêmes). */
+  const remplacerDonnees = useCallback(
+    (d: { classe: string | null; blanches: Record<string, PageBlanche[]>; vues: Record<string, string>; fond: FondBlanc; exercices?: Record<string, PageExercice[]> }) =>
+      appliquer((e) => ({ ...e, classe: d.classe, blanches: d.blanches, vues: d.vues, fond: d.fond, exercices: d.exercices ?? {}, blanc: false, exercice: null })),
+    [appliquer],
+  )
 
   const ecouter = useCallback((f: Ecouteur) => {
     ecouteurs.current.add(f)
@@ -411,6 +422,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     afficherExercice,
     majExercice,
     oublierExercices,
+    remplacerDonnees,
     pageExercice: () => pageExerciceCourante(etat, diapos),
     /** Exercice ouvert, même caché par l'écran blanc (le générateur reste monté). */
     pageExerciceOuverte: () => pageExerciceOuverte(etat, diapos),

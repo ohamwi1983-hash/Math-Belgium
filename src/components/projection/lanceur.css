@@ -55,3 +55,13 @@ input:focus-visible + .lanceur-case { outline: 2px solid var(--accent); outline-
 @media (max-width: 420px) { .lanceur-exports { grid-template-columns: 1fr; } }
 .lanceur-annotations span:last-child { display: flex; flex-direction: column; }
 .lanceur-annotations small { font: 400 13px/1.3 var(--sans); color: var(--ink-soft); }
+/* Classe de la projection (09/12/2026) */
+.lanceur-classe { display: flex; flex-direction: column; gap: 6px; }
+.lanceur-classe select { min-height: 48px; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); font: 500 16px var(--sans); max-width: 320px; }
+.lanceur-classe select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lanceur-classe small { font: 400 13px/1.35 var(--sans); color: var(--ink-soft); }
+.lanceur-conflit { padding: 12px 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent-soft, var(--paper)); font: 400 15px/1.45 var(--sans); color: var(--ink); }
+.lanceur-conflit p { margin: 0 0 10px; }
+.lanceur-conflit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 420px) { .lanceur-conflit-actions { grid-template-columns: 1fr; } }
+.lanceur-compte { display: block; font: 400 13px/1.35 var(--sans); color: var(--ink-soft); }

@@ -352,3 +352,13 @@ body:has(.cl-page) { background: var(--paper); }
 .cl-pied-page { padding: 0 2px; }
 .cl-classe > .cl-pied-page { margin-top: 28px; }
 .cl-pied-page .cl-confiance { margin: 0; }
+
+/* « Voir les séances précédentes » et « Cours projetés » (09/12/2026, 0020) */
+.cl-precedentes { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.cl-precedentes-liste:focus { outline: none; }
+.cl-precedentes-liste:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cl-precedentes-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.cl-revoir-cours { flex: 0 1 auto; border-color: var(--accent); }
+.cl-cours-liste { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-cours-pdf { font-weight: 500; color: var(--ink-soft); }
+.cl-precedentes-titre { margin: 0 0 4px; font: 700 13px/1.3 var(--sans); letter-spacing: 0.04em; color: var(--ink-soft); }

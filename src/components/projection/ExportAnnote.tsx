@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { ChapterContent } from '../../content/types'
 import type { ChoixProjection, Diapo as DonneesDiapo } from '../../lib/projection/diapos'
 import { resumeAnnotations } from '../../lib/projection/annotations'
@@ -74,18 +74,35 @@ function texteResume(r: { diapos: number; blanches: number; exercices?: number }
  * Palette « Télécharger » (barre d'outils ; menu de la vue du professeur) : PowerPoint annoté, PDF annoté,
  * « Nouvelle séance » (efface tout pour ce chapitre, après confirmation DANS la page).
  */
-export function PaletteExport({ exp, resume, nouvelleSeance, compacte = false }: { exp: ExportAnnote; resume: { diapos: number; blanches: number }; nouvelleSeance: () => void; compacte?: boolean }) {
+export function PaletteExport({
+  exp,
+  resume,
+  nouvelleSeance,
+  compacte = false,
+  nomClasse = null,
+  enTete,
+}: {
+  exp: ExportAnnote
+  resume: { diapos: number; blanches: number }
+  nouvelleSeance: () => void
+  compacte?: boolean
+  /** Classe de la projection (09/12/2026) : « Nouvelle séance » n'efface que la sienne. */
+  nomClasse?: string | null
+  /** Choix de la classe et état du compte (vue qui pilote). */
+  enTete?: ReactNode
+}) {
   const [confirmer, setConfirmer] = useState(false)
   const occupe = exp.etat.encours !== null
   return (
     <div className={`projection-palette projection-palette--export${compacte ? ' compacte' : ''}`} role="group" aria-label="Télécharger les annotations">
+      {enTete && !confirmer && <div className="export-compte">{enTete}</div>}
       {confirmer ? (
         <div className="export-confirmer" role="alertdialog" aria-labelledby="export-seance-titre" aria-describedby="export-seance-texte">
           <p id="export-seance-titre" className="export-titre">
             Nouvelle séance ?
           </p>
           <p id="export-seance-texte" className="export-texte">
-            Toutes les annotations et les pages blanches de ce chapitre seront effacées, dans ce navigateur. Téléchargez-les d’abord si vous voulez les garder.
+            Toutes les annotations et les pages blanches de ce chapitre{nomClasse ? ` pour la ${nomClasse} (les autres classes ne changent pas)` : ''} seront effacées. Téléchargez-les d’abord si vous voulez les garder.
           </p>
           <button
             type="button"
@@ -131,7 +148,23 @@ export function PaletteExport({ exp, resume, nouvelleSeance, compacte = false }:
  * « Quitter » avec des annotations : « Télécharger vos annotations ? PowerPoint · PDF · Quitter sans télécharger »
  * (elles restent de toute façon gardées dans ce navigateur). Après un téléchargement réussi, on quitte.
  */
-export function DialogueQuitter({ exp, resume, quitter, fermer }: { exp: ExportAnnote; resume: { diapos: number; blanches: number }; quitter: () => void; fermer: () => void }) {
+export function DialogueQuitter({
+  exp,
+  resume,
+  quitter,
+  fermer,
+  publication,
+  compte = false,
+}: {
+  exp: ExportAnnote
+  resume: { diapos: number; blanches: number }
+  quitter: () => void
+  fermer: () => void
+  /** « Publier ces annotations sur la page de la 4Gb ? » (0020 ; rien si la projection n'est pas faite pour une classe). */
+  publication?: ReactNode
+  /** Gardées aussi dans le compte du professeur. */
+  compte?: boolean
+}) {
   const occupe = exp.etat.encours !== null
   useEffect(() => {
     const surTouche = (e: KeyboardEvent) => {
@@ -152,8 +185,9 @@ export function DialogueQuitter({ exp, resume, quitter, fermer }: { exp: ExportA
       <div>
         <h2 id="quitter-titre">Télécharger vos annotations ?</h2>
         <p id="quitter-texte">
-          {texteResume(resume)}. Elles restent gardées dans ce navigateur : vous les retrouverez en relançant la projection de ce chapitre.
+          {texteResume(resume)}. Elles restent gardées dans ce navigateur{compte ? ' et dans votre compte' : ''} : vous les retrouverez en relançant la projection de ce chapitre.
         </p>
+        {publication}
         <div className="projection-accueil-actions">
           <button type="button" className="projection-bouton-plein" autoFocus disabled={occupe} onClick={() => void telecharger('pptx')}>
             <Pictogramme nom="telecharger" /> PowerPoint

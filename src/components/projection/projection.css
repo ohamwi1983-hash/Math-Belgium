@@ -837,3 +837,20 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 }
 .eq-bouton:hover { background: #eef2f5; }
 .eq-bouton.actif { background: #182430; border-color: #182430; color: #fff; }
+
+/* Classe de la projection et annotations gardées dans le compte (09/12/2026, 0020) — vue du professeur seulement */
+.export-compte { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; flex-basis: 100%; padding: 2px 4px 6px; border-bottom: 1px solid #e6edf1; }
+.projection-classe { display: inline-flex; align-items: center; gap: 8px; font: 500 14px var(--sans); color: #33434f; }
+.projection-classe select { min-height: 40px; padding: 0 8px; border: 1px solid #ccd8e0; border-radius: 6px; background: #fff; color: #182430; font: 500 15px var(--sans); }
+.projection-classe select:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.projection-compte { font: 500 13px/1.3 var(--sans); color: #51626f; }
+.projection-compte--ok { color: #2f6b45; }
+.projection-compte--attente, .projection-compte--trop-gros, .projection-compte--refus { color: #8a5a12; }
+.prof-surtitre .prof-compte { margin-left: 10px; font: 500 12px var(--sans); letter-spacing: 0; text-transform: none; }
+.projection-conflit h2 { font-size: 22px; }
+.projection-publier { margin: 12px 0; padding: 12px 14px; border: 1px solid #cfe0ea; border-radius: 8px; background: #f3f8fb; text-align: left; }
+.projection-publier-q { margin: 0 0 10px; font: 400 15px/1.45 var(--sans); color: #33434f; }
+.projection-publier-q strong { color: #182430; }
+.projection-publier-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.projection-publier-etat { margin: 0; font: 500 15px/1.4 var(--sans); color: #2f6b45; }
+.projection-publier-etat.erreur { color: #b23a3a; }

@@ -238,6 +238,32 @@ export function groupesSeances(seances: SeancePubliee[], max = MAX_SEANCES_AFFIC
   return groupes
 }
 
+/** « Voir les séances précédentes » (09/12/2026) : affichées par tranches pour rester lisibles au téléphone. */
+export const TRANCHE_SEANCES = 15
+
+/**
+ * Séances ANTÉRIEURES aux 3 dernières (toute l'année publiée), plus récentes d'abord, regroupées par chapitre comme
+ * « Mes dernières séances » (groupes consécutifs : un chapitre repris plus tard forme un nouveau groupe) ; `nombre` =
+ * combien en montrer (tranches de 15).
+ */
+export function groupesPrecedentes(seances: SeancePubliee[], nombre: number, apres = MAX_SEANCES_AFFICHEES): { groupes: GroupeSeances[]; total: number; montrees: number } {
+  const anciennes = seancesRecentes(seances).slice(apres)
+  const montrees = anciennes.slice(0, Math.max(0, nombre))
+  const groupes: GroupeSeances[] = []
+  for (const s of montrees) {
+    const dernier = groupes[groupes.length - 1]
+    if (dernier && dernier.niveau === s.niveau && dernier.chapitre === s.chapitre && (s.chapitre || dernier.titre === separerNumero(s.titre).titre)) dernier.seances.push(s)
+    else groupes.push({ niveau: s.niveau, chapitre: s.chapitre, titre: separerNumero(s.titre).titre, enCours: false, seances: [s] })
+  }
+  return { groupes, total: anciennes.length, montrees: montrees.length }
+}
+
+/** Cours projeté publié pour CE jour et CE chapitre (« Revoir le cours de ce jour ») : son id, sinon null. */
+export function coursDuJour(cours: { id: string; chapitre: string; jour: string }[], s: Pick<SeancePubliee, 'date' | 'niveau' | 'chapitre'>): string | null {
+  if (!s.niveau || !s.chapitre) return null
+  return cours.find((c) => c.chapitre === `${s.niveau}/${s.chapitre}` && c.jour === s.date)?.id ?? null
+}
+
 /** Précision d'un point vu dans une séance (sous-parties seulement) : « seulement : la définition, … ». */
 export function precisionSeance(p: string): string {
   const t = p.trim()

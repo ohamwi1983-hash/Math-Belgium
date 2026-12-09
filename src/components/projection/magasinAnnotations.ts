@@ -169,10 +169,15 @@ export class MagasinAnnotations {
   }
   /** « Nouvelle séance » : tout part, ici et dans l'autre fenêtre. */
   toutEffacer() {
-    this.pages = new Map()
+    this.remplacerTout([])
+  }
+  /** Autres annotations posées sur place (autre classe choisie, version du compte, « Reprendre l'autre ») : ici et dans
+   * l'autre fenêtre (deux écrans), annulations oubliées. */
+  remplacerTout(pages: [string, ElementAnnotation[]][]) {
+    this.pages = new Map(pages.map(([k, l]) => [k, l.map(copier)]))
     this.retraits = new Map()
     this.modifs = new Map()
-    this.envoyer?.({ type: 'annotations', de: this.id, toutes: [] })
+    this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane() })
     this.avis(null, true)
   }
 
@@ -246,19 +251,26 @@ export function donneesAnnotations(magasin: MagasinAnnotations, etat: Pick<EtatP
 }
 
 /**
- * Conservation dans le navigateur du professeur (IndexedDB, rien sur le serveur) : enregistrée 600 ms après le
- * dernier changement (annotation, page blanche, fond), et tout de suite quand la page se cache ou se ferme.
- * Renvoie `sauver` (immédiat), pour « Nouvelle séance ».
+ * Conservation dans le navigateur du professeur (IndexedDB), sous la clé de la classe de la projection
+ * (`etat.classe`) : enregistrée 600 ms après le dernier changement (annotation, page blanche, fond), et tout de suite
+ * quand la page se cache ou se ferme. `surSauve` (fenêtre qui pilote, professeur connecté) reçoit chaque version
+ * enregistrée pour l'envoyer au compte (0020). Renvoie `sauver` (immédiat), pour « Nouvelle séance ».
  */
-export function useConservation(chapter: ChapterContent, magasin: MagasinAnnotations, etat: EtatProjection): () => void {
+export function useConservation(chapter: ChapterContent, magasin: MagasinAnnotations, etat: EtatProjection, surSauve?: (d: DonneesAnnotations, classeId: string | null) => void): () => void {
   const etatRef = useRef(etat)
   etatRef.current = etat
+  const surSauveRef = useRef(surSauve)
+  surSauveRef.current = surSauve
   const minuterie = useRef<number | undefined>(undefined)
   const sauverRef = useRef(() => {})
   sauverRef.current = () => {
     window.clearTimeout(minuterie.current)
     minuterie.current = undefined
-    void enregistrerAnnotations(chapter, donneesAnnotations(magasin, etatRef.current))
+    // Clé de la classe de la projection (09/12/2026) : « Sans classe » = la clé d'avant.
+    const classe = etatRef.current.classe
+    const d = donneesAnnotations(magasin, etatRef.current)
+    surSauveRef.current?.(d, classe)
+    void enregistrerAnnotations(chapter, d, classe)
   }
   const planifier = () => {
     window.clearTimeout(minuterie.current)
@@ -272,6 +284,14 @@ export function useConservation(chapter: ChapterContent, magasin: MagasinAnnotat
     }
     planifier()
   }, [etat.blanches, etat.vues, etat.fond, etat.exercices])
+  // Autre classe : ce qui attendait pour l'ancienne n'est pas écrit sous la nouvelle clé (la fenêtre qui pilote l'a
+  // déjà enregistré avant de changer) ; la nouvelle est enregistrée une fois ses annotations arrivées.
+  const classeAvant = useRef(etat.classe)
+  useEffect(() => {
+    if (classeAvant.current === etat.classe) return
+    classeAvant.current = etat.classe
+    planifier()
+  }, [etat.classe])
   useEffect(() => magasin.abonner(() => planifier()), [magasin])
   useEffect(() => {
     const vite = () => {

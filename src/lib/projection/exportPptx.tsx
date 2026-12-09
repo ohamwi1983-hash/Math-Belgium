@@ -254,7 +254,7 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms))
 // ---------- annotations (export annoté) ----------
 
 /** Une diapo du fichier : une diapo de la projection, ou une page de l'écran blanc insérée juste après sa diapo. */
-type Element =
+export type Element =
   | { genre: 'diapo'; d: DonneesDiapo; page: string; rang: number }
   | { genre: 'blanche'; d: DonneesDiapo; p: PageBlanche; page: string; numero: number }
   /** Écran du générateur projeté où l'on a écrit (fond blanc + titre, les traits par-dessus), juste après la diapo « S'entraîner ». */
@@ -432,11 +432,24 @@ export interface OptionsExport {
   /** Diapos déjà découpées (depuis la projection) : sinon construites et découpées ici. */
   diapos?: DonneesDiapo[]
   progression?: (fait: number, total: number) => void
+  /** `blob` : le fichier est RENDU au lieu d'être téléchargé (PDF publié sur la page de classe, 0020). */
+  sortie?: 'telecharger' | 'blob'
+  /** PDF allégé (images 1 280 × 720, JPEG 0,72) : PDF stocké pour les élèves (offre gratuite : 1 Go de stockage). */
+  leger?: boolean
+}
+
+/** Image réduite à 1 280 × 720 (PDF allégé). */
+function reduite(c: HTMLCanvasElement): HTMLCanvasElement {
+  const r = document.createElement('canvas')
+  r.width = LARGEUR
+  r.height = HAUTEUR
+  r.getContext('2d')!.drawImage(c, 0, 0, LARGEUR, HAUTEUR)
+  return r
 }
 
 /** Ancien point d'entrée (lanceur) : PowerPoint sans annotations. */
 export function telechargerPptx(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, progression?: (fait: number, total: number) => void): Promise<void> {
-  return telechargerProjection(chapter, choix, { format: 'pptx', progression })
+  return telechargerProjection(chapter, choix, { format: 'pptx', progression }).then(() => undefined)
 }
 
 /**
@@ -450,7 +463,7 @@ export function telechargerPptx(chapter: ChapterContent, choix: Pick<ChoixProjec
  * - PDF (16:9, une page par diapo) : fond en JPEG, annotations en PNG transparent par-dessus, textes simples en
  *   texte INVISIBLE (sélectionnable, cherchable ; caractères latins seulement, sans police embarquée).
  */
-export async function telechargerProjection(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, options: OptionsExport = {}): Promise<void> {
+export async function telechargerProjection(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, options: OptionsExport = {}): Promise<Blob | void> {
   const format = options.format ?? 'pptx'
   const ann = options.annotations ?? null
   const pages = new Map(ann?.pages ?? [])
@@ -464,14 +477,7 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
     const finales =
       options.diapos ?? (await new Promise<DonneesDiapo[]>((resolve) => racine.render(<Paginateur diapos={construireDiapos(chapter, choix)} chapter={chapter} onFini={resolve} />)))
     // Générateur projeté : une page par écran où l'on a écrit (les écrans restés vierges ne sont pas exportés).
-    const exercices = ann?.exercices ?? {}
-    const elements: Element[] = []
-    finales.forEach((d, rang) => {
-      elements.push({ genre: 'diapo', d, page: cleDiapo(d.cle), rang })
-      let numero = 0
-      for (const p of ann?.blanches[d.cle] ?? []) if (pageBlancheUtile(p, pages)) elements.push({ genre: 'blanche', d, p, page: clePageBlanche(p.id), numero: ++numero })
-      for (const p of exercices[d.cle] ?? []) for (const x of pagesAnnoteesExercice(p, pages)) elements.push({ genre: 'exercice', d, p, essai: x.essai, etape: x.etape, page: x.cle })
-    })
+    const elements = elementsAnnotes(finales, ann)
     const annote = elements.some((e) => e.genre !== 'diapo' || (pages.get(e.page)?.length ?? 0) > 0)
     const planche = await new Promise<HTMLElement>((resolve) => racine.render(<Planche elements={elements} pages={pages} chapter={chapter} diapos={finales} pret={resolve} natifs={format === 'pptx'} />))
     await document.fonts?.ready
@@ -564,13 +570,14 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         diapo.addNotes(notes.join('\n'))
       } else if (pdf) {
         if (i > 0) pdf.addPage([PDF_L, PDF_H], 'landscape')
-        pdf.addImage(fond.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, PDF_L, PDF_H, undefined, 'FAST')
+        const leger = !!options.leger
+        pdf.addImage((leger ? reduite(fond) : fond).toDataURL('image/jpeg', leger ? 0.72 : 0.88), 'JPEG', 0, 0, PDF_L, PDF_H, undefined, 'FAST')
         if (fluo || stylo) {
           // Une seule image d'annotation par page : surligneur cuit sur le fond (texte compris), puis stylo.
           const [c, x] = toile()
           if (fluo) x.drawImage(fluo, 0, 0)
           if (stylo) x.drawImage(stylo, 0, 0)
-          pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, PDF_L, PDF_H, undefined, 'FAST')
+          pdf.addImage((leger ? reduite(c) : c).toDataURL('image/png'), 'PNG', 0, 0, PDF_L, PDF_H, undefined, 'FAST')
         }
         // Textes tapés sans formule : aussi en texte invisible (sélectionnable, cherchable), comme les textes de la diapo.
         const tp = transfoPage(blanche)
@@ -617,12 +624,86 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
       }
       await pause(0)
     }
-    if (pptx) downloadBlob((await pptx.write({ outputType: 'blob' })) as Blob, nomFichier(chapter, annote, 'pptx'))
-    else if (pdf) downloadBlob(pdf.output('blob'), nomFichier(chapter, annote, 'pdf'))
+    const fichier = pptx ? ((await pptx.write({ outputType: 'blob' })) as Blob) : pdf ? pdf.output('blob') : null
+    if (fichier && options.sortie === 'blob') return fichier
+    if (fichier) downloadBlob(fichier, nomFichier(chapter, annote, pptx ? 'pptx' : 'pdf'))
   } finally {
     racine.unmount()
     hote.remove()
   }
+}
+
+/** Pages dans l'ordre de l'export : chaque diapo, puis ses pages blanches ÉCRITES et ses écrans de générateur annotés. */
+export function elementsAnnotes(finales: DonneesDiapo[], ann: DonneesAnnotations | null): Element[] {
+  const pages = new Map(ann?.pages ?? [])
+  const exercices = ann?.exercices ?? {}
+  const elements: Element[] = []
+  finales.forEach((d, rang) => {
+    elements.push({ genre: 'diapo', d, page: cleDiapo(d.cle), rang })
+    let numero = 0
+    for (const p of ann?.blanches[d.cle] ?? []) if (pageBlancheUtile(p, pages)) elements.push({ genre: 'blanche', d, p, page: clePageBlanche(p.id), numero: ++numero })
+    for (const p of exercices[d.cle] ?? []) for (const x of pagesAnnoteesExercice(p, pages)) elements.push({ genre: 'exercice', d, p, essai: x.essai, etape: x.etape, page: x.cle })
+  })
+  return elements
+}
+
+/** Annotations peintes (lecture seule) : courbes, surligneur (multiply, comme au tableau), stylo — net à `k` fois. */
+function CalquesPeints({ elements, page }: { elements: ElementAnnotation[]; page: PageBlanche | null }) {
+  const courbes = useRef<HTMLCanvasElement>(null)
+  const fluo = useRef<HTMLCanvasElement>(null)
+  const stylo = useRef<HTMLCanvasElement>(null)
+  const k = 2
+  useEffect(() => {
+    const xf = fluo.current?.getContext('2d')
+    const xs = stylo.current?.getContext('2d')
+    const xc = courbes.current?.getContext('2d')
+    if (!xf || !xs || !xc) return
+    peindreTraits(xf, xs, elements, k, transfoPage(page))
+    const liste = elements.filter((e): e is Courbe => e.genre === 'courbe')
+    if (page && !aireRevolution(page, elements)) peindreCourbes(xc, liste, page, k, elements)
+  }, [elements, page])
+  const style = { position: 'absolute' as const, left: 0, top: 0, width: LARGEUR, height: HAUTEUR, pointerEvents: 'none' as const }
+  return (
+    <>
+      <canvas ref={courbes} width={LARGEUR * k} height={HAUTEUR * k} style={style} aria-hidden="true" />
+      <canvas ref={fluo} width={LARGEUR * k} height={HAUTEUR * k} style={{ ...style, mixBlendMode: 'multiply' }} aria-hidden="true" />
+      <canvas ref={stylo} width={LARGEUR * k} height={HAUTEUR * k} style={style} aria-hidden="true" />
+    </>
+  )
+}
+
+/**
+ * Une page en LECTURE SEULE (« Revoir le cours » des élèves, 0020) : la diapo vivante (ateliers manipulables, tout
+ * révélé) ou la page blanche / l'écran du générateur, et les annotations du professeur par-dessus — mêmes pièces que
+ * l'export (fond, objets, étiquettes), aucun outil d'écriture.
+ */
+export function PageLecture({ e, pages, chapter, diapos }: { e: Element; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[] }) {
+  const liste = pages.get(e.page) ?? []
+  const blanche = e.genre === 'blanche' ? e.p : null
+  return (
+    <div className="lecture-page" style={{ width: LARGEUR, height: HAUTEUR, position: 'relative' }}>
+      {e.genre === 'diapo' ? (
+        <Diapo diapo={e.d} chapter={chapter} pas={e.d.pas} mode="direct" debut={0} />
+      ) : e.genre === 'exercice' ? (
+        <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} />
+      ) : (
+        <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
+      )}
+      {e.genre === 'blanche' && e.p.fond === 'espace' && (
+        <div className="espace-fond">
+          <SceneEspaceSvg espace={espaceDe(liste)} vue={vueEspaceDe(e.p.espace)} page={e.p} />
+        </div>
+      )}
+      {e.genre === 'blanche' && <SolideExport elements={liste} page={e.p} />}
+      {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
+      {liste.length > 0 && <CalquesPeints elements={liste} page={blanche} />}
+      {aDesEtiquettes(liste, blanche, false) && (
+        <div className="lecture-calque" style={{ position: 'absolute', left: 0, top: 0, width: LARGEUR, height: HAUTEUR, pointerEvents: 'none' }}>
+          <CalqueEtiquettes elements={liste} page={blanche} natifs={false} />
+        </div>
+      )}
+    </div>
+  )
 }
 
 /** Titre de la diapo « S'entraîner » d'un exercice projeté. */

@@ -1057,6 +1057,7 @@ function Carnet() {
                     const creer = () => void action(() => nouveauCode(client, classe.id), page?.code ? 'Nouveau code créé : l’ancien ne marche plus.' : 'Code créé : la page des élèves est publiée.')
                     return (
                       <PageClasseEleves
+                        client={client}
                         classe={classe}
                         actif={donnees.pages.actif}
                         erreurChargement={donnees.erreurPages}

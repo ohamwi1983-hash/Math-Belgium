@@ -207,7 +207,7 @@ async function capture(page, nom) {
   await page.addStyleTag({ content: '.ge-barre { visibility: visible !important; }' })
 }
 
-const journalEcritures = (page) => page.evaluate(() => (window.__MB_JOURNAL__ || []).filter((j) => j.op !== 'select'))
+const journalEcritures = (page) => page.evaluate(() => (window.__MB_JOURNAL__ || []).filter((j) => j.op !== 'select' && !(j.op === 'rpc' && /^lire_/.test(j.table))))  // lectures par code (lire_cours_projetes, 0020) : pas des écritures
 const clesClasse = (page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('classe:')).sort())
 const texteMain = (page) => page.locator('main').innerText()
 

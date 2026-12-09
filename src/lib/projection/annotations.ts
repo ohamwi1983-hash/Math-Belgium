@@ -1,6 +1,8 @@
 /**
  * Annotations du mode projection : types, clés STABLES des pages, et conservation dans le navigateur
- * du professeur (IndexedDB, repli `localStorage` ; rien n'est envoyé au serveur).
+ * du professeur (IndexedDB, repli `localStorage`), PAR CLASSE depuis le 09/12/2026 (clé `<niveau>/<slug>` pour
+ * « Sans classe », comme avant, `…@<id classe>` sinon) ; l'envoi au compte du professeur (0020) est fait à côté
+ * (`synchroCompte.ts`), le navigateur restant la source immédiate.
  *
  * Clés de page (indépendantes de l'ordre des diapos, donc des étapes et inclusions choisies) :
  * - diapo : `d:<cle de la diapo>` — la clé d'une diapo (`diapos.ts`) est `<id de l'étape>:titre`,
@@ -229,7 +231,6 @@ export const aDesAnnotations = (d: Pick<DonneesAnnotations, 'pages' | 'blanches'
 const BASE = 'math-belgium-projection'
 const MAGASIN = 'annotations'
 const cleChapitre = (c: { levelSlug: string; slug: string }) => `${c.levelSlug}/${c.slug}`
-const cleLocale = (c: { levelSlug: string; slug: string }) => `projection-annotations:${cleChapitre(c)}`
 
 let base: Promise<IDBDatabase | null> | null = null
 function ouvrirBase(): Promise<IDBDatabase | null> {
@@ -312,27 +313,39 @@ function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
   }
 }
 
-export async function lireAnnotations(chapitre: { levelSlug: string; slug: string }): Promise<DonneesAnnotations | null> {
+/**
+ * Clé de conservation (IndexedDB et repli `localStorage` `projection-annotations:<clé>`) : `<niveau>/<slug>` pour
+ * « Sans classe » — la clé d'avant le 09/12/2026, relue à l'identique — et `<niveau>/<slug>@<id de la classe>` pour
+ * une classe du carnet (`synchroAnnotations.ts::cleConservation`, même règle).
+ */
+const cleDe = (chapitre: { levelSlug: string; slug: string }, classeId?: string | null) => (classeId ? `${cleChapitre(chapitre)}@${classeId}` : cleChapitre(chapitre))
+
+export async function lireAnnotationsCle(cle: string): Promise<DonneesAnnotations | null> {
   try {
-    const d = await requete<unknown>((s) => s.get(cleChapitre(chapitre)), 'readonly')
+    const d = await requete<unknown>((s) => s.get(cle), 'readonly')
     if (d !== undefined) return valider(d)
   } catch {
     // IndexedDB indisponible (navigation privée de certains navigateurs) : repli localStorage.
   }
   try {
-    return valider(JSON.parse(localStorage.getItem(cleLocale(chapitre)) ?? 'null'))
+    return valider(JSON.parse(localStorage.getItem(`projection-annotations:${cle}`) ?? 'null'))
   } catch {
     return null
   }
 }
 
-export async function enregistrerAnnotations(chapitre: { levelSlug: string; slug: string }, d: DonneesAnnotations): Promise<void> {
+export function lireAnnotations(chapitre: { levelSlug: string; slug: string }, classeId?: string | null): Promise<DonneesAnnotations | null> {
+  return lireAnnotationsCle(cleDe(chapitre, classeId))
+}
+
+export async function enregistrerAnnotationsCle(cle: string, d: DonneesAnnotations): Promise<void> {
   const vide = d.pages.length === 0 && Object.keys(d.blanches).length === 0 && Object.keys(d.exercices ?? {}).length === 0
+  const locale = `projection-annotations:${cle}`
   try {
-    if (vide) await requete((s) => s.delete(cleChapitre(chapitre)), 'readwrite')
-    else await requete((s) => s.put(d, cleChapitre(chapitre)), 'readwrite')
+    if (vide) await requete((s) => s.delete(cle), 'readwrite')
+    else await requete((s) => s.put(d, cle), 'readwrite')
     try {
-      localStorage.removeItem(cleLocale(chapitre))
+      localStorage.removeItem(locale)
     } catch {
       // rien
     }
@@ -341,9 +354,58 @@ export async function enregistrerAnnotations(chapitre: { levelSlug: string; slug
     // repli ci-dessous
   }
   try {
-    if (vide) localStorage.removeItem(cleLocale(chapitre))
-    else localStorage.setItem(cleLocale(chapitre), JSON.stringify(d))
+    if (vide) localStorage.removeItem(locale)
+    else localStorage.setItem(locale, JSON.stringify(d))
   } catch {
     // Stockage plein ou refusé : les annotations valent pour cette visite.
+  }
+}
+
+export function enregistrerAnnotations(chapitre: { levelSlug: string; slug: string }, d: DonneesAnnotations, classeId?: string | null): Promise<void> {
+  return enregistrerAnnotationsCle(cleDe(chapitre, classeId), d)
+}
+
+// ---------- version mise de côté (conflit entre deux navigateurs, 0020) ----------
+
+/** L'autre version d'un conflit, gardée dans ce navigateur jusqu'au choix du professeur (jamais perdue en silence). */
+export interface VersionMiseDeCote {
+  donnees: DonneesAnnotations
+  /** D'où elle vient : le compte (un autre appareil) ou ce navigateur. */
+  source: 'compte' | 'navigateur'
+  /** Dernière modification (ms). */
+  maj: number
+}
+
+export async function lireMiseDeCote(cle: string): Promise<VersionMiseDeCote | null> {
+  let brut: unknown = null
+  try {
+    brut = await requete<unknown>((s) => s.get(`autre:${cle}`), 'readonly')
+  } catch {
+    try {
+      brut = JSON.parse(localStorage.getItem(`projection-annotations-autre:${cle}`) ?? 'null')
+    } catch {
+      brut = null
+    }
+  }
+  if (!brut || typeof brut !== 'object') return null
+  const b = brut as Partial<VersionMiseDeCote>
+  const donnees = valider(b.donnees)
+  if (!donnees) return null
+  return { donnees, source: b.source === 'navigateur' ? 'navigateur' : 'compte', maj: typeof b.maj === 'number' ? b.maj : 0 }
+}
+
+export async function garderMiseDeCote(cle: string, v: VersionMiseDeCote | null): Promise<void> {
+  try {
+    if (v) await requete((s) => s.put(v, `autre:${cle}`), 'readwrite')
+    else await requete((s) => s.delete(`autre:${cle}`), 'readwrite')
+    return
+  } catch {
+    // repli ci-dessous
+  }
+  try {
+    if (v) localStorage.setItem(`projection-annotations-autre:${cle}`, JSON.stringify(v))
+    else localStorage.removeItem(`projection-annotations-autre:${cle}`)
+  } catch {
+    // rien
   }
 }

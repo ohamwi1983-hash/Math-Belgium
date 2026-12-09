@@ -48,7 +48,7 @@ const minutesDuJour = (t: Date) => t.getHours() * 60 + t.getMinutes()
  * Proposition de fin de projection, ou `null` : rien de montré, déjà enregistrée, carnet / horaire absents, ou
  * projection hors d'une heure de cours d'une classe de l'année du chapitre (préparation chez soi).
  */
-export function propositionDepuisSuivi(chapitre: ChapterContent, diapos: DiapoSuivie[], suivi: SuiviProjection, donnees: DonneesMatiere | null, maintenant: number): PropositionMatiere | null {
+export function propositionDepuisSuivi(chapitre: ChapterContent, diapos: DiapoSuivie[], suivi: SuiviProjection, donnees: DonneesMatiere | null, maintenant: number, classeChoisie: string | null = null): PropositionMatiere | null {
   if (!donnees || suivi.enregistre || !donnees.horaire.actif) return null
   const etapes = etapesMontrees(chapitre, diapos, suivi.vues)
   if (etapes.length === 0 && suivi.generateurs.length === 0) return null
@@ -60,7 +60,8 @@ export function propositionDepuisSuivi(chapitre: ChapterContent, diapos: DiapoSu
     debut: dateIso(debut) === date ? minutesDuJour(debut) : 0,
     fin: minutesDuJour(fin),
     niveau: chapitre.levelSlug,
-    classes: donnees.classes,
+    // Projection faite pour une classe (09/12/2026, choix du lanceur) : seulement ses créneaux.
+    classes: classeChoisie ? donnees.classes.filter((c) => c.id === classeChoisie) : donnees.classes,
     grilles: donnees.horaire.grilles,
     cases: donnees.horaire.cases,
     supprimee: suppressionDe(donnees),

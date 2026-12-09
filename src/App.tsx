@@ -36,6 +36,8 @@ const CarnetPage = lazy(() => import('./routes/CarnetPage').then((m) => ({ defau
 const PartagePage = lazy(() => import('./routes/PartagePage').then((m) => ({ default: m.PartagePage })))
 /** Page de classe à code (élèves SANS compte, 0010) : publique, `noindex`, jamais pré-rendue. */
 const ClassePage = lazy(() => import('./routes/ClassePage').then((m) => ({ default: m.ClassePage })))
+/** « Revoir le cours » (09/12/2026, 0020) : diapos annotées publiées pour une classe, en LECTURE SEULE, par son code. */
+const RevoirCoursPage = lazy(() => import('./components/projection/RevoirCours').then((m) => ({ default: m.RevoirCoursPage })))
 /** « Ma progression » (ex-« Mon suivi ») et le plan de révision (élève, sans compte, planche 13) : tout reste dans le navigateur,
  * chargés à la demande, jamais pré-rendus ni indexés — voir `.claude/rules/cote-eleve.md`. */
 const SuiviPage = lazy(() => import('./routes/SuiviPage').then((m) => ({ default: m.SuiviPage })))
@@ -90,6 +92,7 @@ function App() {
           <Route path="/coffre" element={<CoffrePage />} />
           <Route path="/partage/:jeton" element={<PartagePage />} />
           <Route path="/classe" element={<ClassePage />} />
+          <Route path="/classe/cours/:id" element={<RevoirCoursPage />} />
           {/* `/carnet/*` : sous-pages du carnet (Aujourd’hui, semaine, classe, agenda…), jamais pré-rendues. */}
           <Route path="/carnet/*" element={<CarnetPage />} />
           <Route path="/suivi" element={<SuiviPage />} />

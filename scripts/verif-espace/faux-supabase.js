@@ -32,6 +32,12 @@
  *   signInWithPassword, signOut.
  * - Règles imitées : `seances.evaluation_evenement` remis à NULL quand l'événement est supprimé (ON DELETE SET NULL),
  *   liaisons `evenements_classes` supprimées avec leur événement, `publie_le` posé quand le contenu d'une page change.
+ * - Annotations de projection et cours projetés (0020) : tables `projection_annotations` (unicité prof + chapitre +
+ *   `classe_cle`, 23505 ; `version` +1 et `maj` posés à chaque écriture) et `projection_publications` (unicité du jour) ;
+ *   `storage.from(seau)` : `upload` (son dossier seulement, sinon 403 ; `upsert`), `remove`, `createSignedUrl`
+ *   (`https://stockage.faux.test/…`) — fichiers en mémoire (`__MB_FAUX_STOCKAGE__`), tailles dans `db.storage` ; rpc
+ *   `lire_cours_projetes` / `lire_cours_projete` ; option `sans0020` (PGRST205 / PGRST202) ; panne réseau des annotations :
+ *   `localStorage['faux-supabase:panne-annotations'] = 'hors-ligne'`.
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
 ;(function () {
@@ -44,6 +50,18 @@
     db = JSON.parse(sessionStorage.getItem(CLE) || 'null')
   } catch {
     db = null
+  }
+  // « Serveur » remplacé au prochain chargement (deux navigateurs simulés, 0020) : `localStorage['faux-supabase:db-suivante']`
+  // l'emporte sur la copie de l'onglet (celle-ci a pu être réécrite par un envoi de sortie de page), puis est oubliée.
+  try {
+    const suivante = localStorage.getItem('faux-supabase:db-suivante')
+    if (suivante) {
+      db = JSON.parse(suivante)
+      localStorage.removeItem('faux-supabase:db-suivante')
+      sessionStorage.setItem(CLE, suivante)
+    }
+  } catch {
+    /* rien */
   }
   if (!db) {
     db = JSON.parse(JSON.stringify(donnees.tables || {}))
@@ -204,6 +222,52 @@
           if (this.op === 'insert' && liste.some((v) => table(this.nom).some((r) => r.plan_id === v.plan_id))) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "plans_questions_figees_pkey"' } }
         }
         if (this.op === 'select') window.__MB_JOURNAL__.push({ op: 'select', table: this.nom, cols: this.cols })
+      }
+      // 0020 : annotations de projection par classe (version +1 posée par la base, unicité prof + chapitre + classe) et
+      // cours projetés publiés (unicité prof + classe + chapitre + jour, 200 au plus). Option `sans0020` ; panne réseau
+      // simulée par `localStorage['faux-supabase:panne-annotations'] = 'hors-ligne'`.
+      if (this.nom === 'projection_annotations' || this.nom === 'projection_publications') {
+        if (options.sans0020) return { data: null, error: { code: 'PGRST205', message: `Could not find the table 'public.${this.nom}' in the schema cache` } }
+        let panne = null
+        try {
+          panne = localStorage.getItem('faux-supabase:panne-annotations')
+        } catch {
+          panne = null
+        }
+        if (panne === 'hors-ligne') return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } }
+        window.__MB_JOURNAL__.push({ op: this.op, table: this.nom, valeurs: this.valeurs ? JSON.parse(JSON.stringify(this.valeurs)) : null })
+        const maintenant = new Date().toISOString()
+        if (this.op === 'insert') {
+          const v = Array.isArray(this.valeurs) ? this.valeurs[0] : this.valeurs
+          if (this.nom === 'projection_annotations') {
+            const cle = v.classe_id || ''
+            if (table(this.nom).some((r) => r.prof_id === utilisateur.id && r.chapitre === v.chapitre && r.classe_cle === cle)) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "projection_annotations_unique"' } }
+            const ligne = { id: uuid(), prof_id: utilisateur.id, proprietaire: utilisateur.id, classe_id: null, ...v, classe_cle: cle, version: 1, maj: maintenant, cree_le: maintenant }
+            table(this.nom).push(ligne)
+            sauver()
+            return this.unique ? { data: { ...ligne }, error: null } : { data: [{ ...ligne }], error: null }
+          }
+          const jour = JOUR()
+          if (table(this.nom).some((r) => r.prof_id === utilisateur.id && r.classe_id === v.classe_id && r.chapitre === v.chapitre && r.jour === jour)) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "projection_publications_unique"' } }
+          const ligne = { id: uuid(), prof_id: utilisateur.id, proprietaire: utilisateur.id, titre: '', choix: {}, pdf_chemin: null, pdf_taille: null, pdf_url: null, pdf_expire: null, ...v, jour, publie_le: maintenant }
+          table(this.nom).push(ligne)
+          sauver()
+          return this.unique ? { data: { ...ligne }, error: null } : { data: [{ ...ligne }], error: null }
+        }
+        if (this.op === 'update') {
+          const lignes = this.lignes()
+          for (const r of lignes) {
+            Object.assign(r, this.valeurs)
+            if (this.nom === 'projection_annotations') {
+              r.version = (r.version || 1) + 1
+              r.maj = maintenant
+            } else if (this.valeurs.donnees !== undefined) r.publie_le = maintenant
+          }
+          sauver()
+          const data = lignes.map((r) => ({ ...r }))
+          if (this.unique) return { data: data[0] ?? null, error: null }
+          return { data, error: null }
+        }
       }
       if (this.nom === 'pas_compris_signalements' && options.sans0014) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.pas_compris_signalements' in the schema cache" } }
       if (this.nom === 'pas_compris_signalements' && options.sans0015 && this.op === 'select' && /\bbloc/.test(this.cols || '')) return { data: null, error: { code: '42703', message: 'column pas_compris_signalements.bloc does not exist' } }
@@ -374,6 +438,24 @@
         sauver()
         return { data: !!ligne, error: null }
       }
+      if (nom === 'lire_cours_projetes' || nom === 'lire_cours_projete') {
+        // 0020 : mêmes protections que lire_page_classe (code normalisé, inconnu → « inconnu ») ; seulement la classe du code.
+        if (options.sans0020) return { data: null, error: { code: 'PGRST202', message: `Could not find the function public.${nom} in the schema cache` } }
+        window.__MB_JOURNAL__.push({ op: 'rpc', table: nom, valeurs: JSON.parse(JSON.stringify(args)) })
+        const code = String(args.p_code || '').replace(/[\s-]/g, '').toUpperCase()
+        const page = /^[A-HJ-NP-Z2-9]{6}$/.test(code) ? table('pages_classe').find((x) => x.code === code) : null
+        if (!page) return { data: { statut: 'inconnu' }, error: null }
+        const pubs = table('projection_publications').filter((p) => p.classe_id === page.classe_id && p.prof_id === page.proprietaire)
+        if (nom === 'lire_cours_projetes') {
+          const cours = [...pubs]
+            .sort((a, b) => (a.jour === b.jour ? (a.publie_le < b.publie_le ? 1 : -1) : a.jour < b.jour ? 1 : -1))
+            .map((p) => ({ id: p.id, chapitre: p.chapitre, titre: p.titre, jour: p.jour, publie_le: p.publie_le, pdf: !!p.pdf_url }))
+          return { data: { statut: 'ok', cours }, error: null }
+        }
+        const p = pubs.find((x) => x.id === args.p_id)
+        if (!p) return { data: { statut: 'absent' }, error: null }
+        return { data: { statut: 'ok', id: p.id, chapitre: p.chapitre, titre: p.titre, jour: p.jour, publie_le: p.publie_le, choix: p.choix, format: p.format, donnees: p.donnees, pdf_url: p.pdf_url }, error: null }
+      }
       if (nom === 'nouveau_code_classe') {
         let page = table('pages_classe').find((x) => x.classe_id === args.p_classe)
         if (!page) {
@@ -402,9 +484,47 @@
   }
 
   const session = utilisateur ? { access_token: 'faux', user: { id: utilisateur.id, email: utilisateur.email, user_metadata: {} } } : null
+  // Storage (0020, seau privé `projections`) : fichiers en mémoire de l'onglet (`__MB_FAUX_STOCKAGE__`), tailles dans
+  // `db.storage` ; le professeur n'écrit / ne supprime que sous SON dossier (sinon 403, comme les politiques).
+  window.__MB_FAUX_STOCKAGE__ = window.__MB_FAUX_STOCKAGE__ || {}
+  const storage = {
+    from(seau) {
+      const autorise = (chemin) => !!utilisateur && String(chemin).split('/')[0] === utilisateur.id
+      return {
+        async upload(chemin, fichier, opts) {
+          if (options.sans0020) return { data: null, error: { statusCode: '404', message: 'Bucket not found' } }
+          if (!autorise(chemin)) return { data: null, error: { statusCode: '403', message: 'new row violates row-level security policy' } }
+          const existe = table('storage').find((f) => f.seau === seau && f.chemin === chemin)
+          if (existe && !(opts && opts.upsert)) return { data: null, error: { statusCode: '409', message: 'The resource already exists' } }
+          const taille = fichier && fichier.size ? fichier.size : 0
+          if (taille > 15 * 1024 * 1024) return { data: null, error: { statusCode: '413', message: 'Payload too large' } }
+          if (existe) existe.taille = taille
+          else table('storage').push({ seau, chemin, taille, type: (opts && opts.contentType) || '' })
+          window.__MB_FAUX_STOCKAGE__[`${seau}/${chemin}`] = fichier
+          window.__MB_JOURNAL__.push({ op: 'upload', table: 'storage', valeurs: { seau, chemin, taille } })
+          sauver()
+          return { data: { path: chemin }, error: null }
+        },
+        async remove(chemins) {
+          const partis = chemins.filter((c) => autorise(c))
+          db.storage = table('storage').filter((f) => !(f.seau === seau && partis.includes(f.chemin)))
+          for (const c of partis) delete window.__MB_FAUX_STOCKAGE__[`${seau}/${c}`]
+          window.__MB_JOURNAL__.push({ op: 'remove', table: 'storage', valeurs: { seau, chemins } })
+          sauver()
+          return { data: partis.map((c) => ({ name: c })), error: null }
+        },
+        async createSignedUrl(chemin, duree) {
+          if (!autorise(chemin) || !table('storage').some((f) => f.seau === seau && f.chemin === chemin)) return { data: null, error: { statusCode: '400', message: 'Object not found' } }
+          return { data: { signedUrl: `https://stockage.faux.test/${seau}/${chemin}?token=faux&duree=${duree}` }, error: null }
+        },
+      }
+    },
+  }
+
   const client = {
     from: (nom) => new Requete(nom),
     rpc,
+    storage,
     auth: {
       onAuthStateChange(cb) {
         setTimeout(() => cb('INITIAL_SESSION', session), 0)

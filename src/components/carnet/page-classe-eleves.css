@@ -98,3 +98,14 @@
 /* Pastille d'état sur le bouton « Page des élèves » de la page d'une classe (`PageClasse`). */
 .carnet-pastille-eleves { margin-left: 2px; padding: 1px 8px; border-radius: 999px; background: var(--good-soft); color: var(--good); font: 600 12px/1.5 var(--sans); }
 .carnet-pastille-eleves.coupee { background: var(--bad-soft); color: var(--bad); }
+
+/* Cours projetés publiés (09/12/2026, 0020) */
+.pce-cours { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pce-cours h3 { margin: 0 0 4px; font: 600 18px var(--serif); }
+.pce-cours-groupe h4 { margin: 14px 0 6px; font: 600 15px var(--sans); color: var(--ink); }
+.pce-cours-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pce-cours-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--line-soft); }
+.pce-cours-date { flex: 1 1 160px; font: 500 15px var(--sans); color: var(--ink); }
+.pce-cours-pdf { font: 400 13.5px var(--sans); color: var(--ink-soft); }
+.pce-confirmer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-basis: 100%; font: 500 14px var(--sans); }
+.pce-cours .compte-bouton-danger { background: var(--bad); border-color: var(--bad); color: #fff; }

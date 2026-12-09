@@ -5,6 +5,8 @@ import { qrCodeSvg } from '../../entrainement/export/qrSvg'
 import type { Classe } from '../../lib/carnet'
 import { MAX_SEANCES_AFFICHEES, codeAffiche, type ContenuPageClasse, type ReglagesPageClasse } from '../../lib/pageClasse'
 import type { PageClasseProf } from '../../lib/pageClasseDonnees'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { CoursProjetesProf } from './CoursProjetesProf'
 import './page-classe-eleves.css'
 
 /**
@@ -34,7 +36,10 @@ export function PageClasseEleves({
   onReglages,
   onMettreAJour,
   onPasCompris,
+  client,
 }: {
+  /** Client du carnet (« Cours projetés publiés », 0020). */
+  client?: SupabaseClient | null
   classe: Classe
   /** 0010 appliquée. */
   actif: boolean
@@ -114,12 +119,15 @@ export function PageClasseEleves({
     publier_nom: page?.publier_nom ?? false,
   }
   const etat = code ? 'publiee' : page ? 'coupee' : 'aucune'
-  // Les séances antérieures du chapitre en cours sont publiées aussi (04/12/2026) : les élèves n'en voient que 3.
+  // Toutes les séances de l'année sont publiées (09/12/2026) : 3 dernières, puis « Voir les séances précédentes ».
   const nbSeances = Math.min(apercu.seances.length, MAX_SEANCES_AFFICHEES)
+  const nbPrecedentes = Math.max(0, apercu.seances.length - nbSeances)
   const resume = [
     reglages.publier_interros ? `${apercu.interros.length} interro${apercu.interros.length > 1 ? 's' : ''} à venir` : null,
     reglages.publier_devoirs ? `${apercu.devoirs.length} devoir${apercu.devoirs.length > 1 ? 's' : ''} à rendre` : null,
-    reglages.publier_matiere ? `${nbSeances} dernière${nbSeances > 1 ? 's' : ''} séance${nbSeances > 1 ? 's' : ''}` : null,
+    reglages.publier_matiere
+      ? `${nbSeances} dernière${nbSeances > 1 ? 's' : ''} séance${nbSeances > 1 ? 's' : ''}${nbPrecedentes ? ` (et ${nbPrecedentes} précédente${nbPrecedentes > 1 ? 's' : ''} de l’année, derrière « Voir les séances précédentes »)` : ''}`
+      : null,
   ].filter(Boolean)
 
   return (
@@ -273,6 +281,7 @@ export function PageClasseEleves({
           </div>
         </div>
       </div>
+      {client && actif && <CoursProjetesProf client={client} classe={classe} />}
       {projection && code && <Projection code={code} url={url} lienCourt={lienCourt} classe={classe.nom} onFermer={() => setProjection(false)} />}
     </section>
   )

@@ -9,6 +9,13 @@ import { ouvrirFenetreDiapos } from '../../lib/projection/fenetre'
 import { aDesAnnotations, lireAnnotations, resumeAnnotations, resumeDansSelection } from '../../lib/projection/annotations'
 import type { DonneesAnnotations } from '../../lib/projection/annotations'
 import { GardeProfesseur } from './GardeProfesseur'
+import { ChoixClasseLanceur, EtatCompteAnnotations, cibleDe, memoriserClasse, noterLecture, reprendreAutreLanceur, useClasseLanceur } from './AnnotationsClasse'
+
+const dateConflit = (ms: number) => {
+  if (!ms) return 'à une date inconnue'
+  const d = new Date(ms)
+  return `le ${d.toLocaleDateString('fr-BE', { day: 'numeric', month: 'long' })} à ${d.toLocaleTimeString('fr-BE', { hour: '2-digit', minute: '2-digit' })}`
+}
 import { noterProjectionLancee } from '../../lib/premiersPas'
 import { Pictogramme } from './Pictogrammes'
 import './lanceur.css'
@@ -55,13 +62,21 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
   // Annotations gardées de la dernière projection de ce chapitre (navigateur seulement).
   const [gardees, setGardees] = useState<DonneesAnnotations | null>(null)
   const [avecAnnotations, setAvecAnnotations] = useState(true)
+  // Classe de la projection (09/12/2026) : celle de l'heure en cours, sinon la dernière choisie, sinon « Sans classe ».
+  const cl = useClasseLanceur(chapter)
+  const synchro = cl.synchro
+  const cible = useMemo(() => cibleDe(chapter, cl.classe), [chapter, cl.classe])
+  const [, setVersion] = useState(0)
   useEffect(() => {
     let vivant = true
-    void lireAnnotations(chapter).then((d) => vivant && setGardees(d && aDesAnnotations(d) ? d : null))
+    // Annotations de CETTE classe : celles du navigateur, réconciliées avec le compte (0020) si le professeur est connecté.
+    const lire = synchro ? synchro.reconcilier(cible).then((r) => (noterLecture(cible.cle), r.donnees)) : lireAnnotations(chapter, cible.classeId)
+    void lire.then((d) => vivant && setGardees(d && aDesAnnotations(d) ? d : null))
     return () => {
       vivant = false
     }
-  }, [chapter])
+  }, [chapter, cible, synchro])
+  const conflit = synchro?.conflit(cible.cle) ?? null
   // Annotations des étapes choisies (l'export ne prend que celles-là) ; les autres restent gardées.
   const resume = useMemo(() => (gardees ? resumeDansSelection(gardees, construireDiapos(chapter, choix).map((d) => d.cle)) : null), [gardees, chapter, choix])
   const resumeTotal = gardees ? resumeAnnotations(gardees) : null
@@ -85,6 +100,8 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
   function lancer() {
     if (choix.etapes.length === 0) return
     enregistrerChoix(chapter, choix)
+    if (cl.classes.length) memoriserClasse(chapter, cl.classe)
+    const extra = cl.classe ? { classe: cl.classe } : undefined
     // Carte « Premiers pas » du tableau de bord : repère local « une projection a été lancée » (rien n'est envoyé).
     noterProjectionLancee()
     const pleinEcran = () => {
@@ -93,17 +110,17 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     }
     if (choix.ecran === 'deux') {
       // `window.open` DANS le clic (sinon bloquée). Refusée : repli sur un écran, avec message.
-      const f = ouvrirFenetreDiapos(urlProjection(chapter, choix, 'diapos'))
+      const f = ouvrirFenetreDiapos(urlProjection(chapter, choix, 'diapos', extra))
       if (!f) {
         pleinEcran()
-        navigate(urlProjection(chapter, choix, 'seul', { repli: '1' }))
+        navigate(urlProjection(chapter, choix, 'seul', { repli: '1', ...extra }))
         return
       }
-      navigate(urlProjection(chapter, choix, 'prof'))
+      navigate(urlProjection(chapter, choix, 'prof', extra))
       return
     }
     pleinEcran()
-    navigate(urlProjection(chapter, choix, 'seul'))
+    navigate(urlProjection(chapter, choix, 'seul', extra))
   }
 
   async function telecharger(format: 'pptx' | 'pdf') {
@@ -198,6 +215,38 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
         </div>
       </fieldset>
 
+      <ChoixClasseLanceur classes={cl.classes} classe={cl.classe} choisir={cl.choisir} />
+      {conflit && synchro && (
+        <div className="lanceur-conflit" role="alert">
+          <p>
+            <strong>Une autre version de vos annotations existe</strong> (modifiée {dateConflit(conflit.maj)} {conflit.source === 'compte' ? 'sur un autre appareil' : 'dans ce navigateur, avant la connexion'}). La plus récente est
+            gardée ; rien n’est perdu tant que vous n’avez pas choisi.
+          </p>
+          <div className="lanceur-conflit-actions">
+            <button
+              type="button"
+              className="lanceur-pptx"
+              onClick={async () => {
+                await synchro.garderCelleCi(cible.cle)
+                setVersion((v) => v + 1)
+              }}
+            >
+              Garder celle-ci
+            </button>
+            <button
+              type="button"
+              className="lanceur-pptx"
+              onClick={async () => {
+                const d = await reprendreAutreLanceur(synchro, cible)
+                setGardees(d && aDesAnnotations(d) ? d : null)
+                setVersion((v) => v + 1)
+              }}
+            >
+              Reprendre l’autre
+            </button>
+          </div>
+        </div>
+      )}
       <p className="lanceur-total" aria-live="polite">
         {choix.etapes.length === 0 ? 'Cochez au moins un point.' : `${total} diapos · ${choix.etapes.length} point${choix.etapes.length > 1 ? 's' : ''}`}
       </p>
@@ -230,6 +279,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       <p id="lanceur-pptx-etat" className={`lanceur-etat${export_.etat === 'erreur' ? ' erreur' : ''}`} role="status" aria-live="polite">
         {export_.texte ?? ''}
       </p>
+      <EtatCompteAnnotations synchro={synchro} className="lanceur-compte" />
       <p className="lanceur-aide">Pendant la projection : flèches, Page préc. / suiv. (télécommande) ou Espace pour avancer ; B écran blanc ; G ou Échap vue d’ensemble ; S stylo ; F plein écran.</p>
     </div>
   )

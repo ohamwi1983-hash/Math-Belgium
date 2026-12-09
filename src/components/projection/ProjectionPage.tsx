@@ -24,6 +24,7 @@ import type { Projection } from './useProjection'
 import { lireAnnotations, aDesAnnotations } from '../../lib/projection/annotations'
 import type { DonneesAnnotations } from '../../lib/projection/annotations'
 import { useConservation, useMagasinAnnotations } from './magasinAnnotations'
+import { BlocPublier, ChoixClasse, DialogueConflit, EtatCompteAnnotations, cibleDe, classeDepuisUrl, useClasseProjection, useCompteAnnotations, usePublication, useSortieCompte } from './AnnotationsClasse'
 import { DialogueQuitter, PaletteExport, useExportAnnote, useResume } from './ExportAnnote'
 import { DialogueFinProjection, useMatiereProjection } from './MatiereFinProjection'
 import type { PropositionMatiere } from '../../lib/projection/matiereProjetee'
@@ -97,13 +98,16 @@ function Projection({ chapter }: { chapter: ChapterContent }) {
   const surFini = useCallback((d: DonneesDiapo[]) => setDiapos(d), [])
   // Annotations gardées dans ce navigateur pour ce chapitre (lues pendant le découpage des diapos).
   const [gardees, setGardees] = useState<DonneesAnnotations | null | undefined>(undefined)
+  // Classe de la projection (`&classe=<id>`, 09/12/2026) : ses annotations à elle ; absente = « Sans classe » (comme avant).
+  // Lue une fois : ensuite elle vit dans l'état partagé (changeable pendant la projection).
+  const [classe] = useState(() => classeDepuisUrl(params))
   useEffect(() => {
     let vivant = true
-    void lireAnnotations(chapter).then((d) => vivant && setGardees(d))
+    void lireAnnotations(chapter, classe).then((d) => vivant && setGardees(d))
     return () => {
       vivant = false
     }
-  }, [chapter])
+  }, [chapter, classe])
 
   if (brutes.length === 0) {
     return (
@@ -124,9 +128,9 @@ function Projection({ chapter }: { chapter: ChapterContent }) {
     )
   }
   return role === 'prof' ? (
-    <VuePresentateur chapter={chapter} diapos={diapos} choix={choix} gardees={gardees} />
+    <VuePresentateur chapter={chapter} diapos={diapos} choix={choix} gardees={gardees} classe={classe} />
   ) : (
-    <VueDiapos chapter={chapter} diapos={diapos} role={role} repli={repli} choix={choix} gardees={gardees} />
+    <VueDiapos chapter={chapter} diapos={diapos} role={role} repli={repli} choix={choix} gardees={gardees} classe={classe} />
   )
 }
 
@@ -453,9 +457,15 @@ const echapPalettes = (o: OutilsLocaux): OutilsLocaux | null =>
  * Annotations de la page de projection : magasin (toutes les pages), conservation dans le navigateur, page
  * affichée (diapo ou page blanche), export annoté, « Nouvelle séance », résumé.
  */
-function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[], choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, projection: Projection, gardees: DonneesAnnotations | null) {
+function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[], choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, projection: Projection, gardees: DonneesAnnotations | null, role: Role) {
   const annotations = useMagasinAnnotations(projection, gardees?.pages)
-  const sauver = useConservation(chapter, annotations, projection.etat)
+  // Gardées aussi dans le compte du professeur (0020) : la fenêtre qui pilote envoie, celle de la classe jamais.
+  const synchro = useCompteAnnotations(role)
+  const surSauve = useCallback((d: DonneesAnnotations, classe: string | null) => synchro?.signaler(cibleDe(chapter, classe), d), [synchro, chapter])
+  const sauver = useConservation(chapter, annotations, projection.etat, synchro ? surSauve : undefined)
+  useSortieCompte(synchro)
+  const cp = useClasseProjection({ chapter, projection, annotations, sauver, synchro, role })
+  const pub = usePublication({ chapter, choix, diapos, annotations, projection, cp })
   const exp = useExportAnnote(chapter, choix, diapos, annotations, projection.etat)
   const resume = useResume(annotations, projection.etat)
   const page = clePageCourante(projection.etat, diapos)
@@ -466,7 +476,22 @@ function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[
     projection.oublierExercices()
     window.setTimeout(sauver, 0)
   }, [annotations, projection, sauver])
-  return { annotations, exp, resume, page, blanche, nouvelleSeance }
+  return { annotations, exp, resume, page, blanche, nouvelleSeance, cp, pub, synchro }
+}
+
+/** En-tête de la palette « Télécharger » (vue qui pilote) : classe de la projection et état du compte. */
+function EnTeteCompte({ ann }: { ann: ReturnType<typeof useAnnotationsProjection> }) {
+  return (
+    <>
+      <ChoixClasse cp={ann.cp} />
+      <EtatCompteAnnotations synchro={ann.synchro} />
+    </>
+  )
+}
+
+function Conflit({ ann }: { ann: ReturnType<typeof useAnnotationsProjection> }) {
+  const c = ann.cp.conflit
+  return c ? <DialogueConflit conflit={c} nomClasse={ann.cp.nomClasse} garder={ann.cp.garder} reprendre={ann.cp.reprendre} /> : null
 }
 
 /** Fond de l'écran blanc : celui de la page blanche affichée (échelle du repère comprise). */
@@ -489,6 +514,7 @@ function VueDiapos({
   repli,
   choix,
   gardees,
+  classe,
 }: {
   chapter: ChapterContent
   diapos: DonneesDiapo[]
@@ -496,15 +522,16 @@ function VueDiapos({
   repli: boolean
   choix: Pick<ChoixProjection, 'etapes' | 'inclure'>
   gardees: DonneesAnnotations | null
+  classe: string | null
 }) {
   const navigate = useNavigate()
-  const projection = useProjection(chapter, diapos, role, gardees ?? undefined)
+  const projection = useProjection(chapter, diapos, role, gardees ?? undefined, classe)
   const magasin = useMagasinInstruments(projection)
-  const ann = useAnnotationsProjection(chapter, diapos, choix, projection, gardees)
+  const ann = useAnnotationsProjection(chapter, diapos, choix, projection, gardees, role)
   const [demandeQuitter, setDemandeQuitter] = useState(false)
   const { etat, suivant, precedent, aller, basculerBlanc } = projection
-  // Matière vue proposée en fin de projection (vue qui pilote seulement, jamais l'écran de la classe).
-  const matiere = useMatiereProjection(chapter, diapos, etat.index, role)
+  // Matière vue proposée en fin de projection (vue qui pilote seulement, jamais l'écran de la classe) : la classe choisie.
+  const matiere = useMatiereProjection(chapter, diapos, etat.index, role, etat.classe)
   const [proposition, setProposition] = useState<PropositionMatiere | null>(null)
   const [message, signaler] = useMessage()
   const { plein, basculer } = usePleinEcran(signaler)
@@ -654,7 +681,7 @@ function VueDiapos({
         basculerPleinEcran={basculer}
         quitter={quitter}
         magasin={magasin}
-        paletteExport={role === 'diapos' ? undefined : <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} />}
+        paletteExport={role === 'diapos' ? undefined : <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} />}
         outilsO={
           role === 'diapos' ? (
             part.affiche.actif ? <BoutonPoints part={part} actif={part.affiche.visible} onClick={() => part.majAffiche((a) => ({ ...a, visible: !a.visible }))} /> : undefined
@@ -681,10 +708,11 @@ function VueDiapos({
       {outils.ensemble && <VueEnsemble chapter={chapter} diapos={diapos} projection={projection} fermer={() => setOutils((o) => ({ ...o, ensemble: false }))} />}
       {demandeQuitter &&
         (proposition ? (
-          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} />
+          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
         ) : (
-          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} />
+          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
         ))}
+      {role !== 'diapos' && !demandeQuitter && <Conflit ann={ann} />}
       {accueil && (
         <div className="projection-accueil" role="dialog" aria-modal="true" aria-labelledby="projection-accueil-titre" onClick={(e) => e.stopPropagation()}>
           <div>
@@ -721,15 +749,14 @@ function VueDiapos({
 
 // ---------- vue du professeur (deux écrans) ----------
 
-function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: ChapterContent; diapos: DonneesDiapo[]; choix: Pick<ChoixProjection, 'etapes' | 'inclure'>; gardees: DonneesAnnotations | null }) {
+function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter: ChapterContent; diapos: DonneesDiapo[]; choix: Pick<ChoixProjection, 'etapes' | 'inclure'>; gardees: DonneesAnnotations | null; classe: string | null }) {
   const navigate = useNavigate()
-  const [params] = useSearchParams()
-  const projection = useProjection(chapter, diapos, 'prof', gardees ?? undefined)
+  const projection = useProjection(chapter, diapos, 'prof', gardees ?? undefined, classe)
   const magasin = useMagasinInstruments(projection)
-  const ann = useAnnotationsProjection(chapter, diapos, choix, projection, gardees)
+  const ann = useAnnotationsProjection(chapter, diapos, choix, projection, gardees, 'prof')
   const [demandeQuitter, setDemandeQuitter] = useState(false)
   const { etat, suivant, precedent, aller, basculerBlanc, lancerMinuteur, arreterMinuteur, basculerAtelierPlein } = projection
-  const matiere = useMatiereProjection(chapter, diapos, etat.index, 'prof')
+  const matiere = useMatiereProjection(chapter, diapos, etat.index, 'prof', etat.classe)
   const [proposition, setProposition] = useState<PropositionMatiere | null>(null)
   const [message, signaler] = useMessage()
   const { plein, basculer } = usePleinEcran(signaler)
@@ -771,7 +798,8 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
   }, [])
 
   const rouvrir = () => {
-    const url = location.pathname + '?' + new URLSearchParams({ ...Object.fromEntries(params), role: 'diapos' }).toString()
+    // Adresse ACTUELLE (la classe a pu changer pendant la projection : `history.replaceState`).
+    const url = location.pathname + '?' + new URLSearchParams({ ...Object.fromEntries(new URLSearchParams(location.search)), role: 'diapos' }).toString()
     const f = ouvrirFenetreDiapos(url)
     if (!f) signaler('Le navigateur a bloqué la fenêtre des diapos : autorisez les fenêtres surgissantes de ce site, puis réessayez.')
     setFenetreOuverte(!!f)
@@ -826,7 +854,10 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
     <div className="projection projection--prof">
       <header className="prof-tete">
         <div className="prof-titre">
-          <p className="prof-surtitre">Vue du professeur · deux écrans</p>
+          <p className="prof-surtitre">
+            Vue du professeur · deux écrans{ann.cp.nomClasse ? ` · ${ann.cp.nomClasse}` : ''}
+            <EtatCompteAnnotations synchro={ann.synchro} className="prof-compte" />
+          </p>
           <h1>{chapter.title}</h1>
         </div>
         <div className="prof-chiffres">
@@ -879,7 +910,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
 
       {outils.menuExport && (
         <div className="prof-export">
-          <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} compacte />
+          <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} compacte nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} />
         </div>
       )}
       <div className="prof-corps">
@@ -1014,10 +1045,11 @@ function VuePresentateur({ chapter, diapos, choix, gardees }: { chapter: Chapter
       {outils.ensemble && <VueEnsemble chapter={chapter} diapos={diapos} projection={projection} fermer={() => setOutils((o) => ({ ...o, ensemble: false }))} />}
       {demandeQuitter &&
         (proposition ? (
-          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} />
+          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
         ) : (
-          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} />
+          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
         ))}
+      {!demandeQuitter && <Conflit ann={ann} />}
       <DialogueEnregistrer rec={rec} chapter={chapter} />
       <DialogueVideoPrete rec={rec} chapter={chapter} />
       {reglagesPoints && (

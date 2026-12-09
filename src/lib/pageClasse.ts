@@ -294,8 +294,20 @@ function lireDevoirs(v: unknown): DevoirPublie[] {
   })
 }
 
-/** Séances publiées : les 3 dernières + les précédentes du chapitre en cours (04/12/2026), 30 au plus. */
-export const MAX_SEANCES_PUBLIEES = 30
+/** Séances publiées : TOUTES celles de l'année scolaire en cours (09/12/2026 ; avant : les 3 dernières + les précédentes du
+ * chapitre en cours, 30 au plus), 250 au plus. La page des élèves en montre 3, puis « Voir les séances précédentes ». */
+export const MAX_SEANCES_PUBLIEES = 250
+/** Taille visée de la copie publiée : la base accepte 256 Ko depuis 0020 (64 Ko avant : `TAILLE_MAX_CONTENU_0010`). */
+export const TAILLE_MAX_CONTENU = 240_000
+export const TAILLE_MAX_CONTENU_0010 = 60_000
+
+/** Copie trop grande pour la base (0020 pas encore collée : 64 Ko) : les séances les plus anciennes partent (jamais les
+ * 3 dernières). */
+export function rognerContenu<T extends { seances: unknown[] }>(contenu: T, tailleMax: number, garder = MAX_SEANCES_AFFICHEES): T {
+  const c = { ...contenu, seances: [...contenu.seances] }
+  while (c.seances.length > garder && JSON.stringify(c).length > tailleMax) c.seances.pop()
+  return c
+}
 /** « Mes dernières séances » de la page des élèves n'en montre que 3 (les autres servent au chapitre en cours). */
 export const MAX_SEANCES_AFFICHEES = 3
 

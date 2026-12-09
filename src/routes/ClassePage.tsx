@@ -56,6 +56,8 @@ import {
   type Parcours,
 } from '../lib/pageClasseVue'
 import { lirePageClasse } from '../lib/pageClasseDonnees'
+import { coursDuJour, groupesPrecedentes, TRANCHE_SEANCES, type GroupeSeances } from '../lib/pageClasseVue'
+import { coursParChapitre, type CoursProjete } from '../lib/projection/synchroAnnotations'
 
 /**
  * `/classe` — page de classe à code (élèves SANS compte, planche 12 des maquettes « côté élève »).
@@ -244,6 +246,7 @@ export function ClassePage() {
         avis={etat.avis}
         recueLe={etat.recueLe}
         onReessayer={() => void ouvrir(etat.code, 'garde')}
+        lireCours={!etat.avis}
       />
     )
   }
@@ -384,7 +387,9 @@ function VuePage({
   recueLe,
   onReessayer,
   miseAJour = false,
+  lireCours = false,
 }: {
+  lireCours?: boolean
   page: PageEleve
   code: string
   maintenant: Date
@@ -417,6 +422,8 @@ function VuePage({
     [apercu, version],
   )
 
+  // Cours projetés publiés (0020) : lus seulement une fois la page confirmée par le serveur (jamais pour un code douteux).
+  const cours = useCoursProjetes(code, lireCours)
   const chapitre = useMemo(() => (page.seances ? chapitreEnCours(page.seances) : null), [page.seances])
   const resume = resumeClasse({ interros: page.interros, devoirs: page.devoirs, faits, aujourdhui, chapitre: chapitre ? { titre: chapitre.titre } : null })
   const frise = page.interros === null && page.devoirs === null ? null : elementsFrise(page.interros, page.devoirs)
@@ -494,9 +501,10 @@ function VuePage({
             {chapitre && <CarteChapitre chapitre={chapitre} interros={page.interros} aujourdhui={aujourdhui} parcoursDe={parcoursDe} pasCompris={page.pasCompris} />}
             <Raccourcis chapitre={chapitre} prochaine={prochaine} aujourdhui={aujourdhui} />
           </div>
-          {page.seances !== null && (
-            <div className="cl-zone-seances">
-              <DernieresSeances seances={page.seances} aujourdhui={aujourdhui} />
+          {(page.seances !== null || cours.length > 0) && (
+            <div className="cl-zone-seances cl-pile">
+              {page.seances !== null && <DernieresSeances seances={page.seances} aujourdhui={aujourdhui} cours={cours} code={code} apercu={apercu} />}
+              <CoursProjetes cours={cours} code={code} apercu={apercu} />
             </div>
           )}
         </div>
@@ -1046,9 +1054,38 @@ function dateCourte(iso: string): string {
   return m ? `${m.jour.charAt(0).toUpperCase()}${m.jour.slice(1)} ${m.numero} ${m.mois}` : iso
 }
 
-function DernieresSeances({ seances, aujourdhui }: { seances: SeancePubliee[]; aujourdhui: string }) {
+/** Lien « Revoir le cours de ce jour » (cours projeté publié pour cette classe, ce chapitre et ce jour). */
+function LienCoursDuJour({ id, code, apercu }: { id: string; code: string; apercu: boolean }) {
+  return (
+    <Link to={`/classe/cours/${id}`} state={{ code, apercu }} className="cl-puce cl-revoir-cours">
+      <Icone nom="cours" taille={18} />
+      Revoir le cours de ce jour
+    </Link>
+  )
+}
+
+function GroupesSeances({ groupes, aujourdhui, cours, code, apercu }: { groupes: GroupeSeances[]; aujourdhui: string; cours: CoursProjete[]; code: string; apercu: boolean }) {
+  return groupes.map((g, k) => (
+    <div key={k} className="cl-groupe">
+      <h3 className="cl-groupe-titre">
+        {g.titre || 'Séance'}
+        {g.enCours && <span className="cl-pill cours">en cours</span>}
+      </h3>
+      {g.seances.map((s, j) => (
+        <LigneSeance key={j} s={s} aujourdhui={aujourdhui} cours={coursDuJour(cours, s)} code={code} apercu={apercu} />
+      ))}
+    </div>
+  ))
+}
+
+function DernieresSeances({ seances, aujourdhui, cours, code, apercu }: { seances: SeancePubliee[]; aujourdhui: string; cours: CoursProjete[]; code: string; apercu: boolean }) {
   const id = useId()
   const groupes = groupesSeances(seances)
+  // « Voir les séances précédentes » (09/12/2026) : toute l'année publiée, par tranches de 15, repliable.
+  const [nombre, setNombre] = useState(0)
+  const prec = groupesPrecedentes(seances, nombre)
+  const total = groupesPrecedentes(seances, 0).total
+  const listeRef = useRef<HTMLDivElement>(null)
   return (
     <section className="cl-carte" aria-labelledby={`${id}-h`}>
       <h2 className="cl-h2" id={`${id}-h`}>
@@ -1060,14 +1097,52 @@ function DernieresSeances({ seances, aujourdhui }: { seances: SeancePubliee[]; a
       {groupes.length === 0 ? (
         <p className="cl-vide">Aucune séance publiée pour l’instant.</p>
       ) : (
-        groupes.map((g, k) => (
-          <div key={k} className="cl-groupe">
-            <h3 className="cl-groupe-titre">
-              {g.titre || 'Séance'}
-              {g.enCours && <span className="cl-pill cours">en cours</span>}
-            </h3>
-            {g.seances.map((s, j) => (
-              <div key={j} className="cl-seance">
+        <GroupesSeances groupes={groupes} aujourdhui={aujourdhui} cours={cours} code={code} apercu={apercu} />
+      )}
+      {total > 0 && (
+        <div className="cl-precedentes">
+          {nombre > 0 && (
+            <div className="cl-precedentes-liste" id={`${id}-prec`} ref={listeRef} tabIndex={-1} aria-label="Séances précédentes">
+              <p className="cl-precedentes-titre">Séances précédentes</p>
+              <GroupesSeances groupes={prec.groupes} aujourdhui={aujourdhui} cours={cours} code={code} apercu={apercu} />
+            </div>
+          )}
+          <p className="cl-boutons cl-precedentes-boutons">
+            {nombre === 0 ? (
+              <button
+                type="button"
+                className="cl-bouton"
+                aria-expanded={false}
+                aria-controls={`${id}-prec`}
+                onClick={() => {
+                  setNombre(TRANCHE_SEANCES)
+                  window.setTimeout(() => listeRef.current?.focus({ preventScroll: true }), 0)
+                }}
+              >
+                Voir les séances précédentes ({total})
+              </button>
+            ) : (
+              <>
+                {prec.montrees < total && (
+                  <button type="button" className="cl-bouton" onClick={() => setNombre((n) => n + TRANCHE_SEANCES)}>
+                    Voir plus ({total - prec.montrees} encore)
+                  </button>
+                )}
+                <button type="button" className="cl-bouton cl-bouton-discret" aria-expanded aria-controls={`${id}-prec`} onClick={() => setNombre(0)}>
+                  Masquer les séances précédentes
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function LigneSeance({ s, aujourdhui, cours, code, apercu }: { s: SeancePubliee; aujourdhui: string; cours: string | null; code: string; apercu: boolean }) {
+  return (
+              <div className="cl-seance">
                 <p className="cl-seance-date">
                   <span className="d">{dateCourte(s.date)}</span>
                   {s.heure && <span className="cl-heure">{s.heure}</span>}
@@ -1111,13 +1186,67 @@ function DernieresSeances({ seances, aujourdhui }: { seances: SeancePubliee[]; a
                     )
                   })
                 )}
+                {cours && (
+                  <div className="cl-seance-actions">
+                    <LienCoursDuJour id={cours} code={code} apercu={apercu} />
+                  </div>
+                )}
               </div>
+  )
+}
+
+/** « Cours projetés » : les projections annotées publiées par le professeur (par chapitre, plus récentes d'abord). */
+function CoursProjetes({ cours, code, apercu }: { cours: CoursProjete[]; code: string; apercu: boolean }) {
+  const id = useId()
+  const groupes = coursParChapitre(cours)
+  if (groupes.length === 0) return null
+  return (
+    <section className="cl-carte cl-cours-projetes" aria-labelledby={`${id}-h`}>
+      <h2 className="cl-h2" id={`${id}-h`}>
+        <span className="cl-tuile ton-seances">
+          <Icone nom="cours" taille={22} />
+        </span>
+        Cours projetés
+      </h2>
+      <p className="cl-precision">Les diapos du cours avec ce que ton professeur a écrit au tableau.</p>
+      {groupes.map((g) => (
+        <div key={g.chapitre} className="cl-groupe">
+          <h3 className="cl-groupe-titre">{g.titre || 'Cours'}</h3>
+          <ul className="cl-cours-liste">
+            {g.cours.map((c) => (
+              <li key={c.id}>
+                <Link to={`/classe/cours/${c.id}`} state={{ code, apercu }} className="cl-puce cl-revoir-cours">
+                  <Icone nom="cours" taille={18} />
+                  {dateCourte(c.jour)}
+                  {c.pdf && <span className="cl-cours-pdf"> · PDF</span>}
+                </Link>
+              </li>
             ))}
-          </div>
-        ))
-      )}
+          </ul>
+        </div>
+      ))}
     </section>
   )
+}
+
+/** Cours projetés publiés pour la classe (0020) : lus par le code, une fois la page ouverte. */
+function useCoursProjetes(code: string, actif: boolean): CoursProjete[] {
+  const [cours, setCours] = useState<CoursProjete[]>([])
+  useEffect(() => {
+    if (!actif) return
+    let vivant = true
+    void (async () => {
+      const client = await chargerSupabase()
+      if (!client) return
+      const { lireCoursProjetes } = await import('../lib/projection/publicationsCours')
+      const r = await lireCoursProjetes(client, code)
+      if (vivant && r.statut === 'ok') setCours(r.cours)
+    })()
+    return () => {
+      vivant = false
+    }
+  }, [code, actif])
+  return cours
 }
 
 /* ------------------------------------------------------------------------------- icônes */

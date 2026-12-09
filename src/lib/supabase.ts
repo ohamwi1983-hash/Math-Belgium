@@ -41,6 +41,11 @@ function configurationValide(): boolean {
   return /^https:\/\/[^/\s]+$/.test(URL_SUPABASE.replace(/\/+$/, '')) && CLE_PUBLIQUE.length > 20
 }
 
+/** Faux client de test injecté (développement seulement) : pas d'appel REST direct (`fetch` keepalive…). */
+export function clientDeTest(): boolean {
+  return fauxClient() !== null
+}
+
 /** Vrai si les comptes sont disponibles (variables présentes, ou faux client de test). */
 export function supabaseConfigure(): boolean {
   return fauxClient() !== null || configurationValide()

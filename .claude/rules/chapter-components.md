@@ -150,7 +150,7 @@ l'élève : voir `.claude/rules/cote-eleve.md`.
 
 Maquettes validées Main (lanceur, téléphone d'abord), Titre, Essentiel, Exemple, Teste (diapos
 1 280 × 720). **Réservé au professeur connecté** (décision de l'utilisateur) : bouton, lanceur, page de
-projection, fenêtre des diapos et PowerPoint. Rien n'est enregistré côté serveur.
+projection, fenêtre des diapos et PowerPoint. Rien n'est enregistré côté serveur, sauf (09/12/2026, 0020) les annotations du professeur, par classe, dans son compte (« Projection annotée »).
 
 **Où** : deux morceaux, choisis pour ne rien changer à la page pré-rendue.
 - Lanceur = vue `#projeter` de la page du chapitre (même mécanisme que `#reviser`, `Vue` gagne
@@ -312,7 +312,7 @@ interactif ; `touch-action: none` sur ce qui se manipule, classe `.projection-in
 - **Gardées par PAGE, dans le navigateur** (depuis le 27/11/2026, voir « Projection annotée » plus bas) :
   `MagasinAnnotations` (`magasinAnnotations.ts`) = `Map<clé de page, ElementAnnotation[]>` (traits, arcs,
   résultats épinglés, courbes) ; clé STABLE `d:<clé de diapo>` / `b:<id de page blanche>` (jamais l'index) ;
-  conservée en IndexedDB (rien en base, rien hors du navigateur) ; on la retrouve en revenant sur la diapo,
+  conservée en IndexedDB, par classe, et dans le compte du professeur depuis le 09/12/2026 (« Projection annotée ») ; on la retrouve en revenant sur la diapo,
   après un rechargement ou le lendemain. « Annuler » (bouton, Ctrl/Cmd+Z hors champ)
   retire le dernier élément de la page courante (un trait de gomme annulé fait réapparaître ce qu'il
   effaçait) ; « Tout effacer » vaut pour la page courante.
@@ -440,10 +440,62 @@ blanches multiples, traceur de fonctions ; dossier de travail `projection-annote
   (`valider`). Enregistrée 600 ms après le dernier changement et tout de suite à `pagehide` /
   page cachée ; lue PENDANT le découpage des diapos (`Projection` attend les deux). Deux fenêtres :
   chacune enregistre la même chose ; une fenêtre qui s'ouvre lit la conservation PUIS reçoit
-  `annotations` + `etat` de la fenêtre active (plus récents). Rien sur le serveur.
+  `annotations` + `etat` de la fenêtre active (plus récents). Depuis le 09/12/2026 : PAR CLASSE et aussi
+  dans le compte (ci-dessous).
+- **Par classe, gardées dans le compte** (demande du professeur du 09/12/2026 : « la 4Gb et la 4Ge auront leurs
+  propres annotations ? » — oui ; « ne pas les perdre si je passe à un autre navigateur » ; migration 0020, côté
+  serveur : `comptes.md`, « Annotations de projection par classe, cours projetés et séances de l'année (0020) ») :
+  - **Clé** (`synchroAnnotations.ts::cleConservation`, `annotations.ts::lireAnnotations(chapitre, classe)`) :
+    `<niveau>/<slug>` pour « Sans classe » — EXACTEMENT la clé d'avant, les annotations déjà gardées y restent et
+    sont relues à l'identique — et `<niveau>/<slug>@<id de la classe>` pour une classe du carnet. Même règle pour le
+    repli `localStorage` `projection-annotations:<clé>`.
+  - **Classe de la projection** : `EtatProjection.classe` (PARTAGÉE : en deux écrans, la fenêtre de la classe suit ;
+    elle enregistre sous la clé de la classe reçue) ; adresse `&classe=<id>` (lue une fois, puis tenue à jour par
+    `history.replaceState` dans les deux fenêtres : rechargement et « Ouvrir la fenêtre des diapos » gardent la classe).
+    Lanceur : sélecteur « Classe » (`AnnotationsClasse.tsx::ChoixClasseLanceur`, classes du carnet de l'ANNÉE du
+    chapitre + « Sans classe ») ; proposée d'office (`useClasseLanceur`, `classeProposee`) : la classe de l'heure en
+    cours (`creneauDeLaProjection`, cours commencé ou qui commence dans les 10 minutes, heures supprimées par
+    l'agenda exclues — même logique que « Matière vue proposée »), sinon la dernière choisie pour ce chapitre
+    (`localStorage` `projection-classe:<niveau>/<slug>`, `'aucune'` = « Sans classe »), sinon « Sans classe ».
+    Pendant la projection : petit sélecteur « Classe » en tête de la palette Télécharger (`ChoixClasse` ; vue du
+    professeur : menu « Télécharger » de l'en-tête, et « · 4Gb » dans le surtitre) ; jamais sur l'écran de la
+    classe. Changer = enregistrer tout de suite l'ancienne classe, lire la nouvelle, la poser SUR PLACE
+    (`projection.remplacerDonnees` + `annotations.remplacerTout`, diffusés à l'autre fenêtre). « Nouvelle séance »
+    n'efface que la classe choisie (« … pour la 4Gb (les autres classes ne changent pas) »). Export, résumé et
+    « Matière vue proposée » (`propositionDepuisSuivi(…, classe)` : les créneaux de cette classe seulement) suivent
+    la classe choisie. Visiteur : la garde d'avant (aucun choix) ; professeur sans classe de l'année : pas de
+    sélecteur, « Sans classe » comme avant.
+  - **Compte** (`lib/projection/synchroCompte.ts`, un moteur par professeur et par onglet, partagé lanceur /
+    projection ; seule la fenêtre qui pilote envoie) : le navigateur reste la source immédiate ; chaque
+    enregistrement local est signalé (`useConservation(…, surSauve)`), envoyé 5 s après le dernier changement (au
+    plus 30 s après le premier non envoyé), tout de suite quand la page se cache et en quittant, et à la fermeture
+    par `fetch` keepalive (≤ 60 Ko, `annotationsCompte.ts::envoyerALaSortie`). Encodage gzip + base64
+    (`encoderAnnotations`, repli JSON), borne 2 Mo (au-delà : « Trop volumineuses pour votre compte (2,3 Mo, 2 Mo au
+    plus) : gardées dans ce navigateur »). Un envoi filtre sur la `version` lue : il n'écrase jamais une version qu'il
+    n'a pas vue. Panne réseau : « En attente de connexion », réessai 15 s → 5 min et au retour en ligne, rien de
+    bloquant. Lancement (lanceur, puis projection si le lanceur n'a pas lu le compte il y a moins d'une minute) :
+    `reconcilier` → `decider` (EMPREINTE du contenu, jamais l'heure : compte plus récent et navigateur inchangé →
+    le compte ; navigateur changé → envoi ; LES DEUX ont changé → on garde le plus récent et l'autre est MIS DE CÔTÉ
+    dans ce navigateur, clé IndexedDB `autre:<clé>`) ; boîte `DialogueConflit` « Une autre version de vos annotations
+    existe (modifiée le … sur un autre appareil) : Garder celle-ci / Reprendre l'autre » (vue qui pilote ; au
+    lanceur, encadré dans la page) — jamais de perte silencieuse ; une version du compte arrivée alors que la page a
+    déjà changé est mise de côté, jamais posée par-dessus. Indicateur discret (`EtatCompteAnnotations`) dans la
+    palette et le surtitre de la vue du professeur : « Annotations gardées dans votre compte ✓ », « Enregistrement
+    dans votre compte… », « En attente de connexion… », « Gardées dans ce navigateur (… migration 0020) ».
+  - **Publier en quittant** (`usePublication`, `BlocPublier`) : projection faite pour une classe, avec des
+    annotations, 0020 présente : la boîte de fin EXISTANTE (« Matière vue proposée » ou « Télécharger vos
+    annotations ? ») gagne « Publier ces annotations sur la page de la 4Gb ? Oui, publier / Pas cette fois » — rien
+    sans accord. « Oui » : PDF allégé fabriqué sur l'appareil du professeur (`telechargerProjection(…, { sortie:
+    'blob', leger: true })` : images 1 280 × 720, JPEG 0,72) puis `publicationsCours.ts::publierCours` (copie figée).
+  - **Revoir le cours** (élèves, `/classe/cours/:id`, `RevoirCours.tsx`) : diapos du chapitre refaites avec les
+    points / inclusions publiés, puis `exportPptx.tsx::elementsAnnotes` (chaque diapo, ses pages blanches écrites, ses
+    écrans de générateur annotés) et `PageLecture` (diapo VIVANTE — ateliers manipulables, tout révélé — ou page
+    blanche, annotations peintes par-dessus : `CalquesPeints` = courbes, surligneur en `multiply`, stylo ; étiquettes
+    `CalqueEtiquettes`) ; ‹ › / flèches / glisser, aucun outil d'écriture, rien d'enregistré ; « Télécharger en PDF »
+    (fabriqué sur l'appareil de l'élève) et « PDF du professeur » (URL signée).
 - **« Nouvelle séance »** (palette Télécharger) : confirmation DANS la palette (« Tout effacer » /
   « Annuler ») → `toutEffacer` (diffusé) + `oublierPagesBlanches` + enregistrement immédiat (entrée
-  supprimée).
+  supprimée) — de la classe choisie seulement.
 - **Pages de l'écran blanc** (`EtatProjection.blanches[cléDiapo]`, `vues[cléDiapo]`, `PageBlanche` :
   `id`, `fond`, `ex`, `ey`, `angle`, `marques`) : B ouvre la DERNIÈRE page vue de la diapo, ou en crée
   une (fond = le dernier choisi) ; petite barre en haut à gauche ‹ 2 / 3 › (`allerPage`), « + » nouvelle page (vierge,

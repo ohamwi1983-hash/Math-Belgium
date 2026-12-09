@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { ChapterContent } from '../../content/types'
 import type { Diapo as DonneesDiapo, Role } from '../../lib/projection/diapos'
 import { useCompte } from '../../lib/compteContexte'
@@ -17,7 +17,7 @@ import { Pictogramme } from './Pictogrammes'
  * ce navigateur (`suiviProjection.ts`). Le carnet (classes, horaire, agenda, séances) est lu en arrière-plan peu
  * après l'ouverture, pour que la proposition soit prête au moment de quitter.
  */
-export function useMatiereProjection(chapter: ChapterContent, diapos: DonneesDiapo[], index: number, role: Role) {
+export function useMatiereProjection(chapter: ChapterContent, diapos: DonneesDiapo[], index: number, role: Role, classe: string | null = null) {
   const suit = role !== 'diapos'
   const { levelSlug: niveau, slug } = chapter
   const suivi = useRef<SuiviProjection | null>(null)
@@ -91,9 +91,12 @@ export function useMatiereProjection(chapter: ChapterContent, diapos: DonneesDia
     }
   }, [suit, client])
 
+  // Classe choisie pour la projection (09/12/2026) : la proposition porte sur elle (sinon : la classe de l'heure).
+  const classeRef = useRef(classe)
+  classeRef.current = classe
   const calculer = useCallback((): PropositionMatiere | null => {
     if (!suit) return null
-    return propositionDepuisSuivi(chapter, diaposRef.current.map((d) => ({ cle: d.cle, sectionId: d.section.id })), suivi.current!, donneesRef.current, Date.now())
+    return propositionDepuisSuivi(chapter, diaposRef.current.map((d) => ({ cle: d.cle, sectionId: d.section.id })), suivi.current!, donneesRef.current, Date.now(), classeRef.current)
   }, [suit, chapter])
 
   // Onglet fermé ou page quittée sans répondre (retour arrière…) : la proposition est gardée pour « Aujourd'hui »
@@ -153,6 +156,8 @@ export function DialogueFinProjection({
   annotations,
   quitter,
   fermer,
+  publication,
+  compte = false,
 }: {
   proposition: PropositionMatiere
   matiere: MatiereProjection
@@ -161,6 +166,10 @@ export function DialogueFinProjection({
   annotations: boolean
   quitter: () => void
   fermer: () => void
+  /** « Publier ces annotations sur la page de la 4Gb ? » (0020) : dans la même boîte, jamais une boîte de plus. */
+  publication?: ReactNode
+  /** Annotations gardées aussi dans le compte du professeur. */
+  compte?: boolean
 }) {
   const titreId = useId()
   const [fait, setFait] = useState<string | null>(null)
@@ -192,7 +201,7 @@ export function DialogueFinProjection({
       </button>
     </>
   ) : null
-  const texteAnnotations = annotations ? `${[resume.diapos ? `${resume.diapos} diapo${resume.diapos > 1 ? 's' : ''} annotée${resume.diapos > 1 ? 's' : ''}` : '', resume.blanches ? `${resume.blanches} page${resume.blanches > 1 ? 's' : ''} blanche${resume.blanches > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ')} : elles restent gardées dans ce navigateur.` : null
+  const texteAnnotations = annotations ? `${[resume.diapos ? `${resume.diapos} diapo${resume.diapos > 1 ? 's' : ''} annotée${resume.diapos > 1 ? 's' : ''}` : '', resume.blanches ? `${resume.blanches} page${resume.blanches > 1 ? 's' : ''} blanche${resume.blanches > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ')} : elles restent gardées dans ce navigateur${compte ? ' et dans votre compte' : ''}.` : null
 
   return (
     <div className="mv-voile" role="dialog" aria-modal="true" aria-labelledby={titreId} onClick={(e) => e.stopPropagation()}>
@@ -207,6 +216,7 @@ export function DialogueFinProjection({
               ✓ {fait} Vous la retrouvez dans Mes classes.
             </p>
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {publication}
             <div className="mv-actions">
               <button type="button" className="mv-bouton principal" data-autofocus disabled={occupe} onClick={quitter}>
                 Quitter la projection
@@ -238,6 +248,7 @@ export function DialogueFinProjection({
               }}
             />
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {publication}
             <button type="button" className="mv-lien mv-rester" disabled={occupe} onClick={fermer}>
               Rester dans la projection
             </button>
