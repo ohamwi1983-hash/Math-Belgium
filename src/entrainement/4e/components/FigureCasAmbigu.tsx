@@ -39,10 +39,10 @@ export function FigureCasAmbigu({ exercice, avecArc }: { exercice: ExerciceCasAm
             case "chemin":
               return <path key={i} d={p.d} style={STYLES[p.role]} />;
             case "point":
-              return <circle key={i} cx={p.x} cy={p.y} r={3.4} style={{ fill: p.plein ? "var(--color-text)" : "var(--color-primary-bg)", stroke: "var(--color-text)", strokeWidth: 1.3 }} />;
+              return <circle key={i} cx={p.x} cy={p.y} r={3.4} style={{ fill: p.plein ? "var(--color-text)" : "var(--color-surface)", stroke: "var(--color-text)", strokeWidth: 1.3 }} />;
             case "texte":
               return (
-                <text key={i} x={p.x} y={p.y} textAnchor={p.ancre} style={{ fill: COULEUR_TEXTE[p.role], fontSize: p.role === "sommet" ? 14 : 13, fontWeight: p.role === "sommet" ? 700 : 600, stroke: "var(--color-primary-bg)", strokeWidth: 4, strokeLinejoin: "round", paintOrder: "stroke" }}>
+                <text key={i} x={p.x} y={p.y} textAnchor={p.ancre} style={{ fill: COULEUR_TEXTE[p.role], fontSize: p.role === "sommet" ? 14 : 13, fontWeight: p.role === "sommet" ? 700 : 600, stroke: "var(--color-surface)", strokeWidth: 4, strokeLinejoin: "round", paintOrder: "stroke" }}>
                   {p.contenu}
                 </text>
               );
