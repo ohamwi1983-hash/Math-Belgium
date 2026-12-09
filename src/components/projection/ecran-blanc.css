@@ -436,7 +436,12 @@
 /* Plusieurs suites (08/12/2026) : liste (forme, relation, Modifier, œil, ×), case d'ajout, tableau des termes côte à côte. */
 /* Comme l'onglet Aire : à côté des onglets, plafonné à ce qui reste de 55 % de la scène (téléphone 844 × 390 : 180 px) — à 330 px
    fixes, le bloc passait SOUS les onglets collés en haut (« Ajouter une suite » caché derrière « Réduire »). */
-.projection-blanc-outils .projection-palette--traceur.compacte .onglet-suite { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-suite,
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-lieu,
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-valeurs,
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-points,
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-tangente { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+/* 09/12/2026 : même plafond pour Lieu, Valeurs, Points et Tangente (sur téléphone, leur contenu passait sous les onglets). */
 .suite-marque { flex: none; overflow: visible; }
 .traceur-boite.suite-legende { display: inline-flex; align-items: center; gap: 0.3em; }
 .suite-ajouter { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; }

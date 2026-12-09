@@ -805,6 +805,16 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .projection-palette--traceur.compacte .traceur-echelle { flex-wrap: nowrap; }
 .projection-palette--traceur.compacte .traceur-axe { flex: none; margin: 0 4px 0 2px; }
 .projection-palette--traceur.compacte .traceur-bloc--marques { flex-direction: column; align-items: stretch; }
+/* 09/12/2026 : sur téléphone (et écran bas), les blocs qui passaient à la ligne glissaient SOUS la colonne d'onglets collée en haut
+   (réglages et « Extremums » de l'onglet Courbes, Points, Lieu cachés). Grille : les onglets dans la 1re colonne sur toute la hauteur,
+   TOUS les blocs dans la 2e colonne, les uns sous les autres. */
+.projection-blanc-outils .projection-palette--traceur.compacte:has(> .traceur-onglets) {
+  display: grid; grid-template-columns: 150px minmax(0, max-content); grid-auto-flow: row; align-items: start; row-gap: 0; column-gap: 12px;
+}
+.projection-blanc-outils .projection-palette--traceur.compacte:has(> .traceur-onglets) > .traceur-onglets { grid-column: 1; grid-row: 1 / span 40; align-self: start; }
+.projection-blanc-outils .projection-palette--traceur.compacte:has(> .traceur-onglets) > :not(.traceur-onglets) { grid-column: 2; margin-bottom: 12px; }
+.projection-blanc-outils .projection-palette--traceur.compacte:has(> .traceur-onglets) .traceur-echelle { flex-wrap: wrap; }
+.projection-blanc-outils .projection-palette--traceur.compacte:has(> .traceur-onglets) .traceur-bloc--saisie { width: auto; max-width: 250px; }
 
 /* Vue du professeur : posés sur la diapo projetée */
 .prof-scene-zone .projection-pastille { --bas: 8px; left: 8px; }

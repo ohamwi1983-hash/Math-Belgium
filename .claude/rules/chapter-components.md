@@ -701,7 +701,11 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   pastille, menu du fond) : on écrit à côté en gardant les curseurs ; « Copier » et le menu « Gabarit » le ferment encore
   (code d'autres chantiers). Écran de la classe : comme le panneau (rien de diffusé, la classe ne voit que la courbe). Un curseur
   `range` ou une case à cocher qui garde le focus ne retient plus la barre du bas (`useInactivite` : seulement les champs de
-  saisie). **Barre du bas sur téléphone (07/12/2026, signalé par le professeur : « le menu en bas à droite dépasse la largeur de
+  saisie). **Onglets du traceur sur téléphone (09/12/2026, demandé par le professeur)** : panneau compact en GRILLE (onglets en 1re colonne sur
+  toute la hauteur, tous les blocs en 2e colonne, `row-gap: 0` + marge sous chaque bloc pour que les rangées vides ne comptent pas) — avant,
+  les blocs passés à la ligne glissaient sous la colonne d'onglets collée (réglages ⁄ « Extremums » de Courbes, Points, Lieu cachés) ;
+  largeur des onglets Lieu, Valeurs, Points, Tangente plafonnée comme Aire ⁄ Suite ; échelles qui passent à la ligne. Test :
+  `verif-onglets-traceur-telephone.mjs`. **Barre du bas sur téléphone (07/12/2026, signalé par le professeur : « le menu en bas à droite dépasse la largeur de
   l'écran »)** : les boutons de `BarreOutils` sont dans `.projection-barre-defile` (défile à l'horizontale, barre de défilement
   cachée, fondu sur le bord quand des boutons sont cachés : `useBoutsCaches`) ; les palettes restent HORS du cadre (sinon
   coupées) ; sous 820 px le fil « chapitre · point » est masqué. Test : `verif-barre-telephone.mjs` (844 × 390, 390 × 844, 1 280).
