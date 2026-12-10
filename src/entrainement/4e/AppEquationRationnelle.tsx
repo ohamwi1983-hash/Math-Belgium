@@ -81,6 +81,11 @@ import { TENTATIVES_CHOIX_FERME } from "./moteur/sessionEquationRationnelle";
 import { aidesCE, aidesChamp1Categorie, aidesFactorisationApresDelta, aidesMethodeFacteur, aidesRacinesFacteur, aidesReduction, aidesSimplificationFraction, messageDelta } from "./ui/aidesSecondDegre";
 import { equationDenominateurCommun } from "./moteur/denominateurCommun";
 import { aidesEliminerDenominateurs } from "./ui/aidesSecondDegre";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationRationnelle } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen4", profilEquationRationnelle);
 
 const CONSIGNE_GENERALE = "Résous cette équation rationnelle.";
 
@@ -122,7 +127,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionEquationRationnelle {
-  return demarrerSessionEquationRationnelle(REGLAGES_DEMO, genererExerciceEquationRationnelle);
+  return demarrerSessionEquationRationnelle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationRationnelle));
 }
 
 /** Premier exercice : celui d'une feuille imprimée si l'URL porte un code (`?code=`, QR code de la
@@ -437,7 +442,7 @@ export function AppEquationRationnelle() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionEquationRationnelle(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteEquationRationnelleId)));
+    setEtat(demarrerSessionEquationRationnelle(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteEquationRationnelleId), varianteId)));
   }
 
   const recapitulatif = calculerRecapitulatifEquationRationnelle(etat);

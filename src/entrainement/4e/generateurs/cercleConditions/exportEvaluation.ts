@@ -5,7 +5,7 @@ import type { ExerciceCercleConditions } from "../../core/cercleConditions.types
 import { consigneGlobale, ecrans, enonceFragments, reponseBreveFragments } from "../../ui/formatCercleConditions";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceCercleConditions } from "./index";
 import { correctionDetailleeCercleConditions } from "./corrigeDetaille";
-import { profilCercleConditions } from "./profil";
+import { profilCercleConditions, LIBELLE_CAS_CERCLE_CONDITIONS } from "./profil";
 
 /**
  * Adaptateur feuilles d'exercices / évaluations de gen93 « Déterminer un cercle par des conditions ».
@@ -95,6 +95,7 @@ function criteresDifficulte(e: E): CriteresDifficulte {
 
 export const adaptateurEvaluationCercleConditions: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilCercleConditions,
+  libelleCasParticulier: LIBELLE_CAS_CERCLE_CONDITIONS,
   titreDocument: "Déterminer un cercle par des conditions — Évaluation",
   nomFichierBase: "cercle-conditions",
   genererInstance: genererExerciceCercleConditions,

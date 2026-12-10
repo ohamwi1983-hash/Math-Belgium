@@ -4,6 +4,11 @@ import { correctionDetailleeCercleConditions } from "./generateurs/cercleConditi
 import { consigneGlobale, ecrans, enonceFragments } from "./ui/formatCercleConditions";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilCercleConditions } from "./generateurs/cercleConditions/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen93", profilCercleConditions);
 
 /**
  * gen93 — « Déterminer un cercle par des conditions » (4e, chapitre 7 « Géométrie analytique plane »,
@@ -20,6 +25,7 @@ export function AppCercleConditions() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceCercleConditions}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={consigneGlobale}
       blocDonnees={(e) => (

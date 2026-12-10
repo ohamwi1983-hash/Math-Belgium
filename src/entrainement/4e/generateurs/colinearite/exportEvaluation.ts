@@ -8,7 +8,7 @@ import type {
 } from "../../core/colinearite.types";
 import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { nombreFrLatex } from "../../ui/nombreFr";
-import { profilColinearite } from "../profilsEvaluation4eCh6";
+import { profilColinearite, LIBELLE_CAS_COLINEARITE } from "../profilsEvaluation4eCh6";
 import { latex, texte } from "../../../export/fragmentsDocx";
 import { conclusionAttendue, critereReel } from "../../moteur/verificationColinearite";
 import type { FragmentConsigne } from "../../ui/formatEquationDroite";
@@ -454,4 +454,5 @@ export const adaptateurEvaluationColinearite: AdaptateurFeuilleExercices<Exercic
   bareme,
   enoncePapier,
   profilInstance: profilColinearite,
+  libelleCasParticulier: LIBELLE_CAS_COLINEARITE,
 };

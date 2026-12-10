@@ -444,6 +444,63 @@ bidon ; un VERDICT n'est jamais un cas particulier.
   3 à 11 sur 300 par variante, 6gen81 libre 25/300, vitrail 99/300). Plans enregistrés rendus avant/après : identiques
   (hors 5gen15 / 6gen81). Surcoût : 1,2 essai en moyenne ; pire générateur lent gen102 « face » 14 ms en moyenne.
 
+### 4e — cas déclarés après l'audit « bidons » 4e (10/12/2026)
+
+Rapport d'audit : `scratchpad/audit-bidons/4e/rapport.md`. Mécanisme du lot S inchangé : on DÉCLARE le cas dans
+`profilInstance` (+ `libelleCasParticulier`) et on branche l'appli (ligne `const CAS = …`) ; une contrainte de
+GÉNÉRATION seulement là où le professeur l'a dite. Ids joints par « + » comme ailleurs.
+- **gen13** (`profilsEvaluation4eCh2Ch3.ts`) : niveau 1 + `zero-origine` (f(0) = 0 : 0 est un zéro, lu sur
+  l'ordonnée à l'origine ; calcul exact `zeroALOrigine`) ; niveau 2 (avant : jamais de cas) `argument-sans-constante`
+  (b = 0), `k-sans-constante` (d = 0, k(x) = cx : cas douteux, retiré par défaut), `zero-origine`. Libellé : « Inclure un
+  cas particulier (pas de zéro, k = 0, argument sans constante, k(x) sans constante, ou 0 est un zéro) ». **Contrainte** :
+  cube b ≠ 0 et racine cubique d ≠ 0 dans les TROIS formes de `construireP3` (pas seulement la forme 2 : en forme 4,
+  b = 0 donne aussi d = 0, ex. (−x)³ − x). Cube et racine cubique, niveau 2 : les formes 2 et 3 ont TOUJOURS 0 pour zéro
+  (x en facteur) → par défaut il ne reste que la forme 4, (x² + 1)(Ax + B) (le cours de 4e ne fait ni Horner ni racine
+  évidente au 3e degré) : **12 fonctions possibles** (a ∈ {±1, ±2}, bornes de lisibilité) — variété 142 → 12 énoncés
+  distincts sur 300 (cube), 122 → 12 (racine cubique). À trancher par le professeur : élargir la forme 4 à
+  (x² + m)(Ax + B), m ∈ {2, 3, 4…} (même groupement, x² + m jamais nul ; corrigé et vérification à généraliser), ou
+  desserrer les bornes de `resultatP3Lisible`.
+- **gen7** `sans-terme-en-x` (« non factorisable » avec b = 0) + première case du générateur (`LIBELLE_CAS_ANALYSE_FONCTION`).
+- **gen123** `sommet-sur-oy` (xS = 0 ; le signe de b n'est plus jamais « 0 » par défaut). **gen125** `sommet-sur-oy`
+  (sommet, graphique, trois points), `passe-par-o` (trois points, c = 0, A = O), `zero-nul` (zéros ET graphique : cas
+  douteux étendu). **gen126** `zero-nul` (depuis la forme factorisée).
+- **gen118** et **gen54** `equation-incomplete` (même libellé que gen1) : gen118 seulement s'il y a des points communs
+  (« aucun point commun » reste un verdict) ; gen54 variantes « deux points » (B ou C nul) et « droite parallèle à
+  l'axe » (C = 0 : 0 est la solution) — « aucun point » et « tangente » (verdicts nommés) non touchées.
+- **gen71** `sans-etirement` (|a| = 1, famille « retrouver l'expression ») dans la case unique avec `translation-nulle` :
+  pas un paramètre au choix (les familles « déduction » et « courbe » ne l'ont pas).
+- **gen19** `angle-droit` (un angle de 90° dans le triangle ; `profilTriangleQuelconque`, gen58 garde `profilCalculatrice`) ;
+  **contrainte** : jamais trois côtés égaux (Al-Kashi).
+- **gen24** `vecteurs-sur-un-axe` (« vecteurs » et « points » : les deux vecteurs portés par les axes, la colinéarité se
+  LIT — c'est la configuration, pas le verdict, qu'on filtre) et `solution-nulle` (variantes à paramètre : x = 0).
+  **gen25** `vecteurs-sur-un-axe` (« test » ; « triangle » : deux côtés parallèles aux axes). Verdicts après filtrage
+  (1 000 tirages) : colinéaires 41 %, alignés 44 %, orthogonaux 44 %, triangle rectangle 42 % — pas prévisibles.
+- **gen20** `image-origine` étendu : symétrique (centre O ou A = O) et milieu (A ou B = O), libellé propre.
+- **gen79** `point-extreme` (sens inverse, hauteur = point le plus haut ou le plus bas) : tranché cas particulier (la
+  hauteur se lit dans l'énoncé) ; le code le traitait en verdict contre son commentaire. Par défaut, le sens inverse a
+  donc toujours deux solutions.
+- **gen122** `axe-horizontal` (0°, 180°) avec `quadrant-I` ; 90° / 270° (« tan non définie ») restent un verdict.
+  **Tirage** : les 16 angles équiprobables (axes 25 % au lieu de 30 %, dont 90°/270° 10 % chacun) — par défaut
+  « non définie » ≈ 17 %. Même consommation de `Math.random` par branche.
+- **gen93 / gen94** `cote-parallele-axe` : une droite DEMANDÉE (médiatrice, hauteur, médiane, (BC) de « aire ») d'équation
+  x = k ou y = k. **gen4** `fraction-constante` (« deux fractions du 1er degré », k(x − p)/k′(x − p)) — mesuré : TOUTES les
+  équations du 1er degré de la variante viennent de là (≈ 31–41 % des tirages), il n'en reste donc plus par défaut ;
+  la racine à rejeter (verdict du groupe) passe de 13,5 % à 20 %.
+- **Laissés** (décision) : gen40 sections triangulaires des autres variantes, gen76 résultat 0, verdicts courts du § 3 de
+  l'audit. Non traité, à signaler : gen25 « triangle avec paramètre » a x = 0 solution dans 10 % des tirages.
+- **Applis branchées** : gen4, gen7, gen19, gen24, gen25, gen54, gen79 (tirages neufs) et gen93, gen94, gen118, gen123,
+  gen125, gen126 (prop `casParticulier` d'`AppTransfertSecondDegre`) ; gen13, gen20, gen71, gen122 l'étaient. gen123 gagne
+  le crochet `idDebug` (`__debuggen123`, DEV ou `?dev=1`).
+- **Mesures** (outils `scratchpad/bidons-4e/t/`) : 17 générateurs, 300 tirages par variante et par chemin → 0 cas
+  particulier sur 29 100 « nouvel exercice », 24 000 de feuille, 24 000 d'évaluation ; case cochée → dernière question
+  particulière 56 fois sur 56 (variantes qui en admettent). Rejeu 300 graines × toutes les variantes de tous les
+  générateurs contre `main` : 899 400 instances, 211 différentes, toutes dans les générateurs à contrainte (gen122 libre
+  44 / 300 et « degrés » 36 ; gen13 cube et racine cubique niveau 2 58 / 300 chacun, libre 13 ; gen19 libre 2). Plans
+  enregistrés rendus par `main` et par le lot : 14 / 14 documents identiques sans gen13 / gen19 / gen122. Surcoût :
+  ≤ 4,5 essais en moyenne (gen13 cube / racine cubique niveau 2), ≤ 0,3 ms par tirage, max 9 ms. Playwright (build de
+  test) : gen13 racine carrée et cube niveau 2, gen123, gen24 — 20 tirages neufs chacun sans cas particulier, `?code=`
+  d'un cas particulier rouvert à l'identique, 0 erreur console ; case de gen7 au panneau (1 280 px, iPhone 13).
+
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
 L'écran marque le point caractéristique et le « point croix » et donne leurs coordonnées ; sur

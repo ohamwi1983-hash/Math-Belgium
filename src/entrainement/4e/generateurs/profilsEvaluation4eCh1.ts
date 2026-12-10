@@ -9,8 +9,8 @@
  * - gen8 / gen9 (p, q ∈ [−5 ; 5], EV, CV ∈ [1 ; 5]) : p = 0 ≈ 9 %, q = 0 ≈ 9 %, |a| = 1 (EV = CV)
  *   20 %, a entier ≠ ±1 20 %, a fractionnaire 60 %.
  * - gen7 : la variante EST la réponse de l'écran « méthode » → groupe à verdict `groupe_methode`
- *   (les 4 variantes, « non factorisable » comprise : audit 4e ch. 1, V1). Aucun cas particulier
- *   (a = ±1 n'abrège aucune étape). `forme` = ordre d'écriture des termes (usuel ou mélangé) : c'est
+ *   (les 4 variantes, « non factorisable » comprise : audit 4e ch. 1, V1). Cas particulier
+ *   « sans terme en x » (non factorisable avec b = 0, 10/12/2026 ; a = ±1 n'abrège aucune étape). `forme` = ordre d'écriture des termes (usuel ou mélangé) : c'est
  *   le seul piège du niveau, reproduit d'une série à l'autre ; jamais le signe de a (réponse de
  *   l'écran « allure »).
  * - gen8 / gen9 : pas de `forme` (une seule structure ; le signe de a est la réponse du choix SOX).
@@ -42,8 +42,14 @@ function cas(liste: (string | false)[]): string | null {
 // gen7 — analyse d'une fonction du second degré (groupe à verdict `groupe_methode`)
 // ---------------------------------------------------------------------------------------------
 
+export const LIBELLE_CAS_ANALYSE_FONCTION = "Inclure un cas particulier (trinôme sans terme en x : le sommet est sur l'axe des y)";
+
+/** Cas particulier (décision du professeur, 10/12/2026) : « non factorisable » sans terme en x (b = 0,
+ * ex. f(x) = 1 + 5x²) — axe x = 0, sommet (0 ; c) et image se lisent sans calcul. Les autres variantes
+ * ont b = 0 ou c = 0 par DÉFINITION (mise en évidence, binôme conjugué) : rien n'y est particulier. */
 export function profilAnalyseFonction(e: ExerciceAnalyseFonction): ProfilInstance {
-  return { casParticulier: null, forme: e.ordreTermes[0] === "a" ? "ordre-usuel" : "ordre-melange" };
+  const sansTermeEnX = e.exercice.categorie === "irreductible" && e.exercice.enonce.b === 0;
+  return { casParticulier: sansTermeEnX ? "sans-terme-en-x" : null, forme: e.ordreTermes[0] === "a" ? "ordre-usuel" : "ordre-melange" };
 }
 
 // ---------------------------------------------------------------------------------------------

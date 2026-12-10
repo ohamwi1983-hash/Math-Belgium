@@ -54,6 +54,11 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilOrthogonalite } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen25", profilOrthogonalite);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -65,7 +70,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 // Nouveau tirage de « paramètre » (lot C : x en première ou seconde composante, dans u ou v) :
 // les codes de cette variante imprimés avant rouvrent un autre exercice de la même variante.
 function nouvelleSession(): EtatSessionOrthogonalite {
-  return demarrerSessionOrthogonalite(REGLAGES_DEMO, genererExerciceOrthogonalite);
+  return demarrerSessionOrthogonalite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceOrthogonalite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -327,7 +332,7 @@ export function AppOrthogonalite() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionOrthogonalite(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteOrthogonalite)));
+    setEtat(demarrerSessionOrthogonalite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteOrthogonalite), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

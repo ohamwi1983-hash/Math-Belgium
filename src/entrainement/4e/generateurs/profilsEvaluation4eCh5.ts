@@ -48,6 +48,7 @@ import type { ExerciceValeursRemarquables } from "../core/valeursRemarquables.ty
 import type { ExerciceUnSansLautre } from "../core/unSansLautre.types";
 import type { ExerciceAnglesAssocies } from "../core/anglesAssocies.types";
 import type { ExerciceQuelAngle } from "../core/quelAngle.types";
+import type { ExerciceTriangleQuelconque } from "../core/triangleQuelconque.types";
 
 function cas(liste: (string | false)[]): string | null {
   const presents = liste.filter((c): c is string => !!c);
@@ -109,4 +110,17 @@ export function profilQuelAngle(e: ExerciceQuelAngle): ProfilInstance {
 /** gen19 et gen58 — triangles quelconques et triangles liés : toujours la calculatrice. */
 export function profilCalculatrice(): ProfilInstance {
   return { casParticulier: null, calcul: "calculatrice" };
+}
+
+/** gen19 — même libellé que gen75 (décision du professeur, 10/12/2026), complété par Al-Kashi. */
+export const LIBELLE_CAS_TRIANGLE_QUELCONQUE = "Inclure un cas particulier (angle droit : sin 90° = 1, cos 90° = 0)";
+
+/** gen19 — triangle quelconque, toujours la calculatrice. Cas particulier (décision du professeur,
+ * 10/12/2026) : un angle droit dans le triangle (loi des sinus 4 %, Al-Kashi 2 %, Al-Kashi côté 0,3 %
+ * des tirages) — la loi du triangle quelconque se réduit au triangle rectangle (sin 90° = 1,
+ * Pythagore), l'aire aussi. Le triangle équilatéral est exclu par le générateur (contrainte). */
+export function profilTriangleQuelconque(e: ExerciceTriangleQuelconque): ProfilInstance {
+  const t = e.triangle;
+  const angleDroit = [t.A, t.B, t.C].some((angle) => Math.abs(angle - 90) < 1e-6);
+  return { casParticulier: angleDroit ? "angle-droit" : null, calcul: "calculatrice" };
 }

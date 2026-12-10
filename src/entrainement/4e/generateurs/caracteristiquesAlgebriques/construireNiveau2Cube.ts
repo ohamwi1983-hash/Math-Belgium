@@ -16,7 +16,11 @@ export function construireNiveau2Cube(): ExerciceNiveau2Cubique {
     const forme = FORMES_P3[randomInt(0, FORMES_P3.length - 1)];
     const a = randomIntNonNul(-3, 3);
     const b = randomInt(-4, 4);
-    if (forme === "forme3" && b === 0) continue;
+    // b = 0 interdit dans les TROIS formes (décision du professeur, 10/12/2026) : en forme 3, `k`
+    // dégénérerait en constante ; en formes 2 et 4, `d = −b³` (forme 2) ou `3a²b − b³` (forme 4) vaut
+    // alors 0 — f(x) = (ax)³ + cx, comme (−x)³ − x : zéro 0 et f(0) = 0 sans calcul, aucun intérêt,
+    // même comme cas particulier. Seules les graines qui tombaient sur b = 0 changent.
+    if (b === 0) continue;
 
     const uLibre = randomIntNonNul(-4, 4);
     const resultat = construireP3(forme, a, b, uLibre);

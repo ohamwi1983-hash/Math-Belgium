@@ -4,7 +4,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import type { ExerciceTroisEcritures } from "../../core/troisEcritures.types";
 import { canoniqueDe, consigneGlobale, developpeeLatex, ecrans, enonceFragments, factoriseeDe, reponseBreveFragments } from "../../ui/formatTroisEcritures";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceTroisEcritures, zeros } from "./index";
-import { profilTroisEcritures } from "./profil";
+import { profilTroisEcritures, LIBELLE_CAS_TROIS_ECRITURES } from "./profil";
 import { correctionDetailleeTroisEcritures } from "./corrigeDetaille";
 
 /**
@@ -113,6 +113,7 @@ function criteresDifficulte(e: E): CriteresDifficulte {
 
 export const adaptateurEvaluationTroisEcritures: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilTroisEcritures,
+  libelleCasParticulier: LIBELLE_CAS_TROIS_ECRITURES,
   titreDocument: "Trois écritures d'une parabole — Évaluation",
   nomFichierBase: "trois-ecritures-parabole",
   genererInstance: genererExerciceTroisEcritures,

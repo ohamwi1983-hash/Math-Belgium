@@ -4,6 +4,11 @@ import { correctionDetailleeParaboleDroite } from "./generateurs/paraboleDroite/
 import { CONSIGNE_GENERALE, ecrans, fLatex, gLatex } from "./ui/formatParaboleDroite";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { Katex } from "./components/Katex";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilParaboleDroite } from "./generateurs/paraboleDroite/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen118", profilParaboleDroite);
 
 /**
  * gen118 — « Parabole et droite : intersection et position » (4e, chapitre 2, § 2, processus 2
@@ -20,6 +25,7 @@ export function AppParaboleDroite() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceParaboleDroite}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={() => CONSIGNE_GENERALE}
       blocDonnees={(e) => (

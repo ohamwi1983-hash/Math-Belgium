@@ -16,7 +16,10 @@ export function construireNiveau2RacineCubique(): ExerciceNiveau2Cubique {
     const forme = FORMES_P3[randomInt(0, FORMES_P3.length - 1)];
     const c = randomIntNonNul(-3, 3);
     const d = randomInt(-4, 4);
-    if (forme === "forme3" && d === 0) continue;
+    // d = 0 interdit dans les TROIS formes (décision du professeur, 10/12/2026) : en forme 3, `P1`
+    // dégénérerait ; en formes 2 et 4, `b` vaut alors 0 — f(x) = ∛(ax) + cx : zéro 0 et f(0) = 0 sans
+    // calcul, aucun intérêt, même comme cas particulier. Seules les graines qui tombaient sur d = 0 changent.
+    if (d === 0) continue;
 
     const uLibre = randomIntNonNul(-4, 4);
     const resultat = construireP3(forme, c, d, uLibre);

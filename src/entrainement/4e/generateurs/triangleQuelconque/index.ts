@@ -63,7 +63,8 @@ function construireAlKashi(): ExerciceTriangleQuelconque {
     a = randomInt(5, 20);
     b = randomInt(5, 20);
     c = randomInt(5, 20);
-  } while (a + MARGE >= b + c || b + MARGE >= a + c || c + MARGE >= a + b);
+    // Jamais équilatéral (décision du professeur, 10/12/2026) : Â = 60° se voit sans calcul.
+  } while (a + MARGE >= b + c || b + MARGE >= a + c || c + MARGE >= a + b || (a === b && b === c));
 
   return { configuration: "alKashi", triangle: resoudreSSS(a, b, c), donneeManquante: "A", unite: tirerUnite() };
 }

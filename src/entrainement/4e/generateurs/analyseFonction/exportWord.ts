@@ -12,7 +12,7 @@ import type {
 } from "../../../export/genererFeuilleExercices";
 import { latex, texte } from "../../../export/fragmentsDocx";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
-import { profilAnalyseFonction } from "../profilsEvaluation4eCh1";
+import { LIBELLE_CAS_ANALYSE_FONCTION, profilAnalyseFonction } from "../profilsEvaluation4eCh1";
 import { formatFonctionOrdreLatex } from "../../ui/formatAnalyseFonction";
 import { pointLatex, q } from "../../ui/corrigeParabole";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceAnalyseFonction, type VarianteAnalyseFonctionId } from "./index";
@@ -143,6 +143,7 @@ function criteresDifficulteAnalyseFonction(instance: E): CriteresDifficulte {
 
 export const adaptateurExportWordAnalyseFonction: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilAnalyseFonction,
+  libelleCasParticulier: LIBELLE_CAS_ANALYSE_FONCTION,
   // La variante EST la réponse de l'écran « méthode » (audit 4e ch. 1, V1 ; comme gen1).
   groupesVerdict: [
     {

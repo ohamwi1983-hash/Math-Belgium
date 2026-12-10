@@ -43,6 +43,11 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilColinearite } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen24", profilColinearite);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -53,7 +58,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 
 function nouvelleSession(): EtatSessionColinearite {
   // Tirage libre de l'appli : « paramètre au carré » compris ; les codes gardent l'ancien tirage.
-  return demarrerSessionColinearite(REGLAGES_DEMO, genererExerciceColineariteLibre);
+  return demarrerSessionColinearite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceColineariteLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -302,7 +307,7 @@ export function AppColinearite() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionColinearite(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteColinearite)));
+    setEtat(demarrerSessionColinearite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteColinearite), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

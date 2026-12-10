@@ -13,7 +13,7 @@ import {
   segmentsEnonce,
 } from "../../ui/formatLieuxGeometriques";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLieuxGeometriques } from "./index";
-import { profilLieuxGeometriques } from "../profilsEvaluation4eCh7Coniques";
+import { profilLieuxGeometriques, LIBELLE_CAS_LIEUX_GEOMETRIQUES } from "../profilsEvaluation4eCh7Coniques";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceLieuxGeometriques>` pour gen54 (Intersection de
@@ -178,4 +178,5 @@ export const adaptateurEvaluationLieuxGeometriques: AdaptateurFeuilleExercices<E
   bareme: baremeLieuxGeometriques,
   enoncePapier: enoncePapierLieuxGeometriques,
   profilInstance: profilLieuxGeometriques,
+  libelleCasParticulier: LIBELLE_CAS_LIEUX_GEOMETRIQUES,
 };

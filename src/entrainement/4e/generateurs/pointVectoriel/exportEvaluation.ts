@@ -1,7 +1,7 @@
 import type { ExercicePointVectoriel } from "../../core/pointVectoriel.types";
 import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, SectionExercice } from "../../../export/genererFeuilleExercices";
 import type { FragmentConsigne } from "../../ui/formatEquationDroite";
-import { LIBELLE_CAS_ORIGINE, profilPointVectoriel } from "../profilsEvaluation4eCh6";
+import { LIBELLE_CAS_POINT_VECTORIEL, profilPointVectoriel } from "../profilsEvaluation4eCh6";
 import { latex, texte } from "../../../export/fragmentsDocx";
 import {
   consignePointVectoriel,
@@ -265,7 +265,7 @@ export const adaptateurEvaluationPointVectoriel: AdaptateurFeuilleExercices<Exer
   bareme,
   enoncePapier,
   profilInstance: profilPointVectoriel,
-  libelleCasParticulier: LIBELLE_CAS_ORIGINE,
+  libelleCasParticulier: LIBELLE_CAS_POINT_VECTORIEL,
   // Consigne toujours dépendante de l'instance (label du point cherché, vecteur/coefficient tiré
   // interpolé dans la phrase elle-même) — jamais générique : voir le commentaire de tête.
 };

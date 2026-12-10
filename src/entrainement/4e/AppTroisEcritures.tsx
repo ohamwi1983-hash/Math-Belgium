@@ -4,6 +4,11 @@ import { correctionDetailleeTroisEcritures } from "./generateurs/troisEcritures/
 import { consigneGlobale, ecrans, ecritureDonnee } from "./ui/formatTroisEcritures";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { Katex } from "./components/Katex";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilTroisEcritures } from "./generateurs/troisEcritures/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen126", profilTroisEcritures);
 
 /**
  * gen126 — « Trois écritures d'une parabole » (4e, chapitre 1 « La fonction du second degré », § 2,
@@ -23,6 +28,7 @@ export function AppTroisEcritures() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceTroisEcritures}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={consigneGlobale}
       blocDonnees={(e) => (

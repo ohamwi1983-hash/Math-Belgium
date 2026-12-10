@@ -20,7 +20,7 @@
  * - gen53 : aucun paramètre (foyer à 2 ou 4 carreaux de la directrice, angle de la grille) → pas
  *   de profil.
  * - gen54 : le nombre de points d'intersection est un VERDICT (et la variante choisie par le
- *   professeur) → jamais un cas particulier. L'orientation de la parabole (droite-parabole, ≈ 50 / 50) change
+ *   professeur) → jamais un cas particulier ; une équation finale incomplète l'est (10/12/2026). L'orientation de la parabole (droite-parabole, ≈ 50 / 50) change
  *   la substitution (en x ou en y) : c'est la `forme`, reproduite d'une série à l'autre.
  *
  * `calcul` est absent partout : toutes les valeurs sont exactes (rayons sous forme de racine), la
@@ -99,8 +99,23 @@ export function profilEquationParaboleDeveloppee(e: ExerciceEquationParaboleDeve
 // gen54 — intersection de deux lieux
 // ---------------------------------------------------------------------------------------------
 
+/** Même libellé que gen1 (décision du professeur, 10/12/2026). */
+export const LIBELLE_CAS_LIEUX_GEOMETRIQUES = "Inclure un cas particulier (équation incomplète : b = 0 ou c = 0)";
+
+/** Cas particulier (décision du professeur, 10/12/2026) : l'équation finale est INCOMPLÈTE — deux
+ * points communs avec un coefficient B ou C nul (mise en évidence, souvent x = 0, ou racine carrée au
+ * lieu de Δ), ou droite parallèle à l'axe dont l'équation du 1er degré a C = 0 (0 est la solution).
+ * Les variantes « aucun point » et « tangente » sont des verdicts nommés : jamais touchées. */
+function equationIncomplete(e: ExerciceLieuxGeometriques): boolean {
+  const { A, B, C } = e.quadratique;
+  const nul = (v: number) => Math.abs(v) < 1e-7 * Math.max(1, Math.abs(A), Math.abs(B), Math.abs(C));
+  if (nul(A)) return nul(C);
+  return e.nombrePoints === 2 && (nul(B) || nul(C));
+}
+
 export function profilLieuxGeometriques(e: ExerciceLieuxGeometriques): ProfilInstance {
-  if (e.paire !== "droiteParabole") return { casParticulier: null };
+  const casParticulier = equationIncomplete(e) ? "equation-incomplete" : null;
+  if (e.paire !== "droiteParabole") return { casParticulier };
   const parabole = e.lieu1.type === "parabole" ? e.lieu1 : e.lieu2;
-  return { casParticulier: null, forme: parabole.type === "parabole" ? parabole.orientation : undefined };
+  return { casParticulier, forme: parabole.type === "parabole" ? parabole.orientation : undefined };
 }

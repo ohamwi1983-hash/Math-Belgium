@@ -4,7 +4,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import type { ExerciceEquationParabolePoints } from "../../core/equationParabolePoints.types";
 import { consignesEcrans, enonceFragments, figure, reponseEquation } from "../../ui/formatEquationParabolePoints";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceEquationParabolePoints } from "./index";
-import { profilEquationParabole } from "./profil";
+import { profilEquationParabole, LIBELLE_CAS_EQUATION_PARABOLE } from "./profil";
 import { correctionDetailleeEquationParabole } from "./corrigeDetaille";
 
 /**
@@ -68,6 +68,7 @@ function bareme(e: E): BaremeExercice {
 
 export const adaptateurEvaluationEquationParabolePoints: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilEquationParabole,
+  libelleCasParticulier: LIBELLE_CAS_EQUATION_PARABOLE,
   titreDocument: "Retrouver l'équation d'une parabole — Évaluation",
   nomFichierBase: "equation-parabole-points",
   genererInstance: genererExerciceEquationParabolePoints,

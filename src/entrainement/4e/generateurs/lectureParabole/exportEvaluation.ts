@@ -4,7 +4,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import type { ExerciceLectureParabole } from "../../core/lectureParabole.types";
 import { consignePapier, consignesEcrans, enonceFragments, figure, reponseComplete } from "../../ui/formatLectureParabole";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceLectureParabole } from "./index";
-import { profilLectureParabole } from "./profil";
+import { profilLectureParabole, LIBELLE_CAS_LECTURE_PARABOLE } from "./profil";
 import { correctionDetailleeLectureParabole } from "./corrigeDetaille";
 
 /**
@@ -65,6 +65,7 @@ const GROUPES_VERDICT: GroupeVerdict[] = [{ id: "groupe_zeros", label: "Nombre d
 
 export const adaptateurEvaluationLectureParabole: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilLectureParabole,
+  libelleCasParticulier: LIBELLE_CAS_LECTURE_PARABOLE,
   titreDocument: "Lire une parabole sur un graphique — Évaluation",
   nomFichierBase: "lire-parabole-graphique",
   genererInstance: genererExerciceLectureParabole,

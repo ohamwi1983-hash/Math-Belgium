@@ -8,7 +8,7 @@ import type {
 } from "../../core/orthogonalite.types";
 import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { nombreFrLatex } from "../../ui/nombreFr";
-import { profilOrthogonalite } from "../profilsEvaluation4eCh6";
+import { profilOrthogonalite, LIBELLE_CAS_ORTHOGONALITE } from "../profilsEvaluation4eCh6";
 import { latex, texte } from "../../../export/fragmentsDocx";
 import type { FragmentConsigne } from "../../ui/formatEquationDroite";
 import {
@@ -405,6 +405,7 @@ export const adaptateurEvaluationOrthogonalite: AdaptateurFeuilleExercices<Exerc
   bareme,
   enoncePapier,
   profilInstance: profilOrthogonalite,
+  libelleCasParticulier: LIBELLE_CAS_ORTHOGONALITE,
   // PAS regroupable : 1 à 3 questions selon la variante, jamais uniformément 1 seule — voir le
   // commentaire de tête.
 };

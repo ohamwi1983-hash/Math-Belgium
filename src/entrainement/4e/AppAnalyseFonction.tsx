@@ -53,6 +53,11 @@ import { correctionDetailleeAnalyseFonction, lettrePhaseAnalyseFonction } from "
 import { RenduFragments } from "./components/RenduFragments";
 import { aidesAllure, aidesFactorisationCh1, aidesMethodeCh1, aidesZerosCh1, messageZerosCh1 } from "./ui/aidesParabole";
 import { diagnostiquerFormeFactorisee } from "./moteur/expressionAlgebrique";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilAnalyseFonction } from "./generateurs/profilsEvaluation4eCh1";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen7", profilAnalyseFonction);
 
 const CONSIGNE_GENERALE = "Étudie cette fonction du second degré.";
 
@@ -78,7 +83,7 @@ const ETAPES_ACTIVES_DEMO: Record<EtapeAnalyseFonction, boolean> = {
 };
 
 function nouvelleSession(): EtatSessionAnalyseFonction {
-  return demarrerSessionAnalyseFonction(REGLAGES_DEMO, ETAPES_ACTIVES_DEMO, genererExerciceAnalyseFonction);
+  return demarrerSessionAnalyseFonction(REGLAGES_DEMO, ETAPES_ACTIVES_DEMO, sansCasParticulier(CAS, genererExerciceAnalyseFonction));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son exercice est
@@ -252,7 +257,7 @@ export function AppAnalyseFonction() {
     setHistorique([]);
     setGeneration((g) => g + 1);
     setEtat(
-      demarrerSessionAnalyseFonction(REGLAGES_DEMO, ETAPES_ACTIVES_DEMO, () => construireAvecVarianteId(varianteId as VarianteAnalyseFonctionId)),
+      demarrerSessionAnalyseFonction(REGLAGES_DEMO, ETAPES_ACTIVES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteAnalyseFonctionId), varianteId)),
     );
   }
 

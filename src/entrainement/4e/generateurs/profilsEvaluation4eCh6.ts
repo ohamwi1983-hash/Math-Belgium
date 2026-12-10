@@ -28,9 +28,16 @@ export const LIBELLE_CAS_ORIGINE = "Inclure un cas particulier (image de l'origi
  * variante « translation ») : les coordonnées de l'image sont directement les composantes du
  * vecteur → cas particulier. `forme` : relation point à point ou combinaison de deux vecteurs (tirée
  * à 50 % dans la variante « relation générale »). */
+export const LIBELLE_CAS_POINT_VECTORIEL = "Inclure un cas particulier (un point donné est l'origine O : le calcul est immédiat)";
+
+/** Extension du 10/12/2026 (décision du professeur) : symétrique de centre O ou d'un point A = O
+ * (A′ = −A ou 2I), milieu d'un segment dont une extrémité est O (M = B/2) — calcul immédiat. */
+const estOrigine = (p: { x: number; y: number }) => p.x === 0 && p.y === 0;
+
 export function profilPointVectoriel(e: ExercicePointVectoriel): ProfilInstance {
   if (e.variante === "translation") return { casParticulier: e.labelPoint === "O" ? "image-origine" : null };
-  if (e.variante === "milieu" || e.variante === "symetrique") return { casParticulier: null };
+  if (e.variante === "symetrique") return { casParticulier: estOrigine(e.centre) || estOrigine(e.pointA) ? "image-origine" : null };
+  if (e.variante === "milieu") return { casParticulier: estOrigine(e.pointA) || estOrigine(e.pointB) ? "image-origine" : null };
   return { casParticulier: null, forme: e.forme };
 }
 
@@ -60,16 +67,44 @@ export function profilConstructionVectorielle(e: ExerciceConstructionVectorielle
   return { casParticulier: Math.abs(e.coefficient) === 1 ? "coefficient-unite" : null };
 }
 
+/** Vecteur porté par un axe (une composante nulle). */
+const surUnAxe = (v: { x: number; y: number }) => v.x === 0 || v.y === 0;
+
+export const LIBELLE_CAS_COLINEARITE = "Inclure un cas particulier (vecteurs ou points sur des parallèles aux axes : la réponse se lit ; ou 0 est la solution)";
+
 /** gen24 — colinéarité et alignement. Le résultat (colinéaires / alignés ou non, ≈ 50 / 50) est un
- * VERDICT : jamais filtré. La valeur de x (variantes avec paramètre) est un entier de −4 à 4, sans
- * raccourci mesurable : aucun cas particulier. */
-export function profilColinearite(_e: ExerciceColinearite): ProfilInstance {
-  return { casParticulier: null };
+ * VERDICT : jamais filtré. Cas particuliers (décisions du professeur, 10/12/2026) : ce n'est pas le
+ * verdict qu'on filtre mais la CONFIGURATION qui le rend lisible — les deux vecteurs (ou AB et AC)
+ * portés par les axes (`vecteurs-sur-un-axe`, ex. u(−6 ; 0) et v(−3 ; 0) : le critère est inutile) ;
+ * variantes avec paramètre : x = 0 est la (ou une) solution (`solution-nulle`, « 0 est une
+ * solution »). */
+export function profilColinearite(e: ExerciceColinearite): ProfilInstance {
+  switch (e.variante) {
+    case "vecteurs":
+      return { casParticulier: surUnAxe(e.v1) && surUnAxe(e.v2) ? "vecteurs-sur-un-axe" : null };
+    case "points":
+      return { casParticulier: surUnAxe(e.vecteurAB) && surUnAxe(e.vecteurAC) ? "vecteurs-sur-un-axe" : null };
+    case "parametre":
+    case "pointsParametre":
+      return { casParticulier: e.typeSolution === "unique" && e.solutionX === 0 ? "solution-nulle" : null };
+    case "parametreCarre":
+      return { casParticulier: e.solutions.includes(0) ? "solution-nulle" : null };
+  }
 }
 
+export const LIBELLE_CAS_ORTHOGONALITE = "Inclure un cas particulier (vecteurs ou côtés parallèles aux axes : la réponse se lit)";
+
 /** gen25 — orthogonalité. Orthogonaux ou non, triangle rectangle ou non et en quel sommet : des
- * VERDICTS, jamais filtrés. Solutions en x entières, sans raccourci : aucun cas particulier. */
-export function profilOrthogonalite(_e: ExerciceOrthogonalite): ProfilInstance {
+ * VERDICTS, jamais filtrés. Cas particulier (décision du professeur, 10/12/2026) : la CONFIGURATION
+ * qui rend le verdict lisible — deux vecteurs portés par les axes (`vecteurs-sur-un-axe`, ex. u(0 ; −6)
+ * et v(1 ; 0) : le produit scalaire est inutile) ; triangle dont deux côtés sont parallèles aux axes
+ * (l'angle droit se voit). Solutions en x entières (variantes avec paramètre) : pas de cas. */
+export function profilOrthogonalite(e: ExerciceOrthogonalite): ProfilInstance {
+  if (e.variante === "test") return { casParticulier: surUnAxe(e.v1) && surUnAxe(e.v2) ? "vecteurs-sur-un-axe" : null };
+  if (e.variante === "triangle") {
+    const cotesSurUnAxe = [e.vecteurAB, e.vecteurAC, e.vecteurBC].filter(surUnAxe).length;
+    return { casParticulier: cotesSurUnAxe >= 2 ? "vecteurs-sur-un-axe" : null };
+  }
   return { casParticulier: null };
 }
 

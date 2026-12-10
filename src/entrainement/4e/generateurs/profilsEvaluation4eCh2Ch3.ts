@@ -77,9 +77,17 @@ export function profilInequationTrinome(e: ExerciceInequation): ProfilInstance {
 
 /** gen4 — l'inconnue au dénominateur : rejeter UNE racine est une étape du cours, pas un cas
  * particulier ; « toutes les racines rejetées » (S = ∅) est un VERDICT (« un verdict n'est jamais un cas
- * particulier », revue du 10/12/2026 : ce n'est plus un cas particulier, plus de case). */
-export function profilEquationRationnelle(_e: ExerciceEquationRationnelle): ProfilInstance {
-  return { casParticulier: null };
+ * particulier », revue du 10/12/2026 : ce n'est plus un cas particulier, plus de case).
+ * Cas particulier (décision du professeur, 10/12/2026, paramètre dégénéré) : « deux fractions du 1er
+ * degré » dont une fraction vaut une constante (k(x − p)/k′(x − p), ex. (−6x + 6)/(−2x + 2) = 3) —
+ * après simplification, l'équation n'est plus que du 1er degré. Mesuré (300 tirages) : 40,7 % de la
+ * variante, et TOUTES ses équations du 1er degré viennent de là. */
+export const LIBELLE_CAS_EQUATION_RATIONNELLE = "Inclure un cas particulier (deux fractions du 1er degré : une fraction vaut une constante)";
+
+export function profilEquationRationnelle(e: ExerciceEquationRationnelle): ProfilInstance {
+  if (e.construction !== "deux_fractions_lineaires") return { casParticulier: null };
+  const constante = e.numerateurGauche.p === e.denominateurGauche.p || e.numerateurDroit.p === e.denominateurDroit.p;
+  return { casParticulier: constante ? "fraction-constante" : null };
 }
 
 export const LIBELLE_CAS_RELATIONS_RACINES = "Inclure un cas particulier (racines opposées : S = 0)";
@@ -179,22 +187,62 @@ export function profilCaracteristiquesFonction(_e: ExerciceCaracteristiquesFonct
   return { casParticulier: null };
 }
 
-export const LIBELLE_CAS_ETUDE_ALGEBRIQUE = "Inclure un cas particulier (pas de zéro, k = 0 ou argument sans constante)";
+export const LIBELLE_CAS_ETUDE_ALGEBRIQUE = "Inclure un cas particulier (pas de zéro, k = 0, argument sans constante, k(x) sans constante, ou 0 est un zéro)";
 
 const FAMILLES_PAIRES_POSITIVES = ["carre", "valeur_absolue", "racine_carree"];
 
-/** gen13 — étude algébrique de f(x) = [base](ax + b) + k. Raccourcis : k > 0 pour le carré, la
- * valeur absolue ou la racine carrée (« aucun zéro » en une ligne) ; k = 0 (le zéro se lit
- * directement, ax + b = 0) ; b = 0 (argument ax : parité et zéro immédiats). Niveau 2 (k(x) = cx + d,
- * proposé dans les feuilles depuis le catalogue famille × niveau) : aucun raccourci mesuré — « aucun
- * zéro » s'y obtient par le calcul de Δ ou par la validation (un verdict, jamais filtré). */
+/** f(0) = 0 : 0 est dans le domaine et c'est un zéro de f (il se lit sur l'ordonnée à l'origine, sans
+ * résoudre). f(0) = [base](b) + k(0), avec k(0) = k au niveau 1 et d au niveau 2. */
+function zeroALOrigine(e: ExerciceCaracteristiquesAlgebriques): boolean {
+  const k0 = e.niveau === "niveau1" ? e.k.num / e.k.den : e.d;
+  const b = e.b;
+  let base: number;
+  switch (e.famille) {
+    case "carre":
+      base = b * b;
+      break;
+    case "cube":
+      base = b * b * b;
+      break;
+    case "valeur_absolue":
+      base = Math.abs(b);
+      break;
+    case "inverse":
+      if (b === 0) return false;
+      base = 1 / b;
+      break;
+    case "racine_carree":
+      if (b < 0) return false;
+      base = Math.sqrt(b);
+      break;
+    case "racine_cubique":
+      base = Math.cbrt(b);
+      break;
+  }
+  return Math.abs(base + k0) < 1e-9;
+}
+
+/** gen13 — étude algébrique de f(x) = [base](ax + b) + k. Raccourcis (« cas particulier facultatif
+ * partout », décisions du professeur du 10/12/2026) :
+ * - niveau 1 : k > 0 pour le carré, la valeur absolue ou la racine carrée (« aucun zéro » en une
+ *   ligne) ; k = 0 (le zéro se lit directement, ax + b = 0) ;
+ * - les deux niveaux : b = 0 (argument ax : CE, domaine et f(0) immédiats) ; f(0) = 0 (« 0 est un
+ *   zéro » : il se lit sur l'ordonnée à l'origine, sans résoudre) ;
+ * - niveau 2 (k(x) = cx + d) : d = 0 (k(x) = cx sans constante : la condition de validité devient
+ *   x ≥ 0 ou x ≤ 0, l'équation perd son terme constant).
+ * Au niveau 2, « aucun zéro » (Δ < 0 ou validation) reste un VERDICT, jamais filtré. Cube et racine
+ * cubique, niveau 2 : les formes 2 et 3 de `construireP3` ont toujours 0 pour zéro (factorisation par
+ * x) — par défaut, seule la forme 4, (x² + 1)(Ax + B), sort. */
 export function profilCaracteristiquesAlgebriques(e: ExerciceCaracteristiquesAlgebriques): ProfilInstance {
-  if (e.niveau !== "niveau1") return { casParticulier: null };
+  if (e.niveau !== "niveau1") {
+    return { casParticulier: cas([e.b === 0 && "argument-sans-constante", e.d === 0 && "k-sans-constante", zeroALOrigine(e) && "zero-origine"]) };
+  }
   return {
     casParticulier: cas([
       FAMILLES_PAIRES_POSITIVES.includes(e.famille) && e.k.num > 0 && "sans-zero",
       e.k.num === 0 && "k-nul",
       e.b === 0 && "argument-sans-constante",
+      zeroALOrigine(e) && "zero-origine",
     ]),
   };
 }

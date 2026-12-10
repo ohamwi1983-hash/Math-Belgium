@@ -3,7 +3,7 @@ import { latex, texte } from "../../../export/fragmentsDocx";
 import type { ExerciceParaboleDroite } from "../../core/paraboleDroite.types";
 import { fLatex, gLatex, inequationLatex, pointsLatex, solutionInequation } from "../../ui/formatParaboleDroite";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceParaboleDroite } from "./index";
-import { profilParaboleDroite } from "./profil";
+import { profilParaboleDroite, LIBELLE_CAS_PARABOLE_DROITE } from "./profil";
 import { correctionDetailleeParaboleDroite } from "./corrigeDetaille";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { ensembleLatex } from "../../moteur/algebreTransfertSecondDegre";
@@ -78,6 +78,7 @@ function criteresDifficulte(e: E): CriteresDifficulte {
 
 export const adaptateurEvaluationParaboleDroite: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilParaboleDroite,
+  libelleCasParticulier: LIBELLE_CAS_PARABOLE_DROITE,
   titreDocument: "Parabole et droite — Évaluation",
   nomFichierBase: "parabole-droite",
   genererInstance: genererExerciceParaboleDroite,

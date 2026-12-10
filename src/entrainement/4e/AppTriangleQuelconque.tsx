@@ -26,6 +26,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTriangleQuelconque } from "./generateurs/triangleQuelconque/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTriangleQuelconque } from "./generateurs/profilsEvaluation4eCh5";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen19", profilTriangleQuelconque);
 
 const CONSIGNE_GENERALE = "Résous ce triangle quelconque.";
 
@@ -37,7 +42,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionTriangleQuelconque {
-  return demarrerSessionTriangleQuelconque(REGLAGES_DEMO, genererExerciceTriangleQuelconque);
+  return demarrerSessionTriangleQuelconque(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTriangleQuelconque));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -136,7 +141,7 @@ export function AppTriangleQuelconque() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionTriangleQuelconque(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as ConfigurationTriangleQuelconque)));
+    setEtat(demarrerSessionTriangleQuelconque(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as ConfigurationTriangleQuelconque), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

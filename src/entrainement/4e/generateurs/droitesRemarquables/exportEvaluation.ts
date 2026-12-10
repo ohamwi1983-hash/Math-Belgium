@@ -5,7 +5,7 @@ import type { ExerciceDroitesRemarquables } from "../../core/droitesRemarquables
 import { consigneGlobale, ecrans, enonceFragments, reponseBreveFragments } from "../../ui/formatDroitesRemarquables";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDroitesRemarquables } from "./index";
 import { correctionDetailleeDroitesRemarquables } from "./corrigeDetaille";
-import { profilDroitesRemarquables } from "./profil";
+import { profilDroitesRemarquables, LIBELLE_CAS_DROITES_REMARQUABLES } from "./profil";
 
 /**
  * Adaptateur feuilles d'exercices / évaluations de gen94 « Droites remarquables d'un triangle ».
@@ -110,6 +110,7 @@ function criteresDifficulte(e: E): CriteresDifficulte {
 
 export const adaptateurEvaluationDroitesRemarquables: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilDroitesRemarquables,
+  libelleCasParticulier: LIBELLE_CAS_DROITES_REMARQUABLES,
   titreDocument: "Droites remarquables d'un triangle — Évaluation",
   nomFichierBase: "droites-remarquables-triangle",
   genererInstance: genererExerciceDroitesRemarquables,

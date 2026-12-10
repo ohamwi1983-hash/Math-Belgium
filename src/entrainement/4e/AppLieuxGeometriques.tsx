@@ -37,6 +37,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeLieuxGeometriques } from "./generateurs/lieuxGeometriques/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLieuxGeometriques } from "./generateurs/profilsEvaluation4eCh7Coniques";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen54", profilLieuxGeometriques);
 
 const CONSIGNE_GENERALE = "Détermine l'intersection de ces lieux géométriques.";
 
@@ -48,7 +53,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionLieuxGeometriques {
-  return demarrerSessionLieuxGeometriques(REGLAGES_DEMO, genererExerciceLieuxGeometriques);
+  return demarrerSessionLieuxGeometriques(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLieuxGeometriques));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -183,7 +188,7 @@ export function AppLieuxGeometriques() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionLieuxGeometriques(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteLieuxGeometriquesId)));
+    setEtat(demarrerSessionLieuxGeometriques(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteLieuxGeometriquesId), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

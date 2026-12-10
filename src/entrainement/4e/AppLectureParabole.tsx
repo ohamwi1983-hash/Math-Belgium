@@ -4,6 +4,11 @@ import { correctionDetailleeLectureParabole } from "./generateurs/lectureParabol
 import { CONSIGNE_GENERALE, ecrans, enonceFragments, figureEcran } from "./ui/formatLectureParabole";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLectureParabole } from "./generateurs/lectureParabole/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen123", profilLectureParabole);
 
 /**
  * gen123 — « Lire une parabole sur un graphique » (4e, chapitre 1, § 1, processus 1 CONNAÎTRE).
@@ -21,6 +26,7 @@ export function AppLectureParabole() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceLectureParabole}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={() => CONSIGNE_GENERALE}
       blocDonnees={(e) => (
@@ -32,6 +38,7 @@ export function AppLectureParabole() {
         </>
       )}
       correction={correctionDetailleeLectureParabole}
+      idDebug="__debuggen123"
     />
   );
 }

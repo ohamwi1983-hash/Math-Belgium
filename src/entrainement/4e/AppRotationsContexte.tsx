@@ -49,6 +49,11 @@ import { EtapeChampsRotation, EtapeRepereRotation, type AideRotation } from "./c
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilRotationsContexte } from "./generateurs/rotationsContexte/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen79", profilRotationsContexte);
 
 /**
  * gen79 — « Le cercle dans le réel : rotations en contexte » (4e, chapitre 5, section « equations »,
@@ -65,7 +70,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceRotationsContexte {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceRotationsContexte();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceRotationsContexte);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceRotationsContexte, construireAvecVariante);
 }
 
@@ -197,7 +202,7 @@ export function AppRotationsContexte() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceRotationsContexte());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceRotationsContexte));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -290,7 +295,7 @@ export function AppRotationsContexte() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Le cercle dans le réel : rotations en contexte</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique &amp; triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

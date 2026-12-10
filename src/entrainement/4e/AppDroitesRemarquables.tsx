@@ -4,6 +4,11 @@ import { correctionDetailleeDroitesRemarquables } from "./generateurs/droitesRem
 import { consigneGlobale, ecrans, enonceFragments } from "./ui/formatDroitesRemarquables";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDroitesRemarquables } from "./generateurs/droitesRemarquables/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen94", profilDroitesRemarquables);
 
 /**
  * gen94 — « Droites remarquables d'un triangle » (4e, chapitre 7 « Géométrie analytique plane », § 6,
@@ -20,6 +25,7 @@ export function AppDroitesRemarquables() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceDroitesRemarquables}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={consigneGlobale}
       blocDonnees={(e) => (

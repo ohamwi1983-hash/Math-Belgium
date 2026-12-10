@@ -5,6 +5,11 @@ import { CONSIGNE_GENERALE, ecrans, enonceFragments, figure } from "./ui/formatE
 import { figurePourEcran } from "./ui/figureParaboleGrille";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilEquationParabole } from "./generateurs/equationParabolePoints/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen125", profilEquationParabole);
 
 /**
  * gen125 — « Retrouver l'équation d'une parabole » (4e, chapitre 1, § 2, processus 2 APPLIQUER).
@@ -22,6 +27,7 @@ export function AppEquationParabolePoints() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceEquationParabolePoints}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={() => CONSIGNE_GENERALE}
       blocDonnees={(e) => (

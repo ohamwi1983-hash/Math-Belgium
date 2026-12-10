@@ -17,7 +17,7 @@ import type { TriangleSketchGeometrie } from "../../ui/triangleSketch";
 import { calculerTriangleSketch } from "../../ui/triangleSketch";
 import { aireTriangle } from "../triangle/resoudreTriangle";
 import { avecVirgulesBelges, nombreFrLatex } from "../../ui/nombreFr";
-import { profilCalculatrice } from "../profilsEvaluation4eCh5";
+import { LIBELLE_CAS_TRIANGLE_QUELCONQUE, profilTriangleQuelconque } from "../profilsEvaluation4eCh5";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceTriangleQuelconque } from "./index";
 import { correctionDetailleeTriangleQuelconque } from "./corrigeDetaille";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
@@ -314,7 +314,8 @@ export const adaptateurEvaluationTriangleQuelconque: AdaptateurFeuilleExercices<
   correctionDetaillee: correctionDetailleeTriangleQuelconque,
   bareme,
   enoncePapier,
-  profilInstance: profilCalculatrice,
+  profilInstance: profilTriangleQuelconque,
+  libelleCasParticulier: LIBELLE_CAS_TRIANGLE_QUELCONQUE,
   calculatriceIndispensable: true,
   // 2 questions par instance, consigne de (a) dépendante de l'instance, `enteteHtml` (croquis SVG) :
   // 3 raisons indépendantes déjà suffisantes chacune — voir le commentaire de tête.
