@@ -57,6 +57,18 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   registre d'adaptateurs chargé par la projection. Séance P1 gardée : la page `x:<id>` (énoncé) part en page blanche
   titrée, les pages du corrigé `x:<id>:<k>` sont ignorées. Jamais les points de participation ni la vidéo — voir
   `chapter-components.md`, « Outils par-dessus ».
+  **Depuis le 10/12/2026 (écran du générateur figé sous les traits)** : le choix ci-dessus est remplacé pour les écrans
+  ANNOTÉS — chacun garde un instantané HTML de ce que montrait le générateur quand le professeur écrivait
+  (`DonneesAnnotations.ecrans[clé de page]`, `EcranGenerateur` = `cadre` dans la scène + `inst` de `capturerZone` + `t`,
+  capturé pendant la séance : `components/projection/instantanesEcrans.ts`, voir `chapter-components.md`, « Projeter un
+  exercice »). `elementsAnnotes` le joint à l'élément `exercice` (`ecran`) ; `ScenePageGenerateur` le dessine
+  (`.exo-export--ecran`, `DessinInstantane` posé au `cadre`, même échelle qu'au tableau — un trait qui barrait « f(x) = … »
+  barre « f(x) = … ») ; sans écran figé (séance / publication d'avant, budget dépassé) : fond blanc + titre comme avant. Mêmes
+  pièces partout : export annoté PowerPoint et PDF (image de fond rastérisée par le `<foreignObject>` habituel : les styles
+  sont en ligne, KaTeX dans la feuille autonome), PDF publié (`leger`), « Revoir le cours » des élèves (`PageLecture`).
+  Notes du PowerPoint : « Traits écrits sur le générateur projeté, sur l'écran tel qu'il était à ce moment-là. » + « Écran
+  du générateur : <texte lisible> » (réponses tapées comprises) ; PDF : ce texte, invisible, sur l'écran (cherchable,
+  Latin-1). Une séance sans générateur donne exactement les mêmes données et le même fichier qu'avant.
   Écran blanc enrichi (28/11/2026) : gabarits et morceaux collés sont rendus DANS le fond de leur page blanche
   (`ObjetsExport`, rastérisé avec elle : sous le surligneur et le stylo, sans hachures) ; aires, tangentes, points,
   vecteurs et courbes à paramètres (valeur du moment) dans le calque du stylo (`peindreCourbes(…, elements)` +

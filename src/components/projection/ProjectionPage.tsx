@@ -33,6 +33,7 @@ import { BoutonEnregistrer, DialogueEnregistrer, DialogueVideoPrete, RappelEnreg
 import { CadreGenerateurAilleurs, ContexteExerciceTableau, enDessin, OutilsExercice, PanneauExerciceProf, SceneGenerateur, useExercicesProjection } from './ExerciceTableau'
 import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
 import { useRepondreCopies } from './copieGenerateur'
+import { useInstantanesEcrans } from './instantanesEcrans'
 import { useChapitreCorrige } from '../../lib/correctionsCoursDonnees'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
@@ -458,7 +459,7 @@ const echapPalettes = (o: OutilsLocaux): OutilsLocaux | null =>
  * affichée (diapo ou page blanche), export annoté, « Nouvelle séance », résumé.
  */
 function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[], choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, projection: Projection, gardees: DonneesAnnotations | null, role: Role) {
-  const annotations = useMagasinAnnotations(projection, gardees?.pages)
+  const annotations = useMagasinAnnotations(projection, gardees?.pages, gardees?.ecrans)
   // Gardées aussi dans le compte du professeur (0020) : la fenêtre qui pilote envoie, celle de la classe jamais.
   const synchro = useCompteAnnotations(role)
   const surSauve = useCallback((d: DonneesAnnotations, classe: string | null) => synchro?.signaler(cibleDe(chapter, classe), d), [synchro, chapter])
@@ -559,6 +560,8 @@ function VueDiapos({
   const exo = useExercicesProjection(chapter, projection)
   // Deux écrans : la vue du professeur demande ici les copies du générateur (il ne tourne que dans cette fenêtre).
   useRepondreCopies(projection)
+  // Écran du générateur figé sous les traits (10/12/2026) : capturé ici, seule fenêtre où il tourne.
+  const interactionGenerateur = useInstantanesEcrans(projection, ann.annotations)
   const avancer = exo.page ? rien : suivant
   const reculer = exo.page ? rien : precedent
 
@@ -648,7 +651,7 @@ function VueDiapos({
           <>
             {d && <Diapo key={d.cle} diapo={d} chapter={chapter} pas={etat.pas} mode="direct" debut={etat.debut} atelier={{ plein: atelierPlein.plein, basculerPlein: atelierPlein.basculer }} />}
             <FondPage projection={projection} />
-            <SceneGenerateur exo={exo} chapter={chapter} dessin={enDessin(outils)} fermer={exo.actions.fermer} />
+            <SceneGenerateur exo={exo} chapter={chapter} dessin={enDessin(outils)} fermer={exo.actions.fermer} interaction={interactionGenerateur} />
             <Annotations projection={projection} magasin={magasin} annotations={ann.annotations} page={ann.page} blanche={ann.blanche} outils={outils} echelle={echelle} role={role} surEcrire={surEcrire} setOutils={setOutils} />
           </>
         )}

@@ -14,8 +14,8 @@
  * gardées et réapparaissent quand elle revient.
  */
 import type { ModeAngle } from './calculatrice'
-import { pagesAnnoteesExercice, validerExercices } from './exerciceTableau'
-import type { PageExercice } from './exerciceTableau'
+import { ecransAGarder, pagesAnnoteesExercice, validerEcrans, validerExercices } from './exerciceTableau'
+import type { EcranGenerateur, PageExercice } from './exerciceTableau'
 import type { Gabarit } from './gabarits'
 import type { Morceau } from './morceaux'
 import type { Aire, Liaison, Parametre, PointRepere, Tangente } from './traceurEnrichi'
@@ -187,6 +187,9 @@ export interface DonneesAnnotations {
   /** Exercices du générateur projetés, par clé de diapo, dans l'ordre (facultatif ; une séance de la version papier P1
    * du 28/11/2026 est lue sans erreur, voir `pageExerciceDepuis`). */
   exercices?: Record<string, PageExercice[]>
+  /** Écran du générateur figé sous les traits, par clé de page `x:…` (10/12/2026, facultatif : une séance ou une
+   * publication d'avant se relit et s'affiche comme avant — fond blanc + titre). Seulement les pages écrites. */
+  ecrans?: Record<string, EcranGenerateur>
   maj: number
 }
 
@@ -285,7 +288,9 @@ export function valider(brut: unknown): DonneesAnnotations | null {
   for (const [cle, id] of Object.entries(d.vues ?? {})) if (typeof id === 'string') vues[cle] = id
   const fond = fondLu(d.fond)
   const exercices = validerExercices(d.exercices)
-  return { v: 1, pages, blanches, vues, fond, ...(Object.keys(exercices).length ? { exercices } : {}), maj: typeof d.maj === 'number' ? d.maj : 0 }
+  // Écrans figés : lus seulement s'ils sont là (une donnée d'avant le 10/12/2026 reste identique), pages écrites seulement.
+  const ecrans = d.ecrans === undefined ? {} : ecransAGarder(Object.entries(validerEcrans(d.ecrans)), new Map(pages))
+  return { v: 1, pages, blanches, vues, fond, ...(Object.keys(exercices).length ? { exercices } : {}), ...(Object.keys(ecrans).length ? { ecrans } : {}), maj: typeof d.maj === 'number' ? d.maj : 0 }
 }
 
 const FONDS_CONNUS: FondBlanc[] = ['uni', 'quadrille', 'repere', 'pointe', 'repereVierge', 'espace']

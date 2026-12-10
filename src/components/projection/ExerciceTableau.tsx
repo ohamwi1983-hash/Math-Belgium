@@ -2,9 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { ChapterContent } from '../../content/types'
 import { estGenerateurMigre } from '../../lib/generatorLink'
 import { bornerTaille, libelleEcran, lireMessageGenerateur, nouvellePageExercice, TAILLE_DEPART, TAILLES_GENERATEUR, urlGenerateurProjete } from '../../lib/projection/exerciceTableau'
-import type { MessageGenerateur, PageExercice } from '../../lib/projection/exerciceTableau'
+import type { EcranGenerateur, MessageGenerateur, PageExercice } from '../../lib/projection/exerciceTableau'
 import type { OutilsLocaux } from './BarreOutils'
 import { basculerStylo } from './BarreOutils'
+import type { InteractionGenerateur } from './instantanesEcrans'
+import { DessinInstantane } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
 import './exercice-tableau.css'
@@ -107,8 +109,11 @@ const BARRE_PROJECTION = 56
  * Générateur dans la scène (1 280 × 720 logiques) : l'iframe est rendue sur 1 280 / k × 720 / k px puis agrandie ×k
  * (A− / A+). Monté tant que l'exercice est ouvert (l'écran blanc le cache sans le fermer : la saisie reste).
  */
-export function SceneGenerateur({ exo, chapter, dessin, fermer }: { exo: ExercicesProjection; chapter: ChapterContent; dessin: boolean; fermer: () => void }) {
+export function SceneGenerateur({ exo, chapter, dessin, fermer, interaction }: { exo: ExercicesProjection; chapter: ChapterContent; dessin: boolean; fermer: () => void; interaction?: (genre: InteractionGenerateur) => void }) {
   const p = exo.ouverte
+  // Clic / Entrée / frappe dans le générateur, signalés AVANT qu'il les traite (écran figé sous les traits, `instantanesEcrans.ts`).
+  const interactionRef = useRef(interaction)
+  interactionRef.current = interaction
   const iframe = useRef<HTMLIFrameElement>(null)
   const boite = useRef<HTMLDivElement>(null)
   const [charge, setCharge] = useState(false)
@@ -171,6 +176,9 @@ export function SceneGenerateur({ exo, chapter, dessin, fermer }: { exo: Exercic
         window.dispatchEvent(new MouseEvent('mousemove'))
       }
       w.addEventListener('mousemove', reveiller, { passive: true })
+      w.addEventListener('pointerdown', () => interactionRef.current?.('pointeur'), true)
+      w.addEventListener('input', () => interactionRef.current?.('saisie'), true)
+      w.addEventListener('keydown', (e: KeyboardEvent) => e.key === 'Enter' && interactionRef.current?.('entree'), true)
       w.addEventListener('keydown', (e: KeyboardEvent) => {
         if (e.key !== 'Escape' || e.defaultPrevented) return
         if (w.document.querySelector('dialog[open], [aria-modal="true"]')) return
@@ -224,9 +232,31 @@ export function CadreGenerateurAilleurs({ exo, titre }: { exo: ExercicesProjecti
   )
 }
 
-/** Page d'un écran du générateur annoté, pour l'export (PowerPoint / PDF) : fond blanc et titre, les traits par-dessus. */
-export function ScenePageGenerateur({ titre, p, essai, etape }: { titre: string; p: PageExercice; essai: number; etape: number }) {
+/**
+ * Page d'un écran du générateur annoté, hors de la séance vivante (« Revoir le cours », PDF publié, export PowerPoint / PDF),
+ * les traits par-dessus : l'écran FIGÉ quand le professeur écrivait (10/12/2026, `instantanesEcrans.ts`), posé exactement
+ * où l'iframe était dans la scène, à la même échelle ; sans écran figé (séance ou publication d'avant, budget dépassé) :
+ * fond blanc et titre, comme avant.
+ */
+export function ScenePageGenerateur({ titre, p, essai, etape, ecran: fige }: { titre: string; p: PageExercice; essai: number; etape: number; ecran?: EcranGenerateur | null }) {
   const ecran = libelleEcran(essai, etape)
+  if (fige) {
+    const { cadre, inst } = fige
+    return (
+      <div
+        className="exo-export exo-export--ecran"
+        data-page-exercice={p.id}
+        data-ecran-fige=""
+        style={inst.fond ? { background: inst.fond } : undefined}
+        role="img"
+        aria-label={`Écran du générateur ${p.gen}, exercice n° ${p.n}${ecran ? ` · ${ecran}` : ''} — ${titre}${inst.texte ? ` : ${inst.texte}` : ''}`}
+      >
+        <div className="exo-export-ecran" style={{ left: cadre.x, top: cadre.y, width: cadre.w, height: cadre.h }}>
+          <DessinInstantane inst={inst} w={cadre.w} h={cadre.h} />
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="exo-export" data-page-exercice={p.id}>
       <p className="exo-export-surtitre">

@@ -1418,6 +1418,34 @@ principal n'a pas bougé) ; rien n'est envoyé au serveur.
     ne casse ; ses traits de l'énoncé (`x:<id>`) partent à l'export, ceux du corrigé (`x:<id>:<k>`) sont ignorés.
   - **Export annoté** : une page « Exercice du générateur — titre » par écran annoté (fond blanc + titre, traits par-dessus ;
     pas de capture de l'iframe) — `export-pipeline.md`. Résumé / boîte « Quitter » : « n pages d'exercice du générateur ».
+  - **Écran du générateur figé sous les traits** (10/12/2026, retour du professeur : « ce générateur projeté ainsi que les
+    annotations dessus n'apparaissent pas dans les diapos que je partage avec les élèves » — la page `x:…` montrait des traits
+    sur du vide) : chaque écran ANNOTÉ garde un instantané de TOUTE la partie visible de l'iframe, par le mécanisme de
+    « Copier » (`copierDuGenerateur` sur la scène entière → `capturerZone` : styles figés en ligne, KaTeX, SVG, champs
+    devenus inertes avec la réponse tapée en `value` et dans le texte lisible, nettoyé). `EcranGenerateur` (`cadre` = zone de
+    l'iframe dans la scène, A− / A+ et réserve du bas compris ; `inst` ; `t`) dans `MagasinAnnotations.ecrans` par clé de page,
+    `DonneesAnnotations.ecrans` (FACULTATIF : absent = données d'avant, relues et affichées à l'identique ; `valider` /
+    `validerEcrans` / `ecranDepuis` : clé `x:…` seulement, donnée abîmée ignorée ; seulement les pages ÉCRITES). Rendu :
+    `ScenePageGenerateur` (`ecran`) dans « Revoir le cours », le PDF publié et l'export annoté ; sinon fond blanc + titre.
+    **Quand** (`components/projection/instantanesEcrans.ts`, monté dans `VueDiapos` seulement) : 700 ms après le dernier
+    changement des annotations de l'écran affiché (jamais pointeur enfoncé dans cette fenêtre) ; tout de suite AVANT qu'un clic
+    ou Entrée n'atteigne le générateur si l'écran a changé depuis (trait en attente ou frappe dans un champ : écouteurs en
+    capture posés dans l'iframe par `SceneGenerateur`, prop `interaction`) — « Valider » fige l'écran avec les réponses ; une
+    dernière fois AVANT de le quitter par la projection (Fermer, Un autre exercice, écran blanc, autre diapo :
+    `projection.surChangement`, appelé avant que le nouvel état soit posé, local ou reçu). Le passage à l'écran suivant DANS
+    le générateur n'en déclenche pas (l'iframe le montre déjà quand il est signalé). Écran sans trait : rien. Gomme / Annuler
+    / effacer : refigé, ou oublié si la page est vide. **Deux écrans** : la capture se fait dans la fenêtre projetée (traits de
+    la vue du professeur reçus par le canal habituel) ; l'écran figé part par son PROPRE message `ecran` (et dans la réponse
+    `annotations` à une fenêtre qui s'ouvre) — jamais dans `EtatProjection`, diffusé en entier à chaque changement. La vue du
+    professeur le conserve, l'envoie au compte (empreinte : comptée seulement s'il y a des écrans) et le publie. **Taille**
+    (mesurée) : écran de gen7 ≈ 27 ko de HTML / 3,6 ko compressé, de gen12 (figure SVG) ≈ 72–86 ko / 23–28 ko ; tâche longue
+    de capture ≈ 55 ms. Budget `BUDGET_ECRANS` = 2,5 Mo de HTML par séance (≈ 90 écrans de gen7, ≈ 30 de gen12 ; ≈ 1,1 Mo
+    encodé au plus, sous les 2 Mo de 0020) : au-delà, les plus anciens retombent au fond blanc + titre, les traits restent.
+    Sécurité : nettoyé à la capture ET à chaque affichage (`preparerHtml`), maintenant montré à des élèves sans compte.
+    « Nouvelle séance » efface tout. Pas de migration. Capture `capturerZone` corrigée au passage : un descendant FIXE (barre
+    [Aide][Valider]) est copié à part à sa place dans la zone (il sortait du cadre). Vérifications :
+    `scripts/verif-projection/purs-ecrans-generateur.test.ts`, `verif-generateur-publie.mjs` (gen7 deux écrans du générateur,
+    A+, export, publication, élève ordinateur / téléphone alignés, ancienne publication, écran piégé, deux écrans, gen12).
   - Vérifications (01/12/2026) : `purs-o.test.ts` (clés, lecture tolérante, messages) et `outils-o.mjs` p1 (build de test servi
     en local, `/4e/fonction-second-degre/projeter`, gen7 : générateur dans la scène sans « ‹ » / « Aa », « Valider » au-dessus de
     la barre, saisie au clic réel, Valider, stylo sans clic reçu, écran suivant vierge, écran blanc puis traits retrouvés, A+,

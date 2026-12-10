@@ -39,6 +39,10 @@
 }
 .exo-export-surtitre { margin: 0 0 6px; font: 600 18px var(--mono); color: #5b4ea3; }
 .exo-export-titre { margin: 0; font: 600 34px / 1.2 var(--sans); }
+/* Écran du générateur figé sous les traits (10/12/2026) : posé à la place de l'iframe dans la scène, à la même échelle
+   (fond de la page du générateur ; thème clair, comme le générateur projeté). */
+.exo-export--ecran { padding: 0; background: #fbfaf7; color-scheme: light; }
+.exo-export-ecran { position: absolute; overflow: hidden; }
 
 /* Petite barre du générateur (place et style de celle de l'écran blanc). */
 .exo-barre { max-width: 100%; }

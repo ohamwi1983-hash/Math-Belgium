@@ -132,7 +132,7 @@ export function useClasseProjection(p: {
     (d: DonneesAnnotations | null, c: string | null) => {
       // État d'abord (classe → clé de conservation de l'autre fenêtre), puis les annotations.
       remplacerDonnees({ classe: c, blanches: d?.blanches ?? {}, vues: d?.vues ?? {}, fond: d?.fond ?? 'uni', exercices: d?.exercices })
-      annotations.remplacerTout(d?.pages ?? [])
+      annotations.remplacerTout(d?.pages ?? [], d?.ecrans)
     },
     [remplacerDonnees, annotations],
   )

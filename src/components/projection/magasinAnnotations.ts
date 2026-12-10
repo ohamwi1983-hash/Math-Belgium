@@ -2,9 +2,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ChapterContent } from '../../content/types'
 import { enregistrerAnnotations } from '../../lib/projection/annotations'
 import type { Courbe, DonneesAnnotations, ElementAnnotation, Epingle, Trait } from '../../lib/projection/annotations'
+import { ecranDepuis, ecransAGarder, validerEcrans } from '../../lib/projection/exerciceTableau'
+import type { EcranGenerateur } from '../../lib/projection/exerciceTableau'
 import type { EtatProjection, MessageProjection, Projection } from './useProjection'
 
-type Abonne = (page: string | null, structure: boolean) => void
+/** `ecran` : seul l'écran figé du générateur de cette page a changé (aucun élément). */
+type Abonne = (page: string | null, structure: boolean, ecran?: boolean) => void
 
 const copier = (el: ElementAnnotation): ElementAnnotation => (el.genre === undefined || el.genre === 'trait' ? { ...el, points: [...el.points] } : { ...el })
 /** Élément rendu en React (étiquette, gabarit, morceau, point…) : son remplacement demande un re-rendu, pas seulement le canvas. */
@@ -34,8 +37,13 @@ export class MagasinAnnotations {
   private envoyer: ((m: MessageProjection) => void) | null = null
   private id = ''
 
-  constructor(initiales?: [string, ElementAnnotation[]][]) {
+  /** Écran du générateur figé sous les traits, par clé de page `x:…` (10/12/2026). Diffusé à l'autre fenêtre par son
+   * propre message (`ecran`), jamais avec l'état de la projection ni à chaque point d'un trait. */
+  ecrans = new Map<string, EcranGenerateur>()
+
+  constructor(initiales?: [string, ElementAnnotation[]][], ecrans?: Record<string, EcranGenerateur>) {
     if (initiales) this.pages = new Map(initiales.map(([k, l]) => [k, l.map(copier)]))
+    if (ecrans) this.ecrans = new Map(Object.entries(ecrans))
   }
 
   relier(envoyer: (m: MessageProjection) => void, id: string) {
@@ -51,9 +59,9 @@ export class MagasinAnnotations {
   }
   lireVersion = () => this.version
 
-  private avis(page: string | null, structure: boolean) {
+  private avis(page: string | null, structure: boolean, ecran = false) {
     if (structure) this.version++
-    for (const f of this.abonnes) f(page, structure)
+    for (const f of this.abonnes) f(page, structure, ecran)
   }
 
   liste(page: string): ElementAnnotation[] {
@@ -72,6 +80,18 @@ export class MagasinAnnotations {
   /** Pages non vides (export, conservation, réponse à une fenêtre qui s'ouvre). */
   instantane(): [string, ElementAnnotation[]][] {
     return [...this.pages].filter(([, l]) => l.length > 0).map(([k, l]) => [k, l.map(copier)])
+  }
+
+  /** Écrans figés à garder (pages écrites seulement, dans le budget) : conservation, compte, publication, export. */
+  ecransGardes(): Record<string, EcranGenerateur> {
+    return ecransAGarder(this.ecrans, this.pages)
+  }
+
+  /** Écran du générateur figé pour une page `x:…` (fenêtre où tourne le générateur), diffusé à l'autre fenêtre. */
+  poserEcran(page: string, ecran: EcranGenerateur) {
+    this.ecrans.set(page, ecran)
+    this.envoyer?.({ type: 'ecran', de: this.id, page, ecran })
+    this.avis(page, false, true)
   }
 
   // ---------- actions locales (appliquées puis diffusées) ----------
@@ -111,6 +131,7 @@ export class MagasinAnnotations {
   effacer(page: string) {
     this.retraits.delete(page)
     this.modifs.delete(page)
+    this.ecrans.delete(page)
     this.liste(page).length = 0
     this.envoyer?.({ type: 'effacer', de: this.id, page })
     this.avis(page, true)
@@ -169,15 +190,16 @@ export class MagasinAnnotations {
   }
   /** « Nouvelle séance » : tout part, ici et dans l'autre fenêtre. */
   toutEffacer() {
-    this.remplacerTout([])
+    this.remplacerTout([], {})
   }
   /** Autres annotations posées sur place (autre classe choisie, version du compte, « Reprendre l'autre ») : ici et dans
    * l'autre fenêtre (deux écrans), annulations oubliées. */
-  remplacerTout(pages: [string, ElementAnnotation[]][]) {
+  remplacerTout(pages: [string, ElementAnnotation[]][], ecrans?: Record<string, EcranGenerateur>) {
     this.pages = new Map(pages.map(([k, l]) => [k, l.map(copier)]))
+    this.ecrans = new Map(Object.entries(ecrans ?? {}))
     this.retraits = new Map()
     this.modifs = new Map()
-    this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane() })
+    this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane(), ecrans: this.ecransGardes() })
     this.avis(null, true)
   }
 
@@ -187,10 +209,12 @@ export class MagasinAnnotations {
     switch (m.type) {
       case 'demande':
         // Toujours répondre (même vide) : la fenêtre qui s'ouvre a pu lire une conservation plus ancienne.
-        this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane() })
+        this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane(), ecrans: this.ecransGardes() })
         return
       case 'annotations':
         this.pages = new Map(m.toutes.map(([k, l]) => [k, l.map(copier)]))
+        // Lecture tolérante (message d'une autre fenêtre) ; écrans gardés tels quels si l'autre fenêtre n'en dit rien.
+        if (m.ecrans !== undefined) this.ecrans = new Map(Object.entries(validerEcrans(m.ecrans)))
         this.retraits = new Map()
         this.modifs = new Map()
         this.avis(null, true)
@@ -205,8 +229,15 @@ export class MagasinAnnotations {
         this.avis(m.page, false)
         return
       }
+      case 'ecran': {
+        const e = ecranDepuis(m.ecran)
+        if (e) this.ecrans.set(m.page, e)
+        this.avis(m.page, false, true)
+        return
+      }
       case 'effacer':
         this.liste(m.page).length = 0
+        this.ecrans.delete(m.page)
         this.retraits.delete(m.page)
         this.modifs.delete(m.page)
         this.avis(m.page, true)
@@ -231,8 +262,8 @@ export class MagasinAnnotations {
 }
 
 /** Un magasin par page de projection, branché sur le canal de `useProjection`. */
-export function useMagasinAnnotations(projection: Projection, initiales?: [string, ElementAnnotation[]][]): MagasinAnnotations {
-  const [magasin] = useState(() => new MagasinAnnotations(initiales))
+export function useMagasinAnnotations(projection: Projection, initiales?: [string, ElementAnnotation[]][], ecrans?: Record<string, EcranGenerateur>): MagasinAnnotations {
+  const [magasin] = useState(() => new MagasinAnnotations(initiales, ecrans))
   const { envoyer, ecouter, id } = projection
   magasin.relier(envoyer, id)
   useEffect(() => ecouter((m) => magasin.recevoir(m)), [ecouter, magasin])
@@ -247,7 +278,10 @@ export function useVersionAnnotations(magasin: MagasinAnnotations): number {
 /** Ce qui est conservé / exporté : annotations + pages de l'écran blanc. */
 export function donneesAnnotations(magasin: MagasinAnnotations, etat: Pick<EtatProjection, 'blanches' | 'vues' | 'fond'> & Partial<Pick<EtatProjection, 'exercices'>>): DonneesAnnotations {
   const exercices = etat.exercices && Object.keys(etat.exercices).length ? { exercices: etat.exercices } : {}
-  return { v: 1, pages: magasin.instantane(), blanches: etat.blanches, vues: etat.vues, fond: etat.fond, ...exercices, maj: Date.now() }
+  // Écrans du générateur figés (10/12/2026) : seulement s'il y en a — une séance sans générateur donne les mêmes données qu'avant.
+  const gardes = magasin.ecransGardes()
+  const ecrans = Object.keys(gardes).length ? { ecrans: gardes } : {}
+  return { v: 1, pages: magasin.instantane(), blanches: etat.blanches, vues: etat.vues, fond: etat.fond, ...exercices, ...ecrans, maj: Date.now() }
 }
 
 /**
