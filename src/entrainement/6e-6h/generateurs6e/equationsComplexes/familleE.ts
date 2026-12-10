@@ -79,9 +79,12 @@ function construireFamilleEComplexeBrut(): ExerciceFamilleE {
   return { famille: "E", a: aCoef, b, c, u1, u2, racineU1, racineU2, racines };
 }
 
-/** Variante « approfondissement » (hors tirage libre) : coefficients COMPLEXES, bornés à 100. */
+/** Variante « approfondissement » (hors tirage libre) : coefficients COMPLEXES, bornés à 100. Au moins un
+ * coefficient NON réel (contrainte du 10/12/2026, audit « exercices bidons » : des coefficients tous réels
+ * ramenaient la variante à E, sans Δ ni racines carrées complexes) — ajoutée dans la boucle de retirage
+ * existante : seules les graines qui tombaient sur des coefficients tous réels changent. */
 export function construireFamilleEComplexe(): ExerciceFamilleE {
-  return tirerDansLaBorne(construireFamilleEComplexeBrut, (e) => dansLaBorne([e.a, e.b, e.c, e.u1, e.u2]));
+  return tirerDansLaBorne(construireFamilleEComplexeBrut, (e) => dansLaBorne([e.a, e.b, e.c, e.u1, e.u2]) && (e.a.im !== 0 || e.b.im !== 0 || e.c.im !== 0));
 }
 
 /**

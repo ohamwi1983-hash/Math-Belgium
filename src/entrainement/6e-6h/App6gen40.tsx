@@ -39,6 +39,11 @@ import { correctionDetailleeTransformationsPlan } from "./generateurs6e/transfor
 import { phasesPourExercice } from "./moteur6e/typesTransformationsPlan";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTransformationsPlan } from "./generateurs6e/profilsEvaluationComplexes40-42";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen40", profilTransformationsPlan);
 
 /**
  * `6gen40` — Transformations du plan via les nombres complexes (chapitre 7, "Nombres complexes",
@@ -93,7 +98,7 @@ function figureEnonce(exercice: ExerciceTransformationsPlan) {
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionTransformationsPlan {
-  return demarrerSessionTransformationsPlan(REGLAGES_DEMO, genererExerciceTransformationsPlan);
+  return demarrerSessionTransformationsPlan(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTransformationsPlan));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -169,7 +174,7 @@ export function App6gen40() {
     setHistorique([]);
     setAideUtiliseeFermees([]);
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionTransformationsPlan(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteTransformationsPlan)));
+    setEtat(demarrerSessionTransformationsPlan(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteTransformationsPlan), id)));
   }
 
   const exercice = etat.exerciceCourant;

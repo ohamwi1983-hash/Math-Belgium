@@ -3,6 +3,8 @@ import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { Exercice124, Phase124 } from "./core6e/pointsRemarquablesEuler";
 import { CATALOGUE_124, construireAvecVariante124, genererExercice124 } from "./generateurs6e/pointsRemarquablesEuler";
 import { DEFINITION_124 } from "./ui6e/definitionPointsRemarquablesEuler";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profil124 } from "./generateurs6e/pointsRemarquablesEuler/exportEvaluation";
 
 /**
  * `6gen124` — « Points remarquables et droite d'Euler » (6e ch. 9, § 1, processus 2 APPLIQUER) :
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<Exercice124, Phase124> = {
   catalogue: CATALOGUE_124,
   genererLibre: genererExercice124,
   genererVariante: construireAvecVariante124,
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen124", profil124),
   largeurFigure: 340,
   figureToujoursVisible: true,
 };

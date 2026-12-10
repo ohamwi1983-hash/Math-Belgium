@@ -17,14 +17,18 @@ import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceCalculPrimitives } from "../../core6e/calculPrimitives.types";
 
 export const LIBELLE_CAS_CALCUL_PRIMITIVES =
-  "Inclure un cas particulier (facteur d'ajustement égal à 1, division par x, coefficient ±1, aucun carré à compléter)";
+  "Inclure un cas particulier (facteur d'ajustement égal à 1, division par x, coefficient ±1, aucun carré à compléter, racine 0 au dénominateur)";
 
-/** Identifiant du cas particulier de l'instance, ou null (instance complète). */
+/** Identifiant du cas particulier de l'instance, ou null (instance complète). Ajoutés le 10/12/2026
+ * (audit « exercices bidons ») : G2 dénominateur x (r = 0 : division terme à terme au lieu de la division
+ * euclidienne) et G1 dénominateur x² + bx (racine 0 : factorisation immédiate). */
 export function casParticulierPrimitive(e: ExerciceCalculPrimitives): string | null {
   if (e.famille === "B") return e.facteurAjustement === 1 ? "facteur-1" : null;
   if (e.famille === "A" && e.sousType === "diviserFraction") return e.r === 1 ? "division-par-x" : null;
   if (e.famille === "C" && e.sousType === "4") return Math.abs(e.k) === 1 ? "coefficient-1" : null;
   if (e.famille === "G" && e.sousType === "4") return e.h === 0 ? "sans-carre-a-completer" : null;
+  if (e.famille === "G" && e.sousType === "2") return e.r === 0 ? "division-par-x" : null;
+  if (e.famille === "G" && e.sousType === "1") return e.r1 === 0 || e.r2 === 0 ? "racine-nulle" : null;
   return null;
 }
 

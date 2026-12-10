@@ -1,5 +1,5 @@
 import type { ExerciceLimiteExponentielle } from "../../core6e/limitesExponentielles.types";
-import { profilLimitesExponentielles } from "../profilsEvaluationExponentielles";
+import { profilLimitesExponentielles, LIBELLE_CAS_LIMITES_EXPONENTIELLES } from "../profilsEvaluationExponentielles";
 import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CritereBareme, CriteresDifficulte, EnoncePapier, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { latex, texte } from "../../../export/corrigeTableau";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
@@ -170,6 +170,7 @@ function criteresDifficulte(e: ExerciceLimiteExponentielle): CriteresDifficulte 
 
 export const adaptateurEvaluationLimitesExponentielles: AdaptateurFeuilleExercices<ExerciceLimiteExponentielle> = {
   profilInstance: profilLimitesExponentielles,
+  libelleCasParticulier: LIBELLE_CAS_LIMITES_EXPONENTIELLES,
   titreDocument: "Calcul de limites (fonctions exponentielles) — Évaluation",
   nomFichierBase: "limites-exponentielles",
   genererInstance: genererExerciceLimiteExponentielle,

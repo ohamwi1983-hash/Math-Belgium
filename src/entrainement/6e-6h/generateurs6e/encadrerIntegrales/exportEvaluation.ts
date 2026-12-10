@@ -22,7 +22,7 @@ import {
   optionCorrecteFragments,
 } from "../../ui6e/formatEncadrerIntegrales";
 import { figureEnoncePapier } from "../../ui6e/figureEncadrerIntegrales";
-import { profilEncadrerIntegrales } from "../profilsEvaluationEncadrerIntegrales";
+import { profilEncadrerIntegrales, LIBELLE_CAS_ENCADRER_INTEGRALES } from "../profilsEvaluationEncadrerIntegrales";
 import { correctionDetailleeEncadrerIntegrales } from "./corrigeDetaille";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEncadrerIntegrales } from "./index";
 import type { IdVarianteEncadrerIntegrales } from "./index";
@@ -254,4 +254,5 @@ export const adaptateurEvaluationEncadrerIntegrales: AdaptateurFeuilleExercices<
   bareme,
   enoncePapier,
   profilInstance: profilEncadrerIntegrales,
+  libelleCasParticulier: LIBELLE_CAS_ENCADRER_INTEGRALES,
 };

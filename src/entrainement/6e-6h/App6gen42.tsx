@@ -41,6 +41,11 @@ import { correctionDetailleeComplexesAvances } from "./generateurs6e/complexesAv
 import { phasesPourExercice as phasesComplexesAvances } from "./moteur6e/typesComplexesAvances";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilComplexesAvances } from "./generateurs6e/profilsEvaluationComplexes40-42";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen42", profilComplexesAvances);
 
 /**
  * `6gen42` — Nombres complexes : problèmes avancés (chapitre 7, "Nombres complexes", 9e et DERNIER
@@ -55,7 +60,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComplexesAvances {
-  return demarrerSessionComplexesAvances(REGLAGES_DEMO, genererExerciceComplexesAvances);
+  return demarrerSessionComplexesAvances(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceComplexesAvances));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -135,7 +140,7 @@ export function App6gen42() {
     setHistorique([]);
     setAideUtiliseeFermees([]);
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionComplexesAvances(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteComplexesAvances)));
+    setEtat(demarrerSessionComplexesAvances(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteComplexesAvances), id)));
   }
 
   const exercice = etat.exerciceCourant;

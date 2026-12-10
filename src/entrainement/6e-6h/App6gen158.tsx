@@ -4,6 +4,8 @@ import type { ExerciceLireTransformee, VarianteLireTransformee } from "./core6e/
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLireTransformee } from "./generateurs6e/lireTransformeeArc";
 import { DEFINITION_LIRE_TRANSFORMEE } from "./ui6e/definitionLireTransformeeArc";
 import type { PhaseLireTransformee } from "./ui6e/formatLireTransformeeArc";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLireTransformee } from "./generateurs6e/lireTransformeeArc/exportEvaluation";
 
 /**
  * `6gen158` — « Lire une transformée c + k·arc(mx + n) » (6e ch. 1, § 5, processus 2 APPLIQUER) :
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceLireTransformee, PhaseLireTransformee> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceLireTransformee,
   genererVariante: (id) => construireAvecVarianteId(id as VarianteLireTransformee),
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen158", profilLireTransformee),
   largeurFigure: 380,
 };
 

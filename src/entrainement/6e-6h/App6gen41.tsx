@@ -34,6 +34,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeTriangles } from "./generateurs6e/trianglesComplexes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTrianglesComplexes } from "./generateurs6e/profilsEvaluationComplexes40-42";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen41", profilTrianglesComplexes);
 
 /**
  * `6gen41` — Propriétés géométriques de triangles via les nombres complexes (chapitre 7, "Nombres
@@ -82,7 +87,7 @@ function figureEnonce(e: ExerciceTrianglesComplexes) {
 }
 
 function nouvelleSession(): EtatSessionTrianglesComplexes {
-  return demarrerSessionTrianglesComplexes(REGLAGES_DEMO, genererExerciceTrianglesComplexes);
+  return demarrerSessionTrianglesComplexes(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTrianglesComplexes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -158,7 +163,7 @@ export function App6gen41() {
     setHistorique([]);
     setAideUtiliseeFermees([]);
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionTrianglesComplexes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteTrianglesComplexes)));
+    setEtat(demarrerSessionTrianglesComplexes(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteTrianglesComplexes), id)));
   }
 
   const exercice = etat.exerciceCourant;

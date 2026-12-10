@@ -35,7 +35,7 @@ import {
   reponseAttendue,
   valeurLatex,
 } from "../../ui6e/formatFonctionAire";
-import { profilFonctionAire } from "./profil";
+import { profilFonctionAire, LIBELLE_CAS_FONCTION_AIRE } from "./profil";
 import { correctionDetailleeFonctionAire } from "./corrigeDetaille";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceFonctionAire } from "./index";
 import type { IdVarianteFonctionAire } from "./index";
@@ -276,4 +276,5 @@ export const adaptateurEvaluationFonctionAire: AdaptateurFeuilleExercices<Exerci
   bareme,
   enoncePapier,
   profilInstance: profilFonctionAire,
+  libelleCasParticulier: LIBELLE_CAS_FONCTION_AIRE,
 };

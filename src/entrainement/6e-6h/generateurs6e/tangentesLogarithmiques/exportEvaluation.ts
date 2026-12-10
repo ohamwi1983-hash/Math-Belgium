@@ -16,7 +16,7 @@ import { phasesExercice } from "../../moteur6e/typesTangentesLogarithmiques";
 import type { PhaseTangentesLog } from "../../moteur6e/typesTangentesLogarithmiques";
 import { consigneGenerale, formatReponseAttendueLatex, penteD, x0Latex } from "../../ui6e/formatTangentesLogarithmiques";
 import { latexComb, latexEquation } from "./exact";
-import { profilTangentesLog } from "./profil";
+import { profilTangentesLog, LIBELLE_CAS_TANGENTES_LOG } from "./profil";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceTangentesLog } from "./index";
 import type { IdVarianteTangentesLog } from "./index";
 import { correctionDetailleeTangentesLog } from "./corrigeDetaille";
@@ -170,4 +170,5 @@ export const adaptateurEvaluationTangentesLog: AdaptateurFeuilleExercices<Exerci
   bareme,
   enoncePapier,
   profilInstance: profilTangentesLog,
+  libelleCasParticulier: LIBELLE_CAS_TANGENTES_LOG,
 };

@@ -37,6 +37,11 @@ import { phasesExercice } from "./moteur6e/typesEncadrerIntegrales";
 import { correctionDetailleeEncadrerIntegrales } from "./generateurs6e/encadrerIntegrales/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEncadrerIntegrales } from "./generateurs6e/profilsEvaluationEncadrerIntegrales";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen79", profilEncadrerIntegrales);
 
 /**
  * `6gen79` — « Comparer et encadrer des intégrales » (chapitre 4, section `integralesdefinies`,
@@ -50,7 +55,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEncadrerIntegrales {
-  return demarrerSessionEncadrerIntegrales(REGLAGES_DEMO, genererExerciceEncadrerIntegrales);
+  return demarrerSessionEncadrerIntegrales(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEncadrerIntegrales));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -140,7 +145,7 @@ export function App6gen79() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionEncadrerIntegrales(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteEncadrerIntegrales)));
+    reinitialiser(demarrerSessionEncadrerIntegrales(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteEncadrerIntegrales), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

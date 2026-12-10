@@ -102,5 +102,5 @@ export const adaptateurEvaluationLireCourbeExpo: AdaptateurFeuilleExercices<E> =
   bareme,
   enoncePapier,
   profilInstance: profilLireCourbeExpo,
-  libelleCasParticulier: "Asymptote confondue avec l'axe des abscisses (c = 0)",
+  libelleCasParticulier: "Inclure un cas particulier (asymptote confondue avec l'axe des abscisses, c = 0)",
 };

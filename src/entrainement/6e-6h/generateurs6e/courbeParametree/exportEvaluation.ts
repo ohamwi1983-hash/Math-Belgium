@@ -72,9 +72,14 @@ function bareme(e: E): BaremeExercice {
 }
 
 /** `forme` = support seul (jamais la partie décrite). */
+/** Cas particulier facultatif `coefficient-1` (10/12/2026, audit « exercices bidons ») : astroïde ou cercle
+ * de coefficient (rayon) 1 — l'étape « diviser par a avant d'éliminer t » disparaît. */
 export function profilCP(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  const unite = (e.variante === "astroide" || e.variante === "cercle") && e.r === 1;
+  return { casParticulier: unite ? "coefficient-1" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_CP = "Inclure un cas particulier (coefficient ou rayon égal à 1)";
 
 export const adaptateurEvaluationCP: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Courbe paramétrée : élimination et restriction — Évaluation",
@@ -90,4 +95,5 @@ export const adaptateurEvaluationCP: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilCP,
+  libelleCasParticulier: LIBELLE_CAS_CP,
 };

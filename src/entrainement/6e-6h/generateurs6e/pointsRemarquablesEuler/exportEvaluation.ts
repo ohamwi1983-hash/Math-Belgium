@@ -70,9 +70,16 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
+/** Cas particulier facultatif `cote-axe` (10/12/2026, audit « exercices bidons ») : côté [AB] parallèle à un
+ * axe — la médiatrice de [AB] et la hauteur issue de C (les deux droites DEMANDÉES) ont une équation x = k ou
+ * y = k qui se lit, sans vecteur normal ni équation à établir. Un autre côté parallèle à un axe ne fait que
+ * simplifier le système de O ou de H : pas un cas particulier. */
 export function profil124(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  const coteAxe = e.A.x === e.B.x || e.A.y === e.B.y;
+  return { casParticulier: coteAxe ? "cote-axe" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_124 = "Inclure un cas particulier (côté [AB] parallèle à un axe)";
 
 export const adaptateurEvaluation124: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Points remarquables et droite d'Euler — Évaluation",
@@ -88,4 +95,5 @@ export const adaptateurEvaluation124: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil124,
+  libelleCasParticulier: LIBELLE_CAS_124,
 };

@@ -15,7 +15,7 @@ import type { ExerciceDetectiveIntegrales } from "../../core6e/detectiveIntegral
 import { indiceLigneFausse, valeursAttendues } from "../../moteur6e/modeleDetectiveIntegrales";
 import { CONSIGNE_GENERALE, consignesEcrans, enonceExercice, lignesCopie, nomErreur, valeurFragments } from "../../ui6e/formatDetectiveIntegrales";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveIntegrales } from "./index";
-import { profilDetectiveIntegrales } from "./profil";
+import { profilDetectiveIntegrales, LIBELLE_CAS_DETECTIVE_INTEGRALES } from "./profil";
 import { correctionDetailleeDetectiveIntegrales } from "./corrigeDetaille";
 
 /**
@@ -119,6 +119,7 @@ function criteresDifficulte(e: ExerciceDetectiveIntegrales): CriteresDifficulte 
 
 export const adaptateurEvaluationDetectiveIntegrales: AdaptateurFeuilleExercices<ExerciceDetectiveIntegrales> = {
   profilInstance: profilDetectiveIntegrales,
+  libelleCasParticulier: LIBELLE_CAS_DETECTIVE_INTEGRALES,
   titreDocument: "Le détective d'erreurs : intégrales et primitives — Évaluation",
   nomFichierBase: "detective-erreurs-integrales",
   genererInstance: genererExerciceDetectiveIntegrales,

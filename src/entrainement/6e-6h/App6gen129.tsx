@@ -3,6 +3,8 @@ import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceCP, PhaseCP } from "./core6e/courbeParametree";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceCP } from "./generateurs6e/courbeParametree";
 import { DEFINITION_CP } from "./ui6e/formatCourbeParametree";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilCP } from "./generateurs6e/courbeParametree/exportEvaluation";
 
 /**
  * `6gen129` — « Courbe paramétrée : élimination et restriction » (6e ch. 9, § 6, processus 2
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceCP, PhaseCP> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceCP,
   genererVariante: construireAvecVariante,
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen129", profilCP),
   nombrePuces: 4,
   largeurFigure: 340,
   figureToujoursVisible: true,

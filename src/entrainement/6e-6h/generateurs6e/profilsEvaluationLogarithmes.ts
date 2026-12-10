@@ -43,7 +43,8 @@ const estEntier = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
 // 6gen14 — équations exponentielles et logarithmiques
 // ---------------------------------------------------------------------------------------------
 
-export const LIBELLE_CAS_EQUATIONS_EXP_LOG = "Inclure un cas particulier (second membre égal à 1, log égal à 0 ou 1)";
+export const LIBELLE_CAS_EQUATIONS_EXP_LOG =
+  "Inclure un cas particulier (second membre égal à 1, log égal à 0 ou 1, trinôme sans terme constant, solution 0)";
 
 /**
  * - A `base^(mx+n) = C` : C puissance reconnaissable de la base → exacte (sans calculatrice), sinon
@@ -61,13 +62,18 @@ export function profilEquationsExpLog(e: ExerciceEquationsExpLog): ProfilInstanc
       return { casParticulier: e.estPuissancePropre && e.p === 0 ? "second-membre-1" : null, calcul: e.estPuissancePropre ? "exacte" : "calculatrice" };
     case "B":
       return { casParticulier: null, calcul: estEntier(e.x) ? "exacte" : "calculatrice" };
-    case "C":
-      if (e.tValides.length === 0) return { casParticulier: null };
-      return { casParticulier: null, calcul: e.xValides.every(estEntier) ? "exacte" : "calculatrice" };
+    case "C": {
+      // Cas particuliers facultatifs (10/12/2026) : trinôme en t sans terme constant (mise en évidence
+      // immédiate, t = 0 rejeté d'office) ; x = 0 parmi les solutions (t = 1).
+      const casC = cas([e.Cc === 0 && "trinome-sans-constante", e.xValides.includes(0) && "solution-nulle"]);
+      if (e.tValides.length === 0) return { casParticulier: casC };
+      return { casParticulier: casC, calcul: e.xValides.every(estEntier) ? "exacte" : "calculatrice" };
+    }
     case "D":
       return { casParticulier: e.k === 0 || e.k === 1 ? "log-egal-0-ou-1" : null };
     case "E":
-      return { casParticulier: null };
+      // Second degré sans terme constant (racine algébrique 0) : cas particulier facultatif (10/12/2026).
+      return { casParticulier: e.p * e.q - e.d === 0 ? "trinome-sans-constante" : null };
     default:
       return { casParticulier: null };
   }
@@ -151,7 +157,7 @@ export function profilHyperboliques(e: ExerciceHyperboliques): ProfilInstance {
 // 6gen21 — étude complète d'une fonction logarithmique
 // ---------------------------------------------------------------------------------------------
 
-export const LIBELLE_CAS_ETUDE_LOG = "Inclure un cas particulier (sans constante c, ou trinôme centré en 0)";
+export const LIBELLE_CAS_ETUDE_LOG = "Inclure un cas particulier (sans constante c, trinôme centré en 0 ou sans terme constant)";
 
 /**
  * - A `k(ln x + c)/x` et B `(bx)^{ax} + c` : c = 0 (≈ 20–25 %) supprime un décalage — A devient
@@ -165,6 +171,9 @@ export function profilEtudeFonctionLogarithme(e: ExerciceEtudeFonctionLogarithme
     case "B":
       return { casParticulier: e.c === 0 ? "sans-constante" : null };
     case "C":
+      // x² − 2px + p² − q² sans terme constant (|p| = q, racine 0 : mise en évidence immédiate) — cas
+      // particulier facultatif ajouté le 10/12/2026.
+      return { casParticulier: e.p === 0 ? "trinome-centre-en-0" : Math.abs(e.p) === e.q ? "trinome-sans-constante" : null };
     case "D":
       return { casParticulier: e.p === 0 ? "trinome-centre-en-0" : null };
     default:

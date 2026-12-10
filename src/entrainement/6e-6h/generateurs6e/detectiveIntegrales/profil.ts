@@ -14,7 +14,8 @@ import { SCENARIOS } from "../../moteur6e/modeleDetectiveIntegrales";
  *   seuls les nombres changent d'une série à l'autre. Dans une variante, chaque forme sort avec une
  *   probabilité d'au moins 50 % (scénarios équiprobables, `index.ts`) : 20 000 essais suffisent
  *   largement.
- * - Aucun cas particulier : chaque copie demande la même démarche (trouver, nommer, corriger).
+ * - Cas particulier facultatif (10/12/2026, harmonisé avec 6gen25–28) : erreur « bornes inversées »
+ *   (scénario B1) avec une borne inférieure nulle — F(0) = 0, l'erreur se réduit à un signe.
  * - Pas de `calcul` : toutes les instances sont exactes (rationnels, π, ln, √3), sans calculatrice.
  */
 export function formeDetectiveIntegrales(e: ExerciceDetectiveIntegrales): string {
@@ -23,5 +24,8 @@ export function formeDetectiveIntegrales(e: ExerciceDetectiveIntegrales): string
 }
 
 export function profilDetectiveIntegrales(e: ExerciceDetectiveIntegrales): ProfilInstance {
-  return { casParticulier: null, forme: formeDetectiveIntegrales(e) };
+  const borneNulle = e.scenario === "B1" && (e.donnees.a === 0 || e.donnees.b === 0);
+  return { casParticulier: borneNulle ? "borne-nulle" : null, forme: formeDetectiveIntegrales(e) };
 }
+
+export const LIBELLE_CAS_DETECTIVE_INTEGRALES = "Inclure un cas particulier (bornes inversées avec une borne nulle)";

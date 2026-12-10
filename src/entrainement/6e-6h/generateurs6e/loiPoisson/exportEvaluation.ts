@@ -110,9 +110,13 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-export function profilLoiPoisson(_e: E): ProfilInstance {
-  return { casParticulier: null, calcul: "calculatrice" };
+/** B « exactement » avec k = 0 : P(X = 0) = e^(−λ), formule réduite — cas particulier facultatif (10/12/2026,
+ * cohérent avec « aucun succès » de 6gen47 / 6gen48). */
+export function profilLoiPoisson(e: E): ProfilInstance {
+  return { casParticulier: e.famille === "B" && e.typeQuestion === "exactement" && e.k === 0 ? "aucun-succes" : null, calcul: "calculatrice" };
 }
+
+export const LIBELLE_CAS_LOI_POISSON = "Inclure un cas particulier (P(X = 0) : aucun succès)";
 
 export const adaptateurEvaluationLoiPoisson: AdaptateurFeuilleExercices<E> = construireAdaptateurCombinatoire<E, PhaseLoiPoisson>({
   titreDocument: "Loi de Poisson — Évaluation",
@@ -129,5 +133,6 @@ export const adaptateurEvaluationLoiPoisson: AdaptateurFeuilleExercices<E> = con
   bareme,
   criteres,
   profil: profilLoiPoisson,
+  libelleCasParticulier: LIBELLE_CAS_LOI_POISSON,
   calculatriceIndispensable: true,
 });

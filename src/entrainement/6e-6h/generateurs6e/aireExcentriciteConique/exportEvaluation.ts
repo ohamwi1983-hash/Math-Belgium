@@ -3,7 +3,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import type { ExerciceAireExcentriciteConique } from "../../core6e/aireExcentriciteConique.types";
 import type { PhaseAireExcentriciteConique } from "../../moteur6e/typesAireExcentriciteConique";
 import { phasesPourExercice } from "../../moteur6e/typesAireExcentriciteConique";
-import { estCarreParfait, latexQ, latexRacine } from "../../moteur6e/algebreLieux";
+import { latexQ, latexRacine } from "../../moteur6e/algebreLieux";
 import { FORMAT_6GEN60 } from "../../ui6e/formatAireExcentriciteConique";
 import { fx } from "../../ui6e/corrigeCombinatoire";
 import { formatPapier } from "../../ui6e/corrigeLieux";
@@ -18,9 +18,9 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceAireExcen
  * « traduis par une relation entre a, b, c ») ; valeurs exactes (aire et excentricité en racines
  * simplifiées). Le cosinus de l'angle est une étape du corrigé, pas une question.
  *
- * Profil : `forme` = A ou B-sous-type ; cas particuliers `angleDroit` (A : cos θ = 0, sin θ = 1) et
- * `excentriciteRationnelle` (B : e² carré parfait, aucune racine — dont « k carré parfait » des
- * directrices). Aucun `calcul` (traduire une condition, composer loi des cosinus et aire : la calculatrice
+ * Profil : `forme` = A ou B-sous-type ; cas particulier `angleDroit` (A : cos θ = 0, sin θ = 1) ;
+ * `excentriciteRationnelle` (B : e² carré parfait) retiré le 10/12/2026 (aucune étape en moins, décision
+ * du professeur). Aucun `calcul` (traduire une condition, composer loi des cosinus et aire : la calculatrice
  * ne le fait pas, règle du 24/11) ; décimales acceptées quand elle est autorisée (barème).
  */
 
@@ -77,9 +77,9 @@ function criteres(e: E): CriteresDifficulte {
 
 export function profilAireExcentriciteConique(e: E): ProfilInstance {
   if (e.famille === "A") return { casParticulier: e.cos.n === 0n ? "angleDroit" : null, forme: "A" };
-  // « Distance des directrices » : la rationalité de e est annoncée par le NOM des deux variantes (« e
-  // rationnelle » / « e irrationnelle ») — jamais un cas particulier (10/12/2026).
-  return { casParticulier: e.sousType !== "distanceDirectrices" && estCarreParfait(e.e2) ? "excentriciteRationnelle" : null, forme: `B-${e.sousType}` };
+  // « Excentricité rationnelle » retirée le 10/12/2026 (décision du professeur, audit « exercices bidons ») :
+  // un nombre plus simple ne supprime aucune étape — jamais un cas particulier.
+  return { casParticulier: null, forme: `B-${e.sousType}` };
 }
 
 export const adaptateurEvaluationAireExcentriciteConique: AdaptateurFeuilleExercices<E> = construireAdaptateurCombinatoire<E, PhaseAireExcentriciteConique>({
@@ -97,5 +97,5 @@ export const adaptateurEvaluationAireExcentriciteConique: AdaptateurFeuilleExerc
   bareme,
   criteres,
   profil: profilAireExcentriciteConique,
-  libelleCasParticulier: "Inclure un cas particulier (angle droit en P ; excentricité rationnelle)",
+  libelleCasParticulier: "Inclure un cas particulier (angle droit en P)",
 });

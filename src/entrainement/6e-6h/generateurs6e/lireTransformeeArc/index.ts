@@ -1,4 +1,5 @@
 import type { ExerciceLireTransformee, VarianteLireTransformee } from "../../core6e/lireTransformeeArc";
+import { parametresNeutres } from "../../core6e/lireTransformeeArc";
 import { q, qVal } from "../../../5e-4h/ui5e/nombresTrigo";
 
 /**
@@ -28,6 +29,10 @@ export function construire(variante: VarianteLireTransformee): ExerciceLireTrans
     // Bornes de l'image (en multiples de π).
     const [lo, hi] = variante === "arccos" ? [Math.min(c, c + kk), Math.max(c, c + kk)] : [c - Math.abs(kk) / 2, c + Math.abs(kk) / 2];
     if (lo < -1.75 - 1e-9 || hi > 1.75 + 1e-9) continue;
+    // Jamais la fonction de référence elle-même (m = 1, n = 0, k = 1, c = 0 : rien à lire) — contrainte du
+    // 10/12/2026 (audit « exercices bidons »), dans la boucle de retirage existante : seules les graines qui
+    // tombaient sur ce cas changent.
+    if (parametresNeutres({ m, x0, k, cPi }) === 4) continue;
     return { variante, m, x0, k, cPi, cleCollecteur: `${variante}/${kk > 0 ? "k+" : "k-"}` };
   }
 }

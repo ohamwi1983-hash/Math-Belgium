@@ -32,6 +32,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTangentesLog } from "./generateurs6e/tangentesLogarithmiques/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen87", profilTangentesLog);
 
 /**
  * `6gen87` — « Tangentes aux courbes logarithmiques » (chapitre 3, section `derivee`, processus 2).
@@ -45,7 +50,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionTangentesLog {
-  return demarrerSessionTangentesLog(REGLAGES_DEMO, genererExerciceTangentesLog);
+  return demarrerSessionTangentesLog(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTangentesLog));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -128,7 +133,7 @@ export function App6gen87() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionTangentesLog(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteTangentesLog)));
+    reinitialiser(demarrerSessionTangentesLog(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteTangentesLog), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

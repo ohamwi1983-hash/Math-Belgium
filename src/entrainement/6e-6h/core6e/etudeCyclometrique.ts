@@ -87,7 +87,7 @@ export const TABLE_ARC_RACINE: DonneesArcRacine[] = [
 
 export type ExerciceEtudeCyclo =
   | { variante: "arctan-droite"; d: DonneesArctanDroite; ordre: number[]; cleCollecteur: string }
-  | { variante: "x-arctan"; k: 1 | 2 | 3; ordre: number[]; cleCollecteur: string }
+  | { variante: "x-arctan"; k: 1 | 2 | 3 | 4 | 5 | 6; ordre: number[]; cleCollecteur: string }
   | { variante: "arc-racine"; d: DonneesArcRacine; ordre: number[]; cleCollecteur: string }
   | { variante: "arctan-inverse"; k: number; ordre: number[]; cleCollecteur: string };
 

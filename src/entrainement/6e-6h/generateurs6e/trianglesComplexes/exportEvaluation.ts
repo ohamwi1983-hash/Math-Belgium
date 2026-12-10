@@ -16,7 +16,7 @@ import { phasesPourExercice } from "../../moteur6e/typesTrianglesComplexes";
 import type { PhaseTrianglesComplexes } from "../../moteur6e/typesTrianglesComplexes";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceTrianglesComplexes } from "./index";
 import type { IdVarianteTrianglesComplexes } from "./index";
-import { profilTrianglesComplexes } from "../profilsEvaluationComplexes40-42";
+import { profilTrianglesComplexes, LIBELLE_CAS_TRIANGLES_COMPLEXES } from "../profilsEvaluationComplexes40-42";
 import { conclusion, correctionDetailleeTriangles, piege } from "./corrigeDetaille";
 
 /**
@@ -199,6 +199,7 @@ export const adaptateurEvaluationTrianglesComplexes: AdaptateurFeuilleExercices<
   bareme,
   enoncePapier,
   profilInstance: profilTrianglesComplexes,
+  libelleCasParticulier: LIBELLE_CAS_TRIANGLES_COMPLEXES,
   // Angles en degrés (loi des cosinus) : calculatrice dans 5 000 tirages sur 5 000.
   calculatriceIndispensable: ["B"],
 };

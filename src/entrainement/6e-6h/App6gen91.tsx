@@ -24,6 +24,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilOptimiserLog } from "./generateurs6e/optimiserModeleLog/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen91", profilOptimiserLog);
 
 /**
  * `6gen91` — « Optimiser un modèle logarithmique » (6e, chapitre 3, section « etude »,
@@ -36,7 +41,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionOptimiserLog {
-  return demarrerSessionOptimiserLog(REGLAGES_DEMO, genererExerciceOptimiserLog);
+  return demarrerSessionOptimiserLog(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceOptimiserLog));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -132,7 +137,7 @@ export function App6gen91() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionOptimiserLog(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    reinitialiser(demarrerSessionOptimiserLog(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.
