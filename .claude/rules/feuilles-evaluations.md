@@ -437,6 +437,12 @@ bidon ; un VERDICT n'est jamais un cas particulier.
   refait) ; 5gen15 et sa copie 56gen2 : u₁ ≠ 0 (suite nulle, familles algébriques). Contraintes AJOUTÉES dans la
   boucle de retirage existante (mêmes tables, même ordre de tirage) : seules les graines qui tombaient sur le cas
   changent.
+- **Mesures (10/12/2026)** : 300 tirages par variante et par chemin → 0 cas particulier sur 265 500 tirages « nouvel
+  exercice », 230 400 de feuille, 230 400 d'évaluation (seules exceptions voulues : gen69 glaçon / gaz, entièrement
+  particulières) ; case cochée → dernière question particulière 339 fois sur 339. Rejeu de 300 graines × toutes les
+  variantes contre la base : 899 400 instances, 190 différentes, toutes dues aux anomalies corrigées (5gen15 / 56gen2
+  3 à 11 sur 300 par variante, 6gen81 libre 25/300, vitrail 99/300). Plans enregistrés rendus avant/après : identiques
+  (hors 5gen15 / 6gen81). Surcoût : 1,2 essai en moyenne ; pire générateur lent gen102 « face » 14 ms en moyenne.
 
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
