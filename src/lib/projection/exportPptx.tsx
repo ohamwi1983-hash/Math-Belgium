@@ -23,7 +23,7 @@ import { transfoPage, versEcran } from './vue'
 import { lireFonction } from './traceur'
 import { ScenePageGenerateur, libelleExercice } from '../../components/projection/ExerciceTableau'
 import { libelleEcran, pagesAnnoteesExercice } from './exerciceTableau'
-import type { PageExercice } from './exerciceTableau'
+import type { EcranGenerateur, PageExercice } from './exerciceTableau'
 import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
 import { resoudreAire, texteDeLatex } from './aireCourbes'
@@ -257,8 +257,9 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms))
 export type Element =
   | { genre: 'diapo'; d: DonneesDiapo; page: string; rang: number }
   | { genre: 'blanche'; d: DonneesDiapo; p: PageBlanche; page: string; numero: number }
-  /** Écran du générateur projeté où l'on a écrit (fond blanc + titre, les traits par-dessus), juste après la diapo « S'entraîner ». */
-  | { genre: 'exercice'; d: DonneesDiapo; p: PageExercice; essai: number; etape: number; page: string }
+  /** Écran du générateur projeté où l'on a écrit, juste après la diapo « S'entraîner » : l'écran figé quand on écrivait
+   * (`ecran`, 10/12/2026), sinon fond blanc + titre ; les traits par-dessus. */
+  | { genre: 'exercice'; d: DonneesDiapo; p: PageExercice; essai: number; etape: number; page: string; ecran?: EcranGenerateur }
 
 const L_IMG = LARGEUR * ECHELLE_IMAGE
 const H_IMG = HAUTEUR * ECHELLE_IMAGE
@@ -324,7 +325,7 @@ function Planche({ elements, pages, chapter, diapos, pret, natifs }: { elements:
               {e.genre === 'diapo' ? (
                 <Diapo diapo={e.d} chapter={chapter} pas={e.d.pas} mode="export" />
               ) : e.genre === 'exercice' ? (
-                <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} />
+                <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} ecran={e.ecran} />
               ) : (
                 <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
               )}
@@ -592,6 +593,16 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
           pdf.setFontSize(14 * k)
           pdf.text(texte, sx * k, sy * k, { baseline: 'top', maxWidth: Math.max(10, x.cadre.w * x.k * k), renderingMode: 'invisible' })
         }
+        // Écran du générateur figé (10/12/2026) : son texte lisible, invisible, sur l'écran (cherchable dans le PDF).
+        if (e.genre === 'exercice' && e.ecran?.inst.texte) {
+          const texte = versLatin1(e.ecran.inst.texte)
+          const k = PDF_L / LARGEUR
+          if (texte.trim()) {
+            pdf.setFont('helvetica', 'normal')
+            pdf.setFontSize(14 * k)
+            pdf.text(texte, (e.ecran.cadre.x + 24) * k, (e.ecran.cadre.y + 24) * k, { baseline: 'top', maxWidth: Math.max(10, (e.ecran.cadre.w - 48) * k), renderingMode: 'invisible' })
+          }
+        }
         // Aires (sous une courbe, entre courbes, zones) : leur calcul en texte invisible, en haut à gauche de la page.
         if (blanche)
           liste
@@ -642,7 +653,11 @@ export function elementsAnnotes(finales: DonneesDiapo[], ann: DonneesAnnotations
     elements.push({ genre: 'diapo', d, page: cleDiapo(d.cle), rang })
     let numero = 0
     for (const p of ann?.blanches[d.cle] ?? []) if (pageBlancheUtile(p, pages)) elements.push({ genre: 'blanche', d, p, page: clePageBlanche(p.id), numero: ++numero })
-    for (const p of exercices[d.cle] ?? []) for (const x of pagesAnnoteesExercice(p, pages)) elements.push({ genre: 'exercice', d, p, essai: x.essai, etape: x.etape, page: x.cle })
+    for (const p of exercices[d.cle] ?? [])
+      for (const x of pagesAnnoteesExercice(p, pages)) {
+        const ecran = ann?.ecrans?.[x.cle]
+        elements.push({ genre: 'exercice', d, p, essai: x.essai, etape: x.etape, page: x.cle, ...(ecran ? { ecran } : {}) })
+      }
   })
   return elements
 }
@@ -685,7 +700,7 @@ export function PageLecture({ e, pages, chapter, diapos }: { e: Element; pages: 
       {e.genre === 'diapo' ? (
         <Diapo diapo={e.d} chapter={chapter} pas={e.d.pas} mode="direct" debut={0} />
       ) : e.genre === 'exercice' ? (
-        <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} />
+        <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} ecran={e.ecran} />
       ) : (
         <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
       )}
@@ -760,7 +775,9 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]
   if (e.genre === 'exercice') {
     const ecran = libelleEcran(e.essai, e.etape)
-    return [`${libelleExercice(e.p, titreEntrainement(e.d))}${ecran ? ` — ${ecran}` : ''} — après « ${titreEntrainement(e.d)} »`, 'Traits écrits sur le générateur projeté (fond blanc : l’écran du générateur n’est pas photographié).']
+    const titre = `${libelleExercice(e.p, titreEntrainement(e.d))}${ecran ? ` — ${ecran}` : ''} — après « ${titreEntrainement(e.d)} »`
+    if (e.ecran) return [titre, 'Traits écrits sur le générateur projeté, sur l’écran tel qu’il était à ce moment-là.', ...(e.ecran.inst.texte ? [`Écran du générateur : ${e.ecran.inst.texte}`] : [])]
+    return [titre, 'Traits écrits sur le générateur projeté (fond blanc : l’écran du générateur n’est pas photographié).']
   }
   const courbes = liste
     .filter((x): x is Courbe => x.genre === 'courbe')

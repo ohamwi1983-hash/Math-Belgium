@@ -296,10 +296,12 @@ export function capturerZone(src: Document, zone: Zone, options: OptionsCapture)
   const prefixe = `i${Math.random().toString(36).slice(2, 7)}-`
   const blocs: { el: Element; rect: DOMRect; clip: Zone | null; boite?: boolean }[] = []
 
-  const parcourir = (el: Element, clip: Zone | null) => {
+  const parcourir = (el: Element, clip0: Zone | null) => {
     if (IGNORER.has(el.localName) || el.classList.contains('katex-mathml')) return
     const cs = vue.getComputedStyle(el)
     if (cs.display === 'none') return
+    // Élément fixe (barre [Aide][Valider] du générateur) : placé par rapport à la fenêtre, jamais rogné par un ancêtre qui défile.
+    const clip = cs.position === 'fixed' ? null : clip0
     const r = el.getBoundingClientRect()
     const visible = r.width > 0 && r.height > 0
     if (visible && dedans(zone, r)) return void blocs.push({ el, rect: r, clip })
@@ -362,6 +364,13 @@ export function capturerZone(src: Document, zone: Zone, options: OptionsCapture)
     const cs = vue.getComputedStyle(el)
     if (cs.display === 'none') return null
     const svg = el.namespaceURI === SVG
+    // Descendant FIXE d'un bloc (barre [Aide][Valider] du générateur, placée par rapport à la fenêtre) : copié à part, à sa
+    // place dans la zone (posé après, donc par-dessus), jamais par rapport à son ancêtre copié (il sortirait du cadre).
+    if (prof > 0 && !svg && cs.position === 'fixed') {
+      const r = el.getBoundingClientRect()
+      if (r.width > 0 && r.height > 0 && coupe(zone, r)) blocs.push({ el, rect: r, clip: null })
+      return null
+    }
     const dansKatex = katex || el.classList.contains('katex')
     let tgt: HTMLElement | SVGElement
     if (nom === 'canvas' || nom === 'img') {
@@ -392,6 +401,8 @@ export function capturerZone(src: Document, zone: Zone, options: OptionsCapture)
       if (nom === 'input') {
         const i = el as HTMLInputElement
         tgt.setAttribute('value', i.value)
+        // Réponse tapée : aussi dans le texte lisible (lecteur d'écran, notes du PowerPoint, texte du PDF).
+        if (i.value && i.type !== 'checkbox' && i.type !== 'radio') textes.push(` ${i.value} `)
         if (i.checked) tgt.setAttribute('checked', '')
         tgt.setAttribute('readonly', '')
       }

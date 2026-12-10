@@ -12,6 +12,8 @@
  * `BarreGenerateur`) et chaque nouvel exercice (« Nouvel exercice » du générateur) par `postMessage` : passer à
  * l'écran suivant donne une page vierge, revenir retrouve les traits. Rien n'est envoyé au serveur.
  */
+import { instantaneDepuis, TAILLE_MAX_INSTANTANE } from './instantane'
+import type { InstantaneGenerateur } from './instantane'
 
 /** Un exercice du générateur projeté, rattaché à la clé de la diapo « S'entraîner » d'où on l'a ouvert (`EtatProjection.exercices`). */
 export interface PageExercice {
@@ -121,4 +123,75 @@ export function libelleEcran(essai: number, etape: number, total = 0): string {
   const ex = essai > 0 ? `exercice ${essai + 1}` : ''
   const et = etape > 0 ? `étape ${etape}${total > 0 ? ` / ${total}` : ''}` : ''
   return [ex, et].filter(Boolean).join(' · ')
+}
+
+// ---------- écran du générateur figé sous les traits (10/12/2026) ----------
+
+/**
+ * Instantané de ce que MONTRAIT le générateur projeté quand le professeur a écrit sur un de ses écrans (page `x:…`) :
+ * dessiné SOUS les traits partout où la page est rendue hors de la séance vivante (« Revoir le cours » des élèves, PDF
+ * publié, export annoté PDF / PowerPoint). Même mécanisme que « Copier » (`instantane.ts::capturerZone`), sur toute la
+ * partie VISIBLE de l'iframe. Rangé à part des exercices (`DonneesAnnotations.ecrans`, par clé de page) : l'état de la
+ * projection, diffusé en entier entre les deux fenêtres à chaque changement, ne le transporte jamais.
+ */
+export interface EcranGenerateur {
+  /** Zone de la scène (px logiques 1 280 × 720) couverte par l'instantané : la partie visible de l'iframe (A− / A+ compris). */
+  cadre: { x: number; y: number; w: number; h: number }
+  /** HTML figé et nettoyé (`w` × `h` en px CSS du générateur, agrandi à la taille du cadre). */
+  inst: InstantaneGenerateur
+  /** Heure de la capture (ms) : au-delà du budget, les plus récents sont gardés. */
+  t: number
+}
+
+/**
+ * Budget de TOUS les écrans figés d'une séance (caractères de HTML, avant compression) : la ligne du compte et la
+ * publication (0020) tiennent dans 2 Mo compressés au plus, traits compris. Au-delà, les écrans les plus anciens ne sont
+ * plus gardés (leur page revient au fond blanc + titre d'avant) ; les traits, eux, sont toujours gardés. Mesuré le
+ * 10/12/2026 : un écran de gen7 ≈ 27 ko de HTML (≈ 3,5 ko compressé), un écran de gen12 (figure SVG) ≈ 86 ko (≈ 28 ko
+ * compressé) → ≈ 90 écrans de gen7 ou ≈ 29 de gen12, soit au plus ≈ 1,1 Mo encodé.
+ */
+export const BUDGET_ECRANS = 2_500_000
+
+const fini = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
+
+/** Lecture tolérante d'un écran figé (conservation, compte, publication, message de l'autre fenêtre) : null s'il est abîmé. */
+export function ecranDepuis(x: unknown): EcranGenerateur | null {
+  if (!x || typeof x !== 'object') return null
+  const e = x as Partial<EcranGenerateur>
+  const c = e.cadre
+  if (!c || typeof c !== 'object' || !fini(c.x, -1280, 1280) || !fini(c.y, -720, 720) || !fini(c.w, 1, 2560) || !fini(c.h, 1, 1440)) return null
+  const inst = instantaneDepuis(e.inst)
+  if (!inst) return null
+  return { cadre: { x: c.x, y: c.y, w: c.w, h: c.h }, inst, t: fini(e.t, 0, Number.MAX_SAFE_INTEGER) ? e.t : 0 }
+}
+
+/** Clé d'une page d'écran du générateur (`x:<id>` ou `x:<id>:e<essai>-<écran>`). */
+export const estClePageEcran = (cle: string) => /^x:[\w-]+(:e\d+-\d+)?$/.test(cle)
+
+/** Lecture tolérante de tous les écrans figés : clés de page d'écran seulement, écrans abîmés ignorés. */
+export function validerEcrans(brut: unknown): Record<string, EcranGenerateur> {
+  const res: Record<string, EcranGenerateur> = {}
+  if (!brut || typeof brut !== 'object' || Array.isArray(brut)) return res
+  for (const [cle, x] of Object.entries(brut as Record<string, unknown>)) {
+    if (!estClePageEcran(cle)) continue
+    const e = ecranDepuis(x)
+    if (e) res[cle] = e
+  }
+  return res
+}
+
+/**
+ * Écrans à garder : seulement ceux des pages ÉCRITES (au moins un élément), dans le budget (les plus récents d'abord).
+ * Un écran sans annotation n'est jamais gardé (pas de page inutile, pas de poids inutile).
+ */
+export function ecransAGarder(ecrans: Iterable<[string, EcranGenerateur]>, pages: Map<string, unknown[]>, budget = BUDGET_ECRANS): Record<string, EcranGenerateur> {
+  const utiles = [...ecrans].filter(([cle, e]) => (pages.get(cle)?.length ?? 0) > 0 && e.inst.html.length <= TAILLE_MAX_INSTANTANE).sort((a, b) => b[1].t - a[1].t)
+  const res: Record<string, EcranGenerateur> = {}
+  let total = 0
+  for (const [cle, e] of utiles) {
+    total += e.inst.html.length
+    if (total > budget) break
+    res[cle] = e
+  }
+  return res
 }

@@ -50,7 +50,9 @@ export type MessageProjection =
   | { type: 'element'; de: string; page: string; element: ElementAnnotation }
   | { type: 'retirer'; de: string; page: string; id: string }
   /** Toutes les annotations (réponse à une fenêtre qui s'ouvre ou se recharge ; « Nouvelle séance » : liste vide). */
-  | { type: 'annotations'; de: string; toutes: [string, ElementAnnotation[]][] }
+  | { type: 'annotations'; de: string; toutes: [string, ElementAnnotation[]][]; ecrans?: unknown }
+  /** Écran du générateur figé sous les traits d'une page `x:…` (10/12/2026), capturé dans la fenêtre où il tourne. */
+  | { type: 'ecran'; de: string; page: string; ecran: unknown }
   | { type: 'instruments'; de: string; instruments: EtatInstruments }
   /** « Copier » sur le générateur depuis la vue du professeur (02/12/2026) : la fenêtre projetée, où il tourne, répond. */
   | { type: 'copie-demande'; de: string; demande: string; cadre: { x: number; y: number; w: number; h: number }; lasso?: [number, number][]; apercu?: boolean }
@@ -115,6 +117,20 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
   const id = useMemo(() => Math.random().toString(36).slice(2), [])
   const actif = useRef(role === 'prof')
   const ecouteurs = useRef(new Set<Ecouteur>())
+  /** Appelés AVANT qu'un nouvel état (local ou reçu) soit posé : l'écran montre encore l'ancien (générateur figé avant
+   * qu'on le quitte, `instantanesEcrans.ts`). */
+  const avantChangement = useRef(new Set<(avant: EtatProjection, apres: EtatProjection) => void>())
+  const prevenir = (avant: EtatProjection, apres: EtatProjection) => {
+    for (const f of avantChangement.current) {
+      try {
+        f(avant, apres)
+      } catch {
+        // un écouteur en échec n'empêche jamais le changement
+      }
+    }
+  }
+  const prevenirRef = useRef(prevenir)
+  prevenirRef.current = prevenir
   // Canal créé ET fermé dans le même effet (jamais dans un `useMemo` : un démontage / remontage —
   // StrictMode, rechargement à chaud — fermerait le canal mémorisé et la synchronisation se tairait).
   const canal = useRef<BroadcastChannel | null>(null)
@@ -146,6 +162,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
         actif.current = true
         const n = Math.max(0, Math.min(diapos.length - 1, m.etat.index))
         const etatRecu = { ...m.etat, index: n, fond: m.etat.fond ?? 'uni', blanches: m.etat.blanches ?? {}, vues: m.etat.vues ?? {}, atelierPlein: !!m.etat.atelierPlein, exercices: m.etat.exercices ?? {}, exercice: m.etat.exercice ?? null, classe: m.etat.classe ?? null }
+        prevenirRef.current(etatRef.current, etatRecu)
         etatRef.current = etatRecu
         setEtat(etatRecu)
       } else if (m.type === 'demande') {
@@ -178,6 +195,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       if (apres.index !== avant.index && apres.blanc && avant.blanc) apres = { ...apres, blanc: false }
       // Générateur projeté : rattaché à sa diapo, refermé en la quittant (l'écran blanc le cache seulement).
       if (apres.exercice && apres.index !== avant.index) apres = { ...apres, exercice: null }
+      prevenirRef.current(avant, apres)
       actif.current = true
       etatRef.current = apres
       setEtat(apres)
@@ -391,6 +409,12 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       ecouteurs.current.delete(f)
     }
   }, [])
+  const surChangement = useCallback((f: (avant: EtatProjection, apres: EtatProjection) => void) => {
+    avantChangement.current.add(f)
+    return () => {
+      avantChangement.current.delete(f)
+    }
+  }, [])
 
   return {
     etat,
@@ -430,6 +454,8 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     pagesExercice: () => etat.exercices[diapos[etat.index]?.cle ?? ''] ?? [],
     envoyer,
     ecouter,
+    /** Avant chaque nouvel état (local ou reçu de l'autre fenêtre) : l'écran montre encore l'ancien. */
+    surChangement,
     id,
     synchro,
   }

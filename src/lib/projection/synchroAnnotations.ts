@@ -54,7 +54,8 @@ function hachage(texte: string): string {
 /** Empreinte du contenu (sans `maj`) ; `EMPREINTE_VIDE` quand rien n'est écrit. */
 export function empreinte(d: DonneesAnnotations | null | undefined): string {
   if (!d || estVide(d)) return EMPREINTE_VIDE
-  return hachage(JSON.stringify([d.pages, d.blanches, d.vues, d.fond, d.exercices ?? null]))
+  // Écrans du générateur figés (10/12/2026) : comptés seulement s'ils sont là — une séance sans eux garde son empreinte d'avant.
+  return hachage(JSON.stringify([d.pages, d.blanches, d.vues, d.fond, d.exercices ?? null, ...(d.ecrans && Object.keys(d.ecrans).length ? [d.ecrans] : [])]))
 }
 
 /** Ce que le navigateur retient de la dernière synchronisation réussie d'une clé. */
