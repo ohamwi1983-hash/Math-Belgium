@@ -61,6 +61,11 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilNormeDistance } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen26", profilNormeDistance);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -71,7 +76,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 
 function nouvelleSession(): EtatSessionNormeDistance {
   // Tirage libre de l'appli : « nature d'un triangle » compris ; les codes gardent l'ancien tirage.
-  return demarrerSessionNormeDistance(REGLAGES_DEMO, genererExerciceNormeDistanceLibre);
+  return demarrerSessionNormeDistance(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceNormeDistanceLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -303,7 +308,7 @@ export function AppNormeDistance() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionNormeDistance(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteNormeDistance)));
+    setEtat(demarrerSessionNormeDistance(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteNormeDistance), varianteId)));
   }
 
   const reponseAttendue = construireReponseAttendue(exercice, phase);

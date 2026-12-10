@@ -10,6 +10,8 @@ import { phasesPourExercice } from "./moteur6e/typesPointsDroitesRemarquablesTri
 import { correctionDetailleePointsDroites } from "./generateurs6e/pointsDroitesRemarquablesTriangle/corrigeDetaille";
 import { corrigeDeLEcran } from "./ui6e/corrigeCombinatoire";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilPointsDroites } from "./generateurs6e/pointsDroitesRemarquablesTriangle/exportEvaluation";
 
 /**
  * `6gen54` — Constructions analytiques dans le triangle (6e ch. 9, § 1, processus 2 APPLIQUER ; audit
@@ -25,6 +27,8 @@ const CONFIG: ConfigAppCombinatoire<ExercicePointsDroitesRemarquablesTriangle, P
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExercicePointsDroitesRemarquablesTriangle,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen54", profilPointsDroites),
   definition: DEFINITION_6GEN54,
   attentes: attentesPointsDroitesRemarquablesTriangle,
   recapSepare: true,

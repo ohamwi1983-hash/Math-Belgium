@@ -57,31 +57,31 @@ export function profilGraphiquesDeriveeExponentielles(e: ExerciceGraphiqueDerive
   return { casParticulier: null, forme: e.famille };
 }
 
-export const LIBELLE_CAS_EQUATIONS_EXPONENTIELLES = "Inclure un cas particulier (équation sans solution)";
-
-/** 6gen9 — équations (puissances exactes de la base : toujours exactes). */
+/** 6gen9 — équations (puissances exactes de la base : toujours exactes). « Aucune solution » n'est plus
+ * un cas particulier (revue du 10/12/2026) : c'est le VERDICT de l'écran « existence » (impossible / vraie
+ * pour tout x / à résoudre) de A–C, et l'objet des variantes D1, D2 (« … égal à 0 »). */
 export function profilEquationsExponentielles(e: ExerciceEquationExponentielle): ProfilInstance {
   switch (e.famille) {
     case "A":
-      return { casParticulier: e.sousType === "A3" && e.solutions.length === 0 ? "aucune-solution" : null, forme: e.sousType };
+      return { casParticulier: null, forme: e.sousType };
     case "B":
-      return { casParticulier: e.contradictoire ? "aucune-solution" : null, forme: "B" };
+      return { casParticulier: null, forme: "B" };
     case "C":
-      return { casParticulier: e.solutionsX.length === 0 ? "aucune-solution" : null, forme: `C:${e.style}` };
+      return { casParticulier: null, forme: `C:${e.style}` };
     case "D":
-      return { casParticulier: "aucune-solution", forme: e.sousType };
+      return { casParticulier: null, forme: e.sousType };
   }
 }
 
-export const LIBELLE_CAS_INEQUATIONS_EXPONENTIELLES = "Inclure un cas particulier (inéquation impossible ou vraie pour tout réel)";
-
-/** 6gen10 — inéquations (toujours exactes). */
+/** 6gen10 — inéquations (toujours exactes). « Impossible / vraie pour tout réel » n'est plus un cas
+ * particulier (revue du 10/12/2026) : c'est le VERDICT (écran « existence », groupe « à verdict »
+ * B / C-f) et ces variantes ENTIÈRES (B, C-f, C-k) sont choisies par le professeur. */
 export function profilInequationsExponentielles(e: ExerciceInequationExponentielle): ProfilInstance {
   switch (e.famille) {
     case "B":
-      return { casParticulier: "inequation-triviale", forme: "B" };
+      return { casParticulier: null, forme: "B" };
     case "C":
-      return { casParticulier: "inequation-triviale", forme: `C-${e.sousType}` };
+      return { casParticulier: null, forme: `C-${e.sousType}` };
     case "D":
       return { casParticulier: null, forme: `D-${e.sousType}` };
     default:

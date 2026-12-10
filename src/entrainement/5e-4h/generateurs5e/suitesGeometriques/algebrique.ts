@@ -133,7 +133,10 @@ export function genererExerciceAlgebriqueTermeGeneral(): ExerciceAlgebriqueTerme
     const unX = additionnerFractionQ(multiplierFractionQ(entierVersFractionQ(un.a), xReel), un.b);
     // Données ÉCRITES dans l'énoncé (constante de uₙ(x)) et valeurs déduites : petites fractions
     // seulement — `fractionLisible` (≤ 9999/999) laissait passer « u₁₁ = 3x − 9225/2 ».
-    if ([un.b, upX, unX].every(donneeLisible)) return exercice;
+    // u₁ ≠ 0 (⟺ uₚ ≠ 0) : une suite géométrique NULLE n'a aucun intérêt (audit « exercices bidons »,
+    // 10/12/2026) — même boucle de retirage : toute graine dont le premier tirage n'était pas nul garde
+    // son instance.
+    if ([un.b, upX, unX].every(donneeLisible) && upX.num !== 0) return exercice;
     exercice = genererExerciceAlgebriqueTermeGeneralBrut();
   }
   return exercice;
@@ -204,7 +207,9 @@ function genererSousCasB(): ExerciceAlgebriqueSommeSnB {
  * « S₁₂ = −4x + 50331633 » (q = ±4 avec n jusqu'à 12). */
 export function construireSommeSnAvecSousCas(sousCas: SousCasSommeSnGeometrique): ExerciceAlgebriqueSommeSn {
   const generer = () => (sousCas === "A" ? genererSousCasA() : genererSousCasB());
-  const lisible = (e: ExerciceAlgebriqueSommeSn) => fractionLisible(e.k) && (e.sousCas === "A" || fractionLisible(e.sn.b));
+  // k = Sₙ ≠ 0 ⟺ u₁ ≠ 0 (C = (qⁿ − 1)/(q − 1) ne s'annule jamais ici) : ni « Sₙ = 0 donnée » (A), ni
+  // « u₁ = 0 donné » (B) — suite nulle, audit « exercices bidons » (10/12/2026).
+  const lisible = (e: ExerciceAlgebriqueSommeSn) => fractionLisible(e.k) && e.k.num !== 0 && (e.sousCas === "A" || fractionLisible(e.sn.b));
   let exercice = generer();
   for (let tentative = 0; tentative < 500 && !lisible(exercice); tentative++) exercice = generer();
   return exercice;

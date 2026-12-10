@@ -23,6 +23,11 @@ import { correctionDetailleeVolumesRevolution } from "./generateurs6e/volumesRev
 import { phasesPourExercice as phasesCorrige27 } from "./moteur6e/typesVolumesRevolution";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilVolumesRevolution } from "./generateurs6e/volumesRevolution/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen27", profilVolumesRevolution);
 
 /**
  * `6gen27` — Volumes de révolution (chapitre 4, "Intégrales et primitives"). Même patron que
@@ -39,7 +44,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionVolumesRevolution {
-  return demarrerSessionVolumesRevolution(REGLAGES_DEMO, genererExerciceVolumesRevolution);
+  return demarrerSessionVolumesRevolution(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceVolumesRevolution));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -128,7 +133,7 @@ export function App6gen27() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionVolumesRevolution(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteVolumesRevolution)));
+    setEtat(demarrerSessionVolumesRevolution(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteVolumesRevolution), id)));
   }
 
   const exercice = etat.exerciceCourant;

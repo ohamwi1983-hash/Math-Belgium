@@ -24,6 +24,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeEquationsComplexes } from "./generateurs6e/equationsComplexes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationsComplexes } from "./generateurs6e/profilsEvaluationComplexes34-36";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen36", profilEquationsComplexes);
 
 /**
  * `6gen36` — Équations dans ℂ (chapitre 7, "Nombres complexes", TROISIÈME générateur de ce
@@ -37,7 +42,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEquationsComplexes {
-  return demarrerSessionEquationsComplexes(REGLAGES_DEMO, genererExerciceEquationsComplexes);
+  return demarrerSessionEquationsComplexes(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationsComplexes));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code / code d'une feuille d'exercices ou d'une
@@ -121,7 +126,7 @@ export function App6gen36() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionEquationsComplexes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteEquationsComplexes)));
+    setEtat(demarrerSessionEquationsComplexes(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteEquationsComplexes), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -68,6 +68,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { DEFINITION_LIMITE_MANUEL_ECRAN, rendreEcranLimiteManuel } from "./generateurs56/limitesReconnaissance/ecransManuel57";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLimite } from "../5e-4h/generateurs5e/profilsEvaluationLimites20-21";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceLimite | ExerciceLimiteManuel>("56gen57", (x) => (estLimiteManuel(x) ? { casParticulier: null } : profilLimite(x)));
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -578,6 +583,7 @@ export function App56gen57() {
       genererLibre={genererExercice56gen57Libre}
       genererVariante={variante56gen57}
       estNouvelle={estLimiteManuel}
+      casParticulier={CAS}
       genererLibreNouvelle={genererLimiteManuel}
       rendreAncienne={(p) => <App56gen57Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen57", titre: "Limites, reconnaissance et calcul", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_LIMITE_MANUEL }}

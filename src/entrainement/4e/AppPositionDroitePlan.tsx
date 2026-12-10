@@ -40,6 +40,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleePositionDroitePlan } from "./generateurs/positionDroitePlan/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilPositionDroitePlan, PARAMETRES_POSITION_DROITE_PLAN } from "./generateurs/profilsEvaluation4eCh8";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen39", profilPositionDroitePlan, PARAMETRES_POSITION_DROITE_PLAN);
 
 /** `tentativesMax` n'est qu'un plafond : le nombre réel de tentatives est fixé PAR ÉCRAN par
  * `tentativesMaxEcran` (1 pour chaque choix fermé — classification, justification « parallèle » /
@@ -52,7 +57,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionPositionDroitePlan {
-  return demarrerSessionPositionDroitePlan(REGLAGES_DEMO, genererExercicePositionDroitePlan);
+  return demarrerSessionPositionDroitePlan(REGLAGES_DEMO, sansCasParticulier(CAS, genererExercicePositionDroitePlan));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -157,7 +162,7 @@ export function AppPositionDroitePlan() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionPositionDroitePlan(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as ConclusionPositionDroitePlan)));
+    setEtat(demarrerSessionPositionDroitePlan(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as ConclusionPositionDroitePlan), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -11,6 +11,8 @@ import { FORMAT_6GEN61, figure6gen61 } from "./ui6e/formatIntersectionsConiques"
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
 import { FigureLieux } from "./components6e/FigureLieux";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilIntersectionsConiques } from "./generateurs6e/intersectionsConiques/exportEvaluation";
 
 /**
  * `6gen61` — Intersection d'une conique et d'une droite (6e ch. 10, § 4, processus 2 APPLIQUER ; audit,
@@ -25,6 +27,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceIntersectionsConiques, PhaseIntersec
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceIntersectionsConiques,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen61", profilIntersectionsConiques),
   definition: DEFINITION_6GEN61,
   attentes: attentesIntersectionsConiques,
   recapSepare: true,

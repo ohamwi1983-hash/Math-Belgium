@@ -93,6 +93,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeCaracteristiquesAlgebriques, lettrePhaseCaracteristiquesAlgebriques } from "./generateurs/caracteristiquesAlgebriques/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCaracteristiquesAlgebriques } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen13", profilCaracteristiquesAlgebriques);
 
 const CONSIGNE_GENERALE = "Étudie les caractéristiques algébriques de cette fonction de référence.";
 
@@ -110,7 +115,7 @@ const REGLAGES_SESSION: ReglagesSession = { ...REGLAGES_BASE, nombreExercices: N
  * `CATALOGUE_VARIANTES_FAMILLE_NIVEAU`), sinon famille et niveau tirés au hasard. Plus d'écran de
  * réglages avant le premier exercice (demande de l'utilisateur : le sélecteur de variantes suffit). */
 function generateurPour(varianteId: string | null): GenerateurExerciceCaracteristiquesAlgebriques {
-  return varianteId === null ? genererExerciceFamilleNiveauAleatoire : () => construireAvecVarianteFamilleNiveau(varianteId);
+  return varianteId === null ? sansCasParticulier(CAS, genererExerciceFamilleNiveauAleatoire) : sansCasParticulier(CAS, () => construireAvecVarianteFamilleNiveau(varianteId), varianteId);
 }
 
 function demarrer(varianteId: string | null): EtatSessionCaracteristiquesAlgebriques {
@@ -124,7 +129,7 @@ function demarrer(varianteId: string | null): EtatSessionCaracteristiquesAlgebri
 function generateurDepuisCode(code: CodeExerciceDecode): GenerateurExerciceCaracteristiquesAlgebriques {
   let premier = true;
   return () => {
-    if (!premier) return genererExerciceFamilleNiveauAleatoire();
+    if (!premier) return tirerSansCasParticulier(CAS, genererExerciceFamilleNiveauAleatoire);
     premier = false;
     return genererAvecCode(code, CATALOGUE_VARIANTES_FAMILLE_NIVEAU, genererExerciceFamilleNiveauAleatoire, construireAvecVarianteFamilleNiveau);
   };

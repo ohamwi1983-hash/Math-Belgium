@@ -36,6 +36,11 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDemontrerParallelisme } from "./generateurs/demontrerParallelisme/corrigeDetaille";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDemontrerParallelisme } from "./generateurs/demontrerParallelisme/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen103", profilDemontrerParallelisme);
 
 /**
  * gen103 — « Démontrer un parallélisme » (4e, chapitre 8 « Géométrie dans l'espace », section
@@ -54,7 +59,7 @@ import { correctionDetailleeDemontrerParallelisme } from "./generateurs/demontre
 
 function exerciceInitial(): ExerciceDemontrerParallelisme {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDemontrerParallelismeLibre();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceDemontrerParallelismeLibre);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDemontrerParallelisme, construireAvecVariante);
 }
 
@@ -124,7 +129,7 @@ export function AppDemontrerParallelisme() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDemontrerParallelismeLibre());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceDemontrerParallelismeLibre));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -231,7 +236,7 @@ export function AppDemontrerParallelisme() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Démontrer un parallélisme</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -1,4 +1,4 @@
-import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, ErreurFrequente, FragmentConsigne, ProfilInstance, SectionExercice } from "../../../export/genererFeuilleExercices";
+import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, ErreurFrequente, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { texte } from "../../../export/corrigeTableau";
 import type { ExerciceProbaGeo, VarianteProbaGeo } from "../../core6e/probabilitesGeometriques";
@@ -7,6 +7,8 @@ import { consigne, consigneGlobale, situation, reponse } from "../../ui6e/format
 import { figureProbaGeo } from "../../ui6e/figureProbabilitesGeometriques";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceProbaGeo } from "./index";
 import { correctionDetailleeProbaGeo } from "./corrigeDetaille";
+import { profilProbaGeo } from "./profil";
+export { profilProbaGeo };
 
 /**
  * Adaptateur papier de `6gen162` « Probabilités géométriques ». Énoncé papier = situation + figure
@@ -81,24 +83,6 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-const SOUS_TYPE = (e: E): string => {
-  switch (e.variante) {
-    case "carreDisque":
-    case "rectangleQuart":
-      return e.hors ? "hors" : "dans";
-    case "segment":
-      return e.type;
-    case "rendezVous":
-      return e.rencontre ? "rencontre" : "pas";
-    default:
-      return "";
-  }
-};
-
-export function profilProbaGeo(e: E): ProfilInstance {
-  const st = SOUS_TYPE(e);
-  return { casParticulier: e.variante === "cible" && e.r1 === 0 ? "disque-central" : null, forme: st ? `${e.variante}|${st}` : e.variante };
-}
 
 export const adaptateurEvaluationProbaGeo: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Probabilités géométriques — Évaluation",

@@ -4,6 +4,11 @@ import { correctionDetailleeDroiteCercle } from "./generateurs/droiteCercle/corr
 import { consigneGlobale, ecrans, enonceFragments } from "./ui/formatDroiteCercle";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDroiteCercle } from "./generateurs/droiteCercle/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen92", profilDroiteCercle);
 
 /**
  * gen92 — « Tangente et position relative d'une droite et d'un cercle » (4e, chapitre 7 « Géométrie
@@ -22,6 +27,7 @@ export function AppDroiteCercle() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceDroiteCercle}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={consigneGlobale}
       blocDonnees={(e) => (

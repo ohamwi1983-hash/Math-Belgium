@@ -35,6 +35,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { correctionDetailleeUnSansLautre, lettreEcranUnSansLautre } from "./generateurs/unSansLautre/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilUnSansLautre, PARAMETRES_UN_SANS_LAUTRE } from "./generateurs/profilsEvaluation4eCh5";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen16", profilUnSansLautre, PARAMETRES_UN_SANS_LAUTRE);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -44,7 +49,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionUnSansLautre {
-  return demarrerSessionUnSansLautre(REGLAGES_DEMO, genererExerciceUnSansLautre);
+  return demarrerSessionUnSansLautre(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceUnSansLautre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -137,7 +142,7 @@ export function AppUnSansLautre() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionUnSansLautre(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as FonctionDonnee)));
+    setEtat(demarrerSessionUnSansLautre(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as FonctionDonnee), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

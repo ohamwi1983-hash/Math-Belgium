@@ -23,6 +23,11 @@ import { correctionDetailleeCalculAires } from "./generateurs6e/calculAires/corr
 import { phasesPourExercice as phasesCorrige26 } from "./moteur6e/typesCalculAires";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCalculAires } from "./generateurs6e/calculAires/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen26", profilCalculAires);
 
 /**
  * `6gen26` — Calcul d'aires par intégrale (chapitre 4, "Intégrales et primitives"). Même patron que
@@ -37,7 +42,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionCalculAires {
-  return demarrerSessionCalculAires(REGLAGES_DEMO, genererExerciceCalculAires);
+  return demarrerSessionCalculAires(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceCalculAires));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -129,7 +134,7 @@ export function App6gen26() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionCalculAires(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteCalculAires)));
+    setEtat(demarrerSessionCalculAires(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteCalculAires), id)));
   }
 
   const exercice = etat.exerciceCourant;

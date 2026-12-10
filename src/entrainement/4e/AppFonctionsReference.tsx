@@ -22,6 +22,11 @@ import { EnTeteExercice } from "./components/EnTeteExercice";
 import { MafsGraphFonctionsReference } from "./components/MafsGraphFonctionsReference";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { correctionDetailleeFonctionsReference } from "./generateurs/fonctionsReference/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilFonctionReference, PARAMETRES_TRANSFORMATIONS } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen10", profilFonctionReference, PARAMETRES_TRANSFORMATIONS);
 
 /** Étapes du corrigé détaillé couvertes par chaque écran : « reconnaissance » = a ; « exercice » =
  * translations, facteurs et équation (b, c, d). */
@@ -53,7 +58,7 @@ function demarrer(reglagesFamilles: ReglagesFamillesFonctionReference): EtatSess
       ? NOMBRE_EXERCICES_ALEATOIRE
       : Object.values(reglagesFamilles.quantites).reduce((total: number, quantite: number) => total + quantite, 0);
   const reglagesSession: ReglagesSession = { ...REGLAGES_BASE, nombreExercices };
-  return demarrerSessionFonctionReference(reglagesSession, creerGenerateurFonctionReference(reglagesFamilles));
+  return demarrerSessionFonctionReference(reglagesSession, sansCasParticulier(CAS, creerGenerateurFonctionReference(reglagesFamilles)));
 }
 
 /** Réglage de tirage par défaut : uniforme parmi les 6 familles. L'ancien premier écran de réglages
@@ -74,7 +79,7 @@ function sessionDepuisCode(): EtatSessionFonctionReference | null {
   if (!code) return null;
   let premier = true;
   const generateur = () => {
-    if (!premier) return genererExerciceFonctionReference();
+    if (!premier) return tirerSansCasParticulier(CAS, genererExerciceFonctionReference);
     premier = false;
     return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceFonctionReference, (id) => construireAvecFamille(id as FamilleReference));
   };
@@ -193,7 +198,7 @@ export function AppFonctionsReference() {
   function onGenererDev(familleId: string) {
     setEnAttente(null);
     const reglagesSession: ReglagesSession = { ...REGLAGES_BASE, nombreExercices: NOMBRE_EXERCICES_ALEATOIRE };
-    setEtat(demarrerSessionFonctionReference(reglagesSession, () => construireAvecFamille(familleId as FamilleReference)));
+    setEtat(demarrerSessionFonctionReference(reglagesSession, sansCasParticulier(CAS, () => construireAvecFamille(familleId as FamilleReference), familleId)));
     setGeneration((g) => g + 1);
     setCurseurs(CURSEURS_INITIAUX);
     setHistorique([]);

@@ -31,6 +31,11 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTransformationsEnsembles } from "./generateurs/transformationsEnsembles/corrigeDetaille";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTransformationsEnsembles } from "./generateurs/transformationsEnsembles/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen72", profilTransformationsEnsembles);
 
 /**
  * gen72 — « Domaine et ensemble image après transformations » (4e, chapitre 3, section
@@ -45,7 +50,7 @@ import { correctionDetailleeTransformationsEnsembles } from "./generateurs/trans
 
 function exerciceInitial(): ExerciceTransformationsEnsembles {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceTransformationsEnsembles();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceTransformationsEnsembles);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTransformationsEnsembles, construireAvecVariante);
 }
 
@@ -119,7 +124,7 @@ export function AppTransformationsEnsembles() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceTransformationsEnsembles());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceTransformationsEnsembles));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -210,7 +215,7 @@ export function AppTransformationsEnsembles() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Domaine et ensemble image après transformations</h1>
         <p className="app-subtitle">Chapitre 3 — Caractéristiques d'une fonction et fonctions de référence</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

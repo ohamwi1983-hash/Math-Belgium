@@ -56,11 +56,16 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CONSIGNES_ECRANS, correctionDetailleeEquationsCyclometriques } from "./generateurs6e/equationsCyclometriques/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationsCyclometriques } from "./generateurs6e/profilsEvaluationCyclometriques";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen3", profilEquationsCyclometriques);
 
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEquationsCyclometriques {
-  return demarrerSessionEquationsCyclometriques(REGLAGES_DEMO, genererExerciceEquationsCyclometriques);
+  return demarrerSessionEquationsCyclometriques(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationsCyclometriques));
 }
 
 /** Première session : `?code=XXXXXX` (QR code d'une feuille) rouvre l'exercice imprimé — mêmes
@@ -175,7 +180,7 @@ export function App6gen3() {
     setEnAttente(null);
     setHistorique([]);
     setAideParPhase({});
-    setEtat(demarrerSessionEquationsCyclometriques(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteDev)));
+    setEtat(demarrerSessionEquationsCyclometriques(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteDev), id)));
   }
 
   const exercice = etat.exerciceCourant;

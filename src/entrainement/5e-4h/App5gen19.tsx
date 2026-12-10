@@ -39,11 +39,16 @@ import { Katex } from "./components/Katex";
 import { correctionDetailleeSuiteRecurrenteAffine } from "./generateurs5e/suiteRecurrenteAffine/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilSuiteRecurrenteAffine } from "./generateurs5e/profilsEvaluationSuites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen19", profilSuiteRecurrenteAffine);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionSuiteRecurrenteAffine {
-  return demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, genererExerciceSuiteRecurrenteAffine);
+  return demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceSuiteRecurrenteAffine));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -155,7 +160,7 @@ export function App5gen19() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, () => construireAvecRegime(id as RegimeSuiteRecurrenteAffine)));
+    setEtat(demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecRegime(id as RegimeSuiteRecurrenteAffine), id)));
   }
 
   const exercice = etat.exerciceCourant;

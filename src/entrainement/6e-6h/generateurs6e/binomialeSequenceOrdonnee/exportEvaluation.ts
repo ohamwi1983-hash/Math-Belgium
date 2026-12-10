@@ -21,21 +21,19 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceBinomiale
  * - A « exactement / aucun / tous » : n, p, k donnés, terme unique, `BinomialPD(k, n, p)` → `exacte` ;
  * - A « au moins / au plus » : choisir somme ou complément est le travail évalué → pas de `calcul` ;
  * - B : produit de fractions → rien.
- * Cas particulier « aucun » / « tous » (un coefficient vaut 1, une puissance disparaît). La stratégie
- * (somme / complément) est un verdict de l'élève : jamais dans le profil.
+ * « Aucun » / « tous » (un coefficient vaut 1, une puissance disparaît) : l'objet des variantes A_aucun
+ * et A_tous (leur nom annonce le cas) — plus un cas particulier depuis le 10/12/2026 (« cas particulier
+ * facultatif partout »). La stratégie (somme / complément) est un verdict de l'élève : jamais dans le profil.
  */
 
 type E = ExerciceBinomialeSequenceOrdonnee;
 const t = (valeur: string): FragmentConsigne => ({ type: "texte", valeur });
 const l = (valeur: string): FragmentConsigne => ({ type: "latex", valeur });
 
-export const LIBELLE_CAS_PARTICULIER_6GEN48 = "Inclure un cas particulier (aucun succès ou que des succès)";
-
 export function profilBinomialeSequenceOrdonnee(e: E): ProfilInstance {
   if (e.famille === "B") return { casParticulier: null };
-  const cas = e.typeQuestion === "aucun" || e.typeQuestion === "tous" ? e.typeQuestion : null;
-  if (e.strategie === "termeUnique") return { casParticulier: cas, calcul: "exacte" };
-  return { casParticulier: cas };
+  if (e.strategie === "termeUnique") return { casParticulier: null, calcul: "exacte" };
+  return { casParticulier: null };
 }
 
 function reponseBreve(e: E): FragmentConsigne[] {
@@ -103,5 +101,4 @@ export const adaptateurEvaluationBinomialeSequenceOrdonnee: AdaptateurFeuilleExe
   bareme,
   criteres,
   profil: profilBinomialeSequenceOrdonnee,
-  libelleCasParticulier: LIBELLE_CAS_PARTICULIER_6GEN48,
 });

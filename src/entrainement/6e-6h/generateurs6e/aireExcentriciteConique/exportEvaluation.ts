@@ -77,7 +77,9 @@ function criteres(e: E): CriteresDifficulte {
 
 export function profilAireExcentriciteConique(e: E): ProfilInstance {
   if (e.famille === "A") return { casParticulier: e.cos.n === 0n ? "angleDroit" : null, forme: "A" };
-  return { casParticulier: estCarreParfait(e.e2) ? "excentriciteRationnelle" : null, forme: `B-${e.sousType}` };
+  // « Distance des directrices » : la rationalité de e est annoncée par le NOM des deux variantes (« e
+  // rationnelle » / « e irrationnelle ») — jamais un cas particulier (10/12/2026).
+  return { casParticulier: e.sousType !== "distanceDirectrices" && estCarreParfait(e.e2) ? "excentriciteRationnelle" : null, forme: `B-${e.sousType}` };
 }
 
 export const adaptateurEvaluationAireExcentriciteConique: AdaptateurFeuilleExercices<E> = construireAdaptateurCombinatoire<E, PhaseAireExcentriciteConique>({

@@ -1,4 +1,4 @@
-import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, ErreurFrequente, FragmentConsigne, ProfilInstance, SectionExercice } from "../../../export/genererFeuilleExercices";
+import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, ErreurFrequente, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { latex, texte } from "../../../export/corrigeTableau";
 import { fragmentsVersHtml } from "../../../export/genererFeuilleExercicesHtml";
 import type { ExerciceDetectiveFonctions } from "../../core5e/detectiveFonctions.types";
@@ -6,6 +6,8 @@ import { copie, descriptionFragments, DESCRIPTION_CORRECTE } from "../../moteur5
 import { CONSIGNE_GLOBALE, consigne, consigneGenerale, numeroLigneFausse, PHASES, reponse } from "../../ui5e/formatDetectiveFonctions";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveFonctions } from "./index";
 import { correctionDetailleeDetectiveFonctions } from "./corrigeDetaille";
+import { profilDetectiveFonctions } from "./profil";
+export { profilDetectiveFonctions };
 
 /**
  * Adaptateur papier de `5gen58` « Détective d'erreurs : fonctions et composées ». Énoncé papier =
@@ -76,13 +78,6 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** `forme` = scénario | ligne fausse (même copie d'une série à l'autre pour une même variante) ;
- * cas particulier : le domaine vide (« union », b < a), décision de l'utilisateur. */
-export function profilDetectiveFonctions(e: E): ProfilInstance {
-  // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
-  // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: e.scenario === "U" && e.d.a > e.d.b ? "domaine-vide" : null, forme: `${e.scenario}|L${numeroLigneFausse(e)}` };
-}
 
 export const adaptateurEvaluationDetectiveFonctions: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Détective d'erreurs : fonctions et composées — Évaluation",

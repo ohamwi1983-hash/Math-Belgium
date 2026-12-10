@@ -21,6 +21,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieEnLatex, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLectureGraphiqueDroite } from "./generateurs/profilsEvaluation4eCh7Droites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen43", profilLectureGraphiqueDroite);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -30,7 +35,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionLectureGraphiqueDroite {
-  return demarrerSessionLectureGraphiqueDroite(REGLAGES_DEMO, genererExerciceLectureGraphiqueDroite);
+  return demarrerSessionLectureGraphiqueDroite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLectureGraphiqueDroite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -101,7 +106,7 @@ export function AppLectureGraphiqueDroite() {
     setEnAttente(null);
     viderHistorique();
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionLectureGraphiqueDroite(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteLectureGraphiqueDroite)));
+    setEtat(demarrerSessionLectureGraphiqueDroite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteLectureGraphiqueDroite), varianteId)));
   }
 
   function reponseAttendueEcran() {

@@ -79,6 +79,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "./components/Katex";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilSuiteGeometrique } from "./generateurs5e/profilsEvaluationSuites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen15", profilSuiteGeometrique);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -252,7 +257,7 @@ function diagnostiquerChampTrouverQ(exercice: ExerciceSuiteGeometrique, texte: s
 }
 
 function nouvelleSession(): EtatSessionSuiteGeometrique {
-  return demarrerSessionSuiteGeometrique(REGLAGES_DEMO, genererExerciceSuiteGeometrique);
+  return demarrerSessionSuiteGeometrique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceSuiteGeometrique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -450,7 +455,7 @@ export function App5gen15() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteGeometrique(REGLAGES_DEMO, () => construireAvecFamilleId(id as FamilleSuiteGeometriqueId)));
+    setEtat(demarrerSessionSuiteGeometrique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as FamilleSuiteGeometriqueId), id)));
   }
 
   const exercice = etat.exerciceCourant;

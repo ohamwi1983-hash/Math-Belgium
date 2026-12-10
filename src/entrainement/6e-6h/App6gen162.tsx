@@ -3,6 +3,8 @@ import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceProbaGeo, PhaseProbaGeo } from "./core6e/probabilitesGeometriques";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceProbaGeo } from "./generateurs6e/probabilitesGeometriques";
 import { DEFINITION_PROBA_GEO } from "./ui6e/definitionProbabilitesGeometriques";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilProbaGeo } from "./generateurs6e/probabilitesGeometriques/profil";
 
 /**
  * `6gen162` — « Probabilités géométriques » (6e ch. 6, § 1, processus 2 APPLIQUER) : cible, carré et
@@ -18,6 +20,8 @@ const CONFIG: ConfigAppEcrans<ExerciceProbaGeo, PhaseProbaGeo> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceProbaGeo,
   genererVariante: construireAvecVariante,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen162", profilProbaGeo),
   largeurFigure: 300,
 };
 

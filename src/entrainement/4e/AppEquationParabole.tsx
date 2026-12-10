@@ -20,6 +20,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeEquationParabole } from "./generateurs/equationParabole/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationParabole, PARAMETRES_SOMMET_PARABOLE } from "./generateurs/profilsEvaluation4eCh7Coniques";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen51", profilEquationParabole, PARAMETRES_SOMMET_PARABOLE);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -29,7 +34,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionEquationParabole {
-  return demarrerSessionEquationParabole(REGLAGES_DEMO, genererExerciceEquationParabole);
+  return demarrerSessionEquationParabole(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationParabole));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -132,7 +137,7 @@ export function AppEquationParabole() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionEquationParabole(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as OrientationParabole)));
+    setEtat(demarrerSessionEquationParabole(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as OrientationParabole), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

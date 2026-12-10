@@ -9,6 +9,8 @@ import { phasesPourExercice } from "./moteur6e/typesLieuxGeometriquesParametres"
 import { correctionDetailleeLieux } from "./generateurs6e/lieuxGeometriquesParametres/corrigeDetaille";
 import { corrigeDeLEcran } from "./ui6e/corrigeCombinatoire";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLieux } from "./generateurs6e/lieuxGeometriquesParametres/exportEvaluation";
 
 /**
  * `6gen56` — Lieux géométriques et élimination de paramètre (6e ch. 9, § 4 et § 6, processus 2
@@ -24,6 +26,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceLieuxGeometriquesParametres, PhaseLi
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceLieuxGeometriquesParametres,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen56", profilLieux),
   definition: DEFINITION_6GEN56,
   attentes: attentesLieuxGeometriquesParametres,
   recapSepare: true,

@@ -4,6 +4,8 @@ import type { ExerciceLireCourbeExpo, VarianteLireCourbeExpo } from "./core6e/li
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLireCourbeExpo } from "./generateurs6e/lireCourbeExponentielle";
 import { DEFINITION_LIRE_COURBE_EXPO } from "./ui6e/definitionLireCourbeExponentielle";
 import type { PhaseLireCourbeExpo } from "./ui6e/formatLireCourbeExponentielle";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLireCourbeExpo } from "./generateurs6e/lireCourbeExponentielle/profil";
 
 /**
  * `6gen148` — « Lire une courbe exponentielle y = k·aˣ + c » (6e ch. 2, § 1 et § 6, processus 2
@@ -20,6 +22,8 @@ const CONFIG: ConfigAppEcrans<ExerciceLireCourbeExpo, PhaseLireCourbeExpo> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceLireCourbeExpo,
   genererVariante: (id) => construireAvecVarianteId(id as VarianteLireCourbeExpo),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen148", profilLireCourbeExpo),
   largeurFigure: 420,
 };
 

@@ -23,6 +23,11 @@ import { correctionDetailleeIntegralesDefinies } from "./generateurs6e/integrale
 import { phasesPourExercice as phasesCorrige25 } from "./moteur6e/typesIntegralesDefinies";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilIntegralesDefinies } from "./generateurs6e/integralesDefinies/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen25", profilIntegralesDefinies);
 
 /**
  * `6gen25` — Intégrales définies, paramètre et valeur moyenne (chapitre 4, "Intégrales et
@@ -37,7 +42,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionIntegralesDefinies {
-  return demarrerSessionIntegralesDefinies(REGLAGES_DEMO, genererExerciceIntegralesDefinies);
+  return demarrerSessionIntegralesDefinies(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceIntegralesDefinies));
 }
 
 /** Premier exercice : celui du QR code d'une feuille (`?code=`), tiré avec les MÊMES fonctions que
@@ -125,7 +130,7 @@ export function App6gen25() {
     setNumeroExercice((k) => k + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionIntegralesDefinies(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteIntegralesDefinies)));
+    setEtat(demarrerSessionIntegralesDefinies(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteIntegralesDefinies), id)));
   }
 
   const exercice = etat.exerciceCourant;

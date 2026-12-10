@@ -34,6 +34,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { correctionDetailleeCercleTrigonometrique, lettreEcranCercleTrigonometrique } from "./generateurs/cercleTrigonometrique/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCercleTrigonometrique } from "./generateurs/profilsEvaluation4eCh5";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen14", profilCercleTrigonometrique);
 
 const CONSIGNE_GENERALE = "Place et lis des valeurs sur le cercle trigonométrique.";
 
@@ -45,7 +50,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionCercleTrigonometrique {
-  return demarrerSessionCercleTrigonometrique(REGLAGES_DEMO, genererExerciceCercleTrigonometrique);
+  return demarrerSessionCercleTrigonometrique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceCercleTrigonometrique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -188,7 +193,7 @@ export function AppCercleTrigonometrique() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionCercleTrigonometrique(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteCercleTrigId)));
+    setEtat(demarrerSessionCercleTrigonometrique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteCercleTrigId), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

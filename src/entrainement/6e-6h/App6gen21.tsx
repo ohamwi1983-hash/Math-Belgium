@@ -59,6 +59,11 @@ import { RecapitulatifPanel } from "./components6e/RecapitulatifPanel";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEtudeFonctionLogarithme } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen21", profilEtudeFonctionLogarithme);
 
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -76,7 +81,7 @@ const LIBELLES_CONCAVITE: Record<string, string> = {
 };
 
 function nouvelleSession(): EtatSessionEtudeFonctionLogarithme {
-  return demarrerSessionEtudeFonctionLogarithme(REGLAGES_DEMO, genererExerciceEtudeFonctionLogarithme);
+  return demarrerSessionEtudeFonctionLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEtudeFonctionLogarithme));
 }
 
 /** Première session : l'exercice imprimé sur une feuille (`?code=XXXXXX`) s'il y en a un — MÊMES
@@ -169,7 +174,7 @@ export function App6gen21() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionEtudeFonctionLogarithme(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionEtudeFonctionLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

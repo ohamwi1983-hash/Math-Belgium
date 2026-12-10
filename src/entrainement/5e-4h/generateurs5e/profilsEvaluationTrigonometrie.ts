@@ -18,6 +18,7 @@ import type { ExerciceParametresSinusoide } from "../core5e/parametresSinusoide.
 import type { ExerciceParametresSinusoideGraphique } from "../core5e/parametresSinusoideGraphique.types";
 import type { ExerciceExtremumsSinusoide } from "../core5e/extremumsSinusoide.types";
 import type { ExerciceModelisationSinusoide } from "../core5e/modelisationSinusoide.types";
+import { phiRetenu } from "../ui5e/formatParametresSinusoideGraphique";
 
 interface RationnelLike {
   numerateur: number;
@@ -62,10 +63,12 @@ export function profilParametresSinusoide(e: ExerciceParametresSinusoide): Profi
   };
 }
 
-/** 5gen9 — mêmes paramètres, lus sur le graphique. */
+/** 5gen9 — mêmes paramètres, lus sur le graphique. « Sans déphasage » = le décalage horizontal LU
+ * (`phiRetenu` : φ + T/2 quand A < 0, celui de la réponse attendue) est nul — avant le 10/12/2026, le
+ * profil regardait φ seul : 58 % des instances marquées avaient Φ = T/2 ≠ 0 dans la réponse (audit). */
 export function profilParametresSinusoideGraphique(e: ExerciceParametresSinusoideGraphique): ProfilInstance {
   return {
-    casParticulier: cas([estNul(e.phi) && "sans-dephasage", e.b === 0 && "sans-decalage-vertical", amplitudeUn(e.A) && "amplitude-1"]),
+    casParticulier: cas([estNul(phiRetenu(e)) && "sans-dephasage", e.b === 0 && "sans-decalage-vertical", amplitudeUn(e.A) && "amplitude-1"]),
   };
 }
 

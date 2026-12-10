@@ -53,6 +53,11 @@ import { Katex } from "../5e-4h/components/Katex";
 import { correctionDetailleeSuiteArithmetique } from "./generateurs56/suitesArithmetiques/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilSuiteArithmetique } from "./generateurs56/profilsEvaluationSuites56";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen1", profilSuiteArithmetique);
 
 type PhaseChampSimple =
   | "trouverR"
@@ -188,7 +193,7 @@ const PHASES_CALCULATRICE_TERMES_MULTIPLES = new Set<PhaseSuiteArithmetique>(["t
 const PHASES_CALCULATRICE_POSER_EQUATION = new Set<PhaseSuiteArithmetique>(["poserEquationAlgebrique", "poserEquationRangN"]);
 
 function nouvelleSession(): EtatSessionSuiteArithmetique {
-  return demarrerSessionSuiteArithmetique(REGLAGES_DEMO, genererExerciceSuiteArithmetique);
+  return demarrerSessionSuiteArithmetique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceSuiteArithmetique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -309,7 +314,7 @@ export function App56gen1() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteArithmetique(REGLAGES_DEMO, () => construireAvecFamilleId(id as FamilleSuiteArithmetiqueId)));
+    setEtat(demarrerSessionSuiteArithmetique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as FamilleSuiteArithmetiqueId), id)));
   }
 
   const exercice = etat.exerciceCourant;

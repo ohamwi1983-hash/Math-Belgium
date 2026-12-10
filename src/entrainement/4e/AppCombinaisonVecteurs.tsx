@@ -20,6 +20,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { EnTeteExercice } from "./components/EnTeteExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCombinaisonVecteurs } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen22", profilCombinaisonVecteurs);
 
 const CONSIGNE_GENERALE = "Calcule les composantes de cette combinaison linéaire de vecteurs.";
 
@@ -31,7 +36,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionCombinaisonVecteurs {
-  return demarrerSessionCombinaisonVecteurs(REGLAGES_DEMO, genererExerciceCombinaisonVecteurs);
+  return demarrerSessionCombinaisonVecteurs(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceCombinaisonVecteurs));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -149,7 +154,7 @@ export function AppCombinaisonVecteurs() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionCombinaisonVecteurs(REGLAGES_DEMO, () => construireAvecVarianteId(id as VarianteCombinaisonVecteurs)));
+    setEtat(demarrerSessionCombinaisonVecteurs(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as VarianteCombinaisonVecteurs), id)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

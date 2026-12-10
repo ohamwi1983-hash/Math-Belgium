@@ -27,11 +27,16 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeParametresSinusoide, LETTRE_SINUSOIDE } from "./generateurs5e/parametresSinusoide/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilParametresSinusoide, PARAMETRES_SINUSOIDE } from "./generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen8", profilParametresSinusoide, PARAMETRES_SINUSOIDE);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionParametresSinusoide {
-  return demarrerSessionParametresSinusoide(REGLAGES_DEMO, genererExerciceParametresSinusoide);
+  return demarrerSessionParametresSinusoide(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceParametresSinusoide));
 }
 
 /** Première session : si l'URL porte un code d'exercice (QR code d'une feuille, `?code=`), rouvre
@@ -169,7 +174,7 @@ export function App5gen8() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionParametresSinusoide(REGLAGES_DEMO, () => construireAvecFormeId(id as FormeAffichageSinusoide)));
+    setEtat(demarrerSessionParametresSinusoide(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFormeId(id as FormeAffichageSinusoide), id)));
   }
 
   const exercice = etat.exerciceCourant;

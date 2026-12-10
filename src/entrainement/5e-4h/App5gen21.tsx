@@ -86,6 +86,11 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilAsymptoteOblique, PARAMETRES_ASYMPTOTE_OBLIQUE } from "./generateurs5e/profilsEvaluationLimites20-21";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen21", profilAsymptoteOblique, PARAMETRES_ASYMPTOTE_OBLIQUE);
 
 /**
  * 5gen21 — asymptote oblique (division euclidienne ou limites) et, depuis les lots B–D du 5e ch. 4,
@@ -106,7 +111,7 @@ function sessionPour(e: ExerciceGen21): Session {
 }
 
 function nouvelleSession(): Session {
-  return sessionPour(genererExerciceGen21Libre());
+  return sessionPour(tirerSansCasParticulier(CAS, genererExerciceGen21Libre));
 }
 
 /** `?code=` : même tirage que l'adaptateur (tirage libre d'avant les lots B–D, ou variante). */
@@ -265,7 +270,7 @@ export function App5gen21() {
         <p className="app-subtitle">Chapitre 4 — Limites et asymptotes</p>
         <ProgressionPuces segments={segments(enAttente ? enAttente.suivante : session, aideParPhase)} onSegmentClick={(index) => setFicheOuverteIndex(index)} />
       </header>
-      <SelecteurVarianteDev options={CATALOGUE_FAMILLES} onGenerer={(id) => reinitialiser(sessionPour(construireGen21AvecFamilleId(id)))} />
+      <SelecteurVarianteDev options={CATALOGUE_FAMILLES} onGenerer={(id) => reinitialiser(sessionPour(tirerSansCasParticulier(CAS, () => construireGen21AvecFamilleId(id), id)))} />
       <main className="card">
         <div className="card-body">
           <RecapitulatifPanel entrees={recapitulatif(session)} />

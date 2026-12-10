@@ -14,6 +14,11 @@ import { correctionDetailleeTransformationsGraphiques } from "./generateurs/tran
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, nombreTexte, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTransformationsGraphiques, PARAMETRES_PARABOLE } from "./generateurs/profilsEvaluation4eCh1";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen8", profilTransformationsGraphiques, PARAMETRES_PARABOLE);
 
 const CONSIGNE_GENERALE = "Étudie les transformations graphiques de cette parabole.";
 
@@ -25,7 +30,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionTransformationGraphique {
-  return demarrerSessionTransformationGraphique(REGLAGES_DEMO, genererExerciceTransformationGraphique);
+  return demarrerSessionTransformationGraphique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTransformationGraphique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son exercice est

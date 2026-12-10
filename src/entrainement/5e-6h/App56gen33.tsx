@@ -16,6 +16,11 @@ import { figureCercleRadians } from "./generateurs56/anglesRadians/ui/figureCerc
 import { CoqueTrig5e } from "../5e-4h/components5e/CoqueTrig5e";
 import { EtapeChampsTrig5e, EtapeChoixTrig5e, SaisieTrig } from "../5e-4h/components5e/EtapesTrig5e";
 import { RenduFragments } from "../4e/components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilAnglesRadians } from "./generateurs56/anglesRadians/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceAnglesRadians | ExercicePrincipale>("56gen33", (x) => (estPrincipale(x) ? { casParticulier: null } : profilAnglesRadians(x)));
 
 /**
  * 5gen51 — « Angles en radians sur le cercle » (5e, chapitre 2, section `parametres`, processus 1
@@ -164,6 +169,7 @@ export function App56gen33() {
       genererLibre={genererExercice56gen33Libre}
       genererVariante={variante56gen33}
       estNouvelle={estPrincipale}
+      casParticulier={CAS}
       genererLibreNouvelle={genererPrincipale}
       rendreAncienne={(p) => <App56gen33Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen33", titre: "Angles en radians sur le cercle", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_PRINCIPALE, largeurFigure: 300, figureToujoursVisible: true }}

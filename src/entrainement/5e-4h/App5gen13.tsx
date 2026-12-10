@@ -106,6 +106,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeModelisationSinusoide } from "./generateurs5e/modelisationSinusoide/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilModelisationSinusoide } from "./generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen13", profilModelisationSinusoide);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -235,7 +240,7 @@ function diagnostiquerListerIntervallesPhase(exercice: ExerciceModelisationSinus
 }
 
 function nouvelleSession(): EtatSessionModelisationSinusoide {
-  return demarrerSessionModelisationSinusoide(REGLAGES_DEMO, genererExerciceModelisationSinusoide);
+  return demarrerSessionModelisationSinusoide(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceModelisationSinusoide));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), le premier
@@ -354,7 +359,7 @@ export function App5gen13() {
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
     setAideUtiliseeParPhase({});
-    setEtat(demarrerSessionModelisationSinusoide(REGLAGES_DEMO, () => construireAvecTechniqueEtPhase2(technique, phase2Choix)));
+    setEtat(demarrerSessionModelisationSinusoide(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecTechniqueEtPhase2(technique, phase2Choix), technique)));
   }
 
   const exercice = etat.exerciceCourant;

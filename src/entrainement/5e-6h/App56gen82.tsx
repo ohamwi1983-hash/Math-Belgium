@@ -38,13 +38,18 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDefinitionDerivee } from "../5e-4h/generateurs5e/profilsEvaluationDerivees25-27";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen82", profilDefinitionDerivee);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDefinitionDerivee {
   // Tirage libre de l'appli : les familles de fin de catalogue (quadratique complète, racine) une
   // fois sur trois ; les `?code=` gardent le tirage de l'adaptateur.
-  return demarrerSessionDefinitionDerivee(REGLAGES_DEMO, genererExercice56gen82Libre);
+  return demarrerSessionDefinitionDerivee(REGLAGES_DEMO, sansCasParticulier(CAS, genererExercice56gen82Libre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -147,7 +152,7 @@ export function App56gen82() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionDefinitionDerivee(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+    setEtat(demarrerSessionDefinitionDerivee(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

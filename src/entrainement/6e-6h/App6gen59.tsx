@@ -10,6 +10,8 @@ import { FORMAT_6GEN59, figure6gen59 } from "./ui6e/formatEquationConiqueCaracte
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
 import { FigureLieux } from "./components6e/FigureLieux";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilEquationConiqueCaracteristiques } from "./generateurs6e/equationConiqueCaracteristiques/exportEvaluation";
 
 /**
  * `6gen59` — Équation d'une conique depuis ses caractéristiques (6e ch. 10, § 1–2, processus 2
@@ -23,6 +25,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceEquationConiqueCaracteristiques, Pha
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceEquationConiqueCaracteristiques,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen59", profilEquationConiqueCaracteristiques),
   definition: DEFINITION_6GEN59,
   attentes: attentesEquationConiqueCaracteristiques,
   recapSepare: true,

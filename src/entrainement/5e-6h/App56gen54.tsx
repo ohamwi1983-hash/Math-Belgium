@@ -1,7 +1,7 @@
 // Copie 5e (6h) de `5e-4h/App5gen3.tsx` (56gen54 ← 5gen3, chantier D1 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { AppMixte56 } from "./commun56/AppMixte56";
-import { CATALOGUE_NOUVEAU_54, DEFINITION_NOUVEAU_54, estNouveau54, genererNouveau54, varianteNouveau54 } from "./generateurs56/composerFonctions/mixte56";
+import { CATALOGUE_NOUVEAU_54, DEFINITION_NOUVEAU_54, estDpi, estNouveau54, genererNouveau54, varianteNouveau54 } from "./generateurs56/composerFonctions/mixte56";
 import type { ExerciceNouveau54, PhaseNouveau54 } from "./generateurs56/composerFonctions/mixte56";
 import { useState, type ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
@@ -60,6 +60,12 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieEnLatex, segmentsDepuisHistorique, type EcranClos } from "../4e/ui/historiqueProgression";
 import type { ReponseCondition } from "./generateurs56/composerFonctions/moteur/verificationComposerFonctions";
 import { rendreEcranNouveau54, texteSaisieNouveau54 } from "./generateurs56/composerFonctions/ecransNouveau54";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilComposerFonctions } from "../5e-4h/generateurs5e/profilsEvaluationFonctions3-4";
+import { profilDomaineParImage } from "./generateurs56/composerFonctions/domaineParImage/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceComposerFonctions | ExerciceNouveau54>("56gen54", (x) => (estNouveau54(x) ? estDpi(x) ? profilDomaineParImage(x) : { casParticulier: null } : profilComposerFonctions(x)));
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -374,6 +380,7 @@ export function App56gen54() {
       genererLibre={genererExercice56gen54Libre}
       genererVariante={variante56gen54}
       estNouvelle={estNouveau54}
+      casParticulier={CAS}
       genererLibreNouvelle={genererNouveau54}
       rendreAncienne={(p) => <App56gen54Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen54", titre: "Composer f et g", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_NOUVEAU_54 }}

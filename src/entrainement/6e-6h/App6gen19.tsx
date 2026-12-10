@@ -34,11 +34,16 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilHyperboliques } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen19", profilHyperboliques);
 
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionHyperboliques {
-  return demarrerSessionHyperboliques(REGLAGES_DEMO, genererExerciceHyperboliques);
+  return demarrerSessionHyperboliques(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceHyperboliques));
 }
 
 /** Première session : l'exercice imprimé sur une feuille (`?code=XXXXXX`) s'il y en a un — MÊMES
@@ -131,7 +136,7 @@ export function App6gen19() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionHyperboliques(REGLAGES_DEMO, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0])));
+    setEtat(demarrerSessionHyperboliques(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

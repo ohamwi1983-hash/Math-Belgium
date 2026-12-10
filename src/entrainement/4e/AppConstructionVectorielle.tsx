@@ -14,6 +14,11 @@ import { consigneConstructionVectorielle } from "./ui/formatConstructionVectorie
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, nombreTexte, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilConstructionVectorielle } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen23", profilConstructionVectorielle);
 
 const CONSIGNE_GENERALE = "Construis ce vecteur sur la figure.";
 
@@ -25,7 +30,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionConstructionVectorielle {
-  return demarrerSessionConstructionVectorielle(REGLAGES_DEMO, genererExerciceConstructionVectorielle);
+  return demarrerSessionConstructionVectorielle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceConstructionVectorielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la

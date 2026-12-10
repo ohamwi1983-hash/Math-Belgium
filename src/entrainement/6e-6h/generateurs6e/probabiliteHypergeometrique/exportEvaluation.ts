@@ -28,8 +28,6 @@ type E = ExerciceProbabiliteHypergeometrique;
 const t = (valeur: string): FragmentConsigne => ({ type: "texte", valeur });
 const l = (valeur: string): FragmentConsigne => ({ type: "latex", valeur });
 
-export const LIBELLE_CAS_PARTICULIER_6GEN47 = "Inclure un cas particulier (aucun succès ou que des succès)";
-
 function binom(n: number, k: number): number {
   let r = 1;
   for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1);
@@ -37,7 +35,9 @@ function binom(n: number, k: number): number {
 }
 
 export function profilProbabiliteHypergeometrique(e: E): ProfilInstance {
-  if (e.famille === "A") return { casParticulier: e.sousType === "exactement" ? null : e.sousType, calcul: "exacte" };
+  // « Aucun » / « tous » : l'objet des variantes A_aucun et A_tous (leur nom annonce le cas) — plus un cas
+  // particulier depuis le 10/12/2026.
+  if (e.famille === "A") return { casParticulier: null, calcul: "exacte" };
   if (e.famille === "C") return binom(e.principal.N, e.principal.n) > 2000 ? { casParticulier: null, calcul: "calculatrice" } : { casParticulier: null };
   return { casParticulier: null };
 }
@@ -122,5 +122,4 @@ export const adaptateurEvaluationProbabiliteHypergeometrique: AdaptateurFeuilleE
   bareme,
   criteres,
   profil: profilProbabiliteHypergeometrique,
-  libelleCasParticulier: LIBELLE_CAS_PARTICULIER_6GEN47,
 });

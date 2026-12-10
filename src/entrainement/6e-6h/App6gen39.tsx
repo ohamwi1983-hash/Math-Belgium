@@ -34,6 +34,11 @@ import { phasesPourExercice } from "./moteur6e/typesRacinesNiemes";
 import { avecFractionsNormalisees } from "./ui6e/papierComplexes";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilRacinesNiemes } from "./generateurs6e/profilsEvaluationComplexes37-39";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen39", profilRacinesNiemes);
 
 /**
  * `6gen39` — Racines n-ièmes d'un nombre complexe (chapitre 7, "Nombres complexes", après `6gen34`/
@@ -47,7 +52,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionRacinesNiemes {
-  return demarrerSessionRacinesNiemes(REGLAGES_DEMO, genererExerciceRacinesNiemes);
+  return demarrerSessionRacinesNiemes(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceRacinesNiemes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -134,7 +139,7 @@ export function App6gen39() {
     setHistorique([]);
     setAideUtiliseeFermees([]);
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionRacinesNiemes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteRacinesNiemes)));
+    setEtat(demarrerSessionRacinesNiemes(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteRacinesNiemes), id)));
   }
 
   const exercice = etat.exerciceCourant;

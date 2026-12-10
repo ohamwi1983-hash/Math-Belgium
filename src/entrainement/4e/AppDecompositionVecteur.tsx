@@ -52,6 +52,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { correctionDetailleeDecompositionVecteur } from "./generateurs/decompositionVecteur/corrigeDetaille";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDecompositionVecteur } from "./generateurs/decompositionVecteur/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen82", profilDecompositionVecteur);
 
 /**
  * gen82 — « Décomposer un vecteur selon deux directions » (4e, chapitre 6, section
@@ -69,7 +74,7 @@ import { correctionDetailleeDecompositionVecteur } from "./generateurs/decomposi
 
 function exerciceInitial(): ExerciceDecompositionVecteur {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDecompositionVecteur();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceDecompositionVecteur);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDecompositionVecteur, construireAvecVariante);
 }
 
@@ -141,7 +146,7 @@ export function AppDecompositionVecteur() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDecompositionVecteur());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceDecompositionVecteur));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -314,7 +319,7 @@ export function AppDecompositionVecteur() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Décomposer un vecteur selon deux directions</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -53,6 +53,11 @@ import {
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilValeurExacte } from "./generateurs/valeurExacte/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen76", profilValeurExacte);
 
 /**
  * gen76 — « Valeur exacte sans calculatrice » (4e, chapitre 5, section « associes », processus 2
@@ -66,7 +71,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceValeurExacte {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceValeurExacte();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceValeurExacte);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceValeurExacte, construireAvecVariante);
 }
 
@@ -187,7 +192,7 @@ export function AppValeurExacte() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceValeurExacte());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceValeurExacte));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -326,7 +331,7 @@ export function AppValeurExacte() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Valeur exacte sans calculatrice</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique et triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

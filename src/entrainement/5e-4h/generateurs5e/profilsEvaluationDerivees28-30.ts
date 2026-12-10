@@ -44,7 +44,7 @@ export const LIBELLE_CAS_TANGENTES = "Inclure un cas particulier (point d'abscis
 /** Option « f′ donnée / à calculer » (lot C, question 3) : case cochée (défaut) = dérivée à calculer ;
  * décochée = f′ donnée dans l'énoncé. Marqueur d'absence : `derivee-donnee`. Sans objet pour la double
  * tangence (`parametresNonApplicables`). */
-export const PARAMETRES_TANGENTES = [{ id: "derivee-donnee", label: "Dérivée f′ à calculer (décoché : f′ donnée dans l'énoncé)" }];
+export const PARAMETRES_TANGENTES = [{ id: "derivee-donnee", label: "Dérivée f′ à calculer (décoché : f′ donnée dans l'énoncé)", variete: true }];
 
 export function profilTangente(e: ExerciceTangente): ProfilInstance {
   const derivee = e.variante !== "doubleTangence" && !!e.deriveeDonnee && "derivee-donnee";
@@ -69,7 +69,7 @@ export function profilTangente(e: ExerciceTangente): ProfilInstance {
 
 /** Option « f′ et f″ données / à calculer » (lot C, question 3) : case cochée (défaut) = dérivées
  * données ; décochée = à calculer. Marqueur d'absence : `derivees-a-calculer`. */
-export const PARAMETRES_ETUDE_LOCALE = [{ id: "derivees-a-calculer", label: "Dérivées f′ (et f″) données (décoché : à calculer)" }];
+export const PARAMETRES_ETUDE_LOCALE = [{ id: "derivees-a-calculer", label: "Dérivées f′ (et f″) données (décoché : à calculer)", variete: true }];
 
 export function profilEtudeLocale(e: ExerciceEtudeLocale): ProfilInstance {
   // Lot D : racines simples ou double (= extremums ou non) est le VERDICT (groupes à verdict) — hors

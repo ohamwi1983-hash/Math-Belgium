@@ -31,6 +31,11 @@ import { correctionDetailleeParametresLog } from "./generateurs6e/determinerPara
 import { SEQUENCE_PHASES as SEQUENCE_PHASES_CORRIGE } from "./moteur6e/typesDeterminerParametresLogarithme";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDeterminerParametresLogarithme, PARAMETRES_LOG } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen18", profilDeterminerParametresLogarithme, PARAMETRES_LOG);
 
 /**
  * `6gen18` — Paramètres depuis des conditions graphiques : f(x) = a + b·ln(x), a et b lus sur un
@@ -53,7 +58,7 @@ const DIAGNOSTIQUEURS: Record<PhaseDeterminerParametresLogarithme, (exercice: Ex
 };
 
 function nouvelleSession(): EtatSessionDeterminerParametresLogarithme {
-  return demarrerSessionDeterminerParametresLogarithme(REGLAGES_DEMO, genererExerciceDeterminerParametresLogarithme);
+  return demarrerSessionDeterminerParametresLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceDeterminerParametresLogarithme));
 }
 
 /** Tirage de l'instance imprimée sur une feuille (code `?code=XXXXXX`) — MÊMES fonctions de
@@ -135,7 +140,7 @@ export function App6gen18() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionDeterminerParametresLogarithme(REGLAGES_DEMO, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0])));
+    setEtat(demarrerSessionDeterminerParametresLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0]), id)));
   }
 
   // Hook DEV-ONLY (jamais en dehors de import.meta.env.DEV/?dev=1) : expose l'exercice tiré pour la

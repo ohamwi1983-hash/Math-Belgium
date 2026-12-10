@@ -38,8 +38,9 @@ const base = adaptateurEcrans56<E, PhaseIC>({
   ],
   reponsesAcceptees: () => [[tx("Toute écriture équivalente des bornes (k entier) ; inégalités écrites à la place des intervalles.")]],
   criteres: (e) => ({ methode: 1, piege: e.variante === "special" ? 1 : 0, nombres: e.exact ? 0 : 1, sansCharge: true }),
-  profil: (e) => ({ casParticulier: e.variante === "special" ? "cas-direct" : null, forme: e.fn === "tan" ? "tan" : "sinCos", ...(e.exact ? {} : { calcul: "calculatrice" as const }) }),
-  libelleCasParticulier: "Inéquation toujours vraie, impossible ou réduite à un point",
+  // La variante « special » (« Toujours vraie, impossible ou un seul point ») porte le cas dans son NOM :
+  // plus un cas particulier depuis le 10/12/2026 (« cas particulier facultatif partout »).
+  profil: (e) => ({ casParticulier: null, forme: e.fn === "tan" ? "tan" : "sinCos", ...(e.exact ? {} : { calcul: "calculatrice" as const }) }),
 });
 
 /** Cas particulier : un, deux ou trois écrans selon la nature (toujours vraie, impossible, un seul point) — le niveau et la

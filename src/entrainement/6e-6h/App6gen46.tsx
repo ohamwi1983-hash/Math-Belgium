@@ -10,6 +10,8 @@ import { DEFINITION_6GEN46, attentesDenombrementCombinatoirePur } from "./moteur
 import { FORMAT_6GEN46 } from "./ui6e/formatDenombrementCombinatoirePur";
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDenombrementCombinatoirePur } from "./generateurs6e/denombrementCombinatoirePur/exportEvaluation";
 
 /**
  * `6gen46` — Dénombrement combinatoire pur : problèmes (6e ch. 7, § 4, processus 3 TRANSFÉRER).
@@ -22,6 +24,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceDenombrementCombinatoirePur, PhaseDe
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceDenombrementCombinatoirePur,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteDenombrementCombinatoirePur),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen46", profilDenombrementCombinatoirePur),
   definition: DEFINITION_6GEN46,
   attentes: attentesDenombrementCombinatoirePur,
   format: FORMAT_6GEN46,

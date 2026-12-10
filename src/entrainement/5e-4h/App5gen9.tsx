@@ -25,11 +25,16 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeParametresSinusoideGraphique } from "./generateurs5e/parametresSinusoideGraphique/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilParametresSinusoideGraphique, PARAMETRES_SINUSOIDE_GRAPHIQUE } from "./generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen9", profilParametresSinusoideGraphique, PARAMETRES_SINUSOIDE_GRAPHIQUE);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionParametresSinusoideGraphique {
-  return demarrerSessionParametresSinusoideGraphique(REGLAGES_DEMO, genererExerciceParametresSinusoideGraphique);
+  return demarrerSessionParametresSinusoideGraphique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceParametresSinusoideGraphique));
 }
 
 /** État tenu en attente dès qu'un écran se termine — l'état de session calculé par le moteur n'est

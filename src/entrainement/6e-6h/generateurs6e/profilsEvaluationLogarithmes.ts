@@ -43,16 +43,16 @@ const estEntier = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
 // 6gen14 — équations exponentielles et logarithmiques
 // ---------------------------------------------------------------------------------------------
 
-export const LIBELLE_CAS_EQUATIONS_EXP_LOG = "Inclure un cas particulier (second membre égal à 1, log égal à 0 ou 1, aucune solution)";
+export const LIBELLE_CAS_EQUATIONS_EXP_LOG = "Inclure un cas particulier (second membre égal à 1, log égal à 0 ou 1)";
 
 /**
  * - A `base^(mx+n) = C` : C puissance reconnaissable de la base → exacte (sans calculatrice), sinon
  *   calculatrice ; C = 1 (exposant 0) est un cas particulier.
  * - B (deux bases) : x entier → exacte, sinon calculatrice (≈ 95 %).
- * - C (substitution t) : aucune valeur de t positive → « aucune solution » (cas particulier) ; x
- *   tous entiers → exacte, sinon calculatrice.
+ * - C (substitution t) : aucune valeur de t positive → « aucune solution », un VERDICT (plus un cas
+ *   particulier depuis le 10/12/2026) ; x tous entiers → exacte, sinon calculatrice.
  * - D `log_a(x) = k` : k = 0 ou 1 (x = 1 ou x = a) est un cas particulier ; toujours exacte.
- * - E (combiner des logs) : les deux racines rejetées → « aucune solution » ; toujours exacte.
+ * - E (combiner des logs) : les deux racines rejetées → « aucune solution », un verdict ; toujours exacte.
  * - G : variante entière « toujours vrai / toujours faux » (choix du professeur).
  */
 export function profilEquationsExpLog(e: ExerciceEquationsExpLog): ProfilInstance {
@@ -62,12 +62,12 @@ export function profilEquationsExpLog(e: ExerciceEquationsExpLog): ProfilInstanc
     case "B":
       return { casParticulier: null, calcul: estEntier(e.x) ? "exacte" : "calculatrice" };
     case "C":
-      if (e.tValides.length === 0) return { casParticulier: "aucune-solution" };
+      if (e.tValides.length === 0) return { casParticulier: null };
       return { casParticulier: null, calcul: e.xValides.every(estEntier) ? "exacte" : "calculatrice" };
     case "D":
       return { casParticulier: e.k === 0 || e.k === 1 ? "log-egal-0-ou-1" : null };
     case "E":
-      return { casParticulier: e.solutionsFinales.length === 0 ? "aucune-solution" : null };
+      return { casParticulier: null };
     default:
       return { casParticulier: null };
   }
@@ -77,14 +77,14 @@ export function profilEquationsExpLog(e: ExerciceEquationsExpLog): ProfilInstanc
 // 6gen15 — inéquations logarithmiques (valeurs toujours exactes : `calcul` sans objet)
 // ---------------------------------------------------------------------------------------------
 
-export const LIBELLE_CAS_INEQUATIONS_LOG = "Inclure un cas particulier (second membre nul, trinôme en y sans terme constant ou sans terme en y, condition d'existence impossible)";
+export const LIBELLE_CAS_INEQUATIONS_LOG = "Inclure un cas particulier (second membre nul, trinôme en y sans terme constant ou sans terme en y)";
 
 /**
  * - A `log_b(mx+n) ⋚ k` : k = 0 (l'argument se compare directement à 1) est un cas particulier.
  * - D (trinôme en y = log x) : C = 0 (une racine nulle, factorisation immédiate) et B = 0 (y² isolé
  *   directement) sont des cas particuliers — sinon il faut résoudre le second degré.
- * - E : condition d'existence incompatible → l'exercice s'arrête à la reconnaissance (cas
- *   particulier, ≈ 50 % des tirages).
+ * - E : condition d'existence incompatible (≈ 50 % des tirages) → un VERDICT et l'objet de la variante
+ *   (« domaine vide par construction ») : plus un cas particulier depuis le 10/12/2026.
  */
 export function profilInequationsLogarithmiques(e: ExerciceInequationLogarithmique): ProfilInstance {
   switch (e.famille) {
@@ -93,7 +93,7 @@ export function profilInequationsLogarithmiques(e: ExerciceInequationLogarithmiq
     case "D":
       return { casParticulier: cas([e.C === 0 && "racine-nulle", e.B === 0 && "sans-terme-en-y"]) };
     case "E":
-      return { casParticulier: e.ceCompatible ? null : "ce-incompatible" };
+      return { casParticulier: null };
     default:
       return { casParticulier: null };
   }

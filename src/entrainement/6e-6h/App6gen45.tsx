@@ -10,6 +10,8 @@ import { DEFINITION_6GEN45, attentesBinomeNewton } from "./moteur6e/verification
 import { FORMAT_6GEN45 } from "./ui6e/formatBinomeNewton";
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilBinomeNewton } from "./generateurs6e/binomeNewton/exportEvaluation";
 
 /**
  * `6gen45` — Binôme de Newton (6e ch. 7, § 3, processus 2 APPLIQUER).
@@ -22,6 +24,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceBinomeNewton, PhaseBinomeNewton> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceBinomeNewton,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteBinomeNewton),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen45", profilBinomeNewton),
   definition: DEFINITION_6GEN45,
   attentes: attentesBinomeNewton,
   format: FORMAT_6GEN45,

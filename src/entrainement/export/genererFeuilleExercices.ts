@@ -1,6 +1,7 @@
 import { Document, type FileChild, HeadingLevel, PageBreak, Packer, Paragraph, TextRun } from "docx";
 import { fragmentsVersRunsDocx } from "./fragmentsDocx";
 import { construireTableauRempli, construireTableauVide } from "./tableauxDocx";
+import type { ParametreAuChoix } from "./casParticulierFacultatif";
 
 /**
  * Contrat texte+LaTeX partagé par tout le pipeline d'export (ce fichier, `fragmentsDocx.ts`,
@@ -285,7 +286,10 @@ export interface AdaptateurFeuilleExercices<T> {
    * professeur coche « inclure un cas particulier » pour la ligne. `calcul` : `'exacte'` = valeurs
    * remarquables, faisable sans calculatrice ; `'calculatrice'` = exige la calculatrice ; absent =
    * sans objet. Calculatrice interdite → jamais `'calculatrice'` ; autorisée → jamais `'exacte'`.
-   * Les générateurs d'apprentissage (écran) ne sont PAS concernés : ils gardent toute leur variété. */
+   * Depuis le 10/12/2026 (« cas particulier facultatif partout »), la même règle vaut pour la feuille
+   * d'exercices et le générateur en ligne (tirage neuf, `export/casParticulierFacultatif.ts`) : un cas
+   * particulier n'y sort plus par défaut. Un VERDICT (issue à décider) n'est jamais un cas particulier,
+   * ni le cas qu'annonce le nom d'une variante. */
   profilInstance?: (instance: T) => ProfilInstance;
   /** Libellé de la case du panneau, ex. « Inclure un cas particulier (sans déphasage ou sans
    * décalage vertical) ». Requis dès que `profilInstance` peut renvoyer un cas particulier. */
@@ -294,8 +298,11 @@ export interface AdaptateurFeuilleExercices<T> {
    * ex. amplitude ≠ 1, décalage vertical, déphasage, pulsation ≠ 1. `id` = identifiant que
    * `profilInstance` met dans `casParticulier` quand ce paramètre est ABSENT (neutre) ; une case
    * décochée impose son absence dans toutes les instances de la ligne et toutes les séries. Remplace
-   * la case « inclure un cas particulier » pour ce générateur. */
-  parametresAuChoix?: { id: string; label: string }[];
+   * la case « inclure un cas particulier » pour ce générateur. Hors évaluation (feuille d'exercices,
+   * générateur en ligne), l'absence d'un paramètre est un CAS PARTICULIER FACULTATIF (jamais tiré par
+   * défaut, `export/casParticulierFacultatif.ts`), sauf s'il est marqué `variete: true` (choix de
+   * difficulté : racines irrationnelles, a entier… — tiré librement). */
+  parametresAuChoix?: ParametreAuChoix[];
   /** `true` : TOUTES les instances exigent une calculatrice (aires dans le cercle, modélisation en
    * contexte…) ; liste d'ids de variantes : seulement CES variantes (5gen23 : club, population) — la
    * page de conception avertit le professeur s'il choisit « calculatrice interdite ». */

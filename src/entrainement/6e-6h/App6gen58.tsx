@@ -11,6 +11,8 @@ import { FORMAT_6GEN58, figure6gen58 } from "./ui6e/formatIdentificationConiques
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
 import { FigureLieux } from "./components6e/FigureLieux";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilIdentificationConiques } from "./generateurs6e/identificationConiques/exportEvaluation";
 
 /**
  * `6gen58` — Identifier une conique et ses éléments (6e ch. 10, § 1–2, processus 2 APPLIQUER ; audit du
@@ -27,6 +29,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceIdentificationConiques, PhaseIdentif
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceIdentificationConiques,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen58", profilIdentificationConiques),
   definition: DEFINITION_6GEN58,
   attentes: attentesIdentificationConiques,
   recapSepare: true,

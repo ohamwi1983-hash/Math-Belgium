@@ -22,6 +22,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTiragesArbres, lettreEcranTiragesArbres } from "./generateurs6e/tiragesArbres/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTiragesArbres } from "./generateurs6e/profilsEvaluationTiragesArbres";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen31", profilTiragesArbres);
 
 /**
  * `6gen31` — Tirages et arbres (chapitre 6 de 6e, « Les probabilités »). Un seul dispatch piloté par
@@ -34,7 +39,7 @@ import { correctionDetailleeTiragesArbres, lettreEcranTiragesArbres } from "./ge
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionTiragesArbres {
-  return demarrerSessionTiragesArbres(REGLAGES_DEMO, genererExerciceTiragesArbres);
+  return demarrerSessionTiragesArbres(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceTiragesArbres));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -119,7 +124,7 @@ export function App6gen31() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionTiragesArbres(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteTiragesArbres)));
+    setEtat(demarrerSessionTiragesArbres(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteTiragesArbres), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -15,6 +15,7 @@ import { ProgressionPuces } from "../../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { tirerSansCasParticulier, type CasParticulierFacultatif } from "../../export/casParticulierFacultatif";
 
 export interface ConfigAppCombinatoire<E, P extends string> {
   id: string;
@@ -23,6 +24,10 @@ export interface ConfigAppCombinatoire<E, P extends string> {
   catalogue: { id: string; label: string; retiree?: boolean }[];
   genererLibre: () => E;
   genererVariante: (id: string) => E;
+  /** « Cas particulier facultatif partout » (10/12/2026) : profil de l'adaptateur — les tirages NEUFS (premier
+   * exercice sans `?code=`, « Nouvel exercice », variante choisie) ne sortent pas de cas particulier ; un
+   * `?code=` rejoue sa graine telle quelle. Absent : tirages d'avant. */
+  casParticulier?: CasParticulierFacultatif<E>;
   definition: DefinitionSession<E, P>;
   attentes: (e: E, p: P) => Attente[];
   format: FormatCombinatoire<E, P>;
@@ -65,7 +70,7 @@ export function AppCombinatoire<E, P extends string>({ config }: { config: Confi
   const { definition: def, format: fmt } = config;
   const [etat, setEtat] = useState<EtatSession<E, P>>(() => {
     const code = lireCodeDepuisUrl();
-    const exercice = code ? genererAvecCode(code, config.catalogue, config.genererLibre, config.genererVariante) : config.genererLibre();
+    const exercice = code ? genererAvecCode(code, config.catalogue, config.genererLibre, config.genererVariante) : tirerSansCasParticulier(config.casParticulier, config.genererLibre);
     return demarrerSession(def, exercice);
   });
   const [enAttente, setEnAttente] = useState<Transition<E, P> | null>(null);
@@ -130,7 +135,7 @@ export function AppCombinatoire<E, P extends string>({ config }: { config: Confi
 
   function passer() {
     if (!enAttente) return;
-    if (enAttente.suivant.terminee) nouvelExercice(config.genererLibre());
+    if (enAttente.suivant.terminee) nouvelExercice(tirerSansCasParticulier(config.casParticulier, config.genererLibre));
     else {
       setEtat(enAttente.suivant);
       setEnAttente(null);
@@ -195,7 +200,7 @@ export function AppCombinatoire<E, P extends string>({ config }: { config: Confi
         <p className="app-eyebrow">6e — Entraînement</p>
         <h1 className="app-title">{config.titre}</h1>
         <p className="app-subtitle">{config.sousTitre ?? "Chapitre 7 — Analyse combinatoire"}</p>
-        <SelecteurVarianteDev options={config.catalogue.filter((v) => !v.retiree)} onGenerer={(id) => nouvelExercice(config.genererVariante(id))} />
+        <SelecteurVarianteDev options={config.catalogue.filter((v) => !v.retiree)} onGenerer={(id) => nouvelExercice(tirerSansCasParticulier(config.casParticulier, () => config.genererVariante(id), id))} />
         <ProgressionPuces segments={segments} onSegmentClick={(i) => setFiche(i)} />
       </header>
       <main className="card">

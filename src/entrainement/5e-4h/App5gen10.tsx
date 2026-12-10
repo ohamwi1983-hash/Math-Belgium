@@ -125,11 +125,16 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeEquationTrig } from "./generateurs5e/equationsTrigonometriques/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationTrig } from "./generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen10", profilEquationTrig);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEquationTrigonometrique {
-  return demarrerSessionEquationTrig(REGLAGES_DEMO, genererExerciceEquationTrigonometrique);
+  return demarrerSessionEquationTrig(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationTrigonometrique));
 }
 
 /** Première session : si l'URL porte un code d'exercice (QR code d'une feuille, `?code=`), rouvre
@@ -372,7 +377,7 @@ export function App5gen10() {
           setHistorique([]);
           setAideUtiliseeParPhase({});
           setNumeroSession((n) => n + 1);
-          setEtat(demarrerSessionEquationTrig(REGLAGES_DEMO, GENERATEURS_FAMILLE[id]));
+          setEtat(demarrerSessionEquationTrig(REGLAGES_DEMO, sansCasParticulier(CAS, GENERATEURS_FAMILLE[id], id)));
         }}
       />
       <main className="card">

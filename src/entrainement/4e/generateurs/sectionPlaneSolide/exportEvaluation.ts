@@ -12,7 +12,7 @@ import {
 } from "../../ui/formatSectionPlaneSolide";
 import { construireSvgSectionPlaneSolide, nomPointAuxiliaire, ordreCycliqueDepuisP, ordreLabelsDepuisExercice } from "./figure";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceSectionPlaneSolide } from "./index";
-import { LIBELLE_CAS_SECTION_PLANE_SOLIDE, profilSectionPlaneSolide } from "../profilsEvaluation4eCh8";
+import { profilSectionPlaneSolide } from "../profilsEvaluation4eCh8";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceSectionPlaneSolide>` pour gen40 ("Section plane
@@ -393,7 +393,6 @@ export const adaptateurEvaluationSectionPlaneSolide: AdaptateurFeuilleExercices<
   bareme: baremeSectionPlaneSolide,
   enoncePapier: enoncePapierSectionPlaneSolide,
   profilInstance: profilSectionPlaneSolide,
-  libelleCasParticulier: LIBELLE_CAS_SECTION_PLANE_SOLIDE,
   // PAS regroupable — `enteteHtml` (le solide en perspective cavalière) est utilisé, ce qui
   // disqualifie `regroupable` à lui seul, quelle que soit la consigne (voir le commentaire de tête).
 };

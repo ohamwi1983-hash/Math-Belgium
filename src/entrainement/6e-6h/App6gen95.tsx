@@ -41,6 +41,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeLirePlacer } from "./generateurs6e/lirePlacerPlanComplexe/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLirePlacer } from "./generateurs6e/lirePlacerPlanComplexe/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen95", profilLirePlacer);
 
 /**
  * `6gen95` — « Lire et placer dans le plan complexe » (6e, chapitre 5, section « Affixes et racines
@@ -53,7 +58,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLirePlacer {
-  return demarrerSessionLirePlacer(REGLAGES_DEMO, genererExerciceLirePlacer);
+  return demarrerSessionLirePlacer(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLirePlacer));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -160,7 +165,7 @@ export function App6gen95() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionLirePlacer(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    reinitialiser(demarrerSessionLirePlacer(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

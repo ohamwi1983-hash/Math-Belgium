@@ -33,6 +33,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDistanceDroite } from "./generateurs/profilsEvaluation4eCh7Droites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen47", profilDistanceDroite);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -42,7 +47,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionDistanceDroite {
-  return demarrerSessionDistanceDroite(REGLAGES_DEMO, genererExerciceDistanceDroite);
+  return demarrerSessionDistanceDroite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceDistanceDroite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -185,7 +190,7 @@ export function AppDistanceDroite() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionDistanceDroite(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteDistanceDroite)));
+    setEtat(demarrerSessionDistanceDroite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteDistanceDroite), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

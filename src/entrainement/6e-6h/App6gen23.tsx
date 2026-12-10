@@ -20,6 +20,11 @@ import { correctionDetailleeCalculPrimitives } from "./generateurs6e/calculPrimi
 import { phasesPourExercice as phasesCorrige23 } from "./moteur6e/typesCalculPrimitives";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCalculPrimitives } from "./generateurs6e/calculPrimitives/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen23", profilCalculPrimitives);
 
 /**
  * `6gen23` — Calcul de primitives (chapitre 4, "Intégrales et primitives"). Contrairement aux
@@ -35,7 +40,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionCalculPrimitives {
-  return demarrerSessionCalculPrimitives(REGLAGES_DEMO, genererExerciceCalculPrimitives);
+  return demarrerSessionCalculPrimitives(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceCalculPrimitives));
 }
 
 /** Premier exercice : celui du QR code d'une feuille (`?code=`), tiré avec les MÊMES fonctions que
@@ -123,7 +128,7 @@ export function App6gen23() {
     setNumeroExercice((k) => k + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionCalculPrimitives(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteCalculPrimitives)));
+    setEtat(demarrerSessionCalculPrimitives(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteCalculPrimitives), id)));
   }
 
   const exercice = etat.exerciceCourant;

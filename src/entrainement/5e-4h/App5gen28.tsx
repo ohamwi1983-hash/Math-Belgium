@@ -26,6 +26,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeTangente, lettreEtapeTangente } from "./generateurs5e/tangentes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilTangente, PARAMETRES_TANGENTES } from "./generateurs5e/profilsEvaluationDerivees28-30";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen28", profilTangente, PARAMETRES_TANGENTES);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -38,7 +43,7 @@ function avecMode(e: ExerciceTangente, mode: ModeDerivee): ExerciceTangente {
 }
 
 function nouvelleSession(mode: ModeDerivee): EtatSessionTangente {
-  return demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(genererExerciceTangenteLibre(), mode));
+  return demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, genererExerciceTangenteLibre), mode));
 }
 
 function sessionInitiale(): EtatSessionTangente {
@@ -136,7 +141,7 @@ export function App5gen28() {
   }
 
   function forcerVariante(id: string) {
-    repartir(demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(construireAvecVarianteId(id), mode)));
+    repartir(demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id), mode)));
   }
 
   function changerMode(m: ModeDerivee) {

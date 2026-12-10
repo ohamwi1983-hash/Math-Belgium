@@ -30,6 +30,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeEquationCercleDeveloppee } from "./generateurs/equationCercleDeveloppee/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationCercleDeveloppee, PARAMETRES_CERCLE_DEVELOPPE } from "./generateurs/profilsEvaluation4eCh7Coniques";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen50", profilEquationCercleDeveloppee, PARAMETRES_CERCLE_DEVELOPPE);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -39,7 +44,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionEquationCercleDeveloppee {
-  return demarrerSessionEquationCercleDeveloppee(REGLAGES_DEMO, genererExerciceEquationCercleDeveloppeeLibre);
+  return demarrerSessionEquationCercleDeveloppee(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationCercleDeveloppeeLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -147,7 +152,7 @@ export function AppEquationCercleDeveloppee() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionEquationCercleDeveloppee(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteEquationCercleDeveloppee)));
+    setEtat(demarrerSessionEquationCercleDeveloppee(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteEquationCercleDeveloppee), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

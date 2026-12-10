@@ -15,4 +15,8 @@ export const adaptateurEvaluation56gen39: AdaptateurFeuilleExercices<ExerciceMod
   genererInstance: genererExercice56gen39Libre,
   catalogueVariantes: CATALOGUE_56GEN39,
   genererInstanceAvecVariante: variante56gen39,
+  // Aucune variante de 56gen39 n'a de 2e partie (B1, B3 sans phase 2 ; B2, « donnée », roue foraine du
+  // socle) : le cas particulier de 5gen13 (2e partie sans solution, inéquation toujours vraie / fausse)
+  // n'y est jamais tiré — plus de case sans effet (audit « exercices bidons », 10/12/2026).
+  libelleCasParticulier: undefined,
 };

@@ -56,6 +56,11 @@ import { nombreFrTypo } from "./ui/nombreFr";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { PointPolygone, ReponseMediane, ReponseMinMaxMode, ReponseQ1, ReponseQ3, ReponseSynthese } from "./moteur/verificationMediane";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilMediane } from "./generateurs/profilsEvaluationStatistique";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen33", profilMediane);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -65,7 +70,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionMediane {
-  return demarrerSessionMediane(REGLAGES_DEMO, genererExerciceMediane);
+  return demarrerSessionMediane(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceMediane));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -256,7 +261,7 @@ export function AppMediane() {
     setEnAttente(null);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionMediane(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteMediane)));
+    setEtat(demarrerSessionMediane(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteMediane), varianteId)));
   }
 
   function reponseAttenduePhase(phase: PhaseMediane): ReactNode {

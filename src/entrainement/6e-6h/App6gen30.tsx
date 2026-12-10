@@ -24,6 +24,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeProbabilitesEnsembles, lettreEcranProbabilitesEnsembles } from "./generateurs6e/probabilitesEnsembles/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilProbabilitesEnsembles } from "./generateurs6e/profilsEvaluationProbabilitesEnsembles";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen30", profilProbabilitesEnsembles);
 
 /**
  * `6gen30` — Probabilités et ensembles (chapitre 8, "Probabilités", PREMIER générateur de ce
@@ -36,7 +41,7 @@ const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 
 
 function nouvelleSession(): EtatSessionProbabilitesEnsembles {
   // Tirage libre de l'appli : famille C (Venn à trois ensembles) une fois sur quatre.
-  return demarrerSessionProbabilitesEnsembles(REGLAGES_DEMO, genererExerciceProbabilitesEnsemblesLibre);
+  return demarrerSessionProbabilitesEnsembles(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceProbabilitesEnsemblesLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -128,7 +133,7 @@ export function App6gen30() {
     setGeneration((g) => g + 1);
     setHistorique([]);
     setAideParPhase({});
-    setEtat(demarrerSessionProbabilitesEnsembles(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteProbabilitesEnsembles)));
+    setEtat(demarrerSessionProbabilitesEnsembles(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteProbabilitesEnsembles), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -10,6 +10,8 @@ import { DEFINITION_6GEN44, attentesDenombrementCombine } from "./moteur6e/verif
 import { FORMAT_6GEN44 } from "./ui6e/formatDenombrementCombine";
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDenombrementCombine } from "./generateurs6e/denombrementCombine/exportEvaluation";
 
 /**
  * `6gen44` — Dénombrement combiné et sélections contraintes (6e ch. 7, § 2, processus 2 APPLIQUER).
@@ -22,6 +24,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceDenombrementCombine, PhaseDenombreme
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceDenombrementCombine,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteDenombrementCombine),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen44", profilDenombrementCombine),
   definition: DEFINITION_6GEN44,
   attentes: attentesDenombrementCombine,
   format: FORMAT_6GEN44,

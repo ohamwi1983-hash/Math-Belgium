@@ -34,6 +34,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { correctionDetailleeValeursRemarquables, lettreEcranValeursRemarquables } from "./generateurs/valeursRemarquables/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilValeursRemarquables } from "./generateurs/profilsEvaluation4eCh5";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen15", profilValeursRemarquables);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -43,7 +48,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionValeursRemarquables {
-  return demarrerSessionValeursRemarquables(REGLAGES_DEMO, genererExerciceValeursRemarquables);
+  return demarrerSessionValeursRemarquables(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceValeursRemarquables));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -173,7 +178,7 @@ export function AppValeursRemarquables() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionValeursRemarquables(REGLAGES_DEMO, () => construireAvecVarianteId(Number(varianteId) as AngleRemarquable)));
+    setEtat(demarrerSessionValeursRemarquables(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(Number(varianteId) as AngleRemarquable), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

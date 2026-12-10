@@ -40,6 +40,11 @@ import { EtapePlanAuxiliaire, EtapePointPercee, EtapePointsCommunsPercee, Figure
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilPercee } from "./generateurs/perceePlanAuxiliaire/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen102", profilPercee);
 
 /**
  * gen102 — « Point de percée par plan auxiliaire » (4e, chapitre 8 « Géométrie dans l'espace »,
@@ -56,7 +61,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExercicePercee {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExercicePercee();
+  if (!code) return tirerSansCasParticulier(CAS, genererExercicePercee);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePercee, construireAvecVariante);
 }
 
@@ -128,7 +133,7 @@ export function AppPointPercee() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExercicePercee());
+      recommencer(tirerSansCasParticulier(CAS, genererExercicePercee));
       return;
     }
     setEcran((n) => n + 1);
@@ -270,7 +275,7 @@ export function AppPointPercee() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Point de percée par plan auxiliaire</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -54,11 +54,16 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieEnLatex, segmentsDepuisHistorique, type EcranClos } from "../4e/ui/historiqueProgression";
 import type { ReponseCondition } from "./moteur5e/verificationComposerFonctions";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilComposerFonctions } from "./generateurs5e/profilsEvaluationFonctions3-4";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen3", profilComposerFonctions);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComposerFonctions {
-  return demarrerSessionComposerFonctions(REGLAGES_DEMO, genererExerciceComposerFonctions);
+  return demarrerSessionComposerFonctions(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceComposerFonctions));
 }
 
 /** `?code=` (QR code des feuilles) : rouvre EXACTEMENT l'instance imprimée — même catalogue et mêmes
@@ -200,7 +205,7 @@ export function App5gen3() {
     viderHistorique();
     const [comboId, sensId] = id.split("::") as [string, SensComposition];
     setGeneration((n) => n + 1);
-    setEtat(demarrerSessionComposerFonctions(REGLAGES_DEMO, () => construireAvecCombos(comboId, sensId)));
+    setEtat(demarrerSessionComposerFonctions(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecCombos(comboId, sensId), comboId)));
   }
 
   const exercice = etat.exerciceCourant;

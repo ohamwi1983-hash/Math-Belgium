@@ -23,6 +23,11 @@ import { EnTeteExercice } from "./components/EnTeteExercice";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, nombreTexte, saisieTexte, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilHistogramme } from "./generateurs/profilsEvaluationStatistique";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen31", profilHistogramme);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -32,7 +37,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionHistogramme {
-  return demarrerSessionHistogramme(REGLAGES_DEMO, genererExerciceHistogramme);
+  return demarrerSessionHistogramme(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceHistogramme));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -108,7 +113,7 @@ export function AppHistogramme() {
     setEnAttente(null);
     viderHistorique();
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionHistogramme(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteHistogramme)));
+    setEtat(demarrerSessionHistogramme(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteHistogramme), varianteId)));
   }
 
   function passerEcranSuivant() {

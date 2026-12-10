@@ -30,6 +30,11 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeConstruireSomme } from "./generateurs/construireSomme/corrigeDetaille";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilConstruireSomme } from "./generateurs/construireSomme/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen83", profilConstruireSomme);
 
 /**
  * gen83 — « Construire une somme, une différence, un point » (4e, chapitre 6 « Calcul vectoriel »,
@@ -43,7 +48,7 @@ import { correctionDetailleeConstruireSomme } from "./generateurs/construireSomm
 
 function exerciceInitial(): ExerciceConstruireSomme {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceConstruireSomme();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceConstruireSomme);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceConstruireSomme, construireAvecVariante);
 }
 
@@ -114,7 +119,7 @@ export function AppConstruireSomme() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceConstruireSomme());
+      recommencer(tirerSansCasParticulier(CAS, genererExerciceConstruireSomme));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -219,7 +224,7 @@ export function AppConstruireSomme() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Construire une somme, une différence, un point</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

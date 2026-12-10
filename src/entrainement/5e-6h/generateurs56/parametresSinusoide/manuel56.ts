@@ -1,7 +1,7 @@
 import type { AideEcran, DefinitionEcrans, Frag, ModeEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { StatutVerification } from "../../../5e-4h/moteur/statutVerification";
-import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
+import type { EtapeCorrection, ProfilInstance } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import { div, mul, neg, piLatex, rat, ratLatex, val, type Rat } from "../../../5e-4h/moteur5e/trigExact";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
@@ -287,6 +287,19 @@ export const DEFINITION_MANUEL: DefinitionEcrans<ExerciceManuel, PhaseManuel> = 
   correction,
 };
 
+/** Profil de la variante « manuel » : mêmes marqueurs d'absence que la copie de 5gen8 (`PARAMETRES_SINUSOIDE`) —
+ * avant le 10/12/2026 il rendait toujours « complet » et une case décochée du panneau n'écartait pas ces instances
+ * (audit « exercices bidons »). φ n'est jamais nul ici (`PHIS`) : jamais « sans-dephasage ». Exporté pour l'appli
+ * (tirages neufs sans cas particulier). */
+export function profilManuel(e: ExerciceManuel): ProfilInstance {
+  const marqueurs = [
+    e.racineA === null && e.coefA.n === e.coefA.d && "amplitude-1",
+    e.omega.pi === 0 && e.omega.c.n === e.omega.c.d && "pulsation-1",
+    e.b === 0 && "sans-decalage-vertical",
+  ].filter((m): m is string => !!m);
+  return { casParticulier: marqueurs.length ? marqueurs.join("+") : null, forme: e.forme, calcul: "exacte" };
+}
+
 export const adaptateurManuel = adaptateurEcrans56<ExerciceManuel, PhaseManuel>({
   def: DEFINITION_MANUEL,
   titreDocument: "Paramètres d'une fonction sinusoïdale — Évaluation",
@@ -303,7 +316,7 @@ export const adaptateurManuel = adaptateurEcrans56<ExerciceManuel, PhaseManuel>(
     { description: [t("Fréquence confondue avec la période")], cout: "0 pt sur la fréquence" },
   ],
   criteres: (e) => ({ methode: 0, piege: e.forme === "omegaPi" ? 0 : 1, nombres: 0 }),
-  profil: (e) => ({ casParticulier: null, forme: e.forme, calcul: "exacte" }),
+  profil: profilManuel,
 });
 
 // Contrôle interne (développement) : φ toujours dans ]−π ; π] et non nul.

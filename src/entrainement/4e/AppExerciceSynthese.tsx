@@ -82,6 +82,11 @@ import { TableEffectifsDiscrete } from "./components/TableEffectifsDiscrete";
 import { TableEffectifsClasses } from "./components/TableEffectifsClasses";
 import { pasCommun } from "./generateurs/bienaymeTchebychev/echelleContexte";
 import { nombreFrTypo } from "./ui/nombreFr";
+import { casParticulierFacultatif, sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilExerciceSynthese } from "./generateurs/profilsEvaluationStatistique";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen35", profilExerciceSynthese);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -92,7 +97,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 
 
 function nouvelleSession(): EtatSessionExerciceSynthese {
-  return demarrerSessionExerciceSynthese(REGLAGES_DEMO, genererExerciceSynthese);
+  return demarrerSessionExerciceSynthese(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceSynthese));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code d'une feuille d'exercices), rouvre EXACTEMENT
@@ -103,7 +108,7 @@ function sessionInitiale(): EtatSessionExerciceSynthese {
   if (!code) return nouvelleSession();
   let premier = true;
   return demarrerSessionExerciceSynthese(REGLAGES_DEMO, () => {
-    if (!premier) return genererExerciceSynthese();
+    if (!premier) return tirerSansCasParticulier(CAS, genererExerciceSynthese);
     premier = false;
     return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceSynthese, (id) => construireAvecVarianteId(id as VarianteExerciceSynthese));
   });
@@ -354,7 +359,7 @@ export function AppExerciceSynthese() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionExerciceSynthese(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteExerciceSynthese)));
+    setEtat(demarrerSessionExerciceSynthese(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteExerciceSynthese), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

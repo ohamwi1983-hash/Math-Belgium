@@ -24,7 +24,7 @@ import {
 } from "../../moteur/verificationCaracteristiquesFonction";
 import { genererExerciceCaracteristiquesFonction } from "./index";
 import { correctionDetailleeCaracteristiquesFonction } from "./corrigeDetaille";
-import { profilCaracteristiquesFonction, LIBELLE_CAS_LECTURE_GRAPHIQUE } from "../profilsEvaluation4eCh2Ch3";
+import { profilCaracteristiquesFonction } from "../profilsEvaluation4eCh2Ch3";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceCaracteristiquesFonction>` pour gen12 (Lire les
@@ -290,7 +290,6 @@ function criteresDifficulte(e: ExerciceCaracteristiquesFonction): CriteresDiffic
 
 export const adaptateurEvaluationCaracteristiquesFonction: AdaptateurFeuilleExercices<ExerciceCaracteristiquesFonction> = {
   profilInstance: profilCaracteristiquesFonction,
-  libelleCasParticulier: LIBELLE_CAS_LECTURE_GRAPHIQUE,
   titreDocument: "Caractéristiques d'une fonction (lecture graphique) — Évaluation",
   nomFichierBase: "caracteristiques-fonction",
   genererInstance: genererExerciceCaracteristiquesFonction,

@@ -9,14 +9,15 @@
  *   exercice complet).
  * - Cas particuliers (ce qui RACCOURCIT la résolution), hors évaluation par défaut, offerts par la
  *   case : « urne-equilibree » (A ou D avec remise et autant de boules de chaque couleur : toutes les
- *   branches valent 1/2) ; « trois-objets » (B avec 3 objets : 6 arrangements, tout s'énumère).
+ *   branches valent 1/2) ; B avec 3 objets (6 arrangements) n'en est plus un : c'est l'objet de la
+ *   variante B-n3-une, que son nom annonce (10/12/2026).
  * - `calcul` sans objet : toutes les réponses sont des fractions de petits entiers, acceptées sous
  *   forme exacte (la valeur décimale est facultative).
  */
 import type { ProfilInstance } from "../../export/genererFeuilleExercices";
 import type { ExerciceTiragesArbres } from "../core6e/tiragesArbres.types";
 
-export const LIBELLE_CAS_TIRAGES_ARBRES = "Inclure un cas particulier (urne équilibrée avec remise : toutes les branches valent 1/2 ; ou 3 objets seulement)";
+export const LIBELLE_CAS_TIRAGES_ARBRES = "Inclure un cas particulier (urne équilibrée avec remise : toutes les branches valent 1/2)";
 
 export function profilTiragesArbres(e: ExerciceTiragesArbres): ProfilInstance {
   switch (e.famille) {
@@ -26,7 +27,8 @@ export function profilTiragesArbres(e: ExerciceTiragesArbres): ProfilInstance {
         forme: `A-${e.avecRemise ? "avec" : "sans"}-k${e.k}-${e.questionEcran3 ?? "exactement"}`,
       };
     case "B":
-      return { casParticulier: e.n === 3 ? "trois-objets" : null, forme: `B-n${e.n}` };
+      // 3 objets : l'objet de la variante B-n3-une (son nom l'annonce) — plus un cas particulier (10/12/2026).
+      return { casParticulier: null, forme: `B-n${e.n}` };
     case "C":
       return { casParticulier: null, forme: `C-${e.sousType}-${e.sousType === "special" ? (e.ecran3Cible ?? "deuxFaces") : e.ecran3Cible}` };
     case "D":

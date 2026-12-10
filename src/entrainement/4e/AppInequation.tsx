@@ -32,6 +32,11 @@ import { EnTeteExercice } from "./components/EnTeteExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeInequations, lettrePhaseInequation } from "./generateurs/inequations/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilInequationTrinome } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen2", profilInequationTrinome);
 
 /** Consigne d'écran = la tâche réelle (audit G11) : résoudre l'inéquation (le papier dit de même). */
 const CONSIGNE_GENERALE = "Résous l'inéquation.";
@@ -44,7 +49,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionInequation {
-  return demarrerSessionInequation(REGLAGES_DEMO, genererExerciceInequation);
+  return demarrerSessionInequation(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceInequation));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -144,7 +149,7 @@ export function AppInequation() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionInequation(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteInequationId)));
+    setEtat(demarrerSessionInequation(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteInequationId), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

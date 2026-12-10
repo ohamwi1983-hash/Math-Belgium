@@ -20,6 +20,11 @@ import { correctionDetailleeIntegralesProblemes } from "./generateurs6e/integral
 import { phasesPourExercice as phasesCorrige29 } from "./moteur6e/typesIntegralesProblemes";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilIntegralesProblemes } from "./generateurs6e/integralesProblemes/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen29", profilIntegralesProblemes);
 
 /**
  * `6gen29` — Intégrales et primitives : problèmes (chapitre 4, générateur DE CLÔTURE). Même patron
@@ -33,7 +38,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionIntegralesProblemes {
-  return demarrerSessionIntegralesProblemes(REGLAGES_DEMO, genererExerciceIntegralesProblemes);
+  return demarrerSessionIntegralesProblemes(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceIntegralesProblemes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -123,7 +128,7 @@ export function App6gen29() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionIntegralesProblemes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteIntegralesProblemes)));
+    setEtat(demarrerSessionIntegralesProblemes(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteIntegralesProblemes), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -15,6 +15,11 @@ import { Katex } from "./components/Katex";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieTexte, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilReductionVectorielle, PARAMETRES_REDUCTION } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen27", profilReductionVectorielle, PARAMETRES_REDUCTION);
 
 const CONSIGNE_GENERALE = "Réduis cette somme de vecteurs à l'aide de la relation de Chasles.";
 
@@ -26,7 +31,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionReductionVectorielle {
-  return demarrerSessionReductionVectorielle(REGLAGES_DEMO, genererExerciceReductionVectorielle);
+  return demarrerSessionReductionVectorielle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceReductionVectorielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -97,7 +102,7 @@ export function AppReductionVectorielle() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     viderHistorique();
-    setEtat(demarrerSessionReductionVectorielle(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as FigureReduction)));
+    setEtat(demarrerSessionReductionVectorielle(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as FigureReduction), varianteId)));
     setNumeroExercice((n) => n + 1);
   }
 

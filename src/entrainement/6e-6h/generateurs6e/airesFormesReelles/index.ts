@@ -137,6 +137,10 @@ function construireVitrail(calcul: CalculFormesReelles = tirerCalcul()): Exercic
       prixClair = parmi([42.5, 48.9]);
     }
     if (c >= A) continue;
+    // c = 0 donnait g(x) = d, une droite, alors que l'énoncé parle de « deux arcs de parabole » (audit
+    // « exercices bidons », 10/12/2026) : tirage refait. Les mêmes tables et le même ordre de tirage
+    // gardent l'instance de toute graine qui ne tombait pas sur c = 0.
+    if (c === 0) continue;
     const m = W / 2;
     // La lentille tient dans le panneau, avec une marge.
     if (m - Math.sqrt(s) < 0.5) continue;
@@ -144,7 +148,7 @@ function construireVitrail(calcul: CalculFormesReelles = tirerCalcul()): Exercic
     if (c * s + d > H - 1) continue;
     return { situation: "vitrail", modele: "donnee", calcul, W, H, m, s, A, c, d, prixColore, prixClair };
   }
-  return { situation: "vitrail", modele: "donnee", calcul: "exacte", W: 8, H: 10, m: 4, s: 9, A: 1 / 4, c: 0, d: 2, prixColore: 120, prixClair: 50 };
+  return { situation: "vitrail", modele: "donnee", calcul: "exacte", W: 8, H: 10, m: 4, s: 9, A: 1 / 4, c: 1 / 8, d: 2, prixColore: 120, prixClair: 50 };
 }
 
 // ============================================================================

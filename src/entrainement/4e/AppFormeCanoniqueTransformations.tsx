@@ -28,6 +28,11 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { aFormeCanonique, correctionDetailleeFormeCanoniqueTransformations, formeCanoniqueFinaleLatex, lettrePhaseFormeCanonique } from "./generateurs/formeCanoniqueTransformations/corrigeDetaille";
 import { carreTranslate, coefDevant } from "./ui/corrigeParabole";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilFormeCanoniqueTransformations, PARAMETRES_PARABOLE } from "./generateurs/profilsEvaluation4eCh1";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen9", profilFormeCanoniqueTransformations, PARAMETRES_PARABOLE);
 
 const CONSIGNE_GENERALE = "Détermine la forme canonique de cette fonction du second degré.";
 
@@ -39,7 +44,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionFormeCanoniqueTransformation {
-  return demarrerSessionFormeCanoniqueTransformation(REGLAGES_DEMO, genererExerciceFormeCanoniqueTransformation);
+  return demarrerSessionFormeCanoniqueTransformation(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceFormeCanoniqueTransformation));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son exercice est

@@ -1,5 +1,5 @@
 // Copie 5e (6h) de `5e-4h/generateurs5e/inequationsTrigo/exportEvaluation.ts` (56gen120 ← 5gen55, chapitre « Équations et inéquations trigonométriques » du 08/12/2026) — copiée pour que les deux années puissent diverger.
-import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, ProfilInstance, SectionExercice } from "../../../export/genererFeuilleExercices";
+import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { latex, texte } from "../../../export/corrigeTableau";
 import type { ExerciceInequationTrigo } from "./core/inequationsTrigo";
@@ -8,6 +8,8 @@ import type { PhaseInequation } from "./ui/formatInequationsTrigo";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceInequationTrigo } from "./index";
 import type { IdVarianteInequation } from "./index";
 import { correctionDetailleeInequationTrigo } from "./corrigeDetaille";
+import { profilInequationTrigo } from "./profil";
+export { profilInequationTrigo };
 
 /**
  * Adaptateur papier de `5gen55` « Inéquations trigonométriques ». Énoncé papier = l'inéquation et la
@@ -69,14 +71,6 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** Cas particulier (décision de l'utilisateur) : inéquation toujours vraie / toujours fausse.
- * `forme` = fonction et sens après isolement inversé ou non (structure reproduite d'une série à
- * l'autre) ; toujours des valeurs exactes. */
-export function profilInequationTrigo(e: E): ProfilInstance {
-  // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
-  // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: e.cas ? "toujours" : null, forme: `${e.fonction}|${e.inversion ? "inverse" : "direct"}` };
-}
 
 export const adaptateurEvaluationInequationTrigo: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Inéquations trigonométriques — Évaluation",

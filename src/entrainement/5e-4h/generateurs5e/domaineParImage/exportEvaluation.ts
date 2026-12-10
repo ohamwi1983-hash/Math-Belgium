@@ -1,4 +1,4 @@
-import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, ProfilInstance, SectionExercice } from "../../../export/genererFeuilleExercices";
+import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { latex, texte } from "../../../export/corrigeTableau";
 import type { ExerciceDomaineParImage } from "../../core5e/domaineParImage";
@@ -8,6 +8,8 @@ import type { PhaseDomaineParImage } from "../../ui5e/formatDomaineParImage";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceDomaineParImage } from "./index";
 import type { IdVarianteDomaineParImage } from "./index";
 import { correctionDetailleeDomaineParImage } from "./corrigeDetaille";
+import { profilDomaineParImage } from "./profil";
+export { profilDomaineParImage };
 
 /**
  * Adaptateur papier de `5gen62` « Domaine d'une composée par l'image ». Énoncé papier = f, g et la
@@ -68,13 +70,6 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** Cas particulier : domaine vide (décision de l'utilisateur). `forme` = famille de g (structure
- * reproduite d'une série à l'autre) ; tout est exact. */
-export function profilDomaineParImage(e: E): ProfilInstance {
-  // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
-  // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: e.cas === "vide" ? "domaine-vide" : null, forme: e.g.famille };
-}
 
 export const adaptateurEvaluationDomaineParImage: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Domaine d'une composée par l'image — Évaluation",

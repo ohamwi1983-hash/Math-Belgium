@@ -1,5 +1,6 @@
 import type { AdaptateurFeuilleExercices } from '../entrainement/export/genererFeuilleExercices'
 import { genererAvecCode, tirerGraine } from '../entrainement/export/codeExercice'
+import { estCasParticulierFacultatif } from '../entrainement/export/casParticulierFacultatif'
 import { groupeVerdict, variantesDe } from '../entrainement/export/groupesVerdict'
 import { EVALUATION_ADAPTER_REGISTRY } from './evaluationAdapterRegistry'
 
@@ -79,4 +80,42 @@ export function varianteToujoursExacte(generatorId: string, varianteId: string):
   const adaptateur = EVALUATION_ADAPTER_REGISTRY[generatorId] as Adaptateur | undefined
   if (!adaptateur?.profilInstance) return false
   return variantesDe(adaptateur, varianteId).every((v) => membreToujoursExact(generatorId, adaptateur, v))
+}
+
+/** Variante ENTIÈREMENT particulière (« cas particulier facultatif partout », 10/12/2026) : aucun de ses
+ * tirages n'est un exercice sans cas particulier (`estCasParticulierFacultatif`) — variante dont le nom
+ * annonce le cas, générateur dont toutes les instances le sont (gen69). Choisie par le professeur, elle
+ * sort telle quelle dans la feuille d'exercices (aucune contrainte de cas : pas de recherche vaine).
+ * Même budget que `varianteToujoursExacte` (au plus 100 tirages / 25 ms, au moins 60), en cache.
+ * Générateur sans `profilInstance` : jamais. Groupe « à verdict » : seulement si tous ses membres le sont. */
+const cacheToujoursParticuliere = new Map<string, boolean>()
+
+function membreToujoursParticulier(generatorId: string, adaptateur: Adaptateur, varianteId: string): boolean {
+  const cle = `${generatorId}::${varianteId}`
+  const connu = cacheToujoursParticuliere.get(cle)
+  if (connu !== undefined) return connu
+  let toujours = true
+  let tirages = 0
+  const fin = Date.now() + BUDGET_EXACTE_MS
+  for (let essai = 0; essai < ESSAIS_EXACTE && (essai < ESSAIS_MIN_EXACTE || Date.now() < fin); essai++) {
+    try {
+      tirages++
+      if (!estCasParticulierFacultatif(adaptateur.profilInstance!(tirerInstance(adaptateur, varianteId, tirerGraine())), adaptateur.parametresAuChoix)) {
+        toujours = false
+        break
+      }
+    } catch {
+      toujours = false
+      break
+    }
+  }
+  if (tirages === 0) toujours = false
+  cacheToujoursParticuliere.set(cle, toujours)
+  return toujours
+}
+
+export function varianteToujoursParticuliere(generatorId: string, varianteId: string): boolean {
+  const adaptateur = EVALUATION_ADAPTER_REGISTRY[generatorId] as Adaptateur | undefined
+  if (!adaptateur?.profilInstance) return false
+  return variantesDe(adaptateur, varianteId).every((v) => membreToujoursParticulier(generatorId, adaptateur, v))
 }

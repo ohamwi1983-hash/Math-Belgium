@@ -60,7 +60,7 @@ export function profilEquationCercle(e: ExerciceEquationCercle): ProfilInstance 
  * dans la complétion du carré). */
 export const PARAMETRES_CERCLE_DEVELOPPE = [
   { id: "k-egal-1", label: "Coefficient commun de x² et y² différent de 1" },
-  { id: "centre-entier", label: "Centre à coordonnées fractionnaires" },
+  { id: "centre-entier", label: "Centre à coordonnées fractionnaires", variete: true },
 ];
 
 export function profilEquationCercleDeveloppee(e: ExerciceEquationCercleDeveloppee): ProfilInstance {

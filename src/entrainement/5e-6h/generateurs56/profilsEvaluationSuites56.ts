@@ -40,7 +40,7 @@ export function profilSuiteArithmetique(e: ExerciceSuiteArithmetique): ProfilIns
   return { casParticulier: null };
 }
 
-export const LIBELLE_CAS_GEOMETRIQUE = "Inclure un cas particulier (u₁ et q donnés directement, ou somme infinie inexistante)";
+export const LIBELLE_CAS_GEOMETRIQUE = "Inclure un cas particulier (u₁ et q donnés directement)";
 
 function pgcd(a: bigint, b: bigint): bigint {
   a = a < 0n ? -a : a;
@@ -63,20 +63,20 @@ function calculableMain(f: { num: bigint; den: bigint }): boolean {
 }
 
 /** 5gen15, variante principale — raccourcis : « direct » (u₁ et q donnés, 25 %), une seule valeur
- * de q quand q est à retrouver (exposant impair, u₁/uₚ et uₚ/uₘ) et somme infinie inexistante
- * (|q| ≥ 1, 64 %). Complets : environ 17 % des tirages. Calculatrice : un des termes demandés
+ * de q quand q est à retrouver (exposant impair, u₁/uₚ et uₚ/uₘ) ; la somme infinie inexistante
+ * (|q| ≥ 1, 64 %) est un verdict (plus un cas particulier depuis le 10/12/2026). Calculatrice : un des termes demandés
  * (proches, éloigné) ou des termes de la somme trop lourd à la main (environ 16 % des tirages,
  * surtout q fractionnaire). Familles algébriques : aucun raccourci, `calcul` sans objet. */
 export function profilSuiteGeometrique(e: ExerciceSuiteGeometrique): ProfilInstance {
   if (e.famille !== "principal") return { casParticulier: null };
   const { u1, q } = e.branches[0];
-  const qVal = q.num / q.den;
   const indices = [...e.indicesTermesProches, e.indiceTermeEloigne, e.indiceSn];
   return {
     casParticulier: cas([
       e.donnees.combo === "direct" && "donnees-directes",
       // « Une ou deux valeurs de q » se décide par la parité de l'exposant : c'est un raisonnement, pas un raccourci.
-      Math.abs(qVal) >= 1 && "somme-infinie-inexistante",
+      // « Somme infinie inexistante » (|q| ≥ 1, ≈ 64 % des tirages) : un VERDICT (la somme existe-t-elle ?),
+      // jamais un cas particulier (revue du 10/12/2026, « cas particulier facultatif partout »).
     ]),
     calcul: indices.every((n) => calculableMain(terme(u1, q, n))) ? "exacte" : "calculatrice",
   };

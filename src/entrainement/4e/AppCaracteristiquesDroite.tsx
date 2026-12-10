@@ -23,6 +23,11 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import type { ReponseCaracteristiques, ReponseChamp, ReponseExtraction } from "./moteur/verificationCaracteristiquesDroite";
 import { formatNombreLatex } from "./ui/formatCaracteristiquesDroite";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilCaracteristiquesDroite } from "./generateurs/profilsEvaluation4eCh7Droites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen46", profilCaracteristiquesDroite);
 
 const CONSIGNE_GENERALE = "Détermine les caractéristiques de cette droite.";
 
@@ -34,7 +39,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionCaracteristiquesDroite {
-  return demarrerSessionCaracteristiquesDroite(REGLAGES_DEMO, genererExerciceCaracteristiquesDroite);
+  return demarrerSessionCaracteristiquesDroite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceCaracteristiquesDroite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -149,7 +154,7 @@ export function AppCaracteristiquesDroite() {
   function forcerVariante(id: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionCaracteristiquesDroite(REGLAGES_DEMO, () => construireAvecVarianteId(id as VarianteCaracteristiquesDroite)));
+    setEtat(demarrerSessionCaracteristiquesDroite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as VarianteCaracteristiquesDroite), id)));
   }
 
   const exercice = etat.exerciceCourant;

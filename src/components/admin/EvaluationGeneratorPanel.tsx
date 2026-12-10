@@ -46,6 +46,7 @@ import {
   type TypeDocx,
 } from '../../lib/evaluationLocal'
 import { construirePlanRemediation, questionsRemediables, titreSansPrefixe } from '../../lib/evaluationRemediation'
+import { varianteToujoursParticuliere } from '../../lib/tirageInstance'
 import { differentParSerieActif, LETTRE_SERIE, ligneDeLaSerie, repartitionChoix, repartitionExercice, reprisesRepartition, type RepartitionSeries } from '../../lib/repartitionSeries'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { fractionsRepartition, texteCompetences, texteRepartition } from '../../lib/repartitionProcessus'
@@ -667,16 +668,21 @@ export function EvaluationGeneratorPanel({
   /** Réglages d'estimation d'une rangée de variante (repère « niv. · ≈ min » ET durée de l'en-tête,
    * même cache) : en évaluation, seulement les instances que le moteur peut tirer pour cette rangée
    * (`respecteContrainte` : exercice complet, paramètres décochés absents, calculatrice) ; en feuille
-   * d'exercices, tirages libres de la variante (le moteur n'y impose rien). Le cas particulier coché
-   * (une seule question de la variante) n'est pas compté à part. */
+   * d'exercices (« cas particulier facultatif partout », 10/12/2026), les mêmes exercices sans cas
+   * particulier, sans contrainte de calculatrice, paramètres `variete` libres tant que leur case est
+   * cochée (une variante entièrement particulière : tirages libres, comme le moteur). Le cas particulier
+   * coché (une seule question de la variante) n'est pas compté à part. */
   function optionsEstimation(ligne: LigneSelection, cle: string): OptionsEstimation<never> | undefined {
-    if (estExercice) return undefined
     const adaptateur = EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] as Adaptateur | undefined
     const profilDe = adaptateur?.profilInstance
     if (!adaptateur || !profilDe) return undefined
     const idsParametres = (adaptateur.parametresAuChoix ?? []).map((p) => p.id)
     const parametresExclus = adaptateur.parametresAuChoix ? reglagesVariante(ligne, cle).parametresExclus.filter((id) => idsParametres.includes(id)) : null
-    const contrainte: ContrainteTirage = { cas: 'complet', idsParametres, parametresExclus, calculatrice }
+    if (estExercice && !(parametresExclus ?? []).length && varianteToujoursParticuliere(ligne.cle ?? '', varianteDeCle(cle))) return undefined
+    const parametresLibres = estExercice ? (adaptateur.parametresAuChoix ?? []).filter((p) => p.variete && !(parametresExclus ?? []).includes(p.id)).map((p) => p.id) : []
+    const contrainte: ContrainteTirage = estExercice
+      ? { cas: 'complet', idsParametres, parametresExclus, parametresLibres }
+      : { cas: 'complet', idsParametres, parametresExclus, calculatrice }
     return {
       filtre: (instance) => {
         try {
@@ -685,14 +691,14 @@ export function EvaluationGeneratorPanel({
           return false
         }
       },
-      cleFiltre: `evaluation|${calculatrice}|${parametresExclus ? [...parametresExclus].sort().join(',') : '-'}`,
+      cleFiltre: `${estExercice ? 'feuille' : `evaluation|${calculatrice}`}|${parametresExclus ? [...parametresExclus].sort().join(',') : '-'}`,
     }
   }
 
   /** Phrase de l'infobulle du repère : quels réglages de la rangée l'estimation respecte. */
   function texteReglagesEstimation(ligne: LigneSelection, cle: string): string {
-    if (estExercice) return 'Feuille d’exercices : tirages libres de la variante, comme la feuille.'
-    if (!optionsEstimation(ligne, cle)) return 'Tirages libres de la variante (générateur sans tirage équilibré).'
+    if (!optionsEstimation(ligne, cle)) return estExercice ? 'Feuille d’exercices : tirages libres de la variante, comme la feuille.' : 'Tirages libres de la variante (générateur sans tirage équilibré).'
+    if (estExercice) return `Feuille d’exercices : exercices sans cas particulier${reglagesVariante(ligne, cle).parametresExclus.length > 0 ? ', paramètres décochés absents' : ''}, comme la feuille${reglagesVariante(ligne, cle).inclureCasParticulier ? ' ; le cas particulier coché n’est pas compté à part' : ''}.`
     const reglages = reglagesVariante(ligne, cle)
     return `Évaluation : exercices complets${reglages.parametresExclus.length > 0 ? ', paramètres décochés absents' : ''}, calculatrice ${calculatrice === 'interdite' ? 'interdite' : 'autorisée'}${reglages.inclureCasParticulier ? ' ; le cas particulier coché n’est pas compté à part' : ''}.`
   }
@@ -2053,6 +2059,9 @@ export function EvaluationGeneratorPanel({
     )
   }
 
+  /** Infobulle de la case « Inclure un cas particulier » : pourquoi elle existe (dit une fois, discrètement). */
+  const AIDE_CAS_PARTICULIER = 'Par défaut, les cas trop simples (paramètre nul ou égal à 1, données directes, réponse lisible sans calcul) ne sont pas tirés — ni ici, ni dans le générateur en ligne. Cochez pour en mettre un en dernière question de cette variante.'
+
   /** Rangée d'un générateur : variantes en puces (repère niveau/durée dans chaque puce), puis une
    * rangée par variante choisie (nombre, points, réglages, copies). */
   function renduGenerateur(ligne: LigneSelection, chapitreCourant: ChapterContent, section: ChapterContent['sections'][number]) {
@@ -2063,9 +2072,10 @@ export function EvaluationGeneratorPanel({
     )
     const nom = libelleGenerateurPanneau(section, ligne.cle ?? '')
     // Tirage équilibré : seulement des exercices complets, sauf si le professeur coche « inclure un
-    // cas particulier » (évaluation, générateur doté d'un profil).
-    const libelleCas = estExercice ? null : libelleCasParticulier(ligne.cle as IdGenerateurPilote)
-    const parametres = estExercice ? [] : parametresAuChoix(ligne.cle as IdGenerateurPilote)
+    // cas particulier » (évaluation ET feuille d'exercices depuis le 10/12/2026, générateur doté d'un
+    // profil) ; mêmes cases « Paramètres à inclure » dans les deux modes.
+    const libelleCas = libelleCasParticulier(ligne.cle as IdGenerateurPilote)
+    const parametres = parametresAuChoix(ligne.cle as IdGenerateurPilote)
     const adaptateurLigne = EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] as Adaptateur | undefined
     const toutesExclues = catalogue.length > 0 && catalogue.every((v) => varianteExclue(ligne.cle ?? '', v.id))
     const exclues = catalogue.filter((v) => varianteExclue(ligne.cle ?? '', v.id))
@@ -2196,7 +2206,7 @@ export function EvaluationGeneratorPanel({
                     </label>
                   ))}
                   {libelleCasVariante && (
-                    <label className="admin-eval-checkbox-field">
+                    <label className="admin-eval-checkbox-field" title={AIDE_CAS_PARTICULIER}>
                       <input type="checkbox" checked={reglages.inclureCasParticulier} onChange={(e) => mettreAJourCasParticulier(chapitreCourant.slug, section.id, ligne.cle ?? '', cle, e.target.checked)} />
                       {libelleCasVariante}
                     </label>

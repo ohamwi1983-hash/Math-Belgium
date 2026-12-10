@@ -4,6 +4,11 @@ import { correctionDetailleeTraduireLieu } from "./generateurs/traduireLieu/corr
 import { CONSIGNE_GENERALE, ecrans, enonceFragments } from "./ui/formatTraduireLieu";
 import { AppTransfertSecondDegre } from "./components/AppTransfertSecondDegre";
 import { RenduFragments } from "./components/RenduFragments";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilTraduireLieu } from "./generateurs/traduireLieu/profil";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("gen131", profilTraduireLieu);
 
 /**
  * gen131 — « Traduire un lieu géométrique en équation » (4e, chapitre 7, § 7, processus 2 APPLIQUER).
@@ -22,6 +27,7 @@ export function AppTraduireLieu() {
       catalogue={CATALOGUE_VARIANTES}
       generer={genererExerciceTraduireLieu}
       construireAvecVariante={construireAvecVariante}
+      casParticulier={CAS}
       ecrans={ecrans}
       consigneGenerale={() => CONSIGNE_GENERALE}
       blocDonnees={(e) => (

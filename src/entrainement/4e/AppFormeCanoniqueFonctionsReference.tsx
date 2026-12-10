@@ -47,6 +47,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeFormeCanoniqueFonctionsReference } from "./generateurs/formeCanoniqueFonctionsReference/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilFormeCanonique, PARAMETRES_FORME_CANONIQUE } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen11", profilFormeCanonique, PARAMETRES_FORME_CANONIQUE);
 
 
 const CONSIGNE_GENERALE = "Détermine la forme canonique de cette fonction de référence transformée.";
@@ -59,7 +64,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionFormeCanoniqueFonctionReference {
-  return demarrerSessionFormeCanoniqueFonctionReference(REGLAGES_DEMO, genererExerciceFormeCanoniqueFonctionReference);
+  return demarrerSessionFormeCanoniqueFonctionReference(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceFormeCanoniqueFonctionReference));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code des
@@ -211,7 +216,7 @@ export function AppFormeCanoniqueFonctionsReference() {
     setGeneration((g) => g + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionFormeCanoniqueFonctionReference(REGLAGES_DEMO, () => construireAvecFamille(familleId as FamilleReference)));
+    setEtat(demarrerSessionFormeCanoniqueFonctionReference(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamille(familleId as FamilleReference), familleId)));
   }
 
   const exercice = etat.exerciceCourant;

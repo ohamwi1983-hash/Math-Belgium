@@ -26,6 +26,7 @@ import { CATEGORIES_NIVEAU, LIBELLE_CATEGORIE, categorieDuNiveau, niveauEtDuree,
 import { aleatoireDepuisGraine, fractionsRepartition, partageEgal, partsAuProrata, pourcentsEntiers, texteParts, tirerPartsHasard, type RepartitionPourcents } from './repartitionProcessus'
 import { mettreAEchelle, mettreAEchelleParGroupes } from '../entrainement/export/examen'
 import { tirerGraine } from '../entrainement/export/codeExercice'
+import { varianteToujoursParticuliere } from './tirageInstance'
 import { DEPASSEMENT_MAX } from '../components/admin/conception/composer'
 import { surtitreChapitre } from './ordreChapitres'
 
@@ -286,13 +287,18 @@ const BUDGET_FILTRE_MS = 60
  * - évaluation blanche : exercice COMPLET (tous les paramètres présents, aucun cas particulier), plus
  *   la calculatrice choisie (interdite : jamais `calcul: 'calculatrice'` ; autorisée : jamais
  *   `calcul: 'exacte'`) ;
- * - feuille : seulement la calculatrice choisie (`cas: 'libre'` : toute la variété sinon).
- * Calculatrice absente : feuille sans contrainte, blanche « complet » seul. `null` : aucune contrainte. */
-function contrainteEleve(adaptateur: Adaptateur, type: TypeEleve, calculatrice?: CalculatriceEleve): ContrainteTirage | null {
+ * - feuille (« cas particulier facultatif partout », 10/12/2026) : exercice sans cas particulier
+ *   (paramètres `variete` libres), plus la calculatrice choisie ; une variante ENTIÈREMENT particulière
+ *   (`varianteToujoursParticuliere`, son nom annonce le cas) : seulement la calculatrice.
+ * `null` : aucune contrainte. */
+function contrainteEleve(adaptateur: Adaptateur, type: TypeEleve, calculatrice?: CalculatriceEleve, generatorId?: string, varianteId?: string): ContrainteTirage | null {
   if (!adaptateur.profilInstance) return null
   const idsParametres = (adaptateur.parametresAuChoix ?? []).map((p) => p.id)
   if (type === 'blanche') return { cas: 'complet', idsParametres, parametresExclus: adaptateur.parametresAuChoix ? [] : null, ...(calculatrice ? { calculatrice } : {}) }
-  return calculatrice ? { cas: 'libre', idsParametres, parametresExclus: null, calculatrice } : null
+  if (generatorId !== undefined && varianteId !== undefined && varianteToujoursParticuliere(generatorId, varianteId))
+    return calculatrice ? { cas: 'libre', idsParametres, parametresExclus: null, calculatrice } : null
+  const parametresLibres = (adaptateur.parametresAuChoix ?? []).filter((p) => p.variete).map((p) => p.id)
+  return { cas: 'complet', idsParametres, parametresExclus: adaptateur.parametresAuChoix ? [] : null, ...(parametresLibres.length ? { parametresLibres } : {}), ...(calculatrice ? { calculatrice } : {}) }
 }
 
 function respecte(adaptateur: Adaptateur, contrainte: ContrainteTirage | null, instance: never): boolean {
@@ -340,7 +346,7 @@ export function varianteSansCalculatrice(generatorId: string, varianteId: string
   const cle = `${type}|${generatorId}|${varianteId}`
   const connu = cacheSansCalculatrice.get(cle)
   if (connu !== undefined) return connu
-  const sans = !trouverTirage(adaptateur, varianteId, contrainteEleve(adaptateur, type, 'autorisee'), ESSAIS_CLASSEMENT, BUDGET_CLASSEMENT_MS)
+  const sans = !trouverTirage(adaptateur, varianteId, contrainteEleve(adaptateur, type, 'autorisee', generatorId, varianteId), ESSAIS_CLASSEMENT, BUDGET_CLASSEMENT_MS)
   cacheSansCalculatrice.set(cle, sans)
   return sans
 }
@@ -407,7 +413,7 @@ export function profilVariante(generatorId: string, varianteId: string, type: Ty
   const calcul = calculatrice && adaptateur.profilInstance && !exigeCalculatrice(generatorId, varianteId) ? calculatrice : undefined
   const cle = `${type}|${calcul ? `${calcul}|` : ''}${generatorId}|${varianteId}`
   if (cacheProfils.has(cle)) return cacheProfils.get(cle)!
-  const contrainte = contrainteEleve(adaptateur, type, calcul)
+  const contrainte = contrainteEleve(adaptateur, type, calcul, generatorId, varianteId)
   const retenues: never[] = []
   const fin = Date.now() + BUDGET_FILTRE_MS
   for (let essai = 0; essai < ESSAIS_FILTRE && retenues.length < TIRAGES_ESTIMATION && (essai < TIRAGES_ESTIMATION * 2 || Date.now() < fin); essai++) {
@@ -1240,7 +1246,7 @@ function retoucher(plan: PlanDocument, reglages: ReglagesEleve, composition: Com
     // Feuille au nombre d'exercices : seul le niveau compte (aucune durée visée).
     const bon = (x: { niveau: number | null; duree: number }) => niveauAdmis(x.niveau, reglages, composition) && (feuille || x.duree <= Math.max(budget, 0) + 1e-9)
     if (!bon(m)) {
-      const contrainte = contrainteEleve(adaptateur, reglages.type, reglages.calculatrice)
+      const contrainte = contrainteEleve(adaptateur, reglages.type, reglages.calculatrice, el.generatorId, inst.varianteId)
       const fin = Date.now() + BUDGET_RETOUCHE_MS
       let ancienne: string | null = null
       try {

@@ -22,7 +22,7 @@ import { encoderCode, tirerGraine } from '../entrainement/export/codeExercice'
 import { ENTRAINEMENT_REGISTRY } from '../entrainement/registry'
 import { EVALUATION_ADAPTER_REGISTRY } from './evaluationAdapterRegistry'
 import { groupeVerdict } from '../entrainement/export/groupesVerdict'
-import { indexVariante, tirerInstance, varianteToujoursExacte } from './tirageInstance'
+import { indexVariante, tirerInstance, varianteToujoursExacte, varianteToujoursParticuliere } from './tirageInstance'
 import { chapitreAUneBanqueVraiFauxLocale, chargerThemeVraiFaux } from './banquesVraiFaux'
 import { LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_5E_6H, LEVELSLUG_FONCTIONNEL_6E, type EnTeteEvaluation, type EntreeVariantePayload, type ItemPayload, type LigneSelection, type QuestionOuverte } from './evaluationPayload'
 
@@ -230,6 +230,9 @@ export interface ContrainteTirage {
   parametresExclus: string[] | null
   forme?: string
   calculatrice?: 'interdite' | 'autorisee'
+  /** Paramètres au choix `variete` (choix de difficulté) laissés LIBRES : présents ou absents, peu
+   * importe (feuille d'exercices, case cochée). Absent : ensemble exact (évaluation, inchangée). */
+  parametresLibres?: string[]
 }
 
 /** Caractéristiques du profil qui ne sont PAS des paramètres au choix (cas particuliers), jointes par « + ». */
@@ -247,7 +250,7 @@ function casRespecte(autres: string | null, cas: ContrainteTirage['cas']): boole
 
 function parametresRespectes(profil: ProfilInstance, contrainte: ContrainteTirage): boolean {
   if (!contrainte.parametresExclus) return true
-  const nonApplicables = profil.parametresNonApplicables ?? []
+  const nonApplicables = [...(profil.parametresNonApplicables ?? []), ...(contrainte.parametresLibres ?? [])]
   const absents = (profil.casParticulier ? profil.casParticulier.split('+') : []).filter((c) => contrainte.idsParametres.includes(c) && !nonApplicables.includes(c))
   const voulus = contrainte.parametresExclus.filter((c) => !nonApplicables.includes(c))
   return absents.length === voulus.length && voulus.every((c) => absents.includes(c))
@@ -415,15 +418,19 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
         const adaptateur = EVALUATION_ADAPTER_REGISTRY[item.exercice.generatorId]
         if (!adaptateur) continue
         const generatorId = item.exercice.generatorId
-        // Tirage équilibré (évaluation seulement ; une feuille d'exercices garde toute la variété) :
-        // instances complètes, paramètres décochés absents, un cas particulier si la case est cochée ;
-        // la série A fixe la structure de chaque question, les autres séries la reproduisent.
+        // Tirage équilibré (évaluation) : instances complètes, paramètres décochés absents, un cas
+        // particulier si la case est cochée ; la série A fixe la structure de chaque question, les autres
+        // séries la reproduisent.
         const equilibre = entete.mode !== 'exercice'
-        // Feuille d'exercices de l'ÉLÈVE avec ou sans calculatrice (assistant `AssistantEleve`, seul à
-        // poser `calculatrice` en mode exercice — le panneau du professeur et la remédiation la laissent
-        // absente) : seule la calculatrice est contrainte (`cas: 'libre'`), mêmes paliers de repli.
-        const calculSeul = !equilibre && !!entete.calculatrice
+        // Feuille d'exercices (« cas particulier facultatif partout », 10/12/2026 — panneau du professeur,
+        // remédiation, assistant de l'élève, « Préparer », nouveau tirage d'un partage) : exercices
+        // complets par défaut, paramètres décochés absents, un cas particulier sur la dernière question de
+        // la variante si la case est cochée ; paramètres `variete` (choix de difficulté) libres tant que
+        // leur case est cochée ; calculatrice seulement si l'en-tête la pose (assistant de l'élève). Une
+        // variante ENTIÈREMENT particulière (nom qui annonce le cas, `varianteToujoursParticuliere`) n'a
+        // aucune contrainte de cas : elle sort telle quelle, sans recherche vaine.
         const idsParametres = (adaptateur.parametresAuChoix ?? []).map((p) => p.id)
+        const idsVariete = (adaptateur.parametresAuChoix ?? []).filter((p) => p.variete).map((p) => p.id)
         // Réglages PAR VARIANTE (décision de l'utilisateur) : chaque entrée (variante, éventuellement
         // dupliquée) a ses paramètres décochés et sa case « cas particulier » ; l'ancien réglage de
         // ligne (plans enregistrés) s'applique encore aux entrées qui n'ont pas les leurs.
@@ -434,12 +441,14 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
           adaptateur.parametresAuChoix ? (e.parametresExclus ?? item.exercice!.parametresExclus ?? []).filter((id) => idsParametres.includes(id)) : null
         const casDe = (e: (typeof entrees)[number], i: number): boolean =>
           e.inclureCasParticulier ?? (!!item.exercice!.inclureCasParticulier && i === entrees.length - 1)
-        const contrainteDe = (cas: ContrainteTirage['cas'], parametresExclus: string[] | null, forme?: string): ContrainteTirage | undefined =>
-          equilibre
-            ? { cas, idsParametres, parametresExclus, forme, calculatrice: entete.calculatrice }
-            : calculSeul
-              ? { cas: 'libre', idsParametres, parametresExclus: null, calculatrice: entete.calculatrice }
-              : undefined
+        const contrainteDe = (cas: ContrainteTirage['cas'], parametresExclus: string[] | null, forme?: string, varianteId?: string): ContrainteTirage | undefined => {
+          if (equilibre) return { cas, idsParametres, parametresExclus, forme, calculatrice: entete.calculatrice }
+          if (!adaptateur.profilInstance) return undefined
+          if (varianteId !== undefined && varianteToujoursParticuliere(generatorId, varianteId) && !(parametresExclus ?? []).length)
+            return entete.calculatrice ? { cas: 'libre', idsParametres, parametresExclus: null, calculatrice: entete.calculatrice } : undefined
+          const parametresLibres = idsVariete.filter((id) => !(parametresExclus ?? []).includes(id))
+          return { cas, idsParametres, parametresExclus, ...(parametresLibres.length ? { parametresLibres } : {}), ...(entete.calculatrice ? { calculatrice: entete.calculatrice } : {}) }
+        }
         const indexItem = items.indexOf(item)
         const structureA = structureParItem.get(indexItem)
         // Une question par instance, avec l'indice de son entrée (pour ses réglages).
@@ -459,7 +468,7 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
         const reproduire = (q: (typeof questions)[number], st: { varianteId: string; cas: string | null; forme?: string }): InstancePlan => {
           const meme = st.varianteId === q.varianteId || q.formeCommune
           const cas = meme ? (st.cas ?? 'complet') : st.cas ? 'particulier' : 'complet'
-          return { varianteId: q.varianteId, points: q.points, graine: graineInedite(generatorId, adaptateur, q.varianteId, dejaVues, contrainteDe(cas, q.exclus, meme ? st.forme : undefined), false, vuesSerie).graine }
+          return { varianteId: q.varianteId, points: q.points, graine: graineInedite(generatorId, adaptateur, q.varianteId, dejaVues, contrainteDe(cas, q.exclus, meme ? st.forme : undefined, q.varianteId), false, vuesSerie).graine }
         }
         if (parSerie) {
           // « Différent pour chaque série » : structure PAR ENTRÉE (variante de la ligne).
@@ -472,10 +481,10 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
               instances.push(...siennes.map((q, k) => reproduire(q, structure[k])))
               return
             }
-            const tirees: InstancePlan[] = siennes.map(({ varianteId, points, exclus }) => ({ varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe('complet', exclus), false, vuesSerie).graine }))
-            if (equilibre && adaptateur.libelleCasParticulier && casDe(e, indexEntree)) {
+            const tirees: InstancePlan[] = siennes.map(({ varianteId, points, exclus }) => ({ varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe('complet', exclus, undefined, varianteId), false, vuesSerie).graine }))
+            if (adaptateur.libelleCasParticulier && casDe(e, indexEntree)) {
               for (let k = siennes.length - 1; k >= 0; k--) {
-                const essai = graineInedite(generatorId, adaptateur, tirees[k].varianteId, dejaVues, contrainteDe('particulier', siennes[k].exclus), true, vuesSerie)
+                const essai = graineInedite(generatorId, adaptateur, tirees[k].varianteId, dejaVues, contrainteDe('particulier', siennes[k].exclus, undefined, tirees[k].varianteId), true, vuesSerie)
                 if (essai.casParticulier && casRespecte(essai.casParticulier, 'particulier')) {
                   tirees[k] = { ...tirees[k], graine: essai.graine }
                   break
@@ -500,18 +509,18 @@ export async function construirePlan(levelSlug: string, entete: EnTeteEvaluation
             // `formeCommune` : structure visible partagée par tous les membres, 5gen24).
             const meme = structureA[k].varianteId === varianteId || formeCommune
             const cas = meme ? (structureA[k].cas ?? 'complet') : structureA[k].cas ? 'particulier' : 'complet'
-            return { varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe(cas, exclus, meme ? structureA[k].forme : undefined), false, vuesSerie).graine }
+            return { varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe(cas, exclus, meme ? structureA[k].forme : undefined, varianteId), false, vuesSerie).graine }
           })
         } else {
-          instances = questions.map(({ varianteId, points, exclus }) => ({ varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe('complet', exclus), false, vuesSerie).graine }))
+          instances = questions.map(({ varianteId, points, exclus }) => ({ varianteId, points, graine: graineInedite(generatorId, adaptateur, varianteId, dejaVues, contrainteDe('complet', exclus, undefined, varianteId), false, vuesSerie).graine }))
           // « Inclure un cas particulier » (par variante) : la DERNIÈRE question de CETTE variante qui
           // peut en recevoir un.
-          if (equilibre && adaptateur.libelleCasParticulier) {
+          if (adaptateur.libelleCasParticulier) {
             entrees.forEach((e, indexEntree) => {
               if (!casDe(e, indexEntree)) return
               for (let k = questions.length - 1; k >= 0; k--) {
                 if (questions[k].indexEntree !== indexEntree) continue
-                const essai = graineInedite(generatorId, adaptateur, instances[k].varianteId, dejaVues, contrainteDe('particulier', questions[k].exclus), true, vuesSerie)
+                const essai = graineInedite(generatorId, adaptateur, instances[k].varianteId, dejaVues, contrainteDe('particulier', questions[k].exclus, undefined, instances[k].varianteId), true, vuesSerie)
                 if (essai.casParticulier && casRespecte(essai.casParticulier, 'particulier')) {
                   instances[k] = { ...instances[k], graine: essai.graine }
                   break

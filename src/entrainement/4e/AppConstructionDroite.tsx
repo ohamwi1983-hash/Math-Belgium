@@ -22,6 +22,11 @@ import type { ExerciceConstructionDroite } from "./core/constructionDroite.types
 import type { Point } from "./core/vecteur.types";
 import type { ReponsePoints } from "./moteur/verificationConstructionDroite";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilConstructionDroite } from "./generateurs/profilsEvaluation4eCh7Droites";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen44", profilConstructionDroite);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -31,7 +36,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionConstructionDroite {
-  return demarrerSessionConstructionDroite(REGLAGES_DEMO, genererExerciceConstructionDroite);
+  return demarrerSessionConstructionDroite(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceConstructionDroite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -142,7 +147,7 @@ export function AppConstructionDroite() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionConstructionDroite(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteConstructionDroite)));
+    setEtat(demarrerSessionConstructionDroite(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteConstructionDroite), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

@@ -3,6 +3,8 @@ import type { ExerciceAnglesRadians, Quadrant } from "./moteur5e/modeleAnglesRad
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceAnglesRadians } from "./generateurs5e/anglesRadians";
 import { correctionDetailleeAnglesRadians } from "./generateurs5e/anglesRadians/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilAnglesRadians } from "./generateurs5e/anglesRadians/profil";
 import { quadrant } from "./moteur5e/modeleAnglesRadians";
 import { diagnostiquerCosSin, diagnostiquerReduction, diagnostiquerTangente, verifierQuadrant } from "./moteur5e/verificationAnglesRadians";
 import { TENTATIVES_CHAMP, TENTATIVES_CHOIX } from "./moteur5e/sessionEcransTrig";
@@ -25,9 +27,12 @@ import { RenduFragments } from "../4e/components/RenduFragments";
  * l'adaptateur. Aucun point affiché.
  */
 
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026). */
+const CAS = casParticulierFacultatif("5gen51", profilAnglesRadians);
+
 function exerciceInitial(): ExerciceAnglesRadians {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceAnglesRadians();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceAnglesRadians);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceAnglesRadians, construireAvecVariante);
 }
 
@@ -52,8 +57,8 @@ export function App5gen51() {
       idDebug="__debug5gen51"
       catalogue={CATALOGUE_VARIANTES}
       exerciceInitial={exerciceInitial}
-      genererLibre={genererExerciceAnglesRadians}
-      genererVariante={construireAvecVariante}
+      genererLibre={() => tirerSansCasParticulier(CAS, genererExerciceAnglesRadians)}
+      genererVariante={(id) => tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id)}
       nombreEcrans={() => 4}
       titreEcran={(_, i) => TITRES_ECRANS[i]!}
       tentativesMax={(_, i) => (i === 1 ? TENTATIVES_CHOIX : TENTATIVES_CHAMP)}

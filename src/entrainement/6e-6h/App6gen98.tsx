@@ -39,6 +39,11 @@ import { correctionDetailleeRegions } from "./generateurs6e/regionsPlanComplexe/
 import { PHASES_REGIONS } from "./moteur6e/typesRegionsPlanComplexe";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilRegions } from "./generateurs6e/regionsPlanComplexe/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen98", profilRegions);
 
 /**
  * `6gen98` — « Régions du plan complexe » (6e, chapitre 5, section « Problèmes avancés »,
@@ -52,7 +57,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionRegions {
-  return demarrerSessionRegions(REGLAGES_DEMO, genererExerciceRegions);
+  return demarrerSessionRegions(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceRegions));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -139,7 +144,7 @@ export function App6gen98() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionRegions(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    reinitialiser(demarrerSessionRegions(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

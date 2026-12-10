@@ -85,6 +85,11 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
 import { rendreEcranInserer } from "./generateurs56/suitesGeometriques/ecransInserer56";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilSuiteGeometrique } from "./generateurs56/profilsEvaluationSuites56";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceSuiteGeometrique | ExerciceInserer>("56gen2", (x) => (estInserer(x) ? { casParticulier: null } : profilSuiteGeometrique(x)));
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -623,6 +628,7 @@ export function App56gen2() {
       genererLibre={genererExercice56gen2Libre}
       genererVariante={variante56gen2}
       estNouvelle={estInserer}
+      casParticulier={CAS}
       genererLibreNouvelle={genererInserer}
       rendreAncienne={(p) => <App56gen2Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen2", titre: "Suites géométriques, formule générale et termes", eyebrow: "5e (6h) — Entraînement", sousTitre: "Nombres réels et suites", definition: DEFINITION_INSERER }}

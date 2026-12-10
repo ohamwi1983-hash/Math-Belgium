@@ -16,6 +16,11 @@ import { correctionDetailleePointVectoriel } from "./generateurs/pointVectoriel/
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, nombreDecimalSaisi, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilPointVectoriel } from "./generateurs/profilsEvaluation4eCh6";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen20", profilPointVectoriel);
 
 const CONSIGNE_GENERALE = "Détermine les coordonnées de ce point à partir de la relation vectorielle.";
 
@@ -28,7 +33,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 
 function nouvelleSession(): EtatSessionPointVectoriel {
   // Tirage libre de l'appli : symétrique compris ; les codes gardent l'ancien tirage (voir l'index).
-  return demarrerSessionPointVectoriel(REGLAGES_DEMO, genererExercicePointVectorielLibre);
+  return demarrerSessionPointVectoriel(REGLAGES_DEMO, sansCasParticulier(CAS, genererExercicePointVectorielLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -93,7 +98,7 @@ export function AppPointVectoriel() {
     setEnAttente(null);
     viderHistorique();
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionPointVectoriel(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VariantePointVectoriel)));
+    setEtat(demarrerSessionPointVectoriel(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VariantePointVectoriel), varianteId)));
   }
 
   function reponseAttendueEcran() {

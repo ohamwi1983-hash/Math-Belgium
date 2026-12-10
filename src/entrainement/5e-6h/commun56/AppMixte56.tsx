@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppEcransTrigo } from "../../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { tirerSansCasParticulier, type CasParticulierFacultatif } from "../../export/casParticulierFacultatif";
 import type { DefinitionEcrans } from "../../5e-4h/ui5e/ecransTrigo.types";
 import { AppVoie156 } from "./AppVoie156";
 import type { ContexteVoie1 } from "./AppVoie156";
@@ -42,6 +43,10 @@ interface Props<A, N, P extends string, Q extends string = P> {
   /** Tirage libre de l'appli (`…Libre`) : nouvelle variante une fois sur n. */
   genererLibre: () => A | N;
   genererVariante: (id: string) => A | N;
+  /** « Cas particulier facultatif partout » (10/12/2026) : profil de l'adaptateur — les tirages NEUFS (premier
+   * exercice sans `?code=`, « Nouvel exercice », variante choisie) ne sortent pas de cas particulier ; un
+   * `?code=` rejoue sa graine telle quelle. Absent : tirages d'avant. */
+  casParticulier?: CasParticulierFacultatif<A | N>;
   estNouvelle: (x: A | N) => x is N;
   rendreAncienne: (props: PropsAncienne<A> & { key: number }) => ReactNode;
   /** Config du socle d'écrans pour les nouvelles variantes (sans `premierExercice` ni crochets). */
@@ -61,13 +66,13 @@ interface Props<A, N, P extends string, Q extends string = P> {
 export function AppMixte56<A, N, P extends string, Q extends string = P>(props: Props<A, N, P, Q>) {
   const [courant, setCourant] = useState<{ x: A | N; cle: number }>(() => {
     const code = lireCodeDepuisUrl();
-    const x = code ? genererAvecCode<A | N>(code, props.catalogue, props.genererLibreAdaptateur, props.genererVariante) : props.genererLibre();
+    const x = code ? genererAvecCode<A | N>(code, props.catalogue, props.genererLibreAdaptateur, props.genererVariante) : tirerSansCasParticulier(props.casParticulier, props.genererLibre);
     return { x, cle: 0 };
   });
   const controle: ControleMixte = {
     catalogue: props.catalogue,
-    suivant: () => setCourant((c) => ({ x: props.genererLibre(), cle: c.cle + 1 })),
-    variante: (id) => setCourant((c) => ({ x: props.genererVariante(id), cle: c.cle + 1 })),
+    suivant: () => setCourant((c) => ({ x: tirerSansCasParticulier(props.casParticulier, props.genererLibre), cle: c.cle + 1 })),
+    variante: (id) => setCourant((c) => ({ x: tirerSansCasParticulier(props.casParticulier, () => props.genererVariante(id), id), cle: c.cle + 1 })),
   };
   if (props.estNouvelle(courant.x) && props.voie1) {
     const c = props.configNouvelle;

@@ -28,6 +28,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieTexte, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
 import type { ReponseDispersion } from "./moteur/verificationComparaisonSeries";
+import { casParticulierFacultatif, sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilComparaisonSeries } from "./generateurs/profilsEvaluationStatistique";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen38", profilComparaisonSeries);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -37,7 +42,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionComparaisonSeries {
-  return demarrerSessionComparaisonSeries(REGLAGES_DEMO, genererExerciceComparaisonSeries);
+  return demarrerSessionComparaisonSeries(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceComparaisonSeries));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code d'une feuille d'exercices), rouvre EXACTEMENT
@@ -49,7 +54,7 @@ function sessionInitiale(): EtatSessionComparaisonSeries {
   if (!code) return nouvelleSession();
   let premier = true;
   return demarrerSessionComparaisonSeries(REGLAGES_DEMO, () => {
-    if (!premier) return genererExerciceComparaisonSeries();
+    if (!premier) return tirerSansCasParticulier(CAS, genererExerciceComparaisonSeries);
     premier = false;
     return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceComparaisonSeries, (id) => construireAvecVarianteId(id as VarianteComparaisonSeries));
   });
@@ -129,7 +134,7 @@ export function AppComparaisonSeries() {
     setEnAttente(null);
     viderHistorique();
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionComparaisonSeries(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteComparaisonSeries)));
+    setEtat(demarrerSessionComparaisonSeries(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteComparaisonSeries), varianteId)));
   }
 
   function reponseAttendueEcran() {

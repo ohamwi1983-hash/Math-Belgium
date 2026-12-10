@@ -29,6 +29,11 @@ import { EnTeteExercice } from "./components/EnTeteExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeRelationsRacines, lettrePhaseRelationsRacines } from "./generateurs/relationsRacines/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilRelationsRacines } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen67", profilRelationsRacines);
 
 const CONSIGNE_GENERALE = "Exploite les relations entre les racines et les coefficients de cette équation.";
 
@@ -40,7 +45,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionRelationsRacines {
-  return demarrerSessionRelationsRacines(REGLAGES_DEMO, genererExerciceRelationsRacines);
+  return demarrerSessionRelationsRacines(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceRelationsRacines));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -120,7 +125,7 @@ export function AppRelationsRacines() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionRelationsRacines(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteRelationsRacinesId)));
+    setEtat(demarrerSessionRelationsRacines(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteRelationsRacinesId), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

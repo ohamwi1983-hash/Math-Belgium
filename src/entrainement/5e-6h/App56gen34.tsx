@@ -1,7 +1,7 @@
 // Copie 5e (6h) de `5e-4h/App5gen8.tsx` (56gen34 ← 5gen8, chantier D1 du 02/12/2026) — copiée pour que les deux années puissent diverger.
 import { AppMixte56 } from "./commun56/AppMixte56";
 import type { ExerciceParametresSinusoide } from "../5e-4h/core5e/parametresSinusoide.types";
-import { CATALOGUE_MANUEL, DEFINITION_MANUEL, estManuel, genererManuel } from "./generateurs56/parametresSinusoide/manuel56";
+import { CATALOGUE_MANUEL, DEFINITION_MANUEL, estManuel, genererManuel, profilManuel } from "./generateurs56/parametresSinusoide/manuel56";
 import type { ExerciceManuel, PhaseManuel } from "./generateurs56/parametresSinusoide/manuel56";
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { useState } from "react";
@@ -36,6 +36,11 @@ import { lignesDeLEtape } from "../export/corrigeTableau";
 import { rendreEcranManuel } from "./generateurs56/parametresSinusoide/ecransManuel56";
 import { DEFINITION_MANUEL_ECRAN } from "./generateurs56/parametresSinusoide/manuel56";
 import type { PhaseManuelEcran } from "./generateurs56/parametresSinusoide/manuel56";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilParametresSinusoide, PARAMETRES_SINUSOIDE } from "../5e-4h/generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceParametresSinusoide | ExerciceManuel>("56gen34", (x) => (estManuel(x) ? profilManuel(x) : profilParametresSinusoide(x)), PARAMETRES_SINUSOIDE);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -268,6 +273,7 @@ export function App56gen34() {
       genererLibre={genererExercice56gen34Libre}
       genererVariante={variante56gen34}
       estNouvelle={estManuel}
+      casParticulier={CAS}
       genererLibreNouvelle={() => genererManuel()}
       rendreAncienne={(p) => <App56gen34Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen34", titre: "Paramètres d'une fonction sinusoïdale", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_MANUEL }}

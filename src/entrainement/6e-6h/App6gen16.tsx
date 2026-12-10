@@ -54,6 +54,11 @@ import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDomaineDeriveeLogarithme } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen16", profilDomaineDeriveeLogarithme);
 
 /** Même libellé, phase par phase, que `LIBELLE_PHASE` (`ui6e/recapitulatifDomaineDeriveeLogarithme.ts`,
  * non exporté) — répliqué ICI pour la fiche de consultation. */
@@ -95,7 +100,7 @@ function sequenceReelle(exercice: Parameters<typeof phaseInitiale>[0]): PhaseDom
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDomaineDeriveeLogarithme {
-  return demarrerSessionDomaineDeriveeLogarithme(REGLAGES_DEMO, genererExerciceDomaineDeriveeLogarithme);
+  return demarrerSessionDomaineDeriveeLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceDomaineDeriveeLogarithme));
 }
 
 /** Exercice d'un code imprimé sur une feuille — MÊMES fonctions de génération que l'adaptateur
@@ -202,7 +207,7 @@ export function App6gen16() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionDomaineDeriveeLogarithme(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionDomaineDeriveeLogarithme(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

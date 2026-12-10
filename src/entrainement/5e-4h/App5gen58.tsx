@@ -4,6 +4,8 @@ import type { ExerciceDetectiveFonctions } from "./core5e/detectiveFonctions.typ
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveFonctions } from "./generateurs5e/detectiveFonctions";
 import { DEFINITION_DETECTIVE_FONCTIONS } from "./ui5e/definitionDetectiveFonctions";
 import type { PhaseDetectiveFonctions } from "./ui5e/formatDetectiveFonctions";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDetectiveFonctions } from "./generateurs5e/detectiveFonctions/profil";
 
 /**
  * `5gen58` — « Détective d'erreurs : fonctions et composées » (5e ch. 1, §§ 1–4, processus 3
@@ -18,6 +20,8 @@ const CONFIG: ConfigAppEcrans<ExerciceDetectiveFonctions, PhaseDetectiveFonction
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceDetectiveFonctions,
   genererVariante: construireAvecVariante,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("5gen58", profilDetectiveFonctions),
   sousTitre: "Chapitre 1 — Fonctions : rappels et compléments",
 };
 

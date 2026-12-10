@@ -177,8 +177,9 @@ testable seul) ; contrat `criteresDifficulte(instance) → CriteresDifficulte`
 
 - Par défaut, une ÉVALUATION ne tire que des exercices **complets** (tous les paramètres présents,
   toutes les étapes à faire) : plus de « sans déphasage », « sans décalage vertical », équation sans
-  solution réglée en une ligne… tirés au hasard. La feuille d'exercices garde toute la variété, les
-  générateurs interactifs aussi.
+  solution réglée en une ligne… tirés au hasard. **Depuis le 10/12/2026, la même règle vaut PARTOUT**
+  (feuille d'exercices, remédiation, assistant de l'élève, « Préparer », nouveau tirage d'un partage,
+  générateur en ligne) : voir la section « Cas particulier facultatif partout (10/12/2026) » plus bas.
 - Case **« Inclure un cas particulier »** par générateur (page de conception) : la DERNIÈRE instance
   de la ligne est alors un cas particulier simple, le **même dans toutes les séries** (fixé par la
   série A).
@@ -355,6 +356,87 @@ testable seul) ; contrat `criteresDifficulte(instance) → CriteresDifficulte`
 - **Durée estimée** : imprimée seulement si le professeur coche « Afficher la durée estimée »
   (`EnTeteEvaluation.afficherDuree`, défaut : non) — somme des durées par exercice (voir « Niveau de
   difficulté et durée »).
+
+## Cas particulier facultatif partout (10/12/2026)
+
+Décisions du professeur (audit « exercices bidons », rapports `scratchpad/audit-bidons/*/rapport.md`) : un cas
+« bidon » (paramètre nul ou égal à 1 qui supprime une étape, solution 0 évidente, réponse lisible sans calcul)
+devient un **cas particulier facultatif** — jamais tiré PAR DÉFAUT nulle part (générateur en ligne, feuille
+d'exercices, évaluation, examen), disponible derrière la case « Inclure un cas particulier » du panneau. Les cas
+particuliers déjà déclarés (`profilInstance(...).casParticulier`) suivent la même règle. Règles de jugement pour
+DÉCLARER un nouveau cas : coefficient 1 / −1 bidon seulement si une étape disparaît ; position sur un axe bidon
+seulement si la réponse ou une étape se lit sans calcul ; une variante dont le NOM annonce le cas n'est pas
+bidon ; un VERDICT n'est jamais un cas particulier.
+
+- **Règle d'or : une graine donne toujours la même instance.** On ne filtre JAMAIS au rejeu d'une graine (`?code=`
+  imprimé, plan du coffre rejoué par `tirerInstance`) ; on filtre au CHOIX d'une graine neuve. Aucun générateur
+  n'est modifié pour ça.
+- **Prédicat unique** `export/casParticulierFacultatif.ts::estCasParticulierFacultatif(profil, parametresAuChoix)` :
+  vrai si le profil porte un identifiant qui n'est pas un paramètre au choix, ou un paramètre au choix absent
+  (hors `parametresNonApplicables`) — même règle que l'exercice « complet » de l'évaluation par défaut — SAUF les
+  paramètres marqués `variete: true` (`ParametreAuChoix`, contrat `parametresAuChoix`) : choix de DIFFICULTÉ, pas
+  un cas dégénéré (gen1 « racines irrationnelles », gen8 / gen9 « a fractionnaire », gen16 « résultat avec
+  radical », gen50 « centre fractionnaire », 5gen28 / 56gen83 « dérivée à calculer », 5gen29 / 56gen87 « dérivées
+  données ») — hors évaluation, leur absence n'est jamais filtrée (en évaluation, leur case garde son sens :
+  ensemble exact).
+- **Générateur en ligne** (premier exercice sans `?code=`, « Nouvel exercice », variante du `SelecteurVarianteDev`) :
+  `tirerSansCasParticulier(CAS, generer, varianteId?)` / `sansCasParticulier(CAS, generer, varianteId?)` (en
+  fonction pour une session) — tire une graine, rejoue `generer` sous `avecGraine`, consulte le profil, recommence
+  si c'est un cas particulier. Budget : au moins 12 tirages, puis jusqu'à 400 tant que le temps reste sous 40 ms ;
+  au-delà, la dernière instance (jamais de blocage, jamais d'exception). Une variante (ou un tirage libre) dont
+  60 tirages consécutifs sont tous particuliers est mise en cache « entièrement particulière » : plus aucun
+  filtre ni surcoût — choisie, elle sort telle quelle. Avec `?code=`, l'appli rejoue la graine (aucun filtre).
+  Le générateur en ligne n'a PAS de case.
+- **Brancher un générateur (une ligne)** : dans l'appli, `const CAS = casParticulierFacultatif("gen13",
+  profilCaracteristiquesAlgebriques, PARAMETRES?)` — la fonction `profilInstance` de SON adaptateur, importée de son
+  module de profil LÉGER (jamais `exportEvaluation.ts` s'il tire `docx` : sortir le profil dans un `profil.ts`,
+  comme 5gen55, 5gen58, 5gen62, 6gen148, 6gen162, 56gen54, 56gen120) —, puis envelopper les seuls tirages NEUFS :
+  `demarrerSession(R, sansCasParticulier(CAS, genererLibre))`, `recommencer(tirerSansCasParticulier(CAS,
+  genererLibre))`, `tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id)`, et le « exercices suivants »
+  d'une session ouverte par un code (`if (!premier) return tirerSansCasParticulier(CAS, genererLibre)`). Jamais à
+  l'intérieur de `genererAvecCode`. Socles : une seule ligne `casParticulier: CAS` dans la config
+  (`AppCombinatoire`, `AppEcransTrigo`) ou la prop `casParticulier={CAS}` (`AppTransfertSecondDegre`, `AppMixte56`
+  — profil de l'union : `(x) => estNouvelle(x) ? profilNouvelle(x) : profilAncien(x)`). Un générateur dont le
+  profil n'a pas de cas particulier n'a rien à brancher ; ajouter un cas à un profil déjà branché ne demande rien
+  d'autre. Branchés le 10/12/2026 : les 122 générateurs dont le profil peut rendre un cas particulier facultatif
+  (outil `brancher.py` du dossier de travail `bidons-socle`).
+- **Feuille d'exercices** (panneau, remédiation, assistant de l'élève `compositionEleve.ts`, « Préparer »
+  `composer.ts`, nouveau tirage d'un partage `partageTirage.ts` — tous par `construirePlan`, mode `exercice`) :
+  contrainte `cas: 'complet'` (même `graineInedite` que l'évaluation), paramètres décochés absents, paramètres
+  `variete` libres tant que leur case est cochée (`ContrainteTirage.parametresLibres`), calculatrice seulement si
+  l'en-tête la pose (assistant de l'élève) ; case « Inclure un cas particulier » cochée → la DERNIÈRE question de
+  la variante est un cas particulier, comme en évaluation. Le panneau de la feuille montre maintenant la même
+  sous-rangée que l'évaluation (« Paramètres à inclure », « Inclure un cas particulier » sous une variante qui en
+  admet, `varianteAdmetCasParticulier`) ; infobulle de la case : « Par défaut, les cas trop simples (paramètre nul
+  ou égal à 1, données directes, réponse lisible sans calcul) ne sont pas tirés — ni ici, ni dans le générateur en
+  ligne. Cochez pour en mettre un en dernière question de cette variante. » Repère niveau / durée de la feuille :
+  mêmes instances que la feuille.
+- **Variante entièrement particulière** (choisie par le professeur, elle doit sortir) : deux mécanismes.
+  (1) Déclaration : un cas que le NOM d'une variante annonce n'est pas un cas particulier — le profil ne le marque
+  plus (gen40 « triangle », 6gen31 B-n3-une « 3 objets », 6gen47 / 6gen48 A_aucun / A_tous, 6gen60 « distance des
+  directrices (e rationnelle / irrationnelle) », 56gen125 `special`, 5gen1 / 56gen51 pasDeCE, jamaisNul, Δ < 0 ;
+  6gen9 D1 / D2 et 6gen10 B, C-f, C-k par la règle des verdicts) ; la case disparaît sous ces variantes, qui sortent
+  dans le tirage libre comme avant. (2) Filet : `tirageInstance.ts::varianteToujoursParticuliere` (au plus 100
+  tirages / 25 ms, au moins 60, en cache, comme `varianteToujoursExacte`) — la feuille ne contraint pas le cas
+  d'une telle variante (aucune recherche vaine) ; côté appli, le cache « entièrement particulière » du helper. Seul
+  cas restant au 10/12/2026 : gen69 « boîte à glaçon » et « gaz » (un modèle à une seule transformation, jugé bidon
+  par l'audit) — exclus du tirage libre en ligne et de la feuille par défaut, ils sortent quand on les choisit.
+- **Verdicts retirés du cas particulier** (« un verdict n'est jamais un cas particulier » : issue que l'élève décide
+  par un choix fermé — existence, « aucune / au moins une » — ou découvre au bout du calcul) : 5gen15 et 56gen2
+  « somme infinie inexistante » (≈ 64 % des tirages), gen4 « toutes les solutions rejetées », gen12 « aucun zéro »,
+  5gen1 / 56gen51 « condition toujours vraie » et « pas de CE », 6gen9 « aucune solution » (écran « existence »),
+  6gen10 « inéquation triviale », 6gen14 C / E « aucune solution », 6gen15 E « CE incompatible ». Libellés des
+  cases mis à jour (case retirée quand il ne restait rien). **Gardés** (raccourci visible dans les données,
+  décisions antérieures de l'utilisateur) : gen18 / gen78 « aucune solution » (|k| > 1), 5gen10 / 56gen119,
+  5gen13, 5gen55 / 56gen120, 6gen3 (« sans solution réglée en une ligne »), et `domaine-vide` de 5gen3, 5gen58,
+  5gen62, 56gen54 (décision de l'utilisateur, raccourci « racine ≥ 0 face à un seuil négatif ») — à trancher si
+  le professeur le demande.
+- **Anomalies corrigées** : 5gen9 / 56gen36 « sans déphasage » jugé sur le décalage LU (`phiRetenu`, φ + T/2 quand
+  A < 0) ; 56gen39 : plus de case (aucune de ses variantes n'a de 2e partie) ; 56gen34 `manuel` : profil avec les
+  marqueurs amplitude 1 / pulsation 1 / sans décalage vertical (`profilManuel`) ; 6gen81 vitrail : c ≠ 0 (tirage
+  refait) ; 5gen15 et sa copie 56gen2 : u₁ ≠ 0 (suite nulle, familles algébriques). Contraintes AJOUTÉES dans la
+  boucle de retirage existante (mêmes tables, même ordre de tirage) : seules les graines qui tombaient sur le cas
+  changent.
 
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 

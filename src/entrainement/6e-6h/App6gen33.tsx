@@ -23,6 +23,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeProbabilitesProblemes, lettreEcranProbabilitesProblemes } from "./generateurs6e/probabilitesProblemes/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilProbabilitesProblemes } from "./generateurs6e/probabilitesProblemes/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen33", profilProbabilitesProblemes);
 
 /**
  * `6gen33` — Probabilités : problèmes (chapitre 6 de 6e, « Les probabilités », générateur de clôture
@@ -34,7 +39,7 @@ import { correctionDetailleeProbabilitesProblemes, lettreEcranProbabilitesProble
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionProbabilitesProblemes {
-  return demarrerSessionProbabilitesProblemes(REGLAGES_DEMO, genererExerciceProbabilitesProblemes);
+  return demarrerSessionProbabilitesProblemes(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceProbabilitesProblemes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -120,7 +125,7 @@ export function App6gen33() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionProbabilitesProblemes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteProbabilitesProblemes)));
+    setEtat(demarrerSessionProbabilitesProblemes(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteProbabilitesProblemes), id)));
   }
 
   const exercice = etat.exerciceCourant;

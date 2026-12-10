@@ -33,6 +33,11 @@ import { correctionDetailleeParametresSinusoideGraphique } from "./generateurs56
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { rendreEcranOscillo } from "./generateurs56/parametresSinusoideGraphique/ecransOscillo56";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilParametresSinusoideGraphique, PARAMETRES_SINUSOIDE_GRAPHIQUE } from "../5e-4h/generateurs5e/profilsEvaluationTrigonometrie";
+
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceParametresSinusoideGraphique | ExerciceOscillo>("56gen36", (x) => (estOscillo(x) ? { casParticulier: null } : profilParametresSinusoideGraphique(x)), PARAMETRES_SINUSOIDE_GRAPHIQUE);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -229,6 +234,7 @@ export function App56gen36() {
       genererLibre={genererExercice56gen36Libre}
       genererVariante={variante56gen36}
       estNouvelle={estOscillo}
+      casParticulier={CAS}
       genererLibreNouvelle={genererOscillo}
       rendreAncienne={(p) => <App56gen36Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen36", titre: "Paramètres d'une fonction sinusoïdale — lecture graphique", eyebrow: "5e (6h) — Entraînement", sousTitre: "Fonctions trigonométriques", definition: DEFINITION_OSCILLO, largeurFigure: 300 }}

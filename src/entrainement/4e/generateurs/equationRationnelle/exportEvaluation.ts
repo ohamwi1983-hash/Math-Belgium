@@ -35,7 +35,7 @@ import {
 import { formatEquationDenominateur, formatEquationNumerateur } from "../../ui/formatSimplification";
 import { racinesDistinctes } from "../../moteur/verificationEquationRationnelle";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEquationRationnelle, type VarianteEquationRationnelleId } from "./index";
-import { profilEquationRationnelle, LIBELLE_CAS_EQUATION_RATIONNELLE } from "../profilsEvaluation4eCh2Ch3";
+import { profilEquationRationnelle } from "../profilsEvaluation4eCh2Ch3";
 import { avecDenominateurCommun } from "../../moteur/denominateurCommun";
 
 /**
@@ -371,7 +371,6 @@ const GROUPES_VERDICT: { id: string; label: string; variantes: VarianteEquationR
 
 export const adaptateurEvaluationEquationRationnelle: AdaptateurFeuilleExercices<ExerciceEquationRationnelle> = {
   profilInstance: profilEquationRationnelle,
-  libelleCasParticulier: LIBELLE_CAS_EQUATION_RATIONNELLE,
   titreDocument: "L'inconnue au dénominateur — Évaluation",
   nomFichierBase: "equation-rationnelle",
   genererInstance: genererExerciceEquationRationnelle,

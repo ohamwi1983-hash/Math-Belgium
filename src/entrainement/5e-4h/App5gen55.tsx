@@ -5,6 +5,8 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceInequatio
 import type { IdVarianteInequation } from "./generateurs5e/inequationsTrigo";
 import { DEFINITION_INEQUATIONS_TRIGO } from "./ui5e/definitionInequationsTrigo";
 import type { PhaseInequation } from "./ui5e/formatInequationsTrigo";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilInequationTrigo } from "./generateurs5e/inequationsTrigo/profil";
 
 /**
  * `5gen55` — « Inéquations trigonométriques » (5e ch. 2, § 8, processus 2 APPLIQUER). Résoudre dans
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceInequationTrigo, PhaseInequation> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceInequationTrigo,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteInequation),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("5gen55", profilInequationTrigo),
   largeurFigure: 280,
   nombrePuces: 4,
 };

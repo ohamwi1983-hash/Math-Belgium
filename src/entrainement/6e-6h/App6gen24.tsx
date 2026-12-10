@@ -20,6 +20,11 @@ import { correctionDetailleeQuellePrimitive } from "./generateurs6e/quellePrimit
 import { phasesPourExercice as phasesCorrige24 } from "./moteur6e/typesQuellePrimitive";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilQuellePrimitive } from "./generateurs6e/quellePrimitive/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen24", profilQuellePrimitive);
 
 /**
  * `6gen24` — Quelle primitive ? (condition initiale) (chapitre 4, "Intégrales et primitives",
@@ -37,7 +42,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionQuellePrimitive {
-  return demarrerSessionQuellePrimitive(REGLAGES_DEMO, construireQuellePrimitive);
+  return demarrerSessionQuellePrimitive(REGLAGES_DEMO, sansCasParticulier(CAS, construireQuellePrimitive));
 }
 
 /** Premier exercice : celui du QR code d'une feuille (`?code=`), tiré avec les MÊMES fonctions que
@@ -125,7 +130,7 @@ export function App6gen24() {
     setNumeroExercice((k) => k + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionQuellePrimitive(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteQuellePrimitive)));
+    setEtat(demarrerSessionQuellePrimitive(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteQuellePrimitive), id)));
   }
 
   const exercice = etat.exerciceCourant;

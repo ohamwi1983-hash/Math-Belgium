@@ -58,7 +58,7 @@ export const PARAMETRES_PARABOLE = [
   { id: "sans-translation-horizontale", label: "Translation horizontale" },
   { id: "sans-translation-verticale", label: "Translation verticale" },
   { id: "sans-etirement", label: "Étirement ou compression (|a| ≠ 1)" },
-  { id: "a-entier", label: "Coefficient a fractionnaire" },
+  { id: "a-entier", label: "Coefficient a fractionnaire", variete: true },
 ];
 
 function profilParabole(p: number, q: number, ev: number, cv: number): ProfilInstance {

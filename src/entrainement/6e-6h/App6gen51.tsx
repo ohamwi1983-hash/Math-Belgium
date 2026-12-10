@@ -14,6 +14,8 @@ import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
 import { CourbeGauss } from "./components6e/CourbeGauss";
 import type { EtiquetteGauss } from "./components6e/CourbeGauss";
 import { TablePhi } from "../components/TablePhi";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLoiNormale } from "./generateurs6e/loiNormale/exportEvaluation";
 
 /**
  * `6gen51` — Loi normale (6e ch. 8, § 6, processus 2 APPLIQUER), refondu (audit, lot C) : table de Φ
@@ -62,6 +64,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceLoiNormale, PhaseLoiNormale> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceLoiNormale,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen51", profilLoiNormale),
   definition: DEFINITION_6GEN51,
   attentes: attentesLoiNormale,
   format: FORMAT_6GEN51,

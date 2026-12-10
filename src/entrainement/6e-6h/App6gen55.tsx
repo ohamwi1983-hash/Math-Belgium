@@ -10,6 +10,8 @@ import { phasesPourExercice } from "./moteur6e/typesCercles";
 import { correctionDetailleeCercles } from "./generateurs6e/cercles/corrigeDetaille";
 import { corrigeDeLEcran } from "./ui6e/corrigeCombinatoire";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilCercles } from "./generateurs6e/cercles/exportEvaluation";
 
 /**
  * `6gen55` — Cercles (6e ch. 9, § 2, processus 2 APPLIQUER ; audit du chapitre, lots B et C). Socle
@@ -24,6 +26,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceCercles, PhaseCercles> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceCercles,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen55", profilCercles),
   definition: DEFINITION_6GEN55,
   attentes: attentesCercles,
   recapSepare: true,

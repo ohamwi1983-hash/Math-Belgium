@@ -45,6 +45,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeChoisirModele } from "./generateurs/choisirModele/corrigeDetaille";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilChoisirModele } from "./generateurs/choisirModele/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen69", profilChoisirModele);
 
 /**
  * gen69 — « Choisir le bon modèle » (4e, chapitre 3, section `transformer`, processus 3
@@ -80,7 +85,7 @@ interface EnAttente {
 
 function exerciceInitial(): ExerciceChoisirModele {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceChoisirModele();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceChoisirModele);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceChoisirModele, construireAvecVariante);
 }
 
@@ -169,7 +174,7 @@ export function AppChoisirModele() {
 
   function passerSuivant() {
     if (ecran === NB_ECRANS - 1) {
-      nouvelExercice(genererExerciceChoisirModele());
+      nouvelExercice(tirerSansCasParticulier(CAS, genererExerciceChoisirModele));
       return;
     }
     setEnAttente(null);
@@ -228,7 +233,7 @@ export function AppChoisirModele() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Choisir le bon modèle</h1>
         <p className="app-subtitle">Chapitre 3 — fonctions de référence en contexte</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => nouvelExercice(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => nouvelExercice(tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

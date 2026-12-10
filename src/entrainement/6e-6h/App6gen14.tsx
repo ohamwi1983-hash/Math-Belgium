@@ -53,6 +53,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeEquationsExpLog } from "./generateurs6e/equationsExpLog/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationsExpLog } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen14", profilEquationsExpLog);
 
 /** Mêmes 3 libellés que `OPTIONS` (`components6e/EtapeStatutGEquationsExpLog.tsx`, non exporté) —
  * répliqués ICI pour formater "votre réponse" dans la fiche de consultation. */
@@ -65,7 +70,7 @@ const LIBELLE_ISSUE_G: Record<IssueSimplificationG, string> = {
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEquationsExpLog {
-  return demarrerSessionEquationsExpLog(REGLAGES_DEMO, genererExerciceEquationsExpLog);
+  return demarrerSessionEquationsExpLog(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationsExpLog));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -155,7 +160,7 @@ export function App6gen14() {
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
     setAideUtiliseeParPhase({});
-    setEtat(demarrerSessionEquationsExpLog(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionEquationsExpLog(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

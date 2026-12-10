@@ -35,6 +35,11 @@ import { correctionDetailleePolygones } from "./generateurs6e/polygonesReguliers
 import { phasesDe } from "./moteur6e/typesPolygonesReguliers";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilPolygones } from "./generateurs6e/polygonesReguliers/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen97", profilPolygones);
 
 /**
  * `6gen97` — « Polygones réguliers et racines n-ièmes » (6e, chapitre 5, section « Racines n-ièmes
@@ -47,7 +52,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionPolygones {
-  return demarrerSessionPolygones(REGLAGES_DEMO, genererExercicePolygones);
+  return demarrerSessionPolygones(REGLAGES_DEMO, sansCasParticulier(CAS, genererExercicePolygones));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -122,7 +127,7 @@ export function App6gen97() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionPolygones(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    reinitialiser(demarrerSessionPolygones(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

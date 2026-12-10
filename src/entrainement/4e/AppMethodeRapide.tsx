@@ -43,6 +43,11 @@ import { EnTeteExercice } from "./components/EnTeteExercice";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeSecondDegre, lettrePhaseSecondDegre } from "./generateurs/secondDegre/corrigeDetaille";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilSecondDegre, PARAMETRES_SECOND_DEGRE } from "./generateurs/profilsEvaluation4eCh2Ch3";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen1", profilSecondDegre, PARAMETRES_SECOND_DEGRE);
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -52,7 +57,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSession {
-  return demarrerSession(REGLAGES_DEMO, genererExerciceSecondDegre);
+  return demarrerSession(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceSecondDegre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -193,7 +198,7 @@ export function AppMethodeRapide() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSession(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteSecondDegreId)));
+    setEtat(demarrerSession(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(varianteId as VarianteSecondDegreId), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -23,6 +23,11 @@ import { correctionDetailleeFormeTrigonometrique } from "./generateurs6e/formeTr
 import { avecFractionsNormalisees } from "./ui6e/papierComplexes";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilFormeTrigonometrique } from "./generateurs6e/profilsEvaluationComplexes37-39";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen37", profilFormeTrigonometrique);
 
 /**
  * `6gen37` — Forme trigonométrique, module, argument et opérations (chapitre 7, "Nombres
@@ -36,7 +41,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFormeTrigonometrique {
-  return demarrerSessionFormeTrigonometrique(REGLAGES_DEMO, genererExerciceFormeTrigonometrique);
+  return demarrerSessionFormeTrigonometrique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceFormeTrigonometrique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -121,7 +126,7 @@ export function App6gen37() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionFormeTrigonometrique(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteFormeTrigonometrique)));
+    setEtat(demarrerSessionFormeTrigonometrique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteFormeTrigonometrique), id)));
   }
 
   const exercice = etat.exerciceCourant;

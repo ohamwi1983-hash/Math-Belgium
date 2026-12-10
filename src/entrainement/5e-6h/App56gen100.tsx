@@ -56,11 +56,16 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { Katex } from "../5e-4h/components/Katex";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import type { ReponseResoudre } from "./generateurs56/vitessePosition/moteur/verificationVitessePosition";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilVitessePosition, PARAMETRES_VITESSE_POSITION } from "../5e-4h/generateurs5e/profilsEvaluationDerivees34-35";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen100", profilVitessePosition, PARAMETRES_VITESSE_POSITION);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionVitessePosition {
-  return demarrerSessionVitessePosition(REGLAGES_DEMO, genererExerciceVitessePosition);
+  return demarrerSessionVitessePosition(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceVitessePosition));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -171,7 +176,7 @@ export function App56gen100() {
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionVitessePosition(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionVitessePosition(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

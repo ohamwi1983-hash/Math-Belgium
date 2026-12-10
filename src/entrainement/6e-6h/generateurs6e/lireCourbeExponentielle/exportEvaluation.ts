@@ -1,4 +1,4 @@
-import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, ProfilInstance, SectionExercice } from "../../../export/genererFeuilleExercices";
+import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { latex, texte } from "../../../export/corrigeTableau";
 import type { ExerciceLireCourbeExpo, VarianteLireCourbeExpo } from "../../core6e/lireCourbeExponentielle";
@@ -6,6 +6,8 @@ import { estCroissanteBase } from "../../core6e/lireCourbeExponentielle";
 import { PHASES_LIRE_COURBE_EXPO, consigne, consigneGenerale, figure, reponse } from "../../ui6e/formatLireCourbeExponentielle";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLireCourbeExpo } from "./index";
 import { correctionDetailleeLireCourbeExpo } from "./corrigeDetaille";
+import { profilLireCourbeExpo } from "./profil";
+export { profilLireCourbeExpo };
 
 /**
  * Adaptateur papier de `6gen148` « Lire une courbe exponentielle y = k·aˣ + c ». Énoncé papier : la
@@ -85,9 +87,6 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-export function profilLireCourbeExpo(e: E): ProfilInstance {
-  return { casParticulier: e.c === 0 ? "asymptote-axe" : null, forme: e.variante };
-}
 
 export const adaptateurEvaluationLireCourbeExpo: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Lire une courbe exponentielle — Évaluation",

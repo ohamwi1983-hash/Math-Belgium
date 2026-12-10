@@ -21,6 +21,7 @@ import type { EtatPuceProgression } from "../../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { sansCasParticulier, type CasParticulierFacultatif } from "../../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../../export/corrigeTableau";
 import { CopieEleve } from "../../4e/components/EtapesDetectiveErreurs";
@@ -35,6 +36,10 @@ export interface ConfigAppEcrans<E, P extends string> {
   catalogue: { id: string; label: string }[];
   genererLibre: () => E;
   genererVariante: (id: string) => E;
+  /** « Cas particulier facultatif partout » (10/12/2026) : profil de l'adaptateur — les tirages NEUFS (premier
+   * exercice sans `?code=`, « Nouvel exercice », variante choisie) ne sortent pas de cas particulier ; un
+   * `?code=` rejoue sa graine telle quelle. Absent : tirages d'avant. */
+  casParticulier?: CasParticulierFacultatif<E>;
   /** Largeur maximale de la figure de l'énoncé (px). */
   largeurFigure?: number;
   /** Nombre de puces affichées quand un cas particulier a moins d'écrans (structure fixe). */
@@ -136,7 +141,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
       return demarrerSessionEcrans(def, REGLAGES, () => premier);
     }
     const code = lireCodeDepuisUrl();
-    if (!code) return demarrerSessionEcrans(def, REGLAGES, config.genererLibre);
+    if (!code) return demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(config.casParticulier, config.genererLibre));
     return demarrerSessionEcrans(def, REGLAGES, () => genererAvecCode(code, config.catalogue, config.genererLibre, config.genererVariante));
   });
   const [enAttente, setEnAttente] = useState<TransitionEnAttente<E, P> | null>(null);
@@ -183,7 +188,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
       if (config.auNouvelExercice?.()) return;
-      reinitialiser(demarrerSessionEcrans(def, REGLAGES, config.genererLibre));
+      reinitialiser(demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(config.casParticulier, config.genererLibre)));
       return;
     }
     setEtat(enAttente.etatSuivant);
@@ -259,7 +264,7 @@ export function AppEcransTrigo<E, P extends string>({ config }: { config: Config
         <p className="app-eyebrow">{config.eyebrow ?? "5e — Entraînement"}</p>
         <h1 className="app-title">{config.titre}</h1>
         <p className="app-subtitle">{config.sousTitre ?? "Chapitre 2 — Trigonométrie"}</p>
-        <SelecteurVarianteDev options={config.catalogue} onGenerer={(id) => (config.auChoixVariante?.(id) ? undefined : reinitialiser(demarrerSessionEcrans(def, REGLAGES, () => config.genererVariante(id))))} />
+        <SelecteurVarianteDev options={config.catalogue} onGenerer={(id) => (config.auChoixVariante?.(id) ? undefined : reinitialiser(demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(config.casParticulier, () => config.genererVariante(id), id))))} />
         <ProgressionPuces segments={segments} onSegmentClick={(i) => setFicheOuverte(i)} />
       </header>
       <main className="card">

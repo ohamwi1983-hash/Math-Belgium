@@ -17,6 +17,11 @@ import { correctionDetailleeAnglesAssocies } from "./generateurs/anglesAssocies/
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, nombreDecimalSaisi, segmentsDepuisHistorique, type EcranClos } from "./ui/historiqueProgression";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilAnglesAssocies } from "./generateurs/profilsEvaluation4eCh5";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("gen17", profilAnglesAssocies);
 
 const CONSIGNE_GENERALE = "Détermine la valeur demandée à l'aide des angles associés.";
 
@@ -28,7 +33,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionAnglesAssocies {
-  return demarrerSessionAnglesAssocies(REGLAGES_DEMO, genererExerciceAnglesAssocies);
+  return demarrerSessionAnglesAssocies(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceAnglesAssocies));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -89,7 +94,7 @@ export function AppAnglesAssocies() {
   function forcerVariante(id: string) {
     setEnAttente(null);
     viderHistorique();
-    setEtat(demarrerSessionAnglesAssocies(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteAnglesAssocies)));
+    setEtat(demarrerSessionAnglesAssocies(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteAnglesAssocies), id)));
     setNumeroExercice((n) => n + 1);
   }
 

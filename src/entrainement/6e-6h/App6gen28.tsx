@@ -21,6 +21,11 @@ import { correctionDetailleeLongueurArc } from "./generateurs6e/longueurArc/corr
 import { phasesPourExercice as phasesCorrige28 } from "./moteur6e/typesLongueurArc";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLongueurArc } from "./generateurs6e/longueurArc/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen28", profilLongueurArc);
 
 /**
  * `6gen28` — Longueur d'un arc de courbe (chapitre 4, "Intégrales et primitives"). Même patron que
@@ -34,7 +39,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLongueurArc {
-  return demarrerSessionCalculLongueurArc(REGLAGES_DEMO, genererExerciceLongueurArc);
+  return demarrerSessionCalculLongueurArc(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLongueurArc));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -120,7 +125,7 @@ export function App6gen28() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionCalculLongueurArc(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteLongueurArc)));
+    setEtat(demarrerSessionCalculLongueurArc(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteLongueurArc), id)));
   }
 
   const exercice = etat.exerciceCourant;

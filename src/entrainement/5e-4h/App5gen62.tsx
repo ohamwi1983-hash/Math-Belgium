@@ -5,6 +5,8 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceDomainePa
 import type { IdVarianteDomaineParImage } from "./generateurs5e/domaineParImage";
 import { DEFINITION_DOMAINE_PAR_IMAGE } from "./ui5e/definitionDomaineParImage";
 import type { PhaseDomaineParImage } from "./ui5e/formatDomaineParImage";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDomaineParImage } from "./generateurs5e/domaineParImage/profil";
 
 /**
  * `5gen62` — « Domaine d'une composée par l'image » (5e ch. 1, § 3, processus 2 APPLIQUER). Im g,
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceDomaineParImage, PhaseDomaineParImage> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceDomaineParImage,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteDomaineParImage),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("5gen62", profilDomaineParImage),
   sousTitre: "Chapitre 1 — Fonctions : rappels et compléments",
 };
 

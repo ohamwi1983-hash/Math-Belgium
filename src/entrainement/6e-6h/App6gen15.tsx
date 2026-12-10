@@ -45,6 +45,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeInequationsLog, phasesInequationLog } from "./generateurs6e/inequationsLogarithmiques/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilInequationsLogarithmiques } from "./generateurs6e/profilsEvaluationLogarithmes";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen15", profilInequationsLogarithmiques);
 
 /** Séquence RÉELLEMENT traversée par la famille de l'exercice courant — même reconstruction que
  * `sequencePourExercice` (`ui6e/recapitulatifInequationsLogarithmiques.ts`, non exporté), répliquée
@@ -63,7 +68,7 @@ function sequencePourExercice(exercice: Parameters<typeof phaseInitiale>[0]): Ph
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionInequationLogarithmique {
-  return demarrerSessionInequationLogarithmique(REGLAGES_DEMO, genererExerciceInequationLogarithmique);
+  return demarrerSessionInequationLogarithmique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceInequationLogarithmique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -161,7 +166,7 @@ export function App6gen15() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionInequationLogarithmique(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionInequationLogarithmique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

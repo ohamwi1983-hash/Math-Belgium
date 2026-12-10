@@ -25,6 +25,11 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { correctionDetailleeAffixesRacines } from "./generateurs6e/affixesRacines/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilAffixesRacines } from "./generateurs6e/profilsEvaluationComplexes34-36";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen35", profilAffixesRacines);
 
 /**
  * `6gen35` — Nombres complexes : affixes et racines carrées (chapitre 7, "Nombres complexes",
@@ -38,7 +43,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionAffixesRacines {
-  return demarrerSessionAffixesRacines(REGLAGES_DEMO, genererExerciceAffixesRacines);
+  return demarrerSessionAffixesRacines(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceAffixesRacines));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code / code d'une feuille d'exercices ou d'une
@@ -122,7 +127,7 @@ export function App6gen35() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionAffixesRacines(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteAffixesRacines)));
+    setEtat(demarrerSessionAffixesRacines(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteAffixesRacines), id)));
   }
 
   const exercice = etat.exerciceCourant;

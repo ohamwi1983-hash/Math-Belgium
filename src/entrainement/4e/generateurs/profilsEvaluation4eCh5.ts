@@ -79,7 +79,7 @@ export function profilUnSansLautre(e: ExerciceUnSansLautre): ProfilInstance {
 
 /** Case du panneau (cochée par défaut) : cochée = valeur donnée quelconque, le résultat garde un
  * radical à simplifier ; décochée = triplet pythagoricien, résultat rationnel. */
-export const PARAMETRES_UN_SANS_LAUTRE = [{ id: "valeur-rationnelle", label: "Résultat avec radical (valeur donnée hors triplet pythagoricien)" }];
+export const PARAMETRES_UN_SANS_LAUTRE = [{ id: "valeur-rationnelle", label: "Résultat avec radical (valeur donnée hors triplet pythagoricien)", variete: true }];
 
 export const LIBELLE_CAS_ANGLES_ASSOCIES = "Inclure un cas particulier (relation directe, sans passer par le complémentaire)";
 

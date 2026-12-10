@@ -63,18 +63,15 @@ export function profilPositionDroitePlan(e: ExercicePositionDroitePlan): ProfilI
 // --- gen40 ---------------------------------------------------------------------------------------
 
 /** Section triangulaire (variante « triangle », audit 4e ch. 8, lot D) : trois côtés tracés
- * directement, aucun point auxiliaire — un RACCOURCI, donc un cas particulier (jamais un verdict à
- * décider : le triangle se voit dès que P, Q, R entourent un sommet). */
-export const CAS_SECTION_TRIANGLE = "triangle";
-
-export const LIBELLE_CAS_SECTION_PLANE_SOLIDE = "Inclure un cas direct : section triangulaire (P, Q, R autour d'un sommet, aucun point auxiliaire)";
-
+ * directement, aucun point auxiliaire. Ce n'est plus un cas particulier depuis le 10/12/2026 (« cas
+ * particulier facultatif partout ») : seule la variante « triangle » la tire, et son NOM annonce le cas
+ * — choisie, elle sort telle quelle ; les rangées des gabarits ne tirent jamais de triangle. */
 /** Variantes du manuel (point dans une face, prolongement d'une arête, plan parallèle) : une section
  * triangulaire n'y est PAS un raccourci (point donné à exploiter, parallèles à tracer) — jamais le cas
  * particulier « triangle » ; `forme` préfixée par la variante (même charge dans toutes les séries). */
 export function profilSectionPlaneSolide(e: ExerciceSectionPlaneSolide): ProfilInstance {
   if (e.variante) return { casParticulier: null, forme: `${e.variante}-${e.points.length}-cotes` };
-  return { casParticulier: e.points.length === 3 ? CAS_SECTION_TRIANGLE : null, forme: `${e.points.length}-cotes` };
+  return { casParticulier: null, forme: `${e.points.length}-cotes` };
 }
 
 // --- gen41 ---------------------------------------------------------------------------------------

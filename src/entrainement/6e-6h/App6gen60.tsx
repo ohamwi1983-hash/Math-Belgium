@@ -10,6 +10,8 @@ import { FORMAT_6GEN60, figure6gen60 } from "./ui6e/formatAireExcentriciteConiqu
 import { AppCombinatoire } from "./components6e/AppCombinatoire";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
 import { FigureLieux } from "./components6e/FigureLieux";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilAireExcentriciteConique } from "./generateurs6e/aireExcentriciteConique/exportEvaluation";
 
 /**
  * `6gen60` — Aire, rayons focaux et excentricité (6e ch. 10, § 3, processus 3 TRANSFÉRER ; audit, lots
@@ -24,6 +26,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceAireExcentriciteConique, PhaseAireEx
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceAireExcentriciteConique,
   genererVariante: construireAvecVarianteId,
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen60", profilAireExcentriciteConique),
   definition: DEFINITION_6GEN60,
   attentes: attentesAireExcentriciteConique,
   recapSepare: true,

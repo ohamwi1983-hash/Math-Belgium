@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { EtapeCorrection } from "../../export/genererFeuilleExercices";
 import type { CatalogueVarianteEntree } from "../../export/genererFeuilleExercices";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { tirerSansCasParticulier, type CasParticulierFacultatif } from "../../export/casParticulierFacultatif";
 import { lettreEtape, lignesDeLEtape } from "../../export/corrigeTableau";
 import { CorrigeDetailleEcran } from "../../components/CorrigeDetailleEcran";
 import { ProgressionPuces, type EtatPuceProgression } from "../../components/ProgressionPuces";
@@ -36,6 +37,10 @@ export interface PropsAppTransfert<E> {
   catalogue: CatalogueVarianteEntree[];
   generer: () => E;
   construireAvecVariante: (id: string) => E;
+  /** « Cas particulier facultatif partout » (10/12/2026) : profil de l'adaptateur — les tirages NEUFS (premier
+   * exercice sans `?code=`, « Nouvel exercice », variante choisie) ne sortent pas de cas particulier ; un
+   * `?code=` rejoue sa graine telle quelle. Absent : tirages d'avant. */
+  casParticulier?: CasParticulierFacultatif<E>;
   ecrans: (e: E) => EcranTSD[];
   consigneGenerale: (e: E) => ReactNode;
   blocDonnees: (e: E) => ReactNode;
@@ -71,7 +76,7 @@ export function AppTransfertSecondDegre<E>(props: PropsAppTransfert<E>) {
   const { titre, sousTitre, catalogue, generer, construireAvecVariante } = props;
   const [etat, setEtat] = useState<EtatTransfert<E>>(() => {
     const code = lireCodeDepuisUrl();
-    return demarrer(code ? genererAvecCode(code, catalogue, generer, construireAvecVariante) : generer());
+    return demarrer(code ? genererAvecCode(code, catalogue, generer, construireAvecVariante) : tirerSansCasParticulier(props.casParticulier, generer));
   });
   const [enAttente, setEnAttente] = useState<TransitionEnAttente | null>(null);
   const [historique, setHistorique] = useState<EcranClos[]>([]);
@@ -121,7 +126,7 @@ export function AppTransfertSecondDegre<E>(props: PropsAppTransfert<E>) {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(generer());
+      recommencer(tirerSansCasParticulier(props.casParticulier, generer));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -234,7 +239,7 @@ export function AppTransfertSecondDegre<E>(props: PropsAppTransfert<E>) {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{titre}</h1>
         <p className="app-subtitle">{sousTitre}</p>
-        <SelecteurVarianteDev options={catalogue} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={catalogue} onGenerer={(id) => recommencer(tirerSansCasParticulier(props.casParticulier, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

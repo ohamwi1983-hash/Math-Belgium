@@ -64,7 +64,7 @@ export function profilSecondDegre(e: Exercice): ProfilInstance {
 /** Case du panneau (cochée par défaut) : cochée = racines irrationnelles (radical à simplifier),
  * décochée = racines entières ou rationnelles — pour toutes les questions de la ligne et toutes les
  * séries (≈ 50 % de chaque dans les quatre premières variantes). */
-export const PARAMETRES_SECOND_DEGRE = [{ id: "racines-rationnelles", label: "Racines irrationnelles (radical à simplifier)" }];
+export const PARAMETRES_SECOND_DEGRE = [{ id: "racines-rationnelles", label: "Racines irrationnelles (radical à simplifier)", variete: true }];
 
 export const LIBELLE_CAS_TRINOME = "Inclure un cas particulier (trinôme incomplet : b = 0 ou c = 0)";
 
@@ -75,15 +75,11 @@ export function profilInequationTrinome(e: ExerciceInequation): ProfilInstance {
   return { casParticulier: e.enonce.b === 0 || e.enonce.c === 0 ? "trinome-incomplet" : null };
 }
 
-export const LIBELLE_CAS_EQUATION_RATIONNELLE = "Inclure un cas particulier (toutes les solutions rejetées par les conditions d'existence)";
-
 /** gen4 — l'inconnue au dénominateur : rejeter UNE racine est une étape du cours, pas un cas
- * particulier ; en revanche « toutes les racines rejetées » (S = ∅) déséquilibre deux séries. */
-export function profilEquationRationnelle(e: ExerciceEquationRationnelle): ProfilInstance {
-  const racines = e.equationIsolee?.solution?.racines ?? [];
-  const ce: number[] = e.ce ?? [];
-  const toutesRejetees = racines.length > 0 && racines.every((x) => ce.some((c) => Math.abs(c - x) < 1e-9));
-  return { casParticulier: toutesRejetees ? "aucune-solution" : null };
+ * particulier ; « toutes les racines rejetées » (S = ∅) est un VERDICT (« un verdict n'est jamais un cas
+ * particulier », revue du 10/12/2026 : ce n'est plus un cas particulier, plus de case). */
+export function profilEquationRationnelle(_e: ExerciceEquationRationnelle): ProfilInstance {
+  return { casParticulier: null };
 }
 
 export const LIBELLE_CAS_RELATIONS_RACINES = "Inclure un cas particulier (racines opposées : S = 0)";
@@ -176,13 +172,11 @@ export function profilFormeCanonique(e: ExerciceFormeCanoniqueFonctionReference)
   return { casParticulier: cas([e.th === 0 && "sans-translation-horizontale", e.tv === 0 && "sans-translation-verticale"]) };
 }
 
-export const LIBELLE_CAS_LECTURE_GRAPHIQUE = "Inclure un cas particulier (fonction sans zéro)";
-
-/** gen12 — lecture graphique : « aucun zéro » règle la question des zéros en une ligne. Les
- * intervalles sans tracé, le trou, le point redéfini et une ordonnée à l'origine inexistante sont des
- * pièges de lecture du cours, pas des raccourcis. */
-export function profilCaracteristiquesFonction(e: ExerciceCaracteristiquesFonction): ProfilInstance {
-  return { casParticulier: (e.zeros ?? []).length === 0 ? "aucun-zero" : null };
+/** gen12 — lecture graphique : « aucun zéro » est un VERDICT de lecture (revue du 10/12/2026 : plus un
+ * cas particulier, plus de case). Les intervalles sans tracé, le trou, le point redéfini et une ordonnée
+ * à l'origine inexistante sont des pièges de lecture du cours, pas des raccourcis. */
+export function profilCaracteristiquesFonction(_e: ExerciceCaracteristiquesFonction): ProfilInstance {
+  return { casParticulier: null };
 }
 
 export const LIBELLE_CAS_ETUDE_ALGEBRIQUE = "Inclure un cas particulier (pas de zéro, k = 0 ou argument sans constante)";
