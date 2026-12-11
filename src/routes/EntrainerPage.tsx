@@ -5,7 +5,7 @@ import { LEVELS, findChapter } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
 import { anneeDeDepart } from '../lib/anneeAccueil'
-import { lireDernieresEtapes } from '../lib/parcoursChapitre'
+import { lireDernieresEtapes, lireParcours, pointAReprendre } from '../lib/parcoursChapitre'
 import { EVENEMENT_SUIVI, lireEssais } from '../lib/suiviEssais'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
 import { avecDepuis, exerciceDeLEtat, idExercice, useRamenerExercice } from '../lib/retourGenerateur'
@@ -47,6 +47,26 @@ function generateursDuChapitre(chapter: ChapterContent, essais: ReturnType<typeo
   return res
 }
 
+/** Point où l'élève en est dans ce chapitre (premier point pas encore compris, s'il a commencé), sinon `null`. */
+function pointEnCours(chapter: ChapterContent): number | null {
+  const etat = lireParcours(chapter)
+  if (etat.derniere === null && etat.lues.length === 0) return null
+  return pointAReprendre(chapter, etat)?.number ?? null
+}
+
+/** Ordre de la liste (12/12/2026) : « à revoir » d'abord, puis les exercices du point où l'élève en est (et des points
+ * qui suivent, le plus proche d'abord), puis le reste par état (nouveau, réussi), ordre du chapitre à égalité. */
+function ordonner(lignes: LigneGenerateur[], enCours: number | null): LigneGenerateur[] {
+  const triees = trierParEtat(lignes)
+  if (enCours === null) return triees
+  const revoir = triees.filter((l) => l.etat === 'revoir')
+  const autres = triees.filter((l) => l.etat !== 'revoir')
+  const proche = autres.filter((l) => l.etape !== null && l.etape >= enCours).sort((a, b) => (a.etape ?? 0) - (b.etape ?? 0))
+  const premier = proche[0]?.etape
+  const duPoint = premier === undefined ? [] : proche.filter((l) => l.etape === premier)
+  return [...revoir, ...duPoint, ...autres.filter((l) => !duPoint.includes(l))]
+}
+
 /** Chapitre de départ : `?niveau=&chapitre=`, sinon le dernier ouvert de l'année, sinon le premier de l'année. */
 function chapitreDeDepart(params: URLSearchParams): ChapterContent {
   const niveau = params.get('niveau')
@@ -79,7 +99,8 @@ export function EntrainerPage() {
   // si ce générateur est au-delà des 6 premiers, puis sa ligne ramenée à l'écran (`useRamenerExercice`).
   const [tout, setTout] = useState(() => {
     const id = exerciceDeLEtat(location.state)
-    return !!id && trierParEtat(generateursDuChapitre(chapitreDeDepart(params), lireEssais())).findIndex((l) => l.id === id) >= VISIBLES
+    const c = chapitreDeDepart(params)
+    return !!id && ordonner(generateursDuChapitre(c, lireEssais()), pointEnCours(c)).findIndex((l) => l.id === id) >= VISIBLES
   })
   useRamenerExercice()
   const [essais, setEssais] = useState(lireEssais)
@@ -104,7 +125,7 @@ export function EntrainerPage() {
     setParams({ niveau: chapitre.levelSlug, chapitre: chapitre.slug }, { replace: true })
   }, [chapitre, params, setParams])
 
-  const lignes = useMemo(() => trierParEtat(generateursDuChapitre(chapitre, essais)), [chapitre, essais])
+  const lignes = useMemo(() => ordonner(generateursDuChapitre(chapitre, essais), pointEnCours(chapitre)), [chapitre, essais])
   const visibles = tout ? lignes : lignes.slice(0, VISIBLES)
   const base = `/${chapitre.levelSlug}/${chapitre.slug}/exercices`
   const feuilles = estChapitreFonctionnel(chapitre.levelSlug, chapitre.slug)
@@ -160,41 +181,11 @@ export function EntrainerPage() {
           </select>
         </div>
 
-        {feuilles && (
-          <section aria-labelledby="ge-ent-feuille">
-            <h2 id="ge-ent-feuille">Une feuille d’exercices à imprimer</h2>
-            <div className="ge-ent-cartes" role="radiogroup" aria-labelledby="ge-ent-feuille" style={{ marginTop: 10 }}>
-              {cartes.map((c, i) => (
-                <button
-                  key={c.id}
-                  id={`ge-feuille-${c.id}`}
-                  type="button"
-                  role="radio"
-                  aria-checked={feuille === c.id}
-                  tabIndex={feuille === c.id ? 0 : -1}
-                  className="ge-ent-carte"
-                  onClick={() => setFeuille(c.id)}
-                  onKeyDown={(e) => choisirCarte(e, i)}
-                >
-                  <span className="ge-ent-carte-titre">{c.titre}</span>
-                  <span className="ge-ent-carte-sous">{c.sous}</span>
-                </button>
-              ))}
-            </div>
-            <Link className="ge-bouton-plein ge-ent-creer" to={lienFeuille} style={{ marginTop: 12 }}>
-              Créer ma feuille ›
-            </Link>
-            <p className="ge-ent-note" style={{ marginTop: 8 }}>
-              Feuille et corrigé à imprimer ou à télécharger, avec un QR code par exercice pour le refaire en ligne.
-            </p>
-          </section>
-        )}
-
         <section aria-labelledby="ge-ent-gens">
-          <h2 id="ge-ent-gens">{feuilles ? 'Ou un exercice corrigé tout de suite' : 'Un exercice corrigé tout de suite'}</h2>
+          <h2 id="ge-ent-gens">Un exercice corrigé tout de suite</h2>
           {aRevoir > 0 && (
             <p className="ge-ent-note" style={{ marginTop: 4 }}>
-              Commence par {aRevoir === 1 ? 'l’exercice « à revoir »' : `les ${aRevoir} exercices « à revoir »`} : ce sont ceux qui t’ont posé problème.
+              Commence par {aRevoir === 1 ? 'l’exercice « à revoir » : c’est celui qui t’a posé problème.' : `les ${aRevoir} exercices « à revoir » : ce sont ceux qui t’ont posé problème.`}
             </p>
           )}
           {lignes.length === 0 ? (
@@ -238,6 +229,36 @@ export function EntrainerPage() {
             </button>
           )}
         </section>
+
+        {feuilles && (
+          <section aria-labelledby="ge-ent-feuille">
+            <h2 id="ge-ent-feuille">Ou une feuille d’exercices à imprimer</h2>
+            <div className="ge-ent-cartes" role="radiogroup" aria-labelledby="ge-ent-feuille" style={{ marginTop: 10 }}>
+              {cartes.map((c, i) => (
+                <button
+                  key={c.id}
+                  id={`ge-feuille-${c.id}`}
+                  type="button"
+                  role="radio"
+                  aria-checked={feuille === c.id}
+                  tabIndex={feuille === c.id ? 0 : -1}
+                  className="ge-ent-carte"
+                  onClick={() => setFeuille(c.id)}
+                  onKeyDown={(e) => choisirCarte(e, i)}
+                >
+                  <span className="ge-ent-carte-titre">{c.titre}</span>
+                  <span className="ge-ent-carte-sous">{c.sous}</span>
+                </button>
+              ))}
+            </div>
+            <Link className="ge-bouton-plein ge-ent-creer" to={lienFeuille} style={{ marginTop: 12 }}>
+              Créer ma feuille ›
+            </Link>
+            <p className="ge-ent-note" style={{ marginTop: 8 }}>
+              Feuille et corrigé à imprimer ou à télécharger, avec un QR code par exercice pour le refaire en ligne.
+            </p>
+          </section>
+        )}
 
         {feuilles && (
           <Link className="ge-bouton-contour ge-ent-blanche" to={`${base}?type=blanche&duree=20`}>

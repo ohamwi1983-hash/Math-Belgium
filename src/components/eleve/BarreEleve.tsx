@@ -4,6 +4,7 @@ import { LEVELS, findChapter } from '../../content/chaptersIndex'
 import { anneeDeDepart } from '../../lib/anneeAccueil'
 import { lireDernieresEtapes } from '../../lib/parcoursChapitre'
 import { ROUTE_ENTRAINER, ROUTE_PLAN, lienEntrainer } from '../../lib/guideEleve'
+import { lienPreparerInterro } from '../../lib/lienInterro'
 import { IconeEleve, type NomIconeEleve } from './IconesEleve'
 import './guideEleve.css'
 
@@ -83,7 +84,8 @@ export function HoteBarreEleve() {
   if (!actif) return null
   const niveau = chapitreDe(pathname)?.levelSlug ?? anneeDeDepart()
   const chapitre = chapitreDe(pathname)?.slug
-  const liens: Record<Onglet, string> = { accueil: '/', cours: lienCours(pathname), entrainer: lienEntrainer(niveau, chapitre), interro: ROUTE_PLAN }
+  // « Mon interro » : plan prérempli si le professeur a annoncé une interro (12/12/2026, `lib/lienInterro.ts`).
+  const liens: Record<Onglet, string> = { accueil: '/', cours: lienCours(pathname), entrainer: lienEntrainer(niveau, chapitre), interro: lienPreparerInterro() }
   return (
     <nav className="ge-barre no-export" aria-label="Navigation de l’élève">
       {ONGLETS.map((o) => (

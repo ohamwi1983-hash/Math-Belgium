@@ -40,6 +40,9 @@ paths:
   - "src/routes/{HomePage,EntrainerPage}.tsx"
   - "src/entrainement/components/FinExercice.tsx"
   - "src/components/chapter/{FinEtape,CarteChapitre}.tsx"
+  - "src/components/RetourEnHaut.tsx"
+  - "src/lib/{lienInterro,useEssais,rechercheIndex}.ts"
+  - "src/components/chapter/{ReviserVue,ExerciseGeneratorSection}.tsx"
 ---
 
 # Côté élève, sans compte
@@ -388,8 +391,8 @@ l'onglet, `<h1>`, carte de l'accueil, liens du plan, « Effacer ma progression�
   - **le plan** : rangée des jours (puces « ven 27 » … jusqu'à l'interro, en rose ; aujourd'hui plein ; à partir
     d'avant-hier ; un jour passé fait porte ✓ ; défile seule sur téléphone), carte « Aujourd'hui · n min » avec « k sur
     N » et **au plus trois tâches concrètes** (`grouperTaches`) — case à cocher (zone 44 px, barrée une fois faite),
-    libellé (« Relire « L'essentiel » du point 1 », « Faire 3 exercices de **6gen58** », « Teste-toi : 5 cartes du
-    point 2 », « Évaluation blanche (20 min) puis corrigé »), sous-titre (« tu y as eu des difficultés mercredi » =
+    libellé (« Relire « L'essentiel » du point 1 », « Faire 3 exercices : Tableau de fréquences (**gen30**) » depuis le 12/12/2026, « Teste-toi : 5 cartes du
+    point 2 », « Interro blanche (20 min) puis corrigé »), sous-titre (« tu y as eu des difficultés mercredi » =
     dernier essai raté de ce générateur dans les 14 jours, sinon « proposé par ton professeur », sinon le titre de la
     carte) et **« Go »** (le premier « Go » non fait est plein ; nom accessible « Go — faire 3 exercices de 6gen58 ») →
     l'étape (`#section`), le générateur (`generatorLink`, nouvel onglet s'il n'est pas migré), les cartes (`#reviser`),
@@ -485,7 +488,7 @@ groupée faite quand toutes ses tâches le sont, cases cochées d'office) :
    tenir dans le temps choisi (1 exercice, sans relecture, puis exercices retirés aux étapes non à
    retravailler). Jours restants : mélange (exercices, à retravailler d'abord). Cartes qui reviennent :
    le lendemain, 3 jours, une semaine (revues n° 2, 3, 4), sur le premier jour de travail suivant, avant la
-   veille, sans dépasser temps + 10 min.
+   veille, sans dépasser le temps choisi (12/12/2026 ; avant : temps + 10 min — voir « Parcours élève, chantier B »).
 2. **Jours passés** : statut fait / en partie / pas fait ; ce qui n'est pas coché est reporté sur les
    jours à partir d'aujourd'hui, **jamais plus de 10 min de plus par jour** (`SURPLUS_MAX`), exercices un
    par un, la veille ne prend que des cartes. D'abord l'essentiel (cartes, premier exercice de chaque
@@ -694,7 +697,8 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   d'accroche existant, lu par le plan de révision) ; code devenu inconnu → « Ton code de classe ne marche plus » +
   « Entrer le nouveau code » (rien n'est effacé ici, `/classe` s'en charge). **Trois portes** (`PortesAccueil`,
   `data-visite="portes"`) : Mon cours (« Reprendre : chapitre, point n » = dernière étape ouverte de l'année, sinon
-  `/#chapitres`), M'entraîner (`/entrainer?niveau=&chapitre=`), Préparer mon interro (`/suivi/plan`). Ligne « Pas
+  `/#chapitres`), M'entraîner (`/entrainer?niveau=&chapitre=`), Préparer mon interro (`/suivi/plan` ; depuis le 12/12/2026,
+  premier point pas compris et plan prérempli si une interro est annoncée : section « Parcours élève, chantier B »). Ligne « Pas
   encore de classe ? Entre le code donné par ton professeur » (→ `/classe`) sans code gardé. La liste des chapitres
   de l'année reste dessous (`id="chapitres-<niveau>"`, `/#chapitres` y fait défiler) : le pré-rendu garde les liens
   de TOUS les chapitres et le script en ligne d'`index.html` est inchangé (même logique qu'`anneeDeDepart`) — depuis le
@@ -1016,3 +1020,48 @@ le 01/12/2026, la question SEULEMENT si l'élève coche « Joindre ma question �
   unique (pastille, « Déjà signalé » sans lot), carte du professeur (4 élèves pour 10 lignes, passages triés, « et 3
   autres passages » dépliable), sans 0017 (élève : premier passage à six arguments puis « Déjà signalé » ; professeur :
   relu sans lot) — 867 vérifications, 0 échec, 0 erreur console, `scrollWidth` = largeur.
+
+
+## Parcours élève, chantier B (12/12/2026, audit du parcours élève du 11/12/2026)
+
+Vérification : `scripts/verif-eleve/verif-parcours-b.mjs` (build de production + `vite preview`, iPhone 13 et 1 280 px, sombre).
+
+- **Défilement** (`components/RetourEnHaut.tsx`, monté dans `App.tsx`) : nouveau `pathname` → haut de page ; retour arrière /
+  avant du navigateur → position gardée par entrée d'historique (`location.key`, en mémoire), réessayée 1,5 s (pages
+  `lazy`), abandonnée si l'élève défile ; JAMAIS avec un fragment `#…` (logique par point de `ChapterPage`, `/#chapitres`)
+  ni avec l'état `{ exercice }` (`useRamenerExercice`) ; un changement de la seule recherche ne défile pas.
+- **« Continuer » / « Reprendre »** : premier point pas encore compris (`parcoursChapitre.ts::pointAReprendre`), sur la carte
+  (`BlocReprendre`, pastille « en cours » de la liste au même point) et la porte « Mon cours ». Tous compris → bloc
+  **« Chapitre terminé »** (`FinChapitre`, `.ge-fin-chapitre`) : « Réviser », « S'entraîner », « Chapitre suivant : titre ›
+  » (`CarteChapitre.tsx::chapitreSuivant` = `chapitresDuSite` : ordre du professeur connecté, de la classe gardée — 0022 —,
+  sinon du site ; rien après le dernier). Porte de l'accueil : « Chapitre suivant : titre », ou « Chapitre terminé : titre ».
+- **« Préparer mon interro » / « Mon interro »** (`lib/lienInterro.ts`) : prochaine interro de la version gardée
+  (`classe:derniere`, `pageAuJour`) → `pageClasse.ts::lienPlanRevision` (le même lien que « Je prépare mon interro » de la
+  carte ; porte d'une année : seulement si l'interro porte sur cette année ; relu quand la carte « Ma classe » relit la page).
+  Sinon `/suivi/plan`, qui part du chapitre du dernier point ouvert de l'année (`lireDernieresEtapes`), puis du dernier
+  travaillé.
+- **État « à revoir / nouveau / réussi »** partout où un exercice est proposé : cartes « À toi » (`CarteAToi`, pastille
+  `.carte-atoi-etat`), onglet Exercices, fin du point, `/entrainer` — `etatGenerateur` sur `useEssais()` (`lib/useEssais.ts`,
+  lecture seule, `null` au pré-rendu : aucune pastille dans les pages pré-rendues).
+- **Exercices corrigés d'abord** : onglet « Exercices · corrigés » = « Pour commencer » (à revoir, puis les exercices du point
+  où l'élève en est, s'il a commencé), « Les exercices de chaque point », puis « Ou une feuille à imprimer »
+  (`ExerciseGeneratorSection`). `/entrainer` : « Un exercice corrigé tout de suite » d'abord (à revoir, puis point en cours,
+  puis le reste par état), ensuite « Ou une feuille d'exercices à imprimer » et l'interro blanche.
+- **« Teste-toi »** (`ReviserVue.tsx::PaquetDesPointsLus`) : cartes des points compris + du dernier point ouvert ; aucun →
+  celles du premier point et « Tu n'as pas encore lu de point… » ; bouton « Tout le chapitre (n cartes) » (`aria-pressed`).
+- **Plan** : nom de l'exercice ET code (décision du professeur du 12/12/2026) — « Faire 1 exercice : Tableau de fréquences
+  (gen30) », jours suivants « 3 exercices « Titre » (gen30) » (RichText). Temps : le plan de base tient dans le temps choisi
+  (revues et mélange sans « + 10 min », cartes réduites à parts égales — au moins une par point — si elles débordent,
+  l'essentiel d'un seul jour aussi) ; un jour plus long (interro blanche de 20 min, rattrapage des jours ratés `SURPLUS_MAX`,
+  trop de points) est DIT : « Ce jour-là, compte environ 20 min. » / « Aujourd'hui, compte environ … : un peu plus que tes
+  15 min. » (`.plan-plus-long`). Tests : `scripts/tester-plan-revision.mts` (21).
+- **Noms** : « Interro blanche » partout côté élève (plan, assistant, onglet Exercices) ; l'assistant
+  `/{niveau}/{chapitre}/exercices` et `/exercice` (ex-« Me préparer à l'évaluation ») s'appelle **« Créer une feuille ou une
+  interro blanche »** (`guideEleve.ts::NOM_ASSISTANT_ELEVE`). Pas fait (zone `src/entrainement/**` d'un autre chantier) :
+  le document imprimé garde son surtitre « Évaluation blanche » (`assemblerEvaluationHtml.ts`) et
+  `compositionEleve.ts` son titre interne (retiré par ce surtitre).
+- **Recherche** (`rechercheIndex.ts`) : aussi les mots du cours (`lexique` : mot + formes → le point où il est expliqué, sinon
+  `#reviser` ; contexte « Mot du cours · … », définition en détail) et les exercices (titre + code « Tableau de fréquences
+  (gen30) », une entrée par code et par année → la page du générateur, nouvel onglet s'il n'est pas rapatrié ; code tapé en
+  entier : +25). Index : 292 → 2 533 entrées (texte indexé ≈ 103 k → 246 k caractères ; le contenu est déjà dans le paquet,
+  module `rechercheIndex` 3,4 → 4,9 Ko, 1,7 → 2,3 Ko compressé), toujours chargé au premier focus.

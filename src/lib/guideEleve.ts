@@ -16,6 +16,11 @@ export const ROUTE_ENTRAINER = '/entrainer'
 /** Plan de révision (chantier A : « Je prépare mon interro »). */
 export const ROUTE_PLAN = '/suivi/plan'
 
+/** Nom côté élève de l'assistant `/exercice` et `/{niveau}/{chapitre}/exercices` (décision du 12/12/2026) : il crée un
+ * DOCUMENT à imprimer ou à télécharger — une feuille d'exercices ou une interro blanche, avec le corrigé. Ancien nom
+ * « Me préparer à l'évaluation », trop proche de « Préparer mon interro » (le plan de révision, un autre outil). */
+export const NOM_ASSISTANT_ELEVE = 'Créer une feuille ou une interro blanche'
+
 export function lienEntrainer(niveau?: string | null, chapitre?: string | null): string {
   const p = new URLSearchParams()
   if (niveau) p.set('niveau', niveau)

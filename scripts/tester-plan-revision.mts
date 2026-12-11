@@ -73,8 +73,8 @@ test('plan sur 7 jours : une étape par jour, mélange, évaluation blanche l’
   assert.ok(base[5].taches.some((t) => t.type === 'blanche' && t.minutes === 20))
   assert.deepEqual(base[6].taches.map((t) => t.type), ['cartesRevoir'])
   assert.equal(base[7].taches.length, 0)
-  // Aucun jour au-delà du temps choisi + 10 min (la blanche fait 20 min à elle seule).
-  for (const j of base) if (j.role !== 'blanche') assert.ok(minutes(j) <= 20 + SURPLUS_MAX, `${j.jour} : ${minutes(j)} min`)
+  // Aucun jour au-delà du temps choisi (12/12/2026 : plus de « temps + 10 min » dans le plan de base).
+  for (const j of base) assert.ok(minutes(j) <= 20, `${j.jour} : ${minutes(j)} min`)
 })
 
 test('cartes qui reviennent : le lendemain, 3 jours, une semaine (avant la veille)', () => {
@@ -148,9 +148,9 @@ test('cartes revues un jour suivant : les cartes manquées de la veille comptent
   assert.ok(cartesJ1.faite)
 })
 
-test('peu de temps (10 min) : relecture et exercices réduits, jamais au-delà de 20 min', () => {
+test('peu de temps (10 min) : relecture et exercices réduits, jamais au-delà des 10 min (sauf l’interro blanche, 20 min)', () => {
   const base = planDeBase(reglages({ minutesParJour: 10, etapes: [etape(1, { cartes: 4, aRetravailler: true }), etape(2)] }))
-  for (const j of base) if (j.role !== 'blanche') assert.ok(minutes(j) <= 10 + SURPLUS_MAX, `${j.jour} : ${minutes(j)} min`)
+  for (const j of base) assert.ok(minutes(j) <= (j.role === 'blanche' ? 20 : 10), `${j.jour} : ${minutes(j)} min`)
   assert.equal(base[0].taches.find((t) => t.type === 'exercices')!.nombre, 1)
 })
 
@@ -159,7 +159,23 @@ test('beaucoup d’étapes (12 étapes, 5 jours) : toutes vues, par paquets, une
   const base = planDeBase(reglages({ etapes, interro: '2026-11-30' }))
   const apprises = base.filter((j) => j.role === 'apprendre').flatMap((j) => j.etapes)
   assert.deepEqual(apprises, etapes.map((e) => e.cle))
-  for (const j of base) if (j.role !== 'blanche') assert.ok(minutes(j) <= 20 + SURPLUS_MAX, `${j.jour} : ${minutes(j)} min`)
+  for (const j of base) assert.ok(minutes(j) <= 20, `${j.jour} : ${minutes(j)} min`)
+})
+
+test('le plan tient dans le temps choisi même avec beaucoup de cartes (audit du 11/12/2026 : 15 min → 23 à 32 min)', () => {
+  // 4e « Statistique descriptive » : 9 points, 3 à 5 cartes chacun, 15 min par jour, 5 et 7 jours.
+  const etapes = Array.from({ length: 9 }, (_, i) => etape(i + 1, { cartes: 3 + (i % 3) }))
+  for (const interro of ['2026-11-30', '2026-12-02']) {
+    for (const m of [10, 15, 20, 30]) {
+      const base = planDeBase(reglages({ etapes, interro, minutesParJour: m }))
+      for (const j of base) assert.ok(minutes(j) <= (j.role === 'blanche' ? Math.max(m, 20) : m), `${m} min, ${j.jour} (${j.role}) : ${minutes(j)} min`)
+      // Chaque point garde sa tâche le jour où il est appris.
+      for (const j of base.filter((x) => x.role === 'apprendre')) for (const e of j.etapes) assert.ok(j.taches.some((t) => t.etape === e), `${e} sans tâche le ${j.jour}`)
+    }
+  }
+  // Trop de points pour le temps : au moins une carte par point, et le jour dépasse (la page le dit à l'élève).
+  const serre = planDeBase(reglages({ etapes: Array.from({ length: 18 }, (_, i) => etape(i + 1, { cartes: 5 })), debut: '2026-12-01', interro: '2026-12-03', minutesParJour: 10 }))
+  assert.ok(serre[0].taches.filter((t) => t.type === 'cartes').every((t) => t.nombre >= 1))
 })
 
 test('interro demain : un seul jour, l’essentiel (cartes « À revoir » + un exercice par étape)', () => {
@@ -171,7 +187,7 @@ test('interro demain : un seul jour, l’essentiel (cartes « À revoir » + un 
   assert.equal(t[0].nombre, 2)
   assert.equal(t[1].etape, 'suites#s2') // l'étape à retravailler d'abord
   assert.ok(t.filter((x) => x.type === 'exercices').every((x) => x.nombre === 1))
-  assert.ok(minutes(plan.jours[0]) <= 20 + SURPLUS_MAX)
+  assert.ok(minutes(plan.jours[0]) <= 20)
 })
 
 test('interro demain et jour libre demandé : le seul jour reste un jour de travail', () => {

@@ -320,3 +320,8 @@ body:has(.suivi-page) { background: var(--paper); }
 .suivi-pas-compris-passages li { margin: 2px 0; font-size: 15.5px; line-height: 1.45; }
 .plan-passages { display: block; margin: 2px 0 0; font: 400 14.5px/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
 .plan-passages .math-inline { max-width: 100%; }
+
+/* Jour plus long que le temps choisi (interro blanche de 20 min, rattrapage, beaucoup de points ; 12/12/2026) : dit en clair. */
+.plan-plus-long { font-weight: 600; color: var(--ink); }
+.plan-jour-ligne > .plan-plus-long { display: block; margin-top: 2px; }
+p.plan-plus-long { margin: 0 0 8px; }

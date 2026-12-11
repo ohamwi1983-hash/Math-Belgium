@@ -43,10 +43,21 @@ export interface RepriseAccueil {
   slug: string
   numero: number
   href: string
+  /** Chapitre terminé (tous les points compris, 12/12/2026) : titre du chapitre suivant (`href` y mène), ou `null` si
+   * c'était le dernier de l'année (`href` mène au chapitre, qui affiche « Chapitre terminé »). Absent : chapitre en cours. */
+  suivant?: string | null
 }
 
-/** Les trois portes d'une année. « Mon cours » reprend la dernière étape ouverte, sinon mène aux chapitres. */
-export function PortesAccueil({ niveau, reprise }: { niveau: string; reprise: RepriseAccueil | null }) {
+/** Texte de la porte « Mon cours » : point à reprendre (le premier pas encore compris), chapitre suivant, ou fini. */
+function texteReprise(r: RepriseAccueil): string {
+  if (r.suivant === undefined) return `Reprendre : ${r.chapitre}, point ${r.numero}`
+  return r.suivant ? `Chapitre suivant : ${r.suivant}` : `Chapitre terminé : ${r.chapitre}`
+}
+
+/** Les trois portes d'une année. « Mon cours » reprend le premier point pas encore compris du dernier chapitre ouvert,
+ * sinon mène aux chapitres. « Préparer mon interro » : le plan prérempli si le professeur a annoncé une interro
+ * (`lib/lienInterro.ts`), sinon le plan (`/suivi/plan`). */
+export function PortesAccueil({ niveau, reprise, lienInterro = ROUTE_PLAN }: { niveau: string; reprise: RepriseAccueil | null; lienInterro?: string }) {
   return (
     <nav className="ge-portes" aria-label="Que veux-tu faire ?" data-visite="portes">
       <Porte
@@ -54,10 +65,16 @@ export function PortesAccueil({ niveau, reprise }: { niveau: string; reprise: Re
         icone="cours"
         ton="cours"
         titre="Mon cours"
-        texte={reprise ? `Reprendre : ${reprise.chapitre}, point ${reprise.numero}` : 'Choisis un chapitre et lis-le point par point'}
+        texte={reprise ? texteReprise(reprise) : 'Choisis un chapitre et lis-le point par point'}
       />
       <Porte to={lienEntrainer(niveau, reprise?.slug)} icone="entrainer" ton="entrainer" titre="M’entraîner" texte="Exercices corrigés, feuille, interro blanche" />
-      <Porte to={ROUTE_PLAN} icone="interro" ton="interro" titre="Préparer mon interro" texte="Mon plan jour par jour et ma progression" />
+      <Porte
+        to={lienInterro}
+        icone="interro"
+        ton="interro"
+        titre="Préparer mon interro"
+        texte={lienInterro === ROUTE_PLAN ? 'Mon plan jour par jour et ma progression' : 'Interro annoncée par ton professeur : ton plan jour par jour'}
+      />
     </nav>
   )
 }
@@ -78,7 +95,7 @@ type EtatClasse = { page: PageEleve | null; codePerime: boolean }
  * format `lienPlanRevision` de `pageClasse.ts`) et devoir le plus proche. Affiche tout de suite la version
  * gardée sur l'appareil, puis la relit en tâche de fond (si Supabase est configuré).
  */
-export function CarteMaClasse({ code }: { code: string }) {
+export function CarteMaClasse({ code, onMiseAJour }: { code: string; /** La page relue a été gardée (porte « Préparer mon interro » à relire). */ onMiseAJour?: () => void }) {
   const [etat, setEtat] = useState<EtatClasse>(() => ({ page: lirePageGardee(code)?.page ?? null, codePerime: false }))
   const [ouvert, setOuvert] = useState(false)
 
@@ -94,6 +111,7 @@ export function CarteMaClasse({ code }: { code: string }) {
         if (!actif) return
         if (r.statut === 'ok') {
           setEtat({ page: garderPage(code, r.page, new Date()), codePerime: false })
+          onMiseAJour?.()
         } else if (r.statut === 'inconnu') setEtat((e) => ({ ...e, codePerime: true }))
       } catch {
         /* hors ligne : la version gardée reste affichée */
@@ -103,6 +121,7 @@ export function CarteMaClasse({ code }: { code: string }) {
       actif = false
       clearTimeout(minuteur)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- relue une fois par code
   }, [code])
 
   const aujourdhui = dateLocale(new Date())

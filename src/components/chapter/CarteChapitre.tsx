@@ -1,8 +1,11 @@
 import { useRef } from 'react'
 import type { AnchorHTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import type { ChapterContent, ChapterSection } from '../../content/types'
+import { Link } from 'react-router-dom'
 import type { EtatParcours } from '../../lib/parcoursChapitre'
-import { titreCourt } from '../../lib/parcoursChapitre'
+import { pointAReprendre, titreCourt } from '../../lib/parcoursChapitre'
+import { chapitresDuSite, useOrdreDuSite, type OrdreChapitres } from '../../lib/ordreChapitres'
+import { RichText } from '../Math'
 import { Icone } from './Icones'
 import '../eleve/guideEleve.css'
 
@@ -102,31 +105,43 @@ export function BarreProgression({ lues, total }: { lues: number; total: number 
   )
 }
 
+/** Chapitre qui suit dans l'année, dans l'ordre qui s'applique au site (professeur connecté, classe de l'élève — code
+ * gardé, règle 0022 —, sinon l'ordre du site). `null` après le dernier chapitre de l'année. */
+export function chapitreSuivant(chapter: ChapterContent, ordre: OrdreChapitres | null | undefined): ChapterContent | null {
+  const liste = chapitresDuSite(chapter.levelSlug, ordre)
+  const i = liste.findIndex((c) => c.slug === chapter.slug)
+  return i >= 0 ? (liste[i + 1] ?? null) : null
+}
+
 /**
- * Haut de la carte (maquette « chapitre » du 27/11/2026) : « Tu en es au point n sur N » (dernier point
- * ouverte), sa durée, la barre de position et « Continuer : titre › » ; jamais ouvert : « Commencer ». Le
- * nombre de points compris reste dit en petit (et par les ✓ de la liste).
+ * Haut de la carte (maquette « chapitre » du 27/11/2026) : « Tu en es au point n sur N », sa durée, la barre de position
+ * et « Continuer : titre › » ; jamais ouvert : « Commencer ». Le nombre de points compris reste dit en petit (et par les ✓
+ * de la liste). Depuis le 12/12/2026 (audit du parcours élève, défaut 4) : « Continuer » mène au PREMIER point pas encore
+ * compris (`pointAReprendre`), jamais à un point déjà compris ; tous compris → « Chapitre terminé » avec Réviser,
+ * S'entraîner et « Chapitre suivant » (ordre de l'année, ou celui du professeur — `chapitreSuivant`).
  */
 export function BlocReprendre({ chapter, etat, aller, durees }: { chapter: ChapterContent; etat: EtatParcours; aller: Aller; durees: Record<string, number> }) {
+  const { ordre } = useOrdreDuSite()
   const sections = chapter.sections
   if (!sections.length) return null
-  const derniere = sections.find((s) => s.id === etat.derniere)
-  const cible = derniere ?? sections[0]
-  const rang = sections.indexOf(cible) + 1
   const total = sections.length
+  const cible = pointAReprendre(chapter, etat)
+  if (!cible) return <FinChapitre chapter={chapter} aller={aller} suivant={chapitreSuivant(chapter, ordre)} />
+  const commence = etat.derniere !== null || etat.lues.length > 0
+  const rang = sections.indexOf(cible) + 1
   return (
     <div className="parcours-tete ge-reprendre no-export">
       <div className="ge-reprendre-tete">
-        <p className="ge-reprendre-titre">{derniere ? `Tu en es au point ${rang} sur ${total}` : `${total} points à lire, un par écran`}</p>
+        <p className="ge-reprendre-titre">{commence ? `Tu en es au point ${rang} sur ${total}` : `${total} points à lire, un par écran`}</p>
         <p className="ge-reprendre-duree">
           ≈ {durees[cible.id] ?? 1} min<span className="sr-only"> pour ce point</span>
         </p>
       </div>
-      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={derniere ? rang : 0} aria-label={derniere ? `Point ${rang} sur ${total}` : 'Pas encore commencé'}>
-        <span style={{ width: `${derniere ? (100 * rang) / total : 0}%` }} />
+      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={commence ? rang : 0} aria-label={commence ? `Point ${rang} sur ${total}` : 'Pas encore commencé'}>
+        <span style={{ width: `${commence ? (100 * rang) / total : 0}%` }} />
       </div>
       <LienVue cible={cible.id} aller={aller} className="btn-reprendre">
-        {derniere ? 'Continuer' : 'Commencer'} : {titreCourt(cible)} ›
+        {commence ? 'Continuer' : 'Commencer'} : {titreCourt(cible)} ›
       </LienVue>
       {etat.lues.length > 0 && (
         <p className="ge-reprendre-lues">
@@ -134,6 +149,39 @@ export function BlocReprendre({ chapter, etat, aller, durees }: { chapter: Chapt
         </p>
       )}
     </div>
+  )
+}
+
+/** « Chapitre terminé » : tous les points sont compris. Réviser, S'entraîner, et le chapitre suivant s'il y en a un. */
+function FinChapitre({ chapter, aller, suivant }: { chapter: ChapterContent; aller: Aller; suivant: ChapterContent | null }) {
+  const total = chapter.sections.length
+  return (
+    <section className="parcours-tete ge-reprendre ge-fin-chapitre no-export" aria-labelledby="fin-chapitre-titre">
+      <div className="ge-reprendre-tete">
+        <h2 className="ge-reprendre-titre" id="fin-chapitre-titre">
+          Chapitre terminé <span aria-hidden="true">🎉</span>
+        </h2>
+      </div>
+      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={total} aria-label={`${total} points compris sur ${total}`}>
+        <span style={{ width: '100%' }} />
+      </div>
+      <p className="ge-fin-chapitre-texte">
+        Tu as compris les {total} points. Pour bien les retenir, teste-toi et fais quelques exercices.
+      </p>
+      <div className="ge-fin-chapitre-boutons">
+        <LienVue cible="reviser" aller={aller} className="ge-bouton-contour">
+          Réviser
+        </LienVue>
+        <LienVue cible="entrainer" aller={aller} className="ge-bouton-contour">
+          S’entraîner
+        </LienVue>
+      </div>
+      {suivant && (
+        <Link className="btn-reprendre" to={`/${suivant.levelSlug}/${suivant.slug}`}>
+          Chapitre suivant : <RichText text={suivant.title} /> ›
+        </Link>
+      )}
+    </section>
   )
 }
 

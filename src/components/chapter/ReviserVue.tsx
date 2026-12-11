@@ -2,7 +2,7 @@ import { Suspense, useMemo, useRef, useState } from 'react'
 import type { ChapterContent } from '../../content/types'
 import { RichText } from '../Math'
 import { titreCourt, useEtatCartes } from '../../lib/parcoursChapitre'
-import type { EtatCarte } from '../../lib/parcoursChapitre'
+import type { EtatCarte, EtatParcours } from '../../lib/parcoursChapitre'
 import { animationsReduites } from '../../lib/reglagesLecture'
 import type { Aller } from './CarteChapitre'
 import { LienVue } from './CarteChapitre'
@@ -12,6 +12,8 @@ import { CartesCorrection, TexteCorrigeable, useCorrectionActive } from '../corr
 
 interface Carte {
   cle: string
+  /** Id de la section (point) de la carte. */
+  section: string
   numero: number
   etape: string
   question: string
@@ -24,11 +26,11 @@ interface Carte {
  * (`recap.entrainement`) et « Imprimer ou télécharger » suivent dans la page (`ChapterPage`) : ils
  * sont aussi imprimés/exportés, ils restent donc à leur place dans le DOM.
  */
-export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) {
+export function ReviserVue({ chapter, aller, etat }: { chapter: ChapterContent; aller: Aller; etat: EtatParcours }) {
   const cartes = useMemo<Carte[]>(
     () =>
       chapter.sections.flatMap((s) =>
-        (s.cartes ?? []).map((c, i) => ({ cle: `${s.id}:${i}`, numero: s.number, etape: titreCourt(s), question: c.question, reponse: c.reponse })),
+        (s.cartes ?? []).map((c, i) => ({ cle: `${s.id}:${i}`, section: s.id, numero: s.number, etape: titreCourt(s), question: c.question, reponse: c.reponse })),
       ),
     [chapter],
   )
@@ -55,7 +57,7 @@ export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller:
             <CartesCorrection chapter={chapter} />
           </Suspense>
         ) : (
-          <TesteToi chapter={chapter} cartes={cartes} />
+          <PaquetDesPointsLus chapter={chapter} cartes={cartes} etat={etat} />
         ))}
       {fiche.length > 0 && (
         <section className="fiche-chapitre" aria-labelledby="fiche-titre">
@@ -89,6 +91,48 @@ export function ReviserVue({ chapter, aller }: { chapter: ChapterContent; aller:
           </button>
         ))}
       </nav>
+    </div>
+  )
+}
+
+/** « point 2 », « points 1 et 3 », « points 1, 2 et 4 ». */
+function textePoints(numeros: number[]): string {
+  if (numeros.length === 1) return `le point ${numeros[0]}`
+  return `les points ${numeros.slice(0, -1).join(', ')} et ${numeros[numeros.length - 1]}`
+}
+
+/**
+ * « Teste-toi » sur les points déjà lus (audit du parcours élève, 12/12/2026) : par défaut, seulement les cartes des
+ * points marqués « J'ai compris » et du dernier point ouvert ; aucun point lu → les cartes du premier point qui en a, et
+ * une phrase qui le dit. « Tout le chapitre » reste possible (préparer une interro, plan de révision). Le paquet est
+ * refait quand l'élève lit un point de plus (clé du composant).
+ */
+function PaquetDesPointsLus({ chapter, cartes, etat }: { chapter: ChapterContent; cartes: Carte[]; etat: EtatParcours }) {
+  const [tout, setTout] = useState(false)
+  const lus = new Set([...etat.lues, ...(etat.derniere ? [etat.derniere] : [])])
+  const desLus = cartes.filter((c) => lus.has(c.section))
+  const aucun = desLus.length === 0
+  const premierPoint = aucun ? cartes[0]?.section : undefined
+  const choisies = aucun ? cartes.filter((c) => c.section === premierPoint) : desLus
+  const toutLu = choisies.length === cartes.length
+  const paquet = tout || toutLu ? cartes : choisies
+  const numeros = [...new Set(choisies.map((c) => c.numero))]
+  const pluriel = (n: number) => `${n} carte${n > 1 ? 's' : ''}`
+  return (
+    <div className="teste-toi-choix">
+      {!toutLu && (
+        <p className="teste-toi-portee">
+          {tout
+            ? `Toutes les cartes du chapitre : ${pluriel(cartes.length)}.`
+            : aucun
+              ? `Tu n’as pas encore lu de point : voici les cartes du point ${numeros[0]}. Lis d’autres points pour en avoir plus.`
+              : `Les cartes des points que tu as lus : ${textePoints(numeros)} (${pluriel(choisies.length)}).`}{' '}
+          <button type="button" className="teste-toi-bascule" aria-pressed={tout} onClick={() => setTout((t) => !t)}>
+            {tout ? (aucun ? `Seulement le point ${numeros[0]}` : 'Seulement les points que j’ai lus') : `Tout le chapitre (${pluriel(cartes.length)})`}
+          </button>
+        </p>
+      )}
+      <TesteToi key={`${tout || toutLu ? 'tout' : 'lus'}:${paquet.map((c) => c.cle).join(',')}`} chapter={chapter} cartes={paquet} />
     </div>
   )
 }

@@ -1,11 +1,15 @@
 import { LEVELS } from '../content/chaptersIndex'
 import { numeroDuSite, rangDuSite, type OrdreChapitres } from './ordreChapitres'
 import { texteSansLiens } from './lienChapitre'
+import { estGenerateurMigre, generatorLink } from './generatorLink'
+import type { Block, ChapterContent } from '../content/types'
 
 /**
  * Recherche du site (champ de l'en-tête, `components/RechercheSite.tsx`) : index LÉGER des titres
  * seulement — chapitres, étapes (`title`, `titreCourt`, `kicker`) et sous-titres (`subheading`) —,
- * jamais le texte des blocs. Module chargé à la demande (`import()` au premier focus du champ) :
+ * jamais le texte des blocs. Depuis le 12/12/2026 (audit du parcours élève) : aussi les **mots du cours**
+ * (`lexique` : le mot et ses formes → « Revoir le point n », définition en détail) et les **exercices** (code et
+ * titre des cartes « S'entraîner » : « 6gen13 », « gen33 » → la page du générateur), toujours chargé à la demande. Module chargé à la demande (`import()` au premier focus du champ) :
  * il n'entre pas dans le paquet de la page, et l'index n'est construit qu'une fois, à ce moment-là.
  *
  * Recherche insensible aux accents et à la casse (« derivee » trouve « Dérivées »), mots dans
@@ -14,8 +18,9 @@ import { texteSansLiens } from './lienChapitre'
  */
 
 export interface EntreeRecherche {
-  /** `chapitre` : le chapitre lui-même ; `etape` : une étape (section) du chapitre. */
-  type: 'chapitre' | 'etape'
+  /** `chapitre` : le chapitre lui-même ; `etape` : une étape (section) du chapitre ; `mot` : un mot du cours (lexique) ;
+   * `exercice` : un générateur d'exercices (code + titre). */
+  type: 'chapitre' | 'etape' | 'mot' | 'exercice'
   levelSlug: string
   niveau: string
   ordreNiveau: number
@@ -31,6 +36,12 @@ export interface EntreeRecherche {
   href: string
   /** Formes normalisées, dans l'ordre `[titre, ...autres]`. */
   normes: string[]
+  /** Mot du cours : sa définition (mini-syntaxe RichText, la chaîne du contenu, non copiée), montrée sous le mot. */
+  resume?: string
+  /** Exercice : son code (« gen33 »), normalisé, pour le bonus « code exact ». */
+  code?: string
+  /** Lien vers un générateur pas encore rapatrié (plateforme-maths) : ouvert dans un nouvel onglet. */
+  externe?: boolean
 }
 
 export interface Segment {
@@ -122,10 +133,64 @@ export function construireIndex(): EntreeRecherche[] {
           normes: [titre, ...autres].map(normaliser),
         })
       }
+      // Mots du cours : le mot et ses formes (« individu », « individus ») → le point où il est expliqué, sinon le lexique
+      // de l'onglet Réviser.
+      for (const m of c.lexique ?? []) {
+        const section = m.etape ? c.sections.find((s) => s.id === m.etape) : undefined
+        const titre = texteBrut(m.mot)
+        const autres = (m.formes ?? []).map(texteBrut).filter((x, i, tous) => x && x !== titre && tous.indexOf(x) === i)
+        res.push({
+          ...base,
+          type: 'mot',
+          numero: section?.number ?? 0,
+          titre,
+          autres,
+          href: section ? `/${level.slug}/${c.slug}#${encodeURIComponent(section.id)}` : `/${level.slug}/${c.slug}#reviser`,
+          normes: [titre, ...autres].map(normaliser),
+          resume: m.definition,
+        })
+      }
+    }
+  })
+  // Exercices (générateurs des cartes « S'entraîner » et quiz de fin de chapitre), une entrée par code et par année.
+  const vus = new Set<string>()
+  LEVELS.forEach((level, ordreNiveau) => {
+    for (const c of level.chapters) {
+      const blocs: { b: Extract<Block, { kind: 'entrainement' }>; numero: number }[] = [
+        ...c.sections.flatMap((s) => s.blocks.flatMap((b) => (b.kind === 'entrainement' ? [{ b, numero: s.number }] : []))),
+        ...(c.recap.entrainement ? [{ b: c.recap.entrainement, numero: 0 }] : []),
+      ]
+      for (const { b, numero } of blocs) {
+        const cle = `${level.slug}:${b.generatorId}`
+        if (vus.has(cle)) continue
+        vus.add(cle)
+        res.push(entreeExercice(level.slug, level.label, ordreNiveau, c, b, numero))
+      }
     }
   })
   index = res
   return res
+}
+
+function entreeExercice(levelSlug: string, niveau: string, ordreNiveau: number, c: ChapterContent, b: Extract<Block, { kind: 'entrainement' }>, numero: number): EntreeRecherche {
+  // Même forme que le plan de révision : « Tableau de fréquences (gen33) ».
+  const titre = `${texteBrut(b.title)} (${b.generatorId})`
+  return {
+    levelSlug,
+    niveau,
+    ordreNiveau,
+    chapitreSlug: c.slug,
+    chapitreNumero: c.chapterNumber,
+    chapitreTitre: c.title,
+    type: 'exercice',
+    numero,
+    titre,
+    autres: [],
+    href: generatorLink(b.chantier, b.generatorId),
+    normes: [normaliser(titre)],
+    code: normaliser(b.generatorId),
+    ...(estGenerateurMigre(b.chantier, b.generatorId) ? {} : { externe: true }),
+  }
 }
 
 /** Découpe `texte` en segments, les occurrences des mots surlignées. */
@@ -167,11 +232,22 @@ function score(e: EntreeRecherche, mots: string[], anneePreferee: string | null)
     total += (champ === 0 ? 10 : champ <= 2 ? 6 : 4) + (debutDeMot(e.normes[champ], m) ? 3 : 0)
   }
   if (e.type === 'chapitre') total += 4
+  // Code d'exercice tapé en entier (« gen33 ») : cet exercice d'abord (« 6gen33 » contient aussi « gen33 »).
+  if (e.code && mots.includes(e.code)) total += 25
+  // Mot du cours tapé tel quel (« individu », « individus ») : sa définition d'abord.
+  if (e.type === 'mot' && e.normes.includes(mots.join(' '))) total += 12
   if (anneePreferee && e.levelSlug === anneePreferee) total += 5
   return total
 }
 
 export const LIMITE_RESULTATS = 8
+
+/** Définition coupée à ~110 caractères (au mot près). */
+function court(t: string): string {
+  if (t.length <= 110) return t
+  const coupe = t.slice(0, 110)
+  return `${coupe.slice(0, Math.max(coupe.lastIndexOf(' '), 80)).trimEnd()}…`
+}
 
 /** Résultats groupés par chapitre (le meilleur chapitre d'abord ; dans un chapitre : le chapitre
  * lui-même, puis ses étapes par pertinence et numéro), au plus `LIMITE_RESULTATS`. */
@@ -200,11 +276,24 @@ export function chercher(requete: string, anneePreferee: string | null, ordre: O
   const resultats = ordonnes.slice(0, LIMITE_RESULTATS).map(({ e }) => {
     const absentsDuTitre = mots.filter((m) => !e.normes[0].includes(m))
     const champDetail = absentsDuTitre.length ? e.autres.find((_, i) => absentsDuTitre.some((m) => e.normes[i + 1].includes(m))) : undefined
+    const ou = e.numero > 0 ? `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}` : `${e.chapitreTitre} · ${e.niveau}`
+    const contexte =
+      e.type === 'chapitre'
+        ? numero(e) === null
+          ? `Chapitre · ${e.niveau}`
+          : `Chapitre ${numero(e)} · ${e.niveau}`
+        : e.type === 'mot'
+          ? `Mot du cours · ${ou}`
+          : e.type === 'exercice'
+            ? `Exercice · ${ou}`
+            : `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}`
+    // Mot du cours : la forme cherchée (si ce n'est pas le mot), puis la définition (courte).
+    const detail = e.resume ? surligner(`${champDetail ? `${champDetail} — ` : ''}${court(texteBrut(e.resume))}`, mots) : champDetail ? surligner(champDetail, mots) : null
     return {
       entree: e,
-      contexte: e.type === 'chapitre' ? (numero(e) === null ? `Chapitre · ${e.niveau}` : `Chapitre ${numero(e)} · ${e.niveau}`) : `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}`,
+      contexte,
       titre: surligner(e.titre, mots),
-      detail: champDetail ? surligner(champDetail, mots) : null,
+      detail,
     }
   })
   return { resultats, total: ordonnes.length }

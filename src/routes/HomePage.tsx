@@ -4,12 +4,13 @@ import { SiteHeader } from '../components/SiteHeader'
 import { LEVELS, type LevelEntry } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
-import { lireDernieresEtapes, lireParcours, titreCourt, type DerniereEtape, type EtatParcours } from '../lib/parcoursChapitre'
+import { lireDernieresEtapes, lireParcours, pointAReprendre, titreCourt, type DerniereEtape, type EtatParcours } from '../lib/parcoursChapitre'
 import { ATTRIBUT_ANNEE, anneeDeDepart, ecrireAnneeChoisie } from '../lib/anneeAccueil'
 import { CarteMaClasse, LigneCodeClasse, PortesAccueil } from '../components/eleve/AccueilEleve'
 import { VisiteAccueil } from '../components/eleve/VisiteAccueil'
 import { lireCodeGarde } from '../lib/pageClasse'
-import { chapitresDuSite, numeroDuSite, ordreRegle, useOrdreDuSite, type OrdreDuSite } from '../lib/ordreChapitres'
+import { lienPreparerInterro } from '../lib/lienInterro'
+import { chapitresDuSite, numeroDuSite, ordreDuSite, ordreRegle, useOrdreDuSite, type OrdreDuSite } from '../lib/ordreChapitres'
 
 /** Teinte par niveau — réutilise les jetons déjà dédiés au codage couleur des diagrammes
  * (`--accent`/`--sky`/`--good`/`--plan`, voir `index.css`), jamais une couleur inventée pour l'occasion.
@@ -54,11 +55,17 @@ interface Reprise {
   href: string
   lues: number
   total: number
+  /** Chapitre terminé : « Reprendre » propose le chapitre suivant (`suivant`), sinon dit que c'est fini. */
+  termine?: boolean
+  suivant?: ChapterContent
 }
 
-/** Progression de chaque chapitre (lue dans le navigateur) et étape à reprendre de chaque année. */
+/** Progression de chaque chapitre (lue dans le navigateur) et étape à reprendre de chaque année. « Reprendre » mène au
+ * PREMIER point pas encore compris du dernier chapitre ouvert (12/12/2026) ; chapitre terminé → le chapitre suivant
+ * dans l'ordre qui s'applique (professeur ou classe de l'élève, sinon le site). */
 function lireProgression(): { chapitres: Record<string, EtatChapitre[]>; reprises: Record<string, Reprise | null> } {
   const dernieres = lireDernieresEtapes()
+  const ordre = ordreDuSite().ordre
   const chapitres: Record<string, EtatChapitre[]> = {}
   const reprises: Record<string, Reprise | null> = {}
   for (const level of LEVELS) {
@@ -68,18 +75,21 @@ function lireProgression(): { chapitres: Record<string, EtatChapitre[]>; reprise
       const etat = lireParcours(chapter)
       const total = chapter.sections.length
       const lues = etat.lues.length
-      const section = d && d.chapitre === chapter.slug ? chapter.sections.find((s) => s.id === d.section) : undefined
-      if (section) {
-        reprises[level.slug] = {
-          chapter,
-          numero: section.number,
-          titre: titreCourt(section),
-          href: `/${level.slug}/${chapter.slug}#${encodeURIComponent(section.id)}`,
-          lues,
-          total,
+      const courant = !!d && d.chapitre === chapter.slug && chapter.sections.some((s) => s.id === d.section)
+      if (courant) {
+        const section = pointAReprendre(chapter, etat)
+        const base = { chapter, lues, total }
+        if (section) {
+          reprises[level.slug] = { ...base, numero: section.number, titre: titreCourt(section), href: `/${level.slug}/${chapter.slug}#${encodeURIComponent(section.id)}` }
+        } else {
+          const liste = chapitresDuSite(level.slug, ordre)
+          const suivant = liste[liste.findIndex((c) => c.slug === chapter.slug) + 1]
+          reprises[level.slug] = suivant
+            ? { ...base, numero: 0, titre: suivant.title, href: `/${level.slug}/${suivant.slug}`, termine: true, suivant }
+            : { ...base, numero: 0, titre: chapter.title, href: `/${level.slug}/${chapter.slug}`, termine: true }
         }
       }
-      return { chapter, etat, total, lues, termine: total > 0 && lues === total, commence: lues > 0 || etat.derniere !== null, courant: !!section }
+      return { chapter, etat, total, lues, termine: total > 0 && lues === total, commence: lues > 0 || etat.derniere !== null, courant }
     })
   }
   return { chapitres, reprises }
@@ -191,6 +201,10 @@ export function HomePage() {
   const { chapitres, reprises } = useMemo(lireProgression, [])
   // Code de classe gardé sur l'appareil (page `/classe`) : carte « Ma classe » ; sinon la ligne « Entre le code ».
   const [codeClasse] = useState(lireCodeGarde)
+  // « Préparer mon interro » de chaque année : plan prérempli si le professeur a annoncé une interro (version gardée de la
+  // page de classe), relu quand la carte « Ma classe » a relu la page.
+  const lireLiensInterro = () => Object.fromEntries(LEVELS.map((l) => [l.slug, lienPreparerInterro(l.slug)]))
+  const [liensInterro, setLiensInterro] = useState<Record<string, string>>(lireLiensInterro)
   // Ordre qui s'applique au site (professeur connecté, sinon classe de l'élève, sinon celui du site).
   const site = useOrdreDuSite()
   const { hash } = useLocation()
@@ -273,7 +287,7 @@ export function HomePage() {
           </div>
         </div>
 
-        {codeClasse && <CarteMaClasse code={codeClasse} />}
+        {codeClasse && <CarteMaClasse code={codeClasse} onMiseAJour={() => setLiensInterro(lireLiensInterro())} />}
 
         <section className="annees-choix" aria-labelledby="titre-choix-annee">
           <h2 id="titre-choix-annee">Tu es en…</h2>
@@ -299,7 +313,15 @@ export function HomePage() {
           return (
             <div key={l.slug} className="accueil-annee" id={`annee-${l.slug}`} role="tabpanel" aria-labelledby={`onglet-annee-${l.slug}`} data-annee-bloc={l.slug}>
               {/* Trois portes (maquette « accueil » du 27/11/2026) : Mon cours (avec « Reprendre »), M'entraîner, Préparer mon interro. */}
-              <PortesAccueil niveau={l.slug} reprise={reprise ? { chapitre: reprise.chapter.title, slug: reprise.chapter.slug, numero: reprise.numero, href: reprise.href } : null} />
+              <PortesAccueil
+                niveau={l.slug}
+                reprise={
+                  reprise
+                    ? { chapitre: reprise.chapter.title, slug: reprise.chapter.slug, numero: reprise.numero, href: reprise.href, ...(reprise.termine ? { suivant: reprise.suivant?.title ?? null } : {}) }
+                    : null
+                }
+                lienInterro={liensInterro[l.slug]}
+              />
               {!codeClasse && <LigneCodeClasse />}
               <h2 className="accueil-liste-titre" id={`chapitres-${l.slug}`}>
                 {l.chapters.length === 1 ? `Le chapitre de ${l.label}` : `Les ${pluriel(l.chapters.length, 'chapitre')} de ${l.label}`}

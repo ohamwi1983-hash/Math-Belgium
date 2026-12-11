@@ -2704,6 +2704,7 @@ fieldset.eleve-demos { border: 0; margin: 0; padding: 0; }
   }
   .carte-atoi .etiquette { color: var(--plan-ink); margin: 0; }
   .carte-atoi-id { margin-left: auto; font: 500 12px/1 var(--mono); letter-spacing: 0; text-transform: none; }
+  .carte-atoi .carte-atoi-etat { min-width: 0; margin-left: 8px; padding: 3px 9px; font: 600 12.5px/1.2 var(--sans); letter-spacing: 0; text-transform: none; }
   .carte-desc { margin: 0; font-family: var(--lecture); font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
   .btn-parcours.btn-atoi { background: var(--plan); border-color: var(--plan); color: var(--surface); font-weight: 600; margin-top: 4px; }
   .btn-parcours.btn-atoi:hover { background: var(--plan-ink); border-color: var(--plan-ink); }
@@ -2737,6 +2738,13 @@ fieldset.eleve-demos { border: 0; margin: 0; padding: 0; }
   .parcours-reviser { font-family: var(--sans); }
   .parcours[data-vue="reviser"] .page > .parcours-reviser { display: flex; flex-direction: column; gap: 26px; }
   .teste-toi { background: var(--ink); color: var(--surface); border-radius: var(--radius); padding: 16px 16px 14px; }
+  /* Portée du paquet (points lus / tout le chapitre, 12/12/2026). */
+  .teste-toi-portee { margin: 0 0 10px; font: 400 15px/1.5 var(--sans); color: var(--ink-soft); }
+  .teste-toi-bascule {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer;
+    font: 600 15px/1.3 var(--sans); color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .teste-toi-bascule:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   .teste-toi-tete { display: flex; gap: 6px; margin: 0 0 4px; font: 500 11.5px/1.4 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-soft-line); }
   .teste-toi-etape { margin: 0 0 8px; font-size: 13px; opacity: 0.8; }
   .teste-toi-question { margin: 0 0 14px; font: 600 1.35rem/1.25 var(--serif); }
@@ -2771,6 +2779,7 @@ fieldset.eleve-demos { border: 0; margin: 0; padding: 0; }
   /* --- S'entraîner --- */
   .parcours-entrainer .export-section { margin-top: 0; }
   .entrainer-etapes { margin-top: 28px; font-family: var(--sans); }
+  .parcours-entrainer > .entrainer-etapes:first-child { margin-top: 0; }
   .entrainer-etapes h2 { font: 600 1.3rem/1.2 var(--serif); margin: 0 0 4px; }
   .entrainer-groupe { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
   .entrainer-etape { margin: 0; font: 600 15px/1.3 var(--sans); }

@@ -26,8 +26,8 @@ const Loupe = ({ taille = 18 }: { taille?: number }) => (
 )
 
 /**
- * Recherche dans l'en-tête du site (toutes les pages qui portent `SiteHeader`) : chapitres, étapes et
- * sous-titres (index léger, `lib/rechercheIndex.ts`, chargé à la demande). Motif ARIA « combobox +
+ * Recherche dans l'en-tête du site (toutes les pages qui portent `SiteHeader`) : chapitres, étapes,
+ * sous-titres, mots du cours et codes d'exercices (index léger, `lib/rechercheIndex.ts`, chargé à la demande). Motif ARIA « combobox +
  * listbox » : flèches haut/bas, Entrée (ouvre le résultat actif, sinon le premier), Échap (ferme la
  * liste, puis le champ sur téléphone). Ordinateur (≥ 900 px) : champ toujours visible ; téléphone :
  * une loupe ouvre un champ pleine largeur sous l'en-tête. Le champ ne filtre jamais la frappe.
@@ -95,7 +95,9 @@ export function RechercheSite() {
     setListeVisible(false)
     setOuvert(false)
     champ.current?.blur()
-    navigate(r.entree.href)
+    // Exercice pas encore rapatrié (plateforme-maths) : nouvel onglet, comme sa carte « S'entraîner ».
+    if (r.entree.externe) window.open(r.entree.href, '_blank', 'noopener,noreferrer')
+    else navigate(r.entree.href)
   }
 
   function clavier(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -158,7 +160,7 @@ export function RechercheSite() {
             aria-autocomplete="list"
             aria-activedescendant={montrer && actif >= 0 ? idOption(actif) : undefined}
             aria-describedby={idAide}
-            placeholder="Chercher une notion : Chasles, dérivée…"
+            placeholder="Notion ou exercice : dérivée, gen33…"
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="search"
@@ -190,7 +192,10 @@ export function RechercheSite() {
                 onClick={() => aller(r)}
                 onPointerMove={() => setActif(i)}
               >
-                <span className="recherche-contexte">{r.contexte}</span>
+                <span className="recherche-contexte">
+                  {r.contexte}
+                  {r.entree.externe && <span className="sr-only"> (nouvel onglet)</span>}
+                </span>
                 <span className="recherche-titre">
                   <Texte segments={r.titre} />
                 </span>

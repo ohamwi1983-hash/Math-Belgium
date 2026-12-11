@@ -162,6 +162,13 @@
   .ge-reprendre .barre span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
   .ge-reprendre .btn-reprendre { border-radius: 10px; min-height: 52px; font-size: 16.5px; }
   .ge-reprendre-lues { margin: 10px 0 0; font: 400 14px/1.4 var(--sans); color: var(--ink-soft); }
+  /* « Chapitre terminé » (tous les points compris, 12/12/2026) : Réviser · S'entraîner, puis « Chapitre suivant ». */
+  .ge-fin-chapitre { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 25%, var(--surface)); }
+  .ge-fin-chapitre .barre span { background: var(--good); }
+  .ge-fin-chapitre-texte { margin: 0 0 12px; font: 400 15.5px/1.5 var(--lecture, var(--sans)); color: var(--ink); }
+  .ge-fin-chapitre-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
+  .ge-fin-chapitre-boutons > a { min-height: 52px; border-radius: 10px; font-size: 16px; }
+  .ge-fin-chapitre .btn-reprendre { border-radius: 10px; min-height: 52px; font-size: 16.5px; }
 
   .etape-lien .ge-pill { flex: none; padding: 4px 10px; border-radius: 999px; font: 600 13.5px/1.2 var(--sans); white-space: nowrap; }
   .ge-pill-encours { background: var(--accent-soft); color: var(--accent-ink); }

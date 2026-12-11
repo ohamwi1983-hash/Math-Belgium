@@ -14,6 +14,7 @@ import { PART_MAX_HASARD, PART_MIN_HASARD, texteParts, type RepartitionPourcents
 import { ReglageCompetences } from '../admin/conception/ReglageCompetences'
 import { RichText } from '../Math'
 import { lireListeUrl } from '../../lib/carnetMatiere'
+import { NOM_ASSISTANT_ELEVE } from '../../lib/guideEleve'
 import {
   COMPETENCES_ELEVE,
   NOMBRE_FEUILLE_DEFAUT,
@@ -156,7 +157,7 @@ function nomType(c: Candidat): string {
 }
 
 function nomFichier(chapitre: ChapterContent, type: TypeEleve, doc: DocumentGenere): string {
-  const base = `${type === 'blanche' ? 'Évaluation blanche' : "Feuille d'exercices"} — ${chapitre.title}`.replace(/[\\/:*?"<>|]/g, '-')
+  const base = `${type === 'blanche' ? 'Interro blanche' : "Feuille d'exercices"} — ${chapitre.title}`.replace(/[\\/:*?"<>|]/g, '-')
   return `${base}${doc.type === 'amenagee' ? ' — version aménagée' : ''}.html`
 }
 
@@ -602,7 +603,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
       <div className="eleve-tete">
         <div>
           <p className="eyebrow eleve-surtitre">{chapitre ? `${chapitre.level} · ${chapitre.title}` : 'Entraînement'}</p>
-          <h1 className="eleve-titre">Me préparer à l'évaluation</h1>
+          <h1 className="eleve-titre">{NOM_ASSISTANT_ELEVE}</h1>
         </div>
         {lienProfesseur && (
           <Link className="eleve-lien-prof" to={`/connexion?retour=${retour}`}>
@@ -626,7 +627,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
             </span>
           </button>
           <button type="button" role="radio" aria-checked={type === 'blanche'} className="eleve-carte" onClick={() => setType('blanche')}>
-            <span className="eleve-carte-titre">Une évaluation blanche</span>
+            <span className="eleve-carte-titre">Une interro blanche</span>
             <span className="eleve-carte-texte">Comme une vraie interro : en temps limité, avec des points. Tu te corriges ensuite avec le corrigé détaillé.</span>
           </button>
         </div>
@@ -638,7 +639,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
             <span className="eleve-num" aria-hidden="true">
               2
             </span>
-            <h2 id="eleve-q2">{blanche ? 'Sur quoi porte ton évaluation ?' : 'Sur quoi veux-tu t’entraîner ?'}</h2>
+            <h2 id="eleve-q2">{blanche ? 'Sur quoi porte ton interro blanche ?' : 'Sur quoi veux-tu t’entraîner ?'}</h2>
           </div>
           {verrouille && (
             <Link className="eleve-lien-discret" to="/exercice">
@@ -753,7 +754,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
             <legend className="eleve-etiquette">{blanche ? 'Démonstrations annoncées' : 'Démonstrations à travailler'}</legend>
             <p className="eleve-aide">
               {blanche
-                ? "Coche celles que ton professeur a demandé de retenir pour l'interro. Aucune cochée : pas de démonstration dans ton évaluation blanche."
+                ? "Coche celles que ton professeur a demandé de retenir pour l'interro. Aucune cochée : pas de démonstration dans ton interro blanche."
                 : 'Coche celles que tu veux travailler. Aucune cochée : pas de démonstration dans ta feuille.'}
             </p>
             <div className="eleve-demos-liste">
@@ -795,7 +796,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
                 presentes={dispo ? competencesUtiles.filter((p) => dispo.parCompetence[p].auxNiveauxCoches) : competencesUtiles}
                 onFermer={() => setModeParts('hasard')}
                 eleve={{
-                  titre: 'Parts de ton évaluation blanche',
+                  titre: 'Parts de ton interro blanche',
                   aide: 'Règle avec − / + la part de chaque compétence cochée (5 % au moins). Le temps et les points suivent ces parts.',
                   etat: 'Réglage non mémorisé : il disparaît si tu recharges la page.',
                   fermer: 'Revenir au hasard',
@@ -1039,7 +1040,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
 
       <section className="eleve-recap" aria-label="Récapitulatif" aria-live="polite">
         <div>
-          <p className="eleve-recap-titre">{blanche ? 'Ton évaluation blanche' : "Ta feuille d'exercices"}</p>
+          <p className="eleve-recap-titre">{blanche ? 'Ton interro blanche' : "Ta feuille d'exercices"}</p>
           <p className="eleve-recap-detail">
             {recap}
             {resume && <span className="eleve-recap-fin"> · corrigé détaillé à la fin</span>}
@@ -1061,7 +1062,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
           )}
         </div>
         <button type="button" className="eleve-generer" onClick={() => void generer()} disabled={!prepare || genereEnCours || enPreparation}>
-          {genereEnCours ? 'Génération…' : blanche ? 'Générer mon évaluation blanche' : 'Générer ma feuille d’exercices'}
+          {genereEnCours ? 'Génération…' : blanche ? 'Générer mon interro blanche' : 'Générer ma feuille d’exercices'}
         </button>
       </section>
       {erreur && (
@@ -1072,7 +1073,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
 
       {resultat && (
         <section className="eleve-resultat" ref={blocResultat} aria-labelledby="eleve-resultat-titre">
-          <h2 id="eleve-resultat-titre">{resultat.type === 'blanche' ? 'Ton évaluation blanche est prête' : 'Ta feuille d’exercices est prête'}</h2>
+          <h2 id="eleve-resultat-titre">{resultat.type === 'blanche' ? 'Ton interro blanche est prête' : 'Ta feuille d’exercices est prête'}</h2>
           <p className="eleve-aide">
             {resultat.type === 'blanche'
               ? `${resultat.plan.resume.questions} questions · ≈ ${resultat.plan.resume.dureeConseillee} min · ${resultat.plan.resume.points ?? 20} points indicatifs. Imprime-la, ou ouvre-la et enregistre-la en PDF.`
@@ -1082,7 +1083,7 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
             {resultat.documents.map((doc) => (
               <li key={doc.suffixe}>
                 <span className="eleve-document-nom">
-                  {doc.type === 'amenagee' ? 'Version aménagée' : resultat.type === 'blanche' ? 'Évaluation blanche + corrigé détaillé' : "Feuille d'exercices + corrigé détaillé"}
+                  {doc.type === 'amenagee' ? 'Version aménagée' : resultat.type === 'blanche' ? 'Interro blanche + corrigé détaillé' : "Feuille d'exercices + corrigé détaillé"}
                 </span>
                 <span className="eleve-document-actions">
                   <button type="button" onClick={() => ouvrir(doc, false)}>

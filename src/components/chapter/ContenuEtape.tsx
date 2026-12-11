@@ -10,6 +10,8 @@ import { Icone } from './Icones'
 import type { NomIcone } from './Icones'
 import { estGenerateurMigre, generatorLink } from '../../lib/generatorLink'
 import { avecDepuis, idExercice, type Depuis } from '../../lib/retourGenerateur'
+import { useEssais } from '../../lib/useEssais'
+import { LIBELLE_ETAT_GENERATEUR, etatGenerateur } from '../../lib/guideEleve'
 import { useReglagesLecture } from '../../lib/reglagesLecture'
 import { arreter, lire, useLecture, voixDisponible } from '../../lib/voixLecture'
 import { phrasesDe } from '../../lib/phrasesPage'
@@ -577,6 +579,10 @@ function CarteVideo({ bloc, ouvrir, repere }: { bloc: BlocVideo; ouvrir: () => v
 export function CarteAToi({ bloc, compacte, avecCompetences, depuis, ancre }: { bloc: BlocEntrainement; compacte?: boolean; avecCompetences?: boolean; depuis?: Depuis; ancre?: boolean }) {
   const href = avecDepuis(generatorLink(bloc.chantier, bloc.generatorId), depuis)
   const migre = estGenerateurMigre(bloc.chantier, bloc.generatorId)
+  // État « à revoir / nouveau / réussi » (12/12/2026) : même règle et même source que « Ma progression » et
+  // « M'entraîner » (`etatGenerateur`, essais gardés sur l'appareil), lecture seule ; rien au pré-rendu.
+  const essais = useEssais()
+  const etat = essais ? etatGenerateur(essais[bloc.generatorId]) : null
   const libelle = (
     <>
       S’entraîner <span aria-hidden="true">›</span>
@@ -588,6 +594,12 @@ export function CarteAToi({ bloc, compacte, avecCompetences, depuis, ancre }: { 
         <Icone nom="cible" taille={16} />
         À toi
         <span className="carte-atoi-id">{bloc.generatorId}</span>
+        {etat && (
+          <span className={`ge-etat ge-etat-${etat} carte-atoi-etat`}>
+            <span className="sr-only">État : </span>
+            {LIBELLE_ETAT_GENERATEUR[etat]}
+          </span>
+        )}
       </p>
       <p className="carte-titre">{bloc.title}</p>
       {avecCompetences && <PastillesCompetences generatorId={bloc.generatorId} titre={bloc.title} />}

@@ -6,7 +6,10 @@
  *
  * Principe : un plan DE BASE est calculé une fois pour toutes à partir des réglages (premier jour,
  * date de l'interro, minutes par jour, jour libre, étapes) — il ne dépend ni du jour courant ni des
- * cases cochées, donc il ne « bouge » pas d'un jour à l'autre. Puis, chaque fois qu'on l'affiche, les
+ * cases cochées, donc il ne « bouge » pas d'un jour à l'autre — et il tient dans le temps choisi (12/12/2026 : plus
+ * de « temps + 10 min » ; trop de cartes → moins de cartes ce jour-là ; seules exceptions, dites à l'élève par la page :
+ * l'interro blanche de 20 min, et un minimum d'une carte par point quand il y a trop de points pour trop peu de
+ * jours). Puis, chaque fois qu'on l'affiche, les
  * tâches des jours PASSÉS restées non cochées sont reportées sur les jours qui viennent (jamais plus de
  * `SURPLUS_MAX` minutes de plus par jour) ; s'il ne reste pas assez de temps, on garde l'essentiel :
  * les cartes et un exercice par étape. Rien ne s'accumule.
@@ -201,7 +204,26 @@ function apprendre(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
     dernier = etapes.flatMap((x) => tachesEtape(jour, x, nbEx.get(x.cle) ?? 0, false))
     if (total(dernier) <= budget) return dernier
   }
-  return dernier
+  // Les cartes seules dépassent encore le temps choisi (12/12/2026) : moins de cartes ce jour-là (elles reviennent dans
+  // les revues et la veille), au moins une par étape pour que chaque étape ait sa tâche. Si même ce minimum ne tient
+  // pas, le jour dépasse et la page le dit à l'élève (« Ce jour-là, compte environ … min »).
+  return reduireCartes(dernier, budget)
+}
+
+/** Cartes d'un jour réduites pour tenir dans `budget`, à parts égales entre les étapes (au moins une carte par tâche de
+ * cartes) ; les autres tâches ne changent pas. */
+function reduireCartes(taches: Tache[], budget: number): Tache[] {
+  let reste = budget - total(taches.filter((t) => t.type !== 'cartes'))
+  let restantes = taches.filter((t) => t.type === 'cartes').length
+  return taches.map((t) => {
+    if (t.type !== 'cartes') return t
+    const part = Math.max(1, Math.floor(reste / restantes))
+    restantes--
+    const nombre = Math.max(1, Math.min(t.nombre, Math.floor(part / 0.8)))
+    const minutes = minutesCartes(nombre)
+    reste -= minutes
+    return nombre === t.nombre ? t : { ...t, nombre, minutes }
+  })
 }
 
 /** Jour de mélange : exercices des étapes, celles à retravailler d'abord, à tour de rôle. */
@@ -236,11 +258,12 @@ function essentiel(jour: Jour, etapes: EtapePlan[], budget: number): Tache[] {
   const t: Tache[] = []
   const aRevoir = etapes.reduce((s, e) => s + e.cartesARevoir, 0)
   const cartes = aRevoir > 0 ? aRevoir : etapes.reduce((s, e) => s + e.cartes, 0)
-  if (cartes > 0) t.push({ id: `${jour}:revoir`, type: 'cartesRevoir', minutes: Math.min(MINUTES_VEILLE, minutesCartes(cartes)), nombre: cartes })
+  // Cartes : de quoi laisser au moins un exercice dans le temps choisi (12/12/2026 : plus de « temps + 10 min »).
+  if (cartes > 0) t.push({ id: `${jour}:revoir`, type: 'cartesRevoir', minutes: Math.max(1, Math.min(MINUTES_VEILLE, minutesCartes(cartes), budget - MINUTES_EXERCICE)), nombre: cartes })
   const prioritaires = [...etapes.filter((e) => estARetravailler(e)), ...etapes.filter((e) => !estARetravailler(e))]
   for (const e of prioritaires) {
     const cout = e.generateurs.length ? MINUTES_EXERCICE : MINUTES_EXEMPLE
-    if (total(t) + cout > budget + SURPLUS_MAX && t.some((x) => x.type !== 'cartesRevoir')) break
+    if (total(t) + cout > budget && t.some((x) => x.type !== 'cartesRevoir')) break
     if (e.generateurs.length) t.push({ id: `${jour}:ex:${e.cle}`, type: 'exercices', etape: e.cle, minutes: MINUTES_EXERCICE, nombre: 1, generateur: e.generateurs[0] })
     else t.push({ id: `${jour}:exemple:${e.cle}`, type: 'exemple', etape: e.cle, minutes: MINUTES_EXEMPLE, nombre: 1 })
   }
@@ -301,7 +324,9 @@ export function planDeBase(r: ReglagesPlan): JourBase[] {
         if (!jour) return
         if (jour.taches.some((t) => t.etape === e.cle && t.type === 'cartes')) return
         const tache: Tache = { id: `${jour.jour}:cartes:${e.cle}:${k + 2}`, type: 'cartes', etape: e.cle, minutes: minutesCartes(e.cartes), nombre: e.cartes, revue: k + 2 }
-        const plafond = jour.role === 'blanche' ? MINUTES_BLANCHE + SURPLUS_MAX : budget + SURPLUS_MAX
+        // Dans le temps choisi (12/12/2026, plus de « temps + 10 min ») ; le jour de l'interro blanche, ses 20 minutes
+        // comptent déjà.
+        const plafond = jour.role === 'blanche' ? Math.max(budget, MINUTES_BLANCHE) - MINUTES_BLANCHE : budget
         if (total(jour.taches) + tache.minutes <= plafond) jour.taches.push(tache)
       })
     }
@@ -311,7 +336,8 @@ export function planDeBase(r: ReglagesPlan): JourBase[] {
     for (const j of apprentissage) {
       if (j.role !== 'melange') continue
       j.etapes = etapes.map((e) => e.cle)
-      j.taches = [...melanger(j.jour, etapes, Math.max(MINUTES_EXERCICE, budget - total(j.taches)), decalage++), ...j.taches]
+      const reste = budget - total(j.taches)
+      if (reste >= MINUTES_EXERCICE || j.taches.length === 0) j.taches = [...melanger(j.jour, etapes, Math.max(MINUTES_EXERCICE, reste), decalage++), ...j.taches]
     }
 
     if (blanche) {

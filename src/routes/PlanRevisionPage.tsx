@@ -6,7 +6,7 @@ import { LEVELS, type LevelEntry } from '../content/chaptersIndex'
 import { chapitresDuSite, numeroDuSite, ordreDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import type { ChapterContent } from '../content/types'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
-import { lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapitre'
+import { lireDernieresEtapes, lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapitre'
 import { anneeDeDepart } from '../lib/anneeAccueil'
 import { EVENEMENT_SUIVI, lireEssais, verdict } from '../lib/suiviEssais'
 import { suiviChapitre, type SuiviChapitre } from '../lib/suiviChapitres'
@@ -221,7 +221,25 @@ function numerosDe(etapes: string[], ctx: Contexte): number[] {
   return etapes.map((k) => ctx.infos.get(k)?.numero).filter((n): n is number => n !== undefined)
 }
 
-/** Libellé principal (avec le code du générateur en gras) et sous-titre. */
+/** Titre d'exercice en texte simple (nom accessible, une ligne) : formules sans `$`, sans gras. */
+const texteSimple = (t: string) => t.replace(/\$/g, '').replace(/\*\*/g, '')
+
+/** « 1 exercice », « 3 exercices ». */
+const nExercices = (n: number) => pluriel(n, 'exercice')
+
+/**
+ * Un exercice de générateur nommé pour l'élève (décision du professeur du 12/12/2026) : le NOM de l'exercice ET son code
+ * entre parenthèses — « Tableau de fréquences (gen33) ». `RichText` : le titre peut contenir une formule.
+ */
+function NomExercice({ titre, id }: { titre: string; id: string }) {
+  return (
+    <>
+      <RichText text={titre} /> (<b>{id}</b>)
+    </>
+  )
+}
+
+/** Libellé principal (nom de l'exercice et son code) et sous-titre. */
 function texteTache(g: TacheGroupee, ctx: Contexte): { nom: ReactNode; texte: string; sous: ReactNode } {
   switch (g.type) {
     case 'relire': {
@@ -231,7 +249,7 @@ function texteTache(g: TacheGroupee, ctx: Contexte): { nom: ReactNode; texte: st
       return { nom: t, texte: t, sous: seule ? <RichText text={seule.titreCourt} /> : '' }
     }
     case 'blanche':
-      return { nom: 'Évaluation blanche (20 min) puis corrigé', texte: 'Évaluation blanche (20 min) puis corrigé', sous: 'Comme un vrai contrôle, sans regarder le cours.' }
+      return { nom: 'Interro blanche (20 min) puis corrigé', texte: 'Interro blanche (20 min) puis corrigé', sous: 'Comme une vraie interro, sans regarder le cours.' }
     case 'cartes': {
       if (g.aRevoir) {
         const t = `Teste-toi : tes ${pluriel(g.cartes, 'carte')} « À revoir »`
@@ -243,27 +261,49 @@ function texteTache(g: TacheGroupee, ctx: Contexte): { nom: ReactNode; texte: st
     case 'exercices': {
       if (g.exercices.length === 1) {
         const x = g.exercices[0]
+        const info = x.etape ? ctx.infos.get(x.etape) : undefined
         if (!x.generateur) {
-          const info = x.etape ? ctx.infos.get(x.etape) : undefined
           const t = `Refaire un exemple résolu du ${info ? `point ${info.numero}` : 'point'} sans regarder`
           return { nom: t, texte: t, sous: 'Puis compare avec le cours.' }
         }
         const gen = x.generateur
         const difficile = derniereDifficulte(gen.id, ctx.aujourdhui)
-        const quoi = x.nombre > 1 ? `Faire ${x.nombre} exercices de` : 'Faire 1 exercice de'
+        const quoi = `Faire ${nExercices(x.nombre)} :`
         return {
           nom: (
             <>
-              {quoi} <b>{gen.id}</b>
+              {quoi} <NomExercice titre={gen.titre} id={gen.id} />
             </>
           ),
-          texte: `${quoi} ${gen.id}`,
-          sous: difficile ? `tu y as eu des difficultés ${quandRelatif(difficile, ctx.aujourdhui)}` : ctx.gensProf.includes(gen.id) ? 'proposé par ton professeur' : <RichText text={gen.titre} />,
+          texte: `${quoi} ${texteSimple(gen.titre)} (${gen.id})`,
+          sous: difficile
+            ? `tu y as eu des difficultés ${quandRelatif(difficile, ctx.aujourdhui)}`
+            : ctx.gensProf.includes(gen.id)
+              ? 'proposé par ton professeur'
+              : info
+                ? `Point ${info.numero} : ${texteSimple(info.titreCourt)}`
+                : '',
         }
       }
-      const morceaux = g.exercices.map((x) => (x.generateur ? `${x.nombre} de ${x.generateur.id}` : 'un exemple résolu'))
-      const t = `Faire des exercices : ${listeEt(morceaux)}`
-      return { nom: t, texte: t, sous: '' }
+      const nom = (
+        <>
+          Faire des exercices :{' '}
+          {g.exercices.map((x, i) => (
+            <span key={i}>
+              {i > 0 && (i === g.exercices.length - 1 ? ' et ' : ', ')}
+              {x.generateur ? (
+                <>
+                  {nExercices(x.nombre)} : <NomExercice titre={x.generateur.titre} id={x.generateur.id} />
+                </>
+              ) : (
+                'un exemple résolu'
+              )}
+            </span>
+          ))}
+        </>
+      )
+      const t = `Faire des exercices : ${listeEt(g.exercices.map((x) => (x.generateur ? `${nExercices(x.nombre)} : ${texteSimple(x.generateur.titre)} (${x.generateur.id})` : 'un exemple résolu')))}`
+      return { nom, texte: t, sous: '' }
     }
   }
 }
@@ -292,7 +332,8 @@ function cibleGo(g: TacheGroupee, ctx: Contexte, garde: PlanGarde): { href: stri
   return { href, externe: !estGenerateurMigre(e.chapter.levelSlug, x.generateur.id) }
 }
 
-/** « Point 3 : relire + 3 exercices de 6gen59 » — un jour à venir en une ligne. */
+/** « Point 3 : relire + 3 exercices « Tableau de fréquences » (6gen59) » — un jour à venir en une ligne (texte
+ * RichText : un titre d'exercice peut contenir une formule). */
 function resumeJour(j: JourPlan, ctx: Contexte): string {
   if (j.role === 'libre') return 'Repos : pas de révision ce jour-là.'
   const groupes = grouperTaches(j.taches)
@@ -302,13 +343,14 @@ function resumeJour(j: JourPlan, ctx: Contexte): string {
   const morceaux = groupes.map((g) => {
     switch (g.type) {
       case 'blanche':
-        return 'évaluation blanche (20 min) puis corrigé'
+        return 'interro blanche (20 min) puis corrigé'
       case 'relire':
         return 'relire'
       case 'cartes':
         return g.aRevoir ? `tes cartes « À revoir »` : pluriel(g.cartes, 'carte')
       case 'exercices':
-        return listeEt(g.exercices.map((x) => (x.generateur ? `${pluriel(x.nombre, 'exercice')} de ${x.generateur.id}` : 'un exemple à refaire')))
+        // Nom de l'exercice et son code (12/12/2026) : « 3 exercices « Tableau de fréquences » (gen33) ».
+        return listeEt(g.exercices.map((x) => (x.generateur ? `${nExercices(x.nombre)} « ${x.generateur.titre} » (${x.generateur.id})` : 'un exemple à refaire')))
     }
   })
   const prefixe = uneSeule && etapes.length > 0 && !groupes.some((g) => g.type === 'blanche') ? `${majuscule(texteEtapes(numerosDe(etapes, ctx)))} : ` : ''
@@ -438,6 +480,9 @@ function VuePlan({
                 </span>
               )}
             </div>
+            {aujourdhuiPlan && aujourdhuiPlan.role !== 'libre' && groupes.length > 0 && aujourdhuiPlan.minutes > garde.minutes && (
+              <p className="plan-jour-ligne plan-plus-long">Aujourd’hui, compte environ {aujourdhuiPlan.minutes}&nbsp;min&nbsp;: un peu plus que tes {garde.minutes}&nbsp;min.</p>
+            )}
             {!aujourdhuiPlan || aujourdhuiPlan.role === 'libre' || groupes.length === 0 ? (
               <p className="plan-jour-ligne">{aujourdhuiPlan?.role === 'libre' ? 'C’est ton jour de repos : pas de révision aujourd’hui.' : 'Rien de prévu aujourd’hui.'}</p>
             ) : (
@@ -473,7 +518,10 @@ function VuePlan({
                     {j.role !== 'libre' && j.minutes > 0 ? ` · ${j.minutes} min` : ''}
                   </p>
                   <p className="plan-jour-ligne">
-                    {resumeJour(j, ctx)}
+                    <RichText text={resumeJour(j, ctx)} />
+                    {/* Le plan tient dans le temps choisi ; s'il ne peut pas (interro blanche de 20 min, jour de rattrapage,
+                        beaucoup de points), on le dit (12/12/2026). */}
+                    {j.role !== 'libre' && j.minutes > garde.minutes && <span className="plan-plus-long"> Ce jour-là, compte environ {j.minutes}&nbsp;min.</span>}
                     {j.taches.some((t) => t.etape && ctx.infos.get(t.etape)?.pasCompris) && <span className="suivi-pas-compris-pill">pas encore compris</span>}
                   </p>
                 </li>
@@ -971,8 +1019,14 @@ export function PlanRevisionPage() {
     const level = LEVELS.find((l) => l.slug === niveau) ?? LEVELS[0]
     let chapitre = lien.chap?.slug ?? (garde && garde.niveau === level.slug ? garde.etapes[0]?.split('#')[0] : undefined)
     if (!chapitre || !level.chapters.some((c) => c.slug === chapitre)) {
+      // Chapitre en cours de l'élève (12/12/2026) : celui du dernier point ouvert de l'année, sinon le dernier travaillé
+      // (essais, cartes), sinon le premier de l'année dans l'ordre qui s'applique.
+      const ouvert = lireDernieresEtapes()[level.slug]?.chapitre
       const suivi = suiviAnnee(level)
-      chapitre = ([...suivi].sort((a, b) => b.derniereActivite - a.derniereActivite).find((c) => c.actif)?.chapter ?? chapitresDuSite(level.slug, ordreDuSite().ordre)[0])?.slug ?? ''
+      chapitre =
+        (ouvert && level.chapters.some((c) => c.slug === ouvert) ? ouvert : undefined) ??
+        ([...suivi].sort((a, b) => b.derniereActivite - a.derniereActivite).find((c) => c.actif)?.chapter ?? chapitresDuSite(level.slug, ordreDuSite().ordre)[0])?.slug ??
+        ''
     }
     const c = level.chapters.find((x) => x.slug === chapitre)
     const toutes = c ? c.sections.map((s) => `${c.slug}#${s.id}`) : []

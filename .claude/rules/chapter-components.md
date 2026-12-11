@@ -57,7 +57,9 @@ une règle de masquage sans `@media screen` + `.parcours` ; tout élément propr
 Composants :
 - `CarteChapitre.tsx` — `OngletsChapitre` (`tablist`, flèches/Début/Fin ; depuis le 27/11/2026 sous-titrés « Le
   cours · point par point », « Réviser · teste-toi », « Exercices · corrigés »), `BlocReprendre` (« Tu en es au point
-  n sur N » + durée + barre de position + « Continuer : titre › » / « Commencer », « k / N points compris »),
+  n sur N » + durée + barre de position + « Continuer : titre › » / « Commencer », « k / N points compris » ; depuis le
+  12/12/2026 « Continuer » = premier point pas encore compris, tous compris → « Chapitre terminé » + Réviser /
+  S'entraîner / « Chapitre suivant » (`chapitreSuivant`) — `cote-eleve.md`, « Parcours élève, chantier B »),
   `ListeEtapes` (parties, pastille lue ✓ / en cours / numéro, pastilles « en cours » et « à revoir » — prop `aRevoir`,
   calculée par `ChapterPage` depuis `suiviChapitres.ts` —, `aria-current="step"`, durée ; variante `cote` pour la
   colonne de gauche d'une étape sur ordinateur ; prop `pasCompris` : ligne rose « pas encore compris »), `LienVue` (vrai
@@ -99,7 +101,8 @@ Composants :
   (`InteractiveWidget figuresTactiles`), épinglage de la figure propre au panneau
   (`InteractiveWidget panneau` : jamais par-dessus un réglage ou une consigne, voir
   `interactive-widgets.md`).
-- `ReviserVue.tsx` — « Teste-toi » (champ `cartes`, « à revoir » remises en fin de paquet), « La fiche
+- `ReviserVue.tsx` — « Teste-toi » (champ `cartes`, « à revoir » remises en fin de paquet ; depuis le 12/12/2026 cartes
+  des points lus seulement, « Tout le chapitre » en bouton, prop `etat`), « La fiche
   du chapitre » (une ligne par `essentiel`), liens vers synthèse / formulaire / quiz / impression
   (rendus ensuite par `ChapterPage`, visibles dans l'onglet Réviser).
 - `Prerequis.tsx` (chapitres autonomes, 25/11/2026 ; données : champ `utilise` des sections, voir

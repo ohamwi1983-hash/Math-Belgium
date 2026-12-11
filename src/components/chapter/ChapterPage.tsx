@@ -15,8 +15,11 @@ import { ReviserVue } from './ReviserVue'
 import { CeChapitreUtilise, EtapeUtilise } from './Prerequis'
 import { PanneauModal } from './PanneauModal'
 import { Icone } from './Icones'
-import { dureeEtape, insecables, lireEtatsCartes, minusculeInitiale, titreCourt, useParcours } from '../../lib/parcoursChapitre'
+import { dureeEtape, insecables, lireEtatsCartes, minusculeInitiale, pointAReprendre, titreCourt, useParcours } from '../../lib/parcoursChapitre'
 import { EVENEMENT_SUIVI, lireEssais } from '../../lib/suiviEssais'
+import { useEssais } from '../../lib/useEssais'
+import { etatGenerateur } from '../../lib/guideEleve'
+import type { EtatParcours } from '../../lib/parcoursChapitre'
 import { suiviChapitre } from '../../lib/suiviChapitres'
 import { FinEtape } from './FinEtape'
 import { useMediaQuery } from '../../lib/useMediaQuery'
@@ -257,7 +260,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
         )}
 
         <div id="panneau-apprendre" className="parcours-carte no-export" role="tabpanel" aria-labelledby="page-onglet-apprendre">
-          <ListeEtapes chapter={chapter} etat={etat} courante={etat.derniere} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} pasCompris={pasCompris} />
+          <ListeEtapes chapter={chapter} etat={etat} courante={etat.derniere !== null || etat.lues.length > 0 ? (pointAReprendre(chapter, etat)?.id ?? null) : null} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} pasCompris={pasCompris} />
           <p className="ge-legende">
             <span aria-hidden="true">✓</span> = point marqué « J’ai compris ». Les points « à revoir » d’après tes exercices ou tes cartes « Teste-toi » sont marqués en orange.
             {pasCompris.size > 0 && (
@@ -290,13 +293,13 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           />
         ))}
 
-        <ReviserVue chapter={chapter} aller={aller} />
+        <ReviserVue chapter={chapter} aller={aller} etat={etat} />
         <RecapFinal recap={chapter.recap} />
         <SansMotsDuCours>
           <Formulaire formulaire={chapter.formulaire} chapter={chapter} />
         </SansMotsDuCours>
         <ExportSection chapter={chapter} />
-        <EntrainerVue chapter={chapter} aller={aller} />
+        <EntrainerVue chapter={chapter} aller={aller} etat={etat} />
       </div>
 
       {colonneDroite && etape && (
@@ -527,19 +530,57 @@ function NavEtape({
   )
 }
 
-/** Onglet « S'entraîner » : feuilles d'exercices / évaluation blanche du chapitre, puis les
- * exercices de chaque étape et le quiz vrai / faux du chapitre. */
-function EntrainerVue({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) {
+/**
+ * Onglet « Exercices · corrigés » (audit du parcours élève, 12/12/2026) : d'abord des exercices corrigés tout de suite à
+ * l'écran — « Pour commencer » (les exercices « à revoir », puis ceux du point où l'élève en est, s'il a commencé le
+ * chapitre), puis les exercices de chaque point et le quiz vrai / faux du chapitre —, et seulement ensuite la feuille
+ * d'exercices ou l'interro blanche à imprimer (`ExerciseGeneratorSection`). État « à revoir / nouveau / réussi » sur
+ * chaque carte (`CarteAToi`, lu sur l'appareil, rien au pré-rendu).
+ */
+function EntrainerVue({ chapter, aller, etat }: { chapter: ChapterContent; aller: Aller; etat: EtatParcours }) {
   const parEtape = chapter.sections
     .map((s) => ({ s, cartes: s.blocks.filter((b): b is BlocEntrainement => b.kind === 'entrainement') }))
     .filter((x) => x.cartes.length > 0)
+  const essais = useEssais()
+  // « Pour commencer » : à revoir (ordre du chapitre), puis les exercices du premier point pas encore compris qui en a.
+  const commence = etat.derniere !== null || etat.lues.length > 0
+  const aReprendre = commence ? pointAReprendre(chapter, etat) : null
+  const enCours = aReprendre ? parEtape.find((x) => x.s.number >= aReprendre.number) : undefined
+  const tous = [...parEtape.flatMap((x) => x.cartes), ...(chapter.recap.entrainement ? [chapter.recap.entrainement] : [])]
+  const aRevoir = essais ? tous.filter((b, i) => tous.findIndex((x) => x.generatorId === b.generatorId) === i && etatGenerateur(essais[b.generatorId]) === 'revoir') : []
+  const duPoint = enCours ? enCours.cartes.filter((b) => !aRevoir.some((x) => x.generatorId === b.generatorId)) : []
   // `id="exercice-<id>"` sur la PREMIÈRE carte d'un générateur seulement (un id est unique ; le même générateur
   // peut servir dans deux points). Retour depuis le générateur : voir `useRamenerExercice` (`ChapterPage`).
   const vus = new Set<string>()
   const premiere = (id: string) => (vus.has(id) ? false : (vus.add(id), true))
   return (
     <div id="panneau-entrainer" className="parcours-entrainer no-export" role="tabpanel" aria-label="S'entraîner">
-      <ExerciseGeneratorSection chapter={chapter} />
+      {(aRevoir.length > 0 || duPoint.length > 0) && (
+        <section className="entrainer-etapes entrainer-commencer" aria-labelledby="entrainer-commencer-titre">
+          <h2 id="entrainer-commencer-titre">Pour commencer</h2>
+          {aRevoir.length > 0 && (
+            <div className="entrainer-groupe">
+              <p className="entrainer-etape">{aRevoir.length > 1 ? 'Tes exercices « à revoir » : refais-les d’abord' : 'Ton exercice « à revoir » : refais-le d’abord'}</p>
+              {aRevoir.map((b) => (
+                <CarteAToi key={b.generatorId} bloc={b} compacte avecCompetences depuis="exercices" ancre={premiere(b.generatorId)} />
+              ))}
+            </div>
+          )}
+          {enCours && duPoint.length > 0 && (
+            <div className="entrainer-groupe">
+              <p className="entrainer-etape">
+                Le point où tu en es :{' '}
+                <LienVue cible={enCours.s.id} aller={aller}>
+                  {enCours.s.number}. {titreCourt(enCours.s)}
+                </LienVue>
+              </p>
+              {duPoint.map((b, i) => (
+                <CarteAToi key={i} bloc={b} compacte avecCompetences depuis="exercices" ancre={premiere(b.generatorId)} />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
       {parEtape.length > 0 && (
         <section className="entrainer-etapes" aria-labelledby="entrainer-titre">
           <h2 id="entrainer-titre">Les exercices de chaque point</h2>
@@ -563,6 +604,7 @@ function EntrainerVue({ chapter, aller }: { chapter: ChapterContent; aller: Alle
           )}
         </section>
       )}
+      <ExerciseGeneratorSection chapter={chapter} />
     </div>
   )
 }

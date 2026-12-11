@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
+import { RetourEnHaut } from './components/RetourEnHaut'
 import { changementDePage } from './lib/miseAJourSite'
 import { HomePage } from './routes/HomePage'
 import { ChapterRoute } from './routes/ChapterRoute'
@@ -76,6 +77,8 @@ function App() {
   return (
     <BrowserRouter>
       <RechargementMiseAJour />
+      {/* Nouvelle page : en haut ; retour arrière du navigateur : la position d'avant (12/12/2026). */}
+      <RetourEnHaut />
       <CompteProvider>
       <Suspense fallback={null}>
         <Routes>

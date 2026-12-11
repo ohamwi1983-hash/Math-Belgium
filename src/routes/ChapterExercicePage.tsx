@@ -7,11 +7,12 @@ import { LEVELS, findChapter } from '../content/chaptersIndex'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
 import { numeroRepere, useOrdreChapitres } from '../lib/ordreChapitres'
+import { NOM_ASSISTANT_ELEVE } from '../lib/guideEleve'
 
 /** Page `/{levelSlug}/{chapterSlug}/exercices` — publique, comme `/exercice` (décision de
  * l'utilisateur : les élèves s'en servent pour préparer leurs évaluations), verrouillée sur LE
  * chapitre dont vient le visiteur (lien en bas de `ChapterPage.tsx`). Visiteur non connecté (élève) :
- * assistant « Me préparer à l'évaluation » sur ce chapitre (`AssistantEleve`, « Changer de chapitre » →
+ * assistant « Créer une feuille ou une interro blanche » (ex-« Me préparer à l'évaluation ») sur ce chapitre (`AssistantEleve`, « Changer de chapitre » →
  * `/exercice`). Professeur connecté : panneau des feuilles d'exercices tel quel, pré-verrouillé
  * (`EvaluationGeneratorPanel`, prop `verrouille`), dans le cadre « Mon espace » (`EspaceConception`). */
 export function ChapterExercicePage() {
@@ -24,7 +25,7 @@ export function ChapterExercicePage() {
   const [params] = useSearchParams()
   const vueEleve = connecte && params.get('vue') === 'eleve'
   const professeur = connecte && !vueEleve
-  usePageNonIndexee(chapter ? `${professeur ? "Feuille d'exercices" : "Me préparer à l'évaluation"} — ${chapter.title}` : "Feuille d'exercices")
+  usePageNonIndexee(chapter ? `${professeur ? "Feuille d'exercices" : NOM_ASSISTANT_ELEVE} — ${chapter.title}` : "Feuille d'exercices")
 
   if (!chapter || !levelSlug || !chapterSlug) return <Navigate to="/" replace />
 
@@ -36,7 +37,7 @@ export function ChapterExercicePage() {
         breadcrumb={[
           { label: level?.label ?? levelSlug, to: '/' },
           { label: chapter.title, to: `/${levelSlug}/${chapterSlug}` },
-          { label: professeur ? "Feuille d'exercices" : "Me préparer à l'évaluation" },
+          { label: professeur ? "Feuille d'exercices" : NOM_ASSISTANT_ELEVE },
         ]}
       />
       <div className="page-tool">

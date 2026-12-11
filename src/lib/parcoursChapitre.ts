@@ -77,6 +77,20 @@ export function lireParcours(c: ChapterContent): EtatParcours {
   }
 }
 
+/**
+ * Point vers lequel mènent « Continuer » (carte du chapitre) et « Reprendre » (accueil) — audit du parcours élève,
+ * 12/12/2026 : le PREMIER point pas encore marqué « J'ai compris », dans l'ordre du chapitre. `null` : tous les
+ * points sont compris (chapitre terminé). Pur.
+ */
+export function pointAReprendre(c: Pick<ChapterContent, 'sections'>, etat: Pick<EtatParcours, 'lues'>): ChapterSection | null {
+  return c.sections.find((s) => !etat.lues.includes(s.id)) ?? null
+}
+
+/** Chapitre terminé : au moins un point, tous marqués « J'ai compris ». */
+export function chapitreTermine(c: Pick<ChapterContent, 'sections'>, etat: Pick<EtatParcours, 'lues'>): boolean {
+  return c.sections.length > 0 && pointAReprendre(c, etat) === null
+}
+
 /** Marque un point « compris » sans abonnement (« C'est bon, j'ai compris » de Ma progression). */
 export function marquerCompris(c: ChapterContent, sectionId: string): void {
   const e = lireParcours(c)
