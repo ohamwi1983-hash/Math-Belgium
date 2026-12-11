@@ -58,6 +58,27 @@ import {
 } from './solidesEspace'
 import type { Conique, PlanRegle, SectionCourbe, SolideCourbe } from './solidesEspace'
 export type { PlanRegle, SolideCourbe } from './solidesEspace'
+import {
+  boiteSysteme,
+  calculerOmbre,
+  deplierCourbe,
+  deplierPolyedre,
+  dessinerPatronCourbe,
+  dessinerPatronPolyedre,
+  deuxDroitesValide,
+  longueurOmbre,
+  patronValide,
+  pointsCadrePatron,
+  positionDeuxDroites,
+  resoudreSysteme,
+  SORTES_PATRON,
+  soleilValide,
+  systemeValide,
+  texteCourt,
+  texteDistance,
+} from './outilsEspace'
+import type { DeuxDroitesEspace, OmbreCalculee, PatronEspace, PositionDeuxDroites, ResolutionSysteme, SoleilEspace, SystemeEspace } from './outilsEspace'
+export type { DeuxDroitesEspace, PatronEspace, SoleilEspace, SystemeEspace } from './outilsEspace'
 
 export type V = Point3D
 export type Coord = [number, number, number]
@@ -111,6 +132,15 @@ export interface Espace {
   /** Surfaces z = f(x ; y) (08/12/2026, `surfaces.ts`) — FACULTATIF : une page d'avant (sans ce champ) est relue et dessinée
    * à l'identique. */
   surfaces?: SurfaceEspace[]
+  /** Lot 3 des traceurs 3D (11/12/2026, `outilsEspace.ts`) — champs FACULTATIFS, lus de façon tolérante (donnée abîmée ignorée) :
+   * une page sans eux est relue et dessinée à l'identique. Ombre au soleil (curseurs α, θ ; piquet ; construction). */
+  soleil?: SoleilEspace
+  /** Trois plans (système 3 × 3) tapés par leur équation. */
+  systeme?: SystemeEspace
+  /** Deux droites (par deux points ou point + vecteur) : position relative, perpendiculaire commune, distance. */
+  deuxDroites?: DeuxDroitesEspace
+  /** Patron du solide posé : dépliage animé (curseur t de 0 à 100 %). */
+  patron?: PatronEspace
 }
 
 export type { ModeVue, VueEspace } from './vueEspace'
@@ -1082,6 +1112,104 @@ export function cartesPositions(e: Pick<Espace, 'objets' | 'solide'>, r = resoud
   return cartes
 }
 
+// ---------- lot 3 : lecture des outils « Trois plans » et « Deux droites » (11/12/2026) ----------
+
+/** Une case du système : vide (null), lue, ou message clair (la saisie reste dans la case, jamais filtrée). */
+export type LectureEquation = { ok: true; eq: [number, number, number, number] } | { ok: false; erreur: string } | null
+export function lireSysteme(sy: SystemeEspace): { lectures: LectureEquation[]; resolution: ResolutionSysteme | null } {
+  const lectures = sy.saisies.map((t): LectureEquation => {
+    // « π1 : x + y + z = 3 » : le nom avant « : » est facultatif.
+    const sans = t.replace(/[−–—]/g, '-').replace(/\u00a0/g, ' ').replace(/^\s*[^:=]*:/, '').trim()
+    if (!sans) return null
+    try {
+      return { ok: true, eq: lireEquationPlan(sans) }
+    } catch (err) {
+      return { ok: false, erreur: err instanceof ErreurCalcul ? err.message : 'Équation illisible : écrivez par exemple x + 2y − z = 3.' }
+    }
+  })
+  const eqs = lectures.map((l) => (l && l.ok ? l.eq : null))
+  return { lectures, resolution: eqs.every((x) => x) ? resoudreSysteme(eqs as [[number, number, number, number], [number, number, number, number], [number, number, number, number]]) : null }
+}
+
+export interface PointLu {
+  nom: string | null
+  p: V
+  /** Point déjà sur la page (sommet, point posé) : déjà dessiné et nommé. */
+  connu: boolean
+}
+export interface DroiteLue {
+  p: V
+  u: V
+  points: PointLu[]
+}
+export type LectureDroite = { ok: true; droite: DroiteLue } | { ok: false; erreur: string } | null
+
+function lirePointDeux(t: string, r: Resolu): PointLu | null {
+  const s = t.replace(/[−–—]/g, '-').replace(/\u00a0/g, ' ').trim()
+  if (!s) return null
+  if (/^[A-Z]'?$/.test(s)) {
+    const p = r.points.get(s)
+    if (!p) throw new ErreurCalcul(`Le point ${s} n’est pas sur la page : écrivez ses coordonnées, par exemple (1 ; 0 ; 2).`, 'syntaxe')
+    return { nom: s, p, connu: true }
+  }
+  const m = /^([A-Z]'?)?\s*\(?([^()]*)\)?$/.exec(s)
+  if (!m) throw new ErreurCalcul('Point non reconnu : écrivez ses coordonnées, par exemple (1 ; 0 ; 2), ou le nom d’un point de la page.', 'syntaxe')
+  const c = lireTriplet(m[2])
+  return { nom: m[1] ?? null, p: v3(c), connu: false }
+}
+function lireVecteurDeux(t: string, r: Resolu): V | null {
+  const s = t.replace(/[−–—]/g, '-').replace(/\u00a0/g, ' ').trim()
+  if (!s) return null
+  const ab = /^([A-Z]'?)([A-Z]'?)$/.exec(s.replace(/^vecteur\s*/i, ''))
+  if (ab) {
+    const [a, b] = [r.points.get(ab[1]), r.points.get(ab[2])]
+    if (!a || !b) throw new ErreurCalcul(`Les points ${ab[1]} et ${ab[2]} doivent être sur la page (ou écrivez les composantes, par exemple (1 ; 2 ; −1)).`, 'syntaxe')
+    return soustraire3D(b, a)
+  }
+  const nomme = /^([a-z]\d?)$/.exec(s)
+  if (nomme && r.vecteurs.get(nomme[1])) return r.vecteurs.get(nomme[1])!
+  const m = /^(?:vecteur\s*)?(?:[a-z]\d?)?\s*\(?([^()]*)\)?$/i.exec(s)
+  if (!m) throw new ErreurCalcul('Vecteur non reconnu : écrivez ses composantes, par exemple (1 ; 2 ; −1).', 'syntaxe')
+  return v3(lireTriplet(m[1]))
+}
+/** Les deux droites du tool « Deux droites » lues (message clair par case) et leur position relative. */
+export function lireDeuxDroites(dd: DeuxDroitesEspace, r: Resolu): { lectures: LectureDroite[]; position: PositionDeuxDroites | null } {
+  const lectures = dd.d.map((x): LectureDroite => {
+    try {
+      const a = lirePointDeux(x.a, r)
+      if (x.mode === 'points') {
+        const b = lirePointDeux(x.b, r)
+        if (!a || !b) return null
+        if (norme(soustraire3D(b.p, a.p)) < 1e-9) return { ok: false, erreur: 'Les deux points sont confondus : ils ne fixent pas une droite.' }
+        return { ok: true, droite: { p: a.p, u: soustraire3D(b.p, a.p), points: [a, b] } }
+      }
+      const u = lireVecteurDeux(x.b, r)
+      if (!a || !u) return null
+      if (norme(u) < 1e-9) return { ok: false, erreur: 'Le vecteur directeur est nul : il ne donne pas de direction.' }
+      return { ok: true, droite: { p: a.p, u, points: [a] } }
+    } catch (err) {
+      return { ok: false, erreur: err instanceof ErreurCalcul ? err.message : 'Saisie illisible : écrivez par exemple (1 ; 0 ; 2).' }
+    }
+  })
+  const [l1, l2] = lectures
+  return { lectures, position: l1?.ok && l2?.ok ? positionDeuxDroites(l1.droite.p, l1.droite.u, l2.droite.p, l2.droite.u) : null }
+}
+/** Position de deux droites en mots (titre, précision en texte et en LaTeX). */
+export function motsDeuxDroites(pos: PositionDeuxDroites): { mot: string; detail: string; detailTex: string } {
+  if (pos.sorte === 'secantes') return { mot: 'sécantes', detail: `en I(${[pos.point.x, pos.point.y, pos.point.z].map((v) => texteNombreExact(v)).join(' ; ')})`, detailTex: `\\text{en } I${latexTriplet(pos.point)}` }
+  if (pos.sorte === 'confondues') return { mot: 'confondues', detail: 'une seule et même droite', detailTex: '\\text{une seule et même droite}' }
+  const dist = texteDistance(pos.distance, pos.distanceExacte)
+  if (pos.sorte === 'paralleles') return { mot: 'parallèles (distinctes)', detail: `distance entre elles : ${dist.texte}`, detailTex: `\\text{distance : } ${dist.latex}` }
+  return { mot: 'gauches', detail: `distance : HK = ${dist.texte}`, detailTex: `HK = ${dist.latex}` }
+}
+/** Nombre en texte, exact si simple (« 1/3 ») sinon arrondi. */
+function texteNombreExact(v: number): string {
+  const l = latexNombre(Math.abs(v) < 1e-12 ? 0 : v)
+  const f = /^(-?)\\frac\{(\d+)\}\{(\d+)\}$/.exec(l)
+  if (f) return `${f[1] ? '−' : ''}${f[2]}/${f[3]}`
+  return l.includes('\\') ? `≈ ${texteCourt(v)}` : l.replace('{,}', ',').replace('-', '−')
+}
+
 // ---------- section d'un solide convexe par un plan ----------
 
 export type NatureSection = 'vide' | 'point' | 'segment' | 'polygone'
@@ -1255,6 +1383,8 @@ export function planRegleAjuste(e: Pick<Espace, 'objets' | 'solide'>, p: PlanReg
 }
 
 /** Le plan réglé de la section est-il animé (▶) ? */
+/** Lot 3 : ombre ou patron animés (la scène suit à chaque image). */
+export const lot3Anime = (e: Pick<Espace, 'soleil' | 'patron'> | null | undefined) => !!e && ((soleilValide(e.soleil) && !!e.soleil.animation) || (patronValide(e.patron) && !!e.patron.animation))
 export const sectionAnimee = (e: Pick<Espace, 'section'> | null | undefined) => !!e?.section && 'regle' in e.section && regleValide(e.section) && !!e.section.animation
 
 /** Inclinaison (degrés) des génératrices du cône (simple ou double) posé ; null sinon. */
@@ -1638,6 +1768,13 @@ export interface Scene {
   surfaces: SurfacePreparee[]
   /** Échelle de l'axe des z (1 : repère orthonormé ; ½, ⅓… quand une surface est très haute pour son domaine). */
   echelleZ: number
+  /** Lot 3 (11/12/2026) : boîtes d'information en haut à droite (ombre, trois plans, deux droites), en texte simple. FACULTATIF. */
+  infos?: InfoScene[]
+}
+export interface InfoScene {
+  role: string
+  couleur: string
+  lignes: string[]
 }
 
 /**
@@ -1658,6 +1795,9 @@ export function scene(
   // Solide courbe (11/12/2026) : sans lui, rien ne change (page d'avant dessinée à l'identique).
   const sc = r.courbe ?? null
   const maintenant = options.maintenant ?? Date.now()
+  // Lot 3 (11/12/2026) : ombre au soleil, trois plans, deux droites, patron — chacun seulement s'il est sur la page (lecture
+  // tolérante : donnée abîmée ignorée) ; sans eux, rien ne change (page d'avant dessinée à l'identique).
+  const lot3 = preparerLot3(e, r, s, sc, maintenant)
   const L = longueurAxes(r)
   const lo = -1
   const hi = L + 0.5
@@ -1678,9 +1818,12 @@ export function scene(
         })()
   const comps: (keyof V)[] = ['x', 'y', 'z']
   // Axes avec des surfaces : des deux côtés de l'origine, assez longs pour le domaine et les hauteurs montrées.
-  const bornesAxes = preps.length
+  const bornesSurfaces = preps.length
     ? comps.map((c): [number, number] => [Math.min(0, Math.floor(Math.min(...preps.map((p) => p.bas[c])))), Math.max(1, Math.ceil(Math.max(...preps.map((p) => p.haut[c]))), e.objets.some((o) => o.sorte === 'point') || s || sc ? L : 1)])
     : null
+  // Trois plans (lot 3) : axes des deux côtés de l'origine, jusqu'au bord de la boîte des plans.
+  const bSys = lot3.bSys
+  const bornesAxes = bSys && !s && !sc ? comps.map((_, i): [number, number] => (bornesSurfaces ? [Math.min(bornesSurfaces[i][0], -bSys), Math.max(bornesSurfaces[i][1], bSys)] : [-bSys, bSys])) : bornesSurfaces
   // Centre et rayon : la boîte du repère (si les axes sont montrés ou sans solide), sinon le solide et les objets.
   const pointsCadre: V[] = []
   if (bornesAxes) {
@@ -1693,10 +1836,12 @@ export function scene(
         }
       })
     for (const p of preps) for (const x of [p.bas.x, p.haut.x]) for (const y of [p.bas.y, p.haut.y]) for (const z of [p.bas.z, p.haut.z]) pointsCadre.push({ x, y, z })
+    if (bSys) for (const x of [-bSys, bSys]) for (const y of [-bSys, bSys]) for (const z of [-bSys, bSys]) pointsCadre.push({ x, y, z })
   } else if (e.axes || (!s && !sc)) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
   if (s) pointsCadre.push(...Object.values(s.sommets))
   if (sc) pointsCadre.push(...pointsCadreCourbe(sc))
   for (const o of e.objets) if (o.sorte === 'point' && !o.cache && r.points.get(o.nom)) pointsCadre.push(r.points.get(o.nom)!)
+  pointsCadre.push(...lot3.cadre)
   // Sphère englobante dans le repère DESSINÉ (z multiplié par l'échelle des z).
   const pc = sz === 1 ? pointsCadre : pointsCadre.map((p) => ({ x: p.x, y: p.y, z: p.z * sz }))
   const mn = { x: Math.min(...pc.map((p) => p.x)), y: Math.min(...pc.map((p) => p.y)), z: Math.min(...pc.map((p) => p.z)) }
@@ -1715,6 +1860,8 @@ export function scene(
   // Surfaces : facettes (ordre du peintre) sous tout le reste ; axes, droites et points cachés par elles en pointillé.
   const rendu: RenduSurfaces | null = preps.length ? dessinerSurfaces(preps, ecran, obs, { etiquettes: options.etiquettes }) : null
   if (rendu) prims.push(...rendu.facettes)
+  // Ombre au soleil (lot 3) : sol clair sous tout le reste.
+  if (lot3.ombre) prims.push(...dessinerSol(lot3.ombre, ecran))
   const coupe = (a: V, b: V, stroke: string, ep: number, role: string, fleche = false) => {
     const m = rendu || sc ? morceauxPar(a, b, (p) => (s ? pointCache(s, p, obs) : false) || (sc ? cacheParCourbe(sc, p, obs) : false) || (rendu ? rendu.cache(p) : false)) : morceaux(s, a, b, obs)
     m.forEach((x, i) => prims.push({ k: 'seg', a: ecran(x.a), b: ecran(x.b), stroke, ep, cache: x.cache, role, fleche: fleche && i === m.length - 1 }))
@@ -1787,6 +1934,10 @@ export function scene(
     }
   }
 
+  // Lot 3 : ombre portée (sous le solide), trois plans dans leur boîte.
+  if (lot3.ombre) prims.push(...dessinerOmbre(lot3, ecran))
+  if (lot3.systeme && bSys) prims.push(...dessinerSysteme(lot3, ecran, obs))
+
   // Plans translucides (coupés à la boîte du repère), du plus loin au plus proche.
   const plansVus = e.objets.filter((o) => o.sorte === 'plan' && !o.cache && r.plans.has(o.id))
   const polys = plansVus
@@ -1808,7 +1959,7 @@ export function scene(
   // Plan réglé (curseurs) : plan translucide coupé à une boîte un peu plus grande que le solide, sous le solide.
   const regle = !!e.section && 'regle' in e.section
   const plSec = regle ? planSection(e, r, maintenant) : null
-  if (plSec) {
+  if (plSec && !lot3.patron) {
     const b = etendueSolide(r)
     if (b) {
       const m = sc?.genre === 'coneDouble' ? { x: 0.8, y: 0.8, z: 0.2 } : { x: 0.8, y: 0.8, z: 0.5 }
@@ -1825,7 +1976,9 @@ export function scene(
   let natureDetail: string | null = null
   let messageSection: string | null = null
   let conique: Conique | null = null
-  if (s) {
+  // Patron (lot 3) : le solide est dessiné déplié (faces ombrées), sans section.
+  if (lot3.patron && (s || sc)) prims.push(...dessinerPatron(lot3.tPatron, e.solide!.sorte, s, sc, ecran, obs))
+  if (s && !lot3.patron) {
     const vis = s.faces.map((_, i) => faceVisible(s, i, obs))
     const aretes = aretesSolide(s).map((a) => ({ ...a, vue: a.faces.some((f) => vis[f]) }))
     for (const a of aretes.filter((x) => !x.vue)) prims.push({ k: 'seg', a: ecran(s.sommets[a.a]), b: ecran(s.sommets[a.b]), stroke: '#33434f', ep: 2.5, cache: true, role: `arete-${a.a}${a.b}` })
@@ -1872,7 +2025,7 @@ export function scene(
   }
 
   // Solide courbe : bords cachés, surface ombrée translucide, section exacte (bord caché en pointillé), contours vus.
-  if (sc) {
+  if (sc && !lot3.patron) {
     const d = dessinerCourbe(sc, ecran, obs)
     prims.push(...d.dessous)
     const pl = e.section ? (regle ? plSec : planSection(e, r)) : null
@@ -1951,6 +2104,10 @@ export function scene(
   // Surfaces : plans et courbes de coupe, lignes de niveau, plans tangents, points posés sur elles.
   if (rendu) prims.push(...rendu.dessus)
 
+  // Lot 3 : construction de l'ombre (pieds, rayons, traces, ombres des sommets), piquet ; deux droites.
+  if (lot3.ombre) prims.push(...dessinerConstructionOmbre(lot3, ecran, s, sc, obs))
+  if (lot3.deux) prims.push(...dessinerDeuxDroites(lot3, ecran, coupe, L))
+
   // Points posés (pointillés de lecture des coordonnées).
   const centreS = s ? multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length) : null
   for (const o of e.objets) {
@@ -1994,7 +2151,260 @@ export function scene(
       finales.push(copie)
     }
   }
-  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature, surfaces: preps, echelleZ: sz, ...(sc ? { natureDetail, messageSection, conique } : {}) }
+  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature, surfaces: preps, echelleZ: sz, ...(sc ? { natureDetail, messageSection, conique } : {}), ...(lot3.infos.length ? { infos: lot3.infos } : {}) }
+}
+
+// ---------- lot 3 (11/12/2026) : ombre au soleil, trois plans, deux droites, patron ----------
+
+interface Lot3 {
+  ombre: OmbreCalculee | null
+  soleil: SoleilEspace | null
+  systeme: { lectures: LectureEquation[]; resolution: ResolutionSysteme | null } | null
+  bSys: number
+  deux: { lectures: LectureDroite[]; position: PositionDeuxDroites | null; perpendiculaire: boolean } | null
+  patron: PatronEspace | null
+  tPatron: number
+  cadre: V[]
+  infos: InfoScene[]
+}
+const COULEUR_OMBRE = { fond: '#3b4a56', contour: '#2f9e44', rayon: '#e8a317', aide: '#d6336c', piquet: '#7a3c11', sol: '#eef2e6' }
+const COULEURS_DEUX = ['#1d52a8', '#d9822b']
+const COULEUR_PERPENDICULAIRE = '#b23a3a'
+
+/** Données du lot 3 d'une page (rien sans les champs facultatifs : `cadre` et `infos` vides). */
+function preparerLot3(e: Espace, r: Resolu, s: Solide3D | null, sc: SolideCourbe | null, maintenant: number): Lot3 {
+  const cadre: V[] = []
+  const infos: InfoScene[] = []
+  const sorte = solideValide(e.solide) ? e.solide.sorte : null
+  const patron = patronValide(e.patron) && sorte && SORTES_PATRON.includes(sorte) && (s || sc) ? e.patron : null
+  const tPatron = patron ? Math.max(0, Math.min(100, valeursCourbe(patron, maintenant)?.t ?? 0)) / 100 : 0
+  if (patron) cadre.push(...pointsCadrePatron(s, sorte!, sc))
+  // Ombre au soleil (pas avec le patron : le solide est déplié).
+  const soleil = soleilValide(e.soleil) && !patron ? e.soleil : null
+  let ombre: OmbreCalculee | null = null
+  if (soleil && (s || sc || soleil.piquet)) {
+    const nomPiquet = nomLibre([...r.points.keys()], ['P', 'Q', 'R', 'T'])
+    const nommes = sc ? pointsNommesCourbe(sc) : {}
+    const calc = (a: number, t: number) => calculerOmbre(a, t, s, sorte, sc, nommes, soleil.piquet, nomPiquet)
+    const v = valeursCourbe(soleil, maintenant) ?? {}
+    const [alpha, theta] = [v['α'] ?? 40, v['θ'] ?? 240]
+    ombre = calc(alpha, theta)
+    const cadreDe = (o: OmbreCalculee) => [...o.contour, ...o.sommets.map((x) => x.ombre), ...(o.piquet ? [o.piquet.sommet, o.piquet.pied, o.piquet.ombre] : [])]
+    cadre.push(...cadreDe(ombre))
+    // Animation : la figure se cadre sur toute la course du curseur animé (rien ne saute).
+    const an = soleil.animation?.nom
+    if (an && soleil.params[an]) {
+      const p = soleil.params[an]
+      for (let i = 0; i <= 8; i++) {
+        const w = p.min + ((p.max - p.min) * i) / 8
+        cadre.push(...cadreDe(an === 'α' ? calc(w, theta) : calc(alpha, w)))
+      }
+    }
+    const lignes = [`ombre au soleil : hauteur α = ${texteCourt(alpha, 1)}°, direction θ = ${texteCourt(theta, 1)}°`]
+    if (ombre.piquet) lignes.push(`ombre de [${ombre.piquet.nomPied}${ombre.piquet.nom}] : ${texteCourt(soleil.piquet!.h)} / tan ${texteCourt(alpha, 1)}° ≈ ${texteCourt(longueurOmbre(soleil.piquet!.h, alpha))}`)
+    infos.push({ role: 'info-ombre', couleur: COULEUR_OMBRE.contour, lignes })
+  }
+  // Trois plans.
+  const systeme = systemeValide(e.systeme) && !e.systeme.cache ? lireSysteme(e.systeme) : null
+  const bSys = systeme && systeme.lectures.some((l) => l?.ok) ? boiteSysteme(systeme.resolution) : 0
+  if (systeme?.resolution) infos.push({ role: 'info-systeme', couleur: COULEURS_ESPACE.intersection, lignes: [`trois plans : ${systeme.resolution.titre}`, systeme.resolution.detail] })
+  // Deux droites.
+  const deux = deuxDroitesValide(e.deuxDroites) && !e.deuxDroites.cache ? { ...lireDeuxDroites(e.deuxDroites, r), perpendiculaire: e.deuxDroites.perpendiculaire !== false } : null
+  if (deux) {
+    for (const l of deux.lectures) if (l?.ok) cadre.push(...l.droite.points.map((x) => x.p))
+    if (deux.position?.sorte === 'gauches' && deux.perpendiculaire) cadre.push(deux.position.H, deux.position.K)
+    if (deux.position) {
+      const m = motsDeuxDroites(deux.position)
+      infos.push({ role: 'info-deux-droites', couleur: COULEUR_PERPENDICULAIRE, lignes: [`d₁ et d₂ : ${m.mot}`, ...(deux.position.sorte === 'gauches' && !deux.perpendiculaire ? [] : [m.detail])] })
+    }
+  }
+  return { ombre, soleil, systeme, bSys, deux, patron, tPatron, cadre, infos }
+}
+
+/** Sol clair sous l'ombre (rectangle autour de la base, des ombres et du piquet). */
+function dessinerSol(o: OmbreCalculee, ecran: (p: V) => P2): Primitive[] {
+  const pts = [...o.contour, ...o.sommets.flatMap((x) => [x.pied, x.ombre]), ...(o.piquet ? [o.piquet.pied, o.piquet.ombre] : [])]
+  if (!pts.length) return []
+  const [x0, x1] = [Math.min(...pts.map((p) => p.x)) - 1, Math.max(...pts.map((p) => p.x)) + 1]
+  const [y0, y1] = [Math.min(...pts.map((p) => p.y)) - 1, Math.max(...pts.map((p) => p.y)) + 1]
+  const coins = [v3([x0, y0, 0]), v3([x1, y0, 0]), v3([x1, y1, 0]), v3([x0, y1, 0])]
+  return [{ k: 'poly', pts: coins.map(ecran), fill: COULEUR_OMBRE.sol, opacite: 1, stroke: '#cfd8c4', ep: 1, role: 'sol-ombre' }]
+}
+
+/** Ombre portée au sol : contour (enveloppe de la base et des ombres des sommets), ombre du piquet. */
+function dessinerOmbre(l: Lot3, ecran: (p: V) => P2): Primitive[] {
+  const o = l.ombre!
+  const res: Primitive[] = []
+  if (o.contour.length >= 3) res.push({ k: 'poly', pts: o.contour.map(ecran), fill: COULEUR_OMBRE.fond, opacite: 0.32, stroke: COULEUR_OMBRE.contour, ep: 3, role: 'ombre' })
+  if (o.piquet) res.push({ k: 'seg', a: ecran(o.piquet.pied), b: ecran(o.piquet.ombre), stroke: '#55616b', ep: 8, role: 'ombre-piquet' })
+  return res
+}
+
+/** Piquet et construction du corrigé de gen41 : pied X₀, rayon d ∥ rayons par le sommet, trace au sol d′ ∥ ombres par le pied,
+ * X′ = d ∩ d′ (pyramide : pied O, centre de la base, et ses diagonales). */
+function dessinerConstructionOmbre(l: Lot3, ecran: (p: V) => P2, s: Solide3D | null, sc: SolideCourbe | null, obs: V): Primitive[] {
+  const o = l.ombre!
+  const res: Primitive[] = []
+  const tous = [...o.sommets, ...(o.piquet ? [o.piquet] : [])]
+  const centreO = tous.length ? multiplierScalaire3D(tous.reduce((a, x) => additionner3D(a, x.ombre), { x: 0, y: 0, z: 0 }), 1 / tous.length) : v3([0, 0, 0])
+  if (o.piquet) {
+    const pq = o.piquet
+    res.push({ k: 'seg', a: ecran(pq.pied), b: ecran(pq.sommet), stroke: COULEUR_OMBRE.piquet, ep: 5, role: 'piquet' })
+    res.push({ k: 'pt', p: ecran(pq.sommet), couleur: COULEUR_OMBRE.piquet, r: 5, role: 'point-piquet', nom: pq.nom })
+    res.push(etiquette(ecran, pq.sommet, additionner3D(pq.pied, v3([0, 0, -1])), pq.nom, COULEUR_OMBRE.piquet, `nom-piquet`))
+  }
+  if (!l.soleil?.construction) return res
+  for (const [a, b] of o.diagonales) res.push({ k: 'seg', a: ecran(a), b: ecran(b), stroke: COULEUR_OMBRE.aide, ep: 1.8, tirets: '5 6', role: 'diagonale' })
+  const montres = new Set<string>()
+  for (const x of tous) {
+    const lg = norme(soustraire3D(x.ombre, x.sommet))
+    const depart = additionner3D(x.sommet, multiplierScalaire3D(o.d, -Math.min(1.2, lg * 0.25)))
+    res.push({ k: 'seg', a: ecran(depart), b: ecran(x.ombre), stroke: COULEUR_OMBRE.rayon, ep: 2.5, fleche: true, role: 'rayon' })
+    res.push({ k: 'seg', a: ecran(x.pied), b: ecran(x.ombre), stroke: COULEUR_OMBRE.aide, ep: 2, tirets: '7 6', role: 'trace-sol' })
+  }
+  for (const x of tous) {
+    res.push({ k: 'pt', p: ecran(x.pied), couleur: COULEUR_OMBRE.aide, r: 4.5, role: 'pied', nom: x.nomPied })
+    if (!montres.has(x.nomPied) && (x === o.piquet || !(s?.sommets[x.nomPied] || (sc && pointsNommesCourbe(sc)[x.nomPied])))) {
+      montres.add(x.nomPied)
+      res.push(etiquette(ecran, x.pied, centreO, x.nomPied, COULEUR_OMBRE.aide, `nom-pied-${x.nomPied}`))
+    }
+    res.push({ k: 'pt', p: ecran(x.ombre), couleur: COULEUR_OMBRE.contour, r: 5.5, role: 'ombre-sommet', nom: `${x.nom}′` })
+    res.push(etiquette(ecran, x.ombre, x.pied, `${x.nom}′`, COULEUR_OMBRE.contour, `nom-ombre-${x.nom}`))
+  }
+  void obs
+  return res
+}
+
+/** Trois plans : boîte, plans translucides (chacun sa couleur), intersection surlignée (point, droite, plan). */
+function dessinerSysteme(l: Lot3, ecran: (p: V) => P2, obs: V): Primitive[] {
+  const b = l.bSys
+  const res: Primitive[] = []
+  const bt = boite(-b, b)
+  for (const a of aretesSolide(bt)) res.push({ k: 'seg', a: ecran(bt.sommets[a.a]), b: ecran(bt.sommets[a.b]), stroke: '#b8c4cc', ep: 1.2, role: 'boite-systeme' })
+  const plans = l.systeme!.lectures
+    .map((x, i) => (x?.ok ? { i, pl: { n: { x: x.eq[0], y: x.eq[1], z: x.eq[2] }, k: x.eq[3] } as Plan } : null))
+    .filter((x): x is { i: number; pl: Plan } => !!x)
+    .map((x) => ({ ...x, sec: sectionSolide(bt, x.pl) }))
+    .filter((x) => x.sec.sorte === 'polygone')
+  const prof = (pts: V[]) => produitScalaire3D(multiplierScalaire3D(pts.reduce((a, c) => additionner3D(a, c), { x: 0, y: 0, z: 0 }), 1 / pts.length), obs)
+  for (const { i, sec } of plans.sort((a, c) => prof(a.sec.points) - prof(c.sec.points))) {
+    const pts = sec.points.map(ecran)
+    res.push({ k: 'poly', pts, fill: COULEURS_PLANS[i], opacite: 0.22, stroke: COULEURS_PLANS[i], ep: 2, role: `plan-systeme-${i + 1}` })
+    const droit = pts.reduce((a, c) => (c[0] > a[0] ? c : a))
+    res.push({ k: 'txt', p: [droit[0] - 34 - i * 6, droit[1] + 34 + i * 10], texte: `π${i + 1}`, couleur: COULEURS_PLANS[i], taille: 32, italique: true, ancre: 'middle', role: `nom-plan-systeme-${i + 1}` })
+  }
+  const nat = l.systeme!.resolution?.nature
+  if (nat?.sorte === 'point') {
+    res.push({ k: 'pt', p: ecran(nat.point), couleur: COULEURS_ESPACE.intersection, r: 7, anneau: true, role: 'intersection-systeme' })
+    res.push({ k: 'txt', p: [ecran(nat.point)[0] + 22, ecran(nat.point)[1] - 16], texte: 'I', couleur: COULEURS_ESPACE.intersection, taille: 30, italique: true, ancre: 'middle', role: 'nom-intersection-systeme', de: ecran(nat.point) })
+  } else if (nat?.sorte === 'droite') {
+    const seg = droiteDansBoite({ p: nat.p, d: nat.d }, -b, b)
+    if (seg) {
+      const [a, c] = [ecran(seg[0]), ecran(seg[1])]
+      res.push({ k: 'seg', a, b: c, stroke: COULEURS_ESPACE.intersection, ep: 7, role: 'intersection-systeme' })
+      res.push({ k: 'txt', p: a, texte: 'droite commune', couleur: COULEURS_ESPACE.intersection, taille: 22, ancre: 'middle', role: 'nom-intersection-systeme', long: [a, c], sans: true })
+    }
+  } else if (nat?.sorte === 'plan' && plans.length) res.push({ k: 'poly', pts: plans[0].sec.points.map(ecran), fill: COULEURS_ESPACE.intersection, opacite: 0.08, stroke: COULEURS_ESPACE.intersection, ep: 6, role: 'intersection-systeme' })
+  return res
+}
+
+/** Deux droites : coupées à une boîte qui contient leurs points, points tapés, vecteurs ; intersection, perpendiculaire commune
+ * (angles droits marqués, pieds H et K, distance). */
+function dessinerDeuxDroites(l: Lot3, ecran: (p: V) => P2, coupe: (a: V, b: V, stroke: string, ep: number, role: string, fleche?: boolean) => void, L: number): Primitive[] {
+  const dd = l.deux!
+  const res: Primitive[] = []
+  const pts = dd.lectures.flatMap((x) => (x?.ok ? x.droite.points.map((y) => y.p) : []))
+  if (dd.position?.sorte === 'gauches') pts.push(dd.position.H, dd.position.K)
+  const lo = Math.min(-1, ...pts.flatMap((p) => [p.x, p.y, p.z])) - 1
+  const hi = Math.max(L + 0.5, ...pts.flatMap((p) => [p.x, p.y, p.z])) + 1
+  dd.lectures.forEach((x, i) => {
+    if (!x?.ok) return
+    const d = x.droite
+    const couleur = COULEURS_DEUX[i]
+    const seg = droiteDansBoite({ p: d.p, d: d.u }, lo, hi)
+    if (seg) {
+      coupe(seg[0], seg[1], couleur, 3.5, `deux-droite-${i + 1}`)
+      const [ex, ey] = ecran(seg[1])
+      const [sx, sy] = ecran(seg[0])
+      const lg = Math.hypot(ex - sx, ey - sy) || 1
+      res.push({ k: 'txt', p: [ex + ((ex - sx) / lg) * 26 + ((ey - sy) / lg) * 16, ey + ((ey - sy) / lg) * 26 - ((ex - sx) / lg) * 16 + 10], texte: `d_${i + 1}`, couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-deux-droite-${i + 1}` })
+    }
+    if (d.points.length === 1) coupe(d.p, additionner3D(d.p, d.u), couleur, 4, `deux-vecteur-${i + 1}`, true)
+    for (const pt of d.points) {
+      if (pt.connu) continue
+      res.push({ k: 'pt', p: ecran(pt.p), couleur, r: 6, role: `deux-point-${i + 1}`, ...(pt.nom ? { nom: pt.nom } : {}) })
+      if (pt.nom) res.push({ k: 'txt', p: [ecran(pt.p)[0] - 22, ecran(pt.p)[1] - 16], texte: pt.nom, couleur, taille: 30, italique: true, ancre: 'middle', role: `nom-deux-point-${pt.nom}`, de: ecran(pt.p) })
+    }
+  })
+  const pos = dd.position
+  if (pos?.sorte === 'secantes') {
+    res.push({ k: 'pt', p: ecran(pos.point), couleur: COULEURS_ESPACE.intersection, r: 7, anneau: true, role: 'intersection-deux' })
+    res.push({ k: 'txt', p: [ecran(pos.point)[0] + 22, ecran(pos.point)[1] - 16], texte: 'I', couleur: COULEURS_ESPACE.intersection, taille: 30, italique: true, ancre: 'middle', role: 'nom-intersection-deux', de: ecran(pos.point) })
+  } else if (pos?.sorte === 'gauches' && dd.perpendiculaire) {
+    const { H, K } = pos
+    const u1 = dd.lectures[0]!.ok ? (dd.lectures[0] as { ok: true; droite: DroiteLue }).droite.u : v3([1, 0, 0])
+    const u2 = dd.lectures[1]!.ok ? (dd.lectures[1] as { ok: true; droite: DroiteLue }).droite.u : v3([1, 0, 0])
+    res.push({ k: 'seg', a: ecran(H), b: ecran(K), stroke: COULEUR_PERPENDICULAIRE, ep: 4, role: 'perpendiculaire-commune' })
+    const hk = norme(soustraire3D(K, H))
+    const eps = Math.min(0.4, hk * 0.25)
+    const w = multiplierScalaire3D(soustraire3D(K, H), 1 / (hk || 1))
+    for (const [P, u, sens] of [[H, u1, 1], [K, u2, -1]] as [V, V, number][]) {
+      const uu = multiplierScalaire3D(u, eps / (norme(u) || 1))
+      const ww = multiplierScalaire3D(w, eps * sens)
+      const a = additionner3D(P, uu)
+      const c = additionner3D(a, ww)
+      const d = additionner3D(P, ww)
+      res.push({ k: 'seg', a: ecran(a), b: ecran(c), stroke: COULEUR_PERPENDICULAIRE, ep: 2, role: 'angle-droit' }, { k: 'seg', a: ecran(c), b: ecran(d), stroke: COULEUR_PERPENDICULAIRE, ep: 2, role: 'angle-droit' })
+    }
+    for (const [P, nom] of [[H, 'H'], [K, 'K']] as [V, string][]) {
+      res.push({ k: 'pt', p: ecran(P), couleur: COULEUR_PERPENDICULAIRE, r: 6, role: `pied-${nom}`, nom })
+      res.push({ k: 'txt', p: [ecran(P)[0] - 22, ecran(P)[1] - 16], texte: nom, couleur: COULEUR_PERPENDICULAIRE, taille: 30, italique: true, ancre: 'middle', role: `nom-pied-${nom}`, de: ecran(P) })
+    }
+    // La distance HK est écrite dans la boîte d'information (et le panneau) : la figure reste lisible.
+  }
+  return res
+}
+
+/** Patron (dépliage à t ∈ [0 ; 1]) : polyèdre (faces ombrées, un nom par place de sommet) ou cylindre / cône. */
+function dessinerPatron(t: number, sorte: SorteSolide, s: Solide3D | null, sc: SolideCourbe | null, ecran: (p: V) => P2, obs: V): Primitive[] {
+  if (s) {
+    const faces = deplierPolyedre(s, sorte, t)
+    const { prims, etiquettes } = dessinerPatronPolyedre(faces, ecran, obs)
+    const c = multiplierScalaire3D(etiquettes.reduce((a, x) => additionner3D(a, x.p), { x: 0, y: 0, z: 0 }), 1 / Math.max(1, etiquettes.length))
+    return [...prims, ...etiquettes.map((x) => etiquette(ecran, x.p, c, x.nom, '#182430', `patron-sommet-${x.nom}`))]
+  }
+  if (sc && (sc.genre === 'cylindre' || sc.genre === 'cone')) return dessinerPatronCourbe(deplierCourbe(sc, t), ecran, obs)
+  return []
+}
+
+/** Notes de l'export (PowerPoint, texte du PDF) pour les outils du lot 3 : ombre, trois plans, deux droites, patron. */
+export function notesLot3(e: Espace, maintenant = Date.now()): string[] {
+  const r = resoudre(e)
+  const s = r.solide
+  const sc = r.courbe ?? null
+  const l3 = preparerLot3(e, r, s, sc, maintenant)
+  const l: string[] = []
+  if (l3.ombre && l3.soleil) {
+    const v = valeursCourbe(l3.soleil, maintenant) ?? {}
+    l.push(`Ombre au soleil : hauteur du soleil α = ${texteCourt(v['α'] ?? 0, 1)}°, direction θ = ${texteCourt(v['θ'] ?? 0, 1)}°${l3.soleil.construction ? ' (construction : pied, rayon parallèle aux rayons, trace au sol parallèle aux ombres)' : ''}`)
+    const o = l3.ombre
+    if (s && o.contour.length >= 3) {
+      const nomDe = (p: V) => Object.entries(s.sommets).find(([, q]) => Math.abs(q.z) < 1e-9 && Math.hypot(q.x - p.x, q.y - p.y) < 1e-6)?.[0] ?? o.sommets.find((x) => Math.hypot(x.ombre.x - p.x, x.ombre.y - p.y) < 1e-6)?.nom.concat('′') ?? '?'
+      l.push(`Ombre du solide : polygone ${o.contour.map(nomDe).join('')}`)
+    }
+    if (o.piquet && l3.soleil.piquet) l.push(`Piquet [${o.piquet.nomPied}${o.piquet.nom}] de hauteur ${texteCourt(l3.soleil.piquet.h)} : ombre de longueur ${texteCourt(l3.soleil.piquet.h)} / tan ${texteCourt(v['α'] ?? 0, 1)}° ≈ ${texteCourt(longueurOmbre(l3.soleil.piquet.h, v['α'] ?? 45))}`)
+  }
+  if (l3.systeme && systemeValide(e.systeme)) {
+    const eqs = e.systeme.saisies.map((t, i) => `π${i + 1} : ${t.trim() || '…'}`).join(' ; ')
+    l.push(`Trois plans : ${eqs}${l3.systeme.resolution ? ` → ${l3.systeme.resolution.titre} : ${l3.systeme.resolution.detail}` : ''}`)
+  }
+  if (l3.deux && deuxDroitesValide(e.deuxDroites)) {
+    const def = e.deuxDroites.d.map((d, i) => `d${i + 1} ${d.mode === 'points' ? `par ${d.a || '…'} et ${d.b || '…'}` : `par ${d.a || '…'}, vecteur ${d.b || '…'}`}`).join(', ')
+    const m = l3.deux.position ? motsDeuxDroites(l3.deux.position) : null
+    l.push(`Deux droites : ${def}${m ? ` : ${m.mot}${l3.deux.position!.sorte !== 'confondues' && (l3.deux.position!.sorte !== 'gauches' || l3.deux.perpendiculaire) ? ` (${m.detail}${l3.deux.position!.sorte === 'gauches' ? ', perpendiculaire commune [HK]' : ''})` : ''}` : ''}`)
+  }
+  if (l3.patron && solideValide(e.solide)) l.push(`Patron : ${NOMS_SOLIDES[e.solide.sorte].toLowerCase()} déplié à ${texteCourt(l3.tPatron * 100, 0)} %`)
+  return l
 }
 
 // ---------- placement des étiquettes (points, droite d'intersection) ----------

@@ -50,6 +50,11 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   Traceur 3D (11/12/2026, autres solides et coniques) : même scène SVG dans la page blanche (surface ombrée = `<g opacity>`
   rastérisé comme le reste) ; notes du PowerPoint enrichies (« Plan sécant réglé (h = …, β = …°, d = …) : ellipse (…) »,
   « Section par le plan réglé … : cercle de rayon 2 ») — voir `chapter-components.md`, « Autres solides et sections d'un cône ».
+  Lot 3 des traceurs 3D (11/12/2026) : même scène (ombre, trois plans, deux droites, patron à l'instant de l'export, tour
+  automatique à l'angle atteint) avec ses boîtes d'information en texte SVG ; notes `notesLot3` (`espace.ts`) : « Ombre au soleil :
+  hauteur du soleil α = 40°, direction θ = 240° », « Ombre du solide : polygone ABF′G′H′D… », « Piquet [P₀P] … ≈ 3,58 », « Trois
+  plans : π1 : … → un seul point commun : I(1 ; 2 ; 3) », « Deux droites : … : gauches (distance : HK = 4, …) », « Patron : cube
+  déplié à 50 % » ; texte invisible du PDF : `pourPdf` écrit aussi α → « alpha », θ → « theta », → → « -> ».
   Depuis le 01/12/2026 (« Projeter un exercice » = le VRAI générateur dans la scène, la version papier P1 du
   28/11/2026 et ses pages énoncé / corrigé exportées sont retirées), ce même export ajoute, juste après une diapo
   « S'entraîner », une page « Exercice du générateur — titre » par ÉCRAN du générateur où le professeur a écrit

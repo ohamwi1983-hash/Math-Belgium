@@ -158,3 +158,24 @@
   .projection-blanc-outils > .espace-reduit { width: 280px; }
   .espace-reduit-objet { font-size: 14px; }
 }
+
+/* Lot 3 des traceurs 3D (11/12/2026) : ombre au soleil, patron, trois plans, deux droites, tour automatique. */
+.espace-info-titre { font: 600 20px var(--sans, system-ui, sans-serif); fill: #182430; }
+.espace-info-detail { font: 500 17px var(--sans, system-ui, sans-serif); fill: #33434f; }
+.espace-outil { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #e3e9ee; }
+.espace-regle--soleil { border-left-color: #2f9e44; background: #eef7f0; }
+.espace-regle--patron { border-left-color: #56789e; background: #eef3f8; }
+.espace-regle--systeme, .espace-regle--deux { border-left-color: #182430; background: #f3f6f8; gap: 6px; }
+.espace-ligne-outil { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.espace-nom-outil { flex: none; min-width: 34px; font-size: 18px; }
+.espace-champ-outil { flex: 1 1 140px; width: auto; min-width: 0; }
+.espace-piquet .espace-champ-outil { flex: none; }
+.espace-erreur-outil { flex-basis: 100%; }
+.espace-exemples { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; font: 500 14px var(--sans); color: #51626f; }
+.espace-exemples .espace-lien { margin-left: 6px; }
+.espace-systeme-tex { font-size: 17px; }
+.espace-resultat { margin: 0; font: 500 15px/1.5 var(--sans); color: #182430; }
+.espace-resultat p { margin: 0 0 4px; }
+.espace-droite-outil { display: flex; flex-direction: column; gap: 4px; }
+.espace-segment--petit { min-height: 44px; padding: 0 10px; font-size: 13px; }
+.espace-tour { font-variant-numeric: tabular-nums; }
