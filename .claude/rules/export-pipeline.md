@@ -83,6 +83,9 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   (`analyse.ts` : « Résolution graphique de f(x) ≥ 4 : S = ]−∞ ; −2] ∪ [2 ; +∞[ », « 10 rectangles à gauche sous f de 0 à 3 :
   S = 7,695 (intégrale = 9) », « Asymptotes de h : AV x = 2 ; AH y = 0 », « Sécante à f en a = −2, h = 1 : taux de variation
   = −3 »…) ; `pourPdf` écrit aussi ∞, ∪, ∩, ∅, ℝ, ≤, ≥, ′ en Latin-1. Une page sans ces outils : mêmes notes, même fichier.
+  Lot 1 des gabarits (11/12/2026 : Horner,
+  triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
+  inconnu n'est pas exporté (`estObjet`).
 
 ## Impression des chapitres (bouton « Imprimer », Ctrl+P, fichier « Télécharger ce chapitre »)
 

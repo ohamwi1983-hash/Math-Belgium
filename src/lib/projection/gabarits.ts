@@ -14,14 +14,60 @@
  * nombres TAPÉS sont lisibles et rangés : rien n'est calculé), tableau à double entrée (seule exception décidée par le
  * professeur : totaux CALCULÉS, en gris, marqués « calculé » ; ou « vérifier », ou pas calculés ; vue « probabilités »),
  * cercle trigonométrique (angle tapé ou glissé ; cosinus, sinus, tangente, cotangente ; valeurs exactes à la demande).
+ *
+ * Lot 1 des gabarits de « projection 3 » (décision du professeur du 10/12/2026, feu vert le 11/12) : grille de Horner,
+ * triangle annoté, tableau de la loi de X (seule exception : le contrôle « Σ P = 1 », en option), plan de Gauss (le point
+ * se place aux coordonnées TAPÉES ou glissées ; module et argument jamais calculés), triangle de Pascal, tableau libre.
  */
 import { analyser, enLatex, formaterDecimal } from './calculatrice'
 import { reconnaitre } from './traceurEnrichi'
 
-export type TypeGabarit = 'signes' | 'variations' | 'arbre' | 'venn' | 'droite' | 'statistique' | 'valeurs' | 'moustaches' | 'doubleEntree' | 'cercle'
+export type TypeGabarit =
+  | 'signes'
+  | 'variations'
+  | 'arbre'
+  | 'venn'
+  | 'droite'
+  | 'statistique'
+  | 'valeurs'
+  | 'moustaches'
+  | 'doubleEntree'
+  | 'cercle'
+  // Lot 1 de « projection 3 » (11/12/2026).
+  | 'horner'
+  | 'triangle'
+  | 'loi'
+  | 'gauss'
+  | 'pascal'
+  | 'libre'
 
-/** Gabarits de la planche « Nouveaux gabarits » : rangés sous un trait, à la fin du menu. */
-export const NOUVEAUX_GABARITS: TypeGabarit[] = ['moustaches', 'doubleEntree', 'cercle']
+/** Gabarits marqués d'une pastille « nouveau » dans le menu jusqu'à leur première pose (planche du 29/11/2026, puis lot 1
+ * du 11/12/2026). */
+export const NOUVEAUX_GABARITS: TypeGabarit[] = ['moustaches', 'doubleEntree', 'cercle', 'horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre']
+
+/**
+ * Groupes du menu « Gabarit ▾ » (lot 1 du 11/12/2026 : seize gabarits, une seule liste n'était plus lisible). Chaque groupe
+ * a un titre ; les gabarits y sont sur deux colonnes. Les lots suivants (histogramme, dichotomie, cadres du cours…) se
+ * rangent dans ces groupes (« Autres » accueille les cadres).
+ */
+export const GROUPES_MENU: { nom: string; types: TypeGabarit[] }[] = [
+  { nom: 'Fonctions et algèbre', types: ['signes', 'variations', 'valeurs', 'horner'] },
+  { nom: 'Statistique et probabilités', types: ['statistique', 'moustaches', 'doubleEntree', 'loi', 'arbre', 'venn', 'pascal'] },
+  { nom: 'Géométrie et nombres', types: ['droite', 'triangle', 'cercle', 'gauss'] },
+  { nom: 'Autres', types: ['libre'] },
+]
+
+/** Forme du triangle annoté (un schéma, jamais une construction à l'échelle). */
+export type FormeTriangle = 'acutangle' | 'obtusangle' | 'rectangle'
+export const FORMES_TRIANGLE: { v: FormeTriangle; nom: string }[] = [
+  { v: 'acutangle', nom: 'acutangle' },
+  { v: 'obtusangle', nom: 'obtusangle' },
+  { v: 'rectangle', nom: 'rectangle' },
+]
+/** Triangle rectangle (en A) : angle aigu auquel se rapportent « côté opposé » / « côté adjacent » (ou aucune étiquette). */
+export type AngleTriangle = 'aucun' | 'B' | 'C'
+/** Triangle de Pascal : en triangle (centré) ou en tableau (n en lignes, p en colonnes). */
+export type FormePascal = 'triangle' | 'tableau'
 
 /** Graduations du cercle trigonométrique. */
 export type GradCercle = 'aucune' | '30' | '45' | '30-45'
@@ -98,6 +144,35 @@ export interface ReglagesGabarit {
   colonnesDE: number
   /** Cercle trigonométrique : graduations. */
   gradCercle: GradCercle
+  /** Grille de Horner : degré du polynôme (1 à 6). */
+  degreHorner: number
+  /** Triangle annoté : forme ; triangle rectangle : angle de référence des étiquettes opposé / adjacent. */
+  formeTriangle: FormeTriangle
+  angleTriangle: AngleTriangle
+  /** Tableau de la loi de X : valeurs xᵢ (2 à 10), lignes xᵢ·P et xᵢ²·P, colonne Σ, contrôle « Σ P = 1 », disposition. */
+  colonnesLoi: number
+  esperanceLoi: boolean
+  varianceLoi: boolean
+  sommeLoi: boolean
+  controleLoi: boolean
+  orientationLoi: OrientationStat
+  /** Plan de Gauss : axes de −n à n (2 à 10) ; module, argument et conjugué montrés. */
+  gaussMax: number
+  gaussModule: boolean
+  gaussArgument: boolean
+  gaussConjugue: boolean
+  /** Triangle de Pascal : lignes (1 à 10), numéros n = 0… (et p en tableau), ligne mise en évidence (−1 = aucune), forme,
+   * lignes 0 et 1 remplies de 1 (option décochée d'office). */
+  lignesPascal: number
+  numerosPascal: boolean
+  evidencePascal: number
+  formePascal: FormePascal
+  rempliesPascal: boolean
+  /** Tableau libre : lignes et colonnes (1 à 12), première ligne / colonne d'en-tête (fond léger). */
+  lignesLibre: number
+  colonnesLibre: number
+  enteteLigneLibre: boolean
+  enteteColonneLibre: boolean
 }
 
 export const REGLAGES_DEFAUT: ReglagesGabarit = {
@@ -125,8 +200,31 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   lignesDE: 2,
   colonnesDE: 2,
   gradCercle: '30-45',
+  degreHorner: 3,
+  formeTriangle: 'acutangle',
+  angleTriangle: 'B',
+  colonnesLoi: 4,
+  esperanceLoi: false,
+  varianceLoi: false,
+  sommeLoi: true,
+  controleLoi: false,
+  orientationLoi: 'horizontal',
+  gaussMax: 5,
+  gaussModule: true,
+  gaussArgument: false,
+  gaussConjugue: false,
+  lignesPascal: 6,
+  numerosPascal: true,
+  evidencePascal: -1,
+  formePascal: 'triangle',
+  rempliesPascal: false,
+  lignesLibre: 3,
+  colonnesLibre: 4,
+  enteteLigneLibre: true,
+  enteteColonneLibre: false,
 }
 
+const oui = (v: unknown, defaut: boolean) => (typeof v === 'boolean' ? v : defaut)
 const borne = (v: unknown, min: number, max: number, defaut: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, Math.round(v))) : defaut)
 
 /** Réglages complets et bornés (lecture tolérante : une donnée abîmée retombe sur la valeur par défaut). */
@@ -147,6 +245,7 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
   const ls = { ...d.lignesStat }
   for (const k of LIGNES_STAT) if (typeof x.lignesStat?.[k] === 'boolean') ls[k] = x.lignesStat[k]
   if (!LIGNES_STAT.some((k) => ls[k])) ls.valeur = true
+  const lignesPascal = borne(x.lignesPascal, 1, 10, d.lignesPascal)
   return {
     facteurs: borne(x.facteurs, 1, 4, d.facteurs),
     valeurs: borne(x.valeurs, 1, 4, d.valeurs),
@@ -172,6 +271,29 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     lignesDE: borne(x.lignesDE, 2, 6, d.lignesDE),
     colonnesDE: borne(x.colonnesDE, 2, 6, d.colonnesDE),
     gradCercle: GRADS_CERCLE.some((g) => g.v === x.gradCercle) ? (x.gradCercle as GradCercle) : d.gradCercle,
+    degreHorner: borne(x.degreHorner, 1, 6, d.degreHorner),
+    formeTriangle: FORMES_TRIANGLE.some((f) => f.v === x.formeTriangle) ? (x.formeTriangle as FormeTriangle) : d.formeTriangle,
+    angleTriangle: x.angleTriangle === 'aucun' || x.angleTriangle === 'C' ? x.angleTriangle : 'B',
+    colonnesLoi: borne(x.colonnesLoi, 2, 10, d.colonnesLoi),
+    esperanceLoi: oui(x.esperanceLoi, d.esperanceLoi),
+    varianceLoi: oui(x.varianceLoi, d.varianceLoi),
+    sommeLoi: oui(x.sommeLoi, d.sommeLoi),
+    controleLoi: oui(x.controleLoi, d.controleLoi),
+    orientationLoi: x.orientationLoi === 'vertical' ? 'vertical' : 'horizontal',
+    gaussMax: borne(x.gaussMax, 2, 10, d.gaussMax),
+    gaussModule: oui(x.gaussModule, d.gaussModule),
+    gaussArgument: oui(x.gaussArgument, d.gaussArgument),
+    gaussConjugue: oui(x.gaussConjugue, d.gaussConjugue),
+    lignesPascal,
+    numerosPascal: oui(x.numerosPascal, d.numerosPascal),
+    // Ligne mise en évidence : −1 (aucune) ou une ligne qui existe.
+    evidencePascal: borne(x.evidencePascal, -1, lignesPascal - 1, d.evidencePascal),
+    formePascal: x.formePascal === 'tableau' ? 'tableau' : 'triangle',
+    rempliesPascal: oui(x.rempliesPascal, d.rempliesPascal),
+    lignesLibre: borne(x.lignesLibre, 1, 12, d.lignesLibre),
+    colonnesLibre: borne(x.colonnesLibre, 1, 12, d.colonnesLibre),
+    enteteLigneLibre: oui(x.enteteLigneLibre, d.enteteLigneLibre),
+    enteteColonneLibre: oui(x.enteteColonneLibre, d.enteteColonneLibre),
   }
 }
 
@@ -215,6 +337,9 @@ export interface Gabarit {
    * que le professeur n'a pas changé la taille lui-même (`k` ≠ `kAuto`). */
   kVoulu?: number
   kAuto?: number
+  /** Plan de Gauss : coordonnées TAPÉES (ou glissées) du point z, en texte ; vides = pas encore placé. */
+  zRe?: string
+  zIm?: string
 }
 
 /** Ce que montre le cercle trigonométrique (cases à cocher de son panneau). */
@@ -246,8 +371,16 @@ export const NOMS_GABARITS: Record<TypeGabarit, string> = {
   moustaches: 'Boîte à moustaches',
   doubleEntree: 'Tableau à double entrée',
   cercle: 'Cercle trigonométrique',
+  horner: 'Grille de Horner',
+  triangle: 'Triangle annoté',
+  loi: 'Tableau de la loi de X',
+  gauss: 'Plan de Gauss',
+  pascal: 'Triangle de Pascal',
+  libre: 'Tableau libre',
 }
 export const TYPES_GABARITS = Object.keys(NOMS_GABARITS) as TypeGabarit[]
+/** Type connu (lecture tolérante : un gabarit d'un type inconnu ou abîmé est ignoré, jamais une erreur). */
+export const typeConnu = (t: unknown): t is TypeGabarit => TYPES_GABARITS.includes(t as TypeGabarit)
 
 // ---------- symboles de concavité (retours du 02/12/2026) ----------
 
@@ -378,8 +511,10 @@ const MOTS_LATEX = new Set(['sin', 'cos', 'tan', 'ln', 'log', 'sqrt', 'frac', 'd
  * - symboles de concavité (∪, ∩, flèches courbées : `lireSymbole`) : écriture de repli (le gabarit les DESSINE) ;
  * - « P.I. » (point d'inflexion), seul ou après une valeur : \text{P.I.} ;
  * - « −∞ », « -inf », « +oo » ; « non A » ou « !A » → Ā ;
- * - expression (« x+3 », « (x−1)(x+3) », « 0,25 », « 1/2 ») : parseur de la calculatrice (fraction, virgule) ;
- * - sinon : texte (mots en `\text{…}`, indices « x_i » gardés).
+ * - expression (« x+3 », « (x−1)(x+3) », « 0,25 », « 1/2 ») : parseur de la calculatrice (fraction, virgule) — jamais
+ *   quand la saisie contient une MAJUSCULE (« E(X) », « P(A) » : le parseur les lisait en minuscules, e·x) ;
+ * - sinon : texte (mots en `\text{…}`, indices « x_i » gardés) ; lot 1 du 11/12/2026 : lettres grecques (α, β, γ, θ, Σ…,
+ *   ou « alpha » seul), « ° », « √13 » / « √(…) », « ² » « ³ », « · », « z̄ » (barre du conjugué), sin, cos, tan, arg… droits.
  */
 export function saisieVersLatex(saisie: string): string {
   const t = saisie.replace(/[−–—]/g, '-').trim()
@@ -397,18 +532,42 @@ export function saisieVersLatex(saisie: string): string {
   const non = /^(?:non\s+|!)([A-Za-z])$/i.exec(t)
   if (non) return `\\overline{${non[1]}}`
   if (/^[A-Za-z]$/.test(t)) return t
-  try {
-    const arbre = analyser(t, { variable: true })
-    return enLatex(arbre, 'rad', { fractions: true }).replace(/\\dfrac/g, '\\frac')
-  } catch {
-    // Texte libre : mots en \text{…}, le reste échappé.
-  }
+  if (GREC_MOTS[t.toLowerCase()] && t === t.toLowerCase()) return GREC_MOTS[t]
+  if (!/[A-Z]/.test(t))
+    try {
+      const arbre = analyser(t, { variable: true })
+      return enLatex(arbre, 'rad', { fractions: true }).replace(/\\dfrac/g, '\\frac')
+    } catch {
+      // Texte libre : mots en \text{…}, le reste échappé.
+    }
+  // Morceaux de LaTeX posés pendant la lecture (lettres grecques, √, °…) : mis de côté sous un repère sans lettre ni virgule,
+  // remis à la fin (les étapes suivantes ne les touchent pas).
+  const gardes: string[] = []
+  const garder = (latex: string) => `\uE000${gardes.push(latex) - 1}\uE001`
   return t
+    .replace(/([A-Za-z])\u0304/g, (_, l: string) => garder(`\\overline{${l}}`))
     .replace(/[\\#$%&{}~^]/g, (c) => (c === '^' ? '^' : c === '\\' ? '' : `\\${c}`))
-    .replace(/([A-Za-zÀ-ÿ]{2,})/g, (m) => (MOTS_LATEX.has(m) ? m : `\\text{${m}}`))
+    .replace(/√\s*(\(([^()]*)\)|\d+(?:[.,]\d+)?|[A-Za-z])/g, (_, tout: string, dedans: string | undefined) => `${garder('\\sqrt')}{${dedans ?? tout}}`)
+    .replace(/°/g, () => garder('^{\\circ}'))
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/[·×]/g, (c) => garder(c === '·' ? '\\cdot ' : '\\times '))
+    .replace(/[α-ωΑ-Ω]/g, (c) => (GREC[c] ? garder(`${GREC[c]} `) : c))
+    .replace(/([A-Za-zÀ-ÿ]{2,})/g, (m) => (FONCTIONS_LATEX.has(m) ? garder(`\\${m} `) : MOTS_LATEX.has(m) ? m : `\\text{${m}}`))
     .replace(/,/g, '{,}')
     .replace(/\s+/g, '\\ ')
+    .replace(/\uE000(\d+)\uE001/g, (_, i: string) => gardes[Number(i)])
 }
+
+/** Lettres grecques (minuscules et majuscules usuelles) → LaTeX. */
+const GREC: Record<string, string> = {
+  α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', θ: '\\theta', λ: '\\lambda', μ: '\\mu', π: '\\pi', ρ: '\\rho', σ: '\\sigma', φ: '\\varphi', ω: '\\omega',
+  Δ: '\\Delta', Σ: '\\Sigma', Ω: '\\Omega', Π: '\\Pi', Φ: '\\Phi',
+}
+/** Nom d'une lettre grecque tapé SEUL (« alpha » → α : le clavier de l'ordinateur n'a pas de lettres grecques). */
+const GREC_MOTS: Record<string, string> = { alpha: '\\alpha', beta: '\\beta', gamma: '\\gamma', delta: '\\delta', theta: '\\theta', phi: '\\varphi', omega: '\\omega' }
+/** Fonctions écrites en caractères droits dans un texte libre (« cos 30° », « arg z »). */
+const FONCTIONS_LATEX = new Set(['sin', 'cos', 'tan', 'cot', 'arg', 'ln', 'log', 'exp'])
 
 // ---------- disposition ----------
 
@@ -912,6 +1071,21 @@ export function disposer(g: Gabarit): Disposition {
       return doubleEntree(g)
     case 'cercle':
       return cercle(g)
+    case 'horner':
+      return horner(g)
+    case 'triangle':
+      return triangle(g)
+    case 'loi':
+      return loi(g)
+    case 'gauss':
+      return gauss(g)
+    case 'pascal':
+      return pascal(g)
+    case 'libre':
+      return libre(g)
+    default:
+      // Type inconnu (séance abîmée, version plus récente) : rien à dessiner, jamais une erreur.
+      return { w: 1, h: 1, formes: [], cases: [] }
   }
 }
 
@@ -932,9 +1106,20 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
     g.unite = 'deg'
     g.voir = { ...VOIR_DEFAUT }
   }
+  if (type === 'gauss') {
+    g.zRe = ''
+    g.zIm = ''
+  }
   const d = disposer(g)
   // Cercle : son panneau se met à côté (pas de clavier dessous), il peut prendre presque toute la hauteur, à gauche.
   const cercleG = type === 'cercle'
+  // Plan de Gauss (lot 1) : à gauche, assez petit pour que le panneau « Placer le point » tienne à sa droite.
+  if (type === 'gauss') {
+    g.k = Math.round(Math.min(1, 860 / d.w, 560 / d.h) * 1000) / 1000
+    g.x = 12
+    g.y = Math.round(Math.max(96, Math.min(130, (720 - d.h * g.k) / 2 - 20)))
+    return g
+  }
   const k = Math.min(1, (cercleG ? 760 : 1180) / d.w, (cercleG ? 600 : 520) / d.h)
   g.k = Math.round(k * 1000) / 1000
   g.x = Math.round(cercleG ? Math.max(20, 400 - (d.w * g.k) / 2) : (1280 - d.w * g.k) / 2)
@@ -969,24 +1154,55 @@ export function aideAjoutStat(g: Gabarit, geste: 'colonne' | 'ligne'): string {
   return k ? `Ajouter « ${NOMS_LIGNES_STAT[k]} »` : 'Toutes les caractéristiques sont déjà dans le tableau'
 }
 
+/** Tableau de la loi de X : prochaine ligne facultative pas encore montrée (xᵢ·P, puis xᵢ²·P). */
+const prochaineLigneLoi = (r: ReglagesGabarit): 'esperanceLoi' | 'varianceLoi' | null => (!r.esperanceLoi ? 'esperanceLoi' : !r.varianceLoi ? 'varianceLoi' : null)
+/** Loi de X, comme le tableau statistique : « + colonne » / « + ligne » gardent leur sens géométrique (une valeur de plus,
+ * ou la ligne facultative suivante). */
+const sensLoi = (g: Gabarit, geste: 'colonne' | 'ligne'): 'valeur' | 'caracteristique' => ((g.r.orientationLoi === 'vertical') === (geste === 'ligne') ? 'valeur' : 'caracteristique')
+function ajouterLoi(g: Gabarit, quoi: 'valeur' | 'caracteristique'): Gabarit | null {
+  const r = { ...g.r }
+  if (quoi === 'valeur') {
+    if (r.colonnesLoi >= 10) return null
+    r.colonnesLoi += 1
+  } else {
+    const k = prochaineLigneLoi(r)
+    if (!k) return null
+    r[k] = true
+  }
+  return { ...g, r: reglagesComplets(r) }
+}
+const peutLoi = (g: Gabarit, quoi: 'valeur' | 'caracteristique') => (quoi === 'valeur' ? g.r.colonnesLoi < 10 : prochaineLigneLoi(g.r) !== null)
+/** Ce que fait « + colonne » / « + ligne » d'un tableau de la loi de X (titre du bouton). */
+export function aideAjoutLoi(g: Gabarit, geste: 'colonne' | 'ligne'): string {
+  if (sensLoi(g, geste) === 'valeur') return 'Une valeur de plus'
+  const k = prochaineLigneLoi(g.r)
+  return k === 'esperanceLoi' ? 'Ajouter la ligne xᵢ·P(X = xᵢ) (espérance)' : k === 'varianceLoi' ? 'Ajouter la ligne xᵢ²·P(X = xᵢ) (variance)' : 'Toutes les lignes sont déjà dans le tableau'
+}
+
 /** Réglages « + colonne » / « + ligne » d'un gabarit posé (null = pas de sens pour ce type). */
 export function ajouterColonne(g: Gabarit): Gabarit | null {
   const r = { ...g.r }
+  if (g.type === 'loi') return ajouterLoi(g, sensLoi(g, 'colonne'))
   if (g.type === 'signes') r.valeurs = Math.min(4, r.valeurs + 1)
   else if (g.type === 'variations') r.intervalles = Math.min(4, r.intervalles + 1)
   else if (g.type === 'statistique') return ajouterStat(g, sensStat(g, 'colonne'))
   else if (g.type === 'valeurs') r.colonnes = Math.min(10, r.colonnes + 1)
   else if (g.type === 'doubleEntree') r.colonnesDE = Math.min(6, r.colonnesDE + 1)
+  else if (g.type === 'horner') r.degreHorner = Math.min(6, r.degreHorner + 1)
+  else if (g.type === 'libre') r.colonnesLibre = Math.min(12, r.colonnesLibre + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
 export function ajouterLigne(g: Gabarit): Gabarit | null {
   const r = { ...g.r }
+  if (g.type === 'loi') return ajouterLoi(g, sensLoi(g, 'ligne'))
   if (g.type === 'signes') r.facteurs = Math.min(4, r.facteurs + 1)
   else if (g.type === 'valeurs') r.lignesValeurs = Math.min(3, r.lignesValeurs + 1)
   else if (g.type === 'variations' && !r.derivee) r.derivee = true
   else if (g.type === 'statistique') return ajouterStat(g, sensStat(g, 'ligne'))
   else if (g.type === 'doubleEntree') r.lignesDE = Math.min(6, r.lignesDE + 1)
+  else if (g.type === 'pascal') r.lignesPascal = Math.min(10, r.lignesPascal + 1)
+  else if (g.type === 'libre') r.lignesLibre = Math.min(12, r.lignesLibre + 1)
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
@@ -995,19 +1211,47 @@ export const peutAjouterColonne = (g: Gabarit) =>
   (g.type === 'variations' && g.r.intervalles < 4) ||
   (g.type === 'statistique' && peutStat(g, sensStat(g, 'colonne'))) ||
   (g.type === 'valeurs' && g.r.colonnes < 10) ||
-  (g.type === 'doubleEntree' && g.r.colonnesDE < 6)
+  (g.type === 'doubleEntree' && g.r.colonnesDE < 6) ||
+  (g.type === 'horner' && g.r.degreHorner < 6) ||
+  (g.type === 'loi' && peutLoi(g, sensLoi(g, 'colonne'))) ||
+  (g.type === 'libre' && g.r.colonnesLibre < 12)
 export const peutAjouterLigne = (g: Gabarit) =>
   (g.type === 'signes' && g.r.facteurs < 4) ||
   (g.type === 'valeurs' && g.r.lignesValeurs < 3) ||
   (g.type === 'variations' && !g.r.derivee) ||
   (g.type === 'statistique' && peutStat(g, sensStat(g, 'ligne'))) ||
-  (g.type === 'doubleEntree' && g.r.lignesDE < 6)
+  (g.type === 'doubleEntree' && g.r.lignesDE < 6) ||
+  (g.type === 'loi' && peutLoi(g, sensLoi(g, 'ligne'))) ||
+  (g.type === 'pascal' && g.r.lignesPascal < 10) ||
+  (g.type === 'libre' && g.r.lignesLibre < 12)
+/** Types dont la petite barre propose « + colonne » / « + ligne » (le bouton est grisé quand on ne peut plus ajouter). */
+export const AVEC_COLONNE: TypeGabarit[] = ['signes', 'variations', 'statistique', 'valeurs', 'doubleEntree', 'horner', 'loi', 'libre']
+export const AVEC_LIGNE: TypeGabarit[] = ['signes', 'valeurs', 'variations', 'statistique', 'doubleEntree', 'loi', 'pascal', 'libre']
 
 /** Tableau de variations : ajouter / retirer la ligne de f″. Retirer GARDE ce qui y était tapé (caché) : la remettre le
  * fait revenir ; Ctrl+Z défait l'un comme l'autre. */
 export function basculerDerivee2(g: Gabarit, avec: boolean): Gabarit | null {
   if (g.type !== 'variations' || g.r.derivee2 === avec) return null
   return { ...g, r: reglagesComplets({ ...g.r, derivee2: avec }) }
+}
+
+/** Triangle de Pascal : ligne mise en évidence suivante (aucune → 0 → 1 → … → dernière → aucune). */
+export function evidenceSuivante(g: Gabarit): Gabarit | null {
+  if (g.type !== 'pascal') return null
+  const ev = g.r.evidencePascal + 1
+  return { ...g, r: reglagesComplets({ ...g.r, evidencePascal: ev >= g.r.lignesPascal ? -1 : ev }) }
+}
+/** Triangle annoté : forme suivante (acutangle → obtusangle → rectangle) ; les cases tapées restent (mêmes identifiants). */
+export function formeTriangleSuivante(g: Gabarit): Gabarit | null {
+  if (g.type !== 'triangle') return null
+  const i = FORMES_TRIANGLE.findIndex((f) => f.v === g.r.formeTriangle)
+  return { ...g, r: reglagesComplets({ ...g.r, formeTriangle: FORMES_TRIANGLE[(i + 1) % FORMES_TRIANGLE.length].v }) }
+}
+/** Triangle rectangle : angle de référence des étiquettes suivant (B̂ → Ĉ → aucune → B̂). */
+export function angleTriangleSuivant(g: Gabarit): Gabarit | null {
+  if (g.type !== 'triangle' || g.r.formeTriangle !== 'rectangle') return null
+  const suivant: Record<AngleTriangle, AngleTriangle> = { B: 'C', C: 'aucun', aucun: 'B' }
+  return { ...g, r: reglagesComplets({ ...g.r, angleTriangle: suivant[g.r.angleTriangle] }) }
 }
 
 /** Page où un gabarit tourné doit tenir (px de la page : sous la petite barre, au-dessus de la barre du bas). */
@@ -1020,8 +1264,12 @@ const BORNES_PAGE = { gauche: 4, droite: 1276, haut: 70, bas: 656 }
  * le retourner lui rend sa taille d'avant, tant que le professeur ne l'a pas changée lui-même.
  */
 export function tournerStat(g: Gabarit, bornes = BORNES_PAGE): Gabarit | null {
-  if (g.type !== 'statistique') return null
-  const r = reglagesComplets({ ...g.r, orientationStat: g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical' })
+  if (g.type !== 'statistique' && g.type !== 'loi') return null
+  // Tableau de la loi de X (lot 1 du 11/12/2026) : même geste, sa propre disposition (`orientationLoi`).
+  const r =
+    g.type === 'loi'
+      ? reglagesComplets({ ...g.r, orientationLoi: g.r.orientationLoi === 'vertical' ? 'horizontal' : 'vertical' })
+      : reglagesComplets({ ...g.r, orientationStat: g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical' })
   const d = disposer({ ...g, r })
   const voulu = g.kVoulu !== undefined && g.kAuto === g.k ? g.kVoulu : g.k
   const k = Math.min(voulu, Math.floor(Math.min((bornes.droite - bornes.gauche) / d.w, (bornes.bas - bornes.haut) / d.h) * 1000) / 1000)
@@ -1551,4 +1799,410 @@ export function angleAccroche(dx: number, dy: number, grad: GradCercle): number 
   const proche = crans.reduce((p, q) => (Math.abs(q - a) < Math.abs(p - a) ? q : p), crans[0])
   const r = Math.abs(proche - a) <= 6 ? proche : Math.round(a)
   return r % 360
+}
+
+// ---------- lot 1 de « projection 3 » (11/12/2026) : Horner, triangle, loi de X, plan de Gauss, Pascal, tableau libre ----------
+
+const ENTETE_FOND = '#f1f5f8'
+const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+/** « x³ », « x », « la constante » : nom lisible de la colonne d'une puissance. */
+const puissance = (k: number) => (k === 0 ? 'la constante' : k === 1 ? 'x' : `x${String(k).split('').map((c) => EXPOSANTS[Number(c)]).join('')}`)
+
+/**
+ * Grille de Horner « comme au tableau » : coefficients en haut (`c-j`, j = 0 pour le plus haut degré), racine essayée à
+ * gauche (`r`), produits sur la ligne du milieu (`p-j`, pas sous le premier coefficient), sommes en bas (`s-j`) ; barre
+ * verticale après la racine, barre horizontale avant les sommes, coin du reste (dernière somme `s-n`, cadre orangé et fond
+ * doux). Rien n'est calculé.
+ */
+function horner(g: Gabarit): Disposition {
+  const n = g.r.degreHorner
+  const LAB = 124
+  const C = 116
+  const H = 78
+  const w = LAB + (n + 1) * C + 14
+  const h = 3 * H + 6
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const xC = (j: number) => LAB + j * C + 8
+  // Coin du reste : fond doux et cadre plus épais (sous les cases).
+  formes.push({ f: 'rect', x: xC(n) - 4, y: 2 * H + 4, w: C - 8, h: H - 6, fond: '#fff1e2', bord: '#b65c1f', ep: 3.5, rx: 6 })
+  formes.push({ f: 'ligne', x1: LAB, y1: 4, x2: LAB, y2: h - 2, ep: 3, couleur: TRAIT })
+  formes.push({ f: 'ligne', x1: 10, y1: 2 * H, x2: w - 4, y2: 2 * H, ep: 3, couleur: TRAIT })
+  cases.push({ id: 'r', x: 12, y: H + 8, w: LAB - 26, h: H - 16, nom: 'racine essayée', pointillee: true, taille: 32 })
+  for (let j = 0; j <= n; j++) cases.push({ id: `c-${j}`, x: xC(j), y: 8, w: C - 16, h: H - 16, nom: `coefficient de ${puissance(n - j)}`, pointillee: true, taille: 32 })
+  for (let j = 1; j <= n; j++) cases.push({ id: `p-${j}`, x: xC(j), y: H + 8, w: C - 16, h: H - 16, nom: `produit, colonne de ${puissance(n - j)}`, hachuree: true, taille: 32 })
+  for (let j = 0; j <= n; j++) cases.push({ id: `s-${j}`, x: xC(j), y: 2 * H + 8, w: C - 16, h: H - 16, nom: j === n ? 'reste' : `somme, colonne de ${puissance(n - j)}`, hachuree: true, taille: 32 })
+  return { w, h, formes, cases }
+}
+
+type Pt = [number, number]
+const SOMMETS_TRIANGLE: Record<FormeTriangle, [Pt, Pt, Pt]> = {
+  // A, B, C (schémas : jamais à l'échelle). Rectangle : angle droit en A, hypoténuse [BC].
+  acutangle: [
+    [330, 70],
+    [90, 400],
+    [600, 400],
+  ],
+  obtusangle: [
+    [230, 215],
+    [60, 400],
+    [620, 400],
+  ],
+  rectangle: [
+    [110, 400],
+    [110, 100],
+    [600, 400],
+  ],
+}
+const COULEURS_COTES = { hyp: '#33434f', opp: '#0072B2', adj: '#009E73' } as const
+
+/**
+ * Triangle annoté (4e, triangles quelconques) : sommets A, B, C (`A`, `B`, `C`), côtés a, b, c opposés (`a`, `b`, `c`),
+ * angles α, β, γ à leurs places (`alpha`, `beta`, `gamma`) — tous renommables (ce sont des cases). Forme : acutangle,
+ * obtusangle ou rectangle (en A : angle droit marqué ; étiquettes « hypoténuse », « côté opposé à B̂ », « côté adjacent à
+ * B̂ » relatives à l'angle choisi, côtés de la couleur de leur étiquette — jamais la couleur seule : les mots y sont).
+ */
+function triangle(g: Gabarit): Disposition {
+  const forme = g.r.formeTriangle
+  const rect = forme === 'rectangle'
+  const ref = rect ? g.r.angleTriangle : 'aucun'
+  const P = SOMMETS_TRIANGLE[forme]
+  const ids = ['A', 'B', 'C'] as const
+  const cotes = ['a', 'b', 'c'] as const
+  const angles = ['alpha', 'beta', 'gamma'] as const
+  const defAngles = ['α', 'β', 'γ']
+  const G: Pt = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3]
+  const unit = (v: Pt): Pt => {
+    const n = Math.hypot(v[0], v[1]) || 1
+    return [v[0] / n, v[1] / n]
+  }
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const nomSommet = (i: number) => nomLisible(g, ids[i], ids[i])
+  const latexSommet = (i: number) => saisieVersLatex(texteCase(g, { id: ids[i], defaut: ids[i] })) || ids[i]
+  // Rôle de chaque côté (triangle rectangle avec un angle de référence) : hypoténuse a, opposé / adjacent selon l'angle.
+  const role = (i: number): keyof typeof COULEURS_COTES | null => {
+    if (ref === 'aucun') return null
+    if (i === 0) return 'hyp'
+    return (ref === 'B') === (i === 1) ? 'opp' : 'adj'
+  }
+  // Côtés (opposé au sommet i : entre les deux autres).
+  for (let i = 0; i < 3; i++) {
+    const [p, q] = [P[(i + 1) % 3], P[(i + 2) % 3]]
+    const ro = role(i)
+    formes.push({ f: 'ligne', x1: p[0], y1: p[1], x2: q[0], y2: q[1], ep: ro ? 5 : 3.5, couleur: ro ? COULEURS_COTES[ro] : TRAIT, rond: true })
+  }
+  // Angles : arc (ou carré de l'angle droit en A), case dans l'angle, sur la bissectrice.
+  for (let i = 0; i < 3; i++) {
+    const V = P[i]
+    const u1 = unit([P[(i + 1) % 3][0] - V[0], P[(i + 1) % 3][1] - V[1]])
+    const u2 = unit([P[(i + 2) % 3][0] - V[0], P[(i + 2) % 3][1] - V[1]])
+    const bis = unit([u1[0] + u2[0], u1[1] + u2[1]])
+    const ouverture = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1])))
+    const droit = rect && i === 0
+    const enValeur = ref !== 'aucun' && ids[i] === ref
+    if (droit) {
+      const s = 26
+      formes.push({ f: 'chemin', d: `M ${V[0] + u1[0] * s} ${V[1] + u1[1] * s} L ${V[0] + (u1[0] + u2[0]) * s} ${V[1] + (u1[1] + u2[1]) * s} L ${V[0] + u2[0] * s} ${V[1] + u2[1] * s}`, bord: TRAIT, ep: 3 })
+    } else {
+      const ra = enValeur ? 46 : 40
+      // Arc de u1 vers u2 (sens le plus court).
+      const sens = u1[0] * u2[1] - u1[1] * u2[0] > 0 ? 1 : 0
+      formes.push({ f: 'chemin', d: `M ${V[0] + u1[0] * ra} ${V[1] + u1[1] * ra} A ${ra} ${ra} 0 0 ${sens} ${V[0] + u2[0] * ra} ${V[1] + u2[1] * ra}`, bord: enValeur ? MEDIANE : TRAIT, ep: enValeur ? 5 : 3 })
+    }
+    // Case de l'angle : plus loin du sommet quand l'angle est étroit (elle doit tenir entre les deux côtés).
+    const d = droit ? 70 : Math.max(80, Math.min(140, 40 / Math.sin(ouverture / 2)))
+    const [cx, cy] = [V[0] + bis[0] * d, V[1] + bis[1] * d]
+    cases.push({ id: angles[i], x: cx - 38, y: cy - 24, w: 76, h: 48, defaut: defAngles[i], nom: `angle en ${nomSommet(i)}`, taille: 28, couleur: enValeur ? '#7a3c11' : undefined })
+    // Sommet : à l'extérieur, à l'opposé du centre de gravité.
+    const out = unit([V[0] - G[0], V[1] - G[1]])
+    cases.push({ id: ids[i], x: V[0] + out[0] * 40 - 32, y: V[1] + out[1] * 40 - 26, w: 64, h: 52, defaut: ids[i], nom: `sommet ${ids[i]}`, taille: 34 })
+  }
+  // Noms des côtés (et, pour le triangle rectangle, leurs étiquettes) : à l'extérieur, au milieu du côté.
+  for (let i = 0; i < 3; i++) {
+    const [p, q] = [P[(i + 1) % 3], P[(i + 2) % 3]]
+    const M: Pt = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+    let nrm = unit([-(q[1] - p[1]), q[0] - p[0]])
+    if (nrm[0] * (M[0] - P[i][0]) + nrm[1] * (M[1] - P[i][1]) < 0) nrm = [-nrm[0], -nrm[1]]
+    const cw = 68
+    const ch = 50
+    const dCase = 12 + (cw / 2) * Math.abs(nrm[0]) + (ch / 2) * Math.abs(nrm[1])
+    cases.push({ id: cotes[i], x: M[0] + nrm[0] * dCase - cw / 2, y: M[1] + nrm[1] * dCase - ch / 2, w: cw, h: ch, defaut: cotes[i], nom: `côté ${cotes[i]}, opposé à ${nomSommet(i)}`, taille: 30 })
+    const ro = role(i)
+    if (ro) {
+      const angleRef = ref === 'B' ? 1 : 2
+      const chapeau = `\\widehat{${latexSommet(angleRef)}}`
+      const texte = ro === 'hyp' ? '\\text{hypoténuse}' : `\\text{côté ${ro === 'opp' ? 'opposé' : 'adjacent'} à }${chapeau}`
+      const lw = ro === 'hyp' ? 170 : 250
+      const lh = 44
+      // Étiquette du même côté que le nom du côté, assez loin pour ne pas croiser le côté, et glissée le long du côté (vers
+      // son second bout) pour ne pas cacher le nom : elle reste tout près du côté qu'elle désigne.
+      const dir = unit([q[0] - p[0], q[1] - p[1]])
+      const dEtq = Math.max(dCase, (lw / 2) * Math.abs(nrm[0]) + (lh / 2) * Math.abs(nrm[1]) + 10)
+      const glisse = (lw / 2) * Math.abs(dir[0]) + (lh / 2) * Math.abs(dir[1]) + (cw / 2) * Math.abs(dir[0]) + (ch / 2) * Math.abs(dir[1]) + 8
+      const [ex, ey] = [M[0] + nrm[0] * dEtq + dir[0] * glisse, M[1] + nrm[1] * dEtq + dir[1] * glisse]
+      cases.push({ id: `etq-${ro}`, x: ex - lw / 2, y: ey - lh / 2, w: lw, h: lh, latex: texte, inerte: true, taille: 24, couleur: COULEURS_COTES[ro], nom: ro === 'hyp' ? 'hypoténuse' : `côté ${ro === 'opp' ? 'opposé' : 'adjacent'} à l'angle ${nomSommet(angleRef)}` })
+    }
+  }
+  // Cadre : tout (cases et étiquettes comprises) ramené dans le dessin, avec une marge.
+  const xs = [...P.map((p) => p[0]), ...cases.flatMap((c) => [c.x, c.x + c.w])]
+  const ys = [...P.map((p) => p[1]), ...cases.flatMap((c) => [c.y, c.y + c.h])]
+  const [x0, y0] = [Math.min(...xs) - 10, Math.min(...ys) - 10]
+  const dx = (v: number) => Math.round((v - x0) * 10) / 10
+  const dy = (v: number) => Math.round((v - y0) * 10) / 10
+  const decaler = (f: Forme): Forme => {
+    if (f.f === 'ligne') return { ...f, x1: dx(f.x1), y1: dy(f.y1), x2: dx(f.x2), y2: dy(f.y2) }
+    if (f.f === 'chemin') {
+      // Chemins M / L / A : les deux derniers nombres de chaque commande sont un point.
+      const d = f.d.replace(/([MLA])([^MLA]*)/g, (_, c: string, reste: string) => {
+        const nb = reste.trim().split(/\s+/).map(Number)
+        const n = nb.length
+        nb[n - 2] = dx(nb[n - 2])
+        nb[n - 1] = dy(nb[n - 1])
+        return `${c} ${nb.join(' ')} `
+      })
+      return { ...f, d: d.trim() }
+    }
+    return f
+  }
+  return {
+    w: Math.ceil(Math.max(...xs) - x0 + 10),
+    h: Math.ceil(Math.max(...ys) - y0 + 10),
+    formes: formes.map(decaler),
+    cases: cases.map((c) => ({ ...c, x: dx(c.x), y: dy(c.y) })),
+  }
+}
+
+/** Lignes du tableau de la loi de X, dans l'ordre (identifiants stables : `l-…`, `c-…-j`, `t-…`). */
+export function lignesLoi(r: ReglagesGabarit): { id: string; defaut: string }[] {
+  return [
+    { id: 'x', defaut: 'x_i' },
+    { id: 'p', defaut: 'P(X=x_i)' },
+    ...(r.esperanceLoi ? [{ id: 'xp', defaut: 'x_i·P(X=x_i)' }] : []),
+    ...(r.varianceLoi ? [{ id: 'x2p', defaut: 'x_i²·P(X=x_i)' }] : []),
+  ]
+}
+
+/** Contrôle « Σ P = 1 » (seule exception au « rien n'est calculé », en option, comme les totaux du tableau à double
+ * entrée) : la somme n'existe que si TOUTES les probabilités tapées sont lisibles ; sinon rien. */
+export function controleLoi(g: Pick<Gabarit, 'cases' | 'r'>): { somme: number | null; juste: boolean } {
+  const ps = Array.from({ length: g.r.colonnesLoi }, (_, j) => lireNombre(g.cases[`c-p-${j}`]))
+  if (ps.some((v) => v === null)) return { somme: null, juste: false }
+  const somme = (ps as number[]).reduce((a, b) => a + b, 0)
+  return { somme, juste: Math.abs(somme - 1) < 1e-9 }
+}
+
+/**
+ * Tableau de la loi de X (6e, variables aléatoires) : lignes xᵢ, P(X = xᵢ) et, en option, xᵢ·P(X = xᵢ) (espérance),
+ * xᵢ²·P(X = xᵢ) (variance) ; colonne Σ (en-tête « Σ », cases à remplir). Horizontal (une colonne par valeur) ou vertical
+ * (une ligne par valeur) avec les MÊMES identifiants que le tableau statistique (tourner transpose ce qui est tapé). Seule
+ * exception : contrôle « Σ P = 1 » (option) — la somme des probabilités, en gris « calculé », coche verte si elle vaut 1,
+ * message sinon ; rien tant qu'une probabilité manque ou est illisible.
+ */
+function loi(g: Gabarit): Disposition {
+  const lignes = lignesLoi(g.r)
+  const somme = g.r.sommeLoi
+  const vertical = g.r.orientationLoi === 'vertical'
+  const g2: Gabarit = { ...g, r: { ...g.r, colonnes: g.r.colonnesLoi } }
+  const d = vertical ? tableauColonnes(g2, lignes, 250, 64, 60, somme) : tableauLignes(g2, lignes, 270, 104, 66, somme)
+  const formes = [...d.formes]
+  const cases: CaseGabarit[] = []
+  const ctl = g.r.controleLoi ? controleLoi(g) : null
+  for (const c of d.cases) {
+    if (c.id === 't-x') {
+      cases.push({ ...c, defaut: undefined, latex: '\\Sigma', inerte: true, hachuree: false, taille: 34, nom: 'somme' })
+      formes.unshift({ f: 'rect', x: c.x, y: c.y, w: c.w, h: c.h, fond: ENTETE_FOND })
+      continue
+    }
+    if (c.id === 't-p' && ctl) {
+      cases.push({ ...c, latex: ctl.somme === null ? '' : latexNombre(ctl.somme), inerte: true, hachuree: false, calcule: ctl.somme !== null, nom: 'somme des probabilités' })
+      formes.unshift({ f: 'rect', x: c.x, y: c.y, w: c.w, h: c.h, fond: '#f4f4f1' })
+      if (ctl.juste) formes.push({ f: 'chemin', d: `M ${c.x + c.w - 32} ${c.y + 14} l 7 8 l 14 -16`, bord: VERT_GARDE, ep: 5, rond: true })
+      continue
+    }
+    cases.push(c.id.startsWith('t-') ? { ...c, nom: c.nom.replace(/, total$/, ', somme') } : c)
+  }
+  let h = d.h
+  if (ctl) {
+    const message = ctl.somme === null ? '\\text{Contrôle : } \\Sigma\\, P = 1 \\text{ dès que toutes les probabilités sont tapées.}' : ctl.juste ? '\\Sigma\\, P = 1 \\text{ : la somme des probabilités vaut bien 1.}' : `\\text{La somme des probabilités vaut } ${latexNombre(ctl.somme)} \\text{ : elle doit valoir 1.}`
+    cases.push({ id: 'etq-controle', x: 0, y: d.h + 8, w: Math.max(d.w, 640), h: 46, latex: message, inerte: true, taille: 22, couleur: ctl.somme === null ? '#6b7a86' : ctl.juste ? '#00684c' : '#a3410a', nom: 'contrôle de la somme des probabilités' })
+    h += 60
+  }
+  return { w: Math.max(d.w, ctl ? 640 : 0), h, formes, cases }
+}
+
+/** Plan de Gauss : unité (px) et origine du repère carré (px à l'échelle 1). */
+function repereGauss(r: ReglagesGabarit) {
+  const PL = 540
+  const N = r.gaussMax
+  const U = PL / (2 * N + 1.4)
+  return { PL, N, U, ox: PL / 2, oy: PL / 2 }
+}
+
+/** Coordonnées TAPÉES du point z (null si l'une est vide ou illisible, `dehors` si le point sort des axes). */
+export function pointGauss(g: Pick<Gabarit, 'zRe' | 'zIm' | 'r'>): { re: number; im: number } | null | 'dehors' {
+  const re = lireNombre(g.zRe)
+  const im = lireNombre(g.zIm)
+  if (re === null || im === null) return null
+  const N = g.r.gaussMax
+  return Math.abs(re) > N + 0.5 || Math.abs(im) > N + 0.5 ? 'dehors' : { re, im }
+}
+
+/** Point glissé (px depuis l'origine, échelle 1) → coordonnées accrochées au demi-carreau, dans les axes. Un placement,
+ * jamais un calcul : le module et l'argument restent à écrire par la classe. */
+export function placerGauss(g: Pick<Gabarit, 'r'>, dx: number, dy: number): { zRe: string; zIm: string } {
+  const { U, N } = repereGauss(g.r)
+  const accroche = (v: number) => Math.max(-N, Math.min(N, Math.round(v * 2) / 2))
+  return { zRe: texteNombre(accroche(dx / U)), zIm: texteNombre(accroche(-dy / U)) }
+}
+
+/**
+ * Plan de Gauss (6e, nombres complexes) : axes Re / Im gradués de −n à n, point z placé aux coordonnées TAPÉES (`zRe`,
+ * `zIm`, éditeur) ou glissées (poignée `Z`, demi-carreau), nom du point (`nz`), projections en pointillé ; en option le
+ * module (segment [Oz]), l'argument (arc depuis l'axe réel) et le conjugué z̄ (`nzb`, symétrique par rapport à l'axe réel,
+ * rond creux vert). À côté : cases a, b, |z|, arg z et forme trigonométrique — jamais calculées.
+ */
+function gauss(g: Gabarit): Disposition {
+  const { PL, N, U, ox, oy } = repereGauss(g.r)
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const poignees: PoigneeGabarit[] = []
+  const X = (re: number) => ox + re * U
+  const Y = (im: number) => oy - im * U
+  formes.push({ f: 'rect', x: 0, y: 0, w: PL, h: PL, fond: '#fff' })
+  for (let k = -N; k <= N; k++) {
+    if (k === 0) continue
+    formes.push({ f: 'ligne', x1: X(k), y1: 8, x2: X(k), y2: PL - 8, ep: 1, couleur: '#dfe7ec' })
+    formes.push({ f: 'ligne', x1: 8, y1: Y(k), x2: PL - 8, y2: Y(k), ep: 1, couleur: '#dfe7ec' })
+  }
+  formes.push({ f: 'ligne', x1: 6, y1: oy, x2: PL - 16, y2: oy, ep: 2.5, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${PL - 22} ${oy - 9} L ${PL - 4} ${oy} L ${PL - 22} ${oy + 9} Z`, fond: TRAIT })
+  formes.push({ f: 'ligne', x1: ox, y1: PL - 6, x2: ox, y2: 16, ep: 2.5, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${ox - 9} 22 L ${ox} 4 L ${ox + 9} 22 Z`, fond: TRAIT })
+  const tous = Math.max(1, Math.ceil(40 / U))
+  for (let k = -N; k <= N; k++) {
+    if (k === 0) continue
+    formes.push({ f: 'ligne', x1: X(k), y1: oy - 7, x2: X(k), y2: oy + 7, ep: 2.5, couleur: TRAIT })
+    formes.push({ f: 'ligne', x1: ox - 7, y1: Y(k), x2: ox + 7, y2: Y(k), ep: 2.5, couleur: TRAIT })
+    if (k % tous !== 0) continue
+    formes.push({ f: 'texte', x: X(k), y: oy + 30, t: texteNombre(k), taille: 20, couleur: '#51626f', ancre: 'middle', police: 'mono' })
+    formes.push({ f: 'texte', x: ox - 12, y: Y(k) + 7, t: texteNombre(k), taille: 20, couleur: '#51626f', ancre: 'end', police: 'mono' })
+  }
+  formes.push({ f: 'texte', x: ox - 7, y: oy + 26, t: 'O', taille: 22, couleur: TRAIT, ancre: 'end', police: 'sans' })
+  formes.push({ f: 'texte', x: PL - 10, y: oy - 16, t: 'Re', taille: 24, gras: true, couleur: TRAIT, ancre: 'end', police: 'sans' })
+  formes.push({ f: 'texte', x: ox + 16, y: 30, t: 'Im', taille: 24, gras: true, couleur: TRAIT, police: 'sans' })
+  const nomZ = saisieVersLatex(texteCase(g, { id: 'nz', defaut: 'z' })) || 'z'
+  const z = pointGauss(g)
+  if (z && z !== 'dehors') {
+    const [px, py] = [X(z.re), Y(z.im)]
+    const conj = g.r.gaussConjugue
+    if (conj) {
+      const qy = Y(-z.im)
+      formes.push({ f: 'ligne', x1: px, y1: py, x2: px, y2: qy, ep: 2, tirets: '4 7', couleur: VERT_B, rond: true })
+    }
+    // Projections sur les axes (lecture de a et de b).
+    if (z.im !== 0) formes.push({ f: 'ligne', x1: px, y1: py, x2: px, y2: oy, ep: 2, tirets: '7 6', couleur: '#8a97a1' })
+    if (z.re !== 0) formes.push({ f: 'ligne', x1: px, y1: py, x2: ox, y2: py, ep: 2, tirets: '7 6', couleur: '#8a97a1' })
+    if (g.r.gaussModule && (z.re !== 0 || z.im !== 0)) formes.push({ f: 'ligne', x1: ox, y1: oy, x2: px, y2: py, ep: 4, couleur: BLEU_A })
+    if (g.r.gaussArgument && (z.re !== 0 || z.im !== 0)) {
+      // Arc de l'axe réel (sens positif) jusqu'à [Oz], dans le sens trigonométrique (argument dans ]−180° ; 180°]).
+      const t = Math.atan2(z.im, z.re)
+      const ra = Math.max(26, Math.min(64, 0.4 * Math.hypot(px - ox, py - oy)))
+      const pts: string[] = []
+      const nb = Math.max(6, Math.ceil((Math.abs(t) * 180) / Math.PI / 5))
+      for (let i = 0; i <= nb; i++) pts.push(`${i ? 'L' : 'M'} ${(ox + ra * Math.cos((t * i) / nb)).toFixed(1)} ${(oy - ra * Math.sin((t * i) / nb)).toFixed(1)}`)
+      formes.push({ f: 'chemin', d: pts.join(' '), bord: MEDIANE, ep: 4 })
+    }
+    const etiquette = (id: string, x: number, y: number, defaut: string, couleur: string, nom: string, re: number, im: number) => {
+      const [ex, ey] = [x + (re >= 0 ? 34 : -34), y + (im >= 0 ? -30 : 30)]
+      cases.push({ id, x: Math.max(2, Math.min(PL - 62, ex - 30)), y: Math.max(2, Math.min(PL - 48, ey - 23)), w: 60, h: 46, defaut, nom, taille: 32, couleur })
+    }
+    if (conj) {
+      const qy = Y(-z.im)
+      formes.push({ f: 'cercle', cx: px, cy: qy, r: 9, bord: VERT_B, fond: '#fff', ep: 3.5 })
+      etiquette('nzb', px, qy, 'z̄', VERT_B, 'nom du conjugué', z.re, -z.im)
+    }
+    formes.push({ f: 'cercle', cx: px, cy: py, r: 9, bord: BLEU_A, fond: BLEU_A, ep: 2 })
+    etiquette('nz', px, py, 'z', BLEU_A, 'nom du point', z.re, z.im)
+    poignees.push({ id: 'Z', x: px, y: py, cx: ox, cy: oy, nom: `Point ${nomLisible(g, 'nz', 'z')} : glisser pour le placer` })
+  }
+  // Cases à côté du plan (jamais calculées).
+  const x0 = PL + 34
+  const LW = 120
+  const CW = 170
+  cases.push({ id: 'etq-z', x: x0, y: 8, w: LW + CW, h: 48, latex: `${nomZ} = a + b\\,i`, inerte: true, taille: 28, couleur: '#51626f', nom: 'forme algébrique' })
+  const rangee = (id: string, y: number, latex: string, nom: string) => {
+    cases.push({ id: `etq-${id}`, x: x0, y, w: LW, h: 56, latex, inerte: true, taille: 28, couleur: TRAIT, nom })
+    cases.push({ id, x: x0 + LW, y, w: CW, h: 56, nom, hachuree: true, taille: 30 })
+  }
+  rangee('a', 70, 'a =', 'partie réelle a')
+  rangee('b', 136, 'b =', 'partie imaginaire b')
+  rangee('mod', 202, `|${nomZ}| =`, 'module')
+  rangee('arg', 268, `\\arg ${nomZ} =`, 'argument')
+  cases.push({ id: 'etq-trig', x: x0, y: 344, w: 370, h: 40, latex: '\\text{forme trigonométrique :}', inerte: true, taille: 22, couleur: '#51626f', nom: 'forme trigonométrique' })
+  cases.push({ id: 'trig', x: x0, y: 388, w: 370, h: 64, nom: 'forme trigonométrique', hachuree: true, taille: 28 })
+  return { w: x0 + 378, h: PL, formes, cases, poignees }
+}
+
+/** Triangle de Pascal : en triangle (rangées centrées) ou en tableau (n en lignes, p en colonnes). Une case par
+ * coefficient (`k<n>-<p>`), vides (lignes 0 et 1 remplies de 1 seulement si l'option, décochée d'office, est cochée) ;
+ * numéros n = 0… (et p = 0… en tableau) en option ; une ligne mise en évidence (fond orangé doux et cadre). */
+function pascal(g: Gabarit): Disposition {
+  const N = g.r.lignesPascal
+  const tableau = g.r.formePascal === 'tableau'
+  const num = g.r.numerosPascal
+  const CW = 80
+  const CH = 54
+  const SX = 90
+  const SY = 64
+  const NUM = num ? 104 : 0
+  const HP = tableau && num ? 50 : 0
+  const w = NUM + N * SX + 8
+  const h = HP + N * SY + 6
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const xCase = (n: number, p: number) => NUM + (tableau ? p * SX : ((N - 1 - n) * SX) / 2 + p * SX) + (SX - CW) / 2
+  const yCase = (n: number) => HP + n * SY + (SY - CH) / 2
+  const ev = g.r.evidencePascal
+  if (ev >= 0 && ev < N) {
+    // Du numéro de la ligne (s'il est montré) à sa dernière case.
+    const x1 = num ? 2 : xCase(ev, 0) - 6
+    formes.push({ f: 'rect', x: x1, y: yCase(ev) - 5, w: xCase(ev, ev) + CW + 6 - x1, h: CH + 10, fond: 'rgb(230 159 0 / 0.16)', bord: '#b65c1f', ep: 3, rx: 10 })
+  }
+  for (let n = 0; n < N; n++) {
+    if (num) cases.push({ id: `etq-n${n}`, x: 4, y: yCase(n), w: NUM - 12, h: CH, latex: `n = ${n}`, inerte: true, taille: 22, couleur: '#51626f', nom: `ligne n = ${n}` })
+    for (let p = 0; p <= n; p++) {
+      const [x, y] = [xCase(n, p), yCase(n)]
+      formes.push({ f: 'rect', x, y, w: CW, h: CH, bord: '#b5c3cd', ep: 1.6, rx: 6, fond: '#fff' })
+      cases.push({ id: `k${n}-${p}`, x, y, w: CW, h: CH, nom: `ligne ${n}, case ${p + 1}`, hachuree: true, taille: 28, defaut: g.r.rempliesPascal && n <= 1 ? '1' : undefined })
+    }
+  }
+  if (tableau && num) for (let p = 0; p < N; p++) cases.push({ id: `etq-p${p}`, x: NUM + p * SX, y: 4, w: SX, h: HP - 8, latex: `p = ${p}`, inerte: true, taille: 22, couleur: '#51626f', nom: `colonne p = ${p}` })
+  return { w, h, formes, cases }
+}
+
+/** Tableau libre : n × m cases vierges (`c<i>-<j>`, 1 à 12 chacun), première ligne / colonne d'en-tête en option (fond
+ * léger, trait plus épais, cases non hachurées). */
+function libre(g: Gabarit): Disposition {
+  const L = g.r.lignesLibre
+  const C = g.r.colonnesLibre
+  const CW = C > 8 ? 96 : 120
+  const H = L > 8 ? 56 : 64
+  const eL = g.r.enteteLigneLibre && L > 1
+  const eC = g.r.enteteColonneLibre && C > 1
+  const w = C * CW
+  const h = L * H
+  const formes: Forme[] = [{ f: 'rect', x: 0, y: 0, w, h, fond: '#fff' }]
+  if (eL) formes.push({ f: 'rect', x: 0, y: 0, w, h: H, fond: ENTETE_FOND })
+  if (eC) formes.push({ f: 'rect', x: 0, y: 0, w: CW, h, fond: ENTETE_FOND })
+  formes.push({ f: 'rect', x: 0, y: 0, w, h, bord: TRAIT, ep: 2.5 })
+  for (let j = 1; j < C; j++) formes.push({ f: 'ligne', x1: j * CW, y1: 0, x2: j * CW, y2: h, ep: j === 1 && eC ? 3 : 1.6 })
+  for (let i = 1; i < L; i++) formes.push({ f: 'ligne', x1: 0, y1: i * H, x2: w, y2: i * H, ep: i === 1 && eL ? 3 : 1.6 })
+  const cases: CaseGabarit[] = []
+  for (let i = 0; i < L; i++)
+    for (let j = 0; j < C; j++) {
+      const entete = (eL && i === 0) || (eC && j === 0)
+      cases.push({ id: `c${i}-${j}`, x: j * CW, y: i * H, w: CW, h: H, nom: `${entete ? 'en-tête, ' : ''}ligne ${i + 1}, colonne ${j + 1}`, hachuree: !entete, taille: 26 })
+    }
+  return { w, h, formes, cases }
 }

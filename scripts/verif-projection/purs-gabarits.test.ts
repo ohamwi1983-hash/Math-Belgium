@@ -30,6 +30,15 @@ import {
   totauxDE,
   TYPES_GABARITS,
   valeursTrigo,
+  angleTriangleSuivant,
+  controleLoi,
+  evidenceSuivante,
+  formeTriangleSuivante,
+  GROUPES_MENU,
+  NOUVEAUX_GABARITS,
+  placerGauss,
+  pointGauss,
+  typeConnu,
 } from '../../src/lib/projection/gabarits'
 import type { Gabarit } from '../../src/lib/projection/gabarits'
 import { carreauDe, valider } from '../../src/lib/projection/annotations'
@@ -42,8 +51,13 @@ function test(nom: string, f: () => void) {
 const LIGNES_TOUTES = (g: Gabarit) => Object.values(g.r.lignesStat).every(Boolean)
 const avec = (g: Gabarit, cases: Record<string, string>, p: Partial<Gabarit> = {}): Gabarit => ({ ...g, ...p, cases: { ...g.cases, ...cases } })
 
-test('menu : les sept gabarits d’avant d’abord, les trois nouveaux à la fin', () => {
-  assert.deepEqual(TYPES_GABARITS, ['signes', 'variations', 'arbre', 'venn', 'droite', 'statistique', 'valeurs', 'moustaches', 'doubleEntree', 'cercle'])
+test('types : les dix gabarits d’avant d’abord, les six du lot 1 ensuite ; menu en groupes (chaque type une seule fois)', () => {
+  assert.deepEqual(TYPES_GABARITS, ['signes', 'variations', 'arbre', 'venn', 'droite', 'statistique', 'valeurs', 'moustaches', 'doubleEntree', 'cercle', 'horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre'])
+  const dansMenu = GROUPES_MENU.flatMap((g) => g.types)
+  assert.deepEqual([...dansMenu].sort(), [...TYPES_GABARITS].sort())
+  assert.equal(new Set(dansMenu).size, dansMenu.length)
+  assert.deepEqual(GROUPES_MENU.map((g) => g.nom), ['Fonctions et algèbre', 'Statistique et probabilités', 'Géométrie et nombres', 'Autres'])
+  for (const t of ['horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre'] as const) assert.ok(NOUVEAUX_GABARITS.includes(t))
 })
 test('réglages : données anciennes ou abîmées → valeurs par défaut', () => {
   const r = reglagesComplets({ facteurs: 3 } as never)
@@ -267,7 +281,8 @@ test('réglages : une ancienne séance (sans orientation ni f″) se relit à l�
   assert.deepEqual([dv.w, dv.h, dv.cases.length], [708, 292, 17])
 })
 test('empreinte : les dix gabarits, le tableau de variations (1 à 4 intervalles) et le tableau statistique (18 réglages) se disposent OCTET POUR OCTET comme avant (relevée sur 2879980)', () => {
-  const confs: [string, Partial<typeof REGLAGES_DEFAUT>][] = TYPES_GABARITS.map((t) => [t, {}])
+  // Les dix types d'avant le lot 1 (liste figée : le lot 1 en ajoute six, qui ne doivent rien changer ici).
+  const confs: [string, Partial<typeof REGLAGES_DEFAUT>][] = ['signes', 'variations', 'arbre', 'venn', 'droite', 'statistique', 'valeurs', 'moustaches', 'doubleEntree', 'cercle'].map((t) => [t, {}])
   for (const intervalles of [1, 2, 3, 4]) for (const derivee of [true, false]) confs.push(['variations', { intervalles, derivee }])
   for (const colonnes of [2, 5, 10])
     for (const total of [true, false])
@@ -468,5 +483,260 @@ test('tableau statistique tourné : réduit s’il ne tient plus dans la page, r
   // Taille changée à la main entre-temps : on la garde.
   assert.equal(tournerStat({ ...v, k: 0.5 })!.k, 0.5)
   assert.equal(tournerStat(nouveauGabarit('valeurs', REGLAGES_DEFAUT, 'x')), null)
+})
+// ---------- lot 1 de « projection 3 » (11/12/2026) ----------
+const ids = (g: Gabarit) => disposer(g).cases.filter((c) => !c.inerte).map((c) => c.id)
+const pose = (t: Gabarit['type'], r: Partial<typeof REGLAGES_DEFAUT> = {}) => nouveauGabarit(t, reglagesComplets({ ...REGLAGES_DEFAUT, ...r }), 'n')
+const dansLeCadre = (g: Gabarit) => {
+  const d = disposer(g)
+  return d.cases.every((c) => c.x >= -0.5 && c.y >= -0.5 && c.x + c.w <= d.w + 0.5 && c.y + c.h <= d.h + 0.5)
+}
+
+test('lot 1 — réglages : absents (ancienne séance) ou abîmés → valeurs par défaut, bornés', () => {
+  const r = reglagesComplets({ facteurs: 2 } as never)
+  assert.deepEqual([r.degreHorner, r.formeTriangle, r.angleTriangle, r.colonnesLoi, r.esperanceLoi, r.sommeLoi, r.controleLoi, r.orientationLoi], [3, 'acutangle', 'B', 4, false, true, false, 'horizontal'])
+  assert.deepEqual([r.gaussMax, r.gaussModule, r.gaussArgument, r.gaussConjugue, r.lignesPascal, r.numerosPascal, r.evidencePascal, r.formePascal, r.rempliesPascal], [5, true, false, false, 6, true, -1, 'triangle', false])
+  assert.deepEqual([r.lignesLibre, r.colonnesLibre, r.enteteLigneLibre, r.enteteColonneLibre], [3, 4, true, false])
+  const x = reglagesComplets({ degreHorner: 40, formeTriangle: 'carré', angleTriangle: 'Z', colonnesLoi: 1, controleLoi: 'oui', gaussMax: 0, lignesPascal: 30, evidencePascal: 12, formePascal: 'rond', lignesLibre: 0, colonnesLibre: 99 } as never)
+  assert.deepEqual([x.degreHorner, x.formeTriangle, x.angleTriangle, x.colonnesLoi, x.controleLoi, x.gaussMax, x.lignesPascal, x.evidencePascal, x.formePascal, x.lignesLibre, x.colonnesLibre], [6, 'acutangle', 'B', 2, false, 2, 10, 9, 'triangle', 1, 12])
+  // Ligne en évidence au-delà des lignes montrées : ramenée à la dernière.
+  assert.equal(reglagesComplets({ lignesPascal: 4, evidencePascal: 8 }).evidencePascal, 3)
+})
+test('lot 1 — lecture tolérante : un type inconnu est ignoré (rien à dessiner, jamais d’erreur)', () => {
+  assert.equal(typeConnu('horner'), true)
+  assert.equal(typeConnu('histogramme'), false)
+  assert.equal(typeConnu(undefined), false)
+  const d = disposer({ ...nouveauGabarit('libre', REGLAGES_DEFAUT, 'x'), type: 'histogramme' as never })
+  assert.deepEqual([d.formes.length, d.cases.length], [0, 0])
+})
+
+test('Horner : 3n + 3 cases (racine, coefficients, produits, sommes), identifiants stables, reste encadré, rien de calculé', () => {
+  for (let n = 1; n <= 6; n++) {
+    const g = pose('horner', { degreHorner: n })
+    const l = ids(g)
+    assert.equal(l.length, 3 * n + 3)
+    assert.deepEqual(l.filter((i) => i.startsWith('c-')), Array.from({ length: n + 1 }, (_, j) => `c-${j}`))
+    assert.deepEqual(l.filter((i) => i.startsWith('p-')), Array.from({ length: n }, (_, j) => `p-${j + 1}`))
+    assert.deepEqual(l.filter((i) => i.startsWith('s-')), Array.from({ length: n + 1 }, (_, j) => `s-${j}`))
+    assert.ok(l.includes('r'))
+  }
+  const g = avec(pose('horner'), { 'c-0': '1', 'c-1': '-6', 'c-2': '11', 'c-3': '-6', r: '1' })
+  const d = disposer(g)
+  const reste = d.cases.find((c) => c.id === 's-3')!
+  assert.equal(reste.nom, 'reste')
+  assert.equal(d.cases.find((c) => c.id === 'c-0')!.nom, 'coefficient de x³')
+  const cadre = d.formes.find((f) => f.f === 'rect' && f.bord === '#b65c1f')
+  assert.ok(cadre && cadre.f === 'rect' && cadre.x <= reste.x && cadre.x + cadre.w >= reste.x + reste.w && cadre.y <= reste.y, 'coin du reste encadré')
+  assert.ok(d.cases.every((c) => c.latex === undefined && !c.calcule), 'rien n’est calculé')
+  assert.equal(ajouterColonne(g)!.r.degreHorner, 4)
+  assert.equal(peutAjouterColonne(pose('horner', { degreHorner: 6 })), false)
+  assert.equal(ajouterLigne(g), null)
+})
+
+test('triangle : neuf cases (sommets, côtés, angles) dans chaque forme, mêmes identifiants, tout dans le cadre', () => {
+  const attendus = ['A', 'B', 'C', 'a', 'b', 'c', 'alpha', 'beta', 'gamma']
+  for (const formeTriangle of ['acutangle', 'obtusangle', 'rectangle'] as const) {
+    const g = pose('triangle', { formeTriangle, angleTriangle: 'aucun' })
+    assert.deepEqual([...ids(g)].sort(), [...attendus].sort())
+    assert.ok(dansLeCadre(g), formeTriangle)
+    // Noms par défaut : A, B, C ; a, b, c ; α, β, γ (renommables : ce sont des cases).
+    const d = disposer(g)
+    assert.deepEqual(['A', 'a', 'alpha'].map((id) => d.cases.find((c) => c.id === id)!.defaut), ['A', 'a', 'α'])
+  }
+  assert.equal(saisieVersLatex('α'), '\\alpha ')
+  // Rectangle : étiquettes hypoténuse / opposé / adjacent relatives à l'angle choisi.
+  const rb = disposer(pose('triangle', { formeTriangle: 'rectangle', angleTriangle: 'B' }))
+  const etq = (d: ReturnType<typeof disposer>, id: string) => d.cases.find((c) => c.id === id)
+  assert.equal(etq(rb, 'etq-hyp')!.latex, '\\text{hypoténuse}')
+  assert.equal(etq(rb, 'etq-opp')!.latex, '\\text{côté opposé à }\\widehat{B}')
+  assert.ok(rb.cases.every((c) => c.x >= -0.5 && c.x + c.w <= rb.w + 0.5))
+  // Angle B : l'opposé est b = [AC] (sous le triangle), l'adjacent c = [AB] (à gauche) ; angle C : l'inverse.
+  const b = etq(rb, 'b')!
+  const opp = etq(rb, 'etq-opp')!
+  assert.ok(Math.abs(opp.y - b.y) < 80, 'opposé à B près du côté b')
+  const rc = disposer(pose('triangle', { formeTriangle: 'rectangle', angleTriangle: 'C' }))
+  assert.equal(etq(rc, 'etq-opp')!.latex, '\\text{côté opposé à }\\widehat{C}')
+  assert.ok(Math.abs(etq(rc, 'etq-adj')!.y - etq(rc, 'b')!.y) < 80, 'adjacent à C près du côté b')
+  // Sommet renommé : l'étiquette suit.
+  const renomme = disposer(avec(pose('triangle', { formeTriangle: 'rectangle', angleTriangle: 'B' }), { B: 'M' }))
+  assert.equal(etq(renomme, 'etq-adj')!.latex, '\\text{côté adjacent à }\\widehat{M}')
+  // Pas d'étiquette hors du triangle rectangle ou avec « aucun ».
+  assert.equal(disposer(pose('triangle', { formeTriangle: 'acutangle', angleTriangle: 'B' })).cases.some((c) => c.id.startsWith('etq-')), false)
+  assert.equal(disposer(pose('triangle', { formeTriangle: 'rectangle', angleTriangle: 'aucun' })).cases.some((c) => c.id.startsWith('etq-')), false)
+  // Angle droit marqué (carré, pas un arc) en A.
+  assert.ok(rb.formes.some((f) => f.f === 'chemin' && !f.d.includes('A ')))
+  // Forme et angle suivants (barre de l'objet) : les cases tapées restent.
+  const t = avec(pose('triangle'), { a: '5 cm', alpha: '40°' })
+  const t2 = formeTriangleSuivante(t)!
+  assert.equal(t2.r.formeTriangle, 'obtusangle')
+  assert.deepEqual(t2.cases, t.cases)
+  assert.equal(formeTriangleSuivante(formeTriangleSuivante(formeTriangleSuivante(t2)!)!)!.r.formeTriangle, 'obtusangle')
+  assert.equal(angleTriangleSuivant(t), null)
+  const tr = pose('triangle', { formeTriangle: 'rectangle', angleTriangle: 'B' })
+  assert.deepEqual([angleTriangleSuivant(tr)!.r.angleTriangle, angleTriangleSuivant(angleTriangleSuivant(tr)!)!.r.angleTriangle], ['C', 'aucun'])
+})
+
+test('loi de X : lignes xᵢ, P (et en option xᵢ·P, xᵢ²·P), colonne Σ ; mêmes identifiants à la verticale', () => {
+  const g = pose('loi')
+  assert.deepEqual(ids(g), ['l-x', 'c-x-0', 'c-x-1', 'c-x-2', 'c-x-3', 'l-p', 'c-p-0', 'c-p-1', 'c-p-2', 'c-p-3', 't-p'])
+  const d = disposer(g)
+  assert.equal(d.cases.find((c) => c.id === 't-x')!.latex, '\\Sigma')
+  assert.equal(saisieVersLatex(d.cases.find((c) => c.id === 'l-p')!.defaut!), 'P(X=x_i)')
+  const tout = pose('loi', { esperanceLoi: true, varianceLoi: true })
+  assert.equal(ids(tout).length, 4 * 6 - 1)
+  assert.equal(saisieVersLatex(disposer(tout).cases.find((c) => c.id === 'l-x2p')!.defaut!), 'x_i^2\\cdot P(X=x_i)')
+  const v = pose('loi', { esperanceLoi: true, varianceLoi: true, orientationLoi: 'vertical' })
+  assert.deepEqual([...ids(v)].sort(), [...ids(tout)].sort())
+  const dv = disposer(v)
+  const cv = (id: string) => dv.cases.find((c) => c.id === id)!
+  assert.ok(cv('c-x-1').x === cv('c-x-0').x && cv('c-x-1').y > cv('c-x-0').y, 'vertical : une ligne par valeur')
+  // Sans colonne Σ : plus de t-…
+  assert.equal(ids(pose('loi', { sommeLoi: false })).some((i) => i.startsWith('t-')), false)
+  // Rien n'est calculé sans le contrôle : les cases Σ restent à remplir.
+  const plein = avec(g, { 'c-p-0': '0,1', 'c-p-1': '0,2', 'c-p-2': '0,3', 'c-p-3': '0,4' })
+  assert.ok(disposer(plein).cases.every((c) => !c.calcule))
+})
+test('loi de X : contrôle Σ P = 1 (option) — seulement si toutes les probabilités sont lisibles ; coche si 1, message sinon', () => {
+  const g = pose('loi', { controleLoi: true })
+  assert.deepEqual(controleLoi(g), { somme: null, juste: false })
+  const partiel = avec(g, { 'c-p-0': '1/4', 'c-p-1': '1/4', 'c-p-2': '1/4' })
+  assert.equal(controleLoi(partiel).somme, null)
+  const d0 = disposer(partiel)
+  assert.equal(d0.cases.find((c) => c.id === 't-p')!.latex, '')
+  assert.match(d0.cases.find((c) => c.id === 'etq-controle')!.latex!, /dès que toutes les probabilités sont tapées/)
+  assert.equal(controleLoi(avec(partiel, { 'c-p-3': 'un quart' })).somme, null)
+  const juste = avec(partiel, { 'c-p-3': '0,25' })
+  assert.deepEqual(controleLoi(juste), { somme: 1, juste: true })
+  const dj = disposer(juste)
+  const tp = dj.cases.find((c) => c.id === 't-p')!
+  assert.deepEqual([tp.latex, tp.calcule, tp.inerte], ['1', true, true])
+  assert.ok(dj.formes.some((f) => f.f === 'chemin' && f.bord === '#009E73'), 'coche verte')
+  const faux = avec(partiel, { 'c-p-3': '0,15' })
+  const df = disposer(faux)
+  assert.equal(df.cases.find((c) => c.id === 't-p')!.latex, '0{,}9')
+  assert.match(df.cases.find((c) => c.id === 'etq-controle')!.latex!, /vaut \} 0\{,\}9 .*doit valoir 1/)
+  assert.equal(df.formes.some((f) => f.f === 'chemin' && f.bord === '#009E73'), false)
+  // Hauteur constante (message réservé) : le tableau ne saute pas pendant la saisie.
+  assert.equal(disposer(g).h, df.h)
+})
+test('loi de X : tourner, « + colonne » / « + ligne » gardent leur sens', () => {
+  const h = avec(pose('loi'), { 'c-x-0': '2', 'c-p-0': '1/6' })
+  const v = tournerStat(h)!
+  assert.equal(v.r.orientationLoi, 'vertical')
+  assert.equal(v.r.orientationStat, h.r.orientationStat)
+  assert.deepEqual(v.cases, h.cases)
+  assert.equal(tournerStat(v)!.r.orientationLoi, 'horizontal')
+  assert.equal(ajouterColonne(h)!.r.colonnesLoi, 5)
+  assert.equal(ajouterLigne(h)!.r.esperanceLoi, true)
+  assert.equal(ajouterLigne(ajouterLigne(h)!)!.r.varianceLoi, true)
+  assert.equal(ajouterLigne(ajouterLigne(ajouterLigne(h)!)!), null)
+  assert.equal(ajouterLigne(v)!.r.colonnesLoi, 5)
+  assert.equal(ajouterColonne(v)!.r.esperanceLoi, true)
+})
+
+test('plan de Gauss : cases a, b, |z|, arg z, forme trigonométrique ; point placé aux coordonnées TAPÉES seulement', () => {
+  const g = pose('gauss')
+  assert.deepEqual(ids(g), ['a', 'b', 'mod', 'arg', 'trig'])
+  assert.equal(disposer(g).poignees!.length, 0)
+  assert.equal(pointGauss(g), null)
+  assert.equal(pointGauss({ ...g, zRe: '3', zIm: 'deux' }), null)
+  assert.equal(pointGauss({ ...g, zRe: '6', zIm: '0' }), 'dehors')
+  const z = { ...g, zRe: '3', zIm: '−2' }
+  assert.deepEqual(pointGauss(z), { re: 3, im: -2 })
+  const d = disposer(z)
+  assert.deepEqual(ids(z), ['nz', 'a', 'b', 'mod', 'arg', 'trig'])
+  assert.equal(d.poignees!.length, 1)
+  // Le point est là où on l'a tapé : 3 unités à droite, 2 en bas de l'origine.
+  const p = d.poignees![0]
+  const U = 540 / (2 * 5 + 1.4)
+  assert.ok(Math.abs(p.x - p.cx - 3 * U) < 1e-6 && Math.abs(p.y - p.cy - 2 * U) < 1e-6)
+  // Module et argument ne sont JAMAIS calculés : aucune case imposée hors des étiquettes.
+  assert.ok(d.cases.every((c) => c.inerte || c.latex === undefined))
+  assert.ok(d.cases.every((c) => !c.calcule))
+  // Options : module (segment), argument (arc), conjugué (nom z̄).
+  const sans = disposer({ ...z, r: reglagesComplets({ ...z.r, gaussModule: false }) })
+  assert.ok(sans.formes.length < d.formes.length)
+  const conj = { ...z, r: reglagesComplets({ ...z.r, gaussConjugue: true, gaussArgument: true }) }
+  assert.ok(ids(conj).includes('nzb'))
+  assert.equal(saisieVersLatex(disposer(conj).cases.find((c) => c.id === 'nzb')!.defaut!), '\\overline{z}')
+  assert.ok(dansLeCadre(conj))
+  // Nom du point changé : les étiquettes suivent (« |w| = »).
+  assert.equal(disposer(avec(z, { nz: 'w' })).cases.find((c) => c.id === 'etq-mod')!.latex, '|w| =')
+})
+test('plan de Gauss : point glissé accroché au demi-carreau, dans les axes', () => {
+  const g = pose('gauss')
+  const U = 540 / (2 * 5 + 1.4)
+  assert.deepEqual(placerGauss(g, 2.2 * U, -1.4 * U), { zRe: '2', zIm: '1,5' })
+  assert.deepEqual(placerGauss(g, -40 * U, 40 * U), { zRe: '−5', zIm: '−5' })
+  assert.deepEqual(placerGauss(g, 0.1, 0.1), { zRe: '0', zIm: '0' })
+})
+
+test('Pascal : une case par coefficient (vides), numéros en option, ligne en évidence, forme triangle ou tableau', () => {
+  for (let N = 1; N <= 10; N++) assert.equal(ids(pose('pascal', { lignesPascal: N })).length, (N * (N + 1)) / 2)
+  const g = pose('pascal')
+  const d = disposer(g)
+  assert.ok(d.cases.filter((c) => !c.inerte).every((c) => c.defaut === undefined && c.hachuree), 'rien n’est rempli d’office')
+  assert.equal(d.cases.filter((c) => c.id.startsWith('etq-n')).length, 6)
+  assert.equal(disposer(pose('pascal', { numerosPascal: false })).cases.filter((c) => c.inerte).length, 0)
+  // Forme tableau : mêmes identifiants, numéros n et p.
+  const t = pose('pascal', { formePascal: 'tableau' })
+  assert.deepEqual(ids(t), ids(g))
+  assert.equal(disposer(t).cases.filter((c) => c.id.startsWith('etq-p')).length, 6)
+  // Option décochée d'office : lignes 0 et 1 remplies de 1.
+  const rem = disposer(pose('pascal', { rempliesPascal: true }))
+  assert.deepEqual(['k0-0', 'k1-0', 'k1-1', 'k2-0'].map((id) => rem.cases.find((c) => c.id === id)!.defaut), ['1', '1', '1', undefined])
+  // Ligne en évidence : un cadre orangé de plus ; aucune → 0 → … → 5 → aucune.
+  const cadre = (x: Gabarit) => disposer(x).formes.filter((f) => f.f === 'rect' && f.bord === '#b65c1f').length
+  assert.equal(cadre(g), 0)
+  let e = g
+  const vus: number[] = []
+  for (let i = 0; i < 7; i++) {
+    e = evidenceSuivante(e)!
+    vus.push(e.r.evidencePascal)
+  }
+  assert.deepEqual(vus, [0, 1, 2, 3, 4, 5, -1])
+  assert.equal(cadre(pose('pascal', { evidencePascal: 3 })), 1)
+  assert.ok(dansLeCadre(pose('pascal', { lignesPascal: 10, evidencePascal: 9 })))
+  assert.equal(ajouterLigne(g)!.r.lignesPascal, 7)
+  assert.equal(peutAjouterLigne(pose('pascal', { lignesPascal: 10 })), false)
+  assert.equal(ajouterColonne(g), null)
+})
+
+test('tableau libre : n × m cases vierges (1 à 12), en-têtes en option (non hachurés), + colonne / + ligne', () => {
+  const g = pose('libre')
+  assert.equal(ids(g).length, 12)
+  const d = disposer(g)
+  assert.deepEqual(d.cases.filter((c) => !c.hachuree).map((c) => c.id), ['c0-0', 'c0-1', 'c0-2', 'c0-3'])
+  const deux = disposer(pose('libre', { enteteColonneLibre: true }))
+  assert.equal(deux.cases.filter((c) => !c.hachuree).length, 4 + 2)
+  assert.equal(disposer(pose('libre', { enteteLigneLibre: false })).cases.filter((c) => !c.hachuree).length, 0)
+  assert.equal(ids(pose('libre', { lignesLibre: 12, colonnesLibre: 12 })).length, 144)
+  assert.equal(ids(pose('libre', { lignesLibre: 1, colonnesLibre: 1 })).length, 1)
+  assert.equal(ajouterColonne(g)!.r.colonnesLibre, 5)
+  assert.equal(ajouterLigne(g)!.r.lignesLibre, 4)
+  assert.equal(peutAjouterColonne(pose('libre', { colonnesLibre: 12 })), false)
+  assert.equal(peutAjouterLigne(pose('libre', { lignesLibre: 12 })), false)
+})
+
+test('lot 1 — saisie libre : lettres grecques, °, √, ², ·, z̄, fonctions droites ; majuscules jamais lues en minuscules', () => {
+  assert.equal(saisieVersLatex('40°'), '40^{\\circ}')
+  assert.equal(saisieVersLatex('z̄'), '\\overline{z}')
+  assert.equal(saisieVersLatex('alpha'), '\\alpha')
+  assert.equal(saisieVersLatex('E(X)'), 'E(X)')
+  assert.equal(saisieVersLatex('P(A)'), 'P(A)')
+  assert.equal(saisieVersLatex('arg z'), '\\arg \\ z')
+  assert.equal(saisieVersLatex('√13(cos 33,7° + i sin 33,7°)'), '\\sqrt{13}(\\cos \\ 33{,}7^{\\circ}\\ +\\ i\\ \\sin \\ 33{,}7^{\\circ})')
+  assert.equal(saisieVersLatex('β = 35°'), '\\beta \\ =\\ 35^{\\circ}')
+  // Inchangés : expressions, fractions, signes, texte.
+  assert.deepEqual(['x+3', '1/2', '0,25', 'convexe', 'Total'].map(saisieVersLatex), ['x + 3', '\\frac{1}{2}', '0{,}25', '\\text{convexe}', '\\text{Total}'])
+})
+
+test('lot 1 — nouveaux gabarits posés : dans la page (sous la petite barre), échelle ≤ 1', () => {
+  for (const t of ['horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre'] as const)
+    for (const r of [{}, { degreHorner: 6, formeTriangle: 'rectangle' as const, esperanceLoi: true, varianceLoi: true, controleLoi: true, lignesPascal: 10, lignesLibre: 12, colonnesLibre: 12 }]) {
+      const g = pose(t, r)
+      const d = disposer(g)
+      assert.ok(g.k <= 1 && g.x >= 0 && g.x + d.w * g.k <= 1280 + 1 && g.y >= 96 && g.y + d.h * g.k <= 720, `${t} ${JSON.stringify(r)} : ${g.x},${g.y} k ${g.k} (${d.w} × ${d.h})`)
+    }
 })
 console.log(`\n${n} tests réussis.`)

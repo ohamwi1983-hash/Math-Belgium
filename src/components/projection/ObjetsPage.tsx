@@ -6,7 +6,18 @@ import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import {
+  aideAjoutLoi,
   aideAjoutStat,
+  angleTriangleSuivant,
+  AVEC_COLONNE,
+  AVEC_LIGNE,
+  evidenceSuivante,
+  formeTriangleSuivante,
+  FORMES_TRIANGLE,
+  GROUPES_MENU,
+  placerGauss,
+  pointGauss,
+  typeConnu,
   ajouterColonne,
   ajouterLigne,
   angleAccroche,
@@ -47,7 +58,6 @@ import {
   saisieVersLatex,
   texteCase,
   texteNombre,
-  TYPES_GABARITS,
 } from '../../lib/projection/gabarits'
 import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
@@ -81,7 +91,8 @@ type P = [number, number]
 const nouvelId = (id: string) => `${id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 const borne = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 const zoomDe = (t: Transfo) => Math.sqrt(t.zx * t.zy)
-const estObjet = (e: ElementAnnotation): e is Gabarit | Morceau => e.genre === 'gabarit' || e.genre === 'morceau'
+// Un gabarit d'un type inconnu (séance abîmée, version plus récente) est ignoré : jamais une erreur.
+const estObjet = (e: ElementAnnotation): e is Gabarit | Morceau => (e.genre === 'gabarit' && typeConnu(e.type)) || e.genre === 'morceau'
 
 /** Demande de sélection d'un objet qui vient d'être posé (menu Gabarit, Coller) : écoutée par le calque de la page. */
 export function selectionnerObjet(id: string) {
@@ -321,12 +332,32 @@ type Touche = { t: string; latex?: string; sym?: SymboleVariation; action?: 'ins
 const TOUCHES_VARIATIONS: Touche[] = SYMBOLES_VARIATION.map((x): Touche => ({ t: x.texte, sym: x.s, action: 'remplace', signe: true, nom: x.nom }))
 const TOUCHE_PI: Touche = { t: ' P.I.', latex: '\\text{P.I.}', nom: 'point d’inflexion (P.I.)' }
 
+/** Rangée ajoutée au petit clavier du triangle annoté, du plan de Gauss, de la loi de X et du tableau libre (lot 1 du
+ * 11/12/2026) : degré, racine, π, i, carré, α β γ, cos, sin — tout s'AJOUTE à ce qui est tapé (`saisieVersLatex` les lit). */
+const TOUCHES_MATHS: Touche[] = [
+  { t: '°', nom: 'degré' },
+  { t: '√', latex: '\\sqrt{\\phantom{x}}', nom: 'racine carrée' },
+  { t: 'π', latex: '\\pi', nom: 'pi' },
+  { t: 'i', latex: 'i', nom: 'i (nombre imaginaire)' },
+  { t: '²', latex: '\\square^2', nom: 'au carré' },
+  { t: 'α', latex: '\\alpha', nom: 'alpha' },
+  { t: 'β', latex: '\\beta', nom: 'bêta' },
+  { t: 'γ', latex: '\\gamma', nom: 'gamma' },
+  { t: 'cos ', latex: '\\cos', nom: 'cosinus' },
+  { t: 'sin ', latex: '\\sin', nom: 'sinus' },
+]
+/** Rangée ajoutée au petit clavier selon le gabarit (null = trois rangées). */
+export type RangeeClavier = 'variations' | 'maths' | null
+export const rangeeClavier = (t: TypeGabarit | undefined): RangeeClavier => (t === 'variations' ? 'variations' : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' ? 'maths' : null)
+
 /** Clavier du tableau de variations : quatre rangées seulement (il tient encore sous un tableau, même en 870 × 400) —
  * « P.I. » et un « OK » d'une seule case au bout de la troisième rangée, les dix symboles dans la quatrième. */
-const touchesDe = (variations: boolean): Touche[] =>
-  variations
+const touchesDe = (rangee: RangeeClavier): Touche[] =>
+  rangee === 'variations'
     ? [...TOUCHES.filter((k) => k.action !== 'ok'), TOUCHE_PI, ...TOUCHES.filter((k) => k.action === 'ok').map((k) => ({ ...k, t: 'OK', large: false })), ...TOUCHES_VARIATIONS]
-    : TOUCHES
+    : rangee === 'maths'
+      ? [...TOUCHES, ...TOUCHES_MATHS]
+      : TOUCHES
 
 const TOUCHES: Touche[] = [
   // Trois rangées de dix (clavier bas : il tient sous un tableau de signes posé en haut de la page).
@@ -370,10 +401,10 @@ function ClavierCase({
   cible,
   pos,
   deplacer,
-  variations = false,
+  rangee = null,
 }: {
-  /** Tableau de variations : rangées ajoutées (∪, ∩, flèches courbées et en S, P.I.). */
-  variations?: boolean
+  /** Rangée ajoutée : tableau de variations (∪, ∩, flèches courbées et en S, P.I.) ou « maths » (°, √, π, i, α…). */
+  rangee?: RangeeClavier
   /** Poignée : glisser le clavier ailleurs (il couvre une case qu'on veut voir). */
   deplacer: (e: React.PointerEvent) => void
   c: CaseGabarit
@@ -476,7 +507,7 @@ function ClavierCase({
         </span>
       </div>
       <div className="clavier-touches">
-        {touchesDe(variations).map((k, i) => (
+        {touchesDe(rangee).map((k, i) => (
           <button
             key={i}
             type="button"
@@ -835,6 +866,75 @@ function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g:
 }
 
 /**
+ * Plan de Gauss (lot 1 du 11/12/2026) : placer le point z à des coordonnées TAPÉES (un placement, jamais un calcul), axes de
+ * −n à n, module / argument / conjugué montrés. Saisie jamais bloquée (seul `normaliserSigneMoins`), message si illisible.
+ */
+function EditeurGauss({ g, modifier, engager, pos, cible }: { g: Gabarit; modifier: (g: Gabarit) => void; engager: () => void; pos: P; cible: number }) {
+  const z = pointGauss(g)
+  const tape = !!(g.zRe ?? '').trim() || !!(g.zIm ?? '').trim()
+  const maj = (n: Gabarit) => {
+    engager()
+    modifier(n)
+    engager()
+  }
+  const regler = (p: Partial<ReglagesGabarit>) => {
+    maj({ ...g, r: reglagesComplets({ ...g.r, ...p }) })
+    const actuels = lireReglages()
+    retenirReglages(actuels.type, { ...actuels.r, ...p })
+  }
+  const coche = (k: 'gaussModule' | 'gaussArgument' | 'gaussConjugue', nom: string) => (
+    <label key={k} className="cercle-coche">
+      <input type="checkbox" checked={g.r[k]} onChange={(e) => regler({ [k]: e.target.checked })} />
+      {nom}
+    </label>
+  )
+  return (
+    <div
+      className="droite-editeur cercle-editeur gauss-editeur projection-interactif"
+      data-objet=""
+      role="group"
+      aria-label="Plan de Gauss : placer le point"
+      style={{ left: pos[0], top: pos[1], width: 8.6 * cible, ['--cible' as string]: `${cible}px` }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <span className="droite-titre">Placer le point</span>
+      <div className="droite-rangee">
+        <span className="cercle-libelle">Re</span>
+        <ChampLibre valeur={g.zRe ?? ''} changer={(v) => modifier({ ...g, zRe: v })} nom="Partie réelle du point (abscisse)" valider={engager} />
+        <span className="cercle-libelle">Im</span>
+        <ChampLibre valeur={g.zIm ?? ''} changer={(v) => modifier({ ...g, zIm: v })} nom="Partie imaginaire du point (ordonnée)" valider={engager} />
+      </div>
+      {tape && z === null && (
+        <p className="droite-erreur" role="alert">
+          Écrivez deux nombres (exemple : 3 et −2) : le point se place dès qu’ils sont lisibles.
+        </p>
+      )}
+      {z === 'dehors' && (
+        <p className="droite-erreur" role="alert">
+          Le point sort des axes (de −{g.r.gaussMax} à {g.r.gaussMax}) : agrandissez les axes.
+        </p>
+      )}
+      <div className="droite-rangee">
+        <span className="droite-titre">Axes de −{g.r.gaussMax} à {g.r.gaussMax}</span>
+        <button type="button" className="droite-bouton" aria-label="Axes plus courts" disabled={g.r.gaussMax <= 2} onClick={() => regler({ gaussMax: g.r.gaussMax - 1 })}>
+          −
+        </button>
+        <button type="button" className="droite-bouton" aria-label="Axes plus longs" disabled={g.r.gaussMax >= 10} onClick={() => regler({ gaussMax: g.r.gaussMax + 1 })}>
+          +
+        </button>
+      </div>
+      <div className="cercle-lignes" role="group" aria-label="Ce que montre le plan">
+        {coche('gaussModule', 'module')}
+        {coche('gaussArgument', 'argument')}
+        {coche('gaussConjugue', 'conjugué z̄')}
+      </div>
+      <p className="gabarit-aide">Le point se glisse aussi (au demi-carreau). Module et argument : jamais calculés.</p>
+    </div>
+  )
+}
+
+/**
  * Calque des objets posés sur la page blanche affichée (gabarits, morceaux collés), SOUS les courbes, le surligneur et
 
  * le stylo (on écrit par-dessus) : le canvas du stylo, quand un outil est pris, reçoit les appuis à sa place.
@@ -866,6 +966,8 @@ export function CalqueObjets({
   // Tableau à double entrée : menu « Totaux » ; boîte à moustaches : éditeur de l'axe (sous la boîte).
   const [menuTotaux, setMenuTotaux] = useState(false)
   const [editeurAxe, setEditeurAxe] = useState(false)
+  // Plan de Gauss : éditeur « Placer le point » (ouvert d'office tant que le point n'est pas placé).
+  const [editeurGauss, setEditeurGauss] = useState(false)
   // Radians : seulement pour un chapitre de 5e / 6e (jamais en 4e).
   const radiansPermis = projection.chapter.levelSlug !== '4e'
   const t = transfoPage(blanche)
@@ -895,6 +997,7 @@ export function CalqueObjets({
       setMenuTotaux(false)
       setEditeurAxe(false)
       const el = lire(id)
+      setEditeurGauss(!!el && el.genre === 'gabarit' && el.type === 'gauss' && !(el.zRe ?? '').trim() && !(el.zIm ?? '').trim())
       avant.current = el ? (JSON.parse(JSON.stringify(el)) as ElementAnnotation) : null
     },
     [engager, lire],
@@ -978,6 +1081,28 @@ export function CalqueObjets({
           if (!cur || cur.genre !== 'gabarit') return
           const texte = texteAngle(deg, cur.unite ?? 'deg')
           if (texte !== cur.angle) modifier({ ...cur, angle: texte })
+        },
+        () => engager(),
+      )
+      return
+    }
+    // Plan de Gauss : glisser le point z (accroché au demi-carreau) — un placement, jamais un calcul.
+    if (o.genre === 'gabarit' && o.type === 'gauss' && idPoignee) {
+      if (sel !== o.id) choisir(o.id)
+      else engager()
+      setCaseActive(null)
+      const g0 = { ...o, r: reglagesComplets(o.r), cases: o.cases ?? {} }
+      const p0 = disposer(g0).poignees?.find((x) => x.id === idPoignee)
+      if (!p0) return
+      const kz = o.k * z
+      suivrePointeur(
+        e,
+        (ev) => {
+          const p = versDiapo(ev.clientX, ev.clientY)
+          const cur = lire(o.id)
+          if (!cur || cur.genre !== 'gabarit') return
+          const n = placerGauss(g0, (p[0] - sx) / kz - p0.cx, (p[1] - sy) / kz - p0.cy)
+          if (n.zRe !== cur.zRe || n.zIm !== cur.zIm) modifier({ ...cur, ...n })
         },
         () => engager(),
       )
@@ -1096,8 +1221,8 @@ export function CalqueObjets({
     // Clavier : sous l'objet s'il y a la place, sinon dessus, à droite, à gauche ; à défaut, le coin qui ne cache pas
     // la case touchée (et le moins possible de l'objet). Toujours dans la diapo.
     const wc = 10 * cible + 9 * 5 + 20
-    // Tableau de variations : une rangée de plus (les dix symboles).
-    const rangees = g?.type === 'variations' ? 4 : 3
+    // Tableau de variations (les dix symboles), triangle, Gauss, loi de X, tableau libre (°, √, π…) : une rangée de plus.
+    const rangees = rangeeClavier(g?.type) ? 4 : 3
     const hc = rangees * cible + (rangees - 1) * 5 + 20 + cible * 1.05 + 30
     const ob: [number, number, number, number] = [sx, sy, w * kz, h * kz]
     const cc: [number, number, number, number] | null = c ? [sx + c.x * kz, sy + c.y * kz, c.w * kz, c.h * kz] : null
@@ -1120,6 +1245,27 @@ export function CalqueObjets({
     const cout = (p: P) => (cc ? recouvre(p, cc) : 0) * 1e6 + boitesCases.reduce((n, b) => n + recouvre(p, b), 0) * 100 + recouvre(p, ob)
     const pc: P = essais.find((p) => recouvre(p, ob) === 0) ?? [...essais].sort((p, q) => cout(p) - cout(q))[0]
     const ordre = d ? d.cases.filter((x) => !x.inerte).map((x) => x.id) : []
+    /** Panneau posé à côté de l'objet (plan de Gauss) : à droite, à gauche, dessous ou dessus s'il y a la place, sinon là
+     * où il cache le moins de cases à remplir (jamais sous la petite barre de l'écran blanc ni sous la barre du bas). */
+    const placePanneau = (wp: number, hp: number): P => {
+      const dans = (p: P): P => [borne(p[0], 4, Math.max(4, 1276 - wp)), borne(p[1], Math.min(haut, Math.max(4, bas - hp)), Math.max(4, bas - hp))]
+      const recouvreP = (p: P, b: [number, number, number, number]) => Math.max(0, Math.min(p[0] + wp, b[0] + b[2]) - Math.max(p[0], b[0])) * Math.max(0, Math.min(p[1] + hp, b[1] + b[3]) - Math.max(p[1], b[1]))
+      const essaisP: P[] = (
+        [
+          [sx + w * kz + 24, sy],
+          [sx - 24 - wp, sy],
+          [sx, sy + h * kz + marge + 10],
+          [sx, sy - hp - 20],
+          [1276 - wp, bas - hp],
+          [1276 - wp, haut],
+          [4, bas - hp],
+        ] as P[]
+      ).map(dans)
+      const libre = essaisP.find((p) => recouvreP(p, ob) === 0)
+      if (libre) return libre
+      const coutP = (p: P) => boitesCases.reduce((n, b) => n + recouvreP(p, b), 0) * 100 + recouvreP(p, ob)
+      return [...essaisP].sort((p, q) => coutP(p) - coutP(q))[0]
+    }
     const changer = (n: Gabarit) => {
       engager()
       modifier(n)
@@ -1246,12 +1392,12 @@ export function CalqueObjets({
               </button>
             </>
           )}
-          {g && g.type === 'statistique' && (
+          {g && (g.type === 'statistique' || g.type === 'loi') && (
             <button
               type="button"
               className="objet-bouton objet-tourner"
-              aria-label={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].detail} (${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].nom.toLowerCase()})`}
-              title={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical'].detail} — les cases tapées suivent (Ctrl+Z pour revenir)`}
+              aria-label={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[orientation(g) === 'vertical' ? 'horizontal' : 'vertical'].detail} (${NOMS_ORIENTATION_STAT[orientation(g) === 'vertical' ? 'horizontal' : 'vertical'].nom.toLowerCase()})`}
+              title={`Tourner le tableau : ${NOMS_ORIENTATION_STAT[orientation(g) === 'vertical' ? 'horizontal' : 'vertical'].detail} — les cases tapées suivent (Ctrl+Z pour revenir)`}
               onClick={() => {
                 const n = tournerStat(g)
                 if (!n) return
@@ -1275,11 +1421,56 @@ export function CalqueObjets({
               + ligne f″
             </button>
           )}
-          {g && (g.type === 'signes' || g.type === 'variations' || g.type === 'statistique' || g.type === 'valeurs' || de) && (
+          {g && g.type === 'loi' && (
+            <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.controleLoi} title="Seule exception au « rien n’est calculé » : la somme des probabilités, en gris, dès qu’elles sont toutes tapées" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, controleLoi: !g.r.controleLoi }) })}>
+              Contrôle Σ P = 1
+            </button>
+          )}
+          {g && g.type === 'triangle' && (
+            <>
+              <button type="button" className="objet-bouton" title="Changer la forme du triangle (les cases tapées restent)" onClick={() => changer(formeTriangleSuivante(g)!)}>
+                Forme : {FORMES_TRIANGLE.find((f) => f.v === g.r.formeTriangle)?.nom}
+              </button>
+              {g.r.formeTriangle === 'rectangle' && (
+                <button type="button" className="objet-bouton" title="Angle auquel se rapportent « côté opposé » et « côté adjacent »" onClick={() => changer(angleTriangleSuivant(g)!)}>
+                  Opposé / adjacent : {g.r.angleTriangle === 'aucun' ? 'aucun' : `angle ${nomLisibleCase(g, g.r.angleTriangle)}`}
+                </button>
+              )}
+            </>
+          )}
+          {g && g.type === 'gauss' && (
             <button
               type="button"
               className="objet-bouton"
-              title={g.type === 'statistique' ? aideAjoutStat(g, 'colonne') : undefined}
+              aria-expanded={editeurGauss}
+              onClick={() => {
+                setCaseActive(null)
+                setEditeurGauss((x) => !x)
+              }}
+            >
+              Placer le point
+            </button>
+          )}
+          {g && g.type === 'pascal' && (
+            <button type="button" className="objet-bouton" title="Mettre une ligne en évidence (toucher encore pour la suivante)" onClick={() => changer(evidenceSuivante(g)!)}>
+              Ligne en évidence : {g.r.evidencePascal < 0 ? 'aucune' : `n = ${g.r.evidencePascal}`}
+            </button>
+          )}
+          {g && g.type === 'libre' && (
+            <>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.enteteLigneLibre} title="Première ligne d’en-tête (fond léger)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, enteteLigneLibre: !g.r.enteteLigneLibre }) })}>
+                En-tête en haut
+              </button>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.enteteColonneLibre} title="Première colonne d’en-tête (fond léger)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, enteteColonneLibre: !g.r.enteteColonneLibre }) })}>
+                En-tête à gauche
+              </button>
+            </>
+          )}
+          {g && AVEC_COLONNE.includes(g.type) && (
+            <button
+              type="button"
+              className="objet-bouton"
+              title={g.type === 'statistique' ? aideAjoutStat(g, 'colonne') : g.type === 'loi' ? aideAjoutLoi(g, 'colonne') : g.type === 'horner' ? 'Un degré de plus (une colonne de coefficients)' : undefined}
               disabled={!peutAjouterColonne(g)}
               onClick={() => {
                 const n = ajouterColonne(g)
@@ -1292,11 +1483,11 @@ export function CalqueObjets({
               + colonne
             </button>
           )}
-          {g && (g.type === 'signes' || g.type === 'valeurs' || g.type === 'variations' || g.type === 'statistique' || de) && (
+          {g && AVEC_LIGNE.includes(g.type) && (
             <button
               type="button"
               className="objet-bouton"
-              title={g.type === 'statistique' ? aideAjoutStat(g, 'ligne') : undefined}
+              title={g.type === 'statistique' ? aideAjoutStat(g, 'ligne') : g.type === 'loi' ? aideAjoutLoi(g, 'ligne') : undefined}
               disabled={!peutAjouterLigne(g)}
               onClick={() => {
                 const n = ajouterLigne(g)
@@ -1336,7 +1527,7 @@ export function CalqueObjets({
               setCaseActive(null)
             }}
             focus={focusClavier}
-            variations={g.type === 'variations'}
+            rangee={rangeeClavier(g.type)}
             cible={cible}
             pos={[borne(pc[0] + decalage[0], 4, 1276 - wc), borne(pc[1] + decalage[1], 4, 716 - hc)]}
             deplacer={(e) => {
@@ -1396,6 +1587,16 @@ export function CalqueObjets({
             <Pictogramme nom="fermer" taille={Math.round(cible * 0.36)} />
           </button>
         ))}
+        {g && g.type === 'gauss' && editeurGauss && !c && (
+          <EditeurGauss
+            key={o.id}
+            g={o as Gabarit}
+            modifier={(n) => modifier(n)}
+            engager={engager}
+            cible={cible}
+            pos={placePanneau(8.6 * cible, 6.4 * cible)}
+          />
+        )}
         {g && g.type === 'moustaches' && editeurAxe && (
           <EditeurAxe key={o.id} g={o as Gabarit} modifier={changer} cible={cible} pos={[borne(sx, 4, 700), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 2 * cible - 40))]} />
         )}
@@ -1414,6 +1615,14 @@ export function CalqueObjets({
       </>
     )
   }
+}
+
+/** Disposition d'un tableau qui se tourne (statistique, loi de X). */
+const orientation = (g: Gabarit): OrientationStat => (g.type === 'loi' ? g.r.orientationLoi : g.r.orientationStat)
+/** Nom d'un sommet du triangle tel qu'il est tapé (« B » par défaut). */
+const nomLisibleCase = (g: Gabarit, id: string) => {
+  const t = texteCase(g, { id, defaut: id }).trim()
+  return t || id
 }
 
 // ---------- menu « Gabarit ▾ » de la petite barre de l'écran blanc ----------
@@ -1501,6 +1710,57 @@ function MiniGabarit({ type }: { type: TypeGabarit }) {
         <circle cx="33" cy="21" r="13" />
         <path d="M14 21 H52 M33 3 V39" />
         <path d="M33 21 L22 14" stroke="#1d52a8" />
+      </>
+    ),
+    horner: (
+      <>
+        <path d="M16 6 V38 M6 28 H62" />
+        <path d="M22 11h6M34 11h6M46 11h6M34 22h6M46 22h6M22 34h6M34 34h6" strokeDasharray="2 2" />
+        <rect x="45" y="30" width="13" height="8" stroke="#b65c1f" />
+      </>
+    ),
+    triangle: (
+      <>
+        <path d="M30 6 L8 36 L58 36 Z" />
+        <path d="M14 36 A 7 7 0 0 0 12 31" stroke="#b65c1f" />
+      </>
+    ),
+    loi: (
+      <>
+        <rect x="4" y="11" width="58" height="20" />
+        <line x1="4" y1="21" x2="62" y2="21" />
+        <line x1="18" y1="11" x2="18" y2="31" />
+        <line x1="29" y1="11" x2="29" y2="31" />
+        <line x1="40" y1="11" x2="40" y2="31" />
+        <line x1="51" y1="11" x2="51" y2="31" />
+        <path d="M53.5 14.5 h6 l-3 3 3 3 h-6" />
+      </>
+    ),
+    gauss: (
+      <>
+        <path d="M6 24 H60 M24 4 V40" />
+        <path d="M24 24 L44 11" stroke="#1d52a8" />
+        <path d="M44 11 V24 M44 11 H24" strokeDasharray="2 2" />
+      </>
+    ),
+    pascal: (
+      <>
+        <rect x="28" y="4" width="10" height="7" />
+        <rect x="22" y="13" width="10" height="7" />
+        <rect x="34" y="13" width="10" height="7" />
+        <rect x="16" y="22" width="10" height="7" stroke="#b65c1f" />
+        <rect x="28" y="22" width="10" height="7" stroke="#b65c1f" />
+        <rect x="40" y="22" width="10" height="7" stroke="#b65c1f" />
+        <rect x="10" y="31" width="10" height="7" />
+        <rect x="22" y="31" width="10" height="7" />
+        <rect x="34" y="31" width="10" height="7" />
+        <rect x="46" y="31" width="10" height="7" />
+      </>
+    ),
+    libre: (
+      <>
+        <rect x="6" y="7" width="54" height="28" />
+        <path d="M24 7v28M42 7v28M6 16.3h54M6 25.6h54" />
       </>
     ),
   }[type]
@@ -1649,10 +1909,120 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
           <p className="gabarit-aide">Angle, cosinus, sinus, tangente, cotangente : réglables ensuite à côté du cercle.</p>
         </>
       )
+    case 'horner':
+      return (
+        <>
+          <Pas nom="Degré du polynôme" valeur={r.degreHorner} min={1} max={6} changer={(v) => changer({ degreHorner: v })} />
+          <p className="gabarit-aide">Coefficients, racine essayée, produits, sommes ; le reste est encadré. Rien n’est calculé.</p>
+        </>
+      )
+    case 'triangle':
+      return (
+        <>
+          <Segments nom="Forme" valeur={r.formeTriangle} choix={FORMES_TRIANGLE.map((f) => ({ v: f.v, nom: f.nom }))} changer={(v) => changer({ formeTriangle: v })} />
+          {r.formeTriangle === 'rectangle' && (
+            <Segments
+              nom="Opposé / adjacent par rapport à"
+              valeur={r.angleTriangle}
+              choix={[
+                { v: 'B', nom: 'angle B' },
+                { v: 'C', nom: 'angle C' },
+                { v: 'aucun', nom: 'aucun' },
+              ]}
+              changer={(v) => changer({ angleTriangle: v })}
+            />
+          )}
+          <p className="gabarit-aide">Un schéma, pas à l’échelle. Sommets, côtés et angles sont des cases : leurs noms se changent.</p>
+        </>
+      )
+    case 'loi':
+      return (
+        <>
+          <Segments
+            nom="Disposition"
+            valeur={r.orientationLoi}
+            choix={(['horizontal', 'vertical'] as OrientationStat[]).map((v) => ({ v, nom: NOMS_ORIENTATION_STAT[v].nom, aide: `${NOMS_ORIENTATION_STAT[v].nom} : ${NOMS_ORIENTATION_STAT[v].detail}` }))}
+            changer={(v) => changer({ orientationLoi: v })}
+          />
+          <Pas nom={r.orientationLoi === 'vertical' ? 'Lignes (valeurs)' : 'Valeurs xᵢ'} valeur={r.colonnesLoi} min={2} max={10} changer={(v) => changer({ colonnesLoi: v })} />
+          <div className="gabarit-lignes" role="group" aria-label="Lignes du tableau">
+            <label className="gabarit-coche">
+              <input type="checkbox" checked={r.esperanceLoi} onChange={(e) => changer({ esperanceLoi: e.target.checked })} />
+              xᵢ · P(X = xᵢ) (espérance)
+            </label>
+            <label className="gabarit-coche">
+              <input type="checkbox" checked={r.varianceLoi} onChange={(e) => changer({ varianceLoi: e.target.checked })} />
+              xᵢ² · P(X = xᵢ) (variance)
+            </label>
+            <label className="gabarit-coche">
+              <input type="checkbox" checked={r.sommeLoi} onChange={(e) => changer({ sommeLoi: e.target.checked })} />
+              {r.orientationLoi === 'vertical' ? 'Ligne Σ' : 'Colonne Σ'}
+            </label>
+            <label className="gabarit-coche">
+              <input type="checkbox" checked={r.controleLoi} onChange={(e) => changer({ controleLoi: e.target.checked })} />
+              Contrôle Σ P = 1 (calculé)
+            </label>
+          </div>
+        </>
+      )
+    case 'gauss':
+      return (
+        <>
+          <Pas nom="Axes de −n à n" valeur={r.gaussMax} min={2} max={10} changer={(v) => changer({ gaussMax: v })} texte={`n = ${r.gaussMax}`} />
+          <Interrupteur nom="Module (segment depuis O)" actif={r.gaussModule} changer={(v) => changer({ gaussModule: v })} />
+          <Interrupteur nom="Argument (arc)" actif={r.gaussArgument} changer={(v) => changer({ gaussArgument: v })} />
+          <Interrupteur nom="Conjugué z̄" actif={r.gaussConjugue} changer={(v) => changer({ gaussConjugue: v })} />
+          <p className="gabarit-aide">Le point se place aux coordonnées tapées (ou se glisse). Module et argument ne sont jamais calculés.</p>
+        </>
+      )
+    case 'pascal':
+      return (
+        <>
+          <Segments
+            nom="Forme"
+            valeur={r.formePascal}
+            choix={[
+              { v: 'triangle', nom: 'Triangle' },
+              { v: 'tableau', nom: 'Tableau (n, p)' },
+            ]}
+            changer={(v) => changer({ formePascal: v })}
+          />
+          <Pas nom="Lignes" valeur={r.lignesPascal} min={1} max={10} changer={(v) => changer({ lignesPascal: v })} texte={`${r.lignesPascal} (n = 0 à ${r.lignesPascal - 1})`} />
+          <Interrupteur nom={r.formePascal === 'tableau' ? 'Numéros n et p' : 'Numéros n = 0…'} actif={r.numerosPascal} changer={(v) => changer({ numerosPascal: v })} />
+          <Pas nom="Ligne en évidence" valeur={r.evidencePascal} min={-1} max={r.lignesPascal - 1} changer={(v) => changer({ evidencePascal: v })} texte={r.evidencePascal < 0 ? 'aucune' : `n = ${r.evidencePascal}`} />
+          <Interrupteur nom="Lignes 0 et 1 remplies de 1" actif={r.rempliesPascal} changer={(v) => changer({ rempliesPascal: v })} />
+        </>
+      )
+    case 'libre':
+      return (
+        <>
+          <Pas nom="Lignes" valeur={r.lignesLibre} min={1} max={12} changer={(v) => changer({ lignesLibre: v })} />
+          <Pas nom="Colonnes" valeur={r.colonnesLibre} min={1} max={12} changer={(v) => changer({ colonnesLibre: v })} />
+          <Interrupteur nom="Première ligne d’en-tête" actif={r.enteteLigneLibre} changer={(v) => changer({ enteteLigneLibre: v })} />
+          <Interrupteur nom="Première colonne d’en-tête" actif={r.enteteColonneLibre} changer={(v) => changer({ enteteColonneLibre: v })} />
+        </>
+      )
   }
 }
 
-/** Menu « Gabarit ▾ » : sept gabarits (petit aperçu), à droite la taille avant de poser, puis « Poser sur la page ». */
+/** Choix exclusifs en pastilles (« Disposition », « Forme »…). */
+function Segments<T extends string>({ nom, valeur, choix, changer }: { nom: string; valeur: T; choix: { v: T; nom: string; aide?: string }[]; changer: (v: T) => void }) {
+  return (
+    <div className="gabarit-segments" role="radiogroup" aria-label={nom}>
+      <span>{nom}</span>
+      <span className="gabarit-segments-ctl">
+        {choix.map((x) => (
+          <button key={x.v} type="button" role="radio" aria-checked={valeur === x.v} aria-label={x.aide} onClick={() => changer(x.v)}>
+            {x.nom}
+          </button>
+        ))}
+      </span>
+    </div>
+  )
+}
+
+/** Menu « Gabarit ▾ » : les gabarits rangés par groupes (titre, deux colonnes, petit aperçu), à droite la taille avant de
+ * poser, puis « Poser sur la page ». */
 export function MenuGabarit({ projection, annotations, page, setOutils, id }: { projection: Projection; annotations: MagasinAnnotations; page: PageBlanche; setOutils: SetOutils; id: string }) {
   const [choix, setChoix] = useState(() => lireReglages())
   const [nouveaux] = useState(() => new Set(NOUVEAUX_GABARITS.filter((t) => estNouveau(`gabarit:${t}`))))
@@ -1691,26 +2061,33 @@ export function MenuGabarit({ projection, annotations, page, setOutils, id }: { 
   return (
     <div ref={ref} id={id} className="menu-gabarit projection-interactif" role="dialog" aria-label="Poser un gabarit sur la page" onClick={(e) => e.stopPropagation()}>
       <div className="gabarit-liste" role="radiogroup" aria-label="Gabarit">
-        {TYPES_GABARITS.map((type) => (
-          <span key={type} className="gabarit-item-place">
-            {type === NOUVEAUX_GABARITS[0] && <span className="gabarit-trait" role="separator" aria-hidden="true" />}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={choix.type === type}
-              className="gabarit-item"
-              onClick={() =>
-                setChoix((c) => {
-                  retenirReglages(type, c.r)
-                  return { type, r: c.r }
-                })
-              }
-            >
-              <MiniGabarit type={type} />
-              <span className="gabarit-item-nom">{NOMS_GABARITS[type]}</span>
-              {NOUVEAUX_GABARITS.includes(type) && nouveaux.has(type) && <span className="pastille-nouveau">nouveau</span>}
-            </button>
-          </span>
+        {GROUPES_MENU.map((groupe) => (
+          <div key={groupe.nom} className="gabarit-groupe" role="group" aria-label={groupe.nom}>
+            <p className="gabarit-groupe-titre" aria-hidden="true">
+              {groupe.nom}
+            </p>
+            <div className="gabarit-groupe-items">
+              {groupe.types.map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  role="radio"
+                  aria-checked={choix.type === type}
+                  className="gabarit-item"
+                  onClick={() =>
+                    setChoix((c) => {
+                      retenirReglages(type, c.r)
+                      return { type, r: c.r }
+                    })
+                  }
+                >
+                  <MiniGabarit type={type} />
+                  <span className="gabarit-item-nom">{NOMS_GABARITS[type]}</span>
+                  {NOUVEAUX_GABARITS.includes(type) && nouveaux.has(type) && <span className="pastille-nouveau">nouveau</span>}
+                </button>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
       <div className="gabarit-reglages">
@@ -1750,7 +2127,7 @@ export function BoutonsGabaritColler({ projection, annotations, page, outils, se
         aria-haspopup="dialog"
         aria-expanded={!!outils.menuGabarit}
         aria-controls={idMenu}
-        title="Poser un gabarit : tableau de signes, de variations, arbre, Venn, droite graduée, tableau statistique, de valeurs, boîte à moustaches, tableau à double entrée, cercle trigonométrique"
+        title="Poser un gabarit : tableaux de signes, de variations, de valeurs, grille de Horner, tableau statistique, boîte à moustaches, double entrée, loi de X, arbre, Venn, triangle de Pascal, droite graduée, triangle, cercle trigonométrique, plan de Gauss, tableau libre"
         onClick={() => setOutils((o) => ({ ...o, menuGabarit: !o.menuGabarit, menuFond: false, traceur: false, palette: false, nuancier: false }))}
       >
         <PictoBlanc nom="gabarit" /> Gabarit
