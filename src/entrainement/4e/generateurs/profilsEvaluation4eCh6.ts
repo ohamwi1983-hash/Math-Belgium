@@ -92,19 +92,21 @@ export function profilColinearite(e: ExerciceColinearite): ProfilInstance {
   }
 }
 
-export const LIBELLE_CAS_ORTHOGONALITE = "Inclure un cas particulier (vecteurs ou côtés parallèles aux axes : la réponse se lit)";
+export const LIBELLE_CAS_ORTHOGONALITE = "Inclure un cas particulier (vecteurs ou côtés parallèles aux axes : la réponse se lit ; ou 0 est la solution)";
 
 /** gen25 — orthogonalité. Orthogonaux ou non, triangle rectangle ou non et en quel sommet : des
  * VERDICTS, jamais filtrés. Cas particulier (décision du professeur, 10/12/2026) : la CONFIGURATION
  * qui rend le verdict lisible — deux vecteurs portés par les axes (`vecteurs-sur-un-axe`, ex. u(0 ; −6)
  * et v(1 ; 0) : le produit scalaire est inutile) ; triangle dont deux côtés sont parallèles aux axes
- * (l'angle droit se voit). Solutions en x entières (variantes avec paramètre) : pas de cas. */
+ * (l'angle droit se voit). « Triangle avec paramètre » : x = 0 est la solution (`solution-nulle`, ≈ 10 %
+ * des tirages, comme gen24 paramètre — décision du 11/12/2026). Variante « paramètre » : pas de cas. */
 export function profilOrthogonalite(e: ExerciceOrthogonalite): ProfilInstance {
   if (e.variante === "test") return { casParticulier: surUnAxe(e.v1) && surUnAxe(e.v2) ? "vecteurs-sur-un-axe" : null };
   if (e.variante === "triangle") {
     const cotesSurUnAxe = [e.vecteurAB, e.vecteurAC, e.vecteurBC].filter(surUnAxe).length;
     return { casParticulier: cotesSurUnAxe >= 2 ? "vecteurs-sur-un-axe" : null };
   }
+  if (e.variante === "triangleParametre") return { casParticulier: e.solutionX === 0 ? "solution-nulle" : null };
   return { casParticulier: null };
 }
 
