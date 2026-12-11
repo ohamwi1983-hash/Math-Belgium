@@ -57,6 +57,7 @@ import { PictoBlanc } from './PictosEcranBlanc'
 import { PanneauRotation } from './Revolution'
 import { ChampValeur, ChoixCourbe, lireValeur, texteNb, useChoixCourbe, xDepart } from './champsTraceur'
 import { etiquettesAnalyse } from './EtiquettesAnalyse'
+import { etiquettesStat } from './EtiquettesStat'
 import { ModesTangente, PanneauDerivee, PanneauRectangles, PanneauSecante, useNouveau } from './TraceurAnalyse'
 import { deriveeLisible, H_MIN, hPermis, hSecante, secanteLisible, xDerivee } from '../../lib/projection/analyse'
 import type { Derivee, Secante } from '../../lib/projection/analyse'
@@ -114,8 +115,11 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
     ['valeurs', 'Valeurs'],
     // Lot 1 du 11/12/2026 : résolution graphique (`TraceurAnalyse.tsx`) ; « Réduire » passe alors seul sur sa rangée.
     ['resoudre', 'Résoudre'],
+    // Lot 2 du 11/12/2026 : statistique et probabilités (`TraceurStat.tsx`) ; « Réduire » partage alors sa rangée avec lui.
+    ['stat', 'Stat'],
   ]
   const [resoudreNouveau] = useNouveau('traceur:resoudre')
+  const [statNouveau] = useNouveau('traceur:stat')
   // « Réduire » (retours du 02/12/2026) : 8e case de la grille des onglets (quatre + quatre ; deux colonnes en disposition
   // compacte), HORS de la liste des onglets (`display: contents` : même grille, rôles intacts).
   const reduire = useRef<HTMLButtonElement>(null)
@@ -126,9 +130,17 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
     <div className="traceur-onglets">
       <div className="traceur-onglets-liste" role="tablist" aria-label="Traceur">
         {onglets.map(([v, l]) => (
-          <button key={v} type="button" role="tab" aria-selected={onglet === v} className="traceur-onglet" onClick={() => setOutils((o) => ({ ...o, ongletTraceur: v }))}>
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={onglet === v}
+            className="traceur-onglet"
+            title={v === 'stat' ? 'Statistique et probabilités : nuage de points et droite d’ajustement, loi normale, loi binomiale' : undefined}
+            onClick={() => setOutils((o) => ({ ...o, ongletTraceur: v }))}
+          >
             {l}
-            {v === 'resoudre' && resoudreNouveau && onglet !== v && <span className="pastille-point" title="nouveau" aria-label="(nouveau)" />}
+            {((v === 'resoudre' && resoudreNouveau) || (v === 'stat' && statNouveau)) && onglet !== v && <span className="pastille-point" title="nouveau" aria-label="(nouveau)" />}
           </button>
         ))}
       </div>
@@ -215,13 +227,15 @@ const passagesDe = (c: AvecParametres) => (c.animation && c.trace ? prendrePassa
  * Une ligne de curseur (panneau du traceur ET panneau réduit « curseurs seuls ») : ▶ / ⏸ (animation partagée par les deux
  * écrans), curseur, valeur à toucher pour les bornes et le pas (sauf `t` d'une paramétrée : ses bornes sont dans son bloc).
  */
-export function LigneParametre<C extends AvecParametres>({ courbe, n, remplacer, className, suffixe = '' }: { courbe: C; n: string; remplacer: (c: C) => void; className: string; suffixe?: string }) {
+export function LigneParametre<C extends AvecParametres>({ courbe, n, remplacer, className, suffixe = '', entier = false }: { courbe: C; n: string; remplacer: (c: C) => void; className: string; suffixe?: string; entier?: boolean }) {
   const [bornes, setBornes] = useState(false)
   const p = courbe.params![n]
   const enCours = courbe.animation?.nom === n
-  const v = enCours && courbe.animation ? valeurAnimeeDe(courbe, n, p, courbe.animation.debut, Date.now()) : p.v
+  const brute = enCours && courbe.animation ? valeurAnimeeDe(courbe, n, p, courbe.animation.debut, Date.now()) : p.v
+  // `entier` (n de la loi binomiale, lot 2 du 11/12/2026) : la valeur animée est montrée arrondie, comme elle est calculée.
+  const v = entier ? Math.round(brute) : brute
   const avance = courbe.sorte === 'parametree' && n === 't'
-  const texte = `${n} = ${texteParametre(v, p.pas, enCours ? 1 : 0)}`
+  const texte = `${n} = ${texteParametre(v, p.pas, enCours && !entier ? 1 : 0)}`
   return (
     <div className={className}>
       <div className="param-ligne">
@@ -1205,6 +1219,8 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
   }
   // Lot 1 du 11/12/2026 : asymptotes, sécante, dérivée, résolution, rectangles (`EtiquettesAnalyse.tsx`).
   etiquettesAnalyse(elements, page, maintenant, { boite, libre, largeur })
+  // Lot 2 du 11/12/2026 : nuage de points, droites d'ajustement, lois normale et binomiale (`EtiquettesStat.tsx`).
+  etiquettesStat(elements, page, maintenant, { boite, libre, largeur })
   if (etiquettes.length === 0) return null
   return (
     <div className="traceur-calque traceur-calque--enrichi" aria-hidden="true">

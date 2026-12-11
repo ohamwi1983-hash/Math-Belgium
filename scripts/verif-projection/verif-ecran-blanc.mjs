@@ -305,7 +305,7 @@ try {
   await page.locator('.blanc-fond').click()
   await page.getByRole('menuitemradio', { name: /^Repère \(traceur\)/ }).click()
   await page.waitForTimeout(300)
-  verifier((await page.locator('.traceur-onglet').allTextContents()).join(',') === 'Courbes,Points,Tangente,Aire,Lieu,Suite,Valeurs,Résoudre', 'P3 : onglets Courbes, Points, Tangente, Aire (puis Lieu, Suite, Valeurs à la fin, planche 3 de « projection 2 », et Résoudre, lot 1 du 11/12/2026)')
+  verifier((await page.locator('.traceur-onglet').allTextContents()).join(',') === 'Courbes,Points,Tangente,Aire,Lieu,Suite,Valeurs,Résoudre,Stat', 'P3 : onglets Courbes, Points, Tangente, Aire (puis Lieu, Suite, Valeurs à la fin, planche 3 de « projection 2 », Résoudre, lot 1 du 11/12/2026, et Stat, lot 2)')
   await page.locator('.traceur-saisie').first().fill('a(x-2)^2+k')
   await page.getByRole('button', { name: 'Tracer' }).click()
   await page.waitForTimeout(300)

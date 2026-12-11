@@ -21,7 +21,9 @@ const H = 720
 const C = 40
 
 /** Bornes du zoom : unités par 40 px de l'écran (graduations lisibles, calculs sûrs). */
-export const ECHELLE_MIN = 0.002
+/** Lot 2 du traceur 2D (11/12/2026) : 1e−5 (au lieu de 0,002) pour la cloche d'une loi normale d'écart-type large
+ * (𝒩(500 ; 100) : densité maximale 0,004). */
+export const ECHELLE_MIN = 0.00001
 export const ECHELLE_MAX = 5000
 
 /** Transformation page → écran : `écran = page × z + t` (par axe). `s` : facteur des épaisseurs des annotations — racine

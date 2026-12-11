@@ -729,5 +729,8 @@ export const aDesElementsEnrichis = (elements: ElementAnnotation[]) =>
       // Lot 1 du 11/12/2026 (`analyse.ts`) : sécante, courbe de la dérivée, résolution graphique.
       e.genre === 'secante' ||
       e.genre === 'derivee' ||
-      e.genre === 'resolution',
+      e.genre === 'resolution' ||
+      // Lot 2 du 11/12/2026 (`statistique.ts`) : nuage de points, loi normale / binomiale.
+      e.genre === 'nuage' ||
+      e.genre === 'loi',
   )

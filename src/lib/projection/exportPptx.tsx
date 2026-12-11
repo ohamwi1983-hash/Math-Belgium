@@ -26,6 +26,7 @@ import { libelleEcran, pagesAnnoteesExercice } from './exerciceTableau'
 import type { EcranGenerateur, PageExercice } from './exerciceTableau'
 import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnrichi'
 import { notesAnalyse } from './analyse'
+import { notesStat } from './statistique'
 import type { Aire } from './traceurEnrichi'
 import { resoudreAire, texteDeLatex } from './aireCourbes'
 import { resoudreVolume } from './volumes'
@@ -607,7 +608,7 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         // Aires (sous une courbe, entre courbes, zones) : leur calcul en texte invisible, en haut à gauche de la page.
         // Lot 1 du 11/12/2026 (`analyse.ts`) : asymptotes, sécante, dérivée, résolution, rectangles — à la suite.
         if (blanche)
-          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche)]
+          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste)]
             .forEach((t, n) => {
               const k = PDF_L / LARGEUR
               pdf!.setFont('helvetica', 'normal')
@@ -790,6 +791,9 @@ const pourPdf = (t: string) =>
     .replace(/≤/g, '<=')
     .replace(/≥/g, '>=')
     .replace(/′/g, "'")
+    // Lot 2 du 11/12/2026 : lois normale et binomiale.
+    .replace(/μ/g, 'mu')
+    .replace(/σ/g, 'sigma')
 
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]
@@ -809,5 +813,5 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   const autres = liste.flatMap((x) =>
     x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x, e.p.angle) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
-  return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres, ...notesAnalyse(liste, e.p)]
+  return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres, ...notesAnalyse(liste, e.p), ...notesStat(liste)]
 }

@@ -19,6 +19,7 @@ import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, lireModificati
 import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
 import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
 import { CasesAsymptotes, OngletResoudre } from './TraceurAnalyse'
+import { OngletStat } from './TraceurStat'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
 
@@ -309,6 +310,7 @@ export function PaletteTraceur({
       {onglet === 'suite' && <OngletSuite annotations={annotations} page={page} projection={projection} />}
       {onglet === 'valeurs' && <OngletValeurs annotations={annotations} page={page} projection={projection} />}
       {onglet === 'resoudre' && <OngletResoudre annotations={annotations} page={page} />}
+      {onglet === 'stat' && <OngletStat annotations={annotations} page={page} outils={outils} setOutils={setOutils} projection={projection} />}
       {/* Trois blocs : saisie + liste, réglages (angles, échelles), points à marquer — empilés dans le panneau étroit,
           côte à côte quand la hauteur manque (écran bas en paysage, vue du professeur). */}
       {onglet === 'courbes' && (
