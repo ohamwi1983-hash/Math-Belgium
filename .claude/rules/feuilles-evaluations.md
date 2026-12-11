@@ -457,9 +457,8 @@ GÉNÉRATION seulement là où le professeur l'a dite. Ids joints par « + » co
   b = 0 donne aussi d = 0, ex. (−x)³ − x). Cube et racine cubique, niveau 2 : les formes 2 et 3 ont TOUJOURS 0 pour zéro
   (x en facteur) → par défaut il ne reste que la forme 4, (x² + 1)(Ax + B) (le cours de 4e ne fait ni Horner ni racine
   évidente au 3e degré) : **12 fonctions possibles** (a ∈ {±1, ±2}, bornes de lisibilité) — variété 142 → 12 énoncés
-  distincts sur 300 (cube), 122 → 12 (racine cubique). À trancher par le professeur : élargir la forme 4 à
-  (x² + m)(Ax + B), m ∈ {2, 3, 4…} (même groupement, x² + m jamais nul ; corrigé et vérification à généraliser), ou
-  desserrer les bornes de `resultatP3Lisible`.
+  distincts sur 300 (cube), 122 → 12 (racine cubique). Tranché le 11/12/2026 (« Élargir la forme ») : forme 4 élargie à
+  (x² + m)(Ax + B) — voir « Finitions (11/12/2026) » plus bas.
 - **gen7** `sans-terme-en-x` (« non factorisable » avec b = 0) + première case du générateur (`LIBELLE_CAS_ANALYSE_FONCTION`).
 - **gen123** `sommet-sur-oy` (xS = 0 ; le signe de b n'est plus jamais « 0 » par défaut). **gen125** `sommet-sur-oy`
   (sommet, graphique, trois points), `passe-par-o` (trois points, c = 0, A = O), `zero-nul` (zéros ET graphique : cas
@@ -487,7 +486,7 @@ GÉNÉRATION seulement là où le professeur l'a dite. Ids joints par « + » co
   équations du 1er degré de la variante viennent de là (≈ 31–41 % des tirages), il n'en reste donc plus par défaut ;
   la racine à rejeter (verdict du groupe) passe de 13,5 % à 20 %.
 - **Laissés** (décision) : gen40 sections triangulaires des autres variantes, gen76 résultat 0, verdicts courts du § 3 de
-  l'audit. Non traité, à signaler : gen25 « triangle avec paramètre » a x = 0 solution dans 10 % des tirages.
+  l'audit. gen25 « triangle avec paramètre » (x = 0 solution, ≈ 10 %) : traité le 11/12/2026 (« Finitions » plus bas).
 - **Applis branchées** : gen4, gen7, gen19, gen24, gen25, gen54, gen79 (tirages neufs) et gen93, gen94, gen118, gen123,
   gen125, gen126 (prop `casParticulier` d'`AppTransfertSecondDegre`) ; gen13, gen20, gen71, gen122 l'étaient. gen123 gagne
   le crochet `idDebug` (`__debuggen123`, DEV ou `?dev=1`).
@@ -546,7 +545,7 @@ ci-dessous) ; « + » quand plusieurs identifiants s'appliquent. Fréquences = p
 - **Applis branchées** (une ligne `CAS` / `casParticulier`) : 6gen2, 6, 9, 10, 11, 40, 41, 42, 53, 78, 79, 82, 84, 85,
   87, 91, 103, 124, 126, 128, 129, 157, 158 (les autres l'étaient déjà).
 - **Effets à connaître** : variété réduite là où le cas était fréquent (6gen9 C-regroupement 8 → 5 énoncés : deux
-  lignes identiques possibles dans une feuille de six ; 6gen28 C 27 → 9 ; 6gen129 astroïde 18 → 9 ; 6gen84 bornes
+  lignes identiques possibles dans une feuille de six — forme élargie le 11/12/2026, « Finitions » plus bas ; 6gen28 C 27 → 9 ; 6gen129 astroïde 18 → 9 ; 6gen84 bornes
   30 → 15 ; 6gen25 moyenne_A_diviserProduit 72 → 24) ; part des verdicts déplacée par le filtrage des DONNÉES (6gen41
   E alignés / perpendiculaires / aucun 33-33-33 → 31-31-38 ; 6gen9 C-direct « aucune solution » 10 → 21 %).
 - **Mesures** (300 tirages par variante et par chemin, 36 générateurs) : 0 cas particulier sur 89 400 tirages « nouvel
@@ -570,14 +569,14 @@ case : « Inclure un cas particulier (…) » (`libelleCasParticulier`).
   56gen1 ; `exclusion-en-0` (valeur exclue 0, dénominateur développé de degré ≤ 2 : x, x², x² + bx) → 5gen24 / 56gen64 ;
   `point-critique-nul`, `inflexion-en-0` (pas de terme en x² quand f″ est étudiée), `translation-nulle` (h = 0) → 5gen29 /
   56gen87 et 5gen31 / 56gen92 (`casParticuliersEtudeLocale`, partagé) ; `acceleration-1-depart-arrete` (s(t) = ½t²) →
-  5gen35 / 56gen100 ; `angle-sur-un-axe` → 5gen51 / 56gen33 (décision qui remplace l'ancien choix « verdict » ; « tan θ
-  n'existe pas » ne sort donc plus par défaut) ; `abscisse-nulle` → 5gen75 / 56gen86 (toutes les variantes, ajoutées
+  5gen35 / 56gen100 ; `angle-sur-un-axe` → 5gen51 / 56gen33 (décision qui remplace l'ancien choix « verdict » ; restreint
+  le 11/12/2026 à θ₀ = 0 ou π, « Finitions » plus bas : « tan θ n'existe pas » est un verdict et ressort par défaut) ; `abscisse-nulle` → 5gen75 / 56gen86 (toutes les variantes, ajoutées
   comprises) et 5gen73 / 56gen84 ; `argument-sans-constante` (√(ax), k ⁄ (ax)) → 5gen3 / 56gen54 ; `evaluee-en-0` →
   5gen60 / 56gen53 ; `denominateur-x` (q = 0) → 5gen26 / 56gen82 rationnelleLineaire ; 56gen18 `second-membre-negatif`,
   `second-membre-nul` ; 56gen123 homogène `homogene-incomplete` (c = 0) et `homogene-premier-degre` (a = 0, douteux) ;
   56gen47 `sans-dephasage` (ψ = 0 ; cosinus, −cosinus, −sinus) ; 56gen49 `une-heure` ; 56gen73 `a-egal-1` (quotient,
   1 − cos) ; 56gen68 `coefficient-1` (infini, |k| = 1) ; 56gen71 `angle-nul` (trigo) ; 56gen38 `depart-centre` (sin φ = 0,
-  toutes les variantes ; l'original 5gen54 a la même cause, non décidé) ; 56gen57 manuel `polynome` (`profilLimiteManuel`) ;
+  toutes les variantes ; l'original 5gen54 aussi depuis le 11/12/2026) ; 56gen57 manuel `polynome` (`profilLimiteManuel`) ;
   56gen51 irr-affineRacine / irr-racineDenominateur : exemples du manuel (√(4x² − 2x), (3 − x) ⁄ √(x² − 2x)) gardés, marqués
   `radicande-sans-constante`.
 - **Règle « paramètre neutre »** (`variete: true`, tirés par défaut hors évaluation) : `amplitude-1` et
@@ -617,6 +616,41 @@ case : « Inclure un cas particulier (…) » (`libelleCasParticulier`).
   Playwright (build de test) : 5gen10, 5gen29, 56gen18, 56gen51 — 10 premiers exercices + 10 « Générer » d'une variante
   sans cas particulier, un `?code=` de cas particulier rouvert à l'identique sans filtre, 0 erreur console (32
   vérifications).
+
+### Finitions (11/12/2026)
+
+Points restés ouverts après les étapes 4e, 5e, 6e (outils `scratchpad/bidons-finitions/t/`).
+- **gen13 niveau 2, cube et racine cubique — forme 4 élargie** (décision « Élargir la forme ») : `construireP3(forme, p, q,
+  uLibre, m)`, forme 4 = (x² + m)(p³x + 3p²q) avec u = mp³ − 3pq², v = 3mp²q − q³ ; m ∈ {1, …, 12} (`M_FORME4_MAX`), tiré
+  SEULEMENT pour la forme 4 (les formes 2 et 3 ne consomment rien de plus). `FactorisationP3` « sansX » porte `m`. Bornes
+  propres à la forme 4 dans `resultatP3Lisible` : pente ≤ 20, constante ≤ 64, les quatre coefficients de Ax³ + Bx² + mAx +
+  mB ≤ 96 (formes 2 / 3 inchangées). Même méthode (groupement deux à deux, x² + m jamais nul, au programme de 4e). Suivent
+  m : corrigé « comme au tableau » (x²(Ax + B) + m(Ax + B), (x² + m)(Ax + B), « x² + m est toujours strictement
+  positif »), méthode et factorisation du corrigé papier, aide de l'écran « zéros » (« un facteur x² + m, avec m > 0 ») ;
+  réponse brève, barème et vérification (racine du facteur linéaire) ne dépendent pas de m. Énoncés distincts sur 300
+  (tirage neuf, par défaut) : cube 12 → 115, racine cubique 12 → 122 ; 0 instance avec 0 pour zéro ; essais 4,4 en
+  moyenne. `?code=` changés contre `main` (300 graines) : cube 169, racine cubique 169, tirage libre 34 (liste :
+  `scratchpad/bidons-finitions/codes-changes.txt`).
+- **5gen51 / 56gen33 `angle-sur-un-axe`** : seulement θ₀ = 0 ou π (cos, sin, tan se LISENT) ; θ₀ = π/2, 3π/2 restent tirés
+  (« tan θ n'existe pas » est un verdict, comme gen122). Libellé : « … premier quadrant : aucun signe à chercher ; ou angle
+  réduit 0 ou π : valeurs lues sur l'axe ». Par défaut « tan θ n'existe pas » ≈ 17–19 % (0 avant). Aucun code changé.
+- **5gen54** (roue, extrêmes) : `depart-centre` comme sa copie 56gen38 (sin φ = 0, 8–11 % des tirages) + libellé ;
+  appli branchée (`casParticulier` de la config `AppEcransTrigo`). Aucun code changé.
+- **6gen9 C-regroupement** : base^(2x+k) + n·(base²)^x = D, k ∈ {1, 2}, n ∈ {1, 2, 3} (champs `decalage`,
+  `coefficientCarre` ; absents = 1), A = base^k + n, tirage refait tant que D > 400 ; cible t = 1 gardée (cas
+  particulier `solution-nulle` de la case). Énoncé, aides de l'écran 1 et corrigé suivent k et n ; vérification (A·t² + C)
+  inchangée. 5 → 22 énoncés distincts sur 300. Tous les codes de la variante changent, tirage libre 25 / 300.
+  **Doublons de la feuille** : pas de défaut du chemin « feuille » — `graineInedite` évite bien les doublons tant qu'il
+  reste des énoncés (100 feuilles de 4 ou 5 lignes avant : 0 doublon ; de 6 lignes : 100 / 100, il n'y avait que 5
+  énoncés) ; énoncés épuisés, il reprend un énoncé déjà tiré plutôt qu'un cas particulier (voulu). Après : 0 doublon sur
+  100 feuilles de 6, 10, 15 et 20 lignes.
+- **6gen2 « arcTrig n'existe pas »** : `construireArcTrigForce` abandonnait après 200 retirages (« n'existe pas » ≈ 1 fois
+  sur 12,5) — une seule graine sur les 16 777 215 : 12822630 (code `REM6C3`, erreur au rejeu et au tirage). Budget porté à
+  2 000 (`TENTATIVES_FORCE_MAX`) : toutes les autres graines redonnent la même instance (2,1 millions d'instances
+  comparées, toutes les variantes), seule celle-là aboutit désormais.
+- **gen25 « triangle avec paramètre »** : `solution-nulle` (x = 0, ≈ 9 %), libellé « … ; ou 0 est la solution ». Aucun code
+  changé ; sommets résolubles toujours équilibrés.
+- **Mesures** : MESURES_FINITIONS
 
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
