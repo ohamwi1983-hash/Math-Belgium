@@ -4,6 +4,8 @@ import type { ExerciceEtudeCyclo, VarianteEtudeCyclo } from "./core6e/etudeCyclo
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEtudeCyclo } from "./generateurs6e/etudeCyclometrique";
 import { DEFINITION_ETUDE_CYCLO } from "./ui6e/definitionEtudeCyclometrique";
 import type { PhaseEtudeCyclo } from "./ui6e/formatEtudeCyclometrique";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilEtudeCyclo } from "./generateurs6e/etudeCyclometrique/exportEvaluation";
 
 /**
  * `6gen157` — « Étude d'une fonction cyclométrique » (6e ch. 1, § 4–5, processus 3 TRANSFÉRER, valeurs
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceEtudeCyclo, PhaseEtudeCyclo> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceEtudeCyclo,
   genererVariante: (id) => construireAvecVarianteId(id as VarianteEtudeCyclo),
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen157", profilEtudeCyclo),
 };
 
 export function App6gen157() {

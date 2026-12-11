@@ -1,5 +1,5 @@
 import type { ExerciceInequationExponentielle } from "../../core6e/inequationsExponentielles.types";
-import { GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES, profilInequationsExponentielles } from "../profilsEvaluationExponentielles";
+import { GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES, profilInequationsExponentielles, LIBELLE_CAS_INEQUATIONS_EXPONENTIELLES } from "../profilsEvaluationExponentielles";
 import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, CriteresDifficulte, EnoncePapier, ErreurFrequente, FragmentConsigne, SectionExercice } from "../../../export/genererFeuilleExercices";
 import { latex, texte } from "../../../export/corrigeTableau";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
@@ -115,6 +115,7 @@ function enoncePapier(e: ExerciceInequationExponentielle): EnoncePapier {
 
 export const adaptateurEvaluationInequationsExponentielles: AdaptateurFeuilleExercices<ExerciceInequationExponentielle> = {
   profilInstance: profilInequationsExponentielles,
+  libelleCasParticulier: LIBELLE_CAS_INEQUATIONS_EXPONENTIELLES,
   groupesVerdict: GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES,
   titreDocument: "Résoudre une inéquation exponentielle — Évaluation",
   nomFichierBase: "inequations-exponentielles",

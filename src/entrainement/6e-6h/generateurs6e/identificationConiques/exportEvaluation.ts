@@ -26,7 +26,7 @@ import { CATALOGUE_VARIANTES, GROUPES_VERDICT_6GEN58, construireAvecVarianteId, 
  *
  * Profil : `forme` = famille (A1, A2, B, C ; la nature est le verdict — groupes à verdict par famille,
  * critères FIXES par famille : niveau et durée ne trahissent pas la nature) ; cas particulier
- * `centreSurUnAxe` (B : h = 0 ou k = 0, une seule complétion du carré). Aucun `calcul` (décider une
+ * `centreSurUnAxe` (B et C : h = 0 ou k = 0, une seule complétion du carré). Aucun `calcul` (décider une
  * nature, réduire une équation : la calculatrice ne le fait pas, règle du 24/11).
  */
 
@@ -141,6 +141,8 @@ function criteres(e: E): CriteresDifficulte {
 
 export function profilIdentificationConiques(e: E): ProfilInstance {
   if (e.famille === "B" && (e.centre.x.n === 0n || e.centre.y.n === 0n)) return { casParticulier: "centreSurUnAxe", forme: "B" };
+  // C (10/12/2026, audit « exercices bidons ») : centre sur un axe (h = 0 ou k = 0) — une seule complétion du carré.
+  if (e.famille === "C" && (e.h === 0 || e.k === 0)) return { casParticulier: "centreSurUnAxe", forme: "C" };
   return { casParticulier: null, forme: e.famille };
 }
 

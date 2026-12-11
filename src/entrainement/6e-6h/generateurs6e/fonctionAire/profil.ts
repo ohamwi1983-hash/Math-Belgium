@@ -8,7 +8,7 @@ import { valeursExactesAttendues } from "../../moteur6e/verificationFonctionAire
  * Profil de tirage équilibré de `6gen78` « La fonction aire » (`.claude/rules/
  * feuilles-evaluations.md`, « Tirage équilibré des évaluations »).
  *
- * - Aucun cas particulier : chaque instance est complète (toutes les étapes à faire).
+ * - Cas particulier facultatif `extremum-au-depart` (10/12/2026), voir `profilFonctionAire`.
  * - `forme` = signature de difficulté, identique d'une série à l'autre, question par question :
  *   la variante, le nombre de changements de signe de f (1 ou 2 : nombre d'extremums de A, de
  *   lobes à compter), puis, quand on CALCULE des valeurs de A : `pi` si une valeur demandée fait
@@ -45,6 +45,11 @@ export function formeFonctionAire(e: ExerciceFonctionAire): string {
   return morceaux.join("-");
 }
 
+/** Cas particulier facultatif (10/12/2026, audit « exercices bidons ») : variante `extremums`, un extremum
+ * au point de départ a de A(x) = ∫ₐˣ f — sa valeur A(a) = 0 se lit sans calcul d'aire. */
 export function profilFonctionAire(e: ExerciceFonctionAire): ProfilInstance {
-  return { casParticulier: null, forme: formeFonctionAire(e) };
+  const auDepart = e.variante === "extremums" && extremumsA(e).some((m) => Math.abs(m.x - e.a) < 1e-9);
+  return { casParticulier: auDepart ? "extremum-au-depart" : null, forme: formeFonctionAire(e) };
 }
+
+export const LIBELLE_CAS_FONCTION_AIRE = "Inclure un cas particulier (extremum au point de départ a : A(a) = 0)";

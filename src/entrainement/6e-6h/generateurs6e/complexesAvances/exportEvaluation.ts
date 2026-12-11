@@ -16,7 +16,7 @@ import { phasesPourExercice } from "../../moteur6e/typesComplexesAvances";
 import type { PhaseComplexesAvances } from "../../moteur6e/typesComplexesAvances";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceComplexesAvances } from "./index";
 import type { IdVarianteComplexesAvances } from "./index";
-import { profilComplexesAvances } from "../profilsEvaluationComplexes40-42";
+import { profilComplexesAvances, LIBELLE_CAS_COMPLEXES_AVANCES } from "../profilsEvaluationComplexes40-42";
 import { correctionDetailleeComplexesAvances, piege } from "./corrigeDetaille";
 
 /**
@@ -253,4 +253,5 @@ export const adaptateurEvaluationComplexesAvances: AdaptateurFeuilleExercices<Ex
   bareme,
   enoncePapier,
   profilInstance: profilComplexesAvances,
+  libelleCasParticulier: LIBELLE_CAS_COMPLEXES_AVANCES,
 };

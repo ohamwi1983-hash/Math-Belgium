@@ -13,7 +13,7 @@ import { latex, texte } from "../../../export/fragmentsDocx";
 import { PHASES_OPTIMISER_LOG } from "../../moteur6e/typesOptimiserModeleLog";
 import type { PhaseOptimiserLog } from "../../moteur6e/typesOptimiserModeleLog";
 import { fiche, formatReponseAttenduePhaseLatex } from "../../ui6e/formatOptimiserModeleLog";
-import { VARIANTES_CALCULATRICE_OPTIMISER_LOG, profilOptimiserLog } from "./profilEvaluation";
+import { VARIANTES_CALCULATRICE_OPTIMISER_LOG, profilOptimiserLog, LIBELLE_CAS_OPTIMISER_LOG } from "./profilEvaluation";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceOptimiserLog } from "./index";
 import { correctionDetailleeOptimiserLog } from "./corrigeDetaille";
 
@@ -117,5 +117,6 @@ export const adaptateurEvaluationOptimiserModeleLog: AdaptateurFeuilleExercices<
   bareme,
   enoncePapier,
   profilInstance: profilOptimiserLog,
+  libelleCasParticulier: LIBELLE_CAS_OPTIMISER_LOG,
   calculatriceIndispensable: VARIANTES_CALCULATRICE_OPTIMISER_LOG,
 };

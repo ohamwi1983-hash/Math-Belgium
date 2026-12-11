@@ -42,8 +42,12 @@ export const GROUPES_VERDICT_INJECTIVITE: GroupeVerdict[] = [
  * `calcul: 'exacte'` (revue des profils, 24/11/2026) : la calculatrice affiche directement la valeur
  * (−1,047… = −π/3) ou une erreur (« n'existe pas ») — jamais tiré « calculatrice autorisée ». */
 export function profilFonctionsCyclometriques(e: ExerciceFonctionsCyclometriques): ProfilInstance {
-  return { casParticulier: null, calcul: "exacte", forme: e.variante };
+  // Valeur 0 (arctan 0, arccos 1, arcsin(sin 0), tan(arcsin 0)…) : la réponse « 0 » se lit sans calcul —
+  // cas particulier facultatif (décision du professeur, 10/12/2026). L'existence reste un verdict.
+  return { casParticulier: e.existe && e.valeurNumerique === 0 ? "valeur-nulle" : null, calcul: "exacte", forme: e.variante };
 }
+
+export const LIBELLE_CAS_FONCTIONS_CYCLOMETRIQUES = "Inclure un cas particulier (valeur égale à 0, lisible sans calcul)";
 
 export const GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES: GroupeVerdict[] = [
   { id: "groupe_existence_arc_trig", label: "2. arcfonction(trig(θ)) — existe ou non (verdict tiré)", variantes: ["arcTrig_existe", "arcTrig_inexistant"] },
@@ -54,13 +58,24 @@ export const GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES: GroupeVerdict[] = [
   },
 ];
 
-export const LIBELLE_CAS_EQUATIONS_CYCLOMETRIQUES = "Inclure un cas particulier (équation sans solution réglée en une ligne)";
+export const LIBELLE_CAS_EQUATIONS_CYCLOMETRIQUES =
+  "Inclure un cas particulier (sans solution réglée en une ligne, argument sans constante ou solution 0 évidente, mêmes constantes des deux côtés)";
 
-/** 6gen3 — variante (sous-cas en variante 4) ; « aucune solution » de la variante 3 = cas particulier. */
+/** 6gen3 — variante (sous-cas en variante 4) ; « aucune solution » de la variante 3 = cas particulier.
+ * Ajoutés le 10/12/2026 (audit « exercices bidons ») : argument sans constante arcf(ax) ou solution 0
+ * évidente (variante 1 ; variante 4 arcsin/arctan à deux arguments sans constante) et mêmes constantes des
+ * deux côtés (variante 2 : x = 0 se voit). */
 export function profilEquationsCyclometriques(e: ExerciceEquationsCyclometriques): ProfilInstance {
-  if (e.variante === "arcfonctionsDifferentes") return { casParticulier: null, forme: `4:${e.sousCas}` };
+  if (e.variante === "arcfonctionsDifferentes") {
+    const sansConstante = e.sousCas === "asin_atan" && e.arg1.b === 0 && e.arg2.b === 0;
+    return { casParticulier: sansConstante ? "argument-sans-constante" : null, forme: `4:${e.sousCas}` };
+  }
   if (e.variante === "angleQuadratique") return { casParticulier: e.candidats.length === 0 ? "aucune-solution" : null, forme: e.variante };
-  return { casParticulier: null, forme: e.variante };
+  if (e.variante === "angleLineaire") {
+    const solutionNulle = e.candidats.some((c) => c.x === 0 && c.accepteAttendu);
+    return { casParticulier: e.arg.b === 0 || solutionNulle ? "argument-sans-constante" : null, forme: e.variante };
+  }
+  return { casParticulier: e.arg1.b === e.arg2.b ? "memes-constantes" : null, forme: e.variante };
 }
 
 /** 6gen4 — famille, plus la fonction intérieure (A) et le sous-cas (G). */

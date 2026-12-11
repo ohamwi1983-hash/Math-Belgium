@@ -28,18 +28,28 @@ import type { ExerciceInequationExponentielle } from "../core6e/inequationsExpon
 import type { ExerciceEtudeFonctionExponentielle } from "../core6e/etudeFonctionExponentielle.types";
 import type { ExerciceExponentiellesProblemes } from "../core6e/exponentiellesProblemes.types";
 
-/** 6gen6 — limites (toujours exactes). */
+/** Cas particuliers facultatifs (audit « exercices bidons », décision du professeur du 10/12/2026 :
+ * « pas de constante » = cas particulier, même règle que gen13) — jamais tirés par défaut, case « Inclure
+ * un cas particulier » du panneau. */
+function cas(liste: (string | false)[]): string | null {
+  const presents = liste.filter((c): c is string => !!c);
+  return presents.length === 0 ? null : presents.join("+");
+}
+
+export const LIBELLE_CAS_LIMITES_EXPONENTIELLES = "Inclure un cas particulier (limite en 0 : argument sans constante)";
+
+/** 6gen6 — limites (toujours exactes). H, I, J, K : x₀ = 0 (argument sans constante, x − 0) = cas particulier. */
 export function profilLimitesExponentielles(e: ExerciceLimiteExponentielle): ProfilInstance {
   switch (e.famille) {
     case "A":
       return { casParticulier: null, forme: `A:${e.sousCas}` };
     case "H":
     case "K":
-      return { casParticulier: null, forme: `${e.famille}:${e.expAuNumerateur ? "exp-num" : "exp-den"}` };
+      return { casParticulier: e.x0 === 0 ? "argument-sans-constante" : null, forme: `${e.famille}:${e.expAuNumerateur ? "exp-num" : "exp-den"}` };
     case "I":
-      return { casParticulier: null, forme: `I:${e.sinAuNumerateur ? "sin-num" : "sin-den"}` };
+      return { casParticulier: e.x0 === 0 ? "argument-sans-constante" : null, forme: `I:${e.sinAuNumerateur ? "sin-num" : "sin-den"}` };
     case "J":
-      return { casParticulier: null, forme: `J:${e.arcFn}:${e.arcAuNumerateur ? "arc-num" : "arc-den"}` };
+      return { casParticulier: e.x0 === 0 ? "argument-sans-constante" : null, forme: `J:${e.arcFn}:${e.arcAuNumerateur ? "arc-num" : "arc-den"}` };
     case "L":
       return { casParticulier: null, forme: `L:${e.sousType}` };
     default:
@@ -60,14 +70,25 @@ export function profilGraphiquesDeriveeExponentielles(e: ExerciceGraphiqueDerive
 /** 6gen9 — équations (puissances exactes de la base : toujours exactes). « Aucune solution » n'est plus
  * un cas particulier (revue du 10/12/2026) : c'est le VERDICT de l'écran « existence » (impossible / vraie
  * pour tout x / à résoudre) de A–C, et l'objet des variantes D1, D2 (« … égal à 0 »). */
+export const LIBELLE_CAS_EQUATIONS_EXPONENTIELLES =
+  "Inclure un cas particulier (solution 0 lisible, exposant sans constante, trinôme sans terme constant, équation sans terme en t)";
+
+/** Cas particuliers facultatifs (10/12/2026) : solution x = 0 (second membre 1 ou égal à la base,
+ * puissance = 1 après regroupement, racine t = 1), exposant sans constante (A1), trinôme en x sans terme
+ * constant (A3), trinôme en t sans terme en t (C direct / carré déguisé : il reste a^(2x) = k). */
 export function profilEquationsExponentielles(e: ExerciceEquationExponentielle): ProfilInstance {
   switch (e.famille) {
     case "A":
-      return { casParticulier: null, forme: e.sousType };
+      if (e.sousType === "A1") return { casParticulier: cas([e.x === 0 && "solution-nulle", e.n === 0 && "argument-sans-constante"]), forme: e.sousType };
+      if (e.sousType === "A2") return { casParticulier: e.x === 0 ? "solution-nulle" : null, forme: e.sousType };
+      return { casParticulier: e.c === e.d ? "trinome-sans-constante" : null, forme: e.sousType };
     case "B":
       return { casParticulier: null, forme: "B" };
     case "C":
-      return { casParticulier: null, forme: `C:${e.style}` };
+      return {
+        casParticulier: cas([e.solutionsX.includes(0) && "solution-nulle", e.style !== "regroupement" && e.B === 0 && "sans-terme-en-t"]),
+        forme: `C:${e.style}`,
+      };
     case "D":
       return { casParticulier: null, forme: e.sousType };
   }
@@ -76,8 +97,14 @@ export function profilEquationsExponentielles(e: ExerciceEquationExponentielle):
 /** 6gen10 — inéquations (toujours exactes). « Impossible / vraie pour tout réel » n'est plus un cas
  * particulier (revue du 10/12/2026) : c'est le VERDICT (écran « existence », groupe « à verdict »
  * B / C-f) et ces variantes ENTIÈRES (B, C-f, C-k) sont choisies par le professeur. */
+export const LIBELLE_CAS_INEQUATIONS_EXPONENTIELLES = "Inclure un cas particulier (second membre égal à 1, exposant sans constante)";
+
+/** A : second membre 1 (= a⁰, l'écriture en puissance disparaît) et exposant sans constante = cas
+ * particuliers facultatifs (10/12/2026). */
 export function profilInequationsExponentielles(e: ExerciceInequationExponentielle): ProfilInstance {
   switch (e.famille) {
+    case "A":
+      return { casParticulier: cas([e.p === 0 && "second-membre-1", e.n === 0 && "argument-sans-constante"]), forme: "A" };
     case "B":
       return { casParticulier: null, forme: "B" };
     case "C":
@@ -96,8 +123,11 @@ export const GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES = [{ id: "groupe_trivial
 
 /** 6gen11 — étude de fonction (sens de variation, concavité et graphique : verdicts). */
 export function profilEtudeFonctionExponentielle(e: ExerciceEtudeFonctionExponentielle): ProfilInstance {
-  return { casParticulier: null, forme: e.famille };
+  // B : e^(k/(x − p)) avec p = 0 (argument sans constante) = cas particulier facultatif (10/12/2026).
+  return { casParticulier: e.famille === "B" && e.p === 0 ? "argument-sans-constante" : null, forme: e.famille };
 }
+
+export const LIBELLE_CAS_ETUDE_FONCTION_EXPONENTIELLE = "Inclure un cas particulier (exposant sans constante : e^(k/x))";
 
 /** 6gen12 — problèmes : A « doublement » se fait de tête, tout le reste demande la calculatrice. */
 export function profilExponentiellesProblemes(e: ExerciceExponentiellesProblemes): ProfilInstance {

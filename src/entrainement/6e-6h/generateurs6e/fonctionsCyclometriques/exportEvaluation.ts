@@ -5,7 +5,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { CONSIGNE_GENERALE, formatExpressionLatex } from "../../ui6e/formatFonctionsCyclometriques";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceFonctionsCyclometriques } from "./index";
 import { correctionDetailleeFonctionsCyclometriques as correction, resultatFonctionsCyclometriquesLatex } from "./corrigeDetaille";
-import { GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES, profilFonctionsCyclometriques } from "../profilsEvaluationCyclometriques";
+import { GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES, LIBELLE_CAS_FONCTIONS_CYCLOMETRIQUES, profilFonctionsCyclometriques } from "../profilsEvaluationCyclometriques";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceFonctionsCyclometriques>` pour `6gen2` (valeurs
@@ -65,6 +65,7 @@ function criteresDifficulte(e: E): CriteresDifficulte {
 
 export const adaptateurEvaluationFonctionsCyclometriques: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilFonctionsCyclometriques,
+  libelleCasParticulier: LIBELLE_CAS_FONCTIONS_CYCLOMETRIQUES,
   groupesVerdict: GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES,
   titreDocument: "Valeurs cyclométriques — Évaluation",
   nomFichierBase: "fonctions-cyclometriques",

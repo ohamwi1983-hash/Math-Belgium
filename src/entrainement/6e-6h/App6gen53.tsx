@@ -9,6 +9,8 @@ import { correctionDetailleeLoiPoisson } from "./generateurs6e/loiPoisson/corrig
 import { corrigeDeLEcran } from "./ui6e/corrigeCombinatoire";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import type { ConfigAppCombinatoire } from "./components6e/AppCombinatoire";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLoiPoisson } from "./generateurs6e/loiPoisson/exportEvaluation";
 
 /**
  * `6gen53` — Loi de Poisson (6e ch. 8, § 8, processus 2 APPLIQUER). Socle commun du ch. 7
@@ -22,6 +24,8 @@ const CONFIG: ConfigAppCombinatoire<ExerciceLoiPoisson, PhaseLoiPoisson> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceLoiPoisson,
   genererVariante: construireAvecVarianteId,
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen53", profilLoiPoisson),
   definition: DEFINITION_6GEN53,
   attentes: attentesLoiPoisson,
   format: FORMAT_6GEN53,

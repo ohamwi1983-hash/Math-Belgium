@@ -23,6 +23,12 @@ export const VARIANTES_CALCULATRICE_OPTIMISER_LOG: IdFamilleOptimiserLog[] = ["l
 
 /** `forme` = FAMILLE de fonctions (décision de l'utilisateur) : la situation, et donc pour « x ln x »
  * la nature de l'optimum (minimum du coût moyen, maximum du débit), varie d'une série à l'autre. */
+export const LIBELLE_CAS_OPTIMISER_LOG = "Inclure un cas particulier (modèle sans terme constant : optimum en e ou e⁻¹)";
+
+/** Cas particulier facultatif `sans-constante` (10/12/2026, audit « exercices bidons ») : bénéfice moyen
+ * (a ln x + d)/x avec d = 0 (k = 1 : ln x = 1 se lit) et coût moyen a x ln x − bx + c avec b = 0 (k = −1 :
+ * ln x = −1 immédiat). */
 export function profilOptimiserLog(e: ExerciceOptimiserLog): ProfilInstance {
-  return { casParticulier: null, calcul: e.mode === "exacte" ? "exacte" : "calculatrice", forme: familleDeSituation(e.variante) };
+  const sansConstante = (e.variante === "rendement-moyen" && e.d === 0) || (e.variante === "cout-moyen" && e.b === 0);
+  return { casParticulier: sansConstante ? "sans-constante" : null, calcul: e.mode === "exacte" ? "exacte" : "calculatrice", forme: familleDeSituation(e.variante) };
 }

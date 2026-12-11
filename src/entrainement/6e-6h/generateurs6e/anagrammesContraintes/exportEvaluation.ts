@@ -2,7 +2,7 @@ import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, Criter
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { lettreEtape, texte } from "../../../export/corrigeTableau";
 import type { Exercice103, Variante103 } from "../../core6e/anagrammesContraintes";
-import { nbOccurrences, phases103 } from "../../core6e/anagrammesContraintes";
+import { nbOccurrences, phases103, totalPermutations, voyellesDe } from "../../core6e/anagrammesContraintes";
 import { consigne103, consigneGlobale103, recap103, reponse103, situation103 } from "../../ui6e/formatAnagrammesContraintes";
 import { CATALOGUE_103, construireAvecVariante103, genererExercice103 } from "./index";
 import { correctionDetaillee103 } from "./corrigeDetaille";
@@ -83,9 +83,15 @@ function consigneCourte(e: E, p: ReturnType<typeof phases103>[number]): string {
   }
 }
 
+/** Cas particulier facultatif `bloc-identique` (10/12/2026, audit « exercices bidons ») : variante `bloc`,
+ * voyelles toutes identiques (MISSISSIPPI, RADAR…) — le bloc ne se permute pas, l'étape « arranger
+ * l'intérieur du bloc » disparaît. */
 export function profil103(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  const blocFige = e.variante === "bloc" && totalPermutations(voyellesDe(e.mot)) === 1;
+  return { casParticulier: blocFige ? "bloc-identique" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_103 = "Inclure un cas particulier (voyelles toutes identiques : le bloc ne se permute pas)";
 
 export const adaptateurEvaluation103: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Anagrammes et contraintes — Évaluation",
@@ -101,4 +107,5 @@ export const adaptateurEvaluation103: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil103,
+  libelleCasParticulier: LIBELLE_CAS_103,
 };

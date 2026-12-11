@@ -40,6 +40,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { MESSAGES_ILLISIBLE_EXPO } from "./components6e/RetourSaisieExpo";
 import { lisibleExpression, lisibleNombre, lisibleRelation } from "./moteur6e/lectureSaisieExpo";
 import { cibleEquationsExpo } from "./ui6e/retoursExponentielles";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEquationsExponentielles } from "./generateurs6e/profilsEvaluationExponentielles";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen9", profilEquationsExponentielles);
 
 /**
  * `6gen9` — Résoudre une équation exponentielle. Validation INLINE même écran (rollout UX
@@ -51,7 +56,7 @@ import { cibleEquationsExpo } from "./ui6e/retoursExponentielles";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEquationExponentielle {
-  return demarrerSessionEquationExponentielle(REGLAGES_DEMO, genererExerciceEquationExponentielle);
+  return demarrerSessionEquationExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEquationExponentielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -173,7 +178,7 @@ export function App6gen9() {
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
     setAideUtiliseeParPhase({});
-    setEtat(demarrerSessionEquationExponentielle(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionEquationExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

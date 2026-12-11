@@ -75,8 +75,13 @@ function bareme(e: E): BaremeExercice {
 export function profilEtudeCyclo(e: E): ProfilInstance {
   // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
   // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: null, forme: e.variante };
+  // Cas particulier facultatif `k1` (10/12/2026, audit « exercices bidons ») : x·arctan x et arctan(±1/x) —
+  // la dérivée de la composée perd son facteur k.
+  const k1 = (e.variante === "x-arctan" || e.variante === "arctan-inverse") && Math.abs(e.k) === 1;
+  return { casParticulier: k1 ? "k1" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_ETUDE_CYCLO = "Inclure un cas particulier (k = ±1 : x·arctan x, arctan(±1/x))";
 
 export const adaptateurEvaluationEtudeCyclo: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Étude d'une fonction cyclométrique — Évaluation",
@@ -92,4 +97,5 @@ export const adaptateurEvaluationEtudeCyclo: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilEtudeCyclo,
+  libelleCasParticulier: LIBELLE_CAS_ETUDE_CYCLO,
 };

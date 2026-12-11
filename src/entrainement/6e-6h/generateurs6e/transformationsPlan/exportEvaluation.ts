@@ -16,7 +16,7 @@ import { phasesPourExercice } from "../../moteur6e/typesTransformationsPlan";
 import type { PhaseTransformationsPlan } from "../../moteur6e/typesTransformationsPlan";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceTransformationsPlan } from "./index";
 import type { IdVarianteTransformationsPlan } from "./index";
-import { profilTransformationsPlan } from "../profilsEvaluationComplexes40-42";
+import { profilTransformationsPlan, LIBELLE_CAS_TRANSFORMATIONS_PLAN } from "../profilsEvaluationComplexes40-42";
 import { correctionDetailleeTransformationsPlan, piege } from "./corrigeDetaille";
 
 /**
@@ -232,4 +232,5 @@ export const adaptateurEvaluationTransformationsPlan: AdaptateurFeuilleExercices
   bareme,
   enoncePapier,
   profilInstance: profilTransformationsPlan,
+  libelleCasParticulier: LIBELLE_CAS_TRANSFORMATIONS_PLAN,
 };

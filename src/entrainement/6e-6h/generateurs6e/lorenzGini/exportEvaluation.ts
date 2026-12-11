@@ -23,7 +23,7 @@ import { decimalLatex } from "../../ui6e/nombresExactsIntegrales";
 import { figureEnonceSvg } from "../../ui6e/figureLorenzGini";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLorenzGini } from "./index";
 import type { IdVarianteLorenzGini } from "./index";
-import { VARIANTES_CALCULATRICE_LORENZ, profilLorenzGini } from "./profilEvaluation";
+import { VARIANTES_CALCULATRICE_LORENZ, profilLorenzGini, LIBELLE_CAS_LORENZ_GINI } from "./profilEvaluation";
 import { correctionDetailleeLorenzGini } from "./corrigeDetaille";
 
 /**
@@ -207,5 +207,6 @@ export const adaptateurEvaluationLorenzGini: AdaptateurFeuilleExercices<Exercice
   bareme,
   enoncePapier,
   profilInstance: profilLorenzGini,
+  libelleCasParticulier: LIBELLE_CAS_LORENZ_GINI,
   calculatriceIndispensable: VARIANTES_CALCULATRICE_LORENZ,
 };

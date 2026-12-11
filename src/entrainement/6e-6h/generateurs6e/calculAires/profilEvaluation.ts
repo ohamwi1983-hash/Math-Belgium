@@ -10,8 +10,11 @@
  * - B : racines opposées (−r et r : la parité du § 3 du cours divise le calcul par deux) ou racine
  *   nulle (une borne vaut 0) ;
  * - C : racines −r, 0, r (fonction impaire : les deux morceaux ont la même aire) ;
- * - D (deux courbes) : g identiquement nulle (aire sous une seule courbe) ou g constante ;
- * - D (paramètre) : aire visée entière.
+ * - D (deux courbes) : g identiquement nulle (aire sous une seule courbe) ou g constante ; une borne
+ *   nulle (bornes données) ou une abscisse d'intersection nulle (bornes à trouver : f − g sans terme
+ *   constant, mise en évidence immédiate) — ajoutés le 10/12/2026 (audit « exercices bidons ») ;
+ * - D (paramètre) : aucun (« aire visée entière » retirée le 10/12/2026 : un nombre rond ne supprime
+ *   aucune étape — décision du professeur).
  *
  * Calculatrice : jamais indispensable — toutes les aires ont une valeur EXACTE (fractions ; e, ln, sin 1
  * en famille A), affichée au corrigé avant la valeur approchée. Revue des profils (décision de
@@ -27,9 +30,12 @@ import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceCalculAires } from "../../core6e/calculAires.types";
 
 export const LIBELLE_CAS_CALCUL_AIRES =
-  "Inclure un cas particulier (borne nulle, racines opposées ou nulle, racines −r, 0, r, courbe g nulle ou constante, aire visée entière)";
+  "Inclure un cas particulier (borne nulle, racines opposées ou nulle, racines −r, 0, r, courbe g nulle ou constante)";
 
-const estEntier = (v: number) => Math.abs(v - Math.round(v)) < 1e-9;
+function cas(liste: (string | false)[]): string | null {
+  const presents = liste.filter((c): c is string => !!c);
+  return presents.length === 0 ? null : presents.join("+");
+}
 
 export function profilCalculAires(e: ExerciceCalculAires): ProfilInstance {
   switch (e.famille) {
@@ -42,8 +48,11 @@ export function profilCalculAires(e: ExerciceCalculAires): ProfilInstance {
     case "C":
       return { casParticulier: e.r2 === 0 && e.r1 === -e.r3 ? "racines-symetriques" : null, calcul: "exacte" };
     case "D":
-      if (e.sousType === "parametre") return { casParticulier: estEntier(e.cible) ? "aire-entiere" : null };
-      if (e.termesG.length === 0) return { casParticulier: "g-nulle", calcul: "exacte" };
-      return { casParticulier: e.termesG.every((t) => t.type === "constante") ? "g-constante" : null, calcul: "exacte" };
+      if (e.sousType === "parametre") return { casParticulier: null };
+      {
+        const zero = (e.r1 === 0 || e.r2 === 0) && (e.sousType === "bornesDonnees" ? "borne-nulle" : "racine-nulle");
+        if (e.termesG.length === 0) return { casParticulier: cas(["g-nulle", zero]), calcul: "exacte" };
+        return { casParticulier: cas([e.termesG.every((t) => t.type === "constante") && "g-constante", zero]), calcul: "exacte" };
+      }
   }
 }

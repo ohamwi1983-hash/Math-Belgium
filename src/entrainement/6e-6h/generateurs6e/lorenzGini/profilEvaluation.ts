@@ -15,10 +15,13 @@ import { estExposantFractionnaire } from "./index";
  *   comparaison de polynômes ; ABSENT pour les variantes dont toutes les instances sont exactes
  *   (lecture d'un polynôme, paramètre) — une contrainte « calculatrice » y serait sans objet.
  */
+export const LIBELLE_CAS_LORENZ_GINI = "Inclure un cas particulier (courbe exponentielle avec k = 1 : pas de division par k)";
+
 export function profilLorenzGini(e: ExerciceLorenzGini): ProfilInstance {
   switch (e.variante) {
     case "lecture":
-      if (e.courbe.famille === "expo") return { casParticulier: null, calcul: "calculatrice", forme: "lecture:expo" };
+      // k = 1 : la division par k de la primitive disparaît — cas particulier facultatif (10/12/2026).
+      if (e.courbe.famille === "expo") return { casParticulier: e.courbe.parametre === 1 ? "k1" : null, calcul: "calculatrice", forme: "lecture:expo" };
       // Exposant fractionnaire : primitive et lecture plus exigeantes → forme à part (même difficulté
       // dans toutes les séries).
       return { casParticulier: null, forme: `lecture:${e.courbe.famille}${estExposantFractionnaire(e.courbe) ? "-frac" : ""}` };

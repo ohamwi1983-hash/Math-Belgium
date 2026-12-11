@@ -105,7 +105,7 @@ export function profilAffixesRacines(e: ExerciceAffixesRacines): ProfilInstance 
 // ---------------------------------------------------------------------------------------------
 
 export const LIBELLE_CAS_EQUATIONS_COMPLEXES =
-  "Inclure un cas particulier (équation sans terme en z ou en z², terme constant nul, solution nulle)";
+  "Inclure un cas particulier (équation sans terme en z ou en z², terme constant nul, solution nulle, coefficient de z réel ou imaginaire pur)";
 
 const nul = (v: { re: number; im: number }) => v.re === 0 && v.im === 0;
 
@@ -121,7 +121,15 @@ export function profilEquationsComplexes(e: ExerciceEquationsComplexes): ProfilI
   const variante = typeEquationsComplexes(e);
   switch (e.famille) {
     case "A":
-      if (e.sousType === "sansBarre") return { casParticulier: cas([nul(e.z) && "solution-nulle"]), forme: variante };
+      if (e.sousType === "sansBarre") {
+        // Coefficient de z après regroupement (a − c) réel ou imaginaire pur : division par un réel ou par
+        // bi au lieu du conjugué — cas particuliers facultatifs (10/12/2026).
+        const k = { re: e.a.re - e.c.re, im: e.a.im - e.c.im };
+        return {
+          casParticulier: cas([nul(e.z) && "solution-nulle", k.im === 0 && "coefficient-reel", k.re === 0 && k.im !== 0 && "coefficient-imaginaire-pur"]),
+          forme: variante,
+        };
+      }
       return { casParticulier: null, forme: variante };
     case "B":
       return { casParticulier: null, forme: variante };
@@ -134,6 +142,7 @@ export function profilEquationsComplexes(e: ExerciceEquationsComplexes): ProfilI
       return { casParticulier: cas([nul(e.b) && "sans-terme-en-z2"]), forme: uReels ? "E-u-reels" : "E-u-complexes" };
     }
     case "F":
-      return { casParticulier: null, forme: variante };
+      // Facteur du second degré z² + q² (p = 0) : racines ±qi immédiates — cas particulier facultatif (10/12/2026).
+      return { casParticulier: cas([e.p === 0 && "sans-terme-en-z"]), forme: variante };
   }
 }

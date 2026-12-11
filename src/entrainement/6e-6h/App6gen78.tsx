@@ -24,6 +24,11 @@ import { phasesPourExercice } from "./moteur6e/typesFonctionAire";
 import { correctionDetailleeFonctionAire } from "./generateurs6e/fonctionAire/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilFonctionAire } from "./generateurs6e/fonctionAire/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen78", profilFonctionAire);
 
 /**
  * `6gen78` — « La fonction aire » (chapitre 4 de 6e, section `integralesdefinies`). Données : la
@@ -36,7 +41,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFonctionAire {
-  return demarrerSessionFonctionAire(REGLAGES_DEMO, genererExerciceFonctionAire);
+  return demarrerSessionFonctionAire(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceFonctionAire));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -130,7 +135,7 @@ export function App6gen78() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionFonctionAire(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteFonctionAire)));
+    reinitialiser(demarrerSessionFonctionAire(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteFonctionAire), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

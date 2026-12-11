@@ -3,6 +3,8 @@ import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceTL, PhaseTL } from "./core6e/traduireLieu";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceTL } from "./generateurs6e/traduireLieu";
 import { DEFINITION_TL } from "./ui6e/formatTraduireLieu";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilTL } from "./generateurs6e/traduireLieu/exportEvaluation";
 
 /**
  * `6gen128` — « Traduire un lieu : réciproque et points exclus » (6e ch. 9, § 4, processus 3
@@ -19,6 +21,8 @@ const CONFIG: ConfigAppEcrans<ExerciceTL, PhaseTL> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceTL,
   genererVariante: construireAvecVariante,
+  // Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("6gen128", profilTL),
   nombrePuces: 4,
   largeurFigure: 340,
   figureToujoursVisible: true,

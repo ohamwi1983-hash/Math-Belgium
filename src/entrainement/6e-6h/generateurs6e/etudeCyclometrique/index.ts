@@ -5,9 +5,10 @@ import { TABLE_ARCTAN_DROITE, TABLE_ARC_RACINE } from "../../core6e/etudeCyclome
  * Couche A — générateur de `6gen157` « Étude d'une fonction cyclométrique ». `Math.random()` seul
  * (`?code=`). Tous les extremums, bornes et limites sont des valeurs remarquables exactes ; l'ordre
  * des quatre descriptions de variations (choix fermé) est tiré avec l'instance.
- * - `arctan-droite` : k ∈ {2, 4, 4/3} ; `x-arctan` : k ∈ {1, 2, 3} ;
+ * - `arctan-droite` : k ∈ {2, 4, 4/3} ; `x-arctan` : k ∈ {1, …, 6} (élargi le 10/12/2026) ;
  * - `arc-racine` : arcsin ou arccos, k ∈ {2, √2, −2, −√2} (maximum ou minimum intérieur, 50/50) ;
- * - `arctan-inverse` : k ∈ {1, 2, 3, −1, −2} (décroissante / croissante sur chaque intervalle).
+ * - `arctan-inverse` : k ∈ {1, …, 5, −1, −2, −3} (décroissante / croissante sur chaque intervalle ;
+ *   élargi le 10/12/2026).
  */
 
 function parmi<T>(t: readonly T[]): T {
@@ -30,7 +31,9 @@ export function construire(variante: VarianteEtudeCyclo): ExerciceEtudeCyclo {
       return { variante, d, ordre: permutation(4), cleCollecteur: `${variante}/k${d.kn}-${d.kd}` };
     }
     case "x-arctan": {
-      const k = parmi([1, 2, 3] as const);
+      // k élargi le 10/12/2026 (audit « exercices bidons » : 3 fonctions seulement, k = 1 cas particulier
+      // facultatif) — change les `?code=` de cette variante.
+      const k = parmi([1, 2, 3, 4, 5, 6] as const);
       return { variante, k, ordre: permutation(4), cleCollecteur: `${variante}/k${k}` };
     }
     case "arc-racine": {
@@ -38,7 +41,8 @@ export function construire(variante: VarianteEtudeCyclo): ExerciceEtudeCyclo {
       return { variante, d, ordre: permutation(4), cleCollecteur: `${variante}/${d.arc}/${d.signe > 0 ? "max" : "min"}` };
     }
     case "arctan-inverse": {
-      const k = parmi([1, 2, 3, -1, -2]);
+      // k élargi le 10/12/2026 (même raison ; |k| = 1 cas particulier facultatif) — change les `?code=`.
+      const k = parmi([1, 2, 3, 4, 5, -1, -2, -3]);
       return { variante, k, ordre: permutation(4), cleCollecteur: `${variante}/${k > 0 ? "decroissante" : "croissante"}` };
     }
   }

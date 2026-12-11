@@ -24,7 +24,7 @@ import {
 import { figureLecture, figuresAssocier } from "../../ui6e/figureCourbeLogarithmique";
 import { PHASES_ASSOCIER, PHASES_LECTURE } from "../../moteur6e/typesLireCourbeLogarithmique";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLireCourbeLogarithmique } from "./index";
-import { profilLireCourbeLogarithmique } from "./profilEvaluation";
+import { profilLireCourbeLogarithmique, LIBELLE_CAS_LIRE_COURBE_LOG } from "./profilEvaluation";
 import { correctionDetailleeLireCourbeLogarithmique } from "./corrigeDetaille";
 
 /**
@@ -189,6 +189,7 @@ function bareme(e: ExerciceLireCourbeLogarithmique): BaremeExercice {
 
 export const adaptateurEvaluationLireCourbeLogarithmique: AdaptateurFeuilleExercices<ExerciceLireCourbeLogarithmique> = {
   profilInstance: profilLireCourbeLogarithmique,
+  libelleCasParticulier: LIBELLE_CAS_LIRE_COURBE_LOG,
   titreDocument: "Lire une courbe logarithmique — Évaluation",
   nomFichierBase: "lire-courbe-logarithmique",
   genererInstance: genererExerciceLireCourbeLogarithmique,

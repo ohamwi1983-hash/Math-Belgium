@@ -7,9 +7,13 @@
  *   transformation (6gen40), le cas de triangle (6gen41 : isocèle, rectangle, les deux, aucun ;
  *   alignés / perpendiculaires / ni l'un ni l'autre…) ou le sous-type (6gen42) — les autres séries
  *   reproduisent cette structure avec d'autres nombres ;
- * - AUCUN cas particulier : chaque question de ces trois générateurs est un exercice complet, et
- *   leurs issues (isocèle ou non, cohérent ou non, parallèles ou non, |z′| = 1 ou non) sont des
+ * - leurs issues (isocèle ou non, cohérent ou non, parallèles ou non, |z′| = 1 ou non) sont des
  *   VERDICTS — jamais filtrés comme cas particuliers (mesures : voir le rapport du lot R3) ;
+ * - cas particuliers FACULTATIFS (audit « exercices bidons », 10/12/2026 — ce sont les DONNÉES qui
+ *   rendent une étape inutile, jamais l'issue) : 6gen40 rotation d'angle π (A_rotation,
+ *   A_rotationTranslation : simple changement de signe) et z_B réel (B_produit : homothétie) ; 6gen41 E
+ *   et 6gen42 E : segments parallèles aux axes (réponse lisible sur les coordonnées) ; 6gen42 B_argument /
+ *   B_argumentPi : angle multiple de π/2 (lieu x = a ou y = b, lisible) ;
  * - `calcul` : valeurs exactes partout (affixes entières, angles remarquables, radicaux), SAUF
  *   6gen41 B (angles du triangle en degrés au dixième, loi des cosinus : calculatrice, 5 000 tirages
  *   sur 5 000) et 6gen42 E quand l'argument du rapport n'est pas un angle remarquable (« ni
@@ -44,9 +48,26 @@ export function formeTransformationsPlan(e: ExerciceTransformationsPlan): string
   }
 }
 
+export const LIBELLE_CAS_TRANSFORMATIONS_PLAN = "Inclure un cas particulier (rotation d'angle π, facteur z_B réel)";
+
+const anglePi = (numerique: number) => Math.abs(Math.abs(numerique) - Math.PI) < 1e-9;
+
 export function profilTransformationsPlan(e: ExerciceTransformationsPlan): ProfilInstance {
-  return { casParticulier: null, forme: formeTransformationsPlan(e) };
+  const forme = formeTransformationsPlan(e);
+  if (e.famille === "A" && (e.parametres.sousType === "rotation" || e.parametres.sousType === "rotationTranslation")) {
+    return { casParticulier: anglePi(e.parametres.angle.numerique) ? "angle-pi" : null, forme };
+  }
+  if (e.famille === "B" && e.sousType === "produit") return { casParticulier: e.zB.b === 0 ? "facteur-reel" : null, forme };
+  return { casParticulier: null, forme };
 }
+
+/** Segment [P ; Q] parallèle à un axe (horizontal ou vertical). */
+const paralleleAxe = (p: { re: number; im: number }, q: { re: number; im: number }) => p.re === q.re || p.im === q.im;
+const paralleleAxeAB = (p: { a: number; b: number }, q: { a: number; b: number }) => p.a === q.a || p.b === q.b;
+
+export const LIBELLE_CAS_TRIANGLES_COMPLEXES = "Inclure un cas particulier (côtés parallèles aux axes : réponse lisible sur les coordonnées)";
+export const LIBELLE_CAS_COMPLEXES_AVANCES =
+  "Inclure un cas particulier (angle multiple de π/2 : demi-droite ou droite parallèle à un axe ; droites parallèles aux axes)";
 
 // ---------------------------------------------------------------------------------------------
 // 6gen41 — triangles et nombres complexes.
@@ -71,6 +92,10 @@ export function formeTrianglesComplexes(e: ExerciceTrianglesComplexes): string {
 
 export function profilTrianglesComplexes(e: ExerciceTrianglesComplexes): ProfilInstance {
   if (e.famille === "B") return { casParticulier: null, calcul: "calculatrice", forme: formeTrianglesComplexes(e) };
+  if (e.famille === "E") {
+    const axes = paralleleAxe(e.A, e.B) && paralleleAxe(e.A, e.C);
+    return { casParticulier: axes ? "segment-parallele-axe" : null, forme: formeTrianglesComplexes(e) };
+  }
   return { casParticulier: null, forme: formeTrianglesComplexes(e) };
 }
 
@@ -102,8 +127,13 @@ export function formeComplexesAvances(e: ExerciceComplexesAvances): string {
 
 export function profilComplexesAvances(e: ExerciceComplexesAvances): ProfilInstance {
   const forme = formeComplexesAvances(e);
+  if (e.famille === "B" && (e.sousType === "argument" || e.sousType === "argumentPi") && e.theta) {
+    const surAxe = Math.abs((2 * e.theta.numerique) / Math.PI - Math.round((2 * e.theta.numerique) / Math.PI)) < 1e-9;
+    return { casParticulier: surAxe ? "angle-sur-axe" : null, forme };
+  }
   if (e.famille !== "E") return { casParticulier: null, forme };
-  if (!argumentRemarquableE(e)) return { casParticulier: null, calcul: "calculatrice", forme };
+  const axes = paralleleAxeAB(e.zA, e.zB) && paralleleAxeAB(e.zC, e.zD) ? "segment-parallele-axe" : null;
+  if (!argumentRemarquableE(e)) return { casParticulier: axes, calcul: "calculatrice", forme };
   // Parallèles / perpendiculaires : pas de `calcul` ; « aucun » à argument remarquable reste `exacte`.
-  return e.statut === "aucun" ? { casParticulier: null, calcul: "exacte", forme } : { casParticulier: null, forme };
+  return e.statut === "aucun" ? { casParticulier: axes, calcul: "exacte", forme } : { casParticulier: axes, forme };
 }

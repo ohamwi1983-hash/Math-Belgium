@@ -63,11 +63,16 @@ import { cibleLimitesExpo } from "./ui6e/retoursExponentielles";
 /** Écrans dont la réponse est la valeur d'une limite (un nombre, forme exacte ou approchée). */
 const PHASES_VALEUR_LIMITE: ReadonlySet<string> = new Set(["cGlobale", "gConclure", "hConclure", "iConclure", "jConclure", "kConclure", "lConclure", "nConclure"]);
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLimitesExponentielles } from "./generateurs6e/profilsEvaluationExponentielles";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen6", profilLimitesExponentielles);
 
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLimiteExponentielle {
-  return demarrerSessionLimiteExponentielle(REGLAGES_DEMO, genererExerciceLimiteExponentielle);
+  return demarrerSessionLimiteExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLimiteExponentielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -187,7 +192,7 @@ export function App6gen6() {
     setEnAttente(null);
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
-    setEtat(demarrerSessionLimiteExponentielle(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionLimiteExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

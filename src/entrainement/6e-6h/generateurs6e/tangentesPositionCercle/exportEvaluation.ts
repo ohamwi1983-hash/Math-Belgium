@@ -12,7 +12,9 @@ import { correctionDetaillee126 } from "./corrigeDetaille";
  * Adaptateur papier de `6gen126` « Tangentes et position relative droite–cercle ». Énoncé papier =
  * cercle (et droite ou point) + consigne globale ; les écrans deviennent les étapes du corrigé (figure :
  * droite et points communs, tangente(s) et points de contact). La POSITION (variante `position`) et la
- * tangente verticale sont des verdicts : jamais dans `forme` (= la variante), jamais cas particulier ;
+ * tangente verticale de `tangentesExterieur` sont des verdicts : jamais dans `forme` (= la variante), jamais
+ * cas particulier (tangente verticale ou horizontale en T de `tangentePoint` : cas particulier depuis le
+ * 10/12/2026, voir `profil126`) ;
  * critères identiques pour toutes les issues. Aucun `calcul` (la démarche est évaluée, décision du
  * 24/11). Regroupement a), b), c) : entrée `6gen126` de `REGROUPEMENTS` (une forme par variante, ligne
  * = le cercle et la droite / le point).
@@ -74,9 +76,19 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
+/** Cas particuliers facultatifs (10/12/2026, audit « exercices bidons ») — la POSITION (extérieure, tangente,
+ * sécante) reste un verdict, jamais filtrée :
+ * - `position` : droite parallèle à un axe (`droite-axe`) — la distance se lit |y_Ω − k| sans la formule ;
+ * - `tangentePoint` : rayon ΩT parallèle à un axe (`tangente-axe`) — tangente x = k ou y = k, l'étape « pente
+ *   du rayon, puis pente perpendiculaire » disparaît. `tangentesExterieur` inchangé : la verticale y est le
+ *   piège (un verdict). */
 export function profil126(e: E): ProfilInstance {
+  if (e.variante === "position" && e.droite) return { casParticulier: e.droite.a === 0 || e.droite.b === 0 ? "droite-axe" : null, forme: e.variante };
+  if (e.variante === "tangentePoint" && e.T) return { casParticulier: e.T.x === e.O.x || e.T.y === e.O.y ? "tangente-axe" : null, forme: e.variante };
   return { casParticulier: null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_126 = "Inclure un cas particulier (droite parallèle à un axe, tangente verticale ou horizontale en T)";
 
 export const adaptateurEvaluation126: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Tangentes et position relative droite–cercle — Évaluation",
@@ -92,4 +104,5 @@ export const adaptateurEvaluation126: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil126,
+  libelleCasParticulier: LIBELLE_CAS_126,
 };

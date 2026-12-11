@@ -45,6 +45,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeInequationsExpo, etapesExistenceIneqExpo, lettrePhaseInequationExpo } from "./generateurs6e/inequationsExponentielles/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilInequationsExponentielles } from "./generateurs6e/profilsEvaluationExponentielles";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen10", profilInequationsExponentielles);
 
 /** Séquence RÉELLEMENT traversée par la famille de l'exercice courant — même reconstruction que
  * `sequencePourExercice` (`ui6e/recapitulatifInequationsExponentielles.ts`, non exporté), répliquée
@@ -75,7 +80,7 @@ function libelleVerdict(id: string): string {
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionInequationExponentielle {
-  return demarrerSessionInequationExponentielle(REGLAGES_DEMO, genererExerciceInequationExponentielle);
+  return demarrerSessionInequationExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceInequationExponentielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -159,7 +164,7 @@ export function App6gen10() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setEtat(
-      demarrerSessionInequationExponentielle(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])),
+      demarrerSessionInequationExponentielle(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)),
     );
   }
 

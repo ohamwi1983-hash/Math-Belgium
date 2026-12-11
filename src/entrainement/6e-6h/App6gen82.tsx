@@ -38,6 +38,11 @@ import { phasesPourExercice } from "./moteur6e/typesLorenzGini";
 import { correctionDetailleeLorenzGini } from "./generateurs6e/lorenzGini/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLorenzGini } from "./generateurs6e/lorenzGini/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen82", profilLorenzGini);
 
 /**
  * `6gen82` — « Inégalités de revenus : courbe de Lorenz et coefficient de Gini » (chapitre 4 de 6e,
@@ -51,7 +56,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLorenz {
-  return demarrerSessionLorenz(REGLAGES_DEMO, genererExerciceLorenzGini);
+  return demarrerSessionLorenz(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLorenzGini));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -138,7 +143,7 @@ export function App6gen82() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionLorenz(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteLorenzGini)));
+    reinitialiser(demarrerSessionLorenz(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as IdVarianteLorenzGini), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

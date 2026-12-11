@@ -501,6 +501,62 @@ GÉNÉRATION seulement là où le professeur l'a dite. Ids joints par « + » co
   test) : gen13 racine carrée et cube niveau 2, gen123, gen24 — 20 tirages neufs chacun sans cas particulier, `?code=`
   d'un cas particulier rouvert à l'identique, 0 erreur console ; case de gen7 au panneau (1 280 px, iPhone 13).
 
+### 6e (6h) — cas déclarés générateur par générateur (10/12/2026)
+
+Corrections des rapports d'audit `audit-bidons/6eA` et `6eB` (section 1 retenue en entier, points « à trancher »
+tranchés par les règles du professeur). Toutes dans les `profilInstance` (aucun générateur touché, hors contraintes
+ci-dessous) ; « + » quand plusieurs identifiants s'appliquent. Fréquences = part des 300 graines de la sonde.
+- **Nouveaux identifiants** : 6gen2 `valeur-nulle` (valeur 0 : arctan 0, arccos 1, arcsin(sin 0)… ; 9–16 %) ;
+  6gen3 `argument-sans-constante` (arcf(ax) ou solution 0 évidente, angleLineaire 22 % ; asin_atan à deux
+  arguments sans constante 14 %), `memes-constantes` (memeArcfonction 16 %) ; 6gen6 H, I, J, K
+  `argument-sans-constante` (x₀ = 0, 18 %) ; 6gen9 `solution-nulle` (x = 0 : A1, A2, C — t = 1 compris, C-direct /
+  carré déguisé 54 % avec `sans-terme-en-t`, C-regroupement 37 %), `argument-sans-constante` (A1 n = 0),
+  `trinome-sans-constante` (A3 22 %), `sans-terme-en-t` (C direct / carré déguisé, B = 0) ; 6gen10 A
+  `second-membre-1`, `argument-sans-constante` (21 %) ; 6gen11 B `argument-sans-constante` (e^(k/x), 14 %) ;
+  6gen14 C `trinome-sans-constante` et `solution-nulle` (18 %), E `trinome-sans-constante` (7 %) ; 6gen21 C
+  `trinome-sans-constante` (|p| = q, 27 % en plus des 19 % « centré en 0 ») ; 6gen23 G2 `division-par-x` (15 %),
+  G1 `racine-nulle` (21 %) ; 6gen25 `borne-nulle` (simple_* et moyenne_*, 17–65 %) et parametre_polynomiale
+  `solution-nulle` (17 %) ; 6gen26 D `borne-nulle` (bornes données) / `racine-nulle` (bornes à trouver) ; 6gen27 B, C
+  `racine-nulle` ; 6gen28 C `borne-nulle` (58 %) ; 6gen36 A_sansBarre `coefficient-reel` / `coefficient-imaginaire-pur`
+  (coefficient de z après regroupement, 15 %), F `sans-terme-en-z` (p = 0, 14 %) ; 6gen40 `angle-pi` (A_rotation,
+  A_rotationTranslation 32 %), `facteur-reel` (B_produit 26 %) ; 6gen41 E et 6gen42 E_paralleles /
+  E_perpendiculaires `segment-parallele-axe` (18–19 %) ; 6gen42 B_argument / B_argumentPi `angle-sur-axe` (θ multiple
+  de π/2 : 22 % / 50 %) ; 6gen53 B_exactement `aucun-succes` (P(X = 0), 4 %) ; 6gen58 C `centreSurUnAxe` étendu
+  (22 %) ; 6gen78 extremums `extremum-au-depart` (10 %) ; 6gen79 encadrer / moyenne `minimum-nul` (28–29 %) ; 6gen82
+  lecture-expo `k1` (26 %) ; 6gen84 bornes `borne-nulle` (scénario B1, 51 %) ; 6gen85 lecture `translation-nulle`
+  (c = 0 ou d = 0, 25 %) ; 6gen87 point / origine `ln-nul` (argument du logarithme égal à 1 au point de contact,
+  15 % / 9 %) ; 6gen91 `sans-constante` (d = 0 en ln-sur-x 25 %, b = 0 en x-ln-x 13 %) ; 6gen103 bloc
+  `bloc-identique` (voyelles toutes identiques, 30 %) ; 6gen124 `cote-axe` (côté [AB] parallèle à un axe : la
+  médiatrice de [AB] et la hauteur issue de C demandées se lisent ; 8–12 %) ; 6gen126 position `droite-axe` (25 %),
+  tangentePoint `tangente-axe` (rayon ΩT parallèle à un axe, 25 % ; tangentesExterieur inchangé : la verticale y est le
+  piège) ; 6gen128 droites `droite-axe` (lieu à distance d'une droite parallèle à un axe, 4 %) ; 6gen129 astroïde /
+  cercle `coefficient-1` (49 % / 21 %) ; 6gen157 x-arctan / arctan-inverse `k1` (|k| = 1) ; 6gen158
+  `une-transformation` (trois paramètres neutres sur quatre : m = 1, n = 0, k = 1, c = 0 ; 3–5 %).
+- **Retirés** (nombre « rond », aucune étape en moins) : 6gen26 `aire-entiere`, 6gen28 `borne-entiere`, 6gen60
+  `excentriciteRationnelle` (lot S ne l'avait retiré que des variantes « distance des directrices »). **Gardé** :
+  6gen45 `unitaire` (les puissances de b disparaissent). **Laissés** (décisions) : 6gen36 D Δ imaginaire pur, 6gen111,
+  6gen118, 6gen132 a² = 1, 6gen133 (centre sur un axe : on dessine autant).
+- **Libellés** au format « Inclure un cas particulier (…) » partout (6gen95 et 6gen148 uniformisés ; libellé créé
+  pour chaque générateur qui n'en avait pas).
+- **Contraintes de génération** (ajoutées dans la boucle de retirage existante, ou tables élargies) : 6gen36
+  E_complexe — au moins un coefficient non réel (6 codes sur 300 changent) ; 6gen158 — jamais la fonction de référence
+  (quatre neutres ; arccos 1 / 300, arctan 3 / 300) : par défaut, au moins deux paramètres non neutres (trois neutres
+  = cas particulier) ; 6gen157 — k élargi (x-arctan {1, …, 6}, arctan-inverse {1, …, 5, −1, −2, −3} : il n'y avait que
+  3 à 5 fonctions) : la plupart des codes de ces deux variantes changent (248 et 185 / 300, tirage libre 106 / 300).
+- **Applis branchées** (une ligne `CAS` / `casParticulier`) : 6gen2, 6, 9, 10, 11, 40, 41, 42, 53, 78, 79, 82, 84, 85,
+  87, 91, 103, 124, 126, 128, 129, 157, 158 (les autres l'étaient déjà).
+- **Effets à connaître** : variété réduite là où le cas était fréquent (6gen9 C-regroupement 8 → 5 énoncés : deux
+  lignes identiques possibles dans une feuille de six ; 6gen28 C 27 → 9 ; 6gen129 astroïde 18 → 9 ; 6gen84 bornes
+  30 → 15 ; 6gen25 moyenne_A_diviserProduit 72 → 24) ; part des verdicts déplacée par le filtrage des DONNÉES (6gen41
+  E alignés / perpendiculaires / aucun 33-33-33 → 31-31-38 ; 6gen9 C-direct « aucune solution » 10 → 21 %).
+- **Mesures** (300 tirages par variante et par chemin, 36 générateurs) : 0 cas particulier sur 89 400 tirages « nouvel
+  exercice », 78 600 de feuille, 78 600 d'évaluation ; case cochée → dernière question particulière 125 fois sur 125, aucune
+  autre ; aucune variante « entièrement particulière » ; surcoût 1,19 essai en moyenne, au plus 1,7 ms en moyenne (6gen25).
+  Rejeu de 300 graines × variante contre la base : identique partout sauf les trois contraintes ci-dessus. Plans
+  enregistrés (feuille, évaluation 2 séries, avec et sans cas coché) rendus base / lot : 14 / 14 documents identiques sans
+  6gen36 / 6gen157 / 6gen158. Playwright (build de test) 6gen9, 6gen25, 6gen40, 6gen158 : 20 tirages neufs sans cas
+  particulier, `?code=` de cas particulier rouvert à l'identique sans filtre, 0 erreur console.
+
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
 L'écran marque le point caractéristique et le « point croix » et donne leurs coordonnées ; sur

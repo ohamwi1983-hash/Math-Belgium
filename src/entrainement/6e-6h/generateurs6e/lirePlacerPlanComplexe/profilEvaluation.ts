@@ -19,7 +19,7 @@ import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceLirePlacer } from "../../core6e/lirePlacerPlanComplexe.types";
 import { cSurAxe } from "../../moteur6e/modeleLirePlacerPlanComplexe";
 
-export const LIBELLE_CAS_LIRE_PLACER = "Point C sur un axe (module entier, argument immédiat)";
+export const LIBELLE_CAS_LIRE_PLACER = "Inclure un cas particulier (point C sur un axe : module entier, argument immédiat)";
 
 export function profilLirePlacer(e: ExerciceLirePlacer): ProfilInstance {
   return { casParticulier: cSurAxe(e.c) ? "axe" : null, forme: e.variante };

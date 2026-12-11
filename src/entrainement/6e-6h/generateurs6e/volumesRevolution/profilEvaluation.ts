@@ -20,16 +20,23 @@ import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceVolumesRevolution } from "../../core6e/volumesRevolution.types";
 
 export const LIBELLE_CAS_VOLUMES_REVOLUTION =
-  "Inclure un cas particulier (borne nulle, racines opposées, droite horizontale, f(x) = √x)";
+  "Inclure un cas particulier (borne nulle, racines opposées ou racine nulle, droite horizontale, f(x) = √x)";
 
+function cas(liste: (string | false)[]): string | null {
+  const presents = liste.filter((c): c is string => !!c);
+  return presents.length === 0 ? null : presents.join("+");
+}
+
+/** Ajouté le 10/12/2026 (audit « exercices bidons ») : racine nulle en B (f sans terme constant) et en C
+ * (f − g sans terme constant, intersection en 0) — mise en évidence immédiate, borne 0. */
 export function profilVolumesRevolution(e: ExerciceVolumesRevolution): ProfilInstance {
   switch (e.famille) {
     case "A":
       return { casParticulier: e.a === 0 || e.b === 0 ? "borne-nulle" : null };
     case "B":
-      return { casParticulier: e.r1 === -e.r2 ? "racines-opposees" : null };
+      return { casParticulier: cas([e.r1 === -e.r2 && "racines-opposees", (e.r1 === 0 || e.r2 === 0) && "racine-nulle"]) };
     case "C":
-      return { casParticulier: e.termesG.every((t) => t.type === "constante") ? "g-constante" : null };
+      return { casParticulier: cas([e.termesG.every((t) => t.type === "constante") && "g-constante", (e.r1 === 0 || e.r2 === 0) && "racine-nulle"]) };
     case "D":
       return { casParticulier: e.kNum === e.kDen ? "k-1" : null };
   }

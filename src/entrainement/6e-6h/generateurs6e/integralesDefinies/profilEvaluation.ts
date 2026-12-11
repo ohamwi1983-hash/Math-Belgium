@@ -21,22 +21,30 @@ import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceIntegralesDefinies } from "../../core6e/integralesDefinies.types";
 import { formeExacteExigee } from "../../moteur6e/verificationIntegralesDefinies";
 
-export const LIBELLE_CAS_INTEGRALES_DEFINIES = "Inclure un cas particulier (valeur moyenne sur un intervalle de longueur 1, intégrale nulle par symétrie)";
+export const LIBELLE_CAS_INTEGRALES_DEFINIES =
+  "Inclure un cas particulier (borne nulle, valeur moyenne sur un intervalle de longueur 1, intégrale nulle par symétrie, une valeur de m nulle)";
 
 function cas(liste: (string | false)[]): string | null {
   const presents = liste.filter((c): c is string => !!c);
   return presents.length === 0 ? null : presents.join("+");
 }
 
+/** Cas particuliers facultatifs ajoutés le 10/12/2026 (audit « exercices bidons ») : borne nulle (harmonisé
+ * avec 6gen26 / 6gen27 / 6gen28 / 6gen84) et, pour le paramètre polynomial, une des valeurs de m égale à 0
+ * (équation du second degré en m sans terme constant). Le NOMBRE de valeurs de m reste un verdict. */
 export function profilIntegralesDefinies(e: ExerciceIntegralesDefinies): ProfilInstance {
-  if (e.scenario === "parametre") return { casParticulier: null };
+  if (e.scenario === "parametre") {
+    const mNulle = e.technique === "polynomiale" && e.solutionsM.some((m) => Math.abs(m) < 1e-9);
+    return { casParticulier: mNulle ? "solution-nulle" : null };
+  }
   const integrale = e.primitive.primitiveReference(e.b) - e.primitive.primitiveReference(e.a);
   const nulle = Math.abs(integrale) < 1e-9 && Math.abs(e.a + e.b) < 1e-9;
+  const borneNulle = e.a === 0 || e.b === 0;
   // Forme exacte exigée : `calcul` absent (tirée « interdite » ET « autorisée »).
   const calcul = formeExacteExigee(e) ? {} : { calcul: "exacte" as const };
-  if (e.scenario === "simple") return { casParticulier: nulle ? "integrale-nulle" : null, ...calcul };
+  if (e.scenario === "simple") return { casParticulier: cas([borneNulle && "borne-nulle", nulle && "integrale-nulle"]), ...calcul };
   return {
-    casParticulier: cas([Math.abs(e.b - e.a - 1) < 1e-9 && "intervalle-longueur-1", nulle && "integrale-nulle"]),
+    casParticulier: cas([borneNulle && "borne-nulle", Math.abs(e.b - e.a - 1) < 1e-9 && "intervalle-longueur-1", nulle && "integrale-nulle"]),
     ...calcul,
   };
 }

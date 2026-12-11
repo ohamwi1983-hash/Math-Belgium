@@ -5,7 +5,7 @@ import type { ExerciceEncadrerIntegrales } from "../core6e/encadrerIntegrales.ty
  * Profil de tirage équilibré de `6gen79` « Comparer et encadrer des intégrales »
  * (`.claude/rules/feuilles-evaluations.md`, « Tirage équilibré des évaluations »).
  *
- * - Aucun cas particulier : chaque instance fait toutes ses étapes. Les VERDICTS (signe de f,
+ * - Cas particulier facultatif `minimum-nul` (encadrer, moyenne ; 10/12/2026). Les VERDICTS (signe de f,
  *   f ≤ g / f ≥ g / changement de signe, sens de variation d'une fonction monotone) ne sont jamais
  *   un cas particulier ni une composante de `forme` : ils restent tirés au hasard dans chaque série
  *   (signe 1/2–1/2, comparaison 1/3 chacune).
@@ -29,6 +29,10 @@ export function profilEncadrerIntegrales(e: ExerciceEncadrerIntegrales): ProfilI
       return { casParticulier: null, forme: "comparer", calcul: "exacte" };
     case "encadrer":
     case "moyenne":
-      return { casParticulier: null, forme: `${e.variante}-${e.structure}`, calcul: e.calcul };
+      // Minimum nul : la borne inférieure 0 de l'encadrement est immédiate — cas particulier facultatif
+      // (10/12/2026, jugé douteux, donc retiré par défaut).
+      return { casParticulier: e.m.valeur === 0 ? "minimum-nul" : null, forme: `${e.variante}-${e.structure}`, calcul: e.calcul };
   }
 }
+
+export const LIBELLE_CAS_ENCADRER_INTEGRALES = "Inclure un cas particulier (minimum nul : borne inférieure 0 immédiate)";

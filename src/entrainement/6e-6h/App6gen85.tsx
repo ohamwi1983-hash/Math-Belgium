@@ -36,6 +36,11 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilLireCourbeLogarithmique } from "./generateurs6e/lireCourbeLogarithmique/profilEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("6gen85", profilLireCourbeLogarithmique);
 
 /**
  * `6gen85` — « Lire une courbe logarithmique » (chapitre 3 de 6e, section `parametres`,
@@ -48,7 +53,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLireCourbeLogarithmique {
-  return demarrerSessionLireCourbeLogarithmique(REGLAGES_DEMO, genererExerciceLireCourbeLogarithmique);
+  return demarrerSessionLireCourbeLogarithmique(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceLireCourbeLogarithmique));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -164,7 +169,7 @@ export function App6gen85() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionLireCourbeLogarithmique(REGLAGES_DEMO, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0])));
+    reinitialiser(demarrerSessionLireCourbeLogarithmique(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id as Parameters<typeof construireAvecVarianteId>[0]), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

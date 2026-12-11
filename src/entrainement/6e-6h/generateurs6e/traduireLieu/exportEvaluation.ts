@@ -75,9 +75,14 @@ function bareme(e: E): BaremeExercice {
 }
 
 /** `forme` = variante seule (jamais la situation ni le nombre de points exclus). */
+/** Cas particulier facultatif `droite-axe` (10/12/2026, audit « exercices bidons ») : lieu des points à
+ * distance donnée d'une droite d parallèle à un axe — x = k ± h ou y = k ± h, sans formule de distance. */
 export function profilTL(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  const droiteAxe = e.variante === "droites" && e.situation === "distance" && (e.d.a === 0 || e.d.b === 0);
+  return { casParticulier: droiteAxe ? "droite-axe" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_TL = "Inclure un cas particulier (distance à une droite parallèle à un axe)";
 
 export const adaptateurEvaluationTL: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Traduire un lieu : réciproque et points exclus — Évaluation",
@@ -93,4 +98,5 @@ export const adaptateurEvaluationTL: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilTL,
+  libelleCasParticulier: LIBELLE_CAS_TL,
 };

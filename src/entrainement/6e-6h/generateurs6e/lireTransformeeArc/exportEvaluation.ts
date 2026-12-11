@@ -2,7 +2,7 @@ import type { AdaptateurFeuilleExercices, BaremeExercice, BlocCorrection, Criter
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { latex, texte } from "../../../export/corrigeTableau";
 import type { ExerciceLireTransformee, VarianteLireTransformee } from "../../core6e/lireTransformeeArc";
-import { kV } from "../../core6e/lireTransformeeArc";
+import { kV, parametresNeutres } from "../../core6e/lireTransformeeArc";
 import { consigne, consigneGenerale, figure, formeL, phases, reponse } from "../../ui6e/formatLireTransformeeArc";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLireTransformee } from "./index";
 import { correctionDetailleeLireTransformee } from "./corrigeDetaille";
@@ -89,8 +89,13 @@ function bareme(e: E): BaremeExercice {
 export function profilLireTransformee(e: E): ProfilInstance {
   // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
   // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: null, forme: e.variante };
+  // Cas particulier facultatif `une-transformation` (10/12/2026, audit « exercices bidons ») : trois des
+  // quatre paramètres neutres (m = 1, n = 0, k = 1, c = 0) — la fonction de référence elle-même (quatre
+  // neutres) n'est plus tirée (contrainte du générateur).
+  return { casParticulier: parametresNeutres(e) >= 3 ? "une-transformation" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_LIRE_TRANSFORMEE = "Inclure un cas particulier (une seule transformation de la fonction de référence)";
 
 export const adaptateurEvaluationLireTransformee: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Lire une transformée d'une arcfonction — Évaluation",
@@ -106,4 +111,5 @@ export const adaptateurEvaluationLireTransformee: AdaptateurFeuilleExercices<E> 
   bareme,
   enoncePapier,
   profilInstance: profilLireTransformee,
+  libelleCasParticulier: LIBELLE_CAS_LIRE_TRANSFORMEE,
 };

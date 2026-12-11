@@ -30,10 +30,15 @@ function translationsReference(expressions: CourbeLog[]): string {
   return "?";
 }
 
+export const LIBELLE_CAS_LIRE_COURBE_LOG = "Inclure un cas particulier (asymptote confondue avec l'axe Oy ou sans décalage vertical)";
+
+/** `lecture` : translation nulle (c = 0 : asymptote x = 0 ; d = 0 : aucun décalage vertical) — la valeur se
+ * lit sans calcul, cas particulier facultatif (10/12/2026, même logique que 6gen148). */
 export function profilLireCourbeLogarithmique(e: ExerciceLireCourbeLogarithmique): ProfilInstance {
   if (e.variante === "lecture") {
     const sens = e.courbe.base.num > e.courbe.base.den ? "croissante" : "decroissante";
-    return { casParticulier: null, forme: `lecture-${sens}-${translations(e.courbe.c, e.courbe.d)}` };
+    const nulle = e.courbe.c === 0 || e.courbe.d === 0;
+    return { casParticulier: nulle ? "translation-nulle" : null, forme: `lecture-${sens}-${translations(e.courbe.c, e.courbe.d)}` };
   }
   return { casParticulier: null, forme: `associer-${translationsReference(e.expressions)}` };
 }

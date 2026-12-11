@@ -37,6 +37,13 @@ export const nV = (e: ExerciceLireTransformee): number => -qVal(e.m) * e.x0;
 export const kV = (e: ExerciceLireTransformee): number => qVal(e.k);
 export const cV = (e: ExerciceLireTransformee): number => qVal(e.cPi) * Math.PI;
 
+/** Nombre de paramètres NEUTRES (m = 1, n = 0, k = 1, c = 0 : la transformation correspondante est absente).
+ * Quatre = la fonction de référence elle-même (exclue par le générateur depuis le 10/12/2026) ; trois = une
+ * seule transformation (cas particulier facultatif `une-transformation`, audit « exercices bidons »). */
+export function parametresNeutres(e: Pick<ExerciceLireTransformee, "m" | "x0" | "k" | "cPi">): number {
+  return [qVal(e.m) === 1, e.x0 === 0, qVal(e.k) === 1, qVal(e.cPi) === 0].filter(Boolean).length;
+}
+
 export function arcF(e: ExerciceLireTransformee): (u: number) => number {
   return e.variante === "arcsin" ? Math.asin : e.variante === "arccos" ? Math.acos : Math.atan;
 }
