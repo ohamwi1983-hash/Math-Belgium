@@ -1,6 +1,6 @@
 import type { ExerciceNiveau2Cubique } from "../../core/caracteristiquesAlgebriques.types";
 import { randomInt, randomIntNonNul } from "./aleatoire";
-import { FORMES_P3, construireP3, resultatP3Lisible } from "./construireP3";
+import { FORMES_P3, M_FORME4_MAX, construireP3, resultatP3Lisible } from "./construireP3";
 
 /**
  * Niveau 2, famille `racine_cubique` — `f(x) = ∛(ax+b) + (cx+d)`. Résoudre les zéros revient à
@@ -22,7 +22,10 @@ export function construireNiveau2RacineCubique(): ExerciceNiveau2Cubique {
     if (d === 0) continue;
 
     const uLibre = randomIntNonNul(-4, 4);
-    const resultat = construireP3(forme, c, d, uLibre);
+    // Forme 4 élargie à (x² + m)(Ax + B) (11/12/2026) : m tiré seulement pour elle (les graines des
+    // formes 2 et 3 ne consomment rien de plus).
+    const m = forme === "forme4" ? randomInt(1, M_FORME4_MAX) : 1;
+    const resultat = construireP3(forme, c, d, uLibre, m);
     if (!resultatP3Lisible(resultat)) continue;
     const { u: a, v: b, factorisation } = resultat;
     if (a === 0) continue;

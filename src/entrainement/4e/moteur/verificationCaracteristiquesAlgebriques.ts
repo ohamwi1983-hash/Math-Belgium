@@ -861,7 +861,7 @@ function racinesQuadratiqueReelles(A: number, B: number, C: number): number[] {
  * leur MULTIPLICITÉ (`prompt-corrections-niveau2-tests.md`, point 4 : x³ peut produire une racine
  * triple, ou une racine double + une racine simple distincte, en plus du cas 3 racines distinctes
  * déjà couvert) — dispatch sur la forme de factorisation stockée (voir `FactorisationP3`) :
- * - `sansX` (forme 4, `P3=(x²+1)(Ax+B)`) : `x²+1` jamais nul pour `x` réel, l'unique racine réelle
+ * - `sansX` (forme 4, `P3=(x²+m)(Ax+B)`, m ≥ 1) : `x²+m` jamais nul pour `x` réel, l'unique racine réelle
  *   est celle du facteur linéaire restant (multiplicité 1, jamais de racine répétée sous cette
  *   forme).
  * - `avecX` (formes 2/3, `P3=x·(Ax²+Bx+C)`) : `x=0` toujours racine, plus les racines réelles

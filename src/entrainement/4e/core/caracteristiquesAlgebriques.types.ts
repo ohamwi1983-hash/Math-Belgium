@@ -118,12 +118,13 @@ export interface ExerciceNiveau2ValeurAbsolue extends ExerciceNiveau2Commun {
  * générique (voir la construction, formes 2/3/4 de la spec ; la forme 1 est exclue) :
  * - `avecX` (formes 2/3) : `P3 = x·(Ax²+Bx+C)` — `x=0` est toujours racine, plus les racines
  *   réelles éventuelles (0, 1 ou 2, selon signe du discriminant) du facteur quadratique restant.
- * - `sansX` (forme 4) : `P3 = (x²+1)(Ax+B)` — `x²+1` n'est jamais nul pour `x` réel, la SEULE
- *   racine réelle de `P3` est donc celle du facteur linéaire restant.
+ * - `sansX` (forme 4) : `P3 = (x²+m)(Ax+B)`, `m ≥ 1` entier (élargie le 11/12/2026, avant m = 1) —
+ *   `x²+m` n'est jamais nul pour `x` réel, la SEULE racine réelle de `P3` est donc celle du facteur
+ *   linéaire restant.
  */
 export type FactorisationP3 =
   | { type: "avecX"; quadratique: { A: number; B: number; C: number } }
-  | { type: "sansX"; lineaire: { A: number; B: number } };
+  | { type: "sansX"; m: number; lineaire: { A: number; B: number } };
 
 export interface ExerciceNiveau2Cubique extends ExerciceNiveau2Commun {
   famille: "racine_cubique" | "cube";

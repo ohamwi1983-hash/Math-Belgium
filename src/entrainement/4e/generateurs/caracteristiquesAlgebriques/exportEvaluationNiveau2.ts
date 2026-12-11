@@ -141,10 +141,10 @@ function equationSecondDegre(e: ExerciceCaracteristiquesAlgebriquesNiveau2): { d
   return { delta: b * b - 4 * a * c, casGeneral: categorie === "cas_general" || categorie === "irreductible", irreductible: categorie === "irreductible" };
 }
 
-/** `P3 = x·(Ax²+Bx+C)` (forme « avecX ») ou `P3 = (x²+1)(Ax+B)` (forme « sansX », voir le contrat
+/** `P3 = x·(Ax²+Bx+C)` (forme « avecX ») ou `P3 = (x²+m)(Ax+B)` (forme « sansX », voir le contrat
  * `FactorisationP3`). */
 function factorisationP3Latex(f: FactorisationP3): string {
-  if (f.type === "sansX") return `\\left(x^2 + 1\\right)\\left(${formatSommeTermes([{ valeur: f.lineaire.A, suffixe: "x" }, { valeur: f.lineaire.B, suffixe: "" }])}\\right) = 0`;
+  if (f.type === "sansX") return `\\left(x^2 + ${f.m}\\right)\\left(${formatSommeTermes([{ valeur: f.lineaire.A, suffixe: "x" }, { valeur: f.lineaire.B, suffixe: "" }])}\\right) = 0`;
   const { A, B, C } = f.quadratique;
   return `x\\left(${formatSommeTermes([{ valeur: A, suffixe: "x^2" }, { valeur: B, suffixe: "x" }, { valeur: C, suffixe: "" }])}\\right) = 0`;
 }
@@ -298,11 +298,10 @@ export function correctionDetailleeNiveau2(e: ExerciceCaracteristiquesAlgebrique
       etapes.push({ label: "Méthode", sousQuestion: L("zeros"), fragments: [texte("On résout l'équation du second degré obtenue par une méthode rapide (mise en évidence, différence de deux carrés ou carré parfait), sans discriminant.")] });
     }
   } else if (e.famille === "cube" || e.famille === "racine_cubique") {
-    const avecX = e.factorisationP3.type === "avecX";
     etapes.push({
       label: "Méthode",
       sousQuestion: L("zeros"),
-      fragments: [texte(avecX ? "On met x en évidence, puis on applique la règle du produit nul." : "On factorise par groupement ; le facteur x² + 1 n'est jamais nul, seul l'autre facteur peut s'annuler.")],
+      fragments: [texte(e.factorisationP3.type === "avecX" ? "On met x en évidence, puis on applique la règle du produit nul." : `On factorise par groupement ; le facteur x² + ${e.factorisationP3.m} n'est jamais nul, seul l'autre facteur peut s'annuler.`)],
     });
     etapes.push({ label: "Calcul", sousQuestion: L("zeros"), fragments: [latex(factorisationP3Latex(e.factorisationP3))] });
   }

@@ -25,17 +25,19 @@ export interface ResultatP3 {
  * restant une fois `(p,q)` fixés) :
  * - forme 2 (`Ax³+Bx²+Cx`, mise en évidence simple) : `v=-q³` (`u` libre).
  * - forme 3 (`Ax³+Bx²`, mise en évidence simple) : `v=-q³`, `u=-3pq²`.
- * - forme 4 (`Ax³+Bx²+Ax+B = (x²+1)(Ax+B)`) : `u=p³-3pq²`, `v=3p²q-q³`.
+ * - forme 4 (`Ax³+Bx²+mAx+mB = (x²+m)(Ax+B)`, m ≥ 1 entier) : `u=mp³-3pq²`, `v=3mp²q-q³`.
  * Dans les 3 cas, `P3 = p³x³ + 3p²qx² + (3pq²+u)x + (q³+v)` — la CONSTANTE s'annule toujours
  * (formes 2/3/4 : `v` est toujours choisi pour ça), donnant `x` comme facteur commun SAUF pour la
- * forme 4, où le développement retombe au contraire sur `(x²+1)(p³x+3p²q)` (voir la vérification
- * complète, CLAUDE.md).
+ * forme 4, où le développement retombe au contraire sur `(x²+m)(p³x+3p²q)` (voir la vérification
+ * complète, CLAUDE.md). `m` n'intervient QUE pour la forme 4 : « Élargir la forme » (décision du
+ * professeur, 11/12/2026) — avec le seul `x² + 1`, il ne restait que 12 fonctions sans 0 pour zéro.
+ * Même méthode pour tout m : groupement deux à deux, `x² + m` jamais nul (au programme de 4e).
  */
-export function construireP3(forme: FormeP3, p: number, q: number, uLibre: number): ResultatP3 {
+export function construireP3(forme: FormeP3, p: number, q: number, uLibre: number, m = 1): ResultatP3 {
   if (forme === "forme4") {
-    const u = p * p * p - 3 * p * q * q;
-    const v = 3 * p * p * q - q * q * q;
-    return { u, v, factorisation: { type: "sansX", lineaire: { A: p * p * p, B: 3 * p * p * q } } };
+    const u = m * p * p * p - 3 * p * q * q;
+    const v = 3 * m * p * p * q - q * q * q;
+    return { u, v, factorisation: { type: "sansX", m, lineaire: { A: p * p * p, B: 3 * p * p * q } } };
   }
 
   const u = forme === "forme2" ? uLibre : -3 * p * q * q;
@@ -52,12 +54,26 @@ export function construireP3(forme: FormeP3, p: number, q: number, uLibre: numbe
 const PENTE_LINEAIRE_MAX = 12;
 const CONSTANTE_LINEAIRE_MAX = 27;
 const COEFFICIENT_P3_MAX = 27;
+/** Forme 4 élargie à `(x² + m)(Ax + B)` (11/12/2026) : bornes propres, un peu plus larges — le
+ * groupement rend l'équation lisible même avec des coefficients plus grands (x³ + 3x² + 12x + 36 =
+ * (x² + 12)(x + 3)), et il faut ≥ 100 énoncés distincts sur 300 par défaut (seule cette forme n'a pas
+ * 0 pour zéro). Les quatre coefficients de l'équation `Ax³ + Bx² + mAx + mB = 0` sont bornés. */
+export const M_FORME4_MAX = 12;
+const PENTE_LINEAIRE_MAX_FORME4 = 20;
+const CONSTANTE_LINEAIRE_MAX_FORME4 = 64;
+const COEFFICIENT_P3_MAX_FORME4 = 96;
 
 export function resultatP3Lisible({ u, v, factorisation }: ResultatP3): boolean {
-  const coefficients =
-    factorisation.type === "avecX"
-      ? [factorisation.quadratique.A, factorisation.quadratique.B, factorisation.quadratique.C]
-      : [factorisation.lineaire.A, factorisation.lineaire.B];
+  if (factorisation.type === "sansX") {
+    const { A, B } = factorisation.lineaire;
+    const m = factorisation.m;
+    return (
+      Math.abs(u) <= PENTE_LINEAIRE_MAX_FORME4 &&
+      Math.abs(v) <= CONSTANTE_LINEAIRE_MAX_FORME4 &&
+      [A, B, m * A, m * B].every((coefficient) => Math.abs(coefficient) <= COEFFICIENT_P3_MAX_FORME4)
+    );
+  }
+  const coefficients = [factorisation.quadratique.A, factorisation.quadratique.B, factorisation.quadratique.C];
   return (
     Math.abs(u) <= PENTE_LINEAIRE_MAX &&
     Math.abs(v) <= CONSTANTE_LINEAIRE_MAX &&

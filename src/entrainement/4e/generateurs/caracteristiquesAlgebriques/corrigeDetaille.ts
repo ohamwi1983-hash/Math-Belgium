@@ -663,15 +663,16 @@ function etapeZerosN2(e: N2): EtapeCorrection[] {
       lignes.push(...lignesSecondDegre(A, B, C, "cas_general"));
     } else {
       const { A, B } = f.lineaire;
+      const m = f.m;
       lignes.push(
-        ligne(`x^2(${polynome([A, B])})+(${polynome([A, B])})=0`, "on groupe les termes deux à deux"),
-        ligne(`(x^2+1)(${polynome([A, B])})=0`, "on met le facteur commun en évidence"),
-        ligne("x^2+1\\neq 0", "x² + 1 est toujours strictement positif"),
+        ligne(`x^2(${polynome([A, B])})${m === 1 ? "+" : `+${m}`}(${polynome([A, B])})=0`, "on groupe les termes deux à deux"),
+        ligne(`(x^2+${m})(${polynome([A, B])})=0`, "on met le facteur commun en évidence"),
+        ligne(`x^2+${m}\\neq 0`, `x² + ${m} est toujours strictement positif`),
         ...lignesPremierDegre(A, B, 0),
       );
     }
     return [
-      utilise(L, [texte(f.type === "avecX" ? "On met x en évidence, puis on applique la règle du produit nul ; le facteur du second degré se résout avec Δ." : "On factorise par groupement ; le facteur x² + 1 n'est jamais nul, seul l'autre facteur peut s'annuler.")]),
+      utilise(L, [texte(f.type === "avecX" ? "On met x en évidence, puis on applique la règle du produit nul ; le facteur du second degré se résout avec Δ." : `On factorise par groupement ; le facteur x² + ${f.m} n'est jamais nul, seul l'autre facteur peut s'annuler.`)]),
       calcul(L, lignes),
       resultat(L, zerosFragments(zeros)),
       ...(zeros.length > 0 ? verificationN2(e, zeros[zeros.length - 1]!) : []),

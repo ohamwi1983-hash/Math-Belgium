@@ -105,7 +105,7 @@ export function texteAideZeros(exercice: ExerciceCaracteristiquesAlgebriques): s
       return "Ne garde que les racines des branches qui respectent leur propre condition (vérifiées à l'écran précédent).";
     case "cube":
     case "racine_cubique":
-      return "Factorise le polynôme obtenu : mets x en évidence (ou regroupe pour faire apparaître x² + 1, qui ne s'annule jamais), puis annule chaque facteur. Un facteur du 2nd degré se résout avec Δ.";
+      return "Factorise le polynôme obtenu : mets x en évidence (ou regroupe les termes deux à deux pour faire apparaître un facteur x² + m, avec m > 0, qui ne s'annule jamais), puis annule chaque facteur. Un facteur du 2nd degré se résout avec Δ.";
   }
 }
 
