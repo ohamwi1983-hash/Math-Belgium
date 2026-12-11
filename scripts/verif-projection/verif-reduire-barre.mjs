@@ -215,6 +215,7 @@ async function verifierBande(p, nom, { etiquette = 'Curseurs', pleine = true } =
     await page.getByRole('button', { name: 'Masquer la bande des curseurs' }).click()
     await page.waitForTimeout(200)
     verifier((await page.locator('.traceur-bande').count()) === 0 && (await page.locator('.tache-traceur').count()) === 1, '× de la bande : bande masquée, bouton gardé')
+    verifier(await focusSur(page, 'tache-traceur'), '× de la bande : le focus passe au bouton de la barre du bas')
     await page.getByRole('button', { name: 'Traceur réduit : rouvrir' }).click()
     await page.waitForTimeout(350)
     await page.locator('.fenetre-reduire').click()

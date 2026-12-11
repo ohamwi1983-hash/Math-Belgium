@@ -345,7 +345,9 @@ for (const [l, h, sombre] of [
     await page.waitForTimeout(300)
     verifier((await empreinte(page)) !== e0, `${nom} : curseur au clavier → courbe repeinte`)
     await capture(page, CAPTURES, `C-${nom}-reduit`)
-    // Modifier f à cette taille (panneau compact compris).
+    // Modifier f à cette taille (panneau compact compris). Le bouton est dans la barre du bas, qui a pu se masquer (3 s sans
+    // bouger la souris) : on la réveille d'abord.
+    await reveiller(page)
     await page.getByRole('button', { name: 'Traceur réduit : rouvrir' }).click()
     await page.waitForTimeout(300)
     await page.locator('.traceur-editer').first().click()

@@ -1095,7 +1095,7 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   (couleur de l'aire 0,42 + trait épais), axe de rotation en tirets foncés fléché et nommé (« x », « y », « y = 2 »), repère
   discret ; cadrage par la boîte du solide COMPLET (rien ne saute pendant l'animation). Cadre : à droite du panneau du traceur et
   au-dessus de la barre, à gauche des boîtes, mesurés toutes les 500 ms (`cadreSolide`) ; boîtes sous la petite barre quand elle
-  s'étend jusqu'à elles (870 × 400), et sous les curseurs seuls (panneau réduit) posés en haut à droite ; sans panneau (classe, export) : `CADRE_SOLIDE`. Boucle `requestAnimationFrame` seulement
+  s'étend jusqu'à elles (870 × 400) ; au-dessus de la bande des curseurs du traceur réduit (11/12/2026, `.traceur-bande`) ; sans panneau (classe, export) : `CADRE_SOLIDE`. Boucle `requestAnimationFrame` seulement
   pendant l'animation ou un curseur animé (repeinte du canvas à chaque image, étiquettes 10 fois par seconde), arrêtée ensuite.
   **Boîtes au tableau** (notation neutre) : « rotation autour de l'axe des x », « V = 8π ≈ 25,13 » (avec l'intégrale : une ligne
   par morceau), « on soustrait les carrés : R² − r², jamais (R − r)² » (rondelles), « la région traverse l'axe : volume du solide
@@ -1127,8 +1127,8 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   PowerPoint relus, curseur animé, 1 024 × 768, 870 × 400 au doigt, sombre, deux écrans). Limites : courbes y = f(x) seulement
   (comme l'aire) ; pas d'axe vertical x = k autre que l'axe des y ; solide opaque dans sa propre épaisseur (l'intérieur d'une
   rondelle se voit par les bouts ou en cours d'animation, pas à travers la paroi) ; zone touchée calculée dans la fenêtre 2D
-  gardée ; les curseurs seuls posés en bas à droite (`meilleurCoin` ne connaît pas la barre du solide) peuvent toucher le bout
-  de cette barre.
+  gardée ; (avant le 11/12/2026 : les curseurs seuls posés en bas à droite pouvaient toucher le bout de cette barre ; depuis, la
+  barre du solide passe au-dessus de la bande des curseurs, `--bande-traceur`).
   **Lot 1 du traceur 2D (11/12/2026)** (décision du professeur : toutes les propositions retenues, livrées en trois lots ; ce lot :
   cinq outils). Fichiers : `lib/projection/analyse.ts` (PUR : calculs, types, lecture tolérante, notes de l'export),
   `analysePeinture.ts` (canvas, appelé par `peindreCourbes` : `peindreAvantAnalyse` après les aires, `peindreApresAnalyse` après

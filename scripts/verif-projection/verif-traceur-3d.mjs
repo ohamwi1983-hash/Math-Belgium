@@ -413,6 +413,8 @@ await ctx.close()
     await p6.locator('.espace-reduit-objet[data-nom="pi3"] .espace-oeil').click()
     await p6.waitForTimeout(200)
     verifier((await roles(p6, 'plan-')).length === 2, 'Œil de la bande du traceur réduit : π₃ caché')
+    await p6.mouse.move(300, 200)
+    await p6.mouse.move(320, 210)
     await p6.getByRole('button', { name: 'Traceur 3D réduit : rouvrir' }).click()
     await p6.waitForTimeout(200)
   } catch (e) {

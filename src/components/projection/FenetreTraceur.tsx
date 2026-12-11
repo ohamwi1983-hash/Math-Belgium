@@ -200,7 +200,18 @@ export function BandeTraceur({ etiquette, label, setOutils, children }: { etique
       <div ref={contenu} className={`bande-contenu${bouts.gauche ? ' cache-gauche' : ''}${bouts.droite ? ' cache-droite' : ''}`}>
         {children}
       </div>
-      <button type="button" className="bande-fermer" aria-label="Masquer la bande des curseurs" title="Masquer la bande (le bouton de la barre du bas rouvre le traceur)" onClick={() => setOutils((o) => ({ ...o, bandeMasquee: true }))}>
+      <button
+        type="button"
+        className="bande-fermer"
+        aria-label="Masquer la bande des curseurs"
+        title="Masquer la bande (le bouton de la barre du bas rouvre le traceur)"
+        onClick={() => {
+          // Le focus ne se perd pas : il passe au bouton du traceur réduit (qui rouvre la fenêtre).
+          const tache = ref.current?.ownerDocument.querySelector<HTMLElement>('.tache-traceur')
+          setOutils((o) => ({ ...o, bandeMasquee: true }))
+          window.requestAnimationFrame(() => tache?.focus({ preventScroll: true }))
+        }}
+      >
         <Pictogramme nom="fermer" taille={16} />
       </button>
     </div>

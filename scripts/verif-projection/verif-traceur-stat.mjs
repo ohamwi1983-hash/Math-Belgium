@@ -203,9 +203,13 @@ const COURS_MACHINE = '(1 ; 0,8), (2 ; 1,1), (3 ; 1,4), (4 ; 2,0), (5 ; 2,3), (6
     const onglets = await page.locator('.traceur-onglet').allTextContents()
     verifier(onglets.length === 9 && onglets[8] === 'Stat', `Neuf onglets, « Stat » à la fin (${onglets.join(', ')})`)
     verifier((await page.locator('.traceur-onglet', { hasText: 'Stat' }).locator('.pastille-point').count()) === 1, 'Onglet Stat : point « nouveau » avant ouverture')
-    // Maquette B du 11/12/2026 : plus de case « Réduire » (« — » de la fenêtre) ; neuf onglets en trois rangées de trois.
-    const rangees = await page.evaluate(() => [...new Set([...document.querySelectorAll('.traceur-onglet')].map((e) => Math.round(e.getBoundingClientRect().top)))].length)
-    verifier(rangees === 3 && (await page.locator('.traceur-reduire').count()) === 0, `Neuf onglets en trois rangées, plus de case « Réduire » (${rangees} rangées)`)
+    // Maquette B du 11/12/2026 : plus de case « Réduire » (« — » de la fenêtre) ; neuf onglets sans trou — trois rangées de trois,
+    // ou, en disposition compacte (deux colonnes), « Stat » seul sur la dernière rangée, sur les deux colonnes.
+    const grille = await page.evaluate(() => {
+      const t = [...document.querySelectorAll('.traceur-onglet')].map((e) => e.getBoundingClientRect())
+      return { compacte: !!document.querySelector('.projection-palette--traceur.compacte'), rangs: new Set(t.map((r) => Math.round(r.top))).size, large: t[8].width > t[0].width * 1.6 }
+    })
+    verifier((grille.compacte ? grille.rangs === 5 && grille.large : grille.rangs === 3) && (await page.locator('.traceur-reduire').count()) === 0, `Neuf onglets sans trou, plus de case « Réduire » (${JSON.stringify(grille)})`)
     await capture(page, CAPTURES, '0-onglets', '.projection-palette--traceur')
     await onglet(page, 'Stat')
     verifier((await page.locator('.traceur-onglet .pastille-point').count()) <= 1 && (await page.locator('.traceur-onglet', { hasText: 'Stat' }).locator('.pastille-point').count()) === 0, 'Onglet Stat ouvert : sa pastille s’en va')
