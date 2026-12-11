@@ -8,6 +8,7 @@ import { polylignesCourbe } from './equations'
 import { peindreApresEquations, peindreRegions, tiretsCourbe } from './equationsPeinture'
 import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './traceurEnrichi'
 import { peindreAiresCourbes } from './aireCourbes'
+import { peindreApresAnalyse, peindreAvantAnalyse } from './analysePeinture'
 import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
@@ -168,6 +169,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
   // Aires entre deux courbes et zones touchées (03/12/2026) : elles aussi SOUS les courbes et le stylo.
   peindreAiresCourbes(x, elements, page, maintenant)
+  // Lot 1 du 11/12/2026 (`analysePeinture.ts`) : asymptotes, rectangles, solution sur l'axe — sous les courbes.
+  peindreAvantAnalyse(x, elements, courbes, page, maintenant)
   for (const c of courbes) {
     const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
     x.strokeStyle = c.couleur
@@ -182,6 +185,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   }
   peindreApresEquations(x, courbes, page, maintenant)
   peindreApresCourbes(x, elements, courbes, page, maintenant)
+  // Sécante et tangente limite, dérivée qui se dessine, crochets de la solution : au-dessus des courbes.
+  peindreApresAnalyse(x, elements, courbes, page, maintenant)
   peindreApresLieux(x, elements, courbes, page, maintenant)
   x.restore()
 }

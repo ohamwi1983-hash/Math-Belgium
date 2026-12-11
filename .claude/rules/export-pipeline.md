@@ -73,6 +73,13 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   (`ObjetsExport`, rastérisé avec elle : sous le surligneur et le stylo, sans hachures) ; aires, tangentes, points,
   vecteurs et courbes à paramètres (valeur du moment) dans le calque du stylo (`peindreCourbes(…, elements)` +
   `EtiquettesTraceur`) — voir `chapter-components.md`, « Écran blanc enrichi ».
+  Lot 1 du traceur 2D (11/12/2026 : sécante, courbe de la dérivée, asymptotes, résolution graphique, rectangles) : même
+  chemin, rien de nouveau à rastériser — dessin `peindreAvantAnalyse` / `peindreApresAnalyse` (`analysePeinture.ts`, appelés par
+  `peindreCourbes`), étiquettes `etiquettesAnalyse` (appelée par `EtiquettesTraceur`), valeurs animées prises à l'instant de
+  l'export ; notes du PowerPoint et texte invisible du PDF (à la suite des aires, en haut à gauche) = `notesAnalyse`
+  (`analyse.ts` : « Résolution graphique de f(x) ≥ 4 : S = ]−∞ ; −2] ∪ [2 ; +∞[ », « 10 rectangles à gauche sous f de 0 à 3 :
+  S = 7,695 (intégrale = 9) », « Asymptotes de h : AV x = 2 ; AH y = 0 », « Sécante à f en a = −2, h = 1 : taux de variation
+  = −3 »…) ; `pourPdf` écrit aussi ∞, ∪, ∩, ∅, ℝ, ≤, ≥, ′ en Latin-1. Une page sans ces outils : mêmes notes, même fichier.
 
 ## Impression des chapitres (bouton « Imprimer », Ctrl+P, fichier « Télécharger ce chapitre »)
 

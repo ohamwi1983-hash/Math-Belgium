@@ -91,7 +91,7 @@ const valeur = async (p, nom, courbe) => (await p.getByRole('button', { name: ne
     await tracer(page, 'b x + c')
     const couleurF = await page.locator('.traceur-courbe').first().evaluate((e) => e.style.getPropertyValue('--c'))
     verifier((await page.locator('.traceur-reduire').count()) === 1, 'Panneau : bouton « Réduire » (8e case de la grille des onglets)')
-    verifier((await page.getByRole('tab').count()) === 7 && (await page.locator('[role="tablist"] .traceur-reduire').count()) === 0, 'Panneau : sept onglets, « Réduire » hors de la liste des onglets')
+    verifier((await page.getByRole('tab').count()) === 8 && (await page.locator('[role="tablist"] .traceur-reduire').count()) === 0, 'Panneau : huit onglets (Résoudre depuis le 11/12/2026), « Réduire » hors de la liste des onglets')
     const rPanneau = await rect(page, '.projection-palette--traceur')
     const cachePanneau = await cache(page, rPanneau)
     await capture(page, CAPTURES, 'A-1-panneau-1280')

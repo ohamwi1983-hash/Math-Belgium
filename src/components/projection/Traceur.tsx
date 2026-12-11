@@ -18,6 +18,7 @@ import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTan
 import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, lireModification, sorteDe, T_A_DEFAUT, T_DE_DEFAUT, texteCourbe } from '../../lib/projection/equations'
 import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
 import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
+import { CasesAsymptotes, OngletResoudre } from './TraceurAnalyse'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
 
@@ -302,11 +303,12 @@ export function PaletteTraceur({
     >
       {setOutils && <OngletsTraceur onglet={onglet} setOutils={setOutils} />}
       {onglet === 'points' && <OngletPoints annotations={annotations} page={page} />}
-      {onglet === 'tangente' && <OngletTangente annotations={annotations} page={page} />}
+      {onglet === 'tangente' && <OngletTangente annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
       {onglet === 'aire' && <OngletAire annotations={annotations} page={page} outils={outils} setOutils={setOutils} projection={projection} />}
       {onglet === 'lieu' && <OngletLieu annotations={annotations} page={page} />}
       {onglet === 'suite' && <OngletSuite annotations={annotations} page={page} projection={projection} />}
       {onglet === 'valeurs' && <OngletValeurs annotations={annotations} page={page} projection={projection} />}
+      {onglet === 'resoudre' && <OngletResoudre annotations={annotations} page={page} />}
       {/* Trois blocs : saisie + liste, réglages (angles, échelles), points à marquer — empilés dans le panneau étroit,
           côte à côte quand la hauteur manque (écran bas en paysage, vue du professeur). */}
       {onglet === 'courbes' && (
@@ -482,6 +484,8 @@ export function PaletteTraceur({
         ))}
       </div>
       )}
+      {/* Lot 1 du 11/12/2026 : asymptotes, une case par fonction (décochée d'office). */}
+      <CasesAsymptotes annotations={annotations} page={page} />
       </>
       )}
     </div>

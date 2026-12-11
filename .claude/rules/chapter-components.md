@@ -934,6 +934,80 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   rondelle se voit par les bouts ou en cours d'animation, pas à travers la paroi) ; zone touchée calculée dans la fenêtre 2D
   gardée ; les curseurs seuls posés en bas à droite (`meilleurCoin` ne connaît pas la barre du solide) peuvent toucher le bout
   de cette barre.
+  **Lot 1 du traceur 2D (11/12/2026)** (décision du professeur : toutes les propositions retenues, livrées en trois lots ; ce lot :
+  cinq outils). Fichiers : `lib/projection/analyse.ts` (PUR : calculs, types, lecture tolérante, notes de l'export),
+  `analysePeinture.ts` (canvas, appelé par `peindreCourbes` : `peindreAvantAnalyse` après les aires, `peindreApresAnalyse` après
+  les tangentes), `components/projection/TraceurAnalyse.tsx` (panneaux), `EtiquettesAnalyse.tsx` (étiquettes, appelée par
+  `EtiquettesTraceur` : même calque à l'écran, au tableau, à l'export, dans « Revoir le cours »), `champsTraceur.tsx` (`ChoixCourbe`,
+  `ChampValeur`, `useChoixCourbe`, `xDepart`, `lireValeur`, `texteNb` SORTIS de `TraceurEnrichi.tsx` pour être partagés sans
+  import circulaire). Pastilles « nouveau » (`estNouveau` / `marquerVu`, clés `traceur:secante`, `traceur:derivee`,
+  `traceur:rectangles`, `traceur:asymptotes`, `traceur:resoudre` — un point orange sur l'onglet Résoudre, trop étroit pour le mot).
+  **Où sont les commandes** : onglet Tangente → trois modes (`OutilsLocaux.modeTangente`, LOCAL ; `.tangente-modes`) « Tangente »
+  (d'office : EXACTEMENT l'écran d'avant), « Sécante → tangente », « Courbe de f′ » ; onglet Aire, « Sous une courbe », une fois
+  l'aire cochée → case « Rectangles sous la courbe » ; onglet Courbes → bloc `traceur-bloc--asymptotes`, une case « Asymptotes de f »
+  par fonction, DÉCOCHÉE d'office ; nouvel onglet « Résoudre » À LA FIN (huit onglets + « Réduire » seul sur la dernière rangée,
+  pleine largeur ; en disposition compacte, deux colonnes, « Réduire » sur les deux). Toucher une courbe, onglet Tangente : pose la
+  tangente (mode Tangente) ou le point A de la sécante (mode Sécante) ; rien en mode « Courbe de f′ ».
+  **Sécante → tangente** (élément `Secante` : courbe, a, h, `animation: { debut, de } | null`) : A(a ; f(a)), B(a + h ; f(a + h)),
+  sécante violette `#6a3d9a` sur toute la fenêtre, accroissements h et f(a + h) − f(a) en pointillé, étiquette
+  « [f(1,5) − f(1)] / 0,5 = 2,5 » (`latexQuotient`, taux exact via `reconnaitre`, sinon « ≈ » 0,01). h : curseur −5 → 5 (pas 0,01),
+  champ « h = » (saisie libre), « Changer de côté » (h → −h) ; h = 0 INTERDIT (`hPermis` : ±0,01 du côté d'où l'on vient, |h| ≤ 5) ;
+  ▶ = h va vers 0 en 6 s (`hSecante` : décroissance géométrique, même temps par décade, même côté), puis reste à ±0,01 ; à la
+  limite (`aLaLimite`) la tangente en a apparaît, MÊME couleur / style / rond de contact que l'outil Tangente (`calculerTangente`),
+  avec son équation et « pente f′(1) = 2 ». A et B se glissent (poignées : A le long de la courbe, B change h, jamais 0).
+  **Courbe de la dérivée** (élément `Derivee` : courbe, de, a, x, seconde, `animation: { debut, depart } | null`) : le point M glisse
+  de `de` à `a` (bords de la vue à la pose, marge 2 %) en 8 s (`xDerivee`), sa tangente en rouge, le point (x ; f′(x)) magenta
+  `#b0307a` relié à M en pointillé laisse sa trace (`traceDerivee` : dérivée numérique de Richardson, `deriveeEn` ; NaN = pas de
+  tangente : point anguleux, bord du domaine, pente > 10⁷ → trace coupée ; saut repéré par bissection → coupée) ; « f″ aussi » : la
+  tangente à f′ en tirets et la trace de f″ (`derivee2En`) sarcelle `#0f7c80`. Panneau : ▶ / ⏸ (« Redessiner » au bout), curseur x
+  (posé au dixième de graduation), « Recommencer » (reprend les bords de la vue), « f′(1) = 2 » ; le point M se glisse aussi sur le
+  repère (l'animation s'arrête). Noms f′ / f″ au premier point VISIBLE de chaque trace.
+  **Asymptotes** (`Courbe.asymptotes?: true`, absent = décochée ; `asymptotesCourbe`, mémorisé) : tirets dans la couleur de la courbe,
+  équation sur le repère (AV en haut de la droite, AH / AO près du bord où elles sont asymptotes) et dans le panneau (« AV x = 2 »,
+  « AH (en −∞) y = 0 »). Fonctions reconnues : **fractions rationnelles** (`rationnel` : arbre → P/Q à coefficients numériques,
+  paramètres à leur valeur, exposants entiers ≤ 8, degré ≤ 16) — AV = racines réelles du dénominateur (`racinesPoly`, multiples
+  comprises) OÙ |f| tend vers l'infini (`verifierAV` : (x² − 1)/(x − 1) n'en a PAS), AH / AO par la division euclidienne
+  (degré du numérateur ≤ degré du dénominateur + 1 ; reste nul = la fonction est un polynôme hors de ses trous : rien), équations
+  EXACTES ; **autres expressions** (exp, ln, racines, trigonométrie) : AV candidates = zéros des dénominateurs, des bases à exposant
+  négatif, des arguments de ln / log, des cosinus des tangentes (polynôme : toutes ses racines ; sinon ses zéros DANS LA FENÊTRE),
+  chacune VÉRIFIÉE numériquement (|f| croît sans s'éteindre en s'approchant à 10⁻², 10⁻⁴, 10⁻⁶, 10⁻⁸ : 1/x, ln x, e^(1/x) oui ;
+  sin(x)/x, x·ln x non ; côté gauche / droit / les deux) ; AH / AO en ±∞ par une **détection numérique prudente**
+  (`asymptoteInfinie` : valeurs en 10², …, 10⁶ dont les écarts décroissent jusqu'à < 10⁻³, limite extrapolée de Richardson,
+  contrôle en 1,618·10⁶ — une fonction périodique, ln x, x + sin x ne passent pas ; oblique : pentes et ordonnées à l'origine entre
+  points lointains qui convergent) ; équation exacte seulement si `reconnaitre` la trouve avec une tolérance tirée du résidu, sinon
+  « ≈ » ; un côté seulement si l'autre diffère (eˣ : y = 0 en −∞ ; √(x² + 1) : y = −x en −∞, y = x en +∞). Rien n'est affiché plutôt
+  qu'une fausse asymptote. Limites : AV d'une expression non rationnelle seulement dans la fenêtre ; ln(ln x), x^(1/3)… trop lents
+  pour la vérification (non affichées).
+  **Résolution graphique** (élément `Resolution` : f, relation `<` `<=` `>` `>=` `=`, g OU k tapé — un seul par page) : onglet
+  « Résoudre » — courbe de gauche (si plusieurs), relation (cinq boutons KaTeX, noms lus « supérieur ou égal »…), à droite « un
+  nombre » (champ k libre, lu par la calculatrice : « √2 », « −1/2 ») ou « une courbe » ; « Colorier les solutions » pose
+  l'élément, ensuite chaque réglage le modifie (une étape d'annuler) ; × l'efface (Ctrl+Z le remet). Calcul
+  (`resoudreGraphiquement`) sur la fenêtre : intersections (`intersectionsCourbes`, tangences comprises), bords du domaine et
+  coupures (asymptotes) par bissection, statut de chaque morceau ; prolongé à ±∞ quand le statut est le même jusqu'à 10⁶ au-delà
+  des bords (un débordement 10³⁰⁸ après des valeurs énormes n'est pas un bord du domaine) — sinon « S ∩ [−16 ; 16] = … »
+  (sin x ≥ 1/2). Bornes comprises quand f et g y sont définies et vérifient la relation ; exactes (`formeBorne` : `reconnaitre` puis
+  (p ± k√r)/d — 1 ± √2, (−1 + √5)/2 —, vérifiées) sinon arrondies (« S ≈ … »). Dessin : bandes de la droite graduée des gabarits sur
+  l'axe des x (`VERT_GARDE` 0,34 = solutions, `ROUGE_EXCLU` 0,3 = le reste, 26 px), crochets `#b65c1f` (« [ » tourné vers
+  l'intérieur = compris), repère pointillé de l'axe au point de la courbe (plein = compris, creux = exclu), bornes en gras sous
+  l'axe ; « = » : points pleins sur l'axe, S = {−1 ; 0 ; 1}. Ensemble en haut à droite : « f(x) ⩾ 4 : S = ]−∞ ; −2] ∪ [2 ; +∞[ ».
+  **Rectangles sous la courbe** (champ FACULTATIF `Aire.rectangles = { n, methode, animation? }`, aire « sous une courbe »
+  seulement ; `rectanglesDe` lit avec tolérance) : à gauche / à droite / au milieu / trapèzes entre les bornes a et b de l'aire (leurs
+  poignées), n de 1 à 100 (curseur ; ▶ : n grandit géométriquement jusqu'à 100 en 8 s), bleu `#2f6fb5` 0,24 + trait, point
+  d'échantillon jusqu'à 40 rectangles ; « S₁₀ = 0,285 (10 rectangles à gauche) » sous l'étiquette de l'aire (valeur de l'intégrale
+  par `calculerAire`, comme avant) ; panneau : somme, intégrale, écart. Une partie sous l'axe compte négativement ; f non définie en
+  un point d'échantillon : message, rien dessiné.
+  **Commun** : toute animation est une donnée (`debut`) ; `animationAnalyse` (prolongée de 400 ms : la dernière image est peinte avec
+  la valeur d'arrivée, h = 0,01 et la tangente limite) relance la boucle de `Tableau.tsx` ; curseurs = `remplacer` seul (comme les
+  paramètres), actions = `noterModif` + `remplacer` (une étape d'annuler). Lecture tolérante : `valider` ne touche pas aux éléments ;
+  `secanteLisible`, `deriveeLisible`, `resolutionLisible`, `rectanglesDe` écartent un élément abîmé (ni dessin, ni étiquette, ni
+  note, ni erreur). Rien ne change pour une page sans ces outils (mêmes données, même export, `aDesElementsEnrichis` étendu aux
+  trois genres). Vérifications : `purs-analyse.test.ts` (33 tests) et `verif-traceur-analyse.mjs` (77 vérifications, dsf 2 :
+  chaque outil réglé et capturé, h tapé / 0 refusé / animé jusqu'à la tangente limite, B glissé + Ctrl+Z, f′ puis f″, asymptotes
+  et « aucune » pour (x² − 1)/(x − 1), x² ≥ 4 / x² < 2 / x² = x + 2, effacer + Ctrl+Z, 6 rectangles 6,875, trapèzes 9,125, n animé
+  jusqu'à 100, conservation, rechargement, PDF + PowerPoint relus, éléments abîmés ignorés, deux écrans — l'animation tourne au
+  tableau —, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d'avant relancées : `verif-traceur-curseurs` 92,
+  `verif-aire-courbes` 71, `verif-ecran-blanc` 83, `verif-traceur-p3` 107, `verif-deux-ecrans` 18, `verif-onglets-traceur-telephone`
+  0 défaut (assertions « sept onglets » passées à huit).
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans

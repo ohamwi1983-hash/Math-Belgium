@@ -1,7 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
-import { analyser, evaluer, ErreurCalcul } from '../../lib/projection/calculatrice'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import { lireFonction, traceMemorise, versPxX, versPxY, xMax as xMaxVue, xMin as xMinVue } from '../../lib/projection/traceur'
@@ -56,6 +55,11 @@ import { suivrePointeur } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import { PanneauRotation } from './Revolution'
+import { ChampValeur, ChoixCourbe, lireValeur, texteNb, useChoixCourbe, xDepart } from './champsTraceur'
+import { etiquettesAnalyse } from './EtiquettesAnalyse'
+import { ModesTangente, PanneauDerivee, PanneauRectangles, PanneauSecante, useNouveau } from './TraceurAnalyse'
+import { deriveeLisible, H_MIN, hPermis, hSecante, secanteLisible, xDerivee } from '../../lib/projection/analyse'
+import type { Derivee, Secante } from '../../lib/projection/analyse'
 import type { Projection } from './useProjection'
 import './ecran-blanc.css'
 
@@ -72,20 +76,6 @@ export type OngletTraceur = NonNullable<OutilsLocaux['ongletTraceur']>
 const nouvelId = () => `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 const estGenre = <G extends ElementAnnotation['genre']>(g: G) => (e: ElementAnnotation): e is Extract<ElementAnnotation, { genre: G }> => e.genre === g
 const borne = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
-
-/** Valeur tapée (« 1/2 », « π/4 », « −1,5 ») ; message clair sinon. */
-function lireValeur(s: string): { ok: true; v: number } | { ok: false; erreur: string } {
-  try {
-    const v = evaluer(analyser(s.trim()), 'rad', 0)
-    return Number.isFinite(v) ? { ok: true, v } : { ok: false, erreur: 'Nombre trop grand.' }
-  } catch (e) {
-    return { ok: false, erreur: e instanceof ErreurCalcul ? e.message : 'Nombre illisible.' }
-  }
-}
-const texteNb = (v: number) => {
-  const r = Math.round(v * 1e6) / 1e6
-  return String(r === 0 ? 0 : r).replace('.', ',').replace('-', '−')
-}
 
 /** Rendu régulier pendant une animation (canvas à chaque image ; `instant` pour les étiquettes, 10 fois par seconde). */
 export function useBoucleAnimation(actif: boolean, peindre: () => void): number {
@@ -122,7 +112,10 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
     ['lieu', 'Lieu'],
     ['suite', 'Suite'],
     ['valeurs', 'Valeurs'],
+    // Lot 1 du 11/12/2026 : résolution graphique (`TraceurAnalyse.tsx`) ; « Réduire » passe alors seul sur sa rangée.
+    ['resoudre', 'Résoudre'],
   ]
+  const [resoudreNouveau] = useNouveau('traceur:resoudre')
   // « Réduire » (retours du 02/12/2026) : 8e case de la grille des onglets (quatre + quatre ; deux colonnes en disposition
   // compacte), HORS de la liste des onglets (`display: contents` : même grille, rôles intacts).
   const reduire = useRef<HTMLButtonElement>(null)
@@ -135,6 +128,7 @@ export function OngletsTraceur({ onglet, setOutils }: { onglet: OngletTraceur; s
         {onglets.map(([v, l]) => (
           <button key={v} type="button" role="tab" aria-selected={onglet === v} className="traceur-onglet" onClick={() => setOutils((o) => ({ ...o, ongletTraceur: v }))}>
             {l}
+            {v === 'resoudre' && resoudreNouveau && onglet !== v && <span className="pastille-point" title="nouveau" aria-label="(nouveau)" />}
           </button>
         ))}
       </div>
@@ -525,85 +519,23 @@ export function CurseursSeuls({ id, annotations, page, outils, setOutils }: { id
   )
 }
 
-// ---------- choix de la courbe (onglets Tangente / Aire) ----------
-
-function ChoixCourbe({ courbes, choix, setChoix }: { courbes: Courbe[]; choix: string; setChoix: (id: string) => void }) {
-  if (courbes.length < 2) return null
+/**
+ * Onglet Tangente : trois modes (lot 1 du 11/12/2026, LOCAL `OutilsLocaux.modeTangente`) — « Tangente » (d'office, EXACTEMENT
+ * l'écran d'avant), « Sécante → tangente » et « Courbe de f′ » (`TraceurAnalyse.tsx`).
+ */
+export function OngletTangente({ annotations, page, outils, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; outils?: OutilsLocaux; setOutils?: SetOutils }) {
+  const mode = outils?.modeTangente ?? 'tangente'
   return (
-    <div className="traceur-groupe choix-courbe" role="radiogroup" aria-label="Courbe">
-      {courbes.map((c) => (
-        <button key={c.id} type="button" role="radio" aria-checked={choix === c.id} className="projection-duree traceur-choix" style={{ borderColor: c.couleur }} onClick={() => setChoix(c.id)}>
-          <MathInline tex={c.nom} />
-        </button>
-      ))}
+    <div className="traceur-bloc onglet-tangente">
+      {setOutils && <ModesTangente mode={mode} setOutils={setOutils} />}
+      {mode === 'tangente' && <TangenteSimple annotations={annotations} page={page} />}
+      {mode === 'secante' && <PanneauSecante annotations={annotations} page={page} />}
+      {mode === 'derivee' && <PanneauDerivee annotations={annotations} page={page} />}
     </div>
   )
 }
 
-/** Champ numérique libre (jamais bloqué), validé à Entrée ou en quittant le champ. */
-function ChampValeur({ etiquette, valeur, appliquer }: { etiquette: React.ReactNode; valeur: number; appliquer: (v: number) => void }) {
-  const [t, setT] = useState(texteNb(valeur))
-  const [erreur, setErreur] = useState<string | null>(null)
-  const edition = useRef(false)
-  const id = useId()
-  useEffect(() => {
-    if (!edition.current) setT(texteNb(valeur))
-  }, [valeur])
-  const valider = () => {
-    edition.current = false
-    const l = lireValeur(t)
-    if (!l.ok) return setErreur(l.erreur)
-    setErreur(null)
-    appliquer(l.v)
-  }
-  return (
-    <div className="traceur-champ">
-      <label htmlFor={id}>{etiquette}</label>
-      <input
-        id={id}
-        className="traceur-saisie"
-        type="text"
-        autoComplete="off"
-        spellCheck={false}
-        value={t}
-        aria-invalid={erreur ? true : undefined}
-        onChange={(e) => {
-          edition.current = true
-          setT(normaliserSigneMoins(e.target.value))
-          setErreur(null)
-        }}
-        onBlur={valider}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault()
-            valider()
-          }
-        }}
-      />
-      {erreur && (
-        <p className="traceur-erreur" role="alert">
-          {erreur}
-        </p>
-      )}
-    </div>
-  )
-}
-
-function useChoixCourbe(courbes: Courbe[]): [string, (id: string) => void] {
-  const [choix, setChoix] = useState(courbes[0]?.id ?? '')
-  const ok = courbes.some((c) => c.id === choix)
-  return [ok ? choix : (courbes[0]?.id ?? ''), setChoix]
-}
-
-/** Abscisse de départ : 1 si on la voit, sinon le centre de la vue (arrondi). */
-function xDepart(page: PageBlanche, prefere = 1): number {
-  const v = vueDe(page)
-  const [x0] = ecranVersRepere(v, [100, 360])
-  const [x1] = ecranVersRepere(v, [1180, 360])
-  return prefere > x0 && prefere < x1 ? prefere : Math.round(v.cx)
-}
-
-export function OngletTangente({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
+function TangenteSimple({ annotations, page }: { annotations: MagasinAnnotations; page: PageBlanche }) {
   const cle = clePageBlanche(page.id)
   const elements = annotations.pages.get(cle) ?? []
   const courbes = elements.filter(estGenre('courbe')).filter(estFonction)
@@ -618,7 +550,7 @@ export function OngletTangente({ annotations, page }: { annotations: MagasinAnno
     annotations.remplacer(cle, n)
   }
   return (
-    <div className="traceur-bloc onglet-tangente">
+    <>
       <ChoixCourbe courbes={courbes} choix={c.id} setChoix={setChoix} />
       <label className="traceur-case">
         <input
@@ -655,7 +587,7 @@ export function OngletTangente({ annotations, page }: { annotations: MagasinAnno
         </>
       )}
       <p className="traceur-aide">Toucher la courbe pose le point ; le glisser le long de la courbe : la tangente et son équation suivent.</p>
-    </div>
+    </>
   )
 }
 
@@ -757,6 +689,8 @@ function AireSous({ annotations, page, projection }: { annotations: MagasinAnnot
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale <span className="traceur-etiquette-douce">6e</span>
           </label>
+          {/* Lot 1 du 11/12/2026 : rectangles sous la courbe (sommes de Riemann), entre les mêmes bornes. */}
+          <PanneauRectangles aire={a} annotations={annotations} cle={cle} page={page} />
           {projection && <PanneauRotation aire={a} annotations={annotations} cle={cle} page={page} projection={projection} />}
         </>
       )}
@@ -1269,6 +1203,8 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
     boite(`c${c.id}`, 1260 - l, 600 - rang * 58, tex, c.couleur)
     rang++
   }
+  // Lot 1 du 11/12/2026 : asymptotes, sécante, dérivée, résolution, rectangles (`EtiquettesAnalyse.tsx`).
+  etiquettesAnalyse(elements, page, maintenant, { boite, libre, largeur })
   if (etiquettes.length === 0) return null
   return (
     <div className="traceur-calque traceur-calque--enrichi" aria-hidden="true">
@@ -1305,19 +1241,24 @@ export function PoigneesTraceur({
   const aires = elements.filter(estGenre('aire'))
   const points = elements.filter(estGenre('point'))
   const fonctions = courbes.filter(estFonction)
-  const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && fonctions.length > 0
+  // Lot 1 du 11/12/2026 : sécantes (A et B se glissent) et point de la courbe de la dérivée (il glisse sur la courbe).
+  const secantes = elements.filter((e) => e.genre === 'secante' && secanteLisible(e as unknown as Secante)) as unknown as Secante[]
+  const derivees = elements.filter((e) => e.genre === 'derivee' && deriveeLisible(e as unknown as Derivee)) as unknown as Derivee[]
+  const modeTangente = outils.modeTangente ?? 'tangente'
+  // Onglet Tangente : toucher une courbe pose la tangente (mode « Tangente ») ou le point A de la sécante (mode « Sécante »).
+  const toucherCourbe = outils.traceur && outils.ongletTraceur === 'tangente' && modeTangente !== 'derivee' && fonctions.length > 0
   // Onglet Aire, « Toucher une zone » (03/12/2026) : le repère entier pose une zone (déplacer la vue : fermer l'onglet).
   const toucherZone = outils.traceur && !outils.traceurReduit && outils.ongletTraceur === 'aire' && outils.modeAire === 'zone' && courbesBords(elements).length + equationsBords(elements).length > 0
   // Point M d'une conique (rayons focaux cochés) : il glisse sur la courbe.
   const coniquesM = courbes.filter((c) => c.sorte === 'equation' && c.commentaires?.foyers)
-  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length)) return null
+  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length && !secantes.length && !derivees.length)) return null
   const r = repereVue(blanche)
   const v = vueDe(blanche)
   const g = graduations(v)
   const rayon = Math.max(22, echelle > 0 ? 22 / echelle : 22)
   const xRepere = (ev: PointerEvent) => ecranVersRepere(v, versDiapo(ev.clientX, ev.clientY))
   const arrondir = (x: number, pas: number) => Math.round(x / pas) * pas
-  const glisser = <E extends Tangente | Aire | PointRepere>(e: React.PointerEvent, el: E, maj: (ev: PointerEvent, el: E) => E) => {
+  const glisser = <E extends Tangente | Aire | PointRepere | Secante | Derivee>(e: React.PointerEvent, el: E, maj: (ev: PointerEvent, el: E) => E) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
     e.stopPropagation()
     e.preventDefault()
@@ -1327,10 +1268,10 @@ export function PoigneesTraceur({
       e,
       (ev) => {
         dernier = maj(ev, el)
-        annotations.remplacer(page, dernier)
+        annotations.remplacer(page, dernier as ElementAnnotation)
       },
       () => {
-        if (dernier !== avant) annotations.noterModif(page, avant)
+        if (dernier !== avant) annotations.noterModif(page, avant as ElementAnnotation)
       },
     )
   }
@@ -1395,6 +1336,17 @@ export function PoigneesTraceur({
                 e.stopPropagation()
                 e.preventDefault()
                 const x0 = arrondir(ecranVersRepere(v, versDiapo(e.clientX, e.clientY))[0], g.pasX / 10)
+                if (modeTangente === 'secante') {
+                  // Sécante : le point A se pose là (sécante créée avec h = 2 graduations si la courbe n'en a pas).
+                  const s0 = secantes.find((k) => k.courbe === c.id)
+                  const el: Secante = s0 ? { ...s0, a: x0, h: hSecante(s0), animation: null } : { genre: 'secante', id: nouvelId(), courbe: c.id, a: x0, h: hPermis(2 * g.pasX), animation: null }
+                  if (s0) {
+                    annotations.noterModif(page, s0 as unknown as ElementAnnotation)
+                    annotations.remplacer(page, el as unknown as ElementAnnotation)
+                  } else annotations.ajouter(page, el as unknown as ElementAnnotation)
+                  glisser(e, el, (ev, x) => ({ ...x, a: xTangente(ev) }))
+                  return
+                }
                 const t = tangentes.find((k) => k.courbe === c.id)
                 const el: Tangente = t ? { ...t, x: x0 } : { genre: 'tangente', id: nouvelId(), courbe: c.id, x: x0, triangle: false, couleur: COULEUR_TANGENTE }
                 if (t) annotations.noterModif(page, t)
@@ -1416,6 +1368,60 @@ export function PoigneesTraceur({
         return (
           <circle key={t.id} className="poignee projection-interactif" cx={versPxX(t.x, r)} cy={versPxY(y, r)} r={rayon} onPointerDown={(e) => glisser(e, t, (ev, x) => ({ ...x, x: xTangente(ev) }))} onClick={(e) => e.stopPropagation()}>
             <title>Glisser le point le long de la courbe</title>
+          </circle>
+        )
+      })}
+      {secantes.map((s) => {
+        const c = courbes.find((k) => k.id === s.courbe)
+        const f = c && fonctionCourbe(c, blanche)
+        if (!f) return null
+        const h = hSecante(s)
+        return (['a', 'b'] as const).map((k) => {
+          const xk = k === 'a' ? s.a : s.a + h
+          const y = f(xk)
+          if (!Number.isFinite(y)) return null
+          return (
+            <circle
+              key={`${s.id}${k}`}
+              className="poignee projection-interactif poignee-secante"
+              data-point={k === 'a' ? 'A' : 'B'}
+              cx={versPxX(xk, r)}
+              cy={versPxY(y, r)}
+              r={rayon}
+              onPointerDown={(e) =>
+                glisser(e, { ...s, h, animation: null }, (ev, x) => {
+                  if (k === 'a') return { ...x, a: xTangente(ev) }
+                  // B : h = xB − a, jamais 0 (±0,01 du côté où l'on était).
+                  const d = xTangente(ev) - x.a
+                  return { ...x, h: hPermis(Math.abs(d) < H_MIN ? 0 : d, x.h < 0 ? -1 : 1) }
+                })
+              }
+              onClick={(e) => e.stopPropagation()}
+            >
+              <title>{k === 'a' ? 'Glisser A le long de la courbe' : 'Glisser B : h change (jamais 0)'}</title>
+            </circle>
+          )
+        })
+      })}
+      {derivees.map((d) => {
+        const c = courbes.find((k) => k.id === d.courbe)
+        const f = c && fonctionCourbe(c, blanche)
+        if (!f) return null
+        const xc = xDerivee(d)
+        const y = f(xc)
+        if (!Number.isFinite(y)) return null
+        const [u, w] = [Math.min(d.de, d.a), Math.max(d.de, d.a)]
+        return (
+          <circle
+            key={d.id}
+            className="poignee projection-interactif poignee-derivee"
+            cx={versPxX(xc, r)}
+            cy={versPxY(y, r)}
+            r={rayon}
+            onPointerDown={(e) => glisser(e, { ...d, x: xc, animation: null }, (ev, x) => ({ ...x, x: borne(xTangente(ev), u, w) }))}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <title>Glisser le point le long de la courbe : la trace de la dérivée suit</title>
           </circle>
         )
       })}

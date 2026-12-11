@@ -77,7 +77,9 @@ export interface OutilsLocaux {
   /** Coin choisi à la main pour le panneau réduit (absent : choisi d'office là où il cache le moins le graphique). LOCAL. */
   coinCurseurs?: CoinCurseurs
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
-  ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs'
+  ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs' | 'resoudre'
+  /** Onglet Tangente (lot 1 du 11/12/2026) : tangente (absent), sécante → tangente, courbe de la dérivée. LOCAL. */
+  modeTangente?: 'tangente' | 'secante' | 'derivee'
   /** Onglet Aire (03/12/2026) : sous une courbe (absent), entre deux courbes, toucher une zone (le repère pose une zone). LOCAL. */
   modeAire?: 'sous' | 'entre' | 'zone'
   /** « L'axe des x compte comme un bord » pour la prochaine zone touchée (absent = oui). LOCAL. */
