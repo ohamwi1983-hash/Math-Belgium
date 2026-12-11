@@ -61,6 +61,14 @@ import {
   saisieVersLatex,
   texteCase,
   texteNombre,
+  ajouterDroite,
+  basculerRepli,
+  changerResultatDroite,
+  droitesDe,
+  droitesSuperposees,
+  rangsDroites,
+  noeudsRepliables,
+  retirerDroite,
 } from '../../lib/projection/gabarits'
 import type { CaseGabarit, Disposition, EquationCercle, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
@@ -350,10 +358,44 @@ const TOUCHES_MATHS: Touche[] = [
   { t: 'cos ', latex: '\\cos', nom: 'cosinus' },
   { t: 'sin ', latex: '\\sin', nom: 'sinus' },
 ]
+/** Rangée du petit clavier des droites superposées (lot 3 du 11/12/2026) : nom d'une condition (« x ≥ 2 et x < 5 »). */
+const TOUCHES_CONDITIONS: Touche[] = [
+  { t: ' < ', latex: '<', nom: 'strictement plus petit' },
+  { t: ' > ', latex: '>', nom: 'strictement plus grand' },
+  { t: ' ≤ ', latex: '\\leq', nom: 'plus petit ou égal' },
+  { t: ' ≥ ', latex: '\\geq', nom: 'plus grand ou égal' },
+  { t: ' = ', latex: '=', nom: 'égal' },
+  { t: ' ≠ ', latex: '\\neq', nom: 'différent' },
+  { t: ' et ', nom: 'et' },
+  { t: ' ou ', nom: 'ou' },
+  { t: ' ∩ ', latex: '\\cap', nom: 'intersection' },
+  { t: ' ∪ ', latex: '\\cup', nom: 'réunion' },
+]
+/** Rangée du petit clavier de l'arbre et du Venn (lot 3) : notations du cours de probabilités (P(A), P(B|A), P(A ∩ B)…). */
+const TOUCHES_PROBAS: Touche[] = [
+  { t: 'P(', latex: 'P(', nom: 'P( (probabilité de)' },
+  { t: ')', nom: 'parenthèse fermante' },
+  { t: '|', latex: '|', nom: 'sachant (barre verticale)' },
+  { t: ' ∩ ', latex: '\\cap', nom: 'intersection' },
+  { t: ' ∪ ', latex: '\\cup', nom: 'réunion' },
+  { t: ' × ', latex: '\\times', nom: 'fois' },
+  { t: ' = ', latex: '=', nom: 'égal' },
+  { t: 'Ω', latex: '\\Omega', nom: 'oméga (univers)' },
+  { t: 'non ', nom: 'non (événement contraire)' },
+  { t: '%', nom: 'pour cent' },
+]
 /** Rangée ajoutée au petit clavier selon le gabarit (null = trois rangées). */
-export type RangeeClavier = 'variations' | 'maths' | null
+export type RangeeClavier = 'variations' | 'maths' | 'conditions' | 'probas' | null
 export const rangeeClavier = (t: TypeGabarit | undefined): RangeeClavier =>
-  t === 'variations' ? 'variations' : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' || t === 'deuxVariables' || t === 'composition' || t === 'solutions' || t === 'cadre' ? 'maths' : null
+  t === 'variations'
+    ? 'variations'
+    : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' || t === 'deuxVariables' || t === 'composition' || t === 'solutions' || t === 'cadre'
+      ? 'maths'
+      : t === 'droite'
+        ? 'conditions'
+        : t === 'arbre' || t === 'venn'
+          ? 'probas'
+          : null
 
 /** Clavier du tableau de variations : quatre rangées seulement (il tient encore sous un tableau, même en 870 × 400) —
  * « P.I. » et un « OK » d'une seule case au bout de la troisième rangée, les dix symboles dans la quatrième. */
@@ -362,7 +404,11 @@ const touchesDe = (rangee: RangeeClavier): Touche[] =>
     ? [...TOUCHES.filter((k) => k.action !== 'ok'), TOUCHE_PI, ...TOUCHES.filter((k) => k.action === 'ok').map((k) => ({ ...k, t: 'OK', large: false })), ...TOUCHES_VARIATIONS]
     : rangee === 'maths'
       ? [...TOUCHES, ...TOUCHES_MATHS]
-      : TOUCHES
+      : rangee === 'conditions'
+        ? [...TOUCHES, ...TOUCHES_CONDITIONS]
+        : rangee === 'probas'
+          ? [...TOUCHES, ...TOUCHES_PROBAS]
+          : TOUCHES
 
 const TOUCHES: Touche[] = [
   // Trois rangées de dix (clavier bas : il tient sous un tableau de signes posé en haut de la page).
@@ -531,14 +577,35 @@ function ClavierCase({
   )
 }
 
-/** Éditeur de la droite graduée (sous le gabarit sélectionné) : intervalles, crochets, réunion / intersection, bornes. */
-function EditeurDroite({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: Gabarit) => void; pos: P; cible: number }) {
+/**
+ * Éditeur de la droite graduée (sous le gabarit sélectionné) : intervalles, crochets, réunion / intersection, bornes.
+ * Lot 3 (11/12/2026) : droites superposées — une rangée par droite (« Droite 1 », « Droite 2 »…, × pour la retirer),
+ * « + droite » (au plus 3), dernière droite « ∩ » / « ∪ » (vide d'office : on y tape ce que la classe a trouvé).
+ */
+function EditeurDroite({
+  g,
+  modifier,
+  changer,
+  pos,
+  cible,
+  partie,
+  fermer,
+}: {
+  g: Gabarit
+  modifier: (g: Gabarit) => void
+  changer: (g: Gabarit) => void
+  pos: P
+  cible: number
+  /** Droites superposées : la rangée ouverte par son « ✎ » (droite i, dernière droite) ou la graduation. */
+  partie?: number | 'resultat' | 'graduation'
+  fermer?: () => void
+}) {
+  const superposees = droitesSuperposees({ r: reglagesComplets(g.r) })
+  const r = reglagesComplets(g.r)
   const intervalles = g.intervalles ?? []
-  const { erreur } = lireIntervalles(intervalles)
   const [graduation, setGraduation] = useState(false)
   const [textes, setTextes] = useState({ de: texteNombre(g.r.de), a: texteNombre(g.r.a), pas: texteNombre(g.r.pas) })
   const [erreurGrad, setErreurGrad] = useState<string | null>(null)
-  const maj = (i: number, p: Partial<IntervalleDroite>) => modifier({ ...g, intervalles: intervalles.map((x, j) => (j === i ? { ...x, ...p } : x)) })
   const appliquerGraduation = (t = textes) => {
     const de = lireBorne(t.de)
     const a = lireBorne(t.a)
@@ -571,93 +638,171 @@ function EditeurDroite({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: 
       onBlur={valider}
     />
   )
+  /** Une rangée d'intervalles (droite 1 : noms d'avant ; droites 2, 3 et dernière droite : « … de la droite 2 »). */
+  const rangee = (titre: string, liste: IntervalleDroite[], poser: (l: IntervalleDroite[]) => void, o: { suffixe: string; operateur: string; min: number; max: number; ajout: IntervalleDroite; fin?: React.ReactNode }) => (
+    <div className="droite-rangee" key={titre}>
+      <span className="droite-titre">{titre}</span>
+      {liste.length === 0 && <span className="droite-vide">vide : à remplir par la classe</span>}
+      {liste.map((it, i) => {
+        const gInf = lireBorne(it.g) === -Infinity
+        const dInf = lireBorne(it.d) === Infinity
+        const maj = (p: Partial<IntervalleDroite>) => poser(liste.map((x, j) => (j === i ? { ...x, ...p } : x)))
+        return (
+          <span key={i} className="droite-intervalle">
+            {i > 0 && <span className="droite-operateur">{o.operateur}</span>}
+            <button
+              type="button"
+              className="droite-crochet"
+              disabled={gInf}
+              aria-label={it.gOuvert || gInf ? `Borne de gauche exclue${o.suffixe} : toucher pour la comprendre` : `Borne de gauche comprise${o.suffixe} : toucher pour l’exclure`}
+              title={it.gOuvert || gInf ? 'Exclue (crochet tourné vers l’extérieur)' : 'Comprise (crochet tourné vers l’intérieur)'}
+              onClick={() => maj({ gOuvert: !it.gOuvert })}
+            >
+              {it.gOuvert || gInf ? ']' : '['}
+            </button>
+            {champ(it.g, (v) => maj({ g: v }), `Borne de gauche de l’intervalle ${i + 1}${o.suffixe}`)}
+            <span className="droite-pv">;</span>
+            {champ(it.d, (v) => maj({ d: v }), `Borne de droite de l’intervalle ${i + 1}${o.suffixe}`)}
+            <button
+              type="button"
+              className="droite-crochet"
+              disabled={dInf}
+              aria-label={it.dOuvert || dInf ? `Borne de droite exclue${o.suffixe} : toucher pour la comprendre` : `Borne de droite comprise${o.suffixe} : toucher pour l’exclure`}
+              title={it.dOuvert || dInf ? 'Exclue (crochet tourné vers l’extérieur)' : 'Comprise (crochet tourné vers l’intérieur)'}
+              onClick={() => maj({ dOuvert: !it.dOuvert })}
+            >
+              {it.dOuvert || dInf ? '[' : ']'}
+            </button>
+            {liste.length > o.min && (
+              <button type="button" className="droite-bouton droite-retirer" aria-label={`Retirer l’intervalle ${i + 1}${o.suffixe}`} title="Retirer cet intervalle" onClick={() => poser(liste.filter((_, j) => j !== i))}>
+                <Pictogramme nom="fermer" taille={16} />
+              </button>
+            )}
+          </span>
+        )
+      })}
+      {superposees && liste.length < o.max && (
+        <button type="button" className="droite-bouton" aria-label={`Ajouter un intervalle${o.suffixe}`} onClick={() => poser([...liste, { ...o.ajout }])}>
+          + intervalle
+        </button>
+      )}
+      {o.fin}
+    </div>
+  )
+  const conds = superposees ? droitesDe({ ...g, r }) : []
+  const erreurs = superposees
+    ? [...conds.map((c, i) => [i, lireIntervalles(c.intervalles).erreur] as const), ...(r.resultatDroite !== 'aucun' ? [['resultat', lireIntervalles(g.resultat ?? []).erreur] as const] : [])]
+        .filter(([i, e]) => e && i === partie)
+        .map(([i, e]) => `${i === 'resultat' ? 'Dernière droite' : `Droite ${(i as number) + 1}`} — ${e}`)
+    : [lireIntervalles(intervalles).erreur].filter(Boolean)
+  const operateurResultat = r.resultatDroite === 'intersection' ? '∩' : '∪'
+  const choixCombinaison = (
+    <span className="droite-choix" role="group" aria-label="Combiner les intervalles">
+      {(
+        [
+          ['reunion', 'Réunion ∪'],
+          ['intersection', 'Intersection ∩'],
+        ] as const
+      ).map(([v, l]) => (
+        <button key={v} type="button" className="droite-bouton" aria-pressed={(g.combinaison ?? 'reunion') === v} onClick={() => modifier({ ...g, combinaison: v })}>
+          {l}
+        </button>
+      ))}
+    </span>
+  )
+  // Droites superposées : « Retirer la droite » et « OK » au bout de la rangée (éditeur d'une seule ligne : il cache peu).
+  const actions = superposees ? (
+    <>
+      {typeof partie === 'number' && r.droitesNb > 1 && (
+        <button type="button" className="droite-bouton" onClick={() => changer(retirerDroite({ ...g, r }, partie)!)}>
+          Retirer la droite {partie + 1}
+        </button>
+      )}
+      <button type="button" className="droite-bouton droite-ok" onClick={fermer}>
+        OK
+      </button>
+    </>
+  ) : null
+  const lignesGraduation = (
+    <div className="droite-rangee">
+      <span className="droite-titre">de</span>
+      {champ(textes.de, (v) => setTextes((t) => ({ ...t, de: v })), 'Première graduation', () => appliquerGraduation())}
+      <span className="droite-titre">à</span>
+      {champ(textes.a, (v) => setTextes((t) => ({ ...t, a: v })), 'Dernière graduation', () => appliquerGraduation())}
+      <span className="droite-titre">pas</span>
+      {champ(textes.pas, (v) => setTextes((t) => ({ ...t, pas: v })), 'Pas des graduations', () => appliquerGraduation())}
+    </div>
+  )
   return (
     <div
       className="droite-editeur projection-interactif"
       data-objet=""
       role="group"
-      aria-label="Intervalles de la droite graduée"
+      aria-label={superposees ? (partie === 'graduation' ? 'Graduation des droites' : partie === 'resultat' ? 'Intervalles de la dernière droite' : `Intervalles de la droite ${(partie as number) + 1}`) : 'Intervalles de la droite graduée'}
       style={{ left: pos[0], top: pos[1], ['--cible' as string]: `${cible}px` }}
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="droite-rangee">
-        <span className="droite-titre">Intervalle{intervalles.length > 1 ? 's' : ''}</span>
-        {intervalles.map((it, i) => {
-          const gInf = lireBorne(it.g) === -Infinity
-          const dInf = lireBorne(it.d) === Infinity
-          return (
-            <span key={i} className="droite-intervalle">
-              {i > 0 && <span className="droite-operateur">{g.combinaison === 'intersection' ? '∩' : '∪'}</span>}
-              <button
-                type="button"
-                className="droite-crochet"
-                disabled={gInf}
-                aria-label={it.gOuvert || gInf ? 'Borne de gauche exclue : toucher pour la comprendre' : 'Borne de gauche comprise : toucher pour l’exclure'}
-                title={it.gOuvert || gInf ? 'Exclue (crochet tourné vers l’extérieur)' : 'Comprise (crochet tourné vers l’intérieur)'}
-                onClick={() => maj(i, { gOuvert: !it.gOuvert })}
-              >
-                {it.gOuvert || gInf ? ']' : '['}
+      {!superposees && (
+        <>
+          {rangee(`Intervalle${intervalles.length > 1 ? 's' : ''}`, intervalles, (l) => modifier({ ...g, intervalles: l }), { suffixe: '', operateur: g.combinaison === 'intersection' ? '∩' : '∪', min: 1, max: 3, ajout: { g: '4', d: '+∞', gOuvert: false, dOuvert: true } })}
+          <div className="droite-rangee">
+            {intervalles.length < 3 && (
+              <button type="button" className="droite-bouton" onClick={() => modifier({ ...g, intervalles: [...intervalles, { g: '4', d: '+∞', gOuvert: false, dOuvert: true }] })}>
+                + intervalle
               </button>
-              {champ(it.g, (v) => maj(i, { g: v }), `Borne de gauche de l’intervalle ${i + 1}`)}
-              <span className="droite-pv">;</span>
-              {champ(it.d, (v) => maj(i, { d: v }), `Borne de droite de l’intervalle ${i + 1}`)}
-              <button
-                type="button"
-                className="droite-crochet"
-                disabled={dInf}
-                aria-label={it.dOuvert || dInf ? 'Borne de droite exclue : toucher pour la comprendre' : 'Borne de droite comprise : toucher pour l’exclure'}
-                title={it.dOuvert || dInf ? 'Exclue (crochet tourné vers l’extérieur)' : 'Comprise (crochet tourné vers l’intérieur)'}
-                onClick={() => maj(i, { dOuvert: !it.dOuvert })}
-              >
-                {it.dOuvert || dInf ? '[' : ']'}
-              </button>
-              {intervalles.length > 1 && (
-                <button type="button" className="droite-bouton droite-retirer" aria-label={`Retirer l’intervalle ${i + 1}`} title="Retirer cet intervalle" onClick={() => modifier({ ...g, intervalles: intervalles.filter((_, j) => j !== i) })}>
-                  <Pictogramme nom="fermer" taille={16} />
-                </button>
-              )}
-            </span>
-          )
-        })}
-      </div>
-      <div className="droite-rangee">
-        {intervalles.length < 3 && (
-          <button type="button" className="droite-bouton" onClick={() => modifier({ ...g, intervalles: [...intervalles, { g: '4', d: '+∞', gOuvert: false, dOuvert: true }] })}>
-            + intervalle
-          </button>
+            )}
+            {intervalles.length > 1 && choixCombinaison}
+            <button type="button" className="droite-bouton" title="Une droite de plus, alignée sur la même graduation (une condition de plus)" onClick={() => changer(ajouterDroite({ ...g, r })!)}>
+              + droite
+            </button>
+            <button type="button" className="droite-bouton" title="Dernière droite « ∩ » (ou « ∪ »), vide : la classe la remplit" onClick={() => changer(changerResultatDroite({ ...g, r }, 'intersection')!)}>
+              + droite ∩ / ∪
+            </button>
+            <button type="button" className="droite-bouton" aria-expanded={graduation} onClick={() => setGraduation((x) => !x)}>
+              de {texteNombre(g.r.de)} à {texteNombre(g.r.a)}, pas {texteNombre(g.r.pas)}
+            </button>
+          </div>
+          {graduation && lignesGraduation}
+        </>
+      )}
+      {superposees &&
+        typeof partie === 'number' &&
+        conds[partie] &&
+        rangee(
+          `Droite ${partie + 1}`,
+          conds[partie].intervalles,
+          (l) => {
+            if (partie === 0) modifier({ ...g, intervalles: l })
+            else {
+              const autres = conds.slice(1).map((x) => x.intervalles)
+              autres[partie - 1] = l
+              modifier({ ...g, autresDroites: autres })
+            }
+          },
+          {
+            suffixe: partie === 0 ? '' : ` de la droite ${partie + 1}`,
+            operateur: conds[partie].combinaison === 'intersection' ? '∩' : '∪',
+            min: 1,
+            max: partie === 0 ? 3 : 2,
+            ajout: { g: '4', d: '+∞', gOuvert: false, dOuvert: true },
+            fin: actions,
+          },
         )}
-        {intervalles.length > 1 && (
-          <span className="droite-choix" role="group" aria-label="Combiner les intervalles">
-            {(
-              [
-                ['reunion', 'Réunion ∪'],
-                ['intersection', 'Intersection ∩'],
-              ] as const
-            ).map(([v, l]) => (
-              <button key={v} type="button" className="droite-bouton" aria-pressed={(g.combinaison ?? 'reunion') === v} onClick={() => modifier({ ...g, combinaison: v })}>
-                {l}
-              </button>
-            ))}
-          </span>
-        )}
-        <button type="button" className="droite-bouton" aria-expanded={graduation} onClick={() => setGraduation((x) => !x)}>
-          de {texteNombre(g.r.de)} à {texteNombre(g.r.a)}, pas {texteNombre(g.r.pas)}
-        </button>
-      </div>
-      {graduation && (
+      {superposees && partie === 0 && conds[0].intervalles.length > 1 && <div className="droite-rangee">{choixCombinaison}</div>}
+      {superposees &&
+        partie === 'resultat' &&
+        r.resultatDroite !== 'aucun' &&
+        rangee(`Dernière droite ${operateurResultat}`, g.resultat ?? [], (l) => modifier({ ...g, resultat: l }), { suffixe: ' de la dernière droite', operateur: '∪', min: 0, max: 3, ajout: { g: '', d: '', gOuvert: false, dOuvert: false }, fin: actions })}
+      {superposees && partie === 'graduation' && (
         <div className="droite-rangee">
-          <span className="droite-titre">de</span>
-          {champ(textes.de, (v) => setTextes((t) => ({ ...t, de: v })), 'Première graduation', () => appliquerGraduation())}
-          <span className="droite-titre">à</span>
-          {champ(textes.a, (v) => setTextes((t) => ({ ...t, a: v })), 'Dernière graduation', () => appliquerGraduation())}
-          <span className="droite-titre">pas</span>
-          {champ(textes.pas, (v) => setTextes((t) => ({ ...t, pas: v })), 'Pas des graduations', () => appliquerGraduation())}
+          {lignesGraduation}
+          {actions}
         </div>
       )}
-      {(erreur || erreurGrad) && (
+      {(erreurs.length > 0 || erreurGrad) && (
         <p className="droite-erreur" role="alert">
-          {erreur ?? erreurGrad}
+          {erreurs[0] ?? erreurGrad}
         </p>
       )}
     </div>
@@ -1050,6 +1195,8 @@ export function CalqueObjets({
   const [editeurHisto, setEditeurHisto] = useState(false)
   // Plan de Gauss : éditeur « Placer le point » (ouvert d'office tant que le point n'est pas placé).
   const [editeurGauss, setEditeurGauss] = useState(false)
+  // Droites superposées (lot 3) : rangée ouverte par son « ✎ » (droite i, dernière droite) ou la graduation.
+  const [droiteEditee, setDroiteEditee] = useState<number | 'resultat' | 'graduation' | null>(null)
   // Radians : seulement pour un chapitre de 5e / 6e (jamais en 4e).
   const radiansPermis = projection.chapter.levelSlug !== '4e'
   const t = transfoPage(blanche)
@@ -1079,6 +1226,7 @@ export function CalqueObjets({
       setMenuTotaux(false)
       setEditeurAxe(false)
       setEditeurHisto(false)
+      setDroiteEditee(null)
       const el = lire(id)
       setEditeurGauss(!!el && el.genre === 'gabarit' && el.type === 'gauss' && !(el.zRe ?? '').trim() && !(el.zIm ?? '').trim())
       avant.current = el ? (JSON.parse(JSON.stringify(el)) as ElementAnnotation) : null
@@ -1207,7 +1355,8 @@ export function CalqueObjets({
       },
       () => {
         if (bouge) return engager()
-        if (o.genre === 'gabarit' && o.type !== 'droite' && idCase) {
+        // Droite graduée : seules les droites superposées (lot 3) ont des cases (nom de chaque condition).
+        if (o.genre === 'gabarit' && idCase) {
           setFocusClavier(e.pointerType !== 'touch')
           setCaseActive(idCase)
         }
@@ -1377,6 +1526,36 @@ export function CalqueObjets({
     // Tableau de variations : × à droite de la ligne de f″ pour la retirer (ce qui y est tapé est gardé, caché).
     const c2 = g && d && g.type === 'variations' && g.r.derivee2 ? d.cases.find((x) => x.id === 'ld2') : undefined
     if (g && c2) retraitsDE.push({ cle: 'f2', nom: 'Retirer la ligne f″', x: Math.min(sx + w * kz + marge + 6, 1276 - cible), y: sy + (c2.y + c2.h / 2) * kz - cible / 2, faire: () => basculerDerivee2(g, false) })
+    // Arbre (lot 3) : « − » / « + » à droite de chaque nœud intérieur pour replier / déplier ses branches (boutons locaux à la
+    // fenêtre ; ce qui est replié est une donnée du gabarit : deux écrans, annuler, export).
+    const replis: { cle: string; nom: string; x: number; y: number; replie: boolean; faire: () => Gabarit | null }[] =
+      g && d && g.type === 'arbre'
+        ? noeudsRepliables(g).flatMap(({ id, replie }) => {
+            const c0 = d.cases.find((x) => x.id === `n${id}`)
+            if (!c0) return []
+            const nomN = texteCase(g, c0).trim() || id
+            return [{ cle: id, nom: replie ? `Déplier les branches après « ${nomN} »` : `Replier les branches après « ${nomN} »`, x: sx + (c0.x + c0.w) * kz + 4, y: sy + (c0.y + c0.h / 2) * kz - cible / 2, replie, faire: () => basculerRepli(g, id) }]
+          })
+        : []
+    // Droites superposées (lot 3) : « ✎ » au bout de chaque droite (à droite de l'objet s'il y a la place) — ouvre l'éditeur de
+    // CETTE droite, une seule ligne posée juste dessous (la droite modifiée reste visible).
+    const superposees = !!g && g.type === 'droite' && droitesSuperposees(g)
+    const crayons: { cle: number | 'resultat'; nom: string; x: number; y: number }[] =
+      g && superposees
+        ? rangsDroites(g).map(({ cle, y }) => ({
+            cle,
+            nom: cle === 'resultat' ? 'Modifier les intervalles de la dernière droite' : `Modifier les intervalles de la droite ${cle + 1}`,
+            x: sx + w * kz + 6 + cible <= 1276 ? sx + w * kz + 6 : sx + w * kz - cible - 4,
+            y: sy + y * kz - cible / 2,
+          }))
+        : []
+    const rangEdite = g && superposees && droiteEditee !== null && droiteEditee !== 'graduation' ? rangsDroites(g).find((x) => x.cle === droiteEditee) : undefined
+    const hEditeur = 2 * (cible + 8) + 30
+    const yEditeur = rangEdite ? sy + (rangEdite.y + 60) * kz : sy + h * kz + marge + 10
+    // Petite barre : à gauche de l'objet ; droites superposées (lot 3) dont la barre tombe DANS l'objet (vue du professeur,
+    // scène réduite) : décalée après la colonne des noms des conditions, qui restent à toucher.
+    const barreDedans = !(dessus >= haut) && !(dessous + barreH <= bas)
+    const barreX = superposees && barreDedans ? borne(sx + 224 * kz, 4, 1000) : borne(sx - marge, 4, de ? 400 : 1000)
     const aller = (delta: number) => {
       if (!caseActive) return
       engager()
@@ -1414,7 +1593,7 @@ export function CalqueObjets({
           data-objet=""
           role="toolbar"
           aria-label={g ? NOMS_GABARITS[g.type] : 'Morceau collé'}
-          style={{ left: borne(sx - marge, 4, de ? 400 : 1000), top: barreY, maxWidth: 1272 - borne(sx - marge, 4, de ? 400 : 1000), ['--cible' as string]: `${cible}px` }}
+          style={{ left: barreX, top: barreY, maxWidth: 1272 - barreX, ['--cible' as string]: `${cible}px` }}
           onClick={(e) => e.stopPropagation()}
         >
           <button type="button" className="objet-bouton objet-deplacer" title="Glisser pour déplacer" aria-label="Déplacer (glisser)" onPointerDown={(e) => surDeplacer(e, o, sx, sy)}>
@@ -1473,6 +1652,78 @@ export function CalqueObjets({
               >
                 Noms
               </button>
+            </>
+          )}
+          {g && superposees && (
+            <>
+              <button type="button" className="objet-bouton" disabled={g.r.droitesNb >= 3} title="Une droite de plus, alignée sur la même graduation (une condition de plus)" onClick={() => changer(ajouterDroite(g)!)}>
+                + droite
+              </button>
+              <button
+                type="button"
+                className="objet-bouton"
+                title="Dernière droite « ∩ » ou « ∪ », vide : la classe la remplit (toucher pour changer)"
+                onClick={() => {
+                  setDroiteEditee(null)
+                  changer(changerResultatDroite(g, g.r.resultatDroite === 'aucun' ? 'intersection' : g.r.resultatDroite === 'intersection' ? 'reunion' : 'aucun')!)
+                }}
+              >
+                Dernière droite : {g.r.resultatDroite === 'aucun' ? 'aucune' : g.r.resultatDroite === 'intersection' ? '∩' : '∪'}
+              </button>
+              <button type="button" className="objet-bouton" aria-expanded={droiteEditee === 'graduation'} onClick={() => setDroiteEditee((x) => (x === 'graduation' ? null : 'graduation'))}>
+                de {texteNombre(g.r.de)} à {texteNombre(g.r.a)}, pas {texteNombre(g.r.pas)}
+              </button>
+            </>
+          )}
+          {g && g.type === 'arbre' && (
+            <>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.produitArbre} title="Case « produit » au bout de chaque chemin (vide : la classe la remplit)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, produitArbre: !g.r.produitArbre }) })}>
+                Produits
+              </button>
+              {(g.replies?.length ?? 0) > 0 && (
+                <button
+                  type="button"
+                  className="objet-bouton"
+                  title="Montrer toutes les branches (ce qui y était tapé revient)"
+                  onClick={() => {
+                    const n: Gabarit = { ...(o as Gabarit) }
+                    delete n.replies
+                    setCaseActive(null)
+                    changer(n)
+                  }}
+                >
+                  Tout déplier
+                </button>
+              )}
+            </>
+          )}
+          {g && g.type === 'venn' && (
+            <>
+              {(
+                [
+                  ['effectifs', 'Effectifs'],
+                  ['probabilites', 'Probabilités'],
+                ] as const
+              ).map(([v, l]) => (
+                <button
+                  key={v}
+                  type="button"
+                  className="objet-bouton objet-choix"
+                  aria-pressed={g.r.vueVenn === v}
+                  title={v === 'probabilites' ? 'Chaque zone divisée par l’effectif total N (comme le tableau à double entrée), dès que toutes les zones sont remplies' : 'Effectifs tapés dans les zones'}
+                  onClick={() => {
+                    setCaseActive(null)
+                    changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, vueVenn: v }) })
+                  }}
+                >
+                  {l}
+                </button>
+              ))}
+              {g.r.vueVenn === 'probabilites' && (
+                <button type="button" className="objet-bouton" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, formatVenn: g.r.formatVenn === 'fraction' ? 'decimal' : 'fraction' }) })}>
+                  {g.r.formatVenn === 'fraction' ? 'Écrire en décimal' : 'Écrire en fraction'}
+                </button>
+              )}
             </>
           )}
           {g && (g.type === 'statistique' || g.type === 'loi' || g.type === 'deuxVariables') && (
@@ -1706,7 +1957,71 @@ export function CalqueObjets({
             }}
           />
         )}
-        {g && g.type === 'droite' && <EditeurDroite key={o.id} g={o as Gabarit} modifier={(n) => modifier(n)} cible={cible} pos={[borne(sx, 4, 640), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 3 * cible - 40))]} />}
+        {g && g.type === 'droite' && !c && !superposees && (
+          <EditeurDroite key={o.id} g={o as Gabarit} modifier={(n) => modifier(n)} changer={changer} cible={cible} pos={[borne(sx, 4, 640), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 3 * cible - 40))]} />
+        )}
+        {g && superposees && !c && droiteEditee !== null && (
+          <EditeurDroite
+            key={`${o.id}-${droiteEditee}`}
+            g={o as Gabarit}
+            modifier={(n) => modifier(n)}
+            changer={(n) => {
+              changer(n)
+              // Droite retirée (ou plus de dernière droite) : l'éditeur se ferme.
+              if (!droitesSuperposees({ r: reglagesComplets(n.r) }) || (typeof droiteEditee === 'number' && droiteEditee >= n.r.droitesNb)) setDroiteEditee(null)
+            }}
+            partie={droiteEditee}
+            fermer={() => {
+              engager()
+              setDroiteEditee(null)
+            }}
+            cible={cible}
+            pos={[borne(sx + 40, 4, 1276 - 14 * cible), borne(yEditeur, haut, Math.max(haut, bas - hEditeur))]}
+          />
+        )}
+        {crayons.map((r) => (
+          <button
+            key={String(r.cle)}
+            type="button"
+            className="objet-retirer-rang objet-crayon projection-interactif"
+            data-objet=""
+            data-droite={String(r.cle)}
+            aria-label={r.nom}
+            aria-expanded={droiteEditee === r.cle}
+            title={r.nom}
+            style={{ left: r.x, top: r.y, ['--cible' as string]: `${cible}px` }}
+            onClick={(e) => {
+              e.stopPropagation()
+              engager()
+              setCaseActive(null)
+              setDroiteEditee((x) => (x === r.cle ? null : r.cle))
+            }}
+          >
+            <span aria-hidden="true">✎</span>
+          </button>
+        ))}
+        {replis.map((r) => (
+          <button
+            key={r.cle}
+            type="button"
+            className="objet-retirer-rang objet-replier projection-interactif"
+            data-objet=""
+            data-noeud={r.cle}
+            aria-label={r.nom}
+            aria-expanded={!r.replie}
+            title={r.nom}
+            style={{ left: r.x, top: r.y, ['--cible' as string]: `${cible}px` }}
+            onClick={(e) => {
+              e.stopPropagation()
+              const n = r.faire()
+              if (!n) return
+              setCaseActive(null)
+              changer(n)
+            }}
+          >
+            <span aria-hidden="true">{r.replie ? '+' : '−'}</span>
+          </button>
+        ))}
         {g && de && menuTotaux && (
           <div className="objet-menu projection-interactif" data-objet="" role="menu" aria-label="Totaux" style={{ left: borne(sx - marge, 4, 400), top: barreY + cible + 14, ['--cible' as string]: `${cible}px` }} onClick={(e) => e.stopPropagation()}>
             {(Object.keys(NOMS_TOTAUX) as (keyof typeof NOMS_TOTAUX)[]).map((v) => (
@@ -2058,22 +2373,64 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
           {r.derivee2 && <p className="gabarit-aide">Petit clavier : ∪, ∩ et flèches courbées (croissante / décroissante, convexe / concave), « P.I. ».</p>}
         </>
       )
-    case 'arbre':
+    case 'arbre': {
+      // Lot 3 : jusqu'à 3 × 3 (27 chemins) et 4 niveaux de 2 branches (16 chemins) ; 4 × 3 = 81 chemins : refusé.
+      const chemins = Math.pow(r.branches, r.niveaux)
       return (
         <>
-          <Pas nom="Niveaux" valeur={r.niveaux} min={2} max={3} changer={(v) => changer({ niveaux: v, branches: v === 3 ? 2 : r.branches })} />
-          <Pas nom="Branches" valeur={r.branches} min={2} max={r.niveaux === 3 ? 2 : 3} changer={(v) => changer({ branches: v })} />
-          {r.niveaux === 3 && <p className="gabarit-aide">3 niveaux : 2 branches par nœud (8 feuilles).</p>}
+          <Pas nom="Niveaux" valeur={r.niveaux} min={2} max={r.branches === 3 ? 3 : 4} changer={(v) => changer({ niveaux: v, branches: v === 4 ? 2 : r.branches })} />
+          <Pas nom="Branches" valeur={r.branches} min={2} max={r.niveaux === 4 ? 2 : 3} changer={(v) => changer({ branches: v })} />
+          <Interrupteur nom="Produit au bout des chemins" actif={r.produitArbre} changer={(v) => changer({ produitArbre: v })} />
+          <p className="gabarit-aide">
+            {chemins} chemins{r.niveaux === 4 ? ' (4 niveaux : 2 branches par nœud)' : ''}.{chemins > 9 ? ' Taille réduite d’office ; « − » à côté d’un nœud replie ses branches (l’arbre regrandit).' : ''}
+          </p>
         </>
       )
+    }
     case 'venn':
-      return <Pas nom="Ensembles" valeur={r.ensembles} min={2} max={3} changer={(v) => changer({ ensembles: v })} />
+      return (
+        <>
+          <Pas nom="Ensembles" valeur={r.ensembles} min={2} max={3} changer={(v) => changer({ ensembles: v })} />
+          <Segments
+            nom="Zones"
+            valeur={r.vueVenn}
+            choix={[
+              { v: 'effectifs', nom: 'Effectifs', aide: 'Effectifs tapés dans les zones' },
+              { v: 'probabilites', nom: 'Probabilités', aide: 'Chaque zone divisée par l’effectif total N' },
+            ]}
+            changer={(v) => changer({ vueVenn: v })}
+          />
+          {r.vueVenn === 'probabilites' && (
+            <Segments
+              nom="Écriture"
+              valeur={r.formatVenn}
+              choix={[
+                { v: 'fraction', nom: 'Fraction' },
+                { v: 'decimal', nom: 'Décimal' },
+              ]}
+              changer={(v) => changer({ formatVenn: v })}
+            />
+          )}
+          <p className="gabarit-aide">Zones vides d’office. Probabilités : n / N dès que l’effectif de chaque zone est tapé (comme le tableau à double entrée).</p>
+        </>
+      )
     case 'droite':
       return (
         <>
           <Pas nom="De" valeur={r.de} min={-1000} max={r.a - r.pas} changer={(v) => changer({ de: v })} texte={texteNombre(r.de)} />
           <Pas nom="À" valeur={r.a} min={r.de + r.pas} max={1000} changer={(v) => changer({ a: v })} texte={texteNombre(r.a)} />
-          <p className="gabarit-aide">Pas, bornes et intervalles : réglables ensuite sous la droite.</p>
+          <Pas nom="Droites" valeur={r.droitesNb} min={1} max={3} changer={(v) => changer({ droitesNb: v })} />
+          <Segments
+            nom="Dernière droite"
+            valeur={r.resultatDroite}
+            choix={[
+              { v: 'aucun', nom: 'Aucune', aide: 'Pas de dernière droite' },
+              { v: 'intersection', nom: '∩', aide: 'Dernière droite « ∩ » (intersection), vide : la classe la remplit' },
+              { v: 'reunion', nom: '∪', aide: 'Dernière droite « ∪ » (réunion), vide : la classe la remplit' },
+            ]}
+            changer={(v) => changer({ resultatDroite: v })}
+          />
+          <p className="gabarit-aide">{droitesSuperposees({ r }) ? 'Même graduation pour toutes ; nom de chaque condition à gauche (« x > 2 »). ' : ''}Pas, bornes et intervalles : réglables ensuite sous la droite.</p>
         </>
       )
     case 'statistique':

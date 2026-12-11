@@ -53,7 +53,7 @@
 .gabarit-case.active { background: #fff6ec; box-shadow: inset 0 0 0 4px #b65c1f; }
 .objet-pose:not(.choisi) .gabarit-case { cursor: pointer; }
 .objet-pose.choisi .gabarit-case { cursor: text; }
-.gabarit--droite .gabarit-case { display: none; }
+/* Droite graduée : cases seulement pour les droites superposées (lot 3 : nom de chaque condition). */
 /* Symboles de concavité (retours du 02/12/2026) : ∪, ∩ et flèches courbées dessinés en SVG (trait épais, currentColor). */
 .gabarit-symbole { display: inline-flex; align-items: center; gap: 0.12em; line-height: 1; }
 .gabarit-symbole svg { display: block; flex: none; overflow: visible; }
@@ -709,3 +709,11 @@
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) > .onglet-stat { width: auto; margin-bottom: 0; }
 }
+/* Lot 3 du 11/12/2026 : dernière droite « ∩ / ∪ » encore vide (éditeur), bouton « − / + » des nœuds de l'arbre. */
+.droite-vide { font: 500 calc(var(--cible) * 0.3) var(--sans); color: #6b7a86; font-style: italic; }
+.objet-replier { font: 700 calc(var(--cible) * 0.5) / 1 var(--sans); color: #182430; }
+.objet-replier[aria-expanded='false'] { background: #182430; color: #fff; border-color: #182430; }
+.objet-replier:hover { background: #eef2f5; color: #182430; }
+.objet-crayon { font: 600 calc(var(--cible) * 0.46) / 1 var(--sans); color: #182430; }
+.objet-crayon[aria-expanded='true'] { background: #182430; color: #fff; border-color: #182430; }
+.objet-crayon:hover { background: #eef2f5; color: #182430; }

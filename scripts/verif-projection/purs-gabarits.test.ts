@@ -47,6 +47,15 @@ import {
   nomsMachines,
   sorteCadreSuivante,
   SORTES_CADRE,
+  ajouterDroite,
+  basculerRepli,
+  changerResultatDroite,
+  droitesDe,
+  droitesSuperposees,
+  effectifsVenn,
+  noeudsRepliables,
+  repliesDe,
+  retirerDroite,
 } from '../../src/lib/projection/gabarits'
 import type { Gabarit } from '../../src/lib/projection/gabarits'
 import { carreauDe, valider } from '../../src/lib/projection/annotations'
@@ -988,6 +997,217 @@ test('lot 2 — posés dans la page (sous la petite barre), échelle ≤ 1, disp
         assert.ok(c.x >= -1 && c.y >= -1 && c.x + c.w <= d.w + 1 && c.y + c.h <= d.h + 1, `${t} : case ${c.id} hors du cadre`)
       }
     }
+})
+
+
+// ---------- lot 3 (11/12/2026) : arbre plus grand, Venn avec probabilités, droites superposées ----------
+
+const DEFAUT2 = { g: '1', d: '+∞', gOuvert: true, dOuvert: true }
+const empreinte = (t: string) => {
+  let h = 0x811c9dc5
+  for (let i = 0; i < t.length; i++) {
+    h ^= t.charCodeAt(i)
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return h.toString(16)
+}
+test('lot 3 — arbre, Venn et droite graduée d’AVANT disposés octet pour octet comme avant (relevée sur ada689e)', () => {
+  const confs: [Gabarit['type'], Partial<typeof REGLAGES_DEFAUT>, Partial<Gabarit>][] = []
+  for (const [niveaux, branches] of [[2, 2], [2, 3], [3, 2]]) confs.push(['arbre', { niveaux, branches }, {}])
+  for (const ensembles of [2, 3]) confs.push(['venn', { ensembles }, {}])
+  for (const [de, a, pas] of [[-5, 5, 1], [0, 20, 1], [-2, 2, 0.5], [0, 100, 10]])
+    for (const it of [
+      { intervalles: [{ g: '−2', d: '3', gOuvert: true, dOuvert: false }], combinaison: 'reunion' as const },
+      { intervalles: [{ g: '-inf', d: '1', gOuvert: true, dOuvert: false }, { g: '2', d: '+∞', gOuvert: false, dOuvert: true }], combinaison: 'reunion' as const },
+      { intervalles: [{ g: '-3', d: '4', gOuvert: false, dOuvert: false }, { g: '0', d: '+∞', gOuvert: true, dOuvert: true }], combinaison: 'intersection' as const },
+      { intervalles: [{ g: 'x', d: '4', gOuvert: false, dOuvert: false }], combinaison: 'reunion' as const },
+    ])
+      confs.push(['droite', { de, a, pas }, it])
+  const cases = { 'n1-0': 'R', 'p1-0': '5/8', 'f2-1': '15/56', z10: 'non A', z11: '3', e0: 'Filles', z111: '2', z000: '0,25' }
+  let tout = ''
+  for (const [t, r, p] of confs) tout += JSON.stringify(disposer({ ...nouveauGabarit(t, reglagesComplets({ ...REGLAGES_DEFAUT, ...r }), 'x'), ...p, cases }))
+  assert.equal(empreinte(tout), 'dc489e7a')
+  // Une ancienne séance (réglages sans les champs du lot 3) se relit pareil.
+  let ancien = ''
+  for (const [t, r, p] of confs) {
+    const g = { ...nouveauGabarit(t, reglagesComplets({ ...REGLAGES_DEFAUT, ...r }), 'x'), ...p, cases }
+    for (const k of ['produitArbre', 'vueVenn', 'formatVenn', 'droitesNb', 'resultatDroite'] as const) delete (g.r as Partial<typeof REGLAGES_DEFAUT>)[k]
+    ancien += JSON.stringify(disposer({ ...g, r: reglagesComplets(g.r) }))
+  }
+  assert.equal(empreinte(ancien), 'dc489e7a')
+})
+test('lot 3 — réglages : absents → le gabarit d’avant ; abîmés → bornés ; 4 niveaux toujours à 2 branches, 3 × 3 permis', () => {
+  const r = reglagesComplets({})
+  assert.deepEqual([r.produitArbre, r.vueVenn, r.formatVenn, r.droitesNb, r.resultatDroite], [true, 'effectifs', 'fraction', 1, 'aucun'])
+  const x = reglagesComplets({ niveaux: 9, branches: 3, produitArbre: 'non', vueVenn: 'x', formatVenn: 1, droitesNb: 7, resultatDroite: 'tout' } as never)
+  assert.deepEqual([x.niveaux, x.branches, x.produitArbre, x.vueVenn, x.formatVenn, x.droitesNb, x.resultatDroite], [4, 2, true, 'effectifs', 'fraction', 3, 'aucun'])
+  assert.deepEqual([reglagesComplets({ niveaux: 3, branches: 3 }).branches, reglagesComplets({ niveaux: 1 }).niveaux, reglagesComplets({ droitesNb: 0 }).droitesNb], [3, 2, 1])
+})
+test('arbre 3 × 3 et 4 niveaux : toutes les cases (événements, probabilités, produits), identifiants stables, rien de calculé', () => {
+  const a33 = pose('arbre', { niveaux: 3, branches: 3 })
+  const d33 = disposer(a33)
+  // 3 + 9 + 27 nœuds, autant de probabilités, 27 produits.
+  assert.equal(d33.cases.filter((c) => c.id.startsWith('n')).length, 39)
+  assert.equal(d33.cases.filter((c) => c.id.startsWith('p')).length, 39)
+  assert.equal(d33.cases.filter((c) => c.id.startsWith('f')).length, 27)
+  assert.ok(d33.cases.every((c) => !c.latex && !c.calcule), 'rien de calculé')
+  assert.deepEqual(['n1-0', 'n2-4', 'n3-26', 'p3-13', 'f3-0'].map((id) => d33.cases.some((c) => c.id === id)), [true, true, true, true, true])
+  assert.deepEqual([d33.cases.find((c) => c.id === 'n1-2')!.defaut, d33.cases.find((c) => c.id === 'n2-5')!.defaut, d33.cases.find((c) => c.id === 'n3-26')!.defaut], ['C', 'F', 'I'])
+  const d42 = disposer(pose('arbre', { niveaux: 4, branches: 2 }))
+  assert.equal(d42.cases.filter((c) => c.id.startsWith('f')).length, 16)
+  assert.deepEqual([d42.cases.find((c) => c.id === 'n4-0')!.defaut, d42.cases.find((c) => c.id === 'n4-1')!.defaut], ['D', 'non D'])
+  // Cases dans le cadre, jamais l'une sur l'autre (les probabilités des branches non plus).
+  for (const d of [d33, d42]) {
+    for (const c of d.cases) assert.ok(c.x >= 0 && c.y >= 0 && c.x + c.w <= d.w + 0.5 && c.y + c.h <= d.h + 0.5, `${c.id} dans le cadre`)
+    for (let i = 0; i < d.cases.length; i++)
+      for (let j = i + 1; j < d.cases.length; j++) {
+        const [p, q] = [d.cases[i], d.cases[j]]
+        const recouvre = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) > 0.5 && Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) > 0.5
+        assert.ok(!recouvre, `${p.id} et ${q.id} ne se recouvrent pas`)
+      }
+  }
+  // Lisible : 16 chemins → cases d'au moins 36 px, texte ≥ 22 px (à l'échelle 1) ; posé dans la page.
+  assert.ok(Math.min(...d42.cases.map((c) => c.h)) >= 36 && Math.min(...d42.cases.filter((c) => c.id.startsWith('n')).map((c) => c.taille ?? 30)) >= 26)
+  for (const g of [a33, pose('arbre', { niveaux: 4, branches: 2 })]) {
+    const d = disposer(g)
+    assert.ok(g.k <= 1 && g.y >= 70 && g.y + d.h * g.k <= 656 && g.x >= 0 && g.x + d.w * g.k <= 1280, `${g.r.niveaux} × ${g.r.branches} dans la page`)
+  }
+  // Changer un réglage garde ce qui est tapé dans les cases qui existent encore.
+  const rempli = avec(pose('arbre', { niveaux: 2, branches: 3 }), { 'n1-0': 'R', 'p1-0': '1/3', 'p2-4': '1/2' })
+  const plus = { ...rempli, r: reglagesComplets({ ...rempli.r, niveaux: 3 }) }
+  const dp = disposer(plus)
+  assert.ok(['n1-0', 'p1-0', 'p2-4'].every((id) => dp.cases.some((c) => c.id === id)) && plus.cases['p2-4'] === '1/2')
+})
+test('arbre : case « produit » en option, nœuds repliés (trois points, cases gardées, arbre qui regrandit), lecture tolérante', () => {
+  const sans = disposer(pose('arbre', { produitArbre: false }))
+  const avecP = disposer(pose('arbre'))
+  assert.equal(sans.cases.filter((c) => c.id.startsWith('f')).length, 0)
+  assert.ok(sans.w < avecP.w && sans.h === avecP.h)
+  assert.equal(disposer(pose('arbre', { niveaux: 4, branches: 2, produitArbre: false })).cases.filter((c) => c.id.startsWith('f')).length, 0)
+  let g = avec(pose('arbre', { niveaux: 3, branches: 3 }), { 'n2-4': 'X', 'p3-14': '0,2' })
+  assert.deepEqual(noeudsRepliables(g).length, 12)
+  const h0 = disposer(g)
+  const taille0 = Math.min(...h0.cases.map((c) => c.taille ?? 30))
+  g = basculerRepli(g, '1-1')!
+  g = basculerRepli(g, '1-2')!
+  assert.deepEqual(g.replies, ['1-1', '1-2'])
+  const h1 = disposer(g)
+  assert.ok(!h1.cases.some((c) => c.id === 'n2-4' || c.id === 'p3-14'), 'branches cachées')
+  assert.equal(g.cases['n2-4'], 'X', 'ce qui est tapé reste')
+  assert.equal(h1.cases.filter((c) => c.id.startsWith('f')).length, 9)
+  assert.equal(h1.formes.filter((f) => f.f === 'cercle' && f.r === 3.5).length, 6, 'trois points après chaque nœud replié')
+  assert.ok(Math.min(...h1.cases.map((c) => c.taille ?? 30)) > taille0, 'l’arbre regrandit')
+  assert.deepEqual(noeudsRepliables(g).map((x) => `${x.id}${x.replie ? '+' : ''}`), ['1-0', '2-0', '2-1', '2-2', '1-1+', '1-2+'])
+  g = basculerRepli(basculerRepli(g, '1-1')!, '1-2')!
+  assert.equal(g.replies, undefined)
+  assert.ok(disposer(g).cases.some((c) => c.id === 'n2-4') && JSON.stringify(disposer(g)) === JSON.stringify(h0), 'déplié : comme avant')
+  // Nœud d'un niveau qui n'existe pas, feuille, donnée abîmée : ignorés.
+  assert.equal(basculerRepli(g, '3-0'), null)
+  assert.equal(basculerRepli(g, '1-7'), null)
+  assert.equal(basculerRepli(pose('venn'), '1-0'), null)
+  assert.deepEqual([...repliesDe({ ...g, replies: ['1-0', 'x', 4, '3-1', '2-99'] as never })], ['1-0'])
+  assert.deepEqual([...repliesDe({ ...g, replies: 'oui' as never })], [])
+  // Petit arbre replié : probabilités au milieu des branches (comme avant) ; grand arbre : juste avant le nœud.
+  const petit = disposer(basculerRepli(pose('arbre', { niveaux: 3, branches: 2 }), '1-1')!)
+  const p = petit.cases.find((c) => c.id === 'p1-0')!
+  const n = petit.cases.find((c) => c.id === 'n1-0')!
+  assert.ok(p.x + p.w < n.x - 30, 'au milieu de la branche')
+  const grand = disposer(pose('arbre', { niveaux: 4, branches: 2 }))
+  const pg = grand.cases.find((c) => c.id === 'p4-3')!
+  const ng = grand.cases.find((c) => c.id === 'n4-3')!
+  assert.ok(Math.abs(pg.x + pg.w - ng.x) <= 8 && Math.abs(pg.y + pg.h / 2 - (ng.y + ng.h / 2)) < 0.5, 'juste avant le nœud, à sa hauteur')
+  // Notations du cours tapées : P(B|A), P_A(B), P(A ∩ B).
+  assert.deepEqual(['P(B|A)', 'P_A(B)', 'P(A ∩ B)'].map(saisieVersLatex), ['P(B|A)', 'P_A(B)', 'P(A\\ \\cap \\ B)'])
+})
+test('Venn : vue « probabilités » comme le tableau à double entrée — n / N seulement quand toutes les zones sont tapées', () => {
+  const vide = disposer(pose('venn', { vueVenn: 'probabilites' }))
+  const avant = disposer(pose('venn'))
+  assert.equal(vide.h, avant.h + 60)
+  assert.ok(vide.cases.filter((c) => c.id.startsWith('z')).every((c) => c.latex === '' && c.inerte), 'zones vides d’office (inertes)')
+  assert.ok(vide.cases.find((c) => c.id === 'etq-n')!.latex!.includes('Tapez'))
+  // Mêmes places que la vue « effectifs » : rien ne saute.
+  for (const c of avant.cases) {
+    const v = vide.cases.find((x) => x.id === c.id)!
+    assert.deepEqual([v.x, v.y, v.w, v.h], [c.x, c.y, c.w, c.h])
+  }
+  const g = avec(pose('venn', { vueVenn: 'probabilites' }), { z10: '12', z11: '8', z01: '15' })
+  assert.ok(disposer(g).cases.filter((c) => c.id.startsWith('z')).every((c) => c.latex === ''), 'une zone vide → rien')
+  const plein = avec(g, { z00: '5' })
+  assert.deepEqual(effectifsVenn(plein).total, 40)
+  const dp = disposer(plein)
+  assert.deepEqual(['z10', 'z11', 'z01', 'z00'].map((id) => dp.cases.find((c) => c.id === id)!.latex), ['\\frac{12}{40}', '\\frac{8}{40}', '\\frac{15}{40}', '\\frac{5}{40}'])
+  assert.ok(dp.cases.find((c) => c.id === 'etq-n')!.latex!.includes('N = 40'))
+  const dec = disposer({ ...plein, r: reglagesComplets({ ...plein.r, formatVenn: 'decimal' }) })
+  assert.deepEqual(['z10', 'z00'].map((id) => dec.cases.find((c) => c.id === id)!.latex), ['0{,}3', '0{,}125'])
+  // Vue « effectifs » de la même séance : les effectifs tapés, au clavier.
+  const eff = disposer({ ...plein, r: reglagesComplets({ ...plein.r, vueVenn: 'effectifs' }) })
+  assert.ok(eff.cases.filter((c) => c.id.startsWith('z')).every((c) => !c.inerte && c.latex === undefined))
+  // Trois ensembles : huit zones.
+  const t = avec(pose('venn', { ensembles: 3, vueVenn: 'probabilites' }), { z100: '1', z010: '2', z001: '3', z110: '4', z101: '5', z011: '6', z111: '7', z000: '12' })
+  const dt = disposer(t)
+  assert.equal(effectifsVenn(t).total, 40)
+  assert.equal(dt.cases.find((c) => c.id === 'z111')!.latex, '\\frac{7}{40}')
+  assert.equal(dt.cases.filter((c) => c.id.startsWith('z') && c.latex).length, 8)
+  // Effectif illisible : rien (jamais d'erreur).
+  assert.equal(effectifsVenn(avec(plein, { z11: 'huit' })).total, null)
+})
+test('droites superposées : 1 à 3 droites sur la même graduation, nom de chaque condition à gauche, dernière droite vide', () => {
+  assert.equal(droitesSuperposees(pose('droite')), false)
+  const g = pose('droite', { droitesNb: 3, resultatDroite: 'intersection' })
+  assert.ok(droitesSuperposees(g))
+  assert.equal(g.autresDroites?.length, 2)
+  assert.deepEqual(g.resultat, [])
+  const d = disposer(g)
+  assert.deepEqual(d.cases.map((c) => c.id), ['cond-0', 'cond-1', 'cond-2', 'etq-op'])
+  assert.ok(d.cases.slice(0, 3).every((c) => c.hachuree && !c.defaut), 'noms des conditions vides d’office, hachurés')
+  assert.equal(d.cases[3].latex, '\\cap')
+  // Même graduation : les graduations de chaque droite ont les mêmes abscisses.
+  const traits = d.formes.filter((f): f is Extract<typeof f, { f: 'ligne' }> => f.f === 'ligne' && f.x1 === f.x2 && f.y2 - f.y1 === 28)
+  const parLigne = new Map<number, number[]>()
+  for (const f of traits) parLigne.set(f.y1, [...(parLigne.get(f.y1) ?? []), Math.round(f.x1)])
+  const abscisses = [...parLigne.values()]
+  assert.ok(abscisses.length === 4 && abscisses.every((l) => l.length === 11 && l.join() === abscisses[0].join()), 'graduations alignées (quatre droites)')
+  // Dernière droite : aucun bloc gardé / exclu (rien de calculé).
+  const yRes = Math.max(...d.formes.filter((f): f is Extract<typeof f, { f: 'ligne' }> => f.f === 'ligne' && f.ep === 3 && f.y1 === f.y2 && f.x2 - f.x1 > 500).map((f) => f.y1))
+  assert.equal(d.formes.filter((f) => f.f === 'rect' && Math.abs(f.y + f.h / 2 - yRes) < 1).length, 0)
+  // La classe donne la réponse : elle est dessinée comme une condition.
+  const rempli = { ...g, resultat: [{ g: '1', d: '3', gOuvert: true, dOuvert: false }] }
+  assert.ok(disposer(rempli).formes.filter((f) => f.f === 'rect' && Math.abs(f.y + f.h / 2 - yRes) < 1).length >= 2)
+  // Pointillés verticaux aux bornes tapées des conditions (−2, 3, 1, 4).
+  assert.equal(d.formes.filter((f) => f.f === 'ligne' && f.pointille).length, 4)
+  // Posé dans la page, échelle ≤ 1.
+  assert.ok(g.k <= 1 && g.y >= 70 && g.y + d.h * g.k <= 656 && g.x >= 0 && g.x + d.w * g.k <= 1280)
+  // Une droite + dernière droite ∪ : deux rangées.
+  const un = disposer(pose('droite', { resultatDroite: 'reunion' }))
+  assert.deepEqual(un.cases.map((c) => [c.id, c.latex]), [['cond-0', undefined], ['etq-op', '\\cup']])
+})
+test('droites superposées : + droite, retirer (les suivantes remontent, noms compris), dernière droite gardée, lecture tolérante', () => {
+  let g = avec(pose('droite'), { 'cond-0': 'x > -2' })
+  g = ajouterDroite(g)!
+  assert.equal(g.r.droitesNb, 2)
+  assert.deepEqual(droitesDe(g)[1].intervalles, [DEFAUT2])
+  g = ajouterDroite(avec(g, { 'cond-1': 'x > 1' }))!
+  g = avec(g, { 'cond-2': 'x ≤ 4' })
+  assert.equal(ajouterDroite(g), null)
+  const sans2 = retirerDroite(g, 1)!
+  assert.equal(sans2.r.droitesNb, 2)
+  assert.deepEqual([sans2.cases['cond-0'], sans2.cases['cond-1'], sans2.cases['cond-2']], ['x > -2', 'x ≤ 4', undefined])
+  assert.deepEqual(droitesDe(sans2)[1].intervalles[0].d, '4')
+  const sans1 = retirerDroite(g, 0)!
+  assert.deepEqual([droitesDe(sans1)[0].intervalles[0].g, sans1.cases['cond-0']], ['1', 'x > 1'])
+  assert.equal(retirerDroite(pose('droite'), 0), null)
+  // Dernière droite cachée puis remise : ses intervalles reviennent.
+  let r = changerResultatDroite({ ...g, resultat: [{ g: '1', d: '4', gOuvert: true, dOuvert: false }] }, 'intersection')!
+  r = changerResultatDroite(changerResultatDroite(r, 'aucun')!, 'reunion')!
+  assert.deepEqual([r.r.resultatDroite, r.resultat?.length], ['reunion', 1])
+  // Données abîmées : ignorées, jamais d'erreur.
+  const abime = { ...pose('droite', { droitesNb: 3, resultatDroite: 'reunion' }), autresDroites: [null, [{ g: 2 }, { g: '0', d: '5', gOuvert: 'x' }]] as never, resultat: 'non' as never }
+  const da = disposer(abime)
+  assert.deepEqual(droitesDe(abime)[1].intervalles, [])
+  assert.deepEqual(droitesDe(abime)[2].intervalles, [{ g: '0', d: '5', gOuvert: false, dOuvert: false }])
+  assert.equal(da.cases.length, 4)
+  // Saisie libre des conditions : ≤ ≥ ≠ (ou <= >= !=), « et », « ou ».
+  assert.deepEqual(['x>2', 'x <= 3', 'x ≥ -1 et x < 5', 'x != 0'].map(saisieVersLatex), ['x>2', 'x\\ \\leq \\ 3', 'x\\ \\geq \\ -1\\ \\text{et}\\ x\\ <\\ 5', 'x\\ \\neq \\ 0'])
 })
 
 console.log(`\n${n} tests réussis.`)

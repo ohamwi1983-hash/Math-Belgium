@@ -168,7 +168,8 @@ export interface ReglagesGabarit {
   intervalles: number
   derivee: boolean
   derivee2: boolean
-  /** Arbre : niveaux (2 ou 3) et branches par nœud (2 ou 3 ; 3 niveaux × 3 branches = 27 feuilles : refusé). */
+  /** Arbre : niveaux (2 à 4) et branches par nœud (2 ou 3 ; lot 3 du 11/12/2026 : jusqu'à 3 × 3 = 27 feuilles et 4 niveaux de
+   * 2 branches = 16 feuilles — 4 niveaux × 3 branches = 81 feuilles : refusé). */
   niveaux: number
   branches: number
   /** Venn : 2 ou 3 ensembles. */
@@ -257,6 +258,17 @@ export interface ReglagesGabarit {
   sorteCadre: SorteCadre
   lignesCadre: number
   titreCadre: boolean
+  // ----- lot 3 (11/12/2026) : absents d'une ancienne séance = valeurs par défaut (= le gabarit d'avant) -----
+  /** Arbre : case « produit » au bout de chaque chemin (vide, à remplir : jamais calculée). Absente = oui (comme avant). */
+  produitArbre: boolean
+  /** Venn : zones en effectifs (tapés) ou en probabilités (n / N, comme la vue « probabilités » du tableau à double entrée),
+   * écrites en fraction (non simplifiée) ou en décimal. Absents = effectifs, fraction. */
+  vueVenn: 'effectifs' | 'probabilites'
+  formatVenn: 'fraction' | 'decimal'
+  /** Droite graduée : 1 à 3 droites superposées (même graduation, nom de la condition à gauche) et dernière droite « ∩ » ou
+   * « ∪ » à remplir par la classe. Absents = une droite, sans dernière droite (la droite d'avant). */
+  droitesNb: number
+  resultatDroite: 'aucun' | 'intersection' | 'reunion'
 }
 
 export const REGLAGES_DEFAUT: ReglagesGabarit = {
@@ -329,6 +341,11 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   sorteCadre: 'definition',
   lignesCadre: 3,
   titreCadre: true,
+  produitArbre: true,
+  vueVenn: 'effectifs',
+  formatVenn: 'fraction',
+  droitesNb: 1,
+  resultatDroite: 'aucun',
 }
 
 const oui = (v: unknown, defaut: boolean) => (typeof v === 'boolean' ? v : defaut)
@@ -338,7 +355,7 @@ const borne = (v: unknown, min: number, max: number, defaut: number) => (typeof 
 export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): ReglagesGabarit {
   const d = REGLAGES_DEFAUT
   const x = r ?? {}
-  const niveaux = borne(x.niveaux, 2, 3, d.niveaux)
+  const niveaux = borne(x.niveaux, 2, 4, d.niveaux)
   const pas = typeof x.pas === 'number' && x.pas > 0 && x.pas <= 1000 ? x.pas : d.pas
   let de = typeof x.de === 'number' && Number.isFinite(x.de) ? x.de : d.de
   let a = typeof x.a === 'number' && Number.isFinite(x.a) ? x.a : d.a
@@ -365,7 +382,8 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     derivee: typeof x.derivee === 'boolean' ? x.derivee : d.derivee,
     derivee2: typeof x.derivee2 === 'boolean' ? x.derivee2 : d.derivee2,
     niveaux,
-    branches: niveaux === 3 ? 2 : borne(x.branches, 2, 3, d.branches),
+    // Lot 3 : 3 × 3 permis (27 feuilles) ; 4 niveaux toujours à 2 branches (16 feuilles).
+    branches: niveaux === 4 ? 2 : borne(x.branches, 2, 3, d.branches),
     ensembles: borne(x.ensembles, 2, 3, d.ensembles),
     de,
     a,
@@ -428,6 +446,11 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     sorteCadre: SORTES_CADRE.some((c) => c.v === x.sorteCadre) ? (x.sorteCadre as SorteCadre) : d.sorteCadre,
     lignesCadre: borne(x.lignesCadre, 1, 10, d.lignesCadre),
     titreCadre: oui(x.titreCadre, d.titreCadre),
+    produitArbre: oui(x.produitArbre, d.produitArbre),
+    vueVenn: x.vueVenn === 'probabilites' ? 'probabilites' : 'effectifs',
+    formatVenn: x.formatVenn === 'decimal' ? 'decimal' : 'fraction',
+    droitesNb: borne(x.droitesNb, 1, 3, d.droitesNb),
+    resultatDroite: x.resultatDroite === 'intersection' || x.resultatDroite === 'reunion' ? x.resultatDroite : 'aucun',
   }
 }
 
@@ -474,6 +497,12 @@ export interface Gabarit {
   /** Plan de Gauss : coordonnées TAPÉES (ou glissées) du point z, en texte ; vides = pas encore placé. */
   zRe?: string
   zIm?: string
+  /** Arbre (lot 3) : nœuds repliés (« niveau-rang », ex. « 1-2 ») — leurs branches sont cachées, ce qui y est tapé est gardé. */
+  replies?: string[]
+  /** Droite graduée (lot 3) : intervalles des droites 2 et 3 (réunis ; la droite 1 garde `intervalles` / `combinaison`), et
+   * de la dernière droite « ∩ » / « ∪ » (vide d'office : la classe la remplit). */
+  autresDroites?: IntervalleDroite[][]
+  resultat?: IntervalleDroite[]
 }
 
 /** Ce que montre le cercle trigonométrique (cases à cocher de son panneau). */
@@ -691,6 +720,11 @@ export function saisieVersLatex(saisie: string): string {
     // lettre de maths ; « f'(x) » (prime) n'est pas touché (pas de mot après l'apostrophe).
     .replace(/\b([A-Za-z])(['’])(?=[A-Za-zÀ-ÿ]{2,})/g, (_, l: string, a: string) => garder(`\\text{${l}${a === "'" ? '’' : a}}`))
     .replace(/\b(\d+)(er|re|e|ème|eme)(?![A-Za-zÀ-ÿ])/g, (_, d: string, s: string) => garder(`\\text{${d}${s}}`))
+    // Lot 3 (droites superposées, probabilités) : ≤ ≥ ≠ (ou <= >= !=), ∩ ∪ dans un texte (« x ≥ 2 et x < 5 », « P(A ∩ B) »).
+    .replace(/<=|≤/g, () => garder('\\leq '))
+    .replace(/>=|≥/g, () => garder('\\geq '))
+    .replace(/!=|≠/g, () => garder('\\neq '))
+    .replace(/[∩∪]/g, (c) => garder(c === '∩' ? '\\cap ' : '\\cup '))
     .replace(/[\\#$%&{}~^]/g, (c) => (c === '^' ? '^' : c === '\\' ? '' : `\\${c}`))
     .replace(/√\s*(\(([^()]*)\)|\d+(?:[.,]\d+)?|[A-Za-z])/g, (_, tout: string, dedans: string | undefined) => `${garder('\\sqrt')}{${dedans ?? tout}}`)
     .replace(/°/g, () => garder('^{\\circ}'))
@@ -869,12 +903,63 @@ function tableauVariations(g: Gabarit): Disposition {
 
 /** Noms par défaut des événements d'un niveau de l'arbre. */
 function nomsNiveau(niveau: number, branches: number): string[] {
-  const lettres = ['A', 'B', 'C'][niveau - 1]
+  const lettres = ['A', 'B', 'C', 'D'][niveau - 1]
   if (branches === 2) return [lettres, `non ${lettres}`]
   return niveau === 1 ? ['A', 'B', 'C'] : niveau === 2 ? ['D', 'E', 'F'] : ['G', 'H', 'I']
 }
 
+/** Nœuds repliés d'un arbre (lecture tolérante : seulement des nœuds INTÉRIEURS qui existent, « niveau-rang »). */
+export function repliesDe(g: Pick<Gabarit, 'replies' | 'r'>): Set<string> {
+  const ok = new Set<string>()
+  if (!Array.isArray(g.replies)) return ok
+  for (const id of g.replies) {
+    const m = typeof id === 'string' ? /^(\d)-(\d+)$/.exec(id) : null
+    if (!m) continue
+    const n = Number(m[1])
+    const rang = Number(m[2])
+    if (n >= 1 && n < g.r.niveaux && rang < Math.pow(g.r.branches, n)) ok.add(id)
+  }
+  return ok
+}
+
+/** Arbre : replier / déplier un nœud intérieur (« niveau-rang ») ; ce qui est tapé dans ses branches reste (caché). */
+export function basculerRepli(g: Gabarit, id: string): Gabarit | null {
+  if (g.type !== 'arbre') return null
+  const r = repliesDe(g)
+  const m = /^(\d)-(\d+)$/.exec(id)
+  if (!m || Number(m[1]) < 1 || Number(m[1]) >= g.r.niveaux || Number(m[2]) >= Math.pow(g.r.branches, Number(m[1]))) return null
+  if (r.has(id)) r.delete(id)
+  else r.add(id)
+  const n: Gabarit = { ...g, replies: [...r].sort() }
+  if (r.size === 0) delete n.replies
+  return n
+}
+
+/** Nœuds intérieurs visibles d'un arbre (ceux qu'on peut replier / déplier), dans l'ordre de lecture. */
+export function noeudsRepliables(g: Gabarit): { id: string; replie: boolean }[] {
+  if (g.type !== 'arbre' || g.r.niveaux < 3) return []
+  const reps = repliesDe(g)
+  const res: { id: string; replie: boolean }[] = []
+  const B = g.r.branches
+  const visiter = (n: number, rang: number) => {
+    if (n >= g.r.niveaux) return
+    const id = `${n}-${rang}`
+    if (n >= 1) res.push({ id, replie: reps.has(id) })
+    if (n >= 1 && reps.has(id)) return
+    for (let b = 0; b < B; b++) visiter(n + 1, rang * B + b)
+  }
+  visiter(0, 0)
+  return res
+}
+
+/** Arbre « d'avant » (2 ou 3 niveaux, au plus 9 feuilles, rien de replié) : disposition d'avant le lot 3, octet pour octet. */
+const arbreAncien = (g: Gabarit) => g.r.niveaux <= 3 && Math.pow(g.r.branches, g.r.niveaux) <= 9 && repliesDe(g).size === 0
+
 function arbre(g: Gabarit): Disposition {
+  return arbreAncien(g) ? arbrePetit(g) : arbreGrand(g)
+}
+
+function arbrePetit(g: Gabarit): Disposition {
   const N = g.r.niveaux
   const B = g.r.branches
   const feuilles = Math.pow(B, N)
@@ -882,8 +967,9 @@ function arbre(g: Gabarit): Disposition {
   const L = N === 2 ? 270 : 220
   const X0 = 24
   const NOEUD = 76
-  const PROD = 130
-  const w = X0 + N * L + NOEUD / 2 + 24 + PROD
+  // Lot 3 : case « produit » en option (absente d'une ancienne séance = oui : disposition d'avant).
+  const PROD = g.r.produitArbre ? 130 : 0
+  const w = X0 + N * L + NOEUD / 2 + (PROD ? 24 + PROD : 24)
   const h = feuilles * esp
   const formes: Forme[] = []
   const cases: CaseGabarit[] = []
@@ -909,8 +995,94 @@ function arbre(g: Gabarit): Disposition {
     const my = (parent.y + nd.y) / 2
     const haut = nd.y < parent.y || (nd.y === parent.y && nd.rang % B === 0)
     cases.push({ id: `p${id}`, x: mx - 46, y: haut ? my - 50 : my + 4, w: 92, h: 44, nom: `probabilité de la branche vers ${nomLisible(g, `n${id}`, noms[nd.rang % B])} (niveau ${nd.niveau})`, pointillee: true, fond: true, taille: 24 })
-    if (nd.niveau === N) cases.push({ id: `f${id}`, x: xN(N) + NOEUD / 2 + 24, y: nd.y - 22, w: PROD, h: 44, nom: `produit de la feuille ${nd.rang + 1}`, pointillee: true, taille: 22, couleur: '#33434f' })
+    if (nd.niveau === N && PROD) cases.push({ id: `f${id}`, x: xN(N) + NOEUD / 2 + 24, y: nd.y - 22, w: PROD, h: 44, nom: `produit de la feuille ${nd.rang + 1}`, pointillee: true, taille: 22, couleur: '#33434f' })
   }
+  formes.push({ f: 'cercle', cx: X0, cy: h / 2, r: 5, bord: TRAIT, fond: TRAIT, ep: 2 })
+  return { w, h, formes, cases }
+}
+
+/**
+ * Grand arbre (lot 3 du 11/12/2026) : 4 niveaux de 2 branches (16 feuilles) ou 3 × 3 (27 feuilles), et tout arbre dont des
+ * nœuds sont REPLIÉS (leurs branches cachées, trois points après le nœud ; ce qui y était tapé est gardé). MÊMES identifiants
+ * de cases que l'arbre d'avant (`n<niveau>-<rang>`, `p…`, `f…` au bout des chemins) : changer un réglage garde ce qui est tapé
+ * dans les cases qui existent encore. Lisible de loin : la hauteur est partagée entre les chemins VISIBLES (un nœud replié
+ * compte pour un), cases et texte suivent la place de chaque nœud ; quand elle manque (plus de 9 chemins visibles), la
+ * probabilité de la branche se met juste avant le nœud, sur la branche (jamais deux cases l'une sur l'autre).
+ */
+function arbreGrand(g: Gabarit): Disposition {
+  const N = g.r.niveaux
+  const B = g.r.branches
+  const reps = repliesDe(g)
+  const replie = (n: number, rang: number) => n >= 1 && n < N && reps.has(`${n}-${rang}`)
+  const places = (n: number, rang: number): number => {
+    if (n === N || replie(n, rang)) return 1
+    let s = 0
+    for (let b = 0; b < B; b++) s += places(n + 1, rang * B + b)
+    return s
+  }
+  const S = places(0, 0)
+  const esp = Math.min(118, 660 / S)
+  // Assez de place entre deux chemins : probabilité au milieu de la branche (comme l'arbre d'avant) ; sinon juste avant le nœud.
+  const milieu = esp >= 72
+  const L = N === 2 ? 270 : N === 3 ? 240 : 222
+  const X0 = 24
+  const NOEUD = 76
+  const PW = 92
+  const PROD = g.r.produitArbre ? 130 : 0
+  const w = X0 + N * L + NOEUD / 2 + 24 + PROD + (PROD ? 0 : 20)
+  const h = S * esp
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const xN = (n: number) => X0 + n * L
+  // Parcours : chaque nœud visible reçoit la bande de ses chemins visibles (ordonnée = milieu de la bande).
+  const visiter = (n: number, rang: number, debut: number, py: number) => {
+    const nb = places(n, rang)
+    const y = (debut + nb / 2) * esp
+    if (n >= 1) {
+      const id = `${n}-${rang}`
+      const noms = nomsNiveau(n, B)
+      const nomDefaut = noms[rang % B]
+      const place = nb * esp
+      const hL = Math.round(Math.min(52, Math.max(16, place - 3)))
+      const hP = Math.round(Math.min(44, Math.max(16, place - 3)))
+      const tL = Math.min(30, Math.round(hL * 0.8))
+      const tP = Math.min(24, Math.round(hP * 0.68))
+      const x1 = n === 1 ? X0 : xN(n - 1) + NOEUD / 2 - 4
+      const xLab = xN(n) - NOEUD / 2
+      cases.push({ id: `n${id}`, x: xLab, y: y - hL / 2, w: NOEUD, h: hL, defaut: nomDefaut, nom: `événement ${nomDefaut} (niveau ${n})`, taille: tL })
+      const nomP = `probabilité de la branche vers ${nomLisible(g, `n${id}`, nomDefaut)} (niveau ${n})`
+      if (milieu) {
+        const x2 = xLab + 4
+        formes.push({ f: 'ligne', x1, y1: py, x2, y2: y, ep: 3 })
+        const mx = (x1 + x2) / 2
+        const my = (py + y) / 2
+        const haut = y < py || (y === py && rang % B === 0)
+        cases.push({ id: `p${id}`, x: mx - PW / 2, y: haut ? my - 50 : my + 4, w: PW, h: 44, nom: nomP, pointillee: true, fond: true, taille: 24 })
+      } else {
+        // Branche jusqu'à la case de probabilité, posée sur la branche juste avant le nœud.
+        const xp = xLab - 6 - PW
+        formes.push({ f: 'ligne', x1, y1: py, x2: xp - 2, y2: y, ep: 3 })
+        formes.push({ f: 'ligne', x1: xp + PW, y1: y, x2: xLab + 4, y2: y, ep: 3 })
+        cases.push({ id: `p${id}`, x: xp, y: y - hP / 2, w: PW, h: hP, nom: nomP, pointillee: true, fond: true, taille: tP })
+      }
+      if (replie(n, rang)) {
+        // Nœud replié : trois points après lui (des branches sont cachées).
+        for (let i = 0; i < 3; i++) formes.push({ f: 'cercle', cx: xLab + NOEUD + 12 + i * 13, cy: y, r: 3.5, bord: TRAIT, fond: TRAIT, ep: 1 })
+        return
+      }
+      if (n === N) {
+        if (PROD) cases.push({ id: `f${id}`, x: xN(N) + NOEUD / 2 + 24, y: y - hP / 2, w: PROD, h: hP, nom: `produit de la feuille ${rang + 1}`, pointillee: true, taille: Math.min(22, tP), couleur: '#33434f' })
+        return
+      }
+    }
+    let d = debut
+    for (let b = 0; b < B; b++) {
+      const r2 = rang * B + b
+      visiter(n + 1, r2, d, y)
+      d += places(n + 1, r2)
+    }
+  }
+  visiter(0, 0, 0, h / 2)
   formes.push({ f: 'cercle', cx: X0, cy: h / 2, r: 5, bord: TRAIT, fond: TRAIT, ep: 2 })
   return { w, h, formes, cases }
 }
@@ -961,7 +1133,45 @@ function venn(g: Gabarit): Disposition {
     z('z111', 280, 218, `${nom(0)}, ${nom(1)} et ${nom(2)}`)
     z('z000', 505, 420, `aucun des trois`)
   }
+  if (g.r.vueVenn === 'probabilites') return vennProbabilites(g, { w, h, formes, cases })
   return { w, h, formes, cases }
+}
+
+/** Effectifs tapés dans les zones du Venn et effectif total N (null dès qu'une zone est vide ou illisible). */
+export function effectifsVenn(g: Pick<Gabarit, 'cases' | 'r'>): { valeurs: Record<string, number | null>; total: number | null } {
+  const ids = g.r.ensembles === 3 ? ['z100', 'z010', 'z001', 'z110', 'z101', 'z011', 'z111', 'z000'] : ['z10', 'z11', 'z01', 'z00']
+  const valeurs = Object.fromEntries(ids.map((id) => [id, lireNombre(g.cases[id])])) as Record<string, number | null>
+  const l = Object.values(valeurs)
+  return { valeurs, total: l.every((v) => v !== null) ? (l as number[]).reduce((a, b) => a + b, 0) : null }
+}
+
+/**
+ * Venn, vue « probabilités » (lot 3 du 11/12/2026) — faite comme celle du tableau à double entrée (même exception décidée par
+ * le professeur) : chaque zone montre n / N (fraction non simplifiée, ou décimal) à partir des effectifs TAPÉS, seulement quand
+ * toutes les zones sont remplies ; sinon les zones restent vides et une phrase le dit. Zones inertes dans cette vue (on tape
+ * les effectifs dans la vue « effectifs ») ; mêmes places, mêmes identifiants : rien ne saute quand on change de vue.
+ */
+function vennProbabilites(g: Gabarit, d: Disposition): Disposition {
+  const { valeurs, total: N } = effectifsVenn(g)
+  const format = g.r.formatVenn
+  const cases = d.cases.map((c): CaseGabarit => {
+    if (!(c.id in valeurs)) return c
+    const v = valeurs[c.id]
+    return { ...c, latex: v !== null && N ? latexProba(v, N, format) : '', inerte: true, taille: format === 'fraction' ? (c.h >= 52 ? 28 : 26) : 28 }
+  })
+  cases.push({
+    id: 'etq-n',
+    x: 0,
+    y: d.h + 8,
+    w: d.w,
+    h: 48,
+    inerte: true,
+    taille: 22,
+    couleur: N ? '#51626f' : '#a3410a',
+    latex: N ? `\\text{Chaque zone divisée par l'effectif total } N = ${latexNombre(N)}` : `\\text{Tapez d'abord l'effectif de chaque zone.}`,
+    nom: 'effectif total',
+  })
+  return { ...d, h: d.h + 60, cases }
 }
 
 function tableauLignes(g: Gabarit, lignes: { id: string; defaut: string }[], LAB: number, C: number, H: number, total: boolean): Disposition {
@@ -1122,17 +1332,28 @@ function droite(g: Gabarit): Disposition {
   const M = 60
   const w = M + n * U + M + 20
   const h = 170
-  const Y = 86
-  const X = (v: number) => M + ((v - de) / pas) * U
-  const xMin = 8
-  const xMax = w - 26
   const formes: Forme[] = []
-  const cases: CaseGabarit[] = []
-  const { morceaux, erreur } = lireIntervalles(g.intervalles ?? [])
-  const garde = erreur ? [] : g.combinaison === 'intersection' ? intersection(morceaux) : reunion(morceaux)
+  traitsDroite(formes, { Y: 86, X0: M, U, de, a, pas, n, xMin: 8, xFin: w, intervalles: g.intervalles ?? [], combinaison: g.combinaison ?? 'reunion' })
+  return { w, h, formes, cases: [] }
+}
+
+/**
+ * Traits d'UNE droite graduée (la droite d'avant, et chaque droite des droites superposées du lot 3) : blocs gardé / exclu
+ * (mots au-dessus), droite et flèche, graduations et nombres, bornes hors graduation en gras, crochets comme le cours.
+ * `X0` = abscisse de la graduation `de` ; `xMin` = début de la droite ; `xFin` = bout de la flèche + 8.
+ */
+function traitsDroite(
+  formes: Forme[],
+  o: { Y: number; X0: number; U: number; de: number; a: number; pas: number; n: number; xMin: number; xFin: number; intervalles: IntervalleDroite[]; combinaison: 'reunion' | 'intersection' },
+): Morceau1D[] {
+  const { Y, X0, U, de, a, pas, n, xMin } = o
+  const X = (v: number) => X0 + ((v - de) / pas) * U
+  const xMax = o.xFin - 26
+  const { morceaux, erreur } = lireIntervalles(o.intervalles)
+  const garde = erreur ? [] : o.combinaison === 'intersection' ? intersection(morceaux) : reunion(morceaux)
   const vx = (v: number) => (v === -Infinity ? xMin : v === Infinity ? xMax : Math.max(xMin, Math.min(xMax, X(v))))
   const HB = 28
-  if (!erreur && (g.intervalles?.length ?? 0) > 0) {
+  if (!erreur && o.intervalles.length > 0) {
     // Exclu = complément du gardé dans la droite visible.
     let x0 = xMin
     const blocs: { x1: number; x2: number; garde: boolean }[] = []
@@ -1149,8 +1370,8 @@ function droite(g: Gabarit): Disposition {
       if (b.x2 - b.x1 >= 64) formes.push({ f: 'texte', x: (b.x1 + b.x2) / 2, y: Y - HB / 2 - 14, t: b.garde ? 'gardé' : 'exclu', taille: 24, gras: true, couleur: b.garde ? MOT_GARDE : MOT_EXCLU, ancre: 'middle', police: 'sans' })
     }
   }
-  formes.push({ f: 'ligne', x1: xMin, y1: Y, x2: w - 14, y2: Y, ep: 3, couleur: TRAIT })
-  formes.push({ f: 'chemin', d: `M ${w - 26} ${Y - 10} L ${w - 8} ${Y} L ${w - 26} ${Y + 10} Z`, fond: TRAIT })
+  formes.push({ f: 'ligne', x1: xMin, y1: Y, x2: o.xFin - 14, y2: Y, ep: 3, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${o.xFin - 26} ${Y - 10} L ${o.xFin - 8} ${Y} L ${o.xFin - 26} ${Y + 10} Z`, fond: TRAIT })
   const bornesFinies = new Set<number>()
   for (const m of garde) {
     if (Number.isFinite(m.a)) bornesFinies.add(m.a)
@@ -1183,6 +1404,129 @@ function droite(g: Gabarit): Disposition {
       formes.push({ f: 'chemin', d: `M ${xv + dx} ${Y - 38} H ${xv} V ${Y + 38} H ${xv + dx}`, bord: CROCHET, ep: 6 })
     }
   }
+  return garde
+}
+
+// ---------- droites superposées (lot 3 du 11/12/2026) ----------
+
+/** Intervalles d'une droite lus avec tolérance (une donnée abîmée est ignorée, jamais une erreur). */
+function intervallesValides(l: unknown): IntervalleDroite[] {
+  if (!Array.isArray(l)) return []
+  return l
+    .filter((x): x is IntervalleDroite => !!x && typeof x === 'object' && typeof (x as IntervalleDroite).g === 'string' && typeof (x as IntervalleDroite).d === 'string')
+    .slice(0, 3)
+    .map((x) => ({ g: x.g, d: x.d, gOuvert: x.gOuvert === true, dOuvert: x.dOuvert === true }))
+}
+
+/** Intervalle proposé pour une droite ajoutée (droite 2, droite 3) : à changer dans l'éditeur. */
+export const DEFAUTS_DROITES: IntervalleDroite[] = [
+  { g: '1', d: '+∞', gOuvert: true, dOuvert: true },
+  { g: '−∞', d: '4', gOuvert: true, dOuvert: false },
+]
+
+/** Droites superposées (au moins deux droites, ou une dernière droite « ∩ » / « ∪ ») ; sinon la droite d'avant, à l'identique. */
+export const droitesSuperposees = (g: Pick<Gabarit, 'r'>) => g.r.droitesNb >= 2 || g.r.resultatDroite !== 'aucun'
+
+/** Les droites des conditions (1 à 3) : la droite 1 garde `intervalles` / `combinaison` ; les droites 2 et 3, `autresDroites`
+ * (réunion). */
+export function droitesDe(g: Gabarit): { intervalles: IntervalleDroite[]; combinaison: 'reunion' | 'intersection' }[] {
+  const autres = Array.isArray(g.autresDroites) ? g.autresDroites : []
+  return Array.from({ length: g.r.droitesNb }, (_, i) =>
+    i === 0 ? { intervalles: intervallesValides(g.intervalles), combinaison: g.combinaison === 'intersection' ? 'intersection' : 'reunion' } : { intervalles: intervallesValides(autres[i - 1]), combinaison: 'reunion' },
+  )
+}
+
+/** Ajouter une droite (au plus 3) : elle reçoit un intervalle proposé (ou celui qu'elle avait, si elle a déjà existé). */
+export function ajouterDroite(g: Gabarit): Gabarit | null {
+  if (g.type !== 'droite' || g.r.droitesNb >= 3) return null
+  const nb = g.r.droitesNb + 1
+  const autres = (Array.isArray(g.autresDroites) ? g.autresDroites : []).map(intervallesValides)
+  while (autres.length < nb - 1) autres.push([{ ...DEFAUTS_DROITES[autres.length] }])
+  return { ...g, r: reglagesComplets({ ...g.r, droitesNb: nb }), autresDroites: autres }
+}
+
+/** Retirer la droite i (0 = la première) quand il y en a au moins deux : les suivantes remontent (intervalles et nom). */
+export function retirerDroite(g: Gabarit, i: number): Gabarit | null {
+  const nb = g.r.droitesNb
+  if (g.type !== 'droite' || nb < 2 || i < 0 || i >= nb) return null
+  const toutes = droitesDe(g)
+  toutes.splice(i, 1)
+  const cases = { ...g.cases }
+  for (let j = i; j < nb; j++) {
+    const suivant = g.cases[`cond-${j + 1}`]
+    if (j < nb - 1 && suivant !== undefined) cases[`cond-${j}`] = suivant
+    else delete cases[`cond-${j}`]
+  }
+  return {
+    ...g,
+    r: reglagesComplets({ ...g.r, droitesNb: nb - 1 }),
+    intervalles: toutes[0].intervalles,
+    combinaison: toutes[0].combinaison,
+    autresDroites: toutes.slice(1).map((d) => d.intervalles),
+    cases,
+  }
+}
+
+/** Dernière droite « ∩ » / « ∪ » / aucune. Ses intervalles (tapés par la classe) restent si on la cache puis la remet. */
+export function changerResultatDroite(g: Gabarit, v: ReglagesGabarit['resultatDroite']): Gabarit | null {
+  if (g.type !== 'droite' || g.r.resultatDroite === v) return null
+  return { ...g, r: reglagesComplets({ ...g.r, resultatDroite: v }), resultat: intervallesValides(g.resultat) }
+}
+
+/**
+ * Droites superposées (lot 3 du 11/12/2026 ; 4e Inéquations, 5e) : 1 à 3 droites alignées sur la MÊME graduation, chacune avec
+ * le nom de sa condition dans une case à gauche (« x > 2 », vide d'office, hachurée), ses blocs gardé / exclu et ses crochets
+ * (mêmes couleurs que la droite d'avant) ; pointillés verticaux aux bornes tapées (pour lire l'alignement) ; en option une
+ * dernière droite « ∩ » ou « ∪ » VIDE d'office : la classe la remplit (intervalles tapés dans l'éditeur, ou au stylo) — rien
+ * n'est calculé.
+ */
+/** Ordonnée (px à l'échelle 1) de la droite de chaque rangée des droites superposées : conditions, puis dernière droite. */
+export function rangsDroites(g: Gabarit): { cle: number | 'resultat'; y: number }[] {
+  const nb = g.r.droitesNb
+  const l: { cle: number | 'resultat'; y: number }[] = Array.from({ length: nb }, (_, i) => ({ cle: i, y: 56 + i * RH_DROITES }))
+  if (g.r.resultatDroite !== 'aucun') l.push({ cle: 'resultat', y: 56 + nb * RH_DROITES + SEP_DROITES })
+  return l
+}
+const RH_DROITES = 136
+const SEP_DROITES = 14
+
+function droites(g: Gabarit): Disposition {
+  const { de, a, pas } = g.r
+  const n = Math.max(1, Math.round((a - de) / pas))
+  const U = Math.max(36, Math.min(100, 900 / n))
+  const LAB = 220
+  const M = 56
+  const w = LAB + M + n * U + M + 20
+  const RH = RH_DROITES
+  const conds = droitesDe(g)
+  const res = g.r.resultatDroite
+  const rangs = conds.length + (res === 'aucun' ? 0 : 1)
+  const SEP = res === 'aucun' ? 0 : SEP_DROITES
+  const h = rangs * RH + SEP + 8
+  const ys = rangsDroites(g).map((x) => x.y)
+  const Yde = (i: number) => ys[i]
+  const X = (v: number) => LAB + M + ((v - de) / pas) * U
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  // Pointillés verticaux aux bornes finies tapées des conditions (sur toute la hauteur) : sous le reste.
+  const guides = new Set<number>()
+  for (const c of conds) {
+    const { morceaux, erreur } = lireIntervalles(c.intervalles)
+    if (!erreur) for (const m of morceaux) for (const v of [m.a, m.b]) if (Number.isFinite(v) && v >= de && v <= a) guides.add(Math.round(v * 1e9) / 1e9)
+  }
+  for (const v of [...guides].sort((p, q) => p - q)) formes.push({ f: 'ligne', x1: X(v), y1: Yde(0) - 40, x2: X(v), y2: Yde(rangs - 1) + 40, ep: 1.8, pointille: true, couleur: '#8a97a1' })
+  conds.forEach((c, i) => {
+    const Y = Yde(i)
+    traitsDroite(formes, { Y, X0: LAB + M, U, de, a, pas, n, xMin: LAB + 8, xFin: w, intervalles: c.intervalles, combinaison: c.combinaison })
+    cases.push({ id: `cond-${i}`, x: 8, y: Y - 32, w: LAB - 28, h: 64, nom: `condition de la droite ${i + 1}`, hachuree: true, taille: 28 })
+  })
+  if (res !== 'aucun') {
+    const Y = Yde(conds.length)
+    const ySep = Y - 56 - SEP / 2 + 4
+    formes.push({ f: 'ligne', x1: 8, y1: ySep, x2: w - 8, y2: ySep, ep: 2, couleur: '#c7d1d8' })
+    traitsDroite(formes, { Y, X0: LAB + M, U, de, a, pas, n, xMin: LAB + 8, xFin: w, intervalles: intervallesValides(g.resultat), combinaison: 'reunion' })
+    cases.push({ id: 'etq-op', x: 8, y: Y - 34, w: LAB - 28, h: 68, latex: res === 'intersection' ? '\\cap' : '\\cup', inerte: true, taille: 52, nom: res === 'intersection' ? 'intersection des conditions' : 'réunion des conditions' })
+  }
   return { w, h, formes, cases }
 }
 
@@ -1198,7 +1542,7 @@ export function disposer(g: Gabarit): Disposition {
     case 'venn':
       return venn(g)
     case 'droite':
-      return droite(g)
+      return droitesSuperposees(g) ? droites(g) : droite(g)
     case 'statistique': {
       const lignes = LIGNES_STAT.filter((k) => g.r.lignesStat[k]).map((k) => ({ id: k, defaut: DEFAUT_LIGNE_STAT[k] }))
       if (g.r.orientationStat === 'vertical') return tableauColonnes(g, lignes, 210, 64, 58, g.r.total)
@@ -1256,6 +1600,9 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
   if (type === 'droite') {
     g.intervalles = [{ g: '−2', d: '3', gOuvert: true, dOuvert: false }]
     g.combinaison = 'reunion'
+    // Lot 3 : droites superposées — un intervalle proposé par droite ajoutée ; dernière droite vide (la classe la remplit).
+    if (g.r.droitesNb >= 2) g.autresDroites = DEFAUTS_DROITES.slice(0, g.r.droitesNb - 1).map((x) => [{ ...x }])
+    if (g.r.resultatDroite !== 'aucun') g.resultat = []
   }
   if (type === 'doubleEntree') {
     g.vueDE = 'effectifs'
@@ -1281,6 +1628,20 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
     g.k = Math.round(Math.min(1, 800 / d.w, 600 / d.h) * 1000) / 1000
     g.x = 16
     g.y = Math.round(Math.max(96, Math.min(130, (720 - d.h * g.k) / 2 - 20)))
+    return g
+  }
+  // Grand arbre (lot 3 : 16 ou 27 chemins) : toute la hauteur utile de la page, pour rester lisible.
+  if (type === 'arbre' && !arbreAncien(g)) {
+    g.k = Math.round(Math.min(1, 1200 / d.w, 560 / d.h) * 1000) / 1000
+    g.x = Math.round((1280 - d.w * g.k) / 2)
+    g.y = Math.round(Math.max(84, Math.min(130, (720 - d.h * g.k) / 2 - 20)))
+    return g
+  }
+  // Droites superposées (lot 3) : la petite barre de l'objet tient au-dessus (le nom de la première condition reste visible).
+  if (type === 'droite' && droitesSuperposees(g)) {
+    g.k = Math.round(Math.min(1, 1200 / d.w, 512 / d.h) * 1000) / 1000
+    g.x = Math.round((1280 - d.w * g.k) / 2)
+    g.y = Math.round(Math.max(140, Math.min(160, (720 - d.h * g.k) / 2)))
     return g
   }
   // Cercle : son panneau se met à côté (pas de clavier dessous), il peut prendre presque toute la hauteur, à gauche.

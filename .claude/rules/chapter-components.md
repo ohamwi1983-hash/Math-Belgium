@@ -801,8 +801,8 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   menu en groupes, chaque gabarit posé vide puis rempli au clavier, annuler, déplacer / agrandir, rechargement, export PDF
   (31 pages rendues) + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ; suites
   d'avant relancées : `verif-gabarits-p1` 82, `verif-gabarits-0212` 111, `verif-ecran-blanc` 83, 0 échec.
-- **Lot 2 des gabarits de « projection 3 »** (11/12/2026 ; lot 3 à venir : arbre plus grand, Venn avec probabilités, trois
-  droites) : sept types ajoutés À LA FIN de `TypeGabarit` / `NOMS_GABARITS` (après les six du lot 1), mêmes mécanismes (magasin,
+- **Lot 2 des gabarits de « projection 3 »** (11/12/2026 ; lot 3 fait le même jour : arbre plus grand, Venn avec probabilités,
+  trois droites) : sept types ajoutés À LA FIN de `TypeGabarit` / `NOMS_GABARITS` (après les six du lot 1), mêmes mécanismes (magasin,
   annuler, deux écrans, conservation, export inchangé, pastille « nouveau » : `NOUVEAUX_GABARITS` = seize types). Nouveaux
   réglages tous lus par `reglagesComplets` (absents = défaut, abîmés = bornés) ; empreinte `a8c45935` des dix types d'avant
   INCHANGÉE (`purs-gabarits.test.ts`). **Menu** : vingt-trois gabarits, mêmes quatre groupes (`GROUPES_MENU` : composition et
@@ -861,6 +861,57 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   suites d'avant relancées SEULES (comptes du menu passés à 23, trois colonnes, seize pastilles) : `verif-gabarits-lot1` 128,
   `verif-gabarits-p1` 82 (`nouvellePage` bouge d'abord la souris : sur une machine chargée, une capture dépassait 3 s et les
   barres se masquaient — échec reproduit aussi sur le build du lot 1), `verif-gabarits-0212` 111, `verif-ecran-blanc` 83, 0 échec.
+- **Lot 3 des gabarits de « projection 3 »** (11/12/2026 ; propositions 14, 15, 16 du professeur) : AMÉLIORATIONS de trois
+  gabarits existants (aucun type ajouté, pas de pastille « nouveau » : `NOUVEAUX_GABARITS` inchangé, seize). Mêmes mécanismes
+  (magasin, annuler, deux écrans, conservation, export inchangé). Réglages ajoutés à `ReglagesGabarit` (lus par
+  `reglagesComplets`, absents = le gabarit d'avant) : `produitArbre` (oui), `vueVenn` / `formatVenn` (effectifs, fraction),
+  `droitesNb` (1), `resultatDroite` (« aucun ») ; champs ajoutés à `Gabarit` : `replies` (arbre), `autresDroites`, `resultat`
+  (droite), tous relus avec tolérance (`repliesDe`, `intervallesValides` : donnée abîmée ignorée). **Une ancienne séance se
+  relit à l'identique** : arbre 2 × 2 / 2 × 3 / 3 × 2 sans repli (`arbreAncien` → `arbrePetit`, le code d'avant), Venn en
+  effectifs, droite seule sans dernière droite (`droite`, traits extraits dans `traitsDroite` sans rien changer) — empreinte
+  `dc489e7a` (relevée sur ada689e : 3 arbres, 2 Venn, 16 droites avec cases tapées) ET empreinte `a8c45935` inchangées.
+  **Arbre plus grand** (`arbreGrand`) : `niveaux` 2–4, `branches` 2–3, 3 × 3 = 27 chemins permis, 4 niveaux toujours à 2 branches
+  (16 chemins ; 4 × 3 = 81 refusé, menu compris). Mêmes identifiants (`n<niveau>-<rang>`, `p…`, `f…`) : changer un réglage garde
+  ce qui est tapé dans les cases qui existent encore. Lisible de loin : la hauteur (660 à l'échelle 1, posé en 560 px de haut)
+  est partagée entre les chemins VISIBLES, cases et texte suivent la place de chaque nœud ; au-delà de 9 chemins visibles la
+  probabilité de la branche se met juste AVANT le nœud, sur la branche (jamais deux cases l'une sur l'autre), sinon au milieu
+  comme avant. **Branches repliables** : « − » / « + » (`.objet-replier`, `data-noeud`, ≥ 44 px, boutons de la sélection) à
+  droite de chaque nœud intérieur (`noeudsRepliables`, arbres de 3 niveaux et plus) → `basculerRepli` (annulable, partagé au
+  tableau, exporté) ; nœud replié = trois points après lui, ce qui était tapé dans ses branches reste (caché) ; l'arbre regrandit
+  (27 chemins dépliés : texte ≈ 12 px à l'écran ; deux nœuds du premier niveau repliés : ≈ 20 px). Petite barre : « Produits »
+  (case « produit » au bout de chaque chemin, vide, JAMAIS calculée ; décochée = colonne retirée), « Tout déplier ». Notations du
+  cours (P(B|A), P_A(B), P(A ∩ B)) tapées telles quelles ; rangée « probabilités » du petit clavier (arbre et Venn : P( ) | ∩ ∪
+  × = Ω non %).
+  **Venn avec probabilités** (`vennProbabilites`, faite comme la vue « probabilités » du tableau à double entrée — même exception
+  de calcul) : réglage « Zones : Effectifs / Probabilités » (menu, petite barre) et « Écriture : fraction / décimal » ; zones
+  vides d'office ; n / N (fraction non simplifiée `latexProba`, ou décimal) seulement quand l'effectif de CHAQUE zone est tapé
+  (`effectifsVenn` : N = somme des zones, hors-ensembles compris), sinon zones vides et « Tapez d'abord l'effectif de chaque
+  zone. » ; phrase « Chaque zone divisée par l'effectif total N = … » sous le diagramme (+ 60 px). Zones inertes dans cette vue
+  (on tape les effectifs dans l'autre) ; mêmes places et identifiants : rien ne saute.
+  **Droites superposées** (`droites`, dès que `droitesNb` ≥ 2 ou `resultatDroite` ≠ « aucun » : `droitesSuperposees`) : 1 à 3
+  droites sur la MÊME graduation (`rangsDroites`), case du nom de la condition à gauche (`cond-i`, vide, hachurée ; rangée
+  « conditions » du petit clavier : < > ≤ ≥ = ≠ et ou ∩ ∪ ; `saisieVersLatex` lit aussi <=, >=, !=), blocs gardé / exclu et
+  crochets de la droite d'avant (`traitsDroite`), pointillés verticaux aux bornes TAPÉES des conditions ; droite 1 =
+  `intervalles` / `combinaison` d'avant, droites 2–3 = `autresDroites` (réunion, 2 intervalles au plus, intervalle proposé
+  `DEFAUTS_DROITES`). Dernière droite « ∩ » ou « ∪ » (étiquette inerte `etq-op`) VIDE d'office : la classe la remplit (intervalles
+  tapés dans son éditeur, ou au stylo) — rien n'est calculé ; la cacher puis la remettre garde ce qui y était tapé
+  (`changerResultatDroite`). Édition : « ✎ » au bout de chaque droite (`.objet-crayon`, `data-droite`) ouvre l'éditeur de CETTE
+  droite, une ligne posée juste dessous (bornes, crochets, « + intervalle », « Retirer la droite i » — `retirerDroite` : les
+  suivantes remontent, noms compris —, « OK ») ; petite barre : « + droite » (`ajouterDroite`), « Dernière droite : aucune / ∩ /
+  ∪ », graduation ; posées à y ≥ 140 (la petite barre tient au-dessus, le nom de la première condition reste à toucher). La
+  droite seule garde son éditeur d'avant, avec « + droite » et « + droite ∩ / ∪ » en plus. Menu : « Droites » 1–3, « Dernière
+  droite ». La règle CSS qui cachait toute case de la droite est retirée (la droite d'avant n'en a pas). Vue du professeur (scène
+  réduite) : si la petite barre tombe dans l'objet, elle est décalée après la colonne des noms (`barreX`).
+  Vérifications : `purs-gabarits.test.ts` (57 tests : + empreinte d'avant `dc489e7a` (aussi sans les nouveaux réglages),
+  réglages absents / abîmés, 3 × 3 et 4 niveaux (cases, identifiants, aucun recouvrement, lisibilité, dans la page), produit en
+  option, replis (cases gardées, arbre qui regrandit, lecture tolérante), Venn n / N (vide tant qu'une zone manque, fraction /
+  décimal, trois ensembles), droites (graduations alignées, dernière droite vide puis remplie, pointillés, ajouter / retirer,
+  données abîmées, ≤ ≥ ≠)) et `verif-gabarits-lot3.mjs` (136 vérifications, dsf 2 : menu, réglages d'avant identiques (arbre
+  3 × 2 876 × 660, Venn 560 × 390, droite 1 140 × 170 sans case), chaque amélioration posée et remplie au clavier, replier /
+  déplier / « Tout déplier » / « Produits », Ctrl+Z, déplacer / réduire, « ✎ » et éditeur d'une droite, rechargement, export PDF
+  + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ; suites d'avant relancées
+  SEULES : `verif-gabarits-lot2` 136, `verif-gabarits-lot1` 128, `verif-gabarits-p1` 82, `verif-gabarits-0212` 111,
+  `verif-ecran-blanc` 83, 0 échec.
 - **Traceur enrichi** (P3, `lib/projection/traceurEnrichi.ts` PUR + `TraceurEnrichi.tsx`) : onglets Courbes / Points /
   Tangente / Aire du panneau (`OutilsLocaux.ongletTraceur`, panneau remonté à chaque onglet : sa disposition compacte est
   remesurée) ; jamais imposés, pour toutes les années. **Paramètres** : `analyser(…, { parametres: true })` — toute lettre
