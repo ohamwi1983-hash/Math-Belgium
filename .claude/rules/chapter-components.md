@@ -745,6 +745,62 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   Vérifications : `scripts/verif-projection/purs-gabarits.test.ts` (15 tests, dont les dispositions des sept gabarits
   d'avant inchangées) et `verif-gabarits-p1.mjs` (80 vérifications, dsf 3, rechargement, export, 4e sans radians) ; suites
   d'avant relancées : 83 + 18 + 95 + 98 (outils O), 0 échec.
+- **Lot 1 des gabarits de « projection 3 »** (décision du professeur du 10/12/2026, feu vert le 11/12 ; lots suivants :
+  histogramme, deux variables, dichotomie, composition, solutions sur le cercle, principe multiplicatif, cadres du cours,
+  puis arbre plus grand, Venn avec probabilités, trois droites) : six types ajoutés À LA FIN de `TypeGabarit` /
+  `NOMS_GABARITS` (`TYPES_GABARITS` garde les dix d'avant en tête), même magasin, annuler, deux écrans, conservation,
+  export (rien à changer : `ObjetsExport` les dessine comme les autres, nom dans le texte de remplacement PowerPoint).
+  **Menu** : seize gabarits → `GROUPES_MENU` (quatre groupes titrés : « Fonctions et algèbre », « Statistique et
+  probabilités », « Géométrie et nombres », « Autres » — ce dernier accueillera les cadres du cours), deux colonnes par
+  groupe (`.gabarit-groupe-items`), le trait des « nouveaux » est supprimé ; pastille « nouveau » (`NOUVEAUX_GABARITS`, les
+  trois du 29/11 + les six) posée sur le coin du petit dessin ; fenêtre ≤ 900 px de large et vue du professeur : liste de
+  340 px sans petits dessins (sinon la colonne des réglages était coupée en 768 × 1 024). **Lecture tolérante** :
+  `typeConnu` — un gabarit d'un type inconnu est ignoré (`estObjet` d'`ObjetsPage.tsx`), `disposer` rend une disposition
+  vide au lieu d'une erreur. **Nouveaux réglages** (`ReglagesGabarit`, tous lus par `reglagesComplets`, absents = défaut :
+  une ancienne séance se relit à l'identique, empreinte `a8c45935` inchangée sur la liste FIGÉE des dix types d'avant).
+  **Petit clavier** : rangée « maths » (`rangeeClavier` : triangle, Gauss, loi, tableau libre ; ° √ π i ² α β γ cos sin, qui
+  S'AJOUTENT) — quatre rangées, place calculée comme pour les variations. **`saisieVersLatex`** (texte libre) : lettres
+  grecques (« α », ou « alpha » seul), « ° » → ^{\circ}, « √13 » / « √(…) », « ² » « ³ », « · » « × », « z̄ » (macron) →
+  \overline{z}, sin cos tan cot arg ln log exp droits ; une saisie avec une MAJUSCULE ne passe plus par le parseur (« E(X) »,
+  « P(A) » étaient lus e·x, p·a).
+  **Grille de Horner** (`horner`, `degreHorner` 1–6) : coefficients `c-j` (j = 0 le plus haut degré, pointillés), racine
+  `r` à gauche, produits `p-j` (pas sous le premier), sommes `s-j` ; barre verticale après la racine, barre horizontale avant
+  les sommes, coin du reste `s-n` (fond `#fff1e2`, cadre orangé 3,5) ; « + colonne » = un degré de plus. Rien n'est calculé.
+  **Triangle annoté** (`triangle`, `formeTriangle` acutangle / obtusangle / rectangle — un schéma, jamais à l'échelle) :
+  cases `A` `B` `C`, `a` `b` `c` (côté opposé), `alpha` `beta` `gamma` (défauts α β γ, case de l'angle plus loin du sommet
+  quand l'angle est étroit), tout ramené dans le cadre. Rectangle en A : carré de l'angle droit ; `angleTriangle` B / C /
+  aucun : étiquettes inertes « hypoténuse », « côté opposé à B̂ », « côté adjacent à B̂ » (le chapeau suit le nom tapé du
+  sommet), du côté du nom du côté, glissées le long du côté ; côtés colorés comme leur étiquette (mots + couleur), arc de
+  l'angle de référence orange. Barre : « Forme : … » et « Opposé / adjacent : angle … » (cases gardées : mêmes identifiants).
+  **Tableau de la loi de X** (`loi` ; `colonnesLoi` 2–10, `esperanceLoi`, `varianceLoi`, `sommeLoi`, `controleLoi`,
+  `orientationLoi`) : réutilise `tableauLignes` / `tableauColonnes` (MÊMES identifiants que le tableau statistique :
+  `l-x`, `c-p-j`, `t-xp`…), en-tête « Σ » inerte à la place de « Total » ; « Tourner » (`tournerStat` accepte `loi`), « + colonne
+  » / « + ligne » au sens géométrique (une valeur, ou xᵢ·P puis xᵢ²·P : `aideAjoutLoi`). SEULE exception de calcul, en option
+  (bouton « Contrôle Σ P = 1 » ou case du menu, décochée d'office) : `controleLoi(g)` — somme des probabilités seulement si
+  TOUTES sont lisibles (sinon rien), écrite en gris « calculé » dans `t-p` (inerte), coche verte si elle vaut 1, phrase sous le
+  tableau (« vaut 0,9 : elle doit valoir 1 », ou « dès que toutes les probabilités sont tapées ») — rangée réservée, le tableau
+  ne saute pas pendant la saisie. Les Σ xᵢ·P, Σ xᵢ²·P restent à remplir.
+  **Plan de Gauss** (`gauss` ; `gaussMax` 2–10, `gaussModule`, `gaussArgument`, `gaussConjugue` ; `Gabarit.zRe` / `zIm`
+  TEXTE) : axes Re / Im gradués, quadrillage léger ; le point z n'existe que si les deux coordonnées TAPÉES sont lisibles
+  (`pointGauss` : null / « dehors » / point) — éditeur « Placer le point » (`EditeurGauss`, ouvert d'office tant qu'aucune
+  coordonnée n'est tapée, bouton « Placer le point » de la barre, caché quand le clavier est ouvert, posé par `placePanneau` :
+  à droite, à gauche, dessous, sinon là où il cache le moins de cases) ou poignée `Z` glissée (`placerGauss` : demi-carreau,
+  dans les axes). Projections en pointillé, module = segment [Oz], argument = arc depuis l'axe réel, conjugué = rond creux vert
+  + case `nzb` (défaut « z̄ »), nom du point `nz`. À côté : « z = a + bi », cases `a`, `b`, `mod`, `arg`, `trig` — JAMAIS
+  calculées (placer n'est pas calculer). Posé à gauche, k ≈ 0,9, pour que l'éditeur tienne à droite.
+  **Triangle de Pascal** (`pascal` ; `lignesPascal` 1–10, `numerosPascal`, `evidencePascal` −1…, `formePascal` triangle /
+  tableau, `rempliesPascal` décochée) : une case `k<n>-<p>` par coefficient (cadre léger : visible à l'export), numéros
+  « n = … » (et « p = … » en tableau) inertes ; ligne en évidence = fond orangé doux + cadre (bouton « Ligne en évidence : … »
+  : aucune → 0 → … → aucune, `evidenceSuivante`) ; « + ligne ». Rien n'est rempli d'office (option « lignes 0 et 1 remplies de
+  1 » seulement si cochée).
+  **Tableau libre** (`libre` ; `lignesLibre` / `colonnesLibre` 1–12, `enteteLigneLibre` (oui), `enteteColonneLibre`) :
+  cases `c<i>-<j>`, en-têtes sur fond `#f1f5f8` et trait épais, non hachurés ; barre : « En-tête en haut », « En-tête à
+  gauche », « + colonne », « + ligne ». Pas de × par rang (Ctrl+Z).
+  Vérifications : `purs-gabarits.test.ts` (38 tests : dispositions, identifiants, options, lecture tolérante, Σ P = 1
+  lisible / illisible / juste / faux, point tapé / glissé, empreinte d'avant) ; `verif-gabarits-lot1.mjs` (128 vérifications :
+  menu en groupes, chaque gabarit posé vide puis rempli au clavier, annuler, déplacer / agrandir, rechargement, export PDF
+  (31 pages rendues) + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ; suites
+  d'avant relancées : `verif-gabarits-p1` 82, `verif-gabarits-0212` 111, `verif-ecran-blanc` 83, 0 échec.
 - **Traceur enrichi** (P3, `lib/projection/traceurEnrichi.ts` PUR + `TraceurEnrichi.tsx`) : onglets Courbes / Points /
   Tangente / Aire du panneau (`OutilsLocaux.ongletTraceur`, panneau remonté à chaque onglet : sa disposition compacte est
   remesurée) ; jamais imposés, pour toutes les années. **Paramètres** : `analyser(…, { parametres: true })` — toute lettre

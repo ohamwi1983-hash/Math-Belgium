@@ -72,7 +72,9 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   Écran blanc enrichi (28/11/2026) : gabarits et morceaux collés sont rendus DANS le fond de leur page blanche
   (`ObjetsExport`, rastérisé avec elle : sous le surligneur et le stylo, sans hachures) ; aires, tangentes, points,
   vecteurs et courbes à paramètres (valeur du moment) dans le calque du stylo (`peindreCourbes(…, elements)` +
-  `EtiquettesTraceur`) — voir `chapter-components.md`, « Écran blanc enrichi ».
+  `EtiquettesTraceur`) — voir `chapter-components.md`, « Écran blanc enrichi ». Lot 1 des gabarits (11/12/2026 : Horner,
+  triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
+  inconnu n'est pas exporté (`estObjet`).
 
 ## Impression des chapitres (bouton « Imprimer », Ctrl+P, fichier « Télécharger ce chapitre »)
 

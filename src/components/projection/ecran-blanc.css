@@ -206,10 +206,32 @@
 .gabarit-poser { position: sticky; bottom: 0; min-height: 44px; border: 0; border-radius: 999px; background: #b65c1f; color: #fff; font: 600 15px var(--sans); cursor: pointer; box-shadow: 0 0 0 6px #fff; }
 .gabarit-poser:hover { background: #9a4c18; }
 .gabarit-poser:focus-visible { outline: 3px solid #182430; outline-offset: 2px; }
+/* Lot 1 du 11/12/2026 (seize gabarits) : groupes titrés, deux colonnes par groupe ; nom sur deux lignes au besoin. */
+.gabarit-liste { width: 452px; gap: 6px; }
+.gabarit-groupe { display: flex; flex-direction: column; gap: 2px; }
+.gabarit-groupe-titre { margin: 0; padding: 2px 10px 0; font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: #6b7a86; }
+.gabarit-groupe-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.gabarit-groupe-items .gabarit-item { gap: 8px; padding: 2px 6px; font-size: 14px; position: relative; }
+.gabarit-groupe-items .gabarit-mini { width: 46px; height: 30px; }
+/* Pastille « nouveau » posée sur le coin du petit dessin : elle ne cache jamais le nom (qui passe à la ligne). */
+.gabarit-groupe-items .pastille-nouveau { position: absolute; top: 0; left: 2px; margin: 0; padding: 0 5px; font-size: 10px; line-height: 14px; }
+/* Fenêtre étroite (tablette en portrait) et vue du professeur : liste plus étroite, sans les petits dessins, pour que la
+   colonne des réglages reste entière. */
+@media (max-width: 900px) {
+  .gabarit-liste { width: 340px; }
+  .gabarit-groupe-items .gabarit-mini { display: none; }
+  .gabarit-groupe-items .gabarit-item { padding: 2px 8px; font-size: 13px; }
+  .gabarit-groupe-items .pastille-nouveau { position: static; margin-left: auto; }
+}
+.prof-scene-zone .gabarit-liste { width: 340px; }
+.prof-scene-zone .gabarit-groupe-items .gabarit-mini { display: none; }
+.prof-scene-zone .gabarit-groupe-items .gabarit-item { padding: 2px 8px; font-size: 13px; }
+.prof-scene-zone .gabarit-groupe-items .pastille-nouveau { position: static; margin-left: auto; }
 /* Écran bas (téléphone en paysage, vue du professeur) : liste sur deux colonnes, sans aperçu des mini-dessins. */
 @media (max-height: 560px) {
   .menu-gabarit { gap: 8px; padding: 6px; }
-  .gabarit-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 330px; align-content: start; }
+  .gabarit-liste { width: 330px; }
+  .gabarit-groupe-items .pastille-nouveau { position: static; }
   .gabarit-item { min-height: 44px; padding: 2px 8px; font-size: 13px; }
   .gabarit-mini { display: none; }
   .gabarit-reglages { gap: 6px; width: 280px; }
@@ -343,6 +365,8 @@
 .cercle-editeur { gap: 8px; }
 .cercle-libelle { font: 700 calc(var(--cible) * 0.34) var(--sans); }
 .droite-champ.large { width: calc(var(--cible) * 3.2); text-align: left; }
+.gauss-editeur .cercle-lignes { grid-template-columns: repeat(3, auto); }
+.gauss-editeur .droite-bouton { min-width: var(--cible); min-height: var(--cible); }
 .cercle-lignes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
 .cercle-coche {
   display: flex; align-items: center; gap: 8px; min-height: var(--cible); padding: 0 calc(var(--cible) * 0.2); border: 1px solid #dfe7ec; border-radius: 999px; cursor: pointer;
