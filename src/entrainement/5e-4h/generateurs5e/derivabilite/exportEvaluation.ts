@@ -85,11 +85,14 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** `forme` constante : la famille de la fonction annonce le verdict (groupe à verdict) ; tout est
- * exact (pas de `calcul`), aucun cas particulier (un verdict n'en est jamais un). */
-export function profilDerivabilite(_e: E): ProfilInstance {
-  return { casParticulier: null, forme: "derivabilite" };
+/** `forme` constante : la famille de la fonction annonce le verdict (groupe à verdict, jamais filtré) ; tout
+ * est exact (pas de `calcul`). Cas particulier `abscisse-nulle` (audit « exercices bidons », décision du
+ * professeur du 10/12/2026, même cas que 5gen28) : a = 0 — f(0) se lit et les taux en h se simplifient. */
+export function profilDerivabilite(e: E): ProfilInstance {
+  return { casParticulier: e.a === 0 ? "abscisse-nulle" : null, forme: "derivabilite" };
 }
+
+export const LIBELLE_CAS_DERIVABILITE = "Inclure un cas particulier (point d'abscisse 0 : f(0) se lit)";
 
 export const adaptateurEvaluationDerivabilite: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Dérivable ou non en a ? — Évaluation",
@@ -105,5 +108,6 @@ export const adaptateurEvaluationDerivabilite: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilDerivabilite,
+  libelleCasParticulier: LIBELLE_CAS_DERIVABILITE,
   groupesVerdict: [{ id: "groupe_derivabilite", label: "Dérivable, point anguleux, tangente verticale ou pas continue (tiré au hasard)", variantes: ["morceauxDerivable", "morceauxAnguleux", "morceauxDiscontinu", "absolue", "racine"] }],
 };

@@ -45,7 +45,13 @@ export { casCroise };
 /** Variantes de 5gen34 toujours quartiques (calculatrice indispensable). */
 export const VARIANTES_CALCULATRICE_EXTREMA_BORNES = ["max-local-min-borne", "max-borne-min-local"] as const;
 
-export const PARAMETRES_VITESSE_POSITION = [{ id: "sans-vitesse-initiale", label: "Vitesse initiale non nulle (mobile déjà lancé)" }];
+/** `variete` (audit « exercices bidons », 10/12/2026) : départ arrêté ou mobile déjà lancé est un RÉGLAGE du professeur
+ * (récit « s'élance » / « déjà lancé »), pas un cas dégénéré — tiré par défaut hors évaluation. */
+export const PARAMETRES_VITESSE_POSITION = [{ id: "sans-vitesse-initiale", label: "Vitesse initiale non nulle (mobile déjà lancé)", variete: true }];
+
+/** Cas particulier `acceleration-1-depart-arrete` (audit « exercices bidons », décision du professeur du 10/12/2026) :
+ * s(t) = ½t² (a = 1, départ arrêté) — v(t) = t, la vitesse cherchée est le temps déjà trouvé. */
+export const LIBELLE_CAS_VITESSE_POSITION = "Inclure un cas particulier (départ arrêté avec s(t) = ½t² : la vitesse vaut le temps)";
 
 function auDixieme(v: number): boolean {
   return Math.abs(v * 10 - Math.round(v * 10)) < 1e-9;
@@ -54,5 +60,6 @@ function auDixieme(v: number): boolean {
 export function profilVitessePosition(e: ExerciceVitessePosition): ProfilInstance {
   const v = e.a * e.tCible + e.b;
   const calcul = e.variante === "A" || auDixieme(e.D2 / v) ? undefined : "calculatrice";
-  return { casParticulier: e.b === 0 ? "sans-vitesse-initiale" : null, forme: e.variante, calcul };
+  const marques = [e.b === 0 && "sans-vitesse-initiale", e.b === 0 && e.a === 1 && "acceleration-1-depart-arrete"].filter((c): c is string => !!c);
+  return { casParticulier: marques.length ? marques.join("+") : null, forme: e.variante, calcul };
 }

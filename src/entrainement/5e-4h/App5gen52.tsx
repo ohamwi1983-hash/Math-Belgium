@@ -14,6 +14,11 @@ import { EtapePlacerPointsTrig5e } from "./components5e/EtapePlacerPointsTrig5e"
 import { RenduFragments } from "../4e/components/RenduFragments";
 import { Katex } from "./components/Katex";
 import { xColonne } from "./moteur5e/modeleSinusoidePoints";
+import { casParticulierFacultatif, sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilSinusoidePoints, PARAMETRES_SINUSOIDE_POINTS } from "./generateurs5e/sinusoidePoints/profil";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen52", profilSinusoidePoints, PARAMETRES_SINUSOIDE_POINTS);
 
 /**
  * 5gen52 — « Construire une sinusoïde point par point » (5e, chapitre 2, section `parametres`,
@@ -28,7 +33,7 @@ import { xColonne } from "./moteur5e/modeleSinusoidePoints";
 
 function exerciceInitial(): ExerciceSinusoidePoints {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceSinusoidePoints();
+  if (!code) return tirerSansCasParticulier(CAS, genererExerciceSinusoidePoints);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceSinusoidePoints, construireAvecVariante);
 }
 
@@ -72,8 +77,8 @@ export function App5gen52() {
       idDebug="__debug5gen52"
       catalogue={CATALOGUE_VARIANTES}
       exerciceInitial={exerciceInitial}
-      genererLibre={genererExerciceSinusoidePoints}
-      genererVariante={construireAvecVariante}
+      genererLibre={sansCasParticulier(CAS, genererExerciceSinusoidePoints)}
+      genererVariante={(id) => tirerSansCasParticulier(CAS, () => construireAvecVariante(id), id)}
       nombreEcrans={() => 3}
       titreEcran={(_, i) => TITRES_ECRANS[i]!}
       tentativesMax={() => TENTATIVES_CHAMP}

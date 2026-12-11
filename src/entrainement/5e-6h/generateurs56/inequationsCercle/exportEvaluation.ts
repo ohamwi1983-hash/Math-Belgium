@@ -1,3 +1,4 @@
+import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { Frag } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
@@ -20,6 +21,16 @@ const consignePapier = (): Frag[] => [tx("Résous cette inéquation dans "), lx(
 
 const POIDS: Record<PhaseIC, number> = { cas: 1, arc: 1.5, retour: 1, crochets: 0.5, point: 1.5, solutions: 1.5 };
 
+/** Cas particuliers (audit « exercices bidons », décision du professeur du 10/12/2026) hors « special » (son nom annonce le cas) : argument sans déphasage — `argument-x`
+ * (ω = 1 : ni changement de variable, ni division, ni translation) ou `argument-sans-dephasage` (ωx : la translation
+ * disparaît ; cas douteux, retiré par défaut). */
+export function profilInequationsCercle(e: E): ProfilInstance {
+  const sansDephasage = e.variante !== "special" && e.p.q.n === 0 && e.p.r.n === 0;
+  return { casParticulier: sansDephasage ? (e.m === 1 ? "argument-x" : "argument-sans-dephasage") : null, forme: e.fn === "tan" ? "tan" : "sinCos", ...(e.exact ? {} : { calcul: "calculatrice" as const }) };
+}
+
+export const LIBELLE_CAS_INEQUATIONS_CERCLE = "Inclure un cas particulier (argument sans déphasage : x ou ωx)";
+
 const base = adaptateurEcrans56<E, PhaseIC>({
   def: DEFINITION_IC,
   titreDocument: "Inéquations sur le cercle — Évaluation",
@@ -40,7 +51,8 @@ const base = adaptateurEcrans56<E, PhaseIC>({
   criteres: (e) => ({ methode: 1, piege: e.variante === "special" ? 1 : 0, nombres: e.exact ? 0 : 1, sansCharge: true }),
   // La variante « special » (« Toujours vraie, impossible ou un seul point ») porte le cas dans son NOM :
   // plus un cas particulier depuis le 10/12/2026 (« cas particulier facultatif partout »).
-  profil: (e) => ({ casParticulier: null, forme: e.fn === "tan" ? "tan" : "sinCos", ...(e.exact ? {} : { calcul: "calculatrice" as const }) }),
+  profil: profilInequationsCercle,
+  libelleCasParticulier: LIBELLE_CAS_INEQUATIONS_CERCLE,
 });
 
 /** Cas particulier : un, deux ou trois écrans selon la nature (toujours vraie, impossible, un seul point) — le niveau et la

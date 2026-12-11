@@ -73,9 +73,12 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
+/** Cas particulier `une-heure` (audit « exercices bidons », décision du professeur du 10/12/2026) : hauteur 1 heure-marée après l'étale — un seul douzième, pas de cumul. */
 export function profilDouziemes(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante, calcul: "calculatrice" };
+  return { casParticulier: e.k === 1 ? "une-heure" : null, forme: e.variante, calcul: "calculatrice" };
 }
+
+export const LIBELLE_CAS_DOUZIEMES = "Inclure un cas particulier (1 heure-marée : un seul douzième)";
 
 export const adaptateurEvaluationDouziemes: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Règle des douzièmes — Évaluation",
@@ -91,5 +94,6 @@ export const adaptateurEvaluationDouziemes: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilDouziemes,
+  libelleCasParticulier: LIBELLE_CAS_DOUZIEMES,
   calculatriceIndispensable: true,
 };

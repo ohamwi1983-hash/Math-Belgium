@@ -28,16 +28,27 @@ function cas(liste: (string | false)[]): string | null {
   return presents.length === 0 ? null : presents.join("+");
 }
 
-export const LIBELLE_CAS_ARITHMETIQUE = "Inclure un cas particulier (u₁ et r donnés directement)";
+export const LIBELLE_CAS_ARITHMETIQUE = "Inclure un cas particulier (u₁ et r donnés directement, ou u₁ = 0)";
 
 /** 5gen14 — « direct » (u₁ et r donnés : rien à retrouver, 20 % de la variante principale) et
  * données incohérentes (la résolution s'arrête au jugement, 51 % de la famille « cohérence »).
  * Familles algébriques : x entier ou fractionnaire, aucun raccourci. Tout se calcule à la main :
  * `calcul` sans objet. */
 export function profilSuiteArithmetique(e: ExerciceSuiteArithmetique): ProfilInstance {
-  if (e.famille === "principal") return { casParticulier: e.donnees.combo === "direct" ? "donnees-directes" : null };
-  // Famille « cohérence » : le verdict EST la question — le filtrer rendrait la réponse prévisible.
-  return { casParticulier: null };
+  // Audit « exercices bidons » (décision du professeur du 10/12/2026) : u₁ = 0, donné ou trouvé (`u1-nul`) — « u₁ + »
+  // disparaît de uₙ = u₁ + (n − 1)r et de Sₙ. Famille « cohérence » : le verdict EST la question — le filtrer
+  // rendrait la réponse prévisible ; terme général algébrique : u₁ n'y intervient pas.
+  const u1Nul = premierTerme(e) === 0;
+  if (e.famille === "principal") return { casParticulier: cas([e.donnees.combo === "direct" && "donnees-directes", u1Nul && "u1-nul"]) };
+  return { casParticulier: u1Nul ? "u1-nul" : null };
+}
+
+/** u₁ (donné ou trouvé), `null` quand il n'intervient pas (cohérence, terme général algébrique). */
+function premierTerme(e: ExerciceSuiteArithmetique): number | null {
+  if (e.famille === "principal") return e.base.u1;
+  if (e.famille === "algebriqueRangN") return e.u1;
+  if (e.famille === "algebriqueSommeSn") return typeof e.u1 === "number" ? e.u1 : e.u1.a * e.xReel + e.u1.b;
+  return null;
 }
 
 export const LIBELLE_CAS_GEOMETRIQUE = "Inclure un cas particulier (u₁ et q donnés directement)";
@@ -97,6 +108,9 @@ export function profilConvergenceSuite(e: ExerciceConvergenceSuite): ProfilInsta
  * u₁ = L (suite constante) : 0,1 % des tirages, exclu par défaut, sans case (trop rare pour être
  * tiré à la demande). Calcul : termes Q₂, Q₃, Q₄ et limite L exacts au centième (dénominateur qui
  * divise 100 : calcul à la main) ou à arrondir (calculatrice, environ 95 % des tirages). */
+/** Case de 5gen19 / 56gen12 (le cas existait sans libellé : jamais choisissable). */
+export const LIBELLE_CAS_RECURRENTE_AFFINE = "Inclure un cas particulier (suite constante : u₁ égal à la limite)";
+
 export function profilSuiteRecurrenteAffine(e: ExerciceSuiteRecurrenteAffine): ProfilInstance {
   const exacts = [e.u2, e.u3, e.u4, ...(e.L ? [e.L] : [])].every((f) => 100 % f.den === 0);
   const constante = !!e.L && e.L.num === e.u1 * e.L.den;

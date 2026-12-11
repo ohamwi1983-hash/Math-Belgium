@@ -107,11 +107,15 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** `forme` = variante (aucun verdict tiré dans une variante) ; tout est exact (pas de `calcul`),
- * aucun cas particulier. */
+/** `forme` = variante (aucun verdict tiré dans une variante) ; tout est exact (pas de `calcul`). Cas
+ * particulier `abscisse-nulle` (audit « exercices bidons », décision du professeur du 10/12/2026, même cas
+ * que 5gen28) : A d'abscisse 0 — f(0) se lit sur l'axe des ordonnées et la tangente s'écrit y = mx + f(0)
+ * sans développer. */
 export function profilLectureTangente(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  return { casParticulier: aDe(e) === 0 ? "abscisse-nulle" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_LECTURE_TANGENTE = "Inclure un cas particulier (point A d'abscisse 0 : f(0) se lit sur l'axe)";
 
 export const adaptateurEvaluationLectureTangente: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Lire f(a) et f′(a) sur un graphique — Évaluation",
@@ -127,4 +131,5 @@ export const adaptateurEvaluationLectureTangente: AdaptateurFeuilleExercices<E> 
   bareme,
   enoncePapier,
   profilInstance: profilLectureTangente,
+  libelleCasParticulier: LIBELLE_CAS_LECTURE_TANGENTE,
 };

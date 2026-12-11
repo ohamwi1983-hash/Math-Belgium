@@ -557,6 +557,67 @@ ci-dessous) ; « + » quand plusieurs identifiants s'appliquent. Fréquences = p
   6gen36 / 6gen157 / 6gen158. Playwright (build de test) 6gen9, 6gen25, 6gen40, 6gen158 : 20 tirages neufs sans cas
   particulier, `?code=` de cas particulier rouvert à l'identique sans filtre, 0 erreur console.
 
+### 5e (4h) et 5e (6h) — cas déclarés générateur par générateur (lot 5e, 10/12/2026)
+
+Rapports `scratchpad/audit-bidons/5e4h/rapport.md` et `…/5e6h/rapport.md`, décisions du professeur du 10/12/2026. Une
+correction d'un original vaut AUSSI pour sa copie 5e (6h) (profil partagé ou fichier copié, même code). Libellé de chaque
+case : « Inclure un cas particulier (…) » (`libelleCasParticulier`).
+- **Nouveaux cas particuliers** (id → générateurs) : `radicande-sans-constante` (radicande, dénominateur, numérateur ou
+  dénominateur sous la racine DÉVELOPPÉ et sans terme constant ; une forme factorisée x²(x + 4) n'en est pas un ; jamais
+  une instance « aucune CE ») → 5gen1 / 56gen51, 56gen74 affineRacine (e = 0) ; `argument-x` (a = 1, b = 0) et
+  `argument-sans-dephasage` (b = 0, cas douteux) → 5gen10 / 56gen119 directe, 56gen125 (hors `special`) ; `racine-t-nulle`
+  (γ = 0) → 5gen10 / 56gen119 pythagoricienne ; `u1-nul` (donné ou trouvé, sauf cohérence et terme général) → 5gen14 /
+  56gen1 ; `exclusion-en-0` (valeur exclue 0, dénominateur développé de degré ≤ 2 : x, x², x² + bx) → 5gen24 / 56gen64 ;
+  `point-critique-nul`, `inflexion-en-0` (pas de terme en x² quand f″ est étudiée), `translation-nulle` (h = 0) → 5gen29 /
+  56gen87 et 5gen31 / 56gen92 (`casParticuliersEtudeLocale`, partagé) ; `acceleration-1-depart-arrete` (s(t) = ½t²) →
+  5gen35 / 56gen100 ; `angle-sur-un-axe` → 5gen51 / 56gen33 (décision qui remplace l'ancien choix « verdict » ; « tan θ
+  n'existe pas » ne sort donc plus par défaut) ; `abscisse-nulle` → 5gen75 / 56gen86 (toutes les variantes, ajoutées
+  comprises) et 5gen73 / 56gen84 ; `argument-sans-constante` (√(ax), k ⁄ (ax)) → 5gen3 / 56gen54 ; `evaluee-en-0` →
+  5gen60 / 56gen53 ; `denominateur-x` (q = 0) → 5gen26 / 56gen82 rationnelleLineaire ; 56gen18 `second-membre-negatif`,
+  `second-membre-nul` ; 56gen123 homogène `homogene-incomplete` (c = 0) et `homogene-premier-degre` (a = 0, douteux) ;
+  56gen47 `sans-dephasage` (ψ = 0 ; cosinus, −cosinus, −sinus) ; 56gen49 `une-heure` ; 56gen73 `a-egal-1` (quotient,
+  1 − cos) ; 56gen68 `coefficient-1` (infini, |k| = 1) ; 56gen71 `angle-nul` (trigo) ; 56gen38 `depart-centre` (sin φ = 0,
+  toutes les variantes ; l'original 5gen54 a la même cause, non décidé) ; 56gen57 manuel `polynome` (`profilLimiteManuel`) ;
+  56gen51 irr-affineRacine / irr-racineDenominateur : exemples du manuel (√(4x² − 2x), (3 − x) ⁄ √(x² − 2x)) gardés, marqués
+  `radicande-sans-constante`.
+- **Règle « paramètre neutre »** (`variete: true`, tirés par défaut hors évaluation) : `amplitude-1` et
+  `sans-decalage-vertical` de `PARAMETRES_SINUSOIDE` (5gen8, 5gen9, 5gen11, 56gen34, 56gen36, 56gen121 : lectures,
+  rien ne disparaît) ; `a-egal-1`, `b-nul` de 5gen21 / 56gen60 (résultats) ; `sans-vitesse-initiale` de 5gen35 / 56gen100
+  (réglage du professeur, retiré à tort par défaut depuis le lot S). 5gen52 / 56gen35 : nouveaux `parametresAuChoix`
+  (`PARAMETRES_SINUSOIDE_POINTS`) — `pulsation-1` (divisions par ω) et `sans-decalage-vertical` (droite y = b et
+  ordonnées b ± A) cas particuliers, `amplitude-1` variete (A se lit, b ± 1 se calcule) ; pulsation sans objet sans π
+  (`parametresNonApplicables`). 5gen28 `derivee-donnee`, 5gen29 `derivees-a-calculer` : déjà `variete` (lot S), inchangés.
+- **Retirés** : 5gen26 / 56gen82 `terme-constant-nul` (p s'annule de toute façon). Libellé ajouté : 5gen19 / 56gen12
+  `suite-constante` (et 56gen12 branché : il ne l'était pas).
+- **Contraintes de génération** (ajoutées dans la boucle de retirage existante quand elle existe : seules les graines qui
+  tombaient sur le cas changent) : 5gen14 / 56gen1 SommeSn-B / -C raison trouvée ≠ 0 ; 5gen27 / 56gen85 jamais
+  k ⁄ (ax) (exposant −1, b = 0) ; 5gen12 / 56gen32 segment circulaire : corde ≥ r/2 ET aire arrondie ≥ 2 (la corde seule
+  laissait 6 % de « ≈ 0 / ≈ 1 ») ; 56gen14 jamais π ou Φ seul ; 56gen106 deuxFois sans piège « pas de forme
+  indéterminée » (tirage du piège fait puis ignoré) ; 56gen51 irr : trinôme à racines entières non nulles distinctes
+  (champs `r1`, `r2`, |terme constant| ≤ 20 ; corrigé par Δ) hors exemples du manuel ; 56gen18 : signe de c positif 2 fois
+  sur 3 (second tirage seulement si le premier n'est pas « positif »), sinon ⅔ des tirages étaient particuliers — par
+  défaut les inéquations gardent deux issues (entre / à l'extérieur).
+- **Branchés** (en plus du lot S) : 5gen1, 5gen24, 5gen29, 5gen31, 5gen52 (brancher), 5gen60, 5gen73, 5gen75 (config
+  `AppEcransTrigo`), 56gen12, 56gen51, 56gen53 (prop d'`AppMixte56`, profil de l'union), 56gen18, 56gen38, 56gen47, 56gen49,
+  56gen68, 56gen71, 56gen73, 56gen74, 56gen84, 56gen86, 56gen123, 56gen125 (config), 56gen35, 56gen64, 56gen87, 56gen92
+  (brancher) ; 56gen57 : le CAS lit `profilLimiteManuel`. Profils des adaptateurs `adaptateurEcrans56` sortis en
+  fonctions exportées (`profilEquationsFormules`, `profilInequationsCercle`, `profilLimitesTrigo`, `profilED`,
+  `profilComposee`, `profilIrrationnelle`, `profilIrr`) pour l'appli.
+- **Laissés** (décision) : 5gen28 pointExterieur, 5gen70 taux moyen 0, 56gen104 trouverC, 56gen105 polynome (son nom
+  annonce l'inflexion à tangente horizontale), 56gen15.
+- **Mesures** (300 tirages par variante et par chemin, 55 générateurs, 368 variantes ou tirages libres) : 0 cas particulier sur 110 400
+  « nouvel exercice », 94 200 de feuille, 94 200 d'évaluation ; case cochée → dernière question particulière 176 / 176.
+  Rejeu de 300 graines × variante contre `main` : 1 359 instances différentes sur 110 400, toutes chez les générateurs à
+  contrainte (56gen18 equation / inequation ≈ 68 %, 56gen51 irr 242 / 300, 56gen14 constantes 90 / 300, 56gen106 deuxFois
+  58 / 300, 5gen12 / 56gen32 segment 50 / 300, 5gen14 / 56gen1 SommeSn-B / -C 4 à 8 / 300, 5gen27 / 56gen85 5 / 300).
+  Plans enregistrés (feuille, évaluation 2 séries, avec et sans case cochée) rendus avant / après hors générateurs à
+  contrainte : 14 / 14 documents identiques. Surcoût : 1,17 essai en moyenne ; pire 5gen3 / 56gen54 fractionSousRacine
+  11 ms en moyenne (122 ms au pire, générateur lent). Variété (énoncés distincts sur 300, chemin en ligne) : baisse surtout
+  là où le cas était fréquent (56gen123 homogène 61 → 32, 5gen31 polynomiale-simple 192 → 121, 5gen51 grand 39 → 27).
+  Playwright (build de test) : 5gen10, 5gen29, 56gen18, 56gen51 — 10 premiers exercices + 10 « Générer » d'une variante
+  sans cas particulier, un `?code=` de cas particulier rouvert à l'identique sans filtre, 0 erreur console (32
+  vérifications).
+
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
 L'écran marque le point caractéristique et le « point croix » et donne leurs coordonnées ; sur

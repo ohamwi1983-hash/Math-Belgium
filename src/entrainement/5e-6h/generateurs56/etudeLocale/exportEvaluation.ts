@@ -18,7 +18,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { correctionDetailleeEtudeLocale } from "./corrigeDetaille";
 import { ordreEcransEtudeLocale, type EcranEtudeLocale } from "../../../5e-4h/moteur5e/typesEtudeLocale";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEtudeLocale } from "../../../5e-4h/generateurs5e/etudeLocale";
-import { PARAMETRES_ETUDE_LOCALE, profilEtudeLocale } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees28-30";
+import { LIBELLE_CAS_ETUDE_LOCALE, PARAMETRES_ETUDE_LOCALE, profilEtudeLocale } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees28-30";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceEtudeLocale>` pour 5gen29 (Étude locale) — feuille
@@ -210,6 +210,7 @@ export const adaptateurEvaluationEtudeLocale: AdaptateurFeuilleExercices<Exercic
   bareme: baremeEtudeLocale,
   enoncePapier: enoncePapierEtudeLocale,
   profilInstance: profilEtudeLocale,
+  libelleCasParticulier: LIBELLE_CAS_ETUDE_LOCALE,
   // Lot C (question 4) : plus de calculatrice indispensable — valeurs exactes en e ± √r.
   parametresAuChoix: PARAMETRES_ETUDE_LOCALE,
   groupesVerdict: [

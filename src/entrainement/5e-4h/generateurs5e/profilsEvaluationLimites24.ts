@@ -14,9 +14,12 @@
  *   Le niveau et la durée suivent le nombre d'écrans (un point vide en ajoute un) : la copie
  *   d'évaluation n'imprime ni l'un ni l'autre (même choix que le groupe de techniques de 5gen10).
  *   Variante bonus : « construction inverse » avec AH ou AO.
- * - Aucun cas particulier : mesuré sur 5 000 tirages par famille, rien ne RACCOURCIT la résolution
- *   dans une même structure — b = 0 pour une AO (≈ 10 %) ou |a| = 1 (≈ 35 %) se calculent pareil,
- *   AH y = 0 est une famille à part entière, et le recoupement est une étape de PLUS. Pas de case.
+ * - b = 0 pour une AO (≈ 10 %) ou |a| = 1 (≈ 35 %) se calculent pareil, AH y = 0 est une famille à part
+ *   entière, et le recoupement est une étape de PLUS : pas des cas particuliers.
+ * - Cas particulier `exclusion-en-0` (audit « exercices bidons », décision du professeur du 10/12/2026) : une
+ *   valeur exclue 0 avec un dénominateur DÉVELOPPÉ de degré ≤ 2 — x, x² (fonction de référence k/x, domaine et
+ *   valeur exclue immédiats) ou x² + bx (Δ remplacé par une mise en évidence). Les dénominateurs de degré 3 ou 4
+ *   s'écrivent factorisés (x(x² − 4x + 4), x²(…)) : la racine 0 s'y lit comme les autres, pas un cas particulier.
  * - `calcul` sans objet : toutes les valeurs sont exactes (entiers, fractions).
  */
 import type { ProfilInstance } from "../../export/genererFeuilleExercices";
@@ -40,6 +43,9 @@ export const GROUPES_VERDICT_ETUDE_COMPLETE = [
   { id: "groupe_2_ah_recoupement", label: "2 exclusions — AH + recoupement (nature des valeurs exclues tirée au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaDouble-ahNonNul-special", "2-vaSimple-vaSimple-ahNonNul-special"] },
 ];
 
+export const LIBELLE_CAS_ETUDE_COMPLETE = "Inclure un cas particulier (valeur exclue 0 : dénominateur x, x² ou x² + bx)";
+
 export function profilEtudeComplete(e: ExerciceEtudeComplete): ProfilInstance {
-  return { casParticulier: null, forme: formeEtudeComplete(e) };
+  const exclusionEn0 = e.mode !== "constructionInverse" && e.exclusions.some((x) => x.position === 0) && e.coeffsD.length <= 3;
+  return { casParticulier: exclusionEn0 ? "exclusion-en-0" : null, forme: formeEtudeComplete(e) };
 }

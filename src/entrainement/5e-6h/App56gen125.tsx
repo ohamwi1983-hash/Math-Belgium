@@ -5,6 +5,11 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceIC } from
 import { DEFINITION_IC } from "./generateurs56/inequationsCercle/definition";
 import type { PhaseIC } from "./generateurs56/inequationsCercle/format";
 import { NOMBRE_PUCES } from "./generateurs56/inequationsCercle/format";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilInequationsCercle } from "./generateurs56/inequationsCercle/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen125", profilInequationsCercle);
 
 /**
  * `56gen125` — « Inéquations sur le cercle » (5e (6h), « Équations et inéquations trigonométriques », point 7 ; manuel :
@@ -19,6 +24,7 @@ const CONFIG: ConfigAppEcrans<ExerciceIC, PhaseIC> = {
   definition: DEFINITION_IC,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceIC,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
   nombrePuces: NOMBRE_PUCES,
 };

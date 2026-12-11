@@ -15,7 +15,7 @@ import { formatDomfLatex } from "../../../5e-4h/ui5e/formatDomaineDefinition";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { correctionDetailleeDomaineDefinition, lettresDomaine, piegeDomaineDefinition } from "./corrigeDetaille";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceDomaineDefinition } from "./index";
-import { profilDomaineDefinition } from "../../../5e-4h/generateurs5e/profilsEvaluationFonctions1-2";
+import { LIBELLE_CAS_DOMAINE_DEFINITION, profilDomaineDefinition } from "../../../5e-4h/generateurs5e/profilsEvaluationFonctions1-2";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceDomaineDefinition>` pour 5gen1 (domaine de
@@ -167,4 +167,5 @@ export const adaptateurEvaluationDomaineDefinition: AdaptateurFeuilleExercices<E
   bareme: baremeDomaineDefinition,
   enoncePapier: enoncePapierDomaineDefinition,
   profilInstance: profilDomaineDefinition,
+  libelleCasParticulier: LIBELLE_CAS_DOMAINE_DEFINITION,
 };

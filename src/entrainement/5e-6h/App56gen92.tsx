@@ -71,11 +71,16 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEtudierFonction } from "../5e-4h/generateurs5e/profilsEvaluationDerivees31-33";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen92", profilEtudierFonction);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEtudierFonction {
-  return demarrerSessionEtudierFonction(REGLAGES_DEMO, genererExerciceEtudierFonction);
+  return demarrerSessionEtudierFonction(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceEtudierFonction));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -310,7 +315,7 @@ export function App56gen92() {
       </header>
       <SelecteurVarianteDev
         options={CATALOGUE_VARIANTES}
-        onGenerer={(id) => repartir(demarrerSessionEtudierFonction(REGLAGES_DEMO, () => construireAvecVarianteId(id)))}
+        onGenerer={(id) => repartir(demarrerSessionEtudierFonction(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecVarianteId(id), id)))}
       />
       <main className="card">
         <div className="card-body">

@@ -46,6 +46,11 @@ import { correctionDetailleeSuiteRecurrenteAffine } from "./generateurs56/suiteR
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { rendreEcranInstable } from "./generateurs56/suiteRecurrenteAffine/ecransInstable56";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilSuiteRecurrenteAffine } from "./generateurs56/profilsEvaluationSuites56";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif<ExerciceSuiteRecurrenteAffine | ExerciceInstable>("56gen12", (x) => (estInstable(x) ? { casParticulier: null } : profilSuiteRecurrenteAffine(x)));
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -292,6 +297,7 @@ export function App56gen12() {
       genererLibre={genererExercice56gen12Libre}
       genererVariante={variante56gen12}
       estNouvelle={estInstable}
+      casParticulier={CAS}
       genererLibreNouvelle={genererInstable}
       rendreAncienne={(p) => <App56gen12Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen12", titre: "Suite récurrente affine et point fixe", eyebrow: "5e (6h) — Entraînement", sousTitre: "Nombres réels et suites", definition: DEFINITION_INSTABLE }}

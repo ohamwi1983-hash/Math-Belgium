@@ -21,7 +21,7 @@ import {
   formatProprietesConstructionInverseTexte,
   formatReponseAttenduePhaseLatex,
 } from "./ui/formatEtudeComplete";
-import { GROUPES_VERDICT_ETUDE_COMPLETE, profilEtudeComplete } from "./profilsEvaluationLimites24";
+import { GROUPES_VERDICT_ETUDE_COMPLETE, LIBELLE_CAS_ETUDE_COMPLETE, profilEtudeComplete } from "./profilsEvaluationLimites24";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceEtudeComplete } from "./index";
 
 /**
@@ -268,4 +268,5 @@ export const adaptateurEvaluationEtudeComplete: AdaptateurFeuilleExercices<Exerc
   bareme: (e) => (e.mode === "constructionInverse" ? baremeConstructionInverse(e) : baremeEtude(e)),
   enoncePapier: (e) => (e.mode === "constructionInverse" ? enoncePapierConstructionInverse(e) : enoncePapierEtude(e)),
   profilInstance: profilEtudeComplete,
+  libelleCasParticulier: LIBELLE_CAS_ETUDE_COMPLETE,
 };

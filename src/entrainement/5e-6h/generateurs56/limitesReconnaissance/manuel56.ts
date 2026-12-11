@@ -1,7 +1,7 @@
 import type { AideEcran, DefinitionEcrans, Frag, ModeEcran, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { StatutVerification } from "../../../5e-4h/moteur/statutVerification";
-import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
+import type { EtapeCorrection, ProfilInstance } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import { limL, pointC, polyL, polyV } from "../../../5e-4h/ui5e/ecrituresLimitesLotG";
 import { lireLimite } from "../../../5e-4h/moteur5e/lectureLimitesLotG";
@@ -70,6 +70,12 @@ const nature = (e: ExerciceLimiteManuel): Nature => {
   return "00";
 };
 const estPoly = (e: ExerciceLimiteManuel) => e.cas === "polynome";
+
+/** Profil de la variante « manuel » : cas particulier `polynome` (audit « exercices bidons », décision du professeur du 10/12/2026) — limite d'un polynôme, on remplace x
+ * (corrigé d'une ligne). */
+export function profilLimiteManuel(e: ExerciceLimiteManuel): ProfilInstance {
+  return { casParticulier: estPoly(e) ? "polynome" : null, forme: `manuel-${e.cas}` };
+}
 const NA = (e: ExerciceLimiteManuel) => polyV(e.N, e.a);
 const DA = (e: ExerciceLimiteManuel) => polyV(e.D, e.a);
 const f = (e: ExerciceLimiteManuel) => (x: number) => polyV(e.N, x) / polyV(e.D, x);
@@ -411,5 +417,5 @@ export const adaptateurLimiteManuel = adaptateurEcrans56<ExerciceLimiteManuel, P
     { description: [t("Forme "), lx("\\dfrac{k}{0}"), t(" : un seul côté étudié, ou signes à gauche et à droite supposés opposés")], cout: "moitié des points de la limite" },
   ],
   criteres: (e) => ({ methode: nature(e) === "remplacer" ? 0 : 1, piege: 0, nombres: 0 }),
-  profil: (e) => ({ casParticulier: null, forme: `manuel-${e.cas}` }),
+  profil: profilLimiteManuel,
 });

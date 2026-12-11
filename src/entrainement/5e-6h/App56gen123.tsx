@@ -4,6 +4,11 @@ import type { ExerciceEF } from "./generateurs56/equationsFormules";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEF } from "./generateurs56/equationsFormules";
 import { DEFINITION_EF } from "./generateurs56/equationsFormules/definition";
 import type { PhaseEF } from "./generateurs56/equationsFormules/format";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilEquationsFormules } from "./generateurs56/equationsFormules/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen123", profilEquationsFormules);
 
 /**
  * `56gen123` — « Équations avec formules » (5e (6h), « Équations et inéquations trigonométriques », point 5 ; manuel :
@@ -17,6 +22,7 @@ const CONFIG: ConfigAppEcrans<ExerciceEF, PhaseEF> = {
   definition: DEFINITION_EF,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceEF,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
 };
 

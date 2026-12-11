@@ -18,7 +18,7 @@ import { correctionDetailleeVitessePosition, lettresLectureVitessePosition } fro
 import type { EcranVitessePosition } from "./moteur/typesVitessePosition";
 import { ordreEcransVitessePosition } from "./moteur/typesVitessePosition";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceVitessePosition } from "./index";
-import { PARAMETRES_VITESSE_POSITION, profilVitessePosition } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees34-35";
+import { LIBELLE_CAS_VITESSE_POSITION, PARAMETRES_VITESSE_POSITION, profilVitessePosition } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees34-35";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceVitessePosition>` pour 5gen35 (« Vitesse et
@@ -188,5 +188,6 @@ export const adaptateurEvaluationVitessePosition: AdaptateurFeuilleExercices<Exe
   bareme: baremeVitessePosition,
   enoncePapier: enoncePapierVitessePosition,
   profilInstance: profilVitessePosition,
+  libelleCasParticulier: LIBELLE_CAS_VITESSE_POSITION,
   parametresAuChoix: PARAMETRES_VITESSE_POSITION,
 };

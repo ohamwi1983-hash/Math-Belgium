@@ -8,9 +8,10 @@
  * 5gen25 — une association est un VERDICT (aucun cas particulier). `forme` = famille et nombre
  * d'éléments (3 à 5 en tirage libre) : même type de question d'une série à l'autre.
  *
- * 5gen26 — `forme` = famille (exposant pour k/x ou k/x²). Cas particulier (il RACCOURCIT le calcul) :
- * terme constant nul p = 0 pour f(x) = mx + p ou mx² + p (≈ 9 % de ces deux familles) — f(a) et
- * f(a + h) se calculent sans terme constant. a = 0 est exclu par le générateur.
+ * 5gen26 — `forme` = famille (exposant pour k/x ou k/x²). a = 0 est exclu par le générateur. Audit « exercices
+ * bidons » (décision du professeur du 10/12/2026) : le terme constant nul de mx + p ou mx² + p n'est PLUS un cas
+ * particulier (p s'annule de toute façon dans f(a + h) − f(a) : aucune étape ne disparaît) ; cas particulier
+ * `denominateur-x` : (mx + p) ⁄ (x − q) avec q = 0 (dénominateur x, la division se simplifie).
  *
  * 5gen27 — `forme` = famille × présence de sin/cos (le quotient ambigu 1/trig(ax+b)² à part). Aucun
  * cas particulier : l'intérieure d'une composée a toujours une pente ±2 ou ±3 (jamais x + b), et une
@@ -26,16 +27,17 @@ export function profilAssociation(e: ExerciceAssociation): ProfilInstance {
   return { casParticulier: null, forme: `${e.famille}-${nombreElementsAssociation(e)}` };
 }
 
-export const LIBELLE_CAS_DEFINITION_DERIVEE = "Inclure un cas particulier (terme constant nul : f(x) = mx ou f(x) = mx²)";
+export const LIBELLE_CAS_DEFINITION_DERIVEE = "Inclure un cas particulier (fonction rationnelle de dénominateur x)";
 
 export function profilDefinitionDerivee(e: ExerciceDefinitionDerivee): ProfilInstance {
   switch (e.famille) {
     case "affine":
     case "quadratique":
-      return { casParticulier: e.p === 0 ? "terme-constant-nul" : null, forme: e.famille };
+      return { casParticulier: null, forme: e.famille };
     case "rationnelleSimple":
       return { casParticulier: null, forme: `rationnelleSimple-x${e.expo}` };
     case "rationnelleLineaire":
+      return { casParticulier: e.q === 0 ? "denominateur-x" : null, forme: e.famille };
     case "quadratiqueComplete":
     case "racine":
       return { casParticulier: null, forme: e.famille };

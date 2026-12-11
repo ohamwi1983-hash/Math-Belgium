@@ -46,9 +46,12 @@ function erreursFrequentes(e: E): { description: Frag[]; cout: string }[] {
   ];
 }
 
-/** `forme` = variante (et côté) ; aucun verdict ; aucun `calcul` (la démarche est évaluée). */
+/** `forme` = variante (et côté) ; aucun verdict ; aucun `calcul` (la démarche est évaluée). Cas particulier
+ * `coefficient-1` (audit « exercices bidons », décision du professeur du 10/12/2026) : limite en l'infini de c ± 1 ⁄ x — r = 1 ⁄ ε sans division par k. */
+export const LIBELLE_CAS_ED = "Inclure un cas particulier (f(x) = c ± 1/x en l'infini : pas de division par k)";
+
 export function profilED(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante === "infinie" || e.variante === "infini" ? `${e.variante}|${e.cote > 0 ? "plus" : "moins"}` : e.variante };
+  return { casParticulier: e.variante === "infini" && Math.abs(e.m) === 1 ? "coefficient-1" : null, forme: e.variante === "infinie" || e.variante === "infini" ? `${e.variante}|${e.cote > 0 ? "plus" : "moins"}` : e.variante };
 }
 
 export const adaptateurEvaluationED = adaptateurEcrans56<E, P>({
@@ -68,4 +71,5 @@ export const adaptateurEvaluationED = adaptateurEcrans56<E, P>({
   // aucune donnée piège, aucun arrondi.
   criteres: () => ({ methode: 1, piege: 0, nombres: 0, sansCharge: true }),
   profil: profilED,
+  libelleCasParticulier: LIBELLE_CAS_ED,
 });

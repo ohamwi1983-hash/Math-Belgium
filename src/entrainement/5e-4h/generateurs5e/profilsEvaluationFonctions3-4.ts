@@ -12,6 +12,9 @@
  * tirage libre, `composition.ts::PROBA_VIDE`), jamais filtrée par le générateur ; une évaluation ne
  * la tire que si la case « Inclure un cas particulier » est cochée. Un domaine « inchangé » (égal à
  * celui de l'intérieure) n'est plus gardé qu'une fois sur cinq (`PROBA_CONDITION2_SANS_EFFET`).
+ * Cas particulier `argument-sans-constante` (audit « exercices bidons », décision du professeur du 10/12/2026) :
+ * f ou g sans terme constant sous la racine ou au dénominateur — √(4x), 7 ⁄ (2x), √(−x ⁄ (x + 3)) — : une des
+ * conditions du domaine devient immédiate (même cas que `radicande-sans-constante` de 5gen1).
  *
  * 5gen4 — `forme` = courbe restreinte (f ou g) et nombre de questions. L'existence de chaque
  * composée est un VERDICT (0 à 3 « n'existe pas » par exercice, ≈ 30 % par question,
@@ -24,7 +27,7 @@ import type { ExerciceComposerFonctions } from "../core5e/composerFonctions.type
 import type { ExerciceComposeeGraphique } from "../core5e/composeeGraphique.types";
 import { normaliserEnMorceaux } from "./composerFonctions/intervalles";
 
-export const LIBELLE_CAS_COMPOSER_FONCTIONS = "Inclure un cas particulier (composée de domaine vide)";
+export const LIBELLE_CAS_COMPOSER_FONCTIONS = "Inclure un cas particulier (composée de domaine vide, ou f, g sans terme constant : √(ax), k ⁄ (ax))";
 
 /** Une direction au moins a un domaine vide. */
 export function aDomaineVide(e: ExerciceComposerFonctions): boolean {
@@ -35,8 +38,16 @@ function familleDe(e: ExerciceComposerFonctions, nom: "f" | "g"): string {
   return (nom === "f" ? e.f : e.g).fonction.type;
 }
 
+/** Radicande, dénominateur (ou numérateur sous la racine) de degré ≥ 1 sans terme constant. */
+function sansTermeConstant(d: ExerciceComposerFonctions["f"]): boolean {
+  const fn = d.fonction;
+  const polynomes = fn.type === "rationnelle" ? [fn.denominateur] : fn.type === "irrationnelleSimple" ? [fn.radicande] : fn.type === "racineSurFraction" ? [fn.radicande, fn.denominateur] : [fn.numerateur, fn.denominateur];
+  return polynomes.some((c) => c.length > 1 && c[0] === 0 && c.some((x) => x !== 0));
+}
+
 export function profilComposerFonctions(e: ExerciceComposerFonctions): ProfilInstance {
-  return { casParticulier: aDomaineVide(e) ? "domaine-vide" : null, forme: `${familleDe(e, "f")}+${familleDe(e, "g")}-${e.sens}` };
+  const marques = [aDomaineVide(e) && "domaine-vide", (sansTermeConstant(e.f) || sansTermeConstant(e.g)) && "argument-sans-constante"].filter((c): c is string => !!c);
+  return { casParticulier: marques.length ? marques.join("+") : null, forme: `${familleDe(e, "f")}+${familleDe(e, "g")}-${e.sens}` };
 }
 
 export function profilComposeeGraphique(e: ExerciceComposeeGraphique): ProfilInstance {

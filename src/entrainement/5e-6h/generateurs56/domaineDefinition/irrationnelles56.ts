@@ -1,7 +1,7 @@
 import type { AideEcran, DefinitionEcrans, Frag, ModeEcran, OptionEcran } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import type { StatutVerification } from "../../../5e-4h/moteur/statutVerification";
-import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
+import type { EtapeCorrection, ProfilInstance } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import type { Ensemble } from "../../../5e-4h/moteur5e/ensemblesReels";
 import { apercuEnsemble, ensembleL, intervalle, lireEnsemble, normaliser } from "../../../5e-4h/moteur5e/ensemblesReels";
@@ -18,6 +18,10 @@ import { choisir, entier, fracL, lireListe56, melanger, statutEnsemble56, statut
  * - `racineQuotient` : √((ax + b) ⁄ (cx + d)) (quotient positif ou nul, dénominateur non nul : tableau de signes ;
  *   manuel : √((4x + 1) ⁄ (2x + 3))) ;
  * - `racineDenominateur` : (k − x) ⁄ √(x² − sx) (condition STRICTE ; manuel : (3 − x) ⁄ √(x² − 2x)).
+ * Audit « exercices bidons » (décision du professeur du 10/12/2026) : hors exemples du manuel, le trinôme de
+ * `affineRacine` et de `racineDenominateur` a un TERME CONSTANT et deux racines entières non nulles (champs `r1`, `r2`)
+ * — avant, il était toujours sans terme constant (x = 0 se lisait, Δ remplacé par une mise en évidence). Les exemples
+ * du manuel (√(4x² − 2x), (3 − x) ⁄ √(x² − 2x)) restent, marqués cas particulier `radicande-sans-constante`.
  * Écrans : conditions d'existence (choix jugé), valeurs qui annulent (liste), domaine (ensemble).
  */
 
@@ -50,6 +54,29 @@ function nonNul(a: number, b: number): number {
   }
 }
 
+/** Deux racines entières distinctes NON NULLES (terme constant non nul), triées, avec un terme constant |p·r1·r2| ≤ 20. */
+function deuxRacinesEntieres(p: number): [number, number] {
+  for (;;) {
+    const r1 = nonNul(-5, 5);
+    const r2 = nonNul(-5, 5);
+    if (r1 === r2 || Math.abs(p * r1 * r2) > 20) continue;
+    return r1 < r2 ? [r1, r2] : [r2, r1];
+  }
+}
+
+/** Trinôme à racines entières (champs `r1`, `r2`) — sinon forme sans terme constant (exemples du manuel, anciens codes). */
+const aRacinesEntieres = (e: ExerciceIrr) => e.d.r1 !== undefined && e.d.r2 !== undefined;
+
+/** Radicande sans terme constant (exemples du manuel) : cas particulier `radicande-sans-constante`. */
+export function radicandeSansConstante(e: ExerciceIrr): boolean {
+  return (e.forme === "affineRacine" || e.forme === "racineDenominateur") && !aRacinesEntieres(e);
+}
+
+/** Profil d'instance (tirage équilibré, cas particulier facultatif) : léger, importé par l'appli. */
+export function profilIrr(e: ExerciceIrr): ProfilInstance {
+  return { casParticulier: radicandeSansConstante(e) ? "radicande-sans-constante" : null, forme: `irr-${e.forme}` };
+}
+
 export function construireIrr(forme: FormeIrr): ExerciceIrr {
   const ordre = melanger([0, 1, 2, 3]);
   const base = { famille56: "irrationnelles" as const, forme, ordre };
@@ -60,9 +87,9 @@ export function construireIrr(forme: FormeIrr): ExerciceIrr {
     }
     if (forme === "affineRacine") {
       if (Math.random() < 0.25) return { ...base, d: { m: -1, n: -2, p: 4, q: -2 }, source: "synthèse 22" };
-      const p = choisir([1, 2, 3, 4, -1, -2]);
-      const q = nonNul(-6, 6);
-      return { ...base, d: { m: entier(-3, 3), n: nonNul(-3, 3), p, q } };
+      const p = choisir([1, 2, -1, -2]);
+      const [r1, r2] = deuxRacinesEntieres(p);
+      return { ...base, d: { m: entier(-3, 3), n: nonNul(-3, 3), p, r1, r2 } };
     }
     if (forme === "racineQuotient") {
       if (Math.random() < 0.25) return { ...base, d: { a: 4, b: 1, c: 2, dd: 3 }, source: "exercice 20" };
@@ -74,7 +101,8 @@ export function construireIrr(forme: FormeIrr): ExerciceIrr {
       return { ...base, d: { a, b, c, dd } };
     }
     if (Math.random() < 0.25) return { ...base, d: { k: 3, s: 2, sg: 1 }, source: "exercice 20" };
-    return { ...base, d: { k: entier(-4, 4), s: nonNul(-5, 5), sg: choisir([1, -1]) } };
+    const [r1, r2] = deuxRacinesEntieres(1);
+    return { ...base, d: { k: entier(-4, 4), sg: choisir([1, -1]), r1, r2 } };
   }
 }
 
@@ -93,6 +121,10 @@ const l = lx;
 function radicande(e: ExerciceIrr): number[] {
   const d = e.d;
   if (e.forme === "deuxRacines") return d.interieur ? [-1, 0, d.a! * d.a!] : [1, 0, -d.a! * d.a!];
+  if (aRacinesEntieres(e)) {
+    const a = e.forme === "affineRacine" ? d.p! : d.sg!;
+    return [a, -a * (d.r1! + d.r2!), a * d.r1! * d.r2!];
+  }
   if (e.forme === "affineRacine") return [d.p!, d.q!, 0];
   if (e.forme === "racineDenominateur") return d.sg! > 0 ? [1, -d.s!, 0] : [-1, d.s!, 0];
   return [];
@@ -105,6 +137,7 @@ const denL = (e: ExerciceIrr) => polyL([e.d.c!, e.d.dd!]);
 export function racines(e: ExerciceIrr): number[] {
   const d = e.d;
   if (e.forme === "deuxRacines") return [-d.a!, d.a!];
+  if (aRacinesEntieres(e)) return [d.r1!, d.r2!].sort((x, y) => x - y);
   if (e.forme === "affineRacine") return [0, -d.q! / d.p!].sort((x, y) => x - y);
   if (e.forme === "racineDenominateur") return [0, d.s!].sort((x, y) => x - y);
   return [-d.b! / d.a!, -d.dd! / d.c!].sort((x, y) => x - y);
@@ -210,7 +243,7 @@ function piegeIrr(e: ExerciceIrr, p: PhaseIrr, v: string[]): Frag[] | null {
   if (p === "racines") {
     const lu = lireListe56(v[0] ?? "");
     if (lu && e.forme === "deuxRacines" && lu.length === 1) return [t("Une équation "), l("x^2=k"), t(" (k > 0) a deux solutions opposées.")];
-    if (lu && e.forme !== "deuxRacines" && e.forme !== "racineQuotient" && !lu.some((x) => Math.abs(x) < 1e-12)) return [t("Mets x en évidence : "), l("x=0"), t(" est une des valeurs.")];
+    if (lu && radicandeSansConstante(e) && !lu.some((x) => Math.abs(x) < 1e-12)) return [t("Mets x en évidence : "), l("x=0"), t(" est une des valeurs.")];
     return null;
   }
   const lu = lireEnsemble(v[0] ?? "");
@@ -231,7 +264,7 @@ function reponseAttendue(e: ExerciceIrr, p: PhaseIrr): Frag[] {
 
 function aide1(e: ExerciceIrr, p: PhaseIrr): AideEcran {
   if (p === "conditions") return { texte: [t("Une racine carrée existe si son radicande est positif ou nul ; un dénominateur doit être non nul (cours, point 1).")] };
-  if (p === "racines") return { texte: [t(e.forme === "racineQuotient" ? "Résous séparément « numérateur = 0 » et « dénominateur = 0 »." : "Résous « radicande = 0 » : mets en évidence ou isole x².")] };
+  if (p === "racines") return { texte: [t(e.forme === "racineQuotient" ? "Résous séparément « numérateur = 0 » et « dénominateur = 0 »." : e.forme === "deuxRacines" ? "Résous « radicande = 0 » : isole x²." : radicandeSansConstante(e) ? "Résous « radicande = 0 » : mets x en évidence." : "Résous « radicande = 0 » : calcule le discriminant Δ.")] };
   return { texte: [t("Fais le tableau de signes avec les valeurs de l'écran précédent, puis garde les x qui vérifient la condition (cours, point 1).")] };
 }
 
@@ -248,6 +281,18 @@ function aide2(e: ExerciceIrr, p: PhaseIrr): AideEcran | null {
   return { texte: [t("Valeurs : "), l(listeL(r)), t(sg > 0 ? ". Le signe est positif à l'extérieur de ces valeurs." : ". Le signe est positif entre ces valeurs.")] };
 }
 
+/** Résolution d'un trinôme à racines entières par le discriminant (corrigé). */
+function lignesDelta(c: number[], r: number[]) {
+  const [a, b, cc] = c as [number, number, number];
+  const par = (v: number) => (v < 0 ? `(${v})` : `${v}`);
+  const delta = b * b - 4 * a * cc;
+  return [
+    ligne(`\\Delta=${par(b)}^2-4\\cdot ${par(a)}\\cdot ${par(cc)}=${delta}`, "discriminant"),
+    ligne(`x=\\dfrac{${-b}\\pm\\sqrt{${delta}}}{${2 * a}}`),
+    ligne(`x=${listeL(r)}`),
+  ];
+}
+
 function correction(e: ExerciceIrr): EtapeCorrection[] {
   const r = racines(e);
   const lignesRac =
@@ -255,7 +300,9 @@ function correction(e: ExerciceIrr): EtapeCorrection[] {
       ? [ligne(`${numL(e)}=0\\iff x=${nb(-e.d.b! / e.d.a!)}`), ligne(`${denL(e)}=0\\iff x=${nb(-e.d.dd! / e.d.c!)}`, "valeur exclue")]
       : e.forme === "deuxRacines"
         ? [ligne(`${radL(e)}=0\\iff x^2=${e.d.a! * e.d.a!}\\iff x=${listeL(r)}`)]
-        : [ligne(`${radL(e)}=x\\left(${polyL(radicande(e).slice(0, 2))}\\right)`, "mise en évidence"), ligne(`x=${listeL(r)}`)];
+        : radicandeSansConstante(e)
+          ? [ligne(`${radL(e)}=x\\left(${polyL(radicande(e).slice(0, 2))}\\right)`, "mise en évidence"), ligne(`x=${listeL(r)}`)]
+          : lignesDelta(radicande(e), r);
   const sg = e.forme === "racineQuotient" ? e.d.a! * e.d.c! : radicande(e)[0]!;
   return [
     utilise("a", [t("On écrit une condition par racine carrée (radicande ≥ 0) et par dénominateur (≠ 0) ; une racine au dénominateur donne une condition stricte (cours, point 1).")]),
@@ -307,7 +354,7 @@ export const adaptateurIrr = adaptateurEcrans56<ExerciceIrr, PhaseIrr>({
         : { description: [t("Une seule des deux parties du domaine")], cout: "1 pt" },
   ],
   criteres: () => ({ methode: 1, piege: 0, nombres: 0 }),
-  profil: (e) => ({ casParticulier: null, forme: `irr-${e.forme}` }),
+  profil: profilIrr,
 });
 
 // ============================================================================

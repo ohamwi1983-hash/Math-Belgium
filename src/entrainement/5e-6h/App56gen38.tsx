@@ -7,6 +7,11 @@ import type { ExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum/co
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen38Libre, genererExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum";
 import type { IdVariantePhi } from "./generateurs56/phiHorsExtremum";
 import { DEFINITION_PHI_HORS_EXTREMUM_ECRAN } from "./generateurs56/phiHorsExtremum/ui/definitionPhiHorsExtremum";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilPhiHorsExtremum } from "./generateurs56/phiHorsExtremum/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen38", profilPhiHorsExtremum);
 
 /**
  * `56gen38` — « Choisir φ quand le départ n'est pas un extremum » (5e (6h), « Fonctions trigonométriques »,
@@ -34,6 +39,7 @@ export function App56gen38() {
     definition: DEFINITION_PHI_HORS_EXTREMUM_ECRAN,
     catalogue: CATALOGUE_VARIANTES,
     genererLibre: genererExercice56gen38Libre,
+    casParticulier: CAS,
     genererVariante: VARIANTE,
     premierExercice: premier,
   };

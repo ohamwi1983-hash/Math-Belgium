@@ -2,7 +2,9 @@
 import { useState } from "react";
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { AppMixte56 } from "./commun56/AppMixte56";
-import { CATALOGUE_IRR, construireIrr, DEFINITION_IRR, estIrr, genererIrr } from "./generateurs56/domaineDefinition/irrationnelles56";
+import { CATALOGUE_IRR, construireIrr, DEFINITION_IRR, estIrr, genererIrr, profilIrr } from "./generateurs56/domaineDefinition/irrationnelles56";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDomaineDefinition } from "../5e-4h/generateurs5e/profilsEvaluationFonctions1-2";
 import type { ExerciceIrr, FormeIrr, PhaseIrr } from "./generateurs56/domaineDefinition/irrationnelles56";
 import type { ReactNode } from "react";
 import type { ExerciceDomaineDefinition, SlotCE } from "../5e-4h/core5e/domaineDefinition.types";
@@ -361,6 +363,9 @@ export function variante56gen51(id: string): ExerciceDomaineDefinition | Exercic
   return id.startsWith("irr-") ? construireIrr(id.replace("irr-", "") as FormeIrr) : construireAvecFamilleId(id);
 }
 
+/** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
+const CAS = casParticulierFacultatif<ExerciceDomaineDefinition | ExerciceIrr>("56gen51", (x) => (estIrr(x) ? profilIrr(x) : profilDomaineDefinition(x)));
+
 export function App56gen51() {
   return (
     <AppMixte56<ExerciceDomaineDefinition, ExerciceIrr, PhaseIrr>
@@ -369,6 +374,7 @@ export function App56gen51() {
       genererLibre={genererExercice56gen51Libre}
       genererVariante={variante56gen51}
       estNouvelle={estIrr}
+      casParticulier={CAS}
       genererLibreNouvelle={genererIrr}
       rendreAncienne={(p) => <App56gen51Ancienne key={p.key} premier={p.premier} controle={p.controle} />}
       configNouvelle={{ id: "56gen51", titre: "Domaine de définition", eyebrow: "5e (6h) — Entraînement", sousTitre: "Limites et asymptotes", definition: DEFINITION_IRR }}

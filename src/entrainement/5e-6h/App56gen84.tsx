@@ -7,6 +7,11 @@ import type { ExerciceLectureTangente } from "./generateurs56/lectureTangente/co
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen84Libre, genererExerciceLectureTangente } from "./generateurs56/lectureTangente";
 import { DEFINITION_LECTURE_TANGENTE } from "./generateurs56/lectureTangente/ui/definitionLectureTangente";
 import type { PhaseLectureTangente } from "./generateurs56/lectureTangente/ui/formatLectureTangente";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilLectureTangente } from "./generateurs56/lectureTangente/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen84", profilLectureTangente);
 
 /**
  * `5gen73` — « Lire f(a) et f′(a) sur un graphique » (5e ch. 5, § 1–2 et § 6, processus 1
@@ -23,6 +28,7 @@ const CONFIG: ConfigAppEcrans<ExerciceLectureTangente, PhaseLectureTangente> = {
   definition: DEFINITION_LECTURE_TANGENTE,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExercice56gen84Libre,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
   largeurFigure: 360,
   sousTitre: "Dérivées et applications",
