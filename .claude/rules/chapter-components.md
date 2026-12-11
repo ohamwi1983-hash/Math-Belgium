@@ -1349,8 +1349,9 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   l'identique. Rendu : `placeCadre` = position gardée sinon place automatique, puis `bornerCadre` (4 px des bords, bas à 700 px, avec la
   taille estimée `largeur`) — une boîte qui s'allonge garde son coin et reste dans l'écran. **La pile garde ses places** : les autres
   boîtes empilées (et l'évitement des lieux / des aires) se calculent toujours sur la place AUTOMATIQUE, rien ne saute quand une boîte est
-  sortie de la pile (choix le plus calme ; le trou reste). Boîte disparue (outil retiré) : sa position reste dans l'élément et n'est
-  nettoyée qu'à l'écriture suivante (`avecPosition(…, presentes)`, clés `data-cadre` montrées sur la page).
+  sortie de la pile (choix le plus calme ; le trou reste). Boîte disparue (outil retiré, courbe cachée) : sa position est GARDÉE (l'outil
+  remis par « Annuler », la courbe réaffichée la retrouvent) ; au-delà de 100 positions (`SEUIL_NETTOYAGE`), celles des boîtes absentes
+  de la page (clés `data-cadre` montrées) sont oubliées à l'écriture suivante (`avecPosition(…, presentes)`).
   **Gestes** (`CadreTraceur`, contexte `ContexteCadres` fourni par `Tableau.tsx` aux trois calques, sur les DEUX écrans ; absent à
   l'export et dans « Revoir le cours » = boîtes inertes, calque `aria-hidden` comme avant) : stylo POSÉ (comme les gabarits, les textes
   posés, les épingles) → la boîte se saisit (souris, doigt, stylet ; `pointer-events` sur la seule boîte) ; stylo pris → le calque du

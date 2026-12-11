@@ -34,7 +34,7 @@ const FLECHES: Record<string, P> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], Arr
 /** Dernier toucher sans glisser (double toucher / double-clic : place automatique). */
 let dernierToucher: { k: string; t: number; x: number; y: number } | null = null
 
-/** Clés des boîtes montrées sur la page (positions des boîtes disparues nettoyées à l'écriture suivante). */
+/** Clés des boîtes montrées sur la page (au-delà de `SEUIL_NETTOYAGE` positions, celles des absentes sont oubliées). */
 function boitesPresentes(el: HTMLElement | null, k: string): Set<string> {
   const s = new Set<string>([k])
   const racine = el?.closest('.projection-tableau') ?? el?.parentElement?.parentElement

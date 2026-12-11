@@ -78,14 +78,19 @@ export function placeCadre(positions: Record<string, [number, number]>, cle: str
   return bornerCadre(positions[cle] ?? auto, l, h)
 }
 
+/** Au-delà de ce nombre de positions gardées, celles des boîtes absentes de la page sont oubliées à l'écriture suivante. */
+export const SEUIL_NETTOYAGE = 100
+
 /**
  * Nouvel élément `cadres` après un déplacement (`coin`) ou un retour à la place automatique (`coin` = null) de la boîte `cle`.
- * `presentes` (facultatif) : clés des boîtes encore montrées sur la page — les positions des boîtes disparues (outil retiré) sont
- * nettoyées à cette occasion, jamais avant (une ancienne séance se relit à l'identique).
+ * Boîte disparue (outil retiré, courbe cachée) : sa position est GARDÉE — l'outil remis par « Annuler » ou la courbe réaffichée la
+ * retrouvent. `presentes` (clés des boîtes montrées sur la page) ne sert qu'au-delà de `SEUIL_NETTOYAGE` positions : les absentes
+ * sont alors oubliées (jamais à la lecture : une séance se relit à l'identique).
  */
 export function avecPosition(existant: CadresPage | null, id: string, cle: string, coin: [number, number] | null, presentes?: ReadonlySet<string>): CadresPage {
   const positions: Record<string, [number, number]> = {}
-  for (const [k, v] of Object.entries(existant?.positions ?? {})) if (k !== cle && (!presentes || presentes.has(k))) positions[k] = v
+  const nettoyer = !!presentes && Object.keys(existant?.positions ?? {}).length >= SEUIL_NETTOYAGE
+  for (const [k, v] of Object.entries(existant?.positions ?? {})) if (k !== cle && (!nettoyer || presentes!.has(k))) positions[k] = v
   if (coin) positions[cle] = [Math.round(coin[0]), Math.round(coin[1])]
   return { genre: 'cadres', id: existant?.id ?? id, positions }
 }

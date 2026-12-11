@@ -1,10 +1,11 @@
 // Tests des parties PURES des cadres déplaçables du traceur 2D (11/12/2026, `lib/projection/cadres.ts`) : position lue / écrite
 // (lecture tolérante), bornage dans la page, retour à la place automatique, nettoyage des boîtes disparues, ancienne page sans
-// élément `cadres` identique (lecture), clés préfixées par calque, nom accessible.
+// élément `cadres` identique (lecture), positions des boîtes disparues gardées, clés préfixées par calque, nom accessible,
+// « Annuler » avec le vrai magasin.
 // NON importé par l'application :
 //   npx esbuild scripts/verif-projection/purs-cadres.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=<tmp>/cadres.mjs && node <tmp>/cadres.mjs
 import assert from 'node:assert/strict'
-import { avecPosition, bornerCadre, BORDS_CADRE, cadresDe, cleCadre, nomCadre, placeCadre, positionsCadres } from '../../src/lib/projection/cadres'
+import { avecPosition, bornerCadre, BORDS_CADRE, cadresDe, cleCadre, nomCadre, placeCadre, positionsCadres, SEUIL_NETTOYAGE } from '../../src/lib/projection/cadres'
 import type { CadresPage } from '../../src/lib/projection/cadres'
 import { valider } from '../../src/lib/projection/annotations'
 import { MagasinAnnotations } from '../../src/components/projection/magasinAnnotations'
@@ -57,10 +58,13 @@ test('retour à la place automatique : la clé part, les autres restent', () => 
   assert.deepEqual(avecPosition(a, 'x', 'tr:a1', null).positions, { 'eq:p1': [3, 4] })
   assert.deepEqual(placeCadre(avecPosition(a, 'x', 'tr:a1', null).positions, 'tr:a1', [500, 300], 100, 40), [500, 300])
 })
-test('boîtes disparues (outil retiré) : positions nettoyées à l’écriture suivante seulement', () => {
+test('boîtes disparues (outil retiré, courbe cachée) : positions gardées ; oubliées seulement au-delà du seuil', () => {
   const a: CadresPage = { genre: 'cadres', id: 'k', positions: { 'tr:a1': [1, 2], 'tr:vieux': [3, 4] } }
   assert.deepEqual(positionsCadres(E(a)), a.positions, 'lecture : rien de nettoyé (séance relue à l’identique)')
-  assert.deepEqual(avecPosition(a, 'x', 'tr:c1', [5, 6], new Set(['tr:a1', 'tr:c1'])).positions, { 'tr:a1': [1, 2], 'tr:c1': [5, 6] })
+  assert.deepEqual(avecPosition(a, 'x', 'tr:c1', [5, 6], new Set(['tr:a1', 'tr:c1'])).positions, { 'tr:a1': [1, 2], 'tr:vieux': [3, 4], 'tr:c1': [5, 6] })
+  const beaucoup: CadresPage = { genre: 'cadres', id: 'k', positions: Object.fromEntries(Array.from({ length: SEUIL_NETTOYAGE }, (_, i) => [`tr:x${i}`, [i, i] as [number, number]])) }
+  const nettoye = avecPosition(beaucoup, 'x', 'tr:c1', [5, 6], new Set(['tr:x3', 'tr:c1']))
+  assert.deepEqual(nettoye.positions, { 'tr:x3': [3, 3], 'tr:c1': [5, 6] })
 })
 test('conservation : l’élément « cadres » traverse `valider` tel quel', () => {
   const d = valider({ v: 1, pages: [['b:p', [courbe('c', 'f', 'x'), { genre: 'cadres', id: 'k', positions: { 'tr:c1': [10, 20] } }]]], blanches: {}, vues: {}, fond: 'uni', maj: 1 })
