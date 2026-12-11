@@ -105,8 +105,15 @@ export function construireArcTrig(): ExerciceCycloArcTrig {
   throw new Error("construireArcTrig : aucune combinaison valide trouvée après retirage");
 }
 
+/** Retirages de `construireArcTrigForce` : « n'existe pas » ne sort qu'une fois sur 12,5 environ
+ * (arcsin/arccos de tan θ avec |tan θ| = √3) ; avec 200 retirages, une graine sur ~17 millions épuisait le
+ * budget (graine 12822630, variante « n'existe pas » : « aucun cas trouvé après retirage »). 2 000 :
+ * les graines qui aboutissaient avant 200 retirages donnent la même instance (même suite de tirages) ;
+ * seules celles qui levaient l'erreur aboutissent désormais (11/12/2026). */
+const TENTATIVES_FORCE_MAX = 2000;
+
 function construireArcTrigForce(existeVoulu: boolean): ExerciceCycloArcTrig {
-  for (let i = 0; i < TENTATIVES_MAX; i++) {
+  for (let i = 0; i < TENTATIVES_FORCE_MAX; i++) {
     const e = construireArcTrig();
     if (e.existe === existeVoulu) return e;
   }
