@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react'
+import { elementsAffiches } from '../../lib/projection/appelsFonctions'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
@@ -327,7 +328,9 @@ const memoMots = new Map<string, ReturnType<typeof pointsProfonds>>()
  * asymptotes, excentricité et rayons focaux en boîte, mots « gardé » / « exclu », M et t, équation du moment des curseurs.
  * Même composant à l'écran et dans l'export annoté.
  */
-export function EtiquettesEquations({ elements, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
+export function EtiquettesEquations({ elements: tous, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
+  // Courbe cachée (ajouts au lot 3 du 11/12/2026) : rien d'écrit.
+  const elements = elementsAffiches(tous)
   const r = useMemo(() => repereVue(page), [page])
   void instant
   const courbes = elements.filter((e): e is Courbe => e.genre === 'courbe' && sorteDe(e) !== 'fonction')

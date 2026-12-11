@@ -18,6 +18,7 @@
  * - Paramétrées : échantillonnage adaptatif, équation cartésienne SEULEMENT quand elle est reconnue (ellipse / cercle
  *   en cos–sin, droite, parabole) : sinon rien n'est inventé.
  */
+import { aDesAppels, traceAppels } from './appelsFonctions'
 import { analyser, enLatex, ErreurCalcul, evaluer } from './calculatrice'
 import type { ModeAngle, Noeud } from './calculatrice'
 import { compilerXY, depuisPxX, depuisPxY, HAUTEUR_REPERE, LARGEUR_REPERE, lireFonction, traceMemorise, versPxX, versPxY } from './traceur'
@@ -1316,6 +1317,8 @@ export function valeurT(c: Courbe, valeurs: Record<string, number> | undefined):
  */
 export function polylignesCourbe(c: Courbe, mode: ModeAngle, r: Repere, valeurs?: Record<string, number>): Polyligne[] {
   const s = sorteDe(c)
+  // Fonction construite à partir d'autres (ajouts au lot 3 du 11/12/2026, `appelsFonctions.ts`).
+  if (s === 'fonction' && aDesAppels(c)) return traceAppels(c, mode, r).polylignes
   if (s === 'fonction') return traceMemorise(c.saisie, mode, r, valeurs).polylignes
   const params = valeurs ? Object.entries(valeurs).map(([k, v]) => `${k}=${v}`).join(',') : ''
   const cle = `${s}|${mode}|${r.ex}|${r.ey}|${r.cx ?? 0}|${r.cy ?? 0}|${params}|${c.saisie}|${c.saisieY ?? ''}|${c.tDe ?? ''}|${c.tA ?? ''}|${c.pointTrace === false ? 0 : 1}`

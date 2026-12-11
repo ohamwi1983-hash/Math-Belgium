@@ -717,3 +717,66 @@
 .objet-crayon { font: 600 calc(var(--cible) * 0.46) / 1 var(--sans); color: #182430; }
 .objet-crayon[aria-expanded='true'] { background: #182430; color: #fff; border-color: #182430; }
 .objet-crayon:hover { background: #eef2f5; color: #182430; }
+/* ---------- Lot 3 du traceur 2D (11/12/2026) : onglet Courbes — transformer, réciproque, par morceaux, cercle et sinus, noms des axes
+   (`TraceurFonctions.tsx`) ---------- */
+/* Cinq modes : « Tracer » (l'écran d'avant) puis les quatre outils (deux rangées de trois cases au plus). */
+.courbes-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.projection-palette--traceur.compacte .onglet-fonctions { width: 330px; }
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-fonctions,
+.projection-blanc-outils .projection-palette--traceur.compacte .traceur-bloc--modes { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.onglet-fonctions { display: flex; flex-direction: column; gap: 8px; }
+/* Titre sans capitales : f, g, x y restent en minuscules (comme au cours). */
+.fonctions-titre { margin: 0; font: 700 15px/1.3 var(--sans); color: #33434f; }
+.onglet-morceaux .traceur-tracer:disabled { opacity: 0.45; cursor: default; }
+.transformer-sortes { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 4px; }
+.transformer-sortes .traceur-choix { min-height: 44px; min-width: 0; padding: 0 4px; white-space: nowrap; }
+.transformer-sortes .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.transformer-sortes .traceur-choix:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.transformer-resultat, .reciproque-resultat { display: flex; flex-direction: column; gap: 2px; font-size: 19px; overflow-x: auto; }
+.reciproque-restriction { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 14px var(--sans); }
+.reciproque-restriction .traceur-champ { flex: 1 1 110px; min-width: 0; flex-wrap: nowrap; }
+.reciproque-restriction .traceur-saisie { min-width: 0; }
+.onglet-fonctions .secante-actions .traceur-retirer { margin-left: auto; flex: none; }
+.morceaux-tableau-bouton, .morceaux-nouvelle { align-self: flex-start; min-height: 44px; }
+.morceaux-tableau { width: 100%; border-collapse: separate; border-spacing: 4px; }
+.morceaux-tableau th { font: 600 13px var(--sans); color: #33434f; text-align: left; }
+.morceaux-tableau td:last-child { width: 44px; }
+.morceaux-tableau .traceur-saisie { width: 100%; min-width: 0; box-sizing: border-box; }
+.morceaux-raccords { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
+.morceaux-raccords li { display: flex; flex-direction: column; gap: 2px; padding-left: 8px; border-left: 5px solid #00684c; overflow-x: auto; }
+.morceaux-raccords li.discontinue { border-left-color: #b23a3a; }
+.noms-axes { flex: 1 0 100%; display: flex; flex-direction: column; gap: 6px; }
+.noms-axes-bouton { align-self: flex-start; min-height: 44px; max-width: 100%; white-space: normal; text-align: left; }
+.noms-axes-champs { display: flex; flex-wrap: wrap; gap: 6px; }
+.noms-axes-champs .traceur-champ { flex: 1 1 150px; min-width: 0; flex-wrap: nowrap; font-size: 14px; }
+.noms-axes-champs .traceur-saisie { min-width: 0; }
+.poignee-transformee, .poignee-reciproque, .poignee-cercle { cursor: grab; }
+/* Disposition compacte (écran bas, téléphone) : modes sur deux colonnes ; en mode « Tracer », la case f(x) reste en tête (comme avant),
+   les modes viennent juste après elle. */
+.projection-palette--traceur.compacte .courbes-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.projection-palette--traceur.compacte .courbes-modes .aire-mode { font-size: 12.5px; }
+.projection-palette--traceur.compacte > .traceur-bloc--modes-tracer { order: 1; }
+.projection-palette--traceur.compacte:has(> .traceur-bloc--modes-tracer) > .traceur-bloc:not(.traceur-bloc--saisie):not(.traceur-bloc--modes) { order: 2; }
+/* Téléphone en portrait : l'onglet Courbes prend la disposition d'empilement de l'onglet Stat (onglets en haut, collés ; panneau qui
+   défile en hauteur) — à côté des onglets, la colonne des réglages n'avait que ≈ 44 px. */
+@media (max-width: 600px) {
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 300px; max-width: 100%; gap: 8px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) > .traceur-onglets { display: flex; flex-wrap: wrap; width: auto; position: sticky; top: -8px; z-index: 1; padding: 4px 0; background: #fff; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-onglet { flex: 1 1 22%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) > :not(.traceur-onglets) { width: auto; max-width: none; margin-bottom: 0; }
+}
+/* Ajouts au lot 3 (11/12/2026) : œil d'une courbe (cacher sans supprimer), courbe cachée grisée, message d'une fonction qui en appelle
+   d'autres. */
+.traceur-oeil {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #51626f; cursor: pointer;
+}
+.traceur-oeil:hover { background: #eef2f5; color: #182430; }
+.traceur-oeil[aria-pressed='true'] { color: #b23a3a; }
+.traceur-oeil:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.traceur-courbe--masquee { opacity: 0.55; }
+.traceur-courbe--masquee .traceur-oeil { opacity: 1; }
+.traceur-courbe .traceur-appels-erreur { flex: 1 0 100%; margin: 0; font-size: 13px; }
+.traceur-appels-note { margin: 0; font-size: 13px; }
+.traceur-courbe:has(> .traceur-appels-erreur) { flex-wrap: wrap; border-radius: 18px; padding-bottom: 4px; }

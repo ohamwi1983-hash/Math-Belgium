@@ -25,6 +25,7 @@ import type { Suite, TableValeurs } from './suites'
 import type { Espace } from './espace'
 import type { Derivee, Resolution, Secante } from './analyse'
 import type { Loi, Nuage } from './statistique'
+import type { CercleSinus, NomsAxes, ParMorceaux, Reciproque, Transformee } from './fonctionsOutils'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
 import type { VueRevolution } from './vueRevolution'
@@ -104,6 +105,11 @@ export interface Courbe {
   /** Fonction : asymptotes AV / AH / AO dessinées en tirets avec leur équation (lot 1 du 11/12/2026, `analyse.ts`) ; absent =
    * décochée (d'office). */
   asymptotes?: boolean
+  /** Ajouts du professeur au lot 3 (11/12/2026, `appelsFonctions.ts`) : courbe cachée sans être supprimée (absent = visible) ;
+   * fonction construite à partir d'autres : noms des courbes qu'elle appelle (« h(x) = f(x)/g(x) » → ['f', 'g'] ; absent = la saisie se
+   * lit comme avant, une lettre suivie de « ( » reste un curseur). */
+  masquee?: boolean
+  appels?: string[]
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */
@@ -111,7 +117,8 @@ export interface Courbe {
 /** Planche 4 de « projection 2 » (30/11/2026) : la scène du traceur 3D (une par page « Espace (3D) »). */
 /** Lot 1 du traceur 2D (11/12/2026, `analyse.ts`) : sécante → tangente, courbe de la dérivée, résolution graphique. */
 /** Lot 2 du traceur 2D (11/12/2026, `statistique.ts`) : nuage de points et droites d'ajustement, loi normale / binomiale. */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution | Nuage | Loi
+/** Lot 3 du traceur 2D (11/12/2026, `fonctionsOutils.ts`) : transformée, réciproque, fonction par morceaux, cercle et sinusoïde, noms des axes. */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution | Nuage | Loi | Transformee | Reciproque | ParMorceaux | CercleSinus | NomsAxes
 
 /** Planche 5 de « projection 2 » (30/11/2026) : texte tapé et formes, posés sur une diapo ou une page blanche. */
 export type ElementPose = Forme | TexteTape

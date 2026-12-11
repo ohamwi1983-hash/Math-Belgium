@@ -58,6 +58,10 @@ import { PanneauRotation } from './Revolution'
 import { ChampValeur, ChoixCourbe, lireValeur, texteNb, useChoixCourbe, xDepart } from './champsTraceur'
 import { etiquettesAnalyse } from './EtiquettesAnalyse'
 import { etiquettesStat } from './EtiquettesStat'
+import { etiquettesFonctions } from './EtiquettesFonctions'
+import { aDesAppels, elementsAffiches, enregistrerFonctionsPage, traceAppels } from '../../lib/projection/appelsFonctions'
+import { angleCercle, calculerReciproque, calculerTransformee, cercleSinusLisible, reciproqueLisible, transformeeLisible } from '../../lib/projection/fonctionsOutils'
+import type { CercleSinus, Reciproque, Transformee } from '../../lib/projection/fonctionsOutils'
 import { ModesTangente, PanneauDerivee, PanneauRectangles, PanneauSecante, useNouveau } from './TraceurAnalyse'
 import { deriveeLisible, H_MIN, hPermis, hSecante, secanteLisible, xDerivee } from '../../lib/projection/analyse'
 import type { Derivee, Secante } from '../../lib/projection/analyse'
@@ -1068,8 +1072,11 @@ function largeur(latex: string, taille: number) {
  * point de contact, triangle de la pente, valeur de l'aire, courbe du moment des paramètres (« a = 1,5 : f(x) = … »).
  * Même composant à l'écran et dans l'export annoté.
  */
-export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
+export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
   const r = useMemo(() => repereVue(page), [page])
+  // Ajouts au lot 3 (11/12/2026) : fonctions de la page retenues, rien d'écrit pour une courbe cachée ni pour ce qui s'appuie sur elle.
+  enregistrerFonctionsPage(tous)
+  const elements = elementsAffiches(tous)
   void instant
   const maintenant = Date.now()
   const courbes = elements.filter(estGenre('courbe'))
@@ -1221,6 +1228,8 @@ export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: E
   etiquettesAnalyse(elements, page, maintenant, { boite, libre, largeur })
   // Lot 2 du 11/12/2026 : nuage de points, droites d'ajustement, lois normale et binomiale (`EtiquettesStat.tsx`).
   etiquettesStat(elements, page, maintenant, { boite, libre, largeur })
+  // Lot 3 du 11/12/2026 : transformée, réciproque, fonction par morceaux, cercle et sinusoïde (`EtiquettesFonctions.tsx`).
+  etiquettesFonctions(elements, page, maintenant, { boite, libre, largeur })
   if (etiquettes.length === 0) return null
   return (
     <div className="traceur-calque traceur-calque--enrichi" aria-hidden="true">
@@ -1251,7 +1260,10 @@ export function PoigneesTraceur({
   echelle: number
   versDiapo: (cx: number, cy: number) => P
 }) {
-  const elements = annotations.pages.get(page) ?? []
+  const tous = annotations.pages.get(page) ?? []
+  enregistrerFonctionsPage(tous)
+  // Courbe cachée (ajouts au lot 3) : ni ses poignées ni celles de ses outils.
+  const elements = elementsAffiches(tous)
   const courbes = elements.filter(estGenre('courbe'))
   const tangentes = elements.filter(estGenre('tangente'))
   const aires = elements.filter(estGenre('aire'))
@@ -1267,14 +1279,18 @@ export function PoigneesTraceur({
   const toucherZone = outils.traceur && !outils.traceurReduit && outils.ongletTraceur === 'aire' && outils.modeAire === 'zone' && courbesBords(elements).length + equationsBords(elements).length > 0
   // Point M d'une conique (rayons focaux cochés) : il glisse sur la courbe.
   const coniquesM = courbes.filter((c) => c.sorte === 'equation' && c.commentaires?.foyers)
-  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length && !secantes.length && !derivees.length)) return null
+  // Lot 3 du 11/12/2026 : point P d'une transformée (sur l'originale), point M d'une réciproque (sur f), point du cercle (angle).
+  const transformees = elements.filter(transformeeLisible)
+  const reciproques = elements.filter(reciproqueLisible)
+  const cercles = elements.filter(cercleSinusLisible)
+  if (outils.stylo || (!tangentes.length && !aires.length && !points.length && !toucherCourbe && !toucherZone && !coniquesM.length && !secantes.length && !derivees.length && !transformees.length && !reciproques.length && !cercles.length)) return null
   const r = repereVue(blanche)
   const v = vueDe(blanche)
   const g = graduations(v)
   const rayon = Math.max(22, echelle > 0 ? 22 / echelle : 22)
   const xRepere = (ev: PointerEvent) => ecranVersRepere(v, versDiapo(ev.clientX, ev.clientY))
   const arrondir = (x: number, pas: number) => Math.round(x / pas) * pas
-  const glisser = <E extends Tangente | Aire | PointRepere | Secante | Derivee>(e: React.PointerEvent, el: E, maj: (ev: PointerEvent, el: E) => E) => {
+  const glisser = <E extends Tangente | Aire | PointRepere | Secante | Derivee | Transformee | Reciproque | CercleSinus>(e: React.PointerEvent, el: E, maj: (ev: PointerEvent, el: E) => E) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
     e.stopPropagation()
     e.preventDefault()
@@ -1340,7 +1356,7 @@ export function PoigneesTraceur({
       )}
       {toucherCourbe &&
         fonctions.map((c) => {
-          const { polylignes } = traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
+          const { polylignes } = aDesAppels(c) ? traceAppels(c, blanche.angle, r) : traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
           const d = polylignes.map((l) => `M ${l.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')}`).join(' ')
           return (
             <path
@@ -1438,6 +1454,76 @@ export function PoigneesTraceur({
             onClick={(e) => e.stopPropagation()}
           >
             <title>Glisser le point le long de la courbe : la trace de la dérivée suit</title>
+          </circle>
+        )
+      })}
+      {transformees.map((t) => {
+        const res = calculerTransformee(t, elements, blanche)
+        if (!res.ok) return null
+        return (
+          <circle
+            key={t.id}
+            className="poignee projection-interactif poignee-transformee"
+            cx={versPxX(res.P[0], r)}
+            cy={versPxY(res.P[1], r)}
+            r={rayon}
+            onPointerDown={(e) => glisser(e, t, (ev, x) => ({ ...x, point: xTangente(ev) }))}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <title>Glisser le point P le long de l’originale : son image P′ suit</title>
+          </circle>
+        )
+      })}
+      {reciproques.map((rc) => {
+        const res = calculerReciproque(rc, elements, blanche)
+        if (!res.ok) return null
+        const p = rc.params.a
+        return (
+          <circle
+            key={rc.id}
+            className="poignee projection-interactif poignee-reciproque"
+            cx={versPxX(res.M[0], r)}
+            cy={versPxY(res.M[1], r)}
+            r={rayon}
+            onPointerDown={(e) =>
+              glisser(e, { ...rc, params: { a: { ...p, v: res.a } }, animation: null }, (ev, x) => {
+                const a = borne(xTangente(ev), res.u, res.v)
+                return { ...x, params: { a: { ...p, v: a, min: Math.min(p.min, a), max: Math.max(p.max, a) } } }
+              })
+            }
+            onClick={(e) => e.stopPropagation()}
+          >
+            <title>Glisser M le long de la courbe : M′ suit (symétrique par rapport à y = x)</title>
+          </circle>
+        )
+      })}
+      {cercles.map((c) => {
+        const t = angleCercle(c)
+        return (
+          <circle
+            key={c.id}
+            className="poignee projection-interactif poignee-cercle"
+            cx={versPxX(c.centre + Math.cos(t), r)}
+            cy={versPxY(Math.sin(t), r)}
+            r={rayon}
+            onPointerDown={(e) =>
+              glisser(e, { ...c, x: t, animation: null }, (ev, x) => {
+                const [mx, my] = xRepere(ev)
+                let a = Math.atan2(my, mx - x.centre)
+                if (a < 0) a += 2 * Math.PI
+                // Tour en cours gardé (deux tours) ; posé sur un multiple de π/12 quand on en est tout près.
+                const tour = Math.floor(x.x / (2 * Math.PI))
+                let v = a + tour * 2 * Math.PI
+                if (v - x.x > Math.PI) v -= 2 * Math.PI
+                if (x.x - v > Math.PI) v += 2 * Math.PI
+                const k = Math.round(v / (Math.PI / 12))
+                if (Math.abs(v - (k * Math.PI) / 12) < Math.PI / 60) v = (k * Math.PI) / 12
+                return { ...x, x: borne(v, 0, x.fin) }
+              })
+            }
+            onClick={(e) => e.stopPropagation()}
+          >
+            <title>Faire tourner le point sur le cercle : la courbe suit</title>
           </circle>
         )
       })}

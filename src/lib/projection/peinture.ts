@@ -10,6 +10,9 @@ import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './trace
 import { peindreAiresCourbes } from './aireCourbes'
 import { peindreApresAnalyse, peindreAvantAnalyse } from './analysePeinture'
 import { peindreApresStat, peindreAvantStat } from './statistiquePeinture'
+import { peindreApresFonctions, peindreAvantFonctions } from './fonctionsPeinture'
+import { GRIS_ORIGINALE, originalesGrisees } from './fonctionsOutils'
+import { elementsAffiches, enregistrerFonctionsPage, estMasquee } from './appelsFonctions'
 import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
@@ -162,9 +165,13 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   x.lineCap = 'round'
   const maintenant = Date.now()
   const r = repereVue(page)
+  // Ajouts au lot 3 (11/12/2026, `appelsFonctions.ts`) : fonctions de la page retenues (une fonction peut en appeler une autre, même
+  // cachée) ; puis ce qui s'appuie sur une courbe cachée n'est pas dessiné.
+  enregistrerFonctionsPage(elements)
+  elements = elementsAffiches(elements)
   // Régions (inéquations, planche 2 de « projection 2 ») tout en dessous : on voit le quadrillage au travers.
   // Tableau de valeurs « courbe cachée au début » (planche 3) : la courbe n'est pas dessinée.
-  courbes = courbes.filter((c) => !courbeCachee(elements, c.id))
+  courbes = courbes.filter((c) => !courbeCachee(elements, c.id) && !estMasquee(c))
   peindreRegions(x, courbes, page, maintenant)
   peindreAvantLieux(x, elements, page, maintenant)
   peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
@@ -174,11 +181,16 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreAvantAnalyse(x, elements, courbes, page, maintenant)
   // Lot 2 du 11/12/2026 (`statistiquePeinture.ts`) : barres de la binomiale, aire sous la cloche, repères μ ± kσ.
   peindreAvantStat(x, elements, page, maintenant)
+  // Lot 3 du 11/12/2026 (`fonctionsPeinture.ts`) : axe de la symétrie, droite y = x, chemin [0 ; x] du cercle — sous les courbes.
+  peindreAvantFonctions(x, elements, page, maintenant)
+  // Originale d'une transformée : en gris, en tirets (la transformée prend sa couleur).
+  const grises = originalesGrisees(elements)
   for (const c of courbes) {
     const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
-    x.strokeStyle = c.couleur
+    const grise = grises.has(c.id)
+    x.strokeStyle = grise ? GRIS_ORIGINALE : c.couleur
     x.lineWidth = c.epaisseur
-    x.setLineDash(tiretsCourbe(c))
+    x.setLineDash(grise ? [14, 9] : tiretsCourbe(c))
     for (const l of polylignes) {
       x.beginPath()
       l.forEach(([px, py], i) => (i === 0 ? x.moveTo(px, py) : x.lineTo(px, py)))
@@ -192,6 +204,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreApresAnalyse(x, elements, courbes, page, maintenant)
   // Cloche, normale superposée, nuage de points, droites d'ajustement, points moyens, valeur estimée.
   peindreApresStat(x, elements, page, maintenant)
+  // Transformées, réciproques, fonctions par morceaux, cercle et sinusoïde.
+  peindreApresFonctions(x, elements, page, maintenant)
   peindreApresLieux(x, elements, courbes, page, maintenant)
   x.restore()
 }

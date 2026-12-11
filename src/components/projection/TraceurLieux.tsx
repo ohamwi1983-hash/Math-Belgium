@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { elementsAffiches } from '../../lib/projection/appelsFonctions'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
@@ -1287,7 +1288,9 @@ export function placerTermes(xs: number[], axe: number): { k: number; gauche: nu
  * y = x, limite, vue « les deux » : petit repère (n ; uₙ) en bas à gauche) ; points faux du tableau ; le tableau lui-même
  * dans l'export (`avecTable`).
  */
-export function EtiquettesLieux({ elements, page, instant = 0, avecTable = false }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number; avecTable?: boolean }) {
+export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable = false }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number; avecTable?: boolean }) {
+  // Courbe cachée (ajouts au lot 3 du 11/12/2026) : ni son lieu, ni sa suite, ni son tableau de valeurs.
+  const elements = elementsAffiches(tous)
   const r = useMemo(() => repereVue(page), [page])
   void instant
   const maintenant = Date.now()

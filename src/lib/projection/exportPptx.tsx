@@ -27,6 +27,8 @@ import type { EcranGenerateur, PageExercice } from './exerciceTableau'
 import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnrichi'
 import { notesAnalyse } from './analyse'
 import { notesStat } from './statistique'
+import { nomsAxesDe, notesFonctions } from './fonctionsOutils'
+import { enregistrerFonctionsPage } from './appelsFonctions'
 import type { Aire } from './traceurEnrichi'
 import { resoudreAire, texteDeLatex } from './aireCourbes'
 import { resoudreVolume } from './volumes'
@@ -285,7 +287,7 @@ function CalqueEtiquettes({ elements, page, natifs }: { elements: ElementAnnotat
   const t = transfoPage(page)
   return (
     <>
-      {repere2d && page && courbes.length > 0 && <EtiquettesCourbes courbes={courbes.filter((c) => !courbeCachee(elements, c.id))} page={page} />}
+      {repere2d && page && courbes.length > 0 && <EtiquettesCourbes courbes={courbes.filter((c) => !courbeCachee(elements, c.id))} page={page} elements={elements} />}
       {repere2d && page && <EtiquettesTraceur elements={elements} page={page} />}
       {repere2d && page && <EtiquettesEquations elements={elements} page={page} />}
       {repere2d && page && <EtiquettesLieux elements={elements} page={page} avecTable />}
@@ -329,7 +331,7 @@ function Planche({ elements, pages, chapter, diapos, pret, natifs }: { elements:
               ) : e.genre === 'exercice' ? (
                 <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} ecran={e.ecran} />
               ) : (
-                <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
+                <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} noms={nomsAxesDe(liste)} />
               )}
               {/* Gabarits et morceaux collés (P2, P4) : dans le fond de la page blanche, sous le surligneur et le stylo. */}
               {/* Traceur 3D (planche 4 de « projection 2 ») : la scène en SVG, nette à toute taille. */}
@@ -607,8 +609,9 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         }
         // Aires (sous une courbe, entre courbes, zones) : leur calcul en texte invisible, en haut à gauche de la page.
         // Lot 1 du 11/12/2026 (`analyse.ts`) : asymptotes, sécante, dérivée, résolution, rectangles — à la suite.
+        enregistrerFonctionsPage(liste)
         if (blanche)
-          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste)]
+          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste), ...notesFonctions(liste, blanche)]
             .forEach((t, n) => {
               const k = PDF_L / LARGEUR
               pdf!.setFont('helvetica', 'normal')
@@ -715,7 +718,7 @@ export function PageLecture({ e, pages, chapter, diapos }: { e: Element; pages: 
       ) : e.genre === 'exercice' ? (
         <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} ecran={e.ecran} />
       ) : (
-        <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} />
+        <FondBlancTableau fond={e.p.fond} ex={e.p.ex} ey={e.p.ey} vue={e.p.vue} carreau={e.p.carreau} noms={nomsAxesDe(liste)} />
       )}
       {e.genre === 'blanche' && e.p.fond === 'espace' && (
         <div className="espace-fond">
@@ -812,8 +815,12 @@ const pourPdf = (t: string) =>
     // Lot 2 du 11/12/2026 : lois normale et binomiale.
     .replace(/μ/g, 'mu')
     .replace(/σ/g, 'sigma')
+    // Lot 3 du 11/12/2026 : réciproque, continuité, transformées.
+    .replace(/⁻¹/g, '^-1')
+    .replace(/≠/g, '!=')
 
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
+  enregistrerFonctionsPage(liste)
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]
   if (e.genre === 'exercice') {
     const ecran = libelleEcran(e.essai, e.etape)
@@ -824,12 +831,15 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   const courbes = liste
     .filter((x): x is Courbe => x.genre === 'courbe')
     .map((c) => {
+      // Ajouts au lot 3 (11/12/2026) : une fonction qui en appelle d'autres s'écrit telle qu'elle a été tapée ; une courbe cachée le dit.
       const l = lireFonction(c.saisie, e.p.angle)
-      return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}`
+      const cachee = c.masquee === true ? ' (cachée)' : ''
+      if (c.appels?.length) return `${c.nom}(x) = ${c.saisie}${cachee}`
+      return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}${cachee}`
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
     x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x, e.p.angle) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
-  return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres, ...notesAnalyse(liste, e.p), ...notesStat(liste)]
+  return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres, ...notesAnalyse(liste, e.p), ...notesStat(liste), ...notesFonctions(liste, e.p)]
 }

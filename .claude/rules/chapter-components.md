@@ -1249,6 +1249,88 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   éléments abîmés, deux écrans, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d'avant relancées (assertions « huit onglets »
   passées à neuf) : `verif-traceur-analyse` 77, `verif-traceur-curseurs` 92, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18,
   `verif-traceur-p3` 107, `verif-onglets-traceur-telephone` 0 défaut.
+  **Lot 3 du traceur 2D (11/12/2026, propositions 6, 7, 8, 11, 12)**. Fichiers : `lib/projection/fonctionsOutils.ts` (PUR : transformée,
+  réciproque, morceaux, cercle ↔ sinusoïde, noms des axes, lecture tolérante, notes), `fonctionsPeinture.ts` (canvas, appelé par
+  `peindreCourbes` : `peindreAvantFonctions` après `peindreAvantStat`, `peindreApresFonctions` après `peindreApresStat`),
+  `components/projection/TraceurFonctions.tsx` (panneaux, `ModesCourbes`, `NomsDesAxes`), `EtiquettesFonctions.tsx` (`etiquettesFonctions`,
+  appelée par `EtiquettesTraceur` après `etiquettesStat`). **Où sont les commandes** : PAS de dixième onglet — l'onglet Courbes a cinq
+  modes (`OutilsLocaux.modeCourbes`, LOCAL ; `.courbes-modes`, `.traceur-bloc--modes`) : « Tracer » (d'office : l'écran d'avant),
+  « Transformer », « Réciproque », « Par morceaux », « Cercle et sinus » (pastilles « nouveau » `traceur:transformer`, `traceur:reciproque`,
+  `traceur:morceaux`, `traceur:cercle`) ; « Noms des axes » dans les réglages du mode Tracer (bouton qui déplie deux champs, pastille
+  `traceur:noms-axes`). Disposition compacte (870 × 400) : modes sur deux colonnes et, en mode Tracer, la case f(x) reste EN TÊTE
+  (`order` CSS : les modes viennent juste après) ; téléphone en portrait (≤ 600 px) : l'onglet Courbes prend la disposition
+  d'empilement de l'onglet Stat (à côté des onglets, la colonne des réglages n'avait que ≈ 44 px).
+  **Transformer** (élément `Transformee` : `courbe`, `transformation` — pas `sorte`, champ des courbes —, `params` = curseurs du traceur
+  enrichi a, b / k, `animation`, `point` (abscisse choisie, absente = point caractéristique), `nom` (g, h… : `nomLibre`), `couleur` = celle
+  de l'originale) : notations du cours de 4e (« Une autre notation possible ») f(x − a) + b (translation de vecteur v(a ; b)), −f(x)
+  (symétrie d'axe Ox), f(−x) (symétrie d'axe Oy), k·f(x) (étirement / compression vertical), |f(x)| ; a, b de −5 à 5 (pas 0,5), k de −3 à
+  3 (pas 0,25), `LigneParametre` (▶ / ⏸, bornes). L'ORIGINALE passe en gris tiretée (`originalesGrisees`, dans `peindreCourbes` ; son nom
+  aussi, `EtiquettesCourbes` reçoit `elements`) ; la transformée prend sa couleur. Point caractéristique (`abscisseCaracteristique`) :
+  extremum visible le plus proche du centre (sommet), sinon x = 0 (inflexion de x³, début de √x), 1, −1 ; P se glisse le long de
+  l'originale (poignée, Ctrl+Z), « Point caractéristique » le remet. Flèche orange `#b65c1f` de P vers P′ (pointe pleine) ; symétrie :
+  axe souligné en tirets et marque d'angle droit où la flèche le traverse. Au tableau : « g(x) = f(x − 2) + 1 = (x − 2)² + 1 » en haut à
+  droite (`latexTransformee` : x remplacé dans l'arbre de la calculatrice, constante finale réunie avec b), P / P′ sous / au-dessus de
+  leur point, « v(2 ; 1) » à côté de la flèche, nom g près de la courbe.
+  **Réciproque** (élément `Reciproque` : `courbe`, `de` / `jusqua` = restriction TAPÉE, vide = bord de la vue, `params.a` = abscisse de M
+  animable, `couleur` sarcelle `#0f7c80`) : notations du cours de 6e (f⁻¹, bijective, restreindre). `analyserBijection` sur la partie
+  visible (abscisses ET ordonnées de la vue, puisque f⁻¹ les échange) : morceaux continus (coupés aux trous et aux sauts), chacun
+  strictement monotone, images deux à deux disjointes (1/x : oui ; tan x, x² : non) ; sinon « f n'est pas bijective sur [−16 ; 16] :
+  f change de sens de variation… » et des boutons « Restreindre à x ≤ 0 » / « x ≥ 0 » (entre les tournants ; un bord de la vue reste
+  vide). f⁻¹ = points (f(x) ; x) affinés à 5 px ; droite y = x en tirets ; partie gardée de f soulignée quand une restriction est tapée ;
+  M(a ; f(a)) et M′(f(a) ; a) reliés en pointillé, marque d'angle droit sur y = x ; curseur de M sur la plage où le point se voit
+  (`parametreM`) ; M se glisse (poignée). Axes d'échelles différentes : message + « Même échelle ».
+  **Par morceaux** (élément `ParMorceaux` : `nom`, `couleur`, `epaisseur`, `morceaux: { expr, cond }[]` TELS QUE TAPÉS, `continuite`
+  décochée d'office) : saisie libre « x² si x < 1 ; 2x − 1 sinon » DANS LA CASE f(x) du mode Tracer (`ressembleMorceaux` : « si » /
+  « sinon ») ou dans le panneau, + « Tableau morceau / condition » (une ligne par morceau, « + Ajouter un morceau », le tableau réécrit la
+  saisie) ; séparateurs « ; », retour à la ligne, « , » + espace devant un morceau qui a son « si » (« 0,5x » reste un nombre) ;
+  conditions x < 1, x ≤ 1 (≤, <=, =<), 1 ≤ x < 3, 3 > x, x = 0, x ≠ 0, π/2 et fractions lues par la calculatrice, « sinon » /
+  « autrement » en dernier ; illisible : message, saisie gardée. Domaine de chaque morceau = sa condition privée des précédentes (le
+  premier qui convient l'emporte, `reconstruire`). Tracé : chaque intervalle à part (jamais de trait vertical au raccord) ; points CREUX
+  (fond blanc) puis PLEINS (couleur) aux bornes finies — plein si la borne est comprise et le morceau défini, creux sinon (limite du
+  morceau, `limiteCote` : valeur, extrapolation, ±∞) ; un point isolé (x = 0) est plein. Continuité (`raccordsMorceaux`) aux raccords où
+  la fonction est définie des deux côtés : limites à gauche, à droite et valeur (exactes si `reconnaitre` les trouve) → « f est continue
+  en 1 », « f est discontinue en 2 » avec « lim(x→2⁻) f(x) = 7 ≠ 3 = lim(x→2⁺) f(x) », « lim f(x) = 1 ≠ f(0) = 2 », « f n'est pas définie
+  en 1 » ; dans le panneau toujours, au tableau (en haut à droite) si la case est cochée. Listée avec les courbes (crayon → mode Par
+  morceaux, ×) ; « Nouvelle fonction » ; plusieurs par page. Pas d'outils dessus (tangente, aire…) : ce ne sont pas des `Courbe`.
+  **Cercle et sinus** (élément `CercleSinus` : `fonction` sin | cos, `x` à l'arrêt, `fin` 2π (case « Deux tours » : 4π), `centre` −1,6,
+  `animation: { debut, depart }`) : notations du cours de 5e (radians). Le point tourne (2π en 8 s, `DUREE_TOUR`), s'arrête à la fin ;
+  ▶ repart de 0 ; curseur 0 → fin (posé sur un multiple de π/12 tout près), champ « x = » (« π/3 »), poignée sur le cercle. Dessin :
+  cercle et ses diamètres, arc parcouru (violet `#6a3d9a`) et chemin [0 ; x] de même longueur sur l'axe, angle orienté (spirale fléchée),
+  rayon, courbe qui SE DÉROULE de 0 à x (bleu `#1d52a8`), valeur en rouge sur le cercle et sous la courbe ; sin : pointillé horizontal
+  du point du cercle au point de la courbe ; cos : pied reporté sur le diamètre vertical par un quart de cercle pointillé, puis
+  l'horizontale. Graduations π/2, π, 3π/2, 2π… (`graduationsRadians`) ; « x = π/2 rad : sin x = 1 » en haut à droite. Vue cadrée axes de
+  MÊME échelle à droite du panneau (`vueCercleSinus`).
+  **Noms des axes** (élément `NomsAxes` : `x`, `y`, 40 caractères au plus ; vides = élément retiré) : écrits par le FOND
+  (`FondBlancTableau` prop `noms`, `.rp-nom-axe` : texte droit, liseré blanc) à la place de « x » / « y » ; `nomsAxesDe` lit le dernier
+  élément lisible ; une page sans eux : la même. **Commun** : toute animation est une donnée (`animationFonctions` relance la boucle de
+  `Tableau.tsx`) ; réglages = `noterModif` + `remplacer`, curseurs = `remplacer` seul ; × = `retirerEpingle` ; lecture tolérante
+  (`transformeeLisible`, `reciproqueLisible`, `parMorceauxLisible`, `cercleSinusLisible`, `nomsAxesDe`) ; `aDesElementsEnrichis` étendu.
+  **Ajouts du professeur au lot 3 (11/12/2026, `lib/projection/appelsFonctions.ts`)** : (A) **cacher une courbe sans la supprimer** —
+  bouton œil sur chaque courbe de la liste (`.traceur-oeil`, « Cacher f » / « Réafficher f », `Courbe.masquee`, absent = visible ; une
+  étape d'annuler, deux écrans) ; cachée : ni dessinée ni nommée (`courbeCachee` l'inclut), et `elementsAffiches` (appelée par
+  `peindreCourbes`, `EtiquettesTraceur`, `EtiquettesEquations`, `EtiquettesLieux`, `PoigneesTraceur`) écarte TOUT ce qui s'appuie sur elle
+  (`courbe`, `courbe2`, `f`, `g` d'un élément : tangente, aire, sécante, dérivée, rectangles, résolution, transformée, réciproque, lieu,
+  tableau de valeurs) — choix : l'outil d'une courbe cachée est caché avec elle (il réapparaît avec elle) ; la courbe reste grisée dans la
+  liste ; une fonction qui l'APPELLE reste tracée. (B) **fonction construite à partir d'autres** — dans la case f(x), le nom d'une
+  courbe-fonction de la page suivi de « ( » est un APPEL : « f(x)/g(x) », « f(x − 1) », « 2f(x) + g(x) », « −f(x) », « f(g(x)) »,
+  « f(x)² », « f′(x) » (dérivée numérique, Richardson ; f′ ou f' tapé). Les noms appelés sont GARDÉS dans l'élément (`Courbe.appels`,
+  posé au tracé / à la modification) : une ANCIENNE page (sans ce champ) se relit exactement comme avant (« a(x + 1) » avec un curseur
+  a, et même « f(x + 1) » avec un curseur f, restent des produits) ; les noms appelés ne sont pas des curseurs (`parametresAppels`).
+  Calcul (`resoudreAppels`) sur l'arbre de la calculatrice (produits ×, ÷, implicites lus à gauche d'abord : « f(x)/g(x) » =
+  f(x) ÷ g(x)) : chaque appel remplacé par l'expression de la fonction citée (x → argument, ses curseurs à leur valeur du moment —
+  animation comprise) puis compilé comme toute courbe ; avec f′, compilation par morceaux. Dépendance VIVANTE : registre des fonctions
+  de la page (`enregistrerFonctionsPage`, posé par le magasin à chaque changement, `peindreCourbes`, `EtiquettesTraceur`, le panneau,
+  l'export) ; `fonctionCourbe`, `polylignesCourbe`, `EtiquettesCourbes`, les poignées et les asymptotes (arbre développé) en tiennent compte
+  → tangente, aire, résolution… marchent sur h. Messages (jamais de blocage de frappe) : boucle « h utilise h : impossible. » / « f utilise
+  g, qui utilise f : impossible. » (`boucleAppels`, refus du tracé, saisie gardée) ; lettre de fonction (f, g, h, k, m…) suivie de « ( »
+  qui n'est pas une courbe : « m n'existe pas sur cette page : la lettre est lue comme un curseur (produit), comme avant » (lecture
+  d'avant gardée — « k(x − 2)² + 1 » avec un curseur k est courant) ; fonction citée retirée : « g n'existe plus sur cette page : h n'est
+  pas tracée. » sous h dans la liste et au tableau (Ctrl+Z la remet, h revient). Liste et aperçu : `latexAppels` (« \dfrac{f(x)}{g(x)} »).
+  Export : expression TELLE QUE TAPÉE, « (cachée) ». Limites : pas d'appel d'une fonction par morceaux ni d'une équation / paramétrée ;
+  asymptotes d'une fonction avec f′ non cherchées ; on ne cache pas une fonction par morceaux.
+  Vérifications : `purs-fonctions.test.ts` (37 tests), `purs-appels.test.ts` (14 tests : cachée et ses outils, lectures, ambiguïtés
+  a(x + 1) / k(x − 2)², calculs 1/e, composition, f′, curseurs, dépendance, boucles, fonction retirée, asymptote de 1/f, anciennes pages) et
+  `verif-traceur-fonctions.mjs` (129 vérifications, dsf 2 : modes et pastilles, chaque outil réglé et capturé, animations, P et M glissés + Ctrl+Z, morceaux tapés dans la case f(x) et le tableau, raccords pleins / creux, f cachée + Ctrl+Z, h = f/g suit f, f′, boucle, g retirée puis retracée, conservation, rechargement, PDF + PowerPoint relus, éléments abîmés, deux écrans, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d’avant relancées une par une : `verif-traceur-analyse` 77, `verif-traceur-stat` 96, `verif-traceur-curseurs` 92, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18 ; purs `statistique` 32, `analyse` 33, `curseurs` 8.
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans

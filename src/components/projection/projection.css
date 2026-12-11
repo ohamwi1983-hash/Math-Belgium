@@ -334,6 +334,8 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .rp-trait { stroke: #33434f; stroke-width: 2; }
 .rp-nombre { font: 500 14px var(--mono); fill: #5b6b77; }
 .rp-nom { font: italic 600 22px var(--serif); fill: #33434f; }
+/* Noms des axes tapés (lot 3 du traceur 2D, 11/12/2026) : texte droit, liseré blanc pour rester lisible sur le quadrillage. */
+.rp-nom-axe { font: 600 19px var(--sans); fill: #33434f; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 
 /* Résultat épinglé (calculatrice) */
 .projection-epingle {

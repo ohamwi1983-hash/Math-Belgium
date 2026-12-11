@@ -342,7 +342,8 @@ export function latexImage(v: number): string {
 }
 
 /** Tableau d'une page qui cache la courbe `id`. */
-export const courbeCachee = (elements: { genre?: string }[], id: string) => elements.some((e) => e.genre === 'valeurs' && (e as TableValeurs).courbe === id && (e as TableValeurs).cachee)
+export const courbeCachee = (elements: { genre?: string }[], id: string) =>
+  elements.some((e) => (e.genre === 'valeurs' && (e as TableValeurs).courbe === id && (e as TableValeurs).cachee) || (e.genre === 'courbe' && (e as { id?: string }).id === id && (e as { masquee?: unknown }).masquee === true))
 
 /** Vue conseillée pour un tableau de valeurs : les points (x ; f(x)) au-dessus du tableau posé en bas de la page. */
 export function vueValeurs(xs: number[], ys: number[]): VueRepere {

@@ -21,9 +21,11 @@ import { GardeProfesseur } from './GardeProfesseur'
 import { Pictogramme } from './Pictogrammes'
 import { clePageCourante, useProjection } from './useProjection'
 import type { Projection } from './useProjection'
-import { lireAnnotations, aDesAnnotations } from '../../lib/projection/annotations'
+import { lireAnnotations, aDesAnnotations, clePageBlanche } from '../../lib/projection/annotations'
 import type { DonneesAnnotations } from '../../lib/projection/annotations'
-import { useConservation, useMagasinAnnotations } from './magasinAnnotations'
+import { useConservation, useMagasinAnnotations, useVersionAnnotations } from './magasinAnnotations'
+import type { MagasinAnnotations } from './magasinAnnotations'
+import { nomsAxesDe } from '../../lib/projection/fonctionsOutils'
 import { BlocPublier, ChoixClasse, DialogueConflit, EtatCompteAnnotations, cibleDe, classeDepuisUrl, useClasseProjection, useCompteAnnotations, usePublication, useSortieCompte } from './AnnotationsClasse'
 import { DialogueQuitter, PaletteExport, useExportAnnote, useResume } from './ExportAnnote'
 import { DialogueFinProjection, useMatiereProjection } from './MatiereFinProjection'
@@ -496,10 +498,13 @@ function Conflit({ ann }: { ann: ReturnType<typeof useAnnotationsProjection> }) 
 }
 
 /** Fond de l'écran blanc : celui de la page blanche affichée (échelle du repère comprise). */
-function FondPage({ projection }: { projection: Projection }) {
+function FondPage({ projection, annotations }: { projection: Projection; annotations: MagasinAnnotations }) {
   const p = projection.pageBlanche()
+  // Noms des axes (lot 3 du traceur 2D, 11/12/2026) : un élément de la page, lu ici (le fond les écrit au bout des axes).
+  useVersionAnnotations(annotations)
   if (!projection.etat.blanc) return null
-  return <FondBlancTableau fond={p?.fond ?? projection.etat.fond} ex={p?.ex} ey={p?.ey} vue={p?.vue} carreau={p?.carreau} />
+  const noms = p ? nomsAxesDe(annotations.pages.get(clePageBlanche(p.id))) : null
+  return <FondBlancTableau fond={p?.fond ?? projection.etat.fond} ex={p?.ex} ey={p?.ey} vue={p?.vue} carreau={p?.carreau} noms={noms} />
 }
 
 /** Générateur projeté ouvert : → / Espace / clic ne changent pas de diapo (on quitterait l'exercice par mégarde). */
@@ -650,7 +655,7 @@ function VueDiapos({
         {(echelle) => (
           <>
             {d && <Diapo key={d.cle} diapo={d} chapter={chapter} pas={etat.pas} mode="direct" debut={etat.debut} atelier={{ plein: atelierPlein.plein, basculerPlein: atelierPlein.basculer }} />}
-            <FondPage projection={projection} />
+            <FondPage projection={projection} annotations={ann.annotations} />
             <SceneGenerateur exo={exo} chapter={chapter} dessin={enDessin(outils)} fermer={exo.actions.fermer} interaction={interactionGenerateur} />
             <Annotations projection={projection} magasin={magasin} annotations={ann.annotations} page={ann.page} blanche={ann.blanche} outils={outils} echelle={echelle} role={role} surEcrire={surEcrire} setOutils={setOutils} />
           </>
@@ -960,7 +965,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
               {(echelle) => (
                 <>
                   {d && (d.type === 'atelier' ? <DiapoAtelierProf diapo={d} chapter={chapter} /> : <Diapo key={d.cle} diapo={d} chapter={chapter} pas={etat.pas} mode="direct" debut={etat.debut} />)}
-                  <FondPage projection={projection} />
+                  <FondPage projection={projection} annotations={ann.annotations} />
                   <CadreGenerateurAilleurs exo={exo} titre={titreGenerateur} />
                   <Annotations projection={projection} magasin={magasin} annotations={ann.annotations} page={ann.page} blanche={ann.blanche} outils={outils} echelle={echelle} role="prof" surEcrire={surEcrire} setOutils={setOutils} />
                 </>
