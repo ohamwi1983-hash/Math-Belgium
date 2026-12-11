@@ -6,7 +6,10 @@ import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import {
+  aideAjout2V,
   aideAjoutLoi,
+  SORTES_CADRE,
+  sorteCadreSuivante,
   aideAjoutStat,
   angleTriangleSuivant,
   AVEC_COLONNE,
@@ -59,7 +62,7 @@ import {
   texteCase,
   texteNombre,
 } from '../../lib/projection/gabarits'
-import type { CaseGabarit, Disposition, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
+import type { CaseGabarit, Disposition, EquationCercle, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
 import { abonnerCopie, lireCopie, placerMorceau } from '../../lib/projection/morceaux'
 import { instantaneDepuis, preparerHtml } from '../../lib/projection/instantane'
@@ -204,6 +207,7 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
           c.inerte ? 'inerte' : '',
           c.calcule ? 'calcule' : '',
           !exporter && active === c.id ? 'active' : '',
+          c.gauche ? 'gauche' : '',
         ]
           .filter(Boolean)
           .join(' ')
@@ -348,7 +352,8 @@ const TOUCHES_MATHS: Touche[] = [
 ]
 /** Rangée ajoutée au petit clavier selon le gabarit (null = trois rangées). */
 export type RangeeClavier = 'variations' | 'maths' | null
-export const rangeeClavier = (t: TypeGabarit | undefined): RangeeClavier => (t === 'variations' ? 'variations' : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' ? 'maths' : null)
+export const rangeeClavier = (t: TypeGabarit | undefined): RangeeClavier =>
+  t === 'variations' ? 'variations' : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' || t === 'deuxVariables' || t === 'composition' || t === 'solutions' || t === 'cadre' ? 'maths' : null
 
 /** Clavier du tableau de variations : quatre rangées seulement (il tient encore sous un tableau, même en 870 × 400) —
  * « P.I. » et un « OK » d'une seule case au bout de la troisième rangée, les dix symboles dans la quatrième. */
@@ -739,6 +744,51 @@ function EditeurAxe({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: Gab
   )
 }
 
+/** Histogramme / bâtons (lot 2) : axe vertical de 0 à …, pas … ; saisie gardée, message clair. */
+function EditeurAxeHisto({ g, modifier, pos, cible }: { g: Gabarit; modifier: (g: Gabarit) => void; pos: P; cible: number }) {
+  const [textes, setTextes] = useState({ max: texteNombre(g.r.maxHisto), pas: texteNombre(g.r.pasHisto) })
+  const [erreur, setErreur] = useState<string | null>(null)
+  const appliquer = () => {
+    const max = lireNombre(textes.max)
+    const pas = lireNombre(textes.pas)
+    if (max === null || pas === null) return setErreur('Écrivez deux nombres.')
+    if (max <= 0 || pas <= 0) return setErreur('Le haut de l’axe et le pas doivent être positifs.')
+    if (max / pas > 40) return setErreur('Au plus 40 graduations : prenez un pas plus grand.')
+    if (max / pas < 1) return setErreur('Le pas doit être plus petit que le haut de l’axe.')
+    setErreur(null)
+    if (max === g.r.maxHisto && pas === g.r.pasHisto) return
+    modifier({ ...g, r: reglagesComplets({ ...g.r, maxHisto: max, pasHisto: pas }) })
+    const actuels = lireReglages()
+    retenirReglages(actuels.type, { ...actuels.r, maxHisto: max, pasHisto: pas })
+  }
+  return (
+    <div
+      className="droite-editeur projection-interactif"
+      data-objet=""
+      role="group"
+      aria-label="Axe vertical de l’histogramme"
+      style={{ left: pos[0], top: pos[1], ['--cible' as string]: `${cible}px` }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="droite-rangee">
+        <span className="droite-titre">Axe vertical de 0 à</span>
+        <ChampLibre valeur={textes.max} changer={(v) => setTextes((t) => ({ ...t, max: v }))} nom="Haut de l’axe vertical" valider={appliquer} />
+        <span className="droite-titre">pas</span>
+        <ChampLibre valeur={textes.pas} changer={(v) => setTextes((t) => ({ ...t, pas: v }))} nom="Pas des graduations de l’axe vertical" valider={appliquer} />
+        <button type="button" className="droite-bouton" onClick={appliquer}>
+          Appliquer
+        </button>
+      </div>
+      {erreur && (
+        <p className="droite-erreur" role="alert">
+          {erreur}
+        </p>
+      )}
+    </div>
+  )
+}
+
 /** Petit trait d'exemple d'une ligne trigonométrique (même couleur, même trait que sur le cercle). */
 function TraitTrigo({ k }: { k: Trigo }) {
   return (
@@ -752,7 +802,7 @@ function TraitTrigo({ k }: { k: Trigo }) {
  * Cercle trigonométrique : panneau à côté du cercle sélectionné — angle tapé (degrés ; radians seulement en 5e / 6e),
  * graduations, quatre lignes (cosinus, sinus, tangente, cotangente : couleur ET trait), angle associé, valeurs exactes.
  */
-function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g: Gabarit; modifier: (g: Gabarit) => void; engager: () => void; pos: P; cible: number; radiansPermis: boolean }) {
+function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis, solutions = false }: { g: Gabarit; modifier: (g: Gabarit) => void; engager: () => void; pos: P; cible: number; radiansPermis: boolean; solutions?: boolean }) {
   const unite = g.unite ?? 'deg'
   const voir = voirCercle(g)
   const texte = g.angle ?? ''
@@ -790,15 +840,39 @@ function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g:
       className="droite-editeur cercle-editeur projection-interactif"
       data-objet=""
       role="group"
-      aria-label="Cercle trigonométrique"
+      aria-label={solutions ? 'Solutions sur le cercle' : 'Cercle trigonométrique'}
       style={{ left: pos[0], top: pos[1], width: 9 * cible, ['--cible' as string]: `${cible}px` }}
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
-      <span className="droite-titre">Cercle trigonométrique</span>
+      <span className="droite-titre">{solutions ? 'Solutions sur le cercle' : 'Cercle trigonométrique'}</span>
+      {solutions && (
+        <div className="droite-rangee" role="group" aria-label="Équation">
+          <span className="cercle-libelle">Équation</span>
+          <span className="droite-choix">
+            {(['sin', 'cos', 'tan'] as EquationCercle[]).map((v) => (
+              <button
+                key={v}
+                type="button"
+                className="droite-bouton"
+                aria-pressed={g.r.equationCercle === v}
+                aria-label={`${v} x = ${v} α`}
+                onClick={() => {
+                  if (g.r.equationCercle === v) return
+                  maj({ ...g, r: reglagesComplets({ ...g.r, equationCercle: v }) })
+                  const actuels = lireReglages()
+                  retenirReglages(actuels.type, { ...actuels.r, equationCercle: v })
+                }}
+              >
+                {v} x = {v} α
+              </button>
+            ))}
+          </span>
+        </div>
+      )}
       <div className="droite-rangee">
-        <span className="cercle-libelle">Angle</span>
-        <ChampLibre large valeur={texte} changer={(v) => modifier({ ...g, angle: v })} nom={unite === 'deg' ? 'Angle en degrés' : 'Angle en radians (π s’écrit pi)'} valider={engager} />
+        <span className="cercle-libelle">{solutions ? 'Angle α' : 'Angle'}</span>
+        <ChampLibre large valeur={texte} changer={(v) => modifier({ ...g, angle: v })} nom={solutions ? (unite === 'deg' ? 'Angle α en degrés' : 'Angle α en radians (π s’écrit pi)') : unite === 'deg' ? 'Angle en degrés' : 'Angle en radians (π s’écrit pi)'} valider={engager} />
         {radiansPermis && (
           <span className="droite-choix" role="group" aria-label="Unité">
             {(
@@ -848,19 +922,25 @@ function EditeurCercle({ g, modifier, engager, pos, cible, radiansPermis }: { g:
           </button>
         ))}
       </div>
-      <div className="cercle-lignes" role="group" aria-label="Lignes trigonométriques">
-        {(['cos', 'sin', 'tan', 'cot'] as Trigo[]).map((k) =>
-          coche(
-            k,
-            <>
-              <TraitTrigo k={k} />
-              {NOMS_TRIGO[k]}
-            </>,
-          ),
-        )}
-      </div>
-      {coche('associe', <>Angle associé (symétrique)</>)}
-      {coche('exactes', <>Valeurs exactes dans les cases</>)}
+      {solutions ? (
+        <p className="gabarit-aide">Le point α se glisse aussi. Le second point est placé (π − α, −α ou α + π) ; les solutions restent à écrire.</p>
+      ) : (
+        <>
+          <div className="cercle-lignes" role="group" aria-label="Lignes trigonométriques">
+            {(['cos', 'sin', 'tan', 'cot'] as Trigo[]).map((k) =>
+              coche(
+                k,
+                <>
+                  <TraitTrigo k={k} />
+                  {NOMS_TRIGO[k]}
+                </>,
+              ),
+            )}
+          </div>
+          {coche('associe', <>Angle associé (symétrique)</>)}
+          {coche('exactes', <>Valeurs exactes dans les cases</>)}
+        </>
+      )}
     </div>
   )
 }
@@ -966,6 +1046,8 @@ export function CalqueObjets({
   // Tableau à double entrée : menu « Totaux » ; boîte à moustaches : éditeur de l'axe (sous la boîte).
   const [menuTotaux, setMenuTotaux] = useState(false)
   const [editeurAxe, setEditeurAxe] = useState(false)
+  // Histogramme (lot 2) : éditeur de l'axe vertical (sous le graphique).
+  const [editeurHisto, setEditeurHisto] = useState(false)
   // Plan de Gauss : éditeur « Placer le point » (ouvert d'office tant que le point n'est pas placé).
   const [editeurGauss, setEditeurGauss] = useState(false)
   // Radians : seulement pour un chapitre de 5e / 6e (jamais en 4e).
@@ -996,6 +1078,7 @@ export function CalqueObjets({
       setDecalage([0, 0])
       setMenuTotaux(false)
       setEditeurAxe(false)
+      setEditeurHisto(false)
       const el = lire(id)
       setEditeurGauss(!!el && el.genre === 'gabarit' && el.type === 'gauss' && !(el.zRe ?? '').trim() && !(el.zIm ?? '').trim())
       avant.current = el ? (JSON.parse(JSON.stringify(el)) as ElementAnnotation) : null
@@ -1064,7 +1147,7 @@ export function CalqueObjets({
     const idCase = (e.target as Element).closest?.('[data-case]')?.getAttribute('data-case') ?? null
     const idPoignee = (e.target as Element).closest?.('[data-poignee]')?.getAttribute('data-poignee') ?? null
     // Cercle trigonométrique : glisser le point M sur le cercle (accroché aux graduations).
-    if (o.genre === 'gabarit' && o.type === 'cercle' && idPoignee) {
+    if (o.genre === 'gabarit' && (o.type === 'cercle' || o.type === 'solutions') && idPoignee) {
       if (sel !== o.id) choisir(o.id)
       else engager()
       setCaseActive(null)
@@ -1392,7 +1475,7 @@ export function CalqueObjets({
               </button>
             </>
           )}
-          {g && (g.type === 'statistique' || g.type === 'loi') && (
+          {g && (g.type === 'statistique' || g.type === 'loi' || g.type === 'deuxVariables') && (
             <button
               type="button"
               className="objet-bouton objet-tourner"
@@ -1456,6 +1539,67 @@ export function CalqueObjets({
               Ligne en évidence : {g.r.evidencePascal < 0 ? 'aucune' : `n = ${g.r.evidencePascal}`}
             </button>
           )}
+          {g && g.type === 'histogramme' && (
+            <>
+              <button type="button" className="objet-bouton" title="Bâtons séparés (valeurs) ou barres collées (classes) : les effectifs tapés restent" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, modeHisto: g.r.modeHisto === 'batons' ? 'histogramme' : 'batons' }) })}>
+                Forme : {g.r.modeHisto === 'batons' ? 'bâtons' : 'histogramme'}
+              </button>
+              {g.r.modeHisto === 'histogramme' && (
+                <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.cumulHisto} title="Seule exception au « rien n’est calculé » : effectifs cumulés en gris et leur polygone, dès que tous les effectifs sont tapés" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, cumulHisto: !g.r.cumulHisto }) })}>
+                  Polygone cumulé
+                </button>
+              )}
+              <button
+                type="button"
+                className="objet-bouton"
+                aria-expanded={editeurHisto}
+                onClick={() => {
+                  setCaseActive(null)
+                  setEditeurHisto((x) => !x)
+                }}
+              >
+                Axe : jusqu’à {texteNombre(g.r.maxHisto)}
+              </button>
+            </>
+          )}
+          {g && g.type === 'dichotomie' && (
+            <>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.fonctionDicho} title="Ligne « f(x) = … sur … » au-dessus du tableau" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, fonctionDicho: !g.r.fonctionDicho }) })}>
+                Ligne f(x)
+              </button>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.longueurDicho} title="Colonne de la longueur de l’intervalle (précision)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, longueurDicho: !g.r.longueurDicho }) })}>
+                Colonne b − a
+              </button>
+            </>
+          )}
+          {g && g.type === 'composition' && (
+            <>
+              <button type="button" className="objet-bouton" title="Changer l’ordre des machines (les cases tapées restent à leur place)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, ordreCompo: g.r.ordreCompo === 'fg' ? 'gf' : 'fg' }) })}>
+                Ordre : {g.r.ordreCompo === 'fg' ? (g.r.troisCompo ? 'f∘g∘h' : 'f∘g') : g.r.troisCompo ? 'h∘g∘f' : 'g∘f'}
+              </button>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.troisCompo} title="Une troisième machine" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, troisCompo: !g.r.troisCompo }) })}>
+                Trois machines
+              </button>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.domainesCompo} title="Cases des domaines" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, domainesCompo: !g.r.domainesCompo }) })}>
+                Domaines
+              </button>
+            </>
+          )}
+          {g && g.type === 'multiplicatif' && (
+            <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.libellesMulti} title="Libellé de chaque étape au-dessus de sa case" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, libellesMulti: !g.r.libellesMulti }) })}>
+              Libellés des étapes
+            </button>
+          )}
+          {g && g.type === 'cadre' && (
+            <>
+              <button type="button" className="objet-bouton" title="Changer la sorte du cadre (le texte tapé reste)" onClick={() => changer(sorteCadreSuivante(g)!)}>
+                Cadre : {SORTES_CADRE.find((x) => x.v === g.r.sorteCadre)?.nom}
+              </button>
+              <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.titreCadre} title="Case du titre, à côté du mot « Définition »…" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, titreCadre: !g.r.titreCadre }) })}>
+                Titre
+              </button>
+            </>
+          )}
           {g && g.type === 'libre' && (
             <>
               <button type="button" className="objet-bouton objet-choix" aria-pressed={g.r.enteteLigneLibre} title="Première ligne d’en-tête (fond léger)" onClick={() => changer({ ...(o as Gabarit), r: reglagesComplets({ ...g.r, enteteLigneLibre: !g.r.enteteLigneLibre }) })}>
@@ -1470,7 +1614,23 @@ export function CalqueObjets({
             <button
               type="button"
               className="objet-bouton"
-              title={g.type === 'statistique' ? aideAjoutStat(g, 'colonne') : g.type === 'loi' ? aideAjoutLoi(g, 'colonne') : g.type === 'horner' ? 'Un degré de plus (une colonne de coefficients)' : undefined}
+              title={
+                g.type === 'statistique'
+                  ? aideAjoutStat(g, 'colonne')
+                  : g.type === 'loi'
+                    ? aideAjoutLoi(g, 'colonne')
+                    : g.type === 'deuxVariables'
+                      ? aideAjout2V(g, 'colonne')
+                      : g.type === 'horner'
+                        ? 'Un degré de plus (une colonne de coefficients)'
+                        : g.type === 'histogramme'
+                          ? g.r.modeHisto === 'batons'
+                            ? 'Une valeur de plus'
+                            : 'Une classe de plus'
+                          : g.type === 'multiplicatif'
+                            ? 'Une case de plus'
+                            : undefined
+              }
               disabled={!peutAjouterColonne(g)}
               onClick={() => {
                 const n = ajouterColonne(g)
@@ -1487,7 +1647,7 @@ export function CalqueObjets({
             <button
               type="button"
               className="objet-bouton"
-              title={g.type === 'statistique' ? aideAjoutStat(g, 'ligne') : g.type === 'loi' ? aideAjoutLoi(g, 'ligne') : undefined}
+              title={g.type === 'statistique' ? aideAjoutStat(g, 'ligne') : g.type === 'loi' ? aideAjoutLoi(g, 'ligne') : g.type === 'deuxVariables' ? aideAjout2V(g, 'ligne') : g.type === 'dichotomie' ? 'Une étape de plus' : g.type === 'cadre' ? 'Une ligne de texte de plus' : undefined}
               disabled={!peutAjouterLigne(g)}
               onClick={() => {
                 const n = ajouterLigne(g)
@@ -1600,6 +1760,21 @@ export function CalqueObjets({
         {g && g.type === 'moustaches' && editeurAxe && (
           <EditeurAxe key={o.id} g={o as Gabarit} modifier={changer} cible={cible} pos={[borne(sx, 4, 700), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 2 * cible - 40))]} />
         )}
+        {g && g.type === 'histogramme' && editeurHisto && (
+          <EditeurAxeHisto key={o.id} g={o as Gabarit} modifier={changer} cible={cible} pos={[borne(sx, 4, 700), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 2 * cible - 40))]} />
+        )}
+        {g && g.type === 'solutions' && (
+          <EditeurCercle
+            key={o.id}
+            g={o as Gabarit}
+            modifier={(n) => modifier(n)}
+            engager={engager}
+            cible={cible}
+            solutions
+            radiansPermis={radiansPermis || (o as Gabarit).unite === 'rad'}
+            pos={sx + w * kz + 24 + 9 * cible <= 1276 ? [sx + w * kz + 24, borne(sy, haut, Math.max(haut, bas - 6.5 * cible))] : sx - 24 - 9 * cible >= 4 ? [sx - 24 - 9 * cible, borne(sy, haut, Math.max(haut, bas - 6.5 * cible))] : [borne(sx, 4, 1276 - 9 * cible), borne(sy + h * kz + marge + 10, 4, Math.max(4, bas - 6.5 * cible))]}
+          />
+        )}
         {g && g.type === 'cercle' && (
           <EditeurCercle
             key={o.id}
@@ -1618,7 +1793,7 @@ export function CalqueObjets({
 }
 
 /** Disposition d'un tableau qui se tourne (statistique, loi de X). */
-const orientation = (g: Gabarit): OrientationStat => (g.type === 'loi' ? g.r.orientationLoi : g.r.orientationStat)
+const orientation = (g: Gabarit): OrientationStat => (g.type === 'loi' ? g.r.orientationLoi : g.type === 'deuxVariables' ? g.r.orientation2V : g.r.orientationStat)
 /** Nom d'un sommet du triangle tel qu'il est tapé (« B » par défaut). */
 const nomLisibleCase = (g: Gabarit, id: string) => {
   const t = texteCase(g, { id, defaut: id }).trim()
@@ -1761,6 +1936,72 @@ function MiniGabarit({ type }: { type: TypeGabarit }) {
       <>
         <rect x="6" y="7" width="54" height="28" />
         <path d="M24 7v28M42 7v28M6 16.3h54M6 25.6h54" />
+      </>
+    ),
+    histogramme: (
+      <>
+        <path d="M8 4 V34 H62" />
+        <rect x="14" y="20" width="10" height="14" stroke="#1d52a8" />
+        <rect x="24" y="10" width="10" height="24" stroke="#1d52a8" />
+        <rect x="34" y="16" width="10" height="18" stroke="#1d52a8" />
+        <rect x="44" y="26" width="10" height="8" stroke="#1d52a8" />
+        <path d="M8 38h54" strokeDasharray="2 2" />
+      </>
+    ),
+    deuxVariables: (
+      <>
+        <rect x="10" y="4" width="46" height="34" />
+        <line x1="10" y1="11" x2="56" y2="11" />
+        <line x1="10" y1="31" x2="56" y2="31" />
+        <line x1="21.5" y1="4" x2="21.5" y2="38" />
+        <line x1="33" y1="4" x2="33" y2="38" />
+        <line x1="44.5" y1="4" x2="44.5" y2="38" />
+      </>
+    ),
+    dichotomie: (
+      <>
+        <rect x="4" y="6" width="58" height="30" />
+        <line x1="4" y1="13" x2="62" y2="13" />
+        <line x1="4" y1="20.5" x2="62" y2="20.5" />
+        <line x1="4" y1="28" x2="62" y2="28" />
+        <line x1="12" y1="6" x2="12" y2="36" />
+        <line x1="22" y1="6" x2="22" y2="36" />
+        <line x1="32" y1="6" x2="32" y2="36" />
+        <line x1="44" y1="6" x2="44" y2="36" />
+      </>
+    ),
+    composition: (
+      <>
+        <path d="M3 21 h7 M24 21 h8 M46 21 h8" />
+        <rect x="11" y="13" width="12" height="16" />
+        <rect x="33" y="13" width="12" height="16" stroke="#b65c1f" />
+        <path d="M17 34 Q 28 41 39 34" strokeDasharray="2 2" stroke="#b65c1f" />
+      </>
+    ),
+    solutions: (
+      <>
+        <circle cx="30" cy="21" r="13" />
+        <path d="M12 21 H48 M30 4 V38" />
+        <path d="M30 21 L41 14 M30 21 L19 14" stroke="#1d52a8" />
+        <path d="M15 14 H45" strokeDasharray="2 2" stroke="#b65c1f" />
+        <path d="M50 12h12M50 22h12M50 32h8" />
+      </>
+    ),
+    multiplicatif: (
+      <>
+        <path d="M6 22h12M27 22h12M48 22h12" />
+        <path d="M21 15l4 4m0-4l-4 4M42 15l4 4m0-4l-4 4" />
+        <rect x="7" y="27" width="10" height="9" strokeDasharray="2 2" />
+        <rect x="28" y="27" width="10" height="9" strokeDasharray="2 2" />
+        <rect x="49" y="27" width="10" height="9" strokeDasharray="2 2" />
+      </>
+    ),
+    cadre: (
+      <>
+        <rect x="5" y="5" width="56" height="32" stroke="#2f7a4f" />
+        <path d="M7 6 V36" stroke="#2f7a4f" strokeWidth="3" />
+        <path d="M12 12h14" stroke="#2f7a4f" strokeWidth="2.4" />
+        <path d="M12 20h44M12 27h44M12 33h30" />
       </>
     ),
   }[type]
@@ -2002,6 +2243,116 @@ function ReglagesType({ type, r, changer }: { type: TypeGabarit; r: ReglagesGaba
           <Interrupteur nom="Première colonne d’en-tête" actif={r.enteteColonneLibre} changer={(v) => changer({ enteteColonneLibre: v })} />
         </>
       )
+    case 'histogramme': {
+      // Haut de l'axe : parmi des valeurs rondes, au plus 40 graduations avec le pas choisi.
+      return (
+        <>
+          <Segments
+            nom="Forme"
+            valeur={r.modeHisto}
+            choix={[
+              { v: 'histogramme', nom: 'Histogramme', aide: 'Histogramme : classes, barres collées' },
+              { v: 'batons', nom: 'Bâtons', aide: 'Diagramme en bâtons : valeurs, bâtons séparés' },
+            ]}
+            changer={(v) => changer({ modeHisto: v })}
+          />
+          <Pas nom={r.modeHisto === 'batons' ? 'Valeurs' : 'Classes'} valeur={r.colonnesHisto} min={2} max={10} changer={(v) => changer({ colonnesHisto: v })} />
+          <Pas nom="Axe vertical jusqu’à" valeur={Math.round(r.maxHisto / r.pasHisto)} min={1} max={40} changer={(i) => changer({ maxHisto: Math.round(i * r.pasHisto * 1e9) / 1e9 })} texte={texteNombre(r.maxHisto)} />
+          {r.modeHisto === 'histogramme' && <Interrupteur nom="Polygone des effectifs cumulés (calculé)" actif={r.cumulHisto} changer={(v) => changer({ cumulHisto: v })} />}
+          <p className="gabarit-aide">Les barres se dessinent depuis les effectifs tapés dans le tableau. Pas de l’axe : réglable ensuite.</p>
+        </>
+      )
+    }
+    case 'deuxVariables':
+      return (
+        <>
+          <Segments
+            nom="Disposition"
+            valeur={r.orientation2V}
+            choix={(['vertical', 'horizontal'] as OrientationStat[]).map((v) => ({ v, nom: NOMS_ORIENTATION_STAT[v].nom, aide: `${NOMS_ORIENTATION_STAT[v].nom} : ${v === 'vertical' ? 'une ligne par point' : 'une colonne par point'}` }))}
+            changer={(v) => changer({ orientation2V: v })}
+          />
+          <Pas nom="Points (xᵢ ; yᵢ)" valeur={r.points2V} min={2} max={12} changer={(v) => changer({ points2V: v })} />
+          <div className="gabarit-lignes" role="group" aria-label="Colonnes du tableau">
+            {(
+              [
+                ['xy2V', 'xᵢ · yᵢ'],
+                ['x22V', 'xᵢ²'],
+                ['y22V', 'yᵢ²'],
+                ['somme2V', r.orientation2V === 'vertical' ? 'Ligne Σ' : 'Colonne Σ'],
+              ] as const
+            ).map(([k, nom]) => (
+              <label key={k} className="gabarit-coche">
+                <input type="checkbox" checked={r[k]} onChange={(e) => changer({ [k]: e.target.checked })} />
+                {nom}
+              </label>
+            ))}
+          </div>
+        </>
+      )
+    case 'dichotomie':
+      return (
+        <>
+          <Pas nom="Étapes" valeur={r.etapesDicho} min={1} max={12} changer={(v) => changer({ etapesDicho: v })} />
+          <Interrupteur nom="Ligne « f(x) = … sur … »" actif={r.fonctionDicho} changer={(v) => changer({ fonctionDicho: v })} />
+          <Interrupteur nom="Colonne b − a (précision)" actif={r.longueurDicho} changer={(v) => changer({ longueurDicho: v })} />
+          <p className="gabarit-aide">Colonnes a, b, m, f(m), signe, nouvel intervalle ; en-têtes renommables. Rien n’est calculé.</p>
+        </>
+      )
+    case 'composition':
+      return (
+        <>
+          <Segments
+            nom="Ordre"
+            valeur={r.ordreCompo}
+            choix={[
+              { v: 'fg', nom: r.troisCompo ? 'f∘g∘h' : 'f∘g' },
+              { v: 'gf', nom: r.troisCompo ? 'h∘g∘f' : 'g∘f' },
+            ]}
+            changer={(v) => changer({ ordreCompo: v })}
+          />
+          <Interrupteur nom="Trois machines" actif={r.troisCompo} changer={(v) => changer({ troisCompo: v })} />
+          <Interrupteur nom="Cases des domaines" actif={r.domainesCompo} changer={(v) => changer({ domainesCompo: v })} />
+          <p className="gabarit-aide">Noms des machines à toucher pour les changer. Rien n’est calculé.</p>
+        </>
+      )
+    case 'solutions':
+      return (
+        <>
+          <Segments
+            nom="Équation"
+            valeur={r.equationCercle}
+            choix={(['sin', 'cos', 'tan'] as EquationCercle[]).map((v) => ({ v, nom: `${v} x = ${v} α` }))}
+            changer={(v) => changer({ equationCercle: v })}
+          />
+          <p className="gabarit-aide">Angle α tapé ou glissé ; le second point (π − α, −α ou α + π) est placé. Les solutions restent à écrire.</p>
+        </>
+      )
+    case 'multiplicatif':
+      return (
+        <>
+          <Pas nom="Cases" valeur={r.casesMulti} min={2} max={8} changer={(v) => changer({ casesMulti: v })} />
+          <Interrupteur nom="Libellé de chaque étape au-dessus" actif={r.libellesMulti} changer={(v) => changer({ libellesMulti: v })} />
+          <p className="gabarit-aide">Sous chaque case, son nombre de choix ; puis le produit. Rien n’est calculé.</p>
+        </>
+      )
+    case 'cadre':
+      return (
+        <>
+          <div className="gabarit-segments gabarit-segments--cadre" role="radiogroup" aria-label="Sorte de cadre">
+            <span>Cadre</span>
+            <span className="gabarit-segments-ctl">
+              {SORTES_CADRE.map((c) => (
+                <button key={c.v} type="button" role="radio" aria-checked={r.sorteCadre === c.v} style={{ ['--teinte' as string]: c.trait }} onClick={() => changer({ sorteCadre: c.v })}>
+                  {c.nom}
+                </button>
+              ))}
+            </span>
+          </div>
+          <Pas nom="Lignes de texte" valeur={r.lignesCadre} min={1} max={10} changer={(v) => changer({ lignesCadre: v })} />
+          <Interrupteur nom="Case du titre" actif={r.titreCadre} changer={(v) => changer({ titreCadre: v })} />
+        </>
+      )
   }
 }
 
@@ -2127,7 +2478,7 @@ export function BoutonsGabaritColler({ projection, annotations, page, outils, se
         aria-haspopup="dialog"
         aria-expanded={!!outils.menuGabarit}
         aria-controls={idMenu}
-        title="Poser un gabarit : tableaux de signes, de variations, de valeurs, grille de Horner, tableau statistique, boîte à moustaches, double entrée, loi de X, arbre, Venn, triangle de Pascal, droite graduée, triangle, cercle trigonométrique, plan de Gauss, tableau libre"
+        title="Poser un gabarit : tableaux de signes, de variations, de valeurs, grille de Horner, composition, dichotomie, tableau statistique, histogramme, deux variables, boîte à moustaches, double entrée, loi de X, arbre, Venn, triangle de Pascal, principe multiplicatif, droite graduée, triangle, cercle trigonométrique, solutions sur le cercle, plan de Gauss, tableau libre, cadres du cours"
         onClick={() => setOutils((o) => ({ ...o, menuGabarit: !o.menuGabarit, menuFond: false, traceur: false, palette: false, nuancier: false }))}
       >
         <PictoBlanc nom="gabarit" /> Gabarit

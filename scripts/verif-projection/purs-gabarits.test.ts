@@ -39,6 +39,14 @@ import {
   placerGauss,
   pointGauss,
   typeConnu,
+  angleSolution,
+  aideAjout2V,
+  cumulsHisto,
+  lignes2V,
+  lireHisto,
+  nomsMachines,
+  sorteCadreSuivante,
+  SORTES_CADRE,
 } from '../../src/lib/projection/gabarits'
 import type { Gabarit } from '../../src/lib/projection/gabarits'
 import { carreauDe, valider } from '../../src/lib/projection/annotations'
@@ -51,8 +59,8 @@ function test(nom: string, f: () => void) {
 const LIGNES_TOUTES = (g: Gabarit) => Object.values(g.r.lignesStat).every(Boolean)
 const avec = (g: Gabarit, cases: Record<string, string>, p: Partial<Gabarit> = {}): Gabarit => ({ ...g, ...p, cases: { ...g.cases, ...cases } })
 
-test('types : les dix gabarits d’avant d’abord, les six du lot 1 ensuite ; menu en groupes (chaque type une seule fois)', () => {
-  assert.deepEqual(TYPES_GABARITS, ['signes', 'variations', 'arbre', 'venn', 'droite', 'statistique', 'valeurs', 'moustaches', 'doubleEntree', 'cercle', 'horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre'])
+test('types : les dix gabarits d’avant d’abord, les six du lot 1, puis les sept du lot 2 ; menu en groupes (chaque type une seule fois)', () => {
+  assert.deepEqual(TYPES_GABARITS, ['signes', 'variations', 'arbre', 'venn', 'droite', 'statistique', 'valeurs', 'moustaches', 'doubleEntree', 'cercle', 'horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre', 'histogramme', 'deuxVariables', 'dichotomie', 'composition', 'solutions', 'multiplicatif', 'cadre'])
   const dansMenu = GROUPES_MENU.flatMap((g) => g.types)
   assert.deepEqual([...dansMenu].sort(), [...TYPES_GABARITS].sort())
   assert.equal(new Set(dansMenu).size, dansMenu.length)
@@ -504,9 +512,9 @@ test('lot 1 — réglages : absents (ancienne séance) ou abîmés → valeurs p
 })
 test('lot 1 — lecture tolérante : un type inconnu est ignoré (rien à dessiner, jamais d’erreur)', () => {
   assert.equal(typeConnu('horner'), true)
-  assert.equal(typeConnu('histogramme'), false)
+  assert.equal(typeConnu('histogrammes'), false)
   assert.equal(typeConnu(undefined), false)
-  const d = disposer({ ...nouveauGabarit('libre', REGLAGES_DEFAUT, 'x'), type: 'histogramme' as never })
+  const d = disposer({ ...nouveauGabarit('libre', REGLAGES_DEFAUT, 'x'), type: 'histogrammes' as never })
   assert.deepEqual([d.formes.length, d.cases.length], [0, 0])
 })
 
@@ -739,4 +747,247 @@ test('lot 1 — nouveaux gabarits posés : dans la page (sous la petite barre), 
       assert.ok(g.k <= 1 && g.x >= 0 && g.x + d.w * g.k <= 1280 + 1 && g.y >= 96 && g.y + d.h * g.k <= 720, `${t} ${JSON.stringify(r)} : ${g.x},${g.y} k ${g.k} (${d.w} × ${d.h})`)
     }
 })
+
+// ---------- lot 2 de « projection 3 » (11/12/2026) ----------
+const LOT2 = ['histogramme', 'deuxVariables', 'dichotomie', 'composition', 'solutions', 'multiplicatif', 'cadre'] as const
+const tous = (g: Gabarit) => disposer(g).cases
+const tex = (g: Gabarit, id: string) => tous(g).find((c) => c.id === id)?.latex
+
+test('lot 2 — menu (quatre groupes, chaque type une fois), pastilles, réglages absents ou abîmés → défauts bornés', () => {
+  assert.deepEqual(GROUPES_MENU.find((g) => g.nom === 'Autres')!.types, ['libre', 'cadre'])
+  for (const t of LOT2) assert.ok(NOUVEAUX_GABARITS.includes(t) && typeConnu(t))
+  const r = reglagesComplets({ facteurs: 2 } as never)
+  assert.deepEqual(
+    [r.modeHisto, r.colonnesHisto, r.maxHisto, r.pasHisto, r.cumulHisto, r.points2V, r.xy2V, r.x22V, r.y22V, r.somme2V, r.orientation2V],
+    ['histogramme', 4, 10, 1, false, 5, true, true, false, true, 'vertical'],
+  )
+  assert.deepEqual([r.etapesDicho, r.fonctionDicho, r.longueurDicho, r.ordreCompo, r.troisCompo, r.domainesCompo, r.equationCercle, r.casesMulti, r.libellesMulti, r.sorteCadre, r.lignesCadre, r.titreCadre], [4, true, false, 'fg', false, true, 'sin', 3, false, 'definition', 3, true])
+  const x = reglagesComplets({ modeHisto: 'camembert', colonnesHisto: 50, maxHisto: -3, points2V: 1, orientation2V: 'diagonal', etapesDicho: 0, ordreCompo: 'hf', equationCercle: 'cot', casesMulti: 12, sorteCadre: 'théorème', lignesCadre: 99 } as never)
+  assert.deepEqual([x.modeHisto, x.colonnesHisto, x.maxHisto, x.points2V, x.orientation2V, x.etapesDicho, x.ordreCompo, x.equationCercle, x.casesMulti, x.sorteCadre, x.lignesCadre], ['histogramme', 10, 10, 2, 'vertical', 1, 'fg', 'sin', 8, 'definition', 10])
+  // Axe de l'histogramme : plus de 40 graduations, ou un pas plus grand que l'axe → l'axe par défaut.
+  assert.deepEqual([reglagesComplets({ maxHisto: 100, pasHisto: 1 }).maxHisto, reglagesComplets({ maxHisto: 5, pasHisto: 10 }).pasHisto, reglagesComplets({ maxHisto: 25, pasHisto: 5 }).maxHisto], [10, 1, 25])
+})
+
+test('histogramme : cases (bornes ou valeurs, effectifs), mêmes effectifs dans les deux formes, nom des axes', () => {
+  const h = pose('histogramme')
+  assert.deepEqual(ids(h), ['ay', 'ax', 'b-0', 'b-1', 'b-2', 'b-3', 'b-4', 'l-n', 'n-0', 'n-1', 'n-2', 'n-3'])
+  const b = pose('histogramme', { modeHisto: 'batons', colonnesHisto: 5 })
+  assert.deepEqual(ids(b), ['ay', 'ax', 'l-v', 'v-0', 'v-1', 'v-2', 'v-3', 'v-4', 'l-n', 'n-0', 'n-1', 'n-2', 'n-3', 'n-4'])
+  assert.equal(tous(h).find((c) => c.id === 'ay')!.defaut, 'n_i')
+  assert.ok(tous(h).filter((c) => /^(n|b)-/.test(c.id)).every((c) => c.hachuree && c.latex === undefined))
+  assert.equal(ajouterColonne(h)!.r.colonnesHisto, 5)
+  assert.equal(peutAjouterColonne(pose('histogramme', { colonnesHisto: 10 })), false)
+  assert.equal(ajouterLigne(h), null)
+})
+
+test('histogramme : les barres se DESSINENT depuis les effectifs tapés (lisible / illisible / négatif / au-dessus de l’axe)', () => {
+  const barres = (g: Gabarit) => disposer(g).formes.filter((f) => f.f === 'rect' && f.bord === '#1d52a8') as Extract<ReturnType<typeof disposer>['formes'][number], { f: 'rect' }>[]
+  const vide = pose('histogramme')
+  assert.equal(barres(vide).length, 0)
+  const g = avec(vide, { 'n-0': '6', 'n-1': '7', 'n-2': '4', 'n-3': '3' })
+  const bs = barres(g)
+  assert.equal(bs.length, 4)
+  // Hauteurs proportionnelles aux effectifs tapés (axe de 0 à 10 sur 300 px), barres COLLÉES (classes contiguës).
+  assert.deepEqual(bs.map((r) => Math.round(r.h)), [180, 210, 120, 90])
+  for (let j = 1; j < 4; j++) assert.equal(bs[j].x, bs[j - 1].x + bs[j - 1].w)
+  assert.equal(lireHisto(g).message, null)
+  const illisible = avec(g, { 'n-1': 'sept' })
+  assert.equal(barres(illisible).length, 3)
+  assert.match(lireHisto(illisible).message!, /Colonne 2 : « sept » n'est pas un nombre/)
+  assert.ok(tous(illisible).find((c) => c.id === 'etq-message')!.latex!.includes('sept'))
+  assert.match(lireHisto(avec(g, { 'n-2': '-4' })).message!, /négatif/)
+  const haut = avec(g, { 'n-3': '12' })
+  assert.equal(barres(haut).length, 3)
+  assert.match(lireHisto(haut).message!, /12 dépasse l'axe \(jusqu'à 10\)/)
+  assert.equal(barres(reglerAxe(haut, 15, 5)).length, 4)
+  // Bâtons : un trait par valeur, séparés ; mêmes effectifs (les cases `n-j` suivent).
+  const bat = { ...g, r: reglagesComplets({ ...g.r, modeHisto: 'batons' }) }
+  const traits = disposer(bat).formes.filter((f) => f.f === 'rect' && f.fond === '#1d52a8' && !f.bord) as { y: number; h: number; w: number }[]
+  assert.equal(traits.length, 4)
+  // Bâtons : 12 px de large, posés SUR l'axe (ils ne le dépassent pas).
+  assert.ok(traits.every((r) => r.w === 12 && Math.abs(r.y + r.h - traits[0].y - traits[0].h) < 1e-9))
+  assert.equal(barres(bat).length, 0)
+  assert.ok(disposer(g).cases.every((c) => !c.calcule), 'sans l’option, rien n’est calculé')
+})
+function reglerAxe(g: Gabarit, maxHisto: number, pasHisto: number): Gabarit {
+  return { ...g, r: reglagesComplets({ ...g.r, maxHisto, pasHisto }) }
+}
+
+test('histogramme : polygone des effectifs cumulés (option, calculé) — seulement quand tous les effectifs sont lisibles', () => {
+  const g = pose('histogramme', { cumulHisto: true, maxHisto: 20, pasHisto: 2 })
+  assert.equal(cumulsHisto(g), null)
+  assert.ok(tex(g, 'etq-message')!.includes('dès que tous les effectifs'))
+  const presque = avec(g, { 'n-0': '6', 'n-1': '7', 'n-2': '4' })
+  assert.equal(cumulsHisto(presque), null)
+  assert.ok(tous(presque).filter((c) => c.id.startsWith('cum-')).every((c) => c.latex === '' && !c.calcule))
+  const plein = avec(presque, { 'n-3': '3' })
+  assert.deepEqual(cumulsHisto(plein), [6, 13, 17, 20])
+  const cum = tous(plein).filter((c) => c.id.startsWith('cum-'))
+  assert.deepEqual(cum.map((c) => c.latex), ['6', '13', '17', '20'])
+  assert.ok(cum.every((c) => c.calcule && c.inerte))
+  const poly = disposer(plein).formes.find((f) => f.f === 'chemin' && f.bord === '#b65c1f')
+  assert.ok(poly && poly.f === 'chemin' && poly.d.split(/[ML]/).filter((x) => x.trim()).length === 5, 'cinq points (départ à 0, puis les quatre bornes supérieures)')
+  assert.equal(tous(plein).find((c) => c.id === 'etq-message'), undefined)
+  // Cumuls au-dessus de l'axe : message, pas de polygone.
+  const court = reglerAxe(plein, 10, 1)
+  assert.ok(tex(court, 'etq-message')!.includes('montent jusqu')) 
+  assert.equal(disposer(court).formes.some((f) => f.f === 'chemin' && f.bord === '#b65c1f'), false)
+  // Bâtons : pas de ligne cumulée.
+  assert.equal(tous({ ...plein, r: reglagesComplets({ ...plein.r, modeHisto: 'batons' }) }).some((c) => c.id.startsWith('cum-')), false)
+})
+
+test('deux variables : xᵢ, yᵢ (+ xᵢyᵢ, xᵢ², yᵢ²), ligne Σ ; vertical d’office, tourner transpose (mêmes cases), + colonne / + ligne', () => {
+  const g = pose('deuxVariables')
+  assert.deepEqual(lignes2V(g.r).map((l) => l.id), ['x', 'y', 'xy', 'x2'])
+  const l = ids(g)
+  assert.equal(l.length, 4 + 4 * 5 + 3)
+  assert.ok(l.includes('c-xy-4') && l.includes('t-x2') && !l.includes('t-x'))
+  assert.equal(tex(g, 't-x'), '\\Sigma')
+  assert.ok(tous(g).every((c) => !c.calcule), 'rien n’est calculé')
+  const a0 = tous(g).find((c) => c.id === 'c-x-0')!
+  const a1 = tous(g).find((c) => c.id === 'c-x-1')!
+  assert.ok(a1.y > a0.y && a1.x === a0.x, 'vertical : une ligne par point')
+  const t = tournerStat(avec(g, { 'c-y-2': '7' }))!
+  assert.equal(t.r.orientation2V, 'horizontal')
+  assert.equal(t.cases['c-y-2'], '7')
+  const b1 = tous(t).find((c) => c.id === 'c-x-1')!
+  assert.ok(b1.x > tous(t).find((c) => c.id === 'c-x-0')!.x)
+  // Vertical : « + ligne » = un point de plus ; « + colonne » = yᵢ² (la colonne suivante).
+  assert.equal(ajouterLigne(g)!.r.points2V, 6)
+  assert.equal(ajouterColonne(g)!.r.y22V, true)
+  assert.equal(aideAjout2V(g, 'colonne'), 'Ajouter yᵢ²')
+  assert.equal(aideAjout2V(t, 'colonne'), 'Un point de plus (xᵢ ; yᵢ)')
+  assert.equal(peutAjouterColonne(pose('deuxVariables', { y22V: true })), false)
+  assert.ok(!ids(pose('deuxVariables', { somme2V: false })).some((i) => i.startsWith('t-')))
+})
+
+test('dichotomie : colonnes a, b, m, f(m), signe, nouvel intervalle (+ b − a), une ligne par étape, ligne f(x), rien de calculé', () => {
+  const g = pose('dichotomie')
+  const l = ids(g)
+  assert.deepEqual(l.slice(0, 2), ['fx', 'i0'])
+  assert.deepEqual(l.filter((i) => i.startsWith('h-')), ['h-a', 'h-b', 'h-m', 'h-fm', 'h-s', 'h-int'])
+  assert.equal(l.length, 2 + 6 + 6 * 4)
+  assert.ok(l.includes('int-3') && !l.includes('a-4'))
+  assert.deepEqual(tous(g).filter((c) => /^etq-n\d/.test(c.id)).map((c) => c.latex), ['1', '2', '3', '4'])
+  assert.ok(tous(g).filter((c) => !c.inerte).every((c) => c.latex === undefined && !c.calcule))
+  const avecLg = pose('dichotomie', { longueurDicho: true, fonctionDicho: false })
+  assert.ok(ids(avecLg).includes('lg-0') && !ids(avecLg).includes('fx'))
+  const plus = ajouterLigne(avec(g, { 'a-0': '1', 's-0': '-' }))!
+  assert.equal(plus.r.etapesDicho, 5)
+  assert.ok(ids(plus).includes('m-4') && plus.cases['s-0'] === '-')
+  assert.equal(peutAjouterLigne(pose('dichotomie', { etapesDicho: 12 })), false)
+  assert.equal(ajouterColonne(g), null)
+})
+
+test('composition : machines dans l’ordre où elles agissent, noms symboliques qui suivent les noms tapés, trois machines, domaines', () => {
+  assert.deepEqual(nomsMachines(reglagesComplets({})), ['g', 'f'])
+  assert.deepEqual(nomsMachines(reglagesComplets({ ordreCompo: 'gf' })), ['f', 'g'])
+  assert.deepEqual(nomsMachines(reglagesComplets({ troisCompo: true })), ['h', 'g', 'f'])
+  assert.deepEqual(nomsMachines(reglagesComplets({ troisCompo: true, ordreCompo: 'gf' })), ['f', 'g', 'h'])
+  const g = pose('composition')
+  assert.deepEqual(ids(g), ['e-0', 'nom-0', 'e-1', 'nom-1', 'e-2', 'expr-0', 'dom-0', 'expr-1', 'dom-1', 'compo', 'domc'])
+  assert.deepEqual([tex(g, 'etq-e1'), tex(g, 'etq-e2'), tex(g, 'etq-compo'), tex(g, 'etq-domc')], ['g(x)', 'f(g(x))', '(f \\circ g)(x) =', '\\text{dom } (f \\circ g) ='])
+  // Noms TAPÉS : les noms symboliques suivent (aucun calcul).
+  const u = avec(g, { 'nom-0': 'u', 'nom-1': 'v', 'e-0': '2' })
+  assert.deepEqual([tex(u, 'etq-e2'), tex(u, 'etq-expr0'), tex(u, 'etq-compo')], ['v(u(x))', 'u(x) =', '(v \\circ u)(x) ='])
+  assert.ok(tous(u).filter((c) => /^(e-[12]|expr|dom|compo)/.test(c.id)).every((c) => c.hachuree && c.latex === undefined))
+  const gf = { ...g, r: reglagesComplets({ ...g.r, ordreCompo: 'gf' as const }) }
+  assert.deepEqual([tex(gf, 'etq-e2'), tous(gf).find((c) => c.id === 'nom-0')!.defaut], ['g(f(x))', 'f'])
+  const trois = pose('composition', { troisCompo: true, domainesCompo: false })
+  assert.ok(ids(trois).includes('nom-2') && ids(trois).includes('e-3') && !ids(trois).some((i) => i.startsWith('dom')))
+  assert.equal(tex(trois, 'etq-e3'), 'f(g(h(x)))')
+})
+
+test('solutions sur le cercle : second point placé (π − α, −α, α + π), cases vides « + 2kπ » / « + kπ », le cercle d’avant intact', () => {
+  assert.deepEqual([angleSolution(30, 'sin'), angleSolution(30, 'cos'), angleSolution(30, 'tan'), angleSolution(-40, 'sin')], [150, -30, 210, 220])
+  const g = pose('solutions')
+  assert.equal(g.angle, '')
+  const d0 = disposer(g)
+  assert.equal(d0.poignees?.length ?? 0, 0)
+  assert.deepEqual(ids(g), ['x1', 'x2'])
+  assert.deepEqual([tex(g, 'etq-eq'), tex(g, 'etq-k1')], ['\\sin x = \\sin \\alpha', '+ k \\cdot 360^{\\circ}'])
+  const a = { ...g, angle: '30' }
+  const d = disposer(a)
+  assert.equal(d.poignees?.[0].id, 'M')
+  assert.ok(ids(a).includes('va'))
+  assert.equal(tex(a, 'etq-p2'), '180^{\\circ} - \\alpha')
+  // Second point : même hauteur que M pour le sinus (π − α), dessiné en vert.
+  const M = d.poignees![0]
+  const p2 = d.formes.find((f) => f.f === 'cercle' && f.bord === '#2f7a4f' && f.r === 12)!
+  assert.ok(p2.f === 'cercle' && Math.abs(p2.cy - M.y) < 1e-6 && Math.abs(p2.cx - (2 * M.cx - M.x)) < 1e-6)
+  const cos = { ...a, r: reglagesComplets({ ...a.r, equationCercle: 'cos' as const }) }
+  const q = disposer(cos).formes.find((f) => f.f === 'cercle' && f.bord === '#2f7a4f' && f.r === 12)!
+  assert.ok(q.f === 'cercle' && Math.abs(q.cx - M.x) < 1e-6 && Math.abs(q.cy - (2 * M.cy - M.y)) < 1e-6)
+  assert.equal(tex(cos, 'etq-p2'), '-\\alpha')
+  const tan = { ...a, unite: 'rad' as const, angle: 'π/6', r: reglagesComplets({ ...a.r, equationCercle: 'tan' as const }) }
+  assert.deepEqual(ids(tan), ['va', 'x1'])
+  // La case de la valeur a ne cache jamais le nom α (tangente : tous deux près de M, à droite).
+  for (const angle of ['10', '30', '60', '-30', '150', '200']) {
+    const cs = tous({ ...tan, unite: 'deg', angle })
+    const [va, l1] = [cs.find((c) => c.id === 'va'), cs.find((c) => c.id === 'etq-p1')!]
+    assert.ok(!va || !(va.x < l1.x + l1.w && l1.x < va.x + va.w && va.y < l1.y + l1.h && l1.y < va.y + va.h), `tan ${angle}° : a et α se chevauchent`)
+  }
+  assert.deepEqual([tex(tan, 'etq-k1'), tex(tan, 'etq-p2')], ['+ k\\pi', '\\alpha + \\pi'])
+  assert.equal(tex({ ...a, unite: 'rad' as const, angle: 'pi/6' }, 'etq-k2'), '+ 2k\\pi')
+  // Rien n'est calculé : les solutions restent vides.
+  assert.ok(tous(a).filter((c) => /^x\d$/.test(c.id)).every((c) => c.hachuree && c.latex === undefined))
+  // Le dessin du cercle (axes, graduations, arc de l'angle) est celui du cercle trigonométrique.
+  const cercleSeul = disposer({ ...nouveauGabarit('cercle', REGLAGES_DEFAUT, 'x'), angle: '30', voir: { cos: false, sin: false } })
+  for (const f of cercleSeul.formes) assert.ok(d.formes.some((x) => JSON.stringify(x) === JSON.stringify(f)))
+  assert.equal(tex({ ...a, angle: 'trente' }, 'etq-p2'), undefined)
+})
+
+test('principe multiplicatif : « _ × _ × _ » (2 à 8), nombre de choix sous chaque case, produit, libellés en option', () => {
+  const g = pose('multiplicatif')
+  assert.deepEqual(ids(g), ['s-0', 'n-0', 's-1', 'n-1', 's-2', 'n-2', 'p'])
+  assert.equal(disposer(g).formes.filter((f) => f.f === 'texte' && f.t === '×').length, 4)
+  const lib = pose('multiplicatif', { libellesMulti: true, casesMulti: 8 })
+  assert.equal(ids(lib).filter((i) => i.startsWith('e-')).length, 8)
+  assert.equal(peutAjouterColonne(lib), false)
+  assert.equal(ajouterColonne(avec(g, { 'n-0': '10' }))!.cases['n-0'], '10')
+  assert.equal(ajouterColonne(g)!.r.casesMulti, 4)
+  assert.ok(tous(avec(g, { 'n-0': '4', 'n-1': '3', 'n-2': '2' })).every((c) => c.latex === undefined || c.inerte), 'le produit n’est jamais calculé')
+})
+
+test('cadre du cours : cinq sortes aux couleurs des encadrés, mot écrit, titre en option, lignes alignées à gauche', () => {
+  assert.deepEqual(SORTES_CADRE.map((c) => c.nom), ['Définition', 'Propriété', 'Méthode', 'Attention', 'Exemple'])
+  const g = pose('cadre')
+  assert.deepEqual(ids(g), ['titre', 't-0', 't-1', 't-2'])
+  const d = disposer(g)
+  assert.ok(d.formes.some((f) => f.f === 'texte' && f.t === 'Définition' && f.couleur === '#24603e'))
+  assert.ok(d.formes.some((f) => f.f === 'rect' && f.fond === '#2f7a4f'))
+  assert.ok(tous(g).filter((c) => c.id.startsWith('t-')).every((c) => c.gauche && c.hachuree))
+  const att = sorteCadreSuivante(sorteCadreSuivante(sorteCadreSuivante(avec(g, { 't-0': 'a² + b² = c²' })))!)!
+  assert.equal(att.r.sorteCadre, 'attention')
+  assert.equal(att.cases['t-0'], 'a² + b² = c²')
+  assert.ok(disposer(att).formes.some((f) => f.f === 'texte' && f.t === '⚠ Attention'))
+  assert.equal(ajouterLigne(g)!.r.lignesCadre, 4)
+  assert.deepEqual(ids(pose('cadre', { titreCadre: false, lignesCadre: 1 })), ['t-0'])
+  assert.equal(sorteCadreSuivante(pose('libre')), null)
+})
+
+test('lot 2 — texte libre : élision et ordinal écrits en texte ; « f\'(x) » (prime) et les dispositions d’avant inchangés', () => {
+  assert.equal(saisieVersLatex('le carré de l’hypoténuse'), '\\text{le}\\ \\text{carré}\\ \\text{de}\\ \\text{l’}\\text{hypoténuse}')
+  assert.equal(saisieVersLatex("d'un triangle"), '\\text{d’}\\text{un}\\ \\text{triangle}')
+  assert.equal(saisieVersLatex('2e chiffre'), '\\text{2e}\\ \\text{chiffre}')
+  assert.ok(saisieVersLatex('1er choix').startsWith('\\text{1er}'))
+  assert.ok(!saisieVersLatex("f'(x)").includes('text'))
+  assert.ok(!saisieVersLatex('a² = b² + c²').includes('text'))
+})
+
+test('lot 2 — posés dans la page (sous la petite barre), échelle ≤ 1, dispositions sans erreur au maximum des réglages', () => {
+  for (const t of LOT2)
+    for (const r of [{}, { colonnesHisto: 10, cumulHisto: true, points2V: 12, y22V: true, orientation2V: 'horizontal' as const, etapesDicho: 12, longueurDicho: true, troisCompo: true, casesMulti: 8, libellesMulti: true, lignesCadre: 10, equationCercle: 'tan' as const }]) {
+      const g = pose(t, r)
+      const d = disposer({ ...g, angle: '135' })
+      assert.ok(g.k <= 1 && g.x >= 0 && g.x + d.w * g.k <= 1280 + 1 && g.y >= 96 && g.y + d.h * g.k <= 720, `${t} ${JSON.stringify(r)} : ${g.x},${g.y} k ${g.k} (${d.w} × ${d.h})`)
+      const vus = new Set<string>()
+      for (const c of d.cases) {
+        assert.ok(!vus.has(c.id), `${t} : identifiant ${c.id} en double`)
+        vus.add(c.id)
+        assert.ok(c.x >= -1 && c.y >= -1 && c.x + c.w <= d.w + 1 && c.y + c.h <= d.h + 1, `${t} : case ${c.id} hors du cadre`)
+      }
+    }
+})
+
 console.log(`\n${n} tests réussis.`)

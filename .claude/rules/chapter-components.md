@@ -801,6 +801,66 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   menu en groupes, chaque gabarit posé vide puis rempli au clavier, annuler, déplacer / agrandir, rechargement, export PDF
   (31 pages rendues) + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ; suites
   d'avant relancées : `verif-gabarits-p1` 82, `verif-gabarits-0212` 111, `verif-ecran-blanc` 83, 0 échec.
+- **Lot 2 des gabarits de « projection 3 »** (11/12/2026 ; lot 3 à venir : arbre plus grand, Venn avec probabilités, trois
+  droites) : sept types ajoutés À LA FIN de `TypeGabarit` / `NOMS_GABARITS` (après les six du lot 1), mêmes mécanismes (magasin,
+  annuler, deux écrans, conservation, export inchangé, pastille « nouveau » : `NOUVEAUX_GABARITS` = seize types). Nouveaux
+  réglages tous lus par `reglagesComplets` (absents = défaut, abîmés = bornés) ; empreinte `a8c45935` des dix types d'avant
+  INCHANGÉE (`purs-gabarits.test.ts`). **Menu** : vingt-trois gabarits, mêmes quatre groupes (`GROUPES_MENU` : composition et
+  dichotomie dans « Fonctions et algèbre », histogramme, deux variables et principe multiplicatif dans « Statistique et
+  probabilités », solutions sur le cercle dans « Géométrie et nombres », cadre du cours dans « Autres ») ; TROIS colonnes par
+  groupe quand la fenêtre a ≥ 1 100 px de large et > 560 px de haut (liste de 612 px : neuf rangées, comme au lot 1, tout
+  visible sans défiler à 1 280 × 720) ; deux colonnes ailleurs (tablette, téléphone, vue du professeur : règles du lot 1).
+  `CaseGabarit.gauche` (texte aligné à gauche, classe `.gauche` ; absent = centré). Rangée « maths » du petit clavier aussi
+  pour deux variables, composition, solutions, cadre. **`saisieVersLatex`** (texte libre seulement) : élision (« l’hypoténuse »,
+  « d'un » → `\text{l’}`) et ordinal (« 2e », « 1er ») en texte ; « f'(x) » (prime) inchangé.
+  **Histogramme / bâtons** (`histogramme` ; `modeHisto` histogramme (défaut) / bâtons, `colonnesHisto` 2–10, `maxHisto` /
+  `pasHisto` (axe vertical de 0 à …, ≤ 40 graduations), `cumulHisto` décochée) : notations du chapitre de statistique de 4e
+  (xᵢ, nᵢ, classes [a ; b[) ; axes nommés (`ay` « nᵢ », `ax` « xᵢ »), graduations et quadrillage léger ; tableau sous le
+  graphique ALIGNÉ sur les barres — histogramme : bornes des classes `b-0…b-n` sous l'axe, ligne « Effectif nᵢ » (`n-j`) ;
+  bâtons : lignes « Valeur xᵢ » (`v-j`) et « Effectif nᵢ » (mêmes `n-j` : changer de forme garde les effectifs). Les barres
+  (collées, bleu translucide) ou bâtons (12 px, séparés) se DESSINENT depuis les effectifs TAPÉS (`lireHisto` : vide = rien,
+  illisible / négatif / au-dessus de l'axe = pas de barre et message clair sous le tableau, saisie gardée) — dessiner n'est pas
+  calculer. SEULE exception (option « Polygone cumulé », histogramme seulement, décochée d'office) : `cumulsHisto` — ligne
+  « Effectif cumulé » CALCULÉE (gris « calculé », inerte) et polygone orange aux bornes supérieures (départ 0 sur la première
+  borne), seulement quand TOUS les effectifs sont lisibles ; cumuls au-dessus de l'axe : message « agrandissez-le », pas de
+  polygone. Barre : « Forme : … », « Polygone cumulé », « Axe : jusqu'à … » (`EditeurAxeHisto`, haut et pas), « + colonne ».
+  **Tableau à deux variables** (`deuxVariables` ; `points2V` 2–12, `xy2V`, `x22V` (oui), `y22V`, `somme2V`, `orientation2V`
+  VERTICAL d'office — une ligne par point, colonnes xᵢ, yᵢ, xᵢ·yᵢ, xᵢ²) : `tableauColonnes` / `tableauLignes` (identifiants du
+  tableau statistique : `l-x`, `c-y-2`, `t-x2`…), en-tête « Σ » inerte ; « Tourner » (`tournerStat`), « + colonne » / « + ligne »
+  au sens géométrique (`aideAjout2V` : un point, ou xᵢyᵢ → xᵢ² → yᵢ²). Rien n'est calculé.
+  **Tableau de dichotomie** (`dichotomie` ; `etapesDicho` 1–12, `fonctionDicho` (oui), `longueurDicho`) : ligne « f(x) = [fx] sur
+  [i0] » (option), colonnes a, b, m, f(m), signe de f(m), nouvel intervalle (+ b − a) — en-têtes `h-<col>` renommables, cases
+  `<col>-<i>` hachurées, numéro d'étape inerte ; « + ligne », « Ligne f(x) », « Colonne b − a ». Rien n'est calculé.
+  **Chaîne de composition** (`composition` ; `ordreCompo` f∘g / g∘f, `troisCompo`, `domainesCompo` (oui)) : comme l'illustration
+  du cours (x → g → g(x) → f → f(g(x))) — entrée `e-0` (« x » ou un nombre), machines (boîtes, la dernière orange, nom `nom-k`
+  renommable), flèches, résultats `e-k` (vides, nom symbolique au-dessus qui SUIT les noms tapés : « v(u(x)) »), sous chaque machine
+  « g(x) = » `expr-k` et « dom g = » `dom-k`, accolade pointillée puis « (f∘g)(x) = » `compo` et « dom (f∘g) = » `domc`. Cases par
+  POSITION (ordre où les machines agissent, `nomsMachines`) : changer l'ordre garde ce qui est tapé. Rien n'est calculé.
+  **Solutions sur le cercle** (`solutions` ; `equationCercle` sin / cos / tan ; `angle` / `unite` comme le cercle) : EXTENSION du
+  cercle trigonométrique (même `cercle()` sans lignes trigonométriques : axes, graduations, M = α tapé ou glissé — même poignée
+  `M`, `angleAccroche` —, arc orange) + second point placé et relié (`angleSolution` : π − α, même hauteur, trait horizontal ;
+  −α, même abscisse, trait vertical ; α + π, diamétralement opposé, droite jusqu'à l'axe des tangentes), rayons bleu / vert,
+  étiquettes « α » et « π − α » (« 180° − α » en degrés), case `va` de la valeur a sur l'axe (jamais sur le nom α), et à droite
+  « sin x = sin α ⇔ x = [x1] + k·360° ou x = [x2] + k·360°, k ∈ ℤ » (« + 2kπ » en radians ; tangente : une famille « + kπ »).
+  Placer n'est pas calculer : les solutions restent à écrire. Panneau `EditeurCercle` (prop `solutions` : équation, angle α,
+  unité, graduations ; « radians » seulement hors 4e). Le type `cercle` n'est pas touché : une ancienne séance se relit à
+  l'identique (empreinte).
+  **Principe multiplicatif** (`multiplicatif` ; `casesMulti` 2–8, `libellesMulti`) : « _ × _ × _ » (cases `s-j` soulignées,
+  hachurées), libellé de chaque étape au-dessus (`e-j`, option), « nombre de choix » `n-j` sous chaque case (× entre eux), « = »
+  et produit `p` (cadre orangé) ; « + colonne ». Rien n'est calculé.
+  **Cadre du cours** (`cadre` ; `sorteCadre`, `lignesCadre` 1–10, `titreCadre` (oui)) : `SORTES_CADRE` aux couleurs des encadrés
+  (jetons CLAIRS d'`index.css`, fonds éclaircis) — Définition vert (`--good`), Propriété violet (`--plan`), Méthode orange
+  (`--accent`), Attention rouge (`--bad`, comme sur la page du cours, « ⚠ »), Exemple bleu (`--sky`) ; mot écrit en gras (jamais
+  la couleur seule), case du titre `titre`, lignes `t-i` alignées à gauche (`gauche`) ; barre : « Cadre : … » (sorte suivante,
+  texte gardé), « Titre », « + ligne ».
+  Vérifications : `purs-gabarits.test.ts` (50 tests : + dispositions, identifiants, options, barres depuis les cases (lisible /
+  illisible / négatif / au-dessus), cumuls, deux variables tournées, composition (ordre, noms), second point du cercle (sin / cos /
+  tan, a jamais sur α), lecture tolérante, élision ; empreinte d'avant) et `verif-gabarits-lot2.mjs` (136 vérifications, dsf 2 :
+  menu en trois colonnes, chaque gabarit posé vide puis rempli au clavier, annuler, déplacer / réduire, point α glissé,
+  rechargement, export PDF + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ;
+  suites d'avant relancées SEULES (comptes du menu passés à 23, trois colonnes, seize pastilles) : `verif-gabarits-lot1` 128,
+  `verif-gabarits-p1` 82 (`nouvellePage` bouge d'abord la souris : sur une machine chargée, une capture dépassait 3 s et les
+  barres se masquaient — échec reproduit aussi sur le build du lot 1), `verif-gabarits-0212` 111, `verif-ecran-blanc` 83, 0 échec.
 - **Traceur enrichi** (P3, `lib/projection/traceurEnrichi.ts` PUR + `TraceurEnrichi.tsx`) : onglets Courbes / Points /
   Tangente / Aire du panneau (`OutilsLocaux.ongletTraceur`, panneau remonté à chaque onglet : sa disposition compacte est
   remesurée) ; jamais imposés, pour toutes les années. **Paramètres** : `analyser(…, { parametres: true })` — toute lettre

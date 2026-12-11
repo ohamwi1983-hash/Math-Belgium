@@ -36,6 +36,10 @@ async function remplir(id, valeur) {
   await champ.type(valeur)
 }
 async function nouvellePage() {
+  // Machine chargée : une capture peut durer plus de 3 s et les barres se masquent — un mouvement les fait revenir.
+  await page.mouse.move(640, 300)
+  await page.mouse.move(650, 310)
+  await page.waitForTimeout(150)
   await page.getByRole('button', { name: 'Nouvelle page' }).click()
   await page.waitForTimeout(300)
 }
@@ -64,11 +68,11 @@ try {
   await page.locator('.blanc-gabarit').click()
   await page.waitForTimeout(300)
   const noms = await page.locator('.menu-gabarit .gabarit-item .gabarit-item-nom').allTextContents()
-  // Lot 1 du 11/12/2026 : seize gabarits rangés en groupes (plus de trait) ; les trois de cette planche y sont toujours.
-  verifier(noms.length === 16, `Menu : seize gabarits (${noms.length})`)
+  // Lot 1 du 11/12/2026 : seize gabarits rangés en groupes (plus de trait) ; lot 2 : vingt-trois. Les trois de cette planche y sont toujours.
+  verifier(noms.length === 23, `Menu : vingt-trois gabarits (${noms.length})`)
   verifier(['Boîte à moustaches', 'Tableau à double entrée', 'Cercle trigonométrique', 'Tableau de signes', 'Tableau de valeurs'].every((x) => noms.includes(x)), `Menu : les trois de la planche et ceux d’avant (${noms.join(' | ')})`)
   verifier((await page.locator('.menu-gabarit .gabarit-groupe-titre').count()) === 4, 'Menu : quatre groupes titrés')
-  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 9, 'Menu : pastille « nouveau » sur les trois (et les six du lot 1)')
+  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 16, 'Menu : pastille « nouveau » sur les trois (et les six du lot 1, les sept du lot 2)')
   verifier((await pluspetiteCible(page, '.menu-gabarit button')) >= 44, 'Menu : cibles ≥ 44 px')
   verifier(await dansFenetre(page, '.menu-gabarit'), 'Menu dans la fenêtre')
   const dernier = await page.evaluate(() => { const m = document.querySelector('.menu-gabarit'); const items = m.querySelectorAll('.gabarit-item'); m.scrollTop = m.scrollHeight; const r = items[items.length - 1].getBoundingClientRect(); const b = m.getBoundingClientRect(); m.scrollTop = 0; return { bas: Math.round(r.bottom), menu: Math.round(b.bottom) } })

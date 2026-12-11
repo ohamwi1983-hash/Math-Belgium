@@ -18,6 +18,11 @@
  * Lot 1 des gabarits de « projection 3 » (décision du professeur du 10/12/2026, feu vert le 11/12) : grille de Horner,
  * triangle annoté, tableau de la loi de X (seule exception : le contrôle « Σ P = 1 », en option), plan de Gauss (le point
  * se place aux coordonnées TAPÉES ou glissées ; module et argument jamais calculés), triangle de Pascal, tableau libre.
+ *
+ * Lot 2 de « projection 3 » (11/12/2026) : histogramme / diagramme en bâtons (les barres se DESSINENT depuis les effectifs
+ * tapés ; seule exception, en option : le polygone des effectifs cumulés, cumuls calculés), tableau à deux variables,
+ * tableau de dichotomie, chaîne de composition, solutions sur le cercle (α et π − α, −α ou α + π placés : placer n'est pas
+ * calculer), cases du principe multiplicatif, cadres du cours.
  */
 import { analyser, enLatex, formaterDecimal } from './calculatrice'
 import { reconnaitre } from './traceurEnrichi'
@@ -40,10 +45,36 @@ export type TypeGabarit =
   | 'gauss'
   | 'pascal'
   | 'libre'
+  // Lot 2 de « projection 3 » (11/12/2026).
+  | 'histogramme'
+  | 'deuxVariables'
+  | 'dichotomie'
+  | 'composition'
+  | 'solutions'
+  | 'multiplicatif'
+  | 'cadre'
 
 /** Gabarits marqués d'une pastille « nouveau » dans le menu jusqu'à leur première pose (planche du 29/11/2026, puis lot 1
  * du 11/12/2026). */
-export const NOUVEAUX_GABARITS: TypeGabarit[] = ['moustaches', 'doubleEntree', 'cercle', 'horner', 'triangle', 'loi', 'gauss', 'pascal', 'libre']
+export const NOUVEAUX_GABARITS: TypeGabarit[] = [
+  'moustaches',
+  'doubleEntree',
+  'cercle',
+  'horner',
+  'triangle',
+  'loi',
+  'gauss',
+  'pascal',
+  'libre',
+  // Lot 2 (11/12/2026).
+  'histogramme',
+  'deuxVariables',
+  'dichotomie',
+  'composition',
+  'solutions',
+  'multiplicatif',
+  'cadre',
+]
 
 /**
  * Groupes du menu « Gabarit ▾ » (lot 1 du 11/12/2026 : seize gabarits, une seule liste n'était plus lisible). Chaque groupe
@@ -51,10 +82,31 @@ export const NOUVEAUX_GABARITS: TypeGabarit[] = ['moustaches', 'doubleEntree', '
  * rangent dans ces groupes (« Autres » accueille les cadres).
  */
 export const GROUPES_MENU: { nom: string; types: TypeGabarit[] }[] = [
-  { nom: 'Fonctions et algèbre', types: ['signes', 'variations', 'valeurs', 'horner'] },
-  { nom: 'Statistique et probabilités', types: ['statistique', 'moustaches', 'doubleEntree', 'loi', 'arbre', 'venn', 'pascal'] },
-  { nom: 'Géométrie et nombres', types: ['droite', 'triangle', 'cercle', 'gauss'] },
-  { nom: 'Autres', types: ['libre'] },
+  // Lot 2 du 11/12/2026 : vingt-trois gabarits, mêmes quatre groupes (trois colonnes quand la fenêtre est large).
+  { nom: 'Fonctions et algèbre', types: ['signes', 'variations', 'valeurs', 'horner', 'composition', 'dichotomie'] },
+  { nom: 'Statistique et probabilités', types: ['statistique', 'histogramme', 'deuxVariables', 'moustaches', 'doubleEntree', 'loi', 'arbre', 'venn', 'pascal', 'multiplicatif'] },
+  { nom: 'Géométrie et nombres', types: ['droite', 'triangle', 'cercle', 'solutions', 'gauss'] },
+  { nom: 'Autres', types: ['libre', 'cadre'] },
+]
+
+/** Histogramme (classes contiguës, barres collées) ou diagramme en bâtons (valeurs, bâtons séparés). */
+export type ModeHisto = 'batons' | 'histogramme'
+/** Chaîne de composition : f∘g (g agit d'abord) ou g∘f (f agit d'abord). */
+export type OrdreCompo = 'fg' | 'gf'
+/** Équation trigonométrique des solutions sur le cercle : sin x = sin α, cos x = cos α, tan x = tan α. */
+export type EquationCercle = 'sin' | 'cos' | 'tan'
+/** Cadres du cours : sortes et couleurs des encadrés du cours (`components/chapter/Callouts.tsx`, jetons CLAIRS de
+ * `index.css` — la page blanche est toujours claire) ; le mot du titre est toujours écrit (jamais la couleur seule).
+ * Définition vert (`--good`), propriété violet (`--plan`), méthode orange (`--accent`), attention rouge (`--bad`, comme le
+ * « piège » et l'attention de la page du cours), exemple bleu (`--sky`, comme l'exemple de la page du cours) ; fonds
+ * éclaircis (mêlés de blanc) pour rester lisibles de loin. */
+export type SorteCadre = 'definition' | 'propriete' | 'methode' | 'attention' | 'exemple'
+export const SORTES_CADRE: { v: SorteCadre; nom: string; trait: string; fond: string; encre: string }[] = [
+  { v: 'definition', nom: 'Définition', trait: '#2f7a4f', fond: '#ebf6ef', encre: '#24603e' },
+  { v: 'propriete', nom: 'Propriété', trait: '#5b4ea3', fond: '#f4f2fb', encre: '#443a80' },
+  { v: 'methode', nom: 'Méthode', trait: '#b65c1f', fond: '#f9efe5', encre: '#7a3c11' },
+  { v: 'attention', nom: 'Attention', trait: '#b23a3a', fond: '#faecec', encre: '#8e2b2b' },
+  { v: 'exemple', nom: 'Exemple', trait: '#2f6fb0', fond: '#ebf2fa', encre: '#1f4e7d' },
 ]
 
 /** Forme du triangle annoté (un schéma, jamais une construction à l'échelle). */
@@ -173,6 +225,38 @@ export interface ReglagesGabarit {
   colonnesLibre: number
   enteteLigneLibre: boolean
   enteteColonneLibre: boolean
+  // ----- lot 2 (11/12/2026) : absents d'une ancienne séance = valeurs par défaut -----
+  /** Histogramme / bâtons : forme, nombre de classes ou de valeurs (2 à 10), axe vertical de 0 à `maxHisto` (pas
+   * `pasHisto`, au plus 40 graduations), polygone des effectifs cumulés (option CALCULÉE, décochée d'office). */
+  modeHisto: ModeHisto
+  colonnesHisto: number
+  maxHisto: number
+  pasHisto: number
+  cumulHisto: boolean
+  /** Tableau à deux variables : points (2 à 12), colonnes xᵢyᵢ, xᵢ², yᵢ², ligne Σ, disposition. */
+  points2V: number
+  xy2V: boolean
+  x22V: boolean
+  y22V: boolean
+  somme2V: boolean
+  orientation2V: OrientationStat
+  /** Tableau de dichotomie : étapes (1 à 12), ligne « f(x) = … sur … », colonne b − a. */
+  etapesDicho: number
+  fonctionDicho: boolean
+  longueurDicho: boolean
+  /** Chaîne de composition : ordre, trois machines, cases des domaines. */
+  ordreCompo: OrdreCompo
+  troisCompo: boolean
+  domainesCompo: boolean
+  /** Solutions sur le cercle : équation. */
+  equationCercle: EquationCercle
+  /** Principe multiplicatif : cases (2 à 8), libellé de chaque étape au-dessus. */
+  casesMulti: number
+  libellesMulti: boolean
+  /** Cadre du cours : sorte, lignes de texte (1 à 10), case du titre. */
+  sorteCadre: SorteCadre
+  lignesCadre: number
+  titreCadre: boolean
 }
 
 export const REGLAGES_DEFAUT: ReglagesGabarit = {
@@ -222,6 +306,29 @@ export const REGLAGES_DEFAUT: ReglagesGabarit = {
   colonnesLibre: 4,
   enteteLigneLibre: true,
   enteteColonneLibre: false,
+  modeHisto: 'histogramme',
+  colonnesHisto: 4,
+  maxHisto: 10,
+  pasHisto: 1,
+  cumulHisto: false,
+  points2V: 5,
+  xy2V: true,
+  x22V: true,
+  y22V: false,
+  somme2V: true,
+  orientation2V: 'vertical',
+  etapesDicho: 4,
+  fonctionDicho: true,
+  longueurDicho: false,
+  ordreCompo: 'fg',
+  troisCompo: false,
+  domainesCompo: true,
+  equationCercle: 'sin',
+  casesMulti: 3,
+  libellesMulti: false,
+  sorteCadre: 'definition',
+  lignesCadre: 3,
+  titreCadre: true,
 }
 
 const oui = (v: unknown, defaut: boolean) => (typeof v === 'boolean' ? v : defaut)
@@ -246,6 +353,10 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
   for (const k of LIGNES_STAT) if (typeof x.lignesStat?.[k] === 'boolean') ls[k] = x.lignesStat[k]
   if (!LIGNES_STAT.some((k) => ls[k])) ls.valeur = true
   const lignesPascal = borne(x.lignesPascal, 1, 10, d.lignesPascal)
+  // Histogramme : axe vertical de 0 à max (nombre > 0), pas > 0, au plus 40 graduations ; sinon l'axe par défaut.
+  let maxHisto = typeof x.maxHisto === 'number' && Number.isFinite(x.maxHisto) && x.maxHisto > 0 && x.maxHisto <= 100000 ? x.maxHisto : d.maxHisto
+  let pasHisto = typeof x.pasHisto === 'number' && Number.isFinite(x.pasHisto) && x.pasHisto > 0 ? x.pasHisto : d.pasHisto
+  if (maxHisto / pasHisto > 40 + 1e-9 || maxHisto / pasHisto < 1 - 1e-9) [maxHisto, pasHisto] = [d.maxHisto, d.pasHisto]
   return {
     facteurs: borne(x.facteurs, 1, 4, d.facteurs),
     valeurs: borne(x.valeurs, 1, 4, d.valeurs),
@@ -294,6 +405,29 @@ export function reglagesComplets(r: Partial<ReglagesGabarit> | undefined): Regla
     colonnesLibre: borne(x.colonnesLibre, 1, 12, d.colonnesLibre),
     enteteLigneLibre: oui(x.enteteLigneLibre, d.enteteLigneLibre),
     enteteColonneLibre: oui(x.enteteColonneLibre, d.enteteColonneLibre),
+    modeHisto: x.modeHisto === 'batons' ? 'batons' : 'histogramme',
+    colonnesHisto: borne(x.colonnesHisto, 2, 10, d.colonnesHisto),
+    maxHisto,
+    pasHisto,
+    cumulHisto: oui(x.cumulHisto, d.cumulHisto),
+    points2V: borne(x.points2V, 2, 12, d.points2V),
+    xy2V: oui(x.xy2V, d.xy2V),
+    x22V: oui(x.x22V, d.x22V),
+    y22V: oui(x.y22V, d.y22V),
+    somme2V: oui(x.somme2V, d.somme2V),
+    orientation2V: x.orientation2V === 'horizontal' ? 'horizontal' : 'vertical',
+    etapesDicho: borne(x.etapesDicho, 1, 12, d.etapesDicho),
+    fonctionDicho: oui(x.fonctionDicho, d.fonctionDicho),
+    longueurDicho: oui(x.longueurDicho, d.longueurDicho),
+    ordreCompo: x.ordreCompo === 'gf' ? 'gf' : 'fg',
+    troisCompo: oui(x.troisCompo, d.troisCompo),
+    domainesCompo: oui(x.domainesCompo, d.domainesCompo),
+    equationCercle: x.equationCercle === 'cos' || x.equationCercle === 'tan' ? x.equationCercle : 'sin',
+    casesMulti: borne(x.casesMulti, 2, 8, d.casesMulti),
+    libellesMulti: oui(x.libellesMulti, d.libellesMulti),
+    sorteCadre: SORTES_CADRE.some((c) => c.v === x.sorteCadre) ? (x.sorteCadre as SorteCadre) : d.sorteCadre,
+    lignesCadre: borne(x.lignesCadre, 1, 10, d.lignesCadre),
+    titreCadre: oui(x.titreCadre, d.titreCadre),
   }
 }
 
@@ -377,6 +511,13 @@ export const NOMS_GABARITS: Record<TypeGabarit, string> = {
   gauss: 'Plan de Gauss',
   pascal: 'Triangle de Pascal',
   libre: 'Tableau libre',
+  histogramme: 'Histogramme / bâtons',
+  deuxVariables: 'Tableau à deux variables',
+  dichotomie: 'Tableau de dichotomie',
+  composition: 'Chaîne de composition',
+  solutions: 'Solutions sur le cercle',
+  multiplicatif: 'Principe multiplicatif',
+  cadre: 'Cadre du cours',
 }
 export const TYPES_GABARITS = Object.keys(NOMS_GABARITS) as TypeGabarit[]
 /** Type connu (lecture tolérante : un gabarit d'un type inconnu ou abîmé est ignoré, jamais une erreur). */
@@ -546,6 +687,10 @@ export function saisieVersLatex(saisie: string): string {
   const garder = (latex: string) => `\uE000${gardes.push(latex) - 1}\uE001`
   return t
     .replace(/([A-Za-z])\u0304/g, (_, l: string) => garder(`\\overline{${l}}`))
+    // Lot 2 (cadres du cours) : élision (« l’hypoténuse », « d'un ») et ordinal (« 1er », « 2e ») écrits en texte, jamais une
+    // lettre de maths ; « f'(x) » (prime) n'est pas touché (pas de mot après l'apostrophe).
+    .replace(/\b([A-Za-z])(['’])(?=[A-Za-zÀ-ÿ]{2,})/g, (_, l: string, a: string) => garder(`\\text{${l}${a === "'" ? '’' : a}}`))
+    .replace(/\b(\d+)(er|re|e|ème|eme)(?![A-Za-zÀ-ÿ])/g, (_, d: string, s: string) => garder(`\\text{${d}${s}}`))
     .replace(/[\\#$%&{}~^]/g, (c) => (c === '^' ? '^' : c === '\\' ? '' : `\\${c}`))
     .replace(/√\s*(\(([^()]*)\)|\d+(?:[.,]\d+)?|[A-Za-z])/g, (_, tout: string, dedans: string | undefined) => `${garder('\\sqrt')}{${dedans ?? tout}}`)
     .replace(/°/g, () => garder('^{\\circ}'))
@@ -603,6 +748,8 @@ export interface CaseGabarit {
   inerte?: boolean
   /** Couleur de fond (en-têtes du tableau à double entrée). */
   teinte?: string
+  /** Texte aligné à gauche (lignes d'un cadre du cours, lot 2) ; absent = centré comme avant. */
+  gauche?: boolean
 }
 
 /** Poignée à glisser (point M du cercle trigonométrique) : position et centre du cercle, px à l'échelle 1. */
@@ -1083,6 +1230,20 @@ export function disposer(g: Gabarit): Disposition {
       return pascal(g)
     case 'libre':
       return libre(g)
+    case 'histogramme':
+      return histogramme(g)
+    case 'deuxVariables':
+      return deuxVariables(g)
+    case 'dichotomie':
+      return dichotomie(g)
+    case 'composition':
+      return composition(g)
+    case 'solutions':
+      return solutionsCercle(g)
+    case 'multiplicatif':
+      return multiplicatif(g)
+    case 'cadre':
+      return cadre(g)
     default:
       // Type inconnu (séance abîmée, version plus récente) : rien à dessiner, jamais une erreur.
       return { w: 1, h: 1, formes: [], cases: [] }
@@ -1110,7 +1271,18 @@ export function nouveauGabarit(type: TypeGabarit, r: ReglagesGabarit, id: string
     g.zRe = ''
     g.zIm = ''
   }
+  if (type === 'solutions') {
+    g.angle = ''
+    g.unite = 'deg'
+  }
   const d = disposer(g)
+  // Solutions sur le cercle (lot 2) : comme le cercle, à gauche, son panneau à côté (à droite).
+  if (type === 'solutions') {
+    g.k = Math.round(Math.min(1, 800 / d.w, 600 / d.h) * 1000) / 1000
+    g.x = 16
+    g.y = Math.round(Math.max(96, Math.min(130, (720 - d.h * g.k) / 2 - 20)))
+    return g
+  }
   // Cercle : son panneau se met à côté (pas de clavier dessous), il peut prendre presque toute la hauteur, à gauche.
   const cercleG = type === 'cercle'
   // Plan de Gauss (lot 1) : à gauche, assez petit pour que le panneau « Placer le point » tienne à sa droite.
@@ -1190,6 +1362,9 @@ export function ajouterColonne(g: Gabarit): Gabarit | null {
   else if (g.type === 'doubleEntree') r.colonnesDE = Math.min(6, r.colonnesDE + 1)
   else if (g.type === 'horner') r.degreHorner = Math.min(6, r.degreHorner + 1)
   else if (g.type === 'libre') r.colonnesLibre = Math.min(12, r.colonnesLibre + 1)
+  else if (g.type === 'histogramme') r.colonnesHisto = Math.min(10, r.colonnesHisto + 1)
+  else if (g.type === 'multiplicatif') r.casesMulti = Math.min(8, r.casesMulti + 1)
+  else if (g.type === 'deuxVariables') return ajouter2V(g, sens2V(g, 'colonne'))
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
@@ -1203,6 +1378,9 @@ export function ajouterLigne(g: Gabarit): Gabarit | null {
   else if (g.type === 'doubleEntree') r.lignesDE = Math.min(6, r.lignesDE + 1)
   else if (g.type === 'pascal') r.lignesPascal = Math.min(10, r.lignesPascal + 1)
   else if (g.type === 'libre') r.lignesLibre = Math.min(12, r.lignesLibre + 1)
+  else if (g.type === 'dichotomie') r.etapesDicho = Math.min(12, r.etapesDicho + 1)
+  else if (g.type === 'cadre') r.lignesCadre = Math.min(10, r.lignesCadre + 1)
+  else if (g.type === 'deuxVariables') return ajouter2V(g, sens2V(g, 'ligne'))
   else return null
   return { ...g, r: reglagesComplets(r) }
 }
@@ -1214,7 +1392,10 @@ export const peutAjouterColonne = (g: Gabarit) =>
   (g.type === 'doubleEntree' && g.r.colonnesDE < 6) ||
   (g.type === 'horner' && g.r.degreHorner < 6) ||
   (g.type === 'loi' && peutLoi(g, sensLoi(g, 'colonne'))) ||
-  (g.type === 'libre' && g.r.colonnesLibre < 12)
+  (g.type === 'libre' && g.r.colonnesLibre < 12) ||
+  (g.type === 'histogramme' && g.r.colonnesHisto < 10) ||
+  (g.type === 'multiplicatif' && g.r.casesMulti < 8) ||
+  (g.type === 'deuxVariables' && peut2V(g, sens2V(g, 'colonne')))
 export const peutAjouterLigne = (g: Gabarit) =>
   (g.type === 'signes' && g.r.facteurs < 4) ||
   (g.type === 'valeurs' && g.r.lignesValeurs < 3) ||
@@ -1223,10 +1404,13 @@ export const peutAjouterLigne = (g: Gabarit) =>
   (g.type === 'doubleEntree' && g.r.lignesDE < 6) ||
   (g.type === 'loi' && peutLoi(g, sensLoi(g, 'ligne'))) ||
   (g.type === 'pascal' && g.r.lignesPascal < 10) ||
-  (g.type === 'libre' && g.r.lignesLibre < 12)
+  (g.type === 'libre' && g.r.lignesLibre < 12) ||
+  (g.type === 'dichotomie' && g.r.etapesDicho < 12) ||
+  (g.type === 'cadre' && g.r.lignesCadre < 10) ||
+  (g.type === 'deuxVariables' && peut2V(g, sens2V(g, 'ligne')))
 /** Types dont la petite barre propose « + colonne » / « + ligne » (le bouton est grisé quand on ne peut plus ajouter). */
-export const AVEC_COLONNE: TypeGabarit[] = ['signes', 'variations', 'statistique', 'valeurs', 'doubleEntree', 'horner', 'loi', 'libre']
-export const AVEC_LIGNE: TypeGabarit[] = ['signes', 'valeurs', 'variations', 'statistique', 'doubleEntree', 'loi', 'pascal', 'libre']
+export const AVEC_COLONNE: TypeGabarit[] = ['signes', 'variations', 'statistique', 'valeurs', 'doubleEntree', 'horner', 'loi', 'libre', 'histogramme', 'deuxVariables', 'multiplicatif']
+export const AVEC_LIGNE: TypeGabarit[] = ['signes', 'valeurs', 'variations', 'statistique', 'doubleEntree', 'loi', 'pascal', 'libre', 'deuxVariables', 'dichotomie', 'cadre']
 
 /** Tableau de variations : ajouter / retirer la ligne de f″. Retirer GARDE ce qui y était tapé (caché) : la remettre le
  * fait revenir ; Ctrl+Z défait l'un comme l'autre. */
@@ -1264,12 +1448,14 @@ const BORNES_PAGE = { gauche: 4, droite: 1276, haut: 70, bas: 656 }
  * le retourner lui rend sa taille d'avant, tant que le professeur ne l'a pas changée lui-même.
  */
 export function tournerStat(g: Gabarit, bornes = BORNES_PAGE): Gabarit | null {
-  if (g.type !== 'statistique' && g.type !== 'loi') return null
-  // Tableau de la loi de X (lot 1 du 11/12/2026) : même geste, sa propre disposition (`orientationLoi`).
+  if (g.type !== 'statistique' && g.type !== 'loi' && g.type !== 'deuxVariables') return null
+  // Tableau de la loi de X (lot 1 du 11/12/2026) et tableau à deux variables (lot 2) : même geste, leur propre disposition.
   const r =
     g.type === 'loi'
       ? reglagesComplets({ ...g.r, orientationLoi: g.r.orientationLoi === 'vertical' ? 'horizontal' : 'vertical' })
-      : reglagesComplets({ ...g.r, orientationStat: g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical' })
+      : g.type === 'deuxVariables'
+        ? reglagesComplets({ ...g.r, orientation2V: g.r.orientation2V === 'vertical' ? 'horizontal' : 'vertical' })
+        : reglagesComplets({ ...g.r, orientationStat: g.r.orientationStat === 'vertical' ? 'horizontal' : 'vertical' })
   const d = disposer({ ...g, r })
   const voulu = g.kVoulu !== undefined && g.kAuto === g.k ? g.kVoulu : g.k
   const k = Math.min(voulu, Math.floor(Math.min((bornes.droite - bornes.gauche) / d.w, (bornes.bas - bornes.haut) / d.h) * 1000) / 1000)
@@ -2205,4 +2391,478 @@ function libre(g: Gabarit): Disposition {
       cases.push({ id: `c${i}-${j}`, x: j * CW, y: i * H, w: CW, h: H, nom: `${entete ? 'en-tête, ' : ''}ligne ${i + 1}, colonne ${j + 1}`, hachuree: !entete, taille: 26 })
     }
   return { w, h, formes, cases }
+}
+
+// ---------- lot 2 de « projection 3 » (11/12/2026) ----------
+
+/** Texte tapé par la classe, recopié dans un message KaTeX `\text{…}` : sans les caractères spéciaux de LaTeX. */
+const pourTexte = (t: string) => t.trim().replace(/[\\{}$%&#^_~]/g, '')
+
+/**
+ * Histogramme / bâtons : effectifs TAPÉS (cases `n-j`) lus colonne par colonne. Une barre n'est DESSINÉE que pour un
+ * effectif lisible, positif, qui tient dans l'axe (dessiner ce qui est tapé n'est pas calculer) ; le premier souci est dit
+ * en clair (illisible, négatif, au-dessus de l'axe), la saisie est gardée.
+ */
+export function lireHisto(g: Pick<Gabarit, 'cases' | 'r'>): { valeurs: (number | null)[]; message: string | null } {
+  const valeurs: (number | null)[] = []
+  let message: string | null = null
+  for (let j = 0; j < g.r.colonnesHisto; j++) {
+    const t = g.cases[`n-${j}`] ?? ''
+    if (!t.trim()) {
+      valeurs.push(null)
+      continue
+    }
+    const v = lireNombre(t)
+    let souci: string | null = null
+    if (v === null) souci = `Colonne ${j + 1} : « ${pourTexte(t)} » n'est pas un nombre.`
+    else if (v < 0) souci = `Colonne ${j + 1} : un effectif ne peut pas être négatif.`
+    else if (v > g.r.maxHisto + 1e-9) souci = `Colonne ${j + 1} : ${texteNombre(v)} dépasse l'axe (jusqu'à ${texteNombre(g.r.maxHisto)}) : agrandissez l'axe.`
+    if (souci) message ??= souci
+    valeurs.push(souci ? null : v)
+  }
+  return { valeurs, message }
+}
+
+/** Effectifs cumulés (SEULE exception de l'histogramme, en option, comme le contrôle Σ P = 1) : seulement quand TOUS les
+ * effectifs tapés sont lisibles et positifs ; sinon null (rien n'est écrit, rien n'est dessiné). */
+export function cumulsHisto(g: Pick<Gabarit, 'cases' | 'r'>): number[] | null {
+  const vs = Array.from({ length: g.r.colonnesHisto }, (_, j) => lireNombre(g.cases[`n-${j}`]))
+  if (vs.some((v) => v === null || v < 0)) return null
+  let s = 0
+  return (vs as number[]).map((v) => Math.round((s += v) * 1e9) / 1e9)
+}
+
+/**
+ * Histogramme (classes contiguës, barres collées ; bornes des classes en cases `b-0 … b-n` sous l'axe) ou diagramme en
+ * bâtons (valeurs `v-j` dans le tableau, bâtons séparés), comme le chapitre de statistique de 4e (xᵢ, nᵢ, [a ; b[).
+ * Tableau sous le graphique aligné sur les barres : effectifs `n-j` (mêmes cases dans les deux formes). Axe vertical de 0
+ * à `maxHisto`, nom des axes (`ay` « nᵢ », `ax` « xᵢ »). Option « polygone des effectifs cumulés » (histogramme) : cumuls
+ * CALCULÉS (gris « calculé ») et polygone aux bornes supérieures, seulement quand tous les effectifs sont tapés.
+ */
+function histogramme(g: Gabarit): Disposition {
+  const n = g.r.colonnesHisto
+  const hist = g.r.modeHisto === 'histogramme'
+  const { maxHisto: max, pasHisto: pas } = g.r
+  const C = n <= 6 ? 112 : 92
+  const X0 = 224
+  const LAB = 190
+  const T = 60
+  const HG = 300
+  const yAxe = T + HG
+  const Y = (v: number) => yAxe - (v / max) * HG
+  const xFin = X0 + n * C + 24
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  // Graduations de l'axe vertical, quadrillage léger.
+  const nb = Math.max(1, Math.floor(max / pas + 1e-9))
+  const tous = Math.max(1, Math.ceil(30 / ((HG * pas) / max)))
+  for (let i = 1; i <= nb; i++) {
+    const y = Y(i * pas)
+    formes.push({ f: 'ligne', x1: LAB, y1: y, x2: xFin, y2: y, ep: 1, couleur: '#dfe7ec' })
+    formes.push({ f: 'ligne', x1: LAB - 8, y1: y, x2: LAB, y2: y, ep: 2.5, couleur: TRAIT })
+    if (i % tous === 0) formes.push({ f: 'texte', x: LAB - 14, y: y + 8, t: texteNombre(i * pas), taille: 22, couleur: '#51626f', ancre: 'end', police: 'mono' })
+  }
+  formes.push({ f: 'texte', x: LAB - 14, y: yAxe + 8, t: '0', taille: 22, couleur: '#51626f', ancre: 'end', police: 'mono' })
+  const { valeurs, message } = lireHisto(g)
+  // Barres (ou bâtons) : SOUS les axes.
+  for (let j = 0; j < n; j++) {
+    const v = valeurs[j]
+    if (v === null || v === 0) continue
+    if (hist) formes.push({ f: 'rect', x: X0 + j * C, y: Y(v), w: C, h: yAxe - Y(v), fond: 'rgb(29 82 168 / 0.2)', bord: BLEU_A, ep: 3 })
+    else formes.push({ f: 'rect', x: X0 + j * C + C / 2 - 6, y: Y(v), w: 12, h: yAxe - Y(v), fond: BLEU_A })
+  }
+  formes.push({ f: 'ligne', x1: LAB, y1: yAxe + 6, x2: LAB, y2: T - 24, ep: 3, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${LAB - 10} ${T - 18} L ${LAB} ${T - 38} L ${LAB + 10} ${T - 18} Z`, fond: TRAIT })
+  formes.push({ f: 'ligne', x1: LAB - 6, y1: yAxe, x2: xFin + 22, y2: yAxe, ep: 3, couleur: TRAIT })
+  formes.push({ f: 'chemin', d: `M ${xFin + 18} ${yAxe - 10} L ${xFin + 38} ${yAxe} L ${xFin + 18} ${yAxe + 10} Z`, fond: TRAIT })
+  cases.push({ id: 'ay', x: LAB + 14, y: 0, w: 130, h: 46, defaut: 'n_i', nom: 'nom de l’axe vertical', taille: 28 })
+  cases.push({ id: 'ax', x: xFin + 4, y: yAxe - 56, w: 110, h: 46, defaut: 'x_i', nom: 'nom de l’axe horizontal', taille: 28 })
+  if (hist) {
+    for (let j = 0; j <= n; j++) {
+      const x = X0 + j * C
+      formes.push({ f: 'ligne', x1: x, y1: yAxe, x2: x, y2: yAxe + 9, ep: 2.5, couleur: TRAIT })
+      cases.push({ id: `b-${j}`, x: x - (C - 14) / 2, y: yAxe + 12, w: C - 14, h: 44, nom: `borne ${j + 1} des classes`, hachuree: true, taille: 24 })
+    }
+  } else for (let j = 0; j < n; j++) formes.push({ f: 'ligne', x1: X0 + j * C + C / 2, y1: yAxe, x2: X0 + j * C + C / 2, y2: yAxe + 9, ep: 2.5, couleur: TRAIT })
+  // Tableau aligné sur les barres.
+  const cumul = hist && g.r.cumulHisto
+  const cum = cumul ? cumulsHisto(g) : null
+  const rangs: ('v' | 'n' | 'c')[] = hist ? ['n', ...(cumul ? (['c'] as const) : [])] : ['v', 'n']
+  const H = 58
+  const yT = hist ? yAxe + 70 : yAxe + 20
+  const wT = X0 + n * C
+  formes.push({ f: 'rect', x: 0, y: yT, w: wT, h: rangs.length * H, fond: '#fff', bord: TRAIT, ep: 2.5 })
+  formes.push({ f: 'ligne', x1: X0, y1: yT, x2: X0, y2: yT + rangs.length * H, ep: 2.5 })
+  for (let j = 1; j < n; j++) formes.push({ f: 'ligne', x1: X0 + j * C, y1: yT, x2: X0 + j * C, y2: yT + rangs.length * H, ep: 1.6 })
+  for (let i = 1; i < rangs.length; i++) formes.push({ f: 'ligne', x1: 0, y1: yT + i * H, x2: wT, y2: yT + i * H, ep: 1.6 })
+  rangs.forEach((rg, i) => {
+    const y = yT + i * H
+    if (rg === 'c') {
+      formes.unshift({ f: 'rect', x: X0, y, w: n * C, h: H, fond: '#f4f4f1' })
+      cases.push({ id: 'etq-cumul', x: 0, y, w: X0, h: H, latex: '\\text{Effectif cumulé}', inerte: true, taille: 22, couleur: TRAIT, nom: 'effectif cumulé' })
+      for (let j = 0; j < n; j++) cases.push({ id: `cum-${j}`, x: X0 + j * C, y, w: C, h: H, latex: cum ? latexNombre(cum[j]) : '', inerte: true, calcule: !!cum, taille: 26, nom: `effectif cumulé, colonne ${j + 1}` })
+      return
+    }
+    const nomL = rg === 'v' ? 'Valeur x_i' : 'Effectif n_i'
+    cases.push({ id: `l-${rg}`, x: 0, y, w: X0, h: H, defaut: nomL, nom: `nom de la ligne ${i + 1}`, taille: 24 })
+    for (let j = 0; j < n; j++) cases.push({ id: `${rg}-${j}`, x: X0 + j * C, y, w: C, h: H, nom: `${rg === 'v' ? 'valeur' : 'effectif'}, colonne ${j + 1}`, hachuree: true, taille: 26 })
+  })
+  // Polygone des effectifs cumulés (aux bornes supérieures, départ à 0 sur la première borne).
+  let note: { t: string; erreur: boolean } | null = message ? { t: message, erreur: true } : null
+  if (cumul) {
+    if (cum && cum[n - 1] > max + 1e-9) note ??= { t: `Les effectifs cumulés montent jusqu'à ${texteNombre(cum[n - 1])} : l'axe s'arrête à ${texteNombre(max)}. Agrandissez-le.`, erreur: true }
+    else if (cum) {
+      const pts: [number, number][] = [[X0, yAxe], ...cum.map((c, j): [number, number] => [X0 + (j + 1) * C, Y(c)])]
+      formes.push({ f: 'chemin', d: pts.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${Math.round(y * 10) / 10}`).join(' '), bord: MEDIANE, ep: 4, rond: true })
+      for (const [x, y] of pts) formes.push({ f: 'cercle', cx: x, cy: Math.round(y * 10) / 10, r: 6, bord: MEDIANE, fond: MEDIANE, ep: 2 })
+      formes.push({ f: 'texte', x: xFin, y: 30, t: 'polygone des effectifs cumulés', taille: 20, couleur: '#7a3c11', ancre: 'end', gras: true, police: 'sans' })
+    } else note ??= { t: 'Le polygone des effectifs cumulés se dessine dès que tous les effectifs sont tapés.', erreur: false }
+  }
+  const yN = yT + rangs.length * H + 8
+  if (note) cases.push({ id: 'etq-message', x: 0, y: yN, w: Math.max(wT, 640), h: 44, latex: `\\text{${note.t}}`, inerte: true, taille: 21, couleur: note.erreur ? '#a3410a' : '#6b7a86', nom: 'message' })
+  return { w: Math.max(xFin + 118, 640), h: yN + 50, formes, cases }
+}
+
+/** Colonnes (ou lignes) du tableau à deux variables, dans l'ordre (identifiants stables : `l-…`, `c-…-j`, `t-…`). */
+export function lignes2V(r: ReglagesGabarit): { id: string; defaut: string }[] {
+  return [
+    { id: 'x', defaut: 'x_i' },
+    { id: 'y', defaut: 'y_i' },
+    ...(r.xy2V ? [{ id: 'xy', defaut: 'x_i·y_i' }] : []),
+    ...(r.x22V ? [{ id: 'x2', defaut: 'x_i²' }] : []),
+    ...(r.y22V ? [{ id: 'y2', defaut: 'y_i²' }] : []),
+  ]
+}
+const prochaine2V = (r: ReglagesGabarit): 'xy2V' | 'x22V' | 'y22V' | null => (!r.xy2V ? 'xy2V' : !r.x22V ? 'x22V' : !r.y22V ? 'y22V' : null)
+/** Deux variables, comme le tableau statistique : « + colonne » / « + ligne » gardent leur sens géométrique (un point de
+ * plus, ou la colonne facultative suivante xᵢyᵢ → xᵢ² → yᵢ²). */
+const sens2V = (g: Gabarit, geste: 'colonne' | 'ligne'): 'valeur' | 'caracteristique' => ((g.r.orientation2V === 'vertical') === (geste === 'ligne') ? 'valeur' : 'caracteristique')
+function ajouter2V(g: Gabarit, quoi: 'valeur' | 'caracteristique'): Gabarit | null {
+  const r = { ...g.r }
+  if (quoi === 'valeur') {
+    if (r.points2V >= 12) return null
+    r.points2V += 1
+  } else {
+    const k = prochaine2V(r)
+    if (!k) return null
+    r[k] = true
+  }
+  return { ...g, r: reglagesComplets(r) }
+}
+const peut2V = (g: Gabarit, quoi: 'valeur' | 'caracteristique') => (quoi === 'valeur' ? g.r.points2V < 12 : prochaine2V(g.r) !== null)
+/** Ce que fait « + colonne » / « + ligne » du tableau à deux variables (titre du bouton). */
+export function aideAjout2V(g: Gabarit, geste: 'colonne' | 'ligne'): string {
+  if (sens2V(g, geste) === 'valeur') return 'Un point de plus (xᵢ ; yᵢ)'
+  const k = prochaine2V(g.r)
+  return k === 'xy2V' ? 'Ajouter xᵢ·yᵢ' : k === 'x22V' ? 'Ajouter xᵢ²' : k === 'y22V' ? 'Ajouter yᵢ²' : 'Toutes les colonnes sont déjà dans le tableau'
+}
+
+/**
+ * Tableau à deux variables (5e, statistique à deux variables) : xᵢ, yᵢ et, en option, xᵢyᵢ, xᵢ², yᵢ² ; ligne (ou colonne)
+ * Σ, en-tête « Σ » inerte ; vertical (une ligne par point, comme au cours, d'office) ou horizontal, MÊMES identifiants
+ * (« Tourner » transpose). Rien n'est calculé.
+ */
+function deuxVariables(g: Gabarit): Disposition {
+  const lignes = lignes2V(g.r)
+  const g2: Gabarit = { ...g, r: { ...g.r, colonnes: g.r.points2V } }
+  const d = g.r.orientation2V === 'vertical' ? tableauColonnes(g2, lignes, 170, 64, 58, g.r.somme2V) : tableauLignes(g2, lignes, 170, 96, 64, g.r.somme2V)
+  const formes = [...d.formes]
+  const cases: CaseGabarit[] = []
+  for (const c of d.cases) {
+    if (c.id === 't-x') {
+      cases.push({ ...c, defaut: undefined, latex: '\\Sigma', inerte: true, hachuree: false, taille: 34, nom: 'somme' })
+      formes.unshift({ f: 'rect', x: c.x, y: c.y, w: c.w, h: c.h, fond: ENTETE_FOND })
+      continue
+    }
+    cases.push(c.id.startsWith('t-') ? { ...c, nom: c.nom.replace(/, total$/, ', somme') } : c)
+  }
+  return { w: d.w, h: d.h, formes, cases }
+}
+
+/** Colonnes du tableau de dichotomie (identifiants stables : en-tête `h-<col>`, cases `<col>-<i>`). */
+const COLONNES_DICHO = [
+  { id: 'a', defaut: 'a', w: 130 },
+  { id: 'b', defaut: 'b', w: 130 },
+  { id: 'm', defaut: 'm', w: 150 },
+  { id: 'fm', defaut: 'f(m)', w: 160 },
+  { id: 's', defaut: 'signe de f(m)', w: 190 },
+  { id: 'int', defaut: 'nouvel intervalle', w: 260 },
+  { id: 'lg', defaut: 'b − a', w: 140 },
+] as const
+
+/**
+ * Tableau de dichotomie (5e (6h), continuité) : ligne « f(x) = … sur … » (option), puis colonnes a, b, m, f(m), signe de
+ * f(m), nouvel intervalle (et b − a en option), une ligne par étape (numérotée), « + ligne ». En-têtes renommables (« c »
+ * au lieu de « m »…). Rien n'est calculé.
+ */
+function dichotomie(g: Gabarit): Disposition {
+  const cols = COLONNES_DICHO.filter((c) => c.id !== 'lg' || g.r.longueurDicho)
+  const N = g.r.etapesDicho
+  const NUM = 84
+  const HE = 64
+  const H = 58
+  const y0 = g.r.fonctionDicho ? 76 : 0
+  const w = NUM + cols.reduce((s, c) => s + c.w, 0)
+  const h = y0 + HE + N * H
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  if (g.r.fonctionDicho) {
+    cases.push({ id: 'etq-fx', x: 0, y: 6, w: 110, h: 56, latex: 'f(x) =', inerte: true, taille: 28, couleur: TRAIT, nom: 'f(x) =' })
+    cases.push({ id: 'fx', x: 110, y: 6, w: Math.min(440, w - 420), h: 56, nom: 'expression de f', pointillee: true, taille: 28, gauche: true })
+    const x2 = 110 + Math.min(440, w - 420) + 10
+    cases.push({ id: 'etq-sur', x: x2, y: 6, w: 70, h: 56, latex: '\\text{sur}', inerte: true, taille: 26, couleur: TRAIT, nom: 'sur' })
+    cases.push({ id: 'i0', x: x2 + 70, y: 6, w: 220, h: 56, nom: 'intervalle de départ', pointillee: true, taille: 28, gauche: true })
+  }
+  formes.push({ f: 'rect', x: 0, y: y0, w, h: HE + N * H, fond: '#fff' })
+  formes.push({ f: 'rect', x: 0, y: y0, w, h: HE, fond: ENTETE_FOND })
+  formes.push({ f: 'rect', x: 0, y: y0, w, h: HE + N * H, bord: TRAIT, ep: 2.5 })
+  formes.push({ f: 'ligne', x1: 0, y1: y0 + HE, x2: w, y2: y0 + HE, ep: 3 })
+  for (let i = 1; i < N; i++) formes.push({ f: 'ligne', x1: 0, y1: y0 + HE + i * H, x2: w, y2: y0 + HE + i * H, ep: 1.6 })
+  let x = NUM
+  formes.push({ f: 'ligne', x1: NUM, y1: y0, x2: NUM, y2: h, ep: 2.5 })
+  cases.push({ id: 'etq-n', x: 0, y: y0, w: NUM, h: HE, latex: '\\text{étape}', inerte: true, taille: 20, couleur: '#51626f', nom: 'numéro de l’étape' })
+  for (let i = 0; i < N; i++) cases.push({ id: `etq-n${i}`, x: 0, y: y0 + HE + i * H, w: NUM, h: H, latex: String(i + 1), inerte: true, taille: 24, couleur: '#51626f', nom: `étape ${i + 1}` })
+  cols.forEach((c, k) => {
+    if (k > 0) formes.push({ f: 'ligne', x1: x, y1: y0, x2: x, y2: h, ep: 1.6 })
+    const nomCol = nomLisible(g, `h-${c.id}`, c.defaut)
+    cases.push({ id: `h-${c.id}`, x, y: y0, w: c.w, h: HE, defaut: c.defaut, nom: `en-tête de la colonne ${k + 1}`, taille: 24 })
+    for (let i = 0; i < N; i++) cases.push({ id: `${c.id}-${i}`, x, y: y0 + HE + i * H, w: c.w, h: H, nom: `${nomCol}, étape ${i + 1}`, hachuree: true, taille: c.id === 's' ? 32 : 26 })
+    x += c.w
+  })
+  return { w, h, formes, cases }
+}
+
+/** Noms des machines dans l'ordre où elles AGISSENT (la première reçoit x) : f∘g → g puis f ; g∘f → f puis g ; trois
+ * machines : f∘g∘h → h, g, f ; h∘g∘f → f, g, h. */
+export function nomsMachines(r: ReglagesGabarit): string[] {
+  if (r.ordreCompo === 'gf') return r.troisCompo ? ['f', 'g', 'h'] : ['f', 'g']
+  return r.troisCompo ? ['h', 'g', 'f'] : ['g', 'f']
+}
+
+/**
+ * Chaîne de composition (5e, rappels sur les fonctions), comme l'illustration du cours (x → g → g(x) → f → f(g(x))) :
+ * case d'entrée `e-0` (« x », ou un nombre), machines (boîtes, nom `nom-k`), flèches, cases des résultats `e-k` (vides, le
+ * nom symbolique au-dessus : « g(x) », « f(g(x)) », qui suit les noms TAPÉS), sous chaque machine « g(x) = » `expr-k` et
+ * « dom g = » `dom-k` (option), puis « (f∘g)(x) = » `compo` et « dom (f∘g) = » `domc`. Ordre (f∘g / g∘f) et trois machines :
+ * réglages (cases par POSITION : leur contenu reste). Rien n'est calculé.
+ */
+function composition(g: Gabarit): Disposition {
+  const noms = nomsMachines(g.r)
+  const m = noms.length
+  const dom = g.r.domainesCompo
+  const nm = (k: number) => saisieVersLatex(texteCase(g, { id: `nom-${k}`, defaut: noms[k] })) || noms[k]
+  const nomTexte = (k: number) => nomLisible(g, `nom-${k}`, noms[k])
+  const CY = 110
+  const BW = 150
+  const BH = 104
+  const FL = 70
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const fleche = (x1: number, x2: number) => {
+    formes.push({ f: 'ligne', x1, y1: CY, x2: x2 - 14, y2: CY, ep: 3.5, couleur: TRAIT })
+    formes.push({ f: 'chemin', d: `M ${x2 - 18} ${CY - 11} L ${x2} ${CY} L ${x2 - 18} ${CY + 11} Z`, fond: TRAIT })
+  }
+  let x = 0
+  cases.push({ id: 'e-0', x, y: CY - 32, w: 110, h: 64, defaut: 'x', nom: 'valeur de départ', pointillee: true, taille: 34 })
+  x += 110
+  let symbole = 'x'
+  const centres: number[] = []
+  for (let k = 0; k < m; k++) {
+    fleche(x + 6, x + FL - 4)
+    x += FL
+    formes.push({ f: 'rect', x, y: CY - BH / 2, w: BW, h: BH, rx: 10, fond: k === m - 1 ? '#fbf3ea' : '#f4f7f9', bord: k === m - 1 ? MEDIANE : TRAIT, ep: 3.5 })
+    cases.push({ id: `nom-${k}`, x: x + 20, y: CY - 32, w: BW - 40, h: 64, defaut: noms[k], nom: `nom de la machine ${k + 1}`, taille: 44, couleur: k === m - 1 ? '#7a3c11' : undefined })
+    centres.push(x + BW / 2)
+    x += BW
+    fleche(x + 6, x + FL - 4)
+    x += FL
+    symbole = `${nm(k)}(${symbole})`
+    const wv = k === m - 1 ? 220 : 180
+    cases.push({ id: `etq-e${k + 1}`, x: x - 20, y: CY - 86, w: wv + 40, h: 44, latex: symbole, inerte: true, taille: 26, couleur: '#51626f', nom: `résultat ${k + 1}` })
+    cases.push({ id: `e-${k + 1}`, x, y: CY - 32, w: wv, h: 64, nom: `résultat de la machine ${nomTexte(k)}`, hachuree: true, taille: 32 })
+    x += wv
+  }
+  const w = x + 24
+  // Sous chaque machine : son expression et son domaine.
+  const LW = 120
+  const CW = 210
+  for (let k = 0; k < m; k++) {
+    const x0 = centres[k] - (LW + CW) / 2
+    cases.push({ id: `etq-expr${k}`, x: x0, y: CY + 70, w: LW, h: 52, latex: `${nm(k)}(x) =`, inerte: true, taille: 26, couleur: TRAIT, nom: `${nomTexte(k)}(x) =` })
+    cases.push({ id: `expr-${k}`, x: x0 + LW, y: CY + 70, w: CW, h: 52, nom: `expression de ${nomTexte(k)}`, hachuree: true, taille: 26 })
+    if (dom) {
+      cases.push({ id: `etq-dom${k}`, x: x0, y: CY + 128, w: LW, h: 52, latex: `\\text{dom } ${nm(k)} =`, inerte: true, taille: 24, couleur: TRAIT, nom: `domaine de ${nomTexte(k)}` })
+      cases.push({ id: `dom-${k}`, x: x0 + LW, y: CY + 128, w: CW, h: 52, nom: `domaine de ${nomTexte(k)}`, hachuree: true, taille: 26 })
+    }
+  }
+  // La fonction composée : accolade pointillée sous les machines, puis ses cases.
+  const rond = Array.from({ length: m }, (_, i) => nm(m - 1 - i)).join(' \\circ ')
+  const yA = CY + (dom ? 194 : 136)
+  formes.push({ f: 'chemin', d: `M ${centres[0]} ${yA} Q ${(centres[0] + centres[m - 1]) / 2} ${yA + 40} ${centres[m - 1]} ${yA}`, bord: MEDIANE, ep: 2.5, tirets: '6 6' })
+  const yC = yA + 34
+  const x0 = Math.max(0, (centres[0] + centres[m - 1]) / 2 - 330)
+  cases.push({ id: 'etq-compo', x: x0, y: yC, w: 210, h: 54, latex: `(${rond})(x) =`, inerte: true, taille: 26, couleur: '#7a3c11', nom: 'fonction composée' })
+  cases.push({ id: 'compo', x: x0 + 210, y: yC, w: 420, h: 54, nom: 'expression de la fonction composée', hachuree: true, taille: 26 })
+  let h = yC + 60
+  if (dom) {
+    cases.push({ id: 'etq-domc', x: x0, y: yC + 60, w: 210, h: 54, latex: `\\text{dom } (${rond}) =`, inerte: true, taille: 24, couleur: '#7a3c11', nom: 'domaine de la fonction composée' })
+    cases.push({ id: 'domc', x: x0 + 210, y: yC + 60, w: 420, h: 54, nom: 'domaine de la fonction composée', hachuree: true, taille: 26 })
+    h += 60
+  }
+  return { w: Math.max(w, x0 + 640), h: h + 4, formes, cases }
+}
+
+/** Second point solution sur le cercle (en degrés) : π − α (sinus), −α (cosinus), α + π (tangente). Placer n'est pas
+ * calculer : la classe écrit les solutions dans les cases. */
+export function angleSolution(deg: number, eq: EquationCercle): number {
+  return eq === 'sin' ? 180 - deg : eq === 'cos' ? -deg : deg + 180
+}
+
+/**
+ * Solutions sur le cercle (équations trigonométriques) : EXTENSION du cercle trigonométrique (même dessin : axes,
+ * graduations, angle α TAPÉ ou glissé en M, son arc orange), avec le second point placé et relié — π − α (sin x = sin α :
+ * même hauteur, trait horizontal), −α (cos x = cos α : même abscisse, trait vertical), α + π (tan x = tan α : diamétralement
+ * opposé, droite par O jusqu'à l'axe des tangentes) —, case de la valeur a sur l'axe (`va`), et à droite « x = … + 2kπ »
+ * (deux familles `x1`, `x2` ; une seule « + kπ » pour la tangente) en cases VIDES. L'équation est un réglage
+ * (`equationCercle`). Une ancienne séance avec un cercle ne change pas (type `cercle` intact).
+ */
+function solutionsCercle(g: Gabarit): Disposition {
+  const eq = g.r.equationCercle
+  const rad = (g.unite ?? 'deg') === 'rad'
+  const base = cercle({ ...g, voir: { cos: false, sin: false, tan: false, cot: false, associe: false, exactes: false } })
+  const { R, cx, cy, w } = cadreCercle({ voir: {} })
+  const formes = [...base.formes]
+  const cases = base.cases.filter((c) => c.id !== 'etq-m')
+  const poignees = (base.poignees ?? []).map((p) => ({ ...p, nom: p.nom.replace(/^Point M/, 'Point α') }))
+  const P = (deg: number): [number, number] => [cx + R * Math.cos((deg * Math.PI) / 180), cy - R * Math.sin((deg * Math.PI) / 180)]
+  const vert = '#2f7a4f'
+  const deg = lireAngle(g.angle, g.unite ?? 'deg')
+  if (eq === 'tan') formes.push({ f: 'ligne', x1: cx + R, y1: 30, x2: cx + R, y2: 2 * cy - 30, ep: 2, couleur: COULEURS_TRIGO.tan })
+  if (deg !== null) {
+    const d2 = angleSolution(deg, eq)
+    const [x1, y1] = P(deg)
+    const [x2, y2] = P(d2)
+    const c = Math.cos((deg * Math.PI) / 180)
+    // Le trait qui relie les deux points (et la valeur a lue sur l'axe).
+    if (eq === 'sin') {
+      formes.push({ f: 'ligne', x1: cx - R - 40, y1, x2: cx + R + 40, y2: y1, ep: 3, tirets: '10 7', couleur: COULEURS_TRIGO.sin })
+      formes.push({ f: 'cercle', cx, cy: y1, r: 7, bord: COULEURS_TRIGO.sin, fond: COULEURS_TRIGO.sin })
+      cases.push({ id: 'va', x: cx - 128, y: y1 - (y1 < cy ? 60 : -8), w: 112, h: 52, nom: 'valeur de sin x (a)', pointillee: true, fond: true, taille: 28, couleur: COULEURS_TRIGO.sin })
+    } else if (eq === 'cos') {
+      formes.push({ f: 'ligne', x1, y1: cy - R - 40, x2: x1, y2: cy + R + 40, ep: 3, tirets: '10 7', couleur: COULEURS_TRIGO.cos })
+      formes.push({ f: 'cercle', cx: x1, cy, r: 7, bord: COULEURS_TRIGO.cos, fond: COULEURS_TRIGO.cos })
+      cases.push({ id: 'va', x: x1 + (x1 >= cx ? 8 : -120), y: cy + 10, w: 112, h: 52, nom: 'valeur de cos x (a)', pointillee: true, fond: true, taille: 28, couleur: COULEURS_TRIGO.cos })
+    } else {
+      // Droite (OM) prolongée jusqu'à l'axe des tangentes x = 1 (si elle le coupe dans le dessin).
+      const t = Math.abs(c) > 1e-9 ? Math.tan((deg * Math.PI) / 180) : null
+      const yT = t === null ? null : cy - t * R
+      const dedans = yT !== null && yT >= 34 && yT <= 2 * cy - 34
+      const k = dedans ? 1 / Math.max(Math.abs(c), 1e-9) : 1.15
+      formes.push({ f: 'ligne', x1: cx - (x1 - cx) * k, y1: cy - (y1 - cy) * k, x2: cx + (x1 - cx) * k, y2: cy + (y1 - cy) * k, ep: 3, tirets: '10 7', couleur: COULEURS_TRIGO.tan })
+      if (dedans && yT !== null) {
+        formes.push({ f: 'cercle', cx: cx + R, cy: yT, r: 7, bord: COULEURS_TRIGO.tan, fond: COULEURS_TRIGO.tan })
+        cases.push({ id: 'va', x: cx + R + 12, y: yT - 26, w: 112, h: 52, nom: 'valeur de tan x (a)', pointillee: true, fond: true, taille: 28, couleur: COULEURS_TRIGO.tan })
+      }
+    }
+    // Les deux rayons et les deux points (le premier est le point M glissé du cercle, redessiné par-dessus).
+    formes.push({ f: 'ligne', x1: cx, y1: cy, x2, y2, ep: 4, couleur: vert })
+    formes.push({ f: 'cercle', cx: x2, cy: y2, r: 12, bord: vert, fond: vert, ep: 3 })
+    const lab = (id: string, px: number, py: number, latex: string, couleur: string, nom: string) => {
+      const dx = px - cx
+      const dy = py - cy
+      const n = Math.hypot(dx, dy) || 1
+      const lw = 150
+      cases.push({ id, x: px + (dx / n) * 70 - lw / 2, y: py + (dy / n) * 46 - 22, w: lw, h: 44, latex, inerte: true, taille: 28, couleur, nom })
+    }
+    lab('etq-p1', x1, y1, '\\alpha', BLEU_A, 'premier point : α')
+    // La case de la valeur a ne cache jamais le nom α du point : écartée au-dessus ou en dessous.
+    const va = cases.find((c) => c.id === 'va')
+    const l1 = cases.find((c) => c.id === 'etq-p1')!
+    if (va && va.x < l1.x + l1.w && l1.x < va.x + va.w && va.y < l1.y + l1.h && l1.y < va.y + va.h) va.y = l1.y - va.h - 4 >= 4 ? l1.y - va.h - 4 : l1.y + l1.h + 4
+    const second = eq === 'sin' ? (rad ? '\\pi - \\alpha' : '180^{\\circ} - \\alpha') : eq === 'cos' ? '-\\alpha' : rad ? '\\alpha + \\pi' : '\\alpha + 180^{\\circ}'
+    lab('etq-p2', x2, y2, second, vert, `second point : ${eq === 'sin' ? 'π − α' : eq === 'cos' ? '−α' : 'α + π'}`)
+  }
+  // À droite : l'équation et les familles de solutions (cases vides).
+  const X = w + 10
+  const periode = eq === 'tan' ? (rad ? '+ k\\pi' : '+ k \\cdot 180^{\\circ}') : rad ? '+ 2k\\pi' : '+ k \\cdot 360^{\\circ}'
+  cases.push({ id: 'etq-eq', x: X, y: 70, w: 400, h: 56, latex: `\\${eq} x = \\${eq} \\alpha`, inerte: true, taille: 32, couleur: TRAIT, nom: 'équation' })
+  cases.push({ id: 'etq-equiv', x: X, y: 130, w: 400, h: 44, latex: '\\Leftrightarrow', inerte: true, taille: 28, couleur: '#51626f', nom: 'équivaut à' })
+  const famille = (i: number, y: number, couleur: string) => {
+    cases.push({ id: `etq-x${i}`, x: X, y, w: 66, h: 60, latex: 'x =', inerte: true, taille: 30, couleur: TRAIT, nom: 'x =' })
+    cases.push({ id: `x${i}`, x: X + 66, y, w: 180, h: 60, nom: `solution ${i}`, hachuree: true, taille: 30, couleur })
+    cases.push({ id: `etq-k${i}`, x: X + 246, y, w: 154, h: 60, latex: periode, inerte: true, taille: 28, couleur: TRAIT, nom: periode })
+  }
+  famille(1, 182, BLEU_A)
+  if (eq !== 'tan') {
+    cases.push({ id: 'etq-ou', x: X, y: 248, w: 400, h: 40, latex: '\\text{ou}', inerte: true, taille: 26, couleur: '#51626f', nom: 'ou' })
+    famille(2, 294, vert)
+  }
+  cases.push({ id: 'etq-z', x: X, y: eq === 'tan' ? 254 : 366, w: 400, h: 44, latex: 'k \\in \\mathbb{Z}', inerte: true, taille: 26, couleur: '#51626f', nom: 'k entier' })
+  return { w: X + 410, h: base.h, formes, cases, poignees }
+}
+
+/**
+ * Cases du principe multiplicatif (6e, analyse combinatoire) : « _ × _ × _ » (2 à 8 cases `s-j`, soulignées), sous
+ * chaque case son « nombre de choix » `n-j`, puis « = » et la case du produit `p` ; libellé de chaque étape au-dessus
+ * (`e-j`, option). Rien n'est calculé.
+ */
+function multiplicatif(g: Gabarit): Disposition {
+  const n = g.r.casesMulti
+  const lib = g.r.libellesMulti
+  const LAB = 200
+  const SW = 116
+  const PAS = 172
+  const formes: Forme[] = []
+  const cases: CaseGabarit[] = []
+  const yS = lib ? 62 : 0
+  const yN = yS + 116
+  const xS = (j: number) => LAB + j * PAS
+  for (let j = 0; j < n; j++) {
+    if (lib) cases.push({ id: `e-${j}`, x: xS(j) - 22, y: 0, w: SW + 44, h: 52, nom: `libellé de l’étape ${j + 1}`, pointillee: true, taille: 22 })
+    formes.push({ f: 'ligne', x1: xS(j) + 4, y1: yS + 86, x2: xS(j) + SW - 4, y2: yS + 86, ep: 4, couleur: TRAIT, rond: true })
+    cases.push({ id: `s-${j}`, x: xS(j), y: yS + 4, w: SW, h: 78, nom: `case ${j + 1}`, hachuree: true, taille: 40 })
+    cases.push({ id: `n-${j}`, x: xS(j) + 8, y: yN, w: SW - 16, h: 62, nom: `nombre de choix de l’étape ${j + 1}`, pointillee: true, taille: 32 })
+    if (j < n - 1) {
+      formes.push({ f: 'texte', x: xS(j) + SW + (PAS - SW) / 2, y: yS + 58, t: '×', taille: 44, couleur: TRAIT, ancre: 'middle', police: 'sans' })
+      formes.push({ f: 'texte', x: xS(j) + SW + (PAS - SW) / 2, y: yN + 44, t: '×', taille: 36, couleur: '#51626f', ancre: 'middle', police: 'sans' })
+    }
+  }
+  cases.push({ id: 'etq-choix', x: 0, y: yN, w: LAB - 16, h: 62, latex: '\\text{nombre de choix}', inerte: true, taille: 22, couleur: '#51626f', nom: 'nombre de choix' })
+  const xP = xS(n - 1) + SW + 16
+  formes.push({ f: 'texte', x: xP + 22, y: yN + 44, t: '=', taille: 40, couleur: TRAIT, ancre: 'middle', police: 'sans' })
+  formes.push({ f: 'rect', x: xP + 50, y: yN - 4, w: 170, h: 70, rx: 8, fond: '#fff1e2', bord: MEDIANE, ep: 3 })
+  cases.push({ id: 'p', x: xP + 54, y: yN, w: 162, h: 62, nom: 'produit (nombre de possibilités)', hachuree: true, taille: 34 })
+  return { w: xP + 226, h: yN + 70, formes, cases }
+}
+
+/**
+ * Cadre du cours (Définition, Propriété, Méthode, Attention, Exemple) aux couleurs des encadrés du cours (`SORTES_CADRE`) :
+ * fond doux, barre de couleur à gauche, mot du titre (« Définition ») écrit, case du titre (`titre`, option), puis
+ * `lignesCadre` lignes de texte (`t-0 …`, alignées à gauche). Rien n'est rempli d'office.
+ */
+function cadre(g: Gabarit): Disposition {
+  const s = SORTES_CADRE.find((c) => c.v === g.r.sorteCadre) ?? SORTES_CADRE[0]
+  const N = g.r.lignesCadre
+  const w = 980
+  const HT = 64
+  const H = 60
+  const h = HT + N * H + 14
+  const formes: Forme[] = [
+    { f: 'rect', x: 0, y: 0, w, h, rx: 10, fond: s.fond, bord: s.trait, ep: 1.6 },
+    { f: 'rect', x: 0, y: 0, w: 12, h, rx: 4, fond: s.trait },
+  ]
+  const mot = s.v === 'attention' ? `⚠ ${s.nom}` : s.nom
+  formes.push({ f: 'texte', x: 34, y: 44, t: mot, taille: 30, gras: true, couleur: s.encre, police: 'sans' })
+  const cases: CaseGabarit[] = []
+  const wMot = 34 + Math.round(mot.length * 17.5) + 18
+  if (g.r.titreCadre) cases.push({ id: 'titre', x: wMot, y: 8, w: w - wMot - 18, h: 50, nom: 'titre du cadre', pointillee: true, taille: 28, couleur: s.encre, gauche: true })
+  for (let i = 0; i < N; i++) cases.push({ id: `t-${i}`, x: 30, y: HT + i * H, w: w - 48, h: H - 6, nom: `ligne ${i + 1} du cadre`, hachuree: true, taille: 28, gauche: true })
+  return { w, h, formes, cases }
+}
+
+/** Cadre du cours : sorte suivante (définition → propriété → méthode → attention → exemple) ; le texte tapé reste. */
+export function sorteCadreSuivante(g: Gabarit): Gabarit | null {
+  if (g.type !== 'cadre') return null
+  const i = SORTES_CADRE.findIndex((c) => c.v === g.r.sorteCadre)
+  return { ...g, r: reglagesComplets({ ...g.r, sorteCadre: SORTES_CADRE[(i + 1) % SORTES_CADRE.length].v }) }
 }

@@ -142,7 +142,7 @@ try {
   await page.waitForTimeout(300)
   await page.locator('.blanc-gabarit').click()
   await page.waitForTimeout(300)
-  verifier((await page.locator('.menu-gabarit .gabarit-item').count()) === 16, 'P2 : seize gabarits dans le menu (sept + trois de la planche « Nouveaux gabarits » + six du lot 1)')
+  verifier((await page.locator('.menu-gabarit .gabarit-item').count()) === 23, 'P2 : vingt-trois gabarits dans le menu (sept + trois de la planche « Nouveaux gabarits » + six du lot 1 + sept du lot 2)')
   verifier((await pluspetiteCible(page, '.menu-gabarit button')) >= 44, 'P2 : cibles du menu ≥ 44 px')
   verifier(await dansFenetre(page, '.menu-gabarit'), 'P2 : menu dans la fenêtre (1 280 × 720)')
   await page.getByRole('radio', { name: /Tableau de signes/ }).click()

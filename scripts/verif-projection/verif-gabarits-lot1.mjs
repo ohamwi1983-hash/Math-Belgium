@@ -107,24 +107,26 @@ try {
   // ---------- menu en groupes ----------
   await o.ouvrirMenu()
   const noms = await page.locator('.menu-gabarit .gabarit-item .gabarit-item-nom').allTextContents()
-  verifier(noms.length === 16, `Menu : seize gabarits (${noms.length})`)
+  // Lot 2 du 11/12/2026 : vingt-trois gabarits, mêmes quatre groupes.
+  verifier(noms.length === 23, `Menu : vingt-trois gabarits (${noms.length})`)
   const groupes = await page.locator('.menu-gabarit .gabarit-groupe-titre').allTextContents()
   verifier(groupes.join('|') === 'Fonctions et algèbre|Statistique et probabilités|Géométrie et nombres|Autres', `Menu : quatre groupes titrés (${groupes.join(' | ')})`)
   for (const [g, attendus] of [
-    ['Fonctions et algèbre', ['Tableau de signes', 'Tableau de variations', 'Tableau de valeurs', 'Grille de Horner']],
-    ['Géométrie et nombres', ['Droite graduée', 'Triangle annoté', 'Cercle trigonométrique', 'Plan de Gauss']],
+    ['Fonctions et algèbre', ['Tableau de signes', 'Tableau de variations', 'Tableau de valeurs', 'Grille de Horner', 'Chaîne de composition', 'Tableau de dichotomie']],
+    ['Géométrie et nombres', ['Droite graduée', 'Triangle annoté', 'Cercle trigonométrique', 'Solutions sur le cercle', 'Plan de Gauss']],
   ]) {
     const l = await page.locator(`.gabarit-groupe[aria-label="${g}"] .gabarit-item-nom`).allTextContents()
     verifier(l.join('|') === attendus.join('|'), `Menu : groupe « ${g} » (${l.join(', ')})`)
   }
-  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 9, `Menu : pastille « nouveau » sur les neuf nouveaux (${await page.locator('.menu-gabarit .pastille-nouveau').count()})`)
+  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 16, `Menu : pastille « nouveau » sur les seize nouveaux (${await page.locator('.menu-gabarit .pastille-nouveau').count()})`)
   verifier((await pluspetiteCible(page, '.menu-gabarit button')) >= 44, 'Menu : cibles ≥ 44 px')
   verifier(await dansFenetre(page, '.menu-gabarit'), 'Menu dans la fenêtre')
   const colonnes = await page.evaluate(() => {
     const it = [...document.querySelectorAll('.gabarit-groupe[aria-label="Statistique et probabilités"] .gabarit-item')].map((e) => Math.round(e.getBoundingClientRect().left))
     return new Set(it).size
   })
-  verifier(colonnes === 2, `Menu : deux colonnes par groupe (${colonnes})`)
+  // Lot 2 : trois colonnes quand la fenêtre est large (1 280 × 720).
+  verifier(colonnes === 3, `Menu : trois colonnes par groupe (${colonnes})`)
   const dernier = await page.evaluate(() => {
     const m = document.querySelector('.menu-gabarit')
     const items = m.querySelectorAll('.gabarit-item')
@@ -398,7 +400,7 @@ try {
 
   // ---------- pastilles « nouveau » retirées après la pose ----------
   await o.ouvrirMenu()
-  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 3, `Menu : pastilles des six posés retirées (${await page.locator('.menu-gabarit .pastille-nouveau').count()} restantes)`)
+  verifier((await page.locator('.menu-gabarit .pastille-nouveau').count()) === 10, `Menu : pastilles des six posés retirées (${await page.locator('.menu-gabarit .pastille-nouveau').count()} restantes)`)
   await page.locator('.blanc-gabarit').first().click()
 
   // ---------- rechargement ----------

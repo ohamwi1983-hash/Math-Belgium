@@ -644,3 +644,18 @@
 .projection-palette--traceur.compacte .onglet-resoudre { width: 330px; }
 .projection-blanc-outils .projection-palette--traceur.compacte .onglet-resoudre { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
 .poignee-secante, .poignee-derivee { cursor: grab; }
+
+/* ---------- lot 2 des gabarits de « projection 3 » (11/12/2026) ---------- */
+/* Lignes d'un cadre du cours : texte aligné à gauche (une phrase, pas une valeur). */
+.gabarit-case.gauche { justify-content: flex-start; padding: 0 12px; }
+/* Menu : vingt-trois gabarits — TROIS colonnes par groupe quand la fenêtre est large (mêmes quatre groupes, même nombre de
+   rangées qu'au lot 1) ; deux colonnes sinon (tablette, vue du professeur, écran bas : règles d'avant). */
+@media (min-width: 1100px) and (min-height: 561px) {
+  .gabarit-liste { width: 612px; }
+  .gabarit-groupe-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prof-scene-zone .gabarit-liste { width: 340px; }
+  .prof-scene-zone .gabarit-groupe-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Sorte du cadre du cours : pastilles à la couleur de leur encadré (le mot reste écrit). */
+.gabarit-segments--cadre .gabarit-segments-ctl button { border-color: var(--teinte); box-shadow: inset 4px 0 0 var(--teinte); }
+.gabarit-segments--cadre .gabarit-segments-ctl button[aria-checked='true'] { background: var(--teinte); border-color: var(--teinte); box-shadow: none; }
