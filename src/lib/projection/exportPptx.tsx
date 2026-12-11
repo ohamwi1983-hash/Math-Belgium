@@ -8,7 +8,7 @@ import { Paginateur } from '../../components/projection/Paginateur'
 import { FondBlancTableau } from '../../components/projection/Tableau'
 import { espaceDe, SceneEspaceSvg } from '../../components/projection/Traceur3D'
 import { vueEspaceDe } from './vueEspace'
-import { latexObjet, latexSolide, resoudre, scene } from './espace'
+import { latexObjet, latexSolide, resoudre, scene, solideValide, texteNombre, valeursRegle } from './espace'
 import type { Espace } from './espace'
 import { notesSurface, preparerSurfaces, surfacesDe } from './surfaces'
 import { EtiquettesCourbes } from '../../components/projection/Traceur'
@@ -732,10 +732,21 @@ const PDF_H = 405
 /** Notes d'une page « Espace (3D) » : solide, objets tapés (en texte), section et sa nature, surfaces (08/12/2026). */
 function notesEspace(x: Espace, angle: PageBlanche['angle'] = 'rad'): string[] {
   const r = resoudre(x)
-  const l = [...(x.solide ? [latexEnTexte(latexSolide(x.solide))] : []), ...x.objets.map((o) => latexEnTexte(latexObjet(o, r)))]
+  const l = [...(solideValide(x.solide) ? [latexEnTexte(latexSolide(x.solide))] : []), ...x.objets.map((o) => latexEnTexte(latexObjet(o, r)))]
   if (x.section) {
     const sc = scene(x, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, { x: 0, y: 0, w: 1280, h: 720 })
-    l.push(`Section par le plan ${'noms' in x.section ? x.section.noms.join('') : (x.objets.find((o) => o.id === (x.section as { plan: string }).plan)?.nom ?? '')}${sc.nature ? ` : ${sc.nature}` : ''}`)
+    const sec = x.section
+    // Plan réglé (11/12/2026) : valeurs des curseurs ; cône double : nature de la conique et angle comparé aux génératrices.
+    const quel =
+      'regle' in sec
+        ? (() => {
+            const v = valeursRegle(sec)
+            return `réglé (h = ${texteNombre(v.h)}, β = ${texteNombre(v.β)}°, d = ${texteNombre(v.d)})`
+          })()
+        : 'noms' in sec
+          ? sec.noms.join('')
+          : (x.objets.find((o) => o.id === sec.plan)?.nom ?? '')
+    l.push(`${x.solide?.sorte === 'coneDouble' ? 'Plan sécant' : 'Section par le plan'} ${quel}${sc.nature ? ` : ${sc.nature}` : ''}${sc.natureDetail ? ` (${sc.natureDetail})` : ''}${sc.messageSection ? ` : ${sc.messageSection}` : ''}`)
   }
   for (const sp of preparerSurfaces(surfacesDe(x), angle === 'deg' ? 'deg' : 'rad')) l.push(...notesSurface(sp, latexEnTexte))
   return l
