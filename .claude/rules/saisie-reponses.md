@@ -381,7 +381,8 @@ du 05/12/2026).
   formes canoniques des fonctions de référence, asymptotes), `AppProblemesFonctionsReference`, `EtapesGraphiqueContexte`,
   `EtapeOrdonneeAlgebrique` / `EtapeZerosAlgebrique` (« Valider » n'est plus grisé par une saisie illisible : il dit quoi
   écrire), dispersion (`saisieIllisibleNonComptee` vrai par défaut : `AppExerciceSynthese` comptait la tentative) ; 5e (4h)
-  et 5e (6h) — les écrans des suites à `dernierStatut` (18 + 18 copies) ; 6e — 29 écrans « champ(s) » à diagnostic (les
+  et 5e (6h) — les écrans des suites à `dernierStatut` (18 + 18 copies) ; 6e — 29 écrans « champ(s) » à diagnostic + `EtapeListeValeursHyperboliques` (6gen19, prop facultative `illisible`) (les
   `prevalider` / `controleAvantSoumission` facultatifs ont maintenant le refus illisible par défaut). Les messages de
-  réponse fausse ne reçoivent plus `parse_error` (il ne peut plus être soumis). Vérification : `scripts/verif-eleve/`.
+  réponse fausse ne reçoivent plus `parse_error` (il ne peut plus être soumis). 6gen30 : « Saisie illisible : … » remis au
+  gabarit. Vérification : `scripts/verif-eleve/verif-generateurs.mjs`.
 

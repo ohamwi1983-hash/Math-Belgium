@@ -161,7 +161,7 @@ export function EtapeChampsProbabilitesEnsembles({ consigneGenerale, blocDonnees
         </button>
         {illisible && (
           <p className="alert-error" role="alert">
-            Saisie illisible : écris un nombre (entier, fraction, décimal ou pourcentage). Cette saisie ne compte pas comme une tentative.
+            Nombre non reconnu : écris un nombre (entier, fraction, décimal ou pourcentage), par exemple 11/27, 0,407 ou 40,7 %. Cette saisie ne compte pas comme une tentative.
           </p>
         )}
         {montrerErreurs && !illisible && (
