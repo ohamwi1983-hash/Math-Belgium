@@ -24,13 +24,13 @@ import { lireFonction } from './traceur'
 import { ScenePageGenerateur, libelleExercice } from '../../components/projection/ExerciceTableau'
 import { libelleEcran, pagesAnnoteesExercice } from './exerciceTableau'
 import type { EcranGenerateur, PageExercice } from './exerciceTableau'
-import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnrichi'
+import { aDesElementsEnrichis, calculerAireCourbe } from './traceurEnrichi'
 import { notesAnalyse } from './analyse'
 import { notesStat } from './statistique'
 import { nomsAxesDe, notesFonctions } from './fonctionsOutils'
 import { enregistrerFonctionsPage } from './appelsFonctions'
 import type { Aire } from './traceurEnrichi'
-import { resoudreAire, texteDeLatex } from './aireCourbes'
+import { notesCalculAire, resoudreAire, texteDeLatex } from './aireCourbes'
 import { resoudreVolume } from './volumes'
 import { aireRevolution } from './vueRevolution'
 import { SolideExport } from '../../components/projection/Revolution'
@@ -611,7 +611,7 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         // Lot 1 du 11/12/2026 (`analyse.ts`) : asymptotes, sécante, dérivée, résolution, rectangles — à la suite.
         enregistrerFonctionsPage(liste)
         if (blanche)
-          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste), ...notesFonctions(liste, blanche)]
+          [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...notesCalculAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste), ...notesFonctions(liste, blanche)]
             .forEach((t, n) => {
               const k = PDF_L / LARGEUR
               pdf!.setFont('helvetica', 'normal')
@@ -777,8 +777,7 @@ export function noteAire(a: Aire, liste: ElementAnnotation[], page: PageBlanche)
     return r.ok ? r.texte : `A${r.rang} : ${r.erreur}`
   }
   const c = liste.find((x): x is Courbe => x.genre === 'courbe' && x.id === a.courbe)
-  const f = c && fonctionCourbe(c, page)
-  const r = f ? calculerAire(f, a.a, a.b) : null
+  const r = c ? calculerAireCourbe(c, page, a.a, a.b) : null
   const borne = (v: number) => String(Math.round(v * 1e6) / 1e6).replace('.', ',').replace('-', '−')
   return `Aire sous ${c?.nom ?? '?'} de ${borne(a.a)} à ${borne(a.b)} : ${r ? (r.ok ? texteDeLatex(r.latexValeur) : r.erreur) : 'courbe retirée'}`
 }
@@ -818,6 +817,8 @@ const pourPdf = (t: string) =>
     // Lot 3 du 11/12/2026 : réciproque, continuité, transformées.
     .replace(/⁻¹/g, '^-1')
     .replace(/≠/g, '!=')
+    // 11/12/2026 (aire exacte, `primitive.ts`) : exposants hors Latin-1 (e⁰, e²ˣ, x⁴) écrits « ^ » ; ², ³ et ¹ seuls restent.
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ˣⁿ⁺⁻]*[⁰⁴⁵⁶⁷⁸⁹ˣⁿ⁺⁻][⁰¹²³⁴⁵⁶⁷⁸⁹ˣⁿ⁺⁻]*/g, (m) => `^${[...m].map((c) => '0123456789xn+-'['⁰¹²³⁴⁵⁶⁷⁸⁹ˣⁿ⁺⁻'.indexOf(c)]).join('')}`)
 
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   enregistrerFonctionsPage(liste)
@@ -839,7 +840,7 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>
-    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x, e.p.angle) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
+    x.genre === 'gabarit' ? [NOMS_GABARITS[x.type]] : x.genre === 'morceau' ? [x.generateur ? `Énoncé copié du générateur${x.generateur.gen ? ` ${x.generateur.gen}` : ''} : ${x.generateur.texte ?? ''}` : 'Morceau collé de la diapo d’origine'] : x.genre === 'point' ? [`${x.nom}(${String(x.x).replace('.', ',')} ; ${String(x.y).replace('.', ',')})`] : x.genre === 'liaison' ? [`${x.sorte} ${x.a}${x.b}`] : x.genre === 'aire' ? [noteAire(x, liste, e.p), ...notesCalculAire(x, liste, e.p), ...noteVolume(x, liste, e.p)] : x.genre === 'espace' ? notesEspace(x, e.p.angle) : x.genre === 'texte' ? [`Texte : ${texteSimple(x)}`] : [],
   )
   return [`Page blanche ${e.numero} (${fond}) — après « ${texteBrut(e.d.section.title)} »`, ...courbes, ...autres, ...notesAnalyse(liste, e.p), ...notesStat(liste), ...notesFonctions(liste, e.p)]
 }

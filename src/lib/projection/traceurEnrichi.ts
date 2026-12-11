@@ -5,19 +5,21 @@
  *   instant (deux écrans en même temps), rien n'est diffusé image par image ; « laisser une trace » = la famille ;
  * - TANGENTE en un point (dérivée numérique, équation exacte quand elle est simple, sinon « ≈ » à 0,01 près) ;
  * - AIRE entre deux bornes (Simpson ; valeur exacte reconnue — fraction, multiple de π, racine — et valeur approchée ;
- *   une partie sous l'axe compte négativement, le panneau le dit) ;
+ *   une partie sous l'axe compte négativement, le panneau le dit ; depuis le 11/12/2026, valeur EXACTE par une primitive quand il
+ *   y en a une simple, contrôlée contre Simpson, et « Montrer le calcul » : `primitive.ts`) ;
  * - POINTS, VECTEURS, SEGMENTS, DROITES placés par leurs coordonnées (saisie libre jamais bloquée).
  * Tout est un ÉLÉMENT de la page (des nombres, jamais des pixels) : zoom net, annuler, deux écrans, export, conservation.
  */
 import { analyser, decouper, enLatex, evaluer, ErreurCalcul, formaterDecimal, formeExacte, nettoyer } from './calculatrice'
 import type { ModeAngle, Noeud } from './calculatrice'
-import { latexCoordonnees, sansPrefixe, traceMemorise, versPxX, versPxY, xMax, xMin } from './traceur'
+import { latexCoordonnees, lireFonction, sansPrefixe, traceMemorise, versPxX, versPxY, xMax, xMin } from './traceur'
 import type { Fonction, Repere } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { repereVue } from './vue'
 import type { Rotation } from './vueRevolution'
 import type { Rectangles } from './analyse'
 import { aDesAppels, resoudreAppels } from './appelsFonctions'
+import { calculSous, fermer, latexValeurExacte, qCurseur } from './primitive'
 
 export interface Parametre {
   v: number
@@ -82,6 +84,9 @@ export interface Aire {
   rotation?: Rotation
   /** Rectangles sous la courbe (sommes de Riemann, lot 1 du 11/12/2026, `analyse.ts`) : aire « sous une courbe » seulement. */
   rectangles?: Rectangles
+  /** « Montrer le calcul » (11/12/2026, `primitive.ts`) : la ligne [F(x)]ₐᵇ = F(b) − F(a) au panneau, au tableau et dans l'export.
+   * Absent = décoché (une séance d'avant se relit à l'identique). */
+  calcul?: boolean
 }
 
 export const COULEUR_TANGENTE = '#b23a3a'
@@ -432,11 +437,29 @@ export function calculerTangente(f: Fonction, x0: number): ResultatTangente {
 // ---------- aire ----------
 
 export type ResultatAire =
-  | { ok: true; valeur: number; latexValeur: string; signe: 'positive' | 'partie' | 'negative' }
+  | {
+      ok: true
+      valeur: number
+      latexValeur: string
+      signe: 'positive' | 'partie' | 'negative'
+      /** Lignes du calcul par une primitive (« Montrer le calcul ») ; absentes = pas de primitive simple (valeur d'avant). */
+      calcul?: string[]
+    }
   | { ok: false; erreur: string }
 
-/** Intégrale de f entre a et b (Simpson, 4 000 pas) ; valeur exacte reconnue quand elle est simple. */
-export function calculerAire(f: Fonction, a: number, b: number): ResultatAire {
+/** Expression d'une courbe pour la primitive (11/12/2026, `primitive.ts`) : arbre FERMÉ et f(x) écrite pour le signe ∫. */
+export interface SourceExacte {
+  arbre: Noeud | null
+  angle: ModeAngle
+  integrande: string
+}
+
+/**
+ * Intégrale de f entre a et b (Simpson, 4 000 pas) ; valeur exacte reconnue quand elle est simple. Avec `source` (11/12/2026) :
+ * valeur EXACTE par une primitive quand il y en a une simple, toujours contrôlée contre le calcul numérique (`primitive.ts`),
+ * et les lignes de calcul ; sinon, exactement la valeur d'avant.
+ */
+export function calculerAire(f: Fonction, a: number, b: number, source?: SourceExacte): ResultatAire {
   if (a === b) return { ok: true, valeur: 0, latexValeur: '= 0', signe: 'positive' }
   const n = 4000
   const h = (b - a) / n
@@ -457,7 +480,54 @@ export function calculerAire(f: Fonction, a: number, b: number): ResultatAire {
   const court = reconnaitre(v, 1e-9)
   const decimalCourt = court !== null && !court.includes('\\')
   const latexValeur = decimalCourt ? `= ${court}` : court !== null ? `= ${court} \\approx ${approx(v)}` : `\\approx ${approx(v)}`
+  const exact = source?.arbre ? calculSous(source.arbre, source.angle, f, a, b, source.integrande) : null
+  if (exact) return { ok: true, valeur: v, latexValeur: latexValeurExacte(exact.valeur), signe, calcul: exact.lignes }
   return { ok: true, valeur: v, latexValeur, signe }
+}
+
+/**
+ * Arbre FERMÉ d'une courbe y = f(x) (paramètres remplacés par leur cran ; une valeur d'animation → null) pour la primitive.
+ * Fonction construite à partir d'autres : l'arbre développé de `resoudreAppels` (rien s'il contient f′, ou si un de ses curseurs
+ * est entre deux crans).
+ */
+export function arbreCourbe(c: Courbe, page: PageBlanche, maintenant = Date.now()): Noeud | null {
+  if (c.sorte && c.sorte !== 'fonction') return null
+  const valeurs = valeursCourbe(c, maintenant) ?? {}
+  if (aDesAppels(c)) {
+    // L'arbre développé a ses curseurs arrondis à 10⁻⁶ : exact seulement quand ils sont sur un cran (arrondi sans effet).
+    if (Object.values(valeurs).some((v) => qCurseur(v) === null)) return null
+    const r = resoudreAppels(c, page.angle, maintenant)
+    return r.ok && r.arbre ? fermer(r.arbre, valeurs) : null
+  }
+  try {
+    return fermer(analyser(sansPrefixe(c.saisie), { variable: true, parametres: true }), valeurs)
+  } catch {
+    return null
+  }
+}
+
+/** f(x) écrite sous le signe ∫ : l'expression du moment (paramètres remplacés), entre parenthèses si c'est une somme. */
+export function latexIntegrande(c: Courbe, page: PageBlanche, maintenant = Date.now()): string {
+  if (aDesAppels(c)) return `${c.nom}(x)`
+  const valeurs = valeursCourbe(c, maintenant)
+  const l = lireFonction(c.saisie, page.angle, valeurs)
+  const tex = c.params ? latexSubstitue(c.saisie, page.angle, valeurs ?? {}) : l.ok ? l.latex : null
+  if (!tex) return `${c.nom}(x)`
+  let racine: Noeud | null = null
+  try {
+    racine = analyser(sansPrefixe(c.saisie), { variable: true, parametres: true })
+  } catch {
+    racine = null
+  }
+  const somme = racine && (racine.t === 'neg' || (racine.t === 'bin' && (racine.op === '+' || racine.op === '-')))
+  return somme ? `\\left(${tex}\\right)` : tex
+}
+
+/** Aire « sous une courbe » d'une courbe de la page, valeur exacte et calcul compris (null : courbe qui n'est pas une fonction). */
+export function calculerAireCourbe(c: Courbe, page: PageBlanche, a: number, b: number, maintenant = Date.now()): ResultatAire | null {
+  const f = fonctionCourbe(c, page, maintenant)
+  if (!f) return null
+  return calculerAire(f, a, b, { arbre: arbreCourbe(c, page, maintenant), angle: page.angle, integrande: latexIntegrande(c, page, maintenant) })
 }
 
 // ---------- points, vecteurs, segments, droites ----------

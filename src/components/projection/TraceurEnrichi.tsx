@@ -9,7 +9,7 @@ import {
   avecTraces,
   basculerAnimation,
   COINS_CURSEURS,
-  calculerAire,
+  calculerAireCourbe,
   calculerTangente,
   COULEUR_TANGENTE,
   COULEURS_LIAISONS,
@@ -41,6 +41,7 @@ import {
   latexDecomposition,
   latexEtiquette,
   latexEtiquetteRepere,
+  latexAvecCalcul,
   nomBord,
   rangAireLibre,
   resoudreAire,
@@ -55,6 +56,7 @@ import { suivrePointeur } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import { PanneauRotation } from './Revolution'
+import { CaseCalcul, LignesCalcul } from './AireCalcul'
 import { ChampValeur, ChoixCourbe, lireValeur, texteNb, useChoixCourbe, xDepart } from './champsTraceur'
 import { etiquettesAnalyse } from './EtiquettesAnalyse'
 import { etiquettesStat } from './EtiquettesStat'
@@ -657,8 +659,7 @@ function AireSous({ annotations, page, projection }: { annotations: MagasinAnnot
   const c = courbes.find((k) => k.id === choix)
   if (!c) return <p className="traceur-aide">Tracez d’abord une courbe (onglet Courbes).</p>
   const a = elements.filter(estGenre('aire')).find((x) => x.courbe === c.id && !x.mode)
-  const f = fonctionCourbe(c, page)
-  const res = a && f ? calculerAire(f, a.a, a.b) : null
+  const res = a ? calculerAireCourbe(c, page, a.a, a.b) : null
   const maj = (n: Aire) => {
     if (a) annotations.noterModif(cle, a)
     annotations.remplacer(cle, n)
@@ -697,6 +698,9 @@ function AireSous({ annotations, page, projection }: { annotations: MagasinAnnot
                       : 'Une partie de la courbe est sous l’axe : elle compte négativement dans ce nombre.'}
                   </p>
                 )}
+                {/* 11/12/2026 : valeur exacte par une primitive, calcul montré sur demande. */}
+                <CaseCalcul aire={a} dispo={!!res.calcul} maj={maj} />
+                {a.calcul && res.calcul && <LignesCalcul lignes={res.calcul} />}
               </>
             ) : (
               <p className="traceur-erreur" role="status">
@@ -744,7 +748,7 @@ function DetailMorceaux({ res }: { res: Extract<AireResolue, { ok: true }> }) {
 }
 
 /** Résultat d'une aire entre courbes dans le panneau : « A₁ = … » (data-tex), morceaux, message si elle n'est pas calculée. */
-function ResultatAireCourbes({ res }: { res: AireResolue }) {
+function ResultatAireCourbes({ res, aire, maj }: { res: AireResolue; aire?: Aire; maj?: (a: Aire) => void }) {
   if (!res.ok)
     return (
       <p className="traceur-erreur" role="status">
@@ -758,6 +762,17 @@ function ResultatAireCourbes({ res }: { res: AireResolue }) {
         <MathInline tex={tex} />
       </div>
       <DetailMorceaux res={res} />
+      {aire && maj && <CalculAireCourbes res={res} aire={aire} maj={maj} />}
+    </>
+  )
+}
+
+/** « Montrer le calcul » d'une aire entre courbes / d'une zone (11/12/2026) : la case, puis les lignes si elle est cochée. */
+function CalculAireCourbes({ res, aire, maj }: { res: Extract<AireResolue, { ok: true }>; aire: Aire; maj: (a: Aire) => void }) {
+  return (
+    <>
+      <CaseCalcul aire={aire} dispo={!!res.calcul} maj={maj} />
+      {aire.calcul && res.calcul && <LignesCalcul lignes={res.calcul} />}
     </>
   )
 }
@@ -844,7 +859,7 @@ function AireEntre({ annotations, page, projection }: { annotations: MagasinAnno
             <ChampValeur etiquette="de" valeur={a.a} appliquer={(v) => maj({ ...a, a: v })} />
             <ChampValeur etiquette="à" valeur={a.b} appliquer={(v) => maj({ ...a, b: v })} />
           </div>
-          {res && <ResultatAireCourbes res={res} />}
+          {res && <ResultatAireCourbes res={res} aire={a} maj={maj} />}
           <label className="traceur-case">
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale
@@ -931,6 +946,16 @@ function AireZone({ annotations, page, outils, setOutils, projection }: { annota
               </button>
             </div>
             {res.ok ? <DetailMorceaux res={res} /> : <ResultatAireCourbes res={res} />}
+            {res.ok && (
+              <CalculAireCourbes
+                res={res}
+                aire={z}
+                maj={(n) => {
+                  annotations.noterModif(cle, z)
+                  annotations.remplacer(cle, n)
+                }}
+              />
+            )}
             <label className="traceur-case">
               <input
                 type="checkbox"
@@ -1124,7 +1149,7 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
       // de la zone, sinon au-dessus, en dessous, à gauche (jamais sur l'étiquette d'une autre aire). « Écrire l'intégrale » avec plusieurs morceaux : un morceau par ligne.
       const z = resoudreAire(a, elements, page, maintenant)
       if (!z.ok) continue
-      const { tex, lignes } = latexEtiquetteRepere(z, a.integrale)
+      const { tex, lignes } = latexEtiquetteRepere(z, a.integrale, a.calcul === true)
       const l = Math.max(...lignes.map((t) => largeur(t, 24))) + 16
       const hb = lignes.length * 24 * 1.6 + 14
       const px = z.contour.map(([x]) => versPxX(x, r))
@@ -1163,7 +1188,7 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
     const c = courbes.find((k) => k.id === a.courbe)
     const f = c && fonctionCourbe(c, page, maintenant)
     if (!c || !f) continue
-    const res = calculerAire(f, a.a, a.b)
+    const res = calculerAireCourbe(c, page, a.a, a.b, maintenant) ?? { ok: false as const, erreur: '' }
     const [u, w] = a.a <= a.b ? [a.a, a.b] : [a.b, a.a]
     let haut = versPxY(0, r)
     for (let i = 0; i <= 20; i++) {
@@ -1174,7 +1199,10 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
       const l = lireFonction(c.saisie, page.angle, valeursCourbe(c, maintenant))
       const expr = c.params ? latexSubstitue(c.saisie, page.angle, valeursCourbe(c, maintenant) ?? {}) : l.ok ? l.latex : null
       const tex = a.integrale && expr ? `\\displaystyle\\int_{${latexNombre(a.a)}}^{${latexNombre(a.b)}} ${expr}\\,\\mathrm{d}x ${res.latexValeur}` : `${res.signe === 'positive' ? '\\text{Aire}' : '\\text{Intégrale}'} ${res.latexValeur}`
-      boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110), tex, '#b65c1f')
+      // « Montrer le calcul » (11/12/2026) : la valeur, puis les lignes du calcul par une primitive (une par ligne).
+      const calcul = a.calcul === true && res.calcul ? latexAvecCalcul(tex, res.calcul) : null
+      if (calcul) boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110 - (calcul.rangees.length - 1) * 40), calcul.tex, '#b65c1f', 24, { l: Math.max(...calcul.rangees.map((t) => largeur(t.replace(/\\textstyle /g, ''), 24))) + 16, lignes: calcul.rangees.length * 1.2 })
+      else boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110), tex, '#b65c1f')
     }
     // Bornes a et b (poignées dessinées : elles se glissent sur l'axe).
     const axe = borne(versPxY(0, r), 20, 700)

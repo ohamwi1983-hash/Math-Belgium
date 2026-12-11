@@ -11,18 +11,23 @@
  *   l'IDENTITÉ des deux bords (une courbe qui entre dans l'intervalle devient le nouveau bord ; les deux bords qui se croisent
  *   ou se touchent = la zone se referme) ; bord de la fenêtre atteint, rien au-dessus / en dessous, fin du domaine ou saut
  *   d'une courbe → « Cette zone n'est pas fermée dans la fenêtre » (jamais un nombre faux).
- * Valeurs : Simpson sur chaque morceau (où la différence est lisse), forme exacte reconnue (`reconnaitre`), sinon « ≈ » 0,01.
+ * Valeurs : Simpson sur chaque morceau (où la différence est lisse), forme exacte reconnue (`reconnaitre`), sinon « ≈ » 0,01 ;
+ * depuis le 11/12/2026, valeur EXACTE par une primitive de (haut − bas) sur chaque morceau quand il y en a une (`exactiser`,
+ * `primitive.ts`, toujours contrôlée), et les lignes de « Montrer le calcul ».
  * Tout se recalcule à partir des courbes du moment (paramètres animés compris) : deux écrans, annuler, conservation.
  */
 import { formaterDecimal } from './calculatrice'
+import type { Noeud } from './calculatrice'
 import { aimanter, depuisPxY, extremums, HAUTEUR_REPERE, racines, versPxX, versPxY, xMax, xMin } from './traceur'
 import type { Fonction, Repere } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
-import { COULEUR_AIRE, fonctionCourbe, reconnaitre, valeursCourbe } from './traceurEnrichi'
+import { arbreCourbe, calculerAireCourbe, COULEUR_AIRE, fonctionCourbe, reconnaitre, valeursCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
 import { courbeCachee } from './suites'
 import { lireCourbeElement } from './equations'
 import { repereVue } from './vue'
+import { calculMorceau, exactLisible, latexExact, sommeExacte, valeurExacte } from './primitive'
+import type { CalculExact, Exact } from './primitive'
 
 // ---------- couleurs, numéros ----------
 
@@ -87,12 +92,29 @@ export function latexBorne(v: number): string {
   return reconnaitre(v, 1e-9) ?? approx(v)
 }
 
-/** LaTeX simple (nombres reconnus) en texte : notes du PowerPoint, texte du PDF, panneau. */
+const EXPOSANTS: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', n: 'ⁿ', x: 'ˣ', '+': '⁺', '-': '⁻' }
+const exposant = (e: string) => ([...e].every((c) => c in EXPOSANTS) ? [...e].map((c) => EXPOSANTS[c]).join('') : `^(${e})`)
+/** Argument entre accolades (deux niveaux d'accolades dedans au plus). */
+const ARG = '\\{((?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*)\\}'
+
+/** LaTeX simple (nombres reconnus) en texte : notes du PowerPoint, texte du PDF, panneau. Depuis le 11/12/2026 (`primitive.ts`),
+ * aussi le calcul par une primitive : ∫ de a à b, [F(x)] de a à b, e, ln, sin, cos, exposants (eˣ, e²), ·. */
 export function texteDeLatex(t: string): string {
   let s = t
-  for (let i = 0; i < 3; i++) s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, p: string, q: string) => `${/^[\w\\{},]+$/.test(p) ? p : `(${p})`}/${/^[\w{},]+$/.test(q) ? q : `(${q})`}`)
+    .replace(/\\(?:textstyle|displaystyle)\s*/g, '')
+    .replace(/\\,\\mathrm\{d\}/g, ' \\mathrm{d}')
+    .replace(/\\text\{([^{}]*)\}/g, '$1')
+    .replace(/\\mathrm\{e\}/g, 'e')
+    .replace(/\\cdot/g, '·')
+    .replace(/\\(ln|sin|cos)\b ?/g, '$1 ')
+    .replace(new RegExp(`\\\\int_${ARG}\\^${ARG}`, 'g'), (_, a: string, b: string) => `∫ de ${a} à ${b} `)
+    .replace(new RegExp(`\\\\right\\]_${ARG}\\^${ARG}`, 'g'), (_, a: string, b: string) => `] de ${a} à ${b}`)
+  for (let i = 0; i < 4; i++)
+    s = s
+      .replace(/\^\{([^{}]*)\}/g, (_, e: string) => exposant(e))
+      .replace(/\\sqrt\{([^{}]*)\}/g, (_, r: string) => (/^[\w,]+$/.test(r) ? `√${r}` : `√(${r})`))
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, p: string, q: string) => `${/^[\w\\{},]+$/.test(p) ? p : `(${p})`}/${/^[\w{},]+$/.test(q) ? q : `(${q})`}`)
   return s
-    .replace(/\\sqrt\{([^{}]*)\}/g, '√$1')
     .replace(/\\pi/g, 'π')
     .replace(/\\approx/g, '≈')
     .replace(/\{,\}/g, ',')
@@ -505,10 +527,51 @@ export type AireResolue =
       v: number
       /** Texte des notes : « A₁ (entre f et g) : ∫ de −1 à 2 (g(x) − f(x)) dx = 9/2 = 4,5 ». */
       texte: string
+      /** Lignes du calcul par une primitive (11/12/2026, `primitive.ts`) : une par morceau, puis la somme ; absentes = pas de
+       * valeur exacte sûre pour tous les morceaux (valeurs d'avant). */
+      calcul?: string[]
     }
   | { ok: false; rang: number; couleur: string; trait: string; erreur: string }
 
 const memoire = new Map<string, AireResolue>()
+
+/** Valeur d'un morceau ou du total, exacte : rationnelle → comme avant (« = \frac{9}{2} = 4{,}5 ») ; sinon « = \mathrm{e} - 2 \approx 0{,}72 ». */
+function latexValeurAireExacte(v: Exact): string {
+  const num = valeurExacte(v)
+  const tex = latexExact(v)
+  return /\\(pi|sqrt|mathrm|ln)/.test(tex) ? `= ${tex} \\approx ${approx(num)}` : latexValeurAire(num)
+}
+
+/**
+ * Valeurs EXACTES des morceaux (11/12/2026, `primitive.ts`) : primitive de (haut − bas) sur chaque morceau, contrôlée contre le
+ * calcul numérique ; bornes = intersections reconnues exactes. Tous les morceaux exacts → total exact et lignes de calcul ;
+ * sinon (bord qui est une équation, borne non reconnue, pas de primitive simple…) null : les valeurs d'avant restent.
+ */
+function exactiser(
+  morceaux: Morceau[],
+  arbres: Map<string, Noeud | null>,
+  fonctions: Map<string, Fonction>,
+  page: PageBlanche,
+  noms: Record<string, string>,
+  rang: number,
+): { morceaux: Morceau[]; latexTotal: string; lignes: string[] } | null {
+  if (!morceaux.length) return null
+  const calculs: CalculExact[] = []
+  for (const m of morceaux) {
+    const bord = (id: string) => (id === BORD_AXE ? { arbre: null, f: (() => 0) as Fonction } : { arbre: arbres.get(id) ?? null, f: fonctions.get(id) })
+    const [h, b] = [bord(m.haut), bord(m.bas)]
+    if ((m.haut !== BORD_AXE && !h.arbre) || (m.bas !== BORD_AXE && !b.arbre) || !h.f || !b.f) return null
+    const [fh, fb] = [h.f, b.f]
+    const c = calculMorceau(h.arbre, b.arbre, page.angle, (x) => fh(x) - fb(x), m.u, m.v, terme(m, noms))
+    if (!c) return null
+    calculs.push(c)
+  }
+  const total = sommeExacte(calculs.map((c) => c.valeur))
+  if (!exactLisible(total)) return null
+  const lignes = calculs.flatMap((c) => c.lignes)
+  if (calculs.length > 1) lignes.push(`A_{${rang}} = ${calculs.map((c) => latexExact(c.valeur)).join(' + ')} = ${latexExact(total)}`)
+  return { morceaux: morceaux.map((m, i) => ({ ...m, latexValeur: latexValeurAireExacte(calculs[i].valeur) })), latexTotal: latexValeurAireExacte(total), lignes }
+}
 
 /** Fonctions des courbes y = f(x) de la page qui peuvent border une aire (les courbes cachées d'un tableau de valeurs, non). */
 export function courbesBords(elements: ElementAnnotation[]): Courbe[] {
@@ -589,6 +652,12 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
   }
   const noms: Record<string, string> = Object.fromEntries([...courbes, ...equations].map((c) => [c.id, c.nom]))
   noms[BORD_AXE] = '0'
+  // Expressions des courbes pour la primitive (valeurs exactes, 11/12/2026) : seulement si l'aire est calculée.
+  const arbres = new Map<string, Noeud | null>()
+  const exacte = (morceaux: Morceau[]) => {
+    if (!arbres.size) for (const c of courbes) arbres.set(c.id, arbreCourbe(c, page, maintenant))
+    return exactiser(morceaux, arbres, fonctions, page, noms, base.rang)
+  }
   const fen = fenetreDe(r)
   if (a.mode === 'entre') {
     const f = fonctions.get(a.courbe)
@@ -617,7 +686,8 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
       sp += p
     }
     const centre: [number, number] = sp > 0 ? [sx / sp, sy / sp] : [(u + v) / 2, f((u + v) / 2)]
-    return terminer(base, res.morceaux, res.total, res.latexTotal, noms, [...haut, ...bas.reverse()], centre, u, v, `entre ${noms[a.courbe]} et ${noms[a.courbe2!]}`)
+    const ex = exacte(res.morceaux)
+    return terminer(base, ex?.morceaux ?? res.morceaux, res.total, ex?.latexTotal ?? res.latexTotal, noms, [...haut, ...bas.reverse()], centre, u, v, `entre ${noms[a.courbe]} et ${noms[a.courbe2!]}`, ex?.lignes)
   }
   // Zone touchée.
   const p = a.point
@@ -658,7 +728,8 @@ function calculer(a: Aire, courbes: Courbe[], page: PageBlanche, r: Repere, main
   }
   const centre: [number, number] = sp > 0 ? [sx / sp, sy / sp] : [p[0], p[1]]
   const quels = [...new Set([...res.morceaux.flatMap((m) => [m.haut, m.bas]), ...(res.murs ?? [])])].map((id) => (id === BORD_AXE ? 'l’axe des x' : noms[id]))
-  return terminer(base, res.morceaux, res.total, res.latexTotal, noms, [...haut, ...bas.reverse()], centre, res.de, res.a, `zone entre ${quels.join(', ')}`)
+  const ex = exacte(res.morceaux)
+  return terminer(base, ex?.morceaux ?? res.morceaux, res.total, ex?.latexTotal ?? res.latexTotal, noms, [...haut, ...bas.reverse()], centre, res.de, res.a, `zone entre ${quels.join(', ')}`, ex?.lignes)
 }
 
 function terminer(
@@ -672,6 +743,7 @@ function terminer(
   u: number,
   v: number,
   quoi: string,
+  calcul?: string[],
 ): AireResolue {
   const decomposition = latexDecomposition(morceaux, noms)
   const ecrit = morceaux.length ? `${texteDecomposition(morceaux, noms)} ` : ''
@@ -688,6 +760,7 @@ function terminer(
     u,
     v,
     texte: `A${indice(base.rang)} (${quoi}) : ${ecrit}${texteDeLatex(latexTotal)}`,
+    ...(calcul ? { calcul } : {}),
   }
 }
 
@@ -701,7 +774,12 @@ export function latexEtiquette(r: Extract<AireResolue, { ok: true }>, integrale:
 /** Étiquette sur le repère : comme `latexEtiquette`, mais « Écrire l'intégrale » avec plusieurs morceaux s'écrit sur plusieurs
  * lignes (un morceau par ligne, puis la valeur) — sur une ligne, trois morceaux dépassaient la largeur du tableau. `lignes` :
  * le LaTeX de chaque ligne (largeur de la boîte). */
-export function latexEtiquetteRepere(r: Extract<AireResolue, { ok: true }>, integrale: boolean): { tex: string; lignes: string[] } {
+export function latexEtiquetteRepere(r: Extract<AireResolue, { ok: true }>, integrale: boolean, calcul = false): { tex: string; lignes: string[] } {
+  // « Montrer le calcul » (11/12/2026) : « A₁ = … », puis une ligne par morceau ([G(x)]ᵤᵛ = G(v) − G(u) = …) et la somme.
+  if (calcul && r.calcul?.length) {
+    const { tex, rangees } = latexAvecCalcul(latexEtiquette(r, false), r.calcul)
+    return { tex, lignes: rangees }
+  }
   if (!integrale || r.morceaux.length < 2) {
     const tex = latexEtiquette(r, integrale)
     return { tex, lignes: [tex] }
@@ -714,6 +792,65 @@ export function latexEtiquetteRepere(r: Extract<AireResolue, { ok: true }>, inte
     .map((t) => `&\\quad \\textstyle + ${t} \\\\`)
     .join(' ')
   return { tex: `\\begin{aligned} A_{${r.rang}} &= \\textstyle ${i[0]} \\\\ ${suite} &\\textstyle ${r.latexTotal} \\end{aligned}`, lignes }
+}
+
+/** Morceaux d'une ligne séparés par les « = » du premier niveau (hors accolades). */
+function morceauxEgal(l: string): string[] {
+  const res: string[] = []
+  let p = 0
+  let debut = 0
+  for (let i = 0; i < l.length; i++) {
+    const c = l[i]
+    if (c === '{') p++
+    else if (c === '}') p--
+    else if (p === 0 && l.startsWith(' = ', i)) {
+      res.push(l.slice(debut, i))
+      debut = i + 3
+      i += 2
+    }
+  }
+  res.push(l.slice(debut))
+  return res
+}
+
+/**
+ * Lignes du calcul (« Montrer le calcul », 11/12/2026) en rangées alignées sur « = » : « ∫ₐᵇ f(x) dx = [F(x)]ₐᵇ » puis
+ * « = F(b) − F(a) = … » en dessous (deux fois moins large au tableau et au panneau) ; « Aire = … = … » sur une rangée. Chaque
+ * case à la taille du texte (\textstyle : « aligned » écrirait les fractions et les ∫ en grand, l'étiquette cacherait l'aire).
+ */
+export function rangeesCalcul(lignes: string[]): string[] {
+  const t = '\\textstyle '
+  return lignes.flatMap((l) => {
+    const m = morceauxEgal(l)
+    if (m.length < 2) return [`&${t}${l}`]
+    if (m.length < 4) return [`${t}${m[0]} &${t}= ${m.slice(1).join(' = ')}`]
+    return [`${t}${m[0]} &${t}= ${m[1]}`, `&${t}= ${m.slice(2).join(' = ')}`]
+  })
+}
+
+/** Le calcul en LaTeX (environnement « aligned »). */
+export const latexCalcul = (lignes: string[]) => `\\begin{aligned} ${rangeesCalcul(lignes).join(' \\\\ ')} \\end{aligned}`
+
+/** Étiquette du tableau avec le calcul : la valeur (`base`), puis les rangées alignées ; `rangees` : LaTeX de chaque rangée (largeur). */
+export function latexAvecCalcul(base: string, lignes: string[]): { tex: string; rangees: string[] } {
+  const rangees = rangeesCalcul(lignes)
+  return { tex: `\\begin{array}{l} ${base} \\\\ ${latexCalcul(lignes)} \\end{array}`, rangees: [base, ...rangees] }
+}
+
+/** « Montrer le calcul » coché (11/12/2026, `primitive.ts`) : les lignes du calcul par une primitive, en texte (« Calcul : ∫ de 0 à 1
+ * eˣ dx = [eˣ] de 0 à 1 = e¹ − e⁰ = e − 1 ») ; rien quand la case n'est pas cochée ou sans primitive simple. */
+export function notesCalculAire(a: Aire, liste: ElementAnnotation[], page: PageBlanche): string[] {
+  if (a.calcul !== true) return []
+  let lignes: string[] | undefined
+  if (a.mode) {
+    const r = resoudreAire(a, liste, page)
+    lignes = r.ok ? r.calcul : undefined
+  } else {
+    const c = liste.find((x): x is Courbe => x.genre === 'courbe' && x.id === a.courbe)
+    const r = c ? calculerAireCourbe(c, page, a.a, a.b) : null
+    lignes = r?.ok ? r.calcul : undefined
+  }
+  return (lignes ?? []).map((l) => `Calcul : ${texteDeLatex(l)}`)
 }
 
 /** Nom d'un bord en clair (panneau) : « f », « l'axe des x ». */
