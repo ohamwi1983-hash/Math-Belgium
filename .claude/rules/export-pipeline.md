@@ -108,6 +108,11 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   notée TELLE QU'ELLE A ÉTÉ TAPÉE (« h(x) = f(x)/g(x) »), une courbe cachée suivie de « (cachée) » ; le registre des fonctions de la
   page (`enregistrerFonctionsPage`) est posé avant les notes. `pourPdf` écrit aussi ⁻¹ (« ^-1 ») et ≠ (« != »). Une page sans ces
   outils : mêmes notes, même fichier.
+  Cadres déplaçables du traceur 2D (11/12/2026, `lib/projection/cadres.ts`) : la place choisie à la main d'une boîte d'information
+  calculée est un élément `cadres` de la page ; `CalqueEtiquettes` (page exportée) et `PageLecture` (« Revoir le cours ») rendent les
+  mêmes `EtiquettesTraceur` / `EtiquettesEquations` / `EtiquettesLieux`, qui la lisent : la boîte est exportée là où le professeur l'a
+  posée (bornée à la page), SANS `ContexteCadres` (rien d'interactif, calque `aria-hidden` comme avant). Aucune note ajoutée ; une page
+  sans élément `cadres` : même rendu, même fichier.
   Lot 1 des gabarits (11/12/2026 : Horner,
   triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
   inconnu n'est pas exporté (`estObjet`). Lot 2 des gabarits (11/12/2026 : histogramme / bâtons, deux variables, dichotomie,

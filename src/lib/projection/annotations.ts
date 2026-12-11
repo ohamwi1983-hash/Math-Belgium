@@ -26,6 +26,7 @@ import type { Espace } from './espace'
 import type { Derivee, Resolution, Secante } from './analyse'
 import type { Loi, Nuage } from './statistique'
 import type { CercleSinus, NomsAxes, ParMorceaux, Reciproque, Transformee } from './fonctionsOutils'
+import type { CadresPage } from './cadres'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
 import type { VueRevolution } from './vueRevolution'
@@ -118,7 +119,9 @@ export interface Courbe {
 /** Lot 1 du traceur 2D (11/12/2026, `analyse.ts`) : sécante → tangente, courbe de la dérivée, résolution graphique. */
 /** Lot 2 du traceur 2D (11/12/2026, `statistique.ts`) : nuage de points et droites d'ajustement, loi normale / binomiale. */
 /** Lot 3 du traceur 2D (11/12/2026, `fonctionsOutils.ts`) : transformée, réciproque, fonction par morceaux, cercle et sinusoïde, noms des axes. */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution | Nuage | Loi | Transformee | Reciproque | ParMorceaux | CercleSinus | NomsAxes
+/** Cadres déplaçables du traceur 2D (11/12/2026, `cadres.ts`) : positions choisies à la main des boîtes d'informations calculées
+ * (facultatif : absent = places automatiques, séances d'avant identiques). */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution | Nuage | Loi | Transformee | Reciproque | ParMorceaux | CercleSinus | NomsAxes | CadresPage
 
 /** Planche 5 de « projection 2 » (30/11/2026) : texte tapé et formes, posés sur une diapo ou une page blanche. */
 export type ElementPose = Forme | TexteTape

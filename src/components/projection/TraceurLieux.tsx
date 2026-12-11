@@ -20,6 +20,8 @@ import { suivrePointeur } from './ObjetsPage'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { Projection } from './useProjection'
+import { CadreTraceur, useCadresInteractifs } from './CadresDeplacables'
+import { cleCadre, placeCadre, positionsCadres } from '../../lib/projection/cadres'
 import './ecran-blanc.css'
 
 /**
@@ -1298,17 +1300,23 @@ export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable =
   /** Place prise par les étiquettes déjà posées (les suivantes l'évitent). */
   const occupees: Rect[] = []
   let rang = 0
+  // Cadres déplaçables (11/12/2026, `cadres.ts`) : place choisie à la main gardée dans la page ; les autres étiquettes évitent toujours
+  // la place AUTOMATIQUE (rien ne saute quand une boîte est sortie de la pile).
+  const positions = positionsCadres(tous)
+  const interactif = useCadresInteractifs()
   /** Boîte bordée de la couleur ; `forme` : légende d'une suite parmi plusieurs (sa forme de point devant la relation). */
   const boite = (cle: string, tex: string, couleur: string, x?: number, y?: number, taille = 24, forme?: FormeSuite) => {
     const l = largeur(tex, taille) + (forme ? Math.round(taille * 1.15) : 0)
     const gx = borne(x ?? 1262 - l, 4, 1276 - l)
     const gy = borne(y ?? 70 + rang++ * 62, 4, 600)
     occupees.push([gx, gy, gx + l, gy + taille * 1.25 + 14])
+    const k = cleCadre('li', cle)
+    const [px, py] = placeCadre(positions, k, [gx, gy], l, taille * 1.25 + 14)
     morceaux.push(
-      <span key={cle} className={`traceur-boite${forme ? ' suite-legende' : ''}`} style={{ left: gx, top: gy, borderColor: couleur, fontSize: taille }} data-tex={tex} data-forme={forme}>
+      <CadreTraceur key={cle} calque="li" cle={cle} left={px} top={py} l={l} h={taille * 1.25 + 14} tex={tex} couleur={couleur} taille={taille} classe={forme ? 'suite-legende' : ''} deplacee={k in positions} forme={forme}>
         {forme && <MarqueSuite forme={forme} couleur={couleur} taille={Math.round(taille * 0.85)} />}
         <MathInline tex={tex} />
-      </span>,
+      </CadreTraceur>,
     )
     return [gx, gy, gx + l, gy + taille * 1.25 + 14] as Rect
   }
@@ -1317,7 +1325,7 @@ export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable =
     const gy = borne(y, 2, 690)
     occupees.push([gx, gy, gx + largeur(tex, taille) - 24, gy + taille * 1.45])
     morceaux.push(
-      <span key={cle} className={classe} style={{ left: gx, top: gy, color: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className={classe} style={{ left: gx, top: gy, color: couleur, fontSize: taille }} data-tex={tex} aria-hidden="true">
         <MathInline tex={tex} />
       </span>,
     )
@@ -1374,7 +1382,7 @@ export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable =
         const w = largeurTerme(e.k, e.taille)
         occupees.push([e.gauche, e.haut, e.gauche + w, e.haut + e.taille * 1.2])
         morceaux.push(
-          <span key={`u${s.id}${e.k}`} className="traceur-libre suite-indice" style={{ left: e.gauche, top: e.haut, color: COULEUR_TRACE, fontSize: e.taille }} data-tex={`${nom}_{${e.k}}`}>
+          <span key={`u${s.id}${e.k}`} className="traceur-libre suite-indice" style={{ left: e.gauche, top: e.haut, color: COULEUR_TRACE, fontSize: e.taille }} data-tex={`${nom}_{${e.k}}`} aria-hidden="true">
             <MathInline tex={`${nom}_{${e.k}}`} />
           </span>,
         )
@@ -1382,7 +1390,7 @@ export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable =
       }
       if (traits.length)
         morceaux.push(
-          <svg key={`ut${s.id}`} width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }}>
+          <svg key={`ut${s.id}`} width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden="true">
             {traits}
           </svg>,
         )
@@ -1475,7 +1483,7 @@ export function EtiquettesLieux({ elements: tous, page, instant = 0, avecTable =
   }
   if (!morceaux.length && !avecTable) return null
   return (
-    <div className="traceur-calque traceur-calque--lieux" aria-hidden="true">
+    <div className="traceur-calque traceur-calque--lieux" aria-hidden={interactif ? undefined : 'true'}>
       {morceaux}
       {avecTable && <TableauValeursPage elements={elements} page={page} />}
     </div>
@@ -1508,7 +1516,7 @@ function EncartSuite({ series, plusieurs = false }: { series: { s: Suite; t: num
   const seule = series[0]
   return (
     <>
-      <svg className="suite-encart" width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }}>
+      <svg className="suite-encart" width={1280} height={720} viewBox="0 0 1280 720" style={{ position: 'absolute', left: 0, top: 0 }} aria-hidden="true">
         <rect x={X} y={Y} width={L} height={H} rx={10} fill="#fff" stroke="#ccd8e0" strokeWidth={1.5} />
         <line x1={g - 10} y1={b} x2={d + 14} y2={b} stroke="#182430" strokeWidth={2} />
         <line x1={px(0)} y1={b + 8} x2={px(0)} y2={h - 10} stroke="#182430" strokeWidth={2} />
@@ -1542,10 +1550,10 @@ function EncartSuite({ series, plusieurs = false }: { series: { s: Suite; t: num
           )}
         {plusieurs && <PointsSuites series={series} nMax={nMax} px={px} py={py} lo={lo} hi={hi} />}
       </svg>
-      <span className="traceur-libre" style={{ left: px(0) + 8, top: h - 20, fontSize: 22 }} data-tex={texAxe}>
+      <span className="traceur-libre" style={{ left: px(0) + 8, top: h - 20, fontSize: 22 }} data-tex={texAxe} aria-hidden="true">
         <MathInline tex={texAxe} />
       </span>
-      <span className="traceur-libre" style={{ left: d - 4, top: b - 38, fontSize: 22 }} data-tex="n">
+      <span className="traceur-libre" style={{ left: d - 4, top: b - 38, fontSize: 22 }} data-tex="n" aria-hidden="true">
         <MathInline tex="n" />
       </span>
     </>

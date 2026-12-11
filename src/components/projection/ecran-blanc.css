@@ -315,6 +315,13 @@
 .traceur-calque--enrichi { color: #182430; }
 .traceur-boite { position: absolute; padding: 5px 12px; border: 2px solid; border-radius: 6px; background: #fff; box-shadow: 0 4px 12px rgb(0 0 0 / 0.08); white-space: nowrap; line-height: 1.25; }
 .traceur-boite .katex { font-size: 1em; }
+/* Cadres déplaçables (11/12/2026, `CadresDeplacables.tsx`) : saisis sans le stylo (comme les gabarits et les textes posés), glissés
+   avec un léger relief ; le stylo pris, le calque du stylo est au-dessus et l'on écrit par-dessus comme avant. */
+.traceur-boite--deplacable { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: box-shadow 0.12s ease; }
+.traceur-boite--deplacable:hover { box-shadow: 0 6px 16px rgb(0 0 0 / 0.14); }
+.traceur-boite--deplacable:focus-visible { outline: 3px solid #1d52a8; outline-offset: 3px; }
+.traceur-boite--glisse, .traceur-boite--glisse:hover { cursor: grabbing; box-shadow: 0 14px 30px rgb(0 0 0 / 0.24); transform: translateY(-2px); z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .traceur-boite--deplacable { transition: none; } .traceur-boite--glisse { transform: none; } }
 .traceur-libre { position: absolute; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 8px #fff; line-height: 1.2; }
 .traceur-libre .katex { font-size: 1em; }
 .traceur-nom-point { font-weight: 600; }

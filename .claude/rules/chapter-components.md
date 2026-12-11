@@ -1332,6 +1332,42 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   Vérifications : `purs-fonctions.test.ts` (37 tests), `purs-appels.test.ts` (14 tests : cachée et ses outils, lectures, ambiguïtés
   a(x + 1) / k(x − 2)², calculs 1/e, composition, f′, curseurs, dépendance, boucles, fonction retirée, asymptote de 1/f, anciennes pages) et
   `verif-traceur-fonctions.mjs` (129 vérifications, dsf 2 : modes et pastilles, chaque outil réglé et capturé, animations, P et M glissés + Ctrl+Z, morceaux tapés dans la case f(x) et le tableau, raccords pleins / creux, f cachée + Ctrl+Z, h = f/g suit f, f′, boucle, g retirée puis retracée, conservation, rechargement, PDF + PowerPoint relus, éléments abîmés, deux écrans, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d’avant relancées une par une : `verif-traceur-analyse` 77, `verif-traceur-stat` 96, `verif-traceur-curseurs` 92, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18 ; purs `statistique` 32, `analyse` 33, `curseurs` 8.
+- **Cadres d'informations calculées DÉPLAÇABLES** (demande du professeur du 11/12/2026, `lib/projection/cadres.ts`,
+  `components/projection/CadresDeplacables.tsx`) : toute boîte encadrée posée par `boite(...)` des trois calques d'étiquettes du
+  repère 2D se fait glisser — `EtiquettesTraceur` (tangente, aire et rectangles, paramètres du moment, et les lots 1 à 3 via
+  `PoseEtiquettes` : sécante, résolution, droites d'ajustement / r / estimation, lois, transformée, verdicts de continuité, « x = π/2 :
+  sin x = 1 », « g n'existe plus sur cette page… »), `EtiquettesEquations` (paramètres d'une équation, rayons focaux, excentricité,
+  paramétrée) et `EtiquettesLieux` (lieu, coordonnées, équation, légende d'une suite, limites ℓ, « (x ; y) n'est pas sur la courbe »).
+  **Restent fixes** : les étiquettes libres (noms de points, coordonnées, graduations, P / P′…), les marques a / b de l'aire (poignées),
+  l'encart de la suite, le tableau de valeurs ; les boîtes du traceur 3D (`Traceur3D.tsx`, `BoitesInfos`) et du solide de révolution
+  (colonne `.revolution-boites`, qui cadre le solide) — autre mécanisme, laissés pour un lot suivant.
+  **Donnée de la page** : un élément `cadres` (`CadresPage` : `positions: Record<clé, [x, y]>`, coin haut gauche en coordonnées de la
+  page 1 280 × 720, entiers ; même principe que `NomsAxes`), dernier élément lisible = celui qui compte (`cadresDe`, lecture tolérante,
+  200 clés au plus). Clé d'une boîte : `<calque>:<clé React de la boîte>` (`tr:` / `eq:` / `li:` + p. ex. `aa1` = aire `a1`, `cc1` =
+  paramètres de la courbe `c1`, `nmcn1` = moindres carrés du nuage `n1`, `tftf1` = transformée `tf1`) : élément + rôle, STABLE d'un rendu
+  à l'autre (ne pas renommer ces clés : une séance gardée perdrait ses places). Absent (toute séance d'avant) = place automatique, à
+  l'identique. Rendu : `placeCadre` = position gardée sinon place automatique, puis `bornerCadre` (4 px des bords, bas à 700 px, avec la
+  taille estimée `largeur`) — une boîte qui s'allonge garde son coin et reste dans l'écran. **La pile garde ses places** : les autres
+  boîtes empilées (et l'évitement des lieux / des aires) se calculent toujours sur la place AUTOMATIQUE, rien ne saute quand une boîte est
+  sortie de la pile (choix le plus calme ; le trou reste). Boîte disparue (outil retiré) : sa position reste dans l'élément et n'est
+  nettoyée qu'à l'écriture suivante (`avecPosition(…, presentes)`, clés `data-cadre` montrées sur la page).
+  **Gestes** (`CadreTraceur`, contexte `ContexteCadres` fourni par `Tableau.tsx` aux trois calques, sur les DEUX écrans ; absent à
+  l'export et dans « Revoir le cours » = boîtes inertes, calque `aria-hidden` comme avant) : stylo POSÉ (comme les gabarits, les textes
+  posés, les épingles) → la boîte se saisit (souris, doigt, stylet ; `pointer-events` sur la seule boîte) ; stylo pris → le calque du
+  stylo est au-dessus, on écrit par-dessus comme avant (boîte sans rôle ni focus). Glisser au-delà de 5 px réels : relief
+  (`.traceur-boite--glisse`, curseur « grabbing »), élément `cadres` créé (`ajouter`) ou remplacé à chaque mouvement (l'autre écran
+  suit en direct) ; relâché : UNE étape d'« Annuler » (`noterModif(avant)` ; élément créé : « Annuler » le retire). Simple toucher : rien
+  (le clic est avalé : pas de diapo suivante). Double-clic / double toucher (400 ms, 24 px) sur la boîte : place automatique (une
+  étape). Échap pendant le glissement : la boîte revient, rien d'écrit. Clavier (rôle `button`, `aria-roledescription` « cadre
+  déplaçable », nom « Cadre : <texte lu> — déplaçable » par `nomCadre`, bulle « Glisser pour déplacer · double-clic : place d'origine ») :
+  flèches = 10 px, Maj = 1 px (une étape par appui, une touche tenue = une étape), Origine = place automatique ; ces touches ne vont plus
+  aux raccourcis de la projection. Les étiquettes libres et les traits / encarts du calque sont `aria-hidden` un à un.
+  Poignées (`PoigneesTraceur`, `PoigneesLieux`, toucher une zone, poser une tangente) restent AU-DESSUS des boîtes et gardent la main.
+  Vérifications : `purs-cadres.test.ts` (12 tests : lecture tolérante, écriture, retour à la place automatique, nettoyage, `valider`,
+  « Annuler » avec le vrai magasin, bornage, boîte qui s'allonge, clés préfixées, nom accessible) et `verif-cadres-deplacables.mjs`
+  (56 vérifications, dsf 2 : aire, paramètres, droite d'ajustement, transformée glissées, pile intacte, simple toucher, Ctrl+Z,
+  double-clic + Ctrl+Z, Échap, bornage, clavier, stylo, rechargement, clés stables et uniques, rôle / nom, deux écrans dans les deux
+  sens, export PDF relu au pixel, 870 × 400, 390 × 844, sombre, 0 erreur console).
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans

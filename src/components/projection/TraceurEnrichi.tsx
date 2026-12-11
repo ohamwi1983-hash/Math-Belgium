@@ -66,6 +66,8 @@ import { ModesTangente, PanneauDerivee, PanneauRectangles, PanneauSecante, useNo
 import { deriveeLisible, H_MIN, hPermis, hSecante, secanteLisible, xDerivee } from '../../lib/projection/analyse'
 import type { Derivee, Secante } from '../../lib/projection/analyse'
 import type { Projection } from './useProjection'
+import { CadreTraceur, useCadresInteractifs } from './CadresDeplacables'
+import { cleCadre, placeCadre, positionsCadres } from '../../lib/projection/cadres'
 import './ecran-blanc.css'
 
 /**
@@ -1083,17 +1085,23 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
   const points = elements.filter(estGenre('point'))
   const parNom = new Map(points.map((p) => [p.nom, p]))
   const etiquettes: React.ReactNode[] = []
+  // Cadres déplaçables (11/12/2026, `cadres.ts`) : place choisie à la main gardée dans la page, sinon place automatique (pile intacte).
+  const positions = positionsCadres(tous)
+  const interactif = useCadresInteractifs()
   const boite = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 24, mesure?: { l: number; lignes: number }) => {
     const l = mesure?.l ?? largeur(tex, taille)
+    const h = taille * 1.8 * (mesure?.lignes ?? 1)
+    const k = cleCadre('tr', cle)
+    const [gx, gy] = placeCadre(positions, k, [x, y], l, h)
     etiquettes.push(
-      <span key={cle} className="traceur-boite" style={{ left: borne(x, 4, 1276 - l), top: borne(y, 4, 700 - taille * 1.8 * (mesure?.lignes ?? 1)), borderColor: couleur, fontSize: taille }} data-tex={tex}>
+      <CadreTraceur key={cle} calque="tr" cle={cle} left={gx} top={gy} l={l} h={h} tex={tex} couleur={couleur} taille={taille} deplacee={k in positions}>
         <MathInline tex={tex} />
-      </span>,
+      </CadreTraceur>,
     )
   }
   const libre = (cle: string, x: number, y: number, tex: string, couleur: string, taille = 22, classe = 'traceur-libre') =>
     etiquettes.push(
-      <span key={cle} className={classe} style={{ left: borne(x, 2, 1250), top: borne(y, 2, 690), color: couleur, fontSize: taille }} data-tex={tex}>
+      <span key={cle} className={classe} style={{ left: borne(x, 2, 1250), top: borne(y, 2, 690), color: couleur, fontSize: taille }} data-tex={tex} aria-hidden="true">
         <MathInline tex={tex} />
       </span>,
     )
@@ -1232,7 +1240,7 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
   etiquettesFonctions(elements, page, maintenant, { boite, libre, largeur })
   if (etiquettes.length === 0) return null
   return (
-    <div className="traceur-calque traceur-calque--enrichi" aria-hidden="true">
+    <div className="traceur-calque traceur-calque--enrichi" aria-hidden={interactif ? undefined : 'true'}>
       {etiquettes}
     </div>
   )

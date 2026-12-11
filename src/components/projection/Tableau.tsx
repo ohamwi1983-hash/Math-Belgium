@@ -18,6 +18,7 @@ import type { Transfo, VueRepere } from '../../lib/projection/vue'
 import { EtiquettesCourbes } from './Traceur'
 import { CalqueObjets } from './ObjetsPage'
 import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './TraceurEnrichi'
+import { ContexteCadres } from './CadresDeplacables'
 import { EtiquettesEquations } from './TraceurEquations'
 import { EtiquettesLieux, PoigneesLieux, TableauValeursPage } from './TraceurLieux'
 import { CalqueEspace } from './Traceur3D'
@@ -757,9 +758,12 @@ export function Annotations({
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" style={solide ? { visibility: 'hidden' } : undefined} />
       {repere2d && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} elements={elementsPage} />}
-      {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
-      {repere2d && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
-      {repere2d && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
+      {/* Cadres d'informations calculées DÉPLAÇABLES (11/12/2026, `CadresDeplacables.tsx`) : sans le stylo, sur les deux écrans. */}
+      <ContexteCadres.Provider value={repere2d ? { annotations, page, versDiapo, actif: !actif } : null}>
+        {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
+        {repere2d && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
+        {repere2d && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
+      </ContexteCadres.Provider>
       {repere2d && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} cadrer={projection.majVue} />}
       {repere2d && <PoigneesTraceur annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       {repere2d && <PoigneesLieux annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
