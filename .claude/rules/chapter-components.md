@@ -1234,6 +1234,62 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   coupe z = 2 → x² + y² = 4, sphère et axes cachés, crayon / Modifier / Entrée / Ctrl+Z / Échap, point A et (AB), réduire
   (liste, œil, curseur animé, Agrandir, focus), rechargement, téléphone 844 × 390 au doigt, deux écrans) et `verif-traceur-3d.mjs`
   (85 vérifications : + π₃ modifié depuis Positions, panneau réduit des plans).
+  **Autres solides et sections d'un cône (11/12/2026, lot 1 des traceurs 3D)** (décision du professeur : toutes les
+  propositions, livrées en trois lots ; module PUR `lib/projection/solidesEspace.ts`, intégré à `espace.ts`). **Solides**
+  (même menu, onglet Solides, dimensions réglables, saisie jamais filtrée, message clair) : prisme droit à base RÉGULIÈRE à
+  n côtés (`dims` [n de 3 à 8, côté, hauteur] ; ABC-DEF, ABCD-EFGH… : base du bas puis base du haut, A devant à gauche,
+  B devant à droite), octaèdre régulier ([arête] ; carré du milieu ABCD, E en haut, F en bas), cylindre et cône ([rayon,
+  hauteur] ; points nommés O, O′ / S, O), sphère ([rayon] ; O) — construits dans `lib/projection/` (les générateurs de 4e
+  n'ont pas ces gabarits et restent intacts) ; cône DOUBLE ([demi-angle 5° à 80°, hauteur d'une nappe] ; sommet S à
+  l'origine), PAS proposé en 4e. Les polyèdres passent par tout le mécanisme existant (arêtes cachées, section IJK d'un
+  coup / face par face, nature). **Solides ronds** (`SolideCourbe`, `Resolu.courbe` ; `Resolu.solide` reste null) : surface
+  ombrée = facettes VUES seulement (convexe : aucune ne se recouvre), peintes opaques dans un `<g opacity>` (primitive
+  `groupe` : aucune couture), cylindre 48 bandes, sphère 18 × 36, cône double 2 × 4 × 40 recto-verso au peintre ; cercles des
+  bases (moitié cachée en pointillé : vue si la base OU la surface voisine regarde l'observateur), génératrices du contour
+  apparent, sphère : contour (grand cercle ⟂ à la vue — ellipse en cavalière) + équateur, axe / hauteur en pointillé fin ;
+  points et droites cachés par le solide (`cacheParCourbe` : marge concave maximisée le long du rayon vers l'observateur).
+  Les bords des solides ronds (`ligne` de rôle `arete-…`) comptent comme obstacles des étiquettes (les courbes de coupe des
+  surfaces, non, comme avant). **Section exacte** (`sectionCourbe`) : contraintes (marge > 0 dedans), point le plus
+  intérieur du plan (grille puis motifs 16 directions), 200 rayons par bissection, COINS insérés là où la contrainte active
+  change (rectangle net) ; plan d'une base : la base ; plan tangent : point / génératrice ; vide ; bord caché en pointillé
+  (normale de la surface qui le porte). Nature en mots (`natureSectionCourbe`, longueurs `texteLongueur` : « 2 », « √5 ≈ 2,24 »,
+  « 2√3 ≈ 3,46 ») : « cercle de rayon … » (+ « (une base) »), « ellipse » / « ellipse coupée par une base / les deux bases »,
+  « rectangle de 2√3 ≈ 3,46 sur 4 », cône : « triangle isocèle » (par le sommet), « morceau de parabole / d'hyperbole (fermé
+  par la base) » ; message « le plan ne coupe pas le solide » / « touche … en un point » / « … le long d'une génératrice ».
+  **Plan réglé** (nouvelle variante de `SectionEspace` : `{ regle: true, id, params: h, β, d, animation }`, `regleValide`) :
+  plan qui coupe l'axe vertical du solide à la hauteur h, incliné de β (0° = parallèle à la base / ⟂ à l'axe ; normale
+  (sin β ; 0 ; cos β) : il monte vers le fond, si bien qu'en cavalière on le voit presque de face et la courbe garde sa forme —
+  incliner autour de x la montrait par la tranche), avancé de d vers l'observateur ; dessiné translucide dans la boîte du
+  solide + marge (`plan-section`, sous le solide). Curseurs = `LigneParametre` du 2D (▶ animable : donnée `debut`, même instant
+  sur les deux écrans ; un cran n'ajoute pas d'entrée d'annulation ; aussi dans le panneau réduit) ; bornes tirées du solide
+  (`bornesRegle`, ajustées quand les dimensions changent). Solide rond : la case « Section par le plan » pose le plan réglé ;
+  polyèdre : bouton « plan réglé » à côté de la case IJK (trois points + Entrée y reviennent ; octaèdre à mi-hauteur : carré).
+  **Coniques** (cône double, `coniqueConeDouble`) : posé avec son « Plan sécant » et la nature (case cochée) ; t = k / (n·g(θ))
+  sur 720 génératrices, morceaux gardés dans |z| ≤ H (bords trouvés par bissection) ; nature `natureConique(β, α)` : génératrices
+  à 90° − α ; |β − (90° − α)| ≤ **`TOLERANCE_CONIQUE` = 0,25°** → parabole ; β ≤ 0,25° → cercle ; plus petit → ellipse ; plus grand
+  → hyperbole (deux branches) ; plan par le sommet → « point (le sommet) », « droite (une génératrice) », « deux droites
+  sécantes (deux génératrices) ». **Cran aimanté** (`aimanterRegle`, cône et cône double, jamais pendant une animation) : le
+  cran de β le plus proche des génératrices vaut EXACTEMENT leur inclinaison (cône r = 2, h = 4 : le cran 63 donne 63,43° →
+  parabole) ; pendant l'animation la parabole n'est dite qu'un instant (± 0,25°). Boîte de nature sur deux lignes (« section :
+  une ellipse » + « plan incliné de 40° < 60° (génératrices) ») ; la figure du cône double se cadre dessous (`placeNature`) ;
+  courbe épaisse orange, partie sur la face cachée en pointillé, région de chaque morceau (fermé par la corde du bord)
+  translucide. **Lecture tolérante** : sorte de solide inconnue → ignorée (`solideValide`), plan réglé abîmé → pas de section,
+  jamais une erreur ; page sans ces outils : 238 scènes d'avant identiques à la version précédente (comparées). **Export** :
+  même scène ; notes « Plan sécant réglé (h = 2, β = 40°, d = 0) : ellipse (plan incliné de 40° < 60° (génératrices)) »,
+  « Cylindre d'axe [OO′], rayon 2, hauteur 4 »… **Fluidité** (mesurée) : scène d'un solide rond avec section 3 à 6 ms (Node) ;
+  dans le Chromium sans écran de la machine de vérification, animation de β 8 à 14 images par seconde (cône double 322
+  polygones, sphère 326) contre 5,7 pour une surface z = a·x² − y² animée (1 715 polygones) ; pendant une animation, le
+  panneau ne calcule que la nature (`natureSectionEspace`, sans dessin). Limites : le cône double ne cache ni droite ni point
+  (non convexe) et une nappe ne cache pas l'autre ; un solide rond n'a pas de « face par face » ; le prisme est toujours à base
+  régulière. Vérifications : `scripts/verif-projection/purs-solides.test.ts` (14 tests purs : prisme / octaèdre (carré
+  médian), cylindre (cercle de rayon r, ellipse de demi-axes r et r / cos β, rectangle 2√3 × 4, génératrice, vide, base, ellipse
+  coupée), sphère (√5, 2√2, point, vide), cône (cercle, ellipse, triangle, parabole, hyperbole, point, génératrice), cône
+  double (4 natures, points sur le cône ET le plan, 3 dégénérés, détail), tolérance et cran aimanté, animation, parties
+  cachées, NaN, O → O′, lecture tolérante, mesure) et `verif-solides-3d.mjs` (68 vérifications, dsf 2 : menu (4e sans cône
+  double), prisme hexagonal (saisie « 7,5 » gardée + message), octaèdre (plan réglé, IJK), cylindre (cercle, ellipse, bord caché,
+  rectangle), cône (cran aimanté → parabole), sphère (√3), cône double (cercle, ellipse, parabole, hyperbole, trois dégénérés,
+  animation, rotation), conservation et rechargement, PowerPoint (notes) / PDF, deux écrans (même plan au tableau, animation),
+  0 erreur console) ; `verif-traceur-3d.mjs` et `verif-surfaces-3d.mjs` relancés.
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre

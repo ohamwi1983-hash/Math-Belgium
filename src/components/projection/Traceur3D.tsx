@@ -13,6 +13,7 @@ import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import type { ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import {
+  aimanterRegle,
   anglesDepuis,
   CADRE_VUE,
   CADRES_QUATRE,
@@ -21,6 +22,8 @@ import {
   COULEURS_ESPACE,
   COULEURS_PLANS,
   dimsParDefaut,
+  estCourbe,
+  inclinaisonGeneratrices,
   latexCourt,
   latexObjet,
   latexSolide,
@@ -31,9 +34,13 @@ import {
   NOMS_SOLIDES,
   nomsPrisEspace,
   nouvelEspace,
+  natureSectionEspace,
+  nouveauPlanRegle,
+  planRegleAjuste,
   poserSolide,
   resoudre,
   scene,
+  sectionAnimee,
   surfacesSans,
   texteEdition,
   texteNombre,
@@ -43,7 +50,8 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from '../../lib/projection/espace'
-import type { Cadre, CibleEdition, Espace, ModeVue, ObjetEspace, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import type { Cadre, CibleEdition, Espace, ModeVue, ObjetEspace, PlanRegle, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import { regleValide } from '../../lib/projection/solidesEspace'
 import { couleurTeinte, DEGRADES, DOMAINE_DEFAUT, latexSurface, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
 import type { SurfaceEspace } from '../../lib/projection/surfaces'
 import { DOMAINE_RELATION, DOMAINE_Z_RELATION, MAILLAGE_RELATION, MAILLAGE_RELATION_LEGER } from '../../lib/projection/surfacesImplicites'
@@ -96,8 +104,15 @@ export function cadreVue(zone?: ZoneUtile): Cadre {
 /** Cadre de la FIGURE (vue simple) : avec des surfaces montrées, une colonne à droite garde encarts et légendes. Les poignées
  * utilisent le même cadre que le dessin. */
 export function cadreFigure(espace: Espace | null, bas?: ZoneUtile): Cadre {
-  const plein = cadreVue(bas)
+  const plein = placeNature(espace, cadreVue(bas))
   return espace && surfacesDe(espace).some((s) => !s.cache) ? partagerCadre(plein).figure : plein
+}
+
+/** Cône double (11/12/2026) : la nature tient sur deux lignes en haut à droite ; la figure, haute, se cadre dessous. */
+function placeNature(espace: Espace | null, c: Cadre): Cadre {
+  if (espace?.solide?.sorte !== 'coneDouble' || !espace.nature || !espace.section) return c
+  const y = Math.max(c.y, 100)
+  return { ...c, y, h: Math.max(160, c.h - (y - c.y)) }
 }
 
 /** Instant d'une animation de surface (≈ 30 images par seconde) ; 0 sans animation. */
@@ -155,6 +170,13 @@ function Primitives({ prims }: { prims: Primitive[] }) {
   return (
     <>
       {prims.map((p, i) => {
+        // Surface ombrée d'un solide courbe : facettes opaques, groupe translucide (aucune couture).
+        if (p.k === 'groupe')
+          return (
+            <g key={i} opacity={p.opacite} data-role={p.role}>
+              <Primitives prims={p.prims} />
+            </g>
+          )
         if (p.k === 'poly') return <polygon key={i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill} fillOpacity={p.opacite} stroke={p.stroke ?? 'none'} strokeWidth={p.ep ?? p.filet ?? 0} strokeOpacity={p.opaciteTrait} strokeLinejoin="round" data-role={p.role} />
         if (p.k === 'ligne')
           return (
@@ -241,7 +263,7 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
   const leger = useVueEnMouvement(vue, avecRelations)
   const maillageRelation = allege || leger ? MAILLAGE_RELATION_LEGER : vue.mode === 'quatre' ? 20 : MAILLAGE_RELATION
   const { vues, colonne, maillage } = useMemo(() => {
-    const plein = cadreVue(bas)
+    const plein = placeNature(e, cadreVue(bas))
     // Surfaces : maillage allégé pendant une animation, un peu plus fin quand on zoome.
     const options = { angle, maintenant: instant || undefined, maillage: allege ? MAILLAGE_ANIME : Math.min(60, Math.round(MAILLAGE * Math.max(1, Math.min(1.5, vue.zoom)))), maillageRelation }
     if (vue.mode !== 'quatre') {
@@ -281,18 +303,30 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
         </g>
       ))}
       {e.nature && principale.nature && (vue.mode === 'quatre' || e.sectionMode !== 'faces' || (e.sectionPas ?? 0) >= principale.etapes.length) && (() => {
-        const texte = `section : ${article(principale.nature)} ${principale.nature}`
-        const w = Math.min(600, 44 + texte.length * 13.2)
+        const texte = `section : ${article(principale.nature)}${principale.nature}`
+        // Seconde ligne (cône, cône double) : l'angle du plan comparé à celui des génératrices.
+        const detail = principale.natureDetail ?? null
+        const w = Math.min(760, 44 + Math.max(texte.length * 13.2, detail ? detail.length * 10.4 : 0))
         const y = 10
         return (
           <g className="espace-nature" data-role="nature">
-            <rect x={L - w - 20} y={y} width={w} height={52} rx={10} fill="#ffffff" stroke={COULEURS_ESPACE.section} strokeWidth={2.5} />
+            <rect x={L - w - 20} y={y} width={w} height={detail ? 80 : 52} rx={10} fill="#ffffff" stroke={COULEURS_ESPACE.section} strokeWidth={2.5} />
             <text x={L - 20 - w / 2} y={y + 35} textAnchor="middle" className="espace-nature-texte">
               {texte}
             </text>
+            {detail && (
+              <text x={L - 20 - w / 2} y={y + 66} textAnchor="middle" className="espace-nature-detail" data-role="nature-detail">
+                {detail}
+              </text>
+            )}
           </g>
         )
       })()}
+      {principale.messageSection && e.section && (
+        <text x={L - 30} y={120} textAnchor="end" className="espace-nature-texte" data-role="section-vide">
+          {principale.messageSection}
+        </text>
+      )}
       {e.section && principale.section && principale.section.sorte !== 'polygone' && (
         <text x={L - 30} y={120} textAnchor="end" className="espace-nature-texte" data-role="section-vide">
           {principale.section.sorte === 'vide' ? 'le plan ne coupe pas le solide' : principale.section.sorte === 'point' ? 'le plan touche le solide en un sommet' : 'le plan touche le solide le long d’une arête'}
@@ -305,7 +339,8 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
   )
 }
 
-const article = (nature: string) => (/^(carré|rectangle|losange|parallélogramme|trapèze|quadrilatère|pentagone|hexagone|triangle|polygone)/.test(nature) ? 'un' : 'un')
+/** Article de la nature (« un carré », « une ellipse », « deux droites… » sans article), espace compris. */
+const article = (nature: string) => (/^(ellipse|parabole|hyperbole|droite)/.test(nature) ? 'une ' : /^deux /.test(nature) ? '' : 'un ')
 
 export const NOMS_VUES: Record<ModeVue, string> = { libre: 'libre', cavaliere: 'cavalière', face: 'face', dessus: 'dessus', cote: 'côté', quatre: 'les quatre' }
 
@@ -344,7 +379,7 @@ export function CalqueEspace({
   const actif = outils.stylo
   // Surfaces animées (paramètre, coupe, point) : la scène suit à chaque image, maillage allégé (les deux écrans calculent la
   // même valeur au même instant).
-  const anime = !!espace && surfacesAnimees(surfacesDe(espace))
+  const anime = !!espace && (surfacesAnimees(surfacesDe(espace)) || sectionAnimee(espace))
   const instant = useInstantAnime(anime)
   // Petite barre et barre des vues (même scène : plein écran ou zone du professeur) : la figure se cadre entre les deux,
   // bords mesurés en px de la diapo (les barres ont une taille fixe à l'écran : sur un écran bas, elles prennent une plus
@@ -790,7 +825,7 @@ function LigneObjet({ o, r, annotations, cle, oeil, editer, enModification }: { 
                 }
               }
             }
-            const sec = x.section && ('noms' in x.section ? x.section.noms.some((n) => parti.has(n)) : x.section.plan === o.id || !objets.some((z) => z.id === (x.section as { plan: string }).plan))
+            const sec = x.section && !('regle' in x.section) && ('noms' in x.section ? x.section.noms.some((n) => parti.has(n)) : x.section.plan === o.id || !objets.some((z) => z.id === (x.section as { plan: string }).plan))
             return { ...x, objets, ...(sec ? { section: undefined, sectionPas: 0 } : {}) }
           })
         }
@@ -950,8 +985,29 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
   )
 }
 
-const SORTES: SorteSolide[] = ['cube', 'pave', 'pyramide', 'tetraedre']
-const NOMS_DIMS: Record<SorteSolide, string[]> = { cube: ['arête'], pave: ['longueur', 'largeur', 'hauteur'], pyramide: ['base', 'hauteur'], tetraedre: ['taille'] }
+/** Menu des solides (lot 1 du 11/12/2026 : prisme droit, octaèdre, cylindre, cône, sphère ; cône double des coniques, pas en 4e). */
+const SORTES: SorteSolide[] = ['cube', 'pave', 'pyramide', 'tetraedre', 'prisme', 'octaedre', 'cylindre', 'cone', 'sphere', 'coneDouble']
+const NOMS_DIMS: Record<SorteSolide, string[]> = {
+  cube: ['arête'],
+  pave: ['longueur', 'largeur', 'hauteur'],
+  pyramide: ['base', 'hauteur'],
+  tetraedre: ['taille'],
+  prisme: ['côtés de la base', 'côté', 'hauteur'],
+  octaedre: ['arête'],
+  cylindre: ['rayon', 'hauteur'],
+  cone: ['rayon', 'hauteur'],
+  sphere: ['rayon'],
+  coneDouble: ['demi-angle (°)', 'hauteur'],
+}
+/** Dimensions lues : message clair, jamais filtré pendant la frappe. */
+function erreurDims(sorte: SorteSolide, vals: number[]): string | null {
+  if (vals.some((x) => !Number.isFinite(x))) return 'Écrivez des nombres (virgule décimale).'
+  if (sorte === 'prisme' && (!Number.isInteger(vals[0]) || vals[0] < 3 || vals[0] > 8)) return 'Nombre de côtés de la base : un entier de 3 à 8.'
+  if (sorte === 'coneDouble' && (vals[0] < 5 || vals[0] > 80)) return 'Demi-angle au sommet : entre 5° et 80°.'
+  const longueurs = sorte === 'prisme' || sorte === 'coneDouble' ? vals.slice(1) : vals
+  if (longueurs.some((x) => x <= 0 || x > 20)) return 'Une longueur entre 0 et 20 (virgule décimale).'
+  return null
+}
 
 function Dimensions({ annotations, cle, espace }: { annotations: MagasinAnnotations; cle: string; espace: Espace }) {
   const s = espace.solide!
@@ -961,10 +1017,15 @@ function Dimensions({ annotations, cle, espace }: { annotations: MagasinAnnotati
   useEffect(() => setTextes(d.map(texteNombre)), [s.sorte, d.join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   const appliquer = () => {
     const vals = textes.map((t) => Number(normaliserSigneMoins(t).replace(',', '.').trim()))
-    if (vals.some((x) => !Number.isFinite(x) || x <= 0 || x > 20)) return setErreur('Une longueur entre 0 et 20 (virgule décimale).')
+    const err = erreurDims(s.sorte, vals)
+    if (err) return setErreur(err)
     setErreur(null)
     if (vals.every((x, i) => x === d[i])) return
-    modifier(annotations, cle, (x) => ({ ...x, solide: { ...s, dims: vals } }))
+    modifier(annotations, cle, (x) => {
+      const y = { ...x, solide: { ...s, dims: vals } }
+      // Plan réglé : ses curseurs suivent la nouvelle taille du solide.
+      return y.section && 'regle' in y.section && regleValide(y.section) ? { ...y, section: aimanterRegle(y, planRegleAjuste(y, y.section)) } : y
+    })
   }
   return (
     <div className="espace-dims">
@@ -998,7 +1059,22 @@ function Dimensions({ annotations, cle, espace }: { annotations: MagasinAnnotati
 function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdition, crayon, enModif }: { annotations: MagasinAnnotations; cle: string; espace: Espace; quatrieme: boolean; idChamp: string; champEdition?: ChampEdition; crayon?: Crayon; enModif?: (c: CibleEdition) => boolean }) {
   const s = espace.solide
   const r = resoudre(espace)
-  const sc = useMemo(() => (s && espace.section ? scene(espace, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, CADRE_PLEIN) : null), [espace, s])
+  // Plan réglé animé : la nature affichée suit (10 fois par seconde).
+  const animee = sectionAnimee(espace)
+  useTicAnimation(animee)
+  const scMemo = useMemo(() => (s && espace.section ? scene(espace, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, CADRE_PLEIN) : null), [espace, s])
+  const courbe = estCourbe(s)
+  // Animation : solide courbe → la nature seule (sans dessin) ; polyèdre → la scène (légère).
+  const sc = animee && s && espace.section ? (courbe ? { section: null, etapes: [], ...(natureSectionEspace(espace) ?? { nature: null, messageSection: null }) } : scene(espace, 'cavaliere', { theta: 0, phi: 0, zoom: 1 }, CADRE_PLEIN, { etiquettes: false })) : scMemo
+  const coneDouble = s?.sorte === 'coneDouble'
+  const regle = espace.section && 'regle' in espace.section && regleValide(espace.section) ? espace.section : null
+  const generatrices = inclinaisonGeneratrices(espace)
+  // Curseurs du plan réglé : comme les surfaces, un cran n'ajoute pas d'entrée d'annulation ; cran aimanté des génératrices.
+  const remplacerRegle = (p: PlanRegle) => {
+    const avant = espaceDe(annotations.liste(cle))
+    if (avant && avant.section && 'regle' in avant.section) annotations.remplacer(cle, { ...avant, section: aimanterRegle(avant, p) })
+  }
+  const poserRegle = () => modifier(annotations, cle, (x) => ({ ...x, section: nouveauPlanRegle(x, `regle-${Date.now().toString(36)}`), sectionPas: 0, sectionMode: 'coup' }))
   const pointsSolide = espace.objets.filter((o) => o.sorte === 'point' && ('milieu' in o.def || 'arete' in o.def))
   const points = espace.objets.filter((o) => o.sorte === 'point' && r.points.has(o.nom)).map((o) => o.nom)
   const plans = espace.objets.filter((o) => o.sorte === 'plan' && r.plans.has(o.id))
@@ -1049,13 +1125,20 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
   return (
     <>
       <div className="espace-puces" role="group" aria-label="Solide">
-        {SORTES.map((so) => (
+        {SORTES.filter((so) => !(quatrieme && so === 'coneDouble') || s?.sorte === so).map((so) => (
           <button
             key={so}
             type="button"
             className="espace-puce"
             aria-pressed={s?.sorte === so}
-            onClick={() => modifier(annotations, cle, (x) => (x.solide?.sorte === so ? x : poserSolide(x, { sorte: so, dims: dimsParDefaut(so) })))}
+            onClick={() =>
+              modifier(annotations, cle, (x) => {
+                if (x.solide?.sorte === so) return x
+                const y = poserSolide(x, { sorte: so, dims: dimsParDefaut(so) })
+                // Cône double (coniques) : plan sécant et nature d'office — c'est tout l'outil.
+                return so === 'coneDouble' ? { ...y, section: nouveauPlanRegle(y, `regle-${Date.now().toString(36)}`), sectionMode: 'coup', nature: true } : y
+              })
+            }
           >
             {NOMS_SOLIDES[so].toLowerCase()}
           </button>
@@ -1066,18 +1149,19 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
           </button>
         )}
       </div>
-      {!s && <p className="espace-aide">Choisissez un solide : ses sommets se nomment comme au cours (ABCDEFGH).</p>}
+      {!s && <p className="espace-aide">Choisissez un solide : ses sommets se nomment comme au cours (ABCDEFGH ; O, S pour les solides ronds).</p>}
       {s && (
         <>
           <Dimensions key={s.sorte} annotations={annotations} cle={cle} espace={espace} />
-          <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-s`} exemple="I milieu de [AB] · J sur [BC], BJ = 1" {...champEdition} />
+          {!coneDouble && <ChampObjet annotations={annotations} cle={cle} espace={espace} quatrieme={quatrieme} idChamp={`${idChamp}-s`} exemple={courbe ? 'A(2 ; 2 ; 1) · I milieu de [SO]' : 'I milieu de [AB] · J sur [BC], BJ = 1'} {...champEdition} />}
           {!parFaces && listePoints}
           <div className="espace-section">
             <label className="traceur-case espace-case">
-              <input type="checkbox" checked={!!espace.section} onChange={(ev) => choisirSection(ev.target.checked)} />
-              Section par le plan
+              {/* Solide courbe : la case pose un plan réglé (curseurs) ; trois points tapés dans la case + Entrée restent possibles. */}
+              <input type="checkbox" checked={!!espace.section} onChange={(ev) => (ev.target.checked && courbe ? poserRegle() : choisirSection(ev.target.checked))} />
+              {coneDouble ? 'Plan sécant' : 'Section par le plan'}
             </label>
-            <input
+            {!coneDouble && <input
               className="traceur-saisie espace-plan"
               type="text"
               aria-label="Plan de la section : trois points (IJK) ou le nom d’un plan"
@@ -1091,17 +1175,33 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
               onKeyDown={(ev) => {
                 if (ev.key === 'Enter') choisirSection(true, (ev.target as HTMLInputElement).value)
               }}
-              onBlur={() => espace.section && choisirSection(true)}
-            />
+              onBlur={() => espace.section && !regle && choisirSection(true)}
+            />}
+            {!regle && !coneDouble && (
+              <button type="button" className="espace-segment" onClick={poserRegle} title="Un plan réglé par des curseurs : hauteur, inclinaison, décalage">
+                plan réglé
+              </button>
+            )}
           </div>
           {erreur && (
             <p className="traceur-erreur" role="alert">
               {erreur}
             </p>
           )}
+          {regle && (
+            <div className="espace-regle" role="group" aria-label="Plan réglé par des curseurs">
+              <LigneParametre courbe={regle} n="h" className="param" suffixe=" (hauteur où le plan coupe l’axe)" remplacer={remplacerRegle} />
+              <LigneParametre courbe={regle} n="β" className="param" suffixe=" (inclinaison du plan, en degrés)" remplacer={remplacerRegle} />
+              <LigneParametre courbe={regle} n="d" className="param" suffixe=" (décalage du plan vers l’avant)" remplacer={remplacerRegle} />
+              <p className="espace-aide">
+                h : hauteur où le plan coupe l’axe · β : inclinaison en degrés ({coneDouble ? '0° : perpendiculaire à l’axe' : '0° : parallèle à la base'}) · d : décalage vers l’avant
+                {generatrices !== null ? ` · génératrices inclinées de ${texteNombre(Math.round(generatrices * 10) / 10)}°` : ''}
+              </p>
+            </div>
+          )}
           {espace.section && (
             <>
-              <div className="espace-mode" role="group" aria-label="Construction de la section">
+              {!courbe && <div className="espace-mode" role="group" aria-label="Construction de la section">
                 <button type="button" className="espace-segment" aria-pressed={!parFaces} onClick={() => modifier(annotations, cle, (x) => ({ ...x, sectionMode: 'coup' }))}>
                   d’un coup
                 </button>
@@ -1113,7 +1213,7 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
                     Suivant
                   </button>
                 )}
-              </div>
+              </div>}
               {parFaces && (
                 <div className="espace-etape" aria-live="polite">
                   <p>
@@ -1130,9 +1230,10 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
                 </div>
               )}
               {sc?.section && sc.section.sorte !== 'polygone' && <p className="espace-aide">{sc.section.sorte === 'vide' ? 'Ce plan ne coupe pas le solide.' : 'Ce plan touche seulement le solide : pas de section.'}</p>}
+              {sc?.messageSection && <p className="espace-aide">{`${sc.messageSection[0].toUpperCase()}${sc.messageSection.slice(1)}.`}</p>}
               <label className="traceur-case espace-case">
                 <input type="checkbox" checked={!!espace.nature} disabled={!sc?.nature} onChange={(ev) => modifier(annotations, cle, (x) => ({ ...x, nature: ev.target.checked }))} />
-                Nature de la section{espace.nature && sc?.nature ? ` : ${sc.nature}` : ''}
+                <span data-role="nature-panneau">{coneDouble ? 'Nature de la courbe' : 'Nature de la section'}{espace.nature && sc?.nature ? ` : ${sc.nature}` : ''}</span>
               </label>
             </>
           )}
@@ -1208,7 +1309,12 @@ export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?
   const e = espaceDe(annotations.liste(cle)) ?? nouvelEspace('')
   const angle: ModeAngle = page.angle === 'deg' ? 'deg' : 'rad'
   const surfaces = surfacesDe(e)
-  useTicAnimation(surfacesAnimees(surfaces))
+  useTicAnimation(surfacesAnimees(surfaces) || sectionAnimee(e))
+  const regle = e.section && 'regle' in e.section && regleValide(e.section) ? e.section : null
+  const remplacerRegle = (p: PlanRegle) => {
+    const avant = espaceDe(annotations.liste(cle))
+    if (avant && avant.section && 'regle' in avant.section) annotations.remplacer(cle, { ...avant, section: aimanterRegle(avant, p) })
+  }
   const objets = e.objets.filter((o) => o.sorte === 'plan' || o.sorte === 'droite')
   const changer = (f: (l: SurfaceEspace[]) => SurfaceEspace[]) => modifier(annotations, cle, (x) => ({ ...x, surfaces: f(surfacesDe(x)) }))
   // Curseurs : comme le grand panneau, sans entrée d'annulation à chaque cran.
@@ -1244,7 +1350,19 @@ export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?
         </button>
       </div>
       <div className="reduit-corps">
-        {surfaces.length + objets.length === 0 && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
+        {surfaces.length + objets.length === 0 && !regle && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
+        {regle && (
+          <div className="reduit-courbe" style={{ ['--c' as string]: COULEURS_ESPACE.section }} role="group" aria-label="Curseurs du plan de section" data-courbe="section">
+            <span className="reduit-nom" aria-hidden="true">
+              <MathInline tex={'\\pi'} />
+            </span>
+            <div className="reduit-params">
+              {(['h', 'β', 'd'] as const).map((n) => (
+                <LigneParametre key={n} courbe={regle} n={n} className="reduit-param" suffixe=" (plan de section)" remplacer={remplacerRegle} />
+              ))}
+            </div>
+          </div>
+        )}
         {surfaces.length + objets.length > 0 && (
           <ul className="espace-reduit-liste" aria-label="Objets (œil : montrer ou cacher)">
             {surfaces.map((s) => (

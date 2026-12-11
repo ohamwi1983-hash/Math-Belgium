@@ -36,6 +36,28 @@ import { dessinerSurfaces, echelleZ, estPremierDegre, fonctionSurface, lirePoint
 import type { RenduSurfaces, SurfaceEspace, SurfacePreparee } from './surfaces'
 import { DOMAINE_Z_RELATION, estPlanRelation, lireRelation, MAILLAGE_RELATION, NOMS_RELATIONS } from './surfacesImplicites'
 import type { ModeAngle } from './calculatrice'
+import { valeursCourbe } from './traceurEnrichi'
+import {
+  boiteCourbe,
+  cacheParCourbe,
+  coniqueConeDouble,
+  dessinerConique,
+  dessinerCourbe,
+  dessinerSectionCourbe,
+  NOMS_BASES,
+  natureSectionCourbe,
+  octaedre,
+  planDansBoite,
+  planDeRegle,
+  pointsCadreCourbe,
+  pointsNommesCourbe,
+  prismeRegulier,
+  rayonConeDouble,
+  regleValide,
+  sectionCourbe,
+} from './solidesEspace'
+import type { Conique, PlanRegle, SectionCourbe, SolideCourbe } from './solidesEspace'
+export type { PlanRegle, SolideCourbe } from './solidesEspace'
 
 export type V = Point3D
 export type Coord = [number, number, number]
@@ -53,15 +75,20 @@ export type ObjetEspace =
   | { id: string; nom: string; sorte: 'droite'; def: DefDroite; couleur: string; cache?: boolean }
   | { id: string; nom: string; sorte: 'plan'; def: DefPlan; couleur: string; cache?: boolean }
 
-export type SorteSolide = 'cube' | 'pave' | 'pyramide' | 'tetraedre'
+/** Lot 1 des traceurs (11/12/2026) : prisme droit (base régulière à n côtés), octaèdre, cylindre, cône, sphère ; cône double
+ * (coniques, 6e). Une sorte inconnue (séance venue d'une version plus récente) est ignorée (`solideValide`), jamais une erreur. */
+export type SorteSolide = 'cube' | 'pave' | 'pyramide' | 'tetraedre' | 'prisme' | 'octaedre' | 'cylindre' | 'cone' | 'sphere' | 'coneDouble'
 export interface SolideEspace {
   sorte: SorteSolide
-  /** Cube : [arête] ; pavé : [longueur (x), largeur (y), hauteur (z)] ; pyramide : [côté de la base, hauteur] ; tétraèdre : [échelle]. */
+  /** Cube : [arête] ; pavé : [longueur (x), largeur (y), hauteur (z)] ; pyramide : [côté de la base, hauteur] ; tétraèdre : [échelle] ;
+   * prisme : [côtés de la base n (3 à 8), côté, hauteur] ; octaèdre : [arête] ; cylindre, cône : [rayon, hauteur] ; sphère : [rayon] ;
+   * cône double : [demi-angle au sommet (degrés), hauteur d'une nappe]. */
   dims: number[]
 }
 
-/** Section d'un solide : par trois points nommés (« plan IJK ») ou par un plan de la liste. */
-export type SectionEspace = { noms: [string, string, string] } | { plan: string }
+/** Section d'un solide : par trois points nommés (« plan IJK »), par un plan de la liste, ou par un plan RÉGLÉ (curseurs h, β, d,
+ * animables ; 11/12/2026 — `solidesEspace.ts`). */
+export type SectionEspace = { noms: [string, string, string] } | { plan: string } | PlanRegle
 
 export interface Espace {
   genre: 'espace'
@@ -160,13 +187,57 @@ function versRepere(s: Solide3D, echelle: (p: V) => V): Solide3D {
   return { ...s, sommets, faces: s.faces.map((f) => [...f]) }
 }
 
+const DIMS_DEFAUT: Record<SorteSolide, number[]> = { cube: [4], pave: [6, 3, 4], pyramide: [4, 5], tetraedre: [5], prisme: [3, 4, 4], octaedre: [4], cylindre: [2, 4], cone: [2, 4], sphere: [2], coneDouble: [30, 4] }
+export const SORTES_SOLIDES = Object.keys(DIMS_DEFAUT) as SorteSolide[]
+/** Solides courbes (pas de sommets ni d'arêtes : section exacte, `solidesEspace.ts`). */
+export const SOLIDES_COURBES: SorteSolide[] = ['cylindre', 'cone', 'sphere', 'coneDouble']
+export const estCourbe = (s: SolideEspace | undefined) => !!s && SOLIDES_COURBES.includes(s.sorte)
+
 export function dimsParDefaut(sorte: SorteSolide): number[] {
-  return sorte === 'cube' ? [4] : sorte === 'pave' ? [6, 3, 4] : sorte === 'pyramide' ? [4, 5] : [5]
+  return [...(DIMS_DEFAUT[sorte] ?? [4])]
+}
+
+/** Lecture tolérante : un solide d'une sorte inconnue (ou abîmé) est ignoré. */
+export function solideValide(s: unknown): s is SolideEspace {
+  return !!s && typeof s === 'object' && SORTES_SOLIDES.includes((s as SolideEspace).sorte) && Array.isArray((s as SolideEspace).dims)
+}
+
+const dimOk = (x: number | undefined, def: number) => (typeof x === 'number' && Number.isFinite(x) && x > 0 ? x : def)
+
+/** Solide courbe (cylindre, cône, sphère, cône double) placé comme les gabarits : dans l'octant positif, posé sur le sol
+ * (le cône double : sommet à l'origine). */
+export function solideCourbeDe(s: SolideEspace): SolideCourbe | null {
+  if (!estCourbe(s)) return null
+  const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
+  const def = DIMS_DEFAUT[s.sorte]
+  if (s.sorte === 'coneDouble') {
+    const a = dimOk(d[0], 30)
+    return { genre: 'coneDouble', c: { x: 0, y: 0, z: 0 }, alpha: (Math.max(5, Math.min(80, a)) * Math.PI) / 180, H: dimOk(d[1], 4) }
+  }
+  const r = dimOk(d[0], def[0])
+  if (s.sorte === 'sphere') return { genre: 'sphere', c: { x: r, y: r, z: r }, r }
+  return { genre: s.sorte as 'cylindre' | 'cone', c: { x: r, y: r, z: 0 }, r, h: dimOk(d[1], def[1]) }
+}
+
+/** Noms des sommets (polyèdres) ou des points nommés (solides courbes : O, O′, S). */
+export function nomsSommets(s: SolideEspace): string[] {
+  const c = solideCourbeDe(s)
+  return Object.keys(c ? pointsNommesCourbe(c) : construireSolide(s).sommets)
 }
 
 export function construireSolide(s: SolideEspace): Solide3D {
   const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
-  const ok = (x: number | undefined, def: number) => (typeof x === 'number' && Number.isFinite(x) && x > 0 ? x : def)
+  const ok = dimOk
+  if (s.sorte === 'prisme') {
+    const n = Math.round(d[0])
+    return prismeRegulier(Number.isFinite(n) && n >= 3 && n <= 8 ? n : 3, ok(d[1], 4), ok(d[2], 4))
+  }
+  if (s.sorte === 'octaedre') return octaedre(ok(d[0], 4))
+  if (estCourbe(s)) {
+    // Solide courbe : seulement ses points nommés (jamais de faces : le dessin et la section passent par `solidesEspace.ts`).
+    const c = solideCourbeDe(s)!
+    return { id: s.sorte, label: s.sorte, sommets: pointsNommesCourbe(c), faces: [] }
+  }
   if (s.sorte === 'cube') {
     const k = ok(d[0], 4) / 4
     return versRepere(GABARITS_SOLIDE3D.cube, (p) => multiplierScalaire3D(p, k))
@@ -209,14 +280,14 @@ export function renommerPoint(e: Espace, ancien: string, nouveau: string): Espac
  * « I milieu de [AB] » prendrait le mauvais A. Axes cachés d'office.
  */
 export function poserSolide(e: Espace, s: SolideEspace | undefined): Espace {
-  const ancien = e.solide ? Object.keys(construireSolide(e.solide).sommets) : []
+  const ancien = solideValide(e.solide) ? nomsSommets(e.solide) : []
   const surSolide = (o: ObjetEspace) => o.sorte === 'point' && ('arete' in o.def || 'milieu' in o.def) && (('arete' in o.def ? o.def.arete : (o.def as { milieu: [string, string] }).milieu).some((n) => ancien.includes(n)))
   let x: Espace = { ...e, objets: e.objets.filter((o) => !surSolide(o)), section: undefined, sectionPas: 0, solide: s, axes: !s }
   // Ce qui dépendait des points retirés part aussi.
   const restants = new Set(x.objets.map((o) => o.nom))
   x = { ...x, objets: x.objets.filter((o) => !/"([A-Z]'?)"/.test(JSON.stringify(o.def)) || [...JSON.stringify(o.def).matchAll(/"([A-Z]'?)"/g)].every((m) => restants.has(m[1]) || ancien.includes(m[1]))) }
   if (!s) return x
-  const sommets = Object.keys(construireSolide(s).sommets)
+  const sommets = nomsSommets(s)
   for (const o of [...x.objets]) {
     if (o.sorte !== 'point' || !sommets.includes(o.nom)) continue
     const pris = [...sommets, ...x.objets.map((y) => y.nom)]
@@ -226,11 +297,21 @@ export function poserSolide(e: Espace, s: SolideEspace | undefined): Espace {
   return x
 }
 
-export const NOMS_SOLIDES: Record<SorteSolide, string> = { cube: 'Cube', pave: 'Pavé', pyramide: 'Pyramide', tetraedre: 'Tétraèdre' }
+export const NOMS_SOLIDES: Record<SorteSolide, string> = { cube: 'Cube', pave: 'Pavé', pyramide: 'Pyramide', tetraedre: 'Tétraèdre', prisme: 'Prisme droit', octaedre: 'Octaèdre', cylindre: 'Cylindre', cone: 'Cône', sphere: 'Sphère', coneDouble: 'Cône double' }
 export function latexSolide(s: SolideEspace): string {
   const so = construireSolide(s)
   const noms = Object.keys(so.sommets).join('')
   const d = s.dims.length ? s.dims : dimsParDefaut(s.sorte)
+  const c = solideCourbeDe(s)
+  if (s.sorte === 'prisme') {
+    const n = Object.keys(so.sommets).length / 2
+    return `\\text{Prisme droit } ${noms.slice(0, n)}\\text{-}${noms.slice(n)}\\text{, base : ${NOMS_BASES[n]} de côté } ${nb(dimOk(d[1], 4))}\\text{, hauteur } ${nb(dimOk(d[2], 4))}`
+  }
+  if (s.sorte === 'octaedre') return `\\text{Octaèdre } ${noms}\\text{, arête } ${nb(dimOk(d[0], 4))}`
+  if (c?.genre === 'cylindre') return `\\text{Cylindre d’axe } [OO']\\text{, rayon } ${nb(c.r)}\\text{, hauteur } ${nb(c.h)}`
+  if (c?.genre === 'cone') return `\\text{Cône de sommet } S\\text{, rayon } ${nb(c.r)}\\text{, hauteur } ${nb(c.h)}`
+  if (c?.genre === 'sphere') return `\\text{Sphère de centre } O\\text{, rayon } ${nb(c.r)}`
+  if (c?.genre === 'coneDouble') return `\\text{Cône double de sommet } S\\text{, demi-angle } ${nb((c.alpha * 180) / Math.PI)}^{\\circ}`
   if (s.sorte === 'cube') return `\\text{Cube } ${noms}\\text{, arête } ${nb(d[0])}`
   if (s.sorte === 'pave') return `\\text{Pavé } ${noms}\\text{, } ${nb(d[0])} \\times ${nb(d[1])} \\times ${nb(d[2])}`
   if (s.sorte === 'pyramide') return `\\text{Pyramide } SABCD\\text{, base } ${nb(d[0])}\\text{, hauteur } ${nb(d[1])}`
@@ -273,6 +354,8 @@ export interface Resolu {
   plans: Map<string, Plan>
   /** Points posés sur une arête (glissables) : arête et t. */
   surArete: Map<string, { a: string; b: string; t: number }>
+  /** Solide courbe (cylindre, cône, sphère, cône double) : `solide` est alors null. FACULTATIF (absent = aucun). */
+  courbe?: SolideCourbe | null
 }
 
 export function planParPoints(a: V, b: V, c: V): Plan | null {
@@ -284,13 +367,16 @@ export function planParPoints(a: V, b: V, c: V): Plan | null {
 }
 
 export function resoudre(e: Pick<Espace, 'objets' | 'solide'>): Resolu {
-  const solide = e.solide ? construireSolide(e.solide) : null
+  const valide = solideValide(e.solide) ? e.solide : undefined
+  const courbe = valide ? solideCourbeDe(valide) : null
+  const solide = valide && !courbe ? construireSolide(valide) : null
   const points = new Map<string, V>()
   const vecteurs = new Map<string, V>()
   const droites = new Map<string, DroiteR>()
   const plans = new Map<string, Plan>()
   const surArete = new Map<string, { a: string; b: string; t: number }>()
   if (solide) for (const [n, p] of Object.entries(solide.sommets)) points.set(n, p)
+  if (courbe) for (const [n, p] of Object.entries(pointsNommesCourbe(courbe))) points.set(n, p)
   for (const o of e.objets) {
     if (o.sorte === 'point') {
       const d = o.def
@@ -338,7 +424,7 @@ export function resoudre(e: Pick<Espace, 'objets' | 'solide'>): Resolu {
       }
     }
   }
-  return { solide, points, vecteurs, droites, plans, surArete }
+  return { solide, points, vecteurs, droites, plans, surArete, ...(courbe ? { courbe } : {}) }
 }
 
 // ---------- LaTeX des objets ----------
@@ -1119,10 +1205,111 @@ export function natureSection(sec: Section): string | null {
   return nom
 }
 
-/** Plan de la section (trois points nommés ou un plan de la liste). */
-export function planSection(e: Pick<Espace, 'section' | 'objets'>, r: Resolu): Plan | null {
+/** Axe vertical du solide (plan réglé) : centre de la boîte d'un polyèdre, axe d'un solide courbe. */
+export function axeSolide(r: Resolu): { x: number; y: number } {
+  if (r.courbe) return { x: r.courbe.c.x, y: r.courbe.c.y }
+  if (!r.solide) return { x: 0, y: 0 }
+  const ps = Object.values(r.solide.sommets)
+  return { x: (Math.min(...ps.map((p) => p.x)) + Math.max(...ps.map((p) => p.x))) / 2, y: (Math.min(...ps.map((p) => p.y)) + Math.max(...ps.map((p) => p.y))) / 2 }
+}
+
+/** Étendue du solide (bornes des curseurs du plan réglé). */
+function etendueSolide(r: Resolu): { lo: V; hi: V } | null {
+  if (r.courbe) return boiteCourbe(r.courbe)
+  if (!r.solide) return null
+  const ps = Object.values(r.solide.sommets)
+  return {
+    lo: { x: Math.min(...ps.map((p) => p.x)), y: Math.min(...ps.map((p) => p.y)), z: Math.min(...ps.map((p) => p.z)) },
+    hi: { x: Math.max(...ps.map((p) => p.x)), y: Math.max(...ps.map((p) => p.y)), z: Math.max(...ps.map((p) => p.z)) },
+  }
+}
+
+/** Bornes des curseurs h (hauteur sur l'axe) et d (décalage vers l'avant) pour le solide posé ; β de 0° à 90° par crans de 1°. */
+export function bornesRegle(e: Pick<Espace, 'objets' | 'solide'>): Record<'h' | 'β' | 'd', { min: number; max: number; pas: number; v: number }> {
+  const r = resoudre(e)
+  const b = etendueSolide(r) ?? { lo: { x: 0, y: 0, z: 0 }, hi: { x: 4, y: 4, z: 4 } }
+  const ax = axeSolide(r)
+  const pas = 0.25
+  const bas = Math.floor(b.lo.z / pas) * pas
+  const haut = Math.ceil(b.hi.z / pas) * pas
+  const ext = Math.ceil(Math.max(ax.x - b.lo.x, b.hi.x - ax.x) + 1)
+  const milieu = Math.round((bas + haut) / 2 / pas) * pas
+  return { h: { min: bas, max: haut, pas, v: r.courbe?.genre === 'coneDouble' ? Math.round(haut / 2 / pas) * pas : milieu }, β: { min: 0, max: 90, pas: 1, v: 0 }, d: { min: -ext, max: ext, pas, v: 0 } }
+}
+
+/** Nouveau plan réglé (section par curseurs) : perpendiculaire à l'axe, à mi-hauteur. */
+export function nouveauPlanRegle(e: Pick<Espace, 'objets' | 'solide'>, id: string): PlanRegle {
+  const b = bornesRegle(e)
+  return { regle: true, id, params: { h: { ...b.h }, β: { ...b.β }, d: { ...b.d } }, animation: null }
+}
+
+/** Plan réglé dont les bornes suivent le solide (dimensions changées) ; valeurs ramenées dans les bornes. */
+export function planRegleAjuste(e: Pick<Espace, 'objets' | 'solide'>, p: PlanRegle): PlanRegle {
+  const b = bornesRegle(e)
+  const params = { ...p.params }
+  for (const k of ['h', 'd'] as const) {
+    const q = params[k]
+    params[k] = { ...q, min: b[k].min, max: b[k].max, v: Math.max(b[k].min, Math.min(b[k].max, q.v)) }
+  }
+  return { ...p, params, animation: null }
+}
+
+/** Le plan réglé de la section est-il animé (▶) ? */
+export const sectionAnimee = (e: Pick<Espace, 'section'> | null | undefined) => !!e?.section && 'regle' in e.section && regleValide(e.section) && !!e.section.animation
+
+/** Inclinaison (degrés) des génératrices du cône (simple ou double) posé ; null sinon. */
+export function inclinaisonGeneratrices(e: Pick<Espace, 'solide'>): number | null {
+  const c = solideValide(e.solide) ? solideCourbeDe(e.solide) : null
+  if (c?.genre === 'coneDouble') return 90 - (c.alpha * 180) / Math.PI
+  if (c?.genre === 'cone') return (Math.atan(c.h / c.r) * 180) / Math.PI
+  return null
+}
+
+/**
+ * Cran AIMANTÉ du curseur β (cône, cône double) : le cran le plus proche de l'inclinaison des génératrices vaut EXACTEMENT
+ * cette inclinaison — « parabole » est atteignable au curseur même quand elle tombe entre deux crans (cône de rayon 2 et de
+ * hauteur 4 : 63,43°). Rien pendant une animation (la valeur y est continue ; la tolérance `TOLERANCE_CONIQUE` suffit).
+ */
+export function aimanterRegle(e: Pick<Espace, 'solide'>, p: PlanRegle): PlanRegle {
+  const g = inclinaisonGeneratrices(e)
+  const b = p.params.β
+  if (g === null || !b || p.animation?.nom === 'β' || g < b.min || g > b.max) return p
+  const cran = b.min + Math.round((g - b.min) / b.pas) * b.pas
+  if (Math.abs(b.v - cran) > 1e-9 || b.v === g) return p
+  return { ...p, params: { ...p.params, β: { ...b, v: g } } }
+}
+
+/** Valeurs des curseurs du plan réglé à l'instant donné (animation comprise). */
+export function valeursRegle(p: PlanRegle, maintenant = Date.now()): { h: number; β: number; d: number } {
+  const v = valeursCourbe(p, maintenant) ?? {}
+  return { h: v.h ?? 0, β: v['β'] ?? 0, d: v.d ?? 0 }
+}
+
+/** Section d'un solide courbe par un plan : géométrie (section exacte ou conique) et nature en mots. */
+function sectionDeCourbe(sc: SolideCourbe, pl: Plan): { sec: SectionCourbe | null; conique: Conique | null; nature: string | null; natureDetail: string | null; messageSection: string | null } {
+  if (sc.genre === 'coneDouble') {
+    const conique = coniqueConeDouble(sc, pl)
+    return { sec: null, conique, nature: conique.texte, natureDetail: conique.detail, messageSection: conique.branches.length === 0 ? 'la courbe sort de la partie dessinée du cône' : null }
+  }
+  const sec = sectionCourbe(sc, pl)
+  const messageSection = sec.sorte === 'region' ? null : sec.sorte === 'vide' ? 'le plan ne coupe pas le solide' : sec.sorte === 'point' ? 'le plan touche le solide en un point' : 'le plan touche le solide le long d’une génératrice'
+  return { sec, conique: null, nature: sec.sorte === 'region' ? natureSectionCourbe(sc, pl, sec) : null, natureDetail: null, messageSection }
+}
+
+/** Nature de la section d'un solide courbe SANS dessin (panneau pendant une animation : léger) ; null sans solide courbe. */
+export function natureSectionEspace(e: Espace, maintenant = Date.now()): { nature: string | null; natureDetail: string | null; messageSection: string | null } | null {
+  const r = resoudre(e)
+  const pl = r.courbe && e.section ? planSection(e, r, maintenant) : null
+  if (!r.courbe || !pl) return null
+  const { nature, natureDetail, messageSection } = sectionDeCourbe(r.courbe, pl)
+  return { nature, natureDetail, messageSection }
+}
+
+/** Plan de la section (trois points nommés, un plan de la liste ou le plan réglé). */
+export function planSection(e: Pick<Espace, 'section' | 'objets'>, r: Resolu, maintenant = Date.now()): Plan | null {
   const sec = e.section
   if (!sec) return null
+  if ('regle' in sec) return regleValide(sec) ? planDeRegle(axeSolide(r), valeursRegle(sec, maintenant)) : null
   if ('plan' in sec) return r.plans.get(sec.plan) ?? null
   const [a, b, c] = sec.noms.map((n) => r.points.get(n))
   return a && b && c ? planParPoints(a, b, c) : null
@@ -1392,6 +1579,8 @@ export function boite(lo: number, hi: number): Solide3D {
 
 export type P2 = [number, number]
 export type Primitive =
+  /** Groupe peint opaque puis rendu translucide d'un coup (surface ombrée d'un solide courbe : aucune couture entre facettes). */
+  | { k: 'groupe'; prims: Primitive[]; opacite: number; role: string }
   | { k: 'poly'; pts: P2[]; fill: string; opacite: number; stroke?: string; ep?: number; role: string; filet?: number; opaciteTrait?: number }
   /** Polyligne (courbe de coupe d'une surface) : un pointillé continu quand elle est cachée. */
   | { k: 'ligne'; pts: P2[]; stroke: string; ep: number; cache?: boolean; role: string }
@@ -1439,6 +1628,12 @@ export interface Scene {
   etapes: EtapeSection[]
   noms: Map<string, V>
   nature: string | null
+  /** Solide courbe ou cône double (11/12/2026) : seconde ligne de la nature (angle du plan et des génératrices). */
+  natureDetail?: string | null
+  /** Solide courbe : message quand le plan ne coupe pas le solide / le touche seulement. */
+  messageSection?: string | null
+  /** Cône double : la conique (nature, morceaux). */
+  conique?: Conique | null
   /** Surfaces montrées, préparées (légendes, encarts de la colonne de droite). */
   surfaces: SurfacePreparee[]
   /** Échelle de l'axe des z (1 : repère orthonormé ; ½, ⅓… quand une surface est très haute pour son domaine). */
@@ -1460,6 +1655,9 @@ export function scene(
 ): Scene {
   const r = resoudre(e)
   const s = r.solide
+  // Solide courbe (11/12/2026) : sans lui, rien ne change (page d'avant dessinée à l'identique).
+  const sc = r.courbe ?? null
+  const maintenant = options.maintenant ?? Date.now()
   const L = longueurAxes(r)
   const lo = -1
   const hi = L + 0.5
@@ -1469,7 +1667,7 @@ export function scene(
   // Échelle de l'axe des z (surface très haute, pas de solide) : la projection de TOUTE la scène est celle de (x ; y ; sz·z) — axes,
   // points, droites, plans restent cohérents (une tangente reste tangente). Direction de vue ramenée au repère : (ox ; oy ; oz / sz),
   // qui sert aux faces vues, aux parties cachées et à la profondeur.
-  const sz = preps.length && !s ? echelleZ(preps) : 1
+  const sz = preps.length && !s && !sc ? echelleZ(preps) : 1
   const pr0 = projecteur(mode, vue.theta, vue.phi)
   const pr: Projecteur =
     sz === 1
@@ -1481,7 +1679,7 @@ export function scene(
   const comps: (keyof V)[] = ['x', 'y', 'z']
   // Axes avec des surfaces : des deux côtés de l'origine, assez longs pour le domaine et les hauteurs montrées.
   const bornesAxes = preps.length
-    ? comps.map((c): [number, number] => [Math.min(0, Math.floor(Math.min(...preps.map((p) => p.bas[c])))), Math.max(1, Math.ceil(Math.max(...preps.map((p) => p.haut[c]))), e.objets.some((o) => o.sorte === 'point') || s ? L : 1)])
+    ? comps.map((c): [number, number] => [Math.min(0, Math.floor(Math.min(...preps.map((p) => p.bas[c])))), Math.max(1, Math.ceil(Math.max(...preps.map((p) => p.haut[c]))), e.objets.some((o) => o.sorte === 'point') || s || sc ? L : 1)])
     : null
   // Centre et rayon : la boîte du repère (si les axes sont montrés ou sans solide), sinon le solide et les objets.
   const pointsCadre: V[] = []
@@ -1495,8 +1693,9 @@ export function scene(
         }
       })
     for (const p of preps) for (const x of [p.bas.x, p.haut.x]) for (const y of [p.bas.y, p.haut.y]) for (const z of [p.bas.z, p.haut.z]) pointsCadre.push({ x, y, z })
-  } else if (e.axes || !s) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
+  } else if (e.axes || (!s && !sc)) for (const c of [[0, 0, 0], [L, L, L], [L, 0, 0], [0, L, 0], [0, 0, L]] as Coord[]) pointsCadre.push(v3(c))
   if (s) pointsCadre.push(...Object.values(s.sommets))
+  if (sc) pointsCadre.push(...pointsCadreCourbe(sc))
   for (const o of e.objets) if (o.sorte === 'point' && !o.cache && r.points.get(o.nom)) pointsCadre.push(r.points.get(o.nom)!)
   // Sphère englobante dans le repère DESSINÉ (z multiplié par l'échelle des z).
   const pc = sz === 1 ? pointsCadre : pointsCadre.map((p) => ({ x: p.x, y: p.y, z: p.z * sz }))
@@ -1517,7 +1716,7 @@ export function scene(
   const rendu: RenduSurfaces | null = preps.length ? dessinerSurfaces(preps, ecran, obs, { etiquettes: options.etiquettes }) : null
   if (rendu) prims.push(...rendu.facettes)
   const coupe = (a: V, b: V, stroke: string, ep: number, role: string, fleche = false) => {
-    const m = rendu ? morceauxPar(a, b, (p) => (s ? pointCache(s, p, obs) : false) || rendu.cache(p)) : morceaux(s, a, b, obs)
+    const m = rendu || sc ? morceauxPar(a, b, (p) => (s ? pointCache(s, p, obs) : false) || (sc ? cacheParCourbe(sc, p, obs) : false) || (rendu ? rendu.cache(p) : false)) : morceaux(s, a, b, obs)
     m.forEach((x, i) => prims.push({ k: 'seg', a: ecran(x.a), b: ecran(x.b), stroke, ep, cache: x.cache, role, fleche: fleche && i === m.length - 1 }))
   }
 
@@ -1606,16 +1805,31 @@ export function scene(
     prims.push({ k: 'txt', p: [droit[0] - 34, droit[1] + 34], texte: o.nom.replace(/^pi_?/i, 'π'), couleur: o.couleur, taille: 32, italique: true, ancre: 'middle', role: `nom-plan-${o.id}` })
   }
 
+  // Plan réglé (curseurs) : plan translucide coupé à une boîte un peu plus grande que le solide, sous le solide.
+  const regle = !!e.section && 'regle' in e.section
+  const plSec = regle ? planSection(e, r, maintenant) : null
+  if (plSec) {
+    const b = etendueSolide(r)
+    if (b) {
+      const m = sc?.genre === 'coneDouble' ? { x: 0.8, y: 0.8, z: 0.2 } : { x: 0.8, y: 0.8, z: 0.5 }
+      const poly = planDansBoite(plSec, soustraire3D(b.lo, m), additionner3D(b.hi, m))
+      if (poly.length >= 3) prims.push({ k: 'poly', pts: poly.map(ecran), fill: '#d9822b', opacite: 0.13, stroke: '#d9822b', ep: 1.5, opaciteTrait: 0.6, role: 'plan-section' })
+    }
+  }
+
   // Solide : arêtes cachées en pointillé (dessinées d'abord), arêtes vues ensuite.
   let section: Section | null = null
   let etapes: EtapeSection[] = []
   const noms = new Map(r.points)
   let nature: string | null = null
+  let natureDetail: string | null = null
+  let messageSection: string | null = null
+  let conique: Conique | null = null
   if (s) {
     const vis = s.faces.map((_, i) => faceVisible(s, i, obs))
     const aretes = aretesSolide(s).map((a) => ({ ...a, vue: a.faces.some((f) => vis[f]) }))
     for (const a of aretes.filter((x) => !x.vue)) prims.push({ k: 'seg', a: ecran(s.sommets[a.a]), b: ecran(s.sommets[a.b]), stroke: '#33434f', ep: 2.5, cache: true, role: `arete-${a.a}${a.b}` })
-    const pl = planSection(e, r)
+    const pl = regle ? plSec : planSection(e, r)
     if (pl) {
       section = sectionSolide(s, pl)
       if (section.sorte === 'polygone') {
@@ -1655,6 +1869,32 @@ export function scene(
     for (const a of aretes.filter((x) => x.vue)) prims.push({ k: 'seg', a: ecran(s.sommets[a.a]), b: ecran(s.sommets[a.b]), stroke: '#33434f', ep: 3, role: `arete-${a.a}${a.b}` })
     const centreS = multiplierScalaire3D(Object.values(s.sommets).reduce((a, b) => additionner3D(a, b), { x: 0, y: 0, z: 0 }), 1 / Object.keys(s.sommets).length)
     for (const [n, p] of Object.entries(s.sommets)) prims.push(etiquette(ecran, p, centreS, n, '#182430', `sommet-${n}`))
+  }
+
+  // Solide courbe : bords cachés, surface ombrée translucide, section exacte (bord caché en pointillé), contours vus.
+  if (sc) {
+    const d = dessinerCourbe(sc, ecran, obs)
+    prims.push(...d.dessous)
+    const pl = e.section ? (regle ? plSec : planSection(e, r)) : null
+    const sd = pl ? sectionDeCourbe(sc, pl) : null
+    if (sd) ({ nature, natureDetail, messageSection, conique } = sd)
+    if (sc.genre === 'coneDouble') {
+      prims.push(...d.surface)
+      if (sd?.conique) prims.push(...dessinerConique(sc, sd.conique, ecran, obs, COULEURS_ESPACE.section))
+      prims.push(...d.dessus)
+    } else {
+      const ds = sd?.sec ? dessinerSectionCourbe(sc, sd.sec, ecran, obs, COULEURS_ESPACE.section) : null
+      if (ds) prims.push(...ds.dessous)
+      prims.push(...d.surface)
+      if (ds) prims.push(...ds.dessus)
+      prims.push(...d.dessus)
+    }
+    const nommes = pointsNommesCourbe(sc)
+    const centreC = sc.genre === 'cylindre' || sc.genre === 'cone' ? additionner3D(sc.c, { x: 0, y: 0, z: sc.h / 2 }) : sc.genre === 'coneDouble' ? additionner3D(sc.c, { x: 0, y: -rayonConeDouble(sc), z: 0 }) : additionner3D(sc.c, { x: 0, y: -1, z: 1 })
+    for (const [n, p] of Object.entries(nommes)) {
+      prims.push({ k: 'pt', p: ecran(p), couleur: '#182430', r: 4.5, role: `centre-${n}` })
+      prims.push(etiquette(ecran, p, centreC, n, '#182430', `sommet-${n}`))
+    }
   }
 
   // Droites (coupées à la boîte), vecteurs.
@@ -1726,7 +1966,7 @@ export function scene(
       tir(sol, { x: p.x, y: 0, z: 0 })
       tir(sol, { x: 0, y: p.y, z: 0 })
     }
-    const cache = (s ? pointCache(s, p, obs) : false) || (rendu ? rendu.cache(p) : false)
+    const cache = (s ? pointCache(s, p, obs) : false) || (sc ? cacheParCourbe(sc, p, obs) : false) || (rendu ? rendu.cache(p) : false)
     const surSolide = r.surArete.has(o.nom) || ('milieu' in o.def && s && s.sommets[o.def.milieu[0]] && s.sommets[o.def.milieu[1]])
     const couleur = surSolide ? COULEURS_ESPACE.section : o.couleur
     prims.push({ k: 'pt', p: ecran(p), couleur, r: 7, cache, role: `point-${o.nom}`, nom: o.nom })
@@ -1754,7 +1994,7 @@ export function scene(
       finales.push(copie)
     }
   }
-  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature, surfaces: preps, echelleZ: sz }
+  return { prims: options.etiquettes === false ? finales : placerEtiquettes(finales, cadre), ecran, section, etapes, noms, nature, surfaces: preps, echelleZ: sz, ...(sc ? { natureDetail, messageSection, conique } : {}) }
 }
 
 // ---------- placement des étiquettes (points, droite d'intersection) ----------
@@ -1812,6 +2052,8 @@ export function placerEtiquettes(prims: Primitive[], cadre: Cadre): Primitive[] 
   for (const p of prims) {
     if (p.k === 'seg') segs.push({ a: p.a, b: p.b, m: p.ep / 2 + 3, poids: p.role === 'sol' || p.role.startsWith('filet-') ? 1 : p.role === 'lecture' || p.role === 'appui' ? 25 : 100 })
     else if (p.k === 'poly' && p.ep) p.pts.forEach((q, i) => segs.push({ a: q, b: p.pts[(i + 1) % p.pts.length], m: 2, poids: 15 }))
+    // Bords des solides courbes (11/12/2026 ; rôles « arete-… » seulement : les courbes de coupe des surfaces ne comptent pas, comme avant).
+    else if (p.k === 'ligne' && p.role.startsWith('arete-')) for (let i = 0; i + 1 < p.pts.length; i++) segs.push({ a: p.pts[i], b: p.pts[i + 1], m: p.ep / 2 + 3, poids: 100 })
     else if (p.k === 'pt') boites.push(gonfler([p.p[0], p.p[1], p.p[0], p.p[1]], p.r + (p.anneau ? 8 : 0) + 2))
     else if (p.k === 'txt' && !p.de && !p.long) boites.push(boiteTexte(p))
   }

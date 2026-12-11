@@ -8,6 +8,7 @@
 .espace-titre-vue { font: 600 15px var(--mono, ui-monospace, monospace); letter-spacing: 0.1em; fill: #51626f; }
 .espace-sous-vue { font: 400 14px var(--sans, system-ui, sans-serif); fill: #6b7a86; }
 .espace-nature-texte { font: 500 24px var(--sans, system-ui, sans-serif); fill: #182430; }
+.espace-nature-detail { font: 500 18px var(--sans, system-ui, sans-serif); fill: #51626f; }
 .espace-geste { cursor: grab; }
 .espace-geste[data-mode='quatre'] { cursor: default; }
 .espace-poignees { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
@@ -54,6 +55,8 @@
 .espace-dim { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--sans); color: #33434f; }
 .espace-dim .traceur-saisie { width: 64px; min-width: 0; text-align: center; }
 .espace-section { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Plan réglé (11/12/2026) : curseurs h, β, d (lignes du traceur 2D réutilisées). */
+.espace-regle { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-left: 4px solid #d9822b; border-radius: 6px; background: #fbf3ec; }
 .espace-plan { width: 90px; min-width: 0; text-align: center; }
 .espace-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .espace-segment {

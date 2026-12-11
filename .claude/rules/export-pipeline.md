@@ -47,6 +47,9 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   `jspdf` chargés à la demande), qui réutilise `toutesLesReglesCss` / `retirerPreferenceSombre` /
   `inlinerPolices` de `buildHtml.ts` (exportées pour lui) — voir `chapter-components.md`, « Mode
   projection » et « Projection annotée ». L'export du CHAPITRE reste HTML seulement.
+  Traceur 3D (11/12/2026, autres solides et coniques) : même scène SVG dans la page blanche (surface ombrée = `<g opacity>`
+  rastérisé comme le reste) ; notes du PowerPoint enrichies (« Plan sécant réglé (h = …, β = …°, d = …) : ellipse (…) »,
+  « Section par le plan réglé … : cercle de rayon 2 ») — voir `chapter-components.md`, « Autres solides et sections d'un cône ».
   Depuis le 01/12/2026 (« Projeter un exercice » = le VRAI générateur dans la scène, la version papier P1 du
   28/11/2026 et ses pages énoncé / corrigé exportées sont retirées), ce même export ajoute, juste après une diapo
   « S'entraîner », une page « Exercice du générateur — titre » par ÉCRAN du générateur où le professeur a écrit
