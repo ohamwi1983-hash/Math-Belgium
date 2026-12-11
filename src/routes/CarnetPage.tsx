@@ -67,7 +67,7 @@ import { useOrdreChapitres } from '../lib/ordreChapitres'
 import { messageErreur } from '../lib/compteValidation'
 import { construireContenuPage, memeContenu } from '../lib/pageClasseContenu'
 import type { ReglagesPageClasse } from '../lib/pageClasse'
-import { chargerPagesClasse, chargerSignalements, supprimerQuestionPasCompris, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
+import { chargerPagesClasse, chargerSignalements, supprimerQuestionPasCompris, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, contenuAPublier, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
 import { JOURS_CE_QUI_COINCE } from '../components/carnet/CeQuiCoince'
 import { nouvelleSeanceSupport, saisieDepuisSeance, seanceAvecAnnonce, seanceSupport, type QuoiAnnonce, type SaisieAnnonce } from '../lib/annonceClasse'
 import { urlEvaluationMatiere } from '../lib/carnetMatiere'
@@ -352,15 +352,18 @@ function Carnet() {
       const aPublier = d.pages.pages.flatMap((p) => {
         const classe = d.classes.find((c) => c.id === p.classe_id)
         if (!classe || p.code === null) return []
-        const contenu = construireContenuPage({
-          classe,
-          seances: d.seances,
-          evenements: d.agenda.actif ? d.agenda.evenements : [],
-          grilles: d.horaire.actif ? d.horaire.grilles : [],
-          format: d.reglages.format_horaire,
-          aujourdhui: aujourdhuiPublication,
-          avecHeure: p.publier_heure,
-        })
+        // Sans 0022 (ordre refusé une fois par la base) : comparée et publiée sans `ordre`, sinon republiée à chaque fois.
+        const contenu = contenuAPublier(
+          construireContenuPage({
+            classe,
+            seances: d.seances,
+            evenements: d.agenda.actif ? d.agenda.evenements : [],
+            grilles: d.horaire.actif ? d.horaire.grilles : [],
+            format: d.reglages.format_horaire,
+            aujourdhui: aujourdhuiPublication,
+            avecHeure: p.publier_heure,
+          }),
+        )
         return memeContenu(contenu, p.contenu) ? [] : [{ classeId: p.classe_id, contenu }]
       })
       if (aPublier.length === 0) {
@@ -370,7 +373,12 @@ function Carnet() {
       publicationEnCours.current = true
       try {
         const faites: { classeId: string; contenu: (typeof aPublier)[number]['contenu']; publieLe: string | null }[] = []
-        for (const x of aPublier) faites.push({ ...x, publieLe: await publierContenu(client, x.classeId, x.contenu) })
+        // Copie gardée pour la comparaison suivante = celle calculée (sans `ordre` si la base vient de le refuser) ; les
+        // séances rognées sans 0020 ne comptent pas (comportement d'avant).
+        for (const x of aPublier) {
+          const r = await publierContenu(client, x.classeId, x.contenu)
+          faites.push({ classeId: x.classeId, contenu: contenuAPublier(x.contenu), publieLe: r.publieLe })
+        }
         setDonnees((avant) =>
           avant && avant.pages.actif
             ? { ...avant, pages: { actif: true, pages: avant.pages.pages.map((p) => { const f = faites.find((y) => y.classeId === p.classe_id); return f ? { ...p, contenu: f.contenu, publie_le: f.publieLe } : p }) } }

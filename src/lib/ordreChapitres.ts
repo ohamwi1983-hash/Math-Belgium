@@ -11,15 +11,25 @@
  *   repère (`numeroRepere`).
  *
  * Un chapitre absent du rangement (ajouté au site plus tard) vient à la fin, dans l'ordre du site ;
- * un slug inconnu du rangement (chapitre retiré) est ignoré. Le numéro du site (`chapterNumber`)
- * reste un repère du site public (accueil, page de chapitre, recherche, Mon suivi, plan).
+ * un slug inconnu du rangement (chapitre retiré) est ignoré.
  *
  * L'ordre du professeur connecté est gardé ici (`ordreCourant`, lu par `CompteProvider`) : les
  * modules de documents, purs et sans React, le lisent sans qu'on l'injecte partout. Visiteur, élève
  * ou migration absente : `null` → ordre du site, titres seuls.
+ *
+ * Troisième règle (décision du professeur du 11/12/2026, « votre ordre + vos numéros ») : le SITE
+ * (accueil, page de chapitre à l'écran, recherche, M'entraîner, Ma progression, plan de révision)
+ * suit `ordreDuSite()` = l'ordre du professeur connecté s'il en a un, sinon celui de la classe dont
+ * l'élève a gardé le code (publié avec la page de classe, 0022, gardé sur l'appareil :
+ * `pageClasse.ts::lireOrdreClasseGarde`), sinon `null` (ordre et numéros du site). Une année rangée
+ * s'affiche dans cet ordre, numérotée 1, 2, 3… (`numeroDuSite` ; titres seuls si « Ne pas numéroter ») ;
+ * une année non rangée garde l'ordre et les numéros du site. Le visiteur sans compte ni code : rien ne
+ * change. Les documents gardent `numeroAffiche` (ordre du professeur connecté seulement).
  */
 import { useSyncExternalStore } from 'react'
 import { LEVELS } from '../content/chaptersIndex'
+import type { ChapterContent } from '../content/types'
+import { CLE_CODE_CLASSE, CLE_ORDRE_CLASSE, EVENEMENT_ORDRE_CLASSE, lireOrdreClasseGarde, type OrdrePublie } from './pageClasse'
 
 /** Rangement par année : `{ "4e": ["geometrie-dans-espace", …], … }` ; une année absente = ordre du site. */
 export type RangementChapitres = Partial<Record<string, string[]>>
@@ -171,6 +181,7 @@ export function ordreCourant(): OrdreChapitres | null {
 
 export function definirEtatOrdreChapitres(e: EtatOrdreChapitres): void {
   courant = e
+  recalculerSite()
   for (const f of abonnes) f()
 }
 
@@ -182,4 +193,97 @@ function abonner(f: () => void): () => void {
 /** État de l'ordre du professeur connecté, re-rendu quand il change. */
 export function useOrdreChapitres(): EtatOrdreChapitres {
   return useSyncExternalStore(abonner, etatOrdreChapitres, etatOrdreChapitres)
+}
+
+/* ------------------------------------------------- ordre qui s'applique au site (11/12/2026) */
+
+/** D'où vient l'ordre du site : du professeur connecté, de la classe de l'élève (code gardé), ou du site. */
+export type SourceOrdreSite = 'professeur' | 'classe' | null
+
+export interface OrdreDuSite {
+  ordre: OrdreChapitres | null
+  source: SourceOrdreSite
+}
+
+/** Ordre publié avec la page de classe → même forme que l'ordre du professeur (une seule année). */
+export function ordreDepuisPublie(o: OrdrePublie): OrdreChapitres {
+  return { niveaux: { [o.niveau]: o.chapitres }, numeroter: o.numeroter }
+}
+
+/** Ce que le carnet publie avec la page d'une classe de ce niveau : l'ordre complet de l'année (chapitres absents du
+ * rangement déjà placés à la fin) si le professeur a rangé cette année, sinon `undefined` (ordre du site). */
+export function ordrePublie(niveau: string | null | undefined, ordre: OrdreChapitres | null | undefined = ordreCourant()): OrdrePublie | undefined {
+  if (!niveau || !ordre || !ordreRegle(niveau, ordre)) return undefined
+  const chapitres = chapitresDansMonOrdre(niveau, ordre).map((c) => c.slug)
+  return chapitres.length ? { niveau, chapitres, numeroter: ordre.numeroter } : undefined
+}
+
+/** LA règle (pure) : professeur connecté avec un ordre → le sien ; sinon l'ordre de la classe de l'élève ; sinon le site. */
+export function ordreQuiSApplique(prof: EtatOrdreChapitres, classe: OrdrePublie | null): OrdreDuSite {
+  if (prof.etat === 'active' && prof.ordre) return { ordre: prof.ordre, source: 'professeur' }
+  if (classe) return { ordre: ordreDepuisPublie(classe), source: 'classe' }
+  return { ordre: null, source: null }
+}
+
+/** Chapitres d'une année tels que le SITE les montre (ordre du professeur ou de la classe, sinon du site). */
+export function chapitresDuSite<C extends ChapitreRepere = ChapterContent>(levelSlug: string, ordre: OrdreChapitres | null | undefined, chapitres?: C[]): C[] {
+  return chapitresDansMonOrdre(levelSlug, ordre, chapitres)
+}
+
+/** Numéro montré sur le site : année rangée → le rang (1, 2…) ou `null` (« Ne pas numéroter ») ; sinon celui du site. */
+export function numeroDuSite(chapitre: ChapitreRepere, ordre: OrdreChapitres | null | undefined): number | null {
+  if (!ordreRegle(chapitre.levelSlug, ordre)) return chapitre.chapterNumber
+  return ordre!.numeroter ? rangProfesseur(chapitre, ordre) : null
+}
+
+/** Rang (0, 1…) du chapitre dans l'ordre du site, pour trier (chapitre inconnu : à la fin). */
+export function rangDuSite(levelSlug: string, slug: string, ordre: OrdreChapitres | null | undefined): number {
+  const i = chapitresDansMonOrdre(levelSlug, ordre).findIndex((c) => c.slug === slug)
+  return i < 0 ? CHAPITRES_MAX : i
+}
+
+let ordreClasse: OrdrePublie | null | undefined
+let site: OrdreDuSite = { ordre: null, source: null }
+let ecouteClasse = false
+
+function lireClasse(): OrdrePublie | null {
+  if (ordreClasse === undefined) ordreClasse = typeof window === 'undefined' ? null : lireOrdreClasseGarde()
+  return ordreClasse
+}
+
+function recalculerSite(): void {
+  const n = ordreQuiSApplique(courant, lireClasse())
+  if (n.source !== site.source || JSON.stringify(n.ordre) !== JSON.stringify(site.ordre)) site = n
+}
+
+function ecouterClasse(): void {
+  if (ecouteClasse || typeof window === 'undefined') return
+  ecouteClasse = true
+  const relire = () => {
+    ordreClasse = lireOrdreClasseGarde()
+    const avant = site
+    recalculerSite()
+    if (site !== avant) for (const f of abonnes) f()
+  }
+  window.addEventListener(EVENEMENT_ORDRE_CLASSE, relire)
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || e.key === CLE_ORDRE_CLASSE || e.key === CLE_CODE_CLASSE) relire()
+  })
+}
+
+/** Ordre qui s'applique au site en ce moment (et sa source). */
+export function ordreDuSite(): OrdreDuSite {
+  ecouterClasse()
+  if (ordreClasse === undefined) recalculerSite()
+  return site
+}
+
+function abonnerSite(f: () => void): () => void {
+  ecouterClasse()
+  return abonner(f)
+}
+
+/** Ordre du site (professeur connecté, sinon classe de l'élève, sinon `null`), re-rendu quand il change. */
+export function useOrdreDuSite(): OrdreDuSite {
+  return useSyncExternalStore(abonnerSite, ordreDuSite, ordreDuSite)
 }

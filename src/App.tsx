@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { changementDePage } from './lib/miseAJourSite'
 import { HomePage } from './routes/HomePage'
@@ -68,6 +68,11 @@ function RechargementMiseAJour() {
 }
 
 function App() {
+  // Premier rendu de React : la page pré-rendue (dans l'ordre du site) est remplacée ; le filet anti-saut posé par
+  // `index.html` quand l'élève a gardé l'ordre de sa classe (`data-ordre-attente`) n'a plus d'objet.
+  useLayoutEffect(() => {
+    document.documentElement.removeAttribute('data-ordre-attente')
+  }, [])
   return (
     <BrowserRouter>
       <RechargementMiseAJour />

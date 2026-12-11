@@ -42,6 +42,10 @@
  *   10 au plus par document — les plus anciennes partent —, plan d'un autre ou inconnu → 23503, supprimées avec leur plan) ;
  *   option `sans0021` (table inconnue : PGRST205). Filtre jsonb `eq('contenu->rattachement->>evenementId', id)` (chemins
  *   `->` / `->>` lus dans la ligne). Partages : la clé `rattachement` du contenu est retirée (déclencheur de 0021).
+ * - Ordre des chapitres publié avec la page de classe (0022) : clé `contenu.ordre` contrôlée comme la contrainte
+ *   `pages_classe_contenu_valide` (clés connues seules ; `ordre` = { niveau, chapitres 1–40 distincts, numeroter }) → 23514
+ *   sinon ; `lire_page_classe` la renvoie ; option `sans0022` : la clé `ordre` est refusée (23514, contrainte de 0010 / 0020)
+ *   et jamais renvoyée.
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
 ;(function () {
@@ -113,6 +117,25 @@
     if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
     if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
     return null
+  }
+
+  // Contrainte `pages_classe_contenu_valide` (0010 / 0020, + `ordre` depuis 0022).
+  function ordreValide(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return false
+    const cles = Object.keys(o).sort().join(',')
+    if (cles !== 'chapitres,niveau,numeroter') return false
+    if (typeof o.niveau !== 'string' || !/^[a-z0-9][a-z0-9-]{0,19}$/.test(o.niveau) || typeof o.numeroter !== 'boolean') return false
+    if (!Array.isArray(o.chapitres) || o.chapitres.length < 1 || o.chapitres.length > 40) return false
+    if (!o.chapitres.every((x) => typeof x === 'string' && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x))) return false
+    return new Set(o.chapitres).size === o.chapitres.length
+  }
+  function contenuPageValide(c) {
+    if (!c || typeof c !== 'object' || Array.isArray(c)) return false
+    const permises = ['v', 'interros', 'devoirs', 'seances', ...(options.sans0022 ? [] : ['ordre'])]
+    if (Object.keys(c).some((k) => !permises.includes(k))) return false
+    if (JSON.stringify(c).length > 256000) return false
+    if (['interros', 'devoirs', 'seances'].some((k) => c[k] !== undefined && !Array.isArray(c[k]))) return false
+    return c.ordre === undefined || ordreValide(c.ordre)
   }
 
   class Requete {
@@ -217,6 +240,16 @@
       return table(this.nom).filter((r) => (r.proprietaire === undefined || !utilisateur || r.proprietaire === utilisateur.id) && this.filtres.every((f) => f(r)))
     }
     executer() {
+      if (this.nom === 'pages_classe' && (this.op === 'update' || this.op === 'insert' || this.op === 'upsert')) {
+        const liste = Array.isArray(this.valeurs) ? this.valeurs : [this.valeurs]
+        for (const v of liste) {
+          if (!v || v.contenu === undefined) continue
+          if (!contenuPageValide(v.contenu)) {
+            window.__MB_JOURNAL__.push({ op: 'refus', table: this.nom, valeurs: JSON.parse(JSON.stringify(v)) })
+            return { data: null, error: { code: '23514', message: 'new row for relation "pages_classe" violates check constraint "pages_classe_contenu_valide"' } }
+          }
+        }
+      }
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
       if (err && (this.nom === 'seances' || this.nom === 'pages_classe')) return { data: null, error: err }
       if (this.nom === 'corrections_cours') {
@@ -424,6 +457,7 @@
         if (page.publier_devoirs) res.devoirs = (c.devoirs || []).filter((d) => !d.pour || d.pour >= auj)
         if (page.publier_matiere) res.seances = (c.seances || []).map(sansHeure)
         if (page.recevoir_pas_compris) res.pas_compris = true
+        if (!options.sans0022 && c.ordre && ordreValide(c.ordre)) res.ordre = c.ordre
         return { data: res, error: null }
       }
       if (nom === 'signaler_pas_compris') {

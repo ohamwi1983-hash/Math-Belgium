@@ -109,15 +109,46 @@ export async function enregistrerReglagesPage(c: SupabaseClient, classeId: strin
   if (error) throw new ErreurPageClasse(error)
 }
 
-export async function publierContenu(c: SupabaseClient, classeId: string, contenu: ContenuPageClasse): Promise<string | null> {
-  let { data, error } = await c.from('pages_classe').update({ contenu }).eq('classe_id', classeId).select('publie_le').maybeSingle()
+/** 0022 (`ordre` dans la copie publiée) refusée par la base pendant cette visite : la contrainte de 0010 / 0020 ne
+ * connaît pas la clé (23514). On republie alors SANS l'ordre et on ne le renvoie plus (rien de cassé : les élèves gardent
+ * l'ordre du site). Relu au prochain chargement de la page (le professeur a pu coller 0022 entre-temps). */
+let ordreRefuse = false
+
+export function ordrePageRefuse(): boolean {
+  return ordreRefuse
+}
+
+/** La copie telle qu'elle partira vraiment : sans `ordre` si la base l'a déjà refusé (0022 absente). Le carnet compare
+ * CETTE copie à celle du serveur (sinon il republierait à chaque ouverture). */
+export function contenuAPublier(contenu: ContenuPageClasse): ContenuPageClasse {
+  if (!ordreRefuse || !contenu.ordre) return contenu
+  const { ordre: _o, ...sans } = contenu
+  void _o
+  return sans
+}
+
+const refusContenu = (error: { code?: unknown; message?: unknown } | null) => !!error && String(error.code) === '23514' && /pages_classe_contenu/i.test(String(error.message ?? ''))
+
+/** Publie la copie ; renvoie la date de publication et la copie réellement enregistrée (sans `ordre` sans 0022, séances
+ * rognées sans 0020). */
+export async function publierContenu(c: SupabaseClient, classeId: string, contenu: ContenuPageClasse): Promise<{ publieLe: string; contenu: ContenuPageClasse }> {
+  let envoye = contenuAPublier(contenu)
+  const ecrire = (x: ContenuPageClasse) => c.from('pages_classe').update({ contenu: x }).eq('classe_id', classeId).select('publie_le').maybeSingle()
+  let { data, error } = await ecrire(envoye)
+  // 0022 pas encore collée : la clé `ordre` est refusée (23514) → republiée sans elle, jamais un échec.
+  if (refusContenu(error) && envoye.ordre) {
+    ordreRefuse = true
+    envoye = contenuAPublier(envoye)
+    ;({ data, error } = await ecrire(envoye))
+  }
   // 0020 pas encore collée : la base refuse au-delà de 64 Ko (toutes les séances de l'année) → les plus anciennes partent.
-  if (error && String(error.code) === '23514' && /pages_classe_contenu/i.test(String(error.message ?? '')) && JSON.stringify(contenu).length > TAILLE_MAX_CONTENU_0010) {
-    ;({ data, error } = await c.from('pages_classe').update({ contenu: rognerContenu(contenu, TAILLE_MAX_CONTENU_0010) }).eq('classe_id', classeId).select('publie_le').maybeSingle())
+  if (refusContenu(error) && JSON.stringify(envoye).length > TAILLE_MAX_CONTENU_0010) {
+    envoye = rognerContenu(envoye, TAILLE_MAX_CONTENU_0010)
+    ;({ data, error } = await ecrire(envoye))
   }
   if (error) throw new ErreurPageClasse(error)
   const d = data as { publie_le?: unknown } | null
-  return d && typeof d.publie_le === 'string' ? d.publie_le : new Date().toISOString()
+  return { publieLe: d && typeof d.publie_le === 'string' ? d.publie_le : new Date().toISOString(), contenu: envoye }
 }
 
 /* ------------------------------------------------------- « pas encore compris » (0014, professeur) */

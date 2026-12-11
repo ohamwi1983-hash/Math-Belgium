@@ -74,6 +74,9 @@ Document en cours du panneau (nom, classe, date, « Reprendre » / récents), do
 `plans.contenu.rattachement`, sans migration), versions d'un document (10 au plus, « Revenir à cette version ») et version de
 rattrapage : `0021_versions_documents.sql` (section « Document en cours, rattachement au carnet et versions (0021) » en fin de
 fichier).
+« Mon ordre des chapitres » appliqué au SITE (professeur connecté et élève qui a le code de sa classe : ordre + numéros du
+professeur), ordre publié avec la page de classe : `0022_ordre_page_classe.sql` (section « Votre ordre + vos numéros sur le
+site (0022) » juste après « Mon ordre des chapitres (0011) »).
 
 ## Décisions de l'utilisateur
 
@@ -1446,7 +1449,8 @@ page des élèves ; une panne de lecture des pages ne bloque jamais le carnet.
   `erreurCodeClasse` (messages à hauteur d'élève, avant tout appel), `codeAffiche` (« K7Q-4MX »), types du contenu,
   `lireReponsePageClasse` (lecture tolérante et bornée : ids / slugs / dates validés), `pageAuJour` (la version gardée
   est refiltrée à la date du jour), `lienEtape`, dates (« Jeudi 3 décembre », « hier à 16 h 20 », espaces insécables),
-  mémoire de l'appareil (clés `classe:code` et `classe:derniere` SEULES, try/catch partout). **Point d'accroche du plan
+  mémoire de l'appareil (clés `classe:code` et `classe:derniere` SEULES, try/catch partout ; depuis le 11/12/2026 aussi
+  `classe:ordre`, l'ordre des chapitres reçu — section « Votre ordre + vos numéros sur le site (0022) »). **Point d'accroche du plan
   de révision (lot S)** : `ROUTE_PLAN_REVISION` (`null` tant que le plan n'existe pas : bouton absent) → `lienPlanRevision`
   = `<route>?date=AAAA-MM-JJ&chapitre=<niveau>/<chapitre>&etapes=<id>,<id>` (à lire par le plan pour se pré-remplir) ;
   le jour où la route existe, y mettre son chemin : le bouton « Mon plan de révision jusqu'au … » apparaît sous
@@ -1522,8 +1526,9 @@ et Word (feuille, évaluation, aménagée, corrigé, grille, examen, remédiatio
 export HTML et impression du cours, page de classe, texte pour l'agenda scolaire, évaluation blanche / feuille de l'assistant
 élève, pages de générateurs imprimées : TITRE seul (« 4e · Géométrie dans l'espace »), ou le numéro DU PROFESSEUR s'il a rangé
 ses chapitres (« 4e · Chapitre 3 — Géométrie dans l'espace ») ; sur le site public (accueil, page de chapitre à l'écran,
-recherche, Mon suivi, plan) le numéro du site reste un repère, et l'accueil le dit (« Numérotés dans l'ordre du site : ton
-professeur peut les voir dans un autre ordre. ») ; (2) **« Mon ordre »** : par année, le professeur range les chapitres ; ses
+recherche, Mon suivi, plan) le numéro du site restait un repère (**remplacé le 11/12/2026** : le professeur connecté et l'élève
+qui a le code de sa classe voient le site dans l'ordre et avec les numéros du professeur — section « Votre ordre + vos numéros
+sur le site (0022) » ci-dessous ; le visiteur garde l'ordre du site) ; (2) **« Mon ordre »** : par année, le professeur range les chapitres ; ses
 outils (carnet, page de classe, coffre, page de conception) et ses documents suivent ce rangement ; un chapitre absent du
 rangement (ajouté au site plus tard) vient à la fin dans l'ordre du site ; « Revenir à l'ordre du site » ; « Ne pas numéroter
 mes documents » (titre seul même avec un ordre). AUCUNE donnée d'élève.
@@ -1612,6 +1617,98 @@ console) ; `generateurs.mjs` (25 : pages de générateurs imprimées, visiteur e
 **Mise en service** : SQL Editor → New query → coller TOUT `0011_ordre_chapitres.sql` → Run → « Success. No rows returned » ;
 recharger `/profil` → « Mon ordre des chapitres » → ranger → Enregistrer. À vérifier contre le vrai projet : enregistrement
 (ligne `carnet_reglages` créée si absente), rechargement, documents et page de classe avec le numéro du professeur.
+
+## Votre ordre + vos numéros sur le site (0022) — 11/12/2026 : `supabase/migrations/0022_ordre_page_classe.sql`
+
+Souci du professeur : « Lorsqu'un prof choisit son ordre de chapitre dans les réglages, les chapitres restent dans l'ordre défini
+par défaut aussi bien pour le professeur (lorsqu'il est connecté) que pour l'élève (après avoir introduit son code classe). »
+**Cause** : c'était le comportement VOULU du 25/11 (le site public gardait l'ordre et les numéros du site). L'enregistrement,
+lui, marchait (vérifié contre le faux Supabase : `carnet_reglages.ordre_chapitres` écrit, relu après rechargement de `/profil`,
+appliqué aux documents) ; seule restriction connue : la page de classe n'est republiée qu'à l'ouverture de Mes classes.
+**Nouvelle décision** (« votre ordre + vos numéros ») : pour le PROFESSEUR CONNECTÉ et pour l'ÉLÈVE qui a entré le code de sa
+classe, le site montre les chapitres d'une année RANGÉE dans l'ordre du professeur, numérotés 1, 2, 3… (titres seuls s'il a
+coché « Ne pas numéroter mes documents ») ; une année non rangée garde l'ordre et les numéros du site ; le visiteur sans compte
+ni code : RIEN ne change. Documents, carnet, coffre, projection : inchangés (déjà dans l'ordre du professeur ; `numeroAffiche`
+ne lit toujours que l'ordre du professeur connecté — l'élève imprime le niveau seul).
+
+**Une seule règle** (`lib/ordreChapitres.ts`) : `ordreQuiSApplique(prof, classe)` (pur) = ordre du professeur connecté s'il en a
+un (`etat: 'active'` et ordre non nul), sinon l'ordre de la classe dont l'élève a gardé le code, sinon `null` ; `ordreDuSite()` /
+`useOrdreDuSite()` (`{ ordre, source: 'professeur' | 'classe' | null }`, `useSyncExternalStore`, même abonnés que l'ordre du
+professeur, instantané stable) ; `chapitresDuSite(niveau, ordre, chapitres?)` (= `chapitresDansMonOrdre`), `numeroDuSite(chapitre,
+ordre)` (année rangée → rang ou `null` si « ne pas numéroter » ; sinon `chapterNumber`), `rangDuSite` (tri), `ordrePublie(niveau)`
+(ce que publie le carnet), `ordreDepuisPublie`. L'ordre de la classe est relu à l'événement `classe:ordre-modifie` et à
+`storage`.
+
+**Où** (site, écran seulement) : accueil (`HomePage` : liste triée, pastille / « Chapitre n » — pastille à point sans numéro —,
+note « Dans votre ordre des chapitres, avec vos numéros (réglage « Mon ordre des chapitres » de votre compte). » / « Dans l'ordre
+de ton professeur, avec ses numéros. » / « … , sans numéros » — RIEN dans l'ordre du site : l'ancienne phrase « Numérotés dans
+l'ordre du site… » a disparu ; `data-ordre="site|perso"` sur la liste), page de chapitre (`.ecran-seul` de l'en-tête et du
+`Formulaire`, surtitre de la colonne d'une étape ; `.impression-seule` inchangé), recherche (`chercher(requete, année, ordre)` :
+« Chapitre 2 · 4e », « Chapitre · 4e » sans numéro, égalités triées dans l'ordre), M'entraîner (liste par année : « 1. Titre »
+pour une année rangée, titres seuls sinon comme avant ; chapitre de départ), Ma progression (onglets), plan de révision (liste
+« n. Titre », « Ch. n, point k », chapitre proposé), assistant élève (ordre de la liste, titres seuls). Pas de navigation
+« chapitre précédent / suivant » sur le site : rien à changer.
+
+**Élève avec code** : le carnet publie l'ordre de l'ANNÉE DE LA CLASSE (`classes.niveau`) avec la page
+(`pageClasseContenu.ts::construireContenuPage` → `contenu.ordre = { niveau, chapitres: ordre COMPLET de l'année — absents du
+rangement déjà à la fin —, numeroter }`, seulement si cette année est rangée), republiée toute seule quand l'ordre change
+(`synchroniserPages` dépend déjà de l'ordre). `lire_page_classe` (0022) le renvoie ; côté élève `pageClasse.ts::lireOrdrePublie`
+(lecture tolérante = contrainte SQL ; slug inconnu ignoré à l'affichage), `PageEleve.ordre`, gardé par `garderPage` dans la
+dernière version ET à part, clé `classe:ordre` = `{ code, niveau, chapitres, numeroter }` (`garderOrdreClasse`,
+`lireOrdreClasseGarde` : ne vaut que si `code` = `classe:code`) — l'accueil, M'entraîner… l'appliquent sans réseau ; page reçue
+sans ordre → clé retirée ; « Quitter cette classe » (`oublierClasse`) l'efface. Vaut pour l'année de la classe seulement. Rien
+ne quitte l'appareil.
+
+**Schéma 0022** (idempotent, à coller APRÈS 0021 ; suppose 0010 et 0014 — s'arrête avec un message clair sinon ; « Success. No
+rows returned ») : fonction `ordre_page_classe_valide(j)` (`immutable`, `search_path = ''`, `anon` sans droit d'exécution,
+`authenticated` oui : la contrainte s'exécute avec les droits de celui qui écrit) — NULL ou objet aux trois clés exactement
+`niveau` (`^[a-z0-9][a-z0-9-]{0,19}$`), `chapitres` (1 à 40 textes distincts `^[a-z0-9][a-z0-9-]{0,79}$`), `numeroter`
+(booléen) ; contrainte `pages_classe_contenu_valide` reposée (`drop … add`) avec la clé `ordre` en plus et
+`ordre_page_classe_valide(contenu -> 'ordre')` (reste comme 0020 : 256 Ko, mêmes clés, mêmes listes) ; `lire_page_classe`
+recréée = celle de 0014 À L'IDENTIQUE + `ordre` (toujours renvoyé quand il existe et est valide : pas une rubrique, aucun
+interrupteur ne le coupe, aucune donnée d'élève) ; droits de la fonction redonnés à l'identique. **0020 retouché** (sans effet
+sans 0022) : sa contrainte n'est reposée que si la contrainte en place ne connaît pas `ordre` (`pg_get_constraintdef`) —
+relancer 0020 après 0022 ne retire plus la clé (sinon : refus des pages déjà publiées avec leur ordre). **Recoller 0010 ou 0014 après
+0022 remet LEUR `lire_page_classe`** (sans `ordre` : les élèves reverraient l'ordre du site) : recoller alors 0022 (même règle
+qu'entre 0010 et 0014, voir plus haut).
+
+**Sans 0022** : la publication ne doit JAMAIS échouer — `pageClasseDonnees.ts::publierContenu` envoie la copie avec `ordre` ;
+refus 23514 nommant `pages_classe_contenu` alors que la copie a un ordre → retenu pour la visite (`ordrePageRefuse`) et
+republiée aussitôt SANS l'ordre (puis le repli 64 Ko de 0020 si besoin) ; ensuite `contenuAPublier` retire l'ordre AVANT la
+comparaison du carnet (`synchroniserPages`) : pas de republication en boucle, une seule requête refusée par visite. Renvoie
+`{ publieLe, contenu }`. Les élèves voient l'ordre du site (rien de cassé, aucun message d'erreur).
+
+**Clignotement** : les pages pré-rendues restent dans l'ordre du site (DOM pour Google inchangé). Professeur : l'ordre arrive
+avec la lecture du compte (async) → la liste se range après coup (non évité). Élève : ordre lu SYNCHRONE au premier rendu ; pour
+le moment entre le HTML pré-rendu et React, le script en ligne d'`index.html` (après celui de `data-annee-accueil`) pose
+`<html data-ordre-attente="<niveau>">` si `classe:ordre` vaut pour `classe:code` → règles : liste de CETTE année
+(`[data-annee-bloc] .accueil-chapitres[data-ordre="site"]`, générées dans `REGLES_ANNEES`), `.chapter-head .ecran-seul`,
+`.formulaire-meta .ecran-seul`, `.cote-titre .eyebrow` en `visibility: hidden` ; `App.tsx` retire l'attribut au premier rendu
+(`useLayoutEffect` : React a remplacé le DOM pré-rendu), filet de 4 s si le JS ne démarre pas.
+
+**Profil** : texte de la carte « Mon ordre des chapitres » (le site aussi, pour vous et vos élèves qui ont le code), aide de
+« Ne pas numéroter » (aussi sur le site), message après « Enregistrer » (« Le site, vos documents… ; la page de vos classes sera
+republiée avec lui à la prochaine ouverture de Mes classes »).
+
+**Vérifications** : `test_sql.py` (Postgres 16 local, faux schéma `auth`, 0001 → 0021 puis 0022 ×3 : 123 vérifications —
+avant 0022 la clé `ordre` est refusée (23514, contrainte nommée), 0022 ×2 et ×3 sortie vide et données / contraintes /
+fonctions / droits / politiques identiques, même lecture qu'avant pour une copie sans ordre, 5 valeurs valides, 23 invalides
+refusées (+ 3 au superutilisateur), anciennes règles intactes, `lire_page_classe` renvoie l'ordre tel quel (rubriques coupées
+comprises, compte désactivé → inconnu), sécurité (`anon` : fonction et table 42501, autre professeur 0 ligne), limite d'essais
+inchangée, 0020 / 0010 / 0014 relancées après 0022 (0014 retire l'ordre de la lecture, 0022 recollée le remet), 0001 → 0021
+relancées puis 0022, message clair sans 0014, cascade à la suppression du compte) ; `scripts/verif-ordre-site/tester.mjs`
+(esbuild + node, 75 : règle, ordre partiel, slug inconnu, autre année, ne pas numéroter, lecture tolérante, mémoire de
+l'appareil — autre code, stockage abîmé, oubli —, professeur > classe, copie publiée, repli sans 0022 sans boucle, recherche) ;
+`scripts/verif-ordre-site/verif.mjs` (Playwright, build de test + faux client `faux-supabase.js` étendu — contrainte imitée,
+`ordre` renvoyé, option `sans0022` — : 75 vérifications, visiteur inchangé, professeur qui range sa 4e → base écrite et relue,
+accueil, page de chapitre, colonne d'étape, recherche, M'entraîner, Ma progression, plan, ne pas numéroter ; carnet qui publie
+la 6e B avec l'ordre ; élève avant / après, autre année = site, filet `index.html`, rien envoyé, ne pas numéroter, quitter ; sans
+0022 ; téléphone 390 × 844 clair et sombre ; 0 erreur console). Captures : dossier de travail `ordre-site/`.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0022_ordre_page_classe.sql` → Run → « Success. No rows returned » ;
+ouvrir Mes classes (la page de chaque classe d'une année rangée est republiée avec l'ordre) ; sur un téléphone d'élève qui a le
+code, ouvrir `/classe` puis l'accueil. À vérifier contre le vrai projet : publication avec `ordre` (pas de 23514), lecture par
+code (`ordre` présent), accueil de l'élève rangé.
 
 ## Espace professeur : tableau de bord et quatre portes (27/11/2026 : maquettes « dashboard », « classes », « préparer », « téléphone » validées, AUCUNE migration)
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LEVELS, findChapter } from '../../content/chaptersIndex'
+import { chapitresDuSite, ordreDuSite } from '../../lib/ordreChapitres'
 import type { ChapterContent } from '../../content/types'
 import { useCompte } from '../../lib/compteContexte'
 import { estChapitreFonctionnel } from '../../lib/chapitresFonctionnels'
@@ -91,7 +92,8 @@ function listeCompetences(ps: readonly Processus[]): string {
 
 /** Chapitres proposés d'un niveau : câblés, avec au moins une notion à générateur. */
 function chapitresDisponibles(levelSlug: string): ChapterContent[] {
-  return (LEVELS.find((l) => l.slug === levelSlug)?.chapters ?? []).filter((c) => estChapitreFonctionnel(levelSlug, c.slug) && notionsDuChapitre(c).length > 0)
+  // Dans l'ordre du professeur connecté ou de la classe de l'élève (« Mon ordre des chapitres », 11/12/2026) ; titres seuls.
+  return chapitresDuSite(levelSlug, ordreDuSite().ordre, LEVELS.find((l) => l.slug === levelSlug)?.chapters ?? []).filter((c) => estChapitreFonctionnel(levelSlug, c.slug) && notionsDuChapitre(c).length > 0)
 }
 
 function useEtroit(): boolean {

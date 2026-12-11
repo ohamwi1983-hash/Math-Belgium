@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { RichText } from '../components/Math'
 import { LEVELS, type LevelEntry } from '../content/chaptersIndex'
+import { chapitresDuSite, numeroDuSite, ordreDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import type { ChapterContent } from '../content/types'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
 import { lireEtatsCartes, lireParcours, titreCourt } from '../lib/parcoursChapitre'
@@ -128,6 +129,13 @@ function LignePassages({ passages }: { passages: string[] }) {
   )
 }
 
+/** « Ch. 3 » : numéro du professeur connecté ou de la classe de l'élève (11/12/2026), sinon celui du site ; titre si
+ * « Ne pas numéroter ». */
+function chapitreCourt(c: SuiviChapitre['chapter']): string {
+  const n = numeroDuSite(c, ordreDuSite().ordre)
+  return n === null ? c.title.replace(/\$/g, '') : `Ch. ${n}`
+}
+
 function suiviAnnee(level: LevelEntry): SuiviChapitre[] {
   const essais = lireEssais()
   const pasCompris = lirePasCompris()
@@ -154,7 +162,7 @@ function etapesDuPlan(cles: string[], suivi: SuiviChapitre[], gens: string[] = [
       res.push({
         cle,
         numero: e.section.number,
-        titre: plusieursChapitres ? `Ch. ${c.chapter.chapterNumber}, point ${e.section.number}` : `Point ${e.section.number}`,
+        titre: plusieursChapitres ? `${chapitreCourt(c.chapter)}, point ${e.section.number}` : `Point ${e.section.number}`,
         titreCourt: e.titre,
         generateurs: liste,
         cartes: e.cartesTotal,
@@ -665,6 +673,7 @@ function FormulaireQuestions({
   const [erreurs, setErreurs] = useState<{ date?: string; etapes?: string }>({})
   const id = useId()
   const level = LEVELS.find((l) => l.slug === b.niveau) ?? LEVELS[0]
+  const { ordre: ordreSite } = useOrdreDuSite()
   const suivi = useMemo(() => suiviAnnee(level), [level])
   const etatPasCompris = useMemo(() => lirePasCompris(), [])
   const chapitre = suivi.find((c) => c.chapter.slug === b.chapitre) ?? suivi[0]
@@ -676,7 +685,7 @@ function FormulaireQuestions({
 
   function choisirChapitre(slug: string, niveau = b.niveau) {
     const lv = LEVELS.find((l) => l.slug === niveau) ?? LEVELS[0]
-    const c = lv.chapters.find((x) => x.slug === slug) ?? lv.chapters[0]
+    const c = lv.chapters.find((x) => x.slug === slug) ?? chapitresDuSite(lv.slug, ordreDuSite().ordre)[0]
     setB((x) => ({ ...x, niveau: lv.slug, chapitre: c?.slug ?? '', etapes: c ? c.sections.map((s) => `${c.slug}#${s.id}`) : [] }))
   }
 
@@ -745,11 +754,15 @@ function FormulaireQuestions({
             Chapitre
           </label>
           <select id={`${id}-chapitre`} value={chapitre?.chapter.slug ?? ''} onChange={(e) => choisirChapitre(e.target.value)}>
-            {level.chapters.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.chapterNumber}. {c.title.replace(/\$/g, '')}
-              </option>
-            ))}
+            {chapitresDuSite(level.slug, ordreSite).map((c) => {
+              const n = numeroDuSite(c, ordreSite)
+              return (
+                <option key={c.slug} value={c.slug}>
+                  {n === null ? '' : `${n}. `}
+                  {c.title.replace(/\$/g, '')}
+                </option>
+              )
+            })}
           </select>
         </div>
         {chapitre && (
@@ -959,7 +972,7 @@ export function PlanRevisionPage() {
     let chapitre = lien.chap?.slug ?? (garde && garde.niveau === level.slug ? garde.etapes[0]?.split('#')[0] : undefined)
     if (!chapitre || !level.chapters.some((c) => c.slug === chapitre)) {
       const suivi = suiviAnnee(level)
-      chapitre = ([...suivi].sort((a, b) => b.derniereActivite - a.derniereActivite).find((c) => c.actif) ?? suivi[0])?.chapter.slug ?? ''
+      chapitre = ([...suivi].sort((a, b) => b.derniereActivite - a.derniereActivite).find((c) => c.actif)?.chapter ?? chapitresDuSite(level.slug, ordreDuSite().ordre)[0])?.slug ?? ''
     }
     const c = level.chapters.find((x) => x.slug === chapitre)
     const toutes = c ? c.sections.map((s) => `${c.slug}#${s.id}`) : []

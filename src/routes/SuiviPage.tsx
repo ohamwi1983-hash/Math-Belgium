@@ -13,6 +13,7 @@ import { aRetravailler, pasEncoreCompris, suiviChapitre, type EssaiDate, type Ge
 import { effacerPlan, lirePlan } from '../lib/planRevisionStockage'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
 import { BoucleConfiance, IconeLivre } from '../components/suivi/communs'
+import { chapitresDuSite, numeroDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import '../components/suivi/suivi.css'
 
 /**
@@ -367,7 +368,13 @@ export function SuiviPage() {
   const demandee = params.get('niveau')
   const niveau = LEVELS.some((l) => l.slug === demandee) ? demandee! : anneeParDefaut(donnees)
   const level = LEVELS.find((l) => l.slug === niveau)!
-  const liste = donnees.chapitres[niveau] ?? []
+  // « Mon ordre des chapitres » (11/12/2026) : onglets dans l'ordre du professeur connecté ou de la classe de l'élève.
+  const { ordre } = useOrdreDuSite()
+  const brute = donnees.chapitres[niveau]
+  const liste = useMemo(() => {
+    const l = brute ?? []
+    return chapitresDuSite(niveau, ordre, l.map((c) => c.chapter)).map((ch) => l.find((c) => c.chapter.slug === ch.slug)!)
+  }, [brute, niveau, ordre])
   const chapDemande = params.get('chapitre')
   const slug = liste.some((c) => c.chapter.slug === chapDemande) ? chapDemande! : chapitreParDefaut(liste)
   const chapitre = liste.find((c) => c.chapter.slug === slug)
@@ -448,7 +455,7 @@ export function SuiviPage() {
                 onClick={() => choisir(c.chapter.slug)}
                 onKeyDown={(e) => clavier(e, i)}
               >
-                <span className="suivi-onglet-num">{c.chapter.chapterNumber}</span>
+                {numeroDuSite(c.chapter, ordre) !== null && <span className="suivi-onglet-num">{numeroDuSite(c.chapter, ordre)}</span>}
                 {c.chapter.title}
                 {c.actif && <span className="sr-only"> (commencé)</span>}
               </button>

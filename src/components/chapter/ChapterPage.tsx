@@ -20,7 +20,7 @@ import { EVENEMENT_SUIVI, lireEssais } from '../../lib/suiviEssais'
 import { suiviChapitre } from '../../lib/suiviChapitres'
 import { FinEtape } from './FinEtape'
 import { useMediaQuery } from '../../lib/useMediaQuery'
-import { numeroAffiche, useOrdreChapitres } from '../../lib/ordreChapitres'
+import { numeroAffiche, numeroDuSite, useOrdreChapitres, useOrdreDuSite } from '../../lib/ordreChapitres'
 import { BoutonLecture } from '../lecture/BoutonLecture'
 import { EcouterEtape } from '../lecture/BoutonEcouter'
 import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
@@ -83,6 +83,9 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   const large = useMediaQuery('(min-width: 1200px)')
   const { ordre } = useOrdreChapitres()
   const numeroImprime = numeroAffiche(chapter, ordre)
+  // À l'écran (11/12/2026) : numéro du professeur connecté, ou de la classe de l'élève, sinon celui du site ;
+  // `null` = « Ne pas numéroter » (niveau seul).
+  const numeroEcran = numeroDuSite(chapter, useOrdreDuSite().ordre)
   const colonneDroite = large && vue === 'etape'
   const { etat, ouvrir, marquer: marquerParcours } = useParcours(chapter)
   // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
@@ -196,9 +199,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
       {etape && (
         <aside className="parcours-cote no-export" aria-label="Le chapitre">
           <LienVue cible={null} aller={aller} className="cote-titre">
-            <span className="eyebrow">
-              {chapter.level} · chapitre {chapter.chapterNumber}
-            </span>
+            <span className="eyebrow">{numeroEcran === null ? chapter.level : `${chapter.level} · chapitre ${numeroEcran}`}</span>
             <span className="cote-nom">{chapter.title}</span>
           </LienVue>
           <OngletsChapitre vue={vue} aller={aller} prefixe="cote" />
@@ -211,11 +212,10 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
       <div className="page chapter-main">
         <header className="chapter-head">
           <p className="eyebrow">
-            {/* Numéro du SITE : simple repère à l'écran ; imprimé / exporté, le niveau seul ou le
-                numéro du professeur connecté qui a rangé ses chapitres (`lib/ordreChapitres.ts`). */}
-            <span className="ecran-seul">
-              {chapter.level} — Chapitre {chapter.chapterNumber}
-            </span>
+            {/* À l'écran : numéro du site, ou celui du professeur connecté / de la classe de l'élève (« Mon ordre des
+                chapitres », 11/12/2026) ; imprimé / exporté, le niveau seul ou le numéro du professeur connecté qui a
+                rangé ses chapitres (`lib/ordreChapitres.ts`). */}
+            <span className="ecran-seul">{numeroEcran === null ? chapter.level : `${chapter.level} — Chapitre ${numeroEcran}`}</span>
             <span className="impression-seule">{numeroImprime === null ? chapter.level : `${chapter.level} — Chapitre ${numeroImprime}`}</span>
           </p>
           <h1 className="chapter-title">{chapter.title}</h1>

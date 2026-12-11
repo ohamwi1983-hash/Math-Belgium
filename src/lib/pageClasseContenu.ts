@@ -26,7 +26,7 @@ import { heureDe, journee, plage, type GrilleHoraire } from './horaire'
 import { rentreeDe } from './carnetAgenda'
 import { MAX_SEANCES_PUBLIEES, TAILLE_MAX_CONTENU, rognerContenu, type ChapitrePublie, type ContenuPageClasse, type DevoirPublie, type EtapePubliee, type GenerateurPublie, type InterroPubliee, type SeancePubliee } from './pageClasse'
 import { contenuEnregistre, typeDeNom, type ContenuEval } from './evaluationAnnoncee'
-import { libelleChapitre, ordreCourant } from './ordreChapitres'
+import { libelleChapitre, ordreCourant, ordrePublie } from './ordreChapitres'
 
 export const MAX_INTERROS = 3
 export const MAX_DEVOIRS = 6
@@ -233,7 +233,9 @@ function seancesPubliees(d: DonneesPublication, seancesClasse: Seance[]): Seance
  * sont pas cochées, et l'heure si elle ne l'est pas — ici aussi, par prudence). */
 export function construireContenuPage(d: DonneesPublication): ContenuPageClasse {
   const seancesClasse = d.seances.filter((s) => s.classe_id === d.classe.id)
-  const contenu: ContenuPageClasse = { v: 1, interros: interrosPubliees(d, seancesClasse), devoirs: devoirsPublies(d, seancesClasse), seances: seancesPubliees(d, seancesClasse) }
+  // « Mon ordre des chapitres » de l'année de la classe (0022, 11/12/2026) : l'élève qui a le code voit le site dans cet ordre.
+  const ordre = ordrePublie(d.classe.niveau)
+  const contenu: ContenuPageClasse = { v: 1, interros: interrosPubliees(d, seancesClasse), devoirs: devoirsPublies(d, seancesClasse), seances: seancesPubliees(d, seancesClasse), ...(ordre ? { ordre } : {}) }
   // Garde-fou de taille (0010 : 64 Ko) : seules les séances antérieures du chapitre en cours peuvent partir.
   return rognerContenu(contenu, TAILLE_MAX_CONTENU, MAX_SEANCES)
 }

@@ -426,17 +426,29 @@ grant execute on function public.lire_cours_projete(text, text) to anon, authent
 -- heure si publiée, chapitre, points vus ; mesuré ≈ 60 Ko pour 150 séances). La limite de 0010 (64 Ko)
 -- passe à 256 Ko ; mêmes clés seules, mêmes listes. Ce qui n'est JAMAIS publié ne change pas (remarque,
 -- objectif, compétences, école : le site ne les met jamais dans la copie). Relancer 0010 ensuite ne
--- rétrécit rien (sa contrainte n'est créée que si elle est absente).
-alter table public.pages_classe
-  drop constraint if exists pages_classe_contenu_valide,
-  add constraint pages_classe_contenu_valide check (
-    jsonb_typeof(contenu) = 'object'
-    and octet_length(contenu::text) <= 256000
-    and contenu - array['v', 'interros', 'devoirs', 'seances'] = '{}'::jsonb
-    and coalesce(jsonb_typeof(contenu -> 'interros'), 'array') = 'array'
-    and coalesce(jsonb_typeof(contenu -> 'devoirs'), 'array') = 'array'
-    and coalesce(jsonb_typeof(contenu -> 'seances'), 'array') = 'array'
-  );
+-- rétrécit rien (sa contrainte n'est créée que si elle est absente). Retouché le 11/12/2026 : si 0022 est
+-- déjà collée (sa contrainte connaît la clé `ordre`), on ne repose PAS celle-ci (elle retirerait la clé et
+-- refuserait les pages déjà publiées avec leur ordre) — sans 0022, comportement inchangé.
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+     where conname = 'pages_classe_contenu_valide' and conrelid = 'public.pages_classe'::regclass
+       and pg_get_constraintdef(oid) like '%ordre%'
+  ) then
+    alter table public.pages_classe
+      drop constraint if exists pages_classe_contenu_valide,
+      add constraint pages_classe_contenu_valide check (
+        jsonb_typeof(contenu) = 'object'
+        and octet_length(contenu::text) <= 256000
+        and contenu - array['v', 'interros', 'devoirs', 'seances'] = '{}'::jsonb
+        and coalesce(jsonb_typeof(contenu -> 'interros'), 'array') = 'array'
+        and coalesce(jsonb_typeof(contenu -> 'devoirs'), 'array') = 'array'
+        and coalesce(jsonb_typeof(contenu -> 'seances'), 'array') = 'array'
+      );
+  end if;
+end;
+$$;
 
 -- Supabase recharge son cache de schéma à chaque DDL ; on le demande quand même (sans effet ailleurs).
 notify pgrst, 'reload schema';

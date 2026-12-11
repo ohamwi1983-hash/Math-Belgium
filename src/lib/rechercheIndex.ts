@@ -1,4 +1,5 @@
 import { LEVELS } from '../content/chaptersIndex'
+import { numeroDuSite, rangDuSite, type OrdreChapitres } from './ordreChapitres'
 import { texteSansLiens } from './lienChapitre'
 
 /**
@@ -18,6 +19,8 @@ export interface EntreeRecherche {
   levelSlug: string
   niveau: string
   ordreNiveau: number
+  chapitreSlug: string
+  /** Numéro du SITE ; l'affichage passe par `numeroDuSite` (ordre du professeur ou de la classe, 11/12/2026). */
   chapitreNumero: number
   chapitreTitre: string
   numero: number
@@ -100,7 +103,7 @@ export function construireIndex(): EntreeRecherche[] {
   const res: EntreeRecherche[] = []
   LEVELS.forEach((level, ordreNiveau) => {
     for (const c of level.chapters) {
-      const base = { levelSlug: level.slug, niveau: level.label, ordreNiveau, chapitreNumero: c.chapterNumber, chapitreTitre: c.title }
+      const base = { levelSlug: level.slug, niveau: level.label, ordreNiveau, chapitreSlug: c.slug, chapitreNumero: c.chapterNumber, chapitreTitre: c.title }
       const titreChapitre = texteBrut(c.title)
       res.push({ ...base, type: 'chapitre', numero: 0, titre: titreChapitre, autres: [], href: `/${level.slug}/${c.slug}`, normes: [normaliser(titreChapitre)] })
       for (const s of c.sections) {
@@ -172,7 +175,7 @@ export const LIMITE_RESULTATS = 8
 
 /** Résultats groupés par chapitre (le meilleur chapitre d'abord ; dans un chapitre : le chapitre
  * lui-même, puis ses étapes par pertinence et numéro), au plus `LIMITE_RESULTATS`. */
-export function chercher(requete: string, anneePreferee: string | null): { resultats: ResultatRecherche[]; total: number } {
+export function chercher(requete: string, anneePreferee: string | null, ordre: OrdreChapitres | null = null): { resultats: ResultatRecherche[]; total: number } {
   const mots = motsRequete(requete)
   if (!mots.length || normaliser(requete).trim().length < 2) return { resultats: [], total: 0 }
   const trouves: { e: EntreeRecherche; s: number }[] = []
@@ -180,6 +183,9 @@ export function chercher(requete: string, anneePreferee: string | null): { resul
     const s = score(e, mots, anneePreferee)
     if (s !== null) trouves.push({ e, s })
   }
+  // « Mon ordre des chapitres » (11/12/2026) : à égalité, rang et numéro du professeur connecté ou de la classe de l'élève.
+  const rang = (e: EntreeRecherche) => rangDuSite(e.levelSlug, e.chapitreSlug, ordre)
+  const numero = (e: EntreeRecherche) => numeroDuSite({ slug: e.chapitreSlug, levelSlug: e.levelSlug, title: e.chapitreTitre, chapterNumber: e.chapitreNumero }, ordre)
   const groupes = new Map<string, { meilleur: number; items: { e: EntreeRecherche; s: number }[] }>()
   for (const t of trouves) {
     const cle = t.e.href.split('#')[0]
@@ -189,14 +195,14 @@ export function chercher(requete: string, anneePreferee: string | null): { resul
     groupes.set(cle, g)
   }
   const ordonnes = [...groupes.values()]
-    .sort((a, b) => b.meilleur - a.meilleur || a.items[0].e.ordreNiveau - b.items[0].e.ordreNiveau || a.items[0].e.chapitreNumero - b.items[0].e.chapitreNumero)
+    .sort((a, b) => b.meilleur - a.meilleur || a.items[0].e.ordreNiveau - b.items[0].e.ordreNiveau || rang(a.items[0].e) - rang(b.items[0].e))
     .flatMap((g) => g.items.sort((a, b) => (a.e.type === 'chapitre' ? -1 : b.e.type === 'chapitre' ? 1 : b.s - a.s || a.e.numero - b.e.numero)))
   const resultats = ordonnes.slice(0, LIMITE_RESULTATS).map(({ e }) => {
     const absentsDuTitre = mots.filter((m) => !e.normes[0].includes(m))
     const champDetail = absentsDuTitre.length ? e.autres.find((_, i) => absentsDuTitre.some((m) => e.normes[i + 1].includes(m))) : undefined
     return {
       entree: e,
-      contexte: e.type === 'chapitre' ? `Chapitre ${e.chapitreNumero} · ${e.niveau}` : `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}`,
+      contexte: e.type === 'chapitre' ? (numero(e) === null ? `Chapitre · ${e.niveau}` : `Chapitre ${numero(e)} · ${e.niveau}`) : `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}`,
       titre: surligner(e.titre, mots),
       detail: champDetail ? surligner(champDetail, mots) : null,
     }

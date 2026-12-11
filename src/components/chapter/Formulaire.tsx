@@ -1,7 +1,7 @@
 import type { ChapterContent } from '../../content/types'
 import { RichText } from '../Math'
 import { imprimerFormulaireAmenage, imprimerFormulaireSeul } from '../../lib/imprimer'
-import { numeroAffiche, useOrdreChapitres } from '../../lib/ordreChapitres'
+import { numeroAffiche, numeroDuSite, useOrdreChapitres, useOrdreDuSite } from '../../lib/ordreChapitres'
 
 /**
  * Formulaire de fin de chapitre ("fiche de référence") : toutes les formules nécessaires pour
@@ -10,7 +10,9 @@ import { numeroAffiche, useOrdreChapitres } from '../../lib/ordreChapitres'
  */
 export function Formulaire({ formulaire, chapter }: { formulaire: ChapterContent['formulaire']; chapter: ChapterContent }) {
   const { ordre } = useOrdreChapitres()
+  const site = useOrdreDuSite()
   if (!formulaire) return null
+  const numeroEcran = numeroDuSite(chapter, site.ordre)
   const numeroImprime = numeroAffiche(chapter, ordre)
   const total = formulaire.groups.reduce((n, g) => n + g.formulas.length, 0)
 
@@ -21,9 +23,7 @@ export function Formulaire({ formulaire, chapter }: { formulaire: ChapterContent
         <div className="formulaire-entete">
           <h2>Formulaire — {chapter.title}</h2>
           <p className="formulaire-meta">
-            <span className="ecran-seul">
-              {chapter.level} · chapitre {chapter.chapterNumber}
-            </span>
+            <span className="ecran-seul">{numeroEcran === null ? chapter.level : `${chapter.level} · chapitre ${numeroEcran}`}</span>
             <span className="impression-seule">{numeroImprime === null ? chapter.level : `${chapter.level} · chapitre ${numeroImprime}`}</span>
             <br />
             {total} formule{total > 1 ? 's' : ''}

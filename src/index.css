@@ -2982,6 +2982,14 @@ body:has(.accueil) { background: var(--paper); }
   display: inline-flex; align-items: center; justify-content: center; font: 600 14px/1 var(--sans); color: var(--ink-soft);
 }
 .termine .chapitre-pastille { background: var(--good); border-color: var(--good); color: var(--surface); }
+/* « Ne pas numéroter » (ordre du professeur, 11/12/2026) : pastille sans numéro, un point au centre. */
+.chapitre-pastille.sans-numero::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* Filet anti-saut (« Mon ordre des chapitres » de la classe gardé sur l'appareil, posé par le script en ligne
+   d'`index.html`, retiré au premier rendu de React) : la page pré-rendue est dans l'ordre du site, on ne montre pas ses
+   numéros le temps que React les remplace. */
+html[data-ordre-attente] .chapter-head .ecran-seul,
+html[data-ordre-attente] .formulaire-meta .ecran-seul,
+html[data-ordre-attente] .cote-titre .eyebrow { visibility: hidden; }
 .courant:not(.termine) .chapitre-pastille { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .chapitre-corps { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 /* « Chapitre n » + état : lus aux lecteurs d'écran sur téléphone (la pastille porte le numéro). */

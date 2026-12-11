@@ -697,7 +697,8 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   `/#chapitres`), M'entraîner (`/entrainer?niveau=&chapitre=`), Préparer mon interro (`/suivi/plan`). Ligne « Pas
   encore de classe ? Entre le code donné par ton professeur » (→ `/classe`) sans code gardé. La liste des chapitres
   de l'année reste dessous (`id="chapitres-<niveau>"`, `/#chapitres` y fait défiler) : le pré-rendu garde les liens
-  de TOUS les chapitres et le script en ligne d'`index.html` est inchangé (même logique qu'`anneeDeDepart`). Le
+  de TOUS les chapitres et le script en ligne d'`index.html` est inchangé (même logique qu'`anneeDeDepart`) — depuis le
+  11/12/2026, dans l'ordre du professeur pour l'année de la classe (section « L'ordre des chapitres du professeur sur le site »). Le
   bandeau sombre « Reprendre » (`.accueil-reprendre`) n'est plus rendu (son CSS d'`index.css` est laissé en place).
 - **Barre du bas** (`components/eleve/BarreEleve.tsx`, `HoteBarreEleve` monté UNE fois dans `App.tsx`) : téléphone
   (< 760 px) seulement — Accueil, Cours (le chapitre affiché, sinon le dernier ouvert de l'année, sinon
@@ -787,6 +788,20 @@ suppression ». Côté élève, rien n'est envoyé ; seule requête : la relectu
   date, points, exercices, nom remplacés, coches gardées) ; interro absente (et ni passée ni au-delà des 3 interros
   publiées) → « Cette interro a été retirée par ton professeur », « Garder mon plan » (le plan n'est plus lié) / « Effacer mon
   plan ». Classes `.plan-avis` (`suivi.css`).
+
+## L'ordre des chapitres du professeur sur le site (décision du 11/12/2026, 0022)
+
+L'élève qui a entré le code de sa classe voit les chapitres de l'ANNÉE DE SA CLASSE dans l'ordre de son professeur,
+numérotés 1, 2, 3… selon lui (titres seuls si le professeur a coché « Ne pas numéroter mes documents ») : accueil (liste,
+pastilles, « Chapitre n », note « Dans l'ordre de ton professeur, avec ses numéros. »), page de chapitre à l'écran (surtitre,
+colonne d'une étape, formulaire), recherche de l'en-tête, M'entraîner (« 1. Titre »), Ma progression (onglets), plan de
+révision (liste, « Ch. n, point k »), assistant élève (ordre). Les autres années et le visiteur sans code : ordre et numéros
+du site, AUCUNE note. Le professeur connecté voit le sien (prioritaire). Imprimé : inchangé (niveau seul côté élève).
+L'ordre arrive avec la page de classe (`lire_page_classe`, clé `ordre`) et reste SUR L'APPAREIL : clé `classe:ordre` =
+`{ code, niveau, chapitres, numeroter }`, valable seulement pour le code gardé (`classe:code`), relue sans réseau, retirée si
+la page arrive sans ordre et par « Quitter cette classe ». Rien ne quitte l'appareil. Anti-saut : script en ligne
+d'`index.html` (`data-ordre-attente`), voir `comptes.md`, « Votre ordre + vos numéros sur le site (0022) » (règle, schéma,
+repli sans 0022, vérifications).
 
 ## « Point » au lieu d'« étape » partout côté élève (décision du 28/11/2026)
 

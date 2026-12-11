@@ -85,6 +85,18 @@
           }
           if (a) document.documentElement.setAttribute('data-annee-accueil', a)
         } catch (e) {}
+        // « Mon ordre des chapitres » de la classe (code gardé, src/lib/pageClasse.ts::lireOrdreClasseGarde) : la page
+        // pré-rendue est dans l'ordre du site ; ses numéros et la liste de cette année restent cachés jusqu'au premier
+        // rendu de React (App.tsx retire l'attribut ; filet de 4 s si le JS ne démarre pas).
+        try {
+          var c = localStorage.getItem('classe:code')
+          var o = JSON.parse(localStorage.getItem('classe:ordre') || 'null')
+          if (c && o && o.code === c && typeof o.niveau === 'string' && /^[a-z0-9][a-z0-9-]{0,19}$/.test(o.niveau)) {
+            var h = document.documentElement
+            h.setAttribute('data-ordre-attente', o.niveau)
+            setTimeout(function () { h.removeAttribute('data-ordre-attente') }, 4000)
+          }
+        } catch (e) {}
       })()
     </script>
     <!-- Confort de lecture (panneau « Aa ») : réglages de l'élève posés sur <html> AVANT l'affichage

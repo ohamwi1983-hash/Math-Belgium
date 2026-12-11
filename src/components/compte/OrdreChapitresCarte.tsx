@@ -132,7 +132,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
       definirEtatOrdreChapitres({ etat: 'active', ordre: vide ? null : ordre })
       setEnregistre({ brouillon, numeroter })
       setLecture({ etat: 'prete', ligneExiste: true })
-      setMessage('Enregistré. Vos documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre.')
+      setMessage('Enregistré. Le site, vos documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre ; la page de vos classes sera republiée avec lui à la prochaine ouverture de Mes classes.')
     } catch (e) {
       setErreur(messageErreur(e))
     } finally {
@@ -174,7 +174,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
       </div>
       <div className="profil-carte-corps">
         <p className="profil-intro">
-          Rangez les chapitres dans l'ordre où vous les donnez. Vos feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>votre</strong> numéro. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
+          Rangez les chapitres dans l'ordre où vous les donnez. Vos feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>votre</strong> numéro. Le site aussi : quand vous êtes connecté, et pour vos élèves qui ont entré le code de leur classe (pour l'année de cette classe), les chapitres apparaissent dans votre ordre, avec vos numéros. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
         </p>
 
         {lecture.etat === 'chargement' && <p className="compte-vide">Chargement…</p>}
@@ -269,7 +269,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
               <input type="checkbox" checked={!numeroter} disabled={desactive} onChange={(e) => (setNumeroter(!e.target.checked), setMessage(null))} />
               <span>
                 Ne pas numéroter mes documents
-                <span className="ordre-case-aide">Titre seul sur les documents des élèves, même avec votre ordre (Mes classes et Mes documents gardent vos numéros).</span>
+                <span className="ordre-case-aide">Titre seul sur les documents des élèves et sur le site (pour vous et pour vos élèves qui ont le code de la classe), même avec votre ordre (Mes classes et Mes documents gardent vos numéros).</span>
               </span>
             </label>
 

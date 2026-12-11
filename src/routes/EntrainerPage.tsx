@@ -12,6 +12,7 @@ import { avecDepuis, exerciceDeLEtat, idExercice, useRamenerExercice } from '../
 import { estChapitreFonctionnel } from '../lib/chapitresFonctionnels'
 import { LIBELLE_ETAT_GENERATEUR, etatGenerateur, trierParEtat, type EtatGenerateur } from '../lib/guideEleve'
 import { IconeEleve } from '../components/eleve/IconesEleve'
+import { chapitresDuSite, numeroDuSite, ordreDuSite, ordreRegle, useOrdreDuSite } from '../lib/ordreChapitres'
 import '../components/eleve/guideEleve.css'
 
 /** Feuille « Rapide » : ≈ 10 min, 4 exercices (maquette « entrainer » du 27/11/2026). */
@@ -57,7 +58,8 @@ function chapitreDeDepart(params: URLSearchParams): ChapterContent {
   const annee = (niveau && LEVELS.some((l) => l.slug === niveau) ? niveau : null) ?? anneeDeDepart() ?? LEVELS[0].slug
   const d = lireDernieresEtapes()[annee]
   const dernier = d ? findChapter(annee, d.chapitre) : undefined
-  return dernier ?? LEVELS.find((l) => l.slug === annee)?.chapters[0] ?? LEVELS[0].chapters[0]
+  // Premier chapitre de l'année dans l'ordre qui s'applique (professeur connecté, classe de l'élève, sinon le site).
+  return dernier ?? chapitresDuSite(annee, ordreDuSite().ordre)[0] ?? LEVELS[0].chapters[0]
 }
 
 /**
@@ -81,6 +83,7 @@ export function EntrainerPage() {
   })
   useRamenerExercice()
   const [essais, setEssais] = useState(lireEssais)
+  const { ordre } = useOrdreDuSite()
 
   // Essais faits dans un autre onglet (ou au retour d'un générateur) : relus.
   useEffect(() => {
@@ -142,11 +145,16 @@ export function EntrainerPage() {
           >
             {LEVELS.map((l) => (
               <optgroup key={l.slug} label={l.label}>
-                {l.chapters.map((c) => (
-                  <option key={c.slug} value={`${l.slug}/${c.slug}`}>
-                    {c.title}
-                  </option>
-                ))}
+                {/* « Mon ordre des chapitres » (11/12/2026) : année rangée par le professeur connecté ou celui de la classe →
+                    son ordre et ses numéros ; sinon l'ordre du site, titres seuls (comme avant). */}
+                {chapitresDuSite(l.slug, ordre).map((c) => {
+                  const n = ordreRegle(l.slug, ordre) ? numeroDuSite(c, ordre) : null
+                  return (
+                    <option key={c.slug} value={`${l.slug}/${c.slug}`}>
+                      {n === null ? c.title : `${n}. ${c.title}`}
+                    </option>
+                  )
+                })}
               </optgroup>
             ))}
           </select>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { ResultatRecherche, Segment } from '../lib/rechercheIndex'
 import { anneeDeDepart } from '../lib/anneeAccueil'
+import { useOrdreDuSite } from '../lib/ordreChapitres'
 
 type ModuleRecherche = typeof import('../lib/rechercheIndex')
 
@@ -45,12 +46,13 @@ export function RechercheSite() {
   const [ouvert, setOuvert] = useState(false) // champ déplié (téléphone)
   const [listeVisible, setListeVisible] = useState(false)
   const [actif, setActif] = useState(-1)
+  const { ordre: ordreSite } = useOrdreDuSite()
 
   const charger = useCallback(() => {
     if (!module) void chargerModule().then(setModule)
   }, [module])
 
-  const { resultats, total } = module && requete.trim() ? module.chercher(requete, anneeDeDepart()) : { resultats: [] as ResultatRecherche[], total: 0 }
+  const { resultats, total } = module && requete.trim() ? module.chercher(requete, anneeDeDepart(), ordreSite) : { resultats: [] as ResultatRecherche[], total: 0 }
   const assezLong = requete.trim().length >= 2
   const montrer = listeVisible && assezLong && module !== null
 

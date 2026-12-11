@@ -120,12 +120,23 @@ export interface SeancePubliee {
   etapes: EtapePubliee[]
 }
 
-/** Ce que le carnet publie (`pages_classe.contenu`, clés imposées par 0010). */
+/** « Mon ordre des chapitres » du professeur pour l'année de la classe (0022, décision du 11/12/2026) : l'élève qui a
+ * le code voit les chapitres de CETTE année dans cet ordre, numérotés 1, 2, 3… (titres seuls si `numeroter` est faux).
+ * Ce n'est pas une donnée d'élève : des identifiants de chapitres du site. */
+export interface OrdrePublie {
+  niveau: string
+  chapitres: string[]
+  numeroter: boolean
+}
+
+/** Ce que le carnet publie (`pages_classe.contenu`, clés imposées par 0010 ; `ordre` depuis 0022). */
 export interface ContenuPageClasse {
   v: 1
   interros: InterroPubliee[]
   devoirs: DevoirPublie[]
   seances: SeancePubliee[]
+  /** Absente : ordre du site (aucun rangement de cette année, ou 0022 pas collée). */
+  ordre?: OrdrePublie
 }
 
 /** Interrupteurs de ce qui est publié (colonnes de `pages_classe`). */
@@ -151,6 +162,8 @@ export interface PageEleve {
   /** Le professeur reçoit les « pas encore compris » de cette classe (0014 : `recevoir_pas_compris`) : le bouton
    * « Prévenir sans mon nom » n'apparaît chez l'élève que dans ce cas. Faux sans 0014. */
   pasCompris: boolean
+  /** Ordre des chapitres du professeur pour l'année de la classe (0022) ; `null` : ordre du site. */
+  ordre: OrdrePublie | null
 }
 
 export type ReponsePageClasse =
@@ -215,6 +228,21 @@ function lireChapitres(v: unknown): ChapitrePublie[] | undefined {
     const connaitre = Array.isArray(o.connaitre) ? o.connaitre.filter((c): c is string => typeof c === 'string' && ID.test(c)).slice(0, 4) : null
     return [{ niveau: slugOuVide(o.niveau), chapitre: slugOuVide(o.chapitre), titre: texte(o.titre, 200), points, connaitre }]
   })
+}
+
+const MOTIF_NIVEAU_ORDRE = /^[a-z0-9][a-z0-9-]{0,19}$/
+const MOTIF_SLUG_ORDRE = /^[a-z0-9][a-z0-9-]{0,79}$/
+
+/** Lecture TOLÉRANTE de l'ordre publié (même règle que `ordre_page_classe_valide` de 0022) : tout écart → `null`
+ * (ordre du site), jamais une erreur. Un chapitre inconnu du site est ignoré plus tard, à l'affichage. */
+export function lireOrdrePublie(v: unknown): OrdrePublie | null {
+  const o = objet(v)
+  if (!o || typeof o.niveau !== 'string' || !MOTIF_NIVEAU_ORDRE.test(o.niveau) || !Array.isArray(o.chapitres)) return null
+  const liste = o.chapitres
+  if (liste.length === 0 || liste.length > 40) return null
+  const chapitres = liste.filter((x): x is string => typeof x === 'string' && MOTIF_SLUG_ORDRE.test(x))
+  if (chapitres.length !== liste.length || new Set(chapitres).size !== chapitres.length) return null
+  return { niveau: o.niveau, chapitres, numeroter: o.numeroter !== false }
 }
 
 function slugOuVide(v: unknown): string {
@@ -341,6 +369,7 @@ export function lireReponsePageClasse(brut: unknown): ReponsePageClasse | null {
       devoirs: 'devoirs' in o ? lireDevoirs(o.devoirs) : null,
       seances: 'seances' in o ? lireSeances(o.seances) : null,
       pasCompris: o.pas_compris === true,
+      ordre: lireOrdrePublie(o.ordre),
     },
   }
 }
@@ -462,6 +491,48 @@ export function texteMiseAJour(iso: string | null, maintenant: Date): string {
 export const CLE_CODE_CLASSE = 'classe:code'
 export const CLE_DERNIERE_PAGE = 'classe:derniere'
 export const CLE_DEVOIRS_FAITS = 'classe:devoirs-faits'
+/** Ordre des chapitres reçu avec la page (0022, 11/12/2026) : `{ code, niveau, chapitres, numeroter }`, à part de la
+ * dernière version pour que le site (accueil, M'entraîner, Ma progression…) et le script en ligne d'`index.html` le lisent
+ * sans relire toute la page. Absente : ordre du site. Ne vaut que pour le code gardé (`classe:code`). */
+export const CLE_ORDRE_CLASSE = 'classe:ordre'
+/** Émis (même onglet) quand l'ordre gardé change ; les autres onglets le voient par l'événement `storage`. */
+export const EVENEMENT_ORDRE_CLASSE = 'classe:ordre-modifie'
+
+function signalerOrdreClasse(): void {
+  try {
+    window.dispatchEvent(new Event(EVENEMENT_ORDRE_CLASSE))
+  } catch {
+    /* hors navigateur */
+  }
+}
+
+/** Ordre des chapitres de la classe dont le code est gardé sur l'appareil (`null` : pas de code, ordre du site, ou ordre
+ * gardé pour un autre code). Lecture tolérante. */
+export function lireOrdreClasseGarde(): OrdrePublie | null {
+  try {
+    const code = lireCodeGarde()
+    if (!code) return null
+    const brut = JSON.parse(localStorage.getItem(CLE_ORDRE_CLASSE) ?? 'null') as { code?: unknown } | null
+    if (!brut || brut.code !== code) return null
+    return lireOrdrePublie(brut)
+  } catch {
+    return null
+  }
+}
+
+/** Garde (ou oublie, `null`) l'ordre reçu avec la page de la classe `code`. */
+export function garderOrdreClasse(code: string, ordre: OrdrePublie | null): void {
+  try {
+    const avant = localStorage.getItem(CLE_ORDRE_CLASSE)
+    const apres = ordre ? JSON.stringify({ code, niveau: ordre.niveau, chapitres: ordre.chapitres, numeroter: ordre.numeroter }) : null
+    if (avant === apres) return
+    if (apres) localStorage.setItem(CLE_ORDRE_CLASSE, apres)
+    else localStorage.removeItem(CLE_ORDRE_CLASSE)
+  } catch {
+    return
+  }
+  signalerOrdreClasse()
+}
 
 export interface PageGardee {
   code: string
@@ -521,12 +592,14 @@ export function garderPage(code: string, recue: PageEleve, recueLe: Date): PageE
     ...(page.devoirs ? { devoirs: page.devoirs } : {}),
     ...(page.seances ? { seances: page.seances } : {}),
     ...(page.pasCompris ? { pas_compris: true } : {}),
+    ...(page.ordre ? { ordre: page.ordre } : {}),
   }
   try {
     localStorage.setItem(CLE_DERNIERE_PAGE, JSON.stringify({ code, recueLe: recueLe.toISOString(), page: brute }))
   } catch {
     /* sans stockage : pas de version hors ligne */
   }
+  garderOrdreClasse(code, page.ordre)
   return page
 }
 
@@ -536,7 +609,9 @@ export function oublierClasse(): void {
     localStorage.removeItem(CLE_CODE_CLASSE)
     localStorage.removeItem(CLE_DERNIERE_PAGE)
     localStorage.removeItem(CLE_DEVOIRS_FAITS)
+    localStorage.removeItem(CLE_ORDRE_CLASSE)
   } catch {
     /* rien à faire */
   }
+  signalerOrdreClasse()
 }

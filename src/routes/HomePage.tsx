@@ -9,6 +9,7 @@ import { ATTRIBUT_ANNEE, anneeDeDepart, ecrireAnneeChoisie } from '../lib/anneeA
 import { CarteMaClasse, LigneCodeClasse, PortesAccueil } from '../components/eleve/AccueilEleve'
 import { VisiteAccueil } from '../components/eleve/VisiteAccueil'
 import { lireCodeGarde } from '../lib/pageClasse'
+import { chapitresDuSite, numeroDuSite, ordreRegle, useOrdreDuSite, type OrdreDuSite } from '../lib/ordreChapitres'
 
 /** Teinte par niveau — réutilise les jetons déjà dédiés au codage couleur des diagrammes
  * (`--accent`/`--sky`/`--good`/`--plan`, voir `index.css`), jamais une couleur inventée pour l'occasion.
@@ -31,6 +32,9 @@ const REGLES_ANNEES = [
   ...LEVELS.map((l) => `html:not([${ATTRIBUT_ANNEE}="${l.slug}"]) [data-annee-bloc="${l.slug}"]{display:none}`),
   // Avant le chargement du JS (attribut posé par `index.html`) : l'onglet de l'année déjà marqué.
   ...LEVELS.map((l) => `html[${ATTRIBUT_ANNEE}="${l.slug}"] .onglet-annee[data-niveau="${l.slug}"]{background:var(--ink);color:var(--surface)}`),
+  // Ordre de la classe gardé sur l'appareil (`data-ordre-attente`, posé par `index.html`, retiré au premier rendu de
+  // React) : la liste pré-rendue de cette année, dans l'ordre du site, n'est pas montrée le temps que React la range.
+  ...LEVELS.map((l) => `html[data-ordre-attente="${l.slug}"] [data-annee-bloc="${l.slug}"] .accueil-chapitres[data-ordre="site"]{visibility:hidden}`),
 ].join('\n')
 
 interface EtatChapitre {
@@ -95,47 +99,65 @@ const Coche = () => (
   </svg>
 )
 
-function ListeChapitres({ level, etats }: { level: LevelEntry; etats: EtatChapitre[] }) {
+function ListeChapitres({ level, etats, site }: { level: LevelEntry; etats: EtatChapitre[]; site: OrdreDuSite }) {
+  // « Mon ordre des chapitres » (11/12/2026) : ordre et numéros du professeur connecté, ou de la classe de l'élève
+  // (code gardé) pour l'année rangée ; sinon ceux du site. `data-ordre` sert au filet anti-saut d'`index.html`.
+  const ranges = chapitresDuSite(level.slug, site.ordre, etats.map((e) => e.chapter))
+  const tries = ranges.map((c) => etats.find((e) => e.chapter.slug === c.slug)!)
   return (
-    <ul className="accueil-chapitres">
-      {etats.map(({ chapter, total, lues, termine, commence, courant }) => (
-        <li key={chapter.slug}>
-          <Link className={`accueil-chapitre${courant ? ' courant' : ''}${termine ? ' termine' : ''}`} to={`/${level.slug}/${chapter.slug}`}>
-            <span className="chapitre-pastille" aria-hidden="true">
-              {termine ? <Coche /> : chapter.chapterNumber}
-            </span>
-            <span className="chapitre-corps">
-              <span className="chapitre-tete">
-                <span className="chapitre-num">Chapitre {chapter.chapterNumber}</span>
-                {(termine || commence) && <span className={`chapitre-pill${termine ? ' termine' : ''}`}>{termine ? 'terminé' : 'en cours'}</span>}
+    <ul className="accueil-chapitres" data-ordre={ordreRegle(level.slug, site.ordre) ? 'perso' : 'site'}>
+      {tries.map(({ chapter, total, lues, termine, commence, courant }) => {
+        const numero = numeroDuSite(chapter, site.ordre)
+        return (
+          <li key={chapter.slug}>
+            <Link className={`accueil-chapitre${courant ? ' courant' : ''}${termine ? ' termine' : ''}`} to={`/${level.slug}/${chapter.slug}`}>
+              <span className={`chapitre-pastille${numero === null && !termine ? ' sans-numero' : ''}`} aria-hidden="true">
+                {termine ? <Coche /> : numero ?? ''}
               </span>
-              <span className="chapitre-titre">{chapter.title}</span>
-              <span className="chapitre-etat">
-                {commence && <Barre valeur={lues} total={total} ton={courant && !termine ? 'courant' : undefined} />}
-                <span className="chapitre-compte">
-                  {termine ? (
-                    <>
-                      <span className="compte-telephone">chapitre terminé</span>
-                      <span className="compte-ordi">
-                        {total} / {total} points
-                      </span>
-                    </>
-                  ) : commence ? (
-                    `${lues} / ${total} points`
-                  ) : (
-                    pluriel(total, 'point')
-                  )}
+              <span className="chapitre-corps">
+                <span className="chapitre-tete">
+                  {numero !== null && <span className="chapitre-num">Chapitre {numero}</span>}
+                  {(termine || commence) && <span className={`chapitre-pill${termine ? ' termine' : ''}`}>{termine ? 'terminé' : 'en cours'}</span>}
+                </span>
+                <span className="chapitre-titre">{chapter.title}</span>
+                <span className="chapitre-etat">
+                  {commence && <Barre valeur={lues} total={total} ton={courant && !termine ? 'courant' : undefined} />}
+                  <span className="chapitre-compte">
+                    {termine ? (
+                      <>
+                        <span className="compte-telephone">chapitre terminé</span>
+                        <span className="compte-ordi">
+                          {total} / {total} points
+                        </span>
+                      </>
+                    ) : commence ? (
+                      `${lues} / ${total} points`
+                    ) : (
+                      pluriel(total, 'point')
+                    )}
+                  </span>
                 </span>
               </span>
-            </span>
-            <span className="accueil-chevron" aria-hidden="true">
-              ›
-            </span>
-          </Link>
-        </li>
-      ))}
+              <span className="accueil-chevron" aria-hidden="true">
+                ›
+              </span>
+            </Link>
+          </li>
+        )
+      })}
     </ul>
   )
+}
+
+/** Note sous le titre de la liste : rien dans l'ordre du site ; sinon d'où vient l'ordre. */
+function NoteOrdre({ niveau, site }: { niveau: string; site: OrdreDuSite }) {
+  if (!ordreRegle(niveau, site.ordre)) return null
+  const sansNumero = !site.ordre!.numeroter
+  const texte =
+    site.source === 'professeur'
+      ? `Dans votre ordre des chapitres${sansNumero ? ', sans numéros' : ', avec vos numéros'} (réglage « Mon ordre des chapitres » de votre compte).`
+      : `Dans l'ordre de ton professeur${sansNumero ? '' : ', avec ses numéros'}.`
+  return <p className="accueil-ordre-note">{texte}</p>
 }
 
 /**
@@ -169,6 +191,8 @@ export function HomePage() {
   const { chapitres, reprises } = useMemo(lireProgression, [])
   // Code de classe gardé sur l'appareil (page `/classe`) : carte « Ma classe » ; sinon la ligne « Entre le code ».
   const [codeClasse] = useState(lireCodeGarde)
+  // Ordre qui s'applique au site (professeur connecté, sinon classe de l'élève, sinon celui du site).
+  const site = useOrdreDuSite()
   const { hash } = useLocation()
 
   // `/#chapitres` (« Cours » de la barre du bas sans chapitre en cours) : la liste des chapitres de l'année.
@@ -280,9 +304,8 @@ export function HomePage() {
               <h2 className="accueil-liste-titre" id={`chapitres-${l.slug}`}>
                 {l.chapters.length === 1 ? `Le chapitre de ${l.label}` : `Les ${pluriel(l.chapters.length, 'chapitre')} de ${l.label}`}
               </h2>
-              {/* Numéros du site = simple repère (décision du 25/11/2026) : le professeur peut suivre un autre ordre. */}
-              <p className="accueil-ordre-note">Numérotés dans l'ordre du site : ton professeur peut les voir dans un autre ordre.</p>
-              {l.chapters.length === 0 ? <p className="empty-note">Aucun chapitre publié pour l'instant.</p> : <ListeChapitres level={l} etats={chapitres[l.slug]} />}
+              <NoteOrdre niveau={l.slug} site={site} />
+              {l.chapters.length === 0 ? <p className="empty-note">Aucun chapitre publié pour l'instant.</p> : <ListeChapitres level={l} etats={chapitres[l.slug]} site={site} />}
             </div>
           )
         })}
