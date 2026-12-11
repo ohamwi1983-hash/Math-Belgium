@@ -4,6 +4,11 @@ import type { ExercicePhiHorsExtremum } from "./core5e/phiHorsExtremum";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercicePhiHorsExtremum } from "./generateurs5e/phiHorsExtremum";
 import type { IdVariantePhi } from "./generateurs5e/phiHorsExtremum";
 import { DEFINITION_PHI_HORS_EXTREMUM_ECRAN } from "./ui5e/definitionPhiHorsExtremum";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilPhiHorsExtremum } from "./generateurs5e/phiHorsExtremum/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout ») ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen54", profilPhiHorsExtremum);
 
 /**
  * `5gen54` — « Choisir φ quand le départ n'est pas un extremum » (5e ch. 2, § 8, processus 2
@@ -17,6 +22,7 @@ const CONFIG: ConfigAppEcrans<ExercicePhiHorsExtremum, string> = {
   definition: DEFINITION_PHI_HORS_EXTREMUM_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExercicePhiHorsExtremum,
+  casParticulier: CAS,
   genererVariante: (id) => construireAvecVarianteId(id as IdVariantePhi),
 };
 
