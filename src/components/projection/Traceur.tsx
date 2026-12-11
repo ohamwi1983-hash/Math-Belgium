@@ -14,6 +14,7 @@ import { useVersionAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
 import { courbeModifiee, PARAMETRE_DEFAUT, parametresDe, prendrePassages, valeursCourbe } from '../../lib/projection/traceurEnrichi'
+import { conteneurScene } from './FenetreTraceur'
 import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTangente } from './TraceurEnrichi'
 import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, lireModification, sorteDe, T_A_DEFAUT, T_DE_DEFAUT, texteCourbe } from '../../lib/projection/equations'
 import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
@@ -120,14 +121,18 @@ export function EtiquettesCourbes({ courbes, page, instant = 0, elements }: { co
   )
 }
 
-/** Hauteur offerte au traceur : sous la petite barre de l'écran blanc, jusqu'à la réserve du bas (`--bas-outils`). */
+/** Hauteur offerte au traceur : sous la petite barre de l'écran blanc, jusqu'à la réserve du bas (`--bas-outils`) ; le panneau
+ * est dans sa fenêtre (`FenetreTraceur.tsx`) : la barre de titre compte aussi. */
 function hauteurTraceur(el: HTMLElement): number {
-  const boite = el.parentElement
+  const fenetre = el.closest<HTMLElement>('.fenetre-traceur')
+  const cadre = fenetre ?? el
+  const boite = cadre.parentElement
   const parent = boite?.offsetParent as HTMLElement | null
   if (!boite || !parent) return 0
   const reserve = parseFloat(getComputedStyle(boite).getPropertyValue('--bas-outils')) || 0
   let autres = 0
-  for (const enfant of Array.from(boite.children)) if (enfant !== el) autres += (enfant as HTMLElement).offsetHeight + 6
+  for (const enfant of Array.from(boite.children)) if (enfant !== cadre) autres += (enfant as HTMLElement).offsetHeight + 6
+  if (fenetre) for (const enfant of Array.from(fenetre.children)) if (enfant !== el) autres += (enfant as HTMLElement).offsetHeight
   return parent.clientHeight - boite.offsetTop - reserve - autres
 }
 
@@ -139,7 +144,7 @@ function hauteurTraceur(el: HTMLElement): number {
 function useLargeurScene(ref: React.RefObject<HTMLElement | null>): number {
   const [largeur, setLargeur] = useState(0)
   useLayoutEffect(() => {
-    const parent = ref.current?.parentElement?.offsetParent as HTMLElement | null | undefined
+    const parent = conteneurScene(ref.current)
     if (!parent) return
     // La scène visible (cadre de la diapo) peut être plus étroite que le conteneur positionné (fenêtre plus large que 16/9).
     const cadre = parent.querySelector<HTMLElement>('.projection-scene--principale .projection-scene-cadre') ?? parent.querySelector<HTMLElement>('.projection-scene-cadre')

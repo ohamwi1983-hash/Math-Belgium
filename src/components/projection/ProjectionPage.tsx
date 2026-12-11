@@ -16,6 +16,7 @@ import { Annotations, FondBlancTableau } from './Tableau'
 import { BarreOutils, basculerCompas, basculerFluo, basculerStylo, basculerTexte, BoutonsInstruments, BoutonTexte, COULEURS_FLUO, COULEURS_STYLO, DUREES_MINUTEUR, formatDuree, useResteMinuteur } from './BarreOutils'
 import { useMagasinInstruments } from './instruments'
 import { OutilsBlanc, OutilsDessin } from './Pastilles'
+import { BoutonTacheTraceur, traceurReduitDe } from './FenetreTraceur'
 import type { OutilsLocaux } from './BarreOutils'
 import { GardeProfesseur } from './GardeProfesseur'
 import { Pictogramme } from './Pictogrammes'
@@ -245,7 +246,8 @@ function usePresDuBas(actif: boolean): boolean {
 
 /** Raccourcis clavier — UNIQUEMENT pendant la projection (écouteur posé par cette page). Une touche
  * frappée dans un champ, un curseur ou un bouton d'atelier (Shadow DOM compris) lui revient ; sur un
- * bouton (palette, calculatrice), seules les lettres restent des raccourcis (elles n'y font rien d'autre). */
+ * bouton (palette, calculatrice), seules les lettres restent des raccourcis (elles n'y font rien d'autre). Bouton du
+ * traceur réduit dans la barre du bas (11/12/2026) : Entrée / Espace le rouvrent (pas « diapo suivante »). */
 function useClavier(actions: Record<string, (() => void) | undefined>) {
   const ref = useRef(actions)
   ref.current = actions
@@ -253,7 +255,7 @@ function useClavier(actions: Record<string, (() => void) | undefined>) {
     const surTouche = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const chemin = e.composedPath() as HTMLElement[]
-      const dansChamp = chemin.some((n) => n instanceof HTMLElement && (n.matches?.('input, textarea, select, [contenteditable="true"]') || (n.matches?.('button, a[href]') && e.key !== 'Escape' && !/^[a-z.]$/i.test(e.key) && !n.classList.contains('projection-outil'))))
+      const dansChamp = chemin.some((n) => n instanceof HTMLElement && (n.matches?.('input, textarea, select, [contenteditable="true"]') || (n.matches?.('button, a[href]') && e.key !== 'Escape' && !/^[a-z.]$/i.test(e.key) && (!n.classList.contains('projection-outil') || n.classList.contains('tache-traceur')))))
       const dansAtelier = chemin.some((n) => n instanceof HTMLElement && n.classList?.contains('diapo-atelier'))
       if (dansChamp || (dansAtelier && e.key !== 'Escape' && e.key !== 'PageDown' && e.key !== 'PageUp')) return
       const a = ref.current
@@ -312,7 +314,7 @@ function useInactivite(gele: boolean): [boolean, () => void] {
     window.clearTimeout(t.current)
     const masquer = () => {
       // Champ de la barre en cours de saisie (traceur f(x)) : la barre reste.
-      if (document.activeElement?.closest('.projection-barre, .projection-palettes, .projection-blanc-outils, .projection-nuancier') && document.activeElement.matches('input:not([type="range"], [type="checkbox"]), textarea')) {
+      if (document.activeElement?.closest('.projection-barre, .projection-palettes, .projection-blanc-outils, .traceur-bande, .projection-nuancier') && document.activeElement.matches('input:not([type="range"], [type="checkbox"]), textarea')) {
         t.current = window.setTimeout(masquer, 3000)
         return
       }
@@ -446,8 +448,15 @@ const OUTILS_DEPART: OutilsLocaux = {
   menuFond: false,
 }
 
+/** Bouton du traceur réduit (maquette B du 11/12/2026) : dans la barre d'outils du bas ; vue du professeur en deux écrans, qui
+ * n'a pas de barre du bas : dans sa barre d'outils « Au tableau ». */
+function tacheTraceur(projection: Projection, outils: OutilsLocaux, setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void) {
+  const fond = traceurReduitDe(projection, outils)
+  return fond ? <BoutonTacheTraceur espace={fond === 'espace'} setOutils={setOutils} /> : undefined
+}
+
 /** Palettes repliées dès qu'on écrit sur la diapo (colonne du dessin, nuancier, traceur, menu du fond). Le traceur RÉDUIT
- * (curseurs seuls, dans un coin) reste : on écrit à côté en gardant les curseurs sous la main. */
+ * (bouton de la barre du bas, bande des curseurs) reste : on écrit en gardant les curseurs sous la main. */
 const replierPalettes = (o: OutilsLocaux): OutilsLocaux => {
   const traceur = !!o.traceurReduit && o.traceur
   return o.palette || o.nuancier || o.traceur !== traceur || o.menuFond || o.menuGabarit ? { ...o, palette: false, nuancier: false, traceur, menuFond: false, menuGabarit: false } : o
@@ -702,6 +711,7 @@ function VueDiapos({
         }
         boutonCopier={<BoutonCopier projection={projection} outils={outils} setOutils={setOutils} />}
         pagesEcrites={pagesEcrites}
+        tache={tacheTraceur(projection, outils, setOutils)}
       />
       <ParticipationProjetee part={part} masquer={rec.enCours && rec.mode === 'region'} />
       {tiroirPoints && role !== 'diapos' && (
@@ -955,6 +965,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
               <BoutonTexte outils={outils} setOutils={setOutils} />
               <BoutonsInstruments outils={outils} setOutils={setOutils} magasin={magasin} />
               <BoutonCopier projection={projection} outils={outils} setOutils={setOutils} />
+              {tacheTraceur(projection, outils, setOutils)}
             </span>
           </div>
           {/* Même principe qu'à l'écran de la classe : pastille + colonne à gauche, petite barre de l'écran blanc en haut à

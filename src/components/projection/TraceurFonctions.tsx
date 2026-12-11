@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { conteneurScene } from './FenetreTraceur'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { clePageBlanche } from '../../lib/projection/annotations'
@@ -92,7 +93,7 @@ function useGauche() {
   const ref = useRef<HTMLDivElement>(null)
   const gauche = (): number | undefined => {
     const pal = ref.current?.closest<HTMLElement>('.projection-palette--traceur')
-    const parent = pal?.parentElement?.offsetParent as HTMLElement | null | undefined
+    const parent = conteneurScene(pal)
     const cadre = parent?.querySelector<HTMLElement>('.projection-scene--principale .projection-scene-cadre') ?? parent?.querySelector<HTMLElement>('.projection-scene-cadre')
     if (!pal || !cadre) return undefined
     const [p, c] = [pal.getBoundingClientRect(), cadre.getBoundingClientRect()]

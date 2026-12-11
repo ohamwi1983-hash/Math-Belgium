@@ -5,7 +5,9 @@
  * souris, zoom (deux doigts, molette, − / +), points glissés sur leur arête. Géométrie PURE : `lib/projection/espace.ts`.
  * Chargé avec la projection seulement (jamais dans le paquet principal).
  * 08/12/2026 : relations F = G (`surfacesImplicites.ts`, maillage allégé pendant un geste), modifier un objet tapé (crayon,
- * « Modifier », Entrée / Échap, comme le traceur 2D), panneau réduit (`PaletteEspaceReduite` : objets et œil, curseurs).
+ * « Modifier », Entrée / Échap, comme le traceur 2D), panneau réduit (objets et œil, curseurs).
+ * 11/12/2026 (maquette B) : le panneau est dans une fenêtre (`FenetreTraceur.tsx`) ; réduit, bouton « 3D » dans la barre du bas
+ * et bande `BandeEspace` (objets et œil, curseurs) collée au-dessus d'elle.
  */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MathInline } from '../Math'
@@ -55,13 +57,14 @@ import type { Cadre, CibleEdition, Espace, InfoScene, ModeVue, ObjetEspace, Plan
 import { arreterTour, VITESSE_TOUR, vueAuTemps } from '../../lib/projection/vueEspace'
 import { OngletDeuxDroites, OngletOmbre, OngletPatron, OngletTroisPlans, CurseursLot3Reduits } from './OutilsEspace3D'
 import { regleValide } from '../../lib/projection/solidesEspace'
+import { patronValide, SORTES_PATRON, soleilValide } from '../../lib/projection/outilsEspace'
+import { BandeTraceur, conteneurScene } from './FenetreTraceur'
 import { couleurTeinte, DEGRADES, DOMAINE_DEFAUT, latexSurface, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
 import type { SurfaceEspace } from '../../lib/projection/surfaces'
 import { DOMAINE_RELATION, DOMAINE_Z_RELATION, MAILLAGE_RELATION, MAILLAGE_RELATION_LEGER } from '../../lib/projection/surfacesImplicites'
 import type { ModeAngle } from '../../lib/projection/calculatrice'
 import { ColonneSurfacesHtml, ColonneSurfacesSvg, OngletSurfaces } from './SurfacesEspace'
 import { LigneParametre, useTicAnimation } from './TraceurEnrichi'
-import { PictoBlanc } from './PictosEcranBlanc'
 import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
@@ -659,9 +662,6 @@ export function VuesEspace({ projection, page, visible = true }: { projection: P
 
 type Onglet = 'objets' | 'solides' | 'positions' | 'surfaces'
 let dernierOnglet: Onglet = 'objets'
-/** Focus à donner (clavier) : au panneau réduit après « Réduire », à « Réduire » après « Agrandir ». */
-let focusReduit3D = false
-let focusReduire3D = false
 type ChampEdition = { edition: Edition | null; finirEdition: () => void }
 type Crayon = (o: ObjetEspace) => () => void
 
@@ -912,6 +912,8 @@ function LigneObjet({ o, r, annotations, cle, oeil, editer, enModification }: { 
 export function PaletteEspace({ id, projection, annotations, page, outils, setOutils }: { id?: string; projection: Projection; annotations: MagasinAnnotations; page: PageBlanche; outils: OutilsLocaux; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
   useVersionAnnotations(annotations)
   void outils
+  // « Réduire » / « Fermer » : barre de titre de la fenêtre (`FenetreTraceur.tsx`).
+  void setOutils
   const cle = clePageBlanche(page.id)
   const espace = espaceDe(annotations.liste(cle))
   // Onglet gardé quand on replie / rouvre le panneau (LOCAL à la fenêtre).
@@ -956,21 +958,13 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
   const ref = useRef<HTMLDivElement>(null)
   const [largeur, setLargeur] = useState<number | null>(null)
   useLayoutEffect(() => {
-    const scene = ref.current?.parentElement?.offsetParent as HTMLElement | null
+    const scene = conteneurScene(ref.current)
     if (!scene) return
     const mesurer = () => setLargeur(Math.round(Math.min(530, scene.clientWidth * 0.55)))
     mesurer()
     const ro = new ResizeObserver(mesurer)
     ro.observe(scene)
     return () => ro.disconnect()
-  }, [])
-  // Rouvert depuis le panneau réduit (« Agrandir ») au clavier : le focus revient sur « Réduire ».
-  const reduire = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (focusReduire3D) {
-      focusReduire3D = false
-      reduire.current?.focus()
-    }
   }, [])
   return (
     <div
@@ -997,21 +991,7 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
             </button>
           ))}
         </div>
-        {/* « Réduire » (08/12/2026, comme le traceur 2D) : une petite barre (objets et œil, curseurs) à la place du panneau. */}
-        <button
-          ref={reduire}
-          type="button"
-          className="espace-reduire"
-          aria-label="Réduire le panneau : objets et curseurs seuls"
-          title="Réduire le panneau : garder la liste des objets (œil) et les curseurs, la figure libre"
-          onClick={() => {
-            focusReduit3D = true
-            setOutils((o) => ({ ...o, traceurReduit: true }))
-          }}
-        >
-          <PictoBlanc nom="reduire" taille={16} />
-          Réduire
-        </button>
+        {/* « Réduire » : « — » dans la barre de titre de la fenêtre (maquette B du 11/12/2026, `FenetreTraceur.tsx`). */}
       </div>
       <div className="espace-contenu" role="tabpanel">
         {onglet === 'objets' && (
@@ -1375,14 +1355,14 @@ function OngletPositions({ annotations, cle, espace, crayon, enModif, quatrieme 
   )
 }
 
-// ---------- panneau RÉDUIT (08/12/2026, « comme le traceur 2D ») ----------
+// ---------- traceur 3D RÉDUIT : bande « objets et curseurs » (maquette B du 11/12/2026, `FenetreTraceur.tsx`) ----------
 
 /**
- * Panneau 3D réduit : à la place du grand panneau, une petite barre — « Agrandir », × (masquer : le bouton 3D la rouvre), la
- * liste des objets montrables (surfaces, plans, droites) avec leur œil, et les curseurs (paramètres, coupe k, x et y des points
- * posés sur une surface : ▶ / ⏸, animés comme dans le grand panneau). La figure reste libre ; reste quand on écrit.
+ * Bande du traceur 3D réduit, collée au-dessus de la barre du bas (ce qu'avait la petite barre réduite du 08/12/2026) : la liste
+ * des objets montrables (surfaces, plans, droites) avec leur œil, et les curseurs (ombre et patron, plan de section, paramètres,
+ * coupe k, x et y des points posés sur une surface : ▶ / ⏸, animés comme dans le grand panneau). Rien à montrer : pas de bande.
  */
-export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?: string; annotations: MagasinAnnotations; page: PageBlanche; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
+export function BandeEspace({ annotations, page, setOutils }: { annotations: MagasinAnnotations; page: PageBlanche; setOutils: (f: (o: OutilsLocaux) => OutilsLocaux) => void }) {
   useVersionAnnotations(annotations)
   const cle = clePageBlanche(page.id)
   const e = espaceDe(annotations.liste(cle)) ?? nouvelEspace('')
@@ -1402,88 +1382,65 @@ export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?
     if (avant) annotations.remplacer(cle, { ...avant, surfaces: f(surfacesDe(avant)) })
   }
   const surCe = (sid: string, f: (s: SurfaceEspace) => SurfaceEspace) => (l: SurfaceEspace[]) => l.map((s) => (s.id === sid ? f(s) : s))
-  const panneau = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!focusReduit3D) return
-    const raf = window.requestAnimationFrame(() => {
-      focusReduit3D = false
-      panneau.current?.querySelector<HTMLElement>('button, input')?.focus()
-    })
-    return () => window.cancelAnimationFrame(raf)
-  }, [])
-  const agrandir = () => {
-    focusReduire3D = true
-    setOutils((o) => ({ ...o, traceur: true, traceurReduit: false, menuFond: false, menuGabarit: false, palette: false, nuancier: false }))
-  }
   const avecCurseurs = surfaces.filter((s) => !s.cache && ((s.params && Object.keys(s.params).length > 0) || s.coupe || (s.points ?? []).length > 0))
   const nomPlan = (o: ObjetEspace) => `${o.sorte === 'plan' ? 'le plan' : 'la droite'} ${o.nom.replace(/^pi/, 'π')}`
+  const lot3 = soleilValide(e.soleil) || (patronValide(e.patron) && !!e.solide && SORTES_PATRON.includes(e.solide.sorte))
+  if (surfaces.length + objets.length === 0 && !regle && !lot3) return null
   return (
-    <div ref={panneau} id={id} className="traceur-reduit espace-reduit projection-interactif" role="group" aria-label="Traceur 3D réduit : objets et curseurs" onClick={(ev) => ev.stopPropagation()}>
-      <div className="reduit-tete">
-        <button type="button" className="reduit-rouvrir" aria-label="Agrandir le panneau" title="Agrandir : le panneau complet du traceur 3D (saisie, onglets, réglages)" onClick={agrandir}>
-          <PictoBlanc nom="agrandir" taille={18} />
-          <span className="reduit-rouvrir-texte">Agrandir</span>
-        </button>
-        <button type="button" className="reduit-bouton" aria-label="Masquer le panneau réduit" title="Masquer (le bouton 3D le rouvre)" onClick={() => setOutils((o) => ({ ...o, traceur: false }))}>
-          <Pictogramme nom="fermer" taille={18} />
-        </button>
-      </div>
-      <div className="reduit-corps">
-        {surfaces.length + objets.length === 0 && !regle && !e.soleil && !e.patron && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
-        <CurseursLot3Reduits espace={e} direct={(f) => directEspace(annotations, cle, f)} />
-        {regle && (
-          <div className="reduit-courbe" style={{ ['--c' as string]: COULEURS_ESPACE.section }} role="group" aria-label="Curseurs du plan de section" data-courbe="section">
-            <span className="reduit-nom" aria-hidden="true">
-              <MathInline tex={'\\pi'} />
-            </span>
-            <div className="reduit-params">
-              {(['h', 'β', 'd'] as const).map((n) => (
-                <LigneParametre key={n} courbe={regle} n={n} className="reduit-param" suffixe=" (plan de section)" remplacer={remplacerRegle} />
-              ))}
-            </div>
-          </div>
-        )}
-        {surfaces.length + objets.length > 0 && (
-          <ul className="espace-reduit-liste" aria-label="Objets (œil : montrer ou cacher)">
-            {surfaces.map((s) => (
-              <li key={s.id} className={`espace-reduit-objet${s.cache ? ' espace-reduit-objet--cache' : ''}`} data-surface={s.nom}>
-                <span className="espace-surface-pastille" aria-hidden="true" style={{ background: `linear-gradient(90deg, ${DEGRADES[s.teinte].join(', ')})` }} />
-                <MathInline tex={latexSurface(s, angle)} />
-                <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!s.cache} aria-label={s.cache ? `Montrer la surface ${s.nom}` : `Cacher la surface ${s.nom}`} title={s.cache ? 'Montrer' : 'Cacher'} onClick={() => changer(surCe(s.id, (x) => ({ ...x, cache: !x.cache })))}>
-                  <Pictogramme nom={s.cache ? 'masquer' : 'oeil'} taille={18} />
-                </button>
-              </li>
+    <BandeTraceur etiquette="Objets et curseurs" label="Traceur 3D réduit : objets et curseurs" setOutils={setOutils}>
+      {surfaces.length + objets.length > 0 && (
+        <ul className="espace-reduit-liste" aria-label="Objets (œil : montrer ou cacher)">
+          {surfaces.map((s) => (
+            <li key={s.id} className={`espace-reduit-objet${s.cache ? ' espace-reduit-objet--cache' : ''}`} data-surface={s.nom}>
+              <span className="espace-surface-pastille" aria-hidden="true" style={{ background: `linear-gradient(90deg, ${DEGRADES[s.teinte].join(', ')})` }} />
+              <MathInline tex={latexSurface(s, angle)} />
+              <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!s.cache} aria-label={s.cache ? `Montrer la surface ${s.nom}` : `Cacher la surface ${s.nom}`} title={s.cache ? 'Montrer' : 'Cacher'} onClick={() => changer(surCe(s.id, (x) => ({ ...x, cache: !x.cache })))}>
+                <Pictogramme nom={s.cache ? 'masquer' : 'oeil'} taille={18} />
+              </button>
+            </li>
+          ))}
+          {objets.map((o) => (
+            <li key={o.id} className={`espace-reduit-objet${o.cache ? ' espace-reduit-objet--cache' : ''}`} data-nom={o.nom} style={{ ['--c' as string]: o.couleur }}>
+              <span className="traceur-pastille" aria-hidden="true" />
+              <MathInline tex={latexCourt(o)} />
+              <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!o.cache} aria-label={o.cache ? `Montrer ${nomPlan(o)}` : `Cacher ${nomPlan(o)}`} title={o.cache ? 'Montrer' : 'Cacher'} onClick={() => modifier(annotations, cle, (x) => ({ ...x, objets: x.objets.map((y) => (y.id === o.id ? { ...y, cache: !y.cache } : y)) }))}>
+                <Pictogramme nom={o.cache ? 'masquer' : 'oeil'} taille={18} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <CurseursLot3Reduits espace={e} direct={(f) => directEspace(annotations, cle, f)} />
+      {regle && (
+        <div className="reduit-courbe" style={{ ['--c' as string]: COULEURS_ESPACE.section }} role="group" aria-label="Curseurs du plan de section" data-courbe="section">
+          <span className="reduit-nom" aria-hidden="true">
+            <MathInline tex={'\\pi'} />
+          </span>
+          <div className="reduit-params">
+            {(['h', 'β', 'd'] as const).map((n) => (
+              <LigneParametre key={n} courbe={regle} n={n} className="reduit-param" suffixe=" (plan de section)" remplacer={remplacerRegle} />
             ))}
-            {objets.map((o) => (
-              <li key={o.id} className={`espace-reduit-objet${o.cache ? ' espace-reduit-objet--cache' : ''}`} data-nom={o.nom} style={{ ['--c' as string]: o.couleur }}>
-                <span className="traceur-pastille" aria-hidden="true" />
-                <MathInline tex={latexCourt(o)} />
-                <button type="button" className="traceur-retirer espace-oeil" aria-pressed={!o.cache} aria-label={o.cache ? `Montrer ${nomPlan(o)}` : `Cacher ${nomPlan(o)}`} title={o.cache ? 'Montrer' : 'Cacher'} onClick={() => modifier(annotations, cle, (x) => ({ ...x, objets: x.objets.map((y) => (y.id === o.id ? { ...y, cache: !y.cache } : y)) }))}>
-                  <Pictogramme nom={o.cache ? 'masquer' : 'oeil'} taille={18} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {avecCurseurs.map((s) => (
-          <div key={s.id} className="reduit-courbe" style={{ ['--c' as string]: couleurTeinte(s.teinte) }} role="group" aria-label={`Curseurs de ${s.nom}`} data-courbe={s.nom}>
-            <span className="reduit-nom" aria-hidden="true">
-              <MathInline tex={s.nom.replace(/^([A-Za-z])(\d+)$/, '$1_{$2}')} />
-            </span>
-            <div className="reduit-params">
-              {Object.keys(s.params ?? {}).map((n) => (
-                <LigneParametre key={n} courbe={s} n={n} className="reduit-param" suffixe={` (surface ${s.nom})`} remplacer={(x) => direct(surCe(s.id, () => x))} />
-              ))}
-              {s.coupe && <LigneParametre key={s.coupe.id} courbe={s.coupe} n="k" className="reduit-param" suffixe={` (coupe de ${s.nom} par ${s.coupe.axe} = k)`} remplacer={(cp) => direct(surCe(s.id, (x) => ({ ...x, coupe: cp })))} />}
-              {(s.points ?? []).flatMap((p) =>
-                (['x', 'y'] as const).map((n) => (
-                  <LigneParametre key={`${p.id}-${n}`} courbe={p} n={n} className="reduit-param" suffixe={` (point ${p.nom})`} remplacer={(q) => direct(surCe(s.id, (x) => ({ ...x, points: (x.points ?? []).map((w) => (w.id === q.id ? q : w)) })))} />
-                )),
-              )}
-            </div>
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      )}
+      {avecCurseurs.map((s) => (
+        <div key={s.id} className="reduit-courbe" style={{ ['--c' as string]: couleurTeinte(s.teinte) }} role="group" aria-label={`Curseurs de ${s.nom}`} data-courbe={s.nom}>
+          <span className="reduit-nom" aria-hidden="true">
+            <MathInline tex={s.nom.replace(/^([A-Za-z])(\d+)$/, '$1_{$2}')} />
+          </span>
+          <div className="reduit-params">
+            {Object.keys(s.params ?? {}).map((n) => (
+              <LigneParametre key={n} courbe={s} n={n} className="reduit-param" suffixe={` (surface ${s.nom})`} remplacer={(x) => direct(surCe(s.id, () => x))} />
+            ))}
+            {s.coupe && <LigneParametre key={s.coupe.id} courbe={s.coupe} n="k" className="reduit-param" suffixe={` (coupe de ${s.nom} par ${s.coupe.axe} = k)`} remplacer={(cp) => direct(surCe(s.id, (x) => ({ ...x, coupe: cp })))} />}
+            {(s.points ?? []).flatMap((p) =>
+              (['x', 'y'] as const).map((n) => (
+                <LigneParametre key={`${p.id}-${n}`} courbe={p} n={n} className="reduit-param" suffixe={` (point ${p.nom})`} remplacer={(q) => direct(surCe(s.id, (x) => ({ ...x, points: (x.points ?? []).map((w) => (w.id === q.id ? q : w)) })))} />
+              )),
+            )}
+          </div>
+        </div>
+      ))}
+    </BandeTraceur>
   )
 }

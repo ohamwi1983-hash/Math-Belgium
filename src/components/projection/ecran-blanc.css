@@ -436,9 +436,9 @@
 .traceur-choisir .math-inline { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- planche 3 de « projection 2 » : lieu avec trace, suites, tableau de valeurs ---------- */
-/* Sept onglets : deux rangées dans le panneau étroit (les trois nouveaux à la fin). */
+/* Neuf onglets (11/12/2026, plus de case « Réduire » : « — » dans la barre de titre de la fenêtre) : trois rangées de trois. */
 .traceur-onglets { flex-wrap: wrap; }
-.traceur-onglet { flex: 1 1 22%; }
+.traceur-onglet { flex: 1 1 30%; }
 .projection-palette--traceur.compacte .traceur-onglet { flex: none; }
 .projection-palette--traceur.compacte .onglet-lieu, .projection-palette--traceur.compacte .onglet-suite, .projection-palette--traceur.compacte .onglet-valeurs { width: 330px; }
 .lieu-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 15px var(--sans); color: #182430; }
@@ -530,45 +530,8 @@
 .copie-apercu { position: absolute; pointer-events: none; box-shadow: 0 0 0 1px rgb(24 36 48 / 0.12); }
 .copie-aide { white-space: normal; line-height: 1.25; max-width: calc(var(--cible) * 9); }
 .copie-message { white-space: normal; max-width: calc(var(--cible) * 9); line-height: 1.25; color: #8a3d12; }
-/* ---------- Retours du professeur du 02/12/2026 : traceur réduit (curseurs seuls), courbe modifiée ---------- */
-/* « Réduire » : 8e case de la grille des onglets (la liste des onglets garde son rôle, `display: contents`). */
+/* ---------- Retours du professeur du 02/12/2026 : courbe modifiée ---------- */
 .traceur-onglets-liste { display: contents; }
-.traceur-reduire {
-  flex: 1 1 22%; min-width: 0; min-height: 44px; padding: 0 3px; border: 1px dashed #8a97a1; border-radius: 999px; background: #fff; color: #182430;
-  font: 600 13px var(--sans); white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-}
-.traceur-reduire:hover { background: #eef2f5; border-style: solid; }
-.traceur-reduire:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
-.projection-palette--traceur.compacte .traceur-reduire { flex: none; padding: 0 2px; font-size: 12px; }
-/* Panneau réduit : posé dans un coin (style en ligne : right / left / top / bottom, hauteur maximale), toujours clair. */
-.projection-blanc-outils.traceur-reduit-hote { left: auto; top: auto; right: auto; bottom: auto; display: block; max-width: calc(100% - 16px); }
-.traceur-reduit {
-  color-scheme: light; box-sizing: border-box; width: 296px; max-width: 100%; max-height: inherit; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  display: flex; flex-direction: column; gap: 4px; padding: 4px 8px 6px; background: rgb(255 255 255 / 0.97); border: 1px solid #dfe7ec; border-radius: 12px;
-  box-shadow: 0 8px 22px rgb(0 0 0 / 0.16); color: #182430;
-}
-.traceur-reduit--seul { width: auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
-.reduit-tete { display: flex; align-items: center; gap: 2px; }
-.reduit-bouton {
-  width: 44px; height: 44px; flex: none; border: 0; border-radius: 999px; background: transparent; color: #51626f; display: inline-flex; align-items: center;
-  justify-content: center; cursor: pointer;
-}
-.reduit-bouton:hover { background: #eef2f5; color: #182430; }
-.reduit-rouvrir {
-  min-height: 44px; flex: 1 1 auto; min-width: 0; padding: 0 10px; border: 1px solid #ccd8e0; border-radius: 999px; background: #fff; color: #182430;
-  font: 600 13px var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap;
-}
-.reduit-rouvrir:hover { background: #eef2f5; }
-.reduit-rouvrir--seul { flex: none; min-height: 48px; padding: 0 16px; font-size: 15px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.16); }
-.reduit-rouvrir .math-inline { overflow: visible; white-space: nowrap; font-size: 17px; }
-.reduit-bouton:focus-visible, .reduit-rouvrir:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
-.reduit-courbe { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 4px; padding-top: 4px; border-top: 1px solid #e4eaee; }
-.reduit-nom { align-self: stretch; display: flex; align-items: center; justify-content: center; border-left: 4px solid var(--c); color: var(--c); font: 400 24px var(--serif); }
-.reduit-nom .math-inline { overflow: visible; white-space: nowrap; }
-.reduit-params { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.reduit-param .param-ligne { gap: 6px; }
-.reduit-param .param-valeur { min-width: 64px; padding: 0 6px; font-size: 14px; }
-.reduit-param .param-bornes { padding-left: 0; }
 .param-valeur--fixe { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; cursor: default; }
 /* Courbe modifiée : expression touchée = de retour dans la case ; puce entourée, bouton « Modifier », Échap / Annuler. */
 .traceur-editer { gap: 6px; }
@@ -594,25 +557,12 @@
 /* Écran bas (870 × 400) : la case de saisie reste À CÔTÉ des onglets (elle passait dessous, cachée par les onglets collés en
    haut), plus étroite si la scène l'est. */
 .projection-blanc-outils .projection-palette--traceur.compacte .traceur-bloc--saisie { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 250px); }
-/* Panneau réduit sur un écran bas (870 × 400) : boutons en colonne à droite, curseurs plus étroits — entier, sans défilement. */
-.reduit-corps { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.traceur-reduit--serre { flex-direction: row-reverse; align-items: flex-start; width: 286px; }
-.traceur-reduit--serre .reduit-tete { flex-direction: column; gap: 4px; padding-top: 2px; }
-.traceur-reduit--serre .reduit-corps { flex: 1 1 auto; }
-.traceur-reduit--serre .reduit-corps > .reduit-courbe:first-child { border-top: 0; padding-top: 0; }
-.traceur-reduit--serre .reduit-rouvrir { flex: none; width: 44px; padding: 0; }
-.traceur-reduit--serre .reduit-rouvrir-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.traceur-reduit--serre .reduit-param .param-valeur { min-width: 58px; padding: 0 4px; font-size: 13px; }
-.traceur-reduit--serre .reduit-nom { font-size: 21px; }
 /* … et la case garde une largeur lisible : « Tracer » / « Modifier » passent dessous si la place manque. */
 .projection-blanc-outils .projection-palette--traceur.compacte .traceur-ligne--saisie { flex-wrap: wrap; }
 .projection-blanc-outils .projection-palette--traceur.compacte .traceur-saisie { min-width: 72px; }
 
 /* ---------- Lot 1 du traceur 2D (11/12/2026) : sécante, dérivée, asymptotes, résolution, rectangles (`TraceurAnalyse.tsx`) ---------- */
-/* Huit onglets + « Réduire » : « Réduire » seul sur la dernière rangée (pleine largeur ; deux colonnes en disposition compacte). */
 .traceur-onglet { position: relative; }
-.traceur-onglets .traceur-reduire { flex-basis: 100%; }
-.projection-palette--traceur.compacte .traceur-onglets .traceur-reduire { grid-column: 1 / -1; }
 .pastille-point { position: absolute; top: 4px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #e6a400; box-shadow: 0 0 0 2px #fff; }
 .traceur-onglet[aria-selected='true'] .pastille-point { box-shadow: 0 0 0 2px #182430; }
 .aire-modes .aire-mode .pastille-nouveau { display: inline-block; margin: 2px 0 0 4px; padding: 0 5px; font-size: 10px; line-height: 15px; vertical-align: middle; }
@@ -667,9 +617,6 @@
 .gabarit-segments--cadre .gabarit-segments-ctl button { border-color: var(--teinte); box-shadow: inset 4px 0 0 var(--teinte); }
 .gabarit-segments--cadre .gabarit-segments-ctl button[aria-checked='true'] { background: var(--teinte); border-color: var(--teinte); box-shadow: none; }
 /* ---------- Lot 2 du traceur 2D (11/12/2026) : onglet « Stat » — nuage de points, lois normale et binomiale (`TraceurStat.tsx`) ---------- */
-/* Neuf onglets + « Réduire » : « Stat » et « Réduire » partagent la dernière rangée (deux colonnes en disposition compacte : côte à côte). */
-.traceur-onglets .traceur-reduire { flex: 3 1 60%; }
-.projection-palette--traceur.compacte .traceur-onglets .traceur-reduire { grid-column: auto; }
 .projection-palette--traceur.compacte .onglet-stat { width: 330px; }
 .projection-blanc-outils .projection-palette--traceur.compacte .onglet-stat { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
 .stat-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -712,8 +659,7 @@
 @media (max-width: 600px) {
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 300px; max-width: 100%; gap: 8px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) > .traceur-onglets { display: flex; flex-wrap: wrap; width: auto; position: sticky; top: -8px; z-index: 1; padding: 4px 0; background: #fff; }
-  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-onglet { flex: 1 1 22%; padding: 0 3px; font-size: 13px; }
-  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-onglet { flex: 1 1 30%; padding: 0 3px; font-size: 13px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) > .onglet-stat { width: auto; margin-bottom: 0; }
 }
 /* Lot 3 du 11/12/2026 : dernière droite « ∩ / ∪ » encore vide (éditeur), bouton « − / + » des nœuds de l'arbre. */
@@ -769,8 +715,7 @@
 @media (max-width: 600px) {
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 300px; max-width: 100%; gap: 8px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) > .traceur-onglets { display: flex; flex-wrap: wrap; width: auto; position: sticky; top: -8px; z-index: 1; padding: 4px 0; background: #fff; }
-  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-onglet { flex: 1 1 22%; padding: 0 3px; font-size: 13px; }
-  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-onglet { flex: 1 1 30%; padding: 0 3px; font-size: 13px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) > :not(.traceur-onglets) { width: auto; max-width: none; margin-bottom: 0; }
 }
 /* Ajouts au lot 3 (11/12/2026) : œil d'une courbe (cacher sans supprimer), courbe cachée grisée, message d'une fonction qui en appelle
@@ -791,3 +736,117 @@
 .traceur-courbe:has(> .traceur-appels-erreur) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; }
 .traceur-courbe:has(> .traceur-appels-erreur) > .traceur-appels-erreur { grid-column: 1 / -1; }
 .traceur-courbe:has(> .traceur-appels-erreur) .math-inline { overflow: visible; text-overflow: clip; }
+
+/* ---------- Traceur « comme une application » (maquette B du 11/12/2026, `FenetreTraceur.tsx`) ----------
+   Fenêtre : barre de titre foncée (pastille, titre, « — » réduire, « × » fermer), le panneau dessous. Réduite : cachée mais gardée
+   (même onglet, même saisie, même défilement), sortie du flux à sa taille d'avant ; bouton à trait orange dans la barre du bas ;
+   bande des curseurs collée au-dessus de la barre du bas, sur toute la largeur. Toujours claire (thème sombre du système compris),
+   cibles de 44 px. */
+.fenetre-traceur {
+  display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; max-width: 100%; box-sizing: border-box; overflow: hidden;
+  background: #fff; border: 2px solid #1b2733; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.22); color: #182430; color-scheme: light;
+}
+.fenetre-traceur.reduite {
+  position: absolute; left: 0; top: var(--fenetre-y, 0); width: var(--fenetre-l, auto); height: var(--fenetre-h, auto);
+  visibility: hidden; pointer-events: none;
+}
+.fenetre-titre {
+  flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 2px 4px 2px 10px; background: #1b2733; color: #fff;
+  user-select: none;
+}
+.fenetre-pastille {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 30px; padding: 0 6px; box-sizing: border-box;
+  border-radius: 7px; background: #fff; color: #1b2733; font: 400 17px var(--serif);
+}
+.fenetre-pastille .math-inline { overflow: visible; white-space: nowrap; }
+.fenetre-pastille--3d { font: 700 14px var(--sans); }
+.fenetre-nom { flex: 1 1 auto; min-width: 0; font: 600 16px var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fenetre-bouton {
+  flex: none; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #fff; display: inline-flex; align-items: center;
+  justify-content: center; cursor: pointer;
+}
+.fenetre-bouton:hover { background: rgb(255 255 255 / 0.16); }
+.fenetre-reduire { background: #b65c1f; }
+.fenetre-reduire:hover { background: #9a4c18; }
+.fenetre-bouton:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+/* Le panneau dans la fenêtre : plus de cadre à lui (celui de la fenêtre suffit). */
+.projection-blanc-outils .fenetre-traceur > .projection-palette { flex: 0 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+/* Disposition compacte : neuf onglets sur deux colonnes, le dernier seul sur sa rangée prend les deux (pas de trou). */
+.projection-palette--traceur.compacte .traceur-onglet:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Écran bas (870 × 400, téléphone en paysage) : barre de titre compacte. */
+@media (max-height: 560px) {
+  .fenetre-titre { min-height: 44px; padding: 0 2px 0 8px; gap: 6px; }
+  .fenetre-pastille { height: 26px; min-width: 34px; font-size: 15px; }
+  .fenetre-nom { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .fenetre-nom { font-size: 14px; }
+}
+
+/* Bouton du traceur réduit dans la barre du bas : foncé, trait orange dessous (ouvert mais réduit). */
+.projection-outil.tache-traceur { margin: 0 4px; padding: 0 12px; border-radius: 8px; background: #1b2733; color: #fff; font: 400 18px var(--serif); }
+.projection-outil.tache-traceur:hover { background: #2c3d4d; color: #fff; }
+.projection-outil.tache-traceur::after {
+  content: ''; position: absolute; left: 50%; bottom: -4px; width: 32px; height: 4px; margin-left: -16px; border-radius: 2px; background: #b65c1f;
+}
+.projection-outil.tache-traceur .math-inline { overflow: visible; white-space: nowrap; }
+.projection-outil.tache-traceur--3d { font: 700 15px var(--sans); }
+.prof-stylo .projection-outil.tache-traceur { color: #fff; margin-left: 8px; }
+/* Barre du bas masquée (inactivité) mais un de ses boutons a le focus (clavier) : elle reste visible. */
+.projection-barre.masquee:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Bande des curseurs : collée au-dessus de la barre du bas (56 px), descend avec elle quand elle se masque ; vue du professeur
+   (pas de barre du bas) : en bas de la diapo. UNE rangée : ce qui ne tient pas défile à l'horizontale (fondu sur le bord qui
+   cache une suite) — jamais par-dessus la barre du bas, jamais plus haute qu'une rangée (bornes ouvertes : le
+   temps de les régler). */
+.traceur-bande {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 8px; box-sizing: border-box;
+  min-height: 56px; padding: 4px 4px 4px 10px; background: #eef1f4; border-top: 2px solid #1b2733; color: #182430; color-scheme: light;
+  transition: transform 0.25s;
+}
+:has(> .projection-barre) > .traceur-bande { bottom: 56px; }
+:has(> .projection-barre.masquee:not(:focus-within)) > .traceur-bande { transform: translateY(56px); }
+@media (prefers-reduced-motion: reduce) { .traceur-bande { transition: none; } }
+.bande-etiquette {
+  flex: none; padding: 6px 10px; border-radius: 7px; background: #1b2733; color: #fff; font: 600 14px var(--sans); white-space: nowrap;
+}
+.bande-contenu {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; touch-action: pan-x;
+}
+.bande-contenu.cache-droite { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.bande-contenu.cache-gauche { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
+.bande-contenu.cache-gauche.cache-droite {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.bande-fermer {
+  flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #51626f; display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer;
+}
+.bande-fermer:hover { background: #dde3e8; color: #182430; }
+.bande-fermer:focus-visible { outline: 3px solid #b65c1f; outline-offset: -3px; }
+/* Une courbe : son nom dans sa couleur, puis ses curseurs ; un filet entre deux courbes. */
+.traceur-bande .reduit-courbe { flex: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 0 10px; }
+.traceur-bande .reduit-courbe:first-child { padding-left: 2px; }
+.traceur-bande .reduit-courbe + .reduit-courbe, .traceur-bande .espace-reduit-liste + .reduit-courbe { border-left: 2px solid #c3ccd4; }
+.reduit-nom { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; color: var(--c); font: 400 24px var(--serif); }
+.reduit-nom .math-inline { overflow: visible; white-space: nowrap; }
+.reduit-params { flex: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+.reduit-param { flex: none; display: flex; flex-direction: column; }
+.reduit-param .param-ligne { grid-template-columns: 44px 84px auto; gap: 4px; }
+.reduit-param .param-lire { background: transparent; }
+.reduit-param .param-lire:hover { background: #dde3e8; }
+.reduit-param .param-lire.actif { background: #182430; }
+.reduit-param .param-valeur { min-width: 60px; padding: 0 6px; font-size: 14px; background: #fff; }
+.reduit-param .param-bornes { padding-left: 0; flex-wrap: nowrap; }
+.traceur-bande .param-bornes .traceur-erreur { white-space: nowrap; }
+/* Téléphone et écran étroit : étiquette et curseurs plus courts. */
+@media (max-width: 600px) {
+  .traceur-bande { gap: 4px; padding-left: 6px; }
+  .bande-etiquette { padding: 4px 6px; font-size: 12px; }
+  .reduit-param .param-ligne { grid-template-columns: 44px 68px auto; }
+  .traceur-bande .reduit-courbe { padding: 0 6px; }
+}
+/* Ce qui est posé en bas (pastille du dessin, sa colonne, le nuancier, les palettes de la barre, vues 3D, barre du solide de
+   révolution, points de participation) passe au-dessus de la bande : `--bande-traceur` (sa hauteur, publiée sur le conteneur). */

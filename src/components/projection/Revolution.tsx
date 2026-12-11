@@ -204,20 +204,19 @@ export function CalqueRevolution({ projection, annotations, cle, blanche, outils
       const f = fond.current
       if (!f) return
       const racine: ParentNode = f.closest('.prof-scene-zone') ?? document
-      const p = racine.querySelector('.projection-palette--traceur')?.getBoundingClientRect()
+      // Fenêtre du traceur réduite (cachée dans la barre du bas) : elle ne compte pas.
+      const p = racine.querySelector('.fenetre-traceur:not(.reduite)')?.getBoundingClientRect()
       const b = racine.querySelector('.revolution-barre')?.getBoundingClientRect()
+      // Bande des curseurs du traceur réduit (collée au-dessus de la barre du bas) : le solide reste au-dessus.
+      const bande = racine.querySelector('.traceur-bande')?.getBoundingClientRect()
       // Petite barre qui s'étend jusque sous les boîtes (écran étroit) : les boîtes passent dessous.
       const t = racine.querySelector('.projection-blanc-barre')?.getBoundingClientRect()
       const boites = f.querySelector('.revolution-boites')?.getBoundingClientRect()
       const coin = t && t.height > 0 ? versDiapo(t.right, t.bottom) : null
-      // Curseurs seuls (panneau réduit) posés en haut à droite : les boîtes passent dessous.
-      const cr = racine.querySelector('.traceur-reduit-hote')?.getBoundingClientRect()
-      const coinReduit = cr && cr.height > 0 ? [versDiapo(cr.left, cr.top), versDiapo(cr.right, cr.bottom)] : null
-      const sousReduit = coinReduit && coinReduit[1][0] > L - 600 && coinReduit[0][1] < 200 ? Math.round(coinReduit[1][1] + 10) : 0
       const z = {
         gauche: p && p.width > 0 ? Math.round(versDiapo(p.right, p.top)[0]) : 0,
-        bas: b && b.height > 0 ? Math.round(versDiapo(b.left, b.top)[1]) : H,
-        haut: Math.max(coin && coin[0] > L - 600 ? Math.round(coin[1] + 10) : 0, sousReduit),
+        bas: Math.min(b && b.height > 0 ? Math.round(versDiapo(b.left, b.top)[1]) : H, bande && bande.height > 0 ? Math.round(versDiapo(bande.left, bande.top)[1]) : H),
+        haut: coin && coin[0] > L - 600 ? Math.round(coin[1] + 10) : 0,
         droite: boites && boites.width > 0 ? Math.round(versDiapo(boites.left, boites.top)[0] - 12) : DROITE_SOLIDE,
       }
       setZone((v) => (v && Math.abs(v.gauche - z.gauche) < 4 && Math.abs(v.bas - z.bas) < 4 && Math.abs(v.haut - z.haut) < 4 && Math.abs(v.droite - z.droite) < 4 ? v : z))

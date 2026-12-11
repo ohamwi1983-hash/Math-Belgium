@@ -16,8 +16,9 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { NomPictogramme } from './Pictogrammes'
 import { PaletteTraceur } from './Traceur'
-import { CurseursSeuls } from './TraceurEnrichi'
-import { PaletteEspace, PaletteEspaceReduite, VuesEspace } from './Traceur3D'
+import { BandeCurseurs } from './TraceurEnrichi'
+import { BandeEspace, PaletteEspace, VuesEspace } from './Traceur3D'
+import { FenetreTraceur, ouvrirTraceur } from './FenetreTraceur'
 import { BarreRevolution } from './Revolution'
 import { aireRevolution, VUE_REVOLUTION_DEPART, ZOOM_REVOLUTION } from '../../lib/projection/vueRevolution'
 import { vueEspaceDe, ZOOM_MAX, ZOOM_MIN } from '../../lib/projection/vueEspace'
@@ -462,9 +463,13 @@ export function OutilsBlanc({
       : espace
         ? projection.majEspace({ ...vue3d, zoom: Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue3d.zoom * f)) })
         : projection.majPage({ vue: zoomer(vueDe(page), f) })
-  // Traceur RÉDUIT (curseurs seuls) : posé à part dans un coin, il laisse la petite barre se masquer comme d'habitude.
-  const reduit = repere && outils.traceur && !!outils.traceurReduit
-  const ouvert = outils.menuFond || (espace && outils.traceur) || (repere && outils.traceur && !reduit) || !!outils.menuGabarit
+  // Traceur RÉDUIT dans la barre du bas (maquette B du 11/12/2026, `FenetreTraceur.tsx`) : la fenêtre reste montée mais cachée,
+  // la bande des curseurs est posée à part (collée au-dessus de la barre du bas) ; la petite barre se masque comme d'habitude.
+  const reduit = outils.traceur && !!outils.traceurReduit
+  const ouvert = outils.menuFond || ((espace || repere) && outils.traceur && !reduit) || !!outils.menuGabarit
+  // Bouton f(x) / 3D de la petite barre : ouvre la fenêtre, la rouvre si elle est réduite (jamais deux traceurs), la ferme si
+  // elle est ouverte.
+  const basculerTraceur = () => setOutils((o) => (o.traceur && !o.traceurReduit ? { ...o, traceur: false, menuFond: false, palette: false, nuancier: false, menuGabarit: false } : ouvrirTraceur(o)))
   return (
     <>
     <div className={`projection-blanc-outils${visible || ouvert ? '' : ' masquee'}`} onClick={(e) => e.stopPropagation()}>
@@ -502,12 +507,12 @@ export function OutilsBlanc({
           <>
             <button
               type="button"
-              className={`projection-outil blanc-3d${outils.traceur ? ' actif' : ''}`}
-              aria-expanded={outils.traceur}
+              className={`projection-outil blanc-3d${outils.traceur && !reduit ? ' actif' : ''}`}
+              aria-expanded={outils.traceur && !reduit}
               aria-controls={idTraceur}
               aria-label="Traceur 3D : objets, solides, positions"
-              title={outils.traceur ? (outils.traceurReduit ? 'Masquer le panneau réduit du traceur 3D' : 'Replier le traceur 3D') : outils.traceurReduit ? 'Traceur 3D (panneau réduit : objets et curseurs)' : 'Traceur 3D : points, vecteurs, droites, plans, solides et sections, positions relatives'}
-              onClick={() => setOutils((o) => ({ ...o, traceur: !o.traceur, menuFond: false, palette: false, nuancier: false, menuGabarit: false }))}
+              title={outils.traceur ? (reduit ? 'Rouvrir le traceur 3D (réduit dans la barre du bas)' : 'Fermer le traceur 3D') : 'Traceur 3D : points, vecteurs, droites, plans, solides et sections, positions relatives'}
+              onClick={basculerTraceur}
             >
               3D
             </button>
@@ -527,12 +532,12 @@ export function OutilsBlanc({
           <>
             <button
               type="button"
-              className={`projection-outil blanc-traceur${outils.traceur ? ' actif' : ''}`}
-              aria-expanded={outils.traceur}
+              className={`projection-outil blanc-traceur${outils.traceur && !reduit ? ' actif' : ''}`}
+              aria-expanded={outils.traceur && !reduit}
               aria-controls={idTraceur}
               aria-label="Traceur de fonctions"
-              title={outils.traceur ? (reduit ? 'Masquer les curseurs du traceur' : 'Replier le traceur de fonctions') : outils.traceurReduit ? 'Curseurs du traceur (panneau réduit)' : 'Tracer une fonction sur le repère (et la liste des courbes)'}
-              onClick={() => setOutils((o) => ({ ...o, traceur: !o.traceur, menuFond: false, palette: false, nuancier: false, menuGabarit: false }))}
+              title={outils.traceur ? (reduit ? 'Rouvrir le traceur (réduit dans la barre du bas)' : 'Replier le traceur de fonctions') : 'Tracer une fonction sur le repère (et la liste des courbes)'}
+              onClick={basculerTraceur}
             >
               <MathInline tex="f(x)" />
             </button>
@@ -596,7 +601,7 @@ export function OutilsBlanc({
                     }
                     // Repère choisi : le traceur se déplie (premier usage évident), replié dès qu'une courbe est tracée.
                     // Fond à carreaux : le menu reste ouvert pour la taille des carreaux.
-                    setOutils((o) => ({ ...o, menuFond: FONDS_CARREAUX.includes(f.valeur) ? o.menuFond : false, traceur: (f.valeur === 'repere' || f.valeur === 'espace') && page.fond !== f.valeur ? true : o.traceur }))
+                    setOutils((o) => ({ ...o, menuFond: FONDS_CARREAUX.includes(f.valeur) ? o.menuFond : false, ...((f.valeur === 'repere' || f.valeur === 'espace') && page.fond !== f.valeur ? { traceur: true, traceurReduit: false, bandeMasquee: false } : {}) }))
                   }}
                 >
                   <Pictogramme nom={PICTO_FOND[f.valeur]} />
@@ -631,16 +636,22 @@ export function OutilsBlanc({
         </div>
       )}
       {outils.menuGabarit && <MenuGabarit id={idGabarit} projection={projection} annotations={annotations} page={page} setOutils={setOutils} />}
-      {repere && outils.traceur && !reduit && (
-        <PaletteTraceur key={outils.ongletTraceur ?? 'courbes'} id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} replier={() => setOutils((o) => ({ ...o, traceur: false }))} setOutils={setOutils} />
+      {repere && outils.traceur && (
+        <FenetreTraceur id={idTraceur} reduit={reduit} setOutils={setOutils}>
+          <PaletteTraceur key={outils.ongletTraceur ?? 'courbes'} projection={projection} annotations={annotations} page={page} outils={outils} replier={() => setOutils((o) => ({ ...o, traceur: false }))} setOutils={setOutils} />
+        </FenetreTraceur>
       )}
-      {espace && outils.traceur && !outils.traceurReduit && <PaletteEspace id={idTraceur} projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
-      {/* Traceur 3D réduit (08/12/2026) : objets (œil) et curseurs dans une petite barre, à la place du panneau. */}
-      {espace && outils.traceur && !!outils.traceurReduit && <PaletteEspaceReduite id={idTraceur} annotations={annotations} page={page} setOutils={setOutils} />}
+      {espace && outils.traceur && (
+        <FenetreTraceur id={idTraceur} espace reduit={reduit} setOutils={setOutils}>
+          <PaletteEspace projection={projection} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />
+        </FenetreTraceur>
+      )}
     </div>
     {espace && <VuesEspace projection={projection} page={page} visible={visible || ouvert} />}
     {repere && !classe && page.revolution?.ouverte && <BarreRevolution projection={projection} annotations={annotations} page={page} visible={visible || ouvert} />}
-    {reduit && <CurseursSeuls id={idTraceur} annotations={annotations} page={page} outils={outils} setOutils={setOutils} />}
+    {/* Traceur réduit : bande des curseurs collée au-dessus de la barre du bas (son bouton est DANS la barre, `ProjectionPage`). */}
+    {reduit && !outils.bandeMasquee && repere && <BandeCurseurs annotations={annotations} page={page} setOutils={setOutils} />}
+    {reduit && !outils.bandeMasquee && espace && <BandeEspace annotations={annotations} page={page} setOutils={setOutils} />}
     </>
   )
 }

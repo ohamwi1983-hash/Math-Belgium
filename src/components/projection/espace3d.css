@@ -80,10 +80,10 @@
 .espace-carte-cache { color: #6b7a86; }
 
 /* Barre des vues : en bas au centre, au-dessus de la barre du bas (masquée avec elle). */
-.espace-vues-zone { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
+.espace-vues-zone { position: absolute; left: 0; right: 0; bottom: calc(84px + var(--bande-traceur, 0px)); z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
 .espace-vues-zone.masquee { opacity: 0; }
 .espace-vues-zone.masquee .espace-vues { pointer-events: none; }
-.prof-scene-zone .espace-vues-zone { bottom: 12px; }
+.prof-scene-zone .espace-vues-zone { bottom: calc(12px + var(--bande-traceur, 0px)); }
 .espace-vues {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: calc(100% - 16px); padding: 4px; background: rgb(255 255 255 / 0.96); border: 1px solid #dfe7ec;
   border-radius: 999px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.14); pointer-events: auto;
@@ -129,33 +129,21 @@
   .espace-onglet { flex: 1 0 auto; padding: 0 10px; font-size: 13px; }
 }
 
-/* Relations F = G, modifier, panneau réduit (08/12/2026, « comme le traceur 2D »). */
-/* « Réduire » : sous les onglets (la liste des onglets garde son rôle, `display: contents`). */
+/* Relations F = G, modifier (08/12/2026, « comme le traceur 2D »). « Réduire » : « — » de la fenêtre (11/12/2026). */
 .espace-onglets-liste { display: contents; }
-.espace-reduire {
-  min-height: 44px; margin-top: 4px; padding: 0 6px; border: 1px dashed #8a97a1; border-radius: 999px; background: #fff; color: #182430;
-  font: 600 13px var(--sans); white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-}
-.espace-reduire:hover { background: #eef2f5; border-style: solid; }
-.espace-reduire:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
 /* Modifier : l'expression d'une surface se touche (crayon), la ligne modifiée est entourée. */
 .projection-palette--espace .espace-editer { flex: 1 1 auto; min-width: 0; min-height: 44px; justify-content: flex-start; text-align: left; }
 .projection-palette--espace .espace-editer .math-inline { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.5; }
 .espace-point-tete.en-modification { box-shadow: 0 0 0 3px #1d52a8; border-radius: 6px; background: #fff; }
 .espace-edition { font-size: 13px; }
 .espace-non-disponible { font-size: 13px; }
-/* Panneau réduit : petite barre sous la petite barre de l'écran blanc, à gauche (là où était le panneau) ; défile seule. */
-.projection-blanc-outils > .espace-reduit { flex: 0 1 auto; min-height: 0; max-height: none; width: 300px; }
-.espace-reduit-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.espace-reduit-objet { display: flex; align-items: center; gap: 6px; min-height: 44px; padding-left: 4px; font-size: 16px; }
-.espace-reduit-objet .math-inline { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.4; }
-.espace-reduit-objet .traceur-pastille { flex: none; }
+/* Traceur 3D réduit (maquette B du 11/12/2026) : objets et œil dans la bande des curseurs, en ligne. */
+.espace-reduit-liste { flex: none; list-style: none; margin: 0; padding: 0 10px 0 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.espace-reduit-objet { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 2px 0 8px; border-radius: 999px; background: #fff; font-size: 16px; white-space: nowrap; }
+.espace-reduit-objet .math-inline { flex: 0 1 auto; min-width: 0; white-space: nowrap; line-height: 1.4; }
+.espace-reduit-objet .traceur-pastille, .espace-reduit-objet .espace-surface-pastille { flex: none; }
 .espace-reduit-objet--cache .math-inline { opacity: 0.45; }
-.espace-reduit .reduit-courbe { grid-template-columns: 34px minmax(0, 1fr); }
-.espace-reduit .reduit-nom { font-size: 20px; }
 @media (max-height: 460px) {
-  .espace-onglets .espace-reduire { flex: 0 0 auto; margin-top: 0; font-size: 12px; }
-  .projection-blanc-outils > .espace-reduit { width: 280px; }
   .espace-reduit-objet { font-size: 14px; }
 }
 

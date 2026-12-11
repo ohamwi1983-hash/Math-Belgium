@@ -478,7 +478,7 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .projection-compteur { font: 600 14px var(--mono); color: #182430; min-width: 64px; text-align: center; }
 /* Palettes au-dessus de la barre, centrées (maquette D1) : fond de l'écran blanc, dessin, minuteur. */
 .projection-palettes {
-  position: absolute; bottom: 64px; left: 12px; right: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+  position: absolute; bottom: calc(64px + var(--bande-traceur, 0px)); left: 12px; right: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
 }
 .projection-palette {
   user-select: none;
@@ -662,7 +662,7 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .projection-pastille, .projection-colonne, .projection-nuancier, .projection-blanc-barre, .projection-menu-fond, .eq-boutons { color-scheme: light; }
 .projection-pastille {
   --bas: 68px;
-  position: absolute; left: 12px; bottom: var(--bas); z-index: 6; height: 56px; padding: 0 12px 0 8px; display: inline-flex; align-items: center; gap: 8px;
+  position: absolute; left: 12px; bottom: calc(var(--bas) + var(--bande-traceur, 0px)); z-index: 6; height: 56px; padding: 0 12px 0 8px; display: inline-flex; align-items: center; gap: 8px;
   border: 1px solid #dfe7ec; border-radius: 999px; background: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.16); cursor: pointer;
 }
 .projection-pastille:hover { background: #f4f7f9; }
@@ -680,7 +680,7 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
   display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #fff;
 }
 .projection-colonne {
-  position: absolute; left: 12px; bottom: calc(var(--bas, 68px) + 64px); z-index: 6; width: max-content; max-height: calc(100% - var(--bas, 68px) - 72px);
+  position: absolute; left: 12px; bottom: calc(var(--bas, 68px) + 64px + var(--bande-traceur, 0px)); z-index: 6; width: max-content; max-height: calc(100% - var(--bas, 68px) - 72px - var(--bande-traceur, 0px));
   overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: 4px; padding: 6px 6px 8px; background: #fff; border: 1px solid #dfe7ec; border-radius: 12px;
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); user-select: none;
@@ -709,8 +709,8 @@ body:has(.projection) { background: #11171d; overflow: hidden; }
 .projection-colonne.compacte > .colonne-formes { grid-column: 1 / -1; grid-template-columns: repeat(6, 44px); justify-content: start; padding-top: 6px; border-top: 1px solid #e4eaee; }
 .colonne-nuancier:focus-visible, .nuancier-case:focus-visible, .menu-fond-choix:focus-visible, .eq-bouton:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
 .projection-nuancier {
-  position: absolute; left: 176px; bottom: calc(var(--bas, 68px) + 64px); z-index: 6; width: max-content; max-width: calc(100% - 184px);
-  max-height: calc(100% - var(--bas, 68px) - 72px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  position: absolute; left: 176px; bottom: calc(var(--bas, 68px) + 64px + var(--bande-traceur, 0px)); z-index: 6; width: max-content; max-width: calc(100% - 184px);
+  max-height: calc(100% - var(--bas, 68px) - 72px - var(--bande-traceur, 0px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: 8px; padding: 8px 10px 10px; background: #fff; border: 1px solid #dfe7ec; border-radius: 12px;
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); color: #182430; user-select: none;
 }
