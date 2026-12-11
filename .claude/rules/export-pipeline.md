@@ -114,7 +114,7 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   composition, solutions sur le cercle, principe multiplicatif, cadres du cours) : même chemin, rien de changé dans l'export
   (barres, polygone cumulé, second point du cercle et cadres colorés sont des formes SVG du gabarit ; nom dans le texte de
   remplacement PowerPoint). Lot 3 (11/12/2026 : arbre plus grand / replié, Venn en probabilités, droites superposées) : même
-  chemin, rien de changé (trois points des nœuds repliés, n / N, pointillés et « ∩ » / « ∪ » font partie du gabarit ; les
+  chemin, rien de changé (trois points des nœuds repliés, n / N et « ∩ » / « ∪ » font partie du gabarit ; les
   boutons « − / + » et « ✎ » sont des boutons de la sélection, jamais exportés).
 
 ## Impression des chapitres (bouton « Imprimer », Ctrl+P, fichier « Télécharger ce chapitre »)

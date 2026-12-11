@@ -1476,7 +1476,8 @@ export function changerResultatDroite(g: Gabarit, v: ReglagesGabarit['resultatDr
 /**
  * Droites superposées (lot 3 du 11/12/2026 ; 4e Inéquations, 5e) : 1 à 3 droites alignées sur la MÊME graduation, chacune avec
  * le nom de sa condition dans une case à gauche (« x > 2 », vide d'office, hachurée), ses blocs gardé / exclu et ses crochets
- * (mêmes couleurs que la droite d'avant) ; pointillés verticaux aux bornes tapées (pour lire l'alignement) ; en option une
+ * (mêmes couleurs que la droite d'avant) ; jamais de pointillés aux bornes (décision du professeur, 11/12/2026 : ils
+ * souffleraient la réponse) ; en option une
  * dernière droite « ∩ » ou « ∪ » VIDE d'office : la classe la remplit (intervalles tapés dans l'éditeur, ou au stylo) — rien
  * n'est calculé.
  */
@@ -1505,16 +1506,8 @@ function droites(g: Gabarit): Disposition {
   const h = rangs * RH + SEP + 8
   const ys = rangsDroites(g).map((x) => x.y)
   const Yde = (i: number) => ys[i]
-  const X = (v: number) => LAB + M + ((v - de) / pas) * U
   const formes: Forme[] = []
   const cases: CaseGabarit[] = []
-  // Pointillés verticaux aux bornes finies tapées des conditions (sur toute la hauteur) : sous le reste.
-  const guides = new Set<number>()
-  for (const c of conds) {
-    const { morceaux, erreur } = lireIntervalles(c.intervalles)
-    if (!erreur) for (const m of morceaux) for (const v of [m.a, m.b]) if (Number.isFinite(v) && v >= de && v <= a) guides.add(Math.round(v * 1e9) / 1e9)
-  }
-  for (const v of [...guides].sort((p, q) => p - q)) formes.push({ f: 'ligne', x1: X(v), y1: Yde(0) - 40, x2: X(v), y2: Yde(rangs - 1) + 40, ep: 1.8, pointille: true, couleur: '#8a97a1' })
   conds.forEach((c, i) => {
     const Y = Yde(i)
     traitsDroite(formes, { Y, X0: LAB + M, U, de, a, pas, n, xMin: LAB + 8, xFin: w, intervalles: c.intervalles, combinaison: c.combinaison })

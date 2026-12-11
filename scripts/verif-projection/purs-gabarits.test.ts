@@ -1173,8 +1173,8 @@ test('droites superposées : 1 à 3 droites sur la même graduation, nom de chaq
   // La classe donne la réponse : elle est dessinée comme une condition.
   const rempli = { ...g, resultat: [{ g: '1', d: '3', gOuvert: true, dOuvert: false }] }
   assert.ok(disposer(rempli).formes.filter((f) => f.f === 'rect' && Math.abs(f.y + f.h / 2 - yRes) < 1).length >= 2)
-  // Pointillés verticaux aux bornes tapées des conditions (−2, 3, 1, 4).
-  assert.equal(d.formes.filter((f) => f.f === 'ligne' && f.pointille).length, 4)
+  // Aucun pointillé vertical aux bornes (décision du professeur, 11/12/2026 : ils souffleraient la réponse).
+  assert.equal(d.formes.filter((f) => f.f === 'ligne' && f.pointille).length, 0)
   // Posé dans la page, échelle ≤ 1.
   assert.ok(g.k <= 1 && g.y >= 70 && g.y + d.h * g.k <= 656 && g.x >= 0 && g.x + d.w * g.k <= 1280)
   // Une droite + dernière droite ∪ : deux rangées.

@@ -891,7 +891,8 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   **Droites superposées** (`droites`, dès que `droitesNb` ≥ 2 ou `resultatDroite` ≠ « aucun » : `droitesSuperposees`) : 1 à 3
   droites sur la MÊME graduation (`rangsDroites`), case du nom de la condition à gauche (`cond-i`, vide, hachurée ; rangée
   « conditions » du petit clavier : < > ≤ ≥ = ≠ et ou ∩ ∪ ; `saisieVersLatex` lit aussi <=, >=, !=), blocs gardé / exclu et
-  crochets de la droite d'avant (`traitsDroite`), pointillés verticaux aux bornes TAPÉES des conditions ; droite 1 =
+  crochets de la droite d'avant (`traitsDroite`), JAMAIS de pointillés verticaux aux bornes (retirés le 11/12/2026 à la demande
+  du professeur : ils souffleraient la réponse) ; droite 1 =
   `intervalles` / `combinaison` d'avant, droites 2–3 = `autresDroites` (réunion, 2 intervalles au plus, intervalle proposé
   `DEFAUTS_DROITES`). Dernière droite « ∩ » ou « ∪ » (étiquette inerte `etq-op`) VIDE d'office : la classe la remplit (intervalles
   tapés dans son éditeur, ou au stylo) — rien n'est calculé ; la cacher puis la remettre garde ce qui y était tapé
@@ -905,7 +906,7 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   Vérifications : `purs-gabarits.test.ts` (57 tests : + empreinte d'avant `dc489e7a` (aussi sans les nouveaux réglages),
   réglages absents / abîmés, 3 × 3 et 4 niveaux (cases, identifiants, aucun recouvrement, lisibilité, dans la page), produit en
   option, replis (cases gardées, arbre qui regrandit, lecture tolérante), Venn n / N (vide tant qu'une zone manque, fraction /
-  décimal, trois ensembles), droites (graduations alignées, dernière droite vide puis remplie, pointillés, ajouter / retirer,
+  décimal, trois ensembles), droites (graduations alignées, dernière droite vide puis remplie, aucun pointillé aux bornes, ajouter / retirer,
   données abîmées, ≤ ≥ ≠)) et `verif-gabarits-lot3.mjs` (136 vérifications, dsf 2 : menu, réglages d'avant identiques (arbre
   3 × 2 876 × 660, Venn 560 × 390, droite 1 140 × 170 sans case), chaque amélioration posée et remplie au clavier, replier /
   déplier / « Tout déplier » / « Produits », Ctrl+Z, déplacer / réduire, « ✎ » et éditeur d'une droite, rechargement, export PDF

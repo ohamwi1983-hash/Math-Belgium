@@ -418,7 +418,7 @@ try {
   verifier((await o.tex('.gabarit--droite [data-case="cond-2"]')) === 'x\\ \\leq \\ 4' && (await o.tex('.gabarit--droite [data-case="cond-1"]')) === 'x\\ >\\ 1', `Droites : conditions au clavier (${await o.tex('.gabarit--droite [data-case="cond-2"]')})`)
   const rectsAvant = await o.compte('.gabarit--droite svg rect')
   verifier(rectsAvant === 7, `Droites : blocs gardé / exclu des trois conditions, aucun sur la dernière (${rectsAvant})`)
-  verifier((await o.compte('.gabarit--droite svg line[stroke-dasharray]')) === 4, 'Droites : pointillés verticaux aux bornes tapées (−2, 3, 1, 4)')
+  verifier((await o.compte('.gabarit--droite svg line[stroke-dasharray]')) === 0, 'Droites : aucun pointillé vertical aux bornes (ils souffleraient la réponse)')
   await capture(page, CAPTURES, '07-droites-apres-vides', SCENE)
   // La classe donne la réponse : ]1 ; 4] tapé dans la dernière droite.
   await page.locator('.objet-crayon[data-droite="resultat"]').click()
