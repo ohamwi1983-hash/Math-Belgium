@@ -492,6 +492,13 @@ ci-dessous) ; « + » quand plusieurs identifiants s'appliquent. Fréquences = p
   lignes identiques possibles dans une feuille de six ; 6gen28 C 27 → 9 ; 6gen129 astroïde 18 → 9 ; 6gen84 bornes
   30 → 15 ; 6gen25 moyenne_A_diviserProduit 72 → 24) ; part des verdicts déplacée par le filtrage des DONNÉES (6gen41
   E alignés / perpendiculaires / aucun 33-33-33 → 31-31-38 ; 6gen9 C-direct « aucune solution » 10 → 21 %).
+- **Mesures** (300 tirages par variante et par chemin, 36 générateurs) : 0 cas particulier sur 89 400 tirages « nouvel
+  exercice », 78 600 de feuille, 78 600 d'évaluation ; case cochée → dernière question particulière 125 fois sur 125, aucune
+  autre ; aucune variante « entièrement particulière » ; surcoût 1,19 essai en moyenne, au plus 1,7 ms en moyenne (6gen25).
+  Rejeu de 300 graines × variante contre la base : identique partout sauf les trois contraintes ci-dessus. Plans
+  enregistrés (feuille, évaluation 2 séries, avec et sans cas coché) rendus base / lot : 14 / 14 documents identiques sans
+  6gen36 / 6gen157 / 6gen158. Playwright (build de test) 6gen9, 6gen25, 6gen40, 6gen158 : 20 tirages neufs sans cas
+  particulier, `?code=` de cas particulier rouvert à l'identique sans filtre, 0 erreur console.
 
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
