@@ -159,7 +159,7 @@ test('aire entre x² et x (1/6) ; entre eˣ et 1 sur [0 ; 1] (e − 2) ; entre s
   if (s.ok) {
     assert.ok(s.texte.endsWith('= e − 2 ≈ 0,72'), s.texte)
     const { lignes } = latexEtiquetteRepere(s, false, true)
-    assert.equal(lignes.length, 3)
+    assert.equal(lignes.length, 4) // valeur, ∫ … = [F], = F(b) − F(a), = résultat (F(b) − F(a) long : résultat seul)
     assert.equal(latexEtiquetteRepere(s, false, false).lignes.length, 1)
   }
   const sc = resoudreAire({ ...a, courbe: 'cs', courbe2: 'cc', a: Math.PI / 4, b: (5 * Math.PI) / 4 }, [courbe('cs', 'f', 'sin(x)'), courbe('cc', 'g', 'cos(x)')], page)
