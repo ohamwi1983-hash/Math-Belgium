@@ -8,7 +8,7 @@ import { Paginateur } from '../../components/projection/Paginateur'
 import { FondBlancTableau } from '../../components/projection/Tableau'
 import { espaceDe, SceneEspaceSvg } from '../../components/projection/Traceur3D'
 import { vueEspaceDe } from './vueEspace'
-import { latexObjet, latexSolide, resoudre, scene, solideValide, texteNombre, valeursRegle } from './espace'
+import { latexObjet, latexSolide, notesLot3, resoudre, scene, solideValide, texteNombre, valeursRegle } from './espace'
 import type { Espace } from './espace'
 import { notesSurface, preparerSurfaces, surfacesDe } from './surfaces'
 import { EtiquettesCourbes } from '../../components/projection/Traceur'
@@ -614,6 +614,18 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
               pdf!.setFontSize(12 * k)
               pdf!.text(versLatin1(pourPdf(t)), 12 * k, (12 + n * 18) * k, { baseline: 'top', maxWidth: 1200 * k, renderingMode: 'invisible' })
             })
+        // Lot 3 des traceurs 3D (11/12/2026) : ombre, trois plans, deux droites, patron — en texte invisible, en bas à gauche
+        // (rien pour une page « Espace » sans ces outils).
+        if (blanche)
+          liste
+            .filter((x): x is Espace => x.genre === 'espace')
+            .flatMap((x) => notesLot3(x))
+            .forEach((t, n) => {
+              const k = PDF_L / LARGEUR
+              pdf!.setFont('helvetica', 'normal')
+              pdf!.setFontSize(12 * k)
+              pdf!.text(versLatin1(pourPdf(t)), 12 * k, (560 + n * 18) * k, { baseline: 'top', maxWidth: 1200 * k, renderingMode: 'invisible' })
+            })
         for (const x of liste) {
           if (x.genre !== 'texte' || !morceauxNatifs(x)) continue
           const texte = versLatin1(texteSimple(x))
@@ -749,6 +761,8 @@ function notesEspace(x: Espace, angle: PageBlanche['angle'] = 'rad'): string[] {
     l.push(`${x.solide?.sorte === 'coneDouble' ? 'Plan sécant' : 'Section par le plan'} ${quel}${sc.nature ? ` : ${sc.nature}` : ''}${sc.natureDetail ? ` (${sc.natureDetail})` : ''}${sc.messageSection ? ` : ${sc.messageSection}` : ''}`)
   }
   for (const sp of preparerSurfaces(surfacesDe(x), angle === 'deg' ? 'deg' : 'rad')) l.push(...notesSurface(sp, latexEnTexte))
+  // Lot 3 (11/12/2026) : ombre au soleil, trois plans, deux droites, patron.
+  l.push(...notesLot3(x))
   return l
 }
 
@@ -790,6 +804,10 @@ const pourPdf = (t: string) =>
     .replace(/≤/g, '<=')
     .replace(/≥/g, '>=')
     .replace(/′/g, "'")
+    // Lot 3 des traceurs 3D (11/12/2026) : ombre au soleil, trois plans.
+    .replace(/α/g, 'alpha')
+    .replace(/θ/g, 'theta')
+    .replace(/→/g, '->')
 
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]

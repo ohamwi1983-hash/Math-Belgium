@@ -49,8 +49,11 @@ import {
   vueEspaceDe,
   ZOOM_MAX,
   ZOOM_MIN,
+  lot3Anime,
 } from '../../lib/projection/espace'
-import type { Cadre, CibleEdition, Espace, ModeVue, ObjetEspace, PlanRegle, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import type { Cadre, CibleEdition, Espace, InfoScene, ModeVue, ObjetEspace, PlanRegle, Primitive, SorteSolide, VueEspace } from '../../lib/projection/espace'
+import { arreterTour, VITESSE_TOUR, vueAuTemps } from '../../lib/projection/vueEspace'
+import { OngletDeuxDroites, OngletOmbre, OngletPatron, OngletTroisPlans, CurseursLot3Reduits } from './OutilsEspace3D'
 import { regleValide } from '../../lib/projection/solidesEspace'
 import { couleurTeinte, DEGRADES, DOMAINE_DEFAUT, latexSurface, MAILLAGE, MAILLAGE_ANIME, nouveauParametre, partagerCadre, surfacesAnimees, surfacesDe, TEINTES } from '../../lib/projection/surfaces'
 import type { SurfaceEspace } from '../../lib/projection/surfaces'
@@ -86,6 +89,12 @@ function modifier(annotations: MagasinAnnotations, cle: string, f: (e: Espace) =
   annotations.remplacer(cle, apres)
 }
 
+/** Modification d'un cran de curseur (sans entrée d'annulation), comme les curseurs des surfaces et du plan réglé. */
+function directEspace(annotations: MagasinAnnotations, cle: string, f: (e: Espace) => Espace) {
+  const avant = espaceDe(annotations.liste(cle))
+  if (avant) annotations.remplacer(cle, f(avant))
+}
+
 // ---------- scène SVG (écran et export) ----------
 
 const CADRE_PLEIN: Cadre = CADRE_VUE
@@ -104,7 +113,7 @@ export function cadreVue(zone?: ZoneUtile): Cadre {
 /** Cadre de la FIGURE (vue simple) : avec des surfaces montrées, une colonne à droite garde encarts et légendes. Les poignées
  * utilisent le même cadre que le dessin. */
 export function cadreFigure(espace: Espace | null, bas?: ZoneUtile): Cadre {
-  const plein = placeNature(espace, cadreVue(bas))
+  const plein = placeInfos(espace, placeNature(espace, cadreVue(bas)))
   return espace && surfacesDe(espace).some((s) => !s.cache) ? partagerCadre(plein).figure : plein
 }
 
@@ -113,6 +122,38 @@ function placeNature(espace: Espace | null, c: Cadre): Cadre {
   if (espace?.solide?.sorte !== 'coneDouble' || !espace.nature || !espace.section) return c
   const y = Math.max(c.y, 100)
   return { ...c, y, h: Math.max(160, c.h - (y - c.y)) }
+}
+
+/** Lot 3 (11/12/2026) : boîtes d'information (ombre, trois plans, deux droites) en haut à droite ; la figure se cadre dessous. */
+function placeInfos(espace: Espace | null, c: Cadre): Cadre {
+  if (!espace || !(espace.soleil || espace.systeme || espace.deuxDroites)) return c
+  const y = Math.max(c.y, 96)
+  return { ...c, y, h: Math.max(160, c.h - (y - c.y)) }
+}
+
+/** Boîtes d'information du lot 3 (texte simple, nettes à l'export), l'une sous l'autre, sous la boîte de nature. */
+function BoitesInfos({ infos, haut }: { infos: InfoScene[]; haut: number }) {
+  let y = haut
+  return (
+    <>
+      {infos.map((b) => {
+        const larg = Math.min(820, 36 + Math.max(...b.lignes.map((l, i) => l.length * (i === 0 ? 11.2 : 9.6))))
+        const h = 16 + b.lignes.length * 27
+        const g = (
+          <g key={b.role} className="espace-info" data-role={b.role}>
+            <rect x={L - larg - 20} y={y} width={larg} height={h} rx={10} fill="#ffffff" fillOpacity={0.94} stroke={b.couleur} strokeWidth={2} />
+            {b.lignes.map((l, i) => (
+              <text key={i} x={L - 20 - larg / 2} y={y + 28 + i * 27} textAnchor="middle" className={i === 0 ? 'espace-info-titre' : 'espace-info-detail'} data-ligne={i}>
+                {l}
+              </text>
+            ))}
+          </g>
+        )
+        y += h + 8
+        return g
+      })}
+    </>
+  )
 }
 
 /** Instant d'une animation de surface (≈ 30 images par seconde) ; 0 sans animation. */
@@ -243,6 +284,13 @@ function Primitives({ prims }: { prims: Primitive[] }) {
               <>
                 π<tspan fontSize={p.taille * 0.62} dy={p.taille * 0.22} fontStyle="normal">{p.texte.slice(1)}</tspan>
               </>
+            ) : /^[A-Za-z]_\d+$/.test(p.texte) ? (
+              <>
+                {p.texte[0]}
+                <tspan fontSize={p.taille * 0.62} dy={p.taille * 0.22} fontStyle="normal">
+                  {p.texte.slice(2)}
+                </tspan>
+              </>
             ) : (
               p.texte
             )}
@@ -254,8 +302,10 @@ function Primitives({ prims }: { prims: Primitive[] }) {
 }
 
 /** Scène d'une page « Espace » : la vue choisie, ou les quatre vues dans quatre cadres. Même composant à l'export. */
-export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche; bas?: ZoneUtile; instant?: number; allege?: boolean }) {
+export function SceneEspaceSvg({ espace, vue: vueDonnee, page, bas, instant, allege }: { espace: Espace | null; vue: VueEspace; page?: PageBlanche; bas?: ZoneUtile; instant?: number; allege?: boolean }) {
   const e = espace ?? nouvelEspace('vide')
+  // Tour automatique (lot 3) : l'angle au même instant sur les deux écrans (donnée « début + vitesse »).
+  const vue = vueDonnee.tour ? vueAuTemps(vueDonnee, instant || Date.now()) : vueDonnee
   const angle: ModeAngle = page?.angle === 'deg' ? 'deg' : 'rad'
   const avecSurfaces = surfacesDe(e).some((s) => !s.cache)
   // Relations F = G (marching cubes) : maillage allégé pendant un geste ou une animation, affiné ensuite.
@@ -263,7 +313,7 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
   const leger = useVueEnMouvement(vue, avecRelations)
   const maillageRelation = allege || leger ? MAILLAGE_RELATION_LEGER : vue.mode === 'quatre' ? 20 : MAILLAGE_RELATION
   const { vues, colonne, maillage } = useMemo(() => {
-    const plein = placeNature(e, cadreVue(bas))
+    const plein = placeInfos(e, placeNature(e, cadreVue(bas)))
     // Surfaces : maillage allégé pendant une animation, un peu plus fin quand on zoome.
     const options = { angle, maintenant: instant || undefined, maillage: allege ? MAILLAGE_ANIME : Math.min(60, Math.round(MAILLAGE * Math.max(1, Math.min(1.5, vue.zoom)))), maillageRelation }
     if (vue.mode !== 'quatre') {
@@ -322,6 +372,7 @@ export function SceneEspaceSvg({ espace, vue, page, bas, instant, allege }: { es
           </g>
         )
       })()}
+      {principale.infos && vue.mode !== 'quatre' && <BoitesInfos infos={principale.infos} haut={e.nature && principale.nature ? (principale.natureDetail ? 100 : 72) : 10} />}
       {principale.messageSection && e.section && (
         <text x={L - 30} y={120} textAnchor="end" className="espace-nature-texte" data-role="section-vide">
           {principale.messageSection}
@@ -379,8 +430,10 @@ export function CalqueEspace({
   const actif = outils.stylo
   // Surfaces animées (paramètre, coupe, point) : la scène suit à chaque image, maillage allégé (les deux écrans calculent la
   // même valeur au même instant).
-  const anime = !!espace && (surfacesAnimees(surfacesDe(espace)) || sectionAnimee(espace))
-  const instant = useInstantAnime(anime)
+  const anime = !!espace && (surfacesAnimees(surfacesDe(espace)) || sectionAnimee(espace) || lot3Anime(espace))
+  // Tour automatique (lot 3) : la scène suit à chaque image (≈ 30 par seconde), maillage gardé.
+  const tour = !!vue.tour && vue.mode === 'libre'
+  const instant = useInstantAnime(anime || tour)
   // Petite barre et barre des vues (même scène : plein écran ou zone du professeur) : la figure se cadre entre les deux,
   // bords mesurés en px de la diapo (les barres ont une taille fixe à l'écran : sur un écran bas, elles prennent une plus
   // grande part de la diapo).
@@ -430,7 +483,12 @@ export function CalqueEspace({
       pince.current = { d0: Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1])), z0: vueRef.current.zoom }
       return
     }
-    const v0 = vueRef.current
+    // Un toucher ou un glisser arrête le tour automatique (vue figée à l'angle atteint, sur les deux écrans).
+    let v0 = vueRef.current
+    if (v0.tour) {
+      v0 = arreterTour(v0)
+      projection.majEspace(v0)
+    }
     const [t0, f0] = anglesDepuis(v0)
     let bouge = false
     suivrePointeur(
@@ -489,7 +547,7 @@ export function CalqueEspace({
     if (!espace || vue.mode === 'quatre' || actif) return []
     const r = resoudre(espace)
     if (!espace.objets.some((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))) return []
-    const sc = scene(espace, vue.mode, vue, cadreFigure(espace, bas))
+    const sc = scene(espace, vue.mode, vueAuTemps(vue), cadreFigure(espace, bas))
     return espace.objets
       .filter((o) => o.sorte === 'point' && !o.cache && r.surArete.has(o.nom))
       .map((o) => {
@@ -502,7 +560,7 @@ export function CalqueEspace({
   return (
     <>
       <div ref={fond} className="espace-fond" aria-hidden={false}>
-        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} bas={bas} instant={anime ? instant : undefined} allege={anime} />
+        <SceneEspaceSvg espace={espace} vue={vue} page={blanche} bas={bas} instant={anime || tour ? instant : undefined} allege={anime} />
       </div>
       {!actif && (
         <div
@@ -560,6 +618,7 @@ export function CalqueEspace({
 // ---------- barre des vues ----------
 
 const VUES: ModeVue[] = ['libre', 'cavaliere', 'face', 'dessus', 'cote', 'quatre']
+const VUE_TOUR_DEPART = { theta: 30, phi: 20 }
 export function VuesEspace({ projection, page, visible = true }: { projection: Projection; page: PageBlanche; visible?: boolean }) {
   const v = vueEspaceDe(page.espace)
   return (
@@ -572,11 +631,25 @@ export function VuesEspace({ projection, page, visible = true }: { projection: P
             className="espace-vue"
             aria-pressed={v.mode === m}
             title={m === 'libre' ? 'Vue libre : glisser au doigt ou à la souris pour tourner' : m === 'cavaliere' ? 'Perspective cavalière, comme au cours et sur papier' : m === 'quatre' ? 'Cavalière et les trois vues, toutes reliées' : `Vue de ${NOMS_VUES[m]}`}
-            onClick={() => projection.majEspace({ ...v, mode: m })}
+            onClick={() => projection.majEspace({ ...arreterTour(v), mode: m })}
           >
             {NOMS_VUES[m]}
           </button>
         ))}
+        {/* Tour automatique (lot 3) : la vue tourne lentement autour de l'axe vertical ; un toucher l'arrête, ce bouton le relance. */}
+        <button
+          type="button"
+          className="espace-vue espace-tour"
+          aria-pressed={!!v.tour && v.mode === 'libre'}
+          title={v.tour ? 'Arrêter le tour automatique' : 'Tour automatique : la figure tourne lentement (un toucher l’arrête)'}
+          onClick={() => {
+            if (v.tour && v.mode === 'libre') return projection.majEspace(arreterTour(v))
+            const [t, f] = v.mode === 'quatre' ? [VUE_TOUR_DEPART.theta, VUE_TOUR_DEPART.phi] : anglesDepuis(v)
+            projection.majEspace({ mode: 'libre', theta: t, phi: f, zoom: v.zoom, tour: { debut: Date.now(), vitesse: VITESSE_TOUR } })
+          }}
+        >
+          ⟳ tour
+        </button>
       </div>
     </div>
   )
@@ -962,7 +1035,7 @@ export function PaletteEspace({ id, projection, annotations, page, outils, setOu
           </>
         )}
         {onglet === 'solides' && <OngletSolides annotations={annotations} cle={cle} espace={e} quatrieme={quatrieme} idChamp={idChamp} champEdition={champEdition} crayon={crayon} enModif={enModif} />}
-        {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} crayon={crayon} enModif={enModif} />}
+        {onglet === 'positions' && <OngletPositions annotations={annotations} cle={cle} espace={e} crayon={crayon} enModif={enModif} quatrieme={quatrieme} />}
         {onglet === 'surfaces' && (
           <OngletSurfaces
             surfaces={surfaces}
@@ -1241,11 +1314,14 @@ function OngletSolides({ annotations, cle, espace, quatrieme, idChamp, champEdit
           {parFaces && listePoints}
         </>
       )}
+      {/* Lot 3 (11/12/2026) : ombre au soleil (aussi sans solide : un piquet), patron du solide posé. */}
+      <OngletOmbre espace={espace} changer={(f) => modifier(annotations, cle, f)} direct={(f) => directEspace(annotations, cle, f)} />
+      <OngletPatron espace={espace} changer={(f) => modifier(annotations, cle, f)} direct={(f) => directEspace(annotations, cle, f)} />
     </>
   )
 }
 
-function OngletPositions({ annotations, cle, espace, crayon, enModif }: { annotations: MagasinAnnotations; cle: string; espace: Espace; crayon?: Crayon; enModif?: (c: CibleEdition) => boolean }) {
+function OngletPositions({ annotations, cle, espace, crayon, enModif, quatrieme }: { annotations: MagasinAnnotations; cle: string; espace: Espace; crayon?: Crayon; enModif?: (c: CibleEdition) => boolean; quatrieme?: boolean }) {
   const r = resoudre(espace)
   const objets = espace.objets.filter((o) => (o.sorte === 'plan' && r.plans.has(o.id)) || (o.sorte === 'droite' && r.droites.has(o.id)))
   const cartes = cartesPositions(espace, r)
@@ -1292,6 +1368,9 @@ function OngletPositions({ annotations, cle, espace, crayon, enModif }: { annota
           </ul>
         </>
       )}
+      {/* Lot 3 (11/12/2026) : trois plans (pas en 4e : pas d'équations de plans), deux droites. */}
+      {!quatrieme && <OngletTroisPlans espace={espace} changer={(f) => modifier(annotations, cle, f)} />}
+      <OngletDeuxDroites espace={espace} changer={(f) => modifier(annotations, cle, f)} />
     </>
   )
 }
@@ -1309,7 +1388,7 @@ export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?
   const e = espaceDe(annotations.liste(cle)) ?? nouvelEspace('')
   const angle: ModeAngle = page.angle === 'deg' ? 'deg' : 'rad'
   const surfaces = surfacesDe(e)
-  useTicAnimation(surfacesAnimees(surfaces) || sectionAnimee(e))
+  useTicAnimation(surfacesAnimees(surfaces) || sectionAnimee(e) || lot3Anime(e))
   const regle = e.section && 'regle' in e.section && regleValide(e.section) ? e.section : null
   const remplacerRegle = (p: PlanRegle) => {
     const avant = espaceDe(annotations.liste(cle))
@@ -1350,7 +1429,8 @@ export function PaletteEspaceReduite({ id, annotations, page, setOutils }: { id?
         </button>
       </div>
       <div className="reduit-corps">
-        {surfaces.length + objets.length === 0 && !regle && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
+        {surfaces.length + objets.length === 0 && !regle && !e.soleil && !e.patron && <p className="espace-aide">Aucun objet : « Agrandir » pour en placer.</p>}
+        <CurseursLot3Reduits espace={e} direct={(f) => directEspace(annotations, cle, f)} />
         {regle && (
           <div className="reduit-courbe" style={{ ['--c' as string]: COULEURS_ESPACE.section }} role="group" aria-label="Curseurs du plan de section" data-courbe="section">
             <span className="reduit-nom" aria-hidden="true">

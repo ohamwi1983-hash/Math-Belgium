@@ -1420,6 +1420,74 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   rectangle), cône (cran aimanté → parabole), sphère (√3), cône double (cercle, ellipse, parabole, hyperbole, trois dégénérés,
   animation, rotation), conservation et rechargement, PowerPoint (notes) / PDF, deux écrans (même plan au tableau, animation),
   0 erreur console) ; `verif-traceur-3d.mjs` et `verif-surfaces-3d.mjs` relancés.
+  **Ombre au soleil, trois plans, deux droites, patron, tour automatique (11/12/2026, lot 3 des traceurs 3D)** (propositions 3D
+  3 à 7 retenues par le professeur ; module PUR `lib/projection/outilsEspace.ts`, intégré à `espace.ts` par `preparerLot3` ;
+  panneaux `components/projection/OutilsEspace3D.tsx`). **Données** : quatre champs FACULTATIFS de l'élément `Espace` — `soleil`
+  (`SoleilEspace` : curseurs `α` hauteur du soleil 15–80°, `θ` direction d'où vient la lumière 0–360° — 0° devant (x), 90° à
+  droite —, `animation`, `construction`, `piquet` {x, y, h}), `systeme` (`saisies` : trois textes tapés, lus à chaque dessin),
+  `deuxDroites` (`d` : deux `{ mode: points | vecteur, a, b }` tapés, `perpendiculaire`), `patron` (curseur `t` 0–100 %,
+  `animation`) — et un champ FACULTATIF de la vue `PageBlanche.espace.tour` ({debut, vitesse}, `vueEspace.ts`). Lecture
+  TOLÉRANTE (`soleilValide`, `systemeValide`, `deuxDroitesValide`, `patronValide`, `validerVueEspace`) : donnée abîmée ignorée,
+  jamais une erreur ; une page sans ces champs est dessinée à l'identique (228 scènes témoins comparées à la version d'avant,
+  `scripts/verif-projection/scenes-temoins.ts` lancé avant puis après le changement + `cmp`). Écrit par `modifier` (une étape
+  d'annuler, deux écrans, conservation, export, compte, publication) ; un cran de curseur par `directEspace` (sans entrée
+  d'annulation, comme le plan réglé). **Ombre au soleil** (onglet Solides, case « Ombre au soleil » ; sans solide : un piquet
+  d'office) : construction EXACTEMENT celle du corrigé de gen41 (lu, jamais modifié) — pour chaque sommet hors sol X : pied X₀ (le
+  coin de la base juste en dessous ; le centre O de la base pour le sommet S d'une pyramide, diagonales [AC], [BD] en pointillé ;
+  O pour O′ / S d'un solide rond), rayon d ∥ aux rayons par X (orange, flèche), trace au sol d′ ∥ aux ombres par le pied (rose,
+  pointillé), X′ = d ∩ d′ (vert, nommé X′) ; ombre du solide = enveloppe de la base et des ombres des sommets (gris translucide,
+  contour vert) sur un sol clair ; solide rond : enveloppe des cercles projetés (sphère : ellipse). Piquet [P₀P] (pied (x ; y) et
+  hauteur tapés, message clair sinon) : ombre de longueur h / tan α, écrite dans la boîte. Case « Traits de construction » : sans
+  elle, l'ombre seule. Curseurs ▶ animables (donnée `debut`, même instant sur deux écrans) ; pendant l'animation, la figure se
+  cadre sur toute la course du curseur (rien ne saute). Boîte d'information en haut à droite (`Scene.infos`, texte SVG : « ombre
+  au soleil : hauteur α = 40°, direction θ = 240° », « ombre de [P₀P] : 3 / tan 40° ≈ 3,58 ») ; la figure se cadre dessous
+  (`placeInfos`). Pas d'ombre portée SUR un autre objet (le sol seulement) ; avec le patron, l'ombre attend (message). **Trois
+  plans** (onglet Positions, case « Trois plans (système 3 × 3) », PAS en 4e) : trois cases libres (« π1 : … » facultatif,
+  `lireEquationPlan` d'avant ; illisible → message sous la case, saisie gardée), exemples « un point · une droite · prisme ·
+  parallèles », système en KaTeX ; rang calculé en FRACTIONS EXACTES (BigInt, `versQ` : dénominateur ≤ 10 000 ; sinon calcul
+  numérique) : « un seul point commun » I(−1/6 ; 5/6 ; −1/6), « une droite commune » (x ; y ; z) = (2 ; 1 ; 0) + k(1 ; 0 ; −1)
+  (direction entière première ; « (π₁ et π₂ confondus) »), « aucun point commun » (« π₁ et π₂ sont parallèles (distincts) », « les
+  plans se coupent deux à deux selon trois droites parallèles (prisme) », « les trois plans sont parallèles »), « un plan commun »
+  (confondus) — dans la boîte et le panneau. Dessin : boîte [−b ; b]³ (b = 5, agrandie pour montrer le point), axes des deux côtés
+  de l'origine (mécanisme des surfaces), plans translucides π₁ π₂ π₃ (couleurs des plans), intersection SURLIGNÉE (point entouré
+  « I », droite épaisse « droite commune » le long, plan au contour épais). **Deux droites** (onglet Positions, toutes les années) :
+  chaque droite par deux points ou par un point et un vecteur (« A » = un point de la page, « (1 ; 0 ; 2) », « M(1 ; 0 ; 2) » nomme le
+  point ; vecteur « (1 ; 2 ; −1) », « u(…) », « AB ») ; « Exemple du cours : (AB) et (CG) du cube » (pose le cube s'il manque).
+  Position (`positionDeuxDroites`) : sécantes (point I entouré), parallèles (distance), confondues, gauches : perpendiculaire
+  commune [HK] (rouge, angles droits marqués aux deux pieds, H sur d₁, K sur d₂, coordonnées dans le panneau), distance EXACTE si
+  simple (`racineQ` : « 4 », « 2√6/3 ≈ 1,63 », « 4√2 ≈ 5,66 ») sinon « ≈ » — dans la boîte et le panneau (pas sur la figure : elle
+  touchait le nom de H) ; case « Perpendiculaire commune et distance ». Droites coupées à une boîte qui contient leurs points,
+  parties cachées par le solide en pointillé (`coupe`), noms « d₁ », « d₂ » (texte « d_1 » : indice rendu par `Primitives`).
+  **Patron** (onglet Solides, case « Patron (dépliage animé) » ; grisée pour la sphère et le cône double, avec la raison) : le
+  solide posé est dessiné DÉPLIÉ à t % (à la place des arêtes ; section et plan réglé ignorés). Polyèdres (`deplierPolyedre`) :
+  arbre des faces (`arbrePatron` : croix latine du cube et du pavé — le dessus attaché à la face arrière —, étoile de la pyramide et
+  du tétraèdre, bande du prisme coupée en deux de part et d'autre de la face avant avec les deux bases de part et d'autre de cette
+  face, octaèdre : deux éventails autour de BCF) ; chaque face tourne autour de l'arête commune avec sa mère de t·(angle entre
+  leurs normales extérieures), la face racine se couche au sol (octaèdre : autour d'un axe horizontal par F) ; faces ombrées
+  (ordre du peintre), une étiquette par PLACE de sommet (14 pour la croix du cube). Cylindre (`deplierCourbe`, t de 0 à 60 % :
+  la surface latérale se déroule — arc de courbure (1 − s)/r tangent à la base devant —, le couvercle bascule autour de sa
+  tangente ; 60 à 100 % : tout se couche vers l'observateur autour de la tangente de la base) → rectangle 2πr × h + deux disques
+  tangents de part et d'autre ; cône : la surface latérale s'ouvre sur son plan tangent le long de la génératrice avant (demi-angle
+  de β₀ à 90°) puis se couche → secteur de rayon g (aire πrg) + disque. Facettes et bords triés ENSEMBLE (disques en éventail) dans
+  un groupe translucide. Cadrage sur tout le dépliage (0, 25, 50, 75, 100 %). Vue « dessus » : le patron en vraie grandeur (en
+  cavalière, une face inclinée à 45° se voit parfois par la tranche). **Tour automatique** : bouton « ⟳ tour » au bout de la barre
+  des vues (`aria-pressed`) : vue libre qui tourne de 9° par seconde autour de l'axe vertical, à partir de l'angle de la vue
+  actuelle ; DONNÉE `tour: {debut, vitesse}` (θ(t) = θ + vitesse·(t − début), `vueAuTemps`) : les deux écrans montrent le même angle
+  au même instant ; un toucher / un glisser sur la figure l'arrête (`arreterTour` : vue figée à l'angle atteint, sur les deux
+  écrans), le bouton le relance, choisir une autre vue l'arrête ; le zoom (molette, −, +) le garde ; la scène suit à chaque image
+  (`useInstantAnime`). Panneau réduit : curseurs α, θ (☀) et t du patron. **Export** : même scène (boîtes comprises, patron et
+  tour à l'instant de l'export) ; notes `notesLot3` (PowerPoint) et même texte invisible en bas de la page du PDF (`pourPdf` : α →
+  « alpha », θ → « theta »). **Fluidité** (Node, 40 scènes) : ombre du cube 3,9 ms, de la sphère 5,3 ms, patron du prisme
+  hexagonal 7,7 ms, du cylindre 0,7 ms, trois plans 1,1 ms par scène. Limites : ombre au sol seulement (ni sur le solide, ni
+  d'un objet sur l'autre) ; un patron classique par solide (pas de choix entre les 11 patrons du cube) ; pas de patron pour la
+  sphère et le cône double ; « Trois plans » absent en 4e. Vérifications : `scripts/verif-projection/purs-lot3-3d.test.ts`
+  (12 tests purs : ombre d'un segment vertical = h / tan α, construction du corrigé et contour du cube, pied O de la pyramide,
+  aire de l'ombre d'une sphère, système exact (point, fractions, droite, confondus, parallèles, prisme, plan, irrationnels),
+  saisies et messages, droites gauches du cours (HK = 4, pieds B et C ; (AG), (BD) : 2√6/3), sécantes, parallèles 4√2, confondues,
+  patrons (superposés à 0 %, aires conservées, au sol et sans chevauchement à 100 % pour 8 polyèdres, rectangle 2πrh, secteur πrg),
+  tour (angle à l'instant t, arrêt, lecture), scène et boîtes, animations au même instant et cadrage fixe, lecture tolérante,
+  notes, mesure), `scenes-temoins.ts` (228 scènes d'avant identiques) et `verif-outils-3d.mjs` (67 vérifications,
+  dsf 2 : chaque outil, animations, Ctrl+Z, saisies illisibles gardées, tour arrêté / relancé, rechargement, PowerPoint / PDF relus, deux écrans, 0 erreur console) ; `verif-solides-3d` (68), `verif-traceur-3d` (85 : la barre des vues finit par « ⟳ tour »), `verif-surfaces-3d` (106) relancées.
 - **Copier sur une page blanche** (P4, `lib/projection/morceaux.ts` PUR + `Copier.tsx`) : outil « Copier » (X) à gauche du
   stylo (barre du bas, vue du professeur ; `OutilsLocaux.copier`, range le stylo, plus de « diapo suivante » au clic ; sur
   l'écran blanc il revient d'abord à la diapo). Rectangle (d'office, 4 poignées) ou lasso ; reste assombri ; barre
