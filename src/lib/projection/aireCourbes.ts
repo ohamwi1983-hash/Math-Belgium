@@ -824,8 +824,31 @@ export function rangeesCalcul(lignes: string[]): string[] {
     const m = morceauxEgal(l)
     if (m.length < 2) return [`&${t}${l}`]
     if (m.length < 4) return [`${t}${m[0]} &${t}= ${m.slice(1).join(' = ')}`]
+    // F(b) − F(a) long (deux parenthèses de fractions, …) : le résultat sur sa propre rangée, sinon il sort du panneau.
+    if (largeurVisible(m.slice(2).join(' = ')) > 16)
+      return [`${t}${m[0]} &${t}= ${m[1]}`, `&${t}= ${m[2]}`, `&${t}= ${m.slice(3).join(' = ')}`]
     return [`${t}${m[0]} &${t}= ${m[1]}`, `&${t}= ${m.slice(2).join(' = ')}`]
   })
+}
+
+/** Le calcul au PANNEAU (étroit) : rangées alignées à gauche, « = … » en retrait sous la première (l'alignement sur « = »
+ * repousserait tout à droite du panneau). */
+export function latexCalculPanneau(lignes: string[]): string {
+  const rangees = lignes.flatMap((l) => {
+    const m = morceauxEgal(l)
+    if (m.length < 3 || largeurVisible(l) <= 24) return [l]
+    const suite = largeurVisible(m.slice(2).join(' = ')) > 16 ? m.slice(2) : [m.slice(2).join(' = ')]
+    return [`${m[0]} = ${m[1]}`, ...suite.map((x) => `\\qquad = ${x}`)]
+  })
+  return `\\begin{array}{l} ${rangees.join(' \\\\[2pt] ')} \\end{array}`
+}
+
+/** Largeur approchée d'un LaTeX en caractères affichés (une fraction compte pour son plus long étage). */
+export function largeurVisible(l: string): number {
+  let s = l.replace(/\\(left|right|mathrm|textstyle|text)\b/g, '').replace(/\\[,;!]/g, '').replace(/&/g, '')
+  for (let i = 0; i < 5; i++) s = s.replace(/[\^_]\{([^{}]*)\}/g, '$1')
+  for (let i = 0; i < 5; i++) s = s.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a: string, b: string) => (a.length >= b.length ? a : b))
+  return s.replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}^_\s]/g, '').length
 }
 
 /** Le calcul en LaTeX (environnement « aligned »). */

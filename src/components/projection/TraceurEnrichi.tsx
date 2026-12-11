@@ -41,6 +41,7 @@ import {
   latexDecomposition,
   latexEtiquette,
   latexEtiquetteRepere,
+  largeurVisible,
   latexAvecCalcul,
   nomBord,
   rangAireLibre,
@@ -1089,6 +1090,17 @@ export function OngletPoints({ annotations, page }: { annotations: MagasinAnnota
 
 // ---------- étiquettes sur le repère (écran et export) ----------
 
+/** Largeur des rangées du calcul (« Montrer le calcul ») : une fraction compte pour son plus long étage. */
+function largeurCalcul(rangees: string[], taille: number) {
+  // Rangées alignées sur « & » : la colonne de gauche (« ∫ … dx ») décale toutes les rangées « = … » ; largeur = gauche + droite.
+  // Une rangée sans « & » (la valeur « Aire = … ») est seule sur sa ligne.
+  const alignees = rangees.filter((t) => t.includes('&')).map((t) => [t.slice(0, t.indexOf('&')), t.slice(t.indexOf('&') + 1)])
+  const g = Math.max(0, ...alignees.map(([x]) => largeurVisible(x)))
+  const d = Math.max(0, ...alignees.map(([, y]) => largeurVisible(y)))
+  const seules = rangees.filter((t) => !t.includes('&')).map(largeurVisible)
+  return 20 + Math.max(g + d, ...seules) * taille * 0.62
+}
+
 function largeur(latex: string, taille: number) {
   const visible = latex.replace(/\\(left|right|text|mathrm|,|;|quad|approx)/g, ' ').replace(/\\[a-z]+/g, 'x').replace(/[{}\\^_]/g, '')
   return 20 + visible.length * taille * 0.52
@@ -1158,7 +1170,9 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
       const z = resoudreAire(a, elements, page, maintenant)
       if (!z.ok) continue
       const { tex, lignes } = latexEtiquetteRepere(z, a.integrale, a.calcul === true)
-      const l = Math.max(...lignes.map((t) => largeur(t, 24))) + 16
+      // Avec le calcul (11/12/2026) : largeur mesurée sans compter les deux étages des fractions ni « \textstyle » (sinon la place à
+      // droite de la zone semblait trop étroite et l'étiquette partait sous le panneau). Sans le calcul : mesure d'avant, mêmes places.
+      const l = (a.calcul === true ? largeurCalcul(lignes, 24) : Math.max(...lignes.map((t) => largeur(t, 24)))) + 16
       const hb = lignes.length * 24 * 1.6 + 14
       const px = z.contour.map(([x]) => versPxX(x, r))
       const py = z.contour.map(([, y]) => borne(versPxY(y, r), -60, 780))
@@ -1209,7 +1223,7 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { eleme
       const tex = a.integrale && expr ? `\\displaystyle\\int_{${latexNombre(a.a)}}^{${latexNombre(a.b)}} ${expr}\\,\\mathrm{d}x ${res.latexValeur}` : `${res.signe === 'positive' ? '\\text{Aire}' : '\\text{Intégrale}'} ${res.latexValeur}`
       // « Montrer le calcul » (11/12/2026) : la valeur, puis les lignes du calcul par une primitive (une par ligne).
       const calcul = a.calcul === true && res.calcul ? latexAvecCalcul(tex, res.calcul) : null
-      if (calcul) boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110 - (calcul.rangees.length - 1) * 40), calcul.tex, '#b65c1f', 24, { l: Math.max(...calcul.rangees.map((t) => largeur(t.replace(/\\textstyle /g, ''), 24))) + 16, lignes: calcul.rangees.length * 1.2 })
+      if (calcul) boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110 - (calcul.rangees.length - 1) * 40), calcul.tex, '#b65c1f', 24, { l: largeurCalcul(calcul.rangees, 24) + 16, lignes: calcul.rangees.length * 1.2 })
       else boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110), tex, '#b65c1f')
     }
     // Bornes a et b (poignées dessinées : elles se glissent sur l'axe).

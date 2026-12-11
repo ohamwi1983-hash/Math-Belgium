@@ -1,6 +1,6 @@
 import { MathInline } from '../Math'
 import type { Aire } from '../../lib/projection/traceurEnrichi'
-import { latexCalcul } from '../../lib/projection/aireCourbes'
+import { latexCalculPanneau } from '../../lib/projection/aireCourbes'
 
 /**
  * « Montrer le calcul » de l'onglet Aire (décision du professeur du 11/12/2026, `lib/projection/primitive.ts`) : case DÉCOCHÉE
@@ -28,14 +28,14 @@ export function CaseCalcul({ aire, dispo, maj }: { aire: Aire; dispo: boolean; m
   )
 }
 
-/** Lignes du calcul (∫ₐᵇ f(x) dx = [F(x)]ₐᵇ, puis = F(b) − F(a) = …, alignées sur « = »), défilant si elles sont longues.
+/** Lignes du calcul (∫ₐᵇ f(x) dx = [F(x)]ₐᵇ, puis « = F(b) − F(a) », « = … » en retrait dessous), défilant si elles sont longues.
  * `data-tex` : la ligne entière (vérifications, lecture). */
 export function LignesCalcul({ lignes }: { lignes: string[] }) {
   return (
     <div className="aire-calcul" role="group" aria-label="Calcul avec une primitive">
       {lignes.map((l, i) => (
         <div key={i} className="aire-morceau-calcul" data-tex={l}>
-          <MathInline tex={latexCalcul([l])} />
+          <MathInline tex={latexCalculPanneau([l])} />
         </div>
       ))}
     </div>
