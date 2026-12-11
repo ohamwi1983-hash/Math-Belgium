@@ -758,3 +758,17 @@
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
   .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .traceur-bloc--modes) > :not(.traceur-onglets) { width: auto; max-width: none; margin-bottom: 0; }
 }
+/* Ajouts au lot 3 (11/12/2026) : œil d'une courbe (cacher sans supprimer), courbe cachée grisée, message d'une fonction qui en appelle
+   d'autres. */
+.traceur-oeil {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #51626f; cursor: pointer;
+}
+.traceur-oeil:hover { background: #eef2f5; color: #182430; }
+.traceur-oeil[aria-pressed='true'] { color: #b23a3a; }
+.traceur-oeil:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.traceur-courbe--masquee { opacity: 0.55; }
+.traceur-courbe--masquee .traceur-oeil { opacity: 1; }
+.traceur-courbe .traceur-appels-erreur { flex: 1 0 100%; margin: 0; font-size: 13px; }
+.traceur-appels-note { margin: 0; font-size: 13px; }
+.traceur-courbe:has(> .traceur-appels-erreur) { flex-wrap: wrap; border-radius: 18px; padding-bottom: 4px; }

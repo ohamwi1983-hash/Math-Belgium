@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { enregistrerFonctionsPage } from '../../lib/projection/appelsFonctions'
 import type { ChapterContent } from '../../content/types'
 import { enregistrerAnnotations } from '../../lib/projection/annotations'
 import type { Courbe, DonneesAnnotations, ElementAnnotation, Epingle, Trait } from '../../lib/projection/annotations'
@@ -43,6 +44,7 @@ export class MagasinAnnotations {
 
   constructor(initiales?: [string, ElementAnnotation[]][], ecrans?: Record<string, EcranGenerateur>) {
     if (initiales) this.pages = new Map(initiales.map(([k, l]) => [k, l.map(copier)]))
+    for (const l of this.pages.values()) enregistrerFonctionsPage(l)
     if (ecrans) this.ecrans = new Map(Object.entries(ecrans))
   }
 
@@ -60,6 +62,9 @@ export class MagasinAnnotations {
   lireVersion = () => this.version
 
   private avis(page: string | null, structure: boolean, ecran = false) {
+    // Ajouts au lot 3 (11/12/2026) : une fonction peut en appeler d'autres de sa page (`appelsFonctions.ts`).
+    if (page !== null) enregistrerFonctionsPage(this.pages.get(page))
+    else for (const l of this.pages.values()) enregistrerFonctionsPage(l)
     if (structure) this.version++
     for (const f of this.abonnes) f(page, structure, ecran)
   }

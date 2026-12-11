@@ -105,6 +105,11 @@ export interface Courbe {
   /** Fonction : asymptotes AV / AH / AO dessinées en tirets avec leur équation (lot 1 du 11/12/2026, `analyse.ts`) ; absent =
    * décochée (d'office). */
   asymptotes?: boolean
+  /** Ajouts du professeur au lot 3 (11/12/2026, `appelsFonctions.ts`) : courbe cachée sans être supprimée (absent = visible) ;
+   * fonction construite à partir d'autres : noms des courbes qu'elle appelle (« h(x) = f(x)/g(x) » → ['f', 'g'] ; absent = la saisie se
+   * lit comme avant, une lettre suivie de « ( » reste un curseur). */
+  masquee?: boolean
+  appels?: string[]
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */

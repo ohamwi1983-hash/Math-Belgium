@@ -414,6 +414,96 @@ async function injecterAbimes(p, cle, abimes) {
   await ctx.close()
 }
 
+// ---------- ajouts : cacher une courbe, fonction construite à partir d'autres ----------
+{
+  const { ctx, page, erreurs } = await contexte(browser, { largeur: 1280, hauteur: 720, dsf: 2 })
+  try {
+    await projeter(page, CH4)
+    await pageRepere(page)
+    await tracer(page, 'x^2')
+    await tracer(page, 'e^x')
+    await tracer(page, 'f(x)/g(x)')
+    await mode(page, 'Tracer')
+    const liste = await page.locator('.traceur-courbe--fonction').evaluateAll((els) => els.map((e) => e.getAttribute('data-tex')))
+    verifier(liste.includes('\\dfrac{f\\left(x\\right)}{g\\left(x\\right)}'), `h(x) = f(x)/g(x) écrite telle que tapée (${liste.join(' | ')})`)
+    await page.waitForTimeout(1200)
+    let els = await elementsConserves(page, CLE4)
+    const h = els.find((e) => e.genre === 'courbe' && e.nom === 'h')
+    verifier(h && JSON.stringify(h.appels) === '["f","g"]' && !h.params, `h garde ses appels (f, g) et n’a pas de curseur f, g (${JSON.stringify(h)})`)
+    const v = await vueConservee(page, CLE4)
+    const couleurPres = (c) => `a > 150 && Math.abs(r - ${parseInt(c.slice(1, 3), 16)}) < 40 && Math.abs(g - ${parseInt(c.slice(3, 5), 16)}) < 40 && Math.abs(b - ${parseInt(c.slice(5, 7), 16)}) < 40`
+    verifier(await trouve(page, versEcran(v, [2, 4 / Math.E ** 2]), couleurPres(h.couleur), 10), 'h tracée : passe par (2 ; 4/e²)')
+    await capture(page, CAPTURES, 'B1-h-f-sur-g')
+    // f modifiée → h suit.
+    await mode(page, 'Tracer')
+    await page.getByRole('button', { name: 'Modifier l’expression de f' }).click()
+    const champ = page.locator('.traceur-bloc--saisie .traceur-saisie').first()
+    await champ.fill('x^3')
+    await champ.press('Enter')
+    await page.waitForTimeout(500)
+    verifier(await trouve(page, versEcran(v, [2, 8 / Math.E ** 2]), couleurPres(h.couleur), 10), 'f devient x³ : h suit (passe par (2 ; 8/e²))')
+    await mode(page, 'Tracer')
+    // Œil : f cachée, h toujours tracée, Ctrl+Z.
+    const f = els.find((e) => e.genre === 'courbe' && e.nom === 'f')
+    await page.getByRole('button', { name: 'Cacher f' }).click()
+    await page.waitForTimeout(400)
+    verifier(!(await trouve(page, versEcran(v, [-1.5, -3.375]), couleurPres(f.couleur), 10)), 'f cachée : plus dessinée')
+    verifier(!(await page.locator('.traceur-nom').allTextContents()).some((t) => t.trim() === 'f'), 'f cachée : son nom n’est plus écrit')
+    verifier(await trouve(page, versEcran(v, [2, 8 / Math.E ** 2]), couleurPres(h.couleur), 10), 'f cachée : h (qui l’utilise) reste tracée')
+    verifier((await page.locator('.traceur-courbe--masquee').count()) === 1 && (await page.getByRole('button', { name: 'Réafficher f' }).count()) === 1, 'f grisée dans la liste, bouton « Réafficher f »')
+    await capture(page, CAPTURES, 'A1-f-cachee')
+    await page.mouse.click(900, 650)
+    await page.keyboard.press('Control+z')
+    await page.waitForTimeout(400)
+    verifier(await trouve(page, versEcran(v, [-1.5, -3.375]), couleurPres(f.couleur), 10), 'Ctrl+Z : f réaffichée')
+    await mode(page, 'Tracer')
+    // Tangente sur f cachée : cachée avec elle.
+    await page.getByRole('button', { name: 'Cacher f' }).click()
+    await page.waitForTimeout(300)
+    // Dérivée : k(x) = f′(x) = 3x².
+    await tracer(page, 'f′(x)')
+    await page.waitForTimeout(1200)
+    els = await elementsConserves(page, CLE4)
+    const k = els.find((e) => e.genre === 'courbe' && e.saisie === 'f′(x)')
+    verifier(k && (await trouve(page, versEcran(v, [1, 3]), couleurPres(k.couleur), 10)), 'f′(x) tracée (passe par (1 ; 3))')
+    // Boucle : h modifiée en h(x) + 1.
+    await mode(page, 'Tracer')
+    await page.getByRole('button', { name: 'Modifier l’expression de h' }).click()
+    await champ.fill('h(x)+1')
+    await champ.press('Enter')
+    await page.waitForTimeout(300)
+    verifier((await page.locator('.traceur-bloc--saisie .traceur-erreur').first().textContent()) === 'h utilise h : impossible.', '« h utilise h : impossible. »')
+    await champ.press('Escape')
+    // Une lettre de fonction inconnue reste un curseur (lecture d'avant), message clair.
+    await champ.fill('m(x-2)^2+1')
+    await page.waitForTimeout(200)
+    verifier(/m n’existe pas sur cette page/.test(await page.locator('.traceur-appels-note').textContent()), '« m n’existe pas sur cette page » (lu comme un curseur)')
+    await champ.fill('')
+    // g retirée : h n'est plus tracée, message.
+    await mode(page, 'Tracer')
+    await page.getByRole('button', { name: 'Retirer la courbe g' }).click()
+    await page.waitForTimeout(400)
+    await mode(page, 'Tracer')
+    verifier(/g n’existe plus sur cette page : h n’est pas tracée/.test(await page.locator('.traceur-appels-erreur').first().textContent()), 'g retirée : message sous h dans la liste')
+    verifier((await boites(page)).some((t) => /g n’existe plus/.test(t)), 'g retirée : message au tableau')
+    await capture(page, CAPTURES, 'B2-g-retiree')
+    // Une nouvelle g (même nom) : h revit (dépendance par le nom).
+    await tracer(page, 'e^x')
+    await mode(page, 'Tracer')
+    verifier((await page.locator('.traceur-appels-erreur').count()) === 0 && (await trouve(page, versEcran(v, [2, 8 / Math.E ** 2]), couleurPres(h.couleur), 10)), 'g retracée : h revient (2 ; 8/e²)')
+    const { notes } = await exporter(page, 'export-appels')
+    verifier(/h\(x\) = f\(x\)\/g\(x\)/.test(notes) && /f\(x\) = x\^\{3\}.*\(cachée\)|\(cachée\)/.test(notes), `PowerPoint : h telle que tapée, f « (cachée) »`)
+    await rechargerEcranBlanc(page)
+    verifier(await trouve(page, versEcran(v, [2, 8 / Math.E ** 2]), couleurPres(h.couleur), 10), 'Rechargement : h retracée d’après f et g')
+  } catch (e) {
+    console.error(e)
+    verifier(false, `Exception ajouts : ${e.message}`)
+    await page.screenshot({ path: join(CAPTURES, 'erreur-ajouts.png') }).catch(() => {})
+  }
+  toutesErreurs.push(...erreurs)
+  await ctx.close()
+}
+
 // ---------- cercle trigonométrique et sinusoïde (5e) ----------
 {
   const { ctx, page, erreurs } = await contexte(browser, { largeur: 1280, hauteur: 720, dsf: 2 })

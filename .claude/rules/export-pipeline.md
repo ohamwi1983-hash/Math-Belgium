@@ -95,6 +95,19 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   r ≈ 0,99 (corrélation positive très forte) », « Loi normale N(170 ; 8) ; P(X ≤ 180) ≈ 0,8944 ; repères μ ± σ (68,27 %)… »,
   « Loi binomiale B(100 ; 0,5) ; P(X ≤ 55) ≈ 0,8644 ; normale superposée N(50 ; 5), approximation avec correction de continuité
   ≈ 0,8643 ») ; `pourPdf` écrit aussi μ, σ en lettres (« mu », « sigma »). Une page sans ces outils : mêmes notes, même fichier.
+  Lot 3 du traceur 2D (11/12/2026 : transformée, réciproque, fonction par morceaux, cercle et sinusoïde, noms des axes ; ajouts du
+  professeur : courbe cachée, fonction construite à partir d'autres) : même chemin — dessin `peindreAvantFonctions` /
+  `peindreApresFonctions` (`fonctionsPeinture.ts`, appelés par `peindreCourbes`, qui grise l'originale d'une transformée et ne dessine
+  ni une courbe cachée ni ce qui s'appuie sur elle : `elementsAffiches`), étiquettes `etiquettesFonctions` (appelée par
+  `EtiquettesTraceur`) ; les NOMS DES AXES sont dans le fond : `FondBlancTableau` reçoit `noms` (`nomsAxesDe(liste)`) aux deux endroits
+  de l'export (page exportée, `PageLecture` de « Revoir le cours ») comme à l'écran (`FondPage`). Notes et texte du PDF à la suite =
+  `notesFonctions` (`fonctionsOutils.ts` : « Transformée (translation) : g(x) = f(x − 2) + 1 = (x − 2)^2 + 1 ; P(0 ; 0) → P′(2 ; 1) »,
+  « Réciproque f⁻¹ (symétrie par rapport à y = x) sur [0 ; 16] ; M(2 ; 4) et M′(4 ; 2) », « h(x) = 2x+3 si x < 2 ; 4x−5 si x >= 2 »,
+  « h est discontinue en 2 : limite à gauche 7, limite à droite 3 », « Cercle trigonométrique et courbe de sin : x = π/2 rad,
+  sin x = 1 », « Noms des axes : axe des x « temps (s) », axe des y « hauteur (m) » ») ; une fonction qui en appelle d'autres est
+  notée TELLE QU'ELLE A ÉTÉ TAPÉE (« h(x) = f(x)/g(x) »), une courbe cachée suivie de « (cachée) » ; le registre des fonctions de la
+  page (`enregistrerFonctionsPage`) est posé avant les notes. `pourPdf` écrit aussi ⁻¹ (« ^-1 ») et ≠ (« != »). Une page sans ces
+  outils : mêmes notes, même fichier.
   Lot 1 des gabarits (11/12/2026 : Horner,
   triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
   inconnu n'est pas exporté (`estObjet`). Lot 2 des gabarits (11/12/2026 : histogramme / bâtons, deux variables, dichotomie,

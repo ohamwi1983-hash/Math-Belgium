@@ -28,6 +28,7 @@ import { aDesElementsEnrichis, calculerAire, fonctionCourbe } from './traceurEnr
 import { notesAnalyse } from './analyse'
 import { notesStat } from './statistique'
 import { nomsAxesDe, notesFonctions } from './fonctionsOutils'
+import { enregistrerFonctionsPage } from './appelsFonctions'
 import type { Aire } from './traceurEnrichi'
 import { resoudreAire, texteDeLatex } from './aireCourbes'
 import { resoudreVolume } from './volumes'
@@ -608,6 +609,7 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
         }
         // Aires (sous une courbe, entre courbes, zones) : leur calcul en texte invisible, en haut à gauche de la page.
         // Lot 1 du 11/12/2026 (`analyse.ts`) : asymptotes, sécante, dérivée, résolution, rectangles — à la suite.
+        enregistrerFonctionsPage(liste)
         if (blanche)
           [...liste.filter((x): x is Aire => x.genre === 'aire').flatMap((x) => [noteAire(x, liste, blanche), ...noteVolume(x, liste, blanche)]), ...notesAnalyse(liste, blanche), ...notesStat(liste), ...notesFonctions(liste, blanche)]
             .forEach((t, n) => {
@@ -818,6 +820,7 @@ const pourPdf = (t: string) =>
     .replace(/≠/g, '!=')
 
 function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
+  enregistrerFonctionsPage(liste)
   if (e.genre === 'diapo') return [`${e.rang + 1}. ${texteBrut(e.d.section.title)}`, ...e.d.notes.map(texteBrut).filter(Boolean)]
   if (e.genre === 'exercice') {
     const ecran = libelleEcran(e.essai, e.etape)
@@ -828,8 +831,11 @@ function notesElement(e: Element, liste: ElementAnnotation[]): string[] {
   const courbes = liste
     .filter((x): x is Courbe => x.genre === 'courbe')
     .map((c) => {
+      // Ajouts au lot 3 (11/12/2026) : une fonction qui en appelle d'autres s'écrit telle qu'elle a été tapée ; une courbe cachée le dit.
       const l = lireFonction(c.saisie, e.p.angle)
-      return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}`
+      const cachee = c.masquee === true ? ' (cachée)' : ''
+      if (c.appels?.length) return `${c.nom}(x) = ${c.saisie}${cachee}`
+      return `${c.nom}(x) = ${l.ok ? latexEnTexte(l.latex) : c.saisie}${cachee}`
     })
   const fond = { repere: 'repère', quadrille: 'quadrillé', uni: 'uni', pointe: 'papier pointé', repereVierge: 'repère vierge', espace: 'espace (3D)' }[e.p.fond] ?? 'uni'
   const autres = liste.flatMap((x) =>

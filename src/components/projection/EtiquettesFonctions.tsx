@@ -26,6 +26,7 @@ import {
   valeurTrigo,
 } from '../../lib/projection/fonctionsOutils'
 import type { PoseEtiquettes } from './EtiquettesAnalyse'
+import { aDesAppels, resoudreAppels } from '../../lib/projection/appelsFonctions'
 
 const dansCadre = (px: number, py: number, marge = 0) => px >= -marge && px <= 1280 + marge && py >= -marge && py <= 720 + marge
 
@@ -51,6 +52,12 @@ export function etiquettesFonctions(elements: ElementAnnotation[], page: PageBla
     // Les noms des courbes ne se posent pas sur la boîte.
     for (let k = x; k <= 1262; k += 40) prises.push([k, y + 24])
     rangHaut++
+  }
+  // Fonction qui en appelle d'autres et ne se calcule plus (fonction citée retirée, boucle) : dit au tableau (ajouts au lot 3).
+  for (const c of elements) {
+    if (c.genre !== 'courbe' || !aDesAppels(c)) continue
+    const res = resoudreAppels(c, page.angle, maintenant)
+    if (!res.ok) enHaut(`ap${c.id}`, `\\text{${res.erreur.replace(/[{}\\$&#^_%~]/g, '')}}`, '#b23a3a', 20)
   }
   for (const e of elements) {
     if (transformeeLisible(e)) {

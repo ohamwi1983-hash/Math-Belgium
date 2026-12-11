@@ -19,6 +19,7 @@ import { calculerAire, calculerTangente, fonctionCourbe, reconnaitre, valeursCou
 import type { Aire } from './traceurEnrichi'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { intersectionsCourbes } from './aireCourbes'
+import { aDesAppels, resoudreAppels } from './appelsFonctions'
 import { repereVue } from './vue'
 
 const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
@@ -573,12 +574,15 @@ export function asymptotesCourbe(c: Courbe, page: PageBlanche, maintenant = Date
   const valeurs = valeursCourbe(c, maintenant) ?? {}
   const r = repereVue(page)
   const fenetre: [number, number] = [xMin(r), xMax(r)]
-  const cle = JSON.stringify([c.saisie, page.angle, valeurs, fenetre.map((v) => Math.round(v * 1e6) / 1e6)])
+  // Fonction construite à partir d'autres (ajouts au lot 3) : l'arbre développé (sans f′) sert aux candidates ; sinon rien.
+  const appels = aDesAppels(c) ? resoudreAppels(c, page.angle, maintenant) : null
+  if (appels && (!appels.ok || !appels.arbre)) return []
+  const cle = JSON.stringify([appels?.ok ? appels.cle : c.saisie, page.angle, valeurs, fenetre.map((v) => Math.round(v * 1e6) / 1e6)])
   const deja = memoAsymptotes.get(cle)
   if (deja) return deja
   let res: Asymptote[] = []
   try {
-    res = calculerAsymptotes(c.saisie, page.angle, valeurs, fenetre, fonctionCourbe(c, page, maintenant))
+    res = calculerAsymptotes(appels?.ok && appels.arbre ? appels.arbre : c.saisie, page.angle, appels ? {} : valeurs, fenetre, fonctionCourbe(c, page, maintenant))
   } catch {
     res = []
   }
@@ -587,9 +591,9 @@ export function asymptotesCourbe(c: Courbe, page: PageBlanche, maintenant = Date
   return res
 }
 
-export function calculerAsymptotes(saisie: string, mode: ModeAngle, valeurs: Record<string, number>, fenetre: [number, number], f: Fonction | null): Asymptote[] {
+export function calculerAsymptotes(saisie: string | Noeud, mode: ModeAngle, valeurs: Record<string, number>, fenetre: [number, number], f: Fonction | null): Asymptote[] {
   if (!f) return []
-  const arbre = analyser(sansPrefixe(saisie), { variable: true, parametres: true })
+  const arbre = typeof saisie === 'string' ? analyser(sansPrefixe(saisie), { variable: true, parametres: true }) : saisie
   const res: Asymptote[] = []
   // Verticales.
   const vus: number[] = []

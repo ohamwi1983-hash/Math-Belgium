@@ -59,6 +59,7 @@ import { ChampValeur, ChoixCourbe, lireValeur, texteNb, useChoixCourbe, xDepart 
 import { etiquettesAnalyse } from './EtiquettesAnalyse'
 import { etiquettesStat } from './EtiquettesStat'
 import { etiquettesFonctions } from './EtiquettesFonctions'
+import { aDesAppels, elementsAffiches, enregistrerFonctionsPage, traceAppels } from '../../lib/projection/appelsFonctions'
 import { angleCercle, calculerReciproque, calculerTransformee, cercleSinusLisible, reciproqueLisible, transformeeLisible } from '../../lib/projection/fonctionsOutils'
 import type { CercleSinus, Reciproque, Transformee } from '../../lib/projection/fonctionsOutils'
 import { ModesTangente, PanneauDerivee, PanneauRectangles, PanneauSecante, useNouveau } from './TraceurAnalyse'
@@ -1071,8 +1072,11 @@ function largeur(latex: string, taille: number) {
  * point de contact, triangle de la pente, valeur de l'aire, courbe du moment des paramètres (« a = 1,5 : f(x) = … »).
  * Même composant à l'écran et dans l'export annoté.
  */
-export function EtiquettesTraceur({ elements, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
+export function EtiquettesTraceur({ elements: tous, page, instant = 0 }: { elements: ElementAnnotation[]; page: PageBlanche; instant?: number }) {
   const r = useMemo(() => repereVue(page), [page])
+  // Ajouts au lot 3 (11/12/2026) : fonctions de la page retenues, rien d'écrit pour une courbe cachée ni pour ce qui s'appuie sur elle.
+  enregistrerFonctionsPage(tous)
+  const elements = elementsAffiches(tous)
   void instant
   const maintenant = Date.now()
   const courbes = elements.filter(estGenre('courbe'))
@@ -1256,7 +1260,10 @@ export function PoigneesTraceur({
   echelle: number
   versDiapo: (cx: number, cy: number) => P
 }) {
-  const elements = annotations.pages.get(page) ?? []
+  const tous = annotations.pages.get(page) ?? []
+  enregistrerFonctionsPage(tous)
+  // Courbe cachée (ajouts au lot 3) : ni ses poignées ni celles de ses outils.
+  const elements = elementsAffiches(tous)
   const courbes = elements.filter(estGenre('courbe'))
   const tangentes = elements.filter(estGenre('tangente'))
   const aires = elements.filter(estGenre('aire'))
@@ -1349,7 +1356,7 @@ export function PoigneesTraceur({
       )}
       {toucherCourbe &&
         fonctions.map((c) => {
-          const { polylignes } = traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
+          const { polylignes } = aDesAppels(c) ? traceAppels(c, blanche.angle, r) : traceMemorise(c.saisie, blanche.angle, r, valeursCourbe(c))
           const d = polylignes.map((l) => `M ${l.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')}`).join(' ')
           return (
             <path

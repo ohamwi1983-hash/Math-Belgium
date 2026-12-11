@@ -17,6 +17,7 @@ import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { repereVue } from './vue'
 import type { Rotation } from './vueRevolution'
 import type { Rectangles } from './analyse'
+import { aDesAppels, resoudreAppels } from './appelsFonctions'
 
 export interface Parametre {
   v: number
@@ -527,6 +528,11 @@ const estGenre = <G extends ElementAnnotation['genre']>(g: G) => (e: ElementAnno
 export function fonctionCourbe(c: Courbe, page: PageBlanche, maintenant = Date.now()): Fonction | null {
   // Équations, régions, paramétrées (`equations.ts`) : pas une fonction de x (ni tangente ni aire).
   if (c.sorte && c.sorte !== 'fonction') return null
+  // Fonction construite à partir d'autres (ajouts au lot 3 du 11/12/2026) : calculée d'après les fonctions qu'elle appelle.
+  if (aDesAppels(c)) {
+    const r = resoudreAppels(c, page.angle, maintenant)
+    return r.ok ? r.f : null
+  }
   return traceMemorise(c.saisie, page.angle, repereVue(page), valeursCourbe(c, maintenant)).f
 }
 

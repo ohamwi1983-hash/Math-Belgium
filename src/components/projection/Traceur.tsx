@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 import { useCompacte } from './useCompacte'
 import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
-import { ECHELLES, lireFonction, NOMS_COURBES, placeEtiquette, pointsRemarquables, texteGraduation, traceMemorise, versPxX, versPxY } from '../../lib/projection/traceur'
+import { ECHELLES, lireFonction, NOMS_COURBES, placeEtiquette, pointsRemarquables, sansPrefixe, texteGraduation, traceMemorise, versPxX, versPxY } from '../../lib/projection/traceur'
 import type { CourbeACalculer, Fonction, PointRemarquable } from '../../lib/projection/traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import { clePageBlanche } from '../../lib/projection/annotations'
@@ -13,7 +13,7 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { useVersionAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { Projection } from './useProjection'
-import { PARAMETRE_DEFAUT, parametresDe, prendrePassages, valeursCourbe } from '../../lib/projection/traceurEnrichi'
+import { courbeModifiee, PARAMETRE_DEFAUT, parametresDe, prendrePassages, valeursCourbe } from '../../lib/projection/traceurEnrichi'
 import { CurseursParametres, OngletAire, OngletPoints, OngletsTraceur, OngletTangente } from './TraceurEnrichi'
 import { estFonction, lireBornesT, lireCourbe, lireCourbeElement, lireModification, sorteDe, T_A_DEFAUT, T_DE_DEFAUT, texteCourbe } from '../../lib/projection/equations'
 import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
@@ -22,6 +22,7 @@ import { CasesAsymptotes, OngletResoudre } from './TraceurAnalyse'
 import { OngletStat } from './TraceurStat'
 import { decouperSaisieMorceaux, GRIS_ORIGINALE, lireMorceaux, nomLibre, originalesGrisees, parMorceauxLisible, ressembleMorceaux } from '../../lib/projection/fonctionsOutils'
 import type { ParMorceaux } from '../../lib/projection/fonctionsOutils'
+import { aDesAppels, appelsDe, boucleAppels, enregistrerFonctionsPage, estMasquee, latexAppels, lireAppels, parametresAppels, resoudreAppels, traceAppels } from '../../lib/projection/appelsFonctions'
 import { ModesCourbes, NomsDesAxes, PanneauCercle, PanneauMorceaux, PanneauReciproque, PanneauTransformer } from './TraceurFonctions'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
@@ -42,6 +43,7 @@ function largeurEtiquette(latex: string): number {
 export function EtiquettesCourbes({ courbes, page, instant = 0, elements }: { courbes: Courbe[]; page: PageBlanche; instant?: number; elements?: ElementAnnotation[] }) {
   // Lot 3 du 11/12/2026 : l'originale d'une transformée est grise, son nom aussi.
   const grises = elements ? originalesGrisees(elements) : null
+  if (elements) enregistrerFonctionsPage(elements)
   // Repère de la VUE (zoom, déplacement) : noms, points et coordonnées d'écran suivent le graphique.
   const r = useMemo(() => repereVue(page), [page])
   const { noms, points } = useMemo(() => {
@@ -53,7 +55,7 @@ export function EtiquettesCourbes({ courbes, page, instant = 0, elements }: { co
       // Équations, régions, paramétrées : leurs étiquettes sont dans `EtiquettesEquations`.
       if (!estFonction(c)) continue
       // Paramètres à leur valeur du moment (animation : `instant` relance le calcul 10 fois par seconde).
-      const t = traceMemorise(c.saisie, page.angle, r, valeursCourbe(c, maintenant))
+      const t = aDesAppels(c) ? traceAppels(c, page.angle, r, maintenant) : traceMemorise(c.saisie, page.angle, r, valeursCourbe(c, maintenant))
       if (!t.f) continue
       calculables.push({ id: c.id, f: t.f as Fonction, courbe: c })
       const p = placeEtiquette(t.polylignes, prises)
@@ -151,6 +153,20 @@ function useLargeurScene(ref: React.RefObject<HTMLElement | null>): number {
   return largeur
 }
 
+/** Bouton œil d'une courbe de la liste : la cacher sans la supprimer, la réafficher. */
+function BoutonOeil({ c, basculer }: { c: Courbe; basculer: () => void }) {
+  const cachee = estMasquee(c)
+  return (
+    <button type="button" className="traceur-oeil" aria-pressed={cachee} aria-label={cachee ? `Réafficher ${c.nom}` : `Cacher ${c.nom}`} title={cachee ? `Réafficher ${c.nom}` : `Cacher ${c.nom} sans la supprimer`} onClick={basculer}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+        <circle cx="12" cy="12" r="3" />
+        {cachee && <path d="M4 4l16 16" />}
+      </svg>
+    </button>
+  )
+}
+
 /** Couleur d'une nouvelle courbe : la première couleur du stylo pas encore prise sur la page. */
 function couleurLibre(courbes: Courbe[], autres: { couleur: string }[] = []): string {
   const ordre = [COULEURS_STYLO[1], COULEURS_STYLO[0], COULEURS_STYLO[2], COULEURS_STYLO[3]]
@@ -204,12 +220,35 @@ export function PaletteTraceur({
     }
   }, [edition, editee])
   const elementsPage = annotations.pages.get(cle) ?? []
+  enregistrerFonctionsPage(elementsPage)
   // Lot 3 du 11/12/2026 : les noms des fonctions par morceaux et des transformées sont pris aussi.
   const nom = editee && estFonction(editee) ? editee.nom : nomLibre(elementsPage, NOMS_COURBES)
   const morceauxPage = elementsPage.filter(parMorceauxLisible)
   // Fonction par morceaux tapée dans la case (« x² si x < 1 ; 2x − 1 sinon ») : lue à part.
   const morceauxTapes = !editee && ressembleMorceaux(saisie) ? decouperSaisieMorceaux(saisie) : null
   const lectureTapee = morceauxTapes?.ok ? lireMorceaux(morceauxTapes.morceaux, page.angle) : null
+  // Ajouts au lot 3 (11/12/2026) : fonction construite à partir d'autres (« h(x) = f(x)/g(x) », « f(g(x)) », « f′(x) »). Un nom de
+  // courbe-fonction de la page suivi de « ( » est un appel ; une autre lettre reste un curseur (lecture d'avant).
+  const fonctionsPage = courbes.filter(estFonction)
+  // Les fonctions de la page (celle qu'on modifie comprise : « h(x) = h(x) + 1 » est une boucle) ; le nom d'une NOUVELLE fonction n'en est
+  // pas un (« k(x − 2)² » tapé quand le prochain nom libre est k reste un curseur k).
+  const nomsAppelables = new Set(fonctionsPage.map((c) => c.nom))
+  const appelsLus = !morceauxTapes && saisie.trim() && (!editee || estFonction(editee)) ? lireAppels(saisie, nomsAppelables) : null
+  const appelsTapes = appelsLus && appelsLus.appels.length ? appelsLus.appels : null
+  /** La fonction qui appelle les autres, vérifiée (boucle, fonction illisible) : courbe à poser ou message. */
+  const courbeAvecAppels = (base: Courbe): { ok: true; courbe: Courbe } | { ok: false; erreur: string } => {
+    const appels = appelsTapes ?? []
+    const graphe: Record<string, string[]> = Object.fromEntries(fonctionsPage.filter((c) => c.id !== base.id).map((c) => [c.nom, appelsDe(c)]))
+    graphe[base.nom] = appels
+    const boucle = boucleAppels(base.nom, graphe)
+    if (boucle) return { ok: false, erreur: boucle }
+    const lettres = parametresAppels(saisie, appels)
+    const saisieNette = sansPrefixe(saisie)
+    const courbe: Courbe = base.id === editee?.id ? { ...courbeModifiee(base, { sorte: 'fonction', saisie: saisieNette, params: lettres }), appels } : { ...base, saisie: saisieNette, appels, ...(lettres.length ? { params: Object.fromEntries(lettres.map((n) => [n, { ...PARAMETRE_DEFAUT }])) } : {}) }
+    const essai = resoudreAppels(courbe, page.angle, Date.now(), [...fonctionsPage.filter((c) => c.id !== courbe.id), courbe])
+    if (!essai.ok) return { ok: false, erreur: essai.erreur }
+    return { ok: true, courbe }
+  }
   // Une seule case (planche 2 de « projection 2 ») : fonction, équation, inéquation ou courbe paramétrée, reconnue seule.
   const apercu = saisie.trim() ? lireCourbe(saisie, page.angle) : null
   const genreTape = editee ? (estFonction(editee) ? 'fonction' : sorteDe(editee)) : apercu?.ok ? apercu.sorte : 'fonction'
@@ -233,6 +272,17 @@ export function PaletteTraceur({
     setErreur(null)
   }
   const modifier = (c: Courbe) => {
+    if (appelsTapes) {
+      const a = courbeAvecAppels(c)
+      if (!a.ok) return setErreur(a.erreur)
+      setErreur(null)
+      prendrePassages(c.id)
+      annotations.noterModif(cle, c)
+      annotations.remplacer(cle, a.courbe)
+      setSaisie(edition?.brouillon ?? '')
+      setEdition(null)
+      return
+    }
     const r = lireModification(c, saisie, page.angle)
     if (!r.ok) return setErreur(r.erreur)
     setErreur(null)
@@ -240,10 +290,27 @@ export function PaletteTraceur({
       // La famille parcourue par l'animation montrait l'ancienne expression : oubliée.
       prendrePassages(c.id)
       annotations.noterModif(cle, c)
-      annotations.remplacer(cle, r.courbe)
+      // Elle n'appelle plus d'autres fonctions : lue comme avant.
+      const n = { ...r.courbe }
+      delete n.appels
+      annotations.remplacer(cle, n)
+    } else if (c.appels) {
+      annotations.noterModif(cle, c)
+      const n = { ...c }
+      delete n.appels
+      annotations.remplacer(cle, n)
     }
     setSaisie(edition?.brouillon ?? '')
     setEdition(null)
+  }
+
+  /** Œil (ajouts au lot 3 du 11/12/2026) : cacher / réafficher sans supprimer — une étape d'annuler, deux écrans. */
+  const basculerMasquee = (c: Courbe) => {
+    annotations.noterModif(cle, c)
+    const n: Courbe = { ...c }
+    if (estMasquee(c)) delete n.masquee
+    else n.masquee = true
+    annotations.remplacer(cle, n)
   }
 
   const tracer = () => {
@@ -254,6 +321,15 @@ export function PaletteTraceur({
       const p: ParMorceaux = { genre: 'parMorceaux', id: `${projection.id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, nom, couleur: couleurLibre(courbes, morceauxPage), epaisseur: Math.max(4, EPAISSEURS[outils.epaisseur]), morceaux: morceauxTapes.morceaux }
       annotations.ajouter(cle, p)
       setSaisie('')
+      return
+    }
+    if (appelsTapes) {
+      const a = courbeAvecAppels({ genre: 'courbe', id: `${projection.id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, nom, saisie: '', couleur: couleurLibre(courbes, morceauxPage), epaisseur: Math.max(4, EPAISSEURS[outils.epaisseur]) })
+      if (!a.ok) return setErreur(a.erreur)
+      setErreur(null)
+      annotations.ajouter(cle, a.courbe)
+      setSaisie('')
+      if (!a.courbe.params) replier?.()
       return
     }
     const lu = lireCourbe(saisie, page.angle)
@@ -403,9 +479,14 @@ export function PaletteTraceur({
           </p>
         )}
         <span className="traceur-apercu" aria-live="polite">
-          {lectureTapee?.ok ? <MathInline tex={`${nom}(x) = ${lectureTapee.latex}`} /> : apercu?.ok && !morceauxTapes ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
+          {lectureTapee?.ok ? <MathInline tex={`${nom}(x) = ${lectureTapee.latex}`} /> : appelsTapes ? <MathInline tex={`${nom}(x) = ${latexAppels(saisie, appelsTapes, page.angle) ?? ''}`} /> : apercu?.ok && !morceauxTapes ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
         </span>
-        {apercu?.ok && !morceauxTapes && <BadgeGenre sorte={apercu.sorte} />}
+        {apercu?.ok && !morceauxTapes && !appelsTapes && <BadgeGenre sorte={apercu.sorte} />}
+        {appelsLus && appelsLus.inconnus.length > 0 && (
+          <p className="traceur-aide traceur-appels-note" role="status">
+            {appelsLus.inconnus.map((n) => `${n} n’existe pas sur cette page`).join(' ; ')} : {appelsLus.inconnus.length > 1 ? 'ces lettres sont lues' : 'la lettre est lue'} comme un curseur (produit), comme avant.
+          </p>
+        )}
         {erreur && (
           <p id={`${idChamp}-erreur`} className="traceur-erreur" role="alert">
             {erreur}
@@ -422,7 +503,7 @@ export function PaletteTraceur({
                 const nomLisible = c.sorte === 'parametree' ? `(${c.saisie} ; ${c.saisieY ?? ''})` : c.saisie
                 const strict = c.sorte === 'region' && !/<=|>=/.test(c.saisie)
                 return (
-                  <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}${enModification}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
+                  <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}${enModification}${estMasquee(c) ? ' traceur-courbe--masquee' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
                     <span className={`traceur-pastille${strict ? ' traceur-pastille--tirets' : ''}`} aria-hidden="true" />
                     <button type="button" className="traceur-choisir" aria-pressed={detail?.id === c.id} title="Toucher pour voir ses réglages" onClick={() => setChoisie(c.id)}>
                       <MathInline tex={tex} />
@@ -430,15 +511,18 @@ export function PaletteTraceur({
                     <button type="button" className="traceur-modifier" aria-label={`Modifier ${nomLisible}`} aria-pressed={!!enModification} title="Modifier l’expression (même couleur, mêmes réglages)" onClick={() => (enModification ? annulerEdition() : commencerEdition(c))}>
                       <Pictogramme nom="crayon" taille={16} />
                     </button>
+                    <BoutonOeil c={c} basculer={() => basculerMasquee(c)} />
                     <button type="button" className="traceur-retirer" aria-label={`Retirer ${nomLisible}`} title="Retirer" onClick={() => annotations.retirer(cle, c.id)}>
                       <Pictogramme nom="fermer" taille={16} />
                     </button>
                   </li>
                 )
               }
-              const l = lireFonction(c.saisie, page.angle)
+              const appels = appelsDe(c)
+              const l = appels.length ? { ok: latexAppels(c.saisie, appels, page.angle) !== null, latex: latexAppels(c.saisie, appels, page.angle) ?? '' } : lireFonction(c.saisie, page.angle)
+              const erreurAppels = appels.length ? resoudreAppels(c, page.angle, Date.now(), elementsPage) : null
               return (
-                <li key={c.id} className={`traceur-courbe traceur-courbe--fonction${enModification}`} style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
+                <li key={c.id} className={`traceur-courbe traceur-courbe--fonction${enModification}${estMasquee(c) ? ' traceur-courbe--masquee' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
                   <span className="traceur-pastille" aria-hidden="true" />
                   {/* Toucher l'expression : elle revient dans la case pour être modifiée (retours du 02/12/2026). */}
                   <button
@@ -454,9 +538,15 @@ export function PaletteTraceur({
                       <Pictogramme nom="crayon" taille={15} />
                     </span>
                   </button>
+                  <BoutonOeil c={c} basculer={() => basculerMasquee(c)} />
                   <button type="button" className="traceur-retirer" aria-label={`Retirer la courbe ${c.nom}`} title={`Retirer la courbe ${c.nom}`} onClick={() => annotations.retirer(cle, c.id)}>
                     <Pictogramme nom="fermer" taille={16} />
                   </button>
+                  {erreurAppels && !erreurAppels.ok && (
+                    <p className="traceur-erreur traceur-appels-erreur" role="status">
+                      {erreurAppels.erreur}
+                    </p>
+                  )}
                 </li>
               )
             })}

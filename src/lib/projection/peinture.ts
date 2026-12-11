@@ -12,6 +12,7 @@ import { peindreApresAnalyse, peindreAvantAnalyse } from './analysePeinture'
 import { peindreApresStat, peindreAvantStat } from './statistiquePeinture'
 import { peindreApresFonctions, peindreAvantFonctions } from './fonctionsPeinture'
 import { GRIS_ORIGINALE, originalesGrisees } from './fonctionsOutils'
+import { elementsAffiches, enregistrerFonctionsPage, estMasquee } from './appelsFonctions'
 import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
@@ -164,9 +165,13 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   x.lineCap = 'round'
   const maintenant = Date.now()
   const r = repereVue(page)
+  // Ajouts au lot 3 (11/12/2026, `appelsFonctions.ts`) : fonctions de la page retenues (une fonction peut en appeler une autre, même
+  // cachée) ; puis ce qui s'appuie sur une courbe cachée n'est pas dessiné.
+  enregistrerFonctionsPage(elements)
+  elements = elementsAffiches(elements)
   // Régions (inéquations, planche 2 de « projection 2 ») tout en dessous : on voit le quadrillage au travers.
   // Tableau de valeurs « courbe cachée au début » (planche 3) : la courbe n'est pas dessinée.
-  courbes = courbes.filter((c) => !courbeCachee(elements, c.id))
+  courbes = courbes.filter((c) => !courbeCachee(elements, c.id) && !estMasquee(c))
   peindreRegions(x, courbes, page, maintenant)
   peindreAvantLieux(x, elements, page, maintenant)
   peindreAvantCourbes(x, elements, courbes, page, maintenant, (c, v) => polylignesCourbe(c, page.angle, r, v))
