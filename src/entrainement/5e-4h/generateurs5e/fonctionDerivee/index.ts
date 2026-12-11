@@ -484,6 +484,9 @@ export function genererComposee(options?: { forcerTrig?: boolean }): ExerciceFon
     () => {
       const noyau = options?.forcerTrig === true ? noyauTrig() : options?.forcerTrig === false ? noyauNonTrigComposee() : noyauComposee();
       const atome: AtomeDerivable = { noyau, coeff: entierNonNul(4), ...interieurNonTrivial() };
+      // Jamais de « fausse composée » k ⁄ (ax) (audit « exercices bidons », 10/12/2026) : elle s'écrit −k′ ⁄ x et la
+      // dérivation en chaîne y est inutile. Intérieure retirée dans ce seul cas (les autres tirages sont inchangés).
+      while (noyau.type === "monome" && noyau.exposant === -1 && atome.interieurB === 0) Object.assign(atome, interieurNonTrivial());
       // k/(ax+b)ⁿ se lit AUSSI comme un quotient (numérateur constant k) : les deux lectures
       // sont acceptées (audit 5c5a, point 24, décision K).
       if (noyau.type === "monome" && noyau.exposant < 0) {

@@ -14,8 +14,11 @@
  * mais la calculatrice ne donne pas la réponse (dériver, résoudre) : `calcul` absent (décision de
  * l'utilisateur, 24/11/2026 : `exacte` seulement si la calculatrice donnerait directement la réponse).
  *
- * 5gen29 — aucun cas particulier : la racine double (aucun extremum) et l'absence de point
- * d'inflexion sont des verdicts. `forme` = type × nature des racines × niveau. Racines
+ * 5gen29 — la racine double (aucun extremum) et l'absence de point d'inflexion sont des verdicts.
+ * Cas particuliers (audit « exercices bidons », décision du professeur du 10/12/2026 ; mêmes pour 5gen31) :
+ * `point-critique-nul` (0 racine de f′ : f′ = ax² + bx ou kx², Δ inutile et f(0) se lit), `inflexion-en-0`
+ * (polynôme sans terme en x² quand f″ est étudiée : f″ = 6ax), `translation-nulle` (rationnelle c ⁄ (x² + k),
+ * h = 0 : point critique x = 0 immédiat). `forme` = type × nature des racines × niveau. Racines
  * irrationnelles (1 ± √2…) : valeurs EXACTES f(e ± √r) = A ± B√r exigées (lot C) ; `calcul` absent
  * partout (la calculatrice ne donne pas la réponse d'une étude).
  * Le niveau avancé (f'') n'existe pas dans la variante « rationnelle avec CE » : pas de paramètre au
@@ -71,12 +74,21 @@ export function profilTangente(e: ExerciceTangente): ProfilInstance {
  * données ; décochée = à calculer. Marqueur d'absence : `derivees-a-calculer`. */
 export const PARAMETRES_ETUDE_LOCALE = [{ id: "derivees-a-calculer", label: "Dérivées f′ (et f″) données (décoché : à calculer)", variete: true }];
 
+export const LIBELLE_CAS_ETUDE_LOCALE = "Inclure un cas particulier (point critique ou point d'inflexion en x = 0, ou fonction rationnelle non translatée)";
+
+/** Cas particuliers d'une étude locale (5gen29, et le noyau de 5gen31) — voir l'en-tête. */
+export function casParticuliersEtudeLocale(e: ExerciceEtudeLocale): (string | false)[] {
+  if (e.type === "polynomiale")
+    return [e.racinesFPrime.some((r) => r.exact && r.valeur.num === 0) && "point-critique-nul", e.b === 0 && e.racinesFSeconde.length > 0 && "inflexion-en-0"];
+  return [e.e === 0 && "translation-nulle"];
+}
+
 export function profilEtudeLocale(e: ExerciceEtudeLocale): ProfilInstance {
   // Lot D : racines simples ou double (= extremums ou non) est le VERDICT (groupes à verdict) — hors
   // de la `forme` ; irrationnelle reste visible dans la forme (elle n'est pas dans un groupe). Lot C :
   // valeurs exactes partout, `calcul` absent (la calculatrice ne fait pas l'étude).
   const nature = e.type === "polynomiale" ? (e.natureRacines === "irrationnelle" ? "-irrationnelle" : "-rationnelle") : "";
-  return { casParticulier: e.deriveesACalculer ? "derivees-a-calculer" : null, forme: `${e.type}${nature}-${e.niveau}` };
+  return { casParticulier: cas([...casParticuliersEtudeLocale(e), !!e.deriveesACalculer && "derivees-a-calculer"]), forme: `${e.type}${nature}-${e.niveau}` };
 }
 
 export function profilLectureGraphiqueDerivees(e: ExerciceLectureGraphiqueDerivees): ProfilInstance {

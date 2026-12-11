@@ -4,6 +4,8 @@ import type { ExerciceAbsolue, PhaseAbsolue } from "./generateurs56/valeurAbsolu
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceAbsolue } from "./generateurs56/valeurAbsolueEquations";
 import type { IdVarianteAbsolue } from "./generateurs56/valeurAbsolueEquations";
 import { DEFINITION_ABSOLUE } from "./generateurs56/valeurAbsolueEquations/ui/definition";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilAbsolue } from "./generateurs56/valeurAbsolueEquations/exportEvaluation";
 
 /**
  * `56gen18` — « Équations et inéquations avec valeurs absolues » (5e (6h), « Nombres réels et suites »,
@@ -17,6 +19,8 @@ const CONFIG: ConfigAppEcrans<ExerciceAbsolue, PhaseAbsolue> = {
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceAbsolue,
   genererVariante: (id) => construireAvecVarianteId(id as IdVarianteAbsolue),
+  // Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026).
+  casParticulier: casParticulierFacultatif("56gen18", profilAbsolue),
   eyebrow: "5e (6h) — Entraînement",
   sousTitre: "Nombres réels et suites",
 };

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { AppMixte56 } from "./commun56/AppMixte56";
-import { CATALOGUE_MANUEL, DEFINITION_LIMITE_MANUEL, estLimiteManuel, genererLimiteManuel } from "./generateurs56/limitesReconnaissance/manuel56";
+import { CATALOGUE_MANUEL, DEFINITION_LIMITE_MANUEL, estLimiteManuel, genererLimiteManuel, profilLimiteManuel } from "./generateurs56/limitesReconnaissance/manuel56";
 import type { ExerciceLimiteManuel, PhaseManuel } from "./generateurs56/limitesReconnaissance/manuel56";
 import { correctionDetailleeLimite, lettrePhaseLimite } from "./generateurs56/limitesReconnaissance/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -72,7 +72,7 @@ import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
 import { profilLimite } from "../5e-4h/generateurs5e/profilsEvaluationLimites20-21";
 
 /** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
-const CAS = casParticulierFacultatif<ExerciceLimite | ExerciceLimiteManuel>("56gen57", (x) => (estLimiteManuel(x) ? { casParticulier: null } : profilLimite(x)));
+const CAS = casParticulierFacultatif<ExerciceLimite | ExerciceLimiteManuel>("56gen57", (x) => (estLimiteManuel(x) ? profilLimiteManuel(x) : profilLimite(x)));
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 

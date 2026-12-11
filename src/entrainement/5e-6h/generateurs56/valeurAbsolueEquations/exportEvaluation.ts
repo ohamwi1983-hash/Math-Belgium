@@ -67,11 +67,18 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** `forme` = variante + symbole (structure reproduite), JAMAIS le signe de c (verdict). Pas de `calcul`. */
+/** `forme` = variante + symbole (structure reproduite), JAMAIS le signe de c. Pas de `calcul`.
+ * Cas particuliers (audit « exercices bidons », décision du professeur du 10/12/2026 — l'exemple même de la règle
+ * « équation sans solution réglée en une ligne ») : second membre négatif (`second-membre-negatif` : S = ∅ ou ℝ sans
+ * calcul) ou nul (`second-membre-nul` : une seule équation, pas d'encadrement). Par défaut, les inéquations gardent
+ * deux issues (entre / à l'extérieur, selon le symbole). */
 export function profilAbsolue(e: E): ProfilInstance {
   const symbole = e.symbole === "=" ? "egal" : e.symbole === "<" || e.symbole === "\\leq" ? "petit" : "grand";
-  return { casParticulier: null, forme: e.variante === "inequation" || e.variante === "carre" ? `${e.variante}|${symbole}` : e.variante };
+  const cas = e.signe === "negatif" ? "second-membre-negatif" : e.signe === "nul" ? "second-membre-nul" : null;
+  return { casParticulier: cas, forme: e.variante === "inequation" || e.variante === "carre" ? `${e.variante}|${symbole}` : e.variante };
 }
+
+export const LIBELLE_CAS_ABSOLUE = "Inclure un cas particulier (second membre négatif ou nul)";
 
 export const adaptateurEvaluationAbsolue: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Équations et inéquations avec valeurs absolues — Évaluation",
@@ -87,4 +94,5 @@ export const adaptateurEvaluationAbsolue: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilAbsolue,
+  libelleCasParticulier: LIBELLE_CAS_ABSOLUE,
 };

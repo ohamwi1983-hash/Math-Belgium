@@ -1,3 +1,4 @@
+import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { Frag } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
@@ -31,6 +32,14 @@ function poids(e: E, p: PhaseTrigoLim): number {
   if (ph.length === 2) return p === "methode" ? 1.5 : 2.5;
   return ph.indexOf(p) === 2 ? 2 : 1;
 }
+
+/** Cas particulier `a-egal-1` (audit « exercices bidons », décision du professeur du 10/12/2026) : quotient et (1 − cos)/… avec a = 1 — le facteur a (ou a²) du
+ * changement de variable u = ax disparaît. */
+export function profilLimitesTrigo(e: E): ProfilInstance {
+  return { casParticulier: (e.variante === "quotient" || e.variante === "unMoinsCos") && e.a === 1 ? "a-egal-1" : null, forme: `${e.variante}|${e.forme}` };
+}
+
+export const LIBELLE_CAS_LIMITES_TRIGO = "Inclure un cas particulier (argument x : a = 1, pas de changement de variable)";
 
 export const adaptateurEvaluationTrigoLim = adaptateurEcrans56<E, PhaseTrigoLim>({
   def: DEFINITION_TRIGO_LIM,
@@ -69,5 +78,6 @@ export const adaptateurEvaluationTrigoLim = adaptateurEcrans56<E, PhaseTrigoLim>
   },
   reponsesAcceptees: () => [[tx("Toute écriture exacte équivalente")]],
   criteres: (e) => ({ methode: 1, piege: e.variante === "cotes" || (e.variante === "infini" && e.forme === "sinSurX") ? 1 : 0, nombres: 0 }),
-  profil: (e) => ({ casParticulier: null, forme: `${e.variante}|${e.forme}` }),
+  profil: profilLimitesTrigo,
+  libelleCasParticulier: LIBELLE_CAS_LIMITES_TRIGO,
 });

@@ -18,6 +18,7 @@ import { correctionDetailleeEtudierFonction, lettresLectureEtudierFonction } fro
 import { asymptotesLatex } from "./figures";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceEtudierFonction } from "./index";
 import { profilEtudierFonction } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees31-33";
+import { LIBELLE_CAS_ETUDE_LOCALE } from "../../../5e-4h/generateurs5e/profilsEvaluationDerivees28-30";
 import type { ExerciceRationnelleAO } from "../../../5e-4h/core5e/etudierFonction.types";
 import type { ExerciceEtudeLocale } from "../../../5e-4h/core5e/etudeLocale.types";
 
@@ -213,5 +214,6 @@ export const adaptateurEvaluationEtudierFonction: AdaptateurFeuilleExercices<Exe
   bareme: baremeEtudierFonction,
   enoncePapier: enoncePapierEtudierFonction,
   profilInstance: profilEtudierFonction,
+  libelleCasParticulier: LIBELLE_CAS_ETUDE_LOCALE,
   groupesVerdict: GROUPES_VERDICT_ETUDIER_FONCTION,
 };

@@ -83,11 +83,14 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-/** Profil de tirage équilibré : aucun cas particulier (le sens au départ est le verdict du choix
- * fermé, tiré 50/50) ; `calcul` = mode (sin φ remarquable ou touche sin⁻¹). */
+/** Profil de tirage équilibré : le sens au départ est le verdict du choix fermé (tiré 50/50, jamais filtré) ;
+ * `calcul` = mode (sin φ remarquable ou touche sin⁻¹). Cas particulier `depart-centre` (audit « exercices bidons », décision du professeur du 10/12/2026) : départ à la
+ * hauteur du centre (sin φ = 0) — φ = 0 ou π se lit, sans sin⁻¹ ni choix entre deux angles. */
 export function profilPhiHorsExtremum(e: E): ProfilInstance {
-  return { casParticulier: null, calcul: e.mode === "exact" ? "exacte" : "calculatrice" };
+  return { casParticulier: e.m.n === 0 ? "depart-centre" : null, calcul: e.mode === "exact" ? "exacte" : "calculatrice" };
 }
+
+export const LIBELLE_CAS_PHI_HORS_EXTREMUM = "Inclure un cas particulier (départ à la hauteur du centre : φ = 0 ou π)";
 
 export const adaptateurEvaluationPhiHorsExtremum: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Choisir φ quand le départ n'est pas un extremum — Évaluation",
@@ -103,4 +106,5 @@ export const adaptateurEvaluationPhiHorsExtremum: AdaptateurFeuilleExercices<E> 
   bareme,
   enoncePapier,
   profilInstance: profilPhiHorsExtremum,
+  libelleCasParticulier: LIBELLE_CAS_PHI_HORS_EXTREMUM,
 };

@@ -65,6 +65,11 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { correctionDetailleeEtudeLocale, lettreEcranEtudeLocale } from "./generateurs56/etudeLocale/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilEtudeLocale, PARAMETRES_ETUDE_LOCALE } from "../5e-4h/generateurs5e/profilsEvaluationDerivees28-30";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen87", profilEtudeLocale, PARAMETRES_ETUDE_LOCALE);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -76,7 +81,7 @@ function avecMode(e: ExerciceEtudeLocale, mode: ModeDerivees): ExerciceEtudeLoca
 }
 
 function nouvelleSession(mode: ModeDerivees = "donnees"): EtatSessionEtudeLocale {
-  return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(genererExerciceEtudeLocaleLibre(), mode));
+  return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, genererExerciceEtudeLocaleLibre), mode));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -242,7 +247,7 @@ export function App56gen87() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(construireAvecVarianteId(id), mode)));
+    setEtat(demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id), mode)));
   }
 
   function changerMode(m: ModeDerivees) {

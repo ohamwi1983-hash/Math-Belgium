@@ -3,6 +3,11 @@ import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceFormeSinus } from "./generateurs56/formeSinus";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceFormeSinus } from "./generateurs56/formeSinus";
 import { DEFINITION_FORME_SINUS_ECRAN } from "./generateurs56/formeSinus/ecran";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilFormeSinus } from "./generateurs56/formeSinus/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen47", profilFormeSinus);
 
 /**
  * `56gen47` — « Écrire une sinusoïde sous la forme A sin(ωx + φ) + b » (5e (6h), « Fonctions trigonométriques »,
@@ -18,6 +23,7 @@ const CONFIG: ConfigAppEcrans<ExerciceFormeSinus, string> = {
   definition: DEFINITION_FORME_SINUS_ECRAN,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceFormeSinus,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
 };
 

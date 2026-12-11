@@ -86,9 +86,14 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
+/** Cas particulier `sans-dephasage` (audit « exercices bidons », décision du professeur du 10/12/2026) : ψ = 0 dans l'expression donnée (cosinus, −cosinus, −sinus) —
+ * l'addition de ±π/2 ou π et sa réduction dans ]−π ; π] se font sans calcul. « Grande roue » : ψ = 0 est son objet. */
 export function profilFormeSinus(e: E): ProfilInstance {
-  return { casParticulier: null, forme: e.variante };
+  const sansDephasage = (e.variante === "cosinus" || e.variante === "moinsCosinus" || e.variante === "moinsSinus") && e.psi.n === 0;
+  return { casParticulier: sansDephasage ? "sans-dephasage" : null, forme: e.variante };
 }
+
+export const LIBELLE_CAS_FORME_SINUS = "Inclure un cas particulier (sans déphasage dans l'expression donnée)";
 
 export const adaptateurEvaluationFormeSinus: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Écrire une sinusoïde sous la forme A sin(ωx + φ) + b — Évaluation",
@@ -104,4 +109,5 @@ export const adaptateurEvaluationFormeSinus: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilFormeSinus,
+  libelleCasParticulier: LIBELLE_CAS_FORME_SINUS,
 };

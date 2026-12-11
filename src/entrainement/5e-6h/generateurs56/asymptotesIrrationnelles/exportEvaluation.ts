@@ -1,3 +1,4 @@
+import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { Frag } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
@@ -24,6 +25,15 @@ function poids(e: E, p: PhaseIrrationnelle): number {
   return phasesIrrationnelle(e).length === 4 ? 1 : 2;
 }
 
+/** Cas particulier `radicande-sans-constante` (audit « exercices bidons », décision du professeur du 10/12/2026, cohérent avec 5gen1) : αx + β + √(c²x² + dx) — le
+ * domaine se trouve par une mise en évidence (x = 0 se lit) au lieu de Δ. */
+export function profilIrrationnelle(e: E): ProfilInstance {
+  if (e.variante !== "affineRacine") return { casParticulier: null, forme: `quotientRacine|${e.forme}` };
+  return { casParticulier: e.e === 0 ? "radicande-sans-constante" : null, forme: `affineRacine|${e.plus.m !== 0 && e.moins.m !== 0 ? "deuxAO" : "ahAo"}|${e.racines ? "racines" : "R"}` };
+}
+
+export const LIBELLE_CAS_IRRATIONNELLE = "Inclure un cas particulier (radicande sans terme constant)";
+
 export const adaptateurEvaluationIrrationnelle = adaptateurEcrans56<E, PhaseIrrationnelle>({
   def: DEFINITION_IRRATIONNELLE,
   titreDocument: "Asymptotes d'une fonction irrationnelle — Évaluation",
@@ -49,5 +59,6 @@ export const adaptateurEvaluationIrrationnelle = adaptateurEcrans56<E, PhaseIrra
         ],
   reponsesAcceptees: () => [[tx("Asymptotes notées AV ≡ x = a, AH ≡ y = b, AO ≡ y = mx + p")]],
   criteres: () => ({ methode: 1, piege: 1, nombres: 0 }),
-  profil: (e) => ({ casParticulier: null, forme: e.variante === "affineRacine" ? `affineRacine|${e.plus.m !== 0 && e.moins.m !== 0 ? "deuxAO" : "ahAo"}|${e.racines ? "racines" : "R"}` : `quotientRacine|${e.forme}` }),
+  profil: profilIrrationnelle,
+  libelleCasParticulier: LIBELLE_CAS_IRRATIONNELLE,
 });

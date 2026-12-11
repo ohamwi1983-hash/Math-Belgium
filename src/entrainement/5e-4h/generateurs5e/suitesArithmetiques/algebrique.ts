@@ -180,6 +180,11 @@ function genererSousCasD(): ExerciceAlgebriqueSommeSnD {
   return { famille: "algebriqueSommeSn", sousCas: "D", u1, r, n, sn, k, xReel };
 }
 
+/** Raison algébrique r(x) qui vaut 0 en la solution (sous-cas B et C). */
+function raisonTrouveeNulle(e: ExerciceAlgebriqueSommeSn): boolean {
+  return (e.sousCas === "B" || e.sousCas === "C") && e.r.a * e.xReel + e.r.b === 0;
+}
+
 function genererSousCasBrut(sousCas: SousCasSommeSn): ExerciceAlgebriqueSommeSn {
   switch (sousCas) {
     case "A":
@@ -196,11 +201,13 @@ function genererSousCasBrut(sousCas: SousCasSommeSn): ExerciceAlgebriqueSommeSn 
 /** La valeur de Sₙ (k) est une DONNÉE (sous-cas A, B, C) ou la réponse de l'écran « Calcule Sₙ »
  * (sous-cas D) : toujours un entier de valeur absolue ≤ 999 — un x fractionnaire donnait sinon
  * « S₉ = 105/2 » dans environ 20 % des tirages, et des sommes au-delà de 1 000. Retirage jusqu'à
- * satisfaire la contrainte (atteinte en quelques essais). */
+ * satisfaire la contrainte (atteinte en quelques essais).
+ * Sous-cas B et C : jamais de raison trouvée NULLE (audit « exercices bidons », 10/12/2026 — suite constante,
+ * Sₙ = n·u₁ se voit sans résoudre) ; contrainte ajoutée dans la même boucle (seuls ces tirages changent). */
 export function construireSommeSnAvecSousCas(sousCas: SousCasSommeSn): ExerciceAlgebriqueSommeSn {
   let exercice = genererSousCasBrut(sousCas);
   for (let tentative = 0; tentative < 500; tentative++) {
-    if (Number.isInteger(exercice.k) && Math.abs(exercice.k) <= VALEUR_ABSOLUE_MAX) return exercice;
+    if (Number.isInteger(exercice.k) && Math.abs(exercice.k) <= VALEUR_ABSOLUE_MAX && !raisonTrouveeNulle(exercice)) return exercice;
     exercice = genererSousCasBrut(sousCas);
   }
   return exercice;

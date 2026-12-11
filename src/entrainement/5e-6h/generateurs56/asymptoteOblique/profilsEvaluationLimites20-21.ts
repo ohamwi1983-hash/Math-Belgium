@@ -64,8 +64,9 @@ export function profilLimite(e: ExerciceLimite): ProfilInstance {
 /** Paramètres de l'asymptote oblique y = mx + p (notation de la 5e (6h)) que le professeur choisit d'inclure (cases cochées
  * par défaut) ; une case décochée impose ce paramètre neutre dans toutes les questions de la ligne. */
 export const PARAMETRES_ASYMPTOTE_OBLIQUE = [
-  { id: "a-egal-1", label: "Pente m ≠ ±1" },
-  { id: "b-nul", label: "Ordonnée à l'origine p ≠ 0" },
+  // `variete` (audit « exercices bidons », 10/12/2026) : m = ±1 et p = 0 sont des résultats, le calcul reste entier.
+  { id: "a-egal-1", label: "Pente m ≠ ±1", variete: true },
+  { id: "b-nul", label: "Ordonnée à l'origine p ≠ 0", variete: true },
 ];
 
 export const LIBELLE_CAS_ASYMPTOTE_OBLIQUE = "Inclure un cas particulier (dénominateur égal à x)";

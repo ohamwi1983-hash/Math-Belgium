@@ -10,6 +10,9 @@
  * sans extremum) est le VERDICT de l'étude — plus un cas particulier, hors de la `forme`, groupes à
  * verdict `groupe_extremums_poly` / `groupe_extremums_ao` (exportEvaluation). Lot C : ordonnées
  * EXACTES (e ± √r compris), `calcul` absent (la calculatrice ne fait pas l'étude).
+ * Cas particuliers du noyau d'étude locale (`point-critique-nul`, `inflexion-en-0`, `translation-nulle` : voir
+ * 5gen29, `casParticuliersEtudeLocale`). Rationnelle à asymptote oblique : rien (le point critique x = 0 y est
+ * CALCULÉ, (x + 2)² = 4, il ne se voit pas dans l'énoncé).
  *
  * 5gen32 — `forme` = famille (gouttière, cylindre, affiche ×2, fenêtre ×2, boîte sans couvercle,
  * cubique retirée), avec l'application
@@ -28,6 +31,7 @@ import type { ProfilInstance } from "../../export/genererFeuilleExercices";
 import type { ExerciceEtudierFonction } from "../core5e/etudierFonction.types";
 import type { ExerciceOptimisation } from "../core5e/optimisationGeometrique.types";
 import type { ExerciceContexteEconomique } from "../core5e/contexteEconomique.types";
+import { casParticuliersEtudeLocale } from "./profilsEvaluationDerivees28-30";
 
 // ============================================================================
 // 5gen31 — étudier une fonction.
@@ -40,7 +44,8 @@ export function profilEtudierFonction(e: ExerciceEtudierFonction): ProfilInstanc
   }
   const n = e.noyau;
   const irrationnelle = n.type === "polynomiale" && n.racinesFPrime.some((r) => !r.exact);
-  return { casParticulier: null, forme: irrationnelle ? `${n.type}-irrationnelle` : n.type };
+  const presents = casParticuliersEtudeLocale(n).filter((c): c is string => !!c);
+  return { casParticulier: presents.length ? presents.join("+") : null, forme: irrationnelle ? `${n.type}-irrationnelle` : n.type };
 }
 
 // ============================================================================

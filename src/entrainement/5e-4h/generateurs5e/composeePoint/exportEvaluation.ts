@@ -67,12 +67,16 @@ function bareme(e: E): BaremeExercice {
 }
 
 /** `forme` = variante | ordre (f∘g ou g∘f) : même structure d'une série à l'autre ; l'existence est
- * le verdict (jamais dans `forme`, jamais un cas particulier) ; tout est exact. */
+ * le verdict (jamais dans `forme`, jamais un cas particulier) ; tout est exact. Cas particulier
+ * `evaluee-en-0` (audit « exercices bidons », décision du professeur du 10/12/2026) : composée évaluée en 0 —
+ * la valeur intermédiaire (terme constant de l'intérieure) se lit sans calcul. */
 export function profilComposeePoint(e: E): ProfilInstance {
   // Pas de `calcul` (revue des profils, 24/11/2026) : la calculatrice ne donne pas la réponse, tiré
   // que la calculatrice soit interdite ou autorisée.
-  return { casParticulier: null, forme: `${e.variante}|${e.ordre}` };
+  return { casParticulier: e.a === 0 ? "evaluee-en-0" : null, forme: `${e.variante}|${e.ordre}` };
 }
+
+export const LIBELLE_CAS_COMPOSEE_POINT = "Inclure un cas particulier (composée évaluée en 0)";
 
 export const adaptateurEvaluationComposeePoint: AdaptateurFeuilleExercices<E> = {
   titreDocument: "Composée en un point — Évaluation",
@@ -88,4 +92,5 @@ export const adaptateurEvaluationComposeePoint: AdaptateurFeuilleExercices<E> = 
   bareme,
   enoncePapier,
   profilInstance: profilComposeePoint,
+  libelleCasParticulier: LIBELLE_CAS_COMPOSEE_POINT,
 };

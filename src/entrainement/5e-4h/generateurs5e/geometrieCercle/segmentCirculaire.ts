@@ -26,14 +26,18 @@ function entierAleatoire(min: number, max: number): number {
 
 /** Tire (r,c) tel que la corde reste dans une plage lisible (θ∈]10°;170°[, jamais un segment quasi
  * dégénéré) — retry BORNÉ, même patron "for tentative in range(N)" déjà établi ailleurs sur la
- * plateforme. */
-export function tirerRC(rMin: number, rMax: number): { r: number; c: number } {
+ * plateforme. `cordeMinDemiRayon` (segment circulaire seulement — audit « exercices bidons », décision du
+ * professeur du 10/12/2026) : corde ≥ r/2 et aire du segment arrondie à l'unité ≥ 2 — sinon elle vaut « ≈ 0 »
+ * ou « ≈ 1 » et paraît fausse (avec la seule corde ≥ r/2, encore 6 % de tirages, petits rayons) ; contrainte
+ * ajoutée dans la même boucle (seuls ces tirages changent). */
+export function tirerRC(rMin: number, rMax: number, cordeMinDemiRayon = false): { r: number; c: number } {
   const TENTATIVES_MAX = 100;
   for (let tentative = 0; tentative < TENTATIVES_MAX; tentative++) {
     const r = entierAleatoire(rMin, rMax);
     const c = entierAleatoire(Math.ceil(0.3 * r), Math.floor(1.9 * r));
-    if (c <= 0 || c >= 2 * r) continue;
-    const { thetaDeg } = calculerSegmentCirculaire(r, c);
+    if (c <= 0 || c >= 2 * r || (cordeMinDemiRayon && 2 * c < r)) continue;
+    const { thetaDeg, aireSegment } = calculerSegmentCirculaire(r, c);
+    if (cordeMinDemiRayon && aireSegment < 1.5) continue;
     if (thetaDeg > 10 && thetaDeg < 170) return { r, c };
   }
   // Repli garanti valide (θ=90° exactement pour r entier quelconque, c=r√2 non entier en général —
@@ -42,6 +46,6 @@ export function tirerRC(rMin: number, rMax: number): { r: number; c: number } {
 }
 
 export function genererExerciceSegmentCirculaire(): ExerciceSegmentCirculaire {
-  const { r, c } = tirerRC(R_MIN, R_MAX);
+  const { r, c } = tirerRC(R_MIN, R_MAX, true);
   return { scenario: "segmentCirculaire", ...calculerSegmentCirculaire(r, c) };
 }

@@ -61,10 +61,13 @@ export function profilLimite(e: ExerciceLimite): ProfilInstance {
 }
 
 /** Paramètres de l'asymptote oblique y = ax + b que le professeur choisit d'inclure (cases cochées
- * par défaut) ; une case décochée impose ce paramètre neutre dans toutes les questions de la ligne. */
+ * par défaut) ; une case décochée impose ce paramètre neutre dans toutes les questions de la ligne.
+ * `variete` (audit « exercices bidons », règle du professeur du 10/12/2026 : un paramètre neutre n'est un cas
+ * particulier que si une étape disparaît) : a = ±1 et b = 0 sont des RÉSULTATS — le calcul de a et de b reste
+ * entier —, tirés par défaut hors évaluation. */
 export const PARAMETRES_ASYMPTOTE_OBLIQUE = [
-  { id: "a-egal-1", label: "Coefficient a ≠ ±1" },
-  { id: "b-nul", label: "Ordonnée à l'origine b ≠ 0" },
+  { id: "a-egal-1", label: "Coefficient a ≠ ±1", variete: true },
+  { id: "b-nul", label: "Ordonnée à l'origine b ≠ 0", variete: true },
 ];
 
 export const LIBELLE_CAS_ASYMPTOTE_OBLIQUE = "Inclure un cas particulier (dénominateur égal à x)";

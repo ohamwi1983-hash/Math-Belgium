@@ -23,7 +23,7 @@ import {
 } from "./ui/formatSuiteRecurrenteAffine";
 import { correctionDetailleeSuiteRecurrenteAffine } from "./corrigeDetaille";
 import { CATALOGUE_REGIMES_SUITE_RECURRENTE_AFFINE, construireAvecRegime, genererExerciceSuiteRecurrenteAffine } from "./";
-import { profilSuiteRecurrenteAffine } from "../profilsEvaluationSuites56";
+import { LIBELLE_CAS_RECURRENTE_AFFINE, profilSuiteRecurrenteAffine } from "../profilsEvaluationSuites56";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceSuiteRecurrenteAffine>` pour 5gen19 (Suite
@@ -150,6 +150,7 @@ function criteresDifficulte(e: ExerciceSuiteRecurrenteAffine): CriteresDifficult
 
 export const adaptateurEvaluationSuiteRecurrenteAffine: AdaptateurFeuilleExercices<ExerciceSuiteRecurrenteAffine> = {
   profilInstance: profilSuiteRecurrenteAffine,
+  libelleCasParticulier: LIBELLE_CAS_RECURRENTE_AFFINE,
   titreDocument: "Suite récurrente affine et régime permanent — Évaluation",
   nomFichierBase: "suite-recurrente-affine",
   genererInstance: genererExerciceSuiteRecurrenteAffine,

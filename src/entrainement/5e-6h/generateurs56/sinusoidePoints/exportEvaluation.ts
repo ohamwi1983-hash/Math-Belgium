@@ -5,7 +5,7 @@ import { texte } from "../../../export/fragmentsDocx";
 import type { ExerciceSinusoidePoints } from "../../../5e-4h/moteur5e/modeleSinusoidePoints";
 import { CONSIGNE_GENERALE, consignePapier, consignesEcrans, enonceExercice, reponseParametres, reponsePeriode, reponseReport, souderPonctuation } from "./ui/formatSinusoidePoints";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceSinusoidePoints } from "./index";
-import { profilSinusoidePoints } from "./profil";
+import { PARAMETRES_SINUSOIDE_POINTS, profilSinusoidePoints } from "./profil";
 import { correctionDetailleeSinusoidePoints } from "./corrigeDetaille";
 
 /**
@@ -56,6 +56,7 @@ function criteresDifficulte(e: ExerciceSinusoidePoints): CriteresDifficulte {
 
 export const adaptateurEvaluationSinusoidePoints: AdaptateurFeuilleExercices<ExerciceSinusoidePoints> = {
   profilInstance: profilSinusoidePoints,
+  parametresAuChoix: PARAMETRES_SINUSOIDE_POINTS,
   titreDocument: "Construire une sinusoïde point par point — Évaluation",
   nomFichierBase: "sinusoide-point-par-point",
   genererInstance: genererExerciceSinusoidePoints,

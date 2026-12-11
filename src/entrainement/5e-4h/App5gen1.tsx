@@ -34,11 +34,16 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { cibleCE5gen1 } from "./ui5e/retoursFonctions1";
 import { RenduFragments } from "../4e/components/RenduFragments";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
+import { profilDomaineDefinition } from "./generateurs5e/profilsEvaluationFonctions1-2";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("5gen1", profilDomaineDefinition);
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDomaineDefinition {
-  return demarrerSessionDomaineDefinition(REGLAGES_DEMO, genererExerciceDomaineDefinition);
+  return demarrerSessionDomaineDefinition(REGLAGES_DEMO, sansCasParticulier(CAS, genererExerciceDomaineDefinition));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -261,7 +266,7 @@ export function App5gen1() {
           setEnAttente(null);
           setHistorique([]);
           setGenerationExercice((g) => g + 1);
-          setEtat(demarrerSessionDomaineDefinition(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+          setEtat(demarrerSessionDomaineDefinition(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecFamilleId(id), id)));
         }}
       />
       <main className="card">

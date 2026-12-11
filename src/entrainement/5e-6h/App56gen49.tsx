@@ -4,6 +4,11 @@ import type { ExerciceDouziemes } from "./generateurs56/douziemes";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceDouziemes } from "./generateurs56/douziemes";
 import { DEFINITION_DOUZIEMES } from "./generateurs56/douziemes/definition";
 import type { PhaseDouziemes } from "./generateurs56/douziemes/format";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDouziemes } from "./generateurs56/douziemes/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen49", profilDouziemes);
 
 /**
  * `56gen49` — « Règle des douzièmes : hauteur de la marée » (5e (6h), « Fonctions trigonométriques », point 11,
@@ -19,6 +24,7 @@ const CONFIG: ConfigAppEcrans<ExerciceDouziemes, PhaseDouziemes> = {
   definition: DEFINITION_DOUZIEMES,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExerciceDouziemes,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
 };
 

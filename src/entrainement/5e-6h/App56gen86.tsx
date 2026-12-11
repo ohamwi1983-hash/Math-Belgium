@@ -7,6 +7,11 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen86Li
 import { DEFINITION_DERIVABILITE } from "./generateurs56/derivabilite/ui/definitionDerivabilite";
 import type { PhaseDerivabilite } from "./generateurs56/derivabilite/ui/formatDerivabilite";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { profilDerivabilite } from "./generateurs56/derivabilite/exportEvaluation";
+
+/** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
+const CAS = casParticulierFacultatif("56gen86", profilDerivabilite);
 
 /**
  * `5gen75` — « Dérivable ou non en a ? » (5e ch. 5, § 3 et § 4, processus 2 APPLIQUER ; version
@@ -24,6 +29,7 @@ const CONFIG: ConfigAppEcrans<ExerciceDerivabilite, PhaseDerivabilite> = {
   definition: DEFINITION_DERIVABILITE,
   catalogue: CATALOGUE_VARIANTES,
   genererLibre: genererExercice56gen86Libre,
+  casParticulier: CAS,
   genererVariante: construireAvecVarianteId,
   nombrePuces: 5,
   sousTitre: "Dérivées et applications",

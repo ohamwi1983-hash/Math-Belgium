@@ -1,3 +1,4 @@
+import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { Frag } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { lx, tx } from "../../../5e-4h/ui5e/ecransTrigo.types";
 import { adaptateurEcrans56 } from "../../commun56/adaptateurEcrans56";
@@ -22,6 +23,16 @@ const POIDS: Record<PhaseEF, number> = { transformation: 1.5, facteurs: 1, cosNu
 /** Somme 4 : second degré 1,5 + 1 + 1,5 ; homogène 0,5 + 1 + 1 + 1,5. */
 const poids = (e: E, p: PhaseEF) => (e.variante === "secondDegre" && p === "poser" ? 1.5 : POIDS[p]);
 
+/** Cas particuliers (audit « exercices bidons », décision du professeur du 10/12/2026) — équation homogène : `homogene-incomplete` (c = 0, racine t = tan x = 0 : mise
+ * en évidence de sin x, x = kπ se voit, ni division par cos² x ni trinôme) et `homogene-premier-degre` (a = 0 : cos x = 0
+ * donne des solutions et l'équation en t est du premier degré — cas douteux, retiré par défaut). */
+export function profilEquationsFormules(e: E): ProfilInstance {
+  const cas = e.variante !== "homogene" ? null : e.aHomogene === 0 ? "homogene-premier-degre" : e.racines.some((r) => r.v === 0) ? "homogene-incomplete" : null;
+  return { casParticulier: cas, forme: e.variante, ...(e.exact ? {} : { calcul: "calculatrice" as const }) };
+}
+
+export const LIBELLE_CAS_EQUATIONS_FORMULES = "Inclure un cas particulier (équation homogène incomplète : sans terme en cos² x, ou sans terme en sin² x — cos x = 0 donne des solutions)";
+
 export const adaptateurEvaluationEquationsFormules = adaptateurEcrans56<E, PhaseEF>({
   def: DEFINITION_EF,
   titreDocument: "Équations avec formules — Évaluation",
@@ -39,5 +50,6 @@ export const adaptateurEvaluationEquationsFormules = adaptateurEcrans56<E, Phase
   ],
   reponsesAcceptees: () => [[tx("Toute écriture équivalente des séries de solutions (k entier).")]],
   criteres: (e) => ({ methode: 1, piege: e.variante === "secondDegre" || e.variante === "homogene" ? 1 : 0, nombres: e.exact ? 0 : 1, sansCharge: true }),
-  profil: (e) => ({ casParticulier: null, forme: e.variante, ...(e.exact ? {} : { calcul: "calculatrice" as const }) }),
+  profil: profilEquationsFormules,
+  libelleCasParticulier: LIBELLE_CAS_EQUATIONS_FORMULES,
 });

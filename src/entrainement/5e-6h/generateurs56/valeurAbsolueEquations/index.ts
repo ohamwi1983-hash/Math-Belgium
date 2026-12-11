@@ -6,7 +6,9 @@ import type { ExerciceAbsolue, SigneC, SorteOption, Symbole, VarianteAbsolue } f
 
 /**
  * Couche A — générateur de `56gen18`. `Math.random()` seul (le `?code=` rejoue le tirage).
- * equation / inequation : signe de c tiré au tiers AVANT a, b, c (verdict) ; symbole d'inéquation
+ * equation / inequation : signe de c tiré AVANT a, b, c (verdict) — positif 2 fois sur 3, négatif et nul 1 fois sur
+ * 6 chacun (rééquilibrage du 10/12/2026, audit « exercices bidons » : c ≤ 0 est un cas particulier facultatif, retiré
+ * par défaut ; tiré au tiers, il occupait deux tirages sur trois) ; symbole d'inéquation
  * tiré au quart ; a ∈ {±1 … ±4}, b ∈ {−9 … 9}∖{0}, |c| ∈ {1 … 9}. deuxAbsolues : a ≠ ±c, deux
  * solutions distinctes. carre : |x² − k| ⋚ c avec 1 ≤ c < k ≤ 12 (quatre bornes ±√(k − c), ±√(k + c)).
  */
@@ -27,8 +29,10 @@ export const racineQ = (a: number, b: number, c: number): Q => q(c - b, a);
 
 const VIDE = { d: 0, x1: null, x2: null };
 
+/** Le second tirage n'a lieu que si le premier n'est pas « positif » : les tirages qui donnaient c > 0 sont inchangés. */
 function tirerSigne(): SigneC {
-  return parmi(["negatif", "nul", "positif"] as const);
+  const signe = parmi(["negatif", "nul", "positif"] as const);
+  return signe !== "positif" && Math.random() < 0.5 ? "positif" : signe;
 }
 
 function coefs(): { a: number; b: number } {

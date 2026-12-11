@@ -46,10 +46,14 @@ const LIBELLE_CRITERE: Record<PhaseComposee, string> = {
   hypothese: "Hypothèses du théorème vérifiées ou non, justifiées : ",
 };
 
+/** Cas particulier `angle-nul` (audit « exercices bidons », décision du professeur du 10/12/2026) : variante « trigo » dont l'angle limite vaut 0 — sin → 0, cos → 1 sans
+ * calcul d'angle. */
 export function profilComposee(e: E): ProfilInstance {
   const sous = e.variante === "racine" ? (e.limUFr ? "fini" : "infini") : e.variante === "trigo" ? e.forme : e.variante === "unCote" ? e.exterieur : "";
-  return { casParticulier: null, forme: sous ? `${e.variante}|${sous}` : e.variante };
+  return { casParticulier: e.variante === "trigo" && e.theta.n === 0 ? "angle-nul" : null, forme: sous ? `${e.variante}|${sous}` : e.variante };
 }
+
+export const LIBELLE_CAS_LIMITE_COMPOSEE = "Inclure un cas particulier (angle limite nul : sin → 0, cos → 1)";
 
 export const adaptateurEvaluationComposee = adaptateurEcrans56<E, PhaseComposee>({
   def: DEFINITION_COMPOSEE,
@@ -82,4 +86,5 @@ export const adaptateurEvaluationComposee = adaptateurEcrans56<E, PhaseComposee>
   reponsesAcceptees: (e) => (e.variante === "theoreme" ? [[tx("« La limite n'existe pas » ou « pas de limite »")]] : [[tx("Toute écriture exacte équivalente")]]),
   criteres: (e) => ({ methode: e.variante === "racine" || e.variante === "trigo" ? 0 : 1, piege: e.variante === "unCote" || e.variante === "theoreme" ? 1 : 0, nombres: 0 }),
   profil: profilComposee,
+  libelleCasParticulier: LIBELLE_CAS_LIMITE_COMPOSEE,
 });

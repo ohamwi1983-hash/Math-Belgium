@@ -16,7 +16,9 @@ import { parN } from "../communApplicationsDerivees";
  * `deuxFois` (règle appliquée deux fois : (1 − cos px) ⁄ (qx²), (cos px − 1) ⁄ sin²(qx), (ax² + b) ⁄ (cx² + dx) en ±∞,
  * racine double (x − a)²(x + b) ⁄ ((x − a)²(x + c))).
  * Dans chaque variante, une fois sur cinq (tirée AVANT), le PIÈGE de l'ex. 22 j : une expression qui ressemble, mais
- * dont la forme n'est PAS indéterminée (numérateur non nul, ou dénominateur non nul) — on calcule directement.
+ * dont la forme n'est PAS indéterminée (numérateur non nul, ou dénominateur non nul) — on calcule directement. Sauf dans
+ * `deuxFois` (audit « exercices bidons », décision du professeur du 10/12/2026 : hors sujet dans « la règle appliquée deux
+ * fois ») : le tirage du piège y est fait mais ignoré, seuls les tirages qui tombaient sur le piège changent.
  * Écrans : forme (choix), f′ et g′, [f″ et g″], limite (ou limites à gauche, à droite et en a) ; piège : forme, limites
  * de f et de g, limite. Puces fixes à quatre (`NOMBRE_PUCES`).
  */
@@ -1080,7 +1082,7 @@ function assembler(variante: VarianteHospital, piege: boolean, m: Modele): Exerc
 }
 
 function construire(variante: VarianteHospital): ExerciceHospital {
-  const piege = Math.random() < 0.2;
+  const piege = Math.random() < 0.2 && variante !== "deuxFois";
   let m: Modele;
   switch (variante) {
     case "zeroSurZero":

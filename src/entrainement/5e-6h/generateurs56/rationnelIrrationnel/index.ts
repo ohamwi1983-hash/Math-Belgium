@@ -10,8 +10,11 @@ import type { ExerciceRationnel, FamilleNombre, NombreClasse, VarianteRationnel 
  * gabarit de cet ensemble dans la famille de la variante (« mélange » : famille tirée pour chaque
  * nombre). Quatre gabarits différents par exercice ; au moins une écriture « déguisée » (rationnel
  * écrit avec une racine, une fraction, une période, un cosinus…), sinon l'exercice est retiré (cas
- * « quatre irrationnels », 1 / 256 des tirages).
+ * « quatre irrationnels », 1 / 256 des tirages). Jamais une constante SEULE (« D = Φ », « C = π » : la réponse est le
+ * cours — audit « exercices bidons », décision du professeur du 10/12/2026) : gabarit retiré dans la même boucle (seuls
+ * ces tirages changent).
  */
+const CONSTANTE_SEULE = new Set(["pi", "phi"]);
 
 export type IdVarianteRationnel = VarianteRationnel;
 
@@ -34,7 +37,7 @@ function construire(variante: VarianteRationnel): ExerciceRationnel {
       for (let k = 0; k < 40; k++) {
         const famille: FamilleNombre = variante === "melange" ? parmi(FAMILLES) : variante;
         const n = tirerNombre(famille, ensemble);
-        if (vus.has(n.gabarit) || vus.has(n.latex)) continue;
+        if (CONSTANTE_SEULE.has(n.gabarit) || vus.has(n.gabarit) || vus.has(n.latex)) continue;
         vus.add(n.gabarit);
         vus.add(n.latex);
         nombres.push(n);

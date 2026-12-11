@@ -21,7 +21,7 @@ import { ordreComplet, type PhaseLimite } from "./moteur/typesLimites";
 import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { correctionDetailleeLimite, lettrePhaseLimite } from "./corrigeDetaille";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceLimite } from "./index";
-import { GROUPES_VERDICT_LIMITES, LIBELLE_CAS_LIMITES, profilLimite } from "../../../5e-4h/generateurs5e/profilsEvaluationLimites20-21";
+import { GROUPES_VERDICT_LIMITES, profilLimite } from "../../../5e-4h/generateurs5e/profilsEvaluationLimites20-21";
 
 /**
  * Adaptateur `AdaptateurFeuilleExercices<ExerciceLimite>` pour 5gen20 (Limites, reconnaissance et
@@ -162,5 +162,6 @@ export const adaptateurEvaluationLimites: AdaptateurFeuilleExercices<ExerciceLim
   bareme: baremeLimite,
   enoncePapier: enoncePapierLimite,
   profilInstance: profilLimite,
-  libelleCasParticulier: LIBELLE_CAS_LIMITES,
+  // Variante « manuel » ajoutée en 5e (6h) : la limite d'un polynôme (on remplace x) est aussi un cas particulier.
+  libelleCasParticulier: "Inclure un cas particulier (limite en x = 0, fonction constante, polynôme réduit à un seul terme, ou limite d'un polynôme : on remplace x)",
 };
