@@ -650,7 +650,14 @@ Points restés ouverts après les étapes 4e, 5e, 6e (outils `scratchpad/bidons-
   comparées, toutes les variantes), seule celle-là aboutit désormais.
 - **gen25 « triangle avec paramètre »** : `solution-nulle` (x = 0, ≈ 9 %), libellé « … ; ou 0 est la solution ». Aucun code
   changé ; sommets résolubles toujours équilibrés.
-- **Mesures** : MESURES_FINITIONS
+- **Mesures** : test complet relancé sur les 467 générateurs à profil (300 tirages par variante et par chemin) → 0 cas
+  particulier sur 882 000 « nouvel exercice », 743 700 de feuille, 743 700 d'évaluation (seules exceptions voulues : gen69
+  glaçon / gaz, entièrement particulières) ; case cochée → dernière question particulière 596 / 596 (les autres questions
+  ne portent que des paramètres `variete` ou gen69). Rejeu de 300 graines × variante contre `main` des 7 générateurs
+  touchés : seuls gen13 (cube / racine cubique niveau 2, libre) et 6gen9 (C-regroupement, libre) changent. Playwright
+  (build de test) : gen13 cube niveau 2, 20 « Générer » sans cas particulier (18 fonctions différentes, nombres ≤ 64) ;
+  5gen51, 30 « Générer » sans cas particulier, « tan θ n'existe pas » tiré 5 fois, jamais θ₀ = 0 ou π ; 5gen54 premier
+  exercice filtré ; feuille 6gen9 C-regroupement de 10 lignes toutes différentes ; 0 erreur console.
 
 ## Graphiques de transformation sur papier (gen8, gen10 — décision de l'utilisateur)
 
