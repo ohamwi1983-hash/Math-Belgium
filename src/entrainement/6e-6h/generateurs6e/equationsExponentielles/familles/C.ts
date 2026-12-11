@@ -9,8 +9,14 @@ import { baseValeur } from "../rationnel";
  * pas de logarithme au chapitre 2 — chaque valeur positive de t est une PUISSANCE EXACTE de la base,
  * x s'obtient « par même base ». Base entière {2, 3, 5}. Racines toujours distinctes ; deux racines
  * négatives (tous les coefficients positifs) = « aucune solution », un cas particulier.
- * `regroupement` (`base^(2x+1)+(base²)^x=D`) : B = 0, racines opposées, A = base + 1.
+ * `regroupement` (`base^(2x+k)+n·(base²)^x=D`, k ∈ {1, 2}, n ∈ {1, 2, 3}) : B = 0, racines opposées,
+ * A = base^k + n. Élargi le 11/12/2026 (finitions « exercices bidons ») : avec la seule forme
+ * `base^(2x+1)+(base²)^x` et la cible t = 1 (x = 0) devenue cas particulier, il ne restait que 5 énoncés
+ * (deux lignes identiques possibles dans une feuille). Même méthode : regrouper les coefficients de t².
  */
+
+/** Second membre maximal du style « regroupement » (lisibilité ; l'ancienne forme montait à 4·81 = 324). */
+const D_REGROUPEMENT_MAX = 400;
 
 /** Valeurs négatives de t (rejetées : une exponentielle est strictement positive). */
 const T_NEGATIFS = [-3, -2, -1] as const;
@@ -35,11 +41,20 @@ export function construireC(style: StyleC): ExerciceEqExpoC {
   let B: number;
   let C: number;
 
+  let decalage: 1 | 2 | undefined;
+  let coefficientCarre: number | undefined;
   if (style === "regroupement") {
-    const t0 = tirerParmi(positives);
+    // Tirage refait (cible, décalage, coefficient) tant que le second membre dépasse la borne : ne
+    // reste jamais bloqué (t = 1, k = 1, n = 1 donne D = base + 1 ≤ 6).
+    let t0: number;
+    do {
+      t0 = tirerParmi(positives);
+      decalage = tirerParmi([1, 2] as const);
+      coefficientCarre = tirerParmi([1, 2, 3] as const);
+      A = b ** decalage + coefficientCarre;
+    } while (A * t0 * t0 > D_REGROUPEMENT_MAX);
     t1 = t0;
     t2 = -t0;
-    A = b + 1;
     B = 0;
     C = -A * t0 * t0;
   } else {
@@ -60,5 +75,5 @@ export function construireC(style: StyleC): ExerciceEqExpoC {
     .map((t) => Math.round(Math.log(t) / Math.log(b)))
     .sort((x, y) => x - y);
 
-  return { famille: "C", style, base, A, B, C, t1, t2, solutionsT, solutionsX };
+  return { famille: "C", style, base, A, B, C, t1, t2, solutionsT, solutionsX, ...(style === "regroupement" ? { decalage, coefficientCarre } : {}) };
 }

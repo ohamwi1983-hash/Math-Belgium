@@ -112,8 +112,9 @@ export type StyleC = "direct" | "carreDeguise" | "regroupement";
  * - `"direct"` — `A·base^(2x) + B·base^x + C = 0`.
  * - `"carreDeguise"` — `A·(base²)^x + B·base^x + C = 0`, `base²` affiché comme un nombre DIFFÉRENT
  *   de `base` (ex. base=2 → "4^x").
- * - `"regroupement"` — `base^(2x+1) + (base²)^x = D` (jamais de terme `B·base^x` séparé affiché) —
- *   nécessite structurellement `B=0` (racines opposées `t2=-t1`) et `A=base+1`, `D=-C` — voir
+ * - `"regroupement"` — `base^(2x+k) + n·(base²)^x = D` (jamais de terme `B·base^x` séparé affiché ;
+ *   `k` = `decalage`, `n` = `coefficientCarre`, élargis le 11/12/2026 — avant, toujours k = n = 1) —
+ *   nécessite structurellement `B=0` (racines opposées `t2=-t1`) et `A=base^k+n`, `D=-C` — voir
  *   `familles/C.ts` pour la preuve complète. Restreint à `base∈{2,3,5}` (jamais `e`, qui rendrait
  *   `A=e+1` irrationnel et `D` illisible) — écart documenté par rapport au pool générique `{e,2,3,5}`.
  */
@@ -128,6 +129,10 @@ export interface ExerciceEqExpoC {
   t2: number;
   /** [t1,t2] triés croissant — toujours 2 éléments. */
   solutionsT: number[];
+  /** Style « regroupement » seulement : décalage k de l'exposant `2x+k` (1 ou 2 ; absent = 1). */
+  decalage?: 1 | 2;
+  /** Style « regroupement » seulement : coefficient n de `(base²)^x` (1 à 3 ; absent = 1). */
+  coefficientCarre?: number;
   /** Racines STRICTEMENT POSITIVES de `solutionsT`, converties en x via `x=log_base(t)`, triées
    * croissant — 0, 1 ou 2 éléments selon les signes de t1/t2. */
   solutionsX: number[];

@@ -214,7 +214,9 @@ function aideB2(phase: "bEcran1" | "bEcran2", exercice: ExerciceEqExpoB): AideAv
 function formatEnonceC(exercice: ExerciceEqExpoC): string {
   const bl = baseLatexPourExposant(exercice.base);
   if (exercice.style === "regroupement") {
-    return `${bl}^{2x+1} + \\left(${bl}^2\\right)^{x} = ${-exercice.C}`;
+    const k = exercice.decalage ?? 1;
+    const n = exercice.coefficientCarre ?? 1;
+    return `${bl}^{2x+${k}} + ${n === 1 ? "" : `${n}\\cdot`}\\left(${bl}^2\\right)^{x} = ${-exercice.C}`;
   }
   if (exercice.style === "carreDeguise") {
     const baseCarree = Math.round(baseValeur(exercice.base) * baseValeur(exercice.base));
@@ -234,7 +236,10 @@ function consigneC(phase: "cEcran1" | "cEcran2" | "cEcran3", exercice: ExerciceE
 
 function aideC1(phase: "cEcran1" | "cEcran2" | "cEcran3", exercice: ExerciceEqExpoC): AideAvecLatex {
   if (phase === "cEcran1") {
-    if (exercice.style === "regroupement") return { texte: "Une puissance d'exposant $2x + 1$ est la base fois le carré de la puissance d'exposant x :", latex: "a^{2x+1}=a\\cdot\\left(a^{x}\\right)^{2},\\qquad \\left(a^{2}\\right)^{x}=\\left(a^{x}\\right)^{2}" };
+    if (exercice.style === "regroupement") {
+      if ((exercice.decalage ?? 1) === 2) return { texte: "Une puissance d'exposant $2x + 2$ est le carré de la base fois le carré de la puissance d'exposant x :", latex: "a^{2x+2}=a^{2}\\cdot\\left(a^{x}\\right)^{2},\\qquad \\left(a^{2}\\right)^{x}=\\left(a^{x}\\right)^{2}" };
+      return { texte: "Une puissance d'exposant $2x + 1$ est la base fois le carré de la puissance d'exposant x :", latex: "a^{2x+1}=a\\cdot\\left(a^{x}\\right)^{2},\\qquad \\left(a^{2}\\right)^{x}=\\left(a^{x}\\right)^{2}" };
+    }
     return { texte: "Une puissance d'exposant 2x est le carré de la puissance d'exposant x :", latex: "\\left(a^{2}\\right)^{x}=a^{2x}=\\left(a^{x}\\right)^{2}" };
   }
   if (phase === "cEcran2") return { texte: "C'est une équation du second degré en t : discriminant, puis formule des racines, sans condition de signe à ce stade :", latex: "t=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}" };
@@ -244,7 +249,13 @@ function aideC1(phase: "cEcran1" | "cEcran2" | "cEcran3", exercice: ExerciceEqEx
 function aideC2(phase: "cEcran1" | "cEcran2" | "cEcran3", exercice: ExerciceEqExpoC): AideAvecLatex {
   if (phase === "cEcran1") {
     const bl = baseLatexPourExposant(exercice.base);
-    if (exercice.style === "regroupement") return { texte: "Ici :", latex: `${bl}^{2x+1}=${bl}\\,t^{2},\\qquad \\left(${bl}^{2}\\right)^{x}=t^{2}` };
+    if (exercice.style === "regroupement") {
+      const k = exercice.decalage ?? 1;
+      const n = exercice.coefficientCarre ?? 1;
+      const bk = Math.round(baseValeur(exercice.base) ** k);
+      const carre = n === 1 ? `\\left(${bl}^{2}\\right)^{x}=t^{2}` : `${n}\\cdot\\left(${bl}^{2}\\right)^{x}=${n}t^{2}`;
+      return { texte: "Ici :", latex: `${bl}^{2x+${k}}=${bk}\\,t^{2},\\qquad ${carre}` };
+    }
     if (exercice.style === "carreDeguise") {
       const b2 = Math.round(baseValeur(exercice.base) * baseValeur(exercice.base));
       return { texte: `Ici, ${b2} est le carré de ${bl} :`, latex: `${b2}^{x}=\\left(${bl}^{2}\\right)^{x}=\\left(${bl}^{x}\\right)^{2}=t^{2}` };

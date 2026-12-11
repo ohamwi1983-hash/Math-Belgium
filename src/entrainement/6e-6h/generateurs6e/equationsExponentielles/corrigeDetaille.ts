@@ -207,7 +207,19 @@ function etapesC(e: ExerciceEqExpoC): EtapeCorrection[] {
     const b2 = Math.round(baseValeur(e.base) * baseValeur(e.base));
     la.push(ligne(`${b2}^{x}=\\left(${bp}^{2}\\right)^{x}`, justif("car ", { l: `${b2}=${b}^{2}` })), ligne(`=\\left(${bp}^{x}\\right)^{2}`, justif("car ", { l: "(a^{2})^{x}=(a^{x})^{2}" })), ligne("=t^2"));
   } else {
-    la.push(ligne(`${bp}^{2x+1}=${b}\\cdot(${bp}^{x})^{2}`, justif("car ", { l: "a^{2x+1}=a\\cdot a^{2x}" })), ligne(`=${b}t^2`), ligne(`\\left(${bp}^{2}\\right)^{x}=t^2`, justif("car ", { l: "(a^{2})^{x}=(a^{x})^{2}" })), ligne(`${b}t^2+t^2=${-e.C}`, "on remplace"), ligne(`${e.A}t^2=${-e.C}`, "on regroupe"));
+    const k = e.decalage ?? 1;
+    const n = e.coefficientCarre ?? 1;
+    const bk = Math.round(baseValeur(e.base) ** k);
+    const nt = n === 1 ? "t^2" : `${n}t^2`;
+    la.push(
+      k === 1
+        ? ligne(`${bp}^{2x+1}=${b}\\cdot(${bp}^{x})^{2}`, justif("car ", { l: "a^{2x+1}=a\\cdot a^{2x}" }))
+        : ligne(`${bp}^{2x+2}=${b}^{2}\\cdot(${bp}^{x})^{2}`, justif("car ", { l: "a^{2x+2}=a^{2}\\cdot a^{2x}" })),
+      ligne(`=${bk}t^2`),
+      ligne(`${n === 1 ? "" : `${n}\\cdot`}\\left(${bp}^{2}\\right)^{x}=${nt}`, justif("car ", { l: "(a^{2})^{x}=(a^{x})^{2}" })),
+      ligne(`${bk}t^2+${nt}=${-e.C}`, "on remplace"),
+      ligne(`${e.A}t^2=${-e.C}`, "on regroupe"),
+    );
   }
   la.push(ligne(enT, e.style === "regroupement" ? `on soustrait ${-e.C}` : "on remplace dans l'équation"));
   const delta = e.B * e.B - 4 * e.A * e.C;
