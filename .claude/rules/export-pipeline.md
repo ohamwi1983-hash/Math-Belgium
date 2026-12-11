@@ -88,6 +88,13 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   (`analyse.ts` : « Résolution graphique de f(x) ≥ 4 : S = ]−∞ ; −2] ∪ [2 ; +∞[ », « 10 rectangles à gauche sous f de 0 à 3 :
   S = 7,695 (intégrale = 9) », « Asymptotes de h : AV x = 2 ; AH y = 0 », « Sécante à f en a = −2, h = 1 : taux de variation
   = −3 »…) ; `pourPdf` écrit aussi ∞, ∪, ∩, ∅, ℝ, ≤, ≥, ′ en Latin-1. Une page sans ces outils : mêmes notes, même fichier.
+  Lot 2 du traceur 2D (11/12/2026 : nuage de points et droites d'ajustement, lois normale et binomiale) : même chemin — dessin
+  `peindreAvantStat` / `peindreApresStat` (`statistiquePeinture.ts`, appelés par `peindreCourbes`), étiquettes `etiquettesStat`
+  (appelée par `EtiquettesTraceur`), paramètres animés pris à l'instant de l'export ; notes et texte du PDF à la suite = `notesStat`
+  (`statistique.ts` : « Nuage de 7 points ; point moyen G(4 ; 1,9) ; droite de Mayer y = 0,4x + 0,3 (G₁(2 ; 1,1), G₂(5,5 ; 2,5)) ;
+  r ≈ 0,99 (corrélation positive très forte) », « Loi normale N(170 ; 8) ; P(X ≤ 180) ≈ 0,8944 ; repères μ ± σ (68,27 %)… »,
+  « Loi binomiale B(100 ; 0,5) ; P(X ≤ 55) ≈ 0,8644 ; normale superposée N(50 ; 5), approximation avec correction de continuité
+  ≈ 0,8643 ») ; `pourPdf` écrit aussi μ, σ en lettres (« mu », « sigma »). Une page sans ces outils : mêmes notes, même fichier.
   Lot 1 des gabarits (11/12/2026 : Horner,
   triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
   inconnu n'est pas exporté (`estObjet`). Lot 2 des gabarits (11/12/2026 : histogramme / bâtons, deux variables, dichotomie,

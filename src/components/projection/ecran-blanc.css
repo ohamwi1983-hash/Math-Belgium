@@ -659,3 +659,53 @@
 /* Sorte du cadre du cours : pastilles à la couleur de leur encadré (le mot reste écrit). */
 .gabarit-segments--cadre .gabarit-segments-ctl button { border-color: var(--teinte); box-shadow: inset 4px 0 0 var(--teinte); }
 .gabarit-segments--cadre .gabarit-segments-ctl button[aria-checked='true'] { background: var(--teinte); border-color: var(--teinte); box-shadow: none; }
+/* ---------- Lot 2 du traceur 2D (11/12/2026) : onglet « Stat » — nuage de points, lois normale et binomiale (`TraceurStat.tsx`) ---------- */
+/* Neuf onglets + « Réduire » : « Stat » et « Réduire » partagent la dernière rangée (deux colonnes en disposition compacte : côte à côte). */
+.traceur-onglets .traceur-reduire { flex: 3 1 60%; }
+.projection-palette--traceur.compacte .traceur-onglets .traceur-reduire { grid-column: auto; }
+.projection-palette--traceur.compacte .onglet-stat { width: 330px; }
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-stat { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.stat-modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Tableau de la série : rang, x, y (cases de 44 px, saisie libre). */
+.stat-tableau { display: flex; flex-direction: column; gap: 4px; }
+.stat-tete, .stat-ligne { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px; }
+.stat-tete { font-size: 18px; color: #33434f; text-align: center; }
+.stat-rang { font: 500 12px var(--mono); color: #8a97a1; text-align: right; }
+.stat-cellule { width: 100%; min-width: 0; box-sizing: border-box; font-size: 17px; }
+.stat-cellule[aria-invalid='true'] { border-color: #b23a3a; background: #fdf1f0; }
+.stat-erreurs { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.3; }
+.stat-message { margin: 0; color: #00684c; }
+.stat-collage summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 600 14px var(--sans); color: #33434f; }
+.stat-collage[open] { display: flex; flex-direction: column; gap: 6px; }
+.stat-zone { width: 100%; box-sizing: border-box; min-height: 88px; padding: 6px 8px; border: 1px solid #ccd8e0; border-radius: 4px; background: #fbfcfd; color: #182430; font: 500 15px var(--mono); resize: vertical; }
+.stat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stat-actions .traceur-retirer { margin-left: auto; flex: none; }
+.stat-actions .traceur-tracer, .stat-actions .traceur-choix, .stat-tracer { min-height: 44px; }
+.stat-actions .traceur-tracer:disabled { opacity: 0.45; cursor: default; }
+.stat-effectif { font-size: 19px; }
+.stat-resultat { display: flex; flex-direction: column; gap: 2px; font-size: 19px; overflow-x: auto; }
+.stat-mc { border-left: 5px solid #b23a3a; padding-left: 8px; }
+.stat-mayer { border-left: 5px solid #6a3d9a; padding-left: 8px; }
+.stat-proba { border-left: 5px solid #e0913f; padding-left: 8px; }
+.stat-approximation { border-left: 5px solid #b0307a; padding-left: 8px; }
+.stat-parametres { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-parametres .traceur-champ { flex: 1 1 96px; min-width: 0; flex-wrap: nowrap; }
+.stat-parametres .traceur-saisie { min-width: 0; }
+/* E(X), σ(X), formule de la normale superposée : chacune d'un bloc (la ligne se coupe entre elles, jamais dedans). */
+.stat-moment { display: inline-block; max-width: 100%; }
+.stat-moment + .stat-moment { margin-left: 14px; }
+.stat-calculs { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 4px; }
+.stat-calculs .traceur-choix { min-height: 44px; min-width: 0; padding: 0 4px; font-size: 14px; white-space: nowrap; }
+.stat-calculs .katex { font-size: 1.05em; }
+.stat-calculs .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.stat-calculs .traceur-choix:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.stat-calculs--cinq .traceur-choix:last-child { grid-column: 1 / -1; }
+/* Téléphone en portrait : la disposition compacte (onglets à gauche, réglages à droite) n'a pas la largeur pour le tableau de la
+   série et les lois — l'onglet Stat garde alors la disposition d'empilement (onglets en haut, panneau qui défile en hauteur). */
+@media (max-width: 600px) {
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 300px; max-width: 100%; gap: 8px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) > .traceur-onglets { display: flex; flex-wrap: wrap; width: auto; position: sticky; top: -8px; z-index: 1; padding: 4px 0; background: #fff; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-onglet { flex: 1 1 22%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) .traceur-reduire { flex: 3 1 60%; padding: 0 3px; font-size: 13px; }
+  .projection-blanc-outils .projection-palette--traceur.compacte.compacte:has(> .onglet-stat) > .onglet-stat { width: auto; margin-bottom: 0; }
+}

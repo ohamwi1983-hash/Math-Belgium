@@ -24,6 +24,7 @@ import type { Lieu } from './lieux'
 import type { Suite, TableValeurs } from './suites'
 import type { Espace } from './espace'
 import type { Derivee, Resolution, Secante } from './analyse'
+import type { Loi, Nuage } from './statistique'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
 import type { VueRevolution } from './vueRevolution'
@@ -109,7 +110,8 @@ export interface Courbe {
 /** Planche 3 de « projection 2 » (29/11/2026) : lieu avec trace, suite, tableau de valeurs relié à la courbe. */
 /** Planche 4 de « projection 2 » (30/11/2026) : la scène du traceur 3D (une par page « Espace (3D) »). */
 /** Lot 1 du traceur 2D (11/12/2026, `analyse.ts`) : sécante → tangente, courbe de la dérivée, résolution graphique. */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution
+/** Lot 2 du traceur 2D (11/12/2026, `statistique.ts`) : nuage de points et droites d'ajustement, loi normale / binomiale. */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution | Nuage | Loi
 
 /** Planche 5 de « projection 2 » (30/11/2026) : texte tapé et formes, posés sur une diapo ou une page blanche. */
 export type ElementPose = Forme | TexteTape

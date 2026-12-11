@@ -1124,6 +1124,80 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   tableau —, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d'avant relancées : `verif-traceur-curseurs` 92,
   `verif-aire-courbes` 71, `verif-ecran-blanc` 83, `verif-traceur-p3` 107, `verif-deux-ecrans` 18, `verif-onglets-traceur-telephone`
   0 défaut (assertions « sept onglets » passées à huit).
+  **Lot 2 du traceur 2D (11/12/2026, statistique et probabilités ; propositions 9 et 10)**. Fichiers : `lib/projection/statistique.ts`
+  (PUR : série, régressions, Φ, binomiale, élément, lecture tolérante, cadrage, notes de l'export), `statistiquePeinture.ts` (canvas,
+  appelé par `peindreCourbes` : `peindreAvantStat` après `peindreAvantAnalyse`, `peindreApresStat` après `peindreApresAnalyse`),
+  `components/projection/TraceurStat.tsx` (panneau), `EtiquettesStat.tsx` (`etiquettesStat`, appelée par `EtiquettesTraceur` après
+  `etiquettesAnalyse`). **Où sont les commandes** : 9e onglet « Stat » (titre « Statistique et probabilités… », point « nouveau »
+  `traceur:stat` jusqu'à la première ouverture) ; « Stat » et « Réduire » partagent la dernière rangée (« Réduire » `flex: 3 1 60%` ;
+  en disposition compacte, côte à côte dans la grille de deux colonnes). Trois modes (`OutilsLocaux.modeStat`, LOCAL ; `.stat-modes`) :
+  « Nuage de points » (d'office), « Loi normale », « Loi binomiale ». Téléphone en portrait (`@media (max-width: 600px)`) : l'onglet Stat
+  garde l'empilement (onglets en haut, collés, panneau qui défile en hauteur) même quand la palette est « compacte » (la grille à deux
+  colonnes n'y avait pas la largeur). Un élément par page et par outil ; réglage = `noterModif` + `remplacer` (une étape d'annuler),
+  curseurs = `remplacer` seul ; × = `retirerEpingle` (Ctrl+Z le remet).
+  **Nuage** (élément `Nuage` : `points: [x, y][]` — des nombres —, options `pointMoyen`, `moindresCarres`, `mayer`, `correlation`
+  absentes = décochées, `estimation: x | null`) : tableau de saisie libre (rang, xᵢ, yᵢ ; cases de 44 px ; une ligne vide toujours
+  ajoutée au bout ; jamais de blocage : seule `normaliserSigneMoins` ; cellule illisible signalée « Ligne 3 : x (« 1,2,3 ») n'est pas
+  un nombre — ligne ignorée », jamais effacée) ; « Tracer le nuage » (grisé tant que vide ; « Exemple du cours » = les six élèves),
+  ensuite chaque case quittée / Entrée met la série à jour. **Collage** (`lireSerie`) : coller dans une case (Ctrl+V d'un tableur :
+  dès qu'il y a retour à la ligne, tabulation, « ; » ou « ( ») remplit le tableau à partir de cette ligne, ou zone « Coller toute la
+  série » (`<details>`) — tabulations, points-virgules (CSV belge), « , » + espace, espaces ; sans séparateur, une virgule seule sépare
+  deux entiers et trois virgules deux décimaux belges ; virgule ou point décimal, espaces des milliers, « − » ; première ligne sans
+  nombre = en-tête sautée ; étiquette en tête de ligne retirée ; deux lignes de ≥ 3 nombres = tableau en lignes ; couples du cours
+  « (1 ; 8), (2 ; 9) » ; message « 8 couples collés (en-tête sauté ; ligne 5 ignorée) ». Cellule : nombre, sinon expression de la
+  calculatrice (« 1/3 », « √2 ») ; un mot ou « 1,2,3 » = illisible. **Calculs (conventions du chapitre 5e (6h) « Statistique à deux
+  variables »)** : σ et covariance divisent par n ; G(x̄ ; ȳ) ; moindres carrés a = Cov/V(x), b = ȳ − a x̄ ; Mayer : tri selon x (à x
+  égal selon y), n = 2k + 1 → k données dans le PREMIER groupe, k + 1 dans le second, G₁, G₂, b par G₁ avec la pente non arrondie
+  (G₁G₂ verticale : message) ; r = Cov/(σx σy) et l'intensité du tableau du cours (nulle < 0,35 ≤ faible < 0,60 ≤ moyenne < 0,80 ≤
+  forte < 0,98 ≤ très forte < 1 = parfaite). **Arrondis** (`nombreStat`, `equationDroite`) : valeur « simple » (≤ 4 décimales) écrite
+  exacte (« y = 0,6x + 2,2 », G(37,625…)), sinon arrondie selon la taille — |v| ≥ 1 → 0,01 ; 0,1 ≤ |v| < 1 → 0,001 ; plus petit → trois
+  chiffres significatifs — avec « ≈ » pour toute l'équation (« y ≈ 0,0267x + 2,79 », « y ≈ 0,212x + 77,88 » : les valeurs du cours) ;
+  décimales jamais groupées, partie entière groupée par trois ; r à 0,01 sauf si l'arrondi changerait sa ligne du tableau (0,977 ;
+  0,99996) ; valeur estimée calculée avec a et b NON arrondis (110 ch → y ≈ 5,73). Panneau : n, G, équations (bord rouge / violet),
+  « calculatrice : a ≈ 0,0267003, b ≈ 2,79134 » (six chiffres), G₁ · G₂ et « groupes de 3 et 4 données (n impair : une de moins dans
+  le premier) », r + intensité, « x = » (champ libre) → y lu sur chaque droite cochée (cocher l'estimation coche les moindres carrés
+  si aucune droite ne l'est). Dessin : points bleus `#1d4f91` (rayon 7, 5 au-delà de 50 points, 4 au-delà de 150), droite des moindres
+  carrés rouge `#b23a3a`, Mayer violet `#6a3d9a` (en tirets si les deux sont tracées) + trait pointillé du partage entre les deux
+  groupes, croix de G orange `#b65c1f` et de G₁, G₂ violettes (cerclées de blanc), lecture de l'estimation en tirets verts `#00684c`
+  (axe des x → droite → axe des y). Étiquettes : équations, r, estimations empilées à droite — en bas pour un nuage qui monte
+  (covariance ≥ 0 ; dernière au-dessus de 600 px : la barre du bas ne la cache pas), en haut pour un nuage qui descend ; « G(3 ; 4) » près de sa croix,
+  « G₁ », « G₂ ». **Cadrage** (`cadrageNuage`, à la pose, au collage, « Cadrer la vue », et quand le point estimé sortirait de la vue) :
+  la vue montre la série (+ x estimé et ses y) avec 10 % de marge, à DROITE du panneau (son bord droit mesuré dans la scène + 28 px,
+  borné à 40–700 px logiques ; 370 sans panneau) ; 0 compris sur un axe quand il est proche (sinon l'axe « commence » plus loin, comme
+  la brisure des figures du cours).
+  **Lois** (élément `Loi` : `loi: 'normale' | 'binomiale'`, `params` = `Parametre` du traceur enrichi — μ, σ ou n, p —, `animation`,
+  `calcul: { type: 'entre' | 'gauche' | 'droite' | 'egal', a, b } | null`, `reperes`, `normale`) : l'élément a la forme
+  `AvecParametres` → `LigneParametre` (▶ / ⏸, bornes et pas en touchant la valeur, prop `entier` ajoutée pour n : valeur animée
+  arrondie), `valeursCourbe`, `basculerAnimation` sont ceux des courbes ; `animationStat` relance la boucle de `Tableau.tsx`. Champs
+  « μ = », « σ = » / « n = », « p = » (libres ; valeur tapée → `parametreAjuste` recentre le curseur pour que la valeur soit sur un cran,
+  animation arrêtée, vue recadrée) ; `parametresSains` à chaque écriture (n entier de 1 à 100, p ∈ [0 ; 1], σ > 0). Notations du cours de
+  6e : X ∼ 𝒩(μ ; σ) (σ = ÉCART-TYPE), 𝓑(n ; p), P(a ≤ X ≤ b) avec `\leq`. **Normale** : Φ par erf (série à termes positifs) / erfc
+  (fraction continue de Laplace au-delà de 3), précision ≈ 1e−15 ; queue droite calculée par Φ(−z) (pas de perte) ; P coloriée sous la
+  cloche (orange `#e0913f` 0,5, bornes en trait plein, bornes infinies jusqu'au bord de la vue), valeur à quatre décimales (« ≈ 0,6827 »,
+  toujours quatre ; exacte si ≤ 4 décimales ; < 5·10⁻⁵ en écriture scientifique), détail « = Φ(1) − Φ(−1) » (z au centième, comme la
+  table) ; « Repères μ ± σ, μ ± 2σ, μ ± 3σ » (décochés d'office) : traits en tirets gris de l'axe à la cloche, noms sous les nombres de
+  l'axe (μ au-dessus du sommet), 68,27 % · 95,45 % · 99,73 % dans le panneau. **Binomiale** : P(X = k) par la
+  méthode de Loader (`stirlerr` + `bd0` : les grands termes se compensent sans être calculés — précision ≈ 1e−15 en relatif, n = 10⁶
+  compris ; k = 0, n et p = 0, 1 à part) ; barre de k sur [k − 0,5 ; k + 0,5] (bleu pâle, celles du calcul orange), E(X) = np,
+  σ(X) = √(np(1 − p)) ; « Normale superposée 𝒩(np ; √(np(1 − p))) » (décochée d'office ; magenta `#b0307a`) + approximation AVEC
+  correction de continuité (barre = [k − 0,5 ; k + 0,5]) et les conditions du cours (n > 30 et 0,3 < p < 0,7 : « remplies / non
+  remplies ») ; k non entier, a > b : message. Étiquettes en haut à droite : « X ∼ 𝒩(170 ; 8) » (paramètre animé à une décimale de plus
+  que son pas), « P(X ≤ 180) ≈ 0,8944 », « 𝒩(50 ; 5) : P(X ≤ 55) ≈ 0,8643 ». **Cadrage** (`cadrageLoi`, à la pose, à chaque valeur
+  tapée, « Cadrer la vue ») : μ ± 4σ et de −0,14 à 1,2 fois le sommet ; binomiale : 0 … n (au-delà de 30 : np ± 4,5σ), même zone que
+  le nuage. `ECHELLE_MIN` de `vue.ts` passe de 0,002 à 1e−5 (la cloche d'un σ large : 𝒩(500 ; 100) culmine à 0,004).
+  **Commun** : lecture tolérante (`valider` ne touche pas aux éléments ; `nuageLisible`, `loiLisible`, `pointsDe`, `calculDe` écartent
+  un élément / un couple / un calcul abîmé : ni dessin, ni étiquette, ni note, ni erreur) ; rien ne change pour une page sans ces outils
+  (`aDesElementsEnrichis` étendu à `nuage` et `loi`). Limites : un nuage, une loi normale et une loi binomiale par page ; pas de point
+  du nuage glissé au doigt (le tableau sert à corriger) ; pas d'ajustement non affine ; n ≤ 100 au panneau (les calculs purs acceptent
+  bien plus) ; la vue cadrée laisse vide la place du panneau sur l'écran de la classe. Vérifications : `purs-statistique.test.ts`
+  (32 tests : collages, séries du cours — y = 0,6x + 2,2, r ≈ 0,77, voitures y ≈ 0,0267x + 2,79 et 5,73, Mayer pair / impair —, erf,
+  Φ(1,96), 0,6827, 252/1024, sommes = 1 jusqu'à n = 10 000, C(10⁶ ; 5·10⁵)/2^(10⁶) exact à 1e−14 près, approximation 0,8643,
+  lecture tolérante, notes) et `verif-traceur-stat.mjs` (96 vérifications, dsf 2 : neuf onglets et pastille, saisie libre, série tapée,
+  collage tableur dans une case et zone de collage, options, × + Ctrl+Z, cadrage à droite du panneau, 𝒩(0 ; 1) puis 𝒩(170 ; 8),
+  animation de σ, 𝓑(10 ; 0,5), 𝓑(100 ; 0,5) + normale, animation de p et de n, conservation, rechargement, PDF + PowerPoint relus,
+  éléments abîmés, deux écrans, 390 × 844, 870 × 400, sombre, 0 erreur console). Suites d'avant relancées (assertions « huit onglets »
+  passées à neuf) : `verif-traceur-analyse` 77, `verif-traceur-curseurs` 92, `verif-ecran-blanc` 83, `verif-deux-ecrans` 18,
+  `verif-traceur-p3` 107, `verif-onglets-traceur-telephone` 0 défaut.
 - **Traceur : équations, coniques, régions, paramétrées** (planche 2 de « projection 2 », validée le 29/11/2026 avec toutes
   ses propositions ; `lib/projection/equations.ts` PUR + `equationsPeinture.ts` (canvas) + `components/projection/TraceurEquations.tsx`).
   **Une seule case** (onglet Courbes, rien d'ajouté aux onglets) : `lireCourbe` reconnaît seule le genre — y = f(x) / sans

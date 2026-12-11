@@ -140,7 +140,7 @@ try {
   await page.waitForTimeout(300)
   await ouvrirTraceur()
   const noms = await page.locator('.traceur-onglet').allTextContents()
-  verifier(noms.join(',') === 'Courbes,Points,Tangente,Aire,Lieu,Suite,Valeurs,Résoudre', `Onglets : les quatre d’avant puis Lieu, Suite, Valeurs (et Résoudre, 11/12/2026) à la fin (${noms.join(', ')})`)
+  verifier(noms.join(',') === 'Courbes,Points,Tangente,Aire,Lieu,Suite,Valeurs,Résoudre,Stat', `Onglets : les quatre d’avant puis Lieu, Suite, Valeurs (et Résoudre, Stat, 11/12/2026) à la fin (${noms.join(', ')})`)
 
   // ---------- lieu géométrique ----------
   await onglet('Lieu')
@@ -520,7 +520,7 @@ await ctx.close()
         const aCote = !bloc || bloc.left >= Math.max(...haut.o.map((r) => r.right)) - 1
         return { compacte: pal.classList.contains('compacte'), aCote, n: haut.o.length, enHaut: haut.visibles, apresDefilement: apres.visibles, hauteurOnglets: Math.round(hauteurOnglets), hauteurPanneau: pal.clientHeight, defile, l: haut.p.width, lc: cadre.width }
       })
-      verifier(m.n === 8 && m.enHaut && m.hauteurOnglets <= m.hauteurPanneau, `1 280 × 560, onglet ${nom} : les huit onglets (Résoudre depuis le 11/12/2026) tiennent dans le panneau, sans défilement (${JSON.stringify(m)})`)
+      verifier(m.n === 9 && m.enHaut && m.hauteurOnglets <= m.hauteurPanneau, `1 280 × 560, onglet ${nom} : les neuf onglets (Résoudre, Stat depuis le 11/12/2026) tiennent dans le panneau, sans défilement (${JSON.stringify(m)})`)
       if (m.compacte) verifier(m.aCote, `1 280 × 560, onglet ${nom} : en disposition compacte, le contenu à côté des onglets (pas dessous)`)
       verifier(m.apresDefilement,`1 280 × 560, onglet ${nom} : contenu défilé jusqu’en bas, les onglets restent visibles`)
       verifier(m.l <= m.lc * 0.55 + 2, `1 280 × 560, onglet ${nom} : panneau ≤ 55 % de la largeur (${Math.round(m.l)} / ${Math.round(m.lc)})`)

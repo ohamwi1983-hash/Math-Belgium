@@ -135,8 +135,8 @@ const CLE = '5e-6h/derivees-et-applications'
     verifier((await page.locator('.tangente-modes [role="radio"][aria-checked="true"]').textContent()) === 'Tangente', 'Onglet Tangente : « Tangente » d’office (l’écran d’avant)')
     verifier((await page.locator('.tangente-modes .pastille-nouveau').count()) === 2, 'Pastilles « nouveau » sur Sécante et Courbe de f′')
     const onglets = await page.locator('.traceur-onglet').allTextContents()
-    verifier(onglets.length === 8 && onglets[7] === 'Résoudre', `Huit onglets, « Résoudre » à la fin (${onglets.join(', ')})`)
-    verifier((await page.locator('.traceur-onglet .pastille-point').count()) === 1, 'Onglet Résoudre : point « nouveau »')
+    verifier(onglets.length === 9 && onglets[7] === 'Résoudre' && onglets[8] === 'Stat', `Neuf onglets, « Résoudre » puis « Stat » (lot 2) à la fin (${onglets.join(', ')})`)
+    verifier((await page.locator('.traceur-onglet', { hasText: 'Résoudre' }).locator('.pastille-point').count()) === 1, 'Onglet Résoudre : point « nouveau »')
 
     // ----- 1. sécante → tangente -----
     await modeTangente(page, 'Sécante')
@@ -227,7 +227,7 @@ const CLE = '5e-6h/derivees-et-applications'
     await retirerCourbes(page)
     await tracer(page, 'x^2')
     await onglet(page, 'Résoudre')
-    verifier((await page.locator('.traceur-onglet .pastille-point').count()) === 0, 'Onglet Résoudre ouvert : plus de point « nouveau »')
+    verifier((await page.locator('.traceur-onglet', { hasText: 'Résoudre' }).locator('.pastille-point').count()) === 0, 'Onglet Résoudre ouvert : plus de point « nouveau »')
     await page.getByRole('radio', { name: 'supérieur ou égal' }).click()
     await page.locator('.onglet-resoudre input.traceur-saisie').fill('4')
     await capture(page, CAPTURES, '6-panneau-resoudre-avant', '.projection-palette--traceur')

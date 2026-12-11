@@ -9,6 +9,7 @@ import { peindreApresEquations, peindreRegions, tiretsCourbe } from './equations
 import { peindreApresCourbes, peindreAvantCourbes, valeursCourbe } from './traceurEnrichi'
 import { peindreAiresCourbes } from './aireCourbes'
 import { peindreApresAnalyse, peindreAvantAnalyse } from './analysePeinture'
+import { peindreApresStat, peindreAvantStat } from './statistiquePeinture'
 import { peindreApresLieux, peindreAvantLieux } from './lieuxPeinture'
 import { courbeCachee } from './suites'
 import { IDENTITE, repereVue } from './vue'
@@ -171,6 +172,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreAiresCourbes(x, elements, page, maintenant)
   // Lot 1 du 11/12/2026 (`analysePeinture.ts`) : asymptotes, rectangles, solution sur l'axe — sous les courbes.
   peindreAvantAnalyse(x, elements, courbes, page, maintenant)
+  // Lot 2 du 11/12/2026 (`statistiquePeinture.ts`) : barres de la binomiale, aire sous la cloche, repères μ ± kσ.
+  peindreAvantStat(x, elements, page, maintenant)
   for (const c of courbes) {
     const polylignes = polylignesCourbe(c, page.angle, r, valeursCourbe(c, maintenant))
     x.strokeStyle = c.couleur
@@ -187,6 +190,8 @@ export function peindreCourbes(x: CanvasRenderingContext2D, courbes: Courbe[], p
   peindreApresCourbes(x, elements, courbes, page, maintenant)
   // Sécante et tangente limite, dérivée qui se dessine, crochets de la solution : au-dessus des courbes.
   peindreApresAnalyse(x, elements, courbes, page, maintenant)
+  // Cloche, normale superposée, nuage de points, droites d'ajustement, points moyens, valeur estimée.
+  peindreApresStat(x, elements, page, maintenant)
   peindreApresLieux(x, elements, courbes, page, maintenant)
   x.restore()
 }
