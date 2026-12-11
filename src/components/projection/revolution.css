@@ -25,10 +25,10 @@
 .revolution-alerte { margin-top: 6px !important; font: 600 17px var(--sans, system-ui, sans-serif); color: #b23a3a; max-width: 520px; white-space: normal; }
 
 /* Barre de la vue : en bas au centre (même place que la barre des vues 3D), masquée avec la petite barre. */
-.revolution-barre-zone { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
+.revolution-barre-zone { position: absolute; left: 0; right: 0; bottom: calc(84px + var(--bande-traceur, 0px)); z-index: 6; display: flex; justify-content: center; pointer-events: none; transition: opacity 0.25s; }
 .revolution-barre-zone.masquee { opacity: 0; }
 .revolution-barre-zone.masquee .revolution-barre { pointer-events: none; }
-.prof-scene-zone .revolution-barre-zone { bottom: 12px; }
+.prof-scene-zone .revolution-barre-zone { bottom: calc(12px + var(--bande-traceur, 0px)); }
 .revolution-barre {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; max-width: calc(100% - 16px); padding: 5px 8px; box-sizing: border-box;
   background: rgb(255 255 255 / 0.97); border: 1px solid #dfe7ec; border-radius: 28px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.14); pointer-events: auto;

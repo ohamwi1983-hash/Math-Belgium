@@ -935,7 +935,34 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   B) + composantes en pointillé. Dessin : `peindreCourbes(…, elements)` (aires et famille avant les courbes, tangentes,
   liaisons, points après) ; étiquettes KaTeX `EtiquettesTraceur` ; poignées `PoigneesTraceur` (SVG transparent au-dessus du
   déplacement de la vue, sous le stylo).
-  **Retours du 02/12/2026 — curseurs sans le grand panneau, courbe modifiée** (capture du professeur : le panneau prenait
+  **Traceur « comme une application Windows » (maquette B retenue le 11/12/2026, RÈGLE ACTUELLE — remplace le panneau réduit
+  « curseurs seuls » dans un coin décrit plus bas, que le professeur prenait pour un élément du graphique)** (`FenetreTraceur.tsx`).
+  Le panneau du traceur 2D ET 3D est dans une FENÊTRE (`FenetreTraceur`, montée par `OutilsBlanc` autour de `PaletteTraceur` /
+  `PaletteEspace`, porte l'`id` du panneau) : barre de titre foncée `#1b2733` (pastille « f(x) » / « 3D », « Traceur de fonctions » /
+  « Traceur 3D », « — » orange = réduire, « × » = fermer ; 44 px, compacte sous 560 px de haut). Plus de case « Réduire » dans la
+  grille des onglets (2D : neuf onglets, trois rangées de trois ; compacte : deux colonnes, le 9e seul prend les deux) ni sous les
+  onglets 3D. « — » → `OutilsLocaux.traceurReduit` (LOCAL comme avant, jamais dans l'élément) : la fenêtre reste MONTÉE, cachée
+  (`.reduite` : `visibility: hidden`, `inert`, sortie du flux à sa taille d'avant via `--fenetre-l/h/y`) → même onglet, même saisie,
+  même défilement à la réouverture ; elle rétrécit et glisse vers son bouton (Web Animations, 200 ms ; rien si
+  `prefers-reduced-motion`). Le bouton (`BoutonTacheTraceur`, « Traceur réduit : rouvrir » / « Traceur 3D réduit : rouvrir »,
+  `aria-expanded="false"`, trait orange `#b65c1f` en `::after`) est DANS la barre du bas (`BarreOutils` prop `tache`, après
+  `outilsO`) ; vue du professeur en deux écrans (pas de barre du bas) : au bout de sa barre « Au tableau » (`.prof-stylo`). Clavier :
+  « — » donne le focus au bouton, le bouton le rend à « — » ; barre du bas masquée mais focus dedans : elle reste (`:focus-within`).
+  Le f(x) / 3D de la petite barre rouvre aussi une fenêtre réduite (`ouvrirTraceur` ; `aria-expanded` = ouverte et non réduite) :
+  jamais deux traceurs ; choisir le fond repère / espace ouvre la fenêtre non réduite. **Bande des curseurs** (`BandeTraceur` ;
+  2D `BandeCurseurs` dans `TraceurEnrichi.tsx`, 3D `BandeEspace` dans `Traceur3D.tsx` = objets + œil, ombre/patron, plan de
+  section, paramètres, k, points) : collée au-dessus de la barre du bas (`bottom: 56px` via `:has(> .projection-barre)`), toute la
+  largeur, fond `#eef1f4`, filet foncé, étiquette « Curseurs » / « Objets et curseurs », groupée par courbe (nom dans sa couleur,
+  filet entre deux), plusieurs rangées si besoin (max 45 %, défile), descend avec la barre quand elle se masque
+  (`translateY(56px)`) ; sans rien à montrer : pas de bande, le bouton seul. Son « × » la masque seulement
+  (`OutilsLocaux.bandeMasquee`, remis à faux à chaque réduction) : le bouton reste et rouvre la fenêtre. Sa hauteur est publiée sur
+  le conteneur (`--bande-traceur`) : pastille du dessin, colonne, nuancier, palettes de la barre, vues 3D, barre du solide de
+  révolution, pastille des points passent au-dessus ; les boîtes « a = … : f(x) = … » aussi, À L'ÉCRAN seulement
+  (`EtiquettesTraceur` `basLibre` ← `useHautBande` dans `Tableau.tsx` ; l'export garde la place d'avant). Le solide de révolution
+  s'arrête au-dessus de la bande. « Changer de coin » et `coinCurseurs` n'existent plus (`meilleurCoin` reste dans la lib, testé).
+  Code qui cherchait le conteneur par `panneau.parentElement.offsetParent` : `conteneurScene(el)`. Vérification :
+  `scripts/verif-projection/verif-reduire-barre.mjs` (2D, 3D, tailles, sombre, mouvement réduit, deux écrans).
+  **(Historique) Retours du 02/12/2026 — curseurs sans le grand panneau, courbe modifiée** (capture du professeur : le panneau prenait
   presque la moitié de l'écran ; il fallait supprimer une courbe pour en changer l'expression). **Panneau réduit** : bouton
   « Réduire » = 8e case de la grille des onglets (`.traceur-reduire`, HORS de la liste des onglets : `.traceur-onglets-liste`
   en `display: contents`) → `OutilsLocaux.traceurReduit` (LOCAL, état de la fenêtre seulement, jamais dans l'élément ; f(x)
@@ -1619,7 +1646,8 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   coupes et points d'une surface suivent seuls ; surface : id, teinte, domaine, coupe, niveaux, points gardés, paramètres de même
   nom gardés, nouveaux à `PARAMETRE_DEFAUT`, animation arrêtée ; fonction ↔ relation permis (nom suit la famille, points et
   niveaux partent). Écrit par `modifier` (`noterModif` + `remplacer`) : une étape d'annuler, deux écrans, conservation.
-  **Réduire** : bouton `.espace-reduire` sous les onglets (liste en `display: contents`) → MÊME drapeau LOCAL
+  **Réduire** (historique : depuis le 11/12/2026, « — » de la fenêtre et bande `BandeEspace`, voir « Traceur comme une
+  application Windows ») : bouton `.espace-reduire` sous les onglets (liste en `display: contents`) → MÊME drapeau LOCAL
   `OutilsLocaux.traceurReduit` que le 2D (reste quand on écrit ou prend un outil ; le bouton 3D masque / rouvre la forme
   retenue) ; `PaletteEspaceReduite` (dans `.projection-blanc-outils`, à la place du panneau, ≤ 300 px, défile seule) :
   « Agrandir » (focus rendu à « Réduire »), × (masquer), liste des surfaces, plans et droites avec leur œil (annulable), curseurs

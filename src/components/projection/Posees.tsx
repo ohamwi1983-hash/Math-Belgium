@@ -480,7 +480,7 @@ function ancreLibre(calque: HTMLElement | null, elements: ElementAnnotation[], t
     } else if (e.genre === 'arc') ajouterPage(e.cx - e.r, e.cy - (e.ry ?? e.r), e.cx + e.r, e.cy + (e.ry ?? e.r), 4)
   }
   // Boutons posés sur la scène (pastille du stylo, petite barre de l'écran blanc, barre du bas).
-  document.querySelectorAll('.projection-pastille, .projection-colonne, .projection-blanc-barre, .projection-barre').forEach((e) => ajouterRect(e.getBoundingClientRect()))
+  document.querySelectorAll('.projection-pastille, .projection-colonne, .projection-blanc-barre, .projection-barre, .traceur-bande').forEach((e) => ajouterRect(e.getBoundingClientRect()))
   const zone = plusGrandeZoneLibre(obstacles, { x: 16, y: 12, w: LARGEUR - 32, h: HAUTEUR - 12 - 72 }, { minL: Math.max(320, largeur + 24), minH: Math.max(taille * 1.3, hauteur) + 24 })
   if (!zone) return null
   // Aucune zone assez large (diapo pleine) : le texte reste au moins entier sur la scène.

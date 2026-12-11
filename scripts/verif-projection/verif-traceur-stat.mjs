@@ -203,12 +203,9 @@ const COURS_MACHINE = '(1 ; 0,8), (2 ; 1,1), (3 ; 1,4), (4 ; 2,0), (5 ; 2,3), (6
     const onglets = await page.locator('.traceur-onglet').allTextContents()
     verifier(onglets.length === 9 && onglets[8] === 'Stat', `Neuf onglets, « Stat » à la fin (${onglets.join(', ')})`)
     verifier((await page.locator('.traceur-onglet', { hasText: 'Stat' }).locator('.pastille-point').count()) === 1, 'Onglet Stat : point « nouveau » avant ouverture')
-    const rangees = await page.evaluate(() => {
-      const r = document.querySelector('.traceur-reduire').getBoundingClientRect()
-      const s = [...document.querySelectorAll('.traceur-onglet')].find((e) => e.textContent === 'Stat').getBoundingClientRect()
-      return { meme: Math.abs(r.top - s.top) < 2, droite: r.left > s.left }
-    })
-    verifier(rangees.meme && rangees.droite, '« Stat » et « Réduire » sur la même rangée (Réduire à droite)')
+    // Maquette B du 11/12/2026 : plus de case « Réduire » (« — » de la fenêtre) ; neuf onglets en trois rangées de trois.
+    const rangees = await page.evaluate(() => [...new Set([...document.querySelectorAll('.traceur-onglet')].map((e) => Math.round(e.getBoundingClientRect().top)))].length)
+    verifier(rangees === 3 && (await page.locator('.traceur-reduire').count()) === 0, `Neuf onglets en trois rangées, plus de case « Réduire » (${rangees} rangées)`)
     await capture(page, CAPTURES, '0-onglets', '.projection-palette--traceur')
     await onglet(page, 'Stat')
     verifier((await page.locator('.traceur-onglet .pastille-point').count()) <= 1 && (await page.locator('.traceur-onglet', { hasText: 'Stat' }).locator('.pastille-point').count()) === 0, 'Onglet Stat ouvert : sa pastille s’en va')

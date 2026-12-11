@@ -416,15 +416,15 @@ for (const [l, h, sombre] of [
     }
     await capture(page, CAPTURES, `C-${nom}-panneau`)
     // Panneau réduit : le solide entier se voit.
-    await page.locator('.traceur-reduire').click().catch(() => {})
+    await page.locator('.fenetre-reduire').click().catch(() => {})
     await page.waitForTimeout(900)
     const chevauche = await page.evaluate(() => {
       const a = document.querySelector('.revolution-boite--volume')?.getBoundingClientRect()
-      const b = document.querySelector('.traceur-reduit-hote')?.getBoundingClientRect()
+      const b = document.querySelector('.traceur-bande')?.getBoundingClientRect()
       if (!a || !b || b.height === 0) return false
       return !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)
     })
-    verifier(!chevauche, `${nom} : panneau réduit (curseurs seuls) et boîte du volume sans chevauchement`)
+    verifier(!chevauche, `${nom} : traceur réduit (bande des curseurs) et boîte du volume sans chevauchement`)
     await page.getByRole('button', { name: 'Tranche' }).click()
     await page.waitForTimeout(300)
     const tr = await page.locator('.revolution-boite--tranche').getAttribute('data-tex')

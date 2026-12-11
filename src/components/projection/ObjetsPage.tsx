@@ -1255,7 +1255,7 @@ export function CalqueObjets({
     if (!sel) return
     const ailleurs = (e: PointerEvent) => {
       const cible = e.target as Element | null
-      if (cible?.closest?.('[data-objet], .projection-barre, .projection-blanc-outils')) return
+      if (cible?.closest?.('[data-objet], .projection-barre, .projection-blanc-outils, .traceur-bande')) return
       choisir(null)
     }
     window.addEventListener('pointerdown', ailleurs, true)

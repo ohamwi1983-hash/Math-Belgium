@@ -21,7 +21,7 @@
 .part-regle-courte, .part-total { margin: 10px 0 0; font: 500 13px var(--sans); color: #51626f; }
 .part-total { font: 600 15px var(--sans); color: #2f7a4f; text-align: center; }
 .part-pastille {
-  right: 16px; bottom: 72px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #dfe7ec;
+  right: 16px; bottom: calc(72px + var(--bande-traceur, 0px)); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #dfe7ec;
   border-radius: 999px; background: rgb(255 255 255 / 0.96); color: #33434f; font: 600 15px var(--sans); box-shadow: 0 4px 12px rgb(0 0 0 / 0.12); cursor: pointer;
 }
 .part-podium { display: flex; align-items: flex-end; justify-content: center; gap: 10px; margin-top: 8px; }

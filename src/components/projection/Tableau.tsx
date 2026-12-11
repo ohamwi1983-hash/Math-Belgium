@@ -18,6 +18,7 @@ import type { Transfo, VueRepere } from '../../lib/projection/vue'
 import { EtiquettesCourbes } from './Traceur'
 import { CalqueObjets } from './ObjetsPage'
 import { EtiquettesTraceur, PoigneesTraceur, useBoucleAnimation } from './TraceurEnrichi'
+import { useHautBande } from './FenetreTraceur'
 import { EtiquettesEquations } from './TraceurEquations'
 import { EtiquettesLieux, PoigneesLieux, TableauValeursPage } from './TraceurLieux'
 import { CalqueEspace } from './Traceur3D'
@@ -667,7 +668,7 @@ export function Annotations({
   const pince = useRef<{ a: number; b: number; d0: number; m0: P; vue0: VueRepere } | null>(null)
   useEffect(() => {
     if (!repere) return
-    const exclus = '.projection-barre, .projection-blanc-outils, .projection-colonne, .projection-nuancier, .projection-pastille, .projection-calc, .eq-boutons, .projection-palettes, .projection-ensemble, .prof-cote, .prof-tete'
+    const exclus = '.projection-barre, .projection-blanc-outils, .traceur-bande, .projection-colonne, .projection-nuancier, .projection-pastille, .projection-calc, .eq-boutons, .projection-palettes, .projection-ensemble, .prof-cote, .prof-tete'
     const dansScene = (x: number, y: number) => {
       const r = racine.current?.getBoundingClientRect()
       return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
@@ -745,6 +746,8 @@ export function Annotations({
   // cachées ; le stylo, les textes posés et les épingles restent par-dessus).
   const solide = blanche ? aireRevolution(blanche, elementsPage) : null
   const repere2d = blanche?.fond === 'repere' && !solide
+  // Bande des curseurs du traceur réduit (maquette B du 11/12/2026) : les boîtes « a = … : f(x) = … » passent au-dessus.
+  const hautBande = useHautBande(racine, versDiapo, !!repere2d)
 
   return (
     <div ref={racine} className="projection-tableau" style={{ '--cible': `${Math.round(Math.max(44, echelle > 0 ? 44 / echelle : 44))}px` } as React.CSSProperties}>
@@ -757,7 +760,7 @@ export function Annotations({
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" style={solide ? { visibility: 'hidden' } : undefined} />
       {repere2d && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} elements={elementsPage} />}
-      {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
+      {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} basLibre={hautBande} />}
       {repere2d && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
       {repere2d && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
       {repere2d && <TableauValeursPage elements={elementsPage} page={blanche} annotations={annotations} cle={page} interactif={!outils.stylo} cadrer={projection.majVue} />}

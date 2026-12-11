@@ -26,6 +26,7 @@
 /* Fenêtre des diapos filmée (deux écrans) : rien de posé par-dessus la diapo dans la vidéo. */
 .projection--diapos.en-enregistrement .projection-barre,
 .projection--diapos.en-enregistrement .projection-blanc-outils,
+.projection--diapos.en-enregistrement .traceur-bande,
 .projection--diapos.en-enregistrement .projection-pastille,
 .projection--diapos.en-enregistrement .projection-colonne,
 .projection--diapos.en-enregistrement .part-projete,

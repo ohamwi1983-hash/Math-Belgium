@@ -7,7 +7,6 @@ import type { MagasinInstruments } from './instruments'
 import type { FondBlanc, Projection } from './useProjection'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { SorteForme } from '../../lib/projection/posees'
-import type { CoinCurseurs } from '../../lib/projection/traceurEnrichi'
 
 export const COULEURS_STYLO = [
   { valeur: '#b23a3a', nom: 'Rouge' },
@@ -71,11 +70,12 @@ export interface OutilsLocaux {
   menuFond: boolean
   /** Menu « Gabarit ▾ » de l'écran blanc ouvert (P2). LOCAL. */
   menuGabarit?: boolean
-  /** Traceur RÉDUIT (retours du 02/12/2026) : à la place du panneau, une petite barre « curseurs seuls » posée dans un coin.
-   * Forme retenue tant que la fenêtre est ouverte (f(x) rouvre la même forme) ; jamais dans l'élément. LOCAL. */
+  /** Traceur RÉDUIT dans la barre du bas (maquette B du 11/12/2026, `FenetreTraceur.tsx`) : la fenêtre du traceur est cachée
+   * (gardée telle quelle), un bouton f(x) / 3D à trait orange dans la barre du bas la rouvre, les curseurs restent dans une
+   * bande collée au-dessus de la barre. Avec `traceur` : réduit seulement si les deux sont vrais. LOCAL. */
   traceurReduit?: boolean
-  /** Coin choisi à la main pour le panneau réduit (absent : choisi d'office là où il cache le moins le graphique). LOCAL. */
-  coinCurseurs?: CoinCurseurs
+  /** Bande des curseurs du traceur réduit masquée par son « × » (le bouton de la barre du bas reste). LOCAL. */
+  bandeMasquee?: boolean
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
   ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs' | 'resoudre' | 'stat'
   /** Onglet Courbes (lot 3 du 11/12/2026) : tracer (absent, l'écran d'avant), transformer, réciproque, par morceaux, cercle et
@@ -138,7 +138,7 @@ export function Bouton({ label, picto, actif, onClick, raccourci, pastille }: { 
 /** Outil de dessin rangé : pastille, colonne et nuancier disparaissent. */
 const range = (o: OutilsLocaux): OutilsLocaux => ({ ...o, stylo: false, palette: false, nuancier: false })
 /** Outil de dessin pris : seule la pastille apparaît (maquette 1 : « toute la diapo est libre ») ; la toucher ouvre la colonne. */
-// Le panneau RÉDUIT du traceur (curseurs seuls) reste : petit, posé dans un coin, on écrit à côté.
+// Le traceur RÉDUIT (bouton de la barre du bas, bande des curseurs) reste : on écrit au-dessus.
 const pris = (o: OutilsLocaux, outil: OutilDessin): OutilsLocaux => ({ ...o, stylo: true, outil, menuMinuteur: false, traceur: !!o.traceurReduit && o.traceur, menuFond: false, menuGabarit: false, copier: false, texte: false })
 /** Stylo (S) : prend / range le stylo ; depuis le compas, revient au stylo. */
 export const basculerStylo = (o: OutilsLocaux): OutilsLocaux =>
@@ -182,7 +182,7 @@ export function BoutonsInstruments({ outils, setOutils, magasin }: { outils: Out
 }
 
 /** Des boutons sont-ils cachés à gauche / à droite du cadre qui défile ? (fondu sur le bord : on devine qu'il y a une suite). */
-function useBoutsCaches(ref: { current: HTMLDivElement | null }) {
+export function useBoutsCaches(ref: { current: HTMLDivElement | null }) {
   const [bouts, setBouts] = useState({ gauche: false, droite: false })
   useEffect(() => {
     const el = ref.current
@@ -224,7 +224,10 @@ export function BarreOutils({
   outilsO,
   boutonCopier,
   pagesEcrites,
+  tache,
 }: {
+  /** Traceur réduit (maquette B du 11/12/2026) : son bouton, comme une application réduite dans la barre des tâches. */
+  tache?: ReactNode
   /** Outil « Copier » (P4), à gauche du stylo. */
   boutonCopier?: ReactNode
   /** Pages blanches écrites de la diapo affichée : pastille « n » sur le bouton Écran blanc (P4). */
@@ -317,6 +320,7 @@ export function BarreOutils({
       )}
       <Bouton label={outils.pleinEcran ? 'Quitter le plein écran' : 'Plein écran'} picto={outils.pleinEcran ? 'quitter-plein-ecran' : 'plein-ecran'} onClick={basculerPleinEcran} raccourci="F" />
       {outilsO}
+      {tache}
       <span className="projection-separateur" aria-hidden="true" />
       <Bouton label="Précédent" picto="precedent" onClick={precedent} raccourci="←" />
       <span className="projection-compteur" aria-live="polite">
