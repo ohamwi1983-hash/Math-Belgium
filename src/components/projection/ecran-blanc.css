@@ -576,3 +576,47 @@
 /* … et la case garde une largeur lisible : « Tracer » / « Modifier » passent dessous si la place manque. */
 .projection-blanc-outils .projection-palette--traceur.compacte .traceur-ligne--saisie { flex-wrap: wrap; }
 .projection-blanc-outils .projection-palette--traceur.compacte .traceur-saisie { min-width: 72px; }
+
+/* ---------- Lot 1 du traceur 2D (11/12/2026) : sécante, dérivée, asymptotes, résolution, rectangles (`TraceurAnalyse.tsx`) ---------- */
+/* Huit onglets + « Réduire » : « Réduire » seul sur la dernière rangée (pleine largeur ; deux colonnes en disposition compacte). */
+.traceur-onglet { position: relative; }
+.traceur-onglets .traceur-reduire { flex-basis: 100%; }
+.projection-palette--traceur.compacte .traceur-onglets .traceur-reduire { grid-column: 1 / -1; }
+.pastille-point { position: absolute; top: 4px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: #e6a400; box-shadow: 0 0 0 2px #fff; }
+.traceur-onglet[aria-selected='true'] .pastille-point { box-shadow: 0 0 0 2px #182430; }
+.aire-modes .aire-mode .pastille-nouveau { display: inline-block; margin: 2px 0 0 4px; padding: 0 5px; font-size: 10px; line-height: 15px; vertical-align: middle; }
+.aire-modes .aire-mode[aria-checked='true'] .pastille-nouveau { border-color: #fff; }
+.traceur-case .pastille-nouveau { margin-left: 4px; }
+/* Sécante : curseur h, « Changer de côté », h tapé. */
+.secante-h .param-valeur { min-width: 92px; }
+.secante-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.secante-actions .traceur-champ { flex: 1 1 120px; min-width: 0; }
+.secante-resultat .math-inline, .secante-limite .math-inline { white-space: nowrap; }
+.secante-limite { padding: 6px 0 6px 10px; border-left: 5px solid #b23a3a; }
+.tangente-resultat .tangente-detail .math-inline { font-size: 17px; }
+/* Rectangles : quatre façons (deux colonnes), curseur n. */
+.rectangles-bloc { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #e4eaee; }
+.rectangles-methodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Asymptotes : une case par fonction, équations dessous (couleur de la courbe). */
+.traceur-bloc--asymptotes { gap: 2px; }
+.asymptotes-liste { margin: 0 0 4px; padding: 0 0 0 30px; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
+.asymptotes-sorte { display: inline-block; min-width: 34px; font: 700 13px var(--sans); }
+.asymptotes-aucune { font: 400 13px/1.35 var(--sans); color: #5b6b77; }
+/* Résolution graphique. */
+.resoudre-titre { margin: 0; font: 500 12px var(--mono); letter-spacing: 0.06em; color: #6b7a86; text-transform: uppercase; }
+.resoudre-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 20px; }
+.resoudre-relations { display: flex; gap: 4px; flex-wrap: wrap; }
+.resoudre-relations .traceur-choix { min-width: 44px; font-size: 18px; }
+.resoudre-relations .traceur-choix[aria-checked='true'], .resoudre-droite .traceur-choix[aria-checked='true'] { background: #182430; border-color: #182430; color: #fff; }
+.resoudre-relations .traceur-choix:focus-visible, .resoudre-droite .traceur-choix:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.resoudre-droite { display: flex; gap: 4px; }
+.resoudre-lancer { min-height: 44px; }
+.resoudre-resultat-ligne { display: flex; align-items: flex-start; gap: 6px; }
+.resoudre-resultat { flex: 1 1 auto; min-width: 0; overflow-x: auto; font-size: 19px; }
+.resoudre-resultat-ligne .traceur-retirer { flex: none; margin-left: auto; }
+.resoudre-garde, .resoudre-exclu { padding: 0 4px; border-radius: 3px; font-weight: 600; }
+.resoudre-garde { background: rgb(0 158 115 / 0.34); color: #00684c; }
+.resoudre-exclu { background: rgb(213 94 0 / 0.3); color: #a3410a; }
+.projection-palette--traceur.compacte .onglet-resoudre { width: 330px; }
+.projection-blanc-outils .projection-palette--traceur.compacte .onglet-resoudre { width: clamp(180px, calc(var(--largeur-scene, 800px) * 0.55 - 204px), 330px); }
+.poignee-secante, .poignee-derivee { cursor: grab; }

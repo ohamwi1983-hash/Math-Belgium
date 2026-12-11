@@ -27,6 +27,7 @@ import { lieuAnime } from '../../lib/projection/lieux'
 import { courbeCachee } from '../../lib/projection/suites'
 import { ReperesPagesBlanches, SelectionCopie } from './Copier'
 import { estAnimee } from '../../lib/projection/traceurEnrichi'
+import { animationAnalyse } from '../../lib/projection/analyse'
 import { CalquePosees } from './Posees'
 import { distanceForme, formeDepuisGlisser, formeTropPetite } from '../../lib/projection/posees'
 import type { Forme, SorteForme } from '../../lib/projection/posees'
@@ -736,7 +737,7 @@ export function Annotations({
   const courbes = annotations.courbes(page)
   const gomme = actif && outils.outil === 'gomme'
   // Paramètre animé (traceur enrichi) : courbes repeintes à chaque image, étiquettes 10 fois par seconde.
-  const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime)), dessinerCourbes)
+  const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime) || animationAnalyse(elementsPage)), dessinerCourbes)
   const courbesVues = courbes.filter((c) => !courbeCachee(elementsPage, c.id))
   // Volume de révolution (03/12/2026) : le solide d'une aire est montré À LA PLACE du repère 2D (courbes, étiquettes, poignées
   // cachées ; le stylo, les textes posés et les épingles restent par-dessus).

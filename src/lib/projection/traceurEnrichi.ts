@@ -16,6 +16,7 @@ import type { Fonction, Repere } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { repereVue } from './vue'
 import type { Rotation } from './vueRevolution'
+import type { Rectangles } from './analyse'
 
 export interface Parametre {
   v: number
@@ -78,6 +79,8 @@ export interface Aire {
   rang?: number
   /** Volume de révolution (03/12/2026, `volumes.ts`) : l'aire tourne autour de l'axe des x, de y = k ou de l'axe des y. */
   rotation?: Rotation
+  /** Rectangles sous la courbe (sommes de Riemann, lot 1 du 11/12/2026, `analyse.ts`) : aire « sous une courbe » seulement. */
+  rectangles?: Rectangles
 }
 
 export const COULEUR_TANGENTE = '#b23a3a'
@@ -714,4 +717,17 @@ export function peindreApresCourbes(x: Ctx, elements: ElementAnnotation[], courb
 
 /** La page « repère » a-t-elle des éléments du traceur enrichi (points, liaisons, tangentes, aires) ? */
 export const aDesElementsEnrichis = (elements: ElementAnnotation[]) =>
-  elements.some((e) => e.genre === 'point' || e.genre === 'liaison' || e.genre === 'tangente' || e.genre === 'aire' || e.genre === 'lieu' || e.genre === 'suite' || e.genre === 'valeurs')
+  elements.some(
+    (e) =>
+      e.genre === 'point' ||
+      e.genre === 'liaison' ||
+      e.genre === 'tangente' ||
+      e.genre === 'aire' ||
+      e.genre === 'lieu' ||
+      e.genre === 'suite' ||
+      e.genre === 'valeurs' ||
+      // Lot 1 du 11/12/2026 (`analyse.ts`) : sécante, courbe de la dérivée, résolution graphique.
+      e.genre === 'secante' ||
+      e.genre === 'derivee' ||
+      e.genre === 'resolution',
+  )

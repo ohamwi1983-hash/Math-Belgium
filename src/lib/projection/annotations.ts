@@ -23,6 +23,7 @@ import type { Commentaire, SorteCourbe } from './equations'
 import type { Lieu } from './lieux'
 import type { Suite, TableValeurs } from './suites'
 import type { Espace } from './espace'
+import type { Derivee, Resolution, Secante } from './analyse'
 import type { VueEspace } from './vueEspace'
 import { validerVueEspace } from './vueEspace'
 import type { VueRevolution } from './vueRevolution'
@@ -99,12 +100,16 @@ export interface Courbe {
   /** Conique : commentaires cochés (TOUS décochés d'office) et point M des rayons focaux (glissé sur la courbe). */
   commentaires?: Partial<Record<Commentaire, boolean>>
   pointM?: [number, number]
+  /** Fonction : asymptotes AV / AH / AO dessinées en tirets avec leur équation (lot 1 du 11/12/2026, `analyse.ts`) ; absent =
+   * décochée (d'office). */
+  asymptotes?: boolean
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */
 /** Planche 3 de « projection 2 » (29/11/2026) : lieu avec trace, suite, tableau de valeurs relié à la courbe. */
 /** Planche 4 de « projection 2 » (30/11/2026) : la scène du traceur 3D (une par page « Espace (3D) »). */
-export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace
+/** Lot 1 du traceur 2D (11/12/2026, `analyse.ts`) : sécante → tangente, courbe de la dérivée, résolution graphique. */
+export type ElementEcranBlanc = Gabarit | Morceau | PointRepere | Liaison | Tangente | Aire | Lieu | Suite | TableValeurs | Espace | Secante | Derivee | Resolution
 
 /** Planche 5 de « projection 2 » (30/11/2026) : texte tapé et formes, posés sur une diapo ou une page blanche. */
 export type ElementPose = Forme | TexteTape
