@@ -780,3 +780,7 @@
 .traceur-courbe .traceur-appels-erreur { flex: 1 0 100%; margin: 0; font-size: 13px; }
 .traceur-appels-note { margin: 0; font-size: 13px; }
 .traceur-courbe:has(> .traceur-appels-erreur) { flex-wrap: wrap; border-radius: 18px; padding-bottom: 4px; }
+/* Message sous la ligne : l’expression prend la place qui reste, l’œil et « × » restent sur la première ligne. */
+.traceur-courbe:has(> .traceur-appels-erreur) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; }
+.traceur-courbe:has(> .traceur-appels-erreur) > .traceur-appels-erreur { grid-column: 1 / -1; }
+.traceur-courbe:has(> .traceur-appels-erreur) .math-inline { overflow: visible; text-overflow: clip; }
