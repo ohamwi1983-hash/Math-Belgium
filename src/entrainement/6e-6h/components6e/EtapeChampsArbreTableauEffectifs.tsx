@@ -10,6 +10,8 @@ import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { ArbreEffectifs, TableauEffectifs } from "./FiguresArbreTableauEffectifs";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -66,8 +68,13 @@ export function EtapeChampsArbreTableauEffectifs({
   const toutRempli = valeurs.every((v) => v.trim() !== "");
   const gele = !!validation;
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (!toutRempli) return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = (diagnostiquerChamps(valeurs).includes("parse_error") ? "parse_error" : null) === "parse_error" ? messageIllisibleChamps(champs.map((c) => c.placeholder)) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     setStatutsSoumis(diagnostiquerChamps(valeurs));
     onValider(valeurs);
   }
@@ -139,7 +146,9 @@ export function EtapeChampsArbreTableauEffectifs({
           <button type="button" className="btn btn-primary" disabled={!toutRempli} onClick={valider}>
             Valider
           </button>
-          {montrerErreurs && (
+          {saisie.message ? (
+            <MessageIllisible message={saisie.message} />
+          ) : montrerErreurs && (
             <p className="alert-error" role="alert">
               {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
             </p>

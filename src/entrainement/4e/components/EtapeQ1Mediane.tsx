@@ -11,6 +11,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMedianeDiscrete;
@@ -38,9 +40,16 @@ export function EtapeQ1Mediane({ exercice, tentativesUtilisees, tentativesMax, n
   const [q1, setQ1] = useState("");
 
   const complet = seuil.trim() !== "" && q1.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerQ1(exercice, { seuil, q1 });
+    if (ev.seuil === "parse_error") return messageIllisible("Rang non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_SEUIL);
+    if (ev.q1 === "parse_error") return messageIllisible("Quartile non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_Q1);
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? diagnostiquerQ1(exercice, { seuil, q1 }) : null;
-  const statut = evaluation && (evaluation.seuil === "parse_error" || evaluation.q1 === "parse_error") ? "parse_error" : undefined;
 
   return (
     <div>
@@ -83,12 +92,14 @@ export function EtapeQ1Mediane({ exercice, tentativesUtilisees, tentativesMax, n
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_Q1} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ seuil, q1 })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ seuil, q1 }))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

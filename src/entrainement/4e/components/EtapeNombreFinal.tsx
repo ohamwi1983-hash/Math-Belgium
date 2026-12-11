@@ -6,6 +6,8 @@ import { formatMessageErreur } from "../ui/messageErreur";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceBienaymeTchebychevIntervalleVersNombre;
@@ -24,6 +26,10 @@ interface Props {
 export function EtapeNombreFinal({ exercice, tentativesUtilisees, tentativesMax, onValider, validation}: Props) {
   const [texte, setTexte] = useState("");
   const complet = texte.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerNombre(exercice, texte) === "parse_error" ? messageIllisible("Nombre non reconnu : écris un nombre entier", "ex : 42") : null;
   const statut = complet && tentativesUtilisees > 0 ? diagnostiquerNombre(exercice, texte) : undefined;
 
   return (
@@ -45,12 +51,14 @@ export function EtapeNombreFinal({ exercice, tentativesUtilisees, tentativesMax,
 
       {!validation && (
         <>
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(texte)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(texte))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

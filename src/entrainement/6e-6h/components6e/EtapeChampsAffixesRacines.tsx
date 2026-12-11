@@ -11,6 +11,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 /** Vrai si le placeholder NE représente PAS un simple nombre isolé (entier/décimal, signe
  * optionnel) — sert à distinguer, pour un même composant générique, un champ purement réel (ex.
@@ -66,7 +67,8 @@ export function EtapeChampsAffixesRacines({ consigneGenerale, blocDonnees, consi
 
   function valider() {
     if (!toutRempli) return;
-    const refus = prevalider?.(valeurs) ?? null;
+    // Sans contrôle propre à l'écran : une saisie illisible est refusée ici (message propre aux cases, aucune tentative).
+    const refus = prevalider?.(valeurs) ?? (diagnostiquer(valeurs) === "parse_error" ? messageIllisibleChamps(champs.map((c) => c.placeholder)) : null);
     setMessageSaisie(refus);
     if (refus) return;
     onValider(valeurs);

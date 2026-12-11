@@ -11,6 +11,8 @@ import { BoutonAide } from "../../../../5e-4h/components5e/BoutonAide";
 import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
 import { formatMessageErreur } from "../../../../5e-4h/ui/messageErreur";
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
+import { MessageIllisible, useTentativeLisible } from "../../../../4e/components/RetourSaisie";
+import { messageIllisible } from "../../../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceConvergenceSuite;
@@ -38,6 +40,7 @@ interface Props {
 export function EtapeDiviserQuelconque({ exercice, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, messageMethode, validation }: Props) {
   const [texte, setTexte] = useState("");
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
+  const saisie = useTentativeLisible();
   const [dernierMessageMethode, setDernierMessageMethode] = useState<string | null>(null);
   const montrerErreurs = tentativesUtilisees > 0;
   const apresEchec = tentativesUtilisees > 0;
@@ -46,7 +49,10 @@ export function EtapeDiviserQuelconque({ exercice, tentativesUtilisees, tentativ
 
   function valider() {
     if (texte.trim() === "") return;
-    if (diagnostiquer) setDernierStatut(diagnostiquer(texte));
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const statutSoumis = diagnostiquer ? diagnostiquer(texte) : null;
+    saisie.essayer(statutSoumis === "parse_error" ? messageIllisible("Expression non reconnue : écris l'expression avec n et les signes du clavier (vérifie les parenthèses)", "(12 + 15/n)/(11 − 13/n)") : null, () => setDernierStatut(statutSoumis));
+    if (statutSoumis === "parse_error") return;
     setDernierMessageMethode(messageMethode ? messageMethode(texte) : null);
     onValider(texte);
   }
@@ -89,7 +95,9 @@ export function EtapeDiviserQuelconque({ exercice, tentativesUtilisees, tentativ
         <button type="button" className="btn btn-primary" disabled={texte.trim() === ""} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {dernierMessageMethode !== null
               ? `${dernierMessageMethode} (tentative ${tentativesUtilisees}/${tentativesMax})`

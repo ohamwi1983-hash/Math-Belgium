@@ -11,6 +11,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMoyennePondereeClasses;
@@ -44,9 +46,12 @@ export function EtapeCentresMoyennePonderee({ exercice, tentativesUtilisees, ten
   }
 
   const complet = valeurs.every((v) => v.trim() !== "");
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    evaluerCentres(exercice, valeurs).some((s) => s === "parse_error") ? messageIllisible("Centre non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_CENTRE) : null;
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? evaluerCentres(exercice, valeurs) : null;
-  const statut = evaluation && evaluation.some((s) => s === "parse_error") ? "parse_error" : undefined;
   const ligneExempleSurlignee = niveauAide >= 2;
 
   const aide1 = texteAideCentresNiveau1();
@@ -109,12 +114,14 @@ export function EtapeCentresMoyennePonderee({ exercice, tentativesUtilisees, ten
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_CENTRES} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(valeurs)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(valeurs))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

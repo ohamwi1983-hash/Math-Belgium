@@ -11,6 +11,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMedianeClasses;
@@ -43,12 +45,18 @@ export function EtapeSyntheseMediane({ exercice, tentativesUtilisees, tentatives
   const [mode, setMode] = useState("");
 
   const complet = xMin.trim() !== "" && xMax.trim() !== "" && etendue.trim() !== "" && classeModale !== null && mode.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerSynthese(exercice, { xMin, xMax, etendue, classeModale: classeModale ?? 0, mode });
+    if (ev.xMin === "parse_error") return messageIllisible("Minimum non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_XMIN);
+    if (ev.xMax === "parse_error") return messageIllisible("Maximum non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_XMAX);
+    if (ev.etendue === "parse_error") return messageIllisible("Étendue non reconnue : écris un nombre (virgule ou point)", PLACEHOLDER_ETENDUE);
+    if (ev.mode === "parse_error") return messageIllisible("Mode non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_MODE);
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? diagnostiquerSynthese(exercice, { xMin, xMax, etendue, classeModale, mode }) : null;
-  const statut =
-    evaluation && (evaluation.xMin === "parse_error" || evaluation.xMax === "parse_error" || evaluation.etendue === "parse_error" || evaluation.mode === "parse_error")
-      ? "parse_error"
-      : undefined;
 
   return (
     <div>
@@ -139,13 +147,15 @@ export function EtapeSyntheseMediane({ exercice, tentativesUtilisees, tentatives
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ xMin, xMax, etendue, classeModale: classeModale as number, mode })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ xMin, xMax, etendue, classeModale: classeModale as number, mode }))}
         >
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

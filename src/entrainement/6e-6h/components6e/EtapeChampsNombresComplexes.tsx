@@ -10,6 +10,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 /** Vrai si le placeholder NE représente PAS un simple nombre isolé (entier/décimal, signe
  * optionnel) — distingue un champ toujours réel par construction (ex. "Reste (mod 4) =", un entier
@@ -70,7 +71,8 @@ export function EtapeChampsNombresComplexes({ consigneGenerale, blocDonnees, con
 
   function valider() {
     if (!toutRempli) return;
-    const refus = prevalider?.(valeurs) ?? null;
+    // Sans contrôle propre à l'écran : une saisie illisible est refusée ici (message propre aux cases, aucune tentative).
+    const refus = prevalider?.(valeurs) ?? (diagnostiquer(valeurs) === "parse_error" ? messageIllisibleChamps(champs.map((c) => c.placeholder)) : null);
     setMessageSaisie(refus);
     if (refus) return;
     onValider(valeurs);

@@ -9,6 +9,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceComparaisonSeries;
@@ -32,6 +34,10 @@ export function EtapeSeuilComparaison({ exercice, question, tentativesUtilisees,
   const [texte, setTexte] = useState("");
   const maxAide = niveauAideMax();
   const complet = texte.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerSeuil(question, texte) === "parse_error" ? messageIllisible("Nombre non reconnu : écris un nombre (virgule ou point)", "ex : 7") : null;
   const statut = complet && tentativesUtilisees > 0 ? diagnostiquerSeuil(question, texte) : undefined;
 
   return (
@@ -69,12 +75,14 @@ export function EtapeSeuilComparaison({ exercice, question, tentativesUtilisees,
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={maxAide} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(texte)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(texte))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

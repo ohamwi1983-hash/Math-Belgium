@@ -12,7 +12,8 @@ import { formatMessageErreur } from "../../../../5e-4h/ui/messageErreur";
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
 import { TexteInsistance } from "../../../../components/TexteInsistance";
 import type { ReactNode } from "react";
-import { MessageRetour } from "../../../../4e/components/RetourSaisie";
+import { MessageIllisible, MessageRetour, useTentativeLisible } from "../../../../4e/components/RetourSaisie";
+import { messageIllisible, signalerSaisieIllisible } from "../../../../components/saisieIllisible";
 import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
 
 /** Famille AJOUTÉE qui passe par cet écran (« voie 1 », 56gen2 `inserer`, lot 1 du 05/12/2026) : énoncé,
@@ -59,6 +60,7 @@ export function EtapeTrouverQ({ exercice, surMesure, tentativesUtilisees, tentat
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
   const [illisible, setIllisible] = useState(false);
   const [soumises, setSoumises] = useState<string[] | null>(null);
+  const saisie = useTentativeLisible();
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = valeurs.every((v) => v.trim() !== "");
   const apresEchec = tentativesUtilisees > 0;
@@ -79,6 +81,7 @@ export function EtapeTrouverQ({ exercice, surMesure, tentativesUtilisees, tentat
     if (surMesure) {
       if (surMesure.illisible(valeurs)) {
         setIllisible(true);
+        signalerSaisieIllisible();
         return;
       }
       setIllisible(false);
@@ -86,7 +89,10 @@ export function EtapeTrouverQ({ exercice, surMesure, tentativesUtilisees, tentat
       onValider(valeurs);
       return;
     }
-    if (diagnostiquer) setDernierStatut(diagnostiquer(valeurs));
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const statutSoumis = diagnostiquer ? diagnostiquer(valeurs) : null;
+    saisie.essayer(statutSoumis === "parse_error" ? messageIllisible("Raison non reconnue : écris q comme un nombre (virgule ou point, ou une fraction avec /)", "13/7 ou 2,4") : null, () => setDernierStatut(statutSoumis));
+    if (statutSoumis === "parse_error") return;
     onValider(valeurs);
   }
 
@@ -141,6 +147,8 @@ export function EtapeTrouverQ({ exercice, surMesure, tentativesUtilisees, tentat
         </button>
         {surMesure ? (
           <MessageRetour illisible={illisible} texteIllisible={surMesure.texteIllisible} tentativesUtilisees={tentativesUtilisees} tentativesMax={tentativesMax} cible={montrerErreurs && soumises ? surMesure.cible(soumises) : null} />
+        ) : saisie.message ? (
+          <MessageIllisible message={saisie.message} />
         ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}

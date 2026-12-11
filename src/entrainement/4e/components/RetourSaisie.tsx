@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { FragmentConsigne } from "../ui/formatEquationDroite";
 import { RenduFragments } from "./RenduFragments";
 import { BoutonAide } from "./BoutonAide";
+import { signalerSaisieIllisible } from "../../components/saisieIllisible";
 
 /**
  * Règles communes des générateurs refondus (audit 4e ch. 2, lot B), partagées par les écrans de
@@ -37,22 +38,43 @@ export const MESSAGE_VALEUR_APPROCHEE =
 export const MESSAGE_ILLISIBLE =
   "Expression non reconnue : vérifie les parenthèses, les signes et la place de x. Cette saisie ne compte pas comme une tentative.";
 
-/** État « saisie illisible » + dernière réponse réellement transmise (pour le message ciblé). */
+/** État « saisie illisible » + dernière réponse réellement transmise (pour le message ciblé).
+ * Chaque refus est signalé à « Je bloque » (`signalerSaisieIllisible`) : des saisies illisibles répétées
+ * font apparaître le bouton comme des réponses fausses. */
 export function useTentativeLisible<T>() {
   const [illisible, setIllisible] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
   const [soumise, setSoumise] = useState<T | null>(null);
   return {
     illisible,
     soumise,
+    /** Message de la dernière saisie refusée par `essayer` (adapté au champ) ; `null` sinon. */
+    message,
     /** `lisible` faux : rien n'est transmis au moteur (aucune tentative consommée). */
     tenter(valeur: T, lisible: boolean, valider: (v: T) => void) {
       if (!lisible) {
         setIllisible(true);
+        setMessage(null);
+        signalerSaisieIllisible();
         return;
       }
       setIllisible(false);
+      setMessage(null);
       setSoumise(valeur);
       valider(valeur);
+    },
+    /** `messageIllisible` non nul : saisie refusée avec CE message (aucune tentative, rien n'est transmis) ;
+     * sinon `envoyer()` transmet la réponse au moteur comme avant. */
+    essayer(messageIllisible: string | null, envoyer: () => void) {
+      if (messageIllisible) {
+        setIllisible(true);
+        setMessage(messageIllisible);
+        signalerSaisieIllisible();
+        return;
+      }
+      setIllisible(false);
+      setMessage(null);
+      envoyer();
     },
   };
 }
@@ -150,5 +172,15 @@ export function AidesNiveaux({ aides, figure, onPremiereAide, onNiveau }: PropsA
         }}
       />
     </div>
+  );
+}
+
+/** Message d'une saisie illisible refusée par `useTentativeLisible().essayer` — même place et même style que
+ * le retour d'un essai faux (« Incorrect — tentative n/3 »), qu'il remplace tant que la saisie n'est pas lisible. */
+export function MessageIllisible({ message }: { message: string }) {
+  return (
+    <p className="alert-error" role="alert" data-saisie-illisible="">
+      {message}
+    </p>
   );
 }

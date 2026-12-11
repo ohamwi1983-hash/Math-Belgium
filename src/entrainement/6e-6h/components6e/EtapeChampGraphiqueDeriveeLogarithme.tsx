@@ -10,6 +10,8 @@ import { formatMessageErreur } from "../ui/messageErreur";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleSelonPlaceholder } from "../../components/saisieIllisible";
 
 interface Props {
   consigneEcran: string;
@@ -57,8 +59,13 @@ export function EtapeChampGraphiqueDeriveeLogarithme({
   const montrerErreurs = tentativesUtilisees > 0;
   const rouge = (montrerErreurs || validation?.revele === true) && texteSoumis !== null && texte === texteSoumis;
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (texte.trim() === "") return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer?.(texte) === "parse_error" ? messageIllisibleSelonPlaceholder(placeholder) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     setTexteSoumis(texte);
     onValider(texte);
   }
@@ -96,7 +103,9 @@ export function EtapeChampGraphiqueDeriveeLogarithme({
         <button type="button" className="btn btn-primary" disabled={texte.trim() === ""} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && texteSoumis !== null && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && texteSoumis !== null && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, diagnostiquer(texteSoumis))}
           </p>

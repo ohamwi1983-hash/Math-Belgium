@@ -10,6 +10,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 interface Ligne {
   re: string;
@@ -71,11 +73,16 @@ export function EtapeListeRacinesNiemes({ consigneGenerale, blocDonnees, consign
   function modifierLigne(i: number, champ: "re" | "im", valeur: string) {
     setLignes((arr) => arr.map((l, j) => (j === i ? { ...l, [champ]: valeur } : l)));
   }
+  const saisie = useTentativeLisible();
   function valider() {
     if (!complet) return;
     const message = controleAvantSoumission?.(aplati) ?? null;
     setMessageForme(message);
     if (message) return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer(aplati) === "parse_error" ? messageIllisibleChamps(["ex : sqrt(7)/3", "ex : −sqrt(7)/3"]) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     onValider(aplati);
   }
 
@@ -147,7 +154,9 @@ export function EtapeListeRacinesNiemes({ consigneGenerale, blocDonnees, consign
             {messageForme}
           </p>
         )}
-        {!messageForme && montrerErreurs && (
+        {saisie.message && !messageForme ? (
+          <MessageIllisible message={saisie.message} />
+        ) : !messageForme && montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

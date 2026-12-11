@@ -12,6 +12,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { nombreFrTypo } from "../ui/nombreFr";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMedianeDiscrete;
@@ -53,9 +55,17 @@ export function EtapeMinMaxModeMediane({ exercice, tentativesUtilisees, tentativ
   }
 
   const complet = min.trim() !== "" && max.trim() !== "" && modes.every((v) => v.trim() !== "");
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerMinMaxMode(exercice, { min, max, modes });
+    if (ev.min === "parse_error") return messageIllisible("Minimum non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_MIN);
+    if (ev.max === "parse_error") return messageIllisible("Maximum non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_MAX);
+    if (ev.modes === "parse_error") return messageIllisible("Mode non reconnu : écris une valeur de la série dans chaque case (virgule ou point)", "7 ou 4,5");
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? diagnostiquerMinMaxMode(exercice, { min, max, modes }) : null;
-  const statut = evaluation && (evaluation.min === "parse_error" || evaluation.max === "parse_error" || evaluation.modes === "parse_error") ? "parse_error" : undefined;
 
   return (
     <div>
@@ -150,12 +160,14 @@ export function EtapeMinMaxModeMediane({ exercice, tentativesUtilisees, tentativ
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_MIN_MAX_MODE} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ min, max, modes })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ min, max, modes }))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

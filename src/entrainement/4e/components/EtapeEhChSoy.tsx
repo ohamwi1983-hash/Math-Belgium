@@ -4,11 +4,12 @@ import type { ExerciceFormeCanoniqueFonctionReference, ReponseEhChSoy } from "..
 import { cibleEtape2, diagnostiquerEhChSoy, diagnostiquerFonctionFamille, evaluerEhChSoy } from "../moteur/verificationFormeCanoniqueFonctionsReference";
 import { FONCTION_ETAPE2, fonctionReferenceLatex, formatGabaritLatex } from "../ui/formatFormeCanoniqueFonctionsReference";
 import { placeholderEquation } from "../ui/formatFonctionsReference";
-import { formatMessageErreur } from "../ui/messageErreur";
 import { MafsGraphFormeCanoniqueFonctionsReference } from "./MafsGraphFormeCanoniqueFonctionsReference";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceFormeCanoniqueFonctionReference;
@@ -37,6 +38,10 @@ export function EtapeEhChSoy({ exercice, tentativesUtilisees, tentativesMax, onV
   const evaluation = evaluerEhChSoy(exercice, { eh, ch, soy });
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = fonctionIntermediaire.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerFonctionFamille(exercice.famille, fonctionIntermediaire, cibleEtape2(exercice)) === "parse_error" ? messageIllisible("Expression non reconnue : écris la fonction avec x et les signes du clavier (vérifie les parenthèses ; racine : sqrt(…), racine cubique : cbrt(…), valeur absolue : abs(…))", placeholderEquation(exercice.famille)) : null;
   const statut = montrerErreurs ? diagnostiquerEhChSoy(exercice, { eh, ch, soy, fonctionIntermediaire }) : undefined;
   // Statut PROPRE au champ texte (jamais mêlé à la correction des curseurs eh/ch/soy, déjà
   // reflétée indépendamment par `evaluation`/`classeCurseur`) — sinon un champ texte correct
@@ -105,15 +110,15 @@ export function EtapeEhChSoy({ exercice, tentativesUtilisees, tentativesMax, onV
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ eh, ch, soy, fonctionIntermediaire })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ eh, ch, soy, fonctionIntermediaire }))}
         >
           Valider
         </button>
-        {statut !== undefined && statut !== "correct" && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : statut !== undefined && statut !== "correct" && (
           <p className="alert-error" role="alert">
-            {statut === "parse_error"
-              ? formatMessageErreur(tentativesUtilisees, tentativesMax, "parse_error")
-              : `Incorrect (curseurs en rouge si fautifs) — tentative ${tentativesUtilisees}/${tentativesMax}, réessaie.`}
+            {`Incorrect (curseurs en rouge si fautifs) — tentative ${tentativesUtilisees}/${tentativesMax}, réessaie.`}
           </p>
         )}
         </>

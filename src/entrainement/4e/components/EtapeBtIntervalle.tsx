@@ -9,6 +9,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceSynthese;
@@ -25,13 +27,6 @@ interface Props {
 
 const MAX = 2;
 
-/** `parse_error` prioritaire si l'un des deux champs échoue au parsing — même principe que
- * "Inégalité de Bienaymé-Tchebychev" (`EtapeIntervalleFinal.tsx`). */
-function statutPrioritaire(statut: { borneInf: string; borneSup: string } | undefined): "parse_error" | "not_equivalent" | undefined {
-  if (!statut) return undefined;
-  if (statut.borneInf === "parse_error" || statut.borneSup === "parse_error") return "parse_error";
-  return "not_equivalent";
-}
 
 /**
  * Écran "btIntervalle" — "gen37 adaptée" (`kBT` toujours fixé à 2, jamais résolu) : l'élève calcule
@@ -44,6 +39,12 @@ export function EtapeBtIntervalle({ exercice, tentativesUtilisees, tentativesMax
   const [borneInf, setBorneInf] = useState("");
   const [borneSup, setBorneSup] = useState("");
   const complet = borneInf.trim() !== "" && borneSup.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const st = diagnostiquerBtIntervalle(exercice, { borneInf, borneSup });
+    return st.borneInf === "parse_error" || st.borneSup === "parse_error" ? messageIllisible("Borne non reconnue : écris chaque borne comme un nombre (virgule ou point)", "12 ou 27,5") : null;
+  };
   const statut = complet && tentativesUtilisees > 0 ? diagnostiquerBtIntervalle(exercice, { borneInf, borneSup }) : undefined;
 
   return (
@@ -93,12 +94,14 @@ export function EtapeBtIntervalle({ exercice, tentativesUtilisees, tentativesMax
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={MAX} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ borneInf, borneSup })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ borneInf, borneSup }))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statutPrioritaire(statut))}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

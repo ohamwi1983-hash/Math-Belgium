@@ -10,6 +10,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -74,7 +75,8 @@ export function EtapeListeEquationsComplexes({ consigneGenerale, blocDonnees, co
   }
   function valider() {
     if (!complet) return;
-    const refus = prevalider?.(lignes) ?? null;
+    // Sans contrôle propre à l'écran : une saisie illisible est refusée ici (message propre aux cases, aucune tentative).
+    const refus = prevalider?.(lignes) ?? (diagnostiquer(lignes) === "parse_error" ? messageIllisible("Nombre complexe non reconnu : écris chaque solution sous la forme a+bi", "3−2i ou −1/2+5i") : null);
     setMessageSaisie(refus);
     if (refus) return;
     onValider(lignes);

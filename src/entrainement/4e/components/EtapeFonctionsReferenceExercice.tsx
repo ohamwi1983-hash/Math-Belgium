@@ -6,13 +6,14 @@ import type {
 } from "../core/fonctionsReference.types";
 import { diagnostiquerEquationFonctionReference, evaluerCurseursFonctionReference } from "../moteur/verificationFonctionsReference";
 import { formatApercuEquation, placeholderEquation } from "../ui/formatFonctionsReference";
-import { formatMessageErreur } from "../ui/messageErreur";
 import type { EntreeRecapitulatif } from "../ui/recapitulatif";
 import { RecapitulatifPanel } from "./RecapitulatifPanel";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceFonctionReference;
@@ -81,6 +82,7 @@ export function EtapeFonctionsReferenceExercice({
   const montrerErreursCurseurs = !curseursFermee && tentativesCurseurs > 0;
 
   const boutonValiderDesactive = !equationFermee && equation.trim() === "";
+  const saisie = useTentativeLisible();
   const statutEquation =
     tentativesEquation > 0 && !equationFermee ? diagnostiquerEquationFonctionReference(exercice, equation) : undefined;
 
@@ -225,14 +227,12 @@ export function EtapeFonctionsReferenceExercice({
           onChange={(e) => setEquation(e.target.value)}
         />
       </div>
-      {statutEquation !== undefined && statutEquation !== "correct" && (
+      {!saisie.message && statutEquation !== undefined && statutEquation !== "correct" && (
         <p className="alert-error" role="alert">
-          {statutEquation === "parse_error"
-            ? formatMessageErreur(tentativesEquation, tentativesMax, "parse_error")
-            : `Équation incorrecte — tentative ${tentativesEquation}/${tentativesMax}, réessaie.`}
+          {`Équation incorrecte — tentative ${tentativesEquation}/${tentativesMax}, réessaie.`}
         </p>
       )}
-      {montrerErreursCurseurs && (
+      {!saisie.message && montrerErreursCurseurs && (
         <p className="alert-error" role="alert">
           Curseurs incorrects (en rouge) — tentative {tentativesCurseurs}/{tentativesMax}, réessaie.
         </p>
@@ -245,10 +245,18 @@ export function EtapeFonctionsReferenceExercice({
           type="button"
           className="btn btn-primary"
           disabled={boutonValiderDesactive}
-          onClick={() => onValider({ equation, curseurs })}
+          onClick={() =>
+            saisie.essayer(
+              !equationFermee && diagnostiquerEquationFonctionReference(exercice, equation) === "parse_error"
+                ? messageIllisible("Expression non reconnue : écris la fonction avec x et les signes du clavier (vérifie les parenthèses ; racine : sqrt(…), racine cubique : cbrt(…), valeur absolue : abs(…))", placeholderEquation(exercice.famille))
+                : null,
+              () => onValider({ equation, curseurs }),
+            )
+          }
         >
           Valider
         </button>
+        {saisie.message && <MessageIllisible message={saisie.message} />}
         </>
       )}
       {validation && <ValidationEcran {...validation} />}

@@ -11,6 +11,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -67,8 +69,13 @@ export function EtapeDeuxChampsDomaineDeriveeLog({
   const rougeA = montrerErreurs && soumis !== null && a === soumis.a;
   const rougeB = montrerErreurs && soumis !== null && b === soumis.b;
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (a.trim() === "" || b.trim() === "") return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer({ a, b }) === "parse_error" ? messageIllisibleChamps([]) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     setSoumis({ a, b });
     onValider({ a, b });
   }
@@ -125,7 +132,9 @@ export function EtapeDeuxChampsDomaineDeriveeLog({
         <button type="button" className="btn btn-primary" disabled={a.trim() === "" || b.trim() === ""} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

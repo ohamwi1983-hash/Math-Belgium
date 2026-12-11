@@ -12,6 +12,8 @@ import { BoutonAide } from "./BoutonAide";
 import { nombreFrTypo } from "../ui/nombreFr";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceTableauFrequences;
@@ -76,10 +78,16 @@ export function EtapeIdentificationTableauFrequences({ exercice, tentativesUtili
   }
 
   const complet = lignes.every((l) => l.valeur.trim() !== "" && l.effectif.trim() !== "");
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = evaluerIdentification(exercice, lignes);
+    if (ev.some((s) => s.valeur === "parse_error")) return messageIllisible("Valeur non reconnue : écris un nombre (virgule ou point)", PLACEHOLDER_VALEUR);
+    if (ev.some((s) => s.effectif === "parse_error")) return messageIllisible("Effectif non reconnu : écris un nombre entier", PLACEHOLDER_EFFECTIF);
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? evaluerIdentification(exercice, lignes) : null;
-  const statut =
-    evaluation && evaluation.some((s) => s.valeur === "parse_error" || s.effectif === "parse_error") ? "parse_error" : undefined;
 
   const surlignerValeur = niveauAide >= 1 ? ligneExemple(exercice).valeur : null;
 
@@ -169,12 +177,14 @@ export function EtapeIdentificationTableauFrequences({ exercice, tentativesUtili
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_IDENTIFICATION} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(lignes)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(lignes))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

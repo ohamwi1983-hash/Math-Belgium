@@ -10,6 +10,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleSelonPlaceholder } from "../../components/saisieIllisible";
 
 interface AideAvecLatex {
   texte: string;
@@ -56,8 +58,13 @@ export function EtapeChampEquationsExpLog({ consigneGenerale, blocDonnees, consi
   const erronee = montrerErreurs && texteSoumis !== null && texte === texteSoumis;
   const dernierStatut = montrerErreurs && diagnostiquer && texteSoumis !== null ? diagnostiquer(texteSoumis) : null;
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (texte.trim() === "") return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer?.(texte) === "parse_error" ? messageIllisibleSelonPlaceholder(placeholder) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     setTexteSoumis(texte);
     onValider(texte);
   }
@@ -101,7 +108,9 @@ export function EtapeChampEquationsExpLog({ consigneGenerale, blocDonnees, consi
         <button type="button" className="btn btn-primary" disabled={texte.trim() === ""} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

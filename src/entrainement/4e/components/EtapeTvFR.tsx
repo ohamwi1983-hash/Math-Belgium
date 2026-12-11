@@ -8,7 +8,7 @@ import {
   formatGabaritLatex,
   nombreSigne,
 } from "../ui/formatFormeCanoniqueFonctionsReference";
-import { cibleFinale, diagnostiquerFonctionFamille, diagnostiquerTvFR } from "../moteur/verificationFormeCanoniqueFonctionsReference";
+import { cibleFinale, diagnostiquerFonctionFamille } from "../moteur/verificationFormeCanoniqueFonctionsReference";
 import { placeholderEquation } from "../ui/formatFonctionsReference";
 import { formatMessageErreur } from "../ui/messageErreur";
 import { courbeEtape2, courbeEtape3, courbeEtape4 } from "../ui/mafsFormeCanoniqueFonctionsReference";
@@ -16,6 +16,8 @@ import { MafsGraphFormeCanoniqueFonctionsReference } from "./MafsGraphFormeCanon
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceFormeCanoniqueFonctionReference;
@@ -48,6 +50,10 @@ export function EtapeTvFR({ exercice, tentativesUtilisees, tentativesMax, onVali
   const champErrone = statutChamp !== undefined && statutChamp !== "correct";
   const montrerErreur = curseurErrone || champErrone;
   const complet = fonctionIntermediaire.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerFonctionFamille(exercice.famille, fonctionIntermediaire, cibleFinale(exercice)) === "parse_error" ? messageIllisible("Expression non reconnue : écris la fonction avec x et les signes du clavier (vérifie les parenthèses ; racine : sqrt(…), racine cubique : cbrt(…), valeur absolue : abs(…))", placeholderEquation(exercice.famille)) : null;
 
   const formeCanoniqueComplete = formatGabaritLatex(exercice);
   const fonctionEtape2 = courbeEtape2(exercice);
@@ -100,13 +106,15 @@ export function EtapeTvFR({ exercice, tentativesUtilisees, tentativesMax, onVali
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ tv, fonctionIntermediaire })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ tv, fonctionIntermediaire }))}
         >
           Valider
         </button>
-        {montrerErreur && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreur && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, diagnostiquerTvFR(exercice, { tv, fonctionIntermediaire }))}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>
