@@ -1,20 +1,51 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { competencesGenerateur, NOM_COMPETENCE, type Competence } from '../../lib/competencesGenerateur'
 import { EXPLICATION_COMPETENCE, bilanExercice, tonBilan } from '../../lib/guideEleve'
 import { estClos, type StoreCadre } from './cadreGenerateur'
+import { findChapter, trouverSectionGenerateur } from '../../content/chaptersIndex'
+import { ENTRAINEMENT_REGISTRY } from '../registry'
 import '../../components/eleve/guideEleve.css'
 
 /** Bouton du générateur qui lance un nouvel exercice (libellés partagés des applis : « Nouvel exercice »…). */
 export const NOUVEL_EXERCICE = /^\s*(nouvel exercice|nouvel essai|nouvelle question|nouvelle série|nouveau tirage|recommencer|un autre exercice|exercice suivant)/i
 
+/** Bouton « Nouvel exercice » du générateur, doublon de « Un autre exercice » tant que la carte de fin est là :
+ * masqué (`data-doublon-fin`, `cadre.css`), il n'est plus repris par la barre fixe du bas, mais reste cliquable. */
+const DOUBLON = 'data-doublon-fin'
+
 function boutonNouvelExercice(racine: HTMLElement): HTMLButtonElement | null {
-  const candidats = [...racine.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.closest('.ge-fin-ex') && !b.disabled && b.getClientRects().length > 0 && NOUVEL_EXERCICE.test(b.textContent ?? ''))
+  const candidats = [...racine.querySelectorAll<HTMLButtonElement>('button')].filter(
+    (b) => !b.closest('.ge-fin-ex') && !b.disabled && (b.hasAttribute(DOUBLON) || b.getClientRects().length > 0) && NOUVEL_EXERCICE.test(b.textContent ?? ''),
+  )
   return candidats.find((b) => b.getAttribute('data-barre') === 'principal') ?? candidats[candidats.length - 1] ?? null
 }
 
 const COULEUR_ECRAN: Record<string, string> = { o: 'var(--good)', a: 'var(--attn)', r: 'var(--bad)' }
 const MOT_ECRAN: Record<string, string> = { o: 'juste du premier coup', a: 'juste avec une aide', r: 'réponse révélée' }
+
+/** Point du cours qui suit celui du générateur (lien direct), ou `null` (dernier point, ou point inconnu). */
+function pointSuivant(generatorId: string): { titre: string; numero: number | null; lien: string } | null {
+  const entree = ENTRAINEMENT_REGISTRY[generatorId]
+  const chapitre = entree ? findChapter(entree.chantier, entree.chapitreSlug) : undefined
+  const section = chapitre ? trouverSectionGenerateur(chapitre, generatorId) : undefined
+  if (!entree || !chapitre || !section) return null
+  const i = chapitre.sections.findIndex((s) => s.id === section.id)
+  const suivant = i >= 0 ? chapitre.sections[i + 1] : undefined
+  if (!suivant) return null
+  return { titre: suivant.title, numero: suivant.number || null, lien: `/${entree.chantier}/${entree.chapitreSlug}#${suivant.id}` }
+}
+
+/**
+ * « Quoi faire ensuite » en une phrase (tutoiement, sans jugement) : réussi du premier coup → un autre exercice
+ * ou le point suivant ; avec une aide ou une réponse révélée → relire le point du cours lié, puis en refaire un.
+ */
+export function conseilApresExercice(ton: 'bien' | 'aide' | 'rate', etape: number | null, suivant: boolean): string {
+  const cours = etape ? `le point ${etape} du cours` : 'le cours du chapitre'
+  if (ton === 'bien') return suivant ? 'Bravo ! Fais-en un autre pour t’entraîner encore, ou passe au point suivant du cours.' : 'Bravo ! Fais-en un autre pour t’entraîner encore.'
+  if (ton === 'aide') return `Bien joué avec l’aide. Relis ${cours}, puis refais un exercice : tu peux y arriver sans aide.`
+  return `Ce n’est pas grave, c’est en s’entraînant qu’on apprend. Relis ${cours} et son exemple, puis refais un exercice.`
+}
 
 /**
  * Fin d'exercice des générateurs (maquette « fin-exercice » du 27/11/2026), au point commun de la page d'un
@@ -58,6 +89,25 @@ export function FinExercice({
   const carte = useRef<HTMLElement>(null)
   const competences = competencesGenerateur(generatorId, titre)
   const ton = tonBilan(ecrans)
+  const suivant = useMemo(() => (sansLiens ? null : pointSuivant(generatorId)), [generatorId, sansLiens])
+
+  // Un seul bouton « un autre exercice » (D5) : celui du générateur est masqué tant que la carte est là.
+  useEffect(() => {
+    const racine = racineRef.current
+    if (!racine) return
+    const marquer = () => {
+      racine.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+        if (!b.closest('.ge-fin-ex') && !b.hasAttribute(DOUBLON) && NOUVEL_EXERCICE.test(b.textContent ?? '')) b.setAttribute(DOUBLON, '')
+      })
+    }
+    marquer()
+    const observateur = new MutationObserver(marquer)
+    observateur.observe(racine, { subtree: true, childList: true, characterData: true })
+    return () => {
+      observateur.disconnect()
+      racine.querySelectorAll(`[${DOUBLON}]`).forEach((b) => b.removeAttribute(DOUBLON))
+    }
+  }, [racineRef])
 
   // Un nouvel exercice commence (aucun écran clos dans les puces publiées) : la carte s'en va.
   useEffect(() => {
@@ -130,12 +180,18 @@ export function FinExercice({
         </span>
         <h2 id="ge-fin-ex-titre">Exercice terminé</h2>
         <p>{bilanExercice(ecrans)}</p>
+        {!sansLiens && <p className="ge-fin-ex-conseil">{conseilApresExercice(ton, etape, !!suivant)}</p>}
       </div>
       <button type="button" className="ge-bouton-plein" onClick={unAutre}>
         Un autre exercice
       </button>
       {!sansLiens && (
         <>
+          {ton === 'bien' && suivant && (
+            <Link className="ge-bouton-contour" to={suivant.lien}>
+              {suivant.numero ? `Passer au point ${suivant.numero} du cours` : `Passer au point suivant : ${suivant.titre}`}
+            </Link>
+          )}
           <Link className="ge-bouton-contour" to={lienCours}>
             {etape ? `Revoir le cours du point ${etape}` : 'Revoir le cours du chapitre'}
           </Link>

@@ -10,6 +10,8 @@ import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceCaracteristiquesAlgebriques;
@@ -41,6 +43,10 @@ export function EtapeSeparation({ exercice, tentativesUtilisees, tentativesMax, 
   const [equation1, setEquation1] = useState("");
   const [equation2, setEquation2] = useState("");
   const complet = equation1.trim() !== "" && equation2.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    exercice.niveau === "niveau1" && diagnostiquerSeparationNiveau1(exercice, { equation1, equation2 }) === "parse_error" ? messageIllisible("Équation non reconnue : écris les deux membres séparés par le signe =, avec les signes du clavier (vérifie les parenthèses)", placeholder1) : null;
   const statut =
     tentativesUtilisees > 0 && exercice.niveau === "niveau1"
       ? diagnostiquerSeparationNiveau1(exercice, { equation1, equation2 })
@@ -87,13 +93,15 @@ export function EtapeSeparation({ exercice, tentativesUtilisees, tentativesMax, 
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ equation1, equation2 })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ equation1, equation2 }))}
         >
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

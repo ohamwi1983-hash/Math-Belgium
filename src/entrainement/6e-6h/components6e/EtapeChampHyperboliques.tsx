@@ -10,6 +10,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleSelonPlaceholder } from "../../components/saisieIllisible";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -67,8 +69,13 @@ export function EtapeChampHyperboliques({
   const dernierStatut = montrerErreurs && texteSoumis !== null ? diagnostiquer(texteSoumis) : null;
   const rouge = (montrerErreurs || validation?.revele === true) && texteSoumis !== null && texte === texteSoumis;
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (texte.trim() === "") return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer?.(texte) === "parse_error" ? messageIllisibleSelonPlaceholder(placeholder) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     setTexteSoumis(texte);
     onValider(texte);
   }
@@ -117,7 +124,9 @@ export function EtapeChampHyperboliques({
         <button type="button" className="btn btn-primary" disabled={texte.trim() === ""} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

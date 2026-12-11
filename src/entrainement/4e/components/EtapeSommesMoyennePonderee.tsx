@@ -12,6 +12,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { nombreFrTypo } from "../ui/nombreFr";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMoyennePonderee;
@@ -60,13 +62,17 @@ export function EtapeSommesMoyennePonderee({ exercice, tentativesUtilisees, tent
   }
 
   const complet = produits.every((p) => p.trim() !== "") && sommeXN.trim() !== "" && sommeN.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerSommes(exercice, { produits, sommeXN, sommeN });
+    if (ev.produits.some((s) => s === "parse_error")) return messageIllisible("Produit non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_PRODUIT);
+    if (ev.sommeN === "parse_error") return messageIllisible("Somme non reconnue : écris un nombre entier", PLACEHOLDER_SOMME_N);
+    if (ev.sommeXN === "parse_error") return messageIllisible("Somme non reconnue : écris un nombre (virgule ou point)", PLACEHOLDER_SOMME_XN);
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? diagnostiquerSommes(exercice, { produits, sommeXN, sommeN }) : null;
-  const statut =
-    evaluation &&
-    (evaluation.produits.some((s) => s === "parse_error") || evaluation.sommeXN === "parse_error" || evaluation.sommeN === "parse_error")
-      ? "parse_error"
-      : undefined;
   const ligneExempleSurlignee = niveauAide >= 2;
 
   return (
@@ -149,12 +155,14 @@ export function EtapeSommesMoyennePonderee({ exercice, tentativesUtilisees, tent
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_SOMMES} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ produits, sommeXN, sommeN })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ produits, sommeXN, sommeN }))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

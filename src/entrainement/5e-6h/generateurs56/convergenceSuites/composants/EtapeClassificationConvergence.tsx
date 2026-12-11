@@ -11,6 +11,8 @@ import { BoutonAide } from "../../../../5e-4h/components5e/BoutonAide";
 import { formatMessageErreur } from "../../../../5e-4h/ui/messageErreur";
 import type { StatutVerification } from "../../../../5e-4h/moteur/statutVerification";
 import { EnTeteExercice } from "../../../../5e-4h/components5e/EnTeteExercice";
+import { MessageIllisible, useTentativeLisible } from "../../../../4e/components/RetourSaisie";
+import { messageIllisible } from "../../../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceConvergenceSuite;
@@ -61,6 +63,7 @@ export function EtapeClassificationConvergence({
   const [choixId, setChoixId] = useState<string | null>(null);
   const [valeur, setValeur] = useState("");
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
+  const saisie = useTentativeLisible();
   const montrerErreurs = tentativesUtilisees > 0;
   const optionChoisie = options.find((o) => o.id === choixId);
   const complet = choixId !== null && (!optionChoisie?.requiertValeur || valeur.trim() !== "");
@@ -71,7 +74,10 @@ export function EtapeClassificationConvergence({
   function valider() {
     if (!complet || choixId === null) return;
     const reponse = { classification: choixId, valeur: optionChoisie?.requiertValeur ? valeur : undefined };
-    if (diagnostiquer) setDernierStatut(diagnostiquer(reponse));
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const statutSoumis = diagnostiquer ? diagnostiquer(reponse) : null;
+    saisie.essayer(statutSoumis === "parse_error" ? messageIllisible("Limite non reconnue : écris un nombre (virgule ou point, ou une fraction avec /)", "13/7 ou 2,4") : null, () => setDernierStatut(statutSoumis));
+    if (statutSoumis === "parse_error") return;
     onValider(reponse);
   }
 
@@ -118,7 +124,9 @@ export function EtapeClassificationConvergence({
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {/* « Conclure » : une mauvaise conclusion clôt l'écran ; s'il reste ouvert après un échec,
                 c'est que la conclusion est juste et que seule la VALEUR de la limite est fausse. */}

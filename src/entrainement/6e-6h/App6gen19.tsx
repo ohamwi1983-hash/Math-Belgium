@@ -36,6 +36,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilHyperboliques } from "./generateurs6e/profilsEvaluationLogarithmes";
+import { messageIllisible } from "../components/saisieIllisible";
 
 /** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
 const CAS = casParticulierFacultatif("6gen19", profilHyperboliques);
@@ -173,7 +174,7 @@ export function App6gen19() {
   function messageErreurB(textes: string[], utilisees: number, max: number): string {
     if (exercice.famille !== "B") return formatMessageErreur(utilisees, max);
     if (estApproximationB(exercice, textes)) return `Valeur approchée — donne la valeur exacte, avec une racine (sqrt(…)). Tentative ${utilisees}/${max}.`;
-    return formatMessageErreur(utilisees, max, diagnostiquerBValeurs(exercice, textes));
+    return formatMessageErreur(utilisees, max);
   }
 
   /** Réponse attendue de l'écran courant, en LaTeX — la même que le récapitulatif et le corrigé. */
@@ -255,6 +256,11 @@ export function App6gen19() {
                 onActiverAide={() => setEtat(activerAideSuivante(etat))}
                 onValider={(textes) => terminerEtape(soumettreReponseBValeurs(etat, textes), textes.join(" ; "))}
                 messageErreur={messageErreurB}
+                illisible={(textes) =>
+                  exercice.famille === "B" && diagnostiquerBValeurs(exercice, textes) === "parse_error"
+                    ? messageIllisible("Nombre non reconnu : écris chaque valeur comme un nombre exact (racine : sqrt(…), fraction avec /)", PLACEHOLDER_VALEUR_B)
+                    : null
+                }
                 validation={validation}
               />
             )}

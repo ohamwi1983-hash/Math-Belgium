@@ -47,6 +47,7 @@ import { expressionLibreVersLatex } from "./ui/formatExpressionLatex";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeProblemesFonctionsReference } from "./generateurs/problemesFonctionsReference/corrigeDetaille";
+import { messageIllisible, signalerSaisieIllisible } from "../components/saisieIllisible";
 
 /** Lettre du corrigé détaillé de chaque écran. */
 const LETTRE_PHASE = { fonction: "a", domaine: "b", question: "c", interpretation: "d" } as const;
@@ -190,10 +191,18 @@ export function AppProblemesFonctionsReference() {
 
   function validerFonction(saisie: string) {
     const statut = diagnostiquerFonction(saisie, exercice);
+    // Saisie illisible : rien n'est transmis au moteur (aucune tentative), message propre au champ.
+    if (statut === "parse_error") {
+      setMessageErreur(
+        messageIllisible(`Expression non reconnue : écris la fonction avec la lettre ${description.variable} et les signes du clavier (vérifie les parenthèses)`, placeholderFonction(exercice)),
+      );
+      signalerSaisieIllisible();
+      return;
+    }
     terminerEtape(soumettreFonction(etat, saisie), saisieFonctionEnLatex(exercice, saisie), () => {
       const n = etat.etapeCourante.tentativesUtilisees + 1;
       if (statut === "mauvaise_variable") return `Écris l'expression avec la lettre ${description.variable} — tentative ${n}/${max}, réessaie.`;
-      return formatMessageErreur(n, max, statut === "parse_error" ? "parse_error" : "not_equivalent");
+      return formatMessageErreur(n, max);
     });
   }
 

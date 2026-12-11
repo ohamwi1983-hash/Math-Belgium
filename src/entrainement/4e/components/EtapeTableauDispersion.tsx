@@ -14,6 +14,7 @@ import { BoutonAide } from "./BoutonAide";
 import { nombreFrTypo } from "../ui/nombreFr";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { signalerSaisieIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceDispersion;
@@ -38,7 +39,7 @@ interface Props {
  * tentative (tout ou rien), même mécanique exacte que l'écran "Sommes" de "Moyenne pondérée"
  * (`EtapeSommesMoyennePonderee.tsx`).
  */
-export function EtapeTableauDispersion({ exercice, tentativesUtilisees, tentativesMax, niveauAide, onActiverAide, onValider, validation, saisieIllisibleNonComptee = false }: Props) {
+export function EtapeTableauDispersion({ exercice, tentativesUtilisees, tentativesMax, niveauAide, onActiverAide, onValider, validation, saisieIllisibleNonComptee = true }: Props) {
   const [produits, setProduits] = useState<string[]>(() => new Array(exercice.lignes.length).fill("") as string[]);
   const [sommeN, setSommeNBrut] = useState("");
   const [sommeProduits, setSommeProduitsBrut] = useState("");
@@ -59,6 +60,7 @@ export function EtapeTableauDispersion({ exercice, tentativesUtilisees, tentativ
   function valider() {
     if (saisieIllisibleNonComptee && [...produits, sommeN, sommeProduits].some(saisieIllisible)) {
       setIllisible(true);
+      signalerSaisieIllisible();
       return;
     }
     onValider({ produits, sommeN, sommeProduits });

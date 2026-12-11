@@ -10,6 +10,8 @@ import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceCaracteristiquesAlgebriques;
@@ -37,6 +39,10 @@ interface Props {
 export function EtapeDebarrasser({ exercice, tentativesUtilisees, tentativesMax, niveauAide, onActiverAide, onValider, validation }: Props) {
   const [texte, setTexte] = useState("");
   const complet = texte.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    exercice.niveau === "niveau1" && diagnostiquerDebarrasserNiveau1(exercice, texte) === "parse_error" ? messageIllisible("Équation non reconnue : écris les deux membres séparés par le signe =, avec les signes du clavier (vérifie les parenthèses)", placeholderDebarrasser(exercice.famille)) : null;
   const statut =
     tentativesUtilisees > 0 && exercice.niveau === "niveau1" ? diagnostiquerDebarrasserNiveau1(exercice, texte) : undefined;
   const erronee = tentativesUtilisees > 0 && statut !== "correct";
@@ -65,12 +71,14 @@ export function EtapeDebarrasser({ exercice, tentativesUtilisees, tentativesMax,
       {!validation && (
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_DEBARRASSER} onActiverAide={onActiverAide} />
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(texte)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(texte))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

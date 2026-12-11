@@ -12,6 +12,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 /**
  * gen70 — les deux écrans d'une question « graphique en contexte ». La question (langage courant)
@@ -183,6 +185,17 @@ export function EtapeLectureGraphique({
   }
 
   const apresEchec = tentativesUtilisees > 0 && !validation;
+  // Saisie illisible : « Valider » reste actif dès que les cases sont remplies ; un message dit quoi écrire et
+  // rien n'est transmis (aucune tentative). Les intervalles construits gardent leur règle (morceaux complets).
+  const saisie = useTentativeLisible();
+  const construite = question.type === "inequation" || question.type === "variation";
+  const rempli = construite ? reponse !== null : valeur.trim() !== "" && (question.type !== "extremum" || moment.trim() !== "");
+  const messageSiIllisible = (): string | null =>
+    reponse !== null
+      ? null
+      : question.type === "antecedent"
+        ? messageIllisible("Nombre non reconnu : écris chaque valeur comme un nombre (virgule ou point), séparées par « ; »", "2,5 ; 17")
+        : messageIllisible("Nombre non reconnu : écris un nombre (virgule ou point), sans l'unité", "12,5");
   const fausse = tentativesUtilisees > 0 && (reponse === null || !verifierLecture(question, reponse));
   const momentFaux = question.type === "extremum" && tentativesUtilisees > 0 && lireNombre(moment) !== question.x;
   const valeurFausse = question.type === "extremum" ? tentativesUtilisees > 0 && lireNombre(valeur) !== question.y : fausse;
@@ -235,10 +248,21 @@ export function EtapeLectureGraphique({
       {!validation && (
         <>
           <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX} onActiverAide={onActiverAide} />
-          <button type="button" className="btn btn-primary" disabled={reponse === null} onClick={() => reponse && onValider(reponse)}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={!rempli}
+            onClick={() =>
+              saisie.essayer(messageSiIllisible(), () => {
+                if (reponse) onValider(reponse);
+              })
+            }
+          >
             Valider
           </button>
-          {apresEchec && (
+          {saisie.message ? (
+            <MessageIllisible message={saisie.message} />
+          ) : apresEchec && (
             <p className="alert-error" role="alert">
               {formatMessageErreur(tentativesUtilisees, tentativesMax)}
             </p>

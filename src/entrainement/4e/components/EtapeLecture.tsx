@@ -12,6 +12,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceBoiteMoustachesLecture;
@@ -41,9 +43,14 @@ export function EtapeLecture({ exercice, tentativesUtilisees, tentativesMax, niv
   const maxAide = niveauAideMaxPourPhase("lecture");
 
   const complet = CHAMPS.every(({ cle }) => reponse[cle].trim() !== "");
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerLecture(exercice, reponse);
+    return CHAMPS.some(({ cle }) => ev[cle] === "parse_error") ? messageIllisible("Nombre non reconnu : écris la valeur lue dans chaque case (virgule ou point)", "12 ou 7,5") : null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const statut = apresEchec ? diagnostiquerLecture(exercice, reponse) : null;
-  const statutGlobal = statut && CHAMPS.some(({ cle }) => statut[cle] === "parse_error") ? "parse_error" : undefined;
 
   return (
     <div>
@@ -85,12 +92,14 @@ export function EtapeLecture({ exercice, tentativesUtilisees, tentativesMax, niv
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={maxAide} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(reponse)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(reponse))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statutGlobal)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

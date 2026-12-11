@@ -9,6 +9,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 export type ModeEcranParadoxe =
   | { type: "champs"; champs: ChampDef[] }
@@ -68,6 +70,7 @@ export function EtapeParadoxesProbabilites({
   const statuts = montrerErreurs ? diagnostiquer(valeurs) : null;
   const dernierStatut: StatutVerification | null = statuts ? (statuts.includes("parse_error") ? "parse_error" : statuts.every((s) => s === "correct") ? "correct" : "not_equivalent") : null;
   const toutRempli = valeurs.every((v) => v.trim() !== "");
+  const saisie = useTentativeLisible();
   const prediction = mode.type === "choix" && !mode.note;
 
   function changer(index: number, valeur: string) {
@@ -151,10 +154,15 @@ export function EtapeParadoxesProbabilites({
       {!validation && (
         <>
           <BoutonAide niveauAide={niveauAide} niveauAideMax={niveauAideMax} onActiverAide={onActiverAide} />
-          <button type="button" className="btn btn-primary" disabled={!toutRempli} onClick={() => toutRempli && onValider(valeurs)}>
+          <button type="button" className="btn btn-primary" disabled={!toutRempli} onClick={() =>
+              toutRempli &&
+              saisie.essayer(diagnostiquer(valeurs).includes("parse_error") ? messageIllisibleChamps(mode.type === "champs" ? mode.champs.map((c) => c.placeholder) : []) : null, () => onValider(valeurs))
+            }>
             Valider
           </button>
-          {montrerErreurs && dernierStatut !== "correct" && (
+          {saisie.message ? (
+            <MessageIllisible message={saisie.message} />
+          ) : montrerErreurs && dernierStatut !== "correct" && (
             <p className="alert-error" role="alert">
               {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
             </p>

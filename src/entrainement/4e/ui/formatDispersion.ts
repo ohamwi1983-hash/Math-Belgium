@@ -39,7 +39,7 @@ export const PRECISION_2_DECIMALES = "arrondi à la 2e décimale";
 
 /** Message d'une saisie illisible (gen34) — elle n'est pas envoyée au moteur : aucune tentative
  * consommée (décision de l'utilisateur). */
-export const MESSAGE_SAISIE_ILLISIBLE = "Saisie non reconnue : écris un nombre, avec une virgule décimale si besoin (ex. 12,5). Cette saisie ne compte pas comme une tentative.";
+export const MESSAGE_SAISIE_ILLISIBLE = "Nombre non reconnu : écris un nombre (virgule ou point), par exemple 12,5. Cette saisie ne compte pas comme une tentative.";
 
 /** Index de la ligne "exemple" utilisée par l'Aide 2 de l'écran "tableau" — toujours la première
  * ligne du tableau, jamais un second tirage côté présentation (le tirage aléatoire vit exclusivement

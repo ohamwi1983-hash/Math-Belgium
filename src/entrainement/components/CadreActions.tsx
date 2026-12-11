@@ -292,7 +292,7 @@ export function CadreActions({ racineRef }: { racineRef: RefObject<HTMLDivElemen
     };
 
     const observateur = new MutationObserver(planifier);
-    observateur.observe(racine, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled", "hidden", "style", "aria-expanded", "open"] });
+    observateur.observe(racine, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled", "hidden", "style", "aria-expanded", "open", "data-doublon-fin"] });
 
     // Clavier virtuel : décalage du bas de l'écran visible (iOS ne réduit pas la fenêtre de mise en page).
     const vv = window.visualViewport;

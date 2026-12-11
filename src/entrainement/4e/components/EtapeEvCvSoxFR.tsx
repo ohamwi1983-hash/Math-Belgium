@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { ApercuExpressionLatex } from "./ApercuExpressionLatex";
 import type { ExerciceFormeCanoniqueFonctionReference, ReponseEvCvSoxFR } from "../core/formeCanoniqueFonctionsReference.types";
-import { cibleEtape4, diagnostiquerEvCvSoxFR, diagnostiquerFonctionFamille, evaluerEvCvSoxFR } from "../moteur/verificationFormeCanoniqueFonctionsReference";
+import { cibleEtape4, diagnostiquerFonctionFamille, evaluerEvCvSoxFR } from "../moteur/verificationFormeCanoniqueFonctionsReference";
 import { FONCTION_ETAPE4, formatGabaritEtape2Latex, formatGabaritEtape3Latex, formatGabaritLatex } from "../ui/formatFormeCanoniqueFonctionsReference";
 import { placeholderEquation } from "../ui/formatFonctionsReference";
-import { formatMessageErreur } from "../ui/messageErreur";
 import { courbeEtape2, courbeEtape3 } from "../ui/mafsFormeCanoniqueFonctionsReference";
 import { MafsGraphFormeCanoniqueFonctionsReference } from "./MafsGraphFormeCanoniqueFonctionsReference";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceFormeCanoniqueFonctionReference;
@@ -40,6 +41,10 @@ export function EtapeEvCvSoxFR({ exercice, tentativesUtilisees, tentativesMax, o
   const evaluation = evaluerEvCvSoxFR(exercice, { ev, cv, sox });
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = fonctionIntermediaire.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerFonctionFamille(exercice.famille, fonctionIntermediaire, cibleEtape4(exercice)) === "parse_error" ? messageIllisible("Expression non reconnue : écris la fonction avec x et les signes du clavier (vérifie les parenthèses ; racine : sqrt(…), racine cubique : cbrt(…), valeur absolue : abs(…))", placeholderEquation(exercice.famille)) : null;
   // Statut PROPRE au champ texte (jamais mêlé à la correction des curseurs ev/cv/sox, déjà
   // reflétée indépendamment par `evaluation`/`classeCurseur`).
   const statutChamp = montrerErreurs
@@ -120,15 +125,15 @@ export function EtapeEvCvSoxFR({ exercice, tentativesUtilisees, tentativesMax, o
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ ev, cv, sox, fonctionIntermediaire })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ ev, cv, sox, fonctionIntermediaire }))}
         >
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
-            {diagnostiquerEvCvSoxFR(exercice, { ev, cv, sox, fonctionIntermediaire }) === "parse_error"
-              ? formatMessageErreur(tentativesUtilisees, tentativesMax, "parse_error")
-              : `Incorrect (curseurs en rouge si fautifs) — tentative ${tentativesUtilisees}/${tentativesMax}, réessaie.`}
+            {`Incorrect (curseurs en rouge si fautifs) — tentative ${tentativesUtilisees}/${tentativesMax}, réessaie.`}
           </p>
         )}
         </>

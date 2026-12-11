@@ -78,6 +78,12 @@ pas de rangée de boutons qui insèrent ∞ / π / √ dans un champ, pas de con
    - `5e-4h/components5e/RetourSaisieTrig.tsx:25-38` : « Nombre non reconnu : écris un angle en radians, par exemple 5π/6 ou 2,62. », « Solutions non reconnues : … » ;
    - `5e-4h/ui5e/retoursLimites.ts:13-24` : « Limite non reconnue : écris un nombre (par exemple −3 ou 7/2), +∞ ou −∞ (« +inf », « -inf » sont acceptés). » ;
    - `5e-4h/ui5e/retoursFonctions1.ts:44-50`.
+   **Message propre AU CHAMP (12/12/2026)** : la nature et l'exemple sont ceux de la case (« Effectif non reconnu : écris
+   un nombre entier, par exemple 3. », « Fréquence non reconnue : écris un nombre, sans le signe %, par exemple 30. »),
+   jamais « la place de x » dans un champ de nombre. Outils : `useTentativeLisible().essayer(message | null, envoyer)` et
+   `MessageIllisible` (`4e/components/RetourSaisie.tsx`), `messageIllisible(début, exemple)`,
+   `messageIllisibleSelonPlaceholder`, `messageIllisibleChamps` (`entrainement/components/saisieIllisible.ts` : l'exemple
+   est celui du placeholder « ex : … », déjà hors tirages). Chaque refus émet `generateur:saisie-illisible` (« Je bloque »).
    Valeur approchée alors que la forme exacte est demandée : « C'est une valeur approchée : on demande la valeur
    exacte (…). Cette saisie ne compte pas comme une tentative. » (`retoursLimites.ts:22`, `RetourSaisie.tsx:35`).
 6. **Réponse fausse** : un message ciblé sur l'erreur du cours, puis « Incorrect — tentative n/3, réessaie. »
@@ -367,3 +373,16 @@ du 05/12/2026).
     asymptotes « Aucune / Au moins une asymptote verticale » puis « AV : » + équation tapée (A-4 ; « ex : x = π/5 + kπ/7 »
     seul : avec la seconde écriture, le placeholder était tronqué à 390 px — « pi » est rappelé sous le champ) ; amplitude « N'existe pas /
     Existe » + « amplitude = » (5gen4) pour toutes les familles ; ensemble image construit pour toutes les familles.
+- [x] 12/12/2026 : **saisie illisible jamais comptée** (audit du parcours élève, défaut D1 : `gen30`, trois « 12abc » =
+  réponse révélée et essai noté raté). Le statut `parse_error` n'était calculé qu'APRÈS un échec, pour choisir le message
+  générique « …la place de x » de `ui/messageErreur.ts`. Désormais vérifié AVANT l'envoi, la saisie refusée avec un message
+  propre au champ, sans tentative : 4e — les 41 écrans à `formatMessageErreur(…, statut)` (tableau de fréquences, moyenne
+  pondérée, médiane / quartiles, histogramme, comparaison, Bienaymé-Tchebychev, synthèse, caractéristiques algébriques,
+  formes canoniques des fonctions de référence, asymptotes), `AppProblemesFonctionsReference`, `EtapesGraphiqueContexte`,
+  `EtapeOrdonneeAlgebrique` / `EtapeZerosAlgebrique` (« Valider » n'est plus grisé par une saisie illisible : il dit quoi
+  écrire), dispersion (`saisieIllisibleNonComptee` vrai par défaut : `AppExerciceSynthese` comptait la tentative) ; 5e (4h)
+  et 5e (6h) — les écrans des suites à `dernierStatut` (18 + 18 copies) ; 6e — 29 écrans « champ(s) » à diagnostic + `EtapeListeValeursHyperboliques` (6gen19, prop facultative `illisible`) (les
+  `prevalider` / `controleAvantSoumission` facultatifs ont maintenant le refus illisible par défaut). Les messages de
+  réponse fausse ne reçoivent plus `parse_error` (il ne peut plus être soumis). 6gen30 : « Saisie illisible : … » remis au
+  gabarit. Vérification : `scripts/verif-eleve/verif-generateurs.mjs`.
+

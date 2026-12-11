@@ -11,6 +11,8 @@ import { diagnostiquerNombre } from "../moteur5e/verificationSuiteArithmetique";
 import { ciblesCalculerTermesAlgebrique } from "../moteur5e/sessionSuiteArithmetique";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 type PhaseTermesMultiples = "termesProches" | "calculerTermesAlgebrique";
 
@@ -64,6 +66,7 @@ export function EtapeTermesMultiples({ exercice, phase, tentativesUtilisees, ten
   const labels = labelsPourPhase(exercice, phase);
   const [valeurs, setValeurs] = useState<string[]>(() => labels.map(() => ""));
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
+  const saisie = useTentativeLisible();
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = valeurs.every((v) => v.trim() !== "");
   const apresEchec = tentativesUtilisees > 0;
@@ -75,7 +78,10 @@ export function EtapeTermesMultiples({ exercice, phase, tentativesUtilisees, ten
   }
   function valider() {
     if (!complet) return;
-    if (diagnostiquer) setDernierStatut(diagnostiquer(valeurs));
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const statutSoumis = diagnostiquer ? diagnostiquer(valeurs) : null;
+    saisie.essayer(statutSoumis === "parse_error" ? messageIllisible("Nombre non reconnu : écris un nombre (virgule ou point, ou une fraction avec /)", "13/7 ou 2,4") : null, () => setDernierStatut(statutSoumis));
+    if (statutSoumis === "parse_error") return;
     onValider(valeurs);
   }
 
@@ -118,7 +124,9 @@ export function EtapeTermesMultiples({ exercice, phase, tentativesUtilisees, ten
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

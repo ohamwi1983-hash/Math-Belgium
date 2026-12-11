@@ -11,6 +11,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { signalerSaisieIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceDispersion;
@@ -44,7 +45,7 @@ export function EtapeVarianceEcartTypeDispersion({
   onActiverAide,
   onValider,
   validation,
-  saisieIllisibleNonComptee = false,
+  saisieIllisibleNonComptee = true,
 }: Props) {
   const [variance, setVarianceBrut] = useState("");
   const [ecartType, setEcartTypeBrut] = useState("");
@@ -61,6 +62,7 @@ export function EtapeVarianceEcartTypeDispersion({
   function valider() {
     if (saisieIllisibleNonComptee && (saisieIllisible(variance) || saisieIllisible(ecartType))) {
       setIllisible(true);
+      signalerSaisieIllisible();
       return;
     }
     onValider({ variance, ecartType });

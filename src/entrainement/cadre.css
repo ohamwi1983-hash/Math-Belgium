@@ -1571,3 +1571,9 @@
   padding: 4px 14px;
   font-size: calc(14px * var(--g-ui, 1));
 }
+
+/* Fin d'exercice (12/12/2026) : un seul bouton « un autre exercice ». Tant que la carte « Exercice terminé » est
+   là, le bouton « Nouvel exercice » du générateur (doublon de « Un autre exercice ») est masqué — il n'est donc
+   plus repris par la barre fixe du bas — mais reste cliquable par la carte (`FinExercice.tsx`, `data-doublon-fin`). */
+.entrainement [data-doublon-fin] { display: none !important; }
+.ge-fin-ex-carte p.ge-fin-ex-conseil { margin-top: 10px; color: var(--ink); }

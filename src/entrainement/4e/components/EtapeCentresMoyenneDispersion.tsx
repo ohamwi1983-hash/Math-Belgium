@@ -24,6 +24,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { signalerSaisieIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceDispersion;
@@ -63,6 +64,7 @@ export function EtapeCentresMoyenneDispersion({ exercice, tentativesUtilisees, t
   function valider() {
     if (centres.some(saisieIllisible) || saisieIllisible(moyenne)) {
       setIllisible(true);
+      signalerSaisieIllisible();
       return;
     }
     onValider(reponse);

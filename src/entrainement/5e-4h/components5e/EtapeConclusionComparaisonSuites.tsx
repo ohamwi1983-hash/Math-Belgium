@@ -10,6 +10,8 @@ import { EtatActuelComparaisonSuites } from "./EtatActuelComparaisonSuites";
 import { formatMessageErreur } from "../ui/messageErreur";
 import type { StatutVerification } from "../moteur/statutVerification";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceComparaisonSuites;
@@ -49,6 +51,7 @@ export function EtapeConclusionComparaisonSuites({
   const [nSeuil, setNSeuil] = useState("");
   const [traduction, setTraduction] = useState("");
   const [dernierStatut, setDernierStatut] = useState<StatutVerification | null>(null);
+  const saisie = useTentativeLisible();
   const montrerErreurs = tentativesUtilisees > 0;
   const complet = nSeuil.trim() !== "" && traduction.trim() !== "";
   const aide2 = texteAideNiveau2(exercice, "conclusion");
@@ -60,7 +63,10 @@ export function EtapeConclusionComparaisonSuites({
   function valider() {
     if (!complet) return;
     const reponse = { nSeuil, traduction };
-    if (diagnostiquer) setDernierStatut(diagnostiquer(reponse));
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const statutSoumis = diagnostiquer ? diagnostiquer(reponse) : null;
+    saisie.essayer(statutSoumis === "parse_error" ? messageIllisible("Réponse non reconnue : écris un nombre entier pour n, et un nombre (virgule ou point) dans l'autre case", "12 ou 2,4") : null, () => setDernierStatut(statutSoumis));
+    if (statutSoumis === "parse_error") return;
     onValider(reponse);
   }
 
@@ -94,7 +100,9 @@ export function EtapeConclusionComparaisonSuites({
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

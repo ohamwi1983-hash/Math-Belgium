@@ -593,11 +593,14 @@ personnel), grille `44px 1fr auto auto` (écart 8 px sous 400 px) : la barre res
 
 ### « Je bloque » (`JeBloque.tsx`, `PanneauJeBloque.tsx`, `lib/exempleJeBloque.ts`)
 
-- **Quand** : message partagé « Incorrect — tentative n/m » visible dans la carte avec 2 ≤ n < m (écran pas
-  clos) → bouton « Je bloque » ; il reste jusqu'à la fin de l'écran (bloc de validation affiché, ou autre
-  écran « en cours » dans les puces publiées). Repérage par le DOM (MutationObserver), comme `CadreActions`.
-  Les générateurs qui n'écrivent pas ce message (choix fermés à une tentative, quiz vrai/faux) n'ont pas de
-  bouton : un choix fermé faux révèle déjà la réponse et son corrigé.
+- **Quand** (refait le 12/12/2026 : plus de lecture du texte « tentative n/m ») : après DEUX essais sans réussite sur
+  le même écran → bouton « Je bloque » ; il reste jusqu'à la fin de l'écran (bloc de validation affiché, ou autre écran
+  « en cours » dans les puces publiées). Un essai sans réussite = un toucher sur le bouton principal de l'écran
+  (`data-barre="principal"` de `CadreActions`, ou « Valider » / « Vérifier ») suivi, deux images plus tard, d'un écran
+  encore ouvert avec un `.alert-error` visible — réponse fausse OU saisie illisible refusée —, ou l'événement
+  `generateur:saisie-illisible` (`entrainement/components/saisieIllisible.ts`, émis par `useTentativeLisible` à chaque
+  refus ; compté une fois avec le toucher). Des saisies illisibles répétées font donc apparaître le bouton sans coûter de
+  tentative. Les choix fermés à une tentative n'ont pas de bouton (un choix faux clôt l'écran et montre le corrigé).
 - **Où** : téléphone et tablette, pastille à gauche juste au-dessus du message de retour (lui-même au-dessus
   de la barre fixe ; la calculatrice flottante de la tablette est à droite), place réservée sous le contenu
   (`data-je-bloque`), champ actif remonté s'il passerait dessous ; ordinateur, en bas de la colonne des étapes.
@@ -753,6 +756,17 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   chapitre=`) ; pastilles de compétence (`competencesGenerateur`) en boutons qui s'expliquent en une ligne
   (`EXPLICATION_COMPETENCE`). Pas de défilement automatique (le corrigé reste sous les yeux), aucun `.btn-primary`
   (sinon `CadreActions` le prendrait pour le bouton principal).
+  **12/12/2026 (chantier élève A)** : un SEUL bouton « un autre exercice » — tant que la carte est là, le bouton du
+  générateur qui relance (`NOUVEL_EXERCICE` : « Nouvel exercice »…) reçoit `data-doublon-fin` et est masqué
+  (`cadre.css`), donc ni au-dessus de la carte (ordinateur) ni dans la barre fixe du bas (téléphone) ; « Un autre
+  exercice » le clique quand même (masqué mais cliquable). Attribut retiré quand la carte s'en va : la barre revient pendant
+  l'exercice. **Quoi faire ensuite** (`conseilApresExercice`, une phrase sous le bilan, tutoiement, sans jugement) :
+  réussi du premier coup → « Bravo ! Fais-en un autre pour t'entraîner encore, ou passe au point suivant du cours. » +
+  bouton « Passer au point n du cours » (section suivante du chapitre de la carte, lien direct `#id`, calculée par
+  `FinExercice` depuis le registre) ; avec une aide → « Bien joué avec l'aide. Relis le point k du cours, puis refais
+  un exercice : tu peux y arriver sans aide. » ; une réponse révélée → « Ce n'est pas grave, c'est en s'entraînant qu'on
+  apprend. Relis le point k du cours et son exemple, puis refais un exercice. » (« le cours du chapitre » sans point
+  connu). Rien de cela en projection (`sansLiens`).
 - **Pas fait / choix** : pas de barre du bas dans les générateurs ni les étapes (barres fixes déjà là) ; pastille de
   NIVEAU non expliquée (le niveau 1–7 n'est pas affiché à l'écran des générateurs) ; « ? » absent des générateurs
   (leur barre d'une ligne a « Aa » et « Je bloque »).

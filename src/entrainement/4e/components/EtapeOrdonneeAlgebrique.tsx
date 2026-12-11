@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { ExerciceCaracteristiquesAlgebriques, ReponseExistence } from "../core/caracteristiquesAlgebriques.types";
-import { diagnostiquerExpressionNumerique, parserExpressionNumerique } from "../moteur/verificationCaracteristiquesAlgebriques";
+import { parserExpressionNumerique } from "../moteur/verificationCaracteristiquesAlgebriques";
 import { formatEquationNiveau1Latex, placeholderExpressionNumerique } from "../ui/formatCaracteristiquesAlgebriques";
 import { formatMessageErreur } from "../ui/messageErreur";
 import { ApercuExpressionLatex } from "./ApercuExpressionLatex";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 type Choix = "nExistePas" | "existe";
 
@@ -49,6 +51,9 @@ export function EtapeOrdonneeAlgebrique({ exercice, tentativesUtilisees, tentati
         ? { existe: true, valeur: nombre }
         : null;
   const erronee = tentativesUtilisees > 0;
+  // Saisie illisible : « Valider » reste actif, un message dit quoi écrire, rien n'est transmis (aucune tentative).
+  const saisie = useTentativeLisible();
+  const pret = choix === "nExistePas" || (choix === "existe" && valeur.trim() !== "");
 
   return (
     <div>
@@ -86,18 +91,20 @@ export function EtapeOrdonneeAlgebrique({ exercice, tentativesUtilisees, tentati
         <button
           type="button"
           className="btn btn-primary"
-          disabled={reponse === null}
-          onClick={() => reponse !== null && onValider(reponse)}
+          disabled={!pret}
+          onClick={() =>
+            saisie.essayer(choix === "existe" && nombre === null ? messageIllisible("Nombre non reconnu : écris un nombre, une fraction avec / ou une racine avec sqrt(…) ou cbrt(…)", placeholderExpressionNumerique(exercice.famille)) : null, () => {
+              if (reponse !== null) onValider(reponse);
+            })
+          }
         >
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(
-              tentativesUtilisees,
-              tentativesMax,
-              choix === "existe" ? diagnostiquerExpressionNumerique(valeur) : undefined,
-            )}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ExerciceCaracteristiquesAlgebriques, ReponseZerosCaracteristiques } from "../core/caracteristiquesAlgebriques.types";
-import { diagnostiquerExpressionNumerique, parserExpressionNumerique } from "../moteur/verificationCaracteristiquesAlgebriques";
+import { parserExpressionNumerique } from "../moteur/verificationCaracteristiquesAlgebriques";
 import { INSTRUCTION_ZEROS, formatEquationRechercheZerosLatex, placeholderExpressionNumerique, texteAideZeros } from "../ui/formatCaracteristiquesAlgebriques";
 import { NIVEAU_AIDE_MAX_ZEROS } from "../moteur/sessionCaracteristiquesAlgebriques";
 import { BoutonAide } from "./BoutonAide";
@@ -10,6 +10,8 @@ import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 type Choix = "aucun" | "auMoinsUn";
 
@@ -79,6 +81,9 @@ export function EtapeZerosAlgebrique({ exercice, tentativesUtilisees, tentatives
 
   const reponse = construireReponse();
   const erronee = tentativesUtilisees > 0;
+  // Saisie illisible : « Valider » reste actif, un message dit quoi écrire, rien n'est transmis (aucune tentative).
+  const saisie = useTentativeLisible();
+  const pret = choix === "aucun" || (choix === "auMoinsUn" && valeurs.every((v) => v.trim() !== ""));
 
   return (
     <div>
@@ -142,20 +147,20 @@ export function EtapeZerosAlgebrique({ exercice, tentativesUtilisees, tentatives
         <button
           type="button"
           className="btn btn-primary"
-          disabled={reponse === null}
-          onClick={() => reponse !== null && onValider(reponse)}
+          disabled={!pret}
+          onClick={() =>
+            saisie.essayer(choix === "auMoinsUn" && reponse === null ? messageIllisible("Zéro non reconnu : écris chaque zéro comme un nombre, une fraction avec / ou une racine avec sqrt(…) ou cbrt(…)", placeholderExpressionNumerique(exercice.famille)) : null, () => {
+              if (reponse !== null) onValider(reponse);
+            })
+          }
         >
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(
-              tentativesUtilisees,
-              tentativesMax,
-              choix === "auMoinsUn" && valeurs.some((v) => diagnostiquerExpressionNumerique(v) === "parse_error")
-                ? "parse_error"
-                : undefined,
-            )}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

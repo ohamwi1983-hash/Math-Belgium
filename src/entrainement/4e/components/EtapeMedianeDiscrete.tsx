@@ -11,6 +11,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMedianeDiscrete;
@@ -41,9 +43,16 @@ export function EtapeMedianeDiscrete({ exercice, tentativesUtilisees, tentatives
   const [mediane, setMediane] = useState("");
 
   const complet = seuil.trim() !== "" && mediane.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const ev = diagnostiquerMediane(exercice, { seuil, mediane });
+    if (ev.seuil === "parse_error") return messageIllisible("Rang non reconnu : écris un nombre (virgule ou point)", PLACEHOLDER_SEUIL);
+    if (ev.mediane === "parse_error") return messageIllisible("Médiane non reconnue : écris un nombre (virgule ou point)", PLACEHOLDER_MEDIANE);
+    return null;
+  };
   const apresEchec = tentativesUtilisees > 0;
   const evaluation = apresEchec ? diagnostiquerMediane(exercice, { seuil, mediane }) : null;
-  const statut = evaluation && (evaluation.seuil === "parse_error" || evaluation.mediane === "parse_error") ? "parse_error" : undefined;
 
   return (
     <div>
@@ -86,12 +95,14 @@ export function EtapeMedianeDiscrete({ exercice, tentativesUtilisees, tentatives
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={NIVEAU_AIDE_MAX_MEDIANE} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ seuil, mediane })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ seuil, mediane }))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

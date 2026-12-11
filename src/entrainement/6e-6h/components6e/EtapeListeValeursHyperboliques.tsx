@@ -8,6 +8,7 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -27,6 +28,8 @@ interface Props {
   /** Message d'erreur pour la DERNIÈRE saisie soumise (syntaxe, valeur approchée, ou simple
    * « incorrect ») — construit par l'appelant, qui connaît la cible. */
   messageErreur: (textes: string[], tentativesUtilisees: number, tentativesMax: number) => string;
+  /** Facultatif : message d'une saisie ILLISIBLE (rien n'est transmis, aucune tentative) ; `null` si lisible. */
+  illisible?: (textes: string[]) => string | null;
   /** Présent une fois l'écran terminé (bonne réponse, ou tentatives épuisées) — gèle le
    * champ, remplace "Valider" par le bloc `ValidationEcran` (convention CLAUDE.md,
    * "validation/invalidation avant de passer à l'écran suivant"). */
@@ -41,7 +44,7 @@ interface Props {
  * CLAUDE.md), aucune gate "Pas de solution" ici (toujours au moins 1 valeur pour cette famille).
  * `App6gen19.tsx` doit le rendre avec `key={phase}`.
  */
-export function EtapeListeValeursHyperboliques({ consigneGenerale, blocDonnees, etatActuel, consigneEcran, placeholder, labelAjout, aideNiveau1, aideNiveau2, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, messageErreur, validation}: Props) {
+export function EtapeListeValeursHyperboliques({ consigneGenerale, blocDonnees, etatActuel, consigneEcran, placeholder, labelAjout, aideNiveau1, aideNiveau2, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, messageErreur, illisible, validation}: Props) {
   const [lignes, setLignes] = useState<string[]>([""]);
   /** Dernière saisie SOUMISE — une ligne n'est rouge que tant qu'elle reste identique à sa valeur
    * soumise (jamais pendant que l'élève tape une nouvelle réponse). */
@@ -49,6 +52,7 @@ export function EtapeListeValeursHyperboliques({ consigneGenerale, blocDonnees, 
   const montrerErreurs = tentativesUtilisees > 0;
   const refuse = (montrerErreurs || validation?.revele === true) && lignesSoumises !== null;
   const complet = lignes.length > 0 && lignes.every((l) => l.trim() !== "");
+  const saisie = useTentativeLisible();
 
   function ajouterLigne() {
     if (lignes.length >= 2) return;
@@ -62,6 +66,9 @@ export function EtapeListeValeursHyperboliques({ consigneGenerale, blocDonnees, 
   }
   function valider() {
     if (!complet) return;
+    const refus = illisible?.(lignes) ?? null;
+    saisie.essayer(refus, () => {});
+    if (refus) return;
     setLignesSoumises(lignes);
     onValider(lignes);
   }
@@ -130,7 +137,9 @@ export function EtapeListeValeursHyperboliques({ consigneGenerale, blocDonnees, 
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && lignesSoumises !== null && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : montrerErreurs && lignesSoumises !== null && (
           <p className="alert-error" role="alert">
             {messageErreur(lignesSoumises, tentativesUtilisees, tentativesMax)}
           </p>

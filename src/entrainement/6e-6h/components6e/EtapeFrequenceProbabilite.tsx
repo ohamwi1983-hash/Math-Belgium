@@ -9,6 +9,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleSelonPlaceholder } from "../../components/saisieIllisible";
 
 export type ModeSaisieFrequence = { type: "champ"; champ: ChampDef; diagnostiquer: (valeurs: string[]) => StatutVerification } | { type: "choix"; options: OptionChoix[] };
 
@@ -89,17 +91,21 @@ export function EtapeFrequenceProbabilite({
   const [choixRefuse, setChoixRefuse] = useState<string | null>(null);
   const montrerErreurs = tentativesUtilisees > 0;
   const pret = mode.type === "champ" ? texte.trim() !== "" : choix !== null;
+  const saisie = useTentativeLisible();
 
   function valider() {
     if (!pret) return;
-    if (mode.type === "champ") onValider([texte]);
+    if (mode.type === "champ") {
+      // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+      saisie.essayer(mode.diagnostiquer([texte]) === "parse_error" ? messageIllisibleSelonPlaceholder(mode.champ.placeholder ?? "") : null, () => onValider([texte]));
+    }
     else if (choix !== null) {
       setChoixRefuse(choix);
       onValider([choix]);
     }
   }
 
-  const message = montrerErreurs ? (mode.type === "champ" ? formatMessageErreur(tentativesUtilisees, tentativesMax, mode.diagnostiquer([texte])) : `Incorrect — tentative ${tentativesUtilisees}/${tentativesMax}.`) : null;
+  const message = saisie.message ?? (montrerErreurs ? (mode.type === "champ" ? formatMessageErreur(tentativesUtilisees, tentativesMax) : `Incorrect — tentative ${tentativesUtilisees}/${tentativesMax}.`) : null);
 
   return (
     <div>

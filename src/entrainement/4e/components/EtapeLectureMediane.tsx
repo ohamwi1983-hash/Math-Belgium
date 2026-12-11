@@ -12,6 +12,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceMedianeClasses;
@@ -59,6 +61,10 @@ export function EtapeLectureMediane({ exercice, parametre, tentativesUtilisees, 
   const max = NIVEAU_AIDE_MAX[parametre];
 
   const complet = texte.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerLecture(exercice, parametre, texte) === "parse_error" ? messageIllisible("Nombre non reconnu : écris la valeur lue (virgule ou point)", PLACEHOLDER_LECTURE) : null;
   const apresEchec = tentativesUtilisees > 0;
   const statut = apresEchec ? diagnostiquerLecture(exercice, parametre, texte) : null;
 
@@ -97,12 +103,14 @@ export function EtapeLectureMediane({ exercice, parametre, tentativesUtilisees, 
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={max} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(texte)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(texte))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut === "parse_error" ? "parse_error" : undefined)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

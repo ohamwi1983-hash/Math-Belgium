@@ -8,6 +8,8 @@ import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 type Exercice = ExerciceBienaymeTchebychevPourcentVersIntervalle | ExerciceBienaymeTchebychevNombreVersIntervalle;
 
@@ -26,13 +28,6 @@ interface Props {
 
 const MAX = 1;
 
-/** `parse_error` prioritaire si l'un des deux champs échoue au parsing, sinon un statut générique
- * "not_equivalent" (le message affiché est identique pour tout ce qui n'est pas `parse_error`). */
-function statutPrioritaire(statut: { borneInf: string; borneSup: string } | undefined): "parse_error" | "not_equivalent" | undefined {
-  if (!statut) return undefined;
-  if (statut.borneInf === "parse_error" || statut.borneSup === "parse_error") return "parse_error";
-  return "not_equivalent";
-}
 
 /** Rôle "intervalle final" (v2Intervalle, v4Intervalle) — 2 champs indépendants, marqués en rouge
  * séparément (isole une erreur de signe sur une seule borne). Les bornes attendues sont toujours
@@ -42,6 +37,12 @@ export function EtapeIntervalleFinal({ exercice, tentativesUtilisees, tentatives
   const [borneInf, setBorneInf] = useState("");
   const [borneSup, setBorneSup] = useState("");
   const complet = borneInf.trim() !== "" && borneSup.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null => {
+    const st = diagnostiquerIntervalleAttendu(exercice, { borneInf, borneSup });
+    return st.borneInf === "parse_error" || st.borneSup === "parse_error" ? messageIllisible("Borne non reconnue : écris chaque borne comme un nombre (virgule ou point)", "10 ou 27,5") : null;
+  };
   const statut = complet && tentativesUtilisees > 0 ? diagnostiquerIntervalleAttendu(exercice, { borneInf, borneSup }) : undefined;
 
   return (
@@ -88,12 +89,14 @@ export function EtapeIntervalleFinal({ exercice, tentativesUtilisees, tentatives
         <>
         <BoutonAide niveauAide={niveauAide} niveauAideMax={MAX} onActiverAide={onActiverAide} />
 
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider(borneInf, borneSup)}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider(borneInf, borneSup))}>
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statutPrioritaire(statut))}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

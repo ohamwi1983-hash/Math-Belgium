@@ -5,6 +5,8 @@ import { formatMessageErreur } from "../ui/messageErreur";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceCaracteristiquesFonction;
@@ -30,6 +32,10 @@ export function EtapeAsymptotesCaracteristiques({ exercice, tentativesUtilisees,
   const [ahTexte, setAhTexte] = useState("");
   const [avTexte, setAvTexte] = useState("");
   const complet = ahTexte.trim() !== "" && avTexte.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerAsymptotesCaracteristiques(exercice, { ahTexte, avTexte }) === "parse_error" ? messageIllisible("Équation non reconnue : écris « y = » puis un nombre pour l'asymptote horizontale, « x = » puis un nombre pour la verticale", "y = 7,25 et x = −13") : null;
   const statut = complet ? diagnostiquerAsymptotesCaracteristiques(exercice, { ahTexte, avTexte }) : undefined;
 
   return (
@@ -65,13 +71,15 @@ export function EtapeAsymptotesCaracteristiques({ exercice, tentativesUtilisees,
           type="button"
           className="btn btn-primary"
           disabled={!complet}
-          onClick={() => onValider({ ahTexte, avTexte })}
+          onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ ahTexte, avTexte }))}
         >
           Valider
         </button>
-        {tentativesUtilisees > 0 && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : tentativesUtilisees > 0 && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>

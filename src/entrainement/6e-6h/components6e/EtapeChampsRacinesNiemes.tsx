@@ -10,6 +10,8 @@ import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { BoutonAide } from "./BoutonAide";
 import { EnTeteExercice } from "./EnTeteExercice";
 import { TexteInsistance } from "../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../4e/components/RetourSaisie";
+import { messageIllisibleChamps } from "../../components/saisieIllisible";
 
 interface Props {
   consigneGenerale: FragmentConsigne[];
@@ -60,11 +62,16 @@ export function EtapeChampsRacinesNiemes({ consigneGenerale, blocDonnees, consig
   const dernierStatut = montrerErreurs ? diagnostiquer(valeurs) : null;
   const toutRempli = valeurs.every((v) => v.trim() !== "");
 
+  const saisie = useTentativeLisible();
   function valider() {
     if (!toutRempli) return;
     const message = controleAvantSoumission?.(valeurs) ?? null;
     setMessageForme(message);
     if (message) return;
+    // Saisie illisible : message propre au champ, rien n'est transmis au moteur (aucune tentative).
+    const messageIllisibleSoumis = diagnostiquer(valeurs) === "parse_error" ? messageIllisibleChamps(champs.map((c) => c.placeholder)) : null;
+    saisie.essayer(messageIllisibleSoumis, () => {});
+    if (messageIllisibleSoumis) return;
     onValider(valeurs);
   }
 
@@ -121,7 +128,9 @@ export function EtapeChampsRacinesNiemes({ consigneGenerale, blocDonnees, consig
             {messageForme}
           </p>
         )}
-        {!messageForme && montrerErreurs && (
+        {saisie.message && !messageForme ? (
+          <MessageIllisible message={saisie.message} />
+        ) : !messageForme && montrerErreurs && (
           <p className="alert-error" role="alert">
             {formatMessageErreur(tentativesUtilisees, tentativesMax, dernierStatut)}
           </p>

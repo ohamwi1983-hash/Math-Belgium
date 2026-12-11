@@ -7,6 +7,8 @@ import { formatMessageErreur } from "../ui/messageErreur";
 import { Katex } from "./Katex";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
+import { MessageIllisible, useTentativeLisible } from "./RetourSaisie";
+import { messageIllisible } from "../../components/saisieIllisible";
 
 interface Props {
   exercice: ExerciceFormeCanoniqueFonctionReference;
@@ -35,6 +37,10 @@ const EXEMPLE: Record<ExerciceFormeCanoniqueFonctionReference["famille"], string
 export function EtapeCanoniqueFR({ exercice, tentativesUtilisees, tentativesMax, onValider, validation}: Props) {
   const [formeCanonique, setFormeCanonique] = useState("");
   const complet = formeCanonique.trim() !== "";
+  const saisie = useTentativeLisible();
+  /** Saisie illisible : message propre au champ, rien n'est transmis (aucune tentative). */
+  const messageSiIllisible = (): string | null =>
+    diagnostiquerCanoniqueFR(exercice, { formeCanonique }) === "parse_error" ? messageIllisible("Expression non reconnue : écris la fonction avec x et les signes du clavier (vérifie les parenthèses)", EXEMPLE[exercice.famille]) : null;
   const statut = tentativesUtilisees > 0 ? diagnostiquerCanoniqueFR(exercice, { formeCanonique }) : undefined;
 
   return (
@@ -58,12 +64,14 @@ export function EtapeCanoniqueFR({ exercice, tentativesUtilisees, tentativesMax,
       </div>
       {!validation && (
         <>
-        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => onValider({ formeCanonique })}>
+        <button type="button" className="btn btn-primary" disabled={!complet} onClick={() => saisie.essayer(messageSiIllisible(), () => onValider({ formeCanonique }))}>
           Valider
         </button>
-        {statut !== undefined && statut !== "correct" && (
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : statut !== undefined && statut !== "correct" && (
           <p className="alert-error" role="alert">
-            {formatMessageErreur(tentativesUtilisees, tentativesMax, statut)}
+            {formatMessageErreur(tentativesUtilisees, tentativesMax)}
           </p>
         )}
         </>
