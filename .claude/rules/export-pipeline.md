@@ -113,6 +113,12 @@ retirés, voir `.claude/rules/content-history.md`) — via `src/lib/export/` :
   mêmes `EtiquettesTraceur` / `EtiquettesEquations` / `EtiquettesLieux`, qui la lisent : la boîte est exportée là où le professeur l'a
   posée (bornée à la page), SANS `ContexteCadres` (rien d'interactif, calque `aria-hidden` comme avant). Aucune note ajoutée ; une page
   sans élément `cadres` : même rendu, même fichier.
+  Aire EXACTE (11/12/2026, `primitive.ts`) : rien de nouveau à rastériser (l'étiquette du tableau porte la valeur exacte et, si
+  « Montrer le calcul » est coché, les rangées du calcul). Notes du PowerPoint et texte du PDF : `noteAire` donne la valeur exacte
+  (« Aire sous f de 0 à 1 : = e − 1 ≈ 1,72 ») ; `notesCalculAire` (aireCourbes.ts) ajoute, SEULEMENT case cochée, une ligne par ligne
+  de calcul (« Calcul : ∫ de 0 à 1 eˣ dx = [eˣ] de 0 à 1 = e¹ − e⁰ = e − 1 ») ; `texteDeLatex` lit aussi \int, [ ]ₐᵇ, e, ln, sin,
+  cos, exposants, \cdot ; `pourPdf` écrit les exposants hors Latin-1 avec « ^ » (e⁰ → e^0, eˣ → e^x ; ¹ ² ³ seuls restent). Case
+  décochée, ou aucune primitive simple : mêmes notes qu'avant (valeur exacte mise à part).
   Lot 1 des gabarits (11/12/2026 : Horner,
   triangle, loi de X, plan de Gauss, Pascal, tableau libre) : même chemin, rien de changé dans l'export ; un gabarit d'un type
   inconnu n'est pas exporté (`estObjet`). Lot 2 des gabarits (11/12/2026 : histogramme / bâtons, deux variables, dichotomie,

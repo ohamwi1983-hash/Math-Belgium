@@ -1033,6 +1033,40 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   1 024 × 768, 870 × 400 au doigt, sombre, clavier, deux écrans). Limites : courbes y = f(x) seulement (pas les équations,
   régions ni paramétrées) ; zone limitée à la fenêtre visible (dézoomer pour une zone plus grande) ; balayage au 1/2 560 de la
   fenêtre (deux croisements dans la même colonne échappent).
+  **Aire / intégrale EXACTE (11/12/2026)** (demande du professeur : « peut-on avoir une aire exacte lorsque c'est possible ? » ;
+  décision : par une PRIMITIVE SYMBOLIQUE, calcul « sur demande »). `lib/projection/primitive.ts` (PUR, sans dépendance) :
+  primitive à partir de l'arbre de la calculatrice, arbre FERMÉ (`fermer` : chaque curseur remplacé par son cran, décimal à 6 chiffres
+  au plus ; une valeur d'animation → pas d'exacte ; fonction construite à partir d'autres : arbre développé de `resoudreAppels`) —
+  linéarité, polynômes (produits et puissances entières développés, quotient par une constante), xⁿ (n rationnel ≠ −1), 1/x → ln|x|,
+  pour u = ax + b : uⁿ (forme (ax + b)ⁿ⁺¹ ⁄ (a(n + 1)) GARDÉE), 1/u, √u, 1/√u, e^u, sin u, cos u, ln u (→ u ln u − u), polynôme ⁄ xᵏ,
+  u′·eᵘ, u′·uⁿ, u′⁄u, u′⁄uⁿ SEULEMENT quand le facteur est exactement k·u′ (égalité de polynômes). PAS de primitive : x·eˣ et toute
+  intégration par parties, tan, |x|, e^(x²), fonctions par morceaux, toute trigonométrie en DEG (`primitiveDe` → null : comportement
+  d'avant). Valeur F(b) − F(a) EXACTE (`Exact` : sommes de monômes c · π^k · √s · e^r · ln p, rationnels BigInt, p premier — ln 4 − ln 2
+  = ln 2 —, sin / cos des multiples de π/6 et π/4) ; bornes lues exactes (`borneExacte` : rationnel q ≤ 1 000 ou décimal court, multiple
+  de π, ±√(p/q), multiple de ln n, e^r ; tapée : à 10⁻¹² près ; intersection, changement de signe : à 10⁻⁹ près comme `reconnaitre`).
+  CONTRÔLE TOUJOURS : `integrerExact` → `controleIntegrale` (Simpson ADAPTATIF, écart < 10⁻⁷ × ∫|f|) + `domaineSur` (u ne s'annule ni
+  ne change de signe sous un ln ou une puissance négative) ; un désaccord (1/(x − 1) sur [0 ; 2], ln sur [−1 ; 1], 1/x sur [−1 ; 2]…)
+  → null, la valeur d'avant reste : une valeur exacte fausse ne s'affiche JAMAIS. Écriture trop longue (coefficients > 10⁷…) : null.
+  **Affichage** : « = e − 1 ≈ 1,72 » (`latexValeurExacte` ; entier, décimal court seuls comme avant ; une valeur déjà reconnue par
+  `reconnaitre` s'écrit EXACTEMENT comme avant) ; `calculerAire(f, a, b, source?)` (traceurEnrichi.ts) : sans `source`, l'ancien
+  calcul ; `calculerAireCourbe(c, page, a, b)` donne la source (`arbreCourbe`, `latexIntegrande`) — appelée par `AireSous`, les
+  étiquettes et `noteAire`. Entre courbes / zone touchée : `exactiser` (aireCourbes.ts) — primitive de (haut − bas) sur CHAQUE morceau
+  (`calculMorceau`) ; tous exacts → valeurs exactes des morceaux et du total ; un bord qui est une équation (« y = 2 ») → valeurs
+  d'avant (un mur « x = 3 » n'est qu'une borne). **« Montrer le calcul »** : case DÉCOCHÉE d'office, sous le résultat (les trois
+  modes ; `components/projection/AireCalcul.tsx`), champ FACULTATIF `Aire.calcul` (absent = décoché : une séance d'avant se relit à
+  l'identique ; décocher retire le champ) — donnée de la page : écran de la classe, rechargement, annuler, export. Sans primitive
+  simple : case grisée (`.traceur-case.grise`) + note « Pas de primitive simple : valeur approchée. », rien d'autre. Lignes
+  (`ResultatAire.calcul`, `AireResolue.calcul`) : « ∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a) = … » (F(b) écrit avec la VALEUR de u
+  substituée : e¹ − e⁰, cos(π/2) ; ln|u| seulement si u < 0 sur l'intervalle) ; f qui CHANGE DE SIGNE entre a et b (abscisses
+  reconnues exactes) : une ligne par morceau puis « Aire = ¼ + |−¼| = ½ » (la valeur affichée reste l'intégrale, comme avant) ;
+  entre courbes : une ligne par morceau (primitive de g − f), puis « A₁ = … + … = … » (au tableau, case cochée, ces lignes
+  remplacent la décomposition de « Écrire l'intégrale » : elles la contiennent). Au panneau et au tableau, chaque ligne en
+  rangées alignées sur « = » (`rangeesCalcul` : « ∫ … = [F]ₐᵇ » puis « = F(b) − F(a) = … », `\textstyle`) ; étiquette =
+  `\begin{array}{l} valeur \\ aligned \end{array}` (`latexAvecCalcul`). Vérifications : `purs-primitive.test.ts` (25 tests : les
+  cas du professeur, refus, curseur, DEG, aire coupée, entre courbes, zone, bornes, écritures, notes, 400 tirages comparés à un
+  Simpson fin, valeur fausse refusée, < 30 ms) et `verif-aire-exacte.mjs` (35 vérifications, dsf 2 : eˣ sans puis avec le calcul,
+  1/x, sin sur [0 ; π] borne « π », x³ − x, x·eˣ grisé, rechargement, entre x² et x, entre eˣ et 1, PowerPoint et PDF relus, deux
+  écrans, aucune formule KaTeX en erreur, 0 erreur console).
   **Volumes de révolution (03/12/2026)** (demande du professeur : « voir un volume généré par la rotation de l'aire sous une
   courbe ou entre des courbes autour d'un axe » ; décision : axe des x, droite y = k, axe des y). Mots du cours de 6e
   (« Primitives et intégrales », point « Volumes de révolution ») : méthode des disques, des rondelles (rayon extérieur /
