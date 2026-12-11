@@ -78,6 +78,11 @@ export interface OutilsLocaux {
   coinCurseurs?: CoinCurseurs
   /** Onglet du traceur : Courbes, Points, Tangente, Aire (P3). LOCAL. */
   ongletTraceur?: 'courbes' | 'points' | 'tangente' | 'aire' | 'lieu' | 'suite' | 'valeurs' | 'resoudre' | 'stat'
+  /** Onglet Courbes (lot 3 du 11/12/2026) : tracer (absent, l'écran d'avant), transformer, réciproque, par morceaux, cercle et
+   * sinusoïde. LOCAL. */
+  modeCourbes?: 'courbes' | 'transformer' | 'reciproque' | 'morceaux' | 'cercle'
+  /** Fonction par morceaux choisie dans son panneau (id ; absente = la dernière). LOCAL. */
+  morceauxChoisi?: string
   /** Onglet Stat (lot 2 du 11/12/2026) : nuage de points (absent), loi normale, loi binomiale. LOCAL. */
   modeStat?: 'nuage' | 'normale' | 'binomiale'
   /** Onglet Tangente (lot 1 du 11/12/2026) : tangente (absent), sécante → tangente, courbe de la dérivée. LOCAL. */

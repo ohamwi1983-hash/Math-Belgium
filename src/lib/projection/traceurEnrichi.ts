@@ -732,5 +732,10 @@ export const aDesElementsEnrichis = (elements: ElementAnnotation[]) =>
       e.genre === 'resolution' ||
       // Lot 2 du 11/12/2026 (`statistique.ts`) : nuage de points, loi normale / binomiale.
       e.genre === 'nuage' ||
-      e.genre === 'loi',
+      e.genre === 'loi' ||
+      // Lot 3 du 11/12/2026 (`fonctionsOutils.ts`) : transformée, réciproque, fonction par morceaux, cercle et sinusoïde.
+      e.genre === 'transformee' ||
+      e.genre === 'reciproque' ||
+      e.genre === 'parMorceaux' ||
+      e.genre === 'cercleSinus',
   )

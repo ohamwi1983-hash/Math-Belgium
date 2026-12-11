@@ -29,6 +29,7 @@ import { ReperesPagesBlanches, SelectionCopie } from './Copier'
 import { estAnimee } from '../../lib/projection/traceurEnrichi'
 import { animationAnalyse } from '../../lib/projection/analyse'
 import { animationStat } from '../../lib/projection/statistique'
+import { animationFonctions } from '../../lib/projection/fonctionsOutils'
 import { CalquePosees } from './Posees'
 import { distanceForme, formeDepuisGlisser, formeTropPetite } from '../../lib/projection/posees'
 import type { Forme, SorteForme } from '../../lib/projection/posees'
@@ -738,7 +739,7 @@ export function Annotations({
   const courbes = annotations.courbes(page)
   const gomme = actif && outils.outil === 'gomme'
   // Paramètre animé (traceur enrichi) : courbes repeintes à chaque image, étiquettes 10 fois par seconde.
-  const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime) || animationAnalyse(elementsPage) || animationStat(elementsPage)), dessinerCourbes)
+  const instant = useBoucleAnimation(repere && (courbes.some(estAnimee) || elementsPage.some(lieuAnime) || animationAnalyse(elementsPage) || animationStat(elementsPage) || animationFonctions(elementsPage)), dessinerCourbes)
   const courbesVues = courbes.filter((c) => !courbeCachee(elementsPage, c.id))
   // Volume de révolution (03/12/2026) : le solide d'une aire est montré À LA PLACE du repère 2D (courbes, étiquettes, poignées
   // cachées ; le stylo, les textes posés et les épingles restent par-dessus).
@@ -755,7 +756,7 @@ export function Annotations({
       {/* Gabarits et morceaux collés (P2, P4) : sous les courbes, le surligneur et le stylo. */}
       {blanche && <CalqueObjets projection={projection} annotations={annotations} page={page} blanche={blanche} outils={outils} echelle={echelle} versDiapo={versDiapo} />}
       <canvas ref={canvasCourbes} className="projection-annotations projection-annotations--courbes" aria-hidden="true" style={solide ? { visibility: 'hidden' } : undefined} />
-      {repere2d && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} />}
+      {repere2d && courbesVues.length > 0 && <EtiquettesCourbes courbes={courbesVues} page={blanche} instant={instant} elements={elementsPage} />}
       {repere2d && <EtiquettesTraceur elements={elementsPage} page={blanche} instant={instant} />}
       {repere2d && <EtiquettesEquations elements={elementsPage} page={blanche} instant={instant} />}
       {repere2d && <EtiquettesLieux elements={elementsPage} page={blanche} instant={instant} />}
@@ -1136,7 +1137,7 @@ function RepereVierge({ c }: { c: number }) {
  * quadrillage aux graduations ; axe hors de l'écran : ses nombres restent au bord. Sans vue : la vue de départ (origine au
  * centre, 1 carreau = `ex` / `ey` unités).
  */
-export function FondBlancTableau({ fond, ex = 1, ey = 1, vue, carreau = CARREAU }: { fond: FondBlanc; ex?: number; ey?: number; vue?: VueRepere; carreau?: number }) {
+export function FondBlancTableau({ fond, ex = 1, ey = 1, vue, carreau = CARREAU, noms = null }: { fond: FondBlanc; ex?: number; ey?: number; vue?: VueRepere; carreau?: number; noms?: { x: string; y: string } | null }) {
   if (fond === 'uni') return <div className="projection-blanc" aria-label="Écran blanc" />
   const c = carreauDe({ carreau })
   if (fond === 'quadrille') {
@@ -1215,18 +1216,31 @@ export function FondBlancTableau({ fond, ex = 1, ey = 1, vue, carreau = CARREAU 
           <>
             <line className="rp-axe" x1={8} y1={oy} x2={LARGEUR - 12} y2={oy} />
             <path className="rp-fleche" d={`M ${LARGEUR - 8} ${oy} l -14 -6 v 12 z`} />
-            <text className="rp-nom" x={LARGEUR - 14} y={oy > 40 ? oy - 14 : oy + 30} textAnchor="end">
-              x
-            </text>
+            {/* Noms des axes (lot 3 du traceur 2D, 11/12/2026) : « temps (s) » à la place de « x » ; vide = comme avant. */}
+            {noms?.x ? (
+              <text className="rp-nom-axe" x={LARGEUR - 14} y={oy > 40 ? oy - 16 : oy + 32} textAnchor="end" data-axe="x">
+                {noms.x}
+              </text>
+            ) : (
+              <text className="rp-nom" x={LARGEUR - 14} y={oy > 40 ? oy - 14 : oy + 30} textAnchor="end">
+                x
+              </text>
+            )}
           </>
         )}
         {axeYVisible && (
           <>
             <line className="rp-axe" x1={ox} y1={HAUTEUR - 8} x2={ox} y2={12} />
             <path className="rp-fleche" d={`M ${ox} 8 l -6 14 h 12 z`} />
-            <text className="rp-nom" x={ox < LARGEUR - 40 ? ox + 14 : ox - 26} y={24}>
-              y
-            </text>
+            {noms?.y ? (
+              <text className="rp-nom-axe" x={ox + 14 + noms.y.length * 10.5 < LARGEUR - 8 ? ox + 14 : ox - 14} y={26} textAnchor={ox + 14 + noms.y.length * 10.5 < LARGEUR - 8 ? 'start' : 'end'} data-axe="y">
+                {noms.y}
+              </text>
+            ) : (
+              <text className="rp-nom" x={ox < LARGEUR - 40 ? ox + 14 : ox - 26} y={24}>
+                y
+              </text>
+            )}
           </>
         )}
         {nombres}

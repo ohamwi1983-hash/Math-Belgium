@@ -4,7 +4,7 @@ import { MathInline } from '../Math'
 import { normaliserSigneMoins } from '../../lib/normaliserSaisie'
 import { ECHELLES, lireFonction, NOMS_COURBES, placeEtiquette, pointsRemarquables, texteGraduation, traceMemorise, versPxX, versPxY } from '../../lib/projection/traceur'
 import type { CourbeACalculer, Fonction, PointRemarquable } from '../../lib/projection/traceur'
-import type { Courbe, PageBlanche } from '../../lib/projection/annotations'
+import type { Courbe, ElementAnnotation, PageBlanche } from '../../lib/projection/annotations'
 import { clePageBlanche } from '../../lib/projection/annotations'
 import { avecEchelle, repereVue, vueDe } from '../../lib/projection/vue'
 import { COULEURS_STYLO, EPAISSEURS } from './BarreOutils'
@@ -20,6 +20,9 @@ import { OngletLieu, OngletSuite, OngletValeurs } from './TraceurLieux'
 import { BadgeGenre, PanneauConique, PanneauParametree, PanneauRegions, parametreT, paramsPour } from './TraceurEquations'
 import { CasesAsymptotes, OngletResoudre } from './TraceurAnalyse'
 import { OngletStat } from './TraceurStat'
+import { decouperSaisieMorceaux, GRIS_ORIGINALE, lireMorceaux, nomLibre, originalesGrisees, parMorceauxLisible, ressembleMorceaux } from '../../lib/projection/fonctionsOutils'
+import type { ParMorceaux } from '../../lib/projection/fonctionsOutils'
+import { ModesCourbes, NomsDesAxes, PanneauCercle, PanneauMorceaux, PanneauReciproque, PanneauTransformer } from './TraceurFonctions'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
 
@@ -36,7 +39,9 @@ function largeurEtiquette(latex: string): number {
  * remarquables demandés (zéros, extremums, intersections) avec leurs coordonnées en KaTeX. Rendu identique à
  * l'écran et dans l'export annoté (même composant).
  */
-export function EtiquettesCourbes({ courbes, page, instant = 0 }: { courbes: Courbe[]; page: PageBlanche; instant?: number }) {
+export function EtiquettesCourbes({ courbes, page, instant = 0, elements }: { courbes: Courbe[]; page: PageBlanche; instant?: number; elements?: ElementAnnotation[] }) {
+  // Lot 3 du 11/12/2026 : l'originale d'une transformée est grise, son nom aussi.
+  const grises = elements ? originalesGrisees(elements) : null
   // Repère de la VUE (zoom, déplacement) : noms, points et coordonnées d'écran suivent le graphique.
   const r = useMemo(() => repereVue(page), [page])
   const { noms, points } = useMemo(() => {
@@ -100,7 +105,7 @@ export function EtiquettesCourbes({ courbes, page, instant = 0 }: { courbes: Cou
         ))}
       </svg>
       {noms.map(({ c, x, y }) => (
-        <span key={c.id} className="traceur-nom" style={{ left: Math.min(x + 10, 1236), top: y < 60 ? y + 8 : y - 44, color: c.couleur }}>
+        <span key={c.id} className="traceur-nom" style={{ left: Math.min(x + 10, 1236), top: y < 60 ? y + 8 : y - 44, color: grises?.has(c.id) ? GRIS_ORIGINALE : c.couleur }}>
           <MathInline tex={c.nom} />
         </span>
       ))}
@@ -147,9 +152,10 @@ function useLargeurScene(ref: React.RefObject<HTMLElement | null>): number {
 }
 
 /** Couleur d'une nouvelle courbe : la première couleur du stylo pas encore prise sur la page. */
-function couleurLibre(courbes: Courbe[]): string {
+function couleurLibre(courbes: Courbe[], autres: { couleur: string }[] = []): string {
   const ordre = [COULEURS_STYLO[1], COULEURS_STYLO[0], COULEURS_STYLO[2], COULEURS_STYLO[3]]
-  return (ordre.find((c) => !courbes.some((k) => k.couleur === c.valeur)) ?? ordre[courbes.length % ordre.length]).valeur
+  const prises = [...courbes, ...autres]
+  return (ordre.find((c) => !prises.some((k) => k.couleur === c.valeur)) ?? ordre[prises.length % ordre.length]).valeur
 }
 
 /**
@@ -197,7 +203,13 @@ export function PaletteTraceur({
       setSaisie(edition.brouillon)
     }
   }, [edition, editee])
-  const nom = editee && estFonction(editee) ? editee.nom : NOMS_COURBES.find((n) => !courbes.some((c) => c.nom === n)) ?? `f${courbes.length + 1}`
+  const elementsPage = annotations.pages.get(cle) ?? []
+  // Lot 3 du 11/12/2026 : les noms des fonctions par morceaux et des transformées sont pris aussi.
+  const nom = editee && estFonction(editee) ? editee.nom : nomLibre(elementsPage, NOMS_COURBES)
+  const morceauxPage = elementsPage.filter(parMorceauxLisible)
+  // Fonction par morceaux tapée dans la case (« x² si x < 1 ; 2x − 1 sinon ») : lue à part.
+  const morceauxTapes = !editee && ressembleMorceaux(saisie) ? decouperSaisieMorceaux(saisie) : null
+  const lectureTapee = morceauxTapes?.ok ? lireMorceaux(morceauxTapes.morceaux, page.angle) : null
   // Une seule case (planche 2 de « projection 2 ») : fonction, équation, inéquation ou courbe paramétrée, reconnue seule.
   const apercu = saisie.trim() ? lireCourbe(saisie, page.angle) : null
   const genreTape = editee ? (estFonction(editee) ? 'fonction' : sorteDe(editee)) : apercu?.ok ? apercu.sorte : 'fonction'
@@ -235,6 +247,15 @@ export function PaletteTraceur({
   }
 
   const tracer = () => {
+    if (morceauxTapes) {
+      if (!morceauxTapes.ok) return setErreur(morceauxTapes.erreur)
+      if (!lectureTapee?.ok) return setErreur(lectureTapee?.erreur ?? 'Fonction par morceaux illisible.')
+      setErreur(null)
+      const p: ParMorceaux = { genre: 'parMorceaux', id: `${projection.id}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, nom, couleur: couleurLibre(courbes, morceauxPage), epaisseur: Math.max(4, EPAISSEURS[outils.epaisseur]), morceaux: morceauxTapes.morceaux }
+      annotations.ajouter(cle, p)
+      setSaisie('')
+      return
+    }
     const lu = lireCourbe(saisie, page.angle)
     if (!lu.ok) {
       setErreur(lu.erreur)
@@ -280,6 +301,7 @@ export function PaletteTraceur({
   const detail = nonFonctions.find((c) => c.id === choisie) ?? nonFonctions[nonFonctions.length - 1]
   const regions = courbes.filter((c) => c.sorte === 'region')
   const onglet = outils.ongletTraceur ?? 'courbes'
+  const modeCourbes = (setOutils && outils.modeCourbes) || 'courbes'
   const vue = vueDe(page)
   const ref = useRef<HTMLDivElement>(null)
   const compacte = useCompacte(ref, hauteurTraceur)
@@ -313,7 +335,15 @@ export function PaletteTraceur({
       {onglet === 'stat' && <OngletStat annotations={annotations} page={page} outils={outils} setOutils={setOutils} projection={projection} />}
       {/* Trois blocs : saisie + liste, réglages (angles, échelles), points à marquer — empilés dans le panneau étroit,
           côte à côte quand la hauteur manque (écran bas en paysage, vue du professeur). */}
-      {onglet === 'courbes' && (
+      {/* Lot 3 du 11/12/2026 : modes de l'onglet Courbes (« Tracer » d'office : l'écran d'avant). */}
+      {onglet === 'courbes' && setOutils && <ModesCourbes mode={modeCourbes} setOutils={setOutils} />}
+      {onglet === 'courbes' && modeCourbes === 'transformer' && <PanneauTransformer annotations={annotations} page={page} />}
+      {onglet === 'courbes' && modeCourbes === 'reciproque' && <PanneauReciproque annotations={annotations} page={page} projection={projection} />}
+      {onglet === 'courbes' && modeCourbes === 'morceaux' && (
+        <PanneauMorceaux annotations={annotations} page={page} outils={outils} setOutils={setOutils} couleurLibre={() => couleurLibre(courbes, morceauxPage)} epaisseur={Math.max(4, EPAISSEURS[outils.epaisseur])} />
+      )}
+      {onglet === 'courbes' && modeCourbes === 'cercle' && <PanneauCercle annotations={annotations} page={page} projection={projection} />}
+      {onglet === 'courbes' && modeCourbes === 'courbes' && (
       <>
       <div className="traceur-bloc traceur-bloc--saisie">
         <form
@@ -373,9 +403,9 @@ export function PaletteTraceur({
           </p>
         )}
         <span className="traceur-apercu" aria-live="polite">
-          {apercu?.ok ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
+          {lectureTapee?.ok ? <MathInline tex={`${nom}(x) = ${lectureTapee.latex}`} /> : apercu?.ok && !morceauxTapes ? <MathInline tex={apercu.sorte === 'fonction' ? `${nom}(x) = ${apercu.latex}` : apercu.latex} /> : null}
         </span>
-        {apercu?.ok && <BadgeGenre sorte={apercu.sorte} />}
+        {apercu?.ok && !morceauxTapes && <BadgeGenre sorte={apercu.sorte} />}
         {erreur && (
           <p id={`${idChamp}-erreur`} className="traceur-erreur" role="alert">
             {erreur}
@@ -432,6 +462,33 @@ export function PaletteTraceur({
             })}
           </ul>
         )}
+        {morceauxPage.length > 0 && (
+          <ul className="traceur-liste" aria-label="Fonctions par morceaux">
+            {morceauxPage.map((p) => {
+              const l = lireMorceaux(p.morceaux, page.angle)
+              return (
+                <li key={p.id} className="traceur-courbe traceur-courbe--fonction traceur-courbe--morceaux" style={{ ['--c' as string]: p.couleur }} data-tex={l.ok ? l.latex : ''}>
+                  <span className="traceur-pastille" aria-hidden="true" />
+                  <button
+                    type="button"
+                    className="traceur-choisir traceur-editer"
+                    aria-label={`Modifier la fonction par morceaux ${p.nom}`}
+                    title={`Toucher pour modifier ${p.nom} (mode « Par morceaux »)`}
+                    onClick={() => setOutils?.((o) => ({ ...o, modeCourbes: 'morceaux', morceauxChoisi: p.id }))}
+                  >
+                    <MathInline tex={l.ok ? `${p.nom}(x) = ${l.latex}` : p.nom} />
+                    <span className="traceur-crayon" aria-hidden="true">
+                      <Pictogramme nom="crayon" taille={15} />
+                    </span>
+                  </button>
+                  <button type="button" className="traceur-retirer" aria-label={`Retirer la fonction ${p.nom}`} title={`Retirer la fonction ${p.nom}`} onClick={() => annotations.retirer(cle, p.id)}>
+                    <Pictogramme nom="fermer" taille={16} />
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
         {courbes.map((c) => c.params && <CurseursParametres key={c.id} annotations={annotations} cle={cle} courbe={c} page={page} exclure={c.sorte === 'parametree' ? ['t'] : []} />)}
       </div>
       {/* Équation, région, paramétrée (planche 2 de « projection 2 ») : réglages de la courbe choisie, bloc à part (une colonne
@@ -468,6 +525,8 @@ export function PaletteTraceur({
             ))}
           </span>
         ))}
+        {/* Lot 3 du 11/12/2026 : noms des axes (« temps (s) », « hauteur (m) ») ; vide = comme avant. */}
+        <NomsDesAxes annotations={annotations} page={page} />
       </div>
       {/* Zéros, extremums, intersections : pour les fonctions seulement (masqué sur une page sans fonction). */}
       {(courbes.length === 0 || courbes.some(estFonction)) && (
