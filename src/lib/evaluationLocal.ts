@@ -1246,7 +1246,7 @@ export async function genererDocumentsDepuisPlan(plan: PlanDocument): Promise<Do
     if (entete.blanche) {
       // Évaluation blanche (parcours élève) : UN document (corrigé détaillé à la fin), plus
       // l'aménagée si demandée ; ni corrigé séparé ni grille.
-      documents.push({ type: 'blanche', libelle: 'Évaluation blanche (corrigé détaillé à la fin)', suffixe: 'evaluation-blanche', blob: await genererEvaluationBlanche(entete, items, annexes) })
+      documents.push({ type: 'blanche', libelle: 'Interro blanche (corrigé détaillé à la fin)', suffixe: 'evaluation-blanche', blob: await genererEvaluationBlanche(entete, items, annexes) })
       if (plan.entete.versionAmenagee) documents.push({ type: 'amenagee', libelle: 'Version aménagée', suffixe: 'evaluation-blanche-amenagee', blob: await genererVersionAmenagee(entete, items, annexes) })
       continue
     }

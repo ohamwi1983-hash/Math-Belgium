@@ -1522,7 +1522,7 @@ export async function genererEvaluationHtml(entete: EnteteEvaluation, items: Ite
  * grille, ni école, ni professeur, ni consignes du professeur. Les autres documents ne changent pas.
  * -------------------------------------------------------------------------------------------- */
 
-const PIED_BLANCHE = "Évaluation blanche — corrigé détaillé en fin de document";
+const PIED_BLANCHE = "Interro blanche — corrigé détaillé en fin de document";
 const CONSIGNES_BLANCHE = "Fais-la sans ton cours, chronomètre lancé. Le <b>corrigé détaillé</b> est à la fin du document : ne le regarde qu'après.";
 const CONSIGNE_QR_BLANCHE = " Le QR code de chaque question te permet de la refaire en ligne, avec les aides.";
 
@@ -1570,12 +1570,12 @@ function repartitionBlancheHtml(entete: EnteteEvaluation, classe: string, balise
 }
 
 function titreBlanche(entete: EnteteEvaluation): string {
-  return entete.titreChapitre || entete.titre.replace(/^\s*Évaluation blanche\s*[—–-]\s*/i, "").trim() || entete.titre;
+  return entete.titreChapitre || entete.titre.replace(/^\s*(?:Évaluation|Interro) blanche\s*[—–-]\s*/i, "").trim() || entete.titre;
 }
 
 function cartoucheBlancheHtml(entete: EnteteEvaluation, items: ItemEvaluation[]): string {
   return `<div class="cartouche blanche">
-  <div class="g"><span class="surtitre">Évaluation blanche · <span class="nc">${echapperHtml(entete.niveauLabel)}</span> · Entraînement personnel</span>
+  <div class="g"><span class="surtitre">Interro blanche · <span class="nc">${echapperHtml(entete.niveauLabel)}</span> · Entraînement personnel</span>
     <h1>${echapperHtml(titreBlanche(entete))}</h1>
     <span class="meta">${echapperHtml(metaBlanche(entete, items))}</span>${repartitionBlancheHtml(entete, "meta parts")}</div>
   <div class="d"><span>Nom</span><span class="champ"></span><span>Début</span><span class="champ"></span><span>Fin</span><span class="champ"></span></div>
@@ -1632,7 +1632,7 @@ export async function genererEvaluationBlanche(entete: EnteteEvaluation, items: 
 <div class="saut-page"></div>
 ${pageCorrigeFeuilleHtml(numerotes, "Question")}`;
   const css = `${stylePied(null, "Archivo, Arial, sans-serif", "8.5pt", true, PIED_BLANCHE)}${styleGroupes(items)}`;
-  const doc = documentHtml(`Évaluation blanche — ${titreBlanche(entete)}`, corps, `${STYLE_EVALUATION}${STYLE_BLANCHE}`, cssKatex, "standard", css);
+  const doc = documentHtml(`Interro blanche — ${titreBlanche(entete)}`, corps, `${STYLE_EVALUATION}${STYLE_BLANCHE}`, cssKatex, "standard", css);
   return new Blob([doc], { type: "text/html;charset=utf-8" });
 }
 
@@ -1641,7 +1641,7 @@ ${pageCorrigeFeuilleHtml(numerotes, "Question")}`;
 async function genererBlancheAmenagee(entete: EnteteEvaluation, items: ItemEvaluation[], annexes?: AnnexeDocument[]): Promise<Blob> {
   const cssKatex = await obtenirCssKatexAutonome();
   const titre = titreBlanche(entete);
-  const tete = `<div class="tete-am"><div><span class="surtitre" style="color:#1d5b8f;font-weight:700">Version aménagée · Évaluation blanche · <span class="nc">${echapperHtml(entete.niveauLabel)}</span></span><h1>${echapperHtml(titre)}</h1></div><span class="droite">Mêmes questions,<br>mêmes points indicatifs</span></div>
+  const tete = `<div class="tete-am"><div><span class="surtitre" style="color:#1d5b8f;font-weight:700">Version aménagée · Interro blanche · <span class="nc">${echapperHtml(entete.niveauLabel)}</span></span><h1>${echapperHtml(titre)}</h1></div><span class="droite">Mêmes questions,<br>mêmes points indicatifs</span></div>
 <p class="meta-am">${echapperHtml(metaBlanche(entete, items))}</p>${repartitionBlancheHtml(entete, "meta-am parts", "p")}
 <div class="identite-am"><span>Nom <span class="champ"></span></span><span>Début <span class="champ" style="width:2.5cm"></span></span><span>Fin <span class="champ" style="width:2.5cm"></span></span></div>
 ${consignesBlancheHtml(items, false)}`;
@@ -1652,7 +1652,7 @@ ${consignesBlancheHtml(items, false)}`;
 ${pageCorrigeFeuilleHtml(numerotes, "Question")}`;
   const police = "'Atkinson Hyperlegible', Verdana, Tahoma, sans-serif";
   const css = `${stylePied(null, police, "10pt", true, PIED_BLANCHE)}${styleGroupes(items)}`;
-  const doc = documentHtml(`Évaluation blanche — ${titre} — Version aménagée`, corps, `${STYLE_AMENAGE}${STYLE_BLANCHE}${STYLE_BLANCHE_AMENAGE}`, cssKatex, "amenagee", css);
+  const doc = documentHtml(`Interro blanche — ${titre} — Version aménagée`, corps, `${STYLE_AMENAGE}${STYLE_BLANCHE}${STYLE_BLANCHE_AMENAGE}`, cssKatex, "amenagee", css);
   return new Blob([doc], { type: "text/html;charset=utf-8" });
 }
 

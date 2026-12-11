@@ -1177,7 +1177,7 @@ export function enteteEleve(reglages: ReglagesEleve, chapter: ChapterContent): E
   const blanche = reglages.type === 'blanche'
   return {
     date: aujourdhui(),
-    titre: `${blanche ? 'Évaluation blanche' : "Feuille d'exercices"} — ${chapter.title}`,
+    titre: `${blanche ? 'Interro blanche' : "Feuille d'exercices"} — ${chapter.title}`,
     niveauLabel,
     niveauNumero: nh ? NIVEAU_NUMERO[nh.niveau] : 0,
     heuresSemaine: nh ? heuresSemaineDefaut(nh.niveau, nh.heures) : '',

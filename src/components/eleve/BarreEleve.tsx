@@ -35,7 +35,8 @@ export function ongletBarreEleve(chemin: string, fragment: string): Onglet | nul
   const c = chemin.replace(/\/+$/, '') || '/'
   if (c === '/') return 'accueil'
   if (c === ROUTE_ENTRAINER) return 'entrainer'
-  if (c === '/suivi' || c === ROUTE_PLAN) return 'interro'
+  if (c === ROUTE_PLAN) return 'interro'
+  if (c === '/suivi') return 'accueil' // « Ma progression » : carte de l'accueil, pas « Mon interro » (12/12/2026)
   if (c === '/classe') return 'accueil'
   const chapitre = chapitreDe(c)
   if (chapitre) {
