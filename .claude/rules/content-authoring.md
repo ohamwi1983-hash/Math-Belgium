@@ -223,6 +223,38 @@ copié, imprimé, exporté).
 - Contrôle d'un reste : chercher `§` et `[Ss]ections? +[0-9]` hors commentaires dans `src/entrainement`, `src/lib`,
   `src/components`, `src/routes` (seuls les sentinelles ci-dessus doivent rester).
 
+## Renvoi à un point du MÊME chapitre : `point [[#idSection]]` (renumérotation, 12/12/2026)
+
+Décision du professeur : avec « Mon ordre des points » (`comptes.md`, section 0023), les points sont RENUMÉROTÉS dans
+l'ordre du professeur (pour lui et ses élèves qui ont le code ; visiteur et pré-rendu : numéros du site). Un renvoi écrit
+« au point 7 » serait faux : **tout renvoi numéroté à un point du même chapitre s'écrit avec un renvoi calculé**, dans
+N'IMPORTE quel champ de texte (RichText, `tag`, `description`, cellules `rows`, lexique…) :
+- `au point [[#suites-geometriques]]` → « au point 8 » ; `(point [[#definition]])` ; `Point [[#resoudre]] :` ;
+- liste : `points [[#a,#b]]` → « 2 et 3 », `[[#a,#b,#c]]` → « 4, 8 et 9 », `point [[#a,#b,#c|ou]]` → « 1, 2 ou 3 » ;
+- plage : `points [[#a..#c]]` → « 7 à 9 » (tous les points du SITE de a à c) ;
+- seule la partie NUMÉRO est calculée : le mot « point(s) » reste écrit tel quel. Après réordonnancement, une liste est
+  triée et une plage devenue non contiguë s'écrit en liste (« 2, 5 et 6 ») ; un point MASQUÉ est nommé par son titre
+  court : « au point « Résoudre une équation » ». Dans l'ordre du site, le rendu est EXACTEMENT le texte d'avant (vérifié :
+  données de tous les chapitres identiques octet pour octet, pages pré-rendues identiques).
+- Mécanisme (`lib/renvoisPoints.ts`) : `chaptersIndex.ts` OUVRE chaque chapitre une fois avec les numéros du site — tout
+  ce qui lit `LEVELS` / `findChapter` (pré-rendu, voix, recherche, documents, contrôles de lisibilité et de lecture) voit le
+  texte d'avant ; `ordrePoints.ts::chapitreDuSite` / `chapitreDansMonOrdre` recalcule les textes qui avaient un renvoi
+  (table « texte du site → texte brut ») avec la numérotation du professeur. `LEVELS_BRUTS` = chapitres tels qu'écrits
+  (contrôles du build seulement).
+- JAMAIS dans un champ servant de clé ou de titre (`label`, `badge`, `title`, `titreCourt`, `kicker`, `partie`…) : le
+  numéro y reste écrit en clair (clés de `ENONCES_DEMONSTRATION`) et figure aux exceptions.
+- Contrôle au build (`scripts/verifier-liens-chapitres.mjs`, texte écrit) : chaque `[[#…]]` vise des sections du chapitre ;
+  aucun « point(s) n » en clair hors exceptions justifiées de `scripts/renvois-points-exceptions.json` (points du plan
+  « les points 1, z, z² », étapes d'une démonstration, labels / badges) ; jamais un renvoi suivi d'un numéro en clair
+  (« [[#a]] et 5 » : liste à moitié convertie) ; jamais dans un champ-clé.
+- Renvoi à un point d'un AUTRE chapitre : lien nommé `[[niveau/slug#section]]` (« « Titre », point n », numérotation de CE
+  chapitre-là) ; un texte choisi « point 7 » (`[[…#section|point 7]]`, 7 = numéro du site de la cible, contrôlé) suit
+  aussi la numérotation ; tout autre texte choisi est gardé.
+- Générateurs : leurs « (cours, point 4) », « Cours, point 4 : … », « (cours, points 2 et 3) », « cours (point 4) »,
+  « « Titre exact d'un chapitre », point 3 » restent écrits avec le numéro du SITE ; ils sont TRADUITS À L'AFFICHAGE sur la
+  page d'un générateur quand un réglage s'applique (`lib/traductionRenvoisCours.ts`). Un nouveau renvoi de générateur
+  s'écrit dans une de ces formes, d'un seul nœud de texte (jamais « point {n} » coupé en deux par JSX).
+
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
 Décision du professeur (25/11/2026, carte des prérequis validée) : les professeurs ne suivent pas tous

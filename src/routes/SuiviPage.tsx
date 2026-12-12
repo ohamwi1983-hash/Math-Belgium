@@ -180,7 +180,7 @@ function BlocPasCompris({ chapitre, etat, onChange }: { chapitre: SuiviChapitre;
         return (
           <div key={cle} className="suivi-pas-compris-point">
             <p className="suivi-retravail-titre">
-              Point {e.numero} · {e.titre}
+              {e.numero ? `Point ${e.numero} · ` : ''}{e.titre}
               {passages.length === 1 && (
                 <span className="suivi-pas-compris-passage">
                   {' '}
@@ -233,12 +233,12 @@ function BlocRetravailler({ chapitre }: { chapitre: SuiviChapitre }) {
       <h2 id="titre-retravailler">À retravailler</h2>
       {liste.map((e) => (
         <div key={e.href + e.titre} className="suivi-retravail">
-          <p className="suivi-retravail-titre">{e.numero !== null ? `Point ${e.numero} · ${e.titre}` : e.titre}</p>
+          <p className="suivi-retravail-titre">{e.numero ? `Point ${e.numero} · ${e.titre}` : e.titre}</p>
           <p className="suivi-retravail-pourquoi">{e.pourquoi}</p>
           <div className="suivi-liens">
             {e.section ? (
               <Link className="suivi-lien" to={e.href}>
-                <IconeLivre /> Revoir&nbsp;: point {e.numero}, « {e.titre} »
+                <IconeLivre /> Revoir&nbsp;: {e.numero ? `point ${e.numero}, « ${e.titre} »` : `le point « ${e.titre} »`}
               </Link>
             ) : (
               <Link className="suivi-lien" to={e.href}>

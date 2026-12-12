@@ -500,7 +500,7 @@ function VuePlan({
                   .filter((e): e is InfoEtape => !!e && e.passages.length > 0)
                   .map((e) => (
                     <p key={e.cle} className="plan-jour-ligne plan-passages-jour">
-                      <b>Point {e.numero}</b> · <LignePassages passages={e.passages} />
+                      <b>{e.numero ? `Point ${e.numero}` : 'Point'}</b> · <LignePassages passages={e.passages} />
                     </p>
                   ))}
                 {faites === groupes.length && (
@@ -835,7 +835,7 @@ function FormulaireQuestions({
                       onChange={(ev) => setB((x) => ({ ...x, etapes: ev.target.checked ? [...x.etapes.filter((k) => k !== cle), cle] : x.etapes.filter((k) => k !== cle) }))}
                     />
                     <span>
-                      Point {e.numero} · <RichText text={e.titre} />
+                      {e.numero ? `Point ${e.numero} · ` : ''}<RichText text={e.titre} />
                       {e.pasCompris ? <span className="suivi-pas-compris-pill">pas encore compris</span> : e.ton === 'retravailler' && <span className="suivi-ton revoir">À retravailler</span>}
                       {e.pasCompris && <LignePassages passages={libellesPassages(etatPasCompris, chapitre.chapter, e.section!.id)} />}
                     </span>

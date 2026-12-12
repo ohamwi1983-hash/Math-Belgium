@@ -42,7 +42,9 @@ de Smartschool, de « Retour à la section » ouvrent la bonne étape), `#revise
 Chaque changement passe par `navigate()` : le bouton retour ramène à la vue précédente ; haut de page
 et focus sur le titre de l'étape à chaque navigation.
 
-**Tout le chapitre reste dans le DOM**, dans l'ordre et avec le balisage d'avant (en-tête, intro,
+**Tout le chapitre reste dans le DOM** (ordre de la vue « Mon ordre des points » depuis le 12/12/2026 — professeur connecté,
+élève avec le code ; visiteur et pré-rendu : ordre du site ; point masqué du professeur `no-export`, voir `comptes.md`,
+« Renumérotation dans l'ordre du professeur »), avec le balisage d'avant (en-tête, intro,
 sections, `RecapFinal`, `Formulaire`) : la vue ne fait que MASQUER le reste à l'écran
 (`.chapter-layout.parcours[data-vue]`, règles toutes sous `@media screen` dans `index.css`). Raisons :
 pré-rendu SEO (texte de toutes les sections dans `dist/{route}/index.html`, même DOM que les

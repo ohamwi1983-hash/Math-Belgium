@@ -65,7 +65,8 @@ function decoder(fragment: string): string {
  * `#reviser` / `#entrainer` → onglets Réviser / S'entraîner. Chaque changement de vue passe par
  * l'historique (React Router) : « retour » ramène à la vue précédente.
  *
- * TOUT le chapitre reste dans le DOM, dans l'ordre et avec le balisage d'avant (en-tête, intro,
+ * TOUT le chapitre reste dans le DOM (depuis le 12/12/2026, dans l'ordre de la vue « Mon ordre des points » : professeur
+ * connecté ou élève avec le code ; visiteur et pré-rendu : l'ordre du site), avec le balisage d'avant (en-tête, intro,
  * sections, « Ce qu'il faut retenir », formulaire) : la vue courante ne fait que MASQUER à l'écran
  * ce qui n'en fait pas partie (`.parcours[data-vue]`, règles `@media screen` de `index.css`). D'où :
  * - pré-rendu (SEO) : `dist/{route}/index.html` contient le texte de toutes les sections, sans

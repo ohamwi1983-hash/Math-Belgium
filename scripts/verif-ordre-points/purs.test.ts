@@ -1,6 +1,6 @@
 // « Mon ordre des points » (décision du professeur du 12/12/2026, 0023) — logique pure : esbuild + node.
 //   node scripts/verif-ordre-points/tester.mjs
-// Lecture tolérante, ordre partiel, ids inconnus, absents à la fin, masques (jamais tous), numéros du site gardés, priorité
+// Lecture tolérante, ordre partiel, ids inconnus, absents à la fin, masques (jamais tous), renumérotation (12/12/2026), priorité
 // professeur > classe > site, mémoire de l'appareil (code, oubli), copie publiée, repli sans 0023, diapos, carnet, recherche.
 import './globaux'
 import {
@@ -11,7 +11,6 @@ import {
   lireReglagePoints,
   masquesEffectifs,
   masquesSignales,
-  numeroDuPoint,
   ordrePointsDuSite,
   ordrePointsQuiSApplique,
   pointsPublies,
@@ -77,8 +76,9 @@ const tous = { ordre: ids, masques: ids.slice() }
 eg(sectionsDansMonOrdre(ch, tous, { avecMasques: false }).length, ids.length, 'tous masqués (donnée abîmée) : masquage ignoré')
 eg(masquesEffectifs(ch.sections, { ordre: [a], masques: [a, 'zz'] }).size, 1, 'masque inconnu ignoré')
 const vue = chapitreDansMonOrdre(ch, { [CLE]: { ordre: [e, d, c, b, a], masques: [b] } }, { avecMasques: false })
-eg(vue.sections.map(numeroDuPoint).slice(0, 4), [nums[4], nums[3], nums[2], nums[0]], 'numéros du SITE gardés (5, 4, 3, 1…)')
-v(vue.sections[0] === ch.sections[4], 'mêmes objets section (ids intacts)')
+eg(vue.sections.map((s) => s.number).slice(0, 4), [1, 2, 3, 4], 'renumérotation : 1, 2, 3, 4 dans l’ordre du professeur (masqué retiré)')
+eg(vue.sections.map((s) => (s as { numeroSite?: number }).numeroSite).slice(0, 4), [nums[4], nums[3], nums[2], nums[0]], 'numéro du site gardé à part (numeroSite)')
+v(vue.sections[0].id === ch.sections[4].id, 'ids intacts')
 v(chapitreDansMonOrdre(ch, { '5e-4h/suites': { ordre: ['x'], masques: [] } }, { avecMasques: false }) === ch, 'réglage d’un autre chapitre : chapitre inchangé')
 eg(reglageNormalise(ch, ids, []), null, 'ordre du site sans masque : rien à enregistrer')
 eg(reglageNormalise(ch, [c, a], [a])?.ordre.length, ids.length, 'enregistré : ordre COMPLET')
@@ -195,7 +195,7 @@ definirEtatOrdrePoints({ etat: 'active', ordre: PROF })
 const st = structureChapitre(ch)
 eg(st.map((x) => x.id).slice(0, 2), [c, a], 'carnet : points dans l’ordre du professeur')
 eg(st.filter((x) => x.masque).map((x) => x.id), [a], 'carnet : point masqué signalé (gardé)')
-eg(st.map((x) => x.numero).slice(0, 2), [nums[2], nums[0]], 'carnet : numéros du site')
+eg(st.map((x) => x.numero).slice(0, 3), [1, 0, 2], 'carnet : numéros du professeur, 0 pour le point masqué (sans numéro)')
 definirEtatOrdrePoints({ etat: 'sans-compte', ordre: null })
 eg(structureChapitre(ch).map((x) => x.id), ids, 'carnet sans réglage : ordre du site')
 v(!structureChapitre(ch).some((x) => x.masque), 'carnet sans réglage : rien de masqué')

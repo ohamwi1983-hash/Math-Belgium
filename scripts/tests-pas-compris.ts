@@ -365,7 +365,7 @@ test('passage seul : mots du cours repérés, ce qu’il suppose (utilise + lien
         if (!m || m[2] === s.id) return
         const pre = prerequisDuPassage(c, s, { i, k: b.kind })
         assert.ok(pre.some((p) => p.href.endsWith(`#${m[2]}`)), `${c.slug}#${s.id}:${i} → ${m[1]}#${m[2]}`)
-        assert.ok(pre.every((p) => /point \d+$/.test(p.ou) && p.numero >= 1))
+        assert.ok(pre.every((p) => /point \d+$/.test(p.ou) && /^point \d+$/.test(p.point)))
         trouve = true
       })
   assert.ok(trouve, 'au moins un bloc avec un lien nommé')

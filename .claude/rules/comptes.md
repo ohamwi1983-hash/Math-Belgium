@@ -80,7 +80,8 @@ fichier).
 « Mon ordre des chapitres » appliqué au SITE (professeur connecté et élève qui a le code de sa classe : ordre + numéros du
 professeur), ordre publié avec la page de classe : `0022_ordre_page_classe.sql` (section « Votre ordre + vos numéros sur le
 site (0022) » juste après « Mon ordre des chapitres (0011) »).
-« Mon ordre des points » (ordre et masquage des points d'un chapitre par le professeur, numéros du site gardés ; projection, page
+« Mon ordre des points » (ordre et masquage des points d'un chapitre par le professeur, points RENUMÉROTÉS dans son ordre depuis
+le 12/12/2026 ; projection, page
 du chapitre pour lui et pour l'élève qui a le code de sa classe, outils du carnet) : `0023_ordre_points.sql` (section « Mon ordre
 des points (0023) » juste après « Votre ordre + vos numéros sur le site (0022) »).
 
@@ -1719,14 +1720,14 @@ code (`ordre` présent), accueil de l'élève rangé.
 ## Mon ordre des points (0023) — 12/12/2026 : `supabase/migrations/0023_ordre_points.sql`
 
 Demande du professeur : « qu'il puisse choisir l'ordre des points au sein d'un chapitre. La projection devra normalement suivre
-son ordre. » Décisions (questions posées) : (1) **numéros : ceux du site, toujours** — l'ordre change, chaque point GARDE son
-numéro (« 5, 1, 2, 4… ») : ≈ 1 400 renvois « point 7 » / « (cours, point 4) » du cours et des générateurs restent justes ; jamais
-de renumérotation, « Point 5 » reste « Point 5 » partout (diapo de titre, carte, fil, carnet) ; (2) **qui voit l'ordre** : le
+son ordre. » Décisions (questions posées) : (1) ~~numéros : ceux du site, toujours~~ — **REMPLACÉE le 12/12/2026 par la
+renumérotation** (sous-section « Renumérotation dans l'ordre du professeur » ci-dessous) ; (2) **qui voit l'ordre** : le
 professeur connecté et l'élève qui a le code de sa classe (comme 0022) ; visiteur sans compte ni code : RIEN ne change ;
 (3) **masquer** : un point que le professeur ne voit pas en classe disparaît de la projection (sauf « Montrer les points
 masqués ») et, pour ses élèves avec le code, de la page du chapitre ; pour lui, il reste visible, signalé « Masqué pour vos
 élèves ». Jamais d'effet sur les données stockées (ids des sections, `parcours:*`, annotations, « pas encore compris », plans) ;
-impression du chapitre et exports : l'ordre du site (le papier ne change pas dans ce lot). AUCUNE donnée d'élève.
+impression du chapitre et exports : ~~l'ordre du site~~ (depuis le 12/12/2026 : l'ordre du professeur connecté, voir plus bas).
+AUCUNE donnée d'élève.
 
 **Schéma 0023** (idempotent, à coller APRÈS 0022 ; s'arrête avec un message clair sans 0011 ou sans 0022 ; « Success. No rows
 returned ») : colonne `carnet_reglages.ordre_points jsonb` (NULL = aucun réglage ; droits par la TABLE comme 0011, RLS de 0002
@@ -1779,12 +1780,11 @@ site » (ce chapitre), pastille « non enregistré » et « Enregistrer » / « 
   « Montrer les points masqués (n) » ; « Tous » ne coche que les points montrés ; le choix mémorisé garde ses ids — un masqué
   coché reste dans le choix sans être projeté tant que la liste est cachée) ; `diapos.ts::construireDiapos` suit l'ORDRE de
   `choix.etapes` (doublon / id inconnu ignorés ; un choix d'avant, dans l'ordre du site, ne change pas) → projection, deux écrans,
-  PowerPoint / PDF, « Revoir le cours » suivent l'adresse `etapes=` ; numéros du site (« Point 5 · … »).
+  PowerPoint / PDF, « Revoir le cours » suivent l'adresse `etapes=` ; numéros du professeur depuis le 12/12/2026 (« Point 1 · … »).
 - Page du chapitre (`ChapterPage`) : `chapitreVue` = `chapitreDuSite` pour la carte (`ListeEtapes`, groupement par `partie` =
-  suites CONSÉCUTIVES dans l'ordre montré), la colonne de gauche, l'en-tête d'étape (« point 5 · 1er sur 9 » quand le rang
-  diffère du numéro, `texteRangPoint`), « Tu en es au point 5 (le 3e sur 9) », précédent / suivant, fin du point, progression
+  suites CONSÉCUTIVES dans l'ordre montré), la colonne de gauche, l'en-tête d'étape (`texteRangPoint` ; depuis le 12/12/2026 « point 1 / 9 », numéro du professeur), « Tu en es au point n sur N », précédent / suivant, fin du point, progression
   (lues comptées sur les points montrés), Réviser (fiche, Teste-toi), Exercices (« Pour commencer » par rang). Le DOM du chapitre
-  (pré-rendu, impression, export) reste dans l'ordre du site. Élève avec le code : `#idMasque` → la carte. Professeur : pastille
+  (pré-rendu, impression, export) : ordre du site pour le visiteur ; depuis le 12/12/2026, ordre de la vue (papier du professeur). Élève avec le code : `#idMasque` → la carte. Professeur : pastille
   « masqué pour vos élèves » et encadré « Masqué pour vos élèves… » dans le point. Visiteur : même tableau, rien ne change.
 - Recherche (`rechercheIndex.ts::chercher(…, points)`) : point masqué absent pour l'élève avec le code, à égalité les points dans
   l'ordre ; accueil (progression, « Reprendre »), M'entraîner, fin d'exercice (« Passer au point n »), Ma progression et plan de
@@ -1815,6 +1815,62 @@ rien envoyé — ; visiteur inchangé ; sans 0023 ; téléphone 390 × 844 et 1 
 recherche — un mot du cours et son point ont la même adresse, défaut antérieur — corrigée : clé = type + adresse + titre),
 `verif-espace/verif-page-classe.mjs` (306), `verif-projection/verif-deux-ecrans.mjs` (18), tests purs `verif-ordre-site` (75),
 `tester-page-classe-eleve` (82), `tester-pas-compris` (35), `tester-plan-revision` (21). Captures : dossier de travail `ordre-points/`.
+
+### Renumérotation dans l'ordre du professeur (12/12/2026, AUCUNE migration : 0023 suffit)
+
+Demande du professeur : « que les points soient renumérotés dans mon ordre, comme pour les chapitres ». Décisions : (1) **1, 2,
+3… dans son ordre**, partout où l'ordre s'applique déjà (professeur connecté, élève qui a le code : même source
+`ordrePointsQuiSApplique`) ; visiteur sans compte ni code et pré-rendu : numéros du site, RIEN ne change ; (2) **point masqué :
+AUCUN numéro** — seuls les points visibles sont numérotés (mêmes numéros pour le professeur et ses élèves) ; chez le
+professeur, « masqué, sans numéro » (pastille « – », « Point masqué, sans numéro » dans la méta, « Masqué, sans numéro » dans la
+carte du réglage) ; un renvoi vers un point masqué le nomme par son titre court : « au point « Résoudre une équation » »,
+« (cours, point « … ») », « « Chapitre », point « … » » (même formulation partout : `ordrePoints.ts::pointDe`, `motPoint`) ;
+(3) **papier du professeur connecté = son ordre et ses numéros, points masqués non imprimés** (élève avec le code : ordre de sa
+classe, masqués absents ; visiteur et pré-rendu : ordre du site) ; (4) texte stocké, ids, progression, annotations, documents
+enregistrés, séances déjà notées : INCHANGÉS.
+
+**Une seule règle** (`lib/ordrePoints.ts`) : `numerotationPoints(chapitre, réglage)` (id → numéro affiché | `null`, mêmes règles
+que `sectionsDansMonOrdre`, en cache), `numeroAffichePoint`, `siteVersProf` (numéro du site → affiché), `estNumerotationDuSite`,
+`tableRenvoisDe` ; `chapitreDansMonOrdre` / `chapitreDuSite` rendent une VUE renumérotée (`section.number` = numéro affiché,
+0 = masqué, `numeroSite` = celui du site ; textes à renvoi recalculés — `content-authoring.md`, « Renvoi à un point du MÊME
+chapitre ») ; sans réglage : le même objet. Aides d'affichage : `pointDe`, `prefixeNumero`, `prefixeNumeroPoint`, `motPoint`,
+`nomNumero`, `numeroVue`. `numeroDuPoint` (numéro du site) a disparu. Les « point 5 · 1er sur 9 » / « Tu en es au point 5 (le 3e
+sur 9) » ont disparu : le rang EST le numéro (« point 3 / 8 », total = points numérotés).
+
+**Affichages qui passent par la règle** : page du chapitre (carte, colonne, en-tête d'étape, méta, pastille de la section, `NavEtape`,
+fin du point, « Écouter le point », Réviser — fiche, cartes « Teste-toi » —, Exercices, lexique « Revoir le point », « Ce chapitre
+utilise… » et « Ce point utilise », « Je n'ai pas compris ce point » — kicker, « Ce point s'appuie sur… », « Il saura… »), projection
+(`ProjectionCorrigee` attend la lecture du réglage puis vue renumérotée : lanceur, diapo de titre « Point 1 · … » — masqué : sans
+numéro —, fil, vignettes, notes, copie, PowerPoint / PDF ; « Revoir le cours » des élèves), « Je bloque » (vue avec masqués,
+renvois traduits), carnet (`structureChapitre` → numéros du professeur, 0 = masqué : Noter la séance, parties de l'évaluation,
+Matière vue / Points projetés, carte de séance, texte Smartschool et texte pour l'agenda GÉNÉRÉS MAINTENANT, « dernière fois »,
+« Projeter le point n », annonce d'une évaluation, page de classe publiée — `numero: 0` pour un masqué, affiché sans numéro côté
+élève), page de classe et carte « Ma classe » (`BlocEvaluation`), Ma progression, plan de révision (« Point n », « Ch. n, point k »),
+recherche (`siteVersProf` au moment de la recherche), accueil (« Reprendre : chapitre, point n »), M'entraîner, page d'un générateur
+(« Aller au point n du cours », `FinExercice`), panneau « Aa » (aperçu), panneau des évaluations (« Question de démonstration (point
+n) », titres des points, notions) et documents imprimés par le professeur connecté (`evaluationLocal.ts::avecTitresImprimes` :
+« 2. Section » et « Point n — titre » de « Je fais le point » au RENDU ; plan d'élève : numéros du site ; plan enregistré inchangé),
+liens nommés d'autres chapitres (`lienChapitre.ts::resoudreReference(ref, ordre)`, `CibleResolue.point`), carte du réglage
+(« Point 1 — titre » en direct pendant qu'on déplace, « n° 5 sur le site » en petit, phrase d'explication).
+
+**Renvois des générateurs** (`lib/traductionRenvoisCours.ts`, `EntrainementPage`) : `traduireRenvoisCours` (PUR) traduit les formes
+ancrées sur « cours » et « « Titre exact d'un chapitre de l'année », point n » ; `observerRenvoisCours(document.body, …)` posé en
+`useLayoutEffect` SEULEMENT quand un réglage change la numérotation du chapitre (ou d'un chapitre de l'année) — sans réglage, aucun
+observateur. MutationObserver `childList` + `characterData`, traduction en microtâche (avant l'affichage), ses propres écritures
+retirées de la file (`takeRecords`), nœuds traduits marqués (`WeakMap` source / rendu : un nœud déplacé n'est pas retraduit, un nœud
+que React réécrit l'est), textes source remis au démontage. Couvre l'appli, « Je bloque », corrigé, aides, `FinExercice` et fenêtres
+portées dans `body`. Non couvert : générateur projeté DANS la projection (`SceneGenerateur`), widgets en Shadow DOM.
+
+**Papier** : `ChapterPage` rend le DOM dans l'ordre de la vue (visiteur : ordre du site, DOM pré-rendu inchangé) ; point masqué du
+professeur = `no-export` (ni imprimé ni exporté) ; `ImpressionPage` travaille sur `chapitreDansMonOrdre(…, { avecMasques: false })`
+(liste des points, garde, essentiel, mots du cours, source cachée). Mode correction (administrateur) : la page garde le texte et l'ordre
+du site (cibles et empreintes de 0018).
+
+**Vérifications** : `scripts/verif-renumerotation/tester.mjs` (esbuild + node : numérotation, syntaxe des renvois, chapitre ouvert,
+vue renumérotée, liens nommés, traduction des générateurs) ; `scripts/verif-ordre-points/tester.mjs` (attentes passées à la
+renumérotation) ; build (`verifier-liens-chapitres.mjs` : renvois du cours) ; comparaison du texte de toutes les pages pré-rendues
+avant / après ; Playwright `scripts/verif-espace/verif-ordre-points.mjs` (« Point 1 », masqué sans numéro, papier du professeur) et
+`scripts/verif-renumerotation/verif-generateurs.mjs` (tous les générateurs, ordre inversé + un masqué).
 
 **Mise en service** : SQL Editor → New query → coller TOUT `0023_ordre_points.sql` → Run → « Success. No rows returned » ; recharger
 /profil → « Mon ordre des chapitres » → onglet de l'année → « Ordre des points » d'un chapitre → ranger / masquer → Enregistrer ;

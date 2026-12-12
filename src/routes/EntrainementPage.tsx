@@ -154,7 +154,6 @@ export function EntrainementPage() {
     const table = tableRenvoisDe(chapitre, ordrePoints)
     const autres = new Map(
       (LEVELS.find((l) => l.slug === entry.chantier)?.chapters ?? [])
-        .filter((c) => c.slug !== chapitre.slug)
         .map((c) => [c.title.replace(/\$([^$]+)\$/g, '$1'), tableRenvoisDe(c, ordrePoints)] as const)
         .filter(([, t]) => !tableIdentite(t)),
     )
