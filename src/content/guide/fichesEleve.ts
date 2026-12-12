@@ -191,7 +191,6 @@ export const FICHES_ELEVE: Fiche[] = [
           { n: 2, repere: 'onglets' },
           { n: 3, repere: 'retravailler' },
           { n: 4, repere: 'etapes' },
-          { n: 5, repere: 'plan' },
         ],
       },
     ],

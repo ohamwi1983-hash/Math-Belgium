@@ -547,6 +547,31 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "el-progression": {
+  "fichier": "el-progression.webp",
+  "largeur": 780,
+  "hauteur": 1920,
+  "reperes": {
+   "onglets": {
+    "x": 0,
+    "y": 31.6,
+    "l": 100,
+    "h": 6.5
+   },
+   "retravailler": {
+    "x": 4.1,
+    "y": 39.5,
+    "l": 91.8,
+    "h": 27.5
+   },
+   "etapes": {
+    "x": 8.5,
+    "y": 78.2,
+    "l": 83.1,
+    "h": 13.6
+   }
+  }
+ },
  "el-reviser": {
   "fichier": "el-reviser.webp",
   "largeur": 780,

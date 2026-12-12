@@ -1090,7 +1090,9 @@ const SCENES = [
     id: 'el-progression',
     qui: 'eleve',
     mobile: true,
-    pleinePage: true,
+    // Fenêtre plus haute plutôt que « pleine page » : la capture pleine page redimensionne la fenêtre, ce qui remet la
+    // rangée des chapitres au début (l'onglet choisi sortirait de l'image).
+    cadre: [0, 0, 390, 960],
     url: '/',
     // Progression d'exemple (4e « Statistique descriptive ») : deux points compris, gen30 réussi, gen31 raté deux fois.
     preparer: async (p, base) => {
@@ -1111,11 +1113,18 @@ const SCENES = [
           )
         } catch {}
       })
+      await p.setViewportSize({ width: 390, height: 960 })
       await p.goto(base + '/suivi?niveau=4e&chapitre=statistique-descriptive', { waitUntil: 'networkidle' }).catch(() => {})
       await p.waitForSelector('.suivi-page', { timeout: 60000 })
+      // La barre du bas (fixe) se poserait au milieu d'une capture pleine page ; l'onglet choisi est amené en vue.
+      await p.addStyleTag({ content: '.ge-barre { display: none !important }' })
+      await p.evaluate(() => {
+        document.querySelector('.suivi-onglet[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+        window.scrollTo(0, 0)
+      })
       await pause(p, 1200)
     },
-    reperes: { onglets: '.suivi-onglets', retravailler: '.suivi-retravailler', etapes: '.suivi-etapes', plan: '.suivi-plan-lien' },
+    reperes: { onglets: '.suivi-onglets', retravailler: '.suivi-retravailler', etapes: '.suivi-etapes > li >> nth=0' },
   },
   {
     id: 'el-classe',
