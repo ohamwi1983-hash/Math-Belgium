@@ -225,7 +225,10 @@ export function BarreOutils({
   boutonCopier,
   pagesEcrites,
   tache,
+  boutonAide,
 }: {
+  /** Bouton « ? » (planche « Raccourcis et outils », 12/12/2026) : absent sur l'écran de la classe en deux écrans. */
+  boutonAide?: ReactNode
   /** Traceur réduit (maquette B du 11/12/2026) : son bouton, comme une application réduite dans la barre des tâches. */
   tache?: ReactNode
   /** Outil « Copier » (P4), à gauche du stylo. */
@@ -321,6 +324,7 @@ export function BarreOutils({
       <Bouton label={outils.pleinEcran ? 'Quitter le plein écran' : 'Plein écran'} picto={outils.pleinEcran ? 'quitter-plein-ecran' : 'plein-ecran'} onClick={basculerPleinEcran} raccourci="F" />
       {outilsO}
       {tache}
+      {boutonAide}
       <span className="projection-separateur" aria-hidden="true" />
       <Bouton label="Précédent" picto="precedent" onClick={precedent} raccourci="←" />
       <span className="projection-compteur" aria-live="polite">

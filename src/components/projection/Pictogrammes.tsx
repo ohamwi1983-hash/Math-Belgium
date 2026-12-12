@@ -20,6 +20,8 @@ export type NomPictogramme =
   | 'compas'
   | 'calculatrice'
   | 'annuler'
+  | 'retablir'
+  | 'aide'
   | 'surligneur'
   | 'epingle'
   | 'masquer'
@@ -161,6 +163,23 @@ function trace(nom: NomPictogramme) {
         <>
           <path d="M9 14L4 9l5-5" />
           <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+        </>
+      )
+    case 'retablir':
+      // Miroir d'« Annuler ».
+      return (
+        <>
+          <path d="M15 14l5-5-5-5" />
+          <path d="M20 9H10a6 6 0 0 0 0 12h3" />
+        </>
+      )
+    case 'aide':
+      // Point d'interrogation dans un cercle (planche « Raccourcis et outils »).
+      return (
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.8" />
+          <path d="M12 17h.01" />
         </>
       )
     case 'surligneur':

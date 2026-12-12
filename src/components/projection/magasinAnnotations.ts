@@ -14,6 +14,12 @@ const copier = (el: ElementAnnotation): ElementAnnotation => (el.genre === undef
 /** Élément rendu en React (étiquette, gabarit, morceau, point…) : son remplacement demande un re-rendu, pas seulement le canvas. */
 const enStructure = (el: ElementAnnotation) => el.genre !== undefined && el.genre !== 'trait' && el.genre !== 'arc'
 
+/** Un pas défait par « Annuler », gardé pour « Rétablir » (12/12/2026) : ce qu'il faut refaire pour revenir au même état.
+ * `ajouter` : l'annulation a retiré le dernier élément (on le remet en fin de liste) ; `retirer` : elle a remis un élément
+ * retiré au × (on le retire de nouveau, annulable comme avant) ; `modifs` : elle a remis l'état d'avant d'éléments modifiés
+ * (on remet leur état d'après, et l'état d'avant redevient annulable). */
+type PasRefaire = { sorte: 'ajouter'; el: ElementAnnotation } | { sorte: 'retirer'; el: ElementAnnotation } | { sorte: 'modifs'; apres: ElementAnnotation[]; avants: ElementAnnotation[] }
+
 /**
  * Annotations de TOUTES les pages (diapos et pages de l'écran blanc), par clé stable de page, pour la page
  * de projection : le tableau (`Annotations`) les dessine, le traceur liste les courbes, l'export et la
@@ -32,6 +38,11 @@ export class MagasinAnnotations {
   /** Modifications annulables d'un élément posé (gabarit rempli / déplacé / agrandi, morceau collé…) : « Annuler » remet
    * l'état d'avant (`noterModif`), dans l'ordre inverse, mêlées aux retraits (`n` : ordre des actions). */
   modifs = new Map<string, { avant: ElementAnnotation; longueur: number; n: number }[]>()
+  /** Pile « Rétablir » par page (Ctrl+Y, Ctrl+Maj+Z, bouton « Rétablir ») : remplie par `annuler`, vidée par toute nouvelle
+   * action sur la page (ici ou reçue de l'autre fenêtre) — comme dans un traitement de texte. Locale à la fenêtre. */
+  refaits = new Map<string, PasRefaire[]>()
+  /** Vrai pendant qu'« Annuler » / « Rétablir » rejouent des actions : elles ne vident pas la pile « Rétablir ». */
+  private rejeu = false
   private compteur = 0
   private abonnes = new Set<Abonne>()
   private version = 0
@@ -78,6 +89,15 @@ export class MagasinAnnotations {
     return l
   }
 
+  /** Nouvelle action sur la page (pas un rejeu d'« Annuler » / « Rétablir ») : plus rien à rétablir. */
+  private nouvelleAction(page: string) {
+    if (!this.rejeu) this.refaits.delete(page)
+  }
+  /** Quelque chose à rétablir sur cette page ? */
+  peutRetablir(page: string): boolean {
+    return (this.refaits.get(page)?.length ?? 0) > 0
+  }
+
   courbes(page: string): Courbe[] {
     return (this.pages.get(page) ?? []).filter((e): e is Courbe => e.genre === 'courbe')
   }
@@ -102,6 +122,7 @@ export class MagasinAnnotations {
   // ---------- actions locales (appliquées puis diffusées) ----------
 
   ajouter(page: string, el: ElementAnnotation) {
+    this.nouvelleAction(page)
     this.liste(page).push(el)
     this.envoyer?.({ type: 'element', de: this.id, page, element: el })
     this.avis(page, true)
@@ -109,6 +130,8 @@ export class MagasinAnnotations {
   remplacer(page: string, el: ElementAnnotation) {
     const l = this.liste(page)
     const i = l.findIndex((x) => x.id === el.id)
+    // Remplacement à l'identique (rendu qui réécrit la même chose) : ce n'est pas une nouvelle action, « Rétablir » reste.
+    if (!this.rejeu && this.refaits.has(page) && (i < 0 || JSON.stringify(l[i]) !== JSON.stringify(el))) this.refaits.delete(page)
     if (i >= 0) l[i] = el
     else l.push(el)
     this.envoyer?.({ type: 'element', de: this.id, page, element: el })
@@ -118,12 +141,14 @@ export class MagasinAnnotations {
     const l = this.liste(page)
     const i = l.findIndex((x) => x.id === id)
     if (i < 0) return
+    this.nouvelleAction(page)
     l.splice(i, 1)
     this.envoyer?.({ type: 'retirer', de: this.id, page, id })
     this.avis(page, true)
   }
   /** Trait libre commencé (les points suivent un à un). */
   commencerTrait(page: string, trait: Trait) {
+    this.nouvelleAction(page)
     this.liste(page).push(trait)
     this.envoyer?.({ type: 'trait', de: this.id, page, trait })
     this.avis(page, false)
@@ -134,6 +159,7 @@ export class MagasinAnnotations {
     this.avis(page, false)
   }
   effacer(page: string) {
+    this.refaits.delete(page)
     this.retraits.delete(page)
     this.modifs.delete(page)
     this.ecrans.delete(page)
@@ -155,6 +181,7 @@ export class MagasinAnnotations {
   }
   /** Un élément posé vient d'être modifié (remplacé) : « Annuler » le remettra comme `avant`. */
   noterModif(page: string, avant: ElementAnnotation) {
+    this.nouvelleAction(page)
     const pile = this.modifs.get(page) ?? []
     pile.push({ avant: copier(avant), longueur: this.liste(page).length, n: ++this.compteur })
     this.modifs.set(page, pile)
@@ -162,6 +189,7 @@ export class MagasinAnnotations {
   /** Plusieurs éléments modifiés d'un seul geste (« Terme suivant » de toutes les suites) : UN « Annuler » les remet tous. */
   noterModifs(page: string, avants: ElementAnnotation[]) {
     if (!avants.length) return
+    this.nouvelleAction(page)
     const pile = this.modifs.get(page) ?? []
     const n = ++this.compteur
     const longueur = this.liste(page).length
@@ -169,29 +197,75 @@ export class MagasinAnnotations {
     this.modifs.set(page, pile)
   }
   annuler(page: string) {
-    const l = this.liste(page)
-    const pile = this.retraits.get(page)
-    const dernier = pile?.[pile.length - 1]
-    // Modification d'un élément posé plus récente que le dernier retrait, rien d'ajouté depuis : on la défait.
-    const modifs = this.modifs.get(page)
-    const modif = modifs?.[modifs.length - 1]
-    if (modif && l.length <= modif.longueur && (!dernier || (dernier.n ?? 0) < modif.n)) {
-      modifs!.pop()
-      // Geste groupé (`noterModifs`) : toutes ses modifications sont défaites ensemble.
-      const groupe = [modif]
-      while (modifs!.length && modifs![modifs!.length - 1].n === modif.n) groupe.push(modifs!.pop()!)
-      const presentes = groupe.filter((m) => l.some((x) => x.id === m.avant.id))
-      if (presentes.length) {
-        for (const m of presentes) this.remplacer(page, m.avant)
-        return
+    const pas = this.defaire(page)
+    if (!pas) return
+    const pile = this.refaits.get(page) ?? []
+    pile.push(pas)
+    this.refaits.set(page, pile)
+  }
+  /** Défait le dernier pas de la page (règles d'avant, inchangées) et dit comment le refaire. */
+  private defaire(page: string): PasRefaire | null {
+    this.rejeu = true
+    try {
+      const l = this.liste(page)
+      const pile = this.retraits.get(page)
+      const dernier = pile?.[pile.length - 1]
+      // Modification d'un élément posé plus récente que le dernier retrait, rien d'ajouté depuis : on la défait.
+      const modifs = this.modifs.get(page)
+      const modif = modifs?.[modifs.length - 1]
+      if (modif && l.length <= modif.longueur && (!dernier || (dernier.n ?? 0) < modif.n)) {
+        modifs!.pop()
+        // Geste groupé (`noterModifs`) : toutes ses modifications sont défaites ensemble.
+        const groupe = [modif]
+        while (modifs!.length && modifs![modifs!.length - 1].n === modif.n) groupe.push(modifs!.pop()!)
+        const presentes = groupe.filter((m) => l.some((x) => x.id === m.avant.id))
+        if (presentes.length) {
+          const apres = presentes.map((m) => copier(l.find((x) => x.id === m.avant.id)!))
+          for (const m of presentes) this.remplacer(page, m.avant)
+          return { sorte: 'modifs', apres, avants: presentes.map((m) => copier(m.avant)) }
+        }
       }
+      if (dernier && l.length <= dernier.longueur) {
+        pile!.pop()
+        this.ajouter(page, dernier.el)
+        return { sorte: 'retirer', el: dernier.el }
+      }
+      if (l.length) {
+        const el = l[l.length - 1]
+        this.retirer(page, el.id)
+        return { sorte: 'ajouter', el }
+      }
+      return null
+    } finally {
+      this.rejeu = false
     }
-    if (dernier && l.length <= dernier.longueur) {
-      pile!.pop()
-      this.ajouter(page, dernier.el)
-      return
+  }
+  /** « Rétablir » (Ctrl+Y, Ctrl+Maj+Z, bouton) : refait le dernier pas défait par « Annuler » sur cette page, s'il est encore
+   * possible (sinon la pile est oubliée) ; le pas refait redevient annulable. Diffusé comme toute action (deux écrans). */
+  retablir(page: string) {
+    const pile = this.refaits.get(page)
+    const pas = pile?.pop()
+    if (!pas) return
+    if (!pile!.length) this.refaits.delete(page)
+    const l = this.liste(page)
+    const present = (id: string) => l.some((x) => x.id === id)
+    this.rejeu = true
+    try {
+      if (pas.sorte === 'ajouter') {
+        if (present(pas.el.id)) return void this.refaits.delete(page)
+        this.ajouter(page, pas.el)
+      } else if (pas.sorte === 'retirer') {
+        if (!present(pas.el.id)) return void this.refaits.delete(page)
+        this.retirerEpingle(page, pas.el)
+      } else {
+        const ok = pas.apres.filter((a) => present(a.id))
+        if (!ok.length) return void this.refaits.delete(page)
+        this.noterModifs(page, pas.avants.filter((a) => ok.some((o) => o.id === a.id)))
+        for (const a of ok) this.remplacer(page, a)
+      }
+    } finally {
+      this.rejeu = false
     }
-    if (l.length) this.retirer(page, l[l.length - 1].id)
   }
   /** « Nouvelle séance » : tout part, ici et dans l'autre fenêtre. */
   toutEffacer() {
@@ -204,6 +278,7 @@ export class MagasinAnnotations {
     this.ecrans = new Map(Object.entries(ecrans ?? {}))
     this.retraits = new Map()
     this.modifs = new Map()
+    this.refaits = new Map()
     this.envoyer?.({ type: 'annotations', de: this.id, toutes: this.instantane(), ecrans: this.ecransGardes() })
     this.avis(null, true)
   }
@@ -222,9 +297,11 @@ export class MagasinAnnotations {
         if (m.ecrans !== undefined) this.ecrans = new Map(Object.entries(validerEcrans(m.ecrans)))
         this.retraits = new Map()
         this.modifs = new Map()
+        this.refaits = new Map()
         this.avis(null, true)
         return
       case 'trait':
+        this.refaits.delete(m.page)
         this.liste(m.page).push(copier(m.trait))
         this.avis(m.page, false)
         return
@@ -241,6 +318,7 @@ export class MagasinAnnotations {
         return
       }
       case 'effacer':
+        this.refaits.delete(m.page)
         this.liste(m.page).length = 0
         this.ecrans.delete(m.page)
         this.retraits.delete(m.page)
@@ -250,6 +328,8 @@ export class MagasinAnnotations {
       case 'element': {
         const l = this.liste(m.page)
         const i = l.findIndex((x) => x.id === m.element.id)
+        // Action de l'autre fenêtre : ce que CETTE fenêtre avait à rétablir sur la page ne vaut plus.
+        if (this.refaits.has(m.page) && (i < 0 || JSON.stringify(l[i]) !== JSON.stringify(m.element))) this.refaits.delete(m.page)
         if (i >= 0) l[i] = m.element
         else l.push(m.element)
         this.avis(m.page, enStructure(m.element) || i < 0)
@@ -258,7 +338,10 @@ export class MagasinAnnotations {
       case 'retirer': {
         const l = this.liste(m.page)
         const i = l.findIndex((x) => x.id === m.id)
-        if (i >= 0) l.splice(i, 1)
+        if (i >= 0) {
+          l.splice(i, 1)
+          this.refaits.delete(m.page)
+        }
         this.avis(m.page, true)
         return
       }

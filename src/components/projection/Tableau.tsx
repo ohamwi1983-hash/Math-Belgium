@@ -338,19 +338,26 @@ export function Annotations({
 
   useEffect(() => {
     const annuler = () => annotations.annuler(pageRef.current)
+    const retablir = () => annotations.retablir(pageRef.current)
     const effacer = () => annotations.effacer(pageRef.current)
+    // Ctrl/Cmd+Z annule ; Ctrl/Cmd+Y et Ctrl/Cmd+Maj+Z rétablissent (12/12/2026). Dans un champ : le champ garde la main.
     const surTouche = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'z') return
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return
+      const k = e.key.toLowerCase()
+      const action = k === 'z' ? (e.shiftKey ? retablir : annuler) : k === 'y' && !e.shiftKey ? retablir : null
+      if (!action) return
       const chemin = e.composedPath() as HTMLElement[]
       if (chemin.some((n) => n instanceof HTMLElement && n.matches?.('input, textarea, select, [contenteditable="true"]'))) return
       e.preventDefault()
-      annuler()
+      action()
     }
     window.addEventListener('projection:annuler', annuler)
+    window.addEventListener('projection:retablir', retablir)
     window.addEventListener('projection:effacer', effacer)
     window.addEventListener('keydown', surTouche)
     return () => {
       window.removeEventListener('projection:annuler', annuler)
+      window.removeEventListener('projection:retablir', retablir)
       window.removeEventListener('projection:effacer', effacer)
       window.removeEventListener('keydown', surTouche)
     }

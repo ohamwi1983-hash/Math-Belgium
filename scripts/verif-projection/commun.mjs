@@ -52,9 +52,12 @@ export async function serveur(build) {
 }
 
 /** Contexte connecté (faux client), viewport et thème au choix ; erreurs de la console relevées. */
-export async function contexte(browser, { largeur = 1280, hauteur = 720, sombre = false, toucher = false, dsf = 1 } = {}) {
+export async function contexte(browser, { largeur = 1280, hauteur = 720, sombre = false, toucher = false, dsf = 1, visite = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: largeur, height: hauteur }, colorScheme: sombre ? 'dark' : 'light', locale: 'fr-BE', timezoneId: 'Europe/Brussels', acceptDownloads: true, hasTouch: toucher, deviceScaleFactor: dsf })
   await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donnees())}; window.__MB_OPTIONS__ = {};`)
+  // Visite de la première projection (12/12/2026) : déjà vue, sauf demande (`visite: true`, verif-planche-aide.mjs) — sinon ses
+  // bulles se poseraient sur ce que les autres suites touchent.
+  if (!visite) await ctx.addInitScript(`try { localStorage.setItem('projection:visite', '1') } catch {}`)
   await ctx.addInitScript({ path: join(ICI, '..', 'verif-espace', 'faux-supabase.js') })
   const erreurs = []
   const suivre = (page) => {
