@@ -175,6 +175,38 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "ct-atelier": {
+  "fichier": "ct-atelier.webp",
+  "largeur": 1100,
+  "hauteur": 688,
+  "reperes": {
+   "atelier": {
+    "x": 3,
+    "y": 4,
+    "l": 94,
+    "h": 92
+   }
+  }
+ },
+ "ct-generateur": {
+  "fichier": "ct-generateur.webp",
+  "largeur": 1100,
+  "hauteur": 688,
+  "reperes": {
+   "exercice": {
+    "x": 0,
+    "y": 0,
+    "l": 100,
+    "h": 109.6
+   },
+   "aide": {
+    "x": 46.9,
+    "y": 95,
+    "l": 20,
+    "h": 7
+   }
+  }
+ },
  "diapo": {
   "fichier": "diapo.webp",
   "largeur": 1280,

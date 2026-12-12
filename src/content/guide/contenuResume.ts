@@ -1,0 +1,355 @@
+// Fichier ÉCRIT par scripts/guide/inventaire-contenu.mjs (lancé par `npm run build`) — ne pas le modifier à la main.
+// Chiffres du site et chapitres de chaque année, pour « Tout le contenu du site » (/guide/contenu).
+import type { ResumeContenu } from './contenuTypes'
+
+export const CONTENU: ResumeContenu = {
+ "chiffres": {
+  "annees": 4,
+  "chapitres": 31,
+  "points": 261,
+  "exercices": 504,
+  "quiz": 25,
+  "ateliers": 277,
+  "exemples": 991,
+  "demonstrations": 315,
+  "cartes": 977,
+  "mots": 1737,
+  "figures": 576
+ },
+ "annees": [
+  {
+   "slug": "4e",
+   "label": "4e",
+   "chapitres": [
+    {
+     "slug": "fonction-second-degre",
+     "titre": "La fonction du second degré",
+     "points": 4,
+     "exercices": 11,
+     "ateliers": 8,
+     "exemples": 15,
+     "cartes": 13,
+     "mots": 51
+    },
+    {
+     "slug": "equations-inequations-second-degre",
+     "titre": "Équations et inéquations du second degré",
+     "points": 8,
+     "exercices": 18,
+     "ateliers": 12,
+     "exemples": 30,
+     "cartes": 24,
+     "mots": 50
+    },
+    {
+     "slug": "caracteristiques-fonctions-reference",
+     "titre": "Caractéristiques d'une fonction et fonctions de référence",
+     "points": 4,
+     "exercices": 10,
+     "ateliers": 7,
+     "exemples": 14,
+     "cartes": 14,
+     "mots": 54
+    },
+    {
+     "slug": "statistique-descriptive",
+     "titre": "Statistique descriptive à une variable",
+     "points": 9,
+     "exercices": 15,
+     "ateliers": 8,
+     "exemples": 16,
+     "cartes": 32,
+     "mots": 42
+    },
+    {
+     "slug": "cercle-trigonometrique-triangles",
+     "titre": "Cercle trigonométrique & triangles quelconques",
+     "points": 8,
+     "exercices": 18,
+     "ateliers": 10,
+     "exemples": 33,
+     "cartes": 28,
+     "mots": 48
+    },
+    {
+     "slug": "calcul-vectoriel",
+     "titre": "Calcul vectoriel",
+     "points": 18,
+     "exercices": 23,
+     "ateliers": 15,
+     "exemples": 28,
+     "cartes": 61,
+     "mots": 56
+    },
+    {
+     "slug": "geometrie-analytique-plane",
+     "titre": "Géométrie analytique plane",
+     "points": 11,
+     "exercices": 24,
+     "ateliers": 12,
+     "exemples": 31,
+     "cartes": 40,
+     "mots": 50
+    },
+    {
+     "slug": "geometrie-dans-espace",
+     "titre": "Géométrie dans l'espace",
+     "points": 13,
+     "exercices": 15,
+     "ateliers": 11,
+     "exemples": 14,
+     "cartes": 44,
+     "mots": 46
+    }
+   ]
+  },
+  {
+   "slug": "5e-4h",
+   "label": "5e (4h)",
+   "chapitres": [
+    {
+     "slug": "fonctions-composees",
+     "titre": "Fonctions : rappels et compléments",
+     "points": 5,
+     "exercices": 12,
+     "ateliers": 12,
+     "exemples": 15,
+     "cartes": 19,
+     "mots": 54
+    },
+    {
+     "slug": "trigonometrie",
+     "titre": "Trigonométrie",
+     "points": 8,
+     "exercices": 17,
+     "ateliers": 14,
+     "exemples": 24,
+     "cartes": 30,
+     "mots": 56
+    },
+    {
+     "slug": "suites",
+     "titre": "Suites",
+     "points": 6,
+     "exercices": 13,
+     "ateliers": 9,
+     "exemples": 22,
+     "cartes": 23,
+     "mots": 49
+    },
+    {
+     "slug": "limites-asymptotes",
+     "titre": "Limites et asymptotes",
+     "points": 5,
+     "exercices": 10,
+     "ateliers": 10,
+     "exemples": 28,
+     "cartes": 20,
+     "mots": 47
+    },
+    {
+     "slug": "derivees-applications",
+     "titre": "Dérivées et applications",
+     "points": 11,
+     "exercices": 20,
+     "ateliers": 15,
+     "exemples": 37,
+     "cartes": 42,
+     "mots": 56
+    },
+    {
+     "slug": "statistique-deux-variables",
+     "titre": "Statistique à deux variables",
+     "points": 6,
+     "exercices": 10,
+     "ateliers": 7,
+     "exemples": 16,
+     "cartes": 23,
+     "mots": 48
+    }
+   ]
+  },
+  {
+   "slug": "5e-6h",
+   "label": "5e (6h)",
+   "chapitres": [
+    {
+     "slug": "nombres-reels-suites",
+     "titre": "Nombres réels et suites",
+     "points": 14,
+     "exercices": 28,
+     "ateliers": 18,
+     "exemples": 80,
+     "cartes": 56,
+     "mots": 93
+    },
+    {
+     "slug": "fonctions-trigonometriques",
+     "titre": "Fonctions trigonométriques",
+     "points": 11,
+     "exercices": 22,
+     "ateliers": 16,
+     "exemples": 45,
+     "cartes": 42,
+     "mots": 93
+    },
+    {
+     "slug": "limites-et-asymptotes",
+     "titre": "Limites et asymptotes",
+     "points": 16,
+     "exercices": 24,
+     "ateliers": 21,
+     "exemples": 94,
+     "cartes": 64,
+     "mots": 96
+    },
+    {
+     "slug": "continuite",
+     "titre": "Continuité",
+     "points": 5,
+     "exercices": 7,
+     "ateliers": 3,
+     "exemples": 17,
+     "cartes": 20,
+     "mots": 40
+    },
+    {
+     "slug": "derivees-et-applications",
+     "titre": "Dérivées et applications",
+     "points": 16,
+     "exercices": 27,
+     "ateliers": 18,
+     "exemples": 78,
+     "cartes": 64,
+     "mots": 75
+    },
+    {
+     "slug": "statistique-a-deux-variables",
+     "titre": "Statistique à deux variables",
+     "points": 6,
+     "exercices": 10,
+     "ateliers": 7,
+     "exemples": 16,
+     "cartes": 23,
+     "mots": 49
+    },
+    {
+     "slug": "equations-inequations-trigonometriques",
+     "titre": "Équations et inéquations trigonométriques",
+     "points": 8,
+     "exercices": 7,
+     "ateliers": 7,
+     "exemples": 34,
+     "cartes": 31,
+     "mots": 42
+    }
+   ]
+  },
+  {
+   "slug": "6e-6h",
+   "label": "6e (6h)",
+   "chapitres": [
+    {
+     "slug": "fonctions-reciproques-cyclometriques",
+     "titre": "Fonctions réciproques & cyclométriques",
+     "points": 6,
+     "exercices": 14,
+     "ateliers": 11,
+     "exemples": 22,
+     "cartes": 24,
+     "mots": 53
+    },
+    {
+     "slug": "fonctions-exponentielles",
+     "titre": "Fonctions exponentielles",
+     "points": 7,
+     "exercices": 16,
+     "ateliers": 9,
+     "exemples": 23,
+     "cartes": 28,
+     "mots": 56
+    },
+    {
+     "slug": "fonctions-logarithmes",
+     "titre": "Fonctions logarithmes",
+     "points": 10,
+     "exercices": 19,
+     "ateliers": 10,
+     "exemples": 52,
+     "cartes": 40,
+     "mots": 57
+    },
+    {
+     "slug": "primitives-integrales",
+     "titre": "Intégrales et primitives",
+     "points": 7,
+     "exercices": 16,
+     "ateliers": 10,
+     "exemples": 43,
+     "cartes": 28,
+     "mots": 52
+    },
+    {
+     "slug": "nombres-complexes",
+     "titre": "Nombres complexes",
+     "points": 9,
+     "exercices": 17,
+     "ateliers": 10,
+     "exemples": 26,
+     "cartes": 36,
+     "mots": 53
+    },
+    {
+     "slug": "probabilites",
+     "titre": "Les probabilités",
+     "points": 4,
+     "exercices": 12,
+     "ateliers": 10,
+     "exemples": 22,
+     "cartes": 16,
+     "mots": 51
+    },
+    {
+     "slug": "analyse-combinatoire",
+     "titre": "Analyse combinatoire",
+     "points": 6,
+     "exercices": 17,
+     "ateliers": 9,
+     "exemples": 40,
+     "cartes": 21,
+     "mots": 54
+    },
+    {
+     "slug": "variables-aleatoires",
+     "titre": "Variables aléatoires et lois de probabilités",
+     "points": 8,
+     "exercices": 19,
+     "ateliers": 15,
+     "exemples": 30,
+     "cartes": 27,
+     "mots": 53
+    },
+    {
+     "slug": "lieux-geometriques",
+     "titre": "Lieux géométriques",
+     "points": 6,
+     "exercices": 14,
+     "ateliers": 14,
+     "exemples": 29,
+     "cartes": 21,
+     "mots": 59
+    },
+    {
+     "slug": "coniques",
+     "titre": "Les coniques",
+     "points": 6,
+     "exercices": 19,
+     "ateliers": 12,
+     "exemples": 17,
+     "cartes": 23,
+     "mots": 54
+    }
+   ]
+  }
+ ]
+}

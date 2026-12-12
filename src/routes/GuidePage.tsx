@@ -17,6 +17,8 @@ import type { Domaine, Fiche, NomIconeGuide, Possibilite, PublicGuide, TonGuide 
 import { IconeGuide } from '../components/guide/IconesGuide'
 import { CaptureFicheVue, VignetteGuide } from '../components/guide/CaptureGuide'
 import { RechercheGuide } from '../components/guide/RechercheGuide'
+import { ContenuPages } from '../components/guide/ContenuPages'
+import { CONTENU, LIEN_CONTENU } from '../content/guide'
 import { nb, TexteGuide, texteBrutGuide } from '../components/guide/TexteGuide'
 import '../components/guide/guide.css'
 
@@ -191,6 +193,16 @@ function Accueil() {
           </span>
           <span className="gd-carte-meta">Le catalogue ›</span>
         </Link>
+        <Link to={LIEN_CONTENU} className="gd-carte gd-carte-tout">
+          <span className="gd-ico t-sky">
+            <IconeGuide nom="liste" />
+          </span>
+          <span className="gd-carte-titre">Tout le contenu</span>
+          <span className="gd-carte-texte">
+            {CONTENU.chiffres.chapitres} chapitres, {CONTENU.chiffres.exercices} exercices, {CONTENU.chiffres.ateliers} ateliers.
+          </span>
+          <span className="gd-carte-meta">La liste par chapitre ›</span>
+        </Link>
       </div>
     </Page>
   )
@@ -277,6 +289,15 @@ function Catalogue({ pub }: { pub: PublicGuide }) {
             </span>
           </a>
         ))}
+        <Link className="gc-tuile autre" to={LIEN_CONTENU}>
+          <span className="gd-ico t-sky">
+            <IconeGuide nom="liste" />
+          </span>
+          <b>Tout le contenu du site</b>
+          <span className="n">
+            {CONTENU.chiffres.chapitres} chapitres · {CONTENU.chiffres.exercices} exercices
+          </span>
+        </Link>
         {!eleve && (
           <>
             <Link className="gc-tuile autre" to="/guide/eleve">
@@ -641,6 +662,7 @@ export function GuidePage() {
   const { pathname } = useLocation()
   const morceaux = pathname.replace(/\/+$/, '').split('/').filter(Boolean)
   if (morceaux.length === 1) return <Accueil />
+  if (morceaux[1] === 'contenu') return <ContenuPages morceaux={morceaux} introuvable={<Introuvable />} />
   const pub = morceaux[1]
   if (pub !== 'eleve' && pub !== 'professeur') return <Introuvable />
   if (morceaux.length === 2) return <Catalogue key={pub} pub={pub} />

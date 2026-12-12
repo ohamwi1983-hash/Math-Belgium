@@ -1,10 +1,15 @@
 import { DOMAINES_ELEVE, DOMAINES_PROFESSEUR } from './catalogue'
 import { FICHES_ELEVE } from './fichesEleve'
 import { FICHES_PROFESSEUR } from './fichesProfesseur'
+import { CONTENU } from './contenuResume'
 import type { Depliage, Domaine, Fiche, PublicGuide } from './types'
 
 export { DOMAINES_ELEVE, DOMAINES_PROFESSEUR, FICHES_ELEVE, FICHES_PROFESSEUR }
 export { CAPTURES } from './captures'
+/** « Tout le contenu du site » (12/12/2026) : inventaire léger écrit par `scripts/guide/inventaire-contenu.mjs`. */
+export { CONTENU }
+export const LIEN_CONTENU = '/guide/contenu'
+export const lienContenuChapitre = (niveau: string, slug: string) => `${LIEN_CONTENU}/${niveau}/${slug}`
 
 /**
  * Domaines « en images » (`/guide/<public>/domaine/<id>`) : un fichier par domaine dans `./deplies/` (`export default`),
@@ -32,6 +37,8 @@ export function routesGuide(): string[] {
     '/guide/eleve',
     '/guide/professeur',
     ...DEPLIES.map(lienDepliage),
+    LIEN_CONTENU,
+    ...CONTENU.annees.flatMap((a) => a.chapitres.map((c) => lienContenuChapitre(a.slug, c.slug))),
     ...FICHES_PROFESSEUR.map(lienFiche),
     ...FICHES_ELEVE.map(lienFiche),
   ]

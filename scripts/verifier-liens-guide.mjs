@@ -23,6 +23,7 @@ try {
   const ancres = {
     '/guide/professeur': new Set([...g.DOMAINES_PROFESSEUR.map((d) => d.id), 'fiches', ...g.DOMAINES_PROFESSEUR.flatMap((d) => d.possibilites.map((_, i) => g.ancrePossibilite(d, i)))]),
     '/guide/eleve': new Set([...g.DOMAINES_ELEVE.map((d) => d.id), ...g.DOMAINES_ELEVE.flatMap((d) => d.possibilites.map((_, i) => g.ancrePossibilite(d, i)))]),
+    [g.LIEN_CONTENU]: new Set(g.CONTENU.annees.map((a) => a.slug)),
   }
   const controlerLien = (lien, ou) => {
     const [chemin, ancre] = lien.split('#')
@@ -105,6 +106,40 @@ try {
     if (rangs.size !== d.possibilites.length) erreur(`${nom} : ${rangs.size} cartes pour ${d.possibilites.length} possibilités (une carte par possibilité)`)
     if (!dep.intro || !dep.intro.trim()) erreur(`${nom} : intro vide`)
     if (dep.ficheParDefaut && !slugs[dep.public].has(dep.ficheParDefaut)) erreur(`${nom} : fiche par défaut inconnue « ${dep.ficheParDefaut} »`)
+  }
+
+  // 5. « Tout le contenu du site » (inventaire écrit par scripts/guide/inventaire-contenu.mjs) : chaque chapitre et chaque
+  //    `#section` existent, chaque générateur cité existe (registre) et son lien est celui de la carte « S'entraîner ».
+  {
+    const { LEVELS } = await vite.ssrLoadModule('/src/content/chaptersIndex.ts')
+    const { ENTRAINEMENT_REGISTRY } = await vite.ssrLoadModule('/src/entrainement/registry.ts')
+    const { generatorLink } = await vite.ssrLoadModule('/src/lib/generatorLink.ts')
+    const { DETAIL_CONTENU } = await vite.ssrLoadModule('/src/content/guide/contenuDetail.ts')
+    const cles = new Set()
+    for (const a of g.CONTENU.annees) {
+      for (const r of a.chapitres) {
+        const cle = `${a.slug}/${r.slug}`
+        cles.add(cle)
+        const ch = LEVELS.find((l) => l.slug === a.slug)?.chapters.find((c) => c.slug === r.slug)
+        const d = DETAIL_CONTENU[cle]
+        if (!ch || !d) {
+          erreur(`contenu ${cle} : chapitre inconnu ou sans liste (node scripts/guide/inventaire-contenu.mjs)`)
+          continue
+        }
+        if (d.points.length !== ch.sections.length) erreur(`contenu ${cle} : ${d.points.length} points pour ${ch.sections.length} sections (inventaire périmé)`)
+        const exercice = (x, ou) => {
+          const e = ENTRAINEMENT_REGISTRY[x.code]
+          if (!e && !x.externe) erreur(`contenu ${cle}, ${ou} : générateur inconnu « ${x.code} »`)
+          if (x.href !== generatorLink(e?.chantier ?? a.slug, x.code)) erreur(`contenu ${cle}, ${ou} : lien « Essayer » de ${x.code} différent de la carte « S'entraîner »`)
+        }
+        for (const p of d.points) {
+          if (!ch.sections.some((s) => s.id === p.id)) erreur(`contenu ${cle} : point « #${p.id} » inconnu`)
+          for (const x of p.exercices) exercice(x, `point ${p.n}`)
+        }
+        for (const x of d.quiz) exercice(x, 'quiz')
+      }
+    }
+    for (const l of LEVELS) for (const c of l.chapters) if (!cles.has(`${l.slug}/${c.slug}`)) erreur(`contenu : chapitre ${l.slug}/${c.slug} absent de l'inventaire (inventaire périmé)`)
   }
 
   if (erreurs === 0) console.log(`Guide : ${routes.size} adresses, ${cites} liens dans src/, ${g.FICHES_PROFESSEUR.length + g.FICHES_ELEVE.length} fiches et ${Object.keys(g.CAPTURES).length} captures vérifiés.`)

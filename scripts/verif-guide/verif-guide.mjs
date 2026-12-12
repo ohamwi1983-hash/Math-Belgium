@@ -174,10 +174,10 @@ try {
     await page.reload({ waitUntil: 'networkidle' })
     await page.waitForTimeout(400)
     verifier((await page.locator('.gd-section-tete h2').textContent()).includes('professeur'), 'après rechargement : « Pour vous, professeur »')
-    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_PROFESSEUR.length + 1, 'accueil professeur : 22 fiches + le catalogue')
+    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_PROFESSEUR.length + 2, 'accueil professeur : 22 fiches + le catalogue + « Tout le contenu »')
     await page.getByRole('button', { name: /Je suis élève|Élève/ }).click()
     await page.waitForTimeout(200)
-    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_ELEVE.length + 1, 'accueil élève : fiches + le catalogue')
+    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_ELEVE.length + 2, 'accueil élève : fiches + le catalogue + « Tout le contenu »')
 
     // Domaine déplié : filtre par onglet.
     await ouvrir(page, '/guide/professeur/domaine/traceur-2d')

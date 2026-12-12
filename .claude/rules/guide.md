@@ -34,6 +34,11 @@ correction, `/admin`).
 - Pages publiques, PRÉ-RENDUES (`scripts/routes.mjs` lit `routesGuide()`), dans le sitemap, `lazy` (`App.tsx`, un seul
   morceau `routes/GuidePage.tsx`).
 
+- `/guide/contenu` et `/guide/contenu/<niveau>/<chapitre>` (12/12/2026, « Tout le contenu du site », choix du professeur
+  « Liste par chapitre ») : chiffres du site puis chaque chapitre de chaque année ; page d'un chapitre = par point, ses
+  exercices (titre, code, compétences, « Essayer » = lien de la carte « S'entraîner ») et ses ateliers (« Essayer » →
+  `#section`), quiz de fin, liens chapitre / feuille / projection. Ton neutre. Voir « Tout le contenu du site » plus bas.
+
 ## Contenu en données (comme les chapitres : un gabarit, des données)
 
 - `src/content/guide/types.ts` (schéma), `catalogue.ts` (`DOMAINES_PROFESSEUR` : 10 domaines, `DOMAINES_ELEVE` : 7
@@ -75,3 +80,23 @@ correction, `/admin`).
 Toute nouvelle fonction VISIBLE met à jour le catalogue (une carte dans le bon domaine, `nouveau: true` quelques semaines) et,
 si utile, sa fiche ; une fonction qui change d'écran fait refaire sa capture (`capturer.mjs <scène>`). Retirer `nouveau`
 quand la fonction n'est plus récente. Un renommage de bouton dans le code = le libellé de la fiche à suivre.
+
+## Tout le contenu du site (`/guide/contenu`, 12/12/2026, chantier vitrine V4)
+
+- **Inventaire LÉGER généré** (jamais les données complètes des chapitres dans le JS du guide) :
+  `scripts/guide/inventaire-contenu.mjs` lit `chaptersIndex.ts` (`vite.ssrLoadModule`) et ÉCRIT `src/content/guide/
+  contenuResume.ts` (chiffres + chapitres de chaque année, petit : lu par `index.ts` → `routesGuide()`, carte de l'accueil,
+  lien des catalogues) et `contenuDetail.ts` (par chapitre : points, exercices, ateliers, quiz ; chargé à la demande par la
+  page d'un chapitre seulement). Types : `contenuTypes.ts`. **À jour tout seul** : `npm run build` le lance en PREMIER
+  (avant `tsc -b`), il ne réécrit un fichier que s'il change ; `--verifier` échoue si un fichier est périmé. Ne jamais les
+  éditer à la main.
+- Comptes (seulement ce qui se compte sûrement) : exercices = générateurs DIFFÉRENTS cités (cartes « S'entraîner » +
+  quiz de fin) ; ateliers = widgets différents (`tag`) ; exemples = `exemple` + `exempleLibre` hors démonstrations
+  (`passagesPoint.ts::estDemonstration`) ; points = sections ; cartes « Teste-toi », mots du cours (lexiques), figures.
+  Nom d'un atelier = celui de la carte « Manipuler » (`titreAtelier` : sans « Manipule toi-même — »).
+- Rendu : `components/guide/ContenuPages.tsx` + `contenu.css` (classes `ct-*`), aiguillé par UNE ligne de
+  `GuidePage.tsx` ; carte « Tout le contenu » sur `/guide`, tuile « Tout le contenu du site » dans le sommaire des deux
+  catalogues. Deux images (scènes `scripts/guide/scenes/ct-contenu.mjs` : `ct-generateur`, `ct-atelier`).
+- Contrôle au build (`verifier-liens-guide.mjs`, § 5) : chaque chapitre / `#section` existe, chaque générateur cité est au
+  registre et son lien « Essayer » = celui de la carte. Playwright : `scripts/verif-guide/verif-contenu.mjs --dist <dist>`
+  (`PORT_VERIF`, défaut 5651).
