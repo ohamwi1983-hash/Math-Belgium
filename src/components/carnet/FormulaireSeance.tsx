@@ -654,6 +654,7 @@ export function FormulaireSeance({
                       />
                       <span className="carnet-case-texte">
                         {section.numero}. <RichText text={section.titre} />
+                        {section.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                       </span>
                       {etat && <span className="carnet-vu-le">{etat}</span>}
                     </label>

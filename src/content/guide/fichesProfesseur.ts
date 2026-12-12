@@ -724,6 +724,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       '**Réglages › Mon ordre des chapitres**, puis l’onglet de l’année.',
       '**Monter** / **Descendre** chaque chapitre (ou glissez-le à la souris) : les numéros changent en direct.',
       '**Revenir à l’ordre du site** annule pour cette année ; « Ne pas numéroter mes documents » imprime le titre seul.',
+      '**Ordre des points**, sous un chapitre : rangez ses points de la même façon et **Masquer** ceux que vous ne voyez pas en classe (la projection et la page du chapitre suivent ; chaque point garde son numéro).',
       '**Enregistrer**.',
     ],
     captures: [
@@ -742,7 +743,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       { lien: P + 'page-classe', libelle: 'Publier la page de classe', icone: 'qr', ton: 'good' },
       { lien: P + 'imprimer-chapitre', libelle: 'Imprimer un chapitre', icone: 'imprimante', ton: 'tip' },
     ],
-    motsCles: 'ordre chapitres numéros progression réglages',
+    motsCles: 'ordre chapitres points masquer numéros progression réglages projection',
   },
   {
     slug: 'en-tete-copies',

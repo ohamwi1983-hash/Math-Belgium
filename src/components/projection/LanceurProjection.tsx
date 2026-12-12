@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import type { ChapterContent } from '../../content/types'
 import type { Aller } from '../chapter/CarteChapitre'
 import { lireParcours, titreCourt } from '../../lib/parcoursChapitre'
+import { masquesEffectifs, reglagePointsDe, sectionsDansMonOrdre, useEtatOrdrePoints } from '../../lib/ordrePoints'
 import type { ChoixProjection, Inclusion } from '../../lib/projection/diapos'
 import { INCLUSIONS, INCLUSIONS_DEFAUT, construireDiapos, diaposEtape, enregistrerChoix, lireChoix, urlProjection } from '../../lib/projection/diapos'
 import { ouvrirFenetreDiapos } from '../../lib/projection/fenetre'
@@ -58,6 +59,23 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     const demandee = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('etape')
     return demandee && chapter.sections.some((s) => s.id === demandee) ? { ...memorise, etapes: [demandee] } : memorise
   })
+  // « Mon ordre des points » (0023, 12/12/2026) : points dans l'ordre du professeur (numéros du site gardés), points
+  // masqués retirés de la liste et des diapos — « Montrer les points masqués » permet quand même de les cocher. Le choix
+  // mémorisé garde ses ids (un point masqué coché reste dans le choix, sans être projeté tant que la liste est cachée).
+  const ordrePoints = useEtatOrdrePoints().ordre
+  const reglage = reglagePointsDe(ordrePoints, chapter)
+  const ordonnees = useMemo(() => sectionsDansMonOrdre(chapter, reglage, { avecMasques: true }), [chapter, reglage])
+  const masques = useMemo(() => masquesEffectifs(chapter.sections, reglage), [chapter, reglage])
+  const [montrerMasques, setMontrerMasques] = useState(false)
+  const visibles = useMemo(() => (montrerMasques ? ordonnees : ordonnees.filter((s) => !masques.has(s.id))), [ordonnees, masques, montrerMasques])
+  // `?etape=<id>` d'un point masqué : la liste des points masqués est montrée d'office.
+  useEffect(() => {
+    const demandee = new URLSearchParams(window.location.search).get('etape')
+    if (demandee && masques.has(demandee)) setMontrerMasques(true)
+  }, [masques])
+  // Étapes réellement projetées : dans l'ordre du professeur, sans les points masqués tant que leur liste est cachée.
+  const etapesProjetees = useMemo(() => ordonnees.filter((s) => choix.etapes.includes(s.id) && (montrerMasques || !masques.has(s.id))).map((s) => s.id), [ordonnees, choix.etapes, montrerMasques, masques])
+  const choixProjete = useMemo(() => ({ ...choix, etapes: etapesProjetees }), [choix, etapesProjetees])
   const [export_, setExport] = useState<{ etat: 'pret' | 'encours' | 'erreur' | 'fait'; texte?: string }>({ etat: 'pret' })
   // Annotations gardées de la dernière projection de ce chapitre (navigateur seulement).
   const [gardees, setGardees] = useState<DonneesAnnotations | null>(null)
@@ -78,7 +96,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
   }, [chapter, cible, synchro])
   const conflit = synchro?.conflit(cible.cle) ?? null
   // Annotations des étapes choisies (l'export ne prend que celles-là) ; les autres restent gardées.
-  const resume = useMemo(() => (gardees ? resumeDansSelection(gardees, construireDiapos(chapter, choix).map((d) => d.cle)) : null), [gardees, chapter, choix])
+  const resume = useMemo(() => (gardees ? resumeDansSelection(gardees, construireDiapos(chapter, choixProjete).map((d) => d.cle)) : null), [gardees, chapter, choixProjete])
   const resumeTotal = gardees ? resumeAnnotations(gardees) : null
   const titre = useRef<HTMLHeadingElement>(null)
 
@@ -90,15 +108,20 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
   }, [])
 
   const compte = useMemo(() => Object.fromEntries(chapter.sections.map((s) => [s.id, diaposEtape(s, choix.inclure).length])), [chapter, choix.inclure])
-  const total = choix.etapes.reduce((n, id) => n + (compte[id] ?? 0), 0)
-  const toutes = choix.etapes.length === chapter.sections.length
+  const total = etapesProjetees.reduce((n, id) => n + (compte[id] ?? 0), 0)
+  const toutes = visibles.length > 0 && visibles.every((s) => choix.etapes.includes(s.id))
 
   const basculerEtape = (id: string) =>
-    setChoix((c) => ({ ...c, etapes: c.etapes.includes(id) ? c.etapes.filter((e) => e !== id) : chapter.sections.filter((s) => s.id === id || c.etapes.includes(s.id)).map((s) => s.id) }))
+    setChoix((c) => ({ ...c, etapes: c.etapes.includes(id) ? c.etapes.filter((e) => e !== id) : ordonnees.filter((s) => s.id === id || c.etapes.includes(s.id)).map((s) => s.id) }))
+  const basculerTous = () =>
+    setChoix((c) => {
+      const ids = new Set(visibles.map((s) => s.id))
+      return { ...c, etapes: toutes ? c.etapes.filter((e) => !ids.has(e)) : ordonnees.filter((s) => ids.has(s.id) || c.etapes.includes(s.id)).map((s) => s.id) }
+    })
   const basculerInclusion = (i: Inclusion) => setChoix((c) => ({ ...c, inclure: c.inclure.includes(i) ? c.inclure.filter((x) => x !== i) : [...c.inclure, i] }))
 
   function lancer() {
-    if (choix.etapes.length === 0) return
+    if (etapesProjetees.length === 0) return
     enregistrerChoix(chapter, choix)
     if (cl.classes.length) memoriserClasse(chapter, cl.classe)
     const extra = cl.classe ? { classe: cl.classe } : undefined
@@ -110,26 +133,26 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     }
     if (choix.ecran === 'deux') {
       // `window.open` DANS le clic (sinon bloquée). Refusée : repli sur un écran, avec message.
-      const f = ouvrirFenetreDiapos(urlProjection(chapter, choix, 'diapos', extra))
+      const f = ouvrirFenetreDiapos(urlProjection(chapter, choixProjete, 'diapos', extra))
       if (!f) {
         pleinEcran()
-        navigate(urlProjection(chapter, choix, 'seul', { repli: '1', ...extra }))
+        navigate(urlProjection(chapter, choixProjete, 'seul', { repli: '1', ...extra }))
         return
       }
-      navigate(urlProjection(chapter, choix, 'prof', extra))
+      navigate(urlProjection(chapter, choixProjete, 'prof', extra))
       return
     }
     pleinEcran()
-    navigate(urlProjection(chapter, choix, 'seul', extra))
+    navigate(urlProjection(chapter, choixProjete, 'seul', extra))
   }
 
   async function telecharger(format: 'pptx' | 'pdf') {
-    if (choix.etapes.length === 0 || export_.etat === 'encours') return
+    if (etapesProjetees.length === 0 || export_.etat === 'encours') return
     const nom = format === 'pptx' ? 'PowerPoint' : 'PDF'
     setExport({ etat: 'encours', texte: 'Préparation des diapos…' })
     try {
       const { telechargerProjection } = await import('../../lib/projection/exportPptx')
-      await telechargerProjection(chapter, choix, {
+      await telechargerProjection(chapter, choixProjete, {
         format,
         annotations: avecAnnotations ? gardees : null,
         progression: (fait, n) => setExport({ etat: 'encours', texte: `Diapo ${fait} sur ${n}…` }),
@@ -156,28 +179,37 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       <fieldset className="lanceur-groupe">
         <legend className="lanceur-legende">
           Points à projeter
-          <button type="button" className="lanceur-lien" onClick={() => setChoix((c) => ({ ...c, etapes: toutes ? [] : chapter.sections.map((s) => s.id) }))}>
+          <button type="button" className="lanceur-lien" onClick={basculerTous}>
             {toutes ? 'Aucun' : 'Tous'}
           </button>
         </legend>
         <ul className="lanceur-etapes">
-          {chapter.sections.map((s) => {
+          {visibles.map((s) => {
             const coche = choix.etapes.includes(s.id)
+            const masque = masques.has(s.id)
             return (
               <li key={s.id}>
-                <label className="lanceur-etape">
+                <label className={`lanceur-etape${masque ? ' lanceur-etape-masquee' : ''}`}>
                   <input type="checkbox" checked={coche} onChange={() => basculerEtape(s.id)} />
                   <span className="lanceur-case" aria-hidden="true">
                     {coche && <Pictogramme nom="coche" taille={15} />}
                   </span>
                   <span className="lanceur-num">{s.number}</span>
-                  <span className="lanceur-nom">{titreCourt(s)}</span>
+                  <span className="lanceur-nom">
+                    {titreCourt(s)}
+                    {masque && <small className="lanceur-masque"> · masqué pour vos élèves</small>}
+                  </span>
                   {coche && <span className="lanceur-compte">{compte[s.id]} diapos</span>}
                 </label>
               </li>
             )
           })}
         </ul>
+        {masques.size > 0 && (
+          <button type="button" className="lanceur-lien lanceur-montrer-masques" aria-expanded={montrerMasques} onClick={() => setMontrerMasques((m) => !m)}>
+            {montrerMasques ? `Cacher les points masqués (${masques.size})` : `Montrer les points masqués (${masques.size})`}
+          </button>
+        )}
       </fieldset>
 
       <fieldset className="lanceur-groupe">
@@ -248,9 +280,9 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
         </div>
       )}
       <p className="lanceur-total" aria-live="polite">
-        {choix.etapes.length === 0 ? 'Cochez au moins un point.' : `${total} diapos · ${choix.etapes.length} point${choix.etapes.length > 1 ? 's' : ''}`}
+        {etapesProjetees.length === 0 ? 'Cochez au moins un point.' : `${total} diapos · ${etapesProjetees.length} point${etapesProjetees.length > 1 ? 's' : ''}`}
       </p>
-      <button type="button" className="lanceur-lancer" onClick={lancer} disabled={choix.etapes.length === 0}>
+      <button type="button" className="lanceur-lancer" onClick={lancer} disabled={etapesProjetees.length === 0}>
         <Pictogramme nom="ecran" taille={18} />
         {choix.ecran === 'deux' ? 'Lancer (deux écrans)' : 'Lancer (plein écran)'}
       </button>
@@ -267,11 +299,11 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
         </label>
       )}
       <div className="lanceur-exports">
-        <button type="button" className="lanceur-pptx" onClick={() => void telecharger('pptx')} disabled={choix.etapes.length === 0 || export_.etat === 'encours'} aria-describedby="lanceur-pptx-etat">
+        <button type="button" className="lanceur-pptx" onClick={() => void telecharger('pptx')} disabled={etapesProjetees.length === 0 || export_.etat === 'encours'} aria-describedby="lanceur-pptx-etat">
           <Pictogramme nom="telecharger" taille={18} />
           Télécharger en PowerPoint
         </button>
-        <button type="button" className="lanceur-pptx" onClick={() => void telecharger('pdf')} disabled={choix.etapes.length === 0 || export_.etat === 'encours'} aria-describedby="lanceur-pptx-etat">
+        <button type="button" className="lanceur-pptx" onClick={() => void telecharger('pdf')} disabled={etapesProjetees.length === 0 || export_.etat === 'encours'} aria-describedby="lanceur-pptx-etat">
           <Pictogramme nom="telecharger" taille={18} />
           Télécharger en PDF
         </button>

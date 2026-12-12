@@ -620,6 +620,7 @@ export function AnnoncerEvaluation({
                               <input type="checkbox" checked={coche} aria-invalid={erreurs.etapes ? true : undefined} onChange={() => changerBloc(b.cle, (x) => ({ ...x, points: basculer(x.points, sec.id) }))} />
                               <span>
                                 <strong>{sec.numero}.</strong> <RichText text={sec.titre} /> <span className={`annonce-etat ${e?.etat ?? 'pas-vue'}`}>{texteVu(e, aujourdhui)}</span>
+                                {sec.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                                 {enModif && pointsApres.has(k) && !pointsAvant.has(k) && <Marque quoi="ajoute" />}
                                 {enModif && !pointsApres.has(k) && pointsAvant.has(k) && <Marque quoi="retire" />}
                               </span>

@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { chargerSupabase, jetonStockePresent, jetonsDansUrl, supabaseConfigure } from './supabase'
-import { deconnecter, lireEcoles, lireOrdreChapitres, lireProfil } from './compteDonnees'
+import { deconnecter, lireEcoles, lireOrdreChapitres, lireOrdrePointsCompte, lireProfil } from './compteDonnees'
 import { definirEtatOrdreChapitres } from './ordreChapitres'
+import { definirEtatOrdrePoints } from './ordrePoints'
 import { messageErreur, type Ecole, type Profil } from './compteValidation'
 
 /**
@@ -57,6 +58,15 @@ export function CompteProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         if (idCharge.current === id) definirEtatOrdreChapitres({ etat: 'absente', ordre: null })
       })
+    // « Mon ordre des points » (0023) : lu à part aussi (sans 0023 : ordre du site, tous les points).
+    definirEtatOrdrePoints({ etat: 'chargement', ordre: null })
+    void lireOrdrePointsCompte(c)
+      .then((l) => {
+        if (idCharge.current === id) definirEtatOrdrePoints(l.actif ? { etat: 'active', ordre: l.ordre } : { etat: 'absente', ordre: null })
+      })
+      .catch(() => {
+        if (idCharge.current === id) definirEtatOrdrePoints({ etat: 'absente', ordre: null })
+      })
     try {
       const [p, e] = await Promise.all([lireProfil(c, id), lireEcoles(c)])
       if (idCharge.current !== id) return
@@ -74,6 +84,7 @@ export function CompteProvider({ children }: { children: ReactNode }) {
       if (!session?.user) {
         idCharge.current = null
         definirEtatOrdreChapitres({ etat: 'sans-compte', ordre: null })
+        definirEtatOrdrePoints({ etat: 'sans-compte', ordre: null })
         setUtilisateur(null)
         setProfil(null)
         setEcoles([])

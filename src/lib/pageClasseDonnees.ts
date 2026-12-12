@@ -113,28 +113,50 @@ export async function enregistrerReglagesPage(c: SupabaseClient, classeId: strin
  * connaît pas la clé (23514). On republie alors SANS l'ordre et on ne le renvoie plus (rien de cassé : les élèves gardent
  * l'ordre du site). Relu au prochain chargement de la page (le professeur a pu coller 0022 entre-temps). */
 let ordreRefuse = false
+/** Même règle pour 0023 (`points`, « Mon ordre des points ») : retirée D'ABORD (0022 peut être là sans 0023). */
+let pointsRefuses = false
 
 export function ordrePageRefuse(): boolean {
   return ordreRefuse
 }
 
-/** La copie telle qu'elle partira vraiment : sans `ordre` si la base l'a déjà refusé (0022 absente). Le carnet compare
- * CETTE copie à celle du serveur (sinon il republierait à chaque ouverture). */
+export function pointsPageRefuses(): boolean {
+  return pointsRefuses
+}
+
+/** La copie telle qu'elle partira vraiment : sans `points` si la base les a déjà refusés (0023 absente), sans `ordre` si
+ * elle l'a refusé (0022 absente). Le carnet compare CETTE copie à celle du serveur (sinon il republierait à chaque
+ * ouverture). */
 export function contenuAPublier(contenu: ContenuPageClasse): ContenuPageClasse {
-  if (!ordreRefuse || !contenu.ordre) return contenu
-  const { ordre: _o, ...sans } = contenu
-  void _o
-  return sans
+  let x = contenu
+  if (pointsRefuses && x.points) {
+    const { points: _p, ...sans } = x
+    void _p
+    x = sans
+  }
+  if (ordreRefuse && x.ordre) {
+    const { ordre: _o, ...sans } = x
+    void _o
+    x = sans
+  }
+  return x
 }
 
 const refusContenu = (error: { code?: unknown; message?: unknown } | null) => !!error && String(error.code) === '23514' && /pages_classe_contenu/i.test(String(error.message ?? ''))
 
-/** Publie la copie ; renvoie la date de publication et la copie réellement enregistrée (sans `ordre` sans 0022, séances
+/** Publie la copie ; renvoie la date de publication et la copie réellement enregistrée (sans `points` sans 0023, sans
+ * `ordre` sans 0022, séances
  * rognées sans 0020). */
 export async function publierContenu(c: SupabaseClient, classeId: string, contenu: ContenuPageClasse): Promise<{ publieLe: string; contenu: ContenuPageClasse }> {
   let envoye = contenuAPublier(contenu)
   const ecrire = (x: ContenuPageClasse) => c.from('pages_classe').update({ contenu: x }).eq('classe_id', classeId).select('publie_le').maybeSingle()
   let { data, error } = await ecrire(envoye)
+  // 0023 pas encore collée : la clé `points` est refusée (23514) → republiée sans elle, jamais un échec.
+  if (refusContenu(error) && envoye.points) {
+    pointsRefuses = true
+    envoye = contenuAPublier(envoye)
+    ;({ data, error } = await ecrire(envoye))
+  }
   // 0022 pas encore collée : la clé `ordre` est refusée (23514) → republiée sans elle, jamais un échec.
   if (refusContenu(error) && envoye.ordre) {
     ordreRefuse = true

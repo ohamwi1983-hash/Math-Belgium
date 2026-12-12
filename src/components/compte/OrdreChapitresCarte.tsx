@@ -1,9 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from 'react'
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { LEVELS } from '../../content/chaptersIndex'
-import { enregistrerOrdreChapitres, lireOrdreChapitres } from '../../lib/compteDonnees'
+import { enregistrerOrdreChapitres, enregistrerOrdrePointsCompte, lireOrdreChapitres, lireOrdrePointsCompte } from '../../lib/compteDonnees'
 import { messageErreur } from '../../lib/compteValidation'
 import { chapitresDansMonOrdre, definirEtatOrdreChapitres, estOrdreDuSite, surtitreChapitre, type OrdreChapitres } from '../../lib/ordreChapitres'
+import { cleChapitrePoints, definirEtatOrdrePoints, reglageNormalise, resumeReglagePoints, sectionsDansMonOrdre, type OrdrePoints } from '../../lib/ordrePoints'
+import { OrdrePointsChapitre, type BrouillonPoints } from './OrdrePointsChapitre'
 import './ordre-chapitres.css'
 
 /**
@@ -38,6 +40,40 @@ function memeBrouillon(a: Brouillon, b: Brouillon): boolean {
   return LEVELS.every((l) => JSON.stringify(a[l.slug] ?? null) === JSON.stringify(b[l.slug] ?? null))
 }
 
+/* « Mon ordre des points » (0023, 12/12/2026) : brouillon par chapitre `"niveau/slug"` (absent ou `null` = ordre du site). */
+type BrouillonsPoints = Record<string, BrouillonPoints>
+type LecturePoints = { etat: 'chargement' } | { etat: 'absente' } | { etat: 'erreur'; message: string } | { etat: 'prete'; ligneExiste: boolean }
+
+function chapitreDeCle(cle: string) {
+  const [niveau, slug] = cle.split('/')
+  return LEVELS.find((l) => l.slug === niveau)?.chapters.find((c) => c.slug === slug)
+}
+
+function brouillonsPointsDepuis(ordre: OrdrePoints | null): BrouillonsPoints {
+  const b: BrouillonsPoints = {}
+  for (const [cle, r] of Object.entries(ordre ?? {})) {
+    const c = chapitreDeCle(cle)
+    if (!c) continue
+    const n = reglageNormalise(c, sectionsDansMonOrdre(c, r, { avecMasques: true }).map((x) => x.id), r.masques)
+    if (n) b[cle] = n
+  }
+  return b
+}
+
+/** Ce qui sera enregistré (réglages normalisés : l'ordre du site sans masque n'est pas gardé). */
+function ordrePointsDepuis(b: BrouillonsPoints): OrdrePoints | null {
+  const res: OrdrePoints = {}
+  for (const [cle, x] of Object.entries(b)) {
+    const c = chapitreDeCle(cle)
+    if (!c || !x) continue
+    const n = reglageNormalise(c, x.ordre, x.masques)
+    if (n) res[cle] = n
+  }
+  return Object.keys(res).length ? res : null
+}
+
+const memesPoints = (a: BrouillonsPoints, b: BrouillonsPoints) => JSON.stringify(ordrePointsDepuis(a)) === JSON.stringify(ordrePointsDepuis(b))
+
 export function OrdreChapitresCarte({ client, proprietaire }: { client: SupabaseClient; proprietaire: string }) {
   const id = useId()
   const [lecture, setLecture] = useState<Lecture>({ etat: 'chargement' })
@@ -52,6 +88,28 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
   const [glisse, setGlisse] = useState<string | null>(null)
   const focusApres = useRef<{ slug: string; sens: 'monter' | 'descendre' } | null>(null)
   const liste = useRef<HTMLOListElement>(null)
+  // « Mon ordre des points » (0023) : lu À PART (sans 0023, seul ce réglage manque).
+  const [lecturePoints, setLecturePoints] = useState<LecturePoints>({ etat: 'chargement' })
+  const [pointsEnregistres, setPointsEnregistres] = useState<BrouillonsPoints>({})
+  const [points, setPoints] = useState<BrouillonsPoints>({})
+  const [pointsOuverts, setPointsOuverts] = useState<string | null>(null)
+
+  useEffect(() => {
+    let actif = true
+    lireOrdrePointsCompte(client)
+      .then((l) => {
+        if (!actif) return
+        if (!l.actif) return setLecturePoints({ etat: 'absente' })
+        const b = brouillonsPointsDepuis(l.ordre)
+        setPointsEnregistres(b)
+        setPoints(b)
+        setLecturePoints({ etat: 'prete', ligneExiste: l.ligneExiste })
+      })
+      .catch((e: unknown) => actif && setLecturePoints({ etat: 'erreur', message: messageErreur(e) }))
+    return () => {
+      actif = false
+    }
+  }, [client])
 
   useEffect(() => {
     let actif = true
@@ -82,8 +140,10 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
   const slugs = brouillon[niveau.slug] ?? niveau.chapters.map((c) => c.slug)
   const chapitres = useMemo(() => slugs.map((s) => niveau.chapters.find((c) => c.slug === s)!).filter(Boolean), [slugs, niveau])
   const regle = brouillon[niveau.slug] !== null
-  const modifie = !memeBrouillon(brouillon, enregistre.brouillon) || numeroter !== enregistre.numeroter
+  const modifiePoints = lecturePoints.etat === 'prete' && !memesPoints(points, pointsEnregistres)
+  const modifie = !memeBrouillon(brouillon, enregistre.brouillon) || numeroter !== enregistre.numeroter || modifiePoints
   const desactive = lecture.etat !== 'prete' || occupe
+  const desactivePoints = lecturePoints.etat !== 'prete' || occupe
 
   // Après « Monter » / « Descendre », le focus suit le chapitre déplacé (l'autre bouton s'il arrive au bord).
   useEffect(() => {
@@ -123,16 +183,36 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
     // professeur a choisi cet ordre et ses numéros (seul « Revenir à l'ordre du site » la retire).
     const ordre = ordreDepuis(brouillon, numeroter)
     try {
-      const ok = await enregistrerOrdreChapitres(client, proprietaire, ordre, lecture.ligneExiste)
-      if (!ok) {
-        setLecture({ etat: 'absente' })
-        return
+      const chapitresModifies = !memeBrouillon(brouillon, enregistre.brouillon) || numeroter !== enregistre.numeroter
+      let ligneExiste = lecture.ligneExiste
+      if (chapitresModifies) {
+        const ok = await enregistrerOrdreChapitres(client, proprietaire, ordre, lecture.ligneExiste)
+        if (!ok) {
+          setLecture({ etat: 'absente' })
+          return
+        }
+        ligneExiste = true
+        const vide = Object.keys(ordre.niveaux).length === 0 && ordre.numeroter
+        definirEtatOrdreChapitres({ etat: 'active', ordre: vide ? null : ordre })
+        setEnregistre({ brouillon, numeroter })
+        setLecture({ etat: 'prete', ligneExiste: true })
       }
-      const vide = Object.keys(ordre.niveaux).length === 0 && ordre.numeroter
-      definirEtatOrdreChapitres({ etat: 'active', ordre: vide ? null : ordre })
-      setEnregistre({ brouillon, numeroter })
-      setLecture({ etat: 'prete', ligneExiste: true })
-      setMessage('Enregistré. Le site, vos documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre ; la page de vos classes sera republiée avec lui à la prochaine ouverture de Mes classes.')
+      // « Mon ordre des points » (0023) : enregistré dans la même ligne de réglages.
+      if (lecturePoints.etat === 'prete' && !memesPoints(points, pointsEnregistres)) {
+        const op = ordrePointsDepuis(points)
+        const ok = await enregistrerOrdrePointsCompte(client, proprietaire, op, ligneExiste || lecturePoints.ligneExiste)
+        if (!ok) {
+          setLecturePoints({ etat: 'absente' })
+          return
+        }
+        definirEtatOrdrePoints({ etat: 'active', ordre: op })
+        const b = brouillonsPointsDepuis(op)
+        setPointsEnregistres(b)
+        setPoints(b)
+        setLecturePoints({ etat: 'prete', ligneExiste: true })
+        setLecture({ etat: 'prete', ligneExiste: true })
+      }
+      setMessage('Enregistré. Le site, la projection, vos documents imprimés, Mes classes et Mes documents suivent maintenant cet ordre ; la page de vos classes sera republiée avec lui à la prochaine ouverture de Mes classes.')
     } catch (e) {
       setErreur(messageErreur(e))
     } finally {
@@ -143,6 +223,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
   function annuler() {
     setBrouillon(enregistre.brouillon)
     setNumeroter(enregistre.numeroter)
+    setPoints(pointsEnregistres)
     setMessage(null)
     setErreur(null)
   }
@@ -176,6 +257,9 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
         <p className="profil-intro">
           Rangez les chapitres dans l'ordre où vous les donnez. Vos feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>votre</strong> numéro. Le site aussi : quand vous êtes connecté, et pour vos élèves qui ont entré le code de leur classe (pour l'année de cette classe), les chapitres apparaissent dans votre ordre, avec vos numéros. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
         </p>
+        <p className="profil-intro">
+          <strong>Ordre des points</strong> : dans un chapitre, rangez aussi les points et masquez ceux que vous ne voyez pas en classe. La projection et la page du chapitre (pour vous, et pour vos élèves qui ont le code de la classe) suivent cet ordre ; un point masqué disparaît pour vos élèves. Chaque point garde son numéro du site. Le papier (impression du chapitre) garde l'ordre du site.
+        </p>
 
         {lecture.etat === 'chargement' && <p className="compte-vide">Chargement…</p>}
         {lecture.etat === 'erreur' && (
@@ -186,6 +270,17 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
         {lecture.etat === 'absente' && (
           <p className="ordre-absente" role="status">
             Appliquez la migration 0011 pour ranger vos chapitres : collez le fichier <code>supabase/migrations/0011_ordre_chapitres.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller tout le fichier → Run), puis rechargez cette page. En attendant, le site garde l'ordre du site et les documents portent le titre seul.
+          </p>
+        )}
+
+        {lecture.etat === 'prete' && lecturePoints.etat === 'absente' && (
+          <p className="ordre-absente" role="status">
+            Appliquez la migration 0023 pour ranger et masquer les points d'un chapitre : collez le fichier <code>supabase/migrations/0023_ordre_points.sql</code> dans l'éditeur SQL de Supabase (SQL Editor → New query → coller tout le fichier → Run), puis rechargez cette page. En attendant, les points restent dans l'ordre du site.
+          </p>
+        )}
+        {lecturePoints.etat === 'erreur' && (
+          <p className="compte-erreur-champ" role="alert">
+            Ordre des points : {lecturePoints.message}
           </p>
         )}
 
@@ -219,9 +314,13 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
                   : 'Ordre du site : déplacez un chapitre pour régler le vôtre.'}
               </p>
               <ol className="ordre-liste" ref={liste} aria-label={`Chapitres de ${niveau.label}, dans ${regle ? 'votre ordre' : "l'ordre du site"}`}>
-                {chapitres.map((c, i) => (
+                {chapitres.map((c, i) => {
+                  const cle = cleChapitrePoints(c)
+                  const resume = resumeReglagePoints(c, ordrePointsDepuis({ [cle]: points[cle] ?? null })?.[cle])
+                  const ouvert = pointsOuverts === cle
+                  return (
+                  <Fragment key={c.slug}>
                   <li
-                    key={c.slug}
                     data-slug={c.slug}
                     className={`ordre-ligne${glisse === c.slug ? ' glisse' : ''}`}
                     draggable={!desactive}
@@ -241,6 +340,19 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
                       <span className="sr-only">{regle ? `Chapitre ${i + 1} : ` : `Position ${i + 1} : `}</span>
                       {c.title}
                       {regle && c.chapterNumber !== i + 1 && <span className="ordre-site">n° {c.chapterNumber} sur le site</span>}
+                      <span className="ordre-points-rangee">
+                        <button
+                          type="button"
+                          className="carnet-bouton ordre-points-bouton"
+                          aria-expanded={ouvert}
+                          aria-controls={`${id}-points-${c.slug}`}
+                          disabled={lecturePoints.etat !== 'prete'}
+                          onClick={() => setPointsOuverts(ouvert ? null : cle)}
+                        >
+                          Ordre des points <span aria-hidden="true">{ouvert ? '▴' : '▾'}</span>
+                        </button>
+                        {resume && <span className="ordre-points-resume">{resume}</span>}
+                      </span>
                     </span>
                     <span className="ordre-boutons">
                       <button type="button" className="carnet-bouton ordre-fleche" data-sens="monter" disabled={desactive || i === 0} aria-label={`Monter « ${c.title} »`} title="Monter" onClick={() => deplacer(c.slug, i - 1, 'monter')}>
@@ -253,7 +365,27 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
                       </button>
                     </span>
                   </li>
-                ))}
+                  {ouvert && (
+                    <li className="ordre-points-zone" id={`${id}-points-${c.slug}`}>
+                      <OrdrePointsChapitre
+                        id={`${id}-pts-${c.slug}`}
+                        chapitre={c}
+                        brouillon={points[cle] ?? null}
+                        changer={(b) => {
+                          setPoints((p) => ({ ...p, [cle]: b }))
+                          setMessage(null)
+                        }}
+                        desactive={desactivePoints}
+                        fermer={() => {
+                          setPointsOuverts(null)
+                          requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[aria-controls="${id}-points-${c.slug}"]`)?.focus())
+                        }}
+                      />
+                    </li>
+                  )}
+                  </Fragment>
+                  )
+                })}
               </ol>
               <p className="sr-only" aria-live="polite">
                 {annonce}

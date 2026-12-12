@@ -23,6 +23,7 @@ paths:
   - "src/routes/ClassePage.tsx"
   - "src/lib/pageClasse*"
   - "src/lib/ordreChapitres.ts"
+  - "src/lib/ordrePoints*"
   - "src/lib/logoEcole.ts"
   - "src/lib/logoImage.ts"
   - "src/lib/premiersPas.ts"
@@ -79,6 +80,9 @@ fichier).
 « Mon ordre des chapitres » appliqué au SITE (professeur connecté et élève qui a le code de sa classe : ordre + numéros du
 professeur), ordre publié avec la page de classe : `0022_ordre_page_classe.sql` (section « Votre ordre + vos numéros sur le
 site (0022) » juste après « Mon ordre des chapitres (0011) »).
+« Mon ordre des points » (ordre et masquage des points d'un chapitre par le professeur, numéros du site gardés ; projection, page
+du chapitre pour lui et pour l'élève qui a le code de sa classe, outils du carnet) : `0023_ordre_points.sql` (section « Mon ordre
+des points (0023) » juste après « Votre ordre + vos numéros sur le site (0022) »).
 
 ## Décisions de l'utilisateur
 
@@ -1711,6 +1715,111 @@ la 6e B avec l'ordre ; élève avant / après, autre année = site, filet `index
 ouvrir Mes classes (la page de chaque classe d'une année rangée est republiée avec l'ordre) ; sur un téléphone d'élève qui a le
 code, ouvrir `/classe` puis l'accueil. À vérifier contre le vrai projet : publication avec `ordre` (pas de 23514), lecture par
 code (`ordre` présent), accueil de l'élève rangé.
+
+## Mon ordre des points (0023) — 12/12/2026 : `supabase/migrations/0023_ordre_points.sql`
+
+Demande du professeur : « qu'il puisse choisir l'ordre des points au sein d'un chapitre. La projection devra normalement suivre
+son ordre. » Décisions (questions posées) : (1) **numéros : ceux du site, toujours** — l'ordre change, chaque point GARDE son
+numéro (« 5, 1, 2, 4… ») : ≈ 1 400 renvois « point 7 » / « (cours, point 4) » du cours et des générateurs restent justes ; jamais
+de renumérotation, « Point 5 » reste « Point 5 » partout (diapo de titre, carte, fil, carnet) ; (2) **qui voit l'ordre** : le
+professeur connecté et l'élève qui a le code de sa classe (comme 0022) ; visiteur sans compte ni code : RIEN ne change ;
+(3) **masquer** : un point que le professeur ne voit pas en classe disparaît de la projection (sauf « Montrer les points
+masqués ») et, pour ses élèves avec le code, de la page du chapitre ; pour lui, il reste visible, signalé « Masqué pour vos
+élèves ». Jamais d'effet sur les données stockées (ids des sections, `parcours:*`, annotations, « pas encore compris », plans) ;
+impression du chapitre et exports : l'ordre du site (le papier ne change pas dans ce lot). AUCUNE donnée d'élève.
+
+**Schéma 0023** (idempotent, à coller APRÈS 0022 ; s'arrête avec un message clair sans 0011 ou sans 0022 ; « Success. No rows
+returned ») : colonne `carnet_reglages.ordre_points jsonb` (NULL = aucun réglage ; droits par la TABLE comme 0011, RLS de 0002
+inchangé) = `{ "niveau/slug": { "ordre": [ids], "masques": [ids] } }`, contrainte `carnet_reglages_ordre_points_valide` =
+`public.ordre_points_valide(j)` (`immutable`, `search_path = ''`, `anon` sans exécution, `authenticated` oui) : objet ≤ 120 clés
+`^[a-z0-9][a-z0-9-]{0,19}/[a-z0-9][a-z0-9-]{0,79}$`, valeur objet aux clés `ordre` (obligatoire, 1 à 40 ids distincts
+`^[A-Za-z0-9_-]{1,80}$` — les `section.id` du site, dont le camelCase de 4e « Calcul vectoriel ») et `masques` (facultative, ids
+distincts PRIS DANS `ordre`, moins nombreux que `ordre` : au moins un point visible). Page de classe : clé `points` facultative
+(même forme, chapitres de l'ANNÉE de la classe seulement), contrainte `pages_classe_contenu_valide` reposée avec `points` en plus
+(le reste comme 0022) ; `lire_page_classe` = celle de 0022 À L'IDENTIQUE + `points` (toujours renvoyée quand elle existe et est
+valide : pas une rubrique). **0022 retouché** (sans effet sans 0023) : sa contrainte n'est reposée que si la contrainte en place
+ne connaît pas `ordre_points_valide` (relancer 0022 après 0023 ne refuse plus les pages publiées avec leurs points ; sa
+`lire_page_classe` n'a pas `points` : recoller alors 0023 — même règle qu'entre 0014 et 0022). 0020 ne touche déjà plus une
+contrainte qui connaît `ordre`.
+
+**0023 pas appliquée** : `compteDonnees.ts::lireOrdrePointsCompte` → `{ actif: false }` (42703 / PGRST204 mentionnant
+`ordre_points`, ou table absente) — lu À PART de l'ordre des chapitres (une panne ne touche que ce réglage) ; la carte dit
+« Appliquez la migration 0023… » et désactive « Ordre des points » (l'ordre des chapitres reste réglable) ; publication de la page :
+`pageClasseDonnees.ts::publierContenu` retire D'ABORD `points` sur un refus 23514 (`pointsPageRefuses`, une seule requête refusée
+par visite, `contenuAPublier` compare sans la clé : pas de republication en boucle), puis `ordre` si 0022 manque aussi ; le site
+garde l'ordre des points du site.
+
+**Une seule règle** (`lib/ordrePoints.ts`, lecture tolérante sans dépendance dans `lib/ordrePointsLecture.ts`, lue aussi par
+`pageClasse.ts`) : `sectionsDansMonOrdre(chapitre, réglage, { avecMasques })` (sans réglage : le MÊME tableau ; section absente
+du réglage → à la fin, à sa place du site ; id inconnu ignoré ; masques effectifs `masquesEffectifs` : connus, jamais tous),
+`chapitreDansMonOrdre`, `numeroDuPoint` (= `section.number`), `reglageNormalise` (ordre COMPLET enregistré, ordre du site sans
+masque → rien), `resumeReglagePoints` (« points : votre ordre, 2 masqués »), `pointsPublies(niveau)`, état du professeur
+(`definirEtatOrdrePoints`, `useEtatOrdrePoints`, `ordrePointsCourant` — lu par `CompteProvider` à la connexion, comme 0011),
+`ordrePointsQuiSApplique(prof, classe)` (professeur avec réglage > classe gardée > rien), `ordrePointsDuSite()` /
+`useOrdrePointsDuSite()` (`useSyncExternalStore`, relu à `classe:ordre-modifie` et `storage`), `chapitreDuSite(chapitre, site)`
+(professeur : masqués gardés ; classe : retirés), `masquesSignales` (professeur seulement).
+
+**Élève avec le code** : le carnet publie `contenu.points` (`pageClasseContenu.ts::construireContenuPage`, republiée toute seule
+quand le réglage arrive / change : `CarnetPage` attend aussi la lecture des points) ; côté élève `PageEleve.points`
+(`lirePointsPublies`), gardé par `garderPage` (dernière version) ET à part, clé `classe:ordre-points` = `{ code, points }`
+(`garderOrdrePointsClasse`, `lireOrdrePointsClasseGarde` : ne vaut que pour `classe:code`) ; page reçue sans points → clé retirée ;
+« Quitter cette classe » l'efface. Rien ne quitte l'appareil.
+
+**Réglage** (`OrdreChapitresCarte.tsx` + `OrdrePointsChapitre.tsx`, `ordre-chapitres.css`) : sous le titre de chaque chapitre de
+la carte « Mon ordre des chapitres », bouton « Ordre des points ▾ » (`aria-expanded`, 44 px) et résumé « points : votre ordre,
+1 masqué » ; la liste du chapitre se déplie SOUS sa ligne (`li.ordre-points-zone`, focus sur son titre « Points de « … » »,
+« Fermer » rend le focus au bouton) : « Point 5 — titre court », « Masquer » (`aria-pressed`, ligne en pointillés grisée, « masqué
+pour vos élèves » ; désactivé sur le dernier point visible), « Monter » / « Descendre » (44 px, le focus suit le point et passe à
+l'autre bouton au bord, annonce `aria-live` « Point 5 « … » : 1e sur 10. »), glisser-déposer à la souris, « Revenir à l'ordre du
+site » (ce chapitre), pastille « non enregistré » et « Enregistrer » / « Annuler » COMMUNS à la carte (une seule ligne
+`carnet_reglages` : chapitres puis points). Téléphone : titre sur sa ligne, boutons dessous, rien de plus large que l'écran.
+
+**Où l'ordre s'applique** :
+- Projection : `LanceurProjection` (ordre du professeur, points masqués retirés de « Points à projeter » et des diapos ; lien
+  « Montrer les points masqués (n) » ; « Tous » ne coche que les points montrés ; le choix mémorisé garde ses ids — un masqué
+  coché reste dans le choix sans être projeté tant que la liste est cachée) ; `diapos.ts::construireDiapos` suit l'ORDRE de
+  `choix.etapes` (doublon / id inconnu ignorés ; un choix d'avant, dans l'ordre du site, ne change pas) → projection, deux écrans,
+  PowerPoint / PDF, « Revoir le cours » suivent l'adresse `etapes=` ; numéros du site (« Point 5 · … »).
+- Page du chapitre (`ChapterPage`) : `chapitreVue` = `chapitreDuSite` pour la carte (`ListeEtapes`, groupement par `partie` =
+  suites CONSÉCUTIVES dans l'ordre montré), la colonne de gauche, l'en-tête d'étape (« point 5 · 1er sur 9 » quand le rang
+  diffère du numéro, `texteRangPoint`), « Tu en es au point 5 (le 3e sur 9) », précédent / suivant, fin du point, progression
+  (lues comptées sur les points montrés), Réviser (fiche, Teste-toi), Exercices (« Pour commencer » par rang). Le DOM du chapitre
+  (pré-rendu, impression, export) reste dans l'ordre du site. Élève avec le code : `#idMasque` → la carte. Professeur : pastille
+  « masqué pour vos élèves » et encadré « Masqué pour vos élèves… » dans le point. Visiteur : même tableau, rien ne change.
+- Recherche (`rechercheIndex.ts::chercher(…, points)`) : point masqué absent pour l'élève avec le code, à égalité les points dans
+  l'ordre ; accueil (progression, « Reprendre »), M'entraîner, fin d'exercice (« Passer au point n »), Ma progression et plan de
+  révision (`suiviChapitre(chapitreDuSite(…))`), page de classe de l'élève (points lus).
+- Outils du professeur : `carnet.ts::structureChapitre` suit l'ordre du professeur connecté, masqués GARDÉS et marqués `masque`
+  → « Noter la séance », annonce d'une évaluation (pastille « masqué pour vos élèves »), « Matière vue », progression des
+  classes, tableau de bord, textes Smartschool, page de classe publiée.
+- Inchangés (papier / documents / outils internes) : impression et export du chapitre, panneau des évaluations et feuilles,
+  assistant élève, coffre, partages, « pas encore compris » (points d'avant), corrections de l'administrateur.
+
+**Vérifications** : `scripts/verif-ordre-points/test_sql.py` (Postgres 16 local, faux schéma `auth`, 0001 → 0022 puis 0023 ×3 :
+152 vérifications — avant 0023 colonne inconnue 42703 et clé `points` refusée 23514 ; 0023 ×2 et ×3 sortie vide, tout identique ;
+9 valeurs valides, 22 invalides refusées (+ 3 au superutilisateur) ; RLS croisé, insertion au nom d'un autre 42501, `anon` 42501,
+compte désactivé ; page : points valides / invalides, `lire_page_classe` renvoie `points` tels quels (rubriques coupées comprises) ;
+limite d'essais inchangée ; 0022, 0020, 0010, 0011, 0002 relancées après 0023 sans erreur (contrainte gardée ; 0022 retire
+`points` de la lecture, 0023 recollée la remet) ; 0001 → 0022 relancées puis 0023 : tout identique ; message clair sans 0011 /
+sans 0022 ; cascade à la suppression du compte) ; `scripts/verif-ordre-points/tester.mjs` (esbuild + node, 80 : lecture tolérante, ordre partiel, id inconnu, absents à la fin, masques jamais tous, numéros du site,
+professeur > classe > site, mémoire de l'appareil — autre code, stockage abîmé, page sans points, « Quitter » —, copie publiée
+de l'année de la classe, repli sans 0023 puis sans 0022 sans boucle, diapos dans l'ordre, carnet, recherche) ; Playwright
+`scripts/verif-espace/verif-ordre-points.mjs <build de test>` (faux client étendu : `ordre_points`, clé `points`, `sans0023`) :
+89 vérifications (réglage à la souris et au clavier — focus qui suit le point, annonce —, masquer, glisser-déposer, dernier
+point visible non masquable, Annuler, base écrite et relue après rechargement ; lanceur — ordre, masqué absent, « Montrer les points
+masqués (1) », « Tous » —, adresse `etapes=` dans l'ordre, première diapo « Point 5 », choix mémorisé en ids ; page du professeur —
+ordre, parties regroupées, masqué signalé, point suivant / précédent — ; carnet qui publie les points de la 6e B seulement ; élève
+avec le code (iPhone 13, clair et sombre) — ordre, masqué absent, `#equations` → carte, « point 5 · 1er sur 9 », progression sur 9,
+rien envoyé — ; visiteur inchangé ; sans 0023 ; téléphone 390 × 844 et 1 280 × 800, clair et sombre ; cibles ≥ 44 px ;
+`scrollWidth` = largeur ; 0 erreur console). Suites relancées : `verif-ordre-site/verif.mjs` (75 ; une clé React en double dans la
+recherche — un mot du cours et son point ont la même adresse, défaut antérieur — corrigée : clé = type + adresse + titre),
+`verif-espace/verif-page-classe.mjs` (306), `verif-projection/verif-deux-ecrans.mjs` (18), tests purs `verif-ordre-site` (75),
+`tester-page-classe-eleve` (82), `tester-pas-compris` (35), `tester-plan-revision` (21). Captures : dossier de travail `ordre-points/`.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0023_ordre_points.sql` → Run → « Success. No rows returned » ; recharger
+/profil → « Mon ordre des chapitres » → onglet de l'année → « Ordre des points » d'un chapitre → ranger / masquer → Enregistrer ;
+ouvrir Mes classes (la page des classes de cette année est republiée avec les points). À vérifier contre le vrai projet :
+enregistrement (`ordre_points`), publication avec `points` (pas de 23514), lecture par code (`points` présent).
 
 ## Espace professeur : tableau de bord et quatre portes (27/11/2026 : maquettes « dashboard », « classes », « préparer », « téléphone » validées, AUCUNE migration)
 

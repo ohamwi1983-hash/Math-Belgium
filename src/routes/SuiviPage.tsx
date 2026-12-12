@@ -13,6 +13,7 @@ import { aRetravailler, pasEncoreCompris, suiviChapitre, type EssaiDate, type Ge
 import { effacerPlan, lirePlan } from '../lib/planRevisionStockage'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
 import { BoucleConfiance, IconeLivre } from '../components/suivi/communs'
+import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { chapitresDuSite, numeroDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import '../components/suivi/suivi.css'
 
@@ -37,7 +38,9 @@ function lireDonnees(): Donnees {
   const essais = lireEssais()
   const pasCompris = lirePasCompris()
   const chapitres: Record<string, SuiviChapitre[]> = {}
-  for (const l of LEVELS) chapitres[l.slug] = l.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
+  // « Mon ordre des points » (0023) : points dans l'ordre du professeur ; pour l'élève qui a le code, points masqués retirés.
+  const site = ordrePointsDuSite()
+  for (const l of LEVELS) chapitres[l.slug] = l.chapters.map((c) => suiviChapitre(chapitreDuSite(c, site), essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
   return { essais, chapitres, pasCompris }
 }
 

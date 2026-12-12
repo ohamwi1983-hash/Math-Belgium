@@ -65,3 +65,8 @@ input:focus-visible + .lanceur-case { outline: 2px solid var(--accent); outline-
 .lanceur-conflit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 420px) { .lanceur-conflit-actions { grid-template-columns: 1fr; } }
 .lanceur-compte { display: block; font: 400 13px/1.35 var(--sans); color: var(--ink-soft); }
+
+/* « Mon ordre des points » (0023, 12/12/2026) : points masqués pour les élèves, cachés d'office. */
+.lanceur-montrer-masques { display: block; min-height: 44px; margin-top: 4px; padding: 0 4px; }
+.lanceur-etape-masquee .lanceur-nom { color: var(--ink-soft); }
+.lanceur-masque { font: 500 12px var(--sans); color: var(--ink-soft); }

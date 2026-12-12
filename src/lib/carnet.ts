@@ -15,6 +15,7 @@ import { findChapter, LEVELS } from '../content/chaptersIndex'
 import { heureTexte } from '../entrainement/export/examen'
 import type { MatiereVue } from './carnetMatiere'
 import { chapitresDansMonOrdre, numeroAffiche, numeroRepere, ordreCourant } from './ordreChapitres'
+import { masquesEffectifs, ordrePointsCourant, reglagePointsDe, sectionsDansMonOrdre, type OrdrePoints } from './ordrePoints'
 import { texteSansLiens } from './lienChapitre'
 
 export const SITE_URL = 'https://math-belgium.vercel.app'
@@ -204,12 +205,18 @@ export interface PartieSection {
   titre: string
   sousParties: SousPartie[]
   generateurs: GenerateurChapitre[]
+  /** « Mon ordre des points » (0023) : point masqué pour les élèves par le professeur (signalé dans ses outils). */
+  masque?: true
 }
 
 /** Sections numérotées du chapitre, avec leurs sous-parties (blocs `subheading` de premier niveau)
- * et leurs générateurs (cartes « S'entraîner »). */
-export function structureChapitre(chapitre: ChapterContent): PartieSection[] {
-  return chapitre.sections.map((section) => {
+ * et leurs générateurs (cartes « S'entraîner »). Depuis le 12/12/2026 : dans l'ordre des points du professeur connecté
+ * (« Mon ordre des points », 0023 ; numéros du site gardés), points masqués gardés et marqués `masque` — sans réglage,
+ * l'ordre du site, comme avant. */
+export function structureChapitre(chapitre: ChapterContent, ordrePoints: OrdrePoints | null = ordrePointsCourant()): PartieSection[] {
+  const reglage = reglagePointsDe(ordrePoints, chapitre)
+  const masques = masquesEffectifs(chapitre.sections, reglage)
+  return sectionsDansMonOrdre(chapitre, reglage, { avecMasques: true }).map((section) => {
     const vus = new Map<string, number>()
     const sousParties: SousPartie[] = []
     const generateurs: GenerateurChapitre[] = []
@@ -223,7 +230,7 @@ export function structureChapitre(chapitre: ChapterContent): PartieSection[] {
         generateurs.push({ id: bloc.generatorId, titre: bloc.title, chantier: bloc.chantier, sectionId: section.id })
       }
     }
-    return { id: section.id, numero: section.number, titre: section.title, sousParties, generateurs }
+    return { id: section.id, numero: section.number, titre: section.title, sousParties, generateurs, ...(masques.has(section.id) ? { masque: true as const } : {}) }
   })
 }
 
