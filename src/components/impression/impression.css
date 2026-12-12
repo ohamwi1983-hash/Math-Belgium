@@ -21,7 +21,7 @@
   padding-bottom: 32px;
 }
 .imp-barre {
-  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 10px max(16px, calc((100vw - 1240px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line);
 }
 .imp-retour {
@@ -31,6 +31,9 @@
 }
 .imp-retour:hover, .imp-retour:focus-visible { border-color: var(--accent); color: var(--accent-ink); outline: none; }
 .imp-retour span { font-size: 20px; line-height: 1; }
+/* Aide « ? » à droite de la barre (12/12/2026) ; bulle calée sur le bord droit. */
+.imp-aide { margin-left: auto; display: inline-flex; }
+.imp-aide .ge-aide-bulle { right: 0; }
 .imp-fil { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); min-width: 0; }
 .imp-contenu { max-width: 1240px; margin: 0 auto; padding: 22px 16px 0; }
 .imp-titre h1 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 6px; }

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { estClos, estConsultable, useEtatCadre, useStoreCadre } from "./cadreGenerateur";
 import { BoutonLecture } from "../../components/lecture/BoutonLecture";
+import { AidePage } from "../../components/eleve/AidePage";
 
 interface Props {
   /** Lien vers le chapitre (et la section qui renvoie vers ce générateur, voir `EntrainementPage`). */
@@ -172,7 +173,7 @@ const LIBELLES: Record<string, string> = {
  * Retour (01/12/2026) : origine connue (`choix`, voir `lib/retourGenerateur.ts`) → « ‹ » ouvre `RetourAChoix`
  * (liste des exercices / point du cours) ; sinon le lien d'avant vers le point du cours.
  *
- * Bouton « Aa » (confort de lecture, côté élève, lot G) en bout de barre : il ouvre le panneau commun
+ * Bouton « ? » (aide de la page, `AidePage`, 12/12/2026) puis bouton « Aa » (confort de lecture, côté élève, lot G) en bout de barre : il ouvre le panneau commun
  * (taille, police, couleurs…), qui s'applique aussi au générateur (`confortLecture.css`).
  */
 export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, projection = false }: Props) {
@@ -219,6 +220,8 @@ export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, 
           Étape {etape}&nbsp;/&nbsp;{total}
         </p>
       )}
+      {/* Aide « ? » (12/12/2026) : deux phrases + « En savoir plus » (fiche « Faire un exercice », ou « Je bloque » quand le bouton est là). */}
+      {!projection && <AidePage variante="generateur" />}
       {!projection && <BoutonLecture variante="etape" />}
     </div>
   );

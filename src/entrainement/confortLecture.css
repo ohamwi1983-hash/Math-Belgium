@@ -52,6 +52,10 @@
 
 /* ---------- Bouton « Aa » dans la barre du générateur ---------- */
 .entrainement .gen-barre {
+  grid-template-columns: 44px minmax(0, 1fr) auto auto auto;
+}
+/* Sans « Étape n / N » (générateur sans puces) : une colonne de moins (aide « ? » puis « Aa », 12/12/2026). */
+.entrainement .gen-barre:not(:has(.gen-barre-etape)) {
   grid-template-columns: 44px minmax(0, 1fr) auto auto;
 }
 .entrainement .gen-barre .btn-lecture {

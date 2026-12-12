@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCompte } from '../../lib/compteContexte'
-import { IconeAccueil, IconeAdmin, IconeProfil, IconeRetour, IconeSortie } from './IconesEspace'
+import { IconeAccueil, IconeAdmin, IconeAide, IconeProfil, IconeRetour, IconeSortie } from './IconesEspace'
+import { GUIDE_PROFESSEUR } from '../../lib/liensGuide'
 
 /** Téléphone : tiroir par le bas (voile) ; au-delà, liste déroulante ancrée à droite. */
 const TELEPHONE = '(max-width: 759px)'
@@ -24,7 +25,7 @@ interface Destination {
  * - Connecté : pastille ronde (initiale du nom affiché) + ▾, `aria-label="Mon compte"`. Le menu (réduit le
  *   27/11/2026 : les outils sont dans le menu « Espace professeur » des pages professeur, `MenuEspace`) :
  *   en-tête (initiale, nom), « Espace professeur » (`/espace`, « Tu es ici » sur toute page professeur),
- *   « Retour au site élève », Administration (admin seulement), « Se déconnecter » à part. Téléphone : tiroir par le bas avec
+ *   « Guide et aide » (`/guide/professeur`, 12/12/2026), « Retour au site élève », Administration (admin seulement), « Se déconnecter » à part. Téléphone : tiroir par le bas avec
  *   voile (voile, Échap, lien ou glisser vers le bas pour fermer) ; ordinateur : liste déroulante
  *   (clic à côté, Échap, Tab hors du menu). Ouvert : focus sur le premier lien ; fermé par Échap / voile :
  *   focus rendu au bouton.
@@ -96,6 +97,7 @@ export function MenuCompte() {
   const espaceIci = ['/espace', '/carnet', '/coffre', '/profil', '/exercice', '/evaluation', '/partage'].some((d) => chemin === d || chemin.startsWith(`${d}/`)) || /^\/[^/]+\/[^/]+\/exercices$/.test(chemin)
   const liens: Destination[] = [
     { to: '/espace', libelle: 'Espace professeur', icone: <IconeAccueil mode="compte" />, prefixe: true },
+    { to: GUIDE_PROFESSEUR, libelle: 'Guide et aide', icone: <IconeAide mode="compte" /> },
     { to: '/', libelle: 'Retour au site élève', icone: <IconeRetour mode="compte" /> },
     ...(admin ? [{ to: '/admin', libelle: 'Administration', icone: <IconeAdmin mode="compte" />, badge: 'admin' }] : []),
   ]

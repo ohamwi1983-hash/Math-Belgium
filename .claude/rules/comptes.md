@@ -1,6 +1,8 @@
 ---
 paths:
   - "src/lib/supabase.ts"
+  - "src/lib/aidesProfesseur.ts"
+  - "src/lib/nouveautes.ts"
   - "src/lib/compte*"
   - "src/lib/coffre*"
   - "src/lib/questionsFigees*"
@@ -3072,3 +3074,31 @@ recharger `/evaluation` → Générer → « Enregistrer dans mes documents » �
 modifications » → Mes documents → section « Versions » (2 versions) → « Revenir à cette version ». À vérifier contre le vrai
 projet : numéro et date posés par la base, borne de 10, filtre jsonb de la fiche du carnet (`contenu->rattachement->>evenementId`),
 partage sans `rattachement`.
+
+
+## Aides « ? », visite guidée et Nouveautés (12/12/2026, chantier « Guide et aides », lot G2, AUCUNE migration)
+
+Maquettes `04-aide-prof-bulle-ordi`, `06-visite-prof-bulle`, `07-carte-nouveautes-ordi`. Côté élève et logique commune :
+`cote-eleve.md`, « Aides « ? » et guide ». Rien n'est envoyé : visite et Nouveautés sont mémorisées dans le navigateur.
+- **« ? » sur toutes les pages professeur** (même bouton et même bulle que l'élève, dans `SiteHeader`), VOUVOIEMENT,
+  `lib/aidesProfesseur.ts` : deux phrases + « En savoir plus dans le guide › » vers la fiche du contrat — `/espace` →
+  `tableau-de-bord` (+ « Revoir la visite guidée ») ; `/carnet`, `/carnet/aujourdhui`, `/carnet/semaine`,
+  `/carnet/classe/:id` → `noter-seance` ; `/carnet/annoncer`, `/carnet/agenda` → `annoncer` ; `/carnet/horaire`,
+  `/carnet/classes`, `/carnet/reglages` → `horaire` ; `/carnet/classe/:id/eleves` → `page-classe` ; `/evaluation` →
+  `evaluation-series` ; `/exercice` et `/…/exercices` (professeur connecté) → `feuille-exercices` ; `/…/imprimer` →
+  `imprimer-chapitre` ; `/coffre`, `/partage/:jeton` → `partager` ; `/profil` → `en-tete-copies`, `/profil#ordre-chapitres` →
+  `ordre-chapitres` ; `/espace/preparer` → `preparer-projeter` (`#remediation` → `remediation`) ; connexion, inscription,
+  mot de passe → `/guide/professeur`. Administration : aucune aide (hors du guide).
+- **« Guide et aide »** (`/guide/professeur`, icône `IconeAide`) : colonne du menu `MenuEspace` (avant « Retour au site
+  élève ») et menu du compte (`MenuCompte`, seul accès sur téléphone).
+- **Visite guidée du tableau de bord** (`components/compte/VisiteEspace.tsx`, mécanique `Visite`) : 5 bulles — menu
+  (`data-visite="menu"` sur `ul.ep-portes` ET la barre du bas), Aujourd'hui, À venir, Premiers pas (sautée si la carte est
+  masquée), « ? » — à la PREMIÈRE arrivée sur `/espace` une fois les données lues (clé `espace:visite` = `1`), relancée par
+  « Revoir la visite guidée » (événement `visite:espace`) et par **`/espace?visite=espace`** (`LIEN_VISITE_ESPACE`, pour le
+  guide ; paramètre retiré de l'adresse). Dernier bouton « Terminer ».
+- **Carte « Nouveautés »** (`components/compte/CarteNouveautes.tsx` + `nouveautes.css`, au-dessus de « Premiers pas ») :
+  liste VERSIONNÉE `lib/nouveautes.ts` (`NOUVEAUTES` : `id`, date, 3 lignes au plus — icône, titre, phrase, lien vers une
+  fiche —, bouton « Découvrir le nouveau guide »), affichée tant que sa version n'est pas masquée (`espace:nouveautes-masquees`
+  = id) ; « Masquer » → note « Nouveautés masquées. Vous les retrouvez dans le guide. » (focus). Une nouvelle version = un
+  nouvel `id` : la carte revient d'elle-même. Première version (12/12/2026) : traceur réduit comme une fenêtre, aire exacte
+  et cadres déplaçables, parcours élève plus clair, nouveau guide.

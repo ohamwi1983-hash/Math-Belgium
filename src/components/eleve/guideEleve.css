@@ -60,6 +60,21 @@
 .ge-aide-bulle p { margin: 0 0 8px; }
 .ge-aide-titre { font: 700 16px/1.3 var(--sans); color: var(--ink); }
 .ge-aide-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; margin-top: 2px; }
+/* « En savoir plus › » vers le guide (12/12/2026, maquette 04) : sous un filet, cible ≥ 44 px. */
+.ge-aide-bulle .ge-aide-guide { margin: 4px 0 0; padding-top: 2px; border-top: 1px solid var(--line-soft); }
+.ge-aide-lien {
+  display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; color: var(--accent-ink); font: 600 15px/1.3 var(--sans);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.ge-aide-lien:hover { color: var(--ink); }
+.ge-aide-lien:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.ge-aide-actions:has(.ge-lien-bouton) { justify-content: space-between; }
+/* Dans la barre d'un générateur : le cadre (`cadre.css`, `theme.css`) stylise boutons et paragraphes — on reprend la main. */
+.entrainement .ge-aide-generateur .ge-aide-bouton { padding: 0; min-width: 44px; min-height: 44px; background: var(--surface); color: var(--ink-soft); box-shadow: none; }
+.entrainement .ge-aide-generateur .ge-aide-bouton[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.entrainement .ge-aide-generateur .ge-aide-bulle { z-index: 320; }
+.entrainement .ge-aide-generateur .ge-aide-bulle p { font-size: 15.5px; color: var(--ink); }
+.entrainement .ge-aide-generateur .ge-aide-bulle .ge-aide-titre { font: 700 16px/1.3 var(--sans); }
 @media (max-width: 480px) {
   /* Bulle calée sur l'écran (le bouton est près du bord droit). */
   .ge-aide { position: static; }
@@ -77,6 +92,7 @@
   background: inherit; transform: rotate(45deg); border-radius: 2px;
 }
 .ge-visite.au-dessus::before { top: auto; bottom: -7px; }
+.ge-visite.a-droite::before { top: calc(var(--fleche, 40px) - 7px); left: -7px; }
 .ge-visite.sans-fleche::before { display: none; }
 .ge-visite:focus { outline: none; }
 .ge-visite:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

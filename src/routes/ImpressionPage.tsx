@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import '../components/impression/impression.css'
 import { PageReservee } from '../components/compte/PageReservee'
 import { SiteHeader } from '../components/SiteHeader'
+import { AidePage } from '../components/eleve/AidePage'
 import { ChapterPage } from '../components/chapter/ChapterPage'
 import { ImpressionPanneau } from '../components/chapter/impressionContexte'
 import { RichText } from '../components/Math'
@@ -246,6 +247,10 @@ function PanneauImpression({ chapter: brut }: { chapter: ChapterContent }) {
           </Link>
           <span className="imp-fil">
             {niveau?.label ?? chapter.level} · {chapter.title}
+          </span>
+          {/* Aide « ? » (12/12/2026) : ce panneau n'a pas l'en-tête du site. */}
+          <span className="imp-aide">
+            <AidePage />
           </span>
         </header>
         <main className="imp-contenu">

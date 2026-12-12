@@ -1,0 +1,43 @@
+/* Carte « Nouveautés » du tableau de bord (12/12/2026, maquette 07) — jetons du site (clair, sombre, thèmes). */
+.ep-carte.nv { position: relative; border-left: 6px solid var(--sky); padding: 16px 20px 18px; }
+.nv-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.nv-pastille {
+  display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--accent-soft-line);
+  background: var(--accent-soft); color: var(--accent-ink); font: 700 13.5px/1.5 var(--sans);
+}
+.nv-titre { margin: 0; flex: 1 1 auto; font: 600 clamp(19px, 2.4vw, 23px)/1.25 var(--serif, Georgia, serif); color: var(--ink); }
+.nv-masquer {
+  margin-left: auto; min-height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; border-radius: 8px;
+  font: 500 15px/1.2 var(--sans); color: var(--ink-soft);
+}
+.nv-masquer:hover { color: var(--ink); background: var(--surface-2); }
+.nv-masquer:focus-visible, .nv-lien:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nv-liste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.nv-ligne { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line-soft); min-width: 0; }
+.nv-icone {
+  flex: none; width: 36px; height: 36px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+  font: italic 600 15px/1 var(--serif, Georgia, serif);
+}
+.nv-i-traceur { background: var(--sky-soft); color: var(--sky-ink); }
+.nv-i-aire { background: var(--accent-soft); color: var(--accent-ink); font-size: 20px; }
+.nv-i-eleve { background: var(--good-soft); color: var(--good); }
+.nv-i-guide { background: var(--plan-soft); color: var(--plan-ink); font-style: normal; }
+.nv-texte { min-width: 0; }
+.nv-texte p { margin: 0; }
+.nv-ligne-titre { font: 700 15.5px/1.3 var(--sans); color: var(--ink); }
+.nv-ligne-phrase { margin-top: 4px !important; font: 400 14.5px/1.45 var(--sans); color: var(--ink-soft); }
+.nv-lien {
+  display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; color: var(--accent-ink); font: 600 14.5px/1.3 var(--sans);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.nv-actions { margin: 12px 0 0; }
+.nv-masque-note { margin: 0; padding: 12px 16px; border: 1px dashed var(--line); border-radius: var(--ep-rayon, 14px); color: var(--ink-soft); }
+.nv-masque-note:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nv-masque-note a { color: var(--accent-ink); font-weight: 600; }
+@media (max-width: 759.98px) {
+  .ep-carte.nv { padding: 14px 14px 16px; }
+  /* « Nouveau » et « Masquer » sur la première ligne, le titre dessous. */
+  .nv-titre { order: 3; flex-basis: 100%; }
+  .nv-liste { grid-template-columns: 1fr; }
+}
+@media print { .ep-carte.nv, .nv-masque-note { display: none !important; } }

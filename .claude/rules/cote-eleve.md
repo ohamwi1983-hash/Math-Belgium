@@ -1,6 +1,11 @@
 ---
 paths:
   - "src/lecture.css"
+  - "src/components/eleve/Visite.tsx"
+  - "src/lib/aidesPages.ts"
+  - "src/lib/liensGuide.ts"
+  - "scripts/verifier-aides-pages.mjs"
+  - "scripts/verif-guide/**"
   - "src/lib/reglagesLecture.ts"
   - "src/lib/formulesDebordantes.ts"
   - "src/components/lecture/**"
@@ -715,7 +720,7 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   professeur. `<html data-barre-eleve>` réserve 68 px en bas de page. Rien au pré-rendu (`window.__prerendu`).
 - **Aide « ? »** (`components/eleve/AidePage.tsx`, dans `SiteHeader` entre la recherche et « Aa ») : deux phrases
   par page (`aideDePage` : accueil, M'entraîner, plan, Ma progression, classe, carte / Réviser / Exercices / étape d'un
-  chapitre ; rien sur les pages du professeur ni les générateurs) ; bulle non modale (`role="dialog"`, Échap / clic à
+  chapitre ; depuis le 12/12/2026 aussi les générateurs, et l'aide du professeur sur ses pages — section « Aides « ? » et guide » en fin de fichier) ; bulle non modale (`role="dialog"`, Échap / clic à
   côté / « Fermer », focus rendu au bouton) ; sur l'accueil, « Revoir la visite guidée ». En-tête : marque · loupe · ? ·
   Aa · Professeur sur UNE ligne — marque en 14 px sous 440 px, logo seul sous 390 px (nom gardé pour les lecteurs
   d'écran). Présent dans les pages pré-rendues (bouton seul, la bulle n'existe qu'ouverte).
@@ -769,7 +774,7 @@ logique : `tests/purs.test.ts` du dossier de travail `suite-E/` (esbuild + node)
   connu). Rien de cela en projection (`sansLiens`).
 - **Pas fait / choix** : pas de barre du bas dans les générateurs ni les étapes (barres fixes déjà là) ; pastille de
   NIVEAU non expliquée (le niveau 1–7 n'est pas affiché à l'écran des générateurs) ; « ? » absent des générateurs
-  (leur barre d'une ligne a « Aa » et « Je bloque »).
+  (leur barre d'une ligne a « Aa » et « Je bloque ») — ajouté le 12/12/2026 (section « Aides « ? » et guide »).
 - **Vérifications** (dossier de travail `suite-E/` : `cap.mjs`, `cap2.mjs`, `tests/purs.test.ts`, captures dans
   `captures/`) : build de production servi en local, iPhone 13 et 1 280 px, clair et sombre, `lire_page_classe` simulé
   (`page.route`).
@@ -1079,3 +1084,29 @@ Vérification : `scripts/verif-eleve/verif-parcours-b.mjs` (build de production 
   (gen30) », une entrée par code et par année → la page du générateur, nouvel onglet s'il n'est pas rapatrié ; code tapé en
   entier : +25). Index : 292 → 2 533 entrées (texte indexé ≈ 103 k → 246 k caractères ; le contenu est déjà dans le paquet,
   module `rechercheIndex` 3,4 → 4,9 Ko, 1,7 → 2,3 Ko compressé), toujours chargé au premier focus.
+
+
+## Aides « ? » et guide (12/12/2026, chantier « Guide et aides », lot G2)
+
+Côté professeur : `comptes.md`, « Aides « ? », visite guidée et Nouveautés ». Adresses du guide (CONTRAT avec le chantier
+qui crée les pages `/guide…`) : `lib/liensGuide.ts` (`ficheEleve`, `ficheProfesseur`, `estAdresseGuide`) — jamais écrites
+à la main ailleurs.
+- **Bulle « ? »** (`AidePage`) : deux phrases (tutoiement, français facile) + **« En savoir plus › »** sous un filet, vers
+  la fiche élève : accueil → `/guide/eleve` (+ « Revoir la visite guidée ») ; carte du chapitre et étape → `suivre-chapitre` ;
+  `#reviser` → `teste-toi` ; `#entrainer` et `/entrainer` → `faire-exercice` ; `/suivi/plan` → `preparer-interro` ; `/classe`
+  et `/classe/cours/:id` (« Revoir le cours », aide ajoutée) → `rejoindre-classe` ; `/suivi` et l'assistant (`/exercice`,
+  `/…/exercices` pour un visiteur) → `/guide/eleve` ; pages du guide : aide sans lien.
+- **Générateurs** : le « ? » est aussi dans `BarreGenerateur` (entre « Étape n / N » et « Aa », jamais en projection ;
+  grille `44px 1fr auto auto auto`, une colonne de moins sans « Étape ») : lien → `faire-exercice`, ou → `je-bloque` (et
+  phrases « Tu bloques ? … ») quand le bouton « Je bloque » est affiché au moment d'ouvrir la bulle.
+- **Lien « Guide »** discret en bas de l'accueil (`.accueil-guide` → `/guide/eleve`, 44 px).
+- **Logique** : `guideEleve.ts::aideDePage(chemin, fragment, { jeBloque })` (champs `cote`, `guide`, `visite`) ;
+  `aidesPages.ts::aideDeLaPage` réunit élève et professeur (aide du professeur sur les pages communes s'il est connecté).
+  `PAS_UN_NIVEAU` : `/admin/capsules`, `/guide/eleve`… ne sont plus pris pour un chapitre.
+- **Visite** : mécanique commune `components/eleve/Visite.tsx` (étapes `data-visite`, cible visible, sans voile, Échap,
+  focus sur la bulle puis rendu, au-dessus des barres du bas `.ge-barre` / `.ep-barre`, bulle À DROITE d'une cible haute
+  avec de la place — flèche à gauche, `.a-droite`) ; `VisiteAccueil` n'en est plus qu'une configuration (même clé, mêmes
+  textes).
+- **Contrôle au build** : `scripts/verifier-aides-pages.mjs` (dans `npm run build`) — chaque route d'`App.tsx` et du carnet
+  a son aide (deux phrases, tutoiement / vouvoiement, lien du contrat), exclusions nommées (administration, projection).
+  Une route nouvelle sans aide fait échouer le build. Playwright : `scripts/verif-guide/verif-aides.mjs`.

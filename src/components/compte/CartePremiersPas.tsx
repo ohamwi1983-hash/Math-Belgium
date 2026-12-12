@@ -85,7 +85,7 @@ export function CartePremiersPas({ donnees, ecoles, uid }: { donnees: DonneesEsp
   const tour = 2 * Math.PI * r
   const prochaine = courante ? `${courante.titre.charAt(0).toLowerCase()}${courante.titre.slice(1)}${courante.cle === 'ordre' ? ' (facultatif)' : ''}` : ''
   return (
-    <section className={`ep-carte pp${ouvert ? ' ouvert' : ''}`} aria-labelledby={`${id}-titre`}>
+    <section className={`ep-carte pp${ouvert ? ' ouvert' : ''}`} aria-labelledby={`${id}-titre`} data-visite="premiers-pas">
       <div className="pp-ligne">
         <span
           className="pp-anneau"

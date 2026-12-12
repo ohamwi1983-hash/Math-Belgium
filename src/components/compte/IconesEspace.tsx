@@ -201,6 +201,17 @@ export function IconeRetour({ mode = 'menu' }: { mode?: ModeIcone }) {
   )
 }
 
+/** Point d'interrogation dans un cercle (« Guide et aide », 12/12/2026). */
+export function IconeAide({ mode = 'menu' }: { mode?: ModeIcone }) {
+  return (
+    <svg {...proprietes(mode)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.2a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6" />
+      <path d="M12 17.2h.01" />
+    </svg>
+  )
+}
+
 /** Triangle « lecture » des boutons Projeter (plein, pas au trait). */
 export function IconeProjeter({ taille = 16 }: { taille?: number }) {
   return (

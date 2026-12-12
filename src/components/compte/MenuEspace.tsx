@@ -2,7 +2,8 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { Classe } from '../../lib/carnet'
 import { useCompte } from '../../lib/compteContexte'
-import { IconeAccueil, IconeAdmin, IconeCarnet, IconeDocuments, IconeEvaluation, IconeFeuille, IconeGroupe, IconePreparer, IconeReglages, IconeRetour, IconeSortie, type ModeIcone } from './IconesEspace'
+import { IconeAccueil, IconeAdmin, IconeAide, IconeCarnet, IconeDocuments, IconeEvaluation, IconeFeuille, IconeGroupe, IconePreparer, IconeReglages, IconeRetour, IconeSortie, type ModeIcone } from './IconesEspace'
+import { GUIDE_PROFESSEUR } from '../../lib/liensGuide'
 import './espace.css'
 
 export { IconeCarnet, IconeEvaluation, IconeFeuille }
@@ -182,11 +183,11 @@ function sousActive(s: SousEntree, soeurs: SousEntree[], chemin: string, ancre: 
  *
  * Ordinateur (≥ 760 px) : colonne de gauche — « ESPACE PROFESSEUR », Tableau de bord, Mes classes,
  * Préparer un cours, Mes documents, Réglages (sous-entrées de la porte active dépliées), puis à part
- * Administration (admin), Retour au site élève, Se déconnecter. `compact` (pages de conception, qui ont
+ * Administration (admin), Guide et aide (`/guide/professeur`, 12/12/2026), Retour au site élève, Se déconnecter. `compact` (pages de conception, qui ont
  * besoin de largeur) : de 760 à 1 359 px, colonne d'icônes (libellés lus et en infobulle).
  *
  * Téléphone (< 760 px) : barre fixe en bas Accueil · Classes · Préparer · Documents · Réglages, et les
- * sous-entrées de la porte active en onglets défilants en tête du contenu. Administration et
+ * sous-entrées de la porte active en onglets défilants en tête du contenu. Administration, Guide et aide et
  * déconnexion : menu du compte (pastille de l'en-tête).
  *
  * Changement de page : défilement en haut, ou vers l'ancre demandée (`/profil#compte`).
@@ -237,7 +238,7 @@ export function MenuEspace({ children, carnet, compact = false }: { children: Re
     <div className={`ep-cadre${compact ? ' compact' : ''}`}>
       <nav className="ep-menu" aria-label="Espace professeur">
         <p className="ep-menu-titre">Espace professeur</p>
-        <ul className="ep-portes">
+        <ul className="ep-portes" data-visite="menu">
           {PORTES.map((p) => {
             const ici = active === p.cle
             const exact = chemin === p.to && (p.sous.length === 0 || sousActive(p.sous[0], p.sous, chemin, ancre))
@@ -284,6 +285,13 @@ export function MenuEspace({ children, carnet, compact = false }: { children: Re
             </li>
           )}
           <li>
+            {/* « Guide et aide » (12/12/2026, maquette 04) : le catalogue du guide professeur, public. */}
+            <Link to={GUIDE_PROFESSEUR} className="ep-rare-lien" {...titre('Guide et aide')}>
+              <IconeAide />
+              <span className="ep-libelle">Guide et aide</span>
+            </Link>
+          </li>
+          <li>
             <Link to="/" className="ep-rare-lien" {...titre('Retour au site élève')}>
               <IconeRetour />
               <span className="ep-libelle">Retour au site élève</span>
@@ -311,7 +319,7 @@ export function MenuEspace({ children, carnet, compact = false }: { children: Re
         {children}
       </div>
 
-      <nav className="ep-barre" aria-label="Espace professeur">
+      <nav className="ep-barre" aria-label="Espace professeur" data-visite="menu">
         {PORTES.map((p) => (
           <Link key={p.cle} to={p.to} className={`ep-barre-bouton${active === p.cle ? ' active' : ''}`} aria-current={active === p.cle ? (chemin === p.to ? 'page' : 'true') : undefined}>
             {p.icone('barre')}

@@ -8,6 +8,7 @@ import { lireDernieresEtapes, lireParcours, pointAReprendre, titreCourt, type De
 import { ATTRIBUT_ANNEE, anneeDeDepart, ecrireAnneeChoisie } from '../lib/anneeAccueil'
 import { CarteMaClasse, LigneCodeClasse, PortesAccueil } from '../components/eleve/AccueilEleve'
 import { VisiteAccueil } from '../components/eleve/VisiteAccueil'
+import { GUIDE_ELEVE } from '../lib/liensGuide'
 import { lireCodeGarde } from '../lib/pageClasse'
 import { lienPreparerInterro } from '../lib/lienInterro'
 import { chapitresDuSite, numeroDuSite, ordreDuSite, ordreRegle, useOrdreDuSite, type OrdreDuSite } from '../lib/ordreChapitres'
@@ -333,6 +334,10 @@ export function HomePage() {
         })}
 
         <p className="accueil-appareil accueil-avec-annee">Ta progression reste sur cet appareil : rien n'est envoyé.</p>
+        {/* Lien discret vers le guide (12/12/2026) : tout ce que le site permet, côté élève. */}
+        <p className="accueil-guide">
+          <Link to={GUIDE_ELEVE}>Guide : tout ce que tu peux faire sur le site</Link>
+        </p>
       </main>
       <VisiteAccueil />
     </>

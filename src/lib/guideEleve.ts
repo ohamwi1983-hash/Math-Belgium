@@ -1,6 +1,7 @@
 import type { Essai } from './suiviEssais'
 import type { DevoirPublie, EtapePubliee, InterroPubliee, PageEleve } from './pageClasse'
 import { joursAvant, lienPlanRevision, nomInterro } from './pageClasse'
+import { GUIDE, GUIDE_ELEVE, GUIDE_PROFESSEUR, ficheEleve } from './liensGuide'
 
 /**
  * Côté élève plus clair (chantier E, maquettes `maquette-eleve/` du 27/11/2026) — logique PURE, sans DOM
@@ -180,25 +181,61 @@ export interface AidePage {
   titre: string
   /** Deux phrases : à quoi sert la page, quoi faire. */
   phrases: [string, string]
+  /** Côté de l'aide : élève (tutoiement, français facile) ou professeur (vouvoiement, `aidesProfesseur.ts`). */
+  cote: 'eleve' | 'professeur'
+  /** « En savoir plus › » : catalogue ou fiche du guide (`liensGuide.ts`). Absent sur les pages du guide elles-mêmes. */
+  guide?: string
+  /** Événement local qui relance la visite guidée de la page (« Revoir la visite guidée »). */
+  visite?: string
+}
+
+/** Événement local : « Revoir la visite guidée » de l'accueil (bulle « ? »). */
+export const EVENEMENT_VISITE_ACCUEIL = 'visite:relancer'
+
+/** Premiers morceaux d'adresse qui ne sont jamais un chapitre (`/{niveau}/{chapitre}`). */
+const PAS_UN_NIVEAU = new Set(['carnet', 'espace', 'admin', 'guide', 'entrainement', 'partage', 'classe', 'suivi'])
+
+const eleve = (titre: string, phrases: [string, string], guide?: string, visite?: string): AidePage => ({ titre, phrases, cote: 'eleve', ...(guide ? { guide } : {}), ...(visite ? { visite } : {}) })
+
+/** Aide des pages du guide (publiques, élève et professeur) : pas de lien « En savoir plus », on y est déjà. */
+function aideDuGuide(c: string): AidePage | null {
+  if (c === GUIDE) return { titre: 'Le guide', phrases: ['Ce guide présente tout ce que le site permet de faire, côté élève et côté professeur.', 'Choisissez « Je suis élève » ou « Je suis professeur », ou cherchez une possibilité par un mot.'], cote: 'professeur' }
+  if (c === GUIDE_ELEVE || c.startsWith(`${GUIDE_ELEVE}/`))
+    return eleve('Le guide', ['Ce guide montre tout ce que tu peux faire sur le site, sans compte.', 'Touche une carte pour lire sa fiche : elle explique, pas à pas, comment faire.'])
+  if (c === GUIDE_PROFESSEUR || c.startsWith(`${GUIDE_PROFESSEUR}/`))
+    return { titre: 'Le guide', phrases: ['Ce catalogue rassemble toutes les possibilités de l’espace professeur, domaine par domaine.', 'Ouvrez une fiche pour la suivre pas à pas ; « Revoir la visite guidée » du tableau de bord reprend l’essentiel.'], cote: 'professeur' }
+  return null
 }
 
 /**
- * Aide « ? » de chaque page côté élève, d'après l'adresse (et le fragment pour la page d'un chapitre).
- * `null` : pas d'aide (pages du professeur, générateurs — leur barre a déjà « Aa » et « Je bloque »).
+ * Aide « ? » de chaque page côté élève, d'après l'adresse (et le fragment pour la page d'un chapitre). Toujours deux
+ * phrases et, sauf sur le guide, un lien « En savoir plus › » vers la fiche élève qui correspond (`liensGuide.ts`).
+ * `jeBloque` : le bouton « Je bloque » est affiché dans le générateur (le lien mène alors à sa fiche).
+ * `null` : pas d'aide côté élève (pages du professeur, administration, projection) — l'aide du professeur est dans
+ * `aidesProfesseur.ts`, et `aidesPages.ts` réunit les deux.
  */
-export function aideDePage(chemin: string, fragment: string): AidePage | null {
+export function aideDePage(chemin: string, fragment: string, options: { jeBloque?: boolean } = {}): AidePage | null {
   const c = chemin.replace(/\/+$/, '') || '/'
-  if (c === '/') return { titre: 'L’accueil', phrases: ['Ici, tu retrouves ton année : ton cours, tes exercices et la préparation de ton interro.', 'Touche « Mon cours » pour reprendre là où tu t’étais arrêté, ou entre le code de ta classe si ton professeur t’en a donné un.'] }
-  if (c === ROUTE_ENTRAINER) return { titre: 'M’entraîner', phrases: ['Cette page sert à t’exercer sur un chapitre : une feuille à imprimer, ou un exercice corrigé tout de suite à l’écran.', 'Choisis ton chapitre, puis commence par les exercices « à revoir » : ce sont ceux qui t’ont posé problème.'] }
-  if (c === ROUTE_PLAN) return { titre: 'Préparer mon interro', phrases: ['Ce plan découpe ta révision jour par jour jusqu’à ton interro, en quelques minutes par jour.', 'Fais les tâches du jour et coche-les : si tu rates un jour, le plan se décale tout seul.'] }
-  if (c === '/suivi') return { titre: 'Ma progression', phrases: ['Cette page montre ce que tu as compris et tes derniers exercices, chapitre par chapitre.', 'Commence par « À retravailler » : chaque ligne te dit quel point relire et quel exercice refaire.'] }
-  if (c === '/classe') return { titre: 'Ma classe', phrases: ['Cette page montre ce que ton professeur a publié pour ta classe : interros, devoirs et matière vue.', 'Entre une seule fois le code donné en classe : il reste sur cet appareil, rien d’autre n’est envoyé.'] }
+  if (c === GUIDE || c.startsWith(`${GUIDE}/`)) return aideDuGuide(c)
+  if (c === '/') return eleve('L’accueil', ['Ici, tu retrouves ton année : ton cours, tes exercices et la préparation de ton interro.', 'Touche « Mon cours » pour reprendre là où tu t’étais arrêté, ou entre le code de ta classe si ton professeur t’en a donné un.'], GUIDE_ELEVE, EVENEMENT_VISITE_ACCUEIL)
+  if (c === ROUTE_ENTRAINER) return eleve('M’entraîner', ['Cette page sert à t’exercer sur un chapitre : une feuille à imprimer, ou un exercice corrigé tout de suite à l’écran.', 'Choisis ton chapitre, puis commence par les exercices « à revoir » : ce sont ceux qui t’ont posé problème.'], ficheEleve('faire-exercice'))
+  if (c === ROUTE_PLAN) return eleve('Préparer mon interro', ['Ce plan découpe ta révision jour par jour jusqu’à ton interro, en quelques minutes par jour.', 'Fais les tâches du jour et coche-les : si tu rates un jour, le plan se décale tout seul.'], ficheEleve('preparer-interro'))
+  if (c === '/suivi') return eleve('Ma progression', ['Cette page montre ce que tu as compris et tes derniers exercices, chapitre par chapitre.', 'Commence par « À retravailler » : chaque ligne te dit quel point relire et quel exercice refaire.'], GUIDE_ELEVE)
+  if (c === '/classe') return eleve('Ma classe', ['Cette page montre ce que ton professeur a publié pour ta classe : interros, devoirs et matière vue.', 'Entre une seule fois le code donné en classe : il reste sur cet appareil, rien d’autre n’est envoyé.'], ficheEleve('rejoindre-classe'))
+  if (c.startsWith('/classe/cours/')) return eleve('Revoir le cours', ['Ici, tu revois le cours comme ton professeur l’a montré en classe, avec ce qu’il a écrit dessus.', 'Touche « Suivante » pour avancer diapo par diapo ; tu peux aussi le télécharger en PDF.'], ficheEleve('rejoindre-classe'))
+  if (c === '/exercice' || /^\/[^/]+\/[^/]+\/exercices$/.test(c))
+    return eleve(NOM_ASSISTANT_ELEVE, ['Cette page fabrique une feuille d’exercices ou une interro blanche à imprimer, avec le corrigé.', 'Choisis le chapitre et ce que tu veux revoir, puis télécharge le document.'], GUIDE_ELEVE)
+  if (c.startsWith('/entrainement/')) {
+    return options.jeBloque
+      ? eleve('Un exercice corrigé', ['Tu bloques ? C’est normal : touche « Je bloque » pour revoir l’exemple du cours.', 'Ton exercice t’attend ici, rien n’est perdu.'], ficheEleve('je-bloque'))
+      : eleve('Un exercice corrigé', ['Cet exercice est corrigé tout de suite : réponds, puis valide ta réponse.', 'Touche « Aide » si tu hésites ; après deux essais sans réussir, « Je bloque » te montre l’exemple du cours.'], ficheEleve('faire-exercice'))
+  }
   const morceaux = c.split('/').filter(Boolean)
-  if (morceaux.length === 2 && morceaux[0] !== 'carnet' && morceaux[0] !== 'espace') {
-    if (fragment === 'reviser') return { titre: 'Réviser', phrases: ['Cet onglet sert à vérifier ce que tu retiens du chapitre, avec des cartes « Teste-toi » et la fiche du chapitre.', 'Réponds dans ta tête, retourne la carte, puis dis honnêtement si tu savais : les cartes « à revoir » reviennent.'] }
-    if (fragment === 'entrainer') return { titre: 'Exercices', phrases: ['Cet onglet rassemble les exercices corrigés du chapitre, point par point, et les feuilles à imprimer.', 'Choisis le point que tu viens de lire et fais 2 ou 3 exercices : la correction est immédiate.'] }
-    if (fragment && fragment !== 'projeter') return { titre: 'Un point du cours', phrases: ['Chaque point explique une idée, avec « L’essentiel » à retenir et des exemples résolus pas à pas.', 'Lis jusqu’au bout, touche « J’ai compris », puis entraîne-toi sur ce point avant de passer au suivant.'] }
-    return { titre: 'Le chapitre', phrases: ['Cette page présente le chapitre point par point : tu vois où tu en es et ce qu’il reste à lire.', 'Touche « Continuer » pour reprendre ta lecture ; les onglets « Réviser » et « Exercices » servent après.'] }
+  if (morceaux.length === 2 && !PAS_UN_NIVEAU.has(morceaux[0])) {
+    if (fragment === 'reviser') return eleve('Réviser', ['Cet onglet sert à vérifier ce que tu retiens du chapitre, avec des cartes « Teste-toi » et la fiche du chapitre.', 'Réponds dans ta tête, retourne la carte, puis dis honnêtement si tu savais : les cartes « à revoir » reviennent.'], ficheEleve('teste-toi'))
+    if (fragment === 'entrainer') return eleve('Exercices', ['Cet onglet rassemble les exercices corrigés du chapitre, point par point, et les feuilles à imprimer.', 'Choisis le point que tu viens de lire et fais 2 ou 3 exercices : la correction est immédiate.'], ficheEleve('faire-exercice'))
+    if (fragment && fragment !== 'projeter') return eleve('Un point du cours', ['Chaque point explique une idée, avec « L’essentiel » à retenir et des exemples résolus pas à pas.', 'Lis jusqu’au bout, touche « J’ai compris », puis entraîne-toi sur ce point avant de passer au suivant.'], ficheEleve('suivre-chapitre'))
+    return eleve('Le chapitre', ['Cette page présente le chapitre point par point : tu vois où tu en es et ce qu’il reste à lire.', 'Touche « Continuer » pour reprendre ta lecture ; les onglets « Réviser » et « Exercices » servent après.'], ficheEleve('suivre-chapitre'))
   }
   return null
 }

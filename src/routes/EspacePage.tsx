@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import '../components/carnet/carnet.css'
 import { BandeauEspace } from '../components/compte/BandeauEspace'
 import { CartePremiersPas as CartePremiersPasCarte } from '../components/compte/CartePremiersPas'
+import { CarteNouveautes } from '../components/compte/CarteNouveautes'
+import { VisiteEspace } from '../components/compte/VisiteEspace'
 import { IconeTrait } from '../components/compte/IconesEspace'
 import { MenuEspace, PORTES } from '../components/compte/MenuEspace'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
@@ -110,11 +112,13 @@ function TableauDeBord() {
           </div>
         )}
 
+        {/* Nouveautés (12/12/2026, maquette 07) : versionnées dans `lib/nouveautes.ts`, masquables. */}
+        <CarteNouveautes />
         <CartePremiersPas donnees={donnees} />
         <MatiereANoter client={client} classes={classes} onEnregistre={() => void charger()} />
 
         <div className="ep-tdb-haut">
-          <section className="ep-carte ep-nuit ep-aujourdhui" aria-labelledby={`${id}-auj`}>
+          <section className="ep-carte ep-nuit ep-aujourdhui" aria-labelledby={`${id}-auj`} data-visite="aujourdhui">
             <div className="ep-carte-tete">
               <h2 id={`${id}-auj`}>Aujourd'hui</h2>
               <Link className="ep-bouton clair" to="/carnet/semaine">
@@ -124,7 +128,7 @@ function TableauDeBord() {
             <Aujourdhui donnees={donnees} jour={jour} erreur={erreur !== null} aujourdhui={aujourdhui} minutes={minutes} />
           </section>
 
-          <section className="ep-carte ep-avenir" aria-labelledby={`${id}-avenir`}>
+          <section className="ep-carte ep-avenir" aria-labelledby={`${id}-avenir`} data-visite="avenir">
             <div className="ep-carte-tete">
               <h2 id={`${id}-avenir`}>À venir</h2>
               <Link className="ep-lien" to="/carnet/agenda">
@@ -187,6 +191,8 @@ function TableauDeBord() {
           ))}
         </section>
       </MenuEspace>
+      {/* Visite guidée (12/12/2026, maquette 06) : première arrivée, « ? », ou `?visite=espace`. */}
+      <VisiteEspace pret={donnees !== null || erreur !== null} />
     </div>
   )
 }

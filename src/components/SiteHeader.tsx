@@ -34,7 +34,7 @@ export function SiteHeader({ breadcrumb }: { breadcrumb?: { label: string; to?: 
           </nav>
         )}
         <RechercheSite />
-        {/* Aide « ? » des pages côté élève (deux phrases ; rien sur les pages du professeur). */}
+        {/* Aide « ? » de la page : élève (tutoiement) ou professeur (vouvoiement), deux phrases + lien vers le guide. */}
         <AidePage />
         <BoutonLecture variante="entete" />
         {avecCompte && <MenuCompte />}
