@@ -75,6 +75,21 @@ correction, `/admin`).
 - Playwright : `scripts/verif-guide/verif-guide.mjs --dist <dist> [--captures <dossier>]` (`PORT_VERIF`) — toutes les pages
   sur iPhone 13 et 1 280 × 800, pré-rendu, recherche, bascule, filtre, ancre, thème sombre, précache, poids.
 
+## Vitrine, lot B (12/12/2026) : Mes classes, page de classe, Mes documents, Réglages, et les 7 parties élève en images
+
+- Données : `deplies/professeur-{classes,page-classe,documents,reglages}.ts` (32 cartes, `classes` a des filtres par écran)
+  et `deplies/eleve-*.ts` (34 cartes, `rapport: 1.4`, une image de téléphone). Chaque texte décrit l'image, rien de plus.
+- Scènes : `scripts/guide/scenes/vitrine-b-professeur.mjs` (`pb-*`, build de test + faux compte) et `vitrine-b-eleve.mjs`
+  (`ee-*`, téléphone, build de production ; `ee-code`, `ee-classe`, `ee-revoir`, `ee-ordre` : faux compte, le carnet publie
+  d'abord la page de classe). Aucune ne part d'une `url` : `aller()` fige l'heure (27/11/2026 10 h), pose la visite comme faite
+  et les données d'exemple (élève : `localStorage` ; professeur : `faux-supabase:db-suivante` = tables remplacées au chargement
+  suivant — « pas encore compris » reçus, cours projeté publié, ordre des chapitres), puis `cadrer()` ÉCRIT `scene.cadre` au
+  format exact de la carte (16:9 professeur, 1,4 élève) : la carte n'a pas de `cadre` en %. Pièges : dans une étape, tout le
+  chapitre est dans le DOM — viser `:visible` ; le QR et le lien de partage affichent l'adresse du serveur local →
+  `hote()` la remplace par celle du site avant la capture ; « Écouter » : moteur de voix factice (`FAUSSE_VOIX`, la phrase
+  reste « en cours »). Poids : 66 images, ≈ 2 Mo (12–47 Ko chacune ; qualité 0,66 côté élève, plus basse pour les plus chargées).
+- Vérification : `scripts/verif-guide/verif-vitrine-b.mjs --dist <dist> [--captures <dossier>]` (`PORT_VERIF`, défaut 5637).
+
 ## Maintenance
 
 Toute nouvelle fonction VISIBLE met à jour le catalogue (une carte dans le bon domaine, `nouveau: true` quelques semaines) et,
