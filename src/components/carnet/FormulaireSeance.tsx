@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { motPoint, prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { RichText } from '../Math'
 import { findChapter, LEVELS } from '../../content/chaptersIndex'
 import {
@@ -653,7 +654,7 @@ export function FormulaireSeance({
                         onChange={() => basculer(unites, !toutes)}
                       />
                       <span className="carnet-case-texte">
-                        {section.numero}. <RichText text={section.titre} />
+                        {prefixeNumeroPoint(section.numero)}<RichText text={section.titre} />
                         {section.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                       </span>
                       {etat && <span className="carnet-vu-le">{etat}</span>}
@@ -689,7 +690,7 @@ export function FormulaireSeance({
                     <label className="carnet-case" key={g.id}>
                       <input type="checkbox" checked={gens.has(g.id)} onChange={(e) => setGens((avant) => basculerDans(avant, g.id, e.target.checked))} />
                       <span>
-                        {section ? `${section.numero}. ` : 'Synthèse · '}
+                        {section ? prefixeNumeroPoint(section.numero) : 'Synthèse · '}
                         <RichText text={g.titre} />
                       </span>
                     </label>
@@ -832,11 +833,11 @@ export function FormulaireSeance({
                               }}
                             />
                             <span className="carnet-case-texte">
-                              {s.numero}. <RichText text={s.titre} />
+                              {prefixeNumeroPoint(s.numero)}<RichText text={s.titre} />
                             </span>
                           </label>
                           {gensSection.length > 0 && (
-                            <div className="carnet-eval-gens" role="group" aria-label={`Exercices du point ${s.numero}`}>
+                            <div className="carnet-eval-gens" role="group" aria-label={`Exercices du ${motPoint(s.numero, s.titre)}`}>
                               {gensSection.map((g) => (
                                 <label className="carnet-case" key={g.generatorId}>
                                   <input type="checkbox" checked={!decochesEval.has(g.generatorId)} onChange={(e) => setDecochesEval((avant) => basculerDans(avant, g.generatorId, !e.target.checked))} />

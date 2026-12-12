@@ -68,6 +68,22 @@ export function pointDe(section: Pick<ChapterSection, 'number' | 'title' | 'titr
   return majuscule ? `P${t.slice(1)}` : t
 }
 
+/** « 3. » devant un titre (numéro affiché `n`), rien pour un point masqué (0). */
+export function prefixeNumeroPoint(n: number | null | undefined): string {
+  return n && n > 0 ? `${n}. ` : ''
+}
+
+/** « point 3 », ou « point « titre » » pour un point masqué (numéro 0 / null). */
+export function motPoint(n: number | null | undefined, titre: string, majuscule = false): string {
+  const t = n && n > 0 ? `point ${n}` : `point « ${titre.replace(/\$([^$]+)\$/g, '$1')} »`
+  return majuscule ? `P${t.slice(1)}` : t
+}
+
+/** Ce qui tient lieu de numéro dans une liste « points 2, 3 et … » : le numéro, ou « « titre » » (point masqué, 0). */
+export function nomNumero(n: number | null | undefined, titre: string): string {
+  return n && n > 0 ? String(n) : `« ${titre.replace(/\$([^$]+)\$/g, '$1')} »`
+}
+
 /** « 3. » devant un titre, rien pour un point masqué. */
 export function prefixeNumero(section: Pick<ChapterSection, 'number'>): string {
   return section.number > 0 ? `${section.number}. ` : ''

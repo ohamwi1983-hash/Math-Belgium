@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react'
+import { nomNumero, prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { useNavigate } from 'react-router-dom'
 import { findChapter } from '../../content/chaptersIndex'
 import { ajouterJours } from '../../lib/calendrierFwb'
@@ -35,14 +36,17 @@ export function EvaluationMatiere({ classe, seances, derniereEvaluation = null }
   const apercu = resultat?.matiere?.chapitres.map((c) => {
     const chapitre = findChapter(resultat.matiere!.levelSlug, c.slug)
     const structure = chapitre ? structureChapitre(chapitre) : []
-    const numeros = c.sections.map((s) => structure.find((x) => x.id === s)?.numero).filter((n): n is number => n !== undefined)
+    const numeros = c.sections.flatMap((s) => {
+      const x = structure.find((y) => y.id === s)
+      return x ? [nomNumero(x.numero, texteBrut(x.titre))] : []
+    })
     return {
       slug: c.slug,
       titre: chapitre ? `Ch. ${numeroRepere(chapitre)} — ${texteBrut(chapitre.title)}` : c.slug,
       court: chapitre ? `Ch. ${numeroRepere(chapitre)}${numeros.length > 0 ? ` ${listePoints(numeros)}` : ''}` : c.slug,
       sections: c.sections.map((s) => {
         const sec = structure.find((x) => x.id === s)
-        return sec ? `${sec.numero}. ${texteBrut(sec.titre)}` : s
+        return sec ? `${prefixeNumeroPoint(sec.numero)}${texteBrut(sec.titre)}` : s
       }),
     }
   })

@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
+import { motPoint, nomNumero } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { findChapter } from '../../content/chaptersIndex'
@@ -217,13 +218,13 @@ export function FormulaireMatiere({
                     />
                     <span className="mv-case-texte">
                       <span>
-                        Point {e.numero} — <RichText text={partie?.titre ?? e.titre} />
+                        {e.numero > 0 ? `Point ${e.numero} — ` : ''}<RichText text={partie?.titre ?? e.titre} />
                       </span>
                       <small>{partiel ? `${e.vues} diapo${e.vues > 1 ? 's' : ''} sur ${e.total} : vu en partie` : `${e.total} diapo${e.total > 1 ? 's' : ''} sur ${e.total} montrée${e.total > 1 ? 's' : ''}`}</small>
                     </span>
                   </label>
                   {montrerSous && (
-                    <ul className="mv-sous" aria-label={`Parties du point ${e.numero}`}>
+                    <ul className="mv-sous" aria-label={`Parties du ${motPoint(e.numero, e.titre)}`}>
                       {partie!.sousParties.map((p) => (
                         <li key={p.id}>
                           <label className="mv-case mv-case--sous">
@@ -339,7 +340,7 @@ function capitale(t: string): string {
 export function resumeProposition(p: PropositionMatiere): string {
   const c = findChapter(p.niveau, p.chapitre)
   const titre = c ? titreCourtChapitre(c.slug, texteBrut(c.title)) : p.chapitre
-  const nums = p.etapes.map((e) => e.numero)
+  const nums = p.etapes.map((e) => nomNumero(e.numero, e.titre))
   const etapes = nums.length === 0 ? '' : nums.length === 1 ? `, point ${nums[0]}` : `, points ${nums.slice(0, -1).join(', ')} et ${nums[nums.length - 1]}`
   const ex = p.generateurs.length ? ` · ${p.generateurs.length} exercice${p.generateurs.length > 1 ? 's' : ''}` : ''
   return `${titre}${etapes}${ex}`

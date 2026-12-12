@@ -15,6 +15,7 @@
  *   PARTIR DES TITRES des parties cochées, que le professeur reformule avant de copier ; jamais
  *   présentée comme venant du programme.
  */
+import { nomNumero } from './ordrePoints'
 import { findChapter } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
 import { predicatSuppression, dateJourLong, type Evenement, type ClasseAgenda } from './agendaEvenements'
@@ -318,7 +319,7 @@ export function donneesTexteAgenda(
   const gens = chapitre ? generateursChapitre(chapitre) : []
   const absolu = (u: string) => (u.startsWith('/') ? `https://math-belgium.vercel.app${u}` : u)
   const lien = (g: { chantier: string; id: string }) => (options.lienGenerateur ? absolu(options.lienGenerateur(g.chantier, g.id)) : '')
-  const parties: PartieTexte[] = lignesPartiesVues(seance.parties, structure).map((l) => ({ titre: `Point ${l.numero} : ${l.titreSection}`, sousParties: l.sousParties, url: `${base}#${l.sectionId}` }))
+  const parties: PartieTexte[] = lignesPartiesVues(seance.parties, structure).map((l) => ({ titre: l.numero > 0 ? `Point ${l.numero} : ${l.titreSection}` : l.titreSection, sousParties: l.sousParties, url: `${base}#${l.sectionId}` }))
   // Processus : exercices faits en classe ET exercices joints au devoir.
   const vus = gens.filter((g) => seance.generateurs.includes(g.id) || (seance.devoir_generateurs ?? []).includes(g.id)).map((g) => ({ id: g.id, titre: texteBrut(g.titre) }))
   const processus = options.processusDe ? processusDeduits(vus, options.processusDe) : []
@@ -330,7 +331,7 @@ export function donneesTexteAgenda(
   if (t) {
     const sections = structure.filter((s) => (seance.evaluation_parties ?? []).includes(s.id))
     const themes = sections.map((s) => minusculeInitiale(texteBrut(chapitre?.sections.find((x) => x.id === s.id)?.titreCourt ?? s.titre)))
-    const numeros = sections.map((s) => String(s.numero))
+    const numeros = sections.map((s) => nomNumero(s.numero, texteBrut(s.titre)))
     const entrainementEleve = chapitre ? absolu(urlEntrainementEleve(seance.niveau, seance.chapitre, sections.map((s) => s.id), seance.evaluation_generateurs ?? [])) : undefined
     if (t === 'faite') evaluation = { type: t, date: seance.date_seance, heure: null, numeros, themes }
     else if (options.evenement) evaluation = { type: t, date: options.evenement.du, heure: heureEvenementTexte(options.evenement), numeros, themes, ...(entrainementEleve ? { entrainementEleve } : {}) }

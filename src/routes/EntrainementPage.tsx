@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { numeroAffichePoint, reglagePointsDe, useOrdrePointsDuSite } from '../lib/ordrePoints'
 import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { findChapter, trouverSectionGenerateur } from '../content/chaptersIndex'
 import { ENTRAINEMENT_REGISTRY, LEVEL_LABELS } from '../entrainement/registry'
@@ -134,12 +135,14 @@ export function EntrainementPage() {
   }, [])
 
   const { ordre } = useOrdreChapitres()
+  // « Mon ordre des points » : numéro du point dans l'ordre du professeur / de la classe (`null` : masqué, nommé).
+  const { ordre: ordrePoints } = useOrdrePointsDuSite()
   const section = useMemo(() => {
     if (!entry || !generatorId) return undefined
     const chapter = findChapter(entry.chantier, entry.chapitreSlug)
     const trouvee = chapter ? trouverSectionGenerateur(chapter, generatorId) : undefined
-    return trouvee && chapter ? { ...trouvee, number: chapter.sections.find((s) => s.id === trouvee.id)?.number ?? null } : undefined
-  }, [entry, generatorId])
+    return trouvee && chapter ? { ...trouvee, number: numeroAffichePoint(chapter, trouvee.id, reglagePointsDe(ordrePoints, chapter)) } : undefined
+  }, [entry, generatorId, ordrePoints])
 
   if (!entry || entry.chantier !== chantier) return <Navigate to="/" replace />
   const chapitreGen = findChapter(entry.chantier, entry.chapitreSlug)

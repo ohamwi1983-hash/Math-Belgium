@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { motPoint } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import { dateLocale, garderPage, lirePageGardee, pageAuJour, type PageEleve } from '../../lib/pageClasse'
 import { ROUTE_PLAN, lienEntrainer, resumeClasse } from '../../lib/guideEleve'
@@ -41,7 +42,10 @@ export interface RepriseAccueil {
   /** Titre du chapitre. */
   chapitre: string
   slug: string
+  /** Numéro AFFICHÉ du point (« Mon ordre des points » ; 0 = masqué, chez le professeur seulement). */
   numero: number
+  /** Titre court du point (nommé à la place d'un numéro s'il est masqué). */
+  titre?: string
   href: string
   /** Chapitre terminé (tous les points compris, 12/12/2026) : titre du chapitre suivant (`href` y mène), ou `null` si
    * c'était le dernier de l'année (`href` mène au chapitre, qui affiche « Chapitre terminé »). Absent : chapitre en cours. */
@@ -50,7 +54,7 @@ export interface RepriseAccueil {
 
 /** Texte de la porte « Mon cours » : point à reprendre (le premier pas encore compris), chapitre suivant, ou fini. */
 function texteReprise(r: RepriseAccueil): string {
-  if (r.suivant === undefined) return `Reprendre : ${r.chapitre}, point ${r.numero}`
+  if (r.suivant === undefined) return `Reprendre : ${r.chapitre}, ${motPoint(r.numero, r.titre ?? '')}`
   return r.suivant ? `Chapitre suivant : ${r.suivant}` : `Chapitre terminé : ${r.chapitre}`
 }
 

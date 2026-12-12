@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { nomNumero } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import { findChapter } from '../../content/chaptersIndex'
 import { dateCourte, generateursChapitre, slugTitre, structureChapitre, texteBrut, type Classe, type Seance } from '../../lib/carnet'
@@ -88,7 +89,7 @@ export function CarteSeance({ seance, compacte = false, titreId }: { seance: Sea
   const chapitre = findChapter(seance.niveau, seance.chapitre)
   const exercicesDevoir = chapitre ? generateursChapitre(chapitre).filter((g) => (seance.devoir_generateurs ?? []).includes(g.id)).map((g) => texteBrut(g.titre)) : (seance.devoir_generateurs ?? [])
   const evenement = evenementDeSeance(ctx, seance)
-  const sectionsEval = chapitre ? structureChapitre(chapitre).filter((x) => (seance.evaluation_parties ?? []).includes(x.id)).map((x) => x.numero) : []
+  const sectionsEval = chapitre ? structureChapitre(chapitre).filter((x) => (seance.evaluation_parties ?? []).includes(x.id)).map((x) => nomNumero(x.numero, x.titre)) : []
   const texteEvaluation = seance.evaluation_type
     ? [
         seance.evaluation_type === 'faite' ? 'interro faite en classe' : seance.evaluation_type === 'bilan' ? 'contrôle-bilan annoncé' : 'interro annoncée',

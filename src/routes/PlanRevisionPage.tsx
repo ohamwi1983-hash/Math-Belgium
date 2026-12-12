@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { RichText } from '../components/Math'
 import { LEVELS, type LevelEntry } from '../content/chaptersIndex'
-import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
+import { chapitreDuSite, motPoint, ordrePointsDuSite } from '../lib/ordrePoints'
 import { chapitresDuSite, numeroDuSite, ordreDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import type { ChapterContent } from '../content/types'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
@@ -165,7 +165,7 @@ function etapesDuPlan(cles: string[], suivi: SuiviChapitre[], gens: string[] = [
       res.push({
         cle,
         numero: e.section.number,
-        titre: plusieursChapitres ? `${chapitreCourt(c.chapter)}, point ${e.section.number}` : `Point ${e.section.number}`,
+        titre: plusieursChapitres ? `${chapitreCourt(c.chapter)}, ${motPoint(e.section.number, e.titre)}` : motPoint(e.section.number, e.titre, true),
         titreCourt: e.titre,
         generateurs: liste,
         cartes: e.cartesTotal,

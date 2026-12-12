@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
+import { motPoint } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import { RichText } from '../Math'
 import { generatorLink } from '../../lib/generatorLink'
@@ -113,7 +114,7 @@ export function BlocEvaluation({
               {ch.points.map((p) => (
                 <li key={p.id} className="be-point">
                   <span className="be-point-titre">
-                    <span className="be-num">{p.numero}.</span> <RichText text={p.titre} />
+                    {p.numero > 0 && <span className="be-num">{p.numero}.</span>} <RichText text={p.titre} />
                   </span>
                   {p.precision && (
                     <span className="be-precision">
@@ -121,7 +122,7 @@ export function BlocEvaluation({
                     </span>
                   )}
                   {p.exercices.length > 0 && (
-                    <ul className="be-exos" aria-label={`Exercices du point ${p.numero}`}>
+                    <ul className="be-exos" aria-label={`Exercices du ${motPoint(p.numero, p.titre)}`}>
                       {p.exercices.map((x) => (
                         <li key={x.id} className="be-exo">
                           {x.competence && (

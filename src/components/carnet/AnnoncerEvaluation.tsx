@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { motPoint } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import { RichText } from '../Math'
 import { BandeauEspace } from '../compte/BandeauEspace'
@@ -619,14 +620,14 @@ export function AnnoncerEvaluation({
                             <label className="annonce-case">
                               <input type="checkbox" checked={coche} aria-invalid={erreurs.etapes ? true : undefined} onChange={() => changerBloc(b.cle, (x) => ({ ...x, points: basculer(x.points, sec.id) }))} />
                               <span>
-                                <strong>{sec.numero}.</strong> <RichText text={sec.titre} /> <span className={`annonce-etat ${e?.etat ?? 'pas-vue'}`}>{texteVu(e, aujourdhui)}</span>
+                                {sec.numero > 0 && <strong>{sec.numero}.</strong>} <RichText text={sec.titre} /> <span className={`annonce-etat ${e?.etat ?? 'pas-vue'}`}>{texteVu(e, aujourdhui)}</span>
                                 {sec.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                                 {enModif && pointsApres.has(k) && !pointsAvant.has(k) && <Marque quoi="ajoute" />}
                                 {enModif && !pointsApres.has(k) && pointsAvant.has(k) && <Marque quoi="retire" />}
                               </span>
                             </label>
                             {coche && exos.length > 0 && (
-                              <ul className="annonce-exos" aria-label={`Exercices du point ${sec.numero}`}>
+                              <ul className="annonce-exos" aria-label={`Exercices du ${motPoint(sec.numero, sec.titre)}`}>
                                 {exos.map((x) => {
                                   const retire = b.retires.includes(x.id)
                                   return (
@@ -755,7 +756,7 @@ export function AnnoncerEvaluation({
                       <label key={s.id} className="annonce-case">
                         <input type="checkbox" checked={etapesD.has(s.id)} onChange={() => setEtapesD((avant) => new Set(basculer([...avant], s.id)))} />
                         <span>
-                          <strong>{s.numero}.</strong> <RichText text={s.titre} /> <span className={`annonce-etat ${e?.etat ?? 'pas-vue'}`}>{texteVu(e, aujourdhui)}</span>
+                          {s.numero > 0 && <strong>{s.numero}.</strong>} <RichText text={s.titre} /> <span className={`annonce-etat ${e?.etat ?? 'pas-vue'}`}>{texteVu(e, aujourdhui)}</span>
                         </span>
                       </label>
                     )

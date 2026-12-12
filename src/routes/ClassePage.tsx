@@ -1,4 +1,4 @@
-import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
+import { chapitreDuSite, motPoint, ordrePointsDuSite } from '../lib/ordrePoints'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -791,7 +791,7 @@ function CarteInterro({ interro, aujourdhui, parcoursDe }: { interro: InterroPub
                       <span className="txt">
                         {href ? (
                           <Lien href={href}>
-                            <span className="cl-sr">Point {pt.numero} : </span>
+                            <span className="cl-sr">{pt.numero > 0 ? `Point ${pt.numero}` : 'Point'} : </span>
                             <RichText text={pt.titre} />
                           </Lien>
                         ) : (
@@ -953,10 +953,10 @@ function CarteChapitre({
               const corps = (
                 <>
                   <span className={`cl-pastille ${etat === 'compris' ? 'ok' : etat === 'en-cours' ? 'cours' : ''}`} aria-hidden="true">
-                    {etat === 'compris' ? <Icone nom="coche" taille={16} epaisseur={3} /> : pt.numero}
+                    {etat === 'compris' ? <Icone nom="coche" taille={16} epaisseur={3} /> : pt.numero || '•'}
                   </span>
                   <span className="cl-point-nom">
-                    <span className="cl-sr">Point {pt.numero} : </span>
+                    <span className="cl-sr">{pt.numero > 0 ? `Point ${pt.numero}` : 'Point'} : </span>
                     <RichText text={pt.titre} />
                     <span className="cl-point-meta">
                       {etat && <span className={`cl-pill ${etat === 'compris' ? 'ok' : 'cours'}`}>{etat === 'compris' ? '✓ compris' : 'en cours'}</span>}
@@ -985,7 +985,7 @@ function CarteChapitre({
         <div className="cl-actions">
           {lienReprise && (
             <Lien href={lienReprise} className="cl-bouton cl-bouton-plein">
-              {dejaCommence ? 'Reprendre' : 'Commencer'} au point {numeroReprise}
+              {dejaCommence ? 'Reprendre' : 'Commencer'} au point{numeroReprise > 0 ? ` ${numeroReprise}` : ''}
               <Chevron />
             </Lien>
           )}
@@ -1161,7 +1161,7 @@ function LigneSeance({ s, aujourdhui, cours, code, apercu }: { s: SeancePubliee;
                     return (
                       <div key={e.id} className="cl-seance-pt">
                         <p className="cl-seance-point">
-                          <span className="n">{e.numero}.</span>
+                          {e.numero > 0 && <span className="n">{e.numero}.</span>}
                           <RichText text={e.titre} />
                         </p>
                         {precision && (
@@ -1172,13 +1172,13 @@ function LigneSeance({ s, aujourdhui, cours, code, apercu }: { s: SeancePubliee;
                         {(href || gen) && (
                           <div className="cl-seance-actions">
                             {href && (
-                              <Lien href={href} className="cl-puce" ariaLabel={`Revoir le point ${e.numero}`}>
+                              <Lien href={href} className="cl-puce" ariaLabel={`Revoir le ${motPoint(e.numero, e.titre)}`}>
                                 <Icone nom="cours" taille={18} />
                                 Revoir le point
                               </Lien>
                             )}
                             {gen && (
-                              <Lien href={gen.href} className="cl-puce entrainer" ariaLabel={`M’entraîner sur le point ${e.numero} : ${gen.titre}`}>
+                              <Lien href={gen.href} className="cl-puce entrainer" ariaLabel={`M’entraîner sur le ${motPoint(e.numero, e.titre)} : ${gen.titre}`}>
                                 <Icone nom="entrainer" taille={18} />
                                 M’entraîner
                               </Lien>

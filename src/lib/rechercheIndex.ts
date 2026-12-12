@@ -1,4 +1,4 @@
-import { reglagePointsDe, type OrdrePointsDuSite } from './ordrePoints'
+import { reglagePointsDe, siteVersProf, type OrdrePointsDuSite } from './ordrePoints'
 import { LEVELS } from '../content/chaptersIndex'
 import { numeroDuSite, rangDuSite, type OrdreChapitres } from './ordreChapitres'
 import { texteSansLiens } from './lienChapitre'
@@ -291,7 +291,11 @@ export function chercher(requete: string, anneePreferee: string | null, ordre: O
   const resultats = ordonnes.slice(0, LIMITE_RESULTATS).map(({ e }) => {
     const absentsDuTitre = mots.filter((m) => !e.normes[0].includes(m))
     const champDetail = absentsDuTitre.length ? e.autres.find((_, i) => absentsDuTitre.some((m) => e.normes[i + 1].includes(m))) : undefined
-    const ou = e.numero > 0 ? `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}` : `${e.chapitreTitre} · ${e.niveau}`
+    // Numéro AFFICHÉ (« Mon ordre des points » : celui du professeur ; point masqué : sans numéro).
+    const r = reglage(e)
+    const chap = r ? LEVELS.find((l) => l.slug === e.levelSlug)?.chapters.find((c) => c.slug === e.chapitreSlug) : undefined
+    const n = chap && e.numero > 0 ? (siteVersProf(chap, r).get(e.numero) ?? 0) : e.numero
+    const ou = n > 0 ? `${e.chapitreTitre} · point ${n} · ${e.niveau}` : `${e.chapitreTitre} · ${e.niveau}`
     const contexte =
       e.type === 'chapitre'
         ? numero(e) === null
@@ -301,7 +305,7 @@ export function chercher(requete: string, anneePreferee: string | null, ordre: O
           ? `Mot du cours · ${ou}`
           : e.type === 'exercice'
             ? `Exercice · ${ou}`
-            : `${e.chapitreTitre} · point ${e.numero} · ${e.niveau}`
+            : ou
     // Mot du cours : la forme cherchée (si ce n'est pas le mot), puis la définition (courte).
     const detail = e.resume ? surligner(`${champDetail ? `${champDetail} — ` : ''}${court(texteBrut(e.resume))}`, mots) : champDetail ? surligner(champDetail, mots) : null
     return {

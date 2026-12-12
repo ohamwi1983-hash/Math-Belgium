@@ -14,6 +14,7 @@
  *   ancienne annonce : déduites (Connaître d'office + compétences des exercices retenus).
  * Ce module ne dépend que du contenu des chapitres et de la table LÉGÈRE des générateurs (`generateursPilote.ts`).
  */
+import { nomNumero, prefixeNumeroPoint } from './ordrePoints'
 import { findChapter, LEVELS } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
 import { generateursChapitre, structureChapitre, texteBrut } from './carnet'
@@ -367,7 +368,7 @@ export function changementsEvaluation(avant: { moment: Moment; contenu: ContenuE
   const cb = apres.contenu.competences
   const comp = [...cb.filter((x) => !ca.includes(x)).map((x) => `+ ${NOM_COMPETENCE[x]}`), ...ca.filter((x) => !cb.includes(x)).map((x) => `− ${NOM_COMPETENCE[x]}`)]
   if (comp.length > 0) res.push({ quoi: 'Compétences', lignes: comp })
-  const pts = (c: ContenuEval) => new Map(c.chapitres.flatMap((ch) => ch.points.map((p) => [`${ch.slug}#${p.id}`, `${p.numero}. ${texteBrut(p.titre)}`] as const)))
+  const pts = (c: ContenuEval) => new Map(c.chapitres.flatMap((ch) => ch.points.map((p) => [`${ch.slug}#${p.id}`, `${prefixeNumeroPoint(p.numero)}${texteBrut(p.titre)}`] as const)))
   const pa = pts(avant.contenu)
   const pb = pts(apres.contenu)
   const lp = [...[...pb].filter(([k]) => !pa.has(k)).map(([, t]) => `+ ${t}`), ...[...pa].filter(([k]) => !pb.has(k)).map(([, t]) => `− ${t}`)]
@@ -384,7 +385,7 @@ export function changementsEvaluation(avant: { moment: Moment; contenu: ContenuE
 export function texteMatiere(c: ContenuEval): string {
   return c.chapitres
     .map((ch) => {
-      const n = ch.points.map((p) => p.numero)
+      const n = ch.points.map((p) => nomNumero(p.numero, texteBrut(p.titre)))
       if (n.length === 0) return ch.titre
       return `${ch.titre}, point${n.length > 1 ? 's' : ''} ${n.length > 1 ? `${n.slice(0, -1).join(', ')} et ${n[n.length - 1]}` : n[0]}`
     })
@@ -492,11 +493,11 @@ export function textesBloc(i: InterroPubliee, o: { classe: string; lienPlan: str
     t.push('', ch.titre)
     h.push(`<p><strong>${echap(ch.titre)}</strong></p><ul>`)
     for (const p of ch.points) {
-      t.push(`${p.numero}. ${texteBrut(p.titre)}`)
+      t.push(`${prefixeNumeroPoint(p.numero)}${texteBrut(p.titre)}`)
       const exos = p.exercices.map((x) => ({ x, href: ch.niveau ? absolu(generatorLink(ch.niveau, x.id)) : '' }))
       for (const { x, href } of exos) t.push(`   – ${x.id} ${x.titre}${href ? ` : ${href}` : ''}`)
       h.push(
-        `<li>${p.numero}. ${echap(texteBrut(p.titre))}${exos.length > 0 ? `<ul>${exos.map(({ x, href }) => `<li>${href ? `<a href="${echap(href)}">${echap(x.id)}</a>` : echap(x.id)} ${echap(x.titre)}</li>`).join('')}</ul>` : ''}</li>`,
+        `<li>${prefixeNumeroPoint(p.numero)}${echap(texteBrut(p.titre))}${exos.length > 0 ? `<ul>${exos.map(({ x, href }) => `<li>${href ? `<a href="${echap(href)}">${echap(x.id)}</a>` : echap(x.id)} ${echap(x.titre)}</li>`).join('')}</ul>` : ''}</li>`,
       )
     }
     h.push('</ul>')

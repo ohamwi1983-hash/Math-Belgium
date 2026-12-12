@@ -15,7 +15,7 @@ import { findChapter, LEVELS } from '../content/chaptersIndex'
 import { heureTexte } from '../entrainement/export/examen'
 import type { MatiereVue } from './carnetMatiere'
 import { chapitresDansMonOrdre, numeroAffiche, numeroRepere, ordreCourant } from './ordreChapitres'
-import { masquesEffectifs, ordrePointsCourant, reglagePointsDe, sectionsDansMonOrdre, type OrdrePoints } from './ordrePoints'
+import { masquesEffectifs, numerotationPoints, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe, sectionsDansMonOrdre, type OrdrePoints } from './ordrePoints'
 import { texteSansLiens } from './lienChapitre'
 
 export const SITE_URL = 'https://math-belgium.vercel.app'
@@ -201,6 +201,8 @@ export interface GenerateurChapitre {
 
 export interface PartieSection {
   id: string
+  /** Numéro AFFICHÉ (« Mon ordre des points » du professeur connecté ; sans réglage : celui du site) ; 0 = point masqué,
+   * sans numéro (écrire son titre : `prefixeNumeroPoint`, `motPoint`). */
   numero: number
   titre: string
   sousParties: SousPartie[]
@@ -211,11 +213,12 @@ export interface PartieSection {
 
 /** Sections numérotées du chapitre, avec leurs sous-parties (blocs `subheading` de premier niveau)
  * et leurs générateurs (cartes « S'entraîner »). Depuis le 12/12/2026 : dans l'ordre des points du professeur connecté
- * (« Mon ordre des points », 0023 ; numéros du site gardés), points masqués gardés et marqués `masque` — sans réglage,
- * l'ordre du site, comme avant. */
+ * (« Mon ordre des points », 0023) et avec SES numéros (renumérotation du 12/12/2026 : 1, 2, 3… pour les points visibles,
+ * 0 pour un point masqué), points masqués gardés et marqués `masque` — sans réglage, l'ordre et les numéros du site. */
 export function structureChapitre(chapitre: ChapterContent, ordrePoints: OrdrePoints | null = ordrePointsCourant()): PartieSection[] {
   const reglage = reglagePointsDe(ordrePoints, chapitre)
   const masques = masquesEffectifs(chapitre.sections, reglage)
+  const numeros = numerotationPoints(chapitre, reglage)
   return sectionsDansMonOrdre(chapitre, reglage, { avecMasques: true }).map((section) => {
     const vus = new Map<string, number>()
     const sousParties: SousPartie[] = []
@@ -230,7 +233,7 @@ export function structureChapitre(chapitre: ChapterContent, ordrePoints: OrdrePo
         generateurs.push({ id: bloc.generatorId, titre: bloc.title, chantier: bloc.chantier, sectionId: section.id })
       }
     }
-    return { id: section.id, numero: section.number, titre: section.title, sousParties, generateurs, ...(masques.has(section.id) ? { masque: true as const } : {}) }
+    return { id: section.id, numero: numeros.get(section.id) ?? 0, titre: section.title, sousParties, generateurs, ...(masques.has(section.id) ? { masque: true as const } : {}) }
   })
 }
 
@@ -310,7 +313,7 @@ export function lignesPartiesVues(parties: string[], structure: PartieSection[])
 }
 
 export function texteLignePartie(l: LignePartieVue): string {
-  return l.entiere ? `${l.numero}. ${l.titreSection}` : `${l.numero}. ${l.titreSection} — ${l.sousParties.join(' ; ')}`
+  return l.entiere ? `${prefixeNumeroPoint(l.numero)}${l.titreSection}` : `${prefixeNumeroPoint(l.numero)}${l.titreSection} — ${l.sousParties.join(' ; ')}`
 }
 
 /* ------------------------------------------------------------------------------- dates, horaire */

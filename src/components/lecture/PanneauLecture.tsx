@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { chapitreDuSite, ordrePointsDuSite, pointDe } from '../../lib/ordrePoints'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { RichText } from '../Math'
@@ -35,9 +36,11 @@ function useApercu(): { source: string; phrases: string[] } {
   const { pathname, hash } = useLocation()
   return useMemo(() => {
     const avecEssentiel = (s: ChapterSection) => !!s.essentiel && s.essentiel.length > 0
-    const depuis = (c: ChapterContent, s: ChapterSection) => ({ source: `${c.title}, point ${s.number}`, phrases: s.essentiel ?? [] })
+    const depuis = (c: ChapterContent, s: ChapterSection) => ({ source: `${c.title}, ${pointDe(s)}`, phrases: s.essentiel ?? [] })
     const m = /^\/([^/]+)\/([^/]+)\/?$/.exec(pathname)
-    const chapitre = m ? findChapter(m[1], m[2]) : undefined
+    const trouve = m ? findChapter(m[1], m[2]) : undefined
+    // « Mon ordre des points » : numéros et renvois du professeur / de la classe.
+    const chapitre = trouve && chapitreDuSite(trouve, ordrePointsDuSite())
     if (chapitre) {
       let id = hash.slice(1)
       try {

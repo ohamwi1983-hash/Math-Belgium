@@ -1,4 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
+import { motPoint } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import { findChapter } from '../../content/chaptersIndex'
 import { dateIso, lignesPartiesVues, structureChapitre, texteBrut, type Classe, type Seance } from '../../lib/carnet'
@@ -106,11 +107,11 @@ export function CarteAujourdhui({
         {lignes.map((l, i) =>
           i === lignes.length - 1 ? (
             <span key={l.sectionId}>
-              , <b>point {l.numero} « {l.titreSection} »</b> {etatDe(l.sectionId, l.entiere)}
+              , <b>{l.numero > 0 ? `point ${l.numero} « ${l.titreSection} »` : motPoint(0, l.titreSection)}</b> {etatDe(l.sectionId, l.entiere)}
             </span>
           ) : (
             <span key={l.sectionId}>
-              , point {l.numero} {etatDe(l.sectionId, l.entiere)}
+              , {motPoint(l.numero, l.titreSection)} {etatDe(l.sectionId, l.entiere)}
             </span>
           ),
         )}
@@ -119,12 +120,12 @@ export function CarteAujourdhui({
     )
   }
 
-  const projeter = resume.chapitre && resume.etape ? { href: lienProjection(resume.chapitre, resume.etape.id), numero: resume.etape.numero, aFinir: resume.etape.vues > 0 && resume.etape.vues < resume.etape.total } : null
+  const projeter = resume.chapitre && resume.etape ? { href: lienProjection(resume.chapitre, resume.etape.id), numero: resume.etape.numero, titre: resume.etape.titre, aFinir: resume.etape.vues > 0 && resume.etape.vues < resume.etape.total } : null
   const lienProjeter = (principal: boolean) =>
     projeter && (
       <Link className={principal ? 'carnet-bouton principal pc-jour-principal' : 'pc-lien'} to={projeter.href}>
         {principal && <IconeTrait nom="projeter" />}
-        Projeter le point {projeter.numero}
+        Projeter le {motPoint(projeter.numero, projeter.titre)}
         {!principal && <IconeTrait nom="chevron" taille={16} />}
       </Link>
     )
@@ -164,7 +165,7 @@ export function CarteAujourdhui({
       <p className="pc-jour-quand">Aujourd'hui · {dateJourLong(aujourdhui)}</p>
       <h2 id="pc-jour-titre" className="pc-jour-titre">
         {p
-          ? `Prochain cours : ${p.date === aujourdhui ? "aujourd'hui" : dateJourLong(p.date)} · ${heureDuCreneau(p.creneau)}${projeter ? ` — point ${projeter.numero} ${projeter.aFinir ? 'à finir' : 'à voir'}` : ''}`
+          ? `Prochain cours : ${p.date === aujourdhui ? "aujourd'hui" : dateJourLong(p.date)} · ${heureDuCreneau(p.creneau)}${projeter ? ` — ${motPoint(projeter.numero, projeter.titre)} ${projeter.aFinir ? 'à finir' : 'à voir'}` : ''}`
           : etat.sansHoraire
             ? `Aucun cours de la ${classe.nom} dans votre horaire`
             : 'Aucun cours à noter'}

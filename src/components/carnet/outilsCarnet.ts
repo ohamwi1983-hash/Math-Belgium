@@ -2,6 +2,7 @@
  * Petits outils d'interface du carnet (presse-papiers, fiche, mémoire de la classe active, largeur
  * d'écran).
  */
+import { motPoint, nomNumero, prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { useEffect, useState } from 'react'
 import { findChapter, LEVELS } from '../../content/chaptersIndex'
 import { ajouterJours, CALENDRIER_FWB, estJourDeClasse } from '../../lib/calendrierFwb'
@@ -217,8 +218,8 @@ export function resumeSeance(s: Pick<Seance, 'niveau' | 'chapitre' | 'parties'>)
   const lignes = lignesPartiesVues(s.parties, structureChapitre(ch))
   return {
     chapitre: texteBrut(ch.title),
-    sections: lignes.map((l) => `${l.numero}. ${l.titreSection}`),
-    numeros: lignes.length > 0 ? listePoints(lignes.map((l) => l.numero)) : '',
+    sections: lignes.map((l) => `${prefixeNumeroPoint(l.numero)}${l.titreSection}`),
+    numeros: lignes.length > 0 ? listePoints(lignes.map((l) => nomNumero(l.numero, l.titreSection))) : '',
   }
 }
 
@@ -234,7 +235,7 @@ export function derniereFois(seances: Seance[], classeId: string, date: string, 
   if (!ch) return null
   const lignes = lignesPartiesVues(s.parties, structureChapitre(ch))
   const derniere = lignes[lignes.length - 1]
-  return derniere ? `${texteBrut(ch.title)}, point ${derniere.numero} « ${derniere.titreSection} »` : texteBrut(ch.title)
+  return derniere ? `${texteBrut(ch.title)}, ${derniere.numero > 0 ? `point ${derniere.numero} « ${derniere.titreSection} »` : motPoint(0, derniere.titreSection)}` : texteBrut(ch.title)
 }
 
 /** « Semaine du 16 au 20 novembre » / « … du 30 novembre au 4 décembre ». */
