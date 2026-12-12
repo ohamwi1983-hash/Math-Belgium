@@ -1859,7 +1859,10 @@ ancrées sur « cours » et « « Titre exact d'un chapitre de l'année », poin
 observateur. MutationObserver `childList` + `characterData`, traduction en microtâche (avant l'affichage), ses propres écritures
 retirées de la file (`takeRecords`), nœuds traduits marqués (`WeakMap` source / rendu : un nœud déplacé n'est pas retraduit, un nœud
 que React réécrit l'est), textes source remis au démontage. Couvre l'appli, « Je bloque », corrigé, aides, `FinExercice` et fenêtres
-portées dans `body`. Non couvert : générateur projeté DANS la projection (`SceneGenerateur`), widgets en Shadow DOM.
+portées dans `body`. Générateur projeté DANS la projection (`SceneGenerateur`) : couvert aussi — l'`iframe` charge la vraie route
+`/entrainement/<niveau>/<id>?projection=1`, dont `EntrainementPage` lit le même réglage (session et `localStorage` de même origine) ;
+vérifié par `scripts/verif-renumerotation/verif-projection-generateur.mjs` (gen4 projeté : « (cours, point 5) » du site → « point 4 »
+avec l'ordre, inchangé sans). Non couvert : widgets en Shadow DOM.
 
 **Papier** : `ChapterPage` rend le DOM dans l'ordre de la vue (visiteur : ordre du site, DOM pré-rendu inchangé) ; point masqué du
 professeur = `no-export` (ni imprimé ni exporté) ; `ImpressionPage` travaille sur `chapitreDansMonOrdre(…, { avecMasques: false })`
