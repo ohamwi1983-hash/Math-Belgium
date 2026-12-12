@@ -284,7 +284,7 @@ export const DOMAINES_ELEVE: Domaine[] = [
     ton: 'rose',
     fiches: [],
     possibilites: [
-      { titre: 'Ma progression', texte: 'Ce qui est à retravailler, tes derniers essais, tes cartes.', ou: 'Ma progression' },
+      { titre: 'Ma progression', texte: 'Ce qui est à retravailler, tes derniers essais, tes cartes.', ou: 'Ma progression', fiche: 'ma-progression' },
       { titre: 'Plan de révision', texte: 'Un peu chaque jour jusqu’à l’interro. Un jour raté ? Le plan se décale.', ou: 'Accueil › Préparer mon interro', fiche: 'preparer-interro' },
       { titre: '« Je prépare mon interro »', texte: 'Ton professeur a annoncé l’interro ? Ton plan est déjà rempli.', ou: 'Ma classe' },
     ],

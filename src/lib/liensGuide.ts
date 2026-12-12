@@ -36,7 +36,7 @@ export const FICHES_PROFESSEUR = [
 export type FicheProfesseur = (typeof FICHES_PROFESSEUR)[number]
 
 /** Fiches élève `/guide/eleve/<slug>`. */
-export const FICHES_ELEVE = ['suivre-chapitre', 'teste-toi', 'faire-exercice', 'je-bloque', 'preparer-interro', 'rejoindre-classe', 'lire-facilement', 'ecouter'] as const
+export const FICHES_ELEVE = ['suivre-chapitre', 'teste-toi', 'faire-exercice', 'je-bloque', 'preparer-interro', 'ma-progression', 'rejoindre-classe', 'lire-facilement', 'ecouter'] as const
 export type FicheEleve = (typeof FICHES_ELEVE)[number]
 
 export const ficheProfesseur = (slug: FicheProfesseur): string => `${GUIDE_PROFESSEUR}/${slug}`

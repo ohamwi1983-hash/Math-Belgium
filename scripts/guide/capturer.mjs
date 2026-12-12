@@ -1087,6 +1087,37 @@ const SCENES = [
     reperes: { date: 'input[type="date"] >> nth=0', go: 'button:has-text("Go")' },
   },
   {
+    id: 'el-progression',
+    qui: 'eleve',
+    mobile: true,
+    pleinePage: true,
+    url: '/',
+    // Progression d'exemple (4e « Statistique descriptive ») : deux points compris, gen30 réussi, gen31 raté deux fois.
+    preparer: async (p, base) => {
+      await p.evaluate(() => {
+        const h = Date.now() - 86400000
+        try {
+          localStorage.setItem('accueil:annee', '4e')
+          localStorage.setItem('parcours:4e/statistique-descriptive', JSON.stringify({ lues: ['frequences', 'histogramme'], derniere: 'moyenne' }))
+          localStorage.setItem(
+            'suivi:essais:v1',
+            JSON.stringify({
+              v: 1,
+              g: {
+                gen30: [{ t: h - 7200000, e: 'oo' }, { t: h - 3600000, e: 'ao' }, { t: h, e: 'oo' }],
+                gen31: [{ t: h - 5400000, e: 'or' }, { t: h - 1800000, e: 'ar' }],
+              },
+            }),
+          )
+        } catch {}
+      })
+      await p.goto(base + '/suivi?niveau=4e&chapitre=statistique-descriptive', { waitUntil: 'networkidle' }).catch(() => {})
+      await p.waitForSelector('.suivi-page', { timeout: 60000 })
+      await pause(p, 1200)
+    },
+    reperes: { onglets: '.suivi-onglets', retravailler: '.suivi-retravailler', etapes: '.suivi-etapes', plan: '.suivi-plan-lien' },
+  },
+  {
     id: 'el-classe',
     qui: 'eleve-classe',
     mobile: true,

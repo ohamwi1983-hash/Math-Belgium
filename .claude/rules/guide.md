@@ -25,7 +25,7 @@ correction, `/admin`).
   pastilles « nouveau » / « aussi élèves », ancres `#<domaine>` et `#p-<domaine>-<rang>` — rang à partir de 1).
 - `/guide/professeur/domaine/traceur-2d` : domaine déplié (une vraie capture par possibilité, filtre par onglet). Un autre
   domaine déplié = son id dans `DOMAINES_DEPLIES` + ses cartes + un rendu (seul le traceur 2D en a un).
-- Fiches : `/guide/professeur/<slug>` (22) et `/guide/eleve/<slug>` (8) — slugs du contrat, ne jamais en renommer un
+- Fiches : `/guide/professeur/<slug>` (22) et `/guide/eleve/<slug>` (9) — slugs du contrat, ne jamais en renommer un
   (l'aide « ? » et la planche de la projection y renvoient).
 - Pages publiques, PRÉ-RENDUES (`scripts/routes.mjs` lit `routesGuide()`), dans le sitemap, `lazy` (`App.tsx`, un seul
   morceau `routes/GuidePage.tsx`).

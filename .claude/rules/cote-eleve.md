@@ -1094,7 +1094,7 @@ qui crée les pages `/guide…`) : `lib/liensGuide.ts` (`ficheEleve`, `ficheProf
 - **Bulle « ? »** (`AidePage`) : deux phrases (tutoiement, français facile) + **« En savoir plus › »** sous un filet, vers
   la fiche élève : accueil → `/guide/eleve` (+ « Revoir la visite guidée ») ; carte du chapitre et étape → `suivre-chapitre` ;
   `#reviser` → `teste-toi` ; `#entrainer` et `/entrainer` → `faire-exercice` ; `/suivi/plan` → `preparer-interro` ; `/classe`
-  et `/classe/cours/:id` (« Revoir le cours », aide ajoutée) → `rejoindre-classe` ; `/suivi` et l'assistant (`/exercice`,
+  et `/classe/cours/:id` (« Revoir le cours », aide ajoutée) → `rejoindre-classe` ; `/suivi` → `ma-progression` (fiche ajoutée le 12/12/2026) ; l'assistant (`/exercice`,
   `/…/exercices` pour un visiteur) → `/guide/eleve` ; pages du guide : aide sans lien.
 - **Générateurs** : le « ? » est aussi dans `BarreGenerateur` (entre « Étape n / N » et « Aa », jamais en projection ;
   grille `44px 1fr auto auto auto`, une colonne de moins sans « Étape ») : lien → `faire-exercice`, ou → `je-bloque` (et

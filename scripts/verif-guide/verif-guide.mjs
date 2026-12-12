@@ -177,7 +177,7 @@ try {
     verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_PROFESSEUR.length + 1, 'accueil professeur : 22 fiches + le catalogue')
     await page.getByRole('button', { name: /Je suis élève|Élève/ }).click()
     await page.waitForTimeout(200)
-    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_ELEVE.length + 1, 'accueil élève : 8 fiches + le catalogue')
+    verifier((await page.locator('.gd-grille .gd-carte').count()) === g.FICHES_ELEVE.length + 1, 'accueil élève : fiches + le catalogue')
 
     // Domaine déplié : filtre par onglet.
     await ouvrir(page, '/guide/professeur/domaine/traceur-2d')

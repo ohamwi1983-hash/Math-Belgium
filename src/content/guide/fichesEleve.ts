@@ -163,10 +163,45 @@ export const FICHES_ELEVE: Fiche[] = [
     astuce: 'Ton professeur a annoncé l’interro sur la page de ta classe ? Touche **Je prépare mon interro** : ton plan est déjà rempli.',
     voirAussi: [
       { lien: E + 'rejoindre-classe', libelle: 'Rejoindre ma classe avec un code', icone: 'qr', ton: 'good' },
+      { lien: E + 'ma-progression', libelle: 'Voir ma progression', icone: 'liste', ton: 'good' },
       { lien: E + 'teste-toi', libelle: 'Réviser avec Teste-toi', icone: 'cartes', ton: 'plan' },
-      { lien: E + 'faire-exercice', libelle: 'Faire un exercice', icone: 'crayon', ton: 'sky' },
     ],
     motsCles: 'interro plan révision préparer jour go ma progression',
+  },
+  {
+    slug: 'ma-progression',
+    public: 'eleve',
+    titre: 'Voir ma progression',
+    resume: 'Ce que tu as compris, tes derniers essais, ce qui est à retravailler.',
+    lieu: 'Ma progression',
+    minutes: 2,
+    intro: 'Ma progression se remplit toute seule : quand tu dis « J’ai compris », quand tu réponds aux cartes, quand tu finis un exercice.',
+    etapes: [
+      'À la fin d’un exercice ou dans **M’entraîner**, touche **Voir ma progression**.',
+      'Choisis ton année, puis ton chapitre dans les onglets.',
+      'En haut, **À retravailler** te dit ce qui coince et pourquoi. Touche **Revoir** pour relire le point, ou l’exercice proposé.',
+      'Dessous, chaque point : ✓ s’il est compris, puis tes 5 derniers essais. Vert : réussi. Pointillés : réussi avec une aide. Croix rouge : raté.',
+      'Une interro approche ? En bas, touche **Faire mon plan de révision**.',
+    ],
+    captures: [
+      {
+        capture: 'el-progression',
+        legende: 'Ma progression dans un chapitre.',
+        pastilles: [
+          { n: 2, repere: 'onglets' },
+          { n: 3, repere: 'retravailler' },
+          { n: 4, repere: 'etapes' },
+          { n: 5, repere: 'plan' },
+        ],
+      },
+    ],
+    astuce: 'Tout reste sur ton téléphone : ton professeur ne le voit pas. **Effacer ma progression…** efface seulement ce que tu choisis.',
+    voirAussi: [
+      { lien: E + 'preparer-interro', libelle: 'Préparer mon interro', icone: 'calendrier', ton: 'rose' },
+      { lien: E + 'faire-exercice', libelle: 'Faire un exercice', icone: 'crayon', ton: 'sky' },
+      { lien: E + 'teste-toi', libelle: 'Réviser avec Teste-toi', icone: 'cartes', ton: 'plan' },
+    ],
+    motsCles: 'progression suivi retravailler essais réussi raté compris effacer',
   },
   {
     slug: 'rejoindre-classe',

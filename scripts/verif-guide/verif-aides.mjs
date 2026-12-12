@@ -146,7 +146,7 @@ try {
     ['/entrainer', '/guide/eleve/faire-exercice', 'M’entraîner'],
     ['/suivi/plan', '/guide/eleve/preparer-interro', 'Préparer mon interro'],
     ['/classe', '/guide/eleve/rejoindre-classe', 'Ma classe'],
-    ['/suivi', '/guide/eleve', 'Ma progression'],
+    ['/suivi', '/guide/eleve/ma-progression', 'Ma progression'],
     ['/exercice', '/guide/eleve', 'Créer une feuille'],
   ]
   for (const mobile of [true, false]) {
