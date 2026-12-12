@@ -71,7 +71,8 @@ correction, `/admin`).
   générés (feuille, copie, grille) : la page de l'onglet blob est recopiée dans la page capturée (`ouvrirDocument`).
   « Deux écrans » : montage de deux vraies captures (écran de la classe, vue du professeur). Vérification :
   `scripts/verif-guide/verif-vitrine-a.mjs --dist <dist> [--captures <dossier>]`.
-- Poids : ≈ 2,5 Mo pour tout le guide (viser < 3 Mo). Images JAMAIS précachées (le précache ne prend que `js/css/index.html`),
+- Poids (relevé le 12/12/2026 avec la vitrine : une capture par possibilité) : chaque image ≤ 80 Ko (viser ≤ 45 Ko), total
+  < 15 Mo (contrôlé par `verif-guide.mjs`) — sans effet sur le chargement : une page ne charge que ses images, à la demande. Images JAMAIS précachées (le précache ne prend que `js/css/index.html`),
   `loading="lazy"` (sauf la première capture d'une fiche), en-tête de cache d'une semaine (`vercel.json`) : Vercel a déjà été
   suspendu pour trop de requêtes CDN.
 

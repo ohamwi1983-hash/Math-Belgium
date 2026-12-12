@@ -251,7 +251,11 @@ try {
   const dossier = join(RACINE, 'public', 'guide')
   const poids = readdirSync(dossier).filter((f) => f.endsWith('.webp')).reduce((t, f) => t + statSync(join(dossier, f)).size, 0)
   console.log(`\nImages du guide : ${(poids / 1024 / 1024).toFixed(2)} Mo`)
-  verifier(poids < 3 * 1024 * 1024, `images du guide < 3 Mo (${(poids / 1024 / 1024).toFixed(2)} Mo)`)
+  // Vitrine du 12/12/2026 : une vraie capture par possibilité (≈ 300 images). Chacune est chargée à la demande et jamais
+  // précachée : on borne CHAQUE image (≤ 80 Ko) et le total reste raisonnable (< 15 Mo).
+  const lourdes = readdirSync(dossier).filter((f) => f.endsWith('.webp') && statSync(join(dossier, f)).size > 80 * 1024)
+  verifier(lourdes.length === 0, `images du guide ≤ 80 Ko chacune (${lourdes.join(', ') || 'toutes'})`)
+  verifier(poids < 15 * 1024 * 1024, `images du guide < 15 Mo (${(poids / 1024 / 1024).toFixed(2)} Mo)`)
 } finally {
   await b.close()
   serveur.close()
