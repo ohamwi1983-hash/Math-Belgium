@@ -23,8 +23,12 @@ correction, `/admin`).
   try/catch ; prérendu côté élève), recherche, cartes des fiches + carte du catalogue.
 - `/guide/eleve`, `/guide/professeur` : catalogues (sommaire en tuiles avec nombres, cartes « Où » + « Comment faire › »,
   pastilles « nouveau » / « aussi élèves », ancres `#<domaine>` et `#p-<domaine>-<rang>` — rang à partir de 1).
-- `/guide/professeur/domaine/traceur-2d` : domaine déplié (une vraie capture par possibilité, filtre par onglet). Un autre
-  domaine déplié = son id dans `DOMAINES_DEPLIES` + ses cartes + un rendu (seul le traceur 2D en a un).
+- `/guide/<public>/domaine/<id>` : domaine « en images » (une vraie capture par possibilité, filtres facultatifs). Un
+  fichier par domaine dans `src/content/guide/deplies/<public>-<id>.ts` (`export default` un `Depliage` : intro, « pour
+  l'ouvrir », note, onglets, une `CarteDepliee` par possibilité — même rang que le catalogue), réunis par `import.meta.glob`
+  dans `index.ts` (`DEPLIES`, `depliageDe`, `lienDepliage`) ; un fichier sans carte = pas de page ni de lien. Un seul rendu
+  (`DomaineDeplie` de `GuidePage.tsx`). Contrôle au build : une carte par possibilité, capture existante, filtre connu
+  (12/12/2026 : vitrine de toutes les possibilités, demandée par le professeur pour pouvoir montrer le site).
 - Fiches : `/guide/professeur/<slug>` (22) et `/guide/eleve/<slug>` (9) — slugs du contrat, ne jamais en renommer un
   (l'aide « ? » et la planche de la projection y renvoient).
 - Pages publiques, PRÉ-RENDUES (`scripts/routes.mjs` lit `routesGuide()`), dans le sitemap, `lazy` (`App.tsx`, un seul
@@ -43,7 +47,9 @@ correction, `/admin`).
 
 ## Captures (`scripts/guide/capturer.mjs`, reproductible)
 
-- `node scripts/guide/capturer.mjs --test <build de test> --prod <dist> [scène…]` (`--liste` : les scènes). Professeur :
+- `node scripts/guide/capturer.mjs --test <build de test> --prod <dist> [scène…]` (`--liste` : les scènes). Scènes en
+  plus : un fichier par lot dans `scripts/guide/scenes/*.mjs` (`export function scenes(outils)`, outils communs passés :
+  `pause`, `projeter`, `pageFond`, `ouvrirTraceur`…), un préfixe d'id par lot (id en double = erreur). Professeur :
   build de test + faux Supabase de `scripts/verif-espace/` (heure figée au 27/11/2026 10 h pour les pages du carnet ; pas
   dans la projection, sinon les animations du traceur restent figées). Élève : build de PRODUCTION (le build de test est en
   React de développement : `StrictMode` referme aussitôt le panneau « Aa », un `<dialog>`), sauf « Ma classe » (faux Supabase).

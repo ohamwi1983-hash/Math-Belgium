@@ -18,9 +18,9 @@
  * les pastilles. Un repère introuvable est signalé (la fiche qui l'utilise le perd : `scripts/verifier-liens-guide.mjs`
  * le refuse au build).
  */
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium, devices } from 'playwright'
 import { demarrerServeur } from '../verif-espace/serveur.mjs'
 import { donnees, MAINTENANT, C6B, C5A, CODE_5A } from '../verif-espace/donnees.mjs'
@@ -1233,6 +1233,23 @@ const SCENES = [
     reperes: { aides: '[role="tab"]:has-text("Aides")', ecouter: '[role="tabpanel"] :is(section, fieldset, div):has(> :text("Écouter")) >> nth=0' },
   },
 ]
+
+/*
+ * Scènes en plus, un fichier par lot dans `scripts/guide/scenes/*.mjs` (12/12/2026, pages « en images » et galeries) :
+ * chaque fichier exporte `scenes(outils)` → tableau de scènes (même forme que ci-dessus). Les outils communs leur sont
+ * passés (rien à dupliquer). Ids : un préfixe par lot, jamais un id déjà pris (contrôlé ci-dessous).
+ */
+const OUTILS_SCENES = { pause, reveiller, projeter, pageFond, ouvrirTraceur, onglet, tracer, placer, enregistrerEvaluation, panneau3d, premiereEtape, remplir, bornes, BOUTON, REPERES_BARRE, REPERES_TRACEUR, donnees, MAINTENANT, C6B, C5A, CODE_5A }
+const DOSSIER_SCENES = join(ICI, 'scenes')
+if (existsSync(DOSSIER_SCENES)) {
+  for (const f of readdirSync(DOSSIER_SCENES).filter((x) => x.endsWith('.mjs')).sort()) {
+    const m = await import(pathToFileURL(join(DOSSIER_SCENES, f)).href)
+    for (const sc of m.scenes(OUTILS_SCENES)) {
+      if (SCENES.some((x) => x.id === sc.id)) throw new Error(`scène « ${sc.id} » en double (${f})`)
+      SCENES.push(sc)
+    }
+  }
+}
 
 /* --------------------------------------------------------------------------------------- moteur */
 
