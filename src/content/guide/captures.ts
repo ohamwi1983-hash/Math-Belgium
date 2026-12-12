@@ -1218,6 +1218,376 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "pa-3d-cachees": {
+  "fichier": "pa-3d-cachees.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 0.8,
+    "y": 16.4,
+    "l": 41.4,
+    "h": 46.1
+   }
+  }
+ },
+ "pa-3d-objets": {
+  "fichier": "pa-3d-objets.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 0.8,
+    "y": 16.4,
+    "l": 41.4,
+    "h": 61.1
+   }
+  }
+ },
+ "pa-3d-patron": {
+  "fichier": "pa-3d-patron.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-3d-positions": {
+  "fichier": "pa-3d-positions.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 0.8,
+    "y": 16.4,
+    "l": 41.4,
+    "h": 63.9
+   }
+  }
+ },
+ "pa-3d-solides": {
+  "fichier": "pa-3d-solides.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 0.8,
+    "y": 16.4,
+    "l": 41.4,
+    "h": 63.9
+   }
+  }
+ },
+ "pa-3d-surface": {
+  "fichier": "pa-3d-surface.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 0.8,
+    "y": 16.4,
+    "l": 41.4,
+    "h": 57.2
+   }
+  }
+ },
+ "pa-3d-vues": {
+  "fichier": "pa-3d-vues.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "vues": {
+    "x": 27.3,
+    "y": 80.8,
+    "l": 45.4,
+    "h": 7.5
+   }
+  }
+ },
+ "pa-atelier": {
+  "fichier": "pa-atelier.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-blanc": {
+  "fichier": "pa-blanc.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "fond": {
+    "x": 17,
+    "y": 1.8,
+    "l": 4.1,
+    "h": 6.1
+   }
+  }
+ },
+ "pa-classes": {
+  "fichier": "pa-classes.webp",
+  "largeur": 760,
+  "hauteur": 427,
+  "reperes": {}
+ },
+ "pa-copier": {
+  "fichier": "pa-copier.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-deux-ecrans": {
+  "fichier": "pa-deux-ecrans.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-diapo": {
+  "fichier": "pa-diapo.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-ev-amenagee": {
+  "fichier": "pa-ev-amenagee.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-ev-catalogue": {
+  "fichier": "pa-ev-catalogue.webp",
+  "largeur": 960,
+  "hauteur": 540,
+  "reperes": {}
+ },
+ "pa-ev-connaitre": {
+  "fichier": "pa-ev-connaitre.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-ev-document": {
+  "fichier": "pa-ev-document.webp",
+  "largeur": 1202,
+  "hauteur": 676,
+  "reperes": {}
+ },
+ "pa-ev-documents": {
+  "fichier": "pa-ev-documents.webp",
+  "largeur": 1202,
+  "hauteur": 676,
+  "reperes": {}
+ },
+ "pa-ev-grille": {
+  "fichier": "pa-ev-grille.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-ev-options": {
+  "fichier": "pa-ev-options.webp",
+  "largeur": 1200,
+  "hauteur": 674,
+  "reperes": {}
+ },
+ "pa-ev-periode": {
+  "fichier": "pa-ev-periode.webp",
+  "largeur": 1202,
+  "hauteur": 676,
+  "reperes": {}
+ },
+ "pa-ev-points": {
+  "fichier": "pa-ev-points.webp",
+  "largeur": 960,
+  "hauteur": 540,
+  "reperes": {}
+ },
+ "pa-ev-series": {
+  "fichier": "pa-ev-series.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-ev-versions": {
+  "fichier": "pa-ev-versions.webp",
+  "largeur": 760,
+  "hauteur": 427,
+  "reperes": {}
+ },
+ "pa-exercice": {
+  "fichier": "pa-exercice.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-feuille-amenagee": {
+  "fichier": "pa-feuille-amenagee.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-feuille-corrige": {
+  "fichier": "pa-feuille-corrige.webp",
+  "largeur": 780,
+  "hauteur": 438,
+  "reperes": {}
+ },
+ "pa-feuille-niveaux": {
+  "fichier": "pa-feuille-niveaux.webp",
+  "largeur": 1110,
+  "hauteur": 624,
+  "reperes": {}
+ },
+ "pa-feuille-qr": {
+  "fichier": "pa-feuille-qr.webp",
+  "largeur": 780,
+  "hauteur": 438,
+  "reperes": {}
+ },
+ "pa-generateur": {
+  "fichier": "pa-generateur.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-imp-completer": {
+  "fichier": "pa-imp-completer.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-imp-dans": {
+  "fichier": "pa-imp-dans.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-imp-fichier": {
+  "fichier": "pa-imp-fichier.webp",
+  "largeur": 760,
+  "hauteur": 427,
+  "reperes": {}
+ },
+ "pa-imp-menu": {
+  "fichier": "pa-imp-menu.webp",
+  "largeur": 760,
+  "hauteur": 427,
+  "reperes": {}
+ },
+ "pa-imp-mise": {
+  "fichier": "pa-imp-mise.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-imp-quoi": {
+  "fichier": "pa-imp-quoi.webp",
+  "largeur": 900,
+  "hauteur": 506,
+  "reperes": {}
+ },
+ "pa-instruments": {
+  "fichier": "pa-instruments.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "equerre": {
+    "x": 0,
+    "y": 0,
+    "l": 100,
+    "h": 100
+   },
+   "calculatrice": {
+    "x": 71.9,
+    "y": 3.3,
+    "l": 26.3,
+    "h": 76.5
+   }
+  }
+ },
+ "pa-lanceur": {
+  "fichier": "pa-lanceur.webp",
+  "largeur": 780,
+  "hauteur": 438,
+  "reperes": {
+   "points": {
+    "x": 14.1,
+    "y": 6.3,
+    "l": 71.8,
+    "h": 53.6
+   }
+  }
+ },
+ "pa-minuteur": {
+  "fichier": "pa-minuteur.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-participation": {
+  "fichier": "pa-participation.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-planche": {
+  "fichier": "pa-planche.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-planche-annuler": {
+  "fichier": "pa-planche-annuler.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-publier": {
+  "fichier": "pa-publier.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-quitter": {
+  "fichier": "pa-quitter.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-stylo": {
+  "fichier": "pa-stylo.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "pastille": {
+    "x": 0.9,
+    "y": 82.8,
+    "l": 6.7,
+    "h": 7.8
+   },
+   "colonne": {
+    "x": 0.9,
+    "y": 42.2,
+    "l": 27.5,
+    "h": 39.4
+   }
+  }
+ },
+ "pa-telecharger": {
+  "fichier": "pa-telecharger.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-texte": {
+  "fichier": "pa-texte.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-video": {
+  "fichier": "pa-video.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
  "preparer": {
   "fichier": "preparer.webp",
   "largeur": 1280,
