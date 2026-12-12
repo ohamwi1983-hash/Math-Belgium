@@ -1055,6 +1055,684 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "ga-3d-deux-droites": {
+  "fichier": "ga-3d-deux-droites.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-objets": {
+  "fichier": "ga-3d-objets.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-ombre": {
+  "fichier": "ga-3d-ombre.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-patron": {
+  "fichier": "ga-3d-patron.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-quatre-vues": {
+  "fichier": "ga-3d-quatre-vues.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-3d-relation-cone": {
+  "fichier": "ga-3d-relation-cone.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-relation-sphere": {
+  "fichier": "ga-3d-relation-sphere.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-section": {
+  "fichier": "ga-3d-section.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-cone": {
+  "fichier": "ga-3d-solide-cone.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-coneDouble": {
+  "fichier": "ga-3d-solide-coneDouble.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-cube": {
+  "fichier": "ga-3d-solide-cube.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-cylindre": {
+  "fichier": "ga-3d-solide-cylindre.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-octaedre": {
+  "fichier": "ga-3d-solide-octaedre.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-pave": {
+  "fichier": "ga-3d-solide-pave.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-prisme": {
+  "fichier": "ga-3d-solide-prisme.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-pyramide": {
+  "fichier": "ga-3d-solide-pyramide.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-sphere": {
+  "fichier": "ga-3d-solide-sphere.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-solide-tetraedre": {
+  "fichier": "ga-3d-solide-tetraedre.webp",
+  "largeur": 1000,
+  "hauteur": 600,
+  "reperes": {}
+ },
+ "ga-3d-surface-onde": {
+  "fichier": "ga-3d-surface-onde.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-surface-selle": {
+  "fichier": "ga-3d-surface-selle.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-3d-trois-plans": {
+  "fichier": "ga-3d-trois-plans.webp",
+  "largeur": 1010,
+  "hauteur": 606,
+  "reperes": {}
+ },
+ "ga-co-equilibree": {
+  "fichier": "ga-co-equilibree.webp",
+  "largeur": 1188,
+  "hauteur": 860,
+  "reperes": {}
+ },
+ "ga-co-evaluation": {
+  "fichier": "ga-co-evaluation.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-co-examen": {
+  "fichier": "ga-co-examen.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-co-feuille": {
+  "fichier": "ga-co-feuille.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-co-mesure": {
+  "fichier": "ga-co-mesure.webp",
+  "largeur": 1188,
+  "hauteur": 860,
+  "reperes": {}
+ },
+ "ga-co-notions": {
+  "fichier": "ga-co-notions.webp",
+  "largeur": 1188,
+  "hauteur": 860,
+  "reperes": {}
+ },
+ "ga-co-preparer": {
+  "fichier": "ga-co-preparer.webp",
+  "largeur": 1188,
+  "hauteur": 860,
+  "reperes": {}
+ },
+ "ga-co-series": {
+  "fichier": "ga-co-series.webp",
+  "largeur": 1178,
+  "hauteur": 475,
+  "reperes": {}
+ },
+ "ga-fond-carreaux-grands": {
+  "fichier": "ga-fond-carreaux-grands.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-carreaux-petits": {
+  "fichier": "ga-fond-carreaux-petits.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-espace": {
+  "fichier": "ga-fond-espace.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-pointe": {
+  "fichier": "ga-fond-pointe.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-quadrille": {
+  "fichier": "ga-fond-quadrille.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-repere": {
+  "fichier": "ga-fond-repere.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-repereVierge": {
+  "fichier": "ga-fond-repereVierge.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-fond-uni": {
+  "fichier": "ga-fond-uni.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-gab-arbre": {
+  "fichier": "ga-gab-arbre.webp",
+  "largeur": 780,
+  "hauteur": 496,
+  "reperes": {}
+ },
+ "ga-gab-cadre": {
+  "fichier": "ga-gab-cadre.webp",
+  "largeur": 1004,
+  "hauteur": 282,
+  "reperes": {}
+ },
+ "ga-gab-cercle": {
+  "fichier": "ga-gab-cercle.webp",
+  "largeur": 704,
+  "hauteur": 604,
+  "reperes": {}
+ },
+ "ga-gab-composition": {
+  "fichier": "ga-gab-composition.webp",
+  "largeur": 1138,
+  "hauteur": 486,
+  "reperes": {}
+ },
+ "ga-gab-deuxVariables": {
+  "fichier": "ga-gab-deuxVariables.webp",
+  "largeur": 704,
+  "hauteur": 436,
+  "reperes": {}
+ },
+ "ga-gab-dichotomie": {
+  "fichier": "ga-gab-dichotomie.webp",
+  "largeur": 1128,
+  "hauteur": 396,
+  "reperes": {}
+ },
+ "ga-gab-doubleEntree": {
+  "fichier": "ga-gab-doubleEntree.webp",
+  "largeur": 664,
+  "hauteur": 376,
+  "reperes": {}
+ },
+ "ga-gab-droite": {
+  "fichier": "ga-gab-droite.webp",
+  "largeur": 1164,
+  "hauteur": 194,
+  "reperes": {}
+ },
+ "ga-gab-gauss": {
+  "fichier": "ga-gab-gauss.webp",
+  "largeur": 883,
+  "hauteur": 511,
+  "reperes": {}
+ },
+ "ga-gab-histogramme": {
+  "fichier": "ga-gab-histogramme.webp",
+  "largeur": 798,
+  "hauteur": 543,
+  "reperes": {}
+ },
+ "ga-gab-horner": {
+  "fichier": "ga-gab-horner.webp",
+  "largeur": 626,
+  "hauteur": 264,
+  "reperes": {}
+ },
+ "ga-gab-libre": {
+  "fichier": "ga-gab-libre.webp",
+  "largeur": 504,
+  "hauteur": 216,
+  "reperes": {}
+ },
+ "ga-gab-loi": {
+  "fichier": "ga-gab-loi.webp",
+  "largeur": 820,
+  "hauteur": 156,
+  "reperes": {}
+ },
+ "ga-gab-moustaches": {
+  "fichier": "ga-gab-moustaches.webp",
+  "largeur": 1174,
+  "hauteur": 352,
+  "reperes": {}
+ },
+ "ga-gab-multiplicatif": {
+  "fichier": "ga-gab-multiplicatif.webp",
+  "largeur": 926,
+  "hauteur": 210,
+  "reperes": {}
+ },
+ "ga-gab-pascal": {
+  "fichier": "ga-gab-pascal.webp",
+  "largeur": 676,
+  "hauteur": 414,
+  "reperes": {}
+ },
+ "ga-gab-signes": {
+  "fichier": "ga-gab-signes.webp",
+  "largeur": 878,
+  "hauteur": 312,
+  "reperes": {}
+ },
+ "ga-gab-solutions": {
+  "fichier": "ga-gab-solutions.webp",
+  "largeur": 823,
+  "hauteur": 445,
+  "reperes": {}
+ },
+ "ga-gab-statistique": {
+  "fichier": "ga-gab-statistique.webp",
+  "largeur": 844,
+  "hauteur": 216,
+  "reperes": {}
+ },
+ "ga-gab-triangle": {
+  "fichier": "ga-gab-triangle.webp",
+  "largeur": 692,
+  "hauteur": 502,
+  "reperes": {}
+ },
+ "ga-gab-valeurs": {
+  "fichier": "ga-gab-valeurs.webp",
+  "largeur": 624,
+  "hauteur": 152,
+  "reperes": {}
+ },
+ "ga-gab-variations": {
+  "fichier": "ga-gab-variations.webp",
+  "largeur": 732,
+  "hauteur": 316,
+  "reperes": {}
+ },
+ "ga-gab-venn": {
+  "fichier": "ga-gab-venn.webp",
+  "largeur": 584,
+  "hauteur": 414,
+  "reperes": {}
+ },
+ "ga-imp-amenagee": {
+  "fichier": "ga-imp-amenagee.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-cartouche": {
+  "fichier": "ga-imp-cartouche.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-completer": {
+  "fichier": "ga-imp-completer.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-entier": {
+  "fichier": "ga-imp-entier.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-essentiel": {
+  "fichier": "ga-imp-essentiel.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-formulaire": {
+  "fichier": "ga-imp-formulaire.webp",
+  "largeur": 1190,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-grande": {
+  "fichier": "ga-imp-grande.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-lexique": {
+  "fichier": "ga-imp-lexique.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-noir-blanc": {
+  "fichier": "ga-imp-noir-blanc.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-nom": {
+  "fichier": "ga-imp-nom.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-page-garde": {
+  "fichier": "ga-imp-page-garde.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-points": {
+  "fichier": "ga-imp-points.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-sais-tu": {
+  "fichier": "ga-imp-sais-tu.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-sans-solution": {
+  "fichier": "ga-imp-sans-solution.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-imp-saut-points": {
+  "fichier": "ga-imp-saut-points.webp",
+  "largeur": 1240,
+  "hauteur": 566,
+  "reperes": {}
+ },
+ "ga-ins-calculatrice": {
+  "fichier": "ga-ins-calculatrice.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-compas": {
+  "fichier": "ga-ins-compas.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-copier": {
+  "fichier": "ga-ins-copier.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-epaisseurs": {
+  "fichier": "ga-ins-epaisseurs.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-equerre": {
+  "fichier": "ga-ins-equerre.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-formes": {
+  "fichier": "ga-ins-formes.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-gomme": {
+  "fichier": "ga-ins-gomme.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-minuteur": {
+  "fichier": "ga-ins-minuteur.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-nuancier": {
+  "fichier": "ga-ins-nuancier.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-stylo": {
+  "fichier": "ga-ins-stylo.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-surligneur": {
+  "fichier": "ga-ins-surligneur.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-ins-texte": {
+  "fichier": "ga-ins-texte.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "ga-lec-atkinson": {
+  "fichier": "ga-lec-atkinson.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-confort": {
+  "fichier": "ga-lec-confort.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-contraste": {
+  "fichier": "ga-lec-contraste.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-correspondances": {
+  "fichier": "ga-lec-correspondances.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-creme": {
+  "fichier": "ga-lec-creme.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-dys": {
+  "fichier": "ga-lec-dys.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-grand": {
+  "fichier": "ga-lec-grand.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-guides": {
+  "fichier": "ga-lec-guides.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-loupe": {
+  "fichier": "ga-lec-loupe.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-masque": {
+  "fichier": "ga-lec-masque.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-opendyslexic": {
+  "fichier": "ga-lec-opendyslexic.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-regle": {
+  "fichier": "ga-lec-regle.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-signes": {
+  "fichier": "ga-lec-signes.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-site": {
+  "fichier": "ga-lec-site.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-sombre": {
+  "fichier": "ga-lec-sombre.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-unbloc": {
+  "fichier": "ga-lec-unbloc.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-lec-voix": {
+  "fichier": "ga-lec-voix.webp",
+  "largeur": 780,
+  "hauteur": 1328,
+  "reperes": {}
+ },
+ "ga-op-amenagee": {
+  "fichier": "ga-op-amenagee.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-corrige": {
+  "fichier": "ga-op-corrige.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-deux-colonnes": {
+  "fichier": "ga-op-deux-colonnes.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-duree": {
+  "fichier": "ga-op-duree.webp",
+  "largeur": 800,
+  "hauteur": 420,
+  "reperes": {}
+ },
+ "ga-op-formulaire": {
+  "fichier": "ga-op-formulaire.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-grille": {
+  "fichier": "ga-op-grille.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-je-verifie": {
+  "fichier": "ga-op-je-verifie.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-titres": {
+  "fichier": "ga-op-titres.webp",
+  "largeur": 800,
+  "hauteur": 1000,
+  "reperes": {}
+ },
+ "ga-op-word": {
+  "fichier": "ga-op-word.webp",
+  "largeur": 1178,
+  "hauteur": 308,
+  "reperes": {}
+ },
  "gabarit-menu": {
   "fichier": "gabarit-menu.webp",
   "largeur": 1280,

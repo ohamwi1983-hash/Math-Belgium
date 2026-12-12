@@ -8,6 +8,7 @@ import {
   DOMAINES_ELEVE,
   domainesDe,
   fichesDe,
+  galerieDe,
   lienDepliage,
   lienFiche,
   nombrePossibilites,
@@ -20,6 +21,7 @@ import { RechercheGuide } from '../components/guide/RechercheGuide'
 import { ContenuPages } from '../components/guide/ContenuPages'
 import { CONTENU, LIEN_CONTENU } from '../content/guide'
 import { nb, TexteGuide, texteBrutGuide } from '../components/guide/TexteGuide'
+import { GaleriePage, LienGalerie } from '../components/guide/GaleriePage'
 import '../components/guide/guide.css'
 
 /**
@@ -220,6 +222,7 @@ function CartePossibilite({ d, c, rang, eleve, prefixe }: { d: Domaine; c: Possi
         {c.aussiEleves && <span className="gc-pub">aussi élèves</span>}
       </h3>
       <p className="gc-carte-p">{nb(c.texte)}</p>
+      <LienGalerie pub={eleve ? 'eleve' : 'professeur'} id={c.galerie} className="gg-lien gg-lien-bloc" />
       <div className="gc-pied">
         <span className="gc-lieu">
           {eleve ? 'Où : ' : <span className="gd-sr">Où : </span>}
@@ -525,6 +528,7 @@ function DomaineDeplie({ pub, id }: { pub: PublicGuide; id: string }) {
                 <p className="gt-p">
                   <TexteGuide texte={c.texte} />
                 </p>
+                <LienGalerie pub={pub} id={p.galerie} className="gg-lien gg-lien-bloc" />
                 <div className="gt-pied">
                   <span className="gt-reel">{eleve ? 'Vraie image du site' : 'Capture réelle'}</span>
                   {fiche && trouverFiche(pub, fiche) && (
@@ -666,6 +670,7 @@ export function GuidePage() {
   const pub = morceaux[1]
   if (pub !== 'eleve' && pub !== 'professeur') return <Introuvable />
   if (morceaux.length === 2) return <Catalogue key={pub} pub={pub} />
+  if (morceaux.length === 4 && morceaux[2] === 'galerie' && galerieDe(pub, morceaux[3])) return <GaleriePage key={morceaux[3]} pub={pub} id={morceaux[3]} />
   if (morceaux.length === 4 && (pub === 'professeur' || pub === 'eleve') && morceaux[2] === 'domaine' && depliageDe(pub, morceaux[3])) return <DomaineDeplie pub={pub} id={morceaux[3]} />
   if (morceaux.length === 3) {
     const f = trouverFiche(pub, morceaux[2])

@@ -29,6 +29,20 @@ correction, `/admin`).
   dans `index.ts` (`DEPLIES`, `depliageDe`, `lienDepliage`) ; un fichier sans carte = pas de page ni de lien. Un seul rendu
   (`DomaineDeplie` de `GuidePage.tsx`). Contrôle au build : une carte par possibilité, capture existante, filtre connu
   (12/12/2026 : vitrine de toutes les possibilités, demandée par le professeur pour pouvoir montrer le site).
+- `/guide/<public>/galerie/<id>` (12/12/2026, vitrine demandée par le professeur : « il ne suffit pas de dire qu'il y a
+  23 gabarits, il faut les montrer un par un ») : GALERIE = toutes les VARIANTES d'une possibilité, une vraie capture
+  chacune (nom exact du site + une phrase), même page et même cadrage pour toutes. Un fichier par galerie dans
+  `src/content/guide/galeries/<public>-<id>.ts` (`export default` une `Galerie` : titre, `quoi` — mot du lien —, domaine,
+  intro, « pour l'ouvrir », filtres, `rapport` du cadre, `telephone`, fiche ; une `CarteGalerie` par variante :
+  `capture`, `nom`, `texte`, `filtre?`, `cadre?`, `rapport?`), réunis par `import.meta.glob` (`GALERIES`, `galerieDe`,
+  `lienGalerie`, dans `routesGuide()`). Rendu : `components/guide/GaleriePage.tsx` + `galerie.css` (classes `gg-*`, image
+  ENTIÈRE dans un cadre de format fixe, fond blanc). Lien : champ `galerie` d'une `Possibilite` → « Voir les 23 gabarits › »
+  (nombre calculé) sur la carte du catalogue ET du domaine en images (`LienGalerie`). Galeries : professeur `gabarits` (23),
+  `fonds` (8), `instruments` (12), `traceur-3d` (21), `composer` (8), `options-document` (10), `impression` (15) ;
+  élève `lecture` (19). Scènes : `scripts/guide/scenes/galeries.mjs` (préfixe `ga-`). Contrôle au build : capture
+  existante, nom et texte non vides, filtre connu, lien `galerie` connu. Playwright : `scripts/verif-guide/verif-galeries.mjs`.
+  Poids : images `ga-*` ≈ 2,9 Mo (113, ≈ 26 Ko en moyenne), budget propre < 3,5 Mo (`verif-galeries.mjs`) ; le « < 3 Mo »
+  de `verif-guide.mjs` ne compte plus que le reste du guide.
 - Fiches : `/guide/professeur/<slug>` (22) et `/guide/eleve/<slug>` (9) — slugs du contrat, ne jamais en renommer un
   (l'aide « ? » et la planche de la projection y renvoient).
 - Pages publiques, PRÉ-RENDUES (`scripts/routes.mjs` lit `routesGuide()`), dans le sitemap, `lazy` (`App.tsx`, un seul

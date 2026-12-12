@@ -2,7 +2,7 @@ import { DOMAINES_ELEVE, DOMAINES_PROFESSEUR } from './catalogue'
 import { FICHES_ELEVE } from './fichesEleve'
 import { FICHES_PROFESSEUR } from './fichesProfesseur'
 import { CONTENU } from './contenuResume'
-import type { Depliage, Domaine, Fiche, PublicGuide } from './types'
+import type { Depliage, Domaine, Fiche, Galerie, PublicGuide } from './types'
 
 export { DOMAINES_ELEVE, DOMAINES_PROFESSEUR, FICHES_ELEVE, FICHES_PROFESSEUR }
 export { CAPTURES } from './captures'
@@ -22,6 +22,14 @@ export const DEPLIES: Depliage[] = Object.values(MODULES_DEPLIES)
 export const depliageDe = (p: PublicGuide, domaine: string): Depliage | undefined => DEPLIES.find((d) => d.public === p && d.domaine === domaine)
 export const lienDepliage = (d: Pick<Depliage, 'public' | 'domaine'>) => `/guide/${d.public}/domaine/${d.domaine}`
 
+/** Galeries (`/guide/<public>/galerie/<id>`) : un fichier par galerie dans `./galeries/`, réunies sans liste à tenir. */
+const MODULES_GALERIES = import.meta.glob<{ default: Galerie }>('./galeries/*.ts', { eager: true })
+export const GALERIES: Galerie[] = Object.values(MODULES_GALERIES)
+  .map((m) => m.default)
+  .filter((g) => g.cartes.length > 0)
+export const galerieDe = (p: PublicGuide, id: string): Galerie | undefined => GALERIES.find((g) => g.public === p && g.id === id)
+export const lienGalerie = (g: Pick<Galerie, 'public' | 'id'>) => `/guide/${g.public}/galerie/${g.id}`
+
 export const domainesDe = (p: PublicGuide): Domaine[] => (p === 'professeur' ? DOMAINES_PROFESSEUR : DOMAINES_ELEVE)
 export const fichesDe = (p: PublicGuide): Fiche[] => (p === 'professeur' ? FICHES_PROFESSEUR : FICHES_ELEVE)
 export const trouverFiche = (p: PublicGuide, slug: string): Fiche | undefined => fichesDe(p).find((f) => f.slug === slug)
@@ -39,6 +47,7 @@ export function routesGuide(): string[] {
     ...DEPLIES.map(lienDepliage),
     LIEN_CONTENU,
     ...CONTENU.annees.flatMap((a) => a.chapitres.map((c) => lienContenuChapitre(a.slug, c.slug))),
+    ...GALERIES.map(lienGalerie),
     ...FICHES_PROFESSEUR.map(lienFiche),
     ...FICHES_ELEVE.map(lienFiche),
   ]

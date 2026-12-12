@@ -4,7 +4,9 @@
 // - une fiche n'a pas 3 à 6 étapes, cite une capture absente de `captures.ts` ou dont l'image manque dans
 //   `public/guide/`, ou une pastille dont le repère n'a pas été mesuré, ou dont le numéro n'est pas une étape ;
 // - une carte du catalogue renvoie à une fiche inconnue ; un domaine cite une fiche ou une vignette inconnue ;
-// - une carte du domaine déplié vise une capture inconnue ou une possibilité qui n'existe pas.
+// - une carte du domaine déplié vise une capture inconnue ou une possibilité qui n'existe pas ;
+// - une galerie (`galeries/*.ts`) a une carte sans capture, sans nom ou au filtre inconnu ; un lien `galerie` vise une
+//   galerie inconnue.
 // Même mécanisme que scripts/verifier-liens-chapitres.mjs (`vite.ssrLoadModule`).
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -142,7 +144,31 @@ try {
     for (const l of LEVELS) for (const c of l.chapters) if (!cles.has(`${l.slug}/${c.slug}`)) erreur(`contenu : chapitre ${l.slug}/${c.slug} absent de l'inventaire (inventaire périmé)`)
   }
 
-  if (erreurs === 0) console.log(`Guide : ${routes.size} adresses, ${cites} liens dans src/, ${g.FICHES_PROFESSEUR.length + g.FICHES_ELEVE.length} fiches et ${Object.keys(g.CAPTURES).length} captures vérifiés.`)
+  // 6. Galeries (`galeries/*.ts`, 12/12/2026) : capture existante, nom et texte non vides, filtre connu, id unique ; lien
+  //    `galerie` d'une possibilité vers une galerie connue du même public.
+  const ids = new Set()
+  for (const ga of g.GALERIES) {
+    const nom = `galerie ${ga.public}/${ga.id}`
+    if (ids.has(`${ga.public}/${ga.id}`)) erreur(`${nom} : id en double`)
+    ids.add(`${ga.public}/${ga.id}`)
+    if (!(ga.public === 'professeur' ? g.DOMAINES_PROFESSEUR : g.DOMAINES_ELEVE).some((d) => d.id === ga.domaine)) erreur(`${nom} : domaine inconnu « ${ga.domaine} »`)
+    if (!ga.intro || !ga.intro.trim() || !ga.quoi || !ga.titre) erreur(`${nom} : titre, « quoi » ou intro vide`)
+    if (ga.fiche && !slugs[ga.public].has(ga.fiche)) erreur(`${nom} : fiche inconnue « ${ga.fiche} »`)
+    ga.cartes.forEach((c, i) => {
+      if (!g.CAPTURES[c.capture] || !image(g.CAPTURES[c.capture])) erreur(`${nom}, carte ${i + 1} : capture « ${c.capture} » absente`)
+      if (!c.nom || !c.nom.trim()) erreur(`${nom}, carte ${i + 1} : nom vide`)
+      if (!c.texte || !c.texte.trim()) erreur(`${nom}, carte ${i + 1} « ${c.nom} » : texte vide`)
+      if (c.filtre && !(ga.filtres ?? []).includes(c.filtre)) erreur(`${nom}, carte ${i + 1} : filtre « ${c.filtre} » absent de « filtres »`)
+    })
+    for (const v of ga.voirAussi ?? []) if (v.lien.startsWith('/guide')) controlerLien(v.lien, `${nom} (voir aussi)`)
+  }
+  for (const [pub, domaines] of [['professeur', g.DOMAINES_PROFESSEUR], ['eleve', g.DOMAINES_ELEVE]])
+    for (const d of domaines)
+      d.possibilites.forEach((c, i) => {
+        if (c.galerie && !g.GALERIES.some((x) => x.public === pub && x.id === c.galerie)) erreur(`carte ${pub}/${d.id} n° ${i + 1} « ${c.titre} » : galerie inconnue « ${c.galerie} »`)
+      })
+
+  if (erreurs === 0) console.log(`Guide : ${routes.size} adresses, ${cites} liens dans src/, ${g.FICHES_PROFESSEUR.length + g.FICHES_ELEVE.length} fiches, ${g.GALERIES.length} galeries et ${Object.keys(g.CAPTURES).length} captures vérifiés.`)
 } finally {
   await vite.close()
 }
