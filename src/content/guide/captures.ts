@@ -278,6 +278,210 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "ee-aide": {
+  "fichier": "ee-aide.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-aide-page": {
+  "fichier": "ee-aide-page.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-annee": {
+  "fichier": "ee-annee.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-appareil": {
+  "fichier": "ee-appareil.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-avant": {
+  "fichier": "ee-avant.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-barre": {
+  "fichier": "ee-barre.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-chercher": {
+  "fichier": "ee-chercher.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-classe": {
+  "fichier": "ee-classe.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-code": {
+  "fichier": "ee-code.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-corrige": {
+  "fichier": "ee-corrige.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-corriges": {
+  "fichier": "ee-corriges.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-couleurs": {
+  "fichier": "ee-couleurs.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-ecouter": {
+  "fichier": "ee-ecouter.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-exemple": {
+  "fichier": "ee-exemple.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-feuille": {
+  "fichier": "ee-feuille.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-fiche": {
+  "fichier": "ee-fiche.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-fin-exercice": {
+  "fichier": "ee-fin-exercice.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-fin-point": {
+  "fichier": "ee-fin-point.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-imprimer": {
+  "fichier": "ee-imprimer.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-je-prepare": {
+  "fichier": "ee-je-prepare.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-loupe": {
+  "fichier": "ee-loupe.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-manipuler": {
+  "fichier": "ee-manipuler.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-mots": {
+  "fichier": "ee-mots.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-ordre": {
+  "fichier": "ee-ordre.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-pas-compris": {
+  "fichier": "ee-pas-compris.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-plan": {
+  "fichier": "ee-plan.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-point": {
+  "fichier": "ee-point.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-progression": {
+  "fichier": "ee-progression.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-regle": {
+  "fichier": "ee-regle.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-revoir": {
+  "fichier": "ee-revoir.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-signes": {
+  "fichier": "ee-signes.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-teste": {
+  "fichier": "ee-teste.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-texte": {
+  "fichier": "ee-texte.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
+ "ee-un-bloc": {
+  "fichier": "ee-un-bloc.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
  "el-aa": {
   "fichier": "el-aa.webp",
   "largeur": 780,
@@ -1217,6 +1421,198 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "h": 4.9
    }
   }
+ },
+ "pb-agenda": {
+  "fichier": "pb-agenda.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-annoncer": {
+  "fichier": "pb-annoncer.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-apercu": {
+  "fichier": "pb-apercu.webp",
+  "largeur": 1088,
+  "hauteur": 612,
+  "reperes": {}
+ },
+ "pb-code": {
+  "fichier": "pb-code.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {}
+ },
+ "pb-coince": {
+  "fichier": "pb-coince.webp",
+  "largeur": 816,
+  "hauteur": 459,
+  "reperes": {}
+ },
+ "pb-compte": {
+  "fichier": "pb-compte.webp",
+  "largeur": 646,
+  "hauteur": 363,
+  "reperes": {}
+ },
+ "pb-couper": {
+  "fichier": "pb-couper.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-cours-projetes": {
+  "fichier": "pb-cours-projetes.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-devoir": {
+  "fichier": "pb-devoir.webp",
+  "largeur": 780,
+  "hauteur": 439,
+  "reperes": {}
+ },
+ "pb-docs-actions": {
+  "fichier": "pb-docs-actions.webp",
+  "largeur": 708,
+  "hauteur": 398,
+  "reperes": {}
+ },
+ "pb-docs-liste": {
+  "fichier": "pb-docs-liste.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-docs-partage": {
+  "fichier": "pb-docs-partage.webp",
+  "largeur": 708,
+  "hauteur": 398,
+  "reperes": {}
+ },
+ "pb-docs-projections": {
+  "fichier": "pb-docs-projections.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-docs-reimprimer": {
+  "fichier": "pb-docs-reimprimer.webp",
+  "largeur": 708,
+  "hauteur": 398,
+  "reperes": {}
+ },
+ "pb-docs-versions": {
+  "fichier": "pb-docs-versions.webp",
+  "largeur": 708,
+  "hauteur": 398,
+  "reperes": {}
+ },
+ "pb-ensemble": {
+  "fichier": "pb-ensemble.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-entete": {
+  "fichier": "pb-entete.webp",
+  "largeur": 708,
+  "hauteur": 398,
+  "reperes": {}
+ },
+ "pb-evenement": {
+  "fichier": "pb-evenement.webp",
+  "largeur": 780,
+  "hauteur": 439,
+  "reperes": {}
+ },
+ "pb-heures": {
+  "fichier": "pb-heures.webp",
+  "largeur": 816,
+  "hauteur": 459,
+  "reperes": {}
+ },
+ "pb-horaire": {
+  "fichier": "pb-horaire.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-noter": {
+  "fichier": "pb-noter.webp",
+  "largeur": 780,
+  "hauteur": 439,
+  "reperes": {}
+ },
+ "pb-ordre": {
+  "fichier": "pb-ordre.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-periodes": {
+  "fichier": "pb-periodes.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-premiers": {
+  "fichier": "pb-premiers.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-profil": {
+  "fichier": "pb-profil.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-progression": {
+  "fichier": "pb-progression.webp",
+  "largeur": 816,
+  "hauteur": 459,
+  "reperes": {}
+ },
+ "pb-publie": {
+  "fichier": "pb-publie.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-recevoir": {
+  "fichier": "pb-recevoir.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-reglages-agenda": {
+  "fichier": "pb-reglages-agenda.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-semaine": {
+  "fichier": "pb-semaine.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-tableau": {
+  "fichier": "pb-tableau.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-texte-agenda": {
+  "fichier": "pb-texte-agenda.webp",
+  "largeur": 1240,
+  "hauteur": 698,
+  "reperes": {}
  },
  "preparer": {
   "fichier": "preparer.webp",
