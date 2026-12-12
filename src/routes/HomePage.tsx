@@ -1,3 +1,4 @@
+import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -67,13 +68,18 @@ interface Reprise {
 function lireProgression(): { chapitres: Record<string, EtatChapitre[]>; reprises: Record<string, Reprise | null> } {
   const dernieres = lireDernieresEtapes()
   const ordre = ordreDuSite().ordre
+  const points = ordrePointsDuSite()
   const chapitres: Record<string, EtatChapitre[]> = {}
   const reprises: Record<string, Reprise | null> = {}
   for (const level of LEVELS) {
     const d: DerniereEtape | undefined = dernieres[level.slug]
     reprises[level.slug] = null
-    chapitres[level.slug] = level.chapters.map((chapter) => {
-      const etat = lireParcours(chapter)
+    chapitres[level.slug] = level.chapters.map((chapitreSite) => {
+      // « Mon ordre des points » (0023) : point à reprendre dans l'ordre du professeur ; pour l'élève qui a le code, la
+      // progression ne compte pas les points masqués.
+      const chapter = chapitreDuSite(chapitreSite, points)
+      const brut = lireParcours(chapitreSite)
+      const etat = chapter === chapitreSite ? brut : { ...brut, lues: brut.lues.filter((id) => chapter.sections.some((x) => x.id === id)) }
       const total = chapter.sections.length
       const lues = etat.lues.length
       const courant = !!d && d.chapitre === chapter.slug && chapter.sections.some((s) => s.id === d.section)

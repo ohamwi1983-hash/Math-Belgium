@@ -1,3 +1,4 @@
+import { chapitreDuSite, ordrePointsDuSite } from '../../lib/ordrePoints'
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { competencesGenerateur, NOM_COMPETENCE, type Competence } from '../../lib/competencesGenerateur'
@@ -30,8 +31,10 @@ function pointSuivant(generatorId: string): { titre: string; numero: number | nu
   const chapitre = entree ? findChapter(entree.chantier, entree.chapitreSlug) : undefined
   const section = chapitre ? trouverSectionGenerateur(chapitre, generatorId) : undefined
   if (!entree || !chapitre || !section) return null
-  const i = chapitre.sections.findIndex((s) => s.id === section.id)
-  const suivant = i >= 0 ? chapitre.sections[i + 1] : undefined
+  // « Mon ordre des points » (0023) : le point qui suit dans l'ordre du professeur (élève avec le code : sans les masqués).
+  const vue = chapitreDuSite(chapitre, ordrePointsDuSite()).sections
+  const i = vue.findIndex((s) => s.id === section.id)
+  const suivant = i >= 0 ? vue[i + 1] : undefined
   if (!suivant) return null
   return { titre: suivant.title, numero: suivant.number || null, lien: `/${entree.chantier}/${entree.chapitreSlug}#${suivant.id}` }
 }

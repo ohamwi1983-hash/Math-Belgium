@@ -14,6 +14,7 @@ import type { PlanDocument } from './evaluationLocal'
 import { messageErreur, normaliserCodeInvitation, plansLocauxAImporter, typeDuPlan, type Ecole, type PlanLocal, type Profil, type TypePlan } from './compteValidation'
 import { estRepartitionDefaut, repartitionValide, type RepartitionPourcents } from './repartitionProcessus'
 import { lireRangement, type OrdreChapitres } from './ordreChapitres'
+import { lireOrdrePoints, type OrdrePoints } from './ordrePointsLecture'
 import { planSansLogo } from './logoEcole'
 
 export class ErreurCompte extends Error {
@@ -187,6 +188,46 @@ export async function enregistrerOrdreChapitres(c: SupabaseClient, proprietaire:
     if (ordreChapitresAbsent(res.error)) return false
     // Ligne créée entre-temps (autre onglet) : on la met à jour.
     if (!ligneExiste && res.error.code === '23505') return enregistrerOrdreChapitres(c, proprietaire, ordre, true)
+    throw new ErreurCompte(res.error)
+  }
+  return true
+}
+
+/* ---------------------------------------------------------------------- ordre des points (0023) */
+
+/** Colonne `carnet_reglages.ordre_points` inconnue (0023 pas collée), ou table absente : ordre du site, tous les points. */
+export function ordrePointsAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const m = String(e.message ?? '')
+  if (['PGRST205', '42P01'].includes(String(e.code)) || /could not find the table|relation .* does not exist/i.test(m)) return true
+  return /ordre_points/i.test(m) && (e.code === '42703' || e.code === 'PGRST204' || /does not exist|schema cache|could not find/i.test(m))
+}
+
+/** `actif: false` = 0023 pas appliquée ; `ordre: null` = aucun réglage. Lu À PART de l'ordre des chapitres : sans 0023,
+ * seul ce réglage est concerné. */
+export type LectureOrdrePoints = { actif: true; ordre: OrdrePoints | null; ligneExiste: boolean } | { actif: false }
+
+export async function lireOrdrePointsCompte(c: SupabaseClient): Promise<LectureOrdrePoints> {
+  const res = await c.from('carnet_reglages').select('ordre_points').maybeSingle()
+  if (res.error) {
+    if (ordrePointsAbsent(res.error)) return { actif: false }
+    throw new ErreurCompte(res.error)
+  }
+  const ligne = res.data as { ordre_points?: unknown } | null
+  if (!ligne) return { actif: true, ordre: null, ligneExiste: false }
+  const ordre = lireOrdrePoints(ligne.ordre_points)
+  return { actif: true, ordre: Object.keys(ordre).length ? ordre : null, ligneExiste: true }
+}
+
+/** Enregistre l'ordre des points (aucun chapitre réglé → NULL). Ligne de réglages créée si besoin. `false` si 0023 n'est
+ * pas appliquée (rien n'est écrit). */
+export async function enregistrerOrdrePointsCompte(c: SupabaseClient, proprietaire: string, ordre: OrdrePoints | null, ligneExiste: boolean): Promise<boolean> {
+  const lu = lireOrdrePoints(ordre ?? {})
+  const valeur = { ordre_points: Object.keys(lu).length ? lu : null }
+  const res = ligneExiste ? await c.from('carnet_reglages').update(valeur).eq('proprietaire', proprietaire) : await c.from('carnet_reglages').insert(valeur)
+  if (res.error) {
+    if (ordrePointsAbsent(res.error)) return false
+    if (!ligneExiste && res.error.code === '23505') return enregistrerOrdrePointsCompte(c, proprietaire, ordre, true)
     throw new ErreurCompte(res.error)
   }
   return true

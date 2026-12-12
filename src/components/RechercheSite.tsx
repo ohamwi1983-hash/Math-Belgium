@@ -1,3 +1,4 @@
+import { useOrdrePointsDuSite } from '../lib/ordrePoints'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { ResultatRecherche, Segment } from '../lib/rechercheIndex'
@@ -47,12 +48,13 @@ export function RechercheSite() {
   const [listeVisible, setListeVisible] = useState(false)
   const [actif, setActif] = useState(-1)
   const { ordre: ordreSite } = useOrdreDuSite()
+  const pointsSite = useOrdrePointsDuSite()
 
   const charger = useCallback(() => {
     if (!module) void chargerModule().then(setModule)
   }, [module])
 
-  const { resultats, total } = module && requete.trim() ? module.chercher(requete, anneeDeDepart(), ordreSite) : { resultats: [] as ResultatRecherche[], total: 0 }
+  const { resultats, total } = module && requete.trim() ? module.chercher(requete, anneeDeDepart(), ordreSite, pointsSite) : { resultats: [] as ResultatRecherche[], total: 0 }
   const assezLong = requete.trim().length >= 2
   const montrer = listeVisible && assezLong && module !== null
 
@@ -183,7 +185,7 @@ export function RechercheSite() {
           <ul id={idListe} role="listbox" aria-label="Résultats de la recherche" className="recherche-liste">
             {resultats.map((r, i) => (
               <li
-                key={r.entree.href}
+                key={`${r.entree.type}|${r.entree.href}|${r.entree.titre}`}
                 id={idOption(i)}
                 role="option"
                 aria-selected={i === actif}

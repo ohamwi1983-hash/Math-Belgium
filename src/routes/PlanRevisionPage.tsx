@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { RichText } from '../components/Math'
 import { LEVELS, type LevelEntry } from '../content/chaptersIndex'
+import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { chapitresDuSite, numeroDuSite, ordreDuSite, useOrdreDuSite } from '../lib/ordreChapitres'
 import type { ChapterContent } from '../content/types'
 import { usePageNonIndexee } from '../lib/useDocumentMeta'
@@ -139,7 +140,9 @@ function chapitreCourt(c: SuiviChapitre['chapter']): string {
 function suiviAnnee(level: LevelEntry): SuiviChapitre[] {
   const essais = lireEssais()
   const pasCompris = lirePasCompris()
-  return level.chapters.map((c) => suiviChapitre(c, essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
+  // « Mon ordre des points » (0023) : points dans l'ordre du professeur ; pour l'élève qui a le code, points masqués retirés.
+  const site = ordrePointsDuSite()
+  return level.chapters.map((c) => suiviChapitre(chapitreDuSite(c, site), essais, lireParcours(c), lireEtatsCartes(c), titreCourt, sectionsPasComprises(pasCompris, c.levelSlug, c.slug)))
 }
 
 /** Étapes du plan (clés `{chapitre}#{section}`) avec l'état actuel de « Ma progression ». Générateurs :

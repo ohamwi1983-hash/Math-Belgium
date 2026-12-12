@@ -10,6 +10,8 @@
  *   ligne) est gardé dans le navigateur — aucune donnée d'élève ne quitte l'appareil.
  */
 
+import { lireOrdrePoints, type OrdrePoints } from './ordrePointsLecture'
+
 /** 32 symboles sans 0/O ni 1/I (même alphabet que les codes d'invitation, `0001_comptes.sql`). */
 export const ALPHABET_CODE_CLASSE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 export const LONGUEUR_CODE_CLASSE = 6
@@ -137,6 +139,9 @@ export interface ContenuPageClasse {
   seances: SeancePubliee[]
   /** Absente : ordre du site (aucun rangement de cette année, ou 0022 pas collée). */
   ordre?: OrdrePublie
+  /** « Mon ordre des points » (0023, 12/12/2026) des chapitres de l'ANNÉE de la classe qui en ont un réglé : par
+   * `"niveau/slug"`, `{ ordre, masques }`. Absente : ordre du site, tous les points (aucun réglage, ou 0023 pas collée). */
+  points?: OrdrePoints
 }
 
 /** Interrupteurs de ce qui est publié (colonnes de `pages_classe`). */
@@ -164,6 +169,8 @@ export interface PageEleve {
   pasCompris: boolean
   /** Ordre des chapitres du professeur pour l'année de la classe (0022) ; `null` : ordre du site. */
   ordre: OrdrePublie | null
+  /** Ordre et masquage des points des chapitres de l'année (0023) ; absent / `null` : ordre du site, tous les points. */
+  points?: OrdrePoints | null
 }
 
 export type ReponsePageClasse =
@@ -243,6 +250,12 @@ export function lireOrdrePublie(v: unknown): OrdrePublie | null {
   const chapitres = liste.filter((x): x is string => typeof x === 'string' && MOTIF_SLUG_ORDRE.test(x))
   if (chapitres.length !== liste.length || new Set(chapitres).size !== chapitres.length) return null
   return { niveau: o.niveau, chapitres, numeroter: o.numeroter !== false }
+}
+
+/** Lecture TOLÉRANTE des points publiés (0023) : `null` sans réglage lisible (ordre du site, tous les points). */
+export function lirePointsPublies(v: unknown): OrdrePoints | null {
+  const p = lireOrdrePoints(v)
+  return Object.keys(p).length ? p : null
 }
 
 function slugOuVide(v: unknown): string {
@@ -370,6 +383,7 @@ export function lireReponsePageClasse(brut: unknown): ReponsePageClasse | null {
       seances: 'seances' in o ? lireSeances(o.seances) : null,
       pasCompris: o.pas_compris === true,
       ordre: lireOrdrePublie(o.ordre),
+      points: lirePointsPublies(o.points),
     },
   }
 }
@@ -497,6 +511,9 @@ export const CLE_DEVOIRS_FAITS = 'classe:devoirs-faits'
 export const CLE_ORDRE_CLASSE = 'classe:ordre'
 /** Émis (même onglet) quand l'ordre gardé change ; les autres onglets le voient par l'événement `storage`. */
 export const EVENEMENT_ORDRE_CLASSE = 'classe:ordre-modifie'
+/** « Mon ordre des points » reçu avec la page (0023, 12/12/2026) : `{ code, points }` — même règle que `classe:ordre` (ne
+ * vaut que pour le code gardé, effacé par « Quitter cette classe », retiré si la page arrive sans points). Même événement. */
+export const CLE_ORDRE_POINTS_CLASSE = 'classe:ordre-points'
 
 function signalerOrdreClasse(): void {
   try {
@@ -528,6 +545,33 @@ export function garderOrdreClasse(code: string, ordre: OrdrePublie | null): void
     if (avant === apres) return
     if (apres) localStorage.setItem(CLE_ORDRE_CLASSE, apres)
     else localStorage.removeItem(CLE_ORDRE_CLASSE)
+  } catch {
+    return
+  }
+  signalerOrdreClasse()
+}
+
+/** Ordre des points des chapitres de la classe dont le code est gardé (`null` : pas de code, aucun réglage, autre code). */
+export function lireOrdrePointsClasseGarde(): OrdrePoints | null {
+  try {
+    const code = lireCodeGarde()
+    if (!code) return null
+    const brut = JSON.parse(localStorage.getItem(CLE_ORDRE_POINTS_CLASSE) ?? 'null') as { code?: unknown; points?: unknown } | null
+    if (!brut || brut.code !== code) return null
+    return lirePointsPublies(brut.points)
+  } catch {
+    return null
+  }
+}
+
+/** Garde (ou oublie, `null`) l'ordre des points reçu avec la page de la classe `code`. */
+export function garderOrdrePointsClasse(code: string, points: OrdrePoints | null | undefined): void {
+  try {
+    const avant = localStorage.getItem(CLE_ORDRE_POINTS_CLASSE)
+    const apres = points && Object.keys(points).length ? JSON.stringify({ code, points }) : null
+    if (avant === apres) return
+    if (apres) localStorage.setItem(CLE_ORDRE_POINTS_CLASSE, apres)
+    else localStorage.removeItem(CLE_ORDRE_POINTS_CLASSE)
   } catch {
     return
   }
@@ -593,6 +637,7 @@ export function garderPage(code: string, recue: PageEleve, recueLe: Date): PageE
     ...(page.seances ? { seances: page.seances } : {}),
     ...(page.pasCompris ? { pas_compris: true } : {}),
     ...(page.ordre ? { ordre: page.ordre } : {}),
+    ...(page.points ? { points: page.points } : {}),
   }
   try {
     localStorage.setItem(CLE_DERNIERE_PAGE, JSON.stringify({ code, recueLe: recueLe.toISOString(), page: brute }))
@@ -600,6 +645,7 @@ export function garderPage(code: string, recue: PageEleve, recueLe: Date): PageE
     /* sans stockage : pas de version hors ligne */
   }
   garderOrdreClasse(code, page.ordre)
+  garderOrdrePointsClasse(code, page.points)
   return page
 }
 
@@ -610,6 +656,7 @@ export function oublierClasse(): void {
     localStorage.removeItem(CLE_DERNIERE_PAGE)
     localStorage.removeItem(CLE_DEVOIRS_FAITS)
     localStorage.removeItem(CLE_ORDRE_CLASSE)
+    localStorage.removeItem(CLE_ORDRE_POINTS_CLASSE)
   } catch {
     /* rien à faire */
   }

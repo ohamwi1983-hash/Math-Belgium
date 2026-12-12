@@ -9,7 +9,7 @@ import { OutilsChapitre } from './OutilsChapitre'
 import { ColonneDroite, ContenuEtape, CarteAToi, Essentiel } from './ContenuEtape'
 import type { BlocEntrainement, Panneau } from './ContenuEtape'
 import { DesignationPassage, useDesignation } from './designationPassage'
-import { BarreProgression, BlocReprendre, LienVue, ListeEtapes, OngletsChapitre } from './CarteChapitre'
+import { BarreProgression, BlocReprendre, LienVue, ListeEtapes, OngletsChapitre, texteRangPoint } from './CarteChapitre'
 import type { Aller, Vue } from './CarteChapitre'
 import { ReviserVue } from './ReviserVue'
 import { CeChapitreUtilise, EtapeUtilise } from './Prerequis'
@@ -24,6 +24,7 @@ import { suiviChapitre } from '../../lib/suiviChapitres'
 import { FinEtape } from './FinEtape'
 import { useMediaQuery } from '../../lib/useMediaQuery'
 import { numeroAffiche, numeroDuSite, useOrdreChapitres, useOrdreDuSite } from '../../lib/ordreChapitres'
+import { chapitreDuSite, masquesSignales, useOrdrePointsDuSite } from '../../lib/ordrePoints'
 import { BoutonLecture } from '../lecture/BoutonLecture'
 import { EcouterEtape } from '../lecture/BoutonEcouter'
 import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
@@ -79,7 +80,14 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   const location = useLocation()
   const navigate = useNavigate()
   const fragment = decoder(location.hash.slice(1))
-  const sections = chapter.sections
+  // « Mon ordre des points » (0023, 12/12/2026) : à l'ÉCRAN, le parcours (carte, point suivant / précédent, progression,
+  // Réviser, Exercices) suit l'ordre du professeur connecté — points masqués gardés et signalés — ou de la classe de
+  // l'élève qui a le code — points masqués retirés (une adresse `#idMasque` retombe sur la carte) ; numéros du site gardés.
+  // Le DOM du chapitre (pré-rendu, impression, export) garde l'ordre du site : `chapter.sections` plus bas.
+  const sitePoints = useOrdrePointsDuSite()
+  const chapitreVue = useMemo(() => chapitreDuSite(chapter, sitePoints), [chapter, sitePoints])
+  const masques = useMemo(() => masquesSignales(chapter, sitePoints), [chapter, sitePoints])
+  const sections = chapitreVue.sections
   const indexEtape = sections.findIndex((s) => s.id === fragment)
   const etape = indexEtape >= 0 ? sections[indexEtape] : null
   const vue: Vue = etape ? 'etape' : fragment === 'reviser' ? 'reviser' : fragment === 'entrainer' ? 'entrainer' : fragment === 'projeter' ? 'projeter' : 'carte'
@@ -90,7 +98,9 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   // `null` = « Ne pas numéroter » (niveau seul).
   const numeroEcran = numeroDuSite(chapter, useOrdreDuSite().ordre)
   const colonneDroite = large && vue === 'etape'
-  const { etat, ouvrir, marquer: marquerParcours } = useParcours(chapter)
+  const { etat: etatParcours, ouvrir, marquer: marquerParcours } = useParcours(chapter)
+  // Progression comptée sur les points montrés (l'élève avec le code ne compte pas un point masqué).
+  const etat = useMemo(() => (sections === chapter.sections ? etatParcours : { ...etatParcours, lues: etatParcours.lues.filter((id) => sections.some((x) => x.id === id)) }), [etatParcours, sections, chapter.sections])
   // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
   const admin = useEstAdmin()
   const modeCorrection = useModeCorrection() && !impression
@@ -197,7 +207,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           <HoteCorrection chapter={chapter} />
         </Suspense>
       )}
-      {etape && <EnteteEtape chapter={chapter} index={indexEtape} aller={aller} />}
+      {etape && <EnteteEtape chapter={chapitreVue} index={indexEtape} aller={aller} />}
 
       {etape && (
         <aside className="parcours-cote no-export" aria-label="Le chapitre">
@@ -207,7 +217,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           </LienVue>
           <OngletsChapitre vue={vue} aller={aller} prefixe="cote" />
           <BarreProgression lues={etat.lues.length} total={sections.length} />
-          <ListeEtapes chapter={chapter} etat={etat} courante={etape.id} durees={durees} aller={aller} variante="cote" aRevoir={aRevoir} pasCompris={pasCompris} />
+          <ListeEtapes chapter={chapitreVue} etat={etat} courante={etape.id} durees={durees} aller={aller} variante="cote" aRevoir={aRevoir} pasCompris={pasCompris} masques={masques} />
           <OutilsChapitre chapter={chapter} />
         </aside>
       )}
@@ -235,7 +245,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           </Suspense>
         )}
 
-        <BlocReprendre chapter={chapter} etat={etat} aller={aller} durees={durees} />
+        <BlocReprendre chapter={chapitreVue} etat={etat} aller={aller} durees={durees} />
         <OngletsChapitre vue={vue} aller={aller} prefixe="page" className="onglets-page" />
         <SansMotsDuCours>
           <CeChapitreUtilise chapter={chapter} />
@@ -260,7 +270,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
         )}
 
         <div id="panneau-apprendre" className="parcours-carte no-export" role="tabpanel" aria-labelledby="page-onglet-apprendre">
-          <ListeEtapes chapter={chapter} etat={etat} courante={etat.derniere !== null || etat.lues.length > 0 ? (pointAReprendre(chapter, etat)?.id ?? null) : null} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} pasCompris={pasCompris} />
+          <ListeEtapes chapter={chapitreVue} etat={etat} courante={etat.derniere !== null || etat.lues.length > 0 ? (pointAReprendre(chapitreVue, etat)?.id ?? null) : null} durees={durees} aller={aller} variante="carte" aRevoir={aRevoir} pasCompris={pasCompris} masques={masques} />
           <p className="ge-legende">
             <span aria-hidden="true">✓</span> = point marqué « J’ai compris ». Les points « à revoir » d’après tes exercices ou tes cartes « Teste-toi » sont marqués en orange.
             {pasCompris.size > 0 && (
@@ -275,13 +285,17 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           </div>
         </div>
 
-        {sections.map((s, i) => (
+        {chapter.sections.map((s) => {
+          // DOM dans l'ordre du site ; point précédent / suivant dans l'ordre montré.
+          const i = sections.indexOf(s)
+          return (
           <EtapeSection
             key={s.id}
             section={s}
-            actif={i === indexEtape}
-            precedente={sections[i - 1]}
-            suivante={sections[i + 1]}
+            actif={etape === s}
+            precedente={i > 0 ? sections[i - 1] : undefined}
+            suivante={i >= 0 ? sections[i + 1] : undefined}
+            masque={masques.has(s.id)}
             duree={durees[s.id]}
             lue={etat.lues.includes(s.id)}
             marquer={marquer}
@@ -291,15 +305,16 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
             onPasEncore={ouvrirPasCompris}
             admin={admin}
           />
-        ))}
+          )
+        })}
 
-        <ReviserVue chapter={chapter} aller={aller} etat={etat} />
+        <ReviserVue chapter={chapitreVue} aller={aller} etat={etat} />
         <RecapFinal recap={chapter.recap} />
         <SansMotsDuCours>
           <Formulaire formulaire={chapter.formulaire} chapter={chapter} />
         </SansMotsDuCours>
         <ExportSection chapter={chapter} />
-        <EntrainerVue chapter={chapter} aller={aller} etat={etat} />
+        <EntrainerVue chapter={chapitreVue} documents={chapter} aller={aller} etat={etat} />
       </div>
 
       {colonneDroite && etape && (
@@ -338,6 +353,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
 /** En-tête collant d'une étape (téléphone, tablette) : bouton carte, « titre · étape n / N ». */
 function EnteteEtape({ chapter, index, aller }: { chapter: ChapterContent; index: number; aller: Aller }) {
   const total = chapter.sections.length
+  const section = chapter.sections[index]
   return (
     <div className="etape-entete no-export">
       <LienVue cible={null} aller={aller} className="etape-carte" aria-label="Carte du chapitre">
@@ -345,7 +361,7 @@ function EnteteEtape({ chapter, index, aller }: { chapter: ChapterContent; index
       </LienVue>
       <div className="etape-entete-texte">
         <p>
-          {chapter.title} · point {index + 1} / {total}
+          {chapter.title} · {texteRangPoint(section, index, total)}
         </p>
         <div className="barre" aria-hidden="true">
           <span style={{ width: `${(100 * (index + 1)) / total}%` }} />
@@ -369,8 +385,11 @@ function EtapeSection({
   ouvrirPanneau,
   onPasEncore,
   admin,
+  masque = false,
 }: {
   section: ChapterSection
+  /** « Mon ordre des points » : point masqué pour les élèves (professeur connecté seulement : signalé). */
+  masque?: boolean
   actif: boolean
   precedente?: ChapterSection
   suivante?: ChapterSection
@@ -397,6 +416,11 @@ function EtapeSection({
         <span className="etape-meta-num">Point {section.number} · </span>≈ {duree} min
         {precedente && <> · tu as vu : {minusculeInitiale(titreCourt(precedente))}</>}
       </p>
+      {masque && (
+        <p className="etape-masquee no-export" role="note">
+          Masqué pour vos élèves : ceux qui ont le code de la classe ne voient pas ce point (Réglages › Mon ordre des chapitres › Ordre des points).
+        </p>
+      )}
       {actif &&
         (admin ? (
           <RangeeEntree>
@@ -537,7 +561,7 @@ function NavEtape({
  * d'exercices ou l'interro blanche à imprimer (`ExerciseGeneratorSection`). État « à revoir / nouveau / réussi » sur
  * chaque carte (`CarteAToi`, lu sur l'appareil, rien au pré-rendu).
  */
-function EntrainerVue({ chapter, aller, etat }: { chapter: ChapterContent; aller: Aller; etat: EtatParcours }) {
+function EntrainerVue({ chapter, documents, aller, etat }: { chapter: ChapterContent; /** Feuilles à imprimer : l'ordre du site. */ documents: ChapterContent; aller: Aller; etat: EtatParcours }) {
   const parEtape = chapter.sections
     .map((s) => ({ s, cartes: s.blocks.filter((b): b is BlocEntrainement => b.kind === 'entrainement') }))
     .filter((x) => x.cartes.length > 0)
@@ -545,7 +569,9 @@ function EntrainerVue({ chapter, aller, etat }: { chapter: ChapterContent; aller
   // « Pour commencer » : à revoir (ordre du chapitre), puis les exercices du premier point pas encore compris qui en a.
   const commence = etat.derniere !== null || etat.lues.length > 0
   const aReprendre = commence ? pointAReprendre(chapter, etat) : null
-  const enCours = aReprendre ? parEtape.find((x) => x.s.number >= aReprendre.number) : undefined
+  // Rang dans l'ordre MONTRÉ (« Mon ordre des points » : les numéros ne suivent plus forcément l'ordre).
+  const rangs = new Map(chapter.sections.map((s, i) => [s.id, i]))
+  const enCours = aReprendre ? parEtape.find((x) => (rangs.get(x.s.id) ?? 0) >= (rangs.get(aReprendre.id) ?? 0)) : undefined
   const tous = [...parEtape.flatMap((x) => x.cartes), ...(chapter.recap.entrainement ? [chapter.recap.entrainement] : [])]
   const aRevoir = essais ? tous.filter((b, i) => tous.findIndex((x) => x.generatorId === b.generatorId) === i && etatGenerateur(essais[b.generatorId]) === 'revoir') : []
   const duPoint = enCours ? enCours.cartes.filter((b) => !aRevoir.some((x) => x.generatorId === b.generatorId)) : []
@@ -604,7 +630,7 @@ function EntrainerVue({ chapter, aller, etat }: { chapter: ChapterContent; aller
           )}
         </section>
       )}
-      <ExerciseGeneratorSection chapter={chapter} />
+      <ExerciseGeneratorSection chapter={documents} />
     </div>
   )
 }

@@ -45,6 +45,9 @@
  * - Ordre des chapitres publié avec la page de classe (0022) : clé `contenu.ordre` contrôlée comme la contrainte
  *   `pages_classe_contenu_valide` (clés connues seules ; `ordre` = { niveau, chapitres 1–40 distincts, numeroter }) → 23514
  *   sinon ; `lire_page_classe` la renvoie ; option `sans0022` : la clé `ordre` est refusée (23514, contrainte de 0010 / 0020)
+ * - « Mon ordre des points » (0023, 12/12/2026) : colonne `carnet_reglages.ordre_points` (contrainte imitée → 23514) et clé
+ *   `contenu.points` de la page de classe (même forme, renvoyée par `lire_page_classe`) ; option `sans0023` : colonne
+ *   inconnue (42703) et clé `points` refusée (23514)
  *   et jamais renvoyée.
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
@@ -116,7 +119,23 @@
     if (options.sans0013 && /evaluation_competences/.test(cols || '')) return { code: '42703', message: 'column seances.evaluation_competences does not exist' }
     if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
     if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
+    if (options.sans0023 && /ordre_points/.test(cols || '')) return { code: '42703', message: 'column carnet_reglages.ordre_points does not exist' }
     return null
+  }
+
+  // Contrainte `ordre_points_valide` (0023) : { "niveau/slug": { ordre: [1–40 ids distincts], masques?: [ids de l'ordre, moins nombreux] } }.
+  function pointsValide(o) {
+    if (o === null || o === undefined) return true
+    if (typeof o !== 'object' || Array.isArray(o) || Object.keys(o).length > 120) return false
+    const id = (x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(x)
+    return Object.entries(o).every(([cle, r]) => {
+      if (!/^[a-z0-9][a-z0-9-]{0,19}\/[a-z0-9][a-z0-9-]{0,79}$/.test(cle) || !r || typeof r !== 'object' || Array.isArray(r)) return false
+      if (Object.keys(r).some((k) => k !== 'ordre' && k !== 'masques') || !Array.isArray(r.ordre)) return false
+      const m = r.masques === undefined ? [] : r.masques
+      if (!Array.isArray(m) || r.ordre.length < 1 || r.ordre.length > 40 || m.length >= r.ordre.length) return false
+      if (!r.ordre.every(id) || !m.every(id) || new Set(r.ordre).size !== r.ordre.length || new Set(m).size !== m.length) return false
+      return m.every((x) => r.ordre.includes(x))
+    })
   }
 
   // Contrainte `pages_classe_contenu_valide` (0010 / 0020, + `ordre` depuis 0022).
@@ -131,10 +150,11 @@
   }
   function contenuPageValide(c) {
     if (!c || typeof c !== 'object' || Array.isArray(c)) return false
-    const permises = ['v', 'interros', 'devoirs', 'seances', ...(options.sans0022 ? [] : ['ordre'])]
+    const permises = ['v', 'interros', 'devoirs', 'seances', ...(options.sans0022 ? [] : ['ordre']), ...(options.sans0022 || options.sans0023 ? [] : ['points'])]
     if (Object.keys(c).some((k) => !permises.includes(k))) return false
     if (JSON.stringify(c).length > 256000) return false
     if (['interros', 'devoirs', 'seances'].some((k) => c[k] !== undefined && !Array.isArray(c[k]))) return false
+    if (c.points !== undefined && !pointsValide(c.points)) return false
     return c.ordre === undefined || ordreValide(c.ordre)
   }
 
@@ -250,8 +270,17 @@
           }
         }
       }
+      if (this.nom === 'carnet_reglages' && (this.op === 'update' || this.op === 'insert' || this.op === 'upsert')) {
+        const liste = Array.isArray(this.valeurs) ? this.valeurs : [this.valeurs]
+        for (const v of liste) {
+          if (v && 'ordre_points' in v && !options.sans0023 && !pointsValide(v.ordre_points)) {
+            window.__MB_JOURNAL__.push({ op: 'refus', table: this.nom, valeurs: JSON.parse(JSON.stringify(v)) })
+            return { data: null, error: { code: '23514', message: 'new row for relation "carnet_reglages" violates check constraint "carnet_reglages_ordre_points_valide"' } }
+          }
+        }
+      }
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
-      if (err && (this.nom === 'seances' || this.nom === 'pages_classe')) return { data: null, error: err }
+      if (err && (this.nom === 'seances' || this.nom === 'pages_classe' || this.nom === 'carnet_reglages')) return { data: null, error: err }
       if (this.nom === 'corrections_cours') {
         if (options.sans0018) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.corrections_cours' in the schema cache" } }
         const admin = !!utilisateur && table('profils').some((p) => p.id === utilisateur.id && p.est_admin && p.actif !== false)
@@ -458,6 +487,7 @@
         if (page.publier_matiere) res.seances = (c.seances || []).map(sansHeure)
         if (page.recevoir_pas_compris) res.pas_compris = true
         if (!options.sans0022 && c.ordre && ordreValide(c.ordre)) res.ordre = c.ordre
+        if (!options.sans0022 && !options.sans0023 && c.points && typeof c.points === 'object' && pointsValide(c.points)) res.points = c.points
         return { data: res, error: null }
       }
       if (nom === 'signaler_pas_compris') {

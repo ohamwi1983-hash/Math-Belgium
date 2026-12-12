@@ -226,6 +226,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Mon ordre des chapitres', texte: 'Votre ordre et vos numéros, sur les documents et sur le site.', ou: 'Réglages', fiche: 'ordre-chapitres', nouveau: true },
       { titre: 'Réglages de l’agenda', texte: 'Rubriques du texte pour l’agenda scolaire.', ou: 'Réglages' },
       { titre: 'Mon compte', texte: 'Adresse e-mail, mot de passe, suppression du compte.', ou: 'Réglages' },
+      { titre: 'Mon ordre des points', texte: 'Dans un chapitre, vos points dans votre ordre et ceux que vous ne voyez pas masqués pour vos élèves ; chaque point garde son numéro.', ou: 'Réglages › Mon ordre des chapitres › Ordre des points', fiche: 'ordre-chapitres', nouveau: true },
     ],
   },
 ]

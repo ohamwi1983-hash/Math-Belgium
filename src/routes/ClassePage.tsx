@@ -1,3 +1,4 @@
+import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -882,7 +883,9 @@ function CarteChapitre({
   pasCompris: boolean
 }) {
   const id = useId()
-  const contenu = findChapter(chapitre.niveau, chapitre.chapitre)
+  // « Mon ordre des points » (0023) : points dans l'ordre du professeur, sans les points masqués pour la classe.
+  const trouve = findChapter(chapitre.niveau, chapitre.chapitre)
+  const contenu = trouve ? chapitreDuSite(trouve, ordrePointsDuSite()) : undefined
   const ids = contenu ? contenu.sections.map((s) => s.id) : chapitre.points.map((p) => p.id)
   const total = ids.length
   const vus = new Set(chapitre.points.map((p) => p.id))

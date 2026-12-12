@@ -105,6 +105,13 @@ export function BarreProgression({ lues, total }: { lues: number; total: number 
   )
 }
 
+/** « point 3 / 8 » ; quand le professeur a rangé les points autrement (« Mon ordre des points », 0023 : le numéro reste
+ * celui du site), « point 5 · 1er sur 8 ». */
+export function texteRangPoint(section: { number: number } | undefined, index: number, total: number): string {
+  if (!section || section.number === index + 1) return `point ${index + 1} / ${total}`
+  return `point ${section.number} · ${index === 0 ? '1er' : `${index + 1}e`} sur ${total}`
+}
+
 /** Chapitre qui suit dans l'année, dans l'ordre qui s'applique au site (professeur connecté, classe de l'élève — code
  * gardé, règle 0022 —, sinon l'ordre du site). `null` après le dernier chapitre de l'année. */
 export function chapitreSuivant(chapter: ChapterContent, ordre: OrdreChapitres | null | undefined): ChapterContent | null {
@@ -132,12 +139,12 @@ export function BlocReprendre({ chapter, etat, aller, durees }: { chapter: Chapt
   return (
     <div className="parcours-tete ge-reprendre no-export">
       <div className="ge-reprendre-tete">
-        <p className="ge-reprendre-titre">{commence ? `Tu en es au point ${rang} sur ${total}` : `${total} points à lire, un par écran`}</p>
+        <p className="ge-reprendre-titre">{commence ? (cible.number === rang ? `Tu en es au point ${rang} sur ${total}` : `Tu en es au point ${cible.number} (le ${rang === 1 ? '1er' : `${rang}e`} sur ${total})`) : `${total} points à lire, un par écran`}</p>
         <p className="ge-reprendre-duree">
           ≈ {durees[cible.id] ?? 1} min<span className="sr-only"> pour ce point</span>
         </p>
       </div>
-      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={commence ? rang : 0} aria-label={commence ? `Point ${rang} sur ${total}` : 'Pas encore commencé'}>
+      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={commence ? rang : 0} aria-label={commence ? (cible.number === rang ? `Point ${rang} sur ${total}` : `Point ${cible.number}, le ${rang === 1 ? '1er' : `${rang}e`} sur ${total}`) : 'Pas encore commencé'}>
         <span style={{ width: `${commence ? (100 * rang) / total : 0}%` }} />
       </div>
       <LienVue cible={cible.id} aller={aller} className="btn-reprendre">
@@ -210,9 +217,12 @@ export function ListeEtapes({
   variante,
   aRevoir,
   pasCompris,
+  masques,
 }: {
   chapter: ChapterContent
   etat: EtatParcours
+  /** « Mon ordre des points » (0023) : points masqués pour les élèves, signalés au professeur connecté. */
+  masques?: ReadonlySet<string>
   /** Étapes « à revoir » d'après les essais et les cartes (règle de Ma progression, `suiviChapitres.ts`). */
   aRevoir?: ReadonlySet<string>
   /** Points gardés « pas encore compris » par l'élève (« Je n'ai pas compris ce point », `lib/pasCompris.ts`) :
@@ -235,12 +245,13 @@ export function ListeEtapes({
               const enCours = s.id === courante
               const pasEncore = !!pasCompris?.has(s.id)
               const revoir = !pasEncore && !!aRevoir?.has(s.id)
+              const masque = !!masques?.has(s.id)
               return (
                 <li key={s.id}>
                   <LienVue
                     cible={s.id}
                     aller={aller}
-                    className={`etape-lien${lue ? ' lue' : ''}${enCours ? ' en-cours' : ''}${revoir ? ' a-revoir' : ''}${pasEncore ? ' pas-compris' : ''}`}
+                    className={`etape-lien${lue ? ' lue' : ''}${enCours ? ' en-cours' : ''}${revoir ? ' a-revoir' : ''}${pasEncore ? ' pas-compris' : ''}${masque ? ' masque' : ''}`}
                     aria-current={enCours ? 'step' : undefined}
                   >
                     <span className="pastille" aria-hidden="true">
@@ -250,6 +261,11 @@ export function ListeEtapes({
                       <span className="sr-only">Point {s.number} : </span>
                       {titreCourt(s)}
                       {lue && <span className="sr-only"> (compris)</span>}
+                      {masque && (
+                        <span className="ge-pill ge-pill-masque">
+                          <span className="sr-only"> : </span>masqué pour vos élèves
+                        </span>
+                      )}
                       {pasEncore && (
                         <span className="ge-pill ge-pill-pas-compris">
                           <span className="sr-only"> : </span>pas encore compris

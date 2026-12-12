@@ -34,7 +34,8 @@
 --
 -- À savoir : recoller 0014 (ou 0010) APRÈS ce fichier remet LEUR version de `lire_page_classe` (sans
 -- `ordre` : les élèves reverraient l'ordre du site) — recoller alors 0022. Recoller 0020 après ce fichier ne
--- retire plus la clé (0020 ne repose sa contrainte que si elle ne connaît pas encore `ordre`).
+-- retire plus la clé (0020 ne repose sa contrainte que si elle ne connaît pas encore `ordre`). Après 0023 : ce fichier ne
+-- repose plus la contrainte (elle connaît `points`), mais sa `lire_page_classe` n'a pas `points` — recoller alors 0023.
 -- =================================================================================================
 
 do $$
@@ -86,17 +87,29 @@ grant execute on function public.ordre_page_classe_valide(jsonb) to authenticate
 -- -------------------------------------------------------------------------------------------------
 -- Contrainte du contenu : la clé `ordre` en plus (le reste comme 0020)
 -- -------------------------------------------------------------------------------------------------
-alter table public.pages_classe
-  drop constraint if exists pages_classe_contenu_valide,
-  add constraint pages_classe_contenu_valide check (
-    jsonb_typeof(contenu) = 'object'
-    and octet_length(contenu::text) <= 256000
-    and contenu - array['v', 'interros', 'devoirs', 'seances', 'ordre'] = '{}'::jsonb
-    and coalesce(jsonb_typeof(contenu -> 'interros'), 'array') = 'array'
-    and coalesce(jsonb_typeof(contenu -> 'devoirs'), 'array') = 'array'
-    and coalesce(jsonb_typeof(contenu -> 'seances'), 'array') = 'array'
-    and public.ordre_page_classe_valide(contenu -> 'ordre')
-  );
+-- Retouche (12/12/2026) : reposée seulement si la contrainte en place ne connaît pas encore `points` (0023) — relancer
+-- 0022 après 0023 ne retire donc pas la clé (sinon les pages déjà publiées avec leur ordre des points seraient refusées).
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+     where conname = 'pages_classe_contenu_valide' and conrelid = 'public.pages_classe'::regclass
+       and pg_get_constraintdef(oid) like '%ordre_points_valide%'
+  ) then
+    alter table public.pages_classe
+      drop constraint if exists pages_classe_contenu_valide,
+      add constraint pages_classe_contenu_valide check (
+        jsonb_typeof(contenu) = 'object'
+        and octet_length(contenu::text) <= 256000
+        and contenu - array['v', 'interros', 'devoirs', 'seances', 'ordre'] = '{}'::jsonb
+        and coalesce(jsonb_typeof(contenu -> 'interros'), 'array') = 'array'
+        and coalesce(jsonb_typeof(contenu -> 'devoirs'), 'array') = 'array'
+        and coalesce(jsonb_typeof(contenu -> 'seances'), 'array') = 'array'
+        and public.ordre_page_classe_valide(contenu -> 'ordre')
+      );
+  end if;
+end;
+$$;
 
 -- -------------------------------------------------------------------------------------------------
 -- `lire_page_classe` (0014) redéfinie : ajoute `ordre` quand la copie en porte un (seul changement).

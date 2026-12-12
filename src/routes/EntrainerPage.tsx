@@ -1,3 +1,4 @@
+import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -35,7 +36,8 @@ interface LigneGenerateur {
 function generateursDuChapitre(chapter: ChapterContent, essais: ReturnType<typeof lireEssais>): LigneGenerateur[] {
   const vus = new Set<string>()
   const res: LigneGenerateur[] = []
-  for (const s of chapter.sections) {
+  // « Mon ordre des points » (0023) : dans l'ordre du professeur ; pour l'élève qui a le code, sans les points masqués.
+  for (const s of chapitreDuSite(chapter, ordrePointsDuSite()).sections) {
     for (const b of s.blocks) {
       if (b.kind !== 'entrainement' || vus.has(b.generatorId)) continue
       vus.add(b.generatorId)
@@ -51,7 +53,7 @@ function generateursDuChapitre(chapter: ChapterContent, essais: ReturnType<typeo
 function pointEnCours(chapter: ChapterContent): number | null {
   const etat = lireParcours(chapter)
   if (etat.derniere === null && etat.lues.length === 0) return null
-  return pointAReprendre(chapter, etat)?.number ?? null
+  return pointAReprendre(chapitreDuSite(chapter, ordrePointsDuSite()), etat)?.number ?? null
 }
 
 /** Ordre de la liste (12/12/2026) : « à revoir » d'abord, puis les exercices du point où l'élève en est (et des points

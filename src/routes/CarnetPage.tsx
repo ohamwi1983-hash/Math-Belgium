@@ -64,6 +64,7 @@ import { AGENDA_INACTIF, ajouterEvenement, ajouterPeriode, chargerAgenda, enregi
 import { predicatSuppression, type ContexteAgenda, type Evenement, type PeriodeBulletin, type SaisieEvenement } from '../lib/agendaEvenements'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
 import { useOrdreChapitres } from '../lib/ordreChapitres'
+import { useEtatOrdrePoints } from '../lib/ordrePoints'
 import { messageErreur } from '../lib/compteValidation'
 import { construireContenuPage, memeContenu } from '../lib/pageClasseContenu'
 import type { ReglagesPageClasse } from '../lib/pageClasse'
@@ -156,6 +157,8 @@ function Carnet() {
   // « Mon ordre des chapitres » : le carnet (listes, textes, agenda, page de classe) suit l'ordre du
   // professeur ; re-rendu et nouvelle vérification de la page de classe quand il arrive ou change.
   const etatOrdre = useOrdreChapitres()
+  // « Mon ordre des points » (0023) : la page de classe publie aussi l'ordre et les points masqués de l'année.
+  const etatOrdrePoints = useEtatOrdrePoints()
   const [params, setParams] = useSearchParams()
   const naviguer = useNavigate()
   const chemin = useLocation().pathname.replace(/\/+$/, '') || '/'
@@ -348,7 +351,7 @@ function Carnet() {
   const synchroniserPages = useCallback(
     async (d: Donnees, forcerMessage = false): Promise<void> => {
       // L'ordre du professeur décide du titre publié (« Chapitre 3 — Suites ») : attendre sa lecture.
-      if (!client || !d.pages.actif || publicationEnCours.current || etatOrdre.etat === 'chargement') return
+      if (!client || !d.pages.actif || publicationEnCours.current || etatOrdre.etat === 'chargement' || etatOrdrePoints.etat === 'chargement') return
       const aPublier = d.pages.pages.flatMap((p) => {
         const classe = d.classes.find((c) => c.id === p.classe_id)
         if (!classe || p.code === null) return []
@@ -391,7 +394,7 @@ function Carnet() {
         publicationEnCours.current = false
       }
     },
-    [client, aujourdhuiPublication, etatOrdre],
+    [client, aujourdhuiPublication, etatOrdre, etatOrdrePoints],
   )
   useEffect(() => {
     if (donnees) void synchroniserPages(donnees)
@@ -884,10 +887,10 @@ function Carnet() {
         onCompetences={(l) => void changerCompetences(l)}
       />
       <fieldset className="carnet-fieldset">
-        <legend>Ordre des chapitres</legend>
+        <legend>Ordre des chapitres et des points</legend>
         <p className="compte-aide">
-          Vos classes, la page des élèves, vos documents enregistrés et imprimés suivent l'ordre où vous donnez les chapitres, avec vos numéros (jamais ceux du site).{' '}
-          <Link to="/profil#ordre-chapitres">Mon ordre des chapitres (Réglages)</Link>
+          Vos classes, la page des élèves, vos documents enregistrés et imprimés suivent l'ordre où vous donnez les chapitres, avec vos numéros (jamais ceux du site). Dans un chapitre, « Ordre des points » range aussi ses points et masque ceux que vous ne voyez pas (projection, page du chapitre, Noter la séance).{' '}
+          <Link to="/profil#ordre-chapitres">Mon ordre des chapitres et des points (Réglages)</Link>
         </p>
       </fieldset>
       <fieldset className="carnet-fieldset">

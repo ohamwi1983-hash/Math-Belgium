@@ -1,3 +1,4 @@
+import { reglagePointsDe, type OrdrePointsDuSite } from './ordrePoints'
 import { LEVELS } from '../content/chaptersIndex'
 import { numeroDuSite, rangDuSite, type OrdreChapitres } from './ordreChapitres'
 import { texteSansLiens } from './lienChapitre'
@@ -42,6 +43,8 @@ export interface EntreeRecherche {
   code?: string
   /** Lien vers un générateur pas encore rapatrié (plateforme-maths) : ouvert dans un nouvel onglet. */
   externe?: boolean
+  /** Point visé (étape, ou mot du cours expliqué dans un point) : « Mon ordre des points » (0023) le range ou le retire. */
+  sectionId?: string
 }
 
 export interface Segment {
@@ -129,6 +132,7 @@ export function construireIndex(): EntreeRecherche[] {
           numero: s.number,
           titre,
           autres,
+          sectionId: s.id,
           href: `/${level.slug}/${c.slug}#${encodeURIComponent(s.id)}`,
           normes: [titre, ...autres].map(normaliser),
         })
@@ -143,6 +147,7 @@ export function construireIndex(): EntreeRecherche[] {
           ...base,
           type: 'mot',
           numero: section?.number ?? 0,
+          ...(section ? { sectionId: section.id } : {}),
           titre,
           autres,
           href: section ? `/${level.slug}/${c.slug}#${encodeURIComponent(section.id)}` : `/${level.slug}/${c.slug}#reviser`,
@@ -251,11 +256,21 @@ function court(t: string): string {
 
 /** Résultats groupés par chapitre (le meilleur chapitre d'abord ; dans un chapitre : le chapitre
  * lui-même, puis ses étapes par pertinence et numéro), au plus `LIMITE_RESULTATS`. */
-export function chercher(requete: string, anneePreferee: string | null, ordre: OrdreChapitres | null = null): { resultats: ResultatRecherche[]; total: number } {
+export function chercher(requete: string, anneePreferee: string | null, ordre: OrdreChapitres | null = null, points: OrdrePointsDuSite | null = null): { resultats: ResultatRecherche[]; total: number } {
   const mots = motsRequete(requete)
   if (!mots.length || normaliser(requete).trim().length < 2) return { resultats: [], total: 0 }
+  // « Mon ordre des points » (0023, 12/12/2026) : l'élève qui a le code ne trouve pas un point masqué ; à égalité, les points
+  // d'un chapitre viennent dans l'ordre du professeur (numéros du site gardés).
+  const reglage = (e: EntreeRecherche) => reglagePointsDe(points?.ordre, { levelSlug: e.levelSlug, slug: e.chapitreSlug })
+  const masque = (e: EntreeRecherche) => points?.source === 'classe' && !!e.sectionId && !!reglage(e)?.masques.includes(e.sectionId)
+  const rangPoint = (e: EntreeRecherche) => {
+    const r = reglage(e)
+    const i = r && e.sectionId ? r.ordre.indexOf(e.sectionId) : -1
+    return i >= 0 ? i : (r?.ordre.length ?? 0) + e.numero
+  }
   const trouves: { e: EntreeRecherche; s: number }[] = []
   for (const e of construireIndex()) {
+    if (masque(e)) continue
     const s = score(e, mots, anneePreferee)
     if (s !== null) trouves.push({ e, s })
   }
@@ -272,7 +287,7 @@ export function chercher(requete: string, anneePreferee: string | null, ordre: O
   }
   const ordonnes = [...groupes.values()]
     .sort((a, b) => b.meilleur - a.meilleur || a.items[0].e.ordreNiveau - b.items[0].e.ordreNiveau || rang(a.items[0].e) - rang(b.items[0].e))
-    .flatMap((g) => g.items.sort((a, b) => (a.e.type === 'chapitre' ? -1 : b.e.type === 'chapitre' ? 1 : b.s - a.s || a.e.numero - b.e.numero)))
+    .flatMap((g) => g.items.sort((a, b) => (a.e.type === 'chapitre' ? -1 : b.e.type === 'chapitre' ? 1 : b.s - a.s || rangPoint(a.e) - rangPoint(b.e))))
   const resultats = ordonnes.slice(0, LIMITE_RESULTATS).map(({ e }) => {
     const absentsDuTitre = mots.filter((m) => !e.normes[0].includes(m))
     const champDetail = absentsDuTitre.length ? e.autres.find((_, i) => absentsDuTitre.some((m) => e.normes[i + 1].includes(m))) : undefined

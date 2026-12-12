@@ -244,9 +244,15 @@ export function diaposEtape(section: ChapterSection, inclure: Inclusion[]): Diap
   return res
 }
 
-/** Toutes les diapos des étapes choisies, dans l'ordre du chapitre. */
+/** Toutes les diapos des étapes choisies, dans l'ORDRE DE `choix.etapes` (12/12/2026, « Mon ordre des points » : le
+ * lanceur les range dans l'ordre du professeur ; un choix d'avant, rangé dans l'ordre du site, ne change pas). Id inconnu
+ * ou en double : ignoré. Numéros : ceux du site (« Point 5 · … »). */
 export function construireDiapos(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>): Diapo[] {
-  return chapter.sections.filter((s) => choix.etapes.includes(s.id)).flatMap((s) => diaposEtape(s, choix.inclure))
+  const parId = new Map(chapter.sections.map((s) => [s.id, s]))
+  return [...new Set(choix.etapes)].flatMap((id) => {
+    const s = parId.get(id)
+    return s ? diaposEtape(s, choix.inclure) : []
+  })
 }
 
 /** Exemple ou démonstration découpé : la page `debut…debut+n` d'une diapo paginable. */

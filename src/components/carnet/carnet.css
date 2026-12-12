@@ -514,3 +514,6 @@ h3.carnet-date { font-size: 0.78rem; }
 @media (max-width: 759px) {
   .carnet-eval-gens { padding-left: 14px; margin-left: 6px; }
 }
+
+/* « Mon ordre des points » (0023, 12/12/2026) : point masqué pour les élèves, signalé dans les listes du professeur. */
+.carnet-masque { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px dashed var(--ink-soft); border-radius: 999px; font: 500 0.75rem var(--sans, system-ui); color: var(--ink-soft); white-space: nowrap; vertical-align: 1px; }
