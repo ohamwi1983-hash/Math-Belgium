@@ -61,7 +61,7 @@ const verifier = (c, m) => {
 }
 
 async function ouvrir(id, entree, reglage) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'fr-BE' })
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, locale: 'fr-BE' })
   await ctx.addInitScript(
     ({ code, reglage }) => {
       // Tirage reproductible : le même premier exercice dans les deux passages.

@@ -190,7 +190,11 @@ try {
     verifier(!/garde son numéro/.test(await page.textContent('.ordre-points .ordre-etat')), 'phrase d’explication : plus « chaque point garde son numéro »')
     verifier((await page.textContent('.ordre-ligne[data-slug="fonctions-logarithmes"] .ordre-points-resume')).trim() === 'points : votre ordre, 1 masqué', 'résumé à côté du chapitre')
     verifier(!!(await page.$('.profil-carte-tete .profil-pastille.attention')), 'pastille « non enregistré »')
-    // Glisser-déposer à la souris (puis on revient : Ctrl+Z n'existe pas, on redéplace).
+    // Glisser-déposer à la souris (puis on revient : Ctrl+Z n'existe pas, on redéplace). Depuis la renumérotation, chaque
+    // ligne porte aussi « n° 5 sur le site » : la liste est plus haute que 800 px — fenêtre agrandie le temps du glisser
+    // (sinon la cible est hors de l'écran quand le glisser commence).
+    await page.setViewportSize({ width: 1280, height: 1200 })
+    await page.evaluate(() => document.querySelector('.ordre-points-liste')?.scrollIntoView({ block: 'start' }))
     await page.dragAndDrop('.ordre-point[data-point="problemes"]', '.ordre-point[data-point="limites"]')
     await page.waitForTimeout(150)
     const glisse = await pointsDuProfil(page)
@@ -205,6 +209,7 @@ try {
       }
     }
     verifier(JSON.stringify(await pointsDuProfil(page)) === JSON.stringify(ORDRE), 'après le glisser : ordre voulu rétabli')
+    await page.setViewportSize({ width: 1280, height: 800 })
     await capture(page, 'profil-carte-ordinateur', '#ordre-chapitres')
     await capture(page, 'reglage-ordinateur', '.ordre-points')
     await cibles(page, '.ordre-points button', 'carte (ordinateur)')
@@ -298,6 +303,8 @@ try {
     verifier(!(await page.isVisible('#equations')), 'impression : point masqué non imprimé')
     const numsPapier = await page.$$eval('.page.chapter-main > .chapter-section .section-num', (e) => e.filter((x) => x.offsetParent).map((x) => x.textContent.trim()))
     verifier(JSON.stringify(numsPapier) === JSON.stringify(NUM_ELEVE.map(String)), `impression : numéros 1 à 9 (${numsPapier})`)
+    await page.evaluate(() => document.querySelector('.page.chapter-main > .chapter-section[id]')?.scrollIntoView({ block: 'start' }))
+    await capture(page, 'papier-professeur-impression')
     await page.emulateMedia({ media: 'screen' })
     await aller(page, `${CH}/imprimer`, '.imp-quoi')
     await page.waitForTimeout(2500)
