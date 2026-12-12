@@ -328,7 +328,7 @@ export const sectionsSinusoides: ChapterSection[] = [
         text:
           "Un phénomène est parfois décrit avec un cosinus. " +
           "Pour lire ses paramètres, on le réécrit avec un sinus. " +
-          "Les angles associés (point 6) donnent deux règles, pour tout réel $u$ : " +
+          "Les angles associés (point [[#sinus-cosinus]]) donnent deux règles, pour tout réel $u$ : " +
           "$\\cos u = \\sin\\left(u + \\dfrac{\\pi}{2}\\right)$ et $-\\cos u = \\sin\\left(u - \\dfrac{\\pi}{2}\\right)$.",
       },
       {
@@ -559,7 +559,7 @@ export const sectionsSinusoides: ChapterSection[] = [
           "Deux expressions différentes peuvent donner la même courbe. " +
           "Par exemple, $\\cos(-x)$ et $\\sin\\left(\\dfrac{\\pi}{2} + x\\right)$ valent toutes les deux $\\cos x$. " +
           "Et $\\cos\\left(x - \\dfrac{\\pi}{2}\\right)$ vaut $\\sin x$. " +
-          "Ce sont les angles associés du point 6. " +
+          "Ce sont les angles associés du point [[#sinus-cosinus]]. " +
           "Quand tu associes des formules à des courbes, il peut donc y avoir plus de formules que de courbes.",
       },
       {

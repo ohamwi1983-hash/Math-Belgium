@@ -1,4 +1,5 @@
 import type { ChapterContent } from './types'
+import { ouvrirRenvois } from '../lib/renvoisPoints'
 import { fonctionsComposees } from './chapters/5e-4h/fonctions-composees'
 import { trigonometrie } from './chapters/5e-4h/trigonometrie'
 import { suites } from './chapters/5e-4h/suites'
@@ -37,16 +38,27 @@ export interface LevelEntry {
   chapters: ChapterContent[]
 }
 
-/**
- * Registre de navigation : un niveau (4e / 5e-4h / 5e-6h / 6e-6h) et la liste de ses chapitres.
- * Ajouter un chapitre = ajouter son fichier de données ici, jamais une nouvelle route codée à la main.
- */
-export const LEVELS: LevelEntry[] = [
+const NIVEAUX_BRUTS: LevelEntry[] = [
   { slug: '4e', label: '4e', chapters: [fonctionSecondDegre, equationsInequationsSecondDegre, caracteristiquesFonctionsReference, statistiqueDescriptive, cercleTrigonometriqueTriangles, calculVectoriel, geometrieAnalytiquePlane, geometrieDansEspace] },
   { slug: '5e-4h', label: '5e (4h)', chapters: [fonctionsComposees, trigonometrie, suites, limitesAsymptotes, deriveesApplications, statistiqueDeuxVariables] },
   { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, limitesEtAsymptotes, continuite, deriveesEtApplications, statistiqueADeuxVariables, equationsInequationsTrigonometriques] },
   { slug: '6e-6h', label: '6e (6h)', chapters: [fonctionsReciproquesCyclometriques, fonctionsExponentielles, fonctionsLogarithmes, primitivesIntegrales, nombresComplexes, probabilites, analyseCombinatoire, variablesAleatoires, lieuxGeometriques, coniques] },
 ]
+
+/**
+ * Chapitres tels qu'ÉCRITS (renvois calculés `[[#section]]` encore présents) : contrôles du build seulement
+ * (`scripts/verifier-liens-chapitres.mjs`). Tout le reste du site lit `LEVELS`.
+ */
+export const LEVELS_BRUTS: readonly LevelEntry[] = NIVEAUX_BRUTS
+
+/**
+ * Registre de navigation : un niveau (4e / 5e-4h / 5e-6h / 6e-6h) et la liste de ses chapitres.
+ * Ajouter un chapitre = ajouter son fichier de données ici, jamais une nouvelle route codée à la main.
+ * Chaque chapitre est OUVERT une fois avec les numéros du site (`lib/renvoisPoints.ts::ouvrirRenvois`) : « point
+ * [[#resoudre]] » y devient « point 3 », exactement le texte d'avant ; la numérotation du professeur (« Mon ordre des
+ * points ») est appliquée à l'affichage par `ordrePoints.ts::chapitreDuSite`.
+ */
+export const LEVELS: LevelEntry[] = NIVEAUX_BRUTS.map((l) => ({ ...l, chapters: l.chapters.map(ouvrirRenvois) }))
 
 export function findChapter(levelSlug: string, chapterSlug: string): ChapterContent | undefined {
   return LEVELS.find((l) => l.slug === levelSlug)?.chapters.find((c) => c.slug === chapterSlug)

@@ -379,7 +379,7 @@ export const fonctionSecondDegre: ChapterContent = {
             'Pense à un ballon lancé en l\'air, à un jet d\'eau ou à un tir au basket. Leur chemin dessine ' +
             'cette même forme. Il passe par un point plus haut que tous les autres. Ce point, c\'est ' +
             'exactement le **sommet** de la parabole. Un vrai ballon lancé revient d\'ailleurs à la fin de ce ' +
-            'chapitre (point 3), puis dans [[4e/equations-inequations-second-degre#contexte]].',
+            'chapitre (point [[#utiliser]]), puis dans [[4e/equations-inequations-second-degre#contexte]].',
         },
         {
           kind: 'para',
@@ -1201,14 +1201,14 @@ export const fonctionSecondDegre: ChapterContent = {
               text:
                 '**Conclusion.** On écrit $x + \\dfrac{b}{2a} = x - \\left(-\\dfrac{b}{2a}\\right)$. C\'est la ' +
                 'forme canonique, avec $x_S = -\\dfrac{b}{2a}$ et $y_S = c - \\dfrac{b^2}{4a}$. On retrouve ' +
-                'ainsi, d\'une autre façon, la formule du point 1.',
+                'ainsi, d\'une autre façon, la formule du point [[#etudier]].',
             },
           ],
         },
         {
           kind: 'para',
           text:
-            'La forme canonique explique aussi la règle de l\'image vue au point 1. Tout repose sur un carré, ' +
+            'La forme canonique explique aussi la règle de l\'image vue au point [[#etudier]]. Tout repose sur un carré, ' +
             'qui n\'est jamais négatif.',
         },
         {
@@ -1685,11 +1685,11 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'para',
           text:
-            '350 affirmations, en 10 thèmes de 35, dans l\'ordre des 3 parties du chapitre. Point 1 : ' +
+            '350 affirmations, en 10 thèmes de 35, dans l\'ordre des 3 parties du chapitre. Point [[#etudier]] : ' +
             'coefficients et allure, lecture de a, b et c sur un graphique, tableau de valeurs et différences ' +
-            'secondes. Toujours au point 1 : zéros par factorisation, domaine, image et tableaux. Point 2 : ' +
+            'secondes. Toujours au point [[#etudier]] : zéros par factorisation, domaine, image et tableaux. Point [[#transformer]] : ' +
             'transformations, forme canonique et sommet, compléter le carré, trois écritures, retrouver ' +
-            'l\'équation. Point 3 : optimisation. Les équations et inéquations en contexte sont révisées dans ' +
+            'l\'équation. Point [[#utiliser]] : optimisation. Les équations et inéquations en contexte sont révisées dans ' +
             'le quiz de [[4e/equations-inequations-second-degre#revision]]. Tu as un seul essai par question. ' +
             'La justification est toujours donnée.',
         },

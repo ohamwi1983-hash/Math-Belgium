@@ -1,0 +1,12 @@
+{
+  "_note": "Renvois « point n » laissés EN CLAIR dans le texte des chapitres (contrôle de scripts/verifier-liens-chapitres.mjs). Tout autre renvoi à un point du même chapitre s'écrit « point [[#idSection]] » (numéro calculé dans l'ordre du professeur). Chaque exception dit pourquoi ; « extrait » = texte qui entoure le renvoi (40 caractères de part et d'autre).",
+  "exceptions": [
+    { "chapitre": "6e-6h/nombres-complexes", "extrait": "les points 1, z, z²", "raison": "points du plan (affixes 1, z, z²…), pas des points du cours" },
+    { "chapitre": "6e-6h/fonctions-exponentielles", "extrait": "par le point 1 de la démonstration", "raison": "étape 1) d'une démonstration" },
+    { "chapitre": "6e-6h/fonctions-exponentielles", "extrait": "le point 3. $\\qquad", "raison": "étape 3) d'une démonstration" },
+    { "chapitre": "5e-4h/derivees-applications", "extrait": "à partir de la définition (point 1)", "raison": "label d'un exemple (texte brut, clé des énoncés du panneau des évaluations) : reste le numéro du site" },
+    { "chapitre": "5e-6h/derivees-et-applications", "extrait": "à partir de la définition (point 1)", "raison": "label d'un exemple (texte brut, clé des énoncés du panneau des évaluations) : reste le numéro du site" },
+    { "chapitre": "5e-6h/continuite", "extrait": "on le démontre aux points 2 et 3", "raison": "label d'un encadré (texte brut servant de clé) : reste le numéro du site" },
+    { "chapitre": "5e-6h/limites-et-asymptotes", "extrait": "la fonction du point 5, sans", "raison": "badge d'un exemple (texte brut, clé des énoncés) : reste le numéro du site" }
+  ]
+}

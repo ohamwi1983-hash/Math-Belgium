@@ -140,7 +140,7 @@ export const geometrieDansEspace: ChapterContent = {
               caption:
                 'Le moteur trace une droite de la caméra vers chaque sommet 3D. Il calcule le pixel ' +
                 "où cette droite traverse le plan de l'écran. Cette règle fixe est répétée pour tous " +
-                'les sommets de tous les objets. C\'est la perspective centrale des points 10 et 11.',
+                'les sommets de tous les objets. C\'est la perspective centrale des points [[#fenetre-durer,#point-de-fuite]].',
             },
           ],
           text:
@@ -149,7 +149,7 @@ export const geometrieDansEspace: ChapterContent = {
             'moteur du jeu le résout avec une **caméra virtuelle**. Pour chaque sommet d\'un objet 3D, il ' +
             'calcule où cette caméra « voit » ce sommet sur un plan de projection. Il suit des règles de ' +
             'perspective fixes (position de la caméra, angle de vue, distance de projection). Tous les rayons partent d\'un même point, l\'œil de la caméra. C\'est la ' +
-            '**perspective centrale** des points 10 et 11, et non la cavalière, où l\'on projette ' +
+            '**perspective centrale** des points [[#fenetre-durer,#point-de-fuite]], et non la cavalière, où l\'on projette ' +
             'parallèlement. Dans les deux cas, une règle fixe transforme un monde en trois dimensions en ' +
             'une image plate. Le jeu l\'applique des millions de fois par seconde, à chaque sommet de ' +
             'chaque objet 3D.',
@@ -173,7 +173,7 @@ export const geometrieDansEspace: ChapterContent = {
             'Renaissance ont inventé la **perspective centrale**. Les droites qui s\'éloignent de celui qui ' +
             'regarde (les **fuyantes**) semblent se rejoindre en un **point de fuite**. C\'est comme les ' +
             'rails d\'une voie ferrée. Elle est plus proche de ce que voit l\'œil, mais plus longue à ' +
-            'construire. Tu la découvres aux points 10 et 11. Tous les autres dessins du chapitre restent ' +
+            'construire. Tu la découvres aux points [[#fenetre-durer,#point-de-fuite]]. Tous les autres dessins du chapitre restent ' +
             'en cavalière. La cavalière garde le parallélisme de **toutes** les droites. La perspective ' +
             'centrale ne le garde que pour les droites parallèles à la vitre, comme les verticales.',
         },
@@ -327,7 +327,7 @@ export const geometrieDansEspace: ChapterContent = {
           text:
             'Trois points **alignés** ne fixent aucun plan : une infinité de plans passent par la ' +
             'droite qui les porte. Deux droites **gauches** non plus : aucun plan ne les contient ' +
-            'toutes les deux (point 3).',
+            'toutes les deux (point [[#deux-droites]]).',
         },
         {
           kind: 'atelier',
@@ -501,7 +501,7 @@ export const geometrieDansEspace: ChapterContent = {
           tag: 'positions-cube-widget',
           label: 'Manipule toi-même : positions dans le cube',
           caption:
-            'Choisis deux droites, ou une droite et un plan (point 4), par leurs points nommés. ' +
+            'Choisis deux droites, ou une droite et un plan (point [[#position]]), par leurs points nommés. ' +
             'L\'atelier donne leur position et la justifie, comme dans le cours. Le point de percée peut ' +
             'tomber hors du solide : le plan est infini. Fais tourner le cube pour vérifier. Deux droites ' +
             'gauches peuvent sembler se croiser sur le dessin. En mode Défi, réponds d\'après la vue ' +
@@ -610,7 +610,7 @@ export const geometrieDansEspace: ChapterContent = {
           items: [
             'Les 2 points de la droite sont-ils tous les deux dans le plan ? Si oui → **incluse**.',
             'Sinon, pose la question suivante. La droite est-elle parallèle à **une droite du plan** ' +
-              '(critère du point 7) ? Si oui → **parallèle**. Elle ne rencontre jamais le plan.',
+              '(critère du point [[#parallelisme]]) ? Si oui → **parallèle**. Elle ne rencontre jamais le plan.',
             'Sinon → **sécante**. Le plan est toujours vu comme **infini**, jamais limité aux arêtes ' +
               'dessinées du solide. La droite le coupe donc en un seul point. Ce point peut tomber pile ' +
               'sur un sommet nommé, à l\'intérieur d\'une arête, ou même en dehors du solide dessiné.',
@@ -849,8 +849,8 @@ export const geometrieDansEspace: ChapterContent = {
             'Sinon, cherche **un point commun**. C\'est un point nommé qui est dans les deux plans. Ou ' +
               'c\'est le point de rencontre de deux droites, une de chaque plan, **tracées dans une même ' +
               'face**. S\'il en existe un, les plans sont **sécants**. Un second point commun donne leur ' +
-              'droite d\'intersection (point 8).',
-            'S\'il n\'y en a aucun, vérifie le critère du point 7. Deux droites **sécantes** du premier ' +
+              'droite d\'intersection (point [[#percee]]).',
+            'S\'il n\'y en a aucun, vérifie le critère du point [[#parallelisme]]. Deux droites **sécantes** du premier ' +
               'plan doivent être parallèles à deux droites du second. Les plans sont alors **parallèles**.',
           ],
         },
@@ -1012,7 +1012,7 @@ export const geometrieDansEspace: ChapterContent = {
             'Prends deux des trois plans. S\'ils sont **parallèles**, les trois plans n\'ont **aucun ' +
               'point commun**.',
             'Sinon, trouve leur droite d\'intersection d : deux points communs suffisent.',
-            'Étudie la position de d par rapport au troisième plan (point 4). Si d le perce : **un ' +
+            'Étudie la position de d par rapport au troisième plan (point [[#position]]). Si d le perce : **un ' +
               'seul point commun**. Si d y est incluse : **une droite commune**. Si d lui est parallèle ' +
               'sans y être incluse : **aucun point commun**. C\'est le cas du Toblerone.',
           ],
@@ -1112,7 +1112,7 @@ export const geometrieDansEspace: ChapterContent = {
               'droite parallèle à une droite donnée.',
             '**Droite ∥ plan** — une droite parallèle à **une droite d\'un plan** est parallèle à ce ' +
               'plan, ou incluse dedans. Si l\'un de ses points n\'est pas dans le ' +
-              'plan, elle lui est donc parallèle. C\'est le cas « parallèle » du point 4.',
+              'plan, elle lui est donc parallèle. C\'est le cas « parallèle » du point [[#position]].',
             '**Plan ∥ plan** — deux plans sont parallèles si deux droites sécantes du premier sont ' +
               'parallèles à deux droites du second.',
           ],
@@ -1365,7 +1365,7 @@ export const geometrieDansEspace: ChapterContent = {
               'droite de $\\alpha$ et $d\'$ une droite de $\\beta$, avec $d \\parallel d\'$. On montre que ' +
               '$\\Delta \\parallel d$.' },
             { kind: 'para', text: 'Si $d$ est aussi dans $\\beta$, elle est commune aux deux plans : $d = \\Delta$. Sinon, $d$ est ' +
-              'parallèle à la droite $d\'$ du plan $\\beta$, sans y être incluse. Par le critère du point 7, ' +
+              'parallèle à la droite $d\'$ du plan $\\beta$, sans y être incluse. Par le critère du point [[#parallelisme]], ' +
               'elle est parallèle à $\\beta$ : elle n\'a aucun point commun avec lui.' },
             { kind: 'para', text: 'Les droites $d$ et $\\Delta$ sont toutes les deux dans $\\alpha$. Or $\\Delta$ est dans ' +
               '$\\beta$, que $d$ ne rencontre pas : elles n\'ont donc aucun point commun. Coplanaires sans ' +
@@ -2334,9 +2334,9 @@ export const geometrieDansEspace: ChapterContent = {
               'dans le plan $\\pi_B$ du poteau et du rayon qui part de $B\'$.' },
             { kind: 'para', text: 'Le poteau $(AA\')$ et le rayon qui part de $A\'$ sont deux droites sécantes de $\\pi_A$. ' +
               'Elles sont parallèles au poteau $(BB\')$ (deux verticales) et au rayon qui part de $B\'$, deux ' +
-              'droites de $\\pi_B$. Par le critère du point 7, $\\pi_A$ et $\\pi_B$ sont parallèles (ou confondus).' },
+              'droites de $\\pi_B$. Par le critère du point [[#parallelisme]], $\\pi_A$ et $\\pi_B$ sont parallèles (ou confondus).' },
             { kind: 'para', text: 'Le sol coupe ces deux plans parallèles suivant les droites qui portent les ombres. Par la ' +
-              'propriété 1 du point 5, ces droites sont **parallèles**. Elles peuvent aussi être confondues, ' +
+              'propriété 1 du point [[#deux-plans]], ces droites sont **parallèles**. Elles peuvent aussi être confondues, ' +
               'si les deux poteaux sont dans un même plan de rayons.' },
           ],
         },
@@ -2345,8 +2345,8 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Pour aller plus loin — l\'ombre d\'une lampe',
           items: [
             'Une lampe éclaire depuis un **point** : ses rayons ne sont plus parallèles, ils partent ' +
-              'tous de la lampe. C\'est une **projection centrale**, comme la perspective des points 10 ' +
-              'et 11, où les rayons partent de l\'œil.',
+              'tous de la lampe. C\'est une **projection centrale**, comme la perspective des points [[#fenetre-durer,#point-de-fuite]], ' +
+              'où les rayons partent de l\'œil.',
             'Conséquence visible : au soleil, les ombres de piquets verticaux sont parallèles entre ' +
               'elles. Sous un lampadaire, elles partent dans des directions différentes. Les droites qui ' +
               'les portent passent toutes par le pied du lampadaire (on les prolonge au-delà du pied des ' +

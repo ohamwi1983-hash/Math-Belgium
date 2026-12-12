@@ -289,7 +289,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             '$(a^r\\,;r)$ sur $\\log_a$. Coche « Afficher les tangentes » : elles sont symétriques ' +
             'elles aussi. Leurs pentes sont inverses ($m$ et $\\dfrac{1}{m}$). Appuie sur « a = e » : ' +
             "la pente de $\\ln$ en $x$ vaut exactement $\\dfrac{1}{x}$. C'est $(\\ln x)' = " +
-            '\\dfrac{1}{x}$, démontré au point 4.',
+            '\\dfrac{1}{x}$, démontré au point [[#derivee]].',
         },
         { kind: 'subheading', text: 'Propriétés algébriques' },
         {
@@ -407,7 +407,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 "Le logarithme **transforme une puissance en produit** : l'exposant $r$ « descend » " +
-                "devant le logarithme. Tu vas t'appuyer sur cette propriété au point 2, pour faire " +
+                "devant le logarithme. Tu vas t'appuyer sur cette propriété au point [[#equations]], pour faire " +
                 "sortir l'inconnue d'un exposant.",
             },
           ],
@@ -505,7 +505,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             '(avec la valeur absolue : le nombre sans son signe). De même, $\\ln\\big(x(x-3)\\big)$ ' +
             "existe si $x < 0$ ou $x > 3$. Mais $\\ln(x) + \\ln(x-3)$ n'existe que si $x > 3$. " +
             "Regrouper ou séparer des logarithmes peut donc **changer le domaine**. C'est de là que " +
-            'viennent les fausses solutions du point 2.',
+            'viennent les fausses solutions du point [[#equations]].',
         },
         { kind: 'subheading', text: 'Changement de base' },
         {
@@ -1511,7 +1511,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Sens** $\\impliedby$, cette fois avec $\\log_a$ elle-même. Puisque $0<a<1$, la ' +
-                'fonction $\\log_a$ est strictement **décroissante** sur $\\mathbb{R}_0^+$ (point 1). De ' +
+                'fonction $\\log_a$ est strictement **décroissante** sur $\\mathbb{R}_0^+$ (point [[#proprietes]]). De ' +
                 '$u > v$ (avec $u,v>0$), on tire directement $\\log_a(u) < \\log_a(v)$. $\\qquad ' +
                 '\\blacksquare$',
             },
@@ -1520,7 +1520,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               text:
                 '**Les trois autres signes de comparaison.** On obtient $\\log_a(u) \\le \\log_a(v) \\iff u ' +
                 "\\ge v$ avec ce qui précède et l'égalité de deux logarithmes ($\\log_a(u) = \\log_a(v) " +
-                '\\iff u = v$, point 2). En effet, « $\\le$ » veut dire « $<$ ou $=$ », et les deux cas ' +
+                '\\iff u = v$, point [[#equations]]). En effet, « $\\le$ » veut dire « $<$ ou $=$ », et les deux cas ' +
                 'sont déjà traités. Les signes $>$ et $\\ge$ donnent les mêmes énoncés, en échangeant les ' +
                 'rôles de $u$ et $v$.',
             },
@@ -1556,7 +1556,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Sens** $\\impliedby$. Puisque $a>1$, la fonction $\\log_a$ est strictement ' +
-                '**croissante** sur $\\mathbb{R}_0^+$ (point 1). De $u < v$ (avec $u,v>0$), on tire ' +
+                '**croissante** sur $\\mathbb{R}_0^+$ (point [[#proprietes]]). De $u < v$ (avec $u,v>0$), on tire ' +
                 'directement $\\log_a(u) < \\log_a(v)$. $\\qquad \\blacksquare$',
             },
             {
@@ -1690,7 +1690,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           items: [
             '$\\ln(u) > 0 \\iff u > 1$. $\\ln(u) = 0 \\iff u = 1$. $\\ln(u) < 0 \\iff 0 < u < 1$.',
             "C'est pareil pour toute base $a > 1$. Pour $0 < a < 1$, les signes sont échangés. Tu " +
-              "t'en serviras dans chaque étude de signe (points 4, 8 et 9).",
+              "t'en serviras dans chaque étude de signe (points [[#derivee,#graphique,#etude]]).",
           ],
         },
         {
@@ -1850,7 +1850,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**Étape 1.** Applique ce théorème à $f = \\exp$, dont la réciproque est $f^{-1} = \\ln$ ' +
-                '(point 1). Remplace $f$ par $\\exp$ et $f^{-1}$ par $\\ln$ :',
+                '(point [[#proprietes]]). Remplace $f$ par $\\exp$ et $f^{-1}$ par $\\ln$ :',
             },
             { kind: 'para', text: '$\\ln\'(x) = \\dfrac{1}{\\exp\'(\\ln(x))}$' },
             {
@@ -1952,11 +1952,11 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 'Cette formule redonne, sans aucun graphique, tous les résultats de sens de variation et ' +
-                "de concavité du point 1. Comme $x>0$, le signe de $\\log_a'(x)$ est celui de $\\ln(a)$. " +
+                "de concavité du point [[#proprietes]]. Comme $x>0$, le signe de $\\log_a'(x)$ est celui de $\\ln(a)$. " +
                 'Il est **positif** si $a>1$ (donc $\\log_a$ croissante), **négatif** si $0<a<1$ (donc ' +
                 "décroissante). On dérive une deuxième fois : $\\log_a''(x) = \\dfrac{-1}{x^2 \\cdot " +
                 '\\ln(a)}$, de signe **opposé**. La concavité est donc tournée vers le bas si $a>1$, vers ' +
-                'le haut si $0<a<1$. Tu retrouves ligne par ligne le tableau du point 1.',
+                'le haut si $0<a<1$. Tu retrouves ligne par ligne le tableau du point [[#proprietes]].',
             },
             {
               kind: 'para',
@@ -2131,7 +2131,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             'économistes tracent souvent $\\ln(f(t))$ plutôt que $f(t)$. Sur un tel graphique, une ' +
             'croissance à taux constant (exponentielle) devient une simple droite. Sa pente **est** ' +
             "directement ce taux de croissance. C'est le même principe que le repère " +
-            'semi-logarithmique du point 1.',
+            'semi-logarithmique du point [[#proprietes]].',
           domaines: ['Économie', 'Finance'],
         },
         {
@@ -2310,7 +2310,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           label: 'Limites fondamentales',
           items: [
             "Pour toute base a>0, a≠1, le sens des limites dépend de a. C'est exactement comme le " +
-              'sens de variation vu au point 1 :',
+              'sens de variation vu au point [[#proprietes]] :',
             'Si $a>1$ : $\\displaystyle\\lim_{x \\to 0^+} \\log_a(x) = -\\infty$, ' +
               '$\\displaystyle\\lim_{x \\to +\\infty} \\log_a(x) = +\\infty$.',
             'Si $0<a<1$ : $\\displaystyle\\lim_{x \\to 0^+} \\log_a(x) = +\\infty$, ' +
@@ -2567,7 +2567,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           label: 'À retenir — spécifique à la base e',
           items: [
             'Pour une base a>0, a≠1 au choix, $\\displaystyle\\lim_{u \\to 0} \\log_a(1+u)/u$ vaut ' +
-              "$\\log_a'(1) = 1/\\ln(a)$ (point 4). Cette valeur ne vaut exactement 1 que si $\\ln(a)=1$, " +
+              "$\\log_a'(1) = 1/\\ln(a)$ (point [[#derivee]]). Cette valeur ne vaut exactement 1 que si $\\ln(a)=1$, " +
               "autrement dit pour a=e. C'est justement ce qui rend la base e si pratique :",
             '$\\displaystyle\\lim_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$',
             "C'est le nombre dérivé de $\\ln$ en 1. Cette limite ressemble exactement à la limite " +
@@ -3010,7 +3010,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 'Multiplie par $2e^y$ : $e^{2y} - 2x\\,e^y - 1 = 0$. Avec $t = e^y > 0$ (une ' +
-                'substitution, comme au point 2) : $t^2 - 2xt - 1 = 0$. Donc $t = x + \\sqrt{x^2+1}$ ou ' +
+                'substitution, comme au point [[#equations]]) : $t^2 - 2xt - 1 = 0$. Donc $t = x + \\sqrt{x^2+1}$ ou ' +
                 '$t = x - \\sqrt{x^2+1}$.',
             },
             {
@@ -3349,7 +3349,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'étude de ln|x² − 4|',
-          formula: 'Étudie les variations de $f(x) = \\ln\\left|x^2 - 4\\right|$ (dérivée calculée au point 4).',
+          formula: 'Étudie les variations de $f(x) = \\ln\\left|x^2 - 4\\right|$ (dérivée calculée au point [[#derivee]]).',
           steps: [
             { tag: 'domaine, parité, asymptotes', text: '$\\mathbb{R}\\setminus\\{-2;2\\}$. f est paire. Asymptotes verticales $x = \\pm2$ ($f \\to ' +
               '-\\infty$), et $f \\to +\\infty$ en $\\pm\\infty$' },

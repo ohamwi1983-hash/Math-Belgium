@@ -53,7 +53,7 @@ export const sectionsEtudier: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`Au point 4, tu as vu : si f est dérivable en a, elle est continue en a. L'inverse est faux. Une fonction continue en a peut ne pas avoir de nombre dérivé en a. Ce point montre où et pourquoi.`,
+        text: R`Au point [[#regles-derivation]], tu as vu : si f est dérivable en a, elle est continue en a. L'inverse est faux. Une fonction continue en a peut ne pas avoir de nombre dérivé en a. Ce point montre où et pourquoi.`,
       },
       {
         kind: 'rappel',
@@ -248,7 +248,7 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: R`Un nombre rationnel est un quotient de deux entiers, comme $\frac{3}{4}$. Les nombres $\sqrt{2}$ et $\pi$ ne sont pas rationnels. Pose $f(x) = x^2$ si x est rationnel, et $f(x) = -x^2$ sinon.` },
           { kind: 'para', text: R`**En 0.** On a $f(0) = 0$ et $|f(h)| = h^2$ dans les deux cas. Donc $\left|\dfrac{f(h)-f(0)}{h}\right| = |h|$, qui tend vers $0$. Ainsi $f'(0) = 0$ : f est dérivable en $0$.` },
           { kind: 'para', text: R`**Ailleurs.** Prends un réel $a \neq 0$. Tout près de a, il y a des rationnels, où f vaut presque $a^2$. Il y a aussi d'autres réels, où f vaut presque $-a^2$.` },
-          { kind: 'para', text: R`Ces deux valeurs sont différentes : f n'est pas continue en a. Or une fonction dérivable est continue (point 4). Donc f n'est pas dérivable en a. Son domaine de dérivabilité est $\{0\}$.` },
+          { kind: 'para', text: R`Ces deux valeurs sont différentes : f n'est pas continue en a. Or une fonction dérivable est continue (point [[#regles-derivation]]). Donc f n'est pas dérivable en a. Son domaine de dérivabilité est $\{0\}$.` },
         ],
       },
       {
@@ -303,7 +303,7 @@ export const sectionsEtudier: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          'Tu sais maintenant définir f′(a) (point 1) et l\'interpréter comme la pente d\'une tangente (point 2). Tu sais aussi calculer f′(x) avec les règles de calcul (points 3 à 5). Il reste à voir ce que le **signe** de f′ dit de f. Il donne son sens de variation et la place de ses extremums. Pour le démontrer, on passe par un théorème célèbre, le théorème de Lagrange.',
+          'Tu sais maintenant définir f′(a) (point [[#nombre-derive]]) et l\'interpréter comme la pente d\'une tangente (point [[#equation-tangente]]). Tu sais aussi calculer f′(x) avec les règles de calcul (points [[#fonction-derivee-usuelles..#derivee-composee]]). Il reste à voir ce que le **signe** de f′ dit de f. Il donne son sens de variation et la place de ses extremums. Pour le démontrer, on passe par un théorème célèbre, le théorème de Lagrange.',
       },
       {
         kind: 'intuition',
@@ -430,7 +430,7 @@ export const sectionsEtudier: ChapterSection[] = [
         ],
         result: {
           tag: 'conclusion',
-          text: R`On le prouve sans connaître f ! Au point 11, on trouve une formule possible : $f(x) = \dfrac{x^3}{16} - \dfrac{3x^2}{8} + 2$. Avec elle, $c = 2 - \dfrac{2\sqrt{3}}{3} \approx 0{,}85$ ou $c = 2 + \dfrac{2\sqrt{3}}{3} \approx 3{,}15$.`,
+          text: R`On le prouve sans connaître f ! Au point [[#etude-complete-derivees]], on trouve une formule possible : $f(x) = \dfrac{x^3}{16} - \dfrac{3x^2}{8} + 2$. Avec elle, $c = 2 - \dfrac{2\sqrt{3}}{3} \approx 0{,}85$ ou $c = 2 + \dfrac{2\sqrt{3}}{3} \approx 3{,}15$.`,
         },
       },
       {
@@ -493,7 +493,7 @@ export const sectionsEtudier: ChapterSection[] = [
         kind: 'exempleLibre',
         label: 'Démonstration — si f′ > 0 sur un intervalle I, f est strictement croissante sur I',
         blocks: [
-          { kind: 'para', text: R`Prends deux réels $x_1 < x_2$ dans I. L'intervalle $[x_1\,;x_2]$ est dans I. Donc f est dérivable sur $]x_1\,;x_2[$. Elle est aussi continue sur $[x_1\,;x_2]$, car dérivable implique continue (point 4).` },
+          { kind: 'para', text: R`Prends deux réels $x_1 < x_2$ dans I. L'intervalle $[x_1\,;x_2]$ est dans I. Donc f est dérivable sur $]x_1\,;x_2[$. Elle est aussi continue sur $[x_1\,;x_2]$, car dérivable implique continue (point [[#regles-derivation]]).` },
           { kind: 'para', text: R`Le théorème de Lagrange donne un réel c entre $x_1$ et $x_2$ tel que $f'(c) = \dfrac{f(x_2)-f(x_1)}{x_2-x_1}$.` },
           { kind: 'para', text: R`Le réel c est dans I, donc $f'(c) > 0$. Le quotient est positif. Son dénominateur $x_2 - x_1$ est positif. Donc son numérateur aussi : $f(x_2) - f(x_1) > 0$, autrement dit $f(x_1) < f(x_2)$.` },
           { kind: 'para', text: R`Ce raisonnement vaut pour tous les réels $x_1 < x_2$ de I. Donc f est strictement croissante sur tout l'intervalle I.` },
@@ -514,7 +514,7 @@ export const sectionsEtudier: ChapterSection[] = [
           { kind: 'para', text: R`Suppose f dérivable sur un intervalle $]a-r\,;a+r[$, avec $f'(a) = 0$. Suppose aussi $f' > 0$ à gauche de a et $f' < 0$ à droite.` },
           { kind: 'para', text: R`**À gauche.** Prends x dans $]a-r\,;a[$. Le théorème de Lagrange sur $[x\,;a]$ donne $f(a) - f(x) = f'(c)\,(a-x)$, avec c entre x et a. Or $f'(c) > 0$ et $a - x > 0$. Donc $f(x) < f(a)$.` },
           { kind: 'para', text: R`**À droite.** Prends x dans $]a\,;a+r[$. Le théorème de Lagrange sur $[a\,;x]$ donne $f(x) - f(a) = f'(c)\,(x-a)$. Or $f'(c) < 0$ et $x - a > 0$. Donc $f(x) < f(a)$.` },
-          { kind: 'para', text: R`Sur tout l'intervalle $]a-r\,;a+r[$, $f(x) \leq f(a)$ : f a un maximum local en a (définition au point 8). Si f′ passe de − à +, les inégalités changent de sens : c'est un minimum local.` },
+          { kind: 'para', text: R`Sur tout l'intervalle $]a-r\,;a+r[$, $f(x) \leq f(a)$ : f a un maximum local en a (définition au point [[#extremums-etude-locale]]). Si f′ passe de − à +, les inégalités changent de sens : c'est un minimum local.` },
         ],
       },
       {
@@ -531,7 +531,7 @@ export const sectionsEtudier: ChapterSection[] = [
         ],
         result: {
           tag: 'variations',
-          text: 'f est strictement croissante sur $]-\\infty\\,;-1]$, strictement décroissante sur $[-1\\,;1]$, puis strictement croissante sur $[1\\,;+\\infty[$. Sa forme (bol ou dôme) est étudiée au point 9.',
+          text: 'f est strictement croissante sur $]-\\infty\\,;-1]$, strictement décroissante sur $[-1\\,;1]$, puis strictement croissante sur $[1\\,;+\\infty[$. Sa forme (bol ou dôme) est étudiée au point [[#concavite-inflexion]].',
         },
         illustration: {
           kind: 'curvePlot',
@@ -636,7 +636,7 @@ export const sectionsEtudier: ChapterSection[] = [
         kind: 'exempleLibre',
         label: 'Exemple résolu — tableau de signes complet, 2 extremums réels',
         blocks: [
-          { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point 7) et dresse le tableau de signes complet de f′.' },
+          { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point [[#lagrange-croissance]]) et dresse le tableau de signes complet de f′.' },
           {
             kind: 'signTable',
             caption: 'Signe de f′(x) = 3(x−1)(x+1) et variations de f(x)=x³−3x',
@@ -1014,12 +1014,12 @@ export const sectionsEtudier: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`Le signe de f′ dit si la courbe monte ou descend (point 7). Mais deux courbes qui montent peuvent avoir des formes différentes : en bol ou en dôme. Cette forme s'appelle la **concavité**.`,
+        text: R`Le signe de f′ dit si la courbe monte ou descend (point [[#lagrange-croissance]]). Mais deux courbes qui montent peuvent avoir des formes différentes : en bol ou en dôme. Cette forme s'appelle la **concavité**.`,
       },
       {
         kind: 'exemple',
         badge: 'tangentes au-dessus ou en dessous de la courbe',
-        formula: R`Voici la courbe de $f(x) = \dfrac{x^3}{3} - 2x^2 + 3x + 1$ (point 7) et deux de ses tangentes, en $\frac{1}{2}$ et en $\frac{7}{2}$. Où sont-elles par rapport à la courbe ?`,
+        formula: R`Voici la courbe de $f(x) = \dfrac{x^3}{3} - 2x^2 + 3x + 1$ (point [[#lagrange-croissance]]) et deux de ses tangentes, en $\frac{1}{2}$ et en $\frac{7}{2}$. Où sont-elles par rapport à la courbe ?`,
         steps: [
           { tag: 'avant 2 : un dôme', text: R`La tangente en $\frac{1}{2}$ est **au-dessus** de la courbe. Les pentes diminuent : $f'(x) = x^2 - 4x + 3$ décroît sur $]-\infty\,;2]$.` },
           { tag: 'après 2 : un bol', text: R`La tangente en $\frac{7}{2}$ est **en dessous** de la courbe. Les pentes augmentent : f′ croît sur $[2\,;+\infty[$.` },
@@ -1062,7 +1062,7 @@ export const sectionsEtudier: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`La **dérivée seconde** f″ est la dérivée de f′. Son signe donne souvent la concavité, grâce au théorème du point 7 appliqué à f′.`,
+        text: R`La **dérivée seconde** f″ est la dérivée de f′. Son signe donne souvent la concavité, grâce au théorème du point [[#lagrange-croissance]] appliqué à f′.`,
       },
       {
         kind: 'rappel',
@@ -1077,7 +1077,7 @@ export const sectionsEtudier: ChapterSection[] = [
         kind: 'exempleLibre',
         label: 'Démonstration — si f″ > 0 sur un intervalle I, la concavité de f est tournée vers le haut sur I',
         blocks: [
-          { kind: 'para', text: R`La fonction f″ est la dérivée de f′. Suppose $f''(x) > 0$ pour tout x de I. Le théorème du point 7, appliqué à f′, dit : f′ est strictement croissante sur I.` },
+          { kind: 'para', text: R`La fonction f″ est la dérivée de f′. Suppose $f''(x) > 0$ pour tout x de I. Le théorème du point [[#lagrange-croissance]], appliqué à f′, dit : f′ est strictement croissante sur I.` },
           { kind: 'para', text: R`Une fonction strictement croissante est croissante. Par définition, f tourne donc sa concavité vers le haut sur I. Si $f'' < 0$ sur I, f′ est décroissante : concavité vers le bas.` },
         ],
       },
@@ -1086,7 +1086,7 @@ export const sectionsEtudier: ChapterSection[] = [
         tag: 'f-fprime-fseconde-widget',
         label: 'Manipule toi-même : f, f′ et f″ côte à côte',
         caption:
-          'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point 10).',
+          'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point [[#lecture-graphique-fprime]]).',
       },
       {
         kind: 'astuce',
@@ -1150,7 +1150,7 @@ export const sectionsEtudier: ChapterSection[] = [
       {
         kind: 'attention',
         label: 'Un point d\'inflexion peut avoir une tangente verticale',
-        text: R`Prends $f(x) = \sqrt[3]{x} + \dfrac{x}{2} - 5$ près de $0$. Le taux d'accroissement en $0$ tend vers $+\infty$ : la tangente en $(0\,;-5)$ est verticale. Ici, $f''(x) = -\dfrac{2}{9\sqrt[3]{x^5}}$ n'existe pas en $0$. Pourtant f″ est positive avant $0$ et négative après. La concavité change de sens : $(0\,;-5)$ est un point d'inflexion. Au point 6, le point A de la figure est aussi un point d'inflexion à tangente verticale.`,
+        text: R`Prends $f(x) = \sqrt[3]{x} + \dfrac{x}{2} - 5$ près de $0$. Le taux d'accroissement en $0$ tend vers $+\infty$ : la tangente en $(0\,;-5)$ est verticale. Ici, $f''(x) = -\dfrac{2}{9\sqrt[3]{x^5}}$ n'existe pas en $0$. Pourtant f″ est positive avant $0$ et négative après. La concavité change de sens : $(0\,;-5)$ est un point d'inflexion. Au point [[#points-non-derivables]], le point A de la figure est aussi un point d'inflexion à tangente verticale.`,
       },
       {
         kind: 'application',
@@ -1293,14 +1293,14 @@ export const sectionsEtudier: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          'Toutes les notions des points 7 à 9 se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
+          'Toutes les notions des points [[#lagrange-croissance..#concavite-inflexion]] se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
       },
       {
         kind: 'methode',
         label: 'Ce qu\'il faut repérer sur un graphique de f',
         items: [
           'La courbe **monte** ⟹ f′>0 sur cet intervalle. La courbe **descend** ⟹ f′<0.',
-          'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point 6).',
+          'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point [[#points-non-derivables]]).',
           'La courbe a la forme d\'un « bol » (au-dessus de ses tangentes) ⟹ convexe, f″>0. La forme d\'un « dôme » (en dessous de ses tangentes) ⟹ concave, f″<0.',
           'Le point où la courbe passe de « bol » à « dôme » (ou l\'inverse) ⟹ point d\'inflexion.',
         ],
@@ -1840,7 +1840,7 @@ export const sectionsEtudier: ChapterSection[] = [
           { tag: 'résoudre le système', text: R`$b = -6a$, puis $64a - 96a = -2 \iff a = \dfrac{1}{16}$, et $b = -\dfrac{3}{8}$.` },
           { tag: 'vérifier', text: R`$f'(x) = \dfrac{3}{16}x(x-4) \leq 0$ sur $[0\,;4]$ : le toboggan descend toujours. Sa pente la plus forte est en $x = 2$, au point d'inflexion : $f'(2) = -\dfrac{3}{4}$.` },
         ],
-        result: { tag: 'profil trouvé', text: R`$f(x) = \dfrac{x^3}{16} - \dfrac{3x^2}{8} + 2$. Le point 7 l'utilise pour trouver où la pente vaut 50 %.` },
+        result: { tag: 'profil trouvé', text: R`$f(x) = \dfrac{x^3}{16} - \dfrac{3x^2}{8} + 2$. Le point [[#lagrange-croissance]] l'utilise pour trouver où la pente vaut 50 %.` },
       },
       { kind: 'subheading', text: 'Fonctions à paramètres' },
       {

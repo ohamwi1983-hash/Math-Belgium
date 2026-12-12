@@ -38,6 +38,7 @@ import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
 import { useRepondreCopies } from './copieGenerateur'
 import { useInstantanesEcrans } from './instantanesEcrans'
 import { useChapitreCorrige } from '../../lib/correctionsCoursDonnees'
+import { chapitreDansMonOrdre, reglagePointsDe, useEtatOrdrePoints } from '../../lib/ordrePoints'
 import { BoutonAideProjection, PlancheRaccourcis, useAideProjection, VisiteProjection } from './AideProjection'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
@@ -66,7 +67,23 @@ export function ProjectionPage() {
 /** Le chapitre projeté suit les corrections de l'administrateur (0018), comme la page du chapitre. */
 function ProjectionCorrigee({ chapter }: { chapter: ChapterContent }) {
   const { chapitre } = useChapitreCorrige(chapter)
-  return <Projection chapter={chapitre} />
+  // « Mon ordre des points » (renumérotation du 12/12/2026) : numéros du professeur (« Point 1 · … », fil, notes, export)
+  // et renvois du cours traduits ; ids inchangés (choix `etapes=`, annotations).
+  // Le réglage arrive avec la lecture du compte : on l'attend (sinon les diapos découpées garderaient les numéros du site).
+  const etatPoints = useEtatOrdrePoints()
+  const ordrePoints = etatPoints.ordre
+  const vue = useMemo(() => chapitreDansMonOrdre(chapitre, ordrePoints, { avecMasques: true }), [chapitre, ordrePoints])
+  const cle = JSON.stringify(reglagePointsDe(ordrePoints, chapitre))
+  if (etatPoints.etat === 'chargement') {
+    return (
+      <div className="projection projection--chargement theme-clair">
+        <p className="projection-preparation" role="status">
+          Préparation des diapos…
+        </p>
+      </div>
+    )
+  }
+  return <Projection key={cle} chapter={vue} />
 }
 
 function GardeOuPage({ chapter, retour, children }: { chapter: ChapterContent; retour: string; children: React.ReactNode }) {
@@ -343,7 +360,7 @@ function useInactivite(gele: boolean): [boolean, () => void] {
 }
 
 function fil(chapter: ChapterContent, d: DonneesDiapo | undefined) {
-  return d ? `${chapter.title} · point ${d.section.number} · ${titreCourt(d.section)}` : chapter.title
+  return d ? `${chapter.title} · ${d.section.number > 0 ? `point ${d.section.number} · ` : ''}${titreCourt(d.section)}` : chapter.title
 }
 
 /** Minuteur de la barre, affiché en haut à droite de l'écran projeté (visible de la classe). */
@@ -415,7 +432,7 @@ function VueEnsemble({ chapter, diapos, projection, fermer }: { chapter: Chapter
 function etiquette(d: DonneesDiapo): string {
   switch (d.type) {
     case 'titre':
-      return `Point ${d.section.number}`
+      return d.section.number > 0 ? `Point ${d.section.number}` : 'Point masqué'
     case 'essentiel':
       return 'L’essentiel'
     case 'figure':

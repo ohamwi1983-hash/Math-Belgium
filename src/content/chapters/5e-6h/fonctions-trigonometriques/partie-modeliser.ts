@@ -329,7 +329,7 @@ export const sectionsModeliser: ChapterSection[] = [
           "C'est le cas d'une nacelle de grande roue. " +
           "Elles décrivent aussi un pendule, un poids qui se balance au bout d'un fil. " +
           "On parle alors de **mouvement harmonique**. " +
-          "Elles décrivent enfin un signal électrique alternatif (point 11). " +
+          "Elles décrivent enfin un signal électrique alternatif (point [[#ondes-marees]]). " +
           "Le temps $t$ est alors le plus souvent mesuré en secondes. " +
           "Les paramètres de $f(t) = A\\sin(\\omega t + \\varphi) + b$ reçoivent des noms de physique.",
       },
@@ -345,7 +345,7 @@ export const sectionsModeliser: ChapterSection[] = [
           "Ces trois nombres sont liés : $\\omega = 2\\pi f = \\dfrac{2\\pi}{T}$.",
           "**Phase à l'origine** : c'est le nom que les physiciens donnent au déphasage $\\varphi$. " +
           "Pour une roue, c'est l'angle de départ du point, en radians.",
-          "Le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$ (point 8) se mesure alors en secondes.",
+          "Le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$ (point [[#parametres]]) se mesure alors en secondes.",
         ],
       },
       {
@@ -968,7 +968,7 @@ export const sectionsModeliser: ChapterSection[] = [
           "Beaucoup de phénomènes de physique se répètent à l'identique. " +
           "Ce point en montre trois : le son, le courant électrique alternatif et la marée. " +
           "Chacun se décrit par une fonction sinusoïdale du temps. " +
-          "On y retrouve la période $T$, la fréquence $f = \\dfrac{1}{T}$ et la pulsation $\\omega = 2\\pi f$ (point 10).",
+          "On y retrouve la période $T$, la fréquence $f = \\dfrac{1}{T}$ et la pulsation $\\omega = 2\\pi f$ (point [[#modeliser]]).",
       },
       { kind: 'subheading', text: 'Le son est une vibration' },
       {

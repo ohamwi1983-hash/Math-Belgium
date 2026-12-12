@@ -85,8 +85,8 @@ function corps(d: DonneesDiapo, chapter: ChapterContent, pas: number, mode: Mode
             {surtitreChapitre(chapter.level, chapter)}
           </p>
           <p className="diapo-etape" data-pptx="">
-            Point {d.section.number}
-            {d.section.partie ? ` · ${d.section.partie}` : ''}
+            {/* « Mon ordre des points » : numéro du professeur ; point masqué projeté quand même : sans numéro. */}
+            {[d.section.number > 0 ? `Point ${d.section.number}` : '', d.section.partie ?? ''].filter(Boolean).join(' · ')}
           </p>
           <h1 className="diapo-grand-titre" data-pptx="">
             <RichText text={d.section.title} />

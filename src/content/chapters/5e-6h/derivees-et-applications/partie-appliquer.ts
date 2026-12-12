@@ -50,7 +50,7 @@ export const sectionsAppliquer: ChapterSection[] = [
       {
         kind: 'intuition',
         label: 'Pourquoi le quotient des pentes ?',
-        text: 'Prends deux fonctions f et g nulles en a, comme sur la figure. Près de a, chaque courbe se confond avec sa tangente (point 2). Comme $f(a) = 0$, la tangente à f a pour équation $y = f\'(a)\\,(x-a)$. Donc $f(x) \\approx f\'(a)\\,(x-a)$ et, de même, $g(x) \\approx g\'(a)\\,(x-a)$. Le facteur $(x-a)$ se simplifie : $\\dfrac{f(x)}{g(x)} \\approx \\dfrac{f\'(a)}{g\'(a)}$. Près de a, le quotient des fonctions vaut presque le quotient des pentes de leurs tangentes.',
+        text: 'Prends deux fonctions f et g nulles en a, comme sur la figure. Près de a, chaque courbe se confond avec sa tangente (point [[#equation-tangente]]). Comme $f(a) = 0$, la tangente à f a pour équation $y = f\'(a)\\,(x-a)$. Donc $f(x) \\approx f\'(a)\\,(x-a)$ et, de même, $g(x) \\approx g\'(a)\\,(x-a)$. Le facteur $(x-a)$ se simplifie : $\\dfrac{f(x)}{g(x)} \\approx \\dfrac{f\'(a)}{g\'(a)}$. Près de a, le quotient des fonctions vaut presque le quotient des pentes de leurs tangentes.',
       },
       {
         kind: 'illustration',
@@ -336,7 +336,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'exempleLibre',
         label: 'Démonstration — la formule de Newton-Raphson, à partir de l’équation de la tangente',
         blocks: [
-          { kind: 'para', text: 'La tangente au point $A(x_1\\,;f(x_1))$ a pour équation $y = f(x_1)+f\'(x_1)\\,(x-x_1)$ (point 2).' },
+          { kind: 'para', text: 'La tangente au point $A(x_1\\,;f(x_1))$ a pour équation $y = f(x_1)+f\'(x_1)\\,(x-x_1)$ (point [[#equation-tangente]]).' },
           { kind: 'para', text: 'Elle coupe l\'axe des abscisses là où $y = 0$. On suppose $f\'(x_1) \\neq 0$. Sinon, la tangente est horizontale et ne coupe pas l\'axe.' },
           { kind: 'para', text: 'On résout $0 = f(x_1)+f\'(x_1)\\,(x-x_1)$. On divise par $f\'(x_1)$ : $x-x_1 = -\\dfrac{f(x_1)}{f\'(x_1)}$.' },
           { kind: 'para', text: 'Donc $x_2 = x_1-\\dfrac{f(x_1)}{f\'(x_1)}$. De la même façon, $x_3 = x_2-\\dfrac{f(x_2)}{f\'(x_2)}$, et ainsi de suite.' },
@@ -819,7 +819,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'exempleLibre',
         label: 'Démonstration — bénéfice maximal : Rm = Cm ; coût moyen minimal : coût marginal = coût moyen',
         blocks: [
-          { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point 8) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
+          { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point [[#extremums-etude-locale]]) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
           { kind: 'para', text: '**b.** Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est un quotient. Avec $u = C$ et $v = q$, la règle du quotient donne $C_M\'(q) = \\dfrac{C\'(q) \\cdot q-C(q) \\cdot 1}{q^2}$.' },
           { kind: 'para', text: 'En un minimum intérieur, $C_M\'(q) = 0$, donc $q\\,C\'(q) = C(q)$. On obtient $C\'(q) = \\dfrac{C(q)}{q} = C_M(q)$ : le coût marginal égale le coût moyen.' },
           { kind: 'para', text: 'Dans les deux cas, l\'égalité n\'est qu\'une condition nécessaire. La nature de l\'extremum se vérifie par le signe de $B\'$ ou de $C_M\'$.' },
@@ -877,7 +877,7 @@ export const sectionsAppliquer: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: 'La méthode de Newton-Raphson (point 13) approche la même racine bien plus vite. Depuis $q_1 = 4$, elle donne $q_2 = 4{,}375$, puis $q_3 \\approx 4{,}333$ : déjà au millième près.',
+        text: 'La méthode de Newton-Raphson (point [[#approximation-newton]]) approche la même racine bien plus vite. Depuis $q_1 = 4$, elle donne $q_2 = 4{,}375$, puis $q_3 \\approx 4{,}333$ : déjà au millième près.',
       },
       {
         kind: 'exemple',
@@ -988,7 +988,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'rappel',
         label: 'Rappel — dériver la position donne la vitesse, dériver la vitesse donne l\'accélération',
         items: [
-          'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point 7), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
+          'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point [[#lagrange-croissance]]), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
         ],
       },
       {
@@ -1066,7 +1066,7 @@ export const sectionsAppliquer: ChapterSection[] = [
           ['Distance parcourue', 'temps', 'vitesse instantanée'],
           ['Vitesse', 'temps', 'accélération'],
           ['Volume', 'temps', 'débit'],
-          ['Coût de production', 'quantité produite', 'coût marginal (point 15)'],
+          ['Coût de production', 'quantité produite', 'coût marginal (point [[#cout-marginal-benefice]])'],
           ['Concentration d\'un produit de réaction', 'temps', 'vitesse de réaction (pour un réactif, l\'opposé de la dérivée : sa concentration diminue)'],
           ['Longueur d\'une barre métallique', 'température', 'allongement par degré : $\\alpha \\cdot L_0$ (α = coefficient de dilatation)'],
         ],
@@ -1074,7 +1074,7 @@ export const sectionsAppliquer: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          'La dérivée sert aussi à **optimiser** n\'importe laquelle de ces grandeurs : coût minimal, volume maximal, aire maximale (points 14 et 15). La méthode reste la même : dérivée nulle au point optimal, confirmée par un tableau de signes.',
+          'La dérivée sert aussi à **optimiser** n\'importe laquelle de ces grandeurs : coût minimal, volume maximal, aire maximale (points [[#optimiser-geometrie,#cout-marginal-benefice]]). La méthode reste la même : dérivée nulle au point optimal, confirmée par un tableau de signes.',
       },
       {
         kind: 'attention',
@@ -1086,7 +1086,7 @@ export const sectionsAppliquer: ChapterSection[] = [
         kind: 'astuce',
         label: 'La position est extrémale exactement quand v=0',
         text:
-          'Comme pour tout extremum (point 8), la position s(t) est maximale ou minimale quand sa dérivée v(t) change de signe. À cet instant, v(t) s\'annule. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
+          'Comme pour tout extremum (point [[#extremums-etude-locale]]), la position s(t) est maximale ou minimale quand sa dérivée v(t) change de signe. À cet instant, v(t) s\'annule. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
       },
       {
         kind: 'exemple',

@@ -66,10 +66,10 @@ export const sectionsEquations: ChapterSection[] = [
           ['$\\sin(ax+b) = c$ ou $\\cos(ax+b) = c$', 'poser $u = ax+b$, deux familles au cercle, diviser tout par $a$', 'ce point'],
           ['$\\tan(ax+b) = c$', 'une seule famille, période $\\pi/a$ ; valeurs interdites', 'ce point'],
           ['$\\cos(A) = \\sin(B)$, $\\tan(A) = -\\tan(B)$', 'même fonction des deux côtés, égaler les arguments', 'ce point'],
-          ['$A \\cdot B = 0$, facteur commun, Simpson', 'chaque facteur nul, réunion des solutions', 'point 5'],
-          ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2 = 1$, poser $t$, rejeter $|t| > 1$', 'point 5'],
-          ['même degré partout en sin et cos', 'diviser par une puissance de $\\cos x$, poser $t = \\tan x$', 'point 5'],
-          ['$a\\cos x + b\\sin x = c$', 'écrire $r\\sin(x + \\theta)$', 'point 6'],
+          ['$A \\cdot B = 0$, facteur commun, Simpson', 'chaque facteur nul, réunion des solutions', 'point [[#equations-formules]]'],
+          ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2 = 1$, poser $t$, rejeter $|t| > 1$', 'point [[#equations-formules]]'],
+          ['même degré partout en sin et cos', 'diviser par une puissance de $\\cos x$, poser $t = \\tan x$', 'point [[#equations-formules]]'],
+          ['$a\\cos x + b\\sin x = c$', 'écrire $r\\sin(x + \\theta)$', 'point [[#a-cos-b-sin]]'],
         ],
       },
       { kind: 'subheading', text: 'Résoudre sin x = c, cos x = c, tan x = c' },
@@ -437,7 +437,7 @@ export const sectionsEquations: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`Beaucoup d'équations ne sont pas élémentaires. Une formule du point 1, 2 ou 3 les ramène à des équations élémentaires. Les deux grandes idées : obtenir un **produit nul**, ou une équation du second degré en une seule lettre.`,
+        text: R`Beaucoup d'équations ne sont pas élémentaires. Une formule du point [[#formules-addition,#duplication-carnot,#produit-somme|ou]] les ramène à des équations élémentaires. Les deux grandes idées : obtenir un **produit nul**, ou une équation du second degré en une seule lettre.`,
       },
       { kind: 'subheading', text: 'Équation « produit nul »' },
       {

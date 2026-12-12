@@ -283,7 +283,7 @@ export function ASurveiller({
           <Icone type="difficulte" />
           <span className="pc-surv-texte">
             <b>
-              {top.total} élève{top.total > 1 ? 's' : ''} {top.total > 1 ? 'bloquent' : 'bloque'} sur {cible?.numero ? `le point ${cible.numero}` : 'un point'}
+              {top.total} élève{top.total > 1 ? 's' : ''} {top.total > 1 ? 'bloquent' : 'bloque'} sur {cible?.point ? `le ${cible.point}` : 'un point'}
             </b>
             <span className="pc-surv-detail">
               {[cible?.titreEtape ? `« ${cible.titreEtape} »` : null, top.questions.length > 0 ? `${top.questions.length} question${top.questions.length > 1 ? 's' : ''} reçue${top.questions.length > 1 ? 's' : ''}` : null, lignes.length > 1 ? `${lignes.length - 1} autre${lignes.length > 2 ? 's' : ''} point${lignes.length > 2 ? 's' : ''}` : null]

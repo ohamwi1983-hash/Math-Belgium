@@ -9,7 +9,7 @@ import { OutilsChapitre } from './OutilsChapitre'
 import { ColonneDroite, ContenuEtape, CarteAToi, Essentiel } from './ContenuEtape'
 import type { BlocEntrainement, Panneau } from './ContenuEtape'
 import { DesignationPassage, useDesignation } from './designationPassage'
-import { BarreProgression, BlocReprendre, LienVue, ListeEtapes, OngletsChapitre, texteRangPoint } from './CarteChapitre'
+import { BarreProgression, BlocReprendre, LienVue, ListeEtapes, OngletsChapitre, pointsNumerotes, texteRangPoint } from './CarteChapitre'
 import type { Aller, Vue } from './CarteChapitre'
 import { ReviserVue } from './ReviserVue'
 import { CeChapitreUtilise, EtapeUtilise } from './Prerequis'
@@ -24,7 +24,7 @@ import { suiviChapitre } from '../../lib/suiviChapitres'
 import { FinEtape } from './FinEtape'
 import { useMediaQuery } from '../../lib/useMediaQuery'
 import { numeroAffiche, numeroDuSite, useOrdreChapitres, useOrdreDuSite } from '../../lib/ordreChapitres'
-import { chapitreDuSite, masquesSignales, useOrdrePointsDuSite } from '../../lib/ordrePoints'
+import { chapitreDuSite, masquesSignales, prefixeNumero, useOrdrePointsDuSite } from '../../lib/ordrePoints'
 import { BoutonLecture } from '../lecture/BoutonLecture'
 import { EcouterEtape } from '../lecture/BoutonEcouter'
 import { FournisseurMotsDuCours, SansMotsDuCours } from '../motsDuCoursContexte'
@@ -80,13 +80,18 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   const location = useLocation()
   const navigate = useNavigate()
   const fragment = decoder(location.hash.slice(1))
-  // « Mon ordre des points » (0023, 12/12/2026) : à l'ÉCRAN, le parcours (carte, point suivant / précédent, progression,
-  // Réviser, Exercices) suit l'ordre du professeur connecté — points masqués gardés et signalés — ou de la classe de
-  // l'élève qui a le code — points masqués retirés (une adresse `#idMasque` retombe sur la carte) ; numéros du site gardés.
-  // Le DOM du chapitre (pré-rendu, impression, export) garde l'ordre du site : `chapter.sections` plus bas.
+  // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
+  const admin = useEstAdmin()
+  const modeCorrectionDemande = useModeCorrection() && !impression
+  // « Mon ordre des points » (0023, renumérotation du 12/12/2026) : la page suit l'ordre ET les numéros du professeur
+  // connecté — points masqués gardés, signalés, sans numéro, jamais imprimés (`no-export`) — ou de la classe de l'élève qui
+  // a le code — points masqués retirés (une adresse `#idMasque` retombe sur la carte) ; renvois du texte (`[[#…]]`)
+  // recalculés. Le DOM (impression, export) suit la vue ; visiteur et pré-rendu : le chapitre tel quel, ordre du site.
+  // Mode correction (administrateur) : le texte du code, sans réglage (les cibles et empreintes restent celles du site).
   const sitePoints = useOrdrePointsDuSite()
-  const chapitreVue = useMemo(() => chapitreDuSite(chapter, sitePoints), [chapter, sitePoints])
-  const masques = useMemo(() => masquesSignales(chapter, sitePoints), [chapter, sitePoints])
+  const sansReglage = admin && modeCorrectionDemande
+  const chapitreVue = useMemo(() => (sansReglage ? chapter : chapitreDuSite(chapter, sitePoints)), [chapter, sitePoints, sansReglage])
+  const masques = useMemo(() => (sansReglage ? new Set<string>() : masquesSignales(chapter, sitePoints)), [chapter, sitePoints, sansReglage])
   const sections = chapitreVue.sections
   const indexEtape = sections.findIndex((s) => s.id === fragment)
   const etape = indexEtape >= 0 ? sections[indexEtape] : null
@@ -101,9 +106,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   const { etat: etatParcours, ouvrir, marquer: marquerParcours } = useParcours(chapter)
   // Progression comptée sur les points montrés (l'élève avec le code ne compte pas un point masqué).
   const etat = useMemo(() => (sections === chapter.sections ? etatParcours : { ...etatParcours, lues: etatParcours.lues.filter((id) => sections.some((x) => x.id === id)) }), [etatParcours, sections, chapter.sections])
-  // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
-  const admin = useEstAdmin()
-  const modeCorrection = useModeCorrection() && !impression
+  const modeCorrection = modeCorrectionDemande
   useRaccourciCorrection(admin && !impression)
   const correction = useMemo(() => (modeCorrection ? { niveau: chapter.levelSlug, slug: chapter.slug } : null), [modeCorrection, chapter.levelSlug, chapter.slug])
   // « Je n'ai pas compris ce point » (29/11/2026) : points gardés « pas encore compris » sur l'appareil.
@@ -198,7 +201,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
 
   return (
     // « Mots du cours » (français simple) : soulignés dans le texte du cours si le chapitre a un lexique.
-    <FournisseurMotsDuCours lexique={chapter.lexique}>
+    <FournisseurMotsDuCours lexique={chapitreVue.lexique}>
     <DesignationPassage.Provider value={designation}>
     <CorrectionActive.Provider value={correction}>
     <div className={`chapter-layout parcours chapter-${chapter.slug}`} data-vue={vue} {...(correction ? { 'data-correction': '' } : {})}>
@@ -234,7 +237,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           <h1 className="chapter-title">{chapter.title}</h1>
           <p className="chapter-lede">
             <SansMotsDuCours>
-              <TexteCorrigeable text={chapter.lede} cible="lede" />
+              <TexteCorrigeable text={chapitreVue.lede} cible="lede" />
             </SansMotsDuCours>
           </p>
         </header>
@@ -248,24 +251,24 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
         <BlocReprendre chapter={chapitreVue} etat={etat} aller={aller} durees={durees} />
         <OngletsChapitre vue={vue} aller={aller} prefixe="page" className="onglets-page" />
         <SansMotsDuCours>
-          <CeChapitreUtilise chapter={chapter} />
+          <CeChapitreUtilise chapter={chapitreVue} />
         </SansMotsDuCours>
 
-        {chapter.intro && (
+        {chapitreVue.intro && (
           <section className={`chapter-section intro-section${introOuverte ? ' intro-ouverte' : ''}`}>
             <button type="button" className="intro-bascule no-export" aria-expanded={introOuverte} onClick={() => setIntroOuverte((o) => !o)}>
               <span>
                 <span className="intro-avant">Avant de commencer</span>
-                <span className="intro-nom">{titreIntro(chapter.intro.title)}</span>
+                <span className="intro-nom">{titreIntro(chapitreVue.intro.title)}</span>
               </span>
               <span className="tiroir-signe" aria-hidden="true">
                 {introOuverte ? '−' : '+'}
               </span>
             </button>
             <h2 className="section-title" style={{ marginBottom: 16 }}>
-              {chapter.intro.title}
+              {chapitreVue.intro.title}
             </h2>
-            <ContenuEtape blocks={chapter.intro.blocks} actif={vue === 'carte' && introOuverte} colonneDroite={false} ouvrirPanneau={setPanneau} />
+            <ContenuEtape blocks={chapitreVue.intro.blocks} actif={vue === 'carte' && introOuverte} colonneDroite={false} ouvrirPanneau={setPanneau} />
           </section>
         )}
 
@@ -285,9 +288,8 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
           </div>
         </div>
 
-        {chapter.sections.map((s) => {
-          // DOM dans l'ordre du site ; point précédent / suivant dans l'ordre montré.
-          const i = sections.indexOf(s)
+        {sections.map((s, i) => {
+          // DOM dans l'ordre montré (« Mon ordre des points ») : papier du professeur dans son ordre, sans ses points masqués.
           return (
           <EtapeSection
             key={s.id}
@@ -309,9 +311,9 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
         })}
 
         <ReviserVue chapter={chapitreVue} aller={aller} etat={etat} />
-        <RecapFinal recap={chapter.recap} />
+        <RecapFinal recap={chapitreVue.recap} />
         <SansMotsDuCours>
-          <Formulaire formulaire={chapter.formulaire} chapter={chapter} />
+          <Formulaire formulaire={chapitreVue.formulaire} chapter={chapter} />
         </SansMotsDuCours>
         <ExportSection chapter={chapter} />
         <EntrainerVue chapter={chapitreVue} documents={chapter} aller={aller} etat={etat} />
@@ -336,13 +338,13 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
             }}
             departListe={departListe}
             designer={setDesignation}
-            chapter={chapter}
+            chapter={chapitreVue}
             section={etape}
             onCompris={() => marquer(etape.id, true)}
           />
         </Suspense>
       )}
-      <HoteMotsDuCours chapter={chapter} aller={aller} />
+      <HoteMotsDuCours chapter={chapitreVue} aller={aller} />
     </div>
     </CorrectionActive.Provider>
     </DesignationPassage.Provider>
@@ -354,6 +356,7 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
 function EnteteEtape({ chapter, index, aller }: { chapter: ChapterContent; index: number; aller: Aller }) {
   const total = chapter.sections.length
   const section = chapter.sections[index]
+  const numerotes = pointsNumerotes(chapter.sections)
   return (
     <div className="etape-entete no-export">
       <LienVue cible={null} aller={aller} className="etape-carte" aria-label="Carte du chapitre">
@@ -361,7 +364,7 @@ function EnteteEtape({ chapter, index, aller }: { chapter: ChapterContent; index
       </LienVue>
       <div className="etape-entete-texte">
         <p>
-          {chapter.title} · {texteRangPoint(section, index, total)}
+          {chapter.title} · {texteRangPoint(section, numerotes)}
         </p>
         <div className="barre" aria-hidden="true">
           <span style={{ width: `${(100 * (index + 1)) / total}%` }} />
@@ -405,15 +408,22 @@ function EtapeSection({
   const designation = useDesignation() && actif
   const correction = useContext(CorrectionActive)
   return (
-    <section className={`chapter-section${actif ? ' etape-active' : ''}`} id={section.id}>
+    <section className={`chapter-section${actif ? ' etape-active' : ''}${masque ? ' no-export' : ''}`} id={section.id}>
       <div className="section-head">
-        <span className="section-num">{section.number}</span>
+        {section.number > 0 ? (
+          <span className="section-num">{section.number}</span>
+        ) : (
+          <span className="section-num section-num-masque" title="Point masqué pour vos élèves : sans numéro">
+            <span aria-hidden="true">–</span>
+            <span className="sr-only">Point masqué, sans numéro :</span>
+          </span>
+        )}
         <h2 className="section-title" tabIndex={-1}>
           {section.title}
         </h2>
       </div>
       <p className="etape-meta no-export">
-        <span className="etape-meta-num">Point {section.number} · </span>≈ {duree} min
+        <span className="etape-meta-num">{section.number > 0 ? `Point ${section.number}` : 'Point masqué, sans numéro'} · </span>≈ {duree} min
         {precedente && <> · tu as vu : {minusculeInitiale(titreCourt(precedente))}</>}
       </p>
       {masque && (
@@ -424,10 +434,10 @@ function EtapeSection({
       {actif &&
         (admin ? (
           <RangeeEntree>
-            <EcouterEtape numero={section.number} />
+            <EcouterEtape numero={section.number || 'masqué'} />
           </RangeeEntree>
         ) : (
-          <EcouterEtape numero={section.number} />
+          <EcouterEtape numero={section.number || 'masqué'} />
         ))}
       <div className="section-body">
         {section.kicker && <p className="section-kicker">{section.kicker}</p>}
@@ -506,15 +516,15 @@ function NavEtape({
     }
   }, [section.id, precedente, suivante])
 
-  const titrePrec = precedente && `${precedente.number}. ${titreCourt(precedente)}`
-  const titreSuiv = suivante && `${suivante.number}. ${titreCourt(suivante)}`
+  const titrePrec = precedente && `${prefixeNumero(precedente)}${titreCourt(precedente)}`
+  const titreSuiv = suivante && `${prefixeNumero(suivante)}${titreCourt(suivante)}`
   return (
     <nav ref={ref} className="etape-nav no-export" aria-label="Points">
       {precedente ? (
         <LienVue cible={precedente.id} aller={aller} className="btn-parcours nav-prec" aria-label={`Point précédent : ${titrePrec}`} title={titrePrec}>
           <span aria-hidden="true">‹</span>
           <span className="nav-court" aria-hidden="true">
-            {precedente.number}
+            {precedente.number || '–'}
           </span>
           <span className="nav-long" aria-hidden="true">
             {titrePrec}
@@ -535,7 +545,7 @@ function NavEtape({
             {titreSuiv}
           </span>
           <span className="nav-court" aria-hidden="true">
-            {suivante.number}
+            {suivante.number || '–'}
           </span>
           <span aria-hidden="true">›</span>
         </LienVue>
@@ -597,7 +607,7 @@ function EntrainerVue({ chapter, documents, aller, etat }: { chapter: ChapterCon
               <p className="entrainer-etape">
                 Le point où tu en es :{' '}
                 <LienVue cible={enCours.s.id} aller={aller}>
-                  {enCours.s.number}. {titreCourt(enCours.s)}
+                  {prefixeNumero(enCours.s)}{titreCourt(enCours.s)}
                 </LienVue>
               </p>
               {duPoint.map((b, i) => (
@@ -614,7 +624,7 @@ function EntrainerVue({ chapter, documents, aller, etat }: { chapter: ChapterCon
             <div key={s.id} className="entrainer-groupe">
               <p className="entrainer-etape">
                 <LienVue cible={s.id} aller={aller}>
-                  {s.number}. {titreCourt(s)}
+                  {prefixeNumero(s)}{titreCourt(s)}
                 </LienVue>
               </p>
               {cartes.map((b, i) => (

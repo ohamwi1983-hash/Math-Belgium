@@ -21,7 +21,8 @@ import type { PrerequisResolu } from './prerequisChapitre'
  */
 export interface CibleJeBloque {
   section: ChapterSection
-  /** Numéro de l'étape dans le parcours du chapitre (1 = première section). */
+  /** Numéro AFFICHÉ du point (`section.number` du chapitre reçu : vue renumérotée « Mon ordre des points » comprise ;
+   * 0 = point masqué, sans numéro). */
   numero: number
   bloc: Extract<Block, { kind: 'exemple' | 'exempleLibre' }> | null
   prerequis: PrerequisResolu[]
@@ -56,7 +57,7 @@ export function cibleJeBloque(chapter: ChapterContent, generatorId: string): Cib
   if (index < 0) return null
   const section = chapter.sections[index]
   const carte = section.blocks.findIndex((b) => b.kind === 'entrainement' && b.generatorId === generatorId)
-  return { section, numero: index + 1, bloc: exempleProche(section, carte), prerequis: prerequisJeBloque(section, generatorId) }
+  return { section, numero: section.number, bloc: exempleProche(section, carte), prerequis: prerequisJeBloque(section, generatorId) }
 }
 
 /**

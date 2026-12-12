@@ -850,7 +850,7 @@ export const limitesAsymptotes: ChapterContent = {
             'courbe approche d\'aussi près que tu veux, en général sans l\'atteindre. « En ' +
             'général » seulement : une courbe peut croiser son asymptote, parfois plusieurs fois. ' +
             'Ce qui compte, c\'est qu\'elle s\'en rapproche sans fin aux extrémités : tout à gauche ou ' +
-            'tout à droite du graphique. Tu le verras dans l\'étude complète, au point 5.',
+            'tout à droite du graphique. Tu le verras dans l\'étude complète, au point [[#etude-complete]].',
         },
         {
           kind: 'definition',
@@ -1437,7 +1437,7 @@ export const limitesAsymptotes: ChapterContent = {
               kind: 'para',
               text:
                 '**1.** Si le degré de $N$ dépassait celui de $D$, la limite en $+\\infty$ serait infinie ' +
-                '(comparaison des degrés, point 1). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
+                '(comparaison des degrés, point [[#limites-calcul]]). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
                 'le degré de $D$.',
             },
             {
@@ -2216,7 +2216,7 @@ export const limitesAsymptotes: ChapterContent = {
           kind: 'astuce',
           label: 'Recouper le résultat par 2 méthodes indépendantes',
           text:
-            'Fais comme pour l\'asymptote oblique du point 2. La division euclidienne ' +
+            'Fais comme pour l\'asymptote oblique du point [[#asymptote-oblique]]. La division euclidienne ' +
             '**et** la méthode des limites ($a=\\lim f(x)/x$, $b=\\lim\\,[f(x)-ax]$) doivent toujours donner ' +
             '**la même** droite. C\'est un bon moyen de repérer une erreur de calcul avant de conclure.',
         },

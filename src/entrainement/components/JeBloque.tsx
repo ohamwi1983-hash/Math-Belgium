@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { findChapter } from "../../content/chaptersIndex";
 import { cibleJeBloque } from "../../lib/exempleJeBloque";
+import { chapitreDansMonOrdre, useOrdrePointsDuSite } from "../../lib/ordrePoints";
 import { useStoreCadre } from "./cadreGenerateur";
 import { EVENEMENT_SAISIE_ILLISIBLE } from "./saisieIllisible";
 
@@ -41,11 +42,15 @@ function visible(el: Element): boolean {
  */
 export function JeBloque({ racineRef, generatorId, chantier, chapitreSlug }: { racineRef: RefObject<HTMLDivElement | null>; generatorId: string; chantier: string; chapitreSlug: string }) {
   const store = useStoreCadre();
+  const { ordre: ordrePoints } = useOrdrePointsDuSite();
   const cible = useMemo(() => {
-    const chapitre = findChapter(chantier, chapitreSlug);
+    // « Mon ordre des points » : numéro du professeur / de la classe, renvois du cours traduits (points masqués gardés :
+    // un générateur d'un point masqué garde son aide, le point est nommé par son titre).
+    const site = findChapter(chantier, chapitreSlug);
+    const chapitre = site && chapitreDansMonOrdre(site, ordrePoints, { avecMasques: true });
     const c = chapitre ? cibleJeBloque(chapitre, generatorId) : null;
     return chapitre && c ? { chapitre, ...c } : null;
-  }, [chantier, chapitreSlug, generatorId]);
+  }, [chantier, chapitreSlug, generatorId, ordrePoints]);
   const [actif, setActif] = useState(false);
   const [ouvert, setOuvert] = useState(false);
   const [charge, setCharge] = useState(false);

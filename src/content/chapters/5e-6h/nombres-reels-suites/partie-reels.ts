@@ -289,7 +289,7 @@ export const sectionsReels: ChapterSection[] = [
           })),
           xAxisLabel: 'n',
           yAxisLabel: 'réduite',
-          caption: R`Les huit premières réduites : en vert sous $\Phi$, en rouge au-dessus. Elles se rapprochent de $\Phi$ et l'encadrent de plus en plus près. Voir les intervalles emboîtés du point 3 et la limite du point 9.`,
+          caption: R`Les huit premières réduites : en vert sous $\Phi$, en rouge au-dessus. Elles se rapprochent de $\Phi$ et l'encadrent de plus en plus près. Voir les intervalles emboîtés du point [[#axiomes]] et la limite du point [[#limite-suite]].`,
         },
       },
       {
@@ -427,7 +427,7 @@ export const sectionsReels: ChapterSection[] = [
       {
         kind: 'attention',
         label: 'Un même nombre, deux écritures',
-        text: R`Un nombre décimal limité non nul a toujours une deuxième écriture, qui se termine par des $9$ : $7{,}08 = 7{,}07\overline{9}$ et $1 = 0{,}\overline{9}$. Entre $7{,}07999\ldots$ et $7{,}08$, il n'y a donc **aucun** nombre : ce sont le même point de la droite. Le point 10 retrouvera $0{,}\overline{9} = 1$ comme une somme infinie $0{,}9 + 0{,}09 + 0{,}009 + \ldots$`,
+        text: R`Un nombre décimal limité non nul a toujours une deuxième écriture, qui se termine par des $9$ : $7{,}08 = 7{,}07\overline{9}$ et $1 = 0{,}\overline{9}$. Entre $7{,}07999\ldots$ et $7{,}08$, il n'y a donc **aucun** nombre : ce sont le même point de la droite. Le point [[#sommes-infinies]] retrouvera $0{,}\overline{9} = 1$ comme une somme infinie $0{,}9 + 0{,}09 + 0{,}009 + \ldots$`,
       },
       { kind: 'subheading', text: 'Limitée ou périodique ? Le dénominateur décide' },
       {
@@ -630,7 +630,7 @@ export const sectionsReels: ChapterSection[] = [
       {
         kind: 'exemple',
         badge: 'encadrer Φ par des intervalles emboîtés',
-        formula: R`Les réduites $1$ ; $2$ ; $\dfrac{3}{2}$ ; $\dfrac{5}{3}$ ; $\dfrac{8}{5}$ ; $\dfrac{13}{8}$ ; $\dfrac{21}{13}$ ; $\dfrac{34}{21}$ de la fraction continue de $\Phi$ (point 1) sont tour à tour inférieures et supérieures à $\Phi$. Écris les intervalles qu'elles forment deux à deux et leurs longueurs.`,
+        formula: R`Les réduites $1$ ; $2$ ; $\dfrac{3}{2}$ ; $\dfrac{5}{3}$ ; $\dfrac{8}{5}$ ; $\dfrac{13}{8}$ ; $\dfrac{21}{13}$ ; $\dfrac{34}{21}$ de la fraction continue de $\Phi$ (point [[#irrationnels]]) sont tour à tour inférieures et supérieures à $\Phi$. Écris les intervalles qu'elles forment deux à deux et leurs longueurs.`,
         steps: [
           { tag: 'intervalles', text: R`$[1\,;2] \supset \left[\dfrac{3}{2}\,;\dfrac{5}{3}\right]$ $\supset \left[\dfrac{8}{5}\,;\dfrac{13}{8}\right]$ $\supset \left[\dfrac{21}{13}\,;\dfrac{34}{21}\right]$` },
           { tag: 'en décimal', text: R`$[1\,;2] \supset [1{,}5\,;1{,}667]$ $\supset [1{,}6\,;1{,}625]$ $\supset [1{,}6154\,;1{,}6190]$` },
@@ -1169,9 +1169,9 @@ export const sectionsReels: ChapterSection[] = [
         label: 'Démonstration — √A reste toujours entre la largeur et la longueur',
         blocks: [
           { kind: 'para', text: R`**1.** Si $a > 0$ et $a \geq \sqrt{A}$, alors $\dfrac{A}{a} \leq \dfrac{A}{\sqrt{A}} = \sqrt{A}$ : la largeur est sous $\sqrt{A}$ quand la longueur est au-dessus.` },
-          { kind: 'para', text: R`**2.** Pour tout $a_n > 0$ : $a_{n+1} - \sqrt{A} = \dfrac{a_n^2 + A - 2a_n\sqrt{A}}{2a_n}$ $= \dfrac{(a_n - \sqrt{A})^2}{2a_n} \geq 0$. Donc, dès le deuxième rectangle, la longueur est au-dessus de $\sqrt{A}$, et par le point 1, la largeur en dessous.` },
+          { kind: 'para', text: R`**2.** Pour tout $a_n > 0$ : $a_{n+1} - \sqrt{A} = \dfrac{a_n^2 + A - 2a_n\sqrt{A}}{2a_n}$ $= \dfrac{(a_n - \sqrt{A})^2}{2a_n} \geq 0$. Donc, dès le deuxième rectangle, la longueur est au-dessus de $\sqrt{A}$, et par le point [[#irrationnels]], la largeur en dessous.` },
           { kind: 'para', text: R`**3.** La longueur diminue : comme $\dfrac{A}{a_n} \leq a_n$, la moyenne $a_{n+1}$ des deux côtés est au plus $a_n$. L'encadrement se resserre donc à chaque étape.` },
-          { kind: 'para', text: R`**4.** L'égalité du point 2 explique la rapidité : l'écart à $\sqrt{A}$ est remplacé par (presque) son **carré**, divisé par $2a_n$. Un écart de $0{,}01$ devient environ $0{,}0001$, puis $0{,}00000001$.` },
+          { kind: 'para', text: R`**4.** L'égalité du point [[#ecritures-decimales]] explique la rapidité : l'écart à $\sqrt{A}$ est remplacé par (presque) son **carré**, divisé par $2a_n$. Un écart de $0{,}01$ devient environ $0{,}0001$, puis $0{,}00000001$.` },
         ],
       },
       {

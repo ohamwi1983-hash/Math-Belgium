@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import type { ChapterContent } from '../../content/types'
 import type { Aller } from '../chapter/CarteChapitre'
 import { lireParcours, titreCourt } from '../../lib/parcoursChapitre'
-import { masquesEffectifs, reglagePointsDe, sectionsDansMonOrdre, useEtatOrdrePoints } from '../../lib/ordrePoints'
+import { chapitreDansMonOrdre, masquesEffectifs, reglagePointsDe, sectionsDansMonOrdre, useEtatOrdrePoints } from '../../lib/ordrePoints'
 import type { ChoixProjection, Inclusion } from '../../lib/projection/diapos'
 import { INCLUSIONS, INCLUSIONS_DEFAUT, construireDiapos, diaposEtape, enregistrerChoix, lireChoix, urlProjection } from '../../lib/projection/diapos'
 import { ouvrirFenetreDiapos } from '../../lib/projection/fenetre'
@@ -28,7 +28,11 @@ import './lanceur.css'
  * professeur connecté (`GardeProfesseur`). Choix mémorisé dans le navigateur (`projection:{niveau}/{slug}`).
  * Rendue seulement quand le fragment vaut `#projeter` : la page pré-rendue n'en contient rien.
  */
-export default function LanceurProjection({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) {
+export default function LanceurProjection({ chapter: site, aller }: { chapter: ChapterContent; aller: Aller }) {
+  // « Mon ordre des points » (renumérotation du 12/12/2026) : numéros et renvois du professeur dans la liste, les diapos
+  // et l'export ; les ids (choix mémorisé, annotations) ne changent pas.
+  const ordrePoints = useEtatOrdrePoints().ordre
+  const chapter = useMemo(() => chapitreDansMonOrdre(site, ordrePoints, { avecMasques: true }), [site, ordrePoints])
   return (
     <section className="lanceur-projection no-export" aria-labelledby="lanceur-titre">
       <GardeProfesseur retour={`/${chapter.levelSlug}/${chapter.slug}#projeter`}>
@@ -194,7 +198,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
                   <span className="lanceur-case" aria-hidden="true">
                     {coche && <Pictogramme nom="coche" taille={15} />}
                   </span>
-                  <span className="lanceur-num">{s.number}</span>
+                  <span className="lanceur-num">{s.number || '–'}</span>
                   <span className="lanceur-nom">
                     {titreCourt(s)}
                     {masque && <small className="lanceur-masque"> · masqué pour vos élèves</small>}

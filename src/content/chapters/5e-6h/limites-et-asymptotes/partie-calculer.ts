@@ -153,7 +153,7 @@ export const sectionsCalculer: ChapterSection[] = [
         kind: 'definition',
         label: 'Théorèmes — limite d\'une somme, d\'un produit, d\'un quotient',
         items: [
-          'Soit $a$ un réel, $+\\infty$ ou $-\\infty$, qui adhère au domaine de $f+g$ (point 5).',
+          'Soit $a$ un réel, $+\\infty$ ou $-\\infty$, qui adhère au domaine de $f+g$ (point [[#definition-formelle]]).',
           'Si $\\lim\\limits_{x \\to a} f(x) + \\lim\\limits_{x \\to a} g(x)$ a un sens dans $\\overline{\\mathbb{R}}$, alors ' +
             '$\\lim\\limits_{x \\to a} (f(x)+g(x)) = \\lim\\limits_{x \\to a} f(x) + \\lim\\limits_{x \\to a} g(x)$.',
           '« A un sens » veut dire : dans le tableau, la case n\'est ni rouge, ni « pas de limite ».',
@@ -190,7 +190,7 @@ export const sectionsCalculer: ChapterSection[] = [
             text:
               'On démontre le cas où tout est réel. Soit $a$, $m$ et $p$ des réels, avec ' +
               '$\\lim\\limits_{x \\to a} f(x) = m$ et $\\lim\\limits_{x \\to a} g(x) = p$. ' +
-              'On veut montrer que $\\lim\\limits_{x \\to a} (f(x)+g(x)) = m+p$, avec la définition du point 5.',
+              'On veut montrer que $\\lim\\limits_{x \\to a} (f(x)+g(x)) = m+p$, avec la définition du point [[#definition-formelle]].',
           },
           {
             kind: 'para',
@@ -228,7 +228,7 @@ export const sectionsCalculer: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          'Au point 2, tu as composé des fonctions : $g \\circ f$ applique d\'abord $f$, puis $g$. ' +
+          'Au point [[#composer-decomposer]], tu as composé des fonctions : $g \\circ f$ applique d\'abord $f$, puis $g$. ' +
           'Pour la limite, on suit le même ordre. ' +
           'On cherche d\'abord vers quoi tend l\'étage intérieur $f(x)$. ' +
           'Puis on cherche la limite de $g$ en ce point.',
@@ -278,12 +278,12 @@ export const sectionsCalculer: ChapterSection[] = [
           'Le théorème demande que la limite de $g$ en $b$ existe. Voici ce qui se passe sinon. ' +
           'Prends $f(x) = x\\sin\\dfrac{1}{x}$ si $x \\neq 0$, et $f(0) = 0$. ' +
           'Prends $g(y) = 2$ si $y \\neq 0$, et $g(0) = 0$. ' +
-          'Quand $x \\to 0$, $f(x) \\to 0$ : $f(x)$ est coincée entre $-|x|$ et $|x|$ (point 6). ' +
+          'Quand $x \\to 0$, $f(x) \\to 0$ : $f(x)$ est coincée entre $-|x|$ et $|x|$ (point [[#sandwich-comparaison]]). ' +
           'Mais $f(x) = 0$ en chaque $x = \\dfrac{1}{k\\pi}$, avec $k$ entier non nul, aussi près de 0 qu\'on veut. ' +
           'En ces points, $g(f(x)) = 0$ ; ailleurs, $g(f(x)) = 2$. ' +
           'Donc $g(f(x))$ n\'a pas de limite en 0. ' +
           'Le théorème ne s\'applique pas : $g$ n\'a pas de limite en 0. ' +
-          'En effet, $g(0) = 0$ alors que $g(y) = 2$ tout autour de 0 (définition du point 5).',
+          'En effet, $g(0) = 0$ alors que $g(y) = 2$ tout autour de 0 (définition du point [[#definition-formelle]]).',
       },
       {
         kind: 'entrainement',
@@ -347,7 +347,7 @@ export const sectionsCalculer: ChapterSection[] = [
         kind: 'para',
         text:
           'Pour beaucoup de fonctions simples, la limite en un réel $a$ du domaine vaut aussi $f(a)$. ' +
-          'Mais ce n\'est pas toujours vrai : pense au saut du point 3. ' +
+          'Mais ce n\'est pas toujours vrai : pense au saut du point [[#limite-reel]]. ' +
           'Cette question s\'appelle la **continuité**. Tu l\'étudieras dans [[5e-6h/continuite|le chapitre sur la continuité]].',
       },
       {
@@ -616,7 +616,7 @@ export const sectionsCalculer: ChapterSection[] = [
               'Pose $g(x) = \\dfrac{x-3}{x-1}$. Elle est définie en 2, et $g(2) = -1$. ' +
               'Sur $\\operatorname{dom} f$, $f$ et $g$ donnent les mêmes images : elles **coïncident**. ' +
               'Mais elles ne sont pas égales, car leurs domaines sont différents. ' +
-              'C\'est la « simplification qui ment » du point 2.',
+              'C\'est la « simplification qui ment » du point [[#composer-decomposer]].',
           },
         ],
         result: {
@@ -998,7 +998,7 @@ export const sectionsCalculer: ChapterSection[] = [
         label: 'Seulement en +∞ ou en −∞',
         text:
           'Cette règle ne vaut qu\'à l\'infini. En un réel $a$, les autres termes ne sont plus des miettes. ' +
-          'Là, on applique les trois cas du point 8.',
+          'Là, on applique les trois cas du point [[#rationnelles-reel]].',
       },
       {
         kind: 'exemple',
@@ -1407,7 +1407,7 @@ export const sectionsCalculer: ChapterSection[] = [
           'Les fonctions sin et cos ont pour période $2\\pi$. Leurs valeurs repassent sans fin par tous les nombres entre $-1$ et $1$. ' +
           'Quand $x$ grandit, $\\sin x$ ne se rapproche d\'aucun nombre : elle oscille. ' +
           'Deux suites le montrent. En $x = k\\pi$, $\\sin x = 0$. En $x = \\dfrac{\\pi}{2}+2k\\pi$, $\\sin x = 1$. ' +
-          'Deux suites qui partent vers $+\\infty$ donnent deux résultats différents (point 3). ' +
+          'Deux suites qui partent vers $+\\infty$ donnent deux résultats différents (point [[#limite-reel]]). ' +
           'Donc $\\lim\\limits_{x \\to +\\infty} \\sin x$ n\'existe pas. Même chose en $-\\infty$, et même chose pour $\\cos x$.',
       },
       { kind: 'subheading', text: 'La tangente et ses asymptotes' },
@@ -1583,7 +1583,7 @@ export const sectionsCalculer: ChapterSection[] = [
           {
             kind: 'para',
             text:
-              '**Étape 3 — le théorème du sandwich** (point 6). Quand $x \\to 0^+$, $\\cos x \\to \\cos 0 = 1$. ' +
+              '**Étape 3 — le théorème du sandwich** (point [[#sandwich-comparaison]]). Quand $x \\to 0^+$, $\\cos x \\to \\cos 0 = 1$. ' +
               'La constante 1 tend aussi vers 1. ' +
               'Le quotient $\\dfrac{\\sin x}{x}$ est coincé entre deux fonctions qui tendent vers 1. ' +
               'Donc $\\lim\\limits_{x \\to 0^+} \\dfrac{\\sin x}{x} = 1$.',
@@ -1621,7 +1621,7 @@ export const sectionsCalculer: ChapterSection[] = [
             tag: 'multiplier et diviser par 2',
             text:
               '$\\dfrac{\\sin 2x}{x} = 2 \\cdot \\dfrac{\\sin 2x}{2x}$. Pose $u = 2x$ : $u \\to 0$, donc $\\dfrac{\\sin u}{u} \\to 1$ ' +
-              '(limite d\'une composée, point 7). La limite vaut $2 \\cdot 1 = 2$.',
+              '(limite d\'une composée, point [[#regles-calcul]]). La limite vaut $2 \\cdot 1 = 2$.',
           },
           {
             tag: 'même idée avec 3x',
@@ -1670,7 +1670,7 @@ export const sectionsCalculer: ChapterSection[] = [
           },
           { tag: 'limite d\'une composée', text: 'Pose $u = \\dfrac{1}{x}$ : $u \\to 0$, et $\\cos u \\to \\cos 0 = 1$.' },
           {
-            tag: 'théorème de comparaison (point 6)',
+            tag: 'théorème de comparaison (point [[#sandwich-comparaison]])',
             text: 'Comme $\\sin x \\leq 1$, on a $x+\\sin x \\leq x+1$. Or $x+1 \\to -\\infty$ : donc $x+\\sin x \\to -\\infty$.',
           },
         ],

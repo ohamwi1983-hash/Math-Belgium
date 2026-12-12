@@ -754,7 +754,7 @@ export const suites: ChapterContent = {
             'À partir de quel rang $1{,}08^{n-1}$ dépasse-t-il 2 ? Aucune puissance entière de ' +
             '1,08 ne vaut exactement 2. Réduire à la même base est donc impossible. Procède ' +
             'alors par **balayage numérique** : calcule les termes un à un jusqu\'à ce que la ' +
-            'condition devienne vraie. C\'est la méthode du point 5 : $1{,}08^9 \\approx 1{,}999$, ' +
+            'condition devienne vraie. C\'est la méthode du point [[#comparaison-suites]] : $1{,}08^9 \\approx 1{,}999$, ' +
             '$1{,}08^{10} \\approx 2{,}159$, donc $n - 1 = 10$ et $n = 11$.',
         },
         {
@@ -763,7 +763,7 @@ export const suites: ChapterContent = {
           text:
             'Quand $-1 < q < 1$, la formule de la somme reste valable pour n\'importe quel $n$ ' +
             'fini. Mais elle prend aussi un sens quand $n$ devient très grand. C\'est le point ' +
-            'de départ de la **somme infinie**, que tu verras juste après, au point 3, sur ' +
+            'de départ de la **somme infinie**, que tu verras juste après, au point [[#convergence]], sur ' +
             'la convergence.',
         },
         {
@@ -1711,7 +1711,7 @@ export const suites: ChapterContent = {
           kind: 'intuition',
           label: 'Le même mot, pour une suite différente',
           text:
-            'Tu as déjà vu le mot **converger** au point 3 : se rapprocher sans fin d\'une ' +
+            'Tu as déjà vu le mot **converger** au point [[#convergence]] : se rapprocher sans fin d\'une ' +
             'valeur. Le **régime permanent**, c\'est exactement cette valeur limite. Mais ici, ' +
             'la suite ne dépend plus de n directement : elle dépend de son propre terme ' +
             'précédent. L\'idée reste la même. À force de répéter la même opération, les ' +
@@ -1864,7 +1864,7 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (point 3), donc $v_n \\to 0$ et ' +
+                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (point [[#convergence]]), donc $v_n \\to 0$ et ' +
                 '$u_n \\to L$ : la convergence est **démontrée**. Si $|a| > 1$ (et $u_1 \\neq L$), ' +
                 '$|v_n|$ grandit sans borne : la suite diverge. Si $a = -1$, l\'écart change de ' +
                 'signe à chaque étape sans rétrécir. La suite oscille alors entre $u_1$ et $2L - u_1$.',

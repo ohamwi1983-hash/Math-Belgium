@@ -49,7 +49,7 @@ export const lexiqueEquationsInequationsTrigonometriques: MotDuCours[] = [
     mot: 'corde',
     formes: ['cordes'],
     definition: "Un segment qui relie deux points d'un cercle.",
-    exemple: 'Les cordes [AB] et [CP] du point 1 ont la même longueur.',
+    exemple: 'Les cordes [AB] et [CP] du point [[#formules-addition]] ont la même longueur.',
     etape: 'formules-addition',
   },
   {

@@ -264,7 +264,7 @@ export const sectionsDefinir: ChapterSection[] = [
       {
         kind: 'exemple',
         badge: 'quand aucun δ ne marche : le saut',
-        formula: R`On reprend la fonction du saut du point 3 : $f(x) = x + 3$ si $x \le 2$, et $f(x) = x - 3$ si $x > 2$. Pourquoi n'a-t-elle pas de limite en $2$ ?`,
+        formula: R`On reprend la fonction du saut du point [[#limite-reel]] : $f(x) = x + 3$ si $x \le 2$, et $f(x) = x - 3$ si $x > 2$. Pourquoi n'a-t-elle pas de limite en $2$ ?`,
         steps: [
           {
             tag: 'une marge de 1',
@@ -580,7 +580,7 @@ export const sectionsDefinir: ChapterSection[] = [
       { kind: 'subheading', text: 'Pour aller plus loin (facultatif)' },
       {
         kind: 'para',
-        text: R`Cette partie est facultative. Elle démontre deux règles de calcul du point 7, puis compare deux définitions de la limite.`,
+        text: R`Cette partie est facultative. Elle démontre deux règles de calcul du point [[#regles-calcul]], puis compare deux définitions de la limite.`,
       },
       {
         kind: 'exempleLibre',
@@ -843,7 +843,7 @@ export const sectionsDefinir: ChapterSection[] = [
         ],
         result: {
           tag: 'conclusion',
-          text: R`Par le théorème du sandwich, $\lim\limits_{x \to +\infty} \frac{\sin x}{x} = 0$. Attention : en $0$, cette limite vaut $1$ (point 11).`,
+          text: R`Par le théorème du sandwich, $\lim\limits_{x \to +\infty} \frac{\sin x}{x} = 0$. Attention : en $0$, cette limite vaut $1$ (point [[#limites-trigonometriques]]).`,
         },
         illustration: {
           kind: 'curvePlot',

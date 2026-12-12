@@ -585,7 +585,7 @@ export const sectionsPoint: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`Ce critère de continuité dit la même chose que la définition du point 1. C'est la définition de la limite, avec $b = f(a)$. Le réel $a$ adhère bien au domaine, puisqu'il en fait partie. Rappel : la valeur absolue $|x - a|$ est la distance entre $x$ et $a$.`,
+        text: R`Ce critère de continuité dit la même chose que la définition du point [[#continuite-reel]]. C'est la définition de la limite, avec $b = f(a)$. Le réel $a$ adhère bien au domaine, puisqu'il en fait partie. Rappel : la valeur absolue $|x - a|$ est la distance entre $x$ et $a$.`,
       },
       {
         kind: 'illustrationGroup',

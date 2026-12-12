@@ -9,7 +9,7 @@ import type { CibleResolue } from './lienChapitre'
  */
 export interface PrerequisResolu {
   entree: UtiliseEntree
-  cible: CibleResolue & { section: ChapterSection; numero: number }
+  cible: CibleResolue & { section: ChapterSection; point: string }
 }
 
 /** Entrées `utilise` résolues (celles dont la cible est inconnue sont ignorées : le build les refuse). */
@@ -17,7 +17,7 @@ export function resoudreUtilise(entrees: UtiliseEntree[] | undefined): Prerequis
   const res: PrerequisResolu[] = []
   for (const entree of entrees ?? []) {
     const cible = resoudreReference(entree.cible)
-    if (cible?.section && cible.numero) res.push({ entree, cible: cible as PrerequisResolu['cible'] })
+    if (cible?.section && cible.point) res.push({ entree, cible: cible as PrerequisResolu['cible'] })
   }
   return res
 }

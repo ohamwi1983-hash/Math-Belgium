@@ -69,11 +69,11 @@ export const deriveesEtApplications: ChapterContent = {
       },
       {
         kind: 'para',
-        text: R`Cette idée est née au 17e siècle, chez l'Anglais Newton et l'Allemand Leibniz. En 1797, Lagrange lui donne le nom de « dérivée » et la notation $f'(x)$. Tu liras leur histoire au point 3.`,
+        text: R`Cette idée est née au 17e siècle, chez l'Anglais Newton et l'Allemand Leibniz. En 1797, Lagrange lui donne le nom de « dérivée » et la notation $f'(x)$. Tu liras leur histoire au point [[#fonction-derivee-usuelles]].`,
       },
       {
         kind: 'para',
-        text: R`Avec la dérivée, tu trouveras le profil de ce toboggan au point 11. Elle sert aussi en physique (des vitesses), en économie (des coûts) et en technique (raccorder des courbes sans coin).`,
+        text: R`Avec la dérivée, tu trouveras le profil de ce toboggan au point [[#etude-complete-derivees]]. Elle sert aussi en physique (des vitesses), en économie (des coûts) et en technique (raccorder des courbes sans coin).`,
       },
     ],
   },

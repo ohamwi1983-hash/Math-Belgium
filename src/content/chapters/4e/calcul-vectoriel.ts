@@ -43,8 +43,8 @@ export const calculVectoriel: ChapterContent = {
           'En 3e, tu as déplacé des figures par une **translation**. Chaque point glisse de la même ' +
             'façon : même direction, même sens, même longueur. Ce glissement commun, c\'est exactement un ' +
             'vecteur.',
-          'On commence par tout faire **sans repère**, avec des flèches et une règle (points 1 à 7). ' +
-            'Les composantes d\'un vecteur dans un repère arrivent ensuite, au point 8.',
+          'On commence par tout faire **sans repère**, avec des flèches et une règle (points [[#definition..#decompositionGeometrique]]). ' +
+            'Les composantes d\'un vecteur dans un repère arrivent ensuite, au point [[#composantes]].',
         ],
       },
     ],
@@ -461,9 +461,9 @@ export const calculVectoriel: ChapterContent = {
           label: 'Méthode',
           items: [
             'Méthode du triangle — les vecteurs se suivent : l\'origine de $\\vec{v}$ est l\'extrémité de ' +
-              '$\\vec{u}$. C\'est la relation de Chasles (point 6).',
+              '$\\vec{u}$. C\'est la relation de Chasles (point [[#chasles]]).',
             'Méthode du parallélogramme — les vecteurs ont la même origine. On l\'utilise en physique ' +
-              '(point 17). La somme est la diagonale du parallélogramme construit sur $\\vec{u}$ et ' +
+              '(point [[#applications]]). La somme est la diagonale du parallélogramme construit sur $\\vec{u}$ et ' +
               '$\\vec{v}$.',
           ],
         },
@@ -509,7 +509,7 @@ export const calculVectoriel: ChapterContent = {
             'Fais glisser les extrémités de u et v, puis choisis l\'opération et la méthode. Bout à bout, ' +
             'la somme va du point de départ au point d\'arrivée. Avec une même origine, c\'est la ' +
             'diagonale du parallélogramme. Pour u − v, on ajoute l\'opposé −v. Le calcul se fait ' +
-            'composante par composante (point 9). Et v + u donne toujours le même vecteur que u + v.',
+            'composante par composante (point [[#additionReperes]]). Et v + u donne toujours le même vecteur que u + v.',
         },
         {
           kind: 'application',
@@ -919,8 +919,8 @@ export const calculVectoriel: ChapterContent = {
             'Choisis deux directions (les vecteurs v et w) et un vecteur u, puis déplace leurs ' +
             'extrémités. Par l\'extrémité de u, les parallèles aux deux directions construisent le ' +
             'parallélogramme : u = a·v + b·w. Les composantes confirment le résultat en résolvant un ' +
-            'système (point 10). Si v et w sont colinéaires, la décomposition est impossible. Au départ, ' +
-            'le réglage est celui de l\'exemple du point 10 : u(5 ; 1) = 3·v + 2·w.',
+            'système (point [[#multiplicationReperes]]). Si v et w sont colinéaires, la décomposition est impossible. Au départ, ' +
+            'le réglage est celui de l\'exemple du point [[#multiplicationReperes]] : u(5 ; 1) = 3·v + 2·w.',
         },
         {
           kind: 'historique',
@@ -1199,7 +1199,7 @@ export const calculVectoriel: ChapterContent = {
           badge: 'décomposer un vecteur en repère',
           formula:
             'Décompose $\\vec{u}\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ selon $\\vec{v}\\begin{pmatrix} ' +
-            '1 \\\\ 1 \\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$ (point 7, ' +
+            '1 \\\\ 1 \\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$ (point [[#decompositionGeometrique]], ' +
             'mais par le calcul).',
           steps: [
             { tag: 'chercher a et b', text: '$\\vec{u} = a\\vec{v} + b\\vec{w}$ donne $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} a + b \\\\ a - b \\end{pmatrix}$' },
@@ -1316,7 +1316,7 @@ export const calculVectoriel: ChapterContent = {
               kind: 'para',
               text:
                 'Prends $\\vec{u}\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et un réel k. Le vecteur $k \\cdot ' +
-                '\\vec{u}$ a pour composantes $\\begin{pmatrix} kx \\\\ ky \\end{pmatrix}$ (point 10). Sa ' +
+                '\\vec{u}$ a pour composantes $\\begin{pmatrix} kx \\\\ ky \\end{pmatrix}$ (point [[#multiplicationReperes]]). Sa ' +
                 'norme vaut donc $\\sqrt{(kx)^2 + (ky)^2} = \\sqrt{k^2x^2 + k^2y^2} = \\sqrt{k^2(x^2 + ' +
                 'y^2)}$.',
             },
@@ -1592,7 +1592,7 @@ export const calculVectoriel: ChapterContent = {
           badge: 'quatrième sommet d\'un parallélogramme',
           formula: 'A(1 ; 1), B(5 ; 2), C(6 ; 5). Trouve D pour que ABCD soit un parallélogramme.',
           steps: [
-            { tag: 'traduire', text: 'ABCD parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point 1)' },
+            { tag: 'traduire', text: 'ABCD parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point [[#definition]])' },
             { tag: 'composantes', text: '$\\vec{AB}\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$ et $\\vec{DC}\\begin{pmatrix} 6-x_D \\\\ 5-y_D \\end{pmatrix}$' },
             { tag: 'égaler', text: '$6 - x_D = 4$ et $5 - y_D = 1$, donc $x_D = 2$ et $y_D = 4$' },
           ],
@@ -1605,7 +1605,7 @@ export const calculVectoriel: ChapterContent = {
             {
               kind: 'para',
               text:
-                'ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point 1). En composantes : $x_B - x_A ' +
+                'ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$ (point [[#definition]]). En composantes : $x_B - x_A ' +
                 '= x_C - x_D$ et $y_B - y_A = y_C - y_D$.',
             },
             {
@@ -1701,7 +1701,7 @@ export const calculVectoriel: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Une fois les vecteurs décrits par leurs composantes, tu peux tester la colinéarité (point 3) ' +
+            'Une fois les vecteurs décrits par leurs composantes, tu peux tester la colinéarité (point [[#multiplicationGeometrique]]) ' +
             'par un simple calcul. Ce test s\'appelle le **critère de colinéarité**. Pas besoin de dessin ' +
             '!',
         },
@@ -1780,7 +1780,7 @@ export const calculVectoriel: ChapterContent = {
           label: "Ne pas confondre avec l'orthogonalité",
           text:
             '$x_u \\cdot y_v - y_u \\cdot x_v = 0$ teste la **colinéarité**. $x_u x_v + y_u y_v = 0$ ' +
-            'teste l\'**orthogonalité** (point 14). Ces deux formules se ressemblent, mais attention : ' +
+            'teste l\'**orthogonalité** (point [[#orthogonalite]]). Ces deux formules se ressemblent, mais attention : ' +
             'elles testent deux relations très différentes !',
         },
         {
@@ -1828,7 +1828,7 @@ export const calculVectoriel: ChapterContent = {
           text:
             'La colinéarité sert aussi à **démontrer** une propriété sur une figure, sans aucun repère. ' +
             'On choisit une **base** : deux vecteurs non colinéaires de la figure, qui servent à écrire ' +
-            'tous les autres (point 7). On exprime chaque vecteur dans cette base, puis on compare les ' +
+            'tous les autres (point [[#decompositionGeometrique]]). On exprime chaque vecteur dans cette base, puis on compare les ' +
             'coefficients.',
         },
         {
@@ -2077,7 +2077,7 @@ export const calculVectoriel: ChapterContent = {
             { tag: 'AB et AC', text: '$\\vec{AB}\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ et $\\vec{AC}\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$' },
             { tag: 'produit scalaire', text: '$3 \\times (-1) + 1 \\times 3 = -3 + 3 = 0$' },
           ],
-          result: { tag: 'résultat', text: 'produit scalaire nul → ABC est rectangle en A (et même isocèle, voir le point 11)' },
+          result: { tag: 'résultat', text: 'produit scalaire nul → ABC est rectangle en A (et même isocèle, voir le point [[#norme]])' },
         },
         {
           kind: 'exemple',
@@ -2137,7 +2137,7 @@ export const calculVectoriel: ChapterContent = {
           label: "Nature d'un quadrilatère ABCD",
           items: [
             'Parallélogramme ? — ABCD est un parallélogramme ⟺ $\\vec{AB} = \\vec{DC}$. Attention au sens ' +
-              'de parcours : de A vers B, de D vers C (point 1).',
+              'de parcours : de A vers B, de D vers C (point [[#definition]]).',
             'Losange ? — un parallélogramme est un losange ⟺ deux côtés **voisins** (qui se suivent) ont ' +
               'la même longueur : $\\|\\vec{AB}\\| = \\|\\vec{BC}\\|$.',
             'Rectangle ? — un parallélogramme est un rectangle ⟺ il a un angle droit : ' +
@@ -2313,7 +2313,7 @@ export const calculVectoriel: ChapterContent = {
           text:
             'Un **vecteur directeur** d\'une droite d, c\'est un vecteur défini par deux points distincts ' +
             '(différents) de d, n\'importe lesquels ! Deux points de la même droite donnent toujours des ' +
-            'vecteurs colinéaires (point 13). Une droite a donc une infinité de vecteurs directeurs. Mais ' +
+            'vecteurs colinéaires (point [[#colinearite]]). Une droite a donc une infinité de vecteurs directeurs. Mais ' +
             'ils sont tous colinéaires entre eux.',
         },
         {

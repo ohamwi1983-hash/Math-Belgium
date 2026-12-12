@@ -45,7 +45,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           'l\'**inéquation** (la même chose avec <, >, ≤ ou ≥ à la place de =). Le plus ' +
           'souvent, c\'est la même chose. Mais pas toujours : une racine peut aussi annuler ' +
           'un dénominateur. Elle devient alors une **racine étrangère**, qu\'il faut rejeter. ' +
-          'Tu verras ça au point 5, « L\'inconnue au dénominateur ».',
+          'Tu verras ça au point [[#inconnue-denominateur]], « L\'inconnue au dénominateur ».',
         ],
       },
     ],
@@ -1014,7 +1014,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
               kind: 'para',
               text:
                 'On suppose d\'abord $\\Delta > 0$, avec deux racines $x_1 < x_2$. On a ' +
-                'démontré au point 1 que $ax^2+bx+c = a(x-x_1)(x-x_2)$. Le signe du trinôme ' +
+                'démontré au point [[#resoudre]] que $ax^2+bx+c = a(x-x_1)(x-x_2)$. Le signe du trinôme ' +
                 'est donc celui d\'un produit de trois facteurs : $a$, $x-x_1$ et $x-x_2$.',
             },
             {
@@ -1594,7 +1594,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'En mode Produit, règle les racines de 2 ou 3 facteurs : la grille se construit ' +
             'ligne par ligne. Le réglage par défaut reprend l\'exemple (x − 1)·x·(x − 3). En ' +
             'mode Quotient, passe un facteur au dénominateur : sa valeur devient ‖, jamais ' +
-            'une solution, même avec ≤ ou ≥ (point 6).',
+            'une solution, même avec ≤ ou ≥ (point [[#inequations-rationnelles]]).',
         },
         {
           kind: 'application',
@@ -1958,7 +1958,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           kind: 'para',
           text:
             'Une **inéquation rationnelle** est une inéquation avec x au dénominateur. Elle ' +
-            'se traite comme un produit de facteurs (point 3), avec une différence : le ' +
+            'se traite comme un produit de facteurs (point [[#signe-produit]]), avec une différence : le ' +
             'dénominateur peut s\'annuler. Le **quotient** (le résultat de la division) ' +
             'n\'existe alors pas : il est **non défini**. Cette valeur a sa propre marque ' +
             'dans le tableau : ∄. Elle passe avant tout le reste.',

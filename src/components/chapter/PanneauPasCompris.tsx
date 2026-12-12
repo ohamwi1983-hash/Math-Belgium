@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { pointDe } from '../../lib/ordrePoints'
 import { createPortal } from 'react-dom'
 import type { ChapterContent, ChapterSection, MotDuCours } from '../../content/types'
 import { ModeLiensChapitre, RichText } from '../Math'
@@ -216,7 +217,7 @@ export default function PanneauPasCompris({
   }
 
   const enAide = vue === 'mot' || vue === 'passage' || vue === 'avant' || vue === 'sais-pas'
-  const kicker = `Point ${section.number} · ${titreCourt(section)}`
+  const kicker = section.number > 0 ? `Point ${section.number} · ${titreCourt(section)}` : `Point masqué · ${titreCourt(section)}`
 
   return (
     <>
@@ -257,7 +258,7 @@ export default function PanneauPasCompris({
                       <span aria-hidden="true">‹</span> Retour
                     </button>
                   ) : (
-                    <p className="pc-kicker">{vue === 'garde' ? `Point ${section.number}` : kicker}</p>
+                    <p className="pc-kicker">{vue === 'garde' ? (section.number > 0 ? `Point ${section.number}` : 'Point masqué') : kicker}</p>
                   )}
                   <div className="pc-entete-boutons">
                     {voix && vue !== 'mieux' && (
@@ -334,21 +335,21 @@ export default function PanneauPasCompris({
                             {avantChapitre.map((s) => (
                               <CarteAvant
                                 key={s.id}
-                                ou={`Ce chapitre · point ${s.number}`}
+                                ou={`Ce chapitre · ${pointDe(s)}`}
                                 nom={titreCourt(s)}
                                 rappel={s.essentiel ?? []}
                                 href={`/${chapter.levelSlug}/${chapter.slug}#${s.id}`}
-                                numero={s.number}
+                                point={pointDe(s)}
                               />
                             ))}
                             {autresChapitres.map((p) => (
                               <CarteAvant
                                 key={p.entree.cible}
-                                ou={`«\u00a0${p.cible.chapitre.title}\u00a0» · point\u00a0${p.cible.numero}`}
+                                ou={`«\u00a0${p.cible.chapitre.title}\u00a0» · ${p.cible.point.replace(' ', '\u00a0')}`}
                                 nom={p.cible.titreEtape ?? ''}
                                 rappel={phrasesRappel(p)}
                                 href={p.cible.href}
-                                numero={p.cible.numero}
+                                point={p.cible.point}
                               />
                             ))}
                           </ul>
@@ -380,7 +381,7 @@ export default function PanneauPasCompris({
                         👍
                       </p>
                       <h2 id={titreId} ref={titre} tabIndex={-1} className="pc-titre pc-centre">
-                        Super&nbsp;! Le point {section.number} est compris.
+                        Super&nbsp;! Le {pointDe(section)} est compris.
                       </h2>
                       <p className="pc-texte pc-centre">{generateur ? 'Pour en être sûr, fais un exercice maintenant.' : 'Tu peux passer à la suite du cours.'}</p>
                       {generateur && (
@@ -556,7 +557,7 @@ function AideMots({ titreId, titre, mots, section }: { titreId: string; titre: R
 }
 
 /** Carte « Ce chapitre · point n » / « « Chapitre » · point n » : titre court, rappel, « Revoir le point n ↗ ». */
-function CarteAvant({ ou, nom, rappel, href, numero }: { ou: string; nom: string; rappel: string[]; href: string; numero: number }) {
+function CarteAvant({ ou, nom, rappel, href, point }: { ou: string; nom: string; rappel: string[]; href: string; /** « point 3 » / « point « titre » » (masqué). */ point: string }) {
   return (
     <li className="pc-avant-carte">
       <p className="pc-avant-ou">{ou}</p>
@@ -567,7 +568,7 @@ function CarteAvant({ ou, nom, rappel, href, numero }: { ou: string; nom: string
         </p>
       ))}
       <a className="pc-avant-revoir" href={href} target="_blank" rel="noopener">
-        Revoir le point {numero} <span aria-hidden="true">↗</span>
+        Revoir le {point} <span aria-hidden="true">↗</span>
         <span className="sr-only"> (nouvel onglet)</span>
       </a>
     </li>
@@ -783,7 +784,7 @@ function AidePassage({
           <h3 className="pc-sous-titre">Ce passage suppose que tu connais…</h3>
           <ul className="pc-avant">
             {prerequis.map((p) => (
-              <CarteAvant key={p.href} ou={p.ou} nom={p.nom} rappel={p.rappel} href={p.href} numero={p.numero} />
+              <CarteAvant key={p.href} ou={p.ou} nom={p.nom} rappel={p.rappel} href={p.href} point={p.point} />
             ))}
           </ul>
         </>
@@ -929,7 +930,7 @@ function CalqueDesignation({ section, passages, marques, finir }: { section: Cha
           <>
             <p className="pc-designation-titre">Touche le passage dans la page</p>
             <p className="pc-designation-sous">
-              Les passages du point {section.number} sont entourés{dejaMarques.size > 0 ? ' ; en rose : déjà marqués « pas encore compris »' : ''}.
+              Les passages du {pointDe(section)} sont entourés{dejaMarques.size > 0 ? ' ; en rose : déjà marqués « pas encore compris »' : ''}.
             </p>
           </>
         )}
@@ -1150,7 +1151,7 @@ function Garde({
         <p className="pc-garde-titre">Ce qui se passe</p>
         <ul>
           <li>
-            Le point {section.number} est marqué <b>« pas encore compris »</b>
+            Le {pointDe(section)} est marqué <b>« pas encore compris »</b>
             {marques.length === 1 ? (
               <>
                 {' '}
@@ -1227,7 +1228,7 @@ function Garde({
           )}
           {mode === 'jamais' && (
             <p className="pc-prevenir-texte">
-              Il saura qu’un élève de ta classe n’a pas compris le point {section.number}
+              Il saura qu’un élève de ta classe n’a pas compris le {pointDe(section)}
               {marques.length === 1 ? ', et quel passage' : marques.length > 1 ? `, et quels passages (${marques.length})` : ''}. <b>{avecQuestion ? 'Sans ton nom.' : 'Sans ton nom, sans ta question.'}</b>
             </p>
           )}

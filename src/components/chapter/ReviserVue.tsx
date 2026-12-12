@@ -1,4 +1,5 @@
 import { Suspense, useMemo, useRef, useState } from 'react'
+import { pointDe } from '../../lib/ordrePoints'
 import type { ChapterContent } from '../../content/types'
 import { RichText } from '../Math'
 import { titreCourt, useEtatCartes } from '../../lib/parcoursChapitre'
@@ -14,7 +15,8 @@ interface Carte {
   cle: string
   /** Id de la section (point) de la carte. */
   section: string
-  numero: number
+  /** « 3 », ou « « titre » » pour un point masqué (« Mon ordre des points » : numéro affiché). */
+  numero: string
   etape: string
   question: string
   reponse: string
@@ -30,7 +32,7 @@ export function ReviserVue({ chapter, aller, etat }: { chapter: ChapterContent; 
   const cartes = useMemo<Carte[]>(
     () =>
       chapter.sections.flatMap((s) =>
-        (s.cartes ?? []).map((c, i) => ({ cle: `${s.id}:${i}`, section: s.id, numero: s.number, etape: titreCourt(s), question: c.question, reponse: c.reponse })),
+        (s.cartes ?? []).map((c, i) => ({ cle: `${s.id}:${i}`, section: s.id, numero: pointDe(s).slice('point '.length), etape: titreCourt(s), question: c.question, reponse: c.reponse })),
       ),
     [chapter],
   )
@@ -65,8 +67,8 @@ export function ReviserVue({ chapter, aller, etat }: { chapter: ChapterContent; 
           <ol>
             {fiche.map((s) => (
               <li key={s.id}>
-                <LienVue cible={s.id} aller={aller} className="fiche-num" aria-label={`Revoir le point ${s.number} : ${titreCourt(s)}`}>
-                  {s.number}
+                <LienVue cible={s.id} aller={aller} className="fiche-num" aria-label={`Revoir le ${pointDe(s)}${s.number > 0 ? ` : ${titreCourt(s)}` : ''}`}>
+                  {s.number || '–'}
                 </LienVue>
                 <div>
                   <p className="fiche-titre">{titreCourt(s)}</p>
@@ -96,7 +98,7 @@ export function ReviserVue({ chapter, aller, etat }: { chapter: ChapterContent; 
 }
 
 /** « point 2 », « points 1 et 3 », « points 1, 2 et 4 ». */
-function textePoints(numeros: number[]): string {
+function textePoints(numeros: string[]): string {
   if (numeros.length === 1) return `le point ${numeros[0]}`
   return `les points ${numeros.slice(0, -1).join(', ')} et ${numeros[numeros.length - 1]}`
 }

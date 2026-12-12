@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { pointDe } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import type { ChapterContent, ChapterSection } from '../../content/types'
 import { phrasesRappel, resoudreUtilise } from '../../lib/prerequisChapitre'
@@ -66,17 +67,17 @@ export function CeChapitreUtilise({ chapter }: { chapter: ChapterContent }) {
               {chapitre.levelSlug !== chapter.levelSlug && <span className="utilise-annee"> ({chapitre.level})</span>}
             </p>
             <ul>
-              {[...lignes.values()].sort((a, b) => a.cible.numero - b.cible.numero).map((l) => (
+              {[...lignes.values()].sort((a, b) => (a.cible.numero ?? Infinity) - (b.cible.numero ?? Infinity)).map((l) => (
                 <li key={l.cible.href}>
                   <Link to={l.cible.href} className="utilise-lien">
-                    <span className="utilise-num">{`Point\u00a0${l.cible.numero}`}</span>
+                    <span className="utilise-num">{`P${l.cible.point.slice(1).replace(' ', '\u00a0')}`}</span>
                     <span className="utilise-nom">{l.cible.titreEtape}</span>
                   </Link>
                   <span className="utilise-detail">
                     {l.indispensable ? <strong className="utilise-indispensable">indispensable</strong> : 'utile'}
                     {' · '}
                     {l.pour.length > 1 ? 'pour les points ' : 'pour le point '}
-                    {l.pour.map((s) => s.number).join(', ')}
+                    {l.pour.map((s) => pointDe(s).slice('point '.length)).join(', ')}
                   </span>
                 </li>
               ))}
@@ -116,7 +117,7 @@ function LigneRappel({ p }: { p: PrerequisResolu }) {
         <span className="utilise-ligne-texte">
           <span className="utilise-nom">{p.cible.titreEtape}</span>
           <span className="utilise-ou">
-            {`«\u00a0${p.cible.chapitre.title}\u00a0», point\u00a0${p.cible.numero}`}
+            {`«\u00a0${p.cible.chapitre.title}\u00a0», ${p.cible.point.replace(' ', '\u00a0')}`}
           </span>
         </span>
         <span className="utilise-action" aria-hidden="true">

@@ -113,7 +113,7 @@ export const probabilites: ChapterContent = {
             'passionné, pose deux questions à **Blaise Pascal**. Première question : il gagne en ' +
             'pariant sur « au moins un 6 en 4 lancers d\'un dé ». Il croit que « au moins un double ' +
             'six en 24 lancers de deux dés » revient au même. Pourquoi perd-il à ce pari-là (réponse ' +
-            'au point 4) ? Deuxième question : comment partager de façon juste la mise d\'une partie ' +
+            'au point [[#probabilitesproblemes]]) ? Deuxième question : comment partager de façon juste la mise d\'une partie ' +
             'arrêtée avant la fin (le « problème des partis ») ? Pascal en discute par lettres avec ' +
             '**Pierre de Fermat**. Leurs lettres de 1654 sont vues aujourd\'hui comme la naissance ' +
             'de la théorie des probabilités, comme une vraie science mathématique. Leur idée ' +
@@ -187,7 +187,7 @@ export const probabilites: ChapterContent = {
           items: [
             'Plus on répète l\'expérience, plus la fréquence observée a de chances d\'être proche ' +
               'de la probabilité. C\'est la **loi des grands nombres**, démontrée par Jacob ' +
-              'Bernoulli (point 4). Mais la fréquence ne tombe jamais pile sur la probabilité : ' +
+              'Bernoulli (point [[#probabilitesproblemes]]). Mais la fréquence ne tombe jamais pile sur la probabilité : ' +
               'elle **fluctue** (elle change) d\'une série d\'essais à l\'autre.',
             'Cette fluctuation diminue lentement. L\'écart typique entre la fréquence et la ' +
               'probabilité est proportionnel à $\\frac{1}{\\sqrt{n}}$. Ici, $n$ est le nombre ' +
@@ -721,7 +721,7 @@ export const probabilites: ChapterContent = {
               'départ de l\'arbre jusqu\'au bout. Deux règles suffisent pour lire l\'arbre. La ' +
               'probabilité d\'un **chemin**, c\'est le produit des probabilités des branches ' +
               'traversées. La probabilité d\'un **événement**, c\'est la somme des probabilités ' +
-              'des chemins qui y mènent. C\'est la loi des probabilités totales (point 3).',
+              'des chemins qui y mènent. C\'est la loi des probabilités totales (point [[#independancebayes]]).',
           ],
         },
         {
@@ -758,7 +758,7 @@ export const probabilites: ChapterContent = {
               text:
                 'Sur un arbre à deux étages, la 1re branche d\'un chemin porte $P(A)$. La 2e branche ' +
                 'part du nœud $A$. Elle porte la probabilité de $B$ **sachant** que $A$ est déjà ' +
-                'réalisé : $P(B|A)$ (point 1). Par définition de la probabilité ' +
+                'réalisé : $P(B|A)$ (point [[#probabilitesensembles]]). Par définition de la probabilité ' +
                 'conditionnelle, $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$. On multiplie les deux ' +
                 'côtés de l\'égalité par $P(A)$ : $P(A \\cap B) = P(A) \\times P(B|A)$. La probabilité ' +
                 'du chemin est bien le produit de ses deux branches.',
@@ -1354,7 +1354,7 @@ export const probabilites: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — lire P(A|B) dans un tableau à double entrée',
           items: [
-            'Comme au point 1, $P(A|B)$ se lit directement dans un tableau à double entrée. ' +
+            'Comme au point [[#probabilitesensembles]], $P(A|B)$ se lit directement dans un tableau à double entrée. ' +
               'Regarde la **seule** ligne (ou colonne) de $B$. Divise l\'effectif de la case ' +
               '$A \\cap B$ par le **total** de cette ligne. Pas besoin de repasser par la formule ' +
               '$P(A \\cap B)/P(B)$. En effet, diviser le haut et le bas par le même effectif total ' +
@@ -1393,7 +1393,7 @@ export const probabilites: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — incompatibles ou indépendants',
           items: [
-            'Point 1 : $A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$. Ils sont ' +
+            'Point [[#probabilitesensembles]] : $A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$. Ils sont ' +
               '**indépendants** si $P(A \\cap B) = P(A) \\times P(B)$, soit $P(A|B) = P(A)$ quand ' +
               '$P(B) > 0$. Dans un tableau d\'effectifs, les deux se testent en quelques secondes.',
           ],
@@ -1587,7 +1587,7 @@ export const probabilites: ChapterContent = {
           items: [
             'On répète $n$ fois la **même** épreuve à deux issues : succès, de probabilité $p$, ou ' +
               'échec, de probabilité $1-p$. Les conditions sont remises à l\'identique à chaque ' +
-              'fois : ce sont des épreuves répétées. C\'est exactement l\'arbre du point 2. Mais ' +
+              'fois : ce sont des épreuves répétées. C\'est exactement l\'arbre du point [[#tiragesarbres]]. Mais ' +
               'ici, les **deux** probabilités $p$ et $1-p$ sont les **mêmes** à chaque étage. ' +
               'C\'est l\'indépendance : le résultat d\'un tir ne change jamais le suivant.',
             'On note $X$ le **nombre de succès** obtenus au cours des $n$ épreuves. $X$ peut ' +
@@ -1613,7 +1613,7 @@ export const probabilites: ChapterContent = {
             'l\'une des premières vraies démonstrations de la **loi des grands nombres**. Plus tu ' +
             'répètes une épreuve, plus la fréquence observée des succès se rapproche de la ' +
             'probabilité théorique $p$. C\'est exactement la stabilisation des fréquences que tu ' +
-            'as déjà vue au point 1. En son honneur, on appelle aujourd\'hui « épreuve de ' +
+            'as déjà vue au point [[#probabilitesensembles]]. En son honneur, on appelle aujourd\'hui « épreuve de ' +
             'Bernoulli » toute expérience à deux issues répétée dans les mêmes conditions.',
           image: {
             src: '/images/historique/bernoulli.jpg',
@@ -1665,7 +1665,7 @@ export const probabilites: ChapterContent = {
                 'Un chemin de l\'arbre est une suite de $n$ branches. $k$ d\'entre elles portent un ' +
                 'succès (probabilité $p$), les $n-k$ autres un échec (probabilité $1-p$). Les épreuves ' +
                 'sont indépendantes : chaque branche garde la même probabilité, quel que soit le chemin ' +
-                'déjà parcouru. Par la règle du produit (point 2), ce chemin a pour probabilité ' +
+                'déjà parcouru. Par la règle du produit (point [[#tiragesarbres]]), ce chemin a pour probabilité ' +
                 '$p^k(1-p)^{n-k}$. L\'**ordre** des succès et des échecs ne compte pas : l\'ordre des ' +
                 'facteurs ne change pas un produit.',
             },

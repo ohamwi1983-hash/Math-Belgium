@@ -723,7 +723,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             '$(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$',
             "Les nombres dérivés de $f$ en $a$ et de $f^{-1}$ en $f(a)$ sont donc inverses l'un de l'autre. " +
             "Ce sont les pentes des tangentes. Ce théorème explique les formules d'arcsin, arccos et arctan " +
-            "du point 4.",
+            "du point [[#derivees]].",
           ],
         },
         {
@@ -1036,10 +1036,10 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           label: 'Pourquoi il faut restreindre le domaine',
           text:
             "sin(0) = 0, mais sin(π) = 0 aussi, et sin(2π) = 0… Une infinité de $x$ donnent la même image. " +
-            "Donc sin n'est pas injective sur ℝ. Et tu l'as vu au point 1 : sans injectivité, pas de " +
+            "Donc sin n'est pas injective sur ℝ. Et tu l'as vu au point [[#reciproques]] : sans injectivité, pas de " +
             "réciproque possible. La solution : garder un seul « tour » de la fonction, le plus court " +
             "possible. Sur ce morceau, elle redevient injective (et même bijective, vers son image). C'est " +
-            "l'idée du point 1, appliquée à sin, cos et tan.",
+            "l'idée du point [[#reciproques]], appliquée à sin, cos et tan.",
         },
         {
           kind: 'illustration',
@@ -1117,7 +1117,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'historique',
           titre: 'Pourquoi « arcsin » et pas seulement « sin⁻¹ » ?',
           text:
-            "Tu as déjà vu, au point 1, que la notation $f^{-1}$ peut se confondre avec $1/f$. En 1813, " +
+            "Tu as déjà vu, au point [[#reciproques]], que la notation $f^{-1}$ peut se confondre avec $1/f$. En 1813, " +
             "l'astronome et mathématicien britannique **John Herschel** introduit la notation " +
             "$\\sin^{-1}(x)$. Elle désigne la réciproque de sin, sur le modèle de la notation générale " +
             "$f^{-1}$. Problème : $\\sin^{-1}(x)$ ressemble beaucoup à $1/\\sin(x)$. Or c'est une fonction " +
@@ -1136,7 +1136,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'para',
           text:
             "Le tableau se lit aussi sur les graphes. Chaque arcfonction est le reflet du graphe de sa " +
-            "restriction par rapport à la droite $y = x$. C'est le miroir du point 1. Le domaine et l'image " +
+            "restriction par rapport à la droite $y = x$. C'est le miroir du point [[#reciproques]]. Le domaine et l'image " +
             "de l'arcfonction sont ceux de la restriction, échangés :",
         },
         {
@@ -1176,7 +1176,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           caption:
             "Choisis sin, cos ou tan. Le point mobile sur la restriction bijective (en orange) a toujours " +
             "son symétrique sur l'arcfonction (en vert). Le miroir est la droite y = x : c'est celui du " +
-            "point 1, appliqué à sin, cos et tan.",
+            "point [[#reciproques]], appliqué à sin, cos et tan.",
         },
         { kind: 'subheading', text: "D'où vient le mot « arc » ?" },
         {
@@ -1467,7 +1467,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           text:
             "arccos ne donne **jamais** un angle négatif : $\\arccos\\left(-\\dfrac{1}{2}\\right) = " +
             "\\dfrac{2\\pi}{3}$, pas $-\\dfrac{\\pi}{3}$. Et chaque ligne du premier tableau vérifie " +
-            "$\\arcsin(x) + \\arccos(x) = \\dfrac{\\pi}{2}$ (point 3).",
+            "$\\arcsin(x) + \\arccos(x) = \\dfrac{\\pi}{2}$ (point [[#equations]]).",
           items: ['$\\arcsin(2)$ n\'existe pas : $2 \\notin [-1;1]$ (hors du domaine).'],
         },
         { kind: 'subheading', text: 'Composer une arcfonction et une fonction trigonométrique' },
@@ -1905,7 +1905,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Prends $u \\in [-1 ; 1]$ et $y = \\arccos(u)$. Par la caractérisation (point 2), $\\cos(y) = u$ " +
+                "Prends $u \\in [-1 ; 1]$ et $y = \\arccos(u)$. Par la caractérisation (point [[#cyclometriques]]), $\\cos(y) = u$ " +
                 "et $y \\in [0 ; \\pi]$.",
             },
             {
@@ -2035,7 +2035,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               '$[-\\pi/2 ; \\pi/2]$ pour arcsin, $[0 ; \\pi]$ pour arccos, $]-\\pi/2 ; \\pi/2[$ ' +
               "pour arctan. Sinon, l'équation n'a **aucune solution**.",
             "Si oui, applique la fonction trigonométrique : $\\arcsin(u) = \\alpha \\iff u = \\sin(\\alpha)$ " +
-            "(caractérisation, point 2).",
+            "(caractérisation, point [[#cyclometriques]]).",
             "Résous $u = \\sin(\\alpha)$. Aucune CE à vérifier en plus : $\\sin(\\alpha)$ est " +
               'forcément dans $[-1 ; 1]$.',
           ],
@@ -2083,7 +2083,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "$\\arccos\\left(\\dfrac{\\sqrt{3}}{2}\\right) = \\dfrac{\\pi}{6}$ : les deux côtés sont égaux, et " +
             "pourtant $\\dfrac{1}{2} \\neq \\dfrac{\\sqrt{3}}{2}$. L'injectivité ne sert que pour **la même** " +
             "arcfonction des deux côtés. Avec deux arcfonctions différentes, on applique une fonction " +
-            "trigonométrique aux deux côtés, puis les identités du point 2.",
+            "trigonométrique aux deux côtés, puis les identités du point [[#cyclometriques]].",
         },
         {
           kind: 'methode',
@@ -2279,8 +2279,8 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'para',
           text:
             "Les trois formules du tableau se démontrent toutes de la même façon, en trois temps. D'abord, " +
-            "appliquer le théorème de la dérivée d'une réciproque (point 1). Ensuite, faire disparaître la " +
-            "fonction trigonométrique en trop grâce à $\\cos^2 + \\sin^2 = 1$ (les identités du point 2). " +
+            "appliquer le théorème de la dérivée d'une réciproque (point [[#reciproques]]). Ensuite, faire disparaître la " +
+            "fonction trigonométrique en trop grâce à $\\cos^2 + \\sin^2 = 1$ (les identités du point [[#cyclometriques]]). " +
             "Enfin, **choisir le bon signe** en regardant dans quel intervalle se trouve l'arcfonction. " +
             "C'est ce troisième temps qui distingue arcsin de arccos, et qui produit le signe moins.",
         },
@@ -2292,7 +2292,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               kind: 'para',
               text:
                 "**Étape 1 — appliquer le théorème.** arcsin est la réciproque de la restriction " +
-                "$\\sin|_{[-\\pi/2;\\pi/2]}$, dont la dérivée est cos. On applique le théorème du point 1, avec $f " +
+                "$\\sin|_{[-\\pi/2;\\pi/2]}$, dont la dérivée est cos. On applique le théorème du point [[#reciproques]], avec $f " +
                 "= \\sin|_{[-\\pi/2;\\pi/2]}$ et donc $f' = \\cos$. Il donne, en tout $x$ où le dénominateur ne " +
                 "s'annule pas :",
             },
@@ -2368,7 +2368,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               kind: 'para',
               text:
                 "**Étape 1 — appliquer le théorème.** arccos est la réciproque de la restriction " +
-                "$\\cos|_{[0;\\pi]}$, dont la dérivée est $-\\sin$. Le théorème du point 1 donne donc :",
+                "$\\cos|_{[0;\\pi]}$, dont la dérivée est $-\\sin$. Le théorème du point [[#reciproques]] donne donc :",
             },
             {
               kind: 'para',
@@ -2448,7 +2448,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Le théorème du point 1 donne la même chose. Il s'applique à la restriction " +
+                "Le théorème du point [[#reciproques]] donne la même chose. Il s'applique à la restriction " +
                 "$\\tan|_{]-\\pi/2;\\pi/2[}$, dont arctan est la réciproque : $\\arctan'(x) = " +
                 "\\dfrac{1}{\\tan'(\\arctan(x))} = \\dfrac{1}{1+\\tan^2(\\arctan(x))}$.",
             },
@@ -2514,7 +2514,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           label: 'Attention à l\'ordre du raisonnement',
           text:
             "La formule $\\dfrac{1}{\\sqrt{1-x^2}}$ n'est pas définie en $x = \\pm 1$. Mais cela ne prouve " +
-            "**rien** à lui seul ! Cette formule vient du théorème du point 1. Ses hypothèses ne sont pas " +
+            "**rien** à lui seul ! Cette formule vient du théorème du point [[#reciproques]]. Ses hypothèses ne sont pas " +
             "vérifiées en $\\pm 1$. Or tu as vu que des hypothèses non vérifiées ne prouvent jamais la " +
             "non-dérivabilité (contre-exemple de $\\sqrt[5]{x}$). Seul le raisonnement par l'absurde " +
             "ci-dessus prouve vraiment que arcsin n'est pas dérivable en $\\pm 1$.",
@@ -3047,7 +3047,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "Pour étudier complètement une fonction qui contient une arcfonction, on suit le même ordre que " +
             "pour toute fonction. Ce chapitre donne les outils de chaque étape. Pour le domaine : la CE. " +
             "Puis la parité de arcsin et arctan, et les limites $\\pm\\dfrac{\\pi}{2}$ de arctan. Enfin, les " +
-            "dérivées du point 4.",
+            "dérivées du point [[#derivees]].",
         },
         {
           kind: 'methode',
@@ -3063,7 +3063,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "valeurs. Leurs valeurs extrêmes sont aux bornes de leur domaine. Asymptote oblique $y = ax + " +
             "b$ (une droite penchée dont la courbe se rapproche) : $a = \\displaystyle\\lim_{x \\to \\infty} " +
             "\\dfrac{f(x)}{x}$, $b = \\displaystyle\\lim_{x \\to \\infty} \\big(f(x) - ax\\big)$.",
-            "**Dérivée et signe** : formules du point 4 (valables sur $]-1 ; 1[$ pour arcsin et arccos), " +
+            "**Dérivée et signe** : formules du point [[#derivees]] (valables sur $]-1 ; 1[$ pour arcsin et arccos), " +
             "puis tableau de signes.",
             "**Tableau de variations** (où la fonction monte, où elle descend) : extremums, valeurs aux " +
             "bornes, asymptotes.",
@@ -3188,7 +3188,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               text:
                 "**Asymptote oblique** en $+\\infty$ : $a = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = " +
                 "\\lim_{x \\to +\\infty} \\arctan(x) = \\dfrac{\\pi}{2}$. Puis, avec $\\arctan(x) - \\dfrac{\\pi}{2} = " +
-                "-\\arctan\\left(\\dfrac{1}{x}\\right)$ (point 4) et $t = \\dfrac{1}{x} \\to 0^+$ : $f(x) - " +
+                "-\\arctan\\left(\\dfrac{1}{x}\\right)$ (point [[#derivees]]) et $t = \\dfrac{1}{x} \\to 0^+$ : $f(x) - " +
                 "\\dfrac{\\pi}{2}x = -\\dfrac{\\arctan(t)}{t} \\to -\\arctan'(0) = -1$ (définition du nombre dérivé " +
                 "en 0). D'où l'asymptote $y = \\dfrac{\\pi}{2}x - 1$ en $+\\infty$, et $y = -\\dfrac{\\pi}{2}x - 1$ " +
                 "en $-\\infty$ par parité.",

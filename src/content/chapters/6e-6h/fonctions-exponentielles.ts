@@ -453,7 +453,7 @@ export const fonctionsExponentielles: ChapterContent = {
             "$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0 \\quad$ pour tout entier $n$",
             'Du côté de $-\\infty$, la même dominance donne, en posant $x = -u$ (donc $u \\to +\\infty$) : $x^n ' +
             '\\cdot a^x = \\dfrac{(-u)^n}{a^u}$, d\'où $\\displaystyle\\lim_{x \\to -\\infty} x^n \\cdot a^x = 0$.',
-            'Cette règle est **démontrée** à la fin du point 2, une fois la dérivée de $a^x$ connue.',
+            'Cette règle est **démontrée** à la fin du point [[#derivee]], une fois la dérivée de $a^x$ connue.',
           ],
         },
         {
@@ -528,7 +528,7 @@ export const fonctionsExponentielles: ChapterContent = {
           items: [
             '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$',
             'Cette limite, c\'est en fait le nombre dérivé de $e^x$ en 0 : la pente de sa tangente en 0. Elle ' +
-            'est démontrée au point 2, avec sa version pour n\'importe quelle base $a$ : ' +
+            'est démontrée au point [[#derivee]], avec sa version pour n\'importe quelle base $a$ : ' +
             '$\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = \\ln(a)$.',
           ],
         },
@@ -537,7 +537,7 @@ export const fonctionsExponentielles: ChapterContent = {
           text:
             'On parle de **forme indéterminée** quand le calcul direct ne permet pas de conclure, comme ' +
             '$\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$. Certaines de ces formes ne se ramènent ni à la ' +
-            'dominance ni à cette limite de référence. Le point 2 donne pour elles un outil général, qui ' +
+            'dominance ni à cette limite de référence. Le point [[#derivee]] donne pour elles un outil général, qui ' +
             'utilise les dérivées : la **règle de L\'Hôpital**.',
         },
         {
@@ -547,7 +547,7 @@ export const fonctionsExponentielles: ChapterContent = {
           description: [
             'Calcule des limites de fonctions exponentielles. Joue d\'abord avec la position de la base par ' +
             'rapport à 1. Puis utilise la règle de dominance sur tout polynôme. Certaines limites demandent ' +
-            'la règle de L\'Hôpital, vue au point 2.',
+            'la règle de L\'Hôpital, vue au point [[#derivee]].',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 6. Calcul de limites »',
@@ -980,8 +980,8 @@ export const fonctionsExponentielles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Comme $a^x > 0$ pour tout $x$ (point 1), le signe de $(a^x)\' = \\ln(a) \\cdot a^x$ est celui de ' +
-            '$\\ln(a)$. Le point 1 a seulement **observé** sur des graphes que $a^x$ est croissante si $a > ' +
+            'Comme $a^x > 0$ pour tout $x$ (point [[#limites]]), le signe de $(a^x)\' = \\ln(a) \\cdot a^x$ est celui de ' +
+            '$\\ln(a)$. Le point [[#limites]] a seulement **observé** sur des graphes que $a^x$ est croissante si $a > ' +
             '1$ et décroissante si $0 < a < 1$. Il reste à le démontrer, en trouvant le signe de $\\ln(a)$.',
         },
         {
@@ -1037,8 +1037,8 @@ export const fonctionsExponentielles: ChapterContent = {
             'Conséquence : la dérivée de $a^x$ garde le même signe sur l\'intervalle $\\mathbb{R}$. Elle est ' +
             'strictement positive si $a > 1$, et strictement négative si $0 < a < 1$. La fonction $\\exp_a$ ' +
             'est donc **strictement croissante** si $a > 1$ : elle monte toujours, sans jamais rester plate. ' +
-            'Elle est **strictement décroissante** si $0 < a < 1$. Ce sens de variation, observé au point 1, ' +
-            'est maintenant démontré. Il sert aux points 4 et 5.',
+            'Elle est **strictement décroissante** si $0 < a < 1$. Ce sens de variation, observé au point [[#limites]], ' +
+            'est maintenant démontré. Il sert aux points [[#equations,#inequations]].',
         },
         {
           kind: 'illustration',
@@ -1133,7 +1133,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 'Prends $a > 1$ et $n$ un entier naturel. On montre que $\\displaystyle\\lim_{x \\to +\\infty} ' +
-                '\\dfrac{x^n}{a^x} = 0$ : c\'est la règle de dominance du point 1. On note $c = \\ln(a)$. Ce nombre ' +
+                '\\dfrac{x^n}{a^x} = 0$ : c\'est la règle de dominance du point [[#limites]]. On note $c = \\ln(a)$. Ce nombre ' +
                 'est strictement positif, par la démonstration du signe de $\\ln(a)$.',
             },
             {
@@ -1282,7 +1282,7 @@ export const fonctionsExponentielles: ChapterContent = {
             '**Remplace d\'abord** : si le résultat n\'est pas une forme indéterminée, c\'est fini. Aucune ' +
             'règle à appliquer.',
             '**Exponentielle contre polynôme** (formes $\\dfrac{\\infty}{\\infty}$ ou $0 \\cdot \\infty$, en ' +
-            '$\\pm\\infty$) . Les **croissances comparées** du point 1 donnent la limite tout de suite. On ' +
+            '$\\pm\\infty$) . Les **croissances comparées** du point [[#limites]] donnent la limite tout de suite. On ' +
             'appelle ainsi la règle de dominance. L\'Hôpital y arrive aussi, mais en dérivant $n$ fois ' +
             '$\\dfrac{x^n}{e^x}$ : c\'est plus long, et inutile.',
             "**Forme** $\\dfrac{e^{u} - 1}{u}$ **avec** $u \\to 0$ : la **limite fondamentale** " +
@@ -1638,7 +1638,7 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Le point 2 a démontré que $\\exp_a$ est **strictement monotone** : elle va toujours dans le même ' +
+                'Le point [[#derivee]] a démontré que $\\exp_a$ est **strictement monotone** : elle va toujours dans le même ' +
                 'sens. Elle est strictement croissante si $a > 1$, et strictement décroissante si $0 < a < 1$. ' +
                 'Comme $a = 1$ est exclu, ce sont bien les deux seuls cas possibles.',
             },
@@ -1864,7 +1864,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**(a), sens** $\\impliedby$ : de $x > y$ vers $a^x < a^y$. C\'est immédiat : comme $0 < a < 1$, ' +
-                'la fonction $\\exp_a$ est strictement **décroissante** (point 2). Appliquée aux deux côtés de $x ' +
+                'la fonction $\\exp_a$ est strictement **décroissante** (point [[#derivee]]). Appliquée aux deux côtés de $x ' +
                 '> y$, elle en **inverse** le sens. Cela donne directement $a^x < a^y$.',
             },
             {
@@ -1896,9 +1896,9 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**(b) découle de (a) et du principe d\'équivalence du point 4.** L\'inégalité large $a^x \\le a^y$ ' +
+                '**(b) découle de (a) et du principe d\'équivalence du point [[#equations]].** L\'inégalité large $a^x \\le a^y$ ' +
                 'veut dire « $a^x < a^y$ **ou** $a^x = a^y$ ». Le premier cas équivaut à $x > y$ par (a). Le ' +
-                'second équivaut à $x = y$ par le principe d\'équivalence du point 4. En réunissant les deux ' +
+                'second équivaut à $x = y$ par le principe d\'équivalence du point [[#equations]]. En réunissant les deux ' +
                 'conclusions, on obtient « $x > y$ ou $x = y$ », soit $x \\ge y$.',
             },
             {
@@ -1930,7 +1930,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**(e), sens** $\\impliedby$ : de $x < y$ vers $a^x < a^y$. C\'est immédiat : comme $a > 1$, la ' +
-                'fonction $\\exp_a$ est strictement **croissante** (point 2). Appliquée aux deux côtés de $x < ' +
+                'fonction $\\exp_a$ est strictement **croissante** (point [[#derivee]]). Appliquée aux deux côtés de $x < ' +
                 'y$, elle en **conserve** le sens.',
             },
             {
@@ -1955,8 +1955,8 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**(f) découle de (e) et du principe d\'équivalence du point 4.** $a^x \\le a^y$ se coupe en deux ' +
-                'cas, « $<$ ou $=$ ». Le premier est traité par (e), le second par le point 4. Cela donne « $x < ' +
+                '**(f) découle de (e) et du principe d\'équivalence du point [[#equations]].** $a^x \\le a^y$ se coupe en deux ' +
+                'cas, « $<$ ou $=$ ». Le premier est traité par (e), le second par le point [[#equations]]. Cela donne « $x < ' +
                 'y$ ou $x = y$ », soit $x \\le y$. **(g) est équivalent à (e)** et **(h) est équivalent à (f)**. ' +
                 'On échange les rôles de $x$ et $y$, comme dans la colonne de gauche.',
             },
@@ -2118,7 +2118,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Limites et asymptotes :** en $-\\infty$, on a la forme $(-\\infty) \\cdot 0$. La dominance en ' +
-                '$-\\infty$ (point 1, $x^n \\cdot a^x \\to 0$) la règle : $f(x) \\to 0$, asymptote horizontale $y = ' +
+                '$-\\infty$ (point [[#limites]], $x^n \\cdot a^x \\to 0$) la règle : $f(x) \\to 0$, asymptote horizontale $y = ' +
                 '0$ en $-\\infty$. En $+\\infty$, $f(x) \\to +\\infty$. Comme $\\dfrac{f(x)}{x} = e^x \\to +\\infty$, ' +
                 'il n\'y a pas d\'asymptote de ce côté.',
             },
@@ -2178,7 +2178,7 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**2) Signe.** Une exponentielle ne s\'annule jamais et reste strictement positive (point 1) : ' +
+                '**2) Signe.** Une exponentielle ne s\'annule jamais et reste strictement positive (point [[#limites]]) : ' +
                 '$f$ est strictement positive sur $\\mathbb{R}$. La courbe est donc entièrement au-dessus de ' +
                 'l\'axe des abscisses.',
             },
@@ -2510,7 +2510,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 'La première égalité n\'est que la définition de $\\exp_a$. La seconde est la règle des puissances ' +
-                '**(2)**, $\\dfrac{a^{r}}{a^{s}} = a^{r-s}$, vue au point 1. Le résultat ne dépend plus de $r$ et ' +
+                '**(2)**, $\\dfrac{a^{r}}{a^{s}} = a^{r-s}$, vue au point [[#limites]]. Le résultat ne dépend plus de $r$ et ' +
                 '$s$ que par leur **différence** $s-r$. Le rapport est donc constant dès que l\'écart entre les ' +
                 'deux instants l\'est.',
             },
@@ -3021,7 +3021,7 @@ export const fonctionsExponentielles: ChapterContent = {
       'À retenir : l\'exponentielle domine toujours tout polynôme en $+\\infty$. Pour les équations et ' +
       'les inéquations, tu raisonnes en rendant les bases égales ou par substitution. Jamais par ' +
       'logarithme, pas encore à ce stade. Dans ce chapitre, $\\ln$ ne sert qu\'avec la touche de la ' +
-      'calculatrice. Elle sert à trouver un instant précis dans un problème (point 7).',
+      'calculatrice. Elle sert à trouver un instant précis dans un problème (point [[#problemes]]).',
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai/faux : réviser tout le chapitre',

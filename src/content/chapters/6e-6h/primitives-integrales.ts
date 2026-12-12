@@ -106,7 +106,7 @@ export const primitivesIntegrales: ChapterContent = {
           label: 'Notation — intégrale indéfinie',
           items: [
             'L\'ensemble de toutes les primitives de f sur I s\'appelle l\'**intégrale indéfinie** de f sur I. On la note $\\int f(x)dx$. On écrit $\\int f(x)dx = F(x)+C$ (C ∈ ℝ), où F est n\'importe quelle primitive de f.',
-            'Ce symbole est écrit **sans bornes** : aucun nombre en bas ni en haut du signe ∫. Il désigne donc toute une **famille de fonctions**. Ne le confonds pas avec $\\int_a^b f(x)dx$, qui désigne un **nombre**. Tu le découvres au point 3.',
+            'Ce symbole est écrit **sans bornes** : aucun nombre en bas ni en haut du signe ∫. Il désigne donc toute une **famille de fonctions**. Ne le confonds pas avec $\\int_a^b f(x)dx$, qui désigne un **nombre**. Tu le découvres au point [[#integralesdefinies]].',
           ],
         },
         {
@@ -144,7 +144,7 @@ export const primitivesIntegrales: ChapterContent = {
         {
           kind: 'piege',
           text:
-            'La formule $x^n \\to \\dfrac{x^{n+1}}{n+1}$ ne marche **pas** pour $n = -1$ : tu diviserais par 0 ! La primitive de $\\dfrac{1}{x}$ n\'est jamais une puissance de $x$ : c\'est $\\ln|x|$. Piège classique : oublier la valeur absolue (la distance à 0, toujours positive). En effet, $\\ln(x)$ seul n\'existe que pour $x > 0$. Or $\\dfrac{1}{x}$ existe aussi pour $x < 0$. Et $\\mathbb{R}_0$ n\'est pas un intervalle. La constante peut donc être différente sur $]-\\infty;0[$ et sur $]0;+\\infty[$ (point 2).',
+            'La formule $x^n \\to \\dfrac{x^{n+1}}{n+1}$ ne marche **pas** pour $n = -1$ : tu diviserais par 0 ! La primitive de $\\dfrac{1}{x}$ n\'est jamais une puissance de $x$ : c\'est $\\ln|x|$. Piège classique : oublier la valeur absolue (la distance à 0, toujours positive). En effet, $\\ln(x)$ seul n\'existe que pour $x > 0$. Or $\\dfrac{1}{x}$ existe aussi pour $x < 0$. Et $\\mathbb{R}_0$ n\'est pas un intervalle. La constante peut donc être différente sur $]-\\infty;0[$ et sur $]0;+\\infty[$ (point [[#conditioninitiale]]).',
         },
         { kind: 'subheading', text: 'Règles de calcul : linéarité et f(ax + b)' },
         {
@@ -427,7 +427,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'methode',
           label: 'Méthode',
           items: [
-            'Calcule la primitive générale F(x) + C (techniques du point 1). N\'oublie jamais C !',
+            'Calcule la primitive générale F(x) + C (techniques du point [[#primitives]]). N\'oublie jamais C !',
             'Remplace x par x₀ et pose l\'équation F(x₀) + C = y₀.',
             'Résous cette équation du **premier degré** en C. Elle a toujours exactement une solution.',
             'Écris la primitive particulière obtenue.',
@@ -712,7 +712,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — le résultat ne dépend pas du choix de la primitive',
           blocks: [
-            { kind: 'para', text: 'Prends G, une autre primitive de f : $G(x) = F(x)+C$ (forme des primitives, point 1)' },
+            { kind: 'para', text: 'Prends G, une autre primitive de f : $G(x) = F(x)+C$ (forme des primitives, point [[#primitives]])' },
             { kind: 'para', text: '$G(b)-G(a) = (F(b)+C) - (F(a)+C)$ — on remplace x par b, puis par a' },
             { kind: 'para', text: '$= F(b)-F(a)$ — C s\'annule toujours' },
             {
@@ -729,7 +729,7 @@ export const primitivesIntegrales: ChapterContent = {
             '$\\int_a^b (f(x)+g(x))dx = \\int_a^b f(x)dx + \\int_a^b g(x)dx \\qquad \\int_a^b k \\cdot f(x)dx = k \\int_a^b f(x)dx$',
             '**Additivité** : $\\int_a^b f(x)dx = \\int_a^c f(x)dx + \\int_c^b f(x)dx$ pour tout c. On peut couper l\'intervalle en deux morceaux et additionner.',
             '**Positivité et croissance** : si $f \\ge 0$ sur $[a;b]$ (avec $a < b$), alors $\\int_a^b f(x)dx \\ge 0$. Et si $f \\le g$ sur $[a;b]$, alors $\\int_a^b f(x)dx \\le \\int_a^b g(x)dx$.',
-            'L\'intégrale définie est une somme **signée** : une aire sous l\'axe compte en négatif. Quand $a < b$, son signe suit celui de f sur [a;b] (si $a > b$, il s\'inverse). La variable d\'intégration est une variable muette : son nom ne change rien. $\\int_a^b f(x)dx$ et $\\int_a^b f(t)dt$ sont exactement le même nombre. C\'est l\'additivité qui permet de découper aux racines pour les aires (point 4).',
+            'L\'intégrale définie est une somme **signée** : une aire sous l\'axe compte en négatif. Quand $a < b$, son signe suit celui de f sur [a;b] (si $a > b$, il s\'inverse). La variable d\'intégration est une variable muette : son nom ne change rien. $\\int_a^b f(x)dx$ et $\\int_a^b f(t)dt$ sont exactement le même nombre. C\'est l\'additivité qui permet de découper aux racines pour les aires (point [[#aires]]).',
           ],
         },
         {
@@ -1248,7 +1248,7 @@ export const primitivesIntegrales: ChapterContent = {
           formula: 'Calcule l\'aire comprise entre la courbe de $\\ln$, l\'axe des abscisses et les droites $x = 1$ et $x = e$.',
           steps: [
             { tag: 'signe — ln(x) ≥ 0 sur [1 ; e]', text: 'aire $= \\int_1^e \\ln(x)dx$' },
-            { tag: 'primitive par parties (point 1)', text: '$[x\\ln(x) - x]_1^e = (e - e) - (0 - 1)$' },
+            { tag: 'primitive par parties (point [[#primitives]])', text: '$[x\\ln(x) - x]_1^e = (e - e) - (0 - 1)$' },
           ],
           result: { tag: 'résultat', text: 'aire $= 1$' },
         },
@@ -1335,7 +1335,7 @@ export const primitivesIntegrales: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Substitution $x=r\\sin(\\theta)$, $dx=r\\cos(\\theta)d\\theta$. Les bornes changent aussi (point 3) : $\\theta : 0 \\to \\dfrac{\\pi}{2}$. Cette substitution fait disparaître la racine carrée : $\\sqrt{r^2-r^2\\sin^2(\\theta)} = r\\cos(\\theta)$',
+                'Substitution $x=r\\sin(\\theta)$, $dx=r\\cos(\\theta)d\\theta$. Les bornes changent aussi (point [[#integralesdefinies]]) : $\\theta : 0 \\to \\dfrac{\\pi}{2}$. Cette substitution fait disparaître la racine carrée : $\\sqrt{r^2-r^2\\sin^2(\\theta)} = r\\cos(\\theta)$',
             },
             {
               kind: 'para',
@@ -1648,7 +1648,7 @@ export const primitivesIntegrales: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Développe, puis intègre terme à terme (mêmes techniques qu\'au point 1). Tu retrouves exactement la formule connue en géométrie dans l\'espace : $V = \\dfrac{\\pi h}{3}(a^2+ab+b^2)$.',
+                'Développe, puis intègre terme à terme (mêmes techniques qu\'au point [[#primitives]]). Tu retrouves exactement la formule connue en géométrie dans l\'espace : $V = \\dfrac{\\pi h}{3}(a^2+ab+b^2)$.',
             },
           ],
         },
@@ -1843,7 +1843,7 @@ export const primitivesIntegrales: ChapterContent = {
           formula: 'Approche la longueur de l\'arc de $y = x^2$ sur $[0;1]$.',
           steps: [
             { tag: 'formule', text: '$L = \\int_0^1 \\sqrt{1 + 4x^2}\\,dx$. Aucune primitive de cette racine carrée n\'est au programme.' },
-            { tag: 'trapèzes, 4 sous-intervalles (point 3)', text: '$L \\approx \\dfrac{0{,}25}{2}\\left[1 + \\sqrt{5} + 2\\left(\\sqrt{1{,}25} + \\sqrt{2} + \\sqrt{3{,}25}\\right)\\right] \\approx 1{,}488$' },
+            { tag: 'trapèzes, 4 sous-intervalles (point [[#integralesdefinies]])', text: '$L \\approx \\dfrac{0{,}25}{2}\\left[1 + \\sqrt{5} + 2\\left(\\sqrt{1{,}25} + \\sqrt{2} + \\sqrt{3{,}25}\\right)\\right] \\approx 1{,}488$' },
           ],
           result: { tag: 'résultat', text: '$L \\approx 1{,}49$ (valeur précise : 1,4789…). La plupart des longueurs d\'arc se calculent ainsi.' },
         },
@@ -1875,7 +1875,7 @@ export const primitivesIntegrales: ChapterContent = {
             },
             {
               kind: 'para',
-              text: '$L = \\int_{-r}^{r} \\dfrac{r}{\\sqrt{r^2-x^2}} dx = r \\cdot [\\arcsin(x/r)]_{-r}^{r}$ — primitive usuelle (point 1)',
+              text: '$L = \\int_{-r}^{r} \\dfrac{r}{\\sqrt{r^2-x^2}} dx = r \\cdot [\\arcsin(x/r)]_{-r}^{r}$ — primitive usuelle (point [[#primitives]])',
             },
             {
               kind: 'para',
@@ -2009,7 +2009,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'piege',
           label: 'Déplacement ≠ distance',
           text:
-            'Le **déplacement** vaut $\\int_a^b v(t)dt$ ; la **distance parcourue** vaut $\\int_a^b |v(t)|dt$. Dès que v change de signe, découpe aux instants où elle s\'annule. C\'est exactement comme pour une aire (point 4).',
+            'Le **déplacement** vaut $\\int_a^b v(t)dt$ ; la **distance parcourue** vaut $\\int_a^b |v(t)|dt$. Dès que v change de signe, découpe aux instants où elle s\'annule. C\'est exactement comme pour une aire (point [[#aires]]).',
         },
         {
           kind: 'atelier',
@@ -2047,7 +2047,7 @@ export const primitivesIntegrales: ChapterContent = {
             'Un bol a la forme d\'une demi-boule de rayon extérieur 5 cm, creusée d\'une demi-boule de ' +
             'rayon 4 cm. Quel volume de matière contient-il ?',
           steps: [
-            { tag: 'volume d\'une demi-boule (point 5)', text: '$\\dfrac{1}{2}\\cdot\\dfrac{4}{3}\\pi r^3 = \\dfrac{2}{3}\\pi r^3$' },
+            { tag: 'volume d\'une demi-boule (point [[#volumes]])', text: '$\\dfrac{1}{2}\\cdot\\dfrac{4}{3}\\pi r^3 = \\dfrac{2}{3}\\pi r^3$' },
             { tag: 'volume total moins cavité', text: '$V = \\dfrac{2}{3}\\pi\\left(5^3 - 4^3\\right) = \\dfrac{2}{3}\\pi\\times 61$' },
           ],
           result: { tag: 'résultat', text: '$V = \\dfrac{122\\pi}{3} \\approx 127{,}8$ cm³' },
@@ -2056,7 +2056,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'methode',
           label: 'Autres contextes classiques',
           items: [
-            '**Économie** : à partir d\'un coût marginal f(q), la hausse du coût total entre q₁ et q₂ vaut $C(q_2)-C(q_1) = \\int_{q_1}^{q_2} f(q)dq$ (théorème fondamental, point 3).',
+            '**Économie** : à partir d\'un coût marginal f(q), la hausse du coût total entre q₁ et q₂ vaut $C(q_2)-C(q_1) = \\int_{q_1}^{q_2} f(q)dq$ (théorème fondamental, point [[#integralesdefinies]]).',
             '**Méthode des trapèzes** : pour estimer une intégrale à partir de quelques mesures, quand on n\'a aucune formule pour f(x).',
             '**Volume « par soustraction »** : volume total moins volume du creux retiré, jamais l\'inverse.',
           ],

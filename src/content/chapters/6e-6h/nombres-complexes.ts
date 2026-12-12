@@ -92,7 +92,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Nombres complexes égaux',
           items: [
             '$(a_1+b_1i) = (a_2+b_2i) \\iff a_1=a_2$ et $b_1=b_2$',
-            'Deux complexes sont égaux **seulement** s\'ils ont la même partie réelle **et** la même partie imaginaire. Une égalité « à peu près » ne suffit jamais. Tu peux donc **identifier** les deux parties séparément dans une équation entre complexes. Partie réelle avec partie réelle, partie imaginaire avec partie imaginaire. Tu t\'en serviras pour la racine carrée, au point 2.',
+            'Deux complexes sont égaux **seulement** s\'ils ont la même partie réelle **et** la même partie imaginaire. Une égalité « à peu près » ne suffit jamais. Tu peux donc **identifier** les deux parties séparément dans une équation entre complexes. Partie réelle avec partie réelle, partie imaginaire avec partie imaginaire. Tu t\'en serviras pour la racine carrée, au point [[#affixesracines]].',
           ],
         },
         {
@@ -376,7 +376,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Milieu, distance, parallélogramme',
           items: [
             '$z_M = \\dfrac{z_A+z_B}{2} \\qquad AB = |z_B - z_A|$',
-            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la **longueur** du vecteur d\'affixe $a+bi$. C\'est simplement le théorème de Pythagore, appliqué dans le plan d\'Argand. Tu étudieras cette longueur pour elle-même au point 4.',
+            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la **longueur** du vecteur d\'affixe $a+bi$. C\'est simplement le théorème de Pythagore, appliqué dans le plan d\'Argand. Tu étudieras cette longueur pour elle-même au point [[#formetrigonometrique]].',
             '**Parallélogramme** : $ABCD$ (sommets dans cet ordre) est un parallélogramme ⟺ ses ' +
               'diagonales $[AC]$ et $[BD]$ ont le même milieu ⟺ $z_A+z_C = z_B+z_D$. D\'où le ' +
               '4e sommet : $z_D = z_A-z_B+z_C$.',
@@ -473,7 +473,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Autre chemin : la forme trigonométrique',
           text:
-            'Quand $z$ s\'écrit $re^{i\\theta}$ (point 4), ses deux racines carrées sont $\\pm\\sqrt{r}\\,e^{i\\theta/2}$. Le module prend sa racine carrée, et l\'argument est divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du système reste alors la plus directe. Cette idée se généralise aux racines $n$-ièmes, au point 6.',
+            'Quand $z$ s\'écrit $re^{i\\theta}$ (point [[#formetrigonometrique]]), ses deux racines carrées sont $\\pm\\sqrt{r}\\,e^{i\\theta/2}$. Le module prend sa racine carrée, et l\'argument est divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du système reste alors la plus directe. Cette idée se généralise aux racines $n$-ièmes, au point [[#racinesniemes]].',
         },
         {
           kind: 'entrainement',
@@ -635,7 +635,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Méthode',
           items: [
             'Pour $az^2+bz+c=0$ avec $a,b,c$ complexes ($a\\ne0$), calcule $\\Delta=b^2-4ac$. C\'est en général un complexe **non réel** : ni positif, ni négatif.',
-            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que $\\delta^2=\\Delta$). Utilise la méthode du point 2 : système $x^2-y^2$, $2xy$, $x^2+y^2$.',
+            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que $\\delta^2=\\Delta$). Utilise la méthode du point [[#affixesracines]] : système $x^2-y^2$, $2xy$, $x^2+y^2$.',
             'Les solutions sont $z=\\dfrac{-b\\pm\\delta}{2a}$ : la même formule que dans ℝ, avec $\\delta$ à la place de $\\sqrt{\\Delta}$. Vérifie-les avec la somme $z_1+z_2=-\\dfrac{b}{a}$ et le produit $z_1z_2=\\dfrac{c}{a}$.',
           ],
         },
@@ -651,7 +651,7 @@ export const nombresComplexes: ChapterContent = {
           steps: [
             { tag: 'discriminant', text: '$\\Delta=(-3)^2-4(3+i)=9-12-4i=-3-4i$' },
             {
-              tag: 'racine carrée de Δ (point 2)',
+              tag: 'racine carrée de Δ (point [[#affixesracines]])',
               text:
                 '$x^2-y^2=-3$, $2xy=-4$, $x^2+y^2=\\sqrt{(-3)^2+(-4)^2}=5$ : $x^2=1$, $y^2=4$, ' +
                 'et $x$, $y$ de signes opposés car $2xy<0$, d\'où $\\delta=\\pm(1-2i)$',
@@ -713,7 +713,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Module et argument',
           items: [
-            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, toujours positif ou nul. C\'est la même longueur qu\'au point 2, pour la distance $AB=|z_B-z_A|$ : elle reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ est l\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près : ajouter un tour complet ne change pas le point.',
+            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, toujours positif ou nul. C\'est la même longueur qu\'au point [[#affixesracines]], pour la distance $AB=|z_B-z_A|$ : elle reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ est l\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près : ajouter un tour complet ne change pas le point.',
           ],
         },
         {
@@ -1093,7 +1093,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — via la forme exponentielle',
           blocks: [
-            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (point 4) : c\'est la définition même de $e^{i\\theta}$' },
+            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (point [[#formetrigonometrique]]) : c\'est la définition même de $e^{i\\theta}$' },
             { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^n = (e^{i\\theta})^n$ — on élève les deux côtés à la puissance $n$' },
             { kind: 'para', text: '$(e^{i\\theta})^n = e^{i\\theta}\\cdot e^{i\\theta}\\cdots e^{i\\theta}$ ($n$ facteurs) $= e^{i(\\theta+\\theta+\\ldots+\\theta)} = e^{in\\theta}$ — propriété des puissances : les exposants s\'additionnent, $n$ fois le même angle' },
             {
@@ -1114,7 +1114,7 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'C\'est exactement le produit de deux complexes en forme trigonométrique, vu au point 4. Ici, ils ont pour module 1 et pour angles $(n-1)\\theta$ et $\\theta$. Ce produit vaut $\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = \\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$. Or elle est vraie au rang 1. Elle est donc vraie pour tout entier $n\\ge1$ : c\'est le principe de récurrence.',
+                'C\'est exactement le produit de deux complexes en forme trigonométrique, vu au point [[#formetrigonometrique]]. Ici, ils ont pour module 1 et pour angles $(n-1)\\theta$ et $\\theta$. Ce produit vaut $\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = \\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$. Or elle est vraie au rang 1. Elle est donc vraie pour tout entier $n\\ge1$ : c\'est le principe de récurrence.',
             },
             {
               kind: 'para',
@@ -1130,7 +1130,7 @@ export const nombresComplexes: ChapterContent = {
           items: [
             'Développe $(\\cos x+i\\sin x)^n$ par le binôme de Newton : $(\\cos x+i\\sin ' +
               'x)^n = \\sum_{k=0}^{n} C(n,k)\\cdot\\cos^{n-k}x\\cdot(i\\sin x)^k$',
-            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 (point 1). Les termes à $k$ **pair** donnent un réel : la partie $\\cos(nx)$. Les termes à $k$ **impair** donnent un imaginaire pur : la partie $i\\cdot\\sin(nx)$. Il ne reste plus qu\'à identifier les deux parties séparément.',
+            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 (point [[#operationsbase]]). Les termes à $k$ **pair** donnent un réel : la partie $\\cos(nx)$. Les termes à $k$ **impair** donnent un imaginaire pur : la partie $i\\cdot\\sin(nx)$. Il ne reste plus qu\'à identifier les deux parties séparément.',
           ],
         },
         {
@@ -1417,7 +1417,7 @@ export const nombresComplexes: ChapterContent = {
             {
               tag: 'contrôle par factorisation',
               text:
-                '$z^3+8=(z+2)(z^2-2z+4)$ : la racine réelle $-2$, puis $z^2-2z+4=0$ ($\\Delta=-12$) donne $z=\\dfrac{2\\pm2i\\sqrt{3}}{2}=1\\pm i\\sqrt{3}$. On a bien 3 racines pour un degré 3, comme l\'annonce le théorème fondamental (point 3)',
+                '$z^3+8=(z+2)(z^2-2z+4)$ : la racine réelle $-2$, puis $z^2-2z+4=0$ ($\\Delta=-12$) donne $z=\\dfrac{2\\pm2i\\sqrt{3}}{2}=1\\pm i\\sqrt{3}$. On a bien 3 racines pour un degré 3, comme l\'annonce le théorème fondamental (point [[#equationscomplexes]])',
             },
           ],
           result: { tag: '3 racines — un triangle équilatéral', text: '$1+i\\sqrt{3}, \\quad -2, \\quad 1-i\\sqrt{3}$' },
@@ -1439,7 +1439,7 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Or $\\omega^n = (e^{2i\\pi/n})^n = e^{2i\\pi} = 1$ : c\'est la formule de Moivre (point 5), ou simplement un tour complet du cercle. Donc $\\omega^n-1 = 0$. Comme $n\\ge2$, $\\omega=e^{2i\\pi/n}\\ne1$ : l\'angle $2\\pi/n$ n\'est pas un multiple de $2\\pi$. Donc $\\omega-1\\ne0$ : tu peux diviser, et $S = 0/(\\omega-1) = 0$.',
+                'Or $\\omega^n = (e^{2i\\pi/n})^n = e^{2i\\pi} = 1$ : c\'est la formule de Moivre (point [[#formulemoivre]]), ou simplement un tour complet du cercle. Donc $\\omega^n-1 = 0$. Comme $n\\ge2$, $\\omega=e^{2i\\pi/n}\\ne1$ : l\'angle $2\\pi/n$ n\'est pas un multiple de $2\\pi$. Donc $\\omega-1\\ne0$ : tu peux diviser, et $S = 0/(\\omega-1) = 0$.',
             },
           ],
         },
@@ -1543,7 +1543,7 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: '$M(z),\\ z=x+yi \\qquad A(c),\\ c=a+bi \\qquad P(z+c)$ — nomme les 3 points par leurs affixes' },
             { kind: 'para', text: '$z+c = (x+a)+(y+b)i$ — développe l\'affixe de $P$, partie réelle + partie imaginaire' },
-            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (point 2)' },
+            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (point [[#affixesracines]])' },
             { kind: 'para', text: 'affixe de $\\vec{OA}$ = affixe($A$) − affixe($O$) = $c - 0 = c$ — même calcul pour le vecteur de référence $\\vec{OA}$' },
             {
               kind: 'para',
@@ -1586,7 +1586,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — pourquoi multiplier par un complexe combine rotation et homothétie',
           blocks: [
             { kind: 'para', text: 'Cas $z_0=0$ (centre $O$) : $z = \\rho(\\cos\\theta+i\\sin\\theta), \\ c = r(\\cos\\alpha+i\\sin\\alpha)$ — écris $z$ et le multiplicateur $c$ sous forme trigonométrique' },
-            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (point 4)' },
+            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (point [[#formetrigonometrique]])' },
             {
               kind: 'para',
               text:
@@ -1746,7 +1746,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'featureTable',
           caption:
-            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi. Ici, w = c + di est l\'affixe d\'un point B. Module et argument : point 4.',
+            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi. Ici, w = c + di est l\'affixe d\'un point B. Module et argument : point [[#formetrigonometrique]].',
           headers: ['Opération', 'Point obtenu', 'Transformation du plan'],
           rows: [
             ['$\\bar{z}$', '$(a\\,;-b)$', 'symétrie orthogonale d\'axe réel'],
@@ -1883,7 +1883,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — le triangle OBF est équilatéral',
           blocks: [
             { kind: 'para', text: '$F = B\\cdot e^{i\\pi/3}$ — définition de $F$ : l\'image de $B$ par la rotation de centre $O$ et d\'angle $\\pi/3$' },
-            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (point 4), et $|e^{i\\pi/3}|=1$' },
+            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (point [[#formetrigonometrique]]), et $|e^{i\\pi/3}|=1$' },
             { kind: 'para', text: 'Premier côté déjà acquis : une rotation conserve les distances au centre, donc $OF=OB$. C\'était prévisible sans calcul, mais le calcul le confirme.' },
             { kind: 'para', text: '$BF = |F-B| = |B\\cdot e^{i\\pi/3} - B| = |B|\\cdot|e^{i\\pi/3}-1|$ — mets $B$ en évidence, puis module d\'un produit = produit des modules' },
             { kind: 'para', text: 'Reste à évaluer $|e^{i\\pi/3}-1|$. Méthode générale, pour tout angle $\\theta$ : factorise par $e^{i\\theta/2}$.' },
@@ -2034,12 +2034,12 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — pour |a|≠1, si |z|=1 alors |z′|=1 avec z′ = (z − a) / (1 − āz)',
           blocks: [
-            { kind: 'para', text: 'Hypothèse : $|z|=1$, autrement dit $z\\cdot\\bar{z}=1$ — définition du module au carré (point 1), appliquée à $|z|=1$' },
+            { kind: 'para', text: 'Hypothèse : $|z|=1$, autrement dit $z\\cdot\\bar{z}=1$ — définition du module au carré (point [[#operationsbase]]), appliquée à $|z|=1$' },
             { kind: 'para', text: '$z\\cdot\\bar{z}=1 \\implies \\bar{z} = 1/z$ — divise les deux côtés par $z$ (non nul, car $|z|=1$)' },
             { kind: 'para', text: 'Tu veux calculer $|z\'| = |z-a| / |1-\\bar{a}z|$. Le numérateur est déjà simple ; transforme le **dénominateur** pour faire apparaître ce même $|z-a|$.' },
             { kind: 'para', text: '$|1-\\bar{a}z| = |z|\\cdot|1/z-\\bar{a}|$ — mets $z$ en évidence dans $1-\\bar{a}z = z(1/z-\\bar{a})$, puis module d\'un produit' },
             { kind: 'para', text: '$= 1\\cdot|\\bar{z}-\\bar{a}| = |\\bar{z}-\\bar{a}|$ — $|z|=1$ (hypothèse), et $1/z=\\bar{z}$ (étape précédente)' },
-            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (point 4)' },
+            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (point [[#formetrigonometrique]])' },
             {
               kind: 'para',
               text:

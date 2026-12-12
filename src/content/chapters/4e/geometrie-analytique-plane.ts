@@ -138,7 +138,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             ['Deux points A, B', '$\\vec{AB} = \\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$'],
             ['Un point et un vecteur', 'le vecteur donné, tel quel'],
             ['Un point et un angle avec Ox', '$(\\cos\\theta ; \\sin\\theta)$, ramené à des coordonnées exactes pour un angle remarquable'],
-            ['Un point et un angle α avec Oy', "$(\\sin\\alpha ; \\cos\\alpha)$ — même principe, l'angle avec Ox valant alors 90° − α (α se mesure depuis le demi-axe positif de Oy, voir point 3)"],
+            ['Un point et un angle α avec Oy', "$(\\sin\\alpha ; \\cos\\alpha)$ — même principe, l'angle avec Ox valant alors 90° − α (α se mesure depuis le demi-axe positif de Oy, voir point [[#caracteristiques]])"],
             ['Un point et une pente m', '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$'],
           ],
         },
@@ -785,7 +785,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           tag: 'relations-droites-widget',
           label: 'Manipule toi-même : parallèles, perpendiculaires ou sécantes ?',
           caption:
-            "Règle les coefficients de d₁ et d₂. L'atelier lit un vecteur directeur (−b ; a) de chaque droite. Puis il teste le critère de colinéarité (parallèles ?) et le produit scalaire (perpendiculaires ?). Quand les droites sont sécantes, il calcule leur point d'intersection pas à pas, par substitution ou par combinaison (point 5). En mode Défi, trouve la position de deux droites en un seul essai. Le réglage de départ reproduit les exemples des points 4 et 5.",
+            "Règle les coefficients de d₁ et d₂. L'atelier lit un vecteur directeur (−b ; a) de chaque droite. Puis il teste le critère de colinéarité (parallèles ?) et le produit scalaire (perpendiculaires ?). Quand les droites sont sécantes, il calcule leur point d'intersection pas à pas, par substitution ou par combinaison (point [[#intersection]]). En mode Défi, trouve la position de deux droites en un seul essai. Le réglage de départ reproduit les exemples des points [[#relations,#intersection]].",
         },
         {
           kind: 'astuce',
@@ -1102,8 +1102,8 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — point à une droite',
           items: [
-            "Construis la droite **perpendiculaire** à d, passant par le point donné (point 4).",
-            "Calcule son **intersection** avec d : c'est le pied de la perpendiculaire, le point où elle touche d (point 5).",
+            "Construis la droite **perpendiculaire** à d, passant par le point donné (point [[#relations]]).",
+            "Calcule son **intersection** avec d : c'est le pied de la perpendiculaire, le point où elle touche d (point [[#intersection]]).",
             "La distance cherchée, c'est la **norme** du vecteur qui relie le point de départ à ce pied. La norme d'un vecteur, c'est sa longueur.",
             "Pour la distance entre **deux droites parallèles**, même méthode. Choisis n'importe quel point sur l'une des deux, puis applique les 3 étapes vers l'autre.",
           ],
@@ -1221,7 +1221,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Les droites remarquables d'un triangle ABC se construisent avec les outils des points 4 à 6. Il faut un point de passage, puis un vecteur directeur ou un vecteur normal. La médiatrice de [BC] est perpendiculaire à [BC] en son milieu. La hauteur issue de A passe par A et est perpendiculaire à (BC). La médiane issue de A relie A au milieu de [BC]. Deux droites de la même sorte suffisent : leur intersection (point 5) donne le point de concours, où les trois se croisent.",
+            "Les droites remarquables d'un triangle ABC se construisent avec les outils des points [[#relations..#distance]]. Il faut un point de passage, puis un vecteur directeur ou un vecteur normal. La médiatrice de [BC] est perpendiculaire à [BC] en son milieu. La hauteur issue de A passe par A et est perpendiculaire à (BC). La médiane issue de A relie A au milieu de [BC]. Deux droites de la même sorte suffisent : leur intersection (point [[#intersection]]) donne le point de concours, où les trois se croisent.",
         },
         {
           kind: 'featureTable',
@@ -1551,8 +1551,8 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           items: [
             "**À la distance r d'une droite d** — deux parallèles à d, de même vecteur normal $\\vec{n}$. Pars d'un point A de d. Avance de r le long de $\\vec{n}$, dans un sens puis dans l'autre : $B = A + \\dfrac{r}{\\|\\vec{n}\\|}\\,\\vec{n}$ et $B' = A - \\dfrac{r}{\\|\\vec{n}\\|}\\,\\vec{n}$. Chaque parallèle passe par l'un de ces points. Pour une horizontale $y = k$ : simplement $y = k + r$ et $y = k - r$.",
             "**Équidistant de deux parallèles** — écris d'abord les deux équations avec les **mêmes** coefficients de x et de y : $ax + by + c_1 = 0$ et $ax + by + c_2 = 0$. La parallèle médiane est $ax + by + \\dfrac{c_1 + c_2}{2} = 0$.",
-            "**Équidistant d'un point F et d'une droite d** — c'est la parabole de foyer F et de directrice d (point 9). Sommet à mi-chemin, p signé, puis $(x - x_S)^2 = 2p(y - y_S)$.",
-            "**À la distance r d'un point C** — le cercle de centre C et de rayon r (point 8), d'équation $(x - x_C)^2 + (y - y_C)^2 = r^2$",
+            "**Équidistant d'un point F et d'une droite d** — c'est la parabole de foyer F et de directrice d (point [[#parabole]]). Sommet à mi-chemin, p signé, puis $(x - x_S)^2 = 2p(y - y_S)$.",
+            "**À la distance r d'un point C** — le cercle de centre C et de rayon r (point [[#cercle]]), d'équation $(x - x_C)^2 + (y - y_C)^2 = r^2$",
           ],
         },
         {
@@ -1832,7 +1832,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — comparer la distance au rayon',
           items: [
-            "Calcule la distance CH du centre C à la droite d, comme au point 6. Trace la perpendiculaire à d par C, trouve le pied H, puis calcule la norme de $\\vec{CH}$.",
+            "Calcule la distance CH du centre C à la droite d, comme au point [[#distance]]. Trace la perpendiculaire à d par C, trouve le pied H, puis calcule la norme de $\\vec{CH}$.",
             'Compare-la au rayon r. **CH > r** : d est extérieure au cercle (aucun point commun). **CH = r** : d est tangente au cercle en H (un seul point commun). **CH < r** : d est sécante (deux points communs).',
             'Pour comparer deux racines, compare leurs carrés : $CH^2$ avec $r^2$, jamais $CH^2$ avec r.',
             'Même idée à l\'envers : le cercle de centre C tangent à une droite d a pour rayon $r = CH$.',
@@ -1858,7 +1858,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           label: 'Méthode — trouver d\'abord le centre Ω, puis le rayon',
           items: [
             '**Diamètre [AB]** : Ω est le milieu de [AB] et $r=\\dfrac{AB}{2}=\\Omega A$.',
-            "**Trois points A, B, C** : Ω est à égale distance des trois points. Il est donc sur la médiatrice de [AB] et sur celle de [BC] (point 7). Le centre Ω est l'intersection de ces deux médiatrices.",
+            "**Trois points A, B, C** : Ω est à égale distance des trois points. Il est donc sur la médiatrice de [AB] et sur celle de [BC] (point [[#notion-lieu]]). Le centre Ω est l'intersection de ces deux médiatrices.",
             '**Deux points A, B et un centre sur une droite d** : Ω est l\'intersection de d et de la médiatrice de [AB].',
             'La médiatrice de [AB] passe par le milieu M de [AB] et a pour vecteur normal $\\vec{AB}$ : $a(x-x_M)+b(y-y_M)=0$. Le rayon vaut ensuite $r=\\Omega A$.',
           ],
@@ -2498,7 +2498,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'pour aller plus loin — deux cercles (le GPS)',
-          formula: "$x^2+y^2=25$ et $(x-8)^2+y^2=25$ : les satellites 1 et 2 de l'application GPS (point 8).",
+          formula: "$x^2+y^2=25$ et $(x-8)^2+y^2=25$ : les satellites 1 et 2 de l'application GPS (point [[#cercle]]).",
           steps: [
             { tag: 'soustraire les équations', text: '$x^2 - (x-8)^2 = 0 \\to 16x - 64 = 0 \\to x = 4$ (les carrés disparaissent : une droite)' },
             { tag: 'revenir à un cercle', text: '$16 + y^2 = 25 \\to y = 3$ ou $y = -3$' },

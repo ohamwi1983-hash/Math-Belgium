@@ -3,20 +3,26 @@
  * sur le modèle de « Mon ordre des chapitres » (`ordreChapitres.ts`, 0011 / 0022).
  *
  * Le professeur range les points (sections) d'un chapitre et peut en MASQUER (points qu'il ne voit pas en classe) :
- * - **numéros : ceux du site, toujours** (≈ 1 400 renvois « point 7 » dans le cours et les générateurs) —
- *   `numeroDuPoint(section)` = `section.number`, jamais un rang ; on lit « 3, 1, 2, 4… » ;
+ * - **numéros : ceux du professeur** (décision du 12/12/2026, « comme pour les chapitres ») — les points VISIBLES sont
+ *   renumérotés 1, 2, 3… dans son ordre (`numerotationPoints`, `numeroAffichePoint`, `siteVersProf`) ; un point masqué
+ *   n'a AUCUN numéro (`null` : son titre à la place). Mêmes numéros pour le professeur et ses élèves. Sans réglage :
+ *   numéros du site (identité). Les renvois du cours (`[[#section]]`, `renvoisPoints.ts`) suivent ; ceux des
+ *   générateurs (« (cours, point 4) ») sont traduits à l'affichage (`traductionRenvoisCours.ts`) ;
  * - **qui voit l'ordre** : le professeur connecté (points masqués visibles, signalés « Masqué pour vos élèves ») et l'élève
  *   qui a le code de sa classe (points masqués retirés) ; le visiteur sans compte ni code : rien ne change ;
  * - une section absente du réglage (ajoutée au site plus tard) vient à la fin, à sa place du site ; un id inconnu (section
  *   retirée) est ignoré ; jamais tous les points masqués (le masquage est alors ignoré) ;
  * - jamais d'effet sur les données stockées (ids, `parcours:*`, annotations, « pas encore compris », plans) : tout reste en ids.
  *
- * Impression du chapitre et exports : l'ordre du site (le papier ne change pas dans ce lot).
+ * Papier (impression, export du chapitre) : le DOM de la page suit la vue (`ChapterPage`) — professeur connecté : son
+ * ordre et ses numéros, points masqués non imprimés ; élève avec le code : l'ordre de sa classe ; visiteur et pré-rendu :
+ * l'ordre du site.
  */
 import { useSyncExternalStore } from 'react'
 import type { ChapterContent, ChapterSection } from '../content/types'
 import { CLE_CODE_CLASSE, CLE_ORDRE_POINTS_CLASSE, EVENEMENT_ORDRE_CLASSE, lireOrdrePointsClasseGarde } from './pageClasse'
 import { cleChapitrePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
+import { renvoisNumerotes } from './renvoisPoints'
 
 export { cleChapitrePoints, lireOrdrePoints, lireReglagePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
 
@@ -52,15 +58,90 @@ export function sectionsDansMonOrdre<S extends Pick<ChapterSection, 'id'>>(chapi
   return masques.size ? triees.filter((s) => !masques.has(s.id)) : triees
 }
 
-/** Numéro d'un point : TOUJOURS celui du site (décision 1 du professeur : jamais de renumérotation). */
-export function numeroDuPoint(section: Pick<ChapterSection, 'number'>): number {
-  return section.number
+/** Section d'une vue RENUMÉROTÉE (`chapitreDuSite`) : `number` = numéro AFFICHÉ (0 = masqué, sans numéro — professeur
+ * seulement : l'élève ne reçoit pas les points masqués), `numeroSite` = numéro du site (absent sans réglage). */
+export type SectionNumerotee<S> = S & { numeroSite?: number }
+
+/** « point 3 » — ou, pour un point masqué (sans numéro), « point « Titre court » » (même formulation que les renvois). */
+export function pointDe(section: Pick<ChapterSection, 'number' | 'title' | 'titreCourt'>, majuscule = false): string {
+  const t = section.number > 0 ? `point ${section.number}` : `point « ${section.titreCourt ?? section.title.replace(/\$([^$]+)\$/g, '$1')} »`
+  return majuscule ? `P${t.slice(1)}` : t
 }
 
-/** Le chapitre vu dans l'ordre (même objet sans réglage). */
+/** « 3. » devant un titre, rien pour un point masqué. */
+export function prefixeNumero(section: Pick<ChapterSection, 'number'>): string {
+  return section.number > 0 ? `${section.number}. ` : ''
+}
+
+/** Numéro affiché d'une section d'une vue : `null` si le point est masqué (sans numéro). */
+export function numeroVue(section: Pick<ChapterSection, 'number'>): number | null {
+  return section.number > 0 ? section.number : null
+}
+
+const cacheNumeros = new WeakMap<object, WeakMap<ReglagePoints, Map<string, number | null>>>()
+
+/**
+ * LA numérotation des points : numéro AFFICHÉ de chaque section (id → numéro, `null` = masqué). Sans réglage : numéros
+ * du site. Avec un réglage : les points VISIBLES numérotés 1, 2, 3… dans l'ordre du professeur (mêmes règles que
+ * `sectionsDansMonOrdre` : absents à la fin, id inconnu ignoré, jamais tous masqués).
+ */
+export function numerotationPoints(chapitre: { sections: readonly Pick<ChapterSection, 'id' | 'number'>[] }, reglage: ReglagePoints | null | undefined): Map<string, number | null> {
+  if (!reglage) return new Map(chapitre.sections.map((s) => [s.id, s.number]))
+  let parReglage = cacheNumeros.get(chapitre.sections)
+  const deja = parReglage?.get(reglage)
+  if (deja) return deja
+  const masques = masquesEffectifs(chapitre.sections, reglage)
+  const res = new Map<string, number | null>()
+  let n = 0
+  for (const s of sectionsDansMonOrdre({ sections: [...chapitre.sections] }, reglage, { avecMasques: true })) res.set(s.id, masques.has(s.id) ? null : ++n)
+  if (!parReglage) cacheNumeros.set(chapitre.sections, (parReglage = new WeakMap()))
+  parReglage.set(reglage, res)
+  return res
+}
+
+/** Numéro affiché d'un point (`null` : masqué, ou id inconnu). Sans réglage : `section.number`. */
+export function numeroAffichePoint(chapitre: { sections: readonly Pick<ChapterSection, 'id' | 'number'>[] }, sectionId: string, reglage: ReglagePoints | null | undefined): number | null {
+  return numerotationPoints(chapitre, reglage).get(sectionId) ?? null
+}
+
+/** Table « numéro du site → numéro affiché » (`null` = masqué) : traduction des renvois « (cours, point 4) ». */
+export function siteVersProf(chapitre: { sections: readonly Pick<ChapterSection, 'id' | 'number'>[] }, reglage: ReglagePoints | null | undefined): Map<number, number | null> {
+  const num = numerotationPoints(chapitre, reglage)
+  return new Map(chapitre.sections.map((s) => [s.number, num.get(s.id) ?? null]))
+}
+
+/** Vrai si la numérotation est celle du site (aucun numéro ni titre à changer). */
+export function estNumerotationDuSite(chapitre: { sections: readonly Pick<ChapterSection, 'id' | 'number'>[] }, reglage: ReglagePoints | null | undefined): boolean {
+  if (!reglage) return true
+  const num = numerotationPoints(chapitre, reglage)
+  return chapitre.sections.every((s) => num.get(s.id) === s.number)
+}
+
+const cacheVues = new WeakMap<object, WeakMap<ReglagePoints, Map<string, unknown>>>()
+
+/** Le chapitre vu dans l'ordre (même objet sans réglage) : sections rangées (masquées retirées pour l'élève), numéros
+ * AFFICHÉS dans `number` (0 = masqué, sans numéro), renvois du texte (`[[#…]]`) résolus avec ces numéros. */
 export function chapitreDansMonOrdre<C extends ChapitreSections>(chapitre: C, ordre: OrdrePoints | null | undefined, options: { avecMasques: boolean }): C {
-  const sections = sectionsDansMonOrdre(chapitre, reglagePointsDe(ordre, chapitre), options)
-  return sections === chapitre.sections ? chapitre : { ...chapitre, sections }
+  const reglage = reglagePointsDe(ordre, chapitre)
+  if (!reglage) return chapitre
+  let parReglage = cacheVues.get(chapitre)
+  const cle = String(options.avecMasques)
+  const deja = parReglage?.get(reglage)?.get(cle)
+  if (deja) return deja as C
+  const sections = sectionsDansMonOrdre(chapitre, reglage, options)
+  let vue: C
+  if (estNumerotationDuSite(chapitre, reglage)) vue = sections === chapitre.sections ? chapitre : { ...chapitre, sections }
+  else {
+    const num = numerotationPoints(chapitre, reglage)
+    const renvoyes = renvoisNumerotes(chapitre, (id) => num.get(id) ?? null)
+    const parId = new Map(renvoyes.sections.map((s) => [s.id, s]))
+    vue = { ...renvoyes, sections: sections.map((s) => ({ ...parId.get(s.id)!, number: num.get(s.id) ?? 0, numeroSite: s.number })) }
+  }
+  if (!parReglage) cacheVues.set(chapitre, (parReglage = new WeakMap()))
+  const m = parReglage.get(reglage) ?? new Map<string, unknown>()
+  m.set(cle, vue)
+  parReglage.set(reglage, m)
+  return vue
 }
 
 /** Réglage à enregistrer pour un chapitre : `null` si c'est l'ordre du site sans masque ; sinon l'ordre COMPLET (ids du

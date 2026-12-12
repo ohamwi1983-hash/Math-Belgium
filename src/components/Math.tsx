@@ -5,6 +5,7 @@ import katex from 'katex'
 import { normaliserLogDecimal } from '../lib/notationLog'
 import { lireFormule } from '../lib/lectureFormules'
 import { resoudreLien } from '../lib/lienChapitre'
+import { useOrdrePointsDuSite } from '../lib/ordrePoints'
 import { marquerMots, useMotsDuCours } from './motsDuCoursContexte'
 
 /** Correspondances (option « Couleurs et soulignés qui se correspondent », planche 09) : SEULE commande
@@ -50,10 +51,12 @@ export const ModeLiensChapitre = createContext<ModeLiens>('lien')
 function LienChapitre({ reference, section, texte }: { reference: string; section?: string; texte?: string }) {
   const mode = useContext(ModeLiensChapitre)
   const dansRouteur = useInRouterContext()
-  const resolu = resoudreLien(reference, section, texte)
+  // Numéro du point dans l'ordre qui s'applique au site (« Mon ordre des points ») : re-rendu quand il change.
+  const { ordre } = useOrdrePointsDuSite()
+  const resolu = resoudreLien(reference, section, texte, ordre)
   const cible = resolu.cible
   const affiche = insecablesFr(resolu.texte)
-  const titre = cible?.numero ? `Point ${cible.numero} : ${cible.titreEtape}` : undefined
+  const titre = cible?.point ? `${cible.numero ? `Point ${cible.numero}` : 'Point masqué'} : ${cible.titreEtape}` : undefined
   if (!cible || mode === 'texte') return <>{affiche}</>
   if (mode === 'nouvel-onglet') {
     return (

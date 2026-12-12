@@ -54,7 +54,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Dans tout ce chapitre, $n$ est le nombre d\'éléments **disponibles** et $p$ le nombre d\'éléments **choisis**. La lettre $k$ sert plus tard. Elle numérote les termes du binôme (point 3) et compte des succès (points 5 et 6).',
+            'Dans tout ce chapitre, $n$ est le nombre d\'éléments **disponibles** et $p$ le nombre d\'éléments **choisis**. La lettre $k$ sert plus tard. Elle numérote les termes du binôme (point [[#binomenewton]]) et compte des succès (points [[#probabilitehypergeometrique,#binomialesequence]]).',
         },
         {
           kind: 'definition',
@@ -928,7 +928,7 @@ export const analyseCombinatoire: ChapterContent = {
             },
           ],
           text:
-            'L\'ADN s\'écrit avec seulement 4 « lettres » : A, T, C et G, les quatre bases azotées. Deux questions différentes se posent, et elles ne se calculent pas de la même façon. **Combien de séquences de longueur** $L$ **en tout ?** Une séquence est une suite de lettres dans un ordre précis. Chaque position reçoit une des 4 bases, et la répétition est permise. Il y a donc $4^L$ séquences : c\'est un arrangement avec répétition (point 1). On en a déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de séquences d\'une composition donnée ?** La composition dit combien de fois chaque lettre apparaît. Imposons 4 A, 3 T, 2 C et 1 G. On ne fait plus que ranger ces 10 lettres. C\'est une permutation avec répétition, comme pour MISSISSIPPI : il y en a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. Un vrai gène est long de milliers de bases. Pour lui, $4^L$ dépasse de très loin le nombre d\'atomes de l\'univers observable : environ $10^{80}$, déjà dépassé dès $L=133$.',
+            'L\'ADN s\'écrit avec seulement 4 « lettres » : A, T, C et G, les quatre bases azotées. Deux questions différentes se posent, et elles ne se calculent pas de la même façon. **Combien de séquences de longueur** $L$ **en tout ?** Une séquence est une suite de lettres dans un ordre précis. Chaque position reçoit une des 4 bases, et la répétition est permise. Il y a donc $4^L$ séquences : c\'est un arrangement avec répétition (point [[#denombrementfondamental]]). On en a déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de séquences d\'une composition donnée ?** La composition dit combien de fois chaque lettre apparaît. Imposons 4 A, 3 T, 2 C et 1 G. On ne fait plus que ranger ces 10 lettres. C\'est une permutation avec répétition, comme pour MISSISSIPPI : il y en a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. Un vrai gène est long de milliers de bases. Pour lui, $4^L$ dépasse de très loin le nombre d\'atomes de l\'univers observable : environ $10^{80}$, déjà dépassé dès $L=133$.',
           domaines: ['Biologie', 'Génétique'],
         },
         { kind: 'subheading', text: "Rôles différents — quand les éléments choisis n'ont pas tous le même rôle" },
@@ -998,7 +998,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'methode',
           items: [
             'Tu choisis 2 valeurs parmi $n$, avec répétition et sans ordre (comme les 2 faces d\'un domino). Sépare les paires de valeurs **différentes** ($C_n^2$) des paires « doubles » ($n$ possibilités, une par valeur). Tu obtiens $C_n^2+n = C_{n+1}^2$.',
-            'C\'est exactement une combinaison avec répétition du point 1 : $\\Gamma_n^2 = C_{n+2-1}^2 = C_{n+1}^2$. Les deux méthodes donnent le même nombre.',
+            'C\'est exactement une combinaison avec répétition du point [[#denombrementfondamental]] : $\\Gamma_n^2 = C_{n+2-1}^2 = C_{n+1}^2$. Les deux méthodes donnent le même nombre.',
           ],
         },
         {
@@ -1068,7 +1068,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'attention',
           label: 'Compter des issues n\'est pas compter des chances égales',
           text:
-            'Les 21 résultats de deux dés indiscernables ne sont **pas équiprobables** : ils n\'ont pas tous la même chance de sortir. Un double comme « 3 et 3 » sort d\'une seule façon sur 36 ($\\frac{1}{36}$). Une paire comme « 3 et 5 » sort de deux façons ($\\frac{2}{36}$). Pour une probabilité, compte toujours des issues **équiprobables**. Une issue est un résultat possible de l\'expérience. Avec des dés, prends les résultats ordonnés (dés discernables). C\'est tout le problème des trois dés de Galilée (point 4).',
+            'Les 21 résultats de deux dés indiscernables ne sont **pas équiprobables** : ils n\'ont pas tous la même chance de sortir. Un double comme « 3 et 3 » sort d\'une seule façon sur 36 ($\\frac{1}{36}$). Une paire comme « 3 et 5 » sort de deux façons ($\\frac{2}{36}$). Pour une probabilité, compte toujours des issues **équiprobables**. Une issue est un résultat possible de l\'expérience. Avec des dés, prends les résultats ordonnés (dés discernables). C\'est tout le problème des trois dés de Galilée (point [[#denombrementproblemes]]).',
         },
         { kind: 'subheading', text: 'Sélection sous contrainte — exclusion et couple indissociable' },
         {
@@ -1324,7 +1324,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Au point 3, $k$ numérote les termes. $C_n^k$ est le nombre de façons de choisir $k$ éléments parmi $n$. C\'est aussi le coefficient du terme de rang $k+1$ du binôme.',
+            'Au point [[#binomenewton]], $k$ numérote les termes. $C_n^k$ est le nombre de façons de choisir $k$ éléments parmi $n$. C\'est aussi le coefficient du terme de rang $k+1$ du binôme.',
         },
         {
           kind: 'exempleLibre',
@@ -1380,7 +1380,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Au point 1, on comptait les groupes de 3 lettres parmi 5, avec répétition, par $C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique deux fois la relation de Pascal : $C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
+                'Au point [[#denombrementfondamental]], on comptait les groupes de 3 lettres parmi 5, avec répétition, par $C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique deux fois la relation de Pascal : $C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
             },
             {
               kind: 'para',
@@ -1390,7 +1390,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$. C\'est une vérification sur cet exemple. La démonstration générale reste celle des étoiles et des barres (point 1).',
+                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$. C\'est une vérification sur cet exemple. La démonstration générale reste celle des étoiles et des barres (point [[#denombrementfondamental]]).',
             },
           ],
         },
@@ -2207,7 +2207,7 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Définition — séquence exacte sans remise',
           items: [
             'Tu as $n$ éléments **tous différents**. Tu en tires $p$ l\'un après l\'autre, **sans remise**, et tu veux un **ordre précis** donné à l\'avance. À chaque tirage, un seul élément parmi ceux qui restent convient : $\\dfrac{1}{n} \\times \\dfrac{1}{n-1} \\times \\ldots \\times \\dfrac{1}{n-p+1} = \\dfrac{1}{A_n^p}$.',
-            'Le dénominateur est exactement le nombre d\'arrangements du point 1. Il y a $A_n^p$ séquences ordonnées possibles, toutes équiprobables, et une seule convient.',
+            'Le dénominateur est exactement le nombre d\'arrangements du point [[#denombrementfondamental]]. Il y a $A_n^p$ séquences ordonnées possibles, toutes équiprobables, et une seule convient.',
           ],
         },
         {
@@ -2242,7 +2242,7 @@ export const analyseCombinatoire: ChapterContent = {
           kind: 'astuce',
           label: 'Avec ou sans remise : deux modèles différents',
           text:
-            'Avec remise, on remet l\'élément tiré avant de tirer à nouveau. Chaque tirage est alors **indépendant** des précédents : la probabilité reste la même. C\'est le cadre de la loi binomiale (point 6). Sans remise, chaque tirage change les probabilités suivantes. Augmenter $p$ fait **toujours** baisser la probabilité d\'une séquence exacte sans remise. En effet, il y a un choix exact de plus à deviner.',
+            'Avec remise, on remet l\'élément tiré avant de tirer à nouveau. Chaque tirage est alors **indépendant** des précédents : la probabilité reste la même. C\'est le cadre de la loi binomiale (point [[#binomialesequence]]). Sans remise, chaque tirage change les probabilités suivantes. Augmenter $p$ fait **toujours** baisser la probabilité d\'une séquence exacte sans remise. En effet, il y a un choix exact de plus à deviner.',
         },
         { kind: 'subheading', text: '2 tirages hypergéométriques indépendants — loto + bonus' },
         {
@@ -2460,12 +2460,12 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ avec $a = 1-p$ et $b = p$. Raison : la **formule du binôme de Newton (point 3)**.',
+                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ avec $a = 1-p$ et $b = p$. Raison : la **formule du binôme de Newton (point [[#binomenewton]])**.',
             },
             {
               kind: 'para',
               text:
-                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$. **Le binôme relie le point 3 au point 6.**',
+                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$. **Le binôme relie le point [[#binomenewton]] au point [[#binomialesequence]].**',
             },
           ],
         },
@@ -2496,7 +2496,7 @@ export const analyseCombinatoire: ChapterContent = {
           title: 'Probabilité binomiale et séquence exacte',
           generatorId: '6gen48',
           description: [
-            'Entraîne-toi sur la loi binomiale et les trois méthodes (terme unique, somme, complément). Revois aussi la séquence exacte sans remise du point 5.',
+            'Entraîne-toi sur la loi binomiale et les trois méthodes (terme unique, somme, complément). Revois aussi la séquence exacte sans remise du point [[#probabilitehypergeometrique]].',
           ],
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 48. Probabilité binomiale et séquence exacte »',

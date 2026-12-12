@@ -7,7 +7,13 @@
 // - un texte renvoie à un chapitre par son NUMÉRO (« au chapitre 2 », « ch. 3 ») ou par sa place
 //   (« chapitre précédent / suivant / prochain ») — seul le nom du chapitre est permis.
 // Mêmes contrôles (liens, numéros) sur les questions « Formule ».
+// Renvois à un point du même chapitre (« Renumérotation des points », 12/12/2026) : sur le texte ÉCRIT
+// (`LEVELS_BRUTS`), chaque `[[#section]]` / `[[#a,#b]]` / `[[#a..#c]]` doit viser des sections du chapitre ;
+// plus aucun « point 7 » en clair (sauf exceptions justifiées de `scripts/renvois-points-exceptions.json`) ;
+// jamais un renvoi suivi d'un numéro en clair (« [[#a]] et 5 » : liste à moitié convertie) ; jamais dans un champ
+// lu comme une clé (label, badge, titre…). Texte choisi « point 7 » d'un lien nommé : 7 = numéro de la cible.
 // Même mécanisme que scripts/verifier-enonces-evaluation.mjs (`vite.ssrLoadModule`).
+import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 /** Champs rendus en texte BRUT (jamais par `RichText`) : un lien nommé y resterait affiché tel quel. */
@@ -19,13 +25,20 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 let erreurs = 0
 let liens = 0
 let entreesUtilise = 0
+let renvois = 0
+/** Champs où un renvoi `[[#…]]` est interdit : texte brut servant de clé ou de titre (le renvoi y est pourtant résolu). */
+const CHAMPS_SANS_RENVOI = new Set(['label', 'kicker', 'badge', 'titreCourt', 'partie', 'title', 'headers', 'level', 'id', 'slug', 'generatorId', 'cible'])
+const RENVOI_EN_CLAIR = /\b[Pp]oints?\s+(?:n°\s*)?\d+\b/g
+const EXCEPTIONS = JSON.parse(readFileSync(new URL('./renvois-points-exceptions.json', import.meta.url), 'utf8')).exceptions
+const exceptionsVues = new Set()
 const erreur = (m) => {
   erreurs++
   console.error(`✗ ${m}`)
 }
 try {
-  const { LEVELS } = await vite.ssrLoadModule('/src/content/chaptersIndex.ts')
-  const { resoudreReference, referencesDe } = await vite.ssrLoadModule('/src/lib/lienChapitre.ts')
+  const { LEVELS, LEVELS_BRUTS } = await vite.ssrLoadModule('/src/content/chaptersIndex.ts')
+  const { resoudreReference, referencesDe, LIEN_CHAPITRE_RE } = await vite.ssrLoadModule('/src/lib/lienChapitre.ts')
+  const { lireRenvoi, renvoisDe } = await vite.ssrLoadModule('/src/lib/renvoisPoints.ts')
 
   /** Parcourt toutes les chaînes d'une valeur (objet de contenu), avec le nom du champ qui les porte. */
   function* chaines(valeur, champ = '', chemin = '') {
@@ -37,6 +50,12 @@ try {
   function controlerTexte({ texte, champ, chemin }, lieu) {
     if (RENVOI_CHIFFRE.test(texte)) erreur(`${lieu} ${chemin} — renvoi à un chapitre par son numéro ou sa place : « ${texte.match(RENVOI_CHIFFRE)[0]} » (nommer le chapitre, lien [[niveau/slug#section]])`)
     if (!texte.includes('[[')) return
+    for (const m of texte.matchAll(new RegExp(LIEN_CHAPITRE_RE.source, 'g'))) {
+      const choisi = m[3] && /^[Pp]oints? (\d+)$/.exec(m[3].trim())
+      if (!choisi || !m[2]) continue
+      const cible = resoudreReference(`${m[1]}#${m[2]}`)
+      if (cible?.section && cible.section.number !== Number(choisi[1])) erreur(`${lieu} ${chemin} — texte choisi « ${m[3]} » ≠ point ${cible.section.number} de la cible [[${m[1]}#${m[2]}]]`)
+    }
     const refs = referencesDe(texte)
     if (refs.length === 0 || (texte.match(/\[\[/g) ?? []).length !== refs.length) erreur(`${lieu} ${chemin} — « [[ » mal formé : ${texte.slice(0, 80)}`)
     if (CHAMPS_BRUTS.has(champ)) erreur(`${lieu} ${chemin} — lien nommé dans un champ en texte brut (« ${champ} ») : nommer le chapitre en clair, sans lien`)
@@ -73,6 +92,32 @@ try {
     }
   }
 
+  // Renvois calculés à un point du même chapitre, sur le texte ÉCRIT.
+  for (const level of LEVELS_BRUTS) {
+    for (const chapitre of level.chapters) {
+      const lieu = `${level.slug}/${chapitre.slug}`
+      for (const { texte, champ, chemin } of chaines(chapitre)) {
+        for (const corps of renvoisDe(texte)) {
+          renvois++
+          if (!lireRenvoi(corps, chapitre.sections)) erreur(`${lieu} ${chemin} — renvoi [[#${corps}]] : section inconnue, plage à l'envers ou forme fausse (#a, #a,#b, #a..#c, …|ou)`)
+          if (CHAMPS_SANS_RENVOI.has(champ)) erreur(`${lieu} ${chemin} — renvoi [[#${corps}]] dans un champ « ${champ} » (texte brut servant de clé ou de titre) : écrire le numéro en clair et l'ajouter aux exceptions`)
+        }
+        if ((texte.match(/\[\[#/g) ?? []).length !== renvoisDe(texte).length) erreur(`${lieu} ${chemin} — « [[# » mal formé : ${texte.slice(0, 80)}`)
+        const suite = /\[\[#[^\]]+\]\]\s*(?:,|et|ou|à)\s*\d+\b/.exec(texte)
+        if (suite) erreur(`${lieu} ${chemin} — renvoi suivi d'un numéro en clair « ${suite[0]} » : une liste s'écrit [[#a,#b]], une plage [[#a..#c]]`)
+        // « point 7 » en clair, hors texte choisi d'un lien nommé (contrôlé plus haut).
+        const sansLiens = texte.replace(new RegExp(LIEN_CHAPITRE_RE.source, 'g'), ' ')
+        for (const m of sansLiens.matchAll(RENVOI_EN_CLAIR)) {
+          const autour = sansLiens.slice(Math.max(0, m.index - 40), m.index + 40)
+          const ex = EXCEPTIONS.find((e) => e.chapitre === lieu && autour.includes(e.extrait))
+          if (ex) exceptionsVues.add(ex)
+          else erreur(`${lieu} ${chemin} — renvoi en clair « ${m[0]} » : écrire « point [[#idSection]] » (numéro calculé dans l'ordre du professeur), ou ajouter une exception justifiée à scripts/renvois-points-exceptions.json — « …${autour}… »`)
+        }
+      }
+    }
+  }
+  for (const e of EXCEPTIONS) if (!exceptionsVues.has(e)) erreur(`scripts/renvois-points-exceptions.json — exception sans objet (texte disparu ?) : ${e.chapitre} « ${e.extrait} »`)
+
   // Banque des questions « Formule » : textes montrés aux élèves.
   const { QUESTIONS_FORMULES } = await vite.ssrLoadModule('/src/lib/questionsFormules/index.ts')
   for (const c of chaines(QUESTIONS_FORMULES)) if (c.champ !== 'id') controlerTexte(c, 'questions « Formule »')
@@ -83,4 +128,4 @@ if (erreurs > 0) {
   console.error(`\nverifier-liens-chapitres : ${erreurs} problème(s) (liens nommés, encadrés « utilise », renvois chiffrés).`)
   process.exit(1)
 }
-console.log(`verifier-liens-chapitres : OK (${liens} liens nommés, ${entreesUtilise} entrées « utilise »)`)
+console.log(`verifier-liens-chapitres : OK (${liens} liens nommés, ${entreesUtilise} entrées « utilise », ${renvois} renvois à un point, ${EXCEPTIONS.length} exceptions)`)

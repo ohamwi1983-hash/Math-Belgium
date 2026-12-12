@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import type { ChapterContent } from '../../content/types'
 import { findChapter } from '../../content/chaptersIndex'
 import { usePageNonIndexee } from '../../lib/useDocumentMeta'
+import { chapitreDansMonOrdre, useOrdrePointsDuSite } from '../../lib/ordrePoints'
 import { chargerSupabase, supabaseConfigure } from '../../lib/supabase'
 import { codeClasseValide, lireCodeGarde } from '../../lib/pageClasse'
 import { construireDiapos, INCLUSIONS, INCLUSIONS_DEFAUT, type ChoixProjection, type Diapo as DonneesDiapo, type Inclusion } from '../../lib/projection/diapos'
@@ -26,6 +27,8 @@ import './revoir-cours.css'
  */
 export function RevoirCoursPage() {
   usePageNonIndexee('Revoir le cours')
+  // Numéros des points dans l'ordre de la classe (« Mon ordre des points » : ceux du professeur).
+  const { ordre: ordrePoints } = useOrdrePointsDuSite()
   const { id } = useParams<{ id: string }>()
   const location = useLocation()
   const etatNav = (location.state ?? null) as { code?: unknown; apercu?: unknown } | null
@@ -92,7 +95,7 @@ export function RevoirCoursPage() {
             )}
           </div>
         )}
-        {etat.vue === 'pret' && <Lecture cours={etat.cours} chapter={etat.chapter} apercu={apercu} />}
+        {etat.vue === 'pret' && <Lecture cours={etat.cours} chapter={chapitreDansMonOrdre(etat.chapter, ordrePoints, { avecMasques: true })} apercu={apercu} />}
       </main>
     </>
   )

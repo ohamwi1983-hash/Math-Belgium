@@ -704,7 +704,7 @@ export const sectionsOperations: ChapterSection[] = [
         text:
           'Pour $\\dfrac{\\sin x}{x}$, on divise $\\sin x$ par $x$. En $x = 0$, on diviserait par $0$ : la fonction ' +
           'n\'y existe pas. Pourtant, $\\dfrac{\\sin 0{,}1}{0{,}1} \\approx 0{,}998$ et $\\dfrac{\\sin 0{,}01}{0{,}01} ' +
-          '\\approx 0{,}99998$ (calculatrice en mode Radian). Le point 11 explique pourquoi ces valeurs ' +
+          '\\approx 0{,}99998$ (calculatrice en mode Radian). Le point [[#limites-trigonometriques]] explique pourquoi ces valeurs ' +
           's\'approchent de $1$.',
       },
       {
@@ -1166,7 +1166,7 @@ export const sectionsOperations: ChapterSection[] = [
         kind: 'piege',
         text:
           '$\\sqrt{x^2}$ ne vaut pas $x$ pour tout réel. Pour $x = -3$ : $\\sqrt{(-3)^2} = \\sqrt{9} = 3 = |-3|$. ' +
-          'Retiens $\\sqrt{x^2} = |x|$. Ce réflexe reviendra au point 10, avec les racines carrées en $-\\infty$.',
+          'Retiens $\\sqrt{x^2} = |x|$. Ce réflexe reviendra au point [[#binome-conjugue]], avec les racines carrées en $-\\infty$.',
       },
       {
         kind: 'attention',

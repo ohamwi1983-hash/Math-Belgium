@@ -273,7 +273,8 @@ export interface PrerequisPassage {
   ou: string
   /** Titre court du point cité (texte brut). */
   nom: string
-  numero: number
+  /** « point 3 » (numéro affiché) ou « point « titre » » (masqué). */
+  point: string
   /** Phrases de rappel (RichText) : `rappel` de l'entrée `utilise`, sinon « L'essentiel » du point cité. */
   rappel: string[]
 }
@@ -285,13 +286,13 @@ export interface PrerequisPassage {
 export function prerequisDuPassage(chapitre: { levelSlug: string; slug: string }, section: ChapterSection, id: IdPassage): PrerequisPassage[] {
   const res: PrerequisPassage[] = []
   const vus = new Set<string>([`/${chapitre.levelSlug}/${chapitre.slug}#${section.id}`])
-  const ou = (c: { chapitre: { levelSlug: string; slug: string; title: string } }, numero: number) =>
-    c.chapitre.levelSlug === chapitre.levelSlug && c.chapitre.slug === chapitre.slug ? `Ce chapitre · point ${numero}` : `« ${c.chapitre.title} » · point ${numero}`
+  const ou = (c: { chapitre: { levelSlug: string; slug: string; title: string } }, point: string) =>
+    c.chapitre.levelSlug === chapitre.levelSlug && c.chapitre.slug === chapitre.slug ? `Ce chapitre · ${point}` : `« ${c.chapitre.title} » · ${point}`
   const utilise = resoudreUtilise(section.utilise).sort((a, b) => (a.entree.poids === b.entree.poids ? 0 : a.entree.poids === 'indispensable' ? -1 : 1))
   for (const p of utilise) {
     if (vus.has(p.cible.href)) continue
     vus.add(p.cible.href)
-    res.push({ href: p.cible.href, ou: ou(p.cible, p.cible.numero), nom: p.cible.titreEtape ?? p.cible.section.title, numero: p.cible.numero, rappel: phrasesRappel(p) })
+    res.push({ href: p.cible.href, ou: ou(p.cible, p.cible.point), nom: p.cible.titreEtape ?? p.cible.section.title, point: p.cible.point, rappel: phrasesRappel(p) })
   }
   const source = id.i < 0 ? (section.essentiel ?? []) : section.blocks[id.i]
   for (const texte of chainesDe(source)) {
@@ -300,9 +301,9 @@ export function prerequisDuPassage(chapitre: { levelSlug: string; slug: string }
     for (let m = LIEN_CHAPITRE_RE.exec(texte); m; m = LIEN_CHAPITRE_RE.exec(texte)) {
       if (!m[2]) continue
       const c = resoudreReference(`${m[1]}#${m[2]}`)
-      if (!c?.section || !c.numero || vus.has(c.href)) continue
+      if (!c?.section || !c.point || vus.has(c.href)) continue
       vus.add(c.href)
-      res.push({ href: c.href, ou: ou(c, c.numero), nom: c.titreEtape ?? c.section.title, numero: c.numero, rappel: c.section.essentiel ?? [] })
+      res.push({ href: c.href, ou: ou(c, c.point), nom: c.titreEtape ?? c.section.title, point: c.point, rappel: c.section.essentiel ?? [] })
     }
   }
   LIEN_CHAPITRE_RE.lastIndex = 0

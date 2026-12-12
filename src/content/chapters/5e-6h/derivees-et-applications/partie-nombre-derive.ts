@@ -195,7 +195,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         items: [
           'Soit f une fonction et a un réel où f est définie. On dit que f est **dérivable en a** si la limite $\\lim\\limits_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$ existe et est un nombre réel. Elle ne doit valoir ni $+\\infty$ ni $-\\infty$.',
           'Cette limite s\'appelle alors le **nombre dérivé** de f en a. On la note $f\'(a)$. On l\'appelle aussi le **taux instantané** de f en a. C\'est un taux en une seule valeur, et non plus entre deux valeurs.',
-          'Sur le graphique, $f\'(a)$ est la pente de la tangente au point $(a\\,;f(a))$. Si la limite est infinie, la tangente est verticale : f n\'est pas dérivable en a (point 6).',
+          'Sur le graphique, $f\'(a)$ est la pente de la tangente au point $(a\\,;f(a))$. Si la limite est infinie, la tangente est verticale : f n\'est pas dérivable en a (point [[#points-non-derivables]]).',
         ],
       },
       {
@@ -215,7 +215,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         ],
         result: {
           tag: 'vitesse instantanée = nombre dérivé',
-          text: 'Des deux côtés, les vitesses moyennes se rapprochent de $0{,}427$ environ. C\'est la vitesse instantanée : $E\'(1) \\approx 0{,}427$ cm/s. Au point 5, tu trouveras la valeur exacte $E\'(1) = 1{,}21\\cos(1{,}21) \\approx 0{,}4272$.',
+          text: 'Des deux côtés, les vitesses moyennes se rapprochent de $0{,}427$ environ. C\'est la vitesse instantanée : $E\'(1) \\approx 0{,}427$ cm/s. Au point [[#derivee-composee]], tu trouveras la valeur exacte $E\'(1) = 1{,}21\\cos(1{,}21) \\approx 0{,}4272$.',
         },
       },
       {
@@ -270,7 +270,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
           { tag: 'taux d\'accroissement — forme 0⁄0 : multiplier par l\'expression conjuguée', text: '$\\dfrac{\\sqrt{9+h}-3}{h}$ $= \\dfrac{(\\sqrt{9+h}-3)(\\sqrt{9+h}+3)}{h\\,(\\sqrt{9+h}+3)}$' },
           { tag: 'simplifier par h', text: '$= \\dfrac{(9+h)-9}{h\\,(\\sqrt{9+h}+3)} = \\dfrac{1}{\\sqrt{9+h}+3}$ (valable pour h≠0)' },
         ],
-        result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point 5) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
+        result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point [[#derivee-composee]]) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
       },
       {
         kind: 'exemple',
@@ -283,7 +283,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         ],
         result: {
           tag: 'conclusion',
-          text: 'La limite est infinie : $f\'(-3)$ n\'existe pas, f n\'est pas dérivable en $-3$. La tangente y est verticale (point 6). Ailleurs, tout va bien : par exemple, $f\'(5) = \\dfrac{1}{4}$.',
+          text: 'La limite est infinie : $f\'(-3)$ n\'existe pas, f n\'est pas dérivable en $-3$. La tangente y est verticale (point [[#points-non-derivables]]). Ailleurs, tout va bien : par exemple, $f\'(5) = \\dfrac{1}{4}$.',
         },
       },
       {
@@ -361,14 +361,14 @@ export const sectionsNombreDerive: ChapterSection[] = [
         kind: 'rappel',
         label: 'Rappel — équation de la tangente en un point',
         items: [
-          'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point 1). Son équation : $y = f(a) + f\'(a)(x-a)$.',
+          'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point [[#nombre-derive]]). Son équation : $y = f(a) + f\'(a)(x-a)$.',
         ],
       },
       {
         kind: 'rappel',
         label: 'Pour dériver un polynôme dès maintenant',
         items: [
-          'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées aux points 4 et 5. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point 1).',
+          'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées aux points [[#regles-derivation,#derivee-composee]]. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point [[#nombre-derive]]).',
         ],
       },
       {
@@ -499,7 +499,7 @@ export const sectionsNombreDerive: ChapterSection[] = [
         kind: 'attention',
         label: 'Tangente ≠ sécante',
         text:
-          'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point 1. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
+          'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point [[#nombre-derive]]. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
       },
       {
         kind: 'astuce',
@@ -514,13 +514,13 @@ export const sectionsNombreDerive: ChapterSection[] = [
         items: [
           '$f\'(a) = 0$ : la tangente est horizontale.',
           '$f\'(a) = -\\dfrac{9}{4}$ : avance de 4, puis descends de 9. C\'est plus précis qu\'une pente avec des décimales.',
-          'Le taux d\'accroissement tend vers l\'infini : il n\'y a pas de nombre dérivé, la tangente est verticale (point 6).',
+          'Le taux d\'accroissement tend vers l\'infini : il n\'y a pas de nombre dérivé, la tangente est verticale (point [[#points-non-derivables]]).',
         ],
       },
       {
         kind: 'para',
         text:
-          '**Pour t\'entraîner.** Tangente à $y = x^2+5x-2$ au point d\'abscisse 1 (réponse : $y = 7x-3$). Tangente à $y = x^2(x+2)$ au point d\'abscisse $-1$ (réponse : $y = -x$). Après les points 4 et 5, tu pourras traiter $\\sqrt{5x+3}$ en 3, ou $\\dfrac{1+\\sin x}{1+\\cos x}$ en $\\dfrac{\\pi}{2}$ (réponse : $y = 2x-\\pi+2$).',
+          '**Pour t\'entraîner.** Tangente à $y = x^2+5x-2$ au point d\'abscisse 1 (réponse : $y = 7x-3$). Tangente à $y = x^2(x+2)$ au point d\'abscisse $-1$ (réponse : $y = -x$). Après les points [[#regles-derivation,#derivee-composee]], tu pourras traiter $\\sqrt{5x+3}$ en 3, ou $\\dfrac{1+\\sin x}{1+\\cos x}$ en $\\dfrac{\\pi}{2}$ (réponse : $y = 2x-\\pi+2$).',
       },
       {
         kind: 'exemple',

@@ -65,7 +65,7 @@ export function usePagesEcrites(projection: Projection, annotations: MagasinAnno
 
 function etiquetteDiapo(d: DonneesDiapo): string {
   const nom = {
-    titre: `Point ${d.section.number}`,
+    titre: d.section.number > 0 ? `Point ${d.section.number}` : titreCourt(d.section),
     essentiel: 'L’essentiel',
     figure: 'Figure',
     exemple: 'Exemple',

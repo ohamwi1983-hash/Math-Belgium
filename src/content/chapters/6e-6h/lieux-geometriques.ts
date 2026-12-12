@@ -406,7 +406,7 @@ export const lieuxGeometriques: ChapterContent = {
             'La **hauteur** issue d\'un sommet est la perpendiculaire au côté opposé qui passe par ce sommet. ' +
               'Les trois hauteurs se coupent en $H$, l\'**orthocentre**.',
             'La **bissectrice** d\'un angle le partage en deux angles égaux. Les trois bissectrices se coupent ' +
-              'en $I$, équidistant des trois côtés. C\'est le centre du **cercle inscrit** (point 2) : le ' +
+              'en $I$, équidistant des trois côtés. C\'est le centre du **cercle inscrit** (point [[#cercles]]) : le ' +
               'cercle qui touche les trois côtés, à l\'intérieur du triangle.',
             '**Droite d\'Euler** : $O$, $G$ et $H$ sont alignés, avec $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
               '(donc $GH=2\\,OG$). Autrement dit, $H=A+B+C-2O$.',
@@ -512,7 +512,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Repère orthonormé choisi : origine au milieu de $[AB]$, axe des abscisses sur $(AB)$. Donc ' +
-                  '$A(-a\\,;0)$ et $B(a\\,;0)$ avec $a>0$. Ce choix ne fait rien perdre (point 3). La médiatrice ' +
+                  '$A(-a\\,;0)$ et $B(a\\,;0)$ avec $a>0$. Ce choix ne fait rien perdre (point [[#methode-generale-demonstration]]). La médiatrice ' +
                   'de $[AB]$ est alors l\'axe des ordonnées, $x=0$.',
             },
             {
@@ -526,7 +526,7 @@ export const lieuxGeometriques: ChapterContent = {
               text:
                 'Chaque étape est une **équivalence** : elle marche dans les deux sens. Tout point équidistant ' +
                   'de $A$ et de $B$ est sur la médiatrice. **Et** tout point de la médiatrice est équidistant ' +
-                  'de $A$ et de $B$ (réciproque). C\'est le modèle de toute démonstration de lieu (point 4).',
+                  'de $A$ et de $B$ (réciproque). C\'est le modèle de toute démonstration de lieu (point [[#lieux-elimination]]).',
             },
           ],
         },
@@ -1244,7 +1244,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Remplace chaque point dans $x^2+y^2+Dx+Ey+F=0$ : tu obtiens un système de 3 équations du **premier ' +
               'degré** en $(D\\,;E\\,;F)$. Pour chaque point, le terme $x^2+y^2$ est un nombre connu : passe-le ' +
               'du côté droit de l\'égalité. Trois points non alignés donnent toujours un seul cercle. Son ' +
-              'centre est le point de concours des médiatrices (point 1).',
+              'centre est le point de concours des médiatrices (point [[#points-droites-remarquables]]).',
           ],
         },
         {
@@ -1290,7 +1290,7 @@ export const lieuxGeometriques: ChapterContent = {
           label: 'Pourquoi le centre est-il sur la médiatrice ?',
           text:
             'La médiatrice de $[AB]$ est l\'ensemble de tous les points à **égale distance** de $A$ et de ' +
-              '$B$ (point 1). Le centre d\'un cercle qui passe par $A$ et $B$ est à la même distance (le rayon) ' +
+              '$B$ (point [[#points-droites-remarquables]]). Le centre d\'un cercle qui passe par $A$ et $B$ est à la même distance (le rayon) ' +
               'des deux points. Il est donc forcément sur cette médiatrice.',
         },
         {
@@ -1527,7 +1527,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'La bissectrice issue de $A$ coupe $[BC]$ en $I_A$ tel que $\\dfrac{BI_A}{I_AC}=\\dfrac{AB}{AC}=\\dfrac{c}{b}$, ' +
-                  'donc $I_A=\\dfrac{bB+cC}{b+c}$. Règle utilisée : **théorème de la bissectrice (point 1)**.',
+                  'donc $I_A=\\dfrac{bB+cC}{b+c}$. Règle utilisée : **théorème de la bissectrice (point [[#points-droites-remarquables]])**.',
             },
             {
               kind: 'para',
@@ -1806,7 +1806,7 @@ export const lieuxGeometriques: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Au point 1, tu as déjà démontré deux propriétés par le calcul. Les hauteurs d\'un triangle ' +
+            'Au point [[#points-droites-remarquables]], tu as déjà démontré deux propriétés par le calcul. Les hauteurs d\'un triangle ' +
               'sont concourantes, et $O$, $G$, $H$ sont alignés. Ce point donne la méthode commune à toutes ' +
               'ces démonstrations. Il l\'applique ensuite à quatre propriétés connues : du parallélogramme, ' +
               'du quadrilatère, du triangle rectangle et du cercle.',
@@ -1983,7 +1983,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Donc $AM=\\dfrac{BC}{2}$, pour tous $b$ et $c$. Conséquence : $MA=MB=MC$. Le milieu de l\'hypoténuse ' +
-                  'est donc le centre du cercle circonscrit (point 1).',
+                  'est donc le centre du cercle circonscrit (point [[#points-droites-remarquables]]).',
             },
           ],
         },
@@ -2008,7 +2008,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Comme $x^2+y^2=r^2$, ce produit scalaire est nul : $(PA) \\perp (PB)$, l\'angle $\\widehat{APB}$ ' +
-                  'est droit. Le sens inverse (la réciproque) est traité au point 4, comme un lieu. Le cas de ' +
+                  'est droit. Le sens inverse (la réciproque) est traité au point [[#lieux-elimination]], comme un lieu. Le cas de ' +
                   '$A$ et de $B$ aussi.',
             },
           ],
@@ -2102,7 +2102,7 @@ export const lieuxGeometriques: ChapterContent = {
               'deux droites (sécantes ou parallèles) ; des demi-droites ou un segment. Un cercle, parfois ' +
               'privé de quelques points ; une bande (la région entre deux parallèles, bords compris). Un ' +
               'polygone plein (carré) ou le contour d\'un polygone (losange, octogone).',
-            'Cette liste n\'est pas complète. Une astroïde (point 6), une parabole, une ellipse ou une hyperbole ' +
+            'Cette liste n\'est pas complète. Une astroïde (point [[#lieu-parametrique]]), une parabole, une ellipse ou une hyperbole ' +
               '([[6e-6h/coniques]]) sont aussi des lieux. Pour trouver la nature d\'un lieu, il faut souvent ' +
               'séparer des cas qui se ressemblent. Il y a un seuil, une somme ou une différence.',
           ],
@@ -2116,7 +2116,7 @@ export const lieuxGeometriques: ChapterContent = {
               'une somme, un rapport, un angle droit. C\'est différent des lieux du point suivant, faits avec ' +
               'la méthode des **génératrices**. Là, deux droites qui bougent dépendent d\'un paramètre commun ' +
               '$\\alpha$ à éliminer. C\'est aussi différent des lieux donnés par une **représentation paramétrique** ' +
-              '(point 6). Là, $x$ et $y$ dépendent d\'un même paramètre.',
+              '(point [[#lieu-parametrique]]). Là, $x$ et $y$ dépendent d\'un même paramètre.',
           ],
         },
         {
@@ -2127,7 +2127,7 @@ export const lieuxGeometriques: ChapterContent = {
               '**deux** choses. Tout point qui vérifie la condition est dans $E$. **Et** tout point de $E$ ' +
               'vérifie la condition : c\'est la **réciproque**.',
             'En coordonnées, une chaîne d\'**équivalences** (⟺) fait les deux d\'un coup. On l\'a fait pour ' +
-              'la médiatrice au point 1. Attention aux étapes qui ne sont pas des équivalences. Par exemple ' +
+              'la médiatrice au point [[#points-droites-remarquables]]. Attention aux étapes qui ne sont pas des équivalences. Par exemple ' +
               ': élever au carré une égalité dont les côtés peuvent avoir des signes différents. Ou diviser ' +
               'par une expression qui peut valoir 0. Ou parler d\'un angle, d\'une droite ou d\'un triangle ' +
               'qui n\'existe pas pour certains points.',
@@ -2511,7 +2511,7 @@ export const lieuxGeometriques: ChapterContent = {
               text:
                 'Note $n_1=\\sqrt{a_1^2+b_1^2}$ et $n_2=\\sqrt{a_2^2+b_2^2}$. $P$ est équidistant de $d_1$ et ' +
                   '$d_2$ ⟺ $\\dfrac{|a_1x+b_1y+c_1|}{n_1}=\\dfrac{|a_2x+b_2y+c_2|}{n_2}$. Règle utilisée : **distance ' +
-                  'd\'un point à une droite (point 1)**.',
+                  'd\'un point à une droite (point [[#points-droites-remarquables]])**.',
             },
             {
               kind: 'para',
@@ -2556,7 +2556,7 @@ export const lieuxGeometriques: ChapterContent = {
               text:
                 'L\'équation $x^2+y^2=r^2$ est celle du cercle de diamètre $[AB]$. Les points $A$ et $B$ vérifient ' +
                   'l\'équation, mais pas la condition. Le lieu est donc le cercle de diamètre $[AB]$ **privé de** ' +
-                  '$A$ **et de** $B$. Le point 3 démontrait le sens direct (Thalès). Ici, les équivalences donnent ' +
+                  '$A$ **et de** $B$. Le point [[#methode-generale-demonstration]] démontrait le sens direct (Thalès). Ici, les équivalences donnent ' +
                   'aussi la réciproque.',
             },
           ],
@@ -2900,7 +2900,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Les radars A(−3 ; 0) et B(3 ; 0) de la figure ci-dessus. Lance-les : leurs faisceaux tournent ' +
               'au même rythme et leur écart reste θ. Leur point de croisement P trace un arc de cercle qui ' +
               'passe par A et B. Fais aussi glisser P toi-même : il devient vert quand il voit [AB] sous ' +
-              'l’angle θ. Change θ : à 90°, on retrouve le cercle de diamètre [AB] du point 4.',
+              'l’angle θ. Change θ : à 90°, on retrouve le cercle de diamètre [AB] du point [[#lieux-elimination]].',
         },
         {
           kind: 'attention',
@@ -3206,7 +3206,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Élimine le paramètre. Puis lis la **restriction imposée par la situation** : longueurs positives, ' +
               'quart de plan, triangle non aplati, angle dans un intervalle.',
             'À reconnaître : un point qui voit $[AB]$ sous un angle **droit** est sur le cercle de diamètre ' +
-              '$[AB]$ (point 4). Exemple : une droite tourne autour d\'un point fixe. Le pied de la perpendiculaire ' +
+              '$[AB]$ (point [[#lieux-elimination]]). Exemple : une droite tourne autour d\'un point fixe. Le pied de la perpendiculaire ' +
               'menée d\'un autre point fixe à cette droite est sur un tel cercle. Sous un autre angle constant, ' +
               'le point est sur un **arc capable** (les radars ci-dessus).',
           ],
@@ -3363,7 +3363,7 @@ export const lieuxGeometriques: ChapterContent = {
               '$t$ parcourt son domaine. Une racine carrée est positive, un cosinus reste dans $[-1\\,;1]$, ' +
               'une fraction $\\dfrac{1}{t+a}$ ne vaut jamais 0.',
             '**Vérifier la réciproque** : chaque point de la partie annoncée est-il atteint par au moins ' +
-              'une valeur de $t$ ? C\'est la même exigence qu\'au point 4 : le lieu, tout le lieu, rien que ' +
+              'une valeur de $t$ ? C\'est la même exigence qu\'au point [[#lieux-elimination]] : le lieu, tout le lieu, rien que ' +
               'le lieu.',
           ],
         },

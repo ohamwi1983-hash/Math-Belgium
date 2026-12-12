@@ -933,7 +933,7 @@ export const sectionsFinance: ChapterSection[] = [
       {
         kind: 'application',
         titre: 'Comparer deux offres de crédit',
-        text: R`Une offre annonce un taux d'intérêt bas mais des frais de dossier élevés, une autre l'inverse : laquelle choisir ? Pour répondre à cette question, la loi impose d'afficher le **TAEG** dans toute publicité chiffrée pour un crédit. Le prêteur calcule un taux annuel bien précis. On additionne la valeur actuelle de **tout** ce que l'emprunteur paie : mensualités, frais, assurances obligatoires. Avec ce taux, ce total est égal au montant vraiment reçu. C'est l'équation du point 13, résolue pour le taux. Deux offres de même durée se comparent alors par un seul nombre. Le TAEG le plus bas est l'offre la moins chère.`,
+        text: R`Une offre annonce un taux d'intérêt bas mais des frais de dossier élevés, une autre l'inverse : laquelle choisir ? Pour répondre à cette question, la loi impose d'afficher le **TAEG** dans toute publicité chiffrée pour un crédit. Le prêteur calcule un taux annuel bien précis. On additionne la valeur actuelle de **tout** ce que l'emprunteur paie : mensualités, frais, assurances obligatoires. Avec ce taux, ce total est égal au montant vraiment reçu. C'est l'équation du point [[#annuites]], résolue pour le taux. Deux offres de même durée se comparent alors par un seul nombre. Le TAEG le plus bas est l'offre la moins chère.`,
         domaines: ['Économie', 'Droit de la consommation'],
       },
       {

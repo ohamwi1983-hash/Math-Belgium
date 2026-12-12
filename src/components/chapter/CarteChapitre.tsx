@@ -105,11 +105,16 @@ export function BarreProgression({ lues, total }: { lues: number; total: number 
   )
 }
 
-/** « point 3 / 8 » ; quand le professeur a rangé les points autrement (« Mon ordre des points », 0023 : le numéro reste
- * celui du site), « point 5 · 1er sur 8 ». */
-export function texteRangPoint(section: { number: number } | undefined, index: number, total: number): string {
-  if (!section || section.number === index + 1) return `point ${index + 1} / ${total}`
-  return `point ${section.number} · ${index === 0 ? '1er' : `${index + 1}e`} sur ${total}`
+/** « point 3 / 8 » — numéro AFFICHÉ (« Mon ordre des points » : depuis le 12/12/2026 le rang EST le numéro) sur le nombre
+ * de points numérotés ; point masqué (professeur) : « point masqué ». */
+export function texteRangPoint(section: { number: number } | undefined, total: number): string {
+  if (!section) return ''
+  return section.number > 0 ? `point ${section.number} / ${total}` : 'point masqué, sans numéro'
+}
+
+/** Nombre de points NUMÉROTÉS d'une vue (les points masqués du professeur n'ont pas de numéro). */
+export function pointsNumerotes(sections: readonly { number: number }[]): number {
+  return sections.filter((s) => s.number > 0).length
 }
 
 /** Chapitre qui suit dans l'année, dans l'ordre qui s'applique au site (professeur connecté, classe de l'élève — code
@@ -132,19 +137,22 @@ export function BlocReprendre({ chapter, etat, aller, durees }: { chapter: Chapt
   const sections = chapter.sections
   if (!sections.length) return null
   const total = sections.length
+  const numerotes = pointsNumerotes(sections)
   const cible = pointAReprendre(chapter, etat)
   if (!cible) return <FinChapitre chapter={chapter} aller={aller} suivant={chapitreSuivant(chapter, ordre)} />
   const commence = etat.derniere !== null || etat.lues.length > 0
   const rang = sections.indexOf(cible) + 1
+  // « Mon ordre des points » : le numéro affiché EST le rang (points masqués du professeur : sans numéro, nommés).
+  const ici = cible.number > 0 ? `point ${cible.number} sur ${numerotes}` : `point « ${titreCourt(cible)} » (masqué pour vos élèves)`
   return (
     <div className="parcours-tete ge-reprendre no-export">
       <div className="ge-reprendre-tete">
-        <p className="ge-reprendre-titre">{commence ? (cible.number === rang ? `Tu en es au point ${rang} sur ${total}` : `Tu en es au point ${cible.number} (le ${rang === 1 ? '1er' : `${rang}e`} sur ${total})`) : `${total} points à lire, un par écran`}</p>
+        <p className="ge-reprendre-titre">{commence ? `Tu en es au ${ici}` : `${numerotes} points à lire, un par écran`}</p>
         <p className="ge-reprendre-duree">
           ≈ {durees[cible.id] ?? 1} min<span className="sr-only"> pour ce point</span>
         </p>
       </div>
-      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={commence ? rang : 0} aria-label={commence ? (cible.number === rang ? `Point ${rang} sur ${total}` : `Point ${cible.number}, le ${rang === 1 ? '1er' : `${rang}e`} sur ${total}`) : 'Pas encore commencé'}>
+      <div className="barre" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={commence ? rang : 0} aria-label={commence ? `P${ici.slice(1)}` : 'Pas encore commencé'}>
         <span style={{ width: `${commence ? (100 * rang) / total : 0}%` }} />
       </div>
       <LienVue cible={cible.id} aller={aller} className="btn-reprendre">
@@ -255,10 +263,10 @@ export function ListeEtapes({
                     aria-current={enCours ? 'step' : undefined}
                   >
                     <span className="pastille" aria-hidden="true">
-                      {lue ? <Icone nom="coche" taille={15} /> : s.number}
+                      {lue ? <Icone nom="coche" taille={15} /> : s.number || '–'}
                     </span>
                     <span className="etape-nom">
-                      <span className="sr-only">Point {s.number} : </span>
+                      <span className="sr-only">{s.number > 0 ? `Point ${s.number}` : 'Point masqué, sans numéro'} : </span>
                       {titreCourt(s)}
                       {lue && <span className="sr-only"> (compris)</span>}
                       {masque && (

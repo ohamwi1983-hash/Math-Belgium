@@ -58,7 +58,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             'cosinus se rapproche alors de 1, et son sinus de 0. Quand θ se rapproche de 90°, ' +
             'c\'est l\'inverse. M(θ) se rapproche de l\'axe vertical : son cosinus se rapproche de 0, ' +
             'et son sinus de 1. Retiens ça : ça t\'aide à retrouver de tête le sens d\'une valeur ' +
-            'remarquable, sans recalculer (point 3).',
+            'remarquable, sans recalculer (point [[#remarquables]]).',
         ],
       },
     ],
@@ -595,9 +595,9 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           label: 'Étendre aux 3 autres quadrants',
           items: [
             'Une valeur remarquable hors du premier quadrant se retrouve en 2 étapes. D\'abord, ' +
-              'cherche son **angle du premier quadrant** (point 1) et lis sa valeur dans le ' +
+              'cherche son **angle du premier quadrant** (point [[#cercle]]) et lis sa valeur dans le ' +
               'tableau ci-dessus. Ensuite, applique-lui le **signe** du quadrant de départ ' +
-              '(tableau de signes, point 1).',
+              '(tableau de signes, point [[#cercle]]).',
           ],
         },
         {
@@ -965,7 +965,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'methode',
           items: [
             'Trouve l\'angle de référence α₀. C\'est l\'angle aigu dont le sin, le cos ou la tan vaut |k| ' +
-              '(k sans son signe). Utilise la table des valeurs remarquables (point 3).',
+              '(k sans son signe). Utilise la table des valeurs remarquables (point [[#remarquables]]).',
             'Déduis-en les 2 solutions, par la symétrie adaptée. Pour sin α = k : α₀ et ' +
               '180° − α₀ si k > 0 (ou 180° + α₀ et 360° − α₀ si k < 0). Pour cos α = k : α₀ et ' +
               '360° − α₀ si k > 0 (ou 180° − α₀ et 180° + α₀ si k < 0).',
@@ -1416,7 +1416,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             'Si un angle est obtus (plus grand que 90°), le pied H peut tomber à l\'extérieur du ' +
               'segment [AB]. Le raisonnement reste le même. Seule différence : un des angles utilisés ' +
               'dans le triangle rectangle est le **supplémentaire** de l\'angle du triangle ABC. Comme ' +
-              'sin(180°−x) = sin x (angles associés, point 4), la conclusion finale ne change pas.',
+              'sin(180°−x) = sin x (angles associés, point [[#associes]]), la conclusion finale ne change pas.',
           ],
         },
         {
@@ -1435,7 +1435,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Avec 2 côtés et un angle **non compris**, la loi des sinus donne le sinus d\'un ' +
             'deuxième angle. Mais un sinus ne suffit pas à fixer un angle entre 0° et 180°. En ' +
-            'effet, B̂ et 180° − B̂ ont le même sinus (angles supplémentaires, point 4). Il faut donc ' +
+            'effet, B̂ et 180° − B̂ ont le même sinus (angles supplémentaires, point [[#associes]]). Il faut donc ' +
             'tester les deux angles possibles, les deux « candidats ».',
         },
         {
@@ -1667,7 +1667,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Place A à l\'origine d\'un repère, et B sur l\'axe horizontal, à distance c. C a ' +
             'alors pour coordonnées (b cos Â ; b sin Â). C\'est exactement M(θ) sur le cercle ' +
-            'trigonométrique (point 1), mais sur un cercle de rayon b au lieu de 1.',
+            'trigonométrique (point [[#cercle]]), mais sur un cercle de rayon b au lieu de 1.',
         },
         {
           kind: 'illustration',
@@ -1695,7 +1695,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             { kind: 'para', text: 'Développe : $a^2 = c^2 - 2bc\\cos \\hat{A} + b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A}$' },
             {
               kind: 'para',
-              text: 'Utilise l\'identité fondamentale (point 2) : $b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A} = b^2(\\cos^2 \\hat{A}+\\sin^2 \\hat{A}) = b^2$',
+              text: 'Utilise l\'identité fondamentale (point [[#identite]]) : $b^2\\cos^2 \\hat{A} + b^2\\sin^2 \\hat{A} = b^2(\\cos^2 \\hat{A}+\\sin^2 \\hat{A}) = b^2$',
             },
             { kind: 'para', text: 'Résultat : $a^2 = b^2+c^2-2bc\\cos \\hat{A}$' },
           ],
@@ -1706,7 +1706,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           text:
             'Dans cette démonstration, rien n\'oblige Â à être aigu. Si Â est obtus, C passe à ' +
             'gauche de A, et b cos Â devient négatif. C\'est comme cos θ dans le quadrant II du cercle ' +
-            'trigonométrique. C\'est la définition de cos par le cercle (point 1) qui rend la formule ' +
+            'trigonométrique. C\'est la définition de cos par le cercle (point [[#cercle]]) qui rend la formule ' +
             'valable pour **tous** les triangles. Le terme $-2bc\\cos\\hat{A}$ corrige Pythagore. Il ' +
             'est négatif si Â est aigu ($a^2 < b^2+c^2$), nul si Â est droit. Il est positif si Â est ' +
             'obtus ($a^2 > b^2+c^2$), comme pour la charpente plus bas, où cos 100° < 0.',
@@ -2572,8 +2572,8 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           kind: 'para',
           text:
             'Un quiz vrai/faux qui couvre tout ce chapitre. Il a 10 thèmes, dans l\'ordre des points : ' +
-            'un par point, plus un second thème pour trois points. Ce sont les points 5 (équations à ' +
-            'transformer et rotations), 6 (aire et cas ambigu) et 7 (forces, caps et visées). ' +
+            'un par point, plus un second thème pour trois points. Ce sont les points [[#equations]] (équations à ' +
+            'transformer et rotations), [[#triangle]] (aire et cas ambigu) et [[#triangulation]] (forces, caps et visées). ' +
             'Choisis-le librement.',
         },
         {

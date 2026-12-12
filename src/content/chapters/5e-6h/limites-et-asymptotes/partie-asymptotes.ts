@@ -53,7 +53,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'courbe approche d\'aussi près que tu veux, en général sans l\'atteindre. « En ' +
           'général » seulement : une courbe peut croiser son asymptote, parfois plusieurs fois. ' +
           'Ce qui compte, c\'est qu\'elle s\'en rapproche sans fin aux extrémités : tout à gauche ou ' +
-          'tout à droite du graphique. Tu le verras dans l\'étude complète, au point 16.',
+          'tout à droite du graphique. Tu le verras dans l\'étude complète, au point [[#etude-fonction]].',
       },
       {
         kind: 'definition',
@@ -486,7 +486,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         text:
           'La courbe d\'une fonction touche une asymptote verticale $x=a$ en un point au plus. C\'est $(a\\,;f(a))$, ' +
           'si $a$ est dans le domaine. Une fonction rationnelle ne la touche jamais : $a$ est exclu. ' +
-          'Une asymptote horizontale ou oblique peut être croisée, même une infinité de fois (point 14). ' +
+          'Une asymptote horizontale ou oblique peut être croisée, même une infinité de fois (point [[#lecture-graphique]]). ' +
           'Il peut y avoir autant d\'asymptotes verticales que l\'on veut : la fonction tangente en a une infinité. ' +
           'Mais de chaque côté, la courbe suit au plus **une** droite : ' +
           'une horizontale ou une oblique, jamais les deux. Cela fait au plus deux asymptotes non verticales.',
@@ -535,7 +535,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         kind: 'para',
         text:
           'Une **fonction irrationnelle** contient $x$ sous une racine carrée, comme $\\sqrt{x^2+4}-\\sqrt{x^2-4}$. ' +
-          'Ses asymptotes se cherchent comme au point 12, avec deux précautions. Le domaine coupe souvent la droite ' +
+          'Ses asymptotes se cherchent comme au point [[#asymptotes-cauchy]], avec deux précautions. Le domaine coupe souvent la droite ' +
           'en morceaux. Et les deux côtés, $-\\infty$ et $+\\infty$, ne se ressemblent pas toujours.',
       },
       {
@@ -547,7 +547,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
             'du côté où la fonction existe : le domaine impose parfois un seul côté.',
           '**Asymptotes horizontales** : calcule la limite en $+\\infty$ et la limite en $-\\infty$, **séparément**. ' +
             'Contrairement aux fonctions rationnelles, les deux résultats peuvent être différents.',
-          '**Asymptote oblique** : par les formules de Cauchy (point 12). Seulement du côté où il n\'y a pas ' +
+          '**Asymptote oblique** : par les formules de Cauchy (point [[#asymptotes-cauchy]]). Seulement du côté où il n\'y a pas ' +
             'd\'asymptote horizontale : de chaque côté, la courbe suit au plus une droite.',
         ],
       },
@@ -1024,7 +1024,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
             kind: 'para',
             text:
               '**1.** Si le degré de $N$ dépassait celui de $D$, la limite en $+\\infty$ serait infinie ' +
-              '(comparaison des degrés, point 9). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
+              '(comparaison des degrés, point [[#rationnelles-infini]]). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
               'le degré de $D$.',
           },
           {
@@ -1153,7 +1153,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
             kind: 'para',
             text:
               '**Le cas de** $f_3$ ($x$ en radians). Le nombre $\\cos 3x$ reste entre $-1$ et 1. Divisé par un $x$ qui part ' +
-              'vers $\\pm\\infty$, il tend vers 0 (théorème du sandwich, point 6). La courbe oscille autour de $y=1$ et la recoupe ' +
+              'vers $\\pm\\infty$, il tend vers 0 (théorème du sandwich, point [[#sandwich-comparaison]]). La courbe oscille autour de $y=1$ et la recoupe ' +
               '**une infinité de fois**. Elle s\'en rapproche quand même aux extrémités : $y=1$ est bien une asymptote.',
           },
           {
@@ -1764,7 +1764,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           tag: 'interprétation',
           text:
             '$k \\approx 0{,}098$ N·s²/m². La vitesse limite est l\'asymptote horizontale : la vitesse s\'en ' +
-            'rapproche sans jamais la dépasser. C\'est le parachutiste du point 4, vu par les forces.',
+            'rapproche sans jamais la dépasser. C\'est le parachutiste du point [[#limites-infinies]], vu par les forces.',
         },
         illustration: {
           kind: 'curvePlot',
@@ -1791,7 +1791,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         text:
           'Prends $f(x)=\\dfrac{(40+x^{16})^2-1600}{x^{16}}$. En développant, $f(x)=x^{16}+80$ pour $x \\neq 0$ : la limite en 0 vaut 80. ' +
           'Pourtant, en $x=0{,}1$, la calculatrice affiche 0. Elle calcule avec 15 chiffres : $40+10^{-16}$ devient 40, et le ' +
-          'numérateur devient 0. Un tableau de valeurs donne une idée, jamais une preuve : simplifie d\'abord (voir le point 8).',
+          'numérateur devient 0. Un tableau de valeurs donne une idée, jamais une preuve : simplifie d\'abord (voir le point [[#rationnelles-reel]]).',
       },
       {
         kind: 'entrainement',
@@ -2121,7 +2121,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
         kind: 'astuce',
         label: 'Recouper le résultat par 2 méthodes indépendantes',
         text:
-          'Fais comme pour l\'asymptote oblique du point 12. La division euclidienne ' +
+          'Fais comme pour l\'asymptote oblique du point [[#asymptotes-cauchy]]. La division euclidienne ' +
           '**et** les formules de Cauchy ($m=\\lim f(x)/x$, $p=\\lim\\,[f(x)-mx]$) doivent toujours donner ' +
           '**la même** droite. C\'est un bon moyen de repérer une erreur de calcul avant de conclure.',
       },
@@ -2191,7 +2191,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
             tag: 'domaine — sous la racine, positif ou nul',
             text: '$4x^2+3x = x(4x+3) \\geq 0$. Ce produit s\'annule en $-\\dfrac{3}{4}$ et en 0, et il est positif à l\'extérieur. Domaine $= \\left]-\\infty\\,;-\\dfrac{3}{4}\\right] \\cup [0\\,;+\\infty[$.',
           },
-          { tag: 'asymptote verticale ?', text: 'Il n\'y a aucun dénominateur : aucune asymptote verticale (point 13).' },
+          { tag: 'asymptote verticale ?', text: 'Il n\'y a aucun dénominateur : aucune asymptote verticale (point [[#asymptotes-irrationnelles]]).' },
           {
             tag: 'en +∞ — forme ∞ − ∞, expression conjuguée',
             text: 'Pour $x>0$, avec la conjuguée, $\\sqrt{4x^2+3x}-2x$ s\'écrit $\\dfrac{3x}{\\sqrt{4x^2+3x}+2x}$. Divise par $x$ : $\\dfrac{3}{\\sqrt{4+\\frac{3}{x}}+2}$ tend vers $\\dfrac{3}{4}$. Donc $f(x) \\to \\dfrac{3}{4}+1 = \\dfrac{7}{4}$ : asymptote horizontale $y=\\dfrac{7}{4}$ en $+\\infty$.',
@@ -2213,7 +2213,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           tag: 'synthèse complète',
           text:
             'Aucune asymptote verticale. À droite, asymptote horizontale $y=\\dfrac{7}{4}$ ; à gauche, asymptote ' +
-            'oblique $y=-4x+\\dfrac{1}{4}$. Deux côtés, deux asymptotes différentes : c\'est le cas des racines carrées (point 13).',
+            'oblique $y=-4x+\\dfrac{1}{4}$. Deux côtés, deux asymptotes différentes : c\'est le cas des racines carrées (point [[#asymptotes-irrationnelles]]).',
         },
         illustration: {
           kind: 'curvePlot',

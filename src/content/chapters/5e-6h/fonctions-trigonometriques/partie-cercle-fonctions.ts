@@ -167,7 +167,7 @@ export const sectionsCercleFonctions: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          "Ce nombre $x$ mesure aussi l'angle $\\widehat{AOM}$ en **radians**, comme au point 2. " +
+          "Ce nombre $x$ mesure aussi l'angle $\\widehat{AOM}$ en **radians**, comme au point [[#arcs-secteurs]]. " +
           "En effet, sur un cercle de rayon 1, un angle de 1 radian découpe un arc de longueur 1. " +
           "Le demi-tour (l'angle plat) découpe un demi-cercle, de longueur $\\pi$ : il mesure $\\pi$ radians. " +
           "Donc $1$ radian vaut $\\dfrac{180^\\circ}{\\pi} \\approx 57{,}3^\\circ$.",
@@ -290,7 +290,7 @@ export const sectionsCercleFonctions: ChapterSection[] = [
           "C'est la vraie définition de cos et sin, pour n'importe quel réel. " +
           "Elle ne vaut pas seulement pour un angle aigu (plus petit qu'un angle droit) d'un triangle rectangle.",
           "La tangente $\\tan x$ se lit sur une autre droite : la tangente au cercle en $A$. " +
-          "Tu la retrouveras au point 7.",
+          "Tu la retrouveras au point [[#tangente]].",
         ],
       },
       {

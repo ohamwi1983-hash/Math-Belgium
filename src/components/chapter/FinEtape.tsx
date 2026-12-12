@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { pointDe } from '../../lib/ordrePoints'
 import { Link } from 'react-router-dom'
 import type { ChapterSection } from '../../content/types'
 import { estGenerateurMigre, generatorLink } from '../../lib/generatorLink'
@@ -76,7 +77,7 @@ export function FinEtape({
     <aside className="ge-fin-etape no-export" aria-labelledby={`fin-${section.id}`}>
       <div className="ge-fin-bravo">
         <h3 id={`fin-${section.id}`}>
-          Tu as fini le point {section.number} <span aria-hidden="true">🎉</span>
+          Tu as fini le {pointDe(section)} <span aria-hidden="true">🎉</span>
         </h3>
         <p>
           {cartes.length === 0

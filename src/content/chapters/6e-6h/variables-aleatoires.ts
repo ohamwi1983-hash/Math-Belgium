@@ -952,7 +952,7 @@ export const variablesAleatoires: ChapterContent = {
                 'La loi binomiale $\\mathcal{B}(200\\,;0{,}02)$, regroupée par paires de valeurs de $k$. ' +
                 'Les barres vertes ($k\\leq5$, le seuil de tolérance) cumulent $P(X\\leq5)\\approx0{,}787$, ' +
                 'soit environ 78,7 %. Pour décider « accepter ou rejeter le lot », on additionne ' +
-                'les barres vertes. La loi de Poisson de paramètre $\\lambda=200\\times0{,}02=4$ (point 8) ' +
+                'les barres vertes. La loi de Poisson de paramètre $\\lambda=200\\times0{,}02=4$ (point [[#loipoisson]]) ' +
                 'donne presque la même valeur, $0{,}785$. Ses calculs sont bien plus courts.',
             },
           ],
@@ -1092,7 +1092,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'astuce',
           label: 'Strict ou large : aucune différence en continu',
-          text: "On a $P(X=a)=0$ pour toute valeur isolée. Donc ajouter ou retirer une borne ne change **jamais** la probabilité d'un intervalle. $P(a<X<b)$ et $P(a\\leq X\\leq b)$ valent toujours pareil : $F(b)-F(a)$. C'est l'inverse du cas discret. Là, la valeur frontière $X=k$ pèse un vrai $P(X=k)$. Elle fait se recouvrir « au moins $k$ » et « au plus $k$ » (point 1).",
+          text: "On a $P(X=a)=0$ pour toute valeur isolée. Donc ajouter ou retirer une borne ne change **jamais** la probabilité d'un intervalle. $P(a<X<b)$ et $P(a\\leq X\\leq b)$ valent toujours pareil : $F(b)-F(a)$. C'est l'inverse du cas discret. Là, la valeur frontière $X=k$ pèse un vrai $P(X=k)$. Elle fait se recouvrir « au moins $k$ » et « au plus $k$ » (point [[#variablesdiscretes]]).",
         },
         {
           kind: 'exempleLibre',
@@ -1198,7 +1198,7 @@ export const variablesAleatoires: ChapterContent = {
           caption:
             'Rappel du chapitre « Intégrales et primitives ». La valeur moyenne de f sur [a ; b] est ' +
             'la hauteur du rectangle de même aire. Pour une densité, l’aire totale vaut 1. Sa valeur ' +
-            'moyenne sur [u ; v] vaut donc 1/(v − u) : c’est la hauteur de la densité uniforme (point 5). ' +
+            'moyenne sur [u ; v] vaut donc 1/(v − u) : c’est la hauteur de la densité uniforme (point [[#loiuniformecontinue]]). ' +
             'Attention : E(X) n’est pas cette valeur moyenne. C’est la moyenne des valeurs t, ' +
             'pondérées par f(t).',
         },
@@ -1306,12 +1306,12 @@ export const variablesAleatoires: ChapterContent = {
               kind: 'featureTable',
               headers: ['Variable', 'Nature, outil', 'Remarque'],
               rows: [
-                ['Appels en une heure', 'discrète, somme', 'valeurs 0, 1, 2, … sans maximum (Poisson, point 8)'],
+                ['Appels en une heure', 'discrète, somme', 'valeurs 0, 1, 2, … sans maximum (Poisson, point [[#loipoisson]])'],
                 ["Temps d'attente", 'continue, intégrale', '$P(X=3)=0$'],
-                ['« Pile » en 10 lancers', 'discrète, somme', 'valeurs 0 à 10 (binomiale, point 2)'],
-                ["Masse d'une pomme", 'continue, intégrale', 'souvent une loi normale (point 6)'],
+                ['« Pile » en 10 lancers', 'discrète, somme', 'valeurs 0 à 10 (binomiale, point [[#loibinomiale]])'],
+                ["Masse d'une pomme", 'continue, intégrale', 'souvent une loi normale (point [[#loinormale]])'],
                 ['Note entière sur 20', 'discrète, somme', '21 valeurs possibles'],
-                ["Angle d'arrêt de la roue", 'continue, intégrale', 'uniforme sur $[0\\,;360]$ (point 5)'],
+                ["Angle d'arrêt de la roue", 'continue, intégrale', 'uniforme sur $[0\\,;360]$ (point [[#loiuniformecontinue]])'],
               ],
             },
           ],
@@ -1550,7 +1550,7 @@ export const variablesAleatoires: ChapterContent = {
             "La courbe en cloche apparaît d'abord chez **Abraham de Moivre**, en 1733. Il cherche à " +
             "calculer des probabilités binomiales pour un très grand nombre de lancers de pièce. Il " +
             "découvre qu'elles suivent de près une courbe en cloche. C'est la première approximation " +
-            "normale de la binomiale, celle du point 7. **Carl Friedrich Gauss** la retrouve en 1809, en " +
+            "normale de la binomiale, celle du point [[#extensionsbayes]]. **Carl Friedrich Gauss** la retrouve en 1809, en " +
             "étudiant les erreurs de mesure des astronomes. Les erreurs se répartissent de façon " +
             "symétrique autour de la vraie valeur. Les petites sont bien plus fréquentes que les " +
             "grandes. D'où le nom de « courbe de Gauss ». **Pierre-Simon de Laplace** publie ensuite " +
@@ -1648,11 +1648,11 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: '$E(Z)=a\\,E(X)+b=\\dfrac{\\mu}{\\sigma}-\\dfrac{\\mu}{\\sigma}=0$ — **espérance de** $aX+b$ **(point 1)**.',
+              text: '$E(Z)=a\\,E(X)+b=\\dfrac{\\mu}{\\sigma}-\\dfrac{\\mu}{\\sigma}=0$ — **espérance de** $aX+b$ **(point [[#variablesdiscretes]])**.',
             },
             {
               kind: 'para',
-              text: '$V(Z)=a^2\\,V(X)=\\dfrac{\\sigma^2}{\\sigma^2}=1$, donc $\\sigma(Z)=1$ — **variance de** $aX+b$ **(point 1)**.',
+              text: '$V(Z)=a^2\\,V(X)=\\dfrac{\\sigma^2}{\\sigma^2}=1$, donc $\\sigma(Z)=1$ — **variance de** $aX+b$ **(point [[#variablesdiscretes]])**.',
             },
             {
               kind: 'para',
@@ -2003,7 +2003,7 @@ export const variablesAleatoires: ChapterContent = {
             { kind: 'para', text: '$p = p_1\\times p_2 = 0{,}5\\times0{,}3 = 0{,}15$' },
             {
               kind: 'para',
-              text: 'Pour trouver le $n$ minimal tel que $P(\\text{au moins 1 succès})>0{,}8$ avec ce $p$ composé : $n>\\dfrac{\\ln(0{,}2)}{\\ln(0{,}85)}\\approx9{,}90$, donc $n=10$. C\'est la même résolution par logarithme qu\'au point 2. Seule différence : ce $p$ est obtenu par une multiplication, au lieu d\'être donné directement.',
+              text: 'Pour trouver le $n$ minimal tel que $P(\\text{au moins 1 succès})>0{,}8$ avec ce $p$ composé : $n>\\dfrac{\\ln(0{,}2)}{\\ln(0{,}85)}\\approx9{,}90$, donc $n=10$. C\'est la même résolution par logarithme qu\'au point [[#loibinomiale]]. Seule différence : ce $p$ est obtenu par une multiplication, au lieu d\'être donné directement.',
             },
             {
               kind: 'illustration',
@@ -2137,7 +2137,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'astuce',
           label: 'Toujours pondérer par le poids de chaque catégorie',
-          text: "Faire la moyenne simple des 3 probabilités conditionnelles donne $(0{,}1+0{,}2+0{,}4)\\div3\\approx0{,}233$. C'est faux : les catégories n'ont pas le même poids. C'est exactement le même piège que pour l'espérance au point 1 ! La formule des probabilités totales pondère chaque $P(S\\mid C_i)$ par $P(C_i)$ : ça donne $0{,}22$, pas $0{,}233$.",
+          text: "Faire la moyenne simple des 3 probabilités conditionnelles donne $(0{,}1+0{,}2+0{,}4)\\div3\\approx0{,}233$. C'est faux : les catégories n'ont pas le même poids. C'est exactement le même piège que pour l'espérance au point [[#variablesdiscretes]] ! La formule des probabilités totales pondère chaque $P(S\\mid C_i)$ par $P(C_i)$ : ça donne $0{,}22$, pas $0{,}233$.",
         },
         { kind: 'subheading', text: "Approximation d'une loi binomiale par une loi normale" },
         {
@@ -2185,7 +2185,7 @@ export const variablesAleatoires: ChapterContent = {
         {
           kind: 'attention',
           label: 'Deux approximations de la binomiale, deux régimes',
-          text: "L'approximation par une loi de Poisson (point 8 : $n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) sert pour un $p$ proche de 0 (événement rare). L'approximation par une loi normale ($n>30$, $0{,}3<p<0{,}7$) sert pour un $p$ plus central. Avec les conventions de ce cours, un $p$ entre les deux, comme $p=0{,}2$, ne rentre dans aucune. On calcule alors avec la binomiale exacte (calculatrice). En pratique, pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale reste excellente. Les conditions du cours sont prudentes : ce ne sont pas des lois de la nature.",
+          text: "L'approximation par une loi de Poisson (point [[#loipoisson]] : $n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) sert pour un $p$ proche de 0 (événement rare). L'approximation par une loi normale ($n>30$, $0{,}3<p<0{,}7$) sert pour un $p$ plus central. Avec les conventions de ce cours, un $p$ entre les deux, comme $p=0{,}2$, ne rentre dans aucune. On calcule alors avec la binomiale exacte (calculatrice). En pratique, pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale reste excellente. Les conditions du cours sont prudentes : ce ne sont pas des lois de la nature.",
         },
         { kind: 'subheading', text: 'La correction de continuité' },
         {
@@ -2654,14 +2654,14 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'methode',
           label: 'Trois questions pour choisir',
           items: [
-            "La variable **compte**-t-elle (discrète) ou **mesure**-t-elle (continue) ? (point 4)",
+            "La variable **compte**-t-elle (discrète) ou **mesure**-t-elle (continue) ? (point [[#discreteoucontinue]])",
             "Si elle compte des succès sur des épreuves : le nombre d'épreuves est-il fixé ? La probabilité reste-t-elle la même d'une épreuve à l'autre (binomiale) ? Ou change-t-elle parce qu'on tire sans remise (hypergéométrique) ? Si elle compte des événements sur un intervalle, sans nombre d'épreuves : Poisson.",
             "Si elle mesure : toutes les valeurs d'un intervalle également probables (uniforme), ou concentration autour d'une moyenne (normale) ?",
           ],
         },
         {
           kind: 'piege',
-          text: "Aucune loi du chapitre ne convient toujours. Parfois, la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise. Par exemple, un joueur progresse à chaque essai. Ce n'est alors ni binomial ni hypergéométrique. On construit la loi « à la main », avec un arbre ([[6e-6h/probabilites#tiragesarbres]]) et le point 1. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
+          text: "Aucune loi du chapitre ne convient toujours. Parfois, la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise. Par exemple, un joueur progresse à chaque essai. Ce n'est alors ni binomial ni hypergéométrique. On construit la loi « à la main », avec un arbre ([[6e-6h/probabilites#tiragesarbres]]) et le point [[#variablesdiscretes]]. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
         },
         {
           kind: 'entrainement',

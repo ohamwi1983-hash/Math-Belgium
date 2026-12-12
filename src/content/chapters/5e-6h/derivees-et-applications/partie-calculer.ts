@@ -54,7 +54,7 @@ export const sectionsCalculer: ChapterSection[] = [
         label: 'Rappel — domaine de dérivabilité et fonction dérivée',
         items: [
           'f est **dérivable en a** si f′(a) existe. La limite du taux d\'accroissement en a doit donc être un nombre réel (pas ±∞, pas indéfinie). Le **domaine de dérivabilité** de f, noté $\\text{dom}_d f$, est l\'ensemble des réels où f est dérivable. Il peut être plus petit que dom f, le domaine de f (les x pour lesquels f(x) se calcule). Par exemple, $\\sqrt{x}$ est définie en 0, mais pas dérivable en 0 !',
-          'Calcule f′(a) par la définition (point 1), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
+          'Calcule f′(a) par la définition (point [[#nombre-derive]]), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
         ],
       },
       {
@@ -113,7 +113,7 @@ export const sectionsCalculer: ChapterSection[] = [
       {
         kind: 'para',
         text:
-          'D\'où vient ce tableau ? Chaque ligne se démontre avec la définition du nombre dérivé, comme au point 1. Les démonstrations de ce point traitent k, $x^n$, $\\dfrac{1}{x}$ et $\\sqrt{x}$. La tangente se démontre au point 4. Le sinus et le cosinus sont admis.',
+          'D\'où vient ce tableau ? Chaque ligne se démontre avec la définition du nombre dérivé, comme au point [[#nombre-derive]]. Les démonstrations de ce point traitent k, $x^n$, $\\dfrac{1}{x}$ et $\\sqrt{x}$. La tangente se démontre au point [[#regles-derivation]]. Le sinus et le cosinus sont admis.',
       },
       {
         kind: 'exempleLibre',
@@ -133,7 +133,7 @@ export const sectionsCalculer: ChapterSection[] = [
           {
             kind: 'para',
             text:
-              'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point 1.',
+              'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point [[#nombre-derive]].',
           },
           { kind: 'para', text: '**a.** $f(x) = 1/x$ ($x \\in \\mathbb{R}_0$)' },
           {
@@ -371,7 +371,7 @@ export const sectionsCalculer: ChapterSection[] = [
           { tag: 'taux d\'accroissement en 0', text: '$\\dfrac{|0+h|-|0|}{h} = \\dfrac{|h|}{h}$' },
           { tag: 'à gauche et à droite', text: 'Pour $h < 0$, $|h| = -h$ : le taux vaut $-1$. Pour $h > 0$, $|h| = h$ : il vaut $1$.' },
         ],
-        result: { tag: 'conclusion', text: 'Les limites à gauche ($-1$) et à droite ($1$) sont différentes. Le taux n\'a donc pas de limite en 0 : f n\'est pas dérivable en 0. La courbe y fait un coin (point 6).' },
+        result: { tag: 'conclusion', text: 'Les limites à gauche ($-1$) et à droite ($1$) sont différentes. Le taux n\'a donc pas de limite en 0 : f n\'est pas dérivable en 0. La courbe y fait un coin (point [[#points-non-derivables]]).' },
         illustration: {
           kind: 'curvePlot',
           curves: [{ fn: (x) => Math.abs(x), tone: 'accent' }],
@@ -409,7 +409,7 @@ export const sectionsCalculer: ChapterSection[] = [
           '**Somme** — $(u+v)\' = u\'+v\'$ (chaque terme se dérive indépendamment).',
           '**Produit** — $(u \\cdot v)\' = u\'v + uv\'$.',
           '**Quotient** — $(u/v)\' = \\dfrac{u\'v - uv\'}{v^2}$ (l\'ordre compte dans le numérateur : u\' **en premier**).',
-          '**Composée (chaîne)** — une fonction appliquée au résultat d\'une autre. Si $f(x)=g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$. Dérive « de l\'extérieur vers l\'intérieur », puis multiplie par la dérivée de l\'intérieur (point 5).',
+          '**Composée (chaîne)** — une fonction appliquée au résultat d\'une autre. Si $f(x)=g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$. Dérive « de l\'extérieur vers l\'intérieur », puis multiplie par la dérivée de l\'intérieur (point [[#derivee-composee]]).',
         ],
       },
       {
@@ -448,7 +448,7 @@ export const sectionsCalculer: ChapterSection[] = [
         kind: 'astuce',
         label: 'Une autre preuve de (xⁿ)′ = n·xⁿ⁻¹, avec la règle du produit',
         text:
-          'Au point 3, tu as démontré $(x^n)\' = n\\,x^{n-1}$ avec une factorisation. La règle du produit en donne une autre preuve, de proche en proche. C\'est vrai pour $n = 1$ : $(x)\' = 1$. Si c\'est vrai pour n, alors $x^{n+1} = x \\cdot x^n$ donne $(x^{n+1})\' = 1 \\cdot x^n+x \\cdot n\\,x^{n-1} = (n+1)\\,x^n$. La formule passe de 1 à 2, puis à 3, et ainsi de suite : c\'est un raisonnement par récurrence.',
+          'Au point [[#fonction-derivee-usuelles]], tu as démontré $(x^n)\' = n\\,x^{n-1}$ avec une factorisation. La règle du produit en donne une autre preuve, de proche en proche. C\'est vrai pour $n = 1$ : $(x)\' = 1$. Si c\'est vrai pour n, alors $x^{n+1} = x \\cdot x^n$ donne $(x^{n+1})\' = 1 \\cdot x^n+x \\cdot n\\,x^{n-1} = (n+1)\\,x^n$. La formule passe de 1 à 2, puis à 3, et ainsi de suite : c\'est un raisonnement par récurrence.',
       },
       {
         kind: 'astuce',

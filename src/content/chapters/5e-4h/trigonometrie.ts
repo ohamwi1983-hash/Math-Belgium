@@ -1684,7 +1684,7 @@ export const trigonometrie: ChapterContent = {
             "Pour que $\\sin x = c$ ou $\\cos x = c$ ait une solution, il faut $-1 \\le c \\le 1$. " +
             "Il n'y a aucune condition pour $\\tan x = c$. " +
             "Dans les trois cas, trouve d'abord un angle $\\alpha$. " +
-            "Utilise la calculatrice ou une valeur remarquable (une valeur exacte à connaître, comme celles du tableau du point 4). " +
+            "Utilise la calculatrice ou une valeur remarquable (une valeur exacte à connaître, comme celles du tableau du point [[#parametres]]). " +
             "Ensuite, la **symétrie du cercle trigonométrique** te donne toutes les solutions. " +
             "Dans ce chapitre, la lettre $c$ désigne toujours le nombre du côté droit de l'égalité. " +
             "La lettre $k$ désigne toujours un **entier** ($k \\in \\mathbb{Z}$) : c'est celui des « $+2k\\pi$ ».",

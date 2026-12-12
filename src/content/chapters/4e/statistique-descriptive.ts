@@ -46,7 +46,7 @@ export const statistiqueDescriptive: ChapterContent = {
           'Un caractère **discret** prend seulement des valeurs séparées, qu\'on peut compter une par une ' +
             '(un nombre de frères et sœurs, une pointure). Un caractère **continu** peut prendre ' +
             'n\'importe quelle valeur dans un intervalle (une taille, un temps). Pour décrire un caractère ' +
-            'continu, on doit d\'abord **regrouper ses valeurs en classes**. Tu verras ça au point 2.',
+            'continu, on doit d\'abord **regrouper ses valeurs en classes**. Tu verras ça au point [[#histogramme]].',
         ],
       },
       {
@@ -145,7 +145,7 @@ export const statistiqueDescriptive: ChapterContent = {
             'Pour représenter une série **discrète**, on trace un **diagramme en bâtons**. Au-dessus de ' +
             'chaque valeur xᵢ, on dresse un bâton vertical de hauteur nᵢ. Les bâtons restent ' +
             '**séparés**, parce que le caractère ne prend que des valeurs séparées : on ne lit jamais 5,5 ' +
-            'livres. C\'est la grande différence avec l\'**histogramme** du point 2. Ses barres sont ' +
+            'livres. C\'est la grande différence avec l\'**histogramme** du point [[#histogramme]]. Ses barres sont ' +
             '**collées**, parce qu\'elles couvrent des classes : des intervalles qui se suivent sans trou.',
         },
         {
@@ -423,7 +423,7 @@ export const statistiqueDescriptive: ChapterContent = {
             'Dans l\'entraînement de ce point, l\'effectif total vaut toujours $n = 10$, 20 ou 25. ' +
             'Chaque fréquence y tombe donc sur un **pourcentage entier** : c\'est un bon moyen de te ' +
             'relire. Mais ce n\'est pas une règle générale ! Avec $n = 16$ (possible dans le tableau de ' +
-            'fréquences du point 1), une seule donnée vaut $\\dfrac{1}{16} = 6{,}25\\,\\%$. Une fréquence ' +
+            'fréquences du point [[#frequences]]), une seule donnée vaut $\\dfrac{1}{16} = 6{,}25\\,\\%$. Une fréquence ' +
             'à virgule y est donc parfaitement exacte.',
         },
         {
@@ -678,7 +678,7 @@ export const statistiqueDescriptive: ChapterContent = {
           description: [
             'Note à obtenir pour atteindre une moyenne (avec ou sans coefficients), effectif effacé ' +
               'd\'un tableau, moyenne de deux groupes réunis. Et aussi : combien de valeurs ajouter pour ' +
-              'obtenir une médiane (règle du seuil, point 4). Pose l\'équation, résous-la, conclus.',
+              'obtenir une médiane (règle du seuil, point [[#position]]). Pose l\'équation, résous-la, conclus.',
           ],
           chantier: '4e',
           whereLabel: '4e → « 109. Retrouver une valeur manquante »',
@@ -1062,7 +1062,7 @@ export const statistiqueDescriptive: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Reprends la série des points 3 et 4 : valeurs 2, 6, 9, 12 ; effectifs 5, 8, 4, 3. Tu y as ' +
+            'Reprends la série des points [[#moyenne,#position]] : valeurs 2, 6, 9, 12 ; effectifs 5, 8, 4, 3. Tu y as ' +
             'déjà trouvé les cinq nombres : min = 2, Q1 = 6, médiane = 6, Q3 = 9, max = 12. Il ne reste ' +
             'qu\'à les placer sur un axe.',
         },
@@ -1073,7 +1073,7 @@ export const statistiqueDescriptive: ChapterContent = {
             series: [{ min: 2, q1: 6, median: 6, q3: 9, max: 12 }],
             xAxisLabel: 'x',
             caption:
-              'La série des points 3 et 4 : min=2, Q1=6, médiane=6, Q3=9, max=12. La boîte va de Q1 ' +
+              'La série des points [[#moyenne,#position]] : min=2, Q1=6, médiane=6, Q3=9, max=12. La boîte va de Q1 ' +
               'à Q3, les moustaches vont jusqu\'aux extrêmes. Ici, la médiane est collée au bord gauche de la boîte.',
           },
         },
@@ -1110,7 +1110,7 @@ export const statistiqueDescriptive: ChapterContent = {
           caption:
             'Déplace les points : la boîte se redessine en direct. Pousse la plus grande valeur vers ' +
             'la droite : seule la moustache droite s\'allonge. La boîte et la médiane ne bougent pas. ' +
-            'Au départ, tu retrouves la boîte de la série suivie depuis le point 3 : Q1 = médiane = 6.',
+            'Au départ, tu retrouves la boîte de la série suivie depuis le point [[#moyenne]] : Q1 = médiane = 6.',
         },
         {
           kind: 'methode',
@@ -1270,7 +1270,7 @@ export const statistiqueDescriptive: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Exemple résolu — la série des sections 3 et 4',
           blocks: [
-            { kind: 'para', text: 'Moyenne trouvée au point 3 : $\\bar{x} = 6{,}5$.' },
+            { kind: 'para', text: 'Moyenne trouvée au point [[#moyenne]] : $\\bar{x} = 6{,}5$.' },
             {
               kind: 'featureTable',
               headers: ['xᵢ', 'nᵢ', '(xᵢ−x̄)²·nᵢ'],
@@ -1902,7 +1902,7 @@ export const statistiqueDescriptive: ChapterContent = {
           kind: 'astuce',
           text:
             'Le thème « Médiane et quartiles » du quiz revient sur le piège du seuil. Un cumulé ' +
-            'exactement égal au seuil ne le dépasse pas strictement. Tu l\'as vu au point 4. C\'est ' +
+            'exactement égal au seuil ne le dépasse pas strictement. Tu l\'as vu au point [[#position]]. C\'est ' +
             'utile pour vérifier que tu as le bon réflexe !',
         },
         {

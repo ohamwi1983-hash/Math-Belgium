@@ -133,7 +133,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
         kind: 'intuition',
         label: 'Tu connais déjà ça',
         text:
-          "Tu as déjà rencontré le **domaine de définition** au point 1. " +
+          "Tu as déjà rencontré le **domaine de définition** au point [[#domaine-operations]]. " +
           "Le domaine dit quelles valeurs de x une fonction accepte. Une valeur que la fonction refuse " +
           "s'appelle une valeur interdite. Ce chapitre part de là. Que devient f(x) quand x s'approche " +
           "d'une valeur interdite, sans jamais l'atteindre ? Et que devient f(x) quand x part très loin, " +
@@ -239,7 +239,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
             'valeurs **plus grandes** que a (jamais égales). Si les deux sont différentes, ' +
             '$\\displaystyle\\lim_{x \\to a} f(x)$ n\'existe pas. Tu peux quand même donner la ' +
             'limite à gauche et la limite à droite séparément. Regarde l\'exemple du saut, plus bas, ' +
-            'et les asymptotes verticales du point 8.',
+            'et les asymptotes verticales du point [[#rationnelles-reel]].',
         ],
       },
       // Rédaction R2 (04/12/2026) — explorations 4, 6, 7, 10 (p. 106–113), synthèse 6 (p. 128–130), exercice 3 (p. 160).
@@ -306,7 +306,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Des deux côtés, $f(x)$ est négatif et descend sans fin, sous n'importe quel nombre. On devine : $\lim\limits_{x \to 1} \dfrac{2x-5}{(x-1)^2} = -\infty$. Pourquoi ? Près de $1$, le numérateur est proche de $-3$. Le dénominateur est un carré, positif et tout petit. La droite $x = 1$ est une **asymptote verticale** : la courbe la longe sans la toucher (point 4).`,
+            text: R`Des deux côtés, $f(x)$ est négatif et descend sans fin, sous n'importe quel nombre. On devine : $\lim\limits_{x \to 1} \dfrac{2x-5}{(x-1)^2} = -\infty$. Pourquoi ? Près de $1$, le numérateur est proche de $-3$. Le dénominateur est un carré, positif et tout petit. La droite $x = 1$ est une **asymptote verticale** : la courbe la longe sans la toucher (point [[#limites-infinies]]).`,
           },
           {
             kind: 'illustration',
@@ -482,7 +482,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
       {
         kind: 'attention',
         label: 'Un tableau aide à deviner, il ne prouve rien',
-        text: R`Des valeurs calculées sur une seule suite peuvent tromper. Pour être sûr qu'une limite existe, il faut une définition précise. Tu la découvres au point 5, avec deux petits nombres : $\varepsilon$ et $\delta$.`,
+        text: R`Des valeurs calculées sur une seule suite peuvent tromper. Pour être sûr qu'une limite existe, il faut une définition précise. Tu la découvres au point [[#definition-formelle]], avec deux petits nombres : $\varepsilon$ et $\delta$.`,
       },
       {
         kind: 'atelier',
@@ -660,7 +660,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
         label: 'Asymptote verticale (première rencontre)',
         items: [
           R`Une **asymptote** est une droite dont la courbe se rapproche autant qu'on veut, sans fin.`,
-          R`Si $f(x)$ tend vers $+\infty$ ou vers $-\infty$ quand $x$ tend vers $a$, la droite $x = a$ est une **asymptote verticale**. Il suffit que ce soit vrai d'un seul côté de $a$. Le point 12 en donne la définition complète.`,
+          R`Si $f(x)$ tend vers $+\infty$ ou vers $-\infty$ quand $x$ tend vers $a$, la droite $x = a$ est une **asymptote verticale**. Il suffit que ce soit vrai d'un seul côté de $a$. Le point [[#asymptotes-cauchy]] en donne la définition complète.`,
         ],
       },
       {
@@ -723,7 +723,7 @@ export const sectionsDecouvrir: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Des deux côtés, les images se rapprochent de $2$ : $\lim\limits_{x \to \pm\infty} \dfrac{2x-5}{x+3} = 2$. La droite $y = 2$ est une asymptote horizontale. En $+\infty$, la courbe reste sous cette droite ; en $-\infty$, elle reste au-dessus. Au point 9, tu calculeras ces limites sans tableau.`,
+            text: R`Des deux côtés, les images se rapprochent de $2$ : $\lim\limits_{x \to \pm\infty} \dfrac{2x-5}{x+3} = 2$. La droite $y = 2$ est une asymptote horizontale. En $+\infty$, la courbe reste sous cette droite ; en $-\infty$, elle reste au-dessus. Au point [[#rationnelles-infini]], tu calculeras ces limites sans tableau.`,
           },
           {
             kind: 'illustration',

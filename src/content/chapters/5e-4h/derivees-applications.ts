@@ -161,7 +161,7 @@ export const deriveesApplications: ChapterContent = {
             { tag: 'taux d\'accroissement — forme 0⁄0 : multiplier par l\'expression conjuguée', text: '$\\dfrac{\\sqrt{9+h}-3}{h}$ $= \\dfrac{(\\sqrt{9+h}-3)(\\sqrt{9+h}+3)}{h\\,(\\sqrt{9+h}+3)}$' },
             { tag: 'simplifier par h', text: '$= \\dfrac{(9+h)-9}{h\\,(\\sqrt{9+h}+3)} = \\dfrac{1}{\\sqrt{9+h}+3}$ (valable pour h≠0)' },
           ],
-          result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point 3) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
+          result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point [[#fonction-derivee]]) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
         },
         {
           kind: 'historique',
@@ -231,14 +231,14 @@ export const deriveesApplications: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — équation de la tangente en un point',
           items: [
-            'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point 1). Son équation : $y = f(a) + f\'(a)(x-a)$.',
+            'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point [[#definition-derivee]]). Son équation : $y = f(a) + f\'(a)(x-a)$.',
           ],
         },
         {
           kind: 'rappel',
           label: 'Pour dériver un polynôme dès maintenant',
           items: [
-            'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées au point 3. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point 1).',
+            'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées au point [[#fonction-derivee]]. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point [[#definition-derivee]]).',
           ],
         },
         {
@@ -325,7 +325,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'attention',
           label: 'Tangente ≠ sécante',
           text:
-            'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point 1. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
+            'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point [[#definition-derivee]]. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
         },
         {
           kind: 'astuce',
@@ -506,7 +506,7 @@ export const deriveesApplications: ChapterContent = {
           label: 'Rappel — domaine de dérivabilité et fonction dérivée',
           items: [
             'f est **dérivable en a** si f′(a) existe. La limite du taux d\'accroissement en a doit donc être un nombre réel (pas ±∞, pas indéfinie). Le **domaine de dérivabilité** de f, noté $\\text{dom}_d f$, est l\'ensemble des réels où f est dérivable. Il peut être plus petit que dom f, le domaine de f (les x pour lesquels f(x) se calcule). Par exemple, $\\sqrt{x}$ est définie en 0, mais pas dérivable en 0 !',
-            'Calcule f′(a) par la définition (point 1), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
+            'Calcule f′(a) par la définition (point [[#definition-derivee]]), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
           ],
         },
         {
@@ -550,7 +550,7 @@ export const deriveesApplications: ChapterContent = {
           items: [
             '**Définition** : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$',
             '**Lecture graphique** : pente de la tangente en $A$, c\'est la limite de la sécante $(AB)$ quand $B$ glisse vers $A$.',
-            '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir point 11).',
+            '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir point [[#vitesse-position]]).',
           ],
         },
         {
@@ -590,7 +590,7 @@ export const deriveesApplications: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point 1.',
+                'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point [[#definition-derivee]].',
             },
             { kind: 'para', text: '**a.** $f(x) = 1/x$ ($x \\in \\mathbb{R}_0$)' },
             {
@@ -644,7 +644,7 @@ export const deriveesApplications: ChapterContent = {
             { kind: 'para', text: 'Soit $f = u \\cdot v$, avec u et v dérivables en x. On cherche la limite de $\\dfrac{u(x+h)\\,v(x+h)-u(x)\\,v(x)}{h}$.' },
             { kind: 'para', text: '**L\'astuce : ajouter et retirer** $u(x)\\,v(x+h)$ au numérateur, puis regrouper : $u(x+h)\\,v(x+h)-u(x)\\,v(x)$ $= \\big(u(x+h)-u(x)\\big)\\,v(x+h)$ $+\\,u(x)\\,\\big(v(x+h)-v(x)\\big)$.' },
             { kind: 'para', text: 'On divise par h : $\\dfrac{f(x+h)-f(x)}{h}$ $= \\dfrac{u(x+h)-u(x)}{h} \\cdot v(x+h)$ $+\\,u(x) \\cdot \\dfrac{v(x+h)-v(x)}{h}$.' },
-            { kind: 'para', text: 'Quand $h \\to 0$, le premier quotient tend vers $u\'(x)$ et le second vers $v\'(x)$. Et $v(x+h)$ tend vers $v(x)$, car v est dérivable, donc continue (point 4). Donc $(uv)\'(x) = u\'(x)\\,v(x)+u(x)\\,v\'(x)$.' },
+            { kind: 'para', text: 'Quand $h \\to 0$, le premier quotient tend vers $u\'(x)$ et le second vers $v\'(x)$. Et $v(x+h)$ tend vers $v(x)$, car v est dérivable, donc continue (point [[#signe-derivees]]). Donc $(uv)\'(x) = u\'(x)\\,v(x)+u(x)\\,v\'(x)$.' },
             { kind: 'para', text: 'Pourquoi pas $u\' \\cdot v\'$ ? Pense à un rectangle de côtés u et v. Quand x avance de h, son aire gagne deux bandes, $v \\cdot \\Delta u$ et $u \\cdot \\Delta v$. Elle gagne aussi un petit coin $\\Delta u \\cdot \\Delta v$, qui devient tout petit comparé à h quand h tend vers 0. C\'est l\'atelier « le rectangle qui grandit ».' },
           ],
         },
@@ -853,7 +853,7 @@ export const deriveesApplications: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Tu sais maintenant définir f′(a) (point 1) et l\'interpréter comme la pente d\'une tangente (point 2). Tu sais aussi calculer f′(x) avec les règles de calcul (point 3). Il reste à voir ce que le **signe** de f′ (et de f″) dit de f. Il donne son sens de variation, sa concavité et la place de ses extremums. La concavité, c\'est la forme de la courbe : en bol ou en dôme.',
+            'Tu sais maintenant définir f′(a) (point [[#definition-derivee]]) et l\'interpréter comme la pente d\'une tangente (point [[#tangentes]]). Tu sais aussi calculer f′(x) avec les règles de calcul (point [[#fonction-derivee]]). Il reste à voir ce que le **signe** de f′ (et de f″) dit de f. Il donne son sens de variation, sa concavité et la place de ses extremums. La concavité, c\'est la forme de la courbe : en bol ou en dôme.',
         },
         {
           kind: 'intuition',
@@ -922,13 +922,13 @@ export const deriveesApplications: ChapterContent = {
           tag: 'f-fprime-fseconde-widget',
           label: 'Manipule toi-même : f, f′ et f″ côte à côte',
           caption:
-            'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point 6).',
+            'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point [[#lecture-graphique-derivees]]).',
         },
         {
           kind: 'attention',
           label: 'f′(a)=0 ne garantit pas un extremum',
           text:
-            'Prends une fonction dérivable et un point intérieur, pas à un bout du domaine. Là, la condition $f\'(a)=0$ est **nécessaire** pour un extremum local : sans elle, pas d\'extremum. Mais elle ne suffit jamais à elle seule. Il faut en plus que f′ **change vraiment de signe** autour de a. Le point 5 montre un cas classique où ça échoue : un point critique sans extremum, $f(x)=x^3$ en $x=0$.',
+            'Prends une fonction dérivable et un point intérieur, pas à un bout du domaine. Là, la condition $f\'(a)=0$ est **nécessaire** pour un extremum local : sans elle, pas d\'extremum. Mais elle ne suffit jamais à elle seule. Il faut en plus que f′ **change vraiment de signe** autour de a. Le point [[#etude-locale]] montre un cas classique où ça échoue : un point critique sans extremum, $f(x)=x^3$ en $x=0$.',
         },
         {
           kind: 'exempleLibre',
@@ -938,7 +938,7 @@ export const deriveesApplications: ChapterContent = {
             { kind: 'para', text: '**À droite** ($h > 0$) : un nombre négatif ou nul divisé par un nombre positif, donc $\\dfrac{f(a+h)-f(a)}{h} \\leq 0$. Sa limite quand $h \\to 0^+$ vérifie donc $f\'(a) \\leq 0$.' },
             { kind: 'para', text: '**À gauche** ($h < 0$) : on divise par un nombre négatif, donc $\\dfrac{f(a+h)-f(a)}{h} \\geq 0$. Sa limite quand $h \\to 0^-$ vérifie donc $f\'(a) \\geq 0$.' },
             { kind: 'para', text: 'f est dérivable en a : ces deux limites sont le même nombre $f\'(a)$, qui vérifie $f\'(a) \\leq 0$ et $f\'(a) \\geq 0$. Donc $f\'(a) = 0$. Pour un minimum local, même raisonnement, inégalités inversées.' },
-            { kind: 'para', text: 'Les deux hypothèses comptent. À une borne (une extrémité) d\'un intervalle fermé, un seul côté existe (point 10). En un point anguleux comme $|x|$ en 0, les deux limites diffèrent et $f\'(0)$ n\'existe pas.' },
+            { kind: 'para', text: 'Les deux hypothèses comptent. À une borne (une extrémité) d\'un intervalle fermé, un seul côté existe (point [[#extrema-bornes]]). En un point anguleux comme $|x|$ en 0, les deux limites diffèrent et $f\'(0)$ n\'existe pas.' },
           ],
         },
         {
@@ -1132,7 +1132,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Exemple résolu — tableau de signes complet, 2 extremums réels',
           blocks: [
-            { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point 4) et dresse le tableau de signes complet de f′.' },
+            { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point [[#signe-derivees]]) et dresse le tableau de signes complet de f′.' },
             {
               kind: 'signTable',
               caption: 'Signe de f′(x) = 3(x−1)(x+1) et variations de f(x)=x³−3x',
@@ -1481,14 +1481,14 @@ export const deriveesApplications: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Toutes les notions des points 4 et 5 se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
+            'Toutes les notions des points [[#signe-derivees,#etude-locale]] se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
         },
         {
           kind: 'methode',
           label: 'Ce qu\'il faut repérer sur un graphique de f',
           items: [
             'La courbe **monte** ⟹ f′>0 sur cet intervalle. La courbe **descend** ⟹ f′<0.',
-            'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point 4).',
+            'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point [[#signe-derivees]]).',
             'La courbe a la forme d\'un « bol » (au-dessus de ses tangentes) ⟹ convexe, f″>0. La forme d\'un « dôme » (en dessous de ses tangentes) ⟹ concave, f″<0.',
             'Le point où la courbe passe de « bol » à « dôme » (ou l\'inverse) ⟹ point d\'inflexion.',
           ],
@@ -2181,7 +2181,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — bénéfice maximal : Rm = Cm ; coût moyen minimal : coût marginal = coût moyen',
           blocks: [
-            { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point 4) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
+            { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point [[#signe-derivees]]) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
             { kind: 'para', text: '**b.** Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est un quotient. Avec $u = C$ et $v = q$, la règle du quotient donne $C_M\'(q) = \\dfrac{C\'(q) \\cdot q-C(q) \\cdot 1}{q^2}$.' },
             { kind: 'para', text: 'En un minimum intérieur, $C_M\'(q) = 0$, donc $q\\,C\'(q) = C(q)$. On obtient $C\'(q) = \\dfrac{C(q)}{q} = C_M(q)$ : le coût marginal égale le coût moyen.' },
             { kind: 'para', text: 'Dans les deux cas, l\'égalité n\'est qu\'une condition nécessaire. La nature de l\'extremum se vérifie par le signe de $B\'$ ou de $C_M\'$.' },
@@ -2278,13 +2278,13 @@ export const deriveesApplications: ChapterContent = {
           kind: 'attention',
           label: 'Sur un intervalle fermé, l\'extremum ABSOLU n\'est pas toujours un extremum LOCAL',
           text:
-            'Sur ℝ tout entier (point 5), le domaine « part à l\'infini ». Mais sur un intervalle **fermé et borné** [a;b], la fonction a aussi une valeur **en** a et **en** b. Un intervalle fermé contient ses deux bornes, ses deux extrémités a et b. L\'extremum absolu est la plus grande (ou la plus petite) valeur sur tout l\'intervalle. Il peut très bien se trouver à une borne, même si aucun extremum local n\'y est présent ! Comparer les valeurs aux bornes n\'est **jamais** facultatif.',
+            'Sur ℝ tout entier (point [[#etude-locale]]), le domaine « part à l\'infini ». Mais sur un intervalle **fermé et borné** [a;b], la fonction a aussi une valeur **en** a et **en** b. Un intervalle fermé contient ses deux bornes, ses deux extrémités a et b. L\'extremum absolu est la plus grande (ou la plus petite) valeur sur tout l\'intervalle. Il peut très bien se trouver à une borne, même si aucun extremum local n\'y est présent ! Comparer les valeurs aux bornes n\'est **jamais** facultatif.',
         },
         {
           kind: 'methode',
           label: 'Trouver l\'extremum absolu sur [a;b]',
           items: [
-            'Trouve tous les extremums locaux **à l\'intérieur** de ]a;b[ (comme au point 5).',
+            'Trouve tous les extremums locaux **à l\'intérieur** de ]a;b[ (comme au point [[#etude-locale]]).',
             'Calcule f(a) et f(b) : les valeurs **aux** bornes.',
             'Compare **toutes** ces valeurs ensemble : extremums locaux, f(a), f(b). Le maximum absolu est la plus grande, le minimum absolu la plus petite, **où qu\'elle se trouve**.',
           ],
@@ -2392,7 +2392,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — dériver la position donne la vitesse, dériver la vitesse donne l\'accélération',
           items: [
-            'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point 4), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
+            'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point [[#signe-derivees]]), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
           ],
         },
         {
@@ -2463,7 +2463,7 @@ export const deriveesApplications: ChapterContent = {
         {
           kind: 'para',
           text:
-            'La dérivée sert aussi à **optimiser** n\'importe laquelle de ces grandeurs : coût minimal, volume maximal, aire maximale (points 8 et 9). La méthode reste la même : dérivée nulle au point optimal, confirmée par un tableau de signes.',
+            'La dérivée sert aussi à **optimiser** n\'importe laquelle de ces grandeurs : coût minimal, volume maximal, aire maximale (points [[#optimisation-geometrique,#contexte-economique]]). La méthode reste la même : dérivée nulle au point optimal, confirmée par un tableau de signes.',
         },
         {
           kind: 'attention',
@@ -2475,7 +2475,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'astuce',
           label: 'La position est extrémale exactement quand v=0',
           text:
-            'Comme pour tout extremum (point 4), la position s(t) est maximale ou minimale quand sa dérivée v(t) s\'annule **et** change de signe. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
+            'Comme pour tout extremum (point [[#signe-derivees]]), la position s(t) est maximale ou minimale quand sa dérivée v(t) s\'annule **et** change de signe. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
         },
         {
           kind: 'exemple',

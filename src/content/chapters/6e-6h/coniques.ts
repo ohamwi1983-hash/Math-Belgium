@@ -584,7 +584,7 @@ export const coniques: ChapterContent = {
           kind: 'definition',
           label: "Hyperbole d'axe focal vertical",
           items: [
-            R`Si les foyers sont $F(0\,;c)$ et $F'(0\,;-c)$, l'équation devient $\dfrac{y^2}{a^2} - \dfrac{x^2}{b^2} = 1$, toujours avec $b^2=c^2-a^2$. Ses sommets sont $(0\,;\pm a)$, ses asymptotes $y = \pm\dfrac{a}{b}x$, ses directrices (point 2) $y=\pm\dfrac{a^2}{c}$.`,
+            R`Si les foyers sont $F(0\,;c)$ et $F'(0\,;-c)$, l'équation devient $\dfrac{y^2}{a^2} - \dfrac{x^2}{b^2} = 1$, toujours avec $b^2=c^2-a^2$. Ses sommets sont $(0\,;\pm a)$, ses asymptotes $y = \pm\dfrac{a}{b}x$, ses directrices (point [[#excentricite]]) $y=\pm\dfrac{a^2}{c}$.`,
             R`Pour l'hyperbole, $a^2$ est sous le carré qui porte le signe **plus**. Ce n'est pas forcément le plus grand dénominateur. Dans $\dfrac{y^2}{4}-\dfrac{x^2}{9}=1$ : $a^2=4$, $b^2=9$, $c^2=13$, et l'axe focal est vertical.`,
           ],
         },
@@ -645,7 +645,7 @@ export const coniques: ChapterContent = {
           kind: 'piege',
           label: 'k vaut a²⁄2, pas a²',
           text:
-            R`Une équation $xy = k$ ne « ressemble » pas du tout à $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$. Et pourtant, les deux décrivent une hyperbole ! La première est écrite dans le repère des asymptotes, la seconde dans celui des axes de symétrie. Quand on passe de l'une à l'autre, le piège classique est le **facteur 2**. Exemple : $x^2-y^2=8$ devient $XY=4$, et $xy=3$ a pour demi-axe $a=\sqrt{6}$ (et non $\sqrt{3}$). Retiens aussi le sens d'un terme en $xy$. Il signale que les axes de symétrie de la conique ne sont **pas** parallèles aux axes du repère (voir point 2).`,
+            R`Une équation $xy = k$ ne « ressemble » pas du tout à $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$. Et pourtant, les deux décrivent une hyperbole ! La première est écrite dans le repère des asymptotes, la seconde dans celui des axes de symétrie. Quand on passe de l'une à l'autre, le piège classique est le **facteur 2**. Exemple : $x^2-y^2=8$ devient $XY=4$, et $xy=3$ a pour demi-axe $a=\sqrt{6}$ (et non $\sqrt{3}$). Retiens aussi le sens d'un terme en $xy$. Il signale que les axes de symétrie de la conique ne sont **pas** parallèles aux axes du repère (voir point [[#excentricite]]).`,
         },
         {
           kind: 'astuce',
@@ -739,7 +739,7 @@ export const coniques: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Les trois coniques du point 1 ont chacune leur propre définition. Et pourtant, il existe **un seul** énoncé qui les décrit toutes les trois à la fois ! C'est un seul nombre, l'excentricité, qui décide laquelle des trois tu obtiens.",
+            "Les trois coniques du point [[#identifier]] ont chacune leur propre définition. Et pourtant, il existe **un seul** énoncé qui les décrit toutes les trois à la fois ! C'est un seul nombre, l'excentricité, qui décide laquelle des trois tu obtiens.",
         },
         {
           kind: 'intuition',
@@ -785,7 +785,7 @@ export const coniques: ChapterContent = {
           label: 'À retenir — caractérisation focale, valable pour les trois coniques',
           items: [
             R`Toute **conique**, sauf le cercle, est un lieu de points défini par deux distances. La première est la distance à un point, le **foyer**. La seconde est la distance à une droite qui ne passe pas par ce point, la **directrice**. Le rapport de ces deux distances est une constante $e$, l'**excentricité** : $\dfrac{\text{dist}(P\,;F)}{\text{dist}(P\,;d)} = e$`,
-            R`$0 < e < 1$ → la conique est une **ellipse**. $e = 1$ → c'est une **parabole** (on retrouve la définition du point 1). $e > 1$ → c'est une **hyperbole**.`,
+            R`$0 < e < 1$ → la conique est une **ellipse**. $e = 1$ → c'est une **parabole** (on retrouve la définition du point [[#identifier]]). $e > 1$ → c'est une **hyperbole**.`,
           ],
         },
         {
@@ -882,7 +882,7 @@ export const coniques: ChapterContent = {
             {
               kind: 'para',
               text:
-                R`$|MM'|$ est la distance entre les deux cercles de contact, **mesurée le long d'une génératrice**. Elle ne dépend pas du choix du point $P$. La somme $|PF|+|PF'|$ est donc constante. Les points $F$ et $F'$ sont bien les foyers d'une ellipse, comme au point 1.`,
+                R`$|MM'|$ est la distance entre les deux cercles de contact, **mesurée le long d'une génératrice**. Elle ne dépend pas du choix du point $P$. La somme $|PF|+|PF'|$ est donc constante. Les points $F$ et $F'$ sont bien les foyers d'une ellipse, comme au point [[#identifier]].`,
             },
           ],
         },
@@ -949,7 +949,7 @@ export const coniques: ChapterContent = {
         {
           kind: 'para',
           text:
-            R`Tout le point 1 suppose un repère **adapté** à la conique. Pour une conique centrée, les axes du repère sont ses axes de symétrie et l'origine est au centre. Pour la parabole, un axe est son axe de symétrie et l'origine est le sommet. Dans n'importe quel repère, l'équation prend la forme générale $mx^2+ny^2+qxy+rx+sy+t=0$. Là, difficile d'y lire directement la nature et les caractéristiques de la conique !`,
+            R`Tout le point [[#identifier]] suppose un repère **adapté** à la conique. Pour une conique centrée, les axes du repère sont ses axes de symétrie et l'origine est au centre. Pour la parabole, un axe est son axe de symétrie et l'origine est le sommet. Dans n'importe quel repère, l'équation prend la forme générale $mx^2+ny^2+qxy+rx+sy+t=0$. Là, difficile d'y lire directement la nature et les caractéristiques de la conique !`,
         },
         {
           kind: 'methode',
@@ -1124,7 +1124,7 @@ export const coniques: ChapterContent = {
           kind: 'astuce',
           label: 'Une racine isolée ne décrit qu’une demi-conique',
           text:
-            R`Résoudre l'équation d'une conique en $y$ donne en général **deux** fonctions, $y=k+\ldots$ et $y=k-\ldots$ (point 1). Une équation où la racine est isolée avec un **seul** signe ne décrit que la moitié de la conique. Exemple : $y=-4-\frac{1}{3}\sqrt{36-(x-2)^2}$ décrit la moitié $y\leq-4$ de l'ellipse $\frac{(x-2)^2}{36}+\frac{(y+4)^2}{4}=1$. Pour identifier la courbe, isole la racine. Élève au carré **en notant la condition de signe** ($y+4\leq0$), puis réduis. La réponse est « la demi-ellipse située sous la droite $y=-4$ », pas « l'ellipse ».`,
+            R`Résoudre l'équation d'une conique en $y$ donne en général **deux** fonctions, $y=k+\ldots$ et $y=k-\ldots$ (point [[#identifier]]). Une équation où la racine est isolée avec un **seul** signe ne décrit que la moitié de la conique. Exemple : $y=-4-\frac{1}{3}\sqrt{36-(x-2)^2}$ décrit la moitié $y\leq-4$ de l'ellipse $\frac{(x-2)^2}{36}+\frac{(y+4)^2}{4}=1$. Pour identifier la courbe, isole la racine. Élève au carré **en notant la condition de signe** ($y+4\leq0$), puis réduis. La réponse est « la demi-ellipse située sous la droite $y=-4$ », pas « l'ellipse ».`,
         },
         {
           kind: 'entrainement',
@@ -1187,7 +1187,7 @@ export const coniques: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Les points 1 et 2 t'ont fait produire des équations. Ce point fait l'inverse. Il utilise les propriétés **métriques** de l'ellipse, celles qui parlent de longueurs. Ce sont les distances aux foyers, appelées **rayons focaux**, et l'excentricité. On ne repasse pas par une équation cartésienne.",
+            "Les points [[#identifier,#excentricite]] t'ont fait produire des équations. Ce point fait l'inverse. Il utilise les propriétés **métriques** de l'ellipse, celles qui parlent de longueurs. Ce sont les distances aux foyers, appelées **rayons focaux**, et l'excentricité. On ne repasse pas par une équation cartésienne.",
         },
         { kind: 'subheading', text: 'A. Rayons focaux et aire du triangle foyer-point-foyer' },
         {
@@ -1338,7 +1338,7 @@ export const coniques: ChapterContent = {
           blocks: [
             { kind: 'para', text: R`Soit $B(0\,;b)$, sommet de l'axe non focal de l'ellipse de foyers $F(c\,;0)$ et $F'(-c\,;0)$. $B$ est sur la médiatrice de $[FF']$, donc $|BF|=|BF'|$.` },
             { kind: 'para', text: R`$B$ est un point de l'ellipse : $|BF|+|BF'|=2a$. Les deux distances étant égales, $|BF|=|BF'|=a$.` },
-            { kind: 'para', text: R`**Pythagore** dans le triangle $OBF$, rectangle en $O$ ($|OB|=b$, $|OF|=c$, $|BF|=a$) : $a^2=b^2+c^2$. Le demi-grand axe est l'hypoténuse d'un triangle rectangle dont les côtés de l'angle droit sont $b$ et $c$. C'est la relation $b^2=a^2-c^2$ vue au point 1.` },
+            { kind: 'para', text: R`**Pythagore** dans le triangle $OBF$, rectangle en $O$ ($|OB|=b$, $|OF|=c$, $|BF|=a$) : $a^2=b^2+c^2$. Le demi-grand axe est l'hypoténuse d'un triangle rectangle dont les côtés de l'angle droit sont $b$ et $c$. C'est la relation $b^2=a^2-c^2$ vue au point [[#identifier]].` },
           ],
         },
         {
@@ -1484,7 +1484,7 @@ export const coniques: ChapterContent = {
           label: 'Méthode',
           items: [
             R`Pour trouver l'intersection d'une droite et d'une conique, résous le système formé par leurs deux équations. La droite a une équation du 1er degré, la conique du 2e degré. Substitue l'équation de la droite dans celle de la conique : une des inconnues est remplacée par son expression. Tu obtiens une équation à une seule inconnue, **en général** du second degré. Elle a donc **au maximum deux** solutions : une droite coupe une conique en deux points au plus.`,
-            R`Si l'équation est du second degré, son discriminant $\Delta$ donne le nombre de solutions. $\Delta>0$ → 2 points (droite **sécante**). $\Delta=0$ → 1 point double (droite **tangente**, voir point 5). $\Delta<0$ → aucun point (droite **extérieure**).`,
+            R`Si l'équation est du second degré, son discriminant $\Delta$ donne le nombre de solutions. $\Delta>0$ → 2 points (droite **sécante**). $\Delta=0$ → 1 point double (droite **tangente**, voir point [[#tangentes]]). $\Delta<0$ → aucun point (droite **extérieure**).`,
             R`Si le coefficient du second degré **s'annule**, l'équation est du premier degré. Il y a un seul point (ou aucun), **sans** tangence : voir le piège ci-dessous.`,
           ],
         },
@@ -1551,7 +1551,7 @@ export const coniques: ChapterContent = {
           kind: 'astuce',
           label: "Réduire l'équation de la conique pour se contrôler",
           text:
-            R`La conique de l'exemple se réduit (méthode du point 2) en $16(x+2)^2-9(y+2)^2=144$, soit $\frac{(x+2)^2}{9}-\frac{(y+2)^2}{16}=1$. C'est une hyperbole de centre $(-2\,;-2)$ : $a=3$, $b=4$, $c=5$, sommets $(1\,;-2)$ et $(-5\,;-2)$. Excentricité $e=\frac{c}{a}=\frac{5}{3}$ ✓ — exactement la valeur de l'énoncé ! Ce contrôle vérifie d'un coup toute l'étape 2, avant même d'entamer la substitution.`,
+            R`La conique de l'exemple se réduit (méthode du point [[#excentricite]]) en $16(x+2)^2-9(y+2)^2=144$, soit $\frac{(x+2)^2}{9}-\frac{(y+2)^2}{16}=1$. C'est une hyperbole de centre $(-2\,;-2)$ : $a=3$, $b=4$, $c=5$, sommets $(1\,;-2)$ et $(-5\,;-2)$. Excentricité $e=\frac{c}{a}=\frac{5}{3}$ ✓ — exactement la valeur de l'énoncé ! Ce contrôle vérifie d'un coup toute l'étape 2, avant même d'entamer la substitution.`,
         },
         {
           kind: 'piege',
@@ -1617,7 +1617,7 @@ export const coniques: ChapterContent = {
           kind: 'astuce',
           label: 'Et une conique dégénérée ?',
           text:
-            R`L'« équation de la conique » peut décrire en fait deux droites (cas dégénéré, point 2). Une droite peut alors être **contenue** dans l'ensemble. La substitution donne $0=0$, vrai pour tout $x$ : il y a une infinité de points communs. Exemple : $y=x$ et $x^2-y^2=0$.`,
+            R`L'« équation de la conique » peut décrire en fait deux droites (cas dégénéré, point [[#excentricite]]). Une droite peut alors être **contenue** dans l'ensemble. La substitution donne $0=0$, vrai pour tout $x$ : il y a une infinité de points communs. Exemple : $y=x$ et $x^2-y^2=0$.`,
         },
         { kind: 'subheading', text: 'Intersection de deux coniques' },
         {
@@ -1700,7 +1700,7 @@ export const coniques: ChapterContent = {
         {
           kind: 'para',
           text:
-            R`Une conique n'est pas le graphique d'une fonction : la verticale d'abscisse $x$ la traverse en général en deux points. Mais elle est l'**union de deux graphiques de fonctions** (point 1). La **tangente** en un point $P$ est la droite qui touche la courbe en ce point sans la traverser. C'est simplement la tangente au graphique de la fonction qui contient $P$.`,
+            R`Une conique n'est pas le graphique d'une fonction : la verticale d'abscisse $x$ la traverse en général en deux points. Mais elle est l'**union de deux graphiques de fonctions** (point [[#identifier]]). La **tangente** en un point $P$ est la droite qui touche la courbe en ce point sans la traverser. C'est simplement la tangente au graphique de la fonction qui contient $P$.`,
         },
         {
           kind: 'methode',
@@ -1808,7 +1808,7 @@ export const coniques: ChapterContent = {
           blocks: [
             { kind: 'para', text: R`**Hyperbole** $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$ **au point** $P\left(5\,;\frac{16}{3}\right)$. Vérification : $\frac{25}{9}-\frac{256/9}{16}=\frac{25}{9}-\frac{16}{9}=1$ ✓. Forme dédoublée : $\dfrac{5x}{9}-\dfrac{\frac{16}{3}y}{16}=1$ $\iff \dfrac{5x}{9}-\dfrac{y}{3}=1$ $\iff 5x-3y=9$.` },
             { kind: 'para', text: R`Contrôle par la pente : $\dfrac{b^2x_P}{a^2y_P}=\dfrac{16\cdot5}{9\cdot\frac{16}{3}}=\dfrac{5}{3}$, et la droite $5x-3y=9$ a bien pour pente $\frac{5}{3}$ ✓.` },
-            { kind: 'para', text: R`**Parabole** $y^2=4x$ ($2p=4$, $p=2$) **au point** $P(4\,;4)$. Forme dédoublée : $4y=2(x+4) \iff y=\dfrac{1}{2}x+2$. Pente $\frac{p}{y_P}=\frac{2}{4}=\frac{1}{2}$ ✓. Cette tangente coupe l'axe focal en $T(-4\,;0)$. L'abscisse de $T$ est l'opposée de celle de $P$ (on s'en servira au point 6).` },
+            { kind: 'para', text: R`**Parabole** $y^2=4x$ ($2p=4$, $p=2$) **au point** $P(4\,;4)$. Forme dédoublée : $4y=2(x+4) \iff y=\dfrac{1}{2}x+2$. Pente $\frac{p}{y_P}=\frac{2}{4}=\frac{1}{2}$ ✓. Cette tangente coupe l'axe focal en $T(-4\,;0)$. L'abscisse de $T$ est l'opposée de celle de $P$ (on s'en servira au point [[#optique]]).` },
           ],
         },
         {
@@ -1861,7 +1861,7 @@ export const coniques: ChapterContent = {
           label: 'Exemple résolu — tangentes de pente 1⁄2 et tangentes issues de P(0 ; 2)',
           blocks: [
             { kind: 'para', text: R`Ellipse $\dfrac{x^2}{8}+\dfrac{y^2}{2}=1$ : $a^2=8$, $b^2=2$.` },
-            { kind: 'para', text: R`**a) Tangentes de pente** $\frac{1}{2}$. $k^2=8\cdot\frac{1}{4}+2=4$, donc $k=2$ ou $k=-2$ : $y=\frac{1}{2}x+2$ et $y=\frac{1}{2}x-2$. Point de contact de la première : la substitution donne $(x+2)^2=0$ (point 4), donc $T(-2\,;1)$.` },
+            { kind: 'para', text: R`**a) Tangentes de pente** $\frac{1}{2}$. $k^2=8\cdot\frac{1}{4}+2=4$, donc $k=2$ ou $k=-2$ : $y=\frac{1}{2}x+2$ et $y=\frac{1}{2}x-2$. Point de contact de la première : la substitution donne $(x+2)^2=0$ (point [[#intersection]]), donc $T(-2\,;1)$.` },
             { kind: 'para', text: R`**b) Tangentes issues de** $P(0\,;2)$. Une droite non verticale par $P$ s'écrit $y=mx+2$ ($k=2$). Condition : $4=8m^2+2 \iff m^2=\frac{1}{4} \iff m=\pm\frac{1}{2}$. Deux tangentes, $y=\frac{1}{2}x+2$ et $y=-\frac{1}{2}x+2$, de points de contact $(-2\,;1)$ et $(2\,;1)$. La verticale $x=0$ par $P$ coupe l'ellipse en $(0\,;\pm\sqrt{2})$ : elle n'est pas tangente.` },
             { kind: 'para', text: R`**Position du point** : $P$ est extérieur ($\frac{0}{8}+\frac{4}{2}=2>1$) : deux tangentes. Un point de l'ellipse n'en a qu'une, un point intérieur aucune.` },
           ],
@@ -1969,7 +1969,7 @@ export const coniques: ChapterContent = {
           label: 'Démonstration — propriété optique de la parabole',
           blocks: [
             { kind: 'para', text: R`Soit la parabole $y^2=2px$, de foyer $F\left(\frac{p}{2}\,;0\right)$ et de directrice $d\equiv x=-\frac{p}{2}$. Soit $P(x_P\,;y_P)$ un de ses points, autre que le sommet.` },
-            { kind: 'para', text: R`**Où la tangente coupe l'axe.** La tangente en $P$ a pour équation $y\,y_P=p(x+x_P)$ (point 5). Pour $y=0$ : $x=-x_P$. Elle coupe donc l'axe focal en $T(-x_P\,;0)$.` },
+            { kind: 'para', text: R`**Où la tangente coupe l'axe.** La tangente en $P$ a pour équation $y\,y_P=p(x+x_P)$ (point [[#tangentes]]). Pour $y=0$ : $x=-x_P$. Elle coupe donc l'axe focal en $T(-x_P\,;0)$.` },
             { kind: 'para', text: R`**Le triangle** $FPT$ **est isocèle en** $F$. D'une part $|FT|=\frac{p}{2}-(-x_P)=x_P+\frac{p}{2}$. D'autre part, $P$ est sur la parabole : $|FP|=\text{dist}(P\,;d)=x_P+\frac{p}{2}$. Donc $|FT|=|FP|$, et les angles à la base sont égaux : $\widehat{FTP}=\widehat{FPT}$.` },
             { kind: 'para', text: R`**Angles correspondants.** La parallèle à l'axe menée par $P$ et l'axe focal sont deux parallèles coupées par la tangente. L'angle de cette parallèle avec la tangente est donc égal à $\widehat{FTP}$. Il est donc égal à $\widehat{FPT}$, l'angle entre la tangente et $(PF)$ : c'est la propriété annoncée.` },
           ],

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { pointDe } from "../../lib/ordrePoints";
 import type { Block, ChapterContent, ChapterSection } from "../../content/types";
 import { ModeLiensChapitre, RichText } from "../../components/Math";
 import { phrasesRappel } from "../../lib/prerequisChapitre";
@@ -72,7 +73,7 @@ export default function PanneauJeBloque({
               Deux essais sans réussir : revois {bloc ? "l’exemple résolu" : "l’essentiel"} de ce point du cours. Ton exercice t’attend ici, rien n’est perdu.
             </p>
             <p className="je-bloque-etape">
-              Point {numero} · <RichText text={section.title} />
+              {numero > 0 ? `Point ${numero}` : "Point masqué"} · <RichText text={section.title} />
             </p>
             {bloc ? (
               <section className="je-bloque-exemple" aria-label={titreExemple ?? "Exemple résolu"}>
@@ -92,7 +93,7 @@ export default function PanneauJeBloque({
                     <li key={p.entree.cible}>
                       <p className="je-bloque-besoin-nom">
                         {p.cible.titreEtape}
-                        <span className="je-bloque-besoin-ou">{`«\u00a0${p.cible.chapitre.title}\u00a0», point\u00a0${p.cible.numero}`}</span>
+                        <span className="je-bloque-besoin-ou">{`«\u00a0${p.cible.chapitre.title}\u00a0», ${p.cible.point.replace(' ', '\u00a0')}`}</span>
                       </p>
                       {phrasesRappel(p).map((t, i) => (
                         <p key={i} className="je-bloque-besoin-rappel">
@@ -111,7 +112,7 @@ export default function PanneauJeBloque({
           </ModeLiensChapitre.Provider>
           <div className="je-bloque-actions">
             <a className="btn je-bloque-revoir" href={lien} target="_blank" rel="noopener">
-              Revoir le point {numero} <span className="je-bloque-onglet">(nouvel onglet)</span>
+              Revoir le {pointDe(section)} <span className="je-bloque-onglet">(nouvel onglet)</span>
             </a>
             <button type="button" className="btn btn-retour-exercice" onClick={() => ref.current?.close()}>
               Retour à l’exercice

@@ -131,7 +131,7 @@ export const sectionsIntervalle: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`Les sommes, produits et quotients sont démontrés au point 2, dans « Pour aller plus loin ». Voici la composée.`,
+        text: R`Les sommes, produits et quotients sont démontrés au point [[#critere-epsilon-delta]], dans « Pour aller plus loin ». Voici la composée.`,
       },
       {
         kind: 'exempleLibre',
@@ -161,7 +161,7 @@ export const sectionsIntervalle: ChapterSection[] = [
         blocks: [
           {
             kind: 'para',
-            text: R`**Étape 1 — les puissances.** On sait que $x \mapsto x$ est partout continue (point 2). Si $x \mapsto x^n$ est partout continue, alors $x^{n+1} = x^n \cdot x$ l'est aussi : c'est un produit. De proche en proche, toutes les puissances $x^n$ ($n \in \mathbb{N}_0$) sont partout continues.`,
+            text: R`**Étape 1 — les puissances.** On sait que $x \mapsto x$ est partout continue (point [[#critere-epsilon-delta]]). Si $x \mapsto x^n$ est partout continue, alors $x^{n+1} = x^n \cdot x$ l'est aussi : c'est un produit. De proche en proche, toutes les puissances $x^n$ ($n \in \mathbb{N}_0$) sont partout continues.`,
           },
           {
             kind: 'para',
@@ -208,7 +208,7 @@ export const sectionsIntervalle: ChapterSection[] = [
         items: [
           R`**Étape 1 —** Trouve le domaine de chaque morceau.`,
           R`**Étape 2 —** Sur chaque intervalle ouvert, la formule combine des fonctions continues par des opérations : $f$ y est continue.`,
-          R`**Étape 3 —** Étudie chaque point de raccord avec la méthode du point 1. Retire de $\mathrm{dom}\, f$ ceux où $f$ n'est pas continue.`,
+          R`**Étape 3 —** Étudie chaque point de raccord avec la méthode du point [[#continuite-reel]]. Retire de $\mathrm{dom}\, f$ ceux où $f$ n'est pas continue.`,
         ],
       },
       {

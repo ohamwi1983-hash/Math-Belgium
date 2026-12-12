@@ -140,7 +140,7 @@ export const sectionsInequations: ChapterSection[] = [
           "Un modèle sinusoïdal pose souvent une question. " +
           "**Pendant combien de temps** la grandeur dépasse-t-elle un seuil $y_0$ (une valeur limite), ou reste-t-elle en dessous ? " +
           "On résout alors une inéquation : $A\\sin(\\omega t+\\varphi)+b \\geq y_0$. " +
-          "La démarche est la même que pour une équation (point 4). " +
+          "La démarche est la même que pour une équation (point [[#equations-elementaires]]). " +
           "Isole le sinus, puis lis la réponse sur le cercle : un **arc** cette fois, pas deux points. " +
           "Reviens enfin à $t$, et contrôle sur la courbe.",
       },
@@ -238,7 +238,7 @@ export const sectionsInequations: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`**Un défi.** Une grande roue de 60 m de diamètre a son point le plus haut à 62 m. Elle fait un tour en 150 s. Le Soleil est dans le plan de la roue, à $35^\circ$ au-dessus de l'horizon. Une nacelle s'éloigne du Soleil quand elle passe au point le plus bas. Son ombre est à 30 m du pied de ce point environ 15,6 s plus tard. L'équation obtenue est du type $a\cos x + b\sin x = c$ (point 6).`,
+        text: R`**Un défi.** Une grande roue de 60 m de diamètre a son point le plus haut à 62 m. Elle fait un tour en 150 s. Le Soleil est dans le plan de la roue, à $35^\circ$ au-dessus de l'horizon. Une nacelle s'éloigne du Soleil quand elle passe au point le plus bas. Son ombre est à 30 m du pied de ce point environ 15,6 s plus tard. L'équation obtenue est du type $a\cos x + b\sin x = c$ (point [[#a-cos-b-sin]]).`,
       },
       {
         kind: 'entrainement',

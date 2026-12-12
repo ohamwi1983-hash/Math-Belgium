@@ -1,5 +1,6 @@
 import { LEVELS } from '../content/chaptersIndex'
 import type { ChapterContent, ChapterSection } from '../content/types'
+import { numeroAffichePoint, ordrePointsDuSite, reglagePointsDe, type OrdrePoints } from './ordrePoints'
 
 /**
  * Lien NOMMÉ vers un autre chapitre (ou une autre étape) — chapitres autonomes, décision du professeur
@@ -10,6 +11,10 @@ import type { ChapterContent, ChapterSection } from '../content/types'
  * - `[[4e/equations-inequations-second-degre#resoudre]]` → « Équations et inéquations du second degré », étape 1
  * - `[[4e/geometrie-analytique-plane]]` → « Géométrie analytique plane »
  * - `[[4e/calcul-vectoriel#norme|la norme]]` → « la norme » (texte choisi)
+ *
+ * Numéro du point : celui qui s'applique au site (« Mon ordre des points » du professeur connecté ou de la classe de
+ * l'élève, sinon le site — `ordrePoints.ts`) ; point masqué : « « Titre », point « titre court » ». Un texte choisi
+ * « point 7 » (7 = numéro du site de la cible, contrôlé au build) suit la même numérotation.
  *
  * Résolution par `chaptersIndex.ts` ; une cible inconnue fait ÉCHOUER le build
  * (`scripts/verifier-liens-chapitres.mjs`). Même référence (`niveau/slug#section`) pour les entrées
@@ -23,8 +28,10 @@ export interface CibleResolue {
   chapitre: ChapterContent
   /** Absent : lien vers le chapitre entier (sa carte). */
   section?: ChapterSection
-  /** Numéro de l'étape dans le parcours (1 = première section). */
+  /** Numéro AFFICHÉ du point (ordre qui s'applique au site) ; absent pour un chapitre entier ou un point masqué. */
   numero?: number
+  /** « point 3 », ou « point « Titre court » » (masqué) ; absent pour un chapitre entier. */
+  point?: string
   /** Adresse interne : `/4e/slug` ou `/4e/slug#section`. */
   href: string
   /** Texte affiché par défaut : « « Titre », étape n » ou « « Titre » ». */
@@ -40,10 +47,13 @@ export function decouperReference(reference: string): { niveau: string; slug: st
 }
 
 const cache = new Map<string, CibleResolue | null>()
+const cacheOrdre = new WeakMap<OrdrePoints, Map<string, CibleResolue | null>>()
 
-/** Résout une référence `niveau/slug[#section]` (null si chapitre ou étape inconnus). */
-export function resoudreReference(reference: string): CibleResolue | null {
-  const deja = cache.get(reference)
+/** Résout une référence `niveau/slug[#section]` (null si chapitre ou étape inconnus), avec la numérotation des points
+ * qui s'applique au site (`ordre`, par défaut celle du moment). */
+export function resoudreReference(reference: string, ordre: OrdrePoints | null = ordrePointsDuSite().ordre): CibleResolue | null {
+  const memoire = ordre ? (cacheOrdre.get(ordre) ?? cacheOrdre.set(ordre, new Map()).get(ordre)!) : cache
+  const deja = memoire.get(reference)
   if (deja !== undefined) return deja
   let res: CibleResolue | null = null
   const r = decouperReference(reference)
@@ -52,28 +62,27 @@ export function resoudreReference(reference: string): CibleResolue | null {
     const base = `/${chapitre.levelSlug}/${chapitre.slug}`
     if (!r.section) res = { chapitre, href: base, libelle: `« ${chapitre.title} »` }
     else {
-      const index = chapitre.sections.findIndex((s) => s.id === r.section)
-      if (index >= 0) {
-        const section = chapitre.sections[index]
-        res = {
-          chapitre,
-          section,
-          numero: index + 1,
-          href: `${base}#${section.id}`,
-          libelle: `« ${chapitre.title} », point ${index + 1}`,
-          titreEtape: section.titreCourt ?? section.title.replace(/\$([^$]+)\$/g, '$1'),
-        }
+      const section = chapitre.sections.find((s) => s.id === r.section)
+      if (section) {
+        const titreEtape = section.titreCourt ?? section.title.replace(/\$([^$]+)\$/g, '$1')
+        const numero = numeroAffichePoint(chapitre, section.id, reglagePointsDe(ordre, chapitre))
+        const point = numero === null ? `point « ${titreEtape} »` : `point ${numero}`
+        res = { chapitre, section, ...(numero === null ? {} : { numero }), point, href: `${base}#${section.id}`, libelle: `« ${chapitre.title} », ${point}`, titreEtape }
       }
     }
   }
-  cache.set(reference, res)
+  memoire.set(reference, res)
   return res
 }
 
 /** Une référence `[[…]]` reconnue dans un texte : sa cible (ou `null`) et son texte choisi. */
-export function resoudreLien(reference: string, section: string | undefined, texte: string | undefined): { cible: CibleResolue | null; texte: string } {
-  const cible = resoudreReference(section ? `${reference}#${section}` : reference)
-  return { cible, texte: texte?.trim() || cible?.libelle || reference }
+export function resoudreLien(reference: string, section: string | undefined, texte: string | undefined, ordre?: OrdrePoints | null): { cible: CibleResolue | null; texte: string } {
+  const cible = resoudreReference(section ? `${reference}#${section}` : reference, ordre === undefined ? ordrePointsDuSite().ordre : ordre)
+  const choisi = texte?.trim()
+  // Texte choisi « point 7 » / « Point 7 » : le numéro suit la numérotation (7 = numéro du site, contrôlé au build).
+  const point = choisi && cible?.section && cible.point && /^([Pp])oints? (\d+)$/.exec(choisi)
+  if (point && Number(point[2]) === cible!.section!.number) return { cible, texte: `${point[1]}${cible!.point!.slice(1)}` }
+  return { cible, texte: choisi || cible?.libelle || reference }
 }
 
 /** Texte BRUT : chaque lien nommé remplacé par son texte (export papier, notes, méta, recherche). */

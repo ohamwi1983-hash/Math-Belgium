@@ -117,7 +117,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
         {
           kind: 'intuition',
           label: 'Ce que tu sais déjà (4e)',
-          text: R`Trois outils vus en 4e servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable (4e, [[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point (4e, [[4e/geometrie-analytique-plane#reperer]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ (4e, [[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point 4, les formules de la meilleure droite.`,
+          text: R`Trois outils vus en 4e servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable (4e, [[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point (4e, [[4e/geometrie-analytique-plane#reperer]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ (4e, [[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point [[#droite-moindres-carres]], les formules de la meilleure droite.`,
         },
         {
           kind: 'para',
@@ -265,7 +265,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
           label: 'Définition — ajustement, ajustement affine',
           items: [
             R`**Ajuster** un nuage de points, c'est trouver une fonction dont le graphique s'approche des points du nuage.`,
-            R`On parle d'**ajustement affine** quand cette courbe est une **droite** $y = ax + b$. C'est le cas quand les points sont à peu près alignés. Les points 3 et 4 donnent deux façons de choisir cette droite.`,
+            R`On parle d'**ajustement affine** quand cette courbe est une **droite** $y = ax + b$. C'est le cas quand les points sont à peu près alignés. Les points [[#droite-de-mayer,#droite-moindres-carres]] donnent deux façons de choisir cette droite.`,
             R`D'autres formes existent. Un nuage **en arc** (qui monte puis redescend) s'ajuste par une fonction du second degré. Un nuage qui **décolle** de plus en plus vite s'ajuste par une fonction exponentielle. Tu étudieras la fonction exponentielle en 6e. Dans ce chapitre, on se contente de **reconnaître** ces formes, sans calculer leur équation.`,
           ],
         },
@@ -346,7 +346,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
         },
         {
           kind: 'para',
-          text: R`Quand le nuage justifie un ajustement affine, il donne aussi le **sens** de la relation. Elle est **croissante** si le nuage monte de gauche à droite : les deux variables varient dans le même sens. Elle est **décroissante** s'il descend. Le nuage donne aussi à l'œil l'**intensité** de la liaison : la force du lien entre les deux variables. Des points très serrés autour d'une droite indiquent une liaison **forte**. Des points éparpillés indiquent une liaison **faible**. Le point 5 mesurera cette intensité par un nombre, le coefficient de corrélation $r$.`,
+          text: R`Quand le nuage justifie un ajustement affine, il donne aussi le **sens** de la relation. Elle est **croissante** si le nuage monte de gauche à droite : les deux variables varient dans le même sens. Elle est **décroissante** s'il descend. Le nuage donne aussi à l'œil l'**intensité** de la liaison : la force du lien entre les deux variables. Des points très serrés autour d'une droite indiquent une liaison **forte**. Des points éparpillés indiquent une liaison **faible**. Le point [[#covariance-et-correlation]] mesurera cette intensité par un nombre, le coefficient de corrélation $r$.`,
         },
         {
           kind: 'definition',
@@ -777,7 +777,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
             R`Ouvre le menu **Statistiques** : les listes List 1, List 2… s'affichent. Efface d'abord les anciennes données.`,
             R`Tape les $x_i$ dans List 1, chaque valeur suivie de **EXE**. Passe à List 2 avec la flèche vers la droite. Tape les $y_i$ dans le même ordre.`,
             R`Ouvre les calculs et règle les listes : List 1 pour les $x$, List 2 pour les $y$, fréquence 1. Le calcul à **deux variables** affiche $\bar{x}$, $\sigma_x$, $S_x$, $n$, $\bar{y}$, $\sigma_y$, $S_y$, puis $\sum x$, $\sum x^2$, $\sum y$, $\sum y^2$ et $\sum xy$.`,
-            R`Choisis ensuite la **régression** linéaire « ax+b ». La calculatrice affiche $a$ et $b$ (la droite des moindres carrés $y = ax + b$), puis $r$ (point 5). Prends bien « ax+b » et pas « a+bx » : sinon, les rôles de $a$ et $b$ sont échangés.`,
+            R`Choisis ensuite la **régression** linéaire « ax+b ». La calculatrice affiche $a$ et $b$ (la droite des moindres carrés $y = ax + b$), puis $r$ (point [[#covariance-et-correlation]]). Prends bien « ax+b » et pas « a+bx » : sinon, les rôles de $a$ et $b$ sont échangés.`,
             R`Les intitulés des menus peuvent varier un peu d'une version à l'autre. Vérifie-les une fois avec la petite série de l'exemple à la main : elle doit donner $a = 0{,}6$ et $b = 2{,}2$.`,
           ],
         },
@@ -966,7 +966,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
           badge: 'covariance et r à la main, même série qu’au § 4',
           formula: R`Pour le nuage $(1\,;2)$, $(2\,;4)$, $(3\,;5)$, $(4\,;4)$, $(5\,;5)$, calcule la covariance par les deux formules, les écarts-types et $r$, puis interprète.`,
           steps: [
-            { tag: 'covariance (écarts)', text: R`Avec le tableau du point 4 : $\sum X_iY_i = 6$, donc $\operatorname{Cov}(x,y) = \dfrac{6}{5} = 1{,}2$.` },
+            { tag: 'covariance (écarts)', text: R`Avec le tableau du point [[#droite-moindres-carres]] : $\sum X_iY_i = 6$, donc $\operatorname{Cov}(x,y) = \dfrac{6}{5} = 1{,}2$.` },
             { tag: 'covariance (produits)', text: R`$\sum x_iy_i = 2 + 8 + 15 + 16 + 25$ $= 66$, donc $\operatorname{Cov}(x,y) = \dfrac{66}{5} - 3 \times 4$ $= 13{,}2 - 12$ $= 1{,}2$.` },
             { tag: 'écarts-types', text: R`$\sum X_i^2 = 10$ et $\sum Y_i^2 = 4 + 0 + 1 + 0 + 1 = 6$ : $\sigma_x = \sqrt{\dfrac{10}{5}} = \sqrt{2}$ et $\sigma_y = \sqrt{\dfrac{6}{5}} = \sqrt{1{,}2}$.` },
             { tag: 'coefficient de corrélation', text: R`$r = \dfrac{1{,}2}{\sqrt{2} \times \sqrt{1{,}2}} = \dfrac{1{,}2}{\sqrt{2{,}4}} \approx 0{,}77$.` },
@@ -1013,7 +1013,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
           kind: 'methode',
           label: 'À la calculatrice : r se lit, la covariance se calcule',
           items: [
-            R`La régression « ax+b » (point 4) affiche directement $r$. Le calcul à deux variables affiche $\sigma_x$ et $\sigma_y$.`,
+            R`La régression « ax+b » (point [[#droite-moindres-carres]]) affiche directement $r$. Le calcul à deux variables affiche $\sigma_x$ et $\sigma_y$.`,
             R`Elle n'affiche pas la covariance : calcule-la avec $\operatorname{Cov}(x,y) = \dfrac{\sum xy}{n} - \bar{x}\,\bar{y}$, en lisant $\sum xy$, $n$, $\bar{x}$ et $\bar{y}$ dans les résultats du calcul. Contrôle : $r = \dfrac{\operatorname{Cov}(x,y)}{\sigma_x\,\sigma_y}$ doit redonner la valeur affichée.`,
           ],
         },
@@ -1054,7 +1054,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
         {
           kind: 'piege',
           label: 'r = 0 ne veut pas dire « aucun lien »',
-          text: R`$r$ mesure une liaison **linéaire** : une liaison en ligne droite. Pour la recette selon le prix (point 2, nuage B), le lien est très fort mais en arc, et $r \approx 0{,}03$ ! Une parabole parfaite et symétrique peut même donner $r = 0$. À l'inverse, le nuage des bactéries (point 2, nuage C) donne $r \approx 0{,}95$. Pourtant, la bonne courbe n'est pas une droite. On regarde le nuage avant de conclure.`,
+          text: R`$r$ mesure une liaison **linéaire** : une liaison en ligne droite. Pour la recette selon le prix (point [[#ajuster-affine-ou-pas]], nuage B), le lien est très fort mais en arc, et $r \approx 0{,}03$ ! Une parabole parfaite et symétrique peut même donner $r = 0$. À l'inverse, le nuage des bactéries (point [[#ajuster-affine-ou-pas]], nuage C) donne $r \approx 0{,}95$. Pourtant, la bonne courbe n'est pas une droite. On regarde le nuage avant de conclure.`,
         },
         {
           kind: 'piege',

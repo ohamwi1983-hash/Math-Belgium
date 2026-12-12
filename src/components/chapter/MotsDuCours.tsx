@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { pointDe } from '../../lib/ordrePoints'
 import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import type { ChapterContent, MotDuCours } from '../../content/types'
@@ -193,7 +194,7 @@ function Bulle({ mot, ancre, chapter, aller }: { mot: MotDuCours; ancre: HTMLEle
               aller(revoir.id)
             }}
           >
-            Revoir le point {revoir.number}
+            Revoir le {pointDe(revoir)}
             <span className="sr-only"> : {titreCourt(revoir)}</span>
           </button>
         )}
@@ -248,7 +249,7 @@ export function LexiqueChapitre({ chapter, aller }: { chapter: ChapterContent; a
                   )}
                   {s && (
                     <button type="button" className="lexique-revoir" onClick={() => aller(s.id)}>
-                      Revoir le point {s.number} · {titreCourt(s)}
+                      Revoir le {pointDe(s)}{s.number > 0 ? ` · ${titreCourt(s)}` : ''}
                     </button>
                   )}
                 </dd>
