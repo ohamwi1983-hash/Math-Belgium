@@ -79,7 +79,8 @@ try {
 
   for (const route of routes) {
     if (EXCLUES.has(route)) continue
-    const chemin = exemple(route)
+    // `/guide/*` (toutes les pages du guide, une seule route) : contrôlée par une page réelle, le catalogue élève.
+    const chemin = route === '/guide/*' ? '/guide/eleve' : exemple(route)
     const guide = chemin === '/guide' || chemin.startsWith('/guide/')
     if (guide) {
       controler(aideDeLaPage(chemin, ''), chemin, null, { guide: false })
