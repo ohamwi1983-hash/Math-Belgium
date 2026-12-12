@@ -85,7 +85,21 @@ async function toutCharger(page) {
     }
   })
   await page.waitForTimeout(400)
-  await page.evaluate(() => Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => (i.onload = i.onerror = r)))))
+  // Une image « lazy » restée hors de l'écran ne se charge jamais (machine chargée : défilement plus rapide que
+  // l'observateur) : on la passe en « eager », et l'attente est bornée (sinon la vérification restait bloquée).
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        [...document.images]
+          .filter((i) => !i.complete)
+          .map((i) => {
+            i.loading = 'eager'
+            return new Promise((r) => (i.onload = i.onerror = r))
+          }),
+      ),
+      new Promise((r) => setTimeout(r, 15000)),
+    ]),
+  )
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
