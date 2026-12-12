@@ -826,6 +826,42 @@ export function scenes(o) {
       reperes: {},
     },
 
+    {
+      id: 'pa-remediation',
+      qui: 'prof',
+      vue: [1280, 900],
+      url: null,
+      preparer: async (p, base) => {
+        await p.clock.setFixedTime(new Date(o.MAINTENANT))
+        await o.enregistrerEvaluation(p, base)
+        await p.goto(base + '/evaluation#remediation')
+        await p.waitForSelector('#remediation', { timeout: 60000 })
+        await pause(p, 2000)
+        await p.evaluate(() => (document.querySelector('#remediation').open = true))
+        await p.locator('#remediation button', { hasText: 'Feuille de remédiation' }).first().click()
+        await pause(p, 600)
+        const cases = p.locator('.admin-eval-remediation input[type="checkbox"]')
+        for (const k of [0, 2]) await cases.nth(k).check().catch(() => {})
+        await cadrer(p, '.admin-eval-remediation', { largeur: 1100, haut: 104, gauche: 110 })
+      },
+      cadre: '#pa-cadre',
+      reperes: {},
+    },
+    {
+      id: 'pa-examen',
+      qui: 'prof',
+      vue: [1280, 900],
+      url: '/evaluation',
+      attendre: '.conc-generer',
+      preparer: async (p) => {
+        await pause(p, 1200)
+        await p.locator('.admin-eval-segment', { hasText: 'Examen' }).first().click()
+        await pause(p, 1000)
+        await cadrer(p, '.admin-eval-segment:has-text("Examen")', { largeur: 1160, haut: 70, gauche: 100 })
+      },
+      cadre: '#pa-cadre',
+      reperes: {},
+    },
     /* ================================================================ imprimer */
     {
       id: 'pa-imp-menu',
@@ -839,8 +875,9 @@ export function scenes(o) {
         await b.scrollIntoViewIfNeeded()
         await b.click()
         await pause(p, 600)
-        await cadrer(p, '.lecture-menu-impression', { largeur: 760, haut: 180 })
+        await cadrer(p, '.lecture-menu-impression', { largeur: 560, haut: 40 })
       },
+      dsf: 2,
       cadre: '#pa-cadre',
       reperes: {},
     },
@@ -913,8 +950,9 @@ export function scenes(o) {
         await pause(p, 2500)
         await p.evaluate(() => window.scrollTo(0, 0))
         await pause(p, 600)
-        await cadrer(p, '.imp-apercu-resume', { largeur: 760, haut: 70 })
+        await cadrer(p, '.imp-apercu .imp-bouton-plein', { largeur: 560, haut: 96 })
       },
+      dsf: 2,
       cadre: '#pa-cadre',
       reperes: {},
     },

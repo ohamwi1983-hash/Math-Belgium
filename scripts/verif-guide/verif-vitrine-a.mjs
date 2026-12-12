@@ -200,6 +200,14 @@ try {
         await p2.goto(BASE + chemin, { waitUntil: 'networkidle' })
         await toutCharger(p2)
         await p2.screenshot({ path: join(CAPTURES, `${id}-${mobile ? 'iphone' : 'ordinateur'}.png`), fullPage: !mobile })
+        if (mobile) {
+          await p2.evaluate(() => {
+            const c = document.querySelector('.gt-carte')
+            window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 70)
+          })
+          await p2.waitForTimeout(400)
+          await p2.screenshot({ path: join(CAPTURES, `${id}-iphone-cartes.png`) })
+        }
         await c2.close()
       }
     }

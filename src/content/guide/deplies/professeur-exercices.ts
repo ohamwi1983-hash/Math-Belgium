@@ -3,7 +3,7 @@ import type { CarteDepliee, Depliage } from '../types'
 /**
  * Domaine « exercices » du catalogue professeur en images (vitrine du 12/12/2026) : une carte par possibilité, même rang que
  * dans `catalogue.ts`, chacune avec une vraie capture (scènes `pa-…` de `scripts/guide/scenes/pa-professeur-a.mjs`, et
- * `exercice`, `remediation`, scènes communes). Vouvoiement ; libellés recopiés du code.
+ * `exercice`, scène commune). Vouvoiement ; libellés recopiés du code.
  */
 const CARTES: CarteDepliee[] = [
   { rang: 0, capture: 'pa-generateur', texte: 'Un générateur en ligne, tel que vos élèves le voient : la réponse fausse s’encadre en rouge, **Aide** donne une piste pour cet exercice (les valeurs surlignées dans la liste), puis **Aide supplémentaire**. Depuis l’onglet **Exercices** de chaque chapitre.' },
@@ -12,7 +12,7 @@ const CARTES: CarteDepliee[] = [
   { rang: 3, capture: 'pa-feuille-corrige', texte: 'Le **Corrigé détaillé**, en fin de feuille : chaque étape avec « Ce qu’on utilise », le calcul aligné et commenté, le résultat encadré.' },
   { rang: 4, capture: 'pa-feuille-niveaux', texte: 'Chaque variante annonce son niveau et sa durée (« niv. 2 · facile · ≈ 8 min ») ; **Ma feuille** fait le total : exercices, minutes, niveaux de 1 à 5.' },
   { rang: 5, capture: 'pa-feuille-amenagee', texte: 'Option **Version aménagée en plus** : les mêmes exercices, police plus lisible, grand interligne, une question par page.' },
-  { rang: 6, capture: 'remediation', cadre: [8, 25, 92], texte: 'Sur une évaluation enregistrée, **Feuille de remédiation** : cochez les questions ratées, puis **Créer la feuille** — chaque exercice revient avec d’autres nombres, corrigé et QR code compris.' },
+  { rang: 6, capture: 'pa-remediation', texte: 'Sur une évaluation enregistrée, **Feuille de remédiation** : cochez les questions ratées, puis **Créer la feuille** — chaque exercice revient avec d’autres nombres, corrigé et QR code compris.' },
 ]
 
 const depliage: Depliage = {

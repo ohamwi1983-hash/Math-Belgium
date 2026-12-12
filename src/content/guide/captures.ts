@@ -1411,6 +1411,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 427,
   "reperes": {}
  },
+ "pa-examen": {
+  "fichier": "pa-examen.webp",
+  "largeur": 1160,
+  "hauteur": 652,
+  "reperes": {}
+ },
  "pa-exercice": {
   "fichier": "pa-exercice.webp",
   "largeur": 1280,
@@ -1461,14 +1467,14 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  },
  "pa-imp-fichier": {
   "fichier": "pa-imp-fichier.webp",
-  "largeur": 760,
-  "hauteur": 427,
+  "largeur": 1120,
+  "hauteur": 630,
   "reperes": {}
  },
  "pa-imp-menu": {
   "fichier": "pa-imp-menu.webp",
-  "largeur": 760,
-  "hauteur": 427,
+  "largeur": 1120,
+  "hauteur": 630,
   "reperes": {}
  },
  "pa-imp-mise": {
@@ -1549,6 +1555,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "fichier": "pa-quitter.webp",
   "largeur": 1280,
   "hauteur": 720,
+  "reperes": {}
+ },
+ "pa-remediation": {
+  "fichier": "pa-remediation.webp",
+  "largeur": 1164,
+  "hauteur": 654,
   "reperes": {}
  },
  "pa-stylo": {

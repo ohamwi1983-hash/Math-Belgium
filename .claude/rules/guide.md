@@ -57,9 +57,9 @@ correction, `/admin`).
   à dsf 1 pour l'ordinateur, 780 px à dsf 2 pour le téléphone) et `captures.ts` : taille + REPÈRES (boîtes en % de l'image)
   mesurés sur la page au moment de la capture. Les pastilles sont posées en HTML/CSS par-dessus l'image (`CaptureFicheVue`)
   d'après ces repères : refaire une capture ne demande jamais de refaire les pastilles. Un repère introuvable est signalé.
-- **Lot V1 de la vitrine (12/12/2026)** — `scenes/pa-professeur-a.mjs` (préfixe `pa-`, 48 scènes) : domaines professeur
-  projeter, traceur 3D, exercices, évaluations, impression en images (53 cartes, 48 images neuves + 5 scènes communes
-  réutilisées, ≈ 1,3 Mo). Images de carte au format 16:9 cadrées sur la fonction : `cadrer(page, sélecteur, { largeur, haut,
+- **Lot V1 de la vitrine (12/12/2026)** — `scenes/pa-professeur-a.mjs` (préfixe `pa-`, 50 scènes) : domaines professeur
+  projeter, traceur 3D, exercices, évaluations, impression en images (53 cartes, 50 images neuves + 3 scènes communes
+  réutilisées, ≈ 1,4 Mo). Images de carte au format 16:9 cadrées sur la fonction : `cadrer(page, sélecteur, { largeur, haut,
   gauche })` (exporté par le fichier) pose un repère invisible `#pa-cadre` (position fixe) que la scène donne en `cadre` ;
   `dsf: 2` + `cadre` en px pour agrandir un détail (planche « ? », podium, options) ; `qualite` 0,52–0,6 si une image dépasse
   45 Ko. Projection : la visite de 5 bulles est marquée vue (`projection:visite`) — sans ça elle couvre la capture. Documents

@@ -2,8 +2,8 @@ import type { CarteDepliee, Depliage } from '../types'
 
 /**
  * Domaine « evaluations » du catalogue professeur en images (vitrine du 12/12/2026) : une carte par possibilité, même rang que
- * dans `catalogue.ts`, chacune avec une vraie capture (scènes `pa-ev-…` de `scripts/guide/scenes/pa-professeur-a.mjs`, et
- * `examen`, scène commune). Vouvoiement ; libellés recopiés du code.
+ * dans `catalogue.ts`, chacune avec une vraie capture (scènes `pa-ev-…` et `pa-examen` de
+ * `scripts/guide/scenes/pa-professeur-a.mjs`). Vouvoiement ; libellés recopiés du code.
  */
 const ONGLETS = ['Composer', 'Documents', 'Enregistrer'] as const
 
@@ -14,7 +14,7 @@ const CARTES: CarteDepliee[] = [
   { rang: 3, capture: 'pa-ev-amenagee', onglet: 'Documents', texte: 'La version aménagée de la série A : mêmes questions, même barème, police lisible et grand interligne. Case **Version aménagée en plus** des options.' },
   { rang: 4, capture: 'pa-ev-grille', onglet: 'Documents', texte: 'La grille de correction : les réponses en tête, puis chaque question étape par étape avec ses points, les erreurs fréquentes et ce qu’il faut accepter.' },
   { rang: 5, capture: 'pa-ev-documents', onglet: 'Documents', texte: '**Documents générés** : copie, corrigé, grille et version aménagée de chaque série, à **Ouvrir**, **Télécharger**, **Imprimer / PDF** ou en **Word**. **Tout télécharger** d’un coup.' },
-  { rang: 6, capture: 'examen', onglet: 'Composer', texte: 'Document : **Examen**. « Préparer l’examen » suit votre répartition (25 % / 50 % / 25 %), un **Total voulu** fixe la note ; parties, heure, durée et consignes se règlent dans les options.' },
+  { rang: 6, capture: 'pa-examen', onglet: 'Composer', texte: 'Document : **Examen**. « Préparer l’examen » suit votre répartition (25 % / 50 % / 25 %), un **Total voulu** fixe la note ; parties, heure, durée et consignes se règlent dans les options.' },
   { rang: 7, capture: 'pa-ev-options', onglet: 'Documents', texte: '**Mise en page** : version aménagée en plus, formulaire du chapitre en annexe, deux colonnes, titres des points, durée estimée ; puis vos consignes, une par ligne.' },
   { rang: 8, capture: 'pa-ev-connaitre', onglet: 'Composer', texte: 'Dans chaque point, côté Connaître : **Formule**, **Formule + démonstration** (« Voir et choisir »), questions ouvertes de compréhension et **Vrai / Faux (avec justification)**, chacun avec ses points.' },
   { rang: 9, capture: 'pa-ev-document', onglet: 'Enregistrer', texte: 'En haut du panneau : **Reprendre** le dernier document, **Récents**, puis le nom, la classe et la date. « Tout effacer » (dans Mon évaluation) vide la sélection, après confirmation.' },
