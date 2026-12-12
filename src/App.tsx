@@ -51,6 +51,9 @@ const EntrainerPage = lazy(() => import('./routes/EntrainerPage').then((m) => ({
 const ProjectionPage = lazy(() => import('./components/projection/ProjectionPage').then((m) => ({ default: m.ProjectionPage })))
 // Panneau « Imprimer le chapitre » (professeur connecté seulement, jamais pré-rendu).
 const ImpressionPage = lazy(() => import('./routes/ImpressionPage').then((m) => ({ default: m.ImpressionPage })))
+/** Guide du site (12/12/2026) : catalogues et fiches pas à pas, PUBLICS et pré-rendus (`scripts/routes.mjs`), chargés à la
+ * demande — voir `.claude/rules/guide.md`. */
+const GuidePage = lazy(() => import('./routes/GuidePage').then((m) => ({ default: m.GuidePage })))
 // « Capsules vocales » (prompteur + enregistreur, administrateur seulement, 100 % dans le navigateur, jamais pré-rendu).
 const AdminCapsulesPage = lazy(() => import('./routes/AdminCapsulesPage').then((m) => ({ default: m.AdminCapsulesPage })))
 
@@ -106,6 +109,8 @@ function App() {
           <Route path="/suivi" element={<SuiviPage />} />
           <Route path="/suivi/plan" element={<PlanRevisionPage />} />
           <Route path="/entrainer" element={<EntrainerPage />} />
+          <Route path="/guide/*" element={<GuidePage />} />
+          <Route path="/guide" element={<GuidePage />} />
           {/* Un seul générateur rapatrié depuis plateforme-maths = une entrée dans
            * `ENTRAINEMENT_REGISTRY` (voir `src/entrainement/registry.ts`), jamais une nouvelle route
            * ici — `EntrainementPage` charge le bon composant à la demande (`React.lazy`), lu depuis

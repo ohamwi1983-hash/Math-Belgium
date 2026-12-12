@@ -5,6 +5,9 @@
       "claude/**": false
     }
   },
+  "headers": [
+    { "source": "/guide/(.*).webp", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ],
   "rewrites": [
     { "source": "/((?!assets/|.*\\.[A-Za-z0-9]+$).*)", "destination": "/index.html" }
   ]

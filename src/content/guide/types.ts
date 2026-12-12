@@ -1,0 +1,142 @@
+/**
+ * Guide du site (12/12/2026) : catalogue de TOUTES les possibilités (professeur et élève) + fiches pas à pas.
+ * Comme les chapitres : un gabarit (`src/components/guide/**`), le contenu en DONNÉES (ce dossier).
+ * Règles d'écriture et de maintenance : `.claude/rules/guide.md`.
+ */
+
+export type PublicGuide = 'professeur' | 'eleve'
+
+/** Teintes des pastilles d'icône (jetons du site). */
+export type TonGuide = 'accent' | 'good' | 'sky' | 'plan' | 'rose' | 'tip'
+
+export type NomIconeGuide =
+  | 'livre'
+  | 'crayon'
+  | 'calendrier'
+  | 'aa'
+  | 'ecran'
+  | 'courbe'
+  | 'cube'
+  | 'copie'
+  | 'imprimante'
+  | 'classes'
+  | 'qr'
+  | 'dossier'
+  | 'reglage'
+  | 'cartes'
+  | 'boussole'
+  | 'eleve'
+  | 'prof'
+  | 'fiche'
+  | 'tableau'
+  | 'partage'
+  | 'liste'
+  | 'haut-parleur'
+  | 'annonce'
+
+/** Une possibilité du catalogue : une carte. */
+export interface Possibilite {
+  titre: string
+  /** Une phrase : ce que ça permet. */
+  texte: string
+  /** Où le trouver (court). */
+  ou: string
+  /** Slug de la fiche « Comment faire › » (même public que le catalogue). */
+  fiche?: string
+  /** Pastille « nouveau » (ajouté ces derniers jours). */
+  nouveau?: boolean
+  /** Pastille « aussi élèves » (public, sans connexion) — catalogue professeur seulement. */
+  aussiEleves?: boolean
+  /** Mots en plus pour la recherche (synonymes, touches…). */
+  motsCles?: string
+}
+
+/** Vignette d'un domaine : une capture du guide, éventuellement recadrée (pourcentages de l'image). */
+export interface Vignette {
+  capture: string
+  legende?: string
+  /** Recadrage en % de l'image : [x, y, largeur] ; la hauteur suit `rapport` (hauteur / largeur du cadre). */
+  cadre?: [number, number, number]
+  rapport?: number
+}
+
+export interface Domaine {
+  id: string
+  titre: string
+  icone: NomIconeGuide
+  ton: TonGuide
+  /** Phrase d'introduction du domaine (catalogue professeur). */
+  phrase?: string
+  /** « Où » du domaine (catalogue professeur). */
+  ou?: string
+  /** Slugs des fiches pas à pas du domaine. */
+  fiches: string[]
+  vignette?: Vignette
+  /** Domaine déplié (page `/guide/professeur/domaine/<id>`), s'il existe. */
+  deplie?: string
+  possibilites: Possibilite[]
+}
+
+/** Pastille numérotée posée en HTML par-dessus une capture : elle renvoie à l'étape `n` de la fiche. */
+export interface PastilleFiche {
+  n: number
+  /** Repère mesuré par `scripts/guide/capturer.mjs` (nom dans `captures.json`). */
+  repere: string
+  /** Encadrer le repère (défaut : oui). */
+  cadre?: boolean
+  /** Coin où poser la pastille (défaut : haut-gauche). */
+  coin?: 'haut-gauche' | 'haut-droite' | 'bas-gauche' | 'bas-droite' | 'centre'
+}
+
+export interface CaptureFiche {
+  capture: string
+  legende: string
+  pastilles?: PastilleFiche[]
+}
+
+export interface Fiche {
+  slug: string
+  public: PublicGuide
+  titre: string
+  /** Une ligne : sous le titre des cartes, meta description. */
+  resume: string
+  /** Pastille de lieu (« Projection », « Mes classes »…). */
+  lieu: string
+  minutes: number
+  intro: string
+  /** 3 à 6 étapes. Mini-syntaxe : **gras**, `code tapé`, [[B]] = touche du clavier. */
+  etapes: string[]
+  captures: CaptureFiche[]
+  /** Encadré final (facultatif), même mini-syntaxe. */
+  astuce?: string
+  /** Adresses `/guide/...` (ou du site) avec leur libellé. */
+  voirAussi: { lien: string; libelle: string; icone: NomIconeGuide; ton: TonGuide }[]
+  motsCles?: string
+}
+
+/** Repère mesuré sur une capture : boîte en % de l'image. */
+export interface RepereCapture {
+  x: number
+  y: number
+  l: number
+  h: number
+}
+
+/** Une capture produite par le script (entrée de `captures.json`). */
+export interface CaptureGuide {
+  /** Fichier dans `public/guide/` (WebP). */
+  fichier: string
+  largeur: number
+  hauteur: number
+  reperes: Record<string, RepereCapture>
+}
+
+/** Carte de la page « domaine déplié » (traceur 2D) : une capture par possibilité. */
+export interface CarteDepliee {
+  /** Rang de la possibilité dans le domaine. */
+  rang: number
+  capture: string
+  cadre?: [number, number, number]
+  onglet: string
+  texte: string
+}

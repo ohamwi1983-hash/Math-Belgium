@@ -1,0 +1,103 @@
+// Vérification au build — guide du site (`/guide/...`, 12/12/2026). Échec du build si :
+// - une adresse `/guide/...` écrite dans `src/` (chaîne entre guillemets, apostrophes ou accents graves) n'existe pas,
+//   ou si son ancre `#…` ne vise aucun domaine / aucune partie du catalogue ;
+// - une fiche n'a pas 3 à 6 étapes, cite une capture absente de `captures.ts` ou dont l'image manque dans
+//   `public/guide/`, ou une pastille dont le repère n'a pas été mesuré, ou dont le numéro n'est pas une étape ;
+// - une carte du catalogue renvoie à une fiche inconnue ; un domaine cite une fiche ou une vignette inconnue ;
+// - une carte du domaine déplié vise une capture inconnue ou une possibilité qui n'existe pas.
+// Même mécanisme que scripts/verifier-liens-chapitres.mjs (`vite.ssrLoadModule`).
+import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { createServer } from 'vite'
+
+const RACINE = process.cwd()
+const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, entries: [] } })
+let erreurs = 0
+const erreur = (m) => {
+  erreurs++
+  console.error(`✗ ${m}`)
+}
+try {
+  const g = await vite.ssrLoadModule('/src/content/guide/index.ts')
+  const routes = new Set(g.routesGuide())
+  const ancres = {
+    '/guide/professeur': new Set([...g.DOMAINES_PROFESSEUR.map((d) => d.id), 'fiches', ...g.DOMAINES_PROFESSEUR.flatMap((d) => d.possibilites.map((_, i) => g.ancrePossibilite(d, i)))]),
+    '/guide/eleve': new Set([...g.DOMAINES_ELEVE.map((d) => d.id), ...g.DOMAINES_ELEVE.flatMap((d) => d.possibilites.map((_, i) => g.ancrePossibilite(d, i)))]),
+  }
+  const controlerLien = (lien, ou) => {
+    const [chemin, ancre] = lien.split('#')
+    const c = chemin.replace(/\/+$/, '') || '/'
+    if (!routes.has(c)) return erreur(`${ou} : adresse du guide inconnue « ${lien} »`)
+    if (ancre && !(ancres[c]?.has(ancre) ?? false)) erreur(`${ou} : ancre inconnue « #${ancre} » sur ${c}`)
+  }
+
+  // 1. Adresses `/guide/...` citées dans src/.
+  const RE = /(['"`])(\/guide(?:\/[a-z0-9-]+)*\/?)(#[a-z0-9-]+)?(?=['"`?])/g
+  let cites = 0
+  const parcourir = (dossier) => {
+    for (const nom of readdirSync(dossier)) {
+      const f = join(dossier, nom)
+      if (statSync(f).isDirectory()) parcourir(f)
+      else if (/\.(tsx?|mjs|js)$/.test(nom)) {
+        const texte = readFileSync(f, 'utf8')
+        for (const m of texte.matchAll(RE)) {
+          cites++
+          const ligne = texte.slice(0, m.index).split('\n').length
+          controlerLien(m[2] + (m[3] ?? ''), `${relative(RACINE, f)}:${ligne}`)
+        }
+      }
+    }
+  }
+  parcourir(join(RACINE, 'src'))
+
+  // 2. Fiches : étapes, captures, pastilles, voir aussi.
+  const image = (cap) => existsSync(join(RACINE, 'public', 'guide', cap.fichier))
+  for (const f of [...g.FICHES_PROFESSEUR, ...g.FICHES_ELEVE]) {
+    const ou = `fiche ${f.public}/${f.slug}`
+    if (f.etapes.length < 3 || f.etapes.length > 6) erreur(`${ou} : ${f.etapes.length} étape(s) (il en faut 3 à 6)`)
+    if (f.captures.length === 0) erreur(`${ou} : aucune capture`)
+    for (const c of f.captures) {
+      const cap = g.CAPTURES[c.capture]
+      if (!cap) {
+        erreur(`${ou} : capture inconnue « ${c.capture} » (scripts/guide/capturer.mjs)`)
+        continue
+      }
+      if (!image(cap)) erreur(`${ou} : image manquante public/guide/${cap.fichier}`)
+      for (const p of c.pastilles ?? []) {
+        if (!cap.reperes[p.repere]) erreur(`${ou} : repère « ${p.repere} » non mesuré sur la capture « ${c.capture} »`)
+        if (!Number.isInteger(p.n) || p.n < 1 || p.n > f.etapes.length) erreur(`${ou} : pastille ${p.n} sans étape correspondante`)
+      }
+    }
+    for (const v of f.voirAussi) if (v.lien.startsWith('/guide')) controlerLien(v.lien, `${ou} (voir aussi)`)
+  }
+  const slugs = { professeur: new Set(g.FICHES_PROFESSEUR.map((f) => f.slug)), eleve: new Set(g.FICHES_ELEVE.map((f) => f.slug)) }
+  if (slugs.professeur.size !== g.FICHES_PROFESSEUR.length || slugs.eleve.size !== g.FICHES_ELEVE.length) erreur('deux fiches ont le même slug')
+
+  // 3. Catalogues.
+  for (const [pub, domaines] of [['professeur', g.DOMAINES_PROFESSEUR], ['eleve', g.DOMAINES_ELEVE]]) {
+    for (const d of domaines) {
+      for (const s of d.fiches) if (!slugs[pub].has(s)) erreur(`domaine ${pub}/${d.id} : fiche inconnue « ${s} »`)
+      if (d.vignette && !g.CAPTURES[d.vignette.capture]) erreur(`domaine ${pub}/${d.id} : vignette inconnue « ${d.vignette.capture} »`)
+      if (d.vignette && g.CAPTURES[d.vignette.capture] && !image(g.CAPTURES[d.vignette.capture])) erreur(`domaine ${pub}/${d.id} : image manquante`)
+      d.possibilites.forEach((c, i) => {
+        if (c.fiche && !slugs[pub].has(c.fiche)) erreur(`carte ${pub}/${d.id} n° ${i + 1} « ${c.titre} » : fiche inconnue « ${c.fiche} »`)
+      })
+    }
+  }
+
+  // 4. Domaine déplié (traceur 2D).
+  const traceur = g.DOMAINES_PROFESSEUR.find((d) => d.id === 'traceur-2d')
+  for (const c of g.CARTES_TRACEUR_2D) {
+    if (!g.CAPTURES[c.capture] || !image(g.CAPTURES[c.capture])) erreur(`traceur 2D, carte ${c.rang + 1} : capture « ${c.capture} » absente`)
+    if (!traceur || c.rang >= traceur.possibilites.length) erreur(`traceur 2D, carte ${c.rang + 1} : aucune possibilité de ce rang`)
+  }
+  if (traceur && g.CARTES_TRACEUR_2D.length !== traceur.possibilites.length) erreur(`traceur 2D : ${g.CARTES_TRACEUR_2D.length} cartes pour ${traceur.possibilites.length} possibilités`)
+
+  if (erreurs === 0) console.log(`Guide : ${routes.size} adresses, ${cites} liens dans src/, ${g.FICHES_PROFESSEUR.length + g.FICHES_ELEVE.length} fiches et ${Object.keys(g.CAPTURES).length} captures vérifiés.`)
+} finally {
+  await vite.close()
+}
+if (erreurs > 0) {
+  console.error(`\n${erreurs} erreur(s) dans le guide — voir .claude/rules/guide.md.`)
+  process.exit(1)
+}
