@@ -9,6 +9,8 @@ import { createServer } from 'vite'
 export async function getRoutes() {
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   const { LEVELS } = await vite.ssrLoadModule('/src/content/chaptersIndex.ts')
+  // Guide du site (12/12/2026) : ses adresses viennent de ses données (`src/content/guide`), pas d'une liste à la main.
+  const { routesGuide } = await vite.ssrLoadModule('/src/content/guide/index.ts')
   await vite.close()
 
   const routes = ['/']
@@ -17,5 +19,6 @@ export async function getRoutes() {
       routes.push(`/${level.slug}/${chapter.slug}`)
     }
   }
+  routes.push(...routesGuide())
   return routes
 }

@@ -1,0 +1,114 @@
+import { DOMAINES_ELEVE, DOMAINES_PROFESSEUR } from './catalogue'
+import { FICHES_ELEVE } from './fichesEleve'
+import { FICHES_PROFESSEUR } from './fichesProfesseur'
+import type { Domaine, Fiche, PublicGuide } from './types'
+
+export { DOMAINES_ELEVE, DOMAINES_PROFESSEUR, FICHES_ELEVE, FICHES_PROFESSEUR }
+export { CAPTURES } from './captures'
+export { CARTES_TRACEUR_2D, ONGLETS_TRACEUR } from './traceur2d'
+
+/** Domaines dépliés (une page chacun) : seulement le traceur 2D pour l'instant. */
+export const DOMAINES_DEPLIES = ['traceur-2d'] as const
+
+export const domainesDe = (p: PublicGuide): Domaine[] => (p === 'professeur' ? DOMAINES_PROFESSEUR : DOMAINES_ELEVE)
+export const fichesDe = (p: PublicGuide): Fiche[] => (p === 'professeur' ? FICHES_PROFESSEUR : FICHES_ELEVE)
+export const trouverFiche = (p: PublicGuide, slug: string): Fiche | undefined => fichesDe(p).find((f) => f.slug === slug)
+export const lienFiche = (f: Pick<Fiche, 'public' | 'slug'>) => `/guide/${f.public}/${f.slug}`
+export const nombrePossibilites = (p: PublicGuide) => domainesDe(p).reduce((t, d) => t + d.possibilites.length, 0)
+/** Ancre d'une carte du catalogue : `#p-<domaine>-<rang>`. */
+export const ancrePossibilite = (d: Domaine, rang: number) => `p-${d.id}-${rang + 1}`
+
+/** Toutes les adresses publiques du guide (pré-rendu, sitemap, contrôle des liens au build). */
+export function routesGuide(): string[] {
+  return [
+    '/guide',
+    '/guide/eleve',
+    '/guide/professeur',
+    ...DOMAINES_DEPLIES.map((d) => `/guide/professeur/domaine/${d}`),
+    ...FICHES_PROFESSEUR.map(lienFiche),
+    ...FICHES_ELEVE.map(lienFiche),
+  ]
+}
+
+/* ------------------------------------------------------------------------------------- recherche */
+
+export interface ResultatGuide {
+  public: PublicGuide
+  sorte: 'fiche' | 'possibilite'
+  titre: string
+  texte: string
+  /** Où (possibilité) ou lieu (fiche). */
+  ou: string
+  lien: string
+  domaine?: string
+  score: number
+}
+
+interface Entree extends Omit<ResultatGuide, 'score'> {
+  champTitre: string
+  champTout: string
+}
+
+/** Sans accents ni casse ; la ponctuation devient une espace. */
+export function normaliser(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[’'`«»"“”()[\]{}.,;:!?·/\\|*_+=<>~#-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const sansSyntaxe = (s: string) => s.replace(/\*\*/g, '').replace(/`/g, '').replace(/\[\[([^\]]+)\]\]/g, '$1')
+
+let index: Entree[] | null = null
+function construire(): Entree[] {
+  const e: Entree[] = []
+  for (const p of ['professeur', 'eleve'] as const) {
+    for (const f of fichesDe(p)) {
+      const texte = sansSyntaxe([f.resume, f.intro, ...f.etapes, f.astuce ?? ''].join(' '))
+      e.push({ public: p, sorte: 'fiche', titre: f.titre, texte: f.resume, ou: f.lieu, lien: lienFiche(f), champTitre: normaliser(f.titre), champTout: normaliser(`${f.titre} ${f.lieu} ${texte} ${f.motsCles ?? ''}`) })
+    }
+    for (const d of domainesDe(p)) {
+      d.possibilites.forEach((c, i) => {
+        e.push({
+          public: p,
+          sorte: 'possibilite',
+          titre: c.titre,
+          texte: c.texte,
+          ou: c.ou,
+          domaine: d.titre,
+          lien: `/guide/${p}#${ancrePossibilite(d, i)}`,
+          champTitre: normaliser(c.titre),
+          champTout: normaliser(`${c.titre} ${c.texte} ${c.ou} ${d.titre} ${c.motsCles ?? ''}`),
+        })
+      })
+    }
+  }
+  return e
+}
+
+/**
+ * Recherche dans le guide, sans serveur : chaque mot tapé doit se trouver (début de mot) dans le titre, le texte, le
+ * « où » ou les mots-clés ; le titre compte plus, les fiches et le public demandé passent devant.
+ */
+export function chercherGuide(requete: string, prefere?: PublicGuide, max = 12): ResultatGuide[] {
+  const mots = normaliser(requete).split(' ').filter((m) => m.length > 0)
+  if (mots.length === 0 || (mots.length === 1 && mots[0].length < 2)) return []
+  index ??= construire()
+  const res: ResultatGuide[] = []
+  for (const x of index) {
+    const tout = ` ${x.champTout}`
+    if (!mots.every((m) => tout.includes(` ${m}`))) continue
+    const titre = ` ${x.champTitre}`
+    let score = mots.filter((m) => titre.includes(` ${m}`)).length * 3
+    if (x.sorte === 'fiche') score += 2
+    if (prefere && x.public === prefere) score += 4
+    const { champTitre: _t, champTout: _a, ...r } = x
+    void _t
+    void _a
+    res.push({ ...r, score })
+  }
+  return res.sort((a, b) => b.score - a.score || a.titre.localeCompare(b.titre, 'fr')).slice(0, max)
+}
