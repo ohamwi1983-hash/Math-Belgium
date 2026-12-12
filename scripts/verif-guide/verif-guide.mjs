@@ -249,8 +249,9 @@ try {
 
   /* 6. Poids des images du guide. */
   const dossier = join(RACINE, 'public', 'guide')
-  const poids = readdirSync(dossier).filter((f) => f.endsWith('.webp')).reduce((t, f) => t + statSync(join(dossier, f)).size, 0)
-  console.log(`\nImages du guide : ${(poids / 1024 / 1024).toFixed(2)} Mo`)
+  // Les images des galeries (`ga-*`, vitrine du 12/12/2026) ont leur propre budget : scripts/verif-guide/verif-galeries.mjs.
+  const poids = readdirSync(dossier).filter((f) => f.endsWith('.webp') && !f.startsWith('ga-')).reduce((t, f) => t + statSync(join(dossier, f)).size, 0)
+  console.log(`\nImages du guide (hors galeries) : ${(poids / 1024 / 1024).toFixed(2)} Mo`)
   verifier(poids < 3 * 1024 * 1024, `images du guide < 3 Mo (${(poids / 1024 / 1024).toFixed(2)} Mo)`)
 } finally {
   await b.close()

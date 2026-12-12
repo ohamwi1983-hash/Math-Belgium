@@ -119,6 +119,8 @@ try {
   const lourdes = poids.filter((p) => p.o > 62 * 1024)
   verifier(lourdes.length === 0, `aucune image de galerie au-delà de 62 Ko (${lourdes.map((p) => `${p.f} ${Math.round(p.o / 1024)} Ko`).join(', ')})`)
   const total = poids.reduce((t, p) => t + Math.max(0, p.o), 0)
+  // Budget propre aux galeries (verif-guide.mjs garde « < 3 Mo » pour le reste du guide) : jamais précachées, chargées à la demande.
+  verifier(total < 3.5 * 1024 * 1024, `images des galeries < 3,5 Mo (${(total / 1024 / 1024).toFixed(2)} Mo)`)
   console.log(`  ${fichiers.length} images, ${(total / 1024).toFixed(0)} Ko au total, ${(total / 1024 / fichiers.length).toFixed(1)} Ko en moyenne, plus lourde ${Math.round(Math.max(...poids.map((p) => p.o)) / 1024)} Ko`)
 
   /* 2. Chaque galerie, téléphone et ordinateur (et une passe en sombre). */
