@@ -38,6 +38,7 @@ import { basculerCopier, BoutonCopier, usePagesEcrites } from './Copier'
 import { useRepondreCopies } from './copieGenerateur'
 import { useInstantanesEcrans } from './instantanesEcrans'
 import { useChapitreCorrige } from '../../lib/correctionsCoursDonnees'
+import { BoutonAideProjection, PlancheRaccourcis, useAideProjection, VisiteProjection } from './AideProjection'
 import '../carnet/matiere-projetee.css'
 import './projection.css'
 
@@ -244,7 +245,8 @@ function usePresDuBas(actif: boolean): boolean {
   return pres
 }
 
-/** Raccourcis clavier — UNIQUEMENT pendant la projection (écouteur posé par cette page). Une touche
+/** Raccourcis clavier — UNIQUEMENT pendant la projection (écouteur posé par cette page). « ? » (12/12/2026) : planche
+ * « Raccourcis et outils », jamais sur l'écran de la classe (action absente). Une touche
  * frappée dans un champ, un curseur ou un bouton d'atelier (Shadow DOM compris) lui revient ; sur un
  * bouton (palette, calculatrice), seules les lettres restent des raccourcis (elles n'y font rien d'autre). Bouton du
  * traceur réduit dans la barre du bas (11/12/2026) : Entrée / Espace le rouvrent (pas « diapo suivante »). */
@@ -255,7 +257,7 @@ function useClavier(actions: Record<string, (() => void) | undefined>) {
     const surTouche = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const chemin = e.composedPath() as HTMLElement[]
-      const dansChamp = chemin.some((n) => n instanceof HTMLElement && (n.matches?.('input, textarea, select, [contenteditable="true"]') || (n.matches?.('button, a[href]') && e.key !== 'Escape' && !/^[a-z.]$/i.test(e.key) && (!n.classList.contains('projection-outil') || n.classList.contains('tache-traceur')))))
+      const dansChamp = chemin.some((n) => n instanceof HTMLElement && (n.matches?.('input, textarea, select, [contenteditable="true"]') || (n.matches?.('button, a[href]') && e.key !== 'Escape' && !/^[a-z.?]$/i.test(e.key) && (!n.classList.contains('projection-outil') || n.classList.contains('tache-traceur')))))
       const dansAtelier = chemin.some((n) => n instanceof HTMLElement && n.classList?.contains('diapo-atelier'))
       if (dansChamp || (dansAtelier && e.key !== 'Escape' && e.key !== 'PageDown' && e.key !== 'PageUp')) return
       const a = ref.current
@@ -295,7 +297,9 @@ function useClavier(actions: Record<string, (() => void) | undefined>) {
                                     ? a.copier
                                     : touche === 't'
                                       ? a.texte
-                                      : undefined
+                                      : touche === '?'
+                                        ? a.aide
+                                        : undefined
       if (!action) return
       e.preventDefault()
       action()
@@ -560,8 +564,11 @@ function VueDiapos({
   const part = useParticipation(chapter, role)
   const [tiroirPoints, setTiroirPoints] = useState(false)
   const [reglagesPoints, setReglagesPoints] = useState(false)
+  // Planche « ? » et visite de la projection (12/12/2026) : seulement là où pilote le professeur, jamais à l'écran de la classe.
+  const aideIci = role !== 'diapos'
+  const aide = useAideProjection(aideIci)
   // La barre se masque après 3 s même stylo en main (la pastille, elle, reste) ; pas tant qu'une palette est dépliée.
-  const [barreActive] = useInactivite(!!outils.texte || outils.palette || outils.nuancier || outils.menuFond || !!outils.menuGabarit || outils.menuMinuteur || outils.menuExport || outils.ensemble || demandeQuitter || dialogueRec || tiroirPoints || reglagesPoints)
+  const [barreActive] = useInactivite((aideIci && (aide.planche || aide.visite)) || !!outils.texte || outils.palette || outils.nuancier || outils.menuFond || !!outils.menuGabarit || outils.menuMinuteur || outils.menuExport || outils.ensemble || demandeQuitter || dialogueRec || tiroirPoints || reglagesPoints)
   const pagesEcrites = usePagesEcrites(projection, ann.annotations)
   const surEcrire = useCallback(() => setOutils(replierPalettes), [])
   const atelierPlein = useAtelierPlein(projection)
@@ -622,7 +629,10 @@ function VueDiapos({
       setOutils(basculerCopier)
     },
     pleinEcran: basculer,
+    aide: aideIci ? aide.basculerPlanche : undefined,
     echap: () => {
+      // Planche « ? » puis visite d'abord (jamais la vue d'ensemble en les fermant).
+      if (!accueil && aideIci && aide.echap()) return
       if (accueil) setAccueil(false)
       else if (rec.phase === 'reglages') rec.fermerReglages()
       else if (reglagesPoints) setReglagesPoints(false)
@@ -712,7 +722,10 @@ function VueDiapos({
         boutonCopier={<BoutonCopier projection={projection} outils={outils} setOutils={setOutils} />}
         pagesEcrites={pagesEcrites}
         tache={tacheTraceur(projection, outils, setOutils)}
+        boutonAide={aideIci ? <BoutonAideProjection aide={aide} /> : undefined}
       />
+      {aideIci && aide.planche && <PlancheRaccourcis aide={aide} mode="un" />}
+      {aideIci && aide.visite && !aide.planche && <VisiteProjection aide={aide} mode="un" />}
       <ParticipationProjetee part={part} masquer={rec.enCours && rec.mode === 'region'} />
       {tiroirPoints && role !== 'diapos' && (
         <div className="part-tiroir" onClick={(e) => e.stopPropagation()}>
@@ -798,6 +811,8 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
   const part = useParticipation(chapter, 'prof')
   const [colonnePoints, setColonnePoints] = useState(false)
   const [reglagesPoints, setReglagesPoints] = useState(false)
+  // Planche « ? » et visite (12/12/2026) : sur l'écran du professeur seulement, rien n'est envoyé à la fenêtre des diapos.
+  const aide = useAideProjection()
   const prochaine: { diapo: DonneesDiapo; pas: number; texte: string } | null = d
     ? etat.pas < d.pas
       ? { diapo: d, pas: etat.pas + 1, texte: 'Touche → : étape suivante de cette diapo' }
@@ -857,7 +872,9 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
       setOutils(basculerCopier)
     },
     pleinEcran: basculer,
+    aide: aide.basculerPlanche,
     echap: () => {
+      if (aide.echap()) return
       if (rec.phase === 'reglages') rec.fermerReglages()
       else if (reglagesPoints) setReglagesPoints(false)
       else if (etat.atelierPlein) basculerAtelierPlein(false)
@@ -888,6 +905,8 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
             {etat.index + 1} / {diapos.length}
           </span>
         </div>
+        {/* « ? » à côté des chiffres (première ligne) : dans les boutons, il faisait passer « Quitter » à la ligne à 1 280 px. */}
+        <BoutonAideProjection aide={aide} compacte />
         <div className="prof-actions">
           {!fenetreOuverte && (
             <button type="button" className="projection-bouton-plein" onClick={rouvrir}>
@@ -1069,6 +1088,8 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
           <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
         ))}
       {!demandeQuitter && <Conflit ann={ann} />}
+      {aide.planche && <PlancheRaccourcis aide={aide} mode="prof" />}
+      {aide.visite && !aide.planche && <VisiteProjection aide={aide} mode="prof" />}
       <DialogueEnregistrer rec={rec} chapter={chapter} />
       <DialogueVideoPrete rec={rec} chapter={chapter} />
       {reglagesPoints && (

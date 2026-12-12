@@ -221,6 +221,9 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
           <button type="button" className="projection-outil" aria-label="Annuler le dernier trait" title="Annuler le dernier trait (Ctrl+Z)" onClick={() => window.dispatchEvent(new Event('projection:annuler'))}>
             <Pictogramme nom="annuler" />
           </button>
+          <button type="button" className="projection-outil" aria-label="Rétablir" title="Rétablir ce qui vient d'être annulé (Ctrl+Y)" onClick={() => window.dispatchEvent(new Event('projection:retablir'))}>
+            <Pictogramme nom="retablir" />
+          </button>
           <button type="button" className="projection-outil" aria-label="Tout effacer sur cette page" title="Tout effacer sur cette page" onClick={() => window.dispatchEvent(new Event('projection:effacer'))}>
             <Pictogramme nom="effacer" />
           </button>

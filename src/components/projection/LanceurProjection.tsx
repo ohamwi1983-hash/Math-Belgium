@@ -280,7 +280,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
         {export_.texte ?? ''}
       </p>
       <EtatCompteAnnotations synchro={synchro} className="lanceur-compte" />
-      <p className="lanceur-aide">Pendant la projection : flèches, Page préc. / suiv. (télécommande) ou Espace pour avancer ; B écran blanc ; G ou Échap vue d’ensemble ; S stylo ; F plein écran.</p>
+      <p className="lanceur-aide">Pendant la projection : flèches, Page préc. / suiv. (télécommande) ou Espace pour avancer ; B écran blanc ; G ou Échap vue d’ensemble ; S stylo ; F plein écran ; « ? » tous les raccourcis.</p>
     </div>
   )
 }

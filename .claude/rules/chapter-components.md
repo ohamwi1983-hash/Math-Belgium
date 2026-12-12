@@ -286,8 +286,8 @@ fenêtre « active » répond. Avancer = étape de révélation suivante, puis d
 diapo précédente revient ENTIÈRE). Clavier (écouteur posé par cette page seulement, rien ailleurs) :
 → ↓ Page suiv. Espace Entrée → suivant ; ← ↑ Page préc. Retour arrière ; Début / Fin ; B ou « . » écran
 blanc ; G vue d'ensemble ; Échap ferme ce qui est ouvert sinon ouvre la vue d'ensemble ; S stylo ;
-H surligneur ; Q équerre ; C compas ; K calculatrice ; Ctrl/Cmd+Z annuler ; F / F5 plein écran (aucune
-de ces lettres n'était prise). Une touche dans un champ ou un atelier (Shadow DOM compris,
+H surligneur ; Q équerre ; C compas ; K calculatrice ; Ctrl/Cmd+Z annuler ; Ctrl/Cmd+Y ou Ctrl/Cmd+Maj+Z rétablir ;
+« ? » planche des raccourcis (12/12/2026, voir plus bas) ; F / F5 plein écran (aucune de ces lettres n'était prise). Une touche dans un champ ou un atelier (Shadow DOM compris,
 `composedPath`) lui revient ; sur un bouton, seules les lettres restent des raccourcis. Clic ou appui sur la diapo : RIEN (décision du professeur du 01/12/2026 — on passait à la diapo suivante par mégarde en voulant écrire ou déplacer un objet ; ne pas le remettre ; avancer = clavier / télécommande, flèches de la barre, glisser au doigt) ;
 glisser au doigt = suivant / précédent.
 - Barre du bas (`BarreOutils`) : fil « chapitre · point n · titre court », stylo, équerre, compas,
@@ -300,6 +300,47 @@ glisser au doigt = suivant / précédent.
   télécharger). Palettes centrées au-dessus (`.projection-palettes`) : minuteur et télécharger seulement ;
   le dessin, l'équerre et l'écran blanc ont leurs palettes REPLIÉES à gauche (voir « Pastilles, zoom du
   repère, nuancier »). Infobulles = nom + raccourci.
+
+**Aide de la projection (12/12/2026, chantier « Guide et aides » G3, maquette 05)** — `AideProjection.tsx` +
+`aide-projection.css`, état LOCAL à la vue qui pilote (`useAideProjection` : un écran, ou vue du professeur) : jamais dans
+`EtatProjection`, jamais sur le canal des deux écrans (vérifié : 0 message en ouvrant / fermant), jamais montée par l'écran de
+la classe (`role=diapos` : ni bouton, ni touche « ? », ni visite).
+- **Planche « Raccourcis et outils »** : touche « ? » (`useClavier` : action `aide` ; « ? » permis sur un bouton comme les
+  lettres) et bouton « ? » (`BoutonAideProjection`, `data-aide-projection` : dans la barre du bas après le traceur réduit,
+  `BarreOutils` prop `boutonAide` ; dans l'en-tête de la vue du professeur, après « Écoulé · Diapo » — parmi les boutons, il faisait passer « Quitter » sur une
+  ligne de plus à 1 280 px et la diapo projetée rapetissait) l'ouvrent et la referment ; Échap
+  la ferme en PREMIER (avant tout le reste de la chaîne d'Échap ; jamais la vue d'ensemble), « × » aussi, focus rendu au bouton.
+  Raccourcis RELEVÉS dans le code (`useClavier`, Ctrl+Z / Ctrl+Y de `Tableau.tsx`, flèches / Origine de `CadresDeplacables`,
+  Maj / Suppr de `Posees`) ; « ⌘ » au lieu de « Ctrl » sur Mac ; outils dans l'ORDRE RÉEL des boutons (un écran : barre du
+  bas, contrôlé par la vérification ; vue du professeur : diapo projetée puis en-tête). Pied : « Un seul écran : la classe voit
+  aussi cette planche… » (décision du professeur : gardée même avec un seul écran) / « Deux écrans : seul votre écran… »,
+  « Revoir la visite », fiches du guide `/guide/professeur/instruments` et `/guide/professeur/preparer-projeter` (nouvel
+  onglet). Non modale, panneau sombre à couleurs fixes, z-index 8 (au-dessus des palettes, sous l'accueil), défile seule
+  (téléphone : une colonne) ; elle ne capte que ses propres gestes (`stopPropagation`, `projection-interactif` : un trait
+  commencé dessus n'existe pas, pas de diapo suivante), le stylo marche à côté ; fermée, rien n'est monté. La barre du bas ne
+  se cache pas tant qu'elle (ou la visite) est ouverte.
+- **Rétablir** (`MagasinAnnotations.retablir`, pile `refaits` par page) : `annuler` passe par `defaire` (règles d'avant
+  INCHANGÉES) qui dit comment refaire — remettre l'élément retiré en fin de liste, re-retirer (`retirerEpingle`) l'élément remis,
+  ou remettre l'état d'après des éléments modifiés en notant de nouveau leur état d'avant (`noterModifs` : le pas refait
+  redevient annulable). Toute nouvelle action sur la page (ajouter, commencer un trait, retirer, `noterModif(s)`, effacer,
+  `remplacer` qui CHANGE l'élément, ou message de l'autre fenêtre) vide la pile ; un rejeu (`rejeu`) ne la vide pas. Pile
+  locale à la fenêtre, actions diffusées comme les autres : la classe suit (et l'inverse). Clavier dans `Tableau.tsx`
+  (Ctrl/Cmd+Y, Ctrl/Cmd+Maj+Z ; dans un champ : le champ garde la main), bouton « Rétablir » (pictogramme `retablir`) juste
+  après « Annuler » dans la colonne du dessin (événement `projection:retablir`). Vaut pour tout ce qui passe par la pile :
+  traits, courbes et outils du traceur, cadres déplaçables, gabarits, textes / formes, morceaux copiés.
+- **Visite** (`VisiteProjection`, 5 bulles — un écran : barre du bas, écran blanc et traceur, stylo et instruments, deux
+  écrans (bouton « Quitter » : le choix se fait au lanceur), touche « ? » ; vue du professeur : ses boutons, écran blanc,
+  `.prof-stylo`, surtitre « deux écrans », « ? ») : à la première projection sur l'appareil (1 s après les diapos ; clé
+  `projection:visite` = `1`, try/catch), par `?visite=projection`, ou « Revoir la visite » ; bulles fixes non modales sans
+  voile, cible entourée, « Passer » / Échap. Les suites Playwright de la projection la marquent vue d'office
+  (`commun.mjs::contexte`, option `visite: true` pour la tester).
+- Vérification : `scripts/verif-projection/verif-planche-aide.mjs` (103 vérifications : planche, Échap, ordre des outils,
+  liens, gestes, deux écrans dans les deux sens et canal, Rétablir sur trait / courbe / cadre / gabarit, nouvelle action qui
+  vide la pile, bouton, visite à la première projection, mémorisée, relancée, iPhone 13, sombre, 0 erreur console). Suites
+  relancées une par une : `verif-ecran-blanc` 83, `verif-deux-ecrans` 18, `verif-traceur-curseurs` 97, `verif-cadres-deplacables` 56,
+  `verif-reduire-barre` 196, `verif-traceur-fonctions` 129, `verif-gabarits-lot1` 128 — celle-ci s'arrête à 74 sur la machine
+  chargée, AUSSI sur le code d'avant (capture de 2,9 s : la barre du bas se cache avant « Nouvelle page ») ; 128 / 128 avec un
+  mouvement de souris avant « Nouvelle page ».
 
 **Outils de dessin et instruments** (décision du 24/11/2026 « toutes tes propositions » ; maquettes D1
 palette, D2 équerre, D3 compas + calculatrice). Pointer events partout (souris, doigt, stylet, tableau
