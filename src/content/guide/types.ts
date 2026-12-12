@@ -49,6 +49,8 @@ export interface Possibilite {
   aussiEleves?: boolean
   /** Mots en plus pour la recherche (synonymes, touches…). */
   motsCles?: string
+  /** Id d'une galerie du même public (`galeries/<public>-<id>.ts`) : lien « Voir les 23 gabarits › ». */
+  galerie?: string
 }
 
 /** Vignette d'un domaine : une capture du guide, éventuellement recadrée (pourcentages de l'image). */
@@ -169,5 +171,52 @@ export interface Depliage {
   /** Fiche « Comment faire › » d'une carte dont la possibilité n'en a pas (slug du même public), facultatif. */
   ficheParDefaut?: string
   cartes: CarteDepliee[]
+  voirAussi?: Fiche['voirAussi']
+}
+
+/** Carte d'une galerie : UNE variante (un gabarit, un fond, un réglage…), une vraie capture. */
+export interface CarteGalerie {
+  /** Scène de `scripts/guide/capturer.mjs` (entrée de `captures.ts`). */
+  capture: string
+  /** Nom EXACT de la variante sur le site (texte brut). */
+  nom: string
+  /** Une phrase (mini-syntaxe des fiches) : ce qu'on voit, ce que ça permet. */
+  texte: string
+  /** Recadrage en % de l'image : [x, y, largeur] (la hauteur suit le format de la carte), facultatif. */
+  cadre?: [number, number, number]
+  /** Rapport hauteur / largeur de l'image de CETTE carte, à la place de celui de la galerie. */
+  rapport?: number
+  /** Filtre (famille, groupe…) ; doit être un des `filtres` de la galerie, s'il y en a. */
+  filtre?: string
+}
+
+/**
+ * Galerie (`/guide/<public>/galerie/<id>`, 12/12/2026) : toutes les VARIANTES d'une possibilité montrées une par une (les
+ * 23 gabarits, les fonds de page, les réglages de lecture…). Un fichier par galerie dans `src/content/guide/galeries/`
+ * (`export default`), réuni par `index.ts`. Une possibilité du catalogue y renvoie par son champ `galerie`.
+ */
+export interface Galerie {
+  public: PublicGuide
+  /** Identifiant dans l'adresse. */
+  id: string
+  titre: string
+  /** Mot au pluriel du lien « Voir les 23 gabarits › » (« gabarits », « fonds de page »…). */
+  quoi: string
+  /** Domaine du catalogue (icône, teinte, fil d'Ariane). */
+  domaine: string
+  intro: string
+  /** « Pour l'ouvrir » : 1 à 3 étapes numérotées (mini-syntaxe), facultatif. */
+  ouvrir?: string[]
+  /** Encadré « i », facultatif. */
+  note?: string
+  /** Filtres au-dessus des cartes (dans l'ordre), facultatif. */
+  filtres?: readonly string[]
+  /** Rapport hauteur / largeur des images (défaut 0,625). L'image entière est montrée (jamais rognée), centrée. */
+  rapport?: number
+  /** Images de téléphone (portrait) : grille plus serrée. */
+  telephone?: boolean
+  /** Fiche « Comment faire › » (slug du même public), facultatif. */
+  fiche?: string
+  cartes: CarteGalerie[]
   voirAussi?: Fiche['voirAussi']
 }

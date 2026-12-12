@@ -1,0 +1,31 @@
+/* Galeries du guide (`/guide/<public>/galerie/<id>`, 12/12/2026) : une carte par variante, image entière dans un cadre
+   de format fixe. Jetons du site uniquement (clair et sombre suivent d'eux-mêmes) ; classes gg-*. */
+.gg-grille { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gg-grille.gg-telephone { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gg-carte { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; overflow: hidden; }
+.gg-carte .gc-vig { margin: 0; }
+.gg-carte .gd-cadre { border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; box-shadow: none; }
+/* Image entière, centrée : les captures d'une galerie gardent leurs proportions (aucune variante rognée). Fond blanc :
+   ce sont des pages claires du site (l'écran blanc, une copie, le cours) ; gardé en thème sombre (pas de bandes noires). */
+.gg-cadre { background: #fff; }
+.gg-cadre img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.gg-corps { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 16px 14px; }
+.gg-nom { margin: 0; font: 600 17px/1.3 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.gg-texte { font: 400 14.5px/1.45 var(--gd-lecture, var(--sans)); color: var(--ink-soft); }
+.gg-pied { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px !important; }
+/* Lien vers une galerie : catalogue (sous la carte) et domaine en images (pied de la carte). */
+.gg-lien { display: inline-flex; align-items: center; min-height: 32px; font: 600 13.5px/1.2 var(--sans); color: var(--sky-ink); text-decoration: underline; text-underline-offset: 3px; }
+.gg-lien-bloc { display: flex; width: fit-content; margin-top: 2px; }
+.gd a.gg-lien:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 1099.98px) {
+  .gg-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gg-grille.gg-telephone { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 759.98px) {
+  .gg-grille { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .gg-grille.gg-telephone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gg-telephone .gg-corps { padding: 10px 12px 12px; }
+  .gg-telephone .gg-nom { font-size: 15.5px; }
+  .gg-telephone .gg-texte { font-size: 14px; }
+}
