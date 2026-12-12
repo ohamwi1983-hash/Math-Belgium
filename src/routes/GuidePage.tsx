@@ -4,15 +4,13 @@ import { SiteHeader } from '../components/SiteHeader'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 import {
   ancrePossibilite,
-  CARTES_TRACEUR_2D,
-  DOMAINES_DEPLIES,
+  depliageDe,
   DOMAINES_ELEVE,
-  DOMAINES_PROFESSEUR,
   domainesDe,
   fichesDe,
+  lienDepliage,
   lienFiche,
   nombrePossibilites,
-  ONGLETS_TRACEUR,
   trouverFiche,
 } from '../content/guide'
 import type { Domaine, Fiche, NomIconeGuide, Possibilite, PublicGuide, TonGuide } from '../content/guide/types'
@@ -332,9 +330,9 @@ function Catalogue({ pub }: { pub: PublicGuide }) {
                   })}
                 </div>
               )}
-              {d.deplie && (
-                <Link className="gc-detail" to={`/guide/professeur/domaine/${d.deplie}`}>
-                  Voir {d.titre.charAt(0).toLowerCase() + d.titre.slice(1)} en détail, avec une image par possibilité ›
+              {depliageDe(pub, d.id) && (
+                <Link className="gc-detail" to={lienDepliage({ public: pub, domaine: d.id })}>
+                  {eleve ? `Voir en images : ${d.titre.charAt(0).toLowerCase() + d.titre.slice(1)} ›` : `Voir ${d.titre.charAt(0).toLowerCase() + d.titre.slice(1)} en détail, avec une image par possibilité ›`}
                 </Link>
               )}
             </div>
@@ -417,22 +415,26 @@ function Catalogue({ pub }: { pub: PublicGuide }) {
 
 /* ------------------------------------------------------------------------------------- domaine déplié */
 
-function DomaineDeplie({ id }: { id: string }) {
-  const d = DOMAINES_PROFESSEUR.find((x) => x.id === id)
+function DomaineDeplie({ pub, id }: { pub: PublicGuide; id: string }) {
+  const eleve = pub === 'eleve'
+  const d = domainesDe(pub).find((x) => x.id === id)
+  const dep = depliageDe(pub, id)
   const [filtre, setFiltre] = useState<string | null>(null)
-  const filE = [{ libelle: 'Guide', lien: '/guide' }, { libelle: 'Professeur', lien: '/guide/professeur' }, { libelle: d?.titre ?? 'Domaine' }]
-  const jsonLd = useMemo(() => jsonFil(filE, `/guide/professeur/domaine/${id}`), [id])
+  const chemin = lienDepliage({ public: pub, domaine: id })
+  const filE = [{ libelle: 'Guide', lien: '/guide' }, { libelle: eleve ? 'Élève' : 'Professeur', lien: `/guide/${pub}` }, { libelle: d?.titre ?? 'Domaine' }]
+  const jsonLd = useMemo(() => jsonFil(filE, chemin), [chemin])
+  const quoi = eleve ? 'choses' : 'possibilités'
   useDocumentMeta({
-    title: `${d?.titre ?? 'Domaine'} en détail — Guide professeur`,
-    description: d ? `${d.titre} : ${d.possibilites.length} possibilités, chacune avec une vraie capture du site. ${d.phrase ?? ''}` : 'Domaine du guide.',
-    path: `/guide/professeur/domaine/${id}`,
+    title: `${d?.titre ?? 'Domaine'} en images — Guide ${eleve ? 'élève' : 'professeur'}`,
+    description: d ? `${d.titre} : ${d.possibilites.length} ${quoi}, chacune avec une vraie capture du site. ${d.phrase ?? ''}`.trim() : 'Domaine du guide.',
+    path: chemin,
     type: 'article',
     jsonLd,
   })
-  if (!d || id !== 'traceur-2d') return <Introuvable />
+  if (!d || !dep) return <Introuvable />
   const compte = new Map<string, number>()
-  for (const c of CARTES_TRACEUR_2D) compte.set(c.onglet, (compte.get(c.onglet) ?? 0) + 1)
-  const cartes = CARTES_TRACEUR_2D.filter((c) => filtre === null || c.onglet === filtre)
+  for (const c of dep.cartes) if (c.onglet) compte.set(c.onglet, (compte.get(c.onglet) ?? 0) + 1)
+  const cartes = dep.cartes.filter((c) => filtre === null || c.onglet === filtre)
   return (
     <Page>
       {fil(filE)}
@@ -441,79 +443,81 @@ function DomaineDeplie({ id }: { id: string }) {
           <IconeGuide nom={d.icone} />
         </span>
         <h1 className="gd-titre gd-titre-domaine">{nb(d.titre)}</h1>
-        <span className="gc-compte">{d.possibilites.length} possibilités</span>
+        <span className="gc-compte">
+          {d.possibilites.length} {quoi}
+        </span>
       </div>
-      <p className="gd-intro">Le traceur dessine vos fonctions sur une page blanche de la projection, en direct devant la classe. Une carte par possibilité ; chaque image est une vraie capture du site.</p>
-      <ol className="gt-ouvrir" aria-label="Ouvrir le traceur">
-        <li className="gt-pas">
-          <span className="gd-num">1</span>
-          <span>
-            <TexteGuide texte="Pendant la projection, ouvrez l’**écran blanc** : touche [[B]]." />
+      {dep.intro && (
+        <p className="gd-intro">
+          <TexteGuide texte={dep.intro} />
+        </p>
+      )}
+      {dep.ouvrir && dep.ouvrir.length > 0 && (
+        <ol className="gt-ouvrir" aria-label={eleve ? 'Pour y aller' : 'Pour l’ouvrir'}>
+          {dep.ouvrir.map((e, i) => (
+            <li key={i} className="gt-pas">
+              <span className="gd-num">{i + 1}</span>
+              <span>
+                <TexteGuide texte={e} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {dep.note && (
+        <p className="gt-note">
+          <span className="gd-q" aria-hidden="true">
+            i
           </span>
-        </li>
-        <li className="gt-pas">
-          <span className="gd-num">2</span>
           <span>
-            <TexteGuide texte="Menu du **fond** de la page : choisissez **« Repère (traceur) »**." />
+            <TexteGuide texte={dep.note} />
           </span>
-        </li>
-        <li className="gt-pas">
-          <span className="gd-num">3</span>
-          <span>
-            <TexteGuide texte="Touchez **f(x)** : la fenêtre « Traceur de fonctions » s’ouvre, avec ses neuf onglets." />
-          </span>
-        </li>
-      </ol>
-      <p className="gt-note">
-        <span className="gd-q" aria-hidden="true">
-          i
-        </span>
-        <span>
-          <TexteGuide texte="Tout ce que vous tracez suit vos annotations : **annuler** (Ctrl+Z) et **rétablir** (Ctrl+Y), **deux écrans**, **PowerPoint et PDF**, gardé **pour chaque classe**." />
-        </span>
-      </p>
-      <div className="gt-onglets" role="group" aria-label="Filtrer par onglet">
-        <button type="button" aria-pressed={filtre === null} onClick={() => setFiltre(null)}>
-          Tout <i>{CARTES_TRACEUR_2D.length}</i>
-        </button>
-        {ONGLETS_TRACEUR.map((o) => (
-          <button key={o} type="button" aria-pressed={filtre === o} onClick={() => setFiltre(filtre === o ? null : o)}>
-            {o} <i>{compte.get(o) ?? 0}</i>
+        </p>
+      )}
+      {dep.onglets && dep.onglets.length > 0 && (
+        <div className="gt-onglets" role="group" aria-label={eleve ? 'Trier' : 'Filtrer'}>
+          <button type="button" aria-pressed={filtre === null} onClick={() => setFiltre(null)}>
+            Tout <i>{dep.cartes.length}</i>
           </button>
-        ))}
-      </div>
+          {dep.onglets.map((o) => (
+            <button key={o} type="button" aria-pressed={filtre === o} onClick={() => setFiltre(filtre === o ? null : o)}>
+              {o} <i>{compte.get(o) ?? 0}</i>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="gt-grille">
         {cartes.map((c) => {
           const p = d.possibilites[c.rang]
+          const fiche = p.fiche ?? dep.ficheParDefaut
+          const etiquette = c.etiquette ?? (c.onglet ? `${dep.prefixeOnglet ?? ''}${c.onglet}` : p.ou)
           return (
             <article key={c.rang} className="gt-carte" id={ancrePossibilite(d, c.rang)}>
-              <VignetteGuide capture={c.capture} cadre={c.cadre} rapport={0.5625} />
+              <VignetteGuide capture={c.capture} cadre={c.cadre} rapport={c.rapport ?? 0.5625} />
               <div className="gt-corps">
                 <div className="gt-haut">
                   <span className="gt-num">{c.rang + 1}</span>
-                  <span className="gt-onglet">{c.onglet === 'Fenêtre' ? 'Fenêtre du traceur' : `Onglet ${c.onglet}`}</span>
+                  {etiquette && <span className="gt-onglet">{nb(etiquette)}</span>}
                   {p.nouveau && <span className="gc-nv">nouveau</span>}
                 </div>
                 <h2 className="gt-t">{nb(p.titre)}</h2>
-                <p className="gt-p">{nb(c.texte)}</p>
+                <p className="gt-p">
+                  <TexteGuide texte={c.texte} />
+                </p>
                 <div className="gt-pied">
-                  <span className="gt-reel">Capture réelle</span>
-                  <Link className="gc-comment" to={`/guide/professeur/${p.fiche ?? 'traceur'}`} aria-label={`Comment faire : ${p.titre}`}>
-                    Comment faire ›
-                  </Link>
+                  <span className="gt-reel">{eleve ? 'Vraie image du site' : 'Capture réelle'}</span>
+                  {fiche && trouverFiche(pub, fiche) && (
+                    <Link className="gc-comment" to={`/guide/${pub}/${fiche}`} aria-label={`${eleve ? 'Comment faire' : 'Comment faire'} : ${p.titre}`}>
+                      Comment faire ›
+                    </Link>
+                  )}
                 </div>
               </div>
             </article>
           )
         })}
       </div>
-      <VoirAussi
-        liens={[
-          { lien: '/guide/professeur#traceur-3d', libelle: `Le traceur 3D · ${DOMAINES_PROFESSEUR.find((x) => x.id === 'traceur-3d')?.possibilites.length ?? 0} possibilités`, icone: 'cube', ton: 'sky' },
-          { lien: '/guide/professeur#projeter', libelle: `Préparer et projeter un cours · ${DOMAINES_PROFESSEUR.find((x) => x.id === 'projeter')?.possibilites.length ?? 0}`, icone: 'ecran', ton: 'accent' },
-          { lien: '/guide/professeur/traceur', libelle: 'Fiche « Utiliser le traceur »', icone: 'fiche', ton: 'plan' },
-        ]}
-      />
+      {dep.voirAussi && dep.voirAussi.length > 0 && <VoirAussi liens={dep.voirAussi} />}
     </Page>
   )
 }
@@ -640,7 +644,7 @@ export function GuidePage() {
   const pub = morceaux[1]
   if (pub !== 'eleve' && pub !== 'professeur') return <Introuvable />
   if (morceaux.length === 2) return <Catalogue key={pub} pub={pub} />
-  if (morceaux.length === 4 && pub === 'professeur' && morceaux[2] === 'domaine' && (DOMAINES_DEPLIES as readonly string[]).includes(morceaux[3])) return <DomaineDeplie id={morceaux[3]} />
+  if (morceaux.length === 4 && (pub === 'professeur' || pub === 'eleve') && morceaux[2] === 'domaine' && depliageDe(pub, morceaux[3])) return <DomaineDeplie pub={pub} id={morceaux[3]} />
   if (morceaux.length === 3) {
     const f = trouverFiche(pub, morceaux[2])
     if (f) return <FichePage key={f.slug} f={f} />

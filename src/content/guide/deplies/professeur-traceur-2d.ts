@@ -1,13 +1,13 @@
-import type { CarteDepliee } from './types'
+import type { CarteDepliee, Depliage } from '../types'
 
 /**
  * Page « domaine déplié » du traceur 2D (`/guide/professeur/domaine/traceur-2d`, maquette 03 du 12/12/2026) : une carte
  * par possibilité du domaine `traceur-2d` du catalogue (même rang), une vraie capture chacune. `cadre` = recadrage en %
  * de l'image : [x, y, largeur] (la hauteur suit le format 16:9 de la carte).
  */
-export const ONGLETS_TRACEUR = ['Courbes', 'Points', 'Tangente', 'Aire', 'Lieu', 'Suite', 'Valeurs', 'Résoudre', 'Stat', 'Fenêtre'] as const
+const ONGLETS_TRACEUR = ['Courbes', 'Points', 'Tangente', 'Aire', 'Lieu', 'Suite', 'Valeurs', 'Résoudre', 'Stat', 'Fenêtre'] as const
 
-export const CARTES_TRACEUR_2D: CarteDepliee[] = [
+const CARTES: CarteDepliee[] = [
   { rang: 0, capture: 'tr-courbes', cadre: [0.8, 5.5, 75], onglet: 'Courbes', texte: 'Tapez f(x) : l’aperçu s’écrit en direct, une faute est dite en clair. Cochez « Zéros », « Sommet / extremums », « Intersections » : les valeurs exactes s’affichent.' },
   { rang: 1, capture: 'tr-parametres', cadre: [0, 5.3, 94], onglet: 'Courbes', texte: 'Toute lettre autre que x devient un curseur (bornes et pas réglables) ; le bouton ▶ l’anime ; « Laisser une trace » garde la famille de courbes en gris.' },
   { rang: 2, capture: 'tr-conique', cadre: [0.8, 9, 82], onglet: 'Courbes', texte: 'Dans la même case : une équation (x² + y² = 9), une inéquation (une région), une courbe paramétrée. Pour une conique : sommets, foyers, directrices à cocher.' },
@@ -27,6 +27,29 @@ export const CARTES_TRACEUR_2D: CarteDepliee[] = [
   { rang: 16, capture: 'tr-valeurs', cadre: [15, 1.4, 85], onglet: 'Valeurs', texte: 'Le tableau se pose sur la page ; les images sont remplies par la classe ou d’office. Un point faux apparaît hors de la courbe.' },
   { rang: 17, capture: 'tr-resoudre', cadre: [0.8, 0, 99], onglet: 'Résoudre', texte: 'Choisissez f, la relation (=, <, ≤, >, ≥) et un nombre ou une courbe : les solutions se colorient sur l’axe et s’écrivent.' },
   { rang: 18, capture: 'tr-nuage', cadre: [0.8, 0, 99], onglet: 'Stat', texte: 'Nuage de points, point moyen, moindres carrés, Mayer, coefficient de corrélation, valeur estimée. Aussi : loi normale et loi binomiale.' },
-  { rang: 19, capture: 'tr-reduit', cadre: [0, 0, 100], onglet: 'Fenêtre', texte: '« — » range le traceur dans la barre du bas comme une application ; les curseurs restent au-dessus. Les cadres de valeurs se glissent où vous voulez.' },
+  { rang: 19, capture: 'tr-reduit', cadre: [0, 0, 100], onglet: 'Fenêtre', etiquette: 'Fenêtre du traceur', texte: '« — » range le traceur dans la barre du bas comme une application ; les curseurs restent au-dessus. Les cadres de valeurs se glissent où vous voulez.' },
   { rang: 20, capture: 'tr-courbes', cadre: [0, 5.5, 55], onglet: 'Courbes', texte: 'Radians ou degrés, échelle de chaque axe (« 1 carreau = »), noms des axes ; le repère se zoome et se déplace.' },
 ]
+
+const depliage: Depliage = {
+  public: 'professeur',
+  domaine: 'traceur-2d',
+  intro: 'Le traceur dessine vos fonctions sur une page blanche de la projection, en direct devant la classe. Une carte par possibilité ; chaque image est une vraie capture du site.',
+  ouvrir: [
+    'Pendant la projection, ouvrez l’**écran blanc** : touche [[B]].',
+    'Menu du **fond** de la page : choisissez **« Repère (traceur) »**.',
+    'Touchez **f(x)** : la fenêtre « Traceur de fonctions » s’ouvre, avec ses neuf onglets.',
+  ],
+  note: 'Tout ce que vous tracez suit vos annotations : **annuler** (Ctrl+Z) et **rétablir** (Ctrl+Y), **deux écrans**, **PowerPoint et PDF**, gardé **pour chaque classe**.',
+  onglets: ONGLETS_TRACEUR,
+  prefixeOnglet: 'Onglet ',
+  ficheParDefaut: 'traceur',
+  cartes: CARTES,
+  voirAussi: [
+    { lien: '/guide/professeur#traceur-3d', libelle: 'Le traceur 3D', icone: 'cube', ton: 'sky' },
+    { lien: '/guide/professeur#projeter', libelle: 'Préparer et projeter un cours', icone: 'ecran', ton: 'accent' },
+    { lien: '/guide/professeur/traceur', libelle: 'Fiche « Utiliser le traceur »', icone: 'fiche', ton: 'plan' },
+  ],
+}
+
+export default depliage

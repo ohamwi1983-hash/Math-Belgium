@@ -85,13 +85,27 @@ try {
     }
   }
 
-  // 4. Domaine déplié (traceur 2D).
-  const traceur = g.DOMAINES_PROFESSEUR.find((d) => d.id === 'traceur-2d')
-  for (const c of g.CARTES_TRACEUR_2D) {
-    if (!g.CAPTURES[c.capture] || !image(g.CAPTURES[c.capture])) erreur(`traceur 2D, carte ${c.rang + 1} : capture « ${c.capture} » absente`)
-    if (!traceur || c.rang >= traceur.possibilites.length) erreur(`traceur 2D, carte ${c.rang + 1} : aucune possibilité de ce rang`)
+  // 4. Domaines en images (`deplies/*.ts`) : une carte par possibilité, même rang, capture existante, filtre connu.
+  for (const dep of g.DEPLIES) {
+    const nom = `domaine en images ${dep.public}/${dep.domaine}`
+    const d = (dep.public === 'professeur' ? g.DOMAINES_PROFESSEUR : g.DOMAINES_ELEVE).find((x) => x.id === dep.domaine)
+    if (!d) {
+      erreur(`${nom} : domaine inconnu du catalogue`)
+      continue
+    }
+    const rangs = new Set()
+    for (const c of dep.cartes) {
+      if (!g.CAPTURES[c.capture] || !image(g.CAPTURES[c.capture])) erreur(`${nom}, carte ${c.rang + 1} : capture « ${c.capture} » absente`)
+      if (c.rang < 0 || c.rang >= d.possibilites.length) erreur(`${nom}, carte ${c.rang + 1} : aucune possibilité de ce rang`)
+      if (rangs.has(c.rang)) erreur(`${nom}, carte ${c.rang + 1} : rang en double`)
+      rangs.add(c.rang)
+      if (c.onglet && dep.onglets && !dep.onglets.includes(c.onglet)) erreur(`${nom}, carte ${c.rang + 1} : filtre « ${c.onglet} » absent de « onglets »`)
+      if (!c.texte || !c.texte.trim()) erreur(`${nom}, carte ${c.rang + 1} : texte vide`)
+    }
+    if (rangs.size !== d.possibilites.length) erreur(`${nom} : ${rangs.size} cartes pour ${d.possibilites.length} possibilités (une carte par possibilité)`)
+    if (!dep.intro || !dep.intro.trim()) erreur(`${nom} : intro vide`)
+    if (dep.ficheParDefaut && !slugs[dep.public].has(dep.ficheParDefaut)) erreur(`${nom} : fiche par défaut inconnue « ${dep.ficheParDefaut} »`)
   }
-  if (traceur && g.CARTES_TRACEUR_2D.length !== traceur.possibilites.length) erreur(`traceur 2D : ${g.CARTES_TRACEUR_2D.length} cartes pour ${traceur.possibilites.length} possibilités`)
 
   if (erreurs === 0) console.log(`Guide : ${routes.size} adresses, ${cites} liens dans src/, ${g.FICHES_PROFESSEUR.length + g.FICHES_ELEVE.length} fiches et ${Object.keys(g.CAPTURES).length} captures vérifiés.`)
 } finally {

@@ -43,7 +43,6 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
     ou: 'Projection › écran blanc › fond « Repère (traceur) » › f(x)',
     fiches: ['traceur', 'aire-integrale-volume', 'suites-lieux', 'statistique'],
     vignette: { capture: 'tr-aire', legende: 'Onglet Aire : valeur exacte et calcul montré.' },
-    deplie: 'traceur-2d',
     possibilites: [
       { titre: 'Tracer des fonctions', texte: 'Zéros, sommet et intersections avec leur valeur exacte.', ou: 'Courbes', fiche: 'traceur' },
       { titre: 'Paramètres animés', texte: 'Chaque lettre devient un curseur ; ▶ l’anime ; la famille laisse sa trace.', ou: 'Courbes', fiche: 'traceur' },

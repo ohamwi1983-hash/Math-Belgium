@@ -72,8 +72,6 @@ export interface Domaine {
   /** Slugs des fiches pas à pas du domaine. */
   fiches: string[]
   vignette?: Vignette
-  /** Domaine déplié (page `/guide/professeur/domaine/<id>`), s'il existe. */
-  deplie?: string
   possibilites: Possibilite[]
 }
 
@@ -131,12 +129,45 @@ export interface CaptureGuide {
   reperes: Record<string, RepereCapture>
 }
 
-/** Carte de la page « domaine déplié » (traceur 2D) : une capture par possibilité. */
+/** Carte d'une page « domaine en images » : une vraie capture par possibilité. */
 export interface CarteDepliee {
-  /** Rang de la possibilité dans le domaine. */
+  /** Rang de la possibilité dans le domaine (0 = première carte du catalogue). */
   rang: number
+  /** Scène de `scripts/guide/capturer.mjs` (entrée de `captures.ts`). */
   capture: string
+  /** Recadrage en % de l'image : [x, y, largeur] ; la hauteur suit le format de la carte (16:9, ou `rapport`). */
   cadre?: [number, number, number]
-  onglet: string
+  /** Rapport hauteur / largeur de l'image de la carte (défaut 0,5625 = 16:9 ; téléphone : 1,6 par ex.). */
+  rapport?: number
+  /** Filtre (onglet du traceur, lieu…) ; doit être un des `onglets` du domaine, s'il y en a. */
+  onglet?: string
+  /** Étiquette de la carte à la place de `${prefixeOnglet}${onglet}`, facultatif. */
+  etiquette?: string
+  /** Deux phrases au plus : ce qu'on voit sur l'image et comment l'obtenir. Mini-syntaxe des fiches. */
   texte: string
+}
+
+/**
+ * Page « domaine en images » (`/guide/<public>/domaine/<id>`) : UNE carte par possibilité du domaine du catalogue (même
+ * rang), chacune avec une vraie capture. Un fichier par domaine dans `src/content/guide/deplies/` (`export default`),
+ * réuni par `index.ts` ; un domaine sans carte n'a pas de page (le catalogue ne montre pas le lien).
+ */
+export interface Depliage {
+  public: PublicGuide
+  /** Id du domaine du catalogue (`DOMAINES_PROFESSEUR` / `DOMAINES_ELEVE`). */
+  domaine: string
+  /** Phrase d'introduction de la page. */
+  intro: string
+  /** « Pour l'ouvrir » : 1 à 3 étapes numérotées (mini-syntaxe), facultatif. */
+  ouvrir?: string[]
+  /** Encadré « i » sous les étapes, facultatif. */
+  note?: string
+  /** Filtres proposés au-dessus des cartes (dans l'ordre), facultatif. */
+  onglets?: readonly string[]
+  /** Étiquette d'une carte : `${prefixe}${onglet}` (« Onglet Aire ») ; défaut : l'onglet seul. */
+  prefixeOnglet?: string
+  /** Fiche « Comment faire › » d'une carte dont la possibilité n'en a pas (slug du même public), facultatif. */
+  ficheParDefaut?: string
+  cartes: CarteDepliee[]
+  voirAussi?: Fiche['voirAussi']
 }

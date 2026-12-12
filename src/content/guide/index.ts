@@ -1,14 +1,21 @@
 import { DOMAINES_ELEVE, DOMAINES_PROFESSEUR } from './catalogue'
 import { FICHES_ELEVE } from './fichesEleve'
 import { FICHES_PROFESSEUR } from './fichesProfesseur'
-import type { Domaine, Fiche, PublicGuide } from './types'
+import type { Depliage, Domaine, Fiche, PublicGuide } from './types'
 
 export { DOMAINES_ELEVE, DOMAINES_PROFESSEUR, FICHES_ELEVE, FICHES_PROFESSEUR }
 export { CAPTURES } from './captures'
-export { CARTES_TRACEUR_2D, ONGLETS_TRACEUR } from './traceur2d'
 
-/** Domaines dépliés (une page chacun) : seulement le traceur 2D pour l'instant. */
-export const DOMAINES_DEPLIES = ['traceur-2d'] as const
+/**
+ * Domaines « en images » (`/guide/<public>/domaine/<id>`) : un fichier par domaine dans `./deplies/` (`export default`),
+ * réunis ici sans liste à tenir à jour. Seuls ceux qui ont des cartes ont une page.
+ */
+const MODULES_DEPLIES = import.meta.glob<{ default: Depliage }>('./deplies/*.ts', { eager: true })
+export const DEPLIES: Depliage[] = Object.values(MODULES_DEPLIES)
+  .map((m) => m.default)
+  .filter((d) => d.cartes.length > 0)
+export const depliageDe = (p: PublicGuide, domaine: string): Depliage | undefined => DEPLIES.find((d) => d.public === p && d.domaine === domaine)
+export const lienDepliage = (d: Pick<Depliage, 'public' | 'domaine'>) => `/guide/${d.public}/domaine/${d.domaine}`
 
 export const domainesDe = (p: PublicGuide): Domaine[] => (p === 'professeur' ? DOMAINES_PROFESSEUR : DOMAINES_ELEVE)
 export const fichesDe = (p: PublicGuide): Fiche[] => (p === 'professeur' ? FICHES_PROFESSEUR : FICHES_ELEVE)
@@ -24,7 +31,7 @@ export function routesGuide(): string[] {
     '/guide',
     '/guide/eleve',
     '/guide/professeur',
-    ...DOMAINES_DEPLIES.map((d) => `/guide/professeur/domaine/${d}`),
+    ...DEPLIES.map(lienDepliage),
     ...FICHES_PROFESSEUR.map(lienFiche),
     ...FICHES_ELEVE.map(lienFiche),
   ]
