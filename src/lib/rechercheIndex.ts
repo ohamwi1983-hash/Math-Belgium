@@ -260,7 +260,7 @@ export function chercher(requete: string, anneePreferee: string | null, ordre: O
   const mots = motsRequete(requete)
   if (!mots.length || normaliser(requete).trim().length < 2) return { resultats: [], total: 0 }
   // « Mon ordre des points » (0023, 12/12/2026) : l'élève qui a le code ne trouve pas un point masqué ; à égalité, les points
-  // d'un chapitre viennent dans l'ordre du professeur (numéros du site gardés).
+  // d'un chapitre viennent dans l'ordre du professeur ; numéro affiché = le sien (`siteVersProf`).
   const reglage = (e: EntreeRecherche) => reglagePointsDe(points?.ordre, { levelSlug: e.levelSlug, slug: e.chapitreSlug })
   const masque = (e: EntreeRecherche) => points?.source === 'classe' && !!e.sectionId && !!reglage(e)?.masques.includes(e.sectionId)
   const rangPoint = (e: EntreeRecherche) => {

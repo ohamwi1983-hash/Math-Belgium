@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import type { ChapterContent } from '../../content/types'
 import { titreCourt } from '../../lib/parcoursChapitre'
-import { estOrdreDuSitePoints } from '../../lib/ordrePoints'
+import { estOrdreDuSitePoints, numerotationPoints } from '../../lib/ordrePoints'
 import { RichText } from '../Math'
 
 /**
  * « Mon ordre des points » (12/12/2026, migration 0023) : liste des points d'UN chapitre, dépliée sous sa ligne dans la
  * carte « Mon ordre des chapitres ». Même comportement que la liste des chapitres : « Monter » / « Descendre » de 44 px (le
  * focus suit le point, passe à l'autre bouton au bord), glisser-déposer à la souris en plus, annonce `aria-live` ; en plus,
- * « Masquer » par point (jamais tous). Chaque point GARDE son numéro du site (« Point 5 — … »). Brouillon seulement :
+ * « Masquer » par point (jamais tous). Renumérotation du 12/12/2026 : chaque point montre le numéro qu'il aura POUR VOUS ET
+ * VOS ÉLÈVES (« Point 1 — … », en direct pendant qu'on déplace), son numéro du site en petit (« n° 5 sur le site »), un
+ * point masqué « Masqué, sans numéro ». Brouillon seulement :
  * « Enregistrer » / « Annuler » sont ceux de la carte.
  */
 
@@ -41,6 +43,12 @@ export function OrdrePointsChapitre({
   const visibles = sections.length - [...masques].filter((m) => ordre.includes(m)).length
   const regle = brouillon !== null
   const nomChapitre = chapitre.title.replace(/\$[^$]*\$/g, '…')
+  // Numéros du professeur, en direct (même règle que le site : `ordrePoints.ts::numerotationPoints`).
+  const numeros = useMemo(() => numerotationPoints(chapitre, brouillon), [chapitre, brouillon])
+  const nom = (sid: string) => {
+    const s = chapitre.sections.find((x) => x.id === sid)
+    return `« ${s ? titreCourt(s).replace(/\$([^$]+)\$/g, '$1') : sid} »`
+  }
 
   useEffect(() => {
     titre.current?.focus({ preventScroll: true })
@@ -68,9 +76,10 @@ export function OrdrePointsChapitre({
     nouvelle.splice(de, 1)
     nouvelle.splice(vers, 0, sid)
     if (quoi) focusApres.current = { id: sid, quoi }
-    changer({ ordre: nouvelle, masques: [...masques] })
-    const s = chapitre.sections.find((x) => x.id === sid)
-    setAnnonce(`Point ${s?.number ?? ''} « ${s ? titreCourt(s) : sid} » : ${vers + 1}e sur ${ordre.length}.`)
+    const b = { ordre: nouvelle, masques: [...masques] }
+    changer(b)
+    const n = numerotationPoints(chapitre, b).get(sid)
+    setAnnonce(`${nom(sid)} : ${n ? `point ${n}` : 'masqué, sans numéro'}, ${vers + 1}e sur ${ordre.length}.`)
   }
 
   function basculerMasque(sid: string) {
@@ -80,9 +89,10 @@ export function OrdrePointsChapitre({
     if (masquer) m.add(sid)
     else m.delete(sid)
     focusApres.current = { id: sid, quoi: 'masquer' }
-    changer({ ordre, masques: [...m] })
-    const s = chapitre.sections.find((x) => x.id === sid)
-    setAnnonce(`Point ${s?.number ?? ''} « ${s ? titreCourt(s) : sid} » : ${masquer ? 'masqué pour vos élèves' : 'de nouveau visible pour vos élèves'}.`)
+    const b = { ordre, masques: [...m] }
+    changer(b)
+    const n = numerotationPoints(chapitre, b).get(sid)
+    setAnnonce(`${nom(sid)} : ${masquer ? 'masqué pour vos élèves, sans numéro' : `de nouveau visible pour vos élèves, point ${n}`}.`)
   }
 
   function deposer(e: DragEvent<HTMLLIElement>, cible: string) {
@@ -105,12 +115,13 @@ export function OrdrePointsChapitre({
       </div>
       <p className="ordre-etat">
         {regle && !estOrdreDuSitePoints(chapitre, ordre) ? 'Votre ordre des points' : 'Ordre du site : déplacez un point pour régler le vôtre'}
-        {nbMasques > 0 ? ` · ${nbMasques} masqué${nbMasques > 1 ? 's' : ''} pour vos élèves` : ''}. Chaque point garde son numéro (les renvois « point 5 » du cours restent justes).
+        {nbMasques > 0 ? ` · ${nbMasques} masqué${nbMasques > 1 ? 's' : ''} pour vos élèves` : ''}. Les points sont numérotés dans votre ordre, pour vous et pour vos élèves qui ont le code (les renvois « point 5 » du cours suivent) ; un point masqué n'a pas de numéro.
       </p>
       <ol className="ordre-liste ordre-points-liste" ref={liste} aria-label={`Points de ${nomChapitre}, dans ${regle ? 'votre ordre' : "l'ordre du site"}`}>
         {sections.map((s, i) => {
           const masque = masques.has(s.id)
           const seulVisible = !masque && visibles <= 1
+          const n = numeros.get(s.id) ?? null
           return (
             <li
               key={s.id}
@@ -133,10 +144,11 @@ export function OrdrePointsChapitre({
               onDragEnd={() => setGlisse(null)}
             >
               <span className="ordre-titre">
-                <span className="ordre-point-num">Point {s.number}</span>
+                <span className={`ordre-point-num${n === null ? ' sans-numero' : ''}`}>{n === null ? 'Masqué, sans numéro' : `Point ${n}`}</span>
                 <span aria-hidden="true"> — </span>
                 <span className="sr-only">, {i + 1}e sur {sections.length} : </span>
                 <RichText text={titreCourt(s)} />
+                {(n !== s.number || masque) && <small className="ordre-site">n° {s.number} sur le site</small>}
                 {masque && <span className="ordre-point-masque">masqué pour vos élèves</span>}
               </span>
               <span className="ordre-boutons">
@@ -147,18 +159,18 @@ export function OrdrePointsChapitre({
                   aria-pressed={masque}
                   disabled={desactive || seulVisible}
                   title={seulVisible ? 'Au moins un point doit rester visible pour vos élèves.' : masque ? 'Afficher ce point pour vos élèves' : 'Masquer ce point pour vos élèves'}
-                  aria-label={`Masquer le point ${s.number} pour vos élèves`}
+                  aria-label={`Masquer ${nom(s.id)} pour vos élèves`}
                   onClick={() => basculerMasque(s.id)}
                 >
                   <span className="ordre-masquer-texte" aria-hidden="true">
                     {masque ? 'Masqué' : 'Masquer'}
                   </span>
                 </button>
-                <button type="button" className="carnet-bouton ordre-fleche" data-quoi="monter" disabled={desactive || i === 0} aria-label={`Monter le point ${s.number}`} title="Monter" onClick={() => deplacer(s.id, i - 1, 'monter')}>
+                <button type="button" className="carnet-bouton ordre-fleche" data-quoi="monter" disabled={desactive || i === 0} aria-label={`Monter ${nom(s.id)}`} title="Monter" onClick={() => deplacer(s.id, i - 1, 'monter')}>
                   <span aria-hidden="true">↑</span>
                   <span className="ordre-fleche-texte">Monter</span>
                 </button>
-                <button type="button" className="carnet-bouton ordre-fleche" data-quoi="descendre" disabled={desactive || i === sections.length - 1} aria-label={`Descendre le point ${s.number}`} title="Descendre" onClick={() => deplacer(s.id, i + 1, 'descendre')}>
+                <button type="button" className="carnet-bouton ordre-fleche" data-quoi="descendre" disabled={desactive || i === sections.length - 1} aria-label={`Descendre ${nom(s.id)}`} title="Descendre" onClick={() => deplacer(s.id, i + 1, 'descendre')}>
                   <span aria-hidden="true">↓</span>
                   <span className="ordre-fleche-texte">Descendre</span>
                 </button>

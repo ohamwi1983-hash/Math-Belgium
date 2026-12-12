@@ -63,7 +63,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     const demandee = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('etape')
     return demandee && chapter.sections.some((s) => s.id === demandee) ? { ...memorise, etapes: [demandee] } : memorise
   })
-  // « Mon ordre des points » (0023, 12/12/2026) : points dans l'ordre du professeur (numéros du site gardés), points
+  // « Mon ordre des points » (0023, 12/12/2026) : points dans l'ordre et avec les numéros du professeur (renumérotation du 12/12/2026), points
   // masqués retirés de la liste et des diapos — « Montrer les points masqués » permet quand même de les cocher. Le choix
   // mémorisé garde ses ids (un point masqué coché reste dans le choix, sans être projeté tant que la liste est cachée).
   const ordrePoints = useEtatOrdrePoints().ordre

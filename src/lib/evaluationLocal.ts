@@ -18,6 +18,7 @@ import { annexeFormulaire, annexeTableNormale } from '../entrainement/export/ann
 import { niveauEtDuree, type NiveauDifficulte } from '../entrainement/export/niveauDifficulte'
 import { findChapter, LEVELS } from '../content/chaptersIndex'
 import { ordreCourant, surtitreChapitre, titreSectionImprime, type OrdreChapitres } from './ordreChapitres'
+import { numeroAffichePoint, ordrePointsCourant, reglagePointsDe, type OrdrePoints } from './ordrePoints'
 import { encoderCode, tirerGraine } from '../entrainement/export/codeExercice'
 import { ENTRAINEMENT_REGISTRY } from '../entrainement/registry'
 import { EVALUATION_ADAPTER_REGISTRY } from './evaluationAdapterRegistry'
@@ -1215,19 +1216,53 @@ export function surtitreDuPlan(plan: PlanDocument): string | undefined {
   return unique ? surtitreChapitre(plan.entete.niveauLabel, unique, ordreDuPlan(plan)) : plan.entete.surtitre
 }
 
+/** « Mon ordre des points » (renumérotation du 12/12/2026) : numéro AFFICHÉ d'un point d'après son numéro du site et son
+ * titre (forme stockée des plans), `undefined` si le point n'est pas reconnu (rien n'est changé). `null` : point masqué. */
+function numeroPointImprime(chapitreSlug: string | undefined, numeroSite: number, titre: string, points: OrdrePoints | null): number | null | undefined {
+  if (!points || !chapitreSlug) return undefined
+  const c = LEVELS.flatMap((l) => l.chapters).find((x) => x.slug === chapitreSlug)
+  const s = c?.sections.find((x) => x.number === numeroSite && x.title === titre)
+  return c && s ? numeroAffichePoint(c, s.id, reglagePointsDe(points, c)) : undefined
+}
+
+/** « 2. Section » (seul ou après « Titre — ») avec le numéro du point du professeur ; titre seul pour un point masqué. */
+function sectionImprimee(titreSection: string, chapitreSlug: string | undefined, points: OrdrePoints | null): string {
+  const m = /^(.*? — )?(\d+)\. ([\s\S]+)$/.exec(titreSection)
+  if (!m) return titreSection
+  const n = numeroPointImprime(chapitreSlug, Number(m[2]), m[3], points)
+  return n === undefined ? titreSection : `${m[1] ?? ''}${n === null ? '' : `${n}. `}${m[3]}`
+}
+
 /** Titres de section d'un document multi-chapitres réécrits au rendu (`titreSectionImprime`) :
- * « 3. Titre — 2. Section » (numéro du professeur) ou « Titre — 2. Section ». */
-function avecTitresImprimes(items: ItemEvaluation[], ordre: OrdreChapitres | null): ItemEvaluation[] {
-  const titre = (it: ItemEvaluation) => titreSectionImprime(it.titreSection, it.chapitres?.[0], ordre)
-  return items.map((it) => {
+ * « 3. Titre — 2. Section » (numéro du professeur) ou « Titre — 2. Section ». Depuis le 12/12/2026, aussi le NUMÉRO DU
+ * POINT (« Mon ordre des points » du professeur qui imprime : « 2. Section », « Point 2 — … » de « Je vérifie ») ;
+ * plan d'un élève (`sansOrdreProfesseur`) : numéros du site. Le plan enregistré ne change pas. */
+function avecTitresImprimes(items: ItemEvaluation[], ordre: OrdreChapitres | null, points: OrdrePoints | null = null): ItemEvaluation[] {
+  const titre = (it: ItemEvaluation) => sectionImprimee(titreSectionImprime(it.titreSection, it.chapitres?.[0], ordre), it.chapitres?.[0], points)
+  const cours = (it: ItemEvaluation): ItemEvaluation['sectionCours'] => {
+    if (!it.sectionCours) return it.sectionCours
+    const n = numeroPointImprime(it.chapitres?.[0], it.sectionCours.numero, it.sectionCours.titre, points)
+    return n === undefined || n === it.sectionCours.numero ? it.sectionCours : { ...it.sectionCours, numero: n ?? 0 }
+  }
+  const revu = (it: ItemEvaluation): ItemEvaluation => {
     const t = titre(it)
+    const sc = cours(it)
+    return t === it.titreSection && sc === it.sectionCours ? it : { ...it, titreSection: t, sectionCours: sc }
+  }
+  return items.map((it) => {
+    const base = revu(it)
     const groupe = it.groupe?.map((l) => {
-      const tl = titre(l.item)
-      return tl === l.item.titreSection ? l : { ...l, item: { ...l.item, titreSection: tl } }
+      const r = revu(l.item)
+      return r === l.item ? l : { ...l, item: r }
     })
-    if (t === it.titreSection && (!groupe || groupe.every((l, i) => l === it.groupe![i]))) return it
-    return { ...it, titreSection: t, ...(groupe ? { groupe } : {}) }
+    if (base === it && (!groupe || groupe.every((l, i) => l === it.groupe![i]))) return it
+    return { ...base, ...(groupe ? { groupe } : {}) }
   })
+}
+
+/** Ordre des points qui vaut pour l'impression d'un plan : celui du professeur connecté, jamais pour un plan d'élève. */
+function pointsDuPlan(plan: PlanDocument): OrdrePoints | null {
+  return plan.entete.sansOrdreProfesseur ? null : ordrePointsCourant()
 }
 
 export async function genererDocumentsDepuisPlan(plan: PlanDocument): Promise<DocumentGenere[]> {
@@ -1235,7 +1270,7 @@ export async function genererDocumentsDepuisPlan(plan: PlanDocument): Promise<Do
   const exercice = plan.entete.mode === 'exercice'
   const examen = examenDuPlan(plan)
   for (const serie of plan.series) {
-    const items = itemsDuDocument(plan, avecTitresImprimes(await itemsDepuisSerie(serie), ordreDuPlan(plan)))
+    const items = itemsDuDocument(plan, avecTitresImprimes(await itemsDepuisSerie(serie), ordreDuPlan(plan), pointsDuPlan(plan)))
     const entete = enteteSerie(plan.entete, serie.lettre, examen, surtitreDuPlan(plan))
     const annexes = annexesDuDocument(plan, items)
     if (exercice) {
@@ -1342,7 +1377,7 @@ export async function genererDocxDepuisPlan(plan: PlanDocument, lettre: string, 
   if (!serie) return null
   const docx = await import('../entrainement/export/evaluationDocx')
   const generer = type === 'copie' ? docx.genererCopieEvaluationDocx : type === 'corrige' ? docx.genererCorrigeEvaluationDocx : docx.genererGrilleEvaluationDocx
-  return generer(enteteSerie(plan.entete, lettre, examenDuPlan(plan), surtitreDuPlan(plan)), itemsDuDocument(plan, avecTitresImprimes(await itemsDepuisSerie(serie), ordreDuPlan(plan))))
+  return generer(enteteSerie(plan.entete, lettre, examenDuPlan(plan), surtitreDuPlan(plan)), itemsDuDocument(plan, avecTitresImprimes(await itemsDepuisSerie(serie), ordreDuPlan(plan), pointsDuPlan(plan))))
 }
 
 /** Copie Word (.docx) d'une série d'évaluation. */

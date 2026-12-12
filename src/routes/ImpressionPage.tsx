@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { chapitreDansMonOrdre, useEtatOrdrePoints } from '../lib/ordrePoints'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import '../components/impression/impression.css'
 import { PageReservee } from '../components/compte/PageReservee'
@@ -67,7 +68,11 @@ const dateCourte = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 const cleMesure = (r: ReglagesImpression) => JSON.stringify([r.exemples, r.methodes, r.attention, r.intuition, r.historique, r.application, r.figures, r.amenage, r.taille, r.noirEtBlanc, sautPointsEffectif(r)])
 
 function PanneauImpression({ chapter: brut }: { chapter: ChapterContent }) {
-  const { chapitre: chapter } = useChapitreCorrige(brut, { admin: false })
+  const { chapitre: corrige } = useChapitreCorrige(brut, { admin: false })
+  // « Mon ordre des points » (renumérotation du 12/12/2026) : le papier du professeur suit SON ordre et ses numéros, ses
+  // points masqués ne sont pas imprimés, les renvois du cours sont recalculés (sans réglage : le chapitre tel quel).
+  const ordrePoints = useEtatOrdrePoints().ordre
+  const chapter = useMemo(() => chapitreDansMonOrdre(corrige, ordrePoints, { avecMasques: false }), [corrige, ordrePoints])
   const compte = useCompte()
   const etatLogos = useLogosEcoles(compte.client, compte.utilisateur?.id ?? null)
   const { ordre } = useOrdreChapitres()

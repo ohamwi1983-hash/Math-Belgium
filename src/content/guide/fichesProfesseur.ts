@@ -724,7 +724,8 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       '**Réglages › Mon ordre des chapitres**, puis l’onglet de l’année.',
       '**Monter** / **Descendre** chaque chapitre (ou glissez-le à la souris) : les numéros changent en direct.',
       '**Revenir à l’ordre du site** annule pour cette année ; « Ne pas numéroter mes documents » imprime le titre seul.',
-      '**Ordre des points**, sous un chapitre : rangez ses points de la même façon et **Masquer** ceux que vous ne voyez pas en classe (la projection et la page du chapitre suivent ; chaque point garde son numéro).',
+      '**Ordre des points**, sous un chapitre : rangez ses points de la même façon et **Masquer** ceux que vous ne voyez pas en classe (la projection, la page du chapitre et le chapitre imprimé suivent ; les points sont renumérotés dans votre ordre).',
+      'Les points sont **renumérotés** 1, 2, 3… dans votre ordre, pour vous et vos élèves qui ont le code (« n° 5 sur le site » en petit) ; un point masqué n’a pas de numéro. Les renvois « point 5 » du cours et des exercices suivent vos numéros.',
       '**Enregistrer**.',
     ],
     captures: [

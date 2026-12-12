@@ -258,7 +258,7 @@ export function OrdreChapitresCarte({ client, proprietaire }: { client: Supabase
           Rangez les chapitres dans l'ordre où vous les donnez. Vos feuilles, évaluations, examens, Mes classes, la page des élèves et Mes documents suivent cet ordre et impriment <strong>votre</strong> numéro. Le site aussi : quand vous êtes connecté, et pour vos élèves qui ont entré le code de leur classe (pour l'année de cette classe), les chapitres apparaissent dans votre ordre, avec vos numéros. Sans réglage, les documents des élèves portent le titre seul — jamais le numéro du site.
         </p>
         <p className="profil-intro">
-          <strong>Ordre des points</strong> : dans un chapitre, rangez aussi les points et masquez ceux que vous ne voyez pas en classe. La projection et la page du chapitre (pour vous, et pour vos élèves qui ont le code de la classe) suivent cet ordre ; un point masqué disparaît pour vos élèves. Chaque point garde son numéro du site. Le papier (impression du chapitre) garde l'ordre du site.
+          <strong>Ordre des points</strong> : dans un chapitre, rangez aussi les points et masquez ceux que vous ne voyez pas en classe. La projection et la page du chapitre (pour vous, et pour vos élèves qui ont le code de la classe) suivent cet ordre ; un point masqué disparaît pour vos élèves. Les points sont renumérotés 1, 2, 3… dans votre ordre (un point masqué n'a pas de numéro) : les renvois « point 5 » du cours et des exercices suivent. Le chapitre que vous imprimez ou exportez suit aussi votre ordre, sans les points masqués.
         </p>
 
         {lecture.etat === 'chargement' && <p className="compte-vide">Chargement…</p>}

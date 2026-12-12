@@ -126,6 +126,14 @@ export function siteVersProf(chapitre: { sections: readonly Pick<ChapterSection,
   return new Map(chapitre.sections.map((s) => [s.number, num.get(s.id) ?? null]))
 }
 
+/** Table des renvois « (cours, point 4) » d'un chapitre (`traductionRenvoisCours.ts`) : numéro du site → affiché, titres. */
+export function tableRenvoisDe(chapitre: Pick<ChapterContent, 'levelSlug' | 'slug' | 'sections'>, ordre: OrdrePoints | null | undefined): { numeros: Map<number, number | null>; titres: Map<number, string> } {
+  return {
+    numeros: siteVersProf(chapitre, reglagePointsDe(ordre, chapitre)),
+    titres: new Map(chapitre.sections.map((s) => [s.number, (s.titreCourt ?? s.title).replace(/\$([^$]+)\$/g, '$1')])),
+  }
+}
+
 /** Vrai si la numérotation est celle du site (aucun numéro ni titre à changer). */
 export function estNumerotationDuSite(chapitre: { sections: readonly Pick<ChapterSection, 'id' | 'number'>[] }, reglage: ReglagePoints | null | undefined): boolean {
   if (!reglage) return true

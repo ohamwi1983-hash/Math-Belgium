@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { numeroAffichePoint, reglagePointsDe, useOrdrePointsDuSite } from '../lib/ordrePoints'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { observerRenvoisCours, tableIdentite, traduireRenvoisCours } from '../lib/traductionRenvoisCours'
+import { numeroAffichePoint, reglagePointsDe, tableRenvoisDe, useOrdrePointsDuSite } from '../lib/ordrePoints'
 import { Navigate, useLocation, useParams } from 'react-router-dom'
-import { findChapter, trouverSectionGenerateur } from '../content/chaptersIndex'
+import { findChapter, LEVELS, trouverSectionGenerateur } from '../content/chaptersIndex'
 import { ENTRAINEMENT_REGISTRY, LEVEL_LABELS } from '../entrainement/registry'
 import { LienVideoGenerateur } from '../entrainement/components/LienVideoGenerateur'
 import { BarreGenerateur, type ChoixRetour } from '../entrainement/components/BarreGenerateur'
@@ -143,6 +144,24 @@ export function EntrainementPage() {
     const trouvee = chapter ? trouverSectionGenerateur(chapter, generatorId) : undefined
     return trouvee && chapter ? { ...trouvee, number: numeroAffichePoint(chapter, trouvee.id, reglagePointsDe(ordrePoints, chapter)) } : undefined
   }, [entry, generatorId, ordrePoints])
+  // Renvois « (cours, point 4) » écrits dans le générateur : traduits à l'affichage quand « Mon ordre des points »
+  // s'applique (numéros du professeur, point masqué nommé) — `lib/traductionRenvoisCours.ts`. Sans réglage : rien.
+  // Sur `document.body` : « Je bloque », corrigé, aides, fin d'exercice et fenêtres portées hors du conteneur compris.
+  useLayoutEffect(() => {
+    if (!entry || !ordrePoints) return
+    const chapitre = findChapter(entry.chantier, entry.chapitreSlug)
+    if (!chapitre) return
+    const table = tableRenvoisDe(chapitre, ordrePoints)
+    const autres = new Map(
+      (LEVELS.find((l) => l.slug === entry.chantier)?.chapters ?? [])
+        .filter((c) => c.slug !== chapitre.slug)
+        .map((c) => [c.title.replace(/\$([^$]+)\$/g, '$1'), tableRenvoisDe(c, ordrePoints)] as const)
+        .filter(([, t]) => !tableIdentite(t)),
+    )
+    if (tableIdentite(table) && autres.size === 0) return
+    const propre = tableIdentite(table) ? null : table
+    return observerRenvoisCours(document.body, (s) => traduireRenvoisCours(s, propre, (titre) => autres.get(titre) ?? null))
+  }, [entry, ordrePoints])
 
   if (!entry || entry.chantier !== chantier) return <Navigate to="/" replace />
   const chapitreGen = findChapter(entry.chantier, entry.chapitreSlug)

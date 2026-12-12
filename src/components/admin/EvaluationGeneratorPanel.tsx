@@ -12,6 +12,14 @@ import { ajusterUnites, messageAjustement as texteAjustement, type UnitePoints }
 import { documentsRecents, lirePreparation, lireRattachement, texteModifie, titreParDefaut, typesDuPanneau, type GenreDocument, type RattachementDocument } from '../../lib/documentConception'
 import { ajouterVersion, classesDeLAnnee, listerClassesConception, MESSAGE_0021, type ClasseConception } from '../../lib/documentConceptionDonnees'
 import { LEVELS } from '../../content/chaptersIndex'
+import { numeroAffichePoint, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe } from '../../lib/ordrePoints'
+
+/** « Mon ordre des points » (renumérotation du 12/12/2026) : numéro du point dans l'ordre du professeur connecté (0 :
+ * masqué, sans numéro). Seuls les AFFICHAGES du panneau passent par ici ; les plans gardent les ids. */
+function numeroPointProf(chapitreSlug: string | undefined, s: { id: string; number: number }): number {
+  const c = LEVELS.flatMap((l) => l.chapters).find((x) => x.slug === chapitreSlug)
+  return c ? (numeroAffichePoint(c, s.id, reglagePointsDe(ordrePointsCourant(), c)) ?? 0) : s.number
+}
 import type { ChapterContent } from '../../content/types'
 import { declencherTelechargement } from '../../entrainement/export/telechargerBlob'
 import { RichText } from '../Math'
@@ -1731,7 +1739,7 @@ export function EvaluationGeneratorPanel({
     const section = sectionDe(l)
     const detail = e.lettres > 1 ? `a)–${lettre(e.lettres)})` : e.lettres === 1 ? 'a)' : e.repetitions > 1 ? `×${e.repetitions}` : null
     if (e.nature === 'vraiFaux') return { titre: 'Vrai ou faux', detail }
-    if (e.nature === 'ouverte') return { titre: `${LABEL_TYPE[l.type].replace('Questions ouvertes — ', 'Question de ')}${section ? ` (point ${section.number})` : ''}`, detail }
+    if (e.nature === 'ouverte') return { titre: `${LABEL_TYPE[l.type].replace('Questions ouvertes — ', 'Question de ')}${section && numeroPointProf(l.chapitreSlug, section) > 0 ? ` (point ${numeroPointProf(l.chapitreSlug, section)})` : ''}`, detail }
     const nom = (section ? libelleGenerateurPanneau(section, l.cle ?? '') : (l.cle ?? '')).replace(/\s*\((?:\d+)?gen\d+\)$/, '')
     const catalogue = catalogueVariantesExercice(l.cle as IdGenerateurPilote, estExercice ? 'exercice' : 'evaluation', (e.retraits[0].cles ?? []).map(varianteDeCle))
     const variantes = [...new Set((e.retraits[0].cles ?? []).map((c) => catalogue.find((v) => v.id === varianteDeCle(c))?.label).filter((x): x is string => !!x && x !== 'Tirage aléatoire'))]
@@ -2380,7 +2388,7 @@ export function EvaluationGeneratorPanel({
     const lignesSection = lignes.filter((l) => l.chapitreSlug === chapitreCourant.slug && l.sectionId === section.id)
     const utilisables = lignesSection.filter(ligneUtilisable)
     if (utilisables.length === 0) return null
-    const titreSection = `${section.number}. ${section.title}`
+    const titreSection = `${prefixeNumeroPoint(numeroPointProf(chapitreCourant.slug, section))}${section.title}`
     const titreCorrespond = correspond(titreSection)
     const filtrees = utilisables.filter((l) => (filtreProcessus === 'tout' || l.processus === filtreProcessus) && (titreCorrespond || correspond(texteLigne(l))))
     if (filtrees.length === 0) return null
@@ -3066,7 +3074,7 @@ export function EvaluationGeneratorPanel({
                                 >
                                   <span className="conc-notion-titre">
                                     {chapitres.length > 1 ? `${numeroRepere(c, ordreProf)}.` : ''}
-                                    {s.number}. {s.title}
+                                    {prefixeNumeroPoint(numeroPointProf(c.slug, s))}{s.title}
                                   </span>
                                   <span className="conc-pastilles">{ps.map((p) => <Fragment key={p}>{pastille(p, true)}</Fragment>)}</span>
                                 </button>
@@ -3141,7 +3149,7 @@ export function EvaluationGeneratorPanel({
                     {sectionsRendues}
                     {aucune && <p className="conc-masque">{termes.length > 0 ? 'Aucune notion ni aucun générateur ne correspond à la recherche.' : 'Rien pour ce processus dans ce chapitre pour l’instant.'}</p>}
                     {vides.length > 0 && termes.length === 0 && (
-                      <p className="conc-masque">Sans question pour l’instant : {vides.map((s) => `${s.number}. ${s.title}`).join(' · ')}.</p>
+                      <p className="conc-masque">Sans question pour l’instant : {vides.map((s) => `${prefixeNumeroPoint(numeroPointProf(chapitreCourant.slug, s))}${s.title}`).join(' · ')}.</p>
                     )}
                   </div>
                 )
