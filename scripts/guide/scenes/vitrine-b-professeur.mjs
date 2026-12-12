@@ -388,6 +388,18 @@ export function scenes(o) {
       await pause(p, 400)
       await cadrer(p, sc, '.ordre-carte ol', { x: 280, largeur: 990, marge: 150 })
     }),
+    scene('pb-ordre-points', async (p, base, sc) => {
+      await aller(p, base, '/profil#ordre-chapitres', '.ordre-carte')
+      await pause(p, 600)
+      await p.locator('.ordre-carte button', { hasText: 'Ordre des points' }).first().click()
+      await p.waitForSelector('.ordre-points-liste')
+      await pause(p, 400)
+      await p.locator('.ordre-points-liste .ordre-fleche[data-quoi="descendre"]').first().click()
+      await pause(p, 300)
+      await p.locator('.ordre-points-liste .ordre-masquer').nth(3).click()
+      await pause(p, 400)
+      await cadrer(p, sc, '.ordre-points', { x: 280, largeur: 990, marge: 60 })
+    }),
     scene('pb-reglages-agenda', async (p, base, sc) => {
       await aller(p, base, '/carnet/reglages', 'h1')
       await cadrer(p, sc, 'h1', { x: 280, largeur: 990, marge: 30 })

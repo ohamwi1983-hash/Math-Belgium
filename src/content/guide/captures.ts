@@ -1968,6 +1968,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 557,
   "reperes": {}
  },
+ "pb-ordre-points": {
+  "fichier": "pb-ordre-points.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
  "pb-periodes": {
   "fichier": "pb-periodes.webp",
   "largeur": 990,
