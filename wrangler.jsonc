@@ -1,0 +1,20 @@
+// Mise en ligne sur Cloudflare (13/12/2026) : un Worker « fichiers statiques » SEUL, sans script — Cloudflare sert le
+// dossier `dist/` construit par `npm run build` (pré-rendu compris). Envoyé par GitHub Actions
+// (`.github/workflows/mise-en-ligne-cloudflare.yml`) ; marche à suivre : `docs/mise-en-ligne-cloudflare.md`.
+// Les requêtes de fichiers statiques ne sont pas comptées chez Cloudflare (le compte Vercel gratuit a été suspendu le
+// 02/12/2026 pour plus d'un million de requêtes CDN).
+{
+  "name": "math-belgium",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Adresses canoniques SANS « / » final : /4e/x sert dist/4e/x/index.html (page pré-rendue) sans redirection ;
+    // /4e/x/ → redirection vers /4e/x. (Le défaut « auto-trailing-slash » redirigerait /4e/x vers /4e/x/.)
+    "html_handling": "drop-trailing-slash",
+    // Routes de l'application sans page pré-rendue (/carnet, /espace, /suivi…) : index.html, réponse 200 — comme la
+    // réécriture de secours de l'ancien vercel.json. Vaut aussi pour un fichier absent (même /assets/…) : voir
+    // src/lib/miseAJourSite.ts (« Morceau introuvable ») et le service worker (vite.config.ts, cacheWillUpdate).
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "math-belgium.com", "custom_domain": true }]
+}

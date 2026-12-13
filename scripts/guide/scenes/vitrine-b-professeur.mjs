@@ -8,6 +8,7 @@
  * l'heure et, au besoin, remplace les données du faux serveur (`semer()` : `faux-supabase:db-suivante`). L'image est
  * recadrée au format de la carte (16:9) autour de ce qui montre la fonction (`cadrer()`, qui écrit `scene.cadre`).
  */
+import { ADRESSE_SITE, DOMAINE_SITE } from '../../adresse-site.mjs'
 
 /** Annotations d'exemple d'une projection (stylo + surligneur sur l'essentiel du point « equations »). */
 const ANNOTATIONS = {
@@ -117,11 +118,11 @@ export function scenes(o) {
 
   /** L'adresse du serveur local (« localhost:5631 ») devient celle du site, comme le voit un professeur en ligne. */
   async function hote(p) {
-    await p.evaluate(() => {
+    await p.evaluate(([domaine, adresse]) => {
       const it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-      for (let n = it.nextNode(); n; n = it.nextNode()) if (/localhost:\d+/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/localhost:\d+/g, 'math-belgium.vercel.app')
-      for (const c of document.querySelectorAll('input')) if (/localhost:\d+/.test(c.value)) c.value = c.value.replace(/http:\/\/localhost:\d+/g, 'https://math-belgium.vercel.app')
-    })
+      for (let n = it.nextNode(); n; n = it.nextNode()) if (/localhost:\d+/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/localhost:\d+/g, domaine)
+      for (const c of document.querySelectorAll('input')) if (/localhost:\d+/.test(c.value)) c.value = c.value.replace(/http:\/\/localhost:\d+/g, adresse)
+    }, [DOMAINE_SITE, ADRESSE_SITE])
   }
 
   /** Logo d'exemple de l'école (dessiné par le navigateur), envoyé par le vrai bouton « Ajouter le logo de l'école ». */

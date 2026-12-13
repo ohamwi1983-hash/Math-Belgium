@@ -112,7 +112,7 @@ des points (0023) » juste après « Votre ordre + vos numéros sur le site (002
 - `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` (clé **publishable** `sb_publishable_…`, nouveau nom de
   la clé « anon » ; acceptée par supabase-js 2.118 — vérifié contre le vrai projet : requêtes reçues,
   erreurs PGRST et non 401). Valeurs PUBLIQUES versionnées dans **`.env.production`** (lu par Vite au
-  build de production : rien à régler dans Vercel). `.env.example` sans valeurs ; `.env.local` (non
+  build de production — GitHub Actions pour Cloudflare depuis le 13/12/2026 — : aucun secret à régler). `.env.example` sans valeurs ; `.env.local` (non
   suivi) pour le développement. **Jamais** de clé `service_role` / `sb_secret_…` dans le dépôt ni le
   client : toute la sécurité vient du RLS.
 - Sans ces variables (`npm run dev`, ou build sans `.env.production`) : `supabaseConfigure()` faux →
@@ -202,8 +202,12 @@ Partage (fait autrement, 0009) : PAS de politique ajoutée sur `plans` — un li
 ## Mise en service (guide détaillé pour l'utilisateur : rapport du chantier, `MISE-EN-SERVICE.md`)
 
 1. SQL Editor → coller TOUT `0001_comptes.sql` → Run (relançable sans danger).
-2. Authentication → URL Configuration : Site URL `https://math-belgium.vercel.app` ; Redirect URLs
-   `https://math-belgium.vercel.app/**` et `http://localhost:5173/**`.
+2. Authentication → URL Configuration : Site URL `https://math-belgium.com` ; Redirect URLs
+   `https://math-belgium.com/**`, `https://math-belgium.vercel.app/**` (GARDÉE pendant la transition : e-mails déjà
+   envoyés, page de transfert de l'ancienne adresse) et `http://localhost:5173/**`. Depuis le 13/12/2026 (migration vers
+   Cloudflare, `docs/mise-en-ligne-cloudflare.md`, étape 6 ; avant : Site URL `https://math-belgium.vercel.app`). Les
+   liens des e-mails suivent l'origine de la page (`emailRedirectTo`/`redirectTo` = `location.origin`) ou, à défaut, la
+   Site URL.
 3. Authentication → Providers → Email : garder « Confirm email » ; longueur minimale 8.
 4. Premier code : `insert into public.invitations (code, note, expire_le) values ('PREMIERCODE1',
    'Compte administrateur', now() + interval '7 days');` → s'inscrire sur `/inscription` → confirmer
@@ -273,7 +277,7 @@ chapitre (`generateursChapitre`, ids `6gen13`, `gen7`…).
   l'autre écriture, `horaireParDefaut` = horaire de la dernière séance de la classe le même jour de la
   semaine, sinon l'heure actuelle arrondie à 5 min + durée), `erreursSeance`, `resoudreSeance` →
   `texteSmartschool` (date, horaire, classe, chapitre, parties avec lien
-  `https://math-belgium.vercel.app/{niveau}/{chapitre}#{sectionId}` — ancres = `id` des sections de
+  `https://math-belgium.com/{niveau}/{chapitre}#{sectionId}` (`SITE_URL` = `adresseSite.ts::ADRESSE_SITE`) — ancres = `id` des sections de
   `ChapterPage`, générateurs avec lien, devoir ; la REMARQUE n'est jamais copiée) et `htmlSmartschool`
   (même contenu, liens cliquables si l'éditeur accepte le collage riche), `progressionClasse`
   (première date par unité, reste), `matiereDepuis(seances, date)` (sections ayant au moins une
@@ -944,7 +948,7 @@ dans le carnet pour … ». Panneau ouvert sans ces paramètres : rien ne change
 
 **Lien élève dans le texte de l'annonce** (`carnetDevoirs.ts`, texte ET HTML de `TexteAgenda` / « Copier pour Smartschool » /
 « Enregistrer et copier ») : sous « 📅 Interro annoncée… » (et « Contrôle-bilan annoncé… », pas « faite »), ligne « Pour
-t'entraîner : https://math-belgium.vercel.app/{niveau}/{chapitre}/exercices?notions=id1,id2&exos=gen,gen »
+t'entraîner : https://math-belgium.com/{niveau}/{chapitre}/exercices?notions=id1,id2&exos=gen,gen »
 (`carnetMatiere.ts::urlEntrainementEleve`, `EvaluationTexte.entrainementEleve`, `PREFIXE_ENTRAINEMENT_ELEVE`) ; `&exos=`
 seulement si des générateurs sont retenus ; seulement avec la rubrique « Liens » ; HTML : lien cliquable. Page publique
 (assistant « Me préparer à l'évaluation », `.claude/rules/feuilles-evaluations.md`, « Parcours élève ») ; aucun nom d'élève,
@@ -1935,7 +1939,7 @@ cours » (pages de conception, `EspaceConception`), « Mes documents », « Mes 
 
 **Tableau de bord** `routes/EspacePage.tsx` (réservé, `PageReservee`, ni pré-rendu ni indexé) = page d'arrivée après la
 connexion (`compteValidation.ts::retourSur`, défaut `/espace` ; un `?retour=` explicite reste prioritaire ; inscription avec
-session ouverte → `/espace` ; le lien de confirmation par e-mail mène aussi à `/espace`, décision du 27/11/2026 : la carte « Premiers pas » y propose d’abord l’école ; couvert par la Redirect URL `https://math-belgium.vercel.app/**` de la mise en service).
+session ouverte → `/espace` ; le lien de confirmation par e-mail mène aussi à `/espace`, décision du 27/11/2026 : la carte « Premiers pas » y propose d’abord l’école ; couvert par la Redirect URL `https://math-belgium.com/**` de la mise en service — `https://math-belgium.vercel.app/**` avant le 13/12/2026).
 Données : `lib/espaceProfesseur.ts::chargerDonneesEspace` = mêmes lectures que le carnet (classes, horaire, agenda — panne
 tolérée —, séances ; 0002 absent → `carnetAbsent`).
 - « Aujourd'hui » (`coursDuJour`, sur `journeeCarnet.ts::lignesDuJour` : créneaux + heures supprimées par l'agenda) : heure,

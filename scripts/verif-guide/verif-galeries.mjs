@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
 import { createServer } from 'vite'
 import { demarrerServeur } from '../verif-espace/serveur.mjs'
+import { ADRESSE_SITE } from '../adresse-site.mjs'
 
 const ICI = dirname(fileURLToPath(import.meta.url))
 const RACINE = join(ICI, '..', '..')
@@ -122,8 +123,8 @@ try {
     const sansBalises = html.replace(/<[^>]+>/g, '').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, '\u00a0')
     const manquants = x.cartes.filter((c) => !sansBalises.includes(c.nom.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ')) && !sansBalises.includes(c.nom))
     verifier(manquants.length === 0, `${r} : noms des variantes dans le HTML pré-rendu (${manquants.map((c) => c.nom).join(', ')})`)
-    verifier(html.includes(`<link rel="canonical" href="https://math-belgium.vercel.app${r}"`), `${r} : canonique`)
-    verifier(sitemap.includes(`https://math-belgium.vercel.app${r}<`), `${r} : dans le sitemap`)
+    verifier(html.includes(`<link rel="canonical" href="${ADRESSE_SITE}${r}"`), `${r} : canonique`)
+    verifier(sitemap.includes(`${ADRESSE_SITE}${r}<`), `${r} : dans le sitemap`)
   }
   const sw = existsSync(join(DIST, 'sw.js')) ? readFileSync(join(DIST, 'sw.js'), 'utf8') : ''
   verifier(sw.length > 0 && !/guide\/ga-[a-z0-9-]+\.webp/i.test(sw), 'images des galeries absentes du précache du service worker')

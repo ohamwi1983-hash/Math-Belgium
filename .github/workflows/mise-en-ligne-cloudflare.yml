@@ -1,0 +1,68 @@
+# Mise en ligne du site sur Cloudflare (math-belgium.com), 13/12/2026.
+# À chaque envoi sur `main` (et à la demande : onglet Actions → « Mise en ligne (Cloudflare) » → Run workflow) :
+# construction complète (`npm run build` : contrôles, vite build, pré-rendu Playwright, sitemap) puis envoi du dossier
+# `dist/` au Worker « fichiers statiques » décrit par `wrangler.jsonc`.
+# Deux secrets du dépôt (Settings → Secrets and variables → Actions) : CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID —
+# marche à suivre : docs/mise-en-ligne-cloudflare.md. Aucune autre clé : la clé PUBLIQUE de Supabase est dans
+# `.env.production` (versionné), lu par Vite au build.
+name: Mise en ligne (Cloudflare)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul envoi à la fois : un nouvel envoi sur `main` annule celui qui tourne encore (le plus récent gagne).
+concurrency:
+  group: mise-en-ligne-cloudflare
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mise-en-ligne:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # D'abord : sans les deux secrets, inutile de construire pendant un quart d'heure.
+      - name: Vérifier les secrets Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          manque=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || manque="$manque CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || manque="$manque CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$manque" ]; then
+            echo "::error title=Secrets Cloudflare manquants::Il manque :$manque. Ajoutez-les dans GitHub → Settings → Secrets and variables → Actions (voir docs/mise-en-ligne-cloudflare.md, étapes 1 à 3), puis relancez : onglet Actions → « Mise en ligne (Cloudflare) » → Run workflow."
+            exit 1
+          fi
+          echo "Secrets Cloudflare présents."
+
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # Le pré-rendu (scripts/prerender.mjs) ouvre chaque page dans un vrai Chromium.
+      - name: Installer Chromium (pré-rendu)
+        run: npx playwright install --with-deps chromium
+
+      - name: Construire le site
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+
+      - name: Envoyer sur Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          wranglerVersion: "4.34.0"

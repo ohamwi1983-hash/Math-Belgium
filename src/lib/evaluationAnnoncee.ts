@@ -14,6 +14,7 @@
  *   ancienne annonce : déduites (Connaître d'office + compétences des exercices retenus).
  * Ce module ne dépend que du contenu des chapitres et de la table LÉGÈRE des générateurs (`generateursPilote.ts`).
  */
+import { ADRESSE_SITE } from './adresseSite'
 import { nomNumero, prefixeNumeroPoint } from './ordrePoints'
 import { findChapter, LEVELS } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
@@ -470,7 +471,7 @@ export function chapitresDeLAnnee(niveau: string): ChapterContent[] {
 /* --------------------------------------------------------------------------- texte copié */
 
 
-export const SITE = 'https://math-belgium.vercel.app'
+export const SITE = ADRESSE_SITE
 const absolu = (href: string) => (href.startsWith('/') ? `${SITE}${href}` : href)
 const echap = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

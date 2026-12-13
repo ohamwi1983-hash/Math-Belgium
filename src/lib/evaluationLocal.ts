@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from './adresseSite'
 import type { AdaptateurFeuilleExercices, ProfilInstance, BaremeExercice, EnoncePapier, BlocCorrection, CritereBareme, EtapeCorrection, FragmentConsigne, PrecisionRegroupement, RegroupementInstance, SectionExercice, TitrePapier } from '../entrainement/export/genererFeuilleExercices'
 import type { RattachementDocument } from './documentConception'
 import { texte } from '../entrainement/export/fragmentsDocx'
@@ -58,7 +59,7 @@ import { LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONN
  */
 
 const LEVELSLUGS_GENERATION_LOCALE = new Set([LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_6E, LEVELSLUG_FONCTIONNEL_5E_6H])
-const URL_SITE = 'https://math-belgium.vercel.app'
+const URL_SITE = ADRESSE_SITE
 const LETTRES_SERIE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const LETTRES = 'abcdefghijklmnopqrstuvwxyz'
 const CONSIGNE_VRAI_FAUX = 'Vrai ou faux ? Justifie chaque réponse.'

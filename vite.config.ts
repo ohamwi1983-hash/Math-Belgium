@@ -84,6 +84,16 @@ export default defineConfig({
               cacheName: 'fichiers-du-site',
               expiration: { maxEntries: 400, maxAgeSeconds: 60 * 24 * 60 * 60, purgeOnQuotaError: true },
               cacheableResponse: { statuses: [200] },
+              // 13/12/2026 (Cloudflare : un fichier absent renvoie la page d'accueil, 200 `text/html`, pas une 404) :
+              // jamais de page HTML gardée à la place d'un fichier de `/assets/` — sinon un ancien morceau disparu
+              // resterait cassé dans le cache 60 jours. La page, elle, recharge une fois (`lib/miseAJourSite.ts`,
+              // `morceauIntrouvable`). Fonction recopiée telle quelle dans `sw.js` : rien d'extérieur à elle.
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) =>
+                    response && response.status === 200 && !(response.headers.get('content-type') || '').includes('text/html') ? response : null,
+                },
+              ],
             },
           },
         ],

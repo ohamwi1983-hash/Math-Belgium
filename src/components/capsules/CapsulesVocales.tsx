@@ -1,3 +1,4 @@
+import { DOMAINE_SITE } from '../../lib/adresseSite'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { MenuEspace } from '../compte/MenuEspace'
@@ -84,7 +85,7 @@ function raisonBlocage(): Alerte | null {
   if (!window.isSecureContext) {
     return {
       titre: 'Le micro demande une page sécurisée (https).',
-      lignes: [`Cette page est ouverte en ${location.protocol.replace(':', '')} : le navigateur refuse l'accès au micro. Ouvrez l'adresse https du site (math-belgium.vercel.app/admin/capsules) dans Chrome ou Safari.`, 'Le prompteur seul (« Répéter ») marche partout.'],
+      lignes: [`Cette page est ouverte en ${location.protocol.replace(':', '')} : le navigateur refuse l'accès au micro. Ouvrez l'adresse https du site (${DOMAINE_SITE}/admin/capsules) dans Chrome ou Safari.`, 'Le prompteur seul (« Répéter ») marche partout.'],
     }
   }
   try {

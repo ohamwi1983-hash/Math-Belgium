@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
 import { createServer } from 'vite'
 import { demarrerServeur } from '../verif-espace/serveur.mjs'
+import { ADRESSE_SITE } from '../adresse-site.mjs'
 
 const ICI = dirname(fileURLToPath(import.meta.url))
 const RACINE = join(ICI, '..', '..')
@@ -117,14 +118,14 @@ try {
     const html = readFileSync(f, 'utf8')
     verifier(/<main class="gd[^"]*">/.test(html) && /<h1[^>]*>/.test(html), `${r} : pré-rendu avec son contenu (main.gd + h1)`)
     verifier(/<meta name="description" content="[^"]{40,}/.test(html), `${r} : meta description pré-rendue`)
-    verifier(html.includes(`<link rel="canonical" href="https://math-belgium.vercel.app${r}"`), `${r} : canonique ${r}`)
+    verifier(html.includes(`<link rel="canonical" href="${ADRESSE_SITE}${r}"`), `${r} : canonique ${r}`)
   }
   const prof = readFileSync(join(DIST, 'guide/professeur/index.html'), 'utf8')
   verifier((prof.match(/class="gc-carte"/g) ?? []).length === g.DOMAINES_PROFESSEUR.reduce((t, d) => t + d.possibilites.length, 0), 'catalogue professeur pré-rendu : toutes les cartes')
   const sw = existsSync(join(DIST, 'sw.js')) ? readFileSync(join(DIST, 'sw.js'), 'utf8') : ''
   verifier(sw.length > 0 && !/guide\/[a-z0-9-]+\.webp/.test(sw), 'images du guide absentes du précache du service worker')
   const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : ''
-  verifier(routes.every((r) => sitemap.includes(`https://math-belgium.vercel.app${r}<`)), 'toutes les adresses du guide dans le sitemap')
+  verifier(routes.every((r) => sitemap.includes(`${ADRESSE_SITE}${r}<`)), 'toutes les adresses du guide dans le sitemap')
 
   /* 2. Chaque page, téléphone et ordinateur. */
   for (const mobile of [true, false]) {

@@ -97,8 +97,8 @@ correction, `/admin`).
   `scripts/verif-guide/verif-vitrine-a.mjs --dist <dist> [--captures <dossier>]`.
 - Poids (relevé le 12/12/2026 avec la vitrine : une capture par possibilité) : chaque image ≤ 80 Ko (viser ≤ 45 Ko), total
   < 15 Mo (contrôlé par `verif-guide.mjs`) — sans effet sur le chargement : une page ne charge que ses images, à la demande. Images JAMAIS précachées (le précache ne prend que `js/css/index.html`),
-  `loading="lazy"` (sauf la première capture d'une fiche), en-tête de cache d'une semaine (`vercel.json`) : Vercel a déjà été
-  suspendu pour trop de requêtes CDN.
+  `loading="lazy"` (sauf la première capture d'une fiche), en-tête de cache d'une semaine (`public/_headers` chez Cloudflare depuis le 13/12/2026 ; avant : `vercel.json`) :
+  Vercel a déjà été suspendu pour trop de requêtes CDN.
 
 ## Contrôles
 

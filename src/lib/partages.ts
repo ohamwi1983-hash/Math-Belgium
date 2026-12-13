@@ -12,6 +12,7 @@
  * Sans 0009 appliquée : `listerPartages` → `{ actif: false }`, `lirePartage` → `{ statut: 'absent' }` ;
  * le coffre marche comme avant et « Partager » dit d'appliquer la migration.
  */
+import { ADRESSE_SITE } from './adresseSite'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { chapitresTexte, libelleNiveau, resumerPlan } from './coffreResume'
 import { ErreurCompte } from './compteDonnees'
@@ -131,7 +132,7 @@ export function partageDuPlan(partages: PartagePlan[], planId: string): PartageP
   return partages.filter((p) => p.plan_id === planId).sort((a, b) => (a.cree_le < b.cree_le ? 1 : -1))[0] ?? null
 }
 
-export function urlPartage(jeton: string, origine = typeof window !== 'undefined' ? window.location.origin : 'https://math-belgium.vercel.app'): string {
+export function urlPartage(jeton: string, origine = typeof window !== 'undefined' ? window.location.origin : ADRESSE_SITE): string {
   return `${origine}/partage/${jeton}`
 }
 

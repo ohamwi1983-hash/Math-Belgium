@@ -1,7 +1,8 @@
+import { ADRESSE_SITE } from './adresseSite'
 import { useEffect } from 'react'
 import { texteSansLiens } from './lienChapitre'
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 /** Image de marque par défaut pour og:image/twitter:image — carrée (icône PWA 512×512), pas le
  * format paysage 1200×630 idéal pour un aperçu de partage, mais la seule image de marque

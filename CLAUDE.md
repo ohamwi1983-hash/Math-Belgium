@@ -10,16 +10,30 @@ liens directs.
 - React Router (`react-router-dom`) pour la navigation.
 - KaTeX pour toutes les formules mathématiques (rendu via `src/components/Math.tsx`, pas de
   notation maison en CSS).
-- Déploiement : GitHub → Vercel (même schéma que `plateforme-maths`).
+- Déploiement (13/12/2026) : GitHub → **GitHub Actions** (`.github/workflows/mise-en-ligne-cloudflare.yml`, à chaque
+  envoi sur `main` : `npm run build` complet puis `wrangler deploy`) → **Cloudflare**, Worker « fichiers statiques » seul,
+  sans script (`wrangler.jsonc` : `dist/`, `html_handling: drop-trailing-slash`, `not_found_handling:
+  single-page-application`, domaine `math-belgium.com`) ; en-têtes de cache dans `public/_headers`. Marche à suivre du
+  professeur (jeton, secrets, Supabase, Search Console) : `docs/mise-en-ligne-cloudflare.md`. Adresse du site écrite à
+  UN seul endroit : `src/lib/adresseSite.ts` (+ `scripts/adresse-site.mjs` pour Node), contrôlé au build par
+  `scripts/verifier-adresse-site.mjs`. Avant : GitHub → Vercel (`math-belgium.vercel.app`), quitté après la suspension du
+  compte gratuit (02/12/2026, plus d'un million de requêtes CDN) ; l'ancienne adresse devient (second envoi, après la mise en service de Cloudflare) une page de transfert
+  (`transfert-vercel/` : données du navigateur emportées dans le fragment `#mb-transfert=…`, reçues par le premier script
+  en ligne d'`index.html`, jamais la session de compte, jamais une clé déjà présente écrasée).
+  Fichier absent chez Cloudflare = `index.html` 200 (même pour `/assets/…`) : le service worker ne garde jamais une
+  réponse HTML pour `/assets/` (`cacheWillUpdate`) et la page recharge une fois sur `vite:preloadError`
+  (`miseAJourSite.ts::morceauIntrouvable`, jamais en projection).
 - Pré-rendu statique (SSG) pour le SEO : `npm run build` lance, après `vite build`,
   `scripts/prerender.mjs` — un vrai Chromium headless (Playwright) visite chaque route réelle
   (`scripts/routes.mjs`, dérivée de `chaptersIndex.ts`) et écrit son DOM final dans
   `dist/{route}/index.html`, pour que Google et les crawlers voient le contenu/les balises
   `og:*`/JSON-LD sans exécuter de JS. Un SSR Node (`react-dom/server`) ne marcherait pas : les
   illustrations Mafs et les widgets interactifs (Web Components Shadow DOM) ont besoin d'un vrai
-  navigateur pour s'initialiser. `vercel.json` route déjà vers ces fichiers sans rien à changer
-  (Vercel sert un fichier du disque, dont `{route}/index.html`, avant d'appliquer la réécriture
-  SPA de secours) — seul `vite preview` en local ne résout pas ces chemins sans `/` final.
+  navigateur pour s'initialiser. Cloudflare sert `dist/{route}/index.html` pour `/{route}` sans
+  redirection (`drop-trailing-slash`), et `index.html` pour une route sans fichier (repli SPA) — ce que
+  faisait `vercel.json` (fichier du disque d'abord, puis réécriture SPA de secours vers `/index.html`,
+  en-tête de cache d'une semaine des captures du guide) ; seul `vite preview` en local ne résout pas ces
+  chemins sans `/` final.
 - Service worker (`vite-plugin-pwa`, `vite.config.ts`) : les pages HTML sont TOUJOURS demandées au réseau
   (`NetworkOnly`, l'`index.html` précaché ne sert que hors connexion) pour qu'un déploiement se voie dès le
   chargement, sans vider le cache ; une page déjà ouverte n'est rechargée que si elle est ancienne, au
@@ -28,7 +42,7 @@ liens directs.
   (`index.html` + ce qu'il charge d'office, `manifestTransforms`) ; le reste de `/assets/` est gardé au passage
   (`CacheFirst`). Ne jamais revenir à un précache de tous les fichiers : le 02/12/2026, ≈ 1 580 fichiers par appareil
   et par déploiement ont fait dépasser le million de requêtes CDN du compte Vercel gratuit (compte suspendu). Pour la
-  même raison, regrouper les mises en ligne (un envoi par lot validé).
+  même raison, regrouper les mises en ligne (un envoi par lot validé : chaque envoi sur `main` relance une construction complète).
 
 ## Principe d'architecture : gabarit unique + contenu en données
 

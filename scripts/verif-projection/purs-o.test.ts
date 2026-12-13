@@ -30,7 +30,7 @@ test('horodatage, titre, description, nom de fichier ASCII', () => {
   assert.equal(horodatage(134), '02:14')
   assert.equal(horodatage(3734), '1:02:14')
   assert.equal(titreVideo('Les coniques', ['Excentricité et réduction', 'Foyers et directrices']), 'Les coniques — excentricité et réduction · foyers et directrices')
-  const desc = descriptionVideo('6e (6 h)', [{ t: 0, titre: 'A' }, { t: 20, titre: 'B' }, { t: 40, titre: 'C' }], 'math-belgium.vercel.app/6e-6h/coniques')
+  const desc = descriptionVideo('6e (6 h)', [{ t: 0, titre: 'A' }, { t: 20, titre: 'B' }, { t: 40, titre: 'C' }], 'math-belgium.com/6e-6h/coniques')
   assert.match(desc, /^Cours de mathématiques, 6e \(6 h\), Fédération Wallonie-Bruxelles\.\n\n00:00 A\n00:20 B\n00:40 C\n\nLe cours complet : /)
   assert.equal(nomFichierVideo('Les coniques — été', new Date(2026, 10, 27)), 'Les coniques - ete - 2026-11-27.webm')
 })

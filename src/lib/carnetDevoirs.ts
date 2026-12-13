@@ -15,6 +15,7 @@
  *   PARTIR DES TITRES des parties cochées, que le professeur reformule avant de copier ; jamais
  *   présentée comme venant du programme.
  */
+import { ADRESSE_SITE } from './adresseSite'
 import { nomNumero } from './ordrePoints'
 import { findChapter } from '../content/chaptersIndex'
 import type { ChapterContent } from '../content/types'
@@ -317,7 +318,7 @@ export function donneesTexteAgenda(
   const structure = chapitre ? structureChapitre(chapitre) : []
   const base = r.chapitre?.url ?? ''
   const gens = chapitre ? generateursChapitre(chapitre) : []
-  const absolu = (u: string) => (u.startsWith('/') ? `https://math-belgium.vercel.app${u}` : u)
+  const absolu = (u: string) => (u.startsWith('/') ? `${ADRESSE_SITE}${u}` : u)
   const lien = (g: { chantier: string; id: string }) => (options.lienGenerateur ? absolu(options.lienGenerateur(g.chantier, g.id)) : '')
   const parties: PartieTexte[] = lignesPartiesVues(seance.parties, structure).map((l) => ({ titre: l.numero > 0 ? `Point ${l.numero} : ${l.titreSection}` : l.titreSection, sousParties: l.sousParties, url: `${base}#${l.sectionId}` }))
   // Processus : exercices faits en classe ET exercices joints au devoir.

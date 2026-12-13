@@ -85,7 +85,7 @@ export async function p5({ browser, contexte, ouvrirProjection, verifier, captur
   const desc = await page.locator('.rec-youtube textarea').inputValue()
   const chapitres = desc.split('\n').filter((l) => /^\d\d:\d\d /.test(l))
   verifier(chapitres.length >= 3 && chapitres[0].startsWith('00:00'), `chapitres horodatés d’après les points (${chapitres.join(' | ')})`)
-  verifier(/Le cours complet : math-belgium\.vercel\.app\/6e-6h\/fonctions-exponentielles/.test(desc), 'lien vers le cours complet')
+  verifier(/Le cours complet : math-belgium\.com\/6e-6h\/fonctions-exponentielles/.test(desc), 'lien vers le cours complet')
   verifier((await page.locator('.rec-youtube input').inputValue()).startsWith('Fonctions exponentielles — '), 'titre proposé « chapitre — points »')
   verifier(/RGPD/.test(await page.locator('.rec-rappel-rgpd').innerText()), 'rappel RGPD toujours affiché')
   verifier((await page.locator('.rec-repere').count()) >= 3, 'aperçu : un repère par changement de point sur la ligne du temps')

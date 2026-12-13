@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../adresseSite'
 import type { Block, ChapterContent, ChapterSection, ExempleStep, IllustrationSpec, InteractiveWidgetTag } from '../../content/types'
 import { textesBloc, titreCourt } from '../parcoursChapitre'
 import { generatorLink } from '../generatorLink'
@@ -35,7 +36,7 @@ const VERSION_CHOIX = 2
 
 /** Site public : le QR code d'une carte « S'entraîner » doit marcher sur le téléphone des élèves (jamais
  * `localhost`). Le bouton « Ouvrir le générateur » (écran du professeur) reste sur l'origine courante. */
-export const SITE_PUBLIC = 'https://math-belgium.vercel.app'
+export const SITE_PUBLIC = ADRESSE_SITE
 
 /** Lien d'un générateur : relatif (générateur rapatrié, `/entrainement/…`) ou absolu (plateforme-maths). */
 export function lienGenerateur(chantier: string, generatorId: string): { relatif: string; public: string } {

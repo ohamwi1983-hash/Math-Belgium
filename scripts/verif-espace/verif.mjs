@@ -10,6 +10,7 @@ import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { demarrerServeur } from './serveur.mjs'
+import { ADRESSE_SITE } from '../adresse-site.mjs'
 import { C4C, C5A, C6B, CODE_6B, EV_5A, MAINTENANT, S_DEVOIR, donnees } from './donnees.mjs'
 
 const ICI = dirname(fileURLToPath(import.meta.url))
@@ -134,7 +135,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   await page.waitForURL(/\/carnet\/classe\//, { timeout: 15000 })
   await page.waitForTimeout(1500)
   const copie1 = await presse(page)
-  verifier(copie1.includes('6gen147') && copie1.includes('Je prépare mon interro : https://math-belgium.vercel.app/suivi/plan?'), 'texte copié : codes + lien du plan')
+  verifier(copie1.includes('6gen147') && copie1.includes(`Je prépare mon interro : ${ADRESSE_SITE}/suivi/plan?`), 'texte copié : codes + lien du plan')
   verifier(copie1 === texteVu || texteVu === '', 'texte copié = texte montré dans « Voir le texte copié »')
   let base = await db(page)
   const evs = base.evenements.filter((e) => e.classe_id === C6B && e.type === 'interrogation')

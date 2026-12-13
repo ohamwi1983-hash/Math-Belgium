@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../lib/adresseSite'
 import { chapitreDuSite, ordrePointsDuSite } from '../lib/ordrePoints'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -19,7 +20,7 @@ import { chapitresDuSite, numeroDuSite, ordreDuSite, ordreRegle, useOrdreDuSite,
  * Par slug (et non par rang) : ajouter une année ne change pas la couleur des autres. */
 const LEVEL_TONE: Record<string, string> = { '4e': 'accent', '5e-4h': 'sky', '5e-6h': 'good', '6e-6h': 'plan' }
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 

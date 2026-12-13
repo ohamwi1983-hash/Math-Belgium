@@ -3,6 +3,7 @@
  * enregistrable en PDF depuis le navigateur. Même esprit que les documents du panneau : ouverte
  * dans un nouvel onglet par un lien (`#imprimer` lance l'impression au chargement), ou téléchargée.
  */
+import { DOMAINE_SITE } from './adresseSite'
 import { dateLongue, echapperHtml as e, type SeanceResolue } from './carnet'
 import {
   MESSAGE_SEMAINE_VIDE,
@@ -73,7 +74,7 @@ ${bloc('Vu en classe', parties)}
 ${r.generateurs.length > 0 ? bloc('Exercices et générateurs utilisés', liste(r.generateurs.map((g) => `<li>${e(g.titre)}${g.url ? `<span class="lien">${e(g.url)}</span>` : ''}</li>`))) : ''}
 ${bloc('Devoir', r.devoir ? paragraphe(r.devoir) : '<p class="vide">Pas de devoir.</p>')}
 ${r.remarque ? bloc('Remarque', paragraphe(r.remarque)) : ''}
-<footer>math-belgium.vercel.app — fiche du professeur</footer>
+<footer>${DOMAINE_SITE} — fiche du professeur</footer>
 ${SCRIPT_IMPRESSION}
 </body>
 </html>`
@@ -214,7 +215,7 @@ export function agendaPeriodeHtml(a: Agenda, options: OptionsSortieAgenda & { pr
 </header>
 ${corps}
 ${synthese(a.synthese, parClasse ? 'Synthèse de toutes les classes' : 'Synthèse de la période', true)}
-<footer class="pied-ecran">${e([options.professeur, 'math-belgium.vercel.app — agenda du professeur'].filter(Boolean).join(' · '))}</footer>
+<footer class="pied-ecran">${e([options.professeur, `${DOMAINE_SITE} — agenda du professeur`].filter(Boolean).join(' · '))}</footer>
 ${SCRIPT_IMPRESSION}
 </body>
 </html>`

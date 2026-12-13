@@ -2,8 +2,9 @@
 // (voir scripts/routes.mjs — jamais une liste dupliquée à la main).
 import { writeFileSync } from 'node:fs'
 import { getRoutes } from './routes.mjs'
+import { ADRESSE_SITE } from './adresse-site.mjs'
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 const urls = await getRoutes()
 

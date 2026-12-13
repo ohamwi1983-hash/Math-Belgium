@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from './adresseSite'
 import type { ChapterContent } from '../content/types'
 import { LEVELS } from '../content/chaptersIndex'
 import { EVALUATION_ADAPTER_REGISTRY } from './evaluationAdapterRegistry'
@@ -1193,7 +1194,7 @@ export function enteteEleve(reglages: ReglagesEleve, chapter: ChapterContent): E
     surtitre: surtitreChapitre(niveauLabel, chapter, null),
     sansOrdreProfesseur: true,
     titreChapitre: chapter.title,
-    urlChapitre: `https://math-belgium.vercel.app/${reglages.levelSlug}/${chapter.slug}`,
+    urlChapitre: `${ADRESSE_SITE}/${reglages.levelSlug}/${chapter.slug}`,
   }
 }
 

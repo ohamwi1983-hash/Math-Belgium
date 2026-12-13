@@ -25,6 +25,77 @@
       crossorigin="anonymous"
     />
     <title>Chapitres de maths — FWB</title>
+    <!-- Réception des données locales venues de l'ancienne adresse (13/12/2026, déménagement de Vercel vers
+         math-belgium.com) : la page de transfert de l'ancienne adresse (`transfert-vercel/index.html`) envoie ici le
+         localStorage de l'appareil dans le FRAGMENT de l'adresse (`#mb-transfert=…`, jamais envoyé à un serveur).
+         Format : `g.` + base64url(gzip(JSON)) ou `j.` + base64url(JSON), JSON = { v: 1, d: { clé: valeur }, h: '#…' }.
+         Seulement si la page précédente est l'ancienne adresse (sinon lien piégé : fragment retiré, rien importé) ;
+         chaque clé n'est écrite que si elle est ABSENTE ici (jamais écraser) ; jamais de session de compte (`sb-…`,
+         `math-belgium-auth…`). Pendant l'import, l'application ne démarre pas (`window.__mbTransfert`, lu par
+         src/main.tsx), puis la page se recharge à son adresse d'origine (chemin, recherche, `#…` de `h`).
+         À garder en accord avec transfert-vercel/index.html et src/lib/adresseSite.ts (ANCIENNE_ADRESSE, contrôlé au
+         build par scripts/verifier-adresse-site.mjs). Script en ligne, AVANT tous les autres. -->
+    <script>
+      (function () {
+        var PREFIXE = '#mb-transfert='
+        var fragment = location.hash
+        if (fragment.indexOf(PREFIXE) !== 0) return
+        var ANCIENNE = 'https://math-belgium.vercel.app'
+        var ici = location.pathname + location.search
+        function poserAdresse(h) {
+          try { history.replaceState(history.state, '', ici + (h || '')) } catch (e) {}
+        }
+        var ref = document.referrer || ''
+        if (ref !== ANCIENNE && ref.indexOf(ANCIENNE + '/') !== 0) {
+          // Pas venu de l'ancienne adresse : rien n'est importé, l'application démarre normalement.
+          poserAdresse('')
+          return
+        }
+        window.__mbTransfert = true
+        function terminer(h) {
+          poserAdresse(h)
+          location.reload()
+        }
+        try {
+          var brut = fragment.slice(PREFIXE.length)
+          var gzip = brut.slice(0, 2) === 'g.'
+          if (!gzip && brut.slice(0, 2) !== 'j.') throw new Error('format inconnu')
+          var b = brut.slice(2).replace(/-/g, '+').replace(/_/g, '/')
+          while (b.length % 4) b += '='
+          var bin = atob(b)
+          var octets = new Uint8Array(bin.length)
+          for (var i = 0; i < bin.length; i++) octets[i] = bin.charCodeAt(i)
+          var texte
+          if (!gzip) texte = Promise.resolve(new TextDecoder().decode(octets))
+          else if (typeof DecompressionStream === 'undefined') throw new Error('gzip indisponible')
+          else texte = new Response(new Blob([octets]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+          texte
+            .then(function (t) {
+              var paquet = JSON.parse(t)
+              if (!paquet || paquet.v !== 1 || !paquet.d || typeof paquet.d !== 'object') throw new Error('contenu inattendu')
+              var n = 0
+              for (var cle in paquet.d) {
+                if (!Object.prototype.hasOwnProperty.call(paquet.d, cle)) continue
+                var valeur = paquet.d[cle]
+                if (typeof valeur !== 'string') continue
+                if (/^sb-/.test(cle) || /^math-belgium-auth/.test(cle) || /^transfert:/.test(cle)) continue
+                try {
+                  if (localStorage.getItem(cle) === null) {
+                    localStorage.setItem(cle, valeur)
+                    n++
+                  }
+                } catch (e) {}
+              }
+              try { localStorage.setItem('transfert:recu', new Date().toISOString()) } catch (e) {}
+              var h = typeof paquet.h === 'string' && paquet.h.charAt(0) === '#' && paquet.h.indexOf(PREFIXE) !== 0 ? paquet.h : ''
+              terminer(h)
+            })
+            .catch(function () { terminer('') })
+        } catch (e) {
+          terminer('')
+        }
+      })()
+    </script>
     <!-- Filet de sécurité : si l'application ne démarre pas (ancien index.html en cache qui réclame un
          fichier JS disparu après un déploiement, service worker périmé…), on désinscrit le service
          worker, on vide les caches et on recharge UNE seule fois (garde en sessionStorage, retirée
@@ -34,6 +105,8 @@
       (function () {
         var KEY = 'recovery-reload'
         function recover() {
+          // Réception des données de l'ancienne adresse en cours : l'application ne démarre pas exprès.
+          if (window.__mbTransfert) return
           try {
             if (sessionStorage.getItem(KEY)) return
             sessionStorage.setItem(KEY, '1')

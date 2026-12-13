@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../lib/adresseSite'
 import { useParams, Navigate } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
 import { ChapterPage } from '../components/chapter/ChapterPage'
@@ -7,7 +8,7 @@ import { useChapitreCorrige } from '../lib/correctionsCoursDonnees'
 import { useModeCorrection } from '../lib/modeCorrection'
 import type { ChapterContent } from '../content/types'
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 export function ChapterRoute() {
   const { levelSlug, chapterSlug } = useParams<{ levelSlug: string; chapterSlug: string }>()

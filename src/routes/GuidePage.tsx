@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../lib/adresseSite'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -33,7 +34,7 @@ import '../components/guide/guide.css'
  */
 
 const CLE_PUBLIC = 'guide:public'
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 function lirePublic(): PublicGuide | null {
   try {

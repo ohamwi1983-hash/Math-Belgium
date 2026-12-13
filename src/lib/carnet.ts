@@ -10,6 +10,7 @@
  *   (slug = titre sans accents ni signes : stable si on insère une sous-partie ailleurs).
  * Une section dont toutes les sous-parties sont cochées est enregistrée comme section entière.
  */
+import { ADRESSE_SITE } from './adresseSite'
 import type { ChapterContent } from '../content/types'
 import { findChapter, LEVELS } from '../content/chaptersIndex'
 import { heureTexte } from '../entrainement/export/examen'
@@ -18,7 +19,7 @@ import { chapitresDansMonOrdre, numeroAffiche, numeroRepere, ordreCourant } from
 import { masquesEffectifs, numerotationPoints, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe, sectionsDansMonOrdre, type OrdrePoints } from './ordrePoints'
 import { texteSansLiens } from './lienChapitre'
 
-export const SITE_URL = 'https://math-belgium.vercel.app'
+export const SITE_URL = ADRESSE_SITE
 export const NOM_CLASSE_MAX = 40
 export const DEVOIR_MAX = 2000
 export const REMARQUE_MAX = 2000

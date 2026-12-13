@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../../lib/adresseSite'
 import { lazy, Suspense, useEffect, useMemo, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SiteHeader } from '../SiteHeader'
@@ -19,7 +20,7 @@ import './contenu.css'
  * Pages publiques, pré-rendues (`routesGuide()`). Règles : `.claude/rules/guide.md`.
  */
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 const COMPETENCES = ['Connaître', 'Appliquer', 'Transférer']
 
 /** « 1 737 » (espace fine insécable des milliers). */

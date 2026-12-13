@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process'
 import { chromium, devices } from 'playwright'
 import { createServer } from 'vite'
 import { demarrerServeur } from '../verif-espace/serveur.mjs'
+import { ADRESSE_SITE } from '../adresse-site.mjs'
 
 const ICI = dirname(fileURLToPath(import.meta.url))
 const RACINE = join(ICI, '..', '..')
@@ -125,7 +126,7 @@ try {
     }
     verifier(complets === chapitres.length, `${complets} / ${chapitres.length} pages de chapitre pré-rendues avec toute leur liste`)
     const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : ''
-    verifier(['/guide/contenu', ...chapitres.map((x) => x.route)].every((r) => sitemap.includes(`https://math-belgium.vercel.app${r}<`)), 'toutes les adresses dans le sitemap')
+    verifier(['/guide/contenu', ...chapitres.map((x) => x.route)].every((r) => sitemap.includes(`${ADRESSE_SITE}${r}<`)), 'toutes les adresses dans le sitemap')
   }
 
   /* 2. Chaque page, téléphone et ordinateur. */

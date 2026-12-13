@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../../lib/adresseSite'
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CartoucheEcole } from '../../entrainement/export/cartouche'
@@ -152,7 +153,8 @@ const MAX_EXERCICE = 10
  * questions individuelles de ce chapitre sont longues. Ce n'est donc pas un cas limite rare : au-delà
  * de 2-3 sections avec question ouverte sur un chapitre dense, le dépassement devient la norme plutôt
  * que l'exception. 14 Ko est la limite documentée de Vercel (https://vercel.com/docs/errors/url_too_long),
- * jamais atteinte par les URL des autres types de lignes (exercice/vraiFaux), bien plus compactes.
+ * qui héberge toujours plateforme-maths, DESTINATION de ce lien (ce site-ci est passé chez Cloudflare le 13/12/2026 :
+ * sans effet ici, l'adresse générée vise l'autre dépôt), jamais atteinte par les URL des autres types de lignes (exercice/vraiFaux), bien plus compactes.
  * Seuil choisi avec une marge confortable sous cette limite (et sous celle, plus basse, de certains
  * navigateurs/proxys) — mieux vaut un message clair invitant à répartir sur plusieurs feuilles que ce
  * lien cassé silencieusement chez l'hébergeur. */
@@ -1575,7 +1577,7 @@ export function EvaluationGeneratorPanel({
       // Comptes : école choisie + nom du profil (absent sans session : cartouche historique).
       ...(cartouche ? { cartouche } : {}),
       titreChapitre: chapitres.length === 1 ? chapitres[0].title : undefined,
-      urlChapitre: chapitres.length === 1 ? `https://math-belgium.vercel.app/${levelSlug}/${chapitres[0].slug}` : undefined,
+      urlChapitre: chapitres.length === 1 ? `${ADRESSE_SITE}/${levelSlug}/${chapitres[0].slug}` : undefined,
       // Examen seulement (une évaluation garde exactement son en-tête d'avant) : textes tels que
       // saisis, lus à l'impression ; totaux fixés = ceux qui sont lisibles et possibles.
       ...(estExamen

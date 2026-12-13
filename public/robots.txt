@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /exercice
 Disallow: /entrainement/
 
-Sitemap: https://math-belgium.vercel.app/sitemap.xml
+Sitemap: https://math-belgium.com/sitemap.xml

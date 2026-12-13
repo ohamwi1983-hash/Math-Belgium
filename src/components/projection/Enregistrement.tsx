@@ -1,3 +1,4 @@
+import { DOMAINE_SITE } from '../../lib/adresseSite'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { ChapterContent } from '../../content/types'
@@ -699,7 +700,7 @@ export function DialogueVideoPrete({ rec, chapter }: { rec: Enregistrement; chap
   const id = useId()
   const r = rec.resultat
   const video = useRef<HTMLVideoElement>(null)
-  const lienCours = `math-belgium.vercel.app/${chapter.levelSlug}/${chapter.slug}`
+  const lienCours = `${DOMAINE_SITE}/${chapter.levelSlug}/${chapter.slug}`
   const [titre, setTitre] = useState('')
   const [description, setDescription] = useState('')
   const [copie, setCopie] = useState<string | null>(null)

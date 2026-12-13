@@ -1,3 +1,4 @@
+import { ADRESSE_SITE } from '../../lib/adresseSite'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SiteHeader } from '../SiteHeader'
@@ -18,7 +19,7 @@ import './galerie.css'
  * cadre de format fixe (on compare d'un coup d'œil), sauf `cadre` de carte.
  */
 
-const BASE_URL = 'https://math-belgium.vercel.app'
+const BASE_URL = ADRESSE_SITE
 
 /** Texte du lien vers une galerie : « Voir les 23 gabarits › ». */
 export const texteLienGalerie = (g: Galerie) => `Voir les ${g.cartes.length} ${g.quoi} ›`

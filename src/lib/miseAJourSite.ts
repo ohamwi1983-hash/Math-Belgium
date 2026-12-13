@@ -73,3 +73,29 @@ export function surveillerRetourOnglet(verifier: () => void): void {
     cacheDepuis = 0
   })
 }
+
+// ---------- Morceau introuvable (13/12/2026, Cloudflare) ----------
+//
+// Chez Cloudflare (`wrangler.jsonc`, `not_found_handling: single-page-application`), un fichier absent n'est pas une
+// erreur 404 : la page d'accueil est renvoyée (200, `text/html`). Une page ouverte AVANT un déploiement qui charge ensuite
+// un morceau (`/assets/…-<ancienne empreinte>.js`, retiré par ce déploiement) reçoit donc du HTML : l'`import()` échoue et
+// Vite émet `vite:preloadError`. On recharge alors la page (nouvelle version, nouveaux morceaux) — UNE fois : une seconde
+// panne dans les 5 minutes laisse l'erreur suivre son cours (jamais de boucle de rechargements). Jamais en projection
+// (un rechargement effacerait la saisie de la classe, même règle que `nouvelleVersionActive`). Le service worker, lui, ne
+// garde jamais une réponse HTML pour un fichier de `/assets/` (`vite.config.ts`, `cacheWillUpdate`).
+const CLE_MORCEAU = 'morceau-introuvable'
+const DELAI_ENTRE_RECHARGEMENTS = 5 * 60 * 1000
+
+/** Écouteur de `vite:preloadError` (`main.tsx`). */
+export function morceauIntrouvable(evenement: Event): void {
+  if (enProjection()) return
+  try {
+    const avant = Number(sessionStorage.getItem(CLE_MORCEAU) || 0)
+    if (Date.now() - avant < DELAI_ENTRE_RECHARGEMENTS) return
+    sessionStorage.setItem(CLE_MORCEAU, String(Date.now()))
+  } catch {
+    return // sans stockage, pas de garde contre une boucle : on ne recharge pas
+  }
+  evenement.preventDefault()
+  location.reload()
+}
