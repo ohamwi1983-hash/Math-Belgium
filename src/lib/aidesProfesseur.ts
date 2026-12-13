@@ -71,6 +71,8 @@ export function aideProfesseur(chemin: string, fragment: string, professeur: boo
       return prof('Mon horaire', ['Votre grille de la semaine : quelle classe, quel jour, à quelle heure.', 'Remplissez-la une fois en début d’année : le tableau de bord en tire vos cours du jour.'], 'horaire')
     case '/carnet/classes':
       return prof('Mes classes', ['Ici, vous ajoutez, renommez ou retirez vos classes.', 'Créez chaque classe une fois : elle apparaît ensuite dans votre horaire, votre journal et vos annonces.'], 'horaire')
+    case '/carnet/nouvelle-annee':
+      return prof('Nouvelle année scolaire', ['Archivez les classes de l’an passé (rien n’est effacé), créez les nouvelles et reprenez vos annotations de projection d’une ancienne classe du même niveau.', 'Votre horaire de la semaine repart vide ; la grille de l’école est gardée.'], 'nouvelle-annee')
     case '/carnet/reglages':
       return prof('Réglages de l’agenda', ['Les dates de remise des bulletins, le texte de l’agenda scolaire et l’horaire des séances.', 'Réglez-les une fois en début d’année : le journal et le tableau de bord les suivent.'], 'horaire')
   }

@@ -162,7 +162,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
     ton: 'good',
     phrase: 'Votre journal de classe : ce que vous voyez, quand, et avec qui.',
     ou: 'Tableau de bord ; Mes classes (vue d’ensemble, Ma semaine, Agenda, Mon horaire)',
-    fiches: ['tableau-de-bord', 'noter-seance', 'annoncer', 'horaire'],
+    fiches: ['tableau-de-bord', 'noter-seance', 'annoncer', 'horaire', 'nouvelle-annee'],
     vignette: { capture: 'espace', legende: 'Le tableau de bord du vendredi.' },
     possibilites: [
       { titre: 'Tableau de bord', texte: 'Vos heures du jour (Projeter, Noter) et ce qui arrive.', ou: 'Tableau de bord', fiche: 'tableau-de-bord' },
@@ -180,6 +180,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Annoncer une évaluation', texte: 'Nom, compétences, chapitres, points, exercices.', ou: 'Tableau de bord, classe', fiche: 'annoncer' },
       { titre: 'Donner un devoir ; fiches', texte: 'Consigne et exercices ; modifier ou supprimer.', ou: 'Fiche d’une classe', fiche: 'annoncer' },
       { titre: 'Ce qui coince', texte: 'Les « pas encore compris » signalés sans nom, si vous l’activez.', ou: 'Page d’une classe' },
+      { titre: 'Passer à la nouvelle année scolaire', texte: 'Archiver les classes de l’an passé (rien n’est effacé), créer les nouvelles en reprenant vos annotations de projection, repartir d’un horaire vide.', ou: 'Réglages de l’agenda ; tableau de bord (juillet à septembre)', fiche: 'nouvelle-annee', nouveau: true, motsCles: 'rentrée archiver archivée années précédentes nouvelle année classes annotations' },
     ],
   },
   {

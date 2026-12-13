@@ -108,6 +108,12 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   comme `/admin`, `noindex`, non pré-rendu, `lazy`) : prompteur + enregistreur de voix scène par scène, .zip des audios +
   `durees.json`, 100 % dans le navigateur — voir `.claude/rules/comptes.md`, « Capsules vocales », et `docs/capsules-vocales.md`
   (format du script).
+- `/carnet/nouvelle-annee` — « Passer à la nouvelle année scolaire » (13/12/2026, migration 0024 facultative : sans elle,
+  message) : classes de l'an passé archivées (lecture seule, « Années précédentes » en bas de `/carnet`), nouvelles classes
+  qui reprennent les annotations de projection d'une ancienne classe du même niveau, horaire de la semaine remis à zéro ;
+  carte saisonnière du tableau de bord (1er juillet → 30 septembre). Les classes archivées sont filtrées partout par UN
+  utilitaire (`nouvelleAnnee.ts::classesActives`, appliqué par `carnetDonnees.ts::listerClasses`) — voir
+  `.claude/rules/comptes.md`, « Nouvelle année scolaire (0024) ».
 - `/classe` — page de classe à code des élèves, SANS compte (`routes/ClassePage.tsx`, publique, `noindex`, non
   pré-rendue ; `?code=` du QR retiré de l'adresse) : ce que le professeur publie depuis le carnet
   (`/carnet/classe/:id/eleves`, migration `0010_page_classe.sql`) — voir `.claude/rules/comptes.md`, « Page de classe ».
@@ -150,7 +156,7 @@ tâches :
 
 ## Guide du site (`/guide`, 12/12/2026)
 
-Guide PUBLIC et pré-rendu : `/guide` (bascule élève / professeur), catalogues `/guide/professeur` (107 possibilités, 10
+Guide PUBLIC et pré-rendu : `/guide` (bascule élève / professeur), catalogues `/guide/professeur` (108 possibilités, 10
 domaines) et `/guide/eleve` (34), domaine déplié `/guide/professeur/domaine/traceur-2d`, fiches `/guide/<public>/<slug>`.
 Contenu en données (`src/content/guide/**`), gabarit `routes/GuidePage.tsx` — voir `.claude/rules/guide.md`.
 **Toute nouvelle fonction visible met à jour le catalogue et, si utile, sa fiche ; captures refaites par

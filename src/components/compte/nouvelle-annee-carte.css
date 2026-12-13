@@ -1,0 +1,15 @@
+/* Carte saisonnière « Nouvelle année scolaire » du tableau de bord (0024, 13/12/2026) — jetons du site (clair, sombre, thèmes). */
+.ep-carte.na-carte-rentree { border-left: 6px solid var(--good); padding: 16px 20px 18px; }
+.na-carte-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.na-carte-pastille {
+  display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--good-soft);
+  color: color-mix(in srgb, var(--good) 78%, var(--ink)); font: 700 13.5px/1.5 var(--sans);
+}
+.na-carte-titre { margin: 0; flex: 1 1 auto; font: 600 clamp(19px, 2.4vw, 23px)/1.25 var(--serif, Georgia, serif); color: var(--ink); }
+.na-carte-phrase { margin: 10px 0 0; font: 400 15.5px/1.5 var(--sans); color: var(--ink-soft); max-width: 70ch; }
+.na-carte-actions { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.na-carte-actions .ep-bouton { min-height: 44px; }
+@media (max-width: 759.98px) {
+  .ep-carte.na-carte-rentree { padding: 14px 14px 16px; }
+  .na-carte-titre { flex-basis: 100%; }
+}

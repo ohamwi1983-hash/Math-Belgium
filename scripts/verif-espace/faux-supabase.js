@@ -49,6 +49,11 @@
  *   `contenu.points` de la page de classe (même forme, renvoyée par `lire_page_classe`) ; option `sans0023` : colonne
  *   inconnue (42703) et clé `points` refusée (23514)
  *   et jamais renvoyée.
+ * - Classes archivées (0024, 13/12/2026) : colonnes `classes.archivee_le` / `annee_scolaire` ; nom unique parmi les classes
+ *   ACTIVES de la même école (23505 `classes_nom_unique`, index partiel) ; à l'archivage, code de la page des élèves coupé et
+ *   cases de l'horaire de la classe retirées (déclencheur), année posée si absente ; séance, case d'horaire ou nouveau code
+ *   sur une classe archivée → 23514 « Cette classe est archivée… » ; option `sans0024` : colonnes inconnues (42703 en
+ *   lecture, PGRST204 en écriture) et nom unique sur TOUTES les classes (index de 0002).
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
 ;(function () {
@@ -93,6 +98,7 @@
   const table = (nom) => (db[nom] = db[nom] || [])
   const SANS_ID = new Set(['pages_classe', 'carnet_reglages', 'horaires_ecoles', 'evenements_classes', 'plans_questions_figees'])
   const DEFAUTS = {
+    classes: options.sans0024 ? {} : { archivee_le: null, annee_scolaire: null },
     seances: {
       heure_fin: null,
       numero_heure: null,
@@ -120,6 +126,7 @@
     if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
     if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
     if (options.sans0023 && /ordre_points/.test(cols || '')) return { code: '42703', message: 'column carnet_reglages.ordre_points does not exist' }
+    if (options.sans0024 && /archivee_le|annee_scolaire/.test(cols || '')) return { code: '42703', message: 'column classes.archivee_le does not exist' }
     return null
   }
 
@@ -281,6 +288,23 @@
       }
       const err = erreurColonne(this.op === 'select' ? this.cols : JSON.stringify(this.valeurs || {}) + (this.colsRetour || ''))
       if (err && (this.nom === 'seances' || this.nom === 'pages_classe' || this.nom === 'carnet_reglages')) return { data: null, error: err }
+      if (err && this.nom === 'classes') return { data: null, error: this.op === 'select' ? err : { code: 'PGRST204', message: "Could not find the 'archivee_le' column of 'classes' in the schema cache" } }
+      // 0024 : nom unique parmi les classes actives (toutes sans 0024), lecture seule d'une classe archivée.
+      const archivee = (cid) => !options.sans0024 && table('classes').some((k) => k.id === cid && k.archivee_le)
+      const refusArchivee = { data: null, error: { code: '23514', message: 'Cette classe est archivée : remettez-la dans vos classes pour la modifier.' } }
+      if ((this.nom === 'seances' || this.nom === 'horaire_cases') && (this.op === 'insert' || this.op === 'update' || this.op === 'upsert')) {
+        const liste = Array.isArray(this.valeurs) ? this.valeurs : [this.valeurs]
+        if (liste.some((v) => v && v.classe_id && archivee(v.classe_id))) return refusArchivee
+      }
+      if (this.nom === 'classes' && (this.op === 'insert' || this.op === 'update')) {
+        const cibles = this.op === 'insert' ? (Array.isArray(this.valeurs) ? this.valeurs : [this.valeurs]).map((v) => ({ id: null, ...v })) : this.lignes().map((r) => ({ ...r, ...this.valeurs }))
+        const norme = (n) => String(n || '').trim().toLowerCase()
+        for (const v of cibles) {
+          if ((v.archivee_le ?? null) !== null && !options.sans0024) continue
+          const double = table('classes').some((k) => k.id !== v.id && (!utilisateur || k.proprietaire === utilisateur.id) && k.ecole_id === v.ecole_id && norme(k.nom) === norme(v.nom) && (options.sans0024 || !k.archivee_le))
+          if (double) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "classes_nom_unique"' } }
+        }
+      }
       if (this.nom === 'corrections_cours') {
         if (options.sans0018) return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.corrections_cours' in the schema cache" } }
         const admin = !!utilisateur && table('profils').some((p) => p.id === utilisateur.id && p.est_admin && p.actif !== false)
@@ -407,6 +431,18 @@
         window.__MB_JOURNAL__.push({ op: this.op, table: this.nom, valeurs: JSON.parse(JSON.stringify(liste)) })
       } else if (this.op === 'update') {
         data = this.lignes()
+        // 0024 : archivage → code coupé, cases retirées, année posée si absente (déclencheurs).
+        if (this.nom === 'classes' && this.valeurs && this.valeurs.archivee_le)
+          for (const r of data) {
+            if (r.archivee_le) continue
+            for (const pg of table('pages_classe')) if (pg.classe_id === r.id) pg.code = null
+            db.horaire_cases = table('horaire_cases').filter((k) => k.classe_id !== r.id)
+            if (!this.valeurs.annee_scolaire) {
+              const d = new Date(this.valeurs.archivee_le)
+              const a = d.getMonth() + 1 >= 8 ? d.getFullYear() : d.getFullYear() - 1
+              r.annee_scolaire = `${a}-${a + 1}`
+            }
+          }
         for (const r of data) {
           if (this.nom === 'pages_classe' && this.valeurs.contenu && JSON.stringify(this.valeurs.contenu) !== JSON.stringify(r.contenu)) r.publie_le = maintenant
           Object.assign(r, this.valeurs, { modifie_le: maintenant }, this.nom === 'plans_questions_figees' ? { fige_le: maintenant } : {})
@@ -557,6 +593,7 @@
         return { data: { statut: 'ok', id: p.id, chapitre: p.chapitre, titre: p.titre, jour: p.jour, publie_le: p.publie_le, choix: p.choix, format: p.format, donnees: p.donnees, pdf_url: p.pdf_url }, error: null }
       }
       if (nom === 'nouveau_code_classe') {
+        if (!options.sans0024 && table('classes').some((k) => k.id === args.p_classe && k.archivee_le)) return { data: null, error: { code: '23514', message: 'Cette classe est archivée : remettez-la dans vos classes pour publier sa page.' } }
         let page = table('pages_classe').find((x) => x.classe_id === args.p_classe)
         if (!page) {
           page = { ...DEFAUTS.pages_classe, classe_id: args.p_classe, proprietaire: utilisateur.id, contenu: {} }

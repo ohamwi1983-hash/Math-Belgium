@@ -12,6 +12,13 @@ import { ErreurCompte, mettreAJourPlanCoffre, type PlanCoffre } from './compteDo
 import type { PlanDocument } from './evaluationLocal'
 import { lireRattachement, type RattachementDocument } from './documentConception'
 
+/** Colonne `classes.archivee_le` (0024) inconnue : migration pas appliquée (même règle que `carnetDonnees.ts`, recopiée
+ * ici pour ne pas tirer le carnet dans le panneau). */
+function colonne0024Absente(e: unknown): boolean {
+  const err = (e ?? {}) as { code?: string; message?: string }
+  return /archivee_le/i.test(err.message ?? '') && (err.code === '42703' || err.code === 'PGRST204' || /does not exist|schema cache|could not find/i.test(err.message ?? ''))
+}
+
 export const MESSAGE_0021 =
   'Pour garder les versions de vos documents, appliquez la migration 0021 : dans Supabase, SQL Editor → New query → collez tout le fichier supabase/migrations/0021_versions_documents.sql → Run. En attendant, le document est bien enregistré (sans historique).'
 
@@ -31,14 +38,16 @@ export interface ClasseConception {
   niveau: string | null
 }
 
-/** Classes du carnet (toutes : le panneau met d'abord celles de l'année choisie). */
+/** Classes du carnet du QUOTIDIEN (le panneau met d'abord celles de l'année choisie) : les classes archivées (0024) ne
+ * sont pas proposées ; sans 0024 (colonne inconnue), relues sans la colonne. */
 export async function listerClassesConception(c: SupabaseClient): Promise<Lecture<{ classes: ClasseConception[] }>> {
-  const res = await c.from('classes').select('id, nom, niveau').order('nom', { ascending: true })
+  let res: { data: unknown; error: unknown } = await c.from('classes').select('id, nom, niveau, archivee_le').order('nom', { ascending: true })
+  if (res.error && colonne0024Absente(res.error)) res = await c.from('classes').select('id, nom, niveau').order('nom', { ascending: true })
   if (res.error) {
     if (tableAbsente(res.error)) return { actif: false }
     throw new ErreurCompte(res.error)
   }
-  return { actif: true, classes: ((res.data ?? []) as ClasseConception[]).map((x) => ({ id: x.id, nom: x.nom, niveau: x.niveau ?? null })) }
+  return { actif: true, classes: ((res.data ?? []) as (ClasseConception & { archivee_le?: string | null })[]).filter((x) => !x.archivee_le).map((x) => ({ id: x.id, nom: x.nom, niveau: x.niveau ?? null })) }
 }
 
 /** Classes proposées pour une année : celles de cette année (ou sans année) ; aucune → toutes. */

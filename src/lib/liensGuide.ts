@@ -28,6 +28,7 @@ export const FICHES_PROFESSEUR = [
   'noter-seance',
   'annoncer',
   'horaire',
+  'nouvelle-annee',
   'page-classe',
   'partager',
   'ordre-chapitres',

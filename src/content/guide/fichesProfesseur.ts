@@ -648,6 +648,52 @@ export const FICHES_PROFESSEUR: Fiche[] = [
     motsCles: 'horaire grille heures récréation midi heure zéro mercredi semaine congés',
   },
   {
+    slug: 'nouvelle-annee',
+    public: 'professeur',
+    titre: 'Passer à la nouvelle année scolaire',
+    resume: 'Archiver les classes de l’an passé, créer les nouvelles, repartir d’un horaire vide.',
+    lieu: 'Mes classes',
+    minutes: 5,
+    intro: 'À la rentrée, vos classes changent et votre horaire aussi. Les classes de l’an passé sont archivées : rien n’est effacé, elles restent consultables en lecture seule.',
+    etapes: [
+      '**Réglages de l’agenda › Passer à la nouvelle année scolaire…** (du 1er juillet au 30 septembre, la carte « Nouvelle année scolaire » du tableau de bord y mène aussi).',
+      '**Classes à archiver** : celles de l’année finie sont cochées d’office ; décochez une classe que vous gardez. Leur page des élèves est coupée.',
+      '**Nouvelles classes** : **+ Ajouter une nouvelle classe**, puis le nom et le niveau. « Reprendre les annotations de projection de » propose l’ancienne classe du même niveau qui en a le plus : vous retrouvez vos explications de l’an passé.',
+      'Ordre des chapitres : rien à copier (il est rangé par année). **Horaire** : il repart vide, la grille de l’école est gardée ; fixez les dates de remise de la nouvelle année.',
+      '**Passer à la nouvelle année**. Les anciennes classes sont dans **Années précédentes**, en bas de Mes classes ; « Remettre dans mes classes » est dans le menu « Plus » d’une classe archivée.',
+    ],
+    captures: [
+      {
+        capture: 'na-etape-1',
+        legende: 'Étape 1 : les classes de l’année finie, cochées d’office.',
+        pastilles: [
+          { n: 2, repere: 'cases' },
+          { n: 1, repere: 'etapes' },
+        ],
+      },
+      {
+        capture: 'na-etape-2',
+        legende: 'Étape 2 : une nouvelle 4Gb reprend les annotations de l’ancienne.',
+        pastilles: [
+          { n: 3, repere: 'ajouter' },
+          { n: 3, repere: 'annotations' },
+        ],
+      },
+      {
+        capture: 'na-annees',
+        legende: '« Années précédentes », en bas de Mes classes.',
+        pastilles: [{ n: 5, repere: 'annees' }],
+      },
+    ],
+    astuce: 'Le site doit connaître la migration 0024 (un fichier à coller une fois dans Supabase) ; sans elle, l’assistant le dit et ne change rien.',
+    voirAussi: [
+      { lien: P + 'horaire', libelle: 'Remplir mon horaire', icone: 'classes', ton: 'good' },
+      { lien: P + 'page-classe', libelle: 'La page de classe des élèves', icone: 'qr', ton: 'good' },
+      { lien: '/guide/professeur#classes', libelle: 'Tout ce que permet Mes classes', icone: 'classes', ton: 'good' },
+    ],
+    motsCles: 'rentrée nouvelle année archiver archivée années précédentes classes annotations horaire',
+  },
+  {
     slug: 'page-classe',
     public: 'professeur',
     titre: 'Publier la page de classe',

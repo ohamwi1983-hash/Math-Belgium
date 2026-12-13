@@ -4,6 +4,7 @@ import '../components/carnet/carnet.css'
 import { BandeauEspace } from '../components/compte/BandeauEspace'
 import { CartePremiersPas as CartePremiersPasCarte } from '../components/compte/CartePremiersPas'
 import { CarteNouveautes } from '../components/compte/CarteNouveautes'
+import { CarteRentree } from '../components/compte/CarteRentree'
 import { VisiteEspace } from '../components/compte/VisiteEspace'
 import { IconeTrait } from '../components/compte/IconesEspace'
 import { MenuEspace, PORTES } from '../components/compte/MenuEspace'
@@ -114,6 +115,8 @@ function TableauDeBord() {
 
         {/* Nouveautés (12/12/2026, maquette 07) : versionnées dans `lib/nouveautes.ts`, masquables. */}
         <CarteNouveautes />
+        {/* Nouvelle année scolaire (0024) : du 1er juillet au 30 septembre, s'il reste des classes de l'an passé. */}
+        {donnees && <CarteRentree classes={donnees.classes} seances={donnees.seances} aujourdhui={aujourdhui} />}
         <CartePremiersPas donnees={donnees} />
         <MatiereANoter client={client} classes={classes} onEnregistre={() => void charger()} />
 

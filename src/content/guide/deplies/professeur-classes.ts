@@ -33,6 +33,7 @@ const depliage: Depliage = {
     { rang: 12, capture: 'pb-annoncer', onglet: 'Page d’une classe', texte: 'Trois étapes : Quand (le prochain cours est proposé), Sur quoi (nom, compétences, chapitres, points, exercices), Publier. À droite, « Ce que verront vos élèves », en direct.' },
     { rang: 13, capture: 'pb-devoir', onglet: 'Page d’une classe', texte: 'La fiche d’un devoir : consigne, date de remise, exercices en ligne joints, où il est publié. **Modifier**, **Copier le texte** ou **Supprimer le devoir…**.' },
     { rang: 14, capture: 'pb-coince', onglet: 'Page d’une classe', texte: '« Difficultés signalées » : par point, combien d’élèves ont dit « pas encore compris », et ce qui coince. Les questions reçues arrivent sans nom ; vous pouvez les supprimer.' },
+    { rang: 15, capture: 'na-assistant', onglet: 'Mes classes', etiquette: 'Nouvelle année', texte: 'L’assistant en cinq étapes : les classes de l’an passé à archiver, puis vos nouvelles classes. Pour une nouvelle 4Gb, les annotations de projection de l’ancienne classe du même niveau sont proposées d’office.' },
   ],
   voirAussi: [
     { lien: '/guide/professeur/domaine/page-classe', libelle: 'La page de classe en images', icone: 'qr', ton: 'good' },

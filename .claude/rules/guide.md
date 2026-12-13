@@ -53,7 +53,7 @@ correction, `/admin`).
   existante, nom et texte non vides, filtre connu, lien `galerie` connu. Playwright : `scripts/verif-guide/verif-galeries.mjs`.
   Poids : images `ga-*` ≈ 2,9 Mo (113, ≈ 26 Ko en moyenne), budget propre < 3,5 Mo (`verif-galeries.mjs`) ; le « < 3 Mo »
   de `verif-guide.mjs` ne compte plus que le reste du guide.
-- Fiches : `/guide/professeur/<slug>` (22) et `/guide/eleve/<slug>` (9) — slugs du contrat, ne jamais en renommer un
+- Fiches : `/guide/professeur/<slug>` (23 ; `nouvelle-annee` ajoutée le 13/12/2026) et `/guide/eleve/<slug>` (9) — slugs du contrat, ne jamais en renommer un
   (l'aide « ? » et la planche de la projection y renvoient).
 - Pages publiques, PRÉ-RENDUES (`scripts/routes.mjs` lit `routesGuide()`), dans le sitemap, `lazy` (`App.tsx`, un seul
   morceau `routes/GuidePage.tsx`).

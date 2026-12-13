@@ -24,12 +24,18 @@
  * Générateurs retenus pour une évaluation (`0008_evaluation_generateurs.sql`, colonne
  * `seances.evaluation_generateurs`) : FACULTATIFS aussi. `chargerSeances` relit sans la colonne si 0008
  * n'est pas appliqué (`generateursEval: false`), et le site ne l'écrit alors jamais.
+ *
+ * Classes archivées (`0024_nouvelle_annee.sql`, colonnes `classes.archivee_le` / `annee_scolaire`) : FACULTATIVES.
+ * `lireClasses` relit sans ces colonnes si 0024 n'est pas appliqué (`archivage: false`) ; `listerClasses` ne renvoie
+ * que les classes ACTIVES (`nouvelleAnnee.ts::classesActives`) : tout ce qui liste les classes du quotidien (projection,
+ * fin de projection, tableau de bord…) ignore les classes archivées sans rien faire de plus.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { messageErreur } from './compteValidation'
 import { REGLAGES_DEFAUT, type Classe, type ReglagesCarnet, type SaisieSeance, type Seance } from './carnet'
 import { lireCompetences, lireRubriques, type Rubriques } from './carnetDevoirs'
 import { nettoyerGrille, type CaseHoraire, type GrilleHoraire, type SaisieGrille } from './horaire'
+import { classesActives } from './nouvelleAnnee'
 
 /** Codes renvoyés quand une table n'existe pas encore (PostgREST : cache de schéma ; Postgres). */
 const CODES_TABLE_ABSENTE = new Set(['PGRST205', 'PGRST204', '42P01', 'PGRST202'])
@@ -43,6 +49,7 @@ export class ErreurCarnet extends Error {
     const absente = CODES_TABLE_ABSENTE.has(code) || /could not find the table|relation .* does not exist|schema cache/i.test(String(b.message ?? ''))
     let message: string
     if (absente) message = 'Carnet pas encore activé.'
+    else if (/archiv/i.test(String(b.message ?? '')) && (code === '23514' || code === 'P0001')) message = 'Cette classe est archivée : remettez-la dans vos classes (menu « Plus » de sa page) pour la modifier.'
     else if (code === '23514' && /seances_devoir_pour_valide/i.test(String(b.message ?? ''))) message = 'Date de remise du devoir refusée : elle doit suivre la séance (un an au plus).'
     else if (code === '23514' && /seances_evaluation_generateurs/i.test(String(b.message ?? ''))) message = 'Exercices de l’évaluation refusés par le serveur (liste trop longue ou évaluation retirée) : vérifiez le bloc Évaluation.'
     else if (code === '23514' && /seances_(devoir_generateurs|objectif|competences|evaluation)/i.test(String(b.message ?? ''))) message = 'Devoir ou évaluation refusé par le serveur (valeur hors limites) : vérifiez le formulaire.'
@@ -71,6 +78,14 @@ function verifier<T>(res: { data?: T; error: unknown }): T {
 }
 
 const COLONNES_CLASSE = 'id, ecole_id, nom, niveau, cree_le'
+/** Avec 0024 : classe archivée et son année scolaire. */
+const COLONNES_CLASSE_0024: string = `${COLONNES_CLASSE}, archivee_le, annee_scolaire`
+
+/** Colonne de 0024 inconnue : migration pas appliquée (42703 en lecture, PGRST204 en écriture). */
+export function colonne0024Absente(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  return /archivee_le|annee_scolaire/i.test(String(e.message ?? '')) && (e.code === '42703' || e.code === 'PGRST204' || /does not exist|schema cache|could not find/i.test(String(e.message ?? '')))
+}
 const COLONNES_SEANCE = 'id, classe_id, date_seance, heure_debut, heure_fin, numero_heure, niveau, chapitre, parties, generateurs, devoir, remarque, cree_le, modifie_le'
 /** Avec 0003 : la dernière heure d'une heure double en plus. */
 const COLONNES_SEANCE_HORAIRE: string = `${COLONNES_SEANCE}, numero_heure_fin`
@@ -98,12 +113,34 @@ const COLONNES_CASE = 'id, ecole_id, jour, heure, classe_id, semaine, cree_le'
 
 /* ------------------------------------------------------------------------------- classes */
 
-export async function listerClasses(c: SupabaseClient): Promise<Classe[]> {
-  return (verifier(await c.from('classes').select(COLONNES_CLASSE).order('nom', { ascending: true })) ?? []) as Classe[]
+/** TOUTES les classes (archivées comprises) ; `archivage` : 0024 appliquée (sinon relues sans ses colonnes). */
+export async function lireClasses(c: SupabaseClient): Promise<{ classes: Classe[]; archivage: boolean }> {
+  const avec = await c.from('classes').select(COLONNES_CLASSE_0024).order('nom', { ascending: true })
+  if (avec.error && colonne0024Absente(avec.error)) {
+    return { classes: (verifier(await c.from('classes').select(COLONNES_CLASSE).order('nom', { ascending: true })) ?? []) as Classe[], archivage: false }
+  }
+  return { classes: ((verifier(avec) ?? []) as unknown as Classe[]).map((k) => ({ ...k, archivee_le: k.archivee_le ?? null, annee_scolaire: k.annee_scolaire ?? null })), archivage: true }
 }
 
-export async function ajouterClasse(c: SupabaseClient, saisie: { nom: string; ecole_id: string; niveau: string | null }): Promise<Classe> {
-  return verifier(await c.from('classes').insert({ nom: saisie.nom.trim(), ecole_id: saisie.ecole_id, niveau: saisie.niveau || null }).select(COLONNES_CLASSE).single()) as Classe
+/** Classes du QUOTIDIEN (non archivées, 0024) — sans 0024, toutes. */
+export async function listerClasses(c: SupabaseClient): Promise<Classe[]> {
+  return classesActives((await lireClasses(c)).classes)
+}
+
+/** Archive une classe (0024) : elle quitte le quotidien, son année est gardée. La base coupe aussi le code de sa page
+ * des élèves et retire ses cases de l'horaire (déclencheur) ; le site le fait aussi de son côté. */
+export async function archiverClasse(c: SupabaseClient, id: string, anneeScolaire: string): Promise<void> {
+  verifier(await c.from('classes').update({ archivee_le: new Date().toISOString(), annee_scolaire: anneeScolaire }).eq('id', id))
+}
+
+/** « Remettre dans mes classes » (0024). Une classe active du même nom dans la même école : 23505 (message traduit). */
+export async function desarchiverClasse(c: SupabaseClient, id: string): Promise<void> {
+  verifier(await c.from('classes').update({ archivee_le: null }).eq('id', id))
+}
+
+export async function ajouterClasse(c: SupabaseClient, saisie: { nom: string; ecole_id: string; niveau: string | null; annee_scolaire?: string | null }): Promise<Classe> {
+  const ligne = { nom: saisie.nom.trim(), ecole_id: saisie.ecole_id, niveau: saisie.niveau || null, ...(saisie.annee_scolaire ? { annee_scolaire: saisie.annee_scolaire } : {}) }
+  return verifier(await c.from('classes').insert(ligne).select(saisie.annee_scolaire ? COLONNES_CLASSE_0024 : COLONNES_CLASSE).single()) as Classe
 }
 
 export async function modifierClasse(c: SupabaseClient, id: string, saisie: { nom: string; ecole_id: string; niveau: string | null }): Promise<void> {
@@ -342,6 +379,23 @@ export async function enregistrerGrille(c: SupabaseClient, ecoleId: string, g: S
 export async function supprimerGrille(c: SupabaseClient, ecoleId: string): Promise<void> {
   verifier(await c.from('horaire_cases').delete().eq('ecole_id', ecoleId))
   verifier(await c.from('horaires_ecoles').delete().eq('ecole_id', ecoleId))
+}
+
+/** Retire les cases de l'horaire d'une classe (archivage). Sans 0003 : rien. */
+export async function retirerCasesClasse(c: SupabaseClient, classeId: string): Promise<void> {
+  const r = await c.from('horaire_cases').delete().eq('classe_id', classeId)
+  if (r.error && !new ErreurCarnet(r.error).tableAbsente) throw new ErreurCarnet(r.error)
+}
+
+/** Vide l'horaire de la SEMAINE du professeur (toutes ses cases) ; les grilles des écoles (début, durée des heures,
+ * pauses, heure zéro) sont gardées. Sans 0003 : rien. Filtre sur le propriétaire : l'API refuse un DELETE sans filtre. */
+export async function viderHoraireSemaine(c: SupabaseClient, proprietaire: string): Promise<number> {
+  const r = await c.from('horaire_cases').delete().eq('proprietaire', proprietaire).select('id')
+  if (r.error) {
+    if (new ErreurCarnet(r.error).tableAbsente) return 0
+    throw new ErreurCarnet(r.error)
+  }
+  return ((r.data ?? []) as unknown[]).length
 }
 
 /** Remplit (classe) ou vide (`null`) une case de l'horaire. */

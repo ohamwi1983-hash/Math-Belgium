@@ -42,6 +42,10 @@ export interface Classe {
   nom: string
   niveau: string | null
   cree_le: string
+  /** Classe archivée (« Années précédentes », 0024) : lecture seule ; absente ou NULL = classe de tous les jours. */
+  archivee_le?: string | null
+  /** Année scolaire de la classe (« 2026-2027 », 0024), posée à l'archivage. */
+  annee_scolaire?: string | null
 }
 
 export interface Seance {

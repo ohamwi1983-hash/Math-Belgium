@@ -2089,6 +2089,81 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "na-annees": {
+  "fichier": "na-annees.webp",
+  "largeur": 1280,
+  "hauteur": 900,
+  "reperes": {
+   "annees": {
+    "x": 22.8,
+    "y": 58.1,
+    "l": 75.3,
+    "h": 23.2
+   },
+   "lien": {
+    "x": 38.9,
+    "y": 84,
+    "l": 21.5,
+    "h": 4.9
+   }
+  }
+ },
+ "na-assistant": {
+  "fichier": "na-assistant.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "na-etape-1": {
+  "fichier": "na-etape-1.webp",
+  "largeur": 1280,
+  "hauteur": 1180,
+  "reperes": {
+   "cases": {
+    "x": 24.6,
+    "y": 38.9,
+    "l": 71.7,
+    "h": 26.2
+   },
+   "suivant": {
+    "x": 88.3,
+    "y": 71.8,
+    "l": 8,
+    "h": 4.1
+   },
+   "etapes": {
+    "x": 22.8,
+    "y": 19.8,
+    "l": 75.3,
+    "h": 2.5
+   }
+  }
+ },
+ "na-etape-2": {
+  "fichier": "na-etape-2.webp",
+  "largeur": 1280,
+  "hauteur": 1000,
+  "reperes": {
+   "ajouter": {
+    "x": 24.6,
+    "y": 80,
+    "l": 20,
+    "h": 4.8
+   },
+   "annotations": {
+    "x": 25.8,
+    "y": 62,
+    "l": 69.4,
+    "h": 4.4
+   },
+   "nom": {
+    "x": 25.8,
+    "y": 52.8,
+    "l": 25.8,
+    "h": 5
+   }
+  }
+ },
  "noter": {
   "fichier": "noter.webp",
   "largeur": 1280,

@@ -32,6 +32,8 @@ paths:
   - "src/components/eleve/BlocEvaluation.tsx"
   - "src/components/eleve/blocEvaluation.css"
   - "scripts/verif-espace/**"
+  - "src/lib/nouvelleAnnee*"
+  - "scripts/verif-nouvelle-annee/**"
   - "supabase/**"
   - ".env*"
 ---
@@ -84,6 +86,9 @@ site (0022) » juste après « Mon ordre des chapitres (0011) »).
 le 12/12/2026 ; projection, page
 du chapitre pour lui et pour l'élève qui a le code de sa classe, outils du carnet) : `0023_ordre_points.sql` (section « Mon ordre
 des points (0023) » juste après « Votre ordre + vos numéros sur le site (0022) »).
+« Passer à la nouvelle année scolaire » (classes archivées, consultables en lecture seule dans « Années précédentes » ; nouvelles
+classes qui reprennent les annotations de projection d'une ancienne classe du même niveau ; horaire de la semaine remis à zéro) :
+`0024_nouvelle_annee.sql` (section « Nouvelle année scolaire (0024) » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -244,7 +249,7 @@ attendu « Success. No rows returned ») :
 
 | Table | Colonnes | Contraintes |
 | --- | --- | --- |
-| `classes` | `proprietaire` (défaut `auth.uid()`), `ecole_id`, `nom` (1–40), `niveau` (levelSlug facultatif), dates | unique `(proprietaire, ecole_id, lower(btrim(nom)))` ; FK COMPOSÉE `(ecole_id, proprietaire) → ecoles (id, proprietaire)` on delete cascade |
+| `classes` | `proprietaire` (défaut `auth.uid()`), `ecole_id`, `nom` (1–40), `niveau` (levelSlug facultatif), dates ; + `archivee_le`, `annee_scolaire` (0024) | unique `(proprietaire, ecole_id, lower(btrim(nom)))` — PARTIEL `where archivee_le is null` depuis 0024 (même nom d'index) ; FK COMPOSÉE `(ecole_id, proprietaire) → ecoles (id, proprietaire)` on delete cascade |
 | `seances` | `proprietaire`, `classe_id`, `date_seance` (défaut aujourd'hui), `heure_debut` / `heure_fin` (time, nullables), `numero_heure` (1–15, nullable), `niveau` + `chapitre` (slugs), `parties` jsonb, `generateurs` jsonb, `devoir` / `remarque` (≤ 2 000), dates | fin > début, pas de fin sans début ; jsonb = tableau de textes (`tableau_de_textes` : parties ≤ 300 × 200 car., générateurs ≤ 100 × 40) ; FK COMPOSÉE `(classe_id, proprietaire) → classes (id, proprietaire)` on delete cascade |
 | `carnet_reglages` | `proprietaire` (clé), `format_horaire` (`plage` / `numero`), `duree_heure` (20–240 min) | une ligne par professeur |
 
@@ -3285,3 +3290,135 @@ Maquettes `04-aide-prof-bulle-ordi`, `06-visite-prof-bulle`, `07-carte-nouveaute
   = id) ; « Masquer » → note « Nouveautés masquées. Vous les retrouvez dans le guide. » (focus). Une nouvelle version = un
   nouvel `id` : la carte revient d'elle-même. Première version (12/12/2026) : traceur réduit comme une fenêtre, aire exacte
   et cadres déplaçables, parcours élève plus clair, nouveau guide.
+
+## Nouvelle année scolaire (0024) — 13/12/2026 : `supabase/migrations/0024_nouvelle_annee.sql`
+
+Proposition acceptée par le professeur (13/12/2026) : archiver les classes de l'année finie (elles disparaissent du quotidien
+mais restent consultables en lecture seule, avec leur matière vue, leurs évaluations et leurs annotations) ; créer les classes
+de la nouvelle année (annotations de projection reprises d'une ancienne classe, ordre des chapitres et des points, nouveau
+code de page de classe, l'ancien coupé) ; vider l'horaire de la semaine et rappeler les dates de remise. **Correction du
+professeur le même jour** (« un professeur garde rarement les mêmes classes, encore moins le même horaire ») : TOUTES les
+classes non archivées de l'année finie cochées d'office ; liste des nouvelles classes VIDE au départ, pas de « Reprendre les
+noms de l'an passé » (le nom peut quand même être celui d'une classe archivée) ; annotations appariées par NIVEAU — proposée
+d'office : l'ancienne classe du même niveau qui en a le plus, sinon « Aucune » ; horaire de la semaine REMIS À ZÉRO d'office
+(pas de case), grilles des écoles gardées ; carte saisonnière dès qu'il reste des classes non archivées d'une année
+précédente. Vouvoiement ; AUCUNE donnée d'élève.
+
+**Schéma 0024** (idempotent, à coller APRÈS 0023 ; ne suppose que 0002 — 0003 et 0010 pris en compte s'ils existent ;
+« Success. No rows returned ») :
+
+| Objet | Contenu |
+| --- | --- |
+| `classes.archivee_le` (timestamptz, NULL) | NULL = classe du quotidien ; sinon « Années précédentes » (lecture seule) |
+| `classes.annee_scolaire` (text, NULL) | « 2026-2027 » (contrainte `classes_annee_scolaire_valide` : `AAAA-AAAA`, années consécutives, 2000–2099) ; posée par le site à l'archivage (année de la DERNIÈRE séance de la classe), à défaut par la base d'après la date de l'archivage (août et après : l'année qui commence) ; posée aussi à la création par l'assistant (année des nouvelles classes) |
+| `classes_nom_unique` | devient PARTIEL `where archivee_le is null`, MÊME nom (remplacé seulement s'il n'a pas encore de `WHERE` : relancer 0002 ensuite, `create unique index if not exists`, ne remet pas l'index complet) — on recrée « 4Gb » alors que l'ancienne est archivée ; deux classes ACTIVES du même nom dans la même école : toujours 23505 (aussi pour « Remettre dans mes classes ») |
+| `classes_avant_archivage` (BEFORE UPDATE OF `archivee_le`, INVOKER) | année posée si absente |
+| `classes_apres_archivage` (AFTER UPDATE OF `archivee_le`, SECURITY DEFINER, `search_path = ''`) | à l'archivage : code de la page des élèves COUPÉ (`code`, `code_cree_le` → NULL ; contenu gardé) et cases de l'horaire de la classe retirées — seulement pour `new.id` ET `new.proprietaire` (la mise à jour de `classes` est déjà passée par le RLS) ; tables cherchées par `to_regclass` (sans 0003 / 0010 : rien). DEFINER car le professeur n'a pas le droit d'écrire `pages_classe.code` (droits de colonne de 0010) |
+| `refuser_classe_archivee` (INVOKER) + `classe_est_archivee(uuid)` | lecture seule EN BASE : nouvelle séance ou séance déplacée vers une classe archivée (`seances_classe_archivee`, BEFORE INSERT OR UPDATE OF `classe_id`), case d'horaire (`horaire_cases_classe_archivee`), nouveau code de page (`pages_classe_code_archivee`, BEFORE INSERT OR UPDATE OF `code`, si `code` non NULL) → 23514 « Cette classe est archivée : remettez-la dans vos classes… ». Les séances déjà notées ne sont pas gardées par un déclencheur sur leurs autres colonnes (le `ON DELETE SET NULL` de 0007 doit pouvoir s'appliquer) : le site les montre en lecture seule |
+
+RLS / droits : inchangés — les politiques de 0002 (le sien, compte actif ; `anon` rien ; l'administrateur ne voit rien)
+couvrent les nouvelles colonnes (droits donnés à la TABLE). Fonctions : `revoke … from public, anon`, `classe_est_archivee`
+exécutable par `authenticated`, `classes_apres_archivage` par personne (déclencheur seulement). `supprimer_mon_compte()`
+inchangé (cascade, classes archivées comprises).
+
+**Reprise des annotations : PAR LE SITE** (choix le plus simple et sûr : aucune fonction SQL de plus, droits et RLS du
+professeur de 0020) — `nouvelleAnneeDonnees.ts::reprendreAnnotations` lit les chapitres de `projection_annotations` de
+l'ancienne classe (`classe_cle`), puis chaque ligne (une à la fois, jusqu'à 2 Mo), et l'INSÈRE pour la nouvelle classe
+(`chapitre`, `classe_id`, `format`, `donnees`, `taille` : seules colonnes permises) ; une ligne déjà présente pour la nouvelle
+classe → 23505, passée, JAMAIS écrasée. Les cours projetés PUBLIÉS (`projection_publications`) ne sont pas copiés. Copie
+LOCALE : `annotations.ts::copierAnnotationsLocales` copie dans ce navigateur (IndexedDB, repli `localStorage`, clé
+`…@<id>`) les chapitres que le compte n'avait pas (0020 absente, jamais envoyés), sans écraser ; ceux du compte sont relus
+par la projection au premier lancement (`synchroCompte.ts::reconcilier` : navigateur vide → version du compte ; local et
+compte identiques → rien, jamais de conflit).
+
+**Ordre des chapitres et des points** : rien à copier — 0011 / 0022 / 0023 sont dans `carnet_reglages` (par professeur et
+par NIVEAU), pas par classe : les nouvelles classes le suivent d'office (l'étape 3 de l'assistant le dit).
+**Horaire** : `horaire_cases` (classe par case : vidé) ≠ `horaires_ecoles` (début, durée, pauses, mercredi, heure zéro :
+dépend de l'école, GARDÉ) — `carnetDonnees.ts::viderHoraireSemaine` filtre sur le propriétaire (l'API refuse un DELETE
+sans filtre).
+
+**Sans 0024** : `carnetDonnees.ts::lireClasses` lit avec les colonnes et, sur 42703 / PGRST204 les mentionnant
+(`colonne0024Absente`), relit sans → `archivage: false` ; tout marche comme avant, `/carnet/nouvelle-annee` dit « Pour
+utiliser cette fonction, collez d'abord 0024_nouvelle_annee.sql dans Supabase » et ne fait rien ; « Passer à la nouvelle
+année scolaire… » en bas de Mes classes ajoute « (demande la migration 0024) » ; aucune écriture sur `classes`.
+
+**Un seul filtre** : `lib/nouvelleAnnee.ts::classesActives` — `carnetDonnees.ts::listerClasses` ne renvoie que les classes
+ACTIVES (donc projection « pour quelle classe » — `AnnotationsClasse`, lanceur —, fin de projection `matiereDonnees.ts`,
+participation, tableau de bord `chargerDonneesEspace` : compteur, Aujourd'hui, À venir, carte Premiers pas) ;
+`CarnetPage::charger` lit TOUT (`lireClasses`) puis garde `donnees.classes` = actives (tout le carnet : vue d'ensemble,
+Aujourd'hui, Ma semaine, horaire — cases des classes archivées retirées de l'affichage —, Noter la séance, Annoncer,
+événements, agenda, page des élèves publiée, pastilles du menu) et `donnees.toutesClasses` (« Années précédentes », page
+d'une classe archivée, assistant) ; panneau des évaluations : `documentConceptionDonnees.ts::listerClassesConception` filtre
+aussi (même détection, recopiée pour ne pas tirer le carnet dans le panneau). Historique voulu : séances, événements et
+annotations des classes archivées restent lus.
+
+**Où et quand** :
+- Entrées : fieldset « Nouvelle année scolaire » en tête de `/carnet/reglages` (`#nouvelle-annee`) et ligne « Nouvelle année
+  scolaire ? Passer à la nouvelle année scolaire… » en bas de la vue d'ensemble (`ClasseArchivee.tsx::AnneesPrecedentes`).
+  Pas d'entrée de plus dans le menu (sans encombrer).
+- Carte saisonnière (`components/compte/CarteRentree.tsx` + `nouvelle-annee-carte.css`, tableau de bord après
+  « Nouveautés ») : du 1er juillet au 30 septembre (`enPeriodeDeRentree`), s'il reste des classes actives créées / utilisées
+  pendant une année scolaire précédente (`carteRentreeVisible` / `classesAArchiver`), « Nouvelle année scolaire : préparer vos
+  classes », « Passer à la nouvelle année scolaire › », « Plus tard » (clé `espace:nouvelle-annee-plus-tard` = année de la
+  rentrée, try/catch : revient l'année suivante).
+- Année « nouvelle » (`anneeNouvelle`) : dès le 1er juillet, l'année qui commence ; avant, celle en cours. Année d'une classe
+  (`anneeDeLaClasse`) : `annee_scolaire` posée, sinon celle de sa dernière séance (`calendrierFwb.ts::anneeScolaireDe`), sinon
+  celle de sa création.
+- Assistant `/carnet/nouvelle-annee` (`components/carnet/NouvelleAnnee.tsx` + `nouvelle-annee.css`, classes `na-*` ; route
+  de `CarnetPage`, garde `PageReservee`, `noindex`, jamais pré-rendue ; en-tête propre `TeteSousPage`) : étapes numérotées
+  (pastilles, titre de l'étape en cours seul sur téléphone), focus sur le titre de l'étape à chaque changement —
+  1. **Classes à archiver** : toutes les classes actives, celles de l'année finie cochées d'office (« année 2026-2027 » /
+     « année en cours (…) »), résumé (niveau, école si plusieurs, n séances, dernier cours) ; « Rien n'est effacé : vous pourrez
+     toujours les consulter dans « Années précédentes ». » ;
+  2. **Nouvelles classes** : liste VIDE, « + Ajouter une nouvelle classe » (focus sur le nom), nom (champ libre, jamais
+     filtré), niveau, école (si plusieurs), « Reprendre les annotations de projection de » (`anciennesPourAnnotations` : groupe
+     « Même niveau (4e) » d'abord, la plus annotée en tête — « 4Gb — 2 chapitres annotés » —, puis « Autres niveaux » ;
+     anciennes = celles qu'on archive + déjà archivées ; proposée d'office `annotationsProposees` tant que le professeur n'a pas
+     choisi ; phrase de l'intérêt « explications de l'an passé pour ce niveau »), « Retirer » ; erreurs `erreursNouvellesClasses`
+     (nom d'une classe qui RESTE active, doublon entre lignes, trop long, école) montrées au « Suivant » ; comptage des
+     annotations `annotationsParClasse` (compte + clés de ce navigateur, `compterAnnotations`) ;
+  3. **Ordre des chapitres** : « Rien à copier » + lien `/profil#ordre-chapitres` + codes de page de classe ;
+  4. **Horaire et périodes** : « Votre horaire de la semaine repart vide : vous le referez avec vos nouvelles classes » (lien
+     Mon horaire), grilles gardées, « Fixez les dates de remise de la nouvelle année » (→ `/carnet/reglages`) ;
+  5. **Récapitulatif** puis « Passer à la nouvelle année » → `nouvelleAnneeDonnees.ts::passerNouvelleAnnee` : archiver (RPC
+     `couper_code_classe` si le code est actif — la base le fait aussi —, `archiverClasse`, `retirerCasesClasse`), vider
+     l'horaire de la semaine, créer (`ajouterClasse` avec `annee_scolaire`) et reprendre les annotations ; s'arrête à la
+     première erreur en disant ce qui est fait ; résultat « Bienvenue en 2027-2028 » : classes archivées et pages coupées,
+     horaire remis à zéro, liens vers les nouvelles classes (« annotations de la 4Gb reprises (3 chapitres) »), « Années
+     précédentes », rappel des dates de remise et de l'horaire.
+- « Années précédentes » (`<details id="annees-precedentes">`, replié, ouvert d'office par le lien `/carnet#annees-precedentes`)
+  en bas de la vue d'ensemble, groupé par année (`anneesPrecedentes`, la plus récente d'abord).
+- Classe archivée (`/carnet/classe/:id`, `RouteClasse` prop `archivee` → `ClasseArchivee.tsx::PageClasseArchivee`) : fil
+  « Mes classes › Années précédentes › 4Gb », bandeau « Classe archivée — 2026-2027 » (lecture seule, page des élèves coupée),
+  menu « Plus » = « Remettre dans mes classes » (confirmation dans la page ; avertit si une classe active porte le même nom —
+  le serveur refuse alors, 23505, message de `ErreurCarnet`) ; Matière vue (`ProgressionClasse` + fil des séances), Évaluations
+  et devoirs (interros de l'agenda, interros faites, devoirs), Annotations de projection (chapitres gardés, `chapitresAnnotes`).
+  Aucun bouton d'ajout ni de modification. `/carnet/classe/:id/eleves` d'une classe archivée : message + lien vers la lecture
+  seule. Code coupé : l'élève voit « Ce code ne marche plus » / « ne correspond à aucune classe » (comportement de 0010) ; une
+  nouvelle classe reçoit son propre code quand le professeur la publie.
+- Aide « ? » (`aidesProfesseur.ts`) et guide : possibilité « Passer à la nouvelle année scolaire » (domaine « Mes classes »,
+  `nouveau`, carte en images `na-assistant`), fiche `/guide/professeur/nouvelle-annee` (5 étapes, captures `na-etape-1`,
+  `na-etape-2`, `na-annees` — `scripts/guide/scenes/na-nouvelle-annee.mjs`, juillet 2027).
+
+**Vérifications** :
+- SQL (Postgres 16 local, faux schémas `auth` / `storage`, 0001 → 0023 + données, 0024 ×3, 0002 / 0003 / 0010 relancés après,
+  0024 encore — classes identiques, index toujours partiel ; dossier de travail `nouvelle-annee/sql/` : `lancer.sh`,
+  `donnees.sql`, `essais.sql`) : 33 vérifications — doublon actif 23505, années invalides 23514, archivage (année, séances et
+  annotations gardées, code coupé / contenu gardé, cases de la classe retirées, autres cases et grille gardées, ancien code
+  « inconnu » pour l'élève, année posée par la base en juillet), nouvelle « 4Gb », annotations reprises par insertion et ligne
+  existante jamais écrasée (23505), séance / séance déplacée / case / nouveau code sur une classe archivée 23514, horaire
+  vidé grille gardée, « Remettre » refusé (même nom) puis accepté (5A, séance et nouveau code ensuite), RLS croisé, `anon`
+  42501, suppression du compte.
+- Logique pure : `scripts/verif-nouvelle-annee/nouvelle-annee.test.ts` (esbuild + node, commande en tête) — 43.
+- Playwright : `scripts/verif-nouvelle-annee/verif-nouvelle-annee.mjs <build de test> [captures]` (faux client étendu :
+  colonnes, nom unique partiel, déclencheurs, refus, option `sans0024` ; données de `donnees.mjs` + une 4Gb annotée ; heure
+  figée lundi 5/7/2027) — 1 280 et 390 px, clair et sombre : 351 vérifications (carte et « Plus tard », entrée des
+  Réglages, cinq étapes, base, IndexedDB, ancien code côté élève, Mes classes et « Années précédentes », lecture seule,
+  « Remettre » refusé puis accepté, sélecteurs — annoncer, horaire, compteur, projection —, annotations dans le lanceur de la
+  nouvelle 4Gb, décembre : pas de carte ni de case cochée, sans 0024 ; cibles ≥ 44 px, `scrollWidth` = largeur, 0 erreur
+  console). Captures relues : `scratchpad/nouvelle-annee/captures/`.
+
+**Mise en service** : SQL Editor → New query → coller TOUT `0024_nouvelle_annee.sql` → Run → « Success. No rows returned » ;
+recharger `/carnet/reglages` → « Passer à la nouvelle année scolaire… ». À vérifier contre le vrai projet : archivage (code
+coupé par le déclencheur DEFINER, cases retirées), recréer une classe du même nom, reprise des annotations (lignes insérées,
+relues par la projection sur un autre navigateur), « Remettre dans mes classes ».

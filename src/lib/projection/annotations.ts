@@ -431,3 +431,45 @@ export async function garderMiseDeCote(cle: string, v: VersionMiseDeCote | null)
     // rien
   }
 }
+
+// ---------- nouvelle année scolaire (0024) : reprise des annotations d'une ancienne classe ----------
+
+/** Clés de conservation présentes dans ce navigateur (IndexedDB et repli `localStorage`), versions mises de côté exclues. */
+export async function clesAnnotationsLocales(): Promise<string[]> {
+  const cles = new Set<string>()
+  try {
+    const l = await requete<IDBValidKey[]>((s) => s.getAllKeys(), 'readonly')
+    for (const k of l ?? []) if (typeof k === 'string' && !k.startsWith('autre:')) cles.add(k)
+  } catch {
+    // IndexedDB indisponible : repli ci-dessous
+  }
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i)
+      if (k?.startsWith('projection-annotations:')) cles.add(k.slice('projection-annotations:'.length))
+    }
+  } catch {
+    // rien
+  }
+  return [...cles]
+}
+
+/**
+ * Copie, dans CE navigateur, les annotations de l'ancienne classe (`…@<ancienne>`) vers la nouvelle (`…@<nouvelle>`),
+ * chapitre par chapitre, SANS jamais écraser ce que la nouvelle classe a déjà ; `sauf` = chapitres déjà repris depuis le
+ * compte (la projection les relira du compte au premier lancement). Renvoie le nombre de chapitres copiés.
+ */
+export async function copierAnnotationsLocales(ancienne: string, nouvelle: string, sauf: ReadonlySet<string> = new Set()): Promise<number> {
+  let n = 0
+  for (const cle of await clesAnnotationsLocales()) {
+    const r = /^(.+)@([0-9a-f-]{36})$/i.exec(cle)
+    if (!r || r[2] !== ancienne || sauf.has(r[1])) continue
+    const d = await lireAnnotationsCle(cle)
+    if (!d || !aDesAnnotations(d)) continue
+    const cible = `${r[1]}@${nouvelle}`
+    if (await lireAnnotationsCle(cible)) continue
+    await enregistrerAnnotationsCle(cible, { ...d, maj: Date.now() })
+    n++
+  }
+  return n
+}

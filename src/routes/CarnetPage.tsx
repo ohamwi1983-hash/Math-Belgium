@@ -17,6 +17,9 @@ import { MessageHoraireInactif, MonHoraire } from '../components/carnet/MonHorai
 import { PageClasse } from '../components/carnet/PageClasse'
 import { PageClasseEleves } from '../components/carnet/PageClasseEleves'
 import { VueEnsembleClasses } from '../components/carnet/VueEnsembleClasses'
+import { NouvelleAnnee } from '../components/carnet/NouvelleAnnee'
+import { AnneesPrecedentes, PageClasseArchivee } from '../components/carnet/ClasseArchivee'
+import { classesActives } from '../lib/nouvelleAnnee'
 import { AnnoncerEvaluation, type EtatPageEleves, type ModificationAnnonce, type TextesAnnonce } from '../components/carnet/AnnoncerEvaluation'
 import { FicheDevoir, FicheEvaluation } from '../components/carnet/FicheEvaluation'
 import { PanneauLateral } from '../components/carnet/PanneauLateral'
@@ -51,7 +54,8 @@ import {
   enregistrerReglages,
   ErreurCarnet,
   lireReglages,
-  listerClasses,
+  lireClasses,
+  desarchiverClasse,
   modifierClasse,
   modifierSeance,
   supprimerClasse,
@@ -105,7 +109,12 @@ function TeteDeRepli() {
 }
 
 interface Donnees {
+  /** Classes du QUOTIDIEN (non archivées) : tout le carnet ne voit qu'elles. */
   classes: Classe[]
+  /** Toutes les classes, archivées comprises (« Années précédentes », page d'une classe archivée, assistant). */
+  toutesClasses: Classe[]
+  /** 0024 appliquée (classes archivables). */
+  archivage: boolean
   seances: Seance[]
   reglages: ReglagesCarnet
   reglagesExiste: boolean
@@ -185,7 +194,11 @@ function Carnet() {
     try {
       // L'horaire (0003) d'abord : il dit si `seances.numero_heure_fin` existe.
       // L'agenda (0006) est facultatif : sans lui (ou en cas de panne de lecture), le carnet reste utilisable.
-      const [classes, r, horaire, agenda] = await Promise.all([listerClasses(client), lireReglages(client), chargerHoraire(client), chargerAgenda(client).catch(() => AGENDA_INACTIF)])
+      const [lues, r, horaireLu, agenda] = await Promise.all([lireClasses(client), lireReglages(client), chargerHoraire(client), chargerAgenda(client).catch(() => AGENDA_INACTIF)])
+      // Classes archivées (0024) : hors du quotidien — ni sélecteurs, ni horaire, ni Aujourd'hui, ni page des élèves.
+      const classes = classesActives(lues.classes)
+      const actives = new Set(classes.map((k) => k.id))
+      const horaire = horaireLu.actif ? { ...horaireLu, cases: horaireLu.cases.filter((k) => actives.has(k.classe_id)) } : horaireLu
       // Devoirs / évaluations / texte (0007) : facultatifs, détectés à la lecture des séances.
       // Pages de classe des élèves (0010) : facultatives, une panne ne bloque jamais le carnet.
       // « Pas encore compris » (0014, facultative) : signalements des 14 derniers jours ; absente ou en panne → rien.
@@ -205,6 +218,8 @@ function Carnet() {
       const seancesCompletes = comps.actif ? seances.map((x) => (comps.parSeance.has(x.id) ? { ...x, evaluation_competences: comps.parSeance.get(x.id) } : x)) : seances
       setDonnees({
         classes,
+        toutesClasses: lues.classes,
+        archivage: lues.archivage,
         seances: seancesCompletes,
         competences: comps.actif,
         reglages: r.reglages,
@@ -412,7 +427,7 @@ function Carnet() {
     const reperes = texteReperes(dateIso(maintenant))
     const surReglages = chemin === '/carnet/reglages'
     // « Annoncer une évaluation » / « Donner un devoir » porte son propre en-tête (titre et trois étapes).
-    const surAnnonce = chemin === '/carnet/annoncer'
+    const surAnnonce = chemin === '/carnet/annoncer' || chemin === '/carnet/nouvelle-annee'
     // La page d'UNE classe porte son propre en-tête court (fil d'Ariane « Mes classes › 4Gb », 01/12/2026).
     const surClasse = /^\/carnet\/classe\/[^/]+\/?$/.test(chemin)
     const phraseClasses = 'Ce que vous voyez avec chaque classe, quand, et ce qui l’attend.'
@@ -877,6 +892,18 @@ function Carnet() {
       <h2 id="carnet-reglages" className="carnet-titre-vue">
         Bulletin, texte de l'agenda scolaire et horaire des séances
       </h2>
+      <fieldset className="carnet-fieldset" id="nouvelle-annee">
+        <legend>Nouvelle année scolaire</legend>
+        <p className="compte-aide">
+          Archivez les classes de l’an passé (rien n’est effacé : elles restent consultables dans « Années précédentes »), créez vos nouvelles classes en reprenant au besoin vos annotations de
+          projection, et repartez d’un horaire de la semaine vide.
+        </p>
+        <p>
+          <Link className="ep-bouton" to="/carnet/nouvelle-annee">
+            Passer à la nouvelle année scolaire…
+          </Link>
+        </p>
+      </fieldset>
       {reglagesAgenda}
       <ReglagesTexteAgenda
         actif={donnees.texte.actif}
@@ -979,7 +1006,7 @@ function Carnet() {
           <Routes>
             <Route
               index
-              element={avecClasses(
+              element={<>{avecClasses(
                 <VueEnsembleClasses
                   classes={donnees.classes}
                   seances={donnees.seances}
@@ -994,7 +1021,24 @@ function Carnet() {
                     return page.recevoir_pas_compris || n > 0 ? n : null
                   }}
                 />,
-              )}
+              )}<AnneesPrecedentes classes={donnees.toutesClasses} seances={donnees.seances} archivage={donnees.archivage} /></>}
+            />
+            <Route
+              path="nouvelle-annee"
+              element={
+                <NouvelleAnnee
+                  client={client}
+                  uid={profil.id}
+                  classes={donnees.toutesClasses}
+                  seances={donnees.seances}
+                  ecoles={ecoles}
+                  pages={donnees.pages}
+                  archivage={donnees.archivage}
+                  aujourdhui={dateIso(maintenant)}
+                  horaireActif={horaire.actif}
+                  onFait={charger}
+                />
+              }
             />
             <Route
               path="aujourdhui"
@@ -1031,6 +1075,20 @@ function Carnet() {
               element={
                 <RouteClasse
                   classes={donnees.classes}
+                  archivees={donnees.toutesClasses}
+                  archivee={(classe) => (
+                    <PageClasseArchivee
+                      classe={classe}
+                      classes={donnees.toutesClasses}
+                      seances={donnees.seances}
+                      evenements={donnees.agenda.actif ? donnees.agenda.evenements : []}
+                      ecoles={ecoles}
+                      client={client}
+                      uid={profil.id}
+                      occupe={occupe}
+                      onRemettre={() => agir(() => desarchiverClasse(client, classe.id), `La ${classe.nom} est revenue dans vos classes. Sa page des élèves reste coupée : créez un nouveau code pour la republier.`)}
+                    />
+                  )}
                   rendu={(classe) => (
                     <PageClasse
                       classe={classe}
@@ -1059,6 +1117,7 @@ function Carnet() {
               element={
                 <RouteClasse
                   classes={donnees.classes}
+                  archivees={donnees.toutesClasses}
                   rendu={(classe) => {
                     const page = donnees.pages.actif ? donnees.pages.pages.find((p) => p.classe_id === classe.id) : undefined
                     const action = (faire: () => Promise<unknown>, succes: string) => {
@@ -1350,14 +1409,26 @@ function Carnet() {
   )
 }
 
-/** `/carnet/classe/:id` : la classe demandée (mémorisée comme classe active), ou un message. */
-function RouteClasse({ classes, rendu, onVue }: { classes: Classe[]; rendu: (c: Classe) => ReactNode; onVue: (id: string) => void }) {
+/** `/carnet/classe/:id` : la classe demandée (mémorisée comme classe active), ou un message. Classe ARCHIVÉE (0024) :
+ * `archivee` (page en lecture seule), sinon un message (page des élèves d'une classe archivée). */
+function RouteClasse({ classes, archivees = [], rendu, archivee, onVue }: { classes: Classe[]; archivees?: Classe[]; rendu: (c: Classe) => ReactNode; archivee?: (c: Classe) => ReactNode; onVue: (id: string) => void }) {
   const { id } = useParams()
   const classe = classes.find((c) => c.id === id)
   useEffect(() => {
     if (classe) onVue(classe.id)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la classe change
   }, [classe?.id])
+  const ancienne = classe ? undefined : archivees.find((c) => c.id === id && c.archivee_le)
+  if (ancienne) {
+    if (archivee) return <>{archivee(ancienne)}</>
+    return (
+      <div className="compte-encadre" role="status">
+        <p>
+          La {ancienne.nom} est archivée{ancienne.annee_scolaire ? ` (${ancienne.annee_scolaire})` : ''} : sa page des élèves est coupée. <Link to={`/carnet/classe/${ancienne.id}`}>Voir la classe en lecture seule</Link>
+        </p>
+      </div>
+    )
+  }
   if (!classe) {
     return (
       <div className="compte-encadre" role="status">
