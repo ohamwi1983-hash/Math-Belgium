@@ -106,20 +106,17 @@ export interface FigureConstruite {
  * de la diagonale de face (1 ; 1) — dans un cube, A, D et F sont alignés SUR LE DESSIN et le plan ADGF se voit par la
  * tranche. On choisit donc, pour chaque solide, la première fuyante de `FUYANTES` (30° d'abord) pour laquelle aucun point
  * nommé n'est à moins de 8 px d'une droite joignant deux autres points (sauf s'ils sont alignés dans l'espace) ni à
- * moins de 14 px d'un autre point. Les fonctions de la 4e sont gardées : on cisaille les points
+ * moins de 22 px d'un autre point. Les fonctions de la 4e sont gardées : on cisaille les points
  * (x + (a − c)·y ; y ; z + (b − c)·y), dont la projection à 45° est exactement la projection voulue. La géométrie vraie
  * reste celle de la scène.
  */
 const C45 = Math.cos(Math.PI / 4) * 0.5;
-const FUYANTES: [number, number][] = [
-  [30, 0.5],
-  [35, 0.5],
-  [25, 0.5],
-  [40, 0.5],
-  [33, 0.6],
-  [20, 0.55],
-  [38, 0.6],
-];
+/** 30° et 0,5 d'abord, puis une grille de 20° à 45° et de 0,35 à 0,6 (la plus proche de 30° ⁄ 0,5 en premier). */
+const FUYANTES: [number, number][] = (() => {
+  const g: [number, number][] = [];
+  for (let ang = 20; ang <= 45; ang += 5) for (let k = 0.35; k <= 0.601; k += 0.05) g.push([ang, Math.round(k * 100) / 100]);
+  return g.sort((u, v) => Math.abs(u[0] - 30) / 5 + Math.abs(u[1] - 0.5) / 0.05 - (Math.abs(v[0] - 30) / 5 + Math.abs(v[1] - 0.5) / 0.05));
+})();
 const cisaillerAvec = (a: number, b: number) => (p: V3): V3 => v3(p.x + (a - C45) * p.y, p.y, p.z + (b - C45) * p.y);
 
 /** Plus petite distance (en pixels approchés du dessin) d'un point nommé à une droite de deux autres, et entre deux points. */
@@ -155,8 +152,8 @@ export function cisaillement(s: Scene): (p: V3) => V3 {
     const a = kf * Math.cos((ang * Math.PI) / 180);
     const b = kf * Math.sin((ang * Math.PI) / 180);
     const e = ecartsDessin(s, a, b);
-    if (e.droite >= 8 && e.points >= 14) return cisaillerAvec(a, b);
-    const note = Math.min(e.droite / 8, e.points / 14);
+    if (e.droite >= 8 && e.points >= 22) return cisaillerAvec(a, b);
+    const note = Math.min(e.droite / 8, e.points / 22);
     if (!meilleur || note > meilleur.note) meilleur = { f: cisaillerAvec(a, b), note };
   }
   return meilleur!.f;
