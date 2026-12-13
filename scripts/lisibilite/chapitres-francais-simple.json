@@ -155,6 +155,11 @@
       "chapitre": "5e-6h/equations-inequations-trigonometriques",
       "themes": ["trigonometrie", "trigonometrie-radians", "trigonometrie-fonctions", "trigonometrie-equations"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/orthogonalite-espace",
+      "themes": ["espace", "orthogonalite"],
+      "exceptions": []
     }
   ]
 }

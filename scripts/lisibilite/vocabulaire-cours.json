@@ -888,5 +888,22 @@
     { "mot": "produit nul", "formes": ["produits nuls"] },
     { "mot": "changement de variable", "formes": ["changements de variable"] },
     { "mot": "arctan" }
+  ],
+  "orthogonalite": [
+    { "mot": "orthogonales", "formes": ["droites orthogonales", "orthogonale", "orthogonalité"] },
+    { "mot": "droite perpendiculaire à un plan", "formes": ["perpendiculaire à un plan", "perpendiculaire au plan"] },
+    { "mot": "pied de la perpendiculaire" },
+    { "mot": "plans perpendiculaires" },
+    { "mot": "perpendiculaire commune", "formes": ["perpendiculaires communes"] },
+    { "mot": "distance d'un point à un plan" },
+    { "mot": "distance d'un point à une droite" },
+    { "mot": "distance entre deux droites gauches" },
+    { "mot": "plan médiateur", "formes": ["plans médiateurs"] },
+    { "mot": "lieu" },
+    { "mot": "condition nécessaire" },
+    { "mot": "condition suffisante" },
+    { "mot": "critère", "formes": ["critères"] },
+    { "mot": "hypothèse", "formes": ["hypothèses"] },
+    { "mot": "thèse" }
   ]
 }

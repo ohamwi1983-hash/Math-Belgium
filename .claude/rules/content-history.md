@@ -8563,3 +8563,95 @@ pré-rendues). Aperçu construit, iPhone 13 et 1280 px, clair et sombre, carte +
 d'exercices, tiroirs ouverts (48 vues) : 0 « $ », 0 « [[ », 0 erreur KaTeX, 0 formule débordante, 0 défilement horizontal,
 0 erreur console. Ateliers : les deux nouveaux sans défaut ; les ateliers 4h repris gardent leurs cibles < 44 px et le
 chevauchement « t (min) » de `seuil-grande-roue` (antérieurs, non modifiés ici).
+
+## 5e (6h) — Orthogonalité dans l'espace (chantier COURS, 13/12/2026)
+
+Décisions du professeur (13/12/2026, brief `scratchpad/orthogonalite/brief-commun.md`) : **slug `orthogonalite-espace`**
+(libre sur tout le site), titre « Orthogonalité dans l'espace », « petit chapitre » placé EN DERNIER dans `LEVELS` (5e-6h,
+`chapterNumber` 8, après « Équations et inéquations trigonométriques ») ; **7 points, un par synthèse** du manuel (chapitre
+« Orthogonalité dans l'espace », p. 310–327), en 3 parties ; démonstrations complètes, en douceur, repliables
+(`exempleLibre` « Démonstration — … », hypothèses ⁄ thèse ⁄ étapes) ; générateurs **56gen126–56gen130** construits en
+parallèle par le chantier GÉNÉRATEURS (cartes posées ici) ; **cinq ateliers** (décision du professeur en cours de chantier).
+Sommets renommés **ABCDEFGH comme en 4e** (E au-dessus de A, F de B…) à la place des A′B′C′D′ du manuel. Fichiers :
+`5e-6h/orthogonalite-espace.ts` (en-tête, intro « verticales et horizontales » — fil à plomb, sans photo —, synthèse,
+formulaire, checklist, quiz 56gen130 en `recap.entrainement`) + `orthogonalite-espace/partie-{droites,plans,distances}.ts`
++ `orthogonalite-espace/figures.ts`, lexique `lexiques/5e-6h/orthogonalite-espace.ts` (31 mots).
+- **Moteur de figures `figures.ts`** (aucun composant ni kind nouveau) : la scène est décrite en coordonnées de l'espace
+  (`figure3D` : plans, segments, points, étiquettes, petits carrés d'angle droit EN 3D), projetée en perspective cavalière du
+  cours (45°, ×½) ou en vue tournée (`vueTournee(lacet, tangage)`), puis CADRÉE automatiquement dans un `planeSketch` (pixels
+  calculés, encombrement des étiquettes compris : rien de rogné). Arêtes cachées d'un polyèdre convexe calculées
+  (`aretesPolyedre` : arête cachée ⟺ ses deux faces tournent le dos au regard), morceaux d'une droite cachés par un plan en
+  pointillés (`cache: true`), `rotationVers` (cube posé sur un sommet, Atomium). Aperçu rapide sans build :
+  `scripts/verif-orthogonalite/apercu-figures.mjs` (rendu serveur de chaque figure + contrôle des étiquettes rognées).
+- **Partie A « Droites orthogonales, droite perpendiculaire à un plan »** — point 1 `droites-orthogonales` : boîte à
+  chaussures (intuition), exploration 1 (arêtes perpendiculaires ⁄ orthogonales à (AB), deux figures), déf. 9.1, notation
+  a ⊥ b, « seule la direction compte », méthode, les six paires de l'exploration (réponses vérifiées : (AB)–(BG) perpendiculaires ;
+  (AD)–(CG) et (DB)–(CG) orthogonales non perpendiculaires ; (DC)–(EB), (DC)–(HF) ni l'un ni l'autre ; (ED)–(BG) ni l'un ni
+  l'autre SAUF si BCGF est un carré), ex. 1 (3 parallèles, 4 perpendiculaires, 8 orthogonales, 4 gauches), piège 45°.
+  Atelier `orthogonalite-cube-widget`, carte 56gen126. Point 2 `droite-perpendiculaire-plan` : exploration 2 (porte, Boris et
+  son équerre, reformulés, sans photo), déf. 9.2, propriétés admises 1–2, critère 9.3 démontré en trois blocs (sens direct ;
+  cas de deux perpendiculaires en P par Q, R symétriques et la droite e — étapes 1 à 5 ; cas général par l'absurde), deux
+  conséquences démontrées (les perpendiculaires à d en P sont dans le plan perpendiculaire ; deux droites perpendiculaires à
+  un même plan sont parallèles — utilisées par 9.7 et 9.11), méthode, exemple « (AB) ⊥ (BCGF) donc ABGH rectangle », ex. 9
+  (pyramide : (AD) ⊥ (SOM)), ex. 10 en « Pour aller plus loin » (trois perpendiculaires, deux cas). Atelier
+  `droite-plan-widget`, carte 56gen127. Point 3 `critere-droites-orthogonales` : critère 9.4 démontré, méthode, ex. 7 (tétraèdre
+  MNPQ isocèle), tétraèdre régulier (arêtes opposées orthogonales, exploration 4 A 1), ex. 8 complet (cube de 4 cm : (OD) =
+  (EDG) ∩ (HDB), rectangle DBFH en vraie grandeur, pentes −1⁄√2 et √2, (HB) ⊥ (DEG)).
+- **Partie B « Plans perpendiculaires, perpendiculaire commune »** — point 4 `plans-perpendiculaires` : déf. 9.5, porte et
+  fenêtre basculante (exploration 2 b), exploration 3 (prisme droit, cinq affirmations), rappel condition nécessaire ⁄
+  suffisante ⁄ équivalentes, critère 9.6 (figure « coin de pièce ») démontré dans les deux sens, astuce « un seul plan γ
+  suffit », retour au prisme ((1), (2), (3), (5) équivalentes ; (4) toujours vraie : nécessaire, jamais suffisante), méthode,
+  ex. 3 b (ADGF, ABGH, ABGH) et ex. 3 a pour (EFC) = (FCD) = (EFCD) (7 plans : BCGF, ADHE, ABGH, BDG, BEG, ACH, AFH — liste
+  vérifiée par calcul exhaustif), « Pour aller plus loin » : ex. 2 c–j en propriétés à démontrer avec indication, h démontrée.
+  Carte 56gen128. Point 5 `perpendiculaire-commune` : tétraèdre régulier (MP perpendiculaire commune, démontré), théorème 9.7,
+  construction en trois étapes + figure, atelier `perpendiculaire-commune-widget`, existence (6 étapes) et unicité démontrées,
+  ex. 4 (EF)–(CH) → (EH), (DH)–(CE) → (IK), attention : (BC)–(EH) et (DE)–(CF) sont PARALLÈLES.
+- **Partie C « Distances et plan médiateur »** — point 6 `distances` : déf. 9.8 (+ pourquoi c'est le plus court), 9.9, 9.10,
+  raccourci « distance d'un point quelconque de a au plan β » (rectangle ADCE), méthode (pied, angle droit, Pythagore ⁄ aire ⁄
+  volume du tétraèdre), cube d'arête a : d(A, (BDHF)) = a√2⁄2, d(B, (AG)) = a√6⁄3, d(A, (BDE)) = a√3⁄3 (volume de ABDE),
+  d((AE), (BD)) = a√2⁄2, d((DH), (CE)) = a√2⁄2, d((DE), (CH)) = a√3⁄3 (plan (CFH), volume de ECFH), d((AB), (CH)) = a,
+  tableau récapitulatif, tétraèdre régulier ℓ√2⁄2. Atelier `distances-cube-widget`, carte 56gen129. Point 7 `plan-mediateur` :
+  exploration 5 (plan (SCM)), théorème 9.11 démontré en deux parties (cas P = M traité), déf. 9.12, atelier
+  `plan-mediateur-widget`, méthode, ex. 6 par les plans médiateurs ((ACGE) de [BD], (ADGF) de [BE]), ex. 5 a, b (hexagone
+  régulier) et c en « À toi » (coupe [AE] aux ¾, milieux de [BC] et [CD]), autre preuve de l'ex. 7, Atomium (ex. 11, sans la
+  photo de la pièce ; figure du cube posé sur un sommet).
+- **Ateliers** (`src/interactive/`, moteur 3D de la 4e `espace-commun.js` + module partagé `orthogonalite-commun.js` :
+  rotation au clavier — flèches sur la figure, « C » = vue cavalière —, carré d'angle droit, distance exacte a√m⁄q, `enLieu`,
+  styles ; tags en fin d'`InteractiveWidgetTag` et de `REGISTER`, register = `espace-commun.js` puis l'atelier) :
+  `orthogonalite-cube-widget` (deux droites par points nommés ; confondues, parallèles, sécantes perpendiculaires ou non,
+  gauches orthogonales ou non ; parallèle tracée pour les gauches, angle droit marqué ; exemples du cours) ;
+  `droite-plan-widget` (inclinaison et orientation de d, droite c qu'on fait tourner, angles mesurés avec a, b, c ;
+  « d ⊥ a seulement », « d ⊥ b seulement », « d ⊥ a et d ⊥ b ») ; `perpendiculaire-commune-widget` (construction 9.7 étape par
+  étape, précédente ⁄ suivante ⁄ tout montrer, D′ C′ E′ — primes : les lettres du cours sont des sommets —, distance exacte en
+  ℓ, refus motivé pour des droites parallèles ou sécantes) ; `distances-cube-widget` (point–plan, point–droite, deux droites ;
+  pied et distance exacte en a) ; `plan-mediateur-widget` (P déplacé par trois curseurs, |PA| et |PB|, plan affichable,
+  « Placer P sur le plan médiateur »). Fenêtres FIXES, figure seule dans sa `<svg>`, cibles ≥ 44 px, clavier.
+- **Français simple** : déclaré (thèmes `espace` et le NOUVEAU thème `orthogonalite` de `vocabulaire-cours.json` :
+  orthogonales, droite perpendiculaire à un plan, pied de la perpendiculaire, plans perpendiculaires, perpendiculaire commune,
+  trois distances, plan médiateur, lieu, condition nécessaire ⁄ suffisante, critère, hypothèse, thèse). Pas de champ
+  `utilise` : les prérequis sont de 4e (« Géométrie dans l'espace ») et la règle limite `utilise` à la même année ; liens
+  nommés `[[4e/geometrie-dans-espace…]]` dans le texte. Registres (par clé) : `ENONCES_DEMONSTRATION['orthogonalite-espace']`
+  (31 énoncés, vérifiés en mode strict en ajoutant TEMPORAIREMENT le chapitre à `CHAPITRES_ENONCES_VERIFIES` — liste laissée
+  au chantier GÉNÉRATEURS), `QUESTIONS_COMPREHENSION['orthogonalite-espace']` (14 questions), `questionsFormules/niveau5e6h.ts`
+  (10 questions).
+- **Manuel — erreurs et choix** : ex. 4 a (BC et EH) et 4 c (DE et CF) sont des droites PARALLÈLES dans le cube d'arêtes
+  AE, BF, CG, DH (pas de perpendiculaire commune unique) : signalé dans un encadré, non posé comme exercice ; exploration 3,
+  affirmation 4 « A′B et BB′ perpendiculaires » toujours fausse (A′B est une diagonale de face) — sans doute « A′B′ » :
+  reprise en « (EF) ⊥ (FB) », toujours vraie ; démonstration de 9.7, étape 1 « car sinon α ⊂ β » → « a ⊂ β » ; 9.4, citation
+  « (9.3) » pour d ⊥ b′ → c'est la définition 9.2 ; ex. 2 a et b demandent de démontrer les propriétés déclarées « admises »
+  p. 316 : gardées admises ; 9.11 partie 1 ne traite pas P = M (ajouté) ; p. 322 « deux point donnés ». Nombres recalculés :
+  `scratchpad/orthogonalite/cours/calculs.py`.
+
+Vérifié (13/12/2026) : `tsc -b` OK ; `verifier-liens-chapitres` OK (132 liens nommés, 410 renvois à un point) ;
+`verifier-enonces-evaluation` OK (strict, chapitre ajouté temporairement) ; `controle:lecture` OK ; `controle:lisibilite` OK
+(8 666 mots, 863 phrases, 10 mots par phrase, 0 phrase > 25 mots, 0 mot de manuel, 31 mots du cours) ; contrôle propre au
+chantier `scripts/verif-orthogonalite/verif-texte.mjs` (1 031 chaînes, KaTeX strict, 0 gras contenant `$`, 0 `$` orphelin,
+0 `$` dans un champ brut — piège relevé : la `caption` d'un `featureTable` est en texte BRUT) ; durées 6 / 10 / 4 / 8 / 7 / 6 /
+8 min ; build complet OK (125 pages pré-rendues : la page du chapitre et sa page `/guide/contenu/5e-6h/orthogonalite-espace`).
+Playwright sur le build (`scripts/verif-orthogonalite/verif-page.mjs`, `verif-ateliers.mjs`, `captures.mjs`) : carte, 7 points,
+Réviser, S'entraîner, feuille d'exercices, tiroirs ouverts, iPhone 13 et 1 280 px, clair et sombre (44 vues) : 0 « $ »,
+0 « [[ », 0 `.katex-error`, 0 formule débordante, 0 élément hors écran, 0 défilement horizontal, 0 erreur console ; ateliers :
+1 248 vérifications (verdicts de chaque scénario, distances exactes lues dans l'`aria-label` KaTeX, textes interdits, aria,
+étiquettes SVG rognées, cibles ≥ 44 px, KaTeX dans le panneau, rotation au glisser et au clavier), 0 échec. Piège corrigé
+au passage : les règles `svg{…}` d'`EspaceCommun.CSS` (fond, bordure) cachaient le radicande des `\sqrt` KaTeX dans le
+Shadow DOM — neutralisées par `.katex svg{…}` dans `CSS_ORTHO`. Captures : `scratchpad/orthogonalite/cours/cap/`.

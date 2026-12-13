@@ -2619,6 +2619,55 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'un tunnel sous une montagne', enonce: "La coupe d'une montagne a un profil $y = a\\sin(bx + c) + d$ (en m). Le sommet est 250 m au-dessus d'une voie ferrée ($y = 0$) et le fond de la vallée est 50 m sous la voie, 700 m plus loin. La voie entre dans la montagne en $O(0\\,;0)$, où le profil monte. Détermine $a$, $b$, $c$ et $d$, puis la longueur du tunnel et celle du pont, au mètre près. Que deviennent-elles si l'on rehausse la voie de 50 m ?" },
     ],
   },
+  'orthogonalite-espace': {
+  // 5e (6h), « Orthogonalité dans l'espace » (chantier COURS, 13/12/2026). Appariement PAR CLÉ — la clé est un morceau
+  // du badge du bloc `exemple` ou du label de l'`exempleLibre`. Sommets ABCDEFGH : E au-dessus de A, F de B, G de C, H de D.
+    'droites-orthogonales': [
+      { cle: 'six paires de droites dans le parallélépipède', enonce: "Dans un parallélépipède rectangle $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$, $F$ de $B$, $G$ de $C$, $H$ de $D$), dis si les paires de droites suivantes sont perpendiculaires, orthogonales sans être perpendiculaires, ou ni l'un ni l'autre. Justifie. $(AB)$ et $(BG)$ ; $(AD)$ et $(CG)$ ; $(DC)$ et $(EB)$ ; $(ED)$ et $(BG)$ ; $(DB)$ et $(CG)$ ; $(DC)$ et $(HF)$." },
+      { cle: "Combien d'arêtes ? Un cube et une arête", enonce: "Dans un cube $ABCDEFGH$, on choisit l'arête $[AB]$. Combien d'arêtes du cube sont parallèles à $(AB)$ ? Perpendiculaires à $(AB)$ ? Orthogonales à $(AB)$ ? Gauches avec $(AB)$ ? Justifie." },
+    ],
+    'droite-perpendiculaire-plan': [
+      { cle: 'le critère, sens « seulement si »', enonce: "Démontre que si une droite $d$ est perpendiculaire à un plan $\\alpha$, alors elle est orthogonale à deux droites sécantes quelconques de $\\alpha$." },
+      { cle: 'cas de deux perpendiculaires en P', enonce: "La droite $d$ perce le plan $\\alpha$ en $P$ et elle est perpendiculaire à deux droites $a'$ et $b'$ de $\\alpha$ qui se coupent en $P$. Démontre que $d \\perp \\alpha$. Indication : place sur $d$ deux points $Q$ et $R$ tels que $|PQ| = |PR|$, puis coupe $a'$, $b'$ et une troisième droite $c'$ de $\\alpha$ passant par $P$ par une droite $e$ de $\\alpha$." },
+      { cle: 'le critère, cas général', enonce: "La droite $d$ est orthogonale à deux droites sécantes $a$ et $b$ du plan $\\alpha$. Démontre que $d$ perce $\\alpha$, puis que $d \\perp \\alpha$ (critère de perpendicularité d'une droite et d'un plan)." },
+      { cle: 'les perpendiculaires à une droite en un de ses points', enonce: "Soit $P$ un point d'une droite $d$ et $\\pi$ le plan perpendiculaire à $d$ qui passe par $P$. Démontre que toute droite perpendiculaire à $d$ en $P$ est incluse dans $\\pi$." },
+      { cle: 'deux droites perpendiculaires à un même plan sont parallèles', enonce: "Démontre que deux droites perpendiculaires à un même plan sont parallèles." },
+      { cle: 'Une arête perpendiculaire à une face du cube', enonce: "Dans le cube $ABCDEFGH$, démontre que $(AB)$ est perpendiculaire au plan de la face $BCGF$. Déduis-en que $ABGH$ est un rectangle." },
+      { cle: 'Une pyramide régulière à base carrée', enonce: "$SABCD$ est une pyramide régulière à base carrée, de sommet $S$. $O$ est le centre de la base et $M$ le milieu de $[AD]$. Démontre que la droite $(AD)$ est perpendiculaire au plan $(SOM)$." },
+      { cle: 'le théorème des trois perpendiculaires', enonce: "Par un point $P$, on mène deux droites : l'une perpendiculaire à un plan $\\alpha$, l'autre perpendiculaire à une droite $d$ de $\\alpha$. Démontre que $d$ est perpendiculaire au plan de ces deux droites. Envisage deux cas : $P$ dans le plan $\\alpha$, puis $P$ hors du plan." },
+    ],
+    'critere-droites-orthogonales': [
+      { cle: "le critère d'orthogonalité de deux droites", enonce: "Démontre que deux droites sont orthogonales si et seulement si l'une est incluse dans un plan perpendiculaire à l'autre." },
+      { cle: 'Un tétraèdre et deux triangles isocèles', enonce: "Dans le tétraèdre $MNPQ$, le triangle $MNP$ est isocèle en $P$ et le triangle $MNQ$ est isocèle en $Q$. Démontre que la droite $(PQ)$ est orthogonale à la droite $(MN)$." },
+      { cle: 'un cube de 4 cm et sa diagonale', enonce: "On considère un cube $ABCDEFGH$ d'arête $4$ cm. Le point $O$ est le centre de la face $EFGH$. a) Démontre que $(OD)$ est la droite commune aux plans $(EDG)$ et $(HDB)$. b) Dessine le rectangle $DBFH$ en vraie grandeur, places-y $O$, puis démontre que $(HB) \\perp (OD)$. c) Démontre que $(HB)$ est perpendiculaire au plan $(DEG)$." },
+    ],
+    'plans-perpendiculaires': [
+      { cle: 'le critère de perpendicularité de deux plans', enonce: "Deux plans $\\alpha$ et $\\beta$ se coupent suivant une droite $d$. Un plan $\\gamma$ perpendiculaire à $d$ les coupe suivant $e$ et $f$. Démontre que $\\alpha \\perp \\beta$ si et seulement si $e \\perp f$." },
+      { cle: 'retour au prisme droit', enonce: "Dans un prisme droit $ABCDEFGH$ à base quadrilatère, les arêtes latérales sont perpendiculaires aux bases. Voici cinq affirmations : (1) les plans $(ABF)$ et $(BFC)$ sont perpendiculaires ; (2) $(AB) \\perp (BC)$ ; (3) $(EF) \\perp (FG)$ ; (4) $(EF) \\perp (FB)$ ; (5) $(EB)$ et $(FG)$ sont orthogonales. Lesquelles sont équivalentes ? Lesquelles sont une condition nécessaire ou suffisante d'une autre ? Justifie." },
+      { cle: 'Plans perpendiculaires dans un parallélépipède', enonce: "Dans le parallélépipède rectangle $ABCDEFGH$, les faces $BCGF$ et $ADHE$ sont des carrés. Trouve le plan qui contient $(DG)$ et qui est perpendiculaire à $(ABF)$, puis celui qui contient $(BG)$ et qui est perpendiculaire à $(ADH)$, enfin celui qui contient $(BG)$ et qui est perpendiculaire à $(AFC)$. Justifie." },
+      { cle: 'tous les plans perpendiculaires à (EFCD)', enonce: "Dans le parallélépipède rectangle $ABCDEFGH$ dont les faces $BCGF$ et $ADHE$ sont des carrés, cite tous les plans déterminés par trois sommets qui sont perpendiculaires au plan $(EFC)$. Justifie." },
+      { cle: 'des propriétés à démontrer', enonce: "Deux plans $\\alpha$ et $\\beta$ se coupent suivant une droite $m$, et ils sont tous deux perpendiculaires à un même plan $\\gamma$. Démontre que $m \\perp \\gamma$." },
+    ],
+    'perpendiculaire-commune': [
+      { cle: 'Les milieux de deux arêtes opposées', enonce: "$SABC$ est un tétraèdre régulier. $M$ est le milieu de $[AB]$ et $P$ le milieu de $[SC]$. Démontre que $(MP)$ est une perpendiculaire commune aux droites $(AB)$ et $(SC)$." },
+      { cle: 'la perpendiculaire commune existe', enonce: "Soient deux droites gauches $a$ et $b$. Décris la construction de leur perpendiculaire commune en trois étapes (plan $\\beta$ par $b$ parallèle à $a$, plan $\\alpha$ par $a$ perpendiculaire à $\\beta$, point de percée de $b$ dans $\\alpha$), puis démontre que la droite obtenue est perpendiculaire à $a$ et à $b$." },
+      { cle: "il n'y a qu'une perpendiculaire commune", enonce: "Démontre que deux droites gauches n'ont qu'une seule perpendiculaire commune." },
+      { cle: 'Perpendiculaires communes dans un cube', enonce: "Dans un cube $ABCDEFGH$, construis la perpendiculaire commune aux droites $(EF)$ et $(CH)$, puis aux droites $(DH)$ et $(CE)$. Justifie tes constructions." },
+    ],
+    'distances': [
+      { cle: 'Un sommet et un plan diagonal', enonce: "Dans un cube $ABCDEFGH$ d'arête $a$, calcule la distance du sommet $A$ au plan $(BDHF)$. Justifie le pied de la perpendiculaire." },
+      { cle: 'Un sommet et une diagonale du cube', enonce: "Dans un cube $ABCDEFGH$ d'arête $a$, calcule la distance du sommet $B$ à la diagonale $(AG)$." },
+      { cle: 'Un sommet et le plan de ses trois voisins', enonce: "Dans un cube $ABCDEFGH$ d'arête $a$, calcule la distance du sommet $A$ au plan $(BDE)$. Indication : calcule de deux façons le volume du tétraèdre $ABDE$." },
+      { cle: 'trois distances entre droites gauches du cube', enonce: "Dans un cube $ABCDEFGH$ d'arête $a$, calcule la distance entre les droites gauches $(AE)$ et $(BD)$, puis entre $(DH)$ et $(CE)$, enfin entre $(DE)$ et $(CH)$." },
+      { cle: "Deux arêtes opposées d'un tétraèdre régulier", enonce: "Dans un tétraèdre régulier $SABC$ d'arête $\\ell$, calcule la distance entre les arêtes opposées $(AB)$ et $(SC)$." },
+    ],
+    'plan-mediateur': [
+      { cle: 'le lieu des points à égale distance de A et de B', enonce: "Soient $A$ et $B$ deux points distincts et $M$ le milieu de $[AB]$. Démontre que le lieu des points de l'espace à égale distance de $A$ et de $B$ est le plan perpendiculaire à $(AB)$ qui passe par $M$ (deux parties)." },
+      { cle: 'Une diagonale du cube et le plan de trois sommets', enonce: "Dans un cube $ABCDEFGH$, démontre que la diagonale $(AG)$ est perpendiculaire au plan $(BDE)$ formé par les trois sommets reliés à $A$ par une arête." },
+      { cle: 'Plans médiateurs dans un cube', enonce: "Dans un cube $ABCDEFGH$, détermine le plan médiateur d'une diagonale de face, $[AC]$, puis celui de la diagonale du cube $[AG]$. Justifie." },
+      { cle: "l'Atomium", enonce: "L'Atomium est formé de neuf boules : huit ont leur centre aux sommets d'un cube posé sur un sommet (une diagonale est verticale), la neuvième est au centre du cube. a) Prouve que les centres des trois boules reliées à la boule du haut (sauf la boule centrale) sont dans un même plan horizontal. b) Prouve que les milieux des six tubes qui relient deux boules autres que celles de l'axe vertical sont dans un même plan." },
+    ],
+  },
 }
 
 /**
@@ -6275,6 +6324,79 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi « donne les maximums » et « donne tous les extremums » ne correspondent-ils jamais à la même formule ?",
         corrige: "Les maximums seuls viennent de la condition $\\sin(u)=1$ (une seule famille, période $2\\pi$). Tous les extremums réunis viennent de $|\\sin(u)|=1$, c'est-à-dire $\\sin(u)=\\pm1$ (les deux familles ensemble, période effective $\\pi$) — deux conditions mathématiquement différentes, qui donnent donc deux formules différentes.",
+      },
+    ],
+  },
+  'orthogonalite-espace': {
+  // 5e (6h), « Orthogonalité dans l'espace » (chantier COURS, 13/12/2026).
+    'droites-orthogonales': [
+      {
+        enonce: "Pourquoi deux droites gauches peuvent-elles être orthogonales, alors qu'elles ne se coupent pas ?",
+        corrige: "L'orthogonalité ne dépend que des directions. On fait glisser l'une des droites, parallèlement à elle-même, jusqu'à un point de l'autre : si cette parallèle coupe l'autre droite à angle droit, les deux droites sont orthogonales. Exemple : dans un cube, $(CG) \\parallel (BF)$ et $(BF) \\perp (AB)$, donc $(CG)$ et $(AB)$ sont orthogonales et gauches.",
+      },
+      {
+        enonce: "Quelle est la différence entre « perpendiculaires » et « orthogonales » pour deux droites de l'espace ?",
+        corrige: "Deux droites perpendiculaires se coupent à angle droit : elles sont orthogonales ET coplanaires. Deux droites orthogonales peuvent aussi être gauches (elles ne se coupent pas). « Perpendiculaires » est donc un cas particulier de « orthogonales ».",
+      },
+    ],
+    'droite-perpendiculaire-plan': [
+      {
+        enonce: "Pour montrer qu'une droite est perpendiculaire à un plan, pourquoi une seule droite du plan ne suffit-elle pas, alors que deux droites sécantes suffisent ?",
+        corrige: "Une droite peut être orthogonale à une droite d'un plan en restant penchée (la porte de Boris, vérifiée avec une seule équerre). Avec deux droites sécantes, le critère de perpendicularité garantit qu'elle est orthogonale à TOUTES les droites du plan. Il faut qu'elles soient sécantes : deux droites parallèles du plan donnent la même direction et ne suffisent pas.",
+      },
+      {
+        enonce: "Pourquoi deux droites perpendiculaires à un même plan sont-elles parallèles ?",
+        corrige: "Par le pied de la seconde, on mène la parallèle à la première : elle est perpendiculaire au plan, car seule la direction compte. Or par un point il ne passe qu'une perpendiculaire à un plan : cette parallèle est donc la seconde droite.",
+      },
+    ],
+    'critere-droites-orthogonales': [
+      {
+        enonce: "Comment le critère d'orthogonalité permet-il de montrer que deux droites gauches sont orthogonales sans tracer de parallèle ?",
+        corrige: "On cherche un plan qui contient la première droite et qui est perpendiculaire à la seconde. On le prouve avec deux droites sécantes de ce plan orthogonales à la seconde. Alors la seconde, perpendiculaire au plan, est orthogonale à toutes ses droites, donc à la première.",
+      },
+      {
+        enonce: "Dans un tétraèdre régulier, pourquoi deux arêtes opposées sont-elles orthogonales ?",
+        corrige: "Pour $[AB]$ et $[SC]$ : les triangles $ABS$ et $ABC$ sont isocèles en $S$ et en $C$. Avec $M$ milieu de $[AB]$, $(SM) \\perp (AB)$ et $(CM) \\perp (AB)$, donc $(AB)$ est perpendiculaire au plan $(SCM)$, qui contient $(SC)$.",
+      },
+    ],
+    'plans-perpendiculaires': [
+      {
+        enonce: "Pourquoi la porte d'une pièce reste-t-elle perpendiculaire au sol, quelle que soit son ouverture ?",
+        corrige: "Le plan de la porte contient toujours l'axe des charnières, qui est vertical, donc perpendiculaire au sol. Par définition, un plan qui contient une droite perpendiculaire à un autre plan lui est perpendiculaire.",
+      },
+      {
+        enonce: "Pour appliquer le critère de perpendicularité de deux plans, pourquoi le plan $\\gamma$ doit-il être perpendiculaire à leur droite commune ?",
+        corrige: "Un plan quelconque coupe les deux plans suivant deux droites dont l'angle n'est pas celui des plans : il dépend de l'inclinaison de $\\gamma$. Seul un plan perpendiculaire à la droite commune donne le « vrai » angle entre les deux plans ; un seul tel plan suffit.",
+      },
+    ],
+    'perpendiculaire-commune': [
+      {
+        enonce: "Pourquoi la perpendiculaire commune n'a-t-elle de sens que pour deux droites gauches ?",
+        corrige: "Deux droites parallèles ont une infinité de perpendiculaires communes (toutes les perpendiculaires à l'une, dans leur plan). Deux droites sécantes se coupent déjà : la perpendiculaire au plan qu'elles forment en leur point commun les coupe toutes deux, mais la notion n'apporte rien. Pour deux droites gauches, il en existe une et une seule.",
+      },
+      {
+        enonce: "Dans la construction de la perpendiculaire commune à $a$ et $b$, pourquoi la droite $b$ perce-t-elle forcément le plan $\\alpha$ ?",
+        corrige: "Sinon, $b$, qui est dans $\\beta$, ne rencontrerait pas la droite $e = \\alpha \\cap \\beta$ et lui serait parallèle. Or $e \\parallel a$ : on aurait $b \\parallel a$, ce qui est impossible puisque $a$ et $b$ sont gauches.",
+      },
+    ],
+    'distances': [
+      {
+        enonce: "Pourquoi le pied de la perpendiculaire est-il le point du plan le plus proche du point donné ?",
+        corrige: "Pour tout autre point $X$ du plan, le triangle formé par le point $A$, le pied $B$ et $X$ est rectangle en $B$. L'hypoténuse $[AX]$ est plus longue que le côté $[AB]$ : $|AX| > |AB|$.",
+      },
+      {
+        enonce: "Pourquoi la distance entre deux droites gauches $a$ et $b$ est-elle égale à la distance de n'importe quel point de $a$ au plan qui contient $b$ et qui est parallèle à $a$ ?",
+        corrige: "Dans la construction de la perpendiculaire commune, le point $A$ de $a$ est quelconque. La perpendiculaire $d$ menée de $A$ au plan $\\beta$ et la perpendiculaire commune $(EC)$ sont parallèles et forment avec $a$ et $e$ un rectangle : elles ont la même longueur.",
+      },
+    ],
+    'plan-mediateur': [
+      {
+        enonce: "Quelle est la différence entre la médiatrice d'un segment et son plan médiateur ?",
+        corrige: "Dans un plan, les points à égale distance de $A$ et de $B$ forment une droite, la médiatrice de $[AB]$. Dans l'espace, ils forment un plan, le plan médiateur : perpendiculaire à $(AB)$, passant par le milieu de $[AB]$. Chaque médiatrice tracée dans un plan qui contient $(AB)$ est incluse dans ce plan médiateur.",
+      },
+      {
+        enonce: "Pourquoi trois points non alignés, chacun à égale distance de $A$ et de $B$, suffisent-ils pour obtenir une droite perpendiculaire à $(AB)$ ?",
+        corrige: "Ces trois points sont dans le plan médiateur de $[AB]$ : ils le déterminent. Ce plan est perpendiculaire à $(AB)$, donc toute droite qu'ils déterminent, incluse dans ce plan, est orthogonale à $(AB)$.",
       },
     ],
   },
