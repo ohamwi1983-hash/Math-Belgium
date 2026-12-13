@@ -132,8 +132,11 @@ export async function p6({ browser, contexte, ouvrirProjection, verifier, captur
   // Page de la classe (Mes classes) : même liste, sur cet appareil
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(page.url().replace(/\/6e-6h\/.*/, `/carnet/classe/${C6B}`), { waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('.carnet-eleves-appareil', { timeout: 30000 })
-  await page.locator('.carnet-eleves-appareil summary').click()
+  // Depuis la refonte de la page d'une classe : « ⋯ Plus » → « Élèves sur cet appareil » (panneau latéral).
+  await page.waitForSelector('.pc-plus', { timeout: 30000 })
+  await page.locator('.pc-plus button').first().click()
+  await page.locator('[role="menuitem"]', { hasText: 'Élèves sur cet appareil' }).click()
+  await page.waitForSelector('.carnet-eleves-appareil .eleves-etat', { timeout: 10000 })
   verifier(/24 prénoms/.test(await page.locator('.carnet-eleves-appareil .eleves-etat').innerText()), 'Mes classes : « Élèves (sur cet appareil) » montre la même liste')
   await page.locator('.carnet-eleves-appareil button', { hasText: 'Copier la liste' }).click()
   await attendre(page, 300)

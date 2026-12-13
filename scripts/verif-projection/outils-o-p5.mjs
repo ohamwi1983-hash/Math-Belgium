@@ -72,6 +72,13 @@ export async function p5({ browser, contexte, ouvrirProjection, verifier, captur
   await capture(page, 'p5-03-pendant-rappel')
   await page.mouse.move(600, 320)
   await page.locator('.rec-barre button[aria-label^="Arrêter"]').click()
+  // 13/12/2026 : la boîte était posée dans le cadre qui défile de la barre (overflow caché) — invisible, « Arrêter » impossible.
+  const auDessus = await page.locator('.rec-confirmer button', { hasText: 'Arrêter' }).evaluate((b) => {
+    const r = b.getBoundingClientRect()
+    return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b
+  })
+  verifier(auDessus, '« Arrêter l’enregistrement ? » visible au-dessus de la barre (bouton « Arrêter » cliquable)')
+  await capture(page, 'p5-03b-confirmer-arret')
   await page.locator('.rec-confirmer button', { hasText: 'Arrêter' }).click()
   await page.waitForSelector('.rec-pret', { timeout: 20000 })
   await attendre(page, 800)

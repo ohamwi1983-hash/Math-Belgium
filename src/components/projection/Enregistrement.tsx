@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { ChapterContent } from '../../content/types'
 import type { Diapo as DonneesDiapo, Role } from '../../lib/projection/diapos'
 import { titreCourt } from '../../lib/parcoursChapitre'
@@ -500,6 +501,18 @@ function PointRouge({ pause }: { pause?: boolean }) {
 /** Bouton de la barre : « ● Enregistrer » ; pendant l'enregistrement « ● 12:47 ⏸ ■ » (arrêt confirmé). */
 export function BoutonEnregistrer({ rec, compacte = false }: { rec: Enregistrement; compacte?: boolean }) {
   const [confirmer, setConfirmer] = useState(false)
+  // « Arrêter l'enregistrement ? » : la barre du bas range ses boutons dans un cadre qui défile (`.projection-barre-defile`,
+  // overflow caché, 07/12/2026) — posée dedans, la boîte était coupée et invisible, impossible de cliquer « Arrêter ».
+  // Elle est donc posée dans la barre elle-même (hors du cadre qui défile), au-dessus du bouton ■ (13/12/2026).
+  const groupe = useRef<HTMLSpanElement>(null)
+  const [hote, setHote] = useState<{ el: HTMLElement; droite: number } | null>(null)
+  useLayoutEffect(() => {
+    if (!confirmer || !groupe.current) return setHote(null)
+    const barre = groupe.current.closest<HTMLElement>('.projection-barre')
+    if (!barre || !groupe.current.closest('.projection-barre-defile')) return setHote(null)
+    const droite = Math.max(8, barre.getBoundingClientRect().right - groupe.current.getBoundingClientRect().right)
+    setHote({ el: barre, droite })
+  }, [confirmer])
   if (!rec.enCours)
     return (
       <button
@@ -513,8 +526,27 @@ export function BoutonEnregistrer({ rec, compacte = false }: { rec: Enregistreme
         {compacte && <span>Enregistrer</span>}
       </button>
     )
+  const boite = confirmer ? (
+    <span className={`rec-confirmer projection-palette${hote ? ' dans-barre' : ''}`} style={hote ? { right: hote.droite } : undefined} role="alertdialog" aria-label="Arrêter l’enregistrement ?">
+      <span>Arrêter l’enregistrement ?</span>
+      <button
+        type="button"
+        className="projection-duree projection-duree--stop"
+        autoFocus
+        onClick={() => {
+          setConfirmer(false)
+          rec.arreter()
+        }}
+      >
+        Arrêter
+      </button>
+      <button type="button" className="projection-duree" onClick={() => setConfirmer(false)}>
+        Continuer
+      </button>
+    </span>
+  ) : null
   return (
-    <span className={`rec-barre${rec.phase === 'pause' ? ' pause' : ''}`} role="group" aria-label="Enregistrement en cours">
+    <span ref={groupe} className={`rec-barre${rec.phase === 'pause' ? ' pause' : ''}`} role="group" aria-label="Enregistrement en cours">
       <PointRouge pause={rec.phase !== 'enregistre'} />
       <span className="rec-temps" aria-live="off">
         <Chrono rec={rec} />
@@ -535,25 +567,7 @@ export function BoutonEnregistrer({ rec, compacte = false }: { rec: Enregistreme
           <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" />
         </svg>
       </button>
-      {confirmer && (
-        <span className="rec-confirmer projection-palette" role="alertdialog" aria-label="Arrêter l’enregistrement ?">
-          <span>Arrêter l’enregistrement ?</span>
-          <button
-            type="button"
-            className="projection-duree projection-duree--stop"
-            autoFocus
-            onClick={() => {
-              setConfirmer(false)
-              rec.arreter()
-            }}
-          >
-            Arrêter
-          </button>
-          <button type="button" className="projection-duree" onClick={() => setConfirmer(false)}>
-            Continuer
-          </button>
-        </span>
-      )}
+      {boite && (hote ? createPortal(boite, hote.el) : boite)}
     </span>
   )
 }
