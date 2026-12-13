@@ -347,13 +347,13 @@ export function scenes(o) {
         ...ligne('c2', ['cos', 'sqrt(3)/2', 'sqrt(2)/2', '1/2']),
       ],
     },
-    // Définition de la croissance (texte simple, sans « $ » : l'édition du cadre va changer, capture à refaire alors).
+    // Définition de la croissance, écrite comme une zone de texte (13/12/2026) : formules entre « $…$ », gras « **…** ».
     cadre: {
       cases: [
         ['titre', 'Fonction croissante'],
-        ['t-0', 'f est croissante sur un intervalle I si,'],
-        ['t-1', 'pour tous réels a et b de I,'],
-        ['t-2', 'a < b entraîne f(a) ≤ f(b).'],
+        ['t-0', '$f$ est **croissante** sur un intervalle $I$ si,'],
+        ['t-1', 'pour tous réels $a$ et $b$ de $I$,'],
+        ['t-2', '$a < b \\Rightarrow f(a) \\leq f(b)$.'],
       ],
     },
   }

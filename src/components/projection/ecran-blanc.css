@@ -117,6 +117,11 @@
 /* Case d'un cadre écrite avec cet éditeur : phrase (police du site, gras, formules KaTeX) ou formule entière. */
 .gabarit-case.texte-phrase { white-space: nowrap; font-family: var(--sans); }
 .gabarit-case.texte-phrase strong { font-weight: 700; }
+/* Formule suivie d'une ponctuation (« … f(b). », `.colle`) : la règle du site `max-width: calc(100% - 0.8em)` la coupait d'0,8 em
+   et le dégradé « ça continue » (`data-deborde`) estompait sa fin. Ici la ligne ne revient jamais à la ligne : formule entière. */
+.gabarit-case.texte-phrase .math-inline, .posee-texte .math-inline, .posee-apercu-case .math-inline {
+  max-width: none; overflow: visible; -webkit-mask-image: none; mask-image: none;
+}
 
 /* Droite graduée : éditeur des intervalles (sous la droite sélectionnée) */
 .droite-editeur {
