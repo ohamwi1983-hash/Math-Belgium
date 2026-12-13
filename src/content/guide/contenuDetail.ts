@@ -5566,6 +5566,123 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   ],
   "quiz": []
  },
+ "5e-6h/orthogonalite-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "droites-orthogonales",
+    "titre": "Droites orthogonales",
+    "exercices": [
+     {
+      "titre": "Positions relatives de deux droites",
+      "code": "56gen126",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen126",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux droites dans un cube",
+      "tag": "orthogonalite-cube-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "droite-perpendiculaire-plan",
+    "titre": "Droite perpendiculaire à un plan",
+    "exercices": [
+     {
+      "titre": "Droite perpendiculaire à un plan",
+      "code": "56gen127",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen127",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux équerres suffisent",
+      "tag": "droite-plan-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "critere-droites-orthogonales",
+    "titre": "Critère d'orthogonalité",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "plans-perpendiculaires",
+    "titre": "Plans perpendiculaires",
+    "exercices": [
+     {
+      "titre": "Plans perpendiculaires",
+      "code": "56gen128",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen128",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "perpendiculaire-commune",
+    "titre": "Perpendiculaire commune",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "La perpendiculaire commune pas à pas",
+      "tag": "perpendiculaire-commune-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "distances",
+    "titre": "Distances",
+    "exercices": [
+     {
+      "titre": "Distances dans un cube",
+      "code": "56gen129",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen129",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Distances dans un cube",
+      "tag": "distances-cube-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "plan-mediateur",
+    "titre": "Plan médiateur",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le plan médiateur",
+      "tag": "plan-mediateur-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Vrai ou faux : orthogonalité dans l'espace",
+    "code": "56gen130",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/5e-6h/56gen130",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

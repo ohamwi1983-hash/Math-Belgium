@@ -283,6 +283,11 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'newton-raphson-widget': () => import('../../interactive/register-newton-raphson-widget.js'),
   'formule-addition-widget': () => import('../../interactive/register-formule-addition-widget.js'),
   'a-cos-b-sin-widget': () => import('../../interactive/register-a-cos-b-sin-widget.js'),
+  'orthogonalite-cube-widget': () => import('../../interactive/register-orthogonalite-cube-widget.js'),
+  'droite-plan-widget': () => import('../../interactive/register-droite-plan-widget.js'),
+  'perpendiculaire-commune-widget': () => import('../../interactive/register-perpendiculaire-commune-widget.js'),
+  'distances-cube-widget': () => import('../../interactive/register-distances-cube-widget.js'),
+  'plan-mediateur-widget': () => import('../../interactive/register-plan-mediateur-widget.js'),
 }
 
 /**

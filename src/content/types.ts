@@ -283,6 +283,11 @@ export type InteractiveWidgetTag =
   | 'newton-raphson-widget'
   | 'formule-addition-widget'
   | 'a-cos-b-sin-widget'
+  | 'orthogonalite-cube-widget'
+  | 'droite-plan-widget'
+  | 'perpendiculaire-commune-widget'
+  | 'distances-cube-widget'
+  | 'plan-mediateur-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

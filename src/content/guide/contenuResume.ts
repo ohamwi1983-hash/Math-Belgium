@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 4,
-  "chapitres": 31,
-  "points": 261,
-  "exercices": 504,
-  "quiz": 25,
-  "ateliers": 277,
-  "exemples": 991,
-  "demonstrations": 315,
-  "cartes": 977,
-  "mots": 1737,
-  "figures": 576
+  "chapitres": 32,
+  "points": 268,
+  "exercices": 509,
+  "quiz": 26,
+  "ateliers": 282,
+  "exemples": 1012,
+  "demonstrations": 325,
+  "cartes": 1003,
+  "mots": 1768,
+  "figures": 601
  },
  "annees": [
   {
@@ -242,6 +242,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 34,
      "cartes": 31,
      "mots": 42
+    },
+    {
+     "slug": "orthogonalite-espace",
+     "titre": "Orthogonalité dans l'espace",
+     "points": 7,
+     "exercices": 5,
+     "ateliers": 5,
+     "exemples": 21,
+     "cartes": 26,
+     "mots": 31
     }
    ]
   },

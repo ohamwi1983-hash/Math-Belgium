@@ -953,4 +953,71 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  // « Orthogonalité dans l'espace » (chantier COURS, 13/12/2026) : définitions et critères à énoncer.
+  'orthogonalite-espace': {
+    'droites-orthogonales': [
+      {
+        id: r`$a \perp b$ : droites orthogonales`,
+        enonce: r`Quand dit-on que deux droites de l'espace sont orthogonales ? Que deviennent-elles si elles sont coplanaires ?`,
+        corrige: r`Deux droites sont orthogonales si et seulement si la parallèle à l'une, menée par un point de l'autre, est perpendiculaire à cette autre ; on note $a \perp b$. Coplanaires, elles sont perpendiculaires.`,
+      },
+    ],
+    'droite-perpendiculaire-plan': [
+      {
+        id: r`$d \perp \alpha$ : définition`,
+        enonce: r`Quand une droite $d$ est-elle perpendiculaire à un plan $\alpha$ ?`,
+        corrige: r`$d \perp \alpha$ si et seulement si $d$ est orthogonale à toutes les droites incluses dans $\alpha$.`,
+      },
+      {
+        id: r`$d \perp \alpha$ : critère`,
+        enonce: r`Énonce le critère de perpendicularité d'une droite et d'un plan.`,
+        corrige: r`Une droite est perpendiculaire à un plan si et seulement si elle est orthogonale à deux droites sécantes de ce plan.`,
+      },
+    ],
+    'critere-droites-orthogonales': [
+      {
+        id: r`critère d'orthogonalité de deux droites`,
+        enonce: r`Énonce le critère d'orthogonalité de deux droites.`,
+        corrige: r`Deux droites sont orthogonales si et seulement si l'une est incluse dans un plan perpendiculaire à l'autre.`,
+      },
+    ],
+    'plans-perpendiculaires': [
+      {
+        id: r`$\alpha \perp \beta$ : définition`,
+        enonce: r`Quand deux plans sont-ils perpendiculaires ?`,
+        corrige: r`Deux plans sont perpendiculaires si et seulement si l'un contient une droite perpendiculaire à l'autre.`,
+      },
+      {
+        id: r`$\alpha \perp \beta$ : critère`,
+        enonce: r`Deux plans $\alpha$ et $\beta$ se coupent suivant une droite $d$. Énonce le critère de leur perpendicularité.`,
+        corrige: r`$\alpha \perp \beta$ si et seulement si tout plan $\gamma$ perpendiculaire à $d$ coupe $\alpha$ et $\beta$ suivant deux droites perpendiculaires.`,
+      },
+    ],
+    'perpendiculaire-commune': [
+      {
+        id: r`perpendiculaire commune : construction`,
+        enonce: r`Énonce le théorème de la perpendiculaire commune à deux droites gauches $a$ et $b$, puis donne les trois étapes de sa construction.`,
+        corrige: r`Il existe une et une seule droite perpendiculaire à deux droites gauches. Par $b$, le plan $\beta \parallel a$ ; par $a$, le plan $\alpha \perp \beta$ ; $b$ perce $\alpha$ en $C$ et, par $C$, la perpendiculaire à $a$ dans $\alpha$.`,
+      },
+    ],
+    distances: [
+      {
+        id: r`$d(A, \alpha) = |AB|$`,
+        enonce: r`Définis la distance d'un point $A$ à un plan $\alpha$, puis la distance entre deux droites gauches.`,
+        corrige: r`$d(A, \alpha) = |AB|$, où $B$ est le pied de la perpendiculaire à $\alpha$ menée par $A$. Entre deux droites gauches : la longueur du segment défini par leurs points d'intersection avec leur perpendiculaire commune.`,
+      },
+      {
+        id: r`$d(B, (AG)) = \dfrac{a\sqrt{6}}{3}$`,
+        enonce: r`Dans un cube $ABCDEFGH$ d'arête $a$, que valent la distance du sommet $B$ à la diagonale $(AG)$ et celle du sommet $A$ au plan $(BDE)$ ?`,
+        corrige: r`$d(B, (AG)) = \dfrac{a\sqrt{6}}{3}$ et $d(A, (BDE)) = \dfrac{a\sqrt{3}}{3}$.`,
+      },
+    ],
+    'plan-mediateur': [
+      {
+        id: r`plan médiateur de $[AB]$`,
+        enonce: r`Quel est le lieu des points de l'espace à égale distance de deux points distincts $A$ et $B$ ? Comment s'appelle-t-il ?`,
+        corrige: r`Le plan perpendiculaire à la droite $(AB)$ qui passe par le milieu de $[AB]$ : le plan médiateur de $[AB]$.`,
+      },
+    ],
+  },
 }
