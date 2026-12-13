@@ -19,6 +19,7 @@ const CONFIG: ConfigAppEcrans<ExerciceDC, PhaseDC> = {
   genererLibre: genererExerciceDC,
   genererVariante: construireAvecVarianteId,
   largeurFigure: 400,
+  figureToujoursVisible: true,
 };
 
 export function App56gen129() {

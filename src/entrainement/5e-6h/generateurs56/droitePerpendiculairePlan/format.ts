@@ -91,7 +91,8 @@ export function diagnostiquer(e: E, p: PhaseDP, v: string[]): StatutVerification
     if (!droiteDansPlan(s, g, e.alpha)) return "not_equivalent";
     return orthogonales(s, g, e.d) === e.perp ? "correct" : "not_equivalent";
   });
-  if (e.perp && droites[0] && droites[1] && statuts.every((x) => x === "correct") && position(s, droites[0], droites[1]) !== "secantes") statuts[1] = "not_equivalent";
+  const toutesJustes = statuts.filter((x) => x !== "correct").length === 0;
+  if (e.perp && droites[0] && droites[1] && toutesJustes && position(s, droites[0], droites[1]) !== "secantes") statuts[1] = "not_equivalent";
   return statuts;
 }
 

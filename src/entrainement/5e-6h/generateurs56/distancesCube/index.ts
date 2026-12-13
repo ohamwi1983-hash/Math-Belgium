@@ -70,7 +70,7 @@ export const GABARITS: Gabarit[] = [
     famille: "pointPlan",
     point: "A",
     plan: ["B", "D", "E"],
-    extras: { K: { type: "centreTriangle", t: ["B", "D", "E"] }, M: { type: "milieu", a: "B", b: "D" }, O: { type: "centreFace", face: ["A", "B", "C", "D"] } },
+    extras: { K: { type: "centreTriangle", t: ["B", "D", "E"] }, M: { type: "milieu", a: "B", b: "E" }, O: { type: "centreFace", face: ["A", "B", "C", "D"] } },
     pied: "K",
     k: 1,
     m: 3,

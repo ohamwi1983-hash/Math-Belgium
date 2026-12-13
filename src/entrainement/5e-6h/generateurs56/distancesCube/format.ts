@@ -132,7 +132,6 @@ export function mode(e: E, p: PhaseDC): ModeEcran {
       {
         label: "Distance",
         labelLatex: `${notationL(e)}=`,
-        ...(e.arete === null ? {} : { unite: "cm" }),
         placeholder: e.arete === null ? "ex : a√5/4 ou a*sqrt(5)/4" : "ex : 5√7/2 ou 5sqrt(7)/2",
       },
     ],

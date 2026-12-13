@@ -101,7 +101,74 @@ export interface FigureConstruite {
   touchable: FigureSommets;
 }
 
+/**
+ * Fuyante du dessin. Les croquis de la 4e fuient à 45° (coefficient 0,5) : la fuyante (0,354 ; 0,354) a alors la direction
+ * de la diagonale de face (1 ; 1) — dans un cube, A, D et F sont alignés SUR LE DESSIN et le plan ADGF se voit par la
+ * tranche. On choisit donc, pour chaque solide, la première fuyante de `FUYANTES` (30° d'abord) pour laquelle aucun point
+ * nommé n'est à moins de 8 px d'une droite joignant deux autres points (sauf s'ils sont alignés dans l'espace) ni à
+ * moins de 14 px d'un autre point. Les fonctions de la 4e sont gardées : on cisaille les points
+ * (x + (a − c)·y ; y ; z + (b − c)·y), dont la projection à 45° est exactement la projection voulue. La géométrie vraie
+ * reste celle de la scène.
+ */
+const C45 = Math.cos(Math.PI / 4) * 0.5;
+const FUYANTES: [number, number][] = [
+  [30, 0.5],
+  [35, 0.5],
+  [25, 0.5],
+  [40, 0.5],
+  [33, 0.6],
+  [20, 0.55],
+  [38, 0.6],
+];
+const cisaillerAvec = (a: number, b: number) => (p: V3): V3 => v3(p.x + (a - C45) * p.y, p.y, p.z + (b - C45) * p.y);
+
+/** Plus petite distance (en pixels approchés du dessin) d'un point nommé à une droite de deux autres, et entre deux points. */
+function ecartsDessin(s: Scene, a: number, b: number): { droite: number; points: number } {
+  const noms = Object.keys(s.points);
+  const p2 = noms.map((n) => {
+    const p = s.points[n];
+    return { x: p.x + a * p.y, y: p.z + b * p.y };
+  });
+  const xs = p2.map((p) => p.x);
+  const ys = p2.map((p) => p.y);
+  const k = Math.min(328 / (Math.max(...xs) - Math.min(...xs) || 1), 248 / (Math.max(...ys) - Math.min(...ys) || 1));
+  let droite = Infinity;
+  let points = Infinity;
+  for (let i = 0; i < noms.length; i++)
+    for (let j = i + 1; j < noms.length; j++) {
+      const L = Math.hypot(p2[j].x - p2[i].x, p2[j].y - p2[i].y);
+      points = Math.min(points, L * k);
+      if (L < 1e-9) continue;
+      for (let m = 0; m < noms.length; m++) {
+        if (m === i || m === j) continue;
+        if (alignes(s.points[noms[i]], s.points[noms[j]], s.points[noms[m]])) continue;
+        const d = Math.abs((p2[j].x - p2[i].x) * (p2[m].y - p2[i].y) - (p2[j].y - p2[i].y) * (p2[m].x - p2[i].x)) / L;
+        droite = Math.min(droite, d * k);
+      }
+    }
+  return { droite, points };
+}
+
+export function cisaillement(s: Scene): (p: V3) => V3 {
+  let meilleur: { f: (p: V3) => V3; note: number } | null = null;
+  for (const [ang, kf] of FUYANTES) {
+    const a = kf * Math.cos((ang * Math.PI) / 180);
+    const b = kf * Math.sin((ang * Math.PI) / 180);
+    const e = ecartsDessin(s, a, b);
+    if (e.droite >= 8 && e.points >= 14) return cisaillerAvec(a, b);
+    const note = Math.min(e.droite / 8, e.points / 14);
+    if (!meilleur || note > meilleur.note) meilleur = { f: cisaillerAvec(a, b), note };
+  }
+  return meilleur!.f;
+}
+export function sceneDessin(s: Scene, f: (p: V3) => V3 = cisaillement(s)): Scene {
+  return { ...s, points: Object.fromEntries(Object.entries(s.points).map(([n, p]) => [n, f(p)])) };
+}
+
 export function construireFigure(s: Scene, o: OptionsFigure = {}): FigureConstruite {
+  const reelle = s;
+  const cisailler = cisaillement(reelle);
+  s = sceneDessin(reelle, cisailler);
   const solide = solideDe(s);
   const geo = calculerGeometrieSolide3D(solide);
   const echelle = calculerEchelleProjection(solide);
@@ -114,14 +181,19 @@ export function construireFigure(s: Scene, o: OptionsFigure = {}): FigureConstru
   const cachees = geo.aretes.filter((a) => !a.visible).map((a) => ligne(geo.sommetsPixel[a.sommets[0]], geo.sommetsPixel[a.sommets[1]], TRAIT, 1.4, true)).join("");
   const visibles = geo.aretes.filter((a) => a.visible).map((a) => ligne(geo.sommetsPixel[a.sommets[0]], geo.sommetsPixel[a.sommets[1]], TRAIT, 1.75, false)).join("");
 
-  const texteNom = (x: number, y: number, t: string, couleur: string, taille = 15) =>
-    `<text x="${f1(x)}" y="${f1(y)}" font-size="${taille}" font-weight="700" font-style="italic" text-anchor="middle" dominant-baseline="middle" fill="${couleur}" stroke="#ffffff" stroke-width="3" paint-order="stroke">${t}</text>`;
+  // Nom d'une droite ou d'un plan : toujours entier dans le cadre (jamais rogné au bord du dessin).
+  const borne = (v: number, max: number) => Math.min(max - 14, Math.max(14, v));
+  const texteNom = (x0: number, y0: number, t: string, couleur: string, taille = 15) => {
+    const x = borne(x0, LARGEUR_SVG);
+    const y = borne(y0, HAUTEUR_SVG);
+    return `<text x="${f1(x)}" y="${f1(y)}" font-size="${taille}" font-weight="700" font-style="italic" text-anchor="middle" dominant-baseline="middle" fill="${couleur}" stroke="#ffffff" stroke-width="3" paint-order="stroke">${t}</text>`;
+  };
 
   const plans = (o.plans ?? [])
     .map((p) => {
-      const sec = sectionPlan(s, p.pl);
+      const sec = sectionPlan(reelle, p.pl);
       if (!sec) return "";
-      const pts = sec.map(px);
+      const pts = sec.map((q) => px(cisailler(q)));
       const poly = `<polygon points="${pts.map((q) => `${f1(q.x)},${f1(q.y)}`).join(" ")}" fill="${p.couleur}" fill-opacity="0.2" stroke="${p.couleur}" stroke-width="1.6" stroke-linejoin="round"/>`;
       if (!p.nom) return poly;
       // Nom du plan : près d'un coin du polygone, vers l'intérieur.
@@ -188,8 +260,8 @@ ${plans}${cachees}${visibles}${droites}${segments}${sommets}${pointsPlus}
     },
     plan: (noms) => {
       if (noms.some((n) => !s.points[n])) return null;
-      const sec = sectionPlan(s, noms.slice(0, 3));
-      return sec ? sec.map(px) : null;
+      const sec = sectionPlan(reelle, noms.slice(0, 3));
+      return sec ? sec.map((q) => px(cisailler(q))) : null;
     },
   };
   return { svg, touchable };
