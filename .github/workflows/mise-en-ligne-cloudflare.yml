@@ -22,7 +22,8 @@ permissions:
 
 jobs:
   mise-en-ligne:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04 fixé : « ubuntu-latest » est passé à 26.04, que Playwright 1.56 ne prend pas en charge (13/12/2026).
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       # D'abord : sans les deux secrets, inutile de construire pendant un quart d'heure.
