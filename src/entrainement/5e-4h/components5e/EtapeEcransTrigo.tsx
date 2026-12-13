@@ -710,15 +710,19 @@ export function EtapeEcransTrigo({
               </>
             );
           })()}
-          {mode.champs.map((champ, k) => {
-            const s = champ.saisie;
-            if (s?.type === "sommets") return rendreSommets(champ, k, s);
-            if (s?.type === "liste") return rendreListe(champ, k, s);
-            if (s?.type === "existence") return rendreExistence(champ, k, s);
-            if (s?.type === "limite") return rendreLimite(champ, k, s);
-            if (s?.type === "boutons") return rendreBoutons(champ, k, s);
-            return rendreChampSimple(champ, k);
-          })}
+          {(() => {
+            const rendus = mode.champs.map((champ, k) => {
+              const s = champ.saisie;
+              if (s?.type === "sommets") return rendreSommets(champ, k, s);
+              if (s?.type === "liste") return rendreListe(champ, k, s);
+              if (s?.type === "existence") return rendreExistence(champ, k, s);
+              if (s?.type === "limite") return rendreLimite(champ, k, s);
+              if (s?.type === "boutons") return rendreBoutons(champ, k, s);
+              return rendreChampSimple(champ, k);
+            });
+            // Champs côte à côte (coordonnées d'un point, composantes d'un vecteur : `DeuxChampsVecteurs` du 4e) — opt-in.
+            return mode.enLigne ? <div className="field-row field-row-wrap">{rendus}</div> : rendus;
+          })()}
         </div>
       )}
 

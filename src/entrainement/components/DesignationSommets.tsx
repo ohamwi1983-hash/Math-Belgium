@@ -77,6 +77,25 @@ export function DesignationSommets({ figure, designations, actif, desactive, onT
       if (!s) return null;
       return <line key={`d${i}`} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={couleur} strokeWidth={3.5} strokeLinecap="round" opacity={0.9} />;
     }
+    if (d.nature === "vecteur" && d.noms.length === 2) {
+      // Vecteur (5e (6h), 56gen134) : flèche de l'origine (premier point touché) vers l'extrémité.
+      const a = position(d.noms[0]);
+      const b = position(d.noms[1]);
+      if (!a || !b) return null;
+      const L = Math.hypot(b.x - a.x, b.y - a.y);
+      if (L < 1) return null;
+      const ux = (b.x - a.x) / L;
+      const uy = (b.y - a.y) / L;
+      const pointe = { x: b.x - ux * 6, y: b.y - uy * 6 };
+      const base = { x: pointe.x - ux * 14, y: pointe.y - uy * 14 };
+      const tete = `${pointe.x.toFixed(1)},${pointe.y.toFixed(1)} ${(base.x - uy * 7).toFixed(1)},${(base.y + ux * 7).toFixed(1)} ${(base.x + uy * 7).toFixed(1)},${(base.y - ux * 7).toFixed(1)}`;
+      return (
+        <g key={`v${i}`} opacity={0.9}>
+          <line x1={a.x} y1={a.y} x2={base.x} y2={base.y} stroke={couleur} strokeWidth={3.5} strokeLinecap="round" />
+          <polygon points={tete} fill={couleur} />
+        </g>
+      );
+    }
     if (d.nature === "plan" && d.noms.length >= 3 && figure.plan) {
       const poly = figure.plan(d.noms);
       if (!poly || poly.length < 3) return null;

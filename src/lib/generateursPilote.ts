@@ -527,4 +527,19 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'droite-perpendiculaire-plan', generatorId: '56gen127', label: 'Droite perpendiculaire à un plan ? (56gen127)', processus: 2 },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'plans-perpendiculaires', generatorId: '56gen128', label: 'Plans perpendiculaires (56gen128)', processus: 2 },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'distances', generatorId: '56gen129', label: 'Distances dans un cube (56gen129)', processus: 3 },
+  // 5e (6h), « Géométrie vectorielle du plan et de l'espace » (13/12/2026) : 56gen131–142 (GÉNÉRATEURS A). Ids de section
+  // PROVISOIRES (plan du chantier COURS inconnu au moment du chantier : noms de la 4e « Calcul vectoriel » + repere, coplanarite)
+  // — à ajuster à la fusion.
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'repere', generatorId: '56gen131', label: "Coordonnées d'un point de l'espace (56gen131)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'composantes', generatorId: '56gen132', label: "Point défini par une relation vectorielle (56gen132)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'composantes', generatorId: '56gen133', label: "Combinaison de vecteurs de l'espace (56gen133)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'chasles', generatorId: '56gen134', label: "Somme de vecteurs dans un parallélépipède (56gen134)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'definition', generatorId: '56gen135', label: "Placer un point dans un cube (56gen135)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'colinearite', generatorId: '56gen136', label: "Vecteurs colinéaires, points alignés (56gen136)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'coplanarite', generatorId: '56gen137', label: "Points coplanaires, vecteurs coplanaires (56gen137)", processus: 3 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'norme', generatorId: '56gen138', label: "Norme et distance dans l'espace (56gen138)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'composantes', generatorId: '56gen139', label: "Milieu et centre de gravité (56gen139)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'decompositionGeometrique', generatorId: '56gen140', label: "Décomposer un vecteur dans un parallélépipède (56gen140)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'comparaison', generatorId: '56gen141', label: "Parallélogramme dans l'espace (56gen141)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'applications', generatorId: '56gen142', label: "Avions et drone : vecteurs-positions (56gen142)", processus: 3 },
 ]
