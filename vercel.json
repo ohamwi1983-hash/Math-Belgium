@@ -1,14 +1,40 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
       "claude/new-session-bez93e": false,
       "claude/**": false
     }
   },
-  "headers": [
-    { "source": "/guide/(.*).webp", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  "framework": null,
+  "installCommand": "echo transfert",
+  "buildCommand": "echo transfert",
+  "outputDirectory": "transfert-vercel",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- transfert-vercel vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!google7b773bad17870840\\.html$).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Bb]ot|[Cc]rawler|[Ss]pider|[Ss]lurp|facebookexternalhit|[Ee]mbedly|[Pp]review).*"
+        }
+      ],
+      "destination": "https://math-belgium.com/:path*",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
-    { "source": "/((?!assets/|.*\\.[A-Za-z0-9]+$).*)", "destination": "/index.html" }
+    { "source": "/((?!sw\\.js$|google7b773bad17870840\\.html$).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
   ]
 }

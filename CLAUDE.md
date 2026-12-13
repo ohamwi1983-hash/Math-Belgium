@@ -19,7 +19,9 @@ liens directs.
   `scripts/verifier-adresse-site.mjs`. Avant : GitHub → Vercel (`math-belgium.vercel.app`), quitté après la suspension du
   compte gratuit (02/12/2026, plus d'un million de requêtes CDN) ; l'ancienne adresse devient (second envoi, après la mise en service de Cloudflare) une page de transfert
   (`transfert-vercel/` : données du navigateur emportées dans le fragment `#mb-transfert=…`, reçues par le premier script
-  en ligne d'`index.html`, jamais la session de compte, jamais une clé déjà présente écrasée).
+  en ligne d'`index.html`, jamais la session de compte, jamais une clé déjà présente écrasée ; `vercel.json` ne sert plus que
+  ce dossier : robots en 301, tout le reste réécrit vers sa page, service worker « tueur » `sw.js` ; vérifications :
+  `scripts/verif-migration/transfert-purs.mjs` et `verif-transfert.mjs`).
   Fichier absent chez Cloudflare = `index.html` 200 (même pour `/assets/…`) : le service worker ne garde jamais une
   réponse HTML pour `/assets/` (`cacheWillUpdate`) et la page recharge une fois sur `vite:preloadError`
   (`miseAJourSite.ts::morceauIntrouvable`, jamais en projection).
