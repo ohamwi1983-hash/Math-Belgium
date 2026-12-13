@@ -80,6 +80,8 @@ async function contexte({ largeur = 1280, hauteur = 720, sombre = false, dsf = 1
   const d = donnees()
   if (tables) d.tables = tables
   await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(d)}; window.__MB_OPTIONS__ = ${JSON.stringify(anonyme ? { anonyme: true } : {})};${code ? ` try { localStorage.setItem('classe:code', ${JSON.stringify(code)}) } catch {}` : ''}`)
+  // Visite de la projection (12/12/2026, après cette suite) : déjà vue, comme `commun.mjs` — sinon ses bulles couvrent la barre.
+  await ctx.addInitScript(`try { localStorage.setItem('projection:visite', '1') } catch {}`)
   await ctx.addInitScript(FAUX)
   const erreurs = []
   ctx.on('page', (page) => {

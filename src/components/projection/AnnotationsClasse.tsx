@@ -14,6 +14,7 @@ import { classeIdValide, classeProposee, classesDeLAnnee, cleConservation, empre
 import { synchroPour, type CibleSynchro, type SynchroCompte } from '../../lib/projection/synchroCompte'
 import { publierCours } from '../../lib/projection/publicationsCours'
 import { donneesAnnotations, type MagasinAnnotations } from './magasinAnnotations'
+import { AUCUNE_RETIREE, choixAPublier, donneesPartagees, elementsAnnotes, pageGardee, type PagesRetirees } from '../../lib/projection/choixPages'
 import type { Projection } from './useProjection'
 
 /**
@@ -310,20 +311,36 @@ export function DialogueConflit({ conflit, nomClasse, garder, reprendre }: { con
 
 // ---------- publication sur la page de classe (fin de projection) ----------
 
-export function usePublication(p: { chapter: ChapterContent; choix: Pick<ChoixProjection, 'etapes' | 'inclure'>; diapos: DonneesDiapo[]; annotations: MagasinAnnotations; projection: Projection; cp: ClasseProjection }) {
+export function usePublication(p: {
+  chapter: ChapterContent
+  choix: Pick<ChoixProjection, 'etapes' | 'inclure'>
+  diapos: DonneesDiapo[]
+  annotations: MagasinAnnotations
+  projection: Projection
+  cp: ClasseProjection
+  /** « Choisir les pages à partager » (13/12/2026) : pages retirées (vide = tout, le comportement d'avant). */
+  retirees?: PagesRetirees
+}) {
   const compte = useCompte()
   const { chapter, choix, diapos, annotations, projection, cp } = p
+  const retirees = p.retirees ?? AUCUNE_RETIREE
   const [etat, setEtat] = useState<{ phase: 'question' | 'encours' | 'fait' | 'refuse' | 'erreur'; texte: string }>({ phase: 'question', texte: '' })
   const disponible =
     !!cp.classe && !!cp.synchro && cp.synchro.statut.etat !== 'absente' && !!compte.client && !!compte.utilisateur && aDesAnnotations({ pages: annotations.instantane(), blanches: projection.etat.blanches, exercices: projection.etat.exercices })
   const publier = useCallback(async () => {
     if (!cp.classe || !compte.client || !compte.utilisateur) return
-    const donnees = donneesAnnotations(annotations, projection.etat)
+    const toutes = donneesAnnotations(annotations, projection.etat)
+    // Pages décochées : ni dans la copie (leurs annotations sont retirées des données), ni dans le PDF, ni chez l'élève
+    // (`choix.pages`). Les annotations gardées du professeur ne changent pas (copie).
+    const elements = elementsAnnotes(diapos, toutes)
+    const donnees = donneesPartagees(toutes, retirees)
+    const choixPublie = choixAPublier({ etapes: choix.etapes, inclure: choix.inclure }, elements, retirees)
+    const garder = retirees.size ? { garder: pageGardee(retirees) } : {}
     setEtat({ phase: 'encours', texte: 'Préparation du PDF…' })
     let pdf: Blob | null = null
     try {
       const { telechargerProjection } = await import('../../lib/projection/exportPptx')
-      const b = await telechargerProjection(chapter, choix, { format: 'pdf', annotations: donnees, diapos, sortie: 'blob', leger: true, progression: (f, n) => setEtat({ phase: 'encours', texte: `PDF : diapo ${f} sur ${n}…` }) })
+      const b = await telechargerProjection(chapter, choix, { format: 'pdf', annotations: donnees, diapos, sortie: 'blob', leger: true, ...garder, progression: (f, n) => setEtat({ phase: 'encours', texte: `PDF : diapo ${f} sur ${n}…` }) })
       pdf = b instanceof Blob ? b : null
     } catch (e) {
       console.warn('PDF publié', e)
@@ -334,14 +351,14 @@ export function usePublication(p: { chapter: ChapterContent; choix: Pick<ChoixPr
       classeId: cp.classe,
       chapitre: `${chapter.levelSlug}/${chapter.slug}`,
       titre: libelleChapitre(chapter, ordreCourant(), { titre: texteBrut(chapter.title) }),
-      choix: { etapes: choix.etapes, inclure: choix.inclure },
+      choix: choixPublie,
       donnees,
       pdf,
     })
     if (r.etat === 'ok') setEtat({ phase: 'fait', texte: `${r.message} Vos élèves le retrouvent dans « Cours projetés » de la page de la ${cp.nomClasse ?? 'classe'}.` })
     else if (r.etat === 'absente') setEtat({ phase: 'erreur', texte: 'Publication pas encore activée : collez la migration 0020 dans l’éditeur SQL de Supabase.' })
     else setEtat({ phase: 'erreur', texte: r.message })
-  }, [cp.classe, cp.nomClasse, compte.client, compte.utilisateur, annotations, projection.etat, chapter, choix, diapos])
+  }, [cp.classe, cp.nomClasse, compte.client, compte.utilisateur, annotations, projection.etat, chapter, choix, diapos, retirees])
   return { disponible, etat, publier, refuser: () => setEtat({ phase: 'refuse', texte: '' }), nomClasse: cp.nomClasse }
 }
 

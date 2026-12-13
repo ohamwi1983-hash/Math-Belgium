@@ -9,6 +9,7 @@ import { codeClasseValide, lireCodeGarde } from '../../lib/pageClasse'
 import { construireDiapos, INCLUSIONS, INCLUSIONS_DEFAUT, type ChoixProjection, type Diapo as DonneesDiapo, type Inclusion } from '../../lib/projection/diapos'
 import { lireCoursProjete, type CoursProjeteLu } from '../../lib/projection/publicationsCours'
 import { elementsAnnotes, PageLecture, telechargerProjection } from '../../lib/projection/exportPptx'
+import { filtreChoixPublie } from '../../lib/projection/choixPages'
 import { SiteHeader } from '../SiteHeader'
 import { Paginateur } from './Paginateur'
 import { Scene } from './Scene'
@@ -123,7 +124,10 @@ function Lecture({ cours, chapter, apercu }: { cours: CoursProjeteLu; chapter: C
   const [diapos, setDiapos] = useState<DonneesDiapo[] | null>(null)
   const surFini = useCallback((d: DonneesDiapo[]) => setDiapos(d), [])
   const pages = useMemo(() => new Map(cours.donnees?.pages ?? []), [cours.donnees])
-  const elements = useMemo(() => (diapos ? elementsAnnotes(diapos, cours.donnees) : []), [diapos, cours.donnees])
+  // « Choisir les pages à partager » (13/12/2026) : seulement les pages que le professeur a cochées (publication d'avant
+  // sans `choix.pages` : tout, comme avant).
+  const garder = useMemo(() => filtreChoixPublie(cours.choix?.pages ?? null), [cours.choix])
+  const elements = useMemo(() => (diapos ? elementsAnnotes(diapos, cours.donnees).filter((x) => garder(x.page)) : []), [diapos, cours.donnees, garder])
   const [i, setI] = useState(0)
   const [pdf, setPdf] = useState<{ encours: boolean; texte: string }>({ encours: false, texte: '' })
   const n = elements.length
@@ -145,7 +149,7 @@ function Lecture({ cours, chapter, apercu }: { cours: CoursProjeteLu; chapter: C
   const telecharger = async () => {
     setPdf({ encours: true, texte: 'Préparation du PDF sur ton appareil…' })
     try {
-      await telechargerProjection(chapter, choix, { format: 'pdf', annotations: cours.donnees, diapos: diapos ?? undefined, progression: (f, t) => setPdf({ encours: true, texte: `PDF : page ${f} sur ${t}…` }) })
+      await telechargerProjection(chapter, choix, { format: 'pdf', annotations: cours.donnees, diapos: diapos ?? undefined, garder, progression: (f, t) => setPdf({ encours: true, texte: `PDF : page ${f} sur ${t}…` }) })
       setPdf({ encours: false, texte: 'PDF téléchargé.' })
     } catch {
       setPdf({ encours: false, texte: 'Le PDF n’a pas pu être préparé. Réessaie dans un instant.' })

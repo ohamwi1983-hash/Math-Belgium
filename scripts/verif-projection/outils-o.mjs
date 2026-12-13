@@ -54,6 +54,8 @@ async function contexte(browser, { largeur = 1280, hauteur = 720, sombre = false
     acceptDownloads: true,
   })
   await ctx.addInitScript(`window.__MB_DONNEES__ = ${JSON.stringify(donnees())}; window.__MB_OPTIONS__ = {};`)
+  // Visite de la projection (12/12/2026, après cette suite) : déjà vue, comme `commun.mjs`.
+  await ctx.addInitScript(`try { localStorage.setItem('projection:visite', '1') } catch {}`)
   await ctx.addInitScript({ path: join(ICI, '../verif-espace/faux-supabase.js') })
   const erreurs = []
   ctx.on('page', (p) => suivreErreurs(p, erreurs))

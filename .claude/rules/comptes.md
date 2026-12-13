@@ -3131,6 +3131,17 @@ fichier (l'URL meurt avec lui). Limite : une URL recopiée reste valable jusqu'a
   en PDF » (fabriqué sur l'appareil de l'élève) et « PDF du professeur ». Mauvais code : « Le code de ta classe ne marche plus » ;
   publication retirée : « Ce cours n'est plus publié ».
 
+**Pages choisies à la publication** (13/12/2026, « Choisir les pages à partager » de la projection annotée — détail :
+`chapter-components.md`, « Projection annotée ») — **AUCUNE migration** : `projection_publications.choix` est un objet jsonb
+libre (≤ 8 000 octets, aucune liste de clés imposée par 0020) ; il gagne la clé FACULTATIVE `pages` = `{ "sauf": [clés] }` ou
+`{ "seulement": [clés] }` (la liste la plus courte ; clés STABLES `d:<clé de diapo>`, `b:<id de feuille>`, `x:<id>…` d'écran du
+générateur, jamais des rangs). Absente quand tout est partagé : la ligne est alors exactement celle d'avant. Un point dont
+aucune page n'est gardée sort de `etapes`. Les annotations des pages décochées ne sont PAS dans `donnees` (`donneesPartagees`) ni
+dans le PDF stocké : rien de ce que le professeur a décoché n'est publié. Lecture (`synchroAnnotations.ts::lireChoixPublie` →
+`choixPages.ts::lireChoixPages`) tolérante : clé absente ou abîmée → tout ce que contient la copie, comme une publication
+d'avant. Republier le même jour remplace la copie (règle inchangée). Taille garantie : pire chapitre du site, une page sur deux
+décochée, 5 684 octets ; au-delà de 8 000, les clés de feuilles / écrans (déjà absentes de la copie) quittent la liste « sauf ».
+
 **Séances de l'année sur la page de classe** (`pageClasseContenu.ts::seancesPubliees`) : toutes les séances de la classe depuis la
 rentrée FWB (`carnetAgenda.ts::rentreeDe`, les 3 dernières toujours), 250 au plus (`MAX_SEANCES_PUBLIEES`), plus récentes d'abord,
 compactes (date, heure si publiée, chapitre, points vus) ; jamais publié : inchangé (remarque, objectif, compétences, école…).

@@ -29,6 +29,7 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { nomsAxesDe } from '../../lib/projection/fonctionsOutils'
 import { BlocPublier, ChoixClasse, DialogueConflit, EtatCompteAnnotations, cibleDe, classeDepuisUrl, useClasseProjection, useCompteAnnotations, usePublication, useSortieCompte } from './AnnotationsClasse'
 import { DialogueQuitter, PaletteExport, useExportAnnote, useResume } from './ExportAnnote'
+import { BoutonChoixPages, HotePanneauChoixPages, usePagesPartagees } from './ChoixPages'
 import { DialogueFinProjection, useMatiereProjection } from './MatiereFinProjection'
 import type { PropositionMatiere } from '../../lib/projection/matiereProjetee'
 import { BoutonPoints, PanneauPoints, ParticipationProjetee, ReglagesParticipationDialogue, useParticipation } from './Participation'
@@ -498,18 +499,22 @@ function useAnnotationsProjection(chapter: ChapterContent, diapos: DonneesDiapo[
   const sauver = useConservation(chapter, annotations, projection.etat, synchro ? surSauve : undefined)
   useSortieCompte(synchro)
   const cp = useClasseProjection({ chapter, projection, annotations, sauver, synchro, role })
-  const pub = usePublication({ chapter, choix, diapos, annotations, projection, cp })
-  const exp = useExportAnnote(chapter, choix, diapos, annotations, projection.etat)
+  // « Choisir les pages à partager » (13/12/2026) : le même choix pour la publication et les téléchargements annotés.
+  const partage = usePagesPartagees(chapter, diapos, annotations, projection.etat)
+  const pub = usePublication({ chapter, choix, diapos, annotations, projection, cp, retirees: partage.retirees })
+  const exp = useExportAnnote(chapter, choix, diapos, annotations, projection.etat, partage.retirees)
   const resume = useResume(annotations, projection.etat)
   const page = clePageCourante(projection.etat, diapos)
   const blanche = projection.pageBlanche()
+  const { oublier: oublierChoix } = partage
   const nouvelleSeance = useCallback(() => {
     annotations.toutEffacer()
     projection.oublierPagesBlanches()
     projection.oublierExercices()
+    oublierChoix()
     window.setTimeout(sauver, 0)
-  }, [annotations, projection, sauver])
-  return { annotations, exp, resume, page, blanche, nouvelleSeance, cp, pub, synchro }
+  }, [annotations, projection, sauver, oublierChoix])
+  return { annotations, exp, resume, page, blanche, nouvelleSeance, cp, pub, synchro, partage }
 }
 
 /** En-tête de la palette « Télécharger » (vue qui pilote) : classe de la projection et état du compte. */
@@ -520,6 +525,12 @@ function EnTeteCompte({ ann }: { ann: ReturnType<typeof useAnnotationsProjection
       <EtatCompteAnnotations synchro={ann.synchro} />
     </>
   )
+}
+
+/** « Choisir les pages… · 14 pages sur 14 » dans la palette ou une boîte de fin (occupé pendant un export ou une publication). */
+function ChoixPagesDe({ ann, variante }: { ann: ReturnType<typeof useAnnotationsProjection>; variante: 'palette' | 'boite' | 'fin' }) {
+  const occupe = ann.exp.etat.encours !== null || ann.pub.etat.phase === 'encours'
+  return <BoutonChoixPages partage={ann.partage} variante={variante} disabled={occupe} />
 }
 
 function Conflit({ ann }: { ann: ReturnType<typeof useAnnotationsProjection> }) {
@@ -725,7 +736,7 @@ function VueDiapos({
         basculerPleinEcran={basculer}
         quitter={quitter}
         magasin={magasin}
-        paletteExport={role === 'diapos' ? undefined : <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} />}
+        paletteExport={role === 'diapos' ? undefined : <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} choixPages={<ChoixPagesDe ann={ann} variante="palette" />} />}
         outilsO={
           role === 'diapos' ? (
             part.affiche.actif ? <BoutonPoints part={part} actif={part.affiche.visible} onClick={() => part.majAffiche((a) => ({ ...a, visible: !a.visible }))} /> : undefined
@@ -756,11 +767,12 @@ function VueDiapos({
       {outils.ensemble && <VueEnsemble chapter={chapter} diapos={diapos} projection={projection} fermer={() => setOutils((o) => ({ ...o, ensemble: false }))} />}
       {demandeQuitter &&
         (proposition ? (
-          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
+          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} choixPages={<ChoixPagesDe ann={ann} variante="fin" />} />
         ) : (
-          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
+          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} choixPages={<ChoixPagesDe ann={ann} variante="boite" />} />
         ))}
       {role !== 'diapos' && !demandeQuitter && <Conflit ann={ann} />}
+      {role !== 'diapos' && <HotePanneauChoixPages partage={ann.partage} chapter={chapter} nomClasse={ann.cp.classe ? (ann.cp.nomClasse ?? '') : null} />}
       {accueil && (
         <div className="projection-accueil" role="dialog" aria-modal="true" aria-labelledby="projection-accueil-titre" onClick={(e) => e.stopPropagation()}>
           <div>
@@ -964,7 +976,7 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
 
       {outils.menuExport && (
         <div className="prof-export">
-          <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} compacte nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} />
+          <PaletteExport exp={ann.exp} resume={ann.resume} nouvelleSeance={ann.nouvelleSeance} compacte nomClasse={ann.cp.nomClasse} enTete={<EnTeteCompte ann={ann} />} choixPages={<ChoixPagesDe ann={ann} variante="palette" />} />
         </div>
       )}
       <div className="prof-corps">
@@ -1100,11 +1112,12 @@ function VuePresentateur({ chapter, diapos, choix, gardees, classe }: { chapter:
       {outils.ensemble && <VueEnsemble chapter={chapter} diapos={diapos} projection={projection} fermer={() => setOutils((o) => ({ ...o, ensemble: false }))} />}
       {demandeQuitter &&
         (proposition ? (
-          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
+          <DialogueFinProjection proposition={proposition} matiere={matiere} exp={ann.exp} resume={ann.resume} annotations={aDesAnnotations({ pages: ann.annotations.instantane(), blanches: etat.blanches, exercices: etat.exercices })} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} choixPages={<ChoixPagesDe ann={ann} variante="fin" />} />
         ) : (
-          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} />
+          <DialogueQuitter exp={ann.exp} resume={ann.resume} quitter={quitterVraiment} fermer={() => setDemandeQuitter(false)} publication={<BlocPublier pub={ann.pub} />} compte={!!ann.synchro && ann.synchro.statut.etat !== 'absente'} choixPages={<ChoixPagesDe ann={ann} variante="boite" />} />
         ))}
       {!demandeQuitter && <Conflit ann={ann} />}
+      <HotePanneauChoixPages partage={ann.partage} chapter={chapter} nomClasse={ann.cp.classe ? (ann.cp.nomClasse ?? '') : null} />
       {aide.planche && <PlancheRaccourcis aide={aide} mode="prof" />}
       {aide.visite && !aide.planche && <VisiteProjection aide={aide} mode="prof" />}
       <DialogueEnregistrer rec={rec} chapter={chapter} />

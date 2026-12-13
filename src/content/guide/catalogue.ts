@@ -32,6 +32,14 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'PowerPoint et PDF annotés', texte: 'Télécharger les diapos avec vos annotations ; « Nouvelle séance » efface.', ou: 'Barre du bas › Télécharger' },
       { titre: 'Publier le cours pour la classe', texte: 'Vos élèves revoient les diapos annotées du jour, jusqu’à ce que vous retiriez.', ou: 'Lanceur', fiche: 'preparer-projeter' },
       { titre: 'Noter la séance en quittant', texte: 'Pendant une heure de cours, la matière montrée est proposée, déjà cochée.', ou: 'Projection › Quitter' },
+      {
+        titre: 'Choisir les pages à partager',
+        texte: 'Une vignette par diapo, feuille ajoutée ou écran du générateur annoté : cochez ce qui part dans le PowerPoint, le PDF et la publication. Tout est coché d’office.',
+        ou: 'Télécharger › Choisir les pages…, ou la boîte de fin',
+        fiche: 'preparer-projeter',
+        nouveau: true,
+        motsCles: 'partager pages diapos feuilles vignettes publier choisir retirer seulement annoté',
+      },
     ],
   },
   {

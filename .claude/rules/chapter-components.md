@@ -539,6 +539,65 @@ blanches multiples, traceur de fonctions ; dossier de travail `projection-annote
     blanche, annotations peintes par-dessus : `CalquesPeints` = courbes, surligneur en `multiply`, stylo ; étiquettes
     `CalqueEtiquettes`) ; ‹ › / flèches / glisser, aucun outil d'écriture, rien d'enregistré ; « Télécharger en PDF »
     (fabriqué sur l'appareil de l'élève) et « PDF du professeur » (URL signée).
+- **Choisir les pages à partager** (demande du professeur du 13/12/2026 : « qu'on puisse décider de choisir les diapos et
+  feuilles ajoutées lorsqu'on partage la projection » ; toutes les recommandations acceptées) — logique PURE
+  `lib/projection/choixPages.ts` (`Element` et `elementsAnnotes` y vivent, réexportés par `exportPptx.tsx`), côté React
+  `ChoixPages.tsx` (léger : `usePagesPartagees`, `BoutonChoixPages`, `HotePanneauChoixPages`, `choix-pages.css`) et
+  `PanneauChoixPages.tsx` (chargé À LA DEMANDE, `lazy`) :
+  - **Une page** = ce que l'export produit (`elementsAnnotes`, même ordre) : chaque diapo (`d:<clé>`), chaque feuille ajoutée
+    ÉCRITE (`b:<id>`), chaque écran de générateur annoté (`x:<id>…`). Le choix = ensemble de clés RETIRÉES : vide d'office
+    (TOUT coché = le comportement d'avant, rien ne change si le professeur ne touche à rien) ; une page ajoutée après coup
+    arrive cochée ; seules les clés des pages qui existent sont gardées (`retireesExistantes`).
+  - **Le MÊME choix** vaut pour les PowerPoint / PDF annotés téléchargés (`useExportAnnote(…, retirees)` →
+    `telechargerProjection(…, { garder })`, option `garder(page)` qui filtre `elementsAnnotes` ; aucune page → erreur
+    « Aucune page choisie ») ET pour « Publier sur la page de la classe » (`usePublication({ …, retirees })` : copie
+    `donneesPartagees`, `choixAPublier`, PDF allégé filtré) — jamais les annotations gardées (navigateur, compte), qui ne
+    changent pas.
+  - **Où** (jamais une boîte de plus) : bouton « Choisir les pages… · 14 pages sur 14 » dans la palette « Télécharger » (barre
+    du bas ; menu « Télécharger » de la vue du professeur en deux écrans — le choix se fait là, jamais à l'écran de la classe),
+    lien dans la boîte « Télécharger vos annotations ? » (au-dessus de « Publier… ») et dans la boîte de fin « Matière vue »
+    (sous le résumé des annotations). Désactivé pendant un export ou une publication.
+  - **Panneau** (`role="dialog"`, `aria-modal`, posé dans `document.body`, z-index 1000, boîte TOUJOURS claire comme les
+    autres boîtes de la projection) : « Choisir les pages à partager », phrase « Ce choix vaut pour le PowerPoint, le PDF et la
+    publication sur la page de la 4e C. Vos annotations ne changent pas… » (« Sans classe » : « … pour le PowerPoint et le PDF
+    annotés »), « Tout cocher », « Seulement ce que j'ai annoté »
+    (`retireesSaufAnnotees` : diapos sans trait retirées ; feuilles et écrans gardés), « n pages sur m » (`aria-live`) ; une
+    section par point (« Point 3 · Titre », numéro du professeur) avec « Tout le point » (case indéterminée à moitié) et
+    « k / n » ; une carte par page = vraie `<input type="checkbox">` dont l'étiquette est le libellé complet (« Diapo 3 —
+    L'essentiel », « Feuille ajoutée 1 après la diapo 3 », « Écran du générateur gen7 n° 2 (étape 2) après la diapo 5 » ;
+    atelier : « Atelier — titre » sans « Manipule toi-même »), la vignette (`inert`, `aria-hidden`) et « Annotée » / « Feuille
+    ajoutée » / « Écran du générateur » / « Pas partagée » (carte décochée : pointillés, vignette grisée). Pied : message,
+    « Annuler », « Valider · n pages sur m » (désactivé à 0 page : « Choisissez au moins une page. »). BROUILLON : Valider
+    garde, Annuler / Échap laissent le choix d'avant. Focus sur « Tout cocher » à l'ouverture, Tab / Maj+Tab piégés, focus
+    ramené dedans s'il sort, rendu à l'élément qui l'a ouvert (bouton de la palette, lien de la boîte). Toutes les touches
+    s'arrêtent au panneau (écouteur `keydown` sur le panneau, `stopPropagation` : ni →, ni G, ni B pour la projection) ; les
+    écouteurs Échap EN CAPTURE posés plus tôt sur `window` (boîtes de fin `DialogueQuitter` / `DialogueFinProjection`,
+    `Posees`, `Copier`, `ObjetsPage`) testent `panneauChoixPagesOuvert()` (compteur du module) et laissent faire. Le voile
+    arrête clic / pointeur (la palette ne se referme pas, pas de « glisser » de diapo).
+  - **Vignettes** : `PageLecture(…, vignette)` (la lecture seule des élèves : diapo en mode `vignette` — atelier non monté —,
+    feuille avec son fond, écran du générateur figé, annotations peintes par-dessus), toiles RÉDUITES (`CalquesPeints` `k` =
+    0,36 → 461 × 259 px au lieu de 2 560 × 1 440 : une trentaine de vignettes ne pèsent rien), mises à l'échelle par requête de
+    conteneur (`100cqw / 1280px`, comme la vue d'ensemble), rendues quand elles approchent de la zone visible
+    (`IntersectionObserver`, marge 300 px).
+  - **Mémoire de la séance** : `sessionStorage` `projection-pages-partagees:<clé de conservation>` (chapitre et classe : une
+    autre classe a son propre choix), try/catch ; rouvrir le panneau ou recharger la page retrouve les cases ; « Nouvelle
+    séance » l'oublie.
+  - **Publication** (0020, AUCUNE migration — `comptes.md`) : clé `choix.pages` = `{ sauf: [...] }` ou `{ seulement: [...] }`
+    (la plus courte, clés stables), absente si tout est gardé (`choix` identique à avant) ; un point sans aucune page gardée
+    quitte `etapes` ; les annotations des pages retirées quittent la copie (`donneesPartagees` : traits d'une diapo retirée,
+    feuille ajoutée retirée et sa vue, écran figé et exercice sans écran gardé). Séance démesurée : si la liste « sauf »
+    dépasse 8 000 octets, les clés `b:` / `x:` (déjà absentes de la copie) la quittent. Mesuré : pire chapitre du site
+    (5e-6h « Dérivées et applications », 421 pages, une sur deux décochée) 5 684 octets.
+  - **Lecture seule des élèves** (`RevoirCours.tsx`) : `filtreChoixPublie(cours.choix?.pages)` sur `elementsAnnotes`, à l'écran
+    ET pour « Télécharger en PDF » (`garder`) ; publication d'avant (sans clé) ou clé abîmée (`lireChoixPages` tolérant, 1 500
+    clés au plus) : tout, comme avant.
+  - Vérifications : `node scripts/verif-projection/tester-choix-pages.mjs` (63 tests purs, chargés par `vite.ssrLoadModule` :
+    `chaptersIndex.ts` tire le registre des générateurs, qu'esbuild seul n'empaquette plus) ;
+    `scripts/verif-projection/verif-choix-pages.mjs <build de test> <captures>` (Playwright, séance SEMÉE dans IndexedDB :
+    2 diapos annotées, 2 feuilles, gen7 avec 2 écrans figés ; 80 vérifications : défaut identique à avant, palette, panneau,
+    focus / Échap / touches, vignettes encrées, rechargement, « Seulement ce que j'ai annoté », « Tout le point », pages
+    décochées absentes du PDF / PowerPoint téléchargés, de la copie, du PDF publié, de la lecture seule et du PDF de l'élève,
+    ancienne publication, clé abîmée, 1 280 / 1 024 px, clair / sombre, cibles ≥ 44 px, vue du professeur, 0 erreur console).
 - **« Nouvelle séance »** (palette Télécharger) : confirmation DANS la palette (« Tout effacer » /
   « Annuler ») → `toutEffacer` (diffusé) + `oublierPagesBlanches` + enregistrement immédiat (entrée
   supprimée) — de la classe choisie seulement.

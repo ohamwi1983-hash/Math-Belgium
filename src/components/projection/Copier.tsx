@@ -13,6 +13,7 @@ import { copierDuGenerateur, demanderCopie, iframeGenerateur } from './copieGene
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { Projection } from './useProjection'
+import { panneauChoixPagesOuvert } from './ChoixPages'
 import './ecran-blanc.css'
 
 /**
@@ -140,6 +141,7 @@ export function SelectionCopie({
   etat.current = { cadre, finir }
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
+      if (panneauChoixPagesOuvert()) return
       if (e.key !== 'Escape') return
       e.stopPropagation()
       e.preventDefault()

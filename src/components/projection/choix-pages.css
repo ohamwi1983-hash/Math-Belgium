@@ -1,0 +1,82 @@
+/* « Choisir les pages à partager » (projection annotée, 13/12/2026). Boîte TOUJOURS claire (`.theme-clair`, comme les
+   autres boîtes de la projection), au-dessus de tout (posée dans `document.body`). Vignettes 16:9 mises à l'échelle par
+   une requête de conteneur (même technique que la vue d'ensemble). */
+.cp-voile {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgb(17 23 29 / 0.72); box-sizing: border-box;
+}
+.cp-panneau {
+  display: flex; flex-direction: column; width: 100%; max-width: 1120px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  box-sizing: border-box; border-radius: 16px; background: var(--surface); color: var(--ink); font-family: var(--sans);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35); color-scheme: light; overflow: hidden;
+}
+.cp-tete { flex: none; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 14px; border-bottom: 1px solid var(--line-soft); }
+.cp-titre { margin: 0; font: 600 1.5rem/1.2 var(--serif); color: var(--ink); }
+.cp-texte { margin: 0; font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft); }
+.cp-raccourcis { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.cp-compte { margin-left: auto; font: 600 0.95rem var(--mono); color: var(--ink); }
+
+.cp-bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+  font: 600 0.95rem/1.25 var(--sans); cursor: pointer; text-align: center;
+}
+.cp-bouton:hover:not(:disabled) { border-color: var(--accent-soft-line); color: var(--accent-ink); }
+.cp-bouton-plein { background: var(--accent); border-color: var(--accent); color: #fff8f0; }
+.cp-bouton-plein:hover:not(:disabled) { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff8f0; }
+.cp-bouton:disabled { opacity: 0.5; cursor: default; }
+.cp-bouton:focus-visible, .cp-panneau input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.cp-liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 6px 24px 16px; background: var(--surface-2); overscroll-behavior: contain; }
+.cp-point { padding: 12px 0 6px; border-bottom: 1px solid var(--line-soft); }
+.cp-point:last-child { border-bottom: 0; }
+.cp-point-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 8px; }
+.cp-point-titre { margin: 0; flex: 1 1 260px; min-width: 0; font: 600 1.05rem/1.3 var(--serif); color: var(--ink); overflow-wrap: anywhere; }
+.cp-tout-point {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); cursor: pointer; font: 600 0.92rem var(--sans); color: var(--ink);
+}
+.cp-tout-point input, .cp-page-case input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--good); cursor: pointer; }
+.cp-point-compte { font: 500 0.85rem var(--mono); color: var(--ink-soft); }
+
+.cp-grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.cp-page {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; box-sizing: border-box; padding: 8px; border: 2px solid var(--line-soft);
+  border-radius: 10px; background: var(--surface); cursor: pointer;
+}
+.cp-page:hover { border-color: var(--accent-soft-line); }
+.cp-page:has(input:checked) { border-color: #8cc3a2; }
+.cp-page:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cp-page.retiree { background: var(--surface-2); border-style: dashed; }
+.cp-page-case { display: flex; align-items: flex-start; gap: 8px; min-height: 30px; font-size: 0.85rem; line-height: 1.3; color: var(--ink); }
+.cp-page-nom { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.cp-vignette {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; border: 1px solid var(--line-soft);
+  background: #fbfaf7; container-type: inline-size; pointer-events: none;
+}
+.cp-vignette-page { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; transform: scale(calc(100cqw / 1280px)); }
+.cp-page.retiree .cp-vignette { opacity: 0.4; filter: grayscale(1); }
+.cp-page-etat { min-height: 1.2em; font: 600 0.78rem var(--mono); letter-spacing: 0.02em; color: var(--ink-soft); }
+.cp-page.retiree .cp-page-etat { color: var(--bad); }
+
+.cp-pied { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 24px 16px; border-top: 1px solid var(--line-soft); background: var(--surface); }
+.cp-message { margin: 0 auto 0 0; flex: 1 1 240px; font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); }
+.cp-message.erreur { color: var(--bad); font-weight: 600; }
+
+/* Bouton « Choisir les pages… · 14 pages sur 14 » dans les boîtes existantes. */
+.choix-pages-lien {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent-ink, #7a3c11);
+  font: 600 0.95rem/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
+}
+.choix-pages-lien:disabled { opacity: 0.5; cursor: default; }
+.choix-pages-lien:focus-visible { outline: 3px solid #b65c1f; outline-offset: 2px; }
+.projection-accueil .choix-pages-lien { color: #7a3c11; align-self: flex-start; }
+.choix-pages-partiel { font-weight: 700; }
+.mv-dialogue .choix-pages-lien { align-self: flex-start; }
+
+@media (max-width: 640px) {
+  .cp-tete, .cp-pied { padding-left: 16px; padding-right: 16px; }
+  .cp-liste { padding-left: 16px; padding-right: 16px; }
+  .cp-grille { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .cp-compte { margin-left: 0; }
+}

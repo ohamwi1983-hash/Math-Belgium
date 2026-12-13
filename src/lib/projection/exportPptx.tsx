@@ -16,14 +16,13 @@ import { MathInline } from '../../components/Math'
 import { inlinerPolices, retirerPreferenceSombre, toutesLesReglesCss } from '../export/buildHtml'
 import { downloadBlob } from '../export/downloadBlob'
 import { libelleChapitre, surtitreChapitre } from '../ordreChapitres'
-import { cleDiapo, clePageBlanche, pageBlancheUtile } from './annotations'
+import { elementsAnnotes, type Element } from './choixPages'
 import type { Courbe, DonneesAnnotations, ElementAnnotation, Epingle, PageBlanche } from './annotations'
 import { peindreCourbes, peindreTraits } from './peinture'
 import { transfoPage, versEcran } from './vue'
 import { lireFonction } from './traceur'
 import { ScenePageGenerateur, libelleExercice } from '../../components/projection/ExerciceTableau'
-import { libelleEcran, pagesAnnoteesExercice } from './exerciceTableau'
-import type { EcranGenerateur, PageExercice } from './exerciceTableau'
+import { libelleEcran } from './exerciceTableau'
 import { aDesElementsEnrichis, calculerAireCourbe } from './traceurEnrichi'
 import { notesAnalyse } from './analyse'
 import { notesStat } from './statistique'
@@ -257,13 +256,9 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 // ---------- annotations (export annoté) ----------
 
-/** Une diapo du fichier : une diapo de la projection, ou une page de l'écran blanc insérée juste après sa diapo. */
-export type Element =
-  | { genre: 'diapo'; d: DonneesDiapo; page: string; rang: number }
-  | { genre: 'blanche'; d: DonneesDiapo; p: PageBlanche; page: string; numero: number }
-  /** Écran du générateur projeté où l'on a écrit, juste après la diapo « S'entraîner » : l'écran figé quand on écrivait
-   * (`ecran`, 10/12/2026), sinon fond blanc + titre ; les traits par-dessus. */
-  | { genre: 'exercice'; d: DonneesDiapo; p: PageExercice; essai: number; etape: number; page: string; ecran?: EcranGenerateur }
+/** Une page du fichier (diapo, feuille ajoutée, écran du générateur) : `choixPages.ts` (pur), réexporté ici. */
+export type { Element } from './choixPages'
+export { elementsAnnotes } from './choixPages'
 
 const L_IMG = LARGEUR * ECHELLE_IMAGE
 const H_IMG = HAUTEUR * ECHELLE_IMAGE
@@ -441,6 +436,9 @@ export interface OptionsExport {
   sortie?: 'telecharger' | 'blob'
   /** PDF allégé (images 1 280 × 720, JPEG 0,72) : PDF stocké pour les élèves (offre gratuite : 1 Go de stockage). */
   leger?: boolean
+  /** « Choisir les pages à partager » (13/12/2026) : seules les pages (clé `d:…`, `b:…`, `x:…`) gardées sont exportées ;
+   * absent = toutes (le comportement d'avant). */
+  garder?: (page: string) => boolean
 }
 
 /** Image réduite à 1 280 × 720 (PDF allégé). */
@@ -482,7 +480,9 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
     const finales =
       options.diapos ?? (await new Promise<DonneesDiapo[]>((resolve) => racine.render(<Paginateur diapos={construireDiapos(chapter, choix)} chapter={chapter} onFini={resolve} />)))
     // Générateur projeté : une page par écran où l'on a écrit (les écrans restés vierges ne sont pas exportés).
-    const elements = elementsAnnotes(finales, ann)
+    const toutes = elementsAnnotes(finales, ann)
+    const elements = options.garder ? toutes.filter((e) => options.garder!(e.page)) : toutes
+    if (elements.length === 0) throw new Error('Aucune page choisie')
     const annote = elements.some((e) => e.genre !== 'diapo' || (pages.get(e.page)?.length ?? 0) > 0)
     const planche = await new Promise<HTMLElement>((resolve) => racine.render(<Planche elements={elements} pages={pages} chapter={chapter} diapos={finales} pret={resolve} natifs={format === 'pptx'} />))
     await document.fonts?.ready
@@ -660,30 +660,11 @@ export async function telechargerProjection(chapter: ChapterContent, choix: Pick
   }
 }
 
-/** Pages dans l'ordre de l'export : chaque diapo, puis ses pages blanches ÉCRITES et ses écrans de générateur annotés. */
-export function elementsAnnotes(finales: DonneesDiapo[], ann: DonneesAnnotations | null): Element[] {
-  const pages = new Map(ann?.pages ?? [])
-  const exercices = ann?.exercices ?? {}
-  const elements: Element[] = []
-  finales.forEach((d, rang) => {
-    elements.push({ genre: 'diapo', d, page: cleDiapo(d.cle), rang })
-    let numero = 0
-    for (const p of ann?.blanches[d.cle] ?? []) if (pageBlancheUtile(p, pages)) elements.push({ genre: 'blanche', d, p, page: clePageBlanche(p.id), numero: ++numero })
-    for (const p of exercices[d.cle] ?? [])
-      for (const x of pagesAnnoteesExercice(p, pages)) {
-        const ecran = ann?.ecrans?.[x.cle]
-        elements.push({ genre: 'exercice', d, p, essai: x.essai, etape: x.etape, page: x.cle, ...(ecran ? { ecran } : {}) })
-      }
-  })
-  return elements
-}
-
 /** Annotations peintes (lecture seule) : courbes, surligneur (multiply, comme au tableau), stylo — net à `k` fois. */
-function CalquesPeints({ elements, page }: { elements: ElementAnnotation[]; page: PageBlanche | null }) {
+function CalquesPeints({ elements, page, k = 2 }: { elements: ElementAnnotation[]; page: PageBlanche | null; k?: number }) {
   const courbes = useRef<HTMLCanvasElement>(null)
   const fluo = useRef<HTMLCanvasElement>(null)
   const stylo = useRef<HTMLCanvasElement>(null)
-  const k = 2
   useEffect(() => {
     const xf = fluo.current?.getContext('2d')
     const xs = stylo.current?.getContext('2d')
@@ -692,13 +673,13 @@ function CalquesPeints({ elements, page }: { elements: ElementAnnotation[]; page
     peindreTraits(xf, xs, elements, k, transfoPage(page))
     const liste = elements.filter((e): e is Courbe => e.genre === 'courbe')
     if (page && !aireRevolution(page, elements)) peindreCourbes(xc, liste, page, k, elements)
-  }, [elements, page])
+  }, [elements, page, k])
   const style = { position: 'absolute' as const, left: 0, top: 0, width: LARGEUR, height: HAUTEUR, pointerEvents: 'none' as const }
   return (
     <>
-      <canvas ref={courbes} width={LARGEUR * k} height={HAUTEUR * k} style={style} aria-hidden="true" />
-      <canvas ref={fluo} width={LARGEUR * k} height={HAUTEUR * k} style={{ ...style, mixBlendMode: 'multiply' }} aria-hidden="true" />
-      <canvas ref={stylo} width={LARGEUR * k} height={HAUTEUR * k} style={style} aria-hidden="true" />
+      <canvas ref={courbes} width={Math.round(LARGEUR * k)} height={Math.round(HAUTEUR * k)} style={style} aria-hidden="true" />
+      <canvas ref={fluo} width={Math.round(LARGEUR * k)} height={Math.round(HAUTEUR * k)} style={{ ...style, mixBlendMode: 'multiply' }} aria-hidden="true" />
+      <canvas ref={stylo} width={Math.round(LARGEUR * k)} height={Math.round(HAUTEUR * k)} style={style} aria-hidden="true" />
     </>
   )
 }
@@ -708,13 +689,14 @@ function CalquesPeints({ elements, page }: { elements: ElementAnnotation[]; page
  * révélé) ou la page blanche / l'écran du générateur, et les annotations du professeur par-dessus — mêmes pièces que
  * l'export (fond, objets, étiquettes), aucun outil d'écriture.
  */
-export function PageLecture({ e, pages, chapter, diapos }: { e: Element; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[] }) {
+export function PageLecture({ e, pages, chapter, diapos, vignette = false }: { e: Element; pages: Map<string, ElementAnnotation[]>; chapter: ChapterContent; diapos: DonneesDiapo[]; vignette?: boolean }) {
   const liste = pages.get(e.page) ?? []
   const blanche = e.genre === 'blanche' ? e.p : null
   return (
     <div className="lecture-page" style={{ width: LARGEUR, height: HAUTEUR, position: 'relative' }}>
       {e.genre === 'diapo' ? (
-        <Diapo diapo={e.d} chapter={chapter} pas={e.d.pas} mode="direct" debut={0} />
+        // Vignette (« Choisir les pages à partager », 13/12/2026) : même rendu que la vue d'ensemble (atelier non monté).
+        <Diapo diapo={e.d} chapter={chapter} pas={e.d.pas} mode={vignette ? 'vignette' : 'direct'} debut={0} />
       ) : e.genre === 'exercice' ? (
         <ScenePageGenerateur titre={titreEntrainement(e.d)} p={e.p} essai={e.essai} etape={e.etape} ecran={e.ecran} />
       ) : (
@@ -727,7 +709,8 @@ export function PageLecture({ e, pages, chapter, diapos }: { e: Element; pages: 
       )}
       {e.genre === 'blanche' && <SolideExport elements={liste} page={e.p} />}
       {e.genre === 'blanche' && aDesObjets(liste) && <ObjetsExport elements={liste} page={e.p} diapos={diapos} chapter={chapter} />}
-      {liste.length > 0 && <CalquesPeints elements={liste} page={blanche} />}
+      {/* Vignette : toiles réduites (≈ 450 px de large, net sur un écran à densité 2) au lieu de 2 560 px. */}
+      {liste.length > 0 && <CalquesPeints elements={liste} page={blanche} k={vignette ? 0.36 : 2} />}
       {aDesEtiquettes(liste, blanche, false) && (
         <div className="lecture-calque" style={{ position: 'absolute', left: 0, top: 0, width: LARGEUR, height: HAUTEUR, pointerEvents: 'none' }}>
           <CalqueEtiquettes elements={liste} page={blanche} natifs={false} />

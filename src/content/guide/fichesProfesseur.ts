@@ -76,13 +76,13 @@ export const FICHES_PROFESSEUR: Fiche[] = [
         pastilles: [{ n: 1, repere: 'choisir' }],
       },
     ],
-    astuce: 'Pendant une heure de cours, « Quitter » propose d’enregistrer dans Mes classes la matière que vous venez de montrer, déjà cochée.',
+    astuce: 'Pendant une heure de cours, « Quitter » propose d’enregistrer dans Mes classes la matière que vous venez de montrer, déjà cochée. Avant de télécharger ou de publier, **Choisir les pages…** retire les diapos ou les feuilles ajoutées que vous ne voulez pas partager.',
     voirAussi: [
       { lien: P + 'deux-ecrans', libelle: 'Projeter sur deux écrans', icone: 'ecran', ton: 'accent' },
       { lien: P + 'instruments', libelle: 'Écrire et utiliser les instruments', icone: 'crayon', ton: 'accent' },
       { lien: P + 'traceur', libelle: 'Utiliser le traceur', icone: 'courbe', ton: 'sky' },
     ],
-    motsCles: 'diapos diaporama projection lanceur powerpoint pdf télécommande',
+    motsCles: 'diapos diaporama projection lanceur powerpoint pdf télécommande partager pages publier',
   },
   {
     slug: 'deux-ecrans',

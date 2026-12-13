@@ -6,6 +6,8 @@ import type { MagasinAnnotations } from './magasinAnnotations'
 import { donneesAnnotations, useVersionAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import type { EtatProjection } from './useProjection'
+import { pageGardee, type PagesRetirees } from '../../lib/projection/choixPages'
+import { panneauChoixPagesOuvert } from './ChoixPages'
 
 export type FormatExport = 'pptx' | 'pdf'
 
@@ -20,7 +22,7 @@ export interface EtatExport {
  * en image transparente par-dessus et les pages de l'écran blanc insérées après leur diapo
  * (`lib/projection/exportPptx.tsx`, chargé à la demande avec `pptxgenjs` ou `jspdf`).
  */
-export function useExportAnnote(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, diapos: DonneesDiapo[], annotations: MagasinAnnotations, etat: EtatProjection) {
+export function useExportAnnote(chapter: ChapterContent, choix: Pick<ChoixProjection, 'etapes' | 'inclure'>, diapos: DonneesDiapo[], annotations: MagasinAnnotations, etat: EtatProjection, retirees?: PagesRetirees) {
   const [e, setE] = useState<EtatExport>({ encours: null, texte: '', erreur: false })
   const etatRef = useRef(etat)
   etatRef.current = etat
@@ -37,6 +39,8 @@ export function useExportAnnote(chapter: ChapterContent, choix: Pick<ChoixProjec
           format,
           annotations: donneesAnnotations(annotations, etatRef.current),
           diapos,
+          // « Choisir les pages à partager » (13/12/2026) : seulement les pages cochées (toutes par défaut).
+          ...(retirees && retirees.size ? { garder: pageGardee(retirees) } : {}),
           progression: (fait, n) => setE({ encours: format, texte: `${nom} : diapo ${fait} sur ${n}…`, erreur: false }),
         })
         setE({ encours: null, texte: `${nom} annoté téléchargé.`, erreur: false })
@@ -49,7 +53,7 @@ export function useExportAnnote(chapter: ChapterContent, choix: Pick<ChoixProjec
         enCours.current = false
       }
     },
-    [chapter, choix, diapos, annotations],
+    [chapter, choix, diapos, annotations, retirees],
   )
   return { etat: e, lancer }
 }
@@ -81,11 +85,14 @@ export function PaletteExport({
   compacte = false,
   nomClasse = null,
   enTete,
+  choixPages,
 }: {
   exp: ExportAnnote
   resume: { diapos: number; blanches: number }
   nouvelleSeance: () => void
   compacte?: boolean
+  /** « Choisir les pages… · 14 pages sur 14 » (13/12/2026) : vaut pour le PowerPoint, le PDF et la publication. */
+  choixPages?: ReactNode
   /** Classe de la projection (09/12/2026) : « Nouvelle séance » n'efface que la sienne. */
   nomClasse?: string | null
   /** Choix de la classe et état du compte (vue qui pilote). */
@@ -130,6 +137,7 @@ export function PaletteExport({
           <button type="button" className="projection-duree export-bouton" disabled={occupe} title="Une page par diapo, annotations et pages blanches comprises" onClick={() => void exp.lancer('pdf')}>
             <Pictogramme nom="telecharger" taille={18} /> PDF annoté
           </button>
+          {choixPages}
           <span className="export-resume">{exp.etat.texte || texteResume(resume)}</span>
           <span className="projection-separateur" aria-hidden="true" />
           <button type="button" className="projection-duree" disabled={occupe} title="Effacer toutes les annotations de ce chapitre (après confirmation)" onClick={() => setConfirmer(true)}>
@@ -155,6 +163,7 @@ export function DialogueQuitter({
   fermer,
   publication,
   compte = false,
+  choixPages,
 }: {
   exp: ExportAnnote
   resume: { diapos: number; blanches: number }
@@ -164,10 +173,14 @@ export function DialogueQuitter({
   publication?: ReactNode
   /** Gardées aussi dans le compte du professeur. */
   compte?: boolean
+  /** « Choisir les pages… · 14 pages sur 14 » (13/12/2026), DANS cette boîte (jamais une boîte de plus). */
+  choixPages?: ReactNode
 }) {
   const occupe = exp.etat.encours !== null
   useEffect(() => {
     const surTouche = (e: KeyboardEvent) => {
+      // Panneau « Choisir les pages » ouvert par-dessus : Échap le referme, lui seul.
+      if (panneauChoixPagesOuvert()) return
       if (e.key === 'Escape' && !occupe) {
         e.preventDefault()
         e.stopPropagation()
@@ -187,6 +200,7 @@ export function DialogueQuitter({
         <p id="quitter-texte">
           {texteResume(resume)}. Elles restent gardées dans ce navigateur{compte ? ' et dans votre compte' : ''} : vous les retrouverez en relançant la projection de ce chapitre.
         </p>
+        {choixPages}
         {publication}
         <div className="projection-accueil-actions">
           <button type="button" className="projection-bouton-plein" autoFocus disabled={occupe} onClick={() => void telecharger('pptx')}>

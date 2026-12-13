@@ -14,6 +14,7 @@
  * - Classe proposée au lancement : celle de l'heure en cours (horaire), sinon la dernière choisie pour ce chapitre,
  *   sinon « Sans classe ».
  */
+import { lireChoixPages, type ChoixPagesPublie } from './choixPages'
 import type { DonneesAnnotations } from './annotations'
 import { compressionDisponible, decompressionDisponible, gunzipBase64, gzipBase64 } from '../questionsFigees'
 
@@ -258,6 +259,9 @@ const lireTrie = (cours: CoursProjete[]) => [...cours].sort((a, b) => (a.jour ==
 export interface ChoixPublie {
   etapes: string[]
   inclure: string[]
+  /** « Choisir les pages à partager » (13/12/2026, aucune migration : `choix` est un objet jsonb libre ≤ 8 000 octets) :
+   * pages retirées (`sauf`) ou gardées (`seulement`), la liste la plus courte ; absente = tout (publication d'avant). */
+  pages?: ChoixPagesPublie
 }
 
 export function lireChoixPublie(brut: unknown): ChoixPublie | null {
@@ -265,5 +269,7 @@ export function lireChoixPublie(brut: unknown): ChoixPublie | null {
   const c = brut as Partial<ChoixPublie>
   const ok = (l: unknown): l is string[] => Array.isArray(l) && l.length <= 80 && l.every((x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(x))
   if (!ok(c.etapes) || !ok(c.inclure)) return null
-  return { etapes: c.etapes, inclure: c.inclure }
+  // Clé `pages` abîmée : ignorée (tout est affiché ; les annotations retirées ne sont de toute façon pas dans la copie).
+  const pages = lireChoixPages((c as { pages?: unknown }).pages)
+  return { etapes: c.etapes, inclure: c.inclure, ...(pages ? { pages } : {}) }
 }
