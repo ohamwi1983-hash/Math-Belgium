@@ -905,5 +905,26 @@
     { "mot": "critère", "formes": ["critères"] },
     { "mot": "hypothèse", "formes": ["hypothèses"] },
     { "mot": "thèse" }
+  ],
+  "vecteurs-espace": [
+    { "mot": "repère orthonormé de l'espace", "formes": ["repère de l'espace"] },
+    { "mot": "cote", "formes": ["cotes"] },
+    { "mot": "plans de coordonnées", "formes": ["plan de coordonnées"] },
+    { "mot": "coplanaires", "formes": ["coplanaire", "coplanarité"] },
+    { "mot": "linéairement dépendants", "formes": ["linéairement indépendants"] },
+    { "mot": "centre de gravité" },
+    { "mot": "travail moteur" },
+    { "mot": "travail résistant" },
+    { "mot": "composante efficace" },
+    { "mot": "joule", "formes": ["joules"] },
+    { "mot": "produit scalaire", "formes": ["produits scalaires"] },
+    { "mot": "angle entre deux vecteurs" },
+    { "mot": "carré scalaire", "formes": ["carrés scalaires"] },
+    { "mot": "projection orthogonale", "formes": ["projeté orthogonal"] },
+    { "mot": "associativité mixte" },
+    { "mot": "distributivité" },
+    { "mot": "inégalité de Cauchy-Schwarz", "formes": ["Cauchy-Schwarz"] },
+    { "mot": "théorème d'Al Kashi", "formes": ["Al Kashi"] },
+    { "mot": "théorème de la médiane" }
   ]
 }

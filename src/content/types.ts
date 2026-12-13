@@ -288,6 +288,12 @@ export type InteractiveWidgetTag =
   | 'perpendiculaire-commune-widget'
   | 'distances-cube-widget'
   | 'plan-mediateur-widget'
+  | 'repere-espace-widget'
+  | 'somme-vecteurs-espace-widget'
+  | 'coplanaires-widget'
+  | 'travail-force-widget'
+  | 'produit-scalaire-projection-widget'
+  | 'angle-vecteurs-espace-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

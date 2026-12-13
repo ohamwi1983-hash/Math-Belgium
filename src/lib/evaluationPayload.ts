@@ -2668,6 +2668,118 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: "l'Atomium", enonce: "L'Atomium est formé de neuf boules : huit ont leur centre aux sommets d'un cube posé sur un sommet (une diagonale est verticale), la neuvième est au centre du cube. a) Prouve que les centres des trois boules reliées à la boule du haut (sauf la boule centrale) sont dans un même plan horizontal. b) Prouve que les milieux des six tubes qui relient deux boules autres que celles de l'axe vertical sont dans un même plan." },
     ],
   },
+  'geometrie-vectorielle': {
+  // 5e (6h), « Géométrie vectorielle du plan et de l'espace » (chantier COURS, 13/12/2026). Appariement PAR CLÉ — la clé est le badge du
+  // bloc `exemple` ou le label de l'`exempleLibre`. Sommets ABCDEFGH : E au-dessus de A, F de B, G de C, H de D.
+    'repere-espace': [
+      { cle: "représenter le point A(1 ; 2 ; 3)", enonce: "Représente le point $A(1\\,;2\\,;3)$ dans un repère orthonormé de l'espace. Explique ta construction." },
+      { cle: "un point au-dessus, un point en dessous", enonce: "Représente les points $A(1\\,;2\\,;3)$ et $B(-1\\,;2\\,;-2)$ dans un même repère orthonormé de l'espace." },
+      { cle: "les sommets d'un parallélépipède", enonce: "Le parallélépipède rectangle $OABCDEFG$ a $O$ pour sommet ; $A$ est sur l'axe $Ox$, $C$ sur l'axe $Oy$ et $D$ sur l'axe $Oz$, avec $|OA| = 2$, $|OC| = 4$ et $|OD| = 3$. $E$, $F$ et $G$ sont au-dessus de $A$, $B$ et $C$. Donne les coordonnées des huit sommets." },
+    ],
+    'vecteurs-espace': [
+      { cle: "vecteurs égaux dans un cube", enonce: "Dans un cube $ABCDEFGH$ ($E$ au-dessus de $A$, $F$ de $B$, $G$ de $C$, $H$ de $D$), cite tous les vecteurs nommés par deux sommets qui sont égaux à $\\vec{AE}$, puis ceux qui sont opposés à $\\vec{AB}$. Justifie." },
+    ],
+    'somme-chasles': [
+      { cle: "Démonstration — l'associativité, avec trois vecteurs de l'espace", enonce: "Démontre que pour tous vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ de l'espace, $(\\vec{u} + \\vec{v}) + \\vec{w} = \\vec{u} + (\\vec{v} + \\vec{w})$." },
+      { cle: "la diagonale d'un parallélépipède", enonce: "$ABCDEFGH$ est un parallélépipède rectangle. Écris $\\vec{AB} + \\vec{DH} + \\vec{EH}$ comme un seul vecteur nommé par deux sommets." },
+      { cle: "quatre sommes dans un cube", enonce: "$ABCDEFGH$ est un cube. Écris chaque somme comme un seul vecteur nommé par deux sommets : $\\vec{CD} + \\vec{CG}$ ; $\\vec{AE} + \\vec{FG}$ ; $\\vec{EF} + \\vec{BF}$ ; $\\vec{AC} + \\vec{HD}$." },
+      { cle: "Démonstration — deux vecteurs parallèles dans un parallélépipède", enonce: "$ABCDEFGH$ est un parallélépipède rectangle. Démontre que les vecteurs $\\vec{BA} + \\vec{DB} + \\vec{BF}$ et $\\vec{FC}$ sont colinéaires." },
+    ],
+    'produit-reel': [
+      { cle: "trois points définis dans un cube", enonce: "$ABCDEFGH$ est un cube. Place les points $M$, $P$ et $N$ tels que $\\vec{AM} = \\vec{CG} + \\dfrac{1}{2}\\vec{FG}$, $\\vec{EP} = \\dfrac{1}{2}\\vec{AB} + \\dfrac{1}{2}\\vec{AC}$ et $\\vec{AN} = \\dfrac{1}{2}\\vec{BF} + \\vec{BC}$. Justifie." },
+      { cle: "un point défini par une égalité", enonce: "Le point $M$ vérifie $2\\vec{MA} + \\vec{MB} = \\vec{0}$. Exprime $\\vec{AM}$ en fonction de $\\vec{AB}$ et situe $M$." },
+    ],
+    'composantes': [
+      { cle: "composantes de AB dans l'espace", enonce: "On donne $A(1\\,;-1\\,;2)$ et $B(2\\,;3\\,;-1)$. Calcule les composantes de $\\vec{AB}$." },
+      { cle: "une combinaison de vecteurs", enonce: "On donne $A(1\\,;2\\,;-1)$, $B(2\\,;1\\,;0)$, $C(3\\,;2\\,;-7)$ et $D(1\\,;1\\,;1)$. Soit $\\vec{u} = \\vec{AB}$ et $\\vec{v} = \\vec{CD}$. Calcule les composantes de $2\\vec{u} - 3\\vec{v}$." },
+      { cle: "un point défini par une égalité vectorielle", enonce: "On donne $A(1\\,;2\\,;-1)$, $B(2\\,;1\\,;0)$ et $C(3\\,;2\\,;-7)$. Calcule les coordonnées du point $M$ tel que $\\vec{BM} = \\dfrac{1}{2}\\vec{AC}$." },
+      { cle: "Démonstration — les coordonnées du milieu", enonce: "Démontre que le milieu $M$ du segment $[AB]$ a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\dfrac{y_A+y_B}{2}\\,;\\dfrac{z_A+z_B}{2}\\right)$." },
+      { cle: "Démonstration — les coordonnées du centre de gravité", enonce: "Démontre que le centre de gravité $G$ du triangle $ABC$ a pour coordonnées les moyennes des coordonnées des trois sommets." },
+      { cle: "milieu, centre de gravité et quatrième sommet", enonce: "On donne $A(2\\,;0\\,;1)$, $B(-1\\,;3\\,;4)$ et $C(5\\,;3\\,;-2)$. Calcule les coordonnées du centre de gravité $G$ du triangle $ABC$, puis celles du point $D$ tel que $ABCD$ soit un parallélogramme." },
+      { cle: "le centre d'un parallélépipède", enonce: "Le parallélépipède rectangle $OABCDEFG$ a pour sommets $O(0\\,;0\\,;0)$, $A(2\\,;0\\,;0)$, $F(2\\,;4\\,;3)$ et $G(0\\,;4\\,;3)$. Calcule le milieu $K$ de $[AG]$ et vérifie que c'est aussi le milieu de $[OF]$." },
+    ],
+    'norme-distance': [
+      { cle: "Démonstration — la norme, par Pythagore deux fois", enonce: "Démontre que, dans un repère orthonormé de l'espace, la norme du vecteur $\\vec{u}\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ vaut $\\sqrt{x^2 + y^2 + z^2}$." },
+      { cle: "la diagonale d'un parallélépipède", enonce: "Dans un repère orthonormé, $E(2\\,;0\\,;3)$ et $F(2\\,;4\\,;3)$ sont deux sommets d'un parallélépipède rectangle de sommet $O$. Calcule $|OE|$ et $|OF|$." },
+      { cle: "la distance entre les deux avions", enonce: "Depuis une tour de contrôle (origine du repère, en km : $x$ vers l'est, $y$ vers le nord, $z$ vers le haut), deux avions sont repérés par les vecteurs $\\begin{pmatrix} 1 \\\\ 4 \\\\ 0{,}7 \\end{pmatrix}$ et $\\begin{pmatrix} 5 \\\\ 6 \\\\ 4{,}2 \\end{pmatrix}$. Calcule la distance de chaque avion à la tour, puis la distance entre les deux avions." },
+      { cle: "distance avec un paramètre", enonce: "On donne $A(1\\,;2\\,;0)$ et $B(x\\,;4\\,;-1)$. Pour quelles valeurs de $x$ a-t-on $|AB| = 3$ ?" },
+      { cle: "nature d'un triangle de l'espace", enonce: "On donne $A(2\\,;0\\,;1)$, $B(3\\,;2\\,;3)$ et $C(4\\,;1\\,;-1)$. Détermine la nature du triangle $ABC$." },
+    ],
+    'colinearite-alignement': [
+      { cle: "trois points alignés", enonce: "Les points $A(1\\,;2\\,;3)$, $B(2\\,;-1\\,;4)$ et $C(3\\,;-4\\,;5)$ sont-ils alignés ? Justifie." },
+      { cle: "trois points non alignés", enonce: "Les points $A(1\\,;-2\\,;0)$, $B(0\\,;1\\,;3)$ et $C(-1\\,;2\\,;1)$ sont-ils alignés ? Justifie." },
+      { cle: "colinéarité avec un paramètre", enonce: "On donne $A(1\\,;2\\,;-1)$, $B(-3\\,;m\\,;1)$, $C(2\\,;-1\\,;2)$ et $D(0\\,;2\\,;3)$. Quelle valeur faut-il donner à $m$ pour que $\\vec{AB}$ et $\\vec{CD}$ soient colinéaires ?" },
+      { cle: "Démonstration — une diagonale passe par un centre de gravité", enonce: "$ABCDEFGH$ est un parallélépipède et $K$ le centre de gravité du triangle $EBG$. Démontre que les points $D$, $K$ et $F$ sont alignés." },
+      { cle: "Pour aller plus loin — un quadrilatère gauche cache un parallélogramme", enonce: "$M$, $N$, $P$, $Q$ sont quatre points de l'espace. On place $A$ sur $[MN]$ et $B$ sur $[MQ]$ avec $\\vec{MA} = \\dfrac{1}{5}\\vec{MN}$ et $\\vec{MB} = \\dfrac{1}{5}\\vec{MQ}$, puis $C$ sur $[PQ]$ et $D$ sur $[PN]$ avec $\\vec{PC} = \\dfrac{1}{5}\\vec{PQ}$ et $\\vec{PD} = \\dfrac{1}{5}\\vec{PN}$. Démontre que $ABCD$ est un parallélogramme." },
+    ],
+    'coplanarite': [
+      { cle: "Démonstration — quatre points coplanaires", enonce: "Soit $A$, $B$, $C$ trois points non alignés et $D$ un point de l'espace. Démontre que $A$, $B$, $C$, $D$ sont coplanaires si et seulement s'il existe deux réels $r$ et $s$ tels que $\\vec{AD} = r\\vec{AB} + s\\vec{AC}$." },
+      { cle: "un point dans le plan (ABC) : trouver m", enonce: "On donne $A(1\\,;-2\\,;0)$, $B(0\\,;1\\,;3)$ et $C(-1\\,;2\\,;1)$. Vérifie que ces points ne sont pas alignés, puis détermine $m$ pour que $D(2\\,;-3\\,;m)$ appartienne au plan $(ABC)$." },
+      { cle: "Démonstration — deux droites sécantes donnent quatre points coplanaires", enonce: "Les points $A$, $B$, $C$, $D$, $E$ de l'espace vérifient $\\vec{AE} + 2\\vec{BE} = \\vec{0}$ et $\\vec{CE} + 3\\vec{DE} = \\vec{0}$. Démontre que $A$, $B$, $C$ et $D$ sont coplanaires." },
+      { cle: "Pour aller plus loin — un losange dans un cube", enonce: "Un cube $ABCDEFGH$ d'arête $4$ est placé dans un repère orthonormé : $A(0\\,;0\\,;0)$, $B(4\\,;0\\,;0)$, $D(0\\,;4\\,;0)$, $E(0\\,;0\\,;4)$. $I$ est le milieu de $[AE]$ et $J$ celui de $[CG]$. Démontre que $H$, $I$, $B$, $J$ sont coplanaires, puis calcule l'aire du quadrilatère $HIBJ$." },
+      { cle: "décomposer selon trois vecteurs", enonce: "Décompose $\\vec{u}\\begin{pmatrix} 5 \\\\ 1 \\\\ 3 \\end{pmatrix}$ selon $\\vec{v}\\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}$, $\\vec{w}\\begin{pmatrix} 1 \\\\ -1 \\\\ 0 \\end{pmatrix}$ et $\\vec{t}\\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}$." },
+    ],
+    'travail-force': [
+      { cle: "travail moteur, travail résistant", enonce: "Un tracteur tire une remorque avec une force de $1\\,800$ N sur $100$ m, dans le sens du déplacement. Un cycliste freine dans une descente avec une force de $50$ N sur $10$ m. Calcule le travail de chacune de ces forces et dis s'il est moteur ou résistant." },
+      { cle: "le cheval et le wagonnet", enonce: "Un cheval tire un wagonnet sur $100$ m avec une force de $1\\,800$ N qui fait un angle de $30^\\circ$ avec les rails. Puis, sur $350$ m, il tire avec une force de $1\\,500$ N sous un angle de $45^\\circ$. Calcule le travail effectué sur chaque trajet." },
+      { cle: "retenir un chariot dans une descente", enonce: "Dans une descente, une personne retient un chariot avec une corde qui tire vers le haut de la pente, avec une force de $20$ N faisant un angle de $30^\\circ$ avec la pente. Le chariot descend de $50$ m. Calcule le travail de cette force." },
+      { cle: "le monte-charge", enonce: "Un monte-charge soulève un meuble de $50$ kg de $6$ m. Le travail à fournir est-il d'environ $300$ J ou de $3\\,000$ J ? Justifie ($g = 9{,}81$ N/kg)." },
+      { cle: "Pour aller plus loin — le funiculaire et le train de charbon", enonce: "a) Un funiculaire hisse une cabine de $1{,}5$ tonne le long d'une pente de $30^\\circ$, pour un dénivelé de $120$ m. Calcule le travail que doit fournir le moteur. b) Un train de charbon de $1\\,800$ tonnes descend une pente de $2\\,\\%$ sur $2\\,500$ m à vitesse constante. Calcule le travail résistant des freins ($g = 9{,}81$ N/kg)." },
+    ],
+    'produit-scalaire': [
+      { cle: "deux produits scalaires", enonce: "Calcule $\\vec{u} \\cdot \\vec{v}$ si $\\|\\vec{u}\\| = 6$, $\\|\\vec{v}\\| = 7$ et l'angle entre les deux vecteurs vaut $40^\\circ$, puis si $\\|\\vec{u}\\| = 4{,}5$, $\\|\\vec{v}\\| = 3{,}2$ et l'angle vaut $160^\\circ$." },
+      { cle: "retrouver l'angle", enonce: "On sait que $\\|\\vec{r}\\| = 3$, $\\|\\vec{s}\\| = 2$ et $\\vec{r} \\cdot \\vec{s} = 4{,}6$. Calcule l'angle entre $\\vec{r}$ et $\\vec{s}$. Est-il possible d'avoir $\\vec{r} \\cdot \\vec{s} = 7$ ? Justifie." },
+    ],
+    'projection-orthogonale': [
+      { cle: "Démonstration — le produit scalaire par projection", enonce: "Soit $\\vec{AB}$ et $\\vec{AC}$ deux vecteurs non nuls et $E$ la projection orthogonale de $C$ sur $(AB)$. Démontre que $\\vec{AB} \\cdot \\vec{AC} = \\vec{AB} \\cdot \\vec{AE}$, en distinguant le cas d'un angle aigu, obtus ou droit." },
+      { cle: "sur un quadrillage", enonce: "Sur un quadrillage d'unité $1$, on donne $A(0\\,;0)$, $B(4\\,;0)$, $C(1\\,;1)$ et $D(4\\,;4)$. Calcule $\\vec{AB} \\cdot \\vec{CD}$ par projection." },
+      { cle: "dans un triangle équilatéral", enonce: "$ABC$ est un triangle équilatéral de côté $1$, $P$ le milieu de $[BC]$ et $R$ le milieu de $[AB]$. Calcule $\\vec{AB} \\cdot \\vec{AC}$, $\\vec{AB} \\cdot \\vec{BC}$, $\\vec{CR} \\cdot \\vec{AB}$ et $\\vec{BP} \\cdot \\vec{AB}$." },
+      { cle: "dans un cube d'arête 2", enonce: "$ABCDEFGH$ est un cube d'arête $2$. Calcule $\\vec{AB} \\cdot \\vec{GH}$, $\\vec{AE} \\cdot \\vec{FG}$, $\\vec{AC} \\cdot \\vec{AG}$ et $\\vec{AD} \\cdot \\vec{DB}$." },
+      { cle: "Pour aller plus loin — dans un tétraèdre régulier", enonce: "$SABC$ est un tétraèdre régulier d'arête $2$, $M$ le milieu de $[AB]$ et $N$ le milieu de $[SC]$. Calcule $\\vec{AB} \\cdot \\vec{BC}$ et $\\vec{AC} \\cdot \\vec{BS}$, puis démontre que $(MN)$ est perpendiculaire à $(AB)$ et à $(SC)$." },
+    ],
+    'proprietes-produit-scalaire': [
+      { cle: "Démonstration — symétrie, carré scalaire et Cauchy-Schwarz", enonce: "Démontre que $\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{u}$, que $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ et que $|\\vec{u} \\cdot \\vec{v}| \\leq \\|\\vec{u}\\| \\cdot \\|\\vec{v}\\|$ (inégalité de Cauchy-Schwarz)." },
+      { cle: "Démonstration — l'associativité mixte", enonce: "Démontre que pour tout réel $k$ et tous vecteurs $\\vec{v}$ et $\\vec{w}$, $k(\\vec{v} \\cdot \\vec{w}) = (k\\vec{v}) \\cdot \\vec{w}$." },
+      { cle: "Démonstration — la distributivité, par projection", enonce: "Démontre, à l'aide de projections orthogonales sur une droite, que $\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$." },
+      { cle: "Démonstration — développer un carré scalaire", enonce: "Démontre que $(\\vec{u} + \\vec{v})^2 = \\vec{u}^{\\,2} + 2\\,\\vec{u} \\cdot \\vec{v} + \\vec{v}^{\\,2}$ et $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2$, puis que $\\vec{u} \\cdot \\vec{v} = \\dfrac{1}{2}\\left(\\|\\vec{u} + \\vec{v}\\|^2 - \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\\right)$." },
+      { cle: "trois vecteurs de somme nulle", enonce: "Trois vecteurs vérifient $\\vec{u} + \\vec{v} + \\vec{w} = \\vec{0}$, avec $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\|\\vec{w}\\| = 5$. Calcule $\\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{w} + \\vec{w} \\cdot \\vec{u}$." },
+    ],
+    'produit-scalaire-composantes': [
+      { cle: "Démonstration — le produit scalaire avec les composantes", enonce: "Démontre que, dans un repère orthonormé de l'espace, $\\vec{u} \\cdot \\vec{v} = x_u x_v + y_u y_v + z_u z_v$." },
+      { cle: "produits scalaires avec les composantes", enonce: "Calcule $\\vec{u} \\cdot \\vec{v}$ pour $\\vec{u}\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$, puis pour $\\vec{u}\\begin{pmatrix} 1 \\\\ -1 \\\\ 2 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2 \\\\ 3 \\\\ -1 \\end{pmatrix}$, enfin pour $\\vec{u}\\begin{pmatrix} -1 \\\\ 3 \\\\ 0 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 1 \\\\ -5 \\\\ 2 \\end{pmatrix}$." },
+      { cle: "un point sur une droite, par le produit scalaire", enonce: "On donne $A(-1\\,;2\\,;3)$, $B(0\\,;4\\,;-1)$, $C(1\\,;-2\\,;3)$ et $D\\left(-2\\,;\\dfrac{1}{2}\\,;\\dfrac{3}{2}\\right)$. Calcule $\\vec{AB} \\cdot \\vec{CD}$, puis les coordonnées du point $E$ de la droite $(AB)$ tel que $\\vec{AE} \\cdot \\vec{AB} = 4$." },
+    ],
+    'angle-vecteurs': [
+      { cle: "angle de deux vecteurs du plan", enonce: "Calcule l'angle entre les vecteurs $\\vec{u}\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$." },
+      { cle: "angle de deux vecteurs de l'espace", enonce: "Calcule l'angle entre les vecteurs $\\vec{u}\\begin{pmatrix} -2 \\\\ 0 \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 1 \\\\ 2 \\\\ -3 \\end{pmatrix}$." },
+      { cle: "les angles d'un triangle de l'espace", enonce: "On donne $A(1\\,;0\\,;2)$, $B(3\\,;2\\,;1)$ et $C(0\\,;3\\,;4)$. Calcule les longueurs des côtés et les angles du triangle $ABC$." },
+    ],
+    'vecteurs-orthogonaux': [
+      { cle: "tester l'orthogonalité dans l'espace", enonce: "Les vecteurs $\\vec{u}\\begin{pmatrix} 3 \\\\ 1 \\\\ 1 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 1 \\\\ 2 \\\\ -5 \\end{pmatrix}$ sont-ils orthogonaux ? Justifie de deux façons : par le produit scalaire, puis par les normes." },
+      { cle: "Démonstration — Pythagore avec des vecteurs", enonce: "Démontre que deux vecteurs $\\vec{u}$ et $\\vec{v}$ sont orthogonaux si et seulement si $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2$." },
+      { cle: "tous les vecteurs orthogonaux à un vecteur du plan", enonce: "Dans un repère orthonormé du plan, montre que $\\vec{v}\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$ est orthogonal à $\\vec{u}\\begin{pmatrix} 5 \\\\ -2 \\end{pmatrix}$, puis trouve tous les vecteurs orthogonaux à $\\vec{u}$." },
+      { cle: "orthogonaux avec un paramètre", enonce: "Pour quelle(s) valeur(s) de $k$ les vecteurs $\\vec{u}\\begin{pmatrix} 3k+1 \\\\ 2 \\\\ k \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2k^2 \\\\ 2k+1 \\\\ 2 \\end{pmatrix}$ sont-ils orthogonaux ?" },
+      { cle: "un vecteur orthogonal à deux vecteurs", enonce: "Détermine $a$ et $b$ pour que $\\vec{w}\\begin{pmatrix} 1 \\\\ a \\\\ b \\end{pmatrix}$ soit orthogonal à $\\vec{u}\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ et à $\\vec{v}\\begin{pmatrix} 2 \\\\ -1 \\\\ 3 \\end{pmatrix}$." },
+      { cle: "parallèles ou orthogonaux selon m", enonce: "On donne $A(1\\,;2\\,;-1)$, $B(-3\\,;m\\,;1)$, $C(2\\,;-1\\,;2)$ et $D(0\\,;2\\,;3)$. Quelle valeur faut-il donner à $m$ pour que $\\vec{AB}$ et $\\vec{CD}$ soient orthogonaux ?" },
+      { cle: "Démonstration — jamais colinéaires et orthogonaux à la fois", enonce: "Démontre que deux vecteurs non nuls colinéaires ne sont jamais orthogonaux." },
+    ],
+    'al-kashi': [
+      { cle: "Démonstration — le théorème d'Al Kashi", enonce: "Dans un triangle $ABC$, on note $a = |BC|$, $b = |AC|$ et $c = |AB|$. Démontre, à l'aide du produit scalaire, que $a^2 = b^2 + c^2 - 2bc\\cos\\widehat{A}$." },
+      { cle: "un triangle donné par ses sommets", enonce: "On donne $A(1\\,;0\\,;2)$, $B(3\\,;2\\,;1)$ et $C(0\\,;3\\,;4)$. Calcule $|AB|$, $|AC|$, $|BC|$ et $\\vec{AB} \\cdot \\vec{AC}$, puis vérifie le théorème d'Al Kashi pour le côté $[BC]$." },
+      { cle: "Démonstration — la norme de la somme de deux forces", enonce: "Deux forces $\\vec{F_1}$ et $\\vec{F_2}$, de normes $F_1$ et $F_2$, font un angle $\\theta$. Démontre que la norme $R$ de leur somme vérifie $R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$." },
+      { cle: "force totale de deux forces", enonce: "Deux forces de $50$ N et de $30$ N s'exercent sur un même objet et font un angle de $60^\\circ$. Calcule la norme de leur somme." },
+      { cle: "équilibre de trois forces dans l'espace", enonce: "Un lustre immobile est soumis à son poids $\\vec{F_1}\\begin{pmatrix} 0 \\\\ 0 \\\\ -150 \\end{pmatrix}$, à la tension d'un premier câble $\\vec{F_2}\\begin{pmatrix} -60 \\\\ 40 \\\\ 80 \\end{pmatrix}$ et à la tension $\\vec{F_3}$ d'un second câble (en newtons). Détermine $\\vec{F_3}$ et son intensité." },
+    ],
+    'applications-geometriques': [
+      { cle: "Démonstration — le théorème de la médiane", enonce: "Dans un triangle $ABC$, $M$ est le milieu de $[BC]$. Démontre que $\\vec{AB} \\cdot \\vec{AC} = |AM|^2 - \\dfrac{|BC|^2}{4}$, que $|AB|^2 - |AC|^2 = 2\\,\\vec{MA} \\cdot \\vec{BC}$ et que $|AB|^2 + |AC|^2 = 2|AM|^2 + \\dfrac{|BC|^2}{2}$." },
+      { cle: "Démonstration — un angle inscrit dans un demi-cercle est droit", enonce: "$A$ et $B$ sont deux points diamétralement opposés d'un cercle de centre $O$ et $P$ un autre point de ce cercle. Démontre, à l'aide du produit scalaire, que l'angle $\\widehat{APB}$ est droit." },
+      { cle: "Démonstration — les points M tels que MA · MB = 0", enonce: "$A$ et $B$ sont deux points distincts. Détermine l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 0$, dans le plan puis dans l'espace. Justifie." },
+      { cle: "Démonstration — les trois hauteurs d'un triangle se coupent en un point", enonce: "Dans un triangle $ABC$, les hauteurs issues de $B$ et de $C$ se coupent en $H$. Démontre, à l'aide du produit scalaire, que $(AH)$ est perpendiculaire à $(BC)$." },
+      { cle: "Démonstration — la formule de cos(a − b)", enonce: "À l'aide du produit scalaire des vecteurs $\\vec{OA}\\begin{pmatrix} \\cos a \\\\ \\sin a \\end{pmatrix}$ et $\\vec{OB}\\begin{pmatrix} \\cos b \\\\ \\sin b \\end{pmatrix}$, démontre que $\\cos(a - b) = \\cos a\\cos b + \\sin a\\sin b$." },
+      { cle: "Démonstration — une droite perpendiculaire à un plan, dans un cube", enonce: "Un cube $ABCDEFGH$ a des arêtes de $4$ cm. $I$ est sur $[AB]$ à $1$ cm de $B$ et $J$ sur $[GC]$ à $1$ cm de $G$. Démontre que la droite $(EJ)$ est perpendiculaire au plan $(HFI)$." },
+      { cle: "Pour aller plus loin — un vecteur qui ne dépend pas du point M", enonce: "On donne quatre points $A$, $B$, $C$, $D$. Démontre que le vecteur $4\\vec{MA} + 3\\vec{MB} - 5\\vec{MC} - 2\\vec{MD}$ ne dépend pas du point $M$." },
+    ],
+  },
 }
 
 /**
@@ -2737,7 +2849,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -6397,6 +6509,179 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi trois points non alignés, chacun à égale distance de $A$ et de $B$, suffisent-ils pour obtenir une droite perpendiculaire à $(AB)$ ?",
         corrige: "Ces trois points sont dans le plan médiateur de $[AB]$ : ils le déterminent. Ce plan est perpendiculaire à $(AB)$, donc toute droite qu'ils déterminent, incluse dans ce plan, est orthogonale à $(AB)$.",
+      },
+    ],
+  },
+  'geometrie-vectorielle': {
+  // 5e (6h), « Géométrie vectorielle du plan et de l'espace » (chantier COURS, 13/12/2026).
+    'repere-espace': [
+      {
+        enonce: "Pourquoi faut-il trois coordonnées pour repérer un point de l'espace, et seulement deux dans le plan ?",
+        corrige: "Dans le plan, deux directions suffisent : avancer selon $Ox$ et selon $Oy$. Dans l'espace, il faut aussi monter ou descendre : c'est la cote, lue sur l'axe $Oz$. Trois axes perpendiculaires deux à deux donnent trois coordonnées.",
+      },
+      {
+        enonce: "Comment place-t-on le point $A(1\\,;2\\,;3)$ dans un repère de l'espace ?",
+        corrige: "On place d'abord $A'(1\\,;2\\,;0)$ dans le plan $xOy$, puis on monte de $3$ parallèlement à $Oz$. $A$ est le sommet opposé à $O$ du parallélépipède construit sur $1$, $2$ et $3$.",
+      },
+    ],
+    'vecteurs-espace': [
+      {
+        enonce: "Pourquoi tout ce que l'on sait des vecteurs du plan reste-t-il vrai dans l'espace ?",
+        corrige: "Deux représentants d'un même vecteur forment un parallélogramme, qui est toujours dans un plan. Et deux vecteurs dessinés à partir d'un même point sont aussi dans un plan : on y raisonne comme en géométrie plane.",
+      },
+      {
+        enonce: "$\\vec{AB} = \\vec{CD}$ : quel quadrilatère est un parallélogramme, et pourquoi pas $ABCD$ ?",
+        corrige: "C'est $ABDC$ : on part de $A$, on va en $B$ avec $\\vec{AB}$, puis on revient de $D$ à $C$. Pour $ABCD$, il faudrait $\\vec{AB} = \\vec{DC}$.",
+      },
+    ],
+    'somme-chasles': [
+      {
+        enonce: "Que dit la relation de Chasles et pourquoi reste-t-elle vraie dans l'espace ?",
+        corrige: "$\\vec{AB} + \\vec{BC} = \\vec{AC}$ : aller de $A$ à $B$ puis de $B$ à $C$ revient à aller de $A$ à $C$. Les trois points $A$, $B$, $C$ sont toujours dans un même plan, où la règle est celle du plan.",
+      },
+      {
+        enonce: "Pourquoi la somme de trois vecteurs de même origine est-elle la diagonale d'un parallélépipède ?",
+        corrige: "$\\vec{u} + \\vec{v}$ est la diagonale du parallélogramme construit sur $\\vec{u}$ et $\\vec{v}$. En lui ajoutant $\\vec{w}$, on monte parallèlement à $\\vec{w}$ jusqu'au sommet opposé du parallélépipède construit sur les trois vecteurs.",
+      },
+    ],
+    'produit-reel': [
+      {
+        enonce: "Quel est l'effet d'un nombre négatif $k$ sur un vecteur $\\vec{u}$ ?",
+        corrige: "$k\\vec{u}$ garde la direction de $\\vec{u}$, prend le sens contraire, et sa norme est multipliée par $|k|$.",
+      },
+      {
+        enonce: "Pourquoi peut-on « calculer comme en algèbre » avec des vecteurs et des nombres ?",
+        corrige: "Grâce aux propriétés : associativité mixte $r(s\\vec{v}) = (rs)\\vec{v}$ et les deux distributivités. On peut donc développer, mettre en évidence et regrouper, comme avec des lettres.",
+      },
+    ],
+    'composantes': [
+      {
+        enonce: "Pourquoi les composantes de $\\vec{AB}$ se calculent-elles par « arrivée moins départ » ?",
+        corrige: "Pour aller de $A$ à $B$, il faut avancer de $x_B - x_A$ selon $Ox$, de $y_B - y_A$ selon $Oy$ et de $z_B - z_A$ selon $Oz$. Écrire $A - B$ donnerait les composantes de $\\vec{BA}$, le vecteur opposé.",
+      },
+      {
+        enonce: "Pourquoi le centre de gravité d'un triangle a-t-il pour coordonnées les moyennes de celles des sommets ?",
+        corrige: "Il est aux deux tiers de la médiane issue de $A$ : $\\vec{AG} = \\dfrac{2}{3}\\vec{AM'}$, avec $M'$ milieu de $[BC]$. En calculant composante par composante, on trouve $x_G = \\dfrac{x_A + x_B + x_C}{3}$, et de même pour $y_G$ et $z_G$.",
+      },
+    ],
+    'norme-distance': [
+      {
+        enonce: "Pourquoi la norme d'un vecteur de l'espace vaut-elle $\\sqrt{x^2 + y^2 + z^2}$ ?",
+        corrige: "On applique Pythagore deux fois. Sur le sol, le projeté $P'$ de $P$ est à la distance $\\sqrt{x^2 + y^2}$ de $O$. Puis le triangle $OP'P$ est rectangle en $P'$, avec $|P'P| = |z|$, d'où $|OP|^2 = x^2 + y^2 + z^2$.",
+      },
+      {
+        enonce: "Après plusieurs déplacements, pourquoi n'additionne-t-on pas les longueurs pour connaître la distance au départ ?",
+        corrige: "Les déplacements ont des directions différentes : la distance en ligne droite est la norme de la somme des vecteurs, toujours plus petite ou égale à la somme des longueurs.",
+      },
+    ],
+    'colinearite-alignement': [
+      {
+        enonce: "Dans l'espace, pourquoi deux composantes proportionnelles ne suffisent-elles pas à montrer que deux vecteurs sont colinéaires ?",
+        corrige: "Il faut un même réel $k$ pour les trois composantes. $\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$ et $\\begin{pmatrix} 2 \\\\ 4 \\\\ 5 \\end{pmatrix}$ ont les deux premières composantes dans le rapport $2$, mais pas la troisième : ils ne sont pas colinéaires.",
+      },
+      {
+        enonce: "Comment montrer que trois points sont alignés sans repère ?",
+        corrige: "On choisit trois vecteurs de base (par exemple trois arêtes d'un parallélépipède issues d'un même sommet), on exprime $\\vec{AB}$ et $\\vec{AC}$ avec eux grâce à Chasles, puis on montre que $\\vec{AC} = k\\vec{AB}$. Le point commun $A$ donne l'alignement.",
+      },
+    ],
+    'coplanarite': [
+      {
+        enonce: "Quelle différence y a-t-il entre trois vecteurs colinéaires et trois vecteurs coplanaires ?",
+        corrige: "Colinéaires : ils ont tous la même direction. Coplanaires : on peut les dessiner dans un même plan à partir d'un même point, autrement dit l'un s'écrit avec les deux autres. Trois vecteurs colinéaires sont coplanaires, mais pas l'inverse.",
+      },
+      {
+        enonce: "Pour savoir si $D$ est dans le plan $(ABC)$, pourquoi résout-on un système avec deux composantes puis vérifie-t-on la troisième ?",
+        corrige: "On cherche $r$ et $s$ tels que $\\vec{AD} = r\\vec{AB} + s\\vec{AC}$ : trois équations pour deux inconnues. Deux équations donnent $r$ et $s$ ; la troisième dit si ces valeurs marchent aussi, autrement dit si $D$ est bien dans le plan.",
+      },
+    ],
+    'travail-force': [
+      {
+        enonce: "Pourquoi une force perpendiculaire au déplacement ne travaille-t-elle pas ?",
+        corrige: "Sa composante efficace, le long du déplacement, vaut $F\\cos 90^\\circ = 0$. Elle ne pousse ni ne freine l'objet dans le sens du mouvement : $W = F \\cdot d \\cdot \\cos 90^\\circ = 0$.",
+      },
+      {
+        enonce: "Quand le travail d'une force est-il résistant ?",
+        corrige: "Quand l'angle $\\theta$ entre la force et le déplacement dépasse $90^\\circ$ : $\\cos\\theta < 0$, donc $W < 0$. La force freine l'objet, comme des freins ou un frottement.",
+      },
+    ],
+    'produit-scalaire': [
+      {
+        enonce: "Pourquoi dit-on que le produit scalaire est un « nombre » et non un vecteur ?",
+        corrige: "$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\cdot \\|\\vec{v}\\| \\cdot \\cos\\theta$ est un produit de trois nombres réels. La somme de deux vecteurs ou le produit d'un vecteur par un réel donnent un vecteur, mais le produit scalaire donne un réel, un « scalaire ».",
+      },
+      {
+        enonce: "Pourquoi le produit scalaire de deux vecteurs de normes $3$ et $2$ ne peut-il pas valoir $7$ ?",
+        corrige: "$\\vec{u} \\cdot \\vec{v} = 6\\cos\\theta$ et un cosinus est compris entre $-1$ et $1$ : le produit scalaire est donc compris entre $-6$ et $6$.",
+      },
+    ],
+    'projection-orthogonale': [
+      {
+        enonce: "Pourquoi peut-on remplacer $\\vec{AC}$ par $\\vec{AE}$, sa projection orthogonale sur $(AB)$, dans $\\vec{AB} \\cdot \\vec{AC}$ ?",
+        corrige: "Dans le triangle $AEC$ rectangle en $E$, $|AE| = |AC| \\cdot |\\cos\\theta|$. Le produit $|AB| \\cdot |AC| \\cdot \\cos\\theta$ vaut donc $\\pm|AB| \\cdot |AE|$, avec le signe $+$ si $\\vec{AE}$ a le sens de $\\vec{AB}$, $-$ sinon.",
+      },
+      {
+        enonce: "Dans un cube, pourquoi $\\vec{AC} \\cdot \\vec{AG} = |AC|^2$ ?",
+        corrige: "$(GC)$ est perpendiculaire à la base, donc à $(AC)$ : le projeté de $G$ sur $(AC)$ est $C$. Donc $\\vec{AC} \\cdot \\vec{AG} = \\vec{AC} \\cdot \\vec{AC} = |AC|^2$.",
+      },
+    ],
+    'proprietes-produit-scalaire': [
+      {
+        enonce: "Pourquoi $\\vec{u} \\cdot \\vec{v} = 0$ n'implique-t-il pas que $\\vec{u}$ ou $\\vec{v}$ soit nul ?",
+        corrige: "Deux vecteurs non nuls qui forment un angle droit ont un produit scalaire nul, car $\\cos 90^\\circ = 0$. Le produit scalaire n'est pas un produit de nombres : on ne peut pas utiliser la règle du produit nul.",
+      },
+      {
+        enonce: "D'où vient l'inégalité de Cauchy-Schwarz ?",
+        corrige: "$|\\vec{u} \\cdot \\vec{v}| = \\|\\vec{u}\\| \\cdot \\|\\vec{v}\\| \\cdot |\\cos\\theta|$ et $|\\cos\\theta| \\leq 1$. L'égalité a lieu seulement pour des vecteurs colinéaires ($\\theta = 0^\\circ$ ou $180^\\circ$).",
+      },
+    ],
+    'produit-scalaire-composantes': [
+      {
+        enonce: "Pourquoi le repère doit-il être orthonormé pour écrire $\\vec{u} \\cdot \\vec{v} = x_u x_v + y_u y_v + z_u z_v$ ?",
+        corrige: "La démonstration utilise $\\vec{i} \\cdot \\vec{i} = 1$ (unité de longueur $1$) et $\\vec{i} \\cdot \\vec{j} = 0$ (axes perpendiculaires). Dans un repère qui n'est pas orthonormé, les produits croisés ne s'annulent pas.",
+      },
+      {
+        enonce: "Comment retrouve-t-on la formule de la norme à partir du produit scalaire ?",
+        corrige: "$\\|\\vec{u}\\|^2 = \\vec{u} \\cdot \\vec{u} = x_u^2 + y_u^2 + z_u^2$, donc $\\|\\vec{u}\\| = \\sqrt{x_u^2 + y_u^2 + z_u^2}$.",
+      },
+    ],
+    'angle-vecteurs': [
+      {
+        enonce: "Comment savoir, sans calculatrice, si l'angle entre deux vecteurs est aigu ou obtus ?",
+        corrige: "On regarde le signe du produit scalaire : positif, l'angle est aigu ; négatif, il est obtus ; nul, il est droit. Les normes sont positives et ne changent pas le signe de $\\cos\\theta$.",
+      },
+      {
+        enonce: "Pourquoi l'angle entre deux liaisons du méthane vaut-il environ $109{,}47^\\circ$ ?",
+        corrige: "Avec le carbone au centre d'un cube et deux hydrogènes en $(1\\,;1\\,;1)$ et $(1\\,;-1\\,;-1)$, $\\cos\\theta = \\dfrac{1 - 1 - 1}{\\sqrt{3} \\cdot \\sqrt{3}} = -\\dfrac{1}{3}$, d'où $\\theta \\approx 109{,}47^\\circ$.",
+      },
+    ],
+    'vecteurs-orthogonaux': [
+      {
+        enonce: "Comment trouve-t-on tous les vecteurs du plan orthogonaux à $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ ?",
+        corrige: "$\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ est orthogonal si $ax + by = 0$. Les solutions sont les multiples de $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ : on échange les composantes et on change un signe.",
+      },
+      {
+        enonce: "Pourquoi deux vecteurs non nuls colinéaires ne sont-ils jamais orthogonaux ?",
+        corrige: "Si $\\vec{v} = k\\vec{u}$ avec $k \\neq 0$, alors $\\vec{u} \\cdot \\vec{v} = k\\|\\vec{u}\\|^2$, qui n'est pas nul car $k \\neq 0$ et $\\vec{u} \\neq \\vec{0}$.",
+      },
+    ],
+    'al-kashi': [
+      {
+        enonce: "Pourquoi le théorème d'Al Kashi est-il un « Pythagore généralisé » ?",
+        corrige: "$a^2 = b^2 + c^2 - 2bc\\cos\\widehat{A}$ : si l'angle $\\widehat{A}$ est droit, $\\cos\\widehat{A} = 0$ et il reste $a^2 = b^2 + c^2$, le théorème de Pythagore.",
+      },
+      {
+        enonce: "Pourquoi la formule de la somme de deux forces a-t-elle un « + », alors qu'Al Kashi a un « − » ?",
+        corrige: "Avec le produit scalaire : $\\|\\vec{F_1} + \\vec{F_2}\\|^2 = F_1^2 + 2\\,\\vec{F_1} \\cdot \\vec{F_2} + F_2^2$ et $\\vec{F_1} \\cdot \\vec{F_2} = F_1F_2\\cos\\theta$. Dans le triangle des forces, l'angle vaut $180^\\circ - \\theta$, et $\\cos(180^\\circ - \\theta) = -\\cos\\theta$.",
+      },
+    ],
+    'applications-geometriques': [
+      {
+        enonce: "Quelle est la démarche pour démontrer un angle droit avec le produit scalaire ?",
+        corrige: "On traduit l'angle droit par un produit scalaire nul, on choisit quelques vecteurs de base issus d'un même point, on exprime les autres avec eux par Chasles, puis on développe le produit scalaire jusqu'à obtenir $0$.",
+      },
+      {
+        enonce: "Pourquoi l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 0$ est-il un cercle (ou une sphère) ?",
+        corrige: "Avec $I$ milieu de $[AB]$ : $\\vec{MA} \\cdot \\vec{MB} = |MI|^2 - |IA|^2$. Il est nul exactement quand $|MI| = |IA|$ : les points $M$ sont à la distance $|IA|$ de $I$, sur le cercle (plan) ou la sphère (espace) de diamètre $[AB]$.",
       },
     ],
   },

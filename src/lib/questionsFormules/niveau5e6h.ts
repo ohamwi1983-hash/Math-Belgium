@@ -1020,4 +1020,160 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  'geometrie-vectorielle': {
+    'repere-espace': [
+      {
+        id: r`$P(x_P\,;y_P\,;z_P)$ : coordonnées d'un point de l'espace`,
+        enonce: r`Comment lit-on les coordonnées d'un point $P$ dans un repère orthonormé de l'espace ?`,
+        corrige: r`On projette $P$ sur le plan $xOy$ parallèlement à $Oz$ : $P'$ donne l'abscisse $x_P$ et l'ordonnée $y_P$. La cote $z_P$ est la hauteur de $P$ au-dessus de $xOy$. On écrit $P(x_P\,;y_P\,;z_P)$.`,
+      },
+    ],
+    'vecteurs-espace': [
+      {
+        id: r`$\vec{AB} = \vec{CD}$ : vecteurs égaux`,
+        enonce: r`Quand deux vecteurs non nuls $\vec{AB}$ et $\vec{CD}$ de l'espace sont-ils égaux ?`,
+        corrige: r`Quand ils ont la même direction, le même sens et la même norme, autrement dit quand $ABDC$ est un parallélogramme.`,
+      },
+    ],
+    'somme-chasles': [
+      {
+        id: r`$\vec{AB} + \vec{BC} = \vec{AC}$ : relation de Chasles`,
+        enonce: r`Énonce la relation de Chasles.`,
+        corrige: r`Pour tous points $A$, $B$, $C$ de l'espace : $\vec{AB} + \vec{BC} = \vec{AC}$.`,
+      },
+    ],
+    'produit-reel': [
+      {
+        id: r`$\|k \cdot \vec{u}\| = |k| \cdot \|\vec{u}\|$`,
+        enonce: r`Quelle est la norme de $k \cdot \vec{u}$ ? Quel est son sens ?`,
+        corrige: r`$\|k \cdot \vec{u}\| = |k| \cdot \|\vec{u}\|$ ; même sens que $\vec{u}$ si $k > 0$, sens contraire si $k < 0$, même direction.`,
+      },
+    ],
+    'composantes': [
+      {
+        id: r`$\vec{AB}\begin{pmatrix} x_B-x_A \\ y_B-y_A \\ z_B-z_A \end{pmatrix}$ : composantes`,
+        enonce: r`Quelles sont les composantes du vecteur $\vec{AB}$ dans un repère de l'espace ?`,
+        corrige: r`$\vec{AB}\begin{pmatrix} x_B-x_A \\ y_B-y_A \\ z_B-z_A \end{pmatrix}$ : « arrivée moins départ ».`,
+      },
+      {
+        id: r`Milieu d'un segment de l'espace`,
+        enonce: r`Quelles sont les coordonnées du milieu $M$ de $[AB]$ ?`,
+        corrige: r`$M\left(\dfrac{x_A+x_B}{2}\,;\dfrac{y_A+y_B}{2}\,;\dfrac{z_A+z_B}{2}\right)$.`,
+      },
+      {
+        id: r`Centre de gravité d'un triangle`,
+        enonce: r`Quelles sont les coordonnées du centre de gravité $G$ du triangle $ABC$ ?`,
+        corrige: r`$G\left(\dfrac{x_A+x_B+x_C}{3}\,;\dfrac{y_A+y_B+y_C}{3}\,;\dfrac{z_A+z_B+z_C}{3}\right)$.`,
+      },
+    ],
+    'norme-distance': [
+      {
+        id: r`$\|\vec{u}\| = \sqrt{x_u^2+y_u^2+z_u^2}$`,
+        enonce: r`Que vaut la norme du vecteur $\vec{u}\begin{pmatrix} x_u \\ y_u \\ z_u \end{pmatrix}$ dans un repère orthonormé de l'espace ?`,
+        corrige: r`$\|\vec{u}\| = \sqrt{x_u^2 + y_u^2 + z_u^2}$.`,
+      },
+      {
+        id: r`Distance entre deux points de l'espace`,
+        enonce: r`Que vaut la distance entre $A$ et $B$ dans un repère orthonormé de l'espace ?`,
+        corrige: r`$|AB| = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$.`,
+      },
+    ],
+    'colinearite-alignement': [
+      {
+        id: r`$\vec{AC} = k \cdot \vec{AB}$ : points alignés`,
+        enonce: r`Quand trois points distincts $A$, $B$, $C$ sont-ils alignés ?`,
+        corrige: r`Quand il existe un réel $k \neq 0$ tel que $\vec{AC} = k \cdot \vec{AB}$ (le même $k$ pour les trois composantes).`,
+      },
+    ],
+    'coplanarite': [
+      {
+        id: r`$\vec{AD} = r\vec{AB} + s\vec{AC}$ : points coplanaires`,
+        enonce: r`$A$, $B$, $C$ sont non alignés. Quand le point $D$ est-il dans le plan $(ABC)$ ?`,
+        corrige: r`Quand il existe deux réels $r$ et $s$ tels que $\vec{AD} = r\vec{AB} + s\vec{AC}$.`,
+      },
+      {
+        id: r`$\vec{w} = r\vec{u} + s\vec{v}$ : vecteurs coplanaires`,
+        enonce: r`Quand trois vecteurs $\vec{u}$, $\vec{v}$ (non colinéaires) et $\vec{w}$ sont-ils coplanaires ?`,
+        corrige: r`Quand $\vec{w} = r\vec{u} + s\vec{v}$ pour deux réels $r$ et $s$ : ils sont linéairement dépendants.`,
+      },
+    ],
+    'travail-force': [
+      {
+        id: r`$W = F \cdot d \cdot \cos\theta$ : travail d'une force`,
+        enonce: r`Quel est le travail d'une force constante d'intensité $F$ pendant un déplacement $d$, si $\theta$ est l'angle entre la force et le déplacement ?`,
+        corrige: r`$W = F \cdot d \cdot \cos\theta$, en joules : moteur si $\theta < 90^\circ$, résistant si $\theta > 90^\circ$, nul si $\theta = 90^\circ$.`,
+      },
+    ],
+    'produit-scalaire': [
+      {
+        id: r`$\vec{u} \cdot \vec{v} = \|\vec{u}\| \cdot \|\vec{v}\| \cdot \cos\theta$`,
+        enonce: r`Donne la définition du produit scalaire de deux vecteurs non nuls.`,
+        corrige: r`$\vec{u} \cdot \vec{v} = \|\vec{u}\| \cdot \|\vec{v}\| \cdot \cos\theta$, où $\theta$ est l'angle entre $\vec{u}$ et $\vec{v}$ ; c'est un nombre. Si un des vecteurs est nul, il vaut $0$.`,
+      },
+    ],
+    'projection-orthogonale': [
+      {
+        id: r`$\vec{AB} \cdot \vec{AC} = \vec{AB} \cdot \vec{AE}$ : projection orthogonale`,
+        enonce: r`Comment calcule-t-on $\vec{AB} \cdot \vec{AC}$ à l'aide de la projection orthogonale $E$ de $C$ sur $(AB)$ ?`,
+        corrige: r`$\vec{AB} \cdot \vec{AC} = \vec{AB} \cdot \vec{AE}$ : $|AB| \cdot |AE|$ si $\vec{AB}$ et $\vec{AE}$ ont le même sens, $-|AB| \cdot |AE|$ sinon.`,
+      },
+    ],
+    'proprietes-produit-scalaire': [
+      {
+        id: r`$\vec{u} \cdot \vec{u} = \|\vec{u}\|^2$ : carré scalaire`,
+        enonce: r`Que vaut le carré scalaire $\vec{u} \cdot \vec{u}$ ?`,
+        corrige: r`$\vec{u} \cdot \vec{u} = \vec{u}^{\,2} = \|\vec{u}\|^2$, donc $\|\vec{u}\| = \sqrt{\vec{u} \cdot \vec{u}}$.`,
+      },
+      {
+        id: r`$|\vec{u} \cdot \vec{v}| \leq \|\vec{u}\| \cdot \|\vec{v}\|$ : Cauchy-Schwarz`,
+        enonce: r`Énonce l'inégalité de Cauchy-Schwarz.`,
+        corrige: r`$|\vec{u} \cdot \vec{v}| \leq \|\vec{u}\| \cdot \|\vec{v}\|$.`,
+      },
+      {
+        id: r`$\|\vec{u} + \vec{v}\|^2$ développé`,
+        enonce: r`Développe $\|\vec{u} + \vec{v}\|^2$.`,
+        corrige: r`$\|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\,\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$.`,
+      },
+    ],
+    'produit-scalaire-composantes': [
+      {
+        id: r`$\vec{u} \cdot \vec{v} = x_u x_v + y_u y_v + z_u z_v$`,
+        enonce: r`Que vaut $\vec{u} \cdot \vec{v}$ dans un repère orthonormé de l'espace ?`,
+        corrige: r`$\vec{u} \cdot \vec{v} = x_u x_v + y_u y_v + z_u z_v$ (dans le plan : $x_u x_v + y_u y_v$).`,
+      },
+    ],
+    'angle-vecteurs': [
+      {
+        id: r`$\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|}$`,
+        enonce: r`Comment calcule-t-on l'angle $\theta$ entre deux vecteurs non nuls ?`,
+        corrige: r`$\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|}$, puis $\theta$ à la calculatrice (en degrés).`,
+      },
+    ],
+    'vecteurs-orthogonaux': [
+      {
+        id: r`$\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$`,
+        enonce: r`Quand deux vecteurs de l'espace sont-ils orthogonaux ? Traduis avec les composantes.`,
+        corrige: r`$\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0 \iff x_u x_v + y_u y_v + z_u z_v = 0$ (repère orthonormé).`,
+      },
+    ],
+    'al-kashi': [
+      {
+        id: r`$a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$ : Al Kashi`,
+        enonce: r`Énonce le théorème d'Al Kashi pour le côté $a = |BC|$ du triangle $ABC$.`,
+        corrige: r`$a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$, avec $b = |AC|$ et $c = |AB|$.`,
+      },
+      {
+        id: r`$R^2 = F_1^2 + F_2^2 + 2F_1F_2\cos\theta$`,
+        enonce: r`Deux forces d'intensités $F_1$ et $F_2$ font un angle $\theta$. Quelle est l'intensité $R$ de leur somme ?`,
+        corrige: r`$R^2 = F_1^2 + F_2^2 + 2F_1F_2\cos\theta$.`,
+      },
+    ],
+    'applications-geometriques': [
+      {
+        id: r`Théorème de la médiane`,
+        enonce: r`$M$ est le milieu de $[BC]$. Énonce le théorème de la médiane.`,
+        corrige: r`$|AB|^2 + |AC|^2 = 2|AM|^2 + \dfrac{|BC|^2}{2}$.`,
+      },
+    ],
+  },
 }

@@ -160,6 +160,11 @@
       "chapitre": "5e-6h/orthogonalite-espace",
       "themes": ["espace", "orthogonalite"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/geometrie-vectorielle",
+      "themes": ["vecteurs", "espace", "vecteurs-espace"],
+      "exceptions": []
     }
   ]
 }

@@ -288,6 +288,12 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'perpendiculaire-commune-widget': () => import('../../interactive/register-perpendiculaire-commune-widget.js'),
   'distances-cube-widget': () => import('../../interactive/register-distances-cube-widget.js'),
   'plan-mediateur-widget': () => import('../../interactive/register-plan-mediateur-widget.js'),
+  'repere-espace-widget': () => import('../../interactive/register-repere-espace-widget.js'),
+  'somme-vecteurs-espace-widget': () => import('../../interactive/register-somme-vecteurs-espace-widget.js'),
+  'coplanaires-widget': () => import('../../interactive/register-coplanaires-widget.js'),
+  'travail-force-widget': () => import('../../interactive/register-travail-force-widget.js'),
+  'produit-scalaire-projection-widget': () => import('../../interactive/register-produit-scalaire-projection-widget.js'),
+  'angle-vecteurs-espace-widget': () => import('../../interactive/register-angle-vecteurs-espace-widget.js'),
 }
 
 /**
