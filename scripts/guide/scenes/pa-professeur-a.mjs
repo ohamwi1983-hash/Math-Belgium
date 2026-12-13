@@ -551,6 +551,42 @@ export function scenes(o) {
       },
       reperes: {},
     },
+    {
+      // « Choisir les pages à partager » (13/12/2026) : deux diapos annotées, une feuille ajoutée écrite, puis le panneau
+      // ouvert depuis la palette « Télécharger », une diapo sans annotation décochée.
+      id: 'pa-choix-pages',
+      qui: 'prof',
+      vue: [1280, 720],
+      url: null,
+      preparer: async (p, base) => {
+        await projeter(p, base, CH2 + '&classe=' + C4C)
+        await diapo(p, 2)
+        await reveiller(p)
+        await p.keyboard.press('s')
+        await trait(p, [[300, 330], [520, 380], [760, 330]])
+        await p.keyboard.press('s')
+        await pageFond(p, /^Quadrillé/)
+        await p.keyboard.press('s')
+        await trait(p, [[300, 300], [500, 300], [500, 460], [300, 300]])
+        await p.keyboard.press('s')
+        await p.keyboard.press('b')
+        await diapo(p, 4)
+        await reveiller(p)
+        await p.keyboard.press('s')
+        await trait(p, [[700, 200], [900, 260], [1100, 200]])
+        await p.keyboard.press('s')
+        await pause(p, 800)
+        await reveiller(p)
+        await p.locator('button[aria-label="Télécharger le PowerPoint ou le PDF annoté"]').click()
+        await pause(p, 500)
+        await p.locator('.projection-palette--export .choix-pages-bouton').click()
+        await p.waitForSelector('.cp-vignette-page .lecture-page', { timeout: 30000 })
+        await p.locator('.cp-page[data-genre="diapo"] input').first().uncheck()
+        await p.mouse.move(1270, 10)
+        await pause(p, 2000)
+      },
+      reperes: { panneau: '.cp-panneau', raccourcis: '.cp-raccourcis', point: '.cp-tout-point', valider: '.cp-bouton-plein' },
+    },
     /* ================================================================ exercices */
     {
       id: 'pa-generateur',

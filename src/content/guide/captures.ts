@@ -2235,6 +2235,37 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "pa-choix-pages": {
+  "fichier": "pa-choix-pages.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "panneau": {
+    "x": 6.3,
+    "y": 2.2,
+    "l": 87.5,
+    "h": 95.6
+   },
+   "raccourcis": {
+    "x": 8.1,
+    "y": 17.3,
+    "l": 83.8,
+    "h": 6.1
+   },
+   "point": {
+    "x": 75.2,
+    "y": 28,
+    "l": 16.6,
+    "h": 6.1
+   },
+   "valider": {
+    "x": 75,
+    "y": 89.4,
+    "l": 16.9,
+    "h": 6.1
+   }
+  }
+ },
  "pa-classes": {
   "fichier": "pa-classes.webp",
   "largeur": 760,
