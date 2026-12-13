@@ -39,7 +39,17 @@ correction, `/admin`).
   ENTIÈRE dans un cadre de format fixe, fond blanc). Lien : champ `galerie` d'une `Possibilite` → « Voir les 23 gabarits › »
   (nombre calculé) sur la carte du catalogue ET du domaine en images (`LienGalerie`). Galeries : professeur `gabarits` (23),
   `fonds` (8), `instruments` (12), `traceur-3d` (21), `composer` (8), `options-document` (10), `impression` (15) ;
-  élève `lecture` (19). Scènes : `scripts/guide/scenes/galeries.mjs` (préfixe `ga-`). Contrôle au build : capture
+  élève `lecture` (19). Scènes : `scripts/guide/scenes/galeries.mjs` (préfixe `ga-`). Gabarits PRÉ-REMPLIS (13/12/2026,
+  demande du professeur : « sinon, on ne sait pas voir leur utilité ») : un exemple du cours par gabarit (`EXEMPLES_GABARITS`,
+  calculs vérifiés à la main), rempli PAR L'INTERFACE RÉELLE — réglages du menu « Gabarit ▾ » (`pas`, `interrupteur`,
+  `cocheMenu`, `segmentMenu`), toucher une case puis taper au petit clavier + Entrée (`remplirCases`), panneaux de la droite, du
+  cercle et du plan de Gauss (`champPanneau`), boutons de la petite barre (`barreObjet`, ex. Venn → « Probabilités ») ; jamais
+  de données injectées : les aides calculées (totaux, Σ P = 1, cumulés, probabilités du Venn) apparaissent comme chez le
+  professeur. Échap désélectionne avant la capture (ni cadre, ni poignées, ni panneau). Chaque carte dit son exemple
+  (« Exemple : … »). Le cadre du cours est rempli en TEXTE SIMPLE (sans `$`) en attendant sa zone de texte avec `$…$` : sa
+  capture sera refaite. Même méthode pour la capture `gabarit-signes` de la fiche « Utiliser un gabarit » (tableau en cours de
+  remplissage, petit clavier ouvert ; visite de la projection marquée vue, barres cachées par la souris immobile).
+  Contrôle au build : capture
   existante, nom et texte non vides, filtre connu, lien `galerie` connu. Playwright : `scripts/verif-guide/verif-galeries.mjs`.
   Poids : images `ga-*` ≈ 2,9 Mo (113, ≈ 26 Ko en moyenne), budget propre < 3,5 Mo (`verif-galeries.mjs`) ; le « < 3 Mo »
   de `verif-guide.mjs` ne compte plus que le reste du guide.

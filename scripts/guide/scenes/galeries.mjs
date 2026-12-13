@@ -66,17 +66,321 @@ export function scenes(o) {
     await reveiller(p)
   }
 
-  /** Pose un gabarit (réglages par défaut) au milieu de la page blanche, puis le désélectionne. */
-  async function poserGabarit(p, base, nom) {
+  /*
+   * Galerie des gabarits PRÉ-REMPLIS (demande du professeur du 13/12/2026 : « sinon, on ne sait pas voir leur utilité ») :
+   * chaque gabarit est posé puis rempli PAR L'INTERFACE RÉELLE — réglages du menu « Gabarit ▾ », toucher une case, taper
+   * dans le petit clavier, Entrée ; panneaux de la droite, du cercle et du plan de Gauss ; boutons de la petite barre de
+   * l'objet. L'image montre exactement ce qu'obtient un professeur (aides calculées comprises).
+   */
+  const menuGab = (p) => p.locator('.menu-gabarit')
+  /** Bouton « + » (ou « − ») d'un réglage du menu, `fois` fois. */
+  async function pas(p, nom, fois = 1, sens = 'plus') {
+    for (let i = 0; i < fois; i++) {
+      await menuGab(p).locator(`button[aria-label="${nom} : un de ${sens}"]`).click()
+      await pause(p, 60)
+    }
+  }
+  const interrupteur = (p, nom, v = true) => menuGab(p).locator('label.gabarit-interrupteur', { hasText: nom }).locator('input').setChecked(v)
+  const cocheMenu = (p, nom, v = true) => menuGab(p).locator('label.gabarit-coche', { hasText: nom }).locator('input').setChecked(v)
+  const segmentMenu = (p, groupe, nom) => menuGab(p).locator(`[role="radiogroup"][aria-label="${groupe}"] button`, { hasText: nom }).first().click()
+  /** Bouton de la petite barre de l'objet sélectionné. */
+  async function barreObjet(p, texte) {
+    await p.locator('.objet-barre button', { hasText: texte }).first().click()
+    await pause(p, 300)
+  }
+  /** Toucher chaque case, taper sa valeur dans le petit clavier, Entrée (le clavier se ferme, l'objet reste choisi). */
+  async function remplirCases(p, paires) {
+    for (const [id, texte] of paires) {
+      await p.locator(`.objet-pose [data-case="${id}"]`).first().click()
+      const champ = p.locator('.gabarit-clavier .clavier-champ')
+      await champ.waitFor({ timeout: 5000 })
+      await champ.fill(texte)
+      await champ.press('Enter')
+      await pause(p, 120)
+    }
+  }
+  /** Champ d'un panneau de l'objet (droite, cercle, plan de Gauss), repéré par son nom lisible. */
+  async function champPanneau(p, nom, texte) {
+    const c = p.locator(`.droite-editeur input[aria-label="${nom}"]`).first()
+    await c.fill(texte)
+    await c.press('Enter')
+    await pause(p, 250)
+  }
+  /** Lignes d'un tableau (`prefixe-j`) : une valeur par colonne. */
+  const ligne = (prefixe, valeurs) => valeurs.map((v, j) => [`${prefixe}-${j}`, v])
+
+  /**
+   * Un exemple par gabarit (vérifiés à la main, 13/12/2026) : `menu` = réglages avant « Poser sur la page », `cases` =
+   * [case, texte tapé], `apres` = panneaux et boutons de la petite barre. Textes tapés comme le ferait le professeur.
+   */
+  const EXEMPLES_GABARITS = {
+    // (x + 3)(x − 1) : zéros −3 et 1 ; produit + − +.
+    signes: {
+      cases: [
+        ['v1', '-3'],
+        ['v2', '1'],
+        ['l1', 'x+3'],
+        ['s1-0', '-'],
+        ['z1-1', '0'],
+        ['s1-1', '+'],
+        ['s1-2', '+'],
+        ['l2', 'x-1'],
+        ['s2-0', '-'],
+        ['s2-1', '-'],
+        ['z2-2', '0'],
+        ['s2-2', '+'],
+        ['l3', '(x+3)(x-1)'],
+        ['s3-0', '+'],
+        ['z3-1', '0'],
+        ['s3-1', '-'],
+        ['z3-2', '0'],
+        ['s3-2', '+'],
+      ],
+    },
+    // f(x) = x² − 4x + 1 : f′(x) = 2x − 4 s'annule en 2, minimum f(2) = −3.
+    variations: {
+      cases: [
+        ['v1', '2'],
+        ['d-0', '-'],
+        ['dz-1', '0'],
+        ['d-1', '+'],
+        ['fb-1', '-3'],
+        ['fl-0', '↘'],
+        ['fl-1', '↗'],
+      ],
+    },
+    // f(x) = x² − 2x − 3 (la fonction de la projection) : 0, −3, −4, −3, 0.
+    valeurs: {
+      cases: [['l-f', 'x^2-2x-3'], ...ligne('c-x', ['-1', '0', '1', '2', '3']), ...ligne('c-f', ['0', '-3', '-4', '-3', '0'])],
+    },
+    // 2x³ − 3x² − 3x + 2 divisé par x − 2 : reste 0, quotient 2x² + x − 1.
+    horner: {
+      cases: [['r', '2'], ...ligne('c', ['2', '-3', '-3', '2']), ['p-1', '4'], ['p-2', '2'], ['p-3', '-2'], ...ligne('s', ['2', '1', '-1', '0'])],
+    },
+    // g(x) = x − 1 puis f(x) = √x : f∘g(x) = √(x − 1), définie sur [1 ; +∞[.
+    composition: {
+      cases: [
+        ['e-1', 'x-1'],
+        ['e-2', 'sqrt(x-1)'],
+        ['expr-0', 'x-1'],
+        ['dom-0', 'ℝ'],
+        ['expr-1', 'sqrt(x)'],
+        ['dom-1', '[0;+∞['],
+        ['compo', 'sqrt(x-1)'],
+        ['domc', '[1;+∞['],
+      ],
+    },
+    // x² − 2 = 0 sur [1 ; 2] (√2 ≈ 1,414) : f(1,5) = 0,25 ; f(1,25) = −0,4375 ; f(1,375) ≈ −0,109 ; f(1,4375) ≈ 0,066.
+    dichotomie: {
+      cases: [
+        ['fx', 'x^2-2'],
+        ['i0', '[1;2]'],
+        ...ligne('a', ['1', '1', '1,25', '1,375']),
+        ...ligne('b', ['2', '1,5', '1,5', '1,5']),
+        ...ligne('m', ['1,5', '1,25', '1,375', '1,4375']),
+        ...ligne('fm', ['0,25', '-0,4375', '≈ -0,109', '≈ 0,066']),
+        ...ligne('s', ['+', '-', '-', '+']),
+        ...ligne('int', ['[1;1,5]', '[1,25;1,5]', '[1,375;1,5]', '[1,375;1,4375]']),
+      ],
+    },
+    // Nombre de frères et sœurs de 20 élèves : effectifs 4, 8, 5, 2, 1 ; fréquences n / 20.
+    statistique: {
+      cases: [
+        ...ligne('c-valeur', ['0', '1', '2', '3', '4']),
+        ...ligne('c-effectif', ['4', '8', '5', '2', '1']),
+        ['t-effectif', '20'],
+        ...ligne('c-frequence', ['0,2', '0,4', '0,25', '0,1', '0,05']),
+        ['t-frequence', '1'],
+      ],
+    },
+    // Durée du trajet (min) de 20 élèves : 4, 7, 6, 3 ; cumulés calculés 4, 11, 17, 20 (axe jusqu'à 20).
+    histogramme: {
+      menu: async (p) => {
+        await pas(p, 'Axe vertical jusqu’à', 10)
+        await interrupteur(p, 'Polygone des effectifs cumulés')
+      },
+      cases: [...ligne('b', ['0', '10', '20', '30', '40']), ...ligne('n', ['4', '7', '6', '3'])],
+    },
+    // Heures de révision xᵢ et note yᵢ : Σy = 31, Σxy = 108, Σx² = 55.
+    deuxVariables: {
+      cases: [
+        ...ligne('c-x', ['1', '2', '3', '4', '5']),
+        ...ligne('c-y', ['3', '5', '6', '8', '9']),
+        ['t-y', '31'],
+        ...ligne('c-xy', ['3', '10', '18', '32', '45']),
+        ['t-xy', '108'],
+        ...ligne('c-x2', ['1', '4', '9', '16', '25']),
+        ['t-x2', '55'],
+      ],
+    },
+    // Notes sur 20 d'une classe : min 4, Q₁ 9, médiane 12, Q₃ 14, max 19 (axe de 0 à 20).
+    moustaches: {
+      menu: (p) => pas(p, 'à', 6),
+      cases: ligne('a', ['4', '9', '12', '14', '19']).map(([id, v]) => [id.replace('-', ''), v]),
+    },
+    // 25 élèves : fille ou garçon, fait du sport ou non ; totaux calculés 14, 11, 17, 8, 25.
+    doubleEntree: {
+      cases: [
+        ['coin', 'Sport ?'],
+        ['k0', 'Oui'],
+        ['k1', 'Non'],
+        ['r0', 'Fille'],
+        ['r1', 'Garçon'],
+        ['c0-0', '8'],
+        ['c0-1', '6'],
+        ['c1-0', '9'],
+        ['c1-1', '2'],
+      ],
+    },
+    // Gain X (en €) à une roue de loterie : −2, 0, 1, 5 avec 0,5 ; 0,3 ; 0,15 ; 0,05 ; contrôle Σ P = 1 (calculé).
+    loi: {
+      menu: (p) => cocheMenu(p, 'Contrôle Σ P = 1'),
+      cases: [...ligne('c-x', ['-2', '0', '1', '5']), ...ligne('c-p', ['0,5', '0,3', '0,15', '0,05'])],
+    },
+    // P(A) = 0,3 ; P_A(B) = 0,6 ; P_non A(B) = 0,2 : produits 0,18 ; 0,12 ; 0,14 ; 0,56 (somme 1).
+    arbre: {
+      cases: [
+        ['p1-0', '0,3'],
+        ['p1-1', '0,7'],
+        ['p2-0', '0,6'],
+        ['p2-1', '0,4'],
+        ['p2-2', '0,2'],
+        ['p2-3', '0,8'],
+        ['f2-0', '0,18'],
+        ['f2-1', '0,12'],
+        ['f2-2', '0,14'],
+        ['f2-3', '0,56'],
+      ],
+    },
+    // 30 élèves : A seul 12, A et B 5, B seul 8, ni l'un ni l'autre 5 ; vue « Probabilités » (n / 30, calculées).
+    venn: {
+      cases: [
+        ['z10', '12'],
+        ['z11', '5'],
+        ['z01', '8'],
+        ['z00', '5'],
+      ],
+      apres: (p) => barreObjet(p, 'Probabilités'),
+    },
+    // Lignes n = 0 à 5 ; n = 4 en évidence (coefficients de (a + b)⁴).
+    pascal: {
+      menu: (p) => pas(p, 'Ligne en évidence', 5),
+      cases: [
+        ['k0-0', '1'],
+        ...ligne('k1', ['1', '1']),
+        ...ligne('k2', ['1', '2', '1']),
+        ...ligne('k3', ['1', '3', '3', '1']),
+        ...ligne('k4', ['1', '4', '6', '4', '1']),
+        ...ligne('k5', ['1', '5', '10', '10', '5', '1']),
+      ],
+    },
+    // Codes de 3 chiffres tous différents : 10 × 9 × 8 = 720 (exemple : 4 7 2).
+    multiplicatif: {
+      menu: (p) => interrupteur(p, 'Libellé de chaque étape'),
+      cases: [
+        ...ligne('e', ['1er chiffre', '2e chiffre', '3e chiffre']),
+        ...ligne('s', ['4', '7', '2']),
+        ...ligne('n', ['10', '9', '8']),
+        ['p', '720'],
+      ],
+    },
+    // x² − x − 6 ≥ 0 : ]−∞ ; −2] ∪ [3 ; +∞[ (racines −2 et 3, comprises).
+    droite: {
+      apres: async (p) => {
+        await champPanneau(p, 'Borne de gauche de l’intervalle 1', '-∞')
+        await champPanneau(p, 'Borne de droite de l’intervalle 1', '-2')
+        await p.locator('.droite-editeur button', { hasText: '+ intervalle' }).first().click()
+        await pause(p, 300)
+        await champPanneau(p, 'Borne de gauche de l’intervalle 2', '3')
+      },
+    },
+    // Triangle rectangle en A : AB = 3, AC = 4, BC = 5 ; B ≈ 53,1°, C ≈ 36,9° (tan B = 4/3).
+    triangle: {
+      menu: (p) => segmentMenu(p, 'Forme', 'rectangle'),
+      cases: [
+        ['alpha', '90°'],
+        ['beta', '53,1°'],
+        ['gamma', '36,9°'],
+        ['a', '5'],
+        ['b', '4'],
+        ['c', '3'],
+      ],
+    },
+    // Angle de 150° : cos 150° = −√3/2, sin 150° = 1/2 (valeurs exactes montrées).
+    cercle: {
+      apres: async (p) => {
+        await champPanneau(p, 'Angle en degrés', '150')
+        await p.locator('.cercle-editeur label.cercle-coche', { hasText: 'Valeurs exactes' }).locator('input').check()
+        await pause(p, 300)
+      },
+    },
+    // sin x = 1/2 = sin 30° : x = 30° + k·360° ou x = 150° + k·360°.
+    solutions: {
+      apres: (p) => champPanneau(p, 'Angle α en degrés', '30'),
+      cases: [
+        ['va', '1/2'],
+        ['x1', '30°'],
+        ['x2', '150°'],
+      ],
+    },
+    // z = 2 + 2i : module 2√2, argument 45°.
+    gauss: {
+      menu: (p) => interrupteur(p, 'Argument'),
+      apres: async (p) => {
+        await champPanneau(p, 'Partie réelle du point (abscisse)', '2')
+        await champPanneau(p, 'Partie imaginaire du point (ordonnée)', '2')
+      },
+      cases: [
+        ['a', '2'],
+        ['b', '2'],
+        ['mod', '2√2'],
+        ['arg', '45°'],
+        ['trig', '2√2 (cos 45° + i sin 45°)'],
+      ],
+    },
+    // Valeurs remarquables : sin et cos de 30°, 45°, 60°.
+    libre: {
+      menu: (p) => interrupteur(p, 'Première colonne d’en-tête'),
+      cases: [
+        ...ligne('c0', ['angle', '30°', '45°', '60°']),
+        ...ligne('c1', ['sin', '1/2', 'sqrt(2)/2', 'sqrt(3)/2']),
+        ...ligne('c2', ['cos', 'sqrt(3)/2', 'sqrt(2)/2', '1/2']),
+      ],
+    },
+    // Définition de la croissance (texte simple, sans « $ » : l'édition du cadre va changer, capture à refaire alors).
+    cadre: {
+      cases: [
+        ['titre', 'Fonction croissante'],
+        ['t-0', 'f est croissante sur un intervalle I si,'],
+        ['t-1', 'pour tous réels a et b de I,'],
+        ['t-2', 'a < b entraîne f(a) ≤ f(b).'],
+      ],
+    },
+  }
+
+  /** Pose un gabarit (réglages de son exemple), le remplit par l'interface, puis le désélectionne. */
+  async function poserGabarit(p, base, type, nom) {
+    const ex = EXEMPLES_GABARITS[type] ?? {}
     await ecranBlanc(p, base)
     await p.locator('.blanc-gabarit').first().click()
     await pause(p, 400)
     await p.locator('.gabarit-item', { has: p.locator('.gabarit-item-nom', { hasText: new RegExp(`^${echapper(nom)}$`) }) }).first().click()
     await pause(p, 250)
+    if (ex.menu) await ex.menu(p)
+    await pause(p, 150)
     await p.locator('.menu-gabarit button', { hasText: 'Poser sur la page' }).click()
     await pause(p, 700)
-    await p.keyboard.press('Escape')
+    // Panneaux d'abord (le point du plan de Gauss, l'angle du cercle), puis les cases ; le Venn passe en « Probabilités » à la fin.
+    if (ex.apres && type !== 'venn') await ex.apres(p)
+    if (ex.cases) await remplirCases(p, ex.cases)
+    if (ex.apres && type === 'venn') await ex.apres(p)
     await pause(p, 300)
+    // Échap : ferme le clavier s'il est ouvert, puis désélectionne (plus de cadre, de poignées ni de panneau).
+    for (let i = 0; i < 2 && (await p.locator('.objet-pose.choisi').count()); i++) {
+      await p.keyboard.press('Escape')
+      await pause(p, 250)
+    }
+    await p.mouse.move(1275, 715)
     await sansBarres(p)
   }
 
@@ -85,7 +389,7 @@ export function scenes(o) {
     qui: 'prof',
     vue: [1280, 720],
     url: null,
-    preparer: (p, base) => poserGabarit(p, base, nom),
+    preparer: (p, base) => poserGabarit(p, base, type, nom),
     cadre: '.gabarit',
     qualite: 0.8,
   }))

@@ -164,7 +164,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       'Pendant la projection, ouvrez l’**écran blanc** : touche [[B]] ou le bouton de la barre du bas.',
       'Touchez **Gabarit ▾** en haut de la page blanche : 23 gabarits en quatre groupes (fonctions et algèbre, statistique et probabilités, géométrie et nombres, autres).',
       'Choisissez un gabarit et réglez-le à droite (par exemple le nombre de facteurs d’un tableau de signes).',
-      '**Poser sur la page**. Le gabarit se déplace, gagne des colonnes ou des lignes ; écrivez dedans au stylo.',
+      '**Poser sur la page**, puis touchez une case : un petit clavier s’ouvre, tapez ([[Tab]] ou **case →** : case suivante ; [[Entrée]] ou **OK** : valider). Le gabarit se déplace et gagne des colonnes ou des lignes.',
     ],
     captures: [
       {
@@ -177,7 +177,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
           { n: 1, repere: 'blanc' },
         ],
       },
-      { capture: 'gabarit-signes', legende: 'Un tableau de signes posé sur la page.', pastilles: [{ n: 4, repere: 'objet' }] },
+      { capture: 'gabarit-signes', legende: 'Un tableau de signes posé, en cours de remplissage : la case touchée se tape au petit clavier.', pastilles: [{ n: 4, repere: 'clavier' }] },
     ],
     voirAussi: [
       { lien: P + 'instruments', libelle: 'Écrire et utiliser les instruments', icone: 'crayon', ton: 'accent' },

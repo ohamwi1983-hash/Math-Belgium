@@ -307,6 +307,8 @@ const SCENES = [
     vue: [1280, 720],
     url: null,
     preparer: async (p, base) => {
+      // Visite de la projection déjà faite (sa bulle couvrirait le petit clavier).
+      await p.context().addInitScript(`try { localStorage.setItem('projection:visite', '1') } catch {}`)
       await projeter(p, base)
       await reveiller(p)
       await p.keyboard.press('b')
@@ -317,9 +319,23 @@ const SCENES = [
       await p.locator('.gabarit-item', { hasText: 'Tableau de signes' }).first().click()
       await p.locator('.menu-gabarit button', { hasText: 'Poser sur la page' }).click()
       await pause(p, 800)
-      await reveiller(p)
+      // En cours de remplissage, par l'interface (toucher une case, taper, Entrée) : (x + 3)(x − 1), comme la galerie.
+      const champ = p.locator('.gabarit-clavier .clavier-champ')
+      const cases = [['v1', '-3'], ['v2', '1'], ['l1', 'x+3'], ['s1-0', '-'], ['z1-1', '0'], ['s1-1', '+'], ['s1-2', '+'], ['l2', 'x-1'], ['s2-0', '-'], ['s2-1', '-'], ['z2-2', '0'], ['s2-2', '+'], ['l3', '(x+3)(x-1)']]
+      for (const [id, t] of cases) {
+        await p.locator(`.objet-pose [data-case="${id}"]`).first().click()
+        await champ.fill(t)
+        await champ.press('Enter')
+        await pause(p, 120)
+      }
+      // Case suivante touchée : le petit clavier est ouvert, le signe du produit tapé.
+      await p.locator('.objet-pose [data-case="s3-0"]').first().click()
+      await champ.fill('+')
+      // Souris immobile : la barre du bas se cache (elle passerait sous le petit clavier).
+      await p.mouse.move(1270, 300)
+      await pause(p, 3800)
     },
-    reperes: { gabarit: '.blanc-gabarit', objet: '.gabarit >> nth=0', poignee: '.gabarit-poignee >> nth=0' },
+    reperes: { gabarit: '.blanc-gabarit', objet: '.gabarit >> nth=0', poignee: '.gabarit-poignee >> nth=0', clavier: '.gabarit-clavier' },
   },
 
   /* ---------------------------------------------------------------- traceur 2D */
