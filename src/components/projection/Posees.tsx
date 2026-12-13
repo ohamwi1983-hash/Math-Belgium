@@ -28,6 +28,7 @@ import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
 import { HAUTEUR, LARGEUR } from './Scene'
 import './ecran-blanc.css'
+import { panneauChoixPagesOuvert } from './ChoixPages'
 import './posees.css'
 
 /**
@@ -164,6 +165,7 @@ export function CalquePosees({
   useEffect(() => {
     if (!choisi) return
     const surTouche = (e: KeyboardEvent) => {
+      if (panneauChoixPagesOuvert()) return
       const chemin = e.composedPath() as HTMLElement[]
       if (chemin.some((n) => n instanceof HTMLElement && n.matches?.('input, textarea, select, [contenteditable="true"]'))) return
       if (e.key === 'Escape') {

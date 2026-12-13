@@ -8,6 +8,7 @@ import { canalSuivi, ecrireSuivi, garderProposition, lireSuivi, oublierSuivi, re
 import { FormulaireMatiere } from '../carnet/MatiereProjetee'
 import type { ExportAnnote, FormatExport } from './ExportAnnote'
 import { Pictogramme } from './Pictogrammes'
+import { panneauChoixPagesOuvert } from './ChoixPages'
 
 /**
  * Suivi de la matière MONTRÉE pendant une projection (chantier M, 27/11/2026) et proposition « Noter la matière
@@ -158,6 +159,7 @@ export function DialogueFinProjection({
   fermer,
   publication,
   compte = false,
+  choixPages,
 }: {
   proposition: PropositionMatiere
   matiere: MatiereProjection
@@ -170,6 +172,8 @@ export function DialogueFinProjection({
   publication?: ReactNode
   /** Annotations gardées aussi dans le compte du professeur. */
   compte?: boolean
+  /** « Choisir les pages… · 14 pages sur 14 » (13/12/2026) : pour les téléchargements ET la publication, dans cette boîte. */
+  choixPages?: ReactNode
 }) {
   const titreId = useId()
   const [fait, setFait] = useState<string | null>(null)
@@ -177,6 +181,8 @@ export function DialogueFinProjection({
   const boite = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const surTouche = (e: KeyboardEvent) => {
+      // Panneau « Choisir les pages » ouvert par-dessus : Échap le referme, lui seul.
+      if (panneauChoixPagesOuvert()) return
       if (e.key === 'Escape' && !occupe) {
         e.preventDefault()
         e.stopImmediatePropagation()
@@ -216,6 +222,7 @@ export function DialogueFinProjection({
               ✓ {fait} Vous la retrouvez dans Mes classes.
             </p>
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {annotations && choixPages}
             {publication}
             <div className="mv-actions">
               <button type="button" className="mv-bouton principal" data-autofocus disabled={occupe} onClick={quitter}>
@@ -248,6 +255,7 @@ export function DialogueFinProjection({
               }}
             />
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {annotations && choixPages}
             {publication}
             <button type="button" className="mv-lien mv-rester" disabled={occupe} onClick={fermer}>
               Rester dans la projection
