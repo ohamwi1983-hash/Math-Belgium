@@ -253,6 +253,19 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
   - `{ type: "boutons", options }` (lot 4) — quelques boutons PROPRES AU CHAMP, l'étiquette KaTeX au-dessus, en
     `options-grid-compact` : les lignes « Croissante / Décroissante » de 6gen21 (`EtapeCroissanceGrilleCLog`), un champ par
     intervalle ; un choix refusé reste rouge tant qu'il n'a pas changé ; tentatives d'un écran à champs (trois).
+  - `{ type: "sommets", nature, figure }` (13/12/2026, décision du professeur, 5e (6h) « Orthogonalité dans l'espace »,
+    56gen127–129) — DÉSIGNER une droite (2 points), un plan (3 points) ou un point en TOUCHANT ses points sur la figure :
+    composant partagé `entrainement/components/DesignationSommets.tsx` (SVG de base = celui de l'énoncé et du papier, couche
+    de même repère par-dessus : droite tracée en couleur dès le 2ᵉ point, plan teinté, points choisis entourés ; zone de
+    toucher invisible = point le plus proche dans un rayon de 30 unités, ≥ 44 px ; toucher de nouveau = retirer ; « Effacer » ;
+    chaque point focusable — Tab puis Entrée —, aria-label « sommet A » / « point O » ; fond blanc, lisible en sombre). Les
+    champs « sommets » d'un écran partagent UNE figure (rendue au-dessus d'eux) ; le champ actif (cadre) reçoit les touches,
+    un champ « droite » complet passe la main au suivant. Saisie de secours dans la case (« AG », « (bde) », « droite AG »,
+    frappe jamais bloquée), ce qui est désigné écrit en clair dessous (« Droite AG », « Plan BDE »). Chaîne transmise : les
+    noms tels qu'écrits ; lecture `ui5e/ecransTrigo.types.ts::lireNomsDesignation` (+ `communOrthogonalite/designation.ts` :
+    point inconnu, nombre de points incomplet, même point deux fois = illisible, SANS tentative ; trois points alignés = faux).
+    Placeholder « ex : … » = une désignation lisible et FAUSSE, tirée pour l'instance. La figure de l'énoncé n'est pas
+    répétée sur un écran de désignation (`figure(e, phase)` rend `null`). Papier : la figure et « nomme les droites… ».
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran

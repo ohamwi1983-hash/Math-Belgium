@@ -85,7 +85,53 @@ export type SaisieChamp =
       /** Chaînes transmises pour +∞ / −∞ (défaut « +∞ », « −∞ »). */
       plus?: string;
       moins?: string;
+    }
+  | {
+      /** DÉSIGNER une droite, un plan ou un point en TOUCHANT ses points sur la figure (décision du professeur du
+       * 13/12/2026, 5e (6h) « Orthogonalité dans l'espace », 56gen126–129) : A puis G → droite AG ; trois points → plan ;
+       * toucher de nouveau = retirer ; « Effacer ». Saisie de secours « AG » dans le champ (frappe jamais bloquée). Chaîne
+       * transmise : les noms tels qu'écrits dans le champ (« AG », « BDE »). Les champs « sommets » d'un même écran
+       * partagent UNE figure (`figure` du premier), rendue au-dessus d'eux (`components/DesignationSommets.tsx`). */
+      type: "sommets";
+      nature: NatureDesignation;
+      figure: FigureSommets;
     };
+
+/** Ce que l'élève désigne en touchant des points : une droite (2 points), un plan (3 points), un point (1). */
+export type NatureDesignation = "droite" | "plan" | "point";
+
+export const POINTS_PAR_NATURE: Record<NatureDesignation, number> = { droite: 2, plan: 3, point: 1 };
+
+/** Figure à points touchables : le SVG de base (le même que l'énoncé et le papier) et, dans SON repère (viewBox
+ * `largeur` × `hauteur`), la position de chaque point nommé. `droite` / `plan` : tracé de ce qui est désigné (droite
+ * prolongée, polygone du plan) ; `null` si les points ne conviennent pas (alignés, inconnus). */
+export interface FigureSommets {
+  svg: string;
+  largeur: number;
+  hauteur: number;
+  points: { nom: string; x: number; y: number; /** « sommet » (défaut) ou « point » (centre, milieu…), pour l'aria-label. */ genre?: "sommet" | "point" }[];
+  droite?: (a: string, b: string) => { x1: number; y1: number; x2: number; y2: number } | null;
+  plan?: (noms: string[]) => { x: number; y: number }[] | null;
+}
+
+/** Noms de points lus dans une désignation tapée ou touchée (« AG », « (AG) », « a g », « plan BDE ») : lettres
+ * majuscules, une par point ; `null` si un caractère n'est pas une lettre (saisie illisible). */
+export function lireNomsDesignation(texte: string): string[] | null {
+  const t = (texte ?? "")
+    .replace(/\b(droite|plan|point|sommet)\b/gi, "")
+    .replace(/[\s()[\]{},;.\-–—]/g, "");
+  if (t === "") return null;
+  if (!/^[A-Za-z]+$/.test(t)) return null;
+  return t.toUpperCase().split("");
+}
+
+/** « Droite AG », « Plan BDE », « Point O » — ce que l'élève a désigné, écrit en clair à côté du champ. */
+export function libelleDesignation(nature: NatureDesignation, noms: string[]): string {
+  const debut = nature === "droite" ? "Droite" : nature === "plan" ? "Plan" : "Point";
+  const manque = POINTS_PAR_NATURE[nature] - noms.length;
+  if (noms.length === 0) return `${debut} : touche ${nature === "point" ? "un point" : `${POINTS_PAR_NATURE[nature]} points`} sur la figure`;
+  return manque > 0 ? `${debut} ${noms.join("")}… (encore ${manque} point${manque > 1 ? "s" : ""})` : `${debut} ${noms.join("")}`;
+}
 
 export interface OptionEcran {
   id: string;

@@ -1038,6 +1038,16 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen122'] = versionPapier(adaptateur56gen122) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen123'] = versionPapier(adaptateur56gen123) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen124'] = versionPapier(adaptateur56gen124) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen125'] = versionPapier(adaptateur56gen125) as unknown as AdaptateurFeuilleExercices<never>
+// 5e (6h) — « Orthogonalité dans l'espace » (13/12/2026) : nouveaux 56gen126–56gen129 (socle d'écrans, `commun56/adaptateurEcrans56.ts`,
+// figure du solide en `enteteHtml`) ; le quiz 56gen130 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).
+import { adaptateurEvaluationPositionsDroites as adaptateur56gen126 } from '../entrainement/5e-6h/generateurs56/positionsDroitesEspace/exportEvaluation'
+import { adaptateurEvaluationDroitePlan as adaptateur56gen127 } from '../entrainement/5e-6h/generateurs56/droitePerpendiculairePlan/exportEvaluation'
+import { adaptateurEvaluationPlansPerpendiculaires as adaptateur56gen128 } from '../entrainement/5e-6h/generateurs56/plansPerpendiculaires/exportEvaluation'
+import { adaptateurEvaluationDistancesCube as adaptateur56gen129 } from '../entrainement/5e-6h/generateurs56/distancesCube/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen126'] = versionPapier(adaptateur56gen126) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen127'] = versionPapier(adaptateur56gen127) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen128'] = versionPapier(adaptateur56gen128) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen129'] = versionPapier(adaptateur56gen129) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

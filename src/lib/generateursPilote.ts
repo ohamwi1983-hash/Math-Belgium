@@ -522,4 +522,9 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'equations-formules', generatorId: '56gen123', label: 'Équations avec formules (56gen123)' },
   { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'a-cos-b-sin', generatorId: '56gen124', label: 'a·cos x + b·sin x = c (56gen124)' },
   { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'inequations-trigonometriques', generatorId: '56gen125', label: 'Inéquations sur le cercle (56gen125)' },
+  // 5e (6h), « Orthogonalité dans l'espace » (13/12/2026) : nouveaux 56gen126–56gen129 (quiz 56gen130 : QUIZ_THEMES_EVALUATION_PILOTE).
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'droites-orthogonales', generatorId: '56gen126', label: "Deux droites de l'espace (56gen126)", processus: 2 },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'droite-perpendiculaire-plan', generatorId: '56gen127', label: 'Droite perpendiculaire à un plan ? (56gen127)', processus: 2 },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'plans-perpendiculaires', generatorId: '56gen128', label: 'Plans perpendiculaires (56gen128)', processus: 2 },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'distances', generatorId: '56gen129', label: 'Distances dans un cube (56gen129)', processus: 3 },
 ]

@@ -5,7 +5,8 @@ import { ApercuExpressionLatex } from "../components/ApercuExpressionLatex";
 import type { StatutVerification } from "../moteur/statutVerification";
 import { formatMessageErreur } from "../ui/messageErreur";
 import type { AideEcran, ChampEcran, Frag, LigneIntervalle, ModeEcran, SaisieChamp, TableauDonnees } from "../ui5e/ecransTrigo.types";
-import { decoderLigne, encoderLigne, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
+import { decoderLigne, encoderLigne, libelleDesignation, lireNomsDesignation, POINTS_PAR_NATURE, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
+import { DesignationSommets } from "../../components/DesignationSommets";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
@@ -148,6 +149,7 @@ function valeurSaisie(s: SaisieChamp, etat: EtatSaisie): string | null {
     return etat.lignes[0].trim() || null;
   }
   if (s.type === "boutons") return etat.choix;
+  if (s.type === "sommets") return etat.lignes[0].trim() || null;
   if (etat.choix === "plus") return s.plus ?? SIGNE_PLUS;
   if (etat.choix === "moins") return s.moins ?? SIGNE_MOINS;
   if (etat.choix === "nexiste" && s.nExistePas) return s.nExistePas;
@@ -285,6 +287,8 @@ export function EtapeEcransTrigo({
   const [messagePiege, setMessagePiege] = useState<Frag[] | null>(null);
   const [erreurLecture, setErreurLecture] = useState<string | null>(null);
   const [formeAReprendre, setFormeAReprendre] = useState<Frag[] | null>(null);
+  /** Champ « sommets » que les touches sur la figure modifient (le premier, puis celui qu'on touche ou remplit). */
+  const [actifSommets, setActifSommets] = useState<number>(() => (mode.type === "champs" ? Math.max(0, mode.champs.findIndex((c) => c.saisie?.type === "sommets")) : 0));
   const estVide = mode.type === "intervalles" && valeurs.length === 1 && valeurs[0] === VALEUR_VIDE;
   const montrerErreurs = tentativesUtilisees > 0 && statutsSoumis !== null;
   const gele = !!validation;
@@ -530,6 +534,74 @@ export function EtapeEcransTrigo({
     );
   }
 
+  /** Désignation par la figure (« sommets ») : touche un point → ajouté au champ actif (ou retiré s'il y est déjà) ;
+   * champ plein → le dernier point est remplacé ; un champ « droite » complet passe la main au champ « sommets » vide
+   * suivant. Le champ reste éditable au clavier (saisie de secours « AG », jamais bloquée). */
+  function toucherSommet(nom: string) {
+    if (gele || mode.type !== "champs") return;
+    const k = actifSommets;
+    const s = mode.champs[k]?.saisie;
+    if (!s || s.type !== "sommets") return;
+    const max = POINTS_PAR_NATURE[s.nature];
+    const noms = lireNomsDesignation(etats[k].lignes[0]) ?? [];
+    let suivants: string[];
+    if (noms.includes(nom)) suivants = noms.filter((n) => n !== nom);
+    else if (noms.length >= max) suivants = [...noms.slice(0, max - 1), nom];
+    else suivants = [...noms, nom];
+    changerEtat(k, (x) => ({ ...x, lignes: [suivants.join("")] }));
+    if (suivants.length === max) {
+      const prochain = mode.champs.findIndex((c, j) => j > k && c.saisie?.type === "sommets" && etats[j].lignes[0].trim() === "");
+      if (prochain >= 0) setActifSommets(prochain);
+    }
+  }
+
+  function rendreSommets(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "sommets" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    const noms = lireNomsDesignation(etat.lignes[0]);
+    const actif = k === actifSommets;
+    const plusieurs = mode.type === "champs" && mode.champs.filter((c) => c.saisie?.type === "sommets").length > 1;
+    return (
+      <div
+        key={k}
+        data-champ={k}
+        onClick={() => setActifSommets(k)}
+        style={plusieurs ? { border: `2px solid ${actif && !gele ? "var(--color-primary, #6d28d9)" : "transparent"}`, borderRadius: 10, padding: "2px 6px", margin: "4px 0" } : undefined}
+      >
+        <div className="field field-inline">
+          <label {...classeEtiquette(champ)}>
+            <Etiquette champ={champ} />
+          </label>
+          <input
+            type="text"
+            aria-label={`${champ.label} (touche les points sur la figure, ou écris leurs noms)`}
+            className={`text-input ${faux(i) ? "is-erronee" : ""}`}
+            value={etat.lignes[0]}
+            placeholder={champ.placeholder}
+            disabled={gele}
+            autoComplete="off"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            spellCheck={false}
+            onFocus={() => setActifSommets(k)}
+            onChange={(e) => changerEtat(k, (x) => ({ ...x, lignes: [normaliserSigneMoins(e.target.value)] }))}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") valider();
+            }}
+          />
+          {!gele && etat.lignes[0] !== "" && (
+            <button type="button" className="btn" style={{ minHeight: 44 }} onClick={() => changerEtat(k, (x) => ({ ...x, lignes: [""] }))}>
+              Effacer
+            </button>
+          )}
+        </div>
+        <p className="prompt-text" aria-live="polite" style={{ fontSize: "0.9rem", margin: "0 0 6px" }}>
+          {noms ? libelleDesignation(s.nature, noms) : etat.lignes[0].trim() === "" ? libelleDesignation(s.nature, []) : "Noms de points non reconnus : écris seulement des lettres de la figure."}
+        </p>
+      </div>
+    );
+  }
+
   /** Limite (comme 5gen20) : limite finie tapée, +∞ / −∞ / « la limite n'existe pas » par boutons. Taper vide le
    * bouton choisi ; choisir un bouton vide le champ (jamais de ∞ inséré dans le champ). */
   function rendreLimite(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "limite" }>) {
@@ -617,8 +689,30 @@ export function EtapeEcransTrigo({
               </div>
             </div>
           )}
+          {(() => {
+            const avecFigure = mode.champs.map((c, k) => ({ c, k })).filter(({ c }) => c.saisie?.type === "sommets");
+            if (avecFigure.length === 0) return null;
+            const premier = avecFigure[0].c.saisie as Extract<SaisieChamp, { type: "sommets" }>;
+            return (
+              <>
+                <DesignationSommets
+                  figure={premier.figure}
+                  designations={avecFigure.map(({ c, k }) => ({ nature: (c.saisie as Extract<SaisieChamp, { type: "sommets" }>).nature, noms: lireNomsDesignation(etats[k].lignes[0]) ?? [] }))}
+                  actif={Math.max(0, avecFigure.findIndex(({ k }) => k === actifSommets))}
+                  desactive={gele}
+                  onToucher={toucherSommet}
+                />
+                {!gele && (
+                  <p style={{ fontSize: "0.85rem", color: "var(--muted, #666)", margin: "0 0 6px" }}>
+                    Touche les points sur la figure (touche-le de nouveau pour le retirer), ou écris leurs noms dans la case.
+                  </p>
+                )}
+              </>
+            );
+          })()}
           {mode.champs.map((champ, k) => {
             const s = champ.saisie;
+            if (s?.type === "sommets") return rendreSommets(champ, k, s);
             if (s?.type === "liste") return rendreListe(champ, k, s);
             if (s?.type === "existence") return rendreExistence(champ, k, s);
             if (s?.type === "limite") return rendreLimite(champ, k, s);

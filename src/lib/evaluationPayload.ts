@@ -166,6 +166,7 @@ export type IdGenerateurPilote =
   | '56gen106' | '56gen107' | '56gen108'
   | '56gen109' | '56gen110' | '56gen111' | '56gen112' | '56gen113' | '56gen114' | '56gen115' | '56gen116' | '56gen117'
   | '56gen119' | '56gen120' | '56gen121' | '56gen122' | '56gen123' | '56gen124' | '56gen125'
+  | '56gen126' | '56gen127' | '56gen128' | '56gen129'
 
 export type { GeneratorConfig }
 
@@ -453,6 +454,16 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'continuite', sectionId: 'partie-entiere', quizTheme: 'partieEntiere', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'valeursIntermediaires', label: '' },
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', quizTheme: 'piegesClassiques', label: '' },
+  // 5e (6h), « Orthogonalité dans l'espace » : quiz 56gen130 (chantier GÉNÉRATEURS, 13/12/2026), un thème par point ; le
+  // critère d'orthogonalité de deux droites avec « droite perpendiculaire à un plan », les pièges avec les droites orthogonales.
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'droites-orthogonales', quizTheme: 'droitesOrthogonales', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'droites-orthogonales', quizTheme: 'piegesClassiques', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'droite-perpendiculaire-plan', quizTheme: 'droitePlan', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'critere-droites-orthogonales', quizTheme: 'droitePlan', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'plans-perpendiculaires', quizTheme: 'plansPerpendiculaires', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'perpendiculaire-commune', quizTheme: 'perpendiculaireCommune', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'distances', quizTheme: 'distances', label: '' },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'plan-mediateur', quizTheme: 'planMediateur', label: '' },
   // 5e (6h), « Dérivées et applications » : quiz 56gen101 (chantier D2, 07/12/2026), thèmes reliés aux points du chapitre
   // (dix thèmes de la 4h, dix nouveaux).
   { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'calculParDefinition', label: '' },

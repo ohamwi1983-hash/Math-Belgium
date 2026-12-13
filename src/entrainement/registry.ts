@@ -59,6 +59,7 @@ export const CH_56_CONTINUITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug:
 export const CH_56_DERIVEES: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'derivees-et-applications', chapitreTitle: 'Dérivées et applications' }
 export const CH_56_STATISTIQUE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'statistique-a-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 export const CH_56_EQUATIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'equations-inequations-trigonometriques', chapitreTitle: 'Équations et inéquations trigonométriques' }
+export const CH_56_ORTHOGONALITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'orthogonalite-espace', chapitreTitle: "Orthogonalité dans l'espace" }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -650,4 +651,10 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen123': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen123').then((m) => ({ default: m.App56gen123 }))),
   '56gen124': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen124').then((m) => ({ default: m.App56gen124 }))),
   '56gen125': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen125').then((m) => ({ default: m.App56gen125 }))),
+  // --- 5e (6h), « Orthogonalité dans l'espace » (13/12/2026) : nouveaux 56gen126–56gen130 (chantier GÉNÉRATEURS) ---
+  '56gen126': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen126').then((m) => ({ default: m.App56gen126 }))),
+  '56gen127': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen127').then((m) => ({ default: m.App56gen127 }))),
+  '56gen128': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen128').then((m) => ({ default: m.App56gen128 }))),
+  '56gen129': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen129').then((m) => ({ default: m.App56gen129 }))),
+  '56gen130': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen130').then((m) => ({ default: m.App56gen130 }))),
 }

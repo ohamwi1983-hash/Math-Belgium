@@ -6616,3 +6616,57 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   regroupées ; une formule de 56gen119 (famille « produit » héritée de 5gen10, « (cos(x + 1) − 0,7)(tan(x + π/3) + √3/3) = 0 »)
   dépasse de 21 px sa colonne en feuille DEUX colonnes à 680 px — copie identique à la 4h, laissée telle quelle. Données des
   quadrants de 56gen122 écrites en formules séparées (une seule formule dépassait de 10 px en deux colonnes).
+
+## 5e (6h), « Orthogonalité dans l'espace » — nouveaux 56gen126–56gen130 (chantier GÉNÉRATEURS, 13/12/2026)
+
+- **Convention** : celle du chantier D (`5e-6h/App56genN.tsx`, code dans `5e-6h/generateurs56/<nom>/` : `index.ts` types +
+  générateur + DÉCOMPOSITION en tête (raisonnement, pièges, écrans, aides, vérification), `format.ts` textes et vérification,
+  `definition.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts` sur `commun56/adaptateurEcrans56.ts` avec `figurePapier`) ;
+  socle `AppEcransTrigo`. En-tête « 5e (6h) — Entraînement » ⁄ « Orthogonalité dans l'espace » ; chapitre `orthogonalite-espace`
+  (`CH_56_ORTHOGONALITE` du registre ; fichier du chapitre et cartes au chantier COURS). Registres : `registry.ts`,
+  `EVALUATION_ADAPTER_REGISTRY_56` (56gen126–129, `versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts`
+  (`droites-orthogonales`, `droite-perpendiculaire-plan`, `plans-perpendiculaires`, `distances` ; processus 2, 2, 2, 3),
+  `QUIZ_THEMES_EVALUATION_PILOTE` (un thème par point ; `critere-droites-orthogonales` avec « droite ⊥ plan », les pièges avec
+  les droites orthogonales), `banquesVraiFaux.ts` (`orthogonalite-espace`), `chapitresFonctionnels.ts` (chapitre activé). Pas de
+  `REGROUPEMENTS` : chaque exercice a SA figure (comme les solides de la 4e, gen39–41). `ENONCES_DEMONSTRATION` ⁄
+  `QUESTIONS_COMPREHENSION` ⁄ `CHAPITRES_ENONCES_VERIFIES` : chantier COURS.
+- **Désignation par la figure** (décision du professeur du 13/12/2026) : nouveau mode de saisie du socle
+  `{ type: "sommets", nature: "droite" | "plan" | "point", figure }` et composant partagé `components/DesignationSommets.tsx` —
+  voir `saisie-reponses.md`, « Socle d'écrans ». Ajout pur : les autres générateurs du socle ne changent pas.
+- **Module commun** `generateurs56/communOrthogonalite/` : `index.ts` (cube ou parallélépipède ABCDEFGH, base ABCD, arêtes AE,
+  BF, CG, DH ; points en plus ; droites, plans, positions, orthogonalité, perpendicularité EXACTES en coordonnées internes ;
+  dimensions des parallélépipèdes sans rectangle diagonal carré — (5, 3, 4) et (5, 4, 3) retirés), `figure.ts` (perspective
+  cavalière des croquis de la 4e, `4e/ui/solide3DSketch.ts` : arêtes cachées en pointillé, droites prolongées et pointillées
+  dans le solide, plans teintés = section du solide, noms α, β, d, d₁, d₂ ; une chaîne SVG pour l'écran, la figure touchable
+  et le papier ; fond blanc), `justifications.ts` (corrigé SANS coordonnées : arête ⊥ face, diagonales d'un carré ⁄ d'un
+  rectangle non carré, plan diagonal et critère, triangle rectangle ⇒ angle aigu, triangle de trois diagonales de faces
+  — équilatéral ou réciproque de Pythagore —, rectangle diagonal non carré, plan témoin de deux droites gauches),
+  `designation.ts` (lecture et messages d'illisible des désignations).
+- **56gen126 « Deux droites de l'espace »** (droites orthogonales ; expl. 1, ex. 1). Variantes `aretes` (arêtes et diagonales de
+  faces), `diagonaleSolide` ; catégorie tirée AVANT (perpendiculaires, sécantes, parallèles, gauches orthogonales, gauches),
+  cube ou parallélépipède (dimensions données). Deux écrans à choix : position (sécantes ⁄ parallèles ⁄ gauches), puis
+  « perpendiculaires ⁄ orthogonales, pas perpendiculaires ⁄ ni l'un ni l'autre » (expl. 1 c). Messages : gauches qui semblent se
+  croiser, « pas de point commun » pris pour parallèles, « perpendiculaires » pour des gauches orthogonales. Papier : figure +
+  « Précise la position relative…, puis dis si elles sont perpendiculaires, orthogonales…, ou ni l'un ni l'autre. Justifie. ».
+  Niveau 3 · 6 min partout (piège constant).
+- **56gen127 « Droite perpendiculaire à un plan ? »** (synth. 2, ex. 6). Variantes `cube`, `pave` ; verdict tiré ½ – ½ ; d plutôt
+  une diagonale ; « non » seulement si une droite de α est orthogonale à d. Écrans : verdict (choix), puis justification
+  DÉSIGNÉE : deux droites sécantes de α orthogonales à d (toute paire juste acceptée ; parallèles, confondues, hors de α ou non
+  orthogonales refusées avec un message), ou une droite de α non orthogonale à d. Corrigé : étape a sans le raisonnement (il
+  donnerait la réponse de l'écran 2), étape b par le critère. Papier : « … Justifie à l'aide du critère, en nommant les droites du
+  plan que tu utilises. ». Niveau 4 · 7 min (méthode 2, piège 1, verdict = lecture).
+- **56gen128 « Plans perpendiculaires »** (expl. 3, ex. 3 ; cube ou parallélépipède à faces BCGF et ADHE carrées). `verifier` :
+  verdict (choix), puis une droite de β perpendiculaire à α (oui) ou la perpendiculaire à α menée par un point X de β (non :
+  elle sort de β ; argument « deux droites perpendiculaires à un même plan sont parallèles ») ; `construire` (« le plan
+  contenant DG et perpendiculaire à ABF ») : une perpendiculaire à α qui coupe l, puis le plan cherché (trois sommets ; points
+  alignés = faux avec message). Niveaux 4 · 7 (vérifier), 3 · 6 à 4 · 8 (construire).
+- **56gen129 « Distances dans un cube »** (synth. 6). Treize gabarits placés par une des 48 symétries du cube (noms réels
+  partout, corrigé compris : `renommer.ts`), arête 2–12 cm ou littérale a (¼) : sommet → plan BDE (a√3 ⁄ 3 ; 2a√3 ⁄ 3 depuis G),
+  ACGE, ABGH (a√2 ⁄ 2) ; sommet → BH (a√6 ⁄ 3), BD depuis E (a√6 ⁄ 2), BD depuis A (a√2 ⁄ 2), CG (a√2) ; droites gauches AB-CG,
+  AB-CH, BD-EG (a), AE-BD, AE-BH (a√2 ⁄ 2). Points en plus nommés et définis dans l'énoncé (centres de faces, milieux, centre du
+  cube, centre du triangle, points au tiers) — dont des leurres. Écrans : pied ou perpendiculaire commune DÉSIGNÉS (toute paire de
+  points de la bonne droite), puis la distance (« ex : 5√7/2 ou 5sqrt(7)/2 », « ex : a√5/4 ou a*sqrt(5)/4 » ; décimal proche =
+  approchée sans tentative ; carré et longueurs voisines = message ciblé). Niveaux 3 · 7 et 4 · 8.
+- **56gen130 « Vrai ou faux : orthogonalité dans l'espace »** — mécanique de 56gen81, banque propre de 95 affirmations (sept thèmes :
+  droites orthogonales, droite ⊥ plan, plans ⊥, perpendiculaire commune, distances, plan médiateur, pièges ; 12 à 16 par
+  thème), propriétés de l'exercice 2 (a–k) et leurs fausses variantes, vérification rapide seulement.
