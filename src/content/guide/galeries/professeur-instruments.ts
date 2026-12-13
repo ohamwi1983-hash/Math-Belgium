@@ -27,7 +27,7 @@ const galerie: Galerie = {
     { capture: 'ga-ins-epaisseurs', nom: 'Trois épaisseurs', filtre: 'Écrire', texte: 'Trait fin, moyen, épais ; elles valent aussi pour le compas et les formes.' },
     { capture: 'ga-ins-nuancier', nom: 'Nuancier', filtre: 'Écrire', texte: 'Une grille de teintes pour le stylo ou le fluo, et un réglage fin (teinte, clarté) ; « Prendre cette couleur » l’ajoute à la palette.' },
     { capture: 'ga-ins-gomme', nom: 'Gomme', filtre: 'Écrire', texte: 'Elle efface ce qu’elle touche (ici, le milieu du second trait) ; à côté, annuler, rétablir et « Tout effacer sur cette page ».' },
-    { capture: 'ga-ins-texte', nom: 'Texte ou formule', filtre: 'Écrire', texte: 'Tapez une phrase (formules entre $…$) ou une formule : aperçu en direct, couleur, taille, police ; « Poser ».' },
+    { capture: 'ga-ins-texte', nom: 'Texte ou formule', filtre: 'Écrire', texte: 'Tapez une phrase (formules entre $…$) ou une formule : aperçu en direct, couleur, taille, police, page des symboles (αβ…) ; « Poser ».' },
     { capture: 'ga-ins-formes', nom: 'Formes', filtre: 'Tracer', texte: 'Trait droit, flèche, rectangle, ellipse, posés au glisser ; Maj (ou le bouton) donne carré, cercle, angle de 45°.' },
     { capture: 'ga-ins-equerre', nom: 'Équerre', filtre: 'Tracer', texte: 'Une équerre Aristo transparente : hypoténuse graduée et rapporteur ; elle se déplace et tourne, le stylo la suit.' },
     { capture: 'ga-ins-compas', nom: 'Compas', filtre: 'Tracer', texte: 'Pointe, écartement, puis l’arc ; le rayon s’affiche (en carreaux sur un quadrillage).' },

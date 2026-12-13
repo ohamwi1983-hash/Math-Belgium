@@ -45,7 +45,7 @@ const galerie: Galerie = {
     { capture: 'ga-gab-solutions', nom: 'Solutions sur le cercle', filtre: 'Géométrie et nombres', texte: 'sin x = sin α, cos x = cos α ou tan x = tan α : α tapé ou glissé, le second point est placé, les solutions restent à écrire.' },
     { capture: 'ga-gab-gauss', nom: 'Plan de Gauss', filtre: 'Géométrie et nombres', texte: 'Le point z = a + bi se place aux coordonnées tapées ; module, argument et conjugué en option, jamais calculés.' },
     { capture: 'ga-gab-libre', nom: 'Tableau libre', filtre: 'Autres', texte: 'De 1 à 12 lignes et colonnes, première ligne et première colonne d’en-tête au choix.' },
-    { capture: 'ga-gab-cadre', nom: 'Cadre du cours', filtre: 'Autres', texte: 'Définition, propriété, méthode, attention ou exemple : les couleurs des encadrés du cours, avec le mot écrit.' },
+    { capture: 'ga-gab-cadre', nom: 'Cadre du cours', filtre: 'Autres', texte: 'Définition, propriété, méthode, attention ou exemple : les couleurs des encadrés du cours, avec le mot écrit. On y écrit comme dans une zone de texte : formules entre $…$, gras, ou ligne en « Formule ».' },
   ],
   voirAussi: [
     { lien: '/guide/professeur/galerie/fonds', libelle: 'Les fonds de la page blanche', icone: 'ecran', ton: 'accent' },

@@ -26,6 +26,8 @@ import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
+import { PageSymboles, useFamilleSymboles } from './PageSymboles'
+import { insererSymbole } from '../../lib/projection/symboles'
 import { HAUTEUR, LARGEUR } from './Scene'
 import './ecran-blanc.css'
 import './posees.css'
@@ -57,10 +59,14 @@ const classePolice = (t: Pick<TexteTape, 'police'>) => (estManuscrit(t) ? ' manu
 export function ContenuTexte({ t }: { t: Pick<TexteTape, 'saisie' | 'formule'> }) {
   const r = renduTexte(t)
   if (r.sorte === 'formule') return <MathInline tex={r.latex || '\\phantom{x}'} />
+  // Une seule boîte en ligne : dans un parent `display: flex` (aperçu de l'éditeur, case d'un cadre), les morceaux de la
+  // phrase deviendraient des éléments flex et les espaces entre eux disparaîtraient (« Soitf(x) »).
   return (
-    <ModeLiensChapitre.Provider value="texte">
-      <RichText text={r.texte || ' '} />
-    </ModeLiensChapitre.Provider>
+    <span className="contenu-phrase">
+      <ModeLiensChapitre.Provider value="texte">
+        <RichText text={r.texte || ' '} />
+      </ModeLiensChapitre.Provider>
+    </span>
   )
 }
 
@@ -560,6 +566,9 @@ function EditeurTexte({
   const idPolice = useId()
   const apercu = useRef<HTMLDivElement>(null)
   const panneau = useRef<HTMLDivElement>(null)
+  // Page « Symboles » (13/12/2026, la même que les petits claviers et l'éditeur du cadre) : locale à la fenêtre.
+  const [symboles, setSymboles] = useState(false)
+  const [famille, setFamille] = useFamilleSymboles()
   const [hApercu, setHApercu] = useState(taille * 1.4)
   const [taillePanneau, setTaillePanneau] = useState<[number, number]>([600, 150])
   useEffect(() => {
@@ -573,7 +582,7 @@ function EditeurTexte({
       setAncre((a) => (a[0] === nx && a[1] === ny ? a : [nx, ny]))
     }
     if (panneau.current) setTaillePanneau([panneau.current.offsetWidth, panneau.current.offsetHeight])
-  }, [saisie, taille, formule, police])
+  }, [saisie, taille, formule, police, symboles])
   // « Manuscrite » : Caveat chargée seulement à ce moment-là (puis l'aperçu est remesuré).
   const [, setPolicePrete] = useState(0)
   useEffect(() => {
@@ -683,10 +692,43 @@ function EditeurTexte({
           >
             Formule
           </button>
+          <button
+            type="button"
+            className={`posee-bouton posee-symboles${symboles ? ' actif' : ''}`}
+            aria-pressed={symboles}
+            aria-label="αβ… : page Symboles"
+            title="Symboles : fonctions, relations, ensembles, logique, lettres grecques, divers"
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => setSymboles((v) => !v)}
+          >
+            αβ…
+          </button>
           <button type="button" className="posee-bouton" aria-label="Fermer sans poser" title="Fermer sans poser (Échap)" onClick={fermer}>
             <Pictogramme nom="fermer" taille={18} />
           </button>
         </div>
+        {symboles && (
+          <PageSymboles
+            famille={famille}
+            choisirFamille={setFamille}
+            rangees={3}
+            inserer={(sy) => {
+              const el = champ.current
+              const actif = !!el && document.activeElement === el
+              const a = actif ? (el.selectionStart ?? saisie.length) : saisie.length
+              const b = actif ? (el.selectionEnd ?? saisie.length) : saisie.length
+              // Formule : LaTeX tel quel ; phrase : entre $…$ (rejoint la formule qui finit juste avant le curseur).
+              const r = insererSymbole(saisie, a, b, sy, renduTexte({ saisie, formule }).sorte === 'formule' ? 'formule' : 'phrase')
+              setSaisie(r.valeur)
+              window.requestAnimationFrame(() => {
+                const c = champ.current
+                if (!c) return
+                if (document.activeElement !== c) c.focus({ preventScroll: true })
+                c.setSelectionRange(r.curseur, r.curseur)
+              })
+            }}
+          />
+        )}
         <div className="posee-editeur-ligne">
           <span className="posee-police-nom" id={`${idPolice}-nom`}>
             Police :

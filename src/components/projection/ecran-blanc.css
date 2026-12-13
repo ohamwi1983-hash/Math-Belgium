@@ -89,6 +89,34 @@
 .clavier-touche.large { grid-column: span 2; font-size: calc(var(--cible) * 0.32); }
 .clavier-touche.ok { background: #b65c1f; color: #fff; }
 .clavier-touche:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.clavier-touche:disabled { opacity: 0.45; cursor: default; }
+
+/* Page « Symboles » (13/12/2026) : petits claviers, éditeur du cadre, outil « Texte » — même grille de dix colonnes. */
+.clavier-bascule {
+  flex: none; min-width: calc(var(--cible) * 1.45); height: calc(var(--cible) * 1.05); padding: 0 6px; border: 1px solid #e3c4a6; border-radius: 8px;
+  background: #fff6ec; color: #7a3c11; font: 700 calc(var(--cible) * 0.36) var(--sans); cursor: pointer; white-space: nowrap;
+}
+.clavier-bascule[aria-pressed='true'] { background: #182430; border-color: #182430; color: #fff; }
+.clavier-bascule:focus-visible { outline: 3px solid #b65c1f; outline-offset: 1px; }
+.page-symboles { --g: 5px; }
+.page-symboles .symboles-onglet { background: #e3eaf0; color: #1f4e7d; font-size: calc(var(--cible) * 0.28); white-space: nowrap; letter-spacing: -0.02em; }
+.page-symboles .symboles-onglet.actif { background: #1f4e7d; color: #fff; }
+.page-symboles .clavier-touche.symbole .katex { font-size: 1.05em; }
+.page-symboles .clavier-touche.symbole.etroit { font-size: calc(var(--cible) * 0.32); }
+.page-symboles .clavier-touche.symbole.tres-etroit { font-size: calc(var(--cible) * 0.25); }
+.symboles-vide { height: var(--cible); }
+
+/* Éditeur du cadre du cours (13/12/2026) : comme l'outil « Texte » ; hauteur d'un clavier de quatre rangées. */
+.editeur-cadre-corps { display: flex; flex-direction: column; gap: 6px; width: calc(10 * var(--cible) + 9 * var(--g)); height: calc(3 * var(--cible) + 2 * var(--g)); margin-bottom: var(--g); }
+.editeur-cadre .editeur-cadre-apercu { flex: 1; height: auto; min-height: 0; overflow: hidden; font-size: calc(var(--cible) * 0.55); }
+.editeur-cadre-corps .posee-aide { font-size: calc(var(--cible) * 0.3); }
+.page-symboles + .editeur-cadre-actions { margin-top: var(--g); }
+.editeur-cadre-champ { font-family: var(--sans); }
+.editeur-cadre-formule.actif { background: #182430; color: #fff; }
+.editeur-cadre-gras { font-weight: 800; }
+/* Case d'un cadre écrite avec cet éditeur : phrase (police du site, gras, formules KaTeX) ou formule entière. */
+.gabarit-case.texte-phrase { white-space: nowrap; font-family: var(--sans); }
+.gabarit-case.texte-phrase strong { font-weight: 700; }
 
 /* Droite graduée : éditeur des intervalles (sous la droite sélectionnée) */
 .droite-editeur {

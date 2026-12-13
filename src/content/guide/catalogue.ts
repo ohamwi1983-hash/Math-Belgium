@@ -20,7 +20,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Texte, formule et formes', texte: 'Poser une formule tapée, une flèche, un rectangle ; les déplacer.', ou: 'Barre du bas · T', galerie: 'instruments' },
       { titre: 'Équerre, compas, calculatrice', texte: 'Tracer le long de l’équerre, des arcs au compas, des calculs exacts.', ou: 'Barre du bas · Q, C, K', fiche: 'instruments', galerie: 'instruments' },
       { titre: 'Écran blanc à plusieurs pages', texte: 'Uni, quadrillé, pointé, repère, espace 3D : autant de pages que vous voulez.', ou: 'Barre du bas · B', galerie: 'fonds' },
-      { titre: '23 gabarits prêts à remplir', texte: 'Tableau de signes, de variations, arbre, Venn, Pascal, Horner, cercle trigonométrique…', ou: 'Écran blanc › Gabarit', fiche: 'gabarits', nouveau: true, galerie: 'gabarits' },
+      { titre: '23 gabarits prêts à remplir', texte: 'Tableau de signes, de variations, arbre, Venn, Pascal, Horner, cercle trigonométrique… ; page des symboles (tan, ℝ, ∄, ⇒) dans chaque petit clavier.', ou: 'Écran blanc › Gabarit', fiche: 'gabarits', nouveau: true, galerie: 'gabarits' },
       { titre: 'Copier un morceau de diapo', texte: 'Entourer une partie de la diapo et la coller sur une page blanche.', ou: 'Barre du bas · X' },
       { titre: 'Minuteur, vue d’ensemble, plein écran', texte: 'Un minuteur visible de la classe ; toutes les diapos en vignettes.', ou: 'Barre du bas · G, F' },
       { titre: 'Planche « ? » des raccourcis', texte: 'La touche « ? » affiche toutes les touches et le nom de chaque outil ; en deux écrans, la classe ne la voit pas.', ou: 'Clavier · ?', fiche: 'instruments', nouveau: true, motsCles: 'aide raccourcis clavier touches' },

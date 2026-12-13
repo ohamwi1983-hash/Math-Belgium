@@ -857,7 +857,7 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   groupe quand la fenêtre a ≥ 1 100 px de large et > 560 px de haut (liste de 612 px : neuf rangées, comme au lot 1, tout
   visible sans défiler à 1 280 × 720) ; deux colonnes ailleurs (tablette, téléphone, vue du professeur : règles du lot 1).
   `CaseGabarit.gauche` (texte aligné à gauche, classe `.gauche` ; absent = centré). Rangée « maths » du petit clavier aussi
-  pour deux variables, composition, solutions, cadre. **`saisieVersLatex`** (texte libre seulement) : élision (« l’hypoténuse »,
+  pour deux variables, composition, solutions, cadre (cadre : petit clavier remplacé le 13/12/2026 par son éditeur de texte). **`saisieVersLatex`** (texte libre seulement) : élision (« l’hypoténuse »,
   « d'un » → `\text{l’}`) et ordinal (« 2e », « 1er ») en texte ; « f'(x) » (prime) inchangé.
   **Histogramme / bâtons** (`histogramme` ; `modeHisto` histogramme (défaut) / bâtons, `colonnesHisto` 2–10, `maxHisto` /
   `pasHisto` (axe vertical de 0 à …, ≤ 40 graduations), `cumulHisto` décochée) : notations du chapitre de statistique de 4e
@@ -959,6 +959,67 @@ zoom du repère comme les courbes. Code chargé avec la projection seulement (ja
   + PowerPoint relus, 1 024 × 768, 768 × 1 024, 844 × 390, sombre, deux écrans, 0 erreur console) ; suites d'avant relancées
   SEULES : `verif-gabarits-lot2` 136, `verif-gabarits-lot1` 128, `verif-gabarits-p1` 82, `verif-gabarits-0212` 111,
   `verif-ecran-blanc` 83, 0 échec.
+- **Cadre du cours comme une zone de texte + page « Symboles »** (retour du professeur du 13/12/2026 : « dans le cadre du
+  cours, on devrait pouvoir écrire du texte et des formules, pas le clavier des tableaux de signes » ; « pourquoi pas tan et les
+  autres ? le = ou le E à l'envers barré »). **Cadre** : une case du cadre (`titre`, `t-i`) s'ouvre dans `EditeurCadre`
+  (`components/projection/EditeurCadre.tsx`, à la place de `ClavierCase` pour ce seul gabarit) — champ `type="text"` sans
+  `inputMode`, jamais filtré (même pas `normaliserSigneMoins`, comme l'outil « Texte ») ; MÊME règle de rendu que le texte posé
+  (`renduTexte` / `ContenuTexte` de `Posees.tsx`, aucun second moteur) : phrase avec `$…$` (formule) et `**…**` (gras), ou
+  bascule **Formule** (toute la ligne en maths, `formuleEnLatex`) ; aperçu en direct dans l'éditeur ET dans la case ; boutons
+  `$…$` et **G** (entourent la sélection, curseur au milieu sinon), « ← ligne » / « ligne → » (Tab / Maj+Tab), « OK ⏎ » (Entrée),
+  Échap = fermer (écouteur du calque) ; « + ligne » de la petite barre inchangé. Hauteur d'un clavier de quatre rangées (place
+  calculée comme avant), largeur du petit clavier. **Au doigt** : `focusClavier` est VRAI pour le cadre (le clavier de la
+  tablette s'ouvre) ; les autres gabarits gardent leur règle (pas de focus au toucher). **Compatibilité** (règle retenue) :
+  champ `Gabarit.rendus?: Record<id, 'phrase' | 'formule'>`, posé pour une case à sa PREMIÈRE modification avec l'éditeur
+  (frappe, symbole, `$…$`, G, bascule Formule) ; `renduCaseCadre(g, id)` (lecture tolérante : autre type, valeur abîmée = null)
+  → null = rendu d'avant (`saisieVersLatex`, `MathInline`) À L'IDENTIQUE : un cadre d'avant (annotations du navigateur, du
+  compte, cours publiés, exports) s'affiche exactement comme avant ; ouvrir une ancienne ligne, passer à la suivante ou fermer
+  n'écrit rien (l'éditeur dit « Ligne écrite avant : elle garde son rendu tant que vous ne la modifiez pas », aperçu = rendu
+  d'avant) ; Ctrl+Z rend la ligne ET son rendu. Dessin : `DessinGabarit` (écran, aperçu du menu, `ObjetsExport` → PDF /
+  PowerPoint, « Revoir le cours ») rend `ContenuTexte` quand `rendu` existe (classes `texte-phrase` / `texte-formule`,
+  `data-rendu`, `data-tex` = LaTeX de la formule entière) — même rendu partout. `ContenuTexte` enveloppe la phrase dans un
+  `span.contenu-phrase` (dans un parent flex, les espaces entre les morceaux disparaissaient — défaut aussi corrigé dans
+  l'aperçu de l'outil « Texte »). **Page « Symboles »** (`lib/projection/symboles.ts` PUR : `FAMILLES_SYMBOLES`,
+  `insererSymbole` ; `components/projection/PageSymboles.tsx` : UN composant pour les trois usages) : six familles —
+  Fonctions (sin cos tan cot arcsin arccos arctan ln log exp e lim |x| √ ∛ puissance indice ′ ∘ ∫), Relations (= ≠ < > ≤ ≥ ≈ ≡),
+  Ensembles (∈ ∉ ⊂ ⊄ ∪ ∩ ∖ ∅ ℕ ℤ ℚ ℝ ℂ ℝ₀ [ ] ; { }), Logique (⇒ ⇐ ⇔ ∀ ∃ ∄ ∃! ¬ ∧ ∨ et ou), Grec (α β γ δ ε θ λ μ π ρ σ τ φ
+  ω Δ Π Σ Ω), Divers (∞ ± × · ÷ ° % ( ) → ↦ ⊥ ∥ ∠ ! …) ; vingt au plus par famille (onglets = première rangée, `aria-pressed`,
+  libellés courts « f(x) », « = ≠ », « ∈ ℝ », « ⇒ ∀ », « α β », « ∞ ± » + nom complet ; chaque touche a un nom français :
+  « tangente », « il n’existe pas », « ensemble des réels »…) ; famille reprise le temps de la séance ; touches sans focus
+  (`pointerdown` empêché : le curseur reste dans le champ). **Petits claviers** (`ClavierCase`, tous les gabarits sauf le
+  cadre) : bouton « αβ… » dans la ligne du champ (entre le champ et la poignée : la grille ne change pas, les 27 / 37 touches
+  d'avant restent) → la grille devient la page (rangée 1 : six familles + ⌫, ← case, case →, OK ; puis les symboles), MÊME
+  taille de clavier (3 ou 4 rangées) ; le bouton devient « 123 » (retour aux touches habituelles). La rangée « maths » n'a pas
+  gagné « tan » (pleine : dix touches) — tan est dans la page. Dans une case, la touche écrit son TEXTE (« ∈ », « tan »,
+  « ℝ₀ »…) que `saisieVersLatex` lit : `SYMBOLES_TEXTE` (∈ → `\in`, ℝ → `\mathbb{R}`, ∄ → `\nexists`, ⇒ → `\Rightarrow`…),
+  ₀…₉ → indice, ∛ → `\sqrt[3]{}`, ′ → prime, √ / ∛ seuls → signe seul ; mots droits tapés au clavier : sin cos tan cot arg ln
+  log exp + arcsin arccos arctan lim (« arcsin x » ne passe plus par le parseur de la calculatrice, qui l'écrivait sin⁻¹ ; c'est
+  le seul rendu d'avant qui change, voulu). Saisies sans ces symboles : LaTeX inchangé (59 relevées sur d65f997,
+  `purs-symboles.test.ts`). « ‰ » écarté (KaTeX ne l'a pas : avertissement). **Éditeur du cadre** : « αβ… » remplace
+  l'aperçu par la page (même taille d'éditeur). **Outil « Texte »** (`EditeurTexte`) : « αβ… » après « Formule », page sous la
+  deuxième ligne de l'éditeur (locale à la fenêtre, deux écrans : la classe ne voit que le texte posé). **Règle d'insertion**
+  (cadre et Texte, `insererSymbole`) : « Formule » (sans `$`) → LaTeX tel quel ; phrase → curseur dans une formule (nombre impair
+  de `$` non échappés avant lui) : tel quel ; juste après une formule (`…$x$|`) : le symbole la rejoint (« $x \in \mathbb{R}$ »
+  en deux touches) ; sinon `$…$` neuf, curseur après (modèles `\sqrt{}`, `^{}`, `_{}`, `||` : curseur dedans) ; une commande
+  en lettres est suivie d'une espace. La sélection est remplacée ; rien d'autre n'est retiré. Vérifications :
+  `scripts/verif-projection/purs-symboles.test.ts` (10 tests : 59 saisies d'avant inchangées, chaque symbole rendu par KaTeX
+  en mode strict — touche, LaTeX inséré, case seule et entre deux valeurs —, rendus ℝ ∄ ⇒ tan arcsin = ℝ₀ ∛ ∘ ≈ ∃! ′ ∖ →,
+  sens d'avant de ∞ / ‖ / ∪, insertion case / formule / phrase, règle de compatibilité) et `verif-cadre-symboles.mjs`
+  (106 vérifications, dsf 2 : ancien cadre injecté (lignes d'avant sans « rendus ») rendu au LaTeX relevé sur d65f997, ouvert /
+  Tab / Échap sans rien écrire, seule la ligne modifiée change, Ctrl+Z ; nouveau cadre au clavier — phrase avec
+  `$\frac{1}{x}$` et `**gras**`, ligne en « Formule », aperçu, Tab / Maj+Tab / « ligne → », page Symboles (∈ ℝ₀ réunis dans
+  une formule, ∄), « G », Entrée, Échap puis Échap, rechargement ; tableau de signes : page Symboles (même taille de clavier,
+  ∄ / tan / ℝ / = insérés et rendus, « 123 », « tan » tapé) ; outil « Texte » (Formule, phrase, insertion au curseur, sélection
+  remplacée, Échap, posé) ; au DOIGT (hasTouch) 1 024 × 600 clair et sombre : le champ du cadre reçoit le focus et accepte du
+  texte, le petit clavier des signes ne le prend toujours pas ; 1 280 × 720 sombre ; deux écrans (page Symboles et éditeurs
+  chez le professeur seulement, texte et ligne du cadre reçus au tableau) ; cibles ≥ 44 px, aucun défilement horizontal,
+  0 erreur console). Suites relancées : `verif-gabarits-lot2` 136 (adaptée : le cadre s'écrit dans l'éditeur, une ligne en
+  « Formule » sert de témoin au rechargement), `verif-gabarits-lot1` 128 (une fois 74 sur la machine chargée, échec connu,
+  128 relancée seule), `verif-gabarits-lot3` 136, `verif-gabarits-p1` 82, `verif-gabarits-0212` 111, `verif-ecran-blanc` 83,
+  `verif-deux-ecrans` 18, `verif-tailles` 95, `verif-galeries` 225, `verif-guide` 1 272, tous les `purs-*.test.ts` ;
+  `verif-outils-p5` 45 / 49 : ses 4 échecs (rang du bouton « Texte » dans la barre, formes de la palette) viennent de la barre
+  et de la palette réorganisées depuis le 30/11, pas de ce chantier (toutes ses vérifications du texte passent). Capture du
+  guide `ga-ins-texte` refaite (bouton « αβ… »)).
 - **Traceur enrichi** (P3, `lib/projection/traceurEnrichi.ts` PUR + `TraceurEnrichi.tsx`) : onglets Courbes / Points /
   Tangente / Aire du panneau (`OutilsLocaux.ongletTraceur`, panneau remonté à chaque onglet : sa disposition compacte est
   remesurée) ; jamais imposés, pour toutes les années. **Paramètres** : `analyser(…, { parametres: true })` — toute lettre
@@ -2203,6 +2264,8 @@ export.
   images (formule, PDF) avec Caveat embarquée en data: URI (`cssPoliceManuscrite`) ; bascule **Formule** (d'office) : toute la saisie en maths (`formuleEnLatex` : `2,5` → `2{,}5`, `*` → ×, `<=`,
   `>=`, `!=`, `pi`, tirets → moins ; LaTeX accepté) ; sinon phrase en mini-syntaxe du site (`$…$`, `**gras**`, `RichText`,
   liens en texte seul) — une saisie qui contient `$` est toujours une phrase. Réglages repris au texte suivant (séance).
+  Bouton « αβ… » (13/12/2026) : page « Symboles » partagée avec les petits claviers et le cadre du cours (voir « Cadre du
+  cours comme une zone de texte + page « Symboles » »).
   Posé = choisi. Vide en modification = retiré (annulable). **Place d'un nouveau texte** (correctif P5 ; avant : en bas à
   gauche, sur le texte de la diapo) : la plus grande zone LIBRE (`plusGrandeZoneLibre`, pur : grille de 16 px, plus grand
   rectangle de cases libres) — obstacles = lignes de texte (Range) / formules / images / figures de la scène hors calque des

@@ -418,14 +418,16 @@ try {
   await o.deselectionner()
   await capture(page, CAPTURES, '08-cadre-vide', SCENE)
   await o.remplir('titre', 'Théorème de Pythagore')
-  verifier((await o.compte('.clavier-touches .clavier-touche')) === 37, 'Cadre : petit clavier à quatre rangées (rangée « maths »)')
+  // 13/12/2026 : le cadre s'écrit comme une zone de texte (éditeur du cadre, plus le petit clavier des signes).
+  verifier((await o.compte('.editeur-cadre')) === 1 && (await o.compte('.gabarit-clavier [aria-label="signe moins"]')) === 0, 'Cadre : éditeur de texte (pas le petit clavier des signes)')
   await o.remplir('t-0', 'Dans un triangle rectangle,')
   await o.remplir('t-1', 'le carré de l’hypoténuse vaut')
-  await o.remplir('t-2', 'a² = b² + c²')
+  await o.remplir('t-2', 'a^2 = b^2 + c^2')
+  await page.getByRole('button', { name: 'Formule', exact: true }).click()
   await o.fermerClavier()
   const gauche = await page.evaluate(() => {
     const c = document.querySelector('.gabarit--cadre [data-case="t-0"]').getBoundingClientRect()
-    const m = document.querySelector('.gabarit--cadre [data-case="t-0"] .katex').getBoundingClientRect()
+    const m = document.querySelector('.gabarit--cadre [data-case="t-0"] > *').getBoundingClientRect()
     return Math.round(m.left - c.left)
   })
   verifier(gauche >= 0 && gauche < 30, `Cadre : lignes alignées à gauche (${gauche} px)`)
@@ -470,7 +472,7 @@ try {
     composition: ['[data-case="e-2"]', '26'],
     solutions: ['[data-case="x2"]', '150^{\\circ}'],
     multiplicatif: ['[data-case="p"]', '9000'],
-    cadre: ['[data-case="titre"]', '\\text{Théorème}\\ \\text{de}\\ \\text{Pythagore}'],
+    cadre: ['[data-case="t-2"]', 'a^2 = b^2 + c^2'],
   }
   for (let i = 0; i < 9; i++) {
     for (const t of NOUVEAUX) if ((await o.compte(`.projection-scene--principale .gabarit--${t}`)) && (await o.tex(`.projection-scene--principale .gabarit--${t} ${attendus[t][0]}`)) === attendus[t][1]) vus.add(t)

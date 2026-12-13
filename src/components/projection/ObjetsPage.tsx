@@ -69,8 +69,9 @@ import {
   rangsDroites,
   noeudsRepliables,
   retirerDroite,
+  renduCaseCadre,
 } from '../../lib/projection/gabarits'
-import type { CaseGabarit, Disposition, EquationCercle, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
+import type { CaseGabarit, Disposition, EquationCercle, Forme, Gabarit, IntervalleDroite, OrientationStat, ReglagesGabarit, RenduCase, SymboleVariation, Trigo, TypeGabarit, VoirCercle } from '../../lib/projection/gabarits'
 import type { Morceau } from '../../lib/projection/morceaux'
 import { abonnerCopie, lireCopie, placerMorceau } from '../../lib/projection/morceaux'
 import { instantaneDepuis, preparerHtml } from '../../lib/projection/instantane'
@@ -82,6 +83,11 @@ import type { OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
 import { PictoBlanc } from './PictosEcranBlanc'
+import { PageSymboles, useFamilleSymboles } from './PageSymboles'
+import { EditeurCadre } from './EditeurCadre'
+import { ContenuTexte } from './Posees'
+import { insererSymbole } from '../../lib/projection/symboles'
+import { formuleEnLatex } from '../../lib/projection/posees'
 import type { Projection } from './useProjection'
 import './ecran-blanc.css'
 
@@ -202,10 +208,14 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
         ))}
       </svg>
       {d.cases.map((c) => {
-        const latex = c.latex ?? saisieVersLatex(texteCase(g, c))
+        // Cadre du cours écrit avec son éditeur de texte (13/12/2026) : phrase ou formule, comme l'outil « Texte » ;
+        // sinon (cadres d'avant, case jamais retouchée) le rendu d'avant, à l'identique.
+        const rendu = c.latex === undefined ? renduCaseCadre(g, c.id) : null
+        const saisie = texteCase(g, c)
+        const latex = rendu ? '' : (c.latex ?? saisieVersLatex(saisie))
         // Symbole de concavité (∪, ∩, flèche courbée) : DESSINÉ (SVG), jamais une lettre KaTeX trop fine de loin.
-        const sym = c.latex === undefined ? lireSymbole(texteCase(g, c)) : null
-        const vide = !latex
+        const sym = c.latex === undefined && !rendu ? lireSymbole(saisie) : null
+        const vide = rendu ? !saisie.trim() : !latex
         const classes = [
           'gabarit-case',
           vide ? 'vide' : '',
@@ -216,6 +226,7 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
           c.calcule ? 'calcule' : '',
           !exporter && active === c.id ? 'active' : '',
           c.gauche ? 'gauche' : '',
+          rendu && !vide ? `texte-${rendu}` : '',
         ]
           .filter(Boolean)
           .join(' ')
@@ -225,12 +236,13 @@ export function DessinGabarit({ g, d, active, exporter = false, poignee = 60 }: 
             className={classes}
             data-case={c.inerte ? undefined : c.id}
             data-etiquette={c.inerte ? c.id : undefined}
-            data-tex={latex || undefined}
+            data-tex={(rendu === 'formule' ? formuleEnLatex(saisie) : latex) || undefined}
+            data-rendu={rendu ?? undefined}
             data-symbole={sym?.s}
             style={{ left: c.x, top: c.y, width: c.w, height: c.h, fontSize: c.taille ?? 30, color: c.couleur, background: c.teinte }}
             title={exporter || c.inerte ? undefined : c.nom}
           >
-            {sym ? <SymboleCase signe={sym.signe} s={sym.s} /> : latex && <MathInline tex={latex} />}
+            {rendu ? !vide && <ContenuTexte t={{ saisie, formule: rendu === 'formule' }} /> : sym ? <SymboleCase signe={sym.signe} s={sym.s} /> : latex && <MathInline tex={latex} />}
             {c.calcule && (
               <span className="gabarit-calcule" aria-hidden="true">
                 calculé
@@ -389,7 +401,7 @@ export type RangeeClavier = 'variations' | 'maths' | 'conditions' | 'probas' | n
 export const rangeeClavier = (t: TypeGabarit | undefined): RangeeClavier =>
   t === 'variations'
     ? 'variations'
-    : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' || t === 'deuxVariables' || t === 'composition' || t === 'solutions' || t === 'cadre'
+    : t === 'triangle' || t === 'gauss' || t === 'loi' || t === 'libre' || t === 'deuxVariables' || t === 'composition' || t === 'solutions'
       ? 'maths'
       : t === 'droite'
         ? 'conditions'
@@ -469,6 +481,9 @@ function ClavierCase({
 }) {
   const champ = useRef<HTMLInputElement>(null)
   const idChamp = useId()
+  // Page « Symboles » (13/12/2026) : bascule « αβ… » / « 123 » ; la grille garde ses rangées (le clavier ne grandit pas).
+  const [symboles, setSymboles] = useState(false)
+  const [famille, setFamille] = useFamilleSymboles()
   useEffect(() => {
     if (focus && document.hasFocus()) champ.current?.focus({ preventScroll: true })
   }, [focus, c.id])
@@ -549,6 +564,17 @@ function ClavierCase({
             }
           }}
         />
+        <button
+          type="button"
+          className="clavier-bascule"
+          aria-pressed={symboles}
+          aria-label={symboles ? '123 : revenir aux touches habituelles' : 'αβ… : page Symboles'}
+          title={symboles ? 'Revenir aux touches habituelles' : 'Symboles : fonctions, relations, ensembles, logique, lettres grecques, divers'}
+          onPointerDown={(e) => e.preventDefault()}
+          onClick={() => setSymboles((v) => !v)}
+        >
+          {symboles ? '123' : 'αβ…'}
+        </button>
         <button type="button" className="clavier-poignee" aria-label="Déplacer le petit clavier (glisser)" title="Glisser pour déplacer le clavier" onPointerDown={deplacer}>
           <PictoBlanc nom="deplacer" taille={Math.round(cible * 0.45)} />
         </button>
@@ -557,25 +583,51 @@ function ClavierCase({
           {c.nom}
         </span>
       </div>
-      <div className="clavier-touches">
-        {touchesDe(rangee).map((k, i) => (
-          <button
-            key={i}
-            type="button"
-            className={`clavier-touche${k.signe ? ' signe' : ''}${k.large ? ' large' : ''}${k.action === 'ok' ? ' ok' : ''}`}
-            aria-label={k.nom}
-            title={k.nom}
-            // Garder le focus (et le curseur) dans le champ : la touche n'est qu'un raccourci de frappe.
-            onPointerDown={(e) => e.preventDefault()}
-            onClick={() => appui(k)}
-          >
-            {k.sym ? <SymboleCase s={k.sym} taille={k.sym === 'convexe' || k.sym === 'concave' ? 'calc(var(--cible) * 0.5)' : 'calc(var(--cible) * 0.66)'} /> : k.latex ? <MathInline tex={k.latex} /> : k.t}
-          </button>
-        ))}
-      </div>
+      {symboles ? (
+        <PageSymboles
+          famille={famille}
+          choisirFamille={setFamille}
+          rangees={rangee ? 4 : 3}
+          inserer={(sy) => {
+            const el = champ.current
+            const actif = !!el && document.activeElement === el
+            const r = insererSymbole(valeur, actif ? (el.selectionStart ?? valeur.length) : valeur.length, actif ? (el.selectionEnd ?? valeur.length) : valeur.length, sy, 'case')
+            saisir(r.valeur)
+            caret(r.curseur)
+          }}
+          fin={TOUCHES_FIN_SYMBOLES.map((k, i) => touche(k, `f${i}`))}
+        />
+      ) : (
+        <div className="clavier-touches">{touchesDe(rangee).map((k, i) => touche(k, String(i)))}</div>
+      )}
     </div>
   )
+
+  function touche(k: Touche, cle: string) {
+    return (
+      <button
+        key={cle}
+        type="button"
+        className={`clavier-touche${k.signe ? ' signe' : ''}${k.large ? ' large' : ''}${k.action === 'ok' ? ' ok' : ''}`}
+        aria-label={k.nom}
+        title={k.nom}
+        // Garder le focus (et le curseur) dans le champ : la touche n'est qu'un raccourci de frappe.
+        onPointerDown={(e) => e.preventDefault()}
+        onClick={() => appui(k)}
+      >
+        {k.sym ? <SymboleCase s={k.sym} taille={k.sym === 'convexe' || k.sym === 'concave' ? 'calc(var(--cible) * 0.5)' : 'calc(var(--cible) * 0.66)'} /> : k.latex ? <MathInline tex={k.latex} /> : k.t}
+      </button>
+    )
+  }
 }
+
+/** Touches gardées au bout de la rangée des familles de la page « Symboles » d'un petit clavier. */
+const TOUCHES_FIN_SYMBOLES: Touche[] = [
+  { t: '⌫', action: 'efface', nom: 'effacer le caractère' },
+  { t: '←', action: 'precedente', nom: 'case précédente' },
+  { t: '→', action: 'suivante', nom: 'case suivante' },
+  { t: 'OK', action: 'ok', nom: 'valider' },
+]
 
 /**
  * Éditeur de la droite graduée (sous le gabarit sélectionné) : intervalles, crochets, réunion / intersection, bornes.
@@ -1357,7 +1409,9 @@ export function CalqueObjets({
         if (bouge) return engager()
         // Droite graduée : seules les droites superposées (lot 3) ont des cases (nom de chaque condition).
         if (o.genre === 'gabarit' && idCase) {
-          setFocusClavier(e.pointerType !== 'touch')
+          // Au doigt, le petit clavier ne prend pas le focus (le clavier de la tablette couvrirait tout) — sauf le cadre du
+          // cours (13/12/2026), qui s'écrit comme une zone de texte : le clavier de l'appareil DOIT s'ouvrir.
+          setFocusClavier(e.pointerType !== 'touch' || o.type === 'cadre')
           setCaseActive(idCase)
         }
       },
@@ -1454,7 +1508,8 @@ export function CalqueObjets({
     // la case touchée (et le moins possible de l'objet). Toujours dans la diapo.
     const wc = 10 * cible + 9 * 5 + 20
     // Tableau de variations (les dix symboles), triangle, Gauss, loi de X, tableau libre (°, √, π…) : une rangée de plus.
-    const rangees = rangeeClavier(g?.type) ? 4 : 3
+    // Cadre du cours : son éditeur de texte a la hauteur d'un clavier de quatre rangées.
+    const rangees = rangeeClavier(g?.type) || g?.type === 'cadre' ? 4 : 3
     const hc = rangees * cible + (rangees - 1) * 5 + 20 + cible * 1.05 + 30
     const ob: [number, number, number, number] = [sx, sy, w * kz, h * kz]
     const cc: [number, number, number, number] | null = c ? [sx + c.x * kz, sy + c.y * kz, c.w * kz, c.h * kz] : null
@@ -1556,6 +1611,21 @@ export function CalqueObjets({
     // scène réduite) : décalée après la colonne des noms des conditions, qui restent à toucher.
     const barreDedans = !(dessus >= haut) && !(dessous + barreH <= bas)
     const barreX = superposees && barreDedans ? borne(sx + 224 * kz, 4, 1000) : borne(sx - marge, 4, de ? 400 : 1000)
+    /** Poignée du petit clavier / de l'éditeur du cadre : le glisser ailleurs. */
+    const deplacerClavier = (e: React.PointerEvent) => {
+      e.stopPropagation()
+      e.preventDefault()
+      const depart = versDiapo(e.clientX, e.clientY)
+      const d0 = decalage
+      suivrePointeur(
+        e,
+        (ev) => {
+          const p = versDiapo(ev.clientX, ev.clientY)
+          setDecalage([d0[0] + p[0] - depart[0], d0[1] + p[1] - depart[1]])
+        },
+        () => undefined,
+      )
+    }
     const aller = (delta: number) => {
       if (!caseActive) return
       engager()
@@ -1927,7 +1997,27 @@ export function CalqueObjets({
             <Pictogramme nom="fermer" taille={Math.round(cible * 0.4)} />
           </button>
         </div>
-        {g && c && (
+        {g && c && g.type === 'cadre' && (
+          <EditeurCadre
+            c={c}
+            valeur={texteCase(g, c)}
+            rendu={renduCaseCadre(g, c.id)}
+            saisir={(texte: string, rendu: RenduCase) => {
+              const cur = o as Gabarit
+              modifier({ ...cur, cases: { ...cur.cases, [c.id]: texte }, rendus: { ...(cur.rendus ?? {}), [c.id]: rendu } })
+            }}
+            aller={aller}
+            fermer={() => {
+              engager()
+              setCaseActive(null)
+            }}
+            focus={focusClavier}
+            cible={cible}
+            pos={[borne(pc[0] + decalage[0], 4, 1276 - wc), borne(pc[1] + decalage[1], 4, 716 - hc)]}
+            deplacer={deplacerClavier}
+          />
+        )}
+        {g && c && g.type !== 'cadre' && (
           <ClavierCase
             c={c}
             valeur={texteCase(g, c)}
@@ -1941,20 +2031,7 @@ export function CalqueObjets({
             rangee={rangeeClavier(g.type)}
             cible={cible}
             pos={[borne(pc[0] + decalage[0], 4, 1276 - wc), borne(pc[1] + decalage[1], 4, 716 - hc)]}
-            deplacer={(e) => {
-              e.stopPropagation()
-              e.preventDefault()
-              const depart = versDiapo(e.clientX, e.clientY)
-              const d0 = decalage
-              suivrePointeur(
-                e,
-                (ev) => {
-                  const p = versDiapo(ev.clientX, ev.clientY)
-                  setDecalage([d0[0] + p[0] - depart[0], d0[1] + p[1] - depart[1]])
-                },
-                () => undefined,
-              )
-            }}
+            deplacer={deplacerClavier}
           />
         )}
         {g && g.type === 'droite' && !c && !superposees && (
