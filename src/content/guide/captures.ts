@@ -1333,8 +1333,8 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  },
  "ga-gab-histogramme": {
   "fichier": "ga-gab-histogramme.webp",
-  "largeur": 798,
-  "hauteur": 543,
+  "largeur": 724,
+  "hauteur": 544,
   "reperes": {}
  },
  "ga-gab-horner": {
@@ -1352,7 +1352,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "ga-gab-loi": {
   "fichier": "ga-gab-loi.webp",
   "largeur": 820,
-  "hauteur": 156,
+  "hauteur": 216,
   "reperes": {}
  },
  "ga-gab-moustaches": {
@@ -1364,7 +1364,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "ga-gab-multiplicatif": {
   "fichier": "ga-gab-multiplicatif.webp",
   "largeur": 926,
-  "hauteur": 210,
+  "hauteur": 272,
   "reperes": {}
  },
  "ga-gab-pascal": {
@@ -1393,8 +1393,8 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  },
  "ga-gab-triangle": {
   "fichier": "ga-gab-triangle.webp",
-  "largeur": 692,
-  "hauteur": 502,
+  "largeur": 865,
+  "hauteur": 463,
   "reperes": {}
  },
  "ga-gab-valeurs": {
@@ -1412,7 +1412,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "ga-gab-venn": {
   "fichier": "ga-gab-venn.webp",
   "largeur": 584,
-  "hauteur": 414,
+  "hauteur": 474,
   "reperes": {}
  },
  "ga-imp-amenagee": {
@@ -1798,6 +1798,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "y": 18.1,
     "l": 66.7,
     "h": 40
+   },
+   "clavier": {
+    "x": 60.2,
+    "y": 58,
+    "l": 39.5,
+    "h": 32.4
    }
   }
  },
