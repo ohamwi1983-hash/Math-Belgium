@@ -52,7 +52,7 @@ class PlanMediateurWidget extends HTMLElement {
     sh.appendChild(TEMPLATE.content.cloneNode(true))
     this._sh = sh
     this._svg = sh.getElementById('svg')
-    this._vue = { cav: false, yaw: 28, pitch: 18 }
+    this._vue = { cav: false, fuite: 30, yaw: 28, pitch: 18 }
     this._defauts()
   }
 

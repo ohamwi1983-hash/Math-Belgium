@@ -103,7 +103,9 @@ export default defineConfig({
         // Si la limite devait encore être atteinte, charger le contenu des chapitres à la demande.
         // 28/11/2026 : 4 Mio → 6 Mio avant la réécriture « français simple » + lexiques de tous les
         // chapitres (paquet principal à 4,0 Mo, ≈ 190 ko de marge seulement).
-        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+        // 13/12/2026 : 6 Mio → 10 Mio — paquet principal à 5,8 Mo en production (6,3 Mo dans le build de test, qui
+        // échouait déjà), avec les chapitres « Orthogonalité dans l'espace » et « Géométrie vectorielle » à venir.
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
       },
     }),
   ],

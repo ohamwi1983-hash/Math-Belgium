@@ -217,9 +217,12 @@
   }
 
   // ---------- projection ----------
-  var CAV = { k: 0.5, c: Math.cos(Math.PI / 4), s: Math.sin(Math.PI / 4) };
+  var CAV0 = { k: 0.5, c: Math.cos(Math.PI / 4), s: Math.sin(Math.PI / 4) };
   function vue(etat, C0) {
     if (etat.cav) {
+      // Angle de fuite propre à un atelier (`etat.fuite`, degrés ; 45° d'office, comme en 4e). L'orthogonalité dans
+      // l'espace (5e 6h) prend 30° : à 45°, la diagonale AG d'un cube passe EXACTEMENT par les sommets D et F sur le dessin.
+      var CAV = etat.fuite ? { k: 0.5, c: Math.cos(etat.fuite * Math.PI / 180), s: Math.sin(etat.fuite * Math.PI / 180) } : CAV0;
       return {
         p: function (X) { var x = X[0] - C0[0], y = X[1] - C0[1], z = X[2] - C0[2]; return { u: x + CAV.k * CAV.c * y, v: z + CAV.k * CAV.s * y }; },
         f: [-CAV.k * CAV.c, 1, -CAV.k * CAV.s]

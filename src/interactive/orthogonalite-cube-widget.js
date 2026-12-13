@@ -50,7 +50,7 @@ class OrthogonaliteCubeWidget extends HTMLElement {
     sh.appendChild(TEMPLATE.content.cloneNode(true))
     this._sh = sh
     this._svg = sh.getElementById('svg')
-    this._vue = { cav: true, yaw: 30, pitch: 20 }
+    this._vue = { cav: true, fuite: 30, yaw: 30, pitch: 20 }
     this._defauts()
   }
 

@@ -5576,8 +5576,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Positions relatives de deux droites",
       "code": "56gen126",
-      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen126",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen126"
      }
     ],
     "ateliers": [
@@ -5595,8 +5597,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Droite perpendiculaire à un plan",
       "code": "56gen127",
-      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen127",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen127"
      }
     ],
     "ateliers": [
@@ -5621,8 +5625,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Plans perpendiculaires",
       "code": "56gen128",
-      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen128",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen128"
      }
     ],
     "ateliers": []
@@ -5647,8 +5653,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Distances dans un cube",
       "code": "56gen129",
-      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen129",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen129"
      }
     ],
     "ateliers": [
@@ -5678,8 +5686,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/5e-6h/56gen130",
-    "externe": true
+    "href": "/entrainement/5e-6h/56gen130"
    }
   ]
  },

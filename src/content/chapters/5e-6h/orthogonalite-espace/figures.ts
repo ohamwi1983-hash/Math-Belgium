@@ -2,7 +2,7 @@ import type { IllustrationSpec } from '../../../types'
 
 /**
  * Petit moteur de figures 3D du chapitre « Orthogonalité dans l'espace » (5e 6h) : on décrit la scène en coordonnées
- * de l'espace (x vers la droite, y vers le fond, z vers le haut), le moteur la projette (perspective cavalière à 45°,
+ * de l'espace (x vers la droite, y vers le fond, z vers le haut), le moteur la projette (perspective cavalière à 30°,
  * fuyantes réduites de moitié, comme en 4e ; ou vue tournée orthogonale) et la cadre AUTOMATIQUEMENT dans un
  * `planeSketch` (pixels calculés, étiquettes comprises dans le cadre : jamais rognées). Aucun composant nouveau :
  * `PlaneSketch` dessine le résultat. Les arêtes cachées d'un polyèdre convexe sont trouvées par le calcul (une arête est
@@ -22,12 +22,15 @@ export interface Vue {
 }
 
 const K = 0.5
-const C45 = Math.SQRT1_2
+// Angle de fuite 30° (et non 45° comme en 4e) : à 45°, la diagonale AG d'un cube passe EXACTEMENT par les sommets D et F
+// sur le dessin — trompeur dans un chapitre où l'on parle justement des diagonales (13/12/2026).
+const CF = Math.cos(Math.PI / 6)
+const SF = Math.sin(Math.PI / 6)
 
-/** Perspective cavalière du cours (4e) : angle de fuite 45°, coefficient 1⁄2. */
+/** Perspective cavalière du chapitre : angle de fuite 30°, coefficient 1⁄2. */
 export const CAVALIERE: Vue = {
-  p: ([x, y, z]) => [x + K * C45 * y, z + K * C45 * y],
-  f: [-K * C45, 1, -K * C45],
+  p: ([x, y, z]) => [x + K * CF * y, z + K * SF * y],
+  f: [-K * CF, 1, -K * SF],
 }
 
 /** Vue orthogonale tournée (lacet `yaw` autour de la verticale, tangage `pitch` vers le bas), en degrés. */
