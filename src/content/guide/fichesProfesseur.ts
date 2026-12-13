@@ -127,7 +127,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
     intro: 'La barre du bas de la projection rassemble les outils. Elle se cache après 3 secondes sans mouvement et revient au moindre geste.',
     etapes: [
       '**Stylo** [[S]] : écrivez sur la diapo. La pastille qui apparaît donne quatre couleurs, un nuancier et trois épaisseurs ; **surligneur** [[H]].',
-      '**Texte ou formule** [[T]] : tapez un texte ou une formule et posez-le sur la diapo ; aussi des lignes, flèches, rectangles et ellipses, déplaçables.',
+      '**Texte ou formule** [[T]] : tapez un texte ou une formule et posez-le sur la diapo (**αβ…** : page des symboles) ; aussi des lignes, flèches, rectangles et ellipses, déplaçables.',
       '**Équerre** [[Q]] : tracez le long de ses bords ; **compas** [[C]] : des arcs ; **calculatrice** [[K]] : résultats exacts (fractions, racines) ou valeurs approchées.',
       '**Ctrl+Z** annule le dernier geste ; **Ctrl+Y** (ou Ctrl+Maj+Z) le refait.',
       'Touche **?** : la planche de tous les raccourcis et du nom de chaque outil.',
@@ -165,6 +165,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       'Touchez **Gabarit ▾** en haut de la page blanche : 23 gabarits en quatre groupes (fonctions et algèbre, statistique et probabilités, géométrie et nombres, autres).',
       'Choisissez un gabarit et réglez-le à droite (par exemple le nombre de facteurs d’un tableau de signes).',
       '**Poser sur la page**, puis touchez une case : un petit clavier s’ouvre, tapez ([[Tab]] ou **case →** : case suivante ; [[Entrée]] ou **OK** : valider). Le gabarit se déplace et gagne des colonnes ou des lignes.',
+      'Dans le petit clavier, **αβ…** ouvre la page **Symboles** (tan, ∈, ℝ, ∄, ⇒, lettres grecques…), **123** revient aux touches. Le **cadre du cours** s’écrit comme un texte : `$…$` pour une formule, `**…**` pour du gras, ou **Formule** pour toute la ligne.',
     ],
     captures: [
       {
@@ -184,7 +185,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       { lien: P + 'traceur', libelle: 'Utiliser le traceur', icone: 'courbe', ton: 'sky' },
       { lien: '/guide/professeur#projeter', libelle: 'Tout ce que permet la projection', icone: 'fiche', ton: 'plan' },
     ],
-    motsCles: 'tableau de signes variations arbre venn pascal horner cercle trigonométrique histogramme boîte à moustaches écran blanc',
+    motsCles: 'tableau de signes variations arbre venn pascal horner cercle trigonométrique histogramme boîte à moustaches écran blanc cadre du cours définition symboles petit clavier',
   },
   {
     slug: 'traceur',

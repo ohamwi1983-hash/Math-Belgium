@@ -503,6 +503,21 @@ export interface Gabarit {
    * de la dernière droite « ∩ » / « ∪ » (vide d'office : la classe la remplit). */
   autresDroites?: IntervalleDroite[][]
   resultat?: IntervalleDroite[]
+  /** Cadre du cours (13/12/2026, « comme une zone de texte ») : rendu de chaque case écrite avec l'éditeur de texte du
+   * cadre — « phrase » (mini-syntaxe du site : `$…$`, `**…**`) ou « formule » (toute la ligne en maths), comme l'outil
+   * « Texte ». Posé à la PREMIÈRE modification de la case avec cet éditeur. Case absente (cadres d'avant, case jamais
+   * retouchée) = rendu d'avant (`saisieVersLatex`), à l'identique. Voir `renduCaseCadre`. */
+  rendus?: Record<string, RenduCase>
+}
+
+/** Rendu d'une case de cadre écrite avec l'éditeur de texte (13/12/2026). */
+export type RenduCase = 'phrase' | 'formule'
+/** Rendu d'une case : « phrase » / « formule » (éditeur du cadre) ou null = rendu d'avant (`saisieVersLatex`). Lecture
+ * tolérante : autre type de gabarit, valeur abîmée = null. */
+export function renduCaseCadre(g: Pick<Gabarit, 'type' | 'rendus'>, id: string): RenduCase | null {
+  if (g.type !== 'cadre' || !g.rendus || typeof g.rendus !== 'object') return null
+  const r = (g.rendus as Record<string, unknown>)[id]
+  return r === 'phrase' || r === 'formule' ? r : null
 }
 
 /** Ce que montre le cercle trigonométrique (cases à cocher de son panneau). */
@@ -703,7 +718,8 @@ export function saisieVersLatex(saisie: string): string {
   if (non) return `\\overline{${non[1]}}`
   if (/^[A-Za-z]$/.test(t)) return t
   if (GREC_MOTS[t.toLowerCase()] && t === t.toLowerCase()) return GREC_MOTS[t]
-  if (!/[A-Z]/.test(t))
+  // « arcsin x » : le parseur de la calculatrice l'écrivait sin⁻¹ ; la page « Symboles » (13/12/2026) promet « arcsin ».
+  if (!/[A-Z]/.test(t) && !/arc(sin|cos|tan)/.test(t))
     try {
       const arbre = analyser(t, { variable: true })
       return enLatex(arbre, 'rad', { fractions: true }).replace(/\\dfrac/g, '\\frac')
@@ -725,8 +741,16 @@ export function saisieVersLatex(saisie: string): string {
     .replace(/>=|≥/g, () => garder('\\geq '))
     .replace(/!=|≠/g, () => garder('\\neq '))
     .replace(/[∩∪]/g, (c) => garder(c === '∩' ? '\\cap ' : '\\cup '))
+    // Page « Symboles » des petits claviers (13/12/2026) : ensembles, logique, relations, divers (`SYMBOLES_TEXTE`), ℝ₀ (∛ : après l'échappement, comme √).
+    .replace(/[₀-₉]/g, (c) => garder(`_{${c.charCodeAt(0) - 0x2080}}`))
+    .replace(/′/g, "'")
+    .replace(/∃!/g, () => garder('\\exists! '))
+    .replace(new RegExp(`[${Object.keys(SYMBOLES_TEXTE).join('')}]`, 'gu'), (c) => garder(SYMBOLES_TEXTE[c]))
     .replace(/[\\#$%&{}~^]/g, (c) => (c === '^' ? '^' : c === '\\' ? '' : `\\${c}`))
     .replace(/√\s*(\(([^()]*)\)|\d+(?:[.,]\d+)?|[A-Za-z])/g, (_, tout: string, dedans: string | undefined) => `${garder('\\sqrt')}{${dedans ?? tout}}`)
+    .replace(/∛\s*(\(([^()]*)\)|\d+(?:[.,]\d+)?|[A-Za-z])/g, (_, tout: string, dedans: string | undefined) => `${garder('\\sqrt[3]')}{${dedans ?? tout}}`)
+    // Racine encore sans nombre (touche « √ » / « ∛ » de la page Symboles, juste touchée) : le signe seul.
+    .replace(/[√∛]/g, (c) => garder(c === '√' ? '\\surd ' : '\\sqrt[3]{\\phantom{x}}'))
     .replace(/°/g, () => garder('^{\\circ}'))
     .replace(/²/g, '^2')
     .replace(/³/g, '^3')
@@ -741,12 +765,21 @@ export function saisieVersLatex(saisie: string): string {
 /** Lettres grecques (minuscules et majuscules usuelles) → LaTeX. */
 const GREC: Record<string, string> = {
   α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', θ: '\\theta', λ: '\\lambda', μ: '\\mu', π: '\\pi', ρ: '\\rho', σ: '\\sigma', φ: '\\varphi', ω: '\\omega',
-  Δ: '\\Delta', Σ: '\\Sigma', Ω: '\\Omega', Π: '\\Pi', Φ: '\\Phi',
+  τ: '\\tau', Δ: '\\Delta', Σ: '\\Sigma', Ω: '\\Omega', Π: '\\Pi', Φ: '\\Phi',
 }
 /** Nom d'une lettre grecque tapé SEUL (« alpha » → α : le clavier de l'ordinateur n'a pas de lettres grecques). */
 const GREC_MOTS: Record<string, string> = { alpha: '\\alpha', beta: '\\beta', gamma: '\\gamma', delta: '\\delta', theta: '\\theta', phi: '\\varphi', omega: '\\omega' }
-/** Fonctions écrites en caractères droits dans un texte libre (« cos 30° », « arg z »). */
-const FONCTIONS_LATEX = new Set(['sin', 'cos', 'tan', 'cot', 'arg', 'ln', 'log', 'exp'])
+/** Fonctions écrites en caractères droits dans un texte libre (« cos 30° », « arg z ») ; 13/12/2026 : arcsin, arccos,
+ * arctan, lim (page « Symboles »). */
+const FONCTIONS_LATEX = new Set(['sin', 'cos', 'tan', 'cot', 'arg', 'ln', 'log', 'exp', 'arcsin', 'arccos', 'arctan', 'lim'])
+/** Symboles de la page « Symboles » (13/12/2026) écrits dans une case → LaTeX (tapés au clavier de l'ordinateur aussi). */
+const SYMBOLES_TEXTE: Record<string, string> = {
+  '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '⊄': '\\not\\subset ', '⊆': '\\subseteq ', '∖': '\\setminus ', '∅': '\\varnothing ',
+  'ℕ': '\\mathbb{N}', 'ℤ': '\\mathbb{Z}', 'ℚ': '\\mathbb{Q}', 'ℝ': '\\mathbb{R}', 'ℂ': '\\mathbb{C}',
+  '⇒': '\\Rightarrow ', '⇐': '\\Leftarrow ', '⇔': '\\Leftrightarrow ', '∀': '\\forall ', '∃': '\\exists ', '∄': '\\nexists ', '¬': '\\neg ', '∧': '\\land ', '∨': '\\lor ',
+  '≈': '\\approx ', '≡': '\\equiv ', '±': '\\pm ', '∓': '\\mp ', '÷': '\\div ', '∞': '\\infty ', '→': '\\to ', '↦': '\\mapsto ',
+  '⊥': '\\perp ', '∥': '\\parallel ', '∠': '\\angle ', '…': '\\ldots ', '∘': '\\circ ', '∫': '\\int ',
+}
 
 // ---------- disposition ----------
 

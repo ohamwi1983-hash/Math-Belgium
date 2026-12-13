@@ -47,7 +47,7 @@ const galerie: Galerie = {
     { capture: 'ga-gab-solutions', nom: 'Solutions sur le cercle', filtre: 'Géométrie et nombres', texte: 'sin x = sin α, cos x = cos α ou tan x = tan α : α tapé ou glissé, le second point est placé, les solutions restent à écrire. Exemple : sin x = 1/2, avec α = 30°.' },
     { capture: 'ga-gab-gauss', nom: 'Plan de Gauss', filtre: 'Géométrie et nombres', texte: 'Le point z = a + bi se place aux coordonnées tapées ; module, argument et conjugué en option, jamais calculés. Exemple : z = 2 + 2i, module 2√2 et argument 45° (arc coché).' },
     { capture: 'ga-gab-libre', nom: 'Tableau libre', filtre: 'Autres', texte: 'De 1 à 12 lignes et colonnes, première ligne et première colonne d’en-tête au choix. Exemple : sinus et cosinus de 30°, 45° et 60° (en-tête à gauche coché).' },
-    { capture: 'ga-gab-cadre', nom: 'Cadre du cours', filtre: 'Autres', texte: 'Définition, propriété, méthode, attention ou exemple : les couleurs des encadrés du cours, avec le mot écrit. Exemple : la définition d’une fonction croissante.' },
+    { capture: 'ga-gab-cadre', nom: 'Cadre du cours', filtre: 'Autres', texte: 'Définition, propriété, méthode, attention ou exemple : les couleurs des encadrés du cours, avec le mot écrit. On y écrit comme dans une zone de texte : formules entre `$…$`, gras, ou ligne en « Formule ». Exemple : la définition d’une fonction croissante.' },
   ],
   voirAussi: [
     { lien: '/guide/professeur/galerie/fonds', libelle: 'Les fonds de la page blanche', icone: 'ecran', ton: 'accent' },
