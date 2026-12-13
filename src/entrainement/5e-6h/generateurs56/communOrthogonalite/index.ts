@@ -269,9 +269,19 @@ export function facesCarrees(s: Scene): string[] {
 }
 
 /** Description du solide pour l'énoncé : « un cube ABCDEFGH » ou « un parallélépipède rectangle ABCDEFGH tel que
- * |AB| = 6 cm, |AD| = 4 cm et |AE| = 3 cm ». */
-export function descriptionSolideL(s: Scene): { texte: string; latex: string | null } {
-  if (s.cube) return { texte: "un cube ABCDEFGH", latex: null };
+ * |AB| = 6 cm, |AD| = 4 cm et |AE| = 3 cm » — une formule par longueur (pas de coupure au milieu d'une égalité). */
+export function descriptionSolideL(s: Scene): { texte: string; latex: string | null; fragments: ({ type: "texte"; valeur: string } | { type: "latex"; valeur: string })[] } {
+  if (s.cube) return { texte: "un cube ABCDEFGH", latex: null, fragments: [] };
   const [L, W, H] = s.dims;
-  return { texte: "un parallélépipède rectangle ABCDEFGH tel que ", latex: `|AB|=${L}\\text{ cm},\\ |AD|=${W}\\text{ cm},\\ |AE|=${H}\\text{ cm}` };
+  return {
+    texte: "un parallélépipède rectangle ABCDEFGH tel que ",
+    latex: `|AB|=${L}\\text{ cm},\\ |AD|=${W}\\text{ cm},\\ |AE|=${H}\\text{ cm}`,
+    fragments: [
+      { type: "latex", valeur: `|AB|=${L}\\text{ cm}` },
+      { type: "texte", valeur: ", " },
+      { type: "latex", valeur: `|AD|=${W}\\text{ cm}` },
+      { type: "texte", valeur: " et " },
+      { type: "latex", valeur: `|AE|=${H}\\text{ cm}` },
+    ],
+  };
 }

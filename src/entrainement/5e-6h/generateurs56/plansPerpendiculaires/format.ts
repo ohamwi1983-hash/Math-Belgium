@@ -20,14 +20,14 @@ export const plL = (pl: string[]) => pl.join("");
 
 export function donneesFrag(e: E): Frag[] {
   const sol = descriptionSolideL(e.scene);
-  const debut = [tx(`Dans ${sol.texte}`), ...(sol.latex ? [lx(sol.latex)] : [])];
+  const debut = [tx(`Dans ${sol.texte}`), ...sol.fragments];
   if (e.variante === "verifier") return [...debut, tx(", on considère les plans "), lx(`\\alpha=${plL(e.alpha)}`), tx(" et "), lx(`\\beta=${plL(e.beta)}`), tx(".")];
   return [...debut, tx(", on considère le plan "), lx(`\\alpha=${plL(e.alpha)}`), tx(" et la droite "), lx(`l=${dL(e.l!)}`), tx(".")];
 }
 export const consigneGenerale = donneesFrag;
 
 export function libelle(_e: E, p: PhasePP): string {
-  return { verdict: "α ⊥ β ?", droite: "La droite qui justifie", perpendiculaire: "Perpendiculaire à α", plan: "Le plan cherché" }[p];
+  return { verdict: "Verdict", droite: "La droite qui justifie", perpendiculaire: "Perpendiculaire à α", plan: "Le plan cherché" }[p];
 }
 
 export function consigne(e: E, p: PhasePP): Frag[] {
@@ -66,7 +66,7 @@ export function explicationChoix(e: E): string {
  * ---------------------------------------------------------------------------------------------- */
 
 const DEFINITION = "Deux plans sont perpendiculaires si l'un contient une droite perpendiculaire à l'autre.";
-const CRITERE = "Une droite est perpendiculaire à un plan si elle est orthogonale à deux droites sécantes de ce plan ; une arête est perpendiculaire aux faces qu'elle traverse.";
+const CRITERE = "Une droite est perpendiculaire à un plan si elle est orthogonale à deux droites sécantes de ce plan. Une arête est perpendiculaire aux faces qu'elle traverse.";
 
 export function aide1(_e: E, p: PhasePP): AideEcran {
   if (p === "verdict") return { texte: [tx(DEFINITION)] };
@@ -80,7 +80,9 @@ export function aide2(e: E, p: PhasePP): AideEcran | null {
     case "verdict":
       return { texte: [tx(`Par le sommet ${e.x} du plan β, mène la droite perpendiculaire au plan α : est-elle dans β ?`)] };
     case "droite":
-      return { texte: [tx(`Elle part du sommet ${e.x} et doit être orthogonale à deux droites sécantes de α (droites de α : ${liste}).`)] };
+      return e.perp
+        ? { texte: [tx(`Cherche-la parmi les droites de β : ${droitesDuPlan(e.scene, e.beta).map(dL).join(", ")}. Elle doit être orthogonale à deux droites sécantes de α (${liste}).`)] }
+        : { texte: [tx(`Elle part du sommet ${e.x} et doit être orthogonale à deux droites sécantes de α (droites de α : ${liste}).`)] };
     case "perpendiculaire":
       return { texte: [tx(`Elle passe par le sommet ${e.x} de l et doit être orthogonale à deux droites sécantes de α (droites de α : ${liste}).`)] };
     case "plan":

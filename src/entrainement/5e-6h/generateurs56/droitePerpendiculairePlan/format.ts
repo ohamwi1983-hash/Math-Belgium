@@ -21,12 +21,12 @@ export const alphaL = (e: E) => e.alpha.join("");
 
 export function donneesFrag(e: E): Frag[] {
   const sol = descriptionSolideL(e.scene);
-  return [tx(`Dans ${sol.texte}`), ...(sol.latex ? [lx(sol.latex)] : []), tx(", on considère la droite "), lx(`d=${dL(e.d)}`), tx(" et le plan "), lx(`\\alpha=${alphaL(e)}`), tx(".")];
+  return [tx(`Dans ${sol.texte}`), ...sol.fragments, tx(", on considère la droite "), lx(`d=${dL(e.d)}`), tx(" et le plan "), lx(`\\alpha=${alphaL(e)}`), tx(".")];
 }
 export const consigneGenerale = donneesFrag;
 
 export function libelle(_e: E, p: PhaseDP): string {
-  return p === "verdict" ? "d ⊥ α ?" : "Justification";
+  return p === "verdict" ? "Verdict" : "Justification";
 }
 
 export function consigne(e: E, p: PhaseDP): Frag[] {

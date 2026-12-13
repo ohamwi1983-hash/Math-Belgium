@@ -21,7 +21,7 @@ export function donneesFrag(e: E): Frag[] {
   const sol = descriptionSolideL(e.scene);
   return [
     tx(`Dans ${sol.texte}`),
-    ...(sol.latex ? [lx(sol.latex)] : []),
+    ...sol.fragments,
     tx(", on considère les droites "),
     lx(`d_1=${dL(e.d1)}`),
     tx(" et "),
@@ -96,7 +96,7 @@ export function aide1(_e: E, p: PhasePD): AideEcran {
   if (p === "position")
     return {
       texte: [
-        tx("Deux droites de l'espace sont sécantes (un seul point commun), parallèles (même direction, donc dans un même plan) ou gauches (aucun plan ne les contient toutes les deux). Sur un dessin en perspective, deux droites gauches peuvent sembler se croiser."),
+        tx("Deux droites de l'espace sont sécantes (un seul point commun), parallèles (même direction) ou gauches. Deux droites gauches ne sont dans aucun plan commun. Sur un dessin en perspective, elles peuvent sembler se croiser."),
       ],
     };
   return {
