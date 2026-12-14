@@ -4250,6 +4250,181 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "5e-6h/equations-inequations-trigonometriques": {
+  "points": [
+   {
+    "n": 1,
+    "id": "formules-addition",
+    "titre": "Formules d'addition",
+    "exercices": [
+     {
+      "titre": "Formules trigonométriques",
+      "code": "56gen122",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen122"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux cordes égales, une formule",
+      "tag": "formule-addition-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "duplication-carnot",
+    "titre": "Angle double, Carnot",
+    "exercices": [
+     {
+      "titre": "Formules trigonométriques",
+      "code": "56gen122",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen122"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "produit-somme",
+    "titre": "Formules de Simpson",
+    "exercices": [
+     {
+      "titre": "Formules trigonométriques",
+      "code": "56gen122",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen122"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "equations-elementaires",
+    "titre": "Équations élémentaires",
+    "exercices": [
+     {
+      "titre": "Équations trigonométriques trig(ax+b)=k",
+      "code": "56gen119",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen119"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Résous trig(ax+b) = c en direct",
+      "tag": "equation-trig-widget"
+     },
+     {
+      "nom": "Les solutions sont des intersections",
+      "tag": "intersections-trig-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "equations-formules",
+    "titre": "Équations avec formules",
+    "exercices": [
+     {
+      "titre": "Équations avec formules",
+      "code": "56gen123",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen123"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "T = cos x, garder ou rejeter",
+      "tag": "substitution-cos-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "a-cos-b-sin",
+    "titre": "a cos x + b sin x = c",
+    "exercices": [
+     {
+      "titre": "a·cos x + b·sin x = c",
+      "code": "56gen124",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen124"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux courbes, une seule sinusoïde",
+      "tag": "a-cos-b-sin-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "inequations-trigonometriques",
+    "titre": "Inéquations",
+    "exercices": [
+     {
+      "titre": "Inéquations sur le cercle",
+      "code": "56gen125",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen125"
+     },
+     {
+      "titre": "Inéquations trigonométriques",
+      "code": "56gen120",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen120"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Au-dessus du seuil sur la grande roue",
+      "tag": "seuil-grande-roue-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "extremums-sinusoide",
+    "titre": "Extremums d'une sinusoïde",
+    "exercices": [
+     {
+      "titre": "Extremums d'une fonction sinusoïdale",
+      "code": "56gen121",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen121"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le lien avec le cercle trigonométrique",
+      "tag": "extremums-sinusoide-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": []
+ },
  "5e-6h/limites-et-asymptotes": {
   "points": [
    {
@@ -5224,348 +5399,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
- "5e-6h/statistique-a-deux-variables": {
-  "points": [
-   {
-    "n": 1,
-    "id": "nuage-et-point-moyen",
-    "titre": "Nuage et point moyen",
-    "exercices": [
-     {
-      "titre": "Point moyen et valeurs manquantes",
-      "code": "56gen109",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen109"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 2,
-    "id": "ajuster-affine-ou-pas",
-    "titre": "Affine ou pas ?",
-    "exercices": [
-     {
-      "titre": "Lire un nuage de points",
-      "code": "56gen110",
-      "competences": [
-       "Connaître"
-      ],
-      "href": "/entrainement/5e-6h/56gen110"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Jusqu’où prévoir ?",
-      "tag": "jusqu-ou-prevoir-widget"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "id": "droite-de-mayer",
-    "titre": "Droite de Mayer",
-    "exercices": [
-     {
-      "titre": "Droite de Mayer",
-      "code": "56gen111",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen111"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Nuage, point moyen et droite de Mayer",
-      "tag": "nuage-mayer-widget"
-     }
-    ]
-   },
-   {
-    "n": 4,
-    "id": "droite-moindres-carres",
-    "titre": "Moindres carrés",
-    "exercices": [
-     {
-      "titre": "Droite des moindres carrés",
-      "code": "56gen112",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen112"
-     },
-     {
-      "titre": "Quel est le meilleur ajustement ?",
-      "code": "56gen113",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/5e-6h/56gen113"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Ta droite contre celle des moindres carrés",
-      "tag": "moindres-carres-widget"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "id": "covariance-et-correlation",
-    "titre": "Covariance et r",
-    "exercices": [
-     {
-      "titre": "Covariance et coefficient de corrélation",
-      "code": "56gen114",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen114"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Les quatre quadrants de la covariance",
-      "tag": "quadrants-covariance-widget"
-     },
-     {
-      "nom": "Changer d’unités",
-      "tag": "changer-unites-widget"
-     },
-     {
-      "nom": "Devine r",
-      "tag": "devine-r-widget"
-     }
-    ]
-   },
-   {
-    "n": 6,
-    "id": "interpreter-la-liaison",
-    "titre": "Interpréter",
-    "exercices": [
-     {
-      "titre": "Modéliser et prévoir en contexte",
-      "code": "56gen115",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/5e-6h/56gen115"
-     },
-     {
-      "titre": "Corrélation ou causalité ?",
-      "code": "56gen116",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/5e-6h/56gen116"
-     },
-     {
-      "titre": "Détective d’erreurs : statistique à deux variables",
-      "code": "56gen117",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/5e-6h/56gen117"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Le point aberrant",
-      "tag": "point-aberrant-widget"
-     }
-    ]
-   }
-  ],
-  "quiz": [
-   {
-    "titre": "Quiz vrai ou faux — tout le chapitre",
-    "code": "56gen118",
-    "competences": [
-     "Connaître"
-    ],
-    "href": "/entrainement/5e-6h/56gen118"
-   }
-  ]
- },
- "5e-6h/equations-inequations-trigonometriques": {
-  "points": [
-   {
-    "n": 1,
-    "id": "formules-addition",
-    "titre": "Formules d'addition",
-    "exercices": [
-     {
-      "titre": "Formules trigonométriques",
-      "code": "56gen122",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen122"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Deux cordes égales, une formule",
-      "tag": "formule-addition-widget"
-     }
-    ]
-   },
-   {
-    "n": 2,
-    "id": "duplication-carnot",
-    "titre": "Angle double, Carnot",
-    "exercices": [
-     {
-      "titre": "Formules trigonométriques",
-      "code": "56gen122",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen122"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 3,
-    "id": "produit-somme",
-    "titre": "Formules de Simpson",
-    "exercices": [
-     {
-      "titre": "Formules trigonométriques",
-      "code": "56gen122",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen122"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 4,
-    "id": "equations-elementaires",
-    "titre": "Équations élémentaires",
-    "exercices": [
-     {
-      "titre": "Équations trigonométriques trig(ax+b)=k",
-      "code": "56gen119",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen119"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Résous trig(ax+b) = c en direct",
-      "tag": "equation-trig-widget"
-     },
-     {
-      "nom": "Les solutions sont des intersections",
-      "tag": "intersections-trig-widget"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "id": "equations-formules",
-    "titre": "Équations avec formules",
-    "exercices": [
-     {
-      "titre": "Équations avec formules",
-      "code": "56gen123",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen123"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "T = cos x, garder ou rejeter",
-      "tag": "substitution-cos-widget"
-     }
-    ]
-   },
-   {
-    "n": 6,
-    "id": "a-cos-b-sin",
-    "titre": "a cos x + b sin x = c",
-    "exercices": [
-     {
-      "titre": "a·cos x + b·sin x = c",
-      "code": "56gen124",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen124"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Deux courbes, une seule sinusoïde",
-      "tag": "a-cos-b-sin-widget"
-     }
-    ]
-   },
-   {
-    "n": 7,
-    "id": "inequations-trigonometriques",
-    "titre": "Inéquations",
-    "exercices": [
-     {
-      "titre": "Inéquations sur le cercle",
-      "code": "56gen125",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen125"
-     },
-     {
-      "titre": "Inéquations trigonométriques",
-      "code": "56gen120",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen120"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Au-dessus du seuil sur la grande roue",
-      "tag": "seuil-grande-roue-widget"
-     }
-    ]
-   },
-   {
-    "n": 8,
-    "id": "extremums-sinusoide",
-    "titre": "Extremums d'une sinusoïde",
-    "exercices": [
-     {
-      "titre": "Extremums d'une fonction sinusoïdale",
-      "code": "56gen121",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-6h/56gen121"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Le lien avec le cercle trigonométrique",
-      "tag": "extremums-sinusoide-widget"
-     }
-    ]
-   }
-  ],
-  "quiz": []
- },
  "5e-6h/orthogonalite-espace": {
   "points": [
    {
@@ -6037,6 +5870,173 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      "Connaître"
     ],
     "href": "/entrainement/5e-6h/56gen152"
+   }
+  ]
+ },
+ "5e-6h/statistique-a-deux-variables": {
+  "points": [
+   {
+    "n": 1,
+    "id": "nuage-et-point-moyen",
+    "titre": "Nuage et point moyen",
+    "exercices": [
+     {
+      "titre": "Point moyen et valeurs manquantes",
+      "code": "56gen109",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen109"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "ajuster-affine-ou-pas",
+    "titre": "Affine ou pas ?",
+    "exercices": [
+     {
+      "titre": "Lire un nuage de points",
+      "code": "56gen110",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/5e-6h/56gen110"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Jusqu’où prévoir ?",
+      "tag": "jusqu-ou-prevoir-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "droite-de-mayer",
+    "titre": "Droite de Mayer",
+    "exercices": [
+     {
+      "titre": "Droite de Mayer",
+      "code": "56gen111",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen111"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Nuage, point moyen et droite de Mayer",
+      "tag": "nuage-mayer-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "droite-moindres-carres",
+    "titre": "Moindres carrés",
+    "exercices": [
+     {
+      "titre": "Droite des moindres carrés",
+      "code": "56gen112",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen112"
+     },
+     {
+      "titre": "Quel est le meilleur ajustement ?",
+      "code": "56gen113",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen113"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Ta droite contre celle des moindres carrés",
+      "tag": "moindres-carres-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "covariance-et-correlation",
+    "titre": "Covariance et r",
+    "exercices": [
+     {
+      "titre": "Covariance et coefficient de corrélation",
+      "code": "56gen114",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen114"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Les quatre quadrants de la covariance",
+      "tag": "quadrants-covariance-widget"
+     },
+     {
+      "nom": "Changer d’unités",
+      "tag": "changer-unites-widget"
+     },
+     {
+      "nom": "Devine r",
+      "tag": "devine-r-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "interpreter-la-liaison",
+    "titre": "Interpréter",
+    "exercices": [
+     {
+      "titre": "Modéliser et prévoir en contexte",
+      "code": "56gen115",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen115"
+     },
+     {
+      "titre": "Corrélation ou causalité ?",
+      "code": "56gen116",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen116"
+     },
+     {
+      "titre": "Détective d’erreurs : statistique à deux variables",
+      "code": "56gen117",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen117"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le point aberrant",
+      "tag": "point-aberrant-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai ou faux — tout le chapitre",
+    "code": "56gen118",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/5e-6h/56gen118"
    }
   ]
  },

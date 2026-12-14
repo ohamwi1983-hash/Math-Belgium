@@ -194,6 +194,16 @@ export const CONTENU: ResumeContenu = {
      "mots": 93
     },
     {
+     "slug": "equations-inequations-trigonometriques",
+     "titre": "Équations et inéquations trigonométriques",
+     "points": 8,
+     "exercices": 7,
+     "ateliers": 7,
+     "exemples": 34,
+     "cartes": 31,
+     "mots": 42
+    },
+    {
      "slug": "limites-et-asymptotes",
      "titre": "Limites et asymptotes",
      "points": 16,
@@ -224,26 +234,6 @@ export const CONTENU: ResumeContenu = {
      "mots": 75
     },
     {
-     "slug": "statistique-a-deux-variables",
-     "titre": "Statistique à deux variables",
-     "points": 6,
-     "exercices": 10,
-     "ateliers": 7,
-     "exemples": 16,
-     "cartes": 23,
-     "mots": 49
-    },
-    {
-     "slug": "equations-inequations-trigonometriques",
-     "titre": "Équations et inéquations trigonométriques",
-     "points": 8,
-     "exercices": 7,
-     "ateliers": 7,
-     "exemples": 34,
-     "cartes": 31,
-     "mots": 42
-    },
-    {
      "slug": "orthogonalite-espace",
      "titre": "Orthogonalité dans l'espace",
      "points": 7,
@@ -262,6 +252,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 50,
      "cartes": 61,
      "mots": 53
+    },
+    {
+     "slug": "statistique-a-deux-variables",
+     "titre": "Statistique à deux variables",
+     "points": 6,
+     "exercices": 10,
+     "ateliers": 7,
+     "exemples": 16,
+     "cartes": 23,
+     "mots": 49
     }
    ]
   },
