@@ -152,7 +152,7 @@ export function App6gen90() {
     <div className="app-shell">
       <header className="app-header">
         <p className="app-eyebrow">6e — Entraînement</p>
-        <h1 className="app-title">Échelles logarithmiques : rapports et sommes</h1>
+        <h1 className="app-title">Échelles logarithmiques : rapports et sommes</h1>
         <p className="app-subtitle">Chapitre 3 — Fonctions logarithmes</p>
         <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={forcerVariante} />
         <ProgressionPuces segments={calculerSegmentsProgressionEchelles(etat)} onSegmentClick={(index) => setFicheOuverteIndex(index)} />
